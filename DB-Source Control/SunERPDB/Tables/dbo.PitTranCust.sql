@@ -5,17 +5,17 @@ CREATE TABLE [dbo].[PitTranCust]
 [CustType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_CustType] DEFAULT (''),
 [ReferRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranCust_CustomerRID] DEFAULT ((0)),
 [CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_CustName] DEFAULT (''),
-[NickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_NickName] DEFAULT (''),
-[CustRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_CustRemark] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranCust_UpdBy] DEFAULT ((1000000000)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranCust_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
-[IsCust] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_IsCust] DEFAULT ('N')
+[NickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_NickName] DEFAULT (''),
+[CustRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_CustRemark] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE TRIGGER [dbo].[trePitTranCust] ON [dbo].[PitTranCust]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -83,6 +83,7 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
 ALTER TABLE [dbo].[PitTranCust] ADD CONSTRAINT [PK_PitTranCust] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

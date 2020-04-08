@@ -5,7 +5,6 @@ GO
 CREATE PROCEDURE [apiSet].[SCM_ActionTelebetFundInRequest]
 /*
 	版面: API
-	2019-07-19 新SCM系統要用33的CompNo為default
 */
 (
 	@pZoneCD							VARCHAR(5),
@@ -132,8 +131,7 @@ BEGIN
 	DECLARE
 		@sXMLStr				XML,
 		@sBeginTranCount		INT = 0,
-		--@sUUID					VARCHAR(30) = RollsMary.dbo.fnGetGuid(34,'TBW'),
-		@sUUID					VARCHAR(30) = RollsMary.dbo.fnGetGuid(33,'TBW'),
+		@sUUID					VARCHAR(30) = RollsMary.dbo.fnGetGuid(34,'TBW'),
 		@sSysUsrRID				BIGINT = 1000000000;
 		
 	/* 分流

@@ -115,7 +115,6 @@ CREATE TABLE #sPitTranRequest
 		UUID VARCHAR(30),
 		SettleUUID VARCHAR(30),
 		UpdBy BIGINT,
-		UpdByStaffName NVARCHAR(30),
 		UpdDT DATETIME2(7),
 		AUCOMM	CHAR(1),	
 		AUIOU	CHAR(1),
@@ -236,7 +235,6 @@ CREATE TABLE #sPitTranRequest
 	    UUID,
 	    SettleUUID,
 		UpdBy,
-		UpdByStaffName,
 	    UpdDT,
 	    AUCOMM,
 		AUIOU,
@@ -274,7 +272,6 @@ CREATE TABLE #sPitTranRequest
 		ptr.UUID,
 		ptr.SettleUUID,
 		ptr.UpdBy,
-		mu2.wCName AS UpdByStaffName,
 		ptr.UpdDT,
 		'N',
 		'N',
@@ -297,8 +294,6 @@ CREATE TABLE #sPitTranRequest
 		ON mu.RowID = ptr.FollowBy
 	LEFT JOIN RollsMary.dbo.mAgentExt mae 
 		ON mae.wAgentCodeIn = ptr.AgentCodeIn
-	LEFT JOIN RollsMary.dbo.mUsr mu2 
-		ON mu2.RowID = ptr.UpdBy
 
 		-- 拎戶主, 幕老, 伙記名
 	UPDATE sptr
@@ -508,7 +503,7 @@ CREATE TABLE #sPitTranRequest
 		ptr.ResponseRemark,
 		ptr.IsIVR,
 		ptr.FollowBy, 
-		ptr.FollowByStaffName AS UpdByStaffName,
+		ptr.FollowByStaffName,
 		ptrd.RollTranNo,
 		ptrd.RollType,
 		ptrd.ReferNo,
@@ -516,7 +511,7 @@ CREATE TABLE #sPitTranRequest
 		ptrd.CurrCode,
 		ptrd.Amt,
 		ptr.UpdBy,
-		ptr.UpdByStaffName AS FollowByStaffName,
+		ptrd.UpdByStaffName,
 		ptr.UUID,
 		ptr.SettleUUID,
 		ptr.UpdDT,

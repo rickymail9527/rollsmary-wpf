@@ -22,10 +22,3 @@ CREATE TABLE [dbo].[AgentAccFormTran]
 GO
 ALTER TABLE [dbo].[AgentAccFormTran] ADD CONSTRAINT [PK_AgentAccFormTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'AGENT / AUTH', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccFormTran', 'COLUMN', N'AgentType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'P - Pending
-A - Active
-C - Close
-D - Del', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccFormTran', 'COLUMN', N'RecStatus'
-GO

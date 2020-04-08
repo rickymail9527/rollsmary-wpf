@@ -11,12 +11,12 @@ CREATE TABLE [dbo].[AgentProfileBPlayRatio]
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CanBPlayMaxRatio] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[UpdBy] [bigint] NOT NULL,
+[UpdDT] [datetime2] NOT NULL,
 [RecKey] [varchar] (36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileBPlayRatio_RecKey] DEFAULT (''),
 [UpdDataSource] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileBPlayRatio_UpdDataSource] DEFAULT (''),
 [UpdDataAction] [int] NOT NULL CONSTRAINT [DF_AgentProfileBPlayRatio_UpdDataAction] DEFAULT ((1)),
-[UpdUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileBPlayRatio_UpdUUID] DEFAULT (''),
-[UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL
+[UpdUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileBPlayRatio_UpdUUID] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -94,36 +94,7 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
 ALTER TABLE [dbo].[AgentProfileBPlayRatio] ADD CONSTRAINT [PK_AgentProfileBPlayRatio] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'代理', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'AgentCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'優先級', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'BaseLevel'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'CageCodeIn', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'CageCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'最高佔成', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'CanBPlayMaxRatio'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'公司編號', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'CompNo'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'地區', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'LocationGrp'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'I自己/D下線預設', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'ProfileTranType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'unique唯一,可以用於新增後找回RowID', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'RecKey'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A/T', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'RecStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'B仔佔成', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'RowID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'0沒有更新, 
-1有更新,
-', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'UpdDataAction'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'更新來源', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'UpdDataSource'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'一次更新一個 Guild', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'UpdUUID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'基本或進階', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileBPlayRatio', 'COLUMN', N'UseAdvanced'
 GO

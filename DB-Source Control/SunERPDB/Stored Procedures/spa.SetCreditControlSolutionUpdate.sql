@@ -20,15 +20,13 @@ CREATE PROCEDURE [spa].[SetCreditControlSolutionUpdate]
 	******************
 	DECLARE @pErrCode INT,
 			@pErrMsg NVARCHAR(200)
-	EXEC [spa].[SetCreditControlSolutionUpdate] @pMainCompNo = 10,             -- int
-			                                    @pTestMode = 0,               -- int
+	EXEC [spa].[SetCreditControlSolutionUpdate] @pTestMode = 0,               -- int
 			                                    @pNonceToken = '',            -- varchar(64)
 			                                    @pErrCode = @pErrCode OUTPUT, -- int
 			                                    @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 			
 
 	*/
-	@pMainCompNo	INT,
 	@pTestMode		INT,
 	@pNonceToken	VARCHAR(64),
     @pErrCode		INT = 0 OUTPUT,
@@ -56,12 +54,13 @@ BEGIN
 
 	-- 0.1 Declare Variables
 	DECLARE
-	@sBeginTranCount		INT = 0,
-	@sNowDate				DATE = CAST(dbo.fnUTC8Now() AS DATE),
-	@sBaseJson				NVARCHAR(MAX) = N'{"TestMode":0,"NonceToken":""}',
-	@sUpdBy					BIGINT = 1000000000,
-	@sUpdDT					DATETIME2(7) = dbo.fnUTC8Now(),
-	@sJson					NVARCHAR(MAX)
+		@sBeginTranCount		INT = 0,
+		@sNowDate				DATE = CAST(dbo.fnUTC8Now() AS DATE),
+		@sBaseJson				NVARCHAR(MAX) = N'{"TestMode":0,"NonceToken":""}',
+		@sUpdBy					BIGINT = 1000000000,
+		@sUpdDT					DATETIME2(7) = dbo.fnUTC8Now(),
+		@sJson					NVARCHAR(MAX),
+		@sMainCompNo			INT = 95
 
 
 	-- 	0.2 Declare Tables
@@ -197,7 +196,7 @@ BEGIN
 
 			EXEC spa.SetCreditControlSolution @pBaseJson = @sBaseJson,             -- nvarchar(max)
 											@pJson = @sJson,                 -- nvarchar(max)
-											@pMainCompNo = @pMainCompNo,             -- int
+											@pMainCompNo = @sMainCompNo,             -- int
 											@pIsReturnRID = 'N',           -- char(1)
 											@pErrCode = @pErrCode OUTPUT, -- int
 											@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
@@ -254,7 +253,7 @@ BEGIN
 		
 			EXEC spa.SetCreditControlContact @pBaseJson = @sBaseJson ,             -- nvarchar(max)
 												@pJson = @sJson ,                 -- nvarchar(max)
-												@pMainCompNo = @pMainCompNo ,             -- int
+												@pMainCompNo = @sMainCompNo ,             -- int
 												@pIsReturnRID = 'N' ,           -- char(1)
 												@pErrCode = @pErrCode OUTPUT , -- int
 												@pErrMsg = @pErrMsg OUTPUT     -- nvarchar(200)
@@ -300,7 +299,7 @@ BEGIN
             ROLLBACK;
 			        
         -- Write Log
-  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @sErrorMessage, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+  		EXEC spa.WriteErrorLog @sMainCompNo, @sMainCompNo, 'DB', 'ERROR', @sProcedureName, @sErrorMessage, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
 		END
 		ELSE
 				THROW

@@ -18,9 +18,3 @@ CREATE TABLE [dbo].[CreditControlExt]
 GO
 ALTER TABLE [dbo].[CreditControlExt] ADD CONSTRAINT [PK_CreditControlExt] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'For AppointmentType
- CREDIT - 批額
-ADD      - 加額', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlExt', 'COLUMN', N'ContentType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'SPECCOMM  - 特批佣金差, APPOINTMENT   - 約見 .PENALTY   - 利息問題 ', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlExt', 'COLUMN', N'RecType'
-GO

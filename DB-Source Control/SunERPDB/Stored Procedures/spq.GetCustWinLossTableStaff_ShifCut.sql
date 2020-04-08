@@ -331,7 +331,6 @@ BEGIN
 		        SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
 		        FROM  dbo.PitTranCapital  ptc 
 		        WHERE ptc.RecType='Capital'
-				AND ptc.RecStatus = 'A'
 		        GROUP BY ptc.PitTranRID
 	       ),
 			 ctePitTranSummary AS (
@@ -339,7 +338,6 @@ BEGIN
 		        FROM dbo.PitTran pt WITH (NOLOCK)
 		        LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 		        LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
-				WHERE pt.RecStatus <>'D'
 	        ),	
 				cteWinLoss AS (
 				SELECT pt.RowID ,
@@ -387,7 +385,6 @@ BEGIN
 					AND (@pCageCodeIn = '' OR pt.CageCodeIn = @pCageCodeIn) 	
 					AND pts.RecStatus = 'A'
 					AND ptsms.RecStatus = 'A'
-					AND pt.RecStatus <>'D'
 			) 
 
 			SELECT DISTINCT 		

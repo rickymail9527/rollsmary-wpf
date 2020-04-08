@@ -183,29 +183,14 @@ BEGIN
 			SELECT RowID, wAgentCodeIn, wTranNo, wDate, wShowType, wPeriodCodeIn, wCurrCode FROM RollsMary.arch.vwRollTran WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 			UNION ALL
 			SELECT RowID, wAgentCodeIn, wTranNo, wDate, wShowType, wPeriodCodeIn, wCurrCode FROM RollsMary.dbo.eRollTran WITH (NOLOCK)
-		), 
-		   ctePitTranCapitalAmt AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Capital'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-        ),
-	       ctePitTranLevelAmt AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Leave'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-        ),
-		    cteWinLoss AS (
+		), cteWinLoss AS (
 		SELECT 		
 			cr.AgentCodeIn AS wAgentCodeIn,
 			rt.wTranNo,
 			MAX(ISNULL(pt.CurrCode, 'HKD')) AS wCurrCode,
 			--MAX(l.wTitle) AS wCurrCName,
 			MAX(rt.wDate) AS wDate,
-			SUM(ISNULL(ptl.LeaveAmt,0)-ISNULL(ptc1.CapitalAmt,0)) AS wWinLoss
+			SUM(ptr.Winloss) AS wWinLoss
 		FROM 
 			Customer AS cust WITH (NOLOCK)
 		INNER JOIN
@@ -213,13 +198,9 @@ BEGIN
 		INNER JOIN
 		    PitTranCust ptc ON cust.RowID = ptc.ReferRID
 		INNER JOIN 
-			PitTran pt WITH (NOLOCK)  ON ptc.PitTranRID = pt.RowID 
-		--LEFT JOIN 
-			-- dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-		LEFT JOIN
-		    ctePitTranCapitalAmt ptc1 ON ptc1.PitTranRID = pt.RowID
-		LEFT JOIN
-		    ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
+			PitTran pt WITH (NOLOCK)  ON ptc.PitTranRID = pt.RowID AND pt.RecStatus = 'C'
+		LEFT JOIN 
+			 dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 		--INNER JOIN 
 		--	eRollTranDtl AS rd WITH (NOLOCK)  ON winloss.wRollTranNo = rd.wTranNo AND rd.wAgentCodeIn = cust.wAgentCodeIn		
 		INNER JOIN 
@@ -245,7 +226,6 @@ BEGIN
 				ISNULL(rt.wShowType,'') IN ('','BX','B','BG','E','BE')
 			AND 
 				s.wYear +s.wMonth = @sYearMth
-			AND pt.RecStatus <>'D'
 		GROUP BY 
 			cr.AgentCodeIn, rt.wTranNo
 		)

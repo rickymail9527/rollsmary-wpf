@@ -21,17 +21,18 @@ CREATE PROCEDURE [spq].[GetAgentTel_PitPad]
 AS
 BEGIN
 
-DECLARE @sAgentCodeIn INT = @pAgentCodeIn
-
-SELECT TOP(1)
-eust.wAgentCodeIn AS AgentCodeIn, 
-eust.wTel AS Tel ,
-eust.wDialCode AS DialCode
-FROM Rollsmary.dbo.eUsrSMSTel eust
-WHERE eust.wAgentCodeIn = @sAgentCodeIn
-AND eust.wSMSGrp = 'TEL_GRP_TEL' 
-AND eust.wStatus <> 'T'
-ORDER BY eust.wSeq
+	DECLARE @sAgentCodeIn INT = @pAgentCodeIn
+	
+	SELECT TOP(1)
+		eust.wAgentCodeIn AS AgentCodeIn, 
+		eust.wTel AS Tel ,
+		eust.wDialCode AS DialCode
+	FROM Rollsmary.dbo.eUsrSMSTel eust
+	WHERE 
+		eust.wAgentCodeIn = @sAgentCodeIn
+		AND eust.wSMSGrp = 'TEL_GRP_TEL' 
+		--AND eust.wStatus <> 'T'
+	ORDER BY eust.wSeq
 
 END
 GO

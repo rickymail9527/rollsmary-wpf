@@ -577,7 +577,7 @@ CreditHist會根據外面傳入的CreditAction, CreditActionAmt以及對比db現
 				  UNION ALL 
 				  SELECT wSMSGrp = 'SMS_GRP_PROMO',wOutputType = 'SMS_UO'
 				)
-				INSERT INTO #sDataSet_SyncSMSSet
+				INSERT INTO #sDataSet_SyncSMSSet	
 				SELECT ISNULL(us.RowID,0) AS RowID,ds.AgentCodeIn,st.wOutputType AS OutputType,ISNULL(ap.IsReceivePromoSMS,ISNULL(aplvl.IsReceivePromoSMS,'N')) AS IsReceivePromoSMS,  
 				       (CASE ISNULL(us.wStatus,'') WHEN 'A' THEN 'Y' WHEN 'T' THEN 'N' ELSE '' END) AS UsrSMSGroupSetStatus,
 					   ISNULL(ap.IsReceiveCashCheckInSMS,ISNULL(aplvl.IsReceiveCashCheckInSMS,'N')) AS IsReceiveCashCheckInSMS,
@@ -638,7 +638,7 @@ CreditHist會根據外面傳入的CreditAction, CreditActionAmt以及對比db現
 			  --同步接收公司推廣信息設定到RollsMary
 			   SET @sProcessXml  = (
 			    SELECT ss.RowID, wSMSGrp = 'SMS_GRP_PROMO', ss.AgentCodeIn AS wAgentCodeIn, us.wCustomerRid, ss.OutputType AS wOutputType, 
-				CASE WHEN ss.IsReceivePromoSMS = 'Y' THEN 'A' ELSE 'T' END AS wStatus,RecordState = CASE WHEN ss.RowID = 0 THEN 'I' ELSE 'U' END,
+				CASE WHEN ss.IsReceivePromoSMS = 'Y' THEN 'A' ELSE 'T' END AS wStatus, RecordState = CASE WHEN ss.RowID = 0 THEN 'I' ELSE 'U' END,
 				ISNULL(ss.UpdBy,0) AS wUpdBy, --2020-2-24_14:58:37 spa.SetUsrSMSGroupSet新增了wUpdBy
 				@sNow AS wUpdDt
 				FROM  #sDataSet_SyncSMSSet ss 
@@ -877,12 +877,12 @@ CreditHist會根據外面傳入的CreditAction, CreditActionAmt以及對比db現
 
 			IF EXISTS(SELECT 1 FROM #sDataSet_SyncAssistantContact)
 			BEGIN
-				--DECLARE @sRtnSetAgentIdentity TABLE (
-				--  RowID BIGINT
-				--)
+				DECLARE @sRtnSetAgentIdentity TABLE (
+				  RowID BIGINT
+				)
 			    SET @sProcessXml  = (SELECT *,UpdateType = 'SYNC' FROM  #sDataSet_SyncAssistantContact FOR XML RAW('Record'),ROOT('DataSet'))
-				--INSERT INTO @sRtnSetAgentIdentity(RowID)
-				EXEC [RollsMary].[spa].[SetAgentIdentity] @sProcessXml,@sMainCompNo,'N',NULL,@pErrCode OUTPUT,@pErrMsg OUTPUT
+				INSERT INTO @sRtnSetAgentIdentity(RowID)
+				EXEC [RollsMary].[spa].[SetAgentIdentity] @sProcessXml,@sMainCompNo,NULL,@pErrCode OUTPUT,@pErrMsg OUTPUT
 				IF @pErrCode > 0 BEGIN
 					RAISERROR (@pErrMsg, 16, 1);
 				END

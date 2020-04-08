@@ -35,7 +35,7 @@ BEGIN
 		SELECT 
 			RollTranNo AS wRollTranNo	 
 		FROM 
-			PitTran WITH (NOLOCK) WHERE RowID=@pRowID AND RecStatus <>'D'
+			PitTran WITH (NOLOCK) WHERE RowID=@pRowID
 		GROUP BY 
 			RollTranNo 
 	 ), 
@@ -43,8 +43,7 @@ BEGIN
 		SELECT RowID 
 		FROM PitTran WITH (NOLOCK)
 		WHERE RollTranNo  IN (SELECT RollTranNo FROM cteTranNoLst)
-			AND PitDate <=@pDate 
-			AND RecStatus <>'D'
+			AND PitDate <=@pDate
 	 ), 
 	cteRemarkHist AS (
 		SELECT ptc.UpdDt AS wUpdDt, 
@@ -52,9 +51,8 @@ BEGIN
 			 ptc.Amt AS wAmt, ptc.LeaveAction AS wAction,
 			 ptc.RecType AS wRemarkType
 		FROM PitTranCapital ptc WITH (NOLOCK)
-		WHERE ptc.PitTranRID IN (SELECT RowID FROM cteWinLoss)
-			AND ptc.PitDate IS NULL
-			AND ptc.RecStatus = 'A'
+		WHERE PitTranRID IN (SELECT RowID FROM cteWinLoss)
+			AND PitDate IS NULL
 	
 	),cteTran AS
 	(SELECT e.wUpdDt AS wDateTime, 

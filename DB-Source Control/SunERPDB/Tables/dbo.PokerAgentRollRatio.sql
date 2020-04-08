@@ -80,5 +80,5 @@ END
 GO
 ALTER TABLE [dbo].[PokerAgentRollRatio] ADD CONSTRAINT [PK_PokerAgentRollRatio] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PokerAgentRollCapital_idx01] ON [dbo].[PokerAgentRollRatio] ([PokerAgentRollRID], [RollTypeCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PokerAgentRollCapital_idx01] ON [dbo].[PokerAgentRollRatio] ([PokerAgentRollRID], [RollTypeCode]) ON [OLTP_DFG]
 GO

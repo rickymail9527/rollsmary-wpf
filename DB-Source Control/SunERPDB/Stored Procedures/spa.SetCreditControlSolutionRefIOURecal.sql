@@ -129,10 +129,8 @@ BEGIN
 	-- 1.3 compare old records in dbo.CreditControlSolutionRefIOU
 
 	;WITH cteOldRefIOU AS (
-		SELECT 
-		ROW_NUMBER() OVER (PARTITION BY ccsr.SolutionRID, ccsr.IOURefNo ORDER BY RowID DESC) AS RowNum,
- 		ccsr.RowID,
-		ccsr.IOURefNo, 
+		SELECT ccsr.RowID,
+		ccsr.IOURefNo , 
 		ccsr.SolutionRID
 		FROM dbo.CreditControlSolutionRefIOU ccsr
 		INNER JOIN #sCurrentSolution scs
@@ -146,27 +144,18 @@ BEGIN
 		IOURefNo,
 		RecordState
 	)
-	-- delete any duplicate
-	SELECT
-		cor.RowID,
-		cor.SolutionRID,
-        cor.IOURefNo,                  
-		'D'
-	FROM cteOldRefIOU cor
-	WHERE cor.RowNum <> 1
-	UNION ALL
-	SELECT
+	SELECT 
 		cor.RowID,
 		cor.SolutionRID,
         cor.IOURefNo,                  
 		'D'
 	FROM cteOldRefIOU cor
 	LEFT JOIN #sAgent_IOU sa
-		ON cor.IOURefNo = sa.RefNo AND cor.RowNum = 1
+		ON cor.IOURefNo = sa.RefNo
 	WHERE 
 	sa.RefNo IS NULL
 	UNION ALL
-	SELECT
+	SELECT 
 		0,
 		scs.SolutionRID AS RowID,
         sa.RefNo,
@@ -175,7 +164,7 @@ BEGIN
 	INNER JOIN #sCurrentSolution scs
 		ON sa.AgentCodeIn = scs.AgentCodeIn
 	LEFT JOIN cteOldRefIOU cor
-		ON cor.IOURefNo = sa.RefNo AND cor.RowNum = 1
+		ON cor.IOURefNo = sa.RefNo
 	WHERE 
 	cor.IOURefNo IS NULL
 
@@ -265,7 +254,7 @@ BEGIN
 	END	
 
 
-	SELECT
+	SELECT 
 	RowID,
     SolutionRID,
     IOURefNo,

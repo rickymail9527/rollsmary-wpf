@@ -27,11 +27,10 @@ BEGIN
 	FROM RollsMary.dbo.eRollTranDtl ertd
 	INNER JOIN RollsMary.dbo.eRollTran ert
 		ON ert.wTranNo = ertd.wTranNo
-	LEFT JOIN RollsMary.dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
 	INNER JOIN RollsMary.dbo.eRollTranDtlRatio ertdr
 		ON ertdr.wReferRID = ertd.RowID
 	LEFT JOIN RollsMary.dbo.eIOUTran eit
-		ON eit.wRefNo = ertdi.wIOURefNo
+		ON eit.wRefNo = ertd.wIOURefNo
 	--INNER JOIN dbo.eCustWinLossTran ecwlt
 	--	ON ecwlt.wRollTranNo = ertd.wTranNo
 	WHERE ertd.wTranNo = @pTranNo
@@ -40,5 +39,4 @@ BEGIN
 	ORDER BY ertd.wRollDateTime DESC, ertdr.wRollTypeCode
 
 END
-
 GO

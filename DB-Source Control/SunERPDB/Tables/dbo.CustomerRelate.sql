@@ -11,5 +11,3 @@ ALTER TABLE [dbo].[CustomerRelate] ADD CONSTRAINT [PK_CustomerRelate] PRIMARY KE
 GO
 CREATE NONCLUSTERED INDEX [CustomerRelate_idx01] ON [dbo].[CustomerRelate] ([AgentCodeIn], [RecStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'A / T', 'SCHEMA', N'dbo', 'TABLE', N'CustomerRelate', 'COLUMN', N'RecStatus'
-GO

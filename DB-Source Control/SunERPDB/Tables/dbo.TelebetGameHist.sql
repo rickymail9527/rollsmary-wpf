@@ -14,13 +14,13 @@ CREATE TABLE [dbo].[TelebetGameHist]
 [WinlossAmt] [numeric] (18, 4) NOT NULL,
 [CashChipAmt] [numeric] (18, 4) NOT NULL,
 [NNChipAmt] [numeric] (18, 4) NOT NULL,
-[SwitchZoneCount] [int] NOT NULL CONSTRAINT [DF_TelebetGameHist_SwitchZoneCount] DEFAULT ((1)),
 [RecStatus] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [ImportRID] [bigint] NOT NULL,
 [FundInRID] [bigint] NOT NULL,
 [HasSeat] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_TelebetTranGameHist_HasSeat] DEFAULT ('Y'),
 [UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL
+[UpdDT] [datetime2] NOT NULL,
+[SwitchZoneCount] [int] NOT NULL CONSTRAINT [DF_TelebetGameHist_SwitchZoneCount] DEFAULT ((1))
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -97,15 +97,7 @@ END
 GO
 ALTER TABLE [dbo].[TelebetGameHist] ADD CONSTRAINT [PK_TelebetTranGameHist] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_TelebetGameHist01] ON [dbo].[TelebetGameHist] ([CageCodeIn], [TranDateTime]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_TelebetGameHist01] ON [dbo].[TelebetGameHist] ([CageCodeIn], [TranDateTime]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE UNIQUE NONCLUSTERED INDEX [UI_TelebetGameHist01] ON [dbo].[TelebetGameHist] ([RecStatus], [ImportRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'ms_description', N'SCM 每局的重要活動記錄, 主要由 SCM 同步過來', 'SCHEMA', N'dbo', 'TABLE', N'TelebetGameHist', NULL, NULL
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'FK: TelebetTranDtl.RowID, 最後一次加彩時間, 用來計番當次轉碼的比例', 'SCHEMA', N'dbo', 'TABLE', N'TelebetGameHist', 'COLUMN', N'FundInRID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'N = Normal
-
-C = Cancel', 'SCHEMA', N'dbo', 'TABLE', N'TelebetGameHist', 'COLUMN', N'RecStatus'
+CREATE UNIQUE NONCLUSTERED INDEX [UI_TelebetGameHist01] ON [dbo].[TelebetGameHist] ([RecStatus], [ImportRID]) ON [OLTP_DFG]
 GO

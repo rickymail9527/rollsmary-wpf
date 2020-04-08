@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [util].[SetAgentLabel_POKER] 
+CREATE PROCEDURE [util].[SetAgentLabel_Poker] 
 	/*
 		Gen Agent相關Label 
 

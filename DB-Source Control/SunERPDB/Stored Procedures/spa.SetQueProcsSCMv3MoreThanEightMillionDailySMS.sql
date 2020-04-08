@@ -8,7 +8,6 @@ CREATE PROCEDURE [spa].[SetQueProcsSCMv3MoreThanEightMillionDailySMS] (
 		Remark: R#57609,OP#27408,聯盟E城客上大於800萬日結SMS
 
 		2019-07-03 R#59839,OP#31457 集團每日客下大於800萬日結訊息
-		2019-07-26 新SCM需要發給UE PEOPLE
 
 		exec [spa].[SetQueProcsSCMv3MoreThanEightMillionDailySMS] '2018-11-13', 0, ''
 	*/
@@ -55,29 +54,29 @@ BEGIN
 	BEGIN CATCH
 		DECLARE 
         	@sErrorNum INT, 
-			@sCatchErrorMessage NVARCHAR(4000), 
-			@xstate INT,
-			@sProcedureName VARCHAR(100),
-			@sRtnCodeLog INT,
-			@sErrMessageLog NVARCHAR(4000)
+            @sCatchErrorMessage NVARCHAR(4000), 
+            @xstate INT,
+            @sProcedureName VARCHAR(100),
+            @sRtnCodeLog INT,
+            @sErrMessageLog NVARCHAR(4000)
         
-			SET @sErrorNum = ERROR_NUMBER(); 
-			SET @sCatchErrorMessage = ERROR_MESSAGE(); 
-			SET @xstate = XACT_STATE(); 
-			SET @sProcedureName = OBJECT_NAME(@@PROCID);
+		    SET @sErrorNum = ERROR_NUMBER(); 
+            SET @sCatchErrorMessage = ERROR_MESSAGE(); 
+            SET @xstate = XACT_STATE(); 
+            SET @sProcedureName = OBJECT_NAME(@@PROCID);
 		
-		IF ISNULL(@pErrCode, 0) = 0 BEGIN
+        IF ISNULL(@pErrCode, 0) = 0 BEGIN
         	SET @pErrCode = 999;
-		END
-		SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+        END
+        SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 
 	--   IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
 		--	-- transaction created within this sp
-		--       ROLLBACK;
+	 --       ROLLBACK;
 		--END
 		
 		-- Write Log
   		EXEC spa.WriteErrorLog 10, 10, 'DB', 'ERROR', @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
-	END CATCH
+    END CATCH
 END
 GO

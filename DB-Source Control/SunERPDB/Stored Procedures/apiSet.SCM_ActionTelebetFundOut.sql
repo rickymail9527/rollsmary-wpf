@@ -13,7 +13,6 @@ GO
     @pErrCode		INT = 0 OUTPUT,
     @pErrMsg		NVARCHAR(200) OUTPUT
 /*
---2019-07-19 17:29 新SCM系統要用33的CompNo為default，因为CompNo为34的已經不存在了
 -- Sample Call
  DECLARE @vErrCode		INT = 0, @vErrMsg		NVARCHAR(200)
  EXEC [apiSet].[SCM_ActionTelebetFundOut] 123456, 654321, 100, 10, 0, '', @vErrCode, @vErrMsg
@@ -103,14 +102,8 @@ BEGIN
 				@vXMLSetTelebetTran NVARCHAR(MAX) = '',
 				@vTelebetTranDtlRid BIGINT;
 
-			--2019-07-19 17:29 新SCM系統要用33的CompNo為default，因为CompNo为34的已經不存在了
-			--SET @vXMLSetTelebetTran = CONCAT(N'<DataSet>
-			--	<Record AdmissionID="', @pAdmissionID ,'" ZoneCD="SOL11" WithdrawalCapital="', @vWithdrawalCapital,
-			--	'" WithdrawalWin="', @vWithdrawalWin, '" RefRID="', @pRefRID ,'"/>
-			--</DataSet>');
-
 			SET @vXMLSetTelebetTran = CONCAT(N'<DataSet>
-				<Record AdmissionID="', @pAdmissionID ,'" ZoneCD="SOL6" WithdrawalCapital="', @vWithdrawalCapital,
+				<Record AdmissionID="', @pAdmissionID ,'" ZoneCD="SOL11" WithdrawalCapital="', @vWithdrawalCapital,
 				'" WithdrawalWin="', @vWithdrawalWin, '" RefRID="', @pRefRID ,'"/>
 			</DataSet>');
 

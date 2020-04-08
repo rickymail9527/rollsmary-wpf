@@ -181,32 +181,6 @@ BEGIN
 					apr.RowID = @sRowID
 
 			END
-
-			IF @sRecordState IN ('I', 'U')
-			BEGIN
-				INSERT INTO dbo.ApproverActionLog
-				(
-				    ApproverRID,
-				    GroupType,
-				    UserID,
-				    RecStatus,
-				    UpdDt,
-				    UpdBy,
-				    ApproverType
-				)
-				SELECT
-					RowID,
-					GroupType,
-					UserID,
-					RecStatus,
-					UpdDt,
-					UpdBy,
-					ApproverType
-				FROM
-					dbo.Approver
-				WHERE
-					GroupType = @sGroupType AND UserID = @sUserID
-			END
 			Set @sLoopStart = @sLoopStart + 1
 		END
 

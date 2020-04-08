@@ -32,17 +32,13 @@ BEGIN
 	--*/
 
 	SELECT 
-		mu.RowID, 
+		RowID, 
 		wUsrId AS UsrId, 
 		wRoleCd AS RoleCd, 
-		mu.wCName AS CName, 
+		wCName AS CName, 
 		wName AS UsrName, 
-		wLineGrp AS LineGrp,
-		md.wCode AS DeptCd,
-		md.wCName AS DeptCName
-	FROM RollsMary.dbo.mUsr mu
-	INNER JOIN RollsMary.dbo.mDepartment md
-	ON md.wCode = mu.wDept AND md.wUserLineGrp = mu.wLineGrp
+		wLineGrp AS LineGrp
+	FROM RollsMary.dbo.mUsr mu 
 	WHERE 
 		(mu.wUsrId = @sUsrId OR @sUsrId = '')
 		AND (mu.wCName = @sCName OR @sCName = '')

@@ -9,5 +9,3 @@ CREATE TABLE [dbo].[TelebetCompSet]
 GO
 ALTER TABLE [dbo].[TelebetCompSet] ADD CONSTRAINT [PK_TelebetCompSet_1] PRIMARY KEY CLUSTERED  ([ZoneCD], [CompNo], [CageCodeIn]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'ms_description', N'與SCM 對於場館的參照', 'SCHEMA', N'dbo', 'TABLE', N'TelebetCompSet', NULL, NULL
-GO

@@ -86,8 +86,7 @@ BEGIN
 		  'eIOUTran' AS wIOURefTable
 	   FROM RollsMary.dbo.eRollTran AS ert
 	   INNER JOIN RollsMary.dbo.eRollTranDtl AS ertd ON ertd.wTranNo = ert.wTranNo
-	   INNER JOIN RollsMary.dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
-	   INNER JOIN RollsMary.dbo.eIOUTran AS eit ON eit.wRefNo = ertdi.wIOURefNo
+	   INNER JOIN RollsMary.dbo.eIOUTran AS eit ON eit.wRefNo = ertd.wIOURefNo
 	   WHERE (   ISNULL(@pAgentCodeIn, '') = ''
 			   OR ert.wAgentCodeIn = @pAgentCodeIn
 		    )
@@ -96,7 +95,7 @@ BEGIN
 			   )
 		    AND CONVERT(DATE, ert.wOutDateTime) = @pDate
 		    AND ert.wStatus = 'C'
-		    AND eit.wTranType IN ('CIO', 'IO', 'SO','PO')
+		    AND eit.wTranType IN ('CIO', 'IO', 'SO')
 		    AND eit.wCurDateTime >= '2018-01-01' --由2018年1月1日所開MARKER而乎合下列要求計算優惠天期
 	   GROUP BY eit.RowID,
 			  eit.wRefNo
@@ -129,9 +128,8 @@ BEGIN
 	   fir.wIOURefTable
     INTO #sFirstIOURoll
     FROM cteFirstIOURoll AS fir
-	LEFT JOIN RollsMary.dbo.eRollTranDtlIOU AS ertdi ON  ertdi.wIOURefNo = fir.wIOURefNo
-    LEFT JOIN RollsMary.dbo.eRollTranDtl AS ertd2 ON ertd2.RowID = ertdi.wReferRID
-								 
+    LEFT JOIN RollsMary.dbo.eRollTranDtl AS ertd2 ON ertd2.wIOURefNo = fir.wIOURefNo
+								   AND fir.wIOURefTable = 'eIOUTran'
     LEFT JOIN RollsMary.dbo.eRollTran AS ert2 ON ert2.wTranNo = ertd2.wTranNo
 							    AND ert2.wStatus = 'O'
     LEFT JOIN RollsMary.dbo.eSpecialIOUTran AS esit2 ON esit2.wRefNo = fir.wIOURefNo
@@ -142,8 +140,7 @@ BEGIN
 												  AND eincduh.wIOURefTable = fir.wIOURefTable
     WHERE ert2.RowID IS NULL
 		AND ert3.RowID IS NULL
-		AND eincduh.RowID IS NULL
-		AND fir.wIOURefTable = 'eIOUTran';
+		AND eincduh.RowID IS NULL;
 
     WITH cteIOURoll AS
     (
@@ -159,8 +156,7 @@ BEGIN
 		  (eit.wAmount - ISNULL(eit.wTotSetAmt, 0)) AS wPendingAmount
 	   FROM RollsMary.dbo.eRollTran AS ert
 	   INNER JOIN RollsMary.dbo.eRollTranDtl AS ertd ON ertd.wTranNo = ert.wTranNo
-	   INNER JOIN RollsMary.dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
-	   INNER JOIN RollsMary.dbo.eIOUTran AS eit ON eit.wRefNo = ertdi.wIOURefNo
+	   INNER JOIN RollsMary.dbo.eIOUTran AS eit ON eit.wRefNo = ertd.wIOURefNo
 	   INNER JOIN #sFirstIOURoll AS fir ON fir.wInDateTime = ert.wInDateTime
 								    AND fir.wIOURefRid = eit.RowID
 								    AND fir.wIOURefTable = 'eIOUTran'
@@ -172,7 +168,7 @@ BEGIN
 			   )
 		    AND CONVERT(DATE, ert.wOutDateTime) = @pDate
 		    AND ert.wStatus = 'C'
-		    AND eit.wTranType IN ('CIO', 'IO', 'SO','PO')
+		    AND eit.wTranType IN ('CIO', 'IO', 'SO')
 	   UNION
 	   SELECT
 		  esit.wCompNo,
@@ -594,7 +590,6 @@ BEGIN
 	   DROP TABLE #sIOURoll;
 
 END;
-
 
 
 

@@ -1694,19 +1694,28 @@ BEGIN
 			DECLARE 
 				@sSunAppsPermissions XML,
 				@sPermissionNames VARCHAR(1000),
+				@sSpName VARCHAR(50) = 'spa.WriteApiLog',
+				@sSpParam NVARCHAR(MAX),
+				@sCurrDateTime DATETIME2 = dbo.fnUTC8Now(),
+				@sMainCompNo INT = @pMainCompNo,
+				@sUserId BIGINT,
+
 				@sSyncUrl AS nvarchar(3000),
 				@sSunAppsPermissionDataStr AS NVARCHAR(max) = '',
+				@sQueProcsRowID BIGINT,
 				@sQueryStr VARCHAR(500),
-				@sApiName VARCHAR(50) = 'SUNAppAuthPermission';
+				@sApiName VARCHAR(50) = 'SetSunAppsPermission';
 
 			SELECT
 				@sSunAppsPermissions = aaft.SunAppsPermissionXML
 			FROM dbo.AgentAccFormTran aaft
 			WHERE aaft.RowID = @pRowID
+
 			
 			SELECT TOP (1)	 		  
 				@sPermissionNames = T.tmp.value('@PermissionNames', 'VARCHAR(1000)')
 			FROM @sSunAppsPermissions.nodes('/DataSet/Record') T(tmp)
+				
 			
 			SELECT 
 				@sSyncUrl = mst.wValue
@@ -1715,27 +1724,59 @@ BEGIN
 
 			SET @sQueryStr = @sSyncUrl + 'SetPermissions' -- http://10.0.8.61:8888/suncitygroup/apiSunApps/SetPermissions as of 06/12/2019 (DEV)
 
-			SET @sSunAppsPermissionDataStr = N'{"Agent_CodeIn":"' + @sNewAgentCodeIn + N'", "permissionNames":"' + @sPermissionNames + N'"}'
+			SET @sSunAppsPermissionDataStr = N'{"agentcodein":' + @sNewAgentCodeIn + N', "permissionNames":' + @sPermissionNames + N'}'
 
-			EXEC RollsMary.spa.WriteApiLog	@pCompNo = @pMainCompNo,                       -- int
-											@pApiName = @sApiName,                     -- varchar(50)
-											@pQueryStr = @sQueryStr ,                   -- nvarchar(max)
-											@pPostData = @sSunAppsPermissionDataStr,                   -- nvarchar(max)
-											@pTranType = 'O',                    -- varchar(1)
-											@pSrc = 'RollsMary',                         -- varchar(10)
-											@pResponse = N'',                   -- nvarchar(max)
-											@pFailCnt = 0,                      -- int
-											@pReferRID = 0,                     -- bigint
-											@pStatus = 'O',                      -- varchar(1)
-											@pActionDt = NULL, -- datetime2(7)
-											@pType = '',                        -- varchar(10)
-											@pRtnCode = @pErrCode OUTPUT,       -- int
-											@pErrMsg = @pErrMsg OUTPUT          -- nvarchar(2000)
+			SELECT TOP (1)
+				@sUserId = mu.RowID
+            FROM RollsMary.dbo.mUsr mu
+            WHERE mu.wUsrId = 'SYSTEM';
+			 
 
-			IF @pErrCode > 0
-			BEGIN
-				RAISERROR(@pErrMsg, 16, 1);
-			END;
+			 -- set sp param
+			 SET @sSpParam = '@pCompNo=' + CONVERT(VARCHAR(4), @sMainCompNo)
+                        + ', @pApiName=''' + @sApiName + ''''
+						+ ', @pQueryStr=''' + @sQueryStr + ''''
+                        + ', @pPostData=''' + @sSunAppsPermissionDataStr + ''''
+                        + ', @pTranType=''O'''
+                        + ', @pSrc=''ROLIPAD'''
+                        + ', @pResponse=N'''''
+                        + ', @pFailCnt=' + CONVERT(VARCHAR(1), 0)
+						+ ', @pReferRID=' + @sNewAgentCodeIn
+						+ ', @pStatus=''O'''
+						+ ', @pActionDt=NULL'
+						+ ', @pType='''''
+                        + ', @pRtnCode=@pErrCode OUTPUT'
+                        + ', @pErrMsg=@pErrMsg OUTPUT';	
+
+
+			EXEC RollsMary.spa.GetRowID @sMainCompNo, 'eQueProcs', @sQueProcsRowID OUTPUT;
+
+			INSERT INTO RollsMary.dbo.eQueProcs
+            (	
+				RowID ,
+                wCompNo ,
+                wProcsType ,
+                wSpName ,
+                wSpParam ,
+                wStatus ,
+                wCrtBy ,
+                wCrtDt ,
+                wUpdBy ,
+                wUpdDt
+            )
+            VALUES  
+			(  
+				@sQueProcsRowID,
+				@sMainCompNo,
+				'SETSUNAPPSPERMISSION',
+				@sSpName,
+				@sSpParam,
+				'O',
+				@sUserId,
+				@sCurrDateTime,
+				NULL ,
+				@sCurrDateTime
+			);
 		END
 
 		------------------------------------------------------------------------------------------------------------------------------------------
@@ -2404,4 +2445,27 @@ BEGIN
         DROP TABLE #sAgentTelSMSCol;
 
 END
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 GO

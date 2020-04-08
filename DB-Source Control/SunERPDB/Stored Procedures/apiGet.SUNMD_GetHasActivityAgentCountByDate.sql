@@ -99,7 +99,6 @@ BEGIN
 		ON ert.wTranNo = pt.RollTranNo
 	WHERE --2018-02-02修改日期范圍, 條數同當天有關都要show(需求from Terry)
 		(((CAST(pt.CheckInDT AS DATE) >= @pFmDate AND CAST(pt.CheckInDT AS DATE) <= @pToDate) OR (CAST(pt.CheckOutDT AS DATE) >= @pFmDate AND CAST(pt.CheckOutDT AS DATE) <= @pToDate))) 
-		AND pt.RecStatus <> 'D'
 		--CAST(ecwlt.wRealStartTime AS DATE) >= @pFmDate
 		--AND CAST(ISNULL(ecwlt.wRealEndTime, GETDATE()) AS DATE) <= @pToDate
 --	GROUP BY ecwlt.wRelateCustWLTranRID
@@ -113,16 +112,14 @@ BEGIN
 		MAX(pt.CheckOutDT) AS wRealEndTime,
 		MAX(pt.RollTranNo) AS wRollTranNo,
 		MAX(pt.CurrCode) AS wCurrCode,
-		MAX((CASE WHEN ptc.CustType IN ('OWNER','AUTH','BOSS') THEN ma.wCName WHEN ptc.CustType = 'CUST' THEN ct.CustName WHEN ptc.CustType  ='TELBCUST' THEN mcust.wTelbCustomerID ELSE ptc.CustName END)) AS wCustName,
+		MAX(ISNULL(ma.wCName, ISNULL(ct.CustName,ptc.CustName)))  AS wCustName,
 		MAX(pt.AgentType) AS wAgentType
 	INTO #sTempCustWinLossList
 	FROM RollsMary.dbo.eRollTran ert
 	INNER JOIN dbo.PitTran pt ON ert.wTranNo = pt.RollTranNo
-	--LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
-	LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'
+	INNER JOIN dbo.PitTranCust ptc ON ptc.PitTranRID=pt.RowID
 	LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
 	LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
-	LEFT JOIN RollsMary.dbo.mCustomer AS mcust ON ptc.ReferRID = mcust.RowID AND ptc.CustType = 'TELBCUST'
 	--	INNER JOIN RollsMary.dbo.eCustWinLossTran ecwlt
 		
 	INNER JOIN @sTmpDateList stdl
@@ -135,7 +132,6 @@ BEGIN
 		(((CAST(pt.CheckInDT AS DATE) >= @pFmDate AND CAST(pt.CheckInDT AS DATE) <= @pToDate) OR (CAST(pt.CheckOutDT AS DATE) >= @pFmDate AND CAST(pt.CheckOutDT AS DATE) <= @pToDate))) 
 	   --CAST(ecwlt.wRealStartTime AS DATE) >= @pFmDate AND CAST(ISNULL(ecwlt.wRealEndTime, GETDATE()) AS DATE) <= @pToDate
 		AND rcwltrl.wRelateCustWLTranRID IS NULL
-		AND pt.RecStatus <>'D'
 	GROUP BY cal.wAgentCodeIn,
 		pt.RowID,
 		stdl.wDate
@@ -159,7 +155,6 @@ BEGIN
 			ON  pt.RowID  = ccl.wRelateCustWLTranRID
 		INNER JOIN cteCustWinLossTotalSum ccwlts
 			ON ccwlts.wRelateCustWLTranRID = ccl.wRelateCustWLTranRID
-		WHERE pt.RecStatus <>'D'
 		GROUP BY ccl.wRelateCustWLTranRID
 	)
 	SELECT ccwl.wRelateCustWLTranRID,
@@ -176,11 +171,8 @@ BEGIN
 			(
 				ptc.RecType = 'CAPITAL'
 				AND ptc.IsAddCapital = 'Y'
-				AND ptc.RecStatus = 'A'
 				)
-			OR (ptc.RecType = 'LEAVE'
-			AND ptc.RecStatus = 'A'
-			)
+			OR (ptc.RecType = 'LEAVE')
 			)
 	GROUP BY ccwl.wRelateCustWLTranRID,
 		ptc.SeqNo,
@@ -220,39 +212,21 @@ BEGIN
 		FROM #sTempCustWinLossList ecwlt
 		INNER JOIN RollsMary.dbo.eRollTran ert ON ert.wTranNo = ecwlt.wRollTranNo
 		INNER JOIN dbo.PitTran pt ON pt.RollTranNo = ert.wTranNo
-		WHERE pt.RecStatus <>'D'
 		--INNER JOIN RollsMary.dbo.eCustWinLossTran cwlt ON cwlt.wRollTranNo = ert.wTranNo
 		GROUP BY ecwlt.wRelateCustWLTranRID
 	), cteCustList AS (
 		SELECT ccwlds.wRelateCustWLTranRID 
 		FROM #sTempCustWinLossList ccwlds
 		GROUP BY ccwlds.wRelateCustWLTranRID
-	),  ctePitTranCapitalAmt AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Capital'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-   ),
-	ctePitTranLevelAmt AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Leave'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-   ),
-	cteCustWinLoss AS (
+	), cteCustWinLoss AS (
 		SELECT ccl.wRelateCustWLTranRID,
-			SUM(ISNULL(ptl.LeaveAmt,0)-ISNULL(ptc.CapitalAmt,0)) AS wWinLoss,
+			SUM(ptr.WinLoss) AS wWinLoss,
 			SUM(CASE WHEN pt.PitDate = ccwlts.wLastDate THEN ptr.Rolling ELSE 0 END) AS wRollingAmt
 		FROM cteCustList ccl
 		INNER JOIN cteCustWinLossTotalSum ccwlts
 			ON ccwlts.wRelateCustWLTranRID = ccl.wRelateCustWLTranRID
 		INNER JOIN  dbo.PitTran pt	ON pt.RowID  = ccl.wRelateCustWLTranRID
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-		LEFT JOIN ctePitTranCapitalAmt ptc ON ptc.PitTranRID = pt.RowID 
-		LEFT JOIN ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
-		WHERE pt.RecStatus <>'D'
 		GROUP BY ccl.wRelateCustWLTranRID
 	), cteCustCapital AS (
 		SELECT scwlr.wRelateCustWLTranRID, SUM(scwlr.wAmt) AS wCapital

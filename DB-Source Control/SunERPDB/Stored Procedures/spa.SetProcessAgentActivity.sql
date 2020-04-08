@@ -53,7 +53,6 @@ BEGIN
 		@sUpdDt DATETIME2(7),
 		@sRecStatus VARCHAR(20),
 		@sShowStatus VARCHAR(20),
-		@sLastUpdDt DATETIME2(7) =  dbo.fnUTC8Now(),
 		@sRecordState CHAR(1)
 
 	CREATE TABLE #tmpAgentActivity(
@@ -75,7 +74,6 @@ BEGIN
 		UpdDt DATETIME2(7),
 		RecStatus VARCHAR(20),
 		ShowStatus VARCHAR(20),
-		LastUpdDt DATETIME2(7),
 		RecordState CHAR(1)
 	)
 			
@@ -298,7 +296,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -320,7 +317,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							 SYSDATETIME(), -- UpdDt - datetime2(7)
 						    'D'             -- RecordState - char(1)
 					    )
 					END
@@ -367,7 +363,6 @@ BEGIN
 					    UpdDt,
 					    RecStatus,
 					    ShowStatus,
-						LastUpdDt,
 					    RecordState
 					)
 					VALUES
@@ -390,7 +385,6 @@ BEGIN
 					    @sUpdDt,
 					    @sRecStatus,
 					    @sShowStatus,
-						@sLastUpdDt,
 					    'I'
 					 )
 				END
@@ -465,7 +459,6 @@ BEGIN
 					    UpdDt,
 					    RecStatus,
 					    ShowStatus,
-						LastUpdDt,
 					    RecordState
 					)
 					VALUES
@@ -488,7 +481,6 @@ BEGIN
 					    @sUpdDt,
 					    @sRecStatus,
 					    @sShowStatus,
-						@sLastUpdDt,
 					    'I'
 					 )
 				END
@@ -530,7 +522,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -552,7 +543,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(), -- UpdDt - datetime2(7)
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -710,7 +700,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -732,7 +721,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(), 
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -854,7 +842,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -876,7 +863,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(), 
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -1042,7 +1028,7 @@ BEGIN
 					開始時間: 2019-11-17 20:46 UTC+8{StartDateTime}\n
 					離台時間: 2019-11-17 20:46 UTC+8{EndDateTime}\n
 					經手人: 26010011{UpdByID}\n 
-					跟進紅別\人員:貴賓服務及客戶關係發展部 - 澳門X - 陳大文(主){Follower}
+					跟進組別\人員:貴賓服務及客戶關係發展部 - 澳門X - 陳大文(主){Follower}
 					*/
 					DECLARE @GAMING_BACCARAT_CheckStatus NVARCHAR(10),
 							@GAMING_BACCARAT_CompName NVARCHAR(100),
@@ -1101,7 +1087,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -1123,7 +1108,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 					END
@@ -1223,7 +1207,7 @@ BEGIN
 					N'開始時間: ' +  ISNULL(@GAMING_BACCARAT_StartDateTime,'') + '\n' + 
 					(CASE WHEN ISNULL(@GAMING_BACCARAT_CheckOutPitDate,'') <> '' THEN N'離台時間: ' +  ISNULL(@GAMING_BACCARAT_EndDateTime,'') + '\n' ELSE '' END) + 
 					N'經手人: ' +  ISNULL(@GAMING_BACCARAT_UpdByID,'') + '\n' +  
-					(CASE WHEN ISNULL(@GAMING_BACCARAT_Follower,'') <> '' THEN N'跟進紅別\人員: ' +  ISNULL(@GAMING_BACCARAT_Follower,'') ELSE '' END) +
+					(CASE WHEN ISNULL(@GAMING_BACCARAT_Follower,'') <> '' THEN N'跟進組別\人員: ' +  ISNULL(@GAMING_BACCARAT_Follower,'') ELSE '' END) +
 					''
 
 					INSERT INTO #tmpAgentActivity
@@ -1246,7 +1230,6 @@ BEGIN
 					    UpdDt,
 					    RecStatus,
 					    ShowStatus,
-						LastUpdDt,
 					    RecordState
 					)
 					VALUES
@@ -1269,7 +1252,6 @@ BEGIN
 					    @sUpdDt,
 					    @sRecStatus,
 					    @sShowStatus,
-						@sLastUpdDt,
 					    'I'
 					 )
 
@@ -1371,7 +1353,6 @@ BEGIN
 					    UpdDt,
 					    RecStatus,
 					    ShowStatus,
-						LastUpdDt,
 					    RecordState
 					)
 					VALUES
@@ -1393,7 +1374,6 @@ BEGIN
 					    SYSDATETIME(), -- UpdDt - datetime2(7)
 					    '',            -- RecStatus - varchar(20)
 					    '',            -- ShowStatus - varchar(20)
-						SYSDATETIME(),
 					    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -1518,7 +1498,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -1540,7 +1519,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -1616,7 +1594,7 @@ BEGIN
 						@sUpdDt = ec.wUpdDt,
 						@sCrtTimestamp = ec.wCrtDt,
 						@sRecStatus = ec.wStatus,
-						@sShowStatus = (CASE WHEN ec.wComplaintStatus IN ('PLANNING') THEN 'PLANNING'
+						@sShowStatus = (CASE WHEN ec.wComplaintStatus IN ('UNTREATED') THEN 'PLANNING'
 												WHEN ec.wComplaintStatus IN ('PROGRESS') THEN 'INPROGRESS'
 												WHEN ec.wComplaintStatus IN ('CANCEL') THEN 'CANCEL'
 												ELSE 'CLOSED' END)
@@ -1691,7 +1669,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -1713,7 +1690,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -1962,7 +1938,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -1984,7 +1959,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -1995,8 +1969,8 @@ BEGIN
 							   elod.wArrivedSeqNo
 						FROM  RollsMary.dbo.eLimoOrder elo
 						INNER JOIN RollsMary.dbo.eLimoOrderDtl elod ON elod.wLimoOrderRid = elo.RowID
-						LEFT JOIN limoDb.limo.[Checkpoint] AS c ON c.checkpointTitle = elod.wCheckpointTitle
-						LEFT JOIN limoDb.limo.Translation AS t ON t.translateId = c.translateNameId
+						LEFT JOIN LSLimo.limoDb.limo.[Checkpoint] AS c ON c.checkpointTitle = elod.wCheckpointTitle
+						LEFT JOIN LSLimo.limoDb.limo.Translation AS t ON t.translateId = c.translateNameId
 						WHERE elo.RowID=@sRefRID
 				),cteLimoRoute AS (	
 						SELECT e.RowID, e.wArrivedSeqNo,wCheckpointTitle, CONVERT(NVARCHAR(500), e.wCheckpointTitle) AS wRoute
@@ -2035,12 +2009,12 @@ BEGIN
 							 od.fxCd AS fxCd
 					INTO #tmpBOOKING_LIMO
 					FROM RollsMary.dbo.eLimoOrder elo
-					INNER JOIN limoDb.limo.[Order] AS od ON elo.wOrderID=od.orderId
+					INNER JOIN LSLimo.limoDb.limo.[Order] AS od ON elo.wOrderID=od.orderId
 					LEFT JOIN cteLimoRouteUpdate elru ON elru.RowID=elo.RowID
-					LEFT JOIN limoDb.limo.[User] AS mu ON elo.wUpdBy = mu.userId
+					LEFT JOIN LSLimo.limoDb.limo.[User] AS mu ON elo.wUpdBy = mu.userId
 					LEFT JOIN crm.dbo.mLookUp mlpm ON mlpm.wCode=od.paymentMethod AND mlpm.wLangCd=@sLangCd AND mlpm.wType='PAYMENT_TYPE'
-					LEFT JOIN limoDb.limo.Domain AS d ON d.domainName = elo.wDomainCd
-					LEFT JOIN limoDb.limo.Translation AS dt ON dt.translateId = d.translateNameId
+					LEFT JOIN LSLimo.limoDb.limo.Domain AS d ON d.domainName = elo.wDomainCd
+					LEFT JOIN LSLimo.limoDb.limo.Translation AS dt ON dt.translateId = d.translateNameId
 					WHERE elo.RowID=@sRefRID
 
 				
@@ -2189,7 +2163,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -2211,7 +2184,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -2448,7 +2420,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -2470,7 +2441,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -2600,7 +2570,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -2622,7 +2591,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							 SYSDATETIME(), 
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -2740,7 +2708,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -2762,7 +2729,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							 SYSDATETIME(), 
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -2926,7 +2892,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -2948,7 +2913,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							 SYSDATETIME(), 
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -3069,7 +3033,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -3091,7 +3054,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -3250,7 +3212,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -3272,7 +3233,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -3402,7 +3362,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -3424,7 +3383,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -3541,7 +3499,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -3563,7 +3520,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -3695,7 +3651,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -3717,7 +3672,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -3844,7 +3798,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -3866,7 +3819,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -3986,7 +3938,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -4008,7 +3959,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -4056,7 +4006,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -4078,7 +4027,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -4130,7 +4078,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						SELECT aa.RowID,             -- RowID - bigint
@@ -4151,7 +4098,6 @@ BEGIN
 								SYSDATETIME(), -- UpdDt - datetime2(7)
 								'',            -- RecStatus - varchar(20)
 								'',            -- ShowStatus - varchar(20)
-								SYSDATETIME(),
 								'D'             -- RecordState - char(1)
 					    FROM SUNERP_Warehouse.dbo.AgentActivity AS aa
 						inner JOIN crm.dbo.eContactTranParticipant ectp ON  ectp.RowID = aa.RefRID AND ectp.wContactTranRid=@pRefRowID 
@@ -4297,7 +4243,6 @@ BEGIN
 					    UpdDt,
 					    RecStatus,
 					    ShowStatus,
-						LastUpdDt,
 					    RecordState
 					)
 					SELECT 
@@ -4319,7 +4264,6 @@ BEGIN
 					    @sUpdDt,
 					    @sRecStatus,
 					    @sShowStatus,
-						@sLastUpdDt,
 					    'I'
 					 FROM crm.dbo.eContactTran ect 
 					 INNER JOIN crm.dbo.eContactTranParticipant ectp ON ectp.wContactTranRid=ect.RowID
@@ -4387,7 +4331,6 @@ BEGIN
 						    UpdDt,
 						    RecStatus,
 						    ShowStatus,
-							LastUpdDt,
 						    RecordState
 						)
 						VALUES
@@ -4409,7 +4352,6 @@ BEGIN
 						    SYSDATETIME(), -- UpdDt - datetime2(7)
 						    '',            -- RecStatus - varchar(20)
 						    '',            -- ShowStatus - varchar(20)
-							SYSDATETIME(),
 						    'D'             -- RecordState - char(1)
 					    )
 				END
@@ -4525,7 +4467,6 @@ BEGIN
 				    UpdDt,
 				    RecStatus,
 				    ShowStatus,
-					LastUpdDt,
 				    RecordState
 				)
 				VALUES
@@ -4547,7 +4488,6 @@ BEGIN
 					@sUpdDt ,
 					@sRecStatus ,
 					@sShowStatus ,
-					@sLastUpdDt,
 					'I' 
 				 )
 			END
@@ -4572,7 +4512,6 @@ BEGIN
 				    UpdDt,
 				    RecStatus,
 				    ShowStatus,
-					LastUpdDt,
 				    RecordState
 				FROM #tmpAgentActivity AS taa
 				FOR JSON PATH

@@ -77,14 +77,12 @@ AS
 			   mc.wCageCodeIn AS CageCodeIn,
 			   mc.wCName AS CageCName,
 			   mcomp.wCompNo AS  CompNo,
-			   mcomp.wCName AS CompName,
-			   par.UpdDT
-		FROM ctePokerAgentRoll ctepar
-		INNER JOIN dbo.PokerAgentRoll par ON par.RowID=ctepar.PokerAgentRollRID
-		LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn=par.AgentCodeIn
-		left JOIN RollsMary.dbo.mcage mc ON mc.wCageCodeIn=par.CageCodeIn	
-		left JOIN RollsMary.dbo.mCompany mcomp ON mcomp.wCompNo=mc.wCompNo
-		ORDER BY mc.wCName
+			   mcomp.wCName AS CompName			   			   		
+		 FROM ctePokerAgentRoll ctepar
+		 INNER JOIN dbo.PokerAgentRoll par ON par.RowID=ctepar.PokerAgentRollRID
+		 LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn=par.AgentCodeIn
+		  left JOIN RollsMary.dbo.mcage mc ON mc.wCageCodeIn=par.CageCodeIn	
+		  left JOIN RollsMary.dbo.mCompany mcomp ON mcomp.wCompNo=mc.wCompNo
 		 
 				
 

@@ -72,7 +72,7 @@ BEGIN
 		c.wGrpTotAmt_Cash AS Balance,				-- 結餘
 		comp.wCompNo AS CompNo,					-- 公司No.
 		comp.wCName AS CompCName,		-- 公司
-		c.wUpdBy AS  UpdBy,
+		c.wUpdBy  AS  UpdBy,
 		u.wCName AS UpdByCName,		-- 經手人
 		c.wRemark AS Remark  --備註  2019-07-03
 	FROM 

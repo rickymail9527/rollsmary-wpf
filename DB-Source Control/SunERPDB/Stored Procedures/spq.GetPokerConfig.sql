@@ -21,7 +21,7 @@ AS
 		 FROM dbo.LookUpLang
 		 WHERE (RecType=@pRecType OR ISNULL(@pRecType,'')='') AND 
 			   (RecCode=@pRecCode OR ISNULL(@pRecCode,'')='') AND
-                (Lang=@pLang OR ISNULL(@pLang,'')='')  AND RecStatus='A'
+                (Lang=@pLang OR ISNULL(@pLang,'')='') 
 						
     END;
 

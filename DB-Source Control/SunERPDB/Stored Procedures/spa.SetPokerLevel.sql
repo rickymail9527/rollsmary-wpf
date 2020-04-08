@@ -204,25 +204,25 @@ BEGIN
 			
 
                 UPDATE pl	
-                SET pl.AgentCodeIn=ISNULL(tmp.AgentCodeIn, pl.AgentCodeIn),
-					pl.RecExp=ISNULL(tmp.RecExp, pl.RecExp),
-					pl.RecLevel=ISNULL(tmp.RecLevel, pl.RecLevel),
-					pl.Ranking=ISNULL(tmp.Ranking, pl.Ranking),
-					pl.LastRank=ISNULL(tmp.LastRank, pl.LastRank),
-					pl.TotalGame=ISNULL(tmp.TotalGame, pl.TotalGame),
-					pl.TotalCompetition=ISNULL(tmp.TotalCompetition, pl.TotalCompetition),
-					pl.TotalWin=ISNULL(tmp.TotalWin, pl.TotalWin),
-					pl.TotalLoss=ISNULL(tmp.TotalLoss, pl.TotalLoss),
-					pl.VPIP=ISNULL(tmp.VPIP, pl.VPIP),
-					pl.PFR=ISNULL(tmp.PFR, pl.PFR),
-					pl.AG=ISNULL(tmp.AG, pl.AG),
-					pl.AvgBetUnit=ISNULL(tmp.AvgBetUnit, pl.AvgBetUnit),
-					pl.AvgEngagedTime=ISNULL(tmp.AvgEngagedTime, pl.AvgEngagedTime),
-					pl.MedalsNum=ISNULL(tmp.MedalsNum, pl.MedalsNum),
-					pl.UpdBy=ISNULL(tmp.UpdBy, pl.UpdBy),
-					pl.UpdDT=ISNULL(tmp.UpdDT, SYSDATETIME()),
+                SET pl.AgentCodeIn=tmp.AgentCodeIn,
+					pl.RecExp=tmp.RecExp,
+					pl.RecLevel=tmp.RecLevel,
+					pl.Ranking=tmp.Ranking,
+					pl.LastRank=tmp.LastRank,
+					pl.TotalGame=tmp.TotalGame,
+					pl.TotalCompetition=tmp.TotalCompetition,
+					pl.TotalWin=tmp.TotalWin,
+					pl.TotalLoss=tmp.TotalLoss,
+					pl.VPIP=tmp.VPIP,
+					pl.PFR=tmp.PFR,
+					pl.AG=tmp.AG,
+					pl.AvgBetUnit=tmp.AvgBetUnit,
+					pl.AvgEngagedTime=tmp.AvgEngagedTime,
+					pl.MedalsNum=tmp.MedalsNum,
+					pl.UpdBy=tmp.UpdBy,
+					pl.UpdDT=tmp.UpdDT,
 					pl.CrtBy=tmp.CrtBy,
-					pl.CrtTimestamp=ISNULL(tmp.CrtTimestamp, pl.CrtTimestamp)
+					pl.CrtTimestamp=tmp.CrtTimestamp
                 FROM dbo.PokerLevel                AS pl
                 INNER JOIN @vDataSet_SetPokerLevel AS tmp
                     ON tmp.RowNum = @sLoopStart

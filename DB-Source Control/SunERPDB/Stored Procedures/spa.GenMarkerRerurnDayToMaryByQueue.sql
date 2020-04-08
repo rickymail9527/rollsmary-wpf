@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROC [spa].[GenMarkerRerurnDayToMaryByQueue](
    /*
-      版面: job - 同步回M數期至RollsMary罰息設定(Queue 处理)  OP#32369
+      版面: job - 同步回M數期至RollsMary罰息設定(Queue 处理)
 
 		DECLARE   @pErrCode INT = 0 ,
 					@pErrMsg NVARCHAR(200);
@@ -34,14 +34,12 @@ BEGIN
     SELECT  @pErrCode = 0 ,
             @pErrMsg = '';
 	  
-	SELECT RowNum = ROW_NUMBER() OVER ( ORDER BY AgentCodeIn),RowID = CONVERT(BIGINT,0),AgentCodeIn,SpParam = CONVERT(VARCHAR(MAX),'') 
+	SELECT RowNum = ROW_NUMBER() OVER ( ORDER BY aps.AgentCodeIn),RowID = CONVERT(BIGINT,0),aps.AgentCodeIn,SpParam = CONVERT(VARCHAR(MAX),'') 
 	INTO #sData_GenMarkerRerurnDayToMaryByQueue   
-	FROM (
-	        SELECT CASE WHEN ProfileTranType = 'D' THEN cs.AgentCodeIn ELSE ma.wUpLvlAgentCodeIn END AS AgentCodeIn
-			FROM SUNERP.dbo.AgentProfileConditionSet  cs
-			LEFT JOIN  RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn =  cs.AgentCodeIn
-			WHERE  RecStatus = 'A' 
-	 ) AS data GROUP BY AgentCodeIn
+	FROM Rollsmary.dbo.mAgentBal mab
+	INNER JOIN dbo.AgentProfileSet aps ON aps.AgentCodeIn = mab.wAgentCodeIn
+	WHERE (mab.wCapitalAmt > 0 OR mab.wForeignCapitalAmt > 0) AND
+			aps.EnableAppsSetting = 'Y'
 	  
 	BEGIN TRY
 		IF EXISTS(SELECT 1 FROM #sData_GenMarkerRerurnDayToMaryByQueue)

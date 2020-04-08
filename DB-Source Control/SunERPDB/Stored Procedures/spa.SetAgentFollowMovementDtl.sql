@@ -26,7 +26,7 @@ AS
                 @sRecordCount    INT          = 0 ,
                 @sRuningIndex    INT          = 1 ,
                 @sRowID          BIGINT       = 0 ,
-                @sNow            DATETIME2(7) = GETDATE();
+                @sNow            DATETIME2(7) = dbo.fnUTC8Now();
 
         DECLARE @vAgentFollowMovementDtl_DataSet TABLE(
             RowNum                  INT,

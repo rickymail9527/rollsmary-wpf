@@ -15,15 +15,3 @@ CREATE TABLE [dbo].[AgentProfileCustCredit]
 GO
 ALTER TABLE [dbo].[AgentProfileCustCredit] ADD CONSTRAINT [PK_AgentProfileCustCredit] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'代理', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCustCredit', 'COLUMN', N'AgentCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'客人借款批額', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCustCredit', 'COLUMN', N'CustCreditAmount'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'客人 Customer.RowID', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCustCredit', 'COLUMN', N'CustomerRID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'批額期限', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCustCredit', 'COLUMN', N'ExpiryDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'地區', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCustCredit', 'COLUMN', N'LocationGrp'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A/T', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCustCredit', 'COLUMN', N'RecStatus'
-GO

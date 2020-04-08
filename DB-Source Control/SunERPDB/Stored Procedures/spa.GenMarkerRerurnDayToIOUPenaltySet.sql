@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROC [spa].[GenMarkerRerurnDayToIOUPenaltySet](
 /*
-   版面: OP#32369 同步app設定回M數期至RollsMary
+   版面: 同步app設定回M數期至RollsMary
    2019-08-09 更改下線息率取值方式，個人(同地區同貨幣) > 股東(同地區同貨幣) > 個人(同地區)  > 股東(同地區)  > 默認
    2019-08-12 同步時要update同地區其他場館記錄 
 

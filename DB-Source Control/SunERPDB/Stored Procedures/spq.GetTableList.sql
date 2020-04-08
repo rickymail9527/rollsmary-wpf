@@ -50,8 +50,8 @@ BEGIN
 
 	CREATE TABLE #sTableFollowList (
 		TableRID			BIGINT,
-		FollowBy			VARCHAR(500),
-		FollowByCName		NVARCHAR(500)
+		FollowBy			VARCHAR(4000),
+		FollowByCName		NVARCHAR(4000)
 	)
 
 

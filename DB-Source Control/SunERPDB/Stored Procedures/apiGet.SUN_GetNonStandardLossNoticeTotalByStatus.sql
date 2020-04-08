@@ -97,7 +97,7 @@ SET NOCOUNT ON
 			COUNT(1) AS Total
 		FROM
 			[dbo].[NonStandardLossNotice] nsln
-		LEFT JOIN
+		INNER JOIN
 			[RollsMary].[dbo].[mAgent] a
 		ON nsln.AgentCodeIn = a.wAgentCodeIn
 		LEFT JOIN

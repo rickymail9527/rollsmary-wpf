@@ -23,8 +23,6 @@ BEGIN
 		--UNION ALL
 		SELECT ptc.RowID, ptc.PitTranRID as wCustWinLossTranRID, ptc.RecType AS wRemarkType,ptc.LeaveAction AS  wAction, ptc.Amt as wAmt,ptc.AmtType as wAmtType,ptc.SeqNo as wSeqNo,ptc.UpdDT as wUpdDt,ptc.PitDate as wDate,ptc.IsAddCapital as wIsAddCapital,'' as wInputType 
 		FROM PitTranCapital AS ptc WITH (NOLOCK)
-		WHERE ptc.RecStatus = 'A'
-
 	), cteData
 	AS (
 		SELECT [RowID],

@@ -6,9 +6,6 @@ GO
 
 CREATE PROCEDURE [spa].[SetTelebetGameHist]
     (
-	  /*
-		2019-07-19 17:01 新SCM系統用33為default CompNo，因為沒CompNo:34
-	  */
       @pXML XML ,      
 	  @pMainCompNo INT ,
 	  @pTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
@@ -101,11 +98,11 @@ AS
 	ORDER BY T.tmp.value('@TranDateTime', 'DATETIME2(7)')
 
     BEGIN TRY
-		-- 有情況係無 zone code 的, 就睇番佢上一次 fund in 的地方, 如果都仲係無, 就用固定 compNo 33
+		-- 有情況係無 zone code 的, 就睇番佢上一次 fund in 的地方, 如果都仲係無, 就用固定 compNo 34
 		UPDATE
 			t
 		SET
-			t.ZoneCd = ISNULL(tcs.ZoneCD, 'SOL6')
+			t.ZoneCd = ISNULL(tcs.ZoneCD, 'SOL11')
 		FROM
 			#sDataSet_SetelebetGameHist t
 		LEFT JOIN

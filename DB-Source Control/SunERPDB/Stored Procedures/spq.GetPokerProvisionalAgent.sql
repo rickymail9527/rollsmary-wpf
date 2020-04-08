@@ -15,7 +15,7 @@ AS
 			   ppa.AgentCodeIn,
 			   ppa.PokerBetLimitRID,
 			   ppa.ProvisionalDate,
-			   ppa.PokerGameType,
+			   ppa.GameType,
 			   ppa.RecStatus,
 			   ppa.UpdBy,
 			   ppa.UpdDT,
@@ -26,7 +26,6 @@ AS
 		 AND (ppa.PokerBetLimitRID=@pPokerBetLimitRID OR ISNULL(@pPokerBetLimitRID,0)=0)	 
 		
     END;
-
 
 
 GO

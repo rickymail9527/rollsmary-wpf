@@ -4,6 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetProcessPokerNews]
 /*
+	版面: 客人轉碼確認, API
 */
 (
     @pPokerNewsInfoXML			XML,
@@ -81,7 +82,7 @@ BEGIN
         RowID        BIGINT,    
 		PokerNewsRID BIGINT, 
         Lang	     VARCHAR(10),
-		Title	     NVARCHAR(100),
+		Title	     NVARCHAR(10),
 		Subtitle    NVARCHAR(200),
 		Details		 NVARCHAR(MAX),
         IsDefault	 CHAR(1),
@@ -101,10 +102,9 @@ BEGIN
 			#sDataSetPokerNewsGroup
 		FROM OPENXML (@sPokerNewsGroupDocHandle, 'DataSet/Record', 1)
 		WITH (
-		    RowID              BIGINT,
             PokerNewsRID       BIGINT,    
-	     	[Group]            VARCHAR(20), 
-		    RecordState        VARCHAR(1)
+	     	[Group] VARCHAR(20), 
+		    RecordState VARCHAR(1)
 		)
 
 
@@ -168,9 +168,8 @@ BEGIN
 		IF @pPokerNewsGroupInfoXML IS NOT NULL
 		BEGIN
 			SELECT @sPokerNewsGroupXMLStr  = (
-				SELECT RowID,
-				       @sRefRID AS PokerNewsRID,    
-		               [Group] AS [RecGroup], 
+				SELECT @sRefRID AS PokerNewsRID,    
+		               [Group] AS [Group], 
 		               RecordState AS RecordState
 				FROM #sDataSetPokerNewsGroup s
 				FOR XML RAW('Record'),

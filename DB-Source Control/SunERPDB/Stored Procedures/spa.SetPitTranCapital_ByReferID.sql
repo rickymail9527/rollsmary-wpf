@@ -107,12 +107,8 @@ BEGIN
 		UpdBy   BIGINT,
 		UpdDT   datetime2(7),
 		StartDT   datetime2(7),
-		EndDT   datetime2(7),
-		PitStatus CHAR(1),
-		CustNickName NVARCHAR(50), -- added on 10/02/2020
-		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
-		ChangeSeatType CHAR(1) -- added on 18/02/2020	
-			
+		EndDT   datetime2(7)	,
+		PitStatus CHAR(1)		
 		)
 
 	DECLARE @sNewPitTranLog AS TABLE (
@@ -148,10 +144,7 @@ BEGIN
 		UpdDT   datetime2(7),
 		StartDT   datetime2(7),
 		EndDT   datetime2(7),
-		PitStatus CHAR(1),
-		CustNickName NVARCHAR(50), -- added on 10/02/2020
-		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
-		ChangeSeatType CHAR(1) -- added on 18/02/2020			
+		PitStatus CHAR(1)					
 	)
 
 
@@ -406,11 +399,7 @@ BEGIN
 				UpdDT,
 				StartDT,
 				EndDT,
-				PitStatus,
-				CustNickName,
-				CapitalAmt, -- added on 18/02/2020
-				ChangeSeatType -- added on 18/02/2020
-	
+				PitStatus
 			)
 			EXEC spq.GetPitTranForLog @pPitTranRID = @pPitTranRID -- bigint
 		END
@@ -828,23 +817,25 @@ BEGIN
 			)
 			SELECT 
 			cca.PitTranRID,
-			CASE WHEN cca.CapitalAmt_M_Add > 0 THEN ' + ' + CAST(FORMAT(cca.CapitalAmt_M_Add , '0.####') AS VARCHAR(10))  + 'M ' ELSE '' END AS CapitalAmt_MDisplay,
-			CASE WHEN cca.CapitalAmt_C_Add > 0  THEN ' + ' +CAST(FORMAT(cca.CapitalAmt_C_Add , '0.####') AS VARCHAR(10)) + 'C ' ELSE '' END AS CapitalAmt_CDisplay,
-			CASE WHEN cca.CapitalAmt_NN_Add > 0  THEN ' + ' +CAST(FORMAT(cca.CapitalAmt_NN_Add , '0.####') AS VARCHAR(10)) + 'NN ' ELSE ''  END AS CapitalAmt_NNDisplay,
-			CASE WHEN cca.LeaveAmt_M_Add > 0 THEN ' + ' +CAST(FORMAT(cca.LeaveAmt_M_Add , '0.####') AS VARCHAR(10))  + 'M ' ELSE '' END AS LeaveAmt_MDisplay,
-			CASE WHEN cca.LeaveAmt_C_Add > 0  THEN ' + ' +CAST(FORMAT(cca.LeaveAmt_C_Add , '0.####') AS VARCHAR(10))  + 'C ' ELSE ''  END AS LeaveAmt_CDisplay,
-			CASE WHEN cca.LeaveAmt_NN_Add > 0 THEN ' + ' +CAST(FORMAT(cca.LeaveAmt_NN_Add , '0.####') AS VARCHAR(10))  + 'NN ' ELSE '' END AS LeaveAmt_NNDisplay,
-			CASE WHEN cca.CapitalAmt_M_Sub > 0 THEN ' - ' +CAST(FORMAT(cca.CapitalAmt_M_Sub , '0.####') AS VARCHAR(10))  + 'M ' ELSE '' END AS DelCapitalAmt_MDisplay,
-			CASE WHEN cca.CapitalAmt_C_Sub > 0 THEN ' - ' +CAST(FORMAT(cca.CapitalAmt_C_Sub , '0.####') AS VARCHAR(10))  + 'C ' ELSE ''  END AS DelCapitalAmt_CDisplay,
-			CASE WHEN cca.CapitalAmt_NN_Sub > 0 THEN ' - ' +CAST(FORMAT(cca.CapitalAmt_NN_Sub , '0.####') AS VARCHAR(10))  + 'NN ' ELSE ''  END AS DelCapitalAmt_NNDisplay,
-			CASE WHEN cca.LeaveAmt_M_Sub > 0 THEN ' - ' +CAST(FORMAT(cca.LeaveAmt_M_Sub , '0.####') AS VARCHAR(10))  + 'M ' ELSE '' END AS DelLeaveAmt_MDisplay,
-			CASE WHEN cca.LeaveAmt_C_Sub > 0 THEN ' - ' +CAST(FORMAT(cca.LeaveAmt_C_Sub , '0.####') AS VARCHAR(10))  + 'C ' ELSE ''  END AS DelLeaveAmt_CDisplay,
-			CASE WHEN cca.LeaveAmt_NN_Sub > 0 THEN' - ' + CAST(FORMAT(cca.LeaveAmt_NN_Sub , '0.####') AS VARCHAR(10))  + 'NN ' ELSE '' END AS DelLeaveAmt_NNDisplay
+			CASE WHEN cca.CapitalAmt_M_Add > 0 THEN '+ ' + CAST(FORMAT(cca.CapitalAmt_M_Add , '0.####') AS VARCHAR(10))  + 'M ' ELSE '' END AS CapitalAmt_MDisplay,
+			CASE WHEN cca.CapitalAmt_C_Add > 0  THEN '+ ' +CAST(FORMAT(cca.CapitalAmt_C_Add , '0.####') AS VARCHAR(10)) + 'C ' ELSE '' END AS CapitalAmt_CDisplay,
+			CASE WHEN cca.CapitalAmt_NN_Add > 0  THEN '+ ' +CAST(FORMAT(cca.CapitalAmt_NN_Add , '0.####') AS VARCHAR(10)) + 'NN ' ELSE ''  END AS CapitalAmt_NNDisplay,
+			CASE WHEN cca.LeaveAmt_M_Add > 0 THEN '+ ' +CAST(FORMAT(cca.LeaveAmt_M_Add , '0.####') AS VARCHAR(10))  + 'M ' ELSE '' END AS LeaveAmt_MDisplay,
+			CASE WHEN cca.LeaveAmt_C_Add > 0  THEN '+ ' +CAST(FORMAT(cca.LeaveAmt_C_Add , '0.####') AS VARCHAR(10))  + 'C ' ELSE ''  END AS LeaveAmt_CDisplay,
+			CASE WHEN cca.LeaveAmt_NN_Add > 0 THEN '+ ' +CAST(FORMAT(cca.LeaveAmt_NN_Add , '0.####') AS VARCHAR(10))  + 'NN ' ELSE '' END AS LeaveAmt_NNDisplay,
+			CASE WHEN cca.CapitalAmt_M_Sub > 0 THEN '- ' +CAST(FORMAT(cca.CapitalAmt_M_Sub , '0.####') AS VARCHAR(10))  + 'M ' ELSE '' END AS DelCapitalAmt_MDisplay,
+			CASE WHEN cca.CapitalAmt_C_Sub > 0 THEN '- ' +CAST(FORMAT(cca.CapitalAmt_C_Sub , '0.####') AS VARCHAR(10))  + 'C ' ELSE ''  END AS DelCapitalAmt_CDisplay,
+			CASE WHEN cca.CapitalAmt_NN_Sub > 0 THEN '- ' +CAST(FORMAT(cca.CapitalAmt_NN_Sub , '0.####') AS VARCHAR(10))  + 'NN ' ELSE ''  END AS DelCapitalAmt_NNDisplay,
+			CASE WHEN cca.LeaveAmt_M_Sub > 0 THEN '- ' +CAST(FORMAT(cca.LeaveAmt_M_Sub , '0.####') AS VARCHAR(10))  + 'M ' ELSE '' END AS DelLeaveAmt_MDisplay,
+			CASE WHEN cca.LeaveAmt_C_Sub > 0 THEN '- ' +CAST(FORMAT(cca.LeaveAmt_C_Sub , '0.####') AS VARCHAR(10))  + 'C ' ELSE ''  END AS DelLeaveAmt_CDisplay,
+			CASE WHEN cca.LeaveAmt_NN_Sub > 0 THEN'- ' + CAST(FORMAT(cca.LeaveAmt_NN_Sub , '0.####') AS VARCHAR(10))  + 'NN ' ELSE '' END AS DelLeaveAmt_NNDisplay
 			FROM cteCapitalAmt cca
 
 
 
 			--寫log
+		
+
 			INSERT INTO @sNewPitTranLog
 			(	RowID,		 
 				PitTranRID,
@@ -878,10 +869,7 @@ BEGIN
 				UpdDT,
 				StartDT,
 				EndDT,
-				PitStatus,
-				CustNickName,
-				CapitalAmt, -- added on 18/02/2020
-				ChangeSeatType -- added on 18/02/2020
+				PitStatus
 			)
 			SELECT RowID,
 					PitTranRID,
@@ -915,37 +903,21 @@ BEGIN
 					UpdDT,
 					StartDT,
 					EndDT,
-					PitStatus,
-					CustNickName,
-					CapitalAmt, -- added on 18/02/2020
-				    ChangeSeatType -- added on 18/02/2020
+					PitStatus 
 			FROM @sOrgPitTranLog
 
 
-			;WITH cteCapitalAmt AS (			
-				SELECT
-				ptc.PitTranRID,
-				SUM(ptc.Amt) AS CapitalAmt
-				FROM #sPitTranCapital sptc
-				INNER JOIN dbo.PitTranCapital ptc
-					ON ptc.PitTranRID = sptc.PitTranRID
-				WHERE 
-					ptc.RecStatus = 'A' AND ptc.RecType = 'CAPITAL'
-				GROUP BY ptc.PitTranRID
-			)
+
 			UPDATE swptl SET
 				swptl.WinLoss = @pWinLoss,
 				swptl.RollingAmt = @pRolling,
 				swptl.UpdDT = @sUpdDT,
 				swptl.UpdBy = @pUpdBy,		   
 				swptl.CapitalRemark = ISNULL(swptl.CapitalRemark + spc.CapitalAmt_M_Display + spc.CapitalAmt_C_Display + spc.CapitalAmt_NN_Display + spc.DelCapitalAmt_M_Display + spc.DelCapitalAmt_C_Display + spc.DelCapitalAmt_NN_Display, ''),
-				swptl.LeaveRemark = ISNULL(swptl.LeaveRemark + spc.LeaveAmt_M_Display + spc.LeaveAmt_C_Display + spc.LeaveAmt_NN_Display + spc.DelLeaveAmt_M_Display + spc.DelLeaveAmt_C_Display + spc.DelLeaveAmt_NN_Display, ''),
-				swptl.CapitalAmt = cca.CapitalAmt
+				swptl.LeaveRemark = ISNULL(swptl.LeaveRemark + spc.LeaveAmt_M_Display + spc.LeaveAmt_C_Display + spc.LeaveAmt_NN_Display + spc.DelLeaveAmt_M_Display + spc.DelLeaveAmt_C_Display + spc.DelLeaveAmt_NN_Display, '')			
 			FROM @sNewPitTranLog swptl
 			INNER JOIN #sPitCapital spc 
 				ON spc.PitTranRID = swptl.PitTranRID
-			INNER JOIN cteCapitalAmt cca
-				ON cca.PitTranRID = swptl.PitTranRID
 
 			SET @sOrgXMLStr = (SELECT tempXML.RowID,
 										tempXML.PitTranRID,
@@ -979,10 +951,7 @@ BEGIN
 										tempXML.UpdDT,
 										tempXML.StartDT,
 										tempXML.EndDT,
-										tempXML.PitStatus,
-										tempXML.CustNickName,
-										tempXML.CapitalAmt,
-										tempXML.ChangeSeatType
+										tempXML.PitStatus 
 								FROM @sOrgPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
 
 			SET @sLogXMLStr = (SELECT tempXML.RowID,
@@ -1017,10 +986,7 @@ BEGIN
 										tempXML.UpdDT,
 										tempXML.StartDT,
 										tempXML.EndDT,
-										tempXML.PitStatus,
-										tempXML.CustNickName,
-										tempXML.CapitalAmt,
-										tempXML.ChangeSeatType
+										tempXML.PitStatus 
 									FROM @sNewPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
 
 			EXEC spa.ProcessPitTranLog @pXML = @sLogXMLStr,      -- xml
@@ -1090,6 +1056,35 @@ BEGIN
 		DROP TABLE #sPitCapital
 
 END
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

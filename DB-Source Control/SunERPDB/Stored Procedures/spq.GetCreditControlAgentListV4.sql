@@ -2,9 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-						
-				 
-  
 CREATE PROCEDURE [spq].[GetCreditControlAgentListV4] (
 	/*
 		版面: 信貸監控V4 Search List
@@ -1965,6 +1962,4 @@ BEGIN
 
 		
 END
-  
-
 GO

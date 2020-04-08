@@ -4,7 +4,6 @@ CREATE TABLE [dbo].[PitTranFoodOrder]
 [CompNo] [int] NOT NULL,
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [OrderTranNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranFoodOrder_AgentCodeIn] DEFAULT (''),
 [CustType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CustReferRID] [bigint] NOT NULL,
 [CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -12,7 +11,8 @@ CREATE TABLE [dbo].[PitTranFoodOrder]
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_PitTranFoodOrder_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranFoodOrder_RecStatus] DEFAULT ('P'),
 [UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranFoodOrder_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranFoodOrder_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranFoodOrder_AgentCodeIn] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -92,16 +92,4 @@ GO
 ALTER TABLE [dbo].[PitTranFoodOrder] ADD CONSTRAINT [PK_PitTranFoodOrder] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PitTranFoodOrder_idx01] ON [dbo].[PitTranFoodOrder] ([OrderTranNo], [CustType], [CustReferRID], [CustName], [LocationRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'客人種類
-OWNER - 戶主
-BOOS - 幕老
-STAFF - 伙記
-CUST - 實名客人
-WALKIN  - 街客', 'SCHEMA', N'dbo', 'TABLE', N'PitTranFoodOrder', 'COLUMN', N'CustType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'P - 跟進中
-C - 已完成
-T - 已取消
-R - 已拒絕', 'SCHEMA', N'dbo', 'TABLE', N'PitTranFoodOrder', 'COLUMN', N'RecStatus'
 GO

@@ -16,5 +16,3 @@ ALTER TABLE [dbo].[CustomerID] ADD CONSTRAINT [PK_CustomerID] PRIMARY KEY CLUSTE
 GO
 CREATE NONCLUSTERED INDEX [CustomerID_idx01] ON [dbo].[CustomerID] ([CustomerRID], [CrtTimestamp], [RecStatus]) INCLUDE ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'A / T', 'SCHEMA', N'dbo', 'TABLE', N'CustomerID', 'COLUMN', N'RecStatus'
-GO

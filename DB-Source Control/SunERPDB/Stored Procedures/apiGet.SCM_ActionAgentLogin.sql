@@ -40,14 +40,14 @@ BEGIN
 		IsSysTelbPW VARCHAR(1)
 	)
 
-	IF (SELECT COUNT(1) FROM RollsMary.dbo.mAgent ma WHERE (ma.wAgentCode_Old = @pLoginID OR ma.wAgentCode = @pLoginID OR ma.wAgentCode_Src = @pLoginID) AND ma.wStatus = 'A' AND ma.wType = 'AGENT') = 0
+	IF (SELECT COUNT(1) FROM RollsMary.dbo.mAgent ma WHERE (ma.wAgentCode_Old = @pLoginID OR ma.wAgentCode = @pLoginID) AND ma.wStatus = 'A' AND ma.wType = 'AGENT') = 0
 	BEGIN
 		SET @pErrCode = 4004
 		SET @pErrMsg = 'ERR_AGENT_NOT_FOUND'
 	END
 	ELSE 
 	BEGIN
-		IF (SELECT COUNT(1) FROM RollsMary.dbo.mAgent ma WHERE (ma.wAgentCode_Old = @pLoginID OR ma.wAgentCode = @pLoginID OR ma.wAgentCode_Src = @pLoginID) AND ma.wStatus = 'A' AND ma.wType = 'AGENT' AND ma.wWebPassword = @pLoginPW) = 0
+		IF (SELECT COUNT(1) FROM RollsMary.dbo.mAgent ma WHERE (ma.wAgentCode_Old = @pLoginID OR ma.wAgentCode = @pLoginID) AND ma.wStatus = 'A' AND ma.wType = 'AGENT' AND ma.wWebPassword = @pLoginPW) = 0
 		BEGIN
 			SET @pErrCode = 4006
 			SET @pErrMsg = 'ERR_PASSWORD_MISMATCH'
@@ -77,7 +77,6 @@ BEGIN
 			WHERE (
 					ma.wAgentCode_Old = @pLoginID
 					OR ma.wAgentCode = @pLoginID
-					OR ma.wAgentCode_Src = @pLoginID
 					)
 				AND ma.wStatus = 'A'
 				AND ma.wType = 'AGENT'

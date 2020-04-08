@@ -185,23 +185,13 @@ BEGIN
 		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
 		FROM  dbo.PitTranCapital  ptc 
 		WHERE ptc.RecType='Capital'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-	),
-	ctePitTranLeaveAmt AS (
-	    SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Leave'
-		AND ptc.RecStatus = 'A'
 		GROUP BY ptc.PitTranRID
 	),
 	ctePitTranSummary AS (
-		SELECT pt.RowID,(ISNULL(ptl.LeaveAmt,0)-ISNULL(ptc.CapitalAmt,0)) AS WinLoss, ptr.Rolling, ptc.CapitalAmt
+		SELECT pt.RowID, ptr.WinLoss, ptr.Rolling, ptc.CapitalAmt
 		FROM dbo.PitTran pt WITH (NOLOCK)
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 		LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
-		LEFT JOIN  ctePitTranLeaveAmt ptl ON ptl.PitTranRID = pt.RowID
-		WHERE pt.RecStatus <> 'D'
 	),
 	cteWinLoss
 	AS (
@@ -210,7 +200,7 @@ BEGIN
 			rt.wAgentCodeIn,
 			pts.SeatID AS wSeatID,
 			1 AS wCustCount,
-			(CASE WHEN ptc.CustType IN ('OWNER','AUTH','BOSS') THEN ma.wCName WHEN ptc.CustType = 'CUST' THEN ct.CustName WHEN ptc.CustType  ='TELBCUST' THEN mcust.wTelbCustomerID ELSE ptc.CustName END)  AS wCustName,
+			ISNULL(ma.wCName, ISNULL(ct.CustName,ptc.CustName)) AS wCustName,
 			ISNULL(rt.wShowType, '') AS wShowType,
 			ISNULL(rt.wRefNoBPlay, '') AS wRefNoBPlay,
 			ISNULL(pt.PlayType, '') AS wPlayType,
@@ -228,10 +218,9 @@ BEGIN
 		    ON pt.RowID = pts.PitTranRID AND pts.RecStatus = 'A'
 		left JOIN ctePitTranSummary ptsy 
 		    ON ptsy.RowID=pt.RowID  
-        LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'
+		left JOIN PitTranCust ptc ON pt.RowID=ptc.PitTranRID	
 		LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
 		LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
-		LEFT JOIN RollsMary.dbo.mCustomer mcust ON ptc.ReferRID = mcust.RowID AND ptc.CustType = 'TELBCUST'
 		LEFT JOIN cteAllRollTran rt
 			ON pt.RollTranNo = rt.wTranNo
 		WHERE pt.RecStatus = 'O'
@@ -336,63 +325,10 @@ BEGIN
 			ON p.RowId = t.wUpdBy
 		LEFT JOIN cteAgent cteA
 			ON cteWL.wAgentCodeIn = cteA.wAgentCodeIn
-		),cteCapitalRemark AS (
-			SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT wWinLossRowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
-	)
+		)
 	INSERT INTO #sTmp
-	SELECT  wCompNo	,
-			wTableCodeIn	,
-			wRemark	,
-			wStatus	,
-			wRoomEName	,
-			wRoomCName	,
-			wTableEName	,
-			wTableCName	,
-			wWinLossRowID	,
-			wSeatID	,
-			wShowType	,
-			wRefNoBPlay	,
-			wOperateType	,
-			wCustCapital	,
-			wCustWinLoss	,
-			wCustRolling	,
-			wCustName	,
-			wCurrCode	,
-			wPlayType	,
-			wStartTime	,
-			wEndTime	,
-			RowID	,
-			wType	,
-			wName	,
-			wLeft	,
-			wTop	,
-			wRotation	,
-			wWidth	,
-			wHeight	,
-			wUpdBy	,
-			wUpdDt	,
-			wBookingCount	,
-			wCustCount	,
-			wCompCName	,
-			wCompEName	,
-			wCompSeq	,
-			wUpdCName	,
-			wUpdEName	,
-			wAgentCodeIn	,
-			wAgentCode	,
-			wCName	,
-			wAccountType	,
-			wAgentType	,
-			wLevelType	,
-			wCreateDate	,
-			wStoreLock	,
-			wStoreCashChip	,
-			wCapitalAmt	,
-			wMthInterestAmt	,
-			CASE WHEN cteRemark.wCapitalRemark IS NOT NULL THEN cteRemark.wCapitalRemark ELSE cd.wCapitalRemark END AS 	 wCapitalRemark	,
-			CASE WHEN cteRemark.wLeaveRemark IS NOT NULL THEN cteRemark.wLeaveRemark ELSE cd.wLeaveRemark END AS 	 wLeaveRemark
+	SELECT *
 	FROM cteData cd
-	LEFT JOIN cteCapitalRemark  cteRemark ON cd.RowID=cteRemark.PitTranRID
 	ORDER BY wType,
 		wTop,
 		wLeft DESC --OFFSET @pPageSize * (@pPageNum - 1) ROWS
@@ -499,8 +435,6 @@ BEGIN
 	
 
 END
-
-
 
 
 

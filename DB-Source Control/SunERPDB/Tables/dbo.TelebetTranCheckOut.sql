@@ -94,7 +94,3 @@ END
 GO
 ALTER TABLE [dbo].[TelebetTranCheckOut] ADD CONSTRAINT [PK_TelebetTranCheckOut] PRIMARY KEY CLUSTERED  ([CompNo], [CageCodeIn], [AdmissionID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'ms_description', N'電投離場', 'SCHEMA', N'dbo', 'TABLE', N'TelebetTranCheckOut', NULL, NULL
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'水錢', 'SCHEMA', N'dbo', 'TABLE', N'TelebetTranCheckOut', 'COLUMN', N'Tips'
-GO

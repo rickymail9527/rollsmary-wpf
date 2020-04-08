@@ -4,10 +4,7 @@ CREATE TABLE [dbo].[PitTranRequest]
 [CompNo] [int] NOT NULL,
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [TicketNumber] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[TickType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_TickType] DEFAULT (''),
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequest_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
-[ReferTable] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_ReferTable] DEFAULT (''),
-[ReferRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_ReferRID] DEFAULT ((0)),
 [AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CustType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_CustType] DEFAULT (''),
 [CustReferRID] [bigint] NOT NULL,
@@ -20,22 +17,26 @@ CREATE TABLE [dbo].[PitTranRequest]
 [UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [SettleUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [IsIVR] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_IsIVR] DEFAULT ('N'),
-[IVRPwd] [varchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_IVRPwd] DEFAULT (''),
-[ImportRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_importRID] DEFAULT ((0)),
 [SeqNo] [int] NOT NULL,
 [FollowBy] [bigint] NOT NULL,
+[UpdBy] [bigint] NOT NULL,
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequest_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[ReferTable] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_ReferTable] DEFAULT (''),
+[ReferRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_ReferRID] DEFAULT ((0)),
+[TickType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_TickType] DEFAULT (''),
+[IVRPwd] [varchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_IVRPwd] DEFAULT (''),
+[ImportRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_importRID] DEFAULT ((0)),
 [AuthAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_AuthAgentCodeIn] DEFAULT (''),
 [IVRType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_IVRType] DEFAULT (''),
 [TableTranRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_TableTranRID] DEFAULT ((0)),
-[AppointmentCode] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_AppointmentCode] DEFAULT (''),
-[UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequest_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+[AppointmentCode] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_AppointmentCode] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE TRIGGER [dbo].[trePitTranRequest] ON [dbo].[PitTranRequest]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -101,34 +102,9 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
 ALTER TABLE [dbo].[PitTranRequest] ADD CONSTRAINT [PK_PitTranRequest] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PitTranRequest_idx01] ON [dbo].[PitTranRequest] ([TicketNumber], [TranType], [RecStatus], [UUID], [SettleUUID], [AgentCodeIn]) INCLUDE ([FollowBy]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'街客無 / 戶主, 幕老等睇mAgent / CUST - 新實名客人', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRequest', 'COLUMN', N'CustReferRID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'街客先要入', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRequest', 'COLUMN', N'CustTel'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'客人種類
-OWNER - 戶主
-BOOS - 幕老
-STAFF - 伙記
-CUST - 實名客人
-WALKIN  - 街客', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRequest', 'COLUMN', N'CustType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'W - 輪候中
-P - 處理中
-C - 已完成
-P - 部份完成
-T - 已取消
-R - 已拒絕', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRequest', 'COLUMN', N'RecStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'操作:
-出佣 - PAYCOMM / 
-存款 - DEPOSIT / 
-取款 - WITHDRAWAL / 
-轉賬 - TRANSFER /
-加彩 - ADDCAPITAL /
-入場 - CHECKIN', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRequest', 'COLUMN', N'TranType'
 GO

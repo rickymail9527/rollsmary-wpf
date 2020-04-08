@@ -17,8 +17,6 @@ CREATE PROCEDURE [apiSet].[SCM_ActionTelebetPremiumAssignPoint] (
     @pErrCode		INT = 0 OUTPUT,
     @pErrMsg		NVARCHAR(200) OUTPUT
 	/*
-	--2019-07-19 17:31 新SCM系統要用33的CompNo為default，因为CompNo为34的已經不存在了
-
 	DECLARE @pTelebetTranDtlRid BIGINT,
 	        @pErrCode INT,
 	        @pErrMsg NVARCHAR(200);
@@ -190,15 +188,8 @@ BEGIN
 			@vTelebetTranErrMsg NVARCHAR(200),
 			@vTelebetTranDtlRid BIGINT;
 
-		--2019-07-19 17:31 新SCM系統要用33的CompNo為default，因为CompNo为34的已經不存在了
-		--SET @vTelebetTranXML = CONCAT('<DataSet>
-		--	  <Record AdmissionID="', @pAdmissionIDFrom, '" AdmissionIDTo="', @pAdmissionIDTo, '" CustomerRIDTo="', @pCustomerRIDTo, '" ZoneCD="SOL11" 
-		--	  AmountC="', @vCapitalC, '" AmountS="', @vCapitalS, '" AmountI="', @vCapitalI,'" AmountCI="', @vCapitalCI,'" AmountMI="', @vCapitalMI,'" 
-		--	  WithdrawalCapital="', @vWithdrawalCapital,'" WithdrawalWin="', @vWithdrawalWin,'" RefRID="', @pRefRID, '"/>
-		--	</DataSet>');
-
 		SET @vTelebetTranXML = CONCAT('<DataSet>
-			  <Record AdmissionID="', @pAdmissionIDFrom, '" AdmissionIDTo="', @pAdmissionIDTo, '" CustomerRIDTo="', @pCustomerRIDTo, '" ZoneCD="SOL6" 
+			  <Record AdmissionID="', @pAdmissionIDFrom, '" AdmissionIDTo="', @pAdmissionIDTo, '" CustomerRIDTo="', @pCustomerRIDTo, '" ZoneCD="SOL11" 
 			  AmountC="', @vCapitalC, '" AmountS="', @vCapitalS, '" AmountI="', @vCapitalI,'" AmountCI="', @vCapitalCI,'" AmountMI="', @vCapitalMI,'" 
 			  WithdrawalCapital="', @vWithdrawalCapital,'" WithdrawalWin="', @vWithdrawalWin,'" RefRID="', @pRefRID, '"/>
 			</DataSet>');

@@ -16,17 +16,3 @@ CREATE TABLE [dbo].[AgentProfileCommCondition]
 GO
 ALTER TABLE [dbo].[AgentProfileCommCondition] ADD CONSTRAINT [PK_AgentProfileCommCondition] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'佣金条件加/減', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommCondition', 'COLUMN', N'AdjComm'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'代理', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommCondition', 'COLUMN', N'AgentCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'股東條件SHARE_CON/現金條件CASH_CON/簽碼條件CHIP_CON', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommCondition', 'COLUMN', N'CommCondition'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'到期周期', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommCondition', 'COLUMN', N'ExpiryPeriod'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'轉碼From', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommCondition', 'COLUMN', N'FromRollingAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'轉碼類型MARKER/CASH', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommCondition', 'COLUMN', N'RollTypeGroup'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'轉碼To', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommCondition', 'COLUMN', N'ToRollingAmt'
-GO

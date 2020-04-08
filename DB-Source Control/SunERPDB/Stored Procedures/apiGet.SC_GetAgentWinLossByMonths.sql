@@ -88,34 +88,18 @@ BEGIN
 				SELECT RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wShowType FROM RollsMary.arch.vwRollTran WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
 				UNION ALL
 				SELECT RowID, wAgentCodeIn, wTranNo, wPeriodCodeIn, wShowType FROM RollsMary.dbo.eRollTran WITH (NOLOCK)
-			),
-			ctePitTranCapitalAmt AS (
-						SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-						FROM  dbo.PitTranCapital  ptc 
-						WHERE ptc.RecType='Capital'
-						AND ptc.RecStatus = 'A'
-						GROUP BY ptc.PitTranRID
-		    ),
-			ctePitTranLevelAmt AS (
-						SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-						FROM  dbo.PitTranCapital  ptc 
-						WHERE ptc.RecType='Leave'
-						AND ptc.RecStatus = 'A'
-						GROUP BY ptc.PitTranRID
-	         )
+			)
 			SELECT s.wYear, s.wMonth, ISNULL(pt.CurrCode, 'HKD') AS wCurrCode,
-				CAST(SUM(CASE WHEN rt.wAgentCodeIn = @sAgentCodeIn THEN (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) ELSE 0 END) AS NUMERIC(22,4)) AS wWinLoss,
-				CAST(SUM(CASE WHEN rt.wAgentCodeIn <> @sAgentCodeIn THEN (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) ELSE 0 END) AS NUMERIC(22,4)) AS wWinLoss_DnLvl
+				CAST(SUM(CASE WHEN rt.wAgentCodeIn = @sAgentCodeIn THEN ptr.Winloss ELSE 0 END) AS NUMERIC(22,4)) AS wWinLoss,
+				CAST(SUM(CASE WHEN rt.wAgentCodeIn <> @sAgentCodeIn THEN ptr.Winloss ELSE 0 END) AS NUMERIC(22,4)) AS wWinLoss_DnLvl
 			FROM PitTran pt
-			LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
-			LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
-		   	--LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
+		   	LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 			INNER JOIN cteAllRollTran rt WITH (NOLOCK) ON rt.wTranNo = pt.RollTranNo
 			INNER JOIN RollsMary.dbo.mSettlePeriod s ON rt.wPeriodCodeIn = s.wPeriodCodeIn 
 			INNER JOIN
         		#subAgentCodeInRolling al ON rt.wAgentCodeIn = al.wAgentCodeIn	
 			WHERE
-				pt.RecStatus <> 'D'
+				pt.RecStatus = 'C'
 				AND 
 					pt.CheckOutDT IS NOT NULL
 				AND 

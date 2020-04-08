@@ -154,39 +154,21 @@ AS
                         AND wAgentCodeIn = @pAgentCodeIn; 		
 
        -- 戶口總上下數
-        WITH      
-		ctePitTranCapitalAmt AS (
-					SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-					FROM  dbo.PitTranCapital  ptc 
-					WHERE ptc.RecType='Capital'
-					AND ptc.RecStatus = 'A'
-					GROUP BY ptc.PitTranRID
-				),
-	    ctePitTranLevelAmt AS (
-					SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-					FROM  dbo.PitTranCapital  ptc 
-					WHERE ptc.RecType='Leave'
-					AND ptc.RecStatus = 'A'
-					GROUP BY ptc.PitTranRID
-				),
-		cteWinLoss
+        WITH    cteWinLoss
                   AS ( SELECT   ag.wAgentCodeIn ,
-                                SUM(pt.FxRate * (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0))) AS wWinLoss ,
-                                SUM(CASE WHEN (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) > 0 THEN pt.FxRate * (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0))
+                                SUM(pt.FxRate * ptr.WinLoss) AS wWinLoss ,
+                                SUM(CASE WHEN ptr.WinLoss > 0 THEN pt.FxRate * ptr.WinLoss
                                          ELSE 0
                                     END) AS wWin ,
-                                SUM(CASE WHEN (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) < 0 THEN pt.FxRate * (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0))
+                                SUM(CASE WHEN ptr.WinLoss < 0 THEN pt.FxRate * ptr.WinLoss
                                          ELSE 0
                                     END) AS wLoss
                        FROM     dbo.PitTran pt										
                                 INNER JOIN RollsMary.dbo.eRollTran rt ON rt.wTranNo = pt.RollTranNo
                                 INNER JOIN #sAgentList ag ON ag.wAgentCodeIn = rt.wAgentCodeIn
-							--	LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-							    LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
-	                        LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID					
+								LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'		
                        WHERE    pt.PitDate  >= @sStartDate
                                 AND pt.PitDate  <= @sEndDate
-								AND pt.RecStatus <> 'D'
                        GROUP BY ag.wAgentCodeIn
                      )
             UPDATE  ag

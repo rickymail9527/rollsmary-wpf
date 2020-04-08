@@ -188,7 +188,7 @@ BEGIN
 				  )
 				  AND maf.YearMth = ''
 				  AND 
-					(@pIsMainInCharge = mafd.IsMainInCharge OR ISNULL(@pIsMainInCharge,'N') = 'N')
+					(@pIsMainInCharge = mafd.IsMainInCharge OR ((@pIsMainInCharge = 'Y' AND maf.AgentCodeIn = @sAgentCodeIn) OR (ISNULL(@pIsMainInCharge,'N') = 'N')))
 
 			--AND mafd.wIsMainInCharge = 'Y'
 			GROUP BY mafd.UsrRid,
@@ -203,13 +203,20 @@ BEGIN
 					 mafd.IsMainInCharge,
 					 mt.wSunPeopleID
 
-		IF EXISTS(SELECT 1 FROM @sTeamList WHERE AgentCodeIn = @sAgentCodeIn AND DeptCode = 'CENTRALCREDIT')
+		IF @pIsMainInCharge = 'N'
 		BEGIN
-			SET @sHasFollower = 1
+			IF EXISTS(SELECT 1 FROM @sTeamList WHERE AgentCodeIn = @sAgentCodeIn AND DeptCode = 'CENTRALCREDIT')
+			BEGIN
+				SET @sHasFollower = 1
+			END
+			ELSE
+			BEGIN
+				SET @sHasFollower = 0
+			END
 		END
 		ELSE
 		BEGIN
-			SET @sHasFollower = 0
+			SET @sHasFollower = 1
 		END
 
 		SELECT
@@ -326,15 +333,22 @@ BEGIN
 			AND 
 				(mu.wDept = @pDepartment OR @pDepartment = '')
 			AND 
-				(@pIsMainInCharge = afd.IsMainInCharge OR ISNULL(@pIsMainInCharge,'N') = 'N')
+				(@pIsMainInCharge = afd.IsMainInCharge OR ((@pIsMainInCharge = 'Y' AND af.AgentCodeIn = @pAgentCodeIn) OR (ISNULL(@pIsMainInCharge,'N') = 'N')))
 
-			IF EXISTS(SELECT 1 FROM @sTeamList WHERE AgentCodeIn = @pAgentCodeIn)
+			IF @pIsMainInCharge = 'N'
 			BEGIN
-				SET @sHasFollower = 1
+				IF EXISTS(SELECT 1 FROM @sTeamList WHERE AgentCodeIn = @pAgentCodeIn)
+				BEGIN
+					SET @sHasFollower = 1
+				END
+				ELSE
+				BEGIN
+					SET @sHasFollower = 0
+				END
 			END
 			ELSE
 			BEGIN
-				SET @sHasFollower = 0
+				SET @sHasFollower = 1
 			END
 			--;WITH cteAllTeamMembers AS (
 			--	SELECT RowID, wUsrRID, wTeamRID, wStatus, wYearMth FROM RollsMary.dbo.eTeamMembers AS etm WITH (nolock)

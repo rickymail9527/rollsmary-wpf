@@ -26,8 +26,6 @@ CREATE PROCEDURE [spq].[GetCustWinLossTranList]
 AS
 
 
-
-
     BEGIN TRY
         SET NOCOUNT ON;
 		--for dbml
@@ -103,12 +101,8 @@ AS
 		SELECT * FROM @rtn sr;
 		RETURN;
 		--*/
-		DECLARE @sOpNewDbFlow  VARCHAR(1),
-		@sPageSize int = CASE WHEN ISNULL(@pPageSize, 0) = 0 THEN 10 WHEN @pPageSize = -1 THEN 999 ELSE @pPageSize END,
-		@sPageNum INT = CASE WHEN ISNULL(@pPageNum , 0) <= 0 THEN 1 ELSE @pPageNum END;
-
+		DECLARE @sOpNewDbFlow  VARCHAR(1);
 		SET @sOpNewDbFlow =  RollsMary.[dbo].[fnGetIsOpNewDbFlow]();
-		
 
         SET @pSort = CASE WHEN ISNULL(@pSort, '') = ''
                           THEN '|wStartTime_DESC|'
@@ -317,9 +311,8 @@ AS
 					INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID
 					INNER JOIN dbo.PitTranCust AS ptc WITH (nolock) 
 						ON ptc.PitTranRID = ptsy.RowID
-						AND ptc.IsCust = 'Y'
-							--AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
-							--OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST'))
+							AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
+							OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST'))
 						--(ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
 					LEFT JOIN dbo.PitTranSeat pts ON pts.PitTranRID=pt.RowID AND pts.RecStatus='A'
 					LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
@@ -431,8 +424,7 @@ AS
 								cwt.whaveEditLog  AS wHaveEditLog
                        FROM     #sCustWinLossTran AS cwt
 								inner JOIN pittran pt ON pt.RowID=cwt.RowID
-								--LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')		
-								LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ( ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y')
+								LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')		
 								LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
 							    LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
                                 LEFT OUTER JOIN cteAllRollTran AS rt WITH (nolock) ON cwt.wRollTranNo = rt.wTranNo
@@ -471,7 +463,7 @@ AS
                                            AND ISNULL(rt.wShowType, '') IN (
                                            'B','BG', 'BE' )
                                          )
-                                    )							
+                                    )
             ),cteCapitalRemark AS (
 				SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
 			),
@@ -657,8 +649,8 @@ AS
 						THEN cd.wWinLoss
                     END													
 			--cd.wStartTime DESC
-                    OFFSET @sPageSize * ( @sPageNum - 1 ) ROWS					
-	FETCH NEXT @sPageSize ROWS ONLY
+                    OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS					
+	FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE )
 
         SET @pMsg = ''
@@ -696,6 +688,13 @@ AS
 			1
 			);
     END CATCH
+
+
+
+
+
+
+
 
 
 

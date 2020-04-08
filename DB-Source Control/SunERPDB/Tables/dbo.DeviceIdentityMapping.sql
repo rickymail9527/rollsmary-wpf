@@ -13,9 +13,7 @@ CREATE TABLE [dbo].[DeviceIdentityMapping]
 [UpdDt] [datetime2] NOT NULL,
 [CrtBy] [bigint] NOT NULL,
 [CrtTimestamp] [datetime2] NOT NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[DeviceIdentityMapping] ADD CONSTRAINT [PK_DeviceIdentityMapping] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'POKER', 'SCHEMA', N'dbo', 'TABLE', N'DeviceIdentityMapping', 'COLUMN', N'IdentityType'
+ALTER TABLE [dbo].[DeviceIdentityMapping] ADD CONSTRAINT [PK_DeviceIdentityMapping] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

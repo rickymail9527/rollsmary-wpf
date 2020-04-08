@@ -13,7 +13,7 @@ CREATE TABLE [dbo].[LookUpItem]
 [ParentCode] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_LookUpItem_ParentCode] DEFAULT (''),
 [CanEdit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__LookUp__CanEdit__621B6E8C] DEFAULT ('N'),
 [CanSelect] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__LookUp__CanSelec__630F92C5] DEFAULT ('Y')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[LookUpItem] ADD CONSTRAINT [PK_LookUp] PRIMARY KEY CLUSTERED  ([RecType], [RecCode], [RecStatus], [UserLineGrp]) ON [PRIMARY]
+ALTER TABLE [dbo].[LookUpItem] ADD CONSTRAINT [PK_LookUp] PRIMARY KEY CLUSTERED  ([RecType], [RecCode], [RecStatus], [UserLineGrp]) ON [OLTP_DFG]
 GO

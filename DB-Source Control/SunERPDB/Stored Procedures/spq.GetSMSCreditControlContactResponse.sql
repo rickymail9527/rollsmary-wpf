@@ -31,9 +31,7 @@ BEGIN
  --       IOUAmtHKD						DECIMAL(38, 4),
  --       OverdueHKD						DECIMAL(38, 4),
  --       FreezeAmtHKD					DECIMAL(38, 4),
- --       DayPassed						INT,
-	--	NextFollowDate					DATETIME2(7),
-	--	UpdByName						NVARCHAR(30)
+ --       DayPassed						INT
 	--)
 	--SELECT * FROM @tmpRtn RETURN 
 
@@ -90,9 +88,7 @@ BEGIN
 			agentIOU.AmountHKD           AS IOUAmtHKD,
             agentIOU.OverdueHKD          AS OverdueHKD,
             agentIOU.FreezeAmtHKD        AS FreezeAmtHKD,
-            agentIOU.DayPassed          AS DayPassed,
-			ccc.NextFollowDate,
-			updBy.wCName AS UpdByName
+            agentIOU.DayPassed          AS DayPassed
 		FROM
 			dbo.CreditControlContact AS ccc WITH (NOLOCK)
 			--select wtelebetrid,* from eIOUTran where wtelebetrid in (select rowid from telb.eTelebetAgentWalletTran)
@@ -100,8 +96,6 @@ BEGIN
 			RollsMary.dbo.mAgent AS a WITH (NOLOCK) ON a.wAgentCodeIn = ccc.AgentCodeIn
 		LEFT JOIN 
 			cteIOUALL AS agentIOU ON agentIOU.wAgentCodeIn = ccc.AgentCodeIn
-		LEFT JOIN
-			RollsMary.dbo.mUsr AS updBy WITH (NOLOCK) ON ccc.UpdBy = updBy.RowID
 		WHERE
 			ccc.RowID = @pRowID
 		GROUP BY 
@@ -113,10 +107,7 @@ BEGIN
 			agentIOU.AmountHKD,
             agentIOU.OverdueHKD,
             agentIOU.FreezeAmtHKD,
-            agentIOU.DayPassed,
-			ccc.NextFollowDate,
-			updBy.RowID,
-			updBy.wCName
+            agentIOU.DayPassed
 	
 	IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL
 		DROP TABLE #sCurrRate

@@ -23,7 +23,7 @@ AS
 
         DECLARE @sBeginTranCount INT = 0,
                 @sXML            XML,
-                @sNow            DATETIME2(7) = GETDATE();
+                @sNow            DATETIME2(7) = dbo.fnUTC8Now();
 
         -- XML傳入Record
         DECLARE @vAgentFollow_DataSet TABLE(

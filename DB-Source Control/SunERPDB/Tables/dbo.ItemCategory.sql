@@ -14,7 +14,3 @@ CREATE TABLE [dbo].[ItemCategory]
 GO
 ALTER TABLE [dbo].[ItemCategory] ADD CONSTRAINT [PK_ItemCategory] PRIMARY KEY CLUSTERED  ([RowID], [CategoryRID], [CompNo]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'N / Y', 'SCHEMA', N'dbo', 'TABLE', N'ItemCategory', 'COLUMN', N'FreeItem'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A / T', 'SCHEMA', N'dbo', 'TABLE', N'ItemCategory', 'COLUMN', N'RecStatus'
-GO

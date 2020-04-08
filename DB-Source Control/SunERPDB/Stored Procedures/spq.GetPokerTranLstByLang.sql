@@ -7,16 +7,14 @@ CREATE PROCEDURE [spq].[GetPokerTranLstByLang]
    (
 		@pAgentCodeIn VARCHAR(14)='',
 		@pTranAgentRecStatus VARCHAR(10)='',
-		@pCompNo  INT=0,
-		@pCageCodeIn  VARCHAR(14)='',
-		@pStartDateTime DATE= null,
-		@pEndDateTime DATE =null,
+		@pCompNo  INT=10,
+		@pStartDateTime DATE= '2019-03-27',
+		@pEndDateTime DATE ='2019-07-23',
 		@pCurrCode varchar(3)='',	
 		@pRecStatus VARCHAR(100)='',
 		@pTableCodeIn VARCHAR(14),
 		@pLanguage  VARCHAR(10),
-		@pGameType  VARCHAR(15),
-		@pPokerTranRID BIGINT
+		@pGameType  VARCHAR(15)
     )
 AS 
     BEGIN
@@ -73,7 +71,6 @@ AS
 			 mCage.wEName AS CompEName,
 			 pt.CageCodeIn,			
 			 pt.TableRID,
-			 pt.TableType,
 			 mt.wTableCName AS TableCName,
 			 pt.CurrCode,
 			 pt.PokerDate,
@@ -111,8 +108,7 @@ AS
 	 LEFT JOIN  cteAgentlastestRecStage ctealr ON pt.RowID=ctealr.PokerTranRID
 	 LEFT JOIN @RecStageTable rst ON rst.RecStage=pt.RecStage 
 	 WHERE (pt.CompNo = @pCompNo OR @pCompNo = 0 ) AND
-		 (pt.CageCodeIn=@pCageCodeIn OR ISNULL(@pCageCodeIn,'')='') AND 
- 	--   AND (pt.RecStage=@RecStatus OR @RecStatus = '') 
+	--   AND (pt.RecStage=@RecStatus OR @RecStatus = '') 
 	  ( rst.RecStage IS NOT NULL OR ISNULL(@pRecStatus,'') = '') AND 
        (pt.CurrCode=@pCurrCode OR @pCurrCode='')
 	   AND ((pt.PokerDate >= @pStartDateTime AND pt.PokerDate <= @pEndDateTime) or
@@ -121,8 +117,7 @@ AS
        (@pStartDateTime IS NULL AND @pEndDateTime IS NULL)
 	   )AND
        (pt.TableRID=@pTableCodeIn OR ISNULL(@pTableCodeIn,'')='')AND 
-	   (pt.GameType =@pGameType OR ISNULL(@pGameType,'')='') AND
-       (pt.RowID = @pPokerTranRID OR ISNULL(@pPokerTranRID, '')='')
+	   (pt.GameType =@pGameType OR ISNULL(@pGameType,'')='') 
 	ORDER BY (CASE WHEN pt.RecStage = 'OPEN' THEN 1 
 				  WHEN pt.RecStage = 'PENDING' THEN 2
 				  WHEN pt.RecStage = 'FINISHED' THEN 3

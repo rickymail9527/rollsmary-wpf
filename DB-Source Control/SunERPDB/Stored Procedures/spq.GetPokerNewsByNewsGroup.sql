@@ -29,8 +29,8 @@ AS
 	FROM dbo.PokerNewsGroup png 
 	INNER JOIN dbo.PokerNews pn ON pn.RowID=png.PokerNewsRID AND pn.RecStatus='A'
 	INNER JOIN dbo.PokerNewsContent pnc ON pnc.PokerNewsRID=pn.RowID   AND pnc.RecStatus='A' AND pnc.Lang=@pLang
-	LEFT JOIN SUNERP_Doc.dbo.Document doc ON  doc.RefRID=pnc.RowID  AND doc.DocType='BANNER' AND doc.Category='POKERNEWS' AND doc.RefTable='PokerNewsContent' AND doc.RecStatus='A'
-	WHERE png.[RecGroup]=@pPokerNewsGroup AND @sNow<pn.ExpireDT AND png.RecStatus='A'
+	LEFT JOIN SUNERP_Doc.dbo.Document doc ON  RefRID=pnc.RowID  AND DocType='BANNER' AND Category='POKER_NEWS' AND RefTable='PokerNewsContent' 
+	WHERE png.[Group]=@pPokerNewsGroup AND @sNow<pn.ExpireDT
 		  
     END;
 

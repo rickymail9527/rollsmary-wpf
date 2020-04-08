@@ -31,8 +31,8 @@ BEGIN
 		wAgentCName			NVARCHAR(50),
 	  wWinLoss			NUMERIC(22,4)
 	);
-	--select * from @sRtnLst
-	--return	
+	select * from @sRtnLst
+	return	
 
 	CREATE TABLE #sUoAgentWinLossRankResult
 	(
@@ -73,32 +73,16 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wAgentCodeIn, wTranNo, wShowType FROM RollsMary.dbo.eRollTran WITH (NOLOCK)
 		), 
-		--ctePitTranSummary AS (
-		   --- SELECT pt.RowID, ptr.WinLoss, ptr.Rolling
-		   -- FROM dbo.PitTran pt WITH (NOLOCK)
-		   -- LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-	    --),
-		ctePitTranCapitalAmt AS (
-		    SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-		    FROM  dbo.PitTranCapital  ptc 
-		    WHERE ptc.RecType='Capital'
-			AND ptc.RecStatus = 'A'
-		    GROUP BY ptc.PitTranRID
-		),
-		ctePitTranLevelAmt AS (
-			SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-			FROM  dbo.PitTranCapital  ptc 
-			WHERE ptc.RecType='Leave'
-			AND ptc.RecStatus = 'A'
-			GROUP BY ptc.PitTranRID
+		ctePitTranSummary AS (
+		    SELECT pt.RowID, ptr.WinLoss, ptr.Rolling
+		    FROM dbo.PitTran pt WITH (NOLOCK)
+		    LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 	    ),
 		cteWinLoss AS (
 			SELECT ert.wAgentCodeIn,
-				SUM((ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) * pt.FxRate) AS wWinLoss
+				SUM(ptsy.WinLoss * pt.FxRate) AS wWinLoss
 			FROM dbo.PitTran pt
-			--INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID 
-			LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
-			LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
+			INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID 
 			INNER JOIN cteAllRollTran ert
 				ON pt.RollTranNo = ert.wTranNo
 			INNER JOIN dbo.PitShift eps
@@ -112,7 +96,6 @@ BEGIN
 			WHERE ert.wAgentCodeIn <> @pAgentCodeIn
 				AND ISNULL(ert.wShowType, '') IN ('', 'BX','E')
 				AND msp.wYear + msp.wMonth = @pYearMth
-				AND pt.RecStatus <>'D'
 			GROUP BY ert.wAgentCodeIn
 
 			--SELECT 		

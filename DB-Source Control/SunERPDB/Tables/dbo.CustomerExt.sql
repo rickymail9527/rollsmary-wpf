@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[CustomerExt]
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_CustomerExt_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
 ) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[CustomerExt] ADD CONSTRAINT [PK_CustomerExt] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[CustomerExt] ADD CONSTRAINT [PK_CustomerExt_1] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE UNIQUE NONCLUSTERED INDEX [CustomerExt_idx01] ON [dbo].[CustomerExt] ([CustomerRID], [ExtType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

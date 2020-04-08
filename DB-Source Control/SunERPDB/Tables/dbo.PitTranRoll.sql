@@ -8,13 +8,13 @@ CREATE TABLE [dbo].[PitTranRoll]
 [CrtTimestamp] [datetime2] NOT NULL,
 [Rolling] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranRoll_Rolling] DEFAULT ((0)),
 [WinLoss] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranRoll_WinLoss] DEFAULT ((0)),
-[TmpTableAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranRoll_TmpTableAmt] DEFAULT ((0)),
-[TableAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranRoll_TableAmt] DEFAULT ((0)),
 [UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRoll_Guid] DEFAULT (''),
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRoll_Status] DEFAULT (''),
 [IsShiftSum] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRoll_IsShiftSum] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranRoll_UpdBy] DEFAULT ((0)),
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRoll_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRoll_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[TableAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranRoll_TableAmt] DEFAULT ((0)),
+[TmpTableAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranRoll_TmpTableAmt] DEFAULT ((0))
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -92,4 +92,10 @@ GO
 ALTER TABLE [dbo].[PitTranRoll] ADD CONSTRAINT [PK_PitTranRoll] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PitTranRoll_idx01] ON [dbo].[PitTranRoll] ([PitTranRID], [PitDate], [CrtTimestamp], [RecStatus], [IsShiftSum]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'是否截更時的數據', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRoll', 'COLUMN', N'IsShiftSum'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'圍數用的枱面數', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRoll', 'COLUMN', N'TableAmt'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'轉枱時用的臨時枱面數', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRoll', 'COLUMN', N'TmpTableAmt'
 GO

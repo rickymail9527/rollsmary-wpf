@@ -31,8 +31,7 @@ BEGIN
 			FROM dbo.PitTranCapital ptc
 			INNER JOIN dbo.PitTran pt ON pt.RowID=ptc.PitTranRID AND pt.CheckOutDT<ptc.UpdDT
 			WHERE ptc.RecType='CAPITAL' 		
-		    AND  (pt.RowID=@pCustWinLossTranRID  )	
-			AND ptc.RecStatus = 'A'		
+		    AND  (pt.RowID=@pCustWinLossTranRID  )			
 	 ),ctepitranLeave AS(
 			SELECT ROW_NUMBER() OVER( PARTITION BY ptc.PitTranRID ORDER BY ptc.UpdDT asc ) AS rownumber,
 			ptc.UpdDT,
@@ -44,8 +43,7 @@ BEGIN
 			FROM dbo.PitTranCapital ptc
 			INNER JOIN dbo.PitTran pt ON pt.RowID=ptc.PitTranRID AND pt.CheckOutDT<ptc.UpdDT
 			   LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID =  ptc.UpdBy
-			WHERE ptc.RecType='LEAVE' AND  (pt.RowID=@pCustWinLossTranRID  )	
-			AND ptc.RecStatus = 'A'		
+			WHERE ptc.RecType='LEAVE' AND  (pt.RowID=@pCustWinLossTranRID  )			
 	 )
 	 INSERT INTO @sRtn    
 	 SELECT  a.wAgentCode_Old,
@@ -69,9 +67,7 @@ BEGIN
 		LEFT JOIN  ctepitranLEAVE cteptlorg ON cteptlorg.rownumber+1=cteptl.rownumber
         LEFT JOIN ctePitTranCapital cteptc ON ptc.PitTranRID=cteptc.PitTranRID AND cteptc.CrtTimestamp <= ptc.CrtTimestamp
 		INNER JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = pt.AgentCodeIn
-		WHERE ptc.RecType ='LEAVE' AND cteptl.UpdDT > pt.CheckOutDT   AND  (pt.RowID=@pCustWinLossTranRID  )
-		AND ptc.RecStatus = 'A'
-		AND pt.RecStatus <>'D'		
+		WHERE ptc.RecType ='LEAVE' AND cteptl.UpdDT > pt.CheckOutDT   AND  (pt.RowID=@pCustWinLossTranRID  )			
 		GROUP BY  cteptl.rownumber ,
 				  a.wAgentCode_Old, 
 				  a.wCName,		
@@ -121,11 +117,4 @@ BEGIN
 		    */
 		  SELECT * FROM @sRtn
 END;
-
-
-
-
-
-
-
 GO

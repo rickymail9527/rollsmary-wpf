@@ -9,5 +9,3 @@ CREATE TABLE [dbo].[ItemChoice]
 GO
 ALTER TABLE [dbo].[ItemChoice] ADD CONSTRAINT [PK_ItemChoice] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'A / T', 'SCHEMA', N'dbo', 'TABLE', N'ItemChoice', 'COLUMN', N'RecStatus'
-GO

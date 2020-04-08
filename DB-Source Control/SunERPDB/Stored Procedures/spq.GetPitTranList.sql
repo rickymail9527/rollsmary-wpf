@@ -258,8 +258,7 @@ BEGIN
 		CustName			NVARCHAR(50),
 		CustNickName		NVARCHAR(50),
 		CustName_Display	NVARCHAR(110),
-		MemberCodeID		varchar(50),
-		IsCust				CHAR(1)
+		MemberCodeID		varchar(50)
 	)
 
 	CREATE TABLE #sPitTranLastUpdateList (		
@@ -274,9 +273,7 @@ BEGIN
 		PitTranRID			BIGINT,
 		CustType			VARCHAR(10),
 		CustName_Display	NVARCHAR(500),
-		MemberCodeID		varchar(50),
-		IsCust				CHAR(1),
-		IsNotCustCount		INT
+		MemberCodeID		varchar(50)
 	)
 
 	CREATE TABLE #sExcludeLineGrp (
@@ -296,6 +293,19 @@ BEGIN
 	CREATE TABLE #sSuspendList (
 		RollTranNo		VARCHAR(14)
 	)
+
+	CREATE TABLE #sNoNeedContactDataList (
+		PitTranRID		BIGINT,
+		AgentCodeIn		VARCHAR(14),
+		RollTranNo		VARCHAR(14)		
+	)
+
+	CREATE TABLE #sCurrRate (
+		CurrCode	VARCHAR(3),
+		ToCurrCode	VARCHAR(3),
+		FxRate		NUMERIC(12,6)
+	);
+
 		  
 	--如果冇入@pPitDate, 拎現更
 	IF @sPitDate = ''
@@ -704,8 +714,7 @@ BEGIN
 		CustName,
 		CustNickName,
 		CustName_Display,
-		MemberCodeID,
-		IsCust
+		MemberCodeID
 	)
 	SELECT 
 		ptc.PitTranRID,
@@ -714,8 +723,7 @@ BEGIN
 		ptc.CustName,
 		ptc.NickName AS CustNickName,
 		ptc.CustName + CASE WHEN ptc.NickName <> '' THEN ' (' + ptc.NickName + ')' ELSE '' END AS CustName_Display,
-		'',
-		ptc.IsCust
+		''
 	FROM dbo.PitTranCust ptc
 	INNER JOIN #sPitTranList sptl
 	ON sptl.PitTranRID = ptc.PitTranRID;
@@ -761,23 +769,18 @@ BEGIN
 		PitTranRID,
 		CustType,
 		CustName_Display,
-		MemberCodeID,
-		IsCust,
-		IsNotCustCount
+		MemberCodeID
 	)
 	SELECT 		
 		spctl.PitTranRID,
 		spctl.CustType,
 		STRING_AGG(spctl.CustName_Display,  N'、 ') AS CustName_Display,
-		spctl.MemberCodeID,
-		spctl.IsCust,
-		0
+		spctl.MemberCodeID
 	FROM #sPitCustTmpList spctl
 	GROUP BY 
 		spctl.PitTranRID,
 		spctl.CustType,
-		spctl.MemberCodeID,
-		spctl.IsCust
+		spctl.MemberCodeID
 
 
 	--計LastTableAmt = 上更tableamt+本更capitalAMT 
@@ -833,20 +836,6 @@ BEGIN
 	FROM cteShiftSum ptr	
 	WHERE 
 		ptr.RowNum = 1
-
-	;WITH ctePitTranCustIsCustList AS (
-	SELECT 
-	PitTranRID,
-	COUNT(1) AS IsNotCustCount FROM #sPitCustTmpList
-	WHERE IsCust = 'N'
-	GROUP BY PitTranRID
-	)
-
-	UPDATE spct 
-	SET spct.IsNotCustCount = cptcil.IsNotCustCount
-	FROM #sPitCustList spct
-	INNER JOIN ctePitTranCustIsCustList cptcil
-	ON cptcil.PitTranRID = spct.PitTranRID
 
 
 	--入場客人
@@ -968,17 +957,13 @@ BEGIN
 		AND sarl.RollTranSection = sptl.RollTranSection
 	LEFT JOIN #sPitTranSeat spts
 		ON spts.PitTranRID = sptl.PitTranRID
-	--LEFT JOIN #sPitCustList spcl
-	--	ON spcl.PitTranRID = sptl.PitTranRID
-	--	AND spcl.CustType IN ('OWNER', 'BOSS', 'AUTH')
-	LEFT JOIN #sPitCustList spcl --updated on 31/3/2020 op : 37374
+	LEFT JOIN #sPitCustList spcl
 		ON spcl.PitTranRID = sptl.PitTranRID
-		AND ((spcl.CustType IN ('OWNER', 'BOSS', 'AUTH') AND Iscust = 'N') OR (spcl.CustType IN ('BOSS', 'OWNER') AND Iscust = 'Y' AND spcl.IsNotCustCount = 0))
+		AND spcl.CustType IN ('OWNER', 'BOSS', 'AUTH')
 	LEFT JOIN #sPitCustList spclc
 		ON sptl.PitTranRID = spclc.PitTranRID
-		AND spclc.IsCust = 'Y'
-		--AND ((sptl.AgentType = 'AGENT' AND spclc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
-		--	OR sptl.AgentType = 'GAMBLERS' AND spclc.CustType IN ('OWNER', 'BOSS', 'TELBCUST')) 
+		AND ((sptl.AgentType = 'AGENT' AND spclc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
+			OR sptl.AgentType = 'GAMBLERS' AND spclc.CustType IN ('OWNER', 'BOSS', 'TELBCUST')) 
 	LEFT JOIN #sPitCapital spc
 		ON spc.PitTranRID = sptl.PitTranRID
 	LEFT JOIN #sPitLeave spl
@@ -999,7 +984,6 @@ BEGIN
 		ON pcd.ProgramCentreRID = pcen.RowID
 	LEFT JOIN dbo.Program p
 		ON p.RowID = pcen.ProgramRID
-
 
 	INSERT INTO #sSuspendList
 	(
@@ -1241,6 +1225,7 @@ BEGIN
 			sptl.PitTranRID IS NULL
 
 	END
+
 	
 	-- update Ratio
 	;WITH cteBPlayRefNo AS (
@@ -1266,22 +1251,124 @@ BEGIN
 	FROM #sDataList sdl
 	INNER join cteBplayDetail cbd 
 		ON cbd.wRefNo = sdl.RefNoBPlay
+
+	INSERT INTO #sNoNeedContactDataList 
+	( 
+		PitTranRID ,
+		AgentCodeIn,
+		RollTranNo 
+	)
+	SELECT 
+		PitTranRID ,
+		AgentCodeIn,
+		RollTranNo 
+	FROM #sDataList
+	WHERE IsEnableContact = 'N' AND PitTranRID != 0
+
+	INSERT INTO #sCurrRate
+	(
+	    CurrCode,
+	    ToCurrCode,
+	    FxRate
+	)	
+	SELECT 
+		wCurr,
+		wToCurr,		
+		ISNULL(wFxRate,1) AS wFxRate
+	FROM RollsMary.dbo.fnGetCurrListByDate('','HKD', @sNow)
+	
+
+	-- 500萬本金開工
+	INSERT INTO #sPitNeedContactList 
+	( 
+		PitTranRID ,
+		AgentCodeIn,
+		RollTranNo 
+	)
+	SELECT 
+		0,
+		'',
+		snncl.RollTranNo
+	FROM #sNoNeedContactDataList snncl
+	INNER JOIN #sAllPitTranCapital slptc
+		ON slptc.PitTranRID = snncl.PitTranRID
+		AND slptc.RecType = 'Capital'
+	INNER JOIN #sCurrRate scr 
+		ON scr.CurrCode = slptc.CurrCode
+	GROUP BY 
+        snncl.RollTranNo
+	HAVING SUM(slptc.Amt * scr.FxRate) >= 5000000
+
+
+	-- 最近旅程有投訴之客人
+	INSERT INTO #sPitNeedContactList
+	( 
+		PitTranRID ,
+		AgentCodeIn,
+		RollTranNo 
+	)
+	SELECT 
+		0,
+		snncl.AgentCodeIn,
+		''
+	FROM CRM.dbo.eComplaint ec
+	INNER JOIN Rollsmary.dbo.eTrip et
+		ON et.wAgentCodeIn = ec.wAgentCodeIn
+	INNER JOIN #sNoNeedContactDataList snncl
+		ON ec.wAgentCodeIn = snncl.AgentCodeIn
+	LEFT JOIN #sPitNeedContactList spncl
+		ON spncl.AgentCodeIn = snncl.AgentCodeIn
+	WHERE 
+		ec.wStatus = 'A' 
+		AND ec.wTranDt >= @sCheckDate
+		AND @sCheckDate BETWEEN et.wStartDateTime AND et.wEndDateTime
+		AND spncl.AgentCodeIn IS NULL
+
+	--新開戶/當天生日
+	INSERT #sPitNeedContactList 
+	( 
+		PitTranRID ,
+		AgentCodeIn,
+		RollTranNo 
+	)
+	SELECT DISTINCT snncl.PitTranRID , snncl.AgentCodeIn, '' 
+	FROM #sNoNeedContactDataList snncl 
+	INNER JOIN RollsMary.dbo.mAgent ma
+		ON ma.wAgentCodeIn = snncl.AgentCodeIn
+	INNER JOIN #sDataList sdl
+		ON sdl.PitTranRID = snncl.PitTranRID
+	LEFT JOIN #sPitNeedContactList spncl
+		ON spncl.AgentCodeIn = snncl.AgentCodeIn
+    WHERE 
+		ma.wType = 'AGENT'
+		AND (
+			ma.wCreateDate >= @sCheckDate 
+			OR 
+			(ma.wBirthDate IS NOT NULL
+			AND 
+			(DATEFROMPARTS(YEAR(sdl.CheckInDT), MONTH(ma.wBirthDate), DAY(ma.wBirthDate)) BETWEEN sdl.CheckInDT AND ISNULL(sdl.CheckOutDT, @sNow)
+			OR 
+			DATEFROMPARTS(YEAR(sdl.CheckOutDT), MONTH(ma.wBirthDate), DAY(ma.wBirthDate)) BETWEEN sdl.CheckInDT AND ISNULL(sdl.CheckOutDT, @sNow)
+			)))
+		AND spncl.AgentCodeIn IS NULL
+	
 	
 	-- 批額戶口首次本廳(不限本金金額)
 	;WITH cteFirstTime AS (
 		SELECT snncl.RollTranNo
-		FROM #sDataList snncl
+		FROM #sNoNeedContactDataList snncl
+		LEFT JOIN #sPitNeedContactList spncl
+			ON spncl.AgentCodeIn = snncl.AgentCodeIn
 		INNER JOIN dbo.PitTran pt
 			ON pt.AgentCodeIn = snncl.AgentCodeIn
-		WHERE 
-			pt.CompNo = @sCompNo 
-			AND pt.CageCodeIn = @sCageCodeIn
-			AND snncl.IsEnableContact = 'N' 
-			AND snncl.PitTranRID != 0
+		WHERE pt.CompNo = @sCompNo 
+		AND pt.CageCodeIn = @sCageCodeIn
+		AND	spncl.AgentCodeIn IS NULL 
 		GROUP BY
 			snncl.RollTranNo
 			HAVING COUNT(*) = 1 
 	)
+
 	INSERT INTO #sPitNeedContactList 
 	( 
 		PitTranRID ,
@@ -1447,6 +1534,7 @@ BEGIN
 		ON sdl.AgentCodeIn = cp.AgentCodeIn AND cp.wQty > 0
 	LEFT JOIN cteAgentActivity caa -- added on 13/01/2020
 		ON sdl.AgentCodeIn = caa.AgentCodeIn
+
 	ORDER BY 
 		sdl.Seq, sdl.CheckInDT
 	
@@ -1503,7 +1591,13 @@ BEGIN
 		DROP TABLE #sAllPitTranCapital	
 
 	IF OBJECT_ID('tempdb..#sPitNeedContactList') IS NOT NULL 
-		DROP TABLE #sPitNeedContactList					
+		DROP TABLE #sPitNeedContactList	
+
+	IF OBJECT_ID('tempdb..#sNoNeedContactDataList') IS NOT NULL 
+		DROP TABLE #sNoNeedContactDataList			
+	
+	IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL 
+		DROP TABLE #sCurrRate		
 END
 
 GO

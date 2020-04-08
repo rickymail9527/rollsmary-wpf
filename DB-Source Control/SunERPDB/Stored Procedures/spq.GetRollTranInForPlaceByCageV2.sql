@@ -10,7 +10,7 @@ CREATE PROCEDURE [spq].[GetRollTranInForPlaceByCageV2]
 		版面:場面-->場面管理右邊戶口列表,ipad場面左邊列表未入場客人新增時候的查詢
 
 		EXEC [spq].[GetRollTranInForPlaceByCageV2] 10,'1000000001',N'',N'',N'','2017-04-20 00:00:00',0,'','','A'
-		EXEC [spq].[GetRollTranInForPlaceByCageV2] 80,'8000000001',N'',N'','N','2012-06-20 00:00:00',NULL
+		EXEC [spq].[GetRollTranInForPlaceByCageV2] 30,'3000000001',N'',N'','N','2012-06-20 00:00:00',NULL
 	*/
       @pCompNo INT ,
       @pCageCodeIn VARCHAR(14) ,
@@ -38,15 +38,7 @@ AS --DECLARE
         SET NOCOUNT ON;
 
         DECLARE @sYearMth VARCHAR(6);
-		DECLARE @lRowID BIGINT
-		DECLARE @lCustomerName NVARCHAR(40)
-		DECLARE @lSMSStatus VARCHAR(1)
-		DECLARE @sShiftStartTime DATETIME2(7)
-		DECLARE @sShiftEndTime   DATETIME2(7)
-
-		SET @lCustomerName = ISNULL(@pCustomerName, '')
-		SET @lRowID = ISNULL(@pRowID, 0)
-		SET @lSMSStatus = ISNULL(@pSMSStatus, '')
+	
  --   DECLARE @sRtnTable AS TABLE (
  --   wCnt INT ,
  --   RowID BIGINT NOT NULL,
@@ -136,43 +128,6 @@ AS --DECLARE
  --   SELECT * FROM @sRtnTable;
  --   RETURN;
 	
-		CREATE TABLE #sTempAllRollTran
-			(
-			RowID BIGINT,
-            wCompNo INT,
-            wCageCodeIn VARCHAR(14),
-            wTranNo VARCHAR(14),
-            wDate DATE,
-            wShift CHAR(1),
-            wInDateTime DATETIME2(7),
-            wOutDateTime DATETIME2(7),
-            wCounter VARCHAR(2),
-            wRollCount VARCHAR(2),
-            wChipCode VARCHAR(10),
-            wAgentCodeIn VARCHAR(14),
-            wCurrCode VARCHAR(3),
-            wFxRate NUMERIC(12, 6),
-            wCardCode NVARCHAR(5),
-            wRolling NUMERIC(22, 4),
-            wRollingKey NUMERIC(22, 4),
-            wCustWinLoss NUMERIC(22, 4),
-            wStatus CHAR(1),
-            wStatus_Place CHAR(1),
-            wStatus_SMS CHAR(1),
-            wPeriodCodeIn VARCHAR(14),
-            wUpdBy BIGINT,
-            wUpdDt DATETIME2(7),
-            wAgentStaffName NVARCHAR(50),
-            wIsOperateTran CHAR(1),
-            wIsCageFirst CHAR(1),
-            wIsGrpFirst CHAR(1),
-            wRefNoOperate VARCHAR(200),
-            wRefNoForeign VARCHAR(200),
-            wRefNoBPlay VARCHAR(200),
-            wTelbSessionID BIGINT,
-            wPlayType VARCHAR(10),
-			wShowType VARCHAR(3)
-		);
 
         CREATE TABLE #sAllRollTran
             (
@@ -208,8 +163,8 @@ AS --DECLARE
               wRefNoForeign VARCHAR(200) ,
               wRefNoBPlay VARCHAR(200) ,
               wTelbSessionID BIGINT ,
-              wPlayType VARCHAR(10) --,
-              --wMthRollCount INT
+              wPlayType VARCHAR(10) ,
+              wMthRollCount INT
             );
 
         CREATE TABLE #sAllCustWinLossTran
@@ -224,50 +179,50 @@ AS --DECLARE
               wCurrCode VARCHAR(3),	   
             );
 
-        --CREATE TABLE #sAllCustExternalRoll
-        --    (
-        --      RowID BIGINT ,
-        --      wTotRollingAmt NUMERIC(18, 4) ,
-        --      wCustomerRid BIGINT ,
-        --      wCustomerID VARCHAR(50) ,
-        --      wRollTranRid BIGINT
-        --    );
+        CREATE TABLE #sAllCustExternalRoll
+            (
+              RowID BIGINT ,
+              wTotRollingAmt NUMERIC(18, 4) ,
+              wCustomerRid BIGINT ,
+              wCustomerID VARCHAR(50) ,
+              wRollTranRid BIGINT
+            );
 
-        --CREATE TABLE #sAllCreditTran
-        --    (
-        --      wAgentCodeIn VARCHAR(14) ,
-        --      wCapitalAmt NUMERIC(18, 4)
-        --    );
+        CREATE TABLE #sAllCreditTran
+            (
+              wAgentCodeIn VARCHAR(14) ,
+              wCapitalAmt NUMERIC(18, 4)
+            );
 
-        --CREATE TABLE #sAllOperateTranDtl
-        --    (
-        --      RowID BIGINT ,
-        --      wStatusOperate VARCHAR(5) ,
-        --      wStatusPlace VARCHAR(5) ,
-        --      wAmount NUMERIC(18, 4) ,
-        --      wRolling NUMERIC(18, 4) ,
-        --      wWinLoss NUMERIC(18, 4) ,
-        --      wCapitalTemp NUMERIC(18, 4) ,
-        --      wRollTranNo VARCHAR(14)
-        --    );
+        CREATE TABLE #sAllOperateTranDtl
+            (
+              RowID BIGINT ,
+              wStatusOperate VARCHAR(5) ,
+              wStatusPlace VARCHAR(5) ,
+              wAmount NUMERIC(18, 4) ,
+              wRolling NUMERIC(18, 4) ,
+              wWinLoss NUMERIC(18, 4) ,
+              wCapitalTemp NUMERIC(18, 4) ,
+              wRollTranNo VARCHAR(14)
+            );
 
-        --CREATE	TABLE #sAllTelebetTran
-        --    (
-        --      RowID BIGINT ,
-        --      wSessionID BIGINT
-        --    );
+        CREATE	TABLE #sAllTelebetTran
+            (
+              RowID BIGINT ,
+              wSessionID BIGINT
+            );
 
-        --CREATE TABLE #sAllBPlayTranAgent
-        --    (
-        --      wRefNo VARCHAR(20) ,
-        --      wRatio NUMERIC(18, 9)
-        --    );
+        CREATE TABLE #sAllBPlayTranAgent
+            (
+              wRefNo VARCHAR(20) ,
+              wRatio NUMERIC(18, 9)
+            );
 
-        --CREATE	TABLE #sRollTran
-        --    (
-        --      wTranNo VARCHAR(14) ,
-        --      wSetType VARCHAR(5)
-        --    );
+        CREATE	TABLE #sRollTran
+            (
+              wTranNo VARCHAR(14) ,
+              wSetType VARCHAR(5)
+            );
 
         CREATE TABLE #sMDAgentLst
             (
@@ -285,16 +240,6 @@ AS --DECLARE
         DECLARE @sUseArch VARCHAR(1);
         SELECT  @sUseArch = RollsMary.dbo.fnGetUseArch(CONCAT(@sYearMth, '01'));
 
-		SELECT 		
-		@sShiftStartTime = ps.StartDT,
-		@sShiftEndTime = ps.EndDT
-	FROM dbo.PitShift ps
-	WHERE 
-		ps.CompNo = @pCompNo
-		AND ps.CageCodeIn = @pCageCodeIn
-		AND ps.PitDate = @pDate;
-									
-
         WITH    cteAllCustWinLossTran
                   AS ( SELECT   pt.RowID ,
                                 pt.CompNo as wCompNo ,
@@ -306,8 +251,7 @@ AS --DECLARE
 								ptc.ReferRID  AS wCustomerRid,
                                 pt.CurrCode AS wCurrCode
                        FROM    dbo.PitTran AS pt WITH ( NOLOCK )
-					   --LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
-					   LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ( ptc.PitTranRID=pt.RowID AND ptc.IsCust='Y')
+					   LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
 					   LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'				
                        WHERE    ( @pCompNo = 0
                                   OR pt.CompNo = @pCompNo
@@ -327,9 +271,23 @@ AS --DECLARE
                             wCustomerRid ,
                             wCurrCode
                     FROM    cteAllCustWinLossTran;
-
-					 INSERT INTO #sTempAllRollTran
-					 SELECT   RowID ,
+	   
+        WITH    ctePlaceCustWinLoss
+                  AS ( SELECT   acwlt.wRollTranNo
+                       FROM     #sAllCustWinLossTran acwlt
+								INNER JOIN dbo.PitTran pt ON pt.RowID=acwlt.RowID
+							    LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')					
+								LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
+								LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
+                       WHERE    acwlt.wDate = @pDate
+                                AND ( (  ISNULL(ma.wCName, ISNULL(ct.CustName,ptc.CustName))  LIKE N'%'
+                                        + @pCustomerName + N'%' )
+                                      OR ISNULL(@pCustomerName, '') = ''
+                                    )
+                       GROUP BY acwlt.wRollTranNo
+                     ),
+                cteAllRollTran
+                  AS ( SELECT   RowID ,
                                 wCompNo ,
                                 wCageCodeIn ,
                                 wTranNo ,
@@ -367,15 +325,14 @@ AS --DECLARE
                        WHERE    @sUseArch = 'Y'
                                 AND wCompNo = @pCompNo
                                 AND( wCageCodeIn = @pCageCodeIn OR @pCompNo IN (54,10))-- OP ##29169 [柬埔寨西港] & [柬埔寨西港2] 帳房開數都統一開到 [柬埔寨西港] 場面管理V3上面(星2,西港2)
-                                AND ( @lRowID = 0
-                                      OR RowID = @lRowID
+                                AND ( ISNULL(@pRowID, 0) = 0
+                                      OR RowID = @pRowID
                                     )
                                 AND ( @pStatus = ''
                                       OR @pStatus = wStatus
                                     )
 								AND wShowType NOT LIKE '%E%'
-
-                       INSERT INTO #sTempAllRollTran
+                       UNION ALL
                        SELECT   RowID ,
                                 wCompNo ,
                                 wCageCodeIn ,
@@ -413,43 +370,15 @@ AS --DECLARE
                        FROM     RollsMary.dbo.eRollTran WITH ( NOLOCK )
                        WHERE    wCompNo = @pCompNo
                                 AND (wCageCodeIn = @pCageCodeIn OR @pCompNo IN (54,10))-- OP ##29169 [柬埔寨西港] & [柬埔寨西港2] 帳房開數都統一開到 [柬埔寨西港] 場面管理V3上面(星2,西港2)
-                                AND ( @lRowID = 0
-                                      OR RowID = @lRowID
+                                AND ( ISNULL(@pRowID, 0) = 0
+                                      OR RowID = @pRowID
                                     )
                                 AND ( @pStatus = ''
                                       OR @pStatus = wStatus
                                     )
 								AND wShowType NOT LIKE '%E%'
-								
-        ;WITH    ctePlaceCustWinLoss
-                  AS ( SELECT   acwlt.wRollTranNo
-                       FROM     #sAllCustWinLossTran acwlt
-								INNER JOIN dbo.PitTran pt ON pt.RowID=acwlt.RowID
-							    --LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')					
-								LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ( ptc.PitTranRID=pt.RowID AND ptc.IsCust='Y')
-								LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
-								LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
-                       WHERE    --acwlt.wDate = @pDate
-					            (
-			                   pt.RecStatus = 'A' 
-			                   AND (
-				                    pt.CheckInDT <= @sShiftEndTime -- 個更完結前入場
-				                    OR pt.IsNextShiftCheckIn = 'Y' AND pt.PitDate = @pDate)
-			                   OR (pt.RecStatus = 'T' AND 
-				               ((pt.CheckOutDT >= @sShiftStartTime AND pt.CheckOutDT <= @sShiftEndTime) -- 當日離場
-				               OR (pt.CheckInDT <= @sShiftStartTime AND pt.CheckOutDT > @sShiftEndTime) -- 已離場 + 當日在場
-				               OR (pt.CheckInDT >= @sShiftStartTime AND pt.CheckInDT <= @sShiftEndTime) -- 已離場 + 當日入場
-				               OR (pt.IsNextShiftCheckOut = 'Y' AND pt.CheckOutPitDate = @pDate)	-- 已離場 + 跨更離場, added on 27/05/2019
-					)
-				)
-			)
-                                AND
-								( (  ISNULL(ma.wCName, ISNULL(ct.CustName,ptc.CustName))  LIKE N'%'
-                                        + @lCustomerName + N'%' )
-                                      OR @lCustomerName = ''
-                                    )
-                       GROUP BY acwlt.wRollTranNo
-                     ), cteAllRollTranDtl
+                     ),
+                cteAllRollTranDtl
                   AS ( SELECT   cart.RowID ,
                                 cart.wCompNo ,
                                 cart.wCageCodeIn ,
@@ -483,16 +412,16 @@ AS --DECLARE
                                 cart.wRefNoBPlay ,
                                 cart.wTelbSessionID ,
                                 cart.wPlayType
-                       FROM     #sTempAllRollTran cart
+                       FROM     cteAllRollTran cart
                                 LEFT JOIN ctePlaceCustWinLoss cpcwl ON wTranNo = cpcwl.wRollTranNo
-                       WHERE    ( ( @lSMSStatus = 'C'
+                       WHERE    ( ( ISNULL(@pSMSStatus, '') = 'C'
                                     AND ISNULL(wStatus_SMS, '') = 'C'
                                     AND (cpcwl.wRollTranNo IS NOT NULL OR cart.wDate = @pDate)
                                   )
-                                  OR ( @lSMSStatus = 'O'
+                                  OR ( ISNULL(@pSMSStatus, '') = 'O'
                                        AND ISNULL(cart.wStatus_SMS, '') = ''
                                      )
-                                  OR ( @lSMSStatus = 'A'
+                                  OR ( ISNULL(@pSMSStatus, '') = 'A'
                                        AND ( ((wRollTranNo IS NOT NULL OR cart.wDate = @pDate)
                                                AND ISNULL(cart.wStatus_SMS, '') = 'C'
                                              )
@@ -501,16 +430,16 @@ AS --DECLARE
                                      )
                                 )
 								AND cart.wShowType NOT LIKE '%E%'
-                     )--,
-                --cteRollCount
-                --  AS ( SELECT   cartd.RowID ,
-                --                COUNT(1) AS wMthRollCount
-                --       FROM     cteAllRollTranDtl cartd
-                --                LEFT JOIN cteAllRollTran cart ON cartd.wAgentCodeIn = cart.wAgentCodeIn
-                --       WHERE    cart.wPeriodCodeIn LIKE '%' + @sYearMth + '%'
-                --                AND cart.wInDateTime < cartd.wInDateTime
-                --       GROUP BY cartd.RowID
-                --     )
+                     ),
+                cteRollCount
+                  AS ( SELECT   cartd.RowID ,
+                                COUNT(1) AS wMthRollCount
+                       FROM     cteAllRollTranDtl cartd
+                                LEFT JOIN cteAllRollTran cart ON cartd.wAgentCodeIn = cart.wAgentCodeIn
+                       WHERE    cart.wPeriodCodeIn LIKE '%' + @sYearMth + '%'
+                                AND cart.wInDateTime < cartd.wInDateTime
+                       GROUP BY cartd.RowID
+                     )
             INSERT  INTO #sAllRollTran
                     SELECT  cartd.RowID ,
                             cartd.wCompNo ,
@@ -544,222 +473,12 @@ AS --DECLARE
                             cartd.wRefNoForeign ,
                             cartd.wRefNoBPlay ,
                             cartd.wTelbSessionID ,
-                            cartd.wPlayType --,
-                            --crc.wMthRollCount
+                            cartd.wPlayType ,
+                            crc.wMthRollCount
                     FROM    cteAllRollTranDtl cartd
-                            --LEFT JOIN cteRollCount crc ON cartd.RowID = crc.RowID;
+                            LEFT JOIN cteRollCount crc ON cartd.RowID = crc.RowID;
 
-        --WITH    cteAllCustExternalRoll
-        --          AS ( SELECT   ecer.RowID ,
-        --                        ecer.wTotRollingAmt ,
-        --                        ecer.wCustomerRid ,
-        --                        ecer.wRollTranRid
-        --               FROM     RollsMary.dbo.eCustExternalRoll AS ecer
-        --                        INNER JOIN #sAllRollTran AS sart ON sart.RowID = ecer.wRollTranRid
-        --               UNION
-        --               SELECT   vcer.RowID ,
-        --                        vcer.wTotRollingAmt ,
-        --                        vcer.wCustomerRid ,
-        --                        vcer.wRollTranRid
-        --               FROM     RollsMary.arch.vwCustExternalRoll AS vcer
-        --                        INNER JOIN #sAllRollTran AS sart ON sart.RowID = vcer.wRollTranRid
-        --             )
-        --    INSERT  INTO #sAllCustExternalRoll
-        --            SELECT  cacer.RowID ,
-        --                    cacer.wTotRollingAmt ,
-        --                    cacer.wCustomerRid ,
-        --                    mce.wCustomerID ,
-        --                    cacer.wRollTranRid
-        --            FROM    cteAllCustExternalRoll cacer
-        --                    LEFT JOIN RollsMary.dbo.mCustExternal mce ON mce.wCustomerRid = cacer.wCustomerRid;
-
-        --WITH    cteAllCreditTran
-        --          AS ( SELECT   ect.wAgentCodeIn ,
-        --                        CASE WHEN ect.wCurrCode = 'HKD'
-        --                             THEN ect.wCapitalAmt
-        --                             ELSE 0
-        --                        END
-        --                        + CASE WHEN ect.wCurrCode <> 'HKD'
-        --                               THEN ect.wForeignCapitalAmt
-        --                                    * ect.wFxRate
-        --                               ELSE 0
-        --                          END AS wCapitalAmt
-        --               FROM     RollsMary.dbo.eCreditTran AS ect WITH ( NOLOCK )
-        --               WHERE    ect.wStatus = 'O'
-        --              --  UNION ALL
-        --              --  SELECT   vct.wAgentCodeIn ,
-        --              --           CASE WHEN vct.wCurrCode = 'HKD'
-        --              --                THEN vct.wCapitalAmt
-        --              --                ELSE 0
-        --              --           END
-        --              --           + CASE WHEN vct.wCurrCode <> 'HKD'
-        --              --                  THEN vct.wForeignCapitalAmt
-        --              --                       * vct.wFxRate
-        --              --                  ELSE 0
-        --              --             END AS wCapitalAmt
-        --              --  FROM     arch.vwCreditTran AS vct WITH ( NOLOCK )
-        --              --  WHERE    vct.wStatus = 'O'
-        --             )
-        --    INSERT  INTO #sAllCreditTran
-        --            SELECT  cact.wAgentCodeIn ,
-        --                    SUM(cact.wCapitalAmt)
-        --            FROM    cteAllCreditTran cact
-        --            GROUP BY cact.wAgentCodeIn;
-
-        --WITH    cteAllOperateTranDtl
-        --          AS ( SELECT   eotd.RowID ,
-        --                        eotd.wStatusOperate ,
-        --                        eotd.wStatusPlace ,
-        --                        eotd.wAmount ,
-        --                        eotd.wRolling ,
-        --                        eotd.wWinLoss ,
-        --                        eotd.wCapitalTemp ,
-        --                        eotd.wRollTranNo
-        --               FROM     RollsMary.dbo.eOperateTranDtl AS eotd
-        --                        INNER JOIN #sAllRollTran AS sart ON sart.wTranNo = eotd.wRollTranNo
-        --              --  UNION ALL
-        --              --  SELECT   votd.RowID ,
-        --              --           votd.wStatusOperate ,
-        --              --           votd.wStatusPlace ,
-        --              --           votd.wAmount ,
-        --              --           votd.wRolling ,
-        --              --           votd.wWinLoss ,
-        --              --           votd.wCapitalTemp ,
-        --              --           votd.wRollTranNo
-        --              --  FROM     arch.vwOperateTranDtl AS votd
-        --              --           INNER JOIN #sAllRollTran AS sart ON sart.wTranNo = votd.wRollTranNo
-        --             )
-        --    INSERT  INTO #sAllOperateTranDtl
-        --            SELECT  RowID ,
-        --                    wStatusOperate ,
-        --                    wStatusPlace ,
-        --                    wAmount ,
-        --                    wRolling ,
-        --                    wWinLoss ,
-        --                    wCapitalTemp ,
-        --                    wRollTranNo
-        --            FROM    cteAllOperateTranDtl;
-
-        --WITH    cteAllTelebetTran
-        --          AS ( SELECT   ett.RowID ,
-        --                        ett.wSessionID
-        --               FROM     RollsMary.dbo.eTelebetTran AS ett WITH ( NOLOCK )
-        --                        INNER JOIN #sAllRollTran sart ON ett.wSessionID = sart.wTelbSessionID
-        --               WHERE    ett.wSessionID <> 0
-        --               UNION ALL
-        --               SELECT   vtt.RowID ,
-        --                        vtt.wSessionID
-        --               FROM     RollsMary.arch.vwTelebetTran AS vtt WITH ( NOLOCK )
-        --                        INNER JOIN #sAllRollTran sart ON vtt.wSessionID = sart.wTelbSessionID
-        --               WHERE    vtt.wSessionID <> 0
-        --             )
-        --    INSERT  INTO #sAllTelebetTran
-        --            SELECT  RowID ,
-        --                    wSessionID
-        --            FROM    cteAllTelebetTran;
-
-     --   WITH    cteAllBplayTran
-     --             AS ( SELECT   ebpt.wRefNo ,
-     --                           ebpt.RowID ,
-     --                           ebpt.wAgentCodeIn
-     --                  FROM     RollsMary.dbo.eBPlayTran AS ebpt
-     --                           INNER JOIN #sAllRollTran AS sart ON sart.wRefNoBPlay = ebpt.wRefNo
-     --                  UNION ALL
-     --                  SELECT   vbpt.wRefNo ,
-     --                           vbpt.RowID ,
-     --                           vbpt.wAgentCodeIn
-     --                  FROM     RollsMary.arch.vwBPlayTran AS vbpt
-     --                           INNER JOIN #sAllRollTran AS sart ON sart.wRefNoBPlay = vbpt.wRefNo
-     --                ),
-     --           cteAllBPlayTranAgent
-     --             AS ( SELECT   ebpta.wBPlayTranRID ,
-     --                           ebpta.wAgentCodeIn ,
-     --                           ebpta.wRatio
-     --                  FROM     RollsMary.dbo.eBPlayTranAgent AS ebpta
-     --                  UNION ALL
-     --                  SELECT   vbpta.wBPlayTranRID ,
-     --                           vbpta.wAgentCodeIn ,
-     --                           vbpta.wRatio
-     --                  FROM     RollsMary.arch.vwBPlayTranAgent AS vbpta
-     --                )
-     --       INSERT  INTO #sAllBPlayTranAgent
-     --               SELECT  cabt.wRefNo ,
-     --                       cabta.wRatio
-     --               FROM    cteAllBplayTran cabt
-     --                       INNER JOIN cteAllBPlayTranAgent cabta ON ( cabta.wBPlayTranRID = cabt.RowID
-     --                                                         AND cabta.wAgentCodeIn = cabt.wAgentCodeIn
-     --                                                         )
-					--GROUP BY cabt.wRefNo ,
-     --                       cabta.wRatio;
-
-        --WITH    cteAllRollTranDtl
-        --          AS ( SELECT   vrtd.RowID ,
-        --                        vrtd.wTranNo ,
-        --                        vrtd.wSeqNo ,
-        --                        vrtd.wSetType
-        --               FROM     RollsMary.arch.vwRollTranDtl AS vrtd WITH ( NOLOCK )
-        --                        INNER JOIN #sAllRollTran AS sart ON sart.wTranNo = vrtd.wTranNo
-        --               WHERE    @sUseArch = 'Y'
-        --                        AND vrtd.wSetType = 'KEY'
-        --               UNION ALL
-        --               SELECT   ertd.RowID ,
-        --                        ertd.wTranNo ,
-        --                        ertd.wSeqNo ,
-        --                        ertd.wSetType
-        --               FROM     RollsMary.dbo.eRollTranDtl AS ertd WITH ( NOLOCK )
-        --                        INNER JOIN #sAllRollTran AS sart ON sart.wTranNo = ertd.wTranNo
-        --               WHERE    ertd.wSetType = 'KEY'
-        --             ),
-        --        cteRollTranDtl
-        --          AS ( SELECT   MAX(cartd.wSeqNo) AS wSeqNo ,
-        --                        cartd.wTranNo
-        --               FROM     cteAllRollTranDtl cartd
-        --               GROUP BY cartd.wTranNo
-        --               HAVING   COUNT(*) > 1
-        --             )
-        --    INSERT  INTO #sRollTran
-        --            SELECT DISTINCT
-        --                    crtd.wTranNo ,
-        --                    'KEY' AS wSetType
-        --            FROM    cteAllRollTranDtl cartd
-        --                    INNER JOIN cteRollTranDtl crtd ON crtd.wTranNo = cartd.wTranNo
-        --                                                      AND crtd.wSeqNo = cartd.wSeqNo;
-
-	   INSERT INTO #sMDAgentLst (wAgentCodeIn, wUpdDt) EXEC RollsMary.spq.GetMDAgentLst;
-												  
-        WITH    cteRollCount
-                  AS (SELECT   cartd.RowID ,
-							   COUNT(1) AS wMthRollCount
-					  FROM     #sAllRollTran cartd
-							   LEFT JOIN #sTempAllRollTran cart ON cartd.wAgentCodeIn = cart.wAgentCodeIn
-					  WHERE    cart.wPeriodCodeIn LIKE '%' + @sYearMth + '%'
-							   AND cart.wInDateTime < cartd.wInDateTime
-					  GROUP BY cartd.RowID
-                     ), 
-				cteCustWinLossTran
-                  AS ( SELECT   acwlt.wRollTranNo ,
-                                COUNT(1) AS wPlaceCount ,
-                                SUM(acwlt.wWinLoss) AS wPlaceWinLoss
-                       FROM     #sAllCustWinLossTran acwlt
-                       GROUP BY acwlt.wRollTranNo
-                     ),
-                cteHasOperate
-                  AS ( SELECT   wTranNo ,
-                                COUNT(*) AS wOpCnt
-                       FROM     RollsMary.dbo.eRollTranDtlOperate
-                       GROUP BY wTranNo
-                     ),
-                cteAgentBal
-                  AS ( SELECT   mab.wAgentCodeIn ,
-                                mab.wCurrCode ,
-                                SUM(mab.wStoreCashChip) AS wStoreCashChip ,
-                                SUM(mab.wMthInterestAmt) AS wMthInterestAmt
-                       FROM     RollsMary.dbo.mAgentBal AS mab
-                                INNER JOIN RollsMary.dbo.mCompany AS mc ON mab.wCompNo = mc.wCompNo
-                       GROUP BY mab.wAgentCodeIn ,
-                                mab.wCurrCode
-                     ),
-				cteAllCustExternalRoll
+        WITH    cteAllCustExternalRoll
                   AS ( SELECT   ecer.RowID ,
                                 ecer.wTotRollingAmt ,
                                 ecer.wCustomerRid ,
@@ -773,8 +492,17 @@ AS --DECLARE
                                 vcer.wRollTranRid
                        FROM     RollsMary.arch.vwCustExternalRoll AS vcer
                                 INNER JOIN #sAllRollTran AS sart ON sart.RowID = vcer.wRollTranRid
-                     ),
-			    cteAllCreditTran
+                     )
+            INSERT  INTO #sAllCustExternalRoll
+                    SELECT  cacer.RowID ,
+                            cacer.wTotRollingAmt ,
+                            cacer.wCustomerRid ,
+                            mce.wCustomerID ,
+                            cacer.wRollTranRid
+                    FROM    cteAllCustExternalRoll cacer
+                            LEFT JOIN RollsMary.dbo.mCustExternal mce ON mce.wCustomerRid = cacer.wCustomerRid;
+
+        WITH    cteAllCreditTran
                   AS ( SELECT   ect.wAgentCodeIn ,
                                 CASE WHEN ect.wCurrCode = 'HKD'
                                      THEN ect.wCapitalAmt
@@ -787,8 +515,27 @@ AS --DECLARE
                                   END AS wCapitalAmt
                        FROM     RollsMary.dbo.eCreditTran AS ect WITH ( NOLOCK )
                        WHERE    ect.wStatus = 'O'
-                     ),
-			    cteAllOperateTranDtl
+                      --  UNION ALL
+                      --  SELECT   vct.wAgentCodeIn ,
+                      --           CASE WHEN vct.wCurrCode = 'HKD'
+                      --                THEN vct.wCapitalAmt
+                      --                ELSE 0
+                      --           END
+                      --           + CASE WHEN vct.wCurrCode <> 'HKD'
+                      --                  THEN vct.wForeignCapitalAmt
+                      --                       * vct.wFxRate
+                      --                  ELSE 0
+                      --             END AS wCapitalAmt
+                      --  FROM     arch.vwCreditTran AS vct WITH ( NOLOCK )
+                      --  WHERE    vct.wStatus = 'O'
+                     )
+            INSERT  INTO #sAllCreditTran
+                    SELECT  cact.wAgentCodeIn ,
+                            SUM(cact.wCapitalAmt)
+                    FROM    cteAllCreditTran cact
+                    GROUP BY cact.wAgentCodeIn;
+
+        WITH    cteAllOperateTranDtl
                   AS ( SELECT   eotd.RowID ,
                                 eotd.wStatusOperate ,
                                 eotd.wStatusPlace ,
@@ -799,8 +546,30 @@ AS --DECLARE
                                 eotd.wRollTranNo
                        FROM     RollsMary.dbo.eOperateTranDtl AS eotd
                                 INNER JOIN #sAllRollTran AS sart ON sart.wTranNo = eotd.wRollTranNo
-                     ),
-			    cteAllTelebetTran
+                      --  UNION ALL
+                      --  SELECT   votd.RowID ,
+                      --           votd.wStatusOperate ,
+                      --           votd.wStatusPlace ,
+                      --           votd.wAmount ,
+                      --           votd.wRolling ,
+                      --           votd.wWinLoss ,
+                      --           votd.wCapitalTemp ,
+                      --           votd.wRollTranNo
+                      --  FROM     arch.vwOperateTranDtl AS votd
+                      --           INNER JOIN #sAllRollTran AS sart ON sart.wTranNo = votd.wRollTranNo
+                     )
+            INSERT  INTO #sAllOperateTranDtl
+                    SELECT  RowID ,
+                            wStatusOperate ,
+                            wStatusPlace ,
+                            wAmount ,
+                            wRolling ,
+                            wWinLoss ,
+                            wCapitalTemp ,
+                            wRollTranNo
+                    FROM    cteAllOperateTranDtl;
+
+        WITH    cteAllTelebetTran
                   AS ( SELECT   ett.RowID ,
                                 ett.wSessionID
                        FROM     RollsMary.dbo.eTelebetTran AS ett WITH ( NOLOCK )
@@ -812,8 +581,13 @@ AS --DECLARE
                        FROM     RollsMary.arch.vwTelebetTran AS vtt WITH ( NOLOCK )
                                 INNER JOIN #sAllRollTran sart ON vtt.wSessionID = sart.wTelbSessionID
                        WHERE    vtt.wSessionID <> 0
-                     ),
-			    cteAllBplayTran
+                     )
+            INSERT  INTO #sAllTelebetTran
+                    SELECT  RowID ,
+                            wSessionID
+                    FROM    cteAllTelebetTran;
+
+        WITH    cteAllBplayTran
                   AS ( SELECT   ebpt.wRefNo ,
                                 ebpt.RowID ,
                                 ebpt.wAgentCodeIn
@@ -836,8 +610,18 @@ AS --DECLARE
                                 vbpta.wAgentCodeIn ,
                                 vbpta.wRatio
                        FROM     RollsMary.arch.vwBPlayTranAgent AS vbpta
-                     ),
-			    cteAllRollTranDtl
+                     )
+            INSERT  INTO #sAllBPlayTranAgent
+                    SELECT  cabt.wRefNo ,
+                            cabta.wRatio
+                    FROM    cteAllBplayTran cabt
+                            INNER JOIN cteAllBPlayTranAgent cabta ON ( cabta.wBPlayTranRID = cabt.RowID
+                                                              AND cabta.wAgentCodeIn = cabt.wAgentCodeIn
+                                                              )
+					GROUP BY cabt.wRefNo ,
+                            cabta.wRatio;
+
+        WITH    cteAllRollTranDtl
                   AS ( SELECT   vrtd.RowID ,
                                 vrtd.wTranNo ,
                                 vrtd.wSeqNo ,
@@ -861,6 +645,39 @@ AS --DECLARE
                        FROM     cteAllRollTranDtl cartd
                        GROUP BY cartd.wTranNo
                        HAVING   COUNT(*) > 1
+                     )
+            INSERT  INTO #sRollTran
+                    SELECT DISTINCT
+                            crtd.wTranNo ,
+                            'KEY' AS wSetType
+                    FROM    cteAllRollTranDtl cartd
+                            INNER JOIN cteRollTranDtl crtd ON crtd.wTranNo = cartd.wTranNo
+                                                              AND crtd.wSeqNo = cartd.wSeqNo;
+
+	   INSERT INTO #sMDAgentLst (wAgentCodeIn, wUpdDt) EXEC RollsMary.spq.GetMDAgentLst;
+												  
+        WITH    cteCustWinLossTran
+                  AS ( SELECT   acwlt.wRollTranNo ,
+                                COUNT(1) AS wPlaceCount ,
+                                SUM(acwlt.wWinLoss) AS wPlaceWinLoss
+                       FROM     #sAllCustWinLossTran acwlt
+                       GROUP BY acwlt.wRollTranNo
+                     ),
+                cteHasOperate
+                  AS ( SELECT   wTranNo ,
+                                COUNT(*) AS wOpCnt
+                       FROM     RollsMary.dbo.eRollTranDtlOperate
+                       GROUP BY wTranNo
+                     ),
+                cteAgentBal
+                  AS ( SELECT   mab.wAgentCodeIn ,
+                                mab.wCurrCode ,
+                                SUM(mab.wStoreCashChip) AS wStoreCashChip ,
+                                SUM(mab.wMthInterestAmt) AS wMthInterestAmt
+                       FROM     RollsMary.dbo.mAgentBal AS mab
+                                INNER JOIN RollsMary.dbo.mCompany AS mc ON mab.wCompNo = mc.wCompNo
+                       GROUP BY mab.wAgentCodeIn ,
+                                mab.wCurrCode
                      ),
                 cteReturnRoll
                   AS ( SELECT   COUNT(rt.RowID) OVER ( ) AS wCnt ,
@@ -968,7 +785,7 @@ AS --DECLARE
                                 emn.wUpdBy AS wContactUpdBy ,
                                 mu3.wCName AS wContactUpdByCName,
 								emn.wUpdDt AS wContactUpdDt,
-                                crc.wMthRollCount ,
+                                rt.wMthRollCount ,
                                 ( CASE WHEN ISNULL(ismd.wAgentCodeIn, '') = ''
                                        THEN 'N'
                                        ELSE 'Y'
@@ -977,53 +794,23 @@ AS --DECLARE
                                 maLvl.wNickName AS wMDBossNickName,
 								(CASE WHEN mi1.RowID IS NOT NULL THEN 'Y' ELSE 'N' END ) AS wIsHighly_Valued
                        FROM     #sAllRollTran rt
-								LEFT JOIN cteRollCount crc ON rt.RowID = crc.RowID
-                                LEFT JOIN (
-									SELECT DISTINCT
-											crtd.wTranNo ,
-											'KEY' AS wSetType
-									FROM    cteAllRollTranDtl cartd
-											INNER JOIN cteRollTranDtl crtd ON crtd.wTranNo = cartd.wTranNo
-																			  AND crtd.wSeqNo = cartd.wSeqNo
-								) cteRt ON rt.wTranNo = cteRt.wTranNo
+                                LEFT JOIN #sRollTran cteRt ON rt.wTranNo = cteRt.wTranNo
                                 LEFT OUTER JOIN RollsMary.dbo.mAgent AS a WITH ( NOLOCK ) ON rt.wAgentCodeIn = a.wAgentCodeIn
                                                               AND a.wStatus = 'A'
                                 LEFT OUTER JOIN cteCustWinLossTran AS cwt ON cwt.wRollTranNo = rt.wTranNo
-                                LEFT OUTER JOIN cteAllOperateTranDtl AS otd ON otd.wRollTranNo = rt.wTranNo
+                                LEFT OUTER JOIN #sAllOperateTranDtl AS otd ON otd.wRollTranNo = rt.wTranNo
                                 LEFT OUTER JOIN cteHasOperate AS hasOp ON hasOp.wTranNo = rt.wTranNo
                                 LEFT OUTER JOIN RollsMary.dbo.mCage AS mc ON mc.wCageCodeIn = rt.wCageCodeIn
                                                               AND mc.wStatus = 'A'
-                                LEFT JOIN cteAllTelebetTran ett ON ett.wSessionID = rt.wTelbSessionID
-                                LEFT JOIN (
-									SELECT  cacer.RowID ,
-												cacer.wTotRollingAmt ,
-												cacer.wCustomerRid ,
-												mce.wCustomerID ,
-												cacer.wRollTranRid
-										FROM    cteAllCustExternalRoll cacer
-												LEFT JOIN RollsMary.dbo.mCustExternal mce ON mce.wCustomerRid = cacer.wCustomerRid
-								) ecer ON ecer.wRollTranRid = rt.RowID
+                                LEFT JOIN #sAllTelebetTran ett ON ett.wSessionID = rt.wTelbSessionID
+                                LEFT JOIN #sAllCustExternalRoll ecer ON ecer.wRollTranRid = rt.RowID
                                 LEFT JOIN cteAgentBal AS ab ON rt.wAgentCodeIn = ab.wAgentCodeIn
                                                               AND rt.wCurrCode = ab.wCurrCode
                                 LEFT OUTER JOIN RollsMary.dbo.mAgentExt AS mae ON a.wAgentCodeIn = mae.wAgentCodeIn
 								LEFT OUTER JOIN RollsMary.dbo.mAgentIdentity AS mi ON a.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
 								LEFT OUTER JOIN RollsMary.dbo.mAgentIdentity AS mi1 ON a.wAgentCodeIn = mi1.wAgentCodeIn AND mi1.wType = 'HIGHLY_VALUED' AND mi1.wValue = 'Y'
-                                LEFT OUTER JOIN (
-									SELECT  cact.wAgentCodeIn ,
-										SUM(cact.wCapitalAmt) AS wCapitalAmt
-									FROM    cteAllCreditTran cact
-									GROUP BY cact.wAgentCodeIn
-								)	AS ct ON rt.wAgentCodeIn = ct.wAgentCodeIn
-                                LEFT OUTER JOIN (
-									SELECT  cabt.wRefNo ,
-											cabta.wRatio
-									FROM    cteAllBplayTran cabt
-											INNER JOIN cteAllBPlayTranAgent cabta ON ( cabta.wBPlayTranRID = cabt.RowID
-																			  AND cabta.wAgentCodeIn = cabt.wAgentCodeIn
-																			  )
-									GROUP BY cabt.wRefNo ,
-											cabta.wRatio
-								) AS bpa ON bpa.wRefNo = rt.wRefNoBPlay
+                                LEFT OUTER JOIN #sAllCreditTran AS ct ON rt.wAgentCodeIn = ct.wAgentCodeIn
+                                LEFT OUTER JOIN #sAllBPlayTranAgent AS bpa ON bpa.wRefNo = rt.wRefNoBPlay
                                 LEFT OUTER JOIN RollsMary.dbo.eMDContactNotes emn ON rt.wTranNo = emn.wRollTranNo
                                 LEFT OUTER JOIN RollsMary.dbo.mUsr mu ON mu.RowID = emn.wOnSiteContactBy
                                 LEFT OUTER JOIN RollsMary.dbo.mUsr mu2 ON mu2.RowID = emn.wFollowBy
@@ -1135,8 +922,8 @@ AS --DECLARE
                     crr.wCardCode ,
                     crr.wInDateTime;
 
-		IF OBJECT_ID('tempdb..#sTempAllRollTran') IS NOT NULL
-			DROP TABLE #sTempAllRollTran;
+        IF OBJECT_ID('tempdb..#sRtnTable') IS NOT NULL
+            DROP TABLE #sRtnTable;
 
         IF OBJECT_ID('tempdb..#sAllRollTran') IS NOT NULL
             DROP TABLE #sAllRollTran;
@@ -1144,29 +931,30 @@ AS --DECLARE
         IF OBJECT_ID('tempdb..#sAllCustWinLossTran') IS NOT NULL
             DROP TABLE #sAllCustWinLossTran;
 
-        --IF OBJECT_ID('tempdb..#sAllCustExternalRoll') IS NOT NULL
-        --    DROP TABLE #sAllCustExternalRoll;
+        IF OBJECT_ID('tempdb..#sAllCustExternalRoll') IS NOT NULL
+            DROP TABLE #sAllCustExternalRoll;
 
-        --IF OBJECT_ID('tempdb..#sAllCreditTran') IS NOT NULL
-        --    DROP TABLE #sAllCreditTran;
+        IF OBJECT_ID('tempdb..#sAllCreditTran') IS NOT NULL
+            DROP TABLE #sAllCreditTran;
 
-        --IF OBJECT_ID('tempdb..#sAllOperateTranDtl') IS NOT NULL
-        --    DROP TABLE #sAllOperateTranDtl;
+        IF OBJECT_ID('tempdb..#sAllOperateTranDtl') IS NOT NULL
+            DROP TABLE #sAllOperateTranDtl;
 
-        --IF OBJECT_ID('tempdb..#sAllTelebetTran') IS NOT NULL
-        --    DROP TABLE #sAllTelebetTran;
+        IF OBJECT_ID('tempdb..#sAllTelebetTran') IS NOT NULL
+            DROP TABLE #sAllTelebetTran;
 
-        --IF OBJECT_ID('tempdb..#sAllBPlayTranAgent') IS NOT NULL
-        --    DROP TABLE #sAllBPlayTranAgent;
+        IF OBJECT_ID('tempdb..#sAllBPlayTranAgent') IS NOT NULL
+            DROP TABLE #sAllBPlayTranAgent;
 
-        --IF OBJECT_ID('tempdb..#sRollTran') IS NOT NULL
-        --    DROP TABLE #sRollTran;
+        IF OBJECT_ID('tempdb..#sRollTran') IS NOT NULL
+            DROP TABLE #sRollTran;
 
         IF OBJECT_ID('tempdb..#sMDAgentLst') IS NOT NULL
             DROP TABLE #sMDAgentLst;
 
 	
     END;
+
 
 
 

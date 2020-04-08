@@ -5,9 +5,6 @@ CREATE TABLE [dbo].[PitContact]
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitContact_CageCodeIn] DEFAULT (''),
 [PitTranRID] [bigint] NOT NULL CONSTRAINT [DF_PitContact_PitTranRID] DEFAULT ((0)),
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_PitContact_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
-[PitAuthType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitContact_PitAuthType] DEFAULT (''),
-[ReferRID] [bigint] NOT NULL CONSTRAINT [DF_PitContact_ReferRID] DEFAULT ((0)),
-[CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitContact_CustName] DEFAULT (''),
 [ContactDetail] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitContact_ContactDetail] DEFAULT (''),
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitContact_RecStatus] DEFAULT ('A'),
 [CreateBy] [bigint] NOT NULL CONSTRAINT [DF_PitContact_CreateBy] DEFAULT ((0)),
@@ -17,9 +14,7 @@ CREATE TABLE [dbo].[PitContact]
 GO
 ALTER TABLE [dbo].[PitContact] ADD CONSTRAINT [PK_PitContact] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PitContact_idx02] ON [dbo].[PitContact] ([CompNo], [CageCodeIn], [RecStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitContact_idx02] ON [dbo].[PitContact] ([CompNo], [CageCodeIn], [RecStatus]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PitContact_idx01] ON [dbo].[PitContact] ([PitTranRID], [RecStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A / T', 'SCHEMA', N'dbo', 'TABLE', N'PitContact', 'COLUMN', N'RecStatus'
+CREATE NONCLUSTERED INDEX [PitContact_idx01] ON [dbo].[PitContact] ([PitTranRID], [RecStatus]) ON [OLTP_DFG]
 GO

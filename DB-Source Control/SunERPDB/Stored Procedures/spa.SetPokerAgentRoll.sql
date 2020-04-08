@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spa].[SetPokerAgentRoll]
+CREATE PROCEDURE [spa].[setPokerAgentRoll]
     @pXML        XML,
     @pMainCompNo INT,
     @pTestMode   INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test

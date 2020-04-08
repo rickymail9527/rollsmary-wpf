@@ -12,10 +12,10 @@ CREATE TABLE [dbo].[PitTranCapital]
 [Amt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranCapital_Amt] DEFAULT ((0)),
 [AmtType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCapital_AmtType] DEFAULT (''),
 [IsAddCapital] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCapital_IsAddCapital] DEFAULT (''),
-[RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCapital_RecStatus] DEFAULT ('A'),
 [UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCapital_Guid] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranCapital_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranCapital_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCapital_RecStatus] DEFAULT ('A'),
 [VoidUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCapital_VoidUUID] DEFAULT (''),
 [VoidBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranCapital_UpdBy1] DEFAULT ((0)),
 [VoidDT] [datetime2] NULL CONSTRAINT [DF_PitTranCapital_UpdDT1] DEFAULT ([dbo].[fnUTC8Now]())
@@ -98,6 +98,4 @@ GO
 ALTER TABLE [dbo].[PitTranCapital] ADD CONSTRAINT [PK_PitTranCapital] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PitTranCapital_idx01] ON [dbo].[PitTranCapital] ([PitTranRID], [PitDate], [RecType], [IsAddCapital], [SeqNo], [UUID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A / T', 'SCHEMA', N'dbo', 'TABLE', N'PitTranCapital', 'COLUMN', N'RecStatus'
 GO

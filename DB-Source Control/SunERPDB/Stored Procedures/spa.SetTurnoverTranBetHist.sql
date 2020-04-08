@@ -29,23 +29,23 @@ AS
                 @sRowID          BIGINT       = 0 ,
                 @sNow            DATETIME2(7) = GETDATE();
 
-        CREATE TABLE #vTurnoverTranBetHist_DataSet (
-            RowNum             INT,
-            RowID              BIGINT,
-            ImportRID          BIGINT,
-            RouteSessionID     VARCHAR(50),
-            TranDt             DATETIME2(7),
-            BetAmt             NUMERIC(18, 4),
-            Result             VARCHAR(10),
-            [Status]           CHAR(1),
-            CrtDt              DATETIME2(7),
-            UpdDt              DATETIME2(7),
-            RecordState        CHAR(1)
+        DECLARE @vTurnoverTranBetHist_DataSet TABLE(
+            RowNum              INT,
+            RowID               BIGINT,
+            ImportRID           BIGINT,
+            RouteSessionID      VARCHAR(50),
+            TranDt              DATETIME2(7),
+            BetAmt              NUMERIC(18, 4),
+            Result              VARCHAR(10),
+            [Status]            CHAR(1),
+            CrtDt               DATETIME2(7),
+            UpdDt               DATETIME2(7),
+            RecordState         CHAR(1)
         );
 
         IF @pXML IS NOT NULL
         BEGIN
-            INSERT INTO #vTurnoverTranBetHist_DataSet(
+            INSERT INTO @vTurnoverTranBetHist_DataSet(
                 RowNum,
                 RowID,
                 ImportRID,
@@ -57,25 +57,23 @@ AS
                 CrtDt,
                 UpdDt
             )
-            SELECT RowNum = ROW_NUMBER() OVER (ORDER BY tmp.ImportRID),
-                   tmp.*
-            FROM ( SELECT  RowID          = T.tmp.value('@RowID',            'BIGINT'),
-                           ImportRID      = T.tmp.value('@ImportRID',        'BIGINT'),
-                           RouteSessionID = T.tmp.value('@RouteSessionID',   'VARCHAR(50)'),
-                           TranDt         = T.tmp.value('@TranDt',           'DATETIME2(7)'),
-                           BetAmt         = T.tmp.value('@BetAmt',           'NUMERIC(18, 4)'),
-                           Result         = T.tmp.value('@Result',           'VARCHAR(10)'),
-                           [Status]       = T.tmp.value('@Status',           'CHAR(1)'),
-                           CrtDt          = @sNow,
-                           UpdDt          = @sNow
-                    FROM @pXML.nodes('/DataSet/Record') T(tmp)
-            ) tmp;
+            SELECT RowNum           = ROW_NUMBER() OVER (ORDER BY T.tmp.value('@ImportRID', 'BIGINT')),
+                   RowID            = T.tmp.value('@RowID',            'BIGINT'),
+                   ImportRID        = T.tmp.value('@ImportRID',        'BIGINT'),
+                   RouteSessionID   = T.tmp.value('@RouteSessionID',   'VARCHAR(50)'),
+                   TranDt           = T.tmp.value('@TranDt',           'DATETIME2(7)'),
+                   BetAmt           = T.tmp.value('@BetAmt',           'NUMERIC(18, 4)'),
+                   Result           = T.tmp.value('@Result',           'VARCHAR(10)'),
+                   [Status]         = T.tmp.value('@Status',           'CHAR(1)'),
+                   CrtDt            = @sNow,
+                   UpdDt            = @sNow
+            FROM @pXML.nodes('/DataSet/Record') T(tmp)
         END;
         
         -- 如果"沒有"傳rowid => insert
         -- 如果"有"傳rowid + Status = 'N' => update
         -- 如果"有"傳rowid + Status = 'C' => delete
-        UPDATE #vTurnoverTranBetHist_DataSet SET RecordState = IIF(ISNULL(RowID, 0) <= 0 AND [Status] = 'N', 'I', IIF([Status] = 'C', 'D', 'U')) WHERE ISNULL([Status], '') IN ('C', 'N');
+        UPDATE @vTurnoverTranBetHist_DataSet SET RecordState = IIF(ISNULL(RowID, 0) <= 0 AND [Status] = 'N', 'I', IIF([Status] = 'C', 'D', 'U')) WHERE ISNULL([Status], '') IN ('C', 'N');
         
         SET @sBeginTranCount = @@trancount;
 
@@ -86,18 +84,18 @@ AS
             END
 
             -- Insert
-            IF EXISTS (SELECT 1 FROM #vTurnoverTranBetHist_DataSet WHERE RecordState = 'I')
+            IF EXISTS (SELECT 1 FROM @vTurnoverTranBetHist_DataSet WHERE RecordState = 'I')
             BEGIN
                 SET @sRuningIndex = 1;
-                SET @sRecordCount = (SELECT COUNT(1) FROM #vTurnoverTranBetHist_DataSet);
+                SET @sRecordCount = (SELECT COUNT(1) FROM @vTurnoverTranBetHist_DataSet);
 
                 WHILE @sRuningIndex <= @sRecordCount
                 BEGIN
-                    IF EXISTS (SELECT 1 FROM #vTurnoverTranBetHist_DataSet WHERE RowNum = @sRuningIndex AND RecordState = 'I')
+                    IF EXISTS (SELECT 1 FROM @vTurnoverTranBetHist_DataSet WHERE RowNum = @sRuningIndex AND RecordState = 'I')
                     BEGIN
                         EXEC spa.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 
-                        UPDATE #vTurnoverTranBetHist_DataSet
+                        UPDATE @vTurnoverTranBetHist_DataSet
                         SET    RowID = @sRowID
                         WHERE  RowNum = @sRuningIndex;
                     END;
@@ -126,12 +124,12 @@ AS
                     CrtDt, 
                     UpdDt, 
                     [Status] = 'A'
-                FROM #vTurnoverTranBetHist_DataSet
+                FROM @vTurnoverTranBetHist_DataSet
                 WHERE RecordState = 'I';
             END;
 
             -- Update
-            IF EXISTS (SELECT 1 FROM #vTurnoverTranBetHist_DataSet WHERE RecordState = 'U')
+            IF EXISTS (SELECT 1 FROM @vTurnoverTranBetHist_DataSet WHERE RecordState = 'U')
             BEGIN
                 UPDATE ttb
                 SET ImportRID      = vttb.ImportRID,
@@ -141,24 +139,24 @@ AS
                     Result         = UPPER(vttb.Result),
                     UpdDt          = vttb.UpdDt
                 FROM dbo.TurnoverTranBetHist ttb
-                INNER JOIN #vTurnoverTranBetHist_DataSet vttb ON vttb.RowID = ttb.RowID
+                INNER JOIN @vTurnoverTranBetHist_DataSet vttb ON vttb.RowID = ttb.RowID
                 WHERE ttb.[Status] = 'A' AND vttb.RecordState = 'U';
             END;
             
             -- Delete
-            IF EXISTS (SELECT 1 FROM #vTurnoverTranBetHist_DataSet WHERE RecordState = 'D')
+            IF EXISTS (SELECT 1 FROM @vTurnoverTranBetHist_DataSet WHERE RecordState = 'D')
             BEGIN
                 UPDATE ttb
                 SET [Status]       = 'T',
                     UpdDt          = vttb.UpdDt
                 FROM dbo.TurnoverTranBetHist ttb
-                INNER JOIN #vTurnoverTranBetHist_DataSet vttb ON vttb.RowID = ttb.RowID
+                INNER JOIN @vTurnoverTranBetHist_DataSet vttb ON vttb.RowID = ttb.RowID
                 WHERE ttb.[Status] = 'A' AND vttb.RecordState = 'D';
             END;
 
             -- 統計投注額、輸贏數
             DECLARE @vXML XML;
-            SET @vXML = ( SELECT DISTINCT SessionID = RouteSessionID FROM #vTurnoverTranBetHist_DataSet WHERE NULLIF(RouteSessionID, '') IS NOT NULL FOR XML RAW('Record'), ROOT('DataSet'));
+            SET @vXML = ( SELECT DISTINCT SessionID = RouteSessionID FROM @vTurnoverTranBetHist_DataSet WHERE NULLIF(RouteSessionID, '') IS NOT NULL FOR XML RAW('Record'), ROOT('DataSet'));
             IF @vXML IS NOT NULL
                 EXEC util.RecalTurnoverTranAmt @vXML;
 
@@ -171,7 +169,7 @@ AS
             END;
 
             IF @pReturnResult = 'Y'
-                SELECT RowID FROM #vTurnoverTranBetHist_DataSet;
+                SELECT RowID FROM @vTurnoverTranBetHist_DataSet;
         END TRY
         BEGIN CATCH
             DECLARE @sErrorNum INT ,
@@ -201,9 +199,6 @@ AS
 	        
             EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
-
-        IF OBJECT_ID('tempdb..#vTurnoverTranBetHist_DataSet') IS NOT NULL
-            DROP TABLE #vTurnoverTranBetHist_DataSet;
     END;
     
 GO

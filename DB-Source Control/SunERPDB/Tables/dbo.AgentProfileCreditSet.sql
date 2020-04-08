@@ -92,21 +92,3 @@ END
 GO
 ALTER TABLE [dbo].[AgentProfileCreditSet] ADD CONSTRAINT [PK_AgentProfileCreditSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'代理 ', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSet', 'COLUMN', N'AgentCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'批額(審批過的)', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSet', 'COLUMN', N'CreditAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'批額(未審批的)', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSet', 'COLUMN', N'CreditAmtTemp'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'當前批額的SetHistRID AgentProfileCreditSetHist.RowID', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSet', 'COLUMN', N'CreditSetHistRID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'批額狀態(O/C)', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSet', 'COLUMN', N'CreditStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'貨幣,批額現時跟貨幣', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSet', 'COLUMN', N'CurrCode'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'unique唯一Key,可以用於新增後找回RowID', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSet', 'COLUMN', N'RecKey'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A/T', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSet', 'COLUMN', N'RecStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'批額設定', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSet', 'COLUMN', N'RowID'
-GO

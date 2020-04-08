@@ -177,7 +177,7 @@ BEGIN
             '#FFFFFF' AS wText,
             '#50c1c9' AS wBG
      FROM RollsMary.dbo.eIOUTran AS eit WITH (NOLOCK)
-     WHERE eit.wTranType IN ( 'IO', 'CIO', 'SO','PO' )
+     WHERE eit.wTranType IN ( 'IO', 'CIO', 'SO' )
            AND eit.wAgentCodeIn = @sAgentCodeIn
      UNION
      SELECT MAX(esit.wCurDateTime) AS wDate,
@@ -207,6 +207,8 @@ BEGIN
     INTO #sCurrCodeLst
     FROM RollsMary.dbo.fnGetCurrList_All('', 'HKD', '', '') AS fgcla;
 
+
+
     SELECT @sLastCheckinDt = MAX(pt.CheckInDT),
         --    @sLastCheckinDays = DATEDIFF(DAY, ecwlt.wRealStartTime, dbo.fnUTC8Now()),
            @sLastCheckinAmtHKD = ert.wRollingKey * ccl.wFxRate,
@@ -216,7 +218,7 @@ BEGIN
     FROM #sAllRollTran AS ert WITH (NOLOCK)
         INNER JOIN PitTran AS pt WITH (NOLOCK)
             ON pt.RollTranNo = ert.wTranNo
-		--LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
+		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
         INNER JOIN #sLastTran
             ON wLastTranAction_Title = N'入場'
                AND wLastTranDt = PT.CheckInDT
@@ -224,7 +226,7 @@ BEGIN
             ON ccl.wCurrCode = ert.wCurrCode
     GROUP BY pt.CheckInDT,
              ert.wRollingKey,
-             --ptr.WinLoss,
+             ptr.WinLoss,
              ccl.wFxRate,
              ert.wRolling,
 			 ert.wCurrCode;

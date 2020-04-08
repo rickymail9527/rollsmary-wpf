@@ -89,7 +89,5 @@ END
 GO
 ALTER TABLE [dbo].[PitShift] ADD CONSTRAINT [PK_PitShift] PRIMARY KEY CLUSTERED  ([CompNo], [CageCodeIn], [PitDate]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PitTran_idx01] ON [dbo].[PitShift] ([CageCodeIn], [StartDT], [EndDT]) INCLUDE ([PitDate]) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Y - 圍數進行中 / S - 停止圍數 / N - 沒有進行圍數', 'SCHEMA', N'dbo', 'TABLE', N'PitShift', 'COLUMN', N'IsShiftSumPeriod'
+CREATE NONCLUSTERED INDEX [PitShift_idx01] ON [dbo].[PitShift] ([CageCodeIn], [StartDT], [EndDT]) INCLUDE ([PitDate]) ON [OLTP_IFG]
 GO

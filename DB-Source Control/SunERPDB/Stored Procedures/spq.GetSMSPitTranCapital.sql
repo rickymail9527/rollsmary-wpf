@@ -23,13 +23,13 @@ BEGIN
         FROM dbo.PitTranCapital             AS ptc
         LEFT JOIN dbo.LookUpItem AS pctm
             ON pctm.RecCode = ptc.AmtType
-               AND pctm.RecType = 'SMS_PIT_CAPITAL_TYPE'
+               AND pctm.RecType = 'PIT_CAPITAL_TYPE'
         LEFT JOIN dbo.LookUpItem            AS lui
             ON lui.RecCode = ptc.LeaveAction
-               AND lui.RecType = 'SMS_PIT_LEAVE_ACTION'
+               AND lui.RecType = 'PIT_LEAVE_ACTION'
         LEFT JOIN dbo.LookUpItem            AS lui2
             ON lui2.RecCode = ptc.AmtType
-               AND lui2.RecType = 'SMS_PIT_LEAVE_TYPE'
+               AND lui2.RecType = 'PIT_LEAVE_TYPE'
         WHERE ptc.PitTranRID = @pPitTranRID
               AND
               (
@@ -67,13 +67,13 @@ BEGIN
         FROM dbo.PitTranCapital             AS ptc
         LEFT JOIN dbo.LookUpItem AS pctm
             ON pctm.RecCode = ptc.AmtType
-               AND pctm.RecType = 'SMS_PIT_CAPITAL_TYPE'
+               AND pctm.RecType = 'PIT_CAPITAL_TYPE'
         LEFT JOIN dbo.LookUpItem            AS lui
             ON lui.RecCode = ptc.LeaveAction
-               AND lui.RecType = 'SMS_PIT_LEAVE_ACTION'
+               AND lui.RecType = 'PIT_LEAVE_ACTION'
         LEFT JOIN dbo.LookUpItem            AS lui2
             ON lui2.RecCode = ptc.AmtType
-               AND lui2.RecType = 'SMS_PIT_LEAVE_TYPE'
+               AND lui2.RecType = 'PIT_LEAVE_TYPE'
         WHERE ptc.PitTranRID = @pPitTranRID
               AND
               (
@@ -112,6 +112,7 @@ BEGIN
 			 d.CrtTimestamp,
              d.SeqNo;
 END;
+
 
 
 

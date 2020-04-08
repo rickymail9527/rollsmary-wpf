@@ -99,7 +99,6 @@ BEGIN TRY
 		ELSE IF NOT EXISTS(SELECT 1 
 					   FROM @vDataSet_SUN_SetAgentProfileCallPeriod ds
 					   INNER JOIN RollsMary.dbo.eUsrSMSTel ust WITH(NOLOCK) ON ust.RowID = ds.UsrSMSTelRID
-					   WHERE ust.wStatus <> 'T'
 					   )
 		BEGIN
 			SET @pErrCode = 1001

@@ -7,7 +7,7 @@ CREATE PROCEDURE [test].[GetPitTranLabelList] (
 	/*
 	版面：MARY agent label 身份級別
 
-	EXEC [test].[GetPitTranLabelList] 10, '1000000001', '', ''
+	EXEC [test].[GetPitTranLabelList] 80, '8000000001', '', ''
 
 
 	*/
@@ -137,7 +137,7 @@ BEGIN
 		AND pts.RecStatus IN ('A', 'P')
 	INNER JOIN RollsMary.dbo.mAgent ma ON pt.AgentCodeIn = ma.wAgentCodeIn 
 	WHERE 
-	(@sLineGrp = '' OR @sLineGrp = ma.wLineGrp OR @sLineGrp = ma.wViewGrp)
+		(@sLineGrp = '' OR @sLineGrp = ma.wLineGrp OR @sLineGrp = ma.wViewGrp)
 		AND pt.CompNo = @sCompNo
 		AND pt.CageCodeIn = @sCageCodeIn
 				AND (
@@ -193,37 +193,54 @@ BEGIN
 	FROM @sPitTranList sptl	
 
 
-
-		INSERT INTO #sDataList
-		(		
-			AgentCodeIn,
-			TableRID
-		)
+	;WITH cteRollTran AS (
 		SELECT 
-			sarl.wAgentCodeIn,
-			0 AS TableRID
-		FROM (
-			SELECT 
-				DISTINCT
-				ert.wAgentCodeIn,
-				ert.wTranNo,
-				ert.wStatus
-			FROM RollsMary.dbo.eRollTran ert
-			INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ert.wAgentCodeIn 
-			WHERE 
-			(@sLineGrp = '' OR @sLineGrp = ma.wLineGrp OR @sLineGrp = ma.wViewGrp)
-				AND (ISNULL(ert.wStatus_SMS, '') = ''
-				OR ISNULL(ert.wStatus_Place, '') = '')
-				AND ert.wCompNo = @sCompNo
-				AND (@sCageCodeIn = '' OR ert.wCageCodeIn = @sCageCodeIn)
-			)	sarl
-		LEFT JOIN @sPitTranList sptl
-			ON sptl.AgentCodeIn = sarl.wAgentCodeIn
-			AND sptl.RollTranNo = sarl.wTranNo
+			DISTINCT
+			ert.wAgentCodeIn,
+			ert.wTranNo,
+			ert.wStatus
+		FROM RollsMary.dbo.eRollTran ert
+		INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ert.wAgentCodeIn 
 		WHERE 
-			sptl.PitTranRID IS NULL
-			AND sarl.wStatus = 'O'
+			(@sLineGrp = '' OR @sLineGrp = ma.wLineGrp OR @sLineGrp = ma.wViewGrp)
+			AND (ISNULL(ert.wStatus_SMS, '') = ''
+			OR ISNULL(ert.wStatus_Place, '') = '')
+			AND ert.wCompNo = @sCompNo
+			AND (@sCageCodeIn = '' OR ert.wCageCodeIn = @sCageCodeIn)
+			AND ert.wStatus = 'O'
 
+		UNION ALL
+        
+		SELECT 
+			DISTINCT
+			ert.wAgentCodeIn,
+			ert.wTranNo,
+			ert.wStatus
+		FROM RollsMary.dbo.eRollTran ert
+		INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ert.wAgentCodeIn 
+		WHERE 
+			(@sLineGrp = '' OR @sLineGrp = ma.wLineGrp OR @sLineGrp = ma.wViewGrp)
+			AND (ISNULL(ert.wStatus_SMS, '') = ''
+			OR ISNULL(ert.wStatus_Place, '') = '')
+			AND ert.wCompNo = @sCompNo
+			AND (@sCageCodeIn = '' OR ert.wCageCodeIn = @sCageCodeIn)
+			AND ert.wStatus = 'C'
+			AND ert.wOutDateTime >= DATEADD(HOUR, -1, dbo.fnUTC8Now())
+	)
+	INSERT INTO #sDataList
+	(		
+		AgentCodeIn,
+		TableRID
+	)
+	SELECT 
+		sarl.wAgentCodeIn,
+		0 AS TableRID
+	FROM cteRollTran sarl
+	LEFT JOIN @sPitTranList sptl
+		ON sptl.AgentCodeIn = sarl.wAgentCodeIn
+		AND sptl.RollTranNo = sarl.wTranNo
+	WHERE 
+		sptl.PitTranRID IS NULL
 
 	
 	SET @sXML = (
@@ -249,45 +266,43 @@ BEGIN
 
 
 	-- prepare xml for spq.GetPitAgentLabel
-	SET @sPitAgentLabelXML = (
-		SELECT 
-			DISTINCT sr.AgentCodeIn	 
-		FROM #sDataList sr
-		LEFT JOIN @sFollowList sfl
-			ON sfl.TableRID = sr.TableRID
-		LEFT JOIN #sGetAgentLabel snafl
-		ON snafl.AgentCodeIn = sr.AgentCodeIn AND snafl.LabelCode = 'NEWAGENT'
-		--WHERE
-		--	(@sIsShiftCut = 'N' OR 
-		--	(@sIsShiftCut = 'Y' AND sfl.TableRID IS NOT NULL))
-			AND snafl.AgentCodeIn IS NULL -- this means only agents with no NEWAGENT label is selected
-		for xml raw('Record'),root('DataSet'))  
+	--SET @sPitAgentLabelXML = (
+	--	SELECT 
+	--		DISTINCT sr.AgentCodeIn	 
+	--	FROM #sDataList sr
+	--	LEFT JOIN @sFollowList sfl
+	--		ON sfl.TableRID = sr.TableRID
+	--	LEFT JOIN #sGetAgentLabel snafl
+	--	ON snafl.AgentCodeIn = sr.AgentCodeIn AND snafl.LabelCode = 'NEWAGENT'
+	--	--WHERE
+	--	--	(@sIsShiftCut = 'N' OR 
+	--	--	(@sIsShiftCut = 'Y' AND sfl.TableRID IS NOT NULL))
+	--		AND snafl.AgentCodeIn IS NULL -- this means only agents with no NEWAGENT label is selected
+	--	for xml raw('Record'),root('DataSet'))  
 		
 
-	PRINT ('EXEC spq.GetPitAgentLabel' + CONVERT( VARCHAR(24), GETDATE(), 121))
-
-	INSERT INTO #sGetPitAgentLabel
-	(
-	    AgentCodeIn,
-	    LabelCode,
-	    LabelName,
-	    TagColor,
-	    FontColor
-	)
-	EXEC test.GetPitAgentLabel @pXML = @sPitAgentLabelXML , @pCompNo = @sCompNo , @pCageCodeIn = @sCageCodeIn
-
-	PRINT ('After EXEC spq.GetPitAgentLabel' + CONVERT( VARCHAR(24), GETDATE(), 121))
+	--INSERT INTO #sGetPitAgentLabel
+	--(
+	--    AgentCodeIn,
+	--    LabelCode,
+	--    LabelName,
+	--    TagColor,
+	--    FontColor
+	--)
+	--EXEC spq.GetPitAgentLabel @pXML = @sPitAgentLabelXML , @pCompNo = @sCompNo , @pCageCodeIn = @sCageCodeIn
 
 
-	SELECT
-		AgentCodeIn,
-		LabelCode,
-		LabelName,
-		TagColor,
-		FontColor 
-	FROM
-	#sGetPitAgentLabel
-	UNION ALL
+
+
+	--SELECT
+	--	AgentCodeIn,
+	--	LabelCode,
+	--	LabelName,
+	--	TagColor,
+	--	FontColor 
+	--FROM
+	--#sGetPitAgentLabel
+	--UNION ALL
 	SELECT
 		AgentCodeIn,
 		LabelCode,

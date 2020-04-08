@@ -5,7 +5,6 @@ GO
 
 
 
-
 CREATE VIEW [mdRpt].[vwTelebetGameHist]
 AS
 

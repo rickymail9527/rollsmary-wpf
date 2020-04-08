@@ -28,29 +28,10 @@ BEGIN
 			GROUP BY rd.wCompNo,
 				rd.wTranNo
 			),
-		ctePitTranCapitalAmt
-		AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Capital'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-           ),
-	    ctePitTranLevelAmt 
-	    AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Leave'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-           ),
         ctePitTranSummary AS (
-		    SELECT pt.RowID, (ISNULL(ptl.LeaveAmt,0)-ISNULL(ptc.CapitalAmt,0)) AS WinLoss, ptr.Rolling
+		    SELECT pt.RowID, ptr.WinLoss, ptr.Rolling
 		    FROM dbo.PitTran pt WITH (NOLOCK)
 		    LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-			LEFT JOIN  ctePitTranCapitalAmt ptc ON ptc.PitTranRID = pt.RowID
-			LEFT JOIN ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
-			WHERE pt.RecStatus <> 'D'
 	       ),
 		cteWinLossSum
 		AS (
@@ -58,7 +39,6 @@ BEGIN
 				SUM(ptsy.WinLoss * pt.FxRate) AS wWinLoss
 			FROM PitTran pt
 			INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID 
-			WHERE pt.RecStatus <>'D'
 			GROUP BY pt.RollTranNo
 			)
 		SELECT 
@@ -122,31 +102,12 @@ BEGIN
 			GROUP BY rd.wCompNo,
 				rd.wTranNo
 			),
-        ctePitTranCapitalAmt
-		AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Capital'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-           ),
-	    ctePitTranLevelAmt 
-	    AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Leave'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-           ),
 		cteWinLossSum
 		AS (
 			SELECT pt.RollTranNo AS wRollTranNo,
-				SUM((ISNULL(ptl.LeaveAmt,0)-ISNULL(ptc.CapitalAmt,0)) * pt.FxRate) AS wWinLoss
+				SUM(ptr.WinLoss * pt.FxRate) AS wWinLoss
 			FROM PitTran pt
-			LEFT JOIN dbo.PitTranRoll ptr ON ptr.PitTranRID=pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-			LEFT JOIN ctePitTranCapitalAmt ptc ON ptc.PitTranRID =pt.RowID
-			LEFT JOIN ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
-			WHERE pt.RecStatus<>'D'
+			INNER JOIN dbo.PitTranRoll ptr ON ptr.PitTranRID=pt.RowID
 			GROUP BY pt.RollTranNo
 			)
 		SELECT 
@@ -160,6 +121,7 @@ BEGIN
 			ert.wRollingKey,
 			rd.wTotalRolling,
 			ISNULL(wls.wWinLoss, 0) AS wWinLoss,
+
 			ISNULL(md.wAgentType,'') AS wAgentType,
 			ISNULL(md.wAuthIdentity,'') AS wAuthIdentity,
 			ISNULL(md.wContactRemark,'') AS wContactRemark,

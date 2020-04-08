@@ -190,7 +190,7 @@ SET NOCOUNT ON
 	--INNER JOIN
 	--	@sAllowedAgentList aal
 	--ON nsln.AgentCodeIn = aal.AgentCodeIn
-	LEFT JOIN
+	INNER JOIN
 		[RollsMary].[dbo].[mAgent] a
 	ON nsln.AgentCodeIn = a.wAgentCodeIn
 	LEFT JOIN
@@ -223,7 +223,7 @@ SET NOCOUNT ON
 		@sPagingResult
 	SELECT tResult.*, RecordCount
 			FROM tResult, tCount
-	ORDER BY tResult.UpdDT DESC, tResult.AgentCName
+	ORDER BY tResult.CrtTimestamp, tResult.AgentCName
 	OFFSET @sStartRow ROWS FETCH NEXT @pPageSize ROWS ONLY
 
 	SELECT

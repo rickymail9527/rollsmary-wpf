@@ -11,7 +11,7 @@ CREATE PROCEDURE [spq].[GetPokerLevel]
 AS 
     BEGIN	  
 	
-	SELECT TOP 50 pl.RowID,
+	SELECT pl.RowID,
            pl.AgentCodeIn,
 		   ma.wAgentCode_Display AS AgentCode_Display,
 		   ma.wCName AS Agent_CName,
@@ -33,18 +33,13 @@ AS
            pl.UpdDT,
            pl.CrtBy,
            pl.CrtTimestamp,		
-		   CASE WHEN ISNULL(pa.PokerShowWinPercent,'')='' THEN 'N' ELSE pa.PokerShowWinPercent END  AS PokerShowWinPercent,
-		   ISNULL(pa.IsActivatePoker,'N') AS IsActivatePoker,
-		   pel.FromExp,
-		   pel.ToExp,
-		   pa.PokerNickName,
-		   pa.ProfilePic
+		   ISNULL(pa.PokerShowWinPercent,'N') AS PokerShowWinPercent,
+		   ISNULL(pa.IsActivatePoker,'N') AS IsActivatePoker
 		   FROM dbo.PokerLevel pl
 		   INNER JOIN RollsMary.dbo.mAgent ma ON pl.AgentCodeIn = ma.wAgentCodeIn
 		   LEFT JOIN dbo.PokerAgent pa ON pa.AgentCodeIn=pl.AgentCodeIn 
-		   LEFT JOIN dbo.PokerExpLevel pel ON pel.RecLevel=pl.RecLevel
 		   WHERE (pl.RowID=@pRowID OR ISNULL(@pRowID,0)=0)
-		   ORDER BY pl.Ranking asc
+
 	 
 		
     END;
