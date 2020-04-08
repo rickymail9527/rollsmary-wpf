@@ -1213,7 +1213,7 @@ AS
 				 att.wBatchNo = @sBatchNo
 				 AND ma.wAccountType != att.wAccountTypeTo
 		FOR XML RAW('Record'), ROOT('DataSet'));
-
+    
 		INSERT INTO #sAgentSet 
 		EXEC spa.SetAgent @pXML = @dAgentDataXml, -- xml
 			@pActionType = 'U', -- char(1)
@@ -1773,6 +1773,5 @@ AS
 		  DROP TABLE #sAgentSoleRolling;  
     
     END;
-
 
 GO

@@ -171,7 +171,7 @@ BEGIN
 			rtn.wCurDateTime as wRtnDate, rtn.wUpdBy, usr.wCName as wUpdByName,
 			rtn.wCurrCode
 		from eIOUTran rtn 
-			inner join eIOUTran iou on rtn.wRefNo = iou.wRefNo and iou.wTranType in ('SO','IO','CIO','PO')
+			inner join eIOUTran iou on rtn.wRefNo = iou.wRefNo and iou.wTranType in ('SO','IO','CIO')
 			inner join #sTmpLevelList v on v.wAgentCodeIn=rtn.wAgentCodeIn
 			inner join mAgent ag on rtn.wAgentCodeIn = ag.wAgentCodeIn 			
 			inner join mCompany comp on comp.wCompNo=rtn.wCompNo 
@@ -180,7 +180,7 @@ BEGIN
 			LEFT JOIN mCustomer mc on rtn.wCustomerRid=mc.RowID
 			Left Join #TmpExcludeAgentLst at on at.rAgentCodeIn = rtn.wAgentCodeIn and at.rCompNo = rtn.wCompNo
 		where 
-			rtn.wTranType in ('SR', 'IR', 'CIR','PR')
+			rtn.wTranType in ('SR', 'IR', 'CIR')
 		AND
 			(CASE WHEN @pUseCurDateTimeFilter='Y' THEN iou.wCurDateTime ELSE rtn.wDate END) between  @pFDate and @pTDate  
 		AND
@@ -191,7 +191,7 @@ BEGIN
 			(@pReturnType='' OR @pReturnType = rtn.wReturnType )
 		AND
 			((@pLineGrp = '' AND at.rAgentCodeIn is null) OR ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp)
-		And	(iou.wTranType In ('IO','CIO','PR') or  
+		And	(iou.wTranType In ('IO','CIO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 		And 
 			(@pType = '' Or iou.wIOUType = @pType)
@@ -254,7 +254,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#MarkerReturnTypeList') IS NOT NULL
 		DROP TABLE #MarkerReturnTypeList
 END
-
 
 
 

@@ -14,16 +14,16 @@ CREATE TABLE [dbo].[eCreditControl]
 [wStatus] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCrtBy] [bigint] NOT NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCreditCo__wUpdD__3E7D2C94] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCreditCo__wUpdD__77623AE3] DEFAULT ([dbo].[fnUTC8Now]()),
 [wFollowDate] [date] NULL,
 [wDelayCount] [int] NULL,
 [wRemind] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wPaymentMethod] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wPaymentRemark] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wIOUHistory] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wHoldCommission] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCreditCo__wHold__150615B5] DEFAULT ('N'),
+[wHoldCommission] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCreditCo__wHold__78565F1C] DEFAULT ('N'),
 [wType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eCreditControl] ADD CONSTRAINT [PK_eCreditControl] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eCreditControl] ADD CONSTRAINT [PK_eCreditControl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

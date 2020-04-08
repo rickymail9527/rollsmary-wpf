@@ -47,12 +47,12 @@ BEGIN
 		RETURN;
 	END
 
-	--IF (@pAuthBy <= 0 AND @pTryRun = 'N')
-	--BEGIN
-	--	SET @pErrCode = 002
-	--	SET @pErrMsg = N'授權人不存在'
-	--	RETURN;
-	--END 
+	IF (@pAuthBy <= 0 AND @pTryRun = 'N')
+	BEGIN
+		SET @pErrCode = 002
+		SET @pErrMsg = N'授權人不存在'
+		RETURN;
+	END 
 	
 	IF (SELECT ISNULL(SUM(ttco.FundInAmt+ttco.WinLoss-ttco.WithdrawalCapital-ttco.WithdrawalWin-ttco.Tips), 0) FROM SUNERP.dbo.TelebetTranCheckOut ttco WHERE ttco.AdmissionID = @pAdmissionID) 
 		<> 

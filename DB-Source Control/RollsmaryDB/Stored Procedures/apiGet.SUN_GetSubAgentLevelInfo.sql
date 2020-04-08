@@ -159,7 +159,7 @@ BEGIN
 		dbo.mAgent m with (nolock) on m.wAgentCodeIn =s.wAgentCodeIn
 	inner join 
 		dbo.mAgent up with (nolock) on up.wAgentCodeIn =s.wAgentCodeIn_Up
-	WHERE m.wStatus IN ('A','I')
+	WHERE m.wStatus = 'A'
 	order by 
 		wLevel, m.wAgentCode
 

@@ -27,3 +27,5 @@ BEGIN
 	RETURN @sRtn;
 END
 GO
+GRANT EXECUTE ON  [dbo].[fnGetUseArch] TO [ITUserSU]
+GO

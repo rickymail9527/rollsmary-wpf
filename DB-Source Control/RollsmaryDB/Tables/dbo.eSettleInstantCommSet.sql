@@ -29,7 +29,3 @@ CREATE TABLE [dbo].[eSettleInstantCommSet]
 GO
 ALTER TABLE [dbo].[eSettleInstantCommSet] ADD CONSTRAINT [PK_eSettleInstantCommSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'I - 即出 / MI - 月結即出', 'SCHEMA', N'dbo', 'TABLE', N'eSettleInstantCommSet', 'COLUMN', N'wSettleType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'D - 預設 / I - 個人', 'SCHEMA', N'dbo', 'TABLE', N'eSettleInstantCommSet', 'COLUMN', N'wType'
-GO

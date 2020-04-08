@@ -162,3 +162,5 @@ END
 
 
 GO
+GRANT EXECUTE ON  [apiGet].[UO_GetSpecialIOUByCageByAgent] TO [ITUserSU]
+GO

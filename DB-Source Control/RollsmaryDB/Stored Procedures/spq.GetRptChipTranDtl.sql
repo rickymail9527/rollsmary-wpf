@@ -9,7 +9,7 @@ CREATE PROCEDURE [spq].[GetRptChipTranDtl]
 (
 	--exec [spq].[GetRptChipTranDtl] 0, '1000010180', '10/28/2014', '06/3/2016', 'B', '', '', 'N', '', 0, 'zh-TW','N','N'
 	--exec [spq].[GetRptChipTranDtl] 0, '1000048718', '01/01/2017', '04/21/2017', 'G', '', '', 'N', '', 0, 'zh-TW','N','N'
-	--2020-02-18 OP#36496 FEATURE 存碼細數表新增內部備註
+
 	@pCompNo		AS INT,
 	@pAgentCodeIn 	AS VARCHAR(14),
 	@pFDate			AS DATETIME,
@@ -28,10 +28,10 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
-	IF ISNULL(@pIsSysTran,'') =''
-	BEGIN
-		SET @pIsSysTran='N';
-	END 
+	--IF ISNULL(@pIsSysTran,'') =''
+	--BEGIN
+		SET @pIsSysTran='Y';
+	--END 
 
 	--DECLARE @sUseArch VARCHAR(1)
 	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pFDate, '1900-01-01'))
@@ -81,7 +81,6 @@ BEGIN
 		wRefNo 				varchar(15) NULL DEFAULT '',
 		wUpUserRid			BIGINT NULL DEFAULT '',
 		wRemark				NVARCHAR(MAX) NULL DEFAULT '',
-		wSysRemark			NVARCHAR(MAX) NULL DEFAULT '',
 		wCnt				INT NOT NULL,
 		wCurrCode			VARCHAR(3),
 		wTelbCustomerID     VARCHAR(25),
@@ -110,7 +109,6 @@ BEGIN
 		wUpUserName			NVARCHAR(30) NOT NULL,
 		wUpUsrId			VARCHAR(15) NOT NULL,
 		wRemark				NVARCHAR(500) NULL DEFAULT '',
-		wSysRemark			NVARCHAR(500) NULL DEFAULT '',
 		wCurrCode			VARCHAR(3),
 		wTelbCustomerID     VARCHAR(25),
 		wStoreType			VARCHAR(10),
@@ -156,24 +154,31 @@ BEGIN
 
 		;WITH cteAllChipTran AS (
 			SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wCashChip, wNNChip, wGrpTotAmt_Cash, wType,
-			wRefNo, wUpdBy, wRemark, wSysRemark, wCustomerRid, wIsInternal, wCurrCode, ect.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			wRefNo, wUpdBy, wRemark, wCustomerRid, wIsInternal, wCurrCode, ect.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END
 			FROM dbo.eChipTran AS ect WITH (nolock)
 			UNION ALL
 			SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wCashChip, wNNChip, wGrpTotAmt_Cash, wType,
-			wRefNo, wUpdBy, wRemark, wSysRemark, wCustomerRid, wIsInternal, wCurrCode, vct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			wRefNo, wUpdBy, wRemark, wCustomerRid, wIsInternal, wCurrCode, vct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END
 			FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArchChipTran = 'Y'
 		)
 		INSERT INTO 
-			#taChipTran(wRptType,wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate, wDepositor, wTranType, wType, wCSAmt, wCRAmt, wTranAmt, wBalAmt, wRefNo, wUpUserRid, wRemark,wSysRemark, wCnt,wCurrCode, wTelbCustomerID, wStoreType, wIsSysTran)
+			#taChipTran(wRptType,wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate, wDepositor, wTranType, wType, wCSAmt, wCRAmt, wTranAmt, wBalAmt, wRefNo, wUpUserRid, wRemark, wCnt,wCurrCode, wTelbCustomerID, wStoreType, wIsSysTran)
 		SELECT	'D', ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wCurDateTime,isnull(mc.wCustCName,'') as wDepositor, ct.wTranType, ct.wType, 
 					(CASE WHEN ct.wTranType = 'CS' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE NULL END) as wCSAmt, 
 					(CASE WHEN ct.wTranType = 'CR' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE NULL END) as wCRAmt, 
 					(CASE WHEN ct.wTranType = 'CS' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE isnull(ct.wCashChip + ct.wNNChip, 0) * -1 END) as wTranAmt, 
 					ct.wGrpTotAmt_Cash AS wBalAmt,
-					(CASE WHEN ct.wType = 'I' THEN isnull(wRefNo, '') ELSE '' END) as wRefNo, ct.wUpdBy, isnull(ct.wRemark,''),isnull(ct.wSysRemark,''), 1, ct.wCurrCode, '', ct.wStoreType, ct.wIsSysTran
+					(CASE WHEN ct.wType = 'I' THEN isnull(wRefNo, '') ELSE '' END) as wRefNo, ct.wUpdBy, isnull(ct.wRemark,''), 1, ct.wCurrCode, '', ct.wStoreType, ct.wIsSysTran
 				FROM cteAllChipTran ct 
 						inner join mAgent a on ct.wAgentCodeIn = a.wAgentCodeIn
 						LEFT JOIN mCustomer mc on ct.wCustomerRid=mc.RowID
+						LEFT JOIN dbo.mCompanyLineGrp mclg
+						ON a.wLineGrp = mclg.wLineGrp
+						AND mclg.wExpireYearMth = ''
+						AND mclg.wHaveCounter = 1
+						AND ct.wCompNo = mclg.wCompNo
+						AND ct.wCageCodeIn = mclg.wCageCodeIn
+						AND mclg.wLineGrp != ''
 				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 					--AND a.wType IN ('AGENT','STORE','STOREC')
 					AND	ct.wCurDateTime between @pFDate and @pTDate
@@ -185,27 +190,28 @@ BEGIN
 					AND (@pRefNo = '' OR ct.wRefNo = @pRefNo)
 					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn in (SELECT rAgentCodeIn FROM @exAgentList))
 					AND ct.wIsInternal = (case when @pIsInternal = 'Y' then ct.wIsInternal else @pIsInternal end)
+					AND mclg.RowID IS NULL
 					
 	END
 	ELSE IF (@pIBType = 'TB') BEGIN
 		;WITH cteAllCustomerChipTran AS
 		(
 			SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCurDateTime, wTranType, wCashChip, wNNChip, wGrpTotAmt_Cash,
-			wType, wRefNo, wUpdBy, wRemark, NULL AS wSysRemark, wCustomerRid, wIsInternal, wCurrCode , ecct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', ecct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ecct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			wType, wRefNo, wUpdBy, wRemark, wCustomerRid, wIsInternal, wCurrCode , ecct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', ecct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ecct.wGuid) > 0) THEN 'N' ELSE 'Y' END
 			FROM dbo.eCustomerChipTran AS ecct
 			UNION
 			SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCurDateTime, wTranType, wCashChip, wNNChip, wGrpTotAmt_Cash,
-			wType, wRefNo, wUpdBy, wRemark, NULL AS  wSysRemark, wCustomerRid, wIsInternal, wCurrCode, vcct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', vcct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vcct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			wType, wRefNo, wUpdBy, wRemark, wCustomerRid, wIsInternal, wCurrCode, vcct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', vcct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vcct.wGuid) > 0) THEN 'N' ELSE 'Y' END
 			FROM arch.vwCustomerChipTran AS vcct WHERE @sUseArchCustomerChipTran = 'Y'
 		)
 		INSERT INTO 
-			#taChipTran(wRptType,wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate, wDepositor, wTranType, wType, wCSAmt, wCRAmt, wTranAmt, wBalAmt, wRefNo, wUpUserRid, wRemark, wSysRemark, wCnt,wCurrCode, wTelbCustomerID, wStoreType, wIsSysTran)
+			#taChipTran(wRptType,wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate, wDepositor, wTranType, wType, wCSAmt, wCRAmt, wTranAmt, wBalAmt, wRefNo, wUpUserRid, wRemark, wCnt,wCurrCode, wTelbCustomerID, wStoreType, wIsSysTran)
 		SELECT	'D', ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wCurDateTime,isnull(mc.wCustCName,'') as wDepositor, ct.wTranType, ct.wType, 
 					(CASE WHEN ct.wTranType = 'CS' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE NULL END) as wCSAmt, 
 					(CASE WHEN ct.wTranType = 'CR' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE NULL END) as wCRAmt, 
 					(CASE WHEN ct.wTranType = 'CS' THEN isnull(ct.wCashChip + ct.wNNChip, 0) ELSE isnull(ct.wCashChip + ct.wNNChip, 0) * -1 END) as wTranAmt, 
 					ct.wGrpTotAmt_Cash AS wBalAmt,
-					(CASE WHEN ct.wType = 'I' THEN isnull(wRefNo, '') ELSE '' END) as wRefNo, ct.wUpdBy, isnull(ct.wRemark,''),isnull(ct.wSysRemark,''), 1, ct.wCurrCode, mc.wTelbCustomerID, ct.wStoreType, ct.wIsSysTran
+					(CASE WHEN ct.wType = 'I' THEN isnull(wRefNo, '') ELSE '' END) as wRefNo, ct.wUpdBy, isnull(ct.wRemark,''), 1, ct.wCurrCode, mc.wTelbCustomerID, ct.wStoreType, ct.wIsSysTran
 				FROM cteAllCustomerChipTran ct 
 						inner join mAgent a on ct.wAgentCodeIn = a.wAgentCodeIn
 						LEFT JOIN mCustomer mc on ct.wCustomerRid=mc.RowID
@@ -224,23 +230,23 @@ BEGIN
 	END
     ELSE IF (@pIBType = 'M' OR @pIBType = 'Y' OR @pIBType = 'S' OR @pIBType = 'F' OR @pIBType = 'O' OR @pIBType = 'H' OR @pIBType = 'G' ) BEGIN
 		;WITH cteAllCapitalTran AS (
-			SELECT RowID,wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wGrpTotAmt, wType, wRefNo, wRemark,wSysRemark, 
+			SELECT RowID,wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wGrpTotAmt, wType, wRefNo, wRemark, 
 			wIOURefNo, wUpdBy, wCurrCode , wCustomerRid, wIsInternal, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END
 			FROM dbo.eCapitalTran AS ect WITH (nolock)
 			UNION ALL
-			SELECT RowID,wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wGrpTotAmt, wType, wRefNo, wRemark,wSysRemark, 
+			SELECT RowID,wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wGrpTotAmt, wType, wRefNo, wRemark, 
 			wIOURefNo, wUpdBy, wCurrCode , wCustomerRid, wIsInternal, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END
 			FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArchCapitalTran = 'Y'
 		)
 		INSERT INTO 
-			#taChipTran(wRptType,wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate, wDepositor, wTranType, wType, wCSAmt, wCRAmt, wTranAmt, wBalAmt, wRefNo, wUpUserRid, wRemark,wSysRemark, wCnt, wCurrCode, wTelbCustomerID, wStoreType, wIsSysTran)
+			#taChipTran(wRptType,wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate, wDepositor, wTranType, wType, wCSAmt, wCRAmt, wTranAmt, wBalAmt, wRefNo, wUpUserRid, wRemark, wCnt, wCurrCode, wTelbCustomerID, wStoreType, wIsSysTran)
 		SELECT	'D', ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wCurDateTime,ISNULL(mc.wCustCName,'') AS wDepositor, ct.wTranType, ct.wType, 
 					(CASE WHEN ct.wTranType = 'CS' THEN ISNULL(ct.wAmount, 0) ELSE NULL END) AS wCSAmt, 
 					(CASE WHEN ct.wTranType = 'CR' THEN ISNULL(ct.wAmount, 0) ELSE NULL END) AS wCRAmt, 
 					(CASE WHEN ct.wTranType = 'CS' THEN ISNULL(ct.wAmount, 0) ELSE ISNULL(ct.wAmount, 0) * -1 END) AS wTranAmt, 
 					ct.wGrpTotAmt AS wBalAmt,
 					(CASE WHEN ct.wType = 'M' THEN ISNULL(wRefNo, '') 
-						  WHEN ct.wType = 'F' THEN ISNULL(wIOURefNo, '') ELSE '' END) AS wRefNo, ct.wUpdBy, ISNULL(ct.wRemark,''),ISNULL(ct.wSysRemark,''), 1, ct.wCurrCode, '', '', ct.wIsSysTran
+						  WHEN ct.wType = 'F' THEN ISNULL(wIOURefNo, '') ELSE '' END) AS wRefNo, ct.wUpdBy, ISNULL(ct.wRemark,''), 1, ct.wCurrCode, '', '', ct.wIsSysTran
 				FROM cteAllCapitalTran ct 
 						INNER JOIN mAgent a ON ct.wAgentCodeIn = a.wAgentCodeIn
 						LEFT JOIN mCustomer mc ON ct.wCustomerRid=mc.RowID
@@ -332,7 +338,7 @@ BEGIN
 		wCSAmt = (t.wCSAmt/@sAmtUnit), 
         wCRAmt =-1 * (t.wCRAmt/@sAmtUnit), 
         (t.wBalAmt/@sAmtUnit) AS wBalAmt, 
-		t.wDepositor, ISNULL(u.wCName,'') AS wUpUserName, ISNULL(u.wUsrId,'') AS wUpUsrId, t.wRemark,t.wSysRemark,t.wCurrCode, t.wTelbCustomerID	, t.wStoreType, t.wIsSysTran
+		t.wDepositor, ISNULL(u.wCName,'') AS wUpUserName, ISNULL(u.wUsrId,'') AS wUpUsrId, t.wRemark,t.wCurrCode, t.wTelbCustomerID	, t.wStoreType, t.wIsSysTran
 	FROM #taChipTran t
 		INNER JOIN mAgent a ON t.wAgentCodeIn = a.wAgentCodeIn
 		--left join mCompany comp on t.wCompNo = comp.wCompNo 
@@ -352,6 +358,8 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sCompanyList') IS NOT NULL
 		DROP TABLE #sCompanyList	  
 END
+
+
 
 
 

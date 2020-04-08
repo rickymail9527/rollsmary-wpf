@@ -329,7 +329,7 @@ BEGIN
         WHERE
 			e.wAgentCodeIn = @sAgentCodeIn
         AND
-        	wTranType IN ('SO','IO','CIO','PO')
+        	wTranType IN ('SO','IO','CIO')
         AND Convert(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) <= @sCutOffDate
 		AND (
 			(
@@ -1232,5 +1232,6 @@ END
 
 
 
-
+GO
+GRANT EXECUTE ON  [apiGet].[UO_GetAgentSummary] TO [ITUserSU]
 GO

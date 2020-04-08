@@ -240,7 +240,7 @@ BEGIN
 					SUM(CASE WHEN iou.wRollSource IN ('MTHINT') THEN iou.wAmount ELSE 0 END) AS wAmount_MI
 				FROM #sDataSet_SetProcessTelebetAgentWalletTran ptawt
 				LEFT JOIN eIOUTran iou ON iou.wGuid = ptawt.wIOUGuid
-				WHERE iou.wTranType IN ('SO', 'IO', 'CIO','PO') AND
+				WHERE iou.wTranType IN ('SO', 'IO', 'CIO') AND
 						ptawt.RecordState = 'U' AND
 						ISNULL(ptawt.wIOUGuid,'') <> ''
 				GROUP BY ptawt.RowID
@@ -358,7 +358,6 @@ BEGIN
     IF OBJECT_ID('tempdb..#sDataSet_SetProcessTelebetAgentWalletTran') IS NOT NULL
         DROP TABLE #sDataSet_SetProcessTelebetAgentWalletTran;
 END
-
 
 
 

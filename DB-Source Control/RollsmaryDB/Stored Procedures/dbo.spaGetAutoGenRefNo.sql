@@ -53,7 +53,6 @@ BEGIN
 							WHEN 'C_SIOU' THEN 'AUTOGEN_SIOU_REFNOLEN' 
 							WHEN 'IOURMB' THEN 'AUTOGEN_IOURMB_REFNOLEN' 
 							WHEN 'CAPITALH' THEN 'AUTOGEN_IOU_REFNOLEN' 
-							WHEN 'CAPITALF' THEN 'AUTOGEN_IOU_REFNOLEN' 
 							WHEN 'F_TOURNO' THEN 'AUTOGEN_FTOURNO_REFNOLEN' 
 							WHEN 'Y_TRAN' THEN 'AUTOGEN_YTRAN_REFNOLEN' 
 							WHEN 'F_TRAN' THEN 'AUTOGEN_FTRAN_REFNOLEN' 
@@ -74,7 +73,6 @@ BEGIN
 							WHEN 'C_SIOU' THEN 'C_SIOUREFNO' 
 							WHEN 'IOURMB' THEN 'IOUREFNO' 
 							WHEN 'CAPITALH' THEN 'CapitalHRefNo' 
-							WHEN 'CAPITALF' THEN 'CapitalFRefNo'
 							WHEN 'F_TOURNO' THEN 'F_TOURNO' 
 							WHEN 'Y_TRAN' THEN 'eOperateTranRefNo' 
 							WHEN 'F_TRAN' THEN 'eForeignTranRefNo' 
@@ -94,8 +92,7 @@ BEGIN
 							WHEN 'Y_SIOU' THEN '' 
 							WHEN 'C_SIOU' THEN '' 
 							WHEN 'IOURMB' THEN 'R' 
-							WHEN 'CAPITALH' THEN ''
-							WHEN 'CAPITALF' THEN '' 
+							WHEN 'CAPITALH' THEN '' 
 							WHEN 'F_TOURNO' THEN '' 
 							WHEN 'Y_TRAN' THEN '' 
 							WHEN 'F_TRAN' THEN '' 
@@ -153,7 +150,6 @@ BEGIN
 									WHEN 'C_SIOU' THEN 'CS' 
 									WHEN 'IOURMB' THEN '' 
 									WHEN 'CAPITALH' THEN 'HI' 
-									WHEN 'CAPITALF' THEN 'FI'
 									WHEN 'F_TOURNO' THEN 'FR' 
 									WHEN 'Y_TRAN' THEN 'YTA' 
 									WHEN 'F_TRAN' THEN 'FTA' 
@@ -261,27 +257,6 @@ BEGIN
 				SET @rtn = @sPrefix + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord) + @sSuffix + @sLocationCode
 			END
 		END
-
-	END
-	ELSE IF (@pType = 'CAPITALF')
-	BEGIN
-
-		SET @rtn = @sPrefix + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord) 
-		
-		IF (@pType = 'CAPITALF')
-		BEGIN
-			WHILE (
-					SELECT COUNT(*)
-					FROM eCapitalTran
-					WHERE wType = 'F'
-						AND wRefNo = @rtn
-					) != 0
-			BEGIN
-				SET @sNoOfRecord = @sNoOfRecord + 1;
-				SET @rtn = @sPrefix + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord) 
-			END
-		END
-
 	END
 	ELSE IF (@pType = 'Y_TRAN')
 	BEGIN
@@ -493,14 +468,6 @@ BEGIN
 		WHERE wCompNo = @pCompNo
 			AND wTableCode = @sTableName;
 	END
-	ELSE IF (@pType = 'CAPITALF')
-	BEGIN
-		UPDATE mSeqNo
-		SET wSeqNo = wSeqNo + @sNoOfRecord,
-			@rtn = @sPrefix + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), wSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), wSeqNo + @sNoOfRecord)
-		WHERE wCompNo = @pCompNo
-			AND wTableCode = @sTableName;
-	END
 	ELSE
 	BEGIN
 		-- the minimum len of number is @sRefNoLen, eg. 000013
@@ -513,10 +480,6 @@ BEGIN
 
 	COMMIT;
 END
-
-
-
-
 
 
 

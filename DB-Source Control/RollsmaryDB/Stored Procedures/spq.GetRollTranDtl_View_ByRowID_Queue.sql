@@ -35,29 +35,7 @@ BEGIN
 		wYear, wMonth, wAgentCodeIn, wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital,
 		wAuthBy, wFxRateChip, wRollingHKD 
 		from dbo.eRollTranDtl WITH (nolock)
-
-	), 
-	  cteAllRollTranDtlWithIOURefNo AS
-	(
-	  Select rtd.RowID, rtd.wCompNo, rtd.wCageCodeIn, rtd.wTranNo, rtd.wSeqNo, rtd.wDate, rtd.wShift, rtd.wPeriodCodeIn, rtd.wRollDateTime, rtd.wCashType, rtd.wRolling, 
-		rtd.wDailyBal, rtd.wMthBal, rtd.wRemark, rtd.wSetType, rtd.wUpdBy, rtd.wUpdDt, rtd.wPrtPage, rtd.wPrtRow, rtd.wRollTranBal, rtdi.wIOURefNo, rtd.wSettleInstantTranNo, 
-		rtd.wYear, rtd.wMonth, rtd.wAgentCodeIn, rtd.wCageDailyBal, rtd.wCageMthBal, rtd.wCurrCode, rtd.wFxRate, rtd.wIsMthInterestRoll, rtd.wIsLocalCapital,
-		rtd.wAuthBy, rtd.wFxRateChip, rtd.wRollingHKD 
-		from cteAllRollTranDtl rtd WITH (nolock)
-		Left JOIN eRollTranDtlIOU rtdi ON rtd.RowID = rtdi.wReferRID
-	),
-	   cteAllRollTranDtlWithIOURefNoV2 AS
-	(
-	    Select DISTINCT rtd.RowID, rtd.wCompNo, rtd.wCageCodeIn, rtd.wTranNo, rtd.wSeqNo, rtd.wDate, rtd.wShift, rtd.wPeriodCodeIn, rtd.wRollDateTime, rtd.wCashType, rtd.wRolling, 
-		rtd.wDailyBal, rtd.wMthBal, rtd.wRemark, rtd.wSetType, rtd.wUpdBy, rtd.wUpdDt, rtd.wPrtPage, rtd.wPrtRow, rtd.wRollTranBal, 
-		wIOURefNo=STUFF((SELECT ',' +  wIOURefNo
-                          FROM cteAllRollTranDtlWithIOURefNo AS rtd2 WHERE rtd2.RowID = rtd.RowID
-                          FOR XML PATH('')), 1, 1, ''),
-		rtd.wSettleInstantTranNo, rtd.wYear, rtd.wMonth, rtd.wAgentCodeIn, rtd.wCageDailyBal, rtd.wCageMthBal, rtd.wCurrCode, rtd.wFxRate, rtd.wIsMthInterestRoll, rtd.wIsLocalCapital,
-		rtd.wAuthBy, rtd.wFxRateChip, rtd.wRollingHKD
-		FROM cteAllRollTranDtlWithIOURefNo AS rtd
-	),	
-	   cteAllRollTranDtlRatio AS (
+	), cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		UNION ALL
 		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM arch.vwRollTranDtlRatio AS vrtdr
@@ -82,7 +60,7 @@ BEGIN
 			rtdrCAS.wRollRatio AS wCashRatioAmt, rtdrCAP.wRollRatio AS wCapitalRatioAmt, rtdrIOU.wRollRatio AS wIOURatioAmt, rtdrCIO.wRollRatio AS wCIOURatioAmt,rtdrMIO.wRollRatio AS wMIORatioAmt, 
 			rtdrCAS.wRatio AS wCashRatio, rtdrCAP.wRatio AS wCapitalRatio, rtdrIOU.wRatio AS wIOURatio, rtdrCIO.wRatio AS wCIOURatio, rtdrMIO.wRatio AS wMIORatio,
 			 u.wCName AS wUpdCName
-		FROM  cteAllRollTranDtlWithIOURefNoV2 AS rtd WITH (NOLOCK) LEFT OUTER JOIN
+		FROM  cteAllRollTranDtl AS rtd WITH (NOLOCK) LEFT OUTER JOIN
 				dbo.mCage AS c ON rtd.wCageCodeIn = c.wCageCodeIn LEFT OUTER JOIN
 				cteAllRollTran AS rt WITH (NOLOCK) ON rtd.wTranNo = rt.wTranNo LEFT OUTER JOIN
 				cteAllRollTranDtlRatio AS rtdrCAS ON rtdrCAS.wReferRID = rtd.RowID AND rtdrCAS.wRollTypeCode = 'C' LEFT OUTER JOIN

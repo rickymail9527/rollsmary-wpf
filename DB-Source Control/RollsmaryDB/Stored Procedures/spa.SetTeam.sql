@@ -116,7 +116,7 @@ AS
 					   SET @sRuningIndex = @sRuningIndex + 1;
 				    END;    		        
 				
-				--SELECT * FROM dbo.mTeam
+				SELECT * FROM dbo.mTeam
 				-- MAIN Logic here, example here is inserting dataset to eIOUPenalty
 				INSERT  INTO dbo.mTeam
 					   (RowID,

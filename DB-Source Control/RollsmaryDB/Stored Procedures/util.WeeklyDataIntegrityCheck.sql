@@ -18,22 +18,17 @@ BEGIN
 		  SELECT ertd.RowID, ertd.wTranNo, ertd.wRemark FROM dbo.eRollTranDtl AS ertd WITH (NOLOCK)
 		  UNION ALL
 		  SELECT vrtd.RowID, vrtd.wTranNo, vrtd.wRemark FROM arch.vwRollTranDtl AS vrtd WITH (NOLOCK)
-		),
-		cteAllIOUBonus AS (
-		  SELECT wRollTranNo, wStatus, wUpdDt FROM dbo.eIOUBonus AS eib WITH (NOLOCK)
-		  UNION ALL
-		  SELECT wRollTranNo, wStatus, wUpdDt FROM arch.vwIOUBonus AS vib WITH (NOLOCK)
 		)
     	SELECT  
     	@sCntIOUBonusI = COUNT(*) 
     FROM 
-	    cteAllIOUBonus ioub
+	    eIOUBonus ioub WITH (NOLOCK)
 	LEFT JOIN
-		cteAllRollTranDtl rtd WITH (NOLOCK) ON ioub.wRollTranNo = rtd.wTranNo AND rtd.wRemark = 'adjust to c'
+		cteAllRollTranDtl rtd WITH (NOLOCK) ON ioub.wRollTranNo = rtd.wtranno AND rtd.wremark = 'adjust to c'
 	WHERE
 		ioub.wStatus = 'I'
 	AND
-		rtd.RowID is null
+		rtd.rowid is null
     AND
     	YEAR(ioub.wUpdDt) >= 2013
 
@@ -91,11 +86,6 @@ BEGIN
 	   vrtd.wUpdDt,
 	   vrtd.wRollDateTime
     FROM arch.vwRollTranDtl AS vrtd
-),
-cteAllRollTranDtlRatio AS (
-    SELECT wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr
-    UNION ALL
-    SELECT wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr
 )
 SELECT
     m.wAgentCode,
@@ -114,27 +104,22 @@ SELECT
 FROM cteAllRollTranDtl rd
 LEFT JOIN
 	(   SELECT
-		   rr.wReferRID,
+		   wReferRID,
 		   SUM(rr.wRollRatio) AS wRollRatio
-	    FROM cteAllRollTranDtlRatio rr
+	    FROM eRollTranDtlRatio rr
 	    LEFT JOIN cteAllRollTranDtl t ON t.RowID = rr.wReferRID
-	    GROUP BY rr.wReferRID
+	    GROUP BY wReferRID
 	) AS rr ON rd.RowID = rr.wReferRID
 LEFT JOIN cteAllRollTran rt ON rt.wTranNo = rd.wTranNo
-INNER JOIN dbo.mAgent m ON m.wAgentCodeIn = rt.wAgentCodeIn
+INNER JOIN mAgent m ON m.wAgentCodeIn = rt.wAgentCodeIn
 WHERE rd.wRolling <> rr.wRollRatio
 ORDER BY m.wAgentCode,
 	    rd.wDate;
  
 -- Check Any eIOUTran, CS wTotSetAmt not match CR
-;WITH cteAllIOUTran AS (
-    SELECT wRefNo, wAmount, wAmountHKD, wTranType, wCompNo, wTotSetAmt, wCurDateTime, wCurrCode, wFxRate, wLastSettleDate, wRemark FROM dbo.eIOUTran AS eit
-    UNION ALL
-    SELECT wRefNo, wAmount, wAmountHKD, wTranType, wCompNo, wTotSetAmt, wCurDateTime, wCurrCode, wFxRate, wLastSettleDate, wRemark FROM arch.vwIOUTran AS vit
-),
-cteIOUReturn AS (
+;WITH cteIOUReturn AS (
 	select wRefNo, wAmount = SUM(wAmount), wAmountHKD = SUM(wAmountHKD) from 
-	cteAllIOUTran
+	eIOUTran
 	where 
 		wTranType LIKE '%R'
 	GROUP BY 
@@ -151,13 +136,13 @@ SET
 	wStatus = CASE WHEN cs.wAMount = cr.wAmount THEN 'C' ELSE 'O' END
 */
 FROM
-cteAllIOUTran cs
+eIOUTran cs
 LEFT JOIN
 	cteIOUReturn cr ON cs.wRefNo = cr.wRefNo
 LEFT JOIN
-	dbo.mCompany c ON cs.wCompNo = c.wCompNo
+	mCompany c ON cs.wCompNo = c.wCompNo
 WHERE
-	cs.wTranType  LIKE '%O'
+	wTranType  LIKE '%O'
 AND
 	ISNULL(cs.wTotSetAmt, 0) != ISNULL(cr.wAmount, 0)
 
@@ -174,17 +159,13 @@ AND
 --	wLastSettleDate = CAST(cr.wCurDateTime AS DATE),
 --	wStatus = CASE WHEN cr.wCurDateTime IS NULL THEN 'O' ELSE 'C' END
 
-;WITH cteAllCapitalTran AS (
-    SELECT wRefNo, wAmount, wLastSettleDate, wStatus, wDate, wType, wTranType, wIsVoid FROM dbo.eCapitalTran AS ect
-    UNION ALL
-    SELECT wRefNo, wAmount, wLastSettleDate, wStatus, wDate, wType, wTranType, wIsVoid FROM arch.vwCapitalTran AS vct
-)
+
 select 
-	cr.*, '<-CR || CS->', cs.wRefNo, cs.wAmount, cs.wLastSettleDate, cs.wStatus
+	cr.*, '<-CR || CS->', cs.wrefno, cs.wAmount, cs.wLastSettleDate, cs.wStatus
 from 
-	cteAllCapitalTran cs 
+	eCapitalTran cs 
 left join
-	(select wRefNo, wAmount = SUM(wAmount), wCurDateTime = MAX(wDate) from cteAllCapitalTran where wType = 'M' and wTranType = 'CR' and ISNULL(wIsVoid, 'N') = 'N' group by wRefNo) cr ON cs.wRefNo = cr.wRefNo
+	(select wRefNo, wAmount = SUM(wAmount), wCurDateTime = MAX(wDate) from eCapitalTran where wType = 'M' and wTranType = 'CR' and ISNULL(wIsVoid, 'N') = 'N' group by wRefNo) cr ON cs.wRefNo = cr.wRefNo
 where 
 	cs.wType = 'M' and cs.wTranType = 'CS' and ISNULL(cs.wIsVoid, 'N') = 'N'
 and
@@ -204,5 +185,4 @@ and
 
 
 END
-
 GO

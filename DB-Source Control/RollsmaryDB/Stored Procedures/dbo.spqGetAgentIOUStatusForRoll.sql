@@ -47,7 +47,7 @@ BEGIN
 		left join eCapitalTranFreezeDtl f WITH (NOLOCK) on e.RowID =f.wIOURid and e.wRefNo =f.wIOURefNo        	
 		WHERE
 			e.wAgentCodeIn=@pAgentCodeIn
-			And	e.wTranType IN ('SO','IO','CIO','PO') 
+			And	e.wTranType IN ('SO','IO','CIO') 
 			And e.wStatus = 'O'
 			and f.RowID is null 
 		Union all
@@ -81,5 +81,4 @@ BEGIN
 		DROP TABLE #RtnList	
 
 END
-
 GO

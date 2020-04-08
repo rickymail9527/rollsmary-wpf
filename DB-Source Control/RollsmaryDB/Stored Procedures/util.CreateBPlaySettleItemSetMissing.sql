@@ -16,36 +16,24 @@ CREATE PROCEDURE [util].[CreateBPlaySettleItemSetMissing]
 */
 AS
 BEGIN
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
-	
-		DECLARE @sTable VARCHAR(50),
-				@sDateTime VARCHAR(20),
-				@sUseArchBPlayTran VARCHAR(1);
 
-		SET @sTable = 'eBPlayTran';
-		SET @sDateTime = CONCAT(@pYearMth, '01');
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchBPlayTran OUTPUT;	--varchar(1)
-
-	DECLARE
-		@sNow			DATETIME2 = dbo.fnUTC8Now(),
-		@sUpdBy			BIGINT = 1000000000,
-		@cCompNo		INT,
-		@cCageCodeIn	VARCHAR(14),
-		@cAgentCodeIn	VARCHAR(14),
-		@cRefNo			VARCHAR(20),
-		@cPlayType		VARCHAR(10),
-		@cCapitalType	VARCHAR(15),
-		@cCurrCode		VARCHAR(3),
-		@cChipCode		VARCHAR(10),
-		@cCustType		CHAR(1),
-		@cRatio			NUMERIC(12,6),
-		@cCommRate		NUMERIC(18,4),
-		@cDrinkRate		NUMERIC(18,4),
-		@pRtnCode		INT,
-		@pErrMessage	NVARCHAR(2000)
+DECLARE
+	@sNow			DATETIME2 = dbo.fnUTC8Now(),
+	@sUpdBy			BIGINT = 1000000000,
+	@cCompNo		INT,
+	@cCageCodeIn	VARCHAR(14),
+	@cAgentCodeIn	VARCHAR(14),
+	@cRefNo			VARCHAR(20),
+	@cPlayType		VARCHAR(10),
+	@cCapitalType	VARCHAR(15),
+	@cCurrCode		VARCHAR(3),
+	@cChipCode		VARCHAR(10),
+	@cCustType		CHAR(1),
+	@cRatio			NUMERIC(12,6),
+	@cCommRate		NUMERIC(18,4),
+	@cDrinkRate		NUMERIC(18,4),
+	@pRtnCode		INT,
+	@pErrMessage	NVARCHAR(2000)
 
 
 	CREATE TABLE #tmpBPlay (
@@ -62,26 +50,11 @@ BEGIN
 		wRatio NUMERIC(12,6),
 		wCommRate NUMERIC(18,4),
 		wDrinkRate NUMERIC(18,4)
-	);
-
-	WITH cteAllBPlayTran AS (
-	   SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wCurrCode, wLastSeqNo, wPeriodCodeIn, wStartDate, wIsDiffRate FROM dbo.eBPlayTran AS ebpt
-	   UNION ALL
-	   SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wCurrCode, wLastSeqNo, wPeriodCodeIn, wStartDate, wIsDiffRate FROM arch.vwBPlayTran AS vbpt WHERE @sUseArchBPlayTran = 'Y'
-	),
-	cteAllBPlayTranDtl AS (
-	   SELECT wPlayType, wCapitalType, wChipCode, wCustType, wCommRate, wDrinkRate, wBPlayTranRID, wSeqNo FROM dbo.eBPlayTranDtl AS ebptd
-	   UNION ALL
-	   SELECT wPlayType, wCapitalType, wChipCode, wCustType, wCommRate, wDrinkRate, wBPlayTranRID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArchBPlayTran = 'Y'
-	),
-	cteAllBPlayTranAgent AS (
-	   SELECT wRatio, wBPlayTranRID, wAgentCodeIn FROM dbo.eBPlayTranAgent AS ebpta
-	   UNION ALL
-	   SELECT wRatio, wBPlayTranRID, wAgentCodeIn FROM arch.vwBPlayTranAgent AS vbpta WHERE @sUseArchBPlayTran = 'Y'
 	)
+
 	INSERT INTO #tmpBPlay ( RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wPlayType, wCapitalType, wCurrCode, wChipCode, wCustType, wRatio, wCommRate, wDrinkRate )
 	SELECT 
-		ROW_NUMBER() OVER (ORDER BY ebpt.wRefNo) AS RowID,
+		ROW_NUMBER() OVER (ORDER BY wRefNo) AS RowID,
 		ebpt.wCompNo, 
 		ebpt.wCageCodeIn, 
 		ebpt.wAgentCodeIn, 
@@ -94,11 +67,11 @@ BEGIN
 		ebpta.wRatio,
 		ebptd.wCommRate,
 		ebptd.wDrinkRate
-	FROM cteAllBPlayTran ebpt
-	INNER JOIN cteAllBPlayTranDtl ebptd
+	FROM dbo.eBPlayTran ebpt
+	INNER JOIN dbo.eBPlayTranDtl ebptd
 		ON ebpt.RowID = ebptd.wBPlayTranRID
 		AND ebpt.wLastSeqNo = ebptd.wSeqNo
-	INNER JOIN cteAllBPlayTranAgent ebpta
+	INNER JOIN dbo.eBPlayTranAgent ebpta
 		ON ebpta.wBPlayTranRID = ebpt.RowID
 		AND ebpta.wAgentCodeIn = ebpt.wAgentCodeIn
 	INNER JOIN dbo.mSettlePeriod msp

@@ -17,7 +17,6 @@ CREATE PROCEDURE [spq].[GetSettleItemSetOther]
 	@pPageSize		AS int
 AS
 	SET NOCOUNT ON;
-	
 	SET @pYearMth = ISNULL(@pYearMth, '');
 	SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
 	SET @pSetCode = ISNULL(@pSetCode, '');
@@ -30,9 +29,9 @@ AS
 	WITH cteAllSettleItemSetOther AS (
 	   SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wYearMth, wSetCode, 
 	   wValue, wRemark, wUpdBy, wUpdDt, wCurrCode,wFxRate FROM dbo.eSettleItemSetOther AS esiso
-	   --UNION ALL
-	   --SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wYearMth, wSetCode, 
-	   --wValue, wRemark, wUpdBy, wUpdDt, wCurrCode,wFxRate FROM arch.vwSettleItemSetOther AS vsiso
+	   UNION ALL
+	   SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wYearMth, wSetCode, 
+	   wValue, wRemark, wUpdBy, wUpdDt, wCurrCode,wFxRate FROM arch.vwSettleItemSetOther AS vsiso
 	),
 	cteVw 
 	AS(	

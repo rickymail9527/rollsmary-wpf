@@ -17,13 +17,9 @@ SET NOCOUNT ON
 		Select wTranNo, wCardCode from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select vrtd.RowID, wAgentCodeIn, vrtd.wTranNo, ertdi.wIOURefNo, wRolling, wRollDateTime, wRemark, wIsMthInterestRoll, wIsLocalCapital, wSetType  
-		FROM arch.vwRollTranDtl vrtd WITH (nolock)
-		LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=vrtd.RowID
+		Select RowID, wAgentCodeIn, wTranNo, wIOURefNo, wRolling, wRollDateTime, wRemark, wIsMthInterestRoll, wIsLocalCapital, wSetType  from arch.vwRollTranDtl WITH (nolock)
 		UNION ALL
-		Select erd.RowID, wAgentCodeIn, erd.wTranNo, ertdi.wIOURefNo, wRolling, wRollDateTime, wRemark, wIsMthInterestRoll, wIsLocalCapital, wSetType  
-		FROM dbo.eRollTranDtl erd WITH (nolock)
-		LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=erd.RowID
+		Select RowID, wAgentCodeIn, wTranNo, wIOURefNo, wRolling, wRollDateTime, wRemark, wIsMthInterestRoll, wIsLocalCapital, wSetType  from dbo.eRollTranDtl WITH (nolock)
 	), cteAllIOUTran AS (
 	     SELECT RowID, wTranType, wRefNo, wAmount, wTotSetAmt FROM dbo.eIOUTran AS eit WITH (NOLOCK)
 	     UNION ALL
@@ -53,12 +49,9 @@ SET NOCOUNT ON
 	WHERE
 			ERD.wTranNo=@pTranNo
 		AND
-			(EIT.wTranType  IN ('SO','IO','CIO','PO') or ISNULL(EIT.wTranType,'CASH')='CASH')
+			(EIT.wTranType  IN ('SO','IO','CIO') or ISNULL(EIT.wTranType,'CASH')='CASH')
 		AND
 			ERD.wSetType='KEY'
 	ORDER BY wRollDateTime DESC
 END
-
-
-
 GO

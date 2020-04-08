@@ -5,7 +5,7 @@ CREATE TABLE [dbo].[eChipTranDtlTelebet]
 [wTelebetTranRid] [bigint] NOT NULL,
 [wTelebetSessionID] [bigint] NOT NULL,
 [wTelbTranVer] [int] NOT NULL CONSTRAINT [DF_eChipTranDtlTelebet_wTelbTranVer] DEFAULT ((0))
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eChipTranDtlTelebet] ADD CONSTRAINT [PK_eChipTranDtlTelebet] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eChipTranDtlTelebet] ADD CONSTRAINT [PK_eChipTranDtlTelebet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

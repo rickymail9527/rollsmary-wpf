@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [spq].[GetIOU_PLACE] (
 	@pCompNo INT,
 	@pAgentCodeIn VARCHAR(14),
@@ -29,11 +30,9 @@ BEGIN
 
 	;WITH cteAllRollTranDtl AS
 	(
-		Select rtd.RowID, rtd.wTranNo,ertdi.wIOURefNo from arch.vwRollTranDtl  rtd WITH (nolock)
-		LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=rtd.RowID
+		Select RowID, wTranNo, wIOURefNo from arch.vwRollTranDtl WITH (nolock)
 		UNION ALL
-		Select rtd.RowID, rtd.wTranNo, ertdi.wIOURefNo from dbo.eRollTranDtl rtd WITH (nolock)
-		LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=rtd.RowID
+		Select RowID, wTranNo, wIOURefNo from dbo.eRollTranDtl WITH (nolock)
 	), cteIOURefNoList
 	AS (
 		SELECT DISTINCT wIOURefNo
@@ -114,8 +113,8 @@ BEGIN
 			aR.wCName AS wAgentCNameRoll,
 			m.wCName AS wCompCName,
 			m.wShortName AS wCompShortName,
-			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO','PO') THEN (iou.wAmount - iou.wTotSetAmt) ELSE (iouCS.wAmount - iouCS.wTotSetAmt) END AS wPendingAmount,
-			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO','PO') THEN (iou.wAmountHKD - iou.wTotSetAmtHKD) ELSE (iouCS.wAmountHKD - iouCS.wTotSetAmtHKD) END AS wPendingAmountHKD,
+			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO') THEN (iou.wAmount - iou.wTotSetAmt) ELSE (iouCS.wAmount - iouCS.wTotSetAmt) END AS wPendingAmount,
+			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO') THEN (iou.wAmountHKD - iou.wTotSetAmtHKD) ELSE (iouCS.wAmountHKD - iouCS.wTotSetAmtHKD) END AS wPendingAmountHKD,
 			a.wAgentCode,
 			a.wAgentCode_Old,
 			a.wAgentCode_Src,
@@ -161,8 +160,8 @@ BEGIN
 			iou.wTelebetSessionID
 		FROM cteAllIOUTran AS iou
 		LEFT OUTER JOIN cteAllIOUTran AS iouCS
-			ON iou.wTranType IN ('SR', 'IR', 'CIR','PR')
-				AND iouCS.wTranType IN ('SO', 'IO', 'CIO','PO')
+			ON iou.wTranType IN ('SR', 'IR', 'CIR')
+				AND iouCS.wTranType IN ('SO', 'IO', 'CIO')
 				AND iou.wRefNo = iouCS.wRefNo
 		INNER JOIN dbo.mAgent AS a WITH (NOLOCK)
 			ON iou.wAgentCodeIn = a.wAgentCodeIn
@@ -198,7 +197,7 @@ BEGIN
 				AND iou.wAgentCodeIn = @sAgentCodeIn
 				)
 			)
-		AND iou.wTranType IN ('SR', 'IR', 'CIR','PR')
+		AND iou.wTranType IN ('SR', 'IR', 'CIR')
 		AND iou.wIsVoid <> 'Y'
 		AND (
 			@pCurrCode = @pCurrCodeAvailable
@@ -208,9 +207,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAllRollTran') IS NOT NULL
 		DROP TABLE #sAllRollTran
 END
-
-
-
 
 
 

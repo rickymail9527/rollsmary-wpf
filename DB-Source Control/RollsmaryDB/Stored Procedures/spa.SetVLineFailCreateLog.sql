@@ -39,7 +39,7 @@ BEGIN
 			RETURN;
 		END
 		
-		IF (@pUpdBy = 0 OR @pAuthBy = 0)
+		IF (@pUpdBy = 0)
 		BEGIN
 			SET @pErrCode = 9003
 			SET @pErrMsg = N'ERR_UPDBY_OR_AUTHBY'
@@ -120,4 +120,5 @@ BEGIN
 	END CATCH
 
 END
+
 GO

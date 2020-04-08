@@ -13,7 +13,7 @@ GO
 
 
 /*WHERE a.RowID IN (SELECT MAX(RowID) FROM eAgentRoveTran)*/
-CREATE VIEW [dbo].[vwAgentRoveTran]
+CREATE View [dbo].[vwAgentRoveTran]
 AS
 
     SELECT	rt.RowID, 
@@ -53,8 +53,6 @@ AS
             dbo.mCompany AS c ON rt.wCompNo = c.wCompNo LEFT OUTER JOIN
             dbo.mCustomer AS mc ON rt.wCustomerRid = mc.RowID LEFT OUTER JOIN
 			dbo.mUsr AS u ON rt.wUpdBy = u.RowID
-
-
 
 
 

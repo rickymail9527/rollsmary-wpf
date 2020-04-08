@@ -20,3 +20,5 @@ END;
 
 
 GO
+GRANT EXECUTE ON  [dbo].[GetMDYearMthByDate] TO [ITUserSU]
+GO

@@ -16,8 +16,6 @@ FROM            dbo.eBPlayTranDtlInOut AS v LEFT OUTER JOIN
                          dbo.mLookUp AS fexp ON fexp.wType = 'FOREIGN_EXPTYPE' AND fexp.wCode = v.wExpType
 
 
-
-
 GO
 EXEC sp_addextendedproperty N'MS_DiagramPane1', N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
 Begin DesignProperties = 

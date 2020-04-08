@@ -19,31 +19,31 @@ BEGIN
 	SET NOCOUNT ON;
 
 	-- DBML
-/*	DECLARE @rtn TABLE (
-		RowID					BIGINT,
-		wCageCodeIn				VARCHAR(14),
-		wAgentCodeIn			VARCHAR(14),
-		wCreditAmt				NUMERIC(18,4),
-		wCashLoanAmt			NUMERIC(18,4),
-		wCapitalAmt				NUMERIC(18,4),
-		wCreditCapitalAmt		NUMERIC(18,4),
-		wMthInterestAmt			NUMERIC(18,4),
-		wUserCName				NVARCHAR(30),
-		wStoreCashChip			NUMERIC(18,4),
-		wUpdDt					DATETIME2(7),
-		wMasterCasinoCreditAmt	NUMERIC(18,4),
-		wRemark					NVARCHAR(500),
-		wURemark				VARCHAR(20),
-		wCreditAmtForeign		NUMERIC(18,4),
-		wAgentCode				NVARCHAR(20),
-		wCName					NVARCHAR(50),
-		wIOUContractNo			NVARCHAR(50),
-		wForeignCapitalAmt		NUMERIC(18,4),
-		wCurrCode				VARCHAR(3),
-		wStatus					CHAR(1),
-		wSetAmtDate				DATE
-	)
-	SELECT * FROM @rtn r RETURN;  --*/
+	--DECLARE @rtn TABLE (
+	--	RowID					BIGINT,
+	--	wCageCodeIn				VARCHAR(14),
+	--	wAgentCodeIn			VARCHAR(14),
+	--	wCreditAmt				NUMERIC(18,4),
+	--	wCashLoanAmt			NUMERIC(18,4),
+	--	wCapitalAmt				NUMERIC(18,4),
+	--	wCreditCapitalAmt		NUMERIC(18,4),
+	--	wMthInterestAmt			NUMERIC(18,4),
+	--	wUserCName				NVARCHAR(30),
+	--	wStoreCashChip			NUMERIC(18,4),
+	--	wUpdDt					DATETIME2(7),
+	--	wMasterCasinoCreditAmt	NUMERIC(18,4),
+	--	wRemark					NVARCHAR(500),
+	--	wURemark				VARCHAR(20),
+	--	wCreditAmtForeign		NUMERIC(18,4),
+	--	wAgentCode				NVARCHAR(20),
+	--	wCName					NVARCHAR(50),
+	--	wIOUContractNo			NVARCHAR(50),
+	--	wForeignCapitalAmt		NUMERIC(18,4),
+	--	wCurrCode				VARCHAR(3),
+	--	wStatus					CHAR(1),
+	--	wSetAmtDate				DATE
+	--)
+	--SELECT * FROM @rtn r RETURN;
 	
 
 

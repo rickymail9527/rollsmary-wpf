@@ -48,3 +48,7 @@ END
 
 
 GO
+GRANT SELECT ON  [dbo].[fnSettleExcludeLineGrp] TO [acssupport]
+GO
+GRANT VIEW DEFINITION ON  [dbo].[fnSettleExcludeLineGrp] TO [acssupport]
+GO

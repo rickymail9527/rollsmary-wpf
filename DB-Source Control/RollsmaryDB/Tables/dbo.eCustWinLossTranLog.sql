@@ -43,7 +43,3 @@ CREATE TABLE [dbo].[eCustWinLossTranLog]
 GO
 ALTER TABLE [dbo].[eCustWinLossTranLog] ADD CONSTRAINT [PK_eCustWinLossTranLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'包枱 ( Y or N )', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossTranLog', 'COLUMN', N'wOccupiedTable'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Seat Type (坐, 企, etc ....)', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossTranLog', 'COLUMN', N'wSeatType'
-GO

@@ -289,7 +289,7 @@ BEGIN
 			 INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 			 INNER JOIN #sYearMthInSixMth AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 											   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
+			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
 				  --AND eit.wStatus = 'C'
 			 GROUP BY symism.wYearMth,
 					stgll.wAgentCodeIn
@@ -304,7 +304,7 @@ BEGIN
 											   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
 			 WHERE @sUseArcheIOUTran = 'Y'
 				  --AND eit.wStatus = 'C'
-				  AND eit.wTranType IN ('IR', 'SR', 'CIR','PR')
+				  AND eit.wTranType IN ('IR', 'SR', 'CIR')
 			 GROUP BY symism.wYearMth,
 					stgll.wAgentCodeIn
 			 UNION ALL
@@ -355,7 +355,7 @@ BEGIN
 			 INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 			 INNER JOIN #sYearMthInSixMth AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 											   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-			 WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
+			 WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
 			 GROUP BY symism.wYearMth,
 					stgll.wAgentCodeIn
 			 UNION ALL
@@ -368,7 +368,7 @@ BEGIN
 			 INNER JOIN #sYearMthInSixMth AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 											   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
 			 WHERE @sUseArcheIOUTran = 'Y'
-				  AND eit.wTranType IN ('IO', 'SO', 'CIO','PO')
+				  AND eit.wTranType IN ('IO', 'SO', 'CIO')
 			 GROUP BY symism.wYearMth,
 					stgll.wAgentCodeIn
 			 UNION ALL

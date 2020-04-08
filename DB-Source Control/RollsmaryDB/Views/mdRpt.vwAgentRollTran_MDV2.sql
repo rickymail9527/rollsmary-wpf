@@ -2,9 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
-
-
 CREATE VIEW [mdRpt].[vwAgentRollTran_MDV2]
 --2019-05-28  有從 eTelebetTranInfo_EasyBet讀取EASTBET 的WINLOSS 跟ROLLING 的SP/View都要加上E城數據(TelebetTranDailySnapshot) 
 AS
@@ -56,52 +53,6 @@ AS
 				--ert.wShowType NOT IN ('E','BE')
 			GROUP BY
 				ertd.wTranNo,ertd.wAgentCodeIn,ertd.wCompNo,ertd.wCurrCode,ert.wShowType,ert.wInDateTime,ert.wOutDateTime
-
-			UNION ALL
-            SELECT
-				ert.wAgentCodeIn,
-				ert.wCompNo,
-				ert.wInDateTime,
-				ert.wOutDateTime,
-				ert.wCurrCode,
-				ert.wTranNo,
-				0 AS wRoll_C,
-				0 AS wRoll_CI,
-				0 AS wRoll_I,
-				0 AS wRoll_MI,
-				0 AS wRoll_S,
-
-				0 AS wRoll_C_HKD,
-				0 AS wRoll_CI_HKD,
-				0 AS wRoll_I_HKD,
-				0 AS wRoll_MI_HKD,
-				0 AS wRoll_S_HKD,
-				0 AS wRoll_Total,
-				0 AS wRoll_Total_HKD,
-				--
-				0 AS wRoll_Key_C,
-				0 AS wRoll_Key_CI,
-				0 AS wRoll_Key_I,
-				0 AS wRoll_Key_MI,
-				0 AS wRoll_Key_S,
-
-				0  AS wRoll_Key_C_HKD,
-				0 AS wRoll_Key_CI_HKD,
-				0 AS wRoll_Key_I_HKD,
-				0 AS wRoll_Key_MI_HKD,
-				0 AS wRoll_Key_S_HKD,
-				0 AS wRoll_Key_Total,
-				0 AS wRoll_Key_Total_HKD,
-				--
-				'' AS wYearMth,
-				ert.wShowType
-			FROM dbo.eRollTran ert
-			left JOIN dbo.eRollTranDtl ertd ON ert.wTranNo = ertd.wTranNo
-			WHERE 
-				ert.wRolling = 0 AND ert.wRollingKey = 0 AND ert.wCustWinLoss <>0 AND ISNULL(ertd.RowID,0)=0
-			GROUP BY
-				ert.wTranNo,ert.wAgentCodeIn,ert.wCompNo,ert.wCurrCode,ert.wShowType,ert.wInDateTime,ert.wOutDateTime
-
 		),
 		cteWinLoss AS (
 			SELECT 

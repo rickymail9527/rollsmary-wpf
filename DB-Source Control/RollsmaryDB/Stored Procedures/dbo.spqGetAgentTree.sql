@@ -208,3 +208,5 @@ END
 
 
 GO
+GRANT EXECUTE ON  [dbo].[spqGetAgentTree] TO [ITUserSU]
+GO

@@ -8,7 +8,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwCage]
+CREATE View [dbo].[vwCage]
 AS
 select cg.RowID, cg.wCompNo, cg.wCageCode, cg.wCageCodeIn, cg.wCName, cg.wEName, cg.wStatus, cg.wTerminateDate, cg.wUpdBy, cg.wUpdDt,
 	c.wCName as wCompCName, c.wEName as wCompEName, c.wSortSeq as wCompSeq,
@@ -16,8 +16,6 @@ select cg.RowID, cg.wCompNo, cg.wCageCode, cg.wCageCodeIn, cg.wCName, cg.wEName,
 	From mCage cg
 	Left Join mCompany c on c.wCompNo=cg.wCompNo
 	Left Join mUsr p on p.RowId = cg.wUpdBy 
-
-
 
 
 

@@ -809,7 +809,7 @@ BEGIN
 		NULL AS wCommRate,
 		NULL AS wComm,
 		isnull(t.wShowType, '') AS wShowType,
-		ISNULL(t.wCustType,'N') AS wCustType
+		CASE WHEN ISNULL(t.wCustType, '') = '' THEN 'N' ELSE t.wCustType END AS wCustType
 	FROM eRollTranDtl rd
 	INNER JOIN eRollTran t
 		ON t.wTranNo = rd.wTranNo
@@ -861,7 +861,7 @@ BEGIN
 		t.wCurrCode,
 		t.wSettleCurrCode,
 		isnull(t.wShowType, ''),
-		ISNULL(t.wCustType,'N')
+		CASE WHEN ISNULL(t.wCustType, '') = '' THEN 'N' ELSE t.wCustType END
 	HAVING SUM(rr.wRollRatio) <> 0;
 
 	
@@ -1237,7 +1237,7 @@ BEGIN
 			wPlayType,
 			wChipCode,
 			wShowType,
-			wCustType,
+			CASE WHEN ISNULL(wCustType, '') = '' THEN 'N' ELSE wCustType END AS wCustType,
 			wIsRewards
 		FROM eSettleTranDtl_TryRun
 		WHERE wYearMth = @pYearMth
@@ -1350,7 +1350,7 @@ BEGIN
 			wPlayType,
 			wChipCode,
 			wShowType,
-			wCustType,
+			CASE WHEN ISNULL(wCustType, '') = '' THEN 'N' ELSE wCustType END AS wCustType,
 			wIsRewards
 		FROM eSettleTranDtl
 		WHERE wYearMth = @pYearMth
@@ -2850,7 +2850,7 @@ BEGIN
 		ON rd.wCompNo = a.wCompNo 
 		AND rd.wCageCodeIn = a.wCageCodeIn
 		AND a.wShowType = rd.wShowType AND a.wCustType = rd.wCustType
-		AND	(rd.wCurr =a.wCurrCode AND a.wPlayType = rd.wPlayType AND a.wSettleCurrCode = rd.wCommSettleCurrCode)
+		AND	(rd.wCurr =a.wCurrCode AND a.wPlayType = rd.wPlayType AND a.wSettleCurrCode = rd.wCommSettleCurrCode AND rd.wChipCode = a.wChipCode)
 	ORDER BY a.wDrinkGrp,
 		a.wSortSeq
 

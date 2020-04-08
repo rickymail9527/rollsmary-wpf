@@ -276,6 +276,4 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sCalAgentBal') IS NOT NULL
     DROP TABLE #sCalAgentBal
 END
-
-
 GO

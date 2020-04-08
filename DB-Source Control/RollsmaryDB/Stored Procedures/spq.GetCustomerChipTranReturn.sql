@@ -6,9 +6,8 @@ CREATE PROCEDURE [spq].[GetCustomerChipTranReturn]
 	@pRefNo AS nvarchar(15)
 AS
 	SET NOCOUNT ON;
-	SET @pRefNo = ISNULL(@pRefNo,'')
-
-	;WITH  cteAllCustomerChipTran AS
+	SET @pRefNo = ISNULL(@pRefNo,'');
+	WITH  cteAllCustomerChipTran AS
 	(
 		SELECT RowID, wRefNo, wTranType, wCompNo, wAgentCodeIn, wUpdBy, wAuthBy, wCustomerRid, wCurrCode FROM dbo.eCustomerChipTran AS ecct
 		UNION

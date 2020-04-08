@@ -10,12 +10,12 @@ CREATE TABLE [dbo].[eDocument]
 [wType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCategory] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wDesc] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDocument__wStat__4E3E9311] DEFAULT ('A'),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDocument__wStat__5D826D4F] DEFAULT ('A'),
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eDocument__wUpdD__38141EDA] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eDocument__wUpdD__5E769188] DEFAULT ([dbo].[fnUTC8Now]())
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eDocument] ADD CONSTRAINT [PK__eDocumen__FFEE745122E3E726] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eDocument] ADD CONSTRAINT [PK__eDocumen__FFEE7451959B49DB] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'PHOTO/DOC', 'SCHEMA', N'dbo', 'TABLE', N'eDocument', 'COLUMN', N'wCategory'
 GO

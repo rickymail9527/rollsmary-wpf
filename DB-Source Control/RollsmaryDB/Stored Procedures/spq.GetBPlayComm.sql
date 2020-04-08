@@ -2,6 +2,12 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+-- =============================================
+-- Author:		<Author,,Name>
+-- CREATE date: <CREATE Date,,>
+-- Description:	<Description,,>
+-- =============================================
 CREATE PROCEDURE [spq].[GetBPlayComm] 
 
 	/*
@@ -10,7 +16,6 @@ CREATE PROCEDURE [spq].[GetBPlayComm]
 		wIsDiffRate - B數佣金設定 (股東佣差)
 		IF SecretPlay, then wIsDiffRate = 'N'
 		IF Not SecretPlay, then Get mBPlaySet - wIsDiffRate
-		2020-01-10  OP#35022,加@pPeriodCodeIn參數， mBPlaySet加wYearMth 過濾
 	*/
 	--exec [spq].[GetBPlayComm] 25, '2500000001','C','N',48,'2015-03-31 18:41:11.0608578','','','','','N'
 	
@@ -25,7 +30,6 @@ CREATE PROCEDURE [spq].[GetBPlayComm]
 	,@pPlayType VARCHAR(10)
 	,@pAgentCodeIn VARCHAR(14) = ''
 	,@pIsSecretPlay CHAR(1) = 'N'
-	,@pPeriodCodeIn VARCHAR(14)
 AS
 BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
@@ -119,7 +123,6 @@ BEGIN
 		AND bps.wAgentRatio = @pAgentRatio
 		AND bps.wEffectDate <= @pCurDateTime
 		AND ISNULL(bps.wExpireDate,DATEADD(HOUR,1,dbo.fnUTC8Now())) >= @pCurDateTime
-		AND bps.wYearMth = (select wYear + wMonth FROM [dbo].[mSettlePeriod] where wPeriodCodeIn = @pPeriodCodeIn)
 
 		-- For 菲律賓
 		AND (

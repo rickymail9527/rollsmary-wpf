@@ -293,7 +293,7 @@ AS
             BEGIN
                 BEGIN TRAN;
             END;
-
+            
             DECLARE @sStartCrtDt DATETIME2(7) = '2018-01-01';
 
             -- 1 -> 投訴跟進人，2 -> 戶口跟進人， 3 -> 戶口跟進人上級，4 -> 被投訴人員，5 -> 被投訴人員上級，6 -> 場面主管，7 -> Global Manager
@@ -340,7 +340,7 @@ AS
                 AND f.wStatus = 'A' AND f.wYearMth = '' 
                 AND l.wStatus = 'A' AND l.wYearMth = ''
             GROUP BY c.RowID , u.RowID;
-
+           
 			-- In Progress
             ---------------------------------------------------------------------
             INSERT INTO #sPreTranList ( 
@@ -483,9 +483,9 @@ AS
                     wRefRid = ptl.wRefRid,
                     wFollowBy = sms_tm_lvl.UserRID,
                     wFollowType = 5
-            FROM SUNERP.dbo.HierarchyGroupTeamMember sms_tm_self
-            INNER JOIN SUNERP.dbo.HierarchyGroupTeamLevel sms_lvl ON sms_lvl.TeamRID = sms_tm_self.TeamRID -- 被投訴人員上層組別 
-            INNER JOIN SUNERP.dbo.HierarchyGroupTeamMember sms_tm_lvl ON sms_tm_lvl.TeamRID = sms_lvl.UpLvlTeamRID -- 被投訴人員上層組別人員
+            FROM SUNERP.dbo.SMSGroupTeamMember sms_tm_self
+            INNER JOIN SUNERP.dbo.SMSGroupTeamLevel sms_lvl ON sms_lvl.TeamRID = sms_tm_self.TeamRID -- 被投訴人員上層組別 
+            INNER JOIN SUNERP.dbo.SMSGroupTeamMember sms_tm_lvl ON sms_tm_lvl.TeamRID = sms_lvl.UpLvlTeamRID -- 被投訴人員上層組別人員
             INNER JOIN #sPreTranList ptl ON ptl.wFollowBy = sms_tm_self.UserRID AND ptl.wFollowType = 4
             WHERE sms_tm_self.RecStatus = 'A'
                 AND sms_lvl.RecStatus = 'A'
@@ -507,8 +507,8 @@ AS
                     wFollowType = 6
             FROM CRM.dbo.eComplaint c
             INNER JOIN #sPreTranList ptl ON ptl.wRefRid = c.RowID AND ptl.wFollowType = 1
-            INNER JOIN SUNERP.dbo.HierarchyGroupTeamCompany sms_tc ON sms_tc.CompNo = c.wComplainCompNo
-            INNER JOIN SUNERP.dbo.HierarchyGroupTeamMember sms_tm ON sms_tm.TeamRID = sms_tc.TeamRID
+            INNER JOIN SUNERP.dbo.SMSGroupTeamCompany sms_tc ON sms_tc.CompNo = c.wComplainCompNo
+            INNER JOIN SUNERP.dbo.SMSGroupTeamMember sms_tm ON sms_tm.TeamRID = sms_tc.TeamRID
             WHERE c.wType = 'CASINO' -- 場面投訴
                 AND sms_tc.RecStatus = 'A'
                 AND sms_tm.RecStatus = 'A'
@@ -528,11 +528,11 @@ AS
                     wFollowBy = sms_gm.UserRID,
                     wFollowType = 6
             FROM #sPreTranList ptl
-            CROSS JOIN SUNERP.dbo.HierarchyGlobalManager sms_gm
+            CROSS JOIN SUNERP.dbo.SMSGlobalManager sms_gm
             WHERE sms_gm.RecStatus = 'A'
             GROUP BY ptl.wType, ptl.wRefRid, sms_gm.UserRID;
             ---------------------------------------------------------------------
-
+            
             -- 去重
            ---------------------------------------------------------------------
            ;WITH tPreTranList AS (
@@ -540,12 +540,12 @@ AS
                       RowNum = ROW_NUMBER() OVER (PARTITION BY wType, wRefRid, wFollowBy ORDER BY RowID)
                FROM #sPreTranList
            )
-           
+
            UPDATE ptl
            SET ptl.RowNum = tptl.RowNum
            FROM #sPreTranList ptl
            INNER JOIN tPreTranList tptl ON tptl.RowID = ptl.RowID;
-
+           
            DELETE FROM #sPreTranList WHERE RowNum > 1;
            
            -- 刪除沒有wADAccount
@@ -585,7 +585,7 @@ AS
                 RETURN;
             END;
             --------------------------------------------END 冇符合SMS發送要求嘅投訴--------------------------------
-                    
+                   
           --所有跟進人明細
             INSERT  INTO #sFollowMessageList
             ( RowID,

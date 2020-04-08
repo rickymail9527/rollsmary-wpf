@@ -2,7 +2,6 @@ CREATE TABLE [dbo].[eVIPRealTimeWorkDtl]
 (
 [RowID] [bigint] NOT NULL,
 [wVIPRealTimeWorkRid] [bigint] NOT NULL,
-[wType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eVIPRealTimeWorkDtl_wType] DEFAULT (''),
 [wWorkType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wRemark] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCompNo] [int] NOT NULL,
@@ -13,6 +12,7 @@ CREATE TABLE [dbo].[eVIPRealTimeWorkDtl]
 [wToLocationCompNo] [int] NOT NULL,
 [wToLocationName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eVIPRealTimeWorkDtl_wType] DEFAULT (''),
 [wRecordDatetime] [datetime2] NOT NULL CONSTRAINT [DF_eVIPRealTimeWorkDtl_wRecordDatetime] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO

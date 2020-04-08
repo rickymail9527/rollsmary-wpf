@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 
-CREATE VIEW [dbo].[vwAgentHasCreditOrIOU] 
+CREATE View [dbo].[vwAgentHasCreditOrIOU] 
 AS
 
 WITH cteIOU AS (
@@ -111,8 +111,6 @@ AND
 AND
 	(ISNULL(wIOUM, 0) + ISNULL(wIOUU, 0)) > 0
 */
-
-
 
 
 

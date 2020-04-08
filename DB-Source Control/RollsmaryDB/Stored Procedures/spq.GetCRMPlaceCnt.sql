@@ -76,15 +76,9 @@ BEGIN
 		Select wTranNo, wShowType, wRefNoBPlay, wIsOperateTran from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		SELECT  RowID,wTranNo, wCompNo, wCageCodeIn, wRolling, wIOURefNo, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
+		Select wTranNo, wCompNo, wCageCodeIn, wRolling, wIOURefNo, wYear, wMonth, wDate from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
-		SELECT  RowID,wTranNo, wCompNo, wCageCodeIn, wRolling, wIOURefNo, wYear, wMonth, wDate from dbo.eRollTranDtl rtd WITH (nolock)
-	),cteAllRollTranDtlMaxIOURefNo AS(	
-			SELECT	 rtd.wTranNo,
-					 MAX(ertdi.wIOURefNo) AS wIOURefNo
-           FROM cteAllRollTranDtl rtd
-		   LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=rtd.RowID 	
-		   GROUP BY  rtd.wTranNo
+		Select wTranNo, wCompNo, wCageCodeIn, wRolling, wIOURefNo, wYear, wMonth, wDate from dbo.eRollTranDtl WITH (nolock)
 	),
 	cteRollDtl
 	AS (
@@ -94,20 +88,12 @@ BEGIN
 			SUM(rd.wRolling) AS wRolling,
 			MAX(rd.wIOURefNo) AS wIOURefNo,
 			MAX(rd.wYear + rd.wMonth) AS wYearMth
-		FROM cteAllRollTranDtl rd			
+		FROM cteAllRollTranDtl rd
 		INNER JOIN cteAllRollTran rt
 			ON rt.wTranNo = rd.wTranNo
 		WHERE rd.wDate >= @sPrevPeriodStartDate
 			AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E')
 		GROUP BY rd.wTranNo
-	),cteRollDtlSummary AS(
-		SELECT rd.wTranNo,
-               rd.wCompNo,
-               rd.wCageCodeIn,
-               rd.wRolling,
-               ISNULL(rdrf.wIOURefNo,'') AS wIOURefNo ,
-               rd.wYearMth	 FROM cteRollDtl rd
-			   LEFT JOIN cteAllRollTranDtlMaxIOURefNo rdrf ON rdrf.wTranNo = rd.wTranNo		
 		)
 	SELECT w.wCompNo, w.wCageCodeIn,
 		SUM(CASE WHEN wPlaceStatus = 'O' THEN 1 ELSE 0 END) AS wCurrRollCnt,
@@ -127,7 +113,7 @@ BEGIN
 		SUM(CASE WHEN wPlaceStatus = 'O'
 					AND ISNULL(wIsOperateTran, '') = 'Y' THEN 1 ELSE 0 END) AS wCurrOperateCnt
 	FROM  cteWinLoss AS w
-		LEFT JOIN cteRollDtlSummary rd
+		LEFT JOIN cteRollDtl rd
 			ON rd.wTranNo = w.wRollTranNo
 		LEFT JOIN cteAllRollTran r WITH (NOLOCK)
 			ON r.wTranNo = w.wRollTranNo
@@ -137,11 +123,5 @@ BEGIN
 	GROUP BY w.wCompNo, w.wCageCodeIn
 	ORDER BY w.wCompNo, w.wCageCodeIn
 END
-
-
-
-
-
-
 
 GO

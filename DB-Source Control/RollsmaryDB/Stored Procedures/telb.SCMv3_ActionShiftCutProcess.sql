@@ -23,8 +23,6 @@ CREATE PROCEDURE [telb].[SCMv3_ActionShiftCutProcess] (
 	                                            @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 	
 	SELECT @pErrCode, @pErrMsg
-
-	--2019-11-12 因為好運來需要生成每日的場面數，為了保證和TelebetTranDailySnapshot同時有數，需要Recal一次，如果好運來場面數直接從TelebetGameHis拿的話，就會出現場面數和TelebetTranDailySnapshot在同一時間不一致的情況
 	*/
 	)
 AS
@@ -56,12 +54,11 @@ BEGIN
 				RAISERROR(@pErrMsg, 11, 1);
 			END
 
-			--2019-11-12 因為好運來需要生成每日的場面數，為了保證和TelebetTranDailySnapshot同時有數，需要Recal一次，如果好運來場面數直接從TelebetGameHis拿的話，就會出現場面數和TelebetTranDailySnapshot在同一時間不一致的情況
-			EXEC SUNERP.spa.RecalTelebetTranDailySnapshot @pPitDate, @pCageCodeIn, @pAdmissionID, @pMainCompNo, 0, @pNonceToken, @pErrCode, @pErrMsg
-			IF ISNULL(@pErrMsg,'') <> ''
-			BEGIN
-				RAISERROR(@pErrMsg, 11, 1);
-			END
+			--EXEC SUNERP.spa.RecalTelebetTranDailySnapshot @pPitDate, @pCageCodeIn, @pAdmissionID, @pMainCompNo, 0, @pNonceToken, @pErrCode, @pErrMsg
+			--IF ISNULL(@pErrMsg,'') <> ''
+			--BEGIN
+			--	RAISERROR(@pErrMsg, 11, 1);
+			--END
 		END
 
 		BEGIN --轉碼交收, 生成轉碼

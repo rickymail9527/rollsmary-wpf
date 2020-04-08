@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE VIEW [dbo].[CRM_vwAgentLevel]
+CREATE View [dbo].[CRM_vwAgentLevel]
 AS
 
 SELECT 
@@ -15,8 +15,6 @@ LEFT JOIN
 	mAgent aa ON al.wLvlAgentCodeIn = aa.wAgentCodeIn
 WHERE
 	al.wExpireYearMth = ''
-
-
 
 
 GO

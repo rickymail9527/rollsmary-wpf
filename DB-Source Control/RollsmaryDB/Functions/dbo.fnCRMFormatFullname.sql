@@ -34,5 +34,4 @@ begin
         return @m_sReturn;
 end
 
-
 GO

@@ -102,5 +102,5 @@ CREATE NONCLUSTERED INDEX [PI_eAgentActivities_02] ON [dbo].[eAgentActivities] (
 GO
 CREATE NONCLUSTERED INDEX [PI_eAgentActivities_01] ON [dbo].[eAgentActivities] ([wTableName], [wStatus], [wStartDateTime]) INCLUDE ([wAgentCodeIn], [wEndDateTime], [wExpCategory], [wTableRid], [wWholeDay]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eAgentActivities_03] ON [dbo].[eAgentActivities] ([wTableRid], [wTableName], [wStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eAgentActivities_03] ON [dbo].[eAgentActivities] ([wTableRid], [wTableName], [wStatus]) ON [OLTP_IFG]
 GO

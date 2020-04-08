@@ -13,17 +13,16 @@ CREATE PROCEDURE [util].[spzGetSMSCountList]
 )
 AS
 BEGIN
-	SET NOCOUNT ON;
-
+	SET NOCOUNT ON;	
 	Create table #sSMSCountList
-	(
+	(	
 		wRowId bigint identity(1,1) primary key,
 		wDate varchar(12),
 		wRoomId int,
-		wCompName nvarchar(20),
+		wCompName nvarchar(20),		
 		wSMSType varchar(50),
 		wSMSCount bigint,
-		wType varchar(10)
+		wType varchar(10)			
 	);
 
 	Declare @sStart_PeriodTime datetime2, @sEnd_PeriodTime datetime2
@@ -45,35 +44,20 @@ BEGIN
 			(select convert(varchar(20),  Dateadd(minute, -15, getdate()), 120)), 'SYS', 0, 0, ''	
 		Update s Set wValue=(select convert(varchar(20), (select convert(varchar(20),  Dateadd(minute, -15, getdate()), 120)), 120)) 
 			From mSysTable s Where s.wItemCode = 'SMSCNT_CUTOFFTIME'	
-	*/
+	*/	
 
 	--------------------------------------------------------------
-
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(@sStart_PeriodTime)
-	
-		DECLARE @sTable VARCHAR(50),
-				@sDateTime VARCHAR(20),
-				@sUseArchTeamMembers VARCHAR(1),
-				@sUseArchSMS VARCHAR(1);
-
-		SET @sTable = 'eSMS';
-		SET @sDateTime = @sStart_PeriodTime;
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchSMS OUTPUT;	--varchar(1)
-
 	-- Each 15 min
 	;With cteAllSMS AS
 	(
 		Select RowID, wSendDateTime, wRoomId from dbo.eSMS s WITH (nolock)
 		UNION ALL
-		Select RowID, wSendDateTime, wRoomId from arch.vwSMS ars WITH (nolock) WHERE @sUseArchSMS = 'Y'
+		Select RowID, wSendDateTime, wRoomId from arch.vwSMS ars WITH (nolock)
 	), cteAllSMSDtl AS
 	(
 		Select RowID, wStatus, wTranID, wTel, wRefRowID from dbo.eSMSDtl sd WITH (nolock)
 		UNION ALL
-		Select RowID, wStatus, wTranID, wTel, wRefRowID from arch.vwSMSDtl asd WITH (nolock) WHERE @sUseArchSMS = 'Y'
+		Select RowID, wStatus, wTranID, wTel, wRefRowID from arch.vwSMSDtl asd WITH (nolock)
 	)
 	Insert into #sSMSCountList
 		select '' as wDate, s.wRoomId, isnull(c.wCName,'') as wCompName,  '' as wSMSType,
@@ -95,23 +79,17 @@ BEGIN
 		Group by s.wRoomId, c.wCName --, s.wType --, sd.wTel, sd.wStatus
 		Order by s.wRoomId, c.wCName --, s.wType --, sd.wTel
 
-	--SELECT @sUseArch = dbo.fnGetUseArch(@sStart_DateCount)
-	SET @sDateTime = @sStart_DateCount;
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchSMS OUTPUT;	--varchar(1)
-
 	---- Daily Summary
 	;With cteAllSMS AS
 	(
 		Select RowID, wSendDateTime, wRoomId from dbo.eSMS s WITH (nolock)
 		UNION ALL
-		Select RowID, wSendDateTime, wRoomId from arch.vwSMS ars WITH (nolock) WHERE @sUseArchSMS = 'Y'
+		Select RowID, wSendDateTime, wRoomId from arch.vwSMS ars WITH (nolock)
 	), cteAllSMSDtl AS
 	(
 		Select RowID, wStatus, wTranID, wTel, wRefRowID from dbo.eSMSDtl sd WITH (nolock)
 		UNION ALL
-		Select RowID, wStatus, wTranID, wTel, wRefRowID from arch.vwSMSDtl asd WITH (nolock) WHERE @sUseArchSMS = 'Y'
+		Select RowID, wStatus, wTranID, wTel, wRefRowID from arch.vwSMSDtl asd WITH (nolock)
 	)
 	Insert into #sSMSCountList
 		select substring((convert(varchar(20), s.wSendDateTime, 112)),1,8) as wYearMth, s.wRoomId, isnull(c.wCName,'') as wCompName, '' as wSMSType, 
@@ -284,6 +262,8 @@ BEGIN
 			eus.wTel
 			Order by ei.RowID
 	*/
+	
+
 END
 
 

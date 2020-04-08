@@ -46,3 +46,5 @@ BEGIN
 	--exec spaInsertSyncQ @pCompNo, 'mSeqNo', @sSyncQ_Filter , 0, 0, @sSyncQ_LastUpdDt;
 END
 GO
+GRANT EXECUTE ON  [dbo].[spaGetRowID] TO [acssupport]
+GO

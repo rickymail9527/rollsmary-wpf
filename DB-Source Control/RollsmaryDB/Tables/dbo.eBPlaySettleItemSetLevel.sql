@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[eBPlaySettleItemSetLevel]
 [wExpireYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wIsShareGrp] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wShareLevel] [int] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eBPlaySettleItemSetLevel] ADD CONSTRAINT [eBPlaySettleItemSetLevel_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eBPlaySettleItemSetLevel] ADD CONSTRAINT [eBPlaySettleItemSetLevel_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

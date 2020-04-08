@@ -1,21 +1,21 @@
 CREATE TABLE [dbo].[mTeam]
 (
-[RowID] [bigint] NOT NULL,
+[RowId] [bigint] NOT NULL,
 [wName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wDeptRID] [bigint] NOT NULL CONSTRAINT [DF_mTeam_wDeptRID] DEFAULT ((0)),
-[wCreateDt] [datetime2] NOT NULL CONSTRAINT [DF_mTeam_wCurDateTime] DEFAULT ([dbo].[fnUTC8Now]()),
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wUpdBy] [bigint] NOT NULL CONSTRAINT [DF_mTeam_wUpdBy] DEFAULT ((0)),
+[wCreateDt] [datetime2] NOT NULL CONSTRAINT [DF__tmp_rg_xx__wCrea__7AF46B53] DEFAULT ([dbo].[fnUTC8Now]()),
 [wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_mTeam_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdBy] [bigint] NOT NULL CONSTRAINT [DF_mTeam_wUpdBy] DEFAULT ((0)),
+[wDeptRID] [bigint] NOT NULL CONSTRAINT [DF__tmp_rg_xx__wDept__7BE88F8C] DEFAULT ((0)),
 [wYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTeam_wYearMth] DEFAULT (''),
 [wOrgRID] [bigint] NOT NULL CONSTRAINT [DF_mTeam_wOrgRID] DEFAULT ((0)),
 [wGroupID] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTeam_wGroupID] DEFAULT (''),
 [wSunPeopleID] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTeam_wSunPeopleID] DEFAULT (''),
-[wLocation] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTeam__wLocation__7DC9E3B9] DEFAULT (''),
+[wLocation] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTeam__wLocation__0F32D02F] DEFAULT (''),
 [wExcludeMDKPI] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTeam_wIsIncludeMDKPI] DEFAULT ('N'),
 [wKPIDevelopmentRateType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTeam_wKPIDevelopmentRateType] DEFAULT (''),
 [wIncludeCreditRatioTarget] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTeam_wIncludeCreditRatioTarget] DEFAULT ('N')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -94,15 +94,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[mTeam] ADD CONSTRAINT [PK_mTeam] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mTeam] ADD CONSTRAINT [PK_mTeam] PRIMARY KEY CLUSTERED  ([RowId]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_mTeam01] ON [dbo].[mTeam] ([wYearMth], [wStatus], [wOrgRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Y/N', 'SCHEMA', N'dbo', 'TABLE', N'mTeam', 'COLUMN', N'wExcludeMDKPI'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'DEVELOP開發率, RETENTION回頭率', 'SCHEMA', N'dbo', 'TABLE', N'mTeam', 'COLUMN', N'wKPIDevelopmentRateType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'', 'SCHEMA', N'dbo', 'TABLE', N'mTeam', 'COLUMN', N'wSunPeopleID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Empty String = Current', 'SCHEMA', N'dbo', 'TABLE', N'mTeam', 'COLUMN', N'wYearMth'
+CREATE NONCLUSTERED INDEX [PI_mTeam01] ON [dbo].[mTeam] ([wYearMth], [wStatus], [wOrgRID]) ON [OLTP_DFG]
 GO

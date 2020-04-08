@@ -9,9 +9,9 @@ CREATE TABLE [dbo].[eCustWinLossDtl]
 [wRolling] [numeric] (18, 4) NULL,
 [wUpdBy] [bigint] NULL,
 [wUpdDt] [datetime2] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eCustWinLossDtl] ADD CONSTRAINT [PK_eCustWinLossDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eCustWinLossDtl] ADD CONSTRAINT [PK_eCustWinLossDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossDtl_01] ON [dbo].[eCustWinLossDtl] ([wCustWinLossTranRID]) INCLUDE ([wCapital], [wRolling], [wSeatID], [wTableCodeIn], [wWinLoss]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossDtl_01] ON [dbo].[eCustWinLossDtl] ([wCustWinLossTranRID]) INCLUDE ([wCapital], [wRolling], [wSeatID], [wTableCodeIn], [wWinLoss]) ON [OLTP_DFG]
 GO

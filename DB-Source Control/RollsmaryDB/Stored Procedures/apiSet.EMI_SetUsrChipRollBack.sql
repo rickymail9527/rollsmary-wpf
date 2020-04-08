@@ -147,6 +147,7 @@ AS
 	        -- Write Log
 			EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
 		END CATCH;
+	
 	END;
 
 

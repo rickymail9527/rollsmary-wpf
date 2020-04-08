@@ -45,5 +45,4 @@ SELECT
 	LEFT JOIN mCustomer mc ON ect.wCustomerRid=mc.RowID
 	WHERE ect.RowID = @pRowID;
 END
-
 GO

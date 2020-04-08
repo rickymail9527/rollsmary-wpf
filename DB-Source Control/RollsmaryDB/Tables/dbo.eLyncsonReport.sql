@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[eLyncsonReport]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eLyncsonReport] ADD CONSTRAINT [PK_eLyncsonReport] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eLyncsonReport] ADD CONSTRAINT [PK_eLyncsonReport] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

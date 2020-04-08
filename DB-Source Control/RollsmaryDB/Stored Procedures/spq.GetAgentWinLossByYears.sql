@@ -7,7 +7,6 @@ CREATE PROCEDURE [spq].[GetAgentWinLossByYears]
 /*
 	Remark:
 	EXEC [test].[GetAgentWinLossByYears] '1000010180','',''
-	EXEC spq.GetAgentWinLossByYears '1000010180','',''
 */
 
 	@pAgentCodeIn  VARCHAR(14),
@@ -50,8 +49,7 @@ BEGIN
 	DECLARE @sCurYearMth VARCHAR(6),
 			@sCount INT = 0,
 			@sAgentLvl INT,
-			@sGrpAgentLvl INT,
-			@mCount INT
+			@sGrpAgentLvl INT
 	--Get ShowType, YearMth
 	-- Why year end, it is for display, user ask for display whole year, but better have a flag in #tmpShowYear, to indicate that those yearmoth dun need any calculation
 	DECLARE @LastDate  DATE = DATEADD(yy, DATEDIFF(yy,0,GETDATE()) + 1, -1);
@@ -63,10 +61,7 @@ BEGIN
 		wYear VARCHAR(4)
 	);
 
-	--SET @mCount= DATEDIFF(mm, @StartDate, @LastDate)
-	--IF @mCount>100 SET @LastDate=DATEADD(MM, 100, @StartDate)
-
-	;WITH cteDateRange AS (
+	WITH cteDateRange AS (
 
 	SELECT 0 AS RowID, @StartDate AS dt
 	UNION ALL
@@ -77,7 +72,6 @@ BEGIN
 	INSERT INTO #tmpShowYear (wRowID, wYearMth, wYear)
 	SELECT RowID, CAST(dt AS VARCHAR(4)) + RIGHT('00'+CONVERT(VARCHAR(2),MONTH(dt)),2) AS wYearMTH, YEAR(dt) AS wYearMTH
 	FROM cteDateRange 
-	option (maxrecursion 0)
 	;
 
 	--Get Currency Rate------------------------------------------------------

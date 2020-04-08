@@ -54,47 +54,22 @@ BEGIN
 	--- Status (S [Send], CS [Can Send], NS [Not Send])
 	SET @pMsg = 'OK';
 
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
-	DECLARE @sTable VARCHAR(50),
-			@sDateTime VARCHAR(20),
-			@sUseArcheIOUTran VARCHAR(1);
-
-	SET @sTable = 'eIOUTran';
-	SET @sDateTime = @pDate;
-	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
-						@pDateTime = @sDateTime,  -- varchar(20)
-						@pUseArch =  @sUseArcheIOUTran OUTPUT;
+	DECLARE @sUseArch VARCHAR(1)
+	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
 
 	;WITH cteAllIOUWarn AS (
 	   SELECT RowID, wReportType, wAgentCodeIn, wShowOverDue, wShowSubLevel, wOverDueDays, wMessage, wNeedNotSend, wStatus, 
 	   wSendDateTime, wUpdBy, wDate, wMType FROM dbo.eIOUWarn AS eiw
 	   UNION ALL
 	   SELECT RowID, wReportType, wAgentCodeIn, wShowOverDue, wShowSubLevel, wOverDueDays, wMessage, wNeedNotSend, wStatus, 
-	   wSendDateTime, wUpdBy, wDate, wMType FROM arch.vwIOUWarn AS viw WHERE @sUseArcheIOUTran = 'Y'
-	),
-	cteSMSTel AS (
-	   SELECT
-		  eust2.wAgentCodeIn,
-		  STUFF((   SELECT DISTINCT ',' + '+' + eust.wDialCode + '-' + wTel
-				  FROM dbo.eUsrSMSTel AS eust
-				  INNER JOIN dbo.mUsrSMSGroup AS musg ON musg.wSMSGrp = eust.wSMSGrp
-				  WHERE eust.wAgentCodeIn = eust2.wAgentCodeIn AND musg.wSMSType = 'SMS_IOUWARN' AND eust.wStatus <>'T'
-				  FOR XML PATH('')
-			   ), 1, 1, ''
-			  ) AS wTelSMS
-	   FROM dbo.eUsrSMSTel AS eust2
-	   INNER JOIN dbo.mUsrSMSGroup AS musg2 ON musg2.wSMSGrp = eust2.wSMSGrp
-	   WHERE musg2.wSMSType = 'SMS_IOUWARN' AND eust2.wStatus <> 'T'
-	   GROUP BY eust2.wAgentCodeIn
+	   wSendDateTime, wUpdBy, wDate, wMType FROM arch.vwIOUWarn AS viw WHERE @sUseArch = 'Y'
 	),
 	tResult AS (
-		Select w.RowID, w.wReportType, w.wAgentCodeIn, ag.wAgentCode, ag.wCName as wAgentCName, sms.wTelSMS, w.wShowOverDue, w.wShowSubLevel, 
+		Select w.RowID, w.wReportType, w.wAgentCodeIn, ag.wAgentCode, ag.wCName as wAgentCName, ag.wTelSMS, w.wShowOverDue, w.wShowSubLevel, 
 			   w.wOverDueDays, w.wMessage, w.wNeedNotSend, 0 as wIsSelect, (CASE WHEN w.wStatus = 'C' THEN 'Y' ELSE 'N' END) as wSend,
 			   w.wStatus, w.wSendDateTime, u.wCName as wUserName, ag.wAgentCode_Display
 		From cteAllIOUWarn w
 			INNER JOIN mAgent ag on ag.wAgentCodeIn = w.wAgentCodeIn
-			LEFT JOIN cteSMSTel AS sms ON sms.wAgentCodeIn = ag.wAgentCodeIn
 			LEFT JOIN mUsr u on u.RowID = w.wUpdBy
 			LEFT JOIN @sLineGrpLst g on g.wLineGrp In (ag.wLineGrp, ag.wViewGrp)
 		Where w.wStatus In ('O','C','I')

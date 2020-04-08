@@ -43,7 +43,7 @@ AS
                     wFunction   = T.tmp.value('@wFunction',     'NVARCHAR(100)'),
                     wCount      = T.tmp.value('@wCount',        'INT')
             FROM @vResultXML.nodes('DataSet/Record') T(tmp)
-
+            
             IF EXISTS (SELECT 1 FROM #vAssistantMonitorSummarResult)
             BEGIN
                 DECLARE @sPostData NVARCHAR(MAX);

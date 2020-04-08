@@ -9,19 +9,17 @@ CREATE TABLE [dbo].[eCreditTranPreset]
 [wCreditEndDate] [date] NOT NULL,
 [wCreditCapitalAmt] [numeric] (18, 4) NOT NULL,
 [wURemark] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCreditCapitalAmt_Org] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditTranPreset_wCreditCapitalAmt_Org] DEFAULT ((0)),
-[wURemark_Org] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCreditTranPreset_wURemark_Org] DEFAULT (''),
+[wCreditCapitalAmt_Org] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wCred__2B037128] DEFAULT ((0)),
+[wURemark_Org] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCreditTr__wURem__2BF79561] DEFAULT (''),
 [wRemark] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wAuthBy] [bigint] NOT NULL CONSTRAINT [DF_eCreditTranPreset_wAuthBy] DEFAULT ((0)),
 [wCreditTranRefRID] [bigint] NULL,
 [wCreditPresetEndRID] [bigint] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eCreditTranPreset] ADD CONSTRAINT [PK_eCreditTranPreset] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+ALTER TABLE [dbo].[eCreditTranPreset] ADD CONSTRAINT [PK_eCreditTranPreset] PRIMARY KEY NONCLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE CLUSTERED INDEX [CI_CreditTranRefRID ] ON [dbo].[eCreditTranPreset] ([wCreditTranRefRID]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'P = Pending / A = Active / C = Cancel / D = Done', 'SCHEMA', N'dbo', 'TABLE', N'eCreditTranPreset', 'COLUMN', N'wStatus'
+CREATE CLUSTERED INDEX [CI_CreditTranRefRID ] ON [dbo].[eCreditTranPreset] ([wCreditTranRefRID]) ON [OLTP_DFG]
 GO

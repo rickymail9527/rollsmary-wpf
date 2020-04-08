@@ -4,10 +4,10 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetSettleTranInstantBySettleTranNo]
 	@pSettleTranNo varchar(14)
+	
 AS
 BEGIN
 	SET NOCOUNT ON;
-
 	WITH cteAllIOUTran AS (
 		  SELECT eit.RowID, eit.wAgentCodeIn, eit.wTranType, eit.wAmount FROM dbo.eIOUTran AS eit WITH (nolock)
 		  UNION ALL
@@ -105,7 +105,7 @@ BEGIN
 				(
 				SELECT
     				cait.wAgentCodeIn,
-					SUM(CASE WHEN cait.wTranType IN ('IO','SO','CIO','PO') THEN 1 ELSE -1 END * cait.wAmount) AS wIOUAmt
+					SUM(CASE WHEN cait.wTranType IN ('IO','SO','CIO') THEN 1 ELSE -1 END * cait.wAmount) AS wIOUAmt
 				FROM
     				cteAllIOUTran cait
 				GROUP BY
@@ -147,5 +147,6 @@ BEGIN
 			)
 		SELECT TOP 1 * FROM cteData 
 			WHERE cteData.wSettleTranNo = @pSettleTranNo;
+
 END
 GO

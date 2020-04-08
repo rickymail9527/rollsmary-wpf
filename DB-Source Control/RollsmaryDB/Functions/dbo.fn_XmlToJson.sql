@@ -15,8 +15,7 @@ BEGIN
 			(SELECT theline FROM
 					(SELECT ',' + ' {' + STUFF(
 							(SELECT ',"' + COALESCE(b.c.value('local-name(.)', 'NVARCHAR(255)'),'') + '":' +
-									(CASE WHEN b.c.value('count(*)','int')=0 
-									THEN dbo.fn_JsonEscape(b.c.value('text()[1]','NVARCHAR(MAX)'))
+									(CASE WHEN b.c.value('count(*)','int')=0 THEN dbo.fn_JsonEscape(b.c.value('text()[1]','NVARCHAR(MAX)'))
 										ELSE dbo.fn_XmlToJson(b.c.query('*')) 
 									END)
 								FROM x.a.nodes('*') b(c)
@@ -29,5 +28,4 @@ BEGIN
 
 	RETURN @tmp;
 END
-
 GO

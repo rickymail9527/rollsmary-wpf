@@ -29,5 +29,4 @@ BEGIN
 	ORDER BY
 		rowid desc
 END
-
 GO

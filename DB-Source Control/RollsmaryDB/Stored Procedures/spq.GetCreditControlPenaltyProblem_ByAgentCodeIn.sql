@@ -6,6 +6,8 @@ CREATE PROCEDURE [spq].[GetCreditControlPenaltyProblem_ByAgentCodeIn]
 (
 	@pAgentCodeIn			VARCHAR(14),
 	@pIsAll					CHAR(1) = 'N'
+
+
 )
 AS
 BEGIN
@@ -18,23 +20,23 @@ BEGIN
 		SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wDate, wShift, wPeriodCodeIn, wAgentCodeIn, 
 		wInputDate, wPenaltyProblem, wRemark, wUpdBy, wUpdDt FROM arch.vwCreditControlPenaltyProblem AS vccn WITH (nolock)
 	), ctePenaltyProblem AS (
-		SELECT 
-			ROW_NUMBER() OVER (ORDER BY cca.wCurDateTime DESC) AS wRowID,
-			cca.*
-			,ag.wCName
-			,wUpdByCName = usr.wCName
-			
-		FROM 
-			cteAllCreditControlPenaltyProblem cca
-		INNER JOIN 
-			dbo.mAgent ag 
-			ON cca.wAgentCodeIn = ag.wAgentCodeIn
-		INNER JOIN
-			dbo.mUsr usr
-			ON cca.wUpdBy = usr.RowID      
-		WHERE cca.wAgentCodeIn = @pAgentCodeIn
+	SELECT 
+		ROW_NUMBER() OVER (ORDER BY cca.wCurDateTime DESC) AS wRowID,
+		cca.*
+		,ag.wCName
+		,wUpdByCName = usr.wCName
+		
+	FROM 
+		cteAllCreditControlPenaltyProblem cca
+	INNER JOIN 
+		dbo.mAgent ag 
+		ON cca.wAgentCodeIn = ag.wAgentCodeIn
+	INNER JOIN
+		dbo.mUsr usr
+		ON cca.wUpdBy = usr.RowID      
+	WHERE cca.wAgentCodeIn = @pAgentCodeIn
 	)
-	SELECT
+	 SELECT
    	*
     FROM
     	ctePenaltyProblem c

@@ -127,7 +127,8 @@ BEGIN
 
 	INSERT INTO #tmpAgentLvl(wUpLvlAgentCodeIn, wAgentCodeIn, wAgentLevel)
 	select wLvlAgentCodeIn, wAgentCodeIn, wAgentLevel From dbo.fnGetDirectCreditAccAgentList(@pAgentCodeIn, 'N') lv
-	WHERE (@pIsUpAgent = 'Y' OR lv.wAgentCodeIn = @pAgentCodeIn) 
+	WHERE (@pIsUpAgent = 'Y' OR lv.wAgentCodeIn = @pAgentCodeIn)
+
 
 	---------------------------------------------------------------------------------------------------------------------
 

@@ -5,7 +5,7 @@ GO
 CREATE PROCEDURE [spq].[GetMUserByUsrId]
 ( -- wcf.GetUsrByUsrId(), 另外两个参数不用的忽略
 	@pUsrId			varchar(15),
-	@pLineGrp nvarchar(10) = null
+	@pLineGrp nvarchar(10)
 )
 WITH RECOMPILE
 AS

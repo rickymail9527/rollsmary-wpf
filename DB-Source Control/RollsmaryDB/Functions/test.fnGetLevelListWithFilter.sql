@@ -29,8 +29,8 @@ CREATE FUNCTION [test].[fnGetLevelListWithFilter]
 	*/
 	@pShareDate date,
 	@pYearMth varchar(6),
-	@pShowBaseLevel nvarchar(1)='N',		-- Y/N (Y - show the base level wAgentLEvel=wLvlAgentLevel of mAgentLevel)
-	@pBaseOnShareLevel nvarchar(1)='N',		-- 'Y' - use Share Level (eg. use for Rolling), 'N' - Show full Level (eg. use for marker)
+	@pShowBaseLevel varchar(1)='N',		-- Y/N (Y - show the base level wAgentLEvel=wLvlAgentLevel of mAgentLevel)
+	@pBaseOnShareLevel varchar(1)='N',		-- 'Y' - use Share Level (eg. use for Rolling), 'N' - Show full Level (eg. use for marker)
     @pFilterAgentCodeIn		VARCHAR(14) = '',
     @pFilterLvlAgentCodeIn	VARCHAR(14) = '',
 	@pRequestLevel			int,  -- 層 : 0 = 全部, 1 = 大股東, 2 = 股東組, 3 = 股東, 7 = 代理
@@ -66,7 +66,8 @@ BEGIN
 	-- SHR_MODE ----------------------------------------------------------------
     DECLARE
     	@sSHRMode		VARCHAR(1) = 'N',
-	    @sAgentLevel	VARCHAR(5) = '0',
+	    --@sAgentLevel	VARCHAR(5) = '0',
+		@sAgentLevel	INT = 0,
 		@sAgentType VARCHAR(10) = '',
 		@sSHRInterfaceOn VARCHAR(1) = 'N'
         
@@ -84,9 +85,9 @@ BEGIN
 	--- Need SHR Mode, SHRMode is on
     IF @pIsSHRMode = 'Y' AND @sSHRMode = 'Y' BEGIN
 		--- AgentLevel: 0 - no parameter, 1 - level 1
-		DELETE FROM @sAgentCodeInLst Where @sAgentLevel In ('0', '1')
+		DELETE FROM @sAgentCodeInLst Where @sAgentLevel In (0,1)
 		-- The Parameter agent is level 1 (A-Z)
-		IF @sAgentLevel = '1' And @sAgentType = 'AGENT' BEGIN
+		IF @sAgentLevel = 1 And @sAgentType = 'AGENT' BEGIN
     		SET @sSHRInterfaceOn = 'Y';
 			INSERT INTO @sAgentCodeInLst
 			SELECT DISTINCT wAgentCodeIn_Grp, wAgentCodeIn FROM mAgentGroup WHERE wAgentCodeIn_Grp = @pFilterLvlAgentCodeIn;
@@ -219,5 +220,6 @@ BEGIN
 	--------------------------------------------------------------------------------------
 	RETURN
 END
+
 
 GO

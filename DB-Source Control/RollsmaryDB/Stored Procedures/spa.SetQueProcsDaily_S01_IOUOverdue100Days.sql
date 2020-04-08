@@ -180,8 +180,11 @@ BEGIN
 						FROM #sSyncApiLog AS ssal
 						LEFT JOIN SUNERP.dbo.AgentAccTypeSynLog AS aatsl ON aatsl.AgentCodeIn = ssal.wAgentCodeIn AND aatsl.ApiName = ssal.wApiName
 						WHERE aatsl.AgentCodeIn IS NULL;
-				
-
+							   
+				UPDATE sn
+					  SET sn.SeqNo = @sCurrentMaxReferRID
+					FROM SUNERP.dbo.SeqNo AS sn
+					WHERE sn.TableCode = @sSeqNoTableCode
 			END
 
 		END

@@ -61,3 +61,5 @@ END
 
 
 GO
+GRANT EXECUTE ON  [apiGet].[UO_GetAgentInfo] TO [ITUserSU]
+GO

@@ -89,8 +89,9 @@ AS
 										  AND tmp.wType = ett.wType
 										  AND ett.wGroupID = tmp.wGroupID
 										  AND ett.wKPIType = tmp.wKPIType
+										  AND ett.wTarget = tmp.wTarget
                                             WHERE   tmp.wRowNum = @sLoopStart 
-										  AND ett.wStatus = 'A' AND ett.wKPIType <> 'RollComm_MD')
+										  AND ett.wStatus = 'A' /*AND ett.wKPIType <> 'RollComm_MD'*/)
                                     BEGIN
                     ;
                                         THROW 50001, 'This type can only add once in the same year month and same team.', 1;
@@ -241,6 +242,7 @@ AS
 	
         EXEC sys.sp_xml_removedocument @sDocHandle;
     END;
+
 
 
 

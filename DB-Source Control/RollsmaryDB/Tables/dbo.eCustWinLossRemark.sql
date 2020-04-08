@@ -7,11 +7,11 @@ CREATE TABLE [dbo].[eCustWinLossRemark]
 [wAmt] [numeric] (18, 4) NOT NULL,
 [wAmtType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSeqNo] [smallint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCustWinL__wUpdD__480696CE] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCustWinL__wUpdD__13FE7991] DEFAULT ([dbo].[fnUTC8Now]()),
 [wDate] [date] NULL,
 [wIsAddCapital] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossRemark_wIsAddCapital] DEFAULT ('N'),
 [wInputType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossRemark_wInputTyp] DEFAULT ('')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -89,9 +89,9 @@ END
 
 
 GO
-ALTER TABLE [dbo].[eCustWinLossRemark] ADD CONSTRAINT [PK__eCustWin__FFEE74512361C10B] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eCustWinLossRemark] ADD CONSTRAINT [PK__eCustWin__FFEE74512E160F51] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossRemark02] ON [dbo].[eCustWinLossRemark] ([wCustWinLossTranRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossRemark02] ON [dbo].[eCustWinLossRemark] ([wCustWinLossTranRID]) ON [PRIMARY]
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossRemark01] ON [dbo].[eCustWinLossRemark] ([wRemarkType], [wIsAddCapital]) INCLUDE ([wAmt], [wCustWinLossTranRID], [wDate]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossRemark01] ON [dbo].[eCustWinLossRemark] ([wRemarkType], [wIsAddCapital]) INCLUDE ([wAmt], [wCustWinLossTranRID], [wDate]) ON [OLTP_IFG]
 GO

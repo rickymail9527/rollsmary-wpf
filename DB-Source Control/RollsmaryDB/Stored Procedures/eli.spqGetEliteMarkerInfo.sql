@@ -49,7 +49,7 @@ BEGIN TRY
 	ON e.wEliteCodeIn = c.wEliteCodeIn
 	ON t.wEliteCodeIn = e.wEliteCodeIn	
 	WHERE
-        e.wTranType IN ('SO','IO','CIO','PO') 
+        e.wTranType IN ('SO','IO','CIO') 
 		AND e.wStatus = 'O'
 	GROUP BY c.wEliteCodeIn, c.wAgentCodeIn, a.wAgentCode
 
@@ -61,7 +61,6 @@ BEGIN CATCH
     set @pErrMessage = error_message()
     RETURN -1
 END CATCH
-
 
 
 

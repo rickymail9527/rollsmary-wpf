@@ -19,5 +19,6 @@ BEGIN
     
     RETURN @sRtn;
 END
-
+GO
+GRANT EXECUTE ON  [dbo].[fnAddYearMth] TO [ITUserSU]
 GO

@@ -4,7 +4,7 @@ CREATE TABLE [dbo].[mAppsVerCheck]
 [wVersion] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wUpdateNeeded] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wAppsID] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mAppsVerCheck] ADD CONSTRAINT [mAppsVerCheck_pk] PRIMARY KEY CLUSTERED  ([wSeqID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mAppsVerCheck] ADD CONSTRAINT [mAppsVerCheck_pk] PRIMARY KEY CLUSTERED  ([wSeqID]) ON [OLTP_DFG]
 GO

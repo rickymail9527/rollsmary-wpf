@@ -613,10 +613,8 @@ Create Table #tmpDeletedBPlayTranDtlInOut(
 			#sBPlayTranDtl tmp
 		INNER JOIN
 			eRollTranDtl rtd WITH (NOLOCK) ON rtd.wTranNo = tmp.wRollTranNo
-		LEFT JOIN 
-			dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=rtd.RowID
 		INNER JOIN
-			eIOUTran iou WITH (NOLOCK) ON ertdi.wIOURefNo = iou.wRefNo
+			eIOUTran iou WITH (NOLOCK) ON rtd.wIOURefNo = iou.wRefNo
 		WHERE 
 			rtd.wSetType = 'KEY'
 		AND 
@@ -927,7 +925,6 @@ Create Table #tmpDeletedBPlayTranDtlInOut(
 
 
 END
-
 
 
 GO

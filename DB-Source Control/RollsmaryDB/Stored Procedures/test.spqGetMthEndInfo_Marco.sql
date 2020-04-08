@@ -179,7 +179,7 @@ BEGIN
     Create table #sIOUBonus
     (	            
 		wRid bigint not null,
-        wRollTranNo varchar(10) , 
+        wRollTranNo varchar(14) , 
         wHoldAgentCodeIn varchar(14) , 
         wStatus varchar(2) ,
         wPartialPercentage numeric(16,6) null default 0,
@@ -191,7 +191,7 @@ BEGIN
     Create table #sRollList_Bonus
     (			
         wCompNo int,    
-        wRollTranNo varchar(10) ,
+        wRollTranNo varchar(14) ,
 		wYearMth varchar(6) ,
         wAgentCodeIn varchar(14) ,
         wCardCode nvarchar(5) ,
@@ -1123,6 +1123,10 @@ Print convert(varchar(30), getdate(),121);
 	select * from @Tmp;return;
 	*/
 	--------------------------------------------------------------------------------------
+	--IF (@pAgentCodeIn != '')  -- temporary prevent rollsmary 查數易 gen monthend (add by marco 20151203)
+	--BEGIN
+	--	GOTO SPReturn;
+	--END
 	IF (@pLocationGrp = 'philip01') -- need to use philip02, because philip01 group to philip02
 	BEGIN 
 		GOTO SPReturn;
@@ -1138,7 +1142,7 @@ Print convert(varchar(30), getdate(),121);
 	--------------------------------------------------------------------------------------
 	Declare @sTryRunDeveloperTestMode varchar(1) = 'Y'
 	-- set to Y when testing the TryRun when develop (for code testing) 
-	SET @sTryRunDeveloperTestMode = 'N'
+	SET @sTryRunDeveloperTestMode = 'Y'
 	--------------------------------------------------------------------------------------
 	-- For 查數易 Agent Summary get comm drink, only return commListDtl table
 	IF (@pLocationGrp = '')
@@ -1165,7 +1169,7 @@ Print convert(varchar(30), getdate(),121);
 	--------------------------------------------------------------------------------------
 	--- Add Service Log when start and CreateRec  = Y
 	--/*	
-	IF @pCreateRec = 'Y' BEGIN	
+	IF @pCreateRec = 'Y' AND @pAgentCodeIn = '' BEGIN	
 		Declare @sCurrDateTime datetime2
 		--- Not Macau Settle And Not a Try Run
 		/*
@@ -1184,10 +1188,10 @@ Print convert(varchar(30), getdate(),121);
 		*/
 		--- Update eServiceLog
 		IF (@pTryRunMode = 1) BEGIN
-			Update eServiceLog Set wEndDateTime='1900/01/01' Where wEndDateTime is null -- For testing
+			Update eServiceLog Set wEndDateTime='1900/01/01' Where wEndDateTime is NULL AND wLineGrp = @pLineGrp -- For testing
 		END
 		ELSE BEGIN
-			Update eServiceLog Set wEndDateTime='1900/01/01' Where wEndDateTime is null And DATEDIFF(MINUTE, wStartDateTime, GetDATE()) > 30
+			Update eServiceLog Set wEndDateTime='1900/01/01' Where wEndDateTime is null And DATEDIFF(MINUTE, wStartDateTime, GetDATE()) > 30 AND wLineGrp = @pLineGrp
 		END
 		---
 		if (Select count(*) from eServiceLog Where wProcessName = 'spqGetMthEndInfo' And wLocationGrp = @pLocationGrp And wTryRun = @pTryRunMode
@@ -1232,7 +1236,7 @@ Print convert(varchar(30), getdate(),121);
 	DECLARE @sLoopExpTypeStart INT
 	DECLARE @sGuid BIGINT, @sGuid_Suffix VARCHAR(12)
 	DECLARE @sLoopDeductPriority INT -- will cancel
-
+	
 	----
 	SET @sLocationName = isnull((Select wTitle from vwCountry Where wLocationGrp = @pLocationGrp),'')
 	SET @sCompanyCodeIn = '1000000000'
@@ -1323,7 +1327,7 @@ Print convert(varchar(30), getdate(),121);
 					'Y' as wIsGlobalDeduct
 			From #sLocationGrpPriorityList gp1
 			Cross Join #sLocationGrpPriorityList gp2
-			Where gp1.wComboType='' And gp2.wComboType='' And gp1.wLocationGrp != gp2.wLocationGrp 
+			Where gp1.wComboType='' And gp2.wComboType='' And  gp1.wLocationGrp != gp2.wLocationGrp 
 					And ((@sDeductTypeCountStart=1 And gp1.wHaveBonusPoint='Y')
 							Or (@sDeductTypeCountStart In (2,3) And gp1.wHaveGlobalPoint='Y')
 							Or (@sDeductTypeCountStart=4 And gp1.wHaveGlobalComm='Y'))
@@ -1482,6 +1486,10 @@ Print convert(varchar(30), getdate(),121);
 	UPDATE lc SET wMainCompNo_NonShare = (CASE WHEN wDrinkGrp = 1 THEN 60 ELSE 0 END)
 		FROM #sLocCompList lc	
 	
+	IF (@pLineGrp != '') BEGIN
+		UPDATE #sLocCompList SET wCompNoMain = @pCompNo WHERE wLocationGrp = 'mac01'
+	END
+
 	--- set wLastCompNo_Share, wLastCompNo_NonShare (use when update #sMthEndLst- wExpRemain,wExpRemainFinal_Normal,wExpRemainFinal_Normal)
 	UPDATE lc SET wLastCompNo_Share = ISNULL(mc.wCompNo,0)
 		FROM #sLocCompList lc 
@@ -1520,7 +1528,9 @@ Print convert(varchar(30), getdate(),121);
 	Select @sSettleDate = wEndDate from mSettlePeriod Where wCompNo=@sCompNoMain And wYear+wMonth = @pYearMth	
 	Select @sCageCodeIn = wCageCodeIn From #sLocCompList Where wCompNo= @sCompNoMain;
 -- Select @sCompNoMain, @sSettleDate, @sCageCodeIn; goto spreturn
-
+	IF @pLineGrp != '' BEGIN 
+		SET @sCompNoMain = @pCompNo
+	END 
 	--------------------------------------------------------------------------------------	
 	-- for suncity only
 	if (@sCompGrpID = 'SUNCITY' And @pLineGrp = '') begin 
@@ -1565,16 +1575,31 @@ Print convert(varchar(30), getdate(),121);
 		Where s.wYearMth = @pYearMth And s.wSettleLineGrp=@pLineGrp And s.wLocationGrp = CASE WHEN @pLocationGrp = 'All' THEN 'mac01' ELSE @pLocationGrp END
 
 	if (@sMthEndCount > 0 And @sSettleDateTime <> isnull(@sSettleDateTime_TryRun, GETDATE())) BEGIN
-		DELETE ds FROM eSettleTranDtlSum_TryRun ds 
-			inner join eSettleTran_TryRun t WITH (NOLOCK) on t.wSettleTranNo =ds.wSettleTranNo 
-			inner join (SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) st on st.wSettleTranNo=ds.wSettleTranNo
-			WHERE (t.wLocationGrp = @pLocationGrp OR @pLocationGrp= 'all')
-		Delete d From eSettleTranDtl_TryRun d  WITH (NOLOCK) 
-			inner join ( SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) st on st.wSettleTranNo=d.wSettleTranNo
-			Where wYearMth = @pYearMth And wSettleLineGrp=@pLineGrp And (wLocationGrp = @pLocationGrp OR @pLocationGrp= 'All')
-		Delete t From eSettleTran_TryRun t  WITH (NOLOCK) 
-			inner join (SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) st on st.wSettleTranNo=t.wSettleTranNo
-			Where wYearMth = @pYearMth And wSettleLineGrp=@pLineGrp And (wLocationGrp = @pLocationGrp OR @pLocationGrp= 'All')
+		if (ISNULL(@pAgentCodeIn, '') = '') begin
+			DELETE ds FROM eSettleTranDtlSum_TryRun ds 
+				inner join eSettleTran_TryRun t WITH (NOLOCK) on t.wSettleTranNo =ds.wSettleTranNo 
+				inner join (SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) st on st.wSettleTranNo=ds.wSettleTranNo
+				WHERE (t.wLocationGrp = @pLocationGrp OR @pLocationGrp= 'all')
+			Delete d From eSettleTranDtl_TryRun d  WITH (NOLOCK) 
+				inner join ( SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) st on st.wSettleTranNo=d.wSettleTranNo
+				Where wYearMth = @pYearMth And wSettleLineGrp=@pLineGrp And (wLocationGrp = @pLocationGrp OR @pLocationGrp= 'All')
+			Delete t From eSettleTran_TryRun t  WITH (NOLOCK) 
+				inner join (SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) st on st.wSettleTranNo=t.wSettleTranNo
+				Where wYearMth = @pYearMth And wSettleLineGrp=@pLineGrp And (wLocationGrp = @pLocationGrp OR @pLocationGrp= 'All')
+		end 
+		else
+		begin
+			DELETE ds FROM eSettleTranDtlSum_TryRun ds 
+				inner join eSettleTran_TryRun t WITH (NOLOCK) on t.wSettleTranNo =ds.wSettleTranNo 
+				inner join (SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) st on st.wSettleTranNo=ds.wSettleTranNo
+				WHERE (t.wLocationGrp = @pLocationGrp OR @pLocationGrp= 'all') And t.wAgentCodeIn = @pAgentCodeIn
+			Delete d From eSettleTranDtl_TryRun d  WITH (NOLOCK) 
+				inner join ( SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) st on st.wSettleTranNo=d.wSettleTranNo
+				Where wYearMth = @pYearMth And wSettleLineGrp=@pLineGrp And (wLocationGrp = @pLocationGrp OR @pLocationGrp= 'All') And wAgentCodeIn = @pAgentCodeIn
+			Delete t From eSettleTran_TryRun t  WITH (NOLOCK) 
+				inner join (SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) st on st.wSettleTranNo=t.wSettleTranNo
+				Where wYearMth = @pYearMth And wSettleLineGrp=@pLineGrp And (wLocationGrp = @pLocationGrp OR @pLocationGrp= 'All') And wAgentCodeIn = @pAgentCodeIn
+		end
 		---
 		Select @sRecCount = count(*)+1 From eSettleTran s Where s.wSettleTranNo IN ( SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo);
 		EXEC spaGetRowID @sCompNoMain, 'eSettleTran_TryRun', @sRecCount, @rtn = @sRID output;
@@ -1688,6 +1713,7 @@ Print convert(varchar(30), getdate(),121);
 		Not TryRun	- have monthend -> then can show only and can't create rec
 					- no MonthEnd -> then can create rec or preview without create
 	*/
+	
 	if (@pTryRunMode = '1') begin	-- Is Try Run
 		if (@sMthEndCount > 0) begin
 			SET @pCreateRec = 'N'	--- Have MonthEnd And Show Only
@@ -1705,32 +1731,38 @@ Print convert(varchar(30), getdate(),121);
 		end
 	end
 
+	-- if NeedGen = '' no need to GEN again, just select the record from eSettleTran_TryRun & GOTO SPReturn
+	Declare @sNeedGenMthEnd char(1) = 'Y'; -- default GEN again, update value when @pAgentCodeIn have value and 未做月結
+	if (ISNULL(@pAgentCodeIn, '') != '' and @sMthEndCount = 0) BEGIN
+		select top 1 @sNeedGenMthEnd = wNeedGen from eSettleTran_TryRun Where wYearMth = @pYearMth And wSettleLineGrp=@pLineGrp And (wLocationGrp = @pLocationGrp OR @pLocationGrp= 'All') And wAgentCodeIn = @pAgentCodeIn
+	END
+	
 	IF (@pLocationGrp = '')
 	BEGIN
 		Set @sMthEndCount = 0
 	END
-	
 	---------------------------------------------------------------
-	IF (@pCreateRec = 'Y')
+	IF (@pCreateRec = 'Y' and @sNeedGenMthEnd = 'Y')
 	BEGIN
 		set @pRtnCode = 0
 		set @pErrMessage = 'OK'
 		IF @sMthEndCount > 0 GOTO SPReturn;
 	END
 	ELSE
-	BEGIN	
-		IF @sMthEndCount > 0 AND @sTryRunDeveloperTestMode='N' BEGIN
+	BEGIN
+		IF (@sMthEndCount > 0 or @sNeedGenMthEnd = '') AND @sTryRunDeveloperTestMode='N' BEGIN
 			--- eSettleTran = eSettleTran_TryRun if monthend Existed
 			IF (@pTranType = 'H' And @pIsSummary='Y')
 			BEGIN
 				;WITH cteSettleTranDtl AS (
 					SELECT sd.wAgentCodeIn,
+						sd.wCompNo,
 						ISNULL(SUM((CASE WHEN lc.wDrinkGrp=0 THEN sd.wCurTotDrinkRemain ELSE 0 END)),0) AS wCurTotDrinkRemain_Share,
 						ISNULL(SUM((CASE WHEN lc.wDrinkGrp=1 THEN sd.wCurTotDrinkRemain ELSE 0 END)),0) AS wCurTotDrinkRemain_NonShare
 					FROM dbo.eSettleTranDtl_TryRun sd 
 						Left Join #sLocCompList lc ON lc.wCompNo=sd.wSettleCompNo
 					WHERE sd.wTranType ='H' AND sd.wYearMth=@pYearMth And (sd.wLocationGrp = @pLocationGrp OR @pLocationGrp = 'All')
-					GROUP BY sd.wAgentCodeIn
+					GROUP BY sd.wAgentCodeIn,sd.wCompNo
 				)
 				Select lc.wCName as wCompCName, 
 						m.wAgentCode as wAgentCode, m.wAgentCode_Display as wAgentCode_Display, m.wCName as wAgentCName,
@@ -1748,7 +1780,7 @@ Print convert(varchar(30), getdate(),121);
 				From eSettleTran_TryRun e
 					Left Join mCompany lc on lc.wCompNo = e.wCompNo
 					Left Join mAgent m on m.wAgentCodeIn = e.wAgentCodeIn
-					LEFT JOIN cteSettleTranDtl sd ON sd.wAgentCodeIn=e.wAgentCodeIn				
+					LEFT JOIN cteSettleTranDtl sd ON sd.wAgentCodeIn=e.wAgentCodeIn  AND e.wCompNo = sd.wCompNo				
 				Where lc.wStatus ='A' And e.wYearMth=@pYearMth And wSettleLineGrp = @pLineGrp And (e.wLocationGrp = @pLocationGrp OR @pLocationGrp = 'All')
 					And m.wAgentCodeIn Not In 
 						(select wAgentCodeIn from #sAgentUnShowList)
@@ -1794,7 +1826,7 @@ Print convert(varchar(30), getdate(),121);
 			GOTO SPReturn;
 		END		
 	END
-	
+
 	--------------------------------------------------------------------------------------
 	-- Get Line Group Info
 	Declare @sInclude smallint
@@ -1924,10 +1956,10 @@ Print convert(varchar(30), getdate(),121);
 		Select e.RowID, m.wYear+m.wMonth, e.wCompNo, e.wAgentCodeIn, e.wCurrCode, ccc.wCurrCode,--@sLocationCurrCode,
 				isnull((CASE WHEN e.wCurrCode=ccc.wCurrCode THEN 1 ELSE cu.wFxRate END),0) as wFxRateCurrToLocal,
 				isnull((CASE WHEN e.wCurrCode=ccc.wCurrCode THEN 1 ELSE cu.wFxRateDivide END),0) as wFxRateDivideCurrToLocal,
-				e.wFxRate as wFxRateCurrToHKD, 
-				isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1) as wFxRateLocalToHKD_Pen,
+				e.wFxRate as wFxRateCurrToHKD_Pen_OrgTran, 
+				isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1) as wFxRateCurrToHKD_Pen,
 				(e.wInAmt - e.wTotSettleAmt) as wPenaltyOrg, 
-			   round((e.wInAmt - e.wTotSettleAmt) * isnull(cu.wFxRate,1) / isnull(cu.wFxRateDivide,1),0) as wPenalty, 	
+			   round((e.wInAmt - e.wTotSettleAmt),0) as wPenalty, 	
 			   0 as wPenaltySettle, 0 as wSettleRID, wMType, lc.wLocationGrp,
 			   (CASE WHEN wMType = 'IOU' THEN 0 ELSE 1 END) as wDeductSeq
 			From eIOUPenalty e
@@ -1935,7 +1967,7 @@ Print convert(varchar(30), getdate(),121);
 				inner join mSettlePeriod m on m.wPeriodCodeIn=e.wPeriodCodeIn
 				LEFT JOIN #sCompCurrCode ccc ON ccc.wCompNo = e.wCompNo
 				Left Join #sCurrList cu on cu.wCurr = e.wCurrCode And cu.wToCurr = ccc.wCurrCode
-				INNER JOIN #sCurrList cl ON cl.wCurr = ccc.wCurrCode AND cl.wToCurr= 'HKD'
+				INNER JOIN #sCurrList cl ON cl.wCurr = e.wCurrCode AND cl.wToCurr= 'HKD'
 			Where (m.wYear < @sYear Or (m.wYear = @sYear And m.wMonth<=@sMonth)) 
 				And e.wItemType ='' And e.wActionType ='' And e.wStatus = 'O'
 				And e.wMType = 'IOU'
@@ -2096,7 +2128,7 @@ Print convert(varchar(30), getdate(),121);
 									AND (ra.wPlayType = '' OR ra.wPlayType = r.wPlayType)
 									AND (ra.wChipCode = '' OR ra.wChipCode = r.wChipCode ) 
 									AND (ra.wCurrCode = '' OR ra.wCurrCode = r.wCurr)
-									AND r.wAgentCodeIn = r.wAgentCodeIn --And ra.wType='B'
+									AND r.wAgentCodeIn = ra.wAgentCodeIn --And ra.wType='B'
 							LEFT JOIN #sCompCurrCode ccc ON ccc.wCompNo = r.wCompNo
 							Left Join #sCurrList cu on cu.wTableType = r.wTableType And cu.wCurr = r.wCurr And cu.wToCurr = ccc.wCurrCode--@sLocationCurrCode
 						Group by r.wCompNo, r.wAgentCodeIn, ra.wLvlAgentCodeIn, r.wRollTypeCode, r.wTableType,r.wPlayType,r.wChipCode, r.wCurr, 
@@ -2318,11 +2350,29 @@ Print convert(varchar(30), getdate(),121);
 		Group by rd.wCompNo, rt.wAgentCodeIn, rr.wRollTypeCode, isnull(rt.wTableType,''), isnull(rt.wPlayType,''), rt.wChipCode, rt.wCurrCode, isnull(rt.wCustType,'N'), lc.wDrinkGrp, 
 				 isnull(rd.wIsLocalCapital,'N'), isnull(rt.wShowType, '')
 			Having sum(isnull(rr.wRollRatio,0)) <>0
-
+Select * from #sRollList
 --Select 'A', * from #sRollList;goto spreturn	
 	-----
 	-- Rolling (B/BX數)
 	--/*	
+	Select bps.*
+			From eBPlayTranSettle bps
+					inner join eRollTranDtlBPlay rbp on rbp.wReferRID = bps.wRollTranDtlRID And rbp.wBPlayTranRefNo = bps.wRefNo
+					inner join eBPlayTranDtl bpd on bpd.RowID = rbp.wBPlayTranDtlRID			
+					inner join eRollTranDtl rd on rd.RowID = bps.wRollTranDtlRID
+					inner join eRollTran rt on rt.wTranNo = rd.wTranNo
+					inner join #sLocCompList lc on lc.wCompNo= rt.wCompNo
+					Left Join mAgent m on m.wAgentCodeIn = bps.wBPlayAgentCodeIn
+					Left Join #sLineGrpLst g on g.wLineGrp In (m.wLineGrp, m.wViewGrp)
+					LEFT JOIN #sExcludeRollingCurr er ON rt.wCompNo = er.wCompNo AND er.wCurrCode = rt.wCurrCode		-- 應該無PHP
+				Where bps.wRollTranYearMth = @sYear + @sMonth 
+						And isnull(bps.wSettleInstantTranNo,'') =''
+						AND bps.wType='MTHCOMM'
+						And ((ISNULL(rt.wShowType,'')='B' And bps.wSettleCommission<>0) Or ISNULL(rt.wShowType,'')='BX')
+						And (@pAgentCodeIn = '' Or bps.wBPlayAgentCodeIn = @pAgentCodeIn)
+						And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
+
+
 		;With cteBPlayComm as (
 			Select bpd.wCompNo, bps.wBPlayAgentCodeIn as wAgentCodeIn, (CASE WHEN isnull(bpd.wCapitalType,'') In ('C','CM') THEN 'C' ELSE bpd.wCapitalType END) as wRollTypeCode, 
 				isnull(rt.wTableType,'') as wTableType, isnull(rt.wCustType,'N') as wCustType,isnull(rt.wPlayType,'') as wPlayType, rt.wChipCode, bps.wSettleCurrCode as wCurr, rd.wFxRateChip, 
@@ -2359,7 +2409,7 @@ Print convert(varchar(30), getdate(),121);
 	-- Delete #sRollList Where wRolling =0;	
 /********************/	
 --Select * from #sCommListDtl;
---Select * from #sRollList; goto SPReturn;
+Select * from #sRollList; goto SPReturn;
 --select getdate(), 9;
 
 	---------------------------------------------------------------------------------
@@ -2374,7 +2424,7 @@ Print convert(varchar(30), getdate(),121);
 		union all
 		Select distinct wAgentCodeIn,wLocationGrp From #sBFDrinkList 
 		union all
-		Select distinct wAgentCodeIn,wLocationGrp From #sExpSummaryList Where wType = 'CUR_EXP'
+		Select distinct wAgentCodeIn,wLocationGrp From #sExpSummaryList Where wType IN ('CUR_EXP','BF_EXP')
 	)
 	Insert into #sAgentSettleAtMacauList
 		Select c.wLocationGrp,c.wAgentCodeIn, v.wSettleCurrCode
@@ -2393,7 +2443,7 @@ Print convert(varchar(30), getdate(),121);
 				(Select wLvlAgentCodeIn as wAgentCodeIn,wLocationGrp From mAgentLevel v
 						inner Join #sAgentSettleAtMacauList sh on sh.wAgentCodeIn = v.wAgentCodeIn
 					Where v.wAgentCodeIn != v.wLvlAgentCodeIn 
-							And v.wLvlAgentCodeIn Not In (Select wAgentCodeIn From #sAgentSettleAtMacauList)
+							--AND v.wLvlAgentCodeIn Not In (Select wAgentCodeIn From #sAgentSettleAtMacauList)
 					Group by v.wLvlAgentCodeIn,wLocationGrp) c
 				inner join
 				(Select v.wAgentCodeIn, v.wSettleCurrCode,lc.wLocationGrp From eSettleItemSet v 
@@ -2403,6 +2453,14 @@ Print convert(varchar(30), getdate(),121);
 							And isnull(wSettleCurrCode,'')= 'HKD') v on v.wAgentCodeIn = c.wAgentCodeIn AND v.wLocationGrp = c.wLocationGrp
 			Group by c.wAgentCodeIn, v.wSettleCurrCode,v.wLocationGrp	
 	--------
+
+	;WITH cte
+			 AS (SELECT ROW_NUMBER() OVER (PARTITION BY wLocationGrp, wAgentCodeIn, wSettleCurrCode 
+                                       ORDER BY ( SELECT 0)) RN
+				FROM   #sAgentSettleAtMacauList)
+			DELETE FROM cte
+			WHERE  RN > 1
+
 	-- Level 1 AgentCodeIn
 	Insert into #sAgentSettleAtMacauList
 		Select wLocationGrp,wAgentCodeIn, 'HKD' From mAgent ma
@@ -2783,7 +2841,7 @@ Print convert(varchar(30), getdate(),121);
 				(e.wDrinkShare - isnull(e.wDrinkShareSettle,0)) * -1 as wExpShare_Org, (e.wDrinkNonShare - isnull(e.wDrinkNonShareSettle,0)) * -1 as wExpNonShare_Org,
 				(e.wDrinkShare - isnull(e.wDrinkShareSettle,0)) * -1 as wExpShare, (e.wDrinkNonShare - isnull(e.wDrinkNonShareSettle,0)) * -1 as wExpNonShare, 
 				0 as wExpShareSettle, 0 as wExpNonShareSettle, 
-				'' as wExpGroup, 0 as wSettleRID, 0 as wDrinkGrp, null as wExpTypeDeductPriority, lc.wLocationGrp
+				'' as wExpGroup, 0 as wSettleRID,  e.wDrinkGrp as wDrinkGrp, null as wExpTypeDeductPriority, lc.wLocationGrp
 		From #sCommList e
 		INNER JOIN #sLocCompList lc on lc.wCompNo= e.wCompNo
 		Where (e.wDrinkShare+ e.wDrinkNonShare- e.wDrinkShareSettle- e.wDrinkNonShareSettle)< 0
@@ -3191,6 +3249,8 @@ Print convert(varchar(30), getdate(),121);
 		From #sPointSummaryList p
 
 --GOTO STARTAT07
+
+
 	--------------------------------------------------------------------------------------
 	/***************************************************
 	step 05A1 -> Create #sDeduct_ExpCompareList (Local And Global Location Deduct)
@@ -3917,10 +3977,10 @@ goto SPReturn;
 		inner Join 
 			(Select (ROW_NUMBER() OVER(ORDER BY gp.wComboSetNo, gp.wComboType, gp.wLocPointDeductPriority, gp.wDeLocPointDeductPriority)) as wSrcSeqId, wRowId
 				FROM #sLocationGrpPriorityList gp 
-				Where wComboType In ('GC-SHP')) as gp2 on gp2.wRowId=gp.wRowId
+				Where wComboType In ('LC','GC-SHP')) as gp2 on gp2.wRowId=gp.wRowId
 --select * from #sLocationGrpPriorityList
 	---
-	SELECT @sLoopComboCount = COUNT(*) FROM #sLocationGrpPriorityList Where wComboType In ('GC-SHP')
+	SELECT @sLoopComboCount = COUNT(*) FROM #sLocationGrpPriorityList Where wComboType In ('LC','GC-SHP')
 	SET @sLoopComboStart =1
 	WHILE @sLoopComboStart <= @sLoopComboCount 
 	BEGIN	
@@ -4048,11 +4108,12 @@ goto SPReturn;
 						SET @sPointShareRemain = @sPointShareRemain * @sPointFinalRatio
 						SET @sExpNonShare = @sExpNonShare * @sCardExp_ExpRatio
 						SET @sDrinkNormalDeduct = (CASE WHEN (Round(@sPointShareRemain,@sPointRound,1) >= @sExpNonShare) THEN @sExpNonShare ELSE Round(@sPointShareRemain,@sPointRound,1) END);
-						Update #sExpSummaryList Set wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct /@sCardExp_ExpRatio) Where wRID = @sExpRid;					
+						Update #sExpSummaryList Set wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct /@sCardExp_ExpRatio) Where wRID = @sExpRid;	
+										
 						Update #sPointSummaryList Set wDrinkShareSettle = wDrinkShareSettle + Round(@sDrinkNormalDeduct /@sPointFinalRatio,@sPointRound,1) Where wRID = @sPointRid;
-						Update #sLoopExpDtl SET wExpShareSettle = wExpShareSettle + @sDrinkNormalDeduct Where wRID = @sExpRid;
+						Update #sLoopExpDtl SET wExpNonShareSettle = wExpNonShareSettle + @sDrinkNormalDeduct Where wRID = @sExpRid;
 						SET @sPointShareRemain = @sPointShareRemain - @sDrinkNormalDeduct;
-						SET @sPointShareRemain = Round(@sPointShareRemain /@sPointFinalRatio,10);				
+						SET @sPointShareRemain = Round(@sPointShareRemain /@sPointFinalRatio,10);
 					END
 					------------------------------------
 					IF (@sLoopIsGlobalDeduct = 'Y' And @sDrinkNormalDeduct<>0) BEGIN
@@ -4130,7 +4191,11 @@ STARTAT07:
 	/***************************************************
 	step 07  -> Create #sDeduct_ExpCompareList 
 			 -> Use 佣金 - 負佣金 - (負積分 + 前欠消費 + 本月消費 + 卡消費) - Penalty  (Local And Global Location Deduct)
+			 -> 扣超額消費 1. 佣金, 超額消費 相同 currency 扣先, 要by location priority (local >澳>馬>墨>韓) 2. 佣金, 超額消費 不同currency 再扣, by location priority (local >澳>馬>墨>韓) + by currency (本地 currecy > HKD>CNY)
 	****************************************************/
+	
+	/********相同貨幣先扣*********/
+	
 	SET @sLoopComboStart = 1
 	---
 	Update gp Set wSrcSeqId=null From #sLocationGrpPriorityList gp
@@ -4294,94 +4359,379 @@ STARTAT07:
 										Order by wRowID)
 				WHILE @sLoopExpDtlStart <= @sLoopExpDtlCount 				
 				BEGIN		
-					SELECT @sExpRid = wRID, @sExpAgentCodeIn = wAgentCodeIn, @sExpShare = (wExpShare-wExpShareSettle), @sExpNonShare = (wExpNonShare-wExpNonShareSettle), @sExpDrinkGrp = wDrinkGrp,
-							@sExpCurrCode = wCurrCode, @sExpFxRateToHKD = wFxRate, @sExpLocationGrp = wLocationGrp, @sExpType = wType 
-						FROM #sLoopExpDtl WHERE wRowID = @sLoopExpDtlStart
-					SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sCommCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
-					SET @sCommDeduct=0;
-					------------------------------------
-					IF (@sCommRemain = 0 OR @sCommAgentCodeIn != @sExpAgentCodeIn OR (@sLoopExpTypeStart =3 And @sCommDeductPenaltyLimitOn='Y')) BREAK;		
-					-- (Convert Point to HKD, then Convert HKD to Exp Currency, then 8折 or 1:1 For Card Exp And For global point)	
-					IF (@sCommCurrCode=@sExpCurrCode) BEGIN
-						SET @sCommFxRateToHKD = 1; SET @sExpFxRateToHKD = 1
-					END						
-					SET @sCommFinalRatio = (@sCommFxRateToHKD / @sExpFxRateToHKD) * @sLoopComboCommDeductRatio 
-					------------------------------------
-					IF (@sCommRemain > 0 And @sExpShare > 0) 
-					BEGIN
-						SET @sCommRemain = @sCommRemain * @sCommFinalRatio	
-						SET @sCommDeduct = (CASE WHEN (Round(@sCommRemain,@sPointRound,1) >= @sExpShare) THEN @sExpShare ELSE Round(@sCommRemain,@sPointRound,1) END);
---select @sCommRemain, @sCommDeduct, @sLoopExpTypeStart
-						---
-						IF (@sLoopExpTypeStart =1) BEGIN
+					IF (SELECT COUNT (*) FROM #sLoopExpDtl WHERE wRowID = @sLoopExpDtlStart AND wCurrCode = @sCommCurrCode) !=0 BEGIN 
+						SELECT @sExpRid = wRID, @sExpAgentCodeIn = wAgentCodeIn, @sExpShare = (wExpShare-wExpShareSettle), @sExpNonShare = (wExpNonShare-wExpNonShareSettle), @sExpDrinkGrp = wDrinkGrp,
+								@sExpCurrCode = wCurrCode, @sExpFxRateToHKD = wFxRate, @sExpLocationGrp = wLocationGrp, @sExpType = wType 
+							FROM #sLoopExpDtl WHERE wRowID = @sLoopExpDtlStart
+						SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sCommCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
+						SET @sCommDeduct=0;
+						------------------------------------
+						IF (@sCommRemain = 0 OR @sCommAgentCodeIn != @sExpAgentCodeIn OR (@sLoopExpTypeStart =3 And @sCommDeductPenaltyLimitOn='Y')) BREAK;		
+						-- (Convert Point to HKD, then Convert HKD to Exp Currency, then 8折 or 1:1 For Card Exp And For global point)	
+						IF (@sCommCurrCode=@sExpCurrCode) BEGIN
+							SET @sCommFxRateToHKD = 1; SET @sExpFxRateToHKD = 1
+						END						
+						SET @sCommFinalRatio = (@sCommFxRateToHKD / @sExpFxRateToHKD) * @sLoopComboCommDeductRatio 
+						------------------------------------
+						IF (@sCommRemain > 0 And @sExpShare > 0) 
+						BEGIN
+							SET @sCommRemain = @sCommRemain * @sCommFinalRatio	
+							SET @sCommDeduct = (CASE WHEN (Round(@sCommRemain,@sPointRound,1) >= @sExpShare) THEN @sExpShare ELSE Round(@sCommRemain,@sPointRound,1) END);
+							SET @sCommDeduct = CASE WHEN @sLoopExpTypeStart != 3 THEN @sCommDeduct ELSE ROUND(@sCommDeduct,0,1) END
+	--select @sCommRemain, @sCommDeduct, @sLoopExpTypeStart
+							---
+							IF (@sLoopExpTypeStart =1) BEGIN
+								Update #sCommList SET
+										wCommExpSettle = wCommExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' THEN (@sCommDeduct * -1) ELSE 0 END),
+										wCommExternalExpSettle = wCommExternalExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='Y' THEN (@sCommDeduct * -1) ELSE 0 END)
+									Where wRID = @sExpRid;
+							END
+							ELSE IF (@sLoopExpTypeStart =2) BEGIN
+								Update #sExpSummaryList Set wExpShareSettle = wExpShareSettle + @sCommDeduct Where wRID = @sExpRid;
+							END
+							ELSE IF (@sLoopExpTypeStart =3) BEGIN	-- Penalty deduct local only, no global deduct
+								Update #sPenaltyList Set wPenaltySettle = wPenaltySettle + @sCommDeduct Where wRID = @sExpRid;
+							END
+							---
 							Update #sCommList SET
-									wCommExpSettle = wCommExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' THEN (@sCommDeduct * -1) ELSE 0 END),
-									wCommExternalExpSettle = wCommExternalExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='Y' THEN (@sCommDeduct * -1) ELSE 0 END)
-								Where wRID = @sExpRid;
-						END
-						ELSE IF (@sLoopExpTypeStart =2) BEGIN
-							Update #sExpSummaryList Set wExpShareSettle = wExpShareSettle + @sCommDeduct Where wRID = @sExpRid;
-						END
-						ELSE IF (@sLoopExpTypeStart =3) BEGIN	-- Penalty deduct local only, no global deduct
-							Update #sPenaltyList Set wPenaltySettle = wPenaltySettle + @sCommDeduct Where wRID = @sExpRid;
+									wCommExpSettle = wCommExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType Not In ('BF_EXP', 'PENALTY') THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
+									wCommBFExpSettle = wCommBFExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType='BF_EXP' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
+									wCommPenaltySettle = wCommPenaltySettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType='PENALTY' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
+									wCommExternalExpSettle = wCommExternalExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='Y' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END)
+								Where wRID = @sCommRid;
+							Update #sLoopExpDtl SET wExpShareSettle = wExpShareSettle + ROUND(@sCommDeduct,0,1) Where wRID = @sExpRid;
+							---
+							SET @sCommRemain = @sCommRemain - ROUND(@sCommDeduct,0,1);
+							SET @sCommRemain = Round(@sCommRemain /@sCommFinalRatio,10);	-- remain revert base on FinalRatio (the real value used)						
+	--select 'remain',@sCommRemain, @sCommFinalRatio
 						END
 						---
-						Update #sCommList SET
-								wCommExpSettle = wCommExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType Not In ('BF_EXP', 'PENALTY') THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
-								wCommBFExpSettle = wCommBFExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType='BF_EXP' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
-								wCommPenaltySettle = wCommPenaltySettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType='PENALTY' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
-								wCommExternalExpSettle = wCommExternalExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='Y' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END)
-							Where wRID = @sCommRid;
-						Update #sLoopExpDtl SET wExpShareSettle = wExpShareSettle + @sCommDeduct Where wRID = @sExpRid;
-						---
-						SET @sCommRemain = @sCommRemain - @sCommDeduct;
-						SET @sCommRemain = Round(@sCommRemain /@sCommFinalRatio,10);	-- remain revert base on FinalRatio (the real value used)						
---select 'remain',@sCommRemain, @sCommFinalRatio
+						ELSE IF (@sCommRemain > 0 And @sExpNonShare > 0) 
+						BEGIN
+							SET @sCommRemain = @sCommRemain * @sCommFinalRatio
+							SET @sCommDeduct = (CASE WHEN (Round(@sCommRemain,@sPointRound,1) >= @sExpNonShare) THEN @sExpNonShare ELSE Round(@sCommRemain,@sPointRound,1) END);
+							
+							---
+							IF (@sLoopExpTypeStart = 2) BEGIN
+								Update #sExpSummaryList Set wExpNonShareSettle = wExpNonShareSettle + @sCommDeduct Where wRID = @sExpRid;					
+							END
+							---
+							Update #sCommList SET
+									wCommExpSettle = wCommExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType Not In ('BF_EXP') THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
+									wCommBFExpSettle = wCommBFExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType='BF_EXP' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
+									wCommExternalExpSettle = wCommExternalExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='Y' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END)
+								Where wRID = @sCommRid;
+							Update #sLoopExpDtl SET wExpNonShareSettle = wExpNonShareSettle + @sCommDeduct Where wRID = @sExpRid;
+							---
+							SET @sCommRemain = @sCommRemain - @sCommDeduct;
+							SET @sCommRemain = Round(@sCommRemain /@sCommFinalRatio,10);						
+						END
+						------------------------------------
+						IF (@sLoopIsGlobalDeduct = 'Y' And @sCommDeduct<>0) BEGIN 
+							IF (SELECT COUNT(*) FROM #sRollCommissionDtlSum WHERE wLocationGrp = @sCommLocationGrp AND wRelateSettleLocationGrp = @sExpLocationGrp And wSettleCurrCode = @sCommCurrCode 
+									AND wAgentCodeIn = @sCommAgentCodeIn AND wTranType = 'H_ExpComm') = 1 BEGIN 
+								UPDATE #sRollCommissionDtlSum SET wSettleComm = wSettleComm + Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1)
+								WHERE wLocationGrp = @sCommLocationGrp AND wRelateSettleLocationGrp = @sExpLocationGrp And wSettleCurrCode = @sCommCurrCode AND wAgentCodeIn = @sCommAgentCodeIn AND wTranType = 'H_ExpComm'
+							END
+							ELSE BEGIN
+	-- print Round(@sDrinkNormalDeduct /@sPointFinalRatio,0,1)
+								INSERT INTO #sRollCommissionDtlSum (wTranType, wAgentCodeIn, wSettleCurrCode, wSettleComm, wLocationGrp, wRelateSettleLocationGrp) 
+								VALUES
+								('H_ExpComm', @sCommAgentCodeIn, @sCommCurrCode, Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1), @sCommLocationGrp, @sExpLocationGrp)
+							END
+							---
+							IF (SELECT COUNT(*) FROM #sRollCommissionDtlSum WHERE wLocationGrp = @sExpLocationGrp AND wRelateSettleLocationGrp = @sCommLocationGrp And wSettleCurrCode = @sExpCurrCode  
+									AND wAgentCodeIn = @sCommAgentCodeIn AND wTranType = 'H_ImpComm') = 1 BEGIN 
+								UPDATE #sRollCommissionDtlSum SET wSettleComm = wSettleComm +  @sCommDeduct
+								WHERE wLocationGrp = @sExpLocationGrp AND wRelateSettleLocationGrp = @sCommLocationGrp And wSettleCurrCode = @sExpCurrCode AND wAgentCodeIn = @sCommAgentCodeIn AND wTranType = 'H_ImpComm'
+							END
+							ELSE BEGIN
+	-- print Round(@sDrinkNormalDeduct /@sCardExp_ExpRatio,0,1)
+								INSERT INTO #sRollCommissionDtlSum (wTranType, wAgentCodeIn, wSettleCurrCode, wSettleComm, wLocationGrp, wRelateSettleLocationGrp)
+								VALUES
+								('H_ImpComm', @sCommAgentCodeIn, @sExpCurrCode, @sCommDeduct, @sExpLocationGrp, @sCommLocationGrp)
+							END
+						END
 					END
 					---
-					ELSE IF (@sCommRemain > 0 And @sExpNonShare > 0) 
-					BEGIN
-						SET @sCommRemain = @sCommRemain * @sCommFinalRatio
-						SET @sCommDeduct = (CASE WHEN (Round(@sCommRemain,@sPointRound,1) >= @sExpNonShare) THEN @sExpNonShare ELSE Round(@sCommRemain,@sPointRound,1) END);
-						---
-						IF (@sLoopExpTypeStart = 2) BEGIN
-							Update #sExpSummaryList Set wExpNonShareSettle = wExpNonShareSettle + @sCommDeduct Where wRID = @sExpRid;					
+					SET  @sLoopExpDtlStart =  @sLoopExpDtlStart + 1;
+				END;						
+				---
+				SET  @sLoopPointCommStart =  @sLoopPointCommStart + 1;
+			END;
+			---
+			SET  @sLoopExpTypeStart =  @sLoopExpTypeStart + 1;
+		END
+		---
+		SET @sLoopComboStart = @sLoopComboStart + 1;
+
+--select @sLoopExpTypeStart
+--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
+--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
+--select wLocationGrp, sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList Group by wLocationGrp
+--select wLocationGrp, sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList Group by wLocationGrp
+	END
+
+
+
+	/* 不同貨幣 本地 currecy > HKD>CNY)*/
+
+	SET @sLoopComboStart = 1
+	---
+	Update gp Set wSrcSeqId=null From #sLocationGrpPriorityList gp
+	Update gp Set wSrcSeqId=gp2.wSrcSeqId
+		From #sLocationGrpPriorityList gp
+		inner Join 
+			(Select (ROW_NUMBER() OVER(ORDER BY gp.wComboSetNo, gp.wComboType, gp.wLocPointDeductPriority, gp.wDeLocPointDeductPriority)) as wSrcSeqId, wRowId
+				FROM #sLocationGrpPriorityList gp 
+				Where wComboType In ('LC','GC-COMM')) as gp2 on gp2.wRowId=gp.wRowId
+--select * from #sLocationGrpPriorityList Where wComboType In ('LC','GC-COMM') Order by wSrcSeqId; goto spreturn;
+	---
+--select * from #sLocationGrpPriorityList Where wComboType In ('LC','GC-COMM') order by wSrcSeqId
+	SELECT @sLoopComboCount = COUNT(*) FROM #sLocationGrpPriorityList Where wComboType In ('LC','GC-COMM')
+	SET @sLoopComboStart =1
+	WHILE @sLoopComboStart <= @sLoopComboCount 
+	BEGIN	
+		SELECT @sLoopComboType = wComboType, @sLoopIsGlobalDeduct = wIsGlobalDeduct, @sLoopComboLocationGrp = wLocationGrp, @sLoopComboDecLocationGrp = wDeductLocationGrp, @sLoopComboCommDeductRatio = wDeLocGlobalCommDeductRatio	
+			FROM #sLocationGrpPriorityList WHERE wSrcSeqId = @sLoopComboStart
+		--SET @sLoopIsGlobalDeduct='N'; SET @@sLoopComboCommDeductRatio=1 ; SET @sLoopComboLocationGrp='mac01';SET @sLoopComboDecLocationGrp='mac01';
+
+		TRUNCATE TABLE #sDeduct_ExpCompareList
+		-- Create #sDeduct_ExpCompareList
+		;With cteComm as (
+			Select b.wAgentCodeIn, b.wLocationGrp,
+					(sum((b.wComm - b.wCommExpSettle - b.wCommBFExpSettle - b.wCommPenaltySettle - b.wCommExternalExpSettle)
+							* (CASE WHEN wFxRateType = 'M' THEN ISNULL(cl.wFxRate,1) / isnull(cl.wFxRateDivide,1) ELSE isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1) END))
+							* @sLoopComboCommDeductRatio) as wCommHKD	-- 1:1 or 8折 (for global comm)					
+				from #sCommList b
+				LEFT JOIN #sCurrList cl ON b.wCurrCodeLocal = cl.wCurr AND cl.wToCurr = 'HKD'
+				Where (wComm - wCommExpSettle - wCommBFExpSettle - wCommPenaltySettle - wCommExternalExpSettle)> 0
+						And b.wLocationGrp=@sLoopComboLocationGrp
+				Group by b.wAgentCodeIn, b.wLocationGrp
+		)
+		,cteNegComm as (
+			Select e.wAgentCodeIn, e.wLocationGrp,
+					SUM((e.wComm - e.wCommExpSettle - e.wCommBFExpSettle - e.wCommPenaltySettle - e.wCommExternalExpSettle) * -1
+						* (CASE WHEN wFxRateType = 'M' THEN ISNULL(cl.wFxRate,1) / isnull(cl.wFxRateDivide,1) ELSE isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1) END)) as wNegCommHKD 
+				From #sCommList e 
+				Inner Join (Select wAgentCodeIn From cteComm Group by wAgentCodeIn) p on p.wAgentCodeIn = e.wAgentCodeIn
+				LEFT JOIN #sCurrList cl ON e.wCurrCodeLocal = cl.wCurr AND cl.wToCurr = 'HKD'
+				Where (e.wComm - e.wCommExpSettle - e.wCommBFExpSettle - e.wCommPenaltySettle - e.wCommExternalExpSettle)< 0
+						And e.wLocationGrp=@sLoopComboDecLocationGrp
+				Group by e.wAgentCodeIn, e.wLocationGrp
+		)
+		,cteExp as (
+			Select e.wAgentCodeIn, e.wLocationGrp,
+					SUM((e.wExpShare + e.wExpNonShare - e.wExpShareSettle - e.wExpNonShareSettle) * e.wFxRateLocalToHKD_Exp) as wTotExpHKD 
+				From #sExpSummaryList e 
+				Inner Join (Select wAgentCodeIn From cteComm Group by wAgentCodeIn) p on p.wAgentCodeIn = e.wAgentCodeIn
+				Where e.wType In ('BF_EXP', 'CUR_EXP', 'NEGPOINT_EXP') And e.wFreeExp='N'
+						And (e.wExpShare + e.wExpNonShare - e.wExpShareSettle - e.wExpNonShareSettle) > 0
+						And e.wLocationGrp=@sLoopComboDecLocationGrp
+				Group by e.wAgentCodeIn, e.wLocationGrp
+		)
+		,ctePenalty as (
+			Select e.wAgentCodeIn, e.wLocationGrp,
+					SUM((e.wPenalty - e.wPenaltySettle) * e.wFxRateCurrToHKD_Pen) as wPenaltyHKD 
+				From #sPenaltyList e 
+				Inner Join (Select wAgentCodeIn From cteComm Group by wAgentCodeIn) p on p.wAgentCodeIn = e.wAgentCodeIn
+				Where (wPenalty - wPenaltySettle) > 0
+						And e.wLocationGrp=@sLoopComboDecLocationGrp
+						And @sLoopIsGlobalDeduct = 'N'	-- Penalty deduct local only, no global deduct
+				Group by e.wAgentCodeIn, e.wLocationGrp
+		)
+		Insert into #sDeduct_ExpCompareList 
+				(wAgentCodeIn, wLocationGrp, wCommHKD, wNegCommHKD, wTotalExpHKD, wPenaltyHKD)
+			Select c.wAgentCodeIn, c.wLocationGrp, c.wCommHKD, isnull(nc.wNegCommHKD,0), isnull(e.wTotExpHKD,0), isnull(pen.wPenaltyHKD,0)
+				From cteComm c
+				Left Join cteNegComm nc on nc.wAgentCodeIn = c.wAgentCodeIn --and e.wLocationGrp = p.wLocationGrp
+				Left Join cteExp e on e.wAgentCodeIn = c.wAgentCodeIn
+				Left Join ctePenalty pen on pen.wAgentCodeIn = c.wAgentCodeIn
+		---
+		SET @sDeduct_ExpCompareCount = isnull((Select count(*) from #sDeduct_ExpCompareList),0)
+		---
+--select @sLoopComboType, @sLoopComboLocationGrp, @sLoopComboDecLocationGrp
+-- select * from #sDeduct_ExpCompareList;goto spreturn
+--if @sLoopComboStart = 5 Begin select * from #sDeduct_ExpCompareList;goto spreturn end
+
+		-----------------------------------------------------------------		
+		SET @sLoopExpTypeStart = 1
+		-----------------------------------------------------------------
+		-- 佣金 - 負佣金 - (負積分 + 前欠消費 + 本月消費 + 卡消費) - Penalty
+		-- Change @sLoopExpTypeStart: (1)-負佣金, (2)-(負積分 + 前欠消費 + 本月消費 + 卡消費), (3)-Penalty
+		WHILE @sLoopExpTypeStart <= 3 And @sDeduct_ExpCompareCount >0
+		BEGIN		
+				----- Commission ---------------------------------------
+				TRUNCATE TABLE #sLoopPointComm
+				-----
+				INSERT INTO #sLoopPointComm(wRowID ,wRID, wAgentCodeIn, wLocationGrp, wComm, wPenaltyDeductLimitOn, wCurrCode, wFxRate)
+				SELECT ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wCommDeductPriority,CASE WHEN wCurrCodeLocal != 'HKD' AND wCurrCodeLocal != 'CNY' THEN 1 ELSE CASE WHEN wCurrCodeLocal = 'HKD' THEN 2 ELSE 3 END END, b.wRID), 
+					b.wRID, b.wAgentCodeIn, b.wLocationGrp, 				
+					(b.wComm - b.wCommExpSettle - b.wCommBFExpSettle - b.wCommPenaltySettle - b.wCommExternalExpSettle),
+					(CASE WHEN ss.wAgentCodeIn is null THEN 'N' ELSE 'Y' END) as wPenaltyDeductLimitOn, b.wCurrCodeLocal,
+					(CASE WHEN wFxRateType = 'M' THEN ISNULL(cl.wFxRate,1) / isnull(cl.wFxRateDivide,1) ELSE isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1) END)
+				From #sDeduct_ExpCompareList e 
+					inner join #sCommList b on b.wAgentCodeIn=e.wAgentCodeIn AND b.wLocationGrp = e.wLocationGrp
+					LEFT  JOIN #sCurrList cl ON b.wCurrCodeLocal = cl.wCurr AND cl.wToCurr = 'HKD'
+					Left Join #sSpecialSetting ss on ss.wAgentCodeIn=b.wAgentCodeIn And ss.wSetCode='CM_DePenLimit'
+				Where (wComm - wCommExpSettle - wCommBFExpSettle - wCommPenaltySettle - wCommExternalExpSettle)> 0
+				Order by b.wAgentCodeIn, b.wCommDeductPriority,CASE WHEN wCurrCodeLocal != 'HKD' AND wCurrCodeLocal != 'CNY' THEN 1 ELSE CASE WHEN wCurrCodeLocal = 'HKD' THEN 2 ELSE 3 END END, b.wRID
+
+				----- Expense ---------------------------------------
+				-- Change @sLoopExpTypeStart: (1)-負佣金, (2)-(負積分 + 前欠消費 + 本月消費 + 卡消費), (3)-Penalty
+				TRUNCATE TABLE #sLoopExpDtl			
+				-----
+				IF (@sLoopExpTypeStart =1) BEGIN
+					INSERT INTO #sLoopExpDtl(wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType)
+						SELECT ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wRID), 
+								e.wRID, e.wAgentCodeIn, (e.wComm - e.wCommExpSettle - e.wCommBFExpSettle - e.wCommPenaltySettle - e.wCommExternalExpSettle) * -1,
+								0 as wExpNonShare, 0 as wExpShareSettle, 0 as wExpNonShareSettle, 0 as wDrinkGrp, e.wCurrCodeLocal, e.wFxRateLocalToHKD_Exp, e.wLocationGrp, 'NEG_COMM'
+							From #sCommList e
+							Where e.wAgentCodeIn In (Select wAgentCodeIn From #sDeduct_ExpCompareList)
+									And e.wLocationGrp = @sLoopComboDecLocationGrp
+									And (e.wComm - e.wCommExpSettle - e.wCommBFExpSettle - e.wCommPenaltySettle - e.wCommExternalExpSettle) < 0
+							Order by e.wAgentCodeIn, e.wRID
+				END
+				ELSE IF (@sLoopExpTypeStart =2) BEGIN
+					INSERT INTO #sLoopExpDtl(wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType)
+						SELECT ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID), 
+								e.wRID, e.wAgentCodeIn, (e.wExpShare - e.wExpShareSettle) as wExpShare, 
+								(e.wExpNonShare - e.wExpNonShareSettle) as wExpNonShare, 0 as wExpShareSettle, 0 as wExpNonShareSettle, e.wDrinkGrp as wDrinkGrp, e.wCurrCode,
+								e.wFxRateLocalToHKD_Exp as wFxRate, e.wLocationGrp, e.wType
+							From #sExpSummaryList e
+							Where e.wAgentCodeIn In (Select wAgentCodeIn From #sDeduct_ExpCompareList)
+									And e.wLocationGrp = @sLoopComboDecLocationGrp
+									And e.wType In ('BF_EXP', 'CUR_EXP', 'NEGPOINT_EXP') And e.wFreeExp='N'
+									And (e.wExpShare + e.wExpNonShare - e.wExpShareSettle - e.wExpNonShareSettle) > 0
+									--And (e.wExpTypeDeductPriority = (@sLoopExpTypeStart -1))	-- deduct 1 to adj to 1,2,3
+							Order by e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID
+				END
+				ELSE IF (@sLoopExpTypeStart =3) BEGIN	-- Penalty deduct local only, no global deduct
+					INSERT INTO #sLoopExpDtl(wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType)
+						SELECT ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wPenaltyRID), 
+								wRID, e.wAgentCodeIn, (wPenalty - wPenaltySettle),
+								0 as wExpNonShare, 0 as wExpShareSettle, 0 as wExpNonShareSettle, 0 as wDrinkGrp, e.wCurrCode, e.wFxRateCurrToHKD_Pen, e.wLocationGrp, 'PENALTY'
+							From #sPenaltyList e
+							Where wAgentCodeIn In (Select wAgentCodeIn From #sDeduct_ExpCompareList)
+										And e.wLocationGrp = @sLoopComboDecLocationGrp									
+										And (wPenalty - wPenaltySettle) >0
+										And @sLoopIsGlobalDeduct = 'N'
+							Order by e.wAgentCodeIn, e.wPenaltyRID
+				END
+				SELECT @sLoopExpDtlCount = COUNT(*) FROM #sLoopExpDtl
+--select @sLoopExpTypeStart
+--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
+--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
+
+			SELECT @sLoopPointCommCount = COUNT(*) FROM #sLoopPointComm
+			SET @sLoopPointCommStart = 1
+			WHILE @sLoopPointCommStart <= @sLoopPointCommCount
+			BEGIN
+				
+				SELECT @sCommRid = wRID,  @sCommAgentCodeIn = wAgentCodeIn, @sComm = wComm, @sCommDeductPenaltyLimitOn = wPenaltyDeductLimitOn, @sCommLocationGrp = wLocationGrp ,
+						@sCommCurrCode = wCurrCode ,@sCommFxRateToHKD = wFxRate 
+					FROM #sLoopPointComm WHERE wRowID = @sLoopPointCommStart
+				Set @sCommRemain = @sComm;
+
+				-----------------------------------------------------
+				SET @sLoopExpDtlStart = (Select top 1 wRowID From #sLoopExpDtl 
+										Where wAgentCodeIn=@sCommAgentCodeIn And (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0
+										Order by wRowID)
+				WHILE @sLoopExpDtlStart <= @sLoopExpDtlCount 				
+				BEGIN
+					IF (SELECT COUNT (*) FROM #sLoopExpDtl WHERE wRowID = @sLoopExpDtlStart AND wCurrCode != @sCommCurrCode) !=0 BEGIN 		
+						SELECT @sExpRid = wRID, @sExpAgentCodeIn = wAgentCodeIn, @sExpShare = (wExpShare-wExpShareSettle), @sExpNonShare = (wExpNonShare-wExpNonShareSettle), @sExpDrinkGrp = wDrinkGrp,
+								@sExpCurrCode = wCurrCode, @sExpFxRateToHKD = wFxRate, @sExpLocationGrp = wLocationGrp, @sExpType = wType 
+							FROM #sLoopExpDtl WHERE wRowID = @sLoopExpDtlStart
+						SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sCommCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
+						SET @sCommDeduct=0;
+						------------------------------------
+						IF (@sCommRemain = 0 OR @sCommAgentCodeIn != @sExpAgentCodeIn OR (@sLoopExpTypeStart =3 And @sCommDeductPenaltyLimitOn='Y')) BREAK;		
+						-- (Convert Point to HKD, then Convert HKD to Exp Currency, then 8折 or 1:1 For Card Exp And For global point)	
+						IF (@sCommCurrCode=@sExpCurrCode) BEGIN
+							SET @sCommFxRateToHKD = 1; SET @sExpFxRateToHKD = 1
+						END						
+						SET @sCommFinalRatio = (@sCommFxRateToHKD / @sExpFxRateToHKD) * @sLoopComboCommDeductRatio 
+						------------------------------------
+						IF (@sCommRemain > 0 And @sExpShare > 0) 
+						BEGIN
+							SET @sCommRemain = @sCommRemain * @sCommFinalRatio	
+							SET @sCommDeduct = (CASE WHEN (Round(@sCommRemain,@sPointRound,1) >= @sExpShare) THEN @sExpShare ELSE Round(@sCommRemain,@sPointRound,1) END);
+							SET @sCommDeduct = CASE WHEN @sLoopExpTypeStart != 3 THEN @sCommDeduct ELSE ROUND(@sCommDeduct,0,1) END
+	--select @sCommRemain, @sCommDeduct, @sLoopExpTypeStart
+							---
+
+							IF (@sLoopExpTypeStart =1) BEGIN
+								Update #sCommList SET
+										wCommExpSettle = wCommExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' THEN (@sCommDeduct * -1) ELSE 0 END),
+										wCommExternalExpSettle = wCommExternalExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='Y' THEN (@sCommDeduct * -1) ELSE 0 END)
+									Where wRID = @sExpRid;
+							END
+							ELSE IF (@sLoopExpTypeStart =2) BEGIN
+								Update #sExpSummaryList Set wExpShareSettle = wExpShareSettle + @sCommDeduct Where wRID = @sExpRid;
+							END
+							ELSE IF (@sLoopExpTypeStart =3) BEGIN	-- Penalty deduct local only, no global deduct
+								Update #sPenaltyList Set wPenaltySettle = wPenaltySettle + @sCommDeduct Where wRID = @sExpRid;
+							END
+							---
+							Update #sCommList SET
+									wCommExpSettle = wCommExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType Not In ('BF_EXP', 'PENALTY') THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
+									wCommBFExpSettle = wCommBFExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType='BF_EXP' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
+									wCommPenaltySettle = wCommPenaltySettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType='PENALTY' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
+									wCommExternalExpSettle = wCommExternalExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='Y' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END)
+								Where wRID = @sCommRid;
+							Update #sLoopExpDtl SET wExpShareSettle = wExpShareSettle + ROUND(@sCommDeduct,0,1) Where wRID = @sExpRid;
+							---
+							SET @sCommRemain = @sCommRemain - ROUND(@sCommDeduct,0,1);
+							SET @sCommRemain = Round(@sCommRemain /@sCommFinalRatio,10);	-- remain revert base on FinalRatio (the real value used)						
+	--select 'remain',@sCommRemain, @sCommFinalRatio
 						END
 						---
-						Update #sCommList SET
-								wCommExpSettle = wCommExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType Not In ('BF_EXP') THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
-								wCommBFExpSettle = wCommBFExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType='BF_EXP' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
-								wCommExternalExpSettle = wCommExternalExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='Y' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END)
-							Where wRID = @sCommRid;
-						Update #sLoopExpDtl SET wExpNonShareSettle = wExpNonShareSettle + @sCommDeduct Where wRID = @sExpRid;
-						---
-						SET @sCommRemain = @sCommRemain - @sCommDeduct;
-						SET @sCommRemain = Round(@sCommRemain /@sCommFinalRatio,10);						
-					END
-					------------------------------------
-					IF (@sLoopIsGlobalDeduct = 'Y' And @sCommDeduct<>0) BEGIN 
-						IF (SELECT COUNT(*) FROM #sRollCommissionDtlSum WHERE wLocationGrp = @sCommLocationGrp AND wRelateSettleLocationGrp = @sExpLocationGrp And wSettleCurrCode = @sCommCurrCode 
-								AND wAgentCodeIn = @sCommAgentCodeIn AND wTranType = 'H_ExpComm') = 1 BEGIN 
-							UPDATE #sRollCommissionDtlSum SET wSettleComm = wSettleComm + Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1)
-							WHERE wLocationGrp = @sCommLocationGrp AND wRelateSettleLocationGrp = @sExpLocationGrp And wSettleCurrCode = @sCommCurrCode AND wAgentCodeIn = @sCommAgentCodeIn AND wTranType = 'H_ExpComm'
+						ELSE IF (@sCommRemain > 0 And @sExpNonShare > 0) 
+						BEGIN
+							SET @sCommRemain = @sCommRemain * @sCommFinalRatio
+							SET @sCommDeduct = (CASE WHEN (Round(@sCommRemain,@sPointRound,1) >= @sExpNonShare) THEN @sExpNonShare ELSE Round(@sCommRemain,@sPointRound,1) END);
+							
+							---
+							IF (@sLoopExpTypeStart = 2) BEGIN
+								Update #sExpSummaryList Set wExpNonShareSettle = wExpNonShareSettle + @sCommDeduct Where wRID = @sExpRid;					
+							END
+							---
+							Update #sCommList SET
+									wCommExpSettle = wCommExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType Not In ('BF_EXP') THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
+									wCommBFExpSettle = wCommBFExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType='BF_EXP' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END),
+									wCommExternalExpSettle = wCommExternalExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='Y' THEN Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) ELSE 0 END)
+								Where wRID = @sCommRid;
+							Update #sLoopExpDtl SET wExpNonShareSettle = wExpNonShareSettle + @sCommDeduct Where wRID = @sExpRid;
+							---
+							SET @sCommRemain = @sCommRemain - @sCommDeduct;
+							SET @sCommRemain = Round(@sCommRemain /@sCommFinalRatio,10);						
 						END
-						ELSE BEGIN
--- print Round(@sDrinkNormalDeduct /@sPointFinalRatio,0,1)
-							INSERT INTO #sRollCommissionDtlSum (wTranType, wAgentCodeIn, wSettleCurrCode, wSettleComm, wLocationGrp, wRelateSettleLocationGrp) 
-							VALUES
-							('H_ExpComm', @sCommAgentCodeIn, @sCommCurrCode, Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1), @sCommLocationGrp, @sExpLocationGrp)
-						END
-						---
-						IF (SELECT COUNT(*) FROM #sRollCommissionDtlSum WHERE wLocationGrp = @sExpLocationGrp AND wRelateSettleLocationGrp = @sCommLocationGrp And wSettleCurrCode = @sExpCurrCode  
-								AND wAgentCodeIn = @sCommAgentCodeIn AND wTranType = 'H_ImpComm') = 1 BEGIN 
-							UPDATE #sRollCommissionDtlSum SET wSettleComm = wSettleComm +  @sCommDeduct
-							WHERE wLocationGrp = @sExpLocationGrp AND wRelateSettleLocationGrp = @sCommLocationGrp And wSettleCurrCode = @sExpCurrCode AND wAgentCodeIn = @sCommAgentCodeIn AND wTranType = 'H_ImpComm'
-						END
-						ELSE BEGIN
--- print Round(@sDrinkNormalDeduct /@sCardExp_ExpRatio,0,1)
-							INSERT INTO #sRollCommissionDtlSum (wTranType, wAgentCodeIn, wSettleCurrCode, wSettleComm, wLocationGrp, wRelateSettleLocationGrp)
-							VALUES
-							('H_ImpComm', @sCommAgentCodeIn, @sExpCurrCode, @sCommDeduct, @sExpLocationGrp, @sCommLocationGrp)
+						------------------------------------
+						IF (@sLoopIsGlobalDeduct = 'Y' And @sCommDeduct<>0) BEGIN 
+							IF (SELECT COUNT(*) FROM #sRollCommissionDtlSum WHERE wLocationGrp = @sCommLocationGrp AND wRelateSettleLocationGrp = @sExpLocationGrp And wSettleCurrCode = @sCommCurrCode 
+									AND wAgentCodeIn = @sCommAgentCodeIn AND wTranType = 'H_ExpComm') = 1 BEGIN 
+								UPDATE #sRollCommissionDtlSum SET wSettleComm = wSettleComm + Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1)
+								WHERE wLocationGrp = @sCommLocationGrp AND wRelateSettleLocationGrp = @sExpLocationGrp And wSettleCurrCode = @sCommCurrCode AND wAgentCodeIn = @sCommAgentCodeIn AND wTranType = 'H_ExpComm'
+							END
+							ELSE BEGIN
+	-- print Round(@sDrinkNormalDeduct /@sPointFinalRatio,0,1)
+								INSERT INTO #sRollCommissionDtlSum (wTranType, wAgentCodeIn, wSettleCurrCode, wSettleComm, wLocationGrp, wRelateSettleLocationGrp) 
+								VALUES
+								('H_ExpComm', @sCommAgentCodeIn, @sCommCurrCode, Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1), @sCommLocationGrp, @sExpLocationGrp)
+							END
+							---
+							IF (SELECT COUNT(*) FROM #sRollCommissionDtlSum WHERE wLocationGrp = @sExpLocationGrp AND wRelateSettleLocationGrp = @sCommLocationGrp And wSettleCurrCode = @sExpCurrCode  
+									AND wAgentCodeIn = @sCommAgentCodeIn AND wTranType = 'H_ImpComm') = 1 BEGIN 
+								UPDATE #sRollCommissionDtlSum SET wSettleComm = wSettleComm +  @sCommDeduct
+								WHERE wLocationGrp = @sExpLocationGrp AND wRelateSettleLocationGrp = @sCommLocationGrp And wSettleCurrCode = @sExpCurrCode AND wAgentCodeIn = @sCommAgentCodeIn AND wTranType = 'H_ImpComm'
+							END
+							ELSE BEGIN
+	-- print Round(@sDrinkNormalDeduct /@sCardExp_ExpRatio,0,1)
+								INSERT INTO #sRollCommissionDtlSum (wTranType, wAgentCodeIn, wSettleCurrCode, wSettleComm, wLocationGrp, wRelateSettleLocationGrp)
+								VALUES
+								('H_ImpComm', @sCommAgentCodeIn, @sExpCurrCode, @sCommDeduct, @sExpLocationGrp, @sCommLocationGrp)
+							END
 						END
 					END
 					---
@@ -4529,6 +4879,169 @@ Select * from #sPointSummaryList Where wDrinkShareToCash <> 0; goto SPReturn;
 	Declare @sPenRid bigint, @sPenCompNo int, @sPenAgentCodeIn varchar(14), @sPenalty NUMERIC(18,4)
 	Declare @sPenRemain NUMERIC(18,4), @sBFDrinkToCash NUMERIC(18,4), @sDrinkShareToCashDeduct NUMERIC(18,4),@sPenLocationGrp VARCHAR(15)
 	--
+		
+	/********相同貨幣先扣*********/
+	SET @sLoopComboStart = 1
+	---
+	Update gp Set wSrcSeqId=null From #sLocationGrpPriorityList gp
+	Update gp Set wSrcSeqId=gp2.wSrcSeqId
+		From #sLocationGrpPriorityList gp
+		inner Join 
+			(Select (ROW_NUMBER() OVER(ORDER BY gp.wComboSetNo, gp.wComboType, gp.wLocPointDeductPriority, gp.wDeLocPointDeductPriority)) as wSrcSeqId, wRowId
+				FROM #sLocationGrpPriorityList gp 
+				Where wComboType In ('LC')) as gp2 on gp2.wRowId=gp.wRowId
+--select * from #sLocationGrpPriorityList
+	---
+	SELECT @sLoopComboCount = COUNT(*) FROM #sLocationGrpPriorityList Where wComboType In ('LC')
+	SET @sLoopComboStart =1
+	WHILE @sLoopComboStart <= @sLoopComboCount 
+	BEGIN	
+		SELECT @sLoopComboType = wComboType, @sLoopIsGlobalDeduct = wIsGlobalDeduct, @sLoopComboLocationGrp = wLocationGrp, @sLoopComboDecLocationGrp = wDeductLocationGrp, @sLoopComboCommDeductRatio = wDeLocGlobalCommDeductRatio	
+			FROM #sLocationGrpPriorityList WHERE wSrcSeqId = @sLoopComboStart
+		--SET @sLoopIsGlobalDeduct='N'; SET @@sLoopComboCommDeductRatio=1 ; SET @sLoopComboLocationGrp='mac01';SET @sLoopComboDecLocationGrp='mac01';
+
+		TRUNCATE TABLE #sDeduct_ExpCompareList
+		-- Create #sDeduct_ExpCompareList
+		;With cteDrinkToCash as (
+			Select b.wAgentCodeIn, b.wLocationGrp,
+					(sum((b.wDrinkShareToCash - b.wDrinkShareToCashSettle) * b.wFxRateLocalToHKD_Point) * @sLoopComboCommDeductRatio) as wDrinkToCashHKD	-- 1:1 or 8折 (for global comm)								
+				from #sPointSummaryList b
+				Where b.wType In ('BF_POINT', 'CURRENT_POINT') 
+					And (b.wDrinkShareToCash - b.wDrinkShareToCashSettle) >0
+					And b.wLocationGrp=@sLoopComboLocationGrp And b.wExpirePeriod = @pYearMth And b.wDrinkGrp= 0
+				Group by b.wAgentCodeIn, b.wLocationGrp
+		)
+		,ctePenalty as (
+			Select e.wAgentCodeIn, e.wLocationGrp,
+					SUM((e.wPenalty - e.wPenaltySettle) * e.wFxRateCurrToHKD_Pen) as wPenaltyHKD 
+				From #sPenaltyList e 
+				Inner Join (Select wAgentCodeIn From cteDrinkToCash Group by wAgentCodeIn) p on p.wAgentCodeIn = e.wAgentCodeIn
+				Where (wPenalty - wPenaltySettle) > 0
+						And e.wLocationGrp=@sLoopComboDecLocationGrp
+						And @sLoopIsGlobalDeduct = 'N'	-- Penalty deduct local only, no global deduct
+				Group by e.wAgentCodeIn, e.wLocationGrp
+		)
+		Insert into #sDeduct_ExpCompareList 
+				(wAgentCodeIn, wLocationGrp, wCommHKD, wPenaltyHKD)
+			Select c.wAgentCodeIn, c.wLocationGrp, c.wDrinkToCashHKD, isnull(pen.wPenaltyHKD,0)
+				From cteDrinkToCash c
+				Inner Join ctePenalty pen on pen.wAgentCodeIn = c.wAgentCodeIn --and e.wLocationGrp = p.wLocationGrp
+		---
+		SET @sDeduct_ExpCompareCount = isnull((Select count(*) from #sDeduct_ExpCompareList),0)
+		---
+--select @sLoopComboType, @sLoopComboLocationGrp, @sLoopComboDecLocationGrp
+-- select * from #sDeduct_ExpCompareList;goto spreturn
+--if @sLoopComboStart = 5 Begin select * from #sDeduct_ExpCompareList;goto spreturn end
+
+		-----------------------------------------------------------------		
+		SET @sLoopExpTypeStart = 1
+		-----------------------------------------------------------------
+		--  前欠費 (Expire), 共用消費 (Expire) Change to DrinkToCash (wDrinkShareToCash) And Deduct Remain IOU Penalty after Commission Deduct
+		WHILE @sLoopExpTypeStart <= 1 And @sDeduct_ExpCompareCount >0
+		BEGIN		
+				----- Commission ---------------------------------------
+				TRUNCATE TABLE #sLoopPointComm
+				-----
+				INSERT INTO #sLoopPointComm(wRowID ,wRID, wAgentCodeIn, wLocationGrp, wComm, wPenaltyDeductLimitOn, wCurrCode, wFxRate)
+					SELECT ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wPriority,CASE WHEN wCurrCode != 'HKD' AND wCurrCode != 'CNY' THEN 1 ELSE CASE WHEN wCurrCode = 'HKD' THEN 2 ELSE 3 END END, b.wExpirePeriod, b.wRecordRID), b.wRID, b.wAgentCodeIn, b.wLocationGrp, 				
+						(b.wDrinkShareToCash - b.wDrinkShareToCashSettle),
+						(CASE WHEN ss.wAgentCodeIn is null THEN 'N' ELSE 'Y' END) as wPenaltyDeductLimitOn, 
+						b.wCurrCode, b.wFxRateLocalToHKD_Point as wFxRate
+					From #sDeduct_ExpCompareList e 
+						inner join #sPointSummaryList b on b.wAgentCodeIn=e.wAgentCodeIn AND b.wLocationGrp = e.wLocationGrp
+						Left Join #sSpecialSetting ss on ss.wAgentCodeIn=b.wAgentCodeIn And ss.wSetCode='CM_DePenLimit'
+					Where b.wType In ('BF_POINT', 'CURRENT_POINT') 
+							And (b.wDrinkShareToCash - b.wDrinkShareToCashSettle) >0
+							And b.wExpirePeriod = @pYearMth And b.wDrinkGrp= 0
+					Order by b.wAgentCodeIn, b.wPriority, b.wExpirePeriod, b.wRecordRID
+
+				----- Expense ---------------------------------------
+				-- Penalty
+				TRUNCATE TABLE #sLoopExpDtl			
+				-----
+				INSERT INTO #sLoopExpDtl(wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType)
+					SELECT ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wPenaltyRID), 
+							wRID, e.wAgentCodeIn, (wPenalty - wPenaltySettle),
+							0 as wExpNonShare, 0 as wExpShareSettle, 0 as wExpNonShareSettle, 0 as wDrinkGrp, e.wCurrCode, e.wFxRateCurrToHKD_Pen, e.wLocationGrp, 'PENALTY'
+						From #sPenaltyList e
+						Where wAgentCodeIn In (Select wAgentCodeIn From #sDeduct_ExpCompareList)
+									And e.wLocationGrp = @sLoopComboDecLocationGrp									
+									And (wPenalty - wPenaltySettle) >0
+									And @sLoopIsGlobalDeduct = 'N'
+						Order by e.wAgentCodeIn, e.wPenaltyRID
+				-----
+				SELECT @sLoopExpDtlCount = COUNT(*) FROM #sLoopExpDtl
+--select @sLoopExpTypeStart
+--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
+--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
+
+			SELECT @sLoopPointCommCount = COUNT(*) FROM #sLoopPointComm
+			SET @sLoopPointCommStart = 1
+			WHILE @sLoopPointCommStart <= @sLoopPointCommCount
+			BEGIN
+			
+					SELECT @sCommRid = wRID,  @sCommAgentCodeIn = wAgentCodeIn, @sComm = wComm, @sCommDeductPenaltyLimitOn = wPenaltyDeductLimitOn, @sCommLocationGrp = wLocationGrp ,
+							@sCommCurrCode = wCurrCode ,@sCommFxRateToHKD = wFxRate 
+						FROM #sLoopPointComm WHERE wRowID = @sLoopPointCommStart
+					Set @sCommRemain = @sComm;
+
+					-----------------------------------------------------
+					SET @sLoopExpDtlStart = (Select top 1 wRowID From #sLoopExpDtl 
+											Where wAgentCodeIn=@sCommAgentCodeIn And (wExpShare - wExpShareSettle) >0
+											Order by wRowID)
+					WHILE @sLoopExpDtlStart <= @sLoopExpDtlCount 				
+					BEGIN		
+						IF (SELECT COUNT (*) FROM #sLoopExpDtl WHERE wRowID = @sLoopExpDtlStart AND wCurrCode = @sCommCurrCode) !=0 BEGIN 
+						SELECT @sExpRid = wRID, @sExpAgentCodeIn = wAgentCodeIn, @sExpShare = (wExpShare-wExpShareSettle), @sExpNonShare = (wExpNonShare-wExpNonShareSettle), @sExpDrinkGrp = wDrinkGrp,
+								@sExpCurrCode = wCurrCode, @sExpFxRateToHKD = wFxRate, @sExpLocationGrp = wLocationGrp, @sExpType = wType 
+							FROM #sLoopExpDtl WHERE wRowID = @sLoopExpDtlStart AND wCurrCode = @sCommCurrCode
+						SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sCommCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
+						SET @sCommDeduct=0;
+						------------------------------------
+						IF (@sCommRemain = 0 OR @sCommAgentCodeIn != @sExpAgentCodeIn OR @sCommDeductPenaltyLimitOn='Y') BREAK;		
+						-- (Convert Point to HKD, then Convert HKD to Exp Currency, then 8折 or 1:1 For Card Exp And For global point)
+						IF (@sCommCurrCode=@sExpCurrCode) BEGIN
+							SET @sCommFxRateToHKD = 1; SET @sExpFxRateToHKD = 1
+						END						
+						SET @sCommFinalRatio = (@sCommFxRateToHKD / @sExpFxRateToHKD) * @sLoopComboCommDeductRatio 
+						------------------------------------
+						IF (@sCommRemain > 0 And @sExpShare > 0) 
+						BEGIN
+							SET @sCommRemain = @sCommRemain * @sCommFinalRatio	
+							SET @sCommDeduct = (CASE WHEN (Round(@sCommRemain,@sPointRound,1) >= @sExpShare) THEN @sExpShare ELSE Round(@sCommRemain,@sPointRound,1) END);
+							SET @sCommDeduct =  ROUND(@sCommDeduct,0,1) 
+	--select @sCommRemain, @sCommDeduct, @sLoopExpTypeStart
+							---		
+							Update #sPenaltyList Set wPenaltySettle = wPenaltySettle + @sCommDeduct Where wRID = @sExpRid;
+							Update #sPointSummaryList Set wDrinkShareToCashSettle = wDrinkShareToCashSettle + Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) Where wRID = @sCommRid;
+							Update #sLoopExpDtl SET wExpShareSettle = wExpShareSettle +ROUND(@sCommDeduct,0,1) Where wRID = @sExpRid;
+							---
+							SET @sCommRemain = @sCommRemain - ROUND((@sCommDeduct),0,1);
+							SET @sCommRemain = Round(@sCommRemain /@sCommFinalRatio,10);	-- remain revert base on FinalRatio (the real value used)						
+	--select 'remain',@sCommRemain, @sCommFinalRatio
+						END
+					END
+					---
+					SET  @sLoopExpDtlStart =  @sLoopExpDtlStart + 1;
+				END;						
+				---
+				SET  @sLoopPointCommStart =  @sLoopPointCommStart + 1;
+			END;
+			---
+			SET  @sLoopExpTypeStart =  @sLoopExpTypeStart + 1;
+		END
+		---
+		SET @sLoopComboStart = @sLoopComboStart + 1;
+
+--select @sLoopExpTypeStart
+--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
+--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
+--select wLocationGrp, sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList Group by wLocationGrp
+--select wLocationGrp, sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList Group by wLocationGrp
+	END
+
+	/* 不同貨幣 本地 currecy > HKD>CNY)*/
+
 	SET @sLoopComboStart = 1
 	---
 	Update gp Set wSrcSeqId=null From #sLocationGrpPriorityList gp
@@ -4639,33 +5152,37 @@ Select * from #sPointSummaryList Where wDrinkShareToCash <> 0; goto SPReturn;
 										Order by wRowID)
 				WHILE @sLoopExpDtlStart <= @sLoopExpDtlCount 				
 				BEGIN		
-					SELECT @sExpRid = wRID, @sExpAgentCodeIn = wAgentCodeIn, @sExpShare = (wExpShare-wExpShareSettle), @sExpNonShare = (wExpNonShare-wExpNonShareSettle), @sExpDrinkGrp = wDrinkGrp,
-							@sExpCurrCode = wCurrCode, @sExpFxRateToHKD = wFxRate, @sExpLocationGrp = wLocationGrp, @sExpType = wType 
-						FROM #sLoopExpDtl WHERE wRowID = @sLoopExpDtlStart
-					SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sCommCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
-					SET @sCommDeduct=0;
-					------------------------------------
-					IF (@sCommRemain = 0 OR @sCommAgentCodeIn != @sExpAgentCodeIn OR @sCommDeductPenaltyLimitOn='Y') BREAK;		
-					-- (Convert Point to HKD, then Convert HKD to Exp Currency, then 8折 or 1:1 For Card Exp And For global point)
-					IF (@sCommCurrCode=@sExpCurrCode) BEGIN
-						SET @sCommFxRateToHKD = 1; SET @sExpFxRateToHKD = 1
-					END						
-					SET @sCommFinalRatio = (@sCommFxRateToHKD / @sExpFxRateToHKD) * @sLoopComboCommDeductRatio 
-					------------------------------------
-					IF (@sCommRemain > 0 And @sExpShare > 0) 
-					BEGIN
-						SET @sCommRemain = @sCommRemain * @sCommFinalRatio	
-						SET @sCommDeduct = (CASE WHEN (Round(@sCommRemain,@sPointRound,1) >= @sExpShare) THEN @sExpShare ELSE Round(@sCommRemain,@sPointRound,1) END);
---select @sCommRemain, @sCommDeduct, @sLoopExpTypeStart
-						---						
-						Update #sPenaltyList Set wPenaltySettle = wPenaltySettle + @sCommDeduct Where wRID = @sExpRid;
-						Update #sPointSummaryList Set wDrinkShareToCashSettle = wDrinkShareToCashSettle + Round(@sCommDeduct /@sCommFinalRatio,@sPointRound,1) Where wRID = @sCommRid;
-						Update #sLoopExpDtl SET wExpShareSettle = wExpShareSettle + @sCommDeduct Where wRID = @sExpRid;
-						---
-						SET @sCommRemain = @sCommRemain - @sCommDeduct;
-						SET @sCommRemain = Round(@sCommRemain /@sCommFinalRatio,10);	-- remain revert base on FinalRatio (the real value used)						
---select 'remain',@sCommRemain, @sCommFinalRatio
-					END
+					IF (SELECT COUNT (*) FROM #sLoopExpDtl WHERE wRowID = @sLoopExpDtlStart AND wCurrCode != @sCommCurrCode) !=0 BEGIN 
+
+						SELECT @sExpRid = wRID, @sExpAgentCodeIn = wAgentCodeIn, @sExpShare = (wExpShare-wExpShareSettle), @sExpNonShare = (wExpNonShare-wExpNonShareSettle), @sExpDrinkGrp = wDrinkGrp,
+								@sExpCurrCode = wCurrCode, @sExpFxRateToHKD = wFxRate, @sExpLocationGrp = wLocationGrp, @sExpType = wType 
+							FROM #sLoopExpDtl WHERE wRowID = @sLoopExpDtlStart
+						SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sCommCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
+						SET @sCommDeduct=0;
+						------------------------------------
+						IF (@sCommRemain = 0 OR @sCommAgentCodeIn != @sExpAgentCodeIn OR @sCommDeductPenaltyLimitOn='Y') BREAK;		
+						-- (Convert Point to HKD, then Convert HKD to Exp Currency, then 8折 or 1:1 For Card Exp And For global point)
+						IF (@sCommCurrCode=@sExpCurrCode) BEGIN
+							SET @sCommFxRateToHKD = 1; SET @sExpFxRateToHKD = 1
+						END						
+						SET @sCommFinalRatio = (@sCommFxRateToHKD / @sExpFxRateToHKD) * @sLoopComboCommDeductRatio 
+						------------------------------------
+						IF (@sCommRemain > 0 And @sExpShare > 0) 
+						BEGIN
+							SET @sCommRemain = @sCommRemain * @sCommFinalRatio	
+							SET @sCommDeduct = (CASE WHEN (Round(@sCommRemain,@sPointRound,1) >= @sExpShare) THEN @sExpShare ELSE Round(@sCommRemain,@sPointRound,1) END);
+							SET @sCommDeduct = ROUND(@sCommDeduct,0,1)
+	--select @sCommRemain, @sCommDeduct, @sLoopExpTypeStart
+							---		
+							Update #sPenaltyList Set wPenaltySettle = wPenaltySettle + @sCommDeduct Where wRID = @sExpRid;
+							Update #sPointSummaryList Set wDrinkShareToCashSettle = wDrinkShareToCashSettle + Round( @sCommDeduct /@sCommFinalRatio,@sPointRound,1) Where wRID = @sCommRid;
+							Update #sLoopExpDtl SET wExpShareSettle = wExpShareSettle + ROUND(@sCommDeduct,0,1) Where wRID = @sExpRid;
+							---
+							SET @sCommRemain = @sCommRemain - ROUND(@sCommDeduct,0,1);
+							SET @sCommRemain = Round(@sCommRemain /@sCommFinalRatio,10);	-- remain revert base on FinalRatio (the real value used)						
+	--select 'remain',@sCommRemain, @sCommFinalRatio
+						END
+					END 
 					---
 					SET  @sLoopExpDtlStart =  @sLoopExpDtlStart + 1;
 				END;						
@@ -4928,8 +5445,8 @@ goto SPReturn;
 		--Select * from @sPenaltyList Where wAgentCodeIn='1000010266'					
 		Update m set wBFPenalty=b.wPenalty, wPenaltyDeduct=b.wPenaltySettle
 			From #sMthEndLst m Left Join 
-				(Select wCompNo, wAgentCodeIn, SUM(wPenalty) as wPenalty, 
-					round(SUM(wPenaltySettle),2) as wPenaltySettle
+				(Select wCompNo, wAgentCodeIn, round(SUM(wPenalty * wFxRateCurrToLocal / wFxRateDivideCurrToLocal),0) as wPenalty, 
+					round(SUM(wPenaltySettle * wFxRateCurrToLocal / wFxRateDivideCurrToLocal),2) as wPenaltySettle
 					From #sPenaltyList Group by wCompNo, wAgentCodeIn) 
 				as b on b.wCompNo=m.wCompNo And b.wAgentCodeIn=m.wAgentCodeIn
 				Where b.wCompNo is not null
@@ -5566,7 +6083,6 @@ Print convert(varchar(30), getdate(),121);
 Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagentcodein, wRID; goto spreturn	
 */
 --SELECT 'Final', * FROM #sRollCommissionDtlSum;goto spreturn;
-
     ---------------------------------------------------------------------------------
 	/***************************************************
 	step 13  -> Create Record to DB
@@ -5640,13 +6156,13 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 						(select wAgentCodeIn from #sAgentUnShowList)
 				-------
 				Update s Set 
-					 wC_CommOrg=(CASE WHEN isnull(wC_Comm,0)<>0 THEN round(wC_CommRate * wC_RollOrg,0) ELSE 0 END),
+					 wC_CommOrg=(CASE WHEN isnull(wC_Comm,0)<>0 THEN round(wC_CommRate * wC_RollOrg / (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
 					 wC_DrinkOrg=(CASE WHEN isnull(wC_Drink,0)<>0 THEN round(wC_DrinkRate * wC_RollOrg,0) ELSE 0 END),
-					 wS_CommOrg=(CASE WHEN isnull(wS_Comm,0)<>0 THEN round(wS_CommRate * wS_RollOrg,0) ELSE 0 END),
+					 wS_CommOrg=(CASE WHEN isnull(wS_Comm,0)<>0 THEN round(wS_CommRate * wS_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
 					 wS_DrinkOrg=(CASE WHEN isnull(wS_Drink,0)<>0 THEN round(wS_DrinkRate * wS_RollOrg,0) ELSE 0 END),
-					 wI_CommOrg=(CASE WHEN isnull(wI_Comm,0)<>0 THEN round(wI_CommRate * wI_RollOrg,0) ELSE 0 END),
+					 wI_CommOrg=(CASE WHEN isnull(wI_Comm,0)<>0 THEN round(wI_CommRate * wI_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
 					 wI_DrinkOrg=(CASE WHEN isnull(wI_Drink,0)<>0 THEN round(wI_DrinkRate * wI_RollOrg,0) ELSE 0 END),
-					 wCI_CommOrg=(CASE WHEN isnull(wCI_Comm,0)<>0 THEN round(wCI_CommRate * wCI_RollOrg,0) ELSE 0 END), 
+					 wCI_CommOrg=(CASE WHEN isnull(wCI_Comm,0)<>0 THEN round(wCI_CommRate * wCI_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END), 
 					 wCI_DrinkOrg=(CASE WHEN isnull(wCI_Drink,0)<>0 THEN round(wCI_DrinkRate * wCI_RollOrg,0) ELSE 0 END)
 					from eSettleTranDtl s
 					where s.wYearMth=@pYearMth And wTranType='D' And s.wSettleLineGrp=@pLineGrp
@@ -5686,6 +6202,7 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 					Where wFinalResult='Y' 
 				EXEC spaGetRowID @sCompNoMain, 'eSettleTranDtlSum', @sRecCount, @rtn = @sRID output;
 				SET @sStartRID = @sRID - (@sRecCount-1)	
+				
 				PRINT 'START eSettleTranDtlSum'			
 				INSERT INTO eSettleTranDtlSum
 					(RowID, wSettleTranNo, wAgentCodeIn, wTranType, wSettleCompNo, wRollType, wPlayType, wChipCode, wCurrCode, wShowType, wRolling, wComm, 
@@ -5709,13 +6226,14 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 					LEFT JOIN #sGuidAgent ga ON estds.wAgentCodeIn = ga.wAgentCodeIn
 					Where wFinalResult='Y'
 
-						/***************************************************************************/
+				/***************************************************************************/
 				--- Add eSettleTranDtlSum And CommissionCutOff
 				SELECT @sRecCount = count(*)
 					FROM #sRollCommissionDtlSum estds 
 					Where wTranType IN ('H_ExpPoint','H_ImpPoint','H_ExpComm','H_ImpComm')
 				EXEC spaGetRowID @sCompNoMain, 'eSettleTranDtlSum', @sRecCount, @rtn = @sRID output;
 				SET @sStartRID = @sRID - (@sRecCount-1)	
+				
 				PRINT 'START eSettleTranDtlSum'			
 				INSERT INTO eSettleTranDtlSum
 					(RowID, wSettleTranNo, wAgentCodeIn, wTranType, wSettleCompNo, wRollType, wPlayType, wChipCode, wCurrCode, wShowType, wRolling, wComm, 
@@ -6077,8 +6595,8 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 					Select wSettleRID, d.wCompNo, cg.wCageCodeIn, @sSettleDate, '3', @sCurDateTime, 
 							CAST(d.wCompNo as varchar(2)) +'_' + @pYearMth + '_00', '' as wTranNo, wAgentCodeIn, d.wCurrCode, wFxRateCurrToHKD_Pen_OrgTran,
 							0 as wInAmt, 0 as wInAmtHKD, 
-							round(wPenaltySettle / isnull(d.wFxRateCurrToLocal,1) * isnull(d.wFxRateDivideCurrToLocal,1), 0, 1) as wOutAmt,
-							(round(wPenaltySettle / isnull(d.wFxRateCurrToLocal,1) * isnull(d.wFxRateDivideCurrToLocal,1), 0, 1) * wFxRateCurrToHKD_Pen_OrgTran) as wOutAmtHKD,
+							round(wPenaltySettle , 0, 1) as wOutAmt,
+							(round(wPenaltySettle, 0, 1) * wFxRateCurrToHKD_Pen_OrgTran) as wOutAmtHKD,
 							cg.wSettleTranNo, 0 as wTotSettleAmt, 0 as wTotSettleAmtHKD, '' as wItemType, 
 							(@pYearMth + N'月結' +
 								N'(扣: ' + ccc.wCurrCode + ' ' + CAST(CONVERT(float, wPenaltySettle) AS VARCHAR(50)) +
@@ -6105,17 +6623,17 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 						(RowID, wCompNo, wCageCodeIn, wPenaltyRID, wSettleRID, wCurrCode, wFxRate, wAmount, wAmountHKD, wType, wMType, wUpdBy, wUpdDt)
 					Select @sStartRID + (ROW_NUMBER() OVER (ORDER BY wSettleRID)),
 							d.wCompNo, cg.wCageCodeIn, wPenaltyRID, wSettleRID, d.wCurrCode, wFxRateCurrToHKD_Pen_OrgTran, 
-							round(wPenaltySettle / isnull(d.wFxRateCurrToLocal,1) * isnull(d.wFxRateDivideCurrToLocal,1), 0, 1) as wAmount,
-							(round(wPenaltySettle / isnull(d.wFxRateCurrToLocal,1) * isnull(d.wFxRateDivideCurrToLocal,1), 0, 1) * wFxRateCurrToHKD_Pen_OrgTran) as wOutAmtHKD,
+							round(wPenaltySettle , 0, 1) as wAmount,
+							(round(wPenaltySettle, 0, 1) * wFxRateCurrToHKD_Pen_OrgTran) as wOutAmtHKD,
 							'ME', d.wMType,
 							@pUpdBy, @sCurDateTime					
 					From #sPenaltyList d Left Join #sLocCompList cg on cg.wCompNo = d.wCompNo  
 					Where wPenaltySettle > 0;
 				--- Update Header base on wPenaltyRID
 				Update e Set wTotSettleAmt = wTotSettleAmt + 
-											round(wPenaltySettle / isnull(b.wFxRateCurrToLocal,1) * isnull(b.wFxRateDivideCurrToLocal,1), 0, 1), 
+											round(wPenaltySettle , 0, 1), 
 						 	 wTotSettleAmtHKD = wTotSettleAmt + 								
-											(round(wPenaltySettle / isnull(b.wFxRateCurrToLocal,1) * isnull(b.wFxRateDivideCurrToLocal,1), 0, 1) * b.wFxRateCurrToHKD_Pen_OrgTran),
+											(round(wPenaltySettle , 0, 1) * b.wFxRateCurrToHKD_Pen_OrgTran),
 							 wLastSettleDate = @sSettleDate,  
 							 wStatus = (CASE WHEN (wTotSettleAmt + wPenaltySettle) = wInAmt THEN 'C' ELSE 'O' END)
 					From eIOUPenalty e Left Join #sPenaltyList b on b.wPenaltyRID = e.RowID 
@@ -6145,15 +6663,18 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 			ELSE IF (@pCreateRec = 'Y' And @pTryRunMode != '0') BEGIN
 --select @sCurDateTime
 				DELETE ds FROM eSettleTranDtlSum_TryRun ds 
-					inner join eSettleTran_TryRun t WITH (NOLOCK) on t.wSettleTranNo =ds.wSettleTranNo 
+					inner join eSettleTran_TryRun t WITH (NOLOCK) on t.wSettleTranNo =ds.wSettleTranNo And t.wAgentCodeIn =ds.wAgentCodeIn 
 					inner join (SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) st on st.wSettleTranNo=ds.wSettleTranNo
 					WHERE (t.wLocationGrp = @pLocationGrp OR @pLocationGrp= 'all')
+						And (@pAgentCodeIn='' Or t.wAgentCodeIn In (Select wAgentCodeIn From #sMthEndLst))
 				Delete d From eSettleTranDtl_TryRun d  WITH (NOLOCK) 
 					inner join ( SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) st on st.wSettleTranNo=d.wSettleTranNo
 					Where wYearMth = @pYearMth And wSettleLineGrp=@pLineGrp And (wLocationGrp = @pLocationGrp OR @pLocationGrp= 'All')
+						And (@pAgentCodeIn='' Or d.wAgentCodeIn In (Select wAgentCodeIn From #sMthEndLst))
 				Delete t From eSettleTran_TryRun t  WITH (NOLOCK) 
 					inner join (SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) st on st.wSettleTranNo=t.wSettleTranNo
 					Where wYearMth = @pYearMth And wSettleLineGrp=@pLineGrp And (wLocationGrp = @pLocationGrp OR @pLocationGrp= 'All')
+						And (@pAgentCodeIn='' Or t.wAgentCodeIn In (Select wAgentCodeIn From #sMthEndLst))
 				/***************************************************************************/				
 
 				--- Create eSettleTranDtl_TryRun
@@ -6164,8 +6685,7 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 				--- Clear All Old transaction
 				--Delete From eSettleTranDtl_TryRun Where wSettleTranNo  IN ( SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo)
 				---
-				--SELECT * FROM #sMthEndLst ORDER BY wRowId RETURN
-				PRINT '(0)'
+				--SELECT * FROM #sMthEndLst ORDER BY wRowId RETURN				
 				Insert into eSettleTranDtl_TryRun
 					(RowID, wCompNo, wCageCodeIn, wSettleTranNo, wYearMth, wDate, wCurDateTime, wShift, wSettleType, wSettleCompNo, wAgentCodeIn, wDnAgentCodeIn, 
 						wTableType, wCurrCode, wCurrCodeLocal, wFxRateCurrToLocal, wFxRateDivideCurrToLocal,
@@ -6202,24 +6722,27 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 					(select wAgentCodeIn from #sAgentUnShowList)
 				-----
 				Update s Set 
-					 wC_CommOrg=(CASE WHEN isnull(wC_Comm,0)<>0 THEN round(wC_CommRate * wC_RollOrg,0) ELSE 0 END),
+					 wC_CommOrg=(CASE WHEN isnull(wC_Comm,0)<>0 THEN round(wC_CommRate * wC_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
 					 wC_DrinkOrg=(CASE WHEN isnull(wC_Drink,0)<>0 THEN round(wC_DrinkRate * wC_RollOrg,0) ELSE 0 END),
-					 wS_CommOrg=(CASE WHEN isnull(wS_Comm,0)<>0 THEN round(wS_CommRate * wS_RollOrg,0) ELSE 0 END),
+					 wS_CommOrg=(CASE WHEN isnull(wS_Comm,0)<>0 THEN round(wS_CommRate * wS_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
 					 wS_DrinkOrg=(CASE WHEN isnull(wS_Drink,0)<>0 THEN round(wS_DrinkRate * wS_RollOrg,0) ELSE 0 END),
-					 wI_CommOrg=(CASE WHEN isnull(wI_Comm,0)<>0 THEN round(wI_CommRate * wI_RollOrg,0) ELSE 0 END),
+					 wI_CommOrg=(CASE WHEN isnull(wI_Comm,0)<>0 THEN round(wI_CommRate * wI_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
 					 wI_DrinkOrg=(CASE WHEN isnull(wI_Drink,0)<>0 THEN round(wI_DrinkRate * wI_RollOrg,0) ELSE 0 END),
-					 wCI_CommOrg=(CASE WHEN isnull(wCI_Comm,0)<>0 THEN round(wCI_CommRate * wCI_RollOrg,0) ELSE 0 END), 
+					 wCI_CommOrg=(CASE WHEN isnull(wCI_Comm,0)<>0 THEN round(wCI_CommRate * wCI_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END), 
 					 wCI_DrinkOrg=(CASE WHEN isnull(wCI_Drink,0)<>0 THEN round(wCI_DrinkRate * wCI_RollOrg,0) ELSE 0 END)
 					from eSettleTranDtl_TryRun s
 					where s.wYearMth=@pYearMth And wTranType='D' And s.wSettleLineGrp=@pLineGrp
-				PRINT '(1)'
+							And (@pAgentCodeIn='' Or s.wAgentCodeIn In (Select wAgentCodeIn From #sMthEndLst))
+				
 				------- Update Drink Group
 				Update eSettleTranDtl_TryRun Set wDrinkGrp=c.wDrinkGrp From eSettleTranDtl_TryRun s
 					inner join mCompany c on c.wCompNo = s.wSettleCompNo
 					Where wSettleTranNo IN ( SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo)
+							And (@pAgentCodeIn='' Or wAgentCodeIn In (Select wAgentCodeIn From #sMthEndLst))
 				------- Update Level (99 - 其他戶口, 98-獎金)
 				Update eSettleTranDtl_TryRun Set wSettleLevel=0
 					Where wSettleTranNo  IN ( SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) And wTranType='D' And wAgentCodeIn=wDnAgentCodeIn
+							And (@pAgentCodeIn='' Or wAgentCodeIn In (Select wAgentCodeIn From #sMthEndLst))
 				Update s Set wSettleLevel= lv.wAgentLevel
 					FRom eSettleTranDtl_TryRun s
 					inner join 
@@ -6227,10 +6750,13 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 							v.wEffectYearMth <= @pYearMth And (v.wExpireYearMth='' or v.wExpireYearMth>= @pYearMth))
 							as lv on lv.wLvlAgentCodeIn=s.wAgentCodeIn And lv.wAgentCodeIn=s.wDnAgentCodeIn
 					Where wSettleTranNo IN ( SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) And wTranType='D' And s.wAgentCodeIn<>s.wDnAgentCodeIn
+							And (@pAgentCodeIn='' Or s.wAgentCodeIn In (Select wAgentCodeIn From #sMthEndLst))
 				--- 獎金類: 轉C 及 獎金
 				IF @sHaveBonusIOU = 'Y' begin			
 					Update eSettleTranDtl_TryRun Set wSettleLevel=98
-						Where wSettleTranNo IN ( SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) And wTranType='D' And wBonusType != '' And (wBonusType In ('BONUS') Or wC_Roll<>0)
+						Where wSettleTranNo IN ( SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo) 
+								And wTranType='D' And wBonusType != '' And (wBonusType In ('BONUS') Or wC_Roll<>0)
+								And (@pAgentCodeIn='' Or wAgentCodeIn In (Select wAgentCodeIn From #sMthEndLst))
 				END
 			
 				/***************************************************************************/
@@ -6240,7 +6766,8 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 					INSERT INTO #sGuidAgent(wGuid,wAgentCodeIn)
 					SELECT @sGuid +(ROW_NUMBER() OVER (ORDER BY sd.wAgentCodeIn)) AS wGuid,wAgentCodeIn AS wAgentCodeIn
 					From dbo.eSettleTranDtl_TryRun sd						
-					Where sd.wTranType='H'
+					Where sd.wTranType='H' 
+							And (@pAgentCodeIn='' Or sd.wAgentCodeIn In (Select wAgentCodeIn From #sMthEndLst))
 					Group by sd.wAgentCodeIn
 
 				--- Add eSettleTranDtlSum And CommissionCutOff
@@ -6295,10 +6822,9 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 									
 				/***************************************************************************/
 				--- Create eSettleTran_TryRun
-				PRINT '(2)'
-
 				Select @sRecCount = count(distinct wAgentCodeIn+wLocationGrp)+1 From eSettleTranDtl_TryRun
 									Where wTranType='H' And wSettleTranNo IN ( SELECT wSettleTranNo FROM #sLocCompList GROUP BY wSettleTranNo)
+											And (@pAgentCodeIn='' Or wAgentCodeIn In (Select wAgentCodeIn From #sMthEndLst))
 				EXEC spaGetRowID @sCompNoMain, 'eSettleTran_TryRun', @sRecCount, @rtn = @sRID output ;
 				SET @sStartRID = @sRID - (@sRecCount-1)
 				---
@@ -6337,8 +6863,8 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 						INNER JOIN (SELECT wCompNoMain, wSettleCageCodeIn,wSettleTranNo  FROM #sLocCompList GROUP BY wCompNoMain, wSettleCageCodeIn,wSettleTranNo ) lc ON  sd.wSettleTranNo = lc.wSettleTranNo
 						LEFT JOIN #sGuidAgent ga ON sd.wAgentCodeIn = ga.wAgentCodeIn
 					Where wTranType='H' 
-					Group by sd.wAgentCodeIn,lc.wCompNoMain, lc.wSettleCageCodeIn, lc.wSettleTranNo,sd.wLocationGrp  ,ga.wGuid
-					PRINT '(3)'
+							And (@pAgentCodeIn='' Or sd.wAgentCodeIn In (Select wAgentCodeIn From #sMthEndLst))
+					Group by sd.wAgentCodeIn,lc.wCompNoMain, lc.wSettleCageCodeIn, lc.wSettleTranNo,sd.wLocationGrp  ,ga.wGuid					
 			END	
 --select @sBeginTranCount
 --Select 'A', * from eSettleTranDtlSum_TryRun where wAgentCodeIn='8600020313'
@@ -6380,12 +6906,12 @@ Print convert(varchar(30), getdate(),121);
 			set @pRtnCode = 0
 			set @pErrMessage = 'OK'
 			IF (@sBeginTranCount = 0) 
-				COMMIT;
-				--ROLLBACK
+				--COMMIT;
+				ROLLBACK
 
 		END TRY
 		BEGIN CATCH
-			DECLARE @error int, @message nvarchar(4000), @xstate int;
+			DECLARE @error int, @message varchar(4000), @xstate int;
 			SELECT @error = ERROR_NUMBER(), @message = ERROR_MESSAGE(), @xstate = XACT_STATE();
 --select 6, @error, @message    
 
@@ -6622,4 +7148,5 @@ SET ANSI_NULLS ON
 
  -- select * from mcompany
 */
+
 GO

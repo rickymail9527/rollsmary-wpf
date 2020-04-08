@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE VIEW [dbo].[CRM_vwAgentCard] 
+CREATE View [dbo].[CRM_vwAgentCard] 
 AS
 
 SELECT 
@@ -12,8 +12,6 @@ FROM
 	mAgentCard ac
 LEFT JOIN
 	mAgent a ON a.wAgentCodeIn = ac.wAgentCodeIn AND a.wAgentCode LIKE 'B%'
-
-
 
 
 GO

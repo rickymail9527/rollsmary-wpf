@@ -5,12 +5,12 @@ CREATE TABLE [dbo].[eBPlayTranAgent]
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wParticipantName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wParticipantType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wRatio] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eBPlayTra__wRati__5B0E7E4A] DEFAULT ((0)),
-[wCommRate] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eBPlayTra__wComm__5C02A283] DEFAULT ((0)),
-[wUpdBy] [bigint] NULL CONSTRAINT [DF__eBPlayTra__wUpdB__5CF6C6BC] DEFAULT ((0)),
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eBPlayTra__wUpdD__288DEB75] DEFAULT ([dbo].[fnUTC8Now]()),
-[wShareRatio] [numeric] (18, 4) NULL CONSTRAINT [DF_eBPlayTranAgent_wShareRatio] DEFAULT ((0))
-) ON [PRIMARY]
+[wRatio] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eBPlayTra__wRati__41A548B0] DEFAULT ((0)),
+[wCommRate] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eBPlayTra__wComm__42996CE9] DEFAULT ((0)),
+[wUpdBy] [bigint] NULL CONSTRAINT [DF__eBPlayTra__wUpdB__438D9122] DEFAULT ((0)),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eBPlayTra__wUpdD__4481B55B] DEFAULT ([dbo].[fnUTC8Now]()),
+[wShareRatio] [numeric] (18, 4) NULL CONSTRAINT [DF__eBPlayTra__wShar__4575D994] DEFAULT ((0))
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -91,7 +91,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[eBPlayTranAgent] ADD CONSTRAINT [PK_eBPlayTranAgent] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eBPlayTranAgent] ADD CONSTRAINT [PK_eBPlayTranAgent] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eBPlayTranAgent01] ON [dbo].[eBPlayTranAgent] ([wBPlayTranRID]) ON [OLTP_IFG]
 GO

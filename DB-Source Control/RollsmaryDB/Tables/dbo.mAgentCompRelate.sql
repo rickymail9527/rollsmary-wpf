@@ -3,17 +3,19 @@ CREATE TABLE [dbo].[mAgentCompRelate]
 [wCompNo] [int] NOT NULL,
 [wShareGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wStatus] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentCompRelate_wStatus] DEFAULT ('A'),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_mAgentCompRelate_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]()),
 [wIsCompRelate] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wIsDefault] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wIsWithOutDnLine] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentCompRelate_wIsAllowDnLine] DEFAULT ('Y'),
-[wStatus] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentCompRelate_wStatus] DEFAULT ('A'),
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_mAgentCompRelate_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]())
+[wIsWithOutDnLine] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentCompRelate_wIsAllowDnLine] DEFAULT ('Y')
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
 CREATE TRIGGER [dbo].[trmAgentCompRelateLog] ON [dbo].[mAgentCompRelate]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -87,6 +89,9 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
+
+
 GO
 ALTER TABLE [dbo].[mAgentCompRelate] ADD CONSTRAINT [PK_mAgentCompRelate] PRIMARY KEY CLUSTERED  ([wCompNo], [wShareGrp], [wAgentCodeIn]) ON [OLTP_DFG]
 GO

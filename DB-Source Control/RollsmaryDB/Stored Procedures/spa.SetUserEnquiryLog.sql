@@ -56,6 +56,9 @@ GO
 	    -- better don't put everything within try, for example
 	    -- getting mSysTable value
 	    -- getting currency, period, mCompany ...
+		--IF CURRENT_USER IN ('RollsMaryUserReadOnly', 'RollexUserReadOnly') BEGIN
+		--	SELECT RowID FROM #sDataSet AS sds
+		--END 
 	    
 	    BEGIN TRY
 		    -- Try to make the transaction scope as small as possible to reduce locking
@@ -183,4 +186,5 @@ GO
 	
 	    EXEC sp_xml_removedocument @sDocHandle
 	END
+
 GO

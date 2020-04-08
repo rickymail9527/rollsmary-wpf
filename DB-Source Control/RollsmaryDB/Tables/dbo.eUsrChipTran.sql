@@ -1,18 +1,18 @@
 CREATE TABLE [dbo].[eUsrChipTran]
 (
 [RowID] [bigint] NOT NULL,
-[wCompNo] [int] NOT NULL CONSTRAINT [DF__eUsrChipTran__wComp__5614BF03] DEFAULT ((0)),
-[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrChipTran__wCage__37D1C5B3] DEFAULT (''),
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__eUsrChipT__wComp__7B945528] DEFAULT ((0)),
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrChipT__wCage__7C887961] DEFAULT (''),
 [wDate] [date] NOT NULL,
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eUsrChipTran__wCurD__35E7E693] DEFAULT ([dbo].[fnUTC8Now]()),
-[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrChipTran__wShif__57FD0775] DEFAULT (''),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eUsrChipT__wCurD__7D7C9D9A] DEFAULT ([dbo].[fnUTC8Now]()),
+[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrChipT__wShif__7E70C1D3] DEFAULT (''),
 [wOrgDate] [datetime2] NOT NULL,
-[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrChipTran__wCoun__58F12BAE] DEFAULT (''),
-[wTranType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrChipTran__wTran__59E54FE7] DEFAULT (''),
+[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrChipT__wCoun__7F64E60C] DEFAULT (''),
+[wTranType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrChipT__wTran__00590A45] DEFAULT (''),
 [wUsrRid] [bigint] NOT NULL,
-[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrChipTran__wAgen__5AD97420] DEFAULT (''),
+[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrChipT__wAgen__014D2E7E] DEFAULT (''),
 [wDepositor] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrChipTran__wDepo__5BCD9859] DEFAULT (''),
-[wCashChip] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eUsrChipTran__wCash__5DB5E0CB] DEFAULT ((0)),
+[wCashChip] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eUsrChipT__wCash__033576F0] DEFAULT ((0)),
 [wType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrChipTran__wType__627A95E8] DEFAULT ('B'),
 [wSysRemark] [nvarchar] (1500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrChipTran_wSysRemark] DEFAULT (''),
 [wRemark] [nvarchar] (1500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrChipTran__wRema__636EBA21] DEFAULT (''),
@@ -29,7 +29,7 @@ CREATE TABLE [dbo].[eUsrChipTran]
 [wLocGrpTotAmt_Cash] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eUsrChipTran_wLocGrpTotAmt_Cash] DEFAULT ((0)),
 [wLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrChipTran_wLineGrp] DEFAULT (''),
 [wActualAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eUsrChipTran_wActualAmount] DEFAULT ((0))
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -102,5 +102,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eUsrChipTran] ADD CONSTRAINT [PK_eUsrChipTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eUsrChipTran] ADD CONSTRAINT [PK_eUsrChipTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

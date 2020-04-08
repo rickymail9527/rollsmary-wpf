@@ -32,5 +32,4 @@ From SysObjects SO inner join SysColumns SC
 END
 
 
-
 GO

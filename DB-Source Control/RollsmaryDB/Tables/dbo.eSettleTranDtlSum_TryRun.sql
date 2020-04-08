@@ -10,9 +10,9 @@ CREATE TABLE [dbo].[eSettleTranDtlSum_TryRun]
 [wChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wShowType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wRolling] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wRoll__11021155] DEFAULT ((0)),
-[wComm] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wComm__11F6358E] DEFAULT ((0)),
-[wPoint] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wPoin__12EA59C7] DEFAULT ((0)),
+[wRolling] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wRoll__27114E05] DEFAULT ((0)),
+[wComm] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wComm__2805723E] DEFAULT ((0)),
+[wPoint] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wPoin__28F99677] DEFAULT ((0)),
 [wSettleCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFxRate] [numeric] (12, 6) NULL,
 [wCustType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -26,9 +26,15 @@ CREATE TABLE [dbo].[eSettleTranDtlSum_TryRun]
 [wProcessType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRelateKey] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSettleCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eSettleTranDtlSum_TryRun] ADD CONSTRAINT [PK_eSettleTranDtlSum_TryRun] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSettleTranDtlSum_TryRun] ADD CONSTRAINT [PK_eSettleTranDtlSum_TryRun] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eSettleTranDtlSum_TryRun_01] ON [dbo].[eSettleTranDtlSum_TryRun] ([wSettleTranNo], [wAgentCodeIn]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSettleTranDtlSum_TryRun_01] ON [dbo].[eSettleTranDtlSum_TryRun] ([wSettleTranNo], [wAgentCodeIn]) ON [OLTP_IFG]
+GO
+GRANT DELETE ON  [dbo].[eSettleTranDtlSum_TryRun] TO [acssupport]
+GO
+GRANT INSERT ON  [dbo].[eSettleTranDtlSum_TryRun] TO [acssupport]
+GO
+GRANT SELECT ON  [dbo].[eSettleTranDtlSum_TryRun] TO [acssupport]
 GO

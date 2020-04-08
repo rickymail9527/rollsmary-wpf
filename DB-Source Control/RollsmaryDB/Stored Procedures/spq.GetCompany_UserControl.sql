@@ -32,5 +32,4 @@ BEGIN
 		AND mc.wStatus = 'A'
 	ORDER BY wSortSeq;
 END
-
 GO

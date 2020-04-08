@@ -340,43 +340,38 @@ BEGIN
 	if @pShowLevel = 0 begin
 		if (@pAgentCodeIn = '') begin
 			Insert #sTmpLevelList (wAgentCodeIn, wLvlAgentCodeIn, wAgentCodeInGrp)
-				Select vs.wAgentCodeIn, vs.wLvlAgentCodeIn, vs.wAgentCodeIn 
-				FROM mAgentLevel vs WITH (NOLOCK)
+				Select vs.wAgentCodeIn, vs.wLvlAgentCodeIn, vs.wAgentCodeIn From mAgentLevel vs
 				Where (wEffectYearMth <= @sYearMth And (wExpireYearMth ='' Or wExpireYearMth >= @sYearMth)) And
 						((@pShowSubLevel = 'N' And wAgentCodeIn = wLvlAgentCodeIn) Or 
 						@pShowSubLevel In ('Y'))
 		end
 		else begin
 			Insert #sTmpLevelList (wAgentCodeIn, wLvlAgentCodeIn, wAgentCodeInGrp)
-				Select vs.wAgentCodeIn, vs.wLvlAgentCodeIn, vs.wAgentCodeIn 
-				FROM mAgentLevel vs WITH (NOLOCK)
+				Select vs.wAgentCodeIn, vs.wLvlAgentCodeIn, vs.wAgentCodeIn From mAgentLevel vs
 				Where (wEffectYearMth <= @sYearMth And (wExpireYearMth ='' Or wExpireYearMth >= @sYearMth)) And
 						((@pShowSubLevel = 'N' And wAgentCodeIn = wLvlAgentCodeIn And wLvlAgentCodeIn = @pAgentCodeIn) Or
 						(@pShowSubLevel In ('Y') And wLvlAgentCodeIn = @pAgentCodeIn))
 		end
 	end
-	else BEGIN
-
-		Select sh.wLvlAgentCodeIn
-		INTO #sShareList_IOUWarn
-			From dbo.fnGetLevelList(null, @sYearMth, 'N', 'N') AS sh
-		Where (sh.wLevel = @pShowLevel AND sh.wIsShare = 1 AND sh.wLvlAgentCodeIn = sh.wAgentCodeIn) 
-		    
-		if (@pAgentCodeIn = '') BEGIN
+	else begin
+		if (@pAgentCodeIn = '') begin
 			Insert #sTmpLevelList (wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel) 
-				Select ag.wAgentCodeIn, ag.wLvlAgentCodeIn, ag.wAgentLevel
-				From #sShareList_IOUWarn sh
-				INNER JOIN mAgentLevel ag WITH (NOLOCK) ON ag.wLvlAgentCodeIn = sh.wLvlAgentCodeIn --2018-2-27 R#44694,OP#13401 Bug 借貸提示訊息問題,參考借貸提示順便改了借貸提示(海外/營運)
-				Where (ag.wEffectYearMth <= @sYearMth And (ag.wExpireYearMth='' Or ag.wExpireYearMth >= @sYearMth))
-					AND ((@pShowSubLevel = 'N' And ag.wAgentCodeIn = ag.wLvlAgentCodeIn) Or @pShowSubLevel In ('Y'))
+				Select ag.wAgentCodeIn, ag.wLvlAgentCodeIn, ag.wLevel
+				From dbo.fnGetLevelList(null, @sYearMth, 'N', 'N') AS sh
+				INNER JOIN dbo.fnGetLevelList(null, @sYearMth, 'N', 'N') AS ag --2018-2-27 R#44694,OP#13401 Bug 借貸提示訊息問題,參考借貸提示順便改了借貸提示(海外/營運)
+				ON ag.wLvlAgentCodeIn = sh.wLvlAgentCodeIn
+				Where (sh.wLevel = @pShowLevel AND sh.wIsShare = 1 AND sh.wLvlAgentCodeIn = sh.wAgentCodeIn) And
+						((@pShowSubLevel = 'N' And ag.wAgentCodeIn = ag.wLvlAgentCodeIn) Or 
+						@pShowSubLevel In ('Y'))
 		end
-		else BEGIN
+		else begin
 			Insert #sTmpLevelList (wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel)
-				SELECT ag.wAgentCodeIn, ag.wLvlAgentCodeIn, ag.wAgentLevel 
-				From #sShareList_IOUWarn sh
-				INNER JOIN mAgentLevel ag WITH (NOLOCK) ON ag.wLvlAgentCodeIn = sh.wLvlAgentCodeIn --2018-2-27 R#44694,OP#13401 Bug 借貸提示訊息問題,參考借貸提示順便改了借貸提示(海外/營運)
-				Where (ag.wEffectYearMth <= @sYearMth And (ag.wExpireYearMth='' Or ag.wExpireYearMth >= @sYearMth))
-					AND ((@pShowSubLevel = 'N' And ag.wAgentCodeIn = ag.wLvlAgentCodeIn And ag.wLvlAgentCodeIn = @pAgentCodeIn) Or
+				SELECT ag.wAgentCodeIn, ag.wLvlAgentCodeIn, ag.wLevel 
+				From dbo.fnGetLevelList(null, @sYearMth, 'N', 'N') AS sh
+				INNER JOIN dbo.fnGetLevelList(null, @sYearMth, 'N', 'N') AS ag --2018-2-27 R#44694,OP#13401 Bug 借貸提示訊息問題,參考借貸提示順便改了借貸提示(海外/營運)
+				ON ag.wLvlAgentCodeIn = sh.wLvlAgentCodeIn
+				Where (sh.wLevel = @pShowLevel AND sh.wIsShare = 1 AND sh.wLvlAgentCodeIn = sh.wAgentCodeIn) And
+						((@pShowSubLevel = 'N' And ag.wAgentCodeIn = ag.wLvlAgentCodeIn And ag.wLvlAgentCodeIn = @pAgentCodeIn) Or
 						(@pShowSubLevel In ('Y') And ag.wLvlAgentCodeIn = @pAgentCodeIn))
 		end
 		-- Group all down line agent which is greater than level 4 to level 4 
@@ -401,28 +396,16 @@ BEGIN
 
 	-- Get Return IOU List after the cutoffDate
 
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pDate, '1900-01-01'))
-
-	
-		DECLARE @sTable VARCHAR(50),
-				@sDateTime VARCHAR(20),
-				@sUseArchSpecialIOUTran VARCHAR(1);
-
-		SET @sTable = 'eSpecialIOUTran';
-		SET @sDateTime = ISNULL(@pDate, '1900-01-01');
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchSpecialIOUTran OUTPUT;	--varchar(1)
+	DECLARE @sUseArch VARCHAR(1)
+	SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pDate, '1900-01-01'))
 
 	;WITH cteAllSpecialIOUTran AS (
 		SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCheckOutDateTime, wType FROM dbo.eSpecialIOUTran AS esit WITH (nolock)
 		UNION ALL
-		SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCheckOutDateTime, wType FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArchSpecialIOUTran = 'Y'
+		SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCheckOutDateTime, wType FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArch = 'Y'
 	)
     Insert into #sAfterRtnList
-		Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmountHKD) 
-		FROM cteAllSpecialIOUTran e
+		Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmountHKD) From cteAllSpecialIOUTran e
 			inner join #sTmpLevelList v on v.wAgentCodeIn=e.wAgentCodeIn
 		Where 
 			--Convert(date, e.wCurDateTime) > @pDate
@@ -436,7 +419,7 @@ BEGIN
     ---------------------------------------------------------------------
     if (@pShowOverDue IN ('Y', 'I')) begin
 		-- Find Penalty Record (Penalty can only calculate base on month, can't backward to any date of the month)
-		;WITH cteAllIOUPenalty AS 
+		WITH cteAllIOUPenalty AS 
   	     (
 		    SELECT RowID, wPeriodCodeIn, wAgentCodeIn, wMType FROM dbo.eIOUPenalty AS eip WITH (NOLOCK)
 		    UNION ALL
@@ -458,87 +441,83 @@ BEGIN
 				AND m.wMType = @pMType
 			Group by bs.wPenaltyRID;
 
-		;WITH cteAllIOUPenalty AS 
-  		    (
-			SELECT wAgentCodeIn, RowID, wCurPenalty, wPeriodCodeIn, wCompNo, wIOURid, wActionType, wDisable_Current, wDisable_Permanent, wStatus, wLastSettleDate, wMType 
-			FROM dbo.eIOUPenalty AS eip WITH (NOLOCK)
-			UNION ALL
-			SELECT wAgentCodeIn, RowID, wCurPenalty, wPeriodCodeIn, wCompNo, wIOURid, wActionType, wDisable_Current, wDisable_Permanent, wStatus, wLastSettleDate, wMType 
-			FROM arch.vwIOUPenalty AS vip WITH (NOLOCK)
-		    ),
-		cteAllSpecialIOUTran AS (
-			SELECT RowID, wRefNo, wAgentCodeIn, wAgentCodeInRoll, wType FROM dbo.eSpecialIOUTran AS esit WITH (nolock)
-			UNION ALL
-			SELECT RowID, wRefNo, wAgentCodeIn, wAgentCodeInRoll, wType FROM arch.vwSpecialIOUTran AS vsit WITH (nolock)
-		)			
-		INSERT INTO #sIOUPenaltyList
-		Select ip.RowID as wPenaltyRID, e.wRefNo, 
-				max(CASE WHEN e.wAgentCodeIn is null THEN ip.wAgentCodeIn ELSE e.wAgentCodeIn END) as wAgentCodeIn_IOU,
-				max(CASE WHEN e.wAgentCodeIn is null THEN ip.wAgentCodeIn ELSE 
-						(CASE WHEN isnull(e.wAgentCodeInRoll, '') ='' THEN e.wAgentCodeIn ELSE e.wAgentCodeInRoll END) END) as wAgentCodeIn_ROLL, 
-				ip.wCurPenalty, isnull(SUM(s.wTotSetAmt),0) as wSettleAmt
-		From mSettlePeriod p WITH (NOLOCK)
-			inner Join cteAllIOUPenalty ip on ip.wPeriodCodeIn = p.wPeriodCodeIn				
-			inner Join mAgent ag WITH (NOLOCK) on ag.wAgentCodeIn = ip.wAgentCodeIn
-			inner join mSettlePeriod pg WITH (NOLOCK) on pg.wCompNo=ip.wCompNo --And pg.wCageCodeIn = ip.wCageCodeIn
-			And pg.wYear=@sYear_CutOff And pg.wMonth=@sMonth_CutOff
-			--Left Join @sLineGrpLst g on g.wLineGrp = ag.wLineGrp
-			--Left Join @sLineGrpLst g on g.wLineGrp in (ag.wLineGrp,ag.wViewGrp)
-			LEFT Join @sLineGrpLst g on g.wLineGrp = ag.wLineGrp OR g.wLineGrp =  ag.wViewGrp
-			Left Join #sIOUSettleList s on s.wPenaltyRID = ip.RowID
-			Left Join cteAllSpecialIOUTran e WITH (NOLOCK) on e.RowID = ip.wIOURid
-		Where ip.wActionType = '' and ip.wDisable_Current != 1 And ip.wDisable_Permanent != 1 
-			And (p.wYear < @sYear_CutOff Or (p.wYear = @sYear_CutOff And p.wMonth <= @sMonth_CutOff))
-			And (ip.wStatus = 'O' or ip.wLastSettleDate is null or ip.wLastSettleDate > pg.wEndDate)
-			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
-			AND ip.wMType = @pMType
-			AND e.wType = @pMType
-		Group by ip.RowID, e.wRefNo, ip.wCurPenalty
-		Having (isnull(ip.wCurPenalty,0)- isnull(SUM(s.wTotSetAmt),0))<>0;
+			WITH cteAllIOUPenalty AS 
+  		     (
+			   SELECT wAgentCodeIn, RowID, wCurPenalty, wPeriodCodeIn, wCompNo, wIOURid, wActionType, wDisable_Current, wDisable_Permanent, wStatus, wLastSettleDate, wMType 
+			   FROM dbo.eIOUPenalty AS eip WITH (NOLOCK)
+			   UNION ALL
+			   SELECT wAgentCodeIn, RowID, wCurPenalty, wPeriodCodeIn, wCompNo, wIOURid, wActionType, wDisable_Current, wDisable_Permanent, wStatus, wLastSettleDate, wMType 
+			   FROM arch.vwIOUPenalty AS vip WITH (NOLOCK)
+		     ),
+			cteAllSpecialIOUTran AS (
+				SELECT RowID, wRefNo, wAgentCodeIn, wAgentCodeInRoll, wType FROM dbo.eSpecialIOUTran AS esit WITH (nolock)
+				UNION ALL
+				SELECT RowID, wRefNo, wAgentCodeIn, wAgentCodeInRoll, wType FROM arch.vwSpecialIOUTran AS vsit WITH (nolock)
+			)			
+			INSERT INTO #sIOUPenaltyList
+			Select ip.RowID as wPenaltyRID, e.wRefNo, 
+				   max(CASE WHEN e.wAgentCodeIn is null THEN ip.wAgentCodeIn ELSE e.wAgentCodeIn END) as wAgentCodeIn_IOU,
+				   max(CASE WHEN e.wAgentCodeIn is null THEN ip.wAgentCodeIn ELSE 
+							(CASE WHEN isnull(e.wAgentCodeInRoll, '') ='' THEN e.wAgentCodeIn ELSE e.wAgentCodeInRoll END) END) as wAgentCodeIn_ROLL, 
+				   ip.wCurPenalty, isnull(SUM(s.wTotSetAmt),0) as wSettleAmt
+			From mSettlePeriod p WITH (NOLOCK)
+				inner Join cteAllIOUPenalty ip on ip.wPeriodCodeIn = p.wPeriodCodeIn				
+				inner Join mAgent ag WITH (NOLOCK) on ag.wAgentCodeIn = ip.wAgentCodeIn
+				inner join mSettlePeriod pg WITH (NOLOCK) on pg.wCompNo=ip.wCompNo --And pg.wCageCodeIn = ip.wCageCodeIn
+				And pg.wYear=@sYear_CutOff And pg.wMonth=@sMonth_CutOff
+				--Left Join @sLineGrpLst g on g.wLineGrp = ag.wLineGrp
+				--Left Join @sLineGrpLst g on g.wLineGrp in (ag.wLineGrp,ag.wViewGrp)
+				LEFT Join @sLineGrpLst g on g.wLineGrp = ag.wLineGrp OR g.wLineGrp =  ag.wViewGrp
+				Left Join #sIOUSettleList s on s.wPenaltyRID = ip.RowID
+				Left Join cteAllSpecialIOUTran e WITH (NOLOCK) on e.RowID = ip.wIOURid
+			Where ip.wActionType = '' and ip.wDisable_Current != 1 And ip.wDisable_Permanent != 1 
+				And (p.wYear < @sYear_CutOff Or (p.wYear = @sYear_CutOff And p.wMonth <= @sMonth_CutOff))
+				And (ip.wStatus = 'O' or ip.wLastSettleDate is null or ip.wLastSettleDate > pg.wEndDate)
+				And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
+				AND ip.wMType = @pMType
+				AND e.wType = @pMType
+			Group by ip.RowID, e.wRefNo, ip.wCurPenalty
+			Having (isnull(ip.wCurPenalty,0)- isnull(SUM(s.wTotSetAmt),0))<>0;
 
-		;WITH cteAllIOUPenaltyDtl AS (
-			SELECT i.wPenaltyRID, eipd.wIOURid, eipd.wCurPenalty, eipd.wYearMth
-				FROM #sIOUPenaltyList i
-				INNER JOIN dbo.eIOUPenaltyDtl AS eipd WITH (NOLOCK) ON i.wPenaltyRID = eipd.wPenaltyRID
-				WHERE eipd.wType = 'D' AND eipd.wStatus = 'A'
-			UNION ALL
-			SELECT i.wPenaltyRID, vipd.wIOURid, vipd.wCurPenalty, vipd.wYearMth
-					FROM #sIOUPenaltyList i
-					INNER JOIN arch.vwIOUPenaltyDtl AS vipd WITH (NOLOCK) ON i.wPenaltyRID = vipd.wPenaltyRID
-				WHERE vipd.wType = 'D' AND vipd.wStatus = 'A'
-		)
-		INSERT INTO #sIOUPenaltyDtl
-		Select sd.wPenaltyRID, sd.wIOURid, SUM(sd.wCurPenalty) as wTotPenalty,
-				Sum((CASE WHEN sd.wYearMth = @sYearMth_CutOff THEN sd.wCurPenalty ELSE 0 END)) as wMthPenalty,
-				Max((CASE WHEN sd.wYearMth = @sYearMth_CutOff THEN ss.wMthSetAmt ELSE 0 END)) as wMthSettle
-		From cteAllIOUPenaltyDtl sd
-			Left Join #sIOUSettleList ss on ss.wPenaltyRID = sd.wPenaltyRID
-		Group by sd.wPenaltyRID, sd.wIOURid;
+			WITH cteAllIOUPenaltyDtl AS (
+				 SELECT wIOURid, wCurPenalty, wYearMth, wPenaltyRID, wType, wStatus FROM dbo.eIOUPenaltyDtl AS eipd WITH (NOLOCK)
+				 UNION ALL
+				 SELECT wIOURid, wCurPenalty, wYearMth, wPenaltyRID, wType, wStatus FROM arch.vwIOUPenaltyDtl AS vipd WITH (NOLOCK)
+	   		)
+			INSERT INTO #sIOUPenaltyDtl
+			Select i.wPenaltyRID, sd.wIOURid, SUM(sd.wCurPenalty) as wTotPenalty,
+				   Sum((CASE WHEN sd.wYearMth = @sYearMth_CutOff THEN sd.wCurPenalty ELSE 0 END)) as wMthPenalty,
+				   Max((CASE WHEN sd.wYearMth = @sYearMth_CutOff THEN ss.wMthSetAmt ELSE 0 END)) as wMthSettle
+			From #sIOUPenaltyList i
+				Left join cteAllIOUPenaltyDtl sd on sd.wPenaltyRID = i.wPenaltyRID And sd.wType='D'
+				Left Join #sIOUSettleList ss on ss.wPenaltyRID = i.wPenaltyRID
+			Where sd.wStatus = 'A'
+			Group by i.wPenaltyRID, sd.wIOURid;
 
-		;WITH cteAllIOUPenalty AS 
-		(
-			SELECT wIOURid, RowID, wMType FROM dbo.eIOUPenalty AS eip WITH (NOLOCK)
-			UNION ALL
-			SELECT wIOURid, RowID, wMType FROM arch.vwIOUPenalty AS vip WITH (NOLOCK)
-		)
+	     WITH cteAllIOUPenalty AS 
+  	     (
+		    SELECT wIOURid, RowID, wMType FROM dbo.eIOUPenalty AS eip WITH (NOLOCK)
+		    UNION ALL
+		    SELECT wIOURid, RowID, wMType FROM arch.vwIOUPenalty AS vip WITH (NOLOCK)
+	     )
 		Insert into #sIOUPenalty
-		Select 				
-			(CASE WHEN @pShowSubLevel IN ('Y', 'D') THEN v.wLvlAgentCodeIn ELSE v.wAgentCodeInGrp END) as wAgentCodeIn,
-			v.wAgentCodeInGrp as wDnAgentCodeIn, v.wAgentCodeIn as wDnAgentCodeInOrg,				
-			s.wIOURid, i.wRefNo, 
-			sum((CASE WHEN (@pShowSubLevel IN ('Y', 'D') or (@pShowSubLevel = 'N' And i.wAgentCodeIn_IOU=i.wAgentCodeIn_ROLL)) THEN
-					ISNULL(i.wCurPenalty,0) - ISNULL(i.wSettleAmt,0) ELSE 0 END))/@sBase as wDnTotPenalty,
-			sum((CASE WHEN (@pShowSubLevel IN ('Y', 'D') or (@pShowSubLevel = 'N' And i.wAgentCodeIn_IOU=i.wAgentCodeIn_ROLL)) THEN
-					ISNULL(sd.wMthPenalty,0)-ISNULL(sd.wMthSettle,0) ELSE 0 END))/@sBase as wDnMthPenalty
-		From #sIOUPenaltyList i
-			inner Join cteAllIOUPenalty s on s.RowID = i.wPenaltyRID
-			Left Join #sIOUPenaltyDtl sd on sd.wPenaltyRID = s.RowID
-			inner join #sTmpLevelList v on v.wAgentCodeIn= i.wAgentCodeIn_IOU
-		Where (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
-			And s.wMType = @pMType
-		Group by
-			(CASE WHEN @pShowSubLevel IN ('Y', 'D') THEN v.wLvlAgentCodeIn ELSE v.wAgentCodeInGrp END),
-			v.wAgentCodeInGrp, v.wAgentCodeIn, s.wIOURid, i.wRefNo		
+			Select 				
+				(CASE WHEN @pShowSubLevel IN ('Y', 'D') THEN v.wLvlAgentCodeIn ELSE v.wAgentCodeInGrp END) as wAgentCodeIn,
+				v.wAgentCodeInGrp as wDnAgentCodeIn, v.wAgentCodeIn as wDnAgentCodeInOrg,				
+				s.wIOURid, i.wRefNo, 
+				sum((CASE WHEN (@pShowSubLevel IN ('Y', 'D') or (@pShowSubLevel = 'N' And i.wAgentCodeIn_IOU=i.wAgentCodeIn_ROLL)) THEN
+						ISNULL(i.wCurPenalty,0) - ISNULL(i.wSettleAmt,0) ELSE 0 END))/@sBase as wDnTotPenalty,
+				sum((CASE WHEN (@pShowSubLevel IN ('Y', 'D') or (@pShowSubLevel = 'N' And i.wAgentCodeIn_IOU=i.wAgentCodeIn_ROLL)) THEN
+						ISNULL(sd.wMthPenalty,0)-ISNULL(sd.wMthSettle,0) ELSE 0 END))/@sBase as wDnMthPenalty
+			From #sIOUPenaltyList i
+				inner Join cteAllIOUPenalty s on s.RowID = i.wPenaltyRID
+				Left Join #sIOUPenaltyDtl sd on sd.wPenaltyRID = s.RowID
+				inner join #sTmpLevelList v on v.wAgentCodeIn= i.wAgentCodeIn_IOU
+			Where (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
+				And s.wMType = @pMType
+			Group by
+				(CASE WHEN @pShowSubLevel IN ('Y', 'D') THEN v.wLvlAgentCodeIn ELSE v.wAgentCodeInGrp END),
+				v.wAgentCodeInGrp, v.wAgentCodeIn, s.wIOURid, i.wRefNo		
 --Select * from #sIOUPenalty Order by wIOURid, wRefNo; return; 
 
 		-- Find Daily Penalty if show downline
@@ -840,7 +819,7 @@ BEGIN
 		FROM dbo.eSpecialIOUTran AS esit WITH (nolock)
 		UNION ALL
 		SELECT RowID, wTranType, wRefNo, wAgentCodeIn, wAmountHKD, wCurrCode, wCheckOutDateTime, wType  
-		FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArchSpecialIOUTran = 'Y'
+		FROM arch.vwSpecialIOUTran AS vsit WITH (nolock) WHERE @sUseArch = 'Y'
 	)
     Insert into #sAfterRtnList_MC(wTranType,wRefNo,wAgentCodeIn,wAfterSettleAmt,wCurrCode)
 		Select replace(e.wTranType, 'R', 'O'), e.wRefNo, e.wAgentCodeIn, sum(e.wAmountHKD),wCurrCode From cteAllSpecialIOUTran e
@@ -2393,8 +2372,6 @@ BEGIN
 		DROP TABLE #sIOUPenaltyDtl
 	IF OBJECT_ID('tempdb..#sAllCapitalTran') IS NOT NULL
 		DROP TABLE #sAllCapitalTran;
-	IF OBJECT_ID('tempdb..#sShareList_IOUWarn') IS NOT NULL
-		DROP TABLE #sShareList_IOUWarn;
 END
 
 

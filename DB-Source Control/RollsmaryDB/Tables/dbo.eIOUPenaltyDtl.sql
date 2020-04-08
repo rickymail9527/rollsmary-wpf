@@ -14,7 +14,7 @@ CREATE TABLE [dbo].[eIOUPenaltyDtl]
 [wRemainAmt] [numeric] (18, 4) NULL,
 [wStatus] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eIOUPenal__wUpdD__668B1DEE] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eIOUPenal__wUpdD__4D6C0117] DEFAULT ([dbo].[fnUTC8Now]()),
 [wType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wMType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -24,17 +24,17 @@ CREATE TABLE [dbo].[eIOUPenaltyDtl]
 [wCurPenaltyHKD] [numeric] (18, 4) NULL,
 [wRemainAmtHKD] [numeric] (18, 4) NULL,
 [wCurPenaltyRtn] [numeric] (18, 4) NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
 )
 GO
-ALTER TABLE [dbo].[eIOUPenaltyDtl] ADD CONSTRAINT [PK_eIOUPenaltyDtl] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+ALTER TABLE [dbo].[eIOUPenaltyDtl] ADD CONSTRAINT [PK_eIOUPenaltyDtl] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eIOUPenaltyDtl02] ON [dbo].[eIOUPenaltyDtl] ([wPenaltyRID], [wStatus], [wType]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eIOUPenaltyDtl03] ON [dbo].[eIOUPenaltyDtl] ([wStatus], [wType]) INCLUDE ([wCurPenaltyHKD], [wIOURid], [wPenaltyRID], [wYearMth]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eIOUPenaltyDtl01] ON [dbo].[eIOUPenaltyDtl] ([wStatus], [wType], [wMType], [wYearMth]) INCLUDE ([wBFRemain], [wCurPenalty], [wPenaltyDays], [wPenaltyRate], [wPenaltyRID], [wRemainAmt], [wRtnAmt], [wRtnDate]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eIOUPenaltyDtl01] ON [dbo].[eIOUPenaltyDtl] ([wStatus], [wType], [wMType], [wYearMth]) INCLUDE ([wBFRemain], [wCurPenalty], [wPenaltyDays], [wPenaltyRate], [wPenaltyRID], [wRemainAmt], [wRtnAmt], [wRtnDate]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

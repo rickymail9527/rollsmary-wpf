@@ -212,3 +212,5 @@ AS
 
    
 GO
+GRANT EXECUTE ON  [apiGet].[CEN_GetIOUResyncJsonStr] TO [ITUserSU]
+GO

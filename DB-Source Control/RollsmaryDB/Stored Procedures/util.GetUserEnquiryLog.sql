@@ -278,3 +278,5 @@ ExitSP:
 	
 END
 GO
+GRANT EXECUTE ON  [util].[GetUserEnquiryLog] TO [ITUserSU]
+GO

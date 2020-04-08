@@ -21,6 +21,4 @@ WHERE mctl.wOperateType = 'CAGE'
 		OR mctl.wType = 'BUYCHIPONCE'
 		)
 
-
-
 GO

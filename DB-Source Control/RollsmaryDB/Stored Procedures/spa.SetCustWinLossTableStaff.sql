@@ -345,13 +345,14 @@ BEGIN
 								ROOT('DataSet')		
 			)			
 
-			EXEC spa.SetCustWinLossTranLog 
-				@pXML = @sXMLStr, -- xml
-				@pActionType = 'I', -- char(1)
-				@pMainCompNo = @pMainCompNo, -- int
-				@pNonceToken = @pNonceToken, -- varchar(64)
-				@pErrCode = @pErrCode OUTPUT, -- int
-				@pErrMsg =   @pErrMsg OUTPUT -- nvarchar(200)
+			-- temp off
+			--EXEC spa.SetCustWinLossTranLog 
+			--	@pXML = @sXMLStr, -- xml
+			--	@pActionType = 'I', -- char(1)
+			--	@pMainCompNo = @pMainCompNo, -- int
+			--	@pNonceToken = @pNonceToken, -- varchar(64)
+			--	@pErrCode = @pErrCode OUTPUT, -- int
+			--	@pErrMsg =   @pErrMsg OUTPUT -- nvarchar(200)
 		
 		---Task #35630 增加日誌log	----end
 

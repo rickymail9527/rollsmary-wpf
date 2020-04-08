@@ -41,9 +41,9 @@ CREATE TABLE [dbo].[eAgentCommDrinkDtl]
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentCommDrinkDtl_wCageCodeIn] DEFAULT (''),
 [wCommSettleCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eAgentCommDrinkDtl_wCommSettleCurrCode] DEFAULT (''),
 [wCommSettle] [numeric] (18, 4) NULL CONSTRAINT [DF_eAgentCommDrinkDtl_wCommSettle] DEFAULT ((0))
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eAgentCommDrinkDtl] ADD CONSTRAINT [eAgentCommDrinkDtl_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eAgentCommDrinkDtl] ADD CONSTRAINT [PK_eAgentCommDrinkDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eAgentCommDrinkDtl01] ON [dbo].[eAgentCommDrinkDtl] ([wAgentCodeIn], [wYearMth]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eAgentCommDrinkDtl01] ON [dbo].[eAgentCommDrinkDtl] ([wAgentCodeIn], [wYearMth]) ON [OLTP_IFG]
 GO

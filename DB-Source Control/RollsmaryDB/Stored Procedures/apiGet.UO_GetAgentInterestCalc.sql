@@ -66,7 +66,7 @@ BEGIN
 	ELSE
 	BEGIN
 		--SELECT @sInterest = (@pIOUAmt * power((1 + @sPenaltyRate/100),@sExpiredDay)) - @pIOUAmt			-- 複式計算
-		SELECT @sInterest = @pIOUAmt *  (@sPenaltyRate/100) * @sExpiredDay			
+		SELECT @sInterest = @pIOUAmt *  ( @sPenaltyRate/100) * @sExpiredDay			
 	END
 
 	SELECT round(@sInterest,0) AS wInterest
@@ -74,4 +74,6 @@ BEGIN
 
 
 END
+GO
+GRANT EXECUTE ON  [apiGet].[UO_GetAgentInterestCalc] TO [ITUserSU]
 GO

@@ -13,7 +13,6 @@ CREATE PROCEDURE [spq].[GetTableDtl_ByTableCodeIn]
 	@pPageNum INT = 1
 AS
 BEGIN
-
 	WITH cteView
 	AS (
 		(
@@ -102,28 +101,7 @@ BEGIN
 		SELECT wRecordCount = COUNT(*)
 		FROM tResult
 		)
-	SELECT tResult.wType,
-           tResult.wRoomCName,
-           tResult.wTableCName,
-           tResult.RowID,
-           tResult.wCompNo,
-           tResult.wCustName,
-           tResult.wBookDateTime,
-           tResult.wTableCodeIn,
-           tResult.wStatus,
-           tResult.wInDateTime,
-           tResult.wRemark,
-           tResult.wCurrCode,
-           tResult.wFxRate,
-           tResult.wAgentCodeIn,
-           tResult.wAgentCode,
-           tResult.wAgentCName,
-           tResult.wAgentCode_Display,
-           tResult.wCurDateTime,
-           tResult.wUpdBy,
-           tResult.wUpdDt,
-           tResult.wGameRid,
-           tResult.wGameCName,
+	SELECT tResult.*,
 		wRecordCount
 	FROM tResult,
 		tCount
@@ -132,6 +110,4 @@ BEGIN
 
 	FETCH NEXT @pPageSize ROWS ONLY;
 END
-
-
 GO

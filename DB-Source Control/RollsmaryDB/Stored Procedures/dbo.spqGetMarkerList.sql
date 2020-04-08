@@ -203,7 +203,7 @@ BEGIN
 		Where 
 			--(wDate > @pDate or (wDate = @pDate and wShift > @pShift))
 			Convert(date, e.wCurDateTime) > @pCutOffDate
-			And e.wTranType IN ('SR','IR','CIR','PR') 
+			And e.wTranType IN ('SR','IR','CIR') 
 			And (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 			And (@pType ='' Or e.wIOUType = @pType)
 		Group by e.wTranType, e.wRefNo, e.wAgentCodeIn, wCurrCode
@@ -265,7 +265,7 @@ BEGIN
     WHERE
 		(@pCompNo = '' OR iou.wCompNo In (Select wCompNo From @sCompList))
     AND
-		iou.wTranType in ('SO', 'IO', 'CIO','PO')
+		iou.wTranType in ('SO', 'IO', 'CIO')
 	AND
     	(iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) > @pCutOffDate)
     AND
@@ -281,7 +281,7 @@ BEGIN
 		(case when @pShowOverDueOnly = 'N' then 
 			((datediff(day, CONVERT(date, iou.wCurDateTime), @pCutOffDate)+1-iou.wCreditDay) -1) 
 		 else 0 end))
-	And	(iou.wTranType In ('IO','CIO','PO') or  
+	And	(iou.wTranType In ('IO','CIO') or  
 			(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)	
 	AND
 		Convert(date, iou.wCurDateTime) <= @pCutOffDate	
@@ -402,7 +402,6 @@ BEGIN
 		DROP TABLE #MarkerList
 
 END
-
 
 
 

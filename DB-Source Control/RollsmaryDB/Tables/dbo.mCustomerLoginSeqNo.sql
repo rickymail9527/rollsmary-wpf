@@ -4,7 +4,7 @@ CREATE TABLE [dbo].[mCustomerLoginSeqNo]
 [wSeqNo] [int] NULL,
 [wCustomerRid] [bigint] NOT NULL CONSTRAINT [DF_mCustomerLoginSeqNo_wCustomerRid] DEFAULT ((0)),
 [wTelbAcctVer] [int] NOT NULL CONSTRAINT [DF_mCustomerLoginSeqNo_wTelbAcctVer] DEFAULT ((0))
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mCustomerLoginSeqNo] ADD CONSTRAINT [PK_mCustomerLoginSeqNo_1] PRIMARY KEY CLUSTERED  ([wAgentCodeIn], [wCustomerRid], [wTelbAcctVer]) ON [PRIMARY]
+ALTER TABLE [dbo].[mCustomerLoginSeqNo] ADD CONSTRAINT [PK_mCustomerLoginSeqNo_1] PRIMARY KEY CLUSTERED  ([wAgentCodeIn], [wCustomerRid], [wTelbAcctVer]) ON [OLTP_DFG]
 GO

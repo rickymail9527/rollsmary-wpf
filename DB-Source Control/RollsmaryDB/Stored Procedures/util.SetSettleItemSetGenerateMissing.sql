@@ -127,16 +127,16 @@ BEGIN
     FROM #sTmpRollData strd;
 
     -- Update BX to A Chip
-    UPDATE strd
-    SET
-	   strd.wChipCode = mc.wSecretPlayGrpChip,
-	   strd.wShowType = ''
-    FROM #sTmpRollData strd
-	INNER JOIN dbo.mChip mc
-		ON mc.wCompNo = strd.wCompNo
-		AND mc.wCageCodeIn = strd.wCageCodeIn
-		AND mc.wChipCode = strd.wChipCode    
-    WHERE strd.wShowType = 'BX';
+ --   UPDATE strd
+ --   SET
+	--   strd.wChipCode = mc.wSecretPlayGrpChip,
+	--   strd.wShowType = ''
+ --   FROM #sTmpRollData strd
+	--INNER JOIN dbo.mChip mc
+	--	ON mc.wCompNo = strd.wCompNo
+	--	AND mc.wCageCodeIn = strd.wCageCodeIn
+	--	AND mc.wChipCode = strd.wChipCode    
+ --   WHERE strd.wShowType = 'BX';
     WITH cteCurrSettleItemList AS
     (
 	   SELECT DISTINCT

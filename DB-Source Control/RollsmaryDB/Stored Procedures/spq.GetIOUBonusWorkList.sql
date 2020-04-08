@@ -3,6 +3,13 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetIOUBonusWorkList] (
+/*
+ 版面: 月結貸款配置管理
+
+ 2019-04-30 E城碼特別Handle BE A數 B數 包不包偷食
+ (因爲Local有人改了, 未上UAT&Live, 而這Part今天要上Live,所以直接在UAT改,未Sync回Local)
+
+*/
 	-- exec [spq].[GetIOUBonusWorkList] '','',3,null,null, 'F151299', null,1,99999
 	@pLineGrp NVARCHAR(10),
 	@pStatus VARCHAR(2),
@@ -159,20 +166,21 @@ PRINT '#02:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		eIOUBonus - Status 'A'[未處理]
 	*/
 
-
-
+	--2019-04-30 E城碼特別Handle BE A數 B數 包不包偷食
+	SELECT tt.AdmissionID
+	INTO #TelebetTranAPlayBEX --取得開數 Agent wRatio =0, 有B數單爲偷食
+	FROM SUNERP.dbo.TelebetTran tt
+	INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti ON ttpti.AdmissionID = tt.AdmissionID AND ttpti.PlayType = 'BPLAY'
+	INNER JOIN dbo.eBPlayTran ebpt ON ebpt.wRefNo = ttpti.RefNo
+	INNER JOIN dbo.eBPlayTranAgent ebpta ON ebpta.wBPlayTranRID = ebpt.RowID AND ebpta.wAgentCodeIn = tt.AgentCodeIn
+	WHERE ebpta.wRatio = 0
+	GROUP BY tt.AdmissionID;
+	
 
 	;WITH cteAllIOUBonus AS (
 		SELECT wRollTranNo, wStatus FROM dbo.eIOUBonus AS eib
 		UNION ALL
 		SELECT wRollTranNo, wStatus FROM arch.vwIOUBonus AS vib
-	),cteROllTranDtl AS(
-		SELECT DISTINCT ertd.wTranNo,
-						ertdi.wIOURefNo,
-						ertd.wYear,
-						ertd.wMonth 
-				FROM eROllTranDtl ertd
-				LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
 	)
 	INSERT INTO #sRollingRowId
 	-- 一條龍
@@ -190,6 +198,7 @@ PRINT '#02:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	INNER JOIN eRollingCentreDtl dtliou
 		ON dtl.wBatchGuid = dtliou.wBatchGuid
 		AND dtliou.wType = 'EIOU'
+	LEFT JOIN #TelebetTranAPlayBEX ttab ON rt.wTelbSessionID = ttab.AdmissionID --2019-04-30 E城碼特別Handle BE A數 B數 包不包偷食
 	WHERE a.wLineGrp NOT IN (
 			SELECT DISTINCT wLineGrp
 			FROM dbo.mCompanyLineGrp
@@ -211,7 +220,9 @@ PRINT '#02:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 				)
 			)
 		AND rtd.wYear + rtd.wMonth >= @sFromAccountYearMonth
-		AND ISNULL(rt.wShowType, '') IN ('', 'BX','E')
+		--2019-04-30 E城碼特別Handle BE A數 B數 包不包偷食(原本是A數,所以只需要A數 BE 包偷食)
+		AND (ISNULL(rt.wShowType, '') IN ('', 'BX','E') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL)) 
+		--AND ISNULL(rt.wShowType, '') IN ('', 'BX','E')
 	GROUP BY rt.RowId, 
 		rt.wTranNo,
 		rt.wAgentCodeIn
@@ -222,10 +233,11 @@ PRINT '#02:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		rt.wTranNo,
 		rt.wAgentCodeIn
 	FROM dbo.eRollTran AS rt WITH (NOLOCK)
-	INNER JOIN cteROllTranDtl AS rtd WITH (NOLOCK)
+	INNER JOIN dbo.eROllTranDtl AS rtd WITH (NOLOCK)
 		ON rt.wTranNo = rtd.wTranNo
 	INNER JOIN dbo.mAgent AS a
 		ON a.wAgentCodeIn = rt.wAgentCodeIn
+	LEFT JOIN #TelebetTranAPlayBEX ttab ON rt.wTelbSessionID = ttab.AdmissionID --2019-04-30 E城碼特別Handle BE A數 B數 包不包偷食
 	WHERE a.wLineGrp NOT IN (
 			SELECT DISTINCT wLineGrp
 			FROM dbo.mCompanyLineGrp
@@ -248,7 +260,9 @@ PRINT '#02:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 				)
 			)
 		AND rtd.wYear + rtd.wMonth >= @sFromAccountYearMonth
-		AND ISNULL(rt.wShowType, '') IN ('', 'BX','E')
+		--2019-04-30 E城碼特別Handle BE A數 B數 包不包偷食(原本是A數,所以只需要A數 BE 包偷食)
+		AND (ISNULL(rt.wShowType, '') IN ('', 'BX','E') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL)) 
+		--AND ISNULL(rt.wShowType, '') IN ('', 'BX','E')
 	GROUP BY rt.RowId, 
 		rt.wTranNo,
 		rt.wAgentCodeIn
@@ -261,12 +275,15 @@ PRINT '#02:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	FROM cteAllIOUBonus AS iouB
 	INNER JOIN dbo.eRollTran AS rt WITH (NOLOCK)
 		ON iouB.wRollTranNo = rt.RowID
+	LEFT JOIN #TelebetTranAPlayBEX ttab ON rt.wTelbSessionID = ttab.AdmissionID --2019-04-30 E城碼特別Handle BE A數 B數 包不包偷食
 	WHERE 
 		(ISNULL(@pStatus, '') = ''
 		 OR ISNULL(iouB.wStatus, 'A') = @pStatus
 		 )			
 		AND iouB.wStatus != 'A'
-		AND ISNULL(rt.wShowType, '') IN ('', 'BX','E');
+		--2019-04-30 E城碼特別Handle BE A數 B數 包不包偷食(原本是A數,所以只需要A數 BE 包偷食)
+		AND (ISNULL(rt.wShowType, '') IN ('', 'BX','E') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL)) 
+		--AND ISNULL(rt.wShowType, '') IN ('', 'BX','E');
 
 	---
 	--Select * from #sRollingRowId
@@ -279,51 +296,10 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 
 
 	
-	Select rtd.RowID,
-           rtd.wCompNo,
-           rtd.wCageCodeIn,
-           rtd.wTranNo,
-           rtd.wSeqNo,
-           rtd.wDate,
-           rtd.wShift,
-           rtd.wPeriodCodeIn,
-           rtd.wRollDateTime,
-           rtd.wCashType,
-           rtd.wRolling,
-           rtd.wDailyBal,
-           rtd.wMthBal,
-           rtd.wRemark,
-           rtd.wSetType,
-           rtd.wUpdBy,
-           rtd.wUpdDt,
-           rtd.wPrtPage,
-           rtd.wPrtRow,
-           rtd.wRollTranBal,
-           ertdi.wIOURefNo,
-           rtd.wSettleInstantTranNo,
-           rtd.wYear,
-           rtd.wMonth,
-           rtd.wAgentCodeIn,
-           rtd.wCageDailyBal,
-           rtd.wCageMthBal,
-           rtd.wCurrCode,
-           rtd.wFxRate,
-           rtd.wIsMthInterestRoll,
-           rtd.wIsLocalCapital,
-           rtd.wAuthBy,
-           rtd.wFxRateChip,
-           rtd.wRollingHKD,
-           rtd.wTelbSessionID,
-           rtd.wRollSource,
-           rtd.wGuid,
-           rtd.wArchive,
-           rtd.wSettleCurrCode,
-           rtd.wSettleInstantRefNo,
-           rtd.wPlaceUpdBy
+	Select rtd.*
 	INTO #sRollTranDtl
 	FROM #sRollingRowId x
 	INNER JOIN dbo.eRollTranDtl rtd WITH (NOLOCK)
-	LEFT JOIN dbo.eRollTranDtlIOU ertdi ON rtd.RowID=ertdi.wReferRID
 		ON x.wTranNo = rtd.wTranNo
 
 	------
@@ -346,7 +322,7 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		  UNION ALL
 		  SELECT RowID, wAmount, wTotSetAmt, wRefNo, wTranType FROM arch.vwIOUTran AS vit WITH (NOLOCK)
 	), cteRollingIOU AS (
-		SELECT ri.*, ISNULL(rdiou.wRefNo, ertdi.wIOURefNo) AS wIOURefNo 
+		SELECT ri.*, ISNULL(rdiou.wRefNo, dtl.wIOURefNo) AS wIOURefNo 
 		FROM #sRollingRowId ri
 		LEFT JOIN dbo.eRollingCentreDtl rd
 		ON ri.wTranNo = rd.wRefNo
@@ -354,10 +330,9 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		LEFT JOIN dbo.eRollingCentreDtl rdiou
 		ON rd.wBatchGuid = rdiou.wBatchGuid
 		AND rdiou.wType = 'EIOU'
-	--	LEFT JOIN dbo.eRollTranDtl dtl
-	--	ON ri.wTranNo = dtl.wTranNo	AND ISNULL(dtl.wIOURefNo, '') != ''
-        LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wTranNo=ri.wTranNo
-	
+		LEFT JOIN dbo.eRollTranDtl dtl
+		ON ri.wTranNo = dtl.wTranNo
+		AND ISNULL(dtl.wIOURefNo, '') != ''
 	), cteRollingIOUGrp AS (
 		SELECT iou.wAgentCodeIn,
                iou.wTranNo,
@@ -391,7 +366,7 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 			GROUP BY ct.wIOURefNo
 			) AS ct
 			ON ct.wIOURefNo = iou.wRefNo
-		WHERE iou.wTranType IN ('SO', 'IO', 'CIO','PO')
+		WHERE iou.wTranType IN ('SO', 'IO', 'CIO')
 		GROUP BY rtd.wTranNo
 		),
      cteAllRollTranDtlRatio AS (
@@ -497,6 +472,7 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		ON rt.wCompNo = c.wCompNo
 	LEFT OUTER JOIN dbo.mCage AS mc WITH (NOLOCK)
 		ON rt.wCageCodeIn = mc.wCageCodeIn	
+	LEFT JOIN #TelebetTranAPlayBEX ttab ON rt.wTelbSessionID = ttab.AdmissionID --2019-04-30 E城碼特別Handle BE A數 B數 包不包偷食
 	WHERE (
 			ISNULL(@pLineGrp, '') = ''
 			OR ar.wLineGrp = @pLineGrp
@@ -512,7 +488,9 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 			OR (ISNULL(rtr.wRollS, 0) + ISNULL(rtr.wRollI, 0) + ISNULL(rtr.wRollCI, 0) >= 25000000
 				)
 			)
-		AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E')
+		--2019-04-30 E城碼特別Handle BE A數 B數 包不包偷食(原本是A數,所以只需要A數 BE 包偷食)
+		AND (ISNULL(rt.wShowType, '') IN ('', 'BX','E') OR (rt.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL)) 
+		--AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E')
 		AND (
 			rt.wAgentCodeIn = @pAgentCodeIn
 			OR ISNULL(@pAgentCodeIn, '') = ''
@@ -982,8 +960,9 @@ exitsp:
 	IF OBJECT_ID('tempdb..#sSettleRateList') IS NOT NULL
 		DROP TABLE #sSettleRateList
 
+	IF OBJECT_ID('tempdb..#TelebetTranAPlayBEX') IS NOT NULL
+		DROP TABLE #TelebetTranAPlayBEX;
+
 END
-
-
 
 GO

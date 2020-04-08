@@ -13,7 +13,8 @@ CREATE PROCEDURE [test].[SetTelebetExchange] (
 	@pAuthBy BIGINT,
 	@pTryRun CHAR(1) = 'Y',
 	@pErrCode INT = 0 OUTPUT,
-	@pErrMsg NVARCHAR(200) OUTPUT
+	@pErrMsg NVARCHAR(200) OUTPUT,
+	@pGuid VARCHAR(30) OUTPUT
 	)
 AS
 BEGIN
@@ -59,8 +60,8 @@ BEGIN
 			 wPrtPage INT
 			);
 	--SELECT * FROM  @Result	RETURN
-
-	Create table #sCurrList
+	
+	Create table #sCurrList_Telebet
 	(	
 		wCurr varchar(3),
 		wCName nvarchar(20),
@@ -70,7 +71,20 @@ BEGIN
 		wToCurr varchar(3)		
 	);
 
-	Insert into #sCurrList (wCurr, wCName, wEName, wFxRate, wFxRateDivide, wToCurr)
+	CREATE TABLE #sSetTelebetExchange_BPlayResult 
+	(
+		RowID INT,
+		wTranType VARCHAR(2),
+		wAgentCodeIn VARCHAR(14),
+		wCashChip NUMERIC(18, 9),
+		wRemark NVARCHAR(1000),
+		wAgentCode NVARCHAR(20),
+		wCName NVARCHAR(30),
+		wCurrCode VARCHAR(3),
+		wGUID VARCHAR(30)
+	)
+
+	Insert into #sCurrList_Telebet (wCurr, wCName, wEName, wFxRate, wFxRateDivide, wToCurr)
 	EXEC dbo.spqGetCurrList '', 'HKD', '', '';	
 
 	DECLARE @sThisTableName VARCHAR(50) = 'eTelebetTran', -- For RowID
@@ -79,9 +93,22 @@ BEGIN
 		@sRunCnt INT = 0,
 		@sGUID VARCHAR(30) = dbo.fnGetGuid(@pMainCompNo,'TBE'),
 		@sPROPSAgentCodeIn VARCHAR(14) = '',
+		@sAgentCodeIn_A VARCHAR(14) = '',
+		@sAgentCodeIn_B VARCHAR(14) = '',
+		@sTransferAgentCodeIn VARCHAR(14) = '',
 		@sCustomerRID BIGINT,
 		@sCustomerCName NVARCHAR(50),
-		@sXMLStr NVARCHAR(MAX) = ''
+		@sXMLStr NVARCHAR(MAX) = '',
+		@sBPlayRefNo VARCHAR(20) = '',
+		@sBPlayTranRID BIGINT,
+		@sBPlayCompNo INT,
+		@sBPlayCageCodeIn VARCHAR(14),
+		@sBPlayResultXml XML,
+		@sDocHandle	INT,
+		@sRatio NUMERIC(18,4) = 0,
+		@sSessionIDRemark NVARCHAR(30) = N' [入場編號:' + CAST(@pSessionID AS NVARCHAR(10)) + ']'
+
+	--DECLARE @sIsNewFlow VARCHAR(1) = 'N'
 
 	SET @sBeginTranCount = @@trancount;
 
@@ -91,47 +118,147 @@ BEGIN
 	BEGIN TRY
 	
 		SELECT @sPROPSAgentCodeIn = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'PROPS_CHIP_ACCT'
-
-		SELECT @sCustomerRID = tt.wCustomerRid 
-		,@sCustomerCName = mc.wCustCName
-		FROM eTelebetTran tt 
+		SELECT @sAgentCodeIn_A = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'EASYBET_STORE_CARD'
+		SELECT @sAgentCodeIn_B = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'EASYBET_B_STORE_CARD'
+		
+		SELECT @sCustomerRID = tt.wCustomerRid,
+			@sCustomerCName = mc.wCustCName,
+			@sRatio = (1 - (tt.wRatio/ 100))
+		FROM eTelebetTran tt
 		INNER JOIN dbo.mCustomer mc
-		ON tt.wCustomerRid = mc.RowID
+			ON tt.wCustomerRid = mc.RowID
 		WHERE tt.wSessionID = @pSessionID
 
 		IF (SELECT ett.wSysStage
 		  FROM dbo.eTelebetTran ett
 		  WHERE ett.wSessionID = @pSessionID
-		  ) <> '8'
+		  ) <> '208'
 		BEGIN
 			SET @pErrCode = 001
 			SET @pErrMsg = N'記錄未離場 或 已交易'
 			RETURN;
 		END
 
+		--IF (SELECT COUNT(1) FROM dbo.eTelebetTran ett INNER JOIN dbo.eTelebetTranDtl ettd ON ettd.wTelebetTranRid = ett.RowID WHERE ett.wSessionID = @pSessionID AND ettd.wHoldRefNo <> '') = 0
+		--BEGIN 
+		--	SET @sIsNewFlow = 'Y'
+		--END
+
+		BEGIN --Check Bplay
+			SELECT TOP 1 @sBPlayRefNo = wBPlayRefNo
+			FROM eTelebetTran ett
+			INNER JOIN eTelebetTranDtl etd
+				ON ett.RowID = etd.wTelebetTranRid
+			WHERE ett.wSessionID = @pSessionID
+				AND etd.wType = 'FUND_IN'
+				AND etd.wBPlayRefNo <> ''
+
+			SELECT @sBPlayTranRID = RowID, @sBPlayCompNo = ebpt.wCompNo, @sBPlayCageCodeIn = ebpt.wCageCodeIn FROM dbo.eBPlayTran ebpt WHERE ebpt.wRefNo = @sBPlayRefNo
+		END
+
+		BEGIN --Assign Transfer AgentCodeIn
+			IF @sBPlayTranRID IS NOT NULL AND ISNULL(@sBPlayRefNo,'') != ''
+			BEGIN --B數 (舊Flow)
+				SET @sTransferAgentCodeIn = @sPROPSAgentCodeIn
+			END
+			ELSE 
+			BEGIN --(新Flow)
+				IF (@sRatio = 1) --0佔
+				BEGIN
+					SET @sTransferAgentCodeIn = @sAgentCodeIn_A
+				END
+				ELSE --有佔成
+				BEGIN
+					SET @sTransferAgentCodeIn = @sAgentCodeIn_B
+				END
+			END			
+		END
 
 		BEGIN -- Cal Result
-			--Hold Amt
-			SELECT ROW_NUMBER() OVER (ORDER BY ect.wCurDateTime) AS wRunID, ect.wCompNo,ect.wCageCodeIn,ect.wCounter,ect.wAgentCodeIn,ettd.wHoldRefNo ,ect.wAmount AS wHoldAmt, ect.wCurrCode
-			INTO #sTeleBetHoldData
-			FROM dbo.eTelebetTran ett
-			INNER JOIN dbo.eTelebetTranDtl ettd
-			ON ett.RowID = ettd.wTelebetTranRid
-			INNER JOIN dbo.eCapitalTran ect 
-			ON ect.wType = 'H'
-			AND ISNULL(ettd.wHoldRefNo,'') = ect.wRefNo
-			AND ect.wTranType = 'CS'
-			AND ect.wStatus = 'O'
-			WHERE ett.wSessionID = @pSessionID
+			--IF (@sIsNewFlow = 'Y')
+			--BEGIN
 
+				-- Floating point overflow
+				SELECT ettco.wCompNo,
+					ettco.wCageCodeIn,
+					CASE WHEN (
+					(SUM(ettco.wFundInAmt - ettco.wWithdrawal_Capital) * @sRatio)
+					+
+					(SUM(ettco.wWinLoss - ettco.wWithdrawal_Win) * @sRatio)
+					-
+					CAST(FLOOR(SUM(ettco.wFundInAmt - ettco.wWithdrawal_Capital) * @sRatio) AS NUMERIC(18, 4))
+					-
+					CAST(FLOOR(SUM(ettco.wWinLoss - ettco.wWithdrawal_Win) * @sRatio) AS NUMERIC(18, 4))
+					) >= 1 THEN 1 ELSE 0 END AS wOverFlowPoint
+				INTO #sTeleBetOverFlowPointData
+				FROM dbo.eTelebetTranCheckOut ettco
+				INNER JOIN dbo.eTelebetTran ett
+					ON ett.wSessionID = ettco.wSessionID
+				WHERE ettco.wSessionID = @pSessionID
+					AND ettco.wIsExit = 'N'
+				GROUP BY ettco.wCompNo,
+					ettco.wCageCodeIn
+
+				--Capital Amount
+				;WITH cteCheckOutData AS (
+					SELECT ettco.wCompNo,
+						ettco.wCageCodeIn,
+						ett.wAgentCodeIn,
+						ett.wCurrCode,
+						FLOOR(SUM(ettco.wFundInAmt - ettco.wWithdrawal_Capital) * @sRatio) AS wCapitalAmt
+					FROM dbo.eTelebetTranCheckOut ettco
+					INNER JOIN dbo.eTelebetTran ett
+						ON ett.wSessionID = ettco.wSessionID
+					WHERE ettco.wSessionID = @pSessionID
+						AND ettco.wIsExit = 'N'
+					GROUP BY ettco.wCompNo,
+						ettco.wCageCodeIn,
+						ett.wAgentCodeIn,
+						ett.wCurrCode
+				)
+				SELECT ROW_NUMBER() OVER (ORDER BY ccod.wCageCodeIn) AS wRunID,
+					   ccod.wCompNo ,
+                       ccod.wCageCodeIn ,
+					   '1' AS wCounter,
+                       ccod.wAgentCodeIn ,
+                       ccod.wCapitalAmt ,
+                       ccod.wCurrCode
+				INTO #sTeleBetCapitalData
+				FROM cteCheckOutData ccod
+
+			--END
+			--ELSE
+			--BEGIN
+				--Hold Amt
+				SELECT ROW_NUMBER() OVER (ORDER BY ect.wCurDateTime) AS wRunID,
+					ect.wCompNo,
+					ect.wCageCodeIn,
+					ect.wCounter,
+					ect.wAgentCodeIn,
+					ettd.wHoldRefNo,
+					ect.wAmount AS wHoldAmt,
+					ect.wCurrCode
+				INTO #sTeleBetHoldData
+				FROM dbo.eTelebetTran ett
+				INNER JOIN dbo.eTelebetTranDtl ettd
+					ON ett.RowID = ettd.wTelebetTranRid
+				INNER JOIN dbo.eCapitalTran ect
+					ON ect.wType = 'H'
+						AND ISNULL(ettd.wHoldRefNo, '') = ect.wRefNo
+						AND ect.wTranType = 'CS'
+						AND ect.wStatus = 'O'
+				WHERE ett.wSessionID = @pSessionID
+
+			--END
+			
 			--Marker
-			SELECT ROW_NUMBER() OVER (ORDER BY iou.wCurDateTime) AS wRunID, iou.wCompNo,iou.wCageCodeIn,iou.wCounter,iou.wAgentCodeIn,ettd.wIOURefNo ,iou.wAmount - iou.wTotSetAmt AS wOutstanding, iou.wCurrCode, 0 AS wRtnAmt
+			SELECT ROW_NUMBER() OVER (ORDER BY iou.wCurDateTime) AS wRunID, iou.wCompNo,iou.wCageCodeIn,iou.wCounter,iou.wAgentCodeIn,iou.wRefNo AS wIOURefNo ,iou.wAmount - iou.wTotSetAmt AS wOutstanding, iou.wCurrCode, 0 AS wRtnAmt
 			INTO #sTeleBetMarkerData
 			FROM dbo.eTelebetTran ett
 			INNER JOIN dbo.eTelebetTranDtl ettd
 			ON ett.RowID = ettd.wTelebetTranRid
 			INNER JOIN dbo.eIOUTran iou
-			ON ISNULL(ettd.wIOURefNo,'') = iou.wRefNo
+			ON ISNULL(ettd.wIOUGuid,'') = iou.wGuid
 			AND RIGHT(iou.wTranType,1) = 'O'
 			AND iou.wStatus = 'O'
 			WHERE ett.wSessionID = @pSessionID
@@ -141,13 +268,18 @@ BEGIN
 				SELECT hd.wCompNo,hd.wCageCodeIn,hd.wCounter,SUM(hd.wHoldAmt) AS wHoldAmt 
 				FROM #sTeleBetHoldData hd
 				GROUP BY hd.wCompNo,hd.wCageCodeIn,hd.wCounter
-			),
+			), cteCapitalAmt AS (
+				SELECT hd.wCompNo,hd.wCageCodeIn,hd.wCounter,SUM(hd.wCapitalAmt) AS wCapitalAmt 
+				FROM #sTeleBetCapitalData hd
+				GROUP BY hd.wCompNo,hd.wCageCodeIn,hd.wCounter
+			) ,
 			cteWinLoss AS (
-				SELECT ettco.wCompNo,ettco.wCageCodeIn,1 AS wCounter,ett.wAgentCodeIn, @sPROPSAgentCodeIn AS wTranAgentCodeIn,SUM(ettco.wWinLoss) AS wWinLoss,ett.wCurrCode
+				SELECT ettco.wCompNo,ettco.wCageCodeIn,1 AS wCounter,ett.wAgentCodeIn, @sTransferAgentCodeIn AS wTranAgentCodeIn, FLOOR(SUM(ettco.wWinLoss - ettco.wWithdrawal_Win) * @sRatio) AS wWinLoss,ett.wCurrCode
 				FROM dbo.eTelebetTran ett
 				INNER JOIN eTelebetTranCheckOut ettco
-				ON ett.wSessionID = ettco.wSessionID
+					ON ett.wSessionID = ettco.wSessionID
 				WHERE ett.wSessionID = @pSessionID
+					AND ettco.wIsExit = 'N'
 				GROUP BY ettco.wCompNo,ettco.wCageCodeIn,ett.wAgentCodeIn,ett.wCurrCode
 			)
 
@@ -159,21 +291,29 @@ BEGIN
 			,wl.wAgentCodeIn
 			,wl.wTranAgentCodeIn
 			,wl.wCurrCode
-			,ISNULL(hd.wHoldAmt,0) AS wHoldAmt
-			,wl.wWinLoss 
-			,ISNULL(hd.wHoldAmt,0) + wl.wWinLoss AS wBalAmt -- 館剩餘金額
-			,0 AS wTranOutAmt -- 館實際要轉出金額
-			,0 AS wTranInAmt -- 館實際要轉入金額
-			,0 AS wRtnAgentAmt -- 實際存入AGENT 金額
+			,ISNULL(hd.wHoldAmt,0) + (CASE WHEN (ISNULL(hd.wHoldAmt,0) = 0) THEN ISNULL(cca.wCapitalAmt,0) ELSE 0 END) AS wHoldAmt
+			,(wl.wWinLoss + ISNULL(stofpd.wOverFlowPoint, 0)) AS wWinLoss
+			,ISNULL(hd.wHoldAmt,0) + (CASE WHEN (ISNULL(hd.wHoldAmt,0) = 0) THEN ISNULL(cca.wCapitalAmt,0) ELSE 0 END) + (wl.wWinLoss + ISNULL(stofpd.wOverFlowPoint, 0)) AS wBalAmt -- 館剩餘金額
+			,CAST(0 AS NUMERIC(18, 4)) AS wTranOutAmt -- 館實際要轉出金額
+			,CAST(0 AS NUMERIC(18, 4)) AS wTranInAmt -- 館實際要轉入金額
+			,CAST(0 AS NUMERIC(18, 4)) AS wRtnAgentAmt -- 實際存入AGENT 金額
 			INTO #sTeleBetTranData
 			FROM cteWinLoss wl
 			LEFT JOIN cteHoldAmt hd
-			ON wl.wCompNo = hd.wCompNo
-			AND wl.wCageCodeIn = hd.wCageCodeIn
-			AND wl.wCounter = hd.wCounter
-
+				ON wl.wCompNo = hd.wCompNo
+					AND wl.wCageCodeIn = hd.wCageCodeIn
+					AND wl.wCounter = hd.wCounter
+			LEFT JOIN cteCapitalAmt cca
+				ON wl.wCompNo = cca.wCompNo
+					AND wl.wCageCodeIn = cca.wCageCodeIn
+					AND wl.wCounter = cca.wCounter
+			LEFT JOIN #sTeleBetOverFlowPointData stofpd
+				ON stofpd.wCompNo = wl.wCompNo
+					AND stofpd.wCageCodeIn = wl.wCageCodeIn
 			---------------------------------------------------------------------------------------
 			--Cal Bal Transaction
+			DECLARE @pTotalTranOutAmt NUMERIC(18,4)
+
 			CREATE TABLE #sTeleBetInternalTran  (
 				wRunID INT IDENTITY,
 				wCompNo_fm INT,
@@ -200,6 +340,8 @@ BEGIN
 			wTranInAmt,
 			wRtnAgentAmt
 			INTO #stmpTeleBetTranData FROM #sTeleBetTranData WHERE wBalAmt < 0
+
+			SELECT @pTotalTranOutAmt = SUM(stbtd.wBalAmt) FROM #stmpTeleBetTranData stbtd
 
 			IF	(SELECT COUNT(*) FROM #stmpTeleBetTranData) > 0 
 			BEGIN
@@ -235,54 +377,58 @@ BEGIN
 					BEGIN
 						WHILE @sRunIndex_Source <= @sRunCnt_Source
 						BEGIN
+							IF @pTotalTranOutAmt < 0
+							BEGIN
+								DECLARE @sTranOutAmt DECIMAL(18,4) = 0
+								, @sTranInAmt DECIMAL(18,4) = 0
 
-							DECLARE @sTranOutAmt DECIMAL(18,4) = 0
-							, @sTranInAmt DECIMAL(18,4) = 0
+								SELECT @sTranOutAmt = wBalAmt - wTranOutAmt FROM #stmpTeleBetTranData_Source WHERE wRunID = @sRunIndex_Source
 
-							SELECT @sTranOutAmt = wBalAmt - wTranOutAmt FROM #stmpTeleBetTranData_Source WHERE wRunID = @sRunIndex_Source
+								UPDATE td SET wTranInAmt = CASE WHEN @sTranOutAmt > 0 THEN CASE WHEN @sTranOutAmt > (wBalAmt + wTranOutAmt) * -1 THEN (wBalAmt + wTranOutAmt) * -1 ELSE @sTranOutAmt END ELSE 0 END ,
+								@sTranInAmt =  CASE WHEN @sTranOutAmt > 0 THEN CASE WHEN @sTranOutAmt > (wBalAmt + wTranOutAmt) * -1 THEN (wBalAmt + wTranOutAmt) * -1 ELSE @sTranOutAmt END ELSE 0 END
+								FROM #stmpTeleBetTranData td WHERE wRunID = @sRunIndex AND (wBalAmt + wTranOutAmt) < 0
 
-							UPDATE td SET wTranInAmt = CASE WHEN @sTranOutAmt > 0 THEN CASE WHEN @sTranOutAmt > (wBalAmt + wTranOutAmt) * -1 THEN (wBalAmt + wTranOutAmt) * -1 ELSE @sTranOutAmt END ELSE 0 END ,
-							@sTranInAmt =  CASE WHEN @sTranOutAmt > 0 THEN CASE WHEN @sTranOutAmt > (wBalAmt + wTranOutAmt) * -1 THEN (wBalAmt + wTranOutAmt) * -1 ELSE @sTranOutAmt END ELSE 0 END
-							FROM #stmpTeleBetTranData td WHERE wRunID = @sRunIndex AND (wBalAmt + wTranOutAmt) < 0
+								UPDATE td SET td.wTranOutAmt = td.wTranOutAmt + @sTranInAmt FROM #stmpTeleBetTranData_Source td WHERE td.wRunID = @sRunIndex_Source
 
-							UPDATE td SET td.wTranOutAmt = td.wTranOutAmt + @sTranInAmt FROM #stmpTeleBetTranData_Source td WHERE td.wRunID = @sRunIndex_Source
+								SET @pTotalTranOutAmt = @pTotalTranOutAmt + @sTranInAmt
 
-							--SELECT * FROM #stmpTeleBetTranData_Source
-							--SELECT * FROM #stmpTeleBetTranData
+								--SELECT * FROM #stmpTeleBetTranData_Source
+								--SELECT * FROM #stmpTeleBetTranData
 
-							--Insert Internal Tran-------------------------------------------------------------------------------------------------------------
-							INSERT INTO #sTeleBetInternalTran
-									( wCompNo_fm ,
-									  wCageCodeIn_fm ,
-									  wCounter_fm ,
-									  wCompNo_to ,
-									  wCageCodeIn_to ,
-									  wCounter_to ,
-									  wCurrCode ,
-									  wAmount
-									)
-							SELECT tds.wCompNo AS wCompNo_fm,
-							tds.wCageCodeIn AS wCageCodeIn_fm,
-							tds.wCounter AS wCounter_fm,
-							td.wCompNo AS wCompNo_to,
-							td.wCageCodeIn AS wCageCodeIn_to,
-							td.wCounter AS wCounter_to,
-							tds.wCurrCode,
-							@sTranInAmt AS wAmount
+								--Insert Internal Tran-------------------------------------------------------------------------------------------------------------
+								INSERT INTO #sTeleBetInternalTran
+										( wCompNo_fm ,
+										  wCageCodeIn_fm ,
+										  wCounter_fm ,
+										  wCompNo_to ,
+										  wCageCodeIn_to ,
+										  wCounter_to ,
+										  wCurrCode ,
+										  wAmount
+										)
+								SELECT tds.wCompNo AS wCompNo_fm,
+								tds.wCageCodeIn AS wCageCodeIn_fm,
+								tds.wCounter AS wCounter_fm,
+								td.wCompNo AS wCompNo_to,
+								td.wCageCodeIn AS wCageCodeIn_to,
+								td.wCounter AS wCounter_to,
+								tds.wCurrCode,
+								@sTranInAmt AS wAmount
 
-							FROM #stmpTeleBetTranData_Source tds LEFT JOIN #stmpTeleBetTranData td
-							ON 1=1 WHERE tds.wRunID = @sRunIndex_Source AND td.wRunID = @sRunIndex
+								FROM #stmpTeleBetTranData_Source tds LEFT JOIN #stmpTeleBetTranData td
+								ON 1=1 WHERE tds.wRunID = @sRunIndex_Source AND td.wRunID = @sRunIndex
 
-							--Update Data----------------------------------------------------------------------------------------------------------------------
+								--Update Data----------------------------------------------------------------------------------------------------------------------
 
-							UPDATE td SET td.wTranOutAmt = tds.wTranOutAmt
-							FROM #sTeleBetTranData td INNER JOIN #stmpTeleBetTranData_Source tds ON td.wCompNo = tds.wCompNo AND td.wCageCodeIn = tds.wCageCodeIn AND td.wCounter = tds.wCounter
-							WHERE tds.wRunID = @sRunIndex_Source
+								UPDATE td SET td.wTranOutAmt = tds.wTranOutAmt
+								FROM #sTeleBetTranData td INNER JOIN #stmpTeleBetTranData_Source tds ON td.wCompNo = tds.wCompNo AND td.wCageCodeIn = tds.wCageCodeIn AND td.wCounter = tds.wCounter
+								WHERE tds.wRunID = @sRunIndex_Source
 
-							UPDATE td SET td.wTranInAmt = tds.wTranInAmt
-							FROM #sTeleBetTranData td INNER JOIN #stmpTeleBetTranData tds ON td.wCompNo = tds.wCompNo AND td.wCageCodeIn = tds.wCageCodeIn AND td.wCounter = tds.wCounter
-							WHERE tds.wRunID = @sRunIndex
+								UPDATE td SET td.wTranInAmt = tds.wTranInAmt
+								FROM #sTeleBetTranData td INNER JOIN #stmpTeleBetTranData tds ON td.wCompNo = tds.wCompNo AND td.wCageCodeIn = tds.wCageCodeIn AND td.wCounter = tds.wCounter
+								WHERE tds.wRunID = @sRunIndex
 
+							END
 							SET @sRunIndex_Source = @sRunIndex_Source + 1
 						END
 					END
@@ -316,10 +462,10 @@ BEGIN
 				
 				WHILE @sRunIndex <= @sRunCnt 
 				BEGIN
-					DECLARE @sCanRtnAmt DECIMAL(18,4), @sIOUAmt DECIMAL(18,4), @sIOURefNo VARCHAR(20),
+					DECLARE @sCanRtnAmt DECIMAL(18,4) = 0, @sIOUAmt DECIMAL(18,4)  = 0, @sIOURefNo VARCHAR(20) = '',
 					@sRuniouIndex INT = 1, @sRuniouCnt INT = 0
 					SELECT @sCanRtnAmt = wRtnAgentAmt FROM #sTeleBetTranData WHERE wRunID = @sRunIndex
-
+					
 					IF @sCanRtnAmt > 0
 					BEGIN
 						
@@ -374,6 +520,21 @@ BEGIN
 					SET @sRunIndex = @sRunIndex + 1
 				END           
 
+				--回M 至百位
+				SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTeleBetMarkerData 
+			
+				WHILE @sRunIndex <= @sRunCnt 
+				BEGIN
+
+					DECLARE @sDiff NUMERIC(18,4) = 0 , @sUpdateKey INT = 0
+					SELECT @sDiff =  bmd.wRtnAmt - (FLOOR(bmd.wRtnAmt / 100) * 100) FROM #sTeleBetMarkerData bmd WHERE bmd.wRunID = @sRunIndex
+
+					UPDATE bmd SET bmd.wRtnAmt = FLOOR(bmd.wRtnAmt / 100) * 100 FROM #sTeleBetMarkerData bmd WHERE bmd.wRunID = @sRunIndex
+					SELECT @sUpdateKey = MAX(brmd.wRunID) FROM #sTeleBetRtnMarkerData brmd WHERE brmd.wRefRunID = @sRunIndex
+					UPDATE brmd SET brmd.wRtnAmt = wRtnAmt - @sDiff FROM #sTeleBetRtnMarkerData brmd WHERE wRunID = @sUpdateKey
+
+					SET @sRunIndex = @sRunIndex + 1
+				END
 			END
 
 		END
@@ -386,6 +547,11 @@ BEGIN
 		--SELECT '#sTeleBetInternalTran',* FROM #sTeleBetInternalTran
 		--SELECT '#sTeleBetTranData',* FROM #sTeleBetTranData
 		------------------------------------------------------------------------------------------------------------
+
+		DECLARE @pTelebetRtnAmt NUMERIC(18,4) = 0
+		SELECT @pTelebetRtnAmt = SUM(wRtnAgentAmt) FROM #sTeleBetTranData
+		SET @pTelebetRtnAmt = ISNULL(@pTelebetRtnAmt,0)
+
 
 		IF @sBeginTranCount = 0
 		BEGIN
@@ -424,7 +590,6 @@ BEGIN
 			IF @pErrCode > 0 BEGIN
 				RAISERROR (@pErrMsg, 16, 1);
 			END 	
-		
 		
 			BEGIN --解凍
 
@@ -471,8 +636,8 @@ BEGIN
 					,wFxRate = 1
 					,wFxRateToHKD = wFxRate
 					,wRefNo
-					,wRemark = N'解凍 ' + ect.wRefNo
-					,wSysRemark = N'解凍 ' + ect.wRefNo
+					,wRemark = N'解凍 ' + ect.wRefNo + @sSessionIDRemark
+					,wSysRemark = N'解凍 ' + ect.wRefNo + @sSessionIDRemark
 					FROM #sTeleBetHoldData hd 
 					INNER JOIN dbo.eCapitalTran ect 
 					ON hd.wHoldRefNo = ect.wRefNo
@@ -500,8 +665,8 @@ BEGIN
 					,wFxRate = 1
 					,wFxRateToHKD = wFxRate
 					,wRefNo 
-					,wRemark = N'解凍 ' + ect.wRefNo
-					,wSysRemark = N'解凍 ' + ect.wRefNo
+					,wRemark = N'解凍 ' + ect.wRefNo + @sSessionIDRemark
+					,wSysRemark = N'解凍 ' + ect.wRefNo + @sSessionIDRemark
 
 					FROM #sTeleBetHoldData hd 
 					INNER JOIN dbo.eCapitalTran ect 
@@ -576,7 +741,7 @@ BEGIN
 					,wCustomerRid = @sCustomerRid
 					,wIDNo = ''
 					,wFuncCd = 'spa.SetTelebetExchange'	
-					,wAgentCodeIn = @sPROPSAgentCodeIn
+					,wAgentCodeIn = @sTransferAgentCodeIn
 					,wSelfTransfer = 'Y'
 					FROM #sTeleBetInternalTran it WHERE it.wRunID = @sRunIndex
 					FOR XML RAW('TransferModel'), TYPE) ,
@@ -587,7 +752,7 @@ BEGIN
 					,DtlID = 1
 					,wTranSeq = '1'
 					,RowID = 0
-					,wAgentCodeIn = @sPROPSAgentCodeIn
+					,wAgentCodeIn = @sTransferAgentCodeIn
 					,wTransferTranType = 'FROM'
 					,wTransferType = 'CHIP'
 					,wType = 'B'
@@ -599,10 +764,10 @@ BEGIN
 					,wFxRate = 1
 					,wFxRateToHKD = cl.wFxRate
 					,wRefNo = ''
-					,wRemark = N'內部轉帳' 
-					,wSysRemark = N'內部轉帳' 
+					,wRemark = N'內部轉帳' + @sSessionIDRemark
+					,wSysRemark = N'內部轉帳' + @sSessionIDRemark
 					FROM #sTeleBetInternalTran it 
-					INNER JOIN #sCurrList cl
+					INNER JOIN #sCurrList_Telebet cl
 					ON it.wCurrCode = cl.wCurr
 					WHERE it.wRunID = @sRunIndex
 					FOR XML RAW('TransferModelDtl'), TYPE), 
@@ -619,7 +784,7 @@ BEGIN
 					,DtlID = 2
 					,wTranSeq = '2'
 					,RowID = 0
-					,wAgentCodeIn = @sPROPSAgentCodeIn
+					,wAgentCodeIn = @sTransferAgentCodeIn
 					,wTransferTranType = 'TO'
 					,wTransferType = 'CHIP'
 					,wType = 'B'
@@ -631,11 +796,11 @@ BEGIN
 					,wFxRate = 1
 					,wFxRateToHKD = cl.wFxRate
 					,wRefNo = ''
-					,wRemark = N'內部轉帳' 
-					,wSysRemark = N'內部轉帳' 
+					,wRemark = N'內部轉帳' + @sSessionIDRemark
+					,wSysRemark = N'內部轉帳' + @sSessionIDRemark
 
 					FROM #sTeleBetInternalTran it 
-					INNER JOIN #sCurrList cl
+					INNER JOIN #sCurrList_Telebet cl
 					ON it.wCurrCode = cl.wCurr
 					WHERE it.wRunID = @sRunIndex
 					FOR XML RAW('TransferModelDtl'), TYPE),
@@ -685,7 +850,7 @@ BEGIN
 						,wCustomerRid = @sCustomerRid
 						,wIDNo = ''
 						,wFuncCd = 'spa.SetTelebetExchange'	
-						,wAgentCodeIn = @sPROPSAgentCodeIn
+						,wAgentCodeIn = @sTransferAgentCodeIn
 						FROM #sTeleBetTranData it WHERE it.wRunID = @sRunIndex
 						FOR XML RAW('TransferModel'), TYPE) ,
 				
@@ -695,23 +860,25 @@ BEGIN
 						,DtlID = 1
 						,wTranSeq = '1'
 						,RowID = 0
-						,wAgentCodeIn = @sPROPSAgentCodeIn
+						,wAgentCodeIn = @sTransferAgentCodeIn
 						,wTransferTranType = 'FROM'
 						,wTransferType = 'CHIP'
 						,wType = 'B'
-						,wCompNo 
-						,wCageCodeIn 
+						,it.wCompNo 
+						,it.wCageCodeIn 
 						,wCounter
 						,wAmount = CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END 
 						,wCurrCode
 						,wFxRate = 1
 						,wFxRateToHKD = cl.wFxRate
 						,wRefNo = ''
-						,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000)) + N' 萬' + it.wCurrCode 
-						,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000)) + N' 萬' + it.wCurrCode 
+						,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000 AS NUMERIC(18, 4)))) + N' 萬' + it.wCurrCode + @sSessionIDRemark
+						,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000 AS NUMERIC(18, 4)))) + N' 萬' + it.wCurrCode + @sSessionIDRemark
 						FROM #sTeleBetTranData it 
-						INNER JOIN #sCurrList cl
+						INNER JOIN #sCurrList_Telebet cl
 						ON it.wCurrCode = cl.wCurr
+						INNER JOIN dbo.mAgent ma
+						ON ma.wAgentCodeIn = @sTransferAgentCodeIn
 						WHERE it.wRunID = @sRunIndex AND CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END >0
 						FOR XML RAW('TransferModelDtl'), TYPE), 
 
@@ -731,20 +898,22 @@ BEGIN
 						,wTransferTranType = 'TO'
 						,wTransferType = 'CHIP'
 						,wType = 'B'
-						,wCompNo  
-						,wCageCodeIn 
+						,it.wCompNo  
+						,it.wCageCodeIn 
 						,wCounter 
 						,wAmount = CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END 
 						,wCurrCode 				
 						,wFxRate = 1
 						,wFxRateToHKD = cl.wFxRate
 						,wRefNo = ''
-						,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000)) + N' 萬' + it.wCurrCode 
-						,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000)) + N' 萬' + it.wCurrCode 
+						,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000 AS NUMERIC(18, 4)))) + N' 萬' + it.wCurrCode + @sSessionIDRemark
+						,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000 AS NUMERIC(18, 4)))) + N' 萬' + it.wCurrCode + @sSessionIDRemark
 
 						FROM #sTeleBetTranData it 
-						INNER JOIN #sCurrList cl
+						INNER JOIN #sCurrList_Telebet cl
 						ON it.wCurrCode = cl.wCurr
+						INNER JOIN dbo.mAgent ma
+						ON ma.wAgentCodeIn = it.wAgentCodeIn
 						WHERE it.wRunID = @sRunIndex AND CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END > 0
 						FOR XML RAW('TransferModelDtl'), TYPE),
 
@@ -760,23 +929,25 @@ BEGIN
 						,DtlID = 3
 						,wTranSeq = '3'
 						,RowID = 0
-						,wAgentCodeIn = @sPROPSAgentCodeIn
+						,wAgentCodeIn = @sTransferAgentCodeIn
 						,wTransferTranType = 'FROM'
 						,wTransferType = 'CHIP'
 						,wType = 'B'
-						,wCompNo 
-						,wCageCodeIn 
+						,it.wCompNo 
+						,it.wCageCodeIn 
 						,wCounter
 						,wAmount = it.wRtnAgentAmt - it.wHoldAmt
 						,wCurrCode
 						,wFxRate = 1
 						,wFxRateToHKD = cl.wFxRate
 						,wRefNo = ''
-						,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL,(it.wRtnAgentAmt - it.wHoldAmt) / 10000 )) + N'萬' + it.wCurrCode 
-						,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL,(it.wRtnAgentAmt - it.wHoldAmt) / 10000 )) + N'萬' + it.wCurrCode 
+						,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wRtnAgentAmt - it.wHoldAmt) / 10000 AS NUMERIC(18, 4)))) + N'萬' + it.wCurrCode + @sSessionIDRemark
+						,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wRtnAgentAmt - it.wHoldAmt) / 10000 AS NUMERIC(18, 4)))) + N'萬' + it.wCurrCode + @sSessionIDRemark
 						FROM #sTeleBetTranData it 
-						INNER JOIN #sCurrList cl
+						INNER JOIN #sCurrList_Telebet cl
 						ON it.wCurrCode = cl.wCurr
+						INNER JOIN dbo.mAgent ma
+						ON ma.wAgentCodeIn = @sTransferAgentCodeIn
 						WHERE it.wRunID = @sRunIndex
 						AND it.wRtnAgentAmt > it.wHoldAmt 
 						AND it.wRtnAgentAmt - it.wHoldAmt > 0
@@ -798,20 +969,22 @@ BEGIN
 						,wTransferTranType = 'TO'
 						,wTransferType = 'CHIP'
 						,wType = 'B'
-						,wCompNo  
-						,wCageCodeIn 
+						,it.wCompNo  
+						,it.wCageCodeIn 
 						,wCounter 
 						,wAmount = it.wRtnAgentAmt - it.wHoldAmt 
 						,wCurrCode 				
 						,wFxRate = 1
 						,wFxRateToHKD = cl.wFxRate
 						,wRefNo = ''
-						,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL,(it.wRtnAgentAmt - it.wHoldAmt) / 10000 )) + N'萬' + it.wCurrCode 
-						,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL,(it.wRtnAgentAmt - it.wHoldAmt) / 10000 )) + N'萬' + it.wCurrCode 
+						,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wRtnAgentAmt - it.wHoldAmt) / 10000 AS NUMERIC(18, 4)))) + N'萬' + it.wCurrCode + @sSessionIDRemark
+						,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wRtnAgentAmt - it.wHoldAmt) / 10000 AS NUMERIC(18, 4)))) + N'萬' + it.wCurrCode + @sSessionIDRemark
 
 						FROM #sTeleBetTranData it 
-						INNER JOIN #sCurrList cl
+						INNER JOIN #sCurrList_Telebet cl
 						ON it.wCurrCode = cl.wCurr
+						INNER JOIN dbo.mAgent ma
+						ON ma.wAgentCodeIn = it.wAgentCodeIn
 						WHERE it.wRunID = @sRunIndex
 						AND it.wRtnAgentAmt > it.wHoldAmt 
 						AND it.wRtnAgentAmt - it.wHoldAmt > 0
@@ -837,7 +1010,139 @@ BEGIN
 					SET @sRunIndex = @sRunIndex + 1
 				END
 			END
+			
+			IF @sBPlayTranRID IS NOT NULL AND ISNULL(@sBPlayRefNo,'') != ''
+			BEGIN --B數
+				EXEC spa.SetBPlayExchange
+					@pMainCompNo = @pMainCompNo, -- int
+				    @pMainCageCodeIn = @pMainCageCodeIn, -- varchar(14)
+				    @pMainCounter = @pMainCounter, -- varchar(2)
+				    @pBPlayTranRID = @sBPlayTranRID, -- bigint
+				    @pCompNo = @sBPlayCompNo, -- int
+				    @pCageCodeIn = @sBPlayCageCodeIn, -- varchar(14)
+				    @pCounter = '1', -- varchar(2)
+				    @pUpdBy = @pUpdBy, -- bigint
+				    @pAuthBy = @pAuthBy, -- bigint
+				    @pRunInsert = 'Y', -- char(1)
+				    @pRtnCode = @pErrCode OUTPUT, -- int
+				    @pErrMessage = @pErrMsg OUTPUT,-- nvarchar(2000)
+					@pGuid = @sGUID,
+					@pIsRtnTable = 'N',
+					@pRtnTable = @sBPlayResultXml OUTPUT,
+					@pTelebetRtnAmt = @pTelebetRtnAmt
 
+				IF @pErrCode > 0 BEGIN
+					RAISERROR (@pErrMsg, 16, 1);
+				END 
+
+				--SELECT @sBPlayResultXml
+				
+				EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @sBPlayResultXml
+
+				INSERT 	INTO
+	    			#sSetTelebetExchange_BPlayResult
+				SELECT *
+				FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
+				WITH (
+					RowID INT,
+					wTranType VARCHAR(2),
+					wAgentCodeIn VARCHAR(14),
+					wCashChip NUMERIC(18, 9),
+					wRemark NVARCHAR(1000),
+					wAgentCode NVARCHAR(20),
+					wCName NVARCHAR(30),
+					wCurrCode VARCHAR(3),
+					wGUID VARCHAR(30)
+				)
+				
+				EXEC sp_xml_removedocument @sDocHandle
+
+				--SELECT * FROM #sSetTelebetExchange_BPlayResult
+
+				--INSERT INTO @Result
+				--( TranID ,
+				--	DtlID ,
+				--	wTranSeq ,
+				--	wTranSubSeq ,
+				--	wTransferTranType ,
+				--	wTranType ,
+				--	wTransferType ,
+				--	wType ,
+				--	wStoreType ,
+				--	wRefNo ,
+				--	RowID ,
+				--	wTranAgentCodeIn ,
+				--	wTranAgentCode ,
+				--	wTranAgentCode_Display ,
+				--	wRelateAgentCodeIn ,
+				--	wRelateAgentCode ,
+				--	wCompNo ,
+				--	wCompCName ,
+				--	wLocationGrp ,
+				--	wCageCodeIn ,
+				--	wCageCName ,
+				--	wCounter ,
+				--	wCurrCode ,
+				--	wCurDateTime ,
+				--	wRemark ,
+				--	wSysRemark ,
+				--	wIsInternalTran ,
+				--	wAmount ,
+				--	wAmountHKD ,
+				--	wFxRate ,
+				--	wFxRateToHKD ,
+				--	wPenalty ,
+				--	wPenaltyHKD ,
+				--	wAction ,
+				--	wCustomerRID ,
+				--	wCustomer ,
+				--	wPrtPage
+				--)
+				--SELECT 
+				--TranID = 1
+				--,DtlID = 7 + rs.RowID
+				--,wTranSeq = 7 + rs.RowID
+				--,wTranSubSeq = 7 + rs.RowID
+				--,wTransferTranType = CASE WHEN rs.wTranType = 'CS' THEN 'TO' ELSE 'FROM' END 
+				--,wTranType = rs.wTranType					
+				--,wTransferType = 'CHIP'
+				--,wType = 'B'
+				--,wStoreType = ''
+				--,wRefNo = ''
+				--,RowID = 0
+				--,wTranAgentCodeIn = rs.wAgentCodeIn
+				--,wTranAgentCode = rs.wAgentCode
+				--,wTranAgentCode_Display = ma.wAgentCode_Display
+				--,wRelateAgentCodeIn = ''
+				--,wRelateAgentCode = ''
+				--,wCompNo = @sBPlayCompNo
+				--,wCompCName = ''
+				--,wLocationGrp = ''
+				--,wCageCodeIn = @sBPlayCageCodeIn
+				--,wCageCName = ''
+				--,wCounter = 1
+				--,wCurrCode = rs.wCurrCode
+				--,wCurDateTime = dbo.fnUTC8Now()
+				--,wRemark = rs.wRemark
+				--,wSysRemark = rs.wRemark
+				--,wIsInternalTran = 'N'
+				--,wAmount = rs.wCashChip
+				--,wAmountHKD = rs.wCashChip
+				--,wFxRate = 1
+				--,wFxRateToHKD = 1
+				--,wPenalty = 0
+				--,wPenaltyHKD = 0
+				--,wAction = 'A'
+				--,wCustomerRID = 0 
+				--,wCustomer = ''
+				--,wPrtPage = ''
+				--FROM #sSetTelebetExchange_BPlayResult rs
+				--INNER JOIN dbo.mAgent ma
+				--ON rs.wAgentCodeIn = ma.wAgentCodeIn
+
+			END
+
+			IF @sBPlayTranRID IS NULL AND ISNULL(@sBPlayRefNo,'') = ''
 			BEGIN --回M
 				SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTeleBetMarkerData 
 			
@@ -875,16 +1180,16 @@ BEGIN
 						,wTransferTranType = 'FROM'
 						,wTransferType = 'CHIP'
 						,wType = 'B'
-						,md.wCompNo
-						,md.wCageCodeIn
-						,md.wCounter
-						,wAmount = md.wRtnAmt
+						,rmd.wCompNo
+						,rmd.wCageCodeIn
+						,rmd.wCounter
+						,wAmount = rmd.wRtnAmt
 						,md.wCurrCode
 						,wFxRate = 1
 						,wFxRateToHKD = iou.wFxRate
 						,wRefNo = ''
-						,wRemark = N'回M ' + md.wIOURefNo
-						,wSysRemark = N'回M ' + md.wIOURefNo
+						,wRemark = N'回M ' + md.wIOURefNo + N' ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(rmd.wRtnAmt / 10000 AS NUMERIC(18, 4)))) + N' 萬' + md.wCurrCode + @sSessionIDRemark
+						,wSysRemark = N'回M ' + md.wIOURefNo + N' ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(rmd.wRtnAmt / 10000 AS NUMERIC(18, 4)))) + N' 萬' + md.wCurrCode + @sSessionIDRemark
 						FROM #sTeleBetMarkerData md 
 						INNER JOIN #sTeleBetRtnMarkerData rmd
 						ON md.wRunID = rmd.wRefRunID
@@ -922,8 +1227,8 @@ BEGIN
 						,wFxRate = 1
 						,wFxRateToHKD = wFxRate
 						,wRefNo 
-						,wRemark = N'回M ' + iou.wRefNo
-						,wSysRemark = N'回M ' + iou.wRefNo
+						,wRemark = N'回M ' + md.wIOURefNo + N' ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(md.wRtnAmt / 10000 AS NUMERIC(18, 4)))) + N' 萬' + md.wCurrCode + @sSessionIDRemark
+						,wSysRemark = N'回M ' + md.wIOURefNo + N' ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(md.wRtnAmt / 10000 AS NUMERIC(18, 4)))) + N' 萬' + md.wCurrCode + @sSessionIDRemark
 
 						FROM #sTeleBetMarkerData md 
 						INNER JOIN dbo.eIOUTran iou
@@ -934,7 +1239,7 @@ BEGIN
 						FOR XML RAW('TransferModelDtl'), TYPE), 
 
 						(SELECT 
-						DtlID = 2
+						DtlID = (SELECT COUNT(*) + 1 FROM #sTeleBetRtnMarkerData WHERE wRefRunID = @sRunIndex)
 						,wReturnType = 'C'
 						,wTranType 
 						,wAgentCodeInRoll
@@ -970,103 +1275,297 @@ BEGIN
 		END
 		ELSE
 		BEGIN
-			--模擬Transfer					
+			--模擬Transfer				
 			BEGIN --解凍
-				INSERT INTO @Result
-				( TranID ,
-					DtlID ,
-					wTranSeq ,
-					wTranSubSeq ,
-					wTransferTranType ,
-					wTranType ,
-					wTransferType ,
-					wType ,
-					wStoreType ,
-					wRefNo ,
-					RowID ,
-					wTranAgentCodeIn ,
-					wTranAgentCode ,
-					wTranAgentCode_Display ,
-					wRelateAgentCodeIn ,
-					wRelateAgentCode ,
-					wCompNo ,
-					wCompCName ,
-					wLocationGrp ,
-					wCageCodeIn ,
-					wCageCName ,
-					wCounter ,
-					wCurrCode ,
-					wCurDateTime ,
-					wRemark ,
-					wSysRemark ,
-					wIsInternalTran ,
-					wAmount ,
-					wAmountHKD ,
-					wFxRate ,
-					wFxRateToHKD ,
-					wPenalty ,
-					wPenaltyHKD ,
-					wAction ,
-					wCustomerRID ,
-					wCustomer ,
-					wPrtPage
-				)
-				SELECT 
-				TranID = 1
-				,DtlID = 1
-				,wTranSeq = 1
-				,wTranSubSeq = 1
-				,wTransferTranType = 'FROM'
-				,wTranType = 'CR'					
-				,wTransferType = 'CAPITAL'
-				,wType = 'H'
-				,wStoreType = ''
-				,wRefNo = ''
-				,RowID = 0
-				,wTranAgentCodeIn = ect.wAgentCodeIn
-				,wTranAgentCode = ma.wAgentCode
-				,wTranAgentCode_Display = ma.wAgentCode_Display
-				,wRelateAgentCodeIn = ''
-				,wRelateAgentCode = ''
-				,wCompNo = ect.wCompNo
-				,wCompCName = mc.wCName
-				,wLocationGrp = mc.wLocationGrp
-				,wCageCodeIn = ect.wCageCodeIn
-				,wCageCName = mca.wCName
-				,wCounter = 1
-				,wCurrCode = ect.wCurrCode
-				,wCurDateTime = dbo.fnUTC8Now()
-				,wRemark = N'解凍 ' + ect.wRefNo
-				,wSysRemark = N'解凍 ' + ect.wRefNo
-				,wIsInternalTran = 'N'
-				,wAmount = ect.wAmount
-				,wAmountHKD = ect.wAmount * wFxRate
-				,wFxRate = wFxRate
-				,wFxRateToHKD = wFxRate
-				,wPenalty = 0
-				,wPenaltyHKD = 0
-				,wAction = 'A'
-				,wCustomerRID = 0 
-				,wCustomer = ''
-				,wPrtPage = ''
-				FROM #sTeleBetHoldData hd 
-				INNER JOIN dbo.eCapitalTran ect 
-				ON hd.wHoldRefNo = ect.wRefNo
-				AND ect.wTranType = 'CS'
-				AND ect.wStatus = 'O'
-				AND ect.wType = 'H'
-				INNER JOIN dbo.mAgent ma 
-				ON ect.wAgentCodeIn = ma.wAgentCodeIn
-				INNER JOIN mCompany mc
-				on ect.wCompNo = mc.wCompNo
-				INNER JOIN mCage mca
-				on ect.wCageCodeIn = mca.wCageCodeIn
-				WHERE hd.wRunID = @sRunIndex
+
+				SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTeleBetHoldData
+			
+				WHILE @sRunIndex <= @sRunCnt 
+				BEGIN
+
+					INSERT INTO @Result
+					( TranID ,
+						DtlID ,
+						wTranSeq ,
+						wTranSubSeq ,
+						wTransferTranType ,
+						wTranType ,
+						wTransferType ,
+						wType ,
+						wStoreType ,
+						wRefNo ,
+						RowID ,
+						wTranAgentCodeIn ,
+						wTranAgentCode ,
+						wTranAgentCode_Display ,
+						wRelateAgentCodeIn ,
+						wRelateAgentCode ,
+						wCompNo ,
+						wCompCName ,
+						wLocationGrp ,
+						wCageCodeIn ,
+						wCageCName ,
+						wCounter ,
+						wCurrCode ,
+						wCurDateTime ,
+						wRemark ,
+						wSysRemark ,
+						wIsInternalTran ,
+						wAmount ,
+						wAmountHKD ,
+						wFxRate ,
+						wFxRateToHKD ,
+						wPenalty ,
+						wPenaltyHKD ,
+						wAction ,
+						wCustomerRID ,
+						wCustomer ,
+						wPrtPage
+					)
+					SELECT 
+					TranID = 1
+					,DtlID = 1
+					,wTranSeq = 1
+					,wTranSubSeq = 1
+					,wTransferTranType = 'FROM'
+					,wTranType = 'CR'					
+					,wTransferType = 'CAPITAL'
+					,wType = 'H'
+					,wStoreType = ''
+					,wRefNo = ''
+					,RowID = 0
+					,wTranAgentCodeIn = ect.wAgentCodeIn
+					,wTranAgentCode = ma.wAgentCode
+					,wTranAgentCode_Display = ma.wAgentCode_Display
+					,wRelateAgentCodeIn = ''
+					,wRelateAgentCode = ''
+					,wCompNo = ect.wCompNo
+					,wCompCName = mc.wCName
+					,wLocationGrp = mc.wLocationGrp
+					,wCageCodeIn = ect.wCageCodeIn
+					,wCageCName = mca.wCName
+					,wCounter = 1
+					,wCurrCode = ect.wCurrCode
+					,wCurDateTime = dbo.fnUTC8Now()
+					,wRemark = N'解凍 ' + ect.wRefNo + @sSessionIDRemark
+					,wSysRemark = N'解凍 ' + ect.wRefNo + @sSessionIDRemark
+					,wIsInternalTran = 'N'
+					,wAmount = ect.wAmount
+					,wAmountHKD = ect.wAmount * wFxRate
+					,wFxRate = wFxRate
+					,wFxRateToHKD = wFxRate
+					,wPenalty = 0
+					,wPenaltyHKD = 0
+					,wAction = 'A'
+					,wCustomerRID = 0 
+					,wCustomer = ''
+					,wPrtPage = ''
+					FROM #sTeleBetHoldData hd 
+					INNER JOIN dbo.eCapitalTran ect 
+					ON hd.wHoldRefNo = ect.wRefNo
+					AND ect.wTranType = 'CS'
+					AND ect.wStatus = 'O'
+					AND ect.wType = 'H'
+					INNER JOIN dbo.mAgent ma 
+					ON ect.wAgentCodeIn = ma.wAgentCodeIn
+					INNER JOIN mCompany mc
+					on ect.wCompNo = mc.wCompNo
+					INNER JOIN mCage mca
+					on ect.wCageCodeIn = mca.wCageCodeIn
+					WHERE hd.wRunID = @sRunIndex
+
+					SET @sRunIndex = @sRunIndex + 1
+				END
 			END
 
-			--BEGIN --內部轉帳
-								
-			--END
+			BEGIN --內部轉帳
+				SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTeleBetInternalTran 
+
+				WHILE @sRunIndex <= @sRunCnt 
+				BEGIN
+					BEGIN -- 本金
+						-- 本金 from 
+						INSERT INTO @Result
+						( TranID ,
+							DtlID ,
+							wTranSeq ,
+							wTranSubSeq ,
+							wTransferTranType ,
+							wTranType ,
+							wTransferType ,
+							wType ,
+							wStoreType ,
+							wRefNo ,
+							RowID ,
+							wTranAgentCodeIn ,
+							wTranAgentCode ,
+							wTranAgentCode_Display ,
+							wRelateAgentCodeIn ,
+							wRelateAgentCode ,
+							wCompNo ,
+							wCompCName ,
+							wLocationGrp ,
+							wCageCodeIn ,
+							wCageCName ,
+							wCounter ,
+							wCurrCode ,
+							wCurDateTime ,
+							wRemark ,
+							wSysRemark ,
+							wIsInternalTran ,
+							wAmount ,
+							wAmountHKD ,
+							wFxRate ,
+							wFxRateToHKD ,
+							wPenalty ,
+							wPenaltyHKD ,
+							wAction ,
+							wCustomerRID ,
+							wCustomer ,
+							wPrtPage
+						)
+						SELECT 
+						TranID = 1
+						,DtlID = 2
+						,wTranSeq = 2
+						,wTranSubSeq = 2
+						,wTransferTranType = 'FROM'
+						,wTranType = 'CR'					
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wStoreType = ''
+						,wRefNo = ''
+						,RowID = 0
+						,wTranAgentCodeIn = @sTransferAgentCodeIn
+						,wTranAgentCode = ma.wAgentCode
+						,wTranAgentCode_Display = ma.wAgentCode_Display
+						,wRelateAgentCodeIn = ''
+						,wRelateAgentCode = ''
+						,wCompNo = it.wCompNo_fm
+						,wCompCName = mc.wCName
+						,wLocationGrp = mc.wLocationGrp
+						,wCageCodeIn = it.wCageCodeIn_fm
+						,wCageCName = mca.wCName
+						,wCounter = 1
+						,wCurrCode = it.wCurrCode
+						,wCurDateTime = dbo.fnUTC8Now()
+						,wRemark = N'內部轉帳' + @sSessionIDRemark
+						,wSysRemark = N'內部轉帳' + @sSessionIDRemark
+						,wIsInternalTran = 'Y'
+						,wAmount = wAmount 
+						,wAmountHKD = wAmount  * wFxRate
+						,wFxRate = wFxRate
+						,wFxRateToHKD = wFxRate
+						,wPenalty = 0
+						,wPenaltyHKD = 0
+						,wAction = 'A'
+						,wCustomerRID = 0 
+						,wCustomer = ''
+						,wPrtPage = ''
+						FROM #sTeleBetInternalTran it 
+						INNER JOIN #sCurrList_Telebet cl
+						ON it.wCurrCode = cl.wCurr
+						INNER JOIN dbo.mAgent ma
+						ON ma.wAgentCodeIn = @sTransferAgentCodeIn
+						INNER JOIN dbo.mCompany mc
+						ON it.wCompNo_fm = mc.wCompNo
+						INNER JOIN dbo.mCage mca
+						ON it.wCageCodeIn_fm = mca.wCageCodeIn
+						WHERE it.wRunID = @sRunIndex
+
+						-- 本金 To
+						INSERT INTO @Result
+						( TranID ,
+							DtlID ,
+							wTranSeq ,
+							wTranSubSeq ,
+							wTransferTranType ,
+							wTranType ,
+							wTransferType ,
+							wType ,
+							wStoreType ,
+							wRefNo ,
+							RowID ,
+							wTranAgentCodeIn ,
+							wTranAgentCode ,
+							wTranAgentCode_Display ,
+							wRelateAgentCodeIn ,
+							wRelateAgentCode ,
+							wCompNo ,
+							wCompCName ,
+							wLocationGrp ,
+							wCageCodeIn ,
+							wCageCName ,
+							wCounter ,
+							wCurrCode ,
+							wCurDateTime ,
+							wRemark ,
+							wSysRemark ,
+							wIsInternalTran ,
+							wAmount ,
+							wAmountHKD ,
+							wFxRate ,
+							wFxRateToHKD ,
+							wPenalty ,
+							wPenaltyHKD ,
+							wAction ,
+							wCustomerRID ,
+							wCustomer ,
+							wPrtPage
+						)
+						SELECT 
+						TranID = 1
+						,DtlID = 2
+						,wTranSeq = 2
+						,wTranSubSeq = 2
+						,wTransferTranType = 'TO'
+						,wTranType = 'CS'					
+						,wTransferType = 'CHIP'
+						,wType = 'B'
+						,wStoreType = ''
+						,wRefNo = ''
+						,RowID = 0
+						,wTranAgentCodeIn = @sTransferAgentCodeIn
+						,wTranAgentCode = ma.wAgentCode
+						,wTranAgentCode_Display = ma.wAgentCode_Display
+						,wRelateAgentCodeIn = ''
+						,wRelateAgentCode = ''
+						,wCompNo = it.wCompNo_to
+						,wCompCName = mc.wCName
+						,wLocationGrp = mc.wLocationGrp
+						,wCageCodeIn = it.wCageCodeIn_to
+						,wCageCName = mca.wCName
+						,wCounter = 1
+						,wCurrCode = it.wCurrCode
+						,wCurDateTime = dbo.fnUTC8Now()
+						,wRemark = N'內部轉帳' + @sSessionIDRemark
+						,wSysRemark = N'內部轉帳' + @sSessionIDRemark
+						,wIsInternalTran = 'Y'
+						,wAmount = wAmount 
+						,wAmountHKD = wAmount  * wFxRate
+						,wFxRate = wFxRate
+						,wFxRateToHKD = wFxRate
+						,wPenalty = 0
+						,wPenaltyHKD = 0
+						,wAction = 'A'
+						,wCustomerRID = 0 
+						,wCustomer = ''
+						,wPrtPage = ''
+						FROM #sTeleBetInternalTran it 
+						INNER JOIN #sCurrList_Telebet cl
+						ON it.wCurrCode = cl.wCurr
+						INNER JOIN dbo.mAgent ma
+						ON ma.wAgentCodeIn = @sTransferAgentCodeIn
+						INNER JOIN dbo.mCompany mc
+						ON it.wCompNo_to = mc.wCompNo
+						INNER JOIN dbo.mCage mca
+						ON it.wCageCodeIn_to = mca.wCageCodeIn
+						WHERE it.wRunID = @sRunIndex
+					END
+
+					SET @sRunIndex = @sRunIndex + 1
+				END
+			END
 
 			BEGIN --存回AGENT
 				SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTeleBetTranData stbtd 
@@ -1128,7 +1627,7 @@ BEGIN
 							,wStoreType = ''
 							,wRefNo = ''
 							,RowID = 0
-							,wTranAgentCodeIn = @sPROPSAgentCodeIn
+							,wTranAgentCodeIn = @sTransferAgentCodeIn
 							,wTranAgentCode = ma.wAgentCode
 							,wTranAgentCode_Display = ma.wAgentCode_Display
 							,wRelateAgentCodeIn = ''
@@ -1141,8 +1640,8 @@ BEGIN
 							,wCounter = 1
 							,wCurrCode = it.wCurrCode
 							,wCurDateTime = dbo.fnUTC8Now()
-							,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000)) + N' 萬' + it.wCurrCode
-							,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000)) + N' 萬' + it.wCurrCode
+							,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000 AS NUMERIC(18, 4)))) + N' 萬' + it.wCurrCode + @sSessionIDRemark
+							,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000 AS NUMERIC(18, 4)))) + N' 萬' + it.wCurrCode + @sSessionIDRemark
 							,wIsInternalTran = 'N'
 							,wAmount = CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END 
 							,wAmountHKD = CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END  * wFxRate
@@ -1155,10 +1654,10 @@ BEGIN
 							,wCustomer = ''
 							,wPrtPage = ''
 							FROM #sTeleBetTranData it 
-							INNER JOIN #sCurrList cl
+							INNER JOIN #sCurrList_Telebet cl
 							ON it.wCurrCode = cl.wCurr
 							INNER JOIN dbo.mAgent ma
-							ON ma.wAgentCodeIn = @sPROPSAgentCodeIn
+							ON ma.wAgentCodeIn = @sTransferAgentCodeIn
 							INNER JOIN dbo.mCompany mc
 							ON it.wCompNo = mc.wCompNo
 							INNER JOIN dbo.mCage mca
@@ -1230,8 +1729,8 @@ BEGIN
 							,wCounter = 1
 							,wCurrCode = it.wCurrCode
 							,wCurDateTime = dbo.fnUTC8Now()
-							,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000)) + N' 萬' + it.wCurrCode
-							,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000)) + N' 萬' + it.wCurrCode 
+							,wRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000 AS NUMERIC(18, 4)))) + N' 萬' + it.wCurrCode + @sSessionIDRemark
+							,wSysRemark = N'轉帳 本金 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END / 10000 AS NUMERIC(18, 4)))) + N' 萬' + it.wCurrCode + @sSessionIDRemark
 							,wIsInternalTran = 'N'
 							,wAmount = CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END 
 							,wAmountHKD = CASE WHEN it.wRtnAgentAmt > it.wHoldAmt THEN it.wHoldAmt ELSE it.wRtnAgentAmt END  * wFxRate
@@ -1244,7 +1743,7 @@ BEGIN
 							,wCustomer = ''
 							,wPrtPage = ''
 							FROM #sTeleBetTranData it 
-							INNER JOIN #sCurrList cl
+							INNER JOIN #sCurrList_Telebet cl
 							ON it.wCurrCode = cl.wCurr
 							INNER JOIN dbo.mAgent ma
 							ON ma.wAgentCodeIn = it.wAgentCodeIn
@@ -1308,7 +1807,7 @@ BEGIN
 							,wStoreType = ''
 							,wRefNo = ''
 							,RowID = 0
-							,wTranAgentCodeIn = @sPROPSAgentCodeIn
+							,wTranAgentCodeIn = @sTransferAgentCodeIn
 							,wTranAgentCode = ma.wAgentCode
 							,wTranAgentCode_Display = ma.wAgentCode_Display
 							,wRelateAgentCodeIn = ''
@@ -1321,8 +1820,8 @@ BEGIN
 							,wCounter = 1
 							,wCurrCode = it.wCurrCode
 							,wCurDateTime = dbo.fnUTC8Now()
-							,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL,(it.wRtnAgentAmt - it.wHoldAmt) / 10000 )) + N'萬' + it.wCurrCode
-							,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL,(it.wRtnAgentAmt - it.wHoldAmt) / 10000 )) + N'萬' + it.wCurrCode 
+							,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wRtnAgentAmt - it.wHoldAmt) / 10000 AS NUMERIC(18, 4)))) + N'萬' + it.wCurrCode + @sSessionIDRemark
+							,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 提 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wRtnAgentAmt - it.wHoldAmt) / 10000 AS NUMERIC(18, 4)))) + N'萬' + it.wCurrCode + @sSessionIDRemark
 							,wIsInternalTran = 'N'
 							,wAmount = it.wRtnAgentAmt - it.wHoldAmt
 							,wAmountHKD = it.wRtnAgentAmt - it.wHoldAmt  * wFxRate
@@ -1335,10 +1834,10 @@ BEGIN
 							,wCustomer = ''
 							,wPrtPage = ''
 							FROM #sTeleBetTranData it 
-							INNER JOIN #sCurrList cl
+							INNER JOIN #sCurrList_Telebet cl
 							ON it.wCurrCode = cl.wCurr
 							INNER JOIN dbo.mAgent ma
-							ON ma.wAgentCodeIn = @sPROPSAgentCodeIn
+							ON ma.wAgentCodeIn = @sTransferAgentCodeIn
 							INNER JOIN dbo.mCompany mc
 							ON it.wCompNo = mc.wCompNo
 							INNER JOIN dbo.mCage mca
@@ -1412,8 +1911,8 @@ BEGIN
 							,wCounter = 1
 							,wCurrCode = it.wCurrCode
 							,wCurDateTime = dbo.fnUTC8Now()
-							,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL,(it.wRtnAgentAmt - it.wHoldAmt) / 10000 )) + N'萬' + it.wCurrCode
-							,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL,(it.wRtnAgentAmt - it.wHoldAmt) / 10000 )) + N'萬' + it.wCurrCode 
+							,wRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wRtnAgentAmt - it.wHoldAmt) / 10000 AS NUMERIC(18, 4)))) + N'萬' + it.wCurrCode + @sSessionIDRemark
+							,wSysRemark = N'轉帳 羸錢 ' + ma.wAgentCode_Display + N' 存 ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST((it.wRtnAgentAmt - it.wHoldAmt) / 10000 AS NUMERIC(18, 4)))) + N'萬' + it.wCurrCode + @sSessionIDRemark
 							,wIsInternalTran = 'N'
 							,wAmount = it.wRtnAgentAmt - it.wHoldAmt 
 							,wAmountHKD = it.wRtnAgentAmt - it.wHoldAmt  * wFxRate
@@ -1426,7 +1925,7 @@ BEGIN
 							,wCustomer = ''
 							,wPrtPage = ''
 							FROM #sTeleBetTranData it 
-							INNER JOIN #sCurrList cl
+							INNER JOIN #sCurrList_Telebet cl
 							ON it.wCurrCode = cl.wCurr
 							INNER JOIN dbo.mAgent ma
 							ON ma.wAgentCodeIn = it.wAgentCodeIn
@@ -1445,6 +1944,138 @@ BEGIN
 
 			END
 
+
+			IF @sBPlayTranRID IS NOT NULL AND ISNULL(@sBPlayRefNo,'') != ''
+			BEGIN --B數
+				EXEC spa.SetBPlayExchange
+					@pMainCompNo = @pMainCompNo, -- int
+				    @pMainCageCodeIn = @pMainCageCodeIn, -- varchar(14)
+				    @pMainCounter = @pMainCounter, -- varchar(2)
+				    @pBPlayTranRID = @sBPlayTranRID, -- bigint
+				    @pCompNo = @sBPlayCompNo, -- int
+				    @pCageCodeIn = @sBPlayCageCodeIn, -- varchar(14)
+				    @pCounter = '1', -- varchar(2)
+				    @pUpdBy = @pUpdBy, -- bigint
+				    @pAuthBy = @pAuthBy, -- bigint
+				    @pRunInsert = 'N', -- char(1)
+				    @pRtnCode = @pErrCode OUTPUT, -- int
+				    @pErrMessage = @pErrMsg OUTPUT,-- nvarchar(2000)
+					@pGuid = @sGUID,
+					@pIsRtnTable = 'N',
+					@pRtnTable = @sBPlayResultXml OUTPUT,
+					@pTelebetRtnAmt = @pTelebetRtnAmt
+
+				IF @pErrCode > 0 BEGIN
+					RAISERROR (@pErrMsg, 16, 1);
+				END
+
+				--SELECT @sBPlayResultXml
+				
+				EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @sBPlayResultXml
+
+				INSERT 	INTO
+	    			#sSetTelebetExchange_BPlayResult
+				SELECT * 
+				FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
+				WITH (
+					RowID INT,
+					wTranType VARCHAR(2),
+					wAgentCodeIn VARCHAR(14),
+					wCashChip NUMERIC(18, 9),
+					wRemark NVARCHAR(1000),
+					wAgentCode NVARCHAR(20),
+					wCName NVARCHAR(30),
+					wCurrCode VARCHAR(3),
+					wGUID VARCHAR(30)
+				)
+				
+				EXEC sp_xml_removedocument @sDocHandle
+				--SELECT * FROM #sSetTelebetExchange_BPlayResult
+
+				INSERT INTO @Result
+				( TranID ,
+					DtlID ,
+					wTranSeq ,
+					wTranSubSeq ,
+					wTransferTranType ,
+					wTranType ,
+					wTransferType ,
+					wType ,
+					wStoreType ,
+					wRefNo ,
+					RowID ,
+					wTranAgentCodeIn ,
+					wTranAgentCode ,
+					wTranAgentCode_Display ,
+					wRelateAgentCodeIn ,
+					wRelateAgentCode ,
+					wCompNo ,
+					wCompCName ,
+					wLocationGrp ,
+					wCageCodeIn ,
+					wCageCName ,
+					wCounter ,
+					wCurrCode ,
+					wCurDateTime ,
+					wRemark ,
+					wSysRemark ,
+					wIsInternalTran ,
+					wAmount ,
+					wAmountHKD ,
+					wFxRate ,
+					wFxRateToHKD ,
+					wPenalty ,
+					wPenaltyHKD ,
+					wAction ,
+					wCustomerRID ,
+					wCustomer ,
+					wPrtPage
+				)
+				SELECT 
+				TranID = 1
+				,DtlID = 7 + rs.RowID
+				,wTranSeq = 7 + rs.RowID
+				,wTranSubSeq = 7 + rs.RowID
+				,wTransferTranType = CASE WHEN rs.wTranType = 'CS' THEN 'TO' ELSE 'FROM' END 
+				,wTranType = rs.wTranType					
+				,wTransferType = 'CHIP'
+				,wType = 'B'
+				,wStoreType = ''
+				,wRefNo = ''
+				,RowID = 0
+				,wTranAgentCodeIn = rs.wAgentCodeIn
+				,wTranAgentCode = rs.wAgentCode
+				,wTranAgentCode_Display = ma.wAgentCode_Display
+				,wRelateAgentCodeIn = ''
+				,wRelateAgentCode = ''
+				,wCompNo = @sBPlayCompNo
+				,wCompCName = ''
+				,wLocationGrp = ''
+				,wCageCodeIn = @sBPlayCageCodeIn
+				,wCageCName = ''
+				,wCounter = 1
+				,wCurrCode = rs.wCurrCode
+				,wCurDateTime = dbo.fnUTC8Now()
+				,wRemark = rs.wRemark
+				,wSysRemark = rs.wRemark
+				,wIsInternalTran = 'N'
+				,wAmount = rs.wCashChip
+				,wAmountHKD = rs.wCashChip
+				,wFxRate = 1
+				,wFxRateToHKD = 1
+				,wPenalty = 0
+				,wPenaltyHKD = 0
+				,wAction = 'A'
+				,wCustomerRID = 0 
+				,wCustomer = ''
+				,wPrtPage = ''
+				FROM #sSetTelebetExchange_BPlayResult rs
+				INNER JOIN dbo.mAgent ma
+				ON rs.wAgentCodeIn = ma.wAgentCodeIn
+
+			END
+
+			IF @sBPlayTranRID IS NULL AND ISNULL(@sBPlayRefNo,'') = ''
 			BEGIN --回M
 				SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTeleBetMarkerData 
 			
@@ -1516,8 +2147,8 @@ BEGIN
 						,wCounter = 1
 						,wCurrCode = md.wCurrCode
 						,wCurDateTime = dbo.fnUTC8Now()
-						,wRemark = N'回M ' + md.wIOURefNo + N' ' + CONVERT(NVARCHAR(20),CONVERT(REAL, md.wRtnAmt / 10000)) + N' 萬' + md.wCurrCode
-						,wSysRemark = N'回M ' + md.wIOURefNo + N' ' + CONVERT(NVARCHAR(20),CONVERT(REAL, md.wRtnAmt / 10000)) + N' 萬' + md.wCurrCode
+						,wRemark = N'回M ' + md.wIOURefNo + N' ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(md.wRtnAmt AS NUMERIC(18,4)) / 10000)) + N' 萬' + md.wCurrCode
+						,wSysRemark = N'回M ' + md.wIOURefNo + N' ' + CONVERT(NVARCHAR(20),CONVERT(REAL, CAST(md.wRtnAmt AS NUMERIC(18,4)) / 10000)) + N' 萬' + md.wCurrCode
 						,wIsInternalTran = 'N'
 						,wAmount = md.wRtnAmt
 						,wAmountHKD = md.wRtnAmt * iou.wFxRate
@@ -1530,8 +2161,6 @@ BEGIN
 						,wCustomer = ''
 						,wPrtPage = ''
 						FROM #sTeleBetMarkerData md 
-						INNER JOIN #sTeleBetRtnMarkerData rmd
-						ON md.wRunID = rmd.wRefRunID
 						INNER JOIN dbo.eIOUTran iou
 						ON md.wIOURefNo = iou.wRefNo
 						AND RIGHT(iou.wTranType,1) = 'O'
@@ -1543,18 +2172,23 @@ BEGIN
 						INNER JOIN mCage mca
 						ON md.wCageCodeIn = mca.wCageCodeIn
 						WHERE md.wRunID = @sRunIndex
+
 					END
+
+					SET @sRunIndex = @sRunIndex + 1
 				END
 			END
 
 		END
+
+		SET @pGuid = @sGUID;
 
 		SELECT * FROM @Result
 
 		IF @sBeginTranCount = 0
 			AND @@trancount > 0
 		BEGIN
-			COMMIT
+			ROLLBACK
 		END
 	END TRY
 
@@ -1604,8 +2238,8 @@ BEGIN
 			@sErrMessageLog OUTPUT
 	END CATCH
 
-
-	
+	IF OBJECT_ID('tempdb..#sTeleBetOverFlowPointData') IS NOT NULL
+	DROP TABLE #sTeleBetOverFlowPointData
 	IF OBJECT_ID('tempdb..#sTeleBetHoldData') IS NOT NULL
 	DROP TABLE #sTeleBetHoldData
 	IF OBJECT_ID('tempdb..#sTeleBetRtnMarkerData') IS NOT NULL
@@ -1618,7 +2252,10 @@ BEGIN
 	DROP TABLE #sTeleBetInternalTran
 	IF OBJECT_ID('tempdb..#stmpTeleBetTranData') IS NOT NULL
 	DROP TABLE #stmpTeleBetTranData
-
+	IF OBJECT_ID('tempdb..#sSetTelebetExchange_BPlayResult') IS NOT NULL
+	DROP TABLE #sSetTelebetExchange_BPlayResult
+	IF OBJECT_ID('tempdb..#sCurrList_Telebet') IS NOT NULL
+	DROP TABLE #sCurrList_Telebet
 
 END
 GO

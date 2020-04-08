@@ -3891,6 +3891,4 @@ BEGIN
 	IF object_id('tempdb..#tmpMaxIOUHold') IS NOT NULL
 		DROP TABLE #tmpMaxIOUHold
 END
-
-
 GO

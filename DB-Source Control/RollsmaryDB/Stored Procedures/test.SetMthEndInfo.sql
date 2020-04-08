@@ -1685,7 +1685,6 @@ BEGIN
 	--------------------------------------------------------------------------------------
 	Declare @sTryRunDeveloperTestMode varchar(1) = 'Y'
 	-- set to Y when testing the TryRun when develop (for code testing) 
-	SET @sTryRunDeveloperTestMode = 'N'
 	
 	IF @sTryRunDeveloperTestMode = 'Y'
 	BEGIN 

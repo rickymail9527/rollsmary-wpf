@@ -16,8 +16,6 @@ CREATE PROCEDURE [spa].[eRollTranRecordInsertXML]
 	/*
 		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
 				#2 - 2018-06-04 - spa.SetSettleItemSetGenerate 搬入去eQueProcs
-
-		--2019-12-25 R#67491,OP#35492 [新會籍] 客人入場提示會籍部SMS
 	*/
 AS 
 SET NOCOUNT ON
@@ -253,14 +251,6 @@ BEGIN TRY
 		AND
 			(ds.wDate != cs.wDate OR ds.wShift != cs.wShift OR ds.wPeriodCodeIn != sp.wPeriodCodeIn)
     END
-
-	IF ISNULL(@wTranNo,'') <> '' BEGIN
-		IF (SELECT COUNT(1) FROM dbo.eRollingCentreDtl AS ercd WHERE ercd.wType = 'R_SUSPEND' AND ercd.wStatus = 'O' AND ercd.wRefNo = @wTranNo) > 0 BEGIN
-			set @pRtnCode = 6
-			set @pErrMessage = N'轉碼卡已暫離'
-			raiserror (@pErrMessage, 11, 1)
-		END
-	END
 
 
     SELECT
@@ -1772,17 +1762,6 @@ BEGIN TRY
    IF @sIsSendToSunPeople = 'Y'
         BEGIN
              EXEC spa.SetQueProcsCustwinlossOpenSMSCRM @pRollTranRowID = @sRollTranRowNo
-
-			 --2019-12-25 R#67491,OP#35492 [新會籍] 客人入場提示會籍部SMS
-			 DECLARE @sCheckIfNeedRemindCompErrCode INT = 0,
-					 @sCheckIfNeedRemindCompErrMsg NVARCHAR(200)
-
-			 EXEC spa.SetQueProcsCheckIfNeedRemindComp @wTranNo, @sCheckIfNeedRemindCompErrCode OUTPUT, @sCheckIfNeedRemindCompErrMsg OUTPUT
-
-			 IF	@sCheckIfNeedRemindCompErrCode <> 0
-			 BEGIN
-				 RAISERROR(@sCheckIfNeedRemindCompErrMsg, 11, 1)
-			 END
         END;
 
 	if (@sBeginTranCount = 0)
@@ -2038,7 +2017,6 @@ IF OBJECT_ID('tempdb..#sMDAgentLst') IS NOT NULL
 	DROP TABLE #sMDAgentLst	
 
 /*ENDREGION*/
-
 
 
 GO

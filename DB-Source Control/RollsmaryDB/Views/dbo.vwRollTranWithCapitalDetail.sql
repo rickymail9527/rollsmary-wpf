@@ -4,8 +4,6 @@ SET ANSI_NULLS ON
 GO
 
 
-
-
 CREATE VIEW [dbo].[vwRollTranWithCapitalDetail]
 AS
 SELECT        rt.RowID, rt.wCompNo, rt.wCageCodeIn, rt.wTranNo, rt.wDate, rt.wShift, rt.wInDateTime, rt.wOutDateTime, rt.wCounter, rt.wRollCount, rt.wChipCode, rt.wAgentCodeIn, 
@@ -22,10 +20,6 @@ WHERE        (rtd.wSetType = 'KEY' OR
                          (rt.wRollCount = 0) 
 GROUP BY rt.RowID, rt.wCompNo, rt.wCageCodeIn, rt.wTranNo, rt.wDate, rt.wShift, rt.wInDateTime, rt.wOutDateTime, rt.wCounter, rt.wRollCount, rt.wChipCode, rt.wAgentCodeIn, 
                          rt.wCurrCode, rt.wCardCode, rt.wRolling, rt.wCustWinLoss, rt.wStatus, rt.wStatus_Place, rt.wStatus_SMS, rt.wPeriodCodeIn, rt.wUpdBy, rt.wUpdDt,rt.wTelbSessionID
-
-
-
-
 
 
 

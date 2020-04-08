@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[eSettleTran]
 [wSettleTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wDate] [date] NULL,
-[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wCurD__09D45A2B] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wCurD__627C2C96] DEFAULT ([dbo].[fnUTC8Now]()),
 [wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSettleType] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -46,9 +46,9 @@ CREATE TABLE [dbo].[eSettleTran]
 [wPaidBy] [bigint] NULL,
 [wPaidDt] [datetime2] NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wUpdD__0AC87E64] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wUpdD__637050CF] DEFAULT ([dbo].[fnUTC8Now]()),
 [wSettleLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCurTotDrinkRemain] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wCurT__3B39D8F1] DEFAULT ((0)),
+[wCurTotDrinkRemain] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wCurT__64647508] DEFAULT ((0)),
 [wRecBy] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRemarkCancel] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -84,7 +84,7 @@ CREATE TABLE [dbo].[eSettleTran]
 [wRewardsI_Comm] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTran_wRewardsI_Comm] DEFAULT ((0)),
 [wRewardsCI_Comm] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTran_wRewardsCI_Comm] DEFAULT ((0)),
 [wRewardsMI_Comm] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTran_wRewardsMI_Comm] DEFAULT ((0))
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -158,7 +158,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eSettleTran] ADD CONSTRAINT [PK__eSettleTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSettleTran] ADD CONSTRAINT [PK__eSettleTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eSettleTran01] ON [dbo].[eSettleTran] ([wSettleLineGrp], [wYearMth], [wLocationGrp]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

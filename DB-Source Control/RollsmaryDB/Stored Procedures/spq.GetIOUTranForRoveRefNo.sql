@@ -95,7 +95,7 @@ BEGIN TRY
 			ISNULL(mc.wCustCName, '') AS wBorrower,
 			iou.wCurrCode,
 			iou.wAmount,
-			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO','PO') THEN (iou.wAmount - iou.wTotSetAmt
+			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO') THEN (iou.wAmount - iou.wTotSetAmt
 				) ELSE (iouCS.wAmount - iouCS.wTotSetAmt) END AS 
 			wPendingAmount,
 			iou.wPenaltyRtnAmount,
@@ -112,7 +112,7 @@ BEGIN TRY
 			iou.wRoveRefNo
 		FROM cteAllIOUTran AS iou
 		LEFT OUTER JOIN cteAllIOUTran AS iouCS
-			ON iou.wTranType IN ('SR', 'IR', 'CIR','PR')
+			ON iou.wTranType IN ('SR', 'IR', 'CIR')
 				AND iouCS.wTranType IN ('SO', 'IO', 'CIO')
 				AND iou.wRefNo = iouCS.wRefNo
 		INNER JOIN dbo.mAgent AS a WITH (NOLOCK)
@@ -226,7 +226,6 @@ BEGIN CATCH
 			1
 			);
 END CATCH
-
 
 
 

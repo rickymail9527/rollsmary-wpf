@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [spq].[GetCustExternalRollDtl] (
 	/*
 		版面：主界面-->客人買碼button popup-->客人買碼確認

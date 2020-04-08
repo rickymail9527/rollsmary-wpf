@@ -3,9 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 
-
-
-
 CREATE VIEW [mdRpt].[vwAgentOPTranDtl_MD]
 AS
 WITH cteFxRateMth
@@ -37,6 +34,4 @@ ON ma.wAgentCodeIn = eotd.wIntroducer  --2018-08-22,OP#21253,改為使用wIntrod
 AND ma.wLineGrp <> 'V'
 LEFT JOIN cteFxRateMth curr
 	ON eotd.wCustCurrCode = curr.wCurrCode;
-
-
 GO

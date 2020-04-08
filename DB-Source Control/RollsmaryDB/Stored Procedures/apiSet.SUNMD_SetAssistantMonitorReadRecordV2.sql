@@ -82,8 +82,8 @@ AS
                 SELECT  wADAccount      = @pADAccount,
                         wTable          = CASE wType WHEN 'COMPLAINT'   THEN 'eComplaint'
                                                      WHEN 'REQUEST'     THEN 'eAdvice'
-                                                     WHEN 'ADVICE'      THEN 'eAdvice'
-                                                     WHEN 'APPROVAL'    THEN 'CreditApplication'
+                                                     WHEN 'ADVICE'          THEN 'eAdvice'
+                                                     WHEN 'APPROVAL' THEN 'CreditApplication'
                                                      ELSE '' END,
                         wTableRid       = RowID,
                         wLatestLogRid   = wLogRid

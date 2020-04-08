@@ -36,55 +36,8 @@ BEGIN
     SET @sYear = LEFT(@pYearMth, 4);
     SET @sMonth = RIGHT(@pYearMth, 2);
 
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
-
-DECLARE @sTable VARCHAR(50),
-				@sDateTime VARCHAR(20),
-				@sUseArchSettleTran VARCHAR(1),
-				@sUseArchRollTran VARCHAR(1),
-				@sUseArchSettleItemSetLevel VARCHAR(1),
-				@sUseArchBPlayTran VARCHAR(1),
-				@sUseArchTelebetTranInfo_EasyBet VARCHAR(1),
-				@sUseArchTelebetTran VARCHAR(1);
-
-		SET @sTable = 'eSettleTran';
-		SET @sDateTime = @pYearMth + '01';
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                    @pDateTime = @sDateTime,	 -- varchar(20)
-							@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
-
-		SET @sTable = 'eRollTran';
-		SET @sDateTime = @pYearMth + '01';
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
-
-		SET @sTable = 'eSettleItemSetLevel';
-		SET @sDateTime = @pYearMth + '01';
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchSettleItemSetLevel OUTPUT;	--varchar(1)
-
-		SET @sTable = 'eBPlayTran';
-		SET @sDateTime = @pYearMth + '01';
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchBPlayTran OUTPUT;	--varchar(1)
-
-		SET @sTable = 'eTelebetTranInfo_EasyBet';
-		SET @sDateTime = @pYearMth + '01';
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchTelebetTranInfo_EasyBet OUTPUT;	--varchar(1)
-
-		SET @sTable = 'eTelebetTran';
-		SET @sDateTime = @pYearMth + '01';
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchTelebetTran OUTPUT;	--varchar(1)
-
-							
+	DECLARE @sUseArch VARCHAR(1)
+	SELECT @sUseArch = dbo.fnGetUseArch(@pYearMth + '01')
 
     --------------------------------------------------------------------
     CREATE TABLE #rtnTable (
@@ -97,6 +50,7 @@ DECLARE @sTable VARCHAR(50),
 	   wAmount_Share	  DECIMAL(18, 4),
 	   wAmount_NonShare	  DECIMAL(18, 4)
     );
+
     CREATE NONCLUSTERED INDEX idx_agentCodeIn
     ON #rtnTable
     (
@@ -112,31 +66,25 @@ DECLARE @sTable VARCHAR(50),
 	   wCurrCode	VARCHAR(3)
     );
 
-    Create table #sLocCompList
-    (	
-        wCompNo int,        
-        wCageCodeIn varchar(14) ,
-        wCName nvarchar(30) ,
-		wCurr varchar(3) ,
-        wDrinkGrp int,
-        wSortSeq int,
-        wStatus varchar(2) ,		
-		wMain smallint,
-		wNotForRolling smallint	,
-		wCompNoMain INT,
-		wCageCodeInMain varchar(14),
-		wSettleTranNo VARCHAR(15),
-		wSettleCageCodeIn varchar(14) ,
-		wMainCompNo_Share int,
-		wMainCageCodeIn_Share varchar(14) ,
-		wMainCompNo_NonShare int,
-		wMainCageCodeIn_NonShare varchar(14) ,
-		wLastCompNo_Share int,
-		wLastCageCodeIn_Share varchar(14) ,
-		wLastCompNo_NonShare INT,
-		wLastCageCodeIn_NonShare varchar(14) ,
-		wLocationGrp VARCHAR(15)
-    ); 
+    CREATE TABLE #sLocCompList (
+	   wCompNo		    INT,
+	   wCageCodeIn		    VARCHAR(14),
+	   wCName			    NVARCHAR(30),
+	   wCurr			    VARCHAR(3),
+	   wDrinkGrp		    INT,
+	   wSortSeq		    INT,
+	   wStatus		    VARCHAR(2),
+	   wMain			    SMALLINT,
+	   wNotForRolling	    SMALLINT,
+	   wCompNoMain		    INT,
+	   wSettleTranNo	    VARCHAR(15),
+	   wSettleCageCodeIn    VARCHAR(14),
+	   wMainCompNo_Share    INT,
+	   wMainCompNo_NonShare INT,
+	   wLastCompNo_Share    INT,
+	   wLastCompNo_NonShare INT,
+	   wLocationGrp	    VARCHAR(15)
+    );
 
     CREATE TABLE #sRateList (
 	   wRowId		    INT		    IDENTITY(1, 1) PRIMARY KEY,
@@ -151,6 +99,7 @@ DECLARE @sTable VARCHAR(50),
 	   wCommRate	    NUMERIC(18, 6) DEFAULT 0,
 	   wDrinkRate	    NUMERIC(18, 6) DEFAULT 0,
 	   wType		    VARCHAR(1)	    DEFAULT '', -- B-Bonus, '' -Normal
+	   wIsRewards		VARCHAR(1),
 	   UNIQUE CLUSTERED
 	   (
 		  wAgentCodeIn,
@@ -159,32 +108,30 @@ DECLARE @sTable VARCHAR(50),
 	   )
     );
 
-    Create table #sCurrList
-    (	
-		wTableType varchar(10) ,
-		wCurr varchar(3) ,
-		wCName nvarchar(20) ,
-		wEName nvarchar(20) ,
-		wFxRate NUMERIC(12,6) default 0,
-		wFxRateDivide NUMERIC(12,6) default 0,
-		wFxRateDaily NUMERIC(12,6) default 0,
-		wFxRateDivideDaily NUMERIC(12,6) default 0,
-		wGlobalPointFxRate NUMERIC(12,6) default 0,
-		wToCurr varchar(3) 		
-    );
+    --Create table #sCurrList
+    --   (	
+    --	wTableType varchar(10) ,
+    --	wCurr varchar(3) ,
+    --	wCName nvarchar(20) ,
+    --	wEName nvarchar(20) ,
+    --	wFxRate NUMERIC(12,6) default 0,
+    --	wFxRateDivide NUMERIC(12,6) default 0,
+    --	wFxRateDaily NUMERIC(12,6) default 0,
+    --	wFxRateDivideDaily NUMERIC(12,6) default 0,
+    --	wGlobalPointFxRate NUMERIC(12,6) default 0,
+    --	wToCurr varchar(3) 		
+    --   );
 
-	-- New Temp Table For #sCurrList
-	Create table #sSettleCurrList 
-	(	
-		wYearMth			VARCHAR(6),
-		wType				VARCHAR(10),
-		wCurrCode			VARCHAR(3), 
-		wToCurrCode			VARCHAR(3), 
-		wFxRate				NUMERIC(12,6) default 0, 
-		wFxRateDivide		NUMERIC(12,6) default 0, 
-		wFxRateDaily		NUMERIC(12,6) default 0, 
-		wFxRateDivideDaily	NUMERIC(12,6) default 0
-	);
+    CREATE TABLE #sSettleCurrList (
+	   wYearMth		  VARCHAR(6),
+	   wTableType		  VARCHAR(10),
+	   wCurr			  VARCHAR(3),
+	   wToCurr		  VARCHAR(3),
+	   wFxRate		  NUMERIC(12, 6) DEFAULT 0,
+	   wFxRateDivide	  NUMERIC(12, 6) DEFAULT 0,
+	   wFxRateDaily	  NUMERIC(12, 6) DEFAULT 0,
+	   wFxRateDivideDaily NUMERIC(12, 6) DEFAULT 0
+    );
 
     CREATE TABLE #sIOUBonus (
 	   wRollTranNo VARCHAR(14),
@@ -233,120 +180,6 @@ DECLARE @sTable VARCHAR(50),
 	   wIsTelbRolling	 CHAR(1)
     );
 
-	Create table #sBFDrinkList
-    (	
-		wRID bigint IDENTITY(1,1) NOT NULL,
-		wType VARCHAR(20),
-		wBFDrinkRID bigint,
-		wCompNo int,      
-		wCageCodeIn VARCHAR(14),
-        wAgentCodeIn varchar(14) ,  
-		wCurrCode varchar(3) ,
-		wFxRate NUMERIC(12,6) default 0,
-		wYearMth VARCHAR(6),       
-        wExpirePeriod varchar(6),
-        wBFDrinkShare NUMERIC(18,4) default 0,
-        wBFDrinkNonShare NUMERIC(18,4) default 0,
-        wBFDrinkShareSettle NUMERIC(18,4) default 0,
-        wBFDrinkNonShareSettle NUMERIC(18,4) default 0,
-        wBFDRinkShareToCash NUMERIC(18,4) default 0,
-		wBFDRinkShareToCashSettle NUMERIC(18,4) default 0,
-        wBFDRinkNonShareToCash NUMERIC(18,4) default 0 ,
-        wDrinkGrp INT ,
-        wSettleRID bigint,
-		wAllowToDeductCardExp varchar(1) , 		
-		wDrinkCurr varchar(3) ,
-		wBFDrinkShare_Org NUMERIC(18,4) default 0,
-        wBFDrinkNonShare_Org NUMERIC(18,4) default 0, 
-		wImportCompNo int, 
-		wImportCageCodeIn varchar(14) ,
-		wLocationGrp VARCHAR(15),
-		UNIQUE Clustered (wType, wAgentCodeIn, wDrinkGrp, wRID)
-    );    
-	CREATE NONCLUSTERED INDEX IDX_BFDrink2 ON #sBFDrinkList (wRID)
-
-	Create table #sExpSummaryList
-    (
-		wRID bigint IDENTITY(1,1) NOT NULL,
-		wPriority smallint,
-		wType VARCHAR(20),		-- BF_EXP, CUR_EXP, NEGPOINT_EXP, BPOINT_EXP
-		wRecordRID bigint null,
-		wCompNo int null,      
-		wCageCodeIn VARCHAR(14) null,
-        wAgentCodeIn varchar(14) ,  
-		wAgentCode nvarchar(20) ,
-		wCurrCode varchar(3) ,
-		wFxRateLocalToHKD_Exp_OrgTran NUMERIC(12,6) default 0,
-		wFxRateLocalToHKD_Exp NUMERIC(12,6) default 0,
-        wExpirePeriod varchar(6),
-		wExpShare_Org NUMERIC(18,4) default 0,
-        wExpNonShare_Org NUMERIC(18,4) default 0,
-		-----
-        wExpShare NUMERIC(18,4) default 0,
-        wExpNonShare NUMERIC(18,4) default 0,
-        wExpShareSettle NUMERIC(18,4) default 0,
-        wExpNonShareSettle NUMERIC(18,4) default 0,
-		-----
-        wExpShareRemain NUMERIC(18,4) default 0,
-        wExpNonShareRemain NUMERIC(18,4) default 0,
-		wExpShareRemain_Final NUMERIC(18,4) default 0,
-        wExpNonShareRemain_Final NUMERIC(18,4) default 0,
-        wDrinkGrp INT  null,
-		wExpGroup varchar(10) , 
-        wSubCard varchar(1) ,
-        wFreeExp varchar(1) default 'N',
-		wFxRateRMB NUMERIC(12,6) default 0,
-		wFxRateHKD NUMERIC(12,6) default 0,
-		wSettleCurrCode varchar(3) ,
-		wSettleRID bigint,
-		wExpTypeDeductPriority smallint NULL,
-		wLocationGrp VARCHAR(15)
-
-		UNIQUE Clustered (wType, wAgentCodeIn, wRID)	
-    );
-
-	Create table #sPointSummaryList
-    (	
-		wRID bigint IDENTITY(1,1) NOT NULL,
-		wPriority smallint,
-		wType VARCHAR(20),		-- BONUS_POINT, FREE_POINT, MTHINT_POINT, BF_TELB_POINT, BF_POINT, CURRENT_POINT, CUR_TELB_POINT
-		wRecordRID bigint null,
-		wCompNo int null,     
-		wCageCodeIn VARCHAR(14) NULL, 
-        wAgentCodeIn varchar(14) ,  
-		wCurrCode nvarchar(5),
-		wYearMth VARCHAR(6),
-		wFxRateLocalToHKD_Point_OrgTran NUMERIC(12,6) default 0,
-		wFxRateLocalToHKD_Point NUMERIC(12,6) default 0,
-        wExpirePeriod varchar(6),
-		wDrinkMix_Org NUMERIC(18,4) default 0,
-		wDrinkShare_Org NUMERIC(18,4) default 0,
-        wDrinkNonShare_Org NUMERIC(18,4) default 0,
-		-----
-		wDrinkMix NUMERIC(18,4) default 0,
-        wDrinkShare NUMERIC(18,4) default 0,
-        wDrinkNonShare NUMERIC(18,4) default 0,
-		wDrinkMixSettle NUMERIC(18,4) default 0,
-        wDrinkShareSettle NUMERIC(18,4) default 0,
-        wDrinkNonShareSettle NUMERIC(18,4) default 0,
-		-----
-		wDrinkShareToCash_Point NUMERIC(18,4) default 0,
-        wDrinkShareToCash NUMERIC(18,4) default 0,
-        wDrinkShareToCashSettle NUMERIC(18,4) default 0,
-		wDrinkNonShareToCash_Point NUMERIC(18,4) default 0,
-		wDrinkNonShareToCash NUMERIC(18,4) default 0,		
-		wDrinkToCashRate NUMERIC(18,4) default 0,		
-        wDrinkGrp INT  null,
-		wIsDrinkToCash varchar(1) default 'N',
-        wSettleRID bigint,
-		wAllowToDeductCardExp varchar(1) , 		
-		wDrinkCurr varchar(3),
-		wPointTypeDeductPriority smallint NULL,
-		wLocationGrp VARCHAR(15),
-		
-		UNIQUE Clustered (wType, wAgentCodeIn, wDrinkGrp, wRID)	
-    );    
-
     CREATE TABLE #sAgentSettleLevelList (wAgentCodeIn VARCHAR(14));
 
     DECLARE @sMthEndCount INT
@@ -356,7 +189,7 @@ DECLARE @sTable VARCHAR(50),
     (
 	   SELECT est.wYearMth, est.wSettleLineGrp FROM dbo.eSettleTran AS est
 	   UNION ALL
-	   SELECT vst.wYearMth, vst.wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
+	   SELECT vst.wYearMth, vst.wSettleLineGrp FROM arch.vwSettleTran AS vst WHERE @sUseArch = 'Y'
     )
     SELECT @sMthEndCount = COUNT(*)
     FROM cteAllSettleTran s
@@ -380,7 +213,6 @@ DECLARE @sTable VARCHAR(50),
 	   lc.wCompNoMain = 33, lc.wLocationGrp = 'philip02'
     FROM #sLocCompList lc
     WHERE lc.wLocationGrp = 'philip01';
-	
     ------------------------------------------------------------------------------
     IF (@sMthEndCount = 0)
     BEGIN
@@ -388,26 +220,61 @@ DECLARE @sTable VARCHAR(50),
 	   ---------------------------------------------------------------------------------	
 	   --PRINT '#1:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	   -- Get Commission Rate of Rolling
-	   INSERT INTO #sRateList (wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate)
+	   INSERT INTO #sRateList (wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate,wIsRewards)
 	   --EXEC dbo.spqGetCommRate 0, @pYearMth, @pAgentCodeIn, '', 'Y', 'N', 'N';
-	   SELECT wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate 
-	   FROM dbo.fnGetCommRate_Settlement(0, '', @pYearMth, @pAgentCodeIn, '', '', 'N', 'N');
-	   
-		-- Get CurrList
-		INSERT INTO #sSettleCurrList ( wYearMth, wType, wCurrCode, wToCurrCode, wFxRate, wFxRateDivide, wFxRateDaily, wFxRateDivideDaily )
-		EXEC [spq].[GetMthEndCurrList] @pYearMth
+	   SELECT * FROM dbo.fnGetCommRate_Settlement(0, '', @pYearMth, @pAgentCodeIn, '', '', 'N', 'N');
 
-		INSERT INTO #sCurrList (wTableType, wCurr, wFxRate, wFxRateDivide, wFxRateDaily, wFxRateDivideDaily, wToCurr)
-		SELECT 
-			sscl.wType,
-			sscl.wCurrCode,
-			sscl.wFxRate,
-			sscl.wFxRateDivide,
-			sscl.wFxRateDaily,
-			sscl.wFxRateDivideDaily,
-			sscl.wToCurrCode 
-		FROM #sSettleCurrList sscl
-	   
+	   -- Get MthEnd Curr list 
+	   INSERT INTO #sSettleCurrList (wYearMth, wTableType, wCurr, wToCurr, wFxRate, wFxRateDivide, wFxRateDaily, wFxRateDivideDaily)
+	   --EXEC [spq].[GetMthEndCurrList] @pYearMth
+	   SELECT * FROM dbo.fnGetMthEndCurrList(@pYearMth);
+
+	   --INSERT INTO #sCurrList (wTableType, wCurr, wFxRate, wFxRateDivide, wFxRateDaily, wFxRateDivideDaily, wToCurr)
+	   --SELECT 
+	   --	sscl.wType,
+	   --	sscl.wCurrCode,
+	   --	sscl.wFxRate,
+	   --	sscl.wFxRateDivide,
+	   --	sscl.wFxRateDaily,
+	   --	sscl.wFxRateDivideDaily,
+	   --	sscl.wToCurrCode 
+	   --FROM #sSettleCurrList sscl
+	   --;
+	   --WITH cteAllRollTran AS
+	   --(
+	   --SELECT
+	   --RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID, wIsSCGunner,
+	   --wPointSettleType
+	   --FROM arch.vwRollTran WITH (NOLOCK)
+	   --UNION ALL
+	   --SELECT
+	   --RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID, wIsSCGunner,
+	   --wPointSettleType
+	   --FROM dbo.eRollTran WITH (NOLOCK)
+	   --)
+	   --SELECT rt.*
+	   --INTO #sAllRollTran
+	   --FROM cteAllRollTran rt WITH (NOLOCK)
+	   --LEFT JOIN #sExcludeRollingCurr er ON rt.wCompNo = er.wCompNo
+	   --					AND er.wCurrCode = rt.wCurrCode
+	   --WHERE ISNULL(rt.wShowType, '') IN ('', 'E')
+	   --  AND er.wCompNo IS NULL;
+	   --WITH cteAllRollTranDtl AS
+	   --(
+	   --SELECT
+	   --RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth, wFxRateChip
+	   --FROM arch.vwRollTranDtl WITH (NOLOCK)
+	   --UNION ALL
+	   --SELECT
+	   --RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth, wFxRateChip
+	   --FROM dbo.eRollTranDtl WITH (NOLOCK)
+	   --)
+	   --SELECT rtd.*
+	   --INTO #sAllRollTranDtl
+	   --FROM cteAllRollTranDtl rtd
+	   --WHERE rtd.wYear = @sYear
+	   --  AND rtd.wMonth = @sMonth;
+
 	   ---------------------------------------------------------------------------------	
 	   --PRINT '#2:' + convert(varchar(30), getdate(),121)
 	   BEGIN
@@ -429,7 +296,7 @@ DECLARE @sTable VARCHAR(50),
 				    RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID,
 				    wIsSCGunner, wPointSettleType
 				FROM arch.vwRollTran WITH (NOLOCK)
-				WHERE @sUseArchRollTran = 'Y' AND ISNULL(wShowType, '') IN ('', 'E')
+				WHERE @sUseArch = 'Y' AND ISNULL(wShowType, '') IN ('', 'E')
 				UNION ALL
 				SELECT
 				    RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID,
@@ -472,7 +339,7 @@ DECLARE @sTable VARCHAR(50),
 					   RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID,
 					   wIsSCGunner, wPointSettleType
 				    FROM arch.vwRollTran WITH (NOLOCK)
-				    WHERE @sUseArchRollTran = 'Y' AND wCompNo IS NULL
+				    WHERE @sUseArch = 'Y' AND wCompNo IS NULL
 				    UNION ALL
 				    SELECT
 					   RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID,
@@ -485,7 +352,7 @@ DECLARE @sTable VARCHAR(50),
 					   rd.RowID, rd.wAgentCodeIn, rd.wTranNo, rd.wCompNo, rd.wCageCodeIn, rd.wYear, rd.wMonth, rd.wFxRateChip
 				    FROM arch.vwRollTranDtl rd WITH (NOLOCK)
 				    INNER JOIN cteAllRollTran ON cteAllRollTran.wTranNo = rd.wTranNo
-				    WHERE @sUseArchRollTran = 'Y' AND wYear = @sYear AND wMonth = @sMonth
+				    WHERE @sUseArch = 'Y' AND wYear = @sYear AND wMonth = @sMonth
 				    UNION ALL
 				    SELECT
 					   rd.RowID, rd.wAgentCodeIn, rd.wTranNo, rd.wCompNo, rd.wCageCodeIn, rd.wYear, rd.wMonth, rd.wFxRateChip
@@ -499,7 +366,7 @@ DECLARE @sTable VARCHAR(50),
 				    UNION ALL
 				    SELECT vrtdr.wRollTypeCode, vrtdr.wRollRatio, vrtdr.wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr
 				    INNER JOIN cteAllRollTranDtl rd ON rd.RowID = vrtdr.wReferRID
-					WHERE @sUseArchRollTran = 'Y'
+					WHERE @sUseArch = 'Y'
 				)
 				INSERT INTO #sRollList_Bonus (wCompNo, wCageCodeIn, wRollTranNo, wAgentCodeIn, wTableType, wPlayType, wRollTypeCode, wCurr, wChipCode,
 										wDrinkGrp, wRolling
@@ -549,7 +416,7 @@ DECLARE @sTable VARCHAR(50),
 											 OR ra.wCurrCode = r.wCurr
 										  )
 				INNER JOIN dbo.mCompany mc ON ra.wCompNo = mc.wCompNo
-				LEFT JOIN #sCurrList cu ON cu.wTableType = r.wTableType
+				LEFT JOIN #sSettleCurrList cu ON cu.wTableType = r.wTableType
 										   AND cu.wCurr = r.wCurr
 										   AND cu.wToCurr = mc.wCurrCode --@sLocationCurrCode						
 				GROUP BY r.wCompNo, r.wCageCodeIn, r.wCurr, r.wAgentCodeIn
@@ -569,7 +436,7 @@ DECLARE @sTable VARCHAR(50),
 			 UNION ALL
 			 SELECT
 				vsisl.wAgentCodeIn, vsisl.wEffectYearMth, vsisl.wExpireYearMth, vsisl.wLvlAgentCodeIn
-			 FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArchSettleItemSetLevel = 'Y'
+			 FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArch = 'Y'
 		  )
 		  INSERT INTO #sAgentSettleLevelList
 		  SELECT DISTINCT
@@ -591,7 +458,7 @@ DECLARE @sTable VARCHAR(50),
 				RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID, wIsSCGunner,
 				wPointSettleType
 			 FROM arch.vwRollTran WITH (NOLOCK)
-			 WHERE @sUseArchRollTran = 'Y' AND ISNULL(wShowType, '') IN ('', 'E')
+			 WHERE @sUseArch = 'Y' AND ISNULL(wShowType, '') IN ('', 'E')
 			 UNION ALL
 			 SELECT
 				RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo, wCageCodeIn, wCurrCode, wTableType, wPlayType, wChipCode, wTelbSessionID, wIsSCGunner,
@@ -603,7 +470,7 @@ DECLARE @sTable VARCHAR(50),
 			 SELECT
 				RowID, wAgentCodeIn, wTranNo, wCompNo, wCageCodeIn, wYear, wMonth, wFxRateChip
 			 FROM arch.vwRollTranDtl rd WITH (NOLOCK)
-			 WHERE @sUseArchRollTran = 'Y'
+			 WHERE @sUseArch = 'Y'
 			   AND rd.wYear = @sYear
 			   AND rd.wMonth = @sMonth
 			 UNION ALL
@@ -619,7 +486,7 @@ DECLARE @sTable VARCHAR(50),
 			 FROM dbo.eRollTranDtlRatio AS ertdr WITH (INDEX(eRollTranDtlRatio_idx))
 			 UNION ALL
 			 SELECT vrtdr.wRollTypeCode, vrtdr.wRollRatio, vrtdr.wReferRID FROM arch.vwRollTranDtlRatio AS vrtdr
-			 WHERE @sUseArchRollTran = 'Y'
+			 WHERE @sUseArch = 'Y'
 		  )
 		  INSERT INTO #sRollList (wCompNo, wCageCodeIn, wRollTypeCode, wAgentCodeIn, wPlayType, wChipCode, wTableType, wCurr, wDrinkGrp, wShowType, wRolling,
 							 wDrinkShare, wIsTelbRolling, wIsSCGunner, wPointSettleType
@@ -658,14 +525,14 @@ DECLARE @sTable VARCHAR(50),
 		  (
 			 SELECT
 				RowID, wTranNo, wTableType, wPlayType, wChipCode, wShowType, wCompNo, wCageCodeIn
-			 FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
+			 FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
 			 UNION ALL
 			 SELECT
 				RowID, wTranNo, wTableType, wPlayType, wChipCode, wShowType, wCompNo, wCageCodeIn
 			 FROM dbo.eRollTran WITH (NOLOCK)
 		  ),	  cteAllRollTranDtl AS
 		  (
-			 SELECT RowID, wFxRateChip, wTranNo, wCurrCode FROM arch.vwRollTranDtl WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
+			 SELECT RowID, wFxRateChip, wTranNo, wCurrCode FROM arch.vwRollTranDtl WITH (NOLOCK) WHERE @sUseArch = 'Y'
 			 UNION ALL
 			 SELECT RowID, wFxRateChip, wTranNo, wCurrCode FROM dbo.eRollTranDtl WITH (NOLOCK)
 		  ),	  cteBPlayTran AS
@@ -677,7 +544,7 @@ DECLARE @sTable VARCHAR(50),
 		  (
 			 SELECT ebptd.RowID, ebptd.wCompNo, ebptd.wCageCodeIn, ebptd.wCapitalType, ebptd.wBPlayTranRID FROM dbo.eBPlayTranDtl AS ebptd
 			 UNION ALL
-			 SELECT vbptd.RowID, vbptd.wCompNo, vbptd.wCageCodeIn, vbptd.wCapitalType, vbptd.wBPlayTranRID FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArchBPlayTran = 'Y'
+			 SELECT vbptd.RowID, vbptd.wCompNo, vbptd.wCageCodeIn, vbptd.wCapitalType, vbptd.wBPlayTranRID FROM arch.vwBPlayTranDtl AS vbptd WHERE @sUseArch = 'Y'
 		  ),	  cteAllBPlayTranSettle AS
 		  (
 			 SELECT
@@ -695,7 +562,7 @@ DECLARE @sTable VARCHAR(50),
 				vbpts.RowID, vbpts.wBPlayAgentCodeIn, vbpts.wSettleCurrCode, vbpts.wSettleDrink, vbpts.wRollTranDtlRID, vbpts.wRefNo, vbpts.wRollTranYearMth, vbpts.wSettleInstantTranNo, vbpts.wType,
 				vbpts.wSettleCommission
 			 FROM arch.vwBPlayTranSettle AS vbpts
-			 WHERE @sUseArchBPlayTran = 'Y'
+			 WHERE @sUseArch = 'Y'
 			 	  AND vbpts.wRollTranYearMth = @sYear + @sMonth
 				  AND ISNULL(vbpts.wSettleInstantTranNo, '') = ''
 				  AND vbpts.wType = 'MTHCOMM'
@@ -710,7 +577,7 @@ DECLARE @sTable VARCHAR(50),
 			 UNION ALL
 			 SELECT
 				vttieb.RowID, vttieb.wSessionID, vttieb.wYearMth, vttieb.wType
-			 FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (NOLOCK) WHERE @sUseArchTelebetTranInfo_EasyBet = 'Y'
+			 FROM arch.vwTelebetTranInfo_EasyBet AS vttieb WITH (NOLOCK) WHERE @sUseArch = 'Y'
 		  ),	  cteAllTelebetTranDtl AS
 		  (
 			 SELECT
@@ -719,12 +586,12 @@ DECLARE @sTable VARCHAR(50),
 			 UNION ALL
 			 SELECT
 				vttd.RowID, vttd.wBPlayRefNo, vttd.wTelebetTranRid
-			 FROM arch.vwTelebetTranDtl AS vttd WITH (NOLOCK) WHERE @sUseArchTelebetTran = 'Y'
+			 FROM arch.vwTelebetTranDtl AS vttd WITH (NOLOCK) WHERE @sUseArch = 'Y'
 		  ),	  cteAllTelebetTran AS
 		  (
 			 SELECT ett.RowID, ett.wSessionID, ett.wAgentCodeIn FROM dbo.eTelebetTran AS ett WITH (NOLOCK)
 			 UNION ALL
-			 SELECT vtt.RowID, vtt.wSessionID, vtt.wAgentCodeIn FROM arch.vwTelebetTran AS vtt WITH (NOLOCK) WHERE @sUseArchTelebetTran = 'Y'
+			 SELECT vtt.RowID, vtt.wSessionID, vtt.wAgentCodeIn FROM arch.vwTelebetTran AS vtt WITH (NOLOCK) WHERE @sUseArch = 'Y'
 		  ),	  cteTelebetB AS
 		  (
 			 SELECT ettd.wBPlayRefNo
@@ -746,7 +613,7 @@ DECLARE @sTable VARCHAR(50),
 			 UNION ALL
 			 SELECT
 				vrtdbp.wReferRID, vrtdbp.wBPlayTranRefNo, vrtdbp.wBPlayTranDtlRID
-			 FROM arch.vwRollTranDtlBPlay AS vrtdbp WHERE @sUseArchRollTran = 'Y'
+			 FROM arch.vwRollTranDtlBPlay AS vrtdbp WHERE @sUseArch = 'Y'
 		  ),	  cteBPlayComm AS
 		  (
 			 SELECT
@@ -838,248 +705,95 @@ DECLARE @sTable VARCHAR(50),
 									   OR ra.wCurrCode = r.wCurr
 								    )
 		  INNER JOIN dbo.mCompany mc ON ra.wCompNo = mc.wCompNo
-		  LEFT JOIN #sCurrList cu ON cu.wTableType = r.wTableType
+		  LEFT JOIN #sSettleCurrList cu ON cu.wTableType = r.wTableType
 									AND cu.wCurr = r.wCurr
 									AND cu.wToCurr = mc.wCurrCode
 		  GROUP BY r.wCompNo, r.wCageCodeIn, r.wCurr, r.wIsTelbRolling, r.wAgentCodeIn
 		  ORDER BY r.wCompNo, r.wCageCodeIn, r.wCurr, r.wIsTelbRolling;
-	    END;
+	   END;
 
-	    ----------------------------------------------------------------------------------
-		INSERT INTO #sExpSummaryList (
-			wPriority,
-			wType,
-			wRecordRID,
-			wCompNo,
-			wCageCodeIn,
-			wAgentCodeIn,
-			wCurrCode,
-			wFxRateLocalToHKD_Exp_OrgTran,
-			wFxRateLocalToHKD_Exp,
-			wExpShare_Org,
-			wExpNonShare_Org,
-			wExpShare,
-			wExpNonShare,
-			wExpShareSettle,
-			wExpNonShareSettle,
-			wExpGroup,
-			wSettleRID,
-			wDrinkGrp,
-			wExpTypeDeductPriority,
-			wLocationGrp
-			)
-		SELECT 2,
-			'BF_EXP',
-			e.RowID,
-			e.wCompNo,
-			e.wCageCodeIn,
-			e.wAgentCodeIn,
-			e.wCurrCode,
-			e.wFxRate AS wFxRateLocalToHKD_Exp_OrgTran,
-			isnull(cl.wFxRateDaily, 1) / isnull(cl.wFxRateDivideDaily, 1) AS wFxRateLocalToHKD_Exp,
-			(e.wInAmt - isnull(e.wTotSetAmt, 0)) AS wExpShare_Org,
-			0 AS wExpNonShare_Org,
-			(e.wInAmt - isnull(e.wTotSetAmt, 0)) AS wExpShare,
-			0 AS wExpNonShare,
-			0 AS wExpShareSettle,
-			0 AS wExpNonShareSettle,
-			ISNULL(e.wExpGroup, '') AS wExpGroup,
-			0 AS wSettleRID,
-			0 AS wDrinkGrp,
-			NULL AS wExpTypeDeductPriority,
-			lc.wLocationGrp
-		FROM eBFTran e
-		INNER JOIN #sLocCompList lc
-			ON lc.wCompNo = e.wCompNo
-				AND lc.wCageCodeIn = e.wCageCodeIn
-		INNER JOIN mSettlePeriod m
-			ON m.wPeriodCodeIn = e.wPeriodCodeIn
-		INNER JOIN #sCurrList cl
-			ON e.wCurrCode = cl.wCurr
-				AND wToCurr = 'HKD'
-		WHERE (
-				m.wYear < @sYear
-				OR (
-					m.wYear = @sYear
-					AND m.wMonth <= @sMonth
-					)
-				)
-			AND e.wActionType = ''
-			AND e.wItemGrp = 'BFEXP'
-			AND e.wStatus = 'O'
-			AND e.wAgentCodeIn = @pAgentCodeIn
-			
-	    ----------------------------------------------------------------------------------
-		Insert into #sExpSummaryList
-			(wPriority, wType, wRecordRID, wCompNo, wCageCodeIn, wAgentCodeIn, wAgentCode, wCurrCode, wFxRateLocalToHKD_Exp, wExpShare_Org, wExpNonShare_Org, wExpShare, wExpNonShare,
-			 wExpShareSettle, wExpNonShareSettle, wExpShareRemain, wExpNonShareRemain, wExpShareRemain_Final, wExpNonShareRemain_Final,
-			 wDrinkGrp, wExpGroup, wSubCard, wFreeExp, wFxRateRMB, wFxRateHKD, wSettleCurrCode, wExpTypeDeductPriority,wLocationGrp)
-		Select 3, 'CUR_EXP', max(e.RowID), e.wCompNo, e.wCageCodeIn, e.wAgentCodeIn, a.wAgentCode, lc.wCurr,
-			isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1) as wFxRateLocalToHKD_Exp,
-			round(sum((CASE WHEN lc.wDrinkGrp = 0 THEN isnull(e.wAmount,0) ELSE 0 END)),2) as wExpShare_Org,
-			round(sum((CASE WHEN lc.wDrinkGrp = 1 THEN isnull(e.wAmount,0) ELSE 0 END)),2) as wExpNonShare_Org, 
-			round(sum((CASE WHEN lc.wDrinkGrp = 0 THEN isnull(e.wAmount,0) ELSE 0 END)),2) as wExpShare,
-			round(sum((CASE WHEN lc.wDrinkGrp = 1 THEN isnull(e.wAmount,0) ELSE 0 END)),2) as wExpNonShare, 
-			0 as wExpShareSettle, 0 as wExpNonShareSettle, 0 as wExpShareRemain, 0 as wExpNonShareRemain, 0 as wExpShareRemain_Final, 0 as wExpNonShareRemain_Final,
-			lc.wDrinkGrp, (CASE WHEN e.wExpGroup = 'UO' And e.wExpType In ('E') THEN 'UO' ELSE '' END) as wExpGroup, 
-			'N' as wSubCard, 'N' as wFreeExp, e.wFxRateRMB, e.wFxRateHKD, 
-			null as wSettleCurrCode, null as wExpTypeDeductPriority, lc.wLocationGrp
-		From mSettlePeriod s
-			INNER JOIN eExpTran e on e.wCompNo = s.wCompNo And e.wPeriodCodeIn = s.wPeriodCodeIn
-			INNER JOIN #sLocCompList lc on lc.wCompNo = e.wCompNo AND lc.wCageCodeIn = e.wCageCodeIn
-			INNER JOIN mAgent a on a.wAgentCodeIn = e.wAgentCodeIn
-			INNER JOIN #sCurrList cl ON e.wCurCode = cl.wCurr AND wToCurr= 'HKD'				
-		Where  s.wYear = @sYear And s.wMonth = @sMonth	And isnull(e.wDeductType, '') !='X' 
-			And (e.wAgentCodeIn=@pAgentCodeIn)	
-		Group by e.wCompNo, e.wCageCodeIn, e.wAgentCodeIn, a.wAgentCode, lc.wCurr, lc.wDrinkGrp, e.wFxRateRMB, e.wFxRateHKD, cl.wFxRateDaily, cl.wFxRateDivideDaily,
-					(CASE WHEN e.wExpGroup = 'UO' And e.wExpType In ('E') THEN 'UO' ELSE '' END), lc.wLocationGrp
-		Having sum(isnull(e.wAmount,0))<>0
-	    		
-		--- Find Free Expense
-		Update #sExpSummaryList set wFreeExp='Y' 
-			Where wType='CUR_EXP' And wExpGroup != 'UO' And (wExpShare <0 Or wExpNonShare <0)
-		--- Find SubCard and Change to MainCard AgentCodeIn
-		--Update #sExpSummaryList set wSubCard='Y' 
-		--	Where wType='CUR_EXP' And right(wAgentCode,1) between 'a' and 'z'
-		UPDATE sesl
-		SET sesl.wSubCard='Y' 
-		FROM #sExpSummaryList sesl
-		INNER JOIN dbo.mAgent ma
-			ON ma.wAgentCodeIn = sesl.wAgentCodeIn
-		WHERE sesl.wType='CUR_EXP' And right(ma.wAgentCode,1) between 'a' and 'z' AND ma.wType = 'AGNET'
+	   ----------------------------------------------------------------------------------
 
-		Update #sExpSummaryList set wAgentCode=LEFT(wAgentCode, len(wAgentCode)-1) 
-			Where wType='CUR_EXP' And wSubCard='Y'
-		Update #sExpSummaryList set wAgentCode=LEFT(wAgentCode, len(wAgentCode)-1) 
-			Where wType='CUR_EXP' And wSubCard='Y' and right(wAgentCode,1) between 'a' and 'z'
-		Update e set wAgentCodeIn=m.wAgentCodeIn 
-			From #sExpSummaryList e
-				inner join mAgent m on m.wAgentCode=e.wAgentCode And m.wType='AGENT'
-			Where e.wType='CUR_EXP' And wSubCard='Y'
-	    ----------------------------------------------------------------------------------
-		Insert into #sBFDrinkList
-			(wType, wBFDrinkRID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurrCode, wFxRate, wYearMth, wExpirePeriod, wBFDrinkShare, wBFDrinkNonShare, wBFDrinkShareSettle, wBFDrinkNonShareSettle,
-			 wBFDRinkShareToCash, wBFDRinkShareToCashSettle, wBFDRinkNonShareToCash, wDrinkGrp, wSettleRID, wAllowToDeductCardExp, wDrinkCurr,
-			 wBFDrinkShare_Org, wBFDrinkNonShare_Org, wLocationGrp)
-		Select (CASE WHEN ISNULL(e.wPointType,'') = 'MTHINT_POINT' THEN 'MTHINT_POINT' 
-					 WHEN ISNULL(e.wPointType,'') = 'TELEBET_POINT' THEN 'BF_TELB_POINT' 
-					 ELSE 'BF_POINT' END) as wType, 
-				e.RowID, (CASE WHEN lc.wDrinkGrp = 0 THEN lc.wMainCompNo_Share ELSE lc.wMainCompNo_NonShare END) as wCompNo, 
-				(CASE WHEN lc.wDrinkGrp = 0 THEN lc.wMainCageCodeIn_Share ELSE lc.wMainCageCodeIn_NonShare END) AS wCageCodeIn, 
-				e.wAgentCodeIn, e.wCurrCode, e.wFxRate, (m.wYear + m.wMonth), e.wExpirePeriod,
-				((CASE WHEN lc.wDrinkGrp = 0 THEN isnull(e.wInAmt,0)-ISNULL(e.wTotSetAmt,0) ELSE 0 END)) as wBFDrinkShare,
-				((CASE WHEN lc.wDrinkGrp = 1 THEN isnull(e.wInAmt,0)-ISNULL(e.wTotSetAmt,0) ELSE 0 END)) as wBFDrinkNonShare, 
-				0 as wBFDrinkShareSettle, 0 as wBFDrinkShareSettle, 0 as wBFDRinkShareToCash, 0 as wBFDRinkShareToCashSettle, 0 as wBFDRinkNonShareToCash, lc.wDrinkGrp, 0 as wSettleRID, 
-				'' as wAllowToDeductCardExp, lc.wCurr as wDrinkCurr, 
-				((CASE WHEN lc.wDrinkGrp = 0 THEN isnull(e.wInAmt,0)-ISNULL(e.wTotSetAmt,0) ELSE 0 END)) as wBFDrinkShare_Org,
-				((CASE WHEN lc.wDrinkGrp = 1 THEN isnull(e.wInAmt,0)-ISNULL(e.wTotSetAmt,0) ELSE 0 END)) as wBFDrinkNonShare_Org,
-				lc.wLocationGrp 
-			From eBFTran e
-				inner join mSettlePeriod m on m.wPeriodCodeIn=e.wPeriodCodeIn
-				inner join mSettlePeriod m2 on m2.wPeriodCodeIn=e.wPeriodCodeIn_Process
-				inner Join #sLocCompList lc on lc.wCompNo = e.wCompNo AND lc.wCageCodeIn = e.wCageCodeIn
-				inner Join mAgent a on a.wAgentCodeIn = e.wAgentCodeIn	
-				--LEFT Join dbo.eMonthlyInterest mi ON mi.wPointID = e.RowID
-			Where (m.wYear < @sYear Or (m.wYear = @sYear And m.wMonth<=@sMonth))
-				AND (m2.wYear < @sYear Or (m2.wYear = @sYear And m2.wMonth<=@sMonth))
-				And e.wActionType = '' And e.wItemGrp = 'DRINK' And e.wStatus = 'O'
-				And e.wExpirePeriod >= @sYear+@sMonth
-				And (@pAgentCodeIn = '' Or e.wAgentCodeIn=@pAgentCodeIn)
+	   --PRINT '#7:' + convert(varchar(30), getdate(),121)
+	   -- CUR_TELB_POINT, CURRENT_POINT
+	   INSERT INTO #rtnTable (wAgentCodeIn, wType, wLocationGrp, wCurrCode, wAmount_Share, wAmount_NonShare)
+	   SELECT
+		  scl.wAgentCodeIn, (CASE WHEN scl.wIsTelbRolling = 'Y' THEN 'CUR_TELB_POINT' ELSE 'CURRENT_POINT' END), lc.wLocationGrp, scl.wCurr,
+		  SUM(scl.wDrinkShareOrg), SUM(scl.wDrinkNonShareOrg)
+	   FROM #sCommListDtl scl
+	   INNER JOIN #sLocCompList lc ON lc.wCompNo = scl.wCompNo
+							    AND lc.wCageCodeIn = scl.wCageCodeIn
+	   WHERE ROUND(scl.wDrinkShareOrg + scl.wDrinkNonShareOrg, 0, 1) > 0
+	   GROUP BY (CASE WHEN scl.wIsTelbRolling = 'Y' THEN 'CUR_TELB_POINT' ELSE 'CURRENT_POINT' END), lc.wLocationGrp, scl.wCurr, scl.wAgentCodeIn;
 
-	    --PRINT '#7:' + convert(varchar(30), getdate(),121)
-	    -- CUR_TELB_POINT, CURRENT_POINT
-		/*
-		INSERT INTO #rtnTable (
-			wAgentCodeIn,
-			wType,
-			wLocationGrp,
-			wCurrCode,
-			wAmount_Share,
-			wAmount_NonShare
-			)
-		SELECT scl.wAgentCodeIn,
-			(CASE WHEN scl.wIsTelbRolling = 'Y' THEN 'CUR_TELB_POINT' ELSE 'CURRENT_POINT' END),
-			lc.wLocationGrp,
-			scl.wCurr,
-			SUM(scl.wDrinkShareOrg),
-			SUM(scl.wDrinkNonShareOrg)
-		FROM #sCommListDtl scl
-		INNER JOIN #sLocCompList lc
-			ON lc.wCompNo = scl.wCompNo
-				AND lc.wCageCodeIn = scl.wCageCodeIn
-		WHERE ROUND(scl.wDrinkShareOrg + scl.wDrinkNonShareOrg, 0, 1) > 0
-		GROUP BY (CASE WHEN scl.wIsTelbRolling = 'Y' THEN 'CUR_TELB_POINT' ELSE 'CURRENT_POINT' END),
-			lc.wLocationGrp,
-			scl.wCurr,
-			scl.wAgentCodeIn;
-
-		-- BF_POINT,  MTHINT_POINT, BF_TELB_POINT
-		WITH cteAllBFTran AS
-		(
-			SELECT
-				ebt.RowID, ebt.wPointType, ebt.wCurrCode, ebt.wInAmt, ebt.wTotSetAmt, ebt.wPeriodCodeIn, ebt.wPeriodCodeIn_Process, ebt.wCompNo, ebt.wCageCodeIn, ebt.wAgentCodeIn, ebt.wActionType,
-				ebt.wItemGrp, ebt.wStatus, ebt.wExpirePeriod
-			FROM dbo.eBFTran AS ebt
-			UNION ALL
-			SELECT
-				vbt.RowID, vbt.wPointType, vbt.wCurrCode, vbt.wInAmt, vbt.wTotSetAmt, vbt.wPeriodCodeIn, vbt.wPeriodCodeIn_Process, vbt.wCompNo, vbt.wCageCodeIn, vbt.wAgentCodeIn, vbt.wActionType,
-				vbt.wItemGrp, vbt.wStatus, vbt.wExpirePeriod
-			FROM arch.vwBFTran AS vbt WHERE @sUseArch = 'Y'
-		)
-		INSERT INTO #rtnTable (wAgentCodeIn, wType, wLocationGrp, wCurrCode, wAmount_Share, wAmount_NonShare)
-		SELECT
-			e.wAgentCodeIn, (CASE
-							WHEN ISNULL(e.wPointType, '') = 'MTHINT_POINT' THEN 'MTHINT_POINT'
-							WHEN ISNULL(e.wPointType, '') = 'TELEBET_POINT' THEN 'BF_TELB_POINT'
-							ELSE 'BF_POINT'
-						END
-						) AS wType, lc.wLocationGrp, e.wCurrCode,
-			SUM((CASE WHEN lc.wDrinkGrp = 0 THEN ISNULL(e.wInAmt, 0) - ISNULL(e.wTotSetAmt, 0)ELSE 0 END)) AS wBFDrinkShare,
-			SUM((CASE WHEN lc.wDrinkGrp = 1 THEN ISNULL(e.wInAmt, 0) - ISNULL(e.wTotSetAmt, 0)ELSE 0 END)) AS wBFDrinkNonShare
-		FROM cteAllBFTran e
-		INNER JOIN dbo.mSettlePeriod m ON m.wPeriodCodeIn = e.wPeriodCodeIn
-		INNER JOIN dbo.mSettlePeriod m2 ON m2.wPeriodCodeIn = e.wPeriodCodeIn_Process
-		INNER JOIN #sLocCompList lc ON lc.wCompNo = e.wCompNo
-								AND lc.wCageCodeIn = e.wCageCodeIn
-		INNER JOIN dbo.mAgent a ON a.wAgentCodeIn = e.wAgentCodeIn
-		WHERE (   m.wYear < @sYear
-				OR (	m.wYear = @sYear
-					AND m.wMonth <= @sMonth
-			)
-			)
-			AND (	  m2.wYear < @sYear
-					OR (   m2.wYear = @sYear
-						AND m2.wMonth <= @sMonth
-				)
-				)
-			AND e.wActionType = ''
-			AND e.wItemGrp = 'DRINK'
-			AND e.wStatus = 'O'
-			AND e.wExpirePeriod >= @sYear + @sMonth
-			AND (	  e.wAgentCodeIn = @pAgentCodeIn
-					OR @pAgentCodeIn = ''
-				)
-		GROUP BY (CASE
-					WHEN ISNULL(e.wPointType, '') = 'MTHINT_POINT' THEN 'MTHINT_POINT'
-					WHEN ISNULL(e.wPointType, '') = 'TELEBET_POINT' THEN 'BF_TELB_POINT'
-					ELSE 'BF_POINT'
-				END
-				), lc.wLocationGrp, e.wCurrCode, e.wAgentCodeIn
-
-	   -- Get Free Expense
-	   ;WITH cteAllExpTran AS
+	   -- BF_POINT,  MTHINT_POINT, BF_TELB_POINT
+	   WITH cteAllBFTran AS
 	   (
 		  SELECT
-			 eet.wCurCode, eet.wAmount, eet.wCompNo, eet.wDeductType, eet.wAgentCodeIn, eet.wCageCodeIn, eet.wPeriodCodeIn
+			 ebt.RowID, ebt.wPointType, ebt.wCurrCode, ebt.wInAmt, ebt.wTotSetAmt, ebt.wPeriodCodeIn, ebt.wPeriodCodeIn_Process, ebt.wCompNo, ebt.wCageCodeIn, ebt.wAgentCodeIn, ebt.wActionType,
+			 ebt.wItemGrp, ebt.wStatus, ebt.wExpirePeriod
+		  FROM dbo.eBFTran AS ebt
+		  UNION ALL
+		  SELECT
+			 vbt.RowID, vbt.wPointType, vbt.wCurrCode, vbt.wInAmt, vbt.wTotSetAmt, vbt.wPeriodCodeIn, vbt.wPeriodCodeIn_Process, vbt.wCompNo, vbt.wCageCodeIn, vbt.wAgentCodeIn, vbt.wActionType,
+			 vbt.wItemGrp, vbt.wStatus, vbt.wExpirePeriod
+		  FROM arch.vwBFTran AS vbt WHERE @sUseArch = 'Y'
+	   )
+	   INSERT INTO #rtnTable (wAgentCodeIn, wType, wLocationGrp, wCurrCode, wAmount_Share, wAmount_NonShare)
+	   SELECT
+		  e.wAgentCodeIn, (CASE
+						    WHEN ISNULL(e.wPointType, '') = 'MTHINT_POINT' THEN 'MTHINT_POINT'
+						    WHEN ISNULL(e.wPointType, '') = 'TELEBET_POINT' THEN 'BF_TELB_POINT'
+						    ELSE 'BF_POINT'
+					    END
+					   ) AS wType, lc.wLocationGrp, e.wCurrCode,
+		  SUM((CASE WHEN lc.wDrinkGrp = 0 THEN ISNULL(e.wInAmt, 0) - ISNULL(e.wTotSetAmt, 0)ELSE 0 END)) AS wBFDrinkShare,
+		  SUM((CASE WHEN lc.wDrinkGrp = 1 THEN ISNULL(e.wInAmt, 0) - ISNULL(e.wTotSetAmt, 0)ELSE 0 END)) AS wBFDrinkNonShare
+	   FROM cteAllBFTran e
+	   INNER JOIN dbo.mSettlePeriod m ON m.wPeriodCodeIn = e.wPeriodCodeIn
+	   INNER JOIN dbo.mSettlePeriod m2 ON m2.wPeriodCodeIn = e.wPeriodCodeIn_Process
+	   INNER JOIN #sLocCompList lc ON lc.wCompNo = e.wCompNo
+							    AND lc.wCageCodeIn = e.wCageCodeIn
+	   INNER JOIN dbo.mAgent a ON a.wAgentCodeIn = e.wAgentCodeIn
+	   WHERE (   m.wYear < @sYear
+			   OR (	m.wYear = @sYear
+					AND m.wMonth <= @sMonth
+			)
+		    )
+		    AND (	  m2.wYear < @sYear
+				  OR (   m2.wYear = @sYear
+					    AND m2.wMonth <= @sMonth
+			    )
+			   )
+		    AND e.wActionType = ''
+		    AND e.wItemGrp = 'DRINK'
+		    AND e.wStatus = 'O'
+		    AND e.wExpirePeriod >= @sYear + @sMonth
+		    AND (	  e.wAgentCodeIn = @pAgentCodeIn
+				  OR @pAgentCodeIn = ''
+			   )
+	   GROUP BY (CASE
+				   WHEN ISNULL(e.wPointType, '') = 'MTHINT_POINT' THEN 'MTHINT_POINT'
+				   WHEN ISNULL(e.wPointType, '') = 'TELEBET_POINT' THEN 'BF_TELB_POINT'
+				   ELSE 'BF_POINT'
+			   END
+			  ), lc.wLocationGrp, e.wCurrCode, e.wAgentCodeIn
+
+	   -- Get Free Expense
+	   ;
+	   WITH cteAllExpTran AS
+	   (
+		  SELECT
+			 eet.wCurCode, eet.wAmount, eet.wCompNo, eet.wDeductType, eet.wAgentCodeIn, eet.wCageCodeIn, eet.wPeriodCodeIn, eet.wExpGroup, eet.wExpType
 		  FROM dbo.eExpTran AS eet
 		  UNION ALL
 		  SELECT
-			 vet.wCurCode, vet.wAmount, vet.wCompNo, vet.wDeductType, vet.wAgentCodeIn, vet.wCageCodeIn, vet.wPeriodCodeIn
+			 vet.wCurCode, vet.wAmount, vet.wCompNo, vet.wDeductType, vet.wAgentCodeIn, vet.wCageCodeIn, vet.wPeriodCodeIn, vet.wExpGroup, vet.wExpType
 		  FROM arch.vwExpTran AS vet WHERE @sUseArch = 'Y'
 	   )
 	   INSERT INTO #rtnTable (wAgentCodeIn, wType, wLocationGrp, wCurrCode, wAmount_Share, wAmount_NonShare)
 	   SELECT
-		  eet.wAgentCodeIn, 'FREE_POINT', mc.wLocationGrp, eet.wCurCode, SUM(CASE WHEN (mc.wDrinkGrp = 0) THEN eet.wAmount * -1 ELSE 0 END),
+		  eet.wAgentCodeIn, (CASE WHEN (eet.wExpGroup = 'UO' AND eet.wExpType In ('E')) THEN 'FREE_POINT_CARD' ELSE 'FREE_POINT' END), mc.wLocationGrp, eet.wCurCode, SUM(CASE WHEN (mc.wDrinkGrp = 0) THEN eet.wAmount * -1 ELSE 0 END),
 		  SUM(CASE WHEN (mc.wDrinkGrp = 1) THEN eet.wAmount * -1 ELSE 0 END)
 	   FROM dbo.mSettlePeriod msp
 	   INNER JOIN cteAllExpTran eet ON eet.wCompNo = msp.wCompNo
@@ -1093,23 +807,23 @@ DECLARE @sTable VARCHAR(50),
 				  OR @pAgentCodeIn = ''
 			   )
 		    AND eet.wAmount < 0
-	   GROUP BY mc.wLocationGrp, eet.wCurCode, eet.wAgentCodeIn;
+	   GROUP BY (CASE WHEN (eet.wExpGroup = 'UO' AND eet.wExpType In ('E')) THEN 'FREE_POINT_CARD' ELSE 'FREE_POINT' END),mc.wLocationGrp, eet.wCurCode, eet.wAgentCodeIn;
 
 	   -----------------------------------------------------------------------------------------------
 	   -- BF Expense
 	   WITH cteAllBFTran AS
 	   (
 		  SELECT
-			 ebt.RowID, ebt.wCurrCode, ebt.wInAmt, ebt.wTotSetAmt, ebt.wCompNo, ebt.wCageCodeIn, ebt.wPeriodCodeIn, ebt.wAgentCodeIn, ebt.wActionType, ebt.wItemGrp, ebt.wStatus, ebt.wExpGroup
+			 ebt.RowID, ebt.wCurrCode, ebt.wInAmt, ebt.wTotSetAmt, ebt.wCompNo, ebt.wCageCodeIn, ebt.wPeriodCodeIn, ebt.wAgentCodeIn, ebt.wActionType, ebt.wItemGrp, ebt.wStatus
 		  FROM dbo.eBFTran AS ebt
 		  UNION ALL
 		  SELECT
-			 vbt.RowID, vbt.wCurrCode, vbt.wInAmt, vbt.wTotSetAmt, vbt.wCompNo, vbt.wCageCodeIn, vbt.wPeriodCodeIn, vbt.wAgentCodeIn, vbt.wActionType, vbt.wItemGrp, vbt.wStatus, vbt.wExpGroup
+			 vbt.RowID, vbt.wCurrCode, vbt.wInAmt, vbt.wTotSetAmt, vbt.wCompNo, vbt.wCageCodeIn, vbt.wPeriodCodeIn, vbt.wAgentCodeIn, vbt.wActionType, vbt.wItemGrp, vbt.wStatus
 		  FROM arch.vwBFTran AS vbt
 	   )
 	   INSERT INTO #rtnTable (wAgentCodeIn, wType, wLocationGrp, wCurrCode, wAmount_Share, wAmount_NonShare)
 	   SELECT
-		  ebt.wAgentCodeIn, CASE WHEN (ebt.wExpGroup = 'UO') THEN 'BF_EXP_CARD' ELSE 'BF_EXP' END, mc.wLocationGrp, ebt.wCurrCode,
+		  ebt.wAgentCodeIn, 'BF_EXP', mc.wLocationGrp, ebt.wCurrCode,
 		  SUM(CASE WHEN (mc.wDrinkGrp = 0) THEN ebt.wInAmt - ISNULL(ebt.wTotSetAmt, 0)ELSE 0 END),
 		  SUM(CASE WHEN (mc.wDrinkGrp = 1) THEN ebt.wInAmt - ISNULL(ebt.wTotSetAmt, 0)ELSE 0 END)
 	   FROM cteAllBFTran ebt
@@ -1132,7 +846,7 @@ DECLARE @sTable VARCHAR(50),
 	   -- Current Expense
 	   INSERT INTO #rtnTable (wAgentCodeIn, wType, wLocationGrp, wCurrCode, wAmount_Share, wAmount_NonShare)
 	   SELECT
-		  eet.wAgentCodeIn, (CASE WHEN (eet.wExpGroup = 'UO') THEN 'CUR_EXP_CARD' ELSE 'CUR_EXP' END), mc.wLocationGrp, eet.wCurCode,
+		  eet.wAgentCodeIn, (CASE WHEN (eet.wExpGroup = 'UO' AND eet.wExpType In ('E')) THEN 'CUR_EXP_CARD' ELSE 'CUR_EXP' END), mc.wLocationGrp, eet.wCurCode,
 		  SUM(CASE WHEN (mc.wDrinkGrp = 0) THEN eet.wAmount ELSE 0 END), SUM(CASE WHEN (mc.wDrinkGrp = 1) THEN eet.wAmount ELSE 0 END)
 	   FROM dbo.mSettlePeriod msp
 	   INNER JOIN dbo.eExpTran eet ON eet.wCompNo = msp.wCompNo
@@ -1146,7 +860,7 @@ DECLARE @sTable VARCHAR(50),
 				  OR @pAgentCodeIn = ''
 			   )
 		    AND eet.wAmount > 0
-	   GROUP BY (CASE WHEN (eet.wExpGroup = 'UO') THEN 'CUR_EXP_CARD' ELSE 'CUR_EXP' END), mc.wLocationGrp, eet.wCurCode, eet.wAgentCodeIn
+	   GROUP BY (CASE WHEN (eet.wExpGroup = 'UO' AND eet.wExpType In ('E')) THEN 'CUR_EXP_CARD' ELSE 'CUR_EXP' END), mc.wLocationGrp, eet.wCurCode, eet.wAgentCodeIn
 
 	   -- B分消費 (From eBPlayTranSettle)
 	   ;
@@ -1191,7 +905,6 @@ DECLARE @sTable VARCHAR(50),
 							    AND lc.wCageCodeIn = e.wCageCodeIn
 	   WHERE (e.wDrinkShareOrg + e.wDrinkNonShareOrg) < 0
 	   GROUP BY lc.wLocationGrp, e.wCurr, e.wAgentCodeIn;
-	   */
     END;
     ELSE
     BEGIN
@@ -1205,7 +918,7 @@ DECLARE @sTable VARCHAR(50),
 		  UNION ALL
 		  SELECT
 			 vstds.RowID, vstds.wProcessType, vstds.wCurrCode, vstds.wDrinkGrp, vstds.wPoint, vstds.wExpense, vstds.wGuid, vstds.wAgentCodeIn, vstds.wSettleTranNo, vstds.wTranType
-		  FROM arch.vwSettleTranDtlSum AS vstds WITH (NOLOCK) WHERE @sUseArchSettleTran = 'Y'
+		  FROM arch.vwSettleTranDtlSum AS vstds WITH (NOLOCK) WHERE @sUseArch = 'Y'
 	   )
 	   INSERT INTO #rtnTable (wAgentCodeIn, wType, wLocationGrp, wCurrCode, wAmount_Share, wAmount_NonShare)
 	   SELECT
@@ -1280,6 +993,8 @@ DECLARE @sTable VARCHAR(50),
 	   DROP TABLE #sRollList;
     IF OBJECT_ID('tempdb..#sCommListDtl') IS NOT NULL
 	   DROP TABLE #sCommListDtl;
+    --IF OBJECT_ID('tempdb..#sCurrList') IS NOT NULL
+    --	DROP TABLE #sCurrList
     IF OBJECT_ID('tempdb..#sSettleCurrList') IS NOT NULL
 	   DROP TABLE #sSettleCurrList;
     IF OBJECT_ID('tempdb..#sRateList') IS NOT NULL
@@ -1293,4 +1008,10 @@ DECLARE @sTable VARCHAR(50),
     IF OBJECT_ID('tempdb..#rtnTable') IS NOT NULL
 	   DROP TABLE #rtnTable;
 END;
+
+
+
+
+
+
 GO

@@ -3007,26 +3007,13 @@ AS
 					DECLARE @sPokerShiftDate DATE,
 							@sMainCompNo INT, 
 							@sCageCodeIn VARCHAR(14)		
-								
-				DECLARE @pRunPokerShiftCount INT=0;
 
-				;WITH cteGameType AS (
-					SELECT wSeqNo AS RowID,wTitle AS wCName,wCode AS wName,wActive AS wStatus,wUpdDt AS wCreateTime,wUpdDt,wUpdBy
-					FROM RollsMary.dbo.mLookUp WHERE wType = 'GameType' AND wActive = 'Y' AND wTitle='POKER' 
-				)
-				SELECT @pRunPokerShiftCount=COUNT(1)
-				FROM RollsMary.dbo.mTable mt
-				INNER JOIN cteGameType ctegt ON ctegt.RowID=mt.wGameRid
-			--	INNER JOIN dbo.PokerTran pt ON pt.TableRID=mt.RowID AND pt.GameType='open_area'
-				WHERE (mt.wCompNo=@pMainCompNo )
-				  AND (mt.wCageCodeIn=@pCageCodeIn)
 
-					IF @pRunPokerShiftCount>0 BEGIN
+					
 						EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pSpParamXML;
 						DECLARE vRecCursor CURSOR LOCAL FAST_FORWARD
 						FOR
 						SELECT PokerShiftDate, MainCompNo, CageCodeIn FROM OPENXML(@vDocHandle, 'DataSet/Record', 1)WITH (PokerShiftDate date,MainCompNo int,CageCodeIn VARCHAR(14));
-
 
 						OPEN vRecCursor;
 						FETCH NEXT FROM vRecCursor
@@ -3074,11 +3061,8 @@ AS
 				    END;
 
 				    CLOSE vRecCursor;
-				    DEALLOCATE vRecCursor;	
-					
-					END;				
+				    DEALLOCATE vRecCursor;					
 			    END;
-			
 			ELSE --R#60557, OP#31878, 通知信息SMS,有新的批額要處理會發SunPeople訊息到信貸部的群組中和股東的MD/VIP跟進人
 				IF @pProcsType = 'AGENTPROFILECREDITSET_SMS'
 				BEGIN

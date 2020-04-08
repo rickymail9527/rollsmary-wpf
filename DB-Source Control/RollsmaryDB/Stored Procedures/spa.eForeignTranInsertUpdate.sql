@@ -2,8 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
--- Stored Procedure
-
 CREATE PROCEDURE [spa].[eForeignTranInsertUpdate] (
     @pRtnCode 					INT = 0 OUTPUT,
 	@pErrMessage				NVARCHAR(MAX) = '' OUTPUT,

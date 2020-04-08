@@ -1222,7 +1222,7 @@ BEGIN
 							AND ma2.wType = 'AUTH'
 							AND ma2.wStatus = 'A'
 	ORDER BY std.wAgentCodeIn, scm.wCategory, wSubCategory;
-	
+
     IF OBJECT_ID('tempdb..#sTmpAgentList') IS NOT NULL
 	   DROP TABLE #sTmpAgentList;
     IF OBJECT_ID('tempdb..#sTmpGrpLevelList') IS NOT NULL
@@ -1268,4 +1268,6 @@ BEGIN
 END;
 
 
+GO
+GRANT EXECUTE ON  [spq].[GetManagementMonitorList] TO [ITUserSU]
 GO

@@ -118,9 +118,9 @@ AS
                     @pCheckOutDate  DATE;
 
             SELECT  @pHotelRid       = wHotelRID,
-                    @pRoomRid        = wRoomRID,
-                    @pCheckInDate    = wCheckInDate,
-                    @pCheckOutDate   = wCheckOutDate
+		            @pRoomRid        = wRoomRID,
+		            @pCheckInDate    = wCheckInDate,
+		            @pCheckOutDate   = wCheckOutDate
             FROM @vBookingRoom_DataSet;
             
             DECLARE @vAllotmentHotelDaily TABLE(
@@ -145,13 +145,13 @@ AS
 
             INSERT INTO @vAllotmentHotelDaily 
             EXEC [apiGet].[SUNTrip_GetAvailableRoomsAndPrice]   @pHotelRid     = @pHotelRid,
-                                                                @pRoomRid      = @pRoomRid,
-                                                                @pRoomCount    = 1,
-                                                                @pAdultCount   = 1,
-                                                                @pCheckInDate  = @pCheckInDate,
-                                                                @pCheckOutDate = @pCheckOutDate,
-                                                                @pErrCode      = @sErrCode OUTPUT,
-                                                                @pErrMsg       = @sErrMsg OUTPUT;
+		                                                        @pRoomRid      = @pRoomRid,
+		                                                        @pRoomCount    = 1,
+		                                                        @pAdultCount   = 1,
+		                                                        @pCheckInDate  = @pCheckInDate,
+		                                                        @pCheckOutDate = @pCheckOutDate,
+		                                                        @pErrCode      = @sErrCode OUTPUT,
+		                                                        @pErrMsg       = @sErrMsg OUTPUT;
                                                                 
             IF NULLIF(@sErrMsg, '') IS NULL AND NOT EXISTS (SELECT 1 FROM @vAllotmentHotelDaily)
                 SET @sErrMsg = N'房額不足';
@@ -371,7 +371,7 @@ AS
                 wUseUpAllotment        = 'N', -- 用盡房額
                 wTotalAmount           = ah.wRoomAmt + IIF(tmp.wNeedBreakfast = 'Y', ah.wBreakfastAmt, 0) + IIF (tmp.wNeedExtraBed = 'Y', ah.wExtraBedAmt, 0),
                 wAdditionalFee         = 0, -- 其他消費
-                wActualTotalAmount     = IIF(tmp.wPaymentMethod IN ('DA', 'GC', 'ST-CASH', 'ST-AP', 'ST-BT', 'ST-CC', 'ST-WC'), ah.wRoomAmt + IIF(tmp.wNeedBreakfast = 'Y', ah.wBreakfastAmt, 0) + IIF (tmp.wNeedExtraBed = 'Y', ah.wExtraBedAmt, 0), 0),
+                wActualTotalAmount     = ah.wRoomAmt + IIF(tmp.wNeedBreakfast = 'Y', ah.wBreakfastAmt, 0) + IIF (tmp.wNeedExtraBed = 'Y', ah.wExtraBedAmt, 0),
                 wTotalCost             = ah.wRoomCost + IIF(tmp.wNeedBreakfast = 'Y', ah.wBreakfastAmt, 0) + IIF (tmp.wNeedExtraBed = 'Y', ah.wExtraBedAmt, 0),
                 wRoomNo                = '', -- 房號
                 wGetKeyPasscode        = @vGetKeyPasscode, 
@@ -423,29 +423,29 @@ AS
         SET @vBookingRoomXML = (SELECT * FROM @vBookingRoom FOR XML RAW('Record'), ROOT('DataSet'));
         SET @vHotelCheckInXML = (
             SELECT  RowID               = 0,
-                    wRoomBookingRid     = 0,
-                    wHotelRid           = ah.wHotelRid,
-                    wRoomRid            = ah.wHotelRoomRid,
-                    wAllotmentGroupRid  = ah.wAllotmentGroupRid,
-                    wRoomNo             = br.wRoomNo,
-                    wBookingDate        = ah.wDate,
-                    wCurrCode           = br.wCurrCode,
-                    wPrice              = ah.wRoomPrice,
-                    wCost               = ah.wRoomCost,
-                    wIncludeBreakfast   = br.wIncludeBreakfast,
-                    wExtraRoom          = 'N',
-                    wDismiss            = 'N',
-                    wExtent             = 'N',
-                    wAgencyRoom         = 'N',
-                    wStatus             = 'A',
-                    wCrtDt              = @sNow,
-                    wCrtBy              = br.wUpdBy,
-                    wUpdDt              = @sNow,
-                    wUpdBy              = br.wUpdBy,
-                    wHotelChangeRid     = 0,
-                    wBreakfastPrice     = IIF(br.wIncludeBreakfast = 'Y', ah.wBreakfastPrice, 0),
-                    wExtraBedPrice      = IIF(br.wIsExtraBed = 'Y', ah.wExtraBedPrice, 0),
-                    wExtraBed           = br.wIsExtraBed
+	                wRoomBookingRid     = 0,
+	                wHotelRid           = ah.wHotelRid,
+	                wRoomRid            = ah.wHotelRoomRid,
+	                wAllotmentGroupRid  = ah.wAllotmentGroupRid,
+	                wRoomNo             = br.wRoomNo,
+	                wBookingDate        = ah.wDate,
+	                wCurrCode           = br.wCurrCode,
+	                wPrice              = ah.wRoomPrice,
+	                wCost               = ah.wRoomCost,
+	                wIncludeBreakfast   = br.wIncludeBreakfast,
+	                wExtraRoom          = 'N',
+	                wDismiss            = 'N',
+	                wExtent             = 'N',
+	                wAgencyRoom         = 'N',
+	                wStatus             = 'A',
+	                wCrtDt              = @sNow,
+	                wCrtBy              = br.wUpdBy,
+	                wUpdDt              = @sNow,
+	                wUpdBy              = br.wUpdBy,
+	                wHotelChangeRid     = 0,
+	                wBreakfastPrice     = IIF(br.wIncludeBreakfast = 'Y', ah.wBreakfastPrice, 0),
+	                wExtraBedPrice      = IIF(br.wIsExtraBed = 'Y', ah.wExtraBedPrice, 0),
+	                wExtraBed           = br.wIsExtraBed
             FROM @vBookingRoom br
             CROSS JOIN @vAllotmentHotelDaily ah
             FOR XML RAW('GetHotelDailyCheckInRecordByRoombookingIdResult') , ROOT('DataSet')
@@ -532,7 +532,7 @@ AS
                     @sCatchErrorMessage NVARCHAR(4000) ,
                     @sRtnCodeLog INT ,
                     @sErrMessageLog NVARCHAR(4000);
-            
+	        
             SET @xstate             = XACT_STATE();
             SET @sProcedureName     = OBJECT_NAME(@@PROCID);
             SET @sCatchErrorCode    = ERROR_NUMBER();
@@ -540,14 +540,14 @@ AS
             
             SET @pErrCode = IIF(ISNULL(@pErrCode, 0) = 0, @sCatchErrorCode, @pErrCode);
             SET @pErrMsg = CONCAT(IIF(ISNULL(@pErrMsg, '') = '', '', @pErrMsg + CHAR(10)), '(', @sCatchErrorCode, ') ', @sCatchErrorMessage);
-            
+			
             IF @sBeginTranCount = 0 AND ( @xstate = 1 OR @xstate = -1 )
             BEGIN
                 ROLLBACK TRAN;
             END
             ELSE
                 THROW;
-            
+	        
             EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH
     END

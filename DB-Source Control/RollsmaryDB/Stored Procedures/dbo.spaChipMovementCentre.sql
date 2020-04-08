@@ -3,6 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 -- Batch submitted through debugger: SQLQuery20.sql|7|0|C:\Users\rickson\AppData\Local\Temp\~vsCD4F.sql
+
 CREATE PROCEDURE [dbo].[spaChipMovementCentre] (
     @pRtnCode 				INT = 0 OUTPUT,
 	@pErrMessage			NVARCHAR(MAX) = '' OUTPUT,

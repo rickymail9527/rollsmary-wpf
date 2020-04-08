@@ -843,30 +843,7 @@ BEGIN
 		END
 
 		--------------------------------------------------------------------------------------------------------
-		
-		--Update Capital Tran Freeze Dtl
-		--RECORD 要搵map 返wSettleRid 扣返SetAmt 再UPDATE STATUS 
-		IF(@pTryRun = 'N' AND @pType = 'CENTRE')
-			AND (SELECT COUNT(1) FROM #VoidData WHERE wTransferType = 'CAPITAL' AND wType = 'F') > 0
-		BEGIN
-
-			--Update Back Record
-			UPDATE dtl SET wTotSetAmt = dtl.wTotSetAmt - ercd.wAmount ,
-			wTotSetAmt_Org = dtl.wTotSetAmt_Org - ercd.wAmount_Org ,
-			dtl.wStatus = 'O'  
-			FROM dbo.eCapitalTranFreezeSource ercd
-			INNER JOIN dbo.eCapitalTranFreezeSource dtl
-			ON ercd.wSettleRid = dtl.RowID
-			WHERE ercd.wGuid = @pRollBackGUID 
-
-			--Update Status
-			UPDATE ercd SET ercd.wStatus = 'V' 
-			FROM dbo.eCapitalTranFreezeSource ercd
-			WHERE ercd.wGuid = @pRollBackGUID 				
-		END    
-
-		--------------------------------------------------------------------------------------------------------
-
+		       
 		--Update Settle Tran  --------------------------------------------------------------------------------------------------------            
 		IF (
 				@pTryRun = 'N'
@@ -1911,7 +1888,6 @@ END;
 
 
 SELECT @pErrCode, @pErrMsg
-
 
 
 

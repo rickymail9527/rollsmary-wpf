@@ -13,17 +13,11 @@ CREATE PROCEDURE [spq].[GetPreferenceOptionsLst]
 AS
     BEGIN
         SET NOCOUNT ON;	  	
-		
-		DECLARE
-		@sStatus CHAR(1) = @pStatus,
-		@sPreferenceCd VARCHAR(50) = @pPreferenceCd ,
-		@sLangCd VARCHAR(10) = @pLangCd,
-		@sPageNum INT = @pPageNum ,
-		@sPageSize INT = @pPageSize
+				
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
 
-        SET @sLangCd = UPPER(ISNULL(@sLangCd, ''));
+        SET @pLangCd = UPPER(ISNULL(@pLangCd, ''));
 	
         WITH    cteData
                   AS ( SELECT   po_t.RowID ,
@@ -43,12 +37,12 @@ AS
                                 po_t.wUpdBy ,
                                 'N' AS RecordState
                        FROM     dbo.mPreferenceOptions po_t
-                       WHERE    ( @sPreferenceCd = ''
-                                  OR po_t.wPreferenceCd = @sPreferenceCd
-                                  OR po_t.wParentCd = @sPreferenceCd
+                       WHERE    ( @pPreferenceCd = ''
+                                  OR po_t.wPreferenceCd = @pPreferenceCd
+                                  OR po_t.wParentCd = @pPreferenceCd
                                 )
-                                AND ( @sStatus = ' '
-                                      OR po_t.wStatus = @sStatus
+                                AND ( @pStatus = ' '
+                                      OR po_t.wStatus = @pStatus
                                     )
                      ),
                 cteCount
@@ -61,9 +55,8 @@ AS
                     cteCount c
             ORDER BY d.wPreferenceCd ,
                     d.wSeqNo DESC
-                    OFFSET @sPageSize * ( @sPageNum - 1 ) ROWS
-	FETCH NEXT @sPageSize ROWS ONLY
+                    OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
+	FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );
     END;
-
 GO

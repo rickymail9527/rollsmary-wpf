@@ -207,8 +207,8 @@ BEGIN
 		SELECT
 			iou.wCompNo, iou.wCageCodeIn,
 			CASE WHEN mc.wLocationGrp = 'mac01' then 'HKD' else iou.wCurrCode END as wCurrCode,
-			grpsTotalIOUAmt = SUM(iou.wAmount * (CASE WHEN iou.wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END)),
-			grpsTotalIOUAmtHKD = SUM(iou.wAmountHKD * (CASE WHEN iou.wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END))
+			grpsTotalIOUAmt = SUM(iou.wAmount * (CASE WHEN iou.wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END)),
+			grpsTotalIOUAmtHKD = SUM(iou.wAmountHKD * (CASE WHEN iou.wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END))
 		FROM 
 			cteAllIOUTran iou
 			inner join dbo.mCompany mc 
@@ -459,7 +459,6 @@ BEGIN
 		DROP TABLE #sExcludeAgentCodeIn
 
 END
-
 
 
 

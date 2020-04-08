@@ -16,7 +16,7 @@ GO
 	BEGIN
 		SET NOCOUNT ON;
 		DECLARE
-	        @sThisTableName			VARCHAR(50) = 'AgentMDTel', -- For RowID
+	        @sThisTableName			VARCHAR(50) = 'eAgentMDTel', -- For RowID
 	    	@sBeginTranCount		INT = 0,
 	        @sRecCount				INT = 0,
 	        @sRuningIndex			INT = 1,
@@ -73,7 +73,7 @@ GO
 
 					IF (SELECT RecordState FROM #sDataSet_SetAgentMDTel WHERE wRowNum = @sLoopStart) = 'I' BEGIN
 					
-						EXEC SUNERP.spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT					
+						EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT					
 						
 						--2017-12-13 #41019, OP#14874 Bug 戶口電話區號更改, 如果没有wCountryCode的话，用top 1
 						;WITH cteCountryTop AS(
@@ -86,7 +86,7 @@ GO
 							INNER JOIN dbo.mCountry mc ON mc.RowID = ct.RowID
 						)
 						INSERT INTO 
-							[SUNERP].[dbo].[AgentMDTel](RowID, RefRID, Type,  DialCode, Tel, Seq, CountryCode, Relation)
+							[dbo].[eAgentMDTel](RowID, wRefRID, wType,  wDialCode, wTel, wSeq, wCountryCode,wRelation)
 						SELECT
 								@sRowID, dss.wRefRID, dss.wType, dss.wDialCode, dss.wTel, ISNULL(dss.wSeq, 0), IIF(ISNULL(dss.wCountryCode,'') = '', c.wCountryCode, dss.wCountryCode),
 								wRelation
@@ -112,15 +112,15 @@ GO
 						UPDATE 
 							ct
 						SET
-							RefRID = tmp.wRefRID, 
-							RecType = tmp.wType,
-							DialCode = tmp.wDialCode, 
-							Tel = tmp.wTel, 
-							ct.Seq = ISNULL(tmp.wSeq, ct.Seq), 
-							CountryCode = IIF(ISNULL(tmp.wCountryCode,'') = '', c.wCountryCode, tmp.wCountryCode),
-							Relation = tmp.wRelation
+							wRefRID = tmp.wRefRID, 
+							wType = tmp.wType,
+							wDialCode = tmp.wDialCode, 
+							wTel = tmp.wTel, 
+							ct.wSeq = ISNULL(tmp.wSeq, ct.wSeq), 
+							wCountryCode = IIF(ISNULL(tmp.wCountryCode,'') = '', c.wCountryCode, tmp.wCountryCode),
+							wRelation = tmp.wRelation
 						FROM
-	            			[SUNERP].[dbo].[AgentMDTel] ct 
+	            			[dbo].[eAgentMDTel] ct 
 						INNER JOIN
 	            			#sDataSet_SetAgentMDTel tmp ON tmp.wRowNum = @sLoopStart AND ct.RowID = tmp.RowID
 						LEFT JOIN cteCountry c ON c.wDialCode = tmp.wDialCode
@@ -133,7 +133,7 @@ GO
 
 						DELETE ct
 						FROM 							
-	            			[SUNERP].[dbo].[AgentMDTel] ct 
+	            			[dbo].[eAgentMDTel] ct 
 						INNER JOIN
 	            			#sDataSet_SetAgentMDTel tmp ON tmp.wRowNum = @sLoopStart AND ct.RowID = tmp.RowID
 

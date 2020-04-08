@@ -132,7 +132,7 @@ BEGIN
         WHERE
 			wAgentCodeIn = @sAgentCodeIn
         AND
-        	wTranType IN ('SO','IO','CIO','PO')
+        	wTranType IN ('SO','IO','CIO')
         AND
         	e.wStatus = 'O'
 		AND 
@@ -155,7 +155,7 @@ BEGIN
         WHERE
 	        e.wAgentCodein != @sAgentCodeIn 
         AND
-        	wTranType IN ('SO','IO','CIO','PO')
+        	wTranType IN ('SO','IO','CIO')
         AND
         	e.wStatus = 'O'
 		AND 

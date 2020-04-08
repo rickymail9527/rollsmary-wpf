@@ -147,3 +147,5 @@ BEGIN
 END
 
 GO
+GRANT EXECUTE ON  [apiGet].[SC_GetAgentRollingByMonths] TO [ITUserSU]
+GO

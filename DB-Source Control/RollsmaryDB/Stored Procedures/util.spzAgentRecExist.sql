@@ -2,6 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
 CREATE PROCEDURE [util].[spzAgentRecExist]
 (
 	@pAgentCode nvarchar(20),				-- Agent Code		(eg. BB3330 to BW3330)
@@ -15,34 +17,35 @@ BEGIN
 	Declare @sAgentCodeIn varchar(14), @sAgentLevel nvarchar(2)
 	IF @pAgentCodeIn = ''
 	BEGIN
-		Select @sAgentCodeIn = wAgentCodeIn From dbo.mAgent Where wAgentCode = @pAgentCode;
+		Select @sAgentCodeIn = wAgentCodeIn From mAgent Where wAgentCode = @pAgentCode;
 	END
 	ELSE
 	BEGIN
-		SET @sAgentCodeIn = @pAgentCodeIn
+		SET @sAgentCodeIn = @pAgentCodeIn 
 	END
 	--------------------------------------------------------------------------------------------	
-	Select 'ROLL', count(*) from (SELECT wAgentCodeIn FROM dbo.eRollTran WHERE wAgentCodeIn = @sAgentCodeIn UNION SELECT vrt.wAgentCodeIn from arch.vwRollTran AS vrt Where vrt.wAgentCodeIn = @sAgentCodeIn) r having COUNT(*)>0
+	Select 'ROLL', count(*) from (SELECT wAgentCodeIn FROM eRollTran WHERE wAgentCodeIn = @sAgentCodeIn UNION SELECT wAgentCodeIn from arch.vwRollTran AS vrt Where wAgentCodeIn = @sAgentCodeIn) r having COUNT(*)>0
 	UNION ALL
-	Select 'IOU', count(*) from (SELECT wAgentCodeIn FROM dbo.eIOUTran AS eit Where wAgentCodeIn = @sAgentCodeIn UNION ALL SELECT wAgentCodeIn FROM arch.vwIOUTran AS vit Where wAgentCodeIn = @sAgentCodeIn) iou having COUNT(*)>0
+	Select 'IOU', count(*) from eIOUTran Where wAgentCodeIn = @sAgentCodeIn having COUNT(*)>0
 	UNION ALL
-	Select 'CHIP', count(*) from (SELECT wAgentCodeIn FROM dbo.eChipTran AS eit Where wAgentCodeIn = @sAgentCodeIn UNION ALL SELECT wAgentCodeIn FROM arch.vwChipTran AS vit Where wAgentCodeIn = @sAgentCodeIn) ct having COUNT(*)>0
+	Select 'CHIP', count(*) from eChipTran Where wAgentCodeIn = @sAgentCodeIn having COUNT(*)>0
 	UNION ALL
-	Select 'EXP', count(*) from (SELECT wAgentCodeIn FROM dbo.eExpTran AS eit Where wAgentCodeIn = @sAgentCodeIn UNION ALL SELECT wAgentCodeIn FROM arch.vwExpTran AS vit Where wAgentCodeIn = @sAgentCodeIn) et having COUNT(*)>0
+	Select 'EXP', count(*) from eExpTran Where wAgentCodeIn = @sAgentCodeIn having COUNT(*)>0
 	UNION ALL
-	Select 'SUGGEST', count(*) from (SELECT wAgentCodeIn FROM dbo.eSuggestTran AS eit Where wAgentCodeIn = @sAgentCodeIn /*UNION ALL SELECT wAgentCodeIn FROM arch.vwSuggestTran AS vit Where wAgentCodeIn = @sAgentCodeIn*/) st having COUNT(*)>0
+	Select 'SUGGEST', count(*) from eSuggestTran Where wAgentCodeIn = @sAgentCodeIn having COUNT(*)>0
 	UNION ALL
-	Select 'BFTRAN', count(*) from (SELECT wAgentCodeIn FROM dbo.eBFTran AS eit Where wAgentCodeIn = @sAgentCodeIn UNION ALL SELECT wAgentCodeIn FROM arch.vwBFTran AS vit Where wAgentCodeIn = @sAgentCodeIn) bt having COUNT(*)>0
+	Select 'BFTRAN', count(*) from eBFTran Where wAgentCodeIn = @sAgentCodeIn having COUNT(*)>0
 	UNION ALL
-	Select 'CREDIT', count(*) from (SELECT wAgentCodeIn FROM dbo.eCreditTran AS eit Where wAgentCodeIn = @sAgentCodeIn UNION ALL SELECT wAgentCodeIn FROM arch.vwCreditTran AS vit Where wAgentCodeIn = @sAgentCodeIn) ct having COUNT(*)>0
+	Select 'CREDIT', count(*) from eCreditTran Where wAgentCodeIn = @sAgentCodeIn having COUNT(*)>0
 	UNION ALL
-	Select 'PENALTY', count(*) from (SELECT wAgentCodeIn FROM dbo.eIOUPenalty AS eit Where wAgentCodeIn = @sAgentCodeIn UNION ALL SELECT wAgentCodeIn FROM arch.vwIOUPenalty AS vit Where wAgentCodeIn = @sAgentCodeIn) ioup having COUNT(*)>0
+	Select 'PENALTY', count(*) from eIOUPenalty Where wAgentCodeIn = @sAgentCodeIn having COUNT(*)>0
 	UNION ALL
-	Select 'SETTLESET', count(*) from (SELECT wAgentCodeIn FROM dbo.eSettleItemSet AS eit Where wAgentCodeIn = @sAgentCodeIn UNION ALL SELECT wAgentCodeIn FROM arch.vwSettleItemSet AS vit Where wAgentCodeIn = @sAgentCodeIn) sis having COUNT(*)>0
+	Select 'SETTLESET', count(*) from eSettleItemSet Where wAgentCodeIn = @sAgentCodeIn having COUNT(*)>0
 	UNION ALL
-	Select 'SETTLETRAN', count(*) from (SELECT wAgentCodeIn FROM dbo.eSettleTran AS eit Where wAgentCodeIn = @sAgentCodeIn UNION ALL SELECT wAgentCodeIn FROM arch.vwSettleTran AS vit Where wAgentCodeIn = @sAgentCodeIn) st having COUNT(*)>0
+	Select 'SETTLETRAN', count(*) from eSettleTran Where wAgentCodeIn = @sAgentCodeIn having COUNT(*)>0
 	UNION ALL
-	Select 'SETTLETRANDtl', count(*) from (SELECT wAgentCodeIn FROM dbo.eSettleTranDtl AS eit Where wAgentCodeIn = @sAgentCodeIn or wDnAgentCodeIn = @sAgentCodeIn UNION ALL SELECT wAgentCodeIn FROM arch.vwSettleTranDtl AS vit WHERE wAgentCodeIn = @sAgentCodeIn or wDnAgentCodeIn = @sAgentCodeIn) std having COUNT(*)>0
+	Select 'SETTLETRANDtl', count(*) from eSettleTranDtl Where wAgentCodeIn = @sAgentCodeIn or 
+			wDnAgentCodeIn = @sAgentCodeIn having COUNT(*)>0
 	--------------------------------------------------------------------------------------------	
 END
 

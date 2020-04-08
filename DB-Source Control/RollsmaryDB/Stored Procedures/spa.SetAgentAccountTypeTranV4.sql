@@ -7,11 +7,10 @@ CREATE PROCEDURE [spa].[SetAgentAccountTypeTranV4]
 	/*
 	    版面：保存級別升降記錄
 		--------------------------------------------------------
-		2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加wUpdCompNo,wUpdCageCodeIn
-		2019-12-01_08:24:17  OP#32175, OP#34846 用於計算尊華會升降級, FEATURE [新會籍] 尊悅條件更新,
-		2019-11-25 wAgentLabelElite可以由參數傳
-		2019-11-14 R#64959,OP#34369,[新會籍] 尊華升降級SMS
 		2019-10-31 OP#34905,每日轉碼/每日消費/已升級/保持身份 都exclude 外團線
+		2019-11-14 R#64959,OP#34369,[新會籍] 尊華升降級SMS
+		2019-11-25 wAgentLabelElite可以由參數傳
+		2019-12-01_08:24:17  OP#32175, OP#34846 用於計算尊華會升降級, FEATURE [新會籍] 尊悅條件更新,
 
 	*/
 	@pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
@@ -25,31 +24,38 @@ CREATE PROCEDURE [spa].[SetAgentAccountTypeTranV4]
 AS
 /*		Sample:
 
-	BEGIN TRAN
-	DECLARE   @pErrCode INT = 0 ,
-			@pErrMsg NVARCHAR(200);
-			EXEC Rollsmary.[spa].[SetAgentAccountTypeTranV4] 
-			N'{
-				"TestMode": "0",
-				"NonceToken": "",
-				"BatchNo": 300020,
-				"LastUpdDT": "2019-06-20 11:33:23.46"
-			  }',
-			N'[{"RowID":0,"wBatchNo":0,"wDate":"2020-02-27","wAgentCodeIn":"8000011393","wAccountTypeFm":"G01","wAccountTypeTo":"G01",
-			"wStatus":"E","wUpdBy":1000000000,"wUpdDt":"2020-02-27T09:47:34.7821133","wValidDate":"2020-05-27","wNewStarCount":0,"wRollingAmt":0.0000,"wIsManual":"Y","wStarCount":0,"wKingCount":0,
-			"wRemark":"demo remark","wMemberDate":"2020-03-31T23:59:59","wLevelDate":"2099-12-31T23:59:59",
-			"wAgentLabelElite":"6.未曾開通戶口 7.轉賬戶口 8.消費戶口","wPopStarCount":0,"wPrePopStarCount":0,"wPreStarCount":0,"wRecStatus":"A",
-			"wLastTranV2Rid":10000000514777,"wRollingMaxDate":"2019-08-01T00:00:00","wIsFmManualChangeAcctType":"Y","wIsFmManualChangeData":"N","wIsFmManualRecal":" ",
-			"wIsFmChangeRuleGroup":"N","wIsFmFirstCal":" ","wIsFmExpired":" ","wRsIsUp":" ","wRsIsDown":" ","wRsIsUpdAccTypeLevel":"N","wRsIsExtendMemberDt":" ","wRsIsExtendLevelDt":" ",
-			"wRsIsUpdUsedRollingDt":"N","wRsIsThisMonthNearlyDown":" ","wRuleGroupFm":"GAMBLER","wRuleGroupTo":"GAMBLER","wSnapshotAccountTypeFm":"","wSnapshotAccountTypeTo":"","wRuleCheckType":"","wRuleYearMth":"",
-			"wRollingAmtHKD_Month":0.0000,"wRollingAmtHKD_Month_ExcludeUsed":0.0000,"wRollingAmtHKD_OneGame":0.0000,"wOneGameRolling_RollTranNo":"","wLevelUsedLastRollTranNo":"","wRollingDay":0,"wIOUOverDay":0,
-			"wSysRemark":"demo",
-			"wRecKey":"DB1E69BE-4136-45BE-B6C0-AC204D0620EE","wMemberDateOrg":"2020-02-29T23:59:59","wLevelDateOrg":"2099-12-31T23:59:59","wUpdDataSource":"OP#36926_Upd_PointEp_And_LevelData_2020-02-26.sql",
-			"wUpdDataAction":"MANUAL_CHG_ACCT_TYPE","wUpdDataTableName":"","wUpdDataTableRid":0,"wUpdCompNo":10,"wUpdCageCodeIn":"100000001"}]'
-				,'I',10,'Y',@pErrCode OUTPUT, @pErrMsg OUTPUT
-			SELECT @pErrCode AS pErrCode, @pErrMsg AS ErrMsg 
-		SELECT TOP 10 'eAgentAccountTypeTranV2 Insert',eaattv.wUpdCompNo, eaattv.wUpdCageCodeIn, * FROM Rollsmary.dbo.eAgentAccountTypeTranV2 AS eaattv WHERE eaattv.wBatchNo = '300020'
-	ROLLBACK
+		DECLARE   @pErrCode INT = 0 ,
+		@pErrMsg NVARCHAR(200);
+		EXEC [spa].[SetAgentAccountTypeTranV4] 
+		N'{
+			"TestMode": "0",
+			"NonceToken": "",
+			"BatchNo": 0,
+			"LastUpdDT": "2019-06-20 11:33:23.46"
+		  }',
+		N'{
+			"RowID": 0,
+			"wDate": "2019-10-24",
+			"wAgentCodeIn": "1000010180",
+			"wAccountTypeFm": "S01",
+			"wAccountTypeTo": "S02",
+			"wStatus": "O",
+			"wUpdBy": 1000000000,
+			"wNewStarCount": 0,
+			"wPrePopStarCount": 0,
+			"wPopStarCount": 0,
+			"wPreStarCount": 0,
+			"wStarCount": 0,
+			"wKingCount": 0,
+			"wRollingAmt": 0,
+			"wIsManual":"Y",
+			"wRemark":"",
+			"wAgentLabelElite":"",
+			"wMemberDate":"2019-04-30 23:59:59",
+			"wLevelDate":"2020-01-31 23:59:59"
+		   }'
+			,'I',10,'Y',@pErrCode OUTPUT, @pErrMsg OUTPUT
+		SELECT @pErrCode AS pErrCode, @pErrMsg AS ErrMsg 
 
 */
 BEGIN
@@ -159,9 +165,7 @@ BEGIN
 			wSnapshotAccountTypeFm VARCHAR(10), wSnapshotAccountTypeTo VARCHAR(10), wRuleCheckType VARCHAR(50), wRuleYearMth VARCHAR(6), wRollingAmtHKD_Month NUMERIC, 
 			wRollingAmtHKD_Month_ExcludeUsed NUMERIC, wRollingAmtHKD_OneGame NUMERIC, wOneGameRolling_RollTranNo VARCHAR(14), wLevelUsedLastRollTranNo VARCHAR(14), 
 			wRollingDay INT, wIOUOverDay INT, wSysRemark NVARCHAR(1500), wRecKey VARCHAR(36),wMemberDateOrg DATETIME2(7), wLevelDateOrg DATETIME2(7),  wUpdDataSource VARCHAR(50), wUpdDataAction VARCHAR(20), wUpdDataTableName VARCHAR(50), 
-			wUpdDataTableRid BIGINT,
-			wUpdCompNo INT,--OP#35598.P1 升級時記錄計算用到最新的場館
-			wUpdCageCodeIn VARCHAR(14) 
+			wUpdDataTableRid BIGINT
 		);  
 
 	    SET @sBeginTranCount = @@trancount;
@@ -442,9 +446,7 @@ BEGIN
 						wIsFmManualRecal, wIsFmChangeRuleGroup, wIsFmFirstCal, wIsFmExpired, 
 						wRsIsUp, wRsIsDown, wRsIsUpdAccTypeLevel, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown, 
 						wRuleGroupFm, wRuleGroupTo, wSnapshotAccountTypeFm, wSnapshotAccountTypeTo, wRuleCheckType, wRuleYearMth, wRollingAmtHKD_Month, wRollingAmtHKD_Month_ExcludeUsed, wRollingAmtHKD_OneGame, wOneGameRolling_RollTranNo, 
-						wLevelUsedLastRollTranNo, wRollingDay, wIOUOverDay, wSysRemark, wRecKey,wMemberDateOrg, wLevelDateOrg, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid,
-						wUpdCompNo,--OP#35598.P1 升級時記錄計算用到最新的場館
-						wUpdCageCodeIn
+						wLevelUsedLastRollTranNo, wRollingDay, wIOUOverDay, wSysRemark, wRecKey,wMemberDateOrg, wLevelDateOrg, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid
 					)					
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eAgentAccountTypeTranV2','','N','N','N','') to get below string
@@ -494,9 +496,7 @@ BEGIN
 					wIsFmManualRecal, wIsFmChangeRuleGroup, wIsFmFirstCal, wIsFmExpired, 
 					wRsIsUp, wRsIsDown, wRsIsUpdAccTypeLevel, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown, 
 					wRuleGroupFm, wRuleGroupTo, wSnapshotAccountTypeFm, wSnapshotAccountTypeTo, wRuleCheckType, wRuleYearMth, wRollingAmtHKD_Month, wRollingAmtHKD_Month_ExcludeUsed, wRollingAmtHKD_OneGame, wOneGameRolling_RollTranNo, 
-					wLevelUsedLastRollTranNo, wRollingDay, wIOUOverDay, wSysRemark, wRecKey, wMemberDateOrg, wLevelDateOrg, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid,
-					wUpdCompNo,
-					wUpdCageCodeIn
+					wLevelUsedLastRollTranNo, wRollingDay, wIOUOverDay, wSysRemark, wRecKey, wMemberDateOrg, wLevelDateOrg, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid
 				FROM #sDataSet_SetAgentAccountTypeTranV4 ds
 			END
 			ELSE IF @pActionType = 'U' BEGIN

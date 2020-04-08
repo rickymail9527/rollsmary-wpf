@@ -8,9 +8,10 @@ WITH RECOMPILE
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT SUM(wOutstandingHKD) AS wTotOutstandingHKD
-    FROM dbo.mAgentIOU
-    WHERE wAgentCodeIn = @pAgentCodeIn
-          AND wRollSource NOT IN ( 'HOLD_STORE' );
+    SELECT SUM(ISNULL(wOutstandingHKD,0)) AS wTotOutstandingHKD
+	FROM dbo.mAgent ma
+    LEFT JOIN dbo.mAgentIOU mai ON ma.wAgentCodeIn = mai.wAgentCodeIn AND wRollSource NOT IN ( 'HOLD_STORE' )
+    WHERE ma.wAgentCodeIn = @pAgentCodeIn
+          
 END;
 GO

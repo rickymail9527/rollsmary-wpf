@@ -17,7 +17,7 @@ CREATE PROCEDURE [spq].[GetRptCustWinLoss]
 	-- exec spqGetWinLoss 16, '', '09/01/2012', '09/10/2012', 0, '', 'N','N'
 	-- exec spq.GetRptCustWinLoss 'macau','mac01', 16, '', '09/01/2012', '09/10/2012', 0, '', 'Y','N'
 	--ZU
-	-- exec spq.GetRptCustWinLoss '','', 0, '','', '2017-01-01', '2019-04-17', 0, '', 'N','Y'
+	-- exec spq.GetRptCustWinLoss '','', 0, '','', '2017-01-01', '2019-04-17', 0, '', 'N','Y',''
       @pLocation VARCHAR(15),
       @pLocationGrp VARCHAR(15),
       @pCompNo INT,
@@ -63,8 +63,8 @@ AS
                 AND @pTDate BETWEEN wStartDate AND wEndDate;	
 	--------------------------------------------------------------------------------------
 	--dbml
-	/*
-	DECLARE @sRtnList TABLE (
+	
+/*	DECLARE @sRtnList TABLE (
 			RowID			bigint,
             rCompNo			int,
             rCompName		nvarchar(60),
@@ -93,8 +93,8 @@ AS
 		);
 
 	SELECT * FROM @sRtnList
-	RETURN  
-	*/
+	RETURN  --*/
+	
 	-------------------------------------------------------------------------------------------------
 	--
     -- Get Line Group Info

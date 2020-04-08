@@ -44,3 +44,5 @@ BEGIN
 	SELECT  dbo.fn_XmlToJson(@sXml) AS wJsonStr;
     END;
 GO
+GRANT EXECUTE ON  [apiGet].[CEN_GetIOUSettleJsonStr] TO [ITUserSU]
+GO

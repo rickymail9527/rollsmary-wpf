@@ -18,5 +18,4 @@ BEGIN
     RETURN @rtn;
 END
 
-
 GO

@@ -30,6 +30,4 @@ FROM            dbo.mAgentRove AS a LEFT OUTER JOIN
 
 
 
-
-
 GO

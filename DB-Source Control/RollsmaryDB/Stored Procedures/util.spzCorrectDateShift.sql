@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [util].[spzCorrectDateShift]
 (
 	-- exec spzCorrectDateShift 25, '08/24/2012', '3', '', 'Y'
@@ -24,7 +25,7 @@ BEGIN
 	END
 	IF (@pPreview = 'Y')
 	BEGIN
-		select RowID, wCompNo, wCageCodeIn, wDate, wShift, wStartDateTime, wEndDateTime, wComplete, wUpdBy, wUpdDt from eCompShift where wCompNo = @pCompNo And wDate = @pDate And wShift=@pShift And wLineGrp =@pLineGrp
+		select * from eCompShift where wCompNo = @pCompNo And wDate = @pDate And wShift=@pShift And wLineGrp =@pLineGrp
 		----
 		Select 'RollTran' as wTableType, wInDateTime as wCurDateTime, wDate, wShift from eRollTran Where wCompNo = @pCompNo And
 			wInDateTime between @sStartTime And @sEndTime And (wDate <> @pDate Or wShift<> @pShift)

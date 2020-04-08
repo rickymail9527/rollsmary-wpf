@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 
-CREATE VIEW [dbo].[vwSettlePeriod]
+CREATE View [dbo].[vwSettlePeriod]
 AS
 Select s.RowID, s.wCompNo, s.wPeriodCodeIn, s.wYear, s.wMonth, s.wPeriod, s.wStartDate, s.wEndDate, 
 	s.wStartDateTime, s.wEndDateTime, s.wUpdBy, s.wUpdDt, (s.wYear + ' / ' + wMonth) as wYearMth,
@@ -13,8 +13,6 @@ Select s.RowID, s.wCompNo, s.wPeriodCodeIn, s.wYear, s.wMonth, s.wPeriod, s.wSta
 	From mSettlePeriod s
 	Left Join mCompany c on c.wCompNo = s.wCompNo
 	Left Join mUsr p on p.RowId = s.wUpdBy 
-
-
 
 
 

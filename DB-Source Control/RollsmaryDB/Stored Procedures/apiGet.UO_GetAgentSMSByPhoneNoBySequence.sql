@@ -55,14 +55,6 @@ BEGIN
 		Select wAgentCodeIn, wSendDateTime, wRefRowID, wLang, wSendSMS, wTel, wSMSProvider from eSMSDtl WITH (nolock)
 		UNION ALL
 		Select wAgentCodeIn, wSendDateTime, wRefRowID, wLang, wSendSMS, wTel, wSMSProvider from arch.vwSMSDtl WITH (nolock) WHERE @sUseArchSMS = 'Y'
-	),
-	cteSunBindingAgentTel AS 
-	(
-		SELECT DISTINCT 
-				wAgentCodeIn,
-				('+' + eust.wDialCode +'-'+ eust.wTel) AS wTel
-		FROM  RollsMary.dbo.eUsrSMSTel eust 
-		WHERE  eust.wSunBinding='Y' AND eust.wSMSGrp='TEL_GRP_TEL' 	
 	)
 	SELECT  TOP (@pTop)
 		sd.wAgentCodeIn,
@@ -81,7 +73,6 @@ BEGIN
 		cteAllSMS sh WITH (NOLOCK)
 		INNER JOIN cteAllSMSDtl sd WITH (NOLOCK) ON sh.RowID =sd.wRefRowID
 		INNER JOIN mCompany c WITH (NOLOCK) ON c.wCompNo = (CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END)	
-		INNER JOIN cteSunBindingAgentTel  ctesbat ON ctesbat.wAgentCodeIn=sd.wAgentCodeIn  AND sd.wTel=ctesbat.wTel
 		LEFT JOIN dbo.mUsrSMSGroup us WITH (NOLOCK) ON us.wSMSType = sh.wType AND us.wType = 'AGENT'
 	WHERE 
 		--(sd.wTel like '%'+@sSMSTel +'%')

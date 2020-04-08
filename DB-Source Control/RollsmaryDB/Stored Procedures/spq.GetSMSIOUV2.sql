@@ -749,7 +749,7 @@ BEGIN
 		LEFT JOIN 
 			dbo.mCustomer mc on iou.wCustomerRid=mc.RowID
 		CROSS JOIN
-			(SELECT SUM(a.wAmount - a.wTotSetAmt) AS wUpLvMarkTotalAmount FROM dbo.eIOUTran a, cteAgentUpLv b WHERE a.wAgentCodeIn=b.wAgentCodeIn AND a.wTranType IN ('SO', 'IO', 'CIO','PO') AND a.wStatus = 'O')  AS iouSumUp 
+			(SELECT SUM(a.wAmount - a.wTotSetAmt) AS wUpLvMarkTotalAmount FROM dbo.eIOUTran a, cteAgentUpLv b WHERE a.wAgentCodeIn=b.wAgentCodeIn AND a.wTranType IN ('SO', 'IO', 'CIO') AND a.wStatus = 'O')  AS iouSumUp 
 		WHERE
 			iou.RowID = @pRowID
 	END 
@@ -1146,7 +1146,7 @@ BEGIN
 		LEFT JOIN 
 			dbo.mCustomer mc on iou.wCustomerRid=mc.RowID
 		CROSS JOIN
-			(SELECT SUM(a.wAmount - a.wTotSetAmt) AS wUpLvMarkTotalAmount FROM cteAllIOUTran a, cteAgentUpLv b WHERE a.wAgentCodeIn=b.wAgentCodeIn AND a.wTranType IN ('SO', 'IO', 'CIO','PO') AND a.wStatus = 'O') AS iouSumUp 
+			(SELECT SUM(a.wAmount - a.wTotSetAmt) AS wUpLvMarkTotalAmount FROM cteAllIOUTran a, cteAgentUpLv b WHERE a.wAgentCodeIn=b.wAgentCodeIn AND a.wTranType IN ('SO', 'IO', 'CIO') AND a.wStatus = 'O') AS iouSumUp 
 		WHERE
 			iou.RowID = @pRowID
 	END 
@@ -1155,7 +1155,6 @@ BEGIN
 		DROP TABLE #sAgentUpLv
 
 END
-
 
 
 

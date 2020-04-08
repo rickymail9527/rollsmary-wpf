@@ -33,5 +33,4 @@ BEGIN
 		AND ectdt.wTelebetSessionID = @pTelebetSessionID
 
 END
-
 GO

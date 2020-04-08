@@ -46,7 +46,6 @@ CREATE PROCEDURE  [spq].[GetCreditControlAgentList] (
 	-- 版面：信貸-->信貸監控左邊(左面Main Panel)
     -- Sample Call
     ----------------------------------------------------------------------------
-	--EXEC spq.GetCreditControlAgentList 'ALL','N','','','','N','N','N',-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,'','','','','','','N','N','N','A','',''
     -- EXEC spq.GetCreditControlAgentList @pType = 'ALL', @pShowSubsidiary = 'N', @pAgentCodeIn = '1000010180', @pLineGrp =N''
 	-- EXEC spq.GetCreditControlAgentList @pType = 'ALL', @pShowSubsidiary = 'N', @pAgentCodeIn = '1000049270', @pLineGrp =N''
 	-- EXEC spq.GetCreditControlAgentList @pType = 'ALL', @pShowSubsidiary = 'N', @pAgentCodeIn = '7000019862', @pLineGrp =N''
@@ -76,7 +75,7 @@ BEGIN
 	-- dbml
 	/*
 	DECLARE  @RtnResult TABLE  (
-		wAgentCName nvarchar(50)
+		wAgentCName nvarchar(30)
 		,wAgentCode_Display nvarchar(60)
 		,wAgentCode nvarchar(20)
 		,wLineGrp nvarchar(10)
@@ -137,7 +136,7 @@ BEGIN
     
 
 	CREATE TABLE #RtnTable (
-		wAgentCName nvarchar(50)
+		wAgentCName nvarchar(30)
 		,wAgentCode_Display nvarchar(60)
 		,wAgentCode nvarchar(20)
 		,wLineGrp nvarchar(10)
@@ -209,7 +208,6 @@ BEGIN
     ----------------------------------------------------------------------------
     -- For Agent Grouping & Agent Scope
     ----------------------------------------------------------------------------
-	
     CREATE TABLE #sAgentGrouping (
     	wAgentCodeIn		VARCHAR(14) NOT NULL,
         wLvlAgentCodeIn		VARCHAR(14)	NOT NULL
@@ -418,7 +416,7 @@ BEGIN
 	END
  --   SELECT * FROM #sAgentGrouping
 	--SELECT COUNT(*) FROM #sAgentGrouping
-	
+
     TRUNCATE TABLE #sAgentFilter
    	INSERT 
     	#sAgentFilter (wAgentCodeIn)
@@ -516,6 +514,7 @@ BEGIN
 
 	GROUP BY iou.wAgentCodeIn
 	ORDER BY iou.wAgentCodeIn
+
 	----------------------------------------------------------------------------
     -- for filter out agent for display, example, agent has no outstanding nor almost ourstanding
     ----------------------------------------------------------------------------
@@ -559,10 +558,10 @@ BEGIN
 	   SELECT RowID, wCurPenalty, wTotSettleAmt, wCurPenaltyHKD, wTotSettleAmtHKD, wAgentCodeIn, wActionType, wDisable_Current, 
 	   wDisable_Permanent, wStatus
 	   FROM dbo.eIOUPenalty AS eip WITH (NOLOCK)
-	--    UNION ALL
-	--    SELECT RowID, wCurPenalty, wTotSettleAmt, wCurPenaltyHKD, wTotSettleAmtHKD, wAgentCodeIn, wActionType, wDisable_Current, 
-	--    wDisable_Permanent, wStatus 
-	--    FROM arch.vwIOUPenalty AS vip WITH (NOLOCK)
+	   UNION ALL
+	   SELECT RowID, wCurPenalty, wTotSettleAmt, wCurPenaltyHKD, wTotSettleAmtHKD, wAgentCodeIn, wActionType, wDisable_Current, 
+	   wDisable_Permanent, wStatus 
+	   FROM arch.vwIOUPenalty AS vip WITH (NOLOCK)
      ),
 	cteIOUPenaltyALL AS (
 		SELECT 
@@ -670,10 +669,9 @@ BEGIN
 		,wColorB VARCHAR(20)
 		,wTitle NVARCHAR(100)
 		,wTextColor VARCHAR(20)
-		,wRemark  NVARCHAR(2000) --2018-02-06 OP#15282  客戶分類加入 [消費特批] 備注, 所以相關的調用都改
 		)
 
-	INSERT INTO #sLabel(wAgentCodeIn,wLabel,wSeq,wColorA,wColorB,wTitle,wTextColor)
+	INSERT INTO #sLabel
 	EXEC [spq].[GetAgentLabel] ''
 
 	DECLARE @sCreditExpiryDay INT;
@@ -701,10 +699,11 @@ BEGIN
 			AND dtla.wRefNo = dtlb.wRefNo
 			AND dtla.wUpdDt = dtlb.wUpdDt
 		GROUP BY dtla.wRefNo
+		
 	), cteAllCreditControlCase AS (
 		SELECT RowID, wRefNo, wStatus FROM dbo.eCreditControlCase AS eccc WITH (nolock)
-		-- UNION ALL
-		-- SELECT RowID, wRefNo, wStatus FROM arch.vwCreditControlCase AS vccc WITH (nolock)
+		UNION ALL
+		SELECT RowID, wRefNo, wStatus FROM arch.vwCreditControlCase AS vccc WITH (nolock)
 	), cteAllCreditControlContact AS (
 		SELECT RowID, wAgentCodeIn, wSeq, wFollowDateTime, wAppointmentDate, wSolutionExpDate, wRefNo, wStatus, wContactDate,
 		wAppointmentStatus, wSolution
@@ -717,10 +716,10 @@ BEGIN
 		SELECT RowID, wAgentCodeIn, wCapitalAmt, wCreditAmt, wMthInterestAmt, wCreditCapitalAmt, wMasterCasinoCreditAmt,
 		wCreditDay, wCreateDate, wCurrCode, wStatus, wCreditExpiryDate, wCurDateTime 
 		FROM dbo.eCreditTran AS ect WITH (nolock)
-		-- UNION ALL
-		-- SELECT RowID, wAgentCodeIn, wCapitalAmt, wCreditAmt, wMthInterestAmt, wCreditCapitalAmt, wMasterCasinoCreditAmt,
-		-- wCreditDay, wCreateDate, wCurrCode, wStatus, wCreditExpiryDate, wCurDateTime  
-		-- FROM arch.vwCreditTran AS vct WITH (nolock)
+		UNION ALL
+		SELECT RowID, wAgentCodeIn, wCapitalAmt, wCreditAmt, wMthInterestAmt, wCreditCapitalAmt, wMasterCasinoCreditAmt,
+		wCreditDay, wCreateDate, wCurrCode, wStatus, wCreditExpiryDate, wCurDateTime  
+		FROM arch.vwCreditTran AS vct WITH (nolock)
 	), cteLastContact AS (
 		SELECT
         	ccc.wAgentCodeIn, 
@@ -1115,6 +1114,7 @@ BEGIN
 		wAgentCode_Display 
 
 	------------------------------------------- Final Filter ---------------------------------------------------
+
 	SELECT 
 	    rtn.* 
 	FROM 
@@ -1193,7 +1193,4 @@ BEGIN
 		DROP TABLE #sResult_Penalty
 	
 END
-
-
-
 GO

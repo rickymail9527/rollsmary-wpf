@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spa].[SetChipTranMapping]
+	CREATE PROCEDURE [spa].[SetChipTranMapping]
 	(
 		/*
 			存單 一對多
@@ -153,5 +153,4 @@ CREATE PROCEDURE [spa].[SetChipTranMapping]
 	
 	    EXEC sp_xml_removedocument @sDocHandle
 	END
-
 GO

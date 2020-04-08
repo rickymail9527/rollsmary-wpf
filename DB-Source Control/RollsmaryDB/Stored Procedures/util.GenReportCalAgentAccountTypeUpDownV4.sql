@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [util].[GenReportCalAgentAccountTypeUpDownV4]
+CREATE  PROCEDURE [util].[GenReportCalAgentAccountTypeUpDownV4]
 (
 	@pIsReadOnly VARCHAR(1) = 'Y' --Y/N  Y時不會Log下面,  N時會Log到RollsMary_Sync.dbo.eCalAgentAccountTypeUpDownLog
 	/*

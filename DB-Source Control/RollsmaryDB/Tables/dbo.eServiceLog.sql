@@ -10,9 +10,9 @@ CREATE TABLE [dbo].[eServiceLog]
 [wEndDateTime] [datetime2] NULL,
 [wUpdBy] [bigint] NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eServiceLog_wAgentCodeIn] DEFAULT ('')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eServiceLog] ADD CONSTRAINT [PK_eSettleTranLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eServiceLog] ADD CONSTRAINT [PK_eSettleTranLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eServiceLog01] ON [dbo].[eServiceLog] ([wProcessName], [wAgentCodeIn], [wLocationGrp], [wYearMth], [wTryRun], [wLineGrp], [wEndDateTime]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eServiceLog01] ON [dbo].[eServiceLog] ([wProcessName], [wAgentCodeIn], [wLocationGrp], [wYearMth], [wTryRun], [wLineGrp], [wEndDateTime]) ON [OLTP_IFG]
 GO

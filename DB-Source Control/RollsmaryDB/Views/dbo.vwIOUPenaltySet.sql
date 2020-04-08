@@ -10,7 +10,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwIOUPenaltySet] 
+CREATE View [dbo].[vwIOUPenaltySet] 
 AS
 
 SELECT 
@@ -32,8 +32,6 @@ Left JOIN
 LEFT JOIN
 	mUsr u ON u.RowID=s.wUpdBy 
 LEFT JOIN dbo.mCompany mc ON s.wCompNo = mc.wCompNo
-
-
 
 
 

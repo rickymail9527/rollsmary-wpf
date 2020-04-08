@@ -27,236 +27,147 @@ GO
  )
  AS
  BEGIN
- DECLARE
- 	@sLocation		VARCHAR(50) = @pLocation,
-	@sLocationGrp 	varchar(15) = @pLocationGrp ,
-	@sCompNo		INT = @pCompNo,
-	@sAgentCode		NVARCHAR(20) =@pAgentCode ,
-	@sFDate			DATE = @pFDate,
-	@sTDate			DATE = @pTDate,
-	@sAmt			NUMERIC(18,4) = @pAmt,
-	@sLineGrp 		nvarchar(10) = @pLineGrp,
-	@sIncludeOthLineGrp nvarchar(10) = @pIncludeOthLineGrp 
-
-  	CREATE TABLE #sPitCapital (
-		PitTranRID				BIGINT,
-		CapitalDisplay			NVARCHAR(1000)
-	)
-
-	CREATE TABLE #sPitLeave (
-		PitTranRID		BIGINT,		
-		LeaveDisplay	NVARCHAR(2000)
-	)
-
-	CREATE TABLE #sPitWinLoss (
-		PitTranRID			BIGINT,
-		WinLoss				NUMERIC(18,4),
-		IsShiftSum			CHAR(1)
-	)
-
-
-	CREATE TABLE #sResultLst (
-	RowID BIGINT,
-	rCompNo INT, 
-	rCompName NVARCHAR(30),
-	rDate DATE,
-	rCustName NVARCHAR(30),
-	rCapitalRemark NVARCHAR(1000),
-	rLeaveRemark NVARCHAR(200),
-	rLikeRemark NVARCHAR(200),
-	rStartTime DATETIME2(7),
-	rEndTime DATETIME2(7),
-	rAgentCode NVARCHAR(20),
-	rAgentCode_Display NVARCHAR(30),
-	rAgentCodeIn VARCHAR(14),
-	rAgentCode_Old  NVARCHAR(20),
-	rName NVARCHAR(50),
-	rWinLoss NUMERIC(18,4),
-	rWinLossHKD numeric(24,10),
-	rStatus CHAR(1),
-	rCustRemark NVARCHAR(200),
-	wCurrCode VARCHAR(3)
-
-	)
-
-	CREATE TABLE #sPitTranList
-(
-    RowID BIGINT,
-	rAgentCode NVARCHAR(20),
-	rAgentCode_Display NVARCHAR(30),
-	rAgentCode_Old  NVARCHAR(20),
-	rAgentCodeIn VARCHAR(14),
-	rCompName NVARCHAR(30),
-	rDate DATE,
-	rStatus CHAR(1),
-	rStartTime DATETIME2(7),
-	rEndTime DATETIME2(7),
-	wCurrCode VARCHAR(3),
-	rCompNo INT, 
-	rFxRate numeric(12, 6)
-); 
-
     DECLARE @sLineGrpLst TABLE
     (
         wLineGrp nvarchar(10)
     );
+
+	CREATE TABLE #sPitTran (
+		PitTranRID			BIGINT,
+		CompNo				INT,     
+		PitDate				DATE,    
+		CheckInDT			DATETIME2(7),
+		CheckOutDT			DATETIME2(7),
+		AgentCodeIn			VARCHAR(14),
+		RollTranNo			VARCHAR(14),
+		CurrCode			VARCHAR(3),   
+		FxRate				NUMERIC(9,6),     
+		Remark				NVARCHAR(500),     
+		RecStatus			CHAR(1),
+		CustName			NVARCHAR(50),
+		AgentCode			NVARCHAR(20),
+		AgentCode_Display	NVARCHAR(30),
+		AgentCode_Old		NVARCHAR(20),
+		AgentCName			NVARCHAR(50)
+	)
+
+	CREATE TABLE #sPitCapital (
+		PitTranRID		BIGINT,		
+		CapitalAmt		NUMERIC(22,4),
+		CapitalDisplay	NVARCHAR(2000)
+	)
+
+	CREATE TABLE #sPitLeave (
+		PitTranRID		BIGINT,
+		LeaveAmt		NUMERIC(22,4),
+		LeaveDisplay	NVARCHAR(2000)
+	)
+
     --------------------------------------------------------------------------------------
-	declare @sYearMth varchar(6)
-	Set @sCompNo = (CASE WHEN @sCompNo = 0 then 10 ELSE @sCompNo END)
+	declare @sYearMth varchar(6), @sCompNo int
+	Set @sCompNo = (CASE WHEN @pCompNo = 0 then 10 ELSE @pCompNo END)
 	Select @sYearMth=wYear+wMonth From mSettlePeriod Where wCompNo =@sCompNo And @pTDate between wStartDate and wEndDate;	
 	--------------------------------------------------------------------------------------
     -- Get Line Group Info
 	Declare @sInclude smallint
 	---
-	IF (@sLineGrp = '' AND @sIncludeOthLineGrp = 'N')
+	IF (@pLineGrp = '' AND @pIncludeOthLineGrp = 'N')
 	BEGIN
 		SET @sInclude = 0;
 		INSERT INTO @sLineGrpLst
 			Select wLineGrp from dbo.fnSettleExcludeLineGrp('', @sYearMth, '') Where wLineGrp != '';
 	END
-	ELSE IF (@sLineGrp = '' AND @sIncludeOthLineGrp = 'Y')
+	ELSE IF (@pLineGrp = '' AND @pIncludeOthLineGrp = 'Y')
 	BEGIN
 		SET @sInclude = 0;
 	END
 	ELSE
 	BEGIN
 		SET @sInclude = 1;
-		INSERT INTO @sLineGrpLst SELECT @sLineGrp
+		INSERT INTO @sLineGrpLst SELECT @pLineGrp
 	END
 	--SELECT * from @sLineGrpLst; return;
 	--------------------------------------------------------------------------------------
 
-
-	SET @sAmt = @sAmt * 10000 
-
-	INSERT INTO #sPitTranList
+	INSERT INTO #sPitTran
 	(
-	    RowID,
-	    rAgentCode,
-	    rAgentCode_Display,
-	    rAgentCode_Old,
-		rAgentCodeIn,
-	    rCompName,
-	    rDate,
-	    rStatus,
-	    rStartTime,
-	    rEndTime,
-	    wCurrCode,
-	    rCompNo,
-		rFxRate
-	)
-	SELECT pt.RowID, ag.wAgentCode, ag.wAgentCode_Display, ag.wAgentCode_Old, r.wAgentCodeIn, c.wCName, pt.PitDate, pt.RecStatus, pt.CheckInDT, pt.CheckOutDT, pt.CurrCode, pt.CompNo, pt.FxRate FROM SUNERP.dbo.PitTran pt
-	inner JOIN eRollTran r ON pt.RollTranNo = r.wTranNo 
-	inner JOIN mAgent ag ON r.wAgentCodeIn = ag.wAgentCodeIn   
-	inner JOIN mCompany c ON pt.CompNo = c.wCompNo 
-	Left Join @sLineGrpLst g on g.wLineGrp in (ag.wLineGrp, ag.wViewGrp)
-	WHERE (@sCompNo = 0 or pt.CompNo=@sCompNo) 
-	AND pt.RecStatus IN ('A', 'T')
-	AND (@sAgentCode = '' or ag.wAgentCode = @sAgentCode or ag.wAgentCode_Old = @sAgentCode)
-	AND pt.PitDate BETWEEN @sFDate AND @sTDate --or (pt.wEndTime is not null and pt.wEndTime between @sFDate AND @sTDate) )
-	And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
-	And (@sLocation = '' or c.wLocation = @sLocation)
-	And (@sLocationGrp = '' or c.wLocationGrp = @sLocationGrp)
-	AND ISNULL(r.wShowType,'') in ('','BX','E')	
-
-		-- 拎最新既WinLoss			
-	;WITH cteTmpPitTranRoll AS (
-		SELECT 
-			ROW_NUMBER() OVER(PARTITION BY ptr.PitTranRID ORDER BY ptr.CrtTimestamp DESC) AS RowNum, 
-			ptr.PitTranRID, 
-			ptr.WinLoss,
-			ptr.IsShiftSum
-		FROM sunerp.dbo.PitTranRoll ptr	
-		INNER JOIN #sPitTranList spt
-			ON spt.RowID = ptr.PitTranRID
-		WHERE ptr.RecStatus = 'A'
-	)
-	INSERT INTO #sPitWinLoss
-	(
-		PitTranRID,
-		WinLoss,
-		IsShiftSum
+	    PitTranRID,
+	    CompNo,
+	    PitDate,
+	    CheckInDT,
+	    CheckOutDT,
+	    AgentCodeIn,
+	    RollTranNo,
+	    CurrCode,
+	    FxRate,
+	    Remark,
+	    RecStatus,
+		CustName,
+		AgentCode,
+		AgentCode_Display,
+		AgentCode_Old,
+		AgentCName
 	)
 	SELECT 
-		ptr.PitTranRID,
-		ptr.WinLoss,
-		ptr.IsShiftSum
-	FROM cteTmpPitTranRoll ptr
+		pt.RowID,
+        pt.CompNo,       
+        pt.PitDate,        
+        pt.CheckInDT,
+        pt.CheckOutDT,
+        pt.AgentCodeIn,
+        pt.RollTranNo,
+        pt.CurrCode,        
+        pt.FxRate,        
+        pt.Remark,        
+        CASE WHEN pt.RecStatus = 'A' THEN 'O' ELSE 'C' END, -- 轉返跟舊既Status
+		ptc.CustName,
+		ag.wAgentCode,
+		ag.wAgentCode_Display,
+		ag.wAgentCode_Old,
+		ag.wCName
+	FROM SUNERP.dbo.PitTran pt
+	INNER JOIN eRollTran r 
+		ON pt.RollTranNo = r.wTranNo 
+	INNER JOIN mAgent ag 
+		ON pt.AgentCodeIn = ag.wAgentCodeIn
+	Left Join @sLineGrpLst g 
+		ON g.wLineGrp in (ag.wLineGrp, ag.wViewGrp)
+	LEFT JOIN SUNERP.dbo.PitTranCust ptc
+		ON ptc.PitTranRID = pt.RowID
+		AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
+			OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST')) 
 	WHERE 
-		ptr.RowNum = 1 
+		(@pCompNo = 0 or pt.CompNo=@pCompNo) 
+		AND pt.PitDate BETWEEN @pFDate AND @pTDate
+		AND pt.RecStatus <> 'D'
+		AND (@pAgentCode = '' or ag.wAgentCode = @pAgentCode or ag.wAgentCode_Old = @pAgentCode)
+		AND ISNULL(r.wShowType,'') in ('','BX','E')	
+		AND ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 
-	
-	 INSERT INTO #sResultLst
-	(
-	    RowID,
-	    rCompNo,
-	    rCompName,
-	    rDate,
-	    rCustName,
-	    rCapitalRemark,
-	    rLeaveRemark,
-	    rLikeRemark,
-	    rStartTime,
-	    rEndTime,
-	    rAgentCode,
-	    rAgentCode_Display,
-	    rAgentCodeIn,
-	    rAgentCode_Old,
-	    rName,
-	    rWinLoss,
-	    rWinLossHKD,
-	    rStatus,
-	    rCustRemark,
-	    wCurrCode
-	)
-	SELECT spt.RowID,
-		   spt.rCompNo,
-		   spt.rCompName,
-		   spt.rDate,
-		   ISNULL(ptc.CustName, ''),
-		   '',
-		   '',
-		   '',
-		   spt.rStartTime, 
-		   spt.rEndTime,
-           spt.rAgentCode,
-           spt.rAgentCode_Display,
-		   spt.rAgentCodeIn,
-           spt.rAgentCode_Old,
-		   ptc.CustName,
-		   ISNULL(spwl.WinLoss,0),
-		   cast((ISNULL(spwl.WinLoss, 0)*spt.rFxRate)/10000 as numeric(24,10)),     
-           spt.rStatus,
-		   ptc.CustRemark,
-		   spt.wCurrCode   
-           FROM #sPitTranList spt
-		   LEFT JOIN #sPitWinLoss spwl ON spwl.PitTranRID = spt.RowID
-		   LEFT JOIN sunerp.dbo.PitTranCust ptc ON ptc.PitTranRID = spt.RowID AND ptc.CustType = 'CUST'
-		   WHERE ABS(ISNULL(spwl.WinLoss,0)) >= @sAmt
-		
-	
-
-	;WITH cteCapitalRemark AS (		
+	;WITH cteCapitalRemark AS (
 		SELECT
 			ptc.PitTranRID,
-			CAST(FORMAT(ptc.Amt / 10000, '0.####') AS VARCHAR(10)) + ISNULL(lui.Title, '')  AS AmtDisplay
+			ptc.Amt,
+			CAST(CONVERT(DOUBLE PRECISION, ptc.Amt / 10000) AS VARCHAR(10)) + ISNULL(lui.Title, '') AS AmtDisplay
 		FROM SUNERP.dbo.PitTranCapital ptc
-		INNER JOIN #sResultLst srl
-			ON srl.RowID = ptc.PitTranRID
+		INNER JOIN #sPitTran sptl
+			ON sptl.PitTranRID = ptc.PitTranRID
 		LEFT JOIN SUNERP.dbo.LookUpItem lui
 			ON lui.RecCode = ptc.AmtType
 			AND lui.RecType = 'PIT_CAPITAL_TYPE'
 		WHERE 
 			ptc.RecStatus = 'A'
-			AND ptc.RecType = 'CAPITAL'
-	)			
+			AND ptc.RecType = 'Capital'
+	)
 	INSERT INTO #sPitCapital
 	(
-		PitTranRID,
-		CapitalDisplay
+	    PitTranRID,
+		CapitalAmt,
+	    CapitalDisplay
 	)
 	SELECT 
 		clr.PitTranRID,
+		SUM(clr.Amt),
 		STUFF(
 			(SELECT 
 				clr2.AmtDisplay + N' + '
@@ -267,19 +178,20 @@ GO
 				, 1, 0, '')  AS CustName_Display
 	FROM cteCapitalRemark clr
 	GROUP BY clr.PitTranRID
-	
+
 	UPDATE srll SET srll.CapitalDisplay = LEFT(srll.CapitalDisplay, LEN(srll.CapitalDisplay)-1)
 	FROM #sPitCapital srll
 	WHERE LEN(srll.CapitalDisplay) > 2
 
-
+		
 	;WITH cteLeaveRemark AS (
 		SELECT
 			ptc.PitTranRID,
-			ISNULL(lui.Title, '') + CAST(FORMAT(ptc.Amt / 10000, '0.####') AS VARCHAR(10)) + ISNULL(lui2.Title, '')  AS AmtDisplay
+			ptc.Amt,
+			ISNULL(lui.Title, '') + CAST(CONVERT(DOUBLE PRECISION, ptc.Amt / 10000) AS VARCHAR(10)) + ISNULL(lui2.Title, '') AS AmtDisplay
 		FROM SUNERP.dbo.PitTranCapital ptc
-		INNER JOIN #sResultLst srl
-			ON srl.RowID = ptc.PitTranRID
+		INNER JOIN #sPitTran sptl
+			ON sptl.PitTranRID = ptc.PitTranRID
 		LEFT JOIN SUNERP.dbo.LookUpItem lui
 			ON lui.RecCode = ptc.LeaveAction
 			AND lui.RecType = 'PIT_LEAVE_ACTION'
@@ -293,10 +205,12 @@ GO
 	INSERT INTO #sPitLeave
 	(
 	    PitTranRID,
+		LeaveAmt,
 	    LeaveDisplay
 	)
 	SELECT 
 		clr.PitTranRID,
+		SUM(clr.Amt),
 		STUFF(
 			(SELECT 
 				clr2.AmtDisplay + N' + '
@@ -312,52 +226,33 @@ GO
 	FROM #sPitLeave srll
 	WHERE LEN(srll.LeaveDisplay) > 2
 
-	UPDATE srl SET srl.rCapitalRemark = ISNULL(spc.CapitalDisplay, ''), 
-	srl.rLeaveRemark = ISNULL(spl.LeaveDisplay, '')
-	from #sResultLst srl
-	LEFT JOIN #sPitCapital spc ON srl.RowID = spc.PitTranRID
-	LEFT JOIN #sPitLeave spl ON srl.RowID = spl.PitTranRID
 
+	SET @pAmt = @pAmt * 10000 
+	SELECT a.PitTranRID AS RowID, a.CompNo AS rCompNo, c.wCName AS rCompName,
+		a.PitDate AS rDate,isnull(a.CustName,'') AS rCustName, ISNULL(spc.CapitalDisplay, '') AS rCapitalRemark,
+			ISNULL(spl.LeaveDisplay, '') AS rLeaveRemark, '' AS rLikeRemark, CheckInDT AS rStartTime, 
+			ISNULL(a.CheckOutDT,GETDATE()) AS rEndTime, a.AgentCode AS rAgentCode, a.AgentCode_Display AS rAgentCode_Display, a.AgentCodeIn AS rAgentCodeIn,
+			a.AgentCode_Old as rAgentCode_Old,
+			a.AgentCName  AS rName,
+			(ISNULL(spl.LeaveAmt, 0) - ISNULL(spc.CapitalAmt, 0))/10000 AS rWinLoss, cast(((ISNULL(spl.LeaveAmt, 0) - ISNULL(spc.CapitalAmt, 0))*a.FxRate)/10000 as numeric(24,10)) AS rWinLossHKD, 
+			a.RecStatus AS rStatus, a.Remark AS rCustRemark,a.CurrCode AS wCurrCode
+	FROM #sPitTran a 	   
+	inner JOIN mCompany c ON a.CompNo = c.wCompNo 
+	LEFT JOIN #sPitCapital spc ON spc.PitTranRID = a.PitTranRID
+	LEFT JOIN #sPitLeave spl ON spl.PitTranRID = a.PitTranRID
+	WHERE 
+		abs((ISNULL(spl.LeaveAmt, 0) - ISNULL(spc.CapitalAmt, 0))) >= @pAmt 		
+		AND (@pLocation = '' or c.wLocation = @pLocation)
+		AND (@pLocationGrp = '' or c.wLocationGrp = @pLocationGrp)
+	order by a.AgentCode, a.CheckInDT 
 
-	SELECT RowID,
-           rCompNo,
-           rCompName,
-           rDate,
-           rCustName,
-           rCapitalRemark,
-           rLeaveRemark,
-           rLikeRemark,
-           rStartTime,
-           rEndTime,
-           rAgentCode,
-           rAgentCode_Display,
-           rAgentCodeIn,
-           rAgentCode_Old,
-           rName,
-           rWinLoss,
-           rWinLossHKD,
-           rStatus,
-           rCustRemark,
-           wCurrCode FROM #sResultLst
-		   ORDER BY rAgentCode, rStartTime
+	IF OBJECT_ID('tempdb..#sPitTran') IS NOT NULL 
+		DROP TABLE #sPitTran
 
-	   	IF OBJECT_ID('tempdb..#sResultLst') IS NOT NULL 
-		DROP TABLE #sResultLst	
+	IF OBJECT_ID('tempdb..#sPitCapital') IS NOT NULL 
+		DROP TABLE #sPitCapital
 
-		IF OBJECT_ID('tempdb..#sPitCapital') IS NOT NULL 
-		DROP TABLE #sPitCapital	
-
-		IF OBJECT_ID('tempdb..#sPitLeave') IS NOT NULL 
-		DROP TABLE #sPitLeave	
-		
-		IF OBJECT_ID('tempdb..#sPitTranList') IS NOT NULL 
-		DROP TABLE #sPitTranList	
-
-		IF OBJECT_ID('tempdb..#sPitWinLoss') IS NOT NULL 
-		DROP TABLE #sPitWinLoss	
-
-		
- END
-
-
+	IF OBJECT_ID('tempdb..#sPitLeave') IS NOT NULL 
+		DROP TABLE #sPitLeave
+end
 GO

@@ -137,7 +137,7 @@ BEGIN
 			From cteAllIOUTran e
         	--inner join (Select * from #sTmpLevelList) va on va.wAgentCodeIn = e.wAgentCodeIn			
 		WHERE
-			e.wTranType In ('IO','CIO','SO','PO')  
+			e.wTranType In ('IO','CIO','SO')  
 			And e.wStatus = 'O'
 			And (@pCompNo = 0 Or e.wCompNo = @pCompNo)
 			And (@pCageCodeIn = 0 Or e.wCageCodeIn = @pCageCodeIn)
@@ -178,11 +178,9 @@ BEGIN
 	--Bonus IOU?
 	,cteAllRollTranDtl AS
 	(
-		Select vrtd.RowID, vrtd.wTranNo, vrtd.wIOURefNo from arch.vwRollTranDtl vrtd WITH (nolock)
-		LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=vrtd.RowID
+		Select RowID, wTranNo, wIOURefNo from arch.vwRollTranDtl WITH (nolock)
 		UNION ALL
-		Select rtd.RowID, rtd.wTranNo, ertdi.wIOURefNo from dbo.eRollTranDtl rtd WITH (nolock)
-		LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=rtd.RowID
+		Select RowID, wTranNo, wIOURefNo from dbo.eRollTranDtl WITH (nolock)
 	),
 	cteAllIOUBonus AS (
 	   SELECT wRollTranNo, wStatus FROM dbo.eIOUBonus AS eib
@@ -239,8 +237,6 @@ BEGIN
 		DROP TABLE #sTmpLevelList
 
 END
-
-
 
 
 GO

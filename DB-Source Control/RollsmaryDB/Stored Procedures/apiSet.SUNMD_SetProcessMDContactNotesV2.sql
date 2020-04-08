@@ -252,7 +252,7 @@ BEGIN
 		ELSE
 		BEGIN
 			SET @pIsValid = 'N'
-			SET @pIsValidGPS = ''
+			SET @pIsValidGPS = 'N'
 		END
 
 		--END
@@ -298,10 +298,7 @@ BEGIN
 						ds.wMDAgentType,
 						IIF((@sIsEditbyMDFollow='Y' AND ISNULL(ds.wMDFollowBy,0)<>0),'SunPeople',CASE WHEN ISNULL(et.RowID ,-1) = -1 THEN '' ELSE et.wFollowInputType END) AS wFollowInputType,
 		                IIF((@sIsEditbyMDFollow='N' AND ISNULL(ds.wOnSiteContactBy,0)<>0),'SunPeople',CASE WHEN ISNULL(et.RowID ,-1) = -1 THEN '' ELSE et.wOnSiteContactInputType END) AS wOnSiteContactInputType,
-						--@pIsValidGPS AS wIsValidGPS,
-						IIF((@sIsEditbyMDFollow='N' AND ISNULL(ds.wMDFollowBy,0)=0) AND ISNULL(et.wFollowInputType,'')='SunPeople',et.wIsValidGPS,@pIsValidGPS) AS wIsValidGPS,
-						CASE WHEN ISNULL(et.RowID ,-1) = -1 THEN '' ELSE et.wRefTable END AS wRefTable,
-						CASE WHEN ISNULL(et.RowID ,-1) = -1 THEN 0 ELSE et.wRefTable END AS wRefRID,
+						@pIsValidGPS AS wIsValidGPS,
 						RecordState = CASE WHEN ISNULL(et.RowID, -1) = -1 THEN 'I' ELSE 'U' END
 					FROM #sContactDataSet AS ds
 					LEFT JOIN eMDContactNotes AS et ON ds.wTranNo = et.wRollTranNo
@@ -390,8 +387,6 @@ BEGIN
 						wFollowInputType,
 		                wOnSiteContactInputType,
 						wIsValidGPS,
-						wRefRID,
-						wRefTable,
 						'I' AS  RecordState
 				FROM [dbo].[eMDContactNotes] WHERE RowID = @sRowID  ORDER BY RowID DESC
 				FOR XML RAW('Record'),ROOT('DataSet'))

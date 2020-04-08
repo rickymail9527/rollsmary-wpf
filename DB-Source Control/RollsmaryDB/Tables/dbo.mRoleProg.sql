@@ -1,6 +1,6 @@
 CREATE TABLE [dbo].[mRoleProg]
 (
-[wRoleRid] [bigint] NOT NULL CONSTRAINT [DF__mRoleProg__wRole__630F92C5] DEFAULT ((0)),
+[wRoleRid] [bigint] NOT NULL CONSTRAINT [DF__mRoleProg__wRole__4CACE708] DEFAULT ((0)),
 [wCompNo] [int] NOT NULL,
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wRoleCd] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -14,7 +14,7 @@ CREATE TABLE [dbo].[mRoleProg]
 [wCrtDt] [datetime] NULL,
 [wUpdBy] [bigint] NULL,
 [wUpdDt] [datetime] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
@@ -96,5 +96,5 @@ END
 
 
 GO
-ALTER TABLE [dbo].[mRoleProg] ADD CONSTRAINT [mRoleProg_PK] PRIMARY KEY CLUSTERED  ([wRoleRid], [wRoleCd], [wProgCd]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+ALTER TABLE [dbo].[mRoleProg] ADD CONSTRAINT [mRoleProg_PK] PRIMARY KEY CLUSTERED  ([wRoleRid], [wRoleCd], [wProgCd]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO

@@ -1,32 +1,32 @@
 CREATE TABLE [dbo].[mCompany]
 (
 [RowID] [bigint] NOT NULL,
-[wCompNo] [int] NOT NULL CONSTRAINT [DF__mCompany__wCompN__6FE99F9F] DEFAULT ((0)),
-[wCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany__wCName__70DDC3D8] DEFAULT (''),
-[wEName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany__wEName__71D1E811] DEFAULT (''),
-[wShortName] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany__wShort__72C60C4A] DEFAULT (''),
-[wSortSeq] [int] NOT NULL CONSTRAINT [DF__mCompany__wSortS__73BA3083] DEFAULT ((0)),
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__mCompany__wCompN__25A82880] DEFAULT ((0)),
+[wCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany__wCName__269C4CB9] DEFAULT (''),
+[wEName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany__wEName__279070F2] DEFAULT (''),
+[wShortName] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany__wShort__2884952B] DEFAULT (''),
+[wSortSeq] [int] NOT NULL CONSTRAINT [DF__mCompany__wSortS__2978B964] DEFAULT ((0)),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany__wCurrC__74AE54BC] DEFAULT (''),
-[wLocation] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCompany__wLocat__75A278F5] DEFAULT (''),
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany__wStatu__76969D2E] DEFAULT (''),
+[wLocation] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCompany__wLocat__2B6101D6] DEFAULT (''),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCompany__wStatu__2C55260F] DEFAULT (''),
 [wTerminateDate] [date] NULL,
 [wCageCount] [int] NULL,
-[wDrinkGrp] [int] NULL CONSTRAINT [DF_mCompany_wSettleGrp] DEFAULT ((0)),
+[wDrinkGrp] [int] NULL CONSTRAINT [DF__mCompany__wDrink__2D494A48] DEFAULT ((0)),
 [wMapCompNo] [int] NULL,
-[wMain] [smallint] NULL CONSTRAINT [DF__mCompany__wMain__0C1D60A7] DEFAULT ((0)),
+[wMain] [smallint] NULL CONSTRAINT [DF__mCompany__wMain__2E3D6E81] DEFAULT ((0)),
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCompany__wUpdDt__4E498009] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCompany__wUpdDt__2F3192BA] DEFAULT ([dbo].[fnUTC8Now]()),
 [wLastUpDt] [datetime2] NULL,
 [wLastDownDt] [datetime2] NULL,
 [wLastDownRowID] [bigint] NULL,
-[wUserGrp] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCompany__wUserG__7896563E] DEFAULT (''),
+[wUserGrp] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mCompany__wUserG__3025B6F3] DEFAULT (''),
 [wSmsStaff] [varchar] (800) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRoomId] [smallint] NULL,
 [wTel] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wHaveStaff] [smallint] NOT NULL CONSTRAINT [DF__mCompany__wHaveS__3C574F05] DEFAULT ((1)),
+[wHaveStaff] [smallint] NOT NULL CONSTRAINT [DF__mCompany__wHaveS__3119DB2C] DEFAULT ((1)),
 [wNotForRolling] [smallint] NULL,
 [wRollingSeq] [int] NULL,
-[wHavePlaceStaff] [smallint] NULL CONSTRAINT [Const_Num1] DEFAULT ((1)),
+[wHavePlaceStaff] [smallint] NULL CONSTRAINT [DF__mCompany__wHaveP__320DFF65] DEFAULT ((1)),
 [wLocationCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wLocationGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wTimeZoneId] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -36,7 +36,7 @@ CREATE TABLE [dbo].[mCompany]
 [wEmailMemberDept] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCity] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCompany_wCity] DEFAULT (''),
 [wPitTel] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCompany_wPitTel] DEFAULT ('')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -71,6 +71,7 @@ BEGIN
 	end
 
 END
+
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -148,8 +149,7 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
-ALTER TABLE [dbo].[mCompany] ADD CONSTRAINT [PK_mCompany] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'場面座枱電話', 'SCHEMA', N'dbo', 'TABLE', N'mCompany', 'COLUMN', N'wPitTel'
+ALTER TABLE [dbo].[mCompany] ADD CONSTRAINT [PK_mCompany] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

@@ -384,7 +384,7 @@ AS
                                 INNER JOIN dbo.eIOUTran iou WITH ( NOLOCK ) ON tala.wAgentCodeIn = iou.wAgentCodeIn
                                                               AND iou.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO','PO' )
+                                                              'CIO' )
                                                               AND ( iou.wLastSettleDate > @sCurMonthEndDate
                                                               OR iou.wStatus = 'O'
                                                               )
@@ -407,7 +407,7 @@ AS
                                                               AND tala.wAgentCodeIn = aiou.wAgentCodeIn
                                                               AND aiou.wTranType IN (
                                                               'SO', 'IO',
-                                                              'CIO','PO' )
+                                                              'CIO' )
                                                               AND ( aiou.wLastSettleDate > @sCurMonthEndDate
                                                               OR aiou.wStatus = 'O'
                                                               )

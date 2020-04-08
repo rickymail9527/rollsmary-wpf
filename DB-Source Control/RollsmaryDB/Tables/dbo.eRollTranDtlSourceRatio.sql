@@ -7,9 +7,9 @@ CREATE TABLE [dbo].[eRollTranDtlSourceRatio]
 [wRollRatio] [numeric] (18, 4) NULL,
 [wRatio] [numeric] (18, 4) NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eRollTran__wUpdD__38BC93A2] DEFAULT ([dbo].[fnUTC8Now]()),
-[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__382B8F78] DEFAULT ('N')
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eRollTran__wUpdD__74277233] DEFAULT ([dbo].[fnUTC8Now]()),
+[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__111B18A1] DEFAULT ('N')
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -83,9 +83,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[eRollTranDtlSourceRatio] ADD CONSTRAINT [eRollTranDtlSourceRatio_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eRollTranDtlSourceRatio] ADD CONSTRAINT [eRollTranDtlSourceRatio_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE UNIQUE NONCLUSTERED INDEX [eRollTranDtlSourceRatio_idx] ON [dbo].[eRollTranDtlSourceRatio] ([wReferRID], [wSourceTypeCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'CASH/CAPITAL/IOU/CIOU', 'SCHEMA', N'dbo', 'TABLE', N'eRollTranDtlSourceRatio', 'COLUMN', N'wSourceTypeCode'
 GO

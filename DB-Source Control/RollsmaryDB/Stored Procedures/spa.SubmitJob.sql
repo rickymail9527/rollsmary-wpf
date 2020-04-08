@@ -2,8 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
--- Stored Procedure
-
 ------------------------------------------------------------------------------------------------------------------------
 -- Prepared By:    Sum
 -- Procedure Name: [spa].[SubmitJob]

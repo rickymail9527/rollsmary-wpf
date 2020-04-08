@@ -4,7 +4,6 @@ CREATE TABLE [telb].[eTelebetAgentWalletBal]
 [wCompNo] [int] NOT NULL,
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eTelebetAgentWalletBal_wCageCodeIn] DEFAULT (''),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eTelebetAgentWalletBal_wCurrCode] DEFAULT (N'HKD'),
-[wRatio] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetAgentWalletBal_wRatio] DEFAULT ((-1)),
 [wActionType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eTelebetAgentWalletBal_wActionType] DEFAULT (''),
 [wType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetAgentWalletBal_wAmount] DEFAULT ((0)),
@@ -12,7 +11,8 @@ CREATE TABLE [telb].[eTelebetAgentWalletBal]
 [wAmount_S] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetAgentWalletBal_wAmount_S] DEFAULT ((0)),
 [wAmount_I] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetAgentWalletBal_wAmount_I] DEFAULT ((0)),
 [wAmount_CI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetAgentWalletBal_wAmount_CI] DEFAULT ((0)),
-[wAmount_MI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetAgentWalletBal_wAmount_MI] DEFAULT ((0))
+[wAmount_MI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetAgentWalletBal_wAmount_MI] DEFAULT ((0)),
+[wRatio] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetAgentWalletBal_wRatio] DEFAULT ((-1))
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON

@@ -18,7 +18,7 @@ AS
 BEGIN
 
     SET NOCOUNT ON;
-	/*
+	/* 
     DECLARE @sRtn TABLE
     (
         wOutstanding_CAP_N        NUMERIC(18, 4),
@@ -81,10 +81,7 @@ BEGIN
 		wCreditAmtForeign		  NUMERIC(18, 4),	
 		wCreditAmtYellow		  NUMERIC(18, 4),
 		wPokerCreditAmt			  NUMERIC(18, 4),
-		wCreditPresetAmt		  NUMERIC(18, 4),
-		wFreezeAmt                NUMERIC(18,4),				
-		wTTLFreezeAmt             NUMERIC(18,4),
-		wURemark                  VARCHAR(20)			
+		wCreditPresetAmt		  NUMERIC(18, 4)
     );
     SELECT *
     FROM @sRtn AS sr;
@@ -160,10 +157,7 @@ BEGIN
 		wCreditAmtForeign		  NUMERIC(18, 4),	
 		wCreditAmtYellow		  NUMERIC(18, 4),
 		wPokerCreditAmt			  NUMERIC(18, 4),
-		wCreditPresetAmt		  NUMERIC(18, 4),
-		wFreezeAmt                NUMERIC(18,4),				
-		wTTLFreezeAmt             NUMERIC(18,4),
-		wURemark                  VARCHAR(20)	
+		wCreditPresetAmt		  NUMERIC(18, 4)
     );
 	CREATE TABLE  #GetAgentSummaryCredit_UpLvl_V3_ResultData 
 	(
@@ -686,10 +680,7 @@ BEGIN
 		wMaxDayPassed_P,
         wMaxDayPassed_Y,
         wMaxDayPassed_F,
-        wMaxDayPassed,
-		wFreezeAmt,              			
-		wTTLFreezeAmt,          
-		wURemark                
+        wMaxDayPassed
     )
     SELECT 
 		   @pAgentCodeIn,
@@ -750,10 +741,7 @@ BEGIN
 		   ISNULL(sidp.wMaxDayPassed_P,0),
            ISNULL(sidp.wMaxDayPassed_Y,0),
            ISNULL(sidp.wMaxDayPassed_F,0),
-           ISNULL(sidp.wMaxDayPassed,0),
-		   gasculvrd.wFreezeAmt,              			
-		   gasculvrd.wTTLFreezeAmt,          
-		   gasculvrd.wURemark   
+           ISNULL(sidp.wMaxDayPassed,0)
     FROM #GetAgentSummaryCredit_UpLvl_V3_ResultData AS gasculvrd,
          cteMaxDayPassed AS sidp;
 

@@ -21,5 +21,4 @@ AND
 	mst.wItemCode LIKE '%FILESERVER%'
 END
 
-
 GO

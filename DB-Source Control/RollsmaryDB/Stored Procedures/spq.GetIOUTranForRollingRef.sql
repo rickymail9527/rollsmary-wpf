@@ -25,7 +25,7 @@ BEGIN
         WHERE iou.wCompNo = @pCompNo 
 			AND iou.wAgentCodeIn = @pAgentCodeIn 
 			AND (@pCurrCode = '' OR @pCurrCode LIKE CONCAT('%',iou.wCurrCode,'%') )
-			AND iou.wStatus = 'O' AND iou.wTranType IN ('SO','IO','CIO','PO') 
+			AND iou.wStatus = 'O' AND iou.wTranType IN ('SO','IO','CIO') 
 			AND ((@pCardCode LIKE '%Z%' AND iou.wConditionType<>'NORMAL') OR (@pCardCode NOT LIKE '%Z%' AND iou.wConditionType='NORMAL'))
 		ORDER BY wCurDateTime DESC
 	END
@@ -47,9 +47,8 @@ BEGIN
         	WHERE iou.wCompNo = @pCompNo 
 			AND iou.wAgentCodeIn = @pAgentCodeIn 
 			AND (@pCurrCode = '' OR @pCurrCode LIKE CONCAT('%',iou.wCurrCode,'%'))
-			AND iou.wStatus = 'O' AND iou.wTranType IN ('SO','IO','CIO','PO') 
+			AND iou.wStatus = 'O' AND iou.wTranType IN ('SO','IO','CIO') 
 		ORDER BY wCurDateTime DESC
 	END
 END
-
 GO

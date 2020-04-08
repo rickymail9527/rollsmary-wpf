@@ -8,31 +8,33 @@ GO
 */
 CREATE PROCEDURE [test].[spqGetCreditControlLst] (
 	/*
-		
+		exec test.spqGetCreditControlLst '1000010180','', 'N', '2015-10-07', '','', '','N','N',-2,'', '1911-01-01','N','N','N','N', '1000000001', 10, '',''
 		exec dbo.spqGetCreditControlLst '','', 'N', '2014-04-22', '','', '','N','N',-2,'', '1911-01-01', '1000000001', 0, ''
 		exec dbo.spqGetCreditControlLst '1000010180','', 'Y', '2014-04-23', '','', '','N','N',-999999,'', '1911-01-01', '1000000001', 0, ''
-		exec dbo.spqGetCreditControlLst '','', 'Y', '2014-05-27', '','', '','N','N',-999999,'', '1911-01-01','Y','N','Y','N', '1000000001', 0, ''
+		exec dbo.spqGetCreditControlLst '','', 'Y', '2014-10-27', '','', '','N','N',-999999,'', '1911-01-01','Y','N','Y','N', '1000000001', 0, '',''
+		exec dbo.spqGetCreditControlLst '','', 'N', '2015-05-01', '','', '','N','N',-2,'', '1911-01-01','N','N','N','N', '1000000001', 10, '',''
 
 	*/
 	@pAgentCodeIn AS varchar(18) = NULL,
 	@pAgentCName AS NVARCHAR(30),
-	@pShowSubLevel AS NVARCHAR(1) = '', -- N = 單一 / Y = 包括下線 (顯示下線名)
+	@pShowSubLevel AS VARCHAR(1) = '', -- N = 單一 / Y = 包括下線 (顯示下線名)
 	@pDate AS DATETIME = NULL,
 	@pResponse AS NVARCHAR(20),
 	@pStatus AS NVARCHAR(20),
 	@pRemark AS NVARCHAR(100),
-	@pBadDebt AS NVARCHAR(1),
-	@pFreeze AS NVARCHAR(1),
+	@pBadDebt AS VARCHAR(1),
+	@pFreeze AS VARCHAR(1),
 	@pReturnDayRemind AS INT,
-	@pShowAll AS NVARCHAR(1), -- Y = Show All
+	@pShowAll AS VARCHAR(1), -- Y = Show All
 	@pFollowDate AS DATETIME,
-	@pNotHoldCommission AS NVARCHAR(1) = 'N',
-	@pDelay1_30Day AS NVARCHAR(1) = 'Y',
-	@pDelay31_60Day AS NVARCHAR(1) = 'Y',
-	@pDelayMore60Day AS NVARCHAR(1) = 'Y',
-	@pCageCodeIn AS NVARCHAR(100),
+	@pNotHoldCommission AS VARCHAR(1) = 'N',
+	@pDelay1_30Day AS VARCHAR(1) = 'Y',
+	@pDelay31_60Day AS VARCHAR(1) = 'Y',
+	@pDelayMore60Day AS VARCHAR(1) = 'Y',
+	@pCageCodeIn AS VARCHAR(14),
 	@pCompNo AS INT,
-	@pLineGrp AS NVARCHAR(10)
+	@pLineGrp AS NVARCHAR(10),
+	@pType AS VARCHAR(30)=''
 	)
 AS
 BEGIN
@@ -40,15 +42,15 @@ BEGIN
 
 	CREATE TABLE #sCreditControlLst (
 		--RowID  bigint,
-		wSite NVARCHAR(18),
-		wAgentCodeIn varchar(18),
+		wSite VARCHAR(18),
+		wAgentCodeIn varchar(14),
 		wAgentCode NVARCHAR(20),
 		wAgentCName NVARCHAR(30),
 		wAgentCode_Display NVARCHAR(40),
-		wUpAgentCodeIn varchar(18),
+		wUpAgentCodeIn varchar(14),
 		wUpAgentCode_Display NVARCHAR(40),
 		wUpAgentCName NVARCHAR(30),
-		wGrpAgentCodeIn varchar(18),
+		wGrpAgentCodeIn varchar(14),
 		wGrpAgentCode NVARCHAR(20),
 		wGrpAgentCName NVARCHAR(30),
 		wGrpAgentCode_Display NVARCHAR(40),
@@ -64,16 +66,16 @@ BEGIN
 		);
 
 	CREATE TABLE #sAfterRtnList (
-		wTranType NVARCHAR(5),
-		wRefNo NVARCHAR(15),
-		wAgentCodeIn varchar(18),
+		wTranType VARCHAR(5),
+		wRefNo VARCHAR(15),
+		wAgentCodeIn varchar(14),
 		wAfterSettleAmt NUMERIC(18, 4) DEFAULT 0
 		);
 
 	CREATE TABLE #sAfterSpecicalRtnList (
-		wTranType NVARCHAR(5),
-		wRefNo NVARCHAR(15),
-		wAgentCodeIn varchar(18),
+		wTranType VARCHAR(5),
+		wRefNo VARCHAR(15),
+		wAgentCodeIn varchar(14),
 		wAfterSettleAmt NUMERIC(18, 4) DEFAULT 0
 		);
 
@@ -84,10 +86,13 @@ BEGIN
 	--		wAgentCodeIn						varchar(18), 
 	--		wStdOutstandingExpire				NUMERIC(18,4), 
 	--		wStdNonOutstandingExpire			NUMERIC(18,4),
+	--		wStdOutstanding						NUMERIC(18,4), 
 	--		wOperationOutstandingExpire			NUMERIC(18,4) , 
 	--		wOperationNonOutstandingExpire		NUMERIC(18,4),
+	--		wOperateOutstanding					NUMERIC(18,4),
 	--		wForeignnOutstandingExpire			NUMERIC(18,4), 
 	--		wForeignNonOutstandingExpire		NUMERIC(18,4),
+	--		wForeignOutstanding					NUMERIC(18,4),
 	--		wFreezeAmt							NUMERIC(18, 6),
 	--		wGrpStdOutstandingExpire			NUMERIC(18,4), 
 	--		wGrpStdNonOutstandingExpire			NUMERIC(18,4),
@@ -131,12 +136,18 @@ BEGIN
 	--		wtmpCompNo							INT,
 	--		wtmpCageCodeIn						NVARCHAR(20)COLLATE Chinese_Taiwan_Stroke_CI_AS ,
 	--		wtmpwUserLineGrp					NVARCHAR(20)COLLATE Chinese_Taiwan_Stroke_CI_AS ,
-	--		wtmpLocation						NVARCHAR(20)COLLATE Chinese_Taiwan_Stroke_CI_AS 
+	--		wtmpLocation						NVARCHAR(20),
+	--		wMthInterestAmt						NUMERIC(18,4),
+	--		wCapitalAmt							NUMERIC(18,4),
+	--		wType								VARCHAR(30),
+	--		wtmpType							VARCHAR(30)
 	--);
 	--Select * from @MarkertLst
+	-- return
+
 	CREATE TABLE #sTmpLevelList (
-		wAgentCodeIn varchar(18),
-		wLvlAgentCodeIn varchar(18),
+		wAgentCodeIn varchar(14),
+		wLvlAgentCodeIn varchar(14),
 		wAgentLevel INT
 		);
 
@@ -145,7 +156,7 @@ BEGIN
 		@sEndDateTime AS DATETIME
 	DECLARE @sCurrentDate DATETIME,
 		@sCutOffDate DATETIME,
-		@sYearMth NVARCHAR(6)
+		@sYearMth varchar(6)
 	DECLARE @sDefaultMainCompNo INT
 
 	SET @sCurrentDate = (CASE WHEN @pDate > CONVERT(DATE, GETDATE()) THEN CONVERT(DATE, GETDATE()) ELSE @pDate END)
@@ -391,6 +402,17 @@ BEGIN
 			OR @pShowAll = 'Y'
 			)
 		AND datediff(day, CONVERT(DATE, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate) + 1 - iou.wCreditDay >= @pReturnDayRemind
+	
+	--Test
+
+	select @pBadDebt
+	select 	* from mAgentLevel AS mgl
+		where mgl.wAgentCodeIn = @pAgentCodeIn
+			AND mgl.wAgentLevel = @sGrpAgentLvl
+	--select * from #sTmpLevelList 
+	--select  @pReturnDayRemind, @sCutOffDate
+	--Select * from #sCreditControlLst order by wAgentCodeIn
+	--Select sum(wOutstandingExpire), sum(wOutstandingNonExpire) from #sCreditControlLst
 
 	--eSpecialIOUTran
 	INSERT #sCreditControlLst
@@ -567,6 +589,7 @@ BEGIN
 		tcc.wPaymentRemark,
 		tcc.wRemark,
 		tcc.wStatus,
+		tcc.wType,
 		tcc.wResponse,
 		tcc.wDelayCount,
 		tcc.wFollowDate,
@@ -618,6 +641,10 @@ BEGIN
 				OR wStatus = @pStatus
 				)
 			AND (
+				@pType = ''
+				OR wType = @pType
+				)
+			AND (
 				@pRemark = ''
 				OR wRemark LIKE '%' + @pRemark + '%'
 				)
@@ -652,6 +679,20 @@ BEGIN
 		FROM eCapitalTranFreezeDtl
 		WHERE wFreezeAmt - wSettleAmt > 0
 		GROUP BY wIOUAgentCodeIn
+		),
+	cteCredit
+	AS (
+
+	SELECT 
+			ct.wAgentCodeIn,
+        	SUM(CASE WHEN wCurrCode = 'HKD' THEN wCapitalAmt ELSE 0 END) + SUM(CASE WHEN wCurrCode <> 'HKD' THEN wForeignCapitalAmt * ct.wFxRate ELSE 0 END) AS wCapitalAmt,
+			SUM(CASE WHEN wCurrCode = 'HKD' THEN wMthInterestAmt ELSE 0 END) AS wMthInterestAmt
+        FROM 
+        	eCreditTran ct WITH (NOLOCK)
+        WHERE 
+        	ct.wStatus='O'
+		GROUP BY 
+			ct.wAgentCodeIn
 		)
 	--------------------------
 	SELECT
@@ -668,10 +709,13 @@ BEGIN
 		tcc.wAgentCodeIn,
 		Sum(tcc.wStdOutstandingExpire) AS wStdOutstandingExpire,
 		Sum(tcc.wStdNonOutstandingExpire) AS wStdNonOutstandingExpire,
+		Sum(tcc.wStdOutstandingExpire + tcc.wStdNonOutstandingExpire) AS wStdOutstanding,
 		Sum(tcc.wOperationOutstandingExpire) AS wOperationOutstandingExpire,
 		Sum(tcc.wOperationNonOutstandingExpire) AS wOperationNonOutstandingExpire,
+		Sum(tcc.wOperationOutstandingExpire + tcc.wOperationNonOutstandingExpire) AS wOperateOutstanding,
 		Sum(tcc.wForeignnOutstandingExpire) AS wForeignnOutstandingExpire,
 		Sum(tcc.wForeignNonOutstandingExpire) AS wForeignNonOutstandingExpire,
+		Sum(tcc.wForeignnOutstandingExpire + tcc.wForeignNonOutstandingExpire) AS wForeignOutstanding,
 		MAX(isnull(cf.wFreezeAmt / 10000, 0)) AS wFreezeAmt,
 		max(gat.wGrpStdOutstandingExpire) AS wGrpStdOutstandingExpire,
 		max(gat.wGrpStdNonOutstandingExpire) AS wGrpStdNonOutstandingExpire,
@@ -695,7 +739,7 @@ BEGIN
 		tcc.wGrpAgentCode_Display + ' ' + wGrpAgentCName AS wGrpAgentCode_Show,
 		tcc.wCreateDate,
 		tcc.wRemark,
-		tcc.wStatus,
+		tcc.wStatus,	
 		MAX(tcc.wLstOverDueDay) AS wLstOverDueDay,
 		CASE WHEN MAX(isnull(cf.wFreezeAmt / 10000, 0)) != 0 THEN 'YELL' ELSE CASE WHEN MAX(tcc.wLstOverDueDay) <= 30 THEN 'WHITE' WHEN MAX(tcc.wLstOverDueDay) >= 31
 						AND MAX(tcc.wLstOverDueDay) <= 60 THEN 'BLUE' WHEN MAX(tcc.wLstOverDueDay) >= 61 THEN 'PINK' END END AS wLstOverDueDayColor,
@@ -716,12 +760,18 @@ BEGIN
 		@pCompNo AS wtmpCompNo,
 		@pCageCodeIn AS wtmpCageCodeIn,
 		@pLineGrp AS wtmpwUserLineGrp,
-		'' AS wtmpLocation
+		'' AS wtmpLocation,
+		MAX(ISNULL(ab.wMthInterestAmt / 10000,0)) AS wMthInterestAmt,
+		MAX(ISNULL(ab.wCapitalAmt / 10000,0)) AS wCapitalAmt,
+		tcc.wType,
+		'*' as wtmpType
 	FROM #stmpCreditControlList tcc
 	LEFT JOIN sgrpAgentTtl gat
 		ON tcc.wUpAgentCodeIn = gat.wUpAgentCodeIn
 	LEFT JOIN cteFreeze AS cf
 		ON tcc.wAgentCodeIn = cf.wAgentCodeIn
+	LEFT JOIN cteCredit AS ab
+		ON tcc.wAgentCodeIn = ab.wAgentCodeIn
 	WHERE (
 			@pResponse = ''
 			OR wResponse = @pResponse
@@ -729,6 +779,10 @@ BEGIN
 		AND (
 			@pStatus = ''
 			OR wStatus = @pStatus
+			)
+		AND (
+			@pType = ''
+			OR wType = @pType
 			)
 		AND (
 			@pRemark = ''
@@ -798,6 +852,7 @@ BEGIN
 		tcc.wRemind,
 		tcc.wRemark,
 		tcc.wStatus,
+		tcc.wType,
 		tcc.wResponse,
 		tcc.wDelayCount,
 		tcc.wFollowDate,
@@ -841,6 +896,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
 		DROP TABLE #sTmpLevelList
 END
+
 
 
 GO

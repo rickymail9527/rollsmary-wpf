@@ -3,10 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [telb].[SCMv3_ActionSetTelebetRolling] (
-/*
-	2019-07-17 現在E城的SP, 預設COMPNO ,這個SP用改, 因爲@pMainCompNo會當CompNo直接用於TelebetRollTran等查Data
-	
-*/
 	@pMainCompNo	INT,
 	@pAdmissionID	BIGINT,
 	@pPitDate		DATE,
@@ -246,7 +242,7 @@ BEGIN
 		ELSE
 		BEGIN
 			--SET @sChipCode = 'NEB'
-			SET @sAdmissionIDRemark = N'[好運來] [入場編號:' + CAST(@pAdmissionID AS NVARCHAR(10)) + ']'
+			SET @sAdmissionIDRemark = N'[好E投] [入場編號:' + CAST(@pAdmissionID AS NVARCHAR(10)) + ']'
 
 			SELECT @sPROPSAgentCodeIn = ma.wAgentCodeIn
 			FROM dbo.mAgent ma
@@ -355,7 +351,7 @@ BEGIN
 			AND ttds.Rolling > 0
 				
 		------------------------------------------------------------------------------------------------
-		-- JJ88889 [電投] / JJ88888 [好運來] 
+		-- JJ88889 [電投] / JJ88888 [好E投] 
 		INSERT INTO #sDataSet_RolltranDtl
 			( 
 				wRollTranRID , RowID , wCompNo , wCageCodeIn , wTranNo ,

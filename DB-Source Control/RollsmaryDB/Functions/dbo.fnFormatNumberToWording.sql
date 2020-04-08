@@ -54,5 +54,4 @@ BEGIN
 	RETURN ISNULL(@sRtn, '');
 END
 
-
 GO

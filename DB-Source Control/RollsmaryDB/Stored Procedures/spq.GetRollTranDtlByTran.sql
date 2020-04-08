@@ -30,31 +30,12 @@ BEGIN
 		from arch.vwRollTranDtl vrtd WITH (nolock)
 		WHERE vrtd.wTranNo = @pTranNo
 		UNION ALL
-		Select rtd.RowID,rtd.wCompNo,rtd.wCageCodeIn,rtd.wTranNo,rtd.wSeqNo,rtd.wDate,rtd.wShift,rtd.wRollDateTime,rtd.wCashType,rtd.wRolling,rtd.wDailyBal,rtd.wMthBal,
-		rtd.wRemark,rtd.wSetType,rtd.wUpdBy,rtd.wUpdDt,rtd.wPrtPage,rtd.wPrtRow,rtd.wYear,rtd.wMonth,rtd.wIOURefNo,rtd.wPeriodCodeIn,rtd.wFxRate,rtd.wSettleInstantTranNo,
-		rtd.wCageDailyBal,rtd.wCageMthBal,rtd.wIsMthInterestRoll,rtd.wIsLocalCapital,rtd.wRollTranBal
-		from dbo.eRollTranDtl rtd WITH (nolock)
-		Where rtd.wTranNo = @pTranNo
-	), 
-	  cteAllRollTranDtlWithIOURefNo AS
-	(
-	  Select rtd.RowID,rtd.wCompNo,rtd.wCageCodeIn,rtd.wTranNo,rtd.wSeqNo,rtd.wDate,rtd.wShift,rtd.wRollDateTime,rtd.wCashType,rtd.wRolling,rtd.wDailyBal,rtd.wMthBal,
-		rtd.wRemark,rtd.wSetType,rtd.wUpdBy,rtd.wUpdDt,rtd.wPrtPage,rtd.wPrtRow,rtd.wYear,rtd.wMonth,rtdi.wIOURefNo,rtd.wPeriodCodeIn,rtd.wFxRate,rtd.wSettleInstantTranNo,
-		rtd.wCageDailyBal,rtd.wCageMthBal,rtd.wIsMthInterestRoll,rtd.wIsLocalCapital,rtd.wRollTranBal
-		from cteAllRollTranDtl rtd WITH (nolock)
-		Left JOIN eRollTranDtlIOU rtdi ON rtd.RowID = rtdi.wReferRID
-	),
-	    cteAllRollTranDtlWithIOURefNoV2 AS
-	(
-	    Select DISTINCT rtd.RowID,rtd.wCompNo,rtd.wCageCodeIn,rtd.wTranNo,rtd.wSeqNo,rtd.wDate,rtd.wShift,rtd.wRollDateTime,rtd.wCashType,rtd.wRolling,rtd.wDailyBal,rtd.wMthBal,
-		rtd.wRemark,rtd.wSetType,rtd.wUpdBy,rtd.wUpdDt,rtd.wPrtPage,rtd.wPrtRow,rtd.wYear,rtd.wMonth,
-		wIOURefNo=STUFF((SELECT ',' +  wIOURefNo
-                          FROM cteAllRollTranDtlWithIOURefNo AS rtd2 WHERE rtd2.RowID = rtd.RowID
-                          FOR XML PATH('')), 1, 1, ''),
-		rtd.wPeriodCodeIn,rtd.wFxRate,rtd.wSettleInstantTranNo,rtd.wCageDailyBal,rtd.wCageMthBal,rtd.wIsMthInterestRoll,rtd.wIsLocalCapital,rtd.wRollTranBal
-		FROM cteAllRollTranDtlWithIOURefNo AS rtd
-	),	
-	    cteAllRollTranDtlRatio AS (
+		Select RowID,wCompNo,wCageCodeIn,wTranNo,wSeqNo,wDate,wShift,wRollDateTime,wCashType,wRolling,wDailyBal,wMthBal,
+		wRemark,wSetType,wUpdBy,wUpdDt,wPrtPage,wPrtRow,wYear,wMonth,wIOURefNo,wPeriodCodeIn,wFxRate,wSettleInstantTranNo,
+		wCageDailyBal,wCageMthBal,wIsMthInterestRoll,wIsLocalCapital,wRollTranBal
+		from dbo.eRollTranDtl WITH (nolock)
+		WHERE dbo.eRollTranDtl.wTranNo = @pTranNo
+	), cteAllRollTranDtlRatio AS (
 		SELECT ertdr.wRollTypeCode, ertdr.wReferRID, ertdr.wRollRatio, ertdr.wRollInput, ertdr.wRatio 
 		FROM cteAllRollTranDtl cartd
 		INNER JOIN dbo.eRollTranDtlRatio AS ertdr ON cartd.RowID = ertdr.wReferRID
@@ -133,7 +114,7 @@ BEGIN
 		,ISNULL(rtd.wIsMthInterestRoll, 'N') AS wIsMthInterestRoll
 		,ISNULL(rtd.wIsLocalCapital, 'N') AS wIsLocalCapital
 		,rt.wChipCode
-	FROM cteAllRollTranDtlWithIOURefNoV2 AS rtd WITH (NOLOCK)
+	FROM cteAllRollTranDtl AS rtd WITH (NOLOCK)
 	LEFT OUTER JOIN dbo.mCage AS c
 		ON rtd.wCageCodeIn = c.wCageCodeIn
 	LEFT OUTER JOIN cteAllRollTran AS rt WITH (NOLOCK)

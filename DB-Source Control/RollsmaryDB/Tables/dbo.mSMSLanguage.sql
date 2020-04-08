@@ -7,9 +7,9 @@ CREATE TABLE [dbo].[mSMSLanguage]
 [wMessage] [nvarchar] (3000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wTemplateType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wMessageType] [int] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mSMSLanguage] ADD CONSTRAINT [PK__mSMSLang__FFEE7450008F1E16] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+ALTER TABLE [dbo].[mSMSLanguage] ADD CONSTRAINT [PK__mSMSLang__FFEE7450008F1E16] PRIMARY KEY NONCLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE CLUSTERED INDEX [IdxC_mSMSLanguage_01_wItemCode_wLang] ON [dbo].[mSMSLanguage] ([wItemCode], [wLangCode]) ON [PRIMARY]
+CREATE CLUSTERED INDEX [IdxC_mSMSLanguage_01_wItemCode_wLang] ON [dbo].[mSMSLanguage] ([wItemCode], [wLangCode]) ON [OLTP_DFG]
 GO

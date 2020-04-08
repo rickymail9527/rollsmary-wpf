@@ -3,13 +3,13 @@ CREATE TABLE [dbo].[eOperateTranSettle]
 [RowID] [bigint] NOT NULL IDENTITY(1, 1),
 [wOperateTranRID] [bigint] NULL,
 [wCompNo] [int] NULL,
-[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eOperateT__wCurD__76C185B7] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eOperateT__wCurD__2B4BF33D] DEFAULT ([dbo].[fnUTC8Now]()),
 [wDate] [date] NULL,
 [wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wOperateCompRID] [bigint] NULL,
 [wOperateCompDtlRID] [bigint] NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wShare] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eOperateT__wShar__70B608AB] DEFAULT ((0)),
+[wShare] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eOperateT__wShar__2C401776] DEFAULT ((0)),
 [wCommRate] [numeric] (18, 4) NOT NULL,
 [wRatio] [numeric] (18, 4) NULL,
 [wCapitalCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -28,14 +28,14 @@ CREATE TABLE [dbo].[eOperateTranSettle]
 [wSettleDateTime] [datetime2] NULL,
 [wType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eOperateT__wUpdD__77B5A9F0] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eOperateT__wUpdD__2D343BAF] DEFAULT ([dbo].[fnUTC8Now]()),
 [wSettleCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eOperateTranSettle_wSettleCurrCode] DEFAULT ('HKD'),
 [wSettleCommission] [numeric] (18, 4) NULL,
 [wSettleRealWinLoss] [numeric] (18, 4) NULL,
 [wSettleRealWinLossDiff] [numeric] (18, 4) NULL,
 [wSettleCommissionDiff] [numeric] (18, 4) NULL,
 [wSettleExchangeDiff] [numeric] (18, 4) NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -115,5 +115,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[eOperateTranSettle] ADD CONSTRAINT [eOperateTranSettle_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eOperateTranSettle] ADD CONSTRAINT [eOperateTranSettle_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

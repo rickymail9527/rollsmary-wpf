@@ -12,7 +12,6 @@ CREATE PROCEDURE [spa].[SetAgentIdentity] (
 
     @pXML		  XML,
     @pMainCompNo INT,
-	@pIsReturnRowID	CHAR(1) = 'Y',
     @pNonceToken VARCHAR(64),
     @pErrCode	  INT		 = 0 OUTPUT,
     @pErrMsg	  NVARCHAR(200) OUTPUT
@@ -275,9 +274,7 @@ BEGIN
 
 
 	   -- Return RowID affected
-	   IF (@pIsReturnRowID = 'Y') BEGIN
-			SELECT RowID = RowID FROM #sDataSet_SetAgentIdentity;
-	   END
+	   SELECT RowID = RowID FROM #sDataSet_SetAgentIdentity;
 
 	   IF @sBeginTranCount = 0 AND @@trancount > 0
 	   BEGIN

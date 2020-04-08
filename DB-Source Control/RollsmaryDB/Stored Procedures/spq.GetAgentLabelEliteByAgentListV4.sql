@@ -2,8 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
-CREATE PROCEDURE [spq].[GetAgentLabelEliteByAgentListV4] (
+create PROCEDURE [spq].[GetAgentLabelEliteByAgentListV4] (
 /*
 OP#32175, OP#34846  取得AgentLabelElite
 

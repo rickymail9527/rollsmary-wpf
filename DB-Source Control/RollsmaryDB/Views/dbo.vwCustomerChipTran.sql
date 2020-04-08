@@ -15,7 +15,8 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwCustomerChipTran]
+
+CREATE View [dbo].[vwCustomerChipTran]
 AS
 
 
@@ -66,8 +67,6 @@ LEFT JOIN
 	mCustomer mc on ct.wCustomerRid=mc.RowID
 LEFT JOIN
 	mCurrency AS cu ON ct.wCurrCode =  cu.wCurrCode
-
-
 
 
 

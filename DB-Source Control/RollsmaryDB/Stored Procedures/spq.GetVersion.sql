@@ -11,13 +11,9 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	DECLARE
-	@sType VARCHAR(50) = @pType,
-	@sVersion VARCHAR(50) = @pVersion
+	DECLARE @sVersion VARCHAR(50)
 
-
-
-	SET @sVersion = ISNULL(@sVersion, '')
+	SET @sVersion = ISNULL(@pVersion, '')
 
 	SELECT TOP 1 mv.RowID,
 		mv.wVersion,
@@ -28,8 +24,7 @@ BEGIN
 			mv.wVersion = @sVersion
 			OR @sVersion = ''
 			)
-		AND mv.wType = @sType
+		AND mv.wType = @pType
 	ORDER BY mv.RowID DESC
 END
-
 GO

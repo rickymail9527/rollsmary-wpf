@@ -141,19 +141,11 @@ BEGIN
 	/*
 		eIOUBonus - Status 'A'[未處理]
 	*/
-	;WITH cteROllTranDtl AS(
-		SELECT DISTINCT ertd.wTranNo,
-						ertdi.wIOURefNo,
-						ertd.wYear,
-						ertd.wMonth 
-				FROM eROllTranDtl ertd
-				LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
-	)
 	INSERT INTO #sRollingRowId
 	SELECT rt.RowId,
 		rt.wAgentCodeIn
 	FROM dbo.eRollTran AS rt WITH (NOLOCK)
-	INNER JOIN cteROllTranDtl AS rtd WITH (NOLOCK)
+	INNER JOIN dbo.eROllTranDtl AS rtd WITH (NOLOCK)
 		ON rt.wTranNo = rtd.wTranNo
 	INNER JOIN dbo.mAgent AS a
 		ON a.wAgentCodeIn = rt.wAgentCodeIn
@@ -337,13 +329,7 @@ BEGIN
 
 	--SELECT * FROM #sSettleRate
 
-	;WITH cteROllTranDtl AS(
-		SELECT DISTINCT ertd.wTranNo,
-						ertdi.wIOURefNo,
-						ertd.wSetType
-				FROM eROllTranDtl ertd
-				LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
-	), cteRollIOU
+	;WITH cteRollIOU
 	AS (
 		SELECT rtd.wTranNo,
 			SUM(wAmount) AS wAmount,
@@ -351,7 +337,7 @@ BEGIN
 			SUM(wAmount - wTotSetAmt) AS wOutstanding,
 			SUM(ct.wCnt) AS wChipTranICnt
 		FROM #sRollingRowId x
-		INNER JOIN cteROllTranDtl rtd WITH (NOLOCK)
+		INNER JOIN dbo.eROllTranDtl rtd WITH (NOLOCK)
 			ON x.RowId = rtd.wTranNo
 		INNER JOIN dbo.eIOUTran iou WITH (NOLOCK)
 			ON rtd.wIOURefNo = iou.wRefNo
@@ -365,7 +351,7 @@ BEGIN
 			GROUP BY wIOURefNo
 			) AS ct
 			ON ct.wIOURefNo = iou.wRefNo
-		WHERE iou.wTranType IN ('SO', 'IO', 'CIO','PO')
+		WHERE iou.wTranType IN ('SO', 'IO', 'CIO')
 			AND rtd.wSetType = 'KEY'
 		GROUP BY rtd.wTranNo
 		),
@@ -374,7 +360,7 @@ BEGIN
 		SELECT rtd.wTranNo,
 			rtd.wIOURefNo
 		FROM #sRollingRowId AS x
-		INNER JOIN cteROllTranDtl rtd WITH (NOLOCK)
+		INNER JOIN dbo.eROllTranDtl rtd WITH (NOLOCK)
 			ON x.RowId = rtd.wTranNo
 		GROUP BY rtd.wTranNo,
 			rtd.wIOURefNo
@@ -762,5 +748,4 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sSettleRate') IS NOT NULL
 		DROP TABLE #sSettleRate
 END
-
 GO

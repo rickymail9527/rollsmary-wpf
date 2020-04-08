@@ -14,20 +14,6 @@ CREATE PROCEDURE [util].[spzUpdateRollFlag]
 AS
 BEGIN
 	SET NOCOUNT ON;
-
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
-	
-		DECLARE @sTable VARCHAR(50),
-				@sDateTime VARCHAR(20),
-				@sUseArchRollTran VARCHAR(1);
-
-		SET @sTable = 'eRollTran';
-		SET @sDateTime = CONCAT(@pYearMth, '01');
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
-
 	----------------------------------------------------------------------------------------
 	-- Skip all trigger
 	declare @sContext_info varbinary(128)
@@ -52,19 +38,14 @@ BEGIN
 	----
 	DECLARE cuTran CURSOR	
 	FOR 
-		With cteAllRollTranDtl AS (
-			 SELECT wTranNo, wSetType, wYear, wMonth, wIsLocalCapital, wIsMthInterestRoll, wSeqNo, RowID FROM dbo.eRollTranDtl AS ertd
-			 UNION ALL
-			 SELECT wTranNo, wSetType, wYear, wMonth, wIsLocalCapital, wIsMthInterestRoll, wSeqNo, RowID FROM arch.vwRollTranDtl AS vrtd WHERE @sUseArchRollTran = 'Y'
-		),
-		cteRollKey as (
-			select wTranNo from cteAllRollTranDtl where 
+		With cteRollKey as (
+			select wTranNo from eRollTranDtl where 
 				wSetType='KEY' And wYear+wMonth >= @pYearMth
 				And (isnull(wIsLocalCapital,'') ='Y' or isnull(wIsMthInterestRoll,'')='Y')
 				Group by wTranNo
 		)
 		Select rd.wTranNo, rd.wSeqNo, rd.wIsLocalCapital, rd.wIsMthInterestRoll, rd.wSetType, rd.RowID, rd.wYear+rd.wMonth
-			from cteAllRollTranDtl rd
+			from eRollTranDtl rd
 			inner join cteRollKey rk on rk.wTranNo=rd.wTranNo
 			Order by rd.wYear, rd.wMonth, rd.wTranNo, rd.wSeqNo	
 	OPEN cuTran
@@ -102,15 +83,10 @@ BEGIN
 		BEGIN TRY
 			BEGIN TRAN
         		SET NOCOUNT OFF;
-				WITH cteAllRollTranDtl AS (
-				    SELECT wIsLocalCapital, wIsMthInterestRoll, RowID FROM dbo.eRollTranDtl AS ertd
-				    UNION ALL
-				    SELECT wIsLocalCapital, wIsMthInterestRoll, RowID FROM arch.vwRollTranDtl AS vrtd WHERE @sUseArchRollTran = 'Y'
-				)
 				Update rd Set
-						rd.wIsLocalCapital = rdt.wIsLocalCapital,
-						rd.wIsMthInterestRoll = rdt.wIsMthInterestRoll
-					From cteAllRollTranDtl rd
+						wIsLocalCapital = rdt.wIsLocalCapital,
+						wIsMthInterestRoll = rdt.wIsMthInterestRoll
+					From eRollTranDtl rd
 					inner join #sRollTranDtl rdt on rdt.wRowID=rd.RowID
 					Where rdt.wIsChange='Y' And rdt.wSetType != 'KEY'
 			COMMIT
@@ -120,7 +96,6 @@ BEGIN
 		END CATCH						
 	END
 END
-
 
 
 

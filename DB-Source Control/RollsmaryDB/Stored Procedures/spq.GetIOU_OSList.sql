@@ -214,7 +214,7 @@ BEGIN
         	inner join (Select * from #sTmpLevelList) va on va.wAgentCodeIn = e.wAgentCodeIn		
 			INNER JOIN dbo.mCage AS mc ON mc.wCageCodeIn = e.wCageCodeIn	
 		WHERE
-			e.wTranType In ('IO','CIO','SO','PO')  
+			e.wTranType In ('IO','CIO','SO')  
 			And (e.wStatus = 'O' Or 
 					e.RowId In (Select wIOURid from cteAllCapitalTranFreezeDtl Where wIOUType ='IOU'))
 			And (@pCompNo = 0 Or e.wCompNo = @pCompNo)

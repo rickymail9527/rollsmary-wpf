@@ -337,7 +337,7 @@ BEGIN
 		ON ULL.wAgentCodeIn = IOUT.wAgentCodeIn AND (msp.wYear + msp.wMonth) = ULL.wYearMth
 		WHERE --ISNULL(IOUT.wBPlayRefNo, '') = '' AND  -- A + B Remark by mark 2017-03-09 
 		IOUT.wReturnType ='C'
-		AND IOUT.wTranType in ('SR', 'IR', 'CIR','PR')
+		AND IOUT.wTranType in ('SR', 'IR', 'CIR')
 		GROUP BY (msp.wYear + msp.wMonth)
 		UNION
 		SELECT
@@ -517,6 +517,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAllRollTran') IS NOT NULL
 		DROP TABLE #sAllRollTran
 END
-
 
 GO

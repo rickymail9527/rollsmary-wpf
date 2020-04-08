@@ -14,7 +14,7 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	/*DECLARE @dbml AS TABLE(
+	DECLARE @dbml AS TABLE(
 		[RowID] bigint, 
 		[wCompNo] int, 
 		[wCageCodeIn] varchar(14), 
@@ -37,7 +37,7 @@ BEGIN
 		[wUpdCName] nvarchar(30), 
 		[wUpdEName] nvarchar(40), 
 		[wCnt] int
-	)*/
+	)
 	--SELECT * FROM @dbml; RETURN;
 
 	--tmp fix PeriodCodeIn

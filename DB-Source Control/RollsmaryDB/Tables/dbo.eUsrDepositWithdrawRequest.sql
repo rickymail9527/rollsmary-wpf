@@ -2,22 +2,22 @@ CREATE TABLE [dbo].[eUsrDepositWithdrawRequest]
 (
 [RowID] [bigint] NOT NULL,
 [wCompNo] [int] NOT NULL,
-[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wCageCodeIn] DEFAULT (''),
-[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wCounter] DEFAULT ('1'),
-[wTranType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wTranType] DEFAULT (''),
+[wTranType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrDepos__wTran__622988E0] DEFAULT (''),
 [wUsrRid] [bigint] NOT NULL,
+[wAmount] [numeric] (18, 4) NOT NULL,
+[wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrDepos__wCurr__631DAD19] DEFAULT (''),
+[wFxRate] [numeric] (12, 6) NOT NULL CONSTRAINT [DF__eUsrDepos__wFxRa__6411D152] DEFAULT ((1)),
+[wRemark] [nvarchar] (1500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUsrDepos__wRema__6505F58B] DEFAULT (''),
+[wIsVoid] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wStatus] DEFAULT ('N'),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eUsrDepos__wCurD__66EE3DFD] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdBy] [bigint] NOT NULL CONSTRAINT [DF__eUsrDepos__wUpdB__67E26236] DEFAULT ((0)),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eUsrDepos__wUpdD__68D6866F] DEFAULT ([dbo].[fnUTC8Now]()),
 [wRefNo] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wRefNo] DEFAULT (''),
 [wOrgDate] [datetime2] NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wOrgDate] DEFAULT ([dbo].[fnUTC8Now]()),
-[wAmount] [numeric] (18, 4) NOT NULL,
-[wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wCurrCode] DEFAULT (''),
-[wFxRate] [numeric] (12, 6) NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wFxRate] DEFAULT ((1)),
-[wRemark] [nvarchar] (1500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wRemark] DEFAULT (''),
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wStatus_1] DEFAULT ('O'),
-[wIsVoid] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wStatus] DEFAULT ('N'),
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wCurDateTime] DEFAULT ([dbo].[fnUTC8Now]()),
-[wUpdBy] [bigint] NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wUpdBy] DEFAULT ((0)),
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [PRIMARY]
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wCageCodeIn] DEFAULT (''),
+[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eUsrDepositWithdrawRequest_wCounter] DEFAULT ('1')
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -90,7 +90,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eUsrDepositWithdrawRequest] ADD CONSTRAINT [PK_eUsrDepositWithdrawRequest] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'MI單NO.', 'SCHEMA', N'dbo', 'TABLE', N'eUsrDepositWithdrawRequest', 'COLUMN', N'wRefNo'
+ALTER TABLE [dbo].[eUsrDepositWithdrawRequest] ADD CONSTRAINT [PK_eUsrDepositWithdrawRequest] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

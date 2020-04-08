@@ -17,5 +17,5 @@ ALTER TABLE [dbo].[eCustWinLossDtl_Draft] ADD CONSTRAINT [PK_eCustWinLossDtl_IPa
 GO
 CREATE NONCLUSTERED INDEX [PI_eCustWinLossDtl_Draft_02] ON [dbo].[eCustWinLossDtl_Draft] ([wCustWinLossTranRID]) INCLUDE ([wEndTime], [wRemark], [wStatus], [wWinLoss]) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eCustWinLossDtl_Draft_01] ON [dbo].[eCustWinLossDtl_Draft] ([wCustWinLossTranRID]) INCLUDE ([wEndTime], [wRemark], [wStatus], [wTableAmt_IPad], [wWinLoss]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eCustWinLossDtl_Draft_01] ON [dbo].[eCustWinLossDtl_Draft] ([wCustWinLossTranRID]) INCLUDE ([wEndTime], [wRemark], [wStatus], [wTableAmt_IPad], [wWinLoss]) ON [OLTP_DFG]
 GO

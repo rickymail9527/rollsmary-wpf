@@ -22,6 +22,4 @@ BEGIN
 
 END
 
-
-
 GO

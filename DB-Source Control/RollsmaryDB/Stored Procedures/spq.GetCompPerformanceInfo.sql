@@ -340,5 +340,4 @@ BEGIN
 	IF OBJECT_ID('tempdb..#tempwBookingCntRank') IS NOT NULL
 		DROP TABLE #tempwBookingCntRank;
 END
-
 GO

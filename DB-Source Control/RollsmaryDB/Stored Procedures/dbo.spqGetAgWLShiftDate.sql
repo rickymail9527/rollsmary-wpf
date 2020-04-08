@@ -27,5 +27,4 @@ BEGIN
 		where a.rRowNo <= 20
 end
 
-
 GO

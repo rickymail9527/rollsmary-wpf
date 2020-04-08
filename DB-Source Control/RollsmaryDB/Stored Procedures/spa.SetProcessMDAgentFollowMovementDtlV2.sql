@@ -148,7 +148,7 @@ BEGIN
         PRINT ('@pOrgStatus');
         PRINT (@pOrgStatus);
 
-     EXEC spa.SetProcessMDAgentFollowMovementV2 @pMainXML,
+        EXEC spa.SetProcessMDAgentFollowMovementV2 @pMainXML,
                                                    @pMainCompNo,
                                                    @pTestMode,
                                                    @pNonceToken,
@@ -156,7 +156,7 @@ BEGIN
                                                    @pRtnAgentFollowMovementRid OUTPUT,
                                                    @pErrCode OUTPUT,
                                                    @pErrMsg OUTPUT;
-												 
+
         SET @pAgentFollowMovementRid = @pRtnAgentFollowMovementRid;
 
         PRINT ('@pOrgStatus2');
@@ -445,8 +445,6 @@ BEGIN
     IF OBJECT_ID('tempdb..#sDs_MovementDtl') IS NOT NULL
         DROP TABLE #sDs_MovementDtl;
 END;
-
-
 
 
 

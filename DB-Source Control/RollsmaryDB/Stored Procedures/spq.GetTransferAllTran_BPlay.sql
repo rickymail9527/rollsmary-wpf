@@ -166,5 +166,4 @@ BEGIN
 	ORDER BY wCurDateTime
 
 END
-
 GO

@@ -50,8 +50,6 @@ AS
 /*
 	版面: 用於計算尊華會升降級  OP#32175, OP#34381,OP#35589
 	FEATURE [新會籍] 尊華會條件優化
-	2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館
-	2020-03-02_16:03:29  去掉@pCalVersion=V4 玩家的Code， 因爲2019-12-31日后新的Logic：V4.3已經生效
 	2020-02-17_16:41:44  手動計算玩家算出來的是N01處理 
 	2020-02-17_12:23:33 N01更新wMemberDate(計算出來的是N01並且AgentAccType沒有Record時會有Error) 
 	2020-02-12_18:40:04  玩家 來自轉RuleGroup ,並且計算出來 的是N01, 則更新 
@@ -255,7 +253,7 @@ BEGIN
 				@pTestModel				INT = 0, -- 開發階段, 方便debug, @pTestModel = 1時, 會Select一些額外的內容
 				@pIsLimitThisMonthNearlyDown VARCHAR(1) = 'N',--Y:只返回月底即將要降級的, N: 忽略這個即將降級的條件
 				@pIsLimitThisMonthNoRolling VARCHAR(1) = 'N', --Y:只返回這個月沒有轉碼的, N: 忽略這個本月沒轉碼的條件
-				@pCalVersion			     VARCHAR(10) = 'V4.3', ---'V4'/'V4.3'  --2020-03-02_16:03:29 原本是 OP#35026 [新會籍] 欠M 60/100天內容優化, 2019年12月31日後才生效才加的參數， 現時已經不用
+				@pCalVersion			     VARCHAR(10) = '', ---'V4'/'V4.3'  --
 				@sSysRemark				   NVARCHAR(1500) = '';
 
 
@@ -389,10 +387,8 @@ BEGIN
 			wUpdDataAction VARCHAR(20), --更新方法
 			wUpdDataTableName VARCHAR(50), --更新的Table
 			wUpdDataTableRid INT,
-			wAgentLevel INT,
+			wAgentLevel int
 			--END 2019-11-19_10:41:44 新增
-			wCompNo INT,--OP#35598.P1 升級時記錄計算用到最新的場館
-			wCageCodeIn VARCHAR(14) --OP#35598.P1 升級時記錄計算用到最新的場館
 		);
 
 		--用於查舊的RuleGade
@@ -597,7 +593,7 @@ BEGIN
 		CREATE TABLE #TelebetTranAPlayBEX_Cal
 		(
 			AdmissionID BIGINT
-		);
+		)
 
 		--用於算轉碼RollTranDtl的原始數據, 僅過濾Agent &  YearMonth
 		CREATE TABLE #sOrgRollTranDtl ([RowID] [BIGINT] NOT NULL,
@@ -980,8 +976,6 @@ BEGIN
 			END
 		END
 
-		--2020-03-02_16:03:29 原本是 OP#35026 [新會籍] 欠M 60/100天內容優化, 2019年12月31日後才生效才加的參數， 現時已經不用
-		SET @pCalVersion = 'V4.3'; ---'V4'/'V4.3'  --
 
 		PRINT('@pIsLimitHasUpdate')
 		PRINT(@pIsLimitHasUpdate)
@@ -1528,7 +1522,874 @@ BEGIN
 	------------END ***Part04 V4.3*** 取得現時AgentList的層級信息---------------------
 
 	------------***Part05***  Calculation計算玩家要升級, 保留身份, 還是不升級------------------------------------
-	---2020-03-02_16:03:29  去掉@pCalVersion=V4 玩家的Code， 因爲2019-12-31日后新的Logic：V4.3已經生效    
+	IF @pCalVersion = 'V4'
+	BEGIN
+		 PRINT(@pCalVersion)
+	     UPDATE srl
+				SET srl.wMemberDate_Cal = srl.wMemberDate_Org,
+					srl.wMemberDate_New = srl.wMemberDate_Org,
+					srl.wSysRemark = CONCAT(srl.wSysRemark,
+											N', #CG102 設MemDt Cal&New:',FORMAT(srl.wMemberDate_Org,'yyyy-MM-dd'),
+											N' ***玩家升級Logic***>> ')
+			FROM #sRtnList AS srl
+			WHERE srl.wRuleGroup = 'GAMBLER'
+
+		--Log SysRemark
+		--UPDATE r
+		--	SET r.wSysRemark =  CONCAT(r.wSysRemark,N' ***玩家升級Logic***>> ') 
+		--	FROM #sRtnList AS r
+		--	WHERE r.wRuleGroup = 'GAMBLER'
+
+		--尊悅升級 Logic Init
+		BEGIN
+			INSERT INTO #TelebetTranAPlayBEX_Cal(AdmissionID )
+				SELECT tt.AdmissionID --取得開數 Agent wRatio =0, 有B數單爲偷食
+				FROM SUNERP.dbo.TelebetTran tt
+				INNER JOIN #sGamblersList AS sgl ON   tt.AgentCodeIn = sgl.wAgentCodeIn
+				INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti ON ttpti.AdmissionID = tt.AdmissionID AND ttpti.PlayType = 'BPLAY'
+				INNER JOIN dbo.eBPlayTran ebpt ON ebpt.wRefNo = ttpti.RefNo
+				INNER JOIN dbo.eBPlayTranAgent ebpta ON ebpta.wBPlayTranRID = ebpt.RowID AND ebpta.wAgentCodeIn = tt.AgentCodeIn
+				WHERE ebpta.wRatio = 0;
+			--月轉碼原始data
+			;WITH cteRollTranDtl AS (
+					SELECT
+						ertd.RowID, ertd.wCompNo, ertd.wCageCodeIn, ertd.wTranNo, ertd.wSeqNo, ertd.wDate, ertd.wShift, ertd.wPeriodCodeIn, ertd.wRollDateTime, ertd.wCashType,
+						ertd.wRolling, ertd.wDailyBal, ertd.wMthBal, ertd.wRemark, ertd.wSetType, ertd.wUpdBy, ertd.wUpdDt, ertd.wPrtPage, ertd.wPrtRow, ertd.wRollTranBal,
+						ertd.wIOURefNo, ertd.wSettleInstantTranNo, ertd.wYear, ertd.wMonth, ertd.wAgentCodeIn, ertd.wCageDailyBal, ertd.wCageMthBal, ertd.wCurrCode, ertd.wFxRate,
+						ertd.wIsMthInterestRoll, ertd.wIsLocalCapital, ertd.wAuthBy, ertd.wFxRateChip, ertd.wRollingHKD, ertd.wTelbSessionID, ertd.wRollSource, ertd.wGuid
+					FROM dbo.eRollTranDtl AS ertd 
+					UNION ALL
+					SELECT
+						vrtd.RowID, vrtd.wCompNo, vrtd.wCageCodeIn, vrtd.wTranNo, vrtd.wSeqNo, vrtd.wDate, vrtd.wShift, vrtd.wPeriodCodeIn, vrtd.wRollDateTime, vrtd.wCashType,
+						vrtd.wRolling, vrtd.wDailyBal, vrtd.wMthBal, vrtd.wRemark, vrtd.wSetType, vrtd.wUpdBy, vrtd.wUpdDt, vrtd.wPrtPage, vrtd.wPrtRow, vrtd.wRollTranBal,
+						vrtd.wIOURefNo, vrtd.wSettleInstantTranNo, vrtd.wYear, vrtd.wMonth, vrtd.wAgentCodeIn, vrtd.wCageDailyBal, vrtd.wCageMthBal, vrtd.wCurrCode, vrtd.wFxRate,
+						vrtd.wIsMthInterestRoll, vrtd.wIsLocalCapital, vrtd.wAuthBy, vrtd.wFxRateChip, vrtd.wRollingHKD, vrtd.wTelbSessionID, vrtd.wRollSource, vrtd.wGuid
+					FROM arch.vwRollTranDtl AS vrtd 
+				),
+				cteGamblersRollTranDtl AS (
+					SELECT 
+						crtd.*
+						FROM cteRollTranDtl crtd
+						INNER JOIN #sGamblersList al ON al.wAgentCodeIn = crtd.wAgentCodeIn
+						INNER JOIN #sYearMthList syml
+							ON syml.wMthCount <=  IIF(@sIsCalDateInLastDayOfMonth = 'Y', 1,2) AND crtd.wYear + crtd.wMonth = syml.wYearMth --當月+向前2個月
+				)
+				INSERT INTO #sOrgRollTranDtl(RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, wRolling, wDailyBal, 
+					wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wRollTranBal, wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, wCageDailyBal, 
+						wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID, wRollSource, wGuid)
+				SELECT RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, wRolling, wDailyBal, 
+						wMthBal, wRemark, wSetType, wUpdBy, wUpdDt, wPrtPage, wPrtRow, wRollTranBal, wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, wCageDailyBal, 
+						wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID, wRollSource, wGuid
+					FROM cteGamblersRollTranDtl cgrtd;
+
+
+			--Log SysRemark
+			UPDATE r
+					SET r.wSysRemark = CONCAT(r.wSysRemark,N', #CG103A 最近轉碼',FORMAT(sortd.wRollDateTime,'yyyy-MM-dd HH:mm '),FORMAT(sortd.wRollingHKD/10000, 'C0'),'w')				
+				FROM #sRtnList AS r
+				OUTER APPLY(SELECT TOP 1 sortd.wRollDateTime,sortd.wRollingHKD, sortd.wRolling, sortd.wCurrCode FROM #sOrgRollTranDtl AS sortd WHERE sortd.wAgentCodeIn = r.wAgentCodeIn ORDER BY sortd.wRollDateTime desc) AS sortd
+				WHERE r.wRuleGroup = 'GAMBLER' 
+
+
+			;WITH cteAllRollTran AS
+			(
+				SELECT CASE WHEN ert.wShowType = 'BE' AND ttapb.AdmissionID IS NOT NULL THEN 'BEX' ELSE ert.wShowType END AS wShowType, 
+				wTranNo, wStatus, wTelbSessionID, wAgentCodeIn, wCurrCode 
+				FROM dbo.eRollTran AS ert WITH (NOLOCK)
+				LEFT JOIN #TelebetTranAPlayBEX_Cal ttapb
+					ON wTelbSessionID = ttapb.AdmissionID
+				UNION ALL
+				SELECT wShowType, wTranNo, wStatus, wTelbSessionID, wAgentCodeIn, wCurrCode FROM arch.vwRollTran AS vrt WITH (NOLOCK)
+			),
+			cteRollTranDtlOrg AS (
+				SELECT 	srtd.wAgentCodeIn,
+						srtd.wDate,
+						srtd.wCompNo,
+						srtd.wCageCodeIn,
+						wYearMth = srtd.wYear + srtd.wMonth,
+						srtd.wRollDateTime,
+						wRollingAPlayHKD_WithoutInstant = (CASE WHEN ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') THEN IIF(ISNULL(srtd.wSettleInstantTranNo, '') <> '', 0, srtd.wRolling * srtd.wFxRate * srtd.wFxRateChip) ELSE 0 END),
+						wRollingBPlayHKD_WithoutInstant = (CASE WHEN ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN IIF(ISNULL(srtd.wSettleInstantTranNo, '') <> '', 0, srtd.wRolling * srtd.wFxRate * srtd.wFxRateChip) ELSE 0 END)		
+					FROM #sOrgRollTranDtl AS srtd 
+					INNER JOIN cteAllRollTran rt ON rt.wTranNo = srtd.wTranNo 
+			),
+			cteRollTranDtl AS (
+				SELECT crtd.wAgentCodeIn, crtd.wDate, crtd.wCompNo, crtd.wCageCodeIn, crtd.wYearMth, crtd.wRollDateTime, 
+					(ISNULL(crtd.wRollingAPlayHKD_WithoutInstant, 0) + ISNULL(IIF(sbpcl.wCageCodeIn IS NOT NULL,crtd.wRollingBPlayHKD_WithoutInstant / 2, 0), 0)) AS wRollingAmtHKD
+				FROM cteRollTranDtlOrg crtd
+				LEFT JOIN  #sBPlayCompList AS sbpcl ON sbpcl.wCageCodeIn = crtd.wCageCodeIn --B數（只計菲律賓+西港再除以2）
+			)
+			INSERT INTO #sGamblersRollTranDtl(wAgentCodeIn, wDate, wCompNo, wCageCodeIn, wYearMth, wRollDateTime, wRollingAmtHKD)	
+				SELECT  wAgentCodeIn, wDate, wCompNo, wCageCodeIn, wYearMth, wRollDateTime, wRollingAmtHKD
+				FROM cteRollTranDtl crtd
+					ORDER BY crtd.wRollDateTime;
+
+			--Log SysRemark
+			UPDATE r
+					SET r.wSysRemark = CONCAT(r.wSysRemark, N', #CG103B 最近A+B數的轉碼',FORMAT(sortd.wRollDateTime,'yyyy-MM-dd HH:mm'),FORMAT(sortd.wRollingAmtHKD/10000, 'C0'),'w')				
+				FROM #sRtnList AS r
+				OUTER APPLY(SELECT TOP 1 sortd.wRollDateTime,sortd.wRollingAmtHKD FROM #sGamblersRollTranDtl AS sortd WHERE sortd.wAgentCodeIn = r.wAgentCodeIn ORDER BY sortd.wRollDateTime desc) AS sortd
+				WHERE r.wRuleGroup = 'GAMBLER' ;
+
+
+			IF @pTestModel = 5
+			BEGIN
+				SELECT '##sGamblersRollTranDtl',* FROM #sGamblersRollTranDtl ORDER BY wRollDateTime desc;
+			END
+
+			--單場原始Data
+			;WITH cteAllRollTran AS
+			(
+				SELECT CASE WHEN ert.wShowType = 'BE' AND ttapb.AdmissionID IS NOT NULL THEN 'BEX' ELSE ert.wShowType END AS wShowType, 
+				wTranNo, wStatus, wTelbSessionID, wAgentCodeIn, wCurrCode, wOutDateTime
+				FROM dbo.eRollTran AS ert WITH (NOLOCK)
+				LEFT JOIN #TelebetTranAPlayBEX_Cal ttapb
+					ON wTelbSessionID = ttapb.AdmissionID
+				UNION ALL
+				SELECT wShowType, wTranNo, wStatus, wTelbSessionID, wAgentCodeIn, wCurrCode, wOutDateTime FROM arch.vwRollTran AS vrt WITH (NOLOCK)
+			), cteTranNoOneGame AS (
+				SELECT ertd.wTranNo, ertd.wAgentCodeIn
+					FROM Rollsmary.dbo.eRollTranDtl AS ertd
+					INNER JOIN Rollsmary.dbo.eRollTran AS ert ON ertd.wTranNo = ert.wTranNo
+					INNER JOIN  #sGamblersList AS sgl ON sgl.wAgentCodeIn = ertd.wAgentCodeIn
+					INNER JOIN #sYearMthList AS syml ON ertd.wYear + ertd.wMonth = syml.wYearMth
+					WHERE ert.wStatus = 'C'--已經離場的
+					GROUP BY ertd.wTranNo, ertd.wAgentCodeIn
+			)
+			,cteRollingOneGame AS(SELECT srtd.wAgentCodeIn, srtd.wTranNo,MAX(srtd.wYear + srtd.wMonth) AS wYearMth,wOutDateTime = MAX(rt.wOutDateTime),
+	    			wRollingAPlayHKD_WithoutInstant = SUM((CASE WHEN ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') THEN IIF(ISNULL(srtd.wSettleInstantTranNo, '') <> '', 0, srtd.wRolling * srtd.wFxRate * srtd.wFxRateChip) ELSE 0 END)),
+						wRollingBPlayHKD_WithoutInstant =SUM((CASE WHEN ISNULL(rt.wShowType, '') IN ('B', 'BG', 'BE') THEN IIF(ISNULL(srtd.wSettleInstantTranNo, '') <> '', 0, srtd.wRolling * srtd.wFxRate * srtd.wFxRateChip) ELSE 0 END))
+				FROM Rollsmary.dbo.eRollTranDtl AS srtd 
+				INNER JOIN cteTranNoOneGame ctog ON ctog.wAgentCodeIn = srtd.wAgentCodeIn AND ctog.wTranNo = srtd.wTranNo
+				INNER JOIN cteAllRollTran rt ON rt.wTranNo = srtd.wTranNo 
+				GROUP BY srtd.wAgentCodeIn, srtd.wTranNo
+			)
+			INSERT INTO #sRollTranOneGame(wAgentCodeIn, wTranNo, wYearMth, wOutDateTime, wRollingAmtHKD_OneGame)
+				SELECT crog.wAgentCodeIn, crog.wTranNo, crog.wYearMth, crog.wOutDateTime, 
+						wRollingAmtHKD_OneGame = (crog.wRollingAPlayHKD_WithoutInstant + crog.wRollingBPlayHKD_WithoutInstant)
+					FROM cteRollingOneGame crog
+					INNER JOIN  #sYearMthList AS syml ON syml.wYearMth = crog.wYearMth AND syml.wMthCount <= IIF(@sIsCalDateInLastDayOfMonth = 'Y', 1,2)
+					WHERE (crog.wRollingAPlayHKD_WithoutInstant +  wRollingBPlayHKD_WithoutInstant) >= @sMinRollingOneGame;
+
+
+		 --Log SysRemark
+			;WITH cteRollTranOneGame AS (
+				SELECT srtog.wAgentCodeIn, wSysRemark = STRING_AGG(CONCAT(FORMAT(srtog.wRollingAmtHKD_OneGame/10000, 'C0'),'w',' TranNo:',srtog.wTranNo,' ',FORMAT(wOutDateTime,'yyyy-MM-dd HH:mm')), '/')
+					FROM #sRollTranOneGame AS srtog 
+					GROUP BY srtog.wAgentCodeIn
+			)	
+			UPDATE r
+					SET r.wSysRemark = CONCAT(r.wSysRemark,N', #CG103C 單場達200萬:',crog.wSysRemark)				
+				FROM #sRtnList AS r
+				 INNER JOIN cteRollTranOneGame crog ON r.wAgentCodeIn = crog.wAgentCodeIn
+				WHERE r.wRuleGroup = 'GAMBLER' ;
+		END
+		--End 尊悅升級 Logic Init
+
+		--尊悅升級 Logic G_Up_Step1 計算月轉碼升級
+		BEGIN 
+			;WITH cteRollingGroup AS (
+				SELECT srtd.wAgentCodeIn, SUM(ISNULL(srtd.wRollingAmtHKD,0)) AS wRollingAmtHKD_Month_Up
+					FROM #sGamblersRollTranDtl srtd
+					INNER JOIN dbo.mAgent ma
+					ON ma.wAgentCodeIn = srtd.wAgentCodeIn
+					GROUP BY srtd.wAgentCodeIn, ma.wAccountType
+			)
+			--記錄轉碼
+			INSERT INTO #sGamblersRollingAmtHKD_Month_Up(wAgentCodeIn,wRollingAmtHKD_Month)
+				SELECT crg.wAgentCodeIn, crg.wRollingAmtHKD_Month_Up
+				FROM cteRollingGroup crg;
+
+		--更新wRollingAmtHKD_Month  月轉碼(沒有排除,用於計算升級)
+		 UPDATE r
+			 SET r.wRollingAmtHKD_Month = grl.wRollingAmtHKD_Month,
+				r.wSysRemark =  CONCAT(r.wSysRemark, N', #CG104A 本+上2月轉碼',FORMAT(grl.wRollingAmtHKD_Month/10000, 'C0'),'w') 
+			FROM #sRtnList r
+				INNER JOIN #sGamblersRollingAmtHKD_Month_Up grl ON r.wAgentCodeIn = grl.wAgentCodeIn
+			WHERE r.wRuleGroup = 'GAMBLER' 
+			
+			--SELECT '##sGamblersRollingAmtHKD_Month_Up',* FROM #sGamblersRollingAmtHKD_Month_Up AS sgrahmu ORDER BY sgrahmu.wRollingAmtHKD_Month desc
+
+			--先算月轉碼的升級
+			--用現在的AccountType來Check(如果是改變層級, 則設置wRuleGade_Org爲0)
+				;WITH cteGamblersRollingInfo AS (
+					SELECT sgrahmu.wAgentCodeIn, sgrahmu.wRollingAmtHKD_Month, srl.wAccountType_Org ,wRuleGade_Org = IIF(srl.wIsFmChangeRuleGroup = 'Y', 0, srl.wRuleGade_Org)
+						FROM #sGamblersRollingAmtHKD_Month_Up AS sgrahmu
+							INNER JOIN #sRtnList AS srl ON srl.wAgentCodeIn = sgrahmu.wAgentCodeIn --手動舊層級要跟上一次自動算的
+  						  --INNER JOIN Rollsmary.dbo.mAgent AS ma ON ma.wAgentCodeIn = sgrahmu.wAgentCodeIn
+						--LEFT JOIN #sRuleGadeList AS srgl  ON  srgl.RuleGroup = 'GAMBLER' AND srl.wAccountType = srgl.AccountType
+				),
+				cteRollingHasUp AS (
+				SELECT gr.wAgentCodeIn, gr.wRollingAmtHKD_Month,
+					wRollingUpAmt_Rule = (aatudr.RollingUpAmt10K  * @s10K), --升級需要的金額, 後面會Recursive
+					wAccountType_Cal = aatudr.AccountType ,wRuleGade_Cal =  aatudr.RuleGade, gr.wAccountType_Org, gr.wRuleGade_Org,
+	   				wRuleGradeRank = RANK () OVER ( PARTITION BY gr.wAgentCodeIn
+															ORDER BY aatudr.RuleGade DESC)  
+				FROM cteGamblersRollingInfo gr
+				INNER JOIN SUNERP.dbo.AgentAccTypeUpDownRule aatudr ON aatudr.RuleGroup  = 'GAMBLER' AND aatudr.RuleCheckType = 'MONTH_ROLLING'  AND gr.wRollingAmtHKD_Month >= aatudr.RollingUpAmt10K * @s10K
+				WHERE aatudr.RuleGade > gr.wRuleGade_Org --升級,  當月+向前2個月轉碼達1000萬~2億(G02~G06)
+	
+				)
+			INSERT INTO #sGamblersAgentListByMonthUp(wAgentCodeIn, wAccountType_Cal, wRuleGade_Cal, wRollingUpAmt_Rule, wAccountType_Org, wRuleGade_Org, wUsedRollingStartDt,wUsedRollingEndDt, wRollingAmtHKD_Month)
+				SELECT cruhu.wAgentCodeIn,  cruhu.wAccountType_Cal, cruhu.wRuleGade_Cal,  cruhu.wRollingUpAmt_Rule,cruhu.wAccountType_Org, cruhu.wRuleGade_Org, NULL,NULL, cruhu.wRollingAmtHKD_Month
+					FROM cteRollingHasUp cruhu
+					WHERE cruhu.wRuleGradeRank = 1;
+
+			--Log SysRemark
+			UPDATE r
+				SET r.wSysRemark =  CONCAT(r.wSysRemark, N', #CG104B 月轉碼可升 ',up.wAccountType_Cal,FORMAT(up.wRollingAmtHKD_Month/10000, 'C0'),'w') 
+				FROM #sRtnList AS r
+				INNER JOIN #sGamblersAgentListByMonthUp up ON r.wAgentCodeIn = up.wAgentCodeIn
+				WHERE r.wRuleGroup = 'GAMBLER'
+			--SELECT '##sGamblersAgentListByMonthUp',* FROM #sGamblersAgentListByMonthUp;
+			--SELECT TOP 10 '##sGamblersRollTranDtl',srtd.* FROM #sGamblersRollTranDtl AS srtd  INNER JOIN #sGamblersAgentListByMonthUp AS sgalbmu ON sgalbmu.wAgentCodeIn = srtd.wAgentCodeIn	
+
+			;WITH cteRollTranDtl AS (
+					SELECT
+					wRank = RANK () OVER (PARTITION BY srtd.wAgentCodeIn ORDER BY srtd.wRollDateTime ) ,
+					srtd.wAgentCodeIn,
+					srtd.wYearMth,
+					srtd.wRollDateTime,
+					srtd.wDate,
+					srtd.wRollingAmtHKD,
+					sgalbmu.wRollingUpAmt_Rule
+					FROM #sGamblersRollTranDtl AS srtd
+					INNER JOIN  #sGamblersAgentListByMonthUp AS sgalbmu ON sgalbmu.wAgentCodeIn = srtd.wAgentCodeIn
+			),cteLoop AS (
+					SELECT crgbd.wRank,crgbd.wAgentCodeIn, crgbd.wYearMth, crgbd.wRollDateTime, crgbd.wDate, crgbd.wRollingAmtHKD,crgbd.wRollingUpAmt_Rule
+							FROM cteRollTranDtl crgbd
+							WHERE crgbd.wRank = 1
+					UNION ALL
+					SELECT crgbd.wRank,cl.wAgentCodeIn, cl.wYearMth, crgbd.wRollDateTime, cl.wDate, (cl.wRollingAmtHKD + crgbd.wRollingAmtHKD) AS wRollingAmtHKD,
+							crgbd.wRollingUpAmt_Rule
+							FROM cteLoop cl
+							INNER JOIN cteRollTranDtl crgbd ON cl.wRank + 1 = crgbd.wRank AND crgbd.wAgentCodeIn = cl.wAgentCodeIn 
+							WHERE cl.wRollingAmtHKD < cl.wRollingUpAmt_Rule
+
+			)
+			INSERT INTO #sGamblersAgentListByMonthUp_UsedRolling(wAgentCodeIn, wYearMth_Cal, wUsedRollingEndDt, wUsedRollingAmtHKD, wRollingUpAmt_Rule)
+				SELECT cl.wAgentCodeIn,cl.wYearMth,cl.wRollDateTime,cl.wRollingAmtHKD,cl.wRollingUpAmt_Rule  FROM cteLoop  cl  
+					WHERE cl.wRollingAmtHKD >= cl.wRollingUpAmt_Rule 
+					OPTION(MAXRECURSION 30000);
+
+			--SELECT '##sGamblersAgentListByMonthUp_UsedRolling',* FROM #sGamblersAgentListByMonthUp_UsedRolling;
+
+
+
+			UPDATE sgalbmu
+					SET sgalbmu.wYearMth_Cal = sgalbmuur.wYearMth_Cal,
+						sgalbmu.wUsedRollingEndDt = sgalbmuur.wUsedRollingEndDt
+				FROM #sGamblersAgentListByMonthUp AS sgalbmu
+				INNER JOIN #sGamblersAgentListByMonthUp_UsedRolling AS sgalbmuur ON sgalbmuur.wAgentCodeIn = sgalbmu.wAgentCodeIn
+
+
+			--Log SysRemark
+			UPDATE r 
+				SET r.wSysRemark =  CONCAT(r.wSysRemark, N', #CG104C 月轉UsedRollDt ',up.wAccountType_Cal,FORMAT(sgalbmuur.wUsedRollingAmtHKD/10000, 'C0'),'w ',FORMAT(sgalbmuur.wUsedRollingEndDt,'yyyy-MM-dd HH:mm' )) 
+				FROM #sRtnList AS r
+				INNER JOIN #sGamblersAgentListByMonthUp up ON r.wAgentCodeIn = up.wAgentCodeIn
+				INNER JOIN #sGamblersAgentListByMonthUp_UsedRolling AS sgalbmuur ON sgalbmuur.wAgentCodeIn = up.wAgentCodeIn 
+				WHERE r.wRuleGroup = 'GAMBLER'
+
+		END
+		--END 尊悅升級 Logic G_Up_Step1 計算月轉碼升級
+
+		--尊悅升級 Logic G_Up_Step2 單場的升級
+		BEGIN	
+			;WITH cteRollTranOneGameInfo AS (
+				SELECT srtog.wAgentCodeIn, srtog.wTranNo, srtog.wYearMth, srtog.wOutDateTime, srtog.wRollingAmtHKD_OneGame,
+					srl.wAccountType_Org , wRuleGade_Org = IIF(srl.wIsFmChangeRuleGroup = 'Y', 0, srl.wRuleGade_Org)
+					FROM #sRollTranOneGame AS srtog
+						INNER JOIN #sRtnList AS srl ON srl.wAgentCodeIn = srtog.wAgentCodeIn --手動舊層級要跟上一次自動算的
+					--INNER JOIN  Rollsmary.dbo.mAgent AS ma ON ma.wAgentCodeIn = srtog.wAgentCodeIn
+					--LEFT JOIN #sRuleGadeList AS srgl  ON  srgl.RuleGroup = 'GAMBLER' AND ma.wAccountType = srgl.AccountType
+			)
+			,cteRollTranOneGameUp AS (
+				SELECT ri.wAgentCodeIn, ri.wTranNo, ri.wYearMth, ri.wOutDateTime, ri.wRollingAmtHKD_OneGame, wAccountType_Cal = aatudr.AccountType ,wRuleGade_Cal =  aatudr.RuleGade,
+					ri.wAccountType_Org, ri.wRuleGade_Org,wRollingUpAmt_Rule = aatudr.RollingUpAmt10K * @s10K,
+					wRuleGradeRank = RANK () OVER ( PARTITION BY ri.wAgentCodeIn
+															ORDER BY aatudr.RuleGade DESC,ri.wYearMth, ri.wOutDateTime)  
+					FROM cteRollTranOneGameInfo AS ri
+					INNER JOIN SUNERP.dbo.AgentAccTypeUpDownRule aatudr ON aatudr.RuleGroup  = 'GAMBLER' AND aatudr.RuleCheckType = 'ONE_GAME_ROLLING'  AND ri.wRollingAmtHKD_OneGame >= aatudr.RollingUpAmt10K * @s10K
+					WHERE  aatudr.RuleGade > ri.wRuleGade_Org  
+			)
+			INSERT INTO #sGamblersAgentListByOneGameUp(wAgentCodeIn, wTranNo, wYearMth_Cal, wOutDateTime, wRollingAmtHKD_OneGame, wAccountType_Cal, wRuleGade_Cal,wRollingUpAmt_Rule, wAccountType_Org, wRuleGade_Org, wUsedRollingEndDt)
+				SELECT wAgentCodeIn, wTranNo, wYearMth, wOutDateTime, wRollingAmtHKD_OneGame, wAccountType_Cal, wRuleGade_Cal,wRollingUpAmt_Rule, wAccountType_Org, wRuleGade_Org, wOutDateTime
+					FROM cteRollTranOneGameUp crogu 
+					WHERE crogu.wRuleGradeRank = 1;
+		
+			--Log SysRemark
+			UPDATE r
+				SET r.wSysRemark =  CONCAT(r.wSysRemark, N', #CG104D 單場可升 ',up.wAccountType_Cal ,' ',up.wYearMth_Cal ,FORMAT(up.wRollingAmtHKD_OneGame/10000, 'C0'),'w') 
+				FROM #sRtnList AS r
+				INNER JOIN #sGamblersAgentListByOneGameUp up ON r.wAgentCodeIn = up.wAgentCodeIn
+				WHERE r.wRuleGroup = 'GAMBLER'
+
+		END
+		--END 尊悅升級 Logic  G_Up_Step2 單場的升級
+	
+		--SELECT '##sRollTranOneGame',* FROM #sRollTranOneGame AS srtog 
+		IF @pTestModel = 5
+		BEGIN
+			SELECT '##sGamblersAgentListByMonthUp',* FROM #sGamblersAgentListByMonthUp AS sgalbmuur
+			SELECT '#sGamblersAgentListByOneGameUp',* FROM #sGamblersAgentListByOneGameUp
+		END
+
+		/* 尊悅升級 Logic  G_Up_Step3 對比 */
+		BEGIN
+			;WITH cteAgentListUp AS (
+				SELECT mup.wAgentCodeIn, mup.wAccountType_Cal, mup.wYearMth_Cal, mup.wRuleGade_Cal, mup.wRollingUpAmt_Rule, mup.wAccountType_Org, mup.wRuleGade_Org, 
+						mup.wUsedRollingStartDt, mup.wUsedRollingEndDt, mup.wRollingAmtHKD_Month, wTranNo = NULL, wOutDateTime = NULL, wRollingAmtHKD_OneGame = NULL,
+						wRuleCheckType = 'MONTH_ROLLING'
+					FROM #sGamblersAgentListByMonthUp AS mup
+				UNION ALL
+				SELECT oup.wAgentCodeIn, oup.wAccountType_Cal, oup.wYearMth_Cal, oup.wRuleGade_Cal, oup.wRollingUpAmt_Rule, oup.wAccountType_Org, oup.wRuleGade_Org, 
+					oup.wUsedRollingStartDt, oup.wUsedRollingEndDt, wRollingAmtHKD_Month = NULL, oup.wTranNo, oup.wOutDateTime, oup.wRollingAmtHKD_OneGame,
+						wRuleCheckType = 'ONE_GAME_ROLLING'
+					FROM #sGamblersAgentListByOneGameUp AS oup
+			),
+			cteAgentListUpRank AS (
+				SELECT cup.wAgentCodeIn, cup.wAccountType_Cal, cup.wYearMth_Cal, cup.wRuleGade_Cal, cup.wRollingUpAmt_Rule, cup.wAccountType_Org, cup.wRuleGade_Org, 
+						cup.wUsedRollingStartDt, cup.wUsedRollingEndDt, cup.wRollingAmtHKD_Month, cup.wTranNo, cup.wOutDateTime, cup.wRollingAmtHKD_OneGame,
+						cup.wRuleCheckType,
+						wRuleGradeRank = RANK () OVER ( PARTITION BY cup.wAgentCodeIn
+																ORDER BY cup.wRuleGade_Cal DESC,cup.wRuleCheckType, cup.wYearMth_Cal) 
+					FROM cteAgentListUp cup
+			)
+			INSERT INTO #sGamblersAgentListUp(wAgentCodeIn, wRuleCheckType_Cal, wYearMth_Cal, wAccountType_Cal, wRuleGade_Cal, wRollingUpAmt_Rule, wAccountType_Org, wRuleGade_Org, 
+					wUsedRollingStartDt, wUsedRollingEndDt, wRollingAmtHKD_Month, wTranNo, wOutDateTime, wRollingAmtHKD_OneGame)
+				SELECT u.wAgentCodeIn, u.wRuleCheckType, u.wYearMth_Cal,u.wAccountType_Cal, u.wRuleGade_Cal, u.wRollingUpAmt_Rule, u.wAccountType_Org, u.wRuleGade_Org, 
+						u.wUsedRollingStartDt, u.wUsedRollingEndDt, u.wRollingAmtHKD_Month, u.wTranNo, u.wOutDateTime, u.wRollingAmtHKD_OneGame
+					FROM cteAgentListUpRank u
+					WHERE u.wRuleGradeRank = 1
+
+
+			--Log SysRemark
+			UPDATE r
+				SET r.wSysRemark =  CONCAT(r.wSysRemark, N', #CG104E 升級List ',IIF(up.wAgentCodeIn IS NULL,N'--不可升級--',N'升爲' + CONCAT(up.wAccountType_Cal ,' ',up.wRuleCheckType_Cal))) 
+				FROM #sRtnList AS r
+				LEFT JOIN #sGamblersAgentListUp up ON r.wAgentCodeIn = up.wAgentCodeIn
+				WHERE r.wRuleGroup = 'GAMBLER'
+
+		END	
+		/*END 尊悅升級 Logic  G_Up_Step3 對比*/ 
+
+		--處理升級Result:  在#sGamblersAgentListUp的都是要升級的 
+		UPDATE srl
+			 SET srl.wHasUpdate = 'Y',		
+				 srl.wRsIsUp = IIF(srl.wIsFmChangeRuleGroup = 'Y' OR srl.wIsFmFirstCal = 'Y','N','Y'),--結果是否升級
+				 srl.wRsIsUpdUsedRollingDt = 'Y',
+				 srl.wAccountType_Cal = sgalu.wAccountType_Cal,
+				 srl.wRuleCheckType_Cal = sgalu.wRuleCheckType_Cal,
+				 srl.wYearMth_Cal = sgalu.wYearMth_Cal,
+				 srl.wRuleGade_Cal = sgalu.wRuleGade_Cal,
+				 srl.wRollingUpAmt_Month_Rule = IIF(sgalu.wRuleCheckType_Cal = 'MONTH_ROLLING', sgalu.wRollingUpAmt_Rule, 0),
+				 srl.wRollingUpAmt_OneGame_Rule = IIF(sgalu.wRuleCheckType_Cal = 'ONE_GAME_ROLLING', sgalu.wRollingUpAmt_Rule, 0),
+				 srl.wOneGameRolling_RollTranNo = sgalu.wTranNo,
+				 srl.wLevelDate_Cal =  dbo.fnGetAcctLevelMemberDateTime(NULL, sgalu.wYearMth_Cal, aatur.LevelDateAddMonth, DEFAULT),
+				 srl.wUsedRollingStartDt = NULL,--升級時,不用排除
+				 srl.wUsedRollingEndDt = sgalu.wUsedRollingEndDt,
+				 srl.wSysRemark = CONCAT(srl.wSysRemark, N',#CG104F 升級HasUpdate=Y LevelDate ', FORMAT(dbo.fnGetAcctLevelMemberDateTime(NULL, sgalu.wYearMth_Cal, aatur.LevelDateAddMonth, DEFAULT),'yyyy-MM-dd'))
+				 --wMemberDate_Cal要根據CheckIn來計算
+			FROM #sRtnList AS srl
+			INNER JOIN  #sGamblersList AS sgl ON sgl.wAgentCodeIn = srl.wAgentCodeIn
+			INNER JOIN #sGamblersAgentListUp AS sgalu ON sgalu.wAgentCodeIn = srl.wAgentCodeIn
+			 INNER JOIN  SUNERP.dbo.AgentAccTypeUpDownRule aatur ON aatur.RuleGade = sgalu.wRuleGade_Cal AND aatur.RuleCheckType = sgalu.wRuleCheckType_Cal
+			WHERE srl.wRuleGroup = 'GAMBLER'
+
+		IF @pTestModel = 5
+		BEGIN
+			SELECT '##sGamblersAgentListUp',* FROM #sGamblersAgentListUp
+		END
+
+
+		--Log SysRemark
+		UPDATE r
+			SET r.wSysRemark =  CONCAT(r.wSysRemark,N' ***玩家平級Logic***>> ') 
+			FROM #sRtnList AS r
+			WHERE r.wRuleGroup = 'GAMBLER'
+
+
+		--DELETE #sGamblersAgentListUp;
+
+		/*平級或降級的 G_Keep_Step1 &  G_Keep_Step2 月轉碼/單場 */
+		BEGIN
+			;WITH cteAgentAccTypeRollingStartDt AS (
+				SELECT aat.AgentCodeIn,aat.UsedRollingStartDt,aat.UsedRollingEndDt
+					FROM SUNERP.dbo.AgentAccType AS aat 
+					INNER JOIN  #sGamblersList AS sgl ON sgl.wAgentCodeIn = aat.AgentCodeIn
+					LEFT JOIN #sGamblersAgentListUp AS sgalu ON sgalu.wAgentCodeIn = aat.AgentCodeIn
+					WHERE sgalu.wAgentCodeIn IS NULL AND
+						 ISNULL(sgl.wIsFmFirstCal,'') <> 'Y' AND ISNULL(sgl.wIsFmChangeRuleGroup,'') <> 'Y'-- AND 
+						--(ISNULL(@pIsFmManualRecal,'') = 'Y' OR sgl.wIsFmExpired = 'Y')					
+			)
+			INSERT INTO #sGamblersAgentKeepRollingStartDt(wAgentCodeIn, wUsedRollingStartDt)
+				SELECT r.AgentCodeIn,
+						IIF(ISNULL(@pIsFmManualRecal,'') = 'Y',r.UsedRollingStartDt, r.UsedRollingEndDt)
+					FROM cteAgentAccTypeRollingStartDt r;
+			
+			--Log SysRemark
+			UPDATE r
+				SET r.wSysRemark =  CONCAT(r.wSysRemark, N'#CG105A 平級RollStartDt ', FORMAT(sgr.wUsedRollingStartDt,'yyyy-MM-dd HH:mm'))
+				FROM #sRtnList AS r
+				INNER JOIN #sGamblersAgentKeepRollingStartDt sgr ON r.wAgentCodeIn = sgr.wAgentCodeIn
+				WHERE r.wRuleGroup = 'GAMBLER' 
+
+		END
+		/***End 平級或降級的 G_Keep_Step1  &  G_Keep_Step2  月轉碼/單場***/
+		IF @pTestModel = 5
+		BEGIN
+			SELECT  '##sGamblersAgentKeepRollingStartDt' AS '##sGamblersAgentKeepRollingStartDt', * FROM #sGamblersAgentKeepRollingStartDt;
+		END
+		/*平級或降級的 G_Keep_Step1  月轉碼 */
+		BEGIN
+			;WITH cteRollingGroup AS (
+				SELECT srtd.wAgentCodeIn, SUM(ISNULL(srtd.wRollingAmtHKD,0)) AS wRollingAmtHKD_Month_Keep, 
+					    wIsNeedCalKeep =  IIF((ISNULL(@pIsFmManualRecal,'') = 'Y' OR MAX(ISNULL(sgl.wIsFmExpired,'')) = 'Y' ) , 'Y','N')
+					FROM #sGamblersRollTranDtl srtd
+					INNER JOIN dbo.mAgent ma
+					ON ma.wAgentCodeIn = srtd.wAgentCodeIn
+					INNER JOIN #sGamblersList AS sgl ON sgl.wAgentCodeIn = srtd.wAgentCodeIn	
+					LEFT JOIN  #sGamblersAgentListUp AS sgalu ON sgalu.wAgentCodeIn = srtd.wAgentCodeIn
+					LEFT JOIN #sGamblersAgentKeepRollingStartDt AS sgakrsd ON sgakrsd.wAgentCodeIn = srtd.wAgentCodeIn
+					WHERE sgalu.wAgentCodeIn IS NULL AND  --已經升級的不用算	
+					  ---因爲要算保持升級需要的轉碼數, 所以先不限 是否過期或要重新計算
+						--(ISNULL(@pIsFmManualRecal,'') = 'Y' OR sgl.wIsFmExpired = 'Y' ) AND --平級時, 來自重新計算,或已經過期的(更改身份時, 已經當原本的層級爲N01,所以不會有平級的情況)
+							(sgakrsd.wUsedRollingStartDt IS NULL OR srtd.wRollDateTime > sgakrsd.wUsedRollingStartDt) --排除上次升級的轉碼
+					GROUP BY srtd.wAgentCodeIn, ma.wAccountType
+			)
+			--記錄轉碼
+			INSERT INTO #sGamblersRollingAmtHKD_Month_Keep(wAgentCodeIn,wRollingAmtHKD_Month,wIsNeedCalKeep)
+				SELECT crg.wAgentCodeIn, crg.wRollingAmtHKD_Month_Keep, wIsNeedCalKeep
+				FROM cteRollingGroup crg;
+
+				
+			--更新wRollingAmtHKD_Month_ExcludeUsed  月轉碼(排除,用於計算保持)
+			 UPDATE r
+				 SET r.wRollingAmtHKD_Month_ExcludeUsed = grl.wRollingAmtHKD_Month,
+					r.wSysRemark =  CONCAT(r.wSysRemark, N', #CG105B 排除的月轉碼', FORMAT(grl.wRollingAmtHKD_Month/10000,'C0'),'w',N' 是否需計算平級=', wIsNeedCalKeep)
+				FROM #sRtnList r
+					INNER JOIN #sGamblersRollingAmtHKD_Month_Keep AS grl ON r.wAgentCodeIn = grl.wAgentCodeIn
+				WHERE r.wRuleGroup = 'GAMBLER' 
+
+
+			--先算月轉碼的平級
+			--用現在的AccountType來Check
+				;WITH cteGamblersRollingInfo AS (
+				SELECT sgrahmu.wAgentCodeIn, sgrahmu.wRollingAmtHKD_Month, srl.wAccountType_Org, srl.wRuleGade_Org 
+					FROM #sGamblersRollingAmtHKD_Month_Keep AS sgrahmu
+					INNER JOIN #sRtnList AS srl ON srl.wAgentCodeIn = sgrahmu.wAgentCodeIn --手動舊層級要跟上一次自動算的
+					--INNER JOIN Rollsmary.dbo.mAgent AS ma ON ma.wAgentCodeIn = sgrahmu.wAgentCodeIn
+					--LEFT JOIN #sRuleGadeList AS srgl  ON  srgl.RuleGroup = 'GAMBLER' AND ma.wAccountType = srgl.AccountType
+					WHERE sgrahmu.wIsNeedCalKeep = 'Y'
+				),
+				cteRollingHasKeep AS (
+				SELECT gr.wAgentCodeIn, gr.wRollingAmtHKD_Month,
+					wRollingUpAmt_Rule = (aatudr.RollingUpAmt10K  * @s10K), --升級需要的金額, 後面會Recursive
+					wAccountType_Cal = aatudr.AccountType ,wRuleGade_Cal =  aatudr.RuleGade, gr.wAccountType_Org, gr.wRuleGade_Org,
+	   				wRuleGradeRank = RANK () OVER ( PARTITION BY gr.wAgentCodeIn
+															ORDER BY aatudr.RuleGade DESC)  
+				FROM cteGamblersRollingInfo gr
+				INNER JOIN SUNERP.dbo.AgentAccTypeUpDownRule aatudr ON aatudr.RuleGroup  = 'GAMBLER' AND aatudr.RuleCheckType = 'MONTH_ROLLING'  AND gr.wRollingAmtHKD_Month >= aatudr.RollingUpAmt10K * @s10K
+				--WHERE aatudr.RuleGade > gr.wRuleGade_Org--升級,  當月+向前2個月轉碼達1000萬~2億(G02~G06)
+	
+				)
+			INSERT INTO #sGamblersAgentListByMonthKeep(wAgentCodeIn, wAccountType_Cal, wRuleGade_Cal, wRollingUpAmt_Rule, wAccountType_Org, wRuleGade_Org, wUsedRollingStartDt,wUsedRollingEndDt, wRollingAmtHKD_Month)
+				SELECT cruhu.wAgentCodeIn,  cruhu.wAccountType_Cal, cruhu.wRuleGade_Cal,  cruhu.wRollingUpAmt_Rule,cruhu.wAccountType_Org, cruhu.wRuleGade_Org, NULL,NULL, cruhu.wRollingAmtHKD_Month
+					FROM cteRollingHasKeep cruhu
+					WHERE cruhu.wRuleGradeRank = 1;
+
+			--Log SysRemark
+			UPDATE r
+				SET r.wSysRemark =  CONCAT(r.wSysRemark, N', #CG105C 月轉碼可平級 ',sgr.wAccountType_Cal,' wRuleGade_Cal=',sgr.wRuleGade_Cal, ' ',
+									FORMAT(sgr.wRollingAmtHKD_Month/10000,'C0'),'w',
+									FORMAT(sgr.wUsedRollingStartDt, 'yyyy-MM-dd HH:mm'),
+									FORMAT(sgr.wUsedRollingEndDt, 'yyyy-MM-dd HH:mm'))
+				FROM #sRtnList AS r
+				INNER JOIN #sGamblersAgentListByMonthKeep sgr ON r.wAgentCodeIn = sgr.wAgentCodeIn
+				WHERE r.wRuleGroup = 'GAMBLER' 
+
+
+			;WITH cteRollTranDtl AS (
+					SELECT
+					wRank = RANK () OVER (PARTITION BY srtd.wAgentCodeIn ORDER BY srtd.wRollDateTime ) ,
+					srtd.wAgentCodeIn,
+					srtd.wYearMth,
+					srtd.wRollDateTime,
+					srtd.wDate,
+					srtd.wRollingAmtHKD,
+					sgalbmu.wRollingUpAmt_Rule
+					FROM #sGamblersRollTranDtl AS srtd
+					INNER JOIN #sGamblersAgentListByMonthKeep AS sgalbmu ON sgalbmu.wAgentCodeIn = srtd.wAgentCodeIn
+			),cteLoop AS (
+					SELECT crgbd.wRank,crgbd.wAgentCodeIn, crgbd.wYearMth, crgbd.wRollDateTime, crgbd.wDate, crgbd.wRollingAmtHKD,crgbd.wRollingUpAmt_Rule
+							FROM cteRollTranDtl crgbd
+							WHERE crgbd.wRank = 1
+					UNION ALL
+					SELECT crgbd.wRank,cl.wAgentCodeIn, cl.wYearMth, crgbd.wRollDateTime, cl.wDate, (cl.wRollingAmtHKD + crgbd.wRollingAmtHKD) AS wRollingAmtHKD,
+							crgbd.wRollingUpAmt_Rule
+							FROM cteLoop cl
+							INNER JOIN cteRollTranDtl crgbd ON cl.wRank + 1 = crgbd.wRank AND crgbd.wAgentCodeIn = cl.wAgentCodeIn 
+							WHERE cl.wRollingAmtHKD < cl.wRollingUpAmt_Rule
+
+			)
+			INSERT INTO #sGamblersAgentListByMonthKeep_UsedRolling(wAgentCodeIn, wYearMth_Cal, wUsedRollingEndDt, wUsedRollingAmtHKD, wRollingUpAmt_Rule)
+				SELECT cl.wAgentCodeIn,cl.wYearMth,cl.wRollDateTime,cl.wRollingAmtHKD,cl.wRollingUpAmt_Rule  FROM cteLoop  cl  
+					WHERE cl.wRollingAmtHKD >= cl.wRollingUpAmt_Rule 
+					OPTION(MAXRECURSION 30000);
+
+			--Log SysRemark
+			UPDATE r
+				SET r.wSysRemark =  CONCAT(r.wSysRemark, N', #CG105C 月轉碼可平級 ',
+									FORMAT(sgr.wUsedRollingAmtHKD/10000,'C0'),'w',
+									' UsedRollingEndDt',FORMAT(sgr.wUsedRollingEndDt, 'yyyy-MM-dd HH:mm'))
+				FROM #sRtnList AS r
+				INNER JOIN #sGamblersAgentListByMonthKeep_UsedRolling sgr ON r.wAgentCodeIn = sgr.wAgentCodeIn
+				WHERE r.wRuleGroup = 'GAMBLER' ;
+
+			IF @pTestModel = 5
+			BEGIN
+				SELECT '##sGamblersRollingAmtHKD_Month_Keep' AS '#sGamblersRollingAmtHKD_Month_Keep' ,* FROM #sGamblersRollingAmtHKD_Month_Keep;					
+
+		    END
+			UPDATE sgalbmu
+					SET sgalbmu.wYearMth_Cal = sgalbmuur.wYearMth_Cal,
+						sgalbmu.wUsedRollingEndDt = sgalbmuur.wUsedRollingEndDt
+				FROM #sGamblersAgentListByMonthKeep AS sgalbmu
+				INNER JOIN #sGamblersAgentListByMonthKeep_UsedRolling AS sgalbmuur ON sgalbmuur.wAgentCodeIn = sgalbmu.wAgentCodeIn
+
+
+		END
+		/*End 平級或降級的 G_Keep_Step1  月轉碼 */
+
+		/*平級或降級的 G_Keep_Step2  單場 */
+		BEGIN
+			;WITH cteRollTranOneGameInfo AS (
+				SELECT srtog.wAgentCodeIn, srtog.wTranNo, srtog.wYearMth, srtog.wOutDateTime, srtog.wRollingAmtHKD_OneGame,
+					srl.wAccountType_Org, srl.wRuleGade_Org 
+					FROM #sRollTranOneGame AS srtog
+						INNER JOIN #sRtnList AS srl ON srl.wAgentCodeIn = srtog.wAgentCodeIn --手動舊層級要跟上一次自動算的
+						--INNER JOIN  Rollsmary.dbo.mAgent AS ma ON ma.wAgentCodeIn = srtog.wAgentCodeIn
+						INNER JOIN #sGamblersList AS sgl ON sgl.wAgentCodeIn = srtog.wAgentCodeIn	
+						LEFT JOIN  #sGamblersAgentListUp AS sgalu ON sgalu.wAgentCodeIn = srtog.wAgentCodeIn
+						LEFT JOIN #sGamblersAgentKeepRollingStartDt AS sgakrsd ON sgakrsd.wAgentCodeIn = srtog.wAgentCodeIn
+						--LEFT JOIN #sRuleGadeList AS srgl  ON  srgl.RuleGroup = 'GAMBLER' AND ma.wAccountType = srgl.AccountType
+					WHERE sgalu.wAgentCodeIn IS NULL AND  --已經升級的不用算	
+						(ISNULL(@pIsFmManualRecal,'') = 'Y' OR sgl.wIsFmExpired = 'Y' OR ISNULL(@pUpdDataAction, '') = '') AND --平級時, 來自重新計算,或已經過期的(更改身份時, 已經當原本的層級爲N01,所以不會有平級的情況)
+							(sgakrsd.wUsedRollingStartDt IS NULL OR srtog.wOutDateTime > sgakrsd.wUsedRollingStartDt) --排除上次升級的轉碼
+
+			)
+			,cteRollTranOneGameKeep AS (
+				SELECT ri.wAgentCodeIn, ri.wTranNo, ri.wYearMth, ri.wOutDateTime, ri.wRollingAmtHKD_OneGame, wAccountType_Cal = aatudr.AccountType ,wRuleGade_Cal =  aatudr.RuleGade,
+					ri.wAccountType_Org, ri.wRuleGade_Org,wRollingUpAmt_Rule = aatudr.RollingUpAmt10K * @s10K,
+					wRuleGradeRank = RANK () OVER ( PARTITION BY ri.wAgentCodeIn
+															ORDER BY aatudr.RuleGade DESC,ri.wYearMth, ri.wOutDateTime)  
+					FROM cteRollTranOneGameInfo AS ri
+					INNER JOIN SUNERP.dbo.AgentAccTypeUpDownRule aatudr ON aatudr.RuleGroup  = 'GAMBLER' AND aatudr.RuleCheckType = 'ONE_GAME_ROLLING'  AND ri.wRollingAmtHKD_OneGame >= aatudr.RollingUpAmt10K * @s10K
+					--WHERE  aatudr.RuleGade > ri.wRuleGade_Org  平級或降級
+			)
+			INSERT INTO #sGamblersAgentListByOneGameKeep(wAgentCodeIn, wTranNo, wYearMth_Cal, wOutDateTime, wRollingAmtHKD_OneGame, wAccountType_Cal, wRuleGade_Cal,wRollingUpAmt_Rule, wAccountType_Org, wRuleGade_Org)
+				SELECT wAgentCodeIn, wTranNo, wYearMth, wOutDateTime, wRollingAmtHKD_OneGame, wAccountType_Cal, wRuleGade_Cal,wRollingUpAmt_Rule, wAccountType_Org, wRuleGade_Org
+					FROM cteRollTranOneGameKeep crogu 
+					WHERE crogu.wRuleGradeRank = 1;
+
+
+			--Log SysRemark
+			UPDATE r
+				SET r.wSysRemark =  CONCAT(r.wSysRemark, N', #CG105C 單場可平級 ',
+									 sgr.wAccountType_Cal,
+									' ' ,FORMAT(sgr.wRollingAmtHKD_OneGame/10000,'C0'),'w',
+									' TranNo:', sgr.wTranNo,
+									' OutDateTime',FORMAT(sgr.wOutDateTime, 'yyyy-MM-dd HH:mm'))
+				FROM #sRtnList AS r
+				INNER JOIN #sGamblersAgentListByOneGameKeep sgr ON r.wAgentCodeIn = sgr.wAgentCodeIn
+				WHERE r.wRuleGroup = 'GAMBLER' ;
+
+		END
+		/*End 平級或降級的 G_Keep_Step2  單場 */
+
+		/* 尊悅升級 Logic  G_Keep_Step3 對比 */
+		BEGIN
+			;WITH cteAgentListKeep AS (
+				SELECT mup.wAgentCodeIn, mup.wAccountType_Cal, mup.wYearMth_Cal, mup.wRuleGade_Cal, mup.wRollingUpAmt_Rule, mup.wAccountType_Org, mup.wRuleGade_Org, 
+						mup.wUsedRollingStartDt, mup.wUsedRollingEndDt, mup.wRollingAmtHKD_Month, wTranNo = NULL, wOutDateTime = NULL, wRollingAmtHKD_OneGame = NULL,
+						wRuleCheckType = 'MONTH_ROLLING'
+					FROM #sGamblersAgentListByMonthKeep AS mup
+				UNION ALL
+				SELECT oup.wAgentCodeIn, oup.wAccountType_Cal, oup.wYearMth_Cal, oup.wRuleGade_Cal, oup.wRollingUpAmt_Rule, oup.wAccountType_Org, oup.wRuleGade_Org, 
+					wUsedRollingStartDt = NULL,wUsedRollingEndDt = NULL,wRollingAmtHKD_Month = NULL, oup.wTranNo, oup.wOutDateTime, oup.wRollingAmtHKD_OneGame,
+						wRuleCheckType = 'ONE_GAME_ROLLING'
+					FROM #sGamblersAgentListByOneGameKeep AS oup
+			),
+			cteAgentListKeepRank AS (
+				SELECT cup.wAgentCodeIn, cup.wAccountType_Cal, cup.wYearMth_Cal, cup.wRuleGade_Cal, cup.wRollingUpAmt_Rule, cup.wAccountType_Org, cup.wRuleGade_Org, 
+						cup.wUsedRollingStartDt, cup.wUsedRollingEndDt, cup.wRollingAmtHKD_Month, cup.wTranNo, cup.wOutDateTime, cup.wRollingAmtHKD_OneGame,
+						cup.wRuleCheckType,
+						wRuleGradeRank = RANK () OVER ( PARTITION BY cup.wAgentCodeIn
+																ORDER BY cup.wRuleGade_Cal DESC,cup.wRuleCheckType, cup.wYearMth_Cal) 
+					FROM cteAgentListKeep cup
+			)
+			INSERT INTO #sGamblersAgentListKeep(wAgentCodeIn, wRuleCheckType_Cal, wYearMth_Cal, wAccountType_Cal, wRuleGade_Cal, wRollingUpAmt_Rule, wAccountType_Org, wRuleGade_Org, 
+					wUsedRollingStartDt, wUsedRollingEndDt, wRollingAmtHKD_Month, wTranNo, wOutDateTime, wRollingAmtHKD_OneGame)
+				SELECT u.wAgentCodeIn, u.wRuleCheckType, u.wYearMth_Cal,u.wAccountType_Cal, u.wRuleGade_Cal, u.wRollingUpAmt_Rule, u.wAccountType_Org, u.wRuleGade_Org, 
+						u.wUsedRollingStartDt, u.wUsedRollingEndDt, u.wRollingAmtHKD_Month, u.wTranNo, u.wOutDateTime, u.wRollingAmtHKD_OneGame
+					FROM cteAgentListKeepRank u
+					WHERE u.wRuleGradeRank = 1
+
+			--Log SysRemark
+			UPDATE r
+				SET r.wSysRemark =  CONCAT(r.wSysRemark, N', #CG105D 玩家平級爲 ',
+									 sgr.wAccountType_Cal,
+									' ' ,sgr.wRuleCheckType_Cal,
+									' ', sgr.wYearMth_Cal)
+				FROM #sRtnList AS r
+				INNER JOIN #sGamblersAgentListKeep sgr ON r.wAgentCodeIn = sgr.wAgentCodeIn
+				WHERE r.wRuleGroup = 'GAMBLER' ;
+
+
+		END	
+		/*END 尊悅升級 Logic  G_Keep_Step3 對比*/
+		IF @pTestModel = 5
+		BEGIN
+			SELECT '##sGamblersAgentListKeep' AS '##sGamblersAgentListKeep',* FROM #sGamblersAgentListKeep
+			SELECT '##sGamblersList',* FROM #sGamblersList;
+		END
+
+
+		IF @pTestModel = 5
+		BEGIN
+			SELECT '##sAgentCheckInList',* FROM #sAgentCheckInList
+		END
+	
+
+		IF @pTestModel = 5
+		BEGIN
+			SELECT N'##sRtnList  After 升級',* FROM #sRtnList
+		END
+
+
+		--處理維持身份, 在#sGamblersAgentListKeep都是要維持身份的 #G_K_5002#
+		;WITH cteGamblersAgentListKeep AS (
+			SELECT sgalu.*, wLevelDate_Cal =  dbo.fnGetAcctLevelMemberDateTime(NULL, sgalu.wYearMth_Cal, aatur.LevelDateAddMonth, DEFAULT)
+				FROM #sGamblersAgentListKeep AS sgalu 
+				 INNER JOIN  SUNERP.dbo.AgentAccTypeUpDownRule aatur ON aatur.RuleGade = sgalu.wRuleGade_Cal AND aatur.RuleCheckType = sgalu.wRuleCheckType_Cal
+		)
+		UPDATE srl
+			 SET srl.wHasUpdate = 'Y',		
+				 srl.wRsIsUp = 'N',
+				 srl.wRsIsDown = IIF(srl.wRuleGade_Org > sgalu.wRuleGade_Cal,'Y','N'),--結果是否降級
+				 srl.wRsIsExtendLevelDt =  IIF(srl.wRuleGade_Org = sgalu.wRuleGade_Cal AND sgalu.wLevelDate_Cal > srl.wLevelDate_Org, 'Y','N'),
+				 srl.wRsIsUpdUsedRollingDt = 'Y',
+				 srl.wAccountType_Cal = sgalu.wAccountType_Cal,
+				 srl.wRuleCheckType_Cal = sgalu.wRuleCheckType_Cal,
+				 srl.wYearMth_Cal = sgalu.wYearMth_Cal,
+				 srl.wRuleGade_Cal = sgalu.wRuleGade_Cal,
+				 srl.wRollingUpAmt_Month_Rule = IIF(sgalu.wRuleCheckType_Cal = 'MONTH_ROLLING', sgalu.wRollingUpAmt_Rule, 0),
+				 srl.wRollingUpAmt_OneGame_Rule = IIF(sgalu.wRuleCheckType_Cal = 'ONE_GAME_ROLLING', sgalu.wRollingUpAmt_Rule, 0),
+				 srl.wOneGameRolling_RollTranNo = sgalu.wTranNo,
+				 srl.wLevelDate_Cal =  sgalu.wLevelDate_Cal,
+				 srl.wUsedRollingStartDt = rsdt.wUsedRollingStartDt,--升級時,不用排除
+				 srl.wUsedRollingEndDt = sgalu.wUsedRollingEndDt,
+				 srl.wSysRemark = CONCAT(srl.wSysRemark, '#G_K_5002#')
+				 --wMemberDate_Cal要根據CheckIn來計算
+			FROM #sRtnList AS srl
+			INNER JOIN  #sGamblersList AS sgl ON sgl.wAgentCodeIn = srl.wAgentCodeIn
+			INNER JOIN cteGamblersAgentListKeep AS sgalu ON sgalu.wAgentCodeIn = srl.wAgentCodeIn
+			LEFT JOIN  #sGamblersAgentKeepRollingStartDt AS  rsdt ON rsdt.wAgentCodeIn =  sgalu.wAgentCodeIn --取得轉碼開始時間
+			WHERE srl.wRuleGroup = 'GAMBLER'
+
+		PRINT CONCAT('@pIsFmManualRecal=',@pIsFmManualRecal,',wIsFmChangeRuleGroup=');
+		IF @pTestModel = 5
+		BEGIN
+						SELECT '#G_C_5003#',srl.wAgentCodeIn, 
+					wYearMth_Cal = chkIn.wYearMth,
+					wAccountType_Cal = IIF(chkIn.wAgentCodeIn IS NOT NULL, aatudr.AccountType, 'N01'),
+					wRuleGade_Cal = IIF(chkIn.wAgentCodeIn IS NOT NULL,aatudr.RuleGade, 0),
+					wMemberDate_Cal = IIF(chkIn.wAgentCodeIn IS NOT NULL,  dbo.fnGetAcctLevelMemberDateTime(NULL, chkIn.wYearMth, aatudr.LevelDateAddMonth, DEFAULT), @sLongTermDateTime),
+					wLevelDate_Cal = @sLongTermDateTime,
+					wRuleCheckType_Cal =  aatudr.RuleCheckType,
+					srl.wIsFmChangeRuleGroup,
+					srl.wIsFmExpired,
+					srl.wIsFmFirstCal ,
+					ISNULL(@pIsFmManualRecal,'') AS IsFmManualRecal
+				FROM #sRtnList AS srl
+				INNER JOIN SUNERP.dbo.AgentAccTypeUpDownRule AS aatudr ON  aatudr.RuleGroup = 'GAMBLER' AND aatudr.RuleCheckType = 'CHECKIN'
+				LEFT JOIN #sAgentCheckInList AS chkIn ON srl.wAgentCodeIn = chkIn.wAgentCodeIn
+				WHERE srl.wRuleGroup = 'GAMBLER' AND ISNULL(srl.wHasUpdate, '') <>  'Y' AND 
+					 (ISNULL(@pIsFmManualRecal,'') = 'Y' OR srl.wIsFmChangeRuleGroup = 'Y' OR srl.wIsFmExpired = 'Y' OR srl.wIsFmFirstCal = 'Y') 
+
+		END
+		--(ISNULL(@pIsFmManualRecal,'') = 'Y' OR sgl.wIsFmExpired = 'Y')
+		--根據CheckIn 計算
+		--需要強制重新計算的: 重新計算/改身份/過期/第一次RUN
+		;WITH cteGamblersRecal AS (
+			SELECT srl.wAgentCodeIn, 
+					wYearMth_Cal = chkIn.wYearMth,
+					wAccountType_Cal = IIF(chkIn.wAgentCodeIn IS NOT NULL, aatudr.AccountType, 'N01'),
+					wRuleGade_Cal = IIF(chkIn.wAgentCodeIn IS NOT NULL,aatudr.RuleGade, 0),
+					wMemberDate_Cal = IIF(chkIn.wAgentCodeIn IS NOT NULL,  dbo.fnGetAcctLevelMemberDateTime(NULL, chkIn.wYearMth, aatudr.LevelDateAddMonth, DEFAULT), @sLongTermDateTime),
+					wLevelDate_Cal = @sLongTermDateTime,
+					wRuleCheckType_Cal =  aatudr.RuleCheckType
+				FROM #sRtnList AS srl
+				INNER JOIN SUNERP.dbo.AgentAccTypeUpDownRule AS aatudr ON  aatudr.RuleGroup = 'GAMBLER' AND aatudr.RuleCheckType = 'CHECKIN'
+				LEFT JOIN #sAgentCheckInList AS chkIn ON srl.wAgentCodeIn = chkIn.wAgentCodeIn
+				WHERE srl.wRuleGroup = 'GAMBLER' AND ISNULL(srl.wHasUpdate, '') <>  'Y' AND 
+					 (ISNULL(@pIsFmManualRecal,'') = 'Y' OR srl.wIsFmChangeRuleGroup = 'Y' OR srl.wIsFmExpired = 'Y' OR srl.wIsFmFirstCal = 'Y') 
+		)
+		--	#G_C_5003#
+		UPDATE 
+			srl
+			SET srl.wHasUpdate = IIF( srl.wIsFmChangeRuleGroup = 'Y' OR srl.wRuleGade_Org <> gr.wRuleGade_Cal OR srl.wLevelDate_Org <> gr.wLevelDate_Cal OR srl.wMemberDate_Org <> gr.wMemberDate_Cal, 'Y','N'),
+				  srl.wRsIsUp = IIF(srl.wRuleGade_Org < gr.wRuleGade_Cal,'Y','N'),
+				 srl.wRsIsDown = IIF(srl.wRuleGade_Org > gr.wRuleGade_Cal,'Y','N'),--結果是否降級
+				 srl.wRsIsExtendLevelDt = 'N',
+				 srl.wRsIsUpdUsedRollingDt = 'N',
+				 srl.wAccountType_Cal = gr.wAccountType_Cal,
+				 srl.wRuleCheckType_Cal = gr.wRuleCheckType_Cal,
+				 srl.wYearMth_Cal = gr.wYearMth_Cal,
+				 srl.wRuleGade_Cal = gr.wRuleGade_Cal,
+				-- srl.wRollingUpAmt_Month_Rule = sgalu.wRollingAmtHKD_Month, 這兩個Field統一更新
+				-- srl.wRollingUpAmt_OneGame_Rule = sgalu.wRollingAmtHKD_OneGame, 這兩個Field統一更新
+				 srl.wLevelDate_Cal =  gr.wLevelDate_Cal,
+				 srl.wMemberDate_Cal = gr.wMemberDate_Cal,
+				 srl.wSysRemark = CONCAT(srl.wSysRemark, '#G_C_5003#,',IIF( srl.wIsFmChangeRuleGroup = 'Y' OR srl.wRuleGade_Org <> gr.wRuleGade_Cal OR srl.wLevelDate_Org <> gr.wLevelDate_Cal OR srl.wMemberDate_Org <> gr.wMemberDate_Cal, 'Y','N'),
+					'--',gr.wAccountType_Cal,	srl.wRuleGade_Org ,' ', gr.wRuleGade_Cal , ' ',srl.wLevelDate_Org,' ', gr.wLevelDate_Cal ,' ,wMemberDate_Org=',srl.wMemberDate_Org ,' ,wMemberDate_Cal=',gr.wMemberDate_Cal)
+				-- srl.wUsedRollingStartDt = rsdt.wUsedRollingStartDt,--不用更新
+				-- srl.wUsedRollingEndDt = sgalu.wUsedRollingEndDt --不用更新
+		
+		 FROM #sRtnList AS srl 
+		 INNER JOIN cteGamblersRecal gr ON srl.wAgentCodeIn = gr.wAgentCodeIn
+
+		 --SELECT '##sAgentCheckInList',* from #sAgentCheckInList;
+		--不需要強制重新計算的: 原本是N01, 現在有CheckIn/
+		;WITH cteGamblersRecal AS (
+			SELECT srl.wAgentCodeIn
+				FROM #sRtnList AS srl
+				WHERE srl.wRuleGroup = 'GAMBLER' AND ISNULL(srl.wHasUpdate, '') <>  'Y' AND 
+					 (ISNULL(@pIsFmManualRecal,'') = 'Y' OR srl.wIsFmChangeRuleGroup = 'Y' OR srl.wIsFmExpired = 'Y' OR srl.wIsFmFirstCal = 'Y') 
+		),
+		cteGamblersUpdateG01 AS (
+			SELECT srl.wAgentCodeIn,
+				 	wAccountType_Cal =  aatudr.AccountType,--G01
+					wRuleGade_Cal = aatudr.RuleGade,
+					wMemberDate_Cal =  dbo.fnGetAcctLevelMemberDateTime(NULL, chkIn.wYearMth, aatudr.LevelDateAddMonth, DEFAULT),
+					wLevelDate_Cal = @sLongTermDateTime,
+					wRuleCheckType_Cal = aatudr.RuleCheckType,
+					wYearMth_Cal = chkIn.wYearMth
+				FROM #sRtnList AS srl
+				INNER JOIN #sAgentCheckInList AS chkIn ON srl.wAgentCodeIn = chkIn.wAgentCodeIn AND chkIn.wRuleGroup = 'GAMBLER'
+				INNER JOIN SUNERP.dbo.AgentAccTypeUpDownRule AS aatudr ON  aatudr.RuleGroup = 'GAMBLER' AND aatudr.RuleCheckType = 'CHECKIN'
+				LEFT JOIN  cteGamblersRecal gr ON srl.wAgentCodeIn = gr.wAgentCodeIn
+				WHERE srl.wRuleGroup = 'GAMBLER' AND ISNULL(srl.wHasUpdate, '') <>  'Y' 
+					  AND gr.wAgentCodeIn IS NULL --排除強制重新計算的
+					  AND srl.wAccountType_Org = 'N01' --原本是N01
+		)
+	   UPDATE 
+			srl
+			SET srl.wHasUpdate = IIF(srl.wRuleGade_Org <> gr.wRuleGade_Cal OR srl.wLevelDate_Org <> gr.wLevelDate_Cal OR srl.wMemberDate_Org <> gr.wMemberDate_Cal, 'Y','N'),
+				  srl.wRsIsUp = IIF(srl.wRuleGade_Org < gr.wRuleGade_Cal,'Y','N'),
+				 srl.wRsIsDown = IIF(srl.wRuleGade_Org > gr.wRuleGade_Cal,'Y','N'),--結果是否降級
+				 srl.wRsIsExtendLevelDt = 'N',
+				 srl.wRsIsUpdUsedRollingDt = 'N',
+				 srl.wAccountType_Cal = gr.wAccountType_Cal,
+				 srl.wRuleCheckType_Cal = gr.wRuleCheckType_Cal,
+				 srl.wYearMth_Cal = gr.wYearMth_Cal,
+				 srl.wRuleGade_Cal = gr.wRuleGade_Cal,
+				-- srl.wRollingUpAmt_Month_Rule = sgalu.wRollingAmtHKD_Month, 這兩個Field統一更新
+				-- srl.wRollingUpAmt_OneGame_Rule = sgalu.wRollingAmtHKD_OneGame, 這兩個Field統一更新
+				 srl.wLevelDate_Cal =  gr.wLevelDate_Cal,
+				 srl.wSysRemark = CONCAT(srl.wSysRemark, '#G_C_5004#')
+				-- srl.wUsedRollingStartDt = rsdt.wUsedRollingStartDt,--不用更新
+				-- srl.wUsedRollingEndDt = sgalu.wUsedRollingEndDt --不用更新
+		
+		 FROM #sRtnList AS srl 
+		 INNER JOIN cteGamblersUpdateG01 gr ON srl.wAgentCodeIn = gr.wAgentCodeIn
+		
+		--更新
+		--wHasUpdate='Y'的, 要設置 *_New 爲 *_Cal
+		UPDATE srl
+			SET srl.wAccountType_New = srl.wAccountType_Cal,
+				srl.wMemberDate_New = srl.wMemberDate_Cal,
+				srl.wLevelDate_New = srl.wLevelDate_Cal,
+				srl.wAccountTypeGroup_New = srl.wAccountTypeGroup_Cal,
+				srl.wRuleGade_New = srl.wRuleGade_Cal,
+				srl.wSysRemark = CONCAT(srl.wSysRemark, '#G_A_5005#, srl.wMemberDate_Cal=', srl.wMemberDate_Cal)
+			FROM #sRtnList AS srl
+			WHERE srl.wRuleGroup = 'GAMBLER' AND wHasUpdate = 'Y'
+
+		 --2019-10-29_17:22:20  尊悅 & 尊盈 的會籍日期, 每次都要更新(不管升級或降級), 用最近CheckIn的wYearMth去算, 如果不一樣, 就要更新(最後特別處理)
+		 		 		
+		 ;WITH cteMemberDate AS (
+		 	SELECT r.wAgentCodeIn, r.wMemberDate_Org,
+					wMemberDate_Cal = dbo.fnGetAcctLevelMemberDateTime(NULL, sacil.wYearMth, @sCheckInMemberDateAddMonth, DEFAULT),
+					wYearMth_CheckIn = sacil.wYearMth
+				FROM #sRtnList r
+				INNER  JOIN #sAgentCheckInList AS sacil ON r.wAgentCodeIn = sacil.wAgentCodeIn AND sacil.wRuleGroup = 'GAMBLER'
+				WHERE r.wRuleGroup = 'GAMBLER'
+		 ),cteMemberDateUpdate AS (
+			 SELECT cmd.wAgentCodeIn, cmd.wMemberDate_Org, cmd.wMemberDate_Cal, cmd.wYearMth_CheckIn
+				FROM cteMemberDate AS cmd 
+				WHERE cmd.wMemberDate_Org IS NULL OR  cmd.wMemberDate_Cal > cmd.wMemberDate_Org
+		 )
+		 INSERT INTO #sGamblersMemberDateUpdateList(wAgentCodeIn, wMemberDate_Cal, wYearMth_CheckIn)
+			 SELECT wAgentCodeIn, wMemberDate_Cal, wYearMth_CheckIn FROM cteMemberDateUpdate;
+
+
+		--本身有Update的, 只需要改wMemberDate &  wYearMth_CheckIn
+		  UPDATE r
+			 SET r.wRsIsExtendMemberDt = 'Y',
+			 	 r.wMemberDate_Cal = cmdu.wMemberDate_Cal,
+				 r.wMemberDate_New = cmdu.wMemberDate_Cal,
+				-- r.wYearMth_CheckIn = cmdu.wYearMth_CheckIn,
+				-- r.wRollingMaxDate  = CAST(cmdu.wYearMth_CheckIn + '01' AS DATE),
+				 r.wSysRemark = CONCAT(r.wSysRemark, '#G_M_5006#')
+			FROM #sRtnList r
+			INNER  JOIN #sGamblersMemberDateUpdateList AS cmdu ON r.wAgentCodeIn = cmdu.wAgentCodeIn
+			WHERE  r.wRuleGroup = 'GAMBLER' AND  r.wHasUpdate = 'Y'
+
+		--本身沒有Update的
+		UPDATE r
+			 SET r.wHasUpdate = 'Y',	
+				 r.wRsIsExtendMemberDt = 'Y',
+			 	 r.wMemberDate_Cal = cmdu.wMemberDate_Cal,
+				 r.wMemberDate_New = cmdu.wMemberDate_Cal,
+				-- r.wYearMth_CheckIn = cmdu.wYearMth_CheckIn,
+				 --別的Field用原來的
+				  r.wAccountType_Cal = r.wAccountType_Org,
+				 r.wLevelDate_Cal= r.wLevelDate_Org,
+				 r.wAccountTypeGroup_Cal = r.wAccountTypeGroup_Org,
+				 r.wRuleGade_Cal= r.wRuleGade_Org,
+				 r.wAccountType_New = r.wAccountType_Org,
+				 r.wLevelDate_New = r.wLevelDate_Org,
+				 r.wAccountTypeGroup_New = r.wAccountTypeGroup_Org,
+				 r.wRuleGade_New = r.wRuleGade_Org,
+				-- r.wRollingMaxDate  = CAST(cmdu.wYearMth_CheckIn + '01' AS DATE),
+				 r.wSysRemark = CONCAT(r.wSysRemark, '#G_N_5007#')
+			FROM #sRtnList r
+			INNER  JOIN #sGamblersMemberDateUpdateList AS cmdu ON r.wAgentCodeIn = cmdu.wAgentCodeIn
+			WHERE  r.wRuleGroup = 'GAMBLER' AND  r.wHasUpdate = 'N'
+
+		--有些wMemberDate沒更新的(wYearMth_CheckIn會出現null)
+		--UPDATE srl
+		--	 SET srl.wYearMth_CheckIn = chkIn.wYearMth,
+		--		-- srl.wRollingMaxDate  = CAST(chkIn.wYearMth + '01' AS DATE),
+		--		 srl.wSysRemark = CONCAT(srl.wSysRemark, '#G_N_5008#')
+		--	FROM #sRtnList srl
+		--	INNER JOIN #sAgentCheckInList AS chkIn ON srl.wAgentCodeIn = chkIn.wAgentCodeIn AND chkIn.wRuleGroup = 'GAMBLER'
+		--	WHERE  srl.wRuleGroup = 'GAMBLER' AND srl.wYearMth_CheckIn IS NULL
+
+		IF @pTestModel = 1
+		BEGIN
+			SELECT '#sShareAgentList',*  FROM #sShareAgentList
+			SELECT '#sAgentList',*  FROM #sAgentList
+			SELECT '#sGamblersRollingOneGameList', *  FROM #sGamblersRollingOneGameList;
+		END
+
+		IF @pTestModel = 5
+		BEGIN
+			SELECT '##sRtnList',*  FROM #sRtnList AS srl 
+		END
+	END
 	------------END ***Part05***  Calculation計算玩家要升級, 保留身份, 還是不升級--------------------------------
 	
 	------------***Part05 V4.3***  Calculation計算玩家要升級, 保留身份, 還是不升級------------------------------------
@@ -1654,7 +2515,7 @@ BEGIN
 					);
 		END
 
-		IF @pTestModel = 22
+		IF @pTestModel = 10
 		BEGIN
 			SELECT '##sCalRollingUp_CalAcct',* FROM #sCalRollingUp_CalAcct;
 			SELECT @sResultJson;
@@ -1668,7 +2529,7 @@ BEGIN
 				r.wCalUpKeepJson = grl.CalUpKeepJson
 			FROM #sRtnList r
 				INNER JOIN #sCalRollingUp_CalAcct grl ON r.wAgentCodeIn = grl.AgentCodeIn
-			WHERE r.wRuleGroup = 'GAMBLER'; 		
+			WHERE r.wRuleGroup = 'GAMBLER' 		
 
 
 			UPDATE srl
@@ -1680,12 +2541,11 @@ BEGIN
 					srl.wAccountType_New = srl.wAccountType_Org,
 					srl.wLevelDate_Cal = srl.wLevelDate_Org,
 					srl.wLevelDate_New = srl.wLevelDate_Org,
-					srl.wSysRemark = CONCAT(srl.wSysRemark, ', #CG106A CheckIn ',sc.CheckInRollingMaxDateTime), 
-					srl.wCompNo = sc.CompNo, -- 2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加CompNo,CageCodeIn
-					srl.wCageCodeIn = sc.CageCodeIn
+					 srl.wSysRemark = CONCAT(srl.wSysRemark, ', #CG106A CheckIn ',
+											 sc.CheckInRollingMaxDateTime)
 			FROM #sRtnList srl
 			INNER JOIN #sCalRollingUp_CalAcct AS sc ON sc.AgentCodeIn = srl.wAgentCodeIn AND sc.RsIsMain = 'Y'
-			WHERE  srl.wRuleGroup = 'GAMBLER' AND sc.CheckInRollingMaxDateTime IS NOT NULL;
+			WHERE  srl.wRuleGroup = 'GAMBLER' AND sc.CheckInRollingMaxDateTime IS NOT NULL
 
 
 		--處理升級Result:  在UpType = 'UP' 的都是要升級的 
@@ -1707,13 +2567,11 @@ BEGIN
 				 srl.wLevelDate_New =  sc.UpToLevelDate,
 				 srl.wUsedRollingStartDt = NULL,--升級時,不用排除
 				 srl.wUsedRollingEndDt = sc.RollDateTime,
-				 srl.wSysRemark = CONCAT(srl.wSysRemark, N',#CG104F 升級HasUpdate=Y LevelDate ', FORMAT(sc.UpToLevelDate,'yyyy-MM-dd')),
+				 srl.wSysRemark = CONCAT(srl.wSysRemark, N',#CG104F 升級HasUpdate=Y LevelDate ', FORMAT(sc.UpToLevelDate,'yyyy-MM-dd'))
 				 --wMemberDate_Cal要根據CheckIn來計算
-				 srl.wCompNo = sc.CompNo, -- 2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加CompNo,CageCodeIn
-				 srl.wCageCodeIn = sc.CageCodeIn
 			FROM #sRtnList AS srl
 		    INNER JOIN #sCalRollingUp_CalAcct AS sc ON srl.wAgentCodeIn = sc.AgentCodeIn AND sc.UpType = 'UP' AND RsIsMain = 'Y' AND RecIsUpMaxLevel = 'Y'
-			WHERE srl.wRuleGroup = 'GAMBLER';
+			WHERE srl.wRuleGroup = 'GAMBLER'
 			
 		
 		--處理維持身份, 在#sGamblersAgentListKeep都是要維持身份的#CG107A# 
@@ -1738,14 +2596,12 @@ BEGIN
 				  srl.wMemberDate_New = IIF(sc.UpToMemberDate > ISNULL(srl.wMemberDate_Org,@sNullDateUseMinCompare),sc.UpToMemberDate,srl.wMemberDate_Org),
 				 srl.wUsedRollingStartDt = sc.ParamRollDateTimeStartGreaterThan,--升級時,不用排除
 				 srl.wUsedRollingEndDt = sc.RollDateTime,
-				 srl.wSysRemark = CONCAT(srl.wSysRemark, '#CG107A# UpType=KEEP, wAccountType_Org=',aat.AccountType,' UpToAccountType=', sc.UpToAccountType),
+				 srl.wSysRemark = CONCAT(srl.wSysRemark, '#CG107A# UpType=KEEP, wAccountType_Org=',aat.AccountType,' UpToAccountType=', sc.UpToAccountType)
 				 --wMemberDate_Cal要根據CheckIn來計算
-				 srl.wCompNo = sc.CompNo, -- 2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加CompNo,CageCodeIn
-				srl.wCageCodeIn = sc.CageCodeIn
 			FROM #sRtnList AS srl
 			INNER JOIN  #sCalRollingUp_CalAcct AS sc ON srl.wAgentCodeIn = sc.AgentCodeIn AND sc.UpType = 'KEEP' AND RsIsMain = 'Y' AND RecIsUpMaxLevel = 'Y'
 			INNER JOIN SUNERP.dbo.AgentAccType AS aat ON srl.wAgentCodeIn = aat.AgentCodeIn
-			WHERE srl.wRuleGroup = 'GAMBLER' AND srl.wIsFmKeepUpdAccType = 'Y' AND sc.UpToAccountType NOT IN('G01','N01');
+			WHERE srl.wRuleGroup = 'GAMBLER' AND srl.wIsFmKeepUpdAccType = 'Y' AND sc.UpToAccountType NOT IN('G01','N01')
 
 			--G01
 			UPDATE srl
@@ -1768,26 +2624,20 @@ BEGIN
 				  srl.wMemberDate_New = sc.UpToMemberDate,--G01的UpToMemberDate為本月加6個月，而N01为2099   IIF(sc.UpToMemberDate > ISNULL(srl.wMemberDate_Org,@sNullDateUseMinCompare),sc.UpToMemberDate,srl.wMemberDate_Org),
 				 srl.wUsedRollingStartDt = sc.ParamRollDateTimeStartGreaterThan,--升級時,不用排除
 				 srl.wUsedRollingEndDt = sc.RollDateTime,
-				 srl.wSysRemark = CONCAT(srl.wSysRemark, '#CG107A# UpType=KEEP, wAccountType_Org=',aat.AccountType,' UpToAccountType=', sc.UpToAccountType),
+				 srl.wSysRemark = CONCAT(srl.wSysRemark, '#CG107A# UpType=KEEP, wAccountType_Org=',aat.AccountType,' UpToAccountType=', sc.UpToAccountType)
 				 --wMemberDate_Cal要根據CheckIn來計算
-				 srl.wCompNo = sc.CompNo, -- 2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加CompNo,CageCodeIn
-				 srl.wCageCodeIn = sc.CageCodeIn
 			FROM #sRtnList AS srl
 			INNER JOIN  #sCalRollingUp_CalAcct AS sc ON srl.wAgentCodeIn = sc.AgentCodeIn AND sc.UpType = 'KEEP' AND RsIsMain = 'Y' AND RecIsUpMaxLevel = 'Y'
 			INNER JOIN SUNERP.dbo.AgentAccType AS aat ON srl.wAgentCodeIn = aat.AgentCodeIn
-			WHERE srl.wRuleGroup = 'GAMBLER' AND srl.wIsFmKeepUpdAccType = 'Y' AND sc.UpToAccountType = 'G01';
+			WHERE srl.wRuleGroup = 'GAMBLER' AND srl.wIsFmKeepUpdAccType = 'Y' AND sc.UpToAccountType = 'G01'
 
 
 			
 
 		IF @pTestModel = 20
 		BEGIN
-			SELECT '##',* FROM #sCalRollingUp_CalAcct
-		END
 
-		IF @pTestModel = 22
-		BEGIN
-			SELECT 'CompNo',wCompNo, wCageCodeIn,* FROM #sRtnList;
+			SELECT '##',* FROM #sCalRollingUp_CalAcct
 		END
 
 		---不需要更新 , 也要Update  _Cal
@@ -1823,7 +2673,7 @@ BEGIN
 				 --wMemberDate_Cal要根據CheckIn來計算
 			FROM #sRtnList AS srl
 			INNER JOIN  #sCalRollingUp_CalAcct AS sc ON srl.wAgentCodeIn = sc.AgentCodeIn AND  RsIsMain = 'Y' AND RecIsUpMaxLevel = 'Y'
-			WHERE srl.wRuleGroup = 'GAMBLER' AND sc.UpToMemberDate <> srl.wMemberDate_Org;
+			WHERE srl.wRuleGroup = 'GAMBLER' AND sc.UpToMemberDate <> srl.wMemberDate_Org
 
 
 			--G01過期, 並且計算出來是N01, 則更新  2020-01-30_20:44:47 
@@ -1841,14 +2691,14 @@ BEGIN
 				srl.wSysRemark = CONCAT(srl.wSysRemark, N'#CG1093# UpType=KEEP wIsFmExpired=Y G01過期, 並且計算出來是N01, 則更新 ')
 			FROM #sRtnList AS srl
 			INNER JOIN  #sCalRollingUp_CalAcct AS sc ON srl.wAgentCodeIn = sc.AgentCodeIn AND  RsIsMain = 'Y' AND RecIsUpMaxLevel = 'Y'
-			WHERE srl.wRuleGroup = 'GAMBLER' AND ((srl.wIsFmExpired = 'Y' AND srl.wAccountType_Org = 'G01') OR srl.wIsFmChangeRuleGroup = 'Y' OR @pIsFmManualRecal = 'Y')  AND srl.wAccountType_New = '' AND sc.UpToAccountType = 'N01';
+			WHERE srl.wRuleGroup = 'GAMBLER' AND ((srl.wIsFmExpired = 'Y' AND srl.wAccountType_Org = 'G01') OR srl.wIsFmChangeRuleGroup = 'Y' OR @pIsFmManualRecal = 'Y')  AND srl.wAccountType_New = '' AND sc.UpToAccountType = 'N01'
 
 		--(ISNULL(@pIsFmManualRecal,'') = 'Y' OR sgl.wIsFmExpired = 'Y')
 		--根據CheckIn 計算
 		--需要強制重新計算的: 重新計算/改身份/過期/第一次RUN
 		IF @pTestModel = 5
 		BEGIN
-			SELECT '##sRtnList',*  FROM #sRtnList AS srl;
+			SELECT '##sRtnList',*  FROM #sRtnList AS srl 
 		END
 	END
 	------------END ***Part05 V4.3***  Calculation計算玩家要升級, 保留身份, 還是不升級------------------------------------
@@ -1895,7 +2745,6 @@ BEGIN
 		--SELECT '#sAgentList',*  FROM #sAgentList
 		--尊盈(Agent) 取得本戶連下線月轉碼(本月), 尊盈只算本月(舊賬不算,不用向前推)
 		--OP#36096.P1. 澳洲兩個場館( "墨爾本皇冠" 和 "悉尼星億" )改為從eRollTranDtl取, 原本其他場館用mAgentBalRollingMonth計
-		--從mAgentBalRollingMonth取
 		;WITH cteAgentRollingList AS (
 			SELECT 
 				ma.wAgentCodeIn,
@@ -1987,7 +2836,6 @@ BEGIN
 			LEFT JOIN dbo.mAgentBalRollingMonth mabrm
 				ON mabrm.wAgentCodeIn = mal.wAgentCodeIn
 				AND mabrm.wYearMth = syml.wYearMth
-			--CheckIn B場館也算  LEFT JOIN  #sBPlayCompList AS sbpcl ON sbpcl.wCageCodeIn = mabrm.wCageCodeIn --B數（只計菲律賓+西港再除以2）
 			--OP#36675 Exclude Program Rolling(/本金/輸嬴數)
 			WHERE (ISNULL(mabrm.wRollingAPlayHKD_WithoutInstant - mabrm.wProgramRollingAPlayHKD, 0) + ISNULL((mabrm.wRollingBPlayHKD_WithoutInstant - mabrm.wProgramRollingBPlayHKD) / 2, 0)) > 0 --2019-10-29_16:11:42  計算轉碼數那個LOGIC,拿走整個FOREIGN ROLLING, 不算海外單的轉碼
 			GROUP BY
@@ -2738,14 +3586,16 @@ BEGIN
 				r.wAccountTypeGroup_New = r.wAccountTypeGroup_Org,
 				r.wRuleGade_New = r.wRuleGade_Org
 			 FROM #sRtnList r
-			 WHERE r.wHasUpdate = 'N' AND  r.wRuleGroup NOT IN('GAMBLER'); ---玩家Part05已經特別Handle
+			 WHERE r.wHasUpdate = 'N' AND  r.wRuleGroup NOT IN('GAMBLER') ---玩家Part05已經特別Handle
+
+
 			 
 		--本月即將過期
 		UPDATE srl
 			 SET srl.wRsIsThisMonthNearlyDown = 'Y'
 			FROM #sRtnList AS srl
 			WHERE ISNULL(srl.wIsFmChangeRuleGroup, 'N') = 'N' AND ISNULL(srl.wIsFmExpired,'N') = 'N' AND
-				SUNERP.dbo.fnGetAccountTypeFmToGradeUpRankV4(wRuleGroup,wAccountType_Org,wAccountType_New) =  0 AND ((CONVERT(DATE,wMemberDate_New) <= EOMONTH(@pDate) OR  CONVERT(DATE,wLevelDate_New) <= EOMONTH(@pDate))); --平級
+				SUNERP.dbo.fnGetAccountTypeFmToGradeUpRankV4(wRuleGroup,wAccountType_Org,wAccountType_New) =  0 AND ((CONVERT(DATE,wMemberDate_New) <= EOMONTH(@pDate) OR  CONVERT(DATE,wLevelDate_New) <= EOMONTH(@pDate))) --平級
 
 		UPDATE srl
 			 SET srl.wRsIsThisMonthNearlyDown = 'Y'
@@ -2771,27 +3621,30 @@ BEGIN
 
 	   IF @pTestModel = 11
 	   BEGIN
-			SELECT N'計算升級需要的月轉碼', wMoreRollingAmtHKD_ToNextGade = (satr.RollingUpAmt  - srl.wRollingAmtHKD_Month), satr.RollingUpAmt
+			SELECT N'計算升級需要的月轉碼',wMoreRollingAmtHKD_ToNextGade = (satr.RollingUpAmt  - srl.wRollingAmtHKD_Month),
+			satr.RollingUpAmt
+		--SELECT srl.wRollingAmtHKD_Month,aatudr.RollingUpAmt10K *  @s10K , (aatudr.RollingUpAmt10K *  @s10K  - srl.wRollingAmtHKD_Month) AS wMoreRollingAmtHKD_ToNextGade, srl.wAccountType_Cal, aatudr.AccountType
 			FROM #sRtnList AS srl
 			INNER JOIN #sAccTypeRule AS satr  ON srl.wRuleGroup = satr.RuleGroup AND 
 					satr.RuleCheckType IN('MONTH_ROLLING','MONTH_ROLLING_WITH_DOWNLINE','ROLLING_WITH_DOWNLINE_IOU') AND srl.wRuleGade_Org + 1  = satr.AccountTypeRuleGade
 			WHERE satr.RollingUpAmt  > srl.wRollingAmtHKD_Month AND srl.wRuleGade_Org + 1 > ISNULL(srl.wRuleGade_New,0);
-			SELECT srl.wRollingAmtHKD_Month,srl.wRuleGade_Org,srl.wRuleGade_New,srl.wRuleGroup ,* FROM #sRtnList AS srl;
-			SELECT * FROM #sAccTypeRule;  --WHERE RuleCheckType IN('MONTH_ROLLING','MONTH_ROLLING_WITH_DOWNLINE','ROLLING_WITH_DOWNLINE_IOU')
+			SELECT srl.wRollingAmtHKD_Month,srl.wRuleGade_Org,srl.wRuleGade_New,srl.wRuleGroup ,* FROM #sRtnList AS srl
+			SELECT * FROM #sAccTypeRule  --WHERE RuleCheckType IN('MONTH_ROLLING','MONTH_ROLLING_WITH_DOWNLINE','ROLLING_WITH_DOWNLINE_IOU')
+
 	   END
 
 		UPDATE srl
 			SET srl.wNeedRollingAmtHKD_OneGame_ToNextGade = satr.RollingUpAmt
 			FROM #sRtnList AS srl
 			INNER JOIN #sAccTypeRule AS satr ON srl.wRuleGroup = satr.RuleGroup AND satr.RuleCheckType IN('ONE_GAME_ROLLING') AND srl.wRuleGade_Org + 1  = satr.AccountTypeRuleGade
-			WHERE srl.wRuleGade_Org + 1 > ISNULL(srl.wRuleGade_New,0);
+			WHERE srl.wRuleGade_Org + 1 > ISNULL(srl.wRuleGade_New,0) ;
 
 		UPDATE srl
 			SET srl.wThisGameMoreRollingAmtHKD_ToNextGade =  
 					IIF(srl.wNeedRollingAmtHKD_OneGame_ToNextGade IS NOT NULL AND ISNULL(srl.wMoreRollingAmtHKD_ToNextGade,0) > ISNULL(srl.wNeedRollingAmtHKD_OneGame_ToNextGade,0), 
 						srl.wNeedRollingAmtHKD_OneGame_ToNextGade,srl.wMoreRollingAmtHKD_ToNextGade)
 				FROM #sRtnList AS srl
-				WHERE srl.wMoreRollingAmtHKD_ToNextGade IS NOT NULL OR srl.wNeedRollingAmtHKD_OneGame_ToNextGade IS NOT NULL;
+				WHERE srl.wMoreRollingAmtHKD_ToNextGade IS NOT NULL OR srl.wNeedRollingAmtHKD_OneGame_ToNextGade IS NOT NULL
 
           --計算維持需要的月轉碼
 
@@ -2799,7 +3652,7 @@ BEGIN
 		  	UPDATE srl
 			SET srl.wRollingAmtHKD_Month_ExcludeUsed = wRollingAmtHKD_Month
 			FROM #sRtnList AS srl
-			WHERE srl.wRuleGroup NOT IN('GAMBLER');
+			WHERE srl.wRuleGroup NOT IN('GAMBLER')
 			
 	  		UPDATE srl
 			SET srl.wMoreRollingAmtHKD_ToKeepGade = (satr.RollingUpAmt - ISNULL(srl.wRollingAmtHKD_Month_ExcludeUsed, 0))
@@ -2807,7 +3660,7 @@ BEGIN
 			INNER JOIN #sAccTypeRule AS satr ON srl.wRuleGroup = satr.RuleGroup AND 
 					satr.RuleCheckType IN('MONTH_ROLLING','MONTH_ROLLING_WITH_DOWNLINE','ROLLING_WITH_DOWNLINE_IOU') AND srl.wRuleGade_Org   = satr.AccountTypeRuleGade
 			WHERE satr.RollingUpAmt > ISNULL(srl.wRollingAmtHKD_Month_ExcludeUsed, 0)
-				AND ISNULL(srl.wRsIsThisMonthNearlyDown,'') = 'Y';
+				AND ISNULL(srl.wRsIsThisMonthNearlyDown,'') = 'Y'
 
 			--WHERE aatudr.RollingUpAmt10K *  @s10K > ISNULL(srl.wRollingAmtHKD_Month, 0)
 			--UPDATE srl
@@ -2840,49 +3693,6 @@ BEGIN
 
 	END
 	------------END ***Part08***  根據上面算出來玩家, Agent,股東的信息, 計算最終是要升級, 保留身份, 還是不升級--------
-
-	--OP#35598.P1 升級時記錄計算用到最新的場館
-	--算代理/股東轉碼場館(玩家前面已經算了)
-	BEGIN
-		DECLARE @ssRtnListCount INT = 0;--爲了提高效率， 如果數量太少， 有更新的Record， 或查的Record少時才查更新場館
-
-		SELECT @ssRtnListCount = COUNT(1) FROM #sRtnList AS srl
-
-		IF EXISTS(SELECT 1 FROM #sRtnList AS srl WHERE srl.wRuleGroup IN('AGENT','SHARE') AND (srl.wHasUpdate = 'Y' OR @ssRtnListCount <= 10 ))
-		BEGIN
-			--找轉碼最新的場館
-			 PRINT('----');
-			;WITH cteRollTran AS (
-				 SELECT wShowType = (CASE WHEN ert.wShowType = 'BE' AND ttapb.AdmissionID IS NOT NULL THEN 'BEX' ELSE ert.wShowType END), 
-							wTranNo, wStatus, wTelbSessionID, ert.wAgentCodeIn, wCurrCode, wProgramCentreRID 
-				FROM Rollsmary.dbo.eRollTran AS ert
-				LEFT JOIN #TelebetTranAPlayBEX_Cal AS ttapb ON ert.wTelbSessionID = ttapb.AdmissionID
-			)
-			UPDATE srl
-				SET srl.wCompNo = ert.wCompNo,
-					srl.wCageCodeIn = ert.wCageCodeIn, 
-					srl.wSysRemark = CONCAT(N'#U32071 更場館 ',ert.wCompNo,' ', ert.wCageCodeIn)
-				FROM  #sRtnList AS srl
-				OUTER APPLY(SELECT TOP 1 ertd.wCompNo, ertd.wCageCodeIn
-						FROM Rollsmary.dbo.eRollTranDtl AS ertd 
-						INNER JOIN Rollsmary.dbo.mAgentLevel AS mal ON ertd.wAgentCodeIn = mal.wAgentCodeIn AND mal.wEffectYearMth <= srl.wYearMth_Cal AND (mal.wExpireYearMth = '' OR mal.wExpireYearMth >= srl.wYearMth_Cal)	
-						INNER JOIN cteRollTran ert ON ertd.wTranNo = ert.wTranNo 
-						LEFT JOIN #sBPlayCompList AS sbpcl ON ertd.wCageCodeIn = sbpcl.wCageCodeIn
-						LEFT JOIN #sAustCompList_Cal AS saclc ON ertd.wCageCodeIn = saclc.wCageCodeIn
-						WHERE mal.wLvlAgentCodeIn = srl.wAgentCodeIn AND  ertd.wYear + ertd.wMonth = srl.wYearMth_Cal
-								AND (ert.wShowType IN('','BX','BEX','E') OR (ert.wShowType IN('B','BG','BE') AND sbpcl.wCageCodeIn IS NOT NULL)) --A數 或菲律賓+西港的B數
-								AND (saclc.wCageCodeIn IS NULL OR ( ert.wShowType IN('','BX','BEX','E')  AND NOT (ISNULL(ertd.wSetType,'') = 'KEY'  AND ertd.wRolling < 0))) --非澳洲， 或澳洲的A數，不計負Rolling
-					   ORDER BY ertd.wRollDateTime DESC	
-
-				) AS ert
-				WHERE  srl.wRuleGroup IN('AGENT','SHARE') AND (srl.wHasUpdate = 'Y' OR @ssRtnListCount <= 10);
-
-			--SELECT *
-			--FROM Rollsmary.dbo.eRollTranDtl AS ertd
-			--INNER JOIN Rollsmary.dbo.eRollTran AS ert
-			
-		END
-	END
 
 	--額外的 Handle, e.g.公司戶口
 	BEGIN
@@ -3150,7 +3960,7 @@ BEGIN
 					r.wThisGameMoreRollingAmtHKD_ToNextGade, r.wNeedRollingAmtHKD_OneGame_ToKeepGade, r.wMoreRollingAmtHKD_ToKeepGade, r.wNewRuleRid, r.wYearMth_CheckIn,
 					r.wRuleCheckType_New, r.wRuleYearMth_New, r.wRollingAmtHKD_Month_ExcludeUsed, r.wIsManual, r.wIsFmManualChangeAcctType, r.wIsFmChangeRuleGroup, r.wIsFmFirstCal, r.wIsFmManualRecal, r.wIsFmExpired, 
 					r.wRsIsUp, r.wRsIsDown, r.wRsIsExtendMemberDt, r.wRsIsExtendLevelDt, r.wRsIsUpdUsedRollingDt, r.wRsIsThisMonthNearlyDown, r.wRollingMaxDate, r.wUsedRollingStartDt, r.wUsedRollingEndDt, 
-					r.wOneGameRolling_RollTranNo, r.wLevelUsedLastRollTranNo,  r.wRecKey, r.wUpdDataSource, r.wUpdDataAction, r.wUpdDataTableName, r.wUpdDataTableRid, r.wCalUpKeepJson,r.wCompNo, r.wCageCodeIn
+					r.wOneGameRolling_RollTranNo, r.wLevelUsedLastRollTranNo,  r.wRecKey, r.wUpdDataSource, r.wUpdDataAction, r.wUpdDataTableName, r.wUpdDataTableRid, r.wCalUpKeepJson 
 				FROM #sRtnList r
 				LEFT JOIN #sAgentList_CalAgentAccountTypeUpDown sag ON r.wAgentCodeIn = sag.wAgentCodeIn
 				 WHERE (ISNULL(@pIsLimitHasUpdate, 'N') <> 'Y' OR r.wHasUpdate = 'Y')
@@ -3166,6 +3976,7 @@ BEGIN
 		END
 
 	END
+	
 	
 	IF OBJECT_ID('tempdb..#sAgentList_CalAgentAccountTypeUpDown') IS NOT NULL
 		DROP TABLE #sAgentList_CalAgentAccountTypeUpDown;
@@ -3264,6 +4075,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAgentIOUOverDayList') IS NOT NULL
 		DROP TABLE #sAgentIOUOverDayList;
 
+
 	IF OBJECT_ID('tempdb..#sCalRollingUp_CalAcct') IS NOT NULL
 		DROP TABLE #sCalRollingUp_CalAcct;
 	IF OBJECT_ID('tempdb..#sAccTypeRule') IS NOT NULL 
@@ -3279,4 +4091,6 @@ BEGIN
 		DROP TABLE #sShareRollingList_LocationType;
 
 END
+GO
+GRANT EXECUTE ON  [spa].[CalAgentAccountTypeUpDownV4] TO [ITUserSU]
 GO

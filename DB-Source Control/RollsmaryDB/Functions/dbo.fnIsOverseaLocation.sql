@@ -31,3 +31,7 @@ END
 
 
 GO
+GRANT EXECUTE ON  [dbo].[fnIsOverseaLocation] TO [acssupport]
+GO
+GRANT VIEW DEFINITION ON  [dbo].[fnIsOverseaLocation] TO [acssupport]
+GO

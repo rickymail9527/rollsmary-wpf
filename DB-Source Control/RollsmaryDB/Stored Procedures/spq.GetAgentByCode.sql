@@ -21,7 +21,7 @@ BEGIN
 
 	SET @pLineGrp = ISNULL(@pLineGrp,'');
 	SELECT [RowID],[wCompNo],[wCageCodeIn],[wAgentCode] ,[wSubCode] ,[wAgentCodeIn],[wCName],[wEName],[wStatus],
-			[wAgentCode_Old],[wAgentCode_Src],[wType], [wLineGrp], [wAgentCode_Display], [wCreateDate]
+			[wAgentCode_Old],[wAgentCode_Src],[wType], [wLineGrp], [wAgentCode_Display]
 	FROM 
     	[dbo].[mAgent] 
 	WHERE 

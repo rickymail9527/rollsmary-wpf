@@ -9,9 +9,9 @@ CREATE TABLE [dbo].[eCreditControlAppointment]
 [wAppointmentContent] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eCreditControlAppointment] ADD CONSTRAINT [PK_eCreditControlAppointment] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eCreditControlAppointment] ADD CONSTRAINT [PK_eCreditControlAppointment] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eCreditAppointment01] ON [dbo].[eCreditControlAppointment] ([wSeq], [wAgentCodeIn]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eCreditAppointment01] ON [dbo].[eCreditControlAppointment] ([wSeq], [wAgentCodeIn]) ON [OLTP_DFG]
 GO

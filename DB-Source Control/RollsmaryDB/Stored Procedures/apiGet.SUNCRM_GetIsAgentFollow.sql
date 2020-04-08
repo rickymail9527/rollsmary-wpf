@@ -32,5 +32,4 @@ AS
         WHERE   mu.wADAccount = @pADAccount
                 AND maf.wAgentCodeIn = @pAgentCodeIn;
     END;
-
 GO

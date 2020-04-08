@@ -350,7 +350,7 @@ BEGIN
 			Insert #sTmpLevelList (wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel)
 				Select wAgentCodeIn, wLvlAgentCodeIn, wLevel
 				From dbo.fnGetLevelList(null, @sYearMth, 'N', 'N') 
-				Where (wLevel = @pShowLevel AND wIsShare = 1) And
+				Where wLevel = @pShowLevel And
 						((@pShowSubLevel = 'N' And wAgentCodeIn = wLvlAgentCodeIn) Or 
 						@pShowSubLevel In ('Y'))
 		end
@@ -403,6 +403,7 @@ BEGIN
 
     ---------------------------------------------------------------------
     if (@pShowOverDue IN ('Y', 'I')) begin
+
 		Select *
 		INTO #sSettlePeriod_CutOff
 		From mSettlePeriod pg WITH (NOLOCK)
@@ -421,15 +422,15 @@ BEGIN
 			And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 			AND ip.wMType = @sMType
 
+
 		-- Find Penalty Record (Penalty can only calculate base on month, can't backward to any date of the month)
 		INSERT INTO #sIOUSettleList (wPenaltyRID, wTotSetAmt, wMthSetAmt)
 			Select bs.wPenaltyRID, SUM(bs.wAmountHKD) as wTotSetAmt, 
 				isnull(Sum((CASE WHEN p.wYear+p.wMonth = @sYearMth_CutOff THEN bs.wAmountHKD ELSE 0 END)),0) as wMthSetAmt
-			From #sIOUPenaltyRIDList mrid
-				inner join eIOUPenalty m WITH (NOLOCK) on mrid.RowID = m.RowID
-				inner join eIOUPenaltySettle bs WITH (NOLOCK) on mrid.RowID = bs.wSettleRID
-				inner join mSettlePeriod p WITH (NOLOCK) on p.wPeriodCodeIn = m.wPeriodCodeIn 					
-				inner join mAgent ag WITH (NOLOCK) on m.wAgentCodeIn = ag.wAgentCodeIn				
+			From #sIOUPenaltyRIDList mrid				
+				inner join eIOUPenaltySettle bs WITH (NOLOCK) on mrid.RowID = bs.wPenaltyRID
+				inner join eIOUPenalty m WITH (NOLOCK) on m.RowID = bs.wSettleRID 
+				inner join mSettlePeriod p WITH (NOLOCK) on p.wPeriodCodeIn = m.wPeriodCodeIn 			
 			Where (p.wYear < @sYear_CutOff Or (p.wYear = @sYear_CutOff And p.wMonth <=@sMonth_CutOff))
 				AND m.wMType = @sMType
 			Group by bs.wPenaltyRID
@@ -458,7 +459,43 @@ BEGIN
 			Group by ip.RowID, e.wRefNo, ip.wCurPenaltyHKD
 			Having (isnull(ip.wCurPenaltyHKD,0)- isnull(SUM(s.wTotSetAmt),0))<>0
 
+/*
+		-- Find Penalty Record (Penalty can only calculate base on month, can't backward to any date of the month)
+		INSERT INTO #sIOUSettleList (wPenaltyRID, wTotSetAmt, wMthSetAmt)
+			Select bs.wPenaltyRID, SUM(bs.wAmountHKD) as wTotSetAmt, 
+				isnull(Sum((CASE WHEN p.wYear+p.wMonth = @sYearMth_CutOff THEN bs.wAmountHKD ELSE 0 END)),0) as wMthSetAmt
+			From eIOUPenaltySettle bs WITH (NOLOCK)
+				inner join eIOUPenalty m WITH (NOLOCK) on m.RowID = bs.wSettleRID 
+				inner join mSettlePeriod p WITH (NOLOCK) on p.wPeriodCodeIn = m.wPeriodCodeIn 					
+				inner join mAgent ag WITH (NOLOCK) on m.wAgentCodeIn = ag.wAgentCodeIn				
+			Where (wYear < @sYear_CutOff Or (wYear = @sYear_CutOff And wMonth <=@sMonth_CutOff))
+				AND m.wMType = @sMType
+			Group by bs.wPenaltyRID
 
+
+
+		INSERT INTO #sIOUPenaltyList (wPenaltyRID, wRefNo, wAgentCodeIn_IOU, wAgentCodeIn_ROLL, wCurPenalty, wSettleAmt)
+			Select ip.RowID as wPenaltyRID, e.wRefNo, 
+				   max(CASE WHEN e.wAgentCodeIn is null THEN ip.wAgentCodeIn ELSE e.wAgentCodeIn END) as wAgentCodeIn_IOU,
+				   max(CASE WHEN e.wAgentCodeIn is null THEN ip.wAgentCodeIn ELSE 
+							(CASE WHEN isnull(e.wAgentCodeInRoll, '') ='' THEN e.wAgentCodeIn ELSE e.wAgentCodeInRoll END) END) as wAgentCodeIn_ROLL, 
+				   ip.wCurPenaltyHKD as wCurPenalty, isnull(SUM(s.wTotSetAmt),0) as wSettleAmt
+			From mSettlePeriod p WITH (NOLOCK)
+				inner Join eIOUPenalty ip WITH (NOLOCK) on ip.wPeriodCodeIn = p.wPeriodCodeIn				
+				inner Join mAgent ag WITH (NOLOCK) on ag.wAgentCodeIn = ip.wAgentCodeIn
+				inner join mSettlePeriod pg WITH (NOLOCK) on pg.wCompNo=p.wCompNo And pg.wCageCodeIn = p.wCageCodeIn
+							And pg.wYear=@sYear_CutOff And pg.wMonth=@sMonth_CutOff
+				LEFT Join #sLineGrpLst g on g.wLineGrp = ag.wLineGrp OR g.wLineGrp =  ag.wViewGrp
+				Left Join #sIOUSettleList s on s.wPenaltyRID = ip.RowID
+				Left Join eIOUTran e WITH (NOLOCK) on e.RowID = ip.wIOURid
+			Where ip.wActionType = '' and ip.wDisable_Current != 1 And ip.wDisable_Permanent != 1 
+				And (p.wYear < @sYear_CutOff Or (p.wYear = @sYear_CutOff And p.wMonth <= @sMonth_CutOff))
+				And (ip.wStatus = 'O' or ip.wLastSettleDate is null or ip.wLastSettleDate > pg.wEndDate)
+				And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
+				AND ip.wMType = @sMType
+			Group by ip.RowID, e.wRefNo, ip.wCurPenaltyHKD
+			Having (isnull(ip.wCurPenaltyHKD,0)- isnull(SUM(s.wTotSetAmt),0))<>0
+*/
 
 		INSERT INTO #sIOUPenaltyDtl (wPenaltyRID, wIOURid, wTotPenalty, wMthPenalty, wMthSettle)
 			Select i.wPenaltyRID, sd.wIOURid, SUM(sd.wCurPenaltyHKD) as wTotPenalty,
@@ -522,7 +559,7 @@ BEGIN
 		end
 	end
 
-	IF @pShowLevel = 0 begin	-- Show Agent		
+	  if @pShowLevel = 0 begin	-- Show Agent		
 		-- (DD) Detail of iou
 		;With TmpTotPenalty as (
 			Select wIOURid, SUM(CASE WHEN @pShowOverDue = 'I' THEN wDnTotPenalty ELSE wDnMthPenalty END) as wTotMthPenalty From #sIOUPenalty
@@ -594,8 +631,8 @@ BEGIN
 		Where i.wRecType = 'DD'
 			  --And (@pShowOverDue = 'N' or (@pShowOverDue = 'Y' And i.wOverDueAmt <> 0))
 		Group by i.wAgentCodeIn, i.wAgentCode, i.wAgentName, i.wAgentTelSMS, i.wSort1, i.wSort2, i.wSort3
-	END		--- Show Share
-	ELSE BEGIN
+	end		--- Show Share
+    else begin
 		-- (DD) Detail of iou
 		;With TmpTotPenalty as (
 			Select wIOURid, SUM(CASE WHEN @pShowOverDue = 'I' THEN wDnTotPenalty ELSE wDnMthPenalty END) as wTotMthPenalty From #sIOUPenalty
@@ -715,7 +752,7 @@ BEGIN
 			Left Join #sIOUPenalty_CurDate pc on pc.wAgentCodeIn=i.wAgentCodeIn			
 		Where i.wRecType = 'D'
 		Group by i.wAgentCodeIn, i.wAgentCode, i.wAgentName, i.wAgentTelSMS, i.wSort1, i.wSort2, i.wSort3
-	END
+	End
 --Select * from #sIOUWarnList where wRecType = 'D';
 
  -------------End 正常數據(HKD)-------------------------
@@ -732,22 +769,22 @@ BEGIN
 			And e.wTranType IN ('SR','IR','CIR') 
 			And (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 		Group by e.wTranType, e.wRefNo, e.wAgentCodeIn,e.wCurrCode
-
 --Select * from #sAfterRtnList_MC order by wRefNo
 --select * from #sTmpLevelList Where wAgentCodeIn <> wAgentCodeInGrp
     ---------------------------------------------------------------------
-	if (@pShowOverDue IN ('Y', 'I')) begin
+    if (@pShowOverDue IN ('Y', 'I')) begin
 		TRUNCATE TABLE #sIOUSettleList
 		TRUNCATE TABLE #sIOUPenaltyList
 		TRUNCATE TABLE #sIOUPenaltyDtl
+
 
 		-- Find Penalty Record (Penalty can only calculate base on month, can't backward to any date of the month)		
 		INSERT INTO #sIOUSettleList (wPenaltyRID, wTotSetAmt, wMthSetAmt, wCurrCode)
 			Select bs.wPenaltyRID, SUM(bs.wAmount) as wTotSetAmt, 
 				isnull(Sum((CASE WHEN p.wYear+p.wMonth = @sYearMth_CutOff THEN bs.wAmount ELSE 0 END)),0) as wMthSetAmt,bs.wCurrCode
 			From #sIOUPenaltyRIDList mrid
-				inner join eIOUPenalty m WITH (NOLOCK) on mrid.RowID = m.RowID
-				inner join eIOUPenaltySettle bs WITH (NOLOCK) on mrid.RowID = bs.wSettleRID			
+				inner join eIOUPenaltySettle bs WITH (NOLOCK) on mrid.RowID = bs.wPenaltyRID
+				inner join eIOUPenalty m WITH (NOLOCK) on m.RowID = bs.wSettleRID
 				inner join mSettlePeriod p on p.wPeriodCodeIn = m.wPeriodCodeIn 					
 				inner join mAgent ag on m.wAgentCodeIn = ag.wAgentCodeIn				
 			Where (wYear < @sYear_CutOff Or (wYear = @sYear_CutOff And wMonth <=@sMonth_CutOff))
@@ -776,6 +813,42 @@ BEGIN
 			--	AND ip.wMType = @sMType
 			Group by ip.RowID, e.wRefNo, ip.wCurPenalty, ip.wCurrCode
 			Having (isnull(ip.wCurPenalty,0)- isnull(SUM(s.wTotSetAmt),0))<>0
+
+/*
+		-- Find Penalty Record (Penalty can only calculate base on month, can't backward to any date of the month)		
+		INSERT INTO #sIOUSettleList (wPenaltyRID, wTotSetAmt, wMthSetAmt, wCurrCode)
+			Select bs.wPenaltyRID, SUM(bs.wAmount) as wTotSetAmt, 
+				isnull(Sum((CASE WHEN p.wYear+p.wMonth = @sYearMth_CutOff THEN bs.wAmount ELSE 0 END)),0) as wMthSetAmt,bs.wCurrCode
+			From eIOUPenaltySettle bs 
+				inner join eIOUPenalty m on m.RowID = bs.wSettleRID 
+				inner join mSettlePeriod p on p.wPeriodCodeIn = m.wPeriodCodeIn 					
+				inner join mAgent ag on m.wAgentCodeIn = ag.wAgentCodeIn				
+			Where (wYear < @sYear_CutOff Or (wYear = @sYear_CutOff And wMonth <=@sMonth_CutOff))
+				AND m.wMType = @sMType
+			Group by bs.wPenaltyRID,bs.wCurrCode
+
+		 Insert into #sIOUPenaltyList (wPenaltyRID, wRefNo, wAgentCodeIn_IOU, wAgentCodeIn_ROLL, wCurPenalty, wSettleAmt, wCurrCode)
+			Select ip.RowID as wPenaltyRID, e.wRefNo, 
+				   max(CASE WHEN e.wAgentCodeIn is null THEN ip.wAgentCodeIn ELSE e.wAgentCodeIn END) as wAgentCodeIn_IOU,
+				   max(CASE WHEN e.wAgentCodeIn is null THEN ip.wAgentCodeIn ELSE 
+							(CASE WHEN isnull(e.wAgentCodeInRoll, '') ='' THEN e.wAgentCodeIn ELSE e.wAgentCodeInRoll END) END) as wAgentCodeIn_ROLL, 
+				   ip.wCurPenalty as wCurPenalty, isnull(SUM(s.wTotSetAmt),0) as wSettleAmt, ip.wCurrCode
+			From mSettlePeriod p
+				inner Join eIOUPenalty ip on ip.wPeriodCodeIn = p.wPeriodCodeIn				
+				inner Join mAgent ag on ag.wAgentCodeIn = ip.wAgentCodeIn
+				inner join mSettlePeriod pg on pg.wCompNo=p.wCompNo And pg.wCageCodeIn = p.wCageCodeIn
+							 And pg.wYear=@sYear_CutOff And pg.wMonth=@sMonth_CutOff
+				Left Join #sLineGrpLst g on g.wLineGrp in(ag.wLineGrp,ag.wViewGrp)
+				Left Join #sIOUSettleList s on s.wPenaltyRID = ip.RowID AND s.wCurrCode = ip.wCurrCode
+				Left Join eIOUTran e on e.RowID = ip.wIOURid
+			Where ip.wActionType = '' and ip.wDisable_Current != 1 And ip.wDisable_Permanent != 1 
+				And (p.wYear < @sYear_CutOff Or (p.wYear = @sYear_CutOff And p.wMonth <= @sMonth_CutOff))
+				And (ip.wStatus = 'O' or ip.wLastSettleDate is null or ip.wLastSettleDate > pg.wEndDate)
+				And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
+				AND ip.wMType = @sMType
+			Group by ip.RowID, e.wRefNo, ip.wCurPenalty, ip.wCurrCode
+			Having (isnull(ip.wCurPenalty,0)- isnull(SUM(s.wTotSetAmt),0))<>0
+*/
 
 		INSERT INTO #sIOUPenaltyDtl (wPenaltyRID, wIOURid, wTotPenalty, wMthPenalty, wMthSettle, wCurrCode)
 			Select i.wPenaltyRID, sd.wIOURid, SUM(sd.wCurPenaltyHKD) as wTotPenalty,
@@ -2172,7 +2245,7 @@ BEGIN
 		BEGIN CATCH
 			if @@TRANCOUNT <> 0 ROLLBACK;
 		END CATCH	
-	
+	end
 	-------------------------------------------------------------------------------------------------------------
 	if @pGenSMS = 'Y' begin
 		Select top 1 s.* from #sIOUWarnList s
@@ -2210,7 +2283,7 @@ BEGIN
 			end
 		end
 	end
-
+exitsp:
 	--------------------------------------------------------------------------------------------------------------------------
 	-- Add Log when update
 	declare @sCageCodeIn varchar(14),
@@ -2267,6 +2340,4 @@ spExit:
 		DROP TABLE #sIOUPenaltyRIDList
 	IF OBJECT_ID('tempdb..#sSettlePeriod_CutOff') IS NOT NULL
 		DROP TABLE #sSettlePeriod_CutOff
-
-END
 GO

@@ -13,5 +13,4 @@ BEGIN
     return (LEN(@searchString)-LEN(REPLACE(@searchString,@searchTerm,'')))/LEN(@searchTerm)
 END
 
-
 GO

@@ -20,7 +20,7 @@ CREATE TABLE [dbo].[eIOUBonusDtl]
 [wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wStatus] [varchar] (8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eIOUBonus__wUpdD__63AEB143] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eIOUBonus__wUpdD__1A21673B] DEFAULT ([dbo].[fnUTC8Now]()),
 [wRollTypeCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFxRate] [numeric] (12, 6) NULL,
@@ -29,11 +29,11 @@ CREATE TABLE [dbo].[eIOUBonusDtl]
 [wRollingOrg] [numeric] (18, 4) NULL,
 [wComm_MIOU] [numeric] (18, 6) NULL,
 [wCommGain_MIOU] [numeric] (18, 6) NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
 )
 GO
-ALTER TABLE [dbo].[eIOUBonusDtl] ADD CONSTRAINT [PK__eIOUBonu__FFEE7451458BB384] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+ALTER TABLE [dbo].[eIOUBonusDtl] ADD CONSTRAINT [PK__eIOUBonu__FFEE7451458BB384] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO

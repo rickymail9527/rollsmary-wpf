@@ -214,7 +214,7 @@ BEGIN
 			h.wChipCode,  d.wRollDateTime,mc.wCName as wCompCName,d.wRolling, d.wCageDailyBal, 
 			0 as wCageDailyBalByAll,
 			0 as wMthBalByAll,
-			d.wDailyBal as wDailyBalByCardCode, wMthBal as wMthBalByCardCode, d.wRemark, d.wSetType, 
+			d.wDailyBal as wDailyBalByCardCode, wMthBal as wMthBalByCardCode, wRemark, d.wSetType, 
 			cast((case when d.wSetType='KEY' then N'加彩' else '' end) as nvarchar(10))as wSetTypeDesc,
 			d.wUpdBy, d.wUpdDt, u.wCName as wUpdCName
 			,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,h.wDate, h.wSettleCurrCode , d.wPlaceUpdBy,ur.wCName as wPlaceUpdCName                     

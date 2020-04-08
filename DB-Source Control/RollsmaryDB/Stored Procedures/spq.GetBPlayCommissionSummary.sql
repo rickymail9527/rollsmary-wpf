@@ -7,7 +7,6 @@ CREATE PROCEDURE [spq].[GetBPlayCommissionSummary] (
 	/*
 		exec spq.GetBPlayCommissionSummary '201711', '9000033834', 'Y'
 		exec spq.GetBPlayCommissionSummary '201506', '1000031235', 'N'
-
 	*/
 	@pYearMth VARCHAR(6),
 	@pAgentCodeIn VARCHAR(14),
@@ -950,7 +949,7 @@ BEGIN
 		END
 		
 		Update @rtn
-		SET wTypeName = CASE WHEN wType = 'B' THEN N'B數' ELSE N'E城' END
+		SET wTypeName = CASE WHEN wType = 'B' THEN N'B數' ELSE N'活動' END
 		where RowID = 1;
 	END
 

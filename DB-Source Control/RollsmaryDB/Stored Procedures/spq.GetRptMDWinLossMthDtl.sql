@@ -526,7 +526,7 @@ BEGIN
 		ON ULL.wAgentCodeIn = IOUT.wAgentCodeIn AND (msp.wYear + msp.wMonth) = ULL.wYearMth
 		WHERE --ISNULL(IOUT.wBPlayRefNo, '') = '' AND  -- A + B Remark by mark 2017-03-09 
 		(ISNULL(IOUT.wReturnType,'') = 'C' OR ISNULL(IOUT.wReturnType,'') = 'W')
-		AND IOUT.wTranType in ('SR', 'IR', 'CIR','PR')
+		AND IOUT.wTranType in ('SR', 'IR', 'CIR')
 		GROUP BY (msp.wYear + msp.wMonth), IOUT.wReturnType
 		UNION
 		SELECT
@@ -774,7 +774,7 @@ BEGIN
 			ON iou.wAgentCodeIn = AL.wAgentCodeIn
 			AND AL.wYearMth = msp.wYear + msp.wMonth
 			   --AND AL.wLvlAgentCodeIn = @pAgentCodeIn
-		WHERE iou.wTranType IN ( 'SO', 'IO', 'CIO','PO' )
+		WHERE iou.wTranType IN ( 'SO', 'IO', 'CIO' )
 			  AND IIF(iou.wStatus = 'C',
 					  (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), ISNULL(iou.wLastSettleDate, @sNow)) - ISNULL(iou.wCreditDay, 0) + 1),
 					  (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), @sNow) - ISNULL(iou.wCreditDay, 0) + 1)) > 0
@@ -850,7 +850,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#tmpCompNo') IS NOT NULL
         DROP TABLE #tmpCompNo
 END
-
 
 
 

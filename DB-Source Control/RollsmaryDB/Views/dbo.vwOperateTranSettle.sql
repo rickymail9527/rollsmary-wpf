@@ -7,8 +7,7 @@ GO
 
 
 
-
-CREATE VIEW [dbo].[vwOperateTranSettle]
+CREATE View [dbo].[vwOperateTranSettle]
 AS
 select	
 	OTS.RowID,
@@ -22,9 +21,6 @@ select
 		eOperateTranSettle as OTS
 	Left join 
 		vwOperateComp as OPC on OTS.wOperateCompRID=OPC.RowID
-
-
-
 
 
 

@@ -89,7 +89,7 @@ BEGIN
 				WHERE
 					e.wAgentCodeIn in (SELECT wAgentCodeIn FROM #sDownAgentCodeIn)
 				AND
-        			e.wTranType IN ('SO','IO','CIO','PO')
+        			e.wTranType IN ('SO','IO','CIO')
 				AND
         			e.wStatus = 'O' 
 				AND
@@ -114,7 +114,7 @@ BEGIN
             WHERE 
                iou.wAgentCodeIn in (SELECT wAgentCodeIn FROM #sDownAgentCodeIn)
 			AND
-    	     	wTranType IN ('SO','IO','CIO','PO')
+    	     	wTranType IN ('SO','IO','CIO')
             AND
             	(
             		wStatus = 'O'
@@ -135,7 +135,7 @@ BEGIN
 		    WHERE
     		 	iou.wAgentCodeIn in (SELECT wAgentCodeIn FROM #sDownAgentCodeIn)
             AND
-            	wTranType IN ('SR','IR','CIR','PR')
+            	wTranType IN ('SR','IR','CIR')
         	AND
 	         	iou.wCurDateTime <= @pDate
 			AND
@@ -157,7 +157,7 @@ BEGIN
 		LEFT JOIN 
 		   mCompany c on c.wCompNo = e.wCompNo  
 		WHERE 
-		    e.wTranType IN ('SO','IO','CIO','PO') 
+		    e.wTranType IN ('SO','IO','CIO') 
 	   
 		AND  
 		    c.wNotForRolling = 0  

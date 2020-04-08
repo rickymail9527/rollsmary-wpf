@@ -192,7 +192,7 @@ BEGIN
 
     DECLARE @sNow DATETIME2 = dbo.fnUTC8Now();
 
-    DECLARE @sBPlayShareTelList TABLE
+    CREATE TABLE #sBPlayShareTelList
     (
         rowID BIGINT,
         wBPlayTranRID BIGINT,
@@ -209,99 +209,38 @@ BEGIN
         wCustomerCName NVARCHAR(30)
     );
 
-	DECLARE @sAllCurrList TABLE 
-	(
-		wCurrCode VARCHAR(3)
-		,wCName NVARCHAR(30)
-		,wEName VARCHAR(30)
-		,wFxRate DECIMAL(18,6)
-		,wFxRateDivide DECIMAL(18,6)
-		,wFxRate_Mth DECIMAL(18,6)
-		,wFxRateDivide_Mth DECIMAL(18,6)
-		,wToCurrCode VARCHAR(3)
-		,wCurrCodeAvailable CHAR(1)
-	);
+    SELECT	   ecwlt.RowID,
+			   ecwlt.wRollTranNo,
+			   ecwlt.wRealStartTime,
+			   ecwlt.wRealEndTime,
+			   ecwlt.wStatus,
+			   ecwlt.wRollingAmt,
+			   ecwlt.wCompNo,
+			   ecwlt.wBatchNo,
+			   ecwlt.wOperateType,
+			   ecwlt.wUpdBy,
+			   ecwlt.wCurrCode,
+			   ecwlt.wPlayType,
+			   ecwlt.wCapitalRemark,
+			   ecwlt.wLeaveRemark,
+			   ecwlt.wRelateCustWLTranRID,
+			   ecwlt.wPotentialSMS,
+			   ecwlt.wIsShareGame,
+			   ecwlt.wIsGambleTableUp,
+			   ecwlt.wGambleTableUpAmt,
+			   ecwlt.wAgentType,
+			   ecwlt.wLikeRemark,
+			   ecwlt.wCustRemark,
+			   ecwlt.wShowSMSRemark,
+			   ecwlt.wSMSRemark,
+			   ecwlt.wCageCodeIn,
+			   ecwlt.wCustomerRid,
+			   ecwlt.wDate,
+			   ecwlt.wEndTime
+    INTO #sTmpCustWinLossTran
+    FROM dbo.eCustWinLossTran AS ecwlt
+    WHERE 1 = 0;
 
-	DECLARE @sTmpCustWinLossTran TABLE
-	(
-		[RowID] BIGINT,
-		[wRollTranNo] VARCHAR(14),	
-		[wRealStartTime] DATETIME2(7),
-		[wRealEndTime] DATETIME2(7),	
-		[wStatus] CHAR(1),	
-		[wRollingAmt] NUMERIC(18, 4),	
-		[wCompNo] INT,
-		[wBatchNo] VARCHAR(14),
-		[wOperateType] VARCHAR(5),
-		[wUpdBy] BIGINT,
-		[wCurrCode] VARCHAR(3),
-		[wPlayType] VARCHAR(10),
-		[wCapitalRemark] NVARCHAR(1000),
-		[wLeaveRemark] NVARCHAR(200),
-		[wRelateCustWLTranRID] BIGINT,
-		[wPotentialSMS] CHAR(1),
-		[wIsShareGame] CHAR(1),
-		[wIsGambleTableUp] CHAR(1),
-		[wGambleTableUpAmt] NUMERIC(18, 4),
-		[wAgentType] VARCHAR(15),
-		[wLikeRemark] NVARCHAR(200),
-		[wCustRemark] NVARCHAR(200),
-		[wShowSMSRemark] CHAR(1),
-		[wSMSRemark] NVARCHAR(200),
-		[wCageCodeIn] VARCHAR(14),
-		[wCustomerRid] BIGINT,
-		[wDate] DATE,
-		[wEndTime] DATETIME2(7)
-	)
-
-	CREATE TABLE #sAllRollTranByAgentCodeIn
-	(
-		[RowID] BIGINT,
-		[wInDateTime] DATETIME2(7),
-		[wRolling] NUMERIC(22, 4),
-		[wRollingKey] NUMERIC(22, 4),
-		[wCurrCode] VARCHAR(3),
-		[wCompNo] INT,
-		[wCageCodeIn] VARCHAR(14),
-		[wFxRate] NUMERIC(12, 6),
-		[wTranNo] VARCHAR(14),
-		[wPeriodCodeIn] VARCHAR(14)
-	)
-	CREATE CLUSTERED INDEX idx_sAllRollTranByAgentCodeIn ON #sAllRollTranByAgentCodeIn([wTranNo])
-
-    --SELECT	   ecwlt.RowID,
-			 --  ecwlt.wRollTranNo,
-			 --  ecwlt.wRealStartTime,
-			 --  ecwlt.wRealEndTime,
-			 --  ecwlt.wStatus,
-			 --  ecwlt.wRollingAmt,
-			 --  ecwlt.wCompNo,
-			 --  ecwlt.wBatchNo,
-			 --  ecwlt.wOperateType,
-			 --  ecwlt.wUpdBy,
-			 --  ecwlt.wCurrCode,
-			 --  ecwlt.wPlayType,
-			 --  ecwlt.wCapitalRemark,
-			 --  ecwlt.wLeaveRemark,
-			 --  ecwlt.wRelateCustWLTranRID,
-			 --  ecwlt.wPotentialSMS,
-			 --  ecwlt.wIsShareGame,
-			 --  ecwlt.wIsGambleTableUp,
-			 --  ecwlt.wGambleTableUpAmt,
-			 --  ecwlt.wAgentType,
-			 --  ecwlt.wLikeRemark,
-			 --  ecwlt.wCustRemark,
-			 --  ecwlt.wShowSMSRemark,
-			 --  ecwlt.wSMSRemark,
-			 --  ecwlt.wCageCodeIn,
-			 --  ecwlt.wCustomerRid,
-			 --  ecwlt.wDate,
-			 --  ecwlt.wEndTime
-    --INTO #sTmpCustWinLossTran
-    --FROM dbo.eCustWinLossTran AS ecwlt
-    --WHERE 1 = 0;
-
-	INSERT INTO @sAllCurrList
     SELECT fgcla.wCurrCode,
            fgcla.wCName,
            fgcla.wEName,
@@ -311,10 +250,10 @@ BEGIN
            fgcla.wFxRateDivide_Mth,
            fgcla.wToCurrCode,
            fgcla.wCurrCodeAvailable
+    INTO #sAllCurrList
     FROM dbo.fnGetCurrList_All('', 'HKD', '', '') AS fgcla;
 
     DECLARE @sTripRid BIGINT,
-			@slTripRid BIGINT,
             @sTripTitle NVARCHAR(30),
             @sTripStartDateTime DATETIME2(7),
             @sTripEndDateTime DATETIME2(7),
@@ -365,98 +304,91 @@ BEGIN
 			  AND etd.wStatus <> 'T'
 			  AND ISNULL(ert.wTelbSessionID, '') = '';
 
-		SET @slTripRid = ISNULL(@sTripRid, 0)
-		IF @slTripRid = 0
-		BEGIN
-			-- No Booking Trip
-			WITH cteData AS
-			(
-				SELECT ecwlt.RowID,
-				   ecwlt.wRollTranNo,
-				   ecwlt.wRealStartTime,
-				   ecwlt.wRealEndTime,
-				   ecwlt.wStatus,
-				   ecwlt.wRollingAmt,
-				   ecwlt.wCompNo,
-				   ecwlt.wBatchNo,
-				   ecwlt.wOperateType,
-				   ecwlt.wUpdBy,
-				   ecwlt.wCurrCode,
-				   ecwlt.wPlayType,
-				   ecwlt.wCapitalRemark,
-				   ecwlt.wLeaveRemark,
-				   ecwlt.wRelateCustWLTranRID,
-				   ecwlt.wPotentialSMS,
-				   ecwlt.wIsShareGame,
-				   ecwlt.wIsGambleTableUp,
-				   ecwlt.wGambleTableUpAmt,
-				   ecwlt.wAgentType,
-				   ecwlt.wLikeRemark,
-				   ecwlt.wCustRemark,
-				   ecwlt.wShowSMSRemark,
-				   ecwlt.wSMSRemark,
-				   ecwlt.wCageCodeIn,
-				   ecwlt.wCustomerRid,
-				   ecwlt.wDate,
-				   ecwlt.wEndTime
-				FROM dbo.eCustWinLossTran AS ecwlt WITH (NOLOCK)
-				INNER JOIN dbo.eRollTran AS ert WITH (NOLOCK) ON ert.wTranNo = ecwlt.wRollTranNo
-				WHERE --@slTripRid = 0
-					  --AND 
-					  ecwlt.RowID = @pTableRid
-					  AND @pTableName = 'eCustWinLossTran'
-					  AND ISNULL(ert.wTelbSessionID, '') = ''
-				UNION
-				SELECT ecwlt.RowID,
-				   ecwlt.wRollTranNo,
-				   ecwlt.wRealStartTime,
-				   ecwlt.wRealEndTime,
-				   ecwlt.wStatus,
-				   ecwlt.wRollingAmt,
-				   ecwlt.wCompNo,
-				   ecwlt.wBatchNo,
-				   ecwlt.wOperateType,
-				   ecwlt.wUpdBy,
-				   ecwlt.wCurrCode,
-				   ecwlt.wPlayType,
-				   ecwlt.wCapitalRemark,
-				   ecwlt.wLeaveRemark,
-				   ecwlt.wRelateCustWLTranRID,
-				   ecwlt.wPotentialSMS,
-				   ecwlt.wIsShareGame,
-				   ecwlt.wIsGambleTableUp,
-				   ecwlt.wGambleTableUpAmt,
-				   ecwlt.wAgentType,
-				   ecwlt.wLikeRemark,
-				   ecwlt.wCustRemark,
-				   ecwlt.wShowSMSRemark,
-				   ecwlt.wSMSRemark,
-				   ecwlt.wCageCodeIn,
-				   ecwlt.wCustomerRid,
-				   ecwlt.wDate,
-				   ecwlt.wEndTime
-				FROM dbo.eMDContactNotes AS emcn WITH (NOLOCK)
-				--INNER JOIN dbo.eRollTran AS ert WITH (NOLOCK) ON ert.wTranNo = emcn.wRollTranNo
-				INNER JOIN dbo.eCustWinLossTran AS ecwlt WITH (NOLOCK)
-					ON ecwlt.wRollTranNo = emcn.wRollTranNo
-				WHERE --@slTripRid = 0
-					  --AND 
-					  emcn.RowID = @pTableRid
-					  AND @pTableName = 'eMDContactNotes'
-			)
-			INSERT INTO @sTmpCustWinLossTran
-			SELECT *
-			FROM cteData AS d
-			--WHERE @slTripRid = 0
-			;
+        -- No Booking Trip
+        WITH cteData AS
+        (
+            SELECT ecwlt.RowID,
+			   ecwlt.wRollTranNo,
+			   ecwlt.wRealStartTime,
+			   ecwlt.wRealEndTime,
+			   ecwlt.wStatus,
+			   ecwlt.wRollingAmt,
+			   ecwlt.wCompNo,
+			   ecwlt.wBatchNo,
+			   ecwlt.wOperateType,
+			   ecwlt.wUpdBy,
+			   ecwlt.wCurrCode,
+			   ecwlt.wPlayType,
+			   ecwlt.wCapitalRemark,
+			   ecwlt.wLeaveRemark,
+			   ecwlt.wRelateCustWLTranRID,
+			   ecwlt.wPotentialSMS,
+			   ecwlt.wIsShareGame,
+			   ecwlt.wIsGambleTableUp,
+			   ecwlt.wGambleTableUpAmt,
+			   ecwlt.wAgentType,
+			   ecwlt.wLikeRemark,
+			   ecwlt.wCustRemark,
+			   ecwlt.wShowSMSRemark,
+			   ecwlt.wSMSRemark,
+			   ecwlt.wCageCodeIn,
+			   ecwlt.wCustomerRid,
+			   ecwlt.wDate,
+			   ecwlt.wEndTime
+            FROM dbo.eCustWinLossTran AS ecwlt WITH (NOLOCK)
+			INNER JOIN dbo.eRollTran AS ert WITH (NOLOCK) ON ert.wTranNo = ecwlt.wRollTranNo
+            WHERE ISNULL(@sTripRid, 0) = 0
+                  AND ecwlt.RowID = @pTableRid
+                  AND @pTableName = 'eCustWinLossTran'
+				  AND ISNULL(ert.wTelbSessionID, '') = ''
+            UNION
+            SELECT ecwlt.RowID,
+			   ecwlt.wRollTranNo,
+			   ecwlt.wRealStartTime,
+			   ecwlt.wRealEndTime,
+			   ecwlt.wStatus,
+			   ecwlt.wRollingAmt,
+			   ecwlt.wCompNo,
+			   ecwlt.wBatchNo,
+			   ecwlt.wOperateType,
+			   ecwlt.wUpdBy,
+			   ecwlt.wCurrCode,
+			   ecwlt.wPlayType,
+			   ecwlt.wCapitalRemark,
+			   ecwlt.wLeaveRemark,
+			   ecwlt.wRelateCustWLTranRID,
+			   ecwlt.wPotentialSMS,
+			   ecwlt.wIsShareGame,
+			   ecwlt.wIsGambleTableUp,
+			   ecwlt.wGambleTableUpAmt,
+			   ecwlt.wAgentType,
+			   ecwlt.wLikeRemark,
+			   ecwlt.wCustRemark,
+			   ecwlt.wShowSMSRemark,
+			   ecwlt.wSMSRemark,
+			   ecwlt.wCageCodeIn,
+			   ecwlt.wCustomerRid,
+			   ecwlt.wDate,
+			   ecwlt.wEndTime
+            FROM dbo.eMDContactNotes AS emcn WITH (NOLOCK)
+            --INNER JOIN dbo.eRollTran AS ert WITH (NOLOCK) ON ert.wTranNo = emcn.wRollTranNo
+            INNER JOIN dbo.eCustWinLossTran AS ecwlt WITH (NOLOCK)
+                ON ecwlt.wRollTranNo = emcn.wRollTranNo
+            WHERE ISNULL(@sTripRid, 0) = 0
+                  AND emcn.RowID = @pTableRid
+                  AND @pTableName = 'eMDContactNotes'
+        )
+        INSERT INTO #sTmpCustWinLossTran
+        SELECT *
+        FROM cteData AS d
+        WHERE ISNULL(@sTripRid, 0) = 0;
 
-			SELECT @sContactRemark = emcn.wContactRemark,
-				   @sOnSiteRemark = emcn.wOnSiteRemark
-			FROM dbo.eMDContactNotes AS emcn WITH (NOLOCK)
-			WHERE --@slTripRid = 0
-				  --AND 
-				  emcn.RowID = @pTableRid;
-		END
+        SELECT @sContactRemark = emcn.wContactRemark,
+               @sOnSiteRemark = emcn.wOnSiteRemark
+        FROM dbo.eMDContactNotes AS emcn WITH (NOLOCK)
+        WHERE ISNULL(@sTripRid, 0) = 0
+              AND emcn.RowID = @pTableRid;
+
         --SELECT * FROM #sTmpCustWinLossTran AS stcwlt;
 
         --WITH cteData AS
@@ -467,7 +399,7 @@ BEGIN
         --ecwlt.wRealEndTime
         --FROM dbo.eCustWinLossTran AS ecwlt WITH (NOLOCK)
         --INNER JOIN dbo.eRollTran AS ert WITH (NOLOCK) ON ert.wTranNo = ecwlt.wRollTranNo
-        --WHERE @slTripRid = 0
+        --WHERE ISNULL(@sTripRid, 0) = 0
         --  AND ecwlt.RowID = @pTableRid
         --  AND @pTableName = 'eCustWinLossTran'
         --UNION
@@ -478,7 +410,7 @@ BEGIN
         --FROM dbo.eMDContactNotes AS emcn WITH (NOLOCK)
         --INNER JOIN dbo.eRollTran AS ert WITH (NOLOCK) ON ert.wTranNo = emcn.wRollTranNo
         --LEFT JOIN dbo.eCustWinLossTran AS ecwlt WITH (NOLOCK) ON ecwlt.wRollTranNo = ert.wTranNo
-        --WHERE @slTripRid = 0
+        --WHERE ISNULL(@sTripRid, 0) = 0
         --  AND emcn.RowID = @pTableRid
         --  AND @pTableName = 'eMDContactNotes'
         --)
@@ -487,19 +419,19 @@ BEGIN
 
         SELECT @sAgentCodeIn = ISNULL(ert.wAgentCodeIn, @sAgentCodeIn),
                @sTripPlayType = ''
-        FROM @sTmpCustWinLossTran AS d
+        FROM #sTmpCustWinLossTran AS d
         INNER JOIN dbo.eRollTran AS ert
             ON ert.wTranNo = d.wRollTranNo
-        WHERE @slTripRid = 0;
+        WHERE ISNULL(@sTripRid, 0) = 0;
 
-        --SELECT * FROM @sTmpCustWinLossTran AS stcwlt;
+        --SELECT * FROM #sTmpCustWinLossTran AS stcwlt;
 
         -- Get All CustWinLossTran with same DATE and same Location
 		-- OP#22253, SunPeople 新玩家TRIP訊息 WALKIN Logic 優化, 2018-10-02
         BEGIN
-            --INSERT INTO @sTmpCustWinLossTran
+            --INSERT INTO #sTmpCustWinLossTran
             --SELECT ecwlt.*
-            --FROM @sTmpCustWinLossTran AS stcwlt
+            --FROM #sTmpCustWinLossTran AS stcwlt
             --INNER JOIN dbo.eCustWinLossTran AS ecwlt
             --    ON (/*CAST(ISNULL(ecwlt.wRealEndTime, '1900-01-01') AS DATE) = CAST(ISNULL(stcwlt.wRealEndTime, @sNow) AS DATE)
 		          --                                     	  												OR */
@@ -526,47 +458,47 @@ BEGIN
 			DECLARE @sToCheckDateTime DATETIME2 = dbo.fnUTC8Now(),
 					@sPreCheckDateTime DATETIME2 = '1900-01-01';
 
-			--SELECT ecwlt.RowID,
-			--   ecwlt.wRollTranNo,
-			--   ecwlt.wRealStartTime,
-			--   ecwlt.wRealEndTime,
-			--   ecwlt.wStatus,
-			--   ecwlt.wRollingAmt,
-			--   ecwlt.wCompNo,
-			--   ecwlt.wBatchNo,
-			--   ecwlt.wOperateType,
-			--   ecwlt.wUpdBy,
-			--   ecwlt.wCurrCode,
-			--   ecwlt.wPlayType,
-			--   ecwlt.wCapitalRemark,
-			--   ecwlt.wLeaveRemark,
-			--   ecwlt.wRelateCustWLTranRID,
-			--   ecwlt.wPotentialSMS,
-			--   ecwlt.wIsShareGame,
-			--   ecwlt.wIsGambleTableUp,
-			--   ecwlt.wGambleTableUpAmt,
-			--   ecwlt.wAgentType,
-			--   ecwlt.wLikeRemark,
-			--   ecwlt.wCustRemark,
-			--   ecwlt.wShowSMSRemark,
-			--   ecwlt.wSMSRemark,
-			--   ecwlt.wCageCodeIn,
-			--   ecwlt.wCustomerRid,
-			--   ecwlt.wDate,
-			--   ecwlt.wEndTime,
-			--   ecwlt.wAgentCodeIn
-			--INTO #tmpAgentCustWinLoss
-			--from dbo.eCustWinLossTran ecwlt
-			--where wagentCodeIn = @sAgentCodeIn
+			SELECT ecwlt.RowID,
+			   ecwlt.wRollTranNo,
+			   ecwlt.wRealStartTime,
+			   ecwlt.wRealEndTime,
+			   ecwlt.wStatus,
+			   ecwlt.wRollingAmt,
+			   ecwlt.wCompNo,
+			   ecwlt.wBatchNo,
+			   ecwlt.wOperateType,
+			   ecwlt.wUpdBy,
+			   ecwlt.wCurrCode,
+			   ecwlt.wPlayType,
+			   ecwlt.wCapitalRemark,
+			   ecwlt.wLeaveRemark,
+			   ecwlt.wRelateCustWLTranRID,
+			   ecwlt.wPotentialSMS,
+			   ecwlt.wIsShareGame,
+			   ecwlt.wIsGambleTableUp,
+			   ecwlt.wGambleTableUpAmt,
+			   ecwlt.wAgentType,
+			   ecwlt.wLikeRemark,
+			   ecwlt.wCustRemark,
+			   ecwlt.wShowSMSRemark,
+			   ecwlt.wSMSRemark,
+			   ecwlt.wCageCodeIn,
+			   ecwlt.wCustomerRid,
+			   ecwlt.wDate,
+			   ecwlt.wEndTime,
+			   ecwlt.wAgentCodeIn
+			INTO #tmpAgentCustWinLoss
+			from dbo.eCustWinLossTran ecwlt
+			where wagentCodeIn = @sAgentCodeIn
 
-			IF (@sPreCheckDateTime <> @sToCheckDateTime)
+			WHILE (@sPreCheckDateTime <> @sToCheckDateTime)
 			BEGIN
-				--SET @sPreCheckDateTime = @sToCheckDateTime;
+				SET @sPreCheckDateTime = @sToCheckDateTime;
 
 				SELECT @sToCheckDateTime = IIF(MIN(stcwlt.wRealStartTime) < @sToCheckDateTime, MIN(stcwlt.wRealStartTime), @sToCheckDateTime)
-				FROM @sTmpCustWinLossTran AS stcwlt;
+				FROM #sTmpCustWinLossTran AS stcwlt;
 
-				INSERT INTO @sTmpCustWinLossTran
+				INSERT INTO #sTmpCustWinLossTran
 				SELECT relcust.RowID,
 					relcust.wRollTranNo,
 					relcust.wRealStartTime,
@@ -595,9 +527,8 @@ BEGIN
 					relcust.wCustomerRid,
 					relcust.wDate,
 					relcust.wEndTime
-				FROM dbo.eCustWinLossTran relcust WITH (NOLOCK) 
-				WHERE  wagentCodeIn = @sAgentCodeIn
-					   AND (
+				FROM #tmpAgentCustWinLoss AS relcust WITH (NOLOCK)
+				WHERE (
 						   (relcust.wRealStartTime
 					   BETWEEN DATEADD(HOUR, -24, @sToCheckDateTime) AND @sToCheckDateTime
 						   )
@@ -613,29 +544,18 @@ BEGIN
 					   AND relcust.wAgentCodeIn = @sAgentCodeIn
 
 			END;
-		END;
+        END;
 
-        --SELECT * FROM @sTmpCustWinLossTran AS stcwlt;
+        --SELECT * FROM #sTmpCustWinLossTran AS stcwlt;
 
         SELECT @sTripStartDateTime = ISNULL(MIN(ISNULL(d.wRealStartTime, @sNow)), @sTripStartDateTime),
                @sTripEndDateTime = ISNULL(MAX(ISNULL(d.wRealEndTime, @sNow)), @sTripEndDateTime)
-        FROM @sTmpCustWinLossTran AS d
-        WHERE @slTripRid = 0;
-
-		DECLARE
-			@lLastTripRowID BIGINT = 0,
-			@lLastTripStartDateTime DATETIME2(7),
-			@lLastTripEndDateTime DATETIME2(7),
-
-			@lLastCustWinLossTranBeforeTripStartDateTime DATETIME2(7), 
-			@lLastCustWinLossTranBeforeTripEndDateTime DATETIME2(7),
-			@lLastCustWinLossTranBeforeTripTripRid BIGINT = 0
-
+        FROM #sTmpCustWinLossTran AS d
+        WHERE ISNULL(@sTripRid, 0) = 0;
 
         SELECT TOP 1
-               @lLastTripRowID = ISNULL(RowID, 0),
-			   @lLastTripStartDateTime = wStartDateTime,
-			   @lLastTripEndDateTime = wEndDateTime
+               *
+        INTO #sLastTrip
         FROM dbo.eTrip AS et
         WHERE et.wAgentCodeIn = @sAgentCodeIn
               AND et.wType IN ( 'BOOKING', 'WALKIN' )
@@ -643,13 +563,15 @@ BEGIN
               AND et.wStartDateTime < @sTripStartDateTime
         ORDER BY et.wStartDateTime DESC;
 
-        SELECT @sLastTripRid = ISNULL(@lLastTripRowID, 0)
+        SELECT @sLastTripRid = ISNULL(slt.RowID, 0)
+        FROM #sLastTrip AS slt;
 
         SELECT TOP 1
-			   @sLastTripRid = ISNULL(etd.wTripRid, IIF(ISNULL( ecwlt.RowID, 0) = 0, 0, -1)),
-			   @lLastCustWinLossTranBeforeTripStartDateTime = ecwlt.wRealStartTime,
-			   @lLastCustWinLossTranBeforeTripEndDateTime = ecwlt.wRealEndTime,
-               @lLastCustWinLossTranBeforeTripTripRid = etd.wTripRid
+               ecwlt.RowID,
+			   ecwlt.wRealStartTime,
+			   ecwlt.wRealEndTime,
+               etd.wTripRid
+        INTO #sLastCustWinLossTranBeforeTrip
         FROM dbo.eCustWinLossTran AS ecwlt
         INNER JOIN dbo.eRollTran AS ert
             ON ert.wTranNo = ecwlt.wRollTranNo
@@ -664,17 +586,18 @@ BEGIN
               AND ert.wAgentCodeIn = @sAgentCodeIn
         ORDER BY ecwlt.wStartTime DESC;
 
-		--SELECT @sLastTripRid = ISNULL(slt.wTripRid, IIF(ISNULL(slt.RowID, 0) = 0, 0, -1))
-        --FROM @sLastCustWinLossTranBeforeTrip AS slt;
+        SELECT @sLastTripRid = ISNULL(slt.wTripRid, IIF(ISNULL(slt.RowID, 0) = 0, 0, -1))
+        FROM #sLastCustWinLossTranBeforeTrip AS slt;
 
         SET @sLastTripRid = ISNULL(
                             (
-                                SELECT ISNULL(@lLastCustWinLossTranBeforeTripTripRid, -1)
+                                SELECT ISNULL(slt.wTripRid, -1)
+                                FROM #sLastCustWinLossTranBeforeTrip AS slt
                             ),
                             0
                                   );
 
-    --SELECT * FROM @sLastCustWinLossTranBeforeTrip AS slcwltbt;
+    --SELECT * FROM #sLastCustWinLossTranBeforeTrip AS slcwltbt;
 
     --SELECT * FROM #sLastTrip AS slt;
     END;
@@ -758,7 +681,7 @@ BEGIN
                AND etd.wTableRid = cwt.RowID
         --INNER JOIN #sTmpTrip AS stt ON stt.RowID = etd.wTripRid
         WHERE etd.wStatus = 'A'
-              AND etd.wTripRid = @slTripRid
+              AND etd.wTripRid = @sTripRid
         UNION
         SELECT stcwlt.RowID,
 			   stcwlt.wRollTranNo,
@@ -788,12 +711,12 @@ BEGIN
 			   stcwlt.wCustomerRid,
 			   stcwlt.wDate,
 			   stcwlt.wEndTime
-        FROM @sTmpCustWinLossTran AS stcwlt
-        WHERE @slTripRid = 0
+        FROM #sTmpCustWinLossTran AS stcwlt
+        WHERE ISNULL(@sTripRid, 0) = 0
     --SELECT cwt.*
     --FROM dbo.eCustWinLossTran AS cwt WITH (NOLOCK)
-    --INNER JOIN @sTmpCustWinLossTran AS stcwlt ON stcwlt.RowID = cwt.RowID
-    --WHERE @slTripRid = 0
+    --INNER JOIN #sTmpCustWinLossTran AS stcwlt ON stcwlt.RowID = cwt.RowID
+    --WHERE ISNULL(@sTripRid, 0) = 0
     ),
          cteTmpResult AS
     (
@@ -899,11 +822,11 @@ BEGIN
 
         IF (@sBPlayDtlRowID != -1)
         BEGIN
-            INSERT INTO @sBPlayShareTelList
+            INSERT INTO #sBPlayShareTelList
             EXEC spq.GetSMSBPlayShareTelLst @sBPlayDtlRowID;
 
             SELECT @sAgentPortionStr = wAgentPortionStr
-            FROM @sBPlayShareTelList
+            FROM #sBPlayShareTelList WITH (NOLOCK)
             WHERE rowID = -1;
         END;
     END;
@@ -1020,7 +943,11 @@ BEGIN
         INNER JOIN dbo.eTripDtl AS etd
             ON etd.wTableName = 'eCustWinLossTran'
                AND etd.wTableRid = cwt.RowID
-        WHERE etd.wTripRid = @lLastTripRowID AND etd.wStatus = 'A' AND etd.wTripRid = @sLastTripRid -- get last trip record only if last custwinlosstran is within the last trip
+        INNER JOIN #sLastTrip AS stt
+            ON stt.RowID = etd.wTripRid
+        INNER JOIN #sLastCustWinLossTranBeforeTrip AS slcwltbt
+            ON slcwltbt.wTripRid = etd.wTripRid -- get last trip record only if last custwinlosstran is within the last trip
+        WHERE etd.wStatus = 'A'
         UNION
         SELECT cwt.RowID,
                cwt.wRollTranNo,
@@ -1057,7 +984,8 @@ BEGIN
                cwt.wDate,
                cwt.wWinLoss
         FROM cteAllCustWinLossTran AS cwt
-        WHERE cwt.RowID = @sLastTripRid
+        INNER JOIN #sLastCustWinLossTranBeforeTrip AS slcwltbt
+            ON slcwltbt.RowID = cwt.RowID
     ) AS d;
 
     --SELECT * FROM #sCustWinLossTran AS scwlt;
@@ -1133,7 +1061,7 @@ BEGIN
                               END
                           )
     FROM cteRelatedRollTran r WITH (NOLOCK)
-    INNER JOIN @sAllCurrList AS sacl
+    INNER JOIN #sAllCurrList AS sacl
         ON sacl.wCurrCode = r.wCurrCode
     LEFT JOIN cteRollTranDtl crtd
         ON crtd.wTranNo = r.wTranNo
@@ -1168,7 +1096,7 @@ BEGIN
         SELECT cwt.*,
                sacl.wFxRate
         FROM cteAllCustWinLossTran cwt WITH (NOLOCK)
-        INNER JOIN @sAllCurrList AS sacl
+        INNER JOIN #sAllCurrList AS sacl
             ON cwt.wCurrCode = sacl.wCurrCode
         INNER JOIN #sLastTripCustWinLossTran AS scwlt
             ON scwlt.wRollTranNo = cwt.wRollTranNo
@@ -1237,7 +1165,7 @@ BEGIN
         SELECT cwt.*,
                sacl.wFxRate
         FROM cteAllCustWinLossTran cwt WITH (NOLOCK)
-        INNER JOIN @sAllCurrList AS sacl
+        INNER JOIN #sAllCurrList AS sacl
             ON cwt.wCurrCode = sacl.wCurrCode
         INNER JOIN #sCustWinLossTran AS scwlt
             ON scwlt.wRollTranNo = cwt.wRollTranNo
@@ -1311,7 +1239,7 @@ BEGIN
 		SELECT cwt.*,
 			   sacl.wFxRate
 		FROM cteAllCustWinLossTran AS cwt WITH (NOLOCK)
-		INNER JOIN @sAllCurrList AS sacl
+		INNER JOIN #sAllCurrList AS sacl
 			ON cwt.wCurrCode = sacl.wCurrCode
 		INNER JOIN #sCustWinLossTran AS scwlt
 			ON scwlt.wRollTranNo = cwt.wRollTranNo
@@ -1373,7 +1301,7 @@ BEGIN
         SELECT ISNULL(SUM(otds.wMutiplyPercentage / 100 * otds.wRolling * tcr.wFxRate), 0) AS wRollingHKD,
                0 AS wWinLossHKD
         FROM opt.eOPTranDtlSection otds WITH (NOLOCK)
-        INNER JOIN @sAllCurrList AS tcr
+        INNER JOIN #sAllCurrList AS tcr
             ON tcr.wCurrCode = otds.wSettleCurrCode
         WHERE otds.wStatusOperate NOT IN ( '4', '9' )
               AND otds.wAgentCodeIn = @sAgentCodeIn
@@ -1392,6 +1320,7 @@ BEGIN
     WITH cteAllRollTran AS
     (
         SELECT RowID,
+               wAgentCodeIn,
                wInDateTime,
                wRolling,
                wRollingKey,
@@ -1402,9 +1331,9 @@ BEGIN
                wTranNo,
                wPeriodCodeIn
         FROM arch.vwRollTran WITH (NOLOCK)
-		WHERE wAgentCodeIn = @sAgentCodeIn
-        UNION
+        UNION ALL
         SELECT RowID,
+               wAgentCodeIn,
                wInDateTime,
                wRolling,
                wRollingKey,
@@ -1415,12 +1344,12 @@ BEGIN
                wTranNo,
                wPeriodCodeIn
         FROM dbo.eRollTran WITH (NOLOCK)
-		WHERE wAgentCodeIn = @sAgentCodeIn
     )
-	INSERT INTO
-	#sAllRollTranByAgentCodeIn
-    SELECT rt.*
-    FROM cteAllRollTran rt;
+    SELECT DISTINCT
+           rt.*
+    INTO #sAllRollTranByAgentCodeIn
+    FROM cteAllRollTran rt
+    WHERE rt.wAgentCodeIn = @sAgentCodeIn;
 
     -- 歷史最高本金
     WITH cteRolltranDtl AS
@@ -1436,7 +1365,7 @@ BEGIN
     SELECT TOP 1
            @sMaxRollingKey = SUM(sartbaci.wRolling * sacl.wFxRate * sartbaci.wFxRateChip)
     FROM cteRolltranDtl AS sartbaci
-    LEFT JOIN @sAllCurrList AS sacl
+    LEFT JOIN #sAllCurrList AS sacl
         ON sacl.wCurrCode = sartbaci.wCurrCode
     WHERE sartbaci.wSetType = 'KEY'
     GROUP BY sartbaci.wTranNo
@@ -1487,9 +1416,8 @@ BEGIN
             ON 1 = 1
         INNER JOIN dbo.mCompany mc
             ON rt.wCompNo = mc.wCompNo
-        WHERE --rt.wAgentCodeIn = @sAgentCodeIn
-              --AND 
-			  ISNULL(ecwlt.wRelateCustWLTranRID, 0) <> lcwl.wRelateCustWLTranRID
+        WHERE rt.wAgentCodeIn = @sAgentCodeIn
+              AND ISNULL(ecwlt.wRelateCustWLTranRID, 0) <> lcwl.wRelateCustWLTranRID
               AND ecwlt.RowID <> lcwl.wRelateCustWLTranRID
               AND ecwlt.wRealStartTime <= lcwl.wRealStartTime
         ORDER BY ecwlt.wRealStartTime DESC;
@@ -1503,10 +1431,8 @@ BEGIN
     SELECT @sRollCount = COUNT(DISTINCT wTranNo),
            @sThisMthRolling = SUM(wRolling * wFxRate)
     FROM #sAllRollTranByAgentCodeIn WITH (NOLOCK)
-    WHERE 
-	--wAgentCodeIn = @sAgentCodeIn
-    --      AND 
-		wPeriodCodeIn LIKE '%' + @sYearMth + '%';
+    WHERE wAgentCodeIn = @sAgentCodeIn
+          AND wPeriodCodeIn LIKE '%' + @sYearMth + '%';
 
     WITH cteAdviceAndComplaint AS
     (
@@ -1564,7 +1490,7 @@ BEGIN
 				eg.wUpdDt,
                sacl.wFxRate
         FROM CRM.dbo.eGift AS eg
-        LEFT JOIN @sAllCurrList AS sacl
+        LEFT JOIN #sAllCurrList AS sacl
             ON sacl.wCurrCode = eg.wCurrCode
         WHERE eg.wCrtDt
               BETWEEN @sTripStartDateTime AND @sTripEndDateTime
@@ -1593,24 +1519,27 @@ BEGIN
 				eg.wAmount,
 				eg.wUpdDt,
                sacl.wFxRate
-        FROM CRM.dbo.eGift AS eg
-        LEFT JOIN @sAllCurrList AS sacl
+        FROM #sLastTrip AS stt
+        INNER JOIN #sLastCustWinLossTranBeforeTrip AS slcwltbt
+            ON stt.RowID = slcwltbt.wTripRid -- get last trip record only if last custwinlosstran is within the last trip
+        INNER JOIN CRM.dbo.eGift AS eg
+            ON eg.wCrtDt
+               BETWEEN stt.wStartDateTime AND stt.wEndDateTime
+        LEFT JOIN #sAllCurrList AS sacl
             ON sacl.wCurrCode = eg.wCurrCode
-        WHERE eg.wCrtDt
-               BETWEEN @lLastTripStartDateTime AND @lLastTripEndDateTime
-		AND
-			eg.wReqAgentCodeIn = @sAgentCodeIn AND @lLastCustWinLossTranBeforeTripTripRid = @lLastTripRowID -- get last trip record only if last custwinlosstran is within the last trip
+        WHERE eg.wReqAgentCodeIn = @sAgentCodeIn
         UNION
         SELECT eg.RowID,
 				eg.wAmount,
 				eg.wUpdDt,
                sacl.wFxRate
-        FROM CRM.dbo.eGift AS eg
-        LEFT JOIN @sAllCurrList AS sacl
+        FROM #sLastCustWinLossTranBeforeTrip AS slcwltbt
+        INNER JOIN CRM.dbo.eGift AS eg
+            ON eg.wCrtDt
+               BETWEEN slcwltbt.wRealStartTime AND slcwltbt.wRealEndTime
+        LEFT JOIN #sAllCurrList AS sacl
             ON sacl.wCurrCode = eg.wCurrCode
         WHERE eg.wReqAgentCodeIn = @sAgentCodeIn
-		AND eg.wCrtDt
-             BETWEEN @lLastCustWinLossTranBeforeTripStartDateTime AND @lLastCustWinLossTranBeforeTripEndDateTime
     ),
          cteLastRecord AS
     (
@@ -1829,26 +1758,30 @@ BEGIN
 
     IF OBJECT_ID('tempdb..#sAllRollTranByAgentCodeIn') IS NOT NULL
         DROP TABLE #sAllRollTranByAgentCodeIn;
-    --IF OBJECT_ID('tempdb..#sAllCurrList') IS NOT NULL
-    --    DROP TABLE #sAllCurrList;
+    IF OBJECT_ID('tempdb..#sAllRollTranByCompNo') IS NOT NULL
+        DROP TABLE #sAllRollTranByCompNo;
+    IF OBJECT_ID('tempdb..#sAllRollTranDtl') IS NOT NULL
+        DROP TABLE #sAllRollTranDtl;
+    IF OBJECT_ID('tempdb..#sAllCurrList') IS NOT NULL
+        DROP TABLE #sAllCurrList;
     IF OBJECT_ID('tempdb..#sCustWinLossTran') IS NOT NULL
         DROP TABLE #sCustWinLossTran;
-    --IF OBJECT_ID('tempdb..#sLastTrip') IS NOT NULL
-    --    DROP TABLE #sLastTrip;
+    IF OBJECT_ID('tempdb..#sLastTrip') IS NOT NULL
+        DROP TABLE #sLastTrip;
     IF OBJECT_ID('tempdb..#sLastTripCustWinLossTran') IS NOT NULL
         DROP TABLE #sLastTripCustWinLossTran;
-    --IF OBJECT_ID('tempdb..#sTmpCustWinLossTran') IS NOT NULL
-    --    DROP TABLE #sTmpCustWinLossTran;
-    --IF OBJECT_ID('tempdb..#sTmpMDContactNotes') IS NOT NULL
-    --    DROP TABLE #sTmpMDContactNotes;
+    IF OBJECT_ID('tempdb..#sTmpCustWinLossTran') IS NOT NULL
+        DROP TABLE #sTmpCustWinLossTran;
+    IF OBJECT_ID('tempdb..#sTmpMDContactNotes') IS NOT NULL
+        DROP TABLE #sTmpMDContactNotes;
     IF OBJECT_ID('tempdb..#sOverShiftFilter') IS NOT NULL
         DROP TABLE #sOverShiftFilter;
-    --IF OBJECT_ID('tempdb..#sLastCustWinLossTranBeforeTrip') IS NOT NULL
-    --    DROP TABLE #sLastCustWinLossTranBeforeTrip;
-    --IF OBJECT_ID('tempdb..#sBPlayShareTelList') IS NOT NULL
-    --    DROP TABLE #sBPlayShareTelList;
-	--IF OBJECT_ID('tempdb..#tmpAgentCustWinLoss') IS NOT NULL
-	--	DROP TABLE #tmpAgentCustWinLoss;
+    IF OBJECT_ID('tempdb..#sLastCustWinLossTranBeforeTrip') IS NOT NULL
+        DROP TABLE #sLastCustWinLossTranBeforeTrip;
+    IF OBJECT_ID('tempdb..#sBPlayShareTelList') IS NOT NULL
+        DROP TABLE #sBPlayShareTelList;
+	IF OBJECT_ID('tempdb..#tmpAgentCustWinLoss') IS NOT NULL
+		DROP TABLE #tmpAgentCustWinLoss;
 END;
 
 

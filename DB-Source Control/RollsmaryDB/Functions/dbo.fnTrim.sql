@@ -11,5 +11,4 @@ AS
 BEGIN
 	RETURN LTRIM(RTRIM(@string));
 END
-
 GO

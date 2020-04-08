@@ -122,3 +122,5 @@ BEGIN
 END
 
 GO
+GRANT EXECUTE ON  [apiGet].[UO_GetAgentSavingDetail] TO [ITUserSU]
+GO

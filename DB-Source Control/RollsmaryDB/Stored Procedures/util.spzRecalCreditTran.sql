@@ -45,113 +45,62 @@ BEGIN
 	DECLARE @sIsReCal_MthInterest varchar(1) = 'Y' -- recal 月息, @sStartReCalDate must start at 2017/01/18, otherwise set @sIsReCal_MthInterest to 'N' 
 	--------------------------------------------------------
 	-- Add eCreditTran Init Record 
-	;With cteAllCreditTran AS (
-	   SELECT
-		  ect.RowID, ect.wCompNo, ect.wCageCodeIn, ect.wCurDateTime, ect.wAgentCodeIn, ect.wType, ect.wCreditDay, ect.wCreditAmt, ect.wCapitalAmt,
-		  ect.wMthInterestAmt, ect.wPercent, ect.wGuarantorCodeIn, ect.wCreateDate, ect.wRemark, ect.wUpdBy, ect.wUpdDt, ect.wCreditCapitalAmt, ect.wStatus,
-		  ect.wURemark, ect.wMasterCasinoCreditAmt, ect.wCashLoanAmt, ect.wCreditAmtYellow, ect.wCreditAmtForeign, ect.wCreditYellow_Type, ect.wCreditForeign_Type,
-		  ect.wCreditAmtDiff, ect.wCapitalAmtDiff, ect.wMthInterestAmtDiff, ect.wCreditCapitalAmtDiff, ect.wMasterCasinoCreditAmtDiff, ect.wCashLoanAmtDiff,
-		  ect.wCreditAmtYellowDiff, ect.wCreditAmtForeignDiff, ect.wURemarkDiff, ect.wCreditYellow_TypeDiff, ect.wCreditForeign_TypeDiff, ect.wIOUContractNo,
-		  ect.wAuthBy, ect.wLocationGrp, ect.wCurrCode, ect.wExpiryDateTime, ect.wForeignCapitalAmt, ect.wForeignCapitalAmtDiff, ect.wFxRate, ect.wShareDate,
-		  ect.wCreditExpiryDate, ect.wExtGrpCreditAmt, ect.wExtGrpCreditAmtDiff
-	   FROM dbo.eCreditTran AS ect
-	   UNION ALL
-	   SELECT
-		  vct.RowID, vct.wCompNo, vct.wCageCodeIn, vct.wCurDateTime, vct.wAgentCodeIn, vct.wType, vct.wCreditDay, vct.wCreditAmt, vct.wCapitalAmt,
-		  vct.wMthInterestAmt, vct.wPercent, vct.wGuarantorCodeIn, vct.wCreateDate, vct.wRemark, vct.wUpdBy, vct.wUpdDt, vct.wCreditCapitalAmt, vct.wStatus,
-		  vct.wURemark, vct.wMasterCasinoCreditAmt, vct.wCashLoanAmt, vct.wCreditAmtYellow, vct.wCreditAmtForeign, vct.wCreditYellow_Type, vct.wCreditForeign_Type,
-		  vct.wCreditAmtDiff, vct.wCapitalAmtDiff, vct.wMthInterestAmtDiff, vct.wCreditCapitalAmtDiff, vct.wMasterCasinoCreditAmtDiff, vct.wCashLoanAmtDiff,
-		  vct.wCreditAmtYellowDiff, vct.wCreditAmtForeignDiff, vct.wURemarkDiff, vct.wCreditYellow_TypeDiff, vct.wCreditForeign_TypeDiff, vct.wIOUContractNo,
-		  vct.wAuthBy, vct.wLocationGrp, vct.wCurrCode, vct.wExpiryDateTime, vct.wForeignCapitalAmt, vct.wForeignCapitalAmtDiff, vct.wFxRate, vct.wShareDate,
-		  vct.wCreditExpiryDate, vct.wExtGrpCreditAmt, vct.wExtGrpCreditAmtDiff
-	   FROM arch.vwCreditTran AS vct
-	),
-	cteInitCredit as (
-		SELECT cp.RowID, cp.wCompNo, cp.wCageCodeIn, cp.wCurDateTime, cp.wAgentCodeIn, cp.wType, cp.wCreditDay, cp.wCreditAmt, cp.wCapitalAmt, cp.wMthInterestAmt, cp.wPercent, cp.wGuarantorCodeIn, cp.wCreateDate, cp.wRemark, cp.wUpdBy, cp.wUpdDt, 
-				cp.wCreditCapitalAmt, cp.wStatus, cp.wURemark, cp.wMasterCasinoCreditAmt, cp.wCashLoanAmt, cp.wCreditAmtYellow, cp.wCreditAmtForeign, cp.wCreditYellow_Type, cp.wCreditForeign_Type, cp.wCreditAmtDiff, cp.wCapitalAmtDiff, 
-				cp.wMthInterestAmtDiff, cp.wCreditCapitalAmtDiff, cp.wMasterCasinoCreditAmtDiff, cp.wCashLoanAmtDiff, cp.wCreditAmtYellowDiff, cp.wCreditAmtForeignDiff, cp.wURemarkDiff, cp.wCreditYellow_TypeDiff, cp.wCreditForeign_TypeDiff, 
-				cp.wIOUContractNo, cp.wAuthBy, cp.wLocationGrp, cp.wCurrCode, cp.wExpiryDateTime, cp.wForeignCapitalAmt, cp.wForeignCapitalAmtDiff, cp.wFxRate, cp.wShareDate, cp.wCreditExpiryDate 
+	;With cteInitCredit as (
+		SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wAgentCodeIn, wType, wCreditDay, wCreditAmt, wCapitalAmt, wMthInterestAmt, wPercent, wGuarantorCodeIn, wCreateDate, wRemark, wUpdBy, wUpdDt, 
+				wCreditCapitalAmt, wStatus, wURemark, wMasterCasinoCreditAmt, wCashLoanAmt, wCreditAmtYellow, wCreditAmtForeign, wCreditYellow_Type, wCreditForeign_Type, wCreditAmtDiff, wCapitalAmtDiff, 
+				wMthInterestAmtDiff, wCreditCapitalAmtDiff, wMasterCasinoCreditAmtDiff, wCashLoanAmtDiff, wCreditAmtYellowDiff, wCreditAmtForeignDiff, wURemarkDiff, wCreditYellow_TypeDiff, wCreditForeign_TypeDiff, 
+				wIOUContractNo, wAuthBy, wLocationGrp, wCurrCode, wExpiryDateTime, wForeignCapitalAmt, wForeignCapitalAmtDiff, wFxRate, wShareDate, wCreditExpiryDate 
 		FROM
 			(SELECT *, (ROW_NUMBER() OVER (PARTITION BY cr.wAgentCodeIn, cr.wCurrCode ORDER BY cr.wCurDateTime DESC, cr.RowID DESC)) as wSeqNo  
 				--FROM test.eCreditTrantest cr
-				FROM cteAllCreditTran cr
+				FROM eCreditTran cr
 				WHERE (@pAgentCodeIn='' OR cr.wAgentCodeIn=@pAgentCodeIn)
 					AND CONVERT(DATE, cr.wCurDateTime) <@sStartReCalDate
 			) cp
-		WHERE cp.wSeqNo = 1
+		WHERE wSeqNo = 1
 	)
 	SELECT *,
-		CONVERT(varchar(50), c.wCurDateTime, 121) as wDateKey, CONVERT(bigint, null) as wSortID, null as wCapitalAmtAdj, null as wForeignCapitalAmtAdj, null as wMthInterestAmtAdj, 
+		CONVERT(varchar(50), wCurDateTime, 121) as wDateKey, CONVERT(bigint, null) as wSortID, null as wCapitalAmtAdj, null as wForeignCapitalAmtAdj, null as wMthInterestAmtAdj, 
 		CAST('TEMP_CREDIT_INIT' as varchar(20)) as wRecType, CAST('' as varchar(1)) as wIsAddNew, CAST(null as bigint) as wCreateRID
 	INTO #sCreditTranRec
 	FROM cteInitCredit c
 
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(@sStartReCalDate)
-	
-		DECLARE @sTable VARCHAR(50),
-				@sDateTime VARCHAR(20),
-				@sUseArchCreditTran VARCHAR(1);
-
-		SET @sTable = 'eCreditTran';
-		SET @sDateTime = @sStartReCalDate;
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                    @pDateTime = @sDateTime,	 -- varchar(20)
-							@pUseArch = @sUseArchCreditTran OUTPUT;	--varchar(1)
-
 	-- Add eCreditTran Record to #sCreditTranRec and set (股本, 月息) diff & bal to zero
-	;With cteAllCreditTran AS (
-	   SELECT
-		  RowID, wCompNo, wCageCodeIn, wCurDateTime, wAgentCodeIn, wType, wCreditDay, wCreditAmt, wCapitalAmt, wMthInterestAmt, wPercent, wGuarantorCodeIn,
-		  wCreateDate, wRemark, wUpdBy, wUpdDt, wCreditCapitalAmt, wStatus, wURemark, wMasterCasinoCreditAmt, wCashLoanAmt, wCreditAmtYellow, wCreditAmtForeign,
-		  wCreditYellow_Type, wCreditForeign_Type, wCreditAmtDiff, wCapitalAmtDiff, wMthInterestAmtDiff, wCreditCapitalAmtDiff, wMasterCasinoCreditAmtDiff,
-		  wCashLoanAmtDiff, wCreditAmtYellowDiff, wCreditAmtForeignDiff, wURemarkDiff, wCreditYellow_TypeDiff, wCreditForeign_TypeDiff, wIOUContractNo, wAuthBy,
-		  wLocationGrp, wCurrCode, wExpiryDateTime, wForeignCapitalAmt, wForeignCapitalAmtDiff, wFxRate, wShareDate, wCreditExpiryDate
-	   FROM dbo.eCreditTran AS ect
-	   UNION ALL
-	   SELECT
-		  RowID, wCompNo, wCageCodeIn, wCurDateTime, wAgentCodeIn, wType, wCreditDay, wCreditAmt, wCapitalAmt, wMthInterestAmt, wPercent, wGuarantorCodeIn,
-		  wCreateDate, wRemark, wUpdBy, wUpdDt, wCreditCapitalAmt, wStatus, wURemark, wMasterCasinoCreditAmt, wCashLoanAmt, wCreditAmtYellow, wCreditAmtForeign,
-		  wCreditYellow_Type, wCreditForeign_Type, wCreditAmtDiff, wCapitalAmtDiff, wMthInterestAmtDiff, wCreditCapitalAmtDiff, wMasterCasinoCreditAmtDiff,
-		  wCashLoanAmtDiff, wCreditAmtYellowDiff, wCreditAmtForeignDiff, wURemarkDiff, wCreditYellow_TypeDiff, wCreditForeign_TypeDiff, wIOUContractNo, wAuthBy,
-		  wLocationGrp, wCurrCode, wExpiryDateTime, wForeignCapitalAmt, wForeignCapitalAmtDiff, wFxRate, wShareDate, wCreditExpiryDate
-	   FROM arch.vwCreditTran AS vct WHERE @sUseArchCreditTran = 'Y'
-	)
 	INSERT INTO #sCreditTranRec
-	SELECT c.RowID, c.wCompNo, c.wCageCodeIn, c.wCurDateTime, c.wAgentCodeIn, c.wType, c.wCreditDay, c.wCreditAmt, c.wCapitalAmt, c.wMthInterestAmt, c.wPercent, c.wGuarantorCodeIn, c.wCreateDate, c.wRemark, c.wUpdBy, c.wUpdDt, 
-			c.wCreditCapitalAmt, c.wStatus, c.wURemark, c.wMasterCasinoCreditAmt, c.wCashLoanAmt, c.wCreditAmtYellow, c.wCreditAmtForeign, c.wCreditYellow_Type, c.wCreditForeign_Type, c.wCreditAmtDiff, c.wCapitalAmtDiff, 
-			c.wMthInterestAmtDiff, c.wCreditCapitalAmtDiff, c.wMasterCasinoCreditAmtDiff, c.wCashLoanAmtDiff, c.wCreditAmtYellowDiff, c.wCreditAmtForeignDiff, c.wURemarkDiff, c.wCreditYellow_TypeDiff, c.wCreditForeign_TypeDiff, 
-			c.wIOUContractNo, c.wAuthBy, c.wLocationGrp, c.wCurrCode, c.wExpiryDateTime, c.wForeignCapitalAmt, c.wForeignCapitalAmtDiff, c.wFxRate, c.wShareDate, c.wCreditExpiryDate, 
-			CONVERT(varchar(50), c.wCurDateTime, 121) as wDateKey, CONVERT(bigint, null) as wSortID, null as wCapitalAmtAdj, null as wForeignCapitalAmtAdj, null as wMthInterestAmtAdj, 
+	SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wAgentCodeIn, wType, wCreditDay, wCreditAmt, wCapitalAmt, wMthInterestAmt, wPercent, wGuarantorCodeIn, wCreateDate, wRemark, wUpdBy, wUpdDt, 
+			wCreditCapitalAmt, wStatus, wURemark, wMasterCasinoCreditAmt, wCashLoanAmt, wCreditAmtYellow, wCreditAmtForeign, wCreditYellow_Type, wCreditForeign_Type, wCreditAmtDiff, wCapitalAmtDiff, 
+			wMthInterestAmtDiff, wCreditCapitalAmtDiff, wMasterCasinoCreditAmtDiff, wCashLoanAmtDiff, wCreditAmtYellowDiff, wCreditAmtForeignDiff, wURemarkDiff, wCreditYellow_TypeDiff, wCreditForeign_TypeDiff, 
+			wIOUContractNo, wAuthBy, wLocationGrp, wCurrCode, wExpiryDateTime, wForeignCapitalAmt, wForeignCapitalAmtDiff, wFxRate, wShareDate, wCreditExpiryDate, 
+			CONVERT(varchar(50), wCurDateTime, 121) as wDateKey, CONVERT(bigint, null) as wSortID, null as wCapitalAmtAdj, null as wForeignCapitalAmtAdj, null as wMthInterestAmtAdj, 
 			CAST('TEMP_CREDIT' as varchar(20)) as wRecType, CAST('' as varchar(1)) as wIsAddNew, CAST(null as bigint) as wCreateRID	
 	--FROM test.eCreditTrantest c
-	FROM cteAllCreditTran c
+	FROM eCreditTran c
 	WHERE (@pAgentCodeIn='' OR c.wAgentCodeIn=@pAgentCodeIn)
 		AND CONVERT(DATE, c.wCurDateTime) >=@sStartReCalDate
 
-	UPDATE c SET c.wCreditAmt =ISNULL(c.wCreditAmt,0), c.wCreditCapitalAmt =ISNULL(c.wCreditCapitalAmt,0), c.wMasterCasinoCreditAmt =ISNULL(c.wMasterCasinoCreditAmt,0),
-				c.wCashLoanAmt =ISNULL(c.wCashLoanAmt,0), c.wCreditAmtYellow =ISNULL(c.wCreditAmtYellow,0), c.wCreditAmtForeign =ISNULL(c.wCreditAmtForeign,0),
-				c.wCreditAmtDiff =ISNULL(c.wCreditAmtDiff,0), c.wCreditCapitalAmtDiff =ISNULL(c.wCreditCapitalAmtDiff,0), 
-				c.wMasterCasinoCreditAmtDiff =ISNULL(c.wMasterCasinoCreditAmtDiff,0), c.wCashLoanAmtDiff =ISNULL(c.wCashLoanAmtDiff,0), c.wCreditAmtYellowDiff =ISNULL(c.wCreditAmtYellowDiff,0), 
-				c.wCreditAmtForeignDiff =ISNULL(c.wCreditAmtForeignDiff,0), 
+	UPDATE c SET wCreditAmt =ISNULL(wCreditAmt,0), wCreditCapitalAmt =ISNULL(wCreditCapitalAmt,0), wMasterCasinoCreditAmt =ISNULL(wMasterCasinoCreditAmt,0),
+				wCashLoanAmt =ISNULL(wCashLoanAmt,0), wCreditAmtYellow =ISNULL(wCreditAmtYellow,0), wCreditAmtForeign =ISNULL(wCreditAmtForeign,0),
+				wCreditAmtDiff =ISNULL(wCreditAmtDiff,0), wCreditCapitalAmtDiff =ISNULL(wCreditCapitalAmtDiff,0), 
+				wMasterCasinoCreditAmtDiff =ISNULL(wMasterCasinoCreditAmtDiff,0), wCashLoanAmtDiff =ISNULL(wCashLoanAmtDiff,0), wCreditAmtYellowDiff =ISNULL(wCreditAmtYellowDiff,0), 
+				wCreditAmtForeignDiff =ISNULL(wCreditAmtForeignDiff,0), 
 				-- 股本
-				c.wCapitalAmt = (CASE WHEN c.wRecType ='TEMP_CREDIT_INIT' THEN ISNULL(c.wCapitalAmt,0) ELSE 0 END), 
-				c.wCapitalAmtDiff =0,
-				c.wForeignCapitalAmt =(CASE WHEN c.wRecType ='TEMP_CREDIT_INIT' THEN ISNULL(c.wForeignCapitalAmt,0) ELSE 0 END), 
-				c.wForeignCapitalAmtDiff =0,
+				wCapitalAmt = (CASE WHEN c.wRecType ='TEMP_CREDIT_INIT' THEN ISNULL(wCapitalAmt,0) ELSE 0 END), 
+				wCapitalAmtDiff =0,
+				wForeignCapitalAmt =(CASE WHEN c.wRecType ='TEMP_CREDIT_INIT' THEN ISNULL(wForeignCapitalAmt,0) ELSE 0 END), 
+				wForeignCapitalAmtDiff =0,
 				-- 月息
-				c.wMthInterestAmt =(CASE WHEN @sIsReCal_MthInterest ='Y' THEN
-										(CASE WHEN c.wRecType ='TEMP_CREDIT_INIT' THEN ISNULL(c.wMthInterestAmt,0) ELSE 0 END)
+				wMthInterestAmt =(CASE WHEN @sIsReCal_MthInterest ='Y' THEN
+										(CASE WHEN c.wRecType ='TEMP_CREDIT_INIT' THEN ISNULL(wMthInterestAmt,0) ELSE 0 END)
 								  ELSE
-										ISNULL(c.wMthInterestAmt,0)
+										ISNULL(wMthInterestAmt,0)
 								  END), 
-				c.wMthInterestAmtDiff = (CASE WHEN @sIsReCal_MthInterest ='Y' THEN
+				wMthInterestAmtDiff = (CASE WHEN @sIsReCal_MthInterest ='Y' THEN
 											0
 									   ELSE
-											ISNULL(c.wMthInterestAmtDiff,0)
+											ISNULL(wMthInterestAmtDiff,0)
 									   END),
 				-- 
-				c.wStatus = 'C' 
+				wStatus = 'C' 
 	FROM #sCreditTranRec c
 	WHERE c.wRecType In ('TEMP_CREDIT_INIT', 'TEMP_CREDIT')
 
@@ -159,11 +108,6 @@ BEGIN
 	-- Add eChipTran 股本, 月息 to #sCapitalTranRec
 	-- 月息 need recal start at 20170101, because eCapitalTran missing many 月息單Transaction before
 	-- ** Need util.spzUpdateCapitalTranBBalance to Recal MthInterest 單Balance if wGrpTotAmt Not correct
-	;With cteAllCapitalTran AS (
-	   SELECT wCompNo, wCageCodeIn, wCurDateTime, wAgentCodeIn, wUpdBy, wUpdDt, wCurrCode, wType, wTranType, wAmount FROM dbo.eCapitalTran AS ect
-	   UNION ALL
-	   SELECT wCompNo, wCageCodeIn, wCurDateTime, wAgentCodeIn, wUpdBy, wUpdDt, wCurrCode, wType, wTranType, wAmount FROM arch.vwCapitalTran AS vct
-	)
 	SELECT 
 		max(e.wCompNo) as wCompNo, max(e.wCageCodeIn) as wCageCodeIn, 
 		max(e.wCurDateTime) as wCurDateTime, e.wAgentCodeIn, max(e.wUpdBy) as wUpdBy, max(e.wUpdDt) as wUpdDt,
@@ -184,14 +128,14 @@ BEGIN
 		(ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wCurrCode, max(e.wCurDateTime))) as wTranSortID, 
 		'TEMP_CAPITAL' as wRecType
 	INTO #sCapitalTranRec
-	FROM cteAllCapitalTran e
+	FROM eCapitalTran e
 	WHERE (@pAgentCodeIn='' OR e.wAgentCodeIn=@pAgentCodeIn)
 			AND e.wAmount<>0
 			AND (e.wType In ('S','C') OR 
 					(@sIsReCal_MthInterest ='Y' And e.wType ='M') --And Not (e.wTranType='CS' AND ISNULL(e.wLinkRefNo, '') !=''))
 				)
 			AND CONVERT(DATE, e.wCurDateTime) >=@sStartReCalDate
-	Group by e.wAgentCodeIn, e.wCurrCode, CONVERT(varchar(50), e.wCurDateTime, 121), e.wType
+	Group by e.wAgentCodeIn, e.wCurrCode, CONVERT(varchar(50), wCurDateTime, 121), e.wType
 
 --select * from #sCapitalTranRec where wAgentCodeIn+'_'+wTranCurr+'_'+wDateKey In 
 --	(Select wAgentCodeIn+'_'+wTranCurr+'_'+wDateKey from #sCapitalTranRec Group by wAgentCodeIn, wTranCurr, wDateKey having count(*)>1)
@@ -237,23 +181,23 @@ print 'A'
 			SET @sPrvCheckKey = @sCheckKey;
 		END
 		---
-		UPDATE cap SET	cap.wCreditAmt = IsNULL(cp1.wCreditAmt,0),
-						cap.wCreditCapitalAmt = IsNULL(cp1.wCreditCapitalAmt,0),
-						cap.wMasterCasinoCreditAmt = IsNULL(cp1.wMasterCasinoCreditAmt,0),
-						cap.wCashLoanAmt = IsNULL(cp1.wCashLoanAmt,0),
-						cap.wCreditAmtYellow = IsNULL(cp1.wCreditAmtYellow,0),
-						cap.wCreditAmtForeign = IsNULL(cp1.wCreditAmtForeign,0),
+		UPDATE cap SET	wCreditAmt = IsNULL(cp1.wCreditAmt,0),
+						wCreditCapitalAmt = IsNULL(cp1.wCreditCapitalAmt,0),
+						wMasterCasinoCreditAmt = IsNULL(cp1.wMasterCasinoCreditAmt,0),
+						wCashLoanAmt = IsNULL(cp1.wCashLoanAmt,0),
+						wCreditAmtYellow = IsNULL(cp1.wCreditAmtYellow,0),
+						wCreditAmtForeign = IsNULL(cp1.wCreditAmtForeign,0),
 						---
-						cap.wMthInterestAmt = (CASE WHEN @sIsReCal_MthInterest ='Y' THEN cap.wMthInterestAmt ELSE cp1.wMthInterestAmt END),
+						wMthInterestAmt = (CASE WHEN @sIsReCal_MthInterest ='Y' THEN cap.wMthInterestAmt ELSE cp1.wMthInterestAmt END),
 						---
-						cap.wCreditDay = IsNULL(cp1.wCreditDay,0), 
-						cap.wPercent = IsNULL(cp1.wPercent,0), 
-						cap.wGuarantorCodeIn = IsNULL(cp1.wGuarantorCodeIn, ''), 
-						cap.wCreditYellow_Type = IsNULL(cp1.wCreditYellow_Type, ''),  
-						cap.wCreditForeign_Type = IsNULL(cp1.wCreditForeign_Type, ''),  
-						cap.wIOUContractNo = IsNULL(cp1.wIOUContractNo, ''),   
-						cap.wShareDate = cp1.wShareDate, 
-						cap.wCreditExpiryDate = cp1.wCreditExpiryDate
+						wCreditDay = IsNULL(cp1.wCreditDay,0), 
+						wPercent = IsNULL(cp1.wPercent,0), 
+						wGuarantorCodeIn = IsNULL(cp1.wGuarantorCodeIn, ''), 
+						wCreditYellow_Type = IsNULL(cp1.wCreditYellow_Type, ''),  
+						wCreditForeign_Type = IsNULL(cp1.wCreditForeign_Type, ''),  
+						wIOUContractNo = IsNULL(cp1.wIOUContractNo, ''),   
+						wShareDate = cp1.wShareDate, 
+						wCreditExpiryDate = cp1.wCreditExpiryDate
 						--- If DateKey already exist, current record's DateKey Add 1 millsecond
 						--wCurDateTime = (CASE WHEN cap.wDateKey=cp1.wDateKey THEN DATEADD(millisecond, 1, cap.wCurDateTime) ELSE cap.wCurDateTime END),
 						--wDateKey = (CASE WHEN cap.wDateKey=cp1.wDateKey THEN CONVERT(varchar(50), DATEADD(millisecond, 1, cap.wCurDateTime), 121) ELSE cap.wDateKey END)
@@ -265,7 +209,7 @@ print 'A'
 				 FROM #sCreditTranRec cr
 				 WHERE cr.wAgentCodeIn = @sTranAgentCodeIn AND cr.wCurrCode= @sTranCurrCode AND cr.wDateKey <= @sTranDateKey AND cr.wRecType IN ('TEMP_CREDIT_INIT', 'TEMP_CREDIT')
 				) cp
-			 WHERE cp.wSeqNo = 1
+			 WHERE wSeqNo = 1
 			) cp1 on 1=1
 		WHERE cap.wTranSortID = @sLoopStart
 		---
@@ -295,10 +239,10 @@ print 'A'
 --	where c.wAgentCodeIn='1000010180'
 --	order by c.wCurDateTime
 
-	UPDATE c SET c.wCapitalAmt = s.wCapitalAmt, c.wForeignCapitalAmt = s.wForeignCapitalAmt, 
-					c.wMthInterestAmt = (CASE WHEN @sIsReCal_MthInterest ='Y' THEN s.wMthInterestAmt ELSE c.wMthInterestAmt END),
-					c.wCapitalAmtAdj = s.wCapitalAmtAdj, c.wForeignCapitalAmtAdj = s.wForeignCapitalAmtAdj, 
-					c.wMthInterestAmtAdj = (CASE WHEN @sIsReCal_MthInterest ='Y' THEN s.wMthInterestAmtAdj ELSE c.wMthInterestAmtAdj END)
+	UPDATE c SET wCapitalAmt = s.wCapitalAmt, wForeignCapitalAmt = s.wForeignCapitalAmt, 
+					wMthInterestAmt = (CASE WHEN @sIsReCal_MthInterest ='Y' THEN s.wMthInterestAmt ELSE c.wMthInterestAmt END),
+					wCapitalAmtAdj = s.wCapitalAmtAdj, wForeignCapitalAmtAdj = s.wForeignCapitalAmtAdj, 
+					wMthInterestAmtAdj = (CASE WHEN @sIsReCal_MthInterest ='Y' THEN s.wMthInterestAmtAdj ELSE c.wMthInterestAmtAdj END)
 	FROM #sCreditTranRec c
 	INNER JOIN #sCapitalTranRec s on s.wAgentCodeIn=c.wAgentCodeIn And s.wTranCurr=c.wCurrCode AND s.wDateKey=c.wDateKey
 
@@ -332,7 +276,7 @@ print 'A'
 		SELECT wAgentCodeIn, wCurrCode, wDateKey, RowID, (ROW_NUMBER() OVER (ORDER BY wAgentCodeIn, wCurrCode, wDateKey, RowID)) as wSortID
 		FROM #sCreditTranRec
 	)
-	UPDATE c SET c.wSortID=cr.wSortID
+	UPDATE c SET wSortID=cr.wSortID
 	FROM #sCreditTranRec c
 	INNER JOIN cteCreditRec cr on cr.wAgentCodeIn=c.wAgentCodeIn AND cr.wCurrCode=c.wCurrCode AND cr.wDateKey=c.wDateKey AND cr.RowID=c.RowID
 
@@ -395,16 +339,16 @@ print 'A'
 				 ) BEGIN
 --print 	'Update'				
 				-- Mark Delete Current Record And Update Next Record
-				UPDATE c SET c.wRecType = 'TEMP_CAPITAL_DEL'
+				UPDATE c SET wRecType = 'TEMP_CAPITAL_DEL'
 				FROM #sCreditTranRec c
-				WHERE c.wSortID = @sTranSortID
+				WHERE wSortID = @sTranSortID
 
-				UPDATE c SET c.wCapitalAmt = @sCapitalAmtBal, c.wForeignCapitalAmt = @sForeignCapitalAmtBal, 
-					c.wMthInterestAmt = (CASE WHEN @sIsReCal_MthInterest ='Y' THEN @sMthInterestAmtBal ELSE c.wMthInterestAmt END),
-					c.wCapitalAmtAdj = @sTranCapitalAmtAdj, c.wForeignCapitalAmtAdj = @sTranForeignCapitalAmtAdj, 
-					c.wMthInterestAmtAdj = (CASE WHEN @sIsReCal_MthInterest ='Y' THEN @sTranMthInterestAmtAdj ELSE c.wMthInterestAmtAdj END)
+				UPDATE c SET wCapitalAmt = @sCapitalAmtBal, wForeignCapitalAmt = @sForeignCapitalAmtBal, 
+					wMthInterestAmt = (CASE WHEN @sIsReCal_MthInterest ='Y' THEN @sMthInterestAmtBal ELSE c.wMthInterestAmt END),
+					wCapitalAmtAdj = @sTranCapitalAmtAdj, wForeignCapitalAmtAdj = @sTranForeignCapitalAmtAdj, 
+					wMthInterestAmtAdj = (CASE WHEN @sIsReCal_MthInterest ='Y' THEN @sTranMthInterestAmtAdj ELSE c.wMthInterestAmtAdj END)
 				FROM #sCreditTranRec c
-				WHERE c.wSortID = @sNextSortID
+				WHERE wSortID = @sNextSortID
 			END
 		---
 nextMergeRecord:
@@ -420,20 +364,20 @@ nextMergeRecord:
 		SELECT wAgentCodeIn, wCurrCode, wDateKey, RowID, (ROW_NUMBER() OVER (ORDER BY wAgentCodeIn, wCurrCode, wDateKey, RowID)) as wSortID
 		FROM #sCreditTranRec
 	)
-	UPDATE c SET c.wSortID=cr.wSortID
+	UPDATE c SET wSortID=cr.wSortID
 	FROM #sCreditTranRec c
 	INNER JOIN cteCreditRec cr on cr.wAgentCodeIn=c.wAgentCodeIn AND cr.wCurrCode=c.wCurrCode AND cr.wDateKey=c.wDateKey AND cr.RowID=c.RowID
 
 	-- find last record and update status to 'O'	
-	UPDATE c SET c.wStatus='O'
+	UPDATE c SET wStatus='O'
 	FROM #sCreditTranRec c
 	INNER JOIN
 		(SELECT * 
 			 FROM
-				(SELECT cr.wAgentCodeIn, cr.wCurrCode, cr.wDateKey, cr.RowID, (ROW_NUMBER() OVER (PARTITION BY cr.wAgentCodeIn, cr.wCurrCode ORDER BY cr.wDateKey DESC, cr.RowID DESC)) as wSeqNo  
+				(SELECT cr.wAgentCodeIn, cr.wCurrCode, cr.wDateKey, cr.RowID, (ROW_NUMBER() OVER (PARTITION BY wAgentCodeIn, wCurrCode ORDER BY cr.wDateKey DESC, cr.RowID DESC)) as wSeqNo  
 				 FROM #sCreditTranRec cr				 
 				) cp
-			 WHERE cp.wSeqNo = 1
+			 WHERE wSeqNo = 1
 		) cp1 on c.wAgentCodeIn = cp1.wAgentCodeIn AND c.wCurrCode = cp1.wCurrCode AND c.wDateKey = cp1.wDateKey AND c.RowID = cp1.RowID
 
 --select * FROM #sCreditTranRec c WHERE c.wRecType In ('TEMP_CREDIT_INIT','TEMP_CREDIT','TEMP_CAPITAL') and c.wAgentCodeIn='1000020342'
@@ -537,21 +481,21 @@ print 'B'
 			SET @sTranCreditAmtYellowAdj = @sCreditAmtYellowBal- @sPrevCreditAmtYellowBal;
 			SET @sTranCreditAmtForeignAdj = @sCreditAmtForeignBal- @sPrevCreditAmtForeignBal;
 			---
-			UPDATE cap SET	cap.wCapitalAmt = @sCapitalAmtBal,						
-							cap.wForeignCapitalAmt = @sForeignCapitalAmtBal,
-							cap.wMthInterestAmt = (CASE WHEN @sIsReCal_MthInterest = 'Y' THEN @sMthInterestAmtBal ELSE cap.wMthInterestAmt END),						
-							cap.wCapitalAmtDiff = @sTranCapitalAmtAdj,						
-							cap.wForeignCapitalAmtDiff = @sTranForeignCapitalAmtAdj,
-							cap.wMthInterestAmtDiff = @sTranMthInterestAmtAdj,
+			UPDATE cap SET	wCapitalAmt = @sCapitalAmtBal,						
+							wForeignCapitalAmt = @sForeignCapitalAmtBal,
+							wMthInterestAmt = (CASE WHEN @sIsReCal_MthInterest = 'Y' THEN @sMthInterestAmtBal ELSE cap.wMthInterestAmt END),						
+							wCapitalAmtDiff = @sTranCapitalAmtAdj,						
+							wForeignCapitalAmtDiff = @sTranForeignCapitalAmtAdj,
+							wMthInterestAmtDiff = @sTranMthInterestAmtAdj,
 							---
-							cap.wCreditAmtDiff = @sTranCreditAmtAdj,
-							cap.wCreditCapitalAmtDiff = @sTranCreditCapitalAmtAdj,
-							cap.wMasterCasinoCreditAmtDiff = @sTranMasterCasinoCreditAmtAdj,
-							cap.wCashLoanAmtDiff = @sTranCashLoanAmtAdj,
-							cap.wCreditAmtYellowDiff = @sTranCreditAmtYellowAdj,
-							cap.wCreditAmtForeignDiff = @sTranCreditAmtForeignAdj,
+							wCreditAmtDiff = @sTranCreditAmtAdj,
+							wCreditCapitalAmtDiff = @sTranCreditCapitalAmtAdj,
+							wMasterCasinoCreditAmtDiff = @sTranMasterCasinoCreditAmtAdj,
+							wCashLoanAmtDiff = @sTranCashLoanAmtAdj,
+							wCreditAmtYellowDiff = @sTranCreditAmtYellowAdj,
+							wCreditAmtForeignDiff = @sTranCreditAmtForeignAdj,
 							---
-							cap.wShareDate = @sShareDate
+							wShareDate = @sShareDate
 			FROM #sCreditTranRec cap
 			WHERE cap.wSortID = @sLoopStart		
 		END 
@@ -579,7 +523,7 @@ print 'B'
 	IF @pIsUpdate = 'N' BEGIN
 		SELECT --*,c.RowID
 				'#sCreditTranRec',
-				c.wSortID, c.RowID, c.wAgentCodeIn, c.wCurrCode, c.wStatus, c.wShareDate, c.wRecType, c.wCurDateTime,
+				c.wSortID, c.RowID, c.wAgentCodeIn, c.wCurrCode, c.wStatus, c.wShareDate, c.wRecType, c.wCurDatetime,
 				c.wCapitalAmt, c.wForeignCapitalAmt, c.wMthInterestAmt, c.wCapitalAmtDiff, c.wForeignCapitalAmtDiff, c.wMthInterestAmtDiff,
 				c.wCreditAmt, c.wCreditCapitalAmt, c.wMasterCasinoCreditAmt, c.wCreditAmtDiff, c.wCreditCapitalAmtDiff, c.wMasterCasinoCreditAmtDiff,
 				c.wCashLoanAmt, c.wCreditAmtYellow, c.wCreditAmtForeign, c.wCashLoanAmtDiff, c.wCreditAmtYellowDiff, c.wCreditAmtForeignDiff,
@@ -590,23 +534,10 @@ print 'B'
 				AND (@pAgentCodeIn='' OR c.wAgentCodeIn=@pAgentCodeIn)
 		ORDER BY c.wAgentCodeIn, c.wCurrCode, c.wSortID
 
-		;With cteAllCreditTran AS (
-		  SELECT
-			 RowID, wCapitalAmt, wCreditCapitalAmt, wMthInterestAmt, wCreditAmt, wCashLoanAmt, wCreditAmtYellow, wMasterCasinoCreditAmt, wCreditAmtForeign,
-			 wCapitalAmtDiff, wForeignCapitalAmtDiff, wMthInterestAmtDiff, wCreditAmtDiff, wCreditCapitalAmtDiff, wCashLoanAmtDiff, wCreditAmtYellowDiff,
-			 wMasterCasinoCreditAmtDiff, wCreditAmtForeignDiff, wStatus, wShareDate, wForeignCapitalAmt, wAgentCodeIn
-		  FROM dbo.eCreditTran AS ect
-		  UNION ALL
-		  SELECT
-			 RowID, wCapitalAmt, wCreditCapitalAmt, wMthInterestAmt, wCreditAmt, wCashLoanAmt, wCreditAmtYellow, wMasterCasinoCreditAmt, wCreditAmtForeign,
-			 wCapitalAmtDiff, wForeignCapitalAmtDiff, wMthInterestAmtDiff, wCreditAmtDiff, wCreditCapitalAmtDiff, wCashLoanAmtDiff, wCreditAmtYellowDiff,
-			 wMasterCasinoCreditAmtDiff, wCreditAmtForeignDiff, wStatus, wShareDate, wForeignCapitalAmt, wAgentCodeIn
-		  FROM arch.vwCreditTran AS vct WHERE @sUseArchCreditTran = 'Y'
-		)
-		SELECT 'FINAL', c.RowID, c.wAgentCodeIn, c.wCurrCode, c.wCurDateTime,
+		SELECT 'FINAL', c.RowID, c.wAgentCodeIn, c.wCurrCode, c.wCurDatetime,
 				---
 				(CASE WHEN ISNULL(ct.RowID,0) = 0 THEN '||NEW'
-					  WHEN (ISNULL(c.wCapitalAmt,0) <> ISNULL(ct.wCapitalAmt,0) Or ISNULL(c.wForeignCapitalAmt,0) <> ISNULL(ct.wCapitalAmt,0) Or ISNULL(c.wMthInterestAmt,0) <> ISNULL(ct.wMthInterestAmt,0) Or
+					  WHEN (ISNULL(c.wCapitalAmt,0) <> ISNULL(ct.wCapitalAmt,0) Or ISNULL(c.wForeignCapitalAmt,0) <> ISNULL(ct.wForeignCapitalAmt,0) Or ISNULL(c.wMthInterestAmt,0) <> ISNULL(ct.wMthInterestAmt,0) Or
 							ISNULL(c.wCreditAmt,0) <> ISNULL(ct.wCreditAmt,0) Or ISNULL(c.wCreditCapitalAmt,0) <> ISNULL(ct.wCreditCapitalAmt,0) Or ISNULL(c.wMasterCasinoCreditAmt,0) <> ISNULL(ct.wMasterCasinoCreditAmt,0) Or
 							ISNULL(c.wCashLoanAmt,0) <> ISNULL(ct.wCashLoanAmt,0) Or ISNULL(c.wCreditAmtYellow,0) <> ISNULL(ct.wCreditAmtYellow,0) Or ISNULL(c.wCreditAmtForeign,0) <> ISNULL(ct.wCreditAmtForeign,0) Or 	
 							ISNULL(c.wCapitalAmtDiff,0) <> ISNULL(ct.wCapitalAmtDiff,0) Or ISNULL(c.wForeignCapitalAmtDiff,0) <> ISNULL(ct.wForeignCapitalAmtDiff,0) Or ISNULL(c.wMthInterestAmtDiff,0) <> ISNULL(ct.wMthInterestAmtDiff,0) Or
@@ -628,7 +559,7 @@ print 'B'
 				c.wCashLoanAmt, c.wCreditAmtYellow, c.wCreditAmtForeign, c.wCashLoanAmtDiff, c.wCreditAmtYellowDiff, c.wCreditAmtForeignDiff,
 				c.wStatus, c.wShareDate
 		FROM #sCreditTranRec c
-		LEFT JOIN cteAllCreditTran ct on ct.RowID = c.RowID
+		LEFT JOIN eCreditTran ct on ct.RowID = c.RowID
 		--LEFT JOIN test.eCreditTrantest ct on ct.RowID = c.RowID
 		WHERE (@pAgentCodeIn='' OR ct.wAgentCodeIn=@pAgentCodeIn)
 				--c.wAgentCodeIn='1000031352'
@@ -659,26 +590,26 @@ print 'B'
 
 			-- Update Current Record
 			UPDATE c SET					  
-					  c.wCreditAmt = ct.wCreditAmt
-					  ,c.wCapitalAmt = ct.wCapitalAmt
-					  ,c.wMthInterestAmt = ct.wMthInterestAmt
-					  ,c.wCreditCapitalAmt = ct.wCreditCapitalAmt
-					  ,c.wStatus = ct.wStatus
-					  ,c.wMasterCasinoCreditAmt = ct.wMasterCasinoCreditAmt
-					  ,c.wCashLoanAmt = ct.wCashLoanAmt
-					  ,c.wCreditAmtYellow = ct.wCreditAmtYellow
-					  ,c.wCreditAmtForeign = ct.wCreditAmtForeign
-					  ,c.wCreditAmtDiff = ct.wCreditAmtDiff
-					  ,c.wCapitalAmtDiff = ct.wCapitalAmtDiff
-					  ,c.wMthInterestAmtDiff = ct.wMthInterestAmtDiff
-					  ,c.wCreditCapitalAmtDiff = ct.wCreditCapitalAmtDiff
-					  ,c.wMasterCasinoCreditAmtDiff = ct.wMasterCasinoCreditAmtDiff
-					  ,c.wCashLoanAmtDiff = ct.wCashLoanAmtDiff
-					  ,c.wCreditAmtYellowDiff = ct.wCreditAmtYellowDiff
-					  ,c.wCreditAmtForeignDiff = ct.wCreditAmtForeignDiff
-					  ,c.wForeignCapitalAmt = ct.wForeignCapitalAmt
-					  ,c.wForeignCapitalAmtDiff = ct.wForeignCapitalAmtDiff
-					  ,c.wShareDate = ct.wShareDate
+					  [wCreditAmt] = ct.wCreditAmt
+					  ,[wCapitalAmt] = ct.wCapitalAmt
+					  ,[wMthInterestAmt] = ct.wMthInterestAmt
+					  ,[wCreditCapitalAmt] = ct.wCreditCapitalAmt
+					  ,[wStatus] = ct.wStatus
+					  ,[wMasterCasinoCreditAmt] = ct.wMasterCasinoCreditAmt
+					  ,[wCashLoanAmt] = ct.wCashLoanAmt
+					  ,[wCreditAmtYellow] = ct.wCreditAmtYellow
+					  ,[wCreditAmtForeign] = ct.wCreditAmtForeign
+					  ,[wCreditAmtDiff] = ct.wCreditAmtDiff
+					  ,[wCapitalAmtDiff] = ct.wCapitalAmtDiff
+					  ,[wMthInterestAmtDiff] = ct.wMthInterestAmtDiff
+					  ,[wCreditCapitalAmtDiff] = ct.wCreditCapitalAmtDiff
+					  ,[wMasterCasinoCreditAmtDiff] = ct.wMasterCasinoCreditAmtDiff
+					  ,[wCashLoanAmtDiff] = ct.wCashLoanAmtDiff
+					  ,[wCreditAmtYellowDiff] = ct.wCreditAmtYellowDiff
+					  ,[wCreditAmtForeignDiff] = ct.wCreditAmtForeignDiff
+					  ,[wForeignCapitalAmt] = ct.wForeignCapitalAmt
+					  ,[wForeignCapitalAmtDiff] = ct.wForeignCapitalAmtDiff
+					  ,[wShareDate] = ct.wShareDate
 					  --,[wUpdateMode] = 'UPDATE'
 					  ----------------------
   					  -- [RowID] = ct.RowID
@@ -709,7 +640,7 @@ print 'B'
 					  --,[wCreditExpiryDate] = ct.wCreditExpiryDate
 					  --,[wUpdDt] = @sUpdDt
 			--FROM [test].[eCreditTrantest] c
-			FROM dbo.eCreditTran c
+			FROM eCreditTran c
 			INNER JOIN #sCreditTranRec ct on ct.RowID = c.RowID
 			WHERE ct.RowID != 0 
 				AND
@@ -732,7 +663,7 @@ print @sRecCount
 			SET @sStartRID = @sRID - (@sRecCount)
 print @sRID
 print @sStartRID
-			INSERT  INTO dbo.eCreditTran
+			INSERT  INTO eCreditTran
 			--INSERT  INTO [test].[eCreditTrantest] 
 											 ( [RowID], [wCompNo], [wCageCodeIn],
 											   [wCurDateTime], [wAgentCodeIn], [wType],
@@ -759,22 +690,22 @@ print @sStartRID
 											   --,[wUpdateMode] 											   
 											   )
 					SELECT  @sStartRID + (ROW_NUMBER() OVER (ORDER BY ct.wCurDateTime)) as RowID, 
-							ct.wCompNo, ct.wCageCodeIn, ct.wCurDateTime,
-							ct.wAgentCodeIn, ct.wType, ct.wCreditDay, ct.wCreditAmt,
-							ct.wCapitalAmt, ct.wMthInterestAmt, ct.wPercent,
-							ct.wGuarantorCodeIn, ct.wCreateDate, ct.wRemark, ct.wUpdBy,
-							ct.wUpdDt, ct.wCreditCapitalAmt, ct.wStatus, ct.wURemark,
-							ct.wMasterCasinoCreditAmt, ct.wCashLoanAmt, ct.wCreditAmtYellow,
-							ct.wCreditAmtForeign, ct.wCreditYellow_Type,
-							ct.wCreditForeign_Type, ct.wCreditAmtDiff, ct.wCapitalAmtDiff,
-							ct.wMthInterestAmtDiff, ct.wCreditCapitalAmtDiff,
-							ct.wMasterCasinoCreditAmtDiff, ct.wCashLoanAmtDiff,
-							ct.wCreditAmtYellowDiff, ct.wCreditAmtForeignDiff,
-							ct.wURemarkDiff, ct.wCreditYellow_TypeDiff,
-							ct.wCreditForeign_TypeDiff, ct.wIOUContractNo, ct.wAuthBy,
-							ct.wLocationGrp, ct.wCurrCode, ct.wExpiryDateTime,
-							ct.wForeignCapitalAmt, ct.wForeignCapitalAmtDiff, ct.wFxRate,
-							ct.wShareDate, ct.wCreditExpiryDate
+							[wCompNo], [wCageCodeIn], [wCurDateTime],
+							[wAgentCodeIn], [wType], [wCreditDay], [wCreditAmt],
+							[wCapitalAmt], [wMthInterestAmt], [wPercent],
+							[wGuarantorCodeIn], [wCreateDate], [wRemark], [wUpdBy],
+							[wUpdDt], [wCreditCapitalAmt], [wStatus], [wURemark],
+							[wMasterCasinoCreditAmt], [wCashLoanAmt], [wCreditAmtYellow],
+							[wCreditAmtForeign], [wCreditYellow_Type],
+							[wCreditForeign_Type], [wCreditAmtDiff], [wCapitalAmtDiff],
+							[wMthInterestAmtDiff], [wCreditCapitalAmtDiff],
+							[wMasterCasinoCreditAmtDiff], [wCashLoanAmtDiff],
+							[wCreditAmtYellowDiff], [wCreditAmtForeignDiff],
+							[wURemarkDiff], [wCreditYellow_TypeDiff],
+							[wCreditForeign_TypeDiff], [wIOUContractNo], [wAuthBy],
+							[wLocationGrp], [wCurrCode], [wExpiryDateTime],
+							[wForeignCapitalAmt], [wForeignCapitalAmtDiff], [wFxRate],
+							[wShareDate], [wCreditExpiryDate]
 							--, 'NEW'
 					FROM #sCreditTranRec ct
 					WHERE ct.RowID = 0 And ct.wRecType In ('TEMP_CREDIT','TEMP_CAPITAL');
@@ -1009,6 +940,5 @@ END
 	------------------
 	-- Compare test.eCreditTranTest With eCreditTran And Update Data (wUpdateMode In ('update', 'new'))
 */
-
 
 GO

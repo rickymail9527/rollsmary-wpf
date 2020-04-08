@@ -3,7 +3,7 @@ CREATE TABLE [dbo].[eOperateTran]
 [RowID] [bigint] NOT NULL IDENTITY(1, 1),
 [wCompNo] [int] NOT NULL,
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eOperateT__wCurD__70148828] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eOperateT__wCurD__69292A25] DEFAULT ([dbo].[fnUTC8Now]()),
 [wDate] [date] NOT NULL,
 [wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -13,28 +13,28 @@ CREATE TABLE [dbo].[eOperateTran]
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCustomerRID] [bigint] NULL,
 [wCompCommRate] [numeric] (18, 4) NULL,
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eOperateT__wStat__05B12591] DEFAULT ('O'),
-[wStatusSMS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__tmp_ms_xx__wStat__759097B8] DEFAULT (''),
-[wMutiplyPercentage] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eOperateT__wMuti__4CE05A84] DEFAULT ((0)),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eOperateT__wStat__6A1D4E5E] DEFAULT ('O'),
+[wStatusSMS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eOperateT__wStat__6B117297] DEFAULT (''),
+[wMutiplyPercentage] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eOperateT__wMuti__6C0596D0] DEFAULT ((0)),
 [wCapitalHKD] [numeric] (18, 4) NULL,
 [wRollingHKD] [numeric] (18, 4) NULL,
 [wWinLossHKD] [numeric] (18, 4) NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eOperateT__wUpdD__7108AC61] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eOperateT__wUpdD__6CF9BB09] DEFAULT ([dbo].[fnUTC8Now]()),
 [wStartDate] [date] NULL,
 [wEndDate] [date] NULL,
 [wLastSeqNo] [int] NULL,
-[wCustCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eOperateT__wCust__29BA4734] DEFAULT (''),
-[wIsMainIntroduce] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eOperateT__wIsMa__3B6EE31B] DEFAULT ('Y'),
-[wIsAllowSubmitRatio] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eOperateT__wIsAl__6DFB2E3F] DEFAULT ('N'),
+[wCustCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eOperateT__wCust__6DEDDF42] DEFAULT (''),
+[wIsMainIntroduce] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eOperateT__wIsMa__6EE2037B] DEFAULT ('Y'),
+[wIsAllowSubmitRatio] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eOperateT__wIsAl__6FD627B4] DEFAULT ('N'),
 [wLastSubmitRatioDt] [datetime2] NULL,
-[wOccupiedPercentage] [numeric] (18, 4) NULL CONSTRAINT [DF__eOperateT__wOccu__69367922] DEFAULT ((0)),
+[wOccupiedPercentage] [numeric] (18, 4) NULL CONSTRAINT [DF__eOperateT__wOccu__70CA4BED] DEFAULT ((0)),
 [wNotifiedComp] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wRefNoOutside] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eOperateT__wRefR__53315E13] DEFAULT (''),
-[wMultiplyOutside] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eOperateT__wMult__529933DA] DEFAULT ((0)),
-[wCompGroup] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eOperateT__wComp__7739B45F] DEFAULT (''),
-[wIsBPlayCutOff] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eOperateT__wIsBP__54817C4C] DEFAULT ('N')
-) ON [PRIMARY]
+[wRefNoOutside] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eOperateT__wRefN__71BE7026] DEFAULT (''),
+[wMultiplyOutside] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eOperateT__wMult__72B2945F] DEFAULT ((0)),
+[wCompGroup] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eOperateT__wComp__73A6B898] DEFAULT (''),
+[wIsBPlayCutOff] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eOperateT__wIsBP__749ADCD1] DEFAULT ('N')
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
@@ -118,5 +118,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[eOperateTran] ADD CONSTRAINT [eOperateTran_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+ALTER TABLE [dbo].[eOperateTran] ADD CONSTRAINT [eOperateTran_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO

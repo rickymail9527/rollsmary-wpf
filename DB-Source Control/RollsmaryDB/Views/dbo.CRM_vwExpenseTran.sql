@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE VIEW [dbo].[CRM_vwExpenseTran]
+CREATE View [dbo].[CRM_vwExpenseTran]
 AS
 SELECT 
 	TOP 10000
@@ -12,8 +12,6 @@ FROM
 	eExpTran et
 LEFT JOIN
 	mAgent a ON et.wAgentCodeIn = a.wAgentCodeIn AND a.wAgentCode LIKE 'B%'
-
-
 
 
 GO

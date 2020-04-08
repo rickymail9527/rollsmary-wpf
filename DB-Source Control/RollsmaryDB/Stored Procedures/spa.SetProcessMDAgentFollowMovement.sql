@@ -44,17 +44,11 @@ BEGIN
 	   @pApproveStatus	CHAR(1),
 	   @pUpdDt		DATETIME2(7),
 	   @pUpdBy		BIGINT,
-	   @pRecordState	VARCHAR(1),
-	   @pIsSyncToSUNPBX BIT =0,
-	   @pAgentCodeIn VARCHAR(14)='';
+	   @pRecordState	VARCHAR(1);
 
     DECLARE @rtnRidTable AS TABLE (RowID BIGINT);
 
 	DECLARE @sIntroduceFollowStaff TABLE(
-		wAgentCodeIn VARCHAR(14)
-	)
-
-	DECLARE @sAgentCodeInSyncToSUNPBX TABLE(
 		wAgentCodeIn VARCHAR(14)
 	)
 
@@ -179,6 +173,7 @@ BEGIN
 		  VALUES (
 				   @pRowID, ISNULL(@pCreateDate, GETDATE()), ISNULL(@pCreateBy, @pUpdBy), @pStatus, @pApproveStatus, NULL, NULL, NULL, @sNow, @pUpdBy
 			    );
+
 	   END;
 	   ELSE IF @pRecordState = 'U'
 	   BEGIN
@@ -237,11 +232,12 @@ BEGIN
 				    @sTeamRid_org = wTeamRid_org,
 				    @sUsrRid_org = wUsrRid_org,
 				    @sTeamRid = wTeamRid,
-				    @sUsrRid = wUsrRid				
+				    @sUsrRid = wUsrRid
 				FROM #sDs_MovementDtl
 				WHERE wRowNum = @sLoopStart;
 
 				SET @sHdrRowID = 0;
+
 				--IF (ISNULL(@sAgentFollowDtlRid, 0) = 0)
 				--   OR ISNULL(@sTeamRid, 0) <> ISNULL(@sTeamRid_org, 0)
 				BEGIN
@@ -353,12 +349,6 @@ BEGIN
 						  dtl.wIsCommNew
 					   FROM #sDs_MovementDtl AS dtl
 					   WHERE dtl.wRowNum = @sLoopStart;
-
-
-					  INSERT INTO @sAgentCodeInSyncToSUNPBX (wAgentCodeIn) 
-					  VALUES (@sAgentCodeIn);
-					  SET @pIsSyncToSUNPBX =1;					
-
 				    END;
 
 				-- --Check一下是否要新增mAgentFollow
@@ -423,11 +413,8 @@ BEGIN
 					   dtl.wIsCommNew
 				    FROM #sDs_MovementDtl AS dtl
 				    WHERE dtl.wRowNum = @sLoopStart;
-					
-					 INSERT INTO @sAgentCodeInSyncToSUNPBX (wAgentCodeIn) 
-					  VALUES (@sAgentCodeIn);
-					  SET @pIsSyncToSUNPBX =1;					
-				
+
+				    PRINT ('');
 				END;
 				--eAgentFollowMovement->改了
 
@@ -473,29 +460,42 @@ BEGIN
 
 			 SET @sStartRID = @pReturnRID - @sRecCount;
 
-			 INSERT INTO dbo.eQueProcs (	 RowID,
-									 wCompNo,
-									 wProcsType,
-									 wSpName,
-									 wSpParam,
-									 wStatus,
-									 wCrtDt,
-									 wCrtBy,
-									 wUpdDt,
-									 wUpdBy
-								  )
-			 SELECT
-				@sStartRID + sdmd.wRowNum,
-				@pMainCompNo,
-				'MDAGENTMDFOLLOWMOVEMENT',
-				'spq.GetSMSMDAgentFollowMovementDtl',
-				'@pRowID=''' + CAST(sdmd.RowID AS VARCHAR(14)) + '''',
-				'O',
-				@sNow,
-				@pUpdBy,
-				@sNow,
-				@pUpdBy
-			 FROM #sDs_MovementDtl AS sdmd;
+				INSERT INTO dbo.eQueProcs
+				(
+					RowID,
+					wCompNo,
+					wProcsType,
+					wSpName,
+					wSpParam,
+					wStatus,
+					wCrtDt,
+					wCrtBy,
+					wUpdDt,
+					wUpdBy
+				)
+				SELECT @sStartRID + sdmd.wRowNum,
+					   @pMainCompNo,
+					   'MDAGENTMDFOLLOWMOVEMENT',
+					   'spq.GetSMSMDAgentFollowMovementDtl',
+					   '@pRowID=''' + CAST(sdmd.RowID AS VARCHAR(14)) + '''',
+					   'O',
+					   @sNow,
+					   @pUpdBy,
+					   @sNow,
+					   @pUpdBy
+				FROM #sDs_MovementDtl     AS sdmd
+				LEFT JOIN dbo.mTeam       AS newt
+					ON newt.RowId = sdmd.wTeamRid
+					   AND newt.wStatus = 'A'
+				LEFT JOIN dbo.mDepartment AS newd
+					ON newd.RowID = newt.wDeptRID
+				LEFT JOIN dbo.mTeam       AS oldt
+					ON oldt.RowId = sdmd.wTeamRid_org
+					   AND oldt.wStatus = 'A'
+				LEFT JOIN dbo.mDepartment AS oldd
+					ON oldd.RowID = oldt.wDeptRID
+				WHERE ISNULL(newd.wCode, '') = 'DEVELOP'
+					  OR ISNULL(oldd.wCode, '') = 'DEVELOP';
 		  END;
 
 	   END;
@@ -543,30 +543,11 @@ BEGIN
 		  END;
 	   END;
 
-	    IF @pIsSyncToSUNPBX =1
-		BEGIN							
-				DECLARE MY_CURSOR CURSOR 
-				LOCAL STATIC READ_ONLY FORWARD_ONLY
-				FOR 
-				SELECT DISTINCT wAgentCodeIn 
-				FROM @sAgentCodeInSyncToSUNPBX
-
-				OPEN MY_CURSOR
-				FETCH NEXT FROM MY_CURSOR INTO @pAgentCodeIn
-				WHILE @@FETCH_STATUS = 0
-				BEGIN 					
-					EXEC [spa].[SetSyncApiToSUNPBX] @pAgentCodeIn
-					FETCH NEXT FROM MY_CURSOR INTO @pAgentCodeIn
-				END
-				CLOSE MY_CURSOR
-				DEALLOCATE MY_CURSOR			
-		END
-
 	   IF @pReturnResultSet = 'Y'
 	   BEGIN
 		  SELECT RowID FROM #sDs_Movement;
 	   END;
-	   
+
     END TRY
     BEGIN CATCH
 	   DECLARE
@@ -620,6 +601,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#sDs_Movement') IS NOT NULL
 	   DROP TABLE #sDs_Movement;
 END;
+
 
 
 

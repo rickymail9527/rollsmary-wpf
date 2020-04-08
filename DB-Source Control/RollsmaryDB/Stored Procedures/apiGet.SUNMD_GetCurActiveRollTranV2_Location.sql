@@ -165,7 +165,7 @@ BEGIN
 	INNER JOIN cteWinLossTranRow cw	ON cw.wRollTranNo = rt.wTranNo		
 	LEFT JOIN SUNERP.dbo.PitTranSeat pts ON cw.RowID = pts.PitTranRID AND pts.RecStatus='A'
 	LEFT JOIN Rollsmary.dbo.mTable tb ON tb.wTableCodeIn = pts.TableRID 
-    --where cw.wStatus = 'A'
+    where cw.wStatus = 'A'
 
 
 	

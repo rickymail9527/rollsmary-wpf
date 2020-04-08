@@ -20,6 +20,23 @@ BEGIN
     
     
 	SELECT @sURLBTM = wValue FROM mSysTable WHERE wItemCode = 'URL_BTM_AGENT_ACCOUNT_TYPE';
+	/*
+	WITH cteExcludeLineGrp AS (
+		SELECT wLineGrp = CAST(wLineGrp AS VARCHAR(10)) FROM dbo.mCompanyLineGrp WHERE wLineGrp != '' AND wExpireYearMth = '' GROUP BY wLineGrp
+	)
+    SELECT
+    	wAgentCodeIn,
+    	wPostData = CONCAT('system_id=ACSRollex&license_key=42e1b32782cf58bc453499d5177c6c7d&FromSQL=1&agent_code_id=', wAgentCodeIn,'&agent_code=', wAgentCode, '&new_level=', wAccountType, '&old_level=', wAccountType)
+    FROM
+    	mAgent a
+	LEFT JOIN
+		cteExcludeLineGrp lg ON a.wLineGrp = lg.wLineGrp
+    WHERE
+    	wType = 'AGENT'
+    AND
+    	((@pAgentCodeCVS = '' AND wStatus IN ('A', 'I') AND lg.wLineGrp IS NULL) OR wAgentCode IN (SELECT item FROM dbo.fnSplit(@pAgentCodeCVS, ',')))
+	*/
+
     
     DECLARE sCur CURSOR FOR 
 	WITH cteExcludeLineGrp AS (

@@ -232,7 +232,7 @@ BEGIN
 				--	e.wAgentCodeIn = @sAgentCodeIn
 				--)
 	   --     AND
-        		wTranType IN ('SO','IO','CIO','PO')
+        		wTranType IN ('SO','IO','CIO')
 			AND
         		e.wStatus = 'O'
 			AND
@@ -443,6 +443,4 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sRtnPenality') IS NOT NULL
 		DROP TABLE #sRtnPenality
 END
-
-
 GO

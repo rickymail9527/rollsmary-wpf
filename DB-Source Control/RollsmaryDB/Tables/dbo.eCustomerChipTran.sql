@@ -1,39 +1,39 @@
 CREATE TABLE [dbo].[eCustomerChipTran]
 (
 [RowID] [bigint] NOT NULL,
-[wCompNo] [int] NOT NULL CONSTRAINT [DF__eCustomerChipTran__wComp__1471E42F] DEFAULT ((0)),
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__eCustomer__wComp__23FFD730] DEFAULT ((0)),
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustomerChipTran__wCage__15660868] DEFAULT (''),
 [wDate] [datetime] NOT NULL,
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eCustomerChipTran__wCurD__174E50DA] DEFAULT ([dbo].[fnUTC8Now]()),
-[wShift] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustomerChipTran__wShif__18427513] DEFAULT (''),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eCustomer__wCurD__25E81FA2] DEFAULT ([dbo].[fnUTC8Now]()),
+[wShift] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustomer__wShif__26DC43DB] DEFAULT (''),
 [wOrgDate] [datetime] NOT NULL,
-[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustomerChipTran__wCoun__1936994C] DEFAULT (''),
-[wTranType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustomerChipTran__wTran__1A2ABD85] DEFAULT (''),
+[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustomer__wCoun__27D06814] DEFAULT (''),
+[wTranType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustomer__wTran__28C48C4D] DEFAULT (''),
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCustomerChipTran__wAgen__1B1EE1BE] DEFAULT (''),
 [wRefNo] [nvarchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustomerChipTran__wChip__1DFB4E69] DEFAULT (''),
-[wCashChip] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCustomerChipTran__wCash__1EEF72A2] DEFAULT ((0)),
-[wNNChip] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCustomerChipTran__wNNCh__1FE396DB] DEFAULT ((0)),
-[wCashChip_ToNew] [numeric] (18, 4) NULL CONSTRAINT [DF__eCustomerChipTran__wCash__37A6DD2A] DEFAULT ((0)),
-[wNNChip_ToNew] [numeric] (18, 4) NULL CONSTRAINT [DF__eCustomerChipTran__wNNCh__389B0163] DEFAULT ((0)),
-[wStoreType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCustomerChipTran__wStor__20D7BB14] DEFAULT (''),
-[wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCustomerChipTran__wType__21CBDF4D] DEFAULT (''),
-[wRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCustomerChipTran__wRema__22C00386] DEFAULT (''),
+[wChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustomer__wChip__2AACD4BF] DEFAULT (''),
+[wCashChip] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCustomer__wCash__2BA0F8F8] DEFAULT ((0)),
+[wNNChip] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCustomer__wNNCh__2C951D31] DEFAULT ((0)),
+[wCashChip_ToNew] [numeric] (18, 4) NULL CONSTRAINT [DF__eCustomer__wCash__2D89416A] DEFAULT ((0)),
+[wNNChip_ToNew] [numeric] (18, 4) NULL CONSTRAINT [DF__eCustomer__wNNCh__2E7D65A3] DEFAULT ((0)),
+[wStoreType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCustomer__wStor__2F7189DC] DEFAULT (''),
+[wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCustomer__wType__3065AE15] DEFAULT (''),
+[wRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCustomer__wRema__3159D24E] DEFAULT (''),
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wLastSettleDate] [datetime] NULL,
-[wTotSetAmt_Cash] [numeric] (18, 4) NULL CONSTRAINT [DF_eCustomerChipTran_wTotSetAmt] DEFAULT ((0)),
-[wTotSetAmt_NN] [numeric] (18, 4) NULL CONSTRAINT [DF__eCustomerChipTran__wTotS__24A84BF8] DEFAULT ((0)),
+[wTotSetAmt_Cash] [numeric] (18, 4) NULL CONSTRAINT [DF__eCustomer__wTotS__324DF687] DEFAULT ((0)),
+[wTotSetAmt_NN] [numeric] (18, 4) NULL CONSTRAINT [DF__eCustomer__wTotS__33421AC0] DEFAULT ((0)),
 [wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wPrtPage] [int] NULL CONSTRAINT [DF__eCustomerChipTran__wPrtP__259C7031] DEFAULT ((0)),
-[wPrtRow] [int] NULL CONSTRAINT [DF__eCustomerChipTran__wPrtR__2690946A] DEFAULT ((0)),
+[wPrtPage] [int] NULL CONSTRAINT [DF__eCustomer__wPrtP__34363EF9] DEFAULT ((0)),
+[wPrtRow] [int] NULL CONSTRAINT [DF__eCustomer__wPrtR__352A6332] DEFAULT ((0)),
 [wLinkRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCustomer__wUpdD__47127295] DEFAULT ([dbo].[fnUTC8Now]()),
-[wGrpTotAmt_Cash] [numeric] (18, 4) NULL CONSTRAINT [DF__eCustomerChipTran__wGrpT__3DFFA055] DEFAULT ((0)),
-[wIsInternal] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustomer__wIsIn__469D7149] DEFAULT ('N'),
-[wIsInterest] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustomer__wIsIn__47919582] DEFAULT ('N'),
-[wInterestYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCustomer__wInte__4885B9BB] DEFAULT (''),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCustomer__wUpdD__361E876B] DEFAULT ([dbo].[fnUTC8Now]()),
+[wGrpTotAmt_Cash] [numeric] (18, 4) NULL CONSTRAINT [DF__eCustomer__wGrpT__3712ABA4] DEFAULT ((0)),
+[wIsInternal] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustomer__wIsIn__3806CFDD] DEFAULT ('N'),
+[wIsInterest] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCustomer__wIsIn__38FAF416] DEFAULT ('N'),
+[wInterestYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCustomer__wInte__39EF184F] DEFAULT (''),
 [wAuthBy] [bigint] NULL,
 [wIOURefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCustomer__wIOUR__14888976] DEFAULT (''),
 [wGuidType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -44,7 +44,7 @@ CREATE TABLE [dbo].[eCustomerChipTran]
 [wMonthlyRowID] [bigint] NULL,
 [wToken] [varchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wIsTransfer] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -333,7 +333,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eCustomerChipTran] ADD CONSTRAINT [PK__eCustomerChipTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eCustomerChipTran] ADD CONSTRAINT [PK__eCustomerChipTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eCustomerChipTran_01] ON [dbo].[eCustomerChipTran] ([wDate]) ON [OLTP_IFG]
 GO

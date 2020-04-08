@@ -21,6 +21,18 @@ CREATE PROCEDURE [spq].[GetRollTranInForPlaceByCage] (
 AS
 BEGIN
 	SET NOCOUNT ON;
+	DECLARE @sExcludeLineGrp TABLE (
+		RowID Bigint,
+		wItem NVARCHAR(4000)
+	)
+	INSERT INTO @sExcludeLineGrp
+	(
+		RowID,
+		wItem
+	)
+	SELECT RowId,
+		   item 
+	FROM dbo.fnSplit(@pPlaceExcludeLineGrp, 1);
 
 	WITH cteAllRollTran AS
 	(
@@ -194,12 +206,13 @@ BEGIN
 			OR a.wViewGrp = @pLineGrp  --R#30577 LineGrp處理 加上wViewGrp
 			OR @pLineGrp = ''
 			)
-		AND (CHARINDEX(a.wLineGrp, @pPlaceExcludeLineGrp) <= 0)
+		AND (a.wLineGrp NOT IN (SELECT selg.wItem FROM @sExcludeLineGrp selg) OR (rt.wStatus = 'C' AND ISNULL(cwt.wPlaceCount, 0) > 0 ))
 		AND (ISNULL(@pRowID, 0) = 0 OR rt.RowID = @pRowID)
 	ORDER BY wStatus_Place,
 		a.wAgentCode OFFSET @pPageSize * (@pPageNum - 1) ROWS
 
 	FETCH NEXT @pPageSize ROWS ONLY
 END
+
 
 GO

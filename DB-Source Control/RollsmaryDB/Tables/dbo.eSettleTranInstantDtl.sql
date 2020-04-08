@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[eSettleTranInstantDtl]
 [wSettleTranNo] [varchar] (25) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wDate] [date] NULL,
-[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wCurD__11757BF3] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wCurD__118C213A] DEFAULT ([dbo].[fnUTC8Now]()),
 [wShift] [char] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSettleType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSettleCompNo] [int] NULL,
@@ -49,9 +49,9 @@ CREATE TABLE [dbo].[eSettleTranInstantDtl]
 [wCommission] [numeric] (18, 4) NULL,
 [wCommissionCutoff] [numeric] (18, 4) NULL,
 [wTranType] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eSettleTr__wStat__07CC1628] DEFAULT ('O'),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eSettleTr__wStat__12804573] DEFAULT ('O'),
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wUpdD__1269A02C] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wUpdD__137469AC] DEFAULT ([dbo].[fnUTC8Now]()),
 [wCurTotExp_Card] [numeric] (18, 4) NULL,
 [wDrinkGrp] [int] NULL,
 [wSettleLevel] [int] NULL,
@@ -101,9 +101,9 @@ CREATE TABLE [dbo].[eSettleTranInstantDtl]
 [wMI_Comm_B_BX_Play] [numeric] (18, 4) NULL,
 [wTelbSessionID] [bigint] NULL,
 [wFxRateChip] [numeric] (12, 6) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtl_wFxRateChip] DEFAULT ((1))
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eSettleTranInstantDtl] ADD CONSTRAINT [PK__eSettleT_Instant__FFEE745172687B9C] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSettleTranInstantDtl] ADD CONSTRAINT [PK__eSettleT_Instant__FFEE745172687B9C] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eSettleTranInstantDtl01] ON [dbo].[eSettleTranInstantDtl] ([wSettleTranNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

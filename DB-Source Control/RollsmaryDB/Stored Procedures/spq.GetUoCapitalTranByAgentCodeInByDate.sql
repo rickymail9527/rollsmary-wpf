@@ -31,5 +31,4 @@ BEGIN
 	      (m.wLocationGrp = @pLocationGrp OR ISNULL(@pLocationGrp, '') = '') AND 
 	      ((@pDate IS NOT NULL AND ct.wCurDateTime <= @pDate) OR @pDate IS NULL)
 END
-
 GO

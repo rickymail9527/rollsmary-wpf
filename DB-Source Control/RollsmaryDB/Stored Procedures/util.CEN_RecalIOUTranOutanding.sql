@@ -51,21 +51,16 @@ BEGIN
 
 	-- Rollex old data problem work around,
 	-- Case return date is earilier than borrow date
-	WITH cteAllIOUTran AS (
-	   SELECT wRefNo, wCurDateTime, wTranType, wAmount, wTotSetAmt FROM dbo.eIOUTran AS eit
-	   UNION ALL
-	   SELECT wRefNo, wCurDateTime, wTranType, wAmount, wTotSetAmt FROM arch.vwIOUTran AS vit
-	),
-	cteReturn AS (
+	WITH cteReturn AS (
 	SELECT
-		iou.wRefNo,
-		wDate = MIN(iou.wCurDateTime)
+		wRefNo,
+		wDate = MIN(wCurDatetime)
 	FROM
-		cteAllIOUTran iou
+		eIOUTran iou
 	WHERE
-		iou.wTranType LIKE '%R'
+		wTranType LIKE '%R'
 	GROUP BY
-		iou.wRefNo
+		wRefNo
 	)
 
 	SELECT
@@ -74,7 +69,7 @@ BEGIN
 	INTO
 		#tmpIOUDateCorrect
 	FROM
-		cteAllIOUTran iou
+		eIOUTran iou
 	LEFT JOIN
 		cteReturn r ON iou.wRefNo = r.wRefNo
     LEFT JOIN
@@ -84,14 +79,9 @@ BEGIN
 	AND
 		iou.wCurDateTime > r.wDate AND r.wDate IS NOT NULL
     AND
-    	(@pRefNoCSV = '' OR fil.item IS NOT NULL);
+    	(@pRefNoCSV = '' OR fil.item IS NOT NULL)
 
 	-- eIOUTran
-	WITH cteAllIOUTran AS (
-	   SELECT RowID, wCompNo, wAgentCodeIn, wCurDateTime, wTranType, wCreditDay, wRefNo, wCurrCode, wAmount, wCustomerRid FROM dbo.eIOUTran AS eit WITH (NOLOCK) 
-	   UNION ALL
-	   SELECT RowID, wCompNo, wAgentCodeIn, wCurDateTime, wTranType, wCreditDay, wRefNo, wCurrCode, wAmount, wCustomerRid FROM arch.vwIOUTran AS vit WITH (NOLOCK)
-	)
 	INSERT INTO
 		  util.CEN_IOUTranOutstanding(
           	RowID, wCompNo, wAgentCodeIn, wCurDateTime, 
@@ -111,7 +101,7 @@ BEGIN
 		wIsNeverSettle = 'N',
 		wIsSingleFullSettle = 'N'
 	FROM 
-		cteAllIOUTran iou
+		dbo.eIOUTran (NOLOCK) iou
     INNER JOIN
     	dbo.mCompany c ON iou.wCompNo = c.wCompNo
 	LEFT JOIN
@@ -120,15 +110,10 @@ BEGIN
 		iou.wRefNo IS NOT NULL 
 	ORDER BY 
 		wRefNo, 
-		CASE WHEN tmp.wRefNo IS NULL THEN iou.wCurDateTime WHEN tmp.wRefNo IS NOT NULL AND iou.wTranType LIKE '%O' THEN tmp.wBorrowDatetime ELSE DATEADD(SECOND, 1, tmp.wBorrowDatetime) END, 
-		iou.RowID;
+		CASE WHEN tmp.wRefNo IS NULL THEN wCurDateTime WHEN tmp.wRefNo IS NOT NULL AND iou.wTranType LIKE '%O' THEN tmp.wBorrowDatetime ELSE DATEADD(SECOND, 1, tmp.wBorrowDatetime) END, 
+		iou.RowID
 
 	-- eSpecialIOUTran
-	WITH cteAllSpecialIOUTran AS (
-	   SELECT RowID, wCompNo, wAgentCodeIn, wCurDateTime, wTranType, wCreditDay, wRefNo, wCurrCode, wAmount, wCustomerRid, wType FROM dbo.eSpecialIOUTran AS esit WITH (NOLOCK)
-	   UNION ALL
-	   SELECT RowID, wCompNo, wAgentCodeIn, wCurDateTime, wTranType, wCreditDay, wRefNo, wCurrCode, wAmount, wCustomerRid, wType FROM arch.vwSpecialIOUTran AS vsit WITH (NOLOCK)
-	)
 	INSERT INTO
 		  util.CEN_IOUTranOutstanding(
           	RowID, wCompNo, wAgentCodeIn, wCurDateTime, 
@@ -143,60 +128,52 @@ BEGIN
         wAmount = iou.wAmount, 
 		wOutstanding = CAST(NULL AS NUMERIC(18, 4)), 
 		wTranType = RIGHT(iou.wTranType, 1),
-        wCategory = CASE WHEN iou.wType = 'F' THEN 'OVERSEAS' ELSE 'OVERSEAS2' END,
+        wCategory = CASE WHEN wType = 'F' THEN 'OVERSEAS' ELSE 'OVERSEAS2' END,
         iou.wCustomerRid,
 		wIsNeverSettle = 'N',
 		wIsSingleFullSettle = 'N'
 	FROM 
-		cteAllSpecialIOUTran iou
+		dbo.eSpecialIOUTran (NOLOCK) iou
     LEFT JOIN
     	dbo.fnSplit(@pRefNoCSV, ',') AS fil ON fil.item = iou.wRefNo
 	WHERE
-		iou.wRefNo IS NOT NULL
+		wRefNo IS NOT NULL
     AND
     	wTranType IN ('CIO','SO','IO','CIR','SR','IR')
     AND
     	(@pRefNoCSV = '' OR fil.item IS NOT NULL)
 	ORDER BY 
-		iou.wRefNo, iou.wCurDateTime;
+		wRefNo, wCurDateTime;
         
         
         
 
 
 	-- UPDATE never settle
-	WITH cteAllIOUTran AS (
-	   SELECT wRefNo FROM dbo.eIOUTran AS eit WITH (NOLOCK)
-	   UNION ALL
-	   SELECT wRefNo FROM arch.vwIOUTran AS vit WITH (NOLOCK)
-	), cteNeverSettle AS (
-		SELECT wRefNo FROM cteAllIOUTran GROUP BY wRefNo HAVING COUNT(*) = 1
+	WITH cteNeverSettle AS (
+		SELECT wRefNo FROM RollsMary.dbo.eIOUTran (NOLOCK) GROUP BY wRefNo HAVING COUNT(*) = 1
 	)
 
 	UPDATE
 		tmp
 	SET
-		tmp.wOutstanding = CASE tmp.wTranType WHEN 'O' THEN tmp.wAmount ELSE 0 END,
-		tmp.wIsNeverSettle = 'Y'
+		wOutstanding = CASE wTranType WHEN 'O' THEN tmp.wAmount ELSE 0 END,
+		wIsNeverSettle = 'Y'
 	FROM
 		util.CEN_IOUTranOutstanding tmp
 	INNER JOIN
 		cteNeverSettle cte ON tmp.wRefNo = cte.wRefNo;
 
 	-- UPDATE Only 1 Settle and Full settle refNo
-	WITH cteAllIOUTran AS (
-	   SELECT wRefNo, wTranType, wAmount FROM dbo.eIOUTran AS eit WITH (NOLOCK)
-	   UNION ALL
-	   SELECT wRefNo, wTranType, wAmount FROM arch.vwIOUTran AS vit WITH (NOLOCK)
-	), cteOneTimeFullSettle AS (
-		SELECT wRefNo FROM cteAllIOUTran GROUP BY wRefNo HAVING COUNT(*) = 2 AND SUM(CASE WHEN wTranType LIKE '%O' THEN 1 ELSE -1 END * wAmount) = 0
+	WITH cteOneTimeFullSettle AS (
+		SELECT wRefNo FROM RollsMary.dbo.eIOUTran (NOLOCK) GROUP BY wRefNo HAVING COUNT(*) = 2 AND SUM(CASE WHEN wTranType LIKE '%O' THEN 1 ELSE -1 END * wAmount) = 0
 	)
 
 	UPDATE
 		tmp
 	SET
-		tmp.wOutstanding = CASE tmp.wTranType WHEN 'O' THEN tmp.wAmount ELSE 0 END,
-		tmp.wIsSingleFullSettle = 'Y'
+		wOutstanding = CASE wTranType WHEN 'O' THEN tmp.wAmount ELSE 0 END,
+		wIsSingleFullSettle = 'Y'
 	FROM
 		util.CEN_IOUTranOutstanding tmp
 	INNER JOIN
@@ -237,5 +214,4 @@ BEGIN
 
 	DROP TABLE #tmpIOUDateCorrect;
 END
-
 GO

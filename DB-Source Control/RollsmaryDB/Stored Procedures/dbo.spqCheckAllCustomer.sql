@@ -49,9 +49,9 @@ with  AllCustomer as (
 								on 
 									eWLT.wRollTranNo=eRT.wTranNo 
 									where 
-										ewlt.wCustName=@wCustName and wAgentCodeIn=@wAgentCodeIn
+										ewlt.wCustName=@wCustName and eRT.wAgentCodeIn=@wAgentCodeIn
 							group by 
-								wAgentCodeIn,
+								eRT.wAgentCodeIn,
 								wCustName
 		)
 

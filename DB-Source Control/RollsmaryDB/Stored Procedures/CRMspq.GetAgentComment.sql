@@ -20,7 +20,7 @@ SET NOCOUNT ON;
 	select 
 	c.wTranDt wDate, c.wTranDt wTime, c.wType,typemlu.wTitle wTypeDesc ,
 	c.wComplaintStatus, comStatusmlu.wTitle wComplaintStatusDesc ,wContent ,c.wCrtDt, c.wCrtBy,  uCrt.wCName wCrtCName,
-	c.wUpdDt, c.wUpdBy, uUpd.wCName wUpdCName
+	c.wUpdDt, c.wUpdBy, uUpd.wCName wUpdCName 
 from CRM.dbo.eComplaint c
 LEFT JOIN CRM.dbo.mLookUp typemlu on typemlu.wType = 'COMPLAINT_TYPE'
 	 and c.wType = typemlu.wCode and typemlu.wLangCd = @pLangCode

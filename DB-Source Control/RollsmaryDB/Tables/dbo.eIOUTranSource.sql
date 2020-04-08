@@ -1,47 +1,48 @@
 CREATE TABLE [dbo].[eIOUTranSource]
 (
 [RowID] [bigint] NOT NULL,
-[wCompNo] [int] NOT NULL CONSTRAINT [DF__eIOUTranS__wComp__377F21FD] DEFAULT ((0)),
-[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wAgen__38734636] DEFAULT (''),
-[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wCage__39676A6F] DEFAULT (''),
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__eIOUTranS__wComp__7E30CAB1] DEFAULT ((0)),
+[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wAgen__7F24EEEA] DEFAULT (''),
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wCage__00191323] DEFAULT (''),
 [wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wCoun__3A5B8EA8] DEFAULT ('1'),
 [wOrgDate] [datetime2] NOT NULL,
 [wDate] [date] NOT NULL,
 [wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wShif__3B4FB2E1] DEFAULT (''),
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eIOUTranS__wCurD__3C43D71A] DEFAULT ([dbo].[fnUTC8Now]()),
+[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wShif__02015B95] DEFAULT (''),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eIOUTranS__wCurD__02F57FCE] DEFAULT ([dbo].[fnUTC8Now]()),
 [wCheckOutDateTime] [datetime2] NULL,
 [wLastSettleDate] [date] NULL,
-[wTranType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wTran__3D37FB53] DEFAULT (''),
-[wIOUType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wIOUT__3E2C1F8C] DEFAULT (''),
-[wReturnType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wRetu__3F2043C5] DEFAULT (''),
-[wIOUSource] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wIOUS__401467FE] DEFAULT (''),
-[wRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wRefN__41088C37] DEFAULT (''),
+[wTranType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wTran__03E9A407] DEFAULT (''),
+[wIOUType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wIOUT__04DDC840] DEFAULT (''),
+[wReturnType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wRetu__05D1EC79] DEFAULT (''),
+[wIOUSource] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wIOUS__06C610B2] DEFAULT (''),
+[wRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wRefN__07BA34EB] DEFAULT (''),
 [wRefRID] [bigint] NOT NULL,
-[wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wCurr__41FCB070] DEFAULT (''),
-[wRateType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wRate__42F0D4A9] DEFAULT ('D'),
-[wFxRate] [numeric] (12, 6) NOT NULL CONSTRAINT [DF__eIOUTranS__wFxRa__43E4F8E2] DEFAULT ((1)),
-[wAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eIOUTranS__wAmou__44D91D1B] DEFAULT ((0)),
-[wAmountHKD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eIOUTranS__wAmou__45CD4154] DEFAULT ((0)),
-[wTotSetAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eIOUTranS__wTotS__46C1658D] DEFAULT ((0)),
-[wTotSetAmtHKD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eIOUTranS__wTotS__47B589C6] DEFAULT ((0)),
-[wMaxIOUHoldAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eIOUTranS__wMaxI__48A9ADFF] DEFAULT ((0)),
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wStat__4A91F671] DEFAULT (''),
-[wIsVoid] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wIsVo__4B861AAA] DEFAULT ('N'),
-[wIOUContractNo] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wIOUC__4D6E631C] DEFAULT (''),
-[wIOUContractNoAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wIOUC__4E628755] DEFAULT (''),
-[wCreditAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wCred__4F56AB8E] DEFAULT (''),
-[wCashIOUContractNo] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wCash__504ACFC7] DEFAULT (''),
+[wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wCurr__08AE5924] DEFAULT (''),
+[wRateType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wRate__09A27D5D] DEFAULT ('D'),
+[wFxRate] [numeric] (12, 6) NOT NULL CONSTRAINT [DF__eIOUTranS__wFxRa__0A96A196] DEFAULT ((1)),
+[wAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eIOUTranS__wAmou__0B8AC5CF] DEFAULT ((0)),
+[wAmountHKD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eIOUTranS__wAmou__0C7EEA08] DEFAULT ((0)),
+[wTotSetAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eIOUTranS__wTotS__0D730E41] DEFAULT ((0)),
+[wTotSetAmtHKD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eIOUTranS__wTotS__0E67327A] DEFAULT ((0)),
+[wMaxIOUHoldAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eIOUTranS__wMaxI__0F5B56B3] DEFAULT ((0)),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wStat__104F7AEC] DEFAULT (''),
+[wIsVoid] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wIsVo__11439F25] DEFAULT ('N'),
+[wIOUContractNo] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wIOUC__1237C35E] DEFAULT (''),
+[wIOUContractNoAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wIOUC__132BE797] DEFAULT (''),
+[wCreditAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wCred__14200BD0] DEFAULT (''),
+[wCashIOUContractNo] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUTranS__wCash__15143009] DEFAULT (''),
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eIOUTranS__wUpdD__513EF400] DEFAULT ([dbo].[fnUTC8Now]()),
-[wAuthBy] [bigint] NULL CONSTRAINT [DF__eIOUTranS__wAuth__52331839] DEFAULT ('')
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eIOUTranS__wUpdD__16085442] DEFAULT ([dbo].[fnUTC8Now]()),
+[wAuthBy] [bigint] NULL CONSTRAINT [DF__eIOUTranS__wAuth__16FC787B] DEFAULT ('')
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE TRIGGER [dbo].[treIOUTranSourceLog] ON [dbo].[eIOUTranSource]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -108,16 +109,13 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
-ALTER TABLE [dbo].[eIOUTranSource] ADD CONSTRAINT [PK__eIOUTranSource] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eIOUTranSource] ADD CONSTRAINT [PK__eIOUTranSource] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_IOUTranSource02] ON [dbo].[eIOUTranSource] ([wAgentCodeIn], [wStatus], [wIsVoid]) INCLUDE ([wCurDateTime], [wIOUType], [wRefNo], [wTranType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_IOUTranSource03] ON [dbo].[eIOUTranSource] ([wCurDateTime], [wTranType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_IOUTranSource01] ON [dbo].[eIOUTranSource] ([wGuid], [wRefRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'借貸來源', 'SCHEMA', N'dbo', 'TABLE', N'eIOUTranSource', 'COLUMN', N'wCreditAgentCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'凍結柴出M 時凍結金額', 'SCHEMA', N'dbo', 'TABLE', N'eIOUTranSource', 'COLUMN', N'wMaxIOUHoldAmt'
 GO

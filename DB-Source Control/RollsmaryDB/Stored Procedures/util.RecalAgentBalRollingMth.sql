@@ -17,19 +17,9 @@ BEGIN
     SET NOCOUNT ON;
     SET TRANSACTION ISOLATION LEVEL READ COMMITTED
 	
---DECLARE @sUseArch VARCHAR(1)
---SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(ISNULL(NULLIF(@pYearMth, ''), '190001'), '01'))
-    	
-		DECLARE @sTable VARCHAR(50),
-				@sDateTime VARCHAR(20),
-				@sUseArchRollTran VARCHAR(1);
-
-		SET @sTable = 'eRollTran';
-		SET @sDateTime = CONCAT(ISNULL(NULLIF(@pYearMth, ''), '190001'), '01');
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
-
+	DECLARE @sUseArch VARCHAR(1)
+	SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(ISNULL(NULLIF(@pYearMth, ''), '190001'), '01'))
+    
    ;WITH cteAllRollTranDtl AS
 	   (
 		  SELECT RowID, wAgentCodeIn, wRolling, wFxRate, wFxRateChip, wSetType, wSettleInstantTranNo, wCageCodeIn, wCompNo, wTranNo, wYear, wMonth
@@ -43,7 +33,7 @@ BEGIN
 		  UNION ALL
 		  SELECT RowID, wAgentCodeIn, wRolling, wFxRate, wFxRateChip, wSetType, wSettleInstantTranNo, wCageCodeIn, wCompNo, wTranNo, wYear, wMonth
 		  FROM arch.vwRollTranDtl AS vrtd WITH (NOLOCK)
-		  WHERE @sUseArchRollTran = 'Y'
+		  WHERE @sUseArch = 'Y'
 		   AND
 				(	@pAgentCodeIn = ''
 				  OR vrtd.wAgentCodeIn = @pAgentCodeIn
@@ -68,7 +58,7 @@ BEGIN
     (
 	   SELECT RowID, wTranNo, wStatus, wShowType, wCompNo, wCurrCode FROM dbo.eRollTran AS ert WITH (NOLOCK)
 	   UNION ALL
-	   SELECT RowID, wTranNo, wStatus, wShowType, wCompNo, wCurrCode FROM arch.vwRollTran AS vrt WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y'
+	   SELECT RowID, wTranNo, wStatus, wShowType, wCompNo, wCurrCode FROM arch.vwRollTran AS vrt WITH (NOLOCK) WHERE @sUseArch = 'Y'
     )
     SELECT
     	rtd.wAgentCodeIn,

@@ -137,23 +137,20 @@ GO
 					wAgentCodeIn varchar(14),
 					wRowNum int,
 					wPenaltyRID BIGINT,
-					wPenaltyDtlRID BIGINT,
 					wDate DATETIME,
 					wFreezeRate numeric(12,6),
-					wFreezeDtlRID BIGINT,
-					wFreezeAmt NUMERIC(18,4),
-					wRemainAmt NUMERIC(18,4)
+					wFreezeDtlRID bigint
 				)
 
 				INSERT INTO #tmpAgentFreezeRate
-				SELECT ectfd.wAgentCodeIn, wRowNum, tmp.wPenaltyRID, tmp.RowID, tmp.wDate, ROUND((ISNULL(ectfd.wFreezeAmt,0) / (ISNULL(tmp.wRemainAmt,1))),6,1), ectfd.RowID, ectfd.wFreezeAmt, tmp.wRemainAmt
+				SELECT ectfd.wAgentCodeIn, wRowNum, tmp.wPenaltyRID, tmp.wDate, ROUND((ISNULL(ectfd.wFreezeAmt,0) / (ISNULL(tmp.wRemainAmt,1))),6,1), ectfd.RowID
 				FROM #sDataSet_SetIOUPenaltyDtl tmp
 				INNER JOIN dbo.eCapitalTranFreezeDtl ectfd ON ectfd.wIOURid = tmp.wIOURid AND ectfd.wIOUType = tmp.wMType
 				WHERE (tmp.wDate >= wStartDate AND ((tmp.wDate < ISNULL(ectfd.wEndDate,'2099-12-31') AND ISNULL(ectfd.wEndDate,'2099-12-31') <> ectfd.wStartDate) OR ectfd.wEndDate IS NULL)) AND tmp.wStatus = 'A' AND tmp.wPenaltyDays > 0  AND tmp.wCurPenalty > 0 AND tmp.wRemainAmt > 0
 
 				--agent 凍結 後的餘數, 歸公司
 				INSERT INTO #tmpAgentFreezeRate
-				SELECT '1000000000',wRowNum, tmp.wPenaltyRID,tmp.RowID, tmp.wDate, 1 - ISNULL((SELECT SUM(tafr.wFreezeRate) FROM #tmpAgentFreezeRate tafr WHERE tafr.wPenaltyRID = tmp.wPenaltyRID AND tafr.wDate = tmp.wDate AND tmp.wCurPenalty > 0),0),0,0,0
+				SELECT '1000000000',wRowNum, tmp.wPenaltyRID, tmp.wDate, 1 - ISNULL((SELECT SUM(tafr.wFreezeRate) FROM #tmpAgentFreezeRate tafr WHERE tafr.wPenaltyRID = tmp.wPenaltyRID AND tafr.wDate = tmp.wDate AND tmp.wCurPenalty > 0),0),0
 				FROM #sDataSet_SetIOUPenaltyDtl tmp
 				WHERE 
 					tmp.wStatus = 'A' AND tmp.wPenaltyDays > 0  AND tmp.wCurPenalty > 0 
@@ -166,7 +163,6 @@ GO
 				--SELECT * FROM #tmpAgentFreezeRate
 
 				CREATE TABLE #tmpIOUPenaltyAgentDtlTran(
-					RowNum bigint,
 					RowID bigint,
 					wPenaltyRID bigint,
 					wPenaltyDtlRID bigint,
@@ -189,9 +185,9 @@ GO
 
 				IF @pActionType = 'I' BEGIN
 					INSERT INTO #tmpIOUPenaltyAgentDtlTran
-					( RowNum, RowID,wPenaltyRID,wPenaltyDtlRID,wPenaltySettleRID,wAgentCodeIn,wCurDateTime,wFreezeRate,wCurrCode,wFxRate,wAmount,
+					(RowID,wPenaltyRID,wPenaltyDtlRID,wPenaltySettleRID,wAgentCodeIn,wCurDateTime,wFreezeRate,wCurrCode,wFxRate,wAmount,
 					    wAmountHKD,wType,wStatus,wTotSettleAmt,wTotSettleAmtHKD,wUpdBy,wUpdDt, wFreezeDtlRID)
-					SELECT ROW_NUMBER() OVER (ORDER BY wPenaltyDtlRID,wAgentCodeIn), -1, eid.wPenaltyRID, eid2.RowID, NULL,af.wAgentCodeIn 
+					SELECT -1, eid.wPenaltyRID, eid2.RowID, NULL,af.wAgentCodeIn 
 									,@sNow,af.wFreezeRate ,eid.wCurrCode ,eid.wFxRate , ROUND(eid.wCurPenalty * af.wFreezeRate,0,1) , 
 									(eid.wCurPenaltyHKD * af.wFreezeRate) , '' , 'O' , 0 , 0 , eid.wUpdBy , eid.wUpdDt , af.wFreezeDtlRID
 									FROM #tmpAgentFreezeRate af 
@@ -200,11 +196,6 @@ GO
 									INNER JOIN dbo.eIOUPenaltyDtl eid2 
 										ON eid2.wPenaltyRID = af.wPenaltyRID AND eid2.wDate = af.wDate AND eid2.wCurPenalty = eid.wCurPenalty AND eid2.wRemainAmt = eid.wRemainAmt
 									WHERE eid.wStatus = 'A' AND eid.wPenaltyDays > 0  AND eid.wCurPenalty > 0
-
-					CREATE TABLE #tmpTotAgentFreezePen(
-						wPenaltyDtlRID BIGINT,
-						wTotAgentCodeIn VARCHAR(14)
-					)
 
 					CREATE TABLE #tmpReCalCompPen(
 						wPenaltyDtlRID bigint,
@@ -215,38 +206,6 @@ GO
 						wAgentTotAmtHKD numeric(18,4),
 						wCompAmtHKD numeric(18,4)
 					)
-
-					INSERT INTO #tmpTotAgentFreezePen
-					(
-					    wPenaltyDtlRID,
-					    wTotAgentCodeIn
-					)
-					SELECT afr.wPenaltyDtlRID, afr.wAgentCodeIn
-					FROM #tmpAgentFreezeRate afr
-					INNER JOIN dbo.eIOUPenaltyDtl eid ON eid.RowID = afr.wPenaltyDtlRID
-					GROUP BY afr.wPenaltyDtlRID,afr.wAgentCodeIn,afr.wRemainAmt
-					HAVING SUM(afr.wFreezeAmt) = afr.wRemainAmt
-
-					;WITH cteMinAgentRowID AS (
-						SELECT MIN(padt.RowNum) AS RowNum, (eipd.wCurPenalty - SUM(padt.wAmount)) AS wMissingAmount, eipd.wCurPenaltyHKD - SUM(padt.wAmountHKD) as wMissingAmountHKD, 1 - SUM(padt.wFreezeRate) AS wMissingFreezeRate
-						FROM #tmpTotAgentFreezePen af
-						INNER JOIN #tmpIOUPenaltyAgentDtlTran padt ON af.wPenaltyDtlRID = padt.wPenaltyDtlRID AND padt.wAgentCodeIn = af.wTotAgentCodeIn
-						INNER JOIN dbo.eIOUPenaltyDtl AS eipd ON eipd.RowID = af.wPenaltyDtlRID
-						GROUP BY padt.wPenaltyDtlRID, padt.wAgentCodeIn, eipd.wCurPenalty, eipd.wCurPenaltyHKD
-					)
-					UPDATE eiadt SET
-						eiadt.wAmount = wAmount + ma.wMissingAmount,
-						eiadt.wAmountHKD = wAmountHKD + ma.wMissingAmountHKD,
-						eiadt.wFreezeRate = wFreezeRate + ma.wMissingFreezeRate
-					FROM cteMinAgentRowID ma
-					INNER JOIN #tmpIOUPenaltyAgentDtlTran eiadt ON eiadt.RowNum = ma.RowNum
-
-					UPDATE eiadt SET
-						eiadt.wAmount = 0,
-						eiadt.wAmountHKD = 0,
-						eiadt.wFreezeRate = 0
-					FROM #tmpTotAgentFreezePen AS ttafp
-					INNER JOIN #tmpIOUPenaltyAgentDtlTran eiadt ON eiadt.wPenaltyDtlRID = ttafp.wPenaltyDtlRID AND wAgentCodeIn = '1000000000'
 					
 					INSERT INTO #tmpReCalCompPen
 					SELECT wPenaltyDtlRID, SUM(ea.wAmount),eid.wCurPenalty, SUM(CASE WHEN ea.wAgentCodeIn = '1000000000' THEN 0 ELSE ea.wAmount END), 
@@ -258,8 +217,7 @@ GO
 					WHERE 
 					--ea.wPenaltyRID = '10000000049045' AND 
 					ea.wType != 'ADJ'
-					GROUP BY ea.wPenaltyDtlRID,wCurPenalty,wCurPenaltyHKD 
-					HAVING SUM(ea.wAmount) <> eid.wCurPenalty
+					GROUP BY ea.wPenaltyDtlRID,wCurPenalty,wCurPenaltyHKD HAVING SUM(ea.wAmount) <> (SELECT eid.wCurPenalty FROM eIOUPenaltyDtl eid2 WHERE eid2.RowID = ea.wPenaltyDtlRID)
 
 					UPDATE eiadt SET eiadt.wAmount = t.wCompAmt, eiadt.wAmountHKD = t.wCompAmtHKD
 					FROM #tmpIOUPenaltyAgentDtlTran eiadt

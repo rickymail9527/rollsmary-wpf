@@ -52,8 +52,7 @@ GO
 			wDept varchar(15),
 			wSysLang varchar(20),
 			wStaffSMS varchar(15),
-			wSuccess char(1),
-			wIsReadOnly char(1)
+			wSuccess char(1)
 	    )
 
 		SELECT * FROM @sReturnTable

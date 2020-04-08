@@ -57,8 +57,7 @@ BEGIN
 							WHEN 'Y_TRAN' THEN 'AUTOGEN_YTRAN_REFNOLEN' 
 							WHEN 'F_TRAN' THEN 'AUTOGEN_FTRAN_REFNOLEN' 
 							WHEN 'B_TRAN' THEN 'AUTOGEN_BTRAN_REFNOLEN' 
-							WHEN 'FB_TRAN' THEN 'AUTOGEN_FBTRAN_REFNOLEN'
-							WHEN 'CASH_REFUND' THEN 'AUTOGEN_CASH_REFUND_REFNOLEN' END ,
+							WHEN 'FB_TRAN' THEN 'AUTOGEN_FBTRAN_REFNOLEN'END,
 		@sTableName = CASE @pType 
 							WHEN 'IOU' THEN 'IOUREFNO' 
 							WHEN 'CHIPI' THEN 'ChipIRefNo' 
@@ -73,8 +72,7 @@ BEGIN
 							WHEN 'Y_TRAN' THEN 'eOperateTranRefNo' 
 							WHEN 'F_TRAN' THEN 'eForeignTranRefNo' 
 							WHEN 'B_TRAN' THEN 'eBPlayTranRefNo'
-							WHEN 'FB_TRAN' THEN 'eFBPlayTranRefNo' 
-							WHEN 'CASH_REFUND' THEN 'eCashTransferRefund' END,
+							WHEN 'FB_TRAN' THEN 'eFBPlayTranRefNo' END,
 		@sSuffix = CASE @pType 
 							WHEN 'IOU' THEN '' 
 							WHEN 'CHIPI' THEN '' 
@@ -89,9 +87,7 @@ BEGIN
 							WHEN 'Y_TRAN' THEN '' 
 							WHEN 'F_TRAN' THEN '' 
 							WHEN 'B_TRAN' THEN ''
-							WHEN 'FB_TRAN' THEN '' 
-							WHEN 'CASH_REFUND' THEN '' END
-
+							WHEN 'FB_TRAN' THEN '' END
 
 	-- Get RefNo Length
 	SELECT @sRefNoLen = CAST(wValue AS INT)
@@ -130,9 +126,7 @@ BEGIN
 									WHEN 'Y_TRAN' THEN 'YTA' 
 									WHEN 'F_TRAN' THEN 'FTA' 
 									WHEN 'B_TRAN' THEN 'BTA'
-									WHEN 'FB_TRAN' THEN 'FBP' 
-									WHEN 'CASH_REFUND' THEN 'TI-R-'
-									END
+									WHEN 'FB_TRAN' THEN 'FBP' END
 
 		-------------------------------------------------------------------------
 		INSERT INTO mSeqNo (
@@ -310,30 +304,6 @@ BEGIN
 			SET @rtn = @sPrefix + RIGHT(YEAR(GETDATE()), 2) + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord) + @sSuffix + @sLocationCode
 		END
 	END
-	ELSE IF (@pType = 'CASH_REFUND')
-	BEGIN
-		SELECT @sSeqNo = wSeqNo
-		FROM mSeqNo
-		WHERE wCompNo = @pCompNo
-			AND wTableCode = @sTableName;
-
-		SET @rtn = @sPrefix + RIGHT(YEAR(GETDATE()), 2) + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord) + @sSuffix + @sLocationCode
-
-		WHILE (
-				SELECT COUNT(*)
-				FROM CRM.dbo.eCashTransferRefund ectr
-				WHERE wRefNo = @rtn
-				) != 0
-		BEGIN
-			IF (@sSeqNo + @sNoOfRecord > 999999)
-			BEGIN
-				SET @sSeqNo = @sSeqNo + @sNoOfRecord - 999999
-			END
-
-			SET @sNoOfRecord = @sNoOfRecord + 1;
-			SET @rtn = @sPrefix + RIGHT(YEAR(GETDATE()), 2) + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord) + @sSuffix + @sLocationCode
-		END
-	END
 
 	--select @rtn    
 	IF (@pType = 'CHIPI_D')
@@ -372,5 +342,4 @@ BEGIN
 
 	COMMIT;
 END
-
 GO
