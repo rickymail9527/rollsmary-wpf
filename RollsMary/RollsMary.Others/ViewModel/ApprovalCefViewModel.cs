@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Forms.Integration;
@@ -16,7 +15,7 @@ namespace RollsMary.Others.ViewModel {
     public class ApprovalCefViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
         private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
-        private ApprovalFilterModel _filter;
+        private ApprovalFilterModel _filter = new ApprovalFilterModel();
 
         public override void Cleanup() {
             base.Cleanup();
@@ -72,17 +71,11 @@ namespace RollsMary.Others.ViewModel {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
 
-            _filter = new ApprovalFilterModel {
-                agentCode = "",
-                agentName = "",
-                appliedReason = "",
-                createdDateMax = "",
-                createdDateMin = "",
-                creditType = "",
-                recStatusKeys = new List<string> { "APPROVED" },
-                refNo = "",
-                states = new List<string> { "UNCOMPLETED" }
-            };
+            if (ParamIn.bData != null) {
+                _filter = (ApprovalFilterModel)ParamIn.bData;
+            }
+
+
             //RegisterMessage();
             base.Preload();
         }
