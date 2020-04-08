@@ -86,17 +86,20 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["D" + _startRowNum].Value = item.CrtTimestamp;
                         _ws.Cells["E" + _startRowNum].Value = item.AgentCodeDisplay;
                         _ws.Cells["F" + _startRowNum].Value = item.AgentCName;
-                        _ws.Cells["G" + _startRowNum].Value = item.PitAuthType + (item.PitAuthType == "" ? "" : "/") + item.ContactCustName;
+                        _ws.Cells["G" + _startRowNum].Value = item.AgentOwnerCName;
                         _ws.Cells["H" + _startRowNum].Value = item.LabelName;
                         _ws.Cells["I" + _startRowNum].Value = item.CapitalDisplay;
                         _ws.Cells["J" + _startRowNum].Value = item.ContactCodeDisplay;
-                        _ws.Cells["K" + _startRowNum].Value = (item.PrimaryContact == 'N' ? "" : "Y");
-                        _ws.Cells["L" + _startRowNum].Value = item.ContactDetail;
-                        _ws.Cells["M" + _startRowNum].Value = item.UpdByCName;
-
-
-
-
+                        _ws.Cells["K" + _startRowNum].Value = item.ContactPersonDisplay;
+                        _ws.Cells["L" + _startRowNum].Value = (item.PrimaryContact == 'Y' ? "是" : "");
+                        _ws.Cells["M" + _startRowNum].Value = item.PersonalizedContactDisplay;                      
+                        _ws.Cells["N" + _startRowNum].Value = (item.IsBooking == 'Y' ? "是" : "");
+                        _ws.Cells["O" + _startRowNum].Value = (item.IsGift == 'Y' ? "是" : "");
+                        _ws.Cells["P" + _startRowNum].Value = (item.IsSchedule == 'Y' ? "是" : "");
+                        _ws.Cells["Q" + _startRowNum].Value = (item.IsPromotionEvent == 'Y' ? "是" : "");
+                        _ws.Cells["R" + _startRowNum].Value = (item.IsOthers == 'Y' ? "是" : "");
+                        _ws.Cells["S" + _startRowNum].Value = item.ContactDetail;
+                        _ws.Cells["T" + _startRowNum].Value = item.UpdByCName;
                         _startRowNum++;
 
 

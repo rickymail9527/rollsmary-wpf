@@ -1,27 +1,4 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="Report_SUNERPDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Function Name="spq.GetRptPitContact" Method="GetRptPitContact">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pStartDT" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pEndDT" Type="System.DateTime" DbType="DateTime2" />
-    <ElementType Name="GetRptPitContactResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="PitTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="PitDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="CheckInDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="CheckOutDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CustName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="CapitalDisplay" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
-      <Column Name="ContactCodeDisplay" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="ContactDetail" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="LabelName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptPitFollower" Method="GetRptPitFollower">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -115,6 +92,38 @@
       <Column Name="RelateAgentStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="OtherAgentStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="AgentTypeStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptPitContact" Method="GetRptPitContact">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pStartDT" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDT" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="GetRptPitContactResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="PitTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="PitDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CheckInDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="CheckOutDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+	  <Column Name="AgentCName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="AgentOwnerCName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="CapitalDisplay" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="ContactPersonDisplay" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ContactCodeDisplay" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="PersonalizedContactDisplay" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Step" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsBooking" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="IsGift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="IsSchedule" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="IsPromotionEvent" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="IsOthers" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="ContactDetail" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LabelName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="PrimaryContact" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
