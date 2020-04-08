@@ -714,6 +714,10 @@
     <Content Include="ExcelTemplate\StockMovementRpt.xlsx" />
     <Content Include="ExcelTemplate\CorpEventRpt.xlsx" />
     <Content Include="ExcelTemplate\DeptRequestRoomSummaryRpt.xlsx" />
+    <Content Include="ExcelTemplate\HotelRoomPriceRpt.xlsx" />
+    <Content Include="ExcelTemplate\DeptRequestRoomRollingRpt.xlsx" />
+    <Content Include="ExcelTemplate\DeptRequestRoomProgressRpt.xlsx" />
+    <Content Include="ExcelTemplate\SUNCRM_DeptRoomSummaryRpt.xlsx" />
     <None Include="packages.config" />
     <None Include="Properties\PublishProfiles\CRM WCF.pubxml" />
   </ItemGroup>

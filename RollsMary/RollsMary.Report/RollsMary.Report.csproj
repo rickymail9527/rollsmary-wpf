@@ -100,6 +100,7 @@
   <ItemGroup>
     <Compile Include="Helpers\CRMRptOptionLst\AgencyRoomTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\AirTicketSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\BaseHotelLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\BookingTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\CheckInStatusLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\CompanyLst.cs" />

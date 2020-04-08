@@ -33597,4 +33597,10 @@
   <data name="typeAGENTLOGCHANGEDTL_Core" xml:space="preserve">
     <value>修改確認版面</value>
   </data>
+  <data name="typeHOTELROOMPRICERPT_Core" xml:space="preserve">
+    <value>房價報表</value>
+  </data>
+  <data name="typeHOTELROOMPRICERPT_CRMReport" xml:space="preserve">
+    <value>房價報表</value>
+  </data>
 </root>

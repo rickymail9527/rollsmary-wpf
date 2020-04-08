@@ -224,6 +224,7 @@
     <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomRollingReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomSummaryReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\GiftReport.cs" />
+    <Compile Include="Infos\Report\ExcelReport\HotelRoomPriceReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\StockMovementReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\SUNCRM_DeptRoomSummaryReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\TaskSheetReport.cs" />
