@@ -1098,6 +1098,19 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiSet.SUNMD_SetMDAgentTypeApproveAgentType" Method="SUNMD_SetMDAgentTypeApproveAgentType">
+    <Parameter Name="pRequestRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAgentType" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetMDAgentTypeApproveAgentTypeResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="apiGet.SUNMD_GetMDAgentTypeApproveList" Method="SUNMD_GetMDAgentTypeApproveList">
     <Parameter Name="pRecStatus" Type="System.String" DbType="VarChar(15)" />
     <ElementType Name="SUNMD_GetMDAgentTypeApproveListResult">
@@ -1114,20 +1127,8 @@
       <Column Name="UpdCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="ApprovedCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="TeamCName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="AccountTypeName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="TotalCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiSet.SUNMD_SetMDAgentTypeApproveAgentType" Method="SUNMD_SetMDAgentTypeApproveAgentType">
-    <Parameter Name="pRequestRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAgentType" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SUNMD_SetMDAgentTypeApproveAgentTypeResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

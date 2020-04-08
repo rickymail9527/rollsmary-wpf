@@ -29,7 +29,8 @@ BEGIN
 			UpdCName             NVARCHAR(30),
 			ApprovedCName        NVARCHAR(30),
 			TeamRID              BIGINT,
-			TeamCName            NVARCHAR(40)
+			TeamCName            NVARCHAR(40),
+			AccountTypeName      NVARCHAR(50)
 		)
 	--*/
 
@@ -66,13 +67,14 @@ BEGIN
 	ISNULL(mu3.wCName,'') AS UpdCName,
 	ISNULL(mu4.wCName,'') AS ApprovedCName,
     --ISNULL(caf.wTeamRid,0) AS TeamRID,
-	ISNULL(caf.wName,'') AS TeamCName
-		
+	ISNULL(caf.wName,'') AS TeamCName,
+	ISNULL(mlu.wTitle,'') AS AccountTypeName
 	FROM dbo.MDAgentTypeApprove AS mata 
 	INNER JOIN RollsMary.dbo.mAgent AS ma ON ma.wAgentCodeIn = mata.AgentCodeIn
 	LEFT JOIN cteAgentFollow AS caf ON mata.AgentCodeIn = caf.wAgentCodeIn
 	LEFT JOIN RollsMary.dbo.mUsr AS mu3 ON mu3.RowID = mata.UpdBy
 	LEFT JOIN RollsMary.dbo.mUsr AS mu4 ON mu4.RowID = mata.ApprovedBy
+	LEFT JOIN RollsMary.dbo.mLookUp AS mlu ON ma.wAccountType = mlu.wCode AND mlu.wActive = 'Y'
 	WHERE
      (@sRecStatus = '' OR (@sRecStatus=mata.RecStatus))
 	),
