@@ -118,6 +118,7 @@
     <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
     <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
+    <Compile Include="Global\Constants\CreditNoticeApprovalStatus.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_RecStatus.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_SubType.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_Type.cs" />
@@ -182,6 +183,8 @@
     <Compile Include="Global\Constants\IsNew.cs" />
     <Compile Include="Global\Constants\NonStandardLossNotice.cs" />
     <Compile Include="Global\Constants\RecordStatus.cs" />
+    <Compile Include="Global\OptionLst\AgentDtlActionTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\AgentDtlFieldNameOptLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
@@ -944,10 +947,12 @@
     <Compile Include="Helper\WebApiRpMsg.cs" />
     <Compile Include="Helper\XmlUtil.cs" />
     <Compile Include="Models\AgentAccountTypeOption.cs" />
+    <Compile Include="Models\AgentBlackListCheckModel.cs" />
     <Compile Include="Models\AgentFollowImportV2Model.cs" />
     <Compile Include="Models\AgentFollowImportModel.cs" />
     <Compile Include="Models\AgentIdentifyUpdateModel.cs" />
     <Compile Include="Models\APICallLoggingModel.cs" />
+    <Compile Include="Models\BlackListInfoModel.cs" />
     <Compile Include="Models\BlackListMatchModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />
     <Compile Include="Models\Chart\ChartPieDisplayModel.cs" />

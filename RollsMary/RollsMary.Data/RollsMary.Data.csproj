@@ -854,6 +854,7 @@
     <Compile Include="Infos\Report\BFReport\ExRptMonthTotalPoint.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentRemarkHis.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRoveTranDetail.cs" />
+    <Compile Include="Infos\Report\BlackListReport\ExRptBlackListReport.cs" />
     <Compile Include="Infos\Report\BlackListReport\ExRptBlackListTranLog.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReportV2_Cage.cs" />
     <Compile Include="Infos\Report\CutPenaltyReport\ExRptComMarkerCutPenaltyLstReport.cs" />
@@ -1953,6 +1954,8 @@
     <Compile Include="RequestModels\Agent\ActionSetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCategoryInActiveWhiteListRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Agent\GetBlackListInfoByMatchKeyRt.cs" />
+    <Compile Include="RequestModels\Agent\GetDocumentByCategoryTypeRt.cs" />
     <Compile Include="RequestModels\Agent\ImmediatelyAgentAccountTypeUpDownV4Rt.cs" />
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
     <Compile Include="RequestModels\Agent\AgentTestModel.cs" />
@@ -1977,6 +1980,7 @@
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
+    <Compile Include="RequestModels\Base\SetDocumentSUNERPModel.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityCountRt.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityListRt.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentCalendarRt.cs" />
@@ -2155,6 +2159,7 @@
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSet_SpecialRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerNewsRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerCardCodeRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetBlackListInfoByMatchKeyRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPitRequestListCountRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPokerAgentRollInfoRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerReserveLstRt.cs" />

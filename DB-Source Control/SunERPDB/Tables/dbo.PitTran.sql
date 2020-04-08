@@ -1,0 +1,150 @@
+CREATE TABLE [dbo].[PitTran]
+(
+[RowID] [bigint] NOT NULL CONSTRAINT [DF_PitTran_RowID] DEFAULT (''),
+[CompNo] [int] NOT NULL CONSTRAINT [DF_PitTran_CompNo] DEFAULT ((0)),
+[CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_CageCodeIn] DEFAULT (''),
+[CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_PitTran_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
+[PitDate] [date] NOT NULL CONSTRAINT [DF_PitTran_Date] DEFAULT ([dbo].[fnUTC8Now]()),
+[PitYear] [varchar] (4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_Year] DEFAULT (''),
+[PitMonth] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_Month] DEFAULT (''),
+[CheckInDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTran_CheckInDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[CheckOutPitDate] [date] NULL,
+[CheckOutDT] [datetime2] NULL,
+[AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_AgentCodeIn] DEFAULT (''),
+[PitAuthType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_PitAuthType] DEFAULT (''),
+[AgentType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_AgentType] DEFAULT (''),
+[MDAgentType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_MDAgentType] DEFAULT (''),
+[RollTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_RollTranNo] DEFAULT (''),
+[RollTranSection] [int] NOT NULL CONSTRAINT [DF_PitTran_RollTranSection] DEFAULT ((0)),
+[AgentStaffName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_AgentStaffName] DEFAULT (''),
+[CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_CurrCode] DEFAULT (''),
+[ChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_ChipCode] DEFAULT (''),
+[PlayType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_PlayType] DEFAULT (''),
+[FxRate] [numeric] (12, 6) NOT NULL CONSTRAINT [DF_PitTran_FxRate] DEFAULT ((0)),
+[OperateType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_OperateType] DEFAULT (''),
+[RouteUsrID] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_RouteUsrID] DEFAULT (''),
+[Remark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_Remark] DEFAULT (''),
+[SMSRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_SMSRemark] DEFAULT (''),
+[AdmissionID] [bigint] NOT NULL CONSTRAINT [DF_PitTran_AdmissionID] DEFAULT ((0)),
+[RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_Status] DEFAULT ('A'),
+[IsNextShiftCheckIn] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsNextShiftCheckIn] DEFAULT ('N'),
+[IsNextShiftCheckOut] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsNextShiftCheckOut] DEFAULT ('N'),
+[UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTran_UpdBy] DEFAULT ((0)),
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTran_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[IsEnableContact] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsEnableContact] DEFAULT ('N'),
+[ContactType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_ContactType] DEFAULT ('')
+) ON [OLTP_DFG]
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE TRIGGER [dbo].[trePitTran] ON [dbo].[PitTran]
+WITH EXECUTE AS CALLER
+FOR INSERT, UPDATE, DELETE
+AS
+BEGIN
+	SET NOCOUNT ON;
+	DECLARE @sNow datetime = getdate()
+	DECLARE @sContext_info varbinary(128)
+        
+	SET @sContext_info = CONTEXT_INFO()
+
+	IF @sContext_info IS NULL OR CAST(@sContext_info AS VARCHAR(128)) <> N'skipTableLog' BEGIN
+	    DECLARE
+        	@sTableName			VARCHAR(50) = '',
+            @sEventType			VARCHAR(1),
+    		@sCompNo			INT,
+        	@sCageCodeIn		VARCHAR(14),
+	        @sAgentCodeIn		VARCHAR(14),
+    	    @sRowId				BIGINT,
+	        @sContentOld		NVARCHAR(MAX) = '',
+    	    @sContentNew		NVARCHAR(MAX) = '',
+	        @sUpdBy				BIGINT,
+    	    @sUpdDt				DATETIME2(6),
+    		@sRtnCode			INT,
+	        @pErrMsg			NVARCHAR(2000)
+
+		SELECT
+    		@sTableName = OBJECT_NAME(parent_id)
+		FROM
+    		sys.triggers
+		WHERE
+    		object_id = @@PROCID
+
+		IF EXISTS(SELECT * FROM inserted)
+			IF EXISTS(SELECT * FROM deleted)
+				SELECT @sEventType = 'u'
+			ELSE
+				SELECT @sEventType = 'i'
+		ELSE
+			IF EXISTS(SELECT * FROM deleted)
+				SELECT @sEventType = 'd'
+			ELSE
+				SELECT @sEventType = '-'
+
+    	DECLARE curData CURSOR FOR 
+        	SELECT RowID, CompNo, CageCodeIn, AgentCodeIn, UpdBy, UpdDt FROM inserted
+            UNION
+            (SELECT RowID, CompNo, CageCodeIn, AgentCodeIn, UpdBy, UpdDt FROM deleted WHERE (@sEventType IN ('d')))
+        OPEN curData
+        FETCH NEXT FROM curData INTO @sRowId, @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sUpdBy, @sUpdDt
+        WHILE (@@FETCH_STATUS = 0) BEGIN
+        	
+        	IF (@sEventType = 'i' OR @sEventType = 'u')
+	        	SET @sContentNew = (SELECT * FROM inserted WHERE RowID = @sRowID FOR XML AUTO)
+            IF (@sEventType = 'd' OR @sEventType = 'u')
+	            SET @sContentOld = (SELECT * FROM deleted WHERE RowID = @sRowID FOR XML AUTO)
+
+            EXEC spa.WriteTableLog @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sRowId, @sTableName, @sContentOld, @sContentNew, @sEventType, @sUpdBy, @sUpdDt
+	        
+            FETCH NEXT FROM curData INTO @sRowId, @sCompNo, @sCageCodeIn, @sAgentCodeIn, @sUpdBy, @sUpdDt
+        END
+        
+        CLOSE curData
+        DEALLOCATE curData
+	END
+END
+GO
+ALTER TABLE [dbo].[PitTran] ADD CONSTRAINT [PK_PitTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+GO
+CREATE NONCLUSTERED INDEX [PitTran_idx02] ON [dbo].[PitTran] ([AdmissionID]) ON [OLTP_IFG]
+GO
+CREATE NONCLUSTERED INDEX [PitTran_idx05] ON [dbo].[PitTran] ([AgentCodeIn]) ON [OLTP_IFG]
+GO
+CREATE NONCLUSTERED INDEX [PitTran_idx06] ON [dbo].[PitTran] ([CompNo], [CageCodeIn]) INCLUDE ([CheckInDT], [CheckOutDT], [RecStatus], [RowID]) ON [OLTP_IFG]
+GO
+CREATE NONCLUSTERED INDEX [PitTran_idx01] ON [dbo].[PitTran] ([CompNo], [CageCodeIn], [CheckInDT], [AgentCodeIn]) INCLUDE ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+GO
+CREATE NONCLUSTERED INDEX [PitTran_idx04] ON [dbo].[PitTran] ([PitDate]) INCLUDE ([CageCodeIn], [CompNo], [RecStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+GO
+CREATE NONCLUSTERED INDEX [PitTran_idx03] ON [dbo].[PitTran] ([RollTranNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'交易人姓名', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'AgentStaffName'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'入場日期', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'CheckInDT'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'離場時間', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'CheckOutDT'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'CompNo 公司編號', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'CompNo'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'是否下一更客人 ... 
+Y : 下一更客人 (當前更期會顯示) / N : 本更客人', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'IsNextShiftCheckIn'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'是否下一更離場 ... 
+Y : 下一更離場 (需要再填寫上下數) / N : 本更客人', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'IsNextShiftCheckOut'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'營運種類', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'OperateType'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'在場授權人
+無 - NONE
+伙記 - AUTH
+戶主 - OWNER
+幕老 - BOSS', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'PitAuthType'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'P - Pending 未有轉碼卡入場 / A - 入場 / T - 已離場', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'RecStatus'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'路扯用戶ID', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'RouteUsrID'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'PitTranRowID', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'RowID'
+GO

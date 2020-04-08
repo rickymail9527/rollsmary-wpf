@@ -1,0 +1,138 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spq].[GetRptPitTranfoodOrder]
+
+/*
+			exec [spq].[GetRptPitTranfoodOrder] 80000000010077
+	*/
+
+	@pPitTranFoodOrderRID		BIGINT
+AS
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+
+	DECLARE
+	@sPitTranFoodOrderRID		BIGINT = @pPitTranFoodOrderRID
+
+	/*
+	DECLARE @sResult TABLE (
+		PitTranFoodOrderRID	BIGINT, 	
+		CompCName			NVARCHAR(30),
+		CustNameDisplay		NVARCHAR(50),
+		OrderTranNo			varchar(20),		
+		Qty					INT,
+		OrderItem			NVARCHAR(30),
+		Amt					NUMERIC(18, 4),
+		LocationName		NVARCHAR(200),
+		OrderUpdDate		DATE,
+		OrderUpdTime		TIMESTAMP,
+	)
+	--*/
+
+	CREATE TABLE #sFoodOrder(
+		PitTranFoodOrderRID	BIGINT, 
+		CompCName			NVARCHAR(30),		
+		OrderTranNo			VARCHAR(20),		
+		Qty					INT,
+		OrderItem			NVARCHAR(30),
+		Amt					NUMERIC(18, 4),
+		LocationRID			BIGINT,
+		CustName			NVARCHAR(50),
+		OrderUpdDT			DATETIME2(7)		
+	)
+
+	
+	
+	CREATE TABLE #sPitCustTmpList (
+	PitTranRID			BIGINT,
+	CustType			VARCHAR(10),
+	ReferRID			BIGINT,
+	CustName			NVARCHAR(50),
+	CustNickName		NVARCHAR(50),
+	CustNameDisplay	NVARCHAR(110)
+	)
+
+	CREATE TABLE #sPitCustList (
+	PitTranRID			BIGINT,
+	CustType			VARCHAR(10),
+	CustNameDisplay	NVARCHAR(500),
+	)
+
+
+
+	INSERT INTO #sFoodOrder
+	(	PitTranFoodOrderRID,
+		CompCName,
+	    OrderTranNo,
+	    Qty,
+	    OrderItem,
+	    Amt,
+		LocationRID,
+		CustName,
+	    OrderUpdDT
+		
+	)
+	SELECT 
+	ptfod.PitTranFoodOrderRID,
+	mc.wCName,
+	ptfo.OrderTranNo,
+	ptfod.Qty,
+	ot.SubCategoryCName,
+	ot.amt,
+	ptfo.LocationRID,
+	ptfo.CustName,
+	ptfo.UpdDT
+	FROM dbo.PitTranFoodOrderDtl ptfod
+	INNER JOIN dbo.PitTranFoodOrder ptfo ON ptfo.RowID = @sPitTranFoodOrderRID
+	INNER JOIN dbo.OrderItem ot ON ot.RowID = ptfod.OrderItemRID
+	INNER JOIN RollsMary.dbo.mCompany mc ON ptfo.CompNo = mc.wCompNo
+	WHERE ptfod.PitTranFoodOrderRID = @sPitTranFoodOrderRID
+
+	
+
+
+
+
+	SELECT 
+	so.PitTranFoodOrderRID,
+	so.CompCName,
+	ISNULL(so.CustName, '' ) AS CustNameDisplay,
+	so.OrderTranNo,
+	so.Qty,
+	so.OrderItem,
+	so.Amt,
+	pl.LocationName,
+	CONVERT(DATE,so.OrderUpdDT) AS OrderUpdDate,
+	CONVERT(TIME(0),so.OrderUpdDT) AS OrderUpdTime
+	FROM #sFoodOrder so
+	INNER JOIN dbo.PitLocation pl ON pl.RowID = so.LocationRID
+
+
+
+	
+
+	IF OBJECT_ID('tempdb..#sFoodOrder') IS NOT NULL 
+	DROP TABLE #sFoodOrder
+
+	IF OBJECT_ID('tempdb..#sPitCustTmpList') IS NOT NULL 
+	DROP TABLE #sPitCustTmpList
+	
+	IF OBJECT_ID('tempdb..#sPitCustList') IS NOT NULL 
+	DROP TABLE #sPitCustList
+
+
+
+END
+
+
+
+
+
+
+
+
+GO
