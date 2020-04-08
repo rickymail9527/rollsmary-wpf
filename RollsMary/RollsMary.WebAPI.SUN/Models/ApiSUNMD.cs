@@ -2522,6 +2522,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty("teamCName")]
         public string TeamCName { get; set; }
+
+        [JsonProperty("accountTypeName")]
+        public string AccountTypeName { get; set; }
     }
 
     public class SetMDAgentTypeApproveAgentTypeModel {
