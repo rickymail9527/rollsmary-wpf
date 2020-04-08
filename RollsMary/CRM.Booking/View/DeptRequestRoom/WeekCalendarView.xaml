@@ -705,13 +705,7 @@
                 Text="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value, Converter={ValueSelector TrueValue={x:Static lang:Lang.txtHotelTotalAllotmentQtyTitle}, FalseValue={x:Static lang:Lang.txtHotelRoomQtyTitle}}, ConverterParameter='Hotel'}" />
         </DockPanel>
         <AdornerDecorator>
-            <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
-                <b:AdornerBehaviour.ShowAdorner>
-                    <MultiBinding Converter="{MultiBooleanOperator}">
-                        <Binding Path="IsBusy" />
-                        <Binding Path="ShowBusyCtrl" />
-                    </MultiBinding>
-                </b:AdornerBehaviour.ShowAdorner>
+            <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay, IsAsync=True}">
                 <!--  Room Filter  -->
                 <ListBox
                     DockPanel.Dock="Top"

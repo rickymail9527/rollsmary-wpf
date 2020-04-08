@@ -261,7 +261,7 @@ namespace CRM.Master.ViewModel {
                 var _rp = __repository.SetTicketCollectionPoint(rt, ParamIn.bActionType);
 
                 if (_rp?.msg == "OK") {
-                    CRM.Share.Global.OptionLst.TicketCollectionPointLst.ClearTicketCollectionPointLst();//取票地点有更新，则清空重新Load 取票地点
+                    CRM.Share.Global.OptionLst.TicketCollectionPointList.Cleanup();//取票地点有更新，则清空重新Load 取票地点
                     ShowMessage(DialogType.Information, string.Format("{0} - {1}", ParamIn.bActionType.ToString(), Lang.global_msgSuccess));
                     Run_CloseCommand();
                 } else {

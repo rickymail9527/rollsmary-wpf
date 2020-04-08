@@ -3,14 +3,14 @@ using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class GetDeptRoomCalendarSummaryRt : BaseRt {
+    public class SetDeptRoomFollowQueryRt : BaseRt {
         [DataMember]
-        public string pTime { get; set; }
+        public long pUserRID { get; set; }
 
         [DataMember]
-        public string pFilterXML { get; set; }
+        public long pUpdBy { get; set; }
 
         [DataMember]
-        public string pLangCd { get; set; }
+        public long[] pFollowUser { get; set; }
     }
 }

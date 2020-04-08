@@ -7,15 +7,18 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
-using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 
 namespace CRM.Booking.ViewModels {
-    public class DeptRequestRoomViewModel : DeptRoomBase {
+    public sealed class DeptRequestRoomViewModel : DeptRoomBase {
+        private bool __isSelectCalendarManual = true;
+        private bool __isSignalRBusy = false;
+
         private CalendarViewModel __calendarVM;
         public CalendarViewModel CalendarVM {
             get {
@@ -23,15 +26,11 @@ namespace CRM.Booking.ViewModels {
                     __calendarVM = new CalendarViewModel();
                     __calendarVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
-                            case nameof(__calendarVM.SelectedDate):
-                                // 2019-03-18：OP#25886
-                                //this.RoomRequestVM.SetCheckInDate(__calendarVM.SelectedDate ?? DateTime.Now);
-                                this.RoomRequestSummaryVM.SetRequestDate(__calendarVM.SelectedDate);
+                            case nameof(__calendarVM.SelectedDate): // 2019-03-18：OP#25886
+                                this.RoomRequestSummaryVM.SelectedDate = __calendarVM.SelectedDate;
                                 break;
-                            case nameof(__calendarVM.IsBusy):
-                                this.SetBusy();
-                                break;
-                            default:
+                            case nameof(__calendarVM.CalendarDateLst):
+                                this.LoadDeptRoomSummary(null, null, __calendarVM.GetCalendarSummaryRt(), null);
                                 break;
                         }
                     };
@@ -48,18 +47,8 @@ namespace CRM.Booking.ViewModels {
                     __weekCalendarVM = new WeekCalendarViewModel();
                     __weekCalendarVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
-                            // 2019-03-18：OP#25886
-                            //case nameof(__weekCalendarVM.SelectedDate):
-                            // this.RoomRequestVM.SetCheckInDate(__weekCalendarVM.SelectedDate);
-                            // this.RoomRequestSummaryVM.SetRequestDate(__weekCalendarVM.SelectedDate);
-                            //break;
-                            // case nameof(__weekCalendarVM.SelectedHotelRid):
-                            // this.RoomRequestVM.SetHotel(__weekCalendarVM.SelectedHotelRid);
-                            //break;
-                            case nameof(__weekCalendarVM.IsBusy):
-                                this.SetBusy();
-                                break;
-                            default:
+                            case "LoadWeekCalendarSummary":
+                                this.LoadDeptRoomSummary(null, null, null, __weekCalendarVM.GetWeekCalendarSummaryRt());
                                 break;
                         }
                     };
@@ -76,25 +65,28 @@ namespace CRM.Booking.ViewModels {
                     __roomRequestSummaryVM = new RoomRequestSummaryViewModel();
                     __roomRequestSummaryVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
+                            case nameof(__roomRequestSummaryVM.PageVM.PageNum):
+                                this.LoadDeptRoomSummary(null, __roomRequestSummaryVM.GetSummaryLstRt(), null, null);
+                                break;
                             // SelectedRegion、SelectedHotelType通過SelectedHotel更新Calendar數據
                             case nameof(__roomRequestSummaryVM.SelectedRegion):
-                                this.CalendarVM.SelectedRegigon = __roomRequestSummaryVM.SelectedRegion;
+                                this.CalendarVM.SelectedRegion = __roomRequestSummaryVM.SelectedRegion;
                                 break;
                             case nameof(__roomRequestSummaryVM.SelectedHotelType):
                                 this.CalendarVM.SelectedHotelType = __roomRequestSummaryVM.SelectedHotelType;
                                 break;
                             case nameof(__roomRequestSummaryVM.SelectedHotel):
-                                this.CalendarVM.SetRequestHotelRoom(__roomRequestSummaryVM.SelectedHotel, null);
+                                this.CalendarVM.SelectedHotel = __roomRequestSummaryVM.SelectedHotel;
+                                this.LoadDeptRoomSummary(null, this.IsLoaded ? __roomRequestSummaryVM.GetSummaryLstRt() : null, this.IsLoaded ? this.CalendarVM.GetCalendarSummaryRt() : null, null);
                                 break;
                             case nameof(__roomRequestSummaryVM.SelectedRoomReqSummary):
                                 var hotel = new Option { KeyID = __roomRequestSummaryVM.SelectedRoomReqSummary?.HotelRid, Title = __roomRequestSummaryVM.SelectedRoomReqSummary?.HotelName };
                                 var room = new Option { KeyID = __roomRequestSummaryVM.SelectedRoomReqSummary?.RoomRid, Title = __roomRequestSummaryVM.SelectedRoomReqSummary?.RoomName };
-                                this.CalendarVM.SetRequestHotelRoom(__roomRequestSummaryVM.SelectedRoomReqSummary == null ? __roomRequestSummaryVM.SelectedHotel : hotel, __roomRequestSummaryVM.SelectedRoomReqSummary?.RoomRid > 0 ? room : null);
-                                break;
-                            case nameof(__roomRequestSummaryVM.IsBusy):
-                                this.SetBusy();
-                                break;
-                            default:
+
+                                this.CalendarVM.SelectedHotel = __roomRequestSummaryVM.SelectedRoomReqSummary == null ? __roomRequestSummaryVM.SelectedHotel : hotel;
+                                this.CalendarVM.SelectedRoom = __roomRequestSummaryVM.SelectedRoomReqSummary?.RoomRid > 0 ? room : null;
+
+                                this.LoadDeptRoomSummary(null, null, this.CalendarVM.GetCalendarSummaryRt(), null);
                                 break;
                         }
                     };
@@ -122,13 +114,8 @@ namespace CRM.Booking.ViewModels {
                                 if (__roomRequestVM.SelectedEventRid > 0) {
                                     this.CalendarVM.SelectedYearMonth = __roomRequestVM.SelectedDate;
                                     this.WeekCalendarVM.SetRequestDate(__roomRequestVM.SelectedDate);
-                                    this.RoomRequestSummaryVM.SetRequestDate(__roomRequestVM.SelectedDate);
+                                    this.RoomRequestSummaryVM.SelectedDate = __roomRequestVM.SelectedDate;
                                 }
-                                break;
-                            case nameof(__roomRequestVM.IsBusy):
-                                this.SetBusy();
-                                break;
-                            default:
                                 break;
                         }
                     };
@@ -138,16 +125,10 @@ namespace CRM.Booking.ViewModels {
             }
         }
 
-        public override bool ShowBusyCtrl {
-            get { return base.ShowBusyCtrl; }
-            set {
-                // 如果整個頁面Load數據，只顯示一個頁面Loading，否則顯示各自模塊的Loading
-                base.ShowBusyCtrl = value;
-                this.CalendarVM.ShowBusyCtrl = !value;
-                this.WeekCalendarVM.ShowBusyCtrl = !value;
-                this.RoomRequestSummaryVM.ShowBusyCtrl = !value;
-                this.RoomRequestVM.ShowBusyCtrl = !value;
-            }
+        // 需求部门
+        private ReadOnlyCollection<Option> __deptLst;
+        public ReadOnlyCollection<Option> DeptLst {
+            get { return __deptLst ?? (__deptLst = DeptRoomOptions.GetRequestDeptLst()); }
         }
 
         // 訂房部門
@@ -156,110 +137,114 @@ namespace CRM.Booking.ViewModels {
             get { return __selectedDept; }
             set {
                 if (this.SetValue(ref __selectedDept, value) && value != null) {
-                    var pDeptCd = value.Key;
-
                     // 2019-03-06
-                    this.FunctionCd = wFunctionCd = $"DEPTREQUESTROOM_{pDeptCd}";
+                    this.FunctionCd = wFunctionCd = $"DEPTREQUESTROOM_{value.Key}";
 
                     // 是否顯房額/日曆
-                    this.IsCalendarVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == this.FunctionCd && item.wActionType == "SHOWCALENDAR");
-                    this.IsWeekCalendarVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == this.FunctionCd && item.wActionType == "SHOWEEKCALENDAR");
-                    //是否顯示分配率
-                    this.IsFollowSummaryVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == this.FunctionCd && item.wActionType == "FOLLOWSUMMARY");
-                    this.IsRoomAllotmentLinkVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == this.FunctionCd && item.wActionType == "ROOMALLOTMENT");
+                    this.IsCalendarVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "SHOWCALENDAR");
+                    // 是否顯示酒店房數列表
+                    this.IsWeekCalendarVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "SHOWEEKCALENDAR");
+                    // 是否顯示訂房備註
+                    this.IsDeptRoomLogVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "SHOWDEPTROOMLOG");
+                    // 是否顯示分配率
+                    this.IsFollowSummaryVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "FOLLOWSUMMARY");
+                    // 是否显示每日房间配置跳转
+                    this.IsRoomAllotmentLinkVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "ROOMALLOTMENT");
+                    // 是否顯示Action Log
+                    this.IsActionLogVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == wFunctionCd && item.wActionType == "SHOWACTIONLOG");
+                    // 是否顯示服務備註
+                    this.IsServiceRemarkVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == "DEPTREQUESTROOM_ROOM" && item.wActionType == "SERVICEREMARK");
                     // 日曆圖表下拉列表是否可見
                     this.CalendarViewLst.Where(item => item.Key == "Calendar").Foreach(item => item.IsEnabled = this.IsCalendarVisible);
                     // 房數列表、總額列表下拉列表是否可見
                     this.CalendarViewLst.Where(item => item.Key == "Hotel" || item.Key == "HotelRoom").Foreach(item => item.IsEnabled = this.IsWeekCalendarVisible);
                     // 如果房數列表可見默認顯示，否則顯示日曆圖表
-                    this.SelectedCalendarView = this.IsWeekCalendarVisible ? this.SelectedCalendarView.IsNull("HotelRoom") : "Calendar";
-                    //是否顯示Action Log
-                    this.IsActionLogVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == this.FunctionCd && item.wActionType == "SHOWACTIONLOG");
+                    this.__isSelectCalendarManual = false;
+                    this.SelectedCalendarView = this.IsWeekCalendarVisible ? (this.CalendarViewLst.FirstOrDefault(item => item.IsEnabled && item.Key == this.SelectedCalendarView)?.Key).IsNull("HotelRoom") : (this.IsCalendarVisible ? "Calendar" : string.Empty);
+                    this.__isSelectCalendarManual = true;
                     // 刷新匯出報表權限
                     this.Set_CommandEnable(CommandLst.ExportCommand, false, false);
 
-                    this.CalendarVM.SetRequestDepartment(pDeptCd, this.IsCalendarVisible);
-                    this.WeekCalendarVM.SetRequestDepartment(pDeptCd, IsWeekCalendarVisible);
-                    this.RoomRequestSummaryVM.SetRequestDepartment(pDeptCd, this.IsCalendarVisible);
-                    this.RoomRequestVM.SetRequestDepartment(pDeptCd);
+                    this.DeptCd = value.Key;
                 }
-            }
-        }
-
-        private ReadOnlyCollection<Option> __deptLst;
-        public ReadOnlyCollection<Option> DeptLst {
-            get { return __deptLst ?? (__deptLst = new ReadOnlyCollection<Option>(RequestRoomDeptLst.Get())); }
-        }
-
-        private string __selectedCalendarView;
-        public string SelectedCalendarView {
-            get { return __selectedCalendarView; }
-            set { this.SetValue(ref __selectedCalendarView, value); }
-        }
-
-        private ReadOnlyCollection<Option> __calendarViewLst;
-        public ReadOnlyCollection<Option> CalendarViewLst {
-            get {
-                return __calendarViewLst ?? (__calendarViewLst = new ReadOnlyCollection<Option>(
-                    new[] {
-                        new Option { Key = "Calendar", Title = Lang.txtDeptReqRoomCalandarView },
-                        new Option { Key = "HotelRoom", Title = Lang.txtDeptReqRoomHotelRoomView },
-                        new Option { Key = "Hotel", Title = Lang.txtDeptReqRoomHotelView}
-                    }
-                ));
             }
         }
 
         #region CONSTRUCTOR
         public DeptRequestRoomViewModel() {
+            base.Cleanup();
             // 選擇默認登錄部門
-            this.SelectedDept = DeptLst.FirstOrDefault(item => item.Key == LoginInfo.wDept?.ToUpper()) ?? DeptLst.First();
+            this.SelectedDept = DeptLst.FirstOrDefault(item => item.Key == LoginInfo.wDept?.ToUpper()) ?? DeptLst.FirstOrDefault();
+
+            // 選擇不同的日曆
+            this.PropertyChanged += (sender, e) => {
+                switch (e.PropertyName) {
+                    case nameof(this.SelectedCalendarView):
+                        if (this.__isSelectCalendarManual) { // 自動切換日曆，通過DeptCd Change Update Data
+                            this.LoadDeptRoomSummary(null, this.RoomRequestSummaryVM.GetSummaryLstRt(), this.CalendarVM.GetCalendarSummaryRt(), this.WeekCalendarVM.GetWeekCalendarSummaryRt());
+                        }
+                        break;
+                    case nameof(this.DeptCd):
+                        this.RoomRequestSummaryVM.Reset();
+                        this.RoomRequestVM.Reset();
+                        this.LoadDeptRoomSummary(this.RoomRequestVM.GetSummaryRt(), this.RoomRequestSummaryVM.GetSummaryLstRt(), this.CalendarVM.GetCalendarSummaryRt(), this.WeekCalendarVM.GetWeekCalendarSummaryRt());
+                        break;
+                }
+            };
         }
         #endregion
 
         #region OVERRIDE
-        public override void Cleanup() {
-            this.CalendarVM.Cleanup();
-            this.WeekCalendarVM.Cleanup();
-            this.RoomRequestSummaryVM.Cleanup();
-            this.RoomRequestVM.Cleanup();
-
-            base.Cleanup();
+        public override void Run_ExportCommand() {
+            this.ExportRpt();
         }
 
-        public override void Run_ExportCommand() {
-            this.ShowBusyCtrl = true;
-
-            this.RoomRequestVM.ExportRpt(this.SelectedDept.Title);
+        private async void ExportRpt() {
+            this.IsBusy = true;
+            await this.RoomRequestVM.ExportRpt(this.SelectedDept.Title);
+            this.IsBusy = false;
         }
         #endregion
 
-        #region Events
-        public void OnLoaded(object sender, RoutedEventArgs e) {
-            this.ShowBusyCtrl = true;
+        #region EVENTS
+        public async void OnLoaded(object sender, RoutedEventArgs e) {
             this.IsBusy = true;
 
+            await Task.Run(() => DeptRoomOptions.Get(true));
+
+            this.CalendarVM.OnLoaded(sender, e);
+            this.WeekCalendarVM.OnLoaded(sender, e);
+            await this.RoomRequestSummaryVM.OnLoaded(sender, e);
+            this.RoomRequestVM.OnLoaded(sender, e);
+
             this.RegisterMessenger();
+
+            this.LoadDeptRoomSummary(this.RoomRequestVM.GetSummaryRt(), this.RoomRequestSummaryVM.GetSummaryLstRt(), this.CalendarVM.GetCalendarSummaryRt(), this.WeekCalendarVM.GetWeekCalendarSummaryRt());
+
+            base.OnLoaded();
+
+            this.IsBusy = false;
         }
 
         public void OnUnloaded(object sender, RoutedEventArgs e) {
             this.UnRegisterMessenger();
 
-            this.Cleanup();
+            this.CalendarVM.OnUnloaded(sender, e);
+            this.WeekCalendarVM.OnUnloaded(sender, e);
+            this.RoomRequestSummaryVM.OnUnloaded(sender, e);
+            this.RoomRequestVM.OnUnloaded(sender, e);
+
+            base.OnUnloaded();
         }
 
         public void RefreshDataButton_Click(object sender, RoutedEventArgs e) {
-            this.ShowBusyCtrl = true;
-            this.IsBusy = true;
-
-            this.CalendarVM.LoadData();
-            this.WeekCalendarVM.LoadData();
-            this.RoomRequestSummaryVM.LoadData();
             this.RoomRequestVM.LoadData();
+
+            this.LoadDeptRoomSummary(this.RoomRequestVM.GetSummaryRt(), this.RoomRequestSummaryVM.GetSummaryLstRt(), this.CalendarVM.GetCalendarSummaryRt(), this.WeekCalendarVM.GetWeekCalendarSummaryRt());
         }
         #endregion
 
-        #region Message
+        #region MESSAGE
         private void RegisterMessenger() {
             this.UnRegisterMessenger();
 
@@ -271,7 +256,7 @@ namespace CRM.Booking.ViewModels {
             Messenger.Default.Unregister(typeof(DeptRequestRoomViewModel));
         }
 
-        #region Save Message
+        #region SAVE MESSAGE
         private void RegisterSaveMessenger() {
             Messenger.Default.Register<string>(typeof(DeptRequestRoomViewModel), typeof(RoomRequestViewModel), this.OnRecievedDeptRoomMessage);
             Messenger.Default.Register<string>(typeof(DeptRequestRoomViewModel), typeof(RoomResponseViewModel), this.OnRecievedDeptRoomMessage);
@@ -284,12 +269,8 @@ namespace CRM.Booking.ViewModels {
                 case "Saved_Command":
                     // 如果SignalR連接上，由SignalR推送Update數據
                     if (!SysInfo.SignalRConnected) {
-                        this.CalendarVM.LoadData();
-                        this.WeekCalendarVM.LoadData();
-                        this.RoomRequestSummaryVM.LoadData();
+                        this.LoadDeptRoomSummary(this.RoomRequestVM.GetSummaryRt(), this.RoomRequestSummaryVM.GetSummaryLstRt(), this.CalendarVM.GetCalendarSummaryRt(), this.WeekCalendarVM.GetWeekCalendarSummaryRt());
                     }
-                    break;
-                default:
                     break;
             }
         }
@@ -298,7 +279,6 @@ namespace CRM.Booking.ViewModels {
             // 如果SignalR連接上，由SignalR推送Update數據
             if (!SysInfo.SignalRConnected) {
                 this.RoomRequestVM.LoadData(roomReqRid, false);
-                this.RoomRequestVM.LoadDeptReqRoomSummary();
             }
         }
 
@@ -332,34 +312,16 @@ namespace CRM.Booking.ViewModels {
                                     this.UpdateRoomRequest(_repLst.Select(item => item.wDeptReqRoomRid).ToArray());
                                 }
                                 break;
-                            //case "DeptReqRoom": {
-                            //        var _repLst = JsonConvert.DeserializeObject<List<GetDeptRequestRoomLstResult>>(_changedData);
-                            //        this.UpdateCalendarAndSummary();
-                            //        this.UpdateRoomRequest(_repLst.Select(item => item.RowID).ToArray());
-                            //    }
-                            //    break;
-                            default:
-                                break;
                         }
                     } catch { }
                 }
             }
         }
 
-        private void UpdateCalendarAndSummary() {
-            Application.Current.Dispatcher.Invoke(() => {
-                this.CalendarVM.LoadData(false);
-                this.WeekCalendarVM.LoadData(false);
-                this.RoomRequestSummaryVM.LoadData(false);
-            });
-        }
-
         private void UpdateCalendarAndSummary(DateTime[] pChangeDateLst) {
-            if (pChangeDateLst?.Length > 0) {
+            if (pChangeDateLst?.Length > 0 && !this.__isSignalRBusy) {
                 Application.Current.Dispatcher.Invoke(() => {
-                    this.CalendarVM.LoadData(pChangeDateLst);
-                    this.WeekCalendarVM.LoadData(pChangeDateLst);
-                    this.RoomRequestSummaryVM.LoadData(pChangeDateLst);
+                    this.LoadDeptRoomSummary(this.RoomRequestVM.GetSummaryRt(), this.RoomRequestSummaryVM.GetSummaryLstRt(pChangeDateLst), this.CalendarVM.GetCalendarSummaryRt(pChangeDateLst), this.WeekCalendarVM.GetWeekCalendarSummaryRt(pChangeDateLst));
                 });
             }
         }
@@ -367,10 +329,7 @@ namespace CRM.Booking.ViewModels {
         private void UpdateRoomRequest(long[] pDeptReqRoomRidLst) {
             if (pDeptReqRoomRidLst?.Length > 0) {
                 Application.Current.Dispatcher.Invoke(() => {
-                    foreach (var rowid in pDeptReqRoomRidLst.Where(id => id > 0).Distinct())
-                        this.RoomRequestVM.LoadData(rowid, true);
-
-                    this.RoomRequestVM.LoadDeptReqRoomSummary();
+                    pDeptReqRoomRidLst.Where(id => id > 0).Distinct().Foreach(rowid => this.RoomRequestVM.LoadData(rowid, true));
                 });
             }
         }
@@ -391,10 +350,37 @@ namespace CRM.Booking.ViewModels {
         #endregion
         #endregion
 
-        private void SetBusy() {
-            if (this.ShowBusyCtrl) {
-                this.IsBusy = CalendarVM.IsBusy || WeekCalendarVM.IsBusy || RoomRequestSummaryVM.IsBusy || RoomRequestVM.IsBusy;
-                this.ShowBusyCtrl = this.IsBusy;
+        private async void LoadDeptRoomSummary(GetDeptReqRoomSummaryRt pSummaryRt, GetDeptRoomRequestSummaryLstRt pSummaryLstRt, GetDeptRoomCalendarSummaryRt pCalendarSummaryRt, GetDeptRoomWeekCalendarSummaryRt pWeekSummaryRt) {
+            try {
+                this.__isSignalRBusy = true;
+
+                if (pSummaryRt != null || pSummaryLstRt != null || pCalendarSummaryRt != null || pWeekSummaryRt != null) {
+                    this.CalendarVM.IsBusy = pCalendarSummaryRt != null && !this.IsBusy;
+                    this.WeekCalendarVM.IsBusy = pWeekSummaryRt != null && !this.IsBusy;
+                    this.RoomRequestSummaryVM.IsBusy = pSummaryLstRt != null && !this.IsBusy;
+
+                    var _rt = new GetDeptRoomSummaryRt {
+                        pSummaryRt = pSummaryRt,
+                        pSummaryLstRt = pSummaryLstRt,
+                        pCalendarSummaryRt = pCalendarSummaryRt,
+                        pWeekSummaryRt = pWeekSummaryRt,
+                        pIp = LoginInfo.wCurrentIp
+                    };
+
+                    var _rp = await Task.Run(() => Repository.GetDeptRoomSummary(_rt));
+
+                    this.CalendarVM.LoadCalendarSummaryCallback(_rp?.CalendarSummaryRp);
+                    this.WeekCalendarVM.LoadWeekCalendarSummaryCallback(_rp?.WeekSummaryRp);
+                    this.RoomRequestSummaryVM.LoadSummaryLstCallback(_rp?.SummaryLstRp);
+                    this.RoomRequestVM.LoadDeptReqRoomSummaryCallback(_rp?.SummaryRp);
+                }
+            } catch {
+
+            } finally {
+                this.__isSignalRBusy = false;
+                this.CalendarVM.IsBusy = false;
+                this.WeekCalendarVM.IsBusy = false;
+                this.RoomRequestSummaryVM.IsBusy = false;
             }
         }
     }
