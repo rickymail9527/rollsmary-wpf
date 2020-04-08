@@ -196,7 +196,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             if (pRt.pRowID != null) InsertUpdate_Mode = 'U';
 
             try {
-                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                using (var _dc = new SUNVIPDataContext(__cs)) {
                     List<GetTipsTranResult> TipsTranLst = new List<GetTipsTranResult>();
                     TipsTranLst.Add(TipsTran);
                     _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;
@@ -267,7 +267,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             string _pXMLStr = "";
             SetTipsTranResult _TipsTranResult;
             try {
-                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                using (var _dc = new SUNVIPDataContext(__cs)) {
 
                     GetTipsTranResult _Orgdata = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'O').FirstOrDefault(); //only allow closed record to update
                     if (_Orgdata == null) {
@@ -1014,7 +1014,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
             try {
-                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                using (var _dc = new SUNVIPDataContext(__cs)) {
                     List<GetVIPRollTranInTouchResult> InTouchLst = new List<GetVIPRollTranInTouchResult>();
                     InTouchLst.Add(InTouchData);
 
@@ -1171,7 +1171,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
 
             try {
-                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                using (var _dc = new SUNVIPDataContext(__cs)) {
 
                     List<GetVIPServiceResult> VIPServiceLst = new List<GetVIPServiceResult>();
                     VIPServiceLst.Add(VIPServiceData);
@@ -1514,7 +1514,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
 
             try {
-                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                using (var _dc = new SUNVIPDataContext(__cs)) {
 
                     List<GetVIPRealTimeWorkResult> RealTimeWorkLst = new List<GetVIPRealTimeWorkResult>();
                     RealTimeWorkLst.Add(realTimeWorkResult);

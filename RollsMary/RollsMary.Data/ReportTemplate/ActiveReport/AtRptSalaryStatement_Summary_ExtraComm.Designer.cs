@@ -327,8 +327,8 @@
             this.ptQRIOS = new DataDynamics.ActiveReports.Picture();
             this.ptQRAndroid = new DataDynamics.ActiveReports.Picture();
             this.txtAppMsg = new DataDynamics.ActiveReports.Label();
-            this.picture3 = new DataDynamics.ActiveReports.Picture();
             this.picture2 = new DataDynamics.ActiveReports.Picture();
+            this.picture3 = new DataDynamics.ActiveReports.Picture();
             this.picture4 = new DataDynamics.ActiveReports.Picture();
             ((System.ComponentModel.ISupportInitialize)(this.txtDeductMarkerInterest)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox23)).BeginInit();
@@ -534,8 +534,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.ptQRIOS)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptQRAndroid)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtAppMsg)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
@@ -4269,17 +4269,6 @@
             this.txtAppMsg.Top = 0.04F;
             this.txtAppMsg.Width = 2.5F;
             // 
-            // picture3
-            // 
-            this.picture3.Height = 1.1F;
-            this.picture3.HyperLink = null;
-            this.picture3.ImageData = ((System.IO.Stream)(resources.GetObject("picture3.ImageData")));
-            this.picture3.Left = 3.063F;
-            this.picture3.Name = "picture3";
-            this.picture3.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.picture3.Top = 0.302F;
-            this.picture3.Width = 3F;
-            // 
             // picture2
             // 
             this.picture2.Height = 1.1F;
@@ -4290,6 +4279,17 @@
             this.picture2.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
             this.picture2.Top = 0.302F;
             this.picture2.Width = 3F;
+            // 
+            // picture3
+            // 
+            this.picture3.Height = 1.1F;
+            this.picture3.HyperLink = null;
+            this.picture3.ImageData = ((System.IO.Stream)(resources.GetObject("picture3.ImageData")));
+            this.picture3.Left = 3.063F;
+            this.picture3.Name = "picture3";
+            this.picture3.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.picture3.Top = 0.302F;
+            this.picture3.Width = 3F;
             // 
             // picture4
             // 
@@ -4526,8 +4526,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.ptQRIOS)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ptQRAndroid)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtAppMsg)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picture3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
