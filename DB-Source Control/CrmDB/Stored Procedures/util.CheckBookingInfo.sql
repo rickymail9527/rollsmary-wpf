@@ -25,5 +25,4 @@ BEGIN
 	WHERE
 		b.wRefNo = @pBookingRefNo;
 END
-
 GO

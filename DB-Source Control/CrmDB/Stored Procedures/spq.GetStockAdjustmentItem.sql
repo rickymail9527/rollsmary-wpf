@@ -25,7 +25,4 @@ AS
         FROM    dbo.eStockAdjustmentItem sai_t
         WHERE   sai_t.RowID = @pRowID;                                                 
     END;
-
-
-
 GO

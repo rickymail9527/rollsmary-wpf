@@ -27,7 +27,4 @@ AS
         FROM    dbo.mCustomQueryColumn cqc_t
         WHERE   @pRowID = cqc_t.RowID;                                                 
     END;
-
-
-
 GO

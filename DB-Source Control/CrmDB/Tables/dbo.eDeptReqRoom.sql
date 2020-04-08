@@ -6,9 +6,9 @@ CREATE TABLE [dbo].[eDeptReqRoom]
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wHotelRid] [bigint] NOT NULL,
 [wRoomRid] [bigint] NOT NULL,
-[wBigBedQty] [int] NOT NULL CONSTRAINT [DF__eDeptReqR__wBigB__4B0495B8] DEFAULT ((0)),
-[wTwinBedQty] [int] NOT NULL CONSTRAINT [DF__eDeptReqR__wTwin__4BF8B9F1] DEFAULT ((0)),
-[wSuiteRoom1Qty] [int] NOT NULL CONSTRAINT [DF__eDeptReqR__wSetR__4CECDE2A] DEFAULT ((0)),
+[wBigBedQty] [int] NOT NULL CONSTRAINT [DF_eDeptReqRoom_wBigBedCount] DEFAULT ((0)),
+[wTwinBedQty] [int] NOT NULL CONSTRAINT [DF_eDeptReqRoom_wTwinBedCount] DEFAULT ((0)),
+[wSuiteRoom1Qty] [int] NOT NULL CONSTRAINT [DF_eDeptReqRoom_wSetRoomCount] DEFAULT ((0)),
 [wDayOfStay] [int] NOT NULL,
 [wStartDate] [date] NOT NULL,
 [wEndDate] [date] NOT NULL,
@@ -21,7 +21,7 @@ CREATE TABLE [dbo].[eDeptReqRoom]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wEventRid] [bigint] NOT NULL CONSTRAINT [DF__eDeptReqR__wEven__426F4FB7] DEFAULT ((0)),
+[wEventRid] [bigint] NOT NULL CONSTRAINT [DF_eDeptReqRoom_wEventRid] DEFAULT ((0)),
 [wIsNewReqRoom] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptReqR__wIsNe__395AE6C9] DEFAULT ('N'),
 [wIsCancel] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptReqR__wIsCa__6168D823] DEFAULT ('N'),
 [wCancelDt] [datetime2] NULL,
@@ -39,6 +39,4 @@ GO
 ALTER TABLE [dbo].[eDeptReqRoom] ADD CONSTRAINT [PK__eDeptReq__FFEE745153623CCE] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
 GO
 CREATE NONCLUSTERED INDEX [PI_eDeptReqRoom01] ON [dbo].[eDeptReqRoom] ([wRequestDepartment], [wStatus]) ON [CRM_IDX]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'特別事件(mEvent.RowID)', 'SCHEMA', N'dbo', 'TABLE', N'eDeptReqRoom', 'COLUMN', N'wEventRid'
 GO

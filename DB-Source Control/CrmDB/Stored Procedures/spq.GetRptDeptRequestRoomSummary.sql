@@ -53,7 +53,7 @@ AS
             DECLARE @vDay TABLE ( wDate DATE PRIMARY KEY);
             DECLARE @vMapDeptStatus TABLE(wDeptStatus VARCHAR(30) PRIMARY KEY);
 
-            -- CS拒絶 --> CS_RJ，不達標 --> CS_UQ，員工入數出錯 --> CS_MM，客人取消 --> CL，客人取消(2) --> CL2，客人取消(3) --> CL3 >>不計
+            -- CS拒絶 --> CS_RJ，客人取消 --> CL， 客人取消(2) --> CL2，客人取消(3) --> CL3 >>不計
             INSERT INTO @vMapDeptStatus(wDeptStatus) VALUES('CB'), ('CS_AH'), ('CS_RA'), ('CS_RC'), ('CS_RU'), ('RA'), ('RC'), ('RU');
 
             SELECT @sStartDate = wStartDate, @sEndDate = wEndDate FROM dbo.mEvent WHERE RowID = @pEventRid;

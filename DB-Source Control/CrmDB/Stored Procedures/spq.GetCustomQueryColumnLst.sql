@@ -50,7 +50,4 @@ AS
 	FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );
     END;
-
-
-
 GO

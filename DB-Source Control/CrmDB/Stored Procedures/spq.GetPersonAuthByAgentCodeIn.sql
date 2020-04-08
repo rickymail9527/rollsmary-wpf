@@ -24,7 +24,8 @@ AS
                                 ( CASE WHEN mp.wRefRID IS NULL THEN 'N'
                                        ELSE 'Y'
                                   END ) AS wIsAuth ,
-                                ( CASE WHEN mp.wRefRID IS NULL THEN mp.wAgentCodeIn
+                                ( CASE WHEN mp.wRefRID IS NULL
+                                       THEN mp.wAgentCodeIn
                                        ELSE auth.wUpLvlAgentCodeIn
                                   END ) AS wAgentCodeIn ,
                                 ( CASE WHEN mp.wRefRID IS NULL THEN mp.wCName
@@ -33,10 +34,16 @@ AS
                                 mp.wUpdDt
                        FROM     [dbo].mPerson mp --left join dbo.mPersonTravelDoc mpt on mpt.wPersonRID = mp.RowID
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] auth ON auth.RowID = mp.wRefRID
-                                                                             AND auth.wType = 'AUTH'
-                                                                             AND auth.wAuthIdentity IN ( 'AUTH'/*授權人*/, 'BOSS'/*幕後老闆*/, 'OWNER'/*戶主*/, 'DIRECTOR'/*總監*/, 'STAFF'/*伙記*/, 'PARTNER' /*拍檔*/
+                                                              AND auth.wType = 'AUTH'
+                                                              AND auth.wAuthIdentity IN (
+                                                              'AUTH'/*授權人*/,
+                                                              'BOSS'/*幕後老闆*/,
+                                                              'OWNER'/*戶主*/,
+                                                              'DIRECTOR'/*總監*/,
+                                                              'STAFF'/*伙記*/,
+                                                              'PARTNER' /*拍檔*/
 				)
-                                                                             AND mp.wStatus = 'A'
+                                                              AND mp.wStatus = 'A'
                        UNION ALL
                        SELECT   -1 AS RowID ,
                                 auth1.RowID AS wRefRID ,
@@ -47,7 +54,12 @@ AS
                        FROM     [RollsMary].[dbo].[mAgent] auth1
                                 LEFT JOIN [dbo].mPerson mp1 ON auth1.RowID = mp1.wRefRID
                        WHERE    auth1.wType = 'AUTH'
-                                AND auth1.wAuthIdentity IN ( 'AUTH'/*授權人*/, 'BOSS'/*幕後老闆*/, 'OWNER'/*戶主*/, 'DIRECTOR'/*總監*/, 'STAFF'/*伙記*/, 'PARTNER' /*拍檔*/
+                                AND auth1.wAuthIdentity IN ( 'AUTH'/*授權人*/,
+                                                             'BOSS'/*幕後老闆*/,
+                                                             'OWNER'/*戶主*/,
+                                                             'DIRECTOR'/*總監*/,
+                                                             'STAFF'/*伙記*/,
+                                                             'PARTNER' /*拍檔*/
 			)
                                 AND mp1.RowID IS NULL
                                 AND mp1.wStatus = 'A'
@@ -80,8 +92,4 @@ AS
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		FETCH NEXT @pPageSize ROWS ONLY;    
     END;
-
-
-
-
 GO

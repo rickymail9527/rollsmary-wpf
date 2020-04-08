@@ -14,13 +14,9 @@ CREATE TABLE [dbo].[ePurchaseDtl]
 [wUpdBy] [bigint] NOT NULL,
 [wStockInQty] [int] NOT NULL CONSTRAINT [DF_ePurchaseDtl_wStockInQty] DEFAULT ((0)),
 [wValidDate] [datetime2] NULL,
-[wHandleStatus] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__ePurchase__wHand__13B460CE] DEFAULT (''),
-[wHandleRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__ePurchase__wHand__14A88507] DEFAULT ('')
+[wHandleStatus] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ePurchaseDtl_wHandleStatus] DEFAULT (''),
+[wHandleRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ePurchaseDtl_wHandleRemark] DEFAULT ('')
 ) ON [CRM_DATA]
 GO
 ALTER TABLE [dbo].[ePurchaseDtl] ADD CONSTRAINT [PK_ePurchaseDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'處理備註 ', 'SCHEMA', N'dbo', 'TABLE', N'ePurchaseDtl', 'COLUMN', N'wHandleRemark'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'處理狀況', 'SCHEMA', N'dbo', 'TABLE', N'ePurchaseDtl', 'COLUMN', N'wHandleStatus'
 GO

@@ -23,9 +23,9 @@ AS
                 cq_t.wCrtDt ,
                 cq_t.wUpdBy ,
                 cq_t.wUpdDt ,
-                cqtg.wIsDefault ,
+				cqtg.wIsDefault ,
                 'N' AS RecordState
-        FROM    dbo.mCustomQuery cq_t
+        FROM    dbo.mCustomQuery cq_t                
                 LEFT JOIN dbo.mCustomQueryTargetGroup cqtg ON cqtg.wCustomQueryRid = cq_t.RowID
         WHERE   cq_t.wStatus = 'A'
                 AND cq_t.wStatus = 'A'
@@ -38,7 +38,4 @@ AS
                     )
         OPTION  ( RECOMPILE );
     END;
-
-
-
 GO

@@ -14,7 +14,7 @@ CREATE PROCEDURE [spq].[GetExpenseSubtype_Booking]
       @pPageNum INT = 1  
     )
 AS
-    BEGIN
+   BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
         SET NOCOUNT ON;
@@ -51,14 +51,14 @@ AS
                        FROM     [CRM].[dbo].mExpenseSubtype msccv
                                 INNER JOIN dbo.mExpenseType met ON met.RowID = msccv.wExpenseTypeId
                                 INNER JOIN dbo.mLookUp lupec ON msccv.wExpCat = lupec.wCode
-                                                                AND lupec.wType = 'EXPENSE_CATEGORY'
-                                                                AND lupec.wLangCd = @pwLangCd
+                                                              AND lupec.wType = 'EXPENSE_CATEGORY'
+                                                              AND lupec.wLangCd = @pwLangCd
                                 INNER JOIN dbo.mLookUp lupgt ON msccv.wGiftType = lupgt.wCode
-                                                                AND lupgt.wType = 'GIFT_TYPE'
-                                                                AND lupgt.wLangCd = @pwLangCd
+                                                              AND lupgt.wType = 'GIFT_TYPE'
+                                                              AND lupgt.wLangCd = @pwLangCd
                                 INNER JOIN dbo.mLookUp lupgst ON msccv.wGiftSubtype = lupgst.wCode
-                                                                 AND lupgst.wType = 'GIFT_SUB_TYPE'
-                                                                 AND lupgst.wLangCd = @pwLangCd
+                                                              AND lupgst.wType = 'GIFT_SUB_TYPE'
+                                                              AND lupgst.wLangCd = @pwLangCd
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = msccv.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = msccv.wCrtBy
                        WHERE    ( @pwExpenseTypeId = ''
@@ -91,7 +91,4 @@ AS
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
     END;
-
-
-
 GO

@@ -32,6 +32,4 @@ AS
         WHERE   @pRowID = ahd_t.RowId;                                                 
     END;
 
-
-
 GO

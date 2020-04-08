@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [spq].[GetTaskSheetLst_Base_Marketing]
     (
       @pCompNo INT ,
@@ -22,11 +23,11 @@ AS
         WITH    cteData
                   AS ( SELECT   ts.RowID ,
                                 ts.wCompNo ,
-                                ts.wCounterRid ,
-                                sc.wName AS wServiceCounterName ,
+								ts.wCounterRid ,
+								sc.wName AS wServiceCounterName ,
                                 ts.wDeptCd ,
-                                ts.wUsrRid ,
-                                CASE WHEN @pLangCd = 'en-GB' THEN usr.wName
+								ts.wUsrRid ,
+								CASE WHEN @pLangCd = 'en-GB' THEN usr.wName
                                      ELSE usr.wCName
                                 END AS wStaffName ,
                                 ts.wDate ,
@@ -56,18 +57,18 @@ AS
                                      ELSE cu.wCName
                                 END AS wCreatedByCName
                        FROM     dbo.eTaskSheet ts
-                                LEFT JOIN dbo.mServiceCounter sc ON sc.RowID = ts.wCounterRid
+								LEFT JOIN dbo.mServiceCounter sc ON sc.RowID = ts.wCounterRid
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] u ON u.RowID = ts.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] cu ON cu.RowID = ts.wCrtBy
                                 LEFT JOIN dbo.mLookUp d ON ts.wDeptCd = d.wCode
                                                            AND d.wLangCd = @pLangCd
                                                            AND d.wType = 'DEPARTMENT'
                                 LEFT JOIN dbo.mTaskSheetType tst ON ts.wTaskType = tst.wCode
-                                                                    AND ts.wDeptCd = tst.wDepartmentCode
+                                                              AND ts.wDeptCd = tst.wDepartmentCode
                                 LEFT JOIN dbo.mTaskSheetType tstSub ON ts.wSubTaskType = tstSub.wCode
-                                                                       AND tstSub.wParentCode = ts.wTaskType
-                                                                       AND ts.wDeptCd = tst.wDepartmentCode
-                                LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ts.wUsrRid
+                                                              AND tstSub.wParentCode = ts.wTaskType
+                                                              AND ts.wDeptCd = tst.wDepartmentCode
+								LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ts.wUsrRid
                        WHERE    ( @pCompNo = 0
                                   OR ts.wCompNo = @pCompNo
                                 )
@@ -89,15 +90,11 @@ AS
                     c.wRecordCount
             FROM    cteData d ,
                     cteCount c
-            ORDER BY wCrtDt DESC
+            ORDER BY wCrtDt Desc
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 	FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );
 		
     END;
-
-
-
-
 
 GO

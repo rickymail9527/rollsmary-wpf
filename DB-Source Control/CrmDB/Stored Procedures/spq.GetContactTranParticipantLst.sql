@@ -19,11 +19,11 @@ AS
         WITH    cteData
                   AS ( SELECT   ctp.RowID ,
                                 ctp.wContactTranRid ,
-                                ctp.wAgentCodeIn ,
-                                a.wAgentCode_Display ,
-                                CASE WHEN @pLangCd = 'en-GB' THEN a.wEName
+                                ctp.wAgentCodeIn,
+								a.wAgentCode_Display,
+								CASE WHEN @pLangCd = 'en-GB' THEN a.wEName
                                      ELSE a.wCName
-                                END AS wAgentName ,
+								END AS wAgentName,
                                 ctp.wParticipated ,
                                 ctp.wStatus ,
                                 ctp.wCrtDt ,
@@ -39,7 +39,7 @@ AS
                        FROM     dbo.eContactTranParticipant ctp
                                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = ctp.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_cb ON u_cb.RowID = ctp.wCrtBy
-                                LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = ctp.wAgentCodeIn
+								LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = ctp.wAgentCodeIn
                        WHERE    ctp.wContactTranRid = @pContactTranRid
                                 AND ctp.wStatus = @pStatus
                      ),
@@ -57,8 +57,4 @@ AS
         OPTION  ( RECOMPILE );
 
     END;
-
-
-
-
 GO

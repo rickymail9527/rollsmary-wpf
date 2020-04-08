@@ -25,7 +25,7 @@ CREATE TABLE [dbo].[eBooking]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wTravePkgRid] [bigint] NOT NULL CONSTRAINT [DF__RG_Recove__wTrav__158603F9] DEFAULT ((0)),
+[wTravePkgRid] [bigint] NOT NULL CONSTRAINT [DF__eBooking__wTrave__0FC23DAB] DEFAULT ((0)),
 [wEventCodeRid] [bigint] NOT NULL,
 [wAsstBookerEmail] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBooking_wAsstBookerEmail] DEFAULT (''),
 [wDeptFollwedCd] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBooking_wDeptFollwedCd] DEFAULT (''),
@@ -53,13 +53,7 @@ CREATE NONCLUSTERED INDEX [PI_eBooking_01] ON [dbo].[eBooking] ([wDebitDt]) ON [
 GO
 CREATE NONCLUSTERED INDEX [PI_eBooking_02] ON [dbo].[eBooking] ([wDebitDt]) INCLUDE ([RowID], [wDebitAgentCodeIn], [wDebitCounterRid]) ON [CRM_IDX]
 GO
-CREATE NONCLUSTERED INDEX [PI_eBooking_03] ON [dbo].[eBooking] ([wReqAgentCodeIn]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBooking_03] ON [dbo].[eBooking] ([wReqAgentCodeIn]) INCLUDE ([wReqDepartment], [wReqUserRid]) ON [CRM_IDX]
 GO
 CREATE NONCLUSTERED INDEX [PI_eBooking_05] ON [dbo].[eBooking] ([wTravePkgRid]) INCLUDE ([RowID]) ON [CRM_IDX]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'按金日期', 'SCHEMA', N'dbo', 'TABLE', N'eBooking', 'COLUMN', N'wDepositDebitDt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'是否set過按金', 'SCHEMA', N'dbo', 'TABLE', N'eBooking', 'COLUMN', N'wHasDeposit'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'是否選擇旅遊套票', 'SCHEMA', N'dbo', 'TABLE', N'eBooking', 'COLUMN', N'wUseTravelPkg'
 GO

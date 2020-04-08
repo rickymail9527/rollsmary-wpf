@@ -26,8 +26,4 @@ AS
         FROM    dbo.eComplaintFollow cf
         WHERE   cf.RowID = @pRowID;
     END;
-
-
-
-
 GO

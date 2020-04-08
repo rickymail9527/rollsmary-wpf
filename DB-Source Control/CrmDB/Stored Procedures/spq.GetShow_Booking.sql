@@ -74,7 +74,7 @@ AS
             FROM    tResult ,
                     tCount
             ORDER BY wCrtDt DESC
-           OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
+                    OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
 
     END;

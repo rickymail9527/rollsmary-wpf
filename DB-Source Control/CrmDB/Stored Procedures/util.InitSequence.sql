@@ -52,5 +52,4 @@ BEGIN
 	DEALLOCATE vendor_cursor; 
 
 END
-
 GO

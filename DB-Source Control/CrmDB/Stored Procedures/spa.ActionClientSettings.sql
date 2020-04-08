@@ -33,11 +33,21 @@ AS
 
 				--DECLARE @pwPersonRid BigINT = 0
 				
-            EXEC [spa].[SetClientInfo] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pPersonRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 	 													      
-            EXEC [spa].[SetClientTravelDocInfo] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pPersonRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
-            EXEC [spa].[SetPersonMemberCard] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pPersonRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
-            EXEC [spa].[SetPersonPreference] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pPersonRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
-            EXEC [spa].[SetPersonRelationship] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pPersonRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+            EXEC [spa].[SetClientInfo] @pXML, @pActionType, @pMainCompNo,
+                @pNonceToken, 'N', @pPersonRid OUTPUT, @pErrCode OUTPUT,
+                @pErrMsg OUTPUT; 	 													      
+            EXEC [spa].[SetClientTravelDocInfo] @pXML, @pActionType,
+                @pMainCompNo, @pNonceToken, 'N', @pPersonRid, @pErrCode OUTPUT,
+                @pErrMsg OUTPUT;
+            EXEC [spa].[SetPersonMemberCard] @pXML, @pActionType, @pMainCompNo,
+                @pNonceToken, 'N', @pPersonRid, @pErrCode OUTPUT,
+                @pErrMsg OUTPUT;
+            EXEC [spa].[SetPersonPreference] @pXML, @pActionType, @pMainCompNo,
+                @pNonceToken, 'N', @pPersonRid, @pErrCode OUTPUT,
+                @pErrMsg OUTPUT;
+            EXEC [spa].[SetPersonRelationship] @pXML, @pActionType,
+                @pMainCompNo, @pNonceToken, 'N', @pPersonRid, @pErrCode OUTPUT,
+                @pErrMsg OUTPUT;
 
             SET @pPersonOutRid = @pPersonRid;
             IF @sBeginTranCount = 0
@@ -65,7 +75,8 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
+                                  @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 AND ( @xstate = 1
@@ -77,12 +88,11 @@ AS
                 END;
 	        
 	        -- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
 
     END;
-
-
 
 
 

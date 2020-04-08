@@ -25,7 +25,4 @@ AS
         FROM    dbo.eStockInventory si_t
         WHERE   @pRowID = si_t.RowID;                                                 
     END;
-
-
-
 GO

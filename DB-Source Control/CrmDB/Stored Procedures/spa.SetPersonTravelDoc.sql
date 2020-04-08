@@ -3,22 +3,22 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetPersonTravelDoc]
-    (
-      @pXML XML ,
-      @pActionType CHAR(1) , -- I/U/D
-      @pMainCompNo INT ,
-      @pNonceToken VARCHAR(64) ,
-      @pReturnResultSet CHAR(1) = 'N' ,
-      @pErrCode INT = 0 OUTPUT ,
-      @pErrMsg NVARCHAR(200) = '' OUTPUT
-    )
+(
+  @pXML XML ,
+  @pActionType CHAR(1) , -- I/U/D
+  @pMainCompNo INT ,
+  @pNonceToken VARCHAR(64) ,
+  @pReturnResultSet CHAR(1) = 'N',
+  @pErrCode INT = 0 OUTPUT ,
+  @pErrMsg NVARCHAR(200) = '' OUTPUT
+)
 AS
     BEGIN
         SET NOCOUNT ON;
 		
 		--SELECT * FROM mPersonTravelDoc;
 
-        DECLARE @sThisTableName VARCHAR(50) = 'mPersonTravelDoc' , -- For RowID
+	    DECLARE @sThisTableName VARCHAR(50) = 'mPersonTravelDoc' , -- For RowID
             @sBeginTranCount INT = 0 ,
             @sRecCount INT = 0 ,
             @sRuningIndex INT = 1 ,
@@ -34,8 +34,7 @@ AS
 	    
         EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
         
-        SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
-                *
+		SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ),*
         INTO    #sDataSet_SetPersonTravelDoc
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
@@ -76,46 +75,49 @@ AS
                     FROM    #sDataSet_SetPersonTravelDoc;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+                                @sRowID OUTPUT;
 					
                             UPDATE  #sDataSet_SetPersonTravelDoc
-                            SET     RowID = @sRowID
+                            SET    RowID = @sRowID
                             WHERE   wRowNum = @sRuningIndex;
                             SET @sRuningIndex = @sRuningIndex + 1;
                         END;    		        
 				
 				-- MAIN Logic here, example here is inserting dataset to eIOUPenalty
                     INSERT  INTO dbo.[mPersonTravelDoc]
-                            ( [RowID] ,
-                              [wPersonRID] ,
-                              [wIDType] ,
-                              [wIDNo] ,
-                              [wEnglishPinyin] ,
-                              [wIssueAt] ,
-                              [wExpiryDate] ,
-                              [wRemark] ,
-                              [wStatus] ,
-                              [wRefRID] ,
-                              [wCrtBy] ,
-                              [wCrtDt] ,
-                              [wUpdBy] ,
-                              [wUpdDt]
+                            (
+								[RowID],
+								[wPersonRID],
+								[wIDType],
+								[wIDNo],
+								[wEnglishPinyin],
+								[wIssueAt],
+								[wExpiryDate],
+								[wRemark],
+								[wStatus],
+								[wRefRID],
+								[wCrtBy],
+								[wCrtDt],
+								[wUpdBy],
+								[wUpdDt]
 								
 							)
-                            SELECT  mpt.RowID ,
-                                    mpt.wPersonRID ,
-                                    mpt.wIDType ,
-                                    mpt.wIDNo ,
-                                    mpt.wEnglishPinyin ,
-                                    mpt.wIssueAt ,
-                                    mpt.wExpiryDate ,
-                                    mpt.wRemark ,
-                                    mpt.wStatus ,
-                                    mpt.wRefRID ,
-                                    mpt.wUpdBy ,
-                                    dbo.fnUTC8Now() ,
-                                    mpt.wUpdBy ,
-                                    dbo.fnUTC8Now()
+                            SELECT
+	            	                mpt.RowID,
+									mpt.wPersonRID,
+									mpt.wIDType,
+									mpt.wIDNo,
+									mpt.wEnglishPinyin,
+									mpt.wIssueAt,
+									mpt.wExpiryDate,
+									mpt.wRemark,
+									mpt.wStatus,
+									mpt.wRefRID,
+									mpt.wUpdBy,
+									dbo.fnUTC8Now(),
+									mpt.wUpdBy,
+									dbo.fnUTC8Now()
                             FROM    #sDataSet_SetPersonTravelDoc mpt;
 
 
@@ -125,30 +127,30 @@ AS
                     BEGIN
                         UPDATE  mpt
                         SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string
-                                mpt.RowID = tmp.RowID ,
-                                mpt.wPersonRID = tmp.wPersonRID ,
-                                mpt.wIDType = tmp.wIDType ,
-                                mpt.wIDNo = tmp.wIDNo ,
-                                mpt.wEnglishPinyin = tmp.wEnglishPinyin ,
-                                mpt.wIssueAt = tmp.wIssueAt ,
-                                mpt.wExpiryDate = tmp.wExpiryDate ,
-                                mpt.wRemark = tmp.wRemark ,
-                                mpt.wStatus = tmp.wStatus ,
-                                mpt.wRefRID = tmp.wRefRID ,
-                                mpt.wUpdBy = tmp.wUpdBy ,
-                                mpt.wUpdDt = dbo.fnUTC8Now()
-                        FROM    dbo.mPersonTravelDoc AS mpt
+								mpt.RowID = tmp.RowID,
+								mpt.wPersonRID = tmp.wPersonRID,
+								mpt.wIDType = tmp.wIDType,
+								mpt.wIDNo = tmp.wIDNo,
+								mpt.wEnglishPinyin=tmp.wEnglishPinyin,
+								mpt.wIssueAt = tmp.wIssueAt,
+								mpt.wExpiryDate = tmp.wExpiryDate,
+								mpt.wRemark = tmp.wRemark ,
+								mpt.wStatus = tmp.wStatus,
+								mpt.wRefRID =tmp.wRefRID,
+								mpt.wUpdBy = tmp.wUpdBy,
+								mpt.wUpdDt = dbo.fnUTC8Now()
+                  FROM    dbo.mPersonTravelDoc AS mpt
                                 INNER JOIN #sDataSet_SetPersonTravelDoc tmp ON mpt.RowID = tmp.RowID
                         WHERE   mpt.RowID = tmp.RowID;
                     END;
-                ELSE
-                    IF @pActionType = 'D'
+                ELSE                    
+					IF @pActionType = 'D'
                         BEGIN						
-                            UPDATE  dbo.mPersonTravelDoc
-                            SET     wStatus = 'T' ,
-                                    wUpdDt = dbo.fnUTC8Now()
-                            WHERE   RowID IN ( SELECT   RowID
-                                               FROM     #sDataSet_SetPersonTravelDoc );
+                           UPDATE dbo.mPersonTravelDoc
+								SET 
+								wStatus='T',
+								wUpdDt = dbo.fnUTC8Now() 
+								WHERE   RowID IN (SELECT RowID FROM #sDataSet_SetPersonTravelDoc );
                         END;
 
 
@@ -184,7 +186,8 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
+                                  @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 AND ( @xstate = 1
@@ -196,17 +199,13 @@ AS
                 END;
 	        
 	        -- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
 	
         EXEC sp_xml_removedocument @sDocHandle;
 
-        IF OBJECT_ID('tempdb..#sDataSet_SetPersonTravelDoc') IS NOT NULL
-            DROP TABLE #sDataSet_SetPersonTravelDoc;
+		IF OBJECT_ID('tempdb..#sDataSet_SetPersonTravelDoc') IS NOT NULL DROP TABLE #sDataSet_SetPersonTravelDoc;
 		
-    END;
-
-
-
-
+END;
 GO

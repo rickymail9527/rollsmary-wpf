@@ -39,7 +39,8 @@ AS
                                 ( CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
                                        ELSE usr.wCName
                                   END ) AS wUpdByCName ,
-                                ( CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
+                                ( CASE WHEN @pLangCd = 'en-gb'
+                                       THEN crusr.wName
                                        ELSE crusr.wCName
                                   END ) AS wCreatedByCName
                        FROM     [dbo].[mAirport] ma
@@ -75,8 +76,4 @@ AS
 		  FETCH NEXT @pPageSize ROWS ONLY;
 
     END;
-
-
-
-
 GO

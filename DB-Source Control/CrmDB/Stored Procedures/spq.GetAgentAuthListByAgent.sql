@@ -32,8 +32,4 @@ AS
         WHERE   a.wAgentCode_Old = @pAgentCode
                 AND a.wStatus <> 'T';
     END;
-
-
-
-
 GO

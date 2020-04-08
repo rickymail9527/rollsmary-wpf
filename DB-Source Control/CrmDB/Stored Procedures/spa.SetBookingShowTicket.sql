@@ -42,12 +42,12 @@ AS
          
         EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
        
-        SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
+        SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowId ) ,
                 *
         INTO    #sDataSet_SetBookingShowTicket
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)  
 		  WITH (  
-					RowID BIGINT,
+					RowId BIGINT,
 					wBookingShowRid BIGINT,
 					wShowTicketPriceRid BIGINT,
 					wQuantity INT,
@@ -70,15 +70,16 @@ AS
                 BEGIN  
    -- Set RowID by Sequence  
                     UPDATE  #sDataSet_SetBookingShowTicket
-                    SET     RowID = 0;  
+                    SET     RowId = 0;  
                     SELECT  @sRecCount = COUNT(*)
                     FROM    #sDataSet_SetBookingShowTicket;  
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN  
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;  
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+                                @sRowID OUTPUT;  
        
                             UPDATE  #sDataSet_SetBookingShowTicket
-                            SET     RowID = @sRowID
+                            SET     RowId = @sRowID
                             WHERE   wRowNum = @sRuningIndex;  
                             SET @sRuningIndex = @sRuningIndex + 1;  
                         END;                
@@ -98,7 +99,7 @@ AS
                               wAmount ,
                               wCost
                             )
-                            SELECT  ers.RowID ,
+                            SELECT  ers.RowId ,
                                     ers.wBookingShowRid ,
                                     ers.wShowTicketPriceRid ,
                                     ers.wQuantity ,
@@ -116,15 +117,16 @@ AS
                                 INNER JOIN #sDataSet_SetBookingShowTicket tmp ON tmp.wBookingShowRid = bst.wBookingShowRid;
 
                         UPDATE  #sDataSet_SetBookingShowTicket
-                        SET     RowID = 0;  
+                        SET     RowId = 0;  
                         SELECT  @sRecCount = COUNT(*)
                         FROM    #sDataSet_SetBookingShowTicket;  
                         WHILE @sRuningIndex <= @sRecCount
                             BEGIN  
-                                EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;  
+                                EXEC spq.GetRowID @pMainCompNo,
+                                    @sThisTableName, @sRowID OUTPUT;  
        
                                 UPDATE  #sDataSet_SetBookingShowTicket
-                                SET     RowID = @sRowID
+                                SET     RowId = @sRowID
                                 WHERE   wRowNum = @sRuningIndex;  
                                 SET @sRuningIndex = @sRuningIndex + 1;  
                             END;  
@@ -138,7 +140,7 @@ AS
                                   wAmount ,
                                   wCost
                                 )
-                                SELECT  ers.RowID ,
+                                SELECT  ers.RowId ,
                                         ers.wBookingShowRid ,
                                         ers.wShowTicketPriceRid ,
                                         ers.wQuantity ,
@@ -156,7 +158,7 @@ AS
                                                 wActionType = @pActionType ,
                                                 wNonceToken = @pNonceToken ,
                                                 wRefTableName = @sThisTableName ,
-                                                wRefRid = tmp.RowID ,
+                                                wRefRid = tmp.RowId ,
                                                 wType = '' ,
                                                 wCrtDt = @vNow
                                         FROM    #sDataSet_SetBookingShowTicket tmp
@@ -164,7 +166,8 @@ AS
                                         XML RAW('Record') ,
                                             ROOT('DataSet')
                                       );
-            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I', @pMainCompNo, '', 0, '';
+            EXEC spa.SetActionAffectedTableLog @sActionAffectedXML, 'I',
+                @pMainCompNo, '', 0, '';
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0
@@ -173,7 +176,7 @@ AS
                 END;
 		-- Return RowID affected
             IF @pReturnResultSet = 'Y'
-                SELECT  RowID
+                SELECT  RowId
                 FROM    #sDataSet_SetBookingShowTicket;
      
             RETURN;
@@ -196,13 +199,16 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ',
+                                  @vCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
                         ROLLBACK;
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+                        @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT,
+                        @vErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;
@@ -215,8 +221,6 @@ AS
             DROP TABLE #sDataSet_SetBookingShowTicket;
 			       
     END;
-
-
 
 
 

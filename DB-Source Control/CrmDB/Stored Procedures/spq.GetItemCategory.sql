@@ -21,7 +21,4 @@ AS
         FROM    dbo.mItemCategory ic_t
         WHERE   @pRowID = ic_t.RowID;                                                 
     END;
-
-
-
 GO

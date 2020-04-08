@@ -40,6 +40,4 @@ AS
         ORDER BY wUpdDt DESC;
     END; 
 
-
-
 GO

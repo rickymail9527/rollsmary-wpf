@@ -25,7 +25,4 @@ AS
         FROM    dbo.mCustomQueryFilter cqf_t
         WHERE   @pRowID = cqf_t.RowID;                                                 
     END;
-
-
-
 GO

@@ -25,7 +25,4 @@ AS
         FROM    dbo.eStockSalesItem ssi_t
         WHERE   ssi_t.RowID = @pRowID;                                                 
     END;
-
-
-
 GO

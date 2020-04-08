@@ -24,7 +24,4 @@ AS
         FROM    dbo.mVendor v_t
         WHERE   @pRowID = v_t.RowID;                                                 
     END;
-
-
-
 GO

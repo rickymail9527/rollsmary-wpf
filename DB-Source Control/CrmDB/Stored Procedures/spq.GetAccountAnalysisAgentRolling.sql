@@ -25,14 +25,22 @@ AS
                 cteResult
                   AS ( SELECT   wYearMth ,
                                 wCurrCode ,
-                                wSoleRollingA = ISNULL(SUM(CASE WHEN abrm.wAgentCodeIn = @pAgentCodeIn THEN abrm.wRolling - abrm.wRollingBPlay
-                                                                ELSE 0
+                                wSoleRollingA = ISNULL(SUM(CASE
+                                                              WHEN abrm.wAgentCodeIn = @pAgentCodeIn
+                                                              THEN abrm.wRolling
+                                                              - abrm.wRollingBPlay
+                                                              ELSE 0
                                                            END), 0) ,
-                                wSoleRollingB = ISNULL(SUM(CASE WHEN abrm.wAgentCodeIn = @pAgentCodeIn THEN abrm.wRollingBPlay
-                                                                ELSE 0
+                                wSoleRollingB = ISNULL(SUM(CASE
+                                                              WHEN abrm.wAgentCodeIn = @pAgentCodeIn
+                                                              THEN abrm.wRollingBPlay
+                                                              ELSE 0
                                                            END), 0) ,
-                                wLineRollingA = ISNULL(SUM(abrm.wRolling - abrm.wRollingBPlay), 0) ,
-                                wLineRollingB = ISNULL(SUM(abrm.wRollingBPlay), 0)
+                                wLineRollingA = ISNULL(SUM(abrm.wRolling
+                                                           - abrm.wRollingBPlay),
+                                                       0) ,
+                                wLineRollingB = ISNULL(SUM(abrm.wRollingBPlay),
+                                                       0)
                        FROM     RollsMary.dbo.mAgentBalRollingMth abrm
                                 INNER JOIN cteAgentLevel al ON abrm.wAgentCodeIn = al.wAgentCodeIn
                        WHERE    abrm.wYearMth BETWEEN @pYearMthFrom AND @pYearMth
@@ -43,15 +51,11 @@ AS
                     cp.wFxRate
             FROM    cteResult r
                     INNER JOIN RollsMary.dbo.mCurrencyPeriod cp ON cp.wType = 'MONTH'
-                                                                   AND cp.wToCurrCode = 'HKD'
-                                                                   AND r.wYearMth = cp.wYearMth
-                                                                   AND r.wCurrCode = cp.wCurrCode
+                                                              AND cp.wToCurrCode = 'HKD'
+                                                              AND r.wYearMth = cp.wYearMth
+                                                              AND r.wCurrCode = cp.wCurrCode
             ORDER BY r.wYearMth DESC ,
                     r.wCurrCode;
     
     END;
-
-
-
-
 GO

@@ -69,8 +69,4 @@ AS
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
     END;
-
-
-
-
 GO

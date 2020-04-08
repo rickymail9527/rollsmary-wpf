@@ -112,18 +112,18 @@ BEGIN
     );
     INSERT INTO @vBookingStatus(wBookingStatus, wMapBookingStatus)
     VALUES 
-        ( 'P',	'P'  ),  -- 按金跟狀態無關，預訂
-        ( 'CL',	'CL' ),
-        ( 'UQ',	'UQ' ),
-        ( 'C',	'C'  ),  -- 完成狀態預期會產生一條射數記錄
-        ( 'RF',	'C'  ),  -- 退款預期會產生兩條射數記錄（消費、退款）
-        ( 'RF',	'RF' );
+        ( 'P',    'P'  ),  -- 按金跟狀態無關，預訂
+        ( 'CL',   'CL' ),
+        ( 'UQ',   'UQ' ),
+        ( 'C',    'C'  ),  -- 完成狀態預期會產生一條射數記錄
+        ( 'RF',   'C'  ),  -- 退款預期會產生兩條射數記錄（消費、退款）
+        ( 'RF',   'RF' );
        
     -- 把預訂先保存到臨時表
     CREATE TABLE #tmpResult (
         RowID                   BIGINT PRIMARY KEY IDENTITY(1, 1),
         wBookingType            NVARCHAR(30),               -- 消費類型
-        wDebitDt                DATETIME2(7),	            -- 扣數日期
+        wDebitDt                DATETIME2(7),               -- 扣數日期
         wCancelDebitDt          DATETIME2(7),               -- 取消扣數日期
         wCancelDt               DATETIME2(7),               -- 取消日期
         wRefNo                  VARCHAR(30) DEFAULT '',     -- 訂單編號
@@ -149,7 +149,7 @@ BEGIN
         wBookingStatus          VARCHAR(30),                -- 訂單狀態
         wRemark                 NVARCHAR(4000),             -- 備註
         wCancelReasonCd         VARCHAR(30),                -- 取消原因 code
-        wOtherReason            NVARCHAR(200),              -- 其它取消原因			
+        wOtherReason            NVARCHAR(200),              -- 其它取消原因
         wAsstBooker             NVARCHAR(100),              -- 代訂人
         wAsstBookerTel          VARCHAR(100),               -- 代訂人電話
         wAssBookerEmail         NVARCHAR(100),              -- 代訂人電郵
@@ -167,7 +167,8 @@ BEGIN
         -- using for joining eExpTran
         wBookingRid             BIGINT      DEFAULT -1,     -- eBooking.RowID
         wBookingDtlRid          BIGINT      DEFAULT -1,     -- Passenger or room
-        wHotelChangeRid         BIGINT      DEFAULT -1      -- For hotel
+        wHotelChangeRid         BIGINT      DEFAULT -1,     -- For hotel
+        wPassengerSeqNo         INT         DEFAULT -1      -- For AirTicket、Heli's Passenger
     );
 
     PRINT CONCAT(N'開始', ' -- ', FORMAT(GETDATE(), @sDateTimeFormat));
@@ -344,7 +345,7 @@ BEGIN
             AND ((ferry.wBookingStatus IN ('C', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (eb.wCancelDebitDt BETWEEN @pFromDt AND @pToDt))) --只有完成、退款狀態才有射數
               OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt)
             )
-		OPTION(RECOMPILE);
+        OPTION(RECOMPILE);
 
         -- 客户
         -- 客戶第一個旅行證件（多旅行證件會出現重複數據）
@@ -478,7 +479,8 @@ BEGIN
             wCrtDt,
             wBookingRid,
             wBookingDtlRid,
-            wHotelChangeRid
+            wHotelChangeRid,
+            wPassengerSeqNo
         )
         SELECT
             wBookingType = eb.wBookingType,
@@ -525,13 +527,14 @@ BEGIN
             wCrtDt = heli.wCrtDt,
             wBookingRid = eb.RowID,
             wBookingDtlRid = IIF(heli.wIsCharteredFlight = 'Y', -1, pd.RowID), -- 包機不拆分小單
-            wHotelChangeRid = -1
+            wHotelChangeRid = -1,
+            wPassengerSeqNo = ROW_NUMBER() OVER (PARTITION BY eb.RowID ORDER BY pd.RowID, pd.wPassengerBookingStatus, ps.wMapBookingStatus)
         FROM dbo.eBookingHeli AS heli
         INNER JOIN dbo.eBooking AS eb ON eb.RowID = heli.wBookingRid AND eb.wBookingType = 'HELI' AND heli.wStatus = 'A'
         LEFT JOIN tNCharteredFlightPassenger AS pd ON heli.wIsCharteredFlight != 'Y' AND pd.wBookingRid = heli.wBookingRid --非包機，Join小單消費，不Join大單
         LEFT JOIN #vTravelAgency AS ta ON ta.wCode = heli.wBookingLocation
-        LEFT JOIN #vHeliRoute AS hr ON hr.RowID = heli.wRouteRid	-- 大單航線
-        LEFT JOIN #vHeliRoute AS pr ON pr.RowID = pd.wRouteRid	    -- 小單航線
+        LEFT JOIN #vHeliRoute AS hr ON hr.RowID = heli.wRouteRid    -- 大單航線
+        LEFT JOIN #vHeliRoute AS pr ON pr.RowID = pd.wRouteRid      -- 小單航線
         LEFT JOIN @vBookingStatus AS ps ON heli.wIsCharteredFlight = 'Y' AND ps.wBookingStatus = heli.wBookingStatus -- 包機，Join大單消費，不Join小單（非包機Join小單）
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
@@ -576,7 +579,7 @@ BEGIN
         IF OBJECT_ID('tempdb..#vHeliRoute') IS NOT NULL
             DROP TABLE #vHeliRoute;
 
-        IF OBJECT_ID('tempd..#vTravelAgency') IS NOT NULL
+        IF OBJECT_ID('tempdb..#vTravelAgency') IS NOT NULL
             DROP TABLE #vTravelAgency;
 
         PRINT CONCAT(N'直升機', ' -- ', FORMAT(GETDATE(), @sDateTimeFormat));
@@ -687,7 +690,8 @@ BEGIN
             wCrtDt,
             wBookingRid,
             wBookingDtlRid,
-            wHotelChangeRid
+            wHotelChangeRid,
+            wPassengerSeqNo
         )
         SELECT
             wBookingType = eb.wBookingType,
@@ -734,7 +738,8 @@ BEGIN
             wCrtDt = air.wCrtDt,
             wBookingRid = eb.RowID,     -- eBooking.RowID
             wBookingDtlRid = pd.RowID,  -- ePassengerDetail.RowID
-            wHotelChangeRid = air.RowID -- eBookingAirTicket.RowID Join航線
+            wHotelChangeRid = air.RowID,    -- eBookingAirTicket.RowID Join航線
+            wPassengerSeqNo = ROW_NUMBER() OVER (PARTITION BY eb.RowID ORDER BY pd.RowID, pd.wPassengerBookingStatus, air.wBookingStatus)
         FROM dbo.eBookingAirTicket AS air
         INNER JOIN dbo.eBooking AS eb ON eb.RowID = air.wBookingRid AND eb.wBookingType = 'AIRTICKET' AND air.wStatus = 'A'
         LEFT JOIN dbo.mTravelAgency AS ta ON ta.RowID = air.wTravelAgencyRid
@@ -960,10 +965,10 @@ BEGIN
             wCancelDt = eb.wCancelDt,
             wRefNo = eb.wRefNo,
             wRelatedBookingRefNo = NULL,
-            wDebitCounterRid = eb.wDebitCounterRid,
-            wReqCounterRid = eb.wReqCounterRid,
-            wDebitAgentCodeIn = eb.wDebitAgentCodeIn,
-            wReqAgentCodeIn = eb.wReqAgentCodeIn,
+            wDebitCounterRid = hceb.wDebitCounterRid,
+            wReqCounterRid = hceb.wReqCounterRid,
+            wDebitAgentCodeIn = hceb.wDebitAgentCodeIn,
+            wReqAgentCodeIn = hceb.wReqAgentCodeIn,
             wTranvalAgencyName = ta.wName,
             wOrderNo = hc.wOrderNo,
             wPaymentMethod = hc.wPaymentMethod,
@@ -972,30 +977,30 @@ BEGIN
             wTotalCost = hc.wCostChange,
             wTotalAmount = 0,
             wDateString = CONCAT(N'變動入住日期：', (CASE hc.wAction
-                                                    WHEN 'C'	THEN CONVERT(CHAR(10),  hc.wNewStartDate, 20)
-                                                    WHEN 'RF'	THEN CONVERT(CHAR(10),  hc.wOriStartDate, 20)
-                                                    WHEN 'EX'	THEN CONVERT(CHAR(10),  hc.wOriEndDate,	  20)
-                                                    WHEN 'ECI'	THEN CONVERT(CHAR(10),  hc.wNewStartDate, 20)
-                                                    WHEN 'LC'	THEN CONVERT(CHAR(10),  hc.wOriStartDate, 20)
-                                                    WHEN 'ECO'	THEN CONVERT(CHAR(10),  hc.wNewEndDate,	  20)
+                                                    WHEN 'C'    THEN CONVERT(CHAR(10),  hc.wNewStartDate, 20)
+                                                    WHEN 'RF'   THEN CONVERT(CHAR(10),  hc.wOriStartDate, 20)
+                                                    WHEN 'EX'   THEN CONVERT(CHAR(10),  hc.wOriEndDate,      20)
+                                                    WHEN 'ECI'  THEN CONVERT(CHAR(10),  hc.wNewStartDate, 20)
+                                                    WHEN 'LC'   THEN CONVERT(CHAR(10),  hc.wOriStartDate, 20)
+                                                    WHEN 'ECO'  THEN CONVERT(CHAR(10),  hc.wNewEndDate,      20)
                                                     ELSE NULL END), 
                                                     CHAR(10), 
                                 N'變動退房日期：',  (CASE hc.wAction
-                                                    WHEN 'C'	THEN CONVERT(CHAR(10),  hc.wNewEndDate,   20)
-                                                    WHEN 'RF'	THEN CONVERT(CHAR(10),  hc.wOriEndDate,   20)
-                                                    WHEN 'EX'	THEN CONVERT(CHAR(10),  hc.wNewEndDate,   20)
-                                                    WHEN 'ECI'	THEN CONVERT(CHAR(10),  hc.wOriStartDate, 20)
-                                                    WHEN 'LC'	THEN CONVERT(CHAR(10),  hc.wNewStartDate, 20)
-                                                    WHEN 'ECO'	THEN CONVERT(CHAR(10),  hc.wOriEndDate,   20)
+                                                    WHEN 'C'    THEN CONVERT(CHAR(10),  hc.wNewEndDate,   20)
+                                                    WHEN 'RF'   THEN CONVERT(CHAR(10),  hc.wOriEndDate,   20)
+                                                    WHEN 'EX'   THEN CONVERT(CHAR(10),  hc.wNewEndDate,   20)
+                                                    WHEN 'ECI'  THEN CONVERT(CHAR(10),  hc.wOriStartDate, 20)
+                                                    WHEN 'LC'   THEN CONVERT(CHAR(10),  hc.wNewStartDate, 20)
+                                                    WHEN 'ECO'  THEN CONVERT(CHAR(10),  hc.wOriEndDate,   20)
                                                     ELSE NULL END)
             ),
             wQuantity = (CASE hc.wAction
-                         WHEN 'C'   THEN DATEDIFF(DAY, hc.wNewStartDate, hc.wNewEndDate)		-- 完成
+                         WHEN 'C'   THEN DATEDIFF(DAY, hc.wNewStartDate, hc.wNewEndDate)        -- 完成
                          WHEN 'RF'  THEN DATEDIFF(DAY, hc.wOriStartDate, hc.wOriEndDate) * -1   -- 退款
-                         WHEN 'ECI' THEN DATEDIFF(DAY, hc.wNewStartDate, hc.wOriStartDate)	    -- 提早入住
-                         WHEN 'LC'  THEN DATEDIFF(DAY, hc.wNewStartDate, hc.wOriStartDate)	    -- 延遲入住
-                         WHEN 'ECO' THEN DATEDIFF(DAY, hc.wOriEndDate, hc.wNewEndDate)		    -- 早退
-                         WHEN 'EX'  THEN DATEDIFF(DAY, hc.wOriEndDate, hc.wNewEndDate)		    -- 續房
+                         WHEN 'ECI' THEN DATEDIFF(DAY, hc.wNewStartDate, hc.wOriStartDate)      -- 提早入住
+                         WHEN 'LC'  THEN DATEDIFF(DAY, hc.wNewStartDate, hc.wOriStartDate)      -- 延遲入住
+                         WHEN 'ECO' THEN DATEDIFF(DAY, hc.wOriEndDate, hc.wNewEndDate)          -- 早退
+                         WHEN 'EX'  THEN DATEDIFF(DAY, hc.wOriEndDate, hc.wNewEndDate)          -- 續房
                          ELSE NULL END
             ),
             wRouteString = NULL,
@@ -1224,7 +1229,7 @@ BEGIN
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
             AND (@pDebitCounter IS NULL OR dc.RowID IS NOT NULL)
-            AND ((lead.wBookingStatus IN ('C', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDate) BETWEEN @pFromDt AND @pToDt)))	--只有完成、退款狀態才有射數
+            AND ((lead.wBookingStatus IN ('C', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDate) BETWEEN @pFromDt AND @pToDt)))    --只有完成、退款狀態才有射數
                 OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt))
         OPTION(RECOMPILE);
 
@@ -1761,7 +1766,7 @@ BEGIN
             wHotelChangeRid = -1
         FROM dbo.eAdditionalExpense AS ae
         INNER JOIN dbo.eBooking  AS eb ON eb.RowID = ae.wBookingRefRid AND eb.wBookingType = 'ADDITIONALEXPENSES' AND ae.wStatus = 'A'  --自己本身
-        LEFT JOIN dbo.eBooking AS refeb ON refeb.RowID = ae.wBookingRid AND ae.wBookingRefRid <> ae.wBookingRid	--相關訂務
+        LEFT JOIN dbo.eBooking AS refeb ON refeb.RowID = ae.wBookingRid AND ae.wBookingRefRid <> ae.wBookingRid    --相關訂務
         LEFT JOIN dbo.mTravelAgency AS ta ON ta.RowID = ae.wTravelAgencyRid
         LEFT JOIN @vDebitCounter AS dc ON dc.RowID = eb.wDebitCounterRid
         WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
@@ -2062,7 +2067,7 @@ BEGIN
             AND ((pkg.wBookingStatus IN ('C', 'CI', 'CO', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDate) BETWEEN @pFromDt AND @pToDt)))
                 OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt))
         OPTION(RECOMPILE);
-		
+        
         -- 客戶
         -- 旅遊套票預訂類型
         UPDATE r
@@ -2491,7 +2496,7 @@ BEGIN
     -- 消費券（酒店預訂沒有消費券）
     CREATE TABLE #vVoucher(
         wBookingRid BIGINT PRIMARY KEY,
-        wVoucher VARCHAR(4000)
+        wVoucher VARCHAR(MAX)
     );
     INSERT INTO #vVoucher(wBookingRid, wVoucher)
     SELECT r.wBookingRid,
@@ -2516,7 +2521,14 @@ BEGIN
         et.wDate
     INTO #vExpTran
     FROM RollsMary.dbo.eExpTran et
-    INNER JOIN #tmpResult r ON r.wBookingRid = et.wBookingRid AND (r.wBookingDtlRid = -1 OR r.wBookingDtlRid = et.wRefRid) AND (r.wHotelChangeRid = -1 OR CAST(r.wHotelChangeRid AS VARCHAR) = et.wShopName)
+    INNER JOIN #tmpResult r ON r.wBookingRid = et.wBookingRid AND ((et.wIsDeposit = 'Y' AND r.wPassengerSeqNo IN (-1, 1)) OR (
+                                (r.wBookingDtlRid = -1 OR r.wBookingDtlRid = et.wRefRid) 
+                            AND (r.wHotelChangeRid = -1 OR CAST(r.wHotelChangeRid AS VARCHAR) = et.wShopName) 
+                            AND (r.wBookingType NOT IN ('AIRTICKET', 'HELI') -- 機票、直升機已經通過乘客Map佐BookingStatus出來，呢度要特別處理一下，將完成、退款區分，否則會出現重複數據
+                             OR (r.wBookingStatus = 'C' AND ((ISNULL(r.wTotalAmount, 0) >= 0 AND et.wAmountActual_CRM >= 0) OR (ISNULL(r.wTotalAmount, 0) < 0 AND et.wAmountActual_CRM < 0)))    -- 如果Booking中的總值小於0時，【完成】期望射數值小於0，其他情況期望射數值大於0
+                             OR (r.wBookingStatus = 'RF' AND ((ISNULL(r.wTotalAmount, 0) >= 0 AND et.wAmountActual_CRM <= 0) OR (ISNULL(r.wTotalAmount, 0) < 0 AND et.wAmountActual_CRM > 0))))  -- 如果Booking中的總值小於0時，【退款】期望射數值大於0，其他情況期望射數值小於0
+                            )
+                        )
     WHERE wExpGroup = 'RCRM'
         AND CONVERT(BIGINT, wReferId) > 0;
 
@@ -2540,56 +2552,56 @@ BEGIN
         wMapBookingStatus = ISNULL(bs.wMapBookingStatus, r.wBookingStatus),
         wExpTranRid = et.RowID,
         wBookingType = IIF(@pLangCd = 'en-GB', UPPER(r.wBookingType), dbo.fnGetBookingTypeName(r.wBookingType)), -- 消費類型
-        r.wRefNo,		                -- 訂單編號
-        r.wRelatedBookingRefNo,		    -- 相關訂務
-        wDebitCounterName = dsc.wName,	-- 扣數場館
-        wReqCounterName = rsc.wName,	-- 要求場館
+        r.wRefNo,                        -- 訂單編號
+        r.wRelatedBookingRefNo,          -- 相關訂務
+        wDebitCounterName = dsc.wName,   -- 扣數場館
+        wReqCounterName = rsc.wName,     -- 要求場館
         wDebitAgentCode = aDebit.wAgentCode_Display,
-        wDebitAgentName = IIF(@pLangCd = 'en-GB', aDebit.wEName, aDebit.wCName),	-- 扣數戶口
+        wDebitAgentName = IIF(@pLangCd = 'en-GB', aDebit.wEName, aDebit.wCName),    -- 扣數戶口
         wReqAgentCode = aReq.wAgentCode_Display,
-        wReqAgentName = IIF(@pLangCd = 'en-GB', aReq.wEName, aReq.wCName),			-- 要求戶口
-        r.wTranvalAgencyName,		-- 供應商名稱
-        r.wOrderNo,				-- 單號
+        wReqAgentName = IIF(@pLangCd = 'en-GB', aReq.wEName, aReq.wCName),          -- 要求戶口
+        r.wTranvalAgencyName,      -- 供應商名稱
+        r.wOrderNo,                -- 單號
         wPayMethod = IIF(r.wBookingType IN ('CHANGEHOTEL', 'HOTEL', 'ROOM'), hotelPay.wTitle, pay.wTitle), -- 付款方式
-        r.wReceiptNo,	-- 現金單號
+        r.wReceiptNo,    -- 現金單號
         wIsDeposit = ISNULL(et.wIsDeposit, 'N'),
-        wTotalCost = IIF(et.wIsDeposit = 'Y', r.wDepositCost, IIF((et.wAmount < 0 OR et.wAmountActual_CRM < 0 OR bs.wMapBookingStatus = 'RF') AND r.wTotalCost > 0, -1 * r.wTotalCost, r.wTotalCost)),	-- 總成本
-        r.wDateString,		-- 日期
-        r.wQuantity,		-- 數量
-        r.wRouteString,		-- 航線
-        r.wTicketType,		-- 票類型
-        r.wHotel,			-- 酒店
-        wDetail = IIF(NULLIF(ev.wVoucher, '') IS NULL, r.wDetail, CONCAT(r.wDetail, CHAR(10), N'消費券：', ev.wVoucher)),	-- 明細
-        r.wCustomer,		-- 客人
+        wTotalCost = IIF(et.wIsDeposit = 'Y', r.wDepositCost, IIF((et.wAmount < 0 OR et.wAmountActual_CRM < 0 OR bs.wMapBookingStatus = 'RF') AND r.wTotalCost > 0, -1 * r.wTotalCost, r.wTotalCost)),    -- 總成本
+        r.wDateString,      -- 日期
+        r.wQuantity,        -- 數量
+        r.wRouteString,     -- 航線
+        r.wTicketType,      -- 票類型
+        r.wHotel,           -- 酒店
+        wDetail = IIF(NULLIF(ev.wVoucher, '') IS NULL, r.wDetail, CONCAT(r.wDetail, CHAR(10), N'消費券：', ev.wVoucher)),    -- 明細
+        r.wCustomer,        -- 客人
         wBookingStatus = (
             CASE r.wBookingStatus
-            WHEN 'P'	THEN N'處理中'
-            WHEN 'CL'	THEN N'取消'
-            WHEN 'C'	THEN N'完成'
-            WHEN 'RF'	THEN N'已退款'
-            WHEN 'UQ'	THEN N'不達標'
-            WHEN 'CO'	THEN N'退房'
-            WHEN 'CI'	THEN N'已入住'
+            WHEN 'P'    THEN N'處理中'
+            WHEN 'CL'   THEN N'取消'
+            WHEN 'C'    THEN N'完成'
+            WHEN 'RF'   THEN N'已退款'
+            WHEN 'UQ'   THEN N'不達標'
+            WHEN 'CO'   THEN N'退房'
+            WHEN 'CI'   THEN N'已入住'
             ELSE NULL END
-        ),					-- 訂單狀態
-        r.wRemark,			-- 備註
-        wCancelReason = IIF(r.wBookingStatus = 'C', NULL, IIF(r.wCancelReasonCd = '05', r.wOtherReason, cancel.wTitle)),	-- 取消原因
-        r.wAsstBooker,		-- 代訂人
-        r.wAsstBookerTel,	-- 代訂人電話
-        r.wAssBookerEmail,	-- 代訂人電郵
-        wFollowedDeptName = dFollow.wDeptName,				                            -- 跟進部門
+        ),                    -- 訂單狀態
+        r.wRemark,            -- 備註
+        wCancelReason = IIF(r.wBookingStatus = 'C', NULL, IIF(r.wCancelReasonCd = '05', r.wOtherReason, cancel.wTitle)),    -- 取消原因
+        r.wAsstBooker,        -- 代訂人
+        r.wAsstBookerTel,    -- 代訂人電話
+        r.wAssBookerEmail,    -- 代訂人電郵
+        wFollowedDeptName = dFollow.wDeptName,                                          -- 跟進部門
         wFollowedStaffName = IIF(@pLangCd = 'en-GB', uFollow.wName, uFollow.wCName),    -- 跟進同事
-        wApprovalAgentCode = aApproval.wAgentCode_Display,				                -- 確認戶主/授權人
+        wApprovalAgentCode = aApproval.wAgentCode_Display,                              -- 確認戶主/授權人
         wApprovalAgentName = IIF(@pLangCd = 'en-GB', aApproval.wEName, aApproval.wCName),
-        wEventCode = IIF(@pLangCd = 'en-GB', code.wEName, code.wCName),	        -- 活動代碼
-        wReqDeptName = dReq.wDeptName,				                            -- 要求部門
-        wReqStaffID = uReq.wUsrId,                                              -- 要求同事
-        wReqStaffName = IIF(@pLangCd = 'en-GB' , uReq.wName, uReq.wCName),	    -- 要求同事
-        wTravelPkgRefNo = pkg.wRefNo,				                            -- 旅遊套票
+        wEventCode = IIF(@pLangCd = 'en-GB', code.wEName, code.wCName),       -- 活動代碼
+        wReqDeptName = dReq.wDeptName,                                        -- 要求部門
+        wReqStaffID = uReq.wUsrId,                                            -- 要求同事
+        wReqStaffName = IIF(@pLangCd = 'en-GB' , uReq.wName, uReq.wCName),    -- 要求同事
+        wTravelPkgRefNo = pkg.wRefNo,                                         -- 旅遊套票
         wUseBlackCard = IIF(r.wUseBlackCard IN ('Y', 'T'), 'Y', 'N' ),        -- 黑卡?
         wSameDebitDtCnt = IIF(et.wIsDeposit = 'Y', '1', r.wSameDebitDtCnt),   -- 最終要顯示  '1/wHotelSameDebitDtCnt'
         wDebitDt = ISNULL(et.wDate, IIF(ISNULL(bs.wMapBookingStatus, r.wBookingStatus) = 'RF', r.wCancelDebitDt, r.wDebitDt)),
-        wCancelDt = IIF((r.wBookingType IN ('AIRTICKET', 'HELI') AND r.wBookingStatus = 'RF') OR bs.wMapBookingStatus = 'RF', r.wCancelDt, NULL),	-- 取消日期
+        wCancelDt = IIF((r.wBookingType IN ('AIRTICKET', 'HELI') AND r.wBookingStatus = 'RF') OR bs.wMapBookingStatus = 'RF', r.wCancelDt, NULL),    -- 取消日期
         -- 射數為0，取射數第一條記錄的值
         -- 當射數為0時，Join不到射數值，取第一條射數為0的記錄
         --（目前，如果【完成】、【退款】其中一條射數失敗，最後兩條都會有值【0】，都是【0】影響不大，後面在射數表wBookingStatus賦值后能解決此問題）
@@ -2599,21 +2611,21 @@ BEGIN
             CASE WHEN @pLangCd = 'en-GB' THEN UPPER(r.wBookingType)
             ELSE ( 
                 CASE r.wBookingType
-                WHEN 'ADDITIONALEXPENSES'	THEN r.wExpCategory
-                WHEN 'HOTEL'				THEN N'住'
-                WHEN 'ROOM'					THEN N'住'
-                WHEN 'CHANGEHOTEL'			THEN N'住'
-                WHEN 'AIRTICKET'			THEN N'行'
-                WHEN 'CHK_IN_SVC'			THEN N'行'
-                WHEN 'FERRY'				THEN N'行'
-                WHEN 'HELI'					THEN N'行'
-                WHEN 'LEADING_SERVICE'		THEN N'行'
-                WHEN 'PickUp_SERVICE'		THEN N'行'
-                WHEN 'PP'					THEN N'行'
-                WHEN 'SHOWTICKET'			THEN N'樂'
-                WHEN 'TOUR'					THEN N'樂'
-                WHEN 'TRAVEL_PACKAGE'		THEN N'樂'
-                WHEN 'Visa'					THEN N'樂'
+                WHEN 'ADDITIONALEXPENSES'   THEN r.wExpCategory
+                WHEN 'HOTEL'                THEN N'住'
+                WHEN 'ROOM'                 THEN N'住'
+                WHEN 'CHANGEHOTEL'          THEN N'住'
+                WHEN 'AIRTICKET'            THEN N'行'
+                WHEN 'CHK_IN_SVC'           THEN N'行'
+                WHEN 'FERRY'                THEN N'行'
+                WHEN 'HELI'                 THEN N'行'
+                WHEN 'LEADING_SERVICE'      THEN N'行'
+                WHEN 'PickUp_SERVICE'       THEN N'行'
+                WHEN 'PP'                   THEN N'行'
+                WHEN 'SHOWTICKET'           THEN N'樂'
+                WHEN 'TOUR'                 THEN N'樂'
+                WHEN 'TRAVEL_PACKAGE'       THEN N'樂'
+                WHEN 'Visa'                 THEN N'樂'
                 ELSE UPPER(r.wBookingType) END
             ) END
         ),
@@ -2645,8 +2657,8 @@ BEGIN
                     AND (r.wBookingDtlRid = -1 OR r.wBookingDtlRid = et.wRefRid OR r.wBookingType IN ('HOTEL', 'ROOM', 'CHANGEHOTEL'))
                     AND (r.wHotelChangeRid = -1 OR CAST(r.wHotelChangeRid AS VARCHAR) = et.wShopName)
                     AND ((bs.wMapBookingStatus IS NULL AND r.wBookingType IN ('HOTEL', 'ROOM', 'CHANGEHOTEL'))
-                        OR (ISNULL(bs.wMapBookingStatus, r.wBookingStatus) = 'C' AND ((ISNULL(r.wTotalAmount, 0) >= 0 AND et.wAmountActual_CRM > 0) OR (ISNULL(r.wTotalAmount, 0) < 0 AND et.wAmountActual_CRM < 0)))	-- 如果Booking中的總值小於0時，【完成】期望射數值小於0，其他情況期望射數值大於0
-                            OR (ISNULL(bs.wMapBookingStatus, r.wBookingStatus) = 'RF' AND ((ISNULL(r.wTotalAmount, 0) >= 0 AND et.wAmountActual_CRM < 0) OR (ISNULL(r.wTotalAmount, 0) < 0 AND et.wAmountActual_CRM > 0))))	-- 如果Booking中的總值小於0時，【完成】期望射數值大於0，其他情況期望射數值小於0
+                        OR (ISNULL(bs.wMapBookingStatus, r.wBookingStatus) = 'C' AND ((ISNULL(r.wTotalAmount, 0) >= 0 AND et.wAmountActual_CRM > 0) OR (ISNULL(r.wTotalAmount, 0) < 0 AND et.wAmountActual_CRM < 0)))       -- 如果Booking中的總值小於0時，【完成】期望射數值小於0，其他情況期望射數值大於0
+                            OR (ISNULL(bs.wMapBookingStatus, r.wBookingStatus) = 'RF' AND ((ISNULL(r.wTotalAmount, 0) >= 0 AND et.wAmountActual_CRM < 0) OR (ISNULL(r.wTotalAmount, 0) < 0 AND et.wAmountActual_CRM > 0)))) -- 如果Booking中的總值小於0時，【退款】期望射數值大於0，其他情況期望射數值小於0
                 )
     LEFT JOIN #vZeroExpTran AS zet ON zet.wBookingRid = r.wBookingRid AND (r.wBookingDtlRid = -1 OR r.wBookingDtlRid = zet.wRefRid) AND (r.wHotelChangeRid = -1 OR CAST(r.wHotelChangeRid AS VARCHAR) = zet.wShopName)
     --正確射數，取射數表射數日期

@@ -50,8 +50,4 @@ AS
         OPTION  ( RECOMPILE );
 
     END;
-
-
-
-
 GO

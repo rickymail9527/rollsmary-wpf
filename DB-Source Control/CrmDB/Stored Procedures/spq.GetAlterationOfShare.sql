@@ -75,7 +75,4 @@ AS
     END;
 
 	--select * from mLookUp lupc where  lupc.wType = 'CHANGE_SHARE_ACTION' AND lupcs.wLangCd = 'en-GB'
-
-
-
 GO

@@ -57,7 +57,7 @@ AS
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetServiceCounterLog tmp
                                 INNER JOIN eServiceCounterLog es ON tmp.wConterRid = es.wConterRid
-                                                                    AND CONVERT(VARCHAR(10), tmp.wDateTime, 120) = CONVERT(VARCHAR(10), es.wDateTime, 120) )
+                                                              AND CONVERT(VARCHAR(10), tmp.wDateTime, 120) = CONVERT(VARCHAR(10), es.wDateTime, 120) )
                 BEGIN
                     SET @pActionType = 'U';
                 END;
@@ -77,7 +77,8 @@ AS
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
                             BEGIN
-                                EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+                                EXEC spq.GetRowID @pMainCompNo,
+                                    @sThisTableName, @sRowID OUTPUT
                                 UPDATE  #sDataSet_SetServiceCounterLog
                                 SET     RowID = @sRowID
                                 WHERE   wRowNum = @sRuningIndex
@@ -120,7 +121,7 @@ AS
                                 scl_t.wUpdBy = tmp.wUpdBy
                         FROM    [dbo].[eServiceCounterLog] scl_t
                                 INNER JOIN #sDataSet_SetServiceCounterLog tmp ON scl_t.wConterRid = tmp.wConterRid
-                                                                                 AND CONVERT(VARCHAR(10), scl_t.wDateTime, 120) = CONVERT(VARCHAR(10), tmp.wDateTime, 120)
+                                                              AND CONVERT(VARCHAR(10), scl_t.wDateTime, 120) = CONVERT(VARCHAR(10), tmp.wDateTime, 120)
                     END;          
 
             IF @sBeginTranCount = 0
@@ -163,7 +164,9 @@ AS
                         ROLLBACK;
 
                     -- Write Log
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
+                        @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;             			
@@ -174,6 +177,4 @@ AS
         IF OBJECT_ID('tempdb..#sDataSet_SetServiceCounterLog') IS NOT NULL
             DROP TABLE #sDataSet_SetServiceCounterLog;
     END;
-
-
 GO

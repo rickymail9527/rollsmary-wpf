@@ -69,7 +69,8 @@ AS
                                         WHERE   RecordState = 'I'
                                                 AND wRowNum = @sRuningIndex )
                                 BEGIN
-                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+                                    EXEC spq.GetRowID @pMainCompNo,
+                                        @sThisTableName, @sRowID OUTPUT;
                                     UPDATE  #sDataSet_SetItemSerial
                                     SET     RowID = @sRowID
                                     WHERE   wRowNum = @sRuningIndex;
@@ -170,7 +171,9 @@ AS
                         ROLLBACK;
 
                     -- Write Log
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
+                        @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;             			
@@ -181,8 +184,4 @@ AS
         IF OBJECT_ID('tempdb..#sDataSet_SetItemSerial') IS NOT NULL
             DROP TABLE #sDataSet_SetItemSerial;
     END;
-
-
-
-
 GO

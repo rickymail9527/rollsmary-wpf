@@ -4,8 +4,8 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetServiceCounterContact]
     (
-      @pwSeriverCounterRid BIGINT ,
-      @pwLangCd VARCHAR(10) = 'en-gb' 
+      @pwSeriverCounterRid  bigint,
+	  @pwLangCd varchar(10) = 'en-gb' 
     )
 AS
     BEGIN
@@ -13,42 +13,33 @@ AS
 	-- interfering with SELECT statements.
         SET NOCOUNT ON;
 	 
-        SELECT  msccv.RowID ,
-                msccv.wSeriverCounterRid ,
-                msccv.wDepartmentCode ,
-                ldept.wTitle AS DepartmentTitle ,
-                msccv.wContactType ,
-                lcontact.wTitle AS ContactTitle ,
-                msccv.wTel ,
-                msccv.wEmail ,
-                msccv.wIsUsingApp ,
-                msccv.wSeqNo ,
-                msccv.wCrtDt ,
-                msccv.wCrtBy ,
-                msccv.wUpdDt ,
-                msccv.wUpdBy ,
-                CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName
-                     ELSE usr.wCName
-                END AS wUpdByCName ,
-                CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName
-                     ELSE crusr.wCName
-                END AS wCreatedByCName
-        FROM    [CRM].[dbo].mServiceCounterContact msccv
-                LEFT JOIN [RollsMary].[dbo].mUsr usr ON usr.RowID = msccv.wUpdBy
-                LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = msccv.wCrtBy
-                LEFT JOIN mLookUp ldept ON ldept.wType = 'DEPARTMENT'
-                                           AND msccv.wDepartmentCode = ldept.wCode
-                                           AND ldept.wLangCd = @pwLangCd
-                LEFT JOIN mLookUp lcontact ON lcontact.wType = 'CONTACT_TYPE'
-                                              AND msccv.wContactType = lcontact.wCode
-                                              AND lcontact.wLangCd = @pwLangCd
-        WHERE   ( @pwSeriverCounterRid = ''
-                  OR @pwSeriverCounterRid IS NULL
-                  OR @pwSeriverCounterRid = msccv.wSeriverCounterRid
-                );
+       SELECT  
+		msccv.RowID,
+		msccv.wSeriverCounterRid,
+		msccv.wDepartmentCode,
+		ldept.wTitle as DepartmentTitle,
+		msccv.wContactType,
+		lcontact.wTitle as ContactTitle,
+		msccv.wTel,
+		msccv.wEmail,
+		msccv.wIsUsingApp,
+		msccv.wSeqNo,			
+		msccv.wCrtDt,
+		msccv.wCrtBy,
+		msccv.wUpdDt,
+		msccv.wUpdBy
+		,CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName ELSE usr.wCName END AS wUpdByCName
+		 ,CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END AS wCreatedByCName
+        FROM  [crm].[dbo].mServiceCounterContact msccv
+		LEFT join [RollsMary].[dbo].mUsr usr on usr.RowID=msccv.wUpdBy
+		LEFT join [RollsMary].[dbo].[mUsr] crusr on crusr.RowID=msccv.wCrtBy   
+		Left Join mLookUp ldept On ldept.wType = 'DEPARTMENT' And msccv.wDepartmentCode = ldept.wCode And ldept.wLangCd = @pwLangCd
+		Left Join mLookUp lcontact On lcontact.wType = 'CONTACT_TYPE' And msccv.wContactType = lcontact.wCode And lcontact.wLangCd = @pwLangCd             
+       WHERE   
+		( @pwSeriverCounterRid = ''
+            OR @pwSeriverCounterRid IS NULL
+            OR @pwSeriverCounterRid = msccv.wSeriverCounterRid
+        );
 
-    END;
-
-
-
+END;
 GO

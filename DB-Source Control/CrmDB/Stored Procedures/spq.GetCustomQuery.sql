@@ -32,17 +32,23 @@ AS
             SELECT  cq_t.RowID ,
                     cq_t.wQueryCd ,
                     cq_t.wQueryName ,
-                    cq_t.wQueryCategory ,
-                    '|' + STUFF(( SELECT    '|' + c.wColumnCode + ',' + c.wIsVisible + ',' + c.wAllowSelect + ',' + c.wAllowSortAcsc + ',' + c.wAllowSortDesc
-                                  FROM      cteColumn c
-                                FOR
-                                  XML PATH('')
-                                ), 1, 1, '') + '|' AS wColumnListStr ,
-                    '|' + STUFF(( SELECT    '|' + f.wFilterCode + ',' + f.wIsVisible + ',' + f.wDefaultValue
-                                  FROM      cteFilter f
-                                FOR
-                                  XML PATH('')
-                                ), 1, 1, '') + '|' AS wFilterListStr ,
+                    cq_t.wQueryCategory ,                    
+                    '|'
+                    + STUFF(( SELECT    '|' + c.wColumnCode + ','
+                                        + c.wIsVisible + ',' + c.wAllowSelect
+                                        + ',' + c.wAllowSortAcsc + ','
+                                        + c.wAllowSortDesc
+                              FROM      cteColumn c
+                            FOR
+                              XML PATH('')
+                            ), 1, 1, '') + '|' AS wColumnListStr ,
+                    '|'
+                    + STUFF(( SELECT    '|' + f.wFilterCode + ','
+                                        + f.wIsVisible + ',' + f.wDefaultValue
+                              FROM      cteFilter f
+                            FOR
+                              XML PATH('')
+                            ), 1, 1, '') + '|' AS wFilterListStr ,
                     cq_t.wStatus ,
                     cq_t.wCrtBy ,
                     cq_t.wCrtDt ,
@@ -52,7 +58,4 @@ AS
             FROM    dbo.mCustomQuery cq_t
             WHERE   @pRowID = cq_t.RowID;                                                 
     END;
-
-
-
 GO

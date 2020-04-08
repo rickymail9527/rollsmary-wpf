@@ -19,7 +19,7 @@ AS
                   AS ( SELECT   cq_t.RowID ,
                                 cq_t.wQueryCd ,
                                 cq_t.wQueryName ,
-                                cq_t.wQueryCategory ,
+                                cq_t.wQueryCategory ,                                
                                 cq_t.wStatus ,
                                 cq_t.wCrtBy ,
                                 cq_t.wCrtDt ,
@@ -43,7 +43,4 @@ AS
 	FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );
     END;
-
-
-
 GO

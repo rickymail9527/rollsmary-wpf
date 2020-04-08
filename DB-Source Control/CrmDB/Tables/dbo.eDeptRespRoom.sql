@@ -3,9 +3,9 @@ CREATE TABLE [dbo].[eDeptRespRoom]
 [RowID] [bigint] NOT NULL,
 [wHotelRid] [bigint] NOT NULL,
 [wRoomRid] [bigint] NOT NULL,
-[wBigBedQty] [int] NOT NULL CONSTRAINT [DF__eDeptResp__wBigB__473404D4] DEFAULT ((0)),
-[wTwinBedQty] [int] NOT NULL CONSTRAINT [DF__eDeptResp__wTwin__4828290D] DEFAULT ((0)),
-[wSuiteRoom1Qty] [int] NOT NULL CONSTRAINT [DF__eDeptResp__wSetR__491C4D46] DEFAULT ((0)),
+[wBigBedQty] [int] NOT NULL CONSTRAINT [DF_eDeptRespRoom_wBigBedCount] DEFAULT ((0)),
+[wTwinBedQty] [int] NOT NULL CONSTRAINT [DF_eDeptRespRoom_wTwinBedCount] DEFAULT ((0)),
+[wSuiteRoom1Qty] [int] NOT NULL CONSTRAINT [DF_eDeptRespRoom_wSetRoomCount] DEFAULT ((0)),
 [wDayOfStay] [int] NOT NULL,
 [wStartDate] [date] NOT NULL,
 [wEndDate] [date] NOT NULL,
@@ -17,8 +17,8 @@ CREATE TABLE [dbo].[eDeptRespRoom]
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wDeptReqRoomRid] [bigint] NOT NULL CONSTRAINT [DF__eDeptResp__wDept__6BA66F74] DEFAULT ((0)),
-[wIsApproved] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptResp__wIsAp__40870745] DEFAULT ('N'),
-[wTotalAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eDeptResp__wTota__436373F0] DEFAULT ((0)),
+[wIsApproved] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eDeptRespRoom_wIsApproved] DEFAULT ('N'),
+[wTotalAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eDeptRespRoom_wTotalAmount] DEFAULT ((0)),
 [wDeptStatus] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptResp__wDept__0996C50E] DEFAULT (''),
 [wBookingRid] [bigint] NOT NULL CONSTRAINT [DF__eDeptResp__wBook__41661CE5] DEFAULT ((0)),
 [wCancelReason] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptResp__wCanc__4536ADC9] DEFAULT (''),
@@ -34,7 +34,5 @@ ALTER TABLE [dbo].[eDeptRespRoom] ADD CONSTRAINT [PK__eDeptRes__FFEE745193BEE201
 GO
 CREATE NONCLUSTERED INDEX [PI_eDeptRespRoom01] ON [dbo].[eDeptRespRoom] ([wRepStatus]) INCLUDE ([wDeptReqRoomRid]) ON [CRM_IDX]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'已批核', 'SCHEMA', N'dbo', 'TABLE', N'eDeptRespRoom', 'COLUMN', N'wIsApproved'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'金額', 'SCHEMA', N'dbo', 'TABLE', N'eDeptRespRoom', 'COLUMN', N'wTotalAmount'
+CREATE NONCLUSTERED INDEX [IX_eDeptRespRoom_01] ON [dbo].[eDeptRespRoom] ([wStatus], [wRepStatus], [wDeptStatus]) INCLUDE ([wDeptReqRoomRid], [wEndDate], [wHotelRid], [wStartDate]) ON [CRM_IDX]
 GO

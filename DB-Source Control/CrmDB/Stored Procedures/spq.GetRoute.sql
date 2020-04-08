@@ -27,7 +27,8 @@ AS
                                 mr.wRouteFrom wRouteFromCode ,
                                 lpFrom.wTitle wRouteFrom ,
                                 mr.wRouteTo wRouteToCode ,
-                                CASE WHEN wIsTwoWay = 'Y' THEN lpFrom.wTitle + '<->' + lpTo.wTitle
+                                CASE WHEN wIsTwoWay = 'Y'
+                                     THEN lpFrom.wTitle + '<->' + lpTo.wTitle
                                      ELSE lpFrom.wTitle + '->' + lpTo.wTitle
                                 END AS wRouteTitle ,
                                 lpTo.wTitle wRouteTo ,
@@ -47,29 +48,29 @@ AS
                                 END AS wCreatedByCName
                        FROM     [CRM].[dbo].mRoute mr
                                 LEFT JOIN mLookUp lpTo ON lpTo.wCode = mr.wRouteTo
-                                                          AND lpTo.wLangCd = @pwLangCd
-                                                          AND ( ( mr.wVehicle = 'FERRY'
-                                                                  AND lpTo.wType = 'FERRY_ROUTE_LOCATION'
-                                                                )
-                                                                OR ( mr.wVehicle = 'HELI'
-                                                                     AND lpTo.wType = 'HELICOPTER_ROUTE_LOCATION'
-                                                                   )
-                                                                OR ( mr.wVehicle = 'PLANE'
-                                                                     AND lpTo.wType = ''
-                                                                   )
+                                                           AND lpTo.wLangCd = @pwLangCd
+                                                           AND ( ( mr.wVehicle = 'FERRY'
+                                                              AND lpTo.wType = 'FERRY_ROUTE_LOCATION'
+                                                              )
+                                                              OR ( mr.wVehicle = 'HELI'
+                                                              AND lpTo.wType = 'HELICOPTER_ROUTE_LOCATION'
+                                                              )
+                                                              OR ( mr.wVehicle = 'PLANE'
+                                                              AND lpTo.wType = ''
+                                                              )
                                                               )
                                 LEFT JOIN mLookUp lpFrom ON lpFrom.wCode = mr.wRouteFrom
-                                                            AND lpFrom.wLangCd = @pwLangCd
-                                                            AND ( ( mr.wVehicle = 'FERRY'
-                                                                    AND lpFrom.wType = 'FERRY_ROUTE_LOCATION'
-                                                                  )
-                                                                  OR ( mr.wVehicle = 'HELI'
-                                                                       AND lpFrom.wType = 'HELICOPTER_ROUTE_LOCATION'
-                                                                     )
-                                                                  OR ( mr.wVehicle = 'PLANE'
-                                                                       AND lpFrom.wType = ''
-                                                                     )
-                                                                )
+                                                             AND lpFrom.wLangCd = @pwLangCd
+                                                             AND ( ( mr.wVehicle = 'FERRY'
+                                                              AND lpFrom.wType = 'FERRY_ROUTE_LOCATION'
+                                                              )
+                                                              OR ( mr.wVehicle = 'HELI'
+                                                              AND lpFrom.wType = 'HELICOPTER_ROUTE_LOCATION'
+                                                              )
+                                                              OR ( mr.wVehicle = 'PLANE'
+                                                              AND lpFrom.wType = ''
+                                                              )
+                                                              )
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mr.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mr.wCrtBy
                        WHERE    ( @pwRouteFrom = ''
@@ -102,8 +103,4 @@ AS
 		  FETCH NEXT @pPageSize ROWS ONLY;
 
     END;
-
-
-
-
 GO

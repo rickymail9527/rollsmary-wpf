@@ -51,9 +51,11 @@ AS
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = tc.wCrtBy
                                 LEFT JOIN mLookUp lkty ON lkty.wCode = tc.wTicketType
                                                           AND lkty.wLangCd = @pwLangCd
-                                                          AND lkty.wType = CASE WHEN @pwVehicleType IS NOT NULL
-                                                                                     AND @pwVehicleType = 'FERRY' THEN 'FERRY_TICKET_TYPE'
-                                                                           END
+                                                          AND lkty.wType = CASE
+                                                              WHEN @pwVehicleType IS NOT NULL
+                                                              AND @pwVehicleType = 'FERRY'
+                                                              THEN 'FERRY_TICKET_TYPE'
+                                                              END
                                 LEFT JOIN mLookUp lkfc ON lkfc.wCode = tc.wClassCd
                                                           AND lkfc.wLangCd = @pwLangCd
                                                           AND lkfc.wType = 'FERRY_CLASS'
@@ -83,8 +85,6 @@ AS
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
     END;
-
-
 
 
 

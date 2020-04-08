@@ -31,5 +31,4 @@ BEGIN
 	ORDER BY 
 		1;
 END
-
 GO

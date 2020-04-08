@@ -27,7 +27,4 @@ AS
         FROM    dbo.eActivityLog al_t
         WHERE   @pRowID = al_t.RowID;                                                 
     END;
-
-
-
 GO

@@ -34,8 +34,7 @@ AS
             @sDocHandle INT;
 	        
         SET @sBeginTranCount = @@trancount;
-        SELECT  @pErrCode = 0 ,
-                @pErrMsg = '';
+        SELECT  @pErrCode = 0, @pErrMsg = '';
 	    
         -- dbml
 		--declare @sRtnList table (
@@ -73,22 +72,10 @@ AS
 				-- MAIN Logic here, example here is inserting dataset to eActionAffectedTableLog
 				-- PRINT [dbo].[fnGetAllFieldNameInTable]('eActionAffectedTableLog', '', 'N', '', '', '')
                     INSERT  INTO dbo.eActionAffectedTableLog
-                            ( wActionSp ,
-                              wActionType ,
-                              wNonceToken ,
-                              wRefTableName ,
-                              wRefRid ,
-                              wType ,
-                              wCrtDt
-                            )
+                            ( wActionSp, wActionType, wNonceToken, wRefTableName, wRefRid, wType, wCrtDt )
                             SELECT
 								-- PRINT [dbo].[fnGetAllFieldNameInTable]('eActionAffectedTableLog', '', 'N', '', 'Y', 's')
-                                    wActionSp = ISNULL(s.wActionSp, '') ,
-                                    wActionType = s.wActionType ,
-                                    wNonceToken = ISNULL(s.wNonceToken, '') ,
-                                    wRefTableName = s.wRefTableName ,
-                                    wRefRid = s.wRefRid ,
-                                    wType = s.wType ,
+                                    wActionSp = ISNULL(s.wActionSp,''), wActionType = s.wActionType, wNonceToken = ISNULL(s.wNonceToken,''), wRefTableName = s.wRefTableName, wRefRid = s.wRefRid, wType = s.wType, 
                                     wCrtDt = dbo.fnUTC8Now()
                             FROM    #sDataSet_SetActionAffectedTableLog s;
                 END;
@@ -97,17 +84,11 @@ AS
                     BEGIN
                         UPDATE  d
                         SET     -- PRINT [dbo].[fnGetAllFieldNameInTable]('eActionAffectedTableLog', '', 'N', '', 'Y', 'tmp')                                
-                                wActionSp = ISNULL(tmp.wActionSpm, '') ,
-                                wActionType = tmp.wActionType ,
-                                wNonceToken = ISNULL(tmp.wNonceToken, '') ,
-                                wRefTableName = tmp.wRefTableName ,
-                                wRefRid = tmp.wRefRid ,
-                                wType = tmp.wType ,
-                                wCrtDt = tmp.wCrtDt
+                                wActionSp = ISNULL(tmp.wActionSpm,''), wActionType = tmp.wActionType, wNonceToken = ISNULL(tmp.wNonceToken,''), wRefTableName = tmp.wRefTableName, wRefRid = tmp.wRefRid, wType = tmp.wType, wCrtDt = tmp.wCrtDt
                         FROM    dbo.eActionAffectedTableLog AS d
                                 INNER JOIN #sDataSet_SetActionAffectedTableLog tmp ON d.RowID = tmp.RowID
                         WHERE   d.RowID = tmp.RowID;
-                    END;
+                END;
               --ELSE
                 --    IF @pActionType = 'D'
                 --        BEGIN						
@@ -147,13 +128,16 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
+                                  @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
                         ROLLBACK;
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
+                        @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;
@@ -165,8 +149,4 @@ AS
         IF OBJECT_ID('tempdb..#sDataSet_SetActionAffectedTableLog') IS NOT NULL
             DROP TABLE #sDataSet_SetActionAffectedTableLog;
     END;
-
-
-
-
 GO

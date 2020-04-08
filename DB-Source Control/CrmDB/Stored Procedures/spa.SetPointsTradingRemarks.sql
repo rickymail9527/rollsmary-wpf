@@ -63,7 +63,8 @@ AS
                     FROM    #sDataSet_SetPointsTradingRemarks;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+                                @sRowID OUTPUT;
 					
                             UPDATE  #sDataSet_SetPointsTradingRemarks
                             SET     RowID = @sRowID
@@ -92,7 +93,7 @@ AS
                                     wCrtDt = dbo.fnUTC8Now() ,
                                     wUpdDt = s.wUpdDt ,
                                     --wUpdBy = dbo.fnUTC8Now()
-                                    wUpdBy = s.wUpdBy
+									wUpdBy = s.wUpdBy
                             FROM    #sDataSet_SetPointsTradingRemarks s;
                 END;
             ELSE
@@ -148,13 +149,16 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
+                                  @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
                         ROLLBACK;
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
+                        @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;
@@ -165,10 +169,5 @@ AS
         IF OBJECT_ID('tempdb..#sDataSet_SetPointsTradingRemarks') IS NOT NULL
             DROP TABLE #sDataSet_SetPointsTradingRemarks;
     END;
-
-
-
-
-
 
 GO

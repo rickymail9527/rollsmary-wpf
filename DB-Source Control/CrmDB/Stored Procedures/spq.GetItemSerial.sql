@@ -13,7 +13,7 @@ AS
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
 
-        SET @pLang = LOWER(@pLang);
+		SET @pLang = LOWER(@pLang);
 	
         SELECT  is_t.RowID ,
                 is_t.wItemRid ,
@@ -38,8 +38,4 @@ AS
                 INNER JOIN dbo.ePurchase p ON p.RowID = is_t.wPurchaseRid
         WHERE   @pRowID = is_t.RowID;                                                 
     END;
-
-
-
-
 GO

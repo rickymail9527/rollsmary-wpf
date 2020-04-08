@@ -77,7 +77,8 @@ AS
 
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+                                @sRowID OUTPUT;
                             UPDATE  #sDataSet_SetCounterLog
                             SET     RowID = @sRowID
                             WHERE   wRowNum = @sRuningIndex;
@@ -136,8 +137,10 @@ AS
                                 eLog.wTitle = tmp.wTitle ,
                                 eLog.wContent = tmp.wContent ,
                                 eLog.wDateTime = tmp.wDateTime ,
-                                eLog.wIsImportant = ISNULL(tmp.wIsImportant, 'N') ,
-                                eLog.wIsProcessed = ISNULL(tmp.wIsProcessed, 'N') ,
+                                eLog.wIsImportant = ISNULL(tmp.wIsImportant,
+                                                           'N') ,
+                                eLog.wIsProcessed = ISNULL(tmp.wIsProcessed,
+                                                           'N') ,
                                 eLog.wIsClosed = ISNULL(tmp.wIsClosed, 'N') ,
                                 eLog.wUpdDt = dbo.fnUTC8Now() ,
                                 eLog.wUpdBy = tmp.wUpdBy ,
@@ -152,8 +155,9 @@ AS
                             UPDATE  [dbo].[eCounterLog]
                             SET     wStatus = 'T' ,
                                     wUpdDt = dbo.fnUTC8Now()
-                            WHERE   RowID IN ( SELECT   RowID
-                                               FROM     #sDataSet_SetCounterLog );
+                            WHERE   RowID IN (
+                                    SELECT  RowID
+                                    FROM    #sDataSet_SetCounterLog );
                         END;
 
             IF @sBeginTranCount = 0
@@ -188,7 +192,8 @@ AS
                     SET @pErrCode = 999;
                 END;
 
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
+                                  @sCatchErrorMessage);
 
             IF @sBeginTranCount = 0
                 AND ( @xState = 1
@@ -200,7 +205,8 @@ AS
                 END;
 
 		-- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
 
         EXEC sp_xml_removedocument @sDocHandle;
@@ -208,5 +214,4 @@ AS
         IF OBJECT_ID('tempdb..#sDataSet_SetCounterLog') IS NOT NULL
             DROP TABLE sDataSet_SetCounterLog;
     END;
-
 GO

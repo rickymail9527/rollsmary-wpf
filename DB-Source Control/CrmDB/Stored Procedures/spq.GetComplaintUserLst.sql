@@ -19,8 +19,4 @@ AS
         WHERE   u.wStatus = 'ACTIVE';
 		
     END;
-
-
-
-
 GO

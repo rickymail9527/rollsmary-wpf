@@ -2,7 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spq].[GetPointsTradingRemarks] @pRowID BIGINT
+CREATE PROCEDURE [spq].[GetPointsTradingRemarks]
+    @pRowID BIGINT
 AS
     BEGIN
         SET NOCOUNT ON;
@@ -13,7 +14,7 @@ AS
         SELECT  ptr.RowID ,
                 ptr.wPointsTradingRid ,
                 ptr.wRemarks ,
-                ptr.wStatus ,
+				ptr.wStatus,
                 ptr.wCrtBy ,
                 ptr.wCrtDt ,
                 ptr.wUpdDt ,
@@ -21,8 +22,4 @@ AS
         FROM    dbo.ePointsTradingRemarks ptr
         WHERE   ptr.RowID = @pRowID;
     END;
-
-
-
-
 GO

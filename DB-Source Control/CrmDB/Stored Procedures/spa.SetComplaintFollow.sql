@@ -78,7 +78,8 @@ AS
                     FROM    #sDataSet_SetComplaintFollow;
                     WHILE @vRuningIndex <= @vRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @vThisTableName, @vRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @vThisTableName,
+                                @vRowID OUTPUT;
 					
                             UPDATE  #sDataSet_SetComplaintFollow
                             SET     RowID = @vRowID
@@ -183,13 +184,16 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ',
+                                  @vCatchErrorMessage);
 			
             IF @vBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
                         ROLLBACK;
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+                        @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT,
+                        @vErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;
@@ -201,8 +205,6 @@ AS
         IF OBJECT_ID('tempdb..#sDataSet_SetComplaintFollow') IS NOT NULL
             DROP TABLE #sDataSet_SetComplaintFollow;
     END;
-
-
 
 
 GO

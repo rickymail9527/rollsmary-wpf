@@ -24,5 +24,3 @@ CREATE TABLE [dbo].[ePointsTradingHistory]
 GO
 ALTER TABLE [dbo].[ePointsTradingHistory] ADD CONSTRAINT [PK_ePointsTradingHistory] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'刪除原因', 'SCHEMA', N'dbo', 'TABLE', N'ePointsTradingHistory', 'COLUMN', N'wDelReason'
-GO

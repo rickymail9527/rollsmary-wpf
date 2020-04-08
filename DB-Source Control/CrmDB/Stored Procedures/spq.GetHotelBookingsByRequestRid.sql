@@ -17,7 +17,4 @@ AS
         WHERE   bh.wRequestRid = @pRequestRid;
 					 
     END; 
-
-
-
 GO

@@ -26,5 +26,3 @@ CREATE TABLE [dbo].[mRestaurant]
 GO
 ALTER TABLE [dbo].[mRestaurant] ADD CONSTRAINT [PK_mRestaurantSettings] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'服飾要求', 'SCHEMA', N'dbo', 'TABLE', N'mRestaurant', 'COLUMN', N'wDressRequire'
-GO

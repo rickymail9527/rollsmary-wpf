@@ -17,7 +17,4 @@ AS
         FROM    dbo.eHotelRequestDtl (NOLOCK) RTDTL
         WHERE   wHotelRequestRid = @pHotelRequestRid;
     END;
-
-
-
 GO

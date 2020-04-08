@@ -48,14 +48,14 @@ AS
                                 END AS wCreatedByCName
                        FROM     [CRM].[dbo].mExpenseType met
                                 INNER JOIN dbo.mLookUp mdoc ON mdoc.wCode = met.wGiftType
-                                                               AND mdoc.wType = 'GIFT_TYPE'
-                                                               AND mdoc.wLangCd = @pwLangCd
+                                                              AND mdoc.wType = 'GIFT_TYPE'
+                                                              AND mdoc.wLangCd = @pwLangCd
                                 INNER JOIN dbo.mLookUp doc ON doc.wCode = met.wGiftSubtype
                                                               AND doc.wType = 'GIFT_SUB_TYPE'
                                                               AND doc.wLangCd = @pwLangCd
                                 INNER JOIN dbo.mLookUp Edoc ON Edoc.wCode = met.wExpCat
-                                                               AND Edoc.wType = 'EXPENSE_CATEGORY'
-                                                               AND Edoc.wLangCd = @pwLangCd
+                                                              AND Edoc.wType = 'EXPENSE_CATEGORY'
+                                                              AND Edoc.wLangCd = @pwLangCd
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = met.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = met.wCrtBy
                        WHERE    ( @pwExpenseCategory = ''
@@ -88,8 +88,4 @@ AS
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
     END;
-
-
-
-
 GO

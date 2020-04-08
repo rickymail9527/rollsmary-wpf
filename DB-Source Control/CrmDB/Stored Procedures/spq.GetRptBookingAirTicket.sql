@@ -17,7 +17,7 @@ BEGIN
     SET NOCOUNT ON;
     IF @@trancount = 0
         SET TRANSACTION ISOLATION LEVEL SNAPSHOT; 
-	
+
     -- 空字符串转换为NULL
     -- 空字符串判断（@pAgentCodeIn IS NULL）影响性能
     -- 推荐用@pAgentCodeIn IS NULL

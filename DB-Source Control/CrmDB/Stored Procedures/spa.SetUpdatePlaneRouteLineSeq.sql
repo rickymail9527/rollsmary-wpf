@@ -4,33 +4,32 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetUpdatePlaneRouteLineSeq]
     (
-      @pXML XML ,
-      @pMainCompNo INT ,
-      @pTestMode INT = 0 , -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
-      @pNonceToken VARCHAR(64) ,
-      @pReturnResultSet CHAR(1) = 'N' ,
-      @pBookingPrivatePlaneRid BIGINT ,
+      @pXML XML ,      
+	  @pMainCompNo INT ,
+	  @pTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
+	  @pNonceToken VARCHAR(64) ,
+	  @pReturnResultSet CHAR(1) = 'N',
+	  @pBookingPrivatePlaneRid BIGINT,
       @pErrCode INT = 0 OUTPUT ,
       @pErrMsg NVARCHAR(200) OUTPUT
     )
 AS
-    BEGIN
+BEGIN
         SET NOCOUNT ON;
         SET XACT_ABORT ON;
         SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-        DECLARE @sUpdDt DATETIME2(7) ,
-            @sUpdBy BIGINT
+		DECLARE @sUpdDt DATETIME2(7), @sUpdBy BIGINT
 
 		-- SELECT *,'Y' AS RecordState FROM dbo.ePrivatePlaneRouteDtl; 
 
         DECLARE @sThisTableName VARCHAR(50) = 'ePrivatePlaneRouteDtl' ,
-            @sBeginTranCount INT = 0 ,
-            @sDocHandle INT ,
-            @sRecCount INT = 0 ,
-            @sRuningIndex INT = 1 ,
-            @sRowID BIGINT = 0 ,
-            @sNow DATETIME2 = dbo.fnUTC8Now();
+            @sBeginTranCount	INT = 0 ,
+            @sDocHandle			INT,
+            @sRecCount			INT = 0,
+	        @sRuningIndex		INT = 1,
+			@sRowID				BIGINT = 0,
+			@sNow				DATETIME2 = dbo.fnUTC8Now();
         
         SET @sBeginTranCount = @@trancount;
         SELECT  @pErrCode = 0 ,
@@ -38,10 +37,9 @@ AS
     
         EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
     
-        SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY wUpdDt DESC ) ,
+        SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY wUpdDt DESC) ,
                 *
-        INTO    #sDataSet_SetPrivatePlaneRouteDtl
-        FROM    OPENXML (@sDocHandle, 'DataSet/SetPrivatePlaneRouteDtlResult', 1)
+        INTO    #sDataSet_SetPrivatePlaneRouteDtl FROM  OPENXML (@sDocHandle, 'DataSet/SetPrivatePlaneRouteDtlResult', 1)
 		WITH (
 			RowID BIGINT, 
 			wBookingPrivatePlaneRid BIGINT, 
@@ -63,49 +61,53 @@ AS
 		
 
         BEGIN TRY	                
-            IF @sBeginTranCount = 0
-                BEGIN
-                    BEGIN TRAN;
-                END;
+			IF @sBeginTranCount = 0
+				BEGIN
+					BEGIN TRAN;
+				END;
             
-            IF EXISTS ( SELECT  1
-                        FROM    #sDataSet_SetPrivatePlaneRouteDtl )
-                BEGIN
+			IF EXISTS ( SELECT 1 FROM #sDataSet_SetPrivatePlaneRouteDtl)
+			BEGIN
 				
-                    SELECT TOP 1
-                            @sUpdDt = wUpdDt ,
-                            @sUpdBy = wUpdBy
-                    FROM    #sDataSet_SetPrivatePlaneRouteDtl
-                    ORDER BY wUpdDt DESC
+				select Top 1 
+					@sUpdDt=wUpdDt, 
+					@sUpdBy=wUpdBy
+				from 
+					#sDataSet_SetPrivatePlaneRouteDtl
+				order by 
+					wUpdDt desc
 
 				-- update Private Plane's Line 
-				;
-                    WITH    ctePrivatePlaneRoute
-                              AS ( SELECT   rd.RowID ,
-                                            rd.wLine ,
-                                            wLine_New = ROW_NUMBER() OVER ( ORDER BY wIsReturn, wTakeOffDt )
-                                   FROM     dbo.ePrivatePlaneRouteDtl rd
-                                   WHERE    rd.wBookingPrivatePlaneRid = @pBookingPrivatePlaneRid
-                                            AND rd.wStatus = 'A'
-                                 )
-                        UPDATE  rd
-                        SET     rd.wLine = p.wLine_New ,
-                                rd.wUpdBy = @sUpdBy ,
-                                rd.wUpdDt = @sUpdDt
-                        FROM    dbo.ePrivatePlaneRouteDtl rd
-                                INNER JOIN ctePrivatePlaneRoute p ON p.RowID = rd.RowID
-                        WHERE   rd.wLine <> p.wLine_New
-                   
-                END;
+				;With ctePrivatePlaneRoute as (
+					select 
+						rd.RowID, 
+						rd.wLine, 
+						wLine_New = ROW_NUMBER() OVER ( ORDER BY wIsReturn, wTakeOffDt )
+					from 
+						dbo.ePrivatePlaneRouteDtl rd			
+					where 
+						rd.wBookingPrivatePlaneRid=@pBookingPrivatePlaneRid and rd.wStatus='A'
 
-            IF @sBeginTranCount = 0
-                AND @@trancount > 0
-                BEGIN
-                    IF @pTestMode = 1
-                        ROLLBACK;
-                    ELSE
-                        COMMIT;
-                END;
+				)update rd set
+						rd.wLine = p.wLine_New,
+						rd.wUpdBy = @sUpdBy,
+	 					rd.wUpdDt = @sUpdDt
+				 from 
+					dbo.ePrivatePlaneRouteDtl rd
+				 inner join 
+					ctePrivatePlaneRoute p on p.RowID = rd.RowID
+				 where 
+					rd.wLine <> p.wLine_New
+                   
+			END;
+
+			IF @sBeginTranCount = 0 AND @@trancount > 0
+			BEGIN
+				IF @pTestMode = 1
+					ROLLBACK;
+				ELSE
+					COMMIT;
+			END;
 
 			-- Return RowID List
 			--IF @pReturnResultSet = 'Y'
@@ -139,7 +141,8 @@ AS
                         ROLLBACK;
 
                     -- Write Log
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+					EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+						@pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;             			
@@ -147,10 +150,6 @@ AS
         END CATCH;
 
         EXEC sp_xml_removedocument @sDocHandle;
-        IF OBJECT_ID('tempdb..#sDataSet_SetPrivatePlaneRouteDtl') IS NOT NULL
-            DROP TABLE #sDataSet_SetPrivatePlaneRouteDtl;
-    END;
-
-
-
+        IF OBJECT_ID('tempdb..#sDataSet_SetPrivatePlaneRouteDtl') IS NOT NULL DROP TABLE #sDataSet_SetPrivatePlaneRouteDtl;
+END;
 GO

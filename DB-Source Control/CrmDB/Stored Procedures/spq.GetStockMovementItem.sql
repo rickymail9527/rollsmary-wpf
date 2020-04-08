@@ -25,7 +25,4 @@ AS
         FROM    dbo.eStockMovementItem smi_t
         WHERE   smi_t.RowID = @pRowId;
     END;
-
-
-
 GO

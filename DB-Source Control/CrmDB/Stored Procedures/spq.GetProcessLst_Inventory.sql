@@ -27,7 +27,4 @@ AS
                 AND p_t.wStatus = 'A';
     END;
 
-
-
-
 GO

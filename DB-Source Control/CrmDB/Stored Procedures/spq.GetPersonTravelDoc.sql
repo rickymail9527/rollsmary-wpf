@@ -53,15 +53,15 @@ AS
                                      ELSE crusr.wCName
                                 END AS wCreatedByCName
                        FROM     [CRM].[dbo].mPersonTravelDoc mpt
-                                INNER JOIN dbo.mPerson mp ON mp.RowID = mpt.wPersonRID
+                                INNER JOIN dbo.mPerson mp ON mp.RowID = mpt.wPersonRID                                                             
                                 INNER JOIN dbo.mLookUp mdoc ON mdoc.wCode = mpt.wIDType
-                                                               AND mdoc.wType = 'ID_TYPE'
-                                                               AND mdoc.wLangCd = @pwLangCd
+                                                              AND mdoc.wType = 'ID_TYPE'
+                                                              AND mdoc.wLangCd = @pwLangCd
                                 LEFT JOIN dbo.mLookUp doc ON doc.wCode = mpt.wIssueAt
                                                              AND doc.wType = 'ID_ISSUE_PLACE'
                                                              AND doc.wLangCd = @pwLangCd
                                 LEFT JOIN [CRM_Doc].[dbo].eDocument edoc ON edoc.RowID = mpt.wRefRID
-                                                                            AND edoc.wStatus = 'A'
+                                                              AND edoc.wStatus = 'A'
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mpt.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mpt.wCrtBy
                        WHERE    ( @pwCName = ''
@@ -94,8 +94,4 @@ AS
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY;
     END;
-
-
-
-
 GO

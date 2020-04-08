@@ -158,7 +158,8 @@ AS
                     INNER JOIN eBooking AS eb ON eb.RowID = ebs.wBookingRid
 	--CRM相关扣数
                     LEFT JOIN [RollsMary].[dbo].[eExpTran] AS eExp ON eExp.wReferId = CAST(eb.RowID AS VARCHAR(40))
-                                                                      AND eExp.wExpGroup IN ( 'CRM', 'RCRM' )     --对数表
+                                                              AND eExp.wExpGroup IN (
+                                                              'CRM', 'RCRM' )     --对数表
                     INNER JOIN mServiceCounter AS dsc ON dsc.RowID = eb.wDebitCounterRid --扣數櫃檯
                     INNER JOIN mServiceCounter rsc ON rsc.RowID = eb.wReqCounterRid  --要求櫃檯
                     LEFT JOIN mUsr AS usr ON usr.RowID = ebs.wUpdBy
@@ -189,6 +190,4 @@ AS
             ORDER BY eb.wRefNo DESC ,
                     eExp.wDate DESC;
     END;
-
-
 GO

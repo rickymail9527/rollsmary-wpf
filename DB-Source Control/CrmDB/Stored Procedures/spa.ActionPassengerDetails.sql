@@ -32,23 +32,41 @@ AS
             IF @pBookingType != 'AIRTICKET'
                 BEGIN
                     DECLARE @pCheckinServiceRid BIGINT = 0;                      
-                    EXEC [spa].[SetPassengerDetailsCheckInServices] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 1, @pCheckinServiceRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;                 
-                    EXEC [spa].[SetPassengerTravelDocCheckInServices] @pXML, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+                    EXEC [spa].[SetPassengerDetailsCheckInServices] @pXML,
+                        @pActionType, @pMainCompNo, @pNonceToken, 'N',
+                        @pBookingRid, 1, @pCheckinServiceRid, @pErrCode OUTPUT,
+                        @pErrMsg OUTPUT;                 
+                    EXEC [spa].[SetPassengerTravelDocCheckInServices] @pXML,
+                        'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid,
+                        @pErrCode OUTPUT, @pErrMsg OUTPUT;
                     IF @pBookingType = 'HELI'
                         AND @pActionType <> 'D'
                         BEGIN
-                            EXEC [spa].[SetAdditionalExpenses] @pXML, 'U', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;				
+                            EXEC [spa].[SetAdditionalExpenses] @pXML, 'U',
+                                @pMainCompNo, @pNonceToken, 'N', @pBookingRid,
+                                @pErrCode OUTPUT, @pErrMsg OUTPUT;				
                         END;
                 END;
 		
             IF @pBookingType = 'AIRTICKET'
                 BEGIN		
-                    EXEC [spa].[SetPassengerDetails_ForAir] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 'PASSENGER', 0, @pErrCode OUTPUT, @pErrMsg OUTPUT;                 
+                    EXEC [spa].[SetPassengerDetails_ForAir] @pXML,
+                        @pActionType, @pMainCompNo, @pNonceToken, 'N',
+                        @pBookingRid, 'PASSENGER', 0, @pErrCode OUTPUT,
+                        @pErrMsg OUTPUT;                 
                     IF @pActionType <> 'D'
                         BEGIN
-                            EXEC [spa].[SetPassengerTravelDoc_ForAir] @pXML, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 'PASSENGER', @pErrCode OUTPUT, @pErrMsg OUTPUT;
-                            EXEC [spa].[SetAirTicketRouteDtl] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 'PASSENGER', @pErrCode OUTPUT, @pErrMsg OUTPUT;
-                            EXEC [spa].[SetAdditionalExpenses] @pXML, 'U', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+                            EXEC [spa].[SetPassengerTravelDoc_ForAir] @pXML,
+                                'I', @pMainCompNo, @pNonceToken, 'N',
+                                @pBookingRid, 'PASSENGER', @pErrCode OUTPUT,
+                                @pErrMsg OUTPUT;
+                            EXEC [spa].[SetAirTicketRouteDtl] @pXML,
+                                @pActionType, @pMainCompNo, @pNonceToken, 'N',
+                                @pBookingRid, 'PASSENGER', @pErrCode OUTPUT,
+                                @pErrMsg OUTPUT;
+                            EXEC [spa].[SetAdditionalExpenses] @pXML, 'U',
+                                @pMainCompNo, @pNonceToken, 'N', @pBookingRid,
+                                @pErrCode OUTPUT, @pErrMsg OUTPUT;
                         END;
                 END;
 
@@ -77,7 +95,8 @@ AS
                 BEGIN                                
                     SET @pErrCode = 999;     
                 END;                    
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);                                
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
+                                  @sCatchErrorMessage);                                
          
             IF @sBeginTranCount = 0
                 AND ( @xstate = 1
@@ -88,9 +107,8 @@ AS
                 END;                                
  
          -- Write Log                                
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;                                
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
+                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;                                
         END CATCH;                     
     END;
-
-
 GO

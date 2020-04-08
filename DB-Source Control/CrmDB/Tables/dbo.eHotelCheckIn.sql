@@ -20,7 +20,7 @@ CREATE TABLE [dbo].[eHotelCheckIn]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wHotelChangeRid] [bigint] NOT NULL CONSTRAINT [DF__eHotelChe__wHote__647A4EF8] DEFAULT ((-1)),
+[wHotelChangeRid] [bigint] NOT NULL CONSTRAINT [DF__eHotelChe__wHote__0B5424F7] DEFAULT ((-1)),
 [wBreakfastPrice] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eHotelChe__wBrea__4BAEA12E] DEFAULT ((0)),
 [wExtraBedPrice] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eHotelChe__wExtr__4CA2C567] DEFAULT ((0)),
 [wExtraBed] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eHotelChe__wExtr__4D96E9A0] DEFAULT ('N')
@@ -31,6 +31,4 @@ GO
 CREATE NONCLUSTERED INDEX [PI_eHotelCheckIn_01] ON [dbo].[eHotelCheckIn] ([wRoomBookingRid], [wStatus], [wDismiss]) ON [CRM_IDX]
 GO
 CREATE NONCLUSTERED INDEX [PI_eHotelCheckIn_02] ON [dbo].[eHotelCheckIn] ([wStatus]) INCLUDE ([wBookingDate], [wHotelRid], [wRoomBookingRid]) ON [CRM_IDX]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'關聯eHotelChange.RowId，表示與哪個更改入住日期相關', 'SCHEMA', N'dbo', 'TABLE', N'eHotelCheckIn', 'COLUMN', N'wHotelChangeRid'
 GO

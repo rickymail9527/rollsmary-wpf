@@ -9,7 +9,7 @@ AS
         SET NOCOUNT ON;
 
         SELECT  pc.RowID, 
-                wRefNo  = pc.RefNo,
+                wRefNo  = p.RefNo,
                 wName   = p.ProgramName, 
                 wStatus = IIF(pc.RecStatus IN ('R','A') AND p.RecStatus IN ('R','A'), 'A', 'T')
         FROM SUNERP.dbo.ProgramCentre pc WITH(NOLOCK)
@@ -18,7 +18,6 @@ AS
 
 		
     END
-
 
 
 GO

@@ -18,6 +18,4 @@ AS
         ORDER BY ml.wSeqNo;
     END;
 
-
-
 GO
