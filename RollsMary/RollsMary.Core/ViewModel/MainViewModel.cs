@@ -1,21 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Deployment.Application;
-using System.IO;
-using System.Linq;
-using System.Management;
-using System.Reflection;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Threading;
-using ApplicationInstance.Messaging;
+﻿using ApplicationInstance.Messaging;
 using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Ioc;
 using GalaSoft.MvvmLight.Messaging;
@@ -40,6 +23,23 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helpers.CardReader;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Deployment.Application;
+using System.IO;
+using System.Linq;
+using System.Management;
+using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
 
 namespace RollsMary.Core.ViewModel {
 
@@ -5025,14 +5025,7 @@ namespace RollsMary.Core.ViewModel {
 
         private void OnCreditApplicationCommand() {
             ApprovalFilterModel _filter = new ApprovalFilterModel {
-                agentCode = "",
-                agentName = "",
-                appliedReason = "",
-                createdDateMax = "",
-                createdDateMin = "",
-                creditType = "",
-                recStatusKeys = new List<string> { "APPROVED" },
-                refNo = "",
+                recStatusKeys = new List<string> { CreditApplicationStatus.APPROVED.ToString() },
                 states = new List<string> { "UNCOMPLETED" }
             };
             CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.ApprovalCefView", ViewModelCode.SUNERP_APPROVAL, new ModelBase() { bData = _filter });

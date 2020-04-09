@@ -1237,7 +1237,8 @@
                                         VerticalAlignment="Stretch"
                                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl3}"
                                         b:AdornerBehaviour.ShowAdorner="{Binding IsCreditApplicationGridBusy}"
-                                        ItemsSource="{Binding CreditApplicationList}">
+                                        ItemsSource="{Binding CreditApplicationList}"
+                                        IsEnabled="{Binding IsCreditApplicationListEnabled}">
                                         <b:ListViewEx.View>
                                             <GridView>
                                                 <GridViewColumn Header="">
