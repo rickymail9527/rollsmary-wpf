@@ -121,14 +121,14 @@ BEGIN
 		wCashChip_ToNew,wNNChip_ToNew,wStoreType,wType,wRemark,wStatus,wLastSettleDate,wTotSetAmt_Cash,
 		wTotSetAmt_NN,wGrpTotAmt_Cash,wLocGrpTotAmt_Cash,wPeriodCodeIn,wPrtPage,wPrtRow,wLinkRefNo,
 		wMonthlyRowID,wGuid,wUpdBy,wUpdDt,wInterestYearMth,wIsInterest,wFxRate,wToken, wSysRemark, wIOURefNo, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END 
-		FROM dbo.eChipTran AS ect WITH (nolock)
+		FROM dbo.eChipTran AS ect WITH (nolock) 
 		UNION ALL
 		SELECT RowID,wCompNo,wAgentCodeIn,wAuthBy,wCustomerRid,wCurrCode,wCageCodeIn,wDate,wCurDateTime,
 		wShift,wIsInternal,wIsTransfer,wOrgDate,wCounter,wTranType,wRefNo,wChipCode,wCashChip,wNNChip,
 		wCashChip_ToNew,wNNChip_ToNew,wStoreType,wType,wRemark,wStatus,wLastSettleDate,wTotSetAmt_Cash,
 		wTotSetAmt_NN,wGrpTotAmt_Cash,wLocGrpTotAmt_Cash,wPeriodCodeIn,wPrtPage,wPrtRow,wLinkRefNo,
 		wMonthlyRowID,wGuid,wUpdBy,wUpdDt,wInterestYearMth,wIsInterest,wFxRate,wToken, wSysRemark, wIOURefNo, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END
-		FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArcheChipTran = 'Y'
+		FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArcheChipTran = 'Y' 
 	),
 	cteChipTran
 	AS (
@@ -210,7 +210,7 @@ BEGIN
 			AND (@pIsInternal = 'Y' OR ct.wIsInternal = @pIsInternal)
 			AND  (@pCageCodeIn='' OR ct.wCageCodeIn = @pCageCodeIn)
 		),
-	cteData
+	cteDataSource
 	AS (
 		SELECT ct.RowID,
 			ct.wCompLocation,
@@ -297,6 +297,89 @@ BEGIN
 			ON ct.wCurrCode = cu.wCurrCode
 		WHERE　@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran
 		),
+	cteData AS (
+		SELECT cd.RowID,
+               cd.wCompLocation,
+               cd.wCompLocationGrp,
+               cd.wCompNo,
+               cd.wCageCodeIn,
+               cd.wDate,
+               cd.wCurDateTime,
+               cd.wShift,
+               cd.wOrgDate,
+               cd.wCounter,
+               cd.wTranType,
+               cd.wAgentCodeIn,
+               cd.wDepositor,
+               cd.wRefNo,
+               cd.wChipCode,
+               cd.wCashChip,
+               cd.wNNChip,
+               cd.wCashChip_ToNew,
+               cd.wNNChip_ToNew,
+               cd.wStoreType,
+               cd.wType,
+               cd.wRemark,
+               cd.wSysRemark,
+               cd.wStatus,
+               cd.wLastSettleDate,
+               cd.wTotSetAmt_Cash,
+               cd.wTotSetAmt_NN,
+               cd.wGrpTotAmt_Cash,
+               cd.wLocGrpTotAmt_Cash,
+               cd.wPeriodCodeIn,
+               cd.wPrtPage,
+               cd.wPrtRow,
+               cd.wLinkRefNo,
+               cd.wMonthlyRowID,
+               cd.wGuid,
+               cd.wUpdBy,
+               cd.wUpdDt,
+               cd.wIsInternal,
+               cd.wIsTransfer,
+               cd.wInterestYearMth,
+               cd.wIsInterest,
+               cd.wAuthBy,
+               cd.wCompCName,
+               cd.wCurrCode,
+               cd.wCurrCName,
+               cd.wFxRate,
+               cd.wToken,
+               cd.wIOURefNo,
+               cd.wTotalAmount,
+               cd.wAgentCode,
+               cd.wAgentCode_Old,
+               cd.wAgentCode_Src,
+               cd.wAgentCName,
+               cd.wAgentEName,
+               cd.wUpLvlAgentCodeIn,
+               cd.wAllLevelAgentCodeIn,
+               cd.wLineGrp,
+               cd.wViewGrp,
+               cd.wTel,
+               cd.wUpdByCName,
+               cd.wCashPendingAmount,
+               cd.wNNPendingAmount,
+               cd.wAgentCode_Display,
+               cd.wTotalPendingAmount,
+               cd.wTotalSetAmt,
+               cd.wNewRefNo,
+               cd.wAuthCName,
+               cd.wCustomerRowID,
+               cd.wCageCName,
+               cd.wIsSysTran
+		FROM cteDataSource cd		
+		INNER JOIN dbo.mAgent ma
+		ON cd.wAgentCodeIn = ma.wAgentCodeIn
+		LEFT JOIN dbo.mCompanyLineGrp mclg 
+		ON ma.wLineGrp = mclg.wLineGrp 
+		AND cd.wCompNo = mclg.wCompNo 
+		AND cd.wCageCodeIn = mclg.wCageCodeIn 
+		AND mclg.wExpireYearMth = '' 
+		AND mclg.wHaveCounter = 1
+		AND mclg.wLineGrp != ''
+		WHERE mclg.RowID IS NULL
+	),
 	cteCnt
 	AS (
 		SELECT count(cd.RowID) AS wRecordCount
@@ -311,6 +394,8 @@ BEGIN
 	FETCH NEXT @pPageSize ROWS ONLY
 		OPTION (RECOMPILE)
 END
+
+
 
 
 

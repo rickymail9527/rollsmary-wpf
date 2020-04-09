@@ -12,10 +12,14 @@ CREATE TABLE [dbo].[eIOUWarn]
 [wSendDateTime] [datetime2] NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUWarn__wStatu__5BC5D8BD] DEFAULT ('O'),
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eIOUWarn__wUpdDt__6B4FD30B] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eIOUWarn__wUpdDt__5CAE44A7] DEFAULT ([dbo].[fnUTC8Now]()),
 [wNeedNotSend] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUWarn__wNeedN__5AD1B484] DEFAULT ('N'),
 [wMType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eIOUWarn__wType__0BF4DA23] DEFAULT (NULL)
-) ON [PRIMARY] TEXTIMAGE_ON [OLTP_DFG]
+) ON [OLTP_DFG]
+WITH
+(
+DATA_COMPRESSION = PAGE
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -88,9 +92,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eIOUWarn] ADD CONSTRAINT [PK__eIOUWarn__FFEE7451560B1E0D] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eIOUWarn] ADD CONSTRAINT [PK__eIOUWarn__FFEE7451560B1E0D] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eIOUWarn01] ON [dbo].[eIOUWarn] ([wReportType], [wNeedNotSend], [wMType]) INCLUDE ([wAgentCodeIn], [wDate], [wUpdDt]) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'O = 待指示, I = 待發送, C = 已發送', 'SCHEMA', N'dbo', 'TABLE', N'eIOUWarn', 'COLUMN', N'wStatus'
 GO

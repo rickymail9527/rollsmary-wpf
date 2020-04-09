@@ -403,7 +403,7 @@ AS
                                                               AND ir.wIOUType = 'IOU'
                        WHERE    iou.wAgentCodeIn IN ( SELECT  wAgentCodeIn
                                                       FROM    #sTmpLevelList )
-                                AND iou.wTranType IN ( 'SO', 'IO', 'CIO','PO' )
+                                AND iou.wTranType IN ( 'SO', 'IO', 'CIO' )
                                 AND ( iou.wTranType IN ( 'IO', 'CIO' )
                                       OR ( iou.wTranType IN ( 'SO' )
                                            AND ag2.wShareLevel = @sRequestAgentShareLevel
@@ -577,7 +577,7 @@ AS
                                                               AND ir.wIOUType = 'IOU'
                        WHERE    iou.wAgentCodeIn IN ( SELECT  wAgentCodeIn
                                                       FROM    #sTmpLevelList )
-                                AND iou.wTranType IN ( 'SR', 'IR', 'CIR','PR' )
+                                AND iou.wTranType IN ( 'SR', 'IR', 'CIR' )
                                 AND ( iou.wTranType IN ( 'IR', 'CIR' )
                                       OR ( iou.wTranType IN ( 'SR' )
                                            AND ag2.wShareLevel = @sRequestAgentShareLevel
@@ -696,8 +696,6 @@ AS
                                        THEN N'股本'
                                        WHEN e.wTranType IN ( 'CIO', 'CIR' )
                                        THEN N'公U'
-									    WHEN e.wTranType IN ( 'PO', 'PR' )
-                                       THEN 'Poker Marker'
                                        ELSE ''
                                   END ) AS wIOUTypeDesc ,
                                 ( CASE WHEN e.wTranType LIKE '%R%' THEN N'還'

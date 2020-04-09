@@ -3,9 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiSet].[SCM_ActionTelebetFundInFromEasyBet]
-	/*
-		--2019-07-19 17:22 新SCM系統要用33的CompNo為default，因为CompNo为34的已經不存在了
-	*/
 	@pAdmissionIDFrom BIGINT,
 	@pAdmissionIDTo BIGINT,
 	@pAmount NUMERIC(18, 4),
@@ -155,15 +152,8 @@ BEGIN
 			@vTelebetTranXML NVARCHAR(MAX),
 			@vTelebetTranDtlRid BIGINT;
 
-		--2019-07-19 17:22 新SCM系統要用33的CompNo為default，因为CompNo为34的已經不存在了
-		--SET @vTelebetTranXML = CONCAT('<DataSet>
-		--	  <Record AdmissionID="', @pAdmissionIDFrom, '" AdmissionIDTo="', @pAdmissionIDTo, '" ZoneCD="SOL11" 
-		--	  AmountC="', @vCapitalC, '" AmountS="', @vCapitalS, '" AmountI="', @vCapitalI,'" AmountCI="', @vCapitalCI,'" AmountMI="', @vCapitalMI,'" 
-		--	  WithdrawalCapital="', @vWithdrawalCapital,'" WithdrawalWin="', @vWithdrawalWin,'" RefRID="', @pRefRID, '"/>
-		--	</DataSet>');
-
 		SET @vTelebetTranXML = CONCAT('<DataSet>
-			  <Record AdmissionID="', @pAdmissionIDFrom, '" AdmissionIDTo="', @pAdmissionIDTo, '" ZoneCD="SOL6" 
+			  <Record AdmissionID="', @pAdmissionIDFrom, '" AdmissionIDTo="', @pAdmissionIDTo, '" ZoneCD="SOL11" 
 			  AmountC="', @vCapitalC, '" AmountS="', @vCapitalS, '" AmountI="', @vCapitalI,'" AmountCI="', @vCapitalCI,'" AmountMI="', @vCapitalMI,'" 
 			  WithdrawalCapital="', @vWithdrawalCapital,'" WithdrawalWin="', @vWithdrawalWin,'" RefRID="', @pRefRID, '"/>
 			</DataSet>');

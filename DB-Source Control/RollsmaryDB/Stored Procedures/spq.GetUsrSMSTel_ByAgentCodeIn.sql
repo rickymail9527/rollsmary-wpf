@@ -30,8 +30,7 @@ AS
 				ust.wSunBinding,
 				ust.wStatus
         FROM    cteAllUsrSMSTel ust
-        WHERE   ust.wAgentCodeIn = @pAgentCodeIn
-		;
+        WHERE   ust.wAgentCodeIn = @pAgentCodeIn;
 
     END;
 GO

@@ -92,7 +92,7 @@ BEGIN
 				SUM(cait.wAmountHKD - cait.wTotSetAmtHKD) as wIOUAmt
 			FROM  
 				cteAllIOUTran cait 
-			WHERE cait.wTranType IN ('IO','SO','CIO','PO') and cait.wStatus ='O'
+			WHERE cait.wTranType IN ('IO','SO','CIO') and cait.wStatus ='O'
 			GROUP BY
 				cait.wAgentCodeIn
 			) AS iou ON iou.wAgentCodeIn = st.wAgentCodeIn

@@ -154,7 +154,7 @@ AS
             FROM @vDeptRequestRoom
             FOR XML RAW('Record'), ROOT('DataSet')
         );
-
+        
         SET @pErrCode = 0;
         SET @pErrMsg  = '';
         SET @sBeginTranCount = @@TRANCOUNT;

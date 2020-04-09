@@ -173,7 +173,7 @@ BEGIN
                 dbo.mAgent AS ag ON st.wRecBy = ag.wAgentCodeIn LEFT OUTER JOIN
                     (SELECT   wAgentCodeIn, SUM(wAmountHKD - wTotSetAmtHKD) AS wIOUAmt
                      FROM      cteAllIOUTran cait
-                     WHERE   (wTranType IN ('IO', 'SO', 'CIO','PO')) AND (wStatus = 'O')
+                     WHERE   (wTranType IN ('IO', 'SO', 'CIO')) AND (wStatus = 'O')
                      GROUP BY wAgentCodeIn) AS iou ON iou.wAgentCodeIn = st.wAgentCodeIn LEFT OUTER JOIN
                 dbo.mCompany AS c ON st.wPaidCompNo = c.wCompNo LEFT OUTER JOIN
                 dbo.mCompany AS mc ON st.wCompNo = mc.wCompNo LEFT OUTER JOIN
@@ -203,5 +203,4 @@ BEGIN
 		AND @pYearMth >= @sLimitYearMth
 		
 END
-
 GO

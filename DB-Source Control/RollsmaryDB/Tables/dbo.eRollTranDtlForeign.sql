@@ -5,11 +5,11 @@ CREATE TABLE [dbo].[eRollTranDtlForeign]
 [wReferRID] [bigint] NOT NULL,
 [wForeignTourNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wForeignTranRefNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wForeignTranDtlRID] [bigint] NOT NULL CONSTRAINT [DF__eRollTran__wFore__192BAC54] DEFAULT ((0)),
+[wForeignTranDtlRID] [bigint] NOT NULL CONSTRAINT [DF__eRollTran__wFore__59D1D7FC] DEFAULT ((0)),
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eRollTran__wUpdD__02333863] DEFAULT ([dbo].[fnUTC8Now]()),
-[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__36434706] DEFAULT ('N')
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eRollTran__wUpdD__5AC5FC35] DEFAULT ([dbo].[fnUTC8Now]()),
+[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__7C1FFBBB] DEFAULT ('N')
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
@@ -95,5 +95,5 @@ END
 GO
 ALTER TABLE [dbo].[eRollTranDtlForeign] ADD CONSTRAINT [PK_eRollTranDtlForeign] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO
-CREATE CLUSTERED INDEX [PI_eRollTranDtlForeign01] ON [dbo].[eRollTranDtlForeign] ([wTranNo]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+CREATE CLUSTERED INDEX [PI_eRollTranDtlForeign01] ON [dbo].[eRollTranDtlForeign] ([wTranNo]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO

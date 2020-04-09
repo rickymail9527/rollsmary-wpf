@@ -200,7 +200,7 @@ AS
 		
 			(@pShowLevel = 0 OR (CASE WHEN ISNULL(a.wAgentLevel-ISNULL(v.wAgentLevel,2) +2, 7)>3 THEN 7 ELSE ISNULL(a.wAgentLevel-ISNULL(v.wAgentLevel,2) +2, 7) END) = @pShowLevel) AND
 			(@pAgentType = '' OR a.wType = @pAgentType) AND 
-			(@pStatus = '' OR a.wStatus = @sStatus  ) AND (a.wStatus <> 'H') AND
+			(@pStatus = '' OR a.wStatus = @sStatus  ) AND (a.wStatus NOT IN ('T','H'))  AND
 			(@pCompNo IS NULL OR @pCompNo=0 OR a.wCompNo = @pCompNo ) AND
 			(@pCageCodeIn = '' OR a.wCageCodeIn = @pCageCodeIn) AND --mod by Ivan Tsang 2017/02/20
             NOT (a.wAuthIdentity = 'ASSISTANT' AND a.wStatus = 'T') AND

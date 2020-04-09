@@ -60,7 +60,7 @@ LEFT JOIN
 		SUM(wAmountHKD - wTotSetAmtHKD) AS wIOUAmt
 	FROM  
 		eIOUTran 
-	WHERE wTranType IN ('IO','SO','CIO','PO') AND wStatus ='O'
+	WHERE wTranType IN ('IO','SO','CIO') AND wStatus ='O'
 	GROUP BY
 		wAgentCodeIn
     ) AS iou ON iou.wAgentCodeIn = st.wAgentCodeIn
@@ -98,7 +98,6 @@ WHERE st.wGuid IS NULL
 
 --WHERE 
 --	((st.wSettleLineGrp ='' And st.wYearMth >='201401') Or st.wSettleLineGrp!='')
-
 
 
 

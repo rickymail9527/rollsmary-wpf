@@ -19,7 +19,7 @@ AS
         DECLARE @sBeginTranCount INT = 0,
                 @sFollowDept     NVARCHAR(20) = 'CENTRALCREDIT', -- 中央信貸部
                 @sXML            XML,
-                @sNow            DATETIME2(7) = GETDATE();
+                @sNow            DATETIME2(7) = dbo.fnUTC8Now();
 
         -- DECLARE @vResult TABLE(AgentFollowRid BIGINT, RecAction CHAR(1));
 

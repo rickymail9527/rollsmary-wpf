@@ -1,30 +1,30 @@
 CREATE TABLE [dbo].[mAgentBal]
 (
-[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentBal__wAgen__5FA91635] DEFAULT (''),
+[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentBal__wAgen__605ED9FA] DEFAULT (''),
 [wCompNo] [int] NOT NULL,
-[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentBal_wCageCodeIn] DEFAULT (''),
-[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentBal_wCounter] DEFAULT ('1'),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentBal_wCurrCode] DEFAULT (N'HKD'),
-[wStoreCashChip] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__mAgentBal__wStor__61915EA7] DEFAULT ((0)),
-[wMthInterestAmt] [numeric] (18, 6) NULL CONSTRAINT [DF__mAgentBal__wMthI__628582E0] DEFAULT ((0)),
-[wCapitalAmt] [numeric] (18, 6) NULL CONSTRAINT [DF__mAgentBal__wCapi__6379A719] DEFAULT ((0)),
-[wForeignCapitalAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wFore__646DCB52] DEFAULT ((0)),
-[wFreezeAmt] [numeric] (18, 6) NULL CONSTRAINT [DF__mAgentBal__wFree__6561EF8B] DEFAULT ((0)),
-[wYellowAmt] [numeric] (18, 6) NULL CONSTRAINT [DF__mAgentBal__wYell__665613C4] DEFAULT ((0)),
-[wOperateAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__mAgentBal__wOper__674A37FD] DEFAULT ((0)),
-[wHoldChipAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__mAgentBal__wHold__683E5C36] DEFAULT ((0)),
-[wGroupMarkerAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentBal_wGroupMarkerAmt] DEFAULT ('0'),
-[wStoreChip] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wStor__6932806F] DEFAULT ((0)),
+[wStoreCashChip] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__mAgentBal__wStor__6247226C] DEFAULT ((0)),
+[wMthInterestAmt] [numeric] (18, 6) NULL CONSTRAINT [DF__mAgentBal__wMthI__633B46A5] DEFAULT ((0)),
+[wCapitalAmt] [numeric] (18, 6) NULL CONSTRAINT [DF__mAgentBal__wCapi__642F6ADE] DEFAULT ((0)),
+[wForeignCapitalAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wFore__65238F17] DEFAULT ((0)),
+[wFreezeAmt] [numeric] (18, 6) NULL CONSTRAINT [DF__mAgentBal__wFree__6617B350] DEFAULT ((0)),
+[wYellowAmt] [numeric] (18, 6) NULL CONSTRAINT [DF__mAgentBal__wYell__670BD789] DEFAULT ((0)),
+[wOperateAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__mAgentBal__wOper__67FFFBC2] DEFAULT ((0)),
+[wHoldChipAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__mAgentBal__wHold__68F41FFB] DEFAULT ((0)),
+[wStoreChip] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__mAgentBal__wStor__69E84434] DEFAULT ((0)),
 [wChip_Store] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__mAgentBal__wChip__202524AB] DEFAULT ((0)),
 [wChip_Win] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__mAgentBal__wChip__211948E4] DEFAULT ((0)),
 [wLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentBal_wLineGrp] DEFAULT (''),
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentBal_wCageCodeIn] DEFAULT (''),
+[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentBal_wCounter] DEFAULT ('1'),
+[wGroupMarkerAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentBal_wGroupMarkerAmt] DEFAULT ('0'),
 [wChip_S_Cash] [numeric] (18, 6) NOT NULL CONSTRAINT [DF_mAgentBal_wChip_S_Cash] DEFAULT ((0)),
 [wChip_S_CashChip] [numeric] (18, 6) NOT NULL CONSTRAINT [DF_mAgentBal_wChip_S_CashChip] DEFAULT ((0)),
 [wChip_S_Cheque] [numeric] (18, 6) NOT NULL CONSTRAINT [DF_mAgentBal_wChip_S_Cheque] DEFAULT ((0)),
 [wChip_W_Remittance] [numeric] (18, 6) NOT NULL CONSTRAINT [DF_mAgentBal_wChip_W_Remittance] DEFAULT ((0)),
 [wChip_W_Comm] [numeric] (18, 6) NOT NULL CONSTRAINT [DF_mAgentBal_wChip_W_Comm] DEFAULT ((0)),
 [wChip_W_Win] [numeric] (18, 6) NOT NULL CONSTRAINT [DF_mAgentBal_wChip_W_Win] DEFAULT ((0))
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -96,14 +96,7 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
-ALTER TABLE [dbo].[mAgentBal] ADD CONSTRAINT [PK_mAgentBal_1] PRIMARY KEY CLUSTERED  ([wAgentCodeIn], [wCompNo], [wCageCodeIn], [wCounter], [wCurrCode], [wLineGrp]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'存卡 Store總數', 'SCHEMA', N'dbo', 'TABLE', N'mAgentBal', 'COLUMN', N'wChip_Store'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'存卡 WIN總數', 'SCHEMA', N'dbo', 'TABLE', N'mAgentBal', 'COLUMN', N'wChip_Win'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'存卡總數', 'SCHEMA', N'dbo', 'TABLE', N'mAgentBal', 'COLUMN', N'wStoreCashChip'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'存單總數', 'SCHEMA', N'dbo', 'TABLE', N'mAgentBal', 'COLUMN', N'wStoreChip'
+ALTER TABLE [dbo].[mAgentBal] ADD CONSTRAINT [PK_mAgentBal_1] PRIMARY KEY CLUSTERED  ([wAgentCodeIn], [wCompNo], [wCageCodeIn], [wCounter], [wCurrCode], [wLineGrp]) ON [OLTP_DFG]
 GO

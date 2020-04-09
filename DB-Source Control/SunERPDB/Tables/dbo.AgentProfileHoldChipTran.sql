@@ -9,18 +9,18 @@ CREATE TABLE [dbo].[AgentProfileHoldChipTran]
 [ExpiryDate] [date] NOT NULL,
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [HoldChipAmt] [numeric] (18, 4) NOT NULL,
-[FreezeUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileHoldChipTran_HoldUUID] DEFAULT (''),
-[UnFreezeUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileHoldChipTran_UnHoldUUID] DEFAULT (''),
 [ConfirmBy] [bigint] NOT NULL,
 [ConfirmCompNo] [int] NOT NULL,
 [HoldStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[UpdDT] [datetime2] NOT NULL,
+[FreezeUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileHoldChipTran_HoldUUID] DEFAULT (''),
+[UnFreezeUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileHoldChipTran_UnHoldUUID] DEFAULT (''),
 [RecKey] [varchar] (36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileHoldChipTran_RecKey] DEFAULT (''),
 [UpdDataSource] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileHoldChipTran_UpdDataSource] DEFAULT (''),
 [UpdDataAction] [int] NOT NULL CONSTRAINT [DF_AgentProfileHoldChipTran_UpdDataAction] DEFAULT ((1)),
 [UpdUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileHoldChipTran_UpdUUID] DEFAULT (''),
-[UpdBy] [bigint] NOT NULL CONSTRAINT [DF_AgentProfileHoldChipTran_UpdBy] DEFAULT ((0)),
-[UpdDT] [datetime2] NOT NULL
+[UpdBy] [bigint] NOT NULL CONSTRAINT [DF_AgentProfileHoldChipTran_UpdBy] DEFAULT ((0))
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -98,20 +98,7 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
 ALTER TABLE [dbo].[AgentProfileHoldChipTran] ADD CONSTRAINT [PK_AgentProfileHoldChipTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'凍結的eCapitalTran 的wGuid', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileHoldChipTran', 'COLUMN', N'FreezeUUID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'unique唯一Key,可以用於新增後找回RowID', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileHoldChipTran', 'COLUMN', N'RecKey'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'解凍的eCapitalTran 的wGuid', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileHoldChipTran', 'COLUMN', N'UnFreezeUUID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'0沒有更新, 
-1有更新,
-', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileHoldChipTran', 'COLUMN', N'UpdDataAction'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'更新來源', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileHoldChipTran', 'COLUMN', N'UpdDataSource'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'一次更新一個 Guild', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileHoldChipTran', 'COLUMN', N'UpdUUID'
 GO

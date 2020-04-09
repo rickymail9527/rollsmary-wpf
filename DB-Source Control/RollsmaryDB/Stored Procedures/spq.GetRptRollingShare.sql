@@ -27,7 +27,14 @@ CREATE PROCEDURE [spq].[GetRptRollingShare]
 		--OP#33739 股本月息業績偷食處理
 		--偷食時需要 / 2 先向上推
 
-		--2020-02-21 OP#36884股東業績不計算澳洲場館負轉碼數
+		OP#37247 更改存款回贈/月息/股東業績計算公式
+		轉碼不足月息本金1倍: 以存款回贈公式計算
+		轉碼達到月息本金1倍: 回贈0.2%
+		轉碼達到月息本金2倍: 回贈0.4%
+		轉碼達到月息本金3倍: 回贈0.6%
+		轉碼達到月息本金4倍: 回贈0.8%
+		轉碼達到月息本金5倍: 回贈1%
+
 	*/
 	@pDate AS DATETIME,
 	@pLineGrp AS NVARCHAR(10), --2017-05-16 R#30577 加上wLineGrp處理
@@ -37,7 +44,7 @@ AS
 
 --DECLARE
 
---@pDate AS DATETIME = '2019-06-30 07:42:22',
+--@pDate AS DATETIME = '2019-04-29 07:42:22',
 --@pLineGrp AS NVARCHAR(10) = '', --2017-05-16 R#30577 加上wLineGrp處理
 --@pIncludeInactiveAccount AS			VARCHAR(1) = ''
 
@@ -130,7 +137,8 @@ BEGIN
 	FROM dbo.mAgent WHERE wAgentCode IN ( 'RR1', 'ZU88', 'AP1') AND wType = 'agent'
 	
 	-- For edmx	--
-/*	DECLARE @taRtnLst TABLE
+/*	
+	DECLARE @taRtnLst TABLE
     (
     	wAgentCodeIn VARCHAR(14),
 		wShareGrp NVARCHAR(10),
@@ -397,24 +405,11 @@ BEGIN
 	)
 	  CREATE CLUSTERED INDEX idx_tmp_taChangeAgentLine ON #ChangeAgentLine(wAgentLine)
 
-	--澳洲場館 eRollTranDtl.wSetType = 'KEY' 的負Rolling不計
-	CREATE TABLE #sAustCompList_Cal(
-		wCompNo INT,
-		wCageCodeIn VARCHAR(14)
-	);
-
 	DECLARE @sFixedBonusAgents AS TABLE (
 		wAgentCodeIn	VARCHAR(14),
 		wBonusRatio		INT
 	)
 
-	--澳洲兩個場館( "墨爾本皇冠" 和 "悉尼星億" ) eRollTranDtl.wSetType = 'KEY' 的負Rolling不計
-	INSERT INTO #sAustCompList_Cal(wCompNo, wCageCodeIn)
-		SELECT mc.wCompNo,mc.wCageCodeIn		
-			FROM Rollsmary.dbo.mCage AS mc INNER JOIN		
-			Rollsmary.dbo.mCompany AS c ON c.wCompNo = mc.wCompNo
-			WHERE (c.wLocationGrp = 'aust01') AND c.wStatus = 'A' AND c.wNotForRolling = 0 AND mc.wStatus = 'A';
-	
 	----------------------Hard Code 退股 的Agent 轉到 某一個上線戶口
 	--INSERT INTO #ChangeAgentUpLvl ( wOrgAgentCode_Old, wChangeAgentCode_Old ) VALUES  ( N'AD1', N'AA1')
 	--INSERT INTO #ChangeAgentUpLvl ( wOrgAgentCode_Old, wChangeAgentCode_Old ) VALUES  ( N'AEA2201', N'AE88')
@@ -1128,17 +1123,11 @@ BEGIN
 	-- All RollTranDtl	
 	;WITH cteAllRollTranDtl AS
 	(
-		Select vrtd.RowID, vrtd.wTranNo, vrtd.wAgentCodeIn, vrtd.wRolling, vrtd.wFxRateChip, vrtd.wCompNo, vrtd.wCageCodeIn, vrtd.wYear, vrtd.wMonth, vrtd.wDate
-		from arch.vwRollTranDtl vrtd WITH (nolock) 
-		LEFT JOIN #sAustCompList_Cal AS sacl ON sacl.wCageCodeIn = vrtd.wCageCodeIn
-		                 AND vrtd.wSetType = 'KEY' AND vrtd.wRolling < 0
-		WHERE @sUseArchRollTran = 'Y' AND sacl.wCageCodeIn IS NULL
+		Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, wMonth, wDate
+		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
-		Select ertd.RowID, ertd.wTranNo, ertd.wAgentCodeIn, ertd.wRolling, ertd.wFxRateChip, ertd.wCompNo, ertd.wCageCodeIn, ertd.wYear, ertd.wMonth, ertd.wDate
-		from dbo.eRollTranDtl ertd WITH (nolock)
-		LEFT JOIN #sAustCompList_Cal AS sacl ON sacl.wCageCodeIn = ertd.wCageCodeIn
-		                 AND ertd.wSetType = 'KEY' AND ertd.wRolling < 0
-	    WHERE sacl.wCageCodeIn IS NULL
+		Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, wMonth, wDate
+		from dbo.eRollTranDtl WITH (nolock)
 	)
 	SELECT rtd.* INTO #sAllRollTranDtl
 	FROM cteAllRollTranDtl rtd WITH (nolock)
@@ -1344,15 +1333,14 @@ BEGIN
 
 	CREATE TABLE #sTmpCapitalList (
 		wYearMth VARCHAR(6),
-		wAgentCodeIn varchar(14), 
-		wMIType VARCHAR(10),
+		wAgentCodeIn varchar(14),
 		wAmount DECIMAL(18,4)
 	)
 
 
 	;WITH cteAllCapitalTran AS (
 			SELECT RowID, wType, wTranType, wStatus, wLastSettleDate, wOrgDate, wRefNo, wCurDateTime, wLinkRefNo, wCurrCode,
-			wCompNo, wCageCodeIn, wAmount, wRate, wCustomerRid, wCounter, wAgentCodeIn, wMIType
+			wCompNo, wCageCodeIn, wAmount, wRate, wCustomerRid, wCounter, wAgentCodeIn
 			FROM dbo.eCapitalTran AS ect WITH (nolock)
 			--UNION ALL
 			--SELECT RowID, wType, wTranType, wStatus, wLastSettleDate, wOrgDate, wRefNo, wCurDateTime, wLinkRefNo, wCurrCode,
@@ -1362,11 +1350,10 @@ BEGIN
 	(
 	    wYearMth,
 	    wAgentCodeIn,
-		wMIType,
 	    wAmount
 	)
 	SELECT 
-		@sYear+@sMonth, wAgentCodeIn, ect.wMIType, SUM(wAmount * cr.wFxRate)
+		@sYear+@sMonth, wAgentCodeIn , SUM(wAmount * cr.wFxRate)
 	FROM cteAllCapitalTran ect
 	LEFT JOIN dbo.fnGetCurrList('','HKD',@sYear+@sMonth,'','') cr 
 	ON ect.wCurrCode = cr.wCurr
@@ -1395,10 +1382,10 @@ BEGIN
 									ISNULL(ect2.wLinkRefNo ,'')!=''
 								)
 		AND (ect.wCurrCode = 'HKD' OR ect.wCurrCode = 'CNY' ) 
-		GROUP BY ect.wAgentCodeIn, ect.wMIType
+		GROUP BY ect.wAgentCodeIn
 	UNION ALL
 	SELECT 
-		@sLstYear+@sLstMonth, wAgentCodeIn, ect.wMIType , SUM(wAmount * cr.wFxRate)
+		@sLstYear+@sLstMonth, wAgentCodeIn , SUM(wAmount * cr.wFxRate)
 	FROM cteAllCapitalTran ect
 	LEFT JOIN dbo.fnGetCurrList('','HKD',@sLstYear+@sLstMonth,'','') cr 
 	ON ect.wCurrCode = cr.wCurr
@@ -1427,10 +1414,10 @@ BEGIN
 									ISNULL(ect2.wLinkRefNo ,'')!=''
 								)
 		AND (ect.wCurrCode = 'HKD' OR ect.wCurrCode = 'CNY' ) 
-		GROUP BY ect.wAgentCodeIn, ect.wMIType
+		GROUP BY ect.wAgentCodeIn
 	UNION ALL
 	SELECT 
-		@sLstTwoYear+@sLstTwoMonth, wAgentCodeIn, ect.wMIType , SUM(wAmount * cr.wFxRate)
+		@sLstTwoYear+@sLstTwoMonth, wAgentCodeIn , SUM(wAmount * cr.wFxRate)
 	FROM cteAllCapitalTran ect
 	LEFT JOIN dbo.fnGetCurrList('','HKD',@sLstTwoYear+@sLstTwoMonth,'','') cr 
 	ON ect.wCurrCode = cr.wCurr
@@ -1459,7 +1446,7 @@ BEGIN
 									ISNULL(ect2.wLinkRefNo ,'')!=''
 								)
 		AND (ect.wCurrCode = 'HKD' OR ect.wCurrCode = 'CNY' ) 
-		GROUP BY ect.wAgentCodeIn, ect.wMIType
+		GROUP BY ect.wAgentCodeIn
 	----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 	--Up lv have capital but no mth Interest
@@ -1556,13 +1543,7 @@ BEGIN
 	--SELECT stcl.wAgentCodeIn, SUM(wAmount) AS wMthIntAmt FROM #sTmpCapitalList stcl　 GROUP BY stcl.wAgentCodeIn
 
 	;WITH cteCapital AS (
-		SELECT stcl.wYearMth,
-			stcl.wAgentCodeIn,
-			SUM(IIF(stcl.wMIType = '', stcl.wAmount, 0)) AS wMthIntAmt,
-			SUM(IIF(stcl.wMIType = 'PHP_XIGANG', stcl.wAmount, 0)) AS wPHPMthIntAmt
-		FROM #sTmpCapitalList stcl
-		GROUP BY stcl.wYearMth,
-			stcl.wAgentCodeIn
+		SELECT stcl.wYearMth, stcl.wAgentCodeIn, SUM(wAmount) AS wMthIntAmt FROM #sTmpCapitalList stcl GROUP BY stcl.wYearMth,stcl.wAgentCodeIn
 	), cteRolling AS (
 		SELECT 
 		sall.wYearMth
@@ -1573,26 +1554,12 @@ BEGIN
 		,ISNULL(cc.wMthIntAmt,0) AS wMthIntAmt
 		,cast(0 as decimal(22,4)) AS wUpLvMthIntAmt
 		,cast(0 as decimal(22,4)) AS wDnLvMthIntAmt
-		,ISNULL(cc.wPHPMthIntAmt,0) AS wPHP_MthIntAmt
-		,cast(0 as decimal(22,4)) AS wPHP_UpLvMthIntAmt
-		,cast(0 as decimal(22,4)) AS wPHP_DnLvMthIntAmt
-
-		,SUM(IIF(mc.wLocationGrp = 'philip02' OR mabrm.wCompNo = 54, mabrm.wRollingAPlayHKD + mabrm.wRollingBPlayHKD / 2, 0)) AS wPHP_Rolling
-		,SUM(IIF(NOT(mc.wLocationGrp = 'philip02' OR mabrm.wCompNo = 54), mabrm.wRollingAPlayHKD, 0)) AS wNonPHP_Rolling -- 唔係菲律賓同西港 唔計B
-		,SUM(IIF(mc.wLocationGrp = 'philip02' OR mabrm.wCompNo = 54, mabrm.wRollingSecretPlayHKD, 0) ) AS wPHP_RollingSecretPlay
-		,SUM(IIF(NOT(mc.wLocationGrp = 'philip02' OR mabrm.wCompNo = 54), mabrm.wRollingSecretPlayHKD, 0) ) AS wNonPHP_RollingSecretPlay
-
 		,SUM(ISNULL(mabrm.wRollingAPlayHKD + CASE WHEN (mc.wLocationGrp = 'philip02' OR mabrm.wCompNo = 54) THEN mabrm.wRollingBPlayHKD / 2 ELSE 0 END,0)) AS wRolling
-
-		,cast(0 as decimal(22,4)) AS wPHP_UpLvRolling -- 推上上線的PHP ROLLING
-		,cast(0 as decimal(22,4)) AS wPHP_DnLvRolling -- 下線推上黎的PHP ROLLING
-		,cast(0 as decimal(22,4)) AS wPHP_RealRolling -- 自己用左黎扣月息的PHP ROLLING
-		,cast(0 as decimal(22,4)) AS wPHP_DnLvGoalRolling -- 下線用左黎扣月息的PHP ROLLING
-			
-		,cast(0 as decimal(22,4)) AS wNonPHP_UpLvRolling -- 推上上線的Non PHP ROLLING
-		,cast(0 as decimal(22,4)) AS wNonPHP_DnLvRolling -- 下線推上黎的Non PHP ROLLING
-		,cast(0 as decimal(22,4)) AS wNonPHP_RealRolling -- 自己用左黎扣月息的Non PHP ROLLING
-		,cast(0 as decimal(22,4)) AS wNonPHP_DnLvGoalRolling -- 下線用左黎扣月息的Non PHP ROLLING
+		,SUM(ISNULL(mabrm.wRollingSecretPlayHKD, 0)) AS wRollingSecretPlay
+		,cast(0 as decimal(22,4)) AS wUpLvRolling -- 推上上線的ROLLING
+		,cast(0 as decimal(22,4)) AS wDnLvRolling -- 下線推上黎的ROLLING
+		,cast(0 as decimal(22,4)) AS wRealRolling -- 自己用左黎扣月息的ROLLING
+		,cast(0 as decimal(22,4)) AS wDnLvGoalRolling -- 下線用左黎扣月息的ROLLING
 		FROM #sTmpAgentLvlList_lv sall		
 		LEFT JOIN cteCapital cc
 			ON sall.wAgentCodeIn = cc.wAgentCodeIn
@@ -1608,7 +1575,6 @@ BEGIN
 		,sall.wAgentCodeIn
 		,sall.wAgentLevel		
 		,ISNULL(cc.wMthIntAmt,0)	
-		,ISNULL(cc.wPHPMthIntAmt,0)
 			
 	)
 
@@ -1620,24 +1586,12 @@ BEGIN
             cr.wMthIntAmt,
 			cr.wUpLvMthIntAmt,
 			cr.wDnLvMthIntAmt,
-
-			cr.wPHP_MthIntAmt,
-			cr.wPHP_UpLvMthIntAmt,
-			cr.wPHP_DnLvMthIntAmt,
-			
-			cr.wNonPHP_Rolling,
-			cr.wPHP_Rolling,
-			cr.wNonPHP_RollingSecretPlay,
-			cr.wPHP_RollingSecretPlay,
             cr.wRolling,
-            cr.wNonPHP_UpLvRolling,
-			cr.wNonPHP_DnLvRolling,
-            cr.wNonPHP_RealRolling,
-			cr.wNonPHP_DnLvGoalRolling,
-            cr.wPHP_UpLvRolling,
-			cr.wPHP_DnLvRolling,
-            cr.wPHP_RealRolling,
-			cr.wPHP_DnLvGoalRolling	
+			cr.wRollingSecretPlay,
+            cr.wUpLvRolling,
+			cr.wDnLvRolling,
+            cr.wRealRolling,
+			cr.wDnLvGoalRolling	
 	INTO #sAgentRolling_MthInt
 	FROM cteRolling cr
 	ORDER BY cr.wAgentLevel DESC
@@ -1647,47 +1601,27 @@ BEGIN
 	BEGIN
 		IF (SELECT COUNT(1) FROM #sAgentRolling_MthInt WHERE wAgentLevel = @sLoopStart) > 0
 		BEGIN
-			
-			UPDATE ar
-			SET 
-				ar.wUpLvMthIntAmt = ar.wMthIntAmt + ar.wDnLvMthIntAmt,
-				ar.wPHP_UpLvMthIntAmt = ar.wPHP_MthIntAmt + ar.wPHP_DnLvMthIntAmt,
-				-- 計算舊月息
-				ar.wNonPHP_RealRolling = IIF(((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt), wMthIntAmt - (wNonPHP_Rolling + wNonPHP_DnLvRolling), 0) +
-											CASE WHEN (wMthIntAmt > 0) 
-												THEN CASE WHEN ((wNonPHP_Rolling + wNonPHP_DnLvRolling) >= wMthIntAmt) THEN wMthIntAmt
-														WHEN ((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt) THEN (wNonPHP_Rolling + wNonPHP_DnLvRolling)
-														ELSE 0
-													END
-												ELSE 0 
-											END,
-				ar.wNonPHP_UpLvRolling = (wNonPHP_Rolling + wNonPHP_DnLvRolling) -
-											CASE WHEN (wMthIntAmt > 0) 
-												THEN CASE WHEN ((wNonPHP_Rolling + wNonPHP_DnLvRolling) >= wMthIntAmt) THEN wMthIntAmt
-														WHEN ((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt) THEN (wNonPHP_Rolling + wNonPHP_DnLvRolling)
-														ELSE 0
-													END
-												ELSE 0 
-											END - (wNonPHP_RollingSecretPlay / 2), --偷食轉碼 達唔達標都要減半
-
-				-- 計算新月息
-				ar.wPHP_RealRolling =   CASE WHEN (wPHP_MthIntAmt > 0) 
-											THEN CASE WHEN (wPHP_Rolling + wPHP_DnLvRolling - IIF(((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt), wMthIntAmt - (wNonPHP_Rolling + wNonPHP_DnLvRolling), 0)) / wPHP_MthIntAmt >= 1 AND (wPHP_Rolling + wPHP_DnLvRolling - IIF(((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt), wMthIntAmt - (wNonPHP_Rolling + wNonPHP_DnLvRolling), 0)) / wPHP_MthIntAmt < 2 THEN (wPHP_MthIntAmt)
-														WHEN (wPHP_Rolling + wPHP_DnLvRolling - IIF(((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt), wMthIntAmt - (wNonPHP_Rolling + wNonPHP_DnLvRolling), 0)) / wPHP_MthIntAmt >= 2 AND (wPHP_Rolling + wPHP_DnLvRolling - IIF(((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt), wMthIntAmt - (wNonPHP_Rolling + wNonPHP_DnLvRolling), 0)) / wPHP_MthIntAmt < 5 THEN (wPHP_MthIntAmt * 2)
-														WHEN (wPHP_Rolling + wPHP_DnLvRolling - IIF(((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt), wMthIntAmt - (wNonPHP_Rolling + wNonPHP_DnLvRolling), 0)) / wPHP_MthIntAmt >= 5 THEN (wPHP_MthIntAmt * 5)
-														ELSE 0
-												END 
-											ELSE 0 
-										END,
-				ar.wPHP_UpLvRolling = wPHP_Rolling + wPHP_DnLvRolling - IIF(((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt), wMthIntAmt - (wNonPHP_Rolling + wNonPHP_DnLvRolling), 0)
-										- CASE WHEN (wPHP_MthIntAmt > 0) 
-											THEN CASE WHEN (wPHP_Rolling + wPHP_DnLvRolling - IIF(((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt), wMthIntAmt - (wNonPHP_Rolling + wNonPHP_DnLvRolling), 0)) / wPHP_MthIntAmt >= 1 AND (wPHP_Rolling + wPHP_DnLvRolling - IIF(((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt), wMthIntAmt - (wNonPHP_Rolling + wNonPHP_DnLvRolling), 0)) / wPHP_MthIntAmt < 2 THEN (wPHP_MthIntAmt)
-														WHEN (wPHP_Rolling + wPHP_DnLvRolling - IIF(((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt), wMthIntAmt - (wNonPHP_Rolling + wNonPHP_DnLvRolling), 0)) / wPHP_MthIntAmt >= 2 AND (wPHP_Rolling + wPHP_DnLvRolling - IIF(((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt), wMthIntAmt - (wNonPHP_Rolling + wNonPHP_DnLvRolling), 0)) / wPHP_MthIntAmt < 5 THEN (wPHP_MthIntAmt * 2)
-														WHEN (wPHP_Rolling + wPHP_DnLvRolling - IIF(((wNonPHP_Rolling + wNonPHP_DnLvRolling) < wMthIntAmt AND (wNonPHP_Rolling + wNonPHP_DnLvRolling + wPHP_Rolling + wPHP_DnLvRolling) >= wMthIntAmt), wMthIntAmt - (wNonPHP_Rolling + wNonPHP_DnLvRolling), 0)) / wPHP_MthIntAmt >= 5 THEN (wPHP_MthIntAmt * 5)
-														ELSE 0
-												END 
-											ELSE 0 
-										  END - (wPHP_RollingSecretPlay / 2) --偷食轉碼 達唔達標都要減半
+			UPDATE ar SET
+			ar.wUpLvMthIntAmt = ar.wMthIntAmt + ar.wDnLvMthIntAmt,
+			ar.wRealRolling = IIF(wMthIntAmt > 0,
+								CASE WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 1 AND (wRolling + wDnLvRolling) / wMthIntAmt < 2 THEN CAST(wMthIntAmt as decimal(18,4))
+									WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 2 AND (wRolling + wDnLvRolling) / wMthIntAmt < 3 THEN CAST(wMthIntAmt * 2 as decimal(18,4))
+									WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 3 AND (wRolling + wDnLvRolling) / wMthIntAmt < 4 THEN CAST(wMthIntAmt * 3 as decimal(18,4))
+									WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 4 AND (wRolling + wDnLvRolling) / wMthIntAmt < 5 THEN CAST(wMthIntAmt * 4 as decimal(18,4))
+									WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 5 THEN CAST(wMthIntAmt * 5 as decimal(18,4))
+									ELSE 0
+								END,
+								0)
+			,ar.wUpLvRolling = (wRolling + wDnLvRolling) - 
+								IIF(wMthIntAmt > 0,
+								CASE WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 1 AND (wRolling + wDnLvRolling) / wMthIntAmt < 2 THEN CAST(wMthIntAmt as decimal(18,4))
+									WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 2 AND (wRolling + wDnLvRolling) / wMthIntAmt < 3 THEN CAST(wMthIntAmt * 2 as decimal(18,4))
+									WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 3 AND (wRolling + wDnLvRolling) / wMthIntAmt < 4 THEN CAST(wMthIntAmt * 3 as decimal(18,4))
+									WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 4 AND (wRolling + wDnLvRolling) / wMthIntAmt < 5 THEN CAST(wMthIntAmt * 4 as decimal(18,4))
+									WHEN (wRolling + wDnLvRolling) / wMthIntAmt >= 5 THEN CAST(wMthIntAmt * 5 as decimal(18,4))
+									ELSE 0
+								END,
+								0) - (wRollingSecretPlay / 2) --偷食轉碼 達唔達標都要減半
 			FROM #sAgentRolling_MthInt ar 
 			WHERE wAgentLevel = @sLoopStart
 
@@ -1697,17 +1631,13 @@ BEGIN
 				;WITH cteUp AS (
 					SELECT * FROM #sAgentRolling_MthInt ar WHERE ar.wAgentLevel = @sLoopStart - 1	
 				), cteDown AS (
-					SELECT * FROM #sAgentRolling_MthInt ar WHERE ar.wAgentLevel = @sLoopStart AND (ar.wPHP_UpLvRolling <> 0 OR ar.wNonPHP_UpLvRolling <> 0 OR wUpLvMthIntAmt > 0 OR wPHP_UpLvMthIntAmt > 0)
+					SELECT * FROM #sAgentRolling_MthInt ar WHERE ar.wAgentLevel = @sLoopStart AND (ar.wUpLvRolling <> 0 OR wUpLvMthIntAmt > 0)
 				), cteDownGroup AS (
 					SELECT up.wYearMth
 					, up.wAgentCodeIn
 					, SUM(dn.wUpLvMthIntAmt) AS wUpLvMthIntAmt
-					, SUM(dn.wPHP_UpLvMthIntAmt) AS wPHP_UpLvMthIntAmt
-
-					, SUM(dn.wPHP_UpLvRolling) AS wPHP_UpLvRolling
-					, SUM(dn.wPHP_RealRolling + dn.wPHP_DnLvGoalRolling) AS wPHP_UpLvGoalRolling
-					, SUM(dn.wNonPHP_UpLvRolling) AS wNonPHP_UpLvRolling
-					, SUM(dn.wNonPHP_RealRolling + dn.wNonPHP_DnLvGoalRolling) AS wNonPHP_UpLvGoalRolling
+					, SUM(dn.wUpLvRolling) AS wUpLvRolling
+					, SUM(dn.wRealRolling + dn.wDnLvGoalRolling) AS wUpLvGoalRolling
 					FROM cteUp up
 					INNER JOIN cteDown dn
 					ON up.wAgentCodeIn = dn.wUpLvlAgentCodeIn
@@ -1718,11 +1648,8 @@ BEGIN
 
 				UPDATE up 
 				SET up.wDnLvMthIntAmt = dn.wUpLvMthIntAmt
-				, up.wPHP_DnLvMthIntAmt = dn.wPHP_UpLvMthIntAmt
-				, up.wPHP_DnLvRolling = dn.wPHP_UpLvRolling 
-				, up.wPHP_DnLvGoalRolling = dn.wPHP_UpLvGoalRolling
-				, up.wNonPHP_DnLvRolling = dn.wNonPHP_UpLvRolling 
-				, up.wNonPHP_DnLvGoalRolling = dn.wNonPHP_UpLvGoalRolling
+				, up.wDnLvRolling = dn.wUpLvRolling 
+				, up.wDnLvGoalRolling = dn.wUpLvGoalRolling
 				FROM #sAgentRolling_MthInt up
 				INNER JOIN cteDownGroup dn
 				ON up.wAgentCodeIn = dn.wAgentCodeIn
@@ -2130,29 +2057,25 @@ BEGIN
 	--FROM cteAgentHoldMthIntRolling mr
 
 	UPDATE srl 
-	SET srl.wGroupMthRollingMthInt = mr.wNonPHP_RealRolling + mr.wNonPHP_DnLvGoalRolling + mr.wPHP_RealRolling + mr.wPHP_DnLvGoalRolling
-	, srl.wGroupMthRollingMthInt_Self = mr.wNonPHP_RealRolling
-	, srl.wGroupMthRollingMthInt_DnLv = mr.wNonPHP_DnLvGoalRolling
-	, srl.wGroupMthRollingPHPMthInt_Self = mr.wPHP_RealRolling
-	, srl.wGroupMthRollingPHPMthInt_DnLv = mr.wPHP_DnLvGoalRolling
+	SET srl.wGroupMthRollingMthInt = mr.wRealRolling + mr.wDnLvGoalRolling
+	, srl.wGroupMthRollingMthInt_Self = mr.wRealRolling
+	, srl.wGroupMthRollingMthInt_DnLv = mr.wDnLvGoalRolling
 	, srl.wGroupMthInt = mr.wMthIntAmt
 	, srl.wGroupMthInt_DnLv = mr.wDnLvMthIntAmt
-	, srl.wGroupPHPMthInt = mr.wPHP_MthIntAmt
-	, srl.wGroupPHPMthInt_DnLv = mr.wPHP_DnLvMthIntAmt
 	FROM #sRtnLst srl
 	INNER JOIN #sAgentRolling_MthInt mr
 	ON srl.wAgentCodeIn = mr.wAgentCodeIn
 	WHERE mr.wYearMth = @sYear + @sMonth
 
 	UPDATE srl 
-	SET srl.wGroupLstMthRollingMthInt = mr.wNonPHP_RealRolling + mr.wNonPHP_DnLvGoalRolling + mr.wPHP_RealRolling + mr.wPHP_DnLvGoalRolling
+	SET srl.wGroupLstMthRollingMthInt = mr.wRealRolling + mr.wDnLvGoalRolling
 	FROM #sRtnLst srl
 	INNER JOIN #sAgentRolling_MthInt mr
 	ON srl.wAgentCodeIn = mr.wAgentCodeIn
 	WHERE mr.wYearMth = @sLstYear + @sLstMonth
 
 	UPDATE srl 
-	SET srl.wGroupLstTwoMthRollingMthInt = mr.wNonPHP_RealRolling + mr.wNonPHP_DnLvGoalRolling + mr.wPHP_RealRolling + mr.wPHP_DnLvGoalRolling
+	SET srl.wGroupLstTwoMthRollingMthInt = mr.wRealRolling + mr.wDnLvGoalRolling
 	FROM #sRtnLst srl
 	INNER JOIN #sAgentRolling_MthInt mr
 	ON srl.wAgentCodeIn = mr.wAgentCodeIn
@@ -2574,7 +2497,6 @@ BEGIN
 		INNER JOIN #sAgentCapitalLst AS cap ON data.wAgentCodeIn = cap.wAgentCodeIn
 
 	-------------  OP#15915  股東轉碼報表加入欄位  END  --------------------------------------------
-
 
 	SELECT rtn.* 
 	FROM #sRtnLst rtn

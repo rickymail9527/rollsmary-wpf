@@ -14,11 +14,6 @@ CREATE PROCEDURE [spq].[GetSuggestCompAmount] (
 AS
 BEGIN
     SET NOCOUNT ON;
-	--DECLARE @sResult TABLE (
-	--	CompAmount	    NUMERIC(18, 4),
-	--	ThisMthCompAmount NUMERIC(18, 4)
-	--)
-	--SELECT * FROM @sResult; RETURN;
 
     CREATE TABLE #sCommRate (
 	   wYearMth	    VARCHAR(6),
@@ -189,7 +184,7 @@ BEGIN
 		  ds.wCurCashRollComm
 	   FROM cteDataSum AS ds
     )
-    SELECT @pCompAmount = ctr.wTtlCompAmount, @pThisMthCompAmount = wCurMthCompAmount FROM cteTmpResult AS ctr;
+    SELECT @pCompAmount = ISNULL(ctr.wTtlCompAmount, 0), @pThisMthCompAmount = ISNULL(wCurMthCompAmount, 0) FROM cteTmpResult AS ctr;
 
     IF OBJECT_ID('tempdb..#sTmpCommRate') IS NOT NULL
 	   DROP TABLE #sTmpCommRate;
@@ -202,6 +197,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#sAgentRollingBal') IS NOT NULL
 	   DROP TABLE #sAgentRollingBal;
 END;
+
 
 
 

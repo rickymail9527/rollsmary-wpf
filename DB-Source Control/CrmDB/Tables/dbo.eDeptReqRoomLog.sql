@@ -13,5 +13,5 @@ CREATE TABLE [dbo].[eDeptReqRoomLog]
 GO
 ALTER TABLE [dbo].[eDeptReqRoomLog] ADD CONSTRAINT [PK__eDeptReq__FFEE74515C93457C] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
 GO
-CREATE NONCLUSTERED INDEX [IX_AgentCodeIn] ON [dbo].[eDeptReqRoomLog] ([wAgentCodeIn]) ON [CRM_DATA]
+CREATE NONCLUSTERED INDEX [IX_AgentCodeIn] ON [dbo].[eDeptReqRoomLog] ([wAgentCodeIn]) ON [CRM_IDX]
 GO

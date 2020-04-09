@@ -20,5 +20,3 @@ CREATE TABLE [dbo].[ProgramCentreExchangeLog]
 GO
 ALTER TABLE [dbo].[ProgramCentreExchangeLog] ADD CONSTRAINT [PK_ProgramCentreExchangeLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'A/T - 取消', 'SCHEMA', N'dbo', 'TABLE', N'ProgramCentreExchangeLog', 'COLUMN', N'RecStatus'
-GO

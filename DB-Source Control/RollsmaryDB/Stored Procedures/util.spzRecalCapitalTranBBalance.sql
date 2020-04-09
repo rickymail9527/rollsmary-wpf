@@ -21,20 +21,6 @@ AS
 BEGIN
 	SET NOCOUNT ON;
     SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
-
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(@pFDatetime)
-	
-		DECLARE @sTable VARCHAR(50),
-				@sDateTime VARCHAR(20),
-				@sUseArchCapitalTran VARCHAR(1);
-
-		SET @sTable = 'eCapitalTran';
-		SET @sDateTime = @pFDatetime;
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                    @pDateTime = @sDateTime,	 -- varchar(20)
-							@pUseArch = @sUseArchCapitalTran OUTPUT;	--varchar(1)
-
     ----------------------------------------------------------------------------------------
 	-- Skip all trigger
 	declare @sContext_info varbinary(128)
@@ -73,15 +59,6 @@ BEGIN
 	*/
 
 	----------------------------------------------------------------------------------------
-	;WITH cteAllCapitalTran AS (
-	   SELECT
-		  ect.RowID, ect.wCompNo, ect.wAgentCodeIn, ect.wCurrCode, ect.wAmount, ect.wTranType, ect.wTotSetAmt, ect.wGrpTotAmt, ect.wCurDateTime, ect.wType
-	   FROM dbo.eCapitalTran AS ect WITH (NOLOCK)
-	   UNION ALL
-	   SELECT
-		  vct.RowID, vct.wCompNo, vct.wAgentCodeIn, vct.wCurrCode, vct.wAmount, vct.wTranType, vct.wTotSetAmt, vct.wGrpTotAmt, vct.wCurDateTime, vct.wType
-	   FROM arch.vwCapitalTran AS vct WITH (NOLOCK) WHERE @sUseArchCapitalTran = 'Y'
-	)
 	SELECT
     	IDENTITY(INT) AS wUpdateID
 		, ct.RowID
@@ -95,9 +72,9 @@ BEGIN
     INTO
     	#sUpdateSet
     FROM
-		cteAllCapitalTran ct 
+		eCapitalTran ct WITH (NOLOCK)
 	INNER JOIN
-		dbo.mAgent a WITH (NOLOCK) ON ct.wAgentCodeIn = a.wAgentCodeIn
+		mAgent a WITH (NOLOCK) ON ct.wAgentCodeIn = a.wAgentCodeIn
 	WHERE
 		ct.wType = @pType
 	AND 
@@ -105,7 +82,7 @@ BEGIN
 	AND
 		(ISNULL(@pLineGrp, '') = '' OR a.wLineGrp = @pLineGrp)
 	AND 
-    	ct.wCurDateTime BETWEEN ISNULL(@pFDatetime, '19900101') AND ISNULL(@pTDatetime, GETDATE())
+    	wCurDateTime BETWEEN ISNULL(@pFDatetime, '19900101') AND ISNULL(@pTDatetime, GETDATE())
 	AND
 		(ct.wCompNo=@pCompNo OR @pCompNo = 0)
 	ORDER BY ct.wCurDateTime, ct.RowID
@@ -189,29 +166,20 @@ BEGIN
 		SET @sRunAmt_Cash = 0
 
 		-- Get Last wTotSetAmt_Cash
-		;WITH cteAllCapitalTran AS (
-	        SELECT
-	     	  ect.RowID, ect.wCompNo, ect.wAgentCodeIn, ect.wCurrCode, ect.wAmount, ect.wTranType, ect.wTotSetAmt, ect.wGrpTotAmt, ect.wCurDateTime, ect.wType
-	        FROM dbo.eCapitalTran AS ect WITH (NOLOCK)
-	        UNION ALL
-	        SELECT
-	     	  vct.RowID, vct.wCompNo, vct.wAgentCodeIn, vct.wCurrCode, vct.wAmount, vct.wTranType, vct.wTotSetAmt, vct.wGrpTotAmt, vct.wCurDateTime, vct.wType
-	        FROM arch.vwCapitalTran AS vct WITH (NOLOCK)
-	     )
 		SELECT @sRunAmt_Cash = (
-		SELECT SUM(CASE WHEN ect.wTranType = 'CS' THEN 1 ELSE - 1 END * ect.wAmount)
-		FROM cteAllCapitalTran ect
-		WHERE ect.wType = @pType
-			AND ect.wAgentCodeIn = ct.wAgentCodeIn
-			AND ect.wCurrCode = ct.wCurrCode
-			AND ect.wCurDateTime < ct.wCurDateTime
+		SELECT SUM(CASE WHEN wTranType = 'CS' THEN 1 ELSE - 1 END * ect.wAmount)
+		FROM eCapitalTran ect WITH (NOLOCK)
+		WHERE wType = @pType
+			AND wAgentCodeIn = ct.wAgentCodeIn
+			AND wCurrCode = ct.wCurrCode
+			AND wCurDateTime < ct.wCurDateTime
 		)
 		FROM #sUpdateAgent ac
 		INNER JOIN #sUpdateSet us
 			ON ac.wUpdateID = us.wUpdateID
-		INNER JOIN cteAllCapitalTran ct
+		INNER JOIN dbo.eCapitalTran ct
 			ON us.RowID = ct.RowID
-		WHERE ac.wRunAgentID = @sRunAgent + 1
+		WHERE AC.wRunAgentID = @sRunAgent + 1
 
 		-- Case when first record
 		SET @sRunAmt_Cash = ISNULL(@sRunAmt_Cash,0)
@@ -220,8 +188,8 @@ BEGIN
 			tmpCT
 		SET
 			@sRunAmt_Cash = 
-			@sRunAmt_Cash + (CASE WHEN tmpCt.wTranType='CS' THEN 1 ELSE -1 END * tmpCt.wAmount),
-			tmpCt.wGrpTotAmt = @sRunAmt_Cash	
+			@sRunAmt_Cash + (CASE WHEN wTranType='CS' THEN 1 ELSE -1 END * wAmount),
+			wGrpTotAmt = @sRunAmt_Cash	
 		FROM
     		#sUpdateSet  tmpCt
 			INNER JOIN (SELECT * FROM #sUpdateAgent WHERE wRunAgentID = @sRunAgent + 1) ac 
@@ -237,7 +205,7 @@ BEGIN
     	ct.RowID, ct.wAgentCodeIn, ct.wAgentCode, ct.wCurDateTime, ct.wCurrCode, ct.wAmount, ct.wTotSetAmt, ct.wGrpTotAmt,
         wNewTotSetAmt = tmpCt.wTotSetAmt, wNewGrpTotAmt = tmpCt.wGrpTotAmt
 	FROM
-   		dbo.vwCapitalTran ct
+   		vwCapitalTran ct
     INNER JOIN
    		#sUpdateSet tmpCt ON ct.RowID = tmpCt.RowID
     WHERE
@@ -248,20 +216,15 @@ BEGIN
     
 -- UPDATE DB    
     IF @pIsUpdate = 'Y' BEGIN
-	    WITH cteAllCapitalTran AS (
-		  SELECT wGrpTotAmt, wGrpTotAmtHKD, wFxRate, RowID FROM dbo.eCapitalTran AS ect
-		  UNION ALL
-		  SELECT wGrpTotAmt, wGrpTotAmtHKD, wFxRate, RowID FROM arch.vwCapitalTran AS vct
-	    )
 	    UPDATE
     		ct 
 	    SET
     	--	wTotSetAmt = tmpCt.wTotSetAmt,
 			--ct.wTotSetAmtHKD = tmpCt.wTotSetAmt * ct.wFxRate,
-        	ct.wGrpTotAmt = tmpCt.wGrpTotAmt,
-			ct.wGrpTotAmtHKD = tmpCt.wGrpTotAmt * ct.wFxRate
+        	wGrpTotAmt = tmpCt.wGrpTotAmt,
+			wGrpTotAmtHKD = tmpCt.wGrpTotAmt * ct.wFxRate
 	    FROM
-    		cteAllCapitalTran ct
+    		eCapitalTran ct
 	    INNER JOIN
     		#sUpdateSet tmpCt ON ct.RowID = tmpCt.RowID
 	    WHERE
@@ -281,8 +244,6 @@ BEGIN
 		DROP TABLE #sUpdateAgent
 
 END
-
-
 
 
 

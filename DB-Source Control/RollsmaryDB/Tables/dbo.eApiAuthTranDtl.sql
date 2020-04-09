@@ -4,10 +4,10 @@ CREATE TABLE [dbo].[eApiAuthTranDtl]
 [wRefRowID] [bigint] NOT NULL,
 [wProcessID] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wStartDateTime] [datetime2] NOT NULL,
-[wQueryStr] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eApiAuthTranDtl_wQueryStr] DEFAULT ('')
-) ON [PRIMARY]
+[wQueryStr] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eApiAuthT__wQuer__34CCD284] DEFAULT ('')
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eApiAuthTranDtl] ADD CONSTRAINT [PK_[eApiAuthTranDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eApiAuthTranDtl] ADD CONSTRAINT [PK_[eApiAuthTranDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [idx_RefRowID] ON [dbo].[eApiAuthTranDtl] ([wRefRowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

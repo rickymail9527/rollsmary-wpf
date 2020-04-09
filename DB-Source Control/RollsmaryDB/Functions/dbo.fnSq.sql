@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 
-CREATE FUNCTION [dbo].[fnSq]
+create FUNCTION [dbo].[fnSq]
 	(
 	@pName NVARCHAR(MAX)
 	)
@@ -13,6 +13,5 @@ AS
 BEGIN
 	RETURN CHAR(39) + LTRIM(RTRIM(@pName)) + CHAR(39)
 END
-
 
 GO

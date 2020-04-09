@@ -24,5 +24,5 @@ CREATE TABLE [dbo].[CreditApplicationActionLog]
 [AppliedBy] [bigint] NULL
 ) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[CreditApplicationActionLog] ADD CONSTRAINT [PK__CreditAp__FFEE74512F5966B3] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[CreditApplicationActionLog] ADD CONSTRAINT [PK__CreditAp__FFEE7451C140E22E] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

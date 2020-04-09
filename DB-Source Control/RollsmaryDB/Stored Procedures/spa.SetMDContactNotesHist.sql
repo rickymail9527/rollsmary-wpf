@@ -75,8 +75,6 @@ BEGIN
 			  wFollowInputType VARCHAR(20),
 			  wOnSiteContactInputType VARCHAR(20),
 			  wIsValidGPS CHAR(1),
-			  wRefRID BIGINT,
-			  wRefTable VARCHAR(50),
 			  RecordState VARCHAR(1)
 		   );
 
@@ -131,9 +129,7 @@ BEGIN
 									   wSeqNo,
 									   wFollowInputType,
 									   wOnSiteContactInputType,
-									   wIsValidGPS,
-									   wRefRID,
-									   wRefTable
+									   wIsValidGPS
 								    )
 		  SELECT
 			 RowID,
@@ -155,9 +151,7 @@ BEGIN
 			 wSeqNo,
 			 wFollowInputType,
 			 wOnSiteContactInputType,
-			 ISNULL(wIsValidGPS,''),
-			 wRefRID,
-		     wRefTable
+			 ISNULL(wIsValidGPS,'')
 		  FROM #sDataSet_SetMDContactNotes
 		  WHERE RecordState = 'I';
 

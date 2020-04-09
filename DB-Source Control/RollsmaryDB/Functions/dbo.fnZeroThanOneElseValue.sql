@@ -15,5 +15,4 @@ BEGIN
 	RETURN @sRtn;
 END
 
-
 GO

@@ -48,6 +48,7 @@ CREATE PROCEDURE [spq].[GetRptMarkerList]
 	@pLang					VARCHAR(10),
 	@pIncludeInactiveAccount AS			VARCHAR(1)
 )
+WITH RECOMPILE
 AS
 BEGIN
 	SET NOCOUNT ON

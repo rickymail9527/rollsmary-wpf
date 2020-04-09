@@ -18,7 +18,7 @@ BEGIN
 	-- 扣數戶口（wAgentCode、wAgentCode_Old、wAgentCode_Display）
 	WITH tAgentCode AS (
 		SELECT DISTINCT
-			wAgentCode =item,
+			wAgentCode = item,
 			wAgentCode_Old = item,
 			wAgentCode_Src = item,
 			wAgentCode_Display = item
@@ -30,6 +30,7 @@ BEGIN
 		INNER JOIN RollsMary.dbo.mAgent AS a ON (REPLACE(a.wAgentCode, ' ', '') = ac.wAgentCode OR a.wAgentCode_Old = ac.wAgentCode_Old OR REPLACE(a.wAgentCode_Display, ' ', '') = ac.wAgentCode_Display)
 		WHERE a.wStatus = 'A' AND a.wType NOT IN ('AUTH')
 	)
+	
     SELECT
 		wAgentCode=REPLACE(wAgentCode, ' ', ''),
 		a.wAgentCode_Old,
@@ -40,6 +41,5 @@ BEGIN
     FROM RollsMary.dbo.mAgent AS a
 	INNER JOIN tAgentCodeIn AS aci ON aci.wAgentCodeIn = a.wAgentCodeIn
     ORDER BY a.wAgentCode_Display
-
 END
 GO

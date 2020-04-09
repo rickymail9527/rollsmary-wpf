@@ -4,11 +4,11 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetServiceCounterLog]
     (
-      @pXML XML ,      
-	  @pMainCompNo INT ,
-	  @pActionType CHAR(1), --I/U/D
-	  @pNonceToken VARCHAR(64) ,
-	  @pReturnResultSet CHAR(1) = 'N',
+      @pXML XML ,
+      @pMainCompNo INT ,
+      @pActionType CHAR(1) , --I/U/D
+      @pNonceToken VARCHAR(64) ,
+      @pReturnResultSet CHAR(1) = 'N' ,
       @pErrCode INT = 0 OUTPUT ,
       @pErrMsg NVARCHAR(200) OUTPUT
     )
@@ -19,14 +19,14 @@ AS
 		--SELECT * FROM eServiceCounterLog;
 
         DECLARE @sThisTableName VARCHAR(50) = 'eServiceCounterLog' ,
-            @sBeginTranCount	INT = 0 ,
-            @sDocHandle			INT,
-            @sRecCount			INT = 0,
-	        @sRuningIndex		INT = 1,
-			@sRowID				BIGINT = 0,
-			@sNow				DATETIME2 = dbo.fnUTC8Now();
+            @sBeginTranCount INT = 0 ,
+            @sDocHandle INT ,
+            @sRecCount INT = 0 ,
+            @sRuningIndex INT = 1 ,
+            @sRowID BIGINT = 0 ,
+            @sNow DATETIME2 = dbo.fnUTC8Now();
 
-        DECLARE @sReturnRowID TABLE (RowID BIGINT);
+        DECLARE @sReturnRowID TABLE ( RowID BIGINT );
 
         SET @sBeginTranCount = @@trancount;
         SELECT  @pErrCode = 0 ,
@@ -54,84 +54,88 @@ AS
                 BEGIN
                     BEGIN TRAN;
                 END;
-        	IF EXISTS(SELECT 1 FROM #sDataSet_SetServiceCounterLog tmp INNER JOIN eServiceCounterLog es 
-						on tmp.wConterRid=es.wConterRid and CONVERT(varchar(10), tmp.wDateTime,120)=CONVERT(varchar(10), es.wDateTime,120))
-			  BEGIN
-					SET @pActionType = 'U';
-			  END;
-			ELSE 	
-			  BEGIN
-                   SET  @pActionType = 'I';
-              END; 		
+            IF EXISTS ( SELECT  1
+                        FROM    #sDataSet_SetServiceCounterLog tmp
+                                INNER JOIN eServiceCounterLog es ON tmp.wConterRid = es.wConterRid
+                                                              AND CONVERT(VARCHAR(10), tmp.wDateTime, 120) = CONVERT(VARCHAR(10), es.wDateTime, 120) )
+                BEGIN
+                    SET @pActionType = 'U';
+                END;
+            ELSE
+                BEGIN
+                    SET @pActionType = 'I';
+                END; 		
             IF @pActionType = 'I'
                 BEGIN
 					-- Set RowID by Sequence
-					UPDATE #sDataSet_SetServiceCounterLog
-					SET RowID = 0 ;
+                    UPDATE  #sDataSet_SetServiceCounterLog
+                    SET     RowID = 0;
 
-					SELECT @sRecCount = COUNT(1) FROM #sDataSet_SetServiceCounterLog
+                    SELECT  @sRecCount = COUNT(1)
+                    FROM    #sDataSet_SetServiceCounterLog
 
-					WHILE @sRuningIndex <= @sRecCount BEGIN
-							BEGIN
-								EXEC spq.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
-								UPDATE #sDataSet_SetServiceCounterLog
-								SET RowID = @sRowID WHERE wRowNum = @sRuningIndex
-							END
-						SET @sRuningIndex = @sRuningIndex + 1;
-					END	
+                    WHILE @sRuningIndex <= @sRecCount
+                        BEGIN
+                            BEGIN
+                                EXEC spq.GetRowID @pMainCompNo,
+                                    @sThisTableName, @sRowID OUTPUT
+                                UPDATE  #sDataSet_SetServiceCounterLog
+                                SET     RowID = @sRowID
+                                WHERE   wRowNum = @sRuningIndex
+                            END
+                            SET @sRuningIndex = @sRuningIndex + 1;
+                        END	
 
                     INSERT  INTO [dbo].[eServiceCounterLog]
-                      ( 
-						RowID,
-						wConterRid,
-						wCode, 
-						wDateTime, 
-						wStatus, 
-						wCrtDt, 
-						wCrtBy, 
-						wUpdDt, 
-						wUpdBy
-					   )
-                      SELECT 
-					   RowID,
-					   wConterRid,
-					   wCode, 
-					   wDateTime, 
-					   wStatus, 
-					   dbo.Fnutc8now(), 
-					   wCrtBy, 
-					   wUpdDt, 
-					   wUpdBy 
-					   FROM #sDataSet_SetServiceCounterLog
+                            ( RowId ,
+                              wConterRid ,
+                              wCode ,
+                              wDateTime ,
+                              wStatus ,
+                              wCrtDt ,
+                              wCrtBy ,
+                              wUpdDt ,
+                              wUpdBy
+					        )
+                            SELECT  RowID ,
+                                    wConterRid ,
+                                    wCode ,
+                                    wDateTime ,
+                                    wStatus ,
+                                    dbo.fnUTC8Now() ,
+                                    wCrtBy ,
+                                    wUpdDt ,
+                                    wUpdBy
+                            FROM    #sDataSet_SetServiceCounterLog
                 END;			
-			 ELSE IF @pActionType = 'U'
-                BEGIN			
-					UPDATE  scl_t
-                    SET     
-					    scl_t.wCode=tmp.wCode, 
-						scl_t.wDateTime=tmp.wDateTime, 
-						scl_t.wStatus=tmp.wStatus, 
+            ELSE
+                IF @pActionType = 'U'
+                    BEGIN			
+                        UPDATE  scl_t
+                        SET     scl_t.wCode = tmp.wCode ,
+                                scl_t.wDateTime = tmp.wDateTime ,
+                                scl_t.wStatus = tmp.wStatus , 
 						--scl_t.wCrtDt=tmp.wCrtDt, 
 						--scl_t.wCrtBy=tmp.wCrtBy, 
-						scl_t.wUpdDt=tmp.wUpdDt, 
-						scl_t.wUpdBy=tmp.wUpdBy
-                    FROM    [dbo].[eServiceCounterLog] scl_t
-                            INNER JOIN #sDataSet_SetServiceCounterLog tmp 
-							ON  scl_t.wConterRid = tmp.wConterRid and CONVERT(varchar(10), scl_t.wDateTime,120)=CONVERT(varchar(10), tmp.wDateTime,120)
-                END;          
+                                scl_t.wUpdDt = tmp.wUpdDt ,
+                                scl_t.wUpdBy = tmp.wUpdBy
+                        FROM    [dbo].[eServiceCounterLog] scl_t
+                                INNER JOIN #sDataSet_SetServiceCounterLog tmp ON scl_t.wConterRid = tmp.wConterRid
+                                                              AND CONVERT(VARCHAR(10), scl_t.wDateTime, 120) = CONVERT(VARCHAR(10), tmp.wDateTime, 120)
+                    END;          
 
-           IF @sBeginTranCount = 0
+            IF @sBeginTranCount = 0
                 AND @@trancount > 0
                 BEGIN
-					COMMIT;
+                    COMMIT;
                 END;
 
 			-- Return RowID List
-			IF @pReturnResultSet = 'Y'
-			BEGIN
-				SELECT  RowID
-				FROM #sDataSet_SetServiceCounterLog;
-			END;
+            IF @pReturnResultSet = 'Y'
+                BEGIN
+                    SELECT  RowID
+                    FROM    #sDataSet_SetServiceCounterLog;
+                END;
         END TRY
         BEGIN CATCH
             DECLARE @sErrorNum INT ,
@@ -142,7 +146,7 @@ AS
                 @sErrMessageLog NVARCHAR(4000);
         
             SET @sErrorNum = ERROR_NUMBER();
-			SET @pErrCode = ERROR_NUMBER();
+            SET @pErrCode = ERROR_NUMBER();
             SET @sCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @sProcedureName = OBJECT_NAME(@@PROCID);
@@ -160,8 +164,9 @@ AS
                         ROLLBACK;
 
                     -- Write Log
-					EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
-						@pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
+                        @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;             			

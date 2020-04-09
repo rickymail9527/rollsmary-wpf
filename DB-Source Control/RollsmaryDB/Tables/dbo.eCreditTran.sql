@@ -3,10 +3,10 @@ CREATE TABLE [dbo].[eCreditTran]
 [RowID] [bigint] NOT NULL,
 [wCompNo] [int] NOT NULL,
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eCreditTr__wCurD__443605EA] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eCreditTr__wCurD__415042F5] DEFAULT ([dbo].[fnUTC8Now]()),
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCreditDay] [int] NOT NULL CONSTRAINT [DF__eCreditTr__wCred__37E53D9E] DEFAULT ((0)),
+[wCreditDay] [int] NOT NULL CONSTRAINT [DF__eCreditTr__wCred__4244672E] DEFAULT ((0)),
 [wCreditAmt] [numeric] (18, 4) NOT NULL,
 [wCapitalAmt] [numeric] (18, 4) NOT NULL,
 [wMthInterestAmt] [numeric] (18, 4) NULL,
@@ -15,34 +15,34 @@ CREATE TABLE [dbo].[eCreditTran]
 [wCreateDate] [date] NOT NULL,
 [wRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCreditTr__wUpdD__452A2A23] DEFAULT ([dbo].[fnUTC8Now]()),
-[wCreditCapitalAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eCreditTr__wCred__06E47595] DEFAULT ((0)),
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCreditTr__wStat__17D9F76D] DEFAULT ('O'),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCreditTr__wUpdD__43388B67] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCreditCapitalAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eCreditTr__wCred__442CAFA0] DEFAULT ((0)),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCreditTr__wStat__4520D3D9] DEFAULT ('O'),
 [wURemark] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wMasterCasinoCreditAmt] [numeric] (18, 4) NULL,
-[wCashLoanAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eCreditTr__wCash__11D7D0AB] DEFAULT ((0)),
-[wCreditAmtYellow] [numeric] (18, 4) NULL CONSTRAINT [DF__eCreditTr__wCred__70CBE29B] DEFAULT ((0)),
-[wCreditAmtForeign] [numeric] (18, 4) NULL CONSTRAINT [DF__eCreditTr__wCred__71C006D4] DEFAULT ((0)),
-[wCreditYellow_Type] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCreditTr__wCred__60D571F4] DEFAULT (NULL),
-[wCreditForeign_Type] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCreditTr__wCred__61C9962D] DEFAULT (NULL),
-[wCreditAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wCred__2630A1B7] DEFAULT ((0)),
-[wCapitalAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wCapi__2724C5F0] DEFAULT ((0)),
-[wMthInterestAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wMthI__2818EA29] DEFAULT ((0)),
-[wCreditCapitalAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wCred__290D0E62] DEFAULT ((0)),
-[wMasterCasinoCreditAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wMast__2A01329B] DEFAULT ((0)),
-[wCashLoanAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wCash__2AF556D4] DEFAULT ((0)),
-[wCreditAmtYellowDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wCred__2BE97B0D] DEFAULT ((0)),
-[wCreditAmtForeignDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wCred__2CDD9F46] DEFAULT ((0)),
-[wURemarkDiff] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCreditTr__wURem__2DD1C37F] DEFAULT (''),
-[wCreditYellow_TypeDiff] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCreditTr__wCred__2EC5E7B8] DEFAULT (''),
-[wCreditForeign_TypeDiff] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCreditTr__wCred__2FBA0BF1] DEFAULT (''),
+[wCashLoanAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eCreditTr__wCash__4614F812] DEFAULT ((0)),
+[wCreditAmtYellow] [numeric] (18, 4) NULL CONSTRAINT [DF__eCreditTr__wCred__47091C4B] DEFAULT ((0)),
+[wCreditAmtForeign] [numeric] (18, 4) NULL CONSTRAINT [DF__eCreditTr__wCred__47FD4084] DEFAULT ((0)),
+[wCreditYellow_Type] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCreditTr__wCred__48F164BD] DEFAULT (NULL),
+[wCreditForeign_Type] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCreditTr__wCred__49E588F6] DEFAULT (NULL),
+[wCreditAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wCred__4AD9AD2F] DEFAULT ((0)),
+[wCapitalAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wCapi__4BCDD168] DEFAULT ((0)),
+[wMthInterestAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wMthI__4CC1F5A1] DEFAULT ((0)),
+[wCreditCapitalAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wCred__4DB619DA] DEFAULT ((0)),
+[wMasterCasinoCreditAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wMast__4EAA3E13] DEFAULT ((0)),
+[wCashLoanAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wCash__4F9E624C] DEFAULT ((0)),
+[wCreditAmtYellowDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wCred__50928685] DEFAULT ((0)),
+[wCreditAmtForeignDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wCred__5186AABE] DEFAULT ((0)),
+[wURemarkDiff] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCreditTr__wURem__527ACEF7] DEFAULT (''),
+[wCreditYellow_TypeDiff] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCreditTr__wCred__536EF330] DEFAULT (''),
+[wCreditForeign_TypeDiff] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCreditTr__wCred__54631769] DEFAULT (''),
 [wIOUContractNo] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAuthBy] [bigint] NULL,
 [wLocationGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCreditTr__wLoca__30AE302A] DEFAULT ('mac01'),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCreditTr__wCurr__1394653D] DEFAULT ('HKD'),
 [wExpiryDateTime] [datetime2] NULL,
-[wForeignCapitalAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wFore__3296789C] DEFAULT ((0)),
-[wForeignCapitalAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wFore__338A9CD5] DEFAULT ((0)),
+[wForeignCapitalAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wFore__573F8414] DEFAULT ((0)),
+[wForeignCapitalAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCreditTr__wFore__5833A84D] DEFAULT ((0)),
 [wFxRate] [numeric] (12, 6) NULL,
 [wShareDate] [date] NULL,
 [wCreditExpiryDate] [date] NULL,
@@ -52,11 +52,12 @@ CREATE TABLE [dbo].[eCreditTran]
 [wCentralCreditUpdDt] [datetime2] NULL,
 [wCreditPresetAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditTran_wPresetAmt] DEFAULT ((0)),
 [wPokerCreditAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditTran_wPokerCreditAmt] DEFAULT ((0)),
-[wPokerCreditAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditTran_wPokerCreditAmtDiff] DEFAULT ((0)),
-[wPokerPropsCreditAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [D_eCreditTran_wPokerPropsCreditAmt] DEFAULT ((0)),
-[wPokerPropsUnlimit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_eCreditTran_wPokerPropsUnlimit] DEFAULT ('N'),
-[wPokerProsCreditAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [D_eCreditTran_wPokerProsCreditAmtDiff] DEFAULT ((0))
-) ON [PRIMARY]
+[wPokerCreditAmtDiff] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCreditTran_wPokerCreditAmtDiff] DEFAULT ((0))
+) ON [OLTP_DFG]
+WITH
+(
+DATA_COMPRESSION = PAGE
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -280,18 +281,13 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
-ALTER TABLE [dbo].[eCreditTran] ADD CONSTRAINT [PK__eCreditTran__36F11965] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eCreditTran] ADD CONSTRAINT [PK__eCreditTran__36F11965] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eCreditTran01] ON [dbo].[eCreditTran] ([wAgentCodeIn]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eCreditTran01] ON [dbo].[eCreditTran] ([wAgentCodeIn]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eCreditTran02] ON [dbo].[eCreditTran] ([wCurDateTime], [wCapitalAmt]) INCLUDE ([wAgentCodeIn]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N''''' OR 1 為通用 2 為獨立結算-即只有海外額可以扣減海外借單', 'SCHEMA', N'dbo', 'TABLE', N'eCreditTran', 'COLUMN', N'wCreditForeign_Type'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N''''' OR 1 為通用 2 為獨立結算-即只有營運額可以扣減營運借單', 'SCHEMA', N'dbo', 'TABLE', N'eCreditTran', 'COLUMN', N'wCreditYellow_Type'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'外團額度 ', 'SCHEMA', N'dbo', 'TABLE', N'eCreditTran', 'COLUMN', N'wExtGrpCreditAmt'
+CREATE NONCLUSTERED INDEX [PI_eCreditTran02] ON [dbo].[eCreditTran] ([wCurDateTime], [wCapitalAmt]) INCLUDE ([wAgentCodeIn]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'LONGTERM/TEMP', 'SCHEMA', N'dbo', 'TABLE', N'eCreditTran', 'COLUMN', N'wType'
 GO

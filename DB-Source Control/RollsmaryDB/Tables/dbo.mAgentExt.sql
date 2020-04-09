@@ -3,10 +3,11 @@ CREATE TABLE [dbo].[mAgentExt]
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wOutsideCreditRemark] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wIntroducerCredit] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wStopM] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wStop__6AF3D90B] DEFAULT ('N'),
-[wStopMRecoverCount] [int] NOT NULL CONSTRAINT [DF__mAgentExt__wStop__6BE7FD44] DEFAULT ((0)),
-[wStopSettleTran] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wStop__6CDC217D] DEFAULT ('N'),
-[wCreditBlackList] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wCred__6DD045B6] DEFAULT ('N'),
+[wUpdBy] [bigint] NOT NULL,
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mAgentExt__wUpdD__5F8AB152] DEFAULT ([dbo].[fnUTC8Now]()),
+[wStopM] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wStop__607ED58B] DEFAULT ('N'),
+[wStopSettleTran] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wStop__6172F9C4] DEFAULT ('N'),
+[wCreditBlackList] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wCred__62671DFD] DEFAULT ('N'),
 [wLastSettleDt] [datetime2] NULL,
 [wLastOverdueSettleDt] [datetime2] NULL,
 [wExpCreditAmt] [numeric] (18, 4) NULL CONSTRAINT [DF_mAgentExt_wChip_Win] DEFAULT ((0)),
@@ -24,11 +25,10 @@ CREATE TABLE [dbo].[mAgentExt]
 [wCardValidFrom] [datetime2] NULL,
 [wFirstChoiceMessage] [varchar] (36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wFirstChoiceMessage] DEFAULT ('0'),
 [wMembershipClubRemark] [nvarchar] (300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wMembershipClubRemark] DEFAULT (''),
+[wStopMRecoverCount] [int] NOT NULL CONSTRAINT [DF__mAgentExt__wStop__6BE7FD44] DEFAULT ((0)),
 [wInternalUse] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wInternalUse] DEFAULT ('N'),
 [wPlaceOfIssue] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wPlaceOfIssue] DEFAULT (''),
 [wBindingSunAppTel] [nvarchar] (300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wBindingSunAppTel] DEFAULT (''),
-[wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mAgentExt__wUpdD__7A361C9B] DEFAULT ([dbo].[fnUTC8Now]()),
 [wIsSupremacy] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_IsSupremacy] DEFAULT ('N'),
 [wStoreOutPeriodLimit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wStoreOutPeriodLimit] DEFAULT ('N'),
 [wStoreOutPeriodLimitAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentExt_wStoreOutPeriodLimitAmt] DEFAULT ((0)),
@@ -65,13 +65,19 @@ CREATE TABLE [dbo].[mAgentExt]
 [wSpecialCreateContent] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wSpecialCreateContent] DEFAULT (''),
 [wIsSpecialCreateQualified] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsSpecialCreateQualified] DEFAULT ('I'),
 [wOtherLineGrpStoreNegative] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wOtherLineGrpStoreNegative] DEFAULT ('N'),
-[wOtherLineGrpStoreNegativeAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentExt_wOtherLineGrpStoreNegativeAmt] DEFAULT ((0))
-) ON [PRIMARY]
+[wOtherLineGrpStoreNegativeAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentExt_wOtherLineGrpStoreNegativeAmt] DEFAULT ((0)),
+[wPokerNickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wPokerNickName] DEFAULT (''),
+[wIsActivatePoker] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsActivatePoker] DEFAULT ('N'),
+[wIsInsurePoker] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsInsurePoker] DEFAULT ('N'),
+[wIsPokerMNotic] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsPokerMNotic] DEFAULT ('N'),
+[wExcludePokerComm] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE TRIGGER [dbo].[treAgentExt_Label] ON [dbo].[mAgentExt]
 WITH EXECUTE AS CALLER
 AFTER INSERT, UPDATE, DELETE
@@ -80,7 +86,7 @@ BEGIN
 	SET NOCOUNT ON;
 	DECLARE @sContext_info varbinary(128) = CONTEXT_INFO()
 
-	IF @sContext_info is null or cast(@sContext_info as varchar(128)) <> N'skipTableLog' BEGIN
+	IF @sContext_info IS NULL OR CAST(@sContext_info AS VARCHAR(128)) <> N'skipTableLog' BEGIN
 		DECLARE @sAgentCodeIn	VARCHAR(14),
 				@sRowID         BIGINT,
 				@sUpdBy         BIGINT = 0,
@@ -207,6 +213,7 @@ BEGIN
 							,[wIsPatron], [wIsMDCount], [wMDAdjust],[wIsNewsSubscripted],[wIsIntroSunChat],[wIsOnDontDisturbList],[wAgentTypeRemark]
 							,[wExtGrpProfitRate],[wIsExtGrp],[wLabelCashSecretPlay],[wLabelCreditSecretPlay],[wLabelIsFreeMargin],[wSunAppTransferLimit],[wIsFamous],[wPlaceOfIssue]
 							,[wProvinceCode],[wCityCode],[wCountyCode],[wStreetCode],[wIsCompRelate],[wAgentCodeIn_CompRelate],[wFollowByUsrID],[wIsSpecialCreateAcct],[wIsSpecialCreateQualified]
+							,[wPokerNickName],[wIsActivatePoker],[wIsInsurePoker]
 						FROM inserted WHERE wAgentCodeIn = @sAgentCodeIn FOR XML AUTO)
 
 				SET @sContentOld =
@@ -217,6 +224,7 @@ BEGIN
 							,[wIsPatron], [wIsMDCount], [wMDAdjust],[wIsNewsSubscripted],[wIsIntroSunChat],[wIsOnDontDisturbList],[wAgentTypeRemark]
 							,[wExtGrpProfitRate],[wIsExtGrp],[wLabelCashSecretPlay],[wLabelCreditSecretPlay],[wLabelIsFreeMargin],[wSunAppTransferLimit],[wIsFamous],[wPlaceOfIssue]
 							,[wProvinceCode],[wCityCode],[wCountyCode],[wStreetCode],[wIsCompRelate],[wAgentCodeIn_CompRelate],[wFollowByUsrID],[wIsSpecialCreateAcct],[wIsSpecialCreateQualified]
+							,[wPokerNickName],[wIsActivatePoker],[wIsInsurePoker]
 						FROM deleted WHERE wAgentCodeIn = @sAgentCodeIn FOR XML AUTO)			
 			END
 
@@ -233,85 +241,33 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[mAgentExt] ADD CONSTRAINT [PK__mAgentEx__A23A7F57CEABF2AD] PRIMARY KEY CLUSTERED  ([wAgentCodeIn]) ON [PRIMARY]
+ALTER TABLE [dbo].[mAgentExt] ADD CONSTRAINT [PK__mAgentEx__A23A7F57ABC01E42] PRIMARY KEY CLUSTERED  ([wAgentCodeIn]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [mAgentExt_idx] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wLastOverdueSettleDt], [wLastSettleDt]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [mAgentExt_idx02] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wCreditBlackList], [wLabelCashSecretPlay], [wLabelCreditSecretPlay], [wLabelIsFreeMargin], [wSmallAmount], [wStopM], [wStopSettleTran]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'remark agent type change reason', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wAgentTypeRemark'
+GRANT SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [ITUser]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'綁定太陽城app電話', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wBindingSunAppTel'
+GRANT SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [ITUser]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'CRM戶口會藉部相關資料管理 - 換卡日期', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wCardValidFrom'
+GRANT SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [ITUser]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'城市', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wCityCode'
+GRANT SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'縣區', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wCountyCode'
+GRANT SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'CRM戶口會藉部相關資料管理 - 不打擾名單: [Y]es or [N]o (Default: N)', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wDoNotDistrubList'
+GRANT SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'CRM戶口會藉部相關資料管理 - 下載太陽城APP: [Y]es or [N]o (Default: N)', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wDownloadSunCityApp'
+DENY SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'CRM戶口會藉部相關資料管理 - 自動轉帳授權書/消費批額管理 - 消費自動轉帳: [Y]es or [N]o (Default: N)', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wExpAutoPay'
+DENY SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'存卡 WIN總數', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wExpCreditAmt'
+DENY SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'外團佔成 (100 - wExtGrpProfitRate = 公司佔成)', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wExtGrpProfitRate'
+DENY SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'CRM戶口會藉部相關資料管理 - 首選收訊息方式 wCode from mCRMLookUp where wType=''MESSAGEMETHOD'' ', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wFirstChoiceMessage'
+DENY SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'內部使用', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wInternalUse'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'CRM戶口會藉部相關資料管理 - 介紹SUN CHAT: [Y]es or [N]o (Default: N)', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wIntroSunChat'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'empty - not comp relate, Y - comp relate, N- not comp relate, if wAgentCodeIn_CompRelate have value (get from compno=0 [default])', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wIsCompRelate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Y = 外團', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wIsExtGrp'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'名人戶口', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wIsFamous'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'介紹SUN CHAT', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wIsIntroSunChat'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'is use mAgent.wAgentType', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wIsManualAgentType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'關注太陽城訂閱號', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wIsNewsSubscripted'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'不打擾名單', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wIsOnDontDisturbList'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'人頭戶', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wIsPatron'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'至尊（由華哥指定之重要人士身份，不必和業績掛鉤，此身份需要系統設定一個人手輸入功能，權限暫定開放給 高級副總裁 Maureen / 業務發展部副總監 Kit / 業務發展部助理副總監 Vincent / 業務發展部策劃高級經理 Rick 輸入）', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wIsSupremacy'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'現金偷食 Y = 下線偷食現金LABEL ON', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wLabelCashSecretPlay'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'批額偷食 Y = 下線偷食批額LABEL ON', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wLabelCreditSecretPlay'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'免下線保證金 Y = 股東及下線 免保證金LABEL ON', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wLabelIsFreeMargin'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'最後還已過期貸款日期', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wLastOverdueSettleDt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'最後還款日期', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wLastSettleDt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N' CRM戶口會藉部相關資料管理 - 會藉部備註', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wMembershipClubRemark'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'簽發地點', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wPlaceOfIssue'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'省份', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wProvinceCode'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'小額 戶口類型一種 只可批小額Marker 在查數易顯示用', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wSmallAmount'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Update in SetCreditControlAssess', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wStopM'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'復M 次數', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wStopMRecoverCount'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'單次可動用金額 單次轉出金額超過需要獨立權限 (回M 不計算) (港幣)', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wStoreOutOneTimeLimitAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'期限可動用金額 - systable 設,一定日數內轉出金額超過需要獨立權限 (回M 不計算) (港幣)', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wStoreOutPeriodLimitAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'街道', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wStreetCode'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'CRM戶口會藉部相關資料管理 - 關注太陽城訂閱號: [Y]es or [N]o (Default: N)', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wSubscribeSunCity'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'SUN APP 每日轉帳上限', 'SCHEMA', N'dbo', 'TABLE', N'mAgentExt', 'COLUMN', N'wSunAppTransferLimit'
+DENY SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
 GO

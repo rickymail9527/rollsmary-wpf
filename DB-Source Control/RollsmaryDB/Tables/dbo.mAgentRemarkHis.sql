@@ -1,24 +1,28 @@
 CREATE TABLE [dbo].[mAgentRemarkHis]
 (
 [RowID] [bigint] NOT NULL IDENTITY(1, 1),
-[wCompNo] [int] NOT NULL CONSTRAINT [DF__tmp_ms_xx__wComp__207AF5BD] DEFAULT ((0)),
-[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__tmp_ms_xx__wCage__216F19F6] DEFAULT (''),
-[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__tmp_ms_xx__wAgen__22633E2F] DEFAULT (''),
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__mAgentRem__wCurD__1E9A6CE7] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__mAgentRem__wComp__797F8D7F] DEFAULT ((0)),
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentRem__wCage__7A73B1B8] DEFAULT (''),
+[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentRem__wAgen__7B67D5F1] DEFAULT (''),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__mAgentRem__wCurD__7C5BFA2A] DEFAULT ([dbo].[fnUTC8Now]()),
 [wForCompNo] [int] NULL,
-[wRemark] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__tmp_rg_xx__wRema__2B2CC303] DEFAULT (''),
-[wLocation] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__tmp_rg_xx__wLoca__2C20E73C] DEFAULT (''),
-[wImportance] [smallint] NOT NULL CONSTRAINT [DF__tmp_ms_xx__wImpo__2633CF13] DEFAULT ((0)),
+[wRemark] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentRem__wRema__7D501E63] DEFAULT (''),
+[wLocation] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentRem__wLoca__7E44429C] DEFAULT (''),
+[wImportance] [smallint] NOT NULL CONSTRAINT [DF__mAgentRem__wImpo__7F3866D5] DEFAULT ((0)),
 [wExpireDatetime] [datetime2] NULL,
-[wCrtBy] [bigint] NOT NULL CONSTRAINT [DF__tmp_ms_xx__wCrtB__2727F34C] DEFAULT ((0)),
+[wCrtBy] [bigint] NOT NULL CONSTRAINT [DF__mAgentRem__wCrtB__002C8B0E] DEFAULT ((0)),
 [wUserLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__tmp_ms_xx__wUser__281C1785] DEFAULT (''),
-[wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__tmp_ms_xx__wType__29103BBE] DEFAULT (''),
+[wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentRem__wType__0214D380] DEFAULT (''),
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mAgentRem__wUpdD__25476A76] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mAgentRem__wUpdD__0308F7B9] DEFAULT ([dbo].[fnUTC8Now]()),
 [wCrtDept] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wForFunction] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentRem__wForF__691F0884] DEFAULT (''),
 [wIsIncludeSubLevel] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentRem__wIsIn__6F884808] DEFAULT ('N')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
+WITH
+(
+DATA_COMPRESSION = PAGE
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -90,10 +94,9 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
-ALTER TABLE [dbo].[mAgentRemarkHis] ADD CONSTRAINT [PK_mAgentRemarkHis] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mAgentRemarkHis] ADD CONSTRAINT [PK_mAgentRemarkHis] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_mAgentRemarkHis01] ON [dbo].[mAgentRemarkHis] ([wAgentCodeIn], [wForCompNo], [wExpireDatetime], [wLocation]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'mLookup.wType = ''REMARK_FOR_FUNC''', 'SCHEMA', N'dbo', 'TABLE', N'mAgentRemarkHis', 'COLUMN', N'wForFunction'
 GO

@@ -8,9 +8,9 @@ CREATE TABLE [dbo].[mAccountRelationshipDownlineSetting]
 [wIsInvitationReminder] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wIsBirthdayReminder] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wIsProvideRepaymentStatus] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wBirthdayMealPresentArrangement] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wTargetAchievedGift] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wEventInvitation] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wBirthdayMealPresentArrangement] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wTargetAchievedGift] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wEventInvitation] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wWaytoRemind] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wWaytoRemindRemarks] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wIsResponsibleForExpenses] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -20,9 +20,7 @@ CREATE TABLE [dbo].[mAccountRelationshipDownlineSetting]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUplineSettingsType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wIsContactInBarrierLanRegion] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_mAccountRelationshipDownlineSetting_wIsContactInBarrierLanRegion] DEFAULT (''),
-[wIsNotContactInWorld] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_mAccountRelationshipDownlineSetting_wIsNotContactInWorld] DEFAULT ('')
+[wUplineSettingsType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 ) ON [CRM_DATA]
 GO
 ALTER TABLE [dbo].[mAccountRelationshipDownlineSetting] ADD CONSTRAINT [PK_mAccountRelationshipDownlineSettings] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]

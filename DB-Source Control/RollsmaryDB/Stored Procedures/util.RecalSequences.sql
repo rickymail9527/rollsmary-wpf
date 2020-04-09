@@ -156,5 +156,4 @@ BEGIN
 
 	--SELECT * from @sTmp
 END
-
 GO

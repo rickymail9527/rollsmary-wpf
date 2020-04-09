@@ -1848,6 +1848,29 @@ BEGIN
 		SET @sSecretInstantCodeIn = @sInstCardCodeIn
 		SET @sSecretInstantCardCName = @sInstCardCName
 		SET @sSecretInstantCustRid = @sInstCustRid
+
+
+		-- 改偷食即食卡 (JK840下線, 由AA844變做AA840)
+		--IF (@pLocationGrp = 'viet01')
+		--BEGIN
+		--	/*
+		--		5000013343  AA844
+		--		9000013335	AA840
+		--	*/
+		--	IF (@sSecretInstantCodeIn = '5000013343')
+		--	BEGIN
+		--		SELECT
+		--			@sSecretInstantCodeIn = ma.wAgentCodeIn,
+		--			@sSecretInstantCardCName = ma.wCName
+		--		FROM dbo.mAgent ma
+		--		WHERE ma.RowID = 9000013335
+
+		--		SELECT TOP 1 @sInstCustRid = mc.RowID FROM dbo.mCustomer mc
+		--		WHERE 
+		--			mc.wAgentCodeIn = @sInstCardCodeIn
+		--			AND mc.wType = 'CAPITAL'
+		--	END
+		--END
 	END
 
 
@@ -3218,13 +3241,6 @@ VoidErrorHandle:
         bps.wRefNo,
         bps.wRollTranYearMth
 
-	/*
-		OP#35780
-		(JK840下線, 由AA844變做AA840)
-		5000013343  AA844
-		9000013335	AA840
-		
-	*/
 	INSERT INTO #sInstant_BX_List
 	(
 	    wRefNo,
@@ -3239,21 +3255,8 @@ VoidErrorHandle:
 		ON ebpt.wRefNo = bsl.wRefNo
 	INNER JOIN dbo.eBPlayTranAgent ebpta
 		ON ebpta.wBPlayTranRID = ebpt.RowID
-	INNER JOIN dbo.mCompany mc
-		ON mc.wCompNo = ebpt.wCompNo
 	WHERE
-		(
-			(mc.wLocationGrp <> 'viet01' AND ebpta.wAgentCodeIn <> @sSecretInstantCodeIn) 
-			OR 
-			(mc.wLocationGrp = 'viet01' 
-				AND 
-				(
-					(@sSecretInstantCodeIn = '5000013343' AND ebpta.wAgentCodeIn <> '9000013335')
-					OR @sSecretInstantCodeIn <> '5000013343'
-				)
-				AND ebpta.wAgentCodeIn <> @sSecretInstantCodeIn
-			)
-		)
+		ebpta.wAgentCodeIn <> @sSecretInstantCodeIn
 		AND ebpta.wRatio > 0
 		AND ebpt.wIsSecretPlay = 'Y'
 		

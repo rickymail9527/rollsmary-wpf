@@ -1134,7 +1134,7 @@ BEGIN
 
 
 	-- #25362 2019-02-01 EP線唔計禮遇金
-	IF (SELECT LEFT(ma.wShareGrp, 2)FROM dbo.mAgent ma WHERE ma.wAgentCodeIn = @pAgentCodeIn) = 'EP'
+	IF (SELECT LEFT(ma.wShareGrp, 2) FROM dbo.mAgent ma WHERE ma.wAgentCodeIn = @pAgentCodeIn) = 'EP'
 	BEGIN		
 		DELETE
 		FROM #sRateList_Fn

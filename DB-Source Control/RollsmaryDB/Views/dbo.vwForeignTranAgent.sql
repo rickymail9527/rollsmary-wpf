@@ -12,7 +12,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwForeignTranAgent]
+CREATE View [dbo].[vwForeignTranAgent]
 AS
 	Select 
 		eft.RowID, eft.wForeignTranRID, eft.wAgentCodeIn,  eft.wRatio, eft.wCommRate, eft.wUpdBy, eft.wUpdDt,
@@ -23,8 +23,6 @@ AS
 		eForeignTranAgent eft
 	Left Join 
 		mAgent m on eft.wAgentCodeIn =m.wAgentCodeIn
-
-
 
 
 

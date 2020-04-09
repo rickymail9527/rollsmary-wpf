@@ -3,10 +3,10 @@ CREATE TABLE [dbo].[mUsrCard]
 [RowID] [bigint] NOT NULL,
 [wUsrRid] [bigint] NOT NULL,
 [wBTMCardNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mUsrCard_wStatus] DEFAULT ('A'),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mUsrCard__wStatu__478AA13D] DEFAULT ('A'),
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_mUsrCard_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mUsrCard__wUpdDt__487EC576] DEFAULT ([dbo].[fnUTC8Now]())
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -80,5 +80,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[mUsrCard] ADD CONSTRAINT [PK_mUsrCard] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mUsrCard] ADD CONSTRAINT [PK_mUsrCard] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

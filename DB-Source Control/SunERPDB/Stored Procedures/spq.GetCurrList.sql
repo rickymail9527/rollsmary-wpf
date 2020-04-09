@@ -24,20 +24,19 @@ BEGIN
 			@sToCurrCode	VARCHAR(3) = @pToCurrCode,
 			@sLineGrp		NVARCHAR(10) = @pLineGrp
 
-
-	--DECLARE @sResult TABLE (
-	--	CurrCode			VARCHAR(3), 
-	--	CName				NVARCHAR(20),
-	--	EName				VARCHAR(20),
-	--	FxRate				NUMERIC(12,6),
-	--	FxRateDivide		NUMERIC(12,6),
-	--	FxRate_Mth			NUMERIC(12,6),
-	--	FxRateDivide_Mth	NUMERIC(12,6),
-	--	ToCurrCode			VARCHAR(3), 
-	--	CurrCodeAvailable	VARCHAR(1)
-	--)	
-	--SELECT * FROM @sResult
-	--RETURN
+	/*
+	DECLARE @sResult TABLE (
+		CurrCode			VARCHAR(3), 
+		CName				NVARCHAR(20),
+		EName				VARCHAR(20),
+		FxRate				NUMERIC(12,6),
+		FxRateDivide		NUMERIC(12,6),
+		FxRate_Mth			NUMERIC(12,6),
+		FxRateDivide_Mth	NUMERIC(12,6),
+		ToCurrCode			VARCHAR(3), 
+		CurrCodeAvailable	VARCHAR(1)
+	)	
+	--*/
 
 	IF ISNULL(@pYearMth, '') = ''
 	BEGIN

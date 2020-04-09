@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 -- =============================================
 -- Author:          ACS
 -- CREATE date: 2011-12-29
@@ -59,7 +58,6 @@ Begin Catch
      Set @pRtnCode = -1
      RaisError(@pErrMsg, 10, 1) With NoWait;  -- Write The Error Message in The Windows Application Event Log
 End Catch
-
 
 
 

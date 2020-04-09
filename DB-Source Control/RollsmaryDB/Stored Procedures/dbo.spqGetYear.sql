@@ -12,5 +12,4 @@ BEGIN
 			FROM [dbo].[mSettlePeriod] FOR XML PATH('')), 1, 1, '') AS wYear;
 END
 
-
 GO

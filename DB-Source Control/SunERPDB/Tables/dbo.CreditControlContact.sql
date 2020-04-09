@@ -36,33 +36,3 @@ CREATE TABLE [dbo].[CreditControlContact]
 GO
 ALTER TABLE [dbo].[CreditControlContact] ADD CONSTRAINT [PK__CreditCo__FFEE7451421BF07A] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'開始通知約見日', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'AppointmentContactDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'約見次數', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'AppointmentCount'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'約見日期', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'AppointmentDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'約見狀態', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'AppointmentStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'開始聯絡不上', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'CannotContactDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'聯絡日期', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'ContactDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'聯絡方式', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'ContactType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'提示', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'IsNotice'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'下次需跟進日期', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'NextFollowDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'備註', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'Remark'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'回應', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'Response'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'接聽狀態', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'ResponseStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'方案', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'Solution'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'方案到期日', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'SolutionExpDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'方案達標情況', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContact', 'COLUMN', N'SolutionStatus'
-GO

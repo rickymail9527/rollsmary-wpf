@@ -14,12 +14,13 @@ CREATE PROC [spq].[GetLineGrpCompanyName]
 AS
 BEGIN
 	SET NOCOUNT ON;
-SELECT clg.RowID, clg.wCompNo, clg.wCageCodeIn, clg.wLineGrp, clg.wEffectYearMth, clg.wExpireYearMth, clg.wSettleExcludeLineGrp, clg.wSettleSetCopyTo, 
-       clg.wInstantComm, clg.wHaveCounter, clg.wCounterExcludeLineGrp, clg.wSwitchSiteTo, clg.wLineGrpCompCName, clg.wPlaceExcludeLineGrp, clg.wLineGrpCompEName, 
-       clg.wIsTelbSite, clg.wCompCName_IOU, clg.wCompCName_Agent, clg.wIsExternalLineGrp, wShift = (SELECT TOP 1 wShift FROM dbo.eCompShift WHERE wCompNo =  clg.wCompNo AND wCageCodeIn = clg.wCageCodeIn ORDER BY wStartDateTime DESC)
-FROM  dbo.mCompanyLineGrp clg
-WHERE clg.wCompNo = @pCompNo
-		AND clg.wExpireYearMth = ''
-		AND clg.wLineGrp = @pLineGrp
+SELECT RowID, wCompNo, wCageCodeIn, wLineGrp, wEffectYearMth, wExpireYearMth, wSettleExcludeLineGrp, wSettleSetCopyTo, 
+       wInstantComm, wHaveCounter, wCounterExcludeLineGrp, wSwitchSiteTo, wLineGrpCompCName, wPlaceExcludeLineGrp, wLineGrpCompEName, 
+       wIsTelbSite, wCompCName_IOU, wCompCName_Agent, wIsExternalLineGrp
+FROM dbo.mCompanyLineGrp
+WHERE wCompNo = @pCompNo
+		AND wExpireYearMth = ''
+		AND wLineGrp = @pLineGrp
+
 END
 GO

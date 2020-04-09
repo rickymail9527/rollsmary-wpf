@@ -5,9 +5,6 @@ GO
 CREATE PROCEDURE [apiSet].[SCM_ActionTelebetAssignPoint]
 /*
 	版面: API
-	2019-07-18 新SCM系統不会再發給SUNCITY了
-	2019-07-19 新SCM系統要用33的CompNo為default
-	2019-07-26 新SCM需要發給UE PEOPLE
 */
 (
     @pAdmissionID						BIGINT,
@@ -182,17 +179,13 @@ BEGIN
 	DECLARE
 		@sCurDateTime			DATETIME2(7)= dbo.fnUTC8Now(),
 		@sXMLStr				XML,
-		--@sDefaultCompNo			INT = 34, 
-		@sDefaultCompNo			INT = 33, --新SCM用33的
-		--@sDefaultCageCodeIn		VARCHAR(14) = '3400000001', --新SCM用33的
-		@sDefaultCageCodeIn		VARCHAR(14) = '3300000001',
+		@sDefaultCompNo			INT = 34,
+		@sDefaultCageCodeIn		VARCHAR(14) = '3400000001',
 		@sCageDate				DATE,
 		@sCageShift				CHAR(1),
-		--@sDefaultZoneCD			VARCHAR(5) = 'SOL11', --新SCM用33的
-		@sDefaultZoneCD			VARCHAR(5) = 'SOL6',
+		@sDefaultZoneCD			VARCHAR(5) = 'SOL11',
 		@sBeginTranCount		INT = 0,
-		--@sUUID					VARCHAR(30) = RollsMary.dbo.fnGetGuid(34,'TBW'),
-		@sUUID					VARCHAR(30) = RollsMary.dbo.fnGetGuid(33,'TBW'), --新SCM用33的
+		@sUUID					VARCHAR(30) = RollsMary.dbo.fnGetGuid(34,'TBW'),
 		@sSysUsrRID				BIGINT = 1000000000;
 
 	SELECT 
@@ -283,9 +276,9 @@ BEGIN
 			FOR XML RAW('Record'), ROOT('DataSet'));
 
 		EXEC RollsMary.spa.SetQueProcs @pProcsType = 'SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS',             -- varchar(50)
-										@pSpParamXML = @sXMLStr,          -- xml
-										@pErrCode = @pErrCode OUTPUT, -- int
-										@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+		                               @pSpParamXML = @sXMLStr,          -- xml
+		                               @pErrCode = @pErrCode OUTPUT, -- int
+		                               @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 
 
 		IF @pErrCode > 0 BEGIN

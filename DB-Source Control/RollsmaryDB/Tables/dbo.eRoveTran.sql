@@ -3,16 +3,15 @@ CREATE TABLE [dbo].[eRoveTran]
 [RowID] [bigint] NOT NULL,
 [wCompNo] [int] NOT NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveTran_wTranNo] DEFAULT ((0)),
+[wRovePlayerRowId] [bigint] NULL,
 [wCurDateTime] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wAuthBy] [bigint] NULL,
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveTran_wStatus] DEFAULT ('O'),
-[wIsVoid] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveTran_wIsVoid] DEFAULT ('N'),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__RG_Recove__wStat__58FF4602] DEFAULT ('O'),
+[wIsVoid] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__RG_Recove__wIsVo__59F36A3B] DEFAULT ('N'),
 [wDate] [date] NOT NULL,
-[wRovePlayerRowId] [bigint] NULL,
-[wRoveAgentRowId] [bigint] NULL,
+[wHasThirdParty] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveTran_wIsSamePerson] DEFAULT ('N'),
 [wSourceOfFund] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wOtherSourceOfFund] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wRemark] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -22,9 +21,10 @@ CREATE TABLE [dbo].[eRoveTran]
 [wReviewedByStaffTitle] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wReviewDate] [date] NULL,
 [wReportNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wHasThirdParty] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveTran_wIsSamePerson] DEFAULT ('N'),
+[wTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveTran_wTranNo] DEFAULT ((0)),
+[wRoveAgentRowId] [bigint] NULL,
 [wTranTime] [datetime2] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -97,11 +97,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eRoveTran] ADD CONSTRAINT [PK_eRoveTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eRoveTran] ADD CONSTRAINT [PK_eRoveTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRoveTran_01] ON [dbo].[eRoveTran] ([wStatus], [wCompNo], [wDate]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Transaction Date', 'SCHEMA', N'dbo', 'TABLE', N'eRoveTran', 'COLUMN', N'wDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'TBC', 'SCHEMA', N'dbo', 'TABLE', N'eRoveTran', 'COLUMN', N'wStatus'
 GO

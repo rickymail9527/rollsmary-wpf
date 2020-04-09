@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 
-CREATE VIEW [dbo].[vwOperateGameSite]
+CREATE View [dbo].[vwOperateGameSite]
 AS
 
 
@@ -18,8 +18,6 @@ WHERE
 	wType = 'OPERATESITE'
 AND
 	lu.wActive = 'Y'
-
-
 
 
 

@@ -45,8 +45,7 @@ BEGIN
 		ChipStoreAmt			NUMERIC(18,4), -- 全球存結 -- NULL
 		HoldChipAmt				NUMERIC(18,4), -- 凍結存款 -- NULL
 		ChipIAmt				NUMERIC(18,4), -- 存單 -- NULL
-		Comm					NUMERIC(18,4), -- 佣金  
-		CapitalAmt				NUMERIC(18,4), -- 股本 (萬) -- NULL  added on 03/04/2020
+		Comm					NUMERIC(18,4), -- 佣金 -- NULL
 		LabelTitle				NVARCHAR(50), -- 戶口級別 label
 		BackgroundColor			VARCHAR(20), -- 戶口級別 label background
 		FontColor				VARCHAR(20) -- 戶口級別 Font
@@ -69,7 +68,6 @@ BEGIN
 		@wHoldChipAmt				NUMERIC(18, 4),
 		@wChipIAmt					NUMERIC(18, 4),
 		@wComm						NUMERIC(18, 4) = 0,
-		@wCapitalAmt				NUMERIC(18, 4), -- added on 03/04/2020
 		@sMainCompNo				INT,
 		@sMthEndYearMth				VARCHAR(6),
 		@sLstSixYearMth				VARCHAR(6),
@@ -105,20 +103,10 @@ BEGIN
 		wShareDate			DATE, -- NULL
 		wCreditExpiryDate	DATE, -- NULL
 		wCurDateTime		DATETIME2(7),
-		wCapitalAmt			NUMERIC(18,4), -- added on 03/04/2020
-		wCurrCode			VARCHAR(3), -- added on 03/04/2020
 		wStatus				CHAR(1),
 		wCreateDate			DATE,
 		wUpdDt				DATETIME2(7) -- NULL
 	);
-
-	-- added on 03/04/2020
-	CREATE TABLE #sCurrRate_CreditAmt
-	(
-		CurrCode VARCHAR(3),
-		FxRate DECIMAL(18,6),
-		ToCurrCode VARCHAR(3)
-	)
 
 
 	-- insert into temp table and data preparation
@@ -136,20 +124,6 @@ BEGIN
         wFxRate,
         'D' AS wRateType
     FROM RollsMary.dbo.fnGetCurrListByDate('', 'HKD', RollsMary.dbo.fnUTC8Now())
-
-	-- added on 03/04/2020
-	-- CapitalAmt 相關用既CurrList
-	INSERT INTO #sCurrRate_CreditAmt
-	(
-	    CurrCode,
-	    FxRate,
-	    ToCurrCode
-	)
-	SELECT 
-		wCurrCode AS CurrCode,
-		wFxRate AS FxRate,
-		wToCurrCode AS ToCurrCode
-	FROM RollsMary.[dbo].[fnGetCurrList_All]('', '', '', '')
 
 	-- AgentType Ratio
 
@@ -189,23 +163,11 @@ BEGIN
 	    wShareDate,
 	    wCreditExpiryDate,
 	    wCurDateTime,
-		wCapitalAmt, -- added on 03/04/2020
-		wCurrCode, -- added on 03/04/2020
 	    wStatus,
 	    wCreateDate,
 	    wUpdDt
 	)
-	SELECT 
-		RowID,
-		wAgentCodeIn,
-		wShareDate,
-		wCreditExpiryDate,
-		wCurDateTime, 
-		wCapitalAmt, -- added on 03/04/2020
-		wCurrCode, -- added on 03/04/2020
-		wStatus,
-		wCreateDate,
-		wUpdDt 
+	SELECT RowID, wAgentCodeIn, wShareDate, wCreditExpiryDate, wCurDateTime, wStatus, wCreateDate, wUpdDt 
 	FROM  RollsMary.dbo.eCreditTran AS ect WITH (nolock) WHERE wAgentCodeIn = @sAgentCodeIn
 
 	--------------------------------------------------------------------	
@@ -221,18 +183,6 @@ BEGIN
         @sCreditDate = ec.wCreateDate
     FROM #sAllCreditTran ec
 	ORDER BY ec.wUpdDt
-
-	-- @wCapitalAmt 
-	-- cal @wCapitalAmt from #sAllCreditTran 
-	-- 參考 V4 list
-
-	SELECT 
-		@wCapitalAmt = SUM(ISNULL(sact.wCapitalAmt, 0) * 1/scrca.FxRate)
-	FROM #sAllCreditTran sact
-	INNER JOIN #sCurrRate_CreditAmt scrca 
-			ON scrca.CurrCode = 'HKD'
-			AND sact.wCurrCode = scrca.ToCurrCode
-	WHERE sact.wStatus = 'O'
     
 	--------------------------------------------------
 	-- @wChipStoreAmt 
@@ -423,7 +373,6 @@ BEGIN
         @wHoldChipAmt AS HoldChipAmt,
         @wChipIAmt AS ChipIAmt,
         @wComm AS Comm,
-		@wCapitalAmt AS CapitalAmt,
 		ISNULL(al.LabelTitle, N'') AS LabelTitle,
 		ISNULL(al.BackgroundColor, '') AS BackgroundColor,
 		ISNULL(al.FontColor, '') AS FontColor,
@@ -466,8 +415,6 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL 
 		DROP TABLE #sCurrRate
-	IF OBJECT_ID('tempdb..#sCurrRate_CreditAmt') IS NOT NULL 
-		DROP TABLE #sCurrRate_CreditAmt
 	IF OBJECT_ID('tempdb..#sTableRatio') IS NOT NULL 
 		DROP TABLE #sTableRatio
 	IF OBJECT_ID('tempdb..#sAllCreditTran') IS NOT NULL

@@ -19,22 +19,9 @@ BEGIN
 	   wMthBal 		NUMERIC(22, 4),
 	    wCageDailyBal	NUMERIC(18,4),
 	    wCageMthBal		NUMERIC(18,4)
-    )
+    );
 
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(@pFRollDateTime)
-	
-		DECLARE @sTable VARCHAR(50),
-				@sDateTime VARCHAR(20),
-				@sUseArchRollTran VARCHAR(1);
-
-		SET @sTable = 'eRollTran';
-		SET @sDateTime = @pFRollDateTime;
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
-
-    ;WITH cteAllRollTran AS (
+    WITH cteAllRollTran AS (
 		  SELECT ert.wCompNo, ert.wAgentCodeIn, ert.wCurrCode, ert.wShowType, ert.wCardCode, ert.wTranNo
 		  FROM dbo.eRollTran AS ert WITH (NOLOCK)
 		  WHERE (	@pCompNo = 0
@@ -46,8 +33,7 @@ BEGIN
 		  UNION ALL 
 		  SELECT vrt.wCompNo, vrt.wAgentCodeIn, vrt.wCurrCode, vrt.wShowType, vrt.wCardCode, vrt.wTranNo
 		  FROM arch.vwRollTran AS vrt WITH (NOLOCK)
-		   WHERE @sUseArchRollTran = 'Y'
-			   AND (	@pCompNo = 0
+		  WHERE (	@pCompNo = 0
 				  OR vrt.wCompNo = @pCompNo
 			   )
 			   AND (   vrt.wAgentCodeIn = @pAgentCodeIn
@@ -56,8 +42,8 @@ BEGIN
 		),
 		cteAllRollTranDtl AS (
 		  SELECT ertd.RowID, ertd.wDate, ertd.wYear, ertd.wMonth, ertd.wRollDateTime, ertd.wTranNo FROM dbo.eRollTranDtl AS ertd WITH (NOLOCK) WHERE ertd.wRollDateTime>=@pFRollDateTime
-		 		  UNION ALL
-		  SELECT vrtd.RowID, vrtd.wDate, vrtd.wYear, vrtd.wMonth, vrtd.wRollDateTime, vrtd.wTranNo FROM arch.vwRollTranDtl AS vrtd WITH (NOLOCK) WHERE @sUseArchRollTran = 'Y' AND vrtd.wRollDateTime>=@pFRollDateTime
+		  UNION ALL
+		  SELECT vrtd.RowID, vrtd.wDate, vrtd.wYear, vrtd.wMonth, vrtd.wRollDateTime, vrtd.wTranNo FROM arch.vwRollTranDtl AS vrtd WITH (NOLOCK) WHERE vrtd.wRollDateTime>=@pFRollDateTime
 		)
 	SELECT rtd.RowID,
 		rt.wCompNo,
@@ -84,12 +70,7 @@ BEGIN
     WITH cteAllRollTran AS (
 		  SELECT ert.wCardCode, ert.wShowType, ert.wAgentCodeIn, ert.wCurrCode, ert.wTranNo FROM dbo.eRollTran AS ert
 		  UNION ALL
-		  SELECT vrt.wCardCode, vrt.wShowType, vrt.wAgentCodeIn, vrt.wCurrCode, vrt.wTranNo FROM arch.vwRollTran AS vrt WHERE @sUseArchRollTran = 'Y'
-		),
-		cteAllRollTranDtl AS (
-		  SELECT ertd.wRolling, ertd.wDate, ertd.wCurrCode, ertd.wCompNo, ertd.wTranNo, ertd.wRollDateTime, ertd.wYear, ertd.wMonth FROM dbo.eRollTranDtl AS ertd
-		  UNION ALL
-		  SELECT vrtd.wRolling, vrtd.wDate, vrtd.wCurrCode, vrtd.wCompNo, vrtd.wTranNo, vrtd.wRollDateTime, vrtd.wYear, vrtd.wMonth FROM arch.vwRollTranDtl AS vrtd WHERE @sUseArchRollTran = 'Y'
+		  SELECT vrt.wCardCode, vrt.wShowType, vrt.wAgentCodeIn, vrt.wCurrCode, vrt.wTranNo FROM arch.vwRollTran AS vrt
 		)
 	INSERT INTO 
     	#sRollTranDtl
@@ -127,7 +108,7 @@ BEGIN
 	INNER JOIN cteAllRollTran ert
 	ON rt.wAgentCodeIn = ert.wAgentCodeIn
 	AND rt.wCurrCode = ert.wCurrCode
-	INNER JOIN cteAllRollTranDtl ertd
+	INNER JOIN dbo.eRollTranDtl ertd
 	ON ertd.wTranNo = ert.wTranNo
 	AND ertd.wRollDateTime <= rt.wRollDateTime
 	AND ertd.wYear = rt.wYear
@@ -135,22 +116,90 @@ BEGIN
 	GROUP BY rt.RowID;
 	
 WITH cteAllRollTranDtl AS (
-    SELECT
-	   ertd.RowID, ertd.wCompNo, ertd.wCageCodeIn, ertd.wTranNo, ertd.wSeqNo, ertd.wDate, ertd.wShift, ertd.wPeriodCodeIn, ertd.wRollDateTime, ertd.wCashType,
-	   ertd.wRolling, ertd.wDailyBal, ertd.wMthBal, ertd.wRemark, ertd.wSetType, ertd.wUpdBy, ertd.wUpdDt, ertd.wPrtPage, ertd.wPrtRow, ertd.wRollTranBal,
-	   ertdi.wIOURefNo, ertd.wSettleInstantTranNo, ertd.wYear, ertd.wMonth, ertd.wAgentCodeIn, ertd.wCageDailyBal, ertd.wCageMthBal, ertd.wCurrCode, ertd.wFxRate,
-	   ertd.wIsMthInterestRoll, ertd.wIsLocalCapital, ertd.wAuthBy, ertd.wFxRateChip, ertd.wRollingHKD, ertd.wTelbSessionID, ertd.wRollSource, ertd.wGuid
-    FROM dbo.eRollTranDtl AS ertd WITH (NOLOCK)
-	LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=ertd.RowID
-    UNION ALL
-    SELECT
-	   vrtd.RowID, vrtd.wCompNo, vrtd.wCageCodeIn, vrtd.wTranNo, vrtd.wSeqNo, vrtd.wDate, vrtd.wShift, vrtd.wPeriodCodeIn, vrtd.wRollDateTime, vrtd.wCashType,
-	   vrtd.wRolling, vrtd.wDailyBal, vrtd.wMthBal, vrtd.wRemark, vrtd.wSetType, vrtd.wUpdBy, vrtd.wUpdDt, vrtd.wPrtPage, vrtd.wPrtRow, vrtd.wRollTranBal,
-	   ertdi.wIOURefNo, vrtd.wSettleInstantTranNo, vrtd.wYear, vrtd.wMonth, vrtd.wAgentCodeIn, vrtd.wCageDailyBal, vrtd.wCageMthBal, vrtd.wCurrCode, vrtd.wFxRate,
-	   vrtd.wIsMthInterestRoll, vrtd.wIsLocalCapital, vrtd.wAuthBy, vrtd.wFxRateChip, vrtd.wRollingHKD, vrtd.wTelbSessionID, vrtd.wRollSource, vrtd.wGuid
-    FROM arch.vwRollTranDtl AS vrtd WITH (NOLOCK) 
-	LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=vrtd.RowID
-	WHERE @sUseArchRollTran = 'Y'
+	SELECT ertd.RowID,
+		ertd.wCompNo,
+		ertd.wCageCodeIn,
+		ertd.wTranNo,
+		ertd.wSeqNo,
+		ertd.wDate,
+		ertd.wShift,
+		ertd.wPeriodCodeIn,
+		ertd.wRollDateTime,
+		ertd.wCashType,
+		ertd.wRolling,
+		ertd.wDailyBal,
+		ertd.wMthBal,
+		ertd.wRemark,
+		ertd.wSetType,
+		ertd.wUpdBy,
+		ertd.wUpdDt,
+		ertd.wPrtPage,
+		ertd.wPrtRow,
+		ertd.wRollTranBal,
+		ertd.wIOURefNo,
+		ertd.wSettleInstantTranNo,
+		ertd.wYear,
+		ertd.wMonth,
+		ertd.wAgentCodeIn,
+		ertd.wCageDailyBal,
+		ertd.wCageMthBal,
+		ertd.wCurrCode,
+		ertd.wFxRate,
+		ertd.wIsMthInterestRoll,
+		ertd.wIsLocalCapital,
+		ertd.wAuthBy,
+		ertd.wFxRateChip,
+		ertd.wRollingHKD,
+		ertd.wTelbSessionID,
+		ertd.wRollSource,
+		ertd.wGuid,
+		ertd.wArchive,
+		ertd.wSettleCurrCode
+	FROM dbo.eRollTranDtl AS ertd WITH (NOLOCK)
+
+	UNION ALL
+
+	SELECT vrtd.RowID,
+		vrtd.wCompNo,
+		vrtd.wCageCodeIn,
+		vrtd.wTranNo,
+		vrtd.wSeqNo,
+		vrtd.wDate,
+		vrtd.wShift,
+		vrtd.wPeriodCodeIn,
+		vrtd.wRollDateTime,
+		vrtd.wCashType,
+		vrtd.wRolling,
+		vrtd.wDailyBal,
+		vrtd.wMthBal,
+		vrtd.wRemark,
+		vrtd.wSetType,
+		vrtd.wUpdBy,
+		vrtd.wUpdDt,
+		vrtd.wPrtPage,
+		vrtd.wPrtRow,
+		vrtd.wRollTranBal,
+		vrtd.wIOURefNo,
+		vrtd.wSettleInstantTranNo,
+		vrtd.wYear,
+		vrtd.wMonth,
+		vrtd.wAgentCodeIn,
+		vrtd.wCageDailyBal,
+		vrtd.wCageMthBal,
+		vrtd.wCurrCode,
+		vrtd.wFxRate,
+		vrtd.wIsMthInterestRoll,
+		vrtd.wIsLocalCapital,
+		vrtd.wAuthBy,
+		vrtd.wFxRateChip,
+		vrtd.wRollingHKD,
+		vrtd.wTelbSessionID,
+		vrtd.wRollSource,
+		vrtd.wGuid,
+		vrtd.wArchive,
+		vrtd.wSettleCurrCode
+	FROM arch.vwRollTranDtl AS vrtd WITH (NOLOCK)
+
 )
 SELECT
     rtd.RowID ,
@@ -197,7 +246,7 @@ SELECT
 FROM
 	cteAllRollTranDtl rtd WITH (NOLOCK)
 INNER JOIN
-	#sRollTranDtl t ON rtd.RowID = t.RowID
+	#sRollTranDtl t ON rtd.rowid = t.rowid
 WHERE
 	ISNULL(rtd.wDailyBal, 0) != ISNULL(t.wDailyBal, 0)
 OR
@@ -212,14 +261,14 @@ IF (@pRun = 1) BEGIN
     UPDATE
         rtd
     SET
-        rtd.wDailyBal = ISNULL(t.wDailyBal, 0),
-        rtd.wMthBal = ISNULL(t.wMthBal, 0),
-		rtd.wCageDailyBal = ISNULL(t.wCageDailyBal, 0),
-		rtd.wCageMthBal = ISNULL(t.wCageMthBal, 0)
+        wDailyBal = ISNULL(t.wDailyBal, 0),
+        wMthBal = ISNULL(t.wMthBal, 0),
+		wCageDailyBal = ISNULL(t.wCageDailyBal, 0),
+		wCageMthBal = ISNULL(t.wCageMthBal, 0)
     FROM
-        dbo.eRollTranDtl rtd
+        eRollTranDtl rtd WITH (NOLOCK)
     INNER JOIN
-    	#sRollTranDtl t ON rtd.RowID = t.RowID
+    	#sRollTranDtl t ON rtd.RowId = t.RowId
     WHERE
 		ISNULL(rtd.wDailyBal, 0) != ISNULL(t.wDailyBal, 0)
 	OR
@@ -236,7 +285,6 @@ END
 		DROP TABLE #sRollTranDtl
 	IF OBJECT_ID('tempdb..#sRollTran') IS NOT NULL 
 		DROP TABLE #sRollTran
-
 
 
 

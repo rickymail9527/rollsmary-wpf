@@ -5,9 +5,9 @@ GO
 CREATE PROCEDURE [test].[SUNCRM_GetAgentPerformanceV2] (
     /*
 		API for 一熊獲取戶口的業績
-
-		EXEC [apiGet].[SUNCRM_GetAgentPerformanceV2] '1000010180'
-		EXEC [apiGet].[SUNCRM_GetAgentPerformanceV2]  '1000010226'
+		
+		EXEC [test].[SUNCRM_GetAgentPerformanceV2] '4000029818'
+		EXEC [apiGet].[SUNCRM_GetAgentPerformanceV2] '4000029818'
 		/*
 			Update 2018-01-25 修改 ,參考了報表[spq].[GetRptMDWinLossMthDtl]的算法
 			1.營運的數據有算匯率
@@ -33,10 +33,6 @@ CREATE PROCEDURE [test].[SUNCRM_GetAgentPerformanceV2] (
 )
 AS
 BEGIN
-
-	SET NOCOUNT ON;
-	SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
-	
 	DECLARE @sAgentType VARCHAR(15)
 
 	DECLARE @sCurrentYearMonth	VARCHAR(6),--當前月
@@ -73,7 +69,6 @@ BEGIN
 			@sHasManila CHAR(1) = 'N', --是否 馬尼拉 'Y'是， 'N'否
 			@sHasKorea CHAR(1) = 'N', --是否 韓國 'Y'是， 'N'否
 			@sHasVietnam CHAR(1) = 'N', --是否 越南 'Y'是， 'N'否
-			@sHasCambodia CHAR(1) = 'N', --是否 柬埔寨 'Y'是， 'N'否
 			@sHasForeign CHAR(1) = 'N', --是否 海外 'Y'
 			@sHasCNY CHAR(1) = 'N'; ----是否 人民幣 'Y'是， 'N'否
 
@@ -106,7 +101,6 @@ BEGIN
 		wHasManila CHAR(1), --是否 馬尼拉 'Y'是， 'N'否
 		wHasKorea CHAR(1), --是否 韓國 'Y'是， 'N'否
 		wHasVietnam CHAR(1), --是否 越南 'Y'是， 'N'否
-		wHasCambodia CHAR(1), --是否 柬埔寨 'Y'是， 'N'否
 		wHasForeign CHAR(1), --是否 海外 'Y'
 		wHasCNY CHAR(1), --是否 人民幣 'Y'是， 'N'否
 
@@ -125,9 +119,9 @@ BEGIN
 		--wType為CREDIT_DTL的信息
 		wMonthEndCreditAmount NUMERIC(18,4)
 	)
-	--demo
-	--SELECT * FROM @RtnData ;RETURN;
-	
+	/*demo
+	SELECT * FROM @RtnData ;RETURN;
+	*/
 
 	--獲取近一年以來的轉碼數和上下數
 	CREATE TABLE #sPastYearRollingAndWinLoss(
@@ -203,7 +197,7 @@ BEGIN
 	--所有地區
 	INSERT INTO #sLocation
 	        ( wLocation )
-	VALUES  ( 'macau'),('australia'),('manila'),('korea' ),('vietnam'),('cambodia'),('foreign')
+	VALUES  ( 'macau'),('australia'),('manila'),('korea' ),('vietnam'),('foreign')
 
     INSERT INTO #sYearMonth
     SELECT (msp.wYear + msp.wMonth), msp.wStartDateTime, msp.wEndDateTime
@@ -538,90 +532,98 @@ BEGIN
 	INNER JOIN #sLocation l ON 1 = 1
 	WHERE ym.wYearMonth >= @sPastSixYearMonth 
 
-	;WITH cteRollTranDtl AS
+	;WITH cteAllRollTran AS
 	(
-		SELECT ertd.RowID,ertd.wCompNo,ertd.wPeriodCodeIn,ertd.wTranNo,ertd.wAgentCodeIn,ertd.wSetType,ertd.wRollingHKD
+		SELECT msp.wYear,
+			msp.wMonth,
+			IIF(mc.wLocation IN ('australia', 'australia_hkd'), 'australia', IIF(mc.wLocation IN ('manila', 'philippines'
+						), 'manila', mc.wLocation)) AS wLocation,
+			ertd.wTranNo,
+			ISNULL(SUM(ISNULL(ertd.wRollingHKD, 0)), 0) AS wTotalCheckInAmountHKD
 		FROM dbo.eRollTranDtl ertd
-		UNION ALL
-		SELECT vrtd.RowID,vrtd.wCompNo,vrtd.wPeriodCodeIn,vrtd.wTranNo,vrtd.wAgentCodeIn,vrtd.wSetType,vrtd.wRollingHKD
-		FROM arch.vwRollTranDtl vrtd
-	),cteAllRollTran AS
-	(
-		SELECT msp.wYear,  msp.wMonth, IIF(mc.wLocation IN ('australia','australia_hkd'),'australia',IIF(mc.wLocation IN ('manila','philippines'),'manila',mc.wLocation)) AS wLocation,ertd.wTranNo,
-			   ISNULL(SUM(ISNULL(ertd.wRollingHKD,0)),0) AS wTotalCheckInAmountHKD
-		FROM cteRollTranDtl ertd 
-		INNER JOIN dbo.mSettlePeriod msp ON msp.wPeriodCodeIn = ertd.wPeriodCodeIn
-		INNER JOIN dbo.mAgentLevel mal ON mal.wAgentCodeIn = ertd.wAgentCodeIn AND 
-										  (mal.wEffectYearMth <= (msp.wYear + msp.wMonth) AND (((msp.wYear + msp.wMonth) <= mal.wExpireYearMth) OR mal.wExpireYearMth = ''))
-		LEFT JOIN dbo.mCompany mc ON mc.wCompNo = ertd.wCompNo
-		WHERE ertd.wSetType = 'KEY' AND
-			  mal.wLvlAgentCodeIn = @pAgentCodeIn AND
-			  (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @pAgentCodeIn)) AND
-			  (msp.wYear + msp.wMonth) >= @sPastSixYearMonth
-		GROUP BY msp.wYear, msp.wMonth, IIF(mc.wLocation IN ('australia','australia_hkd'),'australia',IIF(mc.wLocation IN ('manila','philippines'),'manila',mc.wLocation)),ertd.wTranNo
-	),cteAllRollTranYearMonth AS(
-		SELECT ar.wYear,  ar.wMonth, ar.wLocation, 
-			   ISNULL(MAX(ar.wTotalCheckInAmountHKD),0) AS wHighestCheckInAmountHKD, 
-			   ISNULL(SUM(ar.wTotalCheckInAmountHKD),0) AS wTotalCheckInAmountHKD, COUNT(ar.wTranNo) AS wCheckInCount, 
-			   (ISNULL(SUM(ar.wTotalCheckInAmountHKD),0)/COUNT(ar.wTranNo)) AS wAvgCheckInAmountHKD
-		FROM cteAllRollTran ar
-		GROUP BY ar.wYear, ar.wMonth, ar.wLocation
-	),cteForeignTran AS(
-		SELECT eft.wForeignTourNo, eft.RowID, eft.wPeriodCodeIn, eft.wAgentCodeIn
-		FROM dbo.eForeignTran eft
-		UNION ALL
-		SELECT vft.wForeignTourNo, vft.RowID, vft.wPeriodCodeIn, vft.wAgentCodeIn
-		FROM arch.vwForeignTran vft	 
-	),cteForeignTranDtl AS(
-		SELECT eftd.RowID, eftd.wForeignTranRID, eftd.wCapital, eftd.wRolling, eftd.wWinLoss, eftd.wGameSite, eftd.wStatusForeign, eftd.wCustCurrCode
-		FROM dbo.eForeignTranDtl eftd
-		UNION ALL
-		SELECT vftd.RowID, vftd.wForeignTranRID, vftd.wCapital, vftd.wRolling, vftd.wWinLoss, vftd.wGameSite, vftd.wStatusForeign, vftd.wCustCurrCode
-		FROM arch.vwForeignTranDtl vftd
-	),cteForeignTranDtlYearMonth_TourNo AS(
-		SELECT msp.wYear, msp.wMonth, ft.wForeignTourNo, (SUM(ftd.wCapital * ISNULL(curr.wFxRate,mfgs.wCustFxRate / mfgs.wCustFxRateDiv))) AS wCheckInAmountHKD, --R#43824,OP#16255 Report : 業績報表海外數計算logic修改
-			  (SUM(ftd.wRolling * ISNULL(curr.wFxRate,mfgs.wCustFxRate / mfgs.wCustFxRateDiv))) AS wRollingHKD,--R#43824,OP#16255 Report : 業績報表海外數計算logic修改
-			  (SUM(ftd.wWinLoss * ISNULL(curr.wFxRate,mfgs.wCustFxRate / mfgs.wCustFxRateDiv))) AS wWinLossHKD --R#43824,OP#16255 Report : 業績報表海外數計算logic修改
-		FROM cteForeignTran ft
-		INNER JOIN cteForeignTranDtl ftd ON ftd.wForeignTranRID = ft.RowID
-		INNER JOIN dbo.mForeignGameSite mfgs ON ftd.wGameSite = mfgs.wGameSiteCode 
-		INNER JOIN dbo.mSettlePeriod msp ON msp.wPeriodCodeIn = ft.wPeriodCodeIn
-		INNER JOIN dbo.mAgentLevel mal ON mal.wAgentCodeIn = ft.wAgentCodeIn AND 
-										  (mal.wEffectYearMth <= (msp.wYear + msp.wMonth) AND (((msp.wYear + msp.wMonth) <= mal.wExpireYearMth) OR mal.wExpireYearMth = ''))
-		LEFT JOIN #tmpCurrRate curr ON curr.wCurrCode = ftd.wCustCurrCode AND curr.wYearMth = (msp.wYear + msp.wMonth) --R#43824,OP#16255 Report : 業績報表海外數計算logic修改
-		WHERE mal.wLvlAgentCodeIn = @pAgentCodeIn AND
-			  (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @pAgentCodeIn)) AND
-			  (msp.wYear + msp.wMonth) >= @sPastSixYearMonth AND
-			  ftd.wStatusForeign NOT IN ('4', '9')
-		GROUP BY msp.wYear, msp.wMonth, ft.wForeignTourNo
-	),cteLocationAllRollTranYearMonth AS(
+		INNER JOIN dbo.mSettlePeriod msp
+			ON msp.wPeriodCodeIn = ertd.wPeriodCodeIn
+		INNER JOIN dbo.mAgentLevel mal
+			ON mal.wAgentCodeIn = ertd.wAgentCodeIn
+				AND (
+					mal.wEffectYearMth <= (msp.wYear + msp.wMonth)
+					AND (
+						((msp.wYear + msp.wMonth) <= mal.wExpireYearMth
+							)
+						OR mal.wExpireYearMth = ''
+						)
+					)
+		LEFT JOIN dbo.mCompany mc
+			ON mc.wCompNo = ertd.wCompNo
+		WHERE ertd.wSetType = 'KEY'
+			AND mal.wLvlAgentCodeIn = @pAgentCodeIn
+			AND (
+				@sAgentType = 'AGENT'
+				OR (
+					@sAgentType = 'GAMBLERS'
+					AND mal.wAgentCodeIn = @pAgentCodeIn
+					)
+				)
+			AND (msp.wYear + msp.wMonth) >= @sPastSixYearMonth
+		GROUP BY msp.wYear,
+			msp.wMonth,
+			IIF(mc.wLocation IN ('australia', 'australia_hkd'), 'australia', IIF(mc.wLocation IN ('manila', 'philippines'
+						), 'manila', mc.wLocation)),
+			ertd.wTranNo
+
+	)
+	SELECT ar.wYear,  ar.wMonth, ar.wLocation, 
+			ISNULL(MAX(ar.wTotalCheckInAmountHKD),0) AS wHighestCheckInAmountHKD, 
+			ISNULL(SUM(ar.wTotalCheckInAmountHKD),0) AS wTotalCheckInAmountHKD, COUNT(ar.wTranNo) AS wCheckInCount, 
+			(ISNULL(SUM(ar.wTotalCheckInAmountHKD),0)/COUNT(ar.wTranNo)) AS wAvgCheckInAmountHKD
+	INTO #sAllRollTranYearMonth
+	FROM cteAllRollTran ar
+	GROUP BY ar.wYear, ar.wMonth, ar.wLocation
+	
+	SELECT msp.wYear, msp.wMonth, ft.wForeignTourNo, (SUM(ftd.wCapital * mfgs.wCustFxRate / mfgs.wCustFxRateDiv)) AS wCheckInAmountHKD, 
+			(SUM(ftd.wRolling * mfgs.wCustFxRate / mfgs.wCustFxRateDiv)) AS wRollingHKD,
+			(SUM(ftd.wWinLoss * mfgs.wCustFxRate / mfgs.wCustFxRateDiv)) AS wWinLossHKD
+	INTO #sForeignTranDtlYearMonth_TourNo
+	FROM eForeignTran ft
+	INNER JOIN eForeignTranDtl ftd ON ftd.wForeignTranRID = ft.RowID
+	INNER JOIN dbo.mForeignGameSite mfgs ON ftd.wGameSite = mfgs.wGameSiteCode 
+	INNER JOIN dbo.mSettlePeriod msp ON msp.wPeriodCodeIn = ft.wPeriodCodeIn
+	INNER JOIN dbo.mAgentLevel mal ON mal.wAgentCodeIn = ft.wAgentCodeIn AND 
+										(mal.wEffectYearMth <= (msp.wYear + msp.wMonth) AND (((msp.wYear + msp.wMonth) <= mal.wExpireYearMth) OR mal.wExpireYearMth = ''))
+	WHERE mal.wLvlAgentCodeIn = @pAgentCodeIn AND
+			(@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @pAgentCodeIn)) AND
+			(msp.wYear + msp.wMonth) >= @sPastSixYearMonth AND
+			ftd.wStatusForeign NOT IN ('4', '9')
+	GROUP BY msp.wYear, msp.wMonth, ft.wForeignTourNo
+	
+	SELECT
+		msp.wYear,
+		msp.wMonth,
+		mc.wLocation,
+		ISNULL(SUM(ISNULL(curr.wFxRate,(rd.wCustFxRate / rd.wCustFxRateDiv)) * rd.wRolling * (rd.wMutiplyPercentage / 100)),0) AS wRollingHKD,  --Update20180125 加上匯率
+		ISNULL(SUM(ISNULL(curr.wFxRate,(rd.wCustFxRate / rd.wCustFxRateDiv)) * rd.wWinLoss * (rd.wMutiplyPercentage / 100)),0) AS wWinLossHKD
+	INTO #sOperateData
+	FROM opt.eOPTranDtlSection rd 
+	INNER JOIN dbo.mSettlePeriod msp ON msp.wPeriodCodeIn = rd.wPeriodCodeIn
+	INNER JOIN dbo.mAgentLevel mal ON mal.wAgentCodeIn = rd.wAgentCodeIn AND 
+										(mal.wEffectYearMth <= (msp.wYear + msp.wMonth) AND (((msp.wYear + msp.wMonth) <= mal.wExpireYearMth) OR mal.wExpireYearMth = ''))
+	INNER JOIN dbo.mCompany mc ON mc.wCompNo = rd.wCompNo
+	LEFT JOIN #tmpCurrRate curr ON rd.wCustCurrCode = curr.wCurrCode AND curr.wYearMth = (msp.wYear + msp.wMonth)       --Update20180125 加上匯率
+	WHERE rd.wStatusPlace = '2'
+		AND rd.wStatusOperate = '11'
+		AND mal.wLvlAgentCodeIn = @pAgentCodeIn
+		AND (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @pAgentCodeIn))
+		AND (msp.wYear + msp.wMonth) >= @sPastSixYearMonth
+	GROUP BY msp.wYear, msp.wMonth, mc.wLocation
+	
+	;WITH cteLocationAllRollTranYearMonth AS(
 		SELECT artym.wYear, artym.wMonth, artym.wLocation, artym.wHighestCheckInAmountHKD,artym.wTotalCheckInAmountHKD,artym.wCheckInCount,artym.wAvgCheckInAmountHKD
-		FROM cteAllRollTranYearMonth artym
+		FROM #sAllRollTranYearMonth artym
 		UNION
 		SELECT ftdymt.wYear, ftdymt.wMonth,'foreign',MAX(ftdymt.wCheckInAmountHKD) AS wHighestCheckInAmountHKD, SUM(ftdymt.wCheckInAmountHKD) AS wTotalCheckInAmountHKD, COUNT(1) AS wCheckInCount, SUM(ftdymt.wCheckInAmountHKD)/COUNT(1)
-		FROM cteForeignTranDtlYearMonth_TourNo ftdymt
+		FROM #sForeignTranDtlYearMonth_TourNo ftdymt
 		GROUP BY ftdymt.wYear, ftdymt.wMonth
-	), cteOperateData AS(
-		SELECT
-			msp.wYear,
-			msp.wMonth,
-			mc.wLocation,
-			ISNULL(SUM(ISNULL(curr.wFxRate,(rd.wCustFxRate / rd.wCustFxRateDiv)) * rd.wRolling * (rd.wMutiplyPercentage / 100)),0) AS wRollingHKD,  --Update20180125 加上匯率
-			ISNULL(SUM(ISNULL(curr.wFxRate,(rd.wCustFxRate / rd.wCustFxRateDiv)) * rd.wWinLoss * (rd.wMutiplyPercentage / 100)),0) AS wWinLossHKD
-		FROM
-			opt.eOPTranDtlSection rd 
-		INNER JOIN dbo.mSettlePeriod msp ON msp.wPeriodCodeIn = rd.wPeriodCodeIn
-		INNER JOIN dbo.mAgentLevel mal ON mal.wAgentCodeIn = rd.wAgentCodeIn AND 
-										  (mal.wEffectYearMth <= (msp.wYear + msp.wMonth) AND (((msp.wYear + msp.wMonth) <= mal.wExpireYearMth) OR mal.wExpireYearMth = ''))
-		INNER JOIN dbo.mCompany mc ON mc.wCompNo = rd.wCompNo
-		LEFT JOIN #tmpCurrRate curr ON rd.wCustCurrCode = curr.wCurrCode AND curr.wYearMth = (msp.wYear + msp.wMonth)       --Update20180125 加上匯率
-		WHERE rd.wStatusPlace = '2'
-			AND rd.wStatusOperate = '11'
-			AND mal.wLvlAgentCodeIn = @pAgentCodeIn
-			AND (@sAgentType = 'AGENT' OR (@sAgentType = 'GAMBLERS' AND mal.wAgentCodeIn = @pAgentCodeIn))
-			AND (msp.wYear + msp.wMonth) >= @sPastSixYearMonth
-		GROUP BY msp.wYear, msp.wMonth, mc.wLocation
-	),cteAllRollingAndWinLoss AS(
+	), cteAllRollingAndWinLoss AS(
 		SELECT
 			LEFT(mabrm.wYearMth,4) AS wYear,
 			RIGHT(mabrm.wYearMth,2) AS wMonth,
@@ -647,7 +649,7 @@ BEGIN
 			od.wWinLossHKD,
 			0,
 			0
-		FROM cteOperateData od
+		FROM #sOperateData od
 	),cteRollingAndWinLoss AS(
 		SELECT araw.wYear, araw.wMonth, araw.wLocation,ISNULL(SUM(araw.wRollingHKD),0) AS wRollingHKD, ISNULL(SUM(araw.wWinLossHKD),0) AS wWinLossHKD
 		FROM cteAllRollingAndWinLoss araw
@@ -705,79 +707,64 @@ BEGIN
 
 
 	-- Info(I) - Get each custwinloss max capital
-		DECLARE @sPastSixMonthAddExt DATE ;
-		SET @sPastSixMonthAddExt = DATEADD(MONTH,-1,@sPastSixMonth);
+	DECLARE @sPastSixMonthAddExt DATE ;
+	SET @sPastSixMonthAddExt = DATEADD(MONTH,-1,@sPastSixMonth);
 
-		;WITH cteAllCustWinLossRemark AS (
-			SELECT RowID, wAmt, wCustWinLossTranRID, wInputType, wIsAddCapital, wAmtType FROM dbo.eCustWinLossRemark AS ect WITH (nolock)
-			UNION ALL
-			SELECT RowID, wAmt, wCustWinLossTranRID, wInputType, wIsAddCapital, wAmtType FROM arch.vwCustWinLossRemark AS vct WITH (nolock)
-		), cteAllCustWinLossTran AS (
-			SELECT RowID, wRollTranNo, wCompNo, wCageCodeIn, wDate FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
-			WHERE wDate >= @sPastSixMonthAddExt
-			UNION ALL
-			SELECT RowID, wRollTranNo, wCompNo, wCageCodeIn, wDate FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock)
-			WHERE wDate >= @sPastSixMonthAddExt
-		), cteAllPlaceShift AS (
-			SELECT wCompNo, wCageCodeIn, wDate FROM dbo.ePlaceShift AS eps
-			UNION ALL
-			SELECT wCompNo, wCageCodeIn, wDate FROM arch.vwPlaceShift AS vps
-		), cteWinLossCapList AS
-		(
-			SELECT (msp.wYear + msp.wMonth) AS wYearMth, ecwlt.RowID, SUM(ecwlr.wAmt * ISNULL(curr.wFxRate, 1) * 10000) AS wCapitalAmt,
-			 ert.wCompNo
-				--,IIF(mc.wLocation IN ('australia','australia_hkd'),'australia',IIF(mc.wLocation IN ('manila','philippines'),'manila',mc.wLocation)) AS wLocation
-			FROM cteAllCustWinLossTran ecwlt
-			INNER JOIN cteAllCustWinLossRemark ecwlr
-				ON ecwlr.wCustWinLossTranRID = ecwlt.RowID
-				AND ecwlr.wInputType = ''
-			INNER JOIN dbo.eRollTran ert
-				ON ecwlt.wRollTranNo = ert.wTranNo
-			INNER JOIN cteAllPlaceShift eps
-				ON ecwlt.wCompNo = eps.wCompNo
-					AND ecwlt.wCageCodeIn = eps.wCageCodeIn
-					AND eps.wDate = ecwlt.wDate
-			INNER JOIN dbo.mSettlePeriod msp
-				ON eps.wCompNo = msp.wCompNo
-					AND eps.wCageCodeIn = msp.wCageCodeIn
-					AND eps.wDate BETWEEN msp.wStartDate AND msp.wEndDate
-			INNER JOIN #sTmpPastSixGrpLevelList ULL
-				ON ULL.wAgentCodeIn = ert.wAgentCodeIn
-					AND (msp.wYear + msp.wMonth) = ULL.wYearMth
-			LEFT JOIN #tmpCurrRate curr
-				ON ert.wCurrCode = curr.wCurrCode
-					AND curr.wYearMth = (msp.wYear + msp.wMonth)
-			--INNER JOIN dbo.mCompany mc ON mc.wCompNo = ert.wCompNo
-			WHERE (
-					(
-						ecwlr.wIsAddCapital = 'Y'
-						AND ecwlr.wAmtType IN ('M', 'MM', 'CMM', 'SM', 'C', 'CC', 'CA', 'CCRD')
-						)
-					OR (
-						(msp.wYear + msp.wMonth) <= '201511'
-						AND ecwlr.wAmtType NOT IN ('CH', 'WKC', 'WKM')
-						)
-					)
-			GROUP BY (msp.wYear + msp.wMonth), ecwlt.RowID,ert.wCompNo--,IIF(mc.wLocation IN ('australia','australia_hkd'),'australia',IIF(mc.wLocation IN ('manila','philippines'),'manila',mc.wLocation))
-		),
-		cteMaxCustCapital AS(
-			SELECT cwlcl.wYearMth,
-			MAX(cwlcl.wCapitalAmt) AS MaxCustCapital--,cwlcl.wLocation	
-			,wCompNo	
-			FROM cteWinLossCapList cwlcl
-			GROUP BY cwlcl.wYearMth,wCompNo--,wLocation
-		),cteMaxCustCapitalLoc AS(
-			select c.wYearMth,MAX(c.MaxCustCapital) AS MaxCustCapital,IIF(mc.wLocation IN ('australia','australia_hkd'),'australia',IIF(mc.wLocation IN ('manila','philippines'),'manila',mc.wLocation))  AS wLocation
-				from cteMaxCustCapital AS c
-				INNER JOIN dbo.mCompany mc ON mc.wCompNo = c.wCompNo
-				group by wYearMth,IIF(mc.wLocation IN ('australia','australia_hkd'),'australia',IIF(mc.wLocation IN ('manila','philippines'),'manila',mc.wLocation))
-		)
-		UPDATE psmd
-			SET psmd.wHighestCheckInAmountHKD = ISNULL(c.MaxCustCapital,psmd.wHighestCheckInAmountHKD)
-			FROM #sPastSixMonthsData psmd
-			LEFT JOIN cteMaxCustCapitalLoc as c ON c.wYearMth = (psmd.wYear + psmd.wMonth) AND c.wLocation = psmd.wLocation;
+	SELECT (msp.wYear + msp.wMonth) AS wYearMth, ecwlt.RowID, SUM(ecwlr.wAmt * ISNULL(curr.wFxRate, 1) * 10000) AS wCapitalAmt,
+		ert.wCompNo
+		--,IIF(mc.wLocation IN ('australia','australia_hkd'),'australia',IIF(mc.wLocation IN ('manila','philippines'),'manila',mc.wLocation)) AS wLocation
+	INTO #sWinLossCapList
+	FROM eCustWinLossTran ecwlt
+	INNER JOIN eCustWinLossRemark ecwlr
+		ON ecwlr.wCustWinLossTranRID = ecwlt.RowID
+		AND ecwlr.wInputType = ''
+	INNER JOIN dbo.eRollTran ert
+		ON ecwlt.wRollTranNo = ert.wTranNo
+	INNER JOIN ePlaceShift eps
+		ON ecwlt.wCompNo = eps.wCompNo
+			AND ecwlt.wCageCodeIn = eps.wCageCodeIn
+			AND eps.wDate = ecwlt.wDate
+	INNER JOIN dbo.mSettlePeriod msp
+		ON eps.wCompNo = msp.wCompNo
+			AND eps.wCageCodeIn = msp.wCageCodeIn
+			AND eps.wDate BETWEEN msp.wStartDate AND msp.wEndDate
+	INNER JOIN #sTmpPastSixGrpLevelList ULL
+		ON ULL.wAgentCodeIn = ert.wAgentCodeIn
+			AND (msp.wYear + msp.wMonth) = ULL.wYearMth
+	LEFT JOIN #tmpCurrRate curr
+		ON ert.wCurrCode = curr.wCurrCode
+			AND curr.wYearMth = (msp.wYear + msp.wMonth)
+	--INNER JOIN dbo.mCompany mc ON mc.wCompNo = ert.wCompNo
+	WHERE ecwlt.wDate >= @sPastSixMonthAddExt
+		AND (
+			(
+				ecwlr.wIsAddCapital = 'Y'
+				AND ecwlr.wAmtType IN ('M', 'MM', 'CMM', 'SM', 'C', 'CC', 'CA', 'CCRD')
+				)
+			OR (
+				(msp.wYear + msp.wMonth) <= '201511'
+				AND ecwlr.wAmtType NOT IN ('CH', 'WKC', 'WKM')
+				)
+			)
+	GROUP BY (msp.wYear + msp.wMonth), ecwlt.RowID,ert.wCompNo
 
-		
+	;WITH cteMaxCustCapital AS(
+		SELECT cwlcl.wYearMth,
+		MAX(cwlcl.wCapitalAmt) AS MaxCustCapital--,cwlcl.wLocation	
+		,wCompNo	
+		FROM #sWinLossCapList cwlcl
+		GROUP BY cwlcl.wYearMth,wCompNo--,wLocation
+	),cteMaxCustCapitalLoc AS(
+		select c.wYearMth,MAX(c.MaxCustCapital) AS MaxCustCapital,IIF(mc.wLocation IN ('australia','australia_hkd'),'australia',IIF(mc.wLocation IN ('manila','philippines'),'manila',mc.wLocation))  AS wLocation
+			from cteMaxCustCapital AS c
+			INNER JOIN dbo.mCompany mc ON mc.wCompNo = c.wCompNo
+			group by wYearMth,IIF(mc.wLocation IN ('australia','australia_hkd'),'australia',IIF(mc.wLocation IN ('manila','philippines'),'manila',mc.wLocation))
+	)
+	UPDATE psmd
+		SET psmd.wHighestCheckInAmountHKD = ISNULL(c.MaxCustCapital,psmd.wHighestCheckInAmountHKD)
+		FROM #sPastSixMonthsData psmd
+		LEFT JOIN cteMaxCustCapitalLoc as c ON c.wYearMth = (psmd.wYear + psmd.wMonth) AND c.wLocation = psmd.wLocation;
+			
     /**********End Update20180125************************/
 
 
@@ -964,7 +951,6 @@ BEGIN
 			   IIF(SUM(IIF(araw.wLocationGrp IN ('philip01','philip02'),1,0)) > 0,'Y','N') AS wHasManila,
 			   IIF(SUM(IIF(araw.wLocationGrp = 'kor01',1,0)) > 0,'Y','N') AS wHasKorea,
 			   IIF(SUM(IIF(araw.wLocationGrp = 'viet01',1,0)) > 0,'Y','N') AS wHasVietnam,
-			   IIF(SUM(IIF(araw.wLocationGrp = 'camb01',1,0)) > 0,'Y','N') AS wHasCambodia,
 			   IIF(SUM(IIF(araw.wForeignRollingHKD <> 0,1,0)) > 0,'Y','N') AS wHasForeign,--除了澳門和菲律賓 之外的都是海外廳
 			   IIF(SUM(IIF(araw.wCurrCode = 'CNY',1,0)) > 0,'Y','N') AS wHasCNY--除了澳門和菲律賓 之外的都是海外廳
 		FROM cteAllRollingAndWinLoss araw 
@@ -973,8 +959,8 @@ BEGIN
 
 	SELECT @sHasMacau = hl.wHasMacau, @sHasAustralia = hl.wHasAustralia,
 		   @sHasManila = hl.wHasManila, @sHasKorea = hl.wHasKorea,
-		   @sHasVietnam = hl.wHasVietnam, @sHasCambodia = hl.wHasCambodia,
-		   @sHasForeign = hl.wHasForeign, @sHasCNY = hl.wHasCNY
+		   @sHasVietnam = hl.wHasVietnam, @sHasForeign = hl.wHasForeign,
+		   @sHasCNY = hl.wHasCNY
 	FROM cteHasLoaction hl
 
 	
@@ -1005,7 +991,6 @@ BEGIN
 	          wHasManila ,
 	          wHasKorea ,
 	          wHasVietnam ,
-			  wHasCambodia ,
 	          wHasForeign ,
 	          wHasCNY ,
 	          wYear ,
@@ -1020,17 +1005,16 @@ BEGIN
 	          wMonthEndCreditAmount
 	        )
 	VALUES  ( 'LST' , -- wType - varchar(15)
-			 --2018-03-01 OP#16857 API 所有相關Winloss數據的資料, 結果都需要乘 (-1)
-	          @sThisMonthWinLossRatio * (-1) , -- wThisMonthWinLossRatio - numeric  
-	          @sThisMonthWinLossAmountHKD * (-1) , -- wThisMonthWinLossAmountHKD - numeric
-	          @sLastMonthWinLossRatio * (-1) , -- wLastMonthWinLossRatio - numeric
-	          @sLastMonthWinLossAmountHKD * (-1) , -- wLastMonthWinLossAmountHKD - numeric
-	          @sPastSixMonthsWinLossRatio * (-1) , -- wPastSixMonthsWinLossRatio - numeric
-	          @sPastSixMonthsWinLossAmountHKD * (-1) , -- wPastSixMonthsWinLossAmountHKD - numeric
-	          @sPastTwelveMonthsWinLossRatio * (-1) , -- wPastTwelveMonthsWinLossRatio - numeric
-	          @sPastTwelveMonthsWinLossAmountHKD * (-1) , -- wPastTwelveMonthsWinLossAmountHKD - numeric
-	          @sWinLossRatio * (-1) , -- wWinLossRatio - numeric
-	          @sWinLossAmountHKD * (-1) , -- wWinLossAmountHKD - numeric
+	          @sThisMonthWinLossRatio , -- wThisMonthWinLossRatio - numeric
+	          @sThisMonthWinLossAmountHKD , -- wThisMonthWinLossAmountHKD - numeric
+	          @sLastMonthWinLossRatio , -- wLastMonthWinLossRatio - numeric
+	          @sLastMonthWinLossAmountHKD , -- wLastMonthWinLossAmountHKD - numeric
+	          @sPastSixMonthsWinLossRatio , -- wPastSixMonthsWinLossRatio - numeric
+	          @sPastSixMonthsWinLossAmountHKD , -- wPastSixMonthsWinLossAmountHKD - numeric
+	          @sPastTwelveMonthsWinLossRatio , -- wPastTwelveMonthsWinLossRatio - numeric
+	          @sPastTwelveMonthsWinLossAmountHKD , -- wPastTwelveMonthsWinLossAmountHKD - numeric
+	          @sWinLossRatio , -- wWinLossRatio - numeric
+	          @sWinLossAmountHKD , -- wWinLossAmountHKD - numeric
 	          @sAvgPastSixMonthsRollingAmountHKD , -- wAvgPastSixMonthsRollingAmountHKD - numeric
 	          @sAvgPastSixMonthsCheckInCount , -- wAvgPastSixMonthsCheckInCount - numeric
 	          @sAvgPastSixMonthsCheckInAmountHKD , -- wAvgPastSixMonthsCheckInAmountHKD - numeric
@@ -1046,7 +1030,6 @@ BEGIN
 	          @sHasManila , -- wHasManila - char(1)
 	          @sHasKorea , -- wHasKorea - char(1)
 	          @sHasVietnam , -- wHasVietnam - char(1)
-			  @sHasCambodia , -- wHasCambodia - char(1)
 	          @sHasForeign , -- wHasForeign - char(1)
 	          @sHasCNY , -- wHasCNY - char(1)
 	          '' , -- wYear - varchar(4)
@@ -1088,7 +1071,6 @@ BEGIN
 	          wHasManila ,
 	          wHasKorea ,
 	          wHasVietnam ,
-			  wHasCambodia ,
 	          wHasForeign ,
 	          wHasCNY ,
 	          wYear ,
@@ -1128,7 +1110,6 @@ BEGIN
 	          '' , -- wHasManila - char(1)
 	          '' , -- wHasKorea - char(1)
 	          '' , -- wHasVietnam - char(1)
-			  '' , -- wHasCambodia - char(1)
 	          '' , -- wHasForeign - char(1)
 	          '' , -- wHasCNY - char(1)
 	          psmd.wYear , -- wYear - varchar(4)
@@ -1139,7 +1120,7 @@ BEGIN
 			  ISNULL(psmd.wTotalCheckInAmountHKD,0),-- wTotalCheckInAmountHKD NUMERIC(18,4), --總本金
 	          ISNULL(psmd.wAvgCheckInAmountHKD,0) , -- wAvgCheckInAmountHKD - numeric			
 	          ISNULL(psmd.wHighestCheckInAmountHKD,0),  -- wHighestCheckInAmountHKD - numeric
-			  ISNULL(psmd.wWinLossAmountHKD,0) * (-1), -- wCreditWinLossAmountHKD -numeric --2018-03-01 OP#16857 API 所有相關Winloss數據的資料, 結果都需要乘 (-1)
+			  ISNULL(psmd.wWinLossAmountHKD,0), -- wCreditWinLossAmountHKD -numeric
 			  0 -- wMonthEndCreditAmount - numeric
 	FROM #sPastSixMonthsData psmd
 
@@ -1170,7 +1151,6 @@ BEGIN
 	          wHasManila ,
 	          wHasKorea ,
 	          wHasVietnam ,
-			  wHasCambodia ,
 	          wHasForeign ,
 	          wHasCNY ,
 	          wYear ,
@@ -1210,7 +1190,6 @@ BEGIN
 	          '' , -- wHasManila - char(1)
 	          '' , -- wHasKorea - char(1)
 	          '' , -- wHasVietnam - char(1)
-			  '' , -- wHasCambodia - char(1)
 	          '' , -- wHasForeign - char(1)
 	          '' , -- wHasCNY - char(1)
 	          LEFT(psmcd.wYearMonth,4), -- wYear - varchar(4)
@@ -1254,9 +1233,16 @@ BEGIN
 	   DROP TABLE #tmpShowYear
 	IF OBJECT_ID('tempdb..#sPastSixMonth') IS NOT NULL    
 	   DROP TABLE #sPastSixMonth
-	 IF OBJECT_ID('tempdb..#sTmpPastSixGrpLevelList') IS NOT NULL    
+	IF OBJECT_ID('tempdb..#sTmpPastSixGrpLevelList') IS NOT NULL    
 	   DROP TABLE #sTmpPastSixGrpLevelList
-
+	IF OBJECT_ID('tempdb..#sAllRollTranYearMonth') IS NOT NULL    
+	   DROP TABLE #sAllRollTranYearMonth
+	IF OBJECT_ID('tempdb..#sForeignTranDtlYearMonth_TourNo') IS NOT NULL    
+	   DROP TABLE #sForeignTranDtlYearMonth_TourNo
+	IF OBJECT_ID('tempdb..#sOperateData') IS NOT NULL    
+	   DROP TABLE #sOperateData
+	IF OBJECT_ID('tempdb..#sWinLossCapList') IS NOT NULL    
+	   DROP TABLE #sWinLossCapList
+	
 END
-
 GO

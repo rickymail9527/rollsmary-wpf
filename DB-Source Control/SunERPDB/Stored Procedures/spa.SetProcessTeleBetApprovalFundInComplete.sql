@@ -96,7 +96,7 @@ BEGIN
 					FROM dbo.TelebetTranDtlFundInRef ttdfir WITH(NOLOCK)
 					INNER JOIN dbo.TelebetTranDtl ttd WITH(NOLOCK) ON ttd.RowID = ttdfir.TelebetTranDtlRID
 					LEFT JOIN RollsMary.dbo.eIOUTran iou WITH(NOLOCK) ON iou.wGuid = ttdfir.UUID
-					WHERE iou.wTranType IN ('SO', 'IO', 'CIO','PO') AND
+					WHERE iou.wTranType IN ('SO', 'IO', 'CIO') AND
 							ttdfir.TelebetTranDtlRID = @pTelebetTranDtlRID AND
 							ttdfir.ActionType = 'MARKER'
 					GROUP BY ttd.RowID

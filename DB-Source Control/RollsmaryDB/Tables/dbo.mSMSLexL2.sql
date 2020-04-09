@@ -18,9 +18,9 @@ CREATE TABLE [dbo].[mSMSLexL2]
 [wIfTrueTemplateFunctionCall] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wIfFalseTemplateFunctionCall] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFinalTemplateFunctionCall] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mSMSLexL2] ADD CONSTRAINT [PK_mSMSLexL2] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mSMSLexL2] ADD CONSTRAINT [PK_mSMSLexL2] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_mSMSLexL201] ON [dbo].[mSMSLexL2] ([wTemplateType]) INCLUDE ([wLang], [wRecipientType]) ON [OLTP_IFG]
 GO

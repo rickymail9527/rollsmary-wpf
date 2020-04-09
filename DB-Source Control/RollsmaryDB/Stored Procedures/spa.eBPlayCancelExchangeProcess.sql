@@ -2,9 +2,9 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 -- SP for Update back settle Amount to AGENT / COMP / Participant
-CREATE PROCEDURE [spa].[eBPlayCancelExchangeProcess]
-	@pBPlayTranRID BIGINT,
+CREATE PROCEDURE [spa].[eBPlayCancelExchangeProcess] @pBPlayTranRID BIGINT,
 	@pUpdBy BIGINT,
 	@pRtnCode INT OUTPUT,
 	@pErrMessage NVARCHAR(2000) OUTPUT,

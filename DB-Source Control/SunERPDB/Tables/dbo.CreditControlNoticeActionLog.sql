@@ -24,5 +24,3 @@ CREATE TABLE [dbo].[CreditControlNoticeActionLog]
 GO
 ALTER TABLE [dbo].[CreditControlNoticeActionLog] ADD CONSTRAINT [PK_CreditControlNoticeActionLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'A,T,P', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlNoticeActionLog', 'COLUMN', N'ApprovalStatus'
-GO

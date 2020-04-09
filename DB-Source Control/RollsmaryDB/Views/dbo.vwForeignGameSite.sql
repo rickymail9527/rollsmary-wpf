@@ -6,19 +6,18 @@ GO
 
 
 
-
-CREATE VIEW [dbo].[vwForeignGameSite]
+CREATE View [dbo].[vwForeignGameSite]
 AS
-SELECT fg.RowID,l2.wTitle AS wGameSiteCName,l2.wDescr AS wGameSiteEName, fg.wMinBet, fg.wMaxBet, l2.wSeqNo,l2.wParentCode,l2.wActive, 
+select fg.RowID,l2.wTitle as wGameSiteCName,l2.wDescr as wGameSiteEName, fg.wMinBet, fg.wMaxBet, l2.wSeqNo,l2.wParentCode,l2.wActive, 
 	   fg.wGameSiteCode,fg.wRemark,fg.wStatus,fg.wCreateDateTime,fg.wTerminatedDateTime,fg.wCapitalFxRate,fg.wCapitalFxRateDiv,fg.wCustFxRate,fg.wCustFxRateDiv,
 	   p.wCName ,
 	   fg.wCurrCode,
 	   fg.wUpdBy,fg.wUpdDt
-	FROM mForeignGameSite fg
-	LEFT JOIN mLookup l2 ON fg.wGameSiteCode = l2.wCode
-	LEFT JOIN mCurrency m ON fg.wCurrCode = m.wCurrCode
-	LEFT JOIN mUsr p ON p.RowId = fg.wUpdBy
-	WHERE 	
+	From mForeignGameSite fg
+	LEFT Join mLookup l2 on fg.wGameSiteCode = l2.wCode
+	LEFT Join mCurrency m on fg.wCurrCode = m.wCurrCode
+	Left Join mUsr p on p.RowId = fg.wUpdBy
+	where 	
 		l2.wType = 'F_GAMESITE'
 	
 	--Order by l2.wTitle
@@ -28,9 +27,6 @@ SELECT fg.RowID,l2.wTitle AS wGameSiteCName,l2.wDescr AS wGameSiteEName, fg.wMin
 
 	 
 	
-
-
-
 
 
 

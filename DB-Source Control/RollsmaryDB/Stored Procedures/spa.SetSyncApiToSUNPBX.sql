@@ -7,6 +7,9 @@ CREATE PROCEDURE [spa].[SetSyncApiToSUNPBX]
 AS
 BEGIN
 	SET NOCOUNT ON;
+
+	-- Jay: PBX system not ready to store agent infomation
+	RETURN;
 	
 	SELECT maf.wAgentCodeIn,
 	   ma.wAgentCode_Display,

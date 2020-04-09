@@ -231,7 +231,7 @@ BEGIN
 		and		((iou.wTranType in (@sOTranType, @sRTranType)) or @pIOUGroup = '')
 		and		(@pRefNo = '' or iou.wRefNo = @pRefNo)
 		and		((@pLineGrp = '' and at.rAgentCodeIn is null) or ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp)
-		and		(iou.wTranType In ('IO','CIO','PO','IR','CIR','PR') or  
+		and		(iou.wTranType In ('IO','CIO','IR','CIR') or  
 				(iou.wTranType IN ('SO','SR') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 		And 
 				(@pType = '' Or iou.wIOUType = @pType)
@@ -309,7 +309,7 @@ BEGIN
 				--		))
 			and		(CONVERT(date, wCurDateTime) < @pFDate) 
 			and		((iou.wTranType in (@sOTranType, @sRTranType)) or @pIOUGroup = '')
-			and		(iou.wTranType In ('IO','CIO','PO','IR','CIR','PR') or  
+			and		(iou.wTranType In ('IO','CIO','IR','CIR') or  
 					(iou.wTranType IN ('SO','SR') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			And 
 					(@pType = '' Or iou.wIOUType = @pType)
@@ -550,7 +550,6 @@ BEGIN
 		DROP TABLE #sTmpSubLineBfList
 
 END
-
 
 
 

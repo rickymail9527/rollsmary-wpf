@@ -16,10 +16,10 @@ CREATE TABLE [dbo].[eLevListSummary]
 [wCrtBy] [bigint] NULL,
 [wCrtDt] [datetime2] NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eLevListS__wUpdD__6C43F744] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eLevListS__wUpdD__72D28FF0] DEFAULT ([dbo].[fnUTC8Now]())
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eLevListSummary] ADD CONSTRAINT [PK_eLevListSummary] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eLevListSummary] ADD CONSTRAINT [PK_eLevListSummary] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [IX_eLevListSummary_wEffectYearMth] ON [dbo].[eLevListSummary] ([wEffectYearMth]) INCLUDE ([wAgentCodeIn], [wGroupHasCapital], [wIsShare], [wLevel], [wLvlAgentCodeIn], [wLvlShareLevel], [wShareLevel], [wShareLevel_Grp], [wSHRGroup], [wType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

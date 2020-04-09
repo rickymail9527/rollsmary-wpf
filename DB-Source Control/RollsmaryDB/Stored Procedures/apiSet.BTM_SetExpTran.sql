@@ -76,11 +76,11 @@ BEGIN
         SELECT COUNT(*)
         FROM mAgent
         WHERE wAgentCodeIn = @pAgentCodeIn
-              AND wType IN ( 'AGENT' )
+              AND wType IN ( 'AGENT', 'STORE', 'STOREC' )
               AND wStatus = 'A'
     ) = 0
     BEGIN
-        SET @pErrCode_In = 10019001;
+        SET @pErrCode_In = 2;
         SET @pErrMsg_In = 'Agent number not exists';
         GOTO ERRHANDLE;
     END;
@@ -95,8 +95,8 @@ BEGIN
               AND wStatus = 'A'
     ) = 0
     BEGIN
-        SET @pErrCode_In = 10019002;
-        SET @pErrMsg_In = 'Invalid card';
+        SET @pErrCode_In = 3;
+        SET @pErrMsg_In = 'The agent does not own this card';
         GOTO ERRHANDLE;
     END;
 
@@ -175,14 +175,14 @@ BEGIN
     END;
     ELSE
     BEGIN
-        SET @pErrCode_In = 10019003;
+        SET @pErrCode_In = 4;
         SET @pErrMsg_In = 'Invalid ExpType.';
         GOTO ERRHANDLE;
     END;
 
     IF (@sQuota < @sConvertedAmount)
     BEGIN
-        SET @pErrCode_In = 10019004;
+        SET @pErrCode_In = 5;
         SET @pErrMsg_In = N'Not enough credit';
         INSERT INTO @sReturn
         (
@@ -214,18 +214,18 @@ BEGIN
         SELECT @sXML =
         (
             SELECT RowID = 0,
-                   wCompNo = @sCompNo,             
-                   wCageCodeIn = @sCageCodeIn,     
+                   wCompNo = @sCompNo,             --10?''?
+                   wCageCodeIn = @sCageCodeIn,     --1000000001?''?
                    wTranNo = NULL,
                    wDate = dbo.fnUTC8Now(),
-                   wCurDateTime = dbo.fnUTC8Now(), 
+                   wCurDateTime = dbo.fnUTC8Now(), --@pExpenseDateTime,
                    wShift = @sShift,
                    wAgentCodeIn = @pAgentCodeIn,
                    wRequestAgentCodeIn = @pRequestAgentCodeIn,
                    wCardCodeIn = @sCardCodeIn,
                    wCustName = '',
                    wShopName = '',
-                   wExpTypeCode = 'OTHER',
+                   wExpTypeCode = 'RESTAURANT',
                    wExpTargetCode = '',
                    wExpCode = '',
                    wExpSubCode1 = '',
@@ -269,13 +269,13 @@ BEGIN
                    wForeignTranRefNo = '',
                    wFxRateHKD = NULL,
                    wFxRateRMB = NULL,
-                   wExpDesc = N'',                 
+                   wExpDesc = N'',                 --戶口扣數?
                    wExtUpdBy = '',
                    wAmountActual_CRM = NULL,
                    wInvoiceDateTime_CRM = NULL,
                    wCardNo_CRM = '',
                    wAuthorizer_CRM = '',
-                   wExpCategory = 'OTHER',
+                   wExpCategory = 'DINE',
                    wIsDeposit = 'N',
                    wIsDepositDone = 'N',
                    wProductCategory = '',
@@ -340,7 +340,5 @@ BEGIN
     END;
 
 END;
-
-
 
 GO

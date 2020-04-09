@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetCounterBalAudit]
-  --2019-09-29 fix 查詢報錯bug, 查mCompanyLineGrp,加上條件wCageCodeIn,否則會有多個記錄
+--fix 查詢報錯bug
 	@pCompNo	INT,
 	@pCageCodeIn VARCHAR(14),
 	@pDate		DATE,
@@ -251,9 +251,9 @@ AS
 		  SELECT RowID, wAmount, wTranType, wDate, wShift, wAgentCodeIn, wCompNo, wCageCodeIn FROM arch.vwIOUTran AS vit WITH (NOLOCK)
 	)
 	SELECT
-		@sTotalIOUAmt = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END)),
-        @sShiftIOUInAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SO','IO','CIO','PO') THEN wAmount ELSE 0 END),
-        @sShiftIOUOutAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SR','IR','CIR','PR') THEN wAmount ELSE 0 END)
+		@sTotalIOUAmt = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END)),
+        @sShiftIOUInAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SO','IO','CIO') THEN wAmount ELSE 0 END),
+        @sShiftIOUOutAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SR','IR','CIR') THEN wAmount ELSE 0 END)
 	FROM 
 		cteAllIOUTran iou
 	WHERE

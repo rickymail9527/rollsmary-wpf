@@ -15,8 +15,8 @@ CREATE PROCEDURE [spq].[GetLoginInfo] (
 	/* 
 		eCompShift - still use lineGrp empty
 		Othe use @pLineGrp to get date (eg. mCompanyLineGrp)
-		will use lineGrp later for different linegrp get their own eCompShift
-		2019-07-18 @rExtLineGrp 加默認'' 
+		will use lineGrp later for different linegrp get their own eCompShift 
+		2019-07-18 @rExtLineGrp 加默認''
 	*/
 	@pCompMainNo INT,
 	@pCageMainCodeIn VARCHAR(14),
@@ -30,16 +30,6 @@ CREATE PROCEDURE [spq].[GetLoginInfo] (
 AS
 BEGIN
 	SET NOCOUNT ON;
-
-	DECLARE
-	@sCompMainNo INT = @pCompMainNo,
-	@sCageMainCodeIn VARCHAR(14) = @pCageMainCodeIn,
-	@sCompNo INT = @pCompNo,
-	@sCageCodeIn VARCHAR(14) = @pCageCodeIn,
-	@sLineGrp NVARCHAR(10) = @pLineGrp,
-	@sAdj_Date DATETIME = @pAdj_Date,
-	@sAdj_Shift VARCHAR(1) = @pAdj_Shift,
-	@sUsrRid BIGINT = @pUsrRid
 
 	DECLARE @rCompMainNo INT = 0,
 		@rCompMainCName NVARCHAR(30) = '',
@@ -122,7 +112,10 @@ BEGIN
 		@rTelExt AS VARCHAR(10),
 		@rCName AS NVARCHAR(30)
 	----------------------------------------------------------------------------------------------------------------------
-	DECLARE
+	DECLARE @sCompMainNo INT,
+		@sCageMainCodeIn VARCHAR(14),
+		@sCompNo INT,
+		@sCageCodeIn VARCHAR(14),
 		@sNeedCounter VARCHAR(1)
 	DECLARE @sNeedSync VARCHAR(1),
 		@sPlaceDate DATETIME,
@@ -133,10 +126,10 @@ BEGIN
 	DECLARE @sMainLineGrp NVARCHAR(10)
 
 	-- Get Default Company Setting
-	--SET @sCompMainNo = @pCompMainNo
-	--SET @sCageMainCodeIn = @pCageMainCodeIn
-	--SET @sCompNo = @pCompNo
-	--SET @sCageCodeIn = @pCageCodeIn
+	SET @sCompMainNo = @pCompMainNo
+	SET @sCageMainCodeIn = @pCageMainCodeIn
+	SET @sCompNo = @pCompNo
+	SET @sCageCodeIn = @pCageCodeIn
 	SET @sNeedCounter = 'N';
 	SET @sMainLineGrp = '';
 	SET @sDept = '';
@@ -164,7 +157,7 @@ BEGIN
 		ON u.wRoleCd = r.wRoleCd
 	LEFT JOIN dbo.mDepartment AS md 
 	     ON md.wCode = u.wDept AND md.wUserLineGrp = u.wLineGrp AND md.wActive = 'A'
-	WHERE u.RowID = @sUsrRid
+	WHERE u.RowID = @pUsrRid
 		
 	SELECT TOP 1 @sTeamRid = etm.wTeamRID,
 		@sTeamName = mt.wName
@@ -173,11 +166,11 @@ BEGIN
 		ON mt.RowID = etm.wTeamRID
 		AND mt.wYearMth = ''
 	WHERE etm.wStatus = 'A'
-		AND etm.wUsrRID = @sUsrRid
+		AND etm.wUsrRID = @pUsrRid
 		AND etm.wYearMth = ''
 	ORDER BY etm.wCreateDt DESC 
 
-	IF (@sCompMainNo = - 1)
+	IF (@pCompMainNo = - 1)
 	BEGIN
 		SELECT @sCompMainNo = COMPNO,
 			@sCageMainCodeIn = CAGECODEIN,
@@ -269,8 +262,8 @@ BEGIN
 
 	-- Get Date and Shift
 	IF (
-			@sAdj_Date IS NULL
-			AND @sAdj_Shift IS NULL
+			@pAdj_Date IS NULL
+			AND @pAdj_Shift IS NULL
 			)
 	BEGIN
 		SELECT @rInputDate = e.wDate,
@@ -295,14 +288,14 @@ BEGIN
 	END
 	ELSE
 	BEGIN
-		SELECT @rInputDate = @sAdj_Date,
-			@rInputShift = @sAdj_Shift
+		SELECT @rInputDate = @pAdj_Date,
+			@rInputShift = @pAdj_Shift
 
 		SELECT @rPeriodCodeIn = wPeriodCodeIn,
 			@rYearMth = wYear + wMonth
 		FROM mSettlePeriod
 		WHERE wCompNo = @sCompNo
-			AND @sAdj_Date BETWEEN wStartDate AND wEndDate
+			AND @pAdj_Date BETWEEN wStartDate AND wEndDate
 	END
 
 	---	
@@ -368,7 +361,7 @@ BEGIN
 	/*
 	Select @rPrinterChipI = isnull(PRT_CHIPI,''), @rPrinterChipB = isnull(PRT_CHIPB,''), @rPrinterRolling = isnull(PRT_ROLLING,''), 
 			@rPrinterIOU = isnull(PRT_IOU,''), @rPrinterReport = isnull(PRT_REPORT,''), @rPrinterExp = isnull(PRT_EXP,'')
-		from ( select wItemCode, wValue from mSysTable where wType = 'PRINTER' And wCompNo = @sCompMainNo ) as p
+		from ( select wItemCode, wValue from mSysTable where wType = 'PRINTER' And wCompNo = @pCompMainNo ) as p
 		pivot ( max(wValue) for wItemCode in (PRT_CHIPI, PRT_CHIPB, PRT_ROLLING, PRT_IOU, PRT_REPORT, PRT_EXP)) as pvt
     */
 	-- Jay modified 2013-03-07 11:49, if there is no setting for such company, take wCompNo=0
@@ -389,7 +382,7 @@ BEGIN
 			wValue
 		FROM mSysTable
 		WHERE (
-				wCompNo = @sCompMainNo
+				wCompNo = @pCompMainNo
 				OR wCompNo = 0
 				)
 		) AS p
@@ -405,15 +398,15 @@ BEGIN
     FROM 
     	mSysTable 
     WHERE 
-    	wItemCode = CONCAT('MTHEND_READYPERIOD', CASE WHEN @sLineGrp = '' THEN '' ELSE '_' + @sLineGrp END)
+    	wItemCode = CONCAT('MTHEND_READYPERIOD', CASE WHEN @pLineGrp = '' THEN '' ELSE '_' + @pLineGrp END)
 
 	--- Get LineGrp Company Name (for Rolling Slip PrintOut - Company Name)	
 	SELECT @rLineGrpCompCName = ISNULL(wLineGrpCompCName, ''),
 		@rLineGrpCompEName = ISNULL(wLineGrpCompEName, '')
 	FROM mCompanyLineGrp
-	WHERE wCompNo = @sCompNo
+	WHERE wCompNo = @pCompNo
 		AND wExpireYearMth = ''
-		AND wLineGrp = @sLineGrp
+		AND wLineGrp = @pLineGrp
 
 	--- Get External LineGrp 
 	SELECT @rExtLineGrp = COALESCE(@rExtLineGrp, '') + wLineGrp + '|'
@@ -426,7 +419,7 @@ BEGIN
 	SET @rTelbCompNo = ISNULL((
 				SELECT CONVERT(VARCHAR, mclg.wCompNo) + '|'
 				FROM dbo.mCompanyLineGrp mclg
-				WHERE mclg.wLineGrp = @sLineGrp
+				WHERE mclg.wLineGrp = @pLineGrp
 					AND mclg.wIsTelbSite = 'Y'
 					AND wExpireYearMth = ''
 				GROUP BY mclg.wCompNo
@@ -453,14 +446,14 @@ BEGIN
 				SELECT (CASE WHEN wValue LIKE '%|' + @sDept + '|%' THEN 'Y' ELSE 'N' END)
 				FROM mSysTable
 				WHERE wItemCode = (
-						'SHRDEPT_MODE' + (CASE WHEN @sLineGrp != '' THEN '_' + @sLineGrp ELSE '' END
+						'SHRDEPT_MODE' + (CASE WHEN @pLineGrp != '' THEN '_' + @pLineGrp ELSE '' END
 							)
 						)
 				), 'N')
 
 	--- GET Group Message and Company Message
-	--SELECT TOP 1 @rGroupMessage = wValue FROM mSysTable st WHERE st.wItemCode = 'FRONTMON_GROUPMSG' AND (st.wCompNo = 0 OR st.wCompNo = @sCompMainNo) ORDER BY st.wCompNo DESC
-	--SELECT TOP 1 @rCompMessage = wValue FROM mSysTable st WHERE st.wItemCode = 'FRONTMON_COMPMSG' AND (st.wCompNo = 0 OR st.wCompNo = @sCompMainNo) ORDER BY st.wCompNo DESC
+	--SELECT TOP 1 @rGroupMessage = wValue FROM mSysTable st WHERE st.wItemCode = 'FRONTMON_GROUPMSG' AND (st.wCompNo = 0 OR st.wCompNo = @pCompMainNo) ORDER BY st.wCompNo DESC
+	--SELECT TOP 1 @rCompMessage = wValue FROM mSysTable st WHERE st.wItemCode = 'FRONTMON_COMPMSG' AND (st.wCompNo = 0 OR st.wCompNo = @pCompMainNo) ORDER BY st.wCompNo DESC
 	SELECT @rRemoteRollingCount = COUNT(*)
 	FROM eRemoteOperation
 	WHERE wStatus = 'A'
@@ -558,5 +551,4 @@ BEGIN
 		@rCName AS wCName
 
 END
-
 GO

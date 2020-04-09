@@ -14,7 +14,7 @@ CREATE TABLE [dbo].[eGroupMarkerSettle]
 [wGrpSettleAmt] [numeric] (18, 4) NOT NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wRollBackGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eGroupMarkerSettle_wRollBackGuid] DEFAULT (''),
+[wRollBackGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__RG_Recove__wRoll__7F7ABFFC] DEFAULT (''),
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wAuthBy] [bigint] NULL

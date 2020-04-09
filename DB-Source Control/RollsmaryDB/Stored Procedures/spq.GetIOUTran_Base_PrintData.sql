@@ -122,7 +122,7 @@ BEGIN
 	UPDATE #temp SET wRefNo = ''
 	WHERE @pIsIOURefNo_AutoGen = 0 OR wSunCityline <> 'Y'
 
-	IF (SELECT COUNT(*) FROM #temp WHERE wTranType IN ('CIR','IR','SR','PR')) > 0
+	IF (SELECT COUNT(*) FROM #temp WHERE wTranType IN ('CIR','IR','SR')) > 0
 	BEGIN
 		DECLARE @pRefNo	 VARCHAR(15),
 				@pBorrower	NVARCHAR(30),

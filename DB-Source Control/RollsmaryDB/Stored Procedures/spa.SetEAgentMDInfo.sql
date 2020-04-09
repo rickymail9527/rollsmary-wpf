@@ -15,7 +15,7 @@ GO
 	BEGIN
 		SET NOCOUNT ON;
 		DECLARE
-	        @sThisTableName			VARCHAR(50) = 'AgentMDInfo', -- For RowID
+	        @sThisTableName			VARCHAR(50) = 'eAgentMDInfo', -- For RowID
 	    	@sBeginTranCount		INT = 0,
 	        @sRecCount				INT = 0,
 	        @sRuningIndex			INT = 1,
@@ -109,19 +109,19 @@ GO
 					FROM
 						#sDataSet_SetEAgentMDInfo tmp
 					INNER JOIN
-						[SUNERP].[dbo].[AgentMD] md
+						[dbo].[eAgentMD] md
 					ON 
-						tmp.wAgentCodeIn = md.AgentCodeIn
+						tmp.wAgentCodeIn = md.wAgentCodeIn
 					INNER JOIN
-						[SUNERP].[dbo].[AgentMDInfo] mdInfo
+						[dbo].[eAgentMDInfo] mdInfo
 					ON 
-						md.RowID = mdInfo.RefRID
+						md.RowID = mdInfo.wRefRID
 					WHERE
 						wRowNum = @sRuningIndex
 					AND
-						md.RecStatus = 'C'))
+						md.wStatus = 'C'))
 					BEGIN
-						EXEC SUNERP.spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT			
+						EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT			
 						UPDATE 
 							 tmp
 						SET 
@@ -135,40 +135,40 @@ GO
 				END 
 				-- MAIN Logic here, example here is inserting dataset to mCurrency
 				INSERT INTO 
-					[SUNERP].[dbo].[AgentMDInfo](
+					[dbo].[eAgentMDInfo](
 						RowID,
-						RefRID,
-						AgentCodeIn,
-						Feature,
-						Address,
-						PostCode,
-						AccountBook,
-						AccountBookRemark,
-						Character,
-						AgentExperience,
-						CName,
-						EName,
-						NickName,
-						Sex,
-						BirthDate,
-						AgentType,
-						AccountType,
-						Nationality,
-						IDType,
-						IDNo,
-						PassptExpiry,
-						Lang1,
-						Email,
-						SMS_Remark,	
-						QQ,
-						WeChat,	
-						Whatsapp,
-						Line,
-						ProvinceCode,
-						CityCode,
-						CountyCode,
-						LoyaltyRating,
-						FundSourceRemark)
+						wRefRID,
+						wAgentCodeIn,
+						wFeature,
+						wAddress,
+						wPostCode,
+						wAccountBook,
+						wAccountBookRemark,
+						wCharacter,
+						wAgentExperience,
+						wCName,
+						wEName,
+						wNickName,
+						wSex,
+						wBirthDate,
+						wAgentType,
+						wAccountType,
+						wNationality,
+						wIDType,
+						wIDNo,
+						wPassptExpiry,
+						wLang1,
+						wEmail,
+						wSMS_Remark,	
+						wQQ,
+						wWeChat,	
+						wWhatsapp,
+						wLine,
+						wProvinceCode,
+						wCityCode,
+						wCountyCode,
+						wLoyaltyRating,
+						wFundSourceRemark)
 				SELECT
 	            		RowID,
 						wRefRID,
@@ -211,15 +211,15 @@ GO
 					SELECT
 						1
 					FROM
-						[SUNERP].[dbo].[AgentMD] md WITH (HOLDLOCK)
+						[dbo].[eAgentMD] md WITH (HOLDLOCK)
 					INNER JOIN
-						[SUNERP].[dbo].[AgentMDInfo] mdInfo WITH (HOLDLOCK)
+						[dbo].[eAgentMDInfo] mdInfo WITH (HOLDLOCK)
 					ON
-						md.RowID = mdInfo.RefRID
+						md.RowID = mdInfo.wRefRID
 					WHERE
-						md.RecStatus = 'C'
+						md.wStatus = 'C'
 					AND
-						md.AgentCodeIn = am.wAgentCodeIn
+						md.wAgentCodeIn = am.wAgentCodeIn
 				)
 
 				UPDATE 
@@ -227,40 +227,40 @@ GO
 	            SET
 	            	-- Can use dbo.fnGetAllFieldNameInTable('mCurrency','','N','N','Y','tmp') to get below string
 						RowID = tmp.RowID,
-						RefRID = tmp.wRefRID,
-						AgentCodeIn = tmp.wAgentCodeIn,
-						Feature = tmp.wFeature,
-						Address = tmp.wAddress,
-						PostCode = tmp.wPostCode,
-						AccountBook = tmp.wAccountBook,
-						AccountBookRemark = tmp.wAccountBookRemark,
-						Character = tmp.wCharacter,
-						AgentExperience = tmp.wAgentExperience,
-						CName = tmp.wCName,
-						EName = tmp.wEName,
-						NickName = tmp.wNickName,
-						Sex = tmp.wSex,
-						BirthDate = tmp.wBirthDate,
-						AgentType = tmp.wAgentType,
-						AccountType = tmp.wAccountType,
-						Nationality = tmp.wNationality,
-						IDType = tmp.wIDType,
-						IDNo = tmp.wIDNo,
-						PassptExpiry = tmp.wPassptExpiry,
-						Lang1 = tmp.wLang1,
-						Email = tmp.wEmail,
-						SMS_Remark = tmp.wSMS_Remark,	
-						QQ = tmp.wQQ,
-						WeChat = tmp.wWeChat,	
-						Whatsapp = tmp.wWhatsapp,
-						Line = tmp.wLine,
-						ProvinceCode = tmp.wProvinceCode,
-						CityCode = tmp.wCityCode,
-						CountyCode = tmp.wCountyCode,
-						LoyaltyRating = tmp.wLoyaltyRating,
-						FundSourceRemark = tmp.wFundSourceRemark
+						wRefRID = tmp.wRefRID,
+						wAgentCodeIn = tmp.wAgentCodeIn,
+						wFeature = tmp.wFeature,
+						wAddress = tmp.wAddress,
+						wPostCode = tmp.wPostCode,
+						wAccountBook = tmp.wAccountBook,
+						wAccountBookRemark = tmp.wAccountBookRemark,
+						wCharacter = tmp.wCharacter,
+						wAgentExperience = tmp.wAgentExperience,
+						wCName = tmp.wCName,
+						wEName = tmp.wEName,
+						wNickName = tmp.wNickName,
+						wSex = tmp.wSex,
+						wBirthDate = tmp.wBirthDate,
+						wAgentType = tmp.wAgentType,
+						wAccountType = tmp.wAccountType,
+						wNationality = tmp.wNationality,
+						wIDType = tmp.wIDType,
+						wIDNo = tmp.wIDNo,
+						wPassptExpiry = tmp.wPassptExpiry,
+						wLang1 = tmp.wLang1,
+						wEmail = tmp.wEmail,
+						wSMS_Remark = tmp.wSMS_Remark,	
+						wQQ = tmp.wQQ,
+						wWeChat = tmp.wWeChat,	
+						wWhatsapp = tmp.wWhatsapp,
+						wLine = tmp.wLine,
+						wProvinceCode = tmp.wProvinceCode,
+						wCityCode = tmp.wCityCode,
+						wCountyCode = tmp.wCountyCode,
+						wLoyaltyRating = tmp.wLoyaltyRating,
+						wFundSourceRemark = tmp.wFundSourceRemark
 	            FROM
-	            	[SUNERP].[dbo].[AgentMDInfo] am
+	            	[dbo].[eAgentMDInfo] am
 	            INNER JOIN
 	            	#sDataSet_SetEAgentMDInfo tmp ON am.RowID = tmp.RowID
 				WHERE
@@ -274,40 +274,40 @@ GO
 	            SET
 	            	-- Can use dbo.fnGetAllFieldNameInTable('mCurrency','','N','N','Y','tmp') to get below string
 						RowID = tmp.RowID,
-						RefRID = tmp.wRefRID,
-						AgentCodeIn = tmp.wAgentCodeIn,
-						Feature = tmp.wFeature,
-						Address = tmp.wAddress,
-						PostCode = tmp.wPostCode,
-						AccountBook = tmp.wAccountBook,
-						AccountBookRemark = tmp.wAccountBookRemark,
-						Character = tmp.wCharacter,
-						AgentExperience = tmp.wAgentExperience,
-						CName = tmp.wCName,
-						EName = tmp.wEName,
-						NickName = tmp.wNickName,
-						Sex = tmp.wSex,
-						BirthDate = tmp.wBirthDate,
-						AgentType = tmp.wAgentType,
-						AccountType = tmp.wAccountType,
-						Nationality = tmp.wNationality,
-						IDType = tmp.wIDType,
-						IDNo = tmp.wIDNo,
-						PassptExpiry = tmp.wPassptExpiry,
-						Lang1 = tmp.wLang1,
-						Email = tmp.wEmail,
-						SMS_Remark = tmp.wSMS_Remark,	
-						QQ = tmp.wQQ,
-						WeChat = tmp.wWeChat,	
-						Whatsapp = tmp.wWhatsapp,
-						Line = tmp.wLine,
-						ProvinceCode = tmp.wProvinceCode,
-						CityCode = tmp.wCityCode,
-						CountyCode = tmp.wCountyCode,
-						LoyaltyRating = tmp.wLoyaltyRating,
-						FundSourceRemark = tmp.wFundSourceRemark
+						wRefRID = tmp.wRefRID,
+						wAgentCodeIn = tmp.wAgentCodeIn,
+						wFeature = tmp.wFeature,
+						wAddress = tmp.wAddress,
+						wPostCode = tmp.wPostCode,
+						wAccountBook = tmp.wAccountBook,
+						wAccountBookRemark = tmp.wAccountBookRemark,
+						wCharacter = tmp.wCharacter,
+						wAgentExperience = tmp.wAgentExperience,
+						wCName = tmp.wCName,
+						wEName = tmp.wEName,
+						wNickName = tmp.wNickName,
+						wSex = tmp.wSex,
+						wBirthDate = tmp.wBirthDate,
+						wAgentType = tmp.wAgentType,
+						wAccountType = tmp.wAccountType,
+						wNationality = tmp.wNationality,
+						wIDType = tmp.wIDType,
+						wIDNo = tmp.wIDNo,
+						wPassptExpiry = tmp.wPassptExpiry,
+						wLang1 = tmp.wLang1,
+						wEmail = tmp.wEmail,
+						wSMS_Remark = tmp.wSMS_Remark,	
+						wQQ = tmp.wQQ,
+						wWeChat = tmp.wWeChat,	
+						wWhatsapp = tmp.wWhatsapp,
+						wLine = tmp.wLine,
+						wProvinceCode = tmp.wProvinceCode,
+						wCityCode = tmp.wCityCode,
+						wCountyCode = tmp.wCountyCode,
+						wLoyaltyRating = tmp.wLoyaltyRating,
+						wFundSourceRemark = tmp.wFundSourceRemark
 	            FROM
-	            	[SUNERP].[dbo].[AgentMDInfo] am
+	            	[dbo].[eAgentMDInfo] am
 	            INNER JOIN
 	            	#sDataSet_SetEAgentMDInfo tmp ON am.RowID = tmp.RowID
 	        END

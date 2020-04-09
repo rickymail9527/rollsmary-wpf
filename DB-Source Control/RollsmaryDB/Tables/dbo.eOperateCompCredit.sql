@@ -1,22 +1,22 @@
 CREATE TABLE [dbo].[eOperateCompCredit]
 (
 [RowID] [bigint] NOT NULL,
-[wOperateCompRID] [bigint] NOT NULL CONSTRAINT [DF__eOperateCompCredit__wOperateCompRID] DEFAULT ((0)),
+[wOperateCompRID] [bigint] NOT NULL CONSTRAINT [DF__eOperateC__wOper__792A87C4] DEFAULT ((0)),
 [wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wDate] [date] NOT NULL,
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eOperateC__wCurD__6E2C3FB6] DEFAULT ([dbo].[fnUTC8Now]()),
-[wCredit] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eOperateCompCredit__wCredit] DEFAULT ((0)),
-[wCreditBal] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eOperateCompCredit__wCreditBal] DEFAULT ((0)),
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eOperateCompCredit__wStatus] DEFAULT (''),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eOperateC__wCurD__7A1EABFD] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCredit] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eOperateC__wCred__7B12D036] DEFAULT ((0)),
+[wCreditBal] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eOperateC__wCred__7C06F46F] DEFAULT ((0)),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eOperateC__wStat__7CFB18A8] DEFAULT (''),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFxRate] [numeric] (12, 6) NULL,
-[wCreditHKD] [numeric] (18, 4) NULL CONSTRAINT [DF__eOperateCompCredit__wCreditHKD] DEFAULT ((0)),
-[wCreditBalHKD] [numeric] (18, 4) NULL CONSTRAINT [DF__eOperateCompCredit__wCreditBalHKD] DEFAULT ((0)),
+[wCreditHKD] [numeric] (18, 4) NULL CONSTRAINT [DF__eOperateC__wCred__7DEF3CE1] DEFAULT ((0)),
+[wCreditBalHKD] [numeric] (18, 4) NULL CONSTRAINT [DF__eOperateC__wCred__7EE3611A] DEFAULT ((0)),
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eOperateC__wUpdD__6F2063EF] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eOperateC__wUpdD__7FD78553] DEFAULT ([dbo].[fnUTC8Now]()),
 [wRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wOperateTranRID] [bigint] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -90,7 +90,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[eOperateCompCredit] ADD CONSTRAINT [PK__eOperateCompCredit__RowID] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eOperateCompCredit] ADD CONSTRAINT [PK__eOperateCompCredit__RowID] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eOperateCompCredit_Status] ON [dbo].[eOperateCompCredit] ([wStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

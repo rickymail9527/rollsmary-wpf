@@ -1,33 +1,33 @@
 CREATE TABLE [dbo].[eTelebetTranDtl]
 (
 [RowID] [bigint] NOT NULL,
+[wTelebetTranRid] [bigint] NOT NULL,
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eTelebetT__wCurD__7CE86C14] DEFAULT ([dbo].[fnUTC8Now]()),
+[wType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eTelebetT__wAmou__7DDC904D] DEFAULT ((0)),
+[wSysStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eTelebetT__wSysS__7ED0B486] DEFAULT ('O=Open C=Close'),
+[wResponseStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wHoldRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eTelebetT__wHold__7FC4D8BF] DEFAULT (''),
+[wBPlayRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eTelebetT__wBPla__00B8FCF8] DEFAULT (''),
+[wUpdBy] [bigint] NOT NULL,
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eTelebetT__wUpdD__01AD2131] DEFAULT ([dbo].[fnUTC8Now]()),
 [wCompNo] [int] NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wCompNo] DEFAULT ((0)),
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wCageCodeIn] DEFAULT (''),
-[wTelebetTranRid] [bigint] NOT NULL,
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF_eTelebetTranlDtl_wCurDateTime] DEFAULT ([dbo].[fnUTC8Now]()),
-[wType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wAmount] DEFAULT ((0)),
+[wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wGuid] DEFAULT (''),
 [wAmount_C] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wAmount_C] DEFAULT ((0)),
 [wAmount_S] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wAmount_S] DEFAULT ((0)),
 [wAmount_I] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wAmount_I] DEFAULT ((0)),
 [wAmount_CI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wAmount_CI] DEFAULT ((0)),
 [wAmount_MI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wAmount_MI] DEFAULT ((0)),
-[wSysStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wSysStatus] DEFAULT ('O=Open C=Close'),
-[wResponseStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wHoldRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wHoldRefNo] DEFAULT (''),
-[wBPlayRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wBPlayRefNo] DEFAULT (''),
-[wIOUGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wIOURefNo] DEFAULT (''),
-[wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wGuid] DEFAULT (''),
-[wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]()),
 [wAgentTotCustCurTableBal_HKD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wAgentTotCustCurTableBal] DEFAULT ((0)),
-[wAgentTotCustCurTableBal_CNY] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wAgentTotCustCurTableBal_CNY] DEFAULT ((0)),
-[wAgentTotCustCurTableBal_PHP] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wAgentTotCustCurTableBal_PHP] DEFAULT ((0)),
 [wWithdrawal_Capital] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wWithdrawalCapital] DEFAULT ((0)),
 [wWithdrawal_Win] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wWithdrawalWin] DEFAULT ((0)),
 [wRefRid] [bigint] NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wRefRid] DEFAULT ((0)),
-[wCustCurTableBal] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wCustCurTableBal] DEFAULT ((0))
-) ON [PRIMARY]
+[wCustCurTableBal] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wCustCurTableBal] DEFAULT ((0)),
+[wAgentTotCustCurTableBal_CNY] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wAgentTotCustCurTableBal_CNY] DEFAULT ((0)),
+[wAgentTotCustCurTableBal_PHP] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wAgentTotCustCurTableBal_PHP] DEFAULT ((0)),
+[wIOUGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eTelebetTranDtl_wIOURefNo] DEFAULT ('')
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -100,7 +100,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eTelebetTranDtl] ADD CONSTRAINT [PK_eTelebetTranDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eTelebetTranDtl] ADD CONSTRAINT [PK_eTelebetTranDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eTelebetTranDtl05] ON [dbo].[eTelebetTranDtl] ([wBPlayRefNo]) INCLUDE ([wTelebetTranRid]) ON [OLTP_IFG]
 GO
@@ -111,12 +111,4 @@ GO
 CREATE NONCLUSTERED INDEX [PI_eTelebetTranDtl04] ON [dbo].[eTelebetTranDtl] ([wTelebetTranRid], [wType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eTelebetTranDtl03] ON [dbo].[eTelebetTranDtl] ([wType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Table Balance', 'SCHEMA', N'dbo', 'TABLE', N'eTelebetTranDtl', 'COLUMN', N'wCustCurTableBal'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'"資金存入" = ''FUNG_IN''
-"資金提取" = ''FUNG_OUT''
-"轉碼交收" = ''ROLLING''
-"離場" = ''PLAY_EXIT''
-"交易" = ''EXCHANGE''', 'SCHEMA', N'dbo', 'TABLE', N'eTelebetTranDtl', 'COLUMN', N'wType'
 GO

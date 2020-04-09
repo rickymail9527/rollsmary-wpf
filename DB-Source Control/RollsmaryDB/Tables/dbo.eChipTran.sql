@@ -1,43 +1,43 @@
 CREATE TABLE [dbo].[eChipTran]
 (
 [RowID] [bigint] NOT NULL,
-[wCompNo] [int] NOT NULL CONSTRAINT [DF__eChipTran__wComp__5614BF03] DEFAULT ((0)),
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__eChipTran__wComp__7D3022D2] DEFAULT ((0)),
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wCage__37D1C5B3] DEFAULT (''),
 [wDate] [date] NOT NULL,
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eChipTran__wCurD__35E7E693] DEFAULT ([dbo].[fnUTC8Now]()),
-[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wShif__57FD0775] DEFAULT (''),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eChipTran__wCurD__7F186B44] DEFAULT ([dbo].[fnUTC8Now]()),
+[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wShif__000C8F7D] DEFAULT (''),
 [wOrgDate] [datetime2] NOT NULL,
-[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wCoun__58F12BAE] DEFAULT (''),
-[wTranType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wTran__59E54FE7] DEFAULT (''),
-[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wAgen__5AD97420] DEFAULT (''),
-[wDepositor] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eChipTran__wDepo__5BCD9859] DEFAULT (''),
+[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wCoun__0100B3B6] DEFAULT (''),
+[wTranType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wTran__01F4D7EF] DEFAULT (''),
+[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wAgen__02E8FC28] DEFAULT (''),
+[wDepositor] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eChipTran__wDepo__03DD2061] DEFAULT (''),
 [wRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wChip__5CC1BC92] DEFAULT (''),
-[wCashChip] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eChipTran__wCash__5DB5E0CB] DEFAULT ((0)),
-[wNNChip] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eChipTran__wNNCh__5EAA0504] DEFAULT ((0)),
-[wCashChip_ToNew] [numeric] (18, 4) NULL CONSTRAINT [DF__eChipTran__wCash__5F9E293D] DEFAULT ((0)),
-[wNNChip_ToNew] [numeric] (18, 4) NULL CONSTRAINT [DF__eChipTran__wNNCh__60924D76] DEFAULT ((0)),
-[wStoreType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eChipTran__wStor__618671AF] DEFAULT (''),
-[wType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eChipTran__wType__627A95E8] DEFAULT (''),
+[wChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wChip__04D1449A] DEFAULT (''),
+[wCashChip] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eChipTran__wCash__05C568D3] DEFAULT ((0)),
+[wNNChip] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eChipTran__wNNCh__06B98D0C] DEFAULT ((0)),
+[wCashChip_ToNew] [numeric] (18, 4) NULL CONSTRAINT [DF__eChipTran__wCash__07ADB145] DEFAULT ((0)),
+[wNNChip_ToNew] [numeric] (18, 4) NULL CONSTRAINT [DF__eChipTran__wNNCh__08A1D57E] DEFAULT ((0)),
+[wStoreType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eChipTran__wStor__0995F9B7] DEFAULT (''),
+[wType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eChipTran__wType__0A8A1DF0] DEFAULT (''),
 [wSysRemark] [nvarchar] (1500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wRemark] [nvarchar] (1500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eChipTran__wRema__636EBA21] DEFAULT (''),
+[wRemark] [nvarchar] (1500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eChipTran__wRema__0B7E4229] DEFAULT (''),
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wLastSettleDate] [date] NULL,
-[wTotSetAmt_Cash] [numeric] (18, 4) NULL CONSTRAINT [DF_eChipTran_wTotSetAmt] DEFAULT ((0)),
-[wTotSetAmt_NN] [numeric] (18, 4) NULL CONSTRAINT [DF__eChipTran__wTotS__65570293] DEFAULT ((0)),
+[wTotSetAmt_Cash] [numeric] (18, 4) NULL CONSTRAINT [DF__eChipTran__wTotS__0C726662] DEFAULT ((0)),
+[wTotSetAmt_NN] [numeric] (18, 4) NULL CONSTRAINT [DF__eChipTran__wTotS__0D668A9B] DEFAULT ((0)),
 [wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wPrtPage] [int] NULL CONSTRAINT [DF__eChipTran__wPrtP__664B26CC] DEFAULT ((0)),
-[wPrtRow] [int] NULL CONSTRAINT [DF__eChipTran__wPrtR__673F4B05] DEFAULT ((0)),
+[wPrtPage] [int] NULL CONSTRAINT [DF__eChipTran__wPrtP__0E5AAED4] DEFAULT ((0)),
+[wPrtRow] [int] NULL CONSTRAINT [DF__eChipTran__wPrtR__0F4ED30D] DEFAULT ((0)),
 [wLinkRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eChipTran__wUpdD__36DC0ACC] DEFAULT ([dbo].[fnUTC8Now]()),
-[wGrpTotAmt_Cash] [numeric] (18, 4) NULL CONSTRAINT [DF__eChipTran__wGrpT__68336F3E] DEFAULT ((0)),
-[wIsInternal] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wIsIn__69279377] DEFAULT ('N'),
-[wIsInterest] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wIsIn__6A1BB7B0] DEFAULT ('N'),
-[wInterestYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eChipTran__wInte__6B0FDBE9] DEFAULT (''),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eChipTran__wUpdD__1042F746] DEFAULT ([dbo].[fnUTC8Now]()),
+[wGrpTotAmt_Cash] [numeric] (18, 4) NULL CONSTRAINT [DF__eChipTran__wGrpT__11371B7F] DEFAULT ((0)),
+[wIsInternal] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wIsIn__122B3FB8] DEFAULT ('N'),
+[wIsInterest] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wIsIn__131F63F1] DEFAULT ('N'),
+[wInterestYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eChipTran__wInte__1413882A] DEFAULT (''),
 [wAuthBy] [bigint] NULL,
-[wIOURefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eChipTran__wIOUR__6C040022] DEFAULT (''),
+[wIOURefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eChipTran__wIOUR__1507AC63] DEFAULT (''),
 [wGuidType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCustomerRid] [bigint] NULL,
 [wSettleInstantTranNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -45,7 +45,7 @@ CREATE TABLE [dbo].[eChipTran]
 [wFxRate] [numeric] (12, 6) NULL,
 [wMonthlyRowID] [bigint] NULL,
 [wToken] [varchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wIsTransfer] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wIsTr__6CF8245B] DEFAULT ('N'),
+[wIsTransfer] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eChipTran__wIsTr__15FBD09C] DEFAULT ('N'),
 [wLocGrpTotAmt_Cash] [numeric] (18, 4) NULL,
 [wTotAmt_Store] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__eChipTran__wTotA__220D6D1D] DEFAULT ((0)),
 [wGrpTotAmt_Store] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__eChipTran__wGrpT__23019156] DEFAULT ((0)),
@@ -54,7 +54,11 @@ CREATE TABLE [dbo].[eChipTran]
 [wGrpTotAmt_Win] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__eChipTran__wGrpT__26D2223A] DEFAULT ((0)),
 [wLocTotAmt_Win] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__eChipTran__wLocT__27C64673] DEFAULT ((0)),
 [wLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
+WITH
+(
+DATA_COMPRESSION = PAGE
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -394,19 +398,19 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eChipTran] ADD CONSTRAINT [PK__eChipTra__FFEE7450815EAF5F] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+ALTER TABLE [dbo].[eChipTran] ADD CONSTRAINT [PK__eChipTra__FFEE7450AF5899B4] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eChipTran02] ON [dbo].[eChipTran] ([wAgentCodeIn]) INCLUDE ([RowID]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eChipTran02] ON [dbo].[eChipTran] ([wAgentCodeIn]) INCLUDE ([RowID]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eChipTran05] ON [dbo].[eChipTran] ([wAgentCodeIn], [wSettleInstantTranNo]) INCLUDE ([wCashChip], [wCompNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eChipTran05] ON [dbo].[eChipTran] ([wAgentCodeIn], [wSettleInstantTranNo]) INCLUDE ([wCashChip], [wCompNo]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO
-CREATE CLUSTERED INDEX [PI_eChipTran01] ON [dbo].[eChipTran] ([wCompNo]) ON [PRIMARY]
+CREATE CLUSTERED INDEX [PI_eChipTran01] ON [dbo].[eChipTran] ([wCompNo]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [eChipTran_idx] ON [dbo].[eChipTran] ([wCompNo], [wCageCodeIn], [wType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eChipTran07] ON [dbo].[eChipTran] ([wCompNo], [wTranType], [wType], [wStatus]) INCLUDE ([wAgentCodeIn], [wCashChip], [wCurrCode], [wNNChip], [wTotSetAmt_Cash], [wTotSetAmt_NN]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eChipTran04] ON [dbo].[eChipTran] ([wCurDateTime]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eChipTran04] ON [dbo].[eChipTran] ([wCurDateTime]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eChipTran06] ON [dbo].[eChipTran] ([wDate]) INCLUDE ([wAgentCodeIn], [wCashChip], [wCompNo], [wCurDateTime], [wCustomerRid], [wNNChip], [wRemark], [wShift], [wTranType], [wType], [wUpdBy]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
@@ -415,16 +419,4 @@ GO
 CREATE NONCLUSTERED INDEX [PI_eChipTran10] ON [dbo].[eChipTran] ([wRefNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eChipTran08] ON [dbo].[eChipTran] ([wType], [wCompNo], [wCageCodeIn], [wCounter], [wCurrCode], [wStoreType], [wTranType]) INCLUDE ([wAgentCodeIn], [wCashChip]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'集團結存 Store C', 'SCHEMA', N'dbo', 'TABLE', N'eChipTran', 'COLUMN', N'wGrpTotAmt_Store'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'集團結存 Win', 'SCHEMA', N'dbo', 'TABLE', N'eChipTran', 'COLUMN', N'wGrpTotAmt_Win'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'地區結存 Store C', 'SCHEMA', N'dbo', 'TABLE', N'eChipTran', 'COLUMN', N'wLocTotAmt_Store'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'地區結存 Win', 'SCHEMA', N'dbo', 'TABLE', N'eChipTran', 'COLUMN', N'wLocTotAmt_Win'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'本廳結存 Store C', 'SCHEMA', N'dbo', 'TABLE', N'eChipTran', 'COLUMN', N'wTotAmt_Store'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'本廳結存 Win', 'SCHEMA', N'dbo', 'TABLE', N'eChipTran', 'COLUMN', N'wTotAmt_Win'
 GO

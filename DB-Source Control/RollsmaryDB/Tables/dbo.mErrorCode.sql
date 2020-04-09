@@ -12,5 +12,3 @@ CREATE TABLE [dbo].[mErrorCode]
 GO
 ALTER TABLE [dbo].[mErrorCode] ADD CONSTRAINT [PK_mErrorCode] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'1 | 0000 | 000 == wType | wGroup | wCode ', 'SCHEMA', N'dbo', 'TABLE', N'mErrorCode', 'COLUMN', N'wErrCode'
-GO

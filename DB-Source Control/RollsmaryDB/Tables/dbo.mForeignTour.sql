@@ -11,10 +11,10 @@ CREATE TABLE [dbo].[mForeignTour]
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wRemark] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mForeignT__wUpdD__13E7D44A] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mForeignT__wUpdD__1C5EB568] DEFAULT ([dbo].[fnUTC8Now]()),
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wTerminatedDateTime] [datetime2] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mForeignTour] ADD CONSTRAINT [PK_mForeignTour] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mForeignTour] ADD CONSTRAINT [PK_mForeignTour] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

@@ -41,3 +41,5 @@ END
 
 
 GO
+GRANT EXECUTE ON  [util].[CheckRollsMaryVersion] TO [ITUserSU]
+GO

@@ -8,14 +8,12 @@ CREATE TABLE [dbo].[PitTran]
 [PitYear] [varchar] (4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_Year] DEFAULT (''),
 [PitMonth] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_Month] DEFAULT (''),
 [CheckInDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTran_CheckInDT] DEFAULT ([dbo].[fnUTC8Now]()),
-[CheckOutPitDate] [date] NULL,
 [CheckOutDT] [datetime2] NULL,
 [AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_AgentCodeIn] DEFAULT (''),
 [PitAuthType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_PitAuthType] DEFAULT (''),
 [AgentType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_AgentType] DEFAULT (''),
 [MDAgentType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_MDAgentType] DEFAULT (''),
 [RollTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_RollTranNo] DEFAULT (''),
-[RollTranSection] [int] NOT NULL CONSTRAINT [DF_PitTran_RollTranSection] DEFAULT ((0)),
 [AgentStaffName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_AgentStaffName] DEFAULT (''),
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_CurrCode] DEFAULT (''),
 [ChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_ChipCode] DEFAULT (''),
@@ -25,12 +23,14 @@ CREATE TABLE [dbo].[PitTran]
 [RouteUsrID] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_RouteUsrID] DEFAULT (''),
 [Remark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_Remark] DEFAULT (''),
 [SMSRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_SMSRemark] DEFAULT (''),
-[AdmissionID] [bigint] NOT NULL CONSTRAINT [DF_PitTran_AdmissionID] DEFAULT ((0)),
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_Status] DEFAULT ('A'),
-[IsNextShiftCheckIn] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsNextShiftCheckIn] DEFAULT ('N'),
-[IsNextShiftCheckOut] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsNextShiftCheckOut] DEFAULT ('N'),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTran_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTran_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[AdmissionID] [bigint] NOT NULL CONSTRAINT [DF_PitTran_AdmissionID] DEFAULT ((0)),
+[CheckOutPitDate] [date] NULL,
+[IsNextShiftCheckIn] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsNextShiftCheckIn] DEFAULT ('N'),
+[IsNextShiftCheckOut] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsNextShiftCheckOut] DEFAULT ('N'),
+[RollTranSection] [int] NOT NULL CONSTRAINT [DF_PitTran_RollTranSection] DEFAULT ((0)),
 [IsEnableContact] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsEnableContact] DEFAULT ('N'),
 [ContactType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_ContactType] DEFAULT ('')
 ) ON [OLTP_DFG]
@@ -39,6 +39,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE TRIGGER [dbo].[trePitTran] ON [dbo].[PitTran]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -105,6 +106,7 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
 ALTER TABLE [dbo].[PitTran] ADD CONSTRAINT [PK_PitTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
@@ -116,35 +118,7 @@ CREATE NONCLUSTERED INDEX [PitTran_idx06] ON [dbo].[PitTran] ([CompNo], [CageCod
 GO
 CREATE NONCLUSTERED INDEX [PitTran_idx01] ON [dbo].[PitTran] ([CompNo], [CageCodeIn], [CheckInDT], [AgentCodeIn]) INCLUDE ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PitTran_idx04] ON [dbo].[PitTran] ([PitDate]) INCLUDE ([CageCodeIn], [CompNo], [RecStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTran_idx04] ON [dbo].[PitTran] ([PitDate]) INCLUDE ([CageCodeIn], [CompNo], [RecStatus]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PitTran_idx03] ON [dbo].[PitTran] ([RollTranNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'交易人姓名', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'AgentStaffName'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'入場日期', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'CheckInDT'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'離場時間', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'CheckOutDT'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'CompNo 公司編號', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'CompNo'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'是否下一更客人 ... 
-Y : 下一更客人 (當前更期會顯示) / N : 本更客人', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'IsNextShiftCheckIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'是否下一更離場 ... 
-Y : 下一更離場 (需要再填寫上下數) / N : 本更客人', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'IsNextShiftCheckOut'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'營運種類', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'OperateType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'在場授權人
-無 - NONE
-伙記 - AUTH
-戶主 - OWNER
-幕老 - BOSS', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'PitAuthType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'P - Pending 未有轉碼卡入場 / A - 入場 / T - 已離場', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'RecStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'路扯用戶ID', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'RouteUsrID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'PitTranRowID', 'SCHEMA', N'dbo', 'TABLE', N'PitTran', 'COLUMN', N'RowID'
+CREATE NONCLUSTERED INDEX [PitTran_idx03] ON [dbo].[PitTran] ([RollTranNo]) ON [OLTP_DFG]
 GO

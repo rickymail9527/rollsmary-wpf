@@ -494,9 +494,9 @@ BEGIN
 				SELECT RowID, wTranType, wAmount, wAgentCodeIn, wDate, wShift, wCompNo, wCageCodeIn, wCurrCode  
 				FROM arch.vwIOUTran AS vit WITH (NOLOCK)
 		     )
-			SELECT @sIOU = ISNULL(ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO','PO') THEN 1 ELSE -1 END) * wAmount),0) / 10000, 0)
+			SELECT @sIOU = ISNULL(ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO') THEN 1 ELSE -1 END) * wAmount),0) / 10000, 0)
 					FROM cteAllIOUTran iou inner join mAgent ag on iou.wAgentCodeIn = ag.wAgentCodeIn 
-					WHERE (wTranType in ('SO', 'SR', 'IO','PO','IR', 'CIO', 'CIR','PR'))
+					WHERE (wTranType in ('SO', 'SR', 'IO', 'IR', 'CIO', 'CIR'))
 					And (wDate<@pDate Or 
 						(wDate=@pDate And wShift<=@pShift))
 					And (@sLineGrp='' OR ag.wLineGrp=@sLineGrp Or ag.wViewGrp=@sLineGrp) 
@@ -607,9 +607,9 @@ BEGIN
 				UNION ALL
 				SELECT RowID, wTranType, wAmount, wAgentCodeIn, wDate, wShift, wCompNo, wCageCodeIn, wCurrCode FROM arch.vwIOUTran AS vit WITH (NOLOCK)
 		     )
-			SELECT @sIOU = ISNULL(ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO','PO') THEN 1 ELSE -1 END) * wAmount),0) / 10000, 0)
+			SELECT @sIOU = ISNULL(ISNULL(SUM((CASE WHEN wTranType in ('SO','IO','CIO') THEN 1 ELSE -1 END) * wAmount),0) / 10000, 0)
 					FROM cteAllIOUTran iou inner join mAgent ag WITH (NOLOCK) on iou.wAgentCodeIn = ag.wAgentCodeIn 
-					WHERE (wTranType in ('SO', 'SR', 'IO', 'PO','IR', 'CIO', 'CIR','PR'))
+					WHERE (wTranType in ('SO', 'SR', 'IO', 'IR', 'CIO', 'CIR'))
 					And (wDate<@pDate Or 
 						(wDate=@pDate And wShift<=@pShift))
 					And (@sLineGrp='' OR ag.wLineGrp=@sLineGrp OR ag.wViewGrp=@sLineGrp) AND iou.wCompNo=@pCompNo AND iou.wCageCodeIn =@pCageCodeIn 

@@ -13,5 +13,3 @@ CREATE TABLE [dbo].[mCompanyCoverage]
 GO
 ALTER TABLE [dbo].[mCompanyCoverage] ADD CONSTRAINT [PK_mCompanyCoverage] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'', 'SCHEMA', N'dbo', 'TABLE', N'mCompanyCoverage', 'COLUMN', N'wRadius'
-GO

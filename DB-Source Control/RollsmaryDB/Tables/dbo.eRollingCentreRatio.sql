@@ -6,9 +6,9 @@ CREATE TABLE [dbo].[eRollingCentreRatio]
 [wRollKey] [numeric] (18, 4) NOT NULL,
 [wRatio] [numeric] (18, 4) NOT NULL,
 [wRollKeyReal] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eRollingCentreRatio_wRollKeyReal] DEFAULT ((0))
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eRollingCentreRatio] ADD CONSTRAINT [eRollingCentreRatio_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eRollingCentreRatio] ADD CONSTRAINT [eRollingCentreRatio_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eRollingCentreRatio01] ON [dbo].[eRollingCentreRatio] ([wBatchGuid]) INCLUDE ([wRatio], [wRollKey], [wRollTypeCode]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eRollingCentreRatio01] ON [dbo].[eRollingCentreRatio] ([wBatchGuid]) INCLUDE ([wRatio], [wRollKey], [wRollTypeCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

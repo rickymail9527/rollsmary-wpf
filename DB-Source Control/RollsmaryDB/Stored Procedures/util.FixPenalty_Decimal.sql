@@ -3,7 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 
-
 /****68- mTable ****/
 CREATE PROCEDURE [util].[FixPenalty_Decimal]
 (

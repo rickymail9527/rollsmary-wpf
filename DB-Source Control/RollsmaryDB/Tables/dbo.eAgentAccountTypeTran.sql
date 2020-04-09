@@ -10,17 +10,17 @@ CREATE TABLE [dbo].[eAgentAccountTypeTran]
 [wAccountTypeToNum] [int] NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF_Now] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eAgentAcc__wUpdD__033E01E3] DEFAULT ([dbo].[fnUTC8Now]()),
 [wValidDate] [date] NULL,
-[wRolling] [numeric] (22, 4) NULL CONSTRAINT [DF__eAgentAcc__wRoll__2D47B39A] DEFAULT ((0)),
+[wRolling] [numeric] (22, 4) NULL CONSTRAINT [DF__eAgentAcc__wRoll__0432261C] DEFAULT ((0)),
 [wCompNo] [int] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
 )
 GO
-ALTER TABLE [dbo].[eAgentAccountTypeTran] ADD CONSTRAINT [PK__eAgentAccountTypeTran] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+ALTER TABLE [dbo].[eAgentAccountTypeTran] ADD CONSTRAINT [PK__eAgentAccountTypeTran] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI__eAgentAccountTypeTran03] ON [dbo].[eAgentAccountTypeTran] ([wBatchNo], [wAgentCodeIn]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO

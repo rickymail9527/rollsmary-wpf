@@ -756,7 +756,7 @@ AS
                         SUM(iou.wAmountHKD - iou.wTotSetAmtHKD) AS wIOUAmt
                 FROM    dbo.eIOUTran iou
                         INNER JOIN #sSettleTranAgentLst estl ON iou.wAgentCodeIn = estl.wAgentCodeIn
-                WHERE   iou.wTranType IN ( 'IO', 'SO', 'CIO','PO' )
+                WHERE   iou.wTranType IN ( 'IO', 'SO', 'CIO' )--'PO' 暫時不上， 因爲只是上OP#37398
                         AND iou.wStatus = 'O'
                 GROUP BY iou.wAgentCodeIn;
 

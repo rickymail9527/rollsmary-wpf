@@ -5,13 +5,6 @@ GO
 CREATE FUNCTION [dbo].[fnGetCommRate_Settlement] (
     /*
 		Select * from [dbo].[fnGetCommRate_Settlement](0, '201703', '1000010180', '', '', 'N', 'N')	
-
-	***要1齊改的SP***
-	***
-	[dbo].[fnGetCommRate_Settlement]  係1樣, 要1齊改（沒有特批佣金差額)
-	[spq].[GetCommRateV2_Settlement] 系1樣，要1齊改 (有特批佣金差額)
-	[spq].[GetCommRateV2_ByAgentList] 系1樣，要1齊改 (有特批佣金差額，用於查某些Agent)
-	***
 	*/
     @pCompNo		INT,
 	@pCageCodeIn VARCHAR(14),

@@ -68,3 +68,5 @@ BEGIN
 
 END
 GO
+GRANT EXECUTE ON  [apiGet].[CEN_GetIOUResync] TO [ITUserSU]
+GO

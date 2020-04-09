@@ -11,7 +11,7 @@ CREATE TABLE [dbo].[mAgentContract]
 [wCrtDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mAgentContract] ADD CONSTRAINT [PK_mAgentContract] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mAgentContract] ADD CONSTRAINT [PK_mAgentContract] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

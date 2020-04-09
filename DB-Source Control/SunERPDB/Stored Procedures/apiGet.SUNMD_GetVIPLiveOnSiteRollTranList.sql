@@ -159,33 +159,14 @@ BEGIN
 		--		)
 		GROUP BY rd.wTranNo
 		),
-	 ctePitTranCapitalAmt
-    AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Capital'
-		AND ptc.RecStatus ='A'
-		GROUP BY ptc.PitTranRID
-        ),
-	ctePitTranLevelAmt 
-	AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Leave'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-        ),
 	cteWinLossSum
 	AS (
 		SELECT pt.RollTranNo As wRollTranNo,
-			SUM((ISNULL(ptl.LeaveAmt,0)-ISNULL(ptc.CapitalAmt,0)) * pt.FxRate) AS wWinLoss
+			SUM(ptr.WinLoss * pt.FxRate) AS wWinLoss
 		FROM #sRollTran rt
 		INNER JOIN PitTran pt
 		ON rt.wTranNo = pt.RollTranNo
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-		LEFT JOIN ctePitTranCapitalAmt ptc ON ptc.PitTranRID = pt.RowID
-		LEFT JOIN ctePitTranLevelAmt ptl ON ptl.LeaveAmt = pt.RowID
-		WHERE pt.RecStatus <> 'D'
 		GROUP BY pt.RollTranNo
 		),
 	cteTouch 

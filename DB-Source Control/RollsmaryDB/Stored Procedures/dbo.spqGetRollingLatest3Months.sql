@@ -170,7 +170,7 @@ BEGIN
 				mSettlePeriod sp ON iou.wPeriodCodeIn = sp.wPeriodCodeIn
 			WHERE
 				iou.wIOUType = 'IOU'
-				AND iou.wTranType IN ('SR','IR','CIR','PR')
+				AND iou.wTranType IN ('SR','IR','CIR')
 			GROUP BY 
         		sp.wYear, sp.wMonth
 
@@ -222,7 +222,6 @@ BEGIN
 		DROP TABLE #sTblAgentCodeIn
 
 END
-
 
 
 

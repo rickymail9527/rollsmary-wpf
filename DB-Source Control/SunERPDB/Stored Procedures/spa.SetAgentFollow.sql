@@ -26,7 +26,7 @@ AS
                 @sRecordCount    INT          = 0 ,
                 @sRuningIndex    INT          = 1 ,
                 @sRowID          BIGINT       = 0 ,
-                @sNow            DATETIME2(7) = GETDATE();
+                @sNow            DATETIME2(7) = dbo.fnUTC8Now();
 
         DECLARE @vAgentFollow_DataSet TABLE(
             RowNum          INT,
@@ -205,7 +205,7 @@ AS
                 ELSE
                     SET @pErrMsg = @sCatchErrorMessage;
 			END;
-			
+
             IF @sBeginTranCount = 0 AND @xstate <> 0
             BEGIN
                 ROLLBACK;
@@ -214,5 +214,4 @@ AS
             EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
     END;
-
 GO

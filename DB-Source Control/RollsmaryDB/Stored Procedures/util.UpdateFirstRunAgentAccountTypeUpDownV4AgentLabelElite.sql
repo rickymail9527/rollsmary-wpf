@@ -2,25 +2,34 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROC [util].[UpdateFirstRunAgentAccountTypeUpDownV4AgentLabelElite](
 /*
-說明：按照BatchNo，更新eAgentAccountTypeTranV2.wAgentLabelElite 字段
-      2019-11-28 用回原先 [spq].[GetAgentTypeLabelElite]
+  Remark, 更新2019-10-31新會籍wAgentLabelElite, 按照BatchNo，更新eAgentAccountTypeTranV2.wAgentLabelElite 字段
+2019-10-31_16:44:31 Update 
+
+
 EXEC [util].[UpdateFirstRunAgentAccountTypeUpDownV4AgentLabelElite] 1522,1
+EXEC [util].[UpdateFirstRunAgentAccountTypeUpDownV4AgentLabelElite] 4175 ,0
 */
     @pBatchNo INT,
 	@pTestMode INT = 0	-- 0:commit, 1: Test,
 )
 AS
 BEGIN
-SET NOCOUNT ON;
+	SET NOCOUNT ON;
      
+	 DECLARE	@sBeginTranCount INT = 0
+
 	CREATE TABLE #UpdateAccountTypeLabel
 	(
 		wAgentCodeIn VARCHAR(14)
-		,wLabelCode VARCHAR(30)
-		,wSeqNo INT
-		,wLabelTitle NVARCHAR(100)
+		,wLabel VARCHAR(30)
+		,wSeq INT
+		,wColorA VARCHAR(20)
+		,wColorB VARCHAR(20)
+		,wTitle NVARCHAR(100)
+		,wTextColor VARCHAR(20)
 	)
 
 	CREATE TABLE #UpdateAccountTypeLabelText
@@ -33,30 +42,36 @@ SET NOCOUNT ON;
 	SELECT @pAgentList=(SELECT DISTINCT wAgentCodeIn FROM Rollsmary.dbo.eAgentAccountTypeTranV2 AS eaattv  WHERE eaattv.wBatchNo = @pBatchNo FOR JSON PATH);
 
 	INSERT INTO #UpdateAccountTypeLabel
-	EXEC Rollsmary.[spq].[GetAgentTypeLabelElite] @pAgentList
+	EXEC Rollsmary.[spq].[GetAgentLabelEliteByAgentList] @pAgentList
 
-	INSERT INTO #UpdateAccountTypeLabelText
-	SELECT atl.wAgentCodeIn, wAgentLabelElite = CONVERT(NVARCHAR(200),(SELECT CONVERT(VARCHAR, wSeqNo) + '.' + wLabelTitle + ' ' FROM #UpdateAccountTypeLabel WHERE wAgentCodeIn = atl.wAgentCodeIn ORDER BY wSeqNo FOR XML PATH(''))) 
-	FROM #UpdateAccountTypeLabel  atl
-	GROUP BY wAgentCodeIn
+	INSERT INTO #UpdateAccountTypeLabelText(wAgentCodeIn,wAgentLabelElite)
+		SELECT atl.wAgentCodeIn, 
+			   wAgentLabelElite = STRING_AGG(CONVERT(NVARCHAR(200), CONVERT(VARCHAR, atl.wSeq) + '.' + atl.wTitle + ' ') ,'') WITHIN GROUP(ORDER BY atl.wSeq) 
+		FROM #UpdateAccountTypeLabel  atl
+		GROUP BY wAgentCodeIn
 
+	SET @sBeginTranCount = @@trancount;
 	BEGIN TRY
-		BEGIN TRAN
+		IF @sBeginTranCount = 0 BEGIN
+			BEGIN TRAN
+		END
 		UPDATE Rollsmary.dbo.eAgentAccountTypeTranV2 SET wAgentLabelElite = att.wAgentLabelElite 
 		FROM Rollsmary.dbo.eAgentAccountTypeTranV2 at
 		INNER JOIN #UpdateAccountTypeLabelText att ON at.wAgentCodeIn = att.wAgentCodeIn AND at.wBatchNo = @pBatchNo
 
-		IF @pTestMode =1 BEGIN
+		IF @pTestMode = 1 BEGIN
 		    SELECT * FROM #UpdateAccountTypeLabelText
 
 			SELECT at.* FROM Rollsmary.dbo.eAgentAccountTypeTranV2 at 
 			INNER JOIN #UpdateAccountTypeLabelText att ON at.wAgentCodeIn = att.wAgentCodeIn AND at.wBatchNo = @pBatchNo
 		END
 
-		IF @pTestMode = 1
-			ROLLBACK;
-		ELSE
-			COMMIT;
+		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
+			IF @pTestMode = 1
+				ROLLBACK;
+			ELSE
+				COMMIT;
+		END
 	END TRY
 	BEGIN CATCH
 	  ROLLBACK;

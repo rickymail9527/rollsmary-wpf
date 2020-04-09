@@ -7,7 +7,7 @@ GO
 
 
 /*ON ces.wCompNo = c.wCompNo*/
-CREATE VIEW [dbo].[vwLicense]
+CREATE View [dbo].[vwLicense]
 AS
 SELECT l.RowID
       ,l.wCompNo
@@ -24,8 +24,6 @@ SELECT l.RowID
   FROM [dbo].[mLicense] AS l
 	LEFT OUTER JOIN
                          mCompany AS c ON l.wCompNo = c.wCompNo
-
-
 
 
 

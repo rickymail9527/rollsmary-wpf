@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [test].[DailyAgentAccountTypeUpDown]
     @pAgentCodeIn VARCHAR(14) = '',
     @pCompNo INT = 0,
@@ -52,6 +51,7 @@ AS
 		  @sBDStaff NVARCHAR(400),
 		  @sBDTel NVARCHAR(400),
 		  @sBDMainOfficeEmail NVARCHAR(400),
+		  @sURLBTM NVARCHAR(400),
 		  @sUpdDt DATETIME2;
 
         
@@ -82,7 +82,13 @@ AS
 		  mSysTable
 	   WHERE
 		  wItemCode = 'Email_BD_MainOffice';
-
+	   SELECT
+		  @sURLBTM = wValue
+	   FROM
+		  mSysTable
+	   WHERE
+		  wItemCode = 'URL_BTM_AGENT_ACCOUNT_TYPE';
+    
 	   SELECT
 		  @sRoomId = wRoomId
 	   FROM
@@ -112,6 +118,7 @@ AS
 		  mSysTable
 	   WHERE
 		  wItemCode = 'SMS_PROVIDER_URL';
+
 
 	   SET @sBillion = 100000000;
 	   SET @s10k = 10000.0;
@@ -169,6 +176,7 @@ AS
 		  (
 		    wAgentCodeIn VARCHAR(14)
 		  );
+
     
     -- 戶口離場, 只檢視該戶口全線的升降
 	   IF ISNULL(@pAgentCodeIn, '') != ''
@@ -188,13 +196,13 @@ AS
 					   wAgentCodeIn
 				    FROM
 					   mAgentLevel al WITH ( NOLOCK )
-				    WHERE
-					   al.wExpireYearMth = ''
+				    WHERE					　　
+					   al.wExpireYearMth = ''				
 					   AND ( ISNULL(@sTopAgentCodeIn, '') = ''
 						    OR al.wLvlAgentCodeIn = @sTopAgentCodeIn )
 				    GROUP BY
 					   al.wAgentCodeIn;
-            
+
 			 INSERT  INTO #sFilterAgent
 				    ( wAgentCodeIn )
 				    SELECT
@@ -227,67 +235,57 @@ AS
 	   GROUP BY
 		  cl.wLineGrp;
 
-	   -- Exclude ViewGrp (ZCD) [OP#5445]
+	   -- Exclude ViewGrp (ZCD)
 	   SELECT
 		  'ZCD' AS wViewGrp
 	   INTO
 		  #sOtherViewGrp;
 
-		----------------------------------------
-		WITH cteRollTranDtl AS (
-			SELECT rtd.wTranNo,
-					rtd.wAgentCodeIn,
-					rtd.wYear,
-					wRolling = CASE WHEN CONCAT(wYear, wMonth) = @sCurYearMth THEN rtd.wRolling
-						ELSE 0
-					END * rtd.wFxRate * rtd.wFxRateChip,
-					wLastMthRolling = CASE WHEN CONCAT(wYear, wMonth) = @sLastYearMth THEN rtd.wRolling
-						ELSE 0
-					END * rtd.wFxRate * rtd.wFxRateChip,
-					wLast2MthRolling = CASE WHEN CONCAT(wYear, wMonth) = @sLast2YearMth THEN rtd.wRolling
-						ELSE 0
-					END * rtd.wFxRate * rtd.wFxRateChip,
-					wLast3MthRolling = CASE WHEN CONCAT(wYear, wMonth) = @sLast3YearMth THEN rtd.wRolling
-						ELSE 0
-					END * rtd.wFxRate * rtd.wFxRateChip
-            FROM eRollTranDtl rtd WITH ( NOLOCK )
-			WHERE CONCAT(rtd.wYear, rtd.wMonth) BETWEEN @sLast3YearMth AND @sCurYearMth
-			AND ISNULL(rtd.wSettleInstantTranNo, '') = ''
-		)
+		
 		SELECT
 		rtd.wAgentCodeIn,
-		wRolling = ISNULL(SUM(rtd.wRolling), 0),
-		wLastMthRolling = ISNULL(SUM(rtd.wLastMthRolling), 0),
-		wLast2MthRolling = ISNULL(SUM(rtd.wLast2MthRolling), 0),
-		wLast3MthRolling = ISNULL(SUM(rtd.wLast3MthRolling), 0)
+		wRolling = ISNULL(SUM(CASE	WHEN CONCAT(wYear, wMonth) = @sCurYearMth THEN rtd.wRolling
+							ELSE 0
+						END * rtd.wFxRate * rtd.wFxRateChip), 0),
+		wLastMthRolling = ISNULL(SUM(CASE WHEN CONCAT(wYear, wMonth) = @sLastYearMth THEN rtd.wRolling
+									ELSE 0
+								END * rtd.wFxRate * rtd.wFxRateChip), 0),
+		wLast2MthRolling = ISNULL(SUM(CASE WHEN CONCAT(wYear, wMonth) = @sLast2YearMth THEN rtd.wRolling
+									ELSE 0
+								END * rtd.wFxRate * rtd.wFxRateChip), 0),
+		wLast3MthRolling = ISNULL(SUM(CASE WHEN CONCAT(wYear, wMonth) = @sLast3YearMth THEN rtd.wRolling
+									ELSE 0
+								END * rtd.wFxRate * rtd.wFxRateChip), 0)
 		INTO #sAgentSoleRolling
 		FROM
-		cteRollTranDtl rtd WITH ( NOLOCK )
+		eRollTranDtl rtd WITH ( NOLOCK )
 		INNER JOIN eRollTran rt WITH ( NOLOCK )
 		ON rtd.wTranNo = rt.wTranNo
 		LEFT JOIN #sFilterSubAgent filAgent
 		ON filAgent.wAgentCodeIn = rtd.wAgentCodeIn
 		INNER JOIN mAgent a WITH ( NOLOCK )
-		ON rtd.wAgentCodeIn = a.wAgentCodeIn
+		ON rtd.wAgentCodeIn = a.wAgentCodeIn					   
 		LEFT JOIN #sOtherLineGrp filLG
 		ON a.wLineGrp = filLG.wLineGrp
 		LEFT JOIN #sOtherViewGrp vg
 		ON a.wViewGrp = vg.wViewGrp
 		WHERE
-		rt.wStatus = 'C'
+		CONCAT(wYear, wMonth) IN ( @sCurYearMth, @sLastYearMth, @sLast2YearMth, @sLast3YearMth )
+		AND ISNULL(rtd.wSettleInstantTranNo, '') = ''
 		AND ISNULL(rt.wShowType, '') IN ( '', 'BX', 'E' )
+		AND rt.wStatus = 'C'
 		AND ( ISNULL(@pAgentCodeIn, '') = ''
 			OR filAgent.wAgentCodeIn IS NOT NULL )
 		AND filLG.wLineGrp IS NULL
-		AND vg.wViewGrp IS NULL		
+		AND vg.wViewGrp IS NULL					   
 		GROUP BY
 		rtd.wAgentCodeIn
-		
+
 		----------------------------------------
 		DECLARE @sFilterAgentCount int
 		SET @sFilterAgentCount = (SELECT COUNT(*) FROM #sFilterAgent)
 
-		;WITH cteAgentLineRolling
+		;With cteAgentLineRolling
 				  AS (
 					  SELECT
 					   a.wAgentCodeIn,
@@ -315,7 +313,12 @@ AS
 					   AND a.wType = 'AGENT'
 					   AND fil.wLineGrp IS NULL
 					   AND vg.wViewGrp IS NULL
-					   AND (@sFilterAgentCount = 0 OR fa.wAgentCodeIn IS NOT NULL)					   
+					   AND (@sFilterAgentCount = 0 OR fa.wAgentCodeIn IS NOT NULL)
+					   --AND (@sFilterAgentCount = 0 OR
+								--a.wAgentCodeIn IN ( SELECT
+								--		  wAgentCodeIn
+								--		 FROM
+								--		  #sFilterAgent))
 					  GROUP BY
 					   a.wAgentCodeIn
 					),
@@ -326,7 +329,7 @@ AS
 					   wLastBatchNo = MAX(att.wBatchNo)
 					  FROM
 					   eAgentAccountTypeTran att
-					  LEFT JOIN #sFilterAgent fa
+					   LEFT JOIN #sFilterAgent fa
 					   ON fa.wAgentCodeIn = att.wAgentCodeIn
 					  WHERE
 						(@sFilterAgentCount = 0 OR fa.wAgentCodeIn IS NOT NULL)
@@ -466,7 +469,7 @@ AS
 		    wBDStaff NVARCHAR(400),
 		    wBDTel NVARCHAR(400)
 		  );
-    
+ 
 	   BEGIN TRY
 		  IF EXISTS ( SELECT
 					   *
@@ -565,6 +568,14 @@ AS
 	   WHERE
 		  wAgentCodeIn = @pAgentCodeIn;
 
+
+
+/*
+	   BEGIN TRY
+		  BEGIN TRAN;
+	-- Only run when Agent leave
+		  IF ISNULL(@pAgentCodeIn, '') != ''
+			 BEGIN
 	-------------------------------------------------------------------------------------------------------------------------------------------
 	-- LOOP for Bonus Gift, Dont need to check up level
 	-- 1. Daily 50M => 1000Points
@@ -572,11 +583,6 @@ AS
 	-- 3. Daily 200M => AIRTICKET
 	-- 4. Monthly Every 2B => MONTHROOM
 	-------------------------------------------------------------------------------------------------------------------------------------------
-	   BEGIN TRY
-		  BEGIN TRAN;
-	-- Only run when Agent leave
-		  IF ISNULL(@pAgentCodeIn, '') != ''
-			 BEGIN
 				PRINT '--- start Bonus Gift ------------------------------------';
 				SELECT
 				    @sAgentSoleRollingBe4Yes = SUM(CASE	WHEN rtd.wDate = DATEADD(DAY, -2, @sDate) THEN rtd.wRolling
@@ -909,65 +915,65 @@ AS
 							 SET @sSmsContent = dbo.fnReplaceTagString(@sSmsContent, '<wBDStaffTel>', ISNULL(@sBDTel, ''));
 				
                 /* Stop at 2015-02-13, requested by Luis
-					-- INSERT eSMS
-					EXEC dbo.spaGetRowID @pCompNo, 'eSMS', 0, @sSMSRID OUTPUT
-					INSERT INTO
-						eSMS(RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, wType, wLineGrp, wStatus, wUpdBy, wUpdDt, wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid, wActionDt)
-					VALUES
-						(@sSMSRID, @pCompNo, CONCAT(@pCompNo, '00000001'), @sDate, @sNow, @sShift, @pAgentCodeIn, @sSmsContent, @sNow, 'SMS_BONUSGIFT', @sAgentLineGrp, 'Q', 0, @sNow, @sAgentCodeIn, 1, 'N', @sBatchNo, 0, NULL, @sNow)
+				-- INSERT eSMS
+				EXEC dbo.spaGetRowID @pCompNo, 'eSMS', 0, @sSMSRID OUTPUT
+				INSERT INTO
+					eSMS(RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, wType, wLineGrp, wStatus, wUpdBy, wUpdDt, wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid, wActionDt)
+				VALUES
+					(@sSMSRID, @pCompNo, CONCAT(@pCompNo, '00000001'), @sDate, @sNow, @sShift, @pAgentCodeIn, @sSmsContent, @sNow, 'SMS_BONUSGIFT', @sAgentLineGrp, 'Q', 0, @sNow, @sAgentCodeIn, 1, 'N', @sBatchNo, 0, NULL, @sNow)
 			  
-					-- INSERT eSMSMessage
-					EXEC dbo.spaGetRowID @pCompNo, 'eSMSMessage', 0, @sSMSMessageRID OUTPUT
-					INSERT INTO 
-						eSMSMessage(RowID, wRefRowID, wLang, wMessage)
-					VALUES
-					   (@sSMSMessageRID, @sSMSRID, @sWrittenLang, @sSmsContent)
+				-- INSERT eSMSMessage
+				EXEC dbo.spaGetRowID @pCompNo, 'eSMSMessage', 0, @sSMSMessageRID OUTPUT
+				INSERT INTO 
+					eSMSMessage(RowID, wRefRowID, wLang, wMessage)
+				VALUES
+				   (@sSMSMessageRID, @sSMSRID, @sWrittenLang, @sSmsContent)
 				  
-					-- INSERT eSMSDtl
-					EXEC dbo.spaGetRowID @pCompNo, 'eSMSDtl', 0, @sSMSDtlRID OUTPUT
-					INSERT INTO
-						eSMSDtl(RowID, wRefRowID, wAgentCodeIn, wTel, wSendDateTime, wStatus, wTranID, wReportDateTime, wDoneDateTime, wLang, wSeqNo, wAppsID, wAppsStatus, wAppReadStatus, wSendSMS)
-					VALUES
-						(@sSMSDtlRID, @sSMSRID, @sAgentCodeIn, @sAgentTel, @sNow, 'O', NULL, NULL, NULL, @sWrittenLang, NULL, NULL, NULL, NULL, 'Y')
+				-- INSERT eSMSDtl
+				EXEC dbo.spaGetRowID @pCompNo, 'eSMSDtl', 0, @sSMSDtlRID OUTPUT
+				INSERT INTO
+					eSMSDtl(RowID, wRefRowID, wAgentCodeIn, wTel, wSendDateTime, wStatus, wTranID, wReportDateTime, wDoneDateTime, wLang, wSeqNo, wAppsID, wAppsStatus, wAppReadStatus, wSendSMS)
+				VALUES
+					(@sSMSDtlRID, @sSMSRID, @sAgentCodeIn, @sAgentTel, @sNow, 'O', NULL, NULL, NULL, @sWrittenLang, NULL, NULL, NULL, NULL, 'Y')
 
-					--SMS
-					SET @sPostData = CONCAT('type=1&returnMode=1&username=', @sSMSID, '&password=', @sSMSPWD, '&FromSQL=1&company=3&number=', dbo.fnFormatTelSMS(@sAgentTel), '&content=', @sSmsContent ,'&roomId=',@sRoomID);
+				--SMS
+				SET @sPostData = CONCAT('type=1&returnMode=1&username=', @sSMSID, '&password=', @sSMSPWD, '&FromSQL=1&company=3&number=', dbo.fnFormatTelSMS(@sAgentTel), '&content=', @sSmsContent ,'&roomId=',@sRoomID);
+				EXEC [spa].[WriteApiLog]
+					@pCompNo = @pCompNo,
+					@pApiName = 'sms',
+					@pQueryStr = 'http://202.175.81.208:28083/ssms/send',
+					@pPostData = @sPostData,
+					@pTranType = 'O',
+					@pSrc = 'Rollex',
+					@pResponse = '',
+					@pFailCnt = 0,
+					@pReferRID = @sSMSDtlRID,
+					@pStatus = 'O',
+					@pActionDt = NULL,
+					@pType = '',
+					@pRtnCode = @sAPILogRtnCode OUTPUT,
+					@pErrMsg = @sAPILogErrMsg OUTPUT
+				*/
+				-- SMS to BD, no tel, assume this is stopped 
+                /*
+				IF ISNULL(@sBDStaff, '') != '' BEGIN
+					SET @sPostData = CONCAT('FromSQL=1&messageType=BonusGift&&senderName=System&system=Rollex&message=', @sSmsContent);
 					EXEC [spa].[WriteApiLog]
 						@pCompNo = @pCompNo,
-						@pApiName = 'sms',
-						@pQueryStr = 'http://202.175.81.208:28083/ssms/send',
+						@pApiName = N'sms_internal',
+						@pQueryStr = @sURLSMSInternal,
 						@pPostData = @sPostData,
 						@pTranType = 'O',
 						@pSrc = 'Rollex',
-						@pResponse = '',
+						@pResponse = N'',
 						@pFailCnt = 0,
-						@pReferRID = @sSMSDtlRID,
+						@pReferRID = NULL,
 						@pStatus = 'O',
 						@pActionDt = NULL,
 						@pType = '',
 						@pRtnCode = @sAPILogRtnCode OUTPUT,
 						@pErrMsg = @sAPILogErrMsg OUTPUT
-				*/
-				-- SMS to BD, no tel, assume this is stopped 
-                /*
-					IF ISNULL(@sBDStaff, '') != '' BEGIN
-						SET @sPostData = CONCAT('FromSQL=1&messageType=BonusGift&&senderName=System&system=Rollex&message=', @sSmsContent);
-						EXEC [spa].[WriteApiLog]
-							@pCompNo = @pCompNo,
-							@pApiName = N'sms_internal',
-							@pQueryStr = @sURLSMSInternal,
-							@pPostData = @sPostData,
-							@pTranType = 'O',
-							@pSrc = 'Rollex',
-							@pResponse = N'',
-							@pFailCnt = 0,
-							@pReferRID = NULL,
-							@pStatus = 'O',
-							@pActionDt = NULL,
-							@pType = '',
-							@pRtnCode = @sAPILogRtnCode OUTPUT,
-							@pErrMsg = @sAPILogErrMsg OUTPUT
-					END
+				END
                 */
 						  END;
 				    END;
@@ -989,67 +995,66 @@ AS
 					   BEGIN CATCH
 					   END CATCH;
 				    END;
+	/* V4 Skip this part
+	-------------------------------------------------------------------------------------------------------------------------------------------
+	-- LOOP for 80% rolling to next level agent
+	-------------------------------------------------------------------------------------------------------------------------------------------
+		PRINT '--- start curNearlyUp ------------------------------------';
+		DECLARE curNearlyUp CURSOR FORWARD_ONLY FOR		
+			SELECT
+				ws.wAgentCodeIn, ws.wAgentCode, a.wCName + CASE a.wSex WHEN 'M' THEN '先生' WHEN 'F' THEN '女仕' ELSE '' END,
+				ws.wAccountType, wAccountTypeFmCName = luFm.wTitle, wAccountTypeToCName = luTo.wTitle, ws.wRolling, a.wTelSMS
+			FROM
+        		#sWorkingSet ws
+			INNER JOIN
+				mAgent a ON ws.wAgentCodeIn = a.wAgentCodeIn
+			LEFT JOIN
+        		mLookup luFm ON ws.wAccountType = luFm.wCode AND luFm.wType = 'AGENT_ACCT_TYPE'
+			LEFT JOIN
+        		mLookup luTo ON CAST((ws.wAccountType + 1) AS VARCHAR(10)) = luTo.wCode AND luTo.wType = 'AGENT_ACCT_TYPE'
+			WHERE
+        		ws.wNearlyNextAccountTypeUp > 0
+			ORDER BY 
+        		ws.wAgentCode
 
-				/* V4 Skip this part
-				-------------------------------------------------------------------------------------------------------------------------------------------
-				-- LOOP for 80% rolling to next level agent
-				-------------------------------------------------------------------------------------------------------------------------------------------
-					PRINT '--- start curNearlyUp ------------------------------------';
-					DECLARE curNearlyUp CURSOR FORWARD_ONLY FOR		
-						SELECT
-							ws.wAgentCodeIn, ws.wAgentCode, a.wCName + CASE a.wSex WHEN 'M' THEN '先生' WHEN 'F' THEN '女仕' ELSE '' END,
-							ws.wAccountType, wAccountTypeFmCName = luFm.wTitle, wAccountTypeToCName = luTo.wTitle, ws.wRolling, a.wTelSMS
-						FROM
-        					#sWorkingSet ws
-						INNER JOIN
-							mAgent a ON ws.wAgentCodeIn = a.wAgentCodeIn
-						LEFT JOIN
-        					mLookup luFm ON ws.wAccountType = luFm.wCode AND luFm.wType = 'AGENT_ACCT_TYPE'
-						LEFT JOIN
-        					mLookup luTo ON CAST((ws.wAccountType + 1) AS VARCHAR(10)) = luTo.wCode AND luTo.wType = 'AGENT_ACCT_TYPE'
-						WHERE
-        					ws.wNearlyNextAccountTypeUp > 0
-						ORDER BY 
-        					ws.wAgentCode
+		OPEN curNearlyUp
+		FETCH NEXT FROM curNearlyUp INTO @sAgentCodeIn, @sAgentCode, @sAgentCName, @sAccountTypeFm, @sAccountTypeFmCName, @sNextAccountTypeName, @sRolling, @sAgentTel
+		WHILE (@@FETCH_STATUS = 0) BEGIN
+			-- 升下一級所需Rolling & 下一級的名稱
+			SELECT @sNextRolling = wAmount FROM @sAccountTypeReq WHERE wAccountType = CAST(CAST(@sAccountTypeFm AS INT) + 1 AS VARCHAR(50))
+			SELECT @sNextAccountTypeName = wTitle FROM mLookup WHERE wCode = CAST(CAST(@sAccountTypeTo AS INT) + 1 AS VARCHAR(50)) AND wType = 'AGENT_ACCT_TYPE'
 
-					OPEN curNearlyUp
-					FETCH NEXT FROM curNearlyUp INTO @sAgentCodeIn, @sAgentCode, @sAgentCName, @sAccountTypeFm, @sAccountTypeFmCName, @sNextAccountTypeName, @sRolling, @sAgentTel
-					WHILE (@@FETCH_STATUS = 0) BEGIN
-						-- 升下一級所需Rolling & 下一級的名稱
-						SELECT @sNextRolling = wAmount FROM @sAccountTypeReq WHERE wAccountType = CAST(CAST(@sAccountTypeFm AS INT) + 1 AS VARCHAR(50))
-						SELECT @sNextAccountTypeName = wTitle FROM mLookup WHERE wCode = CAST(CAST(@sAccountTypeTo AS INT) + 1 AS VARCHAR(50)) AND wType = 'AGENT_ACCT_TYPE'
+    		-- 個ORDER BY 係用來當無個戶口既language 設定時, 用default, 即 HKG
+    		SELECT 
+        		@sSMSTemplate = wMessage FROM mSMSLanguage l
+			WHERE
+        		wItemCode = CONCAT('SMS_AccountTypeNearlyUp', CASE WHEN @sAccountTypeTo <= 2 THEN 'GOLDEN' ELSE '' END)
+			AND
+        		l.wLangCode IN (@sWrittenLang,'HKG')
+			ORDER BY
+        		CASE WHEN @sWrittenLang = 'HKG' THEN 0 ELSE 1 END
 
-    					-- 個ORDER BY 係用來當無個戶口既language 設定時, 用default, 即 HKG
-    					SELECT 
-        					@sSMSTemplate = wMessage FROM mSMSLanguage l
-						WHERE
-        					wItemCode = CONCAT('SMS_AccountTypeNearlyUp', CASE WHEN @sAccountTypeTo <= 2 THEN 'GOLDEN' ELSE '' END)
-						AND
-        					l.wLangCode IN (@sWrittenLang,'HKG')
-						ORDER BY
-        					CASE WHEN @sWrittenLang = 'HKG' THEN 0 ELSE 1 END
+			SET @sSmsContent = @sSMSTemplate;
+			SET @sSmsContent = REPLACE(@sSmsContent, '<CompanyGroup>', ISNULL(@sCompanyGroup, 'NULL'))
+    		SET @sSmsContent = REPLACE(@sSmsContent, '<wAgentCName>', ISNULL(@sAgentCName, 'NULL'))
+			SET @sSmsContent = REPLACE(@sSmsContent, '<wAgentCode>', ISNULL(@sAgentCode, 'NULL'))
+			SET @sSmsContent = REPLACE(@sSmsContent, '<wNextRolling>', dbo.FormatNumber(@sNextRolling / @s10k, DEFAULT, 0))
+			SET @sSmsContent = REPLACE(@sSmsContent, '<wRolling>', dbo.FormatNumber(@sRolling / @s10k, DEFAULT, 0))
+			SET @sSmsContent = REPLACE(@sSmsContent, '<wRollingLeft>', dbo.FormatNumber((@sNextRolling - @sRolling) / @s10k, DEFAULT, 0))
+			SET @sSmsContent = REPLACE(@sSmsContent, '<wAccountTypeName>', ISNULL(@sAccountTypeToCName, 'NULL'))       
+			SET @sSmsContent = REPLACE(@sSmsContent, '<wNextAccountTypeName>', ISNULL(@sNextAccountTypeName, 'NULL'))
+			SET @sSmsContent = REPLACE(@sSmsContent, '<wAccountTypeFm>', ISNULL(@sAccountTypeFmCName, 'NULL'))
+			SET @sSmsContent = REPLACE(@sSmsContent, '<wAccountTypeTo>', ISNULL(@sAccountTypeToCName, 'NULL'))
+			SET @sSmsContent = REPLACE(@sSmsContent, '<wToday>', LEFT(CONVERT(VARCHAR, @sNow, 120), 10))
 
-						SET @sSmsContent = @sSMSTemplate;
-						SET @sSmsContent = REPLACE(@sSmsContent, '<CompanyGroup>', ISNULL(@sCompanyGroup, 'NULL'))
-    					SET @sSmsContent = REPLACE(@sSmsContent, '<wAgentCName>', ISNULL(@sAgentCName, 'NULL'))
-						SET @sSmsContent = REPLACE(@sSmsContent, '<wAgentCode>', ISNULL(@sAgentCode, 'NULL'))
-						SET @sSmsContent = REPLACE(@sSmsContent, '<wNextRolling>', dbo.FormatNumber(@sNextRolling / @s10k, DEFAULT, 0))
-						SET @sSmsContent = REPLACE(@sSmsContent, '<wRolling>', dbo.FormatNumber(@sRolling / @s10k, DEFAULT, 0))
-						SET @sSmsContent = REPLACE(@sSmsContent, '<wRollingLeft>', dbo.FormatNumber((@sNextRolling - @sRolling) / @s10k, DEFAULT, 0))
-						SET @sSmsContent = REPLACE(@sSmsContent, '<wAccountTypeName>', ISNULL(@sAccountTypeToCName, 'NULL'))       
-						SET @sSmsContent = REPLACE(@sSmsContent, '<wNextAccountTypeName>', ISNULL(@sNextAccountTypeName, 'NULL'))
-						SET @sSmsContent = REPLACE(@sSmsContent, '<wAccountTypeFm>', ISNULL(@sAccountTypeFmCName, 'NULL'))
-						SET @sSmsContent = REPLACE(@sSmsContent, '<wAccountTypeTo>', ISNULL(@sAccountTypeToCName, 'NULL'))
-						SET @sSmsContent = REPLACE(@sSmsContent, '<wToday>', LEFT(CONVERT(VARCHAR, @sNow, 120), 10))
+			PRINT CONCAT('SMS_AccountTypeNearlyUp: ', @sSMSContent);
 
-						PRINT CONCAT('SMS_AccountTypeNearlyUp: ', @sSMSContent);
-
-						FETCH NEXT FROM curNearlyUp INTO @sAgentCodeIn, @sAgentCode, @sAgentCName, @sAccountTypeFm, @sAccountTypeFmCName, @sNextAccountTypeName, @sRolling, @sAgentTel
-					END
+			FETCH NEXT FROM curNearlyUp INTO @sAgentCodeIn, @sAgentCode, @sAgentCName, @sAccountTypeFm, @sAccountTypeFmCName, @sNextAccountTypeName, @sRolling, @sAgentTel
+		END
     
-					CLOSE curNearlyUp
-					DEALLOCATE curNearlyUp
-				*/
+		CLOSE curNearlyUp
+		DEALLOCATE curNearlyUp
+			*/
 			 END;
 
 
@@ -1222,31 +1227,29 @@ AS
 			@pErrCode = @pErrCode OUT, -- int
 			@pErrMsg = @pErrMsg OUT
 
-	/* move to [spa].[SynRecToOtherParties] 
-	---Sync data to CRM API----------------------------------------------------------------------------------
+		---Sync data to CRM API----------------------------------------------------------------------------------
 	/*************************************************/
 	/******* Sync to CRM API                         */
 	/************************************************/				
-		  DECLARE	@dSyncCRMUrl NVARCHAR(3000),
-					@dCRMLicKey AS VARCHAR(40) = '';
+		  DECLARE	@dSyncCRMUrl NVARCHAR(3000);
 		  DECLARE	@dSync_Url NVARCHAR(3000);		
 		  DECLARE	@dSyncRefRowID BIGINT;
 		  DECLARE	@dErrCode INT;
 		  DECLARE	@dErrMsg NVARCHAR(200);
-		  DECLARE 
-			 @dApiName AS VARCHAR(50) = '',			 
+		  DECLARE
+			 @dCRMLicKey AS VARCHAR(40) = '',
+			 @dApiName AS VARCHAR(50) = '',
+			 @dDataXml AS XML,
 			 @dDataStr AS NVARCHAR(MAX) = '',
 			 @dSyncAgentCodeIn AS VARCHAR(14),
 			 @dOldStatus AS CHAR(1),
 			 @dNewStatus AS CHAR(1),
 			 @dShareHolderId AS VARCHAR(14);
-			
+					
+		  SET @dSyncCRMUrl = NULL;
 		  SET @dErrCode = 0;
 		  SET @dErrMsg = '';				
-		  
-		  SET @dSyncCRMUrl = NULL;		  			
 		  SET @dCRMLicKey = NULL;
-
 		  SELECT TOP 1
 			 @dSyncCRMUrl = wValue
 		  FROM
@@ -1259,7 +1262,6 @@ AS
 			 dbo.mSysTable
 		  WHERE
 			 wItemCode = 'SYNC_CRM_KEY';
-	*/
 	-------------------------------------------------------------------------------------------------------------------------------------------
 	-- Looping Confirmed Up / Down Account Type Agents
 	-- For Log & SMS
@@ -1575,74 +1577,41 @@ AS
 				END TRY
 				BEGIN CATCH
 				END CATCH
-
-		/* move to [spa].[SynRecToOtherParties] 
-			-- BTM Card
-					SET @sPostData = CONCAT('system_id=ACSRollex&license_key=42e1b32782cf58bc453499d5177c6c7d&agent_code_id=', @sAgentCodeIn, '&agent_code=',
-										@sAgentCode, '&new_level=', @sAccountTypeTo, '&old_level=', @sAccountTypeFm);
-			-- UAT &license_key=testing123456
-			-- LIVE &license_key=42e1b32782cf58bc453499d5177c6c7d
-					EXEC [spa].[WriteApiLog] @pCompNo = @pCompNo, @pApiName = N'BTMAgentAccType',
-				--UAT
-				--@pQueryStr = 'http://202.175.173.218:12288/rest/agent_level_change.php',
-				--LIVE
-						@pQueryStr = @sURLBTM, @pPostData = @sPostData, @pTranType = 'O', @pSrc = 'Rollex', @pResponse = N'', @pFailCnt = 0,
-						@pReferRID = @sAgentAcountTypeTranRID, @pStatus = 'O', @pActionDt = NULL, @pType = '', @pRtnCode = @sAPILogRtnCode OUTPUT,
-						@pErrMsg = @sAPILogErrMsg OUTPUT;
-		*/
+              
+		-- BTM Card
+				SET @sPostData = CONCAT('system_id=ACSRollex&license_key=42e1b32782cf58bc453499d5177c6c7d&agent_code_id=', @sAgentCodeIn, '&agent_code=',
+								    @sAgentCode, '&new_level=', @sAccountTypeTo, '&old_level=', @sAccountTypeFm);
+		-- UAT &license_key=testing123456
+		-- LIVE &license_key=42e1b32782cf58bc453499d5177c6c7d
+				EXEC [spa].[WriteApiLog] @pCompNo = @pCompNo, @pApiName = N'BTMAgentAccType',
+			--UAT
+			--@pQueryStr = 'http://202.175.173.218:12288/rest/agent_level_change.php',
+			--LIVE
+				    @pQueryStr = @sURLBTM, @pPostData = @sPostData, @pTranType = 'O', @pSrc = 'Rollex', @pResponse = N'', @pFailCnt = 0,
+				    @pReferRID = @sAgentAcountTypeTranRID, @pStatus = 'O', @pActionDt = NULL, @pType = '', @pRtnCode = @sAPILogRtnCode OUTPUT,
+				    @pErrMsg = @sAPILogErrMsg OUTPUT;
             
 		/* Cancel CRM2011 Old API 20160323
-			-- CRM
-			SET @sPostData = '';
-			EXEC [spa].[WriteApiLog]
-				@pCompNo = @pCompNo,
-				@pApiName = N'updateAccountType',
-				@pQueryStr = N'',
-				@pPostData = @sPostData,
-				@pTranType = 'O',
-				@pSrc = 'Rollex',
-				@pResponse = N'',
-				@pFailCnt = 0,
-				@pReferRID = @sAgentAcountTypeTranRID,
-				@pStatus = 'O',
-				@pActionDt = NULL,
-				@pType = '',
-				@pRtnCode = @sAPILogRtnCode OUTPUT,
-				@pErrMsg = @sAPILogErrMsg OUTPUT
+		-- CRM
+        SET @sPostData = '';
+        EXEC [spa].[WriteApiLog]
+			@pCompNo = @pCompNo,
+			@pApiName = N'updateAccountType',
+			@pQueryStr = N'',
+			@pPostData = @sPostData,
+			@pTranType = 'O',
+			@pSrc = 'Rollex',
+			@pResponse = N'',
+			@pFailCnt = 0,
+			@pReferRID = @sAgentAcountTypeTranRID,
+			@pStatus = 'O',
+			@pActionDt = NULL,
+			@pType = '',
+			@pRtnCode = @sAPILogRtnCode OUTPUT,
+			@pErrMsg = @sAPILogErrMsg OUTPUT
         */
 
-		-- Process Sync Api	
-		DECLARE @dDataXml AS XML
-		DECLARE @vSync_ErrCode INT, @vSync_ErrMsg NVARCHAR(200)	
-					
-		EXEC [spa].[SynRecToOtherParties]
-				@pCompMainNo = 95,
-				@pActionName = N'AGENT',
-				@pSyncRefRowID = @sAgentCodeIn,
-				@pSyncData = NULL,
-				@pActionType = N'U',
-				@pErrCode = @vSync_ErrCode OUTPUT,
-				@pErrMsg = @vSync_ErrMsg OUTPUT	
-		--
-		SET @dDataXml = (SELECT
-								@sAgentCodeIn AS wAgentCodeIn,
-								@sAccountTypeFm AS wOldAccountType,
-								@sAccountTypeTo AS wNewAccountType,
-								CONVERT(VARCHAR(19), @sUpdDt, 120) AS wUpdDt
-							FOR
-							XML	PATH('AgentAcctUpDownRec')
-						);
-		EXEC [spa].[SynRecToOtherParties]
-				@pCompMainNo = 95,
-				@pActionName = N'AGENT_CRM2015_ACCTUPDOWN',
-				@pSyncRefRowID = @sAgentAcountTypeTranRID,
-				@pSyncData = @dDataXml,
-				@pActionType = N'U',
-				@pErrCode = @vSync_ErrCode OUTPUT,
-				@pErrMsg = @vSync_ErrMsg OUTPUT	
-
 		------------------------------------------------------------------------------------------------------------------------------------
-		/* move to [spa].[SynRecToOtherParties] 
 		-- CRM 2015 AgentIDChange
 				IF @dSyncCRMUrl IS NOT NULL
 				    AND @dCRMLicKey IS NOT NULL
@@ -1665,11 +1634,9 @@ AS
 							 SET @dDataStr = dbo.fn_XmlToJson(@dDataXml);						
 							 EXEC [spa].[WriteApiLog] @pCompNo = @pCompNo, @pApiName = @dApiName, @pQueryStr = @dSync_Url, @pPostData = @dDataStr,
 								@pTranType = 'O', @pSrc = 'MARY', @pResponse = '', @pFailCnt = 0, @pReferRID = @sAgentAcountTypeTranRID, @pStatus = 'O',
-								@pActionDt = NULL, @pType = 'SYNC', @pRtnCode = @dErrCode OUTPUT, @pErrMsg = @dErrMsg OUTPUT;		
+								@pActionDt = NULL, @pType = 'SYNC', @pRtnCode = @dErrCode OUTPUT, @pErrMsg = @dErrMsg OUTPUT;					
 						  END;
 				    END;
-		*/
-
 		-----------------------------------------------------------------------------------------------------------------------------
 		/* Test sms message by email
 		EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients='jay@alliance.hk',
@@ -1759,7 +1726,9 @@ AS
     
 	   CLOSE curJobName;
 	   DEALLOCATE curJobName;
+*/
 
+spExit:
 	-- Remove Temp Table
 	   IF OBJECT_ID('tempdb..#sWorkingSet') IS NOT NULL
 		  DROP TABLE #sWorkingSet;
@@ -1769,9 +1738,6 @@ AS
 		  DROP TABLE #sFilterAgent;
 	   IF OBJECT_ID('tempdb..#sOtherLineGrp') IS NOT NULL
 		  DROP TABLE #sOtherLineGrp;  
-	   IF OBJECT_ID('tempdb..#sAgentSoleRolling') IS NOT NULL
-		  DROP TABLE #sAgentSoleRolling;  
     
     END;
-
 GO

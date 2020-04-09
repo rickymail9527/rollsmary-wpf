@@ -55,3 +55,5 @@ BEGIN
 		AND  CONVERT(DATE, ISNULL(ar.wExpireDateTime,DATEADD(DAY,1,dbo.fnUTC8Now()))) >= CONVERT(DATE,dbo.fnUTC8Now())
 END
 GO
+GRANT EXECUTE ON  [apiGet].[CRM_GetAgentRemarkHis] TO [ITUserSU]
+GO

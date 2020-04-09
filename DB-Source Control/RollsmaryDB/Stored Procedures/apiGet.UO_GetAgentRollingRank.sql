@@ -102,3 +102,5 @@ BEGIN
 		DROP TABLE #subAgentCodeInRolling
 END
 GO
+GRANT EXECUTE ON  [apiGet].[UO_GetAgentRollingRank] TO [ITUserSU]
+GO

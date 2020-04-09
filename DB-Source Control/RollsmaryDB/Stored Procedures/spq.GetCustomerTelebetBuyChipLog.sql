@@ -34,5 +34,4 @@ BEGIN
 	  ,[wCompCName]
   FROM cteVw WHERE wCustomerRid = @pCustomerRid;
 END
-
 GO

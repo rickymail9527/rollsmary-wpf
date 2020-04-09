@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 
-CREATE VIEW [dbo].[vwAgentCardCashTran] 
+CREATE View [dbo].[vwAgentCardCashTran] 
 AS
 
 SELECT
@@ -15,8 +15,6 @@ FROM
 	eAgentCardCashTran acct
 LEFT JOIN
 	mUsr u WITH (NOLOCK) ON acct.wUpdBy = u.RowID
-
-
 
 
 GO

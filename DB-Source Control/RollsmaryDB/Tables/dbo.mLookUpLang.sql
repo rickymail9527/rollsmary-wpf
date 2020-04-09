@@ -5,9 +5,9 @@ CREATE TABLE [dbo].[mLookUpLang]
 [wCode] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wTitle] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wLang] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mLookUpLang] ADD CONSTRAINT [PK_mLookUpLang] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mLookUpLang] ADD CONSTRAINT [PK_mLookUpLang] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_mLookUpLang01] ON [dbo].[mLookUpLang] ([wType], [wCode], [wLang]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_mLookUpLang01] ON [dbo].[mLookUpLang] ([wType], [wCode], [wLang]) ON [OLTP_DFG]
 GO

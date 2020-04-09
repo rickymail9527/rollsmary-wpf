@@ -21,5 +21,4 @@ BEGIN
 	AND (@pActionCode = '' OR @pActionCode = wActionCode)
 	AND (wUpdDt BETWEEN @pFDate AND @pTDate)
 END
-
 GO

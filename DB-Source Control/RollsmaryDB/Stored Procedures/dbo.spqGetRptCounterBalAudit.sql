@@ -161,8 +161,8 @@ BEGIN
 		SELECT
 			iou.wCompNo,
 			CASE WHEN mc.wLocationGrp = 'mac01' then 'HKD' else iou.wCurrCode END as wCurrCode,
-			grpsTotalIOUAmt = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END)),
-			grpsTotalIOUAmtHKD = SUM(wAmountHKD * (CASE WHEN wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END))
+			grpsTotalIOUAmt = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END)),
+			grpsTotalIOUAmtHKD = SUM(wAmountHKD * (CASE WHEN wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END))
 		FROM 
 			eIOUTran iou
 			inner join mCompany mc 

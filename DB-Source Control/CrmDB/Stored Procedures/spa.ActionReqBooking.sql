@@ -144,12 +144,12 @@ AS
                 SELECT RowID FROM #vDataSet;
         END TRY
         BEGIN CATCH
-            DECLARE @xstate             INT ,
-                    @sProcedureName     VARCHAR(100) ,
-                    @sCatchErrorCode    INT ,
+            DECLARE @xstate INT ,
+                    @sProcedureName VARCHAR(100) ,
+                    @sCatchErrorCode INT ,
                     @sCatchErrorMessage NVARCHAR(4000) ,
-                    @sRtnCodeLog        INT ,
-                    @sErrMessageLog     NVARCHAR(4000);
+                    @sRtnCodeLog INT ,
+                    @sErrMessageLog NVARCHAR(4000);
 	        
             SET @xstate             = XACT_STATE();
             SET @sProcedureName     = OBJECT_NAME(@@PROCID);

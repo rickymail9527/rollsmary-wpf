@@ -84,3 +84,13 @@ WHERE
 
 
 GO
+GRANT DELETE ON  [dbo].[CRM_vwAgent] TO [supportLimo]
+GO
+GRANT INSERT ON  [dbo].[CRM_vwAgent] TO [supportLimo]
+GO
+GRANT SELECT ON  [dbo].[CRM_vwAgent] TO [supportLimo]
+GO
+GRANT UPDATE ON  [dbo].[CRM_vwAgent] TO [supportLimo]
+GO
+GRANT VIEW DEFINITION ON  [dbo].[CRM_vwAgent] TO [supportLimo]
+GO

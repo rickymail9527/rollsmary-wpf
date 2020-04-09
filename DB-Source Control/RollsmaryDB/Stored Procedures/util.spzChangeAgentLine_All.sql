@@ -385,6 +385,7 @@ print @sAgentCode_Format
 				inner join mAgent up on up.wAgentCodeIn = a.wUpLvlAgentCodeIn
 			Where v.wAgentCodeIn=v.wLvlAgentCodeIn And v.wLvlAgentCodeIn = @sCurAgentCodeIn And v.wExpireYearMth='' And a.wType='AGENT'
 	END		
+select * from #sAgentList
 	-- Add Agent include downline
 	Insert into #sAgentList
 		Select a.wGroupNo as wOldGroupNo, a.wAgentNo as wOldAgentNo, a.wAgentCode as wOldAgentCode, 0 as wOldAgentDuplicate, up.wAgentCode_Display,
@@ -431,7 +432,7 @@ print @sAgentCode_Format
 	Update s Set 
 			wOldAgentDuplicate = t.wOldCount, wNewAgentDuplicate = t.wNewCount
 		From #sAgentList s inner join TmpAgentCount t on t.wAgentCodeIn=s.wAgentCodeIn
-
+Select * from #sAgentList 
 	-- Check the new agentCode before process	
 	if (Select count(*) from #sAgentList Where wOldAgentDuplicate>0 or wNewAgentDuplicate>0) >0 begin
 		set @pRtn = 2

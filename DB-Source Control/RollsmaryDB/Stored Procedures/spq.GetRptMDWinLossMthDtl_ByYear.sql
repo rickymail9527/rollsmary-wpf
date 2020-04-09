@@ -384,7 +384,7 @@ BEGIN
 		ON ULL.wAgentCodeIn = IOUT.wAgentCodeIn AND (msp.wYear + msp.wMonth) = ULL.wYearMth
 		WHERE --ISNULL(IOUT.wBPlayRefNo, '') = '' AND  -- A + B Remark by mark 2017-03-09 
 		(IOUT.wReturnType ='C' OR IOUT.wReturnType = 'W')
-		AND IOUT.wTranType in ('SR', 'IR', 'CIR','PR')
+		AND IOUT.wTranType in ('SR', 'IR', 'CIR')
 		GROUP BY (msp.wYear + msp.wMonth),IOUT.wReturnType
 		UNION
 		SELECT

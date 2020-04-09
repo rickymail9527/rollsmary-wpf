@@ -39,7 +39,7 @@ BEGIN
 	FROM eIOUTran i
 	Left join mCustomer mc on i.wCustomerRid = mc.RowID	
 	WHERE i.wEliteCodeIn = @pEliteCodeIn
-		AND wTranType IN ('SO', 'IO', 'CIO','PO')
+		AND wTranType IN ('SO', 'IO', 'CIO')
 		AND (
 			i.wStatus = 'O'
 			OR convert(DATE, i.wLastSettleDate) > @sCutOffDate
@@ -48,8 +48,6 @@ BEGIN
 	Order by wCurDateTime desc
 END
 	
-
-
 
 
 GO

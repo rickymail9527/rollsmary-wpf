@@ -422,7 +422,7 @@ BEGIN
 			 SUM(eit.wAmountHKD) AS wAmountHKD
 		  FROM dbo.eIOUTran AS eit
 		  INNER JOIN #sAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
+		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
 			   AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDateTime
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDateTime
@@ -434,7 +434,7 @@ BEGIN
 		  FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 		  INNER JOIN #sAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 		  WHERE @sUseArcheIOUTran = 'Y'
-			   AND eit.wTranType IN ('IR', 'SR', 'CIR','PR')
+			   AND eit.wTranType IN ('IR', 'SR', 'CIR')
 			   AND eit.wStatus = 'C'
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDateTime
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDateTime
@@ -476,7 +476,7 @@ BEGIN
 			 SUM(eit.wAmountHKD) AS wAmountHKD
 		  FROM dbo.eIOUTran AS eit
 		  INNER JOIN #sAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
+		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDateTime
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDateTime
 		  GROUP BY stgll.wAgentCodeIn
@@ -487,7 +487,7 @@ BEGIN
 		  FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 		  INNER JOIN #sAgentList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 		  WHERE @sUseArcheIOUTran = 'Y'
-			   AND eit.wTranType IN ('IO', 'SO', 'CIO','PO')
+			   AND eit.wTranType IN ('IO', 'SO', 'CIO')
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDateTime
 			   AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDateTime
 		  GROUP BY stgll.wAgentCodeIn
@@ -850,7 +850,6 @@ BEGIN
     IF OBJECT_ID('tempdb..#sAllTarget') IS NOT NULL
 	   DROP TABLE #sAllTarget;
 END;
-
 
 
 

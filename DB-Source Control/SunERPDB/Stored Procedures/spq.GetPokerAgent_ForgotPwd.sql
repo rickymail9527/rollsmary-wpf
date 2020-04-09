@@ -6,8 +6,8 @@ GO
 
 CREATE PROCEDURE [spq].[GetPokerAgent_ForgotPwd]
     (
-		@pAreaCode BIGINT,
-		@pPhoneNo BIGINT
+		@pAreaCode INT,
+		@pPhoneNo INT
     )
 AS 
 BEGIN	  

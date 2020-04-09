@@ -16,7 +16,7 @@ BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
-	 --EXEC spq.GetPitAgentLabel @pXML = N'<DataSet><Record AgentCodeIn="1000010180"></Record><Record AgentCodeIn="1000048719"></Record><Record AgentCodeIn="1000048718"></Record><Record AgentCodeIn="1000048634"></Record><Record AgentCodeIn="1000048634"></Record></DataSet>' -- xml
+	 --EXEC spq.GetPitAgentLabel @pXML = N'<DataSet><Record AgentCodeIn="5200021198"></Record><Record AgentCodeIn="1000048719"></Record><Record AgentCodeIn="1000048718"></Record><Record AgentCodeIn="1000010180"></Record><Record AgentCodeIn="1000048634"></Record></DataSet>' -- xml
 
 	DECLARE 
 	@sXML				XML = @pXML,
@@ -34,11 +34,11 @@ BEGIN
 	)
 	--*/
 
-	DECLARE @vDataSet_XML TABLE(
+DECLARE @vDataSet_XML TABLE(
         AgentCodeIn				VARCHAR(14)
     );
 
-	CREATE TABLE #sPitTranList (
+	CREATE TABLE #sPitTranList_Label (
 		RowID				BIGINT,
 		CompNo				INT,
 		CageCodeIn			VARCHAR(14),
@@ -46,7 +46,7 @@ BEGIN
 		RollTranNo			VARCHAR(14),
 		CheckInDT			DATETIME2(7),
 		CheckOutDT			DATETIME2(7),
-		RecStatus			CHAR(1)
+		RecStatus           CHAR(1)
 	)	
 
 	CREATE TABLE #sDataLabelList (
@@ -56,11 +56,7 @@ BEGIN
 		TagColor			VARCHAR(15),
 		FontColor			VARCHAR(15)
 	)	
-	CREATE TABLE #sTmpDataList (
-	AgentCodeIn			VARCHAR(14),
-	LabelCodeDisplay			VARCHAR(150),
-	DaysSinceLastVisit				INT,
-	)
+
 
 	CREATE TABLE #sAgentLabel (
 		AgentCodeIn				VARCHAR(14),
@@ -108,9 +104,9 @@ BEGIN
 	FROM @sXML.nodes('/DataSet/Record') T(tmp)
 	WHERE T.tmp.value('@AgentCodeIn', 'VARCHAR(14)') IS NOT NULL;
 
-	-- temp table #sPitTranList
+	-- temp table #sPitTranList_Label
 
-	INSERT INTO #sPitTranList
+	INSERT INTO #sPitTranList_Label
 	(
 	    RowID,
 	    CompNo,
@@ -133,6 +129,7 @@ BEGIN
 	FROM dbo.PitTran pt 
 	INNER JOIN @vDataSet_XML vdsx
 	ON pt.AgentCodeIn = vdsx.AgentCodeIn
+	WHERE pt.RecStatus <> 'D'
 	
 
 	-- #sAgentPitCountLst: a list of PitTran count for matched AgentCodeIn in the inputted cage
@@ -144,7 +141,7 @@ BEGIN
 		SELECT
 			vdsx.AgentCodeIn,  COUNT(*) AS PitCount   
 		FROM @vDataSet_XML vdsx
-		INNER JOIN #sPitTranList sptl
+		INNER JOIN #sPitTranList_Label sptl
 		ON sptl.AgentCodeIn = vdsx.AgentCodeIn 
 		WHERE sptl.CompNo = @sCompNo AND sptl.CageCodeIn = @sCageCodeIn
 		GROUP BY vdsx.AgentCodeIn
@@ -160,34 +157,36 @@ BEGIN
 		vdsx.AgentCodeIn,  COUNT(*) AS TotalPitCount 
 		FROM @vDataSet_XML vdsx
 		INNER JOIN 
-		#sPitTranList sptl ON sptl.AgentCodeIn = vdsx.AgentCodeIn 
+		#sPitTranList_Label sptl ON sptl.AgentCodeIn = vdsx.AgentCodeIn 
 		GROUP BY vdsx.AgentCodeIn
 		HAVING COUNT(*) = 1  -- added on 15/05/2019
 
 		-- #sAgentFirstTimeIOUInCageLst
 		-- 批額本廳
-		-- use cte temp table to find the PitTran Records with count 1 
+		-- use cte temp table to find the PitTran Records with count 1 or 0
+
 		;WITH cteFirstTimeCheckIn AS (
 			SELECT   
 				vdsx.AgentCodeIn,
-				COUNT(*) AS WorkCount   
+				ISNULL(SUM(CASE WHEN sptl.AgentCodeIn IS NOT NULL THEN 1 ELSE 0 END),0) AS WorkCount  
 			FROM @vDataSet_XML vdsx 
-			INNER JOIN #sPitTranList sptl
+			LEFT JOIN #sPitTranList_Label sptl
 			ON sptl.AgentCodeIn = vdsx.AgentCodeIn
-			WHERE 
-				sptl.CompNo = @sCompNo 
+				AND 
+				sptl.CompNo = @sCompNo
 				AND 
 				sptl.CageCodeIn = @sCageCodeIn
 			GROUP BY vdsx.AgentCodeIn
-			HAVING COUNT(*) = 1 
-		), cteFirstTimeCheckInWithRollTranNo AS(
+			HAVING ISNULL(SUM(CASE WHEN sptl.AgentCodeIn IS NOT NULL THEN 1 ELSE 0 END),0)  <= 1 
+		)
+		, cteFirstTimeCheckInWithRollTranNo AS(
 			-- the inner join pitTran again to get RollTranNo
 			SELECT 
 				cftci.AgentCodeIn,
 				sptl.RollTranNo
 			FROM 
 			cteFirstTimeCheckIn cftci 
-			INNER JOIN #sPitTranList sptl
+			INNER JOIN #sPitTranList_Label sptl
 			ON sptl.AgentCodeIn = cftci.AgentCodeIn
 			WHERE
 				sptl.CompNo = @sCompNo 
@@ -204,97 +203,207 @@ BEGIN
 		RollsMary.dbo.eRollTranDtlIOU ertdi
 		ON cftciwrtn.RollTranNo = ertdi.wTranNo 
 
+
 		-- #sAgentDaysSinceLastVisitLst
 		-- for 30 天或以上沒有進場
 
-		PRINT ('sAgentDaysSinceLastVisitLst' + CONVERT( VARCHAR(24), GETDATE(), 121))
-		-- reference to spq.GetEditShiftSumList
-		;WITH cteLastCheckinDT AS (
+		-- new logic added on 10/12/2019
+		-- 入左場照出, 直到離左場
+		-- 分左客的話, 是但1條離左場就唔出
+
+		-- ROW_NUMBER(): reference to spq.GetEditShiftSumList
+		;WITH cteMaxCheckinDT AS (
 			SELECT 
-			sptl.AgentCodeIn,
-			MAX(sptl.CheckInDT) AS CheckInDT
-			FROM #sPitTranList sptl 
-			WHERE sptl.RecStatus IN ('A','T')
-			GROUP BY sptl.AgentCodeIn
-			--WHERE pt.CompNo = @sCompNo AND pt.CageCodeIn = @sCageCodeIn -- removed on 27/08/2019 for new logic: 按集團入場數計算
-		), cteMaxCheckinDT AS (
-			SELECT 
-			-- ROW_NUMBER() OVER(PARTITION BY sptl.AgentCodeIn ORDER BY sptl.CheckInDT DESC) AS RowNum, -- gen rowNum here
+			ROW_NUMBER() OVER(PARTITION BY sptl.AgentCodeIn ORDER BY sptl.CheckInDT DESC) AS RowNum, -- gen rowNum here
 			sptl.RowID,
-			sptl.AgentCodeIn,
+			vdsx.AgentCodeIn,
+			sptl.RollTranNo,
 			sptl.CheckInDT,
-			sptl.CheckOutDT
-			FROM cteLastCheckinDT clcd
-			INNER JOIN #sPitTranList sptl 
-			ON clcd.AgentCodeIn = sptl.AgentCodeIn 
-			AND sptl.CheckInDT = clcd.CheckInDT
-			
+			sptl.CheckOutDT,
+			sptl.RecStatus
+			FROM @vDataSet_XML vdsx 
+			INNER JOIN #sPitTranList_Label sptl 
+			ON sptl.AgentCodeIn = vdsx.AgentCodeIn 
+			WHERE RecStatus = 'T' -- 只拎離左場既RECORDS
 			--WHERE pt.CompNo = @sCompNo AND pt.CageCodeIn = @sCageCodeIn -- removed on 27/08/2019 for new logic: 按集團入場數計算
+		), 
+		cteStillInPitAgent AS ( -- TEMP TABLE儲低仲在場既人
+			SELECT DISTINCT
+			sptl.AgentCodeIn,
+			sptl.RollTranNo -- for cteSplitCust
+			FROM #sPitTranList_Label sptl
+			WHERE sptl.RecStatus = 'A'
+		),
+		cteSuspendList AS (
+			SELECT 
+			ert.wTranNo AS RollTranNo
+			FROM Rollsmary.dbo.eRollingCentreDtl rcd
+			INNER JOIN Rollsmary.dbo.eRollTran ert
+				ON ert.RowID = rcd.wRefNo
+			WHERE 
+				wType = 'R_SUSPEND'
+				AND rcd.wStatus = 'O'
+		),
+		cteTmpRollTran AS (
+			SELECT 
+				DISTINCT
+				ert.wAgentCodeIn AS AgentCodeIn
+				,ert.wTranNo AS RollTranNo
+				FROM @vDataSet_XML vdsx
+				INNER JOIN RollsMary.dbo.eRollTran ert
+					 ON vdsx.AgentCodeIn = ert.wAgentCodeIn
+				INNER JOIN RollsMary.dbo.eRollTranDtl ertd
+					ON ertd.wTranNo = ert.wTranNo
+				LEFT JOIN cteSuspendList sl 
+					ON ert.RowID = sl.RollTranNo
+				LEFT JOIN dbo.pittran pt 
+					ON ertd.wAgentCodeIn = pt.AgentCodeIn
+					AND ertd.wTranNo = pt.RollTranNo
+					AND ertd.wSection = pt.RollTranSection
+				WHERE 
+					 (ISNULL(ert.wStatus_SMS, '') = ''
+					OR ISNULL(ert.wStatus_Place, '') = '')
+					AND ert.wStatus = 'O'
+					AND pt.RollTranNo IS NULL --以防較早的section 已離埸但出現在此轉碼卡入場客人LIST
+					AND sl.RollTranNo IS NULL --以防做左暫離既record出現在此轉碼卡入場客人LIST
+		),
+		cteRollTranCheckin AS (
+			SELECT DISTINCT
+			sarl.AgentCodeIn
+			--,sarl.RollTranNo
+			FROM cteTmpRollTran sarl
+			LEFT JOIN #sPitTranList_Label sptl
+				ON sptl.AgentCodeIn = sarl.AgentCodeIn
+				AND sptl.RollTranNo = sarl.RollTranNo
+			WHERE 
+				sptl.RowID IS NULL
+		),
+		cteSplitCust AS(
+			SELECT 
+			sptl.RollTranNo,
+			SUM(CASE WHEN sptl.RecStatus = 'T' THEN 1 ELSE 0 END) AS LeaveCount -- 是但1條分客離左場 => + count
+			FROM #sPitTranList_Label sptl INNER JOIN cteStillInPitAgent csipa 
+			ON sptl.RollTranNo = csipa.RollTranNo
+			GROUP BY sptl.RollTranNo
+		),
+		cteStillInPitSplitCut AS (
+			SELECT DISTINCT
+			csipa.AgentCodeIn
+			FROM cteStillInPitAgent csipa
+			INNER JOIN 
+			cteSplitCust csc
+			ON csc.RollTranNo = csipa.RollTranNo
+			WHERE LeaveCount = 0
 		)
-		--, ctelastCheckOutRec AS(
-		--	SELECT 
-		--	AgentCodeIn,
-		--	cmcid.CheckOutDT
-		--	FROM cteMaxCheckinDT cmcid
-		--	-- WHERE cmcid.RowNum = 1
-		--)
+		,
+		ctelastCheckOutRec AS(
+			SELECT 
+			cmcid.AgentCodeIn,
+			cmcid.CheckOutDT
+			FROM cteMaxCheckinDT cmcid
+			LEFT JOIN cteStillInPitSplitCut csipsc
+			ON csipsc.AgentCodeIn = cmcid.AgentCodeIn
+			LEFT JOIN cteRollTranCheckin crtc
+			ON cmcid.AgentCodeIn = crtc.AgentCodeIn
+			WHERE 
+				cmcid.RowNum = 1
+				AND
+				(
+				csipsc.AgentCodeIn IS NOT NULL -- 只拎而家仲在場的AGENT而又有MAX CheckOutDT, 又冇是但1條分客離左場 
+				OR 
+				crtc.AgentCodeIn IS NOT NULL) -- 在場客人/ 轉碼卡入場客人
+		)
 		INSERT INTO #sAgentDaysSinceLastVisitLst (
 			AgentCodeIn,
 			DaysSinceLastVisit
 		) 
 		SELECT 
-			cmcid.AgentCodeIn,
-			CASE WHEN cmcid.CheckOutDT IS NOT NULL THEN DATEDIFF(DAY, cmcid.CheckOutDT, @sNow)  ELSE 0 END 
-		FROM cteMaxCheckinDT cmcid
+			clcor.AgentCodeIn,
+			CASE WHEN clcor.CheckOutDT IS NOT NULL THEN DATEDIFF(DAY, clcor.CheckOutDT, @sNow)  ELSE 0 END 
+		FROM ctelastCheckOutRec clcor
 		-- the CASE above handles last records that are not checked Out in the current state
-		PRINT ('after sAgentDaysSinceLastVisitLst' + CONVERT( VARCHAR(24), GETDATE(), 121))
-
-		INSERT INTO #sAgentLabel
-	(
-	    AgentCodeIn,
-	    AgentCheckInCode, 
-		DaysSinceLastVisitCode,
-		DaysSinceLastVisit
+	
+	-------------------------------------------------------------------------------------------------------------------------------------------------------------
+	CREATE TABLE #sTempAgentLabelList (
+		AgentCodeIn			VARCHAR(14),
+		LabelCode			VARCHAR(100),
+		ExtCount			INT
 	)
-	SELECT
-		vdsx.AgentCodeIn,
-		CASE 
-			WHEN saftiicl.AgentCodeIn = vdsx.AgentCodeIn THEN 'FIRSTCHECKINIOU'
-			WHEN sapcl.AgentCodeIn = vdsx.AgentCodeIn THEN 'FIRSTCHECKININPIT'
-			WHEN satpcl.AgentCodeIn = vdsx.AgentCodeIn THEN 'FIRSTCHECKIN'
-			ELSE '' END,
-			CASE WHEN sadslvl.DaysSinceLastVisit >= 30 THEN 'NOCHECKINOVERMONTH' ELSE '' END,
-			ISNULL(sadslvl.DaysSinceLastVisit, 0)
 
-	FROM @vDataSet_XML vdsx
-	LEFT JOIN #sAgentPitCountLst sapcl
-	ON sapcl.AgentCodeIn = vdsx.AgentCodeIn
-	LEFT JOIN #sAgentTotalPitCountLst satpcl
-	ON satpcl.AgentCodeIn = vdsx.AgentCodeIn
-	LEFT JOIN #sAgentFirstTimeIOUInCageLst saftiicl
-	ON saftiicl.AgentCodeIn = vdsx.AgentCodeIn
-	LEFT JOIN #sAgentDaysSinceLastVisitLst sadslvl
-	ON sadslvl.AgentCodeIn = vdsx.AgentCodeIn
-
-	PRINT ('after #sAgentLabel' + CONVERT( VARCHAR(24), GETDATE(), 121))
-
-	INSERT INTO #sTmpDataList
-	(
-	    AgentCodeIn,
-	    LabelCodeDisplay,
-		DaysSinceLastVisit-- lastcheckin count 
+	-- 1. insert from #sAgentFirstTimeIOUInCageLst
+	INSERT INTO #sTempAgentLabelList (
+		AgentCodeIn,
+		LabelCode,
+		ExtCount
 	)
 	SELECT 
-	AgentCodeIn, 
-	CASE 
-	WHEN AgentCheckInCode = '' THEN DaysSinceLastVisitCode
-	WHEN AgentCheckInCode <> '' AND DaysSinceLastVisitCode <> ''  THEN AgentCheckInCode + ',' + DaysSinceLastVisitCode
-	WHEN AgentCheckInCode <> '' AND DaysSinceLastVisitCode = '' THEN AgentCheckInCode
-	ELSE '' END,
-	DaysSinceLastVisit
-	FROM #sAgentLabel
+	vdsx.AgentCodeIn,
+	'FIRSTCHECKINIOU' AS LabelCode,
+	0
+	FROM @vDataSet_XML vdsx
+	INNER JOIN #sAgentFirstTimeIOUInCageLst saftiicl
+	ON saftiicl.AgentCodeIn = vdsx.AgentCodeIn
+	
+	-- 2. insert into from #sAgentPitCountLst
+	INSERT INTO #sTempAgentLabelList (
+		AgentCodeIn,
+		LabelCode,
+		ExtCount
+	)
+	SELECT 
+	vdsx.AgentCodeIn,
+	'FIRSTCHECKININPIT' AS LabelCode,
+	0
+	FROM @vDataSet_XML vdsx
+	INNER JOIN #sAgentPitCountLst sapcl
+	ON sapcl.AgentCodeIn = vdsx.AgentCodeIn
+	LEFT JOIN 
+	#sTempAgentLabelList stall
+	ON stall.AgentCodeIn = vdsx.AgentCodeIn 
+	WHERE 
+	stall.AgentCodeIn IS NULL
 
-	PRINT ('after #sTmpDataList' + CONVERT( VARCHAR(24), GETDATE(), 121))
+	-- 3. insert from #sAgentTotalPitCountLst
+	INSERT INTO #sTempAgentLabelList
+	(
+	    AgentCodeIn,
+	    LabelCode,
+	    ExtCount
+	)
+	SELECT 
+	vdsx.AgentCodeIn,
+	'FIRSTCHECKIN' AS LabelCode,
+	0
+	FROM @vDataSet_XML vdsx
+	INNER JOIN 
+	#sAgentTotalPitCountLst satpcl
+	ON satpcl.AgentCodeIn = vdsx.AgentCodeIn
+	LEFT JOIN 
+	#sTempAgentLabelList stall
+	ON stall.AgentCodeIn = vdsx.AgentCodeIn 
+	WHERE 
+	stall.AgentCodeIn IS NULL
+
+	-- 4.  insert from ##sAgentDaysSinceLastVisitLst
+
+	INSERT INTO #sTempAgentLabelList
+	(
+	    AgentCodeIn,
+	    LabelCode,
+	    ExtCount
+	)
+	SELECT 
+	vdsx.AgentCodeIn,
+	'NOCHECKINOVERMONTH' AS LabelCode,
+	sadslvl.DaysSinceLastVisit AS ExtCount
+	FROM @vDataSet_XML vdsx
+	INNER JOIN #sAgentDaysSinceLastVisitLst sadslvl
+	ON sadslvl.AgentCodeIn = vdsx.AgentCodeIn
+	WHERE 
+	sadslvl.DaysSinceLastVisit >= 30
+	-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 	INSERT INTO #sDataLabelList
 	(
 	    AgentCodeIn,
@@ -303,30 +412,19 @@ BEGIN
 	    TagColor,
 	    FontColor
 	)
-	SELECT A.AgentCodeIn,
-	Split.a.value('.', 'VARCHAR(100)'),
-	CASE WHEN  Split.a.value('.', 'VARCHAR(100)') = 'NOCHECKINOVERMONTH' THEN A.DaysSinceLastVisit ELSE N'' END, -- CASE WHEN  Split.a.value('.', 'VARCHAR(100)') = 'NOCHECKINOVERMONTH' THEN A.DaysSinceLastVisit ELSE N'' END
-	'',
-	''
-	FROM
-	(
-		SELECT AgentCodeIn,
-		CAST('<M>' + REPLACE(stdl.LabelCodeDisplay, ',', '</M><M>') + '</M>' AS XML) AS LabelCode,
-		CASE WHEN stdl.DaysSinceLastVisit >= 30 THEN CAST(stdl.DaysSinceLastVisit AS NVARCHAR(50)) ELSE NULL END AS DaysSinceLastVisit
-		FROM #sTmpDataList stdl
-	) AS A
-	   CROSS APPLY LabelCode.nodes('/M') AS Split(a)
-PRINT ('after #sDataLabelList ' + CONVERT( VARCHAR(24), GETDATE(), 121))
-	   UPDATE sdl 
-	   SET 
-	   sdl.LabelName = CASE WHEN sdl.LabelCode = 'NOCHECKINOVERMONTH'
-	   THEN sdl.LabelName + al.LabelTitle ELSE al.LabelTitle END,
-	   sdl.TagColor = al.BackgroundColor,
-	   sdl.FontColor = al.FontColor 
-	   FROM #sDataLabelList sdl
-		INNER JOIN dbo.AgentLabel al ON al.LabelCode = sdl.LabelCode
+	SELECT 
+	stall.AgentCodeIn,
+	stall.LabelCode,
+	CASE WHEN stall.LabelCode = 'NOCHECKINOVERMONTH' THEN 
+		CAST(stall.ExtCount AS NVARCHAR(50)) + al.LabelTitle  
+		ELSE al.LabelTitle END
+		AS LabelName,
+	al.BackgroundColor AS TagColor,
+	al.FontColor AS FontColor
+	FROM #sTempAgentLabelList stall
+	INNER JOIN dbo.AgentLabel al 
+	ON al.LabelCode = stall.LabelCode
 		AND al.RecStatus = 'A'
-	PRINT ('after UPDATE sdl ' + CONVERT( VARCHAR(24), GETDATE(), 121))
 
 	SELECT sdl.AgentCodeIn,
           sdl.LabelCode,
@@ -337,9 +435,8 @@ PRINT ('after #sDataLabelList ' + CONVERT( VARCHAR(24), GETDATE(), 121))
 	WHERE LabelName <> ''
 
 
-	
-	IF OBJECT_ID('tempdb..#sPitTranList') IS NOT NULL 
-		DROP TABLE #sPitTranList
+	IF OBJECT_ID('tempdb..#sPitTranList_Label') IS NOT NULL 
+		DROP TABLE #sPitTranList_Label
 
 	IF OBJECT_ID('tempdb..#sAgentLabel') IS NOT NULL 
 		DROP TABLE #sAgentLabel
@@ -362,6 +459,12 @@ PRINT ('after #sDataLabelList ' + CONVERT( VARCHAR(24), GETDATE(), 121))
 
 	IF OBJECT_ID('tempdb..#sAgentDaysSinceLastVisitLst') IS NOT NULL 
 		DROP TABLE #sAgentDaysSinceLastVisitLst		
+
+	IF OBJECT_ID('tempdb..#sTempAgentLabelList') IS NOT NULL 
+		DROP TABLE #sTempAgentLabelList	
+		
+
+
 
 
 

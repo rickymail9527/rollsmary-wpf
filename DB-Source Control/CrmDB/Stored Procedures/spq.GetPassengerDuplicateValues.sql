@@ -23,6 +23,4 @@ AS
             END;
     END;
 
-
-
 GO

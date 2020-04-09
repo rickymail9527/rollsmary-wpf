@@ -11,14 +11,14 @@ CREATE TABLE [dbo].[eOperateTranSMS]
 [wSendDateTime] [datetime2] NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eOperateT__wUpdD__78A9CE29] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eOperateT__wUpdD__5A90F20B] DEFAULT ([dbo].[fnUTC8Now]()),
 [wNeedNotSend] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSMSRID] [bigint] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
 )
 GO
-ALTER TABLE [dbo].[eOperateTranSMS] ADD CONSTRAINT [eOperateTranSMS_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+ALTER TABLE [dbo].[eOperateTranSMS] ADD CONSTRAINT [eOperateTranSMS_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO

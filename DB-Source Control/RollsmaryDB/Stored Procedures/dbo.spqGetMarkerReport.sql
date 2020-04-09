@@ -265,7 +265,7 @@ BEGIN
 		Where 
 			--(wDate > @pDate or (wDate = @pDate and wShift > @pShift))
 			Convert(date, e.wCurDateTime) > @pDate
-			And e.wTranType IN ('SR','IR','CIR','PR') 
+			And e.wTranType IN ('SR','IR','CIR') 
 			And (@pType = '' Or e.wIOUType = @pType)
 			And (@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 		Group by e.wTranType, e.wRefNo, e.wAgentCodeIn
@@ -337,10 +337,10 @@ BEGIN
 			And 
 				( ag2.wLineGrp=@pShowLineGrp or @pShowLineGrp='' )
 			And
-				(iou.wTranType In ('IO','CIO','PO') or  
+				(iou.wTranType In ('IO','CIO') or  
 					(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			AND
-				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO','PO'))
+				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO'))
 			AND
 				(ISNULL(@pCompNo,'') = '' OR iou.wCompNo In (Select wCompNo From @sCompList))
 			AND
@@ -501,10 +501,10 @@ BEGIN
 			And 
 				( ag2.wLineGrp=@pShowLineGrp or @pShowLineGrp='' )
 			And
-				(iou.wTranType In ('IO','CIO','PO') or  
+				(iou.wTranType In ('IO','CIO') or  
 					(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			AND
-				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO','PO'))
+				(@pIOUType = 'Y' OR iou.wTranType IN ('SO','IO','CIO'))
 			AND
 				(ISNULL(@pCompNo,'') = '' OR iou.wCompNo In (Select wCompNo From @sCompList))
 			AND
@@ -660,7 +660,6 @@ BEGIN
 		DROP TABLE #sTmpLevelList
 
 END
-
 
 
 

@@ -32,5 +32,4 @@ sLoop:
 	RETURN @sNewStr
 	END
 
-
 GO

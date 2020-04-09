@@ -5,7 +5,7 @@ GO
 CREATE PROCEDURE [spq].[GetAccTypeRuleV4]
 (
 /*
-	OP#35026  AccTypeRule 會籍層級計算的Rule, 從AgentAccTypeUpDownRule取Record出來
+	OP#35026  AccTypeRule
 
 	exec SUNERP.spq.GetAccTypeRuleV4
 */

@@ -25,7 +25,7 @@ AS
 	SET @pErrCode = 0;
 	SET @pErrMsg = N'';
 
-
+	SET @pIsReturnRID = 'Y'
 
 	DECLARE
 		@sThisTableName  VARCHAR(50)   = 'eRollTran',
@@ -300,27 +300,31 @@ AS
 		WHERE
 			RowID = @pPitTranRID;	
 		--OP : 33856 場面分客改為分Section 17/10/2019
-		DECLARE @sSectionXML XML = ''
-		SELECT @sSectionXML = 
-		(
-		SELECT
-		0 As RowID ,
-        @sRollTranNo AS wTranNo ,
-        CheckInDT AS wCurDateTime ,
-        '' AS wGuid ,
-        1 AS wSection
-		FROM #sPitTran
-		FOR XML RAW('Record'), ROOT('DataSet')
-		);
+
+		IF (SELECT COUNT(*) FROM Rollsmary.dbo.eRollTranDtlSection WHERE wTranNo = @sRollTranNo AND wSection = 1) = 0
+		BEGIN
+			DECLARE @sSectionXML XML = ''
+			SELECT @sSectionXML = 
+			(
+				SELECT
+					0 As RowID ,
+					@sRollTranNo AS wTranNo ,
+					CheckInDT AS wCurDateTime ,
+					'' AS wGuid ,
+					1 AS wSection
+				FROM #sPitTran
+				FOR XML RAW('Record'), ROOT('DataSet')
+			);
 
 		
-		INSERT INTO #sRowID ( RowID )
-		EXEC RollsMary.spa.SetRollTranDtlSection @pXML = @sSectionXML ,                 -- xml
-		                                         @pActionType = 'I' ,            -- char(1)
-		                                         @pMainCompNo = @pMainCompNo ,             -- int
-		                                         @pNonceToken = '' ,            -- varchar(64)
-		                                         @pErrCode = @pErrCode OUTPUT , -- int
-		                                         @pErrMsg = @pErrMsg OUTPUT     -- nvarchar(200)
+			INSERT INTO #sRowID ( RowID )
+			EXEC RollsMary.spa.SetRollTranDtlSection @pXML = @sSectionXML ,                 -- xml
+													 @pActionType = 'I' ,            -- char(1)
+													 @pMainCompNo = @pMainCompNo ,             -- int
+													 @pNonceToken = '' ,            -- varchar(64)
+													 @pErrCode = @pErrCode OUTPUT , -- int
+													 @pErrMsg = @pErrMsg OUTPUT     -- nvarchar(200)
+		END
 		IF @pErrCode > 0
         BEGIN
             RAISERROR(@pErrMsg, 16, 1);

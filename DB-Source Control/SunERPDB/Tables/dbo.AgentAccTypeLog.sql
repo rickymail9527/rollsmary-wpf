@@ -60,11 +60,3 @@ CREATE TABLE [dbo].[AgentAccTypeLog]
 GO
 ALTER TABLE [dbo].[AgentAccTypeLog] ADD CONSTRAINT [PK_AgentAccTypeLog] PRIMARY KEY CLUSTERED  ([AgentCodeIn], [UpdDataAction]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'OP#34846', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeLog', 'COLUMN', N'AgentCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'OP#35026 ', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeLog', 'COLUMN', N'CalUpKeepJson'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'更新有錯誤時的備註', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeLog', 'COLUMN', N'UpdateErrorRemark'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Y/N有更新錯誤.e.g mAgent &  AgentAccType類型不一致', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeLog', 'COLUMN', N'UpdateHasError'
-GO

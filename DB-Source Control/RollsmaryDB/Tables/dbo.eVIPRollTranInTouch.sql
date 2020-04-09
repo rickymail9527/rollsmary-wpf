@@ -20,5 +20,3 @@ ALTER TABLE [dbo].[eVIPRollTranInTouch] ADD CONSTRAINT [PK_eVIPRollTranInTouch] 
 GO
 CREATE NONCLUSTERED INDEX [PI_eVIPRollTranInTouch_01] ON [dbo].[eVIPRollTranInTouch] ([wCurDateTime] DESC, [wRollTranNo]) INCLUDE ([wStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'NOT_TOUCHED = 未接觸, TOUCHED = 已接觸, DONTDISTURB = 不便打擾, LEFT = 已離場', 'SCHEMA', N'dbo', 'TABLE', N'eVIPRollTranInTouch', 'COLUMN', N'wStatus'
-GO

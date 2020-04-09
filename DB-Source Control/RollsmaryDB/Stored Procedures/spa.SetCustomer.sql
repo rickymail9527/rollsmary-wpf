@@ -110,7 +110,7 @@ BEGIN
 		#sDataSet_SetUsrSMSTel_Tmp
 	FROM OPENXML (@sDocHandle, 'DataSet/DataSet/UsrSMSTelRecord', 1)
 	WITH (
-		RowID BIGINT, wAgentCodeIn VARCHAR(14), wCustomerRid VARCHAR(14), wType VARCHAR(10), wUserLineGrp NVARCHAR(10), wDialCode VARCHAR(5), wTel VARCHAR(20), wSMSGrp VARCHAR(50), wCountryCode CHAR(3),wSunBinding char(1),wUpdBy BIGINT,wUpdDt DATETIME2(7),wStatus CHAR(1), RecordState VARCHAR(1)
+		RowID BIGINT, wAgentCodeIn VARCHAR(14), wCustomerRid VARCHAR(14), wType VARCHAR(10), wUserLineGrp NVARCHAR(10), wDialCode VARCHAR(5), wTel VARCHAR(20), wSMSGrp VARCHAR(50), wCountryCode CHAR(3), RecordState VARCHAR(1)
 	)
 
 	IF EXISTS (SELECT 1 FROM #sDataSet_SetCustomer AS sdssc WHERE sdssc.wIsCertification = 'Y' AND (ISNULL(sdssc.wIDNo, '') = '' OR ISNULL(sdssc.wIDType, '') = ''))

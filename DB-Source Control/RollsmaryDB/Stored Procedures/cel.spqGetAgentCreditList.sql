@@ -36,3 +36,5 @@ END
 
 
 GO
+GRANT EXECUTE ON  [cel].[spqGetAgentCreditList] TO [ITUserSU]
+GO

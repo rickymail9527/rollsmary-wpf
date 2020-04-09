@@ -22,12 +22,12 @@ CREATE TABLE [dbo].[PokerCentre]
 [ReqChipBAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PokerTranCentre_ReqChipBAmt] DEFAULT ((0)),
 [ReqIOUAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PokerTranCentre_ReqIOUAmt] DEFAULT ((0)),
 [ReqCashAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PokerTranCentre_ReqCashAmt] DEFAULT ((0)),
-[ReqNoCommAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PokerCentre_ReqNoCommRate] DEFAULT ((0)),
 [ChipAmt] [numeric] (18, 4) NOT NULL,
 [SourceType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [HasIVR] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PokerTranCentre_HasIVR] DEFAULT ('("N")'),
 [UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL
+[UpdDT] [datetime2] NOT NULL,
+[ReqNoCommAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PokerCentre_ReqNoCommRate] DEFAULT ((0))
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -103,9 +103,9 @@ END
 GO
 ALTER TABLE [dbo].[PokerCentre] ADD CONSTRAINT [PK_PokerTranCentre] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PokerCentre_idx01] ON [dbo].[PokerCentre] ([PokerAgentRollRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PokerCentre_idx01] ON [dbo].[PokerCentre] ([PokerAgentRollRID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PokerCentre_idx02] ON [dbo].[PokerCentre] ([PokerAgentRollRID], [AgentCodeIn], [PokerCentreRID], [RecStatus], [RecType], [TranType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PokerCentre_idx02] ON [dbo].[PokerCentre] ([PokerAgentRollRID], [AgentCodeIn], [PokerCentreRID], [RecStatus], [RecType], [TranType]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PokerCentre_idx03] ON [dbo].[PokerCentre] ([PokerAgentRollRID], [PokerCentreRID], [RecType], [TranType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PokerCentre_idx03] ON [dbo].[PokerCentre] ([PokerAgentRollRID], [PokerCentreRID], [RecType], [TranType]) ON [OLTP_DFG]
 GO

@@ -61,6 +61,4 @@ BEGIN
 	DROP TABLE #sIOURowID
 
 END
-
-
 GO

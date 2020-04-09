@@ -8,7 +8,7 @@ CREATE TABLE [dbo].[eForeignTranDtlRoll]
 [wCommRate] [numeric] (18, 4) NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eForeignTranDtlRoll] ADD CONSTRAINT [PK_eForeignTranDtlRoll] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eForeignTranDtlRoll] ADD CONSTRAINT [PK_eForeignTranDtlRoll] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

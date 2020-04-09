@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [util].[SetAgentLabel_CREDITCONTROL] 
+CREATE PROCEDURE [util].[SetAgentLabel_CreditControl] 
 	/*
 		Gen Agent相關Label 
 

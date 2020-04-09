@@ -28,7 +28,7 @@ BEGIN
 		(
 		wCompCName nvarchar(30),
 		wAgentCode nvarchar(20),
-		wAgentCName nvarchar(50),
+		wAgentCName nvarchar(30),
 		wDnAgentCode nvarchar(20),
 		wDnAgentCName nvarchar(30),
 		wAgentCode_Display nvarchar(30),
@@ -90,7 +90,7 @@ BEGIN
     	wAgentCodeIn varchar(14) default '',
     	wAgentCode nvarchar(20),
 		wAgentCode_Display nvarchar(30),
-    	wAgentCName nvarchar(50),
+    	wAgentCName nvarchar(30),
     	wDnAgentCodeIn varchar(14) default '',
     	wDnAgentCode nvarchar(20),
     	wDnAgentCode_Display nvarchar(30),

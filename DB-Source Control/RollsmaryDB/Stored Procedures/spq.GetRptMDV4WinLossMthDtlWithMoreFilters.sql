@@ -42,7 +42,7 @@ BEGIN
     --	wAmountType nvarchar(30)
     --)
     --SELECT * FROM @Result
-	--RETURN
+
     -----------------------------------------------
     DECLARE @sCurYearMth VARCHAR(6),
             @sCount INT = 0,

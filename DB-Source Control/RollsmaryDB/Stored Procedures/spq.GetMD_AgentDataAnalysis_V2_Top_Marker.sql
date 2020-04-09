@@ -728,7 +728,7 @@ BEGIN
 				eit.wAmountHKD
 			 FROM dbo.eIOUTran AS eit
 			 INNER JOIN #sTmpGrpLevelList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
+			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
 				  AND eit.wStatus = 'C'
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
@@ -738,7 +738,7 @@ BEGIN
 				eit.wAmountHKD
 			 FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 			 INNER JOIN #sTmpGrpLevelList AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
+			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
 				  AND eit.wStatus = 'C'
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate

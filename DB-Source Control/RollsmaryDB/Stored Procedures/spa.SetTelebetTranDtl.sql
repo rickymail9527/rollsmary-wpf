@@ -183,7 +183,7 @@ BEGIN
 					SUM(CASE WHEN iou.wRollSource IN ('MTHINT') THEN iou.wAmount ELSE 0 END) AS wAmount_MI
 				FROM #sDataSet_TelebetTranDtl cuhrn
 				LEFT JOIN eIOUTran iou ON iou.wGuid = cuhrn.wIOUGuid
-				WHERE iou.wTranType IN ('SO', 'IO', 'CIO','PO')
+				WHERE iou.wTranType IN ('SO', 'IO', 'CIO')
 				GROUP BY cuhrn.RowID
 			)
 			UPDATE tmp 

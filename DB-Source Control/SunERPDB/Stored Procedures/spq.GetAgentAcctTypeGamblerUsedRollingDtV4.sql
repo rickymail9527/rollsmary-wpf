@@ -5,7 +5,7 @@ GO
 CREATE PROCEDURE [spq].[GetAgentAcctTypeGamblerUsedRollingDtV4]
 (
 /*
-		OP#35026  取得Gambler UsedRollingDt	
+		OP#35026 OP#35026 取得Gambler UsedRollingDt	
 
 
 */
@@ -55,15 +55,6 @@ begin
 			);
 
 
-	IF @pTestMode = 21
-	BEGIN
-		SELECT eaattv.RowID,eaattv.wAgentCodeIn,eaattv.wAccountTypeTo,wUsedRollingEndDt,eaattv.wUpdDt
-		FROM Rollsmary.dbo.eAgentAccountTypeTranV2 AS eaattv
-		INNER JOIN #sAgentList_UsedRollingDtV4 AS sal ON eaattv.wAgentCodeIn = sal.AgentCodeIn AND eaattv.wAccountTypeTo > sal.AccountTypeOrg
-		LEFT JOIN SUNERP.dbo.AgentAccType AS aat on eaattv.wAgentCodeIn = aat.AgentCodeIn AND 
-					aat.AccountType = eaattv.wAccountTypeTo AND aat.LevelDate  = eaattv.wLevelDate
-		WHERE eaattv.wRuleGroupTo = 'GAMBLER' AND eaattv.wRecStatus = 'A' AND  eaattv.wUpdDt >= @pStartDt AND eaattv.wUsedRollingEndDt IS NOT NULL AND aat.AgentCodeIn IS NULL
-	END
 
 	INSERT INTO #sOrgAgentAccountTypeTranV2_UsedRollingDtV4(RowID, AgentCodeIn, AccountType, UsedRollingEndDt, UpdDt)
 	SELECT eaattv.RowID,eaattv.wAgentCodeIn,eaattv.wAccountTypeTo,wUsedRollingEndDt,eaattv.wUpdDt

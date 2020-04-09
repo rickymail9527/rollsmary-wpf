@@ -7,7 +7,7 @@ CREATE TABLE [dbo].[mRoleProgDtl]
 [wValue] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
 [wUpdDt] [datetime2] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mRoleProgDtl] ADD CONSTRAINT [PK_mRoleProgDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mRoleProgDtl] ADD CONSTRAINT [PK_mRoleProgDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

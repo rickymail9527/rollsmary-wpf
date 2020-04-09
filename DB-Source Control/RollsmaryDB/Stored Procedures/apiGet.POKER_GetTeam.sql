@@ -33,11 +33,11 @@ BEGIN
 	      m.wAgentCodeIn AS wTeamAgentCodeIn,
 	      m.wCName,
 	      m.wEName,
-	      ISNULL(pa.PokerNickName,'') AS wPokerNickName,
+	      mae.wPokerNickName,
 		  '' AS wPhoto
 	FROM cteTeamAgentIn AS ctai
     INNER JOIN dbo.mAgent m ON ctai.wAgentCodeIn = m.wAgentCodeIn 
-	left JOIN SUNERP.dbo.PokerAgent pa WITH(NOLOCK) ON pa.AgentCodeIn = m.wAgentCodeIn
+	INNER JOIN dbo.mAgentExt mae WITH(NOLOCK) ON mae.wAgentCodeIn = m.wAgentCodeIn
     WHERE m.wAgentLevel =3 AND m.wStatus = 'A';
 
 END;

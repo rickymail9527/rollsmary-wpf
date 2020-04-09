@@ -225,8 +225,6 @@ BEGIN
 		,wRealOutstanding_F_OD NUMERIC(18,4)
 		,wRealOutstanding_POKER_OD NUMERIC(18,4)
 
-		,wDnLvlAgentCodeIn VARCHAR(14)
-
 		,UNIQUE (wAgentCodeIn ASC,wAgentLevel ASC)
 	)
 

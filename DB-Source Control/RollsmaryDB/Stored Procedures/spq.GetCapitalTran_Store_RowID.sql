@@ -205,5 +205,4 @@ BEGIN
 		ON ect.wCustomerRid = mc.RowID
 	WHERE ect.RowID = @pRowID;
 END
-
 GO

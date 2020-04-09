@@ -2,14 +2,11 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
-
-
-CREATE PROCEDURE  [test].[GetCreditControlAgentListV2] (
+CREATE  PROCEDURE  [test].[GetCreditControlAgentListV2] (
 	/*
 		版面: 信貸監控V2 (左面Main Panel)
-				
-	*/
+
+	*/							 
 	@pType						VARCHAR(10) = 'ALL',		-- ALL/NEW/FOLLOW/BLACKLIST/BOOKMARK
     @pShowSubsidiary			CHAR(1) = '',				-- 	A = 代理 / S = 股東線  /L 全部
 	@pShowType					CHAR(1)='',				-- N = 單一 / Y = 包括下線 (顯示下線名) / D = 直接信貸 (單一 但數字包括下線)
@@ -43,7 +40,7 @@ CREATE PROCEDURE  [test].[GetCreditControlAgentListV2] (
 	@pSolutionExpDateFm			DATE = NULL,				-- 方案到期日	Fm
 	@pSolutionExpDateTo			DATE = NULL,				-- 方案到期日	To
     @pBadDebtOnly				CHAR(1) = 'N',				-- 只顯示壞帳
-	@pInterestOnly				CHAR(1) = 'N',				-- 只有利息戶口顯示
+	@pInterestOnly				CHAR(1) = 'A',				-- 只有利息戶口顯示
 	@pFreezeOnly				CHAR(1) = 'N',				-- 只顯示凍結
 	@pShowALL					CHAR(1) = 'N',				-- 顯示所有 凍結 | 壞帳
 	@pCheckPlan					CHAR(1) = 'A',				-- Y = 有方案 N = 冇方案 A = ALL
@@ -56,19 +53,23 @@ CREATE PROCEDURE  [test].[GetCreditControlAgentListV2] (
 	@pGroup						CHAR(1) = 'N',				-- 群組
 	@pCreditFull				CHAR(1) = 'N',				-- 額度屆滿
 	@pFirstCreditMarkerExpire	CHAR(1) = 'N',				-- 首次批額簽碼過期
-	@pHoldComm					CHAR(1) = 'N',				-- HOLD佣出M
+	@pHoldComm					CHAR(1) = 'A',				-- HOLD佣出M
+	@pWithoutFreezeAmt			CHAR(1) = 'N',				-- 扣除凍結數
 	@pContactMethordType		VARCHAR(10) = '',			-- 聯絡方式
 	@pResponseStatus			VARCHAR(15) ='',			-- 接聽狀態
 	@pDayMissingContactFm		INT = 0,					-- 失聯天數 Fm
 	@pDayMissingContactTo		INT = 0,					-- 失聯天數 To
 	@pSuccessFm					INT	= -1,					-- 約見逹標次數	Fm 
-	@pSuccessTo					INT	= -1					-- 約見逹標次數	To
-
+	@pSuccessTo					INT	= -1,					-- 約見逹標次數	To
+	@pLineGrp                   NVARCHAR(10),                -- 線組 --2017-05-18 R#30577 加上wLineGrp處理
+	@pArrearage                 CHAR(1) = 'N',             --欠消費 2018-07-12 OP#18519, 信用監控V2及報表加顯示消費數
+	@pTeamRid					BIGINT	=0,					--跟進組別	
+	@pUsrRID					BIGINT	=0					--跟進人  0=所有跟進人  1=沒有跟進人	>1=UsrRID
     ----------------------------------------------------------------------------
     -- Sample Call
     ----------------------------------------------------------------------------
-    -- EXEC spq.GetCreditControlAgentListV2 @pType = 'ALL', @pShowSubsidiary = 'D', @pAgentCodeIn = '1000010180'
-	--EXEC spq.GetCreditControlAgentListV2 @pType = 'ALL', @pShowSubsidiary = 'L', @pAgentCodeIn = '1000049275'
+    -- EXEC spq.GetCreditControlAgentListV2 @pType = 'ALL', @pShowSubsidiary = 'D', @pAgentCodeIn = '1000010180', @pLineGrp = N''
+	--EXEC spq.GetCreditControlAgentListV2 @pType = 'ALL', @pShowSubsidiary = 'N', @pAgentCodeIn = '1000010180', @pLineGrp = N''
     --
 
     /*
@@ -89,6 +90,7 @@ CREATE PROCEDURE  [test].[GetCreditControlAgentListV2] (
 	2016-07-04
 	@pInterestOnly -- 只有利息戶口顯示
 
+	'A' 全選
 	'Y' 只係出無借貸, 但有罰息既戶口
 	'N' 唔出無借貸, 但有罰息既戶口
 	--------------------------------------------------------------------------
@@ -116,7 +118,7 @@ BEGIN
 	/*-  
 	-- dbml	
 	DECLARE  @RtnResult TABLE  (
-		wAgentCName nvarchar(30)
+		wAgentCName nvarchar(50)
 		,wAgentCode_Display nvarchar(60)
 		,wAgentCode nvarchar(20)
 		,wLineGrp nvarchar(10)
@@ -163,7 +165,7 @@ BEGIN
 		,wHasPlan CHAR(1)
 		,wShowSubsidiary CHAR(1)
 		,wShowType CHAR(1)
-
+		,wArrearageAmount  NUMERIC(18,4)    --欠消費数 2018-07-12 OP#18519, 信用監控V2及報表加顯示消費數
 	)
 
 	SELECT * FROM @RtnResult
@@ -172,10 +174,11 @@ BEGIN
   
 
 	CREATE TABLE #RtnTable (
-		wAgentCName nvarchar(30)
+		wAgentCName nvarchar(50)
 		,wAgentCode_Display nvarchar(60)
 		,wAgentCode nvarchar(20)
 		,wLineGrp nvarchar(10)
+		,wViewGrp nvarchar(10)
 		,wIntroducerCredit nvarchar(40)
 		,wOutsideCreditRemark nvarchar(200)
 		,wAgentCodeIn varchar(14)
@@ -218,7 +221,7 @@ BEGIN
 		,wStatus  varchar(1)
 		,wAppointmentStatus varchar(10)
 		,wHasPlan CHAR(1)
-		,wLabelCount varchar(1000)
+		,wArrearageAmount  NUMERIC(18,4)    --欠消費数 2018-07-12 OP#18519, 信用監控V2及報表加顯示消費數
 	)
 
 
@@ -240,19 +243,32 @@ BEGIN
 
     DECLARE 
     	@sNow		DATETIME2
-        
+    DECLARE @sCurYearMth VARCHAR(6)='';
+	    
     SET @sNow = dbo.fnUTC8Now()
 	SET @pAgentCodeIn = ISNULL(@pAgentCodeIn,'')
-	SELECT wCurr AS wCurrCode, wToCurr AS wToCurrCode, wFxRate, 'D' AS wRateType INTO #sCurrRate FROM dbo.fnGetCurrListByDate('','HKD', dbo.fnUTC8Now())
+	SET @sCurYearMth = CONVERT(VARCHAR(6), @sNow, 112);
+
+	--2018-05-21 OP#18507, 信貸監控V2匯率問題，Marker和Credit 都要用HKD兌其他貨幣的匯率
+	--SELECT wCurr AS wCurrCode, wToCurr AS wToCurrCode, wFxRate, 'D' AS wRateType INTO #sCurrRate FROM dbo.fnGetCurrListByDate('','HKD', dbo.fnUTC8Now())
+	SELECT wToCurr AS wCurrCode, wCurr AS wToCurrCode, 1/ISNULL(wFxRate,1) AS wFxRate, 'D' AS wRateType INTO #sCurrRate FROM dbo.fnGetCurrListByDate('HKD','', dbo.fnUTC8Now())
     ----------------------------------------------------------------------------
-    -- Exclude LineGrp
+    -- Exclude LineGrp (HaveCounter = -2, 無counter 但當外線)
     ----------------------------------------------------------------------------
 	DECLARE @sExcludeLineGrp AS TABLE (
     	wLineGrp			NVARCHAR(10) PRIMARY KEY
     )
     
     INSERT INTO @sExcludeLineGrp(wLineGrp)
-	SELECT wLineGrp FROM mCompanyLineGrp clg WHERE wLineGrp != '' AND clg.wExpireYearMth = '' AND wHaveCounter = 1 GROUP BY wLineGrp
+	SELECT wLineGrp FROM mCompanyLineGrp clg WHERE (wLineGrp != '' AND clg.wExpireYearMth = '' AND wHaveCounter IN (1,-2)) GROUP BY wLineGrp
+
+	-- 要包括: Q線16年7月份開始的M單, R線除銀2場館的M單
+	DELETE FROM @sExcludeLineGrp WHERE wLineGrp In ('Q', 'R')	
+
+	-- P當外線
+	IF (SELECT COUNT(*) FROM @sExcludeLineGrp WHERE wLineGrp ='P') =0 BEGIN
+		INSERT INTO @sExcludeLineGrp(wLineGrp) SELECT 'P'	
+	END
     ----------------------------------------------------------------------------
     -- For Agent Grouping & Agent Scope
     ----------------------------------------------------------------------------
@@ -270,6 +286,14 @@ BEGIN
 		wType				varchar(50),
 		wStatus				CHAR(1)
 	)
+
+		CREATE TABLE #sFinalAgentFilter (
+		wAgentCodeIn		VARCHAR(14) PRIMARY KEY NOT NULL,
+		wAgentLevel			INT,
+		wIsShareGrp			CHAR(1),
+		wType				varchar(50),
+		wStatus				CHAR(1)
+	)
     
     -- Temp use, for filter out 直接授信 & LineGrp
    	INSERT INTO 
@@ -281,9 +305,9 @@ BEGIN
 	LEFT JOIN
 		@sExcludeLineGrp filLineGrp ON a.wLineGrp = filLineGrp.wLineGrp
 	WHERE 
-		(@pShowType != 'D' OR ISNULL(wIsDirectCreditAcc, 'N') = 'Y')   -- WHEN 'D', only takes wIsDirectCreditAcc
-	AND
-		filLineGrp.wLineGrp IS NULL;		
+		wAgentLevel != 1
+	AND (@pShowType != 'D' OR ISNULL(wIsDirectCreditAcc, 'N') = 'Y')   -- WHEN 'D', only takes wIsDirectCreditAcc
+	AND filLineGrp.wLineGrp IS NULL
     
 	--用於查找代理的過濾條件 用於替代cteCapitalAgentListAll
 	DECLARE  @sCapitalAgentView as TABLE(
@@ -296,7 +320,9 @@ BEGIN
 		wLvlAgentCodeIn VARCHAR(14)
 	)
 
-	;WITH cteCapitalAgent AS ( 
+
+	
+;WITH cteCapitalAgent AS ( 
 		SELECT 
 			DISTINCT mab.wAgentCodeIn 
 		FROM dbo.mAgentBal mab
@@ -314,6 +340,7 @@ BEGIN
 			ON ca.wAgentCodeIn = mal.wLvlAgentCodeIn
 		WHERE 
 			ca.wAgentCodeIn IS NOT NULL
+			AND (mal.wExpireYearMth='' OR mal.wExpireYearMth>=@sCurYearMth)
 		)	
 	INSERT INTO
 		@sCapitalAgentView
@@ -326,9 +353,9 @@ BEGIN
 		INNER JOIN dbo.mAgent ma
 			ON ma.wAgentCodeIn = mab.wAgentCodeIn
 		WHERE 
-			(mab.wCapitalAmt > 0 OR mab.wForeignCapitalAmt > 0)
-			AND ma.wAgentLevel = 3)
-
+			(mab.wCapitalAmt > 0 OR mab.wForeignCapitalAmt > 0))
+			--AND ma.wAgentLevel = 3) 
+			
 	INSERT INTO @sShareAgentView (wAgentCodeIn, wLvlAgentCodeIn)
 	SELECT 
 		mal.wAgentCodeIn, 
@@ -338,239 +365,10 @@ BEGIN
 		ON csal.wAgentCodeIn = mal.wLvlAgentCodeIn
 	WHERE  mal.wExpireYearMth = '';
 
-	IF lEN(@pAgentCodeIn)>0 BEGIN 
-		DECLARE @sShowSubsidiary CHAR(1) = @pShowSubsidiary;
-		SET @pShowSubsidiary='L'
-	END
-
-	
-	/*備註:以下情況為"不查詢戶口":
-		  -- 代理+單一 = 代理+包下線
-		  -- 股東+單一 = 股東+包下線
-	*/		
-	---代理--------------------------------------------------------------
-	IF (@pShowSubsidiary = 'A' AND @pShowType='N') or (@pShowSubsidiary = 'A' AND @pShowType='Y') BEGIN							--代理+單一(有戶口顯示單個代理,沒戶口:顯示所有代理)							
-		INSERT INTO
-			#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
-		SELECT 
-			DISTINCT
-			mal.wAgentCodeIn, 
-			mal.wLvlAgentCodeIn
-		FROM dbo.mAgentLevel mal
-		INNER JOIN #sAgentFilter filDirectCredit ON mal.wAgentCodeIn = filDirectCredit.wAgentCodeIn		
-		LEFT JOIN @sCapitalAgentView ca
-			ON ca.wAgentCodeIn = mal.wAgentCodeIn
-		WHERE 
-		ca.wAgentCodeIn IS NULL
-		AND (@pAgentCodeIn = '' OR mal.wAgentCodeIn = @pAgentCodeIn)
-		AND mal.wExpireYearMth = ''
-	
-	END 	
-								
-	-- ELSE IF ( @pShowSubsidiary = 'A' AND @pShowType='Y')  BEGIN--代理+包含下線(有戶口顯示該代理及其下線;沒戶口顯示所有代理)														
-		-- INSERT INTO
-			-- #sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
-		-- SELECT 
-			-- DISTINCT
-			-- mal.wAgentCodeIn, 
-			-- mal.wAgentCodeIn
-		-- FROM dbo.mAgentLevel mal
-		-- INNER JOIN #sAgentFilter filDirectCredit ON mal.wAgentCodeIn = filDirectCredit.wAgentCodeIn		
-		-- LEFT JOIN @sCapitalAgentView ca
-			-- ON ca.wAgentCodeIn = mal.wAgentCodeIn
-		-- WHERE 
-		-- ca.wAgentCodeIn IS NULL
-		-- AND (@pAgentCodeIn = '' OR mal.wLvlAgentCodeIn = @pAgentCodeIn)
-		-- AND mal.wExpireYearMth = ''
-	
-	-- END 
-																
-	ELSE IF  @pShowSubsidiary = 'A' AND @pShowType='D'	BEGIN					--代理+直接信貸(代理為直接信貸,非直接信貸的代理不顯示)											IF @pAgentCodeIn = '' BEGIN							
-		WITH cteCapitalLstAll AS (						
-		SELECT 
-			DISTINCT
-			mal.wAgentCodeIn, 
-			mal.wLvlAgentCodeIn
-		FROM dbo.mAgentLevel mal
-		LEFT JOIN @sCapitalAgentView ca
-			ON ca.wAgentCodeIn = mal.wAgentCodeIn
-		WHERE 
-		ca.wAgentCodeIn IS NULL
-		AND mal.wExpireYearMth = ''
-		)										
-		, cteDirectAgent AS (
-		SELECT
-			wAgentCodeIn = a.wAgentCodeIn,fil.wAgentLevel
-		FROM
-			cteCapitalLstAll a
-		INNER JOIN
-			#sAgentFilter fil ON a.wAgentCodeIn = fil.wAgentCodeIn 
-		WHERE
-			ISNULL(fil.wIsShareGrp, 'N') != 'Y' AND fil.wAgentLevel > 2 AND fil.wType = 'AGENT' AND fil.wStatus = 'A'
-		)										
-		, cteDirectCreditLevel AS (
-			SELECT 
-				al.wAgentCodeIn, wDirectCreditAgentLevel = MAX(dc.wAgentLevel)
-			FROM 
-				dbo.mAgentLevel al 
-			INNER JOIN
-				cteDirectAgent dc ON al.wLvlAgentCodeIn = dc.wAgentCodeIn
-			WHERE
-				al.wExpireYearMth = ''
-			GROUP BY 
-				al.wAgentCodeIn
-		)
-
-		INSERT INTO
-			#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
-		SELECT
-			dcal.wAgentCodeIn, wLvlDirectCreditAgentCodeIn = al.wLvlAgentCodeIn
-		FROM
-			cteDirectCreditLevel dcal
-		INNER JOIN
-			dbo.mAgentLevel al ON al.wAgentCodeIn = dcal.wAgentCodeIn AND al.wAgentLevel = dcal.wDirectCreditAgentLevel
-		WHERE
-			al.wExpireYearMth = ''
-		GROUP BY
-			dcal.wAgentCodeIn, al.wLvlAgentCodeIn
-														
-	END
-															
-	-----股東線--------------------------------------------------------------
-	ELSE IF (@pShowSubsidiary = 'S' AND @pShowType='N') OR (@pShowSubsidiary = 'S' AND @pShowType='Y') BEGIN 					--股東+單一:有戶口顯示單個股東,沒戶口顯示所有股東
-		-- 股東線 = 尚有股本的股東線+連下線戶口			
-		INSERT INTO
-			#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
-		SELECT 
-			mal.wAgentCodeIn, 
-			mal.wLvlAgentCodeIn
-		FROM @sShareAgentView mal
-		INNER JOIN #sAgentFilter filDirectCredit ON mal.wAgentCodeIn = filDirectCredit.wAgentCodeIn
-		WHERE 
-			(@pAgentCodeIn = '' OR mal.wAgentCodeIn = @pAgentCodeIn)
-
-	END
-						
-	-- ELSE IF @pShowSubsidiary = 'S' AND @pShowType='Y' BEGIN 					--股東+包含下線:有戶口顯示該股東及其下線,沒戶口顯示所有股東
-		-- -- 股東線 = 尚有股本的股東線+連下線戶口								
-		-- INSERT INTO
-			-- #sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
-		-- SELECT 
-			-- mal.wAgentCodeIn, 
-			-- mal.wAgentCodeIn
-		-- FROM @sShareAgentView mal
-		-- INNER JOIN #sAgentFilter filDirectCredit ON mal.wAgentCodeIn = filDirectCredit.wAgentCodeIn
-		-- WHERE 
-			-- (@pAgentCodeIn = '' OR mal.wLvlAgentCodeIn = @pAgentCodeIn)
-	-- END
-																								
-	ELSE IF @pShowSubsidiary = 'S' AND @pShowType='D' BEGIN						--股東+直接信貸(非直接信貸的股東不顯示;已退股的股東不顯示)
-		WITH cteShareAgentAllLst AS(
-			SELECT 
-				mal.wAgentCodeIn, 
-				mal.wLvlAgentCodeIn
-			FROM @sShareAgentView mal
-			WHERE 
-				(@pAgentCodeIn = '' OR mal.wLvlAgentCodeIn = @pAgentCodeIn)
-		)								
-		, cteDirectAgent AS (
-		SELECT
-			wAgentCodeIn = a.wAgentCodeIn, fil.wAgentLevel
-		FROM
-			cteShareAgentAllLst a
-		INNER JOIN
-			#sAgentFilter fil ON a.wAgentCodeIn = fil.wAgentCodeIn 
-		WHERE
-			ISNULL (fil.wIsShareGrp, 'N') != 'Y' AND fil.wAgentLevel > 2 AND fil.wType = 'AGENT' AND fil.wStatus = 'A'
-		), cteDirectCreditLevel AS (
-			SELECT 
-				al.wAgentCodeIn, wDirectCreditAgentLevel = MAX(dc.wAgentLevel)
-			FROM 
-				dbo.mAgentLevel al 
-			INNER JOIN
-				cteDirectAgent dc ON al.wLvlAgentCodeIn = dc.wAgentCodeIn
-			WHERE
-				al.wExpireYearMth = ''
-			GROUP BY 
-				al.wAgentCodeIn
-		)
-
-		INSERT INTO
-			#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
-		SELECT
-			dcal.wAgentCodeIn, wLvlDirectCreditAgentCodeIn = al.wLvlAgentCodeIn
-		FROM
-			cteDirectCreditLevel dcal
-		INNER JOIN
-			dbo.mAgentLevel al ON al.wAgentCodeIn = dcal.wAgentCodeIn AND al.wAgentLevel = dcal.wDirectCreditAgentLevel
-		WHERE
-			al.wExpireYearMth = ''
-		GROUP BY
-			dcal.wAgentCodeIn, al.wLvlAgentCodeIn	
-	END	
-																											
-	------單一(若無搜索戶口,則包含下線所有戶口; 若有搜索戶口,則不包含下線) 
-	ELSE IF @pShowSubsidiary = 'L' AND  @pShowType='N' BEGIN					--全部+單一
-		INSERT INTO
-			#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
-		SELECT
-			al.wAgentCodeIn, al.wAgentCodeIn
-		FROM
-			mAgentLevel al
-		LEFT JOIN
-			#sAgentFilter filDirectCredit ON al.wLvlAgentCodeIn = filDirectCredit.wAgentCodeIn
-		WHERE
-			al.wExpireYearMth = ''
-		AND
-			filDirectCredit.wAgentCodeIn IS NOT NULL
-		AND 
-			(@pAgentCodeIn = '' OR al.wAgentCodeIn = @pAgentCodeIn)
-		GROUP BY
-			al.wAgentCodeIn, al.wAgentCodeIn
-		ORDER BY
-			al.wAgentCodeIn
-	END
-							
-	------包下線----------------------------------------
-	ELSE IF @pShowSubsidiary = 'L' AND  @pShowType='Y' BEGIN --包下線			--全部+下線
-		-- When 'Y', @pAgentCodeIn Exists => mAgentLevel, else => All Agent
-	------包下線 = 自己連下線獨立顯示
-		IF @pAgentCodeIn = '' BEGIN
-			INSERT INTO
-				#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
-			SELECT
-				a.wAgentCodeIn, a.wAgentCodeIn
-			FROM
-				mAgent a
-			INNER JOIN
-				#sAgentFilter fil ON a.wAgentCodeIn = fil.wAgentCodeIn
-			WHERE
-				ISNULL(a.wIsShareGrp, 'N') != 'Y' AND a.wAgentLevel > 2 AND a.wType = 'AGENT' AND a.wStatus = 'A'
-
-		END
-		ELSE BEGIN    					   
-			INSERT INTO
-				#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
-			SELECT
-				al.wAgentCodeIn, al.wAgentCodeIn
-			FROM
-				mAgentLevel al
-			INNER JOIN
-				#sAgentFilter filDirectCredit ON al.wAgentCodeIn = filDirectCredit.wAgentCodeIn
-			WHERE
-				al.wExpireYearMth = '' 
-			--AND ISNULL(al.wIsShareGrp, 'N') != 'Y'
-			--AND al.wAgentLevel > 2
-			AND
-				al.wLvlAgentCodeIn = @pAgentCodeIn
-			GROUP BY
-				al.wAgentCodeIn
-		END
-		
-	END  	
-																
-	------直接授信 = 自己加非直接授信下線 ----------------------------------------						
-	ELSE IF @pShowSubsidiary = 'L' AND  @pShowType='D' BEGIN					--全部+直接信貸
+	-- ★1.直接信貸 + 代理/股東線/全部  [有戶口/沒戶口] 
+	IF @pShowType = 'D' BEGIN
+		----直接授信 = 自己加非直接授信下線 ----------------------------------------						
+		 -- ★1.1 直接信貸 + 代理/股東線/全部  【沒戶口】
 		IF @pAgentCodeIn = '' BEGIN						
 			WITH cteDirectAgent AS (
 			SELECT
@@ -580,8 +378,9 @@ BEGIN
 			INNER JOIN
 				#sAgentFilter fil ON a.wAgentCodeIn = fil.wAgentCodeIn 
 			WHERE
-				ISNULL(a.wIsShareGrp, 'N') != 'Y' AND a.wAgentLevel > 2 AND a.wType = 'AGENT' AND a.wStatus = 'A'
-			), cteDirectCreditLevel AS (
+				ISNULL(a.wIsShareGrp, 'N') != 'Y' AND a.wAgentLevel > 2 AND a.wType = 'AGENT' AND a.wStatus = 'A'			
+			),
+			cteDirectCreditLevel AS (
 				SELECT 
 					al.wAgentCodeIn, wDirectCreditAgentLevel = MAX(dc.wAgentLevel)
 				FROM 
@@ -594,6 +393,7 @@ BEGIN
 					al.wAgentCodeIn
 			)
 
+
 			INSERT INTO
 				#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
 			SELECT
@@ -602,65 +402,180 @@ BEGIN
 				cteDirectCreditLevel dcal
 			INNER JOIN
 				dbo.mAgentLevel al ON al.wAgentCodeIn = dcal.wAgentCodeIn AND al.wAgentLevel = dcal.wDirectCreditAgentLevel
+			--INNER JOIN
+			--	#sAgentFilter filDirectCredit ON dcal.wAgentCodeIn = filDirectCredit.wAgentCodeIn 	
 			WHERE
 				al.wExpireYearMth = ''
 			GROUP BY
 				dcal.wAgentCodeIn, al.wLvlAgentCodeIn
 		END
-		ELSE BEGIN  					   
-			;WITH cteDirectAgent AS (
-			SELECT
-				wAgentCodeIn = al.wAgentCodeIn, wAgentLevel = MAX(filDirectCredit.wAgentLevel)
-			FROM
-				mAgentLevel al
-			INNER JOIN
-				#sAgentFilter filDirectCredit ON al.wAgentCodeIn = filDirectCredit.wAgentCodeIn 
-			WHERE
-				al.wExpireYearMth = '' 
-			AND
-				al.wLvlAgentCodeIn = @pAgentCodeIn
-			GROUP BY
-				al.wAgentCodeIn
-			), cteDirectCreditLevel AS (
-				SELECT 
-					al.wAgentCodeIn, wDirectCreditAgentLevel = MAX(dc.wAgentLevel)
-				FROM 
-					dbo.mAgentLevel al 
+		ELSE BEGIN  		
+			    ---★1.2 直接信貸 + 代理/股東線/全部 + 戶口   															   
+				;WITH cteDirectAgent AS (
+				SELECT
+					wAgentCodeIn = al.wAgentCodeIn, wAgentLevel = MAX(filDirectCredit.wAgentLevel)
+				FROM
+					mAgentLevel al
 				INNER JOIN
-					cteDirectAgent dc ON al.wLvlAgentCodeIn = dc.wAgentCodeIn
+					#sAgentFilter filDirectCredit ON al.wAgentCodeIn = filDirectCredit.wAgentCodeIn 
+				WHERE
+					al.wExpireYearMth = '' 
+				AND
+					al.wLvlAgentCodeIn = @pAgentCodeIn
+				GROUP BY
+					al.wAgentCodeIn
+				), cteDirectCreditLevel AS (
+					SELECT 
+						al.wAgentCodeIn, wDirectCreditAgentLevel = MAX(dc.wAgentLevel)
+					FROM 
+						dbo.mAgentLevel al 
+					INNER JOIN
+						cteDirectAgent dc ON al.wLvlAgentCodeIn = dc.wAgentCodeIn
+					WHERE
+						al.wExpireYearMth = ''
+					GROUP BY 
+						al.wAgentCodeIn
+				)
+
+				--INSERT INTO
+				--	@sDirectGrouping (wAgentCodeIn, wLvlAgentCodeIn)
+
+				INSERT INTO
+					#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
+				SELECT
+					dcal.wAgentCodeIn, wLvlDirectCreditAgentCodeIn = al.wLvlAgentCodeIn
+				FROM
+					cteDirectCreditLevel dcal			
+				INNER JOIN
+					dbo.mAgentLevel al ON al.wAgentCodeIn = dcal.wAgentCodeIn AND al.wAgentLevel = dcal.wDirectCreditAgentLevel		
+				--INNER JOIN
+				--	#sAgentFilter filDirectCredit ON dcal.wAgentCodeIn = filDirectCredit.wAgentCodeIn 	
 				WHERE
 					al.wExpireYearMth = ''
-				GROUP BY 
-					al.wAgentCodeIn
-			)
-
+				GROUP BY
+					dcal.wAgentCodeIn, al.wLvlAgentCodeIn;																																		
+		END 
+	END
+	--★2.  全部 + 單一/包下線 , 戶口 + 代理/股東線/全部 + 單一/包下線  
+	  ---即，A.查詢"全部"; B.當填寫戶口時, 身份按"全部"查詢;  
+	ELSE IF  @pShowSubsidiary = 'L' OR  LEN(@pAgentCodeIn) > 0    BEGIN
+	
+		---★2.1 全部 + 單一,  戶口 + 代理/股東線/全部 + 單一
+		   --  (即  單一(若無搜索戶口,則包含下線所有戶口; 若有搜索戶口,則不包含下線) )
+		IF @pShowType='N' BEGIN					--全部+單一
 			INSERT INTO
 				#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
 			SELECT
-				dcal.wAgentCodeIn, wLvlDirectCreditAgentCodeIn = al.wLvlAgentCodeIn
+				al.wAgentCodeIn, al.wAgentCodeIn
 			FROM
-				cteDirectCreditLevel dcal
-			INNER JOIN
-				dbo.mAgentLevel al ON al.wAgentCodeIn = dcal.wAgentCodeIn AND al.wAgentLevel = dcal.wDirectCreditAgentLevel
+				mAgentLevel al
+			LEFT JOIN
+				#sAgentFilter filDirectCredit ON al.wLvlAgentCodeIn = filDirectCredit.wAgentCodeIn
 			WHERE
 				al.wExpireYearMth = ''
+			AND
+				filDirectCredit.wAgentCodeIn IS NOT NULL
+			AND 
+				(@pAgentCodeIn = '' OR al.wAgentCodeIn = @pAgentCodeIn)
 			GROUP BY
-				dcal.wAgentCodeIn, al.wLvlAgentCodeIn
+				al.wAgentCodeIn, al.wAgentCodeIn
+			ORDER BY
+				al.wAgentCodeIn
+		END
+								
+		------★2.2 全部 + 包下線, 戶口 + 包下線----------------------------------------
+		ELSE IF  @pShowType='Y' BEGIN --包下線			--全部+下線(若無搜索戶口,則包含下線所有戶口; 若有搜索戶口,則包含下線) 
+			-- When 'Y', @pAgentCodeIn Exists => mAgentLevel, else => All Agent
+		    ----2.2.1 全部 + 包下線   = 自己連下線獨立顯示
+			IF @pAgentCodeIn = '' BEGIN
+				INSERT INTO
+					#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
+				SELECT
+					a.wAgentCodeIn, a.wAgentCodeIn
+				FROM
+					mAgent a
+				INNER JOIN
+					#sAgentFilter fil ON a.wAgentCodeIn = fil.wAgentCodeIn
+				WHERE
+					ISNULL(a.wIsShareGrp, 'N') != 'Y' AND a.wAgentLevel > 2 AND a.wType = 'AGENT' AND a.wStatus = 'A'
 
-		END 
+			END
+			ELSE BEGIN 
+				-- ★2.2.2戶口 + 包下線		
+				INSERT INTO
+					#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
+				SELECT
+					al.wAgentCodeIn, al.wAgentCodeIn
+				FROM
+					mAgentLevel al
+				INNER JOIN
+					#sAgentFilter filDirectCredit ON al.wAgentCodeIn = filDirectCredit.wAgentCodeIn
+				WHERE
+					al.wExpireYearMth = '' 
+				--AND ISNULL(al.wIsShareGrp, 'N') != 'Y'
+				--AND al.wAgentLevel > 2
+				AND
+					al.wLvlAgentCodeIn = @pAgentCodeIn
+				GROUP BY
+					al.wAgentCodeIn
 
-	END  									
+			END
+			
+		END  																
+ 
+	END
+	--★3. 代理/股東 + 單一/包下線 [沒填戶口]
+	ELSE BEGIN
+		/*備註:以下情況為"不查詢戶口":
+		  -- 代理+單一 = 代理+包下線
+		  -- 股東+單一 = 股東+包下線
+	*/	
+		---★3.1 代理 + 單一/包下線-------------------------------------------------------------
+		IF (@pShowSubsidiary = 'A' AND @pShowType='N') OR (@pShowSubsidiary = 'A' AND @pShowType='Y') BEGIN							--代理+單一(有戶口顯示單個代理,沒戶口:顯示所有代理)							
+			INSERT INTO
+				#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
+			SELECT 
+				DISTINCT
+				mal.wAgentCodeIn, 
+				mal.wLvlAgentCodeIn
+			FROM dbo.mAgentLevel mal
+			INNER JOIN #sAgentFilter filDirectCredit ON mal.wAgentCodeIn = filDirectCredit.wAgentCodeIn		
+			LEFT JOIN @sCapitalAgentView ca
+				ON ca.wAgentCodeIn = mal.wAgentCodeIn
+			WHERE 
+			ca.wAgentCodeIn IS NULL
+			-- AND (@pAgentCodeIn = '' OR mal.wAgentCodeIn = @pAgentCodeIn)
+			AND mal.wExpireYearMth = ''
 
+		END 	
+																								
+		-----★3.2 股東線 + 單一/包下線--------------------------------------------------------------
+		ELSE IF (@pShowSubsidiary = 'S' AND @pShowType='N') OR (@pShowSubsidiary = 'S' AND @pShowType='Y') BEGIN 				  --股東+單一:有戶口顯示單個股東,沒戶口顯示所有股東
+			-- 股東線 = 尚有股本的股東線+連下線戶口																				   --股東+包含下線:有戶口顯示該股東及其下線,沒戶口顯示所有股東		
+			INSERT INTO
+				#sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn)
+			SELECT 
+				mal.wAgentCodeIn, 
+				mal.wLvlAgentCodeIn
+			FROM @sShareAgentView mal
+			INNER JOIN #sAgentFilter filDirectCredit ON mal.wAgentCodeIn = filDirectCredit.wAgentCodeIn
+		END
+												
+	END 																	
+	
 
-	IF lEN(@pAgentCodeIn)>0 BEGIN 
-		SET @pShowSubsidiary = @sShowSubsidiary;
-	END					
+	INSERT INTO #sFinalAgentFilter	       
+	SELECT * FROM #sAgentFilter;
+
 
     TRUNCATE TABLE #sAgentFilter
    	INSERT 
     	#sAgentFilter (wAgentCodeIn)
     SELECT wAgentCodeIn FROM #sAgentGrouping GROUP BY wAgentCodeIn ORDER BY wAgentCodeIn
     
+
+	SELECT * FROM #sAgentFilter saf
+
     ----------------------------------------------------------------------------
     CREATE TABLE #sResult_IOU (
 		wAgentCodeIn VARCHAR(14),
@@ -687,6 +602,21 @@ BEGIN
     CREATE CLUSTERED INDEX idx_tmp_sResult_Penalty ON #sResult_Penalty(wAgentCodeIn)
 
 	IF (@pFirstCreditMarkerExpire = 'Y') BEGIN 		
+		WITH cteAllIOUTran AS (
+			 SELECT RowID, wAgentCodeIn, wCurDateTime, wTranType FROM dbo.eIOUTran AS eit
+			 UNION ALL
+			 SELECT RowID, wAgentCodeIn, wCurDateTime, wTranType FROM arch.vwIOUTran AS vit
+		),
+		cteAllCreditTran AS (
+			SELECT RowID, wAgentCodeIn, wUpdDt, wCreditAmt FROM dbo.eCreditTran AS ect WITH (nolock)
+			UNION ALL
+			SELECT RowID, wAgentCodeIn, wUpdDt, wCreditAmt FROM arch.vwCreditTran AS vct WITH (nolock)
+		),
+		cteAllSpecialIOUTran AS (
+			SELECT RowID, wAgentCodeIn, wCurDateTime, wTranType FROM dbo.eSpecialIOUTran AS esit
+			UNION ALL
+			SELECT RowID, wAgentCodeIn, wCurDateTime, wTranType FROM arch.vwSpecialIOUTran AS vsit
+		)
 		INSERT INTO #sTmpLstMarkerAgent
 		SELECT 
 			ISNULL(s.wAgentCodeIn,n.wAgentCodeIn) AS wAgentCodeIn, 
@@ -696,9 +626,9 @@ BEGIN
 			(
 			SELECT iou.wAgentCodeIn,MIN(wCurDateTime) AS wCurDateTime,'N' AS wType 
 			FROM 
-				dbo.eIOUTran iou 
+				cteAllIOUTran iou 
 			INNER JOIN 
-				(SELECT wAgentCodeIn,MIN(wUpdDt) AS wDateTime FROM dbo.eCreditTran WHERE wCreditAmt != 0 GROUP BY wAgentCodeIn)
+				(SELECT wAgentCodeIn,MIN(wUpdDt) AS wDateTime FROM cteAllCreditTran WHERE wCreditAmt != 0 GROUP BY wAgentCodeIn)
 				ec ON iou.wAgentCodeIn = ec.wAgentCodeIn AND iou.wCurDateTime >=  ec.wDateTime
 			WHERE 
 				RIGHT(wTranType,1) = 'O' 
@@ -708,24 +638,33 @@ BEGIN
 			SELECT 
 				iou.wAgentCodeIn,MIN(iou.wCurDateTime) AS wCurDateTime,'S' AS wType 
 			FROM 
-				dbo.eSpecialIOUTran iou 
+				cteAllSpecialIOUTran iou 
 			INNER JOIN 
-				(SELECT wAgentCodeIn,MIN(wUpdDt) AS wDateTime FROM dbo.eCreditTran WHERE wCreditAmt != 0 GROUP BY wAgentCodeIn)
+				(SELECT wAgentCodeIn,MIN(wUpdDt) AS wDateTime FROM cteAllCreditTran WHERE wCreditAmt != 0 GROUP BY wAgentCodeIn)
 				ec ON iou.wAgentCodeIn = ec.wAgentCodeIn AND iou.wCurDateTime >=  ec.wDateTime
 			WHERE 
 				  RIGHT(wTranType,1) = 'O' AND wTranType NOT IN ('CWO','TSO')  
 			GROUP BY iou.wAgentCodeIn) 			
 			s ON s.wAgentCodeIn = n.wAgentCodeIn
 		
-		;WITH cteAgent AS (
+		;WITH cteAllIOUTran AS (
+			 SELECT RowID, wAgentCodeIn, wCurDateTime, wRefNo, wTranType, wStatus, wCreditDay, wCheckOutDateTime FROM dbo.eIOUTran AS eit
+			 UNION ALL
+			 SELECT RowID, wAgentCodeIn, wCurDateTime, wRefNo, wTranType, wStatus, wCreditDay, wCheckOutDateTime FROM arch.vwIOUTran AS vit
+		), cteAllSpecialIOUTran AS (
+			SELECT RowID, wAgentCodeIn, wCurDateTime, wRefNo, wTranType, wStatus, wCreditDay, wCheckOutDateTime FROM dbo.eSpecialIOUTran AS esit
+			UNION ALL
+			SELECT RowID, wAgentCodeIn, wCurDateTime, wRefNo, wTranType, wStatus, wCreditDay, wCheckOutDateTime FROM arch.vwSpecialIOUTran AS vsit
+		),
+		cteAgent AS (
 			SELECT 
 				iou.wAgentCodeIn 
 			FROM 
-				dbo.eIOUTran iou  
+				cteAllIOUTran iou  
 			INNER JOIN 
 				#sTmpLstMarkerAgent ma ON iou.wAgentCodeIn = ma.wAgentCodeIn AND ma.wCurrDateTime = iou.wCurDateTime 
 			LEFT JOIN 
-				(SELECT wRefNo,MAX(wCurDateTime) AS wCurDateTime FROM eIOUTran WHERE RIGHT(wTranType,1) = 'R' GROUP BY wRefNo) iour ON iour.wRefNo = iou.wRefNo
+				(SELECT wRefNo,MAX(wCurDateTime) AS wCurDateTime FROM cteAllIOUTran WHERE RIGHT(wTranType,1) = 'R' GROUP BY wRefNo) iour ON iour.wRefNo = iou.wRefNo
 			WHERE 
 				RIGHT(wTranType,1) = 'O' AND ma.wType = 'N'
 			AND 
@@ -740,11 +679,11 @@ BEGIN
 			SELECT 
 				iou.wAgentCodeIn 
 			FROM 
-				dbo.eSpecialIOUTran iou  
+				cteAllSpecialIOUTran iou  
 			INNER JOIN 
 				#sTmpLstMarkerAgent ma ON iou.wAgentCodeIn = ma.wAgentCodeIn AND ma.wCurrDateTime = iou.wCurDateTime
 			LEFT JOIN 
-				(SELECT wRefNo,MAX(wCurDateTime) AS wCurDateTime FROM dbo.eSpecialIOUTran WHERE RIGHT(wTranType,1) = 'R' GROUP BY wRefNo) iour ON iour.wRefNo = iou.wRefNo
+				(SELECT wRefNo,MAX(wCurDateTime) AS wCurDateTime FROM cteAllSpecialIOUTran WHERE RIGHT(wTranType,1) = 'R' GROUP BY wRefNo) iour ON iour.wRefNo = iou.wRefNo
 			WHERE 
 				RIGHT(wTranType,1) = 'O' AND ma.wType = 'S'
 			AND 
@@ -764,12 +703,17 @@ BEGIN
 
 	END 
 
-
 	----------------------------------------------------------------------------
-
-	;WITH cteIOUList AS (
+	;WITH cteAgentGrouping AS (  ---此處過濾重複的股東單號	
+		SELECT DISTINCT wAgentCodeIn,
+		 wLvlAgentCodeIn = CASE WHEN @pShowType <> 'D' THEN fil.wAgentCodeIn ELSE fil.wLvlAgentCodeIn END	
+		FROM #sAgentGrouping AS fil	
+	), cteBadDebtAgent AS (
+		SELECT DISTINCT wAgentCodeIn, wBadDebt FROM mAgentIOU WHERE wBadDebt = 'Y'
+	), cteIOUList AS (
 		SELECT 
-			wAgentCodeIn = CASE WHEN @pShowSubsidiary in ('A', 'S') THEN fil.wAgentCodeIn ELSE fil.wLvlAgentCodeIn END
+			--wAgentCodeIn = CASE WHEN @pShowSubsidiary in ('A', 'S') THEN fil.wAgentCodeIn ELSE fil.wLvlAgentCodeIn END
+			wAgentCodeIn = CASE WHEN @pShowType <> 'D'  THEN fil.wAgentCodeIn ELSE fil.wLvlAgentCodeIn END
 			,wAmountHKD = ISNULL(miou.wOutstanding, 0) * ISNULL(CASE WHEN miou.wRateType = 'D' THEN scr.wFxRate ELSE miou.wFxRate END, 1)
 			,wOverdueHKD = CASE WHEN miou.wOverdue = 'Y' THEN miou.wOutstanding * CASE WHEN miou.wRateType = 'D' THEN  scr.wFxRate ELSE miou.wFxRate END ELSE 0 END
 			,wAlmostDueHKD = CASE WHEN DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime,miou.wCurDateTime), CAST(@sNow AS DATE)) + 1 >= ISNULL(0, 0) - 2
@@ -786,20 +730,34 @@ BEGIN
 			,miou.wRollSource
 		FROM 
 			dbo.mAgent ma
+		LEFT JOIN
+			@sExcludeLineGrp filLineGrp ON ma.wLineGrp = filLineGrp.wLineGrp
 		LEFT JOIN mAgentIOU miou
-			ON miou.wAgentCodeIn = ma.wAgentCodeIn
-		INNER JOIN #sAgentGrouping fil 
+			ON miou.wAgentCodeIn = ma.wAgentCodeIn		
+		INNER JOIN cteAgentGrouping fil 
 			ON ma.wAgentCodeIn = fil.wAgentCodeIn 
 		LEFT JOIN #sCurrRate scr 
 			ON miou.wCurrCode = scr.wCurrCode
+		LEFT JOIN cteBadDebtAgent bd
+			ON ma.wAgentCodeIn = bd.wAgentCodeIn
 		WHERE 
-			(miou.wCheckOutDateTime IS NOT NULL 
-				OR (miou.wAgentCodeIn IS NULL AND @pShowALL = 'Y'))
+			(miou.wCheckOutDateTime IS NOT NULL OR miou.wAgentCodeIn IS NULL OR @pShowALL = 'Y')
 			AND
-				(ISNULL(miou.wBadDebt, 'N') = 'N' OR @pShowALL = 'Y' OR ISNULL(@pBadDebtOnly,'N') = 'Y')
+				(ISNULL(bd.wBadDebt, 'N') = 'N' OR @pShowALL = 'Y' OR ISNULL(@pBadDebtOnly,'N') = 'Y')
 			AND
-				CASE WHEN ISNULL(@pBadDebtOnly,'N') = 'Y' THEN miou.wBadDebt ELSE 'N' END 
-				 = ISNULL(@pBadDebtOnly,'N')
+				CASE WHEN ISNULL(@pBadDebtOnly,'N') = 'Y' THEN bd.wBadDebt ELSE 'N' END  = ISNULL(@pBadDebtOnly,'N')
+			AND (
+					(
+						ma.wLineGrp = 'Q'
+						AND miou.wCurDateTime > CAST('30-JUN-2016' AS DATETIME)
+						)
+					OR (
+						ma.wLineGrp = 'R'
+						AND miou.wCompNo != 29
+						)
+					OR (filLineGrp.wLineGrp IS NULL And ma.wLineGrp Not In ('Q','R'))
+					)
+		   AND miou.wMType <> 'CH'
 	),
 	cteIOUALL AS (			
 		SELECT 
@@ -808,7 +766,7 @@ BEGIN
 			,wOverdueHKD = SUM(cil.wOverdueHKD)
 			,wAlmostDueHKD = SUM(cil.wAlmostDueHKD)
 			,wFreezeAmtHKD = SUM(cil.wFreezeAmtHKD)
-			,wDayPassed = MAX(cil.wDayPassed)			
+			,wDayPassed = MAX(cil.wDayPassed)
 			,wIOUCount = COUNT(*) 
 			,wOverdueCount = COUNT(case when cil.wOverdue = 'Y' then 1 else null end)
 			,wHoldCommRMCount = SUM(CASE WHEN cil.wRollSource = 'HOLD_COMM' THEN 1 ELSE 0 end)
@@ -817,6 +775,7 @@ BEGIN
 		GROUP BY 
 			cil.wAgentCodeIn		
 	)
+
 	
 	INSERT INTO #sResult_IOU
 	        ( wAgentCodeIn ,
@@ -864,7 +823,7 @@ BEGIN
 			ON miou.wAgentCodeIn = ma.wAgentCodeIn
 		WHERE 
 			(miou.wCheckOutDateTime IS NOT NULL 
-				OR (miou.wAgentCodeIn IS NULL AND @pShowALL = 'Y'))
+				OR miou.wAgentCodeIn IS NULL OR @pShowALL = 'Y')
 			AND 
 				(@pShowALL = 'Y' OR 
 				CASE WHEN ISNULL(@pFreezeOnly,'N') = 'Y' THEN 
@@ -880,22 +839,39 @@ BEGIN
 	----------------------------------------------------------------------------
     -- END filter out agent
     ----------------------------------------------------------------------------
-
-
-	;WITH cteIOUPenaltyALL AS (
+	SELECT * FROM #sResult_IOU WHERE wAgentCodeIn = '9500029337'
+	;WITH cteAllIOUPenalty AS 
+	(
+	   SELECT RowID, wCurPenalty, wTotSettleAmt, wCurPenaltyHKD, wTotSettleAmtHKD, wAgentCodeIn, wActionType, wDisable_Current, 
+	   wDisable_Permanent, wStatus
+	   FROM dbo.eIOUPenalty AS eip WITH (NOLOCK)
+	   UNION ALL
+	   SELECT RowID, wCurPenalty, wTotSettleAmt, wCurPenaltyHKD, wTotSettleAmtHKD, wAgentCodeIn, wActionType, wDisable_Current, 
+	   wDisable_Permanent, wStatus 
+	   FROM arch.vwIOUPenalty AS vip WITH (NOLOCK)
+     ),
+	cteAgentGrouping AS (    --此處過濾重複的股東單號
+	
+		SELECT DISTINCT wAgentCodeIn,
+		 wLvlAgentCodeIn = CASE WHEN @pShowType <> 'D' THEN fil.wAgentCodeIn ELSE fil.wLvlAgentCodeIn END	
+		FROM #sAgentGrouping AS fil	
+	),
+	cteIOUPenaltyALL AS (
 		SELECT 
         	wAgentCodeIn = fil.wLvlAgentCodeIn,
 			wIOUPenalty = SUM(ISNULL(ip.wCurPenalty,0)- ISNULL(ip.wTotSettleAmt,0)),
 			wIOUPenaltyHKD = SUM(ISNULL(ip.wCurPenaltyHKD,0)- ISNULL(ip.wTotSettleAmtHKD,0))
 		FROM 
-        	eIOUPenalty (nolock) ip 
+        	cteAllIOUPenalty ip 
 		INNER JOIN
-			#sAgentGrouping fil ON ip.wAgentCodeIn = fil.wAgentCodeIn
+			cteAgentGrouping fil ON ip.wAgentCodeIn = fil.wAgentCodeIn
         WHERE 
         	ip.wActionType = '' AND ip.wDisable_Current != 1 AND ip.wDisable_Permanent != 1 AND ip.wStatus = 'O'
         GROUP BY
         	fil.wLvlAgentCodeIn
     )
+
+
 
 	INSERT INTO #sResult_Penalty
 	        ( wAgentCodeIn ,
@@ -989,15 +965,36 @@ BEGIN
 		,wColorA VARCHAR(20)
 		,wColorB VARCHAR(20)
 		,wTitle NVARCHAR(100)
+		,wTextColor VARCHAR(20)
 	)
 
+    --DECLARE @sAgentFilterList XML;
+
+    --SET @sAgentFilterList = ( SELECT    wAgentCodeIn
+    --                          FROM      #sAgentFilter
+    --                        FOR
+    --                          XML RAW('Record') ,
+    --                              ROOT('DataSet')
+    --                        );
+	
+    --INSERT  INTO #sLabel
+            --EXEC [spq].[GetAgentLabelByAgentFilter] '', 'ALL', 'zh-TW', @sAgentFilterList
+
+
+
+
+
 	INSERT INTO #sLabel
-	EXEC [spq].[GetAgentLabel] '', 'ALL', 'zh-TW'
+		EXEC [spq].[GetAgentLabel] '', 'ALL', 'zh-TW'
 
 
 	-- 轉換LABEL 用作 FILTER
-	;WITH cteLabel AS(
-		SELECT * FROM dbo.fnSplit(ISNULL(@pLabel,''),',') 
+	;WITH cteAllCreditControlContactDtl AS (
+		SELECT wContactRID, wSeqNo, wLabel, wRefNo, wCount, wUpdDt FROM dbo.eCreditControlContactDtl AS ecccd WITH (nolock)
+		UNION ALL
+		SELECT wContactRID, wSeqNo, wLabel, wRefNo, wCount, wUpdDt FROM arch.vwCreditControlContactDtl AS vcccd WITH (nolock)
+	),  cteLabel AS(
+		SELECT * FROM dbo.fnSplit(ISNULL(@pLabel,''),',')
 	), cteContactDtl AS (
 		SELECT 
 			dtla.wRefNo,
@@ -1005,33 +1002,37 @@ BEGIN
 			wDisConnectCount = SUM(CASE WHEN dtla.wLabel = 'DISCONNECT' THEN wCount ELSE 0 END),
 			wSuccessCount = SUM(CASE WHEN dtla.wLabel = 'SOLUTION' THEN wCount ELSE 0 END)
 		FROM 
-			eCreditControlContactDtl (nolock) dtla
+			cteAllCreditControlContactDtl dtla
 		INNER JOIN 
 			(SELECT wLabel,wRefNo,MAX(wUpdDt) AS wUpdDt
-		FROM eCreditControlContactDtl
+		FROM cteAllCreditControlContactDtl
 		GROUP BY wLabel	,wRefNo) dtlb
 		ON dtla.wLabel = dtlb.wLabel
 			AND dtla.wRefNo = dtlb.wRefNo
 			AND dtla.wUpdDt = dtlb.wUpdDt
 		GROUP BY dtla.wRefNo
 		
+	), cteAllCreditControlCase AS (
+		SELECT RowID, wRefNo, wStatus FROM dbo.eCreditControlCase AS eccc WITH (nolock)
+		UNION ALL
+		SELECT RowID, wRefNo, wStatus FROM arch.vwCreditControlCase AS vccc WITH (nolock)
+	), cteAllCreditControlContact AS (
+		SELECT RowID, wAgentCodeIn, wSeq, wFollowDateTime, wAppointmentDate, wSolutionExpDate, wRefNo, wStatus, wContactDate,
+		wAppointmentStatus, wSolution, wType, wResponseStatus, wCannotContactDate
+		FROM dbo.eCreditControlContact AS eccc WITH (nolock)
+		UNION ALL
+		SELECT RowID, wAgentCodeIn, wSeq, wFollowDateTime, wAppointmentDate, wSolutionExpDate, wRefNo, wStatus, wContactDate,
+		wAppointmentStatus, wSolution, wType, wResponseStatus, wCannotContactDate
+		FROM arch.vwCreditControlContact AS vccc WITH (nolock)
 	), cteLastContact AS (
 		SELECT
         	ccc.wAgentCodeIn, 
 			wSeq = MAX(ccc.wSeq),
-			wLatestReminderDt = MAX(ccc.wFollowDateTime),
-			-- 拎最近一次
-			wFirstFollowDt = MIN(CASE WHEN DATEDIFF(DAY,@sNow,ccc.wFollowDateTime) >= 0 THEN ccc.wFollowDateTime ELSE NULL END),	
-			wFirstAppointmentDt = MIN(CASE WHEN DATEDIFF(DAY,@sNow,ccc.wAppointmentDate) >= 0 THEN ccc.wAppointmentDate ELSE NULL END),		
-			wFirstSolutionExpDt = MIN(CASE WHEN DATEDIFF(DAY,@sNow,ccc.wSolutionExpDate) >= 0 THEN ccc.wSolutionExpDate ELSE NULL END),	
-			-- 拎大過今日最近一次
-			wFirstActiveFollowDt = MIN(CASE WHEN DATEDIFF(DAY,@sNow,ccc.wFollowDateTime) > 0 THEN ccc.wFollowDateTime ELSE NULL END),	
-			wFirstActiveAppointmentDt = MIN(CASE WHEN DATEDIFF(DAY,@sNow,ccc.wAppointmentDate) > 0 THEN ccc.wAppointmentDate ELSE NULL END),		
-			wFirstActiveSolutionExpDt = MIN(CASE WHEN DATEDIFF(DAY,@sNow,ccc.wSolutionExpDate) > 0 THEN ccc.wSolutionExpDate ELSE NULL END)	
+			wLatestReminderDt = MAX(ccc.wFollowDateTime)		
 		FROM
-        	eCreditControlContact (nolock) ccc
+        	cteAllCreditControlContact ccc
 		INNER JOIN 
-			eCreditControlCase (nolock) cCase
+			cteAllCreditControlCase cCase
 		ON 
 			ccc.wRefNo = cCase.wRefNo  
 		WHERE
@@ -1041,12 +1042,16 @@ BEGIN
 		GROUP BY
         	ccc.wAgentCodeIn
 	), cteLastContactDT AS (
-		SELECT cc.*
-			,wLatestContactDT = ccc.wContactDate
+		SELECT 
+			cc.*,
+			wLatestContactDT = ccc.wContactDate,
+			wFirstFollowDt = ccc.wFollowDateTime,	
+			wFirstAppointmentDt = ccc.wAppointmentDate,
+			wFirstSolutionExpDt = ccc.wSolutionExpDate
 		FROM 
 			cteLastContact cc
 		INNER JOIN 
-			eCreditControlContact(NOLOCK) ccc
+			cteAllCreditControlContact ccc
 		ON 
 			ccc.wAgentCodeIn = cc.wAgentCodeIn
 		AND 
@@ -1055,13 +1060,12 @@ BEGIN
 	), cteContact AS (
 		SELECT 
 			ccc.wAgentCodeIn, cc.wLatestContactDT, cc.wLatestReminderDt, wFirstFollowDt,wFirstAppointmentDt,wFirstSolutionExpDt,
-			wFirstActiveFollowDt,wFirstActiveAppointmentDt,wFirstActiveSolutionExpDt,			
-			wLabelCount = (SELECT COUNT(*) FROM #sLabel (nolock) cccd INNER JOIN cteLabel cl ON cccd.wLabel = cl.item WHERE cccd.wAgentCodeIn = ccc.wAgentCodeIn ),			
-			wAppointmentCount = (SELECT COUNT(*) FROM eCreditControlContact (nolock) Subccc WHERE Subccc.wRefNo = ccc.wRefNo AND wAppointmentDate <= @sNow),
+			wLabelCount = (SELECT COUNT(*) FROM #sLabel (nolock) cccd INNER JOIN cteLabel cl ON cccd.wLabel = cl.item WHERE cccd.wAgentCodeIn = ccc.wAgentCodeIn),			
+			wAppointmentCount = (SELECT COUNT(*) FROM cteAllCreditControlContact Subccc WHERE Subccc.wRefNo = ccc.wRefNo AND wAppointmentDate <= @sNow),
 			wFailCount = dtl.wFailCount,
 			wDisConnectCount = dtl.wDisConnectCount,
 			wSuccessCount = dtl.wSuccessCount,
-			wHoldCommCount = (SELECT COUNT(*) FROM eCreditControlContactDtl (nolock) cccd WHERE cccd.wContactRID = ccc.RowID AND cccd.wLabel = 'HOLDCOMM'),
+			wHoldCommCount = 0,--(SELECT COUNT(*) FROM eCreditControlContactDtl (nolock) cccd WHERE cccd.wContactRID = ccc.RowID AND cccd.wLabel = 'HOLDCOMM'),
 			ccc.wAppointmentStatus, 
 			wHasPlan = CASE WHEN LEN(ccc.wSolution) > 1 
 			AND (SELECT COUNT(*) FROM #sLabel WHERE wAgentCodeIn = fil.wAgentCodeIn AND wLabel IN ('FAILSOLUTION','REALLOCATE','BLACKLIST') ) = 0 
@@ -1069,10 +1073,10 @@ BEGIN
 			wBlackList = (CASE WHEN (SELECT COUNT(*) FROM #sLabel WHERE wAgentCodeIn = fil.wAgentCodeIn AND wLabel IN ('BLACKLIST')) > 0 
 			AND (SELECT COUNT(*) FROM cteLabel WHERE item = 'BLACKLIST') = 0
 			THEN 'Y' ELSE 'N' END)	,
-			ccc.wType,ccc.wResponseStatus,ccc.wCannotContactDate					
+			ccc.wType,ccc.wResponseStatus,ccc.wCannotContactDate, ccc.wFollowDateTime AS wStatusCheckTime					
 
 		FROM 
-			eCreditControlContact (nolock) ccc
+			cteAllCreditControlContact ccc
 		INNER JOIN
 			#sAgentFilter fil ON ccc.wAgentCodeIn = fil.wAgentCodeIn
 		INNER JOIN 
@@ -1149,6 +1153,10 @@ BEGIN
         	al.wExpireYearMth = ''
         GROUP BY
         	al.wLvlAgentCodeIn 
+	), cteAllCapitalTranFreezeDtl AS (
+		SELECT RowID, wIOUAgentCodeIn, wFreezeAmt, wSettleAmt, wCurrCode FROM dbo.eCapitalTranFreezeDtl AS ectfd WITH (nolock)
+		UNION ALL
+		SELECT RowID, wIOUAgentCodeIn, wFreezeAmt, wSettleAmt, wCurrCode FROM arch.vwCapitalTranFreezeDtl AS vctfd WITH (nolock) 
 	), cteAgentIsFreezed AS (	
 		-- 被上線凍M 之金額
 		SELECT
@@ -1156,7 +1164,7 @@ BEGIN
             wIsFreezedAmtHKD = SUM(CASE WHEN ectd.wIOUAgentCodeIn = al.wLvlAgentCodeIn THEN (ectd.wFreezeAmt - ectd.wSettleAmt) * CASE WHEN ectd.wCurrCode = 'HKD' THEN 1 ELSE scr.wFxRate END ELSE 0 END),
             wIsFreezedAmtLineHKD = SUM((ectd.wFreezeAmt - ectd.wSettleAmt) * CASE WHEN ectd.wCurrCode = 'HKD' THEN 1 ELSE scr.wFxRate END)
 		FROM 
-        	dbo.eCapitalTranFreezeDtl ectd
+        	cteAllCapitalTranFreezeDtl ectd
         INNER JOIN
         	dbo.mAgentLevel al ON ectd.wIOUAgentCodeIn = al.wAgentCodeIn
 		LEFT JOIN #sCurrRate scr ON ectd.wCurrCode = scr.wCurrCode
@@ -1167,22 +1175,99 @@ BEGIN
         GROUP BY
         	al.wLvlAgentCodeIn 
 
-	),cteCreditMarker AS (
-		SELECT wAgentCodeIn FROM eCreditMarker
+	), cteAllCreditMarker  AS (
+		SELECT RowID, wAgentCodeIn, wDate, wCreditAmt, wCheckedAmt FROM dbo.eCreditMarker  AS ectc WITH (nolock)
+		UNION ALL
+		SELECT RowID, wAgentCodeIn, wDate, wCreditAmt, wCheckedAmt FROM arch.vwCreditMarker AS vctc WITH (nolock)
+	), cteCreditMarker AS (
+		SELECT wAgentCodeIn FROM cteAllCreditMarker
 		WHERE wDate IN 
-		(SELECT TOP 1 wDate FROM eCreditMarker GROUP BY wDate  ORDER BY wDate DESC )
-		AND eCreditMarker.wCreditAmt = eCreditMarker.wCheckedAmt
+		(SELECT TOP 1 wDate FROM cteAllCreditMarker GROUP BY wDate  ORDER BY wDate DESC )
+		AND cteAllCreditMarker.wCreditAmt = cteAllCreditMarker.wCheckedAmt
 
+	), 
+	cteCapitalTranFreezeDtl AS (
+		SELECT ectfd.wIOUAgentCodeIn, ectfd.wIOURefNo, SUM(ISNULL(ectfd.wFreezeAmt, 0) - ISNULL(ectfd.wSettleAmt, 0)) AS wFreezeAmt
+		FROM dbo.eCapitalTranFreezeDtl ectfd
+		INNER JOIN #sAgentGrouping stgll
+			ON stgll.wAgentCodeIn = ectfd.wIOUAgentCodeIn
+		WHERE
+			ectfd.wEndDate IS NULL
+		GROUP BY
+			ectfd.wIOUAgentCodeIn, ectfd.wIOURefNo
+	),
+	cteDayPassed AS (
+		SELECT 
+			stgll.wLvlAgentCodeIn AS wAgentCodeIn,
+			ROW_NUMBER() OVER (
+				PARTITION BY stgll.wLvlAgentCodeIn ORDER BY (
+						CASE 
+							WHEN miou.wMType IN (
+									'Y'
+									,'F'
+									)
+								THEN DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1
+							ELSE DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1
+							END
+						) DESC
+				) AS wSeq,
+			CASE WHEN miou.wMType IN ('Y','F')
+			THEN  
+				DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime,miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1
+			ELSE
+				DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1
+			END AS wDayPassed
+		FROM dbo.mAgentIOU miou
+		LEFT JOIN cteCapitalTranFreezeDtl ectfd
+			ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn
+			AND miou.wRefNo = ectfd.wIOURefNo	
+		INNER JOIN #sAgentGrouping stgll
+			ON stgll.wAgentCodeIn = miou.wAgentCodeIn
+		WHERE 
+			(stgll.wLvlAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
+			AND (miou.wOutstanding - ISNULL(ectfd.wFreezeAmt, 0)) > 0
+			AND (ISNULL(ectfd.wFreezeAmt, 0) > 0 OR ectfd.wFreezeAmt IS NULL)
+			AND miou.wMType <> 'CH'
+	),
+	cteDayPassedWithFreeze AS (
+		-- 扣除凍結數後的最長天期
+		SELECT DISTINCT * FROM cteDayPassed cdp
+		WHERE wSeq = 1
+	),
+	cteAllCreditControlBookmark AS (
+		SELECT RowID, wType, wActive, wBookmarkTeam, wAgentCodeIn FROM dbo.eCreditControlBookmark AS ecb WITH (nolock)
+		UNION ALL
+		SELECT RowID, wType, wActive, wBookmarkTeam, wAgentCodeIn FROM arch.vwCreditControlBookmark AS vcb WITH (nolock)
+	),cteAllBFTran AS ( 
+				    SELECT RowID, wPeriodCodeIn, wCurDateTime, wAgentCodeIn, wCurrCode, wInAmtHKD, wTotSetAmtHKD, wPeriodCodeIn_Process,
+					       wRemark, wOutAmt, wBFRID, wCageCodeIn, wItemGrp, wActionType, wExpirePeriod, wPointType, wIsTransfer, wCompNo,wUpdBy
+					FROM dbo.eBFTran AS ebt WITH (nolock)
+				    UNION ALL
+				    SELECT RowID, wPeriodCodeIn, wCurDateTime, wAgentCodeIn, wCurrCode, wInAmtHKD, wTotSetAmtHKD, wPeriodCodeIn_Process,
+                           wRemark, wOutAmt, wBFRID, wCageCodeIn, wItemGrp, wActionType, wExpirePeriod, wPointType, wIsTransfer, wCompNo,wUpdBy 
+					FROM arch.vwBFTran AS vbt WITH (nolock)
+	),cteAllBFTranSum AS (  --欠消費數  OP#18519, 信用監控V2及報表加顯示消費數
+	   SELECT wAgentCodeIn,SUM(ISNULL(wInAmtHKD,0) - ISNULL(wTotSetAmtHKD,0)) AS wOutstandAmt
+	   FROM cteAllBFTran 
+	   WHERE wItemGrp = 'BFEXP' AND wActionType = ''
+	   GROUP BY wAgentCodeIn
+	), cteAgentFollow AS (
+		SELECT DISTINCT af.AgentCodeIn FROM SUNERP.dbo.AgentFollow af 
+		INNER JOIN sunerp.dbo.AgentFollowDtl afd ON afd.AgentFollowRid=af.OrgRID AND (afd.UsrRid=ISNULL(@pUsrRID,0) OR ISNULL(@pUsrRID,0)=0 OR ISNULL(@pUsrRID,0) = 1) AND afd.[Status] = 'A' AND afd.YearMth = ''
+		INNER JOIN dbo.mDepartment dp ON dp.wCode='CENTRALCREDIT' AND dp.RowID=af.DeptRid
+		WHERE (af.TeamRid=ISNULL(@pTeamRid,0) OR ISNULL(@pTeamRid,0)=0)
+		 AND( af.AgentCodeIn=ISNULL(@pAgentCodeIn,'') OR ISNULL(@pAgentCodeIn,'')='') AND af.[Status] = 'A' AND af.YearMth = ''
+	), cteAgentFollowLevel AS (
+		SELECT DISTINCT(mal.wAgentCodeIn) AS AgentCodeIn
+		FROM cteAgentFollow caf
+		INNER JOIN dbo.mAgentLevel AS mal ON mal.wLvlAgentCodeIn = caf.AgentCodeIn AND mal.wExpireYearMth = ''
 	)
-
-
-	
-
 	INSERT INTO #RtnTable (
 		wAgentCName
 		,wAgentCode_Display
 		,wAgentCode
 		,wLineGrp
+		,wViewGrp
 		,wIntroducerCredit
 		,wOutsideCreditRemark
 		,wAgentCodeIn
@@ -1224,12 +1309,13 @@ BEGIN
 		,wStatus
 		,wAppointmentStatus
 		,wHasPlan
-		,wLabelCount)
+		,wArrearageAmount)
     SELECT
     	wAgentCName = a.wCName, 
 		a.wAgentCode_Display,
 		a.wAgentCode,
 		a.wLineGrp,
+		a.wViewGrp,
         ae.wIntroducerCredit, 
 		ae.wOutsideCreditRemark,
     	iou.wAgentCodeIn, 
@@ -1237,7 +1323,8 @@ BEGIN
 		iou.wOverdueHKD, 
 		iou.wAlmostDueHKD,
         iou.wActualOverdueAmtHKD,
-		iou.wDayPassed,
+		CASE WHEN @pWithoutFreezeAmt = 'Y' AND @pShowType = 'D' THEN cdwf.wDayPassed ELSE iou.wDayPassed END AS wDayPassed,
+		--iou.wDayPassed,
 		bk.wBookmarkTeam,
 
 		wOverdueAmtPc = CASE WHEN iou.wAmountHKD = 0 THEN 0 ELSE (iou.wOverdueHKD / CAST(iou.wAmountHKD AS FLOAT)) * 100 END ,
@@ -1252,9 +1339,9 @@ BEGIN
         wPenalty = ISNULL(ioup.wIOUPenalty, 0),
         wPenaltyHKD = ISNULL(ioup.wIOUPenaltyHKD, 0),
 		--wIsFreezedAmtHKD = CASE WHEN @pShowSubsidiary in ('D', 'S') THEN ISNULL(aif.wIsFreezedAmtLineHKD, 0)  ELSE  ISNULL(aif.wIsFreezedAmtHKD, 0) END ,	--CHANGE FOR Task R#22422  OP#4233 
-		wIsFreezedAmtHKD = CASE WHEN (@pShowSubsidiary='S'OR @pShowType='D') THEN ISNULL(aif.wIsFreezedAmtLineHKD, 0)  ELSE  ISNULL(aif.wIsFreezedAmtHKD, 0) END ,
+		wIsFreezedAmtHKD = CASE WHEN @pShowType='D' THEN ISNULL(aif.wIsFreezedAmtLineHKD, 0)  ELSE  ISNULL(aif.wIsFreezedAmtHKD, 0) END ,	--CHANGE FOR Task R#22422 OP#4233
 		--wFreezeStoreAmtHKD = CASE WHEN @pShowSubsidiary in ('D', 'S') THEN ISNULL(af.wFreezeAmtLineHKD, 0)  ELSE  ISNULL(af.wFreezeAmtHKD, 0) END ,		--CHANGE FOR Task R#22422  OP#4233 
-        wFreezeStoreAmtHKD = CASE WHEN (@pShowSubsidiary='S'OR @pShowType='D') THEN ISNULL(af.wFreezeAmtLineHKD, 0)  ELSE  ISNULL(af.wFreezeAmtHKD, 0) END ,
+        wFreezeStoreAmtHKD = CASE WHEN @pShowType='D' THEN ISNULL(af.wFreezeAmtLineHKD, 0)  ELSE  ISNULL(af.wFreezeAmtHKD, 0) END ,			--CHANGE FOR Task R#22422 OP#4233
         wFreezeStoreAmtLineHKD = ISNULL(af.wFreezeAmtLineHKD, 0),
 		0,
 		ae.wLastSettleDay,
@@ -1285,14 +1372,11 @@ BEGIN
 			AND (DATEDIFF(DAY,@sNow,c.wFirstSolutionExpDt) <> 0 OR c.wFirstSolutionExpDt IS NULL)
 			THEN 'Y' ELSE 'N' END,	
 
-		wStatus = CASE WHEN 
-			DATEDIFF(DAY,@sNow,c.wFirstActiveFollowDt) > 0
-		OR DATEDIFF(DAY,@sNow, c.wFirstActiveAppointmentDt) > 0
-		OR DATEDIFF(DAY,@sNow, c.wFirstActiveSolutionExpDt) > 0
+		wStatus = CASE WHEN DATEDIFF(DAY,@sNow,c.wStatusCheckTime) > 0
 		THEN 'T' ELSE 'A' END,
 		c.wAppointmentStatus ,
-		c.wHasPlan,
-		wLabelCount		
+		c.wHasPlan	,
+		wArrearageAmount = ISNULL(abf.wOutstandAmt,0)
     FROM
     	#sResult_IOU iou
     INNER JOIN
@@ -1302,11 +1386,11 @@ BEGIN
 	LEFT JOIN
     	cteComm comm ON iou.wAgentCodeIn = comm.wAgentCodeIn
     LEFT JOIN
-    	eCreditControlBookmark bk ON bk.wAgentCodeIn = iou.wAgentCodeIn AND bk.wType = 'AGENT' AND bk.wActive = 'A' AND wBookmarkTeam = 'A'
+    	cteAllCreditControlBookmark bk ON bk.wAgentCodeIn = iou.wAgentCodeIn AND bk.wType = 'AGENT' AND bk.wActive = 'A' AND wBookmarkTeam = 'A'
 	LEFT JOIN
-    	eCreditControlBookmark bkb ON bkb.wAgentCodeIn = iou.wAgentCodeIn AND bkb.wType = 'AGENT' AND bkb.wActive = 'A' AND bkb.wBookmarkTeam = 'B'
+    	cteAllCreditControlBookmark bkb ON bkb.wAgentCodeIn = iou.wAgentCodeIn AND bkb.wType = 'AGENT' AND bkb.wActive = 'A' AND bkb.wBookmarkTeam = 'B'
 	LEFT JOIN
-    	eCreditControlBookmark bkg ON bkg.wAgentCodeIn = iou.wAgentCodeIn AND bkg.wType = 'AGENT' AND bkg.wActive = 'A' AND bkg.wBookmarkTeam = 'G'
+    	cteAllCreditControlBookmark bkg ON bkg.wAgentCodeIn = iou.wAgentCodeIn AND bkg.wType = 'AGENT' AND bkg.wActive = 'A' AND bkg.wBookmarkTeam = 'G'
     LEFT JOIN
     	cteContact c ON c.wAgentCodeIn = iou.wAgentCodeIn
     LEFT JOIN
@@ -1319,6 +1403,14 @@ BEGIN
 		cteCreditMarker cm ON iou.wAgentCodeIn  = cm.wAgentCodeIn
 	LEFT JOIN 
 		#sTmpLstFirstCreditMarkerExpireAgent cma ON iou.wAgentCodeIn = cma.wAgentCodeIn
+	LEFT JOIN 
+		cteDayPassedWithFreeze cdwf ON cdwf.wAgentCodeIn = iou.wAgentCodeIn
+	LEFT JOIN 
+	    cteAllBFTranSum  abf ON abf.wAgentCodeIn = iou.wAgentCodeIn
+	LEFT JOIN
+		 cteAgentFollow agf ON agf.AgentCodeIn=iou.wAgentCodeIn
+	LEFT JOIN
+		 cteAgentFollowLevel agfl ON agfl.AgentCodeIn=iou.wAgentCodeIn
     WHERE
     	iou.wIsDisplay = 'Y'
     AND
@@ -1342,37 +1434,160 @@ BEGIN
 	AND 
 		((ISNULL(@pFirstCreditMarkerExpire,'N') = 'N' OR ISNULL(@pFirstCreditMarkerExpire,'N') = '')  OR cma.wAgentCodeIn IS NOT NULL)
 	AND 
-		(@pHoldComm = 'N' OR (@pHoldComm = 'Y' AND iou.wIsHoldComm = @pHoldComm))
+		(@pHoldComm = 'A' OR iou.wIsHoldComm = @pHoldComm)
 
---	AND -- Filter Label
---		(ISNULL(wLabelCount,0) = (SELECT COUNT(*) FROM dbo.fnSplit(@pLabel,',') l where l.item !='LVL2CREDIT'  ) OR ISNULL(@pLabel,'') = '')	
+	--AND -- Filter Label
+	--	(wLabelCount = (SELECT COUNT(*) FROM dbo.fnSplit(@pLabel,',')) OR ISNULL(@pLabel,'') = '')	
 	AND 
 		a.wAgentLevel > 2	
 	AND
 		ISNULL(c.wBlackList,'N') = 'N'  
-
+	AND --欠消費 
+	    (ISNULL(@pArrearage,'N')='N' OR (ISNULL(@pArrearage,'N')='Y' AND ISNULL(abf.wOutstandAmt,0) <> 0))
+	--AND --跟進人
+	--	((agfl.AgentCodeIn IS NOT NULL AND @pUsrRID>1) 
+	--	OR	(@pShowType='Y' AND @pUsrRID>1 AND agf.AgentCodeIn IS NULL AND @pAgentCodeIn !='') 
+	--	OR	(@pShowType='D' AND @pUsrRID>1 AND agf.AgentCodeIn IS NULL AND @pAgentCodeIn !='')   
+	--	OR  (@pUsrRID=1 AND agfl.AgentCodeIn IS NULL) 
+	--	OR (ISNULL(@pUsrRID,0)=0 ))
+	AND (
+		(@pShowType = 'N' AND ((@pUsrRID = 1 AND agf.AgentCodeIn IS NULL) OR (@pUsrRID > 1 AND agf.AgentCodeIn IS NOT NULL)))
+		OR
+		(@pShowType = 'Y' AND ((@pUsrRID = 1 AND agfl.AgentCodeIn IS NULL) OR (@pUsrRID > 1 AND agfl.AgentCodeIn IS NOT NULL)))
+		OR
+		(@pShowType = 'D' AND ((@pUsrRID = 1 AND agf.AgentCodeIn IS NULL) OR (@pUsrRID > 1 AND agf.AgentCodeIn IS NOT NULL)))
+		OR 
+		(ISNULL(@pUsrRID,0)=0 )
+	)
+	
 	ORDER BY
-    	CASE WHEN 
-			DATEDIFF(DAY,@sNow,c.wFirstActiveFollowDt) > 0
-		OR DATEDIFF(DAY,@sNow,c.wFirstActiveAppointmentDt) > 0
-		OR DATEDIFF(DAY,@sNow,c.wFirstActiveSolutionExpDt) > 0
+    	CASE WHEN DATEDIFF(DAY,@sNow,c.wStatusCheckTime) > 0
 		THEN 'T' ELSE 'A' END,
 		wAgentCode_Display 
 
+	----------------------------------------------------------------------------------------------
+	--直接信貸 
+	DECLARE  @sD_FilterAgentView as TABLE(
+		wAgentCodeIn varchar(14)
+	);
+	 IF  @pShowType = 'D' BEGIN	  --直接信貸 
+
+		IF @pShowSubsidiary = 'S' BEGIN  
+		--股東線 +  直接信貸
+			;WITH cteShareAgentLst AS (
+				SELECT 
+					DISTINCT mab.wAgentCodeIn 
+				FROM dbo.mAgentBal mab
+				INNER JOIN dbo.mAgent ma
+					ON ma.wAgentCodeIn = mab.wAgentCodeIn
+				WHERE 
+					(mab.wCapitalAmt > 0 OR mab.wForeignCapitalAmt > 0)
+				),cteFilter AS(
+				  SELECT  d.wAgentCodeIn FROM  #sFinalAgentFilter  AS d INNER JOIN
+					cteShareAgentLst AS s ON d.wAgentCodeIn = s.wAgentCodeIn
+				)
+				INSERT INTO  @sD_FilterAgentView(wAgentCodeIn)
+					SELECT f.wAgentCodeIn  FROM cteFilter AS f INNER JOIN
+						#RtnTable AS r ON f.wAgentCodeIn = r.wAgentCodeIn;
+									 	
+		END        
+		ELSE IF @pShowSubsidiary = 'A' BEGIN 
+		 --代理 +  直接信貸
+			;WITH cteShareAgentLst AS (
+					SELECT 
+						DISTINCT mab.wAgentCodeIn 
+					FROM dbo.mAgentBal mab
+					INNER JOIN dbo.mAgent ma
+						ON ma.wAgentCodeIn = mab.wAgentCodeIn
+					WHERE 
+						(mab.wCapitalAmt > 0 OR mab.wForeignCapitalAmt > 0)
+					),cteFilter AS(
+					  SELECT  d.wAgentCodeIn FROM  #sFinalAgentFilter  AS d LEFT OUTER JOIN
+						cteShareAgentLst AS s ON d.wAgentCodeIn = s.wAgentCodeIn
+					 WHERE s.wAgentCodeIn IS NULL
+					)
+					INSERT INTO  @sD_FilterAgentView(wAgentCodeIn)
+						SELECT f.wAgentCodeIn  FROM cteFilter AS f INNER JOIN
+							#RtnTable AS r ON f.wAgentCodeIn = r.wAgentCodeIn;
 	
+		END
+		ELSE
+		BEGIN
+		--All +  直接信貸
+			INSERT INTO  @sD_FilterAgentView(wAgentCodeIn)
+			  SELECT f.wAgentCodeIn
+				FROM #sFinalAgentFilter AS f INNER JOIN
+				#RtnTable AS r ON f.wAgentCodeIn = r.wAgentCodeIn
+					-- SELECT *  FROM @sD_FilterAgentView
+		END			
+	 END
+
 	------------------------------------------- Final Filter ---------------------------------------------------
-	;with cteLabel as (
-		Select  
+	--SELECT 'before', * FROM #RtnTable;
+	/*************************************************/
+	
+	 
+	
+	;WITH cteLabel AS (
+		SELECT  
 			lbl.wAgentCodeIn
-		from 
+		FROM 
 			#sLabel lbl
-		inner join 
-			dbo.fnSplit(ISNULL(@pLabel,''),',') p on p.item=lbl.wLabel
+		INNER JOIN 
+			dbo.fnSplit(ISNULL(@pLabel,''),',') p ON p.item=lbl.wLabel
 	)
 	SELECT 
-	    *, @pShowSubsidiary AS wShowSubsidiary,@pShowType AS wShowType
+	    rtn.wAgentCName,
+        rtn.wAgentCode_Display,
+        rtn.wAgentCode,
+        rtn.wLineGrp,
+        rtn.wIntroducerCredit,
+        rtn.wOutsideCreditRemark,
+        rtn.wAgentCodeIn,
+        CASE WHEN @pWithoutFreezeAmt = 'Y' AND @pShowType = 'D' THEN rtn.wAmountHKD - rtn.wIsFreezedAmtHKD ELSE rtn.wAmountHKD END AS wAmountHKD,
+        CASE WHEN @pWithoutFreezeAmt = 'Y' AND @pShowType = 'D' THEN rtn.wOverdueHKD - rtn.wIsFreezedAmtHKD ELSE rtn.wOverdueHKD END AS wOverdueHKD,
+        rtn.wAlmostDueHKD,
+        rtn.wActualOverdueAmtHKD,
+        rtn.wDayPassed,
+        rtn.wBookmarkTeam,
+        rtn.wOverdueAmtPc,
+        rtn.wOverdueOrderPc,
+        rtn.wLatestContactDT,
+        rtn.wLatestReminderDt,
+        rtn.wFirstFollowDt,
+        rtn.wFirstAppointmentDt,
+        rtn.wFirstSolutionExpDt,
+        rtn.wPenalty,
+        rtn.wPenaltyHKD,
+        rtn.wIsFreezedAmtHKD,
+        rtn.wFreezeStoreAmtHKD,
+        rtn.wFreezeStoreAmtLineHKD,
+        rtn.wCreditExpDay,
+        rtn.wLastSettleDay,
+        rtn.wIOUCount,
+        rtn.wOverdueCount,
+        rtn.wAppointmentCount,
+        rtn.wFailCount,
+        rtn.wDisConnectCount,
+        rtn.wHoldCommCount,
+        rtn.wIsBlackList,
+        rtn.wIsBookmark,
+        rtn.wIsAttention,
+        rtn.wIsGroup,
+        rtn.wIsComing,
+        rtn.wIsAppointmentExpire,
+        rtn.wIsFollow,
+        rtn.wIsSolutionExpire,
+        rtn.wIsExprie,
+        rtn.wStatus,
+        rtn.wAppointmentStatus,
+        rtn.wHasPlan, 
+		@pShowSubsidiary AS wShowSubsidiary,@pShowType AS wShowType,
+		rtn.wArrearageAmount
 	FROM 
     	#RtnTable rtn
+	--LEFT JOIN
+	--	dbo.mAgent ma ON ma.wAgentCodeIn = rtn.wAgentCodeIn
 	WHERE 
 		-- Bookmark
 		(ISNULL(@pIsBookmark,'N') = 'N' OR ISNULL(@pIsBookmark,'N') = wIsBookmark)
@@ -1413,8 +1628,9 @@ BEGIN
 	AND -- 方案到期日
 		((@pSolutionExpDateFm <= wFirstSolutionExpDt AND @pSolutionExpDateTo >= wFirstSolutionExpDt) OR (@pSolutionExpDateFm IS NULL AND @pSolutionExpDateTo IS NULL))
 
-	AND -- 不顯示HOLD 佣
-		(@pNotShowHoldComm = 'N' OR wHoldCommCount = 0)
+	--Label 已取消
+	--AND -- 不顯示HOLD 佣
+	--	(@pNotShowHoldComm = 'N' OR wHoldCommCount = 0)
 
 	AND -- 過期單比例
 		(@pOverdueOrderPc = 0 OR wOverdueOrderPc >= @pOverdueOrderPc )
@@ -1434,10 +1650,19 @@ BEGIN
 	AND -- 只有利息戶口顯示
 		((@pInterestOnly = 'Y' AND rtn.wAmountHKD = 0 AND rtn.wPenaltyHKD > 0) 
 		OR
-		(@pInterestOnly <> 'Y' AND rtn.wAmountHKD >= 0 AND rtn.wPenaltyHKD >= 0))
-	AND
-		(@pLabel='' OR exists (Select wAgentCodeIn from cteLabel where wAgentCodeIN=rtn.wAgentCodeIn) )
-
+		(@pInterestOnly = 'N' AND rtn.wAmountHKD > 0 AND rtn.wPenaltyHKD >= 0)
+		OR
+		(@pInterestOnly = 'A'))
+	
+	AND -- Label Filter
+		(@pLabel='' OR EXISTS (SELECT wAgentCodeIn FROM cteLabel WHERE wAgentCodeIN=rtn.wAgentCodeIn) )
+	
+	AND ( @pShowType <> 'D' OR EXISTS (SELECT rtn.wAgentCodeIn FROM @sD_FilterAgentView WHERE wAgentCodeIn = rtn.wAgentCodeIn) )
+	AND (@pLineGrp = '' OR @pLineGrp IN (rtn.wLineGrp,rtn.wViewGrp)) --2017-05-18 R#30577 加上wLineGrp處理
+	
+	--END
+	
+    
 	IF OBJECT_ID('tempdb..#RtnTable') IS NOT NULL
 		DROP TABLE #RtnTable
 
@@ -1464,8 +1689,15 @@ BEGIN
 	
 	IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL
 		DROP TABLE #sCurrRate
-
+	
+	IF OBJECT_ID('tempdb..#sFinalAgentFilter') IS NOT NULL
+		DROP TABLE #sFinalAgentFilter
 END
+
+
+
+
+
 
 
 

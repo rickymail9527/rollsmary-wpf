@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE VIEW [dbo].[vwTable]
+CREATE View [dbo].[vwTable]
 AS
 SELECT 
 	t.RowID, t.wCompNo, t.wTableCodeIn, t.wRoomCName, t.wRoomEName, t.wTableCName, t.wTableEName, t.wRemark, t.wStatus, t.wUpdBy, t.wUpdDt, 
@@ -40,6 +40,4 @@ LEFT JOIN
 	mCompany c ON c.wCompNo = t.wCompNo 
 LEFT JOIN
 	mUsr p WITH (NOLOCK) ON p.RowId = t.wUpdBy
-
-
 GO

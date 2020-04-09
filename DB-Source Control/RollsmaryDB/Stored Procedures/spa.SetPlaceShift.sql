@@ -235,23 +235,6 @@ BEGIN
 					);
 		END
 
-		-- 電投於場面截更後, 要計一次昨天未離場的日結數
-		IF @pActionType = 'I' BEGIN
-			DECLARE 
-				@vXMLParam NVARCHAR(MAX) = '',
-				@vNonceToken VARCHAR(50) = NEWID();
-			SET @vXMLParam = (
-				SELECT TOP 1 
-					t.wCompNo, wProcsType = 'TELEBET_DAILY_SNAPSHOT', 
-					wSpName = 'SUNERP.spa.RecalTelebetTranDailySnapshot', 
-					wSpParam = CONCAT('@pPitDate = ''', FORMAT(DATEADD(DAY, -1, t.wDate), 'yyyy-MM-dd'), ''', @pCageCodeIn = ''', t.wCageCodeIn, ''', @pAdmissionID = NULL, @pMainCompNo = 10, @pTestMode = 0, @pNonceToken = ''', @vNonceToken, ''', @pErrCode = @pErrCode OUTPUT, @pErrMsg = @pErrMsg OUTPUT'),
-					wUpdBy = t.wUpdBy
-				FROM 
-					#sDataSet t FOR XML RAW('Record'), ROOT('DataSet')
-			);
-			EXEC [spa].[SetQueProcs] 'TELEBET_DAILY_SNAPSHOT', @vXMLParam, 0, '';
-		END
-
 		-- Return RowID affected
 		SELECT RowID = RowID
 		FROM #sDataSet
@@ -309,7 +292,6 @@ BEGIN
 			@sErrMessageLog OUTPUT
 	END CATCH
 
-	EXEC sp_xml_removedocument @sDocHandle;
-	DROP TABLE #sDataSet;
+	EXEC sp_xml_removedocument @sDocHandle
 END
 GO

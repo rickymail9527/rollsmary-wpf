@@ -6,7 +6,13 @@ CREATE TABLE [dbo].[mSettleCurrPrioritySet]
 [wLocationGrp_Target] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wPriority] [int] NOT NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mSettleCurrPrioritySet] ADD CONSTRAINT [PK_mSettleCurrPrioritySet] PRIMARY KEY CLUSTERED  ([wProcessName], [wLocationGrp_Source], [wLocationGrp_Target], [wType], [wCurrCode]) ON [PRIMARY]
+ALTER TABLE [dbo].[mSettleCurrPrioritySet] ADD CONSTRAINT [PK_mSettleCurrPrioritySet] PRIMARY KEY CLUSTERED  ([wProcessName], [wLocationGrp_Source], [wLocationGrp_Target], [wType], [wCurrCode]) ON [OLTP_DFG]
+GO
+GRANT DELETE ON  [dbo].[mSettleCurrPrioritySet] TO [acssupport]
+GO
+GRANT INSERT ON  [dbo].[mSettleCurrPrioritySet] TO [acssupport]
+GO
+GRANT SELECT ON  [dbo].[mSettleCurrPrioritySet] TO [acssupport]
 GO

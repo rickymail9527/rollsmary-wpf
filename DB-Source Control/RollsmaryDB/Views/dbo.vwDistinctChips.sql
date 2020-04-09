@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE VIEW [dbo].[vwDistinctChips] 
+CREATE View [dbo].[vwDistinctChips] 
 AS
   SELECT 
 	wChipCode, wCName, wEName
@@ -10,8 +10,6 @@ AS
   	mChip
   GROUP BY
   	wChipCode, wCName, wEName
-
-
 
 
 GO

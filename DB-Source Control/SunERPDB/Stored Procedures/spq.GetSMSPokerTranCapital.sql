@@ -21,13 +21,13 @@ BEGIN
         FROM dbo.PokerAgentRollCapital AS parc
         LEFT JOIN dbo.LookUpItem AS pctm
             ON pctm.RecCode = parc.AmtType
-               AND pctm.RecType = 'SMS_POKER_CAPITAL_TYPE'
+               AND pctm.RecType = 'POKER_CAPITAL_TYPE'
         LEFT JOIN dbo.LookUpItem            AS lui
             ON lui.RecCode = parc.LeaveAction
-               AND lui.RecType = 'SMS_PIT_LEAVE_ACTION'
+               AND lui.RecType = 'PIT_LEAVE_ACTION'
         LEFT JOIN dbo.LookUpItem            AS lui2
             ON lui2.RecCode = parc.AmtType
-               AND lui2.RecType = 'SMS_PIT_LEAVE_TYPE'
+               AND lui2.RecType = 'PIT_LEAVE_TYPE'
         WHERE parc.PokerTranAgentRollRID = @pPokerTranAgentRollRID
               AND parc.RecStatus = 'A'
               AND

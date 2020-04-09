@@ -13,7 +13,7 @@ BEGIN
     DECLARE @sRtn TABLE
     (
 		AgentCodeIn				 VARCHAR(14),
-		AgentName                NVARCHAR(50),
+		AgentName                NVARCHAR(30),
 		AgentCode_Display        NVARCHAR(30),
 		AgentNickName            NVARCHAR(40),
 		AccountType              VARCHAR(15),
@@ -51,7 +51,7 @@ BEGIN
 	--*/
 
 	DECLARE @sAgentCodeIn			   VARCHAR(14),
-			@sAgentName                NVARCHAR(50),
+			@sAgentName                NVARCHAR(30),
 			@sAgentCode_Display        NVARCHAR(30),
 			@sAgentNickName            NVARCHAR(40),
 			@sAccountType                VARCHAR(15),

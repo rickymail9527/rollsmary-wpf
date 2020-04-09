@@ -208,7 +208,7 @@ BEGIN
 		  rtd.wYear, rtd.wMonth, rtd.wIOURefNo, rt.wCardCode, rtd.wPeriodCodeIn, rtd.wCurrCode, rt.wCounter, rt.wAgentStaffName,
 
 		    --CASE WHEN rtd.wRollTranBal IS NULL THEN (SELECT SUM(wRolling) FROM dbo.eRolltranDtl WHERE wTranNo = rtd.wTranNo AND wSeqNo <= rtd.wSeqNo )ELSE rtd.wRollTranBal END AS wRollTranRolling, 
-		   (SELECT SUM(wRolling) FROM #sRollTranDtl WHERE wTranNo = rtd.wTranNo AND wSeqNo <= rtd.wSeqNo ) AS wRollTranRolling,
+		   (SELECT SUM(wRolling) FROM #sRollTranDtl srtd WHERE srtd.wTranNo = rtd.wTranNo AND srtd.wSeqNo <= rtd.wSeqNo AND rtd.wSection = srtd.wSection ) AS wRollTranRolling,
 
 		   rtd.wAgentCodeIn, a.wAgentCode, rt.wInDateTime, rt.wOutDateTime
 		  ,a.wAgentCode_Old, a.wAgentCode_Src, a.wCName, a.wAgentCode_Display, a.wLineGrp, a.wSort1, a.wSort2, a.wSort3, c.wCName AS wCageCName

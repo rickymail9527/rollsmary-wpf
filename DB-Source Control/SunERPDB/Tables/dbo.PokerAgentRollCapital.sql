@@ -2,7 +2,6 @@ CREATE TABLE [dbo].[PokerAgentRollCapital]
 (
 [RowID] [bigint] NOT NULL CONSTRAINT [DF_PokerAgentRollCapital_RowID] DEFAULT ((0)),
 [PokerAgentRollRID] [bigint] NOT NULL CONSTRAINT [DF_PokerAgentRollCapital_PokerAgentRollRID] DEFAULT ((0)),
-[PokerTranAgentRollRID] [bigint] NOT NULL CONSTRAINT [DF_PokerAgentRollCapital_PokerTranAgentRollRID] DEFAULT ((0)),
 [SeqNo] [int] NOT NULL CONSTRAINT [DF_PokerAgentRollCapital_SeqNo] DEFAULT ((0)),
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_PokerAgentRollCapital_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
 [RecType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PokerAgentRollCapital_RecType] DEFAULT (''),
@@ -14,7 +13,8 @@ CREATE TABLE [dbo].[PokerAgentRollCapital]
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PokerAgentRollCapital_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PokerAgentRollCapital_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [VoidBy] [bigint] NOT NULL CONSTRAINT [DF_PokerAgentRollCapital_VoidBy] DEFAULT ((0)),
-[VoidDT] [datetime2] NULL CONSTRAINT [DF_PokerAgentRollCapital_VoidDT] DEFAULT ([dbo].[fnUTC8Now]())
+[VoidDT] [datetime2] NULL CONSTRAINT [DF_PokerAgentRollCapital_VoidDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[PokerTranAgentRollRID] [bigint] NOT NULL CONSTRAINT [DF_PokerAgentRollCapital_PokerTranAgentRollRID] DEFAULT ((0))
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -90,5 +90,5 @@ END
 GO
 ALTER TABLE [dbo].[PokerAgentRollCapital] ADD CONSTRAINT [PK_PokerAgentRollCapital] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PokerAgentRollCapital_idx01] ON [dbo].[PokerAgentRollCapital] ([PokerAgentRollRID], [PokerTranAgentRollRID], [RecStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PokerAgentRollCapital_idx01] ON [dbo].[PokerAgentRollCapital] ([PokerAgentRollRID], [PokerTranAgentRollRID], [RecStatus]) ON [OLTP_DFG]
 GO

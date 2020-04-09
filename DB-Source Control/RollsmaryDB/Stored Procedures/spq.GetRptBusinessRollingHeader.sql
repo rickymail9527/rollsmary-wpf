@@ -55,8 +55,8 @@ BEGIN
 	CREATE TABLE #sTmpLevelListOwn (
 		wAgentCodeIn VARCHAR(14),
 		wAgentCode NVARCHAR(20),
-		wAgentCode_Display NVARCHAR(60),
-		wAgentCName NVARCHAR(100),
+		wAgentCode_Display NVARCHAR(30),
+		wAgentCName NVARCHAR(30),
 		wSort1 NVARCHAR(20),
 		wSort2 NVARCHAR(20),
 		wSort3 NVARCHAR(20),
@@ -517,9 +517,6 @@ BEGIN
 	ORDER BY ma.wAgentCode, ma.wAgentLevel
 
 	----------------------------------------------------------------------------
-	IF OBJECT_ID('tempdb..#sShareHolderList') IS NOT NULL
-		DROP TABLE #sShareHolderList;
-
 	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
 		DROP TABLE #sTmpLevelList
 

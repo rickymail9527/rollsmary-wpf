@@ -18,7 +18,7 @@ CREATE TABLE [dbo].[eLimoOrder]
 GO
 ALTER TABLE [dbo].[eLimoOrder] ADD CONSTRAINT [PK_eLimoOrder] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eLimoOrder_02] ON [dbo].[eLimoOrder] ([wAgentCodeIn]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eLimoOrder_02] ON [dbo].[eLimoOrder] ([wAgentCodeIn]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eLimoOrder_01] ON [dbo].[eLimoOrder] ([wServiceTime], [wStatus]) INCLUDE ([RowID], [wAgentCodeIn]) ON [OLTP_IFG]
 GO

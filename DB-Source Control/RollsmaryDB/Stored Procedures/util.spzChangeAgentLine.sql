@@ -317,16 +317,6 @@ print @sAgentCode_DisplayFormat
 				raiserror (@pErrMessage, 11, 1);return;
 			END	
 		END
-
-		IF EXISTS(SELECT 1 FROM dbo.mAgentCategory ac WHERE ac.wValue=@sAgentCodeNew_Old AND ac.wType = 'RESERVED_ACC_NO' AND (ac.wYearMth = '' OR ac.wYearMth >= FORMAT(dbo.fnUTC8Now(), 'yyyyMM'))) BEGIN
-			SELECT * 
-			FROM dbo.mAgentCategory ac
-			WHERE ac.wValue=@sAgentCodeNew_Old AND ac.wType = 'RESERVED_ACC_NO' AND (ac.wYearMth = '' OR ac.wYearMth >= FORMAT(dbo.fnUTC8Now(), 'yyyyMM'))
-			---
-			SET @pRtn = 3
-			SET @pErrMessage = 'New Agent Code exsits on mAgentCategory.wType = ''RESERVED_ACC_NO''';
-			RAISERROR (@pErrMessage, 11, 1)
-		END
 		/*
 		-- Check have same group no format
 		if ((isnull(@sCurGroupNo, '') ='' And isnull(@sUpperGroupNo, '') !='') Or (isnull(@sCurGroupNo, '') !='' And isnull(@sUpperGroupNo, '') ='')) begin
@@ -401,34 +391,6 @@ print @sAgentCode_DisplayFormat
 				Need to update wGroupNo, wAgentNo, wShareGrp, wAgentLevel, wShareLevel, wAgentCode, wAgentCode_Src, wAgentCode_Display, wAgentCode_Old
 				wUpLvlAgentCodeIn, wAllLevelAgentCodeIn, wIsShareGrp, wLineGrp
 			*/
-
-			/* --- AgentCode should not be reused --- */
-			DECLARE @vXMLAgentCategory XML
-			SET @vXMLAgentCategory = (
-				SELECT
-					DISTINCT
-					wType = 'RESERVED_ACC_NO',
-					wValue = m.wAgentCode_Old,
-					wYearMth = '',
-					wUpdBy = 1000000000,
-					wRemark = CONCAT(N'轉線 SP, 新戶號: ', e.wNewAgentCode_Old)
-				FROM
-					dbo.mAgent m 
-				LEFT JOIN
-					#sAgentLst e ON e.wCurAgentCodeIn = m.wAgentCodeIn 
-				Where 
-					e.wRowID is not null 
-				AND
-					(@sCurIsAgentType = 'N' OR (@sCurIsAgentType = 'Y' AND m.wType = 'AGENT'))
-				AND
-					m.wAgentCode <> e.wNewAgentCode
-				FOR XML RAW('Record'), ROOT('DataSet') 
-			)
-
-			IF @vXMLAgentCategory IS NOT NULL
-				EXEC [spa].[SetAgentCategory] @vXMLAgentCategory, 'I', 10, '', 0, '', 0;
-			/* --- END AgentCode should not be reused --- */
-
 			Update m set 
 					m.wGroupNo = e.wNewGroupNo,
 					m.wAgentNo = e.wNewAgentNo,

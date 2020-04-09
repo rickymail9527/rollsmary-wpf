@@ -9,16 +9,15 @@ CREATE PROCEDURE [test].[GetSettleItemSet]
 	exec spq.GetSettleItemSet 10, '10_201405_00', 'C', 'I', '', '', 0, '', '' ,'' , '', null, null, -1, -1, 'Y', ''
 	exec spq.GetSettleItemSet 15, '15_201405_00', 'C', 'I', '', '', 0, '', '' ,'' , '', null, null, -1, -1, 'Y', ''
 	exec spq.GetSettleItemSet 31, '31_201405_00', 'C', 'I', 'O', '', 0, '', '' ,'' , '', null, null, -1, -1, 'Y', ''
-	exec spq.GetSettleItemSet 30, '10_201410_00', 'C', 'LIVE', 'D', 'O', '', 0, '', '' ,'' , '', null, null, -1, -1, 'Y', ''
-
-	exec [test].[GetSettleItemSet] 30, '30_201605_00', 'C', '', null, 'PHP', 'D', '', '', '0', '', '', '', '', null, null, -1, -1, 'N', ''
+	exec spq.GetSettleItemSet 30, '', '10_201410_00', 'C', 'LIVE', 'D', 'O', '', 0, '', '' ,'' , '', null, null, -1, -1, 'Y', ''
 	Caution: This process run  (Table mAgent, mSettlePeriod, mChip, mRollType, mCompany, mUsr, eSettleItemSet)
 	pType (I- Individual, D- Defaul)
 	pStatus (O-Oustanding, C-Confirmed)
 	@pAgentSrcMode (0-All, 1-Individual, 2-Introducer Only)
 	***************************************************************************************************************/
     @pCompNo int,
-    @pPeriodCodeIn varchar(14),
+	@pCageCodeIn VARCHAR(14),
+    @pYearMth varchar(14),
     @pRollTypeCode varchar(5),
 	@pPlayTypeCode varchar(10) = null,
 	@pChipCode varchar(10) = NULL,
@@ -65,107 +64,113 @@ BEGIN
 
 
 --for edmx---------------------------------------------------
-	-- DECLARE  @sSettleItemSetDtl table
- --   (
-	--	[RowID] [bigint] NOT NULL,
-	--	[wCompNo] [int] NOT NULL,
-	--	[wPeriodCodeIn] [varchar](14) not null,
-	--	[wChipCode] [varchar](10) NOT NULL,
-	--	[wPlayTypeCode] [varchar](30)  NULL,
-	--	[wRollTypeCode] [varchar](10)  NOT NULL,
-	--	[wType] [varchar](5)  NULL,
-	--	[wAgentCodeIn] [varchar](14)  NULL,		
-	--	[wCompCodeIn] [varchar](14)  NULL,
-	--	[wAgentCodeIn01] [varchar](14)  NULL,
-	--	[wAgentCodeIn02] [varchar](14)  NULL,
-	--	[wAgentCodeIn03] [varchar](14)  NULL,
-	--	[wAgentCodeIn04] [varchar](14)  NULL,
-	--	[wAgentCodeIn05] [varchar](14)  NULL,
-	--	[wAgentCodeIn06] [varchar](14)  NULL,
-	--	[wAgentCodeIn07] [varchar](14)  NULL,
-	--	[wAgentCodeIn08] [varchar](14)  NULL,
-	--	[wAgentCodeIn09] [varchar](14)  NULL,
-	--	[wAgentCodeIn10] [varchar](14)  NULL,
-	--	[wIntroducerCodeIn01] [varchar](14)  NULL,
-	--	[wIntroducerCodeIn02] [varchar](14)  NULL,
-	--	[wCompCommRate] NUMERIC(18,4) NULL,
-	--	[wCommRate] NUMERIC(18,4) NULL,
-	--	[wCommRate01] NUMERIC(18,4) NULL,
-	--	[wCommRate02] NUMERIC(18,4) NULL,
-	--	[wCommRate03] NUMERIC(18,4) NULL,
-	--	[wCommRate04] NUMERIC(18,4) NULL,
-	--	[wCommRate05] NUMERIC(18,4) NULL,
-	--	[wCommRate06] NUMERIC(18,4) NULL,
-	--	[wCommRate07] NUMERIC(18,4) NULL,
-	--	[wCommRate08] NUMERIC(18,4) NULL,
-	--	[wCommRate09] NUMERIC(18,4) NULL,
-	--	[wCommRate10] NUMERIC(18,4) NULL,
-	--	[wIntroCommRate01] NUMERIC(18,4) NULL,
-	--	[wIntroCommRate02] NUMERIC(18,4) NULL,
-	--	[wCompDrinkRate] NUMERIC(18,4) NULL,
-	--	[wDrinkRate] NUMERIC(18,4) NULL,
-	--	[wDrinkRate01] NUMERIC(18,4) NULL,
-	--	[wDrinkRate02] NUMERIC(18,4) NULL,
-	--	[wDrinkRate03] NUMERIC(18,4) NULL,
-	--	[wDrinkRate04] NUMERIC(18,4) NULL,
-	--	[wDrinkRate05] NUMERIC(18,4) NULL,
-	--	[wDrinkRate06] NUMERIC(18,4) NULL,
-	--	[wDrinkRate07] NUMERIC(18,4) NULL,
-	--	[wDrinkRate08] NUMERIC(18,4) NULL,
-	--	[wDrinkRate09] NUMERIC(18,4) NULL,
-	--	[wDrinkRate10] NUMERIC(18,4) NULL,
-	--	[wIntroDrinkRate01] NUMERIC(18,4) NULL,
-	--	[wIntroDrinkRate02] NUMERIC(18,4) NULL,
-	--	[wDrinkToCashRate] NUMERIC(18,4) NULL,
-	--	[wDrinkToCashRate_Share] NUMERIC(18,4) NULL,
-	--	[wStatus] [varchar](10)  NULL,	
-	--	[wConfirm] [int] NULL,
-	--	[wCommRateTot] NUMERIC(18,4) NULL,
-	--	[wDrinkRateTot] NUMERIC(18,4) NULL,
-	--	[wAgentCode] [nvarchar](20)  NULL,
-	--	[wAgentCode00] [nvarchar](20)  NULL,
-	--	[wAgentCode01] [nvarchar](20)  NULL,
-	--	[wAgentCode02] [nvarchar](20)  NULL,
-	--	[wAgentCode03] [nvarchar](20)  NULL,
-	--	[wAgentCode04] [nvarchar](20)  NULL,
-	--	[wAgentCode05] [nvarchar](20)  NULL,
-	--	[wAgentCode06] [nvarchar](20)  NULL,
-	--	[wAgentCode07] [nvarchar](20)  NULL,
-	--	[wAgentCode08] [nvarchar](20)  NULL,
-	--	[wAgentCode09] [nvarchar](20)  NULL,
-	--	[wAgentCode10] [nvarchar](20)  NULL,
-	--	[wIntroAgentCode01] [nvarchar](20)  NULL,
-	--	[wIntroAgentCode02] [nvarchar](20)  NULL,
-	--	[wAgentLevel01] [int] NULL,
-	--	[wAgentLevel02] [int] NULL,
-	--	[wAgentLevel03] [int] NULL,
-	--	[wAgentLevel04] [int] NULL,
-	--	[wAgentLevel05] [int] NULL,
-	--	[wAgentLevel06] [int] NULL,
-	--	[wAgentLevel07] [int] NULL,
-	--	[wAgentLevel08] [int] NULL,
-	--	[wAgentLevel09] [int] NULL,
-	--	[wAgentLevel10] [int] NULL,
-	--	[wLineGrp] [nvarchar](10)  NULL,
-	--	[wAgentCode_Display] [nvarchar](40)  NULL,
-	--	[wCurrCode] [varchar](3)  NULL,
-	--	[wFxRate] NUMERIC(18,4) NULL,		--- this is FxRate to HKD
-	--	[wSettleCurrCode] [varchar](3)  NULL,
-	--	[wUpdCName] [nvarchar](30)  NULL,
-	--	[wRemark] [nvarchar](100) NULL,
-	--	[wItemSetCodeIn] [varchar](14) not null,
-	--	[wSettleType] [varchar](10) NOT NULL,
-	--	[wUpdBy] bigint not null,
-	--	[wUpdDt] datetime2(7) not null,
-	--	[wUpdBy_Drink] bigint not null,
-	--	[wUpdDt_Drink] datetime2(7) not null  
-	--);
-	--SELECT * FROM @sSettleItemSetDtl; return
+	/*
+	 DECLARE  @sSettleItemSetDtl table
+    (
+		[RowID] [bigint] NOT NULL,
+		[wCompNo] [int] NOT NULL,
+		[wCageCodeIn] [varchar](14) NOT NULL,
+		[wPeriodCodeIn] [varchar](14) not null,
+		[wChipCode] [varchar](10) NOT NULL,
+		[wRollTypeCode] [varchar](10)  NOT NULL,
+		[wPlayTypeCode] [varchar](10)  NULL,
+		[wType] [varchar](5)  NULL,
+		[wAgentCodeIn] [varchar](14)  NULL,		
+		[wCompCodeIn] [varchar](14)  NULL,
+		[wAgentCodeIn01] [varchar](14)  NULL,
+		[wAgentCodeIn02] [varchar](14)  NULL,
+		[wAgentCodeIn03] [varchar](14)  NULL,
+		[wAgentCodeIn04] [varchar](14)  NULL,
+		[wAgentCodeIn05] [varchar](14)  NULL,
+		[wAgentCodeIn06] [varchar](14)  NULL,
+		[wAgentCodeIn07] [varchar](14)  NULL,
+		[wAgentCodeIn08] [varchar](14)  NULL,
+		[wAgentCodeIn09] [varchar](14)  NULL,
+		[wAgentCodeIn10] [varchar](14)  NULL,
+		[wIntroducerCodeIn01] [varchar](14)  NULL,
+		[wIntroducerCodeIn02] [varchar](14)  NULL,
+		[wCompCommRate] NUMERIC(18,4) NULL,
+		[wCommRate] NUMERIC(18,4) NULL,
+		[wCommRate01] NUMERIC(18,4) NULL,
+		[wCommRate02] NUMERIC(18,4) NULL,
+		[wCommRate03] NUMERIC(18,4) NULL,
+		[wCommRate04] NUMERIC(18,4) NULL,
+		[wCommRate05] NUMERIC(18,4) NULL,
+		[wCommRate06] NUMERIC(18,4) NULL,
+		[wCommRate07] NUMERIC(18,4) NULL,
+		[wCommRate08] NUMERIC(18,4) NULL,
+		[wCommRate09] NUMERIC(18,4) NULL,
+		[wCommRate10] NUMERIC(18,4) NULL,
+		[wIntroCommRate01] NUMERIC(18,4) NULL,
+		[wIntroCommRate02] NUMERIC(18,4) NULL,
+		[wCompDrinkRate] NUMERIC(18,4) NULL,
+		[wDrinkRate] NUMERIC(18,4) NULL,
+		[wDrinkRate01] NUMERIC(18,4) NULL,
+		[wDrinkRate02] NUMERIC(18,4) NULL,
+		[wDrinkRate03] NUMERIC(18,4) NULL,
+		[wDrinkRate04] NUMERIC(18,4) NULL,
+		[wDrinkRate05] NUMERIC(18,4) NULL,
+		[wDrinkRate06] NUMERIC(18,4) NULL,
+		[wDrinkRate07] NUMERIC(18,4) NULL,
+		[wDrinkRate08] NUMERIC(18,4) NULL,
+		[wDrinkRate09] NUMERIC(18,4) NULL,
+		[wDrinkRate10] NUMERIC(18,4) NULL,
+		[wIntroDrinkRate01] NUMERIC(18,4) NULL,
+		[wIntroDrinkRate02] NUMERIC(18,4) NULL,
+		[wDrinkToCashRate] NUMERIC(18,4) NULL,
+		[wDrinkToCashRate_Share] NUMERIC(18,4) NULL,
+		[wStatus] [varchar](10)  NULL,	
+		[wConfirm] [int] NULL,
+		[wCommRateTot] NUMERIC(18,4) NULL,
+		[wDrinkRateTot] NUMERIC(18,4) NULL,
+		[wAgentCode] [nvarchar](20)  NULL,
+		[wAgentCName] [nvarchar](30)  NULL,
+		[wAgentCode00] [nvarchar](20)  NULL,
+		[wAgentCode01] [nvarchar](20)  NULL,
+		[wAgentCode02] [nvarchar](20)  NULL,
+		[wAgentCode03] [nvarchar](20)  NULL,
+		[wAgentCode04] [nvarchar](20)  NULL,
+		[wAgentCode05] [nvarchar](20)  NULL,
+		[wAgentCode06] [nvarchar](20)  NULL,
+		[wAgentCode07] [nvarchar](20)  NULL,
+		[wAgentCode08] [nvarchar](20)  NULL,
+		[wAgentCode09] [nvarchar](20)  NULL,
+		[wAgentCode10] [nvarchar](20)  NULL,
+		[wIntroAgentCode01] [nvarchar](20)  NULL,
+		[wIntroAgentCode02] [nvarchar](20)  NULL,
+		[wAgentLevel01] [int] NULL,
+		[wAgentLevel02] [int] NULL,
+		[wAgentLevel03] [int] NULL,
+		[wAgentLevel04] [int] NULL,
+		[wAgentLevel05] [int] NULL,
+		[wAgentLevel06] [int] NULL,
+		[wAgentLevel07] [int] NULL,
+		[wAgentLevel08] [int] NULL,
+		[wAgentLevel09] [int] NULL,
+		[wAgentLevel10] [int] NULL,
+		[wLineGrp] [nvarchar](10)  NULL,
+		[wAgentCode_Display] [nvarchar](40)  NULL,
+		[wCurrCode] [varchar](3)  NULL,
+		[wFxRate] NUMERIC(18,4) NULL,		--- this is FxRate to HKD
+		[wSettleCurrCode] [varchar](3)  NULL,
+		[wUpdCName] [nvarchar](30)  NULL,
+		[wRemark] [nvarchar](100) NULL,
+		[wItemSetCodeIn] [varchar](14) not null,
+		[wSettleType] [varchar](10) NOT NULL,
+		[wUpdBy] bigint not null,
+		[wUpdDt] datetime2(7) not null,
+		[wUpdBy_Drink] bigint not null,
+		[wUpdDt_Drink] datetime2(7) not null,
+		[wCnt] int
+	);
+	SELECT * FROM @sSettleItemSetDtl; return
+	--*/
 
     create table #sSettleItemSetDtlTemp
     (
 		[RowID] [bigint] NOT NULL,
 		[wCompNo] [int] NOT NULL,
+		[wCageCodeIn] [varchar](14) NOT NULL,
 		[wChipCode] [varchar](10)  NOT NULL,
 		[wRollTypeCode] [varchar](10)  NOT NULL,
 		[wPlayTypeCode] [varchar](30)  NULL,
@@ -206,6 +211,7 @@ BEGIN
     (
 		[RowID] [bigint] NOT NULL,
 		[wCompNo] [int] NOT NULL,
+		[wCageCodeIn] [varchar](14) NOT NULL,
 		[wPeriodCodeIn] [varchar](14) not null,
 		[wChipCode] [varchar](10) NOT NULL,
 		[wRollTypeCode] [varchar](10)  NOT NULL,
@@ -313,7 +319,7 @@ BEGIN
 	SET @sSrcAgentEName = (CASE WHEN @pAgentEName != '' THEN '%'+@pAgentEName+'%' ELSE '' END)
 	SET @sOpenDateFrStr = convert(nvarchar(8), @pOpenFrDate, 112)
 	SET @sOpenDateToStr = convert(nvarchar(8), @pOpenToDate, 112)
-	SET @sYearMth = dbo.fnGetPeriodCodeInYearMth(@pPeriodCodeIn, 'N', 'N');
+	SET @sYearMth = @pYearMth--dbo.fnGetPeriodCodeInYearMth(@pPeriodCodeIn, 'N', 'N');
 	SET @sYear = Left(@sYearMth,4);
 	SET @sMonth = substring(@sYearMth,5,2);
 	SET @pRollingOnly = (CASE WHEN @pType = 'D' THEN 'N' ELSE @pRollingOnly END)
@@ -344,12 +350,14 @@ BEGIN
 		Insert into #sAgentLstTemp
 			Select distinct t.wAgentCodeIn
 				From mSettlePeriod s
-					Left Join eRollTranDtl rd on rd.wCompNo = s.wCompNo And rd.wPeriodCodeIn = s.wPeriodCodeIn 
-					Left Join eRollTran t on t.wCompNo=rd.wCompNo And t.wTranNo=rd.wTranNo
+					Left Join eRollTranDtl rd on rd.wCompNo = s.wCompNo And rd.wCageCodeIn = s.wCageCodeIn
+							And rd.wPeriodCodeIn = s.wPeriodCodeIn 
+					Left Join eRollTran t on t.wCompNo=rd.wCompNo And t.wTranNo=rd.wTranNo And t.wCageCodeIn = rd.wCageCodeIn
 					Left Join eRollTranDtlRatio rr on rr.wReferRID = rd.RowID						
 					Left Join mAgent m on m.wAgentCodeIn = t.wAgentCodeIn
 					Left Join @sLineGrpLst g on g.wLineGrp In (m.wLineGrp, m.wViewGrp)
 					inner Join mCompany c on c.wCompNo = t.wCompNo And c.wLocationGrp= @sLocationGrp
+					inner Join mCage cg on cg.wCageCodeIn = t.wCageCodeIn 
 				Where s.wYear = @sYear And s.wMonth = @sMonth And rr.wRollRatio !=0 
 						And (@pRollTypeCode = 'A' or rr.wRollTypeCode = @pRollTypeCode)
 					And rd.wPeriodCodeIn is not null And t.wAgentCodeIn is not null And rr.wReferRID is not null				  
@@ -360,7 +368,7 @@ BEGIN
 			Insert into #sAgentLstTemp
 				Select distinct e.wAgentCodeIn
 					From mSettlePeriod s
-						inner Join eExpTran e on e.wCompNo = s.wCompNo And e.wPeriodCodeIn = s.wPeriodCodeIn
+						inner Join eExpTran e on e.wCompNo = s.wCompNo And e.wCageCodeIn = s.wCageCodeIn And e.wPeriodCodeIn = s.wPeriodCodeIn
 						inner Join mCompany c on c.wCompNo = e.wCompNo And c.wLocationGrp= @sLocationGrp
 						Left Join #sAgentLstTemp at on at.wAgentCodeIn = e.wAgentCodeIn
 						Left Join mAgent a on a.wAgentCodeIn = e.wAgentCodeIn
@@ -408,13 +416,12 @@ BEGIN
 	BEGIN
 		IF (@pRollingOnly = 'N')
 		BEGIN
-			SELECT '123', @pType
 			SET @pAgentSrcMode = 99;
 			IF (@pType = 'I')
 			BEGIN
 				-- Get All SettleItemSet
 				Insert into #sSettleItemSetDtlTemp
-					Select s.RowID, s.wCompNo, s.wChipCode, s.wRollTypeCode, s.wPlayType, s.wType, s.wAgentCodeIn , s.wCompCodeIn, 
+					Select s.RowID, s.wCompNo, s.wCageCodeIn, s.wChipCode, s.wRollTypeCode, s.wPlayType, s.wType, s.wAgentCodeIn , s.wCompCodeIn, 
 							s.wAgentCodeIn01, s.wAgentCodeIn02, s.wAgentCodeIn03, s.wAgentCodeIn04, wAgentCodeIn05, s.wAgentCodeIn06, s.wAgentCodeIn07, 
 							s.wAgentCodeIn08, s.wAgentCodeIn09, s.wAgentCodeIn10, 
 							s.wIntroducerCodeIn01, s.wIntroducerCodeIn02, '' as wAgentCode, 
@@ -423,7 +430,7 @@ BEGIN
 						From eSettleItemSet s
 						Left Join mAgent m on m.wAgentCodeIn = s.wAgentCodeIn
 						Left Join @sLineGrpLst g on g.wLineGrp In (m.wLineGrp, m.wViewGrp)
-						Where s.wCompNo = @pCompNo And s.wEffectYearMth <= @sYearMth And (s.wExpireYearMth='' or s.wExpireYearMth>= @sYearMth)	
+						Where s.wCompNo = @pCompNo AND s.wCageCodeIn = @pCageCodeIn And s.wEffectYearMth <= @sYearMth And (s.wExpireYearMth='' or s.wExpireYearMth>= @sYearMth)	
 							   And (@pRollTypeCode = 'A' or s.wRollTypeCode = @pRollTypeCode)
 							   And (@pPlayTypeCode is null or @pPlayTypeCode = '' or s.wPlayType = @pPlayTypeCode)	
 							   AND (@pChipCode IS NULL OR @pChipCode = '' OR s.wChipCode = @pChipCode)
@@ -434,35 +441,31 @@ BEGIN
 			END
 			ELSE
 			BEGIN
-				Select s.RowID, s.wCompNo, s.wChipCode, s.wRollTypeCode, s.wPlayType, s.wType, s.wAgentCodeIn , s.wCompCodeIn, 
+			Select s.RowID, s.wCompNo, s.wCageCodeIn, s.wChipCode, s.wRollTypeCode, s.wPlayType, s.wType, s.wAgentCodeIn , s.wCompCodeIn, 
 							s.wAgentCodeIn01, s.wAgentCodeIn02, s.wAgentCodeIn03, s.wAgentCodeIn04, wAgentCodeIn05, s.wAgentCodeIn06, s.wAgentCodeIn07, 
 							s.wAgentCodeIn08, s.wAgentCodeIn09, s.wAgentCodeIn10,
 							s.wIntroducerCodeIn01, s.wIntroducerCodeIn02, '' as wAgentCode, 
 							'' as wAgentCode01,'','','','','','','','','','','', '' as wAgentCode10, 
 							s.wCurrCode,s.wFxRate, s.wSettleCurrCode
 						From eSettleItemSet s
-						Where s.wCompNo = @pCompNo And s.wEffectYearMth <= @sYearMth And (s.wExpireYearMth='' or s.wExpireYearMth>= @sYearMth)	
-							   And (@pRollTypeCode = 'A' or s.wRollTypeCode = @pRollTypeCode)
-							   And (@pPlayTypeCode is null or @pPlayTypeCode = '' or s.wPlayType = @pPlayTypeCode)		
-							   AND (@pChipCode IS NULL OR @pChipCode = '' OR s.wChipCode = @pChipCode)
-							   AND (@pCurrCode IS NULL OR @pCurrCode = '' OR s.wCurrCode = @pCurrCode)
-							   And (@pType ='' Or (s.wType != 'D' And s.wType = @pType) Or (s.wType = 'D' And s.wLineGrp = @pLineGrp))
+						Where s.wCompNo = @pCompNo  AND s.wCageCodeIn = @pCageCodeIn
 
 				-- Get All SettleItemSet
 				Insert into #sSettleItemSetDtlTemp
-					Select s.RowID, s.wCompNo, s.wChipCode, s.wRollTypeCode, s.wPlayType, s.wType, s.wAgentCodeIn , s.wCompCodeIn, 
+					Select s.RowID, s.wCompNo, s.wCageCodeIn, s.wChipCode, s.wRollTypeCode, s.wPlayType, s.wType, s.wAgentCodeIn , s.wCompCodeIn, 
 							s.wAgentCodeIn01, s.wAgentCodeIn02, s.wAgentCodeIn03, s.wAgentCodeIn04, wAgentCodeIn05, s.wAgentCodeIn06, s.wAgentCodeIn07, 
 							s.wAgentCodeIn08, s.wAgentCodeIn09, s.wAgentCodeIn10,
 							s.wIntroducerCodeIn01, s.wIntroducerCodeIn02, '' as wAgentCode, 
 							'' as wAgentCode01,'','','','','','','','','','','', '' as wAgentCode10, 
 							s.wCurrCode,s.wFxRate, s.wSettleCurrCode
 						From eSettleItemSet s
-						Where s.wCompNo = @pCompNo And s.wEffectYearMth <= @sYearMth And (s.wExpireYearMth='' or s.wExpireYearMth>= @sYearMth)	
-							   And (@pRollTypeCode = 'A' or s.wRollTypeCode = @pRollTypeCode)
-							   And (@pPlayTypeCode is null or @pPlayTypeCode = '' or s.wPlayType = @pPlayTypeCode)		
-							   AND (@pChipCode IS NULL OR @pChipCode = '' OR s.wChipCode = @pChipCode)
-							   AND (@pCurrCode IS NULL OR @pCurrCode = '' OR s.wCurrCode = @pCurrCode)
-							   And (@pType ='' Or (s.wType != 'D' And s.wType = @pType) Or (s.wType = 'D' And s.wLineGrp = @pLineGrp))
+						Where s.wCompNo = @pCompNo AND s.wCageCodeIn = @pCageCodeIn And s.wEffectYearMth <= @sYearMth And (s.wExpireYearMth='' or s.wExpireYearMth>= @sYearMth)	
+							   --And (@pRollTypeCode = 'A' or s.wRollTypeCode = @pRollTypeCode)
+							   --And (@pPlayTypeCode is null or @pPlayTypeCode = '' or s.wPlayType = @pPlayTypeCode)		
+							   --AND (@pChipCode IS NULL OR @pChipCode = '' OR s.wChipCode = @pChipCode)
+							   --AND (@pCurrCode IS NULL OR @pCurrCode = '' OR s.wCurrCode = @pCurrCode)
+							   --And (@pType ='' Or (s.wType != 'D' And s.wType = @pType) Or (s.wType = 'D' And s.wLineGrp = @pLineGrp))
+select 'A', * from #sSettleItemSetDtlTemp 
 			END
 		END
 	END	
@@ -471,16 +474,11 @@ BEGIN
 	IF (@pAgentSrcMode = 0)
 	Begin
 		-- Find Below Line
-		WITH cteAllSettleItemSetLevel AS (
-			 SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn, wType FROM dbo.eSettleItemSetLevel AS esisl
-			 UNION ALL
-			 SELECT wAgentCodeIn, wEffectYearMth, wExpireYearMth, wLvlAgentCodeIn, wType FROM arch.vwSettleItemSetLevel AS vsisl
-		)
 		Insert into #sAgentLstAllTemp
 			Select distinct t.wAgentCodeIn
 			From
 			(
-				Select sd.wAgentCodeIn from #sAgentLstTemp t inner join cteAllSettleItemSetLevel sd on t.wAgentCodeIn=sd.wLvlAgentCodeIn
+				Select sd.wAgentCodeIn from #sAgentLstTemp t inner join eSettleItemSetLevel sd on t.wAgentCodeIn=sd.wLvlAgentCodeIn
 				Where wType = 'AGENT' And wEffectYearMth <= @sYearMth And (wExpireYearMth='' or wExpireYearMth>= @sYearMth)	
 			) t
 	End
@@ -497,7 +495,7 @@ BEGIN
 			Select s.wAgentCodeIn 
 			From #sAgentLstTemp t 
 			inner join eSettleItemSet s on t.wAgentCodeIn = s.wIntroducerCodeIn01
-			Where s.wCompNo = @pCompNo And s.wEffectYearMth <= @sYearMth And (s.wExpireYearMth='' or s.wExpireYearMth>= @sYearMth)	
+			Where s.wCompNo = @pCompNo AND s.wCageCodeIn = @pCageCodeIn And s.wEffectYearMth <= @sYearMth And (s.wExpireYearMth='' or s.wExpireYearMth>= @sYearMth)	
 			   And (@pRollTypeCode = 'A' or s.wRollTypeCode = @pRollTypeCode)
 			   And (@pPlayTypeCode is null or @pPlayTypeCode = '' or s.wPlayType = @pPlayTypeCode)			
 			   AND (@pChipCode IS NULL OR @pChipCode = '' OR s.wChipCode = @pChipCode)
@@ -519,7 +517,7 @@ BEGIN
 	BEGIN
 		---- eSettletItemSet
 		Insert into #sSettleItemSetDtlTemp
-			Select s.RowID, s.wCompNo, s.wChipCode, s.wRollTypeCode, s.wPlayType, s.wType, s.wAgentCodeIn , s.wCompCodeIn, 
+			Select s.RowID, s.wCompNo, s.wCageCodeIn, s.wChipCode, s.wRollTypeCode, s.wPlayType, s.wType, s.wAgentCodeIn , s.wCompCodeIn, 
 					s.wAgentCodeIn01, s.wAgentCodeIn02, s.wAgentCodeIn03, s.wAgentCodeIn04, s.wAgentCodeIn05, s.wAgentCodeIn06, s.wAgentCodeIn07, 
 					s.wAgentCodeIn08, s.wAgentCodeIn09, s.wAgentCodeIn10, 
 					s.wIntroducerCodeIn01, s.wIntroducerCodeIn02, '' as wAgentCode, 
@@ -527,7 +525,7 @@ BEGIN
 					s.wCurrCode,s.wFxRate, s.wSettleCurrCode
 				From #sAgentLstAllTemp t 
 				inner join eSettleItemSet s on t.wAgentCodeIn = s.wAgentCodeIn
-				Where s.wCompNo = @pCompNo And s.wEffectYearMth <= @sYearMth And (s.wExpireYearMth='' or s.wExpireYearMth>= @sYearMth)	
+				Where s.wCompNo = @pCompNo AND s.wCageCodeIn = @pCageCodeIn And s.wEffectYearMth <= @sYearMth And (s.wExpireYearMth='' or s.wExpireYearMth>= @sYearMth)	
 				   And (@pRollTypeCode = 'A' or s.wRollTypeCode = @pRollTypeCode)
 				   And (@pPlayTypeCode is null or @pPlayTypeCode = '' or s.wPlayType = @pPlayTypeCode)	
 				   AND (@pChipCode IS NULL OR @pChipCode = '' OR s.wChipCode = @pChipCode)
@@ -567,7 +565,7 @@ BEGIN
 	----------------------------------------------------------------------------------------------------------
 	-- Get Record base on Period
 	Insert into #sSettleItemSetDtl
-	Select sis.RowID, sis.wCompNo, sis.wPeriodCodeIn, sis.wChipCode, sis.wRollTypeCode, sis.wPlayType, sis.wType, sis.wAgentCodeIn, sis.wCompCodeIn, 
+	Select sis.RowID, sis.wCompNo, sis.wCageCodeIn, sis.wPeriodCodeIn, sis.wChipCode, sis.wRollTypeCode, sis.wPlayType, sis.wType, sis.wAgentCodeIn, sis.wCompCodeIn, 
 			sis.wAgentCodeIn01, sis.wAgentCodeIn02, sis.wAgentCodeIn03, sis.wAgentCodeIn04, sis.wAgentCodeIn05, sis.wAgentCodeIn06, 
 			sis.wAgentCodeIn07, sis.wAgentCodeIn08, sis.wAgentCodeIn09, sis.wAgentCodeIn10, 
 			sis.wIntroducerCodeIn01, sis.wIntroducerCodeIn02, sis.wCompCommRate, 0 as wCommRate, 
@@ -597,16 +595,17 @@ BEGIN
 			Left Join eSettleItemSet sis on sis.RowID = sd.RowID		
 			Left Join mUsr u on u.RowID = sis.wUpdBy
 		Where sd.wAgentCodeIn is not null 
-			And (@pType ='' Or (@pType !='' And sis.wType = @pType))
-			And (@pStatus ='' Or (@pStatus !='' And sis.wStatus = @pStatus))
-			And (@pCommRate = -1 or (@pCommRate !=-1 And (sis.wCompCommRate = @pCommRate Or sis.wCommRate01 = @pCommRate Or sis.wCommRate02 = @pCommRate Or
-				 sis.wCommRate03 = @pCommRate Or sis.wCommRate04 = @pCommRate Or sis.wCommRate05 = @pCommRate Or sis.wCommRate06 = @pCommRate Or
-				 sis.wCommRate07 = @pCommRate Or sis.wCommRate08 = @pCommRate Or sis.wCommRate09 = @pCommRate Or sis.wCommRate10 = @pCommRate Or 
-				 sis.wIntroCommRate01 = @pCommRate Or sis.wIntroCommRate02 = @pCommRate)))
-			And (@pDrinkRate = -1 or (@pDrinkRate !=-1 And (sis.wCompDrinkRate = @pDrinkRate Or sis.wDrinkRate01 = @pDrinkRate Or sis.wDrinkRate02 = @pDrinkRate Or
-				 sis.wDrinkRate03 = @pDrinkRate Or sis.wDrinkRate04 = @pDrinkRate Or sis.wDrinkRate05 = @pDrinkRate Or sis.wDrinkRate06 = @pDrinkRate Or
-				 sis.wDrinkRate07 = @pDrinkRate Or sis.wDrinkRate08 = @pDrinkRate Or sis.wDrinkRate09 = @pDrinkRate Or sis.wDrinkRate10 = @pDrinkRate Or 
-				 sis.wIntroDrinkRate01 = @pDrinkRate Or sis.wIntroDrinkRate02 = @pDrinkRate)))	
+			--And (@pType ='' Or (@pType !='' And sis.wType = @pType))
+			--And (@pStatus ='' Or (@pStatus !='' And sis.wStatus = @pStatus))
+			--And (@pCommRate = -1 or (@pCommRate !=-1 And (sis.wCompCommRate = @pCommRate Or sis.wCommRate01 = @pCommRate Or sis.wCommRate02 = @pCommRate Or
+			--	 sis.wCommRate03 = @pCommRate Or sis.wCommRate04 = @pCommRate Or sis.wCommRate05 = @pCommRate Or sis.wCommRate06 = @pCommRate Or
+			--	 sis.wCommRate07 = @pCommRate Or sis.wCommRate08 = @pCommRate Or sis.wCommRate09 = @pCommRate Or sis.wCommRate10 = @pCommRate Or 
+			--	 sis.wIntroCommRate01 = @pCommRate Or sis.wIntroCommRate02 = @pCommRate)))
+			--And (@pDrinkRate = -1 or (@pDrinkRate !=-1 And (sis.wCompDrinkRate = @pDrinkRate Or sis.wDrinkRate01 = @pDrinkRate Or sis.wDrinkRate02 = @pDrinkRate Or
+			--	 sis.wDrinkRate03 = @pDrinkRate Or sis.wDrinkRate04 = @pDrinkRate Or sis.wDrinkRate05 = @pDrinkRate Or sis.wDrinkRate06 = @pDrinkRate Or
+			--	 sis.wDrinkRate07 = @pDrinkRate Or sis.wDrinkRate08 = @pDrinkRate Or sis.wDrinkRate09 = @pDrinkRate Or sis.wDrinkRate10 = @pDrinkRate Or 
+			--	 sis.wIntroDrinkRate01 = @pDrinkRate Or sis.wIntroDrinkRate02 = @pDrinkRate)))	
+select 'A', * from #sSettleItemSetDtl
 	----------------------------------------------------------------------------------------------------------
 	IF (@pType ='I')
 	BEGIN
@@ -625,7 +624,7 @@ BEGIN
 	WITH cteData
 	AS
 	(
-		Select RowID, wCompNo, wPeriodCodeIn, wChipCode, wRollTypeCode, wPlayTypeCode, wType, wAgentCodeIn, wCompCodeIn, 
+		Select RowID, wCompNo, wCageCodeIn, wPeriodCodeIn, wChipCode, wRollTypeCode, wPlayTypeCode, wType, wAgentCodeIn, wCompCodeIn, 
 			wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,
 			wIntroducerCodeIn01, wIntroducerCodeIn02, wCompCommRate, wCommRate, 
 			wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, 

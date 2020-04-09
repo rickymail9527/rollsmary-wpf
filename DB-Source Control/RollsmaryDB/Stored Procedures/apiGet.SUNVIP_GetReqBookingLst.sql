@@ -183,7 +183,7 @@ AS
         LEFT JOIN #vAgentType vai ON vai.wCode = vair.wAgentIdentity
         LEFT JOIN #vAccountType vat ON vat.wCode = ma.wAccountType
         -----------------------------------------------------------------------
-
+        
         SELECT  wReqBookingRID = rb.RowID,
                 rb.wBookingType,
                 wDeptReqRoomRID = rb.wRefRid,
@@ -230,7 +230,7 @@ AS
         LEFT JOIN RollsMary.dbo.mUsr req_u WITH(NOLOCK) ON req_u.RowID = rb.wReqUserRid
         LEFT JOIN #vDeparment fol_dept ON fol_dept.wCode = rb.wFollowDeptCd
         LEFT JOIN #vReqBookingStatus rbs ON rbs.wCode = rb.wReqStatus;
-
+        
         -- 戶口身份
         ---------------------------------------------------------------------------------
         CREATE TABLE #vAgentIdentityResult (

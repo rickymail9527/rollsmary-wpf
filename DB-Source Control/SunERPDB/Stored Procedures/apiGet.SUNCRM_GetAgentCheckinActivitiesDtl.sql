@@ -98,7 +98,6 @@ BEGIN
 			WHERE
 				ert.wAgentCodeIn = @pAgentCodeIn
 				AND (pt.CheckInDT >= @sTwoDaysFmToday OR pt.CheckOutDT IS NULL)
-				AND pt.RecStatus <>'D'
 		)
 		SELECT ptc.PitTranRID wCustWinLossTranRID, pt.RollTranNo, ptc.UpdDt wCurDateTime, 
 		ISNULL(ptc.PitDate,pt.PitDate) wDate, FORMAT(ptc.UpdDt,'HH:mm') wTime ,
@@ -117,7 +116,6 @@ BEGIN
 		LEFT JOIN 
 		@cType c ON ptc.AmtType = c.code
 		WHERE ptc.RecStatus = 'A'
-		AND pt.RecStatus <> 'D'
 		--WHERE ecwlr.wInputType = ''
 		--AND (ecwlt.wStartTime >= DATEADD(DAY,-2,dbo.fnUTC8Now()) OR ecwlt.wEndTime IS NULL)
 		ORDER BY ptc.UpdDt DESC , ptc.SeqNo
@@ -139,7 +137,6 @@ BEGIN
 				--INNER JOIN dbo.eRollTranDtl AS ertd ON ertd.wTranNo = ert.wTranNo
 			WHERE
 				ert.wAgentCodeIn = @pAgentCodeIn
-				AND pt.RecStatus <> 'D'
 			ORDER BY
 				pt.CheckInDT DESC,
 				pt.CheckOutDT DESC,
@@ -162,7 +159,6 @@ BEGIN
 		LEFT JOIN 
 		@cType c ON ptc.AmtType = c.code
 		WHERE ptc.RecStatus = 'A'
-		AND pt.RecStatus <> 'D'
 	--	WHERE ecwlr.wInputType = ''
 		ORDER BY ptc.UpdDt DESC , ptc.SeqNo
 END

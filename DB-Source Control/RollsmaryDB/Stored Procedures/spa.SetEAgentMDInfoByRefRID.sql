@@ -36,9 +36,9 @@ BEGIN
 		SELECT 
 			@sRowID = RowID 
 		FROM 
-			[SUNERP].[dbo].[AgentMDInfo]
+			[dbo].[eAgentMDInfo]
 		WHERE
-			RefRID = @pRefRID
+			wRefRID = @pRefRID
 	END
 
 	-- better don't put everything within try, for example
@@ -52,25 +52,25 @@ BEGIN
 	        BEGIN TRAN
 	    END
 	    IF @pRefRID = 0 BEGIN
-			EXEC SUNERP.spa.GetRowId @pMainCompNo, 'eAgentMD', @pRefRID OUTPUT
+			EXEC spa.GetRowId @pMainCompNo, 'eAgentMD', @pRefRID OUTPUT
 			-- MAIN Logic here, example here is inserting dataset to mCurrency
 			INSERT INTO 
-				[SUNERP].[dbo].[AgentMD](
+				[dbo].[eAgentMD](
 					RowID,
-					RefNo,
-					AgentCodeIn,
-					DeptRid,
-					TeamRid,
-					FollowBy,
-					CurDateTime,
-					RecStatus,
-					UpdBy,
-					UpdDt,
-					AuthBy,
-					AuthDt,
-					EditCount,
-					FollowDt,
-					IDNo)
+					wRefNo,
+					wAgentCodeIn,
+					wDeptRid,
+					wTeamRid,
+					wFollowBy,
+					wCurDateTime,
+					wStatus,
+					wUpdBy,
+					wUpdDt,
+					wAuthBy,
+					wAuthDt,
+					wEditCount,
+					wFollowDt,
+					wIDNo)
 			SELECT
 	            	@pRefRID,
 					wAgentCodeIn + '-1',
@@ -93,55 +93,55 @@ BEGIN
 				[wAgentCodeIn] = @pAgentCodeIn
 			AND
 				NOT EXISTS
-				(SELECT 1 FROM [SUNERP].[dbo].[AgentMD] md WITH (HOLDLOCK) WHERE md.AgentCodeIn = @pAgentCodeIn AND md.RecStatus = 'C')
+				(SELECT 1 FROM [dbo].[eAgentMD] md WITH (HOLDLOCK) WHERE md.wAgentCodeIn = @pAgentCodeIn AND md.wStatus = 'C')
 
 			SELECT
 				@pRefRID = RowID
 			FROM
-				[SUNERP].[dbo].[AgentMD]
+				[dbo].[eAgentMD]
 			WHERE
-				[AgentCodeIn] = @pAgentCodeIn
+				[wAgentCodeIn] = @pAgentCodeIn
 			AND 
-				RecStatus = 'C'
+				wStatus = 'C'
 		END
 	    IF @sRowID = 0 BEGIN
 			EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
 			-- MAIN Logic here, example here is inserting dataset to mCurrency
 			INSERT INTO 
-				[SUNERP].[dbo].[AgentMDInfo](
+				[dbo].[eAgentMDInfo](
 					RowID,
-					RefRID,
-					AgentCodeIn,
-					Feature,
-					Address,
-					PostCode,
-					AccountBook,
-					AccountBookRemark,
-					Character,
-					AgentExperience,
-					CName,
-					EName,
-					NickName,
-					Sex,
-					BirthDate,
-					AgentType,
-					AccountType,
-					Nationality,
-					IDType,
-					IDNo,
-					PassptExpiry,
-					Lang1,
-					Email,
-					SMS_Remark,	
-					QQ,
-					WeChat,	
-					Whatsapp,
-					Line,
-					ProvinceCode,
-					CityCode,
-					CountyCode,
-					LoyaltyRating,
-					FundSourceRemark)
+					wRefRID,
+					wAgentCodeIn,
+					wFeature,
+					wAddress,
+					wPostCode,
+					wAccountBook,
+					wAccountBookRemark,
+					wCharacter,
+					wAgentExperience,
+					wCName,
+					wEName,
+					wNickName,
+					wSex,
+					wBirthDate,
+					wAgentType,
+					wAccountType,
+					wNationality,
+					wIDType,
+					wIDNo,
+					wPassptExpiry,
+					wLang1,
+					wEmail,
+					wSMS_Remark,	
+					wQQ,
+					wWeChat,	
+					wWhatsapp,
+					wLine,
+					wProvinceCode,
+					wCityCode,
+					wCountyCode,
+					wLoyaltyRating,
+					wFundSourceRemark)
 			SELECT
 	            	@sRowID,
 					@pRefRID,
@@ -185,32 +185,32 @@ BEGIN
 				(SELECT 
 					1 
 				FROM 
-					[SUNERP].[dbo].[AgentMDInfo] mdInfo WITH (HOLDLOCK)
+					[dbo].[eAgentMDInfo] mdInfo WITH (HOLDLOCK)
 				INNER JOIN
-					[SUNERP].[dbo].[AgentMD] md WITH (HOLDLOCK)
+					[dbo].[eAgentMD] md WITH (HOLDLOCK)
 				ON 
-					mdInfo.RefRID = md.RowID
+					mdInfo.wRefRID = md.RowID
 				WHERE 
-					md.AgentCodeIn = @pAgentCodeIn
+					md.wAgentCodeIn = @pAgentCodeIn
 				AND
-					md.RecStatus = 'C'
+					md.wStatus = 'C'
 				)
 
 			IF(NOT EXISTS(SELECT 1
 			FROM
-				[SUNERP].[dbo].[AgentMDInfo]
+				[dbo].[eAgentMDInfo]
 			WHERE
-				RefRID = @pRefRID))
+				wRefRID = @pRefRID))
 			BEGIN
 				UPDATE 
 					am
 				SET
-					LoyaltyRating = ISNULL(@pLoyaltyRating, LoyaltyRating),
-					FundSourceRemark = ISNULL(@pFundSourceRemark, FundSourceRemark)
+					wLoyaltyRating = ISNULL(@pLoyaltyRating, wLoyaltyRating),
+					wFundSourceRemark = ISNULL(@pFundSourceRemark, wFundSourceRemark)
 				FROM
-					[SUNERP].[dbo].[AgentMDInfo] am
+					[dbo].[eAgentMDInfo] am
 				WHERE
-					AgentCodeIn = @pAgentCodeIn
+					wAgentCodeIn = @pAgentCodeIn
 			END
 	    END
 	    ELSE BEGIN
@@ -219,21 +219,21 @@ BEGIN
 			UPDATE 
 				am
 	        SET
-				LoyaltyRating = ISNULL(@pLoyaltyRating, LoyaltyRating),
-				FundSourceRemark = ISNULL(@pFundSourceRemark, FundSourceRemark)
+				wLoyaltyRating = ISNULL(@pLoyaltyRating, wLoyaltyRating),
+				wFundSourceRemark = ISNULL(@pFundSourceRemark, wFundSourceRemark)
 	        FROM
-	            [SUNERP].[dbo].[AgentMDInfo] am
+	            [dbo].[eAgentMDInfo] am
 	        WHERE
 				[RowID] = @sRowID
 	    END
 		UPDATE
-			[SUNERP].[dbo].[AgentMD]
+			[dbo].[eAgentMD]
 		SET
-			EditCount = EditCount + 1,
-			UpdBy = @pUpdBy,
-			UpdDt = @sNow
+			wEditCount = wEditCount + 1,
+			wUpdBy = @pUpdBy,
+			wUpdDt = @sNow
 		WHERE
-			AgentCodeIn = @pAgentCodeIn
+			wAgentCodeIn = @pAgentCodeIn
 		-- Return RowID affected
 		--SELECT
 	--      	RowID = RowID

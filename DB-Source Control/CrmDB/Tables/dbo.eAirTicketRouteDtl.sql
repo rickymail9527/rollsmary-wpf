@@ -28,7 +28,7 @@ CREATE TABLE [dbo].[eAirTicketRouteDtl]
 GO
 ALTER TABLE [dbo].[eAirTicketRouteDtl] ADD CONSTRAINT [PK_eAirTicketRouteDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
 GO
-CREATE NONCLUSTERED INDEX [PI_eAirTicketRouteDtl_02] ON [dbo].[eAirTicketRouteDtl] ([wType], [wLine], [wStatus]) INCLUDE ([wTakeOffDt], [wTypeRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eAirTicketRouteDtl_01] ON [dbo].[eAirTicketRouteDtl] ([wType], [wAirline], [wStatus]) INCLUDE ([wArrivalAirportRid], [wArrivalDt], [wDepartureAirportRid], [wTakeOffDt], [wTypeRid]) ON [CRM_IDX]
 GO
-CREATE NONCLUSTERED INDEX [PI_eAirTicketRouteDtl_01] ON [dbo].[eAirTicketRouteDtl] ([wType], [wStatus]) INCLUDE ([wArrivalAirportRid], [wArrivalDt], [wDepartureAirportRid], [wTakeOffDt], [wTypeRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eAirTicketRouteDtl_02] ON [dbo].[eAirTicketRouteDtl] ([wType], [wLine], [wStatus]) INCLUDE ([wTakeOffDt], [wTypeRid]) ON [CRM_IDX]
 GO

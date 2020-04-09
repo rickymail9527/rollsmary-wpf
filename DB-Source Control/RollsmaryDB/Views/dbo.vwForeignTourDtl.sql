@@ -17,7 +17,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwForeignTourDtl]
+CREATE View [dbo].[vwForeignTourDtl]
 AS
 select ftDtl.RowID,ft.wAgentCodeIn,ag.wCName as wAgentCName, ft.wTourType, ft.wForeignTourNo, ftDtl.wForeignTourRID,l.wTitle as wGameSiteName,
 	   ftDtl.wCapitalAmt,ftDtl.wCapitalType,
@@ -32,8 +32,6 @@ select ftDtl.RowID,ft.wAgentCodeIn,ag.wCName as wAgentCName, ft.wTourType, ft.wF
 	LEFT JOIN mLookup l on ft.wGameSite = l.wCode and l.wType = 'F_GAMESITE'
 	LEFT JOIN mCustomer m ON m.RowID = ftDtl.wCustomerRid
 	LEFT JOIN mAgent ag ON ag.wAgentCodeIn = ft.wAgentCodeIn
-
-
 
 
 

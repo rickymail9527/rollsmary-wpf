@@ -1,14 +1,14 @@
 CREATE TABLE [dbo].[mSysTable]
 (
 [RowID] [int] NOT NULL IDENTITY(1, 1),
-[wItemCode] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mSysTable__wItem__7A672E12] DEFAULT (''),
-[wDesc] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mSysTable__wDesc__7B5B524B] DEFAULT (''),
-[wValue] [nvarchar] (3000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mSysTable__wValu__7C4F7684] DEFAULT (''),
-[wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mSysTable__wType__09C96D33] DEFAULT (''),
-[wCompNo] [int] NULL CONSTRAINT [DF__mSysTable__wComp__4BCF6816] DEFAULT ((0)),
-[wIsEditByUser] [smallint] NULL CONSTRAINT [DF__mSysTable__wIsEd__4ADB43DD] DEFAULT ((1)),
-[wLocationGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mSysTable__wLoca__413CCB0A] DEFAULT ('')
-) ON [PRIMARY]
+[wItemCode] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mSysTable__wItem__38BAFCF4] DEFAULT (''),
+[wDesc] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mSysTable__wDesc__39AF212D] DEFAULT (''),
+[wValue] [nvarchar] (3000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mSysTable__wValu__3AA34566] DEFAULT (''),
+[wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mSysTable__wType__3B97699F] DEFAULT (''),
+[wCompNo] [int] NULL CONSTRAINT [DF__mSysTable__wComp__3C8B8DD8] DEFAULT ((0)),
+[wIsEditByUser] [smallint] NULL CONSTRAINT [DF__mSysTable__wIsEd__3D7FB211] DEFAULT ((1)),
+[wLocationGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mSysTable__wLoca__3E73D64A] DEFAULT ('')
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -131,5 +131,9 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[mSysTable] ADD CONSTRAINT [PK__mSysTable__797309D9] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mSysTable] ADD CONSTRAINT [PK__mSysTable__797309D9] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+GO
+DENY SELECT ON  [dbo].[mSysTable] TO [ITUserSU]
+GO
+DENY VIEW DEFINITION ON  [dbo].[mSysTable] TO [ITUserSU]
 GO

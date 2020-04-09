@@ -95,7 +95,6 @@ BEGIN
 		SettleUUID			VARCHAR(30), 
 		IsIVR				CHAR(1),
 		IVRPwd				varchar(64),
-		ImportRID			BIGINT,  -- added on 05/02/2020
 		SeqNo				INT,
 		FollowBy			BIGINT,
 		UpdBy				BIGINT, 
@@ -130,17 +129,12 @@ BEGIN
 		FromFollowBy BIGINT,
 		ToFollowBy BIGINT,
 		OperateType   varchar(5),
-		Remark		NVARCHAR(500),
-		SMSRemark		NVARCHAR(500),
 		FollowBy   BIGINT,
 		UpdBy   BIGINT,
 		UpdDT   datetime2(7),
 		StartDT   datetime2(7),
 		EndDT   datetime2(7),
-		PitStatus CHAR(1),
-		CustNickName NVARCHAR(50), -- added on 10/02/2020
-		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
-		ChangeSeatType CHAR(1) -- added on 18/02/2020
+		PitStatus CHAR(1)			
 		)
 
 
@@ -259,7 +253,6 @@ BEGIN
 			SettleUUID,
 			IsIVR,
 			IVRPwd,
-			ImportRID,  -- added on 05/02/2020
 			SeqNo,
 			FollowBy,
 			UpdBy,
@@ -286,7 +279,6 @@ BEGIN
 			   ptr.SettleUUID,
 			   ptr.IsIVR,
 			   ptr.IVRPwd,
-			   ptr.ImportRID,  -- added on 05/02/2020
 			   ptr.SeqNo,
 			   vdssptsh.ToFollowBy,
 			   ptr.UpdBy,
@@ -355,7 +347,6 @@ BEGIN
                             SettleUUID,
                             IsIVR,
 							IVRPwd,
-							ImportRID,  -- added on 05/02/2020
                             SeqNo,
                             FollowBy,
                             UpdBy,
@@ -407,17 +398,12 @@ BEGIN
 				    FromFollowBy,
 				    ToFollowBy,
 				    OperateType,
-					Remark,
-					SMSRemark,
 				    FollowBy,
 				    UpdBy,
 				    UpdDT,
 				    StartDT,
 				    EndDT,
-				    PitStatus,
-					CustNickName, -- added on 10/02/2020
-					CapitalAmt, -- added on 18/02/2020
-					ChangeSeatType -- added on 18/02/2020
+				    PitStatus
 				)
 				SELECT 
 					0,             -- RowID - bigint
@@ -445,17 +431,12 @@ BEGIN
 				    FromFollowBy,             -- FromFollowBy - bigint
 				    ToFollowBy,             -- ToFollowBy - bigint
 				    '',            -- OperateType - varchar(5)
-					N'',           -- Remark
-					N'',			-- SMSRemark
 				    0,             -- FollowBy - bigint
 				    0,             -- UpdBy - bigint
 				    SYSDATETIME(), -- UpdDT - datetime2(7)
 				    SYSDATETIME(), -- StartDT - datetime2(7)
 				    SYSDATETIME(),  -- EndDT - datetime2(7)
-					'A',			-- PitStatus
-					N'',			-- CustNickName
-					0,				-- CapitalAmt
-					''				-- ChangeSeatType
+					'A'
 				 FROM @vDataSet_SetPitTranStaffHandover
 				
 
@@ -486,17 +467,12 @@ BEGIN
 									  tempXML.FromFollowBy,
 									  tempXML.ToFollowBy,
                                       tempXML.OperateType,
-									  tempXML.Remark,
-									  tempXML.SMSRemark,
                                       tempXML.FollowBy,
                                       tempXML.UpdBy,
                                       tempXML.UpdDT,
                                       tempXML.StartDT,
                                       tempXML.EndDT,
-									  tempXML.PitStatus,
-									  tempXML.CustNickName,
-									  tempXML.CapitalAmt,
-									  tempXML.ChangeSeatType
+									  tempXML.PitStatus
 					FROM @sNewPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
 
 				EXEC spa.SetPitTranLog @pXML = @sLogXMLStr,                   -- xml

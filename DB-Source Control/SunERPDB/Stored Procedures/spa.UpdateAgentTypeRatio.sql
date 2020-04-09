@@ -80,7 +80,6 @@ BEGIN
 			(@pYear = p.wYear)
 		AND 
 			(@pMonth = p.wMonth)
-		AND pt.RecStatus <> 'D'
 
 		INSERT INTO #tmpCustWinLossCapital 
 		( PitTranRID, wCapitalAmount,wAgentType, wYear, wMonth)

@@ -102,5 +102,3 @@ END
 GO
 ALTER TABLE [dbo].[AgentMDOtherInfo] ADD CONSTRAINT [PK_AgentMDOtherInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'月轉碼', 'SCHEMA', N'dbo', 'TABLE', N'AgentMDOtherInfo', 'COLUMN', N'RollingMonthAmt'
-GO

@@ -8,8 +8,6 @@ CREATE PROCEDURE [spa].[eRollTranRecordInsertXML_OP_Offline]
 	    For 營運New Flow時的sp  Sample ，與之對應的是非營運New flow時的sp [spa].[eRollTranRecordInsertXML]
 		注意：這個ap用於場面管理現金確認,因為現金確認 後面 會改為客戶接觸,但現金確認的sp還要保留,如果這個sp有修改，記得看相關的sp:eRollTranRecordInsertXML是否需要修改
 			  用現金確認 還是 用客戶接觸 用mSysTable裡面IS_ENABLE_PLACENOTIFYTRAN_MD控制,當wValue = 'Y'的時候用客戶接觸
-
-		--2019-12-25 R#67491,OP#35492 [新會籍] 客人入場提示會籍部SMS
 	*/
 	@pSessionInfo			NVARCHAR(255),
     @pRtnCode				INT =-1 OUTPUT,
@@ -2530,17 +2528,6 @@ BEGIN TRY
     IF @sIsSendToSunPeople = 'Y'
         BEGIN
              EXEC spa.SetQueProcsCustwinlossOpenSMSCRM @pRollTranRowID = @sRollTranRowNo
-
-			 --2019-12-25 R#67491,OP#35492 [新會籍] 客人入場提示會籍部SMS
-			 DECLARE @sCheckIfNeedRemindCompErrCode INT = 0,
-					 @sCheckIfNeedRemindCompErrMsg NVARCHAR(200)
-
-			 EXEC spa.SetQueProcsCheckIfNeedRemindComp @wTranNo, @sCheckIfNeedRemindCompErrCode OUTPUT, @sCheckIfNeedRemindCompErrMsg OUTPUT
-
-			 IF	@sCheckIfNeedRemindCompErrCode <> 0
-			 BEGIN
-				 RAISERROR(@sCheckIfNeedRemindCompErrMsg, 11, 1)
-			 END
         END;
 
 	SET @vLogInfo_flow += ', #32:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))      
@@ -2880,7 +2867,6 @@ IF OBJECT_ID('tempdb..#sDataSet_OfflineRIDMapping') IS NOT NULL
 	DROP TABLE #sDataSet_OfflineRIDMapping
 		
 /*ENDREGION*/
-
 
 
 

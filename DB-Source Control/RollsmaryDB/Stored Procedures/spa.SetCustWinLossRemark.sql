@@ -308,8 +308,8 @@ AS
                                      WHERE  wCustWinLossTranRID = @sCurrentTranRID
                                      ORDER BY wDate DESC
                                    )
-            --SELECT  @sCurrentTranRID AS CurrentTranRID
-            --SELECT  @sCurrentMaxDate AS CurrentMaxDate
+            SELECT  @sCurrentTranRID AS CurrentTranRID
+            SELECT  @sCurrentMaxDate AS CurrentMaxDate
             TRUNCATE TABLE #sDataSet
             INSERT  INTO #sDataSet
                     ( RowID ,
@@ -483,9 +483,9 @@ AS
                             END						
                     SET @sLoopStart = @sLoopStart + 1
                 END
-            --SELECT  'test' ,
-            --        *
-            --FROM    #sHistoryUpdateTbl
+            SELECT  'test' ,
+                    *
+            FROM    #sHistoryUpdateTbl
 			--update eCustWinLossTran Remark strings
 			;
             WITH    cteRemark
@@ -561,9 +561,9 @@ AS
                                 wRemark = cteR.wRemark
                         FROM    cteRemark cteR
                         ORDER BY cteR.wDate
-            --SELECT  'for string build' ,
-            --        *
-            --FROM    #sRemarkTbl --ORDER BY wDate
+            SELECT  'for string build' ,
+                    *
+            FROM    #sRemarkTbl --ORDER BY wDate
 
             SET @sLoopStart = 1
 
@@ -677,9 +677,9 @@ AS
                     SET @sLoopStart = @sLoopStart + 1
                 END
 
-            --SELECT  'for string build s2' ,
-            --        *
-            --FROM    #sRemarkTbl
+            SELECT  'for string build s2' ,
+                    *
+            FROM    #sRemarkTbl
 			--RETURN;
 
             UPDATE  cwlt

@@ -15,5 +15,3 @@ ALTER TABLE [dbo].[CustomerPreference] ADD CONSTRAINT [PK_CustomerPreference] PR
 GO
 CREATE NONCLUSTERED INDEX [CustomerPreference_idx01] ON [dbo].[CustomerPreference] ([CustomerRID], [PreferenceCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'A / T', 'SCHEMA', N'dbo', 'TABLE', N'CustomerPreference', 'COLUMN', N'RecStatus'
-GO

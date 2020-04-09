@@ -44,3 +44,5 @@ BEGIN
 
 
 GO
+GRANT EXECUTE ON  [cel].[spqGetAgentLevelList] TO [ITUserSU]
+GO

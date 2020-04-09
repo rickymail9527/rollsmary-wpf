@@ -232,8 +232,8 @@ BEGIN
 	SELECT ap.UserID, mu.wCName AS CName, ap.ApproverType FROM dbo.Approver ap
 	INNER JOIN RollsMary.dbo.mUsr mu ON ap.UserID = mu.RowID
 	WHERE ap.ApproverType = CASE WHEN @sApprovalStatus = 'C' THEN 'PRESIDENT' WHEN @sApprovalStatus = 'P' THEN 'APPROVER' WHEN @sApprovalStatus = 'S' THEN 'SUPERVISOR' ELSE ''END
-	AND ap.RecStatus = 'A' AND @sApprovalStatus IN ('C', 'P', 'S') AND ap.GroupType = 'CREDITNOTICEV2'
-
+	AND ap.RecStatus = 'A' AND @sApprovalStatus IN ('C', 'P', 'S')
+	AND ap.GroupType = 'CREDITNOTICEV2'
 	SET @sApproverJson = (
 	SELECT UserID,
            CName,

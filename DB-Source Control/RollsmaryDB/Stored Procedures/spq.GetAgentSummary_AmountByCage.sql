@@ -6,8 +6,6 @@ CREATE PROCEDURE [spq].[GetAgentSummary_AmountByCage]
 (
 	/*		
 	   版面:  Api_For_UO/AgentInfo/AgentSummary.aspx  apiName=AgentSummary
-	   --注 2019-05-29 有人修改過, 未上UAT, eIOUTran加wTranType='PO', 加的原因不清楚
-
 	   2019-09-19 18:22:21 OP#33757 Fix BFDrinkAmount重複問題, 將積分相關的Join CompNo, 加上CageCodeIn(wExpAmount,  wExpAmoutIOU, wBFExpAmount, wBFDrinkAmout)   ***s***
 
 		exec spq.GetAgentSummary_AmountByCage '1000057850', '2013', '02', '', 'Y'			-- A
@@ -83,7 +81,7 @@ BEGIN
 	);
 	
 	SELECT * FROM @sRtnLst
---	*/
+	*/
 	-- End ---------------------------------------
 	Create table #LocCompList
     (	
@@ -741,7 +739,7 @@ BEGIN
 			sum(isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0)) AS wAmount,
 			sum((CASE WHEN DateAdd(d, e.wCreditDay - 1, Convert(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) < @sCutOffDate THEN isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0) ELSE 0 END)) AS wIOUExpireAmount
 		FROM cteAllIOUTran e
-		WHERE e.wTranType IN ('SO', 'IO', 'CIO','PO') --注 2019-05-29 有人修改過, 未上UAT, 加的原因不詳
+		WHERE e.wTranType IN ('SO', 'IO', 'CIO')
 			AND @sShowIOU = 'Y'
 			AND e.wStatus = 'O'
 			AND e.wAgentCodeIn IN (

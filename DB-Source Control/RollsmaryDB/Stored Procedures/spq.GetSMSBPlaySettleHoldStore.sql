@@ -18,5 +18,4 @@ BEGIN
 	)
 	SELECT ect.wAgentCodeIn, ect.wGuid,ect.wAmount, ect.wCurrCode FROM cteAllCapitalTran ect WHERE ect.wGuid = @pGuid AND ect.wAgentCodeIn = @pAgentCodeIn AND ect.wTranType = 'CR' AND ect.wType = 'H'
 END
-
 GO

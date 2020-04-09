@@ -23,8 +23,6 @@ FROM            dbo.eFBPlayTranSettle AS fts LEFT OUTER JOIN
                                WHERE        (wStatusFBPlay = '11')
                                GROUP BY wFBPlayTranRID) AS ftd ON ftd.wFBPlayTranRID = fts.wFBPlayTranRID
 
-
-
 GO
 EXEC sp_addextendedproperty N'MS_DiagramPane1', N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
 Begin DesignProperties = 

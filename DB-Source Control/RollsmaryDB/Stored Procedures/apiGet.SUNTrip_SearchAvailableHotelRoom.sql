@@ -146,50 +146,28 @@ AS
         -- 檢查酒店是否每天都可以提供指定數量的房間（必須@pCheckInDate, @pCheckOutDate期間，每天都滿足條件，如果中間有一天或幾天不能滿足條件，則不返回此酒店）
         -- 如果每天都可以提供房間，那麼按酒店分組排序的RowNum應該會等於DATEDIFF(DAY, @pCheckInDate, @pCheckOutDate)
         ---------------------------------------------------------------------------
-        --CREATE TABLE #vAvaliableHotelRoomResult ( wHotelRid BIGINT, wRoomRid BIGINT, PRIMARY KEY(wHotelRid, wRoomRid) );
+        CREATE TABLE #vAvaliableHotelRoomResult ( wHotelRid BIGINT, wRoomRid BIGINT, PRIMARY KEY(wHotelRid, wRoomRid) );
 
-        --INSERT INTO #vAvaliableHotelRoomResult ( wHotelRid, wRoomRid )
-        --SELECT  tmp.wHotelRid, 
-        --        tmp.wRoomRid
-        --FROM (
-        --    SELECT RowNum = ROW_NUMBER() OVER (PARTITION BY wHotelRid, wRoomRid, wAllotmentGroupRid ORDER BY wDate),
-        --            wDate,
-        --            wHotelRid,
-        --            wRoomRid,
-        --            wAllotmentGroupRid
-        --    FROM #vDailyResult
-        --) tmp 
-        --WHERE tmp.RowNum = @sDay -- 只需要取最後一天的酒店RowID（1 ~ N-1 的RowID是一樣的），這樣會自動去掉那些不滿足@pCheckInDate, @pCheckOutDate條件的酒店（如果中間有一天或幾天不能滿足條件，那麼RowNum就會小於入住天數@sDay）
-        --GROUP BY tmp.wHotelRid, tmp.wRoomRid;
-        ---------------------------------------------------------------------------
-
-        -- 2019-12-05: OP#35650
-        ---------------------------------------------------------------------------
-        CREATE TABLE #vAvaliableHotelRoomResult ( 
-            wHotelRid   BIGINT, 
-            wRoomRid    BIGINT, 
-            wDate       DATE, 
-            PRIMARY KEY(wHotelRid, wRoomRid, wDate)
-        );
-
-        INSERT INTO #vAvaliableHotelRoomResult ( 
-            wHotelRid, 
-            wRoomRid, 
-            wDate 
-        )
-        SELECT  wHotelRid, 
-                wRoomRid, 
-                wDate
-        FROM #vDailyResult
-        GROUP BY wHotelRid, wRoomRid, wDate;
+        INSERT INTO #vAvaliableHotelRoomResult ( wHotelRid, wRoomRid )
+        SELECT  tmp.wHotelRid, 
+                tmp.wRoomRid
+        FROM (
+            SELECT RowNum = ROW_NUMBER() OVER (PARTITION BY wHotelRid, wRoomRid, wAllotmentGroupRid ORDER BY wDate),
+                    wDate,
+                    wHotelRid,
+                    wRoomRid,
+                    wAllotmentGroupRid
+            FROM #vDailyResult
+        ) tmp 
+        WHERE tmp.RowNum = @sDay -- 只需要取最後一天的酒店RowID（1 ~ N-1 的RowID是一樣的），這樣會自動去掉那些不滿足@pCheckInDate, @pCheckOutDate條件的酒店（如果中間有一天或幾天不能滿足條件，那麼RowNum就會小於入住天數@sDay）
+        GROUP BY tmp.wHotelRid, tmp.wRoomRid;
         ---------------------------------------------------------------------------
 
         SELECT wValue = (
             SELECT  h.RowID,
-                    (   SELECT hr.RowID, d.wDate, wIsEnabled = IIF(r.wRoomRid IS NULL, 'N', 'Y') 
+                    (SELECT hr.RowID, wIsEnabled = IIF(r.wRoomRid IS NULL, 'N', 'Y') 
                         FROM #vRoomResult hr
-                        CROSS JOIN #vDay d
-                        LEFT JOIN #vAvaliableHotelRoomResult r ON r.wHotelRid = hr.wHotelRid AND r.wRoomRid = hr.RowID AND r.wDate = d.wDate
+                        LEFT JOIN #vAvaliableHotelRoomResult r ON r.wHotelRid = hr.wHotelRid AND r.wRoomRid = hr.RowID 
                         WHERE hr.wHotelRid = h.RowID
                         FOR XML RAW('Room'), ROOT('RoomLst'), TYPE)
             FROM #vHotelResult h
@@ -198,6 +176,7 @@ AS
             FOR XML RAW('Hotel'), ROOT('HotelLst')
         );
         
+
         IF OBJECT_ID('tempdb..#vDay') IS NOT NULL
             DROP TABLE #vDay;
 

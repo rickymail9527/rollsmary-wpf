@@ -16,7 +16,7 @@ BEGIN
 
 	Select mlu.wType, mlu.wCode, mlu.wTitle, '' AS wParentCode, '' wDepartmentCode
 	From  CRM.dbo.mLookUp mlu
-	Where wType in ('CONTACT_CATEGORY','CONTACT_TRAN_STATUS','TASKSHEET_STATUS','CONTACT_PURPOSE','CONTACT_PERIOD','REGION')
+	Where wType in ('CONTACT_CATEGORY','CONTACT_TRAN_STATUS','TASKSHEET_STATUS','CONTACT_PURPOSE','CONTACT_PERIOD','REGION','CONTACT_SUB_CATEGORY')
 	AND mlu.wStatus = 'A' AND mlu.wLangCd = @pLangCd
 	UNION 
 	Select 

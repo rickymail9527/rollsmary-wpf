@@ -312,7 +312,7 @@ AS
                 wRollingHKD = SUM(wRollingHKD)
         INTO #vGroupRolling
         FROM (
-            SELECT  wAgentCodeIn = T.tmp.value('@wAgentCodeIn',  'VARCHAR(14)'),
+            SELECT  wAgentCodeIn = T.tmp.value('@wAgentCodeIn',     'VARCHAR(14)'),
                     wYearMonth   = T.tmp.value('@wYearMonth',    'VARCHAR(6)'),
                     wRollingHKD  = T.tmp.value('@wRollingHKD',   'NUMERIC(18, 4)')
             FROM @vResultXML.nodes('DataSet/Record/Group/Rolling') T(tmp)
@@ -324,7 +324,7 @@ AS
                 wRollingHKD = SUM(wRollingHKD)
         INTO #vCompanyRolling
         FROM (
-            SELECT  wAgentCodeIn = T.tmp.value('@wAgentCodeIn',  'VARCHAR(14)'),
+            SELECT  wAgentCodeIn = T.tmp.value('@wAgentCodeIn',     'VARCHAR(14)'),
                     wYearMonth   = T.tmp.value('@wYearMonth',    'VARCHAR(6)'),
                     wRollingHKD  = T.tmp.value('@wRollingHKD',   'NUMERIC(18, 4)')
             FROM @vResultXML.nodes('DataSet/Record/Company/Rolling') T(tmp)

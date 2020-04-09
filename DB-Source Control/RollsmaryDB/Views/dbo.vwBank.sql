@@ -7,7 +7,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwBank]
+CREATE View [dbo].[vwBank]
 AS
 Select b.RowID, b.wCompNo, b.wCageCodeIn, b.wBankCode, b.wCName, b.wEName, b.wUpdBy, b.wUpdDt,
 	c.wCName as wCompCName, c.wEName as wCompEName, c.wSortSeq as wCompSeq,
@@ -15,8 +15,6 @@ Select b.RowID, b.wCompNo, b.wCageCodeIn, b.wBankCode, b.wCName, b.wEName, b.wUp
 	From mBank b
 	Left Join mCompany c on c.wCompNo = b.wCompNo
 	Left Join mUsr p on p.RowId = b.wUpdBy 
-
-
 
 
 

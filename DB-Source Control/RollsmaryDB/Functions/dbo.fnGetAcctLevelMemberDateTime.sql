@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 
-CREATE FUNCTION [dbo].[fnGetAcctLevelMemberDateTime]
+CREATE  FUNCTION [dbo].[fnGetAcctLevelMemberDateTime]
 (
  /* 
   取得降級時間,降級時間改成由月尾最後一天的早上9時改成早上8時.

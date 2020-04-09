@@ -705,29 +705,10 @@ BEGIN
 			cust.wAgentCodeIn, winloss.wCurrCode
 	  */
 	),
-	 ctePitTranCapitalAmt
-    AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Capital'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-        ),
-	ctePitTranLevelAmt 
-	AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Leave'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-        ),
 	ctePitTranSummary AS (
-		SELECT pt.RowID, (ISNULL(ptl.LeaveAmt,0)-ISNULL(ptc.CapitalAmt,0)) AS WinLoss, ptr.Rolling
+		SELECT pt.RowID, ptr.WinLoss, ptr.Rolling
 		FROM dbo.PitTran pt WITH (NOLOCK)
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-		LEFT JOIN ctePitTranCapitalAmt ptc ON ptc.PitTranRID = pt.RowID
-		LEFT JOIN ctePitTranLevelAmt ptl ON ptc.PitTranRID =pt.RowID
-		WHERE pt.RecStatus <>'D'
 	),
 	--------------------------------------------------------------------------------------------------------------------------------    
 	-- Get WinLoss downLv
@@ -739,10 +720,9 @@ BEGIN
 		FROM 
 			dbo.Customer  cust WITH (NOLOCK)
 			INNER JOIN dbo.CustomerRelate cr ON cr.CustomerRID=cust.RowID 
-			INNER JOIN dbo.PitTran pt ON pt.RowID= cr.CustomerRID
-			LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'
-			--LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
-			LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')		
+			INNER JOIN dbo.PitTranCust ptc ON ptc.ReferRID=cust.RowID AND ptc.CustType='CUST'
+			LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
+			INNER JOIN dbo.PitTran pt ON pt.RowID=ptc.PitTranRID
 			INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID 
 		--	RollsMary.dbo.mCustomer AS cust WITH (NOLOCK)		
 	--	INNER JOIN 
@@ -755,7 +735,7 @@ BEGIN
 			RollsMary.dbo.mSettlePeriod m WITH (NOLOCK) ON m.wPeriodCodeIn =rt.wPeriodCodeIn 
         INNER JOIN
         	#subAgentCodeInRolling al ON rt.wAgentCodeIn = al.wAgentCodeIn	
-		WHERE pt.RecStatus <> 'D'
+		WHERE pt.RecStatus = 'C'
 			AND 
 				pt.CheckOutDT IS NOT NULL
 		--	AND 
@@ -1257,7 +1237,6 @@ END
   --  	mAgent WITH (NOLOCK)
   --  WHERE
   --  	wAgentCodeIn = @sAgentCodeIn
-
 
 
 

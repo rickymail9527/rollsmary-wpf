@@ -5,6 +5,7 @@ GO
 CREATE PROCEDURE [spq].[GetAgent_MDMonthlyReport]
 	(
 	  --2019-09-05 fix 查詢報錯bug
+
 	  @pYearMth VARCHAR(6) = '201702',
 	  @pXMLOperate XML = N'<DataSet><Record></Record></DataSet>'
 	)

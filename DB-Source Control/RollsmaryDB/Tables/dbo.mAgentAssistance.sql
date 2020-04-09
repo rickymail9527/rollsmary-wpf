@@ -15,8 +15,8 @@ CREATE TABLE [dbo].[mAgentAssistance]
 [wMainResponseStaff] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wMainResponseTel] [varchar] (150) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [int] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mAgentAss__wUpdD__5EB4F1FC] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mAgentAss__wUpdD__392FFE40] DEFAULT ([dbo].[fnUTC8Now]())
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mAgentAssistance] ADD CONSTRAINT [PK_mAgentAssistance] PRIMARY KEY CLUSTERED  ([wAgentCodeIn]) ON [PRIMARY]
+ALTER TABLE [dbo].[mAgentAssistance] ADD CONSTRAINT [PK_mAgentAssistance] PRIMARY KEY CLUSTERED  ([wAgentCodeIn]) ON [OLTP_DFG]
 GO

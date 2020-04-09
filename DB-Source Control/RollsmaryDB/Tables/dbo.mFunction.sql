@@ -4,18 +4,18 @@ CREATE TABLE [dbo].[mFunction]
 [wParentCd] [varchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mFunction_wParentCd] DEFAULT (''),
 [wNamespace] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mFunction_wNamespace] DEFAULT (''),
 [wActionType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mFunction_wStatus] DEFAULT ('N'),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wStat__5562289A] DEFAULT ('N'),
 [wDllName] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mFunction_wDllName] DEFAULT (''),
 [wSort] [int] NOT NULL,
-[wChkStaffCard] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkS__17B8652E] DEFAULT ('N'),
-[wChkActionCode] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkA__18AC8967] DEFAULT ('N'),
-[wChkAuthStaffCard] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkA__19A0ADA0] DEFAULT ('N'),
-[wChkAuthActionCode] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkA__1A94D1D9] DEFAULT ('N'),
-[wChkIVR] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkI__1B88F612] DEFAULT ('N'),
-[wIsKeepLog] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wIsKe__1C7D1A4B] DEFAULT ('N'),
-[wReqAgentLock] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wReqA__1D713E84] DEFAULT ('N'),
+[wChkStaffCard] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkS__56564CD3] DEFAULT ('N'),
+[wChkActionCode] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkA__574A710C] DEFAULT ('N'),
+[wChkAuthStaffCard] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkA__583E9545] DEFAULT ('N'),
+[wChkAuthActionCode] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkA__5932B97E] DEFAULT ('N'),
+[wChkIVR] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wChkI__5A26DDB7] DEFAULT ('N'),
+[wIsKeepLog] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wIsKe__5B1B01F0] DEFAULT ('N'),
+[wReqAgentLock] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wReqA__5C0F2629] DEFAULT ('N'),
 [wDesc] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mFunction_wDesc] DEFAULT ('')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -91,7 +91,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[mFunction] ADD CONSTRAINT [PK_mFunction] PRIMARY KEY CLUSTERED  ([wFunctionCd], [wActionType]) ON [PRIMARY]
+ALTER TABLE [dbo].[mFunction] ADD CONSTRAINT [PK_mFunction] PRIMARY KEY CLUSTERED  ([wFunctionCd], [wActionType]) ON [OLTP_DFG]
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'INSERT/UPDATE/DELETE/PRINT/PREVIEW/UPDATEPRINT', 'SCHEMA', N'dbo', 'TABLE', N'mFunction', 'COLUMN', N'wActionType'
 GO

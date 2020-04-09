@@ -7,10 +7,7 @@ CREATE TABLE [dbo].[mSMSLexL1]
 [wRecipientType] [int] NULL,
 [wTemplateDesc] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wTemplateValue] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mSMSLexL1] ADD CONSTRAINT [PK_mSMSLexL1] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'5 - 
-6 - AGENT', 'SCHEMA', N'dbo', 'TABLE', N'mSMSLexL1', 'COLUMN', N'wRecipientType'
+ALTER TABLE [dbo].[mSMSLexL1] ADD CONSTRAINT [PK_mSMSLexL1] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

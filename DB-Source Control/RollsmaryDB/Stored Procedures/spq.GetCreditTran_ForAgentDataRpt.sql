@@ -43,5 +43,4 @@ AS
 			ect.wCreateDate DESC;
 	END;
 
-
 GO

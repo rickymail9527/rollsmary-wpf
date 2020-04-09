@@ -103,12 +103,12 @@ BEGIN
 		  SELECT emcn.RowID, emcn.wRollTranNo,emcn.wOnSiteRemark,
 		  --emcn.wTravelPeriodFromDt, emcn.wTravelPeriodToDt,  emcn.wPlaceNotifyTranRid, --#38855 場面V2 - 客戶接觸版面 删除,不需要了 20171031
 		   emcn.wContactRemark, emcn.wUpdDt, emcn.wFieldIdentity, emcn.wAgentType, emcn.wOnSiteContactBy, emcn.wFollowBy, 
-		 emcn.wUpdBy, emcn.wAuthIdentity,emcn.wIsValid, emcn.wMDAgentType,emcn.wRefRID,emcn.wRefTable  FROM dbo.eMDContactNotes AS emcn
+		 emcn.wUpdBy, emcn.wAuthIdentity,emcn.wIsValid, emcn.wMDAgentType  FROM dbo.eMDContactNotes AS emcn
 		  UNION ALL
 		  SELECT vmcn.RowID, vmcn.wRollTranNo,vmcn.wOnSiteRemark,
 		   --vmcn.wTravelPeriodFromDt, vmcn.wTravelPeriodToDt, vmcn.wPlaceNotifyTranRid,--#38855 場面V2 - 客戶接觸版面 删除,不需要了 20171031
 		   vmcn.wContactRemark, vmcn.wUpdDt, vmcn.wFieldIdentity, vmcn.wAgentType, vmcn.wOnSiteContactBy, vmcn.wFollowBy, 
-		   vmcn.wUpdBy, vmcn.wAuthIdentity,vmcn.wIsValid, vmcn.wMDAgentType,vmcn.wRefRID,vmcn.wRefTable FROM arch.vwMDContactNotes AS vmcn WHERE @sUseArcheRollTran = 'Y'
+		   vmcn.wUpdBy, vmcn.wAuthIdentity,vmcn.wIsValid, vmcn.wMDAgentType FROM arch.vwMDContactNotes AS vmcn WHERE @sUseArcheRollTran = 'Y'
 	),
 	cteAllPlaceNotifyTran AS (
 		  SELECT epnt.wAgentCodeIn, epnt.RowID, epnt.wCurDateTime, epnt.wRollTranRID, epnt.wCompNo, epnt.wType, epnt.wUpdDt, 
@@ -162,9 +162,7 @@ BEGIN
 		@sTripRemark AS wTripRemark,
 		ISNULL(md.wAuthIdentity, '') AS wAuthIdentity,
 		md.wIsValid,
-		md.wMDAgentType,
-		md.wRefRID,
-		md.wRefTable
+		md.wMDAgentType
 		FROM cteAllPlaceNotifyTran epnt
 		INNER JOIN cteAllRollTran ert ON epnt.wRollTranRID = ert.RowID
 		INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = epnt.wAgentCodeIn

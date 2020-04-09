@@ -4708,7 +4708,62 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
 
+        //12.9   GetCreditControlNoticeDocument_ByRowID  審批版面加幕佬/戶主相
 
+        [HttpPost]
+        public GetCreditControlNoticeDocument_ByRowIDRp GetCreditControlNoticeDocument_ByRowID(GetCreditControlNoticeDocument_ByRowIDRt _rt)
+        {
+            GetCreditControlNoticeDocument_ByRowIDRp _rtn = new GetCreditControlNoticeDocument_ByRowIDRp();
+            bool _isValid = true;
+            try
+            {
+
+                //checking parameters
+                if (_rt != null)
+                {
+                    if (_rt.RowID == 0)
+                    {
+                        _isValid = false;
+                    }
+
+
+                    if (_isValid)
+                    {
+                        try
+                        {
+
+                            _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditControlNoticeDocument_ByRowID(_rt.RowID).ToList();
+                            _rtn.wCode = 1;
+                            _rtn.wSuccess = true;
+                            _rtn.wMessage = "Success";
+
+                        }
+                        catch (Exception _ex)
+                        {
+                            WriteEvtLog("GetCreditControlNoticeDocument_ByRowID", _ex);
+                            //throw new Exception(_ex.Message);
+                            _rtn.wSuccess = false;
+                            _rtn.wMessage = "Exception " + _ex.Message;
+                        }
+
+                    }
+                    else
+                    {
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "RowID not find";
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                WriteEvtLog("GetCreditControlNoticeDocument_ByRowID", ex);
+                //throw new Exception(ex.Message);
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "Exception " + ex.Message;
+            }
+            return _rtn;
+
+        }
         //----------------------------------------------------------------------------------------------------------------------------------------
 
 

@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 -- 各Booking 用的 User Conntrol, 用來顯示番該預訂的相關消費
 CREATE PROCEDURE [spq].[GetBookingRelatedExpTranLst]
     @pBookingRid BIGINT,

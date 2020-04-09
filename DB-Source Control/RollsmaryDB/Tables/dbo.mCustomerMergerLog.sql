@@ -6,8 +6,8 @@ CREATE TABLE [dbo].[mCustomerMergerLog]
 [wCurrentCustomerID] [bigint] NULL,
 [wUpdateCustomerID] [bigint] NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCustomer__wUpdD__709E980D] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCustomer__wUpdD__3EE8D796] DEFAULT ([dbo].[fnUTC8Now]())
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mCustomerMergerLog] ADD CONSTRAINT [mCustomerMergerLog_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mCustomerMergerLog] ADD CONSTRAINT [mCustomerMergerLog_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

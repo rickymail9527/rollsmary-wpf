@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [spq].[GetSettleInstantRollingV2]
 (
 
@@ -25,8 +26,7 @@ CREATE PROCEDURE [spq].[GetSettleInstantRollingV2]
 		1. 用[spq].[GetCommRate_Instant] get A數佣金設定 -20 (除PHP外)
 		2. A數佣金率大過即出佣金率, 就用即出佣金率, 如果有個別設定的話, 用個別設定 (馬尼拉 skip this rule)		
 
-		OP#13556 更改馬尼拉地區即出設定 (之前只有 PHP)	
-		2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
+		OP#13556 更改馬尼拉地區即出設定 (之前只有 PHP)			
 	*/
 	/*
 		-- [get 馬尼拉, 卡卡灣 system setting]
@@ -1000,7 +1000,6 @@ BEGIN
 		AND mbps.wExpireDate IS NULL
 		AND mbps.wCapitalType IN ('C', 'CM')
 		AND mbps.wCommRate > 0
-		AND mbps.wYearMth = @pYearMth   --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 
 	INSERT INTO #sBPlaySet ( wCompNo, wAgentRatio, wCommRate, wCustType, wChipCode, wCurrCode, wPlayType, wCapitalType, wIsOverWrite )		
 	SELECT 
@@ -1021,7 +1020,6 @@ BEGIN
 		AND mbps.wExpireDate IS NULL
 		AND mbps.wCapitalType IN ('C', 'CM')
 		AND mbps.wCommRate > 0
-		AND mbps.wYearMth = @pYearMth   --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 
 
 	INSERT INTO #sBPlaySet ( wCompNo, wAgentRatio, wCommRate, wCustType, wChipCode, wCurrCode, wPlayType, wCapitalType, wIsOverWrite )		
@@ -1043,7 +1041,6 @@ BEGIN
 		AND mbps.wExpireDate IS NULL
 		AND mbps.wCapitalType IN ('C', 'CM')
 		AND mbps.wCommRate > 0
-		AND mbps.wYearMth = @pYearMth   --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 	
 
 	-- B Play / BX 偷食

@@ -34,10 +34,7 @@ BEGIN
 			@sDateTime VARCHAR(20),
 			@sUseArcheBPlayTran VARCHAR(1),
 			@sUseArcheCustWinLossTran VARCHAR(1),
-			@sUseArcheRollTran VARCHAR(1),
-		    @sShiftStartTime		DATETIME2(7),
-		    @sShiftEndTime			DATETIME2(7)
-			;
+			@sUseArcheRollTran VARCHAR(1);
 
 	SET @sTable = 'eBPlayTran';
 	SET @sDateTime = @pDate ;
@@ -54,15 +51,6 @@ BEGIN
 	EXEC RollsMary.spq.GetUseArch @pTable = @sTable,       -- varchar(50)
 						@pDateTime = @sDateTime,  -- varchar(20)
 						@pUseArch =  @sUseArcheRollTran OUTPUT;		
-
-	SELECT 		
-		@sShiftStartTime = ps.StartDT,
-		@sShiftEndTime = ps.EndDT
-	FROM dbo.PitShift ps
-	WHERE 
-		ps.CompNo = @pCompNo
-		AND ps.CageCodeIn = @pCageCodeIn
-		AND ps.PitDate = @pDate
 									
 
 	;WITH cteAllBplayTran AS
@@ -96,8 +84,7 @@ BEGIN
 	ctePitTranCapitalAmt AS (
 		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
 		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Capital'
-		AND ptc.RecStatus = 'A'
+		WHERE ptc.RecType='Capital' AND ptc.RecStatus = 'A'
 		GROUP BY ptc.PitTranRID
 	),
 	ctePitTranSummary AS (
@@ -105,7 +92,6 @@ BEGIN
 		FROM dbo.PitTran pt WITH (NOLOCK)
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 		LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
-		WHERE pt.RecStatus <> 'D'
 	),
 	cteAllCustWinLossTran AS (
 			SELECT DISTINCT pt.RowID AS RowID, pt.RollTranNo AS wRollTranNo, pt.CurrCode AS wCurrCode, pt.CompNo AS wCompNo, pt.CageCodeIn AS wCageCodeIn, pt.PitDate AS wDate,
@@ -121,20 +107,7 @@ BEGIN
 		inner JOIN dbo.PitTranSeat pts ON pts.PitTranRID=pt.RowID AND pts.RecStatus='A'
 		LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
 		LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
-		--WHERE pt.RecStatus <> 'D'
-		WHERE (
-			pt.RecStatus = 'A' 
-			AND (
-				pt.CheckInDT <= @sShiftEndTime -- 個更完結前入場
-				OR pt.IsNextShiftCheckIn = 'Y' AND pt.PitDate = @pDate)
-			OR (pt.RecStatus = 'T' AND 
-				((pt.CheckOutDT >= @sShiftStartTime AND pt.CheckOutDT <= @sShiftEndTime) -- 當日離場
-				OR (pt.CheckInDT <= @sShiftStartTime AND pt.CheckOutDT > @sShiftEndTime) -- 已離場 + 當日在場
-				OR (pt.CheckInDT >= @sShiftStartTime AND pt.CheckInDT <= @sShiftEndTime) -- 已離場 + 當日入場
-				OR (pt.IsNextShiftCheckOut = 'Y' AND pt.CheckOutPitDate = @pDate)	-- 已離場 + 跨更離場, added on 27/05/2019
-					)
-				)
-			)
+		WHERE pt.RecStatus IN ('A', 'T')
 	),
 	cteWinLossTran
 	AS (
@@ -179,7 +152,7 @@ BEGIN
 			@pLocationGrp = ''
 			OR c.wLocationGrp = @pLocationGrp
 			)
-		--AND ecwlt.wDate = @pDate
+		AND ecwlt.wDate = @pDate
 		AND (
 			(ecwlt.CustName LIKE N'%' + @pCustomerName + N'%') OR ISNULL(@pCustomerName,'') = ''
 		)
@@ -416,7 +389,7 @@ BEGIN
 			@pLocationGrp = ''
 			OR c.wLocationGrp = @pLocationGrp
 			)
-		--AND cwt.wDate = @pDate
+		AND cwt.wDate = @pDate
 		AND (
 			@pStatus = '' OR @pStatus = cwt.wStatus
 		)

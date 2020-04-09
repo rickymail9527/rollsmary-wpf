@@ -6,6 +6,7 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -797,8 +798,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (BookingShowResult?.wTravelAgencyRid > 0) {
-                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetShowTicketTravelAgencyLst(true);
-                SelectedSupplier = _supplierLst.FirstOrDefault(x => x.Key == BookingShowResult.wTravelAgencyRid.ToString());
+                SelectedSupplier = this.TravelAgencyLst?.FirstOrDefault(item => item.Key == BookingShowResult.wTravelAgencyRid.ToString());
             }
 
             if (PaymentMethod == "DC" && UcCashTransferVM?.CashTransferLst_UserControlData?.Count > 0) {
@@ -815,8 +815,7 @@ namespace CRM.Booking.ViewModel {
 
 
             if (!string.IsNullOrEmpty(TicketCollectionResult?.wTicCollPoint)) {
-                var _collPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicketCollectionPointLst(isIncludeTerminate: true);
-                SelectedCollPoint = _collPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                SelectedCollPoint = this.TicketCollectionPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
             }
 
             base.Preload();
@@ -1174,9 +1173,9 @@ namespace CRM.Booking.ViewModel {
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                         () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
                         () => _showList = this.LoadShows(),
-                        () => _travelAgencyList = this.LoadTravelAgency(),
-                        () => _ticketCollectionPointList = this.LoadTicketCollectionPoint());
-
+                        () => _travelAgencyList = TravelAgencyList.GetShowTicketTravelAgencyLst(),
+                        () => _ticketCollectionPointList = TicketCollectionPointList.GetShowTicketCollectionPointLst()
+                    );
                 });
 
                 PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR"));
@@ -1210,14 +1209,6 @@ namespace CRM.Booking.ViewModel {
             return _showLst;
         }
 
-        private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetShowTicketTravelAgencyLst(false);
-        }
-
-        private ObservableCollection<Option> LoadTicketCollectionPoint() {
-            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicketCollectionPointLst(false);
-        }
-
         private void LoadProgramAgentLst() {
             var _rt = new GetProgramAgentLstRt { bIp = LoginInfo.wCurrentIp };
             var _rp = this.__repository.GetProgramAgentLst(_rt);
@@ -1235,7 +1226,6 @@ namespace CRM.Booking.ViewModel {
 
             this.ProgramLst = new ObservableCollection<Option>(_lst);
         }
-
         #endregion
 
         #region LOAD BOOKING
@@ -1362,8 +1352,9 @@ namespace CRM.Booking.ViewModel {
                 TicketCollectionResult = _rp.wLst.FirstOrDefault();
 
                 HandleBy = TicketCollectionResult.wCollStaff;
-                if (!string.IsNullOrWhiteSpace(TicketCollectionResult.wTicCollPoint) && TicketCollectionPointLst?.Count > 0)
-                    SelectedCollPoint = TicketCollectionPointLst.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                if (!string.IsNullOrWhiteSpace(TicketCollectionResult.wTicCollPoint)) {
+                    SelectedCollPoint = this.TicketCollectionPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                }
 
                 __oldTicketCollectionResult = (GetTicketCollectionByBookingRidResult)RollsMary.Share.Utils.CloneObject(TicketCollectionResult);
             }
@@ -2260,8 +2251,9 @@ namespace CRM.Booking.ViewModel {
             if (pTicketCollectionResult != null) {
                 TicketCollectionResult = new GetTicketCollectionByBookingRidResult();
                 TicketCollectionResult.wTicCollPoint = pTicketCollectionResult.wTicCollPoint;
-                if (!string.IsNullOrWhiteSpace(pTicketCollectionResult.wTicCollPoint) && TicketCollectionPointLst?.Count > 0)
-                    SelectedCollPoint = TicketCollectionPointLst.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                if (!string.IsNullOrWhiteSpace(pTicketCollectionResult.wTicCollPoint)) {
+                    SelectedCollPoint = this.TicketCollectionPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                }
 
                 TicketCollectionResult.wCollRemark = pTicketCollectionResult.wCollRemark;
                 HandleBy = TicketCollectionResult.wCollStaff;

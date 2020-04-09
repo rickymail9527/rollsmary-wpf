@@ -15,7 +15,7 @@ GO
 	BEGIN
 		SET NOCOUNT ON;
 		DECLARE
-	        @sThisTableName			VARCHAR(50) = 'AgentMDCompInfo', -- For RowID
+	        @sThisTableName			VARCHAR(50) = 'eAgentMDCompInfo', -- For RowID
 	    	@sBeginTranCount		INT = 0,
 	        @sRecCount				INT = 0,
 	        @sRuningIndex			INT = 1,
@@ -131,44 +131,44 @@ GO
 
 			    IF (SELECT RecordState FROM #sDataSet_SetEAgentMDCompInfo WHERE wRowNum = @sLoopStart) = 'I' BEGIN
 
-		        EXEC SUNERP.spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT		
+		        EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT		
 
 			    INSERT INTO 
-					[SUNERP].[dbo].[AgentMDCompInfo](
+					[dbo].[eAgentMDCompInfo](
 						RowID,
-						RefRID,
-						WorkInfo,
-						Position,
-						CompName,
-						IsListed,
-						ListedNo,
-						CompNationality,
-						CompScale,
-						Establishment,
-						CompType,
-						Business,
-						CompAsset,
-						HasAssetCert,
-						Nationality,
-						ProvinceCode,
-						CityCode,
-						CountyCode,
-						StreetAddr,
-						HouseAddr,
-						BuildingAddr,
-						FloorAddr,
-						BlockAddr,
-						PostCode,
-						BusinessType,
-						BusinessCategory,
-						UpdBy,
-			            UpdDt,
-			            DialCode,
-			            Tel,
-						CountryCode,
-						RecStatus,
-						Remark,
-		             	RegisteredFund
+						wRefRID,
+						wWorkInfo,
+						wPosition,
+						wCompName,
+						wIsListed,
+						wListedNo,
+						wCompNationality,
+						wCompScale,
+						wEstablishment,
+						wCompType,
+						wBusiness,
+						wCompAsset,
+						wHasAssetCert,
+						wNationality,
+						wProvinceCode,
+						wCityCode,
+						wCountyCode,
+						wStreetCode,
+						wHouse,
+						wBuilding,
+						wFloor,
+						wBlock,
+						wPostCode,
+						wBusinessType,
+						wBusinessCategory,
+						wUpdBy,
+			            wUpdDt,
+			            wDialCode,
+			            wTel,
+						wCountryCode,
+						wStatus,
+						wRemark,
+		             	wRegisteredFund
 						)
 				SELECT
 	            		@sRowID,
@@ -217,40 +217,40 @@ GO
 					am
 	            SET
 	            	-- Can use dbo.fnGetAllFieldNameInTable('mCurrency','','N','N','Y','tmp') to get below string
-						RefRID = tmp.wRefRID,
-						WorkInfo = tmp.wWorkInfo,
-						Position = tmp.wPosition,
-						CompName = tmp.wCompName,
-						IsListed = tmp.wIsListed,
-						ListedNo = tmp.wListedNo,
-						CompNationality = tmp.wCompNationality,
-						CompScale = tmp.wCompScale,
-						Establishment = tmp.wEstablishment,
-						CompType = tmp.wCompType,
-						Business = tmp.wBusiness,
-						CompAsset = tmp.wCompAsset,
-						HasAssetCert = tmp.wHasAssetCert,
-						Nationality = tmp.wNationality,
-						ProvinceCode = tmp.wProvinceCode,
-						CityCode = tmp.wCityCode,
-						CountyCode = tmp.wCountyCode,
-						StreetAddr = tmp.wStreetCode,
-						HouseAddr = tmp.wHouse,
-						BuildingAddr = tmp.wBuilding,
-						FloorAddr = tmp.wFloor,
-						BlockAddr = tmp.wBlock,
-						PostCode = tmp.wPostCode,
-						BusinessType = tmp.wBusinessType,
-						BusinessCategory = tmp.wBusinessCategory,
-						UpdBy = tmp.wUpdBy,
-			            UpdDt = tmp.wUpdDt,
-			            DialCode = tmp.wDialCode,
-			            Tel = tmp.wTel,
-						CountryCode = tmp.wCountryCode,
-						Remark = tmp.wRemark,
-			            RegisteredFund = tmp.wRegisteredFund
+						wRefRID = tmp.wRefRID,
+						wWorkInfo = tmp.wWorkInfo,
+						wPosition = tmp.wPosition,
+						wCompName = tmp.wCompName,
+						wIsListed = tmp.wIsListed,
+						wListedNo = tmp.wListedNo,
+						wCompNationality = tmp.wCompNationality,
+						wCompScale = tmp.wCompScale,
+						wEstablishment = tmp.wEstablishment,
+						wCompType = tmp.wCompType,
+						wBusiness = tmp.wBusiness,
+						wCompAsset = tmp.wCompAsset,
+						wHasAssetCert = tmp.wHasAssetCert,
+						wNationality = tmp.wNationality,
+						wProvinceCode = tmp.wProvinceCode,
+						wCityCode = tmp.wCityCode,
+						wCountyCode = tmp.wCountyCode,
+						wStreetCode = tmp.wStreetCode,
+						wHouse = tmp.wHouse,
+						wBuilding = tmp.wBuilding,
+						wFloor = tmp.wFloor,
+						wBlock = tmp.wBlock,
+						wPostCode = tmp.wPostCode,
+						wBusinessType = tmp.wBusinessType,
+						wBusinessCategory = tmp.wBusinessCategory,
+						wUpdBy = tmp.wUpdBy,
+			            wUpdDt = tmp.wUpdDt,
+			            wDialCode = tmp.wDialCode,
+			            wTel = tmp.wTel,
+						wCountryCode = tmp.wCountryCode,
+						wRemark = tmp.wRemark,
+			            wRegisteredFund = tmp.wRegisteredFund
 	            FROM
-	            	[SUNERP].[dbo].[AgentMDCompInfo] am
+	            	[dbo].[eAgentMDCompInfo] am
 	            INNER JOIN
 	            	#sDataSet_SetEAgentMDCompInfo tmp ON am.RowID = tmp.RowID AND wRowNum = @sLoopStart
 
@@ -260,9 +260,9 @@ GO
 			    UPDATE 
 					am
 	            SET
-	            	RecStatus = 'T'
+	            	wStatus = 'T'
 	            FROM
-	            	[SUNERP].[dbo].[AgentMDCompInfo] am
+	            	[dbo].[eAgentMDCompInfo] am
 	            INNER JOIN
 	            	#sDataSet_SetEAgentMDCompInfo tmp ON am.RowID = tmp.RowID AND wRowNum = @sLoopStart
 

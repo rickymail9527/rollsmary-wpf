@@ -74,7 +74,8 @@ AS
                     FROM    #sDataSet_SetClientInfo;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
+                                @sRowID OUTPUT;
 					
                             UPDATE  #sDataSet_SetClientInfo
                             SET     RowID = @sRowID
@@ -165,8 +166,9 @@ AS
                             UPDATE  dbo.mPerson
                             SET     wStatus = 'T' ,
                                     wUpdDt = dbo.fnUTC8Now()
-                            WHERE   RowID IN ( SELECT   RowID
-                                               FROM     #sDataSet_SetClientInfo );
+                            WHERE   RowID IN (
+                                    SELECT  RowID
+                                    FROM    #sDataSet_SetClientInfo );
                         END;	
 
             IF @sBeginTranCount = 0
@@ -200,13 +202,16 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ',
+                                  @vCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
                         ROLLBACK;
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
+                        @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT,
+                        @vErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;
@@ -219,7 +224,5 @@ AS
             DROP TABLE #sDataSet_SetClientInfo;    
 		
     END;
-
-
 
 GO

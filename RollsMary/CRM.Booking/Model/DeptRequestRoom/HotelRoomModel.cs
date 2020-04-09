@@ -1,7 +1,13 @@
 ﻿using Microstar.Navigator.MvvmSharp;
 
-namespace CRM.Booking.Model.DeptRequestRoom {
+namespace CRM.Booking.Model {
     public class HotelRoomModel : MvvmObserver {
+        private long __hotelRID;
+        public long HotelRID {
+            get { return __hotelRID; }
+            set { this.SetValue(ref __hotelRID, value); }
+        }
+
         private long __rowID;
         public long RowID {
             get { return __rowID; }

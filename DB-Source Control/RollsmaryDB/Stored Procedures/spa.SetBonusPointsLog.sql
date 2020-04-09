@@ -78,7 +78,7 @@ GO
 	                    wRealReceive,wRolling)
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eBonusPointsLog','','N','N','N','') to get below string
-						wBatchNo,wYearMth,wCurDateTime,wCompNo,
+					wBatchNo,wYearMth,wCurDateTime,wCompNo,
 	                    wLineGrp,wAgentCodeIn,wLineRolling,wPoints,wReceive,
 	                    wSubReceive,wExpired,wUpdBy,wUpdDt,wApproveBy,
 	                    wApproveDt,wStatus,wSMSStatus,wIsVoid,wRemark,
@@ -152,6 +152,4 @@ GO
 	
 	    EXEC sp_xml_removedocument @sDocHandle
 	END
-
-	
 GO

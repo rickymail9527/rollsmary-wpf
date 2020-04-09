@@ -203,9 +203,7 @@ AS
                     SET @pErrCode = 70001;
                 END;
 
-			IF @pErrMsg = '' BEGIN
-				SET @pErrMsg = CONCAT(''('', @sErrorNum, '') '', @sCatchErrorMessage);
-			END
+            SET @pErrMsg = CONCAT(''('', @sErrorNum, '') '', @sCatchErrorMessage);
 
             IF @sBeginTranCount = 0
                 BEGIN

@@ -212,10 +212,10 @@ BEGIN
 	WHERE wType IN ('AGENT', 'STORE')
 		AND (
 			wAgentCode_Old IN (
-				N'MB7', N'GG68B', N'MM8', N'MA33', N'AF1', N'AAAAN2858', N'力1', N'AA2928'
+					N'GG68B', N'AA2928', N'TT77', N'AAAAN2858', N'力1'
 				)
 			OR wAgentCode IN (
-				N'MB7', N'GG68B', N'MM8', N'MA33', N'AF1', N'AAAAN2858', N'力1', N'AA2928'
+					N'GG68B', N'AA2928', N'TT77', N'AAAAN2858', N'力1'
 				)
 			)
 
@@ -263,7 +263,7 @@ BEGIN
 	
 	SELECT @sDayInterestRate = MIN(mir.wInterestRate) / 365 * (DATEDIFF(DAY,@sFirstDate ,@sDate) + 1)
 	FROM dbo.mInterestRate mir
-	WHERE mir.wYear + mir.wMonth = '202002'
+	WHERE mir.wYear + mir.wMonth = @pYearMth
 
 	SELECT @sNow = ecs.wDate FROM dbo.eCompShift ecs WHERE ecs.wCompNo = 95 AND ecs.wComplete = 0
 	SELECT @sCurrentYearMonth = CONCAT(LEFT(CAST(@sNow AS VARCHAR(10)), 4), SUBSTRING(CAST(@sNow AS VARCHAR(10)), 6, 2));
@@ -817,22 +817,22 @@ BEGIN
 			wCapitalAmount = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN Convert(NUMERIC(18, 4), ect.wAmount) ELSE emi.wCapitalAmount END,
 			wTtlCapitalAmount = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN   ttlect.wTtlCapital ELSE emi.wTtlCapitalAmount END ,
 			wTtlRolling = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN  ISNULL(strs.wRolling,0) ELSE emi.wTtlRolling END,
-			ISNULL(strs.wMthIntRate, 0),
+			ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)),
 			--Convert(NUMERIC(18,4),isnull(ect.wAmount,0) * (isnull(ect.wRate,0)/100)) as wInterestAmount,
 			wInterestAmount = 
 			CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 
 				CASE WHEN CAST(YEAR(ect.wOrgDate) as NVARCHAR(4)) + RIGHT ('0'+convert(VARCHAR(2), DATEPART(mm, ect.wOrgDate)),2 ) = @pYearMth THEN
-					ect.wAmount * (ISNULL(strs.wMthIntRate, 0) /100) / (DATEDIFF(DAY,@sFirstDate ,@sDate) + 1)  * (DATEDIFF(DAY,CONVERT(DATE,ect.wOrgDate),@sDate) + 1)  
+					ect.wAmount * (ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)) /100) / (DATEDIFF(DAY,@sFirstDate ,@sDate) + 1)  * (DATEDIFF(DAY,CONVERT(DATE,ect.wOrgDate),@sDate) + 1)  
 				ELSE 
-					ect.wAmount * (ISNULL(strs.wMthIntRate, 0) /100 )
+					ect.wAmount * (ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)) /100 )
 				END
 			ELSE emi.wInterestAmount END ,
 			wOrgInterestAmount = 
 			CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 
 				CASE WHEN CAST(YEAR(ect.wOrgDate) as NVARCHAR(4)) + RIGHT ('0'+convert(VARCHAR(2), DATEPART(mm, ect.wOrgDate)),2 ) = @pYearMth THEN
-					ect.wAmount * (ISNULL(strs.wMthIntRate, 0) /100) / (DATEDIFF(DAY,@sFirstDate ,@sDate) + 1)  * (DATEDIFF(DAY,CONVERT(DATE,ect.wOrgDate),@sDate) + 1)  
+					ect.wAmount * (ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)) /100) / (DATEDIFF(DAY,@sFirstDate ,@sDate) + 1)  * (DATEDIFF(DAY,CONVERT(DATE,ect.wOrgDate),@sDate) + 1)  
 				ELSE 
-					ect.wAmount * (ISNULL(strs.wMthIntRate, 0) /100 )
+					ect.wAmount * (ISNULL(strs.wMthIntRate, (@sDayInterestRate * 100)) /100 )
 				END
 			ELSE emi.wOrgInterestAmount END ,
 			CASE WHEN emi.RowID IS null OR @pAction = 'Y' THEN Convert(NUMERIC(18, 4), isnull(tioupl.wPenalty, 0)) ELSE emi.wTtlPenalty END  AS wTtlPenalty,
@@ -955,6 +955,45 @@ BEGIN
 		--DELETE
 		--FROM #MonthlyInterestWorkList
 		--WHERE CAST(YEAR(wInterestDate) as NVARCHAR(4)) +  RIGHT ('0'+convert(NVARCHAR(2), DATEPART(mm, wInterestDate)),2 ) != @pYearMth
+
+		UPDATE tmi
+		SET 
+		    tmi.wInterestDate = @sDate,
+			tmi.wRate = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 
+									0.5
+								ELSE 									
+									tmi.wRate
+								END,
+			tmi.wInterestAmount = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 
+									tmi.wCapitalAmount * 0.5 / 100
+								ELSE 
+									
+									emi.wInterestAmount
+								END
+		FROM #MonthlyInterestWorkList tmi
+		LEFT JOIN dbo.eMonthlyInterest AS emi
+			ON tmi.RowID = emi.wCapitalTranRid
+		WHERE tmi.wAgentCodeIn IN ('1000010528','1000017976','1000033715')
+
+		
+		UPDATE tmi
+		SET 
+		    tmi.wInterestDate = @sDate,
+			tmi.wRate = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 
+									1
+								ELSE 									
+									tmi.wRate
+								END,
+			tmi.wInterestAmount = CASE WHEN emi.RowID IS NULL OR @pAction = 'Y' THEN 
+									tmi.wCapitalAmount / 100
+								ELSE 
+									
+									emi.wInterestAmount
+								END
+		FROM #MonthlyInterestWorkList tmi
+		LEFT JOIN dbo.eMonthlyInterest AS emi
+			ON tmi.RowID = emi.wCapitalTranRid
+		WHERE tmi.wAgentCodeIn IN ('1000028298','6100022932')
 
 		/*
 			UPDATE tmi

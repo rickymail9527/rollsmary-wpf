@@ -6,7 +6,7 @@ GO
 	exec spq.GetRollTranDtlByTranNo '10000000160366'
 	exec [spqGetCounterRollingRollTran] 10 ,'', '-1'
 */
-CREATE PROCEDURE [spq].[GetRollTranDtlByTranNo_CheckOut]
+Create PROCEDURE [spq].[GetRollTranDtlByTranNo_CheckOut]
 (
 	/*版面:賬房轉碼*/
 	@pTranNo varchar(14) -- get outstanding when = -1, otherwise get by tranNo
@@ -37,29 +37,7 @@ BEGIN
 		wRollTranBal, wCurrCode, wAgentCodeIn, wIsMthInterestRoll, wIsLocalCapital, wSettleInstantTranNo, wCageDailyBal,
 		wRollSource, wGuid, wCageMthBal, wAuthBy, wPlaceUpdBy 
 		from dbo.eRollTranDtl WITH (nolock)
-	), 
-	cteAllRollTranDtlWithIOURefNo AS
-	(
-	   Select rtd.RowID, rtd.wCompNo, rtd.wCageCodeIn, rtd.wTranNo, rtd.wSeqNo,rtd.wDate, rtd.wShift, rtd.wRollDateTime, rtd.wCashType, rtd.wRolling, rtd.wDailyBal, 
-		rtd.wMthBal, rtd.wRemark, rtd.wSetType,rtd.wUpdBy, rtd.wUpdDt, rtd.wPrtPage, rtd.wPrtRow, rtd.wYear, rtd.wMonth, rtdi.wIOURefNo, rtd.wPeriodCodeIn,
-		rtd.wRollTranBal, rtd.wCurrCode, rtd.wAgentCodeIn, rtd.wIsMthInterestRoll, rtd.wIsLocalCapital, rtd.wSettleInstantTranNo, rtd.wCageDailyBal,
-		rtd.wRollSource, rtd.wGuid, rtd.wCageMthBal, rtd.wAuthBy, rtd.wPlaceUpdBy 
-		from cteAllRollTranDtl rtd WITH (nolock)
-		Left JOIN eRollTranDtlIOU rtdi ON rtd.RowID = rtdi.wReferRID
-	),
-	cteAllRollTranDtlWithIOURefNoV2 AS
-	(
-	    SELECT DISTINCT rtd.RowID, rtd.wCompNo, rtd.wCageCodeIn, rtd.wTranNo, rtd.wSeqNo,rtd.wDate, rtd.wShift, rtd.wRollDateTime, rtd.wCashType, rtd.wRolling, rtd.wDailyBal, 
-		rtd.wMthBal, rtd.wRemark, rtd.wSetType,rtd.wUpdBy, rtd.wUpdDt, rtd.wPrtPage, rtd.wPrtRow, rtd.wYear, rtd.wMonth, 
-		wIOURefNo = STUFF((SELECT ',' +  wIOURefNo
-                          FROM cteAllRollTranDtlWithIOURefNo AS rtd2 WHERE rtd2.RowID = rtd.RowID
-                          FOR XML PATH('')), 1, 1, ''),
-		rtd.wPeriodCodeIn,
-		rtd.wRollTranBal, rtd.wCurrCode, rtd.wAgentCodeIn, rtd.wIsMthInterestRoll, rtd.wIsLocalCapital, rtd.wSettleInstantTranNo, rtd.wCageDailyBal,
-		rtd.wRollSource, rtd.wGuid, rtd.wCageMthBal, rtd.wAuthBy, rtd.wPlaceUpdBy 
-		FROM cteAllRollTranDtlWithIOURefNo AS rtd
-	),	
-	cteAllRollTranDtlRatio AS (
+	), cteAllRollTranDtlRatio AS (
 		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM dbo.eRollTranDtlRatio AS ertdr
 		UNION ALL
 		SELECT wRollTypeCode, wReferRID, wRollRatio, wRollInput, wRatio FROM arch.vwRollTranDtlRatio AS vrtdr
@@ -90,7 +68,7 @@ BEGIN
 		  ,rt.wRefNoOperate, rt.wRefNoForeign, rt.wRefNoBPlay, rtd.wSettleInstantTranNo, rtd.wCageDailyBal, rt.wPlayType, ISNULL(rt.wCustType, 'N') AS wCustType, rt.wTelbSessionID, rtd.wCageMthBal, rtd.wAuthBy
 		  ,rtd.wRollSource,rtd.wGuid,
 		  rt.wShowType, rt.wSettleCurrCode, rtd.wPlaceUpdBy
-		FROM cteAllRollTranDtlWithIOURefNoV2 AS rtd WITH (NOLOCK) INNER JOIN             
+		FROM cteAllRollTranDtl AS rtd WITH (NOLOCK) INNER JOIN             
              cteAllRollTran AS rt WITH (NOLOCK) ON rtd.wTranNo = rt.wTranNo LEFT OUTER JOIN
              cteAllRollTranDtlRatio AS rtdrCAS ON rtdrCAS.wReferRID = rtd.RowID AND rtdrCAS.wRollTypeCode = 'C' LEFT OUTER JOIN
              cteAllRollTranDtlRatio AS rtdrCAP ON rtdrCAP.wReferRID = rtd.RowID AND rtdrCAP.wRollTypeCode = 'S' LEFT OUTER JOIN

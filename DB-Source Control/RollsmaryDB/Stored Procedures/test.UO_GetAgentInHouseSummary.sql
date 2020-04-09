@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-create PROCEDURE  [test].[UO_GetAgentInHouseSummary]
+CREATE PROCEDURE  [test].[UO_GetAgentInHouseSummary]
 (	
 	/*
 	Uo Apps 2015, 
@@ -10,7 +10,7 @@ create PROCEDURE  [test].[UO_GetAgentInHouseSummary]
 	戶口動態 (一日場面狀況）
 	*/
 
-	-- exec [apiGet].[UO_GetAgentInHouseSummary] '1000051066', '2015-10-26', 10 -- 依日期
+	-- exec [apiGet].[UO_GetAgentInHouseSummary] '4000031468', '2016-02-29', 40 -- 依日期
 	-- exec [apiGet].[UO_GetAgentInHouseSummary] '1000010180', null, 10			-- 依貴賓廳 
 	-- exec [apiGet].[UO_GetAgentInHouseSummary] '1000010180', null, 0			-- 依貴賓廳 (ALL)
 	
@@ -103,20 +103,59 @@ BEGIN
 
 	--delete from #subAgentCodeInRolling where wAgentCodeIn=@pAgentCodeIn
 
-
-	;With cteWinLossDtl AS 
+	;With cteChkContinue as (
+		SELECT cast(cwt.wRelateCustWLTranRID as bigint ) as RowID
+				from eCustWinLossTran cwt  with (nolock)
+				inner join eRollTran rt with (nolock) on rt.wTranNo=cwt.wRollTranNo 
+				WHERE rt.wAgentCodeIn in (select wAgentCodeIn from  #subAgentCodeInRolling)
+					  and (cwt.wDate = @pDate or (@pDate is null And cwt.wDate between @sStartDate and @sEndDate))
+					  and (cwt.wCompNo =@pCompNo or @pCompNo =0)
+					   and isnull(cwt.wRelateCustWLTranRID ,'0')<>0		
+					  --and isnull(cwt.wBatchNo ,'')<>''				
+				--GROUP BY wBatchNo
+	),
+	cteWinLossDtlWithContinue AS 
 	(
-	SELECT MAX(cwt.RowID) AS RowID
-			from eCustWinLossTran cwt  with (nolock)
-			inner join eRollTran rt with (nolock) on rt.wTranNo=cwt.wRollTranNo 
-			WHERE rt.wAgentCodeIn in (select wAgentCodeIn from  #subAgentCodeInRolling)
-				  --and (cwt.wDate = @pDate or  @pDate is null)
-				  --and (cwt.wDate = @pDate or (@pDate is null And cwt.wDate between @sStartDate and @sEndDate))
-				  and (rt.wDate = @pDate or (@pDate is null And rt.wDate between @sStartDate and @sEndDate))
-				  and (cwt.wCompNo =@pCompNo or @pCompNo =0)
-				 -- and (m.wYear + m.wMonth =@sYearMth)
-			GROUP BY wBatchNo
+		SELECT cwt.RowID AS RowID , cwt.wWinLoss, wRollTranNo
+				from eCustWinLossTran cwt  with (nolock)
+				inner join eRollTran rt with (nolock) on rt.wTranNo=cwt.wRollTranNo 
+				WHERE rt.wAgentCodeIn in (select wAgentCodeIn from  #subAgentCodeInRolling)
+					  --and (cwt.wDate = @pDate or  @pDate is null)
+					  --and (cwt.wDate = @pDate or (@pDate is null And cwt.wDate between @sStartDate and @sEndDate))
+					  and (cwt.wDate = @pDate or (@pDate is null And cwt.wDate between @sStartDate and @sEndDate))
+					  and (cwt.wCompNo =@pCompNo or @pCompNo =0)
+					  --and isnull(cwt.wBatchNo ,'')=''
+					  and cwt.RowID not in (Select RowID from cteChkContinue )
+		union all
+		Select 
+			cwt.RowID AS RowID, cwt.wWinLoss, wRollTranNo
+		from  
+			eCustWinLossTran cwt  with (nolock) 
+		inner join 
+			cteChkContinue c on c.RowID=cwt.RowID
+		/*
+		SELECT MAX(cwt.RowID) AS RowID
+				--MAX(cwt.RowID) AS RowID
+				from eCustWinLossTran cwt  with (nolock)
+				inner join eRollTran rt with (nolock) on rt.wTranNo=cwt.wRollTranNo 
+				WHERE rt.wAgentCodeIn in (select wAgentCodeIn from  #subAgentCodeInRolling)
+					  --and (cwt.wDate = @pDate or  @pDate is null)
+					  --and (cwt.wDate = @pDate or (@pDate is null And cwt.wDate between @sStartDate and @sEndDate))
+					  and (cwt.wDate = @pDate or (@pDate is null And cwt.wDate between @sStartDate and @sEndDate))
+					  and (cwt.wCompNo =@pCompNo or @pCompNo =0)
+					  and isnull(cwt.wBatchNo ,'')<>''
+					 -- and (m.wYear + m.wMonth =@sYearMth)
+				GROUP BY wBatchNo, wRollTranNo
+				*/
 	
+	), 
+	cteWinLossDtl as (
+		Select 
+			max(RowID) as RowID, sum(wWinLoss) as wWinLoss
+		from 
+			cteWinLossDtlWithContinue 
+		group by 
+			wRollTranNo
 	),
 	cteRollingCount AS 
 	(
@@ -131,12 +170,21 @@ BEGIN
 	cteWinLoss AS (
 		SELECT cwt.RowID, cwt.wDate, cwt.wCompNo, cwt.wCurrCode ,  c.wAgentCodeIn,  c.wCustCName AS wCustName, 
 			 cwt.wRealStartTime as wInDateTime , cwt.wEndTime as wOutDateTime,
-			 cwt.wWinLoss as wCustWinLoss, 
+			 --cwt.wWinLoss as wCustWinLoss, 
+			 cwld.wWinLoss as wCustWinLoss, 
 			--(isnull(cwt.wCapitalAmt,0) +isnull(cwt.wRollingAmt,0)) as wRolling,
 			rt.wRolling as wRolling,
 			cwt.wStatus,
 			rc.wCustomerCount,
-			(CASE WHEN ISNULL(rt.wRefNoBPlay, '') = '' THEN 'N' ELSE 'Y' END) AS wIsBPlay,
+			(CASE WHEN (rt.wAgentCodeIn!= @pAgentCodeIn and rt.wShowType ='BX') THEN 
+					'Y'
+				ELSE (
+						CASE WHEN ISNULL(rt.wShowType, '') !='B' THEN 
+								'N' 
+							ELSE 
+								'Y' 
+						END) 
+					END) AS wIsBPlay,
 			(CASE WHEN ISNULL(rt.wTelbSessionID, '') = '' THEN 'N' ELSE 'Y' END) AS wIsTelebet,
 			(CASE WHEN ISNULL(rt.wRefNoOperate, '') = '' THEN 'N' ELSE 'Y' END) AS wIsOperate
 			from eCustWinLossTran cwt  with (nolock)
@@ -272,7 +320,7 @@ BEGIN
 	--Where rd.wAgentCodeIn = @pAgentCodeIn   
 	Where rd.wAgentCodeIn in (Select wAgentCodeIn from #subAgentCodeInRolling)
 				And s.wYear+s.wMonth=@sYearMth 
-				AND ISNULL(t.wShowType,'') in ('','BX')
+				AND ISNULL(t.wShowType,'') in ('','BX','B')
 				and (rd.wCompNo =@pCompNo or @pCompNo =0)				
 	Group by rd.wCurrCode 
 

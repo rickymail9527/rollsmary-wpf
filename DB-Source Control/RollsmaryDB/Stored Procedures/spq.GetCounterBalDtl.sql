@@ -6,9 +6,6 @@ CREATE PROCEDURE [spq].[GetCounterBalDtl]
 	@pTranNo	AS VARCHAR(14),
 	@pItemCode	AS VARCHAR(15),
 	@pChipCode  AS VARCHAR(10)
-	/*
-	2019-10-08 9:27:11 OP#33237,櫃數表 買碼Popup Add週期&日期
-	*/
 AS
     SET NOCOUNT ON;
 
@@ -39,13 +36,10 @@ AS
 		  ,wRemark
 		  ,wCurrCode
 		  ,wFxRate
-		  ,'' AS wYearMth
-		  ,CONVERT(DATE, '') AS wDate
 	  FROM cteAllCounterBalDtl
 	  WHERE --(wTranNo = @pTranNo OR @pTranNo='') AND 
 			(wTranNo = @pTranNo) AND 
 			(wItemCode = @pItemCode OR @pItemCode='')  AND
 			(wChipCode = @pChipCode OR @pChipCode='')
 	 ORDER BY wCurDateTime DESC;
-
 GO

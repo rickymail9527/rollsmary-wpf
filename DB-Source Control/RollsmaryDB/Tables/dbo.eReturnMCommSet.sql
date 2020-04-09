@@ -14,5 +14,5 @@ CREATE TABLE [dbo].[eReturnMCommSet]
 GO
 ALTER TABLE [dbo].[eReturnMCommSet] ADD CONSTRAINT [PK_eReturnMCommSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eReturnMCommSet01] ON [dbo].[eReturnMCommSet] ([wYearMth], [wRole], [wStatus]) INCLUDE ([wCommRate]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eReturnMCommSet01] ON [dbo].[eReturnMCommSet] ([wYearMth], [wRole], [wStatus]) INCLUDE ([wCommRate]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

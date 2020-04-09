@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentScheduleByDate] (
     /*
 		EXEC [apiGet].[SUNCRM_GetAgentScheduleByDate] '1000031235', '2017-03-30', '2017-04-01', 0, ''
@@ -43,6 +44,8 @@ BEGIN
 	
 	--
 	--------------------------------------------------------------------------
+		
+
 
 	CREATE TABLE #sRtnTable (
 		wCategoryType			VARCHAR(20),
@@ -72,7 +75,7 @@ BEGIN
 	--------------------------------------------------------------------------
 	IF (
 		SELECT COUNT(1) 
-		FROM dbo.mAgent ma
+		FROM RollsMary.dbo.mAgent ma
 		WHERE ma.wAgentCodeIn = @pAgentCodeIn
 		AND ma.wType = 'AGENT'
 	) = 0
@@ -95,11 +98,11 @@ BEGIN
 
 	IF (
 		SELECT COUNT(1)
-		FROM dbo.eCustWinLossTran ecwlt
-		INNER JOIN dbo.eRollTran ert ON ert.wTranNo = ecwlt.wRollTranNo
+		FROM dbo.PitTran pt
+		INNER JOIN RollsMary.dbo.eRollTran ert ON ert.wTranNo = pt.RollTranNo
 		WHERE ert.wAgentCodeIn = @pAgentCodeIn
 			AND ert.wStatus = 'O'
-			AND ecwlt.wRealEndTime IS NULL
+			AND pt.CheckOutDT IS NULL
 	) > 0
 	BEGIN
 		SET @sIsFloor = 'Y'
@@ -124,18 +127,21 @@ BEGIN
 
 	;WITH cteCustWinLossData AS (
 		SELECT 
-			(CASE WHEN (ISNULL(ecwlt.wBatchNo,'') = '') THEN ecwlt.RowID ELSE CAST(ecwlt.wBatchNo AS BIGINT) END) AS wRelateCustWLTranRID,
-			MAX(ecwlt.wCustName) AS wCustName,
-			MAX(wAgentType) AS wAgentType,
-			MIN(ecwlt.wRealStartTime) AS wRealStartTime,
-			MAX(ecwlt.wRealEndTime) AS wRealEndTime,
-			MAX(ecwlt.wCurrCode) AS wCurrCode,
-			MAX(ecwlt.wRollTranNo) AS wRollTranNo,
-			MAX(ecwlt.wCompNo) AS wCompNo
-		FROM dbo.eCustWinLossTran ecwlt
-		INNER JOIN dbo.eRollTran ert ON ert.wTranNo = ecwlt.wRollTranNo
+			pt.RowID AS wRelateCustWLTranRID,
+			MAX(ISNULL(ma.wCName, ISNULL(ct.CustName,ptc.CustName))) AS wCustName,
+			MAX(pt.AgentType) AS wAgentType,
+			MIN(pt.CheckInDT) AS wRealStartTime,
+			MAX(pt.CheckOutDT) AS wRealEndTime,
+			MAX(pt.CurrCode) AS wCurrCode,
+			MAX(pt.RollTranNo) AS wRollTranNo,
+			MAX(pt.CompNo) AS wCompNo
+		FROM dbo.PitTran pt
+		INNER JOIN dbo.PitTranCust ptc ON ptc.PitTranRID=pt.RowID
+		INNER JOIN RollsMary.dbo.eRollTran ert ON ert.wTranNo = pt.RollTranNo
+		LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
+		LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
 		where ert.wAgentCodeIn = @pAgentCodeIn
-		GROUP BY (CASE WHEN (ISNULL(ecwlt.wBatchNo,'') = '') THEN ecwlt.RowID ELSE CAST(ecwlt.wBatchNo AS BIGINT) END)
+		GROUP BY  pt.RowID  
 	)
 	SELECT 
 		ecwlt.wRelateCustWLTranRID AS wRelateCustWLTranRID,
@@ -187,10 +193,10 @@ BEGIN
 		FROM #sTempCustWinLossList ccwlds
 		GROUP BY ccwlds.wRelateCustWLTranRID
 	), cteCustWinLossTran AS (
-		SELECT cwlt.RowID, cwlt.wDate, cwlt.wRelateCustWLTranRID
-		FROM dbo.eCustWinLossTran cwlt
+		SELECT pt.RowID, pt.PitDate AS wDate, 0 AS wRelateCustWLTranRID
+		FROM dbo.PitTran pt
 		--WHERE cwlt.wDate BETWEEN @pFmDate AND @pToDate --這種get法有問題，可以看例子OP#20576
-		WHERE ((cwlt.wRealStartTime BETWEEN @pFmDate AND @pToDate) OR (ISNULL(cwlt.wRealEndTime,GETDATE()) BETWEEN @pFmDate AND @pToDate)) --OP#20576 fixed data
+		WHERE ((pt.CheckInDT BETWEEN @pFmDate AND @pToDate) OR (ISNULL(pt.CheckOutDT ,GETDATE()) BETWEEN @pFmDate AND @pToDate)) --OP#20576 fixed data
 	), cteCustWinLoss AS (
 		SELECT ccl.wRelateCustWLTranRID, MAX(CASE WHEN cwlt.wDate = ccwlts.wLastDate THEN cwlt.RowID ELSE ccl.wRelateCustWLTranRID END) AS 
 			wLastRowID
@@ -202,33 +208,34 @@ BEGIN
 		GROUP BY ccl.wRelateCustWLTranRID
 	)
 	SELECT ccwl.wRelateCustWLTranRID,
-		ecwlr.wSeqNo,
-		ecwlr.wRemarkType,
-		ISNULL(ecwlr.wAction, '') AS wAction,
-		ISNULL(ecwlr.wAmtType, '') AS wAmtType,
-		SUM(ecwlr.wAmt) AS wAmt
+		ptc.SeqNo AS wSeqNo,
+		ptc.RecType AS wRemarkType,
+		ISNULL(ptc.LeaveAction, '') AS wAction,
+		ISNULL(ptc.AmtType, '') AS wAmtType,
+		SUM(ptc.Amt) AS wAmt
 	INTO #sCustWinLossRemark
-	FROM dbo.eCustWinLossRemark ecwlr 
+	FROM  dbo.PitTranCapital ptc 
+	--RollsMary.dbo.eCustWinLossRemark ecwlr 
 	INNER JOIN cteCustWinLoss ccwl
-		ON ccwl.wLastRowID = ecwlr.wCustWinLossTranRID
+		ON ccwl.wLastRowID = ptc.PitTranRID
 	WHERE (
 			(
-				ecwlr.wRemarkType = 'CAPITAL'
-				AND ecwlr.wIsAddCapital = 'Y'
+				ptc.RecType = 'CAPITAL'
+				AND ptc.IsAddCapital = 'Y'
 				)
-			OR (ecwlr.wRemarkType = 'LEAVE')
+			OR (ptc.RecType = 'LEAVE')
 			)
-		AND ecwlr.wInputType = ''
+		--AND ecwlr.wInputType = ''
 	GROUP BY ccwl.wRelateCustWLTranRID,
-		ecwlr.wSeqNo,
-		ecwlr.wRemarkType,
-		ecwlr.wAmtType,
-		ecwlr.wAction
+		ptc.SeqNo,
+		ptc.RecType,
+		ptc.AmtType,
+		ptc.LeaveAction
 
 	SELECT cte.wRelateCustWLTranRID, 
-		wCapitalStr = STUFF((SELECT ' + ' + CAST(CAST(ccwlr.wAmt as decimal(18,2)) AS varchar(30)) + ISNULL(mlu.wTitle,'')
+		wCapitalStr = STUFF((SELECT ' + ' + CAST(CAST(ccwlr.wAmt / 10000 as decimal(18,2))  AS varchar(30)) + ISNULL(mlu.wTitle,'')
 			FROM #sCustWinLossRemark ccwlr
-			LEFT JOIN dbo.mLookUp mlu ON mlu.wType = 'STAGE_CAP_TYPE' AND mlu.wCode = ccwlr.wAmtType
+			LEFT JOIN RollsMary.dbo.mLookUp mlu ON mlu.wType = 'STAGE_CAP_TYPE' AND mlu.wCode = ccwlr.wAmtType
 			WHERE ccwlr.wRemarkType = 'CAPITAL' AND ccwlr.wRelateCustWLTranRID = cte.wRelateCustWLTranRID
 			ORDER BY ccwlr.wSeqNo,ccwlr.wAmtType
 			--GROUP BY ccwlr.wRelateCustWLTranRID
@@ -239,10 +246,10 @@ BEGIN
 	GROUP BY cte.wRelateCustWLTranRID
 
 	SELECT cte.wRelateCustWLTranRID, 
-	wLeaveStr = STUFF((SELECT ' + ' + ISNULL(mlua.wTitle,'') + CAST(CAST(ccwlr.wAmt as decimal(18,2)) AS varchar(30)) + ISNULL(mlu.wTitle,'')
+	wLeaveStr = STUFF((SELECT ' + ' + ISNULL(mlua.wTitle,'') + CAST(CAST(ccwlr.wAmt / 10000 as decimal(18,2)) AS varchar(30)) + ISNULL(mlu.wTitle,'')
 		FROM #sCustWinLossRemark ccwlr
-		LEFT JOIN dbo.mLookUp mlu ON mlu.wType = 'STAGE_LEV_TYPE' AND mlu.wCode = ccwlr.wAmtType
-		LEFT JOIN dbo.mLookUp mlua ON mlua.wType = 'STAGE_ACT_TYPE' AND mlua.wCode = ccwlr.wAction
+		LEFT JOIN RollsMary.dbo.mLookUp mlu ON mlu.wType = 'STAGE_LEV_TYPE' AND mlu.wCode = ccwlr.wAmtType
+		LEFT JOIN RollsMary.dbo.mLookUp mlua ON mlua.wType = 'STAGE_ACT_TYPE' AND mlua.wCode = ccwlr.wAction
 		WHERE ccwlr.wRemarkType = 'LEAVE' AND ccwlr.wRelateCustWLTranRID = cte.wRelateCustWLTranRID
 		--GROUP BY ccwlr.wRelateCustWLTranRID
 		ORDER BY ccwlr.wSeqNo,ccwlr.wAmtType
@@ -263,10 +270,11 @@ BEGIN
 		FROM #sTempCustWinLossList ccwlds
 		GROUP BY ccwlds.wRelateCustWLTranRID
 	), cteCustWinLossTran AS (
-		SELECT cwlt.RowID, cwlt.wDate, cwlt.wRelateCustWLTranRID, cwlt.wWinLoss, cwlt.wRollingAmt
-		FROM dbo.eCustWinLossTran cwlt
+		SELECT pt.RowID, pt.PitDate AS wDate, 0 AS wRelateCustWLTranRID, ptr.WinLoss AS wWinLoss, ptr.Rolling AS wRollingAmt
+		FROM dbo.PitTran pt
+		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 		--WHERE cwlt.wDate BETWEEN @pFmDate AND @pToDate --這種get法有問題，可以看例子OP#20576
-		WHERE ((cwlt.wRealStartTime BETWEEN @pFmDate AND @pToDate) OR (ISNULL(cwlt.wRealEndTime,GETDATE()) BETWEEN @pFmDate AND @pToDate)) --OP#20576 fixed data
+		WHERE ((pt.CheckInDT BETWEEN @pFmDate AND @pToDate) OR (ISNULL(pt.CheckOutDT,GETDATE()) BETWEEN @pFmDate AND @pToDate)) --OP#20576 fixed data
 	), cteCustWinLoss AS (
 		SELECT ccl.wRelateCustWLTranRID, SUM(cwlt.wWinLoss) AS wWinLoss, SUM(CASE WHEN cwlt.wDate = ccwlts.wLastDate THEN cwlt.wRollingAmt ELSE 0 END) AS wRollingAmt
 		FROM cteCustList ccl
@@ -333,15 +341,15 @@ BEGIN
 	FROM #sTempCustWinLossList ecwlt
 	LEFT JOIN cteCustWinLoss ccwl
 		ON ccwl.wRelateCustWLTranRID = ecwlt.wRelateCustWLTranRID
-	INNER JOIN dbo.eRollTran ert 
+	INNER JOIN RollsMary.dbo.eRollTran ert 
 		ON ert.wTranNo = ecwlt.wRollTranNo
-	INNER JOIN dbo.mCompany mc
+	INNER JOIN RollsMary.dbo.mCompany mc
 		--ON mc.wCompNo = ert.wCompNo
 		ON mc.wCompNo = ecwlt.wCompNo
 	INNER JOIN cteCustWinLossTotalSum cwlts ON ecwlt.wRelateCustWLTranRID = cwlts.wRelateCustWLTranRID
 	LEFT JOIN #sCustWinLossRemarkCapital ccwlcrs ON ccwlcrs.wRelateCustWLTranRID = ecwlt.wRelateCustWLTranRID
 	LEFT JOIN #sCustWinLossRemarkLeave ccwllrs ON ccwllrs.wRelateCustWLTranRID = ecwlt.wRelateCustWLTranRID
-	LEFT JOIN dbo.mChipCurrencyPeriod ccp
+	LEFT JOIN RollsMary.dbo.mChipCurrencyPeriod ccp
 	ON ert.wCurrCode = ccp.wToCurrCode AND ert.wChipCode = ccp.wChipCode
 	WHERE ert.wAgentCodeIn = @pAgentCodeIn
 	AND ISNULL(ert.wTelbSessionID, 0) = 0
@@ -372,11 +380,11 @@ BEGIN
 		   trt.wRegionLstStr,
 		   ISNULL(et.wTripTitle, N'')
 	FROM #tempRollTran trt
-	LEFT JOIN dbo.eTripDtl etd
+	LEFT JOIN RollsMary.dbo.eTripDtl etd
 		ON etd.wTableName = 'eCustWinLossTran'
 			AND trt.wBookingRid = etd.wTableRid
 			AND etd.wStatus = 'A'
-	LEFT JOIN dbo.eTrip et
+	LEFT JOIN RollsMary.dbo.eTrip et
 		ON et.RowID = etd.wTripRid
 	
 	--------------------------------------------------------------------------
@@ -405,14 +413,14 @@ BEGIN
 		NULL,
 		'',
 		''
-	FROM dbo.eAgentContact AS eac
-	LEFT JOIN dbo.mLookUp AS cat
+	FROM RollsMary.dbo.eAgentContact AS eac
+	LEFT JOIN RollsMary.dbo.mLookUp AS cat
 		ON cat.wCode = eac.wContactCategory
 			AND cat.wType = 'AG_CON_CAT'
-	LEFT JOIN dbo.mLookUp mlu
+	LEFT JOIN RollsMary.dbo.mLookUp mlu
 		ON mlu.wCode = eac.wContactMethod
 			AND mlu.wType = 'AG_CON_METH'
-	LEFT JOIN dbo.mUsr AS uUpd
+	LEFT JOIN RollsMary.dbo.mUsr AS uUpd
 		ON eac.wUpdBy = uUpd.RowID
 	WHERE eac.wAgentCodeIn = @pAgentCodeIn
 		AND eac.wContactDateTime BETWEEN @pFmDate AND @pToDate
@@ -422,7 +430,7 @@ BEGIN
 		SELECT DISTINCT 
 			wDeptCode = wCode,
 			wDeptName = CASE WHEN @pLangCd = 'en-GB' THEN wEName ELSE wCName END
-		FROM dbo.mDepartment
+		FROM RollsMary.dbo.mDepartment
 		WHERE wIsRealDept = 'Y' AND NULLIF(wUserLineGrp, '') IS NULL AND wActive = 'A'
 	), cteGift AS (
 		SELECT
@@ -467,15 +475,15 @@ BEGIN
 			tg.wRegion,
 		    ISNULL(et.wTripTitle, N'')
 		FROM cteGift tg
-		LEFT JOIN dbo.eTripDtl etd
+		LEFT JOIN RollsMary.dbo.eTripDtl etd
 			ON etd.wTableName = 'eGift'
 				AND tg.RowID = etd.wTableRid
 				AND etd.wStatus = 'A'
-		LEFT JOIN dbo.eTrip et
+		LEFT JOIN RollsMary.dbo.eTrip et
 			ON et.RowID = etd.wTripRid
 
 	DECLARE @sUseArch VARCHAR(1)
-	SELECT @sUseArch = dbo.fnGetUseArch(@pFmDate)
+	SELECT @sUseArch = RollsMary.dbo.fnGetUseArch(@pFmDate)
 
 	;WITH cteAllRollTran
 	AS (
@@ -483,7 +491,7 @@ BEGIN
 			wCompNo,
 			wTranNo,
 			wAgentCodeIn
-		FROM arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
+		FROM RollsMary.arch.vwRollTran WITH (NOLOCK) WHERE @sUseArch = 'Y'
 	
 		UNION ALL
 	
@@ -491,7 +499,7 @@ BEGIN
 			wCompNo,
 			wTranNo,
 			wAgentCodeIn
-		FROM dbo.eRollTran WITH (NOLOCK)
+		FROM RollsMary.dbo.eRollTran WITH (NOLOCK)
 		)
 	INSERT INTO #sRtnTable
 	        ( wCategoryType ,
@@ -530,13 +538,13 @@ BEGIN
 			 ELSE N'' END,
 		''
 	FROM cteAllRollTran AS rt
-	INNER JOIN mCompany mc
+	INNER JOIN RollsMary.dbo.mCompany mc
 		on mc.wCompNo = rt.wCompNo
-	INNER JOIN dbo.eMDContactNotes AS mdcn
+	INNER JOIN RollsMary.dbo.eMDContactNotes AS mdcn
 		ON rt.wTranNo = mdcn.wRollTranNo
-	LEFT JOIN dbo.mUsr AS uUpd
+	LEFT JOIN RollsMary.dbo.mUsr AS uUpd
 		ON uUpd.RowID = mdcn.wOnSiteContactBy
-	LEFT JOIN dbo.mUsr AS uFlw
+	LEFT JOIN RollsMary.dbo.mUsr AS uFlw
 		ON uFlw.RowID = mdcn.wFollowBy
 	WHERE rt.wAgentCodeIn = @pAgentCodeIn
 		AND mdcn.wUpdDt BETWEEN @pFmDate AND @pToDate
@@ -614,8 +622,8 @@ BEGIN
 		LEFT JOIN CRM.dbo.ePassengerDetails AS pd ON pd.wRoomBookingRid = br.RowID AND pd.wStatus = 'A'
 		LEFT JOIN CRM.dbo.mPerson AS p ON p.RowID = pd.wPersonRid
 		LEFT JOIN (SELECT wMap = 1 UNION SELECT wMap = 2) AS map ON hci.wBookingDate = DATEADD(DAY, -1, br.wEndtDate) -- 最後一天的入住記錄拆分成兩條記錄
-		LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
-		LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
+		LEFT JOIN RollsMary.dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+		LEFT JOIN RollsMary.dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 		WHERE br.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND br.wEndtDate != '0001-01-01'
 			AND eb.wReqAgentCodeIn = @pAgentCodeIn
 			AND (CASE WHEN map.wMap = 2 THEN br.wEndtDate ELSE hci.wBookingDate END) BETWEEN @pFmDate AND @pToDate
@@ -687,11 +695,11 @@ BEGIN
 			 chrl.wRegion,
 		     ISNULL(et.wTripTitle, N'')
 		FROM cteHotelRtnLst chrl
-		LEFT JOIN dbo.eTripDtl etd
+		LEFT JOIN RollsMary.dbo.eTripDtl etd
 			ON etd.wTableName = 'eBooking'
 				AND chrl.wBookingRid = etd.wTableRid
 				AND etd.wStatus = 'A'
-		LEFT JOIN dbo.eTrip et
+		LEFT JOIN RollsMary.dbo.eTrip et
 			ON et.RowID = etd.wTripRid
 
 		IF OBJECT_ID('tempdb..#tHotelResult') IS NOT NULL
@@ -720,8 +728,8 @@ BEGIN
 		LEFT JOIN CRM.dbo.mAirport AS da ON da.RowID = rout.wDepartureAirportRid
 		LEFT JOIN CRM.dbo.mAirport AS aa ON aa.RowID = rout.wArrivalAirportRid
 		LEFT JOIN (SELECT wMap = 1 UNION SELECT 2) AS map ON CAST(rout.wTakeOffDt AS DATE) != CAST(rout.wArrivalDt AS DATE) -- 起飛日期和到達日期不是同一天，拆分成兩條數據
-		LEFT JOIN dbo.mDepartment AS dep  ON b.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
-		LEFT JOIN dbo.mUsr AS usr ON usr.RowID = b.wReqUserRid
+		LEFT JOIN RollsMary.dbo.mDepartment AS dep  ON b.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+		LEFT JOIN RollsMary.dbo.mUsr AS usr ON usr.RowID = b.wReqUserRid
 		WHERE pd.wPassengerBookingStatus NOT IN ('CL', 'UQ', 'RF')
 			AND pd.RowID IS NOT NULL
 			AND b.wReqAgentCodeIn = @pAgentCodeIn
@@ -784,11 +792,11 @@ BEGIN
 			catr.wRegion,
 		    ISNULL(et.wTripTitle, N'')
 		FROM cteAirTicketRtnLst catr
-		LEFT JOIN dbo.eTripDtl etd
+		LEFT JOIN RollsMary.dbo.eTripDtl etd
 			ON etd.wTableName = 'eBooking'
 				AND catr.wBookingRid = etd.wTableRid
 				AND etd.wStatus = 'A'
-		LEFT JOIN dbo.eTrip et
+		LEFT JOIN RollsMary.dbo.eTrip et
 			ON et.RowID = etd.wTripRid
 
 		IF OBJECT_ID('tempdb..#tAirTicket') IS NOT NULL
@@ -817,8 +825,8 @@ BEGIN
 		LEFT JOIN CRM.dbo.mAirport AS da ON da.RowID = rout.wDepartureAirportRid
 		LEFT JOIN CRM.dbo.mAirport AS aa ON aa.RowID = rout.wArrivalAirportRid
 		LEFT JOIN (SELECT wMap = 1 UNION SELECT 2) AS map ON CAST(rout.wTakeOffDt AS DATE) != CAST(rout.wArrivalDt AS DATE) -- 起飛日期和到達日期不是同一天，拆分成兩條數據
-		LEFT JOIN dbo.mDepartment AS dep  ON b.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
-		LEFT JOIN dbo.mUsr AS usr ON usr.RowID = b.wReqUserRid
+		LEFT JOIN RollsMary.dbo.mDepartment AS dep  ON b.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+		LEFT JOIN RollsMary.dbo.mUsr AS usr ON usr.RowID = b.wReqUserRid
 		WHERE pd.wPassengerBookingStatus NOT IN ('CL', 'UQ', 'RF')
 			AND pd.RowID IS NOT NULL
 			AND b.wReqAgentCodeIn = @pAgentCodeIn
@@ -881,11 +889,11 @@ BEGIN
 			catr.wRegion,
 		    ISNULL(et.wTripTitle, N'')
 		FROM cteAirTicketRtnLst catr
-		LEFT JOIN dbo.eTripDtl etd
+		LEFT JOIN RollsMary.dbo.eTripDtl etd
 			ON etd.wTableName = 'eBooking'
 				AND catr.wBookingRid = etd.wTableRid
 				AND etd.wStatus = 'A'
-		LEFT JOIN dbo.eTrip et
+		LEFT JOIN RollsMary.dbo.eTrip et
 			ON et.RowID = etd.wTripRid
 
 		IF OBJECT_ID('tempdb..#tPrivatePlane') IS NOT NULL
@@ -902,9 +910,9 @@ BEGIN
 			mr.RowID,
 			wRouteTitle = CONCAT(luFrom.wTitle, CASE WHEN mr.wIsTwoWay = 'Y' THEN '<->' ELSE '->' END, luTo.wTitle)
 		INTO #tHeliRoute
-		FROM CRM.dbo.mRoute AS mr
-		INNER JOIN CRM.dbo.mLookUp AS luFrom ON luFrom.wCode = mr.wRouteFrom AND luFrom.wLangCd = @pLangCd AND mr.wVehicle = 'HELI' AND luFrom.wType = 'HELICOPTER_ROUTE_LOCATION'
-		INNER JOIN CRM.dbo.mLookUp AS luTo ON luTo.wCode = mr.wRouteTo AND luTo.wLangCd = @pLangCd AND mr.wVehicle = 'HELI' AND luTo.wType = 'HELICOPTER_ROUTE_LOCATION';
+		FROM CRM.dbo.mRoute AS mr WITH(NOLOCK)
+		INNER JOIN CRM.dbo.mLookUp AS luFrom WITH(NOLOCK) ON luFrom.wCode = mr.wRouteFrom AND luFrom.wLangCd = @pLangCd AND mr.wVehicle = 'HELI' AND luFrom.wType = 'HELICOPTER_ROUTE_LOCATION'
+		INNER JOIN CRM.dbo.mLookUp AS luTo WITH(NOLOCK) ON luTo.wCode = mr.wRouteTo AND luTo.wLangCd = @pLangCd AND mr.wVehicle = 'HELI' AND luTo.wType = 'HELICOPTER_ROUTE_LOCATION';
 
 		SELECT
             heli.wBookingRid,
@@ -913,21 +921,21 @@ BEGIN
 			wRouteTitle = CASE WHEN heli.wIsCharteredFlight = 'Y' THEN hr.wRouteTitle ELSE pr.wRouteTitle END,
 			wCustomer = CASE WHEN heli.wIsCharteredFlight = 'Y' THEN
 				STUFF((SELECT CONCAT(', ', p.wCName)
-						FROM CRM.dbo.ePassengerDetails AS spd
+						FROM CRM.dbo.ePassengerDetails AS spd WITH(NOLOCK)
 						INNER JOIN CRM.dbo.mPerson AS p ON p.RowID = spd.wPersonRid AND spd.wBookingRid = heli.wBookingRid AND spd.wStatus = 'A'
 						FOR XML PATH('')), 1, 2, N'') ELSE rp.wCName END,
 			wBookingStatus = CASE WHEN heli.wIsCharteredFlight = 'Y' THEN heli.wBookingStatus ELSE rpd.wPassengerBookingStatus END,
 			wReqDeptCodeCRM = dep.wDeptCode_CRM,
 			wReqUserName = usr.wCName
 		INTO #tHeliResult
-		FROM CRM.dbo.eBookingHeli AS heli
-		INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = heli.wBookingRid
-		LEFT JOIN CRM.dbo.ePassengerDetails AS rpd ON heli.wIsCharteredFlight != 'Y' AND rpd.wBookingRid = heli.wBookingRid --非包機，才有可能小單消費
-		LEFT JOIN CRM.dbo.mPerson AS rp ON rp.RowID = rpd.wPersonRid
+		FROM CRM.dbo.eBookingHeli AS heli WITH(NOLOCK)
+		INNER JOIN CRM.dbo.eBooking AS eb WITH(NOLOCK) ON eb.RowID = heli.wBookingRid
+		LEFT JOIN CRM.dbo.ePassengerDetails AS rpd WITH(NOLOCK) ON heli.wIsCharteredFlight != 'Y' AND rpd.wBookingRid = heli.wBookingRid --非包機，才有可能小單消費
+		LEFT JOIN CRM.dbo.mPerson AS rp WITH(NOLOCK) ON rp.RowID = rpd.wPersonRid
 		LEFT JOIN #tHeliRoute AS hr ON hr.RowID = heli.wRouteRid	-- 大單航線
 		LEFT JOIN #tHeliRoute AS pr ON pr.RowID = rpd.wRouteRid	-- 小單航線
-		LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
-		LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
+		LEFT JOIN RollsMary.dbo.mDepartment AS dep WITH(NOLOCK) ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+		LEFT JOIN RollsMary.dbo.mUsr AS usr WITH(NOLOCK) ON usr.RowID = eb.wReqUserRid
 		WHERE (CASE WHEN heli.wIsCharteredFlight = 'Y' THEN heli.wBookingStatus ELSE rpd.wPassengerBookingStatus END) NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND heli.wDepartDt BETWEEN @pFmDate AND @pToDate
 
 		;WITH cteHeliRtnLst AS (
@@ -942,7 +950,7 @@ BEGIN
 				wRouteTitle AS wLocationName,
 				'MFM' AS wRegion,
 				CONCAT(N'客人：', STUFF((SELECT CONCAT(', ', shr.wCustomer)
-											   FROM #tHeliResult AS shr
+											   FROM #tHeliResult AS shr WITH(NOLOCK)
 											   WHERE shr.wBookingStatus = rhr.wBookingStatus
 												   AND shr.wDateTime = rhr.wDateTime
 												   AND shr.wRouteTitle = rhr.wRouteTitle
@@ -953,7 +961,7 @@ BEGIN
 											    ,CHAR(10),N'要求同事:',IIF(wReqUserName='','',wReqDeptCodeCRM+'-'+wReqUserName)     --#17904 Feature: API:aipsuncrm/V1/GetAgentScheduleByDate  所有Booking的remark加入“要求同事”
 											   ) AS wRemark,
 				CASE WHEN wBookingStatus = 'P' THEN N'未確認' ELSE N'已確認' END AS wStatus
-			FROM #tHeliResult AS rhr
+			FROM #tHeliResult AS rhr WITH(NOLOCK)
 			GROUP BY wIsCharteredFlight, wBookingStatus, wDateTime, wRouteTitle,wReqDeptCodeCRM,wReqUserName
 		)
 		INSERT INTO #sRtnTable (
@@ -982,11 +990,11 @@ BEGIN
 			chrl.wRegion,
 		    ISNULL(et.wTripTitle, N'')
 		FROM cteHeliRtnLst chrl
-		LEFT JOIN dbo.eTripDtl etd
+		LEFT JOIN RollsMary.dbo.eTripDtl etd WITH(NOLOCK)
 			ON etd.wTableName = 'eBooking'
 				AND chrl.wBookingRid = etd.wTableRid
 				AND etd.wStatus = 'A'
-		LEFT JOIN dbo.eTrip et
+		LEFT JOIN RollsMary.dbo.eTrip et WITH(NOLOCK)
 			ON et.RowID = etd.wTripRid
 
 		IF OBJECT_ID('tempdb..#tHeliRoute') IS NOT NULL
@@ -1003,7 +1011,7 @@ BEGIN
 		SELECT 
 			elo.RowID, elo.wAgentCodeIn, elo.wEndDate, elo.wServiceTime, elo.wNumPassengers, elo.wPassengerLst, elo.wDomainCd, elo.wStatus
 		INTO #sLimoOrder
-		FROM dbo.eLimoOrder AS elo WITH (NOLOCK) 
+		FROM RollsMary.dbo.eLimoOrder AS elo WITH (NOLOCK) 
 		WHERE elo.wServiceTime BETWEEN @pFmDate AND @pToDate
 			AND elo.wStatus NOT IN ('CANCELLED','FAILED')
 			AND elo.wAgentCodeIn = @pAgentCodeIn
@@ -1028,7 +1036,7 @@ BEGIN
 			elods.wArrivedSeqNo,
 			'' AS wRoute
 		FROM #sLimoOrder AS elo
-		INNER JOIN eLimoOrderDtl AS elods ON elods.wLimoOrderRid = elo.RowID
+		INNER JOIN RollsMary.dbo.eLimoOrderDtl AS elods ON elods.wLimoOrderRid = elo.RowID
 		Order by RowID, wArrivedSeqNo
 	
 		SELECT @count = count(1) FROM #tempLIMORoute trt
@@ -1040,20 +1048,20 @@ BEGIN
 			AS
 			(
 				-- Anchor member definition
-				SELECT e.RowID, e.wArrivedSeqNo, CONVERT(NVARCHAR(500), e.wCheckpointTitle) as wRoute
-				FROM dbo.#tempLIMORoute AS e
+				SELECT e.RowID, e.wArrivedSeqNo, CONVERT(NVARCHAR(500), e.wCheckpointTitle) AS wRoute
+				FROM #tempLIMORoute AS e
 				WHERE e.wArrivedSeqNo=1
 				UNION ALL
 				---- Recursive member definition
-				SELECT e.RowID, e.wArrivedSeqNo, CONVERT(NVARCHAR(500), CONCAT(lr.wRoute,' > ',e.wCheckpointTitle)) as wRoute
-				FROM dbo.#tempLIMORoute AS e
-				INNER JOIN cteLimoRoute AS lr ON e.RowID=lr.RowID And e.wArrivedSeqNo=lr.wArrivedSeqNo + 1
+				SELECT e.RowID, e.wArrivedSeqNo, CONVERT(NVARCHAR(500), CONCAT(lr.wRoute,' > ',e.wCheckpointTitle)) AS wRoute
+				FROM #tempLIMORoute AS e
+				INNER JOIN cteLimoRoute AS lr ON e.RowID=lr.RowID AND e.wArrivedSeqNo=lr.wArrivedSeqNo + 1
 			)
-			,cteLimoRouteUpdate as (
-				SELECT rn.wRowID, 1 as wArrivedSeqNo, rn.wRoute 
+			,cteLimoRouteUpdate AS (
+				SELECT rn.wRowID, 1 AS wArrivedSeqNo, rn.wRoute 
 				FROM
-					(SELECT (ROW_NUMBER() OVER (PARTITION BY e.RowID ORDER BY e.wArrivedSeqNo DESC)) AS wRowNum, e.ROWID as wRowID, e.wRoute
-					 from cteLimoRoute e) AS rn
+					(SELECT (ROW_NUMBER() OVER (PARTITION BY e.RowID ORDER BY e.wArrivedSeqNo DESC)) AS wRowNum, e.ROWID AS wRowID, e.wRoute
+					 FROM cteLimoRoute e) AS rn
 				WHERE rn.wRowNum=1
 			)
 			UPDATE tlr
@@ -1124,11 +1132,11 @@ BEGIN
 		   ISNULL(et.wTripTitle, N'')
 		FROM #sLimoOrder AS elo
 		INNER JOIN #tempLIMORoute AS elod ON elod.RowID = elo.RowID AND elod.wArrivedSeqNo = 1
-		LEFT JOIN dbo.eTripDtl etd
+		LEFT JOIN RollsMary.dbo.eTripDtl etd
 			ON etd.wTableName = 'eLimoOrder'
 				AND elo.RowID = etd.wTableRid
 				AND etd.wStatus = 'A'
-		LEFT JOIN dbo.eTrip et
+		LEFT JOIN RollsMary.dbo.eTrip et
 			ON et.RowID = etd.wTripRid
 	END
 
@@ -1154,8 +1162,8 @@ BEGIN
 			FROM CRM.dbo.eBookingFerry AS bf
 			INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = bf.wBookingRid
 			LEFT JOIN #tFerryRoute AS fr ON fr.RowID = bf.wRouteRid
-			LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
-		    LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
+			LEFT JOIN RollsMary.dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+		    LEFT JOIN RollsMary.dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 			WHERE bf.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND bf.wDepartDt BETWEEN @pFmDate AND @pToDate
 		), cteFerryRtnLst AS (
 			SELECT 'BOOKING' AS wCategoryType,
@@ -1201,11 +1209,11 @@ BEGIN
 			cfrl.wRegion,			
 		    ISNULL(et.wTripTitle, N'')
 		FROM cteFerryRtnLst cfrl
-		LEFT JOIN dbo.eTripDtl etd
+		LEFT JOIN RollsMary.dbo.eTripDtl etd
 			ON etd.wTableName = 'eBooking'
 				AND cfrl.wBookingRid = etd.wTableRid
 				AND etd.wStatus = 'A'
-		LEFT JOIN dbo.eTrip et
+		LEFT JOIN RollsMary.dbo.eTrip et
 			ON et.RowID = etd.wTripRid
 
 		IF OBJECT_ID('tempdb..#tFerryRoute') IS NOT NULL
@@ -1228,8 +1236,8 @@ BEGIN
 			FROM CRM.dbo.eBookingRestaurant AS br
 			INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = br.wBookingRid
 			LEFT JOIN CRM.dbo.mRestaurant AS r ON r.RowID = br.wRestaurantRid
-			LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
-            LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
+			LEFT JOIN RollsMary.dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+            LEFT JOIN RollsMary.dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 			WHERE br.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND br.wBookingDt BETWEEN @pFmDate AND @pToDate
 		), cteRestaurantRtnlst AS (
 			SELECT 
@@ -1275,11 +1283,11 @@ BEGIN
 			crrl.wRegion,
 		    ISNULL(et.wTripTitle, N'')
 		FROM cteRestaurantRtnlst crrl
-		LEFT JOIN dbo.eTripDtl etd
+		LEFT JOIN RollsMary.dbo.eTripDtl etd
 			ON etd.wTableName = 'eBooking'
 				AND crrl.wBookingRid = etd.wTableRid
 				AND etd.wStatus = 'A'
-		LEFT JOIN dbo.eTrip et
+		LEFT JOIN RollsMary.dbo.eTrip et
 			ON et.RowID = etd.wTripRid
 
 	END;
@@ -1302,8 +1310,8 @@ BEGIN
 			LEFT JOIN CRM.dbo.mPerson AS p ON p.RowID = pd.wPersonRid
 			LEFT JOIN CRM.dbo.mAirport AS da ON da.RowID =ci.wDepartAirport
 			LEFT JOIN CRM.dbo.mAirport AS aa ON aa.RowID = ci.wDestination
-			LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
-            LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
+			LEFT JOIN RollsMary.dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+            LEFT JOIN RollsMary.dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 			WHERE ci.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND ci.wArrivalTimeToG15nG16 BETWEEN @pFmDate AND @pToDate
 		), cteCheckInRtn AS (
 			SELECT 
@@ -1359,11 +1367,11 @@ BEGIN
 			ccir.wRegion,
 		    ISNULL(et.wTripTitle, N'')
 		FROM cteCheckInRtn ccir
-		LEFT JOIN dbo.eTripDtl etd
+		LEFT JOIN RollsMary.dbo.eTripDtl etd
 			ON etd.wTableName = 'eBooking'
 				AND ccir.wBookingRid = etd.wTableRid
 				AND etd.wStatus = 'A'
-		LEFT JOIN dbo.eTrip et
+		LEFT JOIN RollsMary.dbo.eTrip et
 			ON et.RowID = etd.wTripRid
 
 	END;
@@ -1387,8 +1395,8 @@ BEGIN
 			LEFT JOIN CRM.dbo.mPerson AS p ON p.RowID = pd.wPersonRid
 			LEFT JOIN CRM.dbo.mAirport AS da ON da.RowID = pu.wDepartAirport
 			LEFT JOIN CRM.dbo.mAirport AS aa ON aa.RowID = pu.wDestination
-			LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
-            LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
+			LEFT JOIN RollsMary.dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+            LEFT JOIN RollsMary.dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 			WHERE pu.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND pu.wApplyDt BETWEEN @pFmDate AND @pToDate
 		), ctePickupRtnLst AS (
 			SELECT 'BOOKING' AS wCategoryType,
@@ -1402,7 +1410,7 @@ BEGIN
                 MIN(rpu.wRegion) AS wRegion,
 				CONCAT(N'使用時間：', FORMAT(rpu.wDateTime, 'yyyy-MM-dd HH-mm'),
 								CHAR(10),
-								N'服務：', CASE rpu.wServiceType WHEN 'PU' THEN N'接機' WHEN 'DO' Then N'送機' WHEN 'EC' THEN N'快速通關' ELSE NULL END,
+								N'服務：', CASE rpu.wServiceType WHEN 'PU' THEN N'接機' WHEN 'DO' THEN N'送機' WHEN 'EC' THEN N'快速通關' ELSE NULL END,
 								N'客人：', STUFF((SELECT CONCAT(', ', spu.wCustomer)
 												FROM tPickupResult AS spu
 												WHERE spu.wBookingStatus = rpu.wBookingStatus
@@ -1446,11 +1454,11 @@ BEGIN
 			cprl.wRegion,
 		     ISNULL(et.wTripTitle, N'')
 		FROM ctePickupRtnLst cprl
-		LEFT JOIN dbo.eTripDtl etd
+		LEFT JOIN RollsMary.dbo.eTripDtl etd
 			ON etd.wTableName = 'eBooking'
 				AND cprl.wBookingRid = etd.wTableRid
 				AND etd.wStatus = 'A'
-		LEFT JOIN dbo.eTrip et
+		LEFT JOIN RollsMary.dbo.eTrip et
 			ON et.RowID = etd.wTripRid
 
 	END;
@@ -1470,8 +1478,8 @@ BEGIN
 			FROM CRM.dbo.eBookingLeading AS lead
 			INNER JOIN CRM.dbo.eBooking AS eb ON eb.RowID = lead.wBookingRid AND lead.wStatus = 'A' AND lead.wStartDt != '0001-01-01' 
 			LEFT JOIN CRM.dbo.mLookUp AS region ON region.wLangCd = 'zh-TW' AND region.wType = 'REGION' AND region.wCode = lead.wRegion
-			LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
-            LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
+			LEFT JOIN RollsMary.dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+            LEFT JOIN RollsMary.dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 			WHERE lead.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND lead.wStartDt BETWEEN @pFmDate AND @pToDate
 		), cteLeadRtnLst AS (
 			SELECT 'BOOKING' AS wCategoryType,
@@ -1503,7 +1511,7 @@ BEGIN
 			wRegionLstStr,
 			wTripTitle
 			)
-		select 
+		SELECT 
 			clrl.wCategoryType,
 			clrl.wCategoryDetailType,
 			clrl.wDate,
@@ -1516,11 +1524,11 @@ BEGIN
 			clrl.wRegion,
 		    ISNULL(et.wTripTitle, N'')
 		FROM cteLeadRtnLst clrl
-		LEFT JOIN dbo.eTripDtl etd
+		LEFT JOIN RollsMary.dbo.eTripDtl etd
 			ON etd.wTableName = 'eBooking'
 				AND clrl.wBookingRid = etd.wTableRid
 				AND etd.wStatus = 'A'
-		LEFT JOIN dbo.eTrip et
+		LEFT JOIN RollsMary.dbo.eTrip et
 			ON et.RowID = etd.wTripRid
 
 	END;
@@ -1581,7 +1589,7 @@ BEGIN
 			wRegionLstStr,
 			wTripTitle
 			)
-		select 
+		SELECT 
 			clrl.wCategoryType,
 			clrl.wCategoryDetailType,
 			clrl.wDate,
@@ -1594,11 +1602,11 @@ BEGIN
 			clrl.wRegion,
 		    ISNULL(et.wTripTitle, N'')
 		FROM cteShowRtnLst clrl
-		LEFT JOIN dbo.eTripDtl etd
+		LEFT JOIN RollsMary.dbo.eTripDtl etd
 			ON etd.wTableName = 'eBooking'
 				AND clrl.wBookingRid = etd.wTableRid
 				AND etd.wStatus = 'A'
-		LEFT JOIN dbo.eTrip et
+		LEFT JOIN RollsMary.dbo.eTrip et
 			ON et.RowID = etd.wTripRid
 
 	END;
@@ -1622,8 +1630,8 @@ BEGIN
 			LEFT JOIN CRM.dbo.mLookUp AS region ON region.wLangCd = 'zh-TW' AND region.wType = 'REGION' AND region.wCode = tg.wRegion
 			LEFT JOIN CRM.dbo.ePassengerDetails AS pd ON pd.wBookingRid = tg.wBookingRid
 			LEFT JOIN CRM.dbo.mPerson AS p ON p.RowID = pd.wPersonRid
-			LEFT JOIN dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
-            LEFT JOIN dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
+			LEFT JOIN RollsMary.dbo.mDepartment AS dep  ON eb.wReqDepartment = dep.wCode AND  dep.wIsRealDept = 'Y' AND NULLIF(dep.wUserLineGrp, '') IS NULL AND dep.wActive = 'A'
+            LEFT JOIN RollsMary.dbo.mUsr AS usr ON usr.RowID = eb.wReqUserRid
 			WHERE tg.wBookingStatus NOT IN ('CL', 'UQ', 'RF') AND eb.wReqAgentCodeIn = @pAgentCodeIn AND tg.wStartDt BETWEEN @pFmDate AND @pToDate
 		), cteTourRtnLst AS (
 			SELECT 
@@ -1681,11 +1689,11 @@ BEGIN
 			ctrl.wRegion,
 		    ISNULL(et.wTripTitle, N'')
 		FROM cteTourRtnLst ctrl
-		LEFT JOIN dbo.eTripDtl etd
+		LEFT JOIN RollsMary.dbo.eTripDtl etd
 			ON etd.wTableName = 'eBooking'
 				AND ctrl.wBookingRid = etd.wTableRid
 				AND etd.wStatus = 'A'
-		LEFT JOIN dbo.eTrip et
+		LEFT JOIN RollsMary.dbo.eTrip et
 			ON et.RowID = etd.wTripRid
 	END;
 
@@ -1695,7 +1703,7 @@ BEGIN
 			SELECT DISTINCT
 				wDeptCode = wCode,
 				wDeptName = wCName
-			FROM dbo.mDepartment
+			FROM RollsMary.dbo.mDepartment
 			WHERE wIsRealDept = 'Y' AND NULLIF(wUserLineGrp, '') IS NULL AND wActive = 'A'
 		),
 		tContactResult AS (
@@ -1712,7 +1720,7 @@ BEGIN
 										   FROM (
 												SELECT DISTINCT u.wCName
 												FROM CRM.dbo.eContactTranUsr AS ctu
-												LEFT JOIN dbo.mUsr AS u ON u.RowID = ctu.wUsrRid
+												LEFT JOIN RollsMary.dbo.mUsr AS u ON u.RowID = ctu.wUsrRid
 												WHERE ctu.wContactTranRid  = ct.RowID
 										   ) AS ctu
 										   FOR XML PATH('')), 1, 2, N''),
@@ -1930,7 +1938,15 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sCustWinLossRemarkLeave') IS NOT NULL
         DROP TABLE #sCustWinLossRemarkLeave;
+		
+
 END
+
+
+
+
+
+
 
 
 

@@ -40,20 +40,15 @@ AS
 			Ratio DECIMAL(18,4)
 		);
 
-		----------------------------------------------------------------------------------
-		--pls check [SUNERP].[spq].[SetTelebetWalletTran_CalcRemainAmount_ByRowID] when you update @RatioList 's  value
 		INSERT INTO @RatioList ( CurrCode, Ratio )
 		VALUES ('CNY', 0),
 			   ('CNY', 50.0000),
 			   ('CNY', 85.0000), --2018-08-02 好E投  代理佣金(18年8月1日起) CNY 從88-->85,   HKD 從86-->80,
-			   ('CNY', 87.0000),
 			   ('CNY', 88.0000),
 			   ('HKD', 0),
 			   ('HKD', 50.0000),
 			   ('HKD', 80.0000),
-			   ('HKD', 83.0000),
 			   ('HKD', 86.0000);
-		
 
 		CREATE TABLE #sGameHistWinLoss (
 			AdmissionID		BIGINT,

@@ -13,11 +13,12 @@ CREATE PROCEDURE [spq].[GetCRMCommission]
 	*/
 	@pAgentCodeIn AS VARCHAR(14),
 	@pYearMth AS VARCHAR(6)
+	
+
 )
 AS
 BEGIN
 	SET NOCOUNT ON;
-	
 	--佣金比例
 	WITH cteAllSettleItemSet AS (
 		 SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wPlayType, wChipCode, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 

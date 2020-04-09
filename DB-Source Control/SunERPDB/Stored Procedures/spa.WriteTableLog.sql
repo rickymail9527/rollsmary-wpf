@@ -33,7 +33,7 @@ Begin Try
 	-----------------------------------------------------------------------------------------------------------	
 	-- Insert statements for procedure here   
     SET @sSql = 
-    	'INSERT INTO ' + @sDbName + '_Log.dbo.TableLog (CompNo, CageCodeIn, AgentCodeIn, TableRowNo, TableName, ContentOld, ContentNew, Operation, UpdBy, UpdDT) 
+    	'INSERT INTO ' + @sDbName + '_SyncLog.dbo.TableLog (CompNo, CageCodeIn, AgentCodeIn, TableRowNo, TableName, ContentOld, ContentNew, Operation, UpdBy, UpdDT) 
     	VALUES (' + 
         	CAST (ISNULL(@pCompNo, 0) AS VARCHAR(100)) + ', ' +
             '''' + ISNULL(@pCageCodeIn,'') + ''', ' +

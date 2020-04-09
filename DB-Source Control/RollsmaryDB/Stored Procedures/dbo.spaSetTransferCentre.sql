@@ -638,7 +638,7 @@ BEGIN
 			 INNER JOIN eIOUTran eIou ON tdd.wRefNo = eIou.wRefNo
 		WHERE tdd.wTransferType = 'IOU' 	
 			AND eIou.wStatus='O'
-			AND eIou.wTranType IN ('CIO','IO','SO','PO')
+			AND eIou.wTranType IN ('CIO','IO','SO')
 			AND	tdd.wTransferTranType = 'TO';
 
 	--IOU Dtl (還單)
@@ -648,7 +648,7 @@ BEGIN
 			 INNER JOIN eIOUTran eIou ON tdd.wRefNo = eIou.wRefNo
 		WHERE tdd.wTransferType = 'IOU' 
 			AND eIou.wStatus='O'
-			AND eIou.wTranType IN ('CIO','IO','SO','PO')
+			AND eIou.wTranType IN ('CIO','IO','SO')
 			AND	tdd.wTransferTranType = 'TO';
 
 	--SPIOU (還單)
@@ -1420,7 +1420,7 @@ BEGIN
 	BEGIN
 		IF((SELECT SUM(CASE WHEN tdd.wAmount + IOU.wTotSetAmt > IOU.wAmount THEN 1 ELSE 0 END)
 				FROM #sTransferModelDtl tdd
-					INNER JOIN eIOUTran IOU ON tdd.wRefNo = IOU.wRefNo AND IOU.wStatus='O' AND IOU.wTranType IN ('CIO','IO','SO','PO')
+					INNER JOIN eIOUTran IOU ON tdd.wRefNo = IOU.wRefNo AND IOU.wStatus='O' AND IOU.wTranType IN ('CIO','IO','SO')
 				WHERE wTransferTranType = 'IOU' 
 					 AND tdd.wTransferTranType = 'TO') > 0)
 		BEGIN

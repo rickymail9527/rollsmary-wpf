@@ -17,9 +17,9 @@ CREATE TABLE [dbo].[eSettleTranPokerComm]
 [wCurDateTime] [datetime2] NULL,
 [wUpdBy] [bigint] NULL,
 [wUpdDt] [datetime2] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eSettleTranPokerComm] ADD CONSTRAINT [PK_eSettleTranPokerComm] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSettleTranPokerComm] ADD CONSTRAINT [PK_eSettleTranPokerComm] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_SettleTranPokerComm01] ON [dbo].[eSettleTranPokerComm] ([wYearMth]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

@@ -10,7 +10,5 @@ CREATE TABLE [dbo].[CreditControlContactDtl]
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_CreditControlContactDtl_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
 ) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[CreditControlContactDtl] ADD CONSTRAINT [PK__CreditCo__FFEE7451F9A7F562] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'訴訟/資產', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlContactDtl', 'COLUMN', N'RecType'
+ALTER TABLE [dbo].[CreditControlContactDtl] ADD CONSTRAINT [PK__CreditCo__FFEE7451E0BBABC2] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

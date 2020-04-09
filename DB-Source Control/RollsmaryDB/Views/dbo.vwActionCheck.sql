@@ -3,13 +3,11 @@ GO
 SET ANSI_NULLS ON
 GO
 
-CREATE VIEW [dbo].[vwActionCheck]
+CREATE View [dbo].[vwActionCheck]
 AS
 SELECT     RowID AS wRowID, wCompNo, wCageCodeIn, wUsrId, wActionCode, wLineGrp, wUpdDt
 FROM         dbo.mUsr
 WHERE     (wStatus = 'ACTIVE')
-
-
 
 GO
 EXEC sp_addextendedproperty N'MS_DiagramPane1', N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]

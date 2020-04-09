@@ -39,17 +39,17 @@ BEGIN
                        wType,
                        wPointPeriod )
    VALUES ( 'mac',  -- wRegionGrp - varchar(15)
-            N'澳門', -- wGroupName - nvarchar(30)
+            N'韓國仁川', -- wGroupName - nvarchar(30)
             'SHARE',  -- wType - varchar(10)
-            10    -- wPointPeriod - int
+            1    -- wPointPeriod - int
        ),( 'mac',  -- wRegionGrp - varchar(15)
-            N'澳門', -- wGroupName - nvarchar(30)
+            N'永利1', -- wGroupName - nvarchar(30)
             'NOSHARE',  -- wType - varchar(10)
-            10    -- wPointPeriod - int
+            999    -- wPointPeriod - int
        ),( 'ph',  -- wRegionGrp - varchar(15)
-            N'菲律賓', -- wGroupName - nvarchar(30)
-            '',  -- wType - varchar(10)
-            50    -- wPointPeriod - int
+            N'新葡京', -- wGroupName - nvarchar(30)
+            'SHARE',  -- wType - varchar(10)
+            2    -- wPointPeriod - int
        )
 
 

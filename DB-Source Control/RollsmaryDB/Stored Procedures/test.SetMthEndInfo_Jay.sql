@@ -1353,6 +1353,9 @@ BEGIN
 		wCurrCode varchar(3)
     );
 
+	DECLARE @vLoopPointComm AS [dbo].[tMthEndLoopPointComm];
+	DECLARE @vLoopExpDtl AS [dbo].[tMthEndLoopExpDtl];
+
 	CREATE TABLE #sGuidAgent
 	(
 		wGuid BIGINT,
@@ -1491,6 +1494,21 @@ BEGIN
 	(
 		wAgentCodeIn VARCHAR(14),
 		wPointType VARCHAR(20)
+	)
+
+	CREATE TABLE #sPokerAgentCommDtl (
+		CompNo INT,
+		PokerDate DATE,
+		CurrCode VARCHAR(3),
+		AgentCodeIn VARCHAR(14),
+		UpLvlAgentCodeIn VARCHAR(14),
+		TotalCashAmt NUMERIC(18,4),
+		TotalIOUAmt NUMERIC(18,4),
+		TotalCashCommAmt NUMERIC(18,4),
+		TotalIOUCommAmt NUMERIC(18,4),
+		CashCommRate NUMERIC(12,6),
+		IOUCommRate NUMERIC(12,6),
+		IOURefNo VARCHAR(15)
 	)
 
 	--------------------------------------------------------------------------------------	
@@ -1667,7 +1685,6 @@ BEGIN
 	--------------------------------------------------------------------------------------
 	Declare @sTryRunDeveloperTestMode varchar(1) = 'Y'
 	-- set to Y when testing the TryRun when develop (for code testing) 
-	SET @sTryRunDeveloperTestMode = 'N'
 	
 	IF @sTryRunDeveloperTestMode = 'Y'
 	BEGIN 
@@ -1725,6 +1742,7 @@ BEGIN
 	DECLARE @sSpecialFreeFromDate DATE 
 	DECLARE @sSpecialFreeToDate DATE
 	DECLARE @sSpecialFreeLastDate DATE = '2019-02-20'
+	DECLARE @sIsTryRun VARCHAR(1) = IIF(@pTryRunMode = '0', 'N', 'Y')
 	
 	SELECT @sSpecialFreeFromDate = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'SPECIAL_FREE_PENALTY_START_DATE'
 	SELECT @sSpecialFreeToDate = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'SPECIAL_FREE_PENALTY_END_DATE'
@@ -2930,6 +2948,31 @@ BEGIN
 --select getdate(), 7
 --SELECT * from #sRateList Order by wAgentCodeIn, wCompNo;goto spReturn;
 /********************/
+---------------------------------------------------------------------------------	
+	-- Get Commission of Poker
+    Insert into #sPokerAgentCommDtl
+    (
+        CompNo,
+        PokerDate,
+        CurrCode,
+        AgentCodeIn,
+        UpLvlAgentCodeIn,
+        TotalCashAmt,
+        TotalIOUAmt,
+        TotalCashCommAmt,
+        TotalIOUCommAmt,
+        CashCommRate,
+        IOUCommRate,
+        IOURefNo
+    )
+	EXEC SUNERP.spa.SetProccessSettleTranPokerComm 
+											@pMainCompNo = 99,             -- int
+                                            @pYearMth = @pYearMth,               -- varchar(6)
+                                            @pAgentCodeIn = @pAgentCodeIn,           -- varchar(14)
+                                            @pReturnResultSet = 'Y',       -- char(1)
+                                            @pIsTryRun = @sIsTryRun,              -- char(1)
+                                            @pErrCode = @pErrCode OUTPUT, -- int
+                                            @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 
 	IF @sTryRunDeveloperTestMode = 'Y'
 	BEGIN 
@@ -4442,23 +4485,26 @@ BEGIN
 							ertd.wSettleInstantRefNo = ''
 							AND ert.wShowType = 'B'
 							)
-						) THEN 'Y' ELSE 'N' END
+						OR (
+							(ebpt.wIsSecretPlay = 'N' OR (ebpt.wIsSecretPlay = 'Y' AND ertd.wSettleInstantRefNo <> ''))
+							AND ert.wShowType = 'BE'
+							)
+						) THEN 'Y' ELSE 'N' END AS wIsUpLvInstant
 		FROM dbo.eSettleInstantLog esil
 		INNER JOIN dbo.eBPlayTranSettle ebpts
 			ON esil.wSettleTranNo = ebpts.wSettleInstantTranNo
+		INNER JOIN dbo.eBPlayTran ebpt
+			ON ebpt.wRefNo = ebpts.wRefNo
 		INNER JOIN dbo.eRollTranDtl ertd
 			ON ertd.wSettleInstantTranNo = ebpts.wSettleInstantTranNo
-			AND esil.wAgentCodeIn <> ertd.wAgentCodeIn
-		INNER JOIN dbo.eRollTranDtl ertd2
-			ON ertd2.wSettleInstantTranNo = ebpts.wSettleInstantTranNo
-			AND esil.wAgentCodeIn = ertd2.wAgentCodeIn
+			AND esil.wAgentCodeIn <> ertd.wAgentCodeIn		
 		INNER JOIN dbo.eRollTran ert
-			ON ert.wTranNo = ertd2.wTranNo
-			and wRefNoBPlay = ebpts.wRefNo 
-		WHERE ebpts.wRollTranYearMth = @sYear + @sMonth
+			ON wRefNoBPlay = ebpts.wRefNo 
+		WHERE ebpts.wRollTranYearMth = '201907'
 			AND esil.wPage = 'SetSettleInstantV3'
 			AND esil.wSettleTranNo <> ''
-			AND ert.wShowType IN ('B', 'BX')
+			AND ert.wShowType IN ('B', 'BX', 'BE')
+			AND ebpts.wRefNo <> 'BTA273524'
 	END
 
 	;WITH cteLvlMthComm AS (
@@ -5210,6 +5256,60 @@ BEGIN
 	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
 	SET @sLogTraceTime = @sLogTraceTime +N' Prepare 好E投 有佔成數 (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 	
+
+	---
+	---------------------------------------------
+	-- Poker Commission
+	---------------------------------------------
+	INSERT INTO #sCommListDtl (
+		wCompNo, wCageCodeIn, wAgentCodeIn, wDnAgentCodeIn, wRollTypeCode, 
+		wTableType, wPlayType, wChipCode, wCurr, wCustType, wCurrCodeLocal, 
+		wFxRateCurrToLocal, wFxRateDivideCurrToLocal, 
+		wCommRate, wDrinkRate, wRollingOrg, wCommOrg, wDrinkShareOrg, wDrinkNonShareOrg, 
+		wRolling, 
+		wComm, 
+		wDrinkShare, wDrinkNonShare , wDrinkGrp, wIsBonus, wBonusType, 
+		wCondition, wRollTranNo, wSettleCurrCode, wFxRateCurrToHKD, wFxRateDivideCurrToHKD, wFxRateLocalToHKD_Exp, 
+		wCommDeductPriority, wIsLocalCapital, wShowType, wIsTelbRolling, wIsSCGunner, wPointSettleType, wIsRewards, 
+		wCommSettleCurrCode,
+		wCommSettle, 
+		wCommRate_IOUSpecial, wRollingOrg_IOUSpecial, wRollingOrg_HoldIOUSpecial, wRolling_IOUSpecial, wRolling_HoldIOUSpecial,
+		wCommOrg_IOUSpecial, wCommOrg_HoldIOUSpecial, wComm_IOUSpecial, wComm_HoldIOUSpecial,
+		wRollingOrg_ExpireIOUSpecial, wRolling_ExpireIOUSpecial, wCommOrg_ExpireIOUSpecial, wCommOrg_BFIOUSpecial,
+		wComm_ExpireIOUSpecial, wComm_BFIOUSpecial
+	)
+	SELECT 
+		spacd.CompNo, CONCAT(CAST(spacd.CompNo AS VARCHAR(2)), '00000001'), spacd.UpLvlAgentCodeIn, spacd.AgentCodeIn, IIF(spacd.TotalCashCommAmt > 0, 'C', 'I'),
+		'', '', 'HKD', spacd.CurrCode, '', '',
+		CASE WHEN spacd.CurrCode!=ccc.wCurrCode THEN cu.wFxRateDaily ELSE cu.wFxRate END,
+		CASE WHEN spacd.CurrCode!=ccc.wCurrCode THEN cu.wFxRateDivideDaily ELSE cu.wFxRateDivide END, 
+		0, 0, 0, IIF(spacd.TotalCashCommAmt > 0, spacd.TotalCashCommAmt, spacd.TotalIOUCommAmt), 0, 0,
+		0,
+		(IIF(spacd.TotalCashCommAmt > 0, spacd.TotalCashCommAmt, spacd.TotalIOUCommAmt) 
+		* (CASE WHEN spacd.CurrCode!=ccc.wCurrCode THEN cu.wFxRateDaily ELSE cu.wFxRate END) 
+		/ (CASE WHEN spacd.CurrCode!=ccc.wCurrCode THEN cu.wFxRateDivideDaily ELSE cu.wFxRateDivide END)), 
+		0, 0, slcl.wDrinkGrp, 'N', '',
+		'', '', NULL, NULL, NULL, NULL, 
+		1, '', '', 'N', 'N', '', 'N', 
+		spacd.CurrCode,
+		(IIF(spacd.TotalCashCommAmt > 0, spacd.TotalCashCommAmt, spacd.TotalIOUCommAmt)
+		* (CASE WHEN spacd.CurrCode!=ccc.wCurrCode THEN cu.wFxRateDaily ELSE cu.wFxRate END) 
+		/ (CASE WHEN spacd.CurrCode!=ccc.wCurrCode THEN cu.wFxRateDivideDaily ELSE cu.wFxRateDivide END)),
+		0, 0, 0, 0, 0, 
+		0, 0, 0, 0,
+		0, 0, 0, 0,
+		0, 0
+	FROM #sPokerAgentCommDtl spacd
+	INNER JOIN dbo.mCompany slcl
+		ON spacd.CompNo = slcl.wCompNo
+	LEFT JOIN #sCompCurrCode ccc
+		ON ccc.wCompNo = spacd.CompNo
+	LEFT JOIN #sCurrList cu
+		ON cu.wTableType = ''
+			AND cu.wCurr = spacd.CurrCode
+			AND cu.wToCurr = ccc.wCurrCode
+	WHERE (spacd.TotalCashCommAmt <> 0 OR spacd.TotalIOUCommAmt <> 0)
+	AND (spacd.UpLvlAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '') 
 	---------------------------------------------------------------------------------
 	-- Find Settle List which is settle at HKD
 	---------------------------------------------------------------------------------
@@ -5294,8 +5394,7 @@ BEGIN
 		From #sCommListDtl cd
 			LEFT JOIN #sLocCompList lc ON cd.wCompNo = lc.wCompNo AND lc.wCageCodeIn = cd.wCageCodeIn
 			Left Join #sAgentSettleAtMacauList s on s.wAgentCodeIn = cd.wDnAgentCodeIn AND lc.wLocationGrp = s.wLocationGrp
-			LEFT JOIN #sCompCurrCode ccc ON ccc.wCompNo = cd.wCompNo
-			Left Join #sCurrList cug on cug.wCurr=ccc.wCurrCode And cug.wToCurr=cd.wSettleCurrCode
+			Left Join #sCurrList cug on cug.wCurr=cd.wCurr And cug.wToCurr=cd.wSettleCurrCode
 		Where cd.wSettleCurrCode='HKD' And s.wAgentCodeIn is null
 
 	------------------------------------------------------
@@ -5773,6 +5872,18 @@ BEGIN
 		From #sPointSummaryList p
 			inner join #sSettleSet s on s.wCompNo = p.wCompNo AND s.wCageCodeIn = p.wCageCodeIn And p.wAgentCodeIn = s.wAgentCodeIn
 		Where s.wAgentCodeIn !='' And p.wType In ('FREE_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT', 'CUR_WYNN_NONSHARE_PT')
+		
+	--- if wType = 'CURRENT_POINT', DrinkGrp = 1, need update defauld CurMonth+1
+	UPDATE spsl
+	SET wExpirePeriod = Convert(varchar(6), DATEADD(month, 1, CONVERT(datetime, @sYear+@sMonth+'01')), 112)
+	--SELECT * 
+	FROM #sPointSummaryList spsl
+	INNER JOIN #sLocCompList slcl
+		ON slcl.wCompNo = spsl.wCompNo
+		AND slcl.wCageCodeIn = spsl.wCageCodeIn
+	WHERE spsl.wType = 'CURRENT_POINT'
+		AND slcl.wDrinkGrp = 1
+		AND isnull(spsl.wExpirePeriod,'')=''
 
 	---	Apply Default Setting which have no individual Setting (for free Expense, Current Drink)
 	Update p Set wExpirePeriod = Convert(varchar(6), DATEADD(month, 
@@ -5830,8 +5941,8 @@ BEGIN
 		Where wType='CUR_EXP' And wFreeExp='N' And wExpGroup = 'UO' And (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0
 		Group by wAgentCodeIn, wDrinkGrp, wLocationGrp
 	)		
-	INSERT INTO [mem].[MthEndLoopPointComm](SPID, wRowID ,wRID,wAgentCodeIn,wLocationGrp,	wDrinkGrp, wPointShare, wPointNonShare)
-	SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY wRid),b.wRID, b.wAgentCodeIn,b.wLocationGrp, b.wDrinkGrp , (b.wExpShare - b.wExpShareSettle), 
+	INSERT INTO @vLoopPointComm(wRowID ,wRID,wAgentCodeIn,wLocationGrp,	wDrinkGrp, wPointShare, wPointNonShare)
+	SELECT ROW_NUMBER() OVER(ORDER BY wRid),b.wRID, b.wAgentCodeIn,b.wLocationGrp, b.wDrinkGrp , (b.wExpShare - b.wExpShareSettle), 
 			(b.wExpNonShare - b.wExpNonShareSettle)
 		From #sExpSummaryList b 
 			inner join cteExp e on e.wAgentCodeIn = b.wAgentCodeIn And e.wDrinkGrp = b.wDrinkGrp AND b.wLocationGrp = e.wLocationGrp
@@ -5839,23 +5950,23 @@ BEGIN
 
 	/* Trace Time */
 	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
-	SET @sLogTraceTime = @sLogTraceTime +N' Process Step 3- [mem].[MthEndLoopPointComm] (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+	SET @sLogTraceTime = @sLogTraceTime +N' Process Step 3- @vLoopPointComm (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 				
-	SELECT @sLoopPointCommCount =  COUNT(1) FROM [mem].[MthEndLoopPointComm]
+	SELECT @sLoopPointCommCount =  COUNT(1) FROM @vLoopPointComm
 	SET @sLoopPointCommStart = 1
 	SET @sLoopExpDtlCount = 0
 	SET @sLoopExpDtlStart = 1
 	WHILE @sLoopPointCommStart <= @sLoopPointCommCount 
 	BEGIN
 		SELECT @sGExpRid = wRID,  @sGExpAgentCodeIn = wAgentCodeIn, 
-				@sGExpShare = wPointShare, @sGExpNonShare = wPointNonShare, @sGExpDrinkGrp = wDrinkGrp ,@sGExpLocationGrp = wLocationGrp FROM [mem].[MthEndLoopPointComm] WHERE wRowID = @sLoopPointCommStart
+				@sGExpShare = wPointShare, @sGExpNonShare = wPointNonShare, @sGExpDrinkGrp = wDrinkGrp ,@sGExpLocationGrp = wLocationGrp FROM @vLoopPointComm WHERE wRowID = @sLoopPointCommStart
 
 		Set @sGExpShareRemain = @sGExpShare * -1;
 		Set @sGExpNonShareRemain = @sGExpNonShare * -1;
 		-----
-		TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
-		INSERT INTO [mem].[MthEndLoopExpDtl](SPID, wRowID ,wRID,wExpShare ,wExpNonShare,wDrinkGrp)
-			SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY wRid), wRID, (wExpShare - wExpShareSettle), 
+		DELETE FROM @vLoopExpDtl
+		INSERT INTO @vLoopExpDtl(wRowID ,wRID,wExpShare ,wExpNonShare,wDrinkGrp)
+			SELECT ROW_NUMBER() OVER(ORDER BY wRid), wRID, (wExpShare - wExpShareSettle), 
 					(wExpNonShare - wExpNonShareSettle), e.wDrinkGrp 
 				From #sExpSummaryList e
 				Where e.wAgentCodeIn = @sGExpAgentCodeIn And e.wDrinkGrp = @sGExpDrinkGrp 
@@ -5864,10 +5975,10 @@ BEGIN
 					  And (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0 		
 		-----
 		SET @sLoopExpDtlStart = 1
-		SELECT @sLoopExpDtlCount = COUNT(1) FROM [mem].[MthEndLoopExpDtl]
+		SELECT @sLoopExpDtlCount = COUNT(1) FROM @vLoopExpDtl
 		WHILE @sLoopExpDtlStart <= @sLoopExpDtlCount 
 		BEGIN				
-			SELECT @sExpRid = wRID, @sExpShare = wExpShare, @sExpNonShare = wExpNonShare, @sExpDrinkGrp = wDrinkGrp FROM [mem].[MthEndLoopExpDtl] WHERE wRowID = @sLoopExpDtlStart
+			SELECT @sExpRid = wRID, @sExpShare = wExpShare, @sExpNonShare = wExpNonShare, @sExpDrinkGrp = wDrinkGrp FROM @vLoopExpDtl WHERE wRowID = @sLoopExpDtlStart
 			IF (@sGExpShareRemain + @sGExpNonShareRemain = 0) BREAK;
 			IF (@sGExpShareRemain > 0 And @sExpShare > 0) 
 			BEGIN
@@ -5915,8 +6026,8 @@ BEGIN
 	-- Process Free Expense (送Expense)	(Settle use negative value)
 	-- use negative deduct ExpGroup='' (deduct 飛房)
 	---
-	TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
-	TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+	DELETE FROM @vLoopExpDtl
+	DELETE FROM @vLoopPointComm
 	SET @sLoopPointCommCount = 0
 	SET @sLoopPointCommStart = 1
 	SET @sLoopExpDtlCount = 0
@@ -5929,8 +6040,8 @@ BEGIN
 			Where wType='CUR_EXP' And wFreeExp='N' And wExpGroup != 'UO' And (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0
 			Group by wAgentCodeIn, wDrinkGrp,wLocationGrp
 		)		
-		INSERT INTO [mem].[MthEndLoopPointComm](SPID, wRowID ,wRID,wAgentCodeIn,wLocationGrp,	wDrinkGrp ,wPointShare,wPointNonShare)
-		SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY b.wPriority, b.wExpirePeriod),b.wRID, b.wAgentCodeIn,b.wLocationGrp, b.wDrinkGrp , (b.wDrinkShare - b.wDrinkShareSettle), 
+		INSERT INTO @vLoopPointComm(wRowID ,wRID,wAgentCodeIn,wLocationGrp,	wDrinkGrp ,wPointShare,wPointNonShare)
+		SELECT ROW_NUMBER() OVER(ORDER BY b.wPriority, b.wExpirePeriod),b.wRID, b.wAgentCodeIn,b.wLocationGrp, b.wDrinkGrp , (b.wDrinkShare - b.wDrinkShareSettle), 
 				(b.wDrinkNonShare - b.wDrinkNonShareSettle)
 			From #sPointSummaryList b 
 				inner join cteExp e on e.wAgentCodeIn = b.wAgentCodeIn And e.wDrinkGrp = b.wDrinkGrp AND b.wLocationGrp  = e.wLocationGrp
@@ -5939,20 +6050,20 @@ BEGIN
 
 	/* Trace Time */
 	SET @sLogTracePrevTime = @sLogTraceCurTime; SET @sLogTraceCurTime = getdate(); SET @sLogTraceDuration = DATEDIFF(ms, @sLogTracePrevTime, @sLogTraceCurTime) * 0.001;
-	SET @sLogTraceTime = @sLogTraceTime +N' Process Step 4- [mem].[MthEndLoopPointComm] (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
+	SET @sLogTraceTime = @sLogTraceTime +N' Process Step 4- @vLoopPointComm (END) : ' + CAST(convert(varchar(30), @sLogTraceCurTime,121) AS varchar(100)) + ' , Duration (s):' + CAST(@sLogTraceDuration AS VARCHAR(15)) + char(13) + char(10) -- trace time
 			
-	SELECT @sLoopPointCommCount =  COUNT(1) FROM [mem].[MthEndLoopPointComm]
+	SELECT @sLoopPointCommCount =  COUNT(1) FROM @vLoopPointComm
 	SET @sLoopPointCommStart = 1
 	WHILE @sLoopPointCommStart <= @sLoopPointCommCount 
 	BEGIN
 		SELECT	@sGExpRid = wRID,  @sGExpAgentCodeIn = wAgentCodeIn, @sGExpShare = wPointShare, @sGExpNonShare = wPointNonShare, 
-				@sGExpDrinkGrp = wDrinkGrp ,@sGExpLocationGrp = wLocationGrp FROM [mem].[MthEndLoopPointComm] WHERE wRowID = @sLoopPointCommStart
+				@sGExpDrinkGrp = wDrinkGrp ,@sGExpLocationGrp = wLocationGrp FROM @vLoopPointComm WHERE wRowID = @sLoopPointCommStart
 		Set @sGExpShareRemain = @sGExpShare;
 		Set @sGExpNonShareRemain = @sGExpNonShare;
 		-----	
-		TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
-		INSERT INTO [mem].[MthEndLoopExpDtl](SPID, wRowID ,wRID,wExpShare ,wExpNonShare,wDrinkGrp)
-		SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY wRid),wRID, (wExpShare - wExpShareSettle), 
+		DELETE FROM @vLoopExpDtl
+		INSERT INTO @vLoopExpDtl(wRowID ,wRID,wExpShare ,wExpNonShare,wDrinkGrp)
+		SELECT ROW_NUMBER() OVER(ORDER BY wRid),wRID, (wExpShare - wExpShareSettle), 
 				(wExpNonShare - wExpNonShareSettle), e.wDrinkGrp 
 			From #sExpSummaryList e
 			Where wType='CUR_EXP' And wFreeExp='N' And wExpGroup != 'UO' And wAgentCodeIn = @sGExpAgentCodeIn And wDrinkGrp = @sGExpDrinkGrp
@@ -5960,10 +6071,10 @@ BEGIN
 					And (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0 
 		-----				
 		SET @sLoopExpDtlStart = 1
-		SELECT @sLoopExpDtlCount = COUNT(1) FROM [mem].[MthEndLoopExpDtl]
+		SELECT @sLoopExpDtlCount = COUNT(1) FROM @vLoopExpDtl
 		WHILE @sLoopExpDtlStart <= @sLoopExpDtlCount 
 		BEGIN				
-			SELECT @sExpRid = wRID, @sExpShare = wExpShare, @sExpNonShare = wExpNonShare, @sExpDrinkGrp = wDrinkGrp FROM [mem].[MthEndLoopExpDtl] WHERE wRowID = @sLoopExpDtlStart
+			SELECT @sExpRid = wRID, @sExpShare = wExpShare, @sExpNonShare = wExpNonShare, @sExpDrinkGrp = wDrinkGrp FROM @vLoopExpDtl WHERE wRowID = @sLoopExpDtlStart
 			IF (@sGExpShareRemain + @sGExpNonShareRemain = 0) BREAK;
 			IF (@sGExpShareRemain > 0 And @sExpShare > 0) 
 			BEGIN
@@ -6163,11 +6274,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 			WHILE (@sLoopExpTypeStart <= 1 AND @sDeduct_ExpCompareCount > 0)
 			BEGIN
 				----- Commission ---------------------------------------
-				TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+				DELETE FROM @vLoopPointComm
 
 				-----
-				INSERT INTO [mem].[MthEndLoopPointComm] (
-					SPID,
+				INSERT INTO @vLoopPointComm (
 					wRowID,
 					wRID,
 					wAgentCodeIn,
@@ -6179,9 +6289,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					wFxRate,
 					wType
 					)
-				SELECT 
-					@@SPID,
-					ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
+				SELECT ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
 					b.wRID,
 					b.wAgentCodeIn,
 					b.wLocationGrp,
@@ -6209,11 +6317,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 
 				----- Expense ---------------------------------------
 				-- [負積分>前欠消費>本月消費]	
-				TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
+				DELETE FROM @vLoopExpDtl
 
 				-----
-				INSERT INTO [mem].[MthEndLoopExpDtl] (
-					SPID,
+				INSERT INTO @vLoopExpDtl (
 					wRowID,
 					wRID,
 					wAgentCodeIn,
@@ -6229,7 +6336,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					wType,
 					wExpGroup
 					)
-				SELECT @@SPID, ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
+				SELECT ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
 					e.wRID,
 					e.wAgentCodeIn,
 					(e.wExpShare - e.wExpShareSettle) AS wExpShare,
@@ -6259,12 +6366,12 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					e.wRecordRID
 
 				-----
-				SELECT @sLoopExpDtlCount = COUNT(1) FROM [mem].[MthEndLoopExpDtl]
+				SELECT @sLoopExpDtlCount = COUNT(1) FROM @vLoopExpDtl
 
 				--select @sLoopExpTypeStart
 				--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 				--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
-				SELECT @sLoopPointCommCount = COUNT(1) FROM [mem].[MthEndLoopPointComm]
+				SELECT @sLoopPointCommCount = COUNT(1) FROM @vLoopPointComm
 
 				SET @sLoopPointCommStart = 1
 
@@ -6278,14 +6385,14 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						@sCardExp_ExpRatio = wDeductCardExpRatio,
 						@sPointCurrCode = wCurrCode,
 						@sPointType = LTRIM(RTRIM(wType))
-					FROM [mem].[MthEndLoopPointComm]
+					FROM @vLoopPointComm
 					WHERE wRowID = @sLoopPointCommStart
 
 					SET @sPointMixRemain = @sPointMix;
 					-----------------------------------------------------
 					SET @sLoopExpDtlStart = (
 							SELECT MIN(wRowID)
-							FROM [mem].[MthEndLoopExpDtl]
+							FROM @vLoopExpDtl
 							WHERE wAgentCodeIn = @sPointAgentCodeIn
 								AND (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0
 							)
@@ -6306,7 +6413,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							@sExpTypeDeductPriority = wExpTypeDeductPriority,
 							@sExpType = LTRIM(RTRIM(wType)),
 							@sExpGroup = wExpGroup
-						FROM [mem].[MthEndLoopExpDtl] b
+						FROM @vLoopExpDtl b
 						LEFT JOIN #sCurrList cl
 							ON b.wCurrCode = cl.wCurr
 								AND cl.wToCurr = @sPointCurrCode
@@ -6348,7 +6455,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							SET wDrinkMixSettle = wDrinkMixSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 							WHERE wRID = @sPointRid;
 
-							UPDATE [mem].[MthEndLoopExpDtl]
+							UPDATE @vLoopExpDtl
 							SET wExpShareSettle = wExpShareSettle + (CASE WHEN (@sPointMixRemain >= @sExpShare) THEN @sExpShare_Org ELSE (@sDrinkNormalDeduct / @sExpFinalRate / @sCardExp_ExpRatio) / @sExpFinalRate END)
 							WHERE wRID = @sExpRid;
 
@@ -6372,7 +6479,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							SET wDrinkMixSettle = wDrinkMixSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 							WHERE wRID = @sPointRid;
 
-							UPDATE [mem].[MthEndLoopExpDtl]
+							UPDATE @vLoopExpDtl
 							SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct / @sExpFinalRate)
 							WHERE wRID = @sExpRid;
 
@@ -6649,11 +6756,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 				BEGIN
 					--PRINT 'LOOP'
 					----- Commission ---------------------------------------
-					TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+					DELETE FROM @vLoopPointComm
 	
 					-----
-					INSERT INTO [mem].[MthEndLoopPointComm] (
-						SPID,
+					INSERT INTO @vLoopPointComm (
 						wRowID,
 						wRID,
 						wAgentCodeIn,
@@ -6667,9 +6773,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						wType,
 						wDrinkGrp
 						)
-					SELECT 
-						@@SPID,
-						ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
+					SELECT ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
 						b.wRID,
 						b.wAgentCodeIn,
 						b.wLocationGrp,
@@ -6718,11 +6822,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 	
 					----- Expense ---------------------------------------
 					-- [負積分>前欠消費>本月消費 And 永利]	
-					TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
+					DELETE FROM @vLoopExpDtl
 	
 					-----
-					INSERT INTO [mem].[MthEndLoopExpDtl] (
-						SPID,
+					INSERT INTO @vLoopExpDtl (
 						wRowID,
 						wRID,
 						wAgentCodeIn,
@@ -6737,9 +6840,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						wType,
 						wExpGroup
 						)
-					SELECT 
-						@@SPID,
-						ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
+					SELECT ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
 						e.wRID,
 						e.wAgentCodeIn,
 						(e.wExpShare - e.wExpShareSettle) AS wExpShare,
@@ -6770,13 +6871,13 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 	
 					-----
 					SELECT @sLoopExpDtlCount = COUNT(1)
-					FROM [mem].[MthEndLoopExpDtl]
+					FROM @vLoopExpDtl
 	
 					--select @sLoopExpTypeStart
 					--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 					--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
 					SELECT @sLoopPointCommCount = COUNT(1)
-					FROM [mem].[MthEndLoopPointComm]
+					FROM @vLoopPointComm
 	
 					SET @sLoopPointCommStart = 1
 	
@@ -6792,17 +6893,17 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							@sPointCurrCode = wCurrCode,
 							@sPointType = LTRIM(RTRIM(wType)),
 							@sPointDrinkGrp = wDrinkGrp
-						FROM [mem].[MthEndLoopPointComm]
+						FROM @vLoopPointComm
 						WHERE wRowID = @sLoopPointCommStart
 	
 						--select @sLoopPointCommStart
-						--select * FROM [mem].[MthEndLoopPointComm] WHERE wRowID = @sLoopPointCommStart 
+						--select * FROM @vLoopPointComm WHERE wRowID = @sLoopPointCommStart 
 						SET @sPointShareRemain = @sPointShare;
 						SET @sPointNonShareRemain = @sPointNonShare;
 						-----------------------------------------------------
 						SET @sLoopExpDtlStart = (
 								SELECT MIN(wRowID)
-								FROM [mem].[MthEndLoopExpDtl]
+								FROM @vLoopExpDtl
 								WHERE wAgentCodeIn = @sPointAgentCodeIn
 									AND (wExpNonShare - wExpNonShareSettle) > 0
 								)
@@ -6822,13 +6923,13 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								@sExpLocationGrp = wLocationGrp,
 								@sExpType = LTRIM(RTRIM(wType)),
 								@sExpGroup = wExpGroup
-							FROM [mem].[MthEndLoopExpDtl] b
+							FROM @vLoopExpDtl b
 							LEFT JOIN #sCurrList cl
 								ON b.wCurrCode = cl.wCurr
 									AND cl.wToCurr = @sPointCurrCode
 							WHERE wRowID = @sLoopExpDtlStart
 	
-							--select 'A',  * FROM [mem].[MthEndLoopExpDtl] WHERE wRowID = @sLoopExpDtlStart
+							--select 'A',  * FROM @vLoopExpDtl WHERE wRowID = @sLoopExpDtlStart
 							--SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sPointCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
 							SET @sDrinkNormalDeduct = 0;
 	
@@ -6861,7 +6962,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								SET wDrinkShareSettle = wDrinkShareSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 								WHERE wRID = @sPointRid;
 	
-								UPDATE [mem].[MthEndLoopExpDtl]
+								UPDATE @vLoopExpDtl
 								SET wExpShareSettle = wExpShareSettle + (CASE WHEN (@sPointShareRemain >= @sExpShare) THEN @sExpShare_Org ELSE (@sDrinkNormalDeduct / @sCardExp_ExpRatio / @sExpFinalRate) END)
 								WHERE wRID = @sExpRid;
 	
@@ -6885,7 +6986,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								SET wDrinkNonShareSettle = wDrinkNonShareSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 								WHERE wRID = @sPointRid;
 	
-								UPDATE [mem].[MthEndLoopExpDtl]
+								UPDATE @vLoopExpDtl
 								SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct / @sExpFinalRate)
 								WHERE wRID = @sExpRid;
 	
@@ -7153,11 +7254,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 			WHILE (@sLoopExpTypeStart <= 1 AND @sDeduct_ExpCompareCount > 0)
 			BEGIN
 				----- Commission ---------------------------------------
-				TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+				DELETE FROM @vLoopPointComm
 
 				-----
-				INSERT INTO [mem].[MthEndLoopPointComm] (
-					SPID,
+				INSERT INTO @vLoopPointComm (
 					wRowID,
 					wRID,
 					wAgentCodeIn,
@@ -7169,9 +7269,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					wFxRate,
 					wType
 					)
-				SELECT 
-					@@SPID,
-					ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
+				SELECT ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
 					b.wRID,
 					b.wAgentCodeIn,
 					b.wLocationGrp,
@@ -7199,11 +7297,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 
 				----- Expense ---------------------------------------
 				-- [負積分>前欠消費>本月消費 And 通用>永利]	
-				TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
+				DELETE FROM @vLoopExpDtl
 
 				-----
-				INSERT INTO [mem].[MthEndLoopExpDtl] (
-					SPID,
+				INSERT INTO @vLoopExpDtl (
 					wRowID,
 					wRID,
 					wAgentCodeIn,
@@ -7219,9 +7316,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					wType,
 					wExpGroup
 					)
-				SELECT 
-					@@SPID,
-					ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
+				SELECT ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
 					e.wRID,
 					e.wAgentCodeIn,
 					(e.wExpShare - e.wExpShareSettle) AS wExpShare,
@@ -7251,12 +7346,12 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					e.wRecordRID
 
 				-----
-				SELECT @sLoopExpDtlCount = COUNT(1) FROM [mem].[MthEndLoopExpDtl]
+				SELECT @sLoopExpDtlCount = COUNT(1) FROM @vLoopExpDtl
 
 				--select @sLoopExpTypeStart
 				--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 				--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
-				SELECT @sLoopPointCommCount = COUNT(1) FROM [mem].[MthEndLoopPointComm]
+				SELECT @sLoopPointCommCount = COUNT(1) FROM @vLoopPointComm
 
 				SET @sLoopPointCommStart = 1
 
@@ -7270,14 +7365,14 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						@sCardExp_ExpRatio = wDeductCardExpRatio,
 						@sPointCurrCode = wCurrCode,
 						@sPointType = LTRIM(RTRIM(wType))
-					FROM [mem].[MthEndLoopPointComm]
+					FROM @vLoopPointComm
 					WHERE wRowID = @sLoopPointCommStart
 
 					SET @sPointMixRemain = @sPointMix;
 					-----------------------------------------------------
 					SET @sLoopExpDtlStart = (
 							SELECT MIN(wRowID)
-							FROM [mem].[MthEndLoopExpDtl]
+							FROM @vLoopExpDtl
 							WHERE wAgentCodeIn = @sPointAgentCodeIn
 								AND (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0
 							)
@@ -7298,7 +7393,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							@sExpTypeDeductPriority = wExpTypeDeductPriority,
 							@sExpType = LTRIM(RTRIM(wType)),
 							@sExpGroup = wExpGroup
-						FROM [mem].[MthEndLoopExpDtl] b
+						FROM @vLoopExpDtl b
 						LEFT JOIN #sCurrList cl
 							ON b.wCurrCode = cl.wCurr
 								AND cl.wToCurr = @sPointCurrCode
@@ -7340,7 +7435,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							SET wDrinkMixSettle = wDrinkMixSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 							WHERE wRID = @sPointRid;
 
-							UPDATE [mem].[MthEndLoopExpDtl]
+							UPDATE @vLoopExpDtl
 							SET wExpShareSettle = wExpShareSettle + (CASE WHEN (@sPointMixRemain >= @sExpShare) THEN @sExpShare_Org ELSE (@sDrinkNormalDeduct / @sExpFinalRate / @sCardExp_ExpRatio) / @sExpFinalRate END)
 							WHERE wRID = @sExpRid;
 
@@ -7364,7 +7459,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							SET wDrinkMixSettle = wDrinkMixSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 							WHERE wRID = @sPointRid;
 
-							UPDATE [mem].[MthEndLoopExpDtl]
+							UPDATE @vLoopExpDtl
 							SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct / @sExpFinalRate)
 							WHERE wRID = @sExpRid;
 
@@ -7586,11 +7681,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 			WHILE (@sLoopExpTypeStart <= 1 AND @sDeduct_ExpCompareCount > 0)
 			BEGIN
 				----- Commission ---------------------------------------
-				TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+				DELETE FROM @vLoopPointComm
 
 				-----
-				INSERT INTO [mem].[MthEndLoopPointComm] (
-					SPID,
+				INSERT INTO @vLoopPointComm (
 					wRowID,
 					wRID,
 					wAgentCodeIn,
@@ -7602,9 +7696,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					wFxRate,
 					wType
 					)
-				SELECT 
-					@@SPID,
-					ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
+				SELECT ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
 					b.wRID,
 					b.wAgentCodeIn,
 					b.wLocationGrp,
@@ -7632,11 +7724,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 
 				----- Expense ---------------------------------------
 				-- [卡消費 And 通用>永利]	
-				TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
+				DELETE FROM @vLoopExpDtl
 
 				-----
-				INSERT INTO [mem].[MthEndLoopExpDtl] (
-					SPID,
+				INSERT INTO @vLoopExpDtl (
 					wRowID,
 					wRID,
 					wAgentCodeIn,
@@ -7652,9 +7743,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					wType,
 					wExpGroup
 					)
-				SELECT 
-					@@SPID,
-					ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
+				SELECT ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
 					e.wRID,
 					e.wAgentCodeIn,
 					(e.wExpShare - e.wExpShareSettle) AS wExpShare,
@@ -7684,12 +7773,12 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					e.wRecordRID
 
 				-----
-				SELECT @sLoopExpDtlCount = COUNT(1) FROM [mem].[MthEndLoopExpDtl]
+				SELECT @sLoopExpDtlCount = COUNT(1) FROM @vLoopExpDtl
 
 				--select @sLoopExpTypeStart
 				--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 				--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
-				SELECT @sLoopPointCommCount = COUNT(1) FROM [mem].[MthEndLoopPointComm]
+				SELECT @sLoopPointCommCount = COUNT(1) FROM @vLoopPointComm
 
 				SET @sLoopPointCommStart = 1
 
@@ -7703,14 +7792,14 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						@sCardExp_ExpRatio = wDeductCardExpRatio,
 						@sPointCurrCode = wCurrCode,
 						@sPointType = LTRIM(RTRIM(wType))
-					FROM [mem].[MthEndLoopPointComm]
+					FROM @vLoopPointComm
 					WHERE wRowID = @sLoopPointCommStart
 
 					SET @sPointMixRemain = @sPointMix;
 					-----------------------------------------------------
 					SET @sLoopExpDtlStart = (
 							SELECT MIN(wRowID)
-							FROM [mem].[MthEndLoopExpDtl]
+							FROM @vLoopExpDtl
 							WHERE wAgentCodeIn = @sPointAgentCodeIn
 								AND (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0
 							)
@@ -7731,7 +7820,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							@sExpTypeDeductPriority = wExpTypeDeductPriority,
 							@sExpType = LTRIM(RTRIM(wType)),
 							@sExpGroup = wExpGroup
-						FROM [mem].[MthEndLoopExpDtl] b
+						FROM @vLoopExpDtl b
 						LEFT JOIN #sCurrList cl
 							ON b.wCurrCode = cl.wCurr
 								AND cl.wToCurr = @sPointCurrCode
@@ -7773,7 +7862,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							SET wDrinkMixSettle = wDrinkMixSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 							WHERE wRID = @sPointRid;
 
-							UPDATE [mem].[MthEndLoopExpDtl]
+							UPDATE @vLoopExpDtl
 							SET wExpShareSettle = wExpShareSettle + (CASE WHEN (@sPointMixRemain >= @sExpShare) THEN @sExpShare_Org ELSE (@sDrinkNormalDeduct / @sExpFinalRate / @sCardExp_ExpRatio) / @sExpFinalRate END)
 							WHERE wRID = @sExpRid;
 
@@ -7797,7 +7886,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							SET wDrinkMixSettle = wDrinkMixSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 							WHERE wRID = @sPointRid;
 
-							UPDATE [mem].[MthEndLoopExpDtl]
+							UPDATE @vLoopExpDtl
 							SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct / @sExpFinalRate)
 							WHERE wRID = @sExpRid;
 
@@ -7996,11 +8085,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 			WHILE (@sLoopExpTypeStart <= 1 AND @sDeduct_ExpCompareCount > 0)
 			BEGIN
 				----- Commission ---------------------------------------
-				TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+				DELETE FROM @vLoopPointComm
 
 				-----
-				INSERT INTO [mem].[MthEndLoopPointComm] (
-					SPID,
+				INSERT INTO @vLoopPointComm (
 					wRowID,
 					wRID,
 					wAgentCodeIn,
@@ -8012,9 +8100,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					wFxRate,
 					wType
 					)
-				SELECT 
-					@@SPID,
-					ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
+				SELECT ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
 					b.wRID,
 					b.wAgentCodeIn,
 					b.wLocationGrp,
@@ -8042,11 +8128,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 
 				----- Expense ---------------------------------------
 				-- [負積分>前欠消費>本月消費 And 通用>永利]	
-				TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
+				DELETE FROM @vLoopExpDtl
 
 				-----
-				INSERT INTO [mem].[MthEndLoopExpDtl] (
-					SPID,
+				INSERT INTO @vLoopExpDtl (
 					wRowID,
 					wRID,
 					wAgentCodeIn,
@@ -8062,9 +8147,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					wType,
 					wExpGroup
 					)
-				SELECT 
-					@@SPID,
-					ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
+				SELECT ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
 					e.wRID,
 					e.wAgentCodeIn,
 					(e.wExpShare - e.wExpShareSettle) AS wExpShare,
@@ -8094,12 +8177,12 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					e.wRecordRID
 
 				-----
-				SELECT @sLoopExpDtlCount = COUNT(1) FROM [mem].[MthEndLoopExpDtl]
+				SELECT @sLoopExpDtlCount = COUNT(1) FROM @vLoopExpDtl
 
 				--select @sLoopExpTypeStart
 				--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 				--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
-				SELECT @sLoopPointCommCount = COUNT(1) FROM [mem].[MthEndLoopPointComm]
+				SELECT @sLoopPointCommCount = COUNT(1) FROM @vLoopPointComm
 
 				SET @sLoopPointCommStart = 1
 
@@ -8113,14 +8196,14 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						@sCardExp_ExpRatio = wDeductCardExpRatio,
 						@sPointCurrCode = wCurrCode,
 						@sPointType = LTRIM(RTRIM(wType))
-					FROM [mem].[MthEndLoopPointComm]
+					FROM @vLoopPointComm
 					WHERE wRowID = @sLoopPointCommStart
 
 					SET @sPointMixRemain = @sPointMix;
 					-----------------------------------------------------
 					SET @sLoopExpDtlStart = (
 							SELECT MIN(wRowID)
-							FROM [mem].[MthEndLoopExpDtl]
+							FROM @vLoopExpDtl
 							WHERE wAgentCodeIn = @sPointAgentCodeIn
 								AND (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0
 							)
@@ -8141,7 +8224,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							@sExpTypeDeductPriority = wExpTypeDeductPriority,
 							@sExpType = LTRIM(RTRIM(wType)),
 							@sExpGroup = wExpGroup
-						FROM [mem].[MthEndLoopExpDtl] b
+						FROM @vLoopExpDtl b
 						LEFT JOIN #sCurrList cl
 							ON b.wCurrCode = cl.wCurr
 								AND cl.wToCurr = @sPointCurrCode
@@ -8183,7 +8266,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							SET wDrinkMixSettle = wDrinkMixSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 							WHERE wRID = @sPointRid;
 
-							UPDATE [mem].[MthEndLoopExpDtl]
+							UPDATE @vLoopExpDtl
 							SET wExpShareSettle = wExpShareSettle + (CASE WHEN (@sPointMixRemain >= @sExpShare) THEN @sExpShare_Org ELSE (@sDrinkNormalDeduct / @sExpFinalRate / @sCardExp_ExpRatio) / @sExpFinalRate END)
 							WHERE wRID = @sExpRid;
 
@@ -8207,7 +8290,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							SET wDrinkMixSettle = wDrinkMixSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 							WHERE wRID = @sPointRid;
 
-							UPDATE [mem].[MthEndLoopExpDtl]
+							UPDATE @vLoopExpDtl
 							SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct / @sExpFinalRate)
 							WHERE wRID = @sExpRid;
 
@@ -8383,10 +8466,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 			BEGIN
 				
 				----- Commission ---------------------------------------
-				TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+				DELETE FROM @vLoopPointComm
 				-----
-				INSERT INTO [mem].[MthEndLoopPointComm](SPID, wRowID ,wRID, wAgentCodeIn, wLocationGrp, wPointShare, wPointNonShare, wDeductPointRatio, wDeductCardExpRatio, wCurrCode, wFxRate,wType)
-				SELECT 	@@SPID, ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),b.wRID,  b.wAgentCodeIn, b.wLocationGrp, 
+				INSERT INTO @vLoopPointComm(wRowID ,wRID, wAgentCodeIn, wLocationGrp, wPointShare, wPointNonShare, wDeductPointRatio, wDeductCardExpRatio, wCurrCode, wFxRate,wType)
+				SELECT 	ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),b.wRID,  b.wAgentCodeIn, b.wLocationGrp, 
 						(b.wDrinkShare - b.wDrinkShareSettle), 0 as wPointNonShare,
 						1 as wDeductPointRatio, 1 as wDeductCardExpRatio,
 						b.wCurrCode, b.wFxRateLocalToHKD_Point as wFxRate,b.wType
@@ -8405,10 +8488,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 
 				----- Expense ---------------------------------------
 				-- [負積分>前欠消費>本月消費 And 通用>永利]	
-				TRUNCATE TABLE [mem].[MthEndLoopExpDtl]			
+				DELETE FROM @vLoopExpDtl			
 				-----
-				INSERT INTO [mem].[MthEndLoopExpDtl](SPID, wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp,wType,wExpGroup)
-					SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wPriority, e.wRecordRID), 
+				INSERT INTO @vLoopExpDtl(wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp,wType,wExpGroup)
+					SELECT ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wPriority, e.wRecordRID), 
 							e.wRID, e.wAgentCodeIn, 0 as wExpShare, 
 							(e.wExpNonShare - e.wExpNonShareSettle) as wExpNonShare, 0 as wExpShareSettle, 0 as wExpNonShareSettle, e.wDrinkGrp as wDrinkGrp, e.wCurrCode, 
 							e.wFxRateLocalToHKD_Exp as wFxRate, e.wLocationGrp,e.wType,''
@@ -8421,13 +8504,13 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								And (e.wExpTypeDeductPriority = 2)	-- hardcode get ExpNonShare
 						Order by e.wAgentCodeIn, e.wPriority, e.wRecordRID
 				-----
-				SELECT @sLoopExpDtlCount = COUNT(1) FROM [mem].[MthEndLoopExpDtl]
+				SELECT @sLoopExpDtlCount = COUNT(1) FROM @vLoopExpDtl
 
 	--select @sLoopExpTypeStart
 	--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 	--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
 
-				SELECT @sLoopPointCommCount = COUNT(1) FROM [mem].[MthEndLoopPointComm]
+				SELECT @sLoopPointCommCount = COUNT(1) FROM @vLoopPointComm
 				SET @sLoopPointCommStart = 1
 				WHILE @sLoopPointCommStart <= @sLoopPointCommCount
 				BEGIN
@@ -8435,19 +8518,19 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					SELECT @sPointRid = wRID,  @sPointAgentCodeIn = wAgentCodeIn, @sPointShare = wPointShare, @sPointNonShare = wPointNonShare, @sPointLocationGrp = wLocationGrp, 
 							@sCardExp_PointRatio = wDeductPointRatio, @sCardExp_ExpRatio = wDeductCardExpRatio, @sPointCurrCode = wCurrCode,@sPointType = LTRIM(RTRIM(wType))
 						
-						FROM [mem].[MthEndLoopPointComm] WHERE wRowID = @sLoopPointCommStart
+						FROM @vLoopPointComm WHERE wRowID = @sLoopPointCommStart
 					Set @sPointShareRemain = @sPointShare;
 					Set @sPointNonShareRemain = @sPointNonShare;
 
 					-----------------------------------------------------
-					SET @sLoopExpDtlStart = (Select MIN(wRowID) From [mem].[MthEndLoopExpDtl] 
+					SET @sLoopExpDtlStart = (Select MIN(wRowID) From @vLoopExpDtl 
 											Where wAgentCodeIn=@sPointAgentCodeIn And (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0)
 					--SET @sLoopExpDtlStart = 1
 					WHILE @sLoopExpDtlStart <= @sLoopExpDtlCount 
 					BEGIN		
 						SELECT @sExpRid = wRID, @sExpAgentCodeIn = wAgentCodeIn, @sExpShare = (wExpShare-wExpShareSettle) * isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1), @sExpNonShare = (wExpNonShare-wExpNonShareSettle) * isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1), @sExpDrinkGrp = wDrinkGrp,
 								@sExpCurrCode = wCurrCode, @sExpFinalRate = isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1), @sExpLocationGrp = wLocationGrp ,@sExpType = LTRIM(RTRIM(wType)),@sExpGroup = wExpGroup
-							FROM [mem].[MthEndLoopExpDtl] b
+							FROM @vLoopExpDtl b
 							LEFT JOIN #sCurrList cl ON b.wCurrCode = cl.wCurr AND cl.wToCurr = @sPointCurrCode
 							 WHERE wRowID = @sLoopExpDtlStart
 						--SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sPointCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
@@ -8470,7 +8553,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 										
 							--UPDATE #sPointSummaryList Set wDrinkShareSettle = wDrinkShareSettle + Round(@sDrinkNormalDeduct /@sPointFinalRatio,@sPointRound,1) Where wRID = @sPointRid;
 							UPDATE #sPointSummaryList Set wDrinkShareSettle = wDrinkShareSettle + @sDrinkNormalDeduct /@sPointFinalRatio Where wRID = @sPointRid;
-							Update [mem].[MthEndLoopExpDtl] SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct /@sExpFinalRate) Where wRID = @sExpRid;
+							Update @vLoopExpDtl SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct /@sExpFinalRate) Where wRID = @sExpRid;
 							SET @sPointShareRemain = @sPointShareRemain - @sDrinkNormalDeduct;
 							SET @sPointShareRemain = ROUND(@sPointShareRemain /@sPointFinalRatio,10);
 						END
@@ -8622,11 +8705,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 			WHILE (@sLoopExpTypeStart <= 1 AND @sDeduct_ExpCompareCount > 0)
 			BEGIN
 				----- Commission ---------------------------------------
-				TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+				DELETE FROM @vLoopPointComm
 
 				-----
-				INSERT INTO [mem].[MthEndLoopPointComm] (
-					SPID,
+				INSERT INTO @vLoopPointComm (
 					wRowID,
 					wRID,
 					wAgentCodeIn,
@@ -8638,9 +8720,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					wFxRate,
 					wType
 					)
-				SELECT 
-					@@SPID,
-					ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
+				SELECT ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
 					b.wRID,
 					b.wAgentCodeIn,
 					b.wLocationGrp,
@@ -8668,11 +8748,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 
 				----- Expense ---------------------------------------
 				-- [卡消費 And 通用>永利]	
-				TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
+				DELETE FROM @vLoopExpDtl
 
 				-----
-				INSERT INTO [mem].[MthEndLoopExpDtl] (
-					SPID,
+				INSERT INTO @vLoopExpDtl (
 					wRowID,
 					wRID,
 					wAgentCodeIn,
@@ -8688,7 +8767,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					wType,
 					wExpGroup
 					)
-				SELECT @@SPID, ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
+				SELECT ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
 					e.wRID,
 					e.wAgentCodeIn,
 					(e.wExpShare - e.wExpShareSettle) AS wExpShare,
@@ -8718,12 +8797,12 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 					e.wRecordRID
 
 				-----
-				SELECT @sLoopExpDtlCount = COUNT(1) FROM [mem].[MthEndLoopExpDtl]
+				SELECT @sLoopExpDtlCount = COUNT(1) FROM @vLoopExpDtl
 
 				--select @sLoopExpTypeStart
 				--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 				--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
-				SELECT @sLoopPointCommCount = COUNT(1) FROM [mem].[MthEndLoopPointComm]
+				SELECT @sLoopPointCommCount = COUNT(1) FROM @vLoopPointComm
 
 				SET @sLoopPointCommStart = 1
 
@@ -8737,14 +8816,14 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						@sCardExp_ExpRatio = wDeductCardExpRatio,
 						@sPointCurrCode = wCurrCode,
 						@sPointType = LTRIM(RTRIM(wType))
-					FROM [mem].[MthEndLoopPointComm]
+					FROM @vLoopPointComm
 					WHERE wRowID = @sLoopPointCommStart
 
 					SET @sPointMixRemain = @sPointMix;
 					-----------------------------------------------------
 					SET @sLoopExpDtlStart = (
 							SELECT MIN(wRowID)
-							FROM [mem].[MthEndLoopExpDtl]
+							FROM @vLoopExpDtl
 							WHERE wAgentCodeIn = @sPointAgentCodeIn
 								AND (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0
 							)
@@ -8765,7 +8844,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							@sExpTypeDeductPriority = wExpTypeDeductPriority,
 							@sExpType = LTRIM(RTRIM(wType)),
 							@sExpGroup = wExpGroup
-						FROM [mem].[MthEndLoopExpDtl] b
+						FROM @vLoopExpDtl b
 						LEFT JOIN #sCurrList cl
 							ON b.wCurrCode = cl.wCurr
 								AND cl.wToCurr = @sPointCurrCode
@@ -8807,7 +8886,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							SET wDrinkMixSettle = wDrinkMixSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 							WHERE wRID = @sPointRid;
 
-							UPDATE [mem].[MthEndLoopExpDtl]
+							UPDATE @vLoopExpDtl
 							SET wExpShareSettle = wExpShareSettle + (CASE WHEN (@sPointMixRemain >= @sExpShare) THEN @sExpShare_Org ELSE (@sDrinkNormalDeduct / @sExpFinalRate / @sCardExp_ExpRatio) / @sExpFinalRate END)
 							WHERE wRID = @sExpRid;
 
@@ -8831,7 +8910,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							SET wDrinkMixSettle = wDrinkMixSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 							WHERE wRID = @sPointRid;
 
-							UPDATE [mem].[MthEndLoopExpDtl]
+							UPDATE @vLoopExpDtl
 							SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct / @sExpFinalRate)
 							WHERE wRID = @sExpRid;
 
@@ -9113,11 +9192,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 				BEGIN
 					--PRINT 'LOOP'
 					----- Commission ---------------------------------------
-					TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+					DELETE FROM @vLoopPointComm
 	
 					-----
-					INSERT INTO [mem].[MthEndLoopPointComm] (
-						SPID,
+					INSERT INTO @vLoopPointComm (
 						wRowID,
 						wRID,
 						wAgentCodeIn,
@@ -9131,9 +9209,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						wType,
 						wDrinkGrp
 						)
-					SELECT 
-						@@SPID,
-						ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
+					SELECT ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
 						b.wRID,
 						b.wAgentCodeIn,
 						b.wLocationGrp,
@@ -9182,11 +9258,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 	
 					----- Expense ---------------------------------------
 					-- [負積分>前欠消費>本月消費 And 通用>永利]	
-					TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
+					DELETE FROM @vLoopExpDtl
 	
 					-----
-					INSERT INTO [mem].[MthEndLoopExpDtl] (
-						SPID,
+					INSERT INTO @vLoopExpDtl (
 						wRowID,
 						wRID,
 						wAgentCodeIn,
@@ -9201,9 +9276,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						wType,
 						wExpGroup
 						)
-					SELECT 
-						@@SPID,
-						ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
+					SELECT ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
 						e.wRID,
 						e.wAgentCodeIn,
 						(e.wExpShare - e.wExpShareSettle) AS wExpShare,
@@ -9234,13 +9307,13 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 	
 					-----
 					SELECT @sLoopExpDtlCount = COUNT(1)
-					FROM [mem].[MthEndLoopExpDtl]
+					FROM @vLoopExpDtl
 	
 					--select @sLoopExpTypeStart
 					--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 					--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
 					SELECT @sLoopPointCommCount = COUNT(1)
-					FROM [mem].[MthEndLoopPointComm]
+					FROM @vLoopPointComm
 	
 					SET @sLoopPointCommStart = 1
 	
@@ -9256,17 +9329,17 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							@sPointCurrCode = wCurrCode,
 							@sPointType = LTRIM(RTRIM(wType)),
 							@sPointDrinkGrp = wDrinkGrp
-						FROM [mem].[MthEndLoopPointComm]
+						FROM @vLoopPointComm
 						WHERE wRowID = @sLoopPointCommStart
 	
 						--select @sLoopPointCommStart
-						--select * FROM [mem].[MthEndLoopPointComm] WHERE wRowID = @sLoopPointCommStart 
+						--select * FROM @vLoopPointComm WHERE wRowID = @sLoopPointCommStart 
 						SET @sPointShareRemain = @sPointShare;
 						SET @sPointNonShareRemain = @sPointNonShare;
 						-----------------------------------------------------
 						SET @sLoopExpDtlStart = (
 								SELECT MIN(wRowID)
-								FROM [mem].[MthEndLoopExpDtl]
+								FROM @vLoopExpDtl
 								WHERE wAgentCodeIn = @sPointAgentCodeIn
 									AND (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0
 								)
@@ -9286,13 +9359,13 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								@sExpLocationGrp = wLocationGrp,
 								@sExpType = LTRIM(RTRIM(wType)),
 								@sExpGroup = wExpGroup
-							FROM [mem].[MthEndLoopExpDtl] b
+							FROM @vLoopExpDtl b
 							LEFT JOIN #sCurrList cl
 								ON b.wCurrCode = cl.wCurr
 									AND cl.wToCurr = @sPointCurrCode
 							WHERE wRowID = @sLoopExpDtlStart
 	
-							--select 'A',  * FROM [mem].[MthEndLoopExpDtl] WHERE wRowID = @sLoopExpDtlStart
+							--select 'A',  * FROM @vLoopExpDtl WHERE wRowID = @sLoopExpDtlStart
 							--SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sPointCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
 							SET @sDrinkNormalDeduct = 0;
 	
@@ -9325,7 +9398,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								SET wDrinkShareSettle = wDrinkShareSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 								WHERE wRID = @sPointRid;
 	
-								UPDATE [mem].[MthEndLoopExpDtl]
+								UPDATE @vLoopExpDtl
 								SET wExpShareSettle = wExpShareSettle + (CASE WHEN (@sPointShareRemain >= @sExpShare) THEN @sExpShare_Org ELSE (@sDrinkNormalDeduct / @sCardExp_ExpRatio / @sExpFinalRate) END)
 								WHERE wRID = @sExpRid;
 	
@@ -9349,7 +9422,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								SET wDrinkNonShareSettle = wDrinkNonShareSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 								WHERE wRID = @sPointRid;
 	
-								UPDATE [mem].[MthEndLoopExpDtl]
+								UPDATE @vLoopExpDtl
 								SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct / @sExpFinalRate)
 								WHERE wRID = @sExpRid;
 	
@@ -9578,11 +9651,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 				BEGIN
 					--PRINT 'LOOP'
 					----- Commission ---------------------------------------
-					TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+					DELETE FROM @vLoopPointComm
 	
 					-----
-					INSERT INTO [mem].[MthEndLoopPointComm] (
-						SPID,
+					INSERT INTO @vLoopPointComm (
 						wRowID,
 						wRID,
 						wAgentCodeIn,
@@ -9596,9 +9668,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						wType,
 						wDrinkGrp
 						)
-					SELECT 
-						@@SPID,
-						ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
+					SELECT ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
 						b.wRID,
 						b.wAgentCodeIn,
 						b.wLocationGrp,
@@ -9647,11 +9717,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 	
 					----- Expense ---------------------------------------
 					-- [卡消費 And 通用>永利]	
-					TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
+					DELETE FROM @vLoopExpDtl
 	
 					-----
-					INSERT INTO [mem].[MthEndLoopExpDtl] (
-						SPID,
+					INSERT INTO @vLoopExpDtl (
 						wRowID,
 						wRID,
 						wAgentCodeIn,
@@ -9666,7 +9735,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						wType,
 						wExpGroup
 						)
-					SELECT @@SPID, ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
+					SELECT ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
 						e.wRID,
 						e.wAgentCodeIn,
 						(e.wExpShare - e.wExpShareSettle) AS wExpShare,
@@ -9697,13 +9766,13 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 	
 					-----
 					SELECT @sLoopExpDtlCount = COUNT(1)
-					FROM [mem].[MthEndLoopExpDtl]
+					FROM @vLoopExpDtl
 	
 					--select @sLoopExpTypeStart
 					--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 					--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
 					SELECT @sLoopPointCommCount = COUNT(1)
-					FROM [mem].[MthEndLoopPointComm]
+					FROM @vLoopPointComm
 	
 					SET @sLoopPointCommStart = 1
 	
@@ -9719,17 +9788,17 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							@sPointCurrCode = wCurrCode,
 							@sPointType = LTRIM(RTRIM(wType)),
 							@sPointDrinkGrp = wDrinkGrp
-						FROM [mem].[MthEndLoopPointComm]
+						FROM @vLoopPointComm
 						WHERE wRowID = @sLoopPointCommStart
 	
 						--select @sLoopPointCommStart
-						--select * FROM [mem].[MthEndLoopPointComm] WHERE wRowID = @sLoopPointCommStart 
+						--select * FROM @vLoopPointComm WHERE wRowID = @sLoopPointCommStart 
 						SET @sPointShareRemain = @sPointShare;
 						SET @sPointNonShareRemain = @sPointNonShare;
 						-----------------------------------------------------
 						SET @sLoopExpDtlStart = (
 								SELECT MIN(wRowID)
-								FROM [mem].[MthEndLoopExpDtl]
+								FROM @vLoopExpDtl
 								WHERE wAgentCodeIn = @sPointAgentCodeIn
 									AND (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0
 								)
@@ -9747,13 +9816,13 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								@sExpLocationGrp = wLocationGrp,
 								@sExpType = LTRIM(RTRIM(wType)),
 								@sExpGroup = wExpGroup
-							FROM [mem].[MthEndLoopExpDtl] b
+							FROM @vLoopExpDtl b
 							LEFT JOIN #sCurrList cl
 								ON b.wCurrCode = cl.wCurr
 									AND cl.wToCurr = @sPointCurrCode
 							WHERE wRowID = @sLoopExpDtlStart
 	
-							--select 'A',  * FROM [mem].[MthEndLoopExpDtl] WHERE wRowID = @sLoopExpDtlStart
+							--select 'A',  * FROM @vLoopExpDtl WHERE wRowID = @sLoopExpDtlStart
 							--SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sPointCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
 							SET @sDrinkNormalDeduct = 0;
 	
@@ -9786,7 +9855,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								SET wDrinkShareSettle = wDrinkShareSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 								WHERE wRID = @sPointRid;
 	
-								UPDATE [mem].[MthEndLoopExpDtl]
+								UPDATE @vLoopExpDtl
 								SET wExpShareSettle = wExpShareSettle + (@sDrinkNormalDeduct / @sExpFinalRate)
 								WHERE wRID = @sExpRid;
 	
@@ -9810,7 +9879,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								SET wDrinkNonShareSettle = wDrinkNonShareSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 								WHERE wRID = @sPointRid;
 	
-								UPDATE [mem].[MthEndLoopExpDtl]
+								UPDATE @vLoopExpDtl
 								SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct / @sExpFinalRate)
 								WHERE wRID = @sExpRid;
 	
@@ -10018,11 +10087,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 				BEGIN
 					--PRINT 'LOOP'
 					----- Commission ---------------------------------------
-					TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+					DELETE FROM @vLoopPointComm
 	
 					-----
-					INSERT INTO [mem].[MthEndLoopPointComm] (
-						SPID,
+					INSERT INTO @vLoopPointComm (
 						wRowID,
 						wRID,
 						wAgentCodeIn,
@@ -10036,9 +10104,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						wType,
 						wDrinkGrp
 						)
-					SELECT 
-						@@SPID,
-						ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
+					SELECT ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
 						b.wRID,
 						b.wAgentCodeIn,
 						b.wLocationGrp,
@@ -10087,11 +10153,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 	
 					----- Expense ---------------------------------------
 					-- [負積分>前欠消費>本月消費 And 通用>永利]	
-					TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
+					DELETE FROM @vLoopExpDtl
 	
 					-----
-					INSERT INTO [mem].[MthEndLoopExpDtl] (
-						SPID,
+					INSERT INTO @vLoopExpDtl (
 						wRowID,
 						wRID,
 						wAgentCodeIn,
@@ -10106,9 +10171,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						wType,
 						wExpGroup
 						)
-					SELECT 
-						@@SPID,
-						ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
+					SELECT ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
 						e.wRID,
 						e.wAgentCodeIn,
 						(e.wExpShare - e.wExpShareSettle) AS wExpShare,
@@ -10139,13 +10202,13 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 	
 					-----
 					SELECT @sLoopExpDtlCount = COUNT(1)
-					FROM [mem].[MthEndLoopExpDtl]
+					FROM @vLoopExpDtl
 	
 					--select @sLoopExpTypeStart
 					--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 					--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
 					SELECT @sLoopPointCommCount = COUNT(1)
-					FROM [mem].[MthEndLoopPointComm]
+					FROM @vLoopPointComm
 	
 					SET @sLoopPointCommStart = 1
 	
@@ -10161,17 +10224,17 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							@sPointCurrCode = wCurrCode,
 							@sPointType = LTRIM(RTRIM(wType)),
 							@sPointDrinkGrp = wDrinkGrp
-						FROM [mem].[MthEndLoopPointComm]
+						FROM @vLoopPointComm
 						WHERE wRowID = @sLoopPointCommStart
 	
 						--select @sLoopPointCommStart
-						--select * FROM [mem].[MthEndLoopPointComm] WHERE wRowID = @sLoopPointCommStart 
+						--select * FROM @vLoopPointComm WHERE wRowID = @sLoopPointCommStart 
 						SET @sPointShareRemain = @sPointShare;
 						SET @sPointNonShareRemain = @sPointNonShare;
 						-----------------------------------------------------
 						SET @sLoopExpDtlStart = (
 								SELECT MIN(wRowID)
-								FROM [mem].[MthEndLoopExpDtl]
+								FROM @vLoopExpDtl
 								WHERE wAgentCodeIn = @sPointAgentCodeIn
 									AND (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0
 								)
@@ -10191,13 +10254,13 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								@sExpLocationGrp = wLocationGrp,
 								@sExpType = LTRIM(RTRIM(wType)),
 								@sExpGroup = wExpGroup
-							FROM [mem].[MthEndLoopExpDtl] b
+							FROM @vLoopExpDtl b
 							LEFT JOIN #sCurrList cl
 								ON b.wCurrCode = cl.wCurr
 									AND cl.wToCurr = @sPointCurrCode
 							WHERE wRowID = @sLoopExpDtlStart
 	
-							--select 'A',  * FROM [mem].[MthEndLoopExpDtl] WHERE wRowID = @sLoopExpDtlStart
+							--select 'A',  * FROM @vLoopExpDtl WHERE wRowID = @sLoopExpDtlStart
 							--SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sPointCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
 							SET @sDrinkNormalDeduct = 0;
 	
@@ -10230,7 +10293,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								SET wDrinkShareSettle = wDrinkShareSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 								WHERE wRID = @sPointRid;
 	
-								UPDATE [mem].[MthEndLoopExpDtl]
+								UPDATE @vLoopExpDtl
 								SET wExpShareSettle = wExpShareSettle + (CASE WHEN (@sPointShareRemain >= @sExpShare) THEN @sExpShare_Org ELSE (@sDrinkNormalDeduct / @sCardExp_ExpRatio / @sExpFinalRate) END)
 								WHERE wRID = @sExpRid;
 	
@@ -10254,7 +10317,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								SET wDrinkNonShareSettle = wDrinkNonShareSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 								WHERE wRID = @sPointRid;
 	
-								UPDATE [mem].[MthEndLoopExpDtl]
+								UPDATE @vLoopExpDtl
 								SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct / @sExpFinalRate)
 								WHERE wRID = @sExpRid;
 	
@@ -10424,12 +10487,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 				WHILE @sLoopExpTypeStart <= 1 AND @sDeduct_ExpCompareCount > 0
 				BEGIN
 					----- Commission ---------------------------------------
-					TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+					DELETE FROM @vLoopPointComm
 					-----
-					INSERT INTO [mem].[MthEndLoopPointComm](SPID, wRowID ,wRID, wAgentCodeIn, wLocationGrp, wPointShare, wPointNonShare, wDeductPointRatio, wDeductCardExpRatio, wCurrCode, wFxRate,wType)
-					SELECT 	
-							@@SPID,
-							ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),b.wRID,  b.wAgentCodeIn, b.wLocationGrp, 
+					INSERT INTO @vLoopPointComm(wRowID ,wRID, wAgentCodeIn, wLocationGrp, wPointShare, wPointNonShare, wDeductPointRatio, wDeductCardExpRatio, wCurrCode, wFxRate,wType)
+					SELECT 	ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),b.wRID,  b.wAgentCodeIn, b.wLocationGrp, 
 							(b.wDrinkShare - b.wDrinkShareSettle), 0 as wPointNonShare,
 							1 as wDeductPointRatio, 1 as wDeductCardExpRatio,
 							b.wCurrCode, b.wFxRateLocalToHKD_Point as wFxRate,b.wType
@@ -10448,10 +10509,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 
 					----- Expense ---------------------------------------
 					-- [負積分>前欠消費>本月消費 And 通用>永利]	
-					TRUNCATE TABLE [mem].[MthEndLoopExpDtl]			
+					DELETE FROM @vLoopExpDtl			
 					-----
-					INSERT INTO [mem].[MthEndLoopExpDtl](SPID, wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp,wType,wExpGroup)
-						SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wPriority, e.wRecordRID), 
+					INSERT INTO @vLoopExpDtl(wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp,wType,wExpGroup)
+						SELECT ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wPriority, e.wRecordRID), 
 								e.wRID, e.wAgentCodeIn, 0 as wExpShare, 
 								(e.wExpNonShare - e.wExpNonShareSettle) as wExpNonShare, 0 as wExpShareSettle, 0 as wExpNonShareSettle, e.wDrinkGrp as wDrinkGrp, e.wCurrCode, 
 								e.wFxRateLocalToHKD_Exp as wFxRate, e.wLocationGrp,e.wType,''
@@ -10464,13 +10525,13 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 									And (e.wExpTypeDeductPriority = 2)	-- hardcode get ExpNonShare
 							Order by e.wAgentCodeIn, e.wPriority, e.wRecordRID
 					-----
-					SELECT @sLoopExpDtlCount = COUNT(1) FROM [mem].[MthEndLoopExpDtl]
+					SELECT @sLoopExpDtlCount = COUNT(1) FROM @vLoopExpDtl
 
 		--select @sLoopExpTypeStart
 		--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 		--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
 
-					SELECT @sLoopPointCommCount = COUNT(1) FROM [mem].[MthEndLoopPointComm]
+					SELECT @sLoopPointCommCount = COUNT(1) FROM @vLoopPointComm
 					SET @sLoopPointCommStart = 1
 					WHILE @sLoopPointCommStart <= @sLoopPointCommCount
 					BEGIN
@@ -10478,19 +10539,19 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						SELECT @sPointRid = wRID,  @sPointAgentCodeIn = wAgentCodeIn, @sPointShare = wPointShare, @sPointNonShare = wPointNonShare, @sPointLocationGrp = wLocationGrp, 
 								@sCardExp_PointRatio = wDeductPointRatio, @sCardExp_ExpRatio = wDeductCardExpRatio, @sPointCurrCode = wCurrCode,@sPointType = LTRIM(RTRIM(wType))
 						
-							FROM [mem].[MthEndLoopPointComm] WHERE wRowID = @sLoopPointCommStart
+							FROM @vLoopPointComm WHERE wRowID = @sLoopPointCommStart
 						Set @sPointShareRemain = @sPointShare;
 						Set @sPointNonShareRemain = @sPointNonShare;
 
 						-----------------------------------------------------
-						SET @sLoopExpDtlStart = (Select MIN(wRowID) From [mem].[MthEndLoopExpDtl] 
+						SET @sLoopExpDtlStart = (Select MIN(wRowID) From @vLoopExpDtl 
 												Where wAgentCodeIn=@sPointAgentCodeIn And (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0)
 						--SET @sLoopExpDtlStart = 1
 						WHILE @sLoopExpDtlStart <= @sLoopExpDtlCount 
 						BEGIN		
 							SELECT @sExpRid = wRID, @sExpAgentCodeIn = wAgentCodeIn, @sExpShare = (wExpShare-wExpShareSettle) * isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1), @sExpNonShare = (wExpNonShare-wExpNonShareSettle) * isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1), @sExpDrinkGrp = wDrinkGrp,
 									@sExpCurrCode = wCurrCode, @sExpFinalRate = isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1), @sExpLocationGrp = wLocationGrp ,@sExpType = LTRIM(RTRIM(wType)),@sExpGroup = wExpGroup
-								FROM [mem].[MthEndLoopExpDtl] b
+								FROM @vLoopExpDtl b
 								LEFT JOIN #sCurrList cl ON b.wCurrCode = cl.wCurr AND cl.wToCurr = @sPointCurrCode
 								 WHERE wRowID = @sLoopExpDtlStart
 							--SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sPointCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
@@ -10513,7 +10574,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 										
 								--UPDATE #sPointSummaryList Set wDrinkShareSettle = wDrinkShareSettle + Round(@sDrinkNormalDeduct /@sPointFinalRatio,@sPointRound,1) Where wRID = @sPointRid;
 								UPDATE #sPointSummaryList Set wDrinkShareSettle = wDrinkShareSettle + @sDrinkNormalDeduct /@sPointFinalRatio Where wRID = @sPointRid;
-								Update [mem].[MthEndLoopExpDtl] SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct /@sExpFinalRate) Where wRID = @sExpRid;
+								Update @vLoopExpDtl SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct /@sExpFinalRate) Where wRID = @sExpRid;
 								SET @sPointShareRemain = @sPointShareRemain - @sDrinkNormalDeduct;
 								SET @sPointShareRemain = ROUND(@sPointShareRemain /@sPointFinalRatio,10);
 							END
@@ -10677,11 +10738,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 				BEGIN
 					--PRINT 'LOOP'
 					----- Commission ---------------------------------------
-					TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+					DELETE FROM @vLoopPointComm
 	
 					-----
-					INSERT INTO [mem].[MthEndLoopPointComm] (
-						SPID,
+					INSERT INTO @vLoopPointComm (
 						wRowID,
 						wRID,
 						wAgentCodeIn,
@@ -10695,9 +10755,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						wType,
 						wDrinkGrp
 						)
-					SELECT 
-						@@SPID,
-						ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
+					SELECT ROW_NUMBER() OVER (ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)),
 						b.wRID,
 						b.wAgentCodeIn,
 						b.wLocationGrp,
@@ -10746,11 +10804,10 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 	
 					----- Expense ---------------------------------------
 					-- [卡消費 And 通用>永利]	
-					TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
+					DELETE FROM @vLoopExpDtl
 	
 					-----
-					INSERT INTO [mem].[MthEndLoopExpDtl] (
-						SPID,
+					INSERT INTO @vLoopExpDtl (
 						wRowID,
 						wRID,
 						wAgentCodeIn,
@@ -10765,7 +10822,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 						wType,
 						wExpGroup
 						)
-					SELECT @@SPID, ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
+					SELECT ROW_NUMBER() OVER (ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID),
 						e.wRID,
 						e.wAgentCodeIn,
 						(e.wExpShare - e.wExpShareSettle) AS wExpShare,
@@ -10796,13 +10853,13 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 	
 					-----
 					SELECT @sLoopExpDtlCount = COUNT(1)
-					FROM [mem].[MthEndLoopExpDtl]
+					FROM @vLoopExpDtl
 	
 					--select @sLoopExpTypeStart
 					--Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 					--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
 					SELECT @sLoopPointCommCount = COUNT(1)
-					FROM [mem].[MthEndLoopPointComm]
+					FROM @vLoopPointComm
 	
 					SET @sLoopPointCommStart = 1
 	
@@ -10818,17 +10875,17 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 							@sPointCurrCode = wCurrCode,
 							@sPointType = LTRIM(RTRIM(wType)),
 							@sPointDrinkGrp = wDrinkGrp
-						FROM [mem].[MthEndLoopPointComm]
+						FROM @vLoopPointComm
 						WHERE wRowID = @sLoopPointCommStart
 	
 						--select @sLoopPointCommStart
-						--select * FROM [mem].[MthEndLoopPointComm] WHERE wRowID = @sLoopPointCommStart 
+						--select * FROM @vLoopPointComm WHERE wRowID = @sLoopPointCommStart 
 						SET @sPointShareRemain = @sPointShare;
 						SET @sPointNonShareRemain = @sPointNonShare;
 						-----------------------------------------------------
 						SET @sLoopExpDtlStart = (
 								SELECT MIN(wRowID)
-								FROM [mem].[MthEndLoopExpDtl]
+								FROM @vLoopExpDtl
 								WHERE wAgentCodeIn = @sPointAgentCodeIn
 									AND (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0
 								)
@@ -10846,13 +10903,13 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								@sExpLocationGrp = wLocationGrp,
 								@sExpType = LTRIM(RTRIM(wType)),
 								@sExpGroup = wExpGroup
-							FROM [mem].[MthEndLoopExpDtl] b
+							FROM @vLoopExpDtl b
 							LEFT JOIN #sCurrList cl
 								ON b.wCurrCode = cl.wCurr
 									AND cl.wToCurr = @sPointCurrCode
 							WHERE wRowID = @sLoopExpDtlStart
 	
-							--select 'A',  * FROM [mem].[MthEndLoopExpDtl] WHERE wRowID = @sLoopExpDtlStart
+							--select 'A',  * FROM @vLoopExpDtl WHERE wRowID = @sLoopExpDtlStart
 							--SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sPointCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
 							SET @sDrinkNormalDeduct = 0;
 	
@@ -10885,7 +10942,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								SET wDrinkShareSettle = wDrinkShareSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 								WHERE wRID = @sPointRid;
 	
-								UPDATE [mem].[MthEndLoopExpDtl]
+								UPDATE @vLoopExpDtl
 								SET wExpShareSettle = wExpShareSettle + (@sDrinkNormalDeduct / @sExpFinalRate)
 								WHERE wRID = @sExpRid;
 	
@@ -10909,7 +10966,7 @@ Select * from #sPointSummaryList Where wDrinkShareSettle<>0 or wDrinkNonShareSet
 								SET wDrinkNonShareSettle = wDrinkNonShareSettle + (@sDrinkNormalDeduct / @sPointFinalRatio)
 								WHERE wRID = @sPointRid;
 	
-								UPDATE [mem].[MthEndLoopExpDtl]
+								UPDATE @vLoopExpDtl
 								SET wExpNonShareSettle = wExpNonShareSettle + (@sDrinkNormalDeduct / @sExpFinalRate)
 								WHERE wRID = @sExpRid;
 	
@@ -11217,10 +11274,10 @@ STARTAT07:
 					WHILE @sLoopExpTypeStart <= 2 And @sDeduct_ExpCompareCount >0 AND @sRecondCnt > 0
 					BEGIN		
 						----- Commission ---------------------------------------
-						TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+						DELETE FROM @vLoopPointComm
 						-----
-						INSERT INTO [mem].[MthEndLoopPointComm](SPID, wRowID ,wRID, wAgentCodeIn, wLocationGrp, wComm, wPenaltyDeductLimitOn, wCurrCode, wFxRate,wIsMacauMthRate,wFxRateType, wCommSettleCurrCode)
-						SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wPriority, b.wCommDeductPriority,ISNULL(sscpl.wPriority, 9)), 
+						INSERT INTO @vLoopPointComm(wRowID ,wRID, wAgentCodeIn, wLocationGrp, wComm, wPenaltyDeductLimitOn, wCurrCode, wFxRate,wIsMacauMthRate,wFxRateType, wCommSettleCurrCode)
+						SELECT ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wPriority, b.wCommDeductPriority,ISNULL(sscpl.wPriority, 9)), 
 							b.wRID, b.wAgentCodeIn, b.wLocationGrp, 				
 							(b.wComm - b.wCommExpSettle - b.wCommBFExpSettle - b.wCommPenaltySettle - b.wCommExternalExpSettle) / (ISNULL(b.wFxRateCurrToLocal,1)/ISNULL(b.wFxRateDivideCurrToLocal,1)),
 							(CASE WHEN ss.wAgentCodeIn is null THEN 'N' ELSE 'Y' END) as wPenaltyDeductLimitOn, b.wCurr,
@@ -11248,11 +11305,11 @@ STARTAT07:
 
 						----- Expense ---------------------------------------
 						-- Change @sLoopExpTypeStart: (1)-負佣金, (2)-(負積分 + 前欠消費 + 本月消費 + 卡消費)
-						TRUNCATE TABLE [mem].[MthEndLoopExpDtl]			
+						DELETE FROM @vLoopExpDtl			
 						-----
 						IF (@sLoopExpTypeStart =1) BEGIN
-							INSERT INTO [mem].[MthEndLoopExpDtl](SPID, wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType)
-								SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wRID), 
+							INSERT INTO @vLoopExpDtl(wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType)
+								SELECT ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wRID), 
 										e.wRID, e.wAgentCodeIn, (e.wComm - e.wCommExpSettle - e.wCommBFExpSettle - e.wCommPenaltySettle - e.wCommExternalExpSettle)/ (ISNULL(e.wFxRateCurrToLocal,1)/ISNULL(e.wFxRateDivideCurrToLocal,1)) * -1,
 										0 as wExpNonShare, 0 as wExpShareSettle, 0 as wExpNonShareSettle, 0 as wDrinkGrp, e.wCurr, e.wFxRateLocalToHKD_Exp, e.wLocationGrp, 'NEG_COMM'
 									From #sCommList e
@@ -11264,8 +11321,8 @@ STARTAT07:
 									Order by e.wAgentCodeIn, e.wRID
 						END
 						ELSE IF (@sLoopExpTypeStart =2) BEGIN
-							INSERT INTO [mem].[MthEndLoopExpDtl](SPID, wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType,wExpGroup)
-								SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID), 
+							INSERT INTO @vLoopExpDtl(wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType,wExpGroup)
+								SELECT ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID), 
 										e.wRID, e.wAgentCodeIn, (e.wExpShare - e.wExpShareSettle) as wExpShare, 
 										(e.wExpNonShare - e.wExpNonShareSettle) as wExpNonShare, 0 as wExpShareSettle, 0 as wExpNonShareSettle, e.wDrinkGrp as wDrinkGrp, e.wCurrCode,
 										e.wFxRateLocalToHKD_Exp as wFxRate, e.wLocationGrp, e.wType,wExpGroup
@@ -11279,9 +11336,9 @@ STARTAT07:
 										--	AND wCurrCode = @sCommCurrCode AND e.wAgentCodeIn = @sCommAgentCodeIn
 									Order by e.wAgentCodeIn, e.wExpTypeDeductPriority, e.wPriority, e.wRecordRID
 						END
-						SELECT @sLoopExpDtlCount = COUNT(1) FROM [mem].[MthEndLoopExpDtl]
+						SELECT @sLoopExpDtlCount = COUNT(1) FROM @vLoopExpDtl
 	
-						SELECT @sLoopPointCommCount = COUNT(1) FROM [mem].[MthEndLoopPointComm]
+						SELECT @sLoopPointCommCount = COUNT(1) FROM @vLoopPointComm
 						SET @sLoopPointCommStart = 1
 						WHILE @sLoopPointCommStart <= @sLoopPointCommCount
 						BEGIN
@@ -11289,23 +11346,23 @@ STARTAT07:
 									@sCommCurrCode = wCurrCode ,@sCommIsMacauMthRate = wIsMacauMthRate,
 									@sCommFxRateType = CASE WHEN (wIsMacauMthRate = 'Y' AND wLocationGrp IN ('kor01')) THEN wFxRateType WHEN (wLocationGrp IN ('aust01') AND wCurrCode <> wCommSettleCurrCode) THEN wFxRateType ELSE 'D' END,
 									@sCommSettleCurrCode = wCommSettleCurrCode
-								FROM [mem].[MthEndLoopPointComm] WHERE wRowID = @sLoopPointCommStart
+								FROM @vLoopPointComm WHERE wRowID = @sLoopPointCommStart
 							Set @sCommRemain = @sComm;
 
 							-----------------------------------------------------
-							SET @sLoopExpDtlStart = (Select MIN(wRowID) From [mem].[MthEndLoopExpDtl] 
+							SET @sLoopExpDtlStart = (Select MIN(wRowID) From @vLoopExpDtl 
 													Where wAgentCodeIn=@sCommAgentCodeIn And (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0)
 							WHILE @sLoopExpDtlStart <= @sLoopExpDtlCount 				
 							BEGIN
 								SELECT @sExpRid = wRID, @sExpAgentCodeIn = wAgentCodeIn, @sExpShare = (wExpShare-wExpShareSettle), @sExpNonShare = (wExpNonShare-wExpNonShareSettle), @sExpDrinkGrp = wDrinkGrp,
 										@sExpCurrCode = wCurrCode, @sExpFinalRate = isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1), @sExpLocationGrp = wLocationGrp, @sExpType = LTRIM(RTRIM(wType)),
 										@sExpGroup  = wExpGroup ,@sExpFxRate =  b.wFxRate, @sRateType = isnull(b.wRateType, 'D')
-									FROM [mem].[MthEndLoopExpDtl] b
+									FROM @vLoopExpDtl b
 									LEFT JOIN #sCurrList cl ON b.wCurrCode = cl.wCurr AND cl.wToCurr = @sCommCurrCode
 									 WHERE wRowID = @sLoopExpDtlStart
 								--SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sCommCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
 								 --SELECT @sLoopComboLocationGrp ,@sLoopComboDecLocationGrp
-								IF ((SELECT COUNT(1) FROM [mem].[MthEndLoopExpDtl] b WHERE wRowID = @sLoopExpDtlStart AND wCurrCode = @sCommCurrCode ) != 0 AND @sLoopComm = 1) OR ((SELECT COUNT(1) FROM [mem].[MthEndLoopExpDtl] b WHERE wRowID = @sLoopExpDtlStart AND wCurrCode != @sCommCurrCode ) != 0 AND @sLoopComm = 2)BEGIN
+								IF ((SELECT COUNT(1) FROM @vLoopExpDtl b WHERE wRowID = @sLoopExpDtlStart AND wCurrCode = @sCommCurrCode ) != 0 AND @sLoopComm = 1) OR ((SELECT COUNT(1) FROM @vLoopExpDtl b WHERE wRowID = @sLoopExpDtlStart AND wCurrCode != @sCommCurrCode ) != 0 AND @sLoopComm = 2)BEGIN
 						
 								 --SELECT @sLoopComboLocationGrp ,@sLoopComboDecLocationGrp
 								SET @sCommDeduct=0;
@@ -11412,7 +11469,7 @@ STARTAT07:
 										wCommPenaltySettle = wCommPenaltySettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType='PENALTY' THEN @sCommDeduct_Org /@sCommFinalRatio*@sExpFinalRate*(ISNULL(wFxRateCurrToLocal,1)/ISNULL(wFxRateDivideCurrToLocal,1)) ELSE 0 END),
 										wCommExternalExpSettle = wCommExternalExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='Y' THEN @sCommDeduct /@sCommFinalRatio*@sExpFinalRate*(ISNULL(wFxRateCurrToLocal,1)/ISNULL(wFxRateDivideCurrToLocal,1)) ELSE 0 END)
 									Where wRID = @sCommRid;
-									UPDATE [mem].[MthEndLoopExpDtl] SET wExpShareSettle = wExpShareSettle + @sCommDeduct Where wRID = @sExpRid;
+									UPDATE @vLoopExpDtl SET wExpShareSettle = wExpShareSettle + @sCommDeduct Where wRID = @sExpRid;
 									---
 									--SET @sCommRemain = @sCommRemain - ROUND(@sCommDeduct/@sExpFinalRate,0,1);
 									SET @sCommRemain = @sCommRemain - (@sCommDeduct*@sExpFinalRate);
@@ -11435,7 +11492,7 @@ STARTAT07:
 										wCommBFExpSettle = wCommBFExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType='BF_EXP' THEN @sCommDeduct*@sExpFinalRate /@sCommFinalRatio*(ISNULL(wFxRateCurrToLocal,1)/ISNULL(wFxRateDivideCurrToLocal,1)) ELSE 0 END),
 										wCommExternalExpSettle = wCommExternalExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='Y' THEN @sCommDeduct /@sCommFinalRatio*@sExpFinalRate*(ISNULL(wFxRateCurrToLocal,1)/ISNULL(wFxRateDivideCurrToLocal,1)) ELSE 0 END)
 									Where wRID = @sCommRid;
-									Update [mem].[MthEndLoopExpDtl] SET wExpNonShareSettle = wExpNonShareSettle + (@sCommDeduct) Where wRID = @sExpRid;
+									Update @vLoopExpDtl SET wExpNonShareSettle = wExpNonShareSettle + (@sCommDeduct) Where wRID = @sExpRid;
 									---
 									SET @sCommRemain = @sCommRemain - (@sCommDeduct*@sExpFinalRate);
 									SET @sCommRemain = Round(@sCommRemain /@sCommFinalRatio,10);						
@@ -11596,10 +11653,10 @@ goto spreturn;
 				WHILE @sLoopExpTypeStart <= 1 And @sDeduct_ExpCompareCount >0
 				BEGIN		
 						----- Commission ---------------------------------------
-						TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+						DELETE FROM @vLoopPointComm
 						-----
-						INSERT INTO [mem].[MthEndLoopPointComm](SPID, wRowID ,wRID, wAgentCodeIn, wLocationGrp, wComm, wPenaltyDeductLimitOn, wCurrCode, wFxRate,wIsMacauMthRate,wFxRateType, wCommSettleCurrCode)
-						SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wPriority, b.wCommDeductPriority,ISNULL(sscpl.wPriority, 9)), 
+						INSERT INTO @vLoopPointComm(wRowID ,wRID, wAgentCodeIn, wLocationGrp, wComm, wPenaltyDeductLimitOn, wCurrCode, wFxRate,wIsMacauMthRate,wFxRateType, wCommSettleCurrCode)
+						SELECT ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wPriority, b.wCommDeductPriority,ISNULL(sscpl.wPriority, 9)), 
 							b.wRID, b.wAgentCodeIn, b.wLocationGrp, 				
 							(b.wComm - b.wCommExpSettle - b.wCommBFExpSettle - b.wCommPenaltySettle - b.wCommExternalExpSettle) / (ISNULL(b.wFxRateCurrToLocal,1)/ISNULL(b.wFxRateDivideCurrToLocal,1)),
 							(CASE WHEN ss.wAgentCodeIn is null THEN 'N' ELSE 'Y' END) as wPenaltyDeductLimitOn, b.wCurr,
@@ -11625,11 +11682,11 @@ goto spreturn;
 		--select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
 						----- Expense ---------------------------------------
 						-- Change @sLoopExpTypeStart: Penalty
-						TRUNCATE TABLE [mem].[MthEndLoopExpDtl]			
+						DELETE FROM @vLoopExpDtl			
 						-----
 						-- Penalty deduct local only, no global deduct
-						INSERT INTO [mem].[MthEndLoopExpDtl](SPID, wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType, wRateType)
-						SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wPenaltyRID), 
+						INSERT INTO @vLoopExpDtl(wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType, wRateType)
+						SELECT ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn, e.wPenaltyRID), 
 							wRID, e.wAgentCodeIn, (wPenalty - wPenaltySettle),
 							0 AS wExpNonShare, 0 AS wExpShareSettle, 0 AS wExpNonShareSettle, 0 AS wDrinkGrp, e.wCurrCode, e.wFxRateCurrToHKD_Pen_OrgTran, e.wLocationGrp, 'PENALTY', 'M' --e.wRateType 2016-09-02 Emily Wu 佣金扣罰息果PART不是跟M單的匯率,而統一用月RATE
 						FROM #sPenaltyList e
@@ -11639,9 +11696,9 @@ goto spreturn;
 									AND @sLoopIsGlobalDeduct = 'N'
 									--AND e.wCurrCode = @sCommCurrCode AND e.wAgentCodeIn = @sCommAgentCodeIn
 						ORDER BY e.wAgentCodeIn, e.wPenaltyRID
-						SELECT @sLoopExpDtlCount = COUNT(1) FROM [mem].[MthEndLoopExpDtl]
+						SELECT @sLoopExpDtlCount = COUNT(1) FROM @vLoopExpDtl
 	
-						SELECT @sLoopPointCommCount = COUNT(1) FROM [mem].[MthEndLoopPointComm]
+						SELECT @sLoopPointCommCount = COUNT(1) FROM @vLoopPointComm
 						SET @sLoopPointCommStart = 1
 						WHILE @sLoopPointCommStart <= @sLoopPointCommCount
 						BEGIN
@@ -11649,22 +11706,22 @@ goto spreturn;
 									@sCommCurrCode = wCurrCode ,@sCommIsMacauMthRate = wIsMacauMthRate,
 									@sCommFxRateType = CASE WHEN (wIsMacauMthRate = 'Y' AND wLocationGrp IN ('kor01')) THEN wFxRateType WHEN (wLocationGrp IN ('aust01') AND wCurrCode <> wCommSettleCurrCode) THEN wFxRateType ELSE 'D' END,
 									@sCommSettleCurrCode = wCommSettleCurrCode
-								FROM [mem].[MthEndLoopPointComm] WHERE wRowID = @sLoopPointCommStart
+								FROM @vLoopPointComm WHERE wRowID = @sLoopPointCommStart
 							Set @sCommRemain = @sComm;
 						-----------------------------------------------------
-							SET @sLoopExpDtlStart = (Select MIN(wRowID) From [mem].[MthEndLoopExpDtl] 
+							SET @sLoopExpDtlStart = (Select MIN(wRowID) From @vLoopExpDtl 
 												Where wAgentCodeIn=@sCommAgentCodeIn And (wExpShare + wExpNonShare - wExpShareSettle - wExpNonShareSettle) > 0)
 							WHILE @sLoopExpDtlStart <= @sLoopExpDtlCount 				
 							BEGIN
 								SELECT @sExpRid = wRID, @sExpAgentCodeIn = wAgentCodeIn, @sExpShare = (wExpShare-wExpShareSettle), @sExpNonShare = (wExpNonShare-wExpNonShareSettle), @sExpDrinkGrp = wDrinkGrp,
 										@sExpCurrCode = wCurrCode, @sExpFinalRate = isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1), @sExpLocationGrp = wLocationGrp, @sExpType = LTRIM(RTRIM(wType)),
 										@sExpGroup  = wExpGroup ,@sExpFxRate =  b.wFxRate, @sRateType = isnull(b.wRateType, 'D')
-									FROM [mem].[MthEndLoopExpDtl] b
+									FROM @vLoopExpDtl b
 									LEFT JOIN #sCurrList cl ON b.wCurrCode = cl.wCurr AND cl.wToCurr = @sCommCurrCode
 										WHERE wRowID = @sLoopExpDtlStart
 								--SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sCommCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
 									--SELECT @sLoopComboLocationGrp ,@sLoopComboDecLocationGrp
-								IF ((SELECT COUNT(1) FROM [mem].[MthEndLoopExpDtl] b WHERE wRowID = @sLoopExpDtlStart AND wCurrCode = @sCommCurrCode ) != 0 AND @sLoopComm = 1) OR ((SELECT COUNT(1) FROM [mem].[MthEndLoopExpDtl] b WHERE wRowID = @sLoopExpDtlStart AND wCurrCode != @sCommCurrCode ) != 0 AND @sLoopComm = 2)BEGIN
+								IF ((SELECT COUNT(1) FROM @vLoopExpDtl b WHERE wRowID = @sLoopExpDtlStart AND wCurrCode = @sCommCurrCode ) != 0 AND @sLoopComm = 1) OR ((SELECT COUNT(1) FROM @vLoopExpDtl b WHERE wRowID = @sLoopExpDtlStart AND wCurrCode != @sCommCurrCode ) != 0 AND @sLoopComm = 2)BEGIN
 								
 									--SELECT @sLoopComboLocationGrp ,@sLoopComboDecLocationGrp
 								SET @sCommDeduct=0;
@@ -11769,8 +11826,8 @@ goto spreturn;
 											wCommPenaltySettle = wCommPenaltySettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType='PENALTY' THEN @sCommDeduct_Org /@sCommFinalRatio*@sExpFinalRate*(ISNULL(wFxRateCurrToLocal,1)/ISNULL(wFxRateDivideCurrToLocal,1)) ELSE 0 END),
 											wCommExternalExpSettle = wCommExternalExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='Y' THEN @sCommDeduct /@sCommFinalRatio*@sExpFinalRate*(ISNULL(wFxRateCurrToLocal,1)/ISNULL(wFxRateDivideCurrToLocal,1)) ELSE 0 END)
 										Where wRID = @sCommRid;
-									--UPDATE [mem].[MthEndLoopExpDtl] SET wExpShareSettle = wExpShareSettle + ROUND(@sCommDeduct/@sExpFinalRate,@sPointRound,1) Where wRID = @sExpRid;
-									UPDATE [mem].[MthEndLoopExpDtl] SET wExpShareSettle = wExpShareSettle + @sCommDeduct Where wRID = @sExpRid;
+									--UPDATE @vLoopExpDtl SET wExpShareSettle = wExpShareSettle + ROUND(@sCommDeduct/@sExpFinalRate,@sPointRound,1) Where wRID = @sExpRid;
+									UPDATE @vLoopExpDtl SET wExpShareSettle = wExpShareSettle + @sCommDeduct Where wRID = @sExpRid;
 									---
 									
 									--SET @sCommRemain = @sCommRemain - ROUND(@sCommDeduct/@sExpFinalRate,0,1);
@@ -11794,7 +11851,7 @@ goto spreturn;
 											wCommBFExpSettle = wCommBFExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='N' And @sExpType='BF_EXP' THEN @sCommDeduct*@sExpFinalRate /@sCommFinalRatio*(ISNULL(wFxRateCurrToLocal,1)/ISNULL(wFxRateDivideCurrToLocal,1)) ELSE 0 END),
 											wCommExternalExpSettle = wCommExternalExpSettle + (CASE WHEN @sLoopIsGlobalDeduct='Y' THEN @sCommDeduct /@sCommFinalRatio*@sExpFinalRate*(ISNULL(wFxRateCurrToLocal,1)/ISNULL(wFxRateDivideCurrToLocal,1)) ELSE 0 END)
 										Where wRID = @sCommRid;
-									Update [mem].[MthEndLoopExpDtl] SET wExpNonShareSettle = wExpNonShareSettle + (@sCommDeduct) Where wRID = @sExpRid;
+									Update @vLoopExpDtl SET wExpNonShareSettle = wExpNonShareSettle + (@sCommDeduct) Where wRID = @sExpRid;
 									---
 									SET @sCommRemain = @sCommRemain - (@sCommDeduct*@sExpFinalRate);
 									SET @sCommRemain = Round(@sCommRemain /@sCommFinalRatio,10);						
@@ -12192,10 +12249,10 @@ Select * from #sPointSummaryList Where wDrinkShareToCash <> 0; goto SPReturn;
 		WHILE @sLoopExpTypeStart <= 1 And @sDeduct_ExpCompareCount >0
 		BEGIN		
 				----- Commission ---------------------------------------
-				TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+				DELETE FROM @vLoopPointComm
 				-----
-				INSERT INTO [mem].[MthEndLoopPointComm](SPID, wRowID ,wRID, wAgentCodeIn, wLocationGrp, wComm, wPenaltyDeductLimitOn, wCurrCode, wFxRate)
-					SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)), b.wRID, b.wAgentCodeIn, b.wLocationGrp, 				
+				INSERT INTO @vLoopPointComm(wRowID ,wRID, wAgentCodeIn, wLocationGrp, wComm, wPenaltyDeductLimitOn, wCurrCode, wFxRate)
+					SELECT ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)), b.wRID, b.wAgentCodeIn, b.wLocationGrp, 				
 						(b.wDrinkShareToCash - b.wDrinkShareToCashSettle),
 						(CASE WHEN ss.wAgentCodeIn is null THEN 'N' ELSE 'Y' END) as wPenaltyDeductLimitOn, 
 						b.wCurrCode, b.wFxRateLocalToHKD_Point as wFxRate
@@ -12217,23 +12274,23 @@ Select * from #sPointSummaryList Where wDrinkShareToCash <> 0; goto SPReturn;
 --Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 --select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
 
-			SELECT @sLoopPointCommCount = COUNT(1) FROM [mem].[MthEndLoopPointComm]
+			SELECT @sLoopPointCommCount = COUNT(1) FROM @vLoopPointComm
 			SET @sLoopPointCommStart = 1
 			WHILE @sLoopPointCommStart <= @sLoopPointCommCount
 			BEGIN
 				
 				SELECT @sCommRid = wRID,  @sCommAgentCodeIn = wAgentCodeIn, @sComm = wComm, @sCommDeductPenaltyLimitOn = wPenaltyDeductLimitOn, @sCommLocationGrp = wLocationGrp ,
 						@sCommCurrCode = wCurrCode ,@sCommFxRateToHKD = wFxRate 
-					FROM [mem].[MthEndLoopPointComm] WHERE wRowID = @sLoopPointCommStart
+					FROM @vLoopPointComm WHERE wRowID = @sLoopPointCommStart
 				Set @sCommRemain = @sComm;
 
 
 					----- Expense ---------------------------------------
 				-- Penalty
-				TRUNCATE TABLE [mem].[MthEndLoopExpDtl]			
+				DELETE FROM @vLoopExpDtl			
 				-----
-				INSERT INTO [mem].[MthEndLoopExpDtl](SPID, wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType)
-					SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn,CASE WHEN wCurrCode = @sCommCurrCode THEN 1 ELSE 2 END, e.wPenaltyRID), 
+				INSERT INTO @vLoopExpDtl(wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType)
+					SELECT ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn,CASE WHEN wCurrCode = @sCommCurrCode THEN 1 ELSE 2 END, e.wPenaltyRID), 
 							wRID, e.wAgentCodeIn, (wPenalty - wPenaltySettle),
 							0 as wExpNonShare, 0 as wExpShareSettle, 0 as wExpNonShareSettle, 0 as wDrinkGrp, e.wCurrCode, e.wFxRateCurrToHKD_Pen, e.wLocationGrp, 'PENALTY'
 						From #sPenaltyList e
@@ -12244,16 +12301,16 @@ Select * from #sPointSummaryList Where wDrinkShareToCash <> 0; goto SPReturn;
 									AND wCurrCode  = @sCommCurrCode
 						Order by e.wAgentCodeIn, e.wPenaltyRID
 				-----
-				SELECT @sLoopExpDtlCount = COUNT(1) FROM [mem].[MthEndLoopExpDtl]
+				SELECT @sLoopExpDtlCount = COUNT(1) FROM @vLoopExpDtl
 
 				-----------------------------------------------------
-				SET @sLoopExpDtlStart = (Select MIN(wRowID) From [mem].[MthEndLoopExpDtl] 
+				SET @sLoopExpDtlStart = (Select MIN(wRowID) From @vLoopExpDtl 
 										Where wAgentCodeIn=@sCommAgentCodeIn And (wExpShare - wExpShareSettle) >0)
 				WHILE @sLoopExpDtlStart <= @sLoopExpDtlCount 				
 				BEGIN		
 						SELECT @sExpRid = wRID, @sExpAgentCodeIn = wAgentCodeIn, @sExpShare = (wExpShare-wExpShareSettle), @sExpNonShare = (wExpNonShare-wExpNonShareSettle), @sExpDrinkGrp = wDrinkGrp,
 								@sExpCurrCode = wCurrCode, @sExpFinalRate = isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1), @sExpLocationGrp = wLocationGrp, @sExpType = LTRIM(RTRIM(wType)) 
-							FROM [mem].[MthEndLoopExpDtl] b
+							FROM @vLoopExpDtl b
 							LEFT JOIN #sCurrList cl ON b.wCurrCode = cl.wCurr AND cl.wToCurr = @sCommCurrCode
 							 WHERE wRowID = @sLoopExpDtlStart
 						--SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sCommCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
@@ -12282,7 +12339,7 @@ Select * from #sPointSummaryList Where wDrinkShareToCash <> 0; goto SPReturn;
 							---		
 							Update #sPenaltyList Set wPenaltySettle = wPenaltySettle + (@sCommDeduct/@sExpFinalRate) Where wRID = @sExpRid;
 							Update #sPointSummaryList Set wDrinkShareToCashSettle = wDrinkShareToCashSettle + @sCommDeduct  Where wRID = @sCommRid;
-							Update [mem].[MthEndLoopExpDtl] SET wExpShareSettle = wExpShareSettle + @sCommDeduct Where wRID = @sExpRid;
+							Update @vLoopExpDtl SET wExpShareSettle = wExpShareSettle + @sCommDeduct Where wRID = @sExpRid;
 							---
 							SET @sCommRemain = @sCommRemain - (@sCommDeduct/@sExpFinalRate);
 							SET @sCommRemain = Round(@sCommRemain /@sCommFinalRatio,10);	-- remain revert base on FinalRatio (the real value used)						
@@ -12407,10 +12464,10 @@ Select * from #sPointSummaryList Where wDrinkShareToCash <> 0; goto SPReturn;
 		WHILE @sLoopExpTypeStart <= 1 And @sDeduct_ExpCompareCount >0
 		BEGIN		
 			----- Commission ---------------------------------------
-			TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+			DELETE FROM @vLoopPointComm
 			-----
-			INSERT INTO [mem].[MthEndLoopPointComm](SPID, wRowID ,wRID, wAgentCodeIn, wLocationGrp, wComm, wPenaltyDeductLimitOn, wCurrCode, wFxRate)
-				SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)), b.wRID, b.wAgentCodeIn, b.wLocationGrp, 				
+			INSERT INTO @vLoopPointComm(wRowID ,wRID, wAgentCodeIn, wLocationGrp, wComm, wPenaltyDeductLimitOn, wCurrCode, wFxRate)
+				SELECT ROW_NUMBER() OVER(ORDER BY b.wAgentCodeIn, b.wExpirePeriod, b.wPriority, ISNULL(sscpl.wPriority, 9)), b.wRID, b.wAgentCodeIn, b.wLocationGrp, 				
 					(b.wDrinkShareToCash - b.wDrinkShareToCashSettle),
 					(CASE WHEN ss.wAgentCodeIn is null THEN 'N' ELSE 'Y' END) as wPenaltyDeductLimitOn, 
 					b.wCurrCode, b.wFxRateLocalToHKD_Point as wFxRate
@@ -12432,23 +12489,23 @@ Select * from #sPointSummaryList Where wDrinkShareToCash <> 0; goto SPReturn;
 --Select sum(wDrinkShareSettle), sum(wDrinkShare-wDrinkShareSettle), sum(wDrinkNonShareSettle), sum(wDrinkNonShare-wDrinkNonShareSettle), sum(wDrinkMixSettle), sum(wDrinkMix-wDrinkMixSettle) from #sPointSummaryList
 --select sum(wExpShareSettle), sum(wExpShare-wExpShareSettle), sum(wExpNonShareSettle), sum(wExpNonShare-wExpNonShareSettle) from #sExpSummaryList
 
-			SELECT @sLoopPointCommCount = COUNT(1) FROM [mem].[MthEndLoopPointComm]
+			SELECT @sLoopPointCommCount = COUNT(1) FROM @vLoopPointComm
 			SET @sLoopPointCommStart = 1
 			WHILE @sLoopPointCommStart <= @sLoopPointCommCount
 			BEGIN
 				
 				SELECT @sCommRid = wRID,  @sCommAgentCodeIn = wAgentCodeIn, @sComm = wComm, @sCommDeductPenaltyLimitOn = wPenaltyDeductLimitOn, @sCommLocationGrp = wLocationGrp ,
 						@sCommCurrCode = wCurrCode ,@sCommFxRateToHKD = wFxRate 
-					FROM [mem].[MthEndLoopPointComm] WHERE wRowID = @sLoopPointCommStart
+					FROM @vLoopPointComm WHERE wRowID = @sLoopPointCommStart
 				Set @sCommRemain = @sComm;
 
 
 					----- Expense ---------------------------------------
 				-- Penalty
-				TRUNCATE TABLE [mem].[MthEndLoopExpDtl]			
+				DELETE FROM @vLoopExpDtl			
 				-----
-				INSERT INTO [mem].[MthEndLoopExpDtl](SPID, wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType)
-					SELECT @@SPID, ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn,CASE WHEN wCurrCode = @sCommCurrCode THEN 1 ELSE 2 END, e.wPenaltyRID), 
+				INSERT INTO @vLoopExpDtl(wRowID ,wRID, wAgentCodeIn, wExpShare, wExpNonShare, wExpShareSettle, wExpNonShareSettle, wDrinkGrp, wCurrCode, wFxRate, wLocationGrp, wType)
+					SELECT ROW_NUMBER() OVER(ORDER BY e.wAgentCodeIn,CASE WHEN wCurrCode = @sCommCurrCode THEN 1 ELSE 2 END, e.wPenaltyRID), 
 							wRID, e.wAgentCodeIn, (wPenalty - wPenaltySettle),
 							0 as wExpNonShare, 0 as wExpShareSettle, 0 as wExpNonShareSettle, 0 as wDrinkGrp, e.wCurrCode, e.wFxRateCurrToHKD_Pen, e.wLocationGrp, 'PENALTY'
 						From #sPenaltyList e
@@ -12459,16 +12516,16 @@ Select * from #sPointSummaryList Where wDrinkShareToCash <> 0; goto SPReturn;
 									AND wCurrCode != @sCommCurrCode
 						Order by e.wAgentCodeIn, e.wPenaltyRID
 				-----
-				SELECT @sLoopExpDtlCount = COUNT(1) FROM [mem].[MthEndLoopExpDtl]
+				SELECT @sLoopExpDtlCount = COUNT(1) FROM @vLoopExpDtl
 
 				-----------------------------------------------------
-				SET @sLoopExpDtlStart = (Select MIN(wRowID) From [mem].[MthEndLoopExpDtl] 
+				SET @sLoopExpDtlStart = (Select MIN(wRowID) From @vLoopExpDtl 
 										Where wAgentCodeIn=@sCommAgentCodeIn And (wExpShare - wExpShareSettle) >0)
 				WHILE @sLoopExpDtlStart <= @sLoopExpDtlCount 				
 				BEGIN		
 						SELECT @sExpRid = wRID, @sExpAgentCodeIn = wAgentCodeIn, @sExpShare = (wExpShare-wExpShareSettle), @sExpNonShare = (wExpNonShare-wExpNonShareSettle), @sExpDrinkGrp = wDrinkGrp,
 								@sExpCurrCode = wCurrCode, @sExpFinalRate = isnull(cl.wFxRateDaily,1) / isnull(cl.wFxRateDivideDaily,1), @sExpLocationGrp = wLocationGrp, @sExpType = LTRIM(RTRIM(wType)) 
-							FROM [mem].[MthEndLoopExpDtl] b
+							FROM @vLoopExpDtl b
 							LEFT JOIN #sCurrList cl ON b.wCurrCode = cl.wCurr AND cl.wToCurr = @sCommCurrCode
 							 WHERE wRowID = @sLoopExpDtlStart
 						--SET @sPointRound = (CASE WHEN @sLoopIsGlobalDeduct='Y' And @sCommCurrCode<>@sExpCurrCode THEN 0 ELSE 10 END) 
@@ -12491,9 +12548,9 @@ Select * from #sPointSummaryList Where wDrinkShareToCash <> 0; goto SPReturn;
 							---		
 							Update #sPenaltyList Set wPenaltySettle = wPenaltySettle + (@sCommDeduct) Where wRID = @sExpRid;
 							--Update #sPointSummaryList Set wDrinkShareToCashSettle = wDrinkShareToCashSettle + Round( @sCommDeduct /@sCommFinalRatio,@sPointRound,1) Where wRID = @sCommRid;
-							--Update [mem].[MthEndLoopExpDtl] SET wExpShareSettle = wExpShareSettle + ROUND(@sCommDeduct/@sExpFinalRate,0,1) Where wRID = @sExpRid;
+							--Update @vLoopExpDtl SET wExpShareSettle = wExpShareSettle + ROUND(@sCommDeduct/@sExpFinalRate,0,1) Where wRID = @sExpRid;
 							Update #sPointSummaryList Set wDrinkShareToCashSettle = wDrinkShareToCashSettle +   @sCommDeduct /@sCommFinalRatio*@sExpFinalRate Where wRID = @sCommRid;
-							Update [mem].[MthEndLoopExpDtl] SET wExpShareSettle = wExpShareSettle + @sCommDeduct Where wRID = @sExpRid;
+							Update @vLoopExpDtl SET wExpShareSettle = wExpShareSettle + @sCommDeduct Where wRID = @sExpRid;
 							---
 							SET @sCommRemain = @sCommRemain - (@sCommDeduct*@sExpFinalRate);
 							SET @sCommRemain = Round(@sCommRemain /@sCommFinalRatio,10);	-- remain revert base on FinalRatio (the real value used)						
@@ -13516,8 +13573,8 @@ select 'A', sum(wComm), sum(wCommBFExpSettle), sum(wCommPenaltySettle), sum(wCom
 		
 --select 'A',1a, * from #sRollCommissionDtlSum;
 	-----------------------------------------------------------------
-	TRUNCATE TABLE [mem].[MthEndLoopExpDtl]
-	TRUNCATE TABLE [mem].[MthEndLoopPointComm]
+	DELETE FROM @vLoopExpDtl
+	DELETE FROM @vLoopPointComm
 	SET @sLoopPointCommCount = 0
 	SET @sLoopPointCommStart = 1
 	SET @sLoopExpDtlCount = 0
@@ -13824,11 +13881,11 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 				--		(select wAgentCodeIn from #sAgentUnShowList)
 				-------
 				Update s Set 
-					 wC_CommOrg=(CASE WHEN isnull(wC_Comm,0)<>0 THEN round(wC_CommRate * wC_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
+					 --wC_CommOrg=(CASE WHEN isnull(wC_Comm,0)<>0 THEN round(wC_CommRate * wC_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
 					 wC_DrinkOrg=(CASE WHEN isnull(wC_Drink,0)<>0 THEN wC_DrinkRate * wC_RollOrg ELSE 0 END),
 					 wS_CommOrg=(CASE WHEN (ISNULL(wS_Comm,0)<>0 OR ISNULL(wS_CommIOUSpecial,0)<>0 OR ISNULL(wS_CommHoldIOUSpecial,0)<>0 OR ISNULL(wS_CommBFIOUSpecial,0)<>0) THEN round(wS_CommRate * wS_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
 					 wS_DrinkOrg=(CASE WHEN isnull(wS_Drink,0)<>0 THEN wS_DrinkRate * wS_RollOrg ELSE 0 END),
-					 wI_CommOrg=(CASE WHEN (ISNULL(wI_Comm,0)<>0 OR ISNULL(wI_CommIOUSpecial,0)<>0 OR ISNULL(wI_CommHoldIOUSpecial,0)<>0 OR ISNULL(wI_CommBFIOUSpecial,0)<>0) THEN round(wI_CommRate * wI_RollOrg / (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
+					 --wI_CommOrg=(CASE WHEN (ISNULL(wI_Comm,0)<>0 OR ISNULL(wI_CommIOUSpecial,0)<>0 OR ISNULL(wI_CommHoldIOUSpecial,0)<>0 OR ISNULL(wI_CommBFIOUSpecial,0)<>0) THEN round(wI_CommRate * wI_RollOrg / (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
 					 wI_DrinkOrg=(CASE WHEN isnull(wI_Drink,0)<>0 THEN wI_DrinkRate * wI_RollOrg ELSE 0 END),
 					 wCI_CommOrg=(CASE WHEN (ISNULL(wCI_Comm,0)<>0 OR ISNULL(wCI_CommIOUSpecial,0)<>0 OR ISNULL(wCI_CommHoldIOUSpecial,0)<>0 OR ISNULL(wCI_CommBFIOUSpecial,0)<>0) THEN round(wCI_CommRate * wCI_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END), 
 					 wCI_DrinkOrg=(CASE WHEN isnull(wCI_Drink,0)<>0 THEN wCI_DrinkRate * wCI_RollOrg ELSE 0 END),
@@ -14740,11 +14797,11 @@ Select 'A', * from #sRollCommissionDtlSum Where wFinalResult='Y' order by wagent
 
 				--Drink Not Rounding For App
 				Update s Set 
-					 wC_CommOrg=(CASE WHEN isnull(wC_Comm,0)<>0 THEN round(wC_CommRate * wC_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
+					 --wC_CommOrg=(CASE WHEN isnull(wC_Comm,0)<>0 THEN round(wC_CommRate * wC_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
 					 wC_DrinkOrg=(CASE WHEN isnull(wC_Drink,0)<>0 THEN wC_DrinkRate * wC_RollOrg ELSE 0 END),
 					 wS_CommOrg=(CASE WHEN (ISNULL(wS_Comm,0)<>0 OR ISNULL(wS_CommIOUSpecial,0)<>0 OR ISNULL(wS_CommHoldIOUSpecial,0)<>0 OR ISNULL(wS_CommBFIOUSpecial,0)<>0) THEN round(wS_CommRate * wS_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
 					 wS_DrinkOrg=(CASE WHEN isnull(wS_Drink,0)<>0 THEN wS_DrinkRate * wS_RollOrg ELSE 0 END),
-					 wI_CommOrg=(CASE WHEN (ISNULL(wI_Comm,0)<>0 OR ISNULL(wI_CommIOUSpecial,0)<>0 OR ISNULL(wI_CommHoldIOUSpecial,0)<>0 OR ISNULL(wI_CommBFIOUSpecial,0)<>0) THEN round(wI_CommRate * wI_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
+					 --wI_CommOrg=(CASE WHEN (ISNULL(wI_Comm,0)<>0 OR ISNULL(wI_CommIOUSpecial,0)<>0 OR ISNULL(wI_CommHoldIOUSpecial,0)<>0 OR ISNULL(wI_CommBFIOUSpecial,0)<>0) THEN round(wI_CommRate * wI_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END),
 					 wI_DrinkOrg=(CASE WHEN isnull(wI_Drink,0)<>0 THEN wI_DrinkRate * wI_RollOrg ELSE 0 END),
 					 wCI_CommOrg=(CASE WHEN (ISNULL(wCI_Comm,0)<>0 OR ISNULL(wCI_CommIOUSpecial,0)<>0 OR ISNULL(wCI_CommHoldIOUSpecial,0)<>0 OR ISNULL(wCI_CommBFIOUSpecial,0)<>0) THEN round(wCI_CommRate * wCI_RollOrg/ (CASE WHEN s.wCustType ='Y' THEN 2 ELSE 1 END),0) ELSE 0 END), 
 					 wCI_DrinkOrg=(CASE WHEN isnull(wCI_Drink,0)<>0 THEN wCI_DrinkRate * wCI_RollOrg ELSE 0 END),
@@ -15627,10 +15684,6 @@ SPReturn:
 		DROP TABLE #sDeduct_ExpCompareList
 	IF OBJECT_ID('tempdb..#sExcludeRollingCurr') IS NOT NULL
 		DROP TABLE #sExcludeRollingCurr		
-	IF OBJECT_ID('tempdb..[mem].[MthEndLoopPointComm]') IS NOT NULL
-		DROP TABLE [mem].[MthEndLoopPointComm]		
-	IF OBJECT_ID('tempdb..[mem].[MthEndLoopExpDtl]') IS NOT NULL
-		DROP TABLE [mem].[MthEndLoopExpDtl]
 	IF OBJECT_ID('tempdb..#sGuidAgent') IS NOT NULL
 		DROP TABLE #sGuidAgent
 	IF OBJECT_ID('tempdb..#sMthEnd_ECityBPlayList') IS NOT NULL
@@ -15665,9 +15718,9 @@ SPReturn:
 		DROP TABLE #sSpecialIOURollingList
 	IF OBJECT_ID('tempdb..#sIOUTran') IS NOT NULL
 		DROP TABLE #sIOUTran
+	IF OBJECT_ID('tempdb..#sPokerAgentCommDtl') IS NOT NULL
+		DROP TABLE #sPokerAgentCommDtl		
 
-	DELETE [mem].[MthEndLoopExpDtl] WHERE SPID = @@SPID;
-	DELETE [mem].[MthEndLoopPointComm] WHERE SPID = @@SPID;
 END
 SET ANSI_NULLS ON
 

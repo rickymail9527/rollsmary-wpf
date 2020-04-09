@@ -2,8 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
-CREATE VIEW [dbo].[vwShiftAuth]
+CREATE View [dbo].[vwShiftAuth]
 AS
 
 SELECT
@@ -22,9 +21,6 @@ LEFT JOIN
 	musr u WITH (NOLOCK) ON sa.wUserRID = u.RowID
 LEFT JOIN
 	musr uu WITH (NOLOCK) ON sa.wUpdBy = uu.RowID
-
-
-
 
 
 GO

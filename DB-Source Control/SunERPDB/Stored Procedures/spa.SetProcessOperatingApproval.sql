@@ -269,8 +269,7 @@ BEGIN CATCH
 	        @xstate INT,
 	        @sProcedureName VARCHAR(100),
 	        @sRtnCodeLog INT,
-	        @sErrMessageLog NVARCHAR(4000),
-			@sErrorMessage		NVARCHAR(4000);
+	        @sErrMessageLog NVARCHAR(4000)
 
 		SELECT 
 	        @sErrorNum = ERROR_NUMBER(), 
@@ -287,12 +286,9 @@ BEGIN CATCH
 	        ROLLBACK;
 		END
 
-	    SET @sErrorMessage = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
-		IF (@pErrMsg = '')
-		SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+	    SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 		
 	    -- Write Log
-	    EXEC RollsMary.spa.WriteErrorLog -1, -1, @sProcedureName, @sErrorMessage, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+	    EXEC RollsMary.spa.WriteErrorLog -1, -1, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
 END CATCH
-
 GO

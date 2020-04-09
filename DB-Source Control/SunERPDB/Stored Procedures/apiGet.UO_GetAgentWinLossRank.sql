@@ -78,27 +78,11 @@ BEGIN
 			UNION ALL
 			SELECT RowID, wAgentCodeIn, wTranNo, wShowType FROM RollsMary.dbo.eRollTran WITH (NOLOCK)
 		),
-		ctePitTranCapitalAmt AS (
-			SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-			FROM  dbo.PitTranCapital  ptc 
-			WHERE ptc.RecType='Capital'
-			AND ptc.RecStatus = 'A'
-			GROUP BY ptc.PitTranRID
-        ),
-	       ctePitTranLevelAmt AS (
-			SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-			FROM  dbo.PitTranCapital  ptc 
-			WHERE ptc.RecType='Leave'
-			AND ptc.RecStatus = 'A'
-			GROUP BY ptc.PitTranRID
-        ),
 		cteWinLoss AS (
 			SELECT ert.wAgentCodeIn,
-				SUM((ISNULL(ptl.LeaveAmt,0)-ISNULL(ptc.CapitalAmt,0)) * pt.FxRate) AS wWinLoss
+				SUM(ptr.WinLoss * pt.FxRate) AS wWinLoss
 			FROM dbo.PitTran pt
-		--	LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-		    LEFT JOIN ctePitTranCapitalAmt ptc ON ptc.PitTranRID = pt.RowID
-			LEFT JOIN ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID 
+			LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 		--	FROM RollsMary.dbo.eCustWinLossTran ecwlt
 			INNER JOIN cteAllRollTran ert
 				ON pt.RollTranNo = ert.wTranNo
@@ -114,7 +98,6 @@ BEGIN
 			WHERE ert.wAgentCodeIn <> @pAgentCodeIn
 				AND ISNULL(ert.wShowType, '') IN ('', 'BX','E')
 				AND msp.wYear + msp.wMonth = @pYearMth
-				AND pt.RecStatus <> 'D'
 			GROUP BY ert.wAgentCodeIn
 
 			--SELECT 		

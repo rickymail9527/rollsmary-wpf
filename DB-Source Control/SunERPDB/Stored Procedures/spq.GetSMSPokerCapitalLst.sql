@@ -31,15 +31,15 @@ BEGIN
     INNER JOIN dbo.PokerTranAgentRoll AS ptar
         ON ptar.RowID = parc.PokerTranAgentRollRID
     LEFT JOIN dbo.LookUpItem          AS ct
-        ON ct.RecType = 'SMS_POKER_CAPITAL_TYPE'
+        ON ct.RecType = 'POKER_CAPITAL_TYPE'
            AND ct.RecCode = parc.AmtType
            AND parc.RecType = 'CAPITAL'
     LEFT JOIN dbo.LookUpItem          AS lt
-        ON lt.RecType = 'SMS_POKER_LEAVE_TYPE'
+        ON lt.RecType = 'POKER_LEAVE_TYPE'
            AND lt.RecCode = parc.AmtType
            AND parc.RecType = 'LEAVE'
     LEFT JOIN dbo.LookUpItem          AS ca
-        ON ca.RecType = 'SMS_POKER_LEAVE_ACTION'
+        ON ca.RecType = 'POKER_LEAVE_ACTION'
            AND ca.RecCode = parc.LeaveAction
            AND parc.RecType = 'LEAVE'
     WHERE parc.PokerAgentRollRID = @pPokerAgentRollRID

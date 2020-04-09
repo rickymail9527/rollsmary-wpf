@@ -30,5 +30,6 @@ END
 
 
 
-
+GO
+GRANT EXECUTE ON  [dbo].[fnSHRInterfaceOn] TO [ITUserSU]
 GO

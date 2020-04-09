@@ -4,6 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 
+
 CREATE VIEW [mdRpt].[vwAgent] AS 
 
   SELECT wAgentCodeIn, wAgentCode_Display, wCName,wAgentCode, wAgentCode_Old FROM dbo.mAgent

@@ -53,7 +53,7 @@ BEGIN
 	WHERE 
 		(@sAppType = '' OR ar.AppType = @sAppType)
 		AND 
-		(@sMacAddress = '' OR ar.MacAddress = @sMacAddress)		
+		(ar.MacAddress = @sMacAddress)		
 
 END
 GO

@@ -29,11 +29,6 @@ BEGIN
 		@sCreditAmt         NUMERIC(18, 4) = 0,
         @sCreditPresetAmt   NUMERIC(18, 4) = 0,
 		@sSumTTLOutstanding NUMERIC(18, 4) = 0,
-		@sSumTTLIOUFreezeAmt NUMERIC(18, 4) = 0,
-		@sSumIOUAmt			NUMERIC(18, 4) = 0,
-		@sSumOverdue		NUMERIC(18, 4) = 0,
-		@sWholeLineMaxDayPassed INT = 0,
-		@sIsUpLvAgent		BIT,
 		@sNow                    DATETIME2(7) = dbo.fnUTC8Now()
 
 	IF (@pIsSpecial <> 1) BEGIN
@@ -81,7 +76,7 @@ BEGIN
 	--	AgentCodeIn						VARCHAR(14), 
 	--	AgentCName						NVARCHAR(50),
 	--	AgentCode_Display				NVARCHAR(30),
-	--	IsUpLvAgent						BIT,
+	--	UpLvAgentCode					NVARCHAR(20),
 	--	UpLvAgentCode_Display			NVARCHAR(30),
 	--	UpLvAgentCodeIn				VARCHAR(14),
 	--	UpLvAgentNickName				NVARCHAR(40),
@@ -91,10 +86,6 @@ BEGIN
 	--	CreditAmt						NUMERIC(18, 4),
  --       CreditPresetAmt				NUMERIC(18, 4),
  --       SumTTLOutstanding				NUMERIC(18, 4),
-	--	SumIOUAmt						NUMERIC(18, 4),
-	--	SumOverdue						NUMERIC(18, 4),
-	--	WholeLineMaxDayPassed			INT,
-	--	SumTTLIOUFreezeAmt				NUMERIC(18, 4),
  --       IOUAmtHKD						DECIMAL(38, 4),
  --       OverdueHKD						DECIMAL(38, 4),
  --       FreezeAmtHKD					DECIMAL(38, 4),
@@ -123,7 +114,14 @@ BEGIN
 
 	IF ISNULL(@sUpLvAgentCodeIn, '') <> ''
     BEGIN
-		SET @sIsUpLvAgent = 0
+		SELECT
+			@sUpLvAgentCode_Display = wAgentCode_Display,
+			@sUpLvAgentNickName = wNickName,
+			@sUpLvAgentCName = wCName
+		FROM 
+			RollsMary.dbo.mAgent WITH (NOLOCK)
+		WHERE
+			wAgentCodeIn = @sUpLvAgentCodeIn
 	
 		SELECT
 			@sUpLvAgentIdentity = ISNULL(lUp.Title, ai.wAgentIdentity)
@@ -146,21 +144,6 @@ BEGIN
             ON ect.wCurrCode = currList.wCurrCode
         WHERE ect.wAgentCodeIn = @sUpLvAgentCodeIn
               AND ect.wStatus = 'O';
-	END
-	ELSE
-	BEGIN
-		SET @sIsUpLvAgent = 1
-		SET @sUpLvAgentCodeIn = @sAgentCodeIn
-	END
-
-	SELECT
-		@sUpLvAgentCode_Display = wAgentCode_Display,
-		@sUpLvAgentNickName = wNickName,
-		@sUpLvAgentCName = wCName
-	FROM 
-		RollsMary.dbo.mAgent WITH (NOLOCK)
-	WHERE
-		wAgentCodeIn = @sUpLvAgentCodeIn
 
 		DECLARE @GetAgentSummaryCredit_UpLvl_V3_ResultData TABLE
 		(
@@ -334,44 +317,14 @@ BEGIN
                                                           'HKD';
 
         SELECT @sSumTTLOutstanding
-				= (gasculvrd.wTTLOutstanding_CAP_N + gasculvrd.wTTLOutstanding_MTH_N + gasculvrd.wTTLOutstanding_MASTER_N + gasculvrd.wTTLOutstanding_CREDIT_N + gasculvrd.wTTLOutstanding_IOU_N
-				+ gasculvrd.wTTLOutstanding_CIO_N + gasculvrd.wTTLOutstanding_CH_N + gasculvrd.wTTLOutstanding_Y_N + gasculvrd.wTTLOutstanding_F_N
-				)
-				+ (gasculvrd.wTTLOutstanding_CAP_OD + gasculvrd.wTTLOutstanding_MTH_OD + gasculvrd.wTTLOutstanding_MASTER_OD + gasculvrd.wTTLOutstanding_CREDIT_OD + gasculvrd.wTTLOutstanding_IOU_OD
+            = (gasculvrd.wTTLOutstanding_CAP_N + gasculvrd.wTTLOutstanding_MTH_N + gasculvrd.wTTLOutstanding_MASTER_N + gasculvrd.wTTLOutstanding_CREDIT_N + gasculvrd.wTTLOutstanding_IOU_N
+               + gasculvrd.wTTLOutstanding_CIO_N + gasculvrd.wTTLOutstanding_CH_N + gasculvrd.wTTLOutstanding_Y_N + gasculvrd.wTTLOutstanding_F_N
+              )
+              + (gasculvrd.wTTLOutstanding_CAP_OD + gasculvrd.wTTLOutstanding_MTH_OD + gasculvrd.wTTLOutstanding_MASTER_OD + gasculvrd.wTTLOutstanding_CREDIT_OD + gasculvrd.wTTLOutstanding_IOU_OD
                  + gasculvrd.wTTLOutstanding_CIO_OD + gasculvrd.wTTLOutstanding_CH_OD + gasculvrd.wTTLOutstanding_Y_OD + gasculvrd.wTTLOutstanding_F_OD
-                ),
-				@sSumIOUAmt 
-				= (wRealOutstanding_CAP + wRealOutstanding_MTH + wRealOutstanding_MASTER + wRealOutstanding_CREDIT)
-				+ (wRealOutstanding_IOU + wRealOutstanding_CIO) + wRealOutstanding_F + wRealOutstanding_Y
-				+ (wTTLOutstanding_F_NSettle + wTTLOutstanding_Y_NSettle),
-				@sSumOverdue = 
-				(wRealOutstanding_CAP_OD + wRealOutstanding_MTH_OD + wRealOutstanding_MASTER_OD + wRealOutstanding_CREDIT_OD)
-				+ (wRealOutstanding_IOU_OD + wRealOutstanding_CIO_OD)
-				+ wRealOutstanding_F_OD + wRealOutstanding_Y_OD + wRealOutstanding_POKER_OD,
-				@sSumTTLIOUFreezeAmt = wTTLFreezeAmt
+                )
         FROM @GetAgentSummaryCredit_UpLvl_V3_ResultData AS gasculvrd;
-
-		SELECT 
-			@sWholeLineMaxDayPassed 
-			= MAX(CASE
-				WHEN miou.wMType IN ( 'Y', 'F' ) THEN DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1
-				ELSE DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1
-			END)
-		FROM RollsMary.dbo.mAgent            AS ma
-		INNER JOIN RollsMary.dbo.mAgentLevel AS mal
-			ON mal.wAgentCodeIn = ma.wAgentCodeIn
-		LEFT JOIN RollsMary.dbo.mAgentIOU AS miou
-				ON miou.wAgentCodeIn = ma.wAgentCodeIn
-		WHERE 
-			mal.wLvlAgentCodeIn = @sUpLvAgentCodeIn
-		AND 
-			ISNULL(mal.wExpireYearMth, '') = ''
-		AND
-			(
-				miou.wCheckOutDateTime IS NOT NULL
-				OR miou.wAgentCodeIn IS NULL
-			)
-			AND miou.wMType <> 'CH'	
+    END;
 
 	SELECT 
 		wToCurr                AS wCurrCode,
@@ -424,7 +377,6 @@ BEGIN
 			@sAgentCodeIn AS AgentCodeIn, 
 			a.wCName AS AgentCName,
 			a.wAgentCode_Display AS AgentCode_Display,
-			@sIsUpLvAgent AS IsUpLvAgent,
 			@sUpLvAgentCode_Display AS UpLvAgentCode_Display,
 			@sUpLvAgentCodeIn AS UpLvAgentCodeIn,
 			@sUpLvAgentNickName AS UpLvAgentNickName,
@@ -434,10 +386,6 @@ BEGIN
 			@sCreditAmt AS CreditAmt,
 			@sCreditPresetAmt AS CreditPresetAmt,
 			@sSumTTLOutstanding AS SumTTLOutstanding,
-			@sSumIOUAmt AS SumIOUAmt,
-			@sSumOverdue AS SumOverdue,
-			@sWholeLineMaxDayPassed AS WholeLineMaxDayPassed,
-			@sSumTTLIOUFreezeAmt AS SumTTLIOUFreezeAmt,
 			agentIOU.AmountHKD           AS IOUAmtHKD,
             agentIOU.OverdueHKD          AS OverdueHKD,
             agentIOU.FreezeAmtHKD        AS FreezeAmtHKD,
@@ -514,20 +462,16 @@ BEGIN
 			@sAgentCodeIn AS AgentCodeIn, 
 			a.wCName AS AgentCName,
 			a.wAgentCode_Display AS AgentCode_Display,
-			@sIsUpLvAgent AS IsUpLvAgent,
 			@sUpLvAgentCode_Display AS UpLvAgentCode_Display,
 			@sUpLvAgentCodeIn AS UpLvAgentCodeIn,
 			@sUpLvAgentNickName AS UpLvAgentNickName,
 			@sUpLvAgentCName AS UpLvAgentCName,
 			@sUpLvAgentIdentity AS UpLvAgentIdentity,
+			@sUpLvAgentIdentity AS UpLvAgentIdentity,
 			@sEquityOrMonthlyInterestAmt AS EquityOrMonthlyInterestAmt,
 			@sCreditAmt AS CreditAmt,
 			@sCreditPresetAmt AS CreditPresetAmt,
 			@sSumTTLOutstanding AS SumTTLOutstanding,
-			@sSumIOUAmt AS SumIOUAmt,
-			@sSumOverdue AS SumOverdue,
-			@sWholeLineMaxDayPassed AS WholeLineMaxDayPassed,
-			@sSumTTLIOUFreezeAmt AS SumTTLIOUFreezeAmt,
 			agentIOU.AmountHKD           AS IOUAmtHKD,
             agentIOU.OverdueHKD          AS OverdueHKD,
             agentIOU.FreezeAmtHKD        AS FreezeAmtHKD,

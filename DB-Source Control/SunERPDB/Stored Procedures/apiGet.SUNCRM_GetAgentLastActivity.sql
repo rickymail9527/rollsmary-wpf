@@ -159,7 +159,7 @@ BEGIN
      FROM #sAllRollTran AS ert WITH (NOLOCK)
          INNER JOIN PitTran pt
              ON pt.RollTranNo = ert.wTranNo
-     WHERE ert.wAgentCodeIn = @pAgentCodeIn AND pt.RecStatus <>'D'
+     WHERE ert.wAgentCodeIn = @pAgentCodeIn
      UNION
      SELECT MAX(ect.wCurDateTime) AS wDate,
             N'存/取款' AS wTitle,
@@ -182,7 +182,7 @@ BEGIN
             '#FFFFFF' AS wText,
             '#50c1c9' AS wBG
      FROM RollsMary.dbo.eIOUTran AS eit WITH (NOLOCK)
-     WHERE eit.wTranType IN ( 'IO', 'CIO', 'SO','PO' )
+     WHERE eit.wTranType IN ( 'IO', 'CIO', 'SO' )
            AND eit.wAgentCodeIn = @pAgentCodeIn
      UNION
      SELECT MAX(esit.wCurDateTime) AS wDate,
@@ -207,27 +207,10 @@ BEGIN
     INTO #sCurrCodeLst
     FROM RollsMary.dbo.fnGetCurrList_All('', 'HKD', '', '') AS fgcla;
 
-	;WITH ctePitTranCapitalAmt AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Capital'
-		AND ptc.RecStatus ='A'
-		GROUP BY ptc.PitTranRID
-	),
-	ctePitTranLevelAmt AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Leave'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-	),
-	ctePitTranSummary AS (
-		SELECT pt.RowID, (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc1.CapitalAmt,0)) AS WinLoss, ptr.Rolling
+	;WITH ctePitTranSummary AS (
+		SELECT pt.RowID, ptr.WinLoss, ptr.Rolling
 		FROM dbo.PitTran pt WITH (NOLOCK)
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-		LEFT JOIN  ctePitTranCapitalAmt ptc1  ON ptc1.PitTranRID = pt.RowID
-	    LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID		
-		WHERE pt.RecStatus <> 'D'	
 	)
 
     SELECT @sLastCheckinDt = MAX(pt.CheckInDT),
@@ -244,7 +227,6 @@ BEGIN
                AND wLastTranDt = pt.CheckInDT
         INNER JOIN #sCurrCodeLst ccl
             ON ccl.wCurrCode = ert.wCurrCode
-		WHERE pt.RecStatus <> 'D'
     GROUP BY pt.CheckInDT,
              ert.wRollingKey,
              ptsy.WinLoss,

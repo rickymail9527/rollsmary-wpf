@@ -11,9 +11,3 @@ CREATE TABLE [dbo].[RollingCentreSpecialSet]
 GO
 ALTER TABLE [dbo].[RollingCentreSpecialSet] ADD CONSTRAINT [PK_RollingCentreSpecialSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'代理', 'SCHEMA', N'dbo', 'TABLE', N'RollingCentreSpecialSet', 'COLUMN', N'AgentCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'類別：EXCLUDE_AGENT 不包含戶口/INCLUDE_AGENT 包含戶口/EXCLUSE_LINE 不包含下線/INCLUDE_LINE包含下線', 'SCHEMA', N'dbo', 'TABLE', N'RollingCentreSpecialSet', 'COLUMN', N'IncludeType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'一條龍特別轉碼設定RowID', 'SCHEMA', N'dbo', 'TABLE', N'RollingCentreSpecialSet', 'COLUMN', N'RowID'
-GO

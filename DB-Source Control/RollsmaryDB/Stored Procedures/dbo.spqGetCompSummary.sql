@@ -85,7 +85,7 @@ BEGIN
     Set @sTotalIOU = (select sum(isnull(wAmount,0)-isnull(wtotSetAmt,0))/@sBase From eIouTran i WITH (NOLOCK)
 			Left Join mAgent m on m.wAgentCodeIn = i.wAgentCodeIn
 			Left Join @sLineGrpLst g on g.wLineGrp in (m.wLineGrp,m.wViewGrp)
-			Where i.wCompNo=@pCompNo And i.wStatus ='O' And i.wTranType In ('IO','SO','CIO','PO') 
+			Where i.wCompNo=@pCompNo And i.wStatus ='O' And i.wTranType In ('IO','SO','CIO') 
 				And ((@sInclude=0 And g.wLineGrp is null) or 
 						(@sInclude=1 And g.wLineGrp is not null))
                 AND ((@sIsMultiCurrency = 0) or (@sIsMultiCurrency = 1 AND i.wCurrCode = @sCurrCode)))

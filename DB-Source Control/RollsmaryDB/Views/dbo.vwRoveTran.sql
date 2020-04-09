@@ -6,7 +6,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwRoveTran]
+CREATE View [dbo].[vwRoveTran]
 AS
 
     SELECT	rt.RowID, 
@@ -42,8 +42,6 @@ AS
             dbo.mCompany AS c ON rt.wCompNo = c.wCompNo LEFT OUTER JOIN
             dbo.mCustomer AS mc ON rt.wCustomerRid = mc.RowID  AND  mc.wStatus = 'A' LEFT OUTER JOIN
 			dbo.mUsr AS u ON rt.wUpdBy = u.RowID
-
-
 
 
 

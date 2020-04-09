@@ -12,6 +12,4 @@ Select cp.RowID, cp.wCompNo, cp.wCageCodeIn, cp.wChipCode, cp.wCName, cp.wEName,
 	Left Join mUsr p on p.RowId = cp.wUpdBy
 
 
-
-
 GO

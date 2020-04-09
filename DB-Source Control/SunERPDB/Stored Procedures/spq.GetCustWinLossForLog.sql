@@ -41,7 +41,6 @@ BEGIN
 			LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 			LEFT JOIN  ctePitTranCapitalAmt ptcca  ON ptcca.PitTranRID = pt.RowID
 			LEFT JOIN  ctePitTranCapitalLeaveAmt ptcla  ON ptcla.PitTranRID = pt.RowID
-			WHERE pt.RecStatus <> 'D'
 		),
 		cteAllBPlayTran AS
 		(
@@ -99,11 +98,10 @@ BEGIN
 		LEFT OUTER JOIN cteAllRollTran AS rt WITH (NOLOCK)	ON pt.RollTranNo = rt.wTranNo
 	    LEFT JOIN cteAllBPlayTran AS ebpt 	ON ebpt.wRefNo = rt.wRefNoBPlay
 		LEFT JOIN cteAllBPlayTranAgent AS ebpta ON ebpta.wBPlayTranRID = ebpt.RowID AND ebpta.wAgentCodeIn = rt.wAgentCodeIn
-		LEFT OUTER JOIN RollsMary.dbo.mAgent AS a ON rt.wAgentCodeIn = a.wAgentCodeIn	
+		LEFT OUTER JOIN RollsMary.dbo.mAgent AS a ON rt.wAgentCodeIn = a.wAgentCodeIn		
 --		LEFT JOIN RollsMary.dbo.eCustWinLossDtl_Draft AS cwdr 	ON cwdr.wCustWinLossTranRID = pt.RowID
 --		LEFT JOIN RollsMary.dbo.eCustWinLossTableStaff AS cwts 	ON lpts.TableRID  = CAST(cwts.wTableRID AS VARCHAR(14)) AND cwts.wStatus = 'O'
-		WHERE pt.RowID = @pRowID 
-		AND pt.RecStatus <>'D'	 
+		WHERE pt.RowID = @pRowID  
 		),cteCapitalRemark AS (
 			SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
 		)

@@ -1,13 +1,13 @@
 CREATE TABLE [dbo].[eMDIOUCommAmt]
 (
 [RowID] [bigint] NOT NULL,
-[wYear] [varchar] (4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDIOUCommAmt_wYear] DEFAULT (''),
-[wMonth] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDIOUCommAmt_wMonth] DEFAULT (''),
 [wFollowUsrRid] [bigint] NOT NULL,
 [wRefRID] [bigint] NOT NULL,
 [wRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wMType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wOrgCommAmt] [numeric] (18, 4) NOT NULL,
+[wYear] [varchar] (4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDIOUCommAmt_wYear] DEFAULT (''),
+[wMonth] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eMDIOUCommAmt_wMonth] DEFAULT (''),
 [wAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eMDIOUCommAmt_wAmount] DEFAULT ((0)),
 [wAmountHKD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eMDIOUCommAmt_wAmountHKD] DEFAULT ((0)),
 [wTotSetAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eMDIOUCommAmt_wTotSetAmt] DEFAULT ((0)),

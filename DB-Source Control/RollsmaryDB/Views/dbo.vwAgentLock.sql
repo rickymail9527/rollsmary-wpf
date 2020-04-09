@@ -89,11 +89,11 @@ Begin DesignProperties =
             Begin Extent = 
                Top = 6
                Left = 38
-               Bottom = 211
-               Right = 245
+               Bottom = 135
+               Right = 223
             End
             DisplayFlags = 280
-            TopColumn = 12
+            TopColumn = 0
          End
          Begin Table = "lu"
             Begin Extent = 
@@ -157,9 +157,9 @@ Begin DesignProperties =
          Width = 1500
          Width = 1500
          Width = 1500
-         ', 'SCHEMA', N'dbo', 'VIEW', N'vwAgentLock', NULL, NULL
+         W', 'SCHEMA', N'dbo', 'VIEW', N'vwAgentLock', NULL, NULL
 GO
-EXEC sp_addextendedproperty N'MS_DiagramPane2', N'Width = 1500
+EXEC sp_addextendedproperty N'MS_DiagramPane2', N'idth = 1500
          Width = 1500
          Width = 1500
          Width = 1500

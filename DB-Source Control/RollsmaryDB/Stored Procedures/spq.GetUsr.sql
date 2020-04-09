@@ -13,7 +13,7 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	WITH cteUsr
+	WITH cteData
 	AS (
 		SELECT RowID,
 			wCompNo,
@@ -57,22 +57,6 @@ BEGIN
 				OR @pLineGrp = N''
 				)
 		),
-	cteTeam AS (
-		SELECT t.wUsrRID, min(t.wTeamRID) AS wTeamRid
-		FROM cteUsr u
-		INNER JOIN eTeamMembers t
-		ON  u.RowID = t.wUsrRID
-		WHERE t.wStatus ='A' AND t.wYearMth =''
-		Group BY t.wUsrRID
-	),
-	cteData AS (
-		SELECT u.*, tm.wTeamRid, t.wName AS wTeamName
-		FROM cteUsr u
-		LEFT JOIN cteTeam tm
-		ON tm.wUsrRID = u.RowID
-		LEFT JOIN mTeam t
-		ON t.RowID = tm.wTeamRid
-	),
 	cteCnt
 	AS (
 		SELECT count(cd.RowID) AS wCnt

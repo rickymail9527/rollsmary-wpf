@@ -91,22 +91,6 @@ AS
         END
         ---------------------------------------------------------------------------------------
 
-        -- 扣數櫃檯APP
-        ---------------------------------------------------------------------------------------
-        DECLARE @vAppServiceCounterRid BIGINT;
-        SELECT TOP(1) @vAppServiceCounterRid = RowID
-        FROM CRM.dbo.mServiceCounter WITH(NOLOCK)
-        WHERE wStatus = 'A'
-            AND wCode = 'APP';
-
-        IF ISNULL(@vAppServiceCounterRid, 0) <= 0
-        BEGIN
-            SET @pErrCode = 50001;
-            SET @pErrMsg = N'請創建櫃檯APP';
-            RETURN;
-        END
-        ---------------------------------------------------------------------------------------
-
         SET @pErrCode = 0;
         SET @pErrMsg  = '';
         SET @sBeginTranCount = @@TRANCOUNT;

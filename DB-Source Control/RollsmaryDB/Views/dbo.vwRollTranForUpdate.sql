@@ -16,8 +16,6 @@ FROM            dbo.eRollTran AS rt LEFT OUTER JOIN
                              (SELECT        wRollTranNo
                                FROM            dbo.eIOUBonus
                                WHERE        (wStatus = 'I') AND (wPartialPercentage > 0)) AS iouB ON rt.RowID = iouB.wRollTranNo
-
-
 GO
 EXEC sp_addextendedproperty N'MS_DiagramPane1', N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
 Begin DesignProperties = 

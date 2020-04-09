@@ -5,7 +5,6 @@ CREATE TABLE [dbo].[TelebetWalletTran]
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CageDate] [date] NOT NULL,
 [CageShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[PitDate] [date] NOT NULL CONSTRAINT [DF_TelebetWalletTran_PitDate] DEFAULT ([dbo].[fnUTC8Now]()),
 [CrtTimestamp] [datetime2] NOT NULL,
 [AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [TranType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -28,7 +27,7 @@ CREATE TABLE [dbo].[TelebetWalletTran]
 [UpdBy] [bigint] NOT NULL,
 [AuthBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL,
-[GrpTotAmount] [numeric] (18, 4) NOT NULL
+[PitDate] [date] NOT NULL CONSTRAINT [DF_TelebetWalletTran_PitDate] DEFAULT ([dbo].[fnUTC8Now]())
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -104,8 +103,4 @@ END
 
 GO
 ALTER TABLE [dbo].[TelebetWalletTran] ADD CONSTRAINT [PK_TelebetWalletTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
-GO
-EXEC sp_addextendedproperty N'ms_description', N'電投錢包流水', 'SCHEMA', N'dbo', 'TABLE', N'TelebetWalletTran', NULL, NULL
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'場面日期PitDate（根據PitShift入場）', 'SCHEMA', N'dbo', 'TABLE', N'TelebetWalletTran', 'COLUMN', N'PitDate'
 GO

@@ -112,7 +112,7 @@ BEGIN
 		wCapLimit CHAR(1) NULL ,
 		wGuarantor NVARCHAR(50) NULL ,
 		wExchangeStatus CHAR(1) NULL ,
-		wCapLimitAmt CHAR(1) NULL ,
+		wCapLimitAmt NUMERIC(18, 4) NULL ,
 		wForeignType CHAR(1) NULL ,
 		wForeignCommRate NUMERIC(18, 4) NULL ,
 		wIsSecretPlay CHAR(1) NULL ,
@@ -120,7 +120,7 @@ BEGIN
 		wStoreLocal NUMERIC(18, 4) NULL ,
 		wLocalFxRate NUMERIC(12, 6) NULL ,
 		wMaxIOUHoldAmt NUMERIC(18, 4) NULL ,
-		wIsStoreLocal NUMERIC(18, 4) NULL ,
+		wIsStoreLocal CHAR(1) NULL ,
 		wAuthBy BIGINT NULL ,
 		wRollAmount NUMERIC NOT NULL ,
 		wTelbSessionID VARCHAR(35) NULL ,
@@ -129,7 +129,8 @@ BEGIN
 		wExchangeCurrCode VARCHAR(3) NOT NULL ,
 		wIOURtnDigit INT NOT NULL ,
 		wRollSource VARCHAR(15) NOT NULL ,
-		wIsDiffRate CHAR(1) NOT NULL
+		wIsDiffRate CHAR(1) NOT NULL,
+		wCustCName NVARCHAR(50)
     );
 
 	---------------------------------------
@@ -137,104 +138,117 @@ BEGIN
 	SET @sCageCodeIn = @pCageCodeIn
 
 	-- Current Data
+	;With cteBPlayTran
+	AS (
+		SELECT otd.RowID, otd.wBPlayTranRID, ot.wBPlayType, otd.wSeqNo, otd.wCompNo, otd.wCageCodeIn, otd.wCurDateTime, otd.wDate, otd.wShift, otd.wGunterID,
+				otd.wPeriodCodeIn, otd.wGameSite, otd.wGameSiteTax, otd.wAgentCodeIn, otd.wRollTranNo, otd.wCommType, otd.wCommRate, otd.wTableName,
+				otd.wPlayType, otd.wRemark, otd.wStatusPlace, otd.wStatusBPlay, otd.wStatusSMS, otd.wCapital, otd.wCapitalTemp, otd.wCapitalTempSMS,
+				otd.wCapitalCurrCode, otd.wCapitalFxRate, otd.wCustAmount, otd.wCustCurrCode, otd.wCustFxRate, otd.wSettleCurrCode, otd.wAmount, otd.wRolling,
+				otd.wWinLoss, otd.wUpdBy, otd.wUpdDt, otd.wStartBy, otd.wEndBy, otd.wSendAgentSMS, otd.wOpenBalance, otd.wOpenBalanceRemark, otd.wMainDailySeqNo,
+				otd.wGunterLogin, otd.wGunterPassword, otd.wExternalAgentCodeName, otd.wFollowStaff, otd.wCapitalFxRateDiv, otd.wCustFxRateDiv,
+				otd.wCapitalTempRemark, otd.wCustToCompFxRate, otd.wCustToCompFxRateDiv, otd.wCapitalToCompFxRate, otd.wCapitalToCompFxRateDiv,
+				otd.wOnTableCapitalAmt, otd.wChipCode, ISNULL(ma.wAgentCode, otd.wExternalAgentCodeName) AS wAgentCode,
+				ISNULL(ma.wAgentCode_Display, otd.wExternalAgentCodeName) AS wAgentCode_Display, ISNULL(ma.wCName, otd.wExternalAgentCodeName) AS wAgentCName,			
+				ot.wCurrCode, ot.wCountryCode, ot.wCustomerRID, ot.wCustExtID, ot.wCustExtName, ot.wRefNo, ot.wCompCommRate, ot.wCompDrinkRate,
+				ot.wCompDiscountRebateRate, ot.wEndDate, 'N' AS wIsAdminMode, otd.wDrinkRate, otd.wDiscountRebateRate, 'N' AS wAddCustType, otd.wCapitalType,
+				otd.wExpense, otd.wCashOut, otd.wCreditDay, otd.wAirTicketRebate, otd.wTableCheckOutAmt, otd.wCustType, ot.wCapLimit, ot.wGuarantor,
+				ISNULL(ot.wExchangeStatus, 'N') AS wExchangeStatus, ISNULL(ot.wCapLimitAmt, 0) AS wCapLimitAmt, ot.wForeignType, ot.wForeignCommRate,
+				ISNULL(ot.wIsSecretPlay, 'N') AS wIsSecretPlay, ISNULL(ot.wIsMaxIOU, 'N') AS wIsMaxIOU, ISNULL(ot.wStoreLocal, 0) AS wStoreLocal,
+				ISNULL(ot.wLocalFxRate, 0) AS wLocalFxRate, ISNULL(ot.wMaxIOUHoldAmt, 0) AS wMaxIOUHoldAmt, ISNULL(ot.wIsStoreLocal, 'N') AS wIsStoreLocal,
+				otd.wAuthBy, otd.wRollAmount, ot.wTelbSessionID, ot.wTelebetRid, ot.wTelebetSessionID, ot.wExchangeCurrCode, ot.wIOURtnDigit, ot.wRollSource,
+				ot.wIsDiffRate, ot.wCustCName
+			FROM eBPlayTran AS ot WITH (NOLOCK)
+				INNER JOIN eBPlayTranDtl AS otd WITH (NOLOCK) ON ot.RowID = otd.wBPlayTranRID
+				LEFT OUTER JOIN dbo.mAgent AS ma WITH (NOLOCK) ON otd.wAgentCodeIn = ma.wAgentCodeIn
+			WHERE ( otd.RowID = @pRowID
+					OR ISNULL(@pRowID, '-1') = '-1'
+					)
+				AND ( otd.wAgentCodeIn = @pAgentCodeIn
+						OR ISNULL(@pAgentCodeIn, '') = ''
+					)
+				AND ( ot.wRefNo = @pBPlayTranRefNo
+						OR ISNULL(@pBPlayTranRefNo, '') = ''
+					)
+				AND ( ot.wEndDate = @pSettleDate
+						OR ISNULL(@pSettleDate, '') = ''
+					)
+				AND ( otd.wStatusBPlay = @pStatusBPlay
+						OR ISNULL(@pStatusBPlay, '') = ''
+					)
+				AND ( otd.wGameSite = @pGameSite
+						OR ISNULL(@pGameSite, '0') = '0'
+					)
+				AND ( ot.wCageCodeIn = @pCageCodeIn
+						OR ISNULL(@pCageCodeIn, '') = ''
+					)
+				AND ( ( ot.wCurDateTime BETWEEN @pStartDate AND @pEndDate )
+						OR ISNULL(@pStartDate, '') = ''
+					)
+				AND ( @pLineGrp = ''
+						OR @pLineGrp IN ( ma.wLineGrp, ma.wViewGrp ) --2017-05-17 R#30577 加上wLineGrp處理
+					)  
+		UNION ALL
+		SELECT otd.RowID, otd.wBPlayTranRID, ot.wBPlayType, otd.wSeqNo, otd.wCompNo, otd.wCageCodeIn, otd.wCurDateTime, otd.wDate, otd.wShift, otd.wGunterID,
+				otd.wPeriodCodeIn, otd.wGameSite, otd.wGameSiteTax, otd.wAgentCodeIn, otd.wRollTranNo, otd.wCommType, otd.wCommRate, otd.wTableName,
+				otd.wPlayType, otd.wRemark, otd.wStatusPlace, otd.wStatusBPlay, otd.wStatusSMS, otd.wCapital, otd.wCapitalTemp, otd.wCapitalTempSMS,
+				otd.wCapitalCurrCode, otd.wCapitalFxRate, otd.wCustAmount, otd.wCustCurrCode, otd.wCustFxRate, otd.wSettleCurrCode, otd.wAmount, otd.wRolling,
+				otd.wWinLoss, otd.wUpdBy, otd.wUpdDt, otd.wStartBy, otd.wEndBy, otd.wSendAgentSMS, otd.wOpenBalance, otd.wOpenBalanceRemark, otd.wMainDailySeqNo,
+				otd.wGunterLogin, otd.wGunterPassword, otd.wExternalAgentCodeName, otd.wFollowStaff, otd.wCapitalFxRateDiv, otd.wCustFxRateDiv,
+				otd.wCapitalTempRemark, otd.wCustToCompFxRate, otd.wCustToCompFxRateDiv, otd.wCapitalToCompFxRate, otd.wCapitalToCompFxRateDiv,
+				otd.wOnTableCapitalAmt, otd.wChipCode, ISNULL(ma.wAgentCode, otd.wExternalAgentCodeName) AS wAgentCode,
+				ISNULL(ma.wAgentCode_Display, otd.wExternalAgentCodeName) AS wAgentCode_Display, ISNULL(ma.wCName, otd.wExternalAgentCodeName) AS wAgentCName,
+				ot.wCurrCode, ot.wCountryCode, ot.wCustomerRID, ot.wCustExtID, ot.wCustExtName, ot.wRefNo, ot.wCompCommRate, ot.wCompDrinkRate,
+				ot.wCompDiscountRebateRate, ot.wEndDate, 'N' AS wIsAdminMode, otd.wDrinkRate, otd.wDiscountRebateRate, 'N' AS wAddCustType, otd.wCapitalType,
+				otd.wExpense, otd.wCashOut, otd.wCreditDay, otd.wAirTicketRebate, otd.wTableCheckOutAmt, otd.wCustType, ot.wCapLimit, ot.wGuarantor,
+				ISNULL(ot.wExchangeStatus, 'N') AS wExchangeStatus, ISNULL(ot.wCapLimitAmt, 0) AS wCapLimitAmt, ot.wForeignType, ot.wForeignCommRate,
+				ISNULL(ot.wIsSecretPlay, 'N') AS wIsSecretPlay, ISNULL(ot.wIsMaxIOU, 'N') AS wIsMaxIOU, ISNULL(ot.wStoreLocal, 0) AS wStoreLocal,
+				ISNULL(ot.wLocalFxRate, 0) AS wLocalFxRate, ISNULL(ot.wMaxIOUHoldAmt, 0) AS wMaxIOUHoldAmt, ISNULL(ot.wIsStoreLocal, 'N') AS wIsStoreLocal,
+				otd.wAuthBy, otd.wRollAmount, ot.wTelbSessionID, ot.wTelebetRid, ot.wTelebetSessionID, ot.wExchangeCurrCode, ot.wIOURtnDigit, ot.wRollSource,
+				ot.wIsDiffRate, ot.wCustCName
+			FROM arch.vwBPlayTran AS ot WITH (NOLOCK)
+				INNER JOIN arch.vwBPlayTranDtl AS otd WITH (NOLOCK) ON ot.RowID = otd.wBPlayTranRID
+				LEFT OUTER JOIN dbo.mAgent AS ma WITH (NOLOCK) ON otd.wAgentCodeIn = ma.wAgentCodeIn
+			WHERE ( otd.RowID = @pRowID
+					OR ISNULL(@pRowID, '-1') = '-1'
+					)
+				AND ( otd.wAgentCodeIn = @pAgentCodeIn
+						OR ISNULL(@pAgentCodeIn, '') = ''
+					)
+				AND ( ot.wRefNo = @pBPlayTranRefNo
+						OR ISNULL(@pBPlayTranRefNo, '') = ''
+					)
+				AND ( ot.wEndDate = @pSettleDate
+						OR ISNULL(@pSettleDate, '') = ''
+					)
+				AND ( otd.wStatusBPlay = @pStatusBPlay
+						OR ISNULL(@pStatusBPlay, '') = ''
+					)
+				AND ( otd.wGameSite = @pGameSite
+						OR ISNULL(@pGameSite, '0') = '0'
+					)
+				AND ( ot.wCageCodeIn = @pCageCodeIn
+						OR ISNULL(@pCageCodeIn, '') = ''
+					)
+				AND ( ( ot.wCurDateTime BETWEEN @pStartDate AND @pEndDate )
+						OR ISNULL(@pStartDate, '') = ''
+					)
+				AND ( @pLineGrp = ''
+						OR @pLineGrp IN ( ma.wLineGrp, ma.wViewGrp ) --2017-05-17 R#30577 加上wLineGrp處理
+					)  
+	)
 	INSERT INTO #sBPlayTran	
-    SELECT otd.RowID, otd.wBPlayTranRID, ot.wBPlayType, otd.wSeqNo, otd.wCompNo, otd.wCageCodeIn, otd.wCurDateTime, otd.wDate, otd.wShift, otd.wGunterID,
-            otd.wPeriodCodeIn, otd.wGameSite, otd.wGameSiteTax, otd.wAgentCodeIn, otd.wRollTranNo, otd.wCommType, otd.wCommRate, otd.wTableName,
-            otd.wPlayType, otd.wRemark, otd.wStatusPlace, otd.wStatusBPlay, otd.wStatusSMS, otd.wCapital, otd.wCapitalTemp, otd.wCapitalTempSMS,
-            otd.wCapitalCurrCode, otd.wCapitalFxRate, otd.wCustAmount, otd.wCustCurrCode, otd.wCustFxRate, otd.wSettleCurrCode, otd.wAmount, otd.wRolling,
-            otd.wWinLoss, otd.wUpdBy, otd.wUpdDt, otd.wStartBy, otd.wEndBy, otd.wSendAgentSMS, otd.wOpenBalance, otd.wOpenBalanceRemark, otd.wMainDailySeqNo,
-            otd.wGunterLogin, otd.wGunterPassword, otd.wExternalAgentCodeName, otd.wFollowStaff, otd.wCapitalFxRateDiv, otd.wCustFxRateDiv,
-            otd.wCapitalTempRemark, otd.wCustToCompFxRate, otd.wCustToCompFxRateDiv, otd.wCapitalToCompFxRate, otd.wCapitalToCompFxRateDiv,
-            otd.wOnTableCapitalAmt, otd.wChipCode, ISNULL(ma.wAgentCode, otd.wExternalAgentCodeName) AS wAgentCode,
-            ISNULL(ma.wAgentCode_Display, otd.wExternalAgentCodeName) AS wAgentCode_Display, ISNULL(ma.wCName, otd.wExternalAgentCodeName) AS wAgentCName,			
-            ot.wCurrCode, ot.wCountryCode, ot.wCustomerRID, ot.wCustExtID, ot.wCustExtName, ot.wRefNo, ot.wCompCommRate, ot.wCompDrinkRate,
-            ot.wCompDiscountRebateRate, ot.wEndDate, 'N' AS wIsAdminMode, otd.wDrinkRate, otd.wDiscountRebateRate, 'N' AS wAddCustType, otd.wCapitalType,
-            otd.wExpense, otd.wCashOut, otd.wCreditDay, otd.wAirTicketRebate, otd.wTableCheckOutAmt, otd.wCustType, ot.wCapLimit, ot.wGuarantor,
-            ISNULL(ot.wExchangeStatus, 'N') AS wExchangeStatus, ISNULL(ot.wCapLimitAmt, 0) AS wCapLimitAmt, ot.wForeignType, ot.wForeignCommRate,
-            ISNULL(ot.wIsSecretPlay, 'N') AS wIsSecretPlay, ISNULL(ot.wIsMaxIOU, 'N') AS wIsMaxIOU, ISNULL(ot.wStoreLocal, 0) AS wStoreLocal,
-            ISNULL(ot.wLocalFxRate, 0) AS wLocalFxRate, ISNULL(ot.wMaxIOUHoldAmt, 0) AS wMaxIOUHoldAmt, ISNULL(ot.wIsStoreLocal, 'N') AS wIsStoreLocal,
-            otd.wAuthBy, otd.wRollAmount, ot.wTelbSessionID, ot.wTelebetRid, ot.wTelebetSessionID, ot.wExchangeCurrCode, ot.wIOURtnDigit, ot.wRollSource,
-            ot.wIsDiffRate, ot.wCustCName
-        FROM eBPlayTran AS ot WITH (NOLOCK)
-            INNER JOIN eBPlayTranDtl AS otd WITH (NOLOCK) ON ot.RowID = otd.wBPlayTranRID
-            LEFT OUTER JOIN dbo.mAgent AS ma WITH (NOLOCK) ON otd.wAgentCodeIn = ma.wAgentCodeIn
-        WHERE ( otd.RowID = @pRowID
-                OR ISNULL(@pRowID, '-1') = '-1'
-                )
-            AND ( otd.wAgentCodeIn = @pAgentCodeIn
-                    OR ISNULL(@pAgentCodeIn, '') = ''
-                )
-            AND ( ot.wRefNo = @pBPlayTranRefNo
-                    OR ISNULL(@pBPlayTranRefNo, '') = ''
-                )
-            AND ( ot.wEndDate = @pSettleDate
-                    OR ISNULL(@pSettleDate, '') = ''
-                )
-            AND ( otd.wStatusBPlay = @pStatusBPlay
-                    OR ISNULL(@pStatusBPlay, '') = ''
-                )
-            AND ( otd.wGameSite = @pGameSite
-                    OR ISNULL(@pGameSite, '0') = '0'
-                )
-            AND ( ot.wCageCodeIn = @pCageCodeIn
-                    OR ISNULL(@pCageCodeIn, '') = ''
-                )
-            AND ( ( ot.wCurDateTime BETWEEN @pStartDate AND @pEndDate )
-                    OR ISNULL(@pStartDate, '') = ''
-                )
-            AND ( @pLineGrp = ''
-                    OR @pLineGrp IN ( ma.wLineGrp, ma.wViewGrp ) --2017-05-17 R#30577 加上wLineGrp處理
-                )  
-
-	-- Archive Data
-	INSERT INTO #sBPlayTran	
-	SELECT otd.RowID, otd.wBPlayTranRID, ot.wBPlayType, otd.wSeqNo, otd.wCompNo, otd.wCageCodeIn, otd.wCurDateTime, otd.wDate, otd.wShift, otd.wGunterID,
-            otd.wPeriodCodeIn, otd.wGameSite, otd.wGameSiteTax, otd.wAgentCodeIn, otd.wRollTranNo, otd.wCommType, otd.wCommRate, otd.wTableName,
-            otd.wPlayType, otd.wRemark, otd.wStatusPlace, otd.wStatusBPlay, otd.wStatusSMS, otd.wCapital, otd.wCapitalTemp, otd.wCapitalTempSMS,
-            otd.wCapitalCurrCode, otd.wCapitalFxRate, otd.wCustAmount, otd.wCustCurrCode, otd.wCustFxRate, otd.wSettleCurrCode, otd.wAmount, otd.wRolling,
-            otd.wWinLoss, otd.wUpdBy, otd.wUpdDt, otd.wStartBy, otd.wEndBy, otd.wSendAgentSMS, otd.wOpenBalance, otd.wOpenBalanceRemark, otd.wMainDailySeqNo,
-            otd.wGunterLogin, otd.wGunterPassword, otd.wExternalAgentCodeName, otd.wFollowStaff, otd.wCapitalFxRateDiv, otd.wCustFxRateDiv,
-            otd.wCapitalTempRemark, otd.wCustToCompFxRate, otd.wCustToCompFxRateDiv, otd.wCapitalToCompFxRate, otd.wCapitalToCompFxRateDiv,
-            otd.wOnTableCapitalAmt, otd.wChipCode, ISNULL(ma.wAgentCode, otd.wExternalAgentCodeName) AS wAgentCode,
-            ISNULL(ma.wAgentCode_Display, otd.wExternalAgentCodeName) AS wAgentCode_Display, ISNULL(ma.wCName, otd.wExternalAgentCodeName) AS wAgentCName,
-            ot.wCurrCode, ot.wCountryCode, ot.wCustomerRID, ot.wCustExtID, ot.wCustExtName, ot.wRefNo, ot.wCompCommRate, ot.wCompDrinkRate,
-            ot.wCompDiscountRebateRate, ot.wEndDate, 'N' AS wIsAdminMode, otd.wDrinkRate, otd.wDiscountRebateRate, 'N' AS wAddCustType, otd.wCapitalType,
-            otd.wExpense, otd.wCashOut, otd.wCreditDay, otd.wAirTicketRebate, otd.wTableCheckOutAmt, otd.wCustType, ot.wCapLimit, ot.wGuarantor,
-            ISNULL(ot.wExchangeStatus, 'N') AS wExchangeStatus, ISNULL(ot.wCapLimitAmt, 0) AS wCapLimitAmt, ot.wForeignType, ot.wForeignCommRate,
-            ISNULL(ot.wIsSecretPlay, 'N') AS wIsSecretPlay, ISNULL(ot.wIsMaxIOU, 'N') AS wIsMaxIOU, ISNULL(ot.wStoreLocal, 0) AS wStoreLocal,
-            ISNULL(ot.wLocalFxRate, 0) AS wLocalFxRate, ISNULL(ot.wMaxIOUHoldAmt, 0) AS wMaxIOUHoldAmt, ISNULL(ot.wIsStoreLocal, 'N') AS wIsStoreLocal,
-            otd.wAuthBy, otd.wRollAmount, ot.wTelbSessionID, ot.wTelebetRid, ot.wTelebetSessionID, ot.wExchangeCurrCode, ot.wIOURtnDigit, ot.wRollSource,
-            ot.wIsDiffRate, ot.wCustCName
-		FROM arch.vwBPlayTran AS ot WITH (NOLOCK)
-            INNER JOIN arch.vwBPlayTranDtl AS otd WITH (NOLOCK) ON ot.RowID = otd.wBPlayTranRID
-            LEFT OUTER JOIN dbo.mAgent AS ma WITH (NOLOCK) ON otd.wAgentCodeIn = ma.wAgentCodeIn
-        WHERE ( otd.RowID = @pRowID
-                OR ISNULL(@pRowID, '-1') = '-1'
-                )
-            AND ( otd.wAgentCodeIn = @pAgentCodeIn
-                    OR ISNULL(@pAgentCodeIn, '') = ''
-                )
-            AND ( ot.wRefNo = @pBPlayTranRefNo
-                    OR ISNULL(@pBPlayTranRefNo, '') = ''
-                )
-            AND ( ot.wEndDate = @pSettleDate
-                    OR ISNULL(@pSettleDate, '') = ''
-                )
-            AND ( otd.wStatusBPlay = @pStatusBPlay
-                    OR ISNULL(@pStatusBPlay, '') = ''
-                )
-            AND ( otd.wGameSite = @pGameSite
-                    OR ISNULL(@pGameSite, '0') = '0'
-                )
-            AND ( ot.wCageCodeIn = @pCageCodeIn
-                    OR ISNULL(@pCageCodeIn, '') = ''
-                )
-            AND ( ( ot.wCurDateTime BETWEEN @pStartDate AND @pEndDate )
-                    OR ISNULL(@pStartDate, '') = ''
-                )
-            AND ( @pLineGrp = ''
-                    OR @pLineGrp IN ( ma.wLineGrp, ma.wViewGrp ) --2017-05-17 R#30577 加上wLineGrp處理
-                )  
+		(RowID, wBPlayTranRID, wBPlayType, wSeqNo, wCompNo, wCageCodeIn, wCurDateTime, wDate, wShift, wGunterID, wPeriodCodeIn, wGameSite, wGameSiteTax,
+           wAgentCodeIn, wRollTranNo, wCommType, wCommRate, wTableName, wPlayType, wRemark, wStatusPlace, wStatusBPlay, wStatusSMS, wCapital, wCapitalTemp,
+           wCapitalTempSMS, wCapitalCurrCode, wCapitalFxRate, wCustAmount, wCustCurrCode, wCustFxRate, wSettleCurrCode, wAmount, wRolling, wWinLoss, wUpdBy, wUpdDt,
+           wStartBy, wEndBy, wSendAgentSMS, wOpenBalance, wOpenBalanceRemark, wMainDailySeqNo, wGunterLogin, wGunterPassword, wExternalAgentCodeName, wFollowStaff,
+           wCapitalFxRateDiv, wCustFxRateDiv, wCapitalTempRemark, wCustToCompFxRate, wCustToCompFxRateDiv, wCapitalToCompFxRate, wCapitalToCompFxRateDiv,
+           wOnTableCapitalAmt, wChipCode, wAgentCode, wAgentCode_Display, wAgentCName, wCurrCode, wCountryCode, wCustomerRID, wCustExtID, wCustExtName, wRefNo,
+           wCompCommRate, wCompDrinkRate, wCompDiscountRebateRate, wEndDate, wIsAdminMode, wDrinkRate, wDiscountRebateRate, wAddCustType, wCapitalType, wExpense,
+           wCashOut, wCreditDay, wAirTicketRebate, wTableCheckOutAmt, wCustType, wCapLimit, wGuarantor, wExchangeStatus, wCapLimitAmt, wForeignType,
+           wForeignCommRate, wIsSecretPlay, wIsMaxIOU, wStoreLocal, wLocalFxRate, wMaxIOUHoldAmt, wIsStoreLocal, wAuthBy, wRollAmount, wTelbSessionID, wTelebetRid,
+           wTelebetSessionID, wExchangeCurrCode, wIOURtnDigit, wRollSource, wIsDiffRate, wCustCName
+		   )			
+    SELECT * FROM cteBPlayTran
 
 	---------------------------------------
 	;WITH cteBPlayRID 
@@ -317,7 +331,7 @@ BEGIN
 				vbpts.wBPlayTranRID, vbpts.wRollTranYearMth, vbpts.wType 
 			FROM arch.vwBPlayTranSettle AS vbpts
 			INNER JOIN cteBPlayRID br ON vbpts.wBPlayTranRID = br.wBPlayTranRID
-			WHERE  ((ebpts.wType = 'MTHCOMM' AND ebpts.wRollTranYearMth = @pRollTranYearMth) 
+			WHERE  ((vbpts.wType = 'MTHCOMM' AND vbpts.wRollTranYearMth = @pRollTranYearMth) 
 					OR ISNULL(@pRollTranYearMth, '') = '')
 		)
 	,cteData
@@ -378,9 +392,9 @@ BEGIN
 			,otd.wCapitalToCompFxRateDiv
 			,otd.wOnTableCapitalAmt
 			,otd.wChipCode
-			,ISNULL(ma.wAgentCode, otd.wExternalAgentCodeName) AS wAgentCode
-			,ISNULL(ma.wAgentCode_Display, otd.wExternalAgentCodeName) AS wAgentCode_Display
-			,ISNULL(ma.wCName, otd.wExternalAgentCodeName) AS wAgentCName
+			,otd.wAgentCode
+			,otd.wAgentCode_Display
+			,otd.wAgentCName
 			,p.wCName AS wUpdByCName
 			,p.wName AS wUpdEName
 			,pS.wCName AS wStartByCName
@@ -460,8 +474,8 @@ BEGIN
 			ON otd.wBPlayTranRID = otdLast.wBPlayTranRID
 				AND otdLast.wSeqNo = seq.wLastSeqNo
 				AND otdLast.wStatusBPlay <> '9'
-		LEFT OUTER JOIN dbo.mAgent AS ma
-			ON otd.wAgentCodeIn = ma.wAgentCodeIn
+		--LEFT OUTER JOIN dbo.mAgent AS ma
+		--	ON otd.wAgentCodeIn = ma.wAgentCodeIn
 		LEFT OUTER JOIN dbo.mUsr AS p
 			ON p.RowID = otd.wUpdBy
 		LEFT OUTER JOIN dbo.mUsr AS pS
@@ -541,5 +555,9 @@ BEGIN
 
 	FETCH NEXT @pPageSize ROWS ONLY
 	OPTION(Recompile)
+--*/
+spexit:
+	IF OBJECT_ID('tempdb..#sBPlayTran') IS NOT NULL
+		DROP TABLE #sBPlayTran
 END
 GO

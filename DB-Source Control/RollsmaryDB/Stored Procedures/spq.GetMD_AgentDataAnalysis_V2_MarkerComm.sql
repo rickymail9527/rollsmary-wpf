@@ -280,11 +280,11 @@ BEGIN
 		  INNER JOIN #sSettlePeriod AS symism2 ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism2.wStartDateTime
 										  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism2.wEndDateTime
 		  INNER JOIN cteAllIOU AS iou ON iou.wRefNo = eit.wRefNo
-								   AND iou.wTranType IN ('IO', 'SO', 'CIO','PO')
+								   AND iou.wTranType IN ('IO', 'SO', 'CIO')
 		  INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 		  INNER JOIN #sSettlePeriod AS symism ON ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) >= symism.wStartDateTime
 										 AND ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) < symism.wEndDateTime
-		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
+		  WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
 			   --AND eit.wStatus = 'C'
 			   AND iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		  GROUP BY stgll.wAgentCodeIn,
@@ -399,7 +399,7 @@ BEGIN
 		  INNER JOIN #sUniLevelAgentLst AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
 		  INNER JOIN #sSettlePeriod AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 										 AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
-		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
+		  WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
 			   AND eit.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		  GROUP BY symism.wYearMth,
 				 stgll.wAgentCodeIn
@@ -413,7 +413,7 @@ BEGIN
 		  INNER JOIN #sSettlePeriod AS symism ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= symism.wStartDateTime
 										 AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < symism.wEndDateTime
 		  WHERE @sUseArch = 'Y'
-			   AND eit.wTranType IN ('IO', 'SO', 'CIO','PO')
+			   AND eit.wTranType IN ('IO', 'SO', 'CIO')
 			   AND eit.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		  GROUP BY symism.wYearMth,
 				 stgll.wAgentCodeIn
@@ -595,7 +595,7 @@ BEGIN
 	   --r.wGroupOtherAmtHKD,
 	   CAST(r.wGroupAmtHKD * (IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0))) / 100 AS NUMERIC(18, 4)) AS wGroupAmtHKD,
 	   CAST(r.wGroupOtherAmtHKD * (IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0))) / 100 AS NUMERIC(18, 4)) AS wGroupOtherAmtHKD,
-	   CAST(r.wGroupThirdAmtHKD * (IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0)))  AS NUMERIC(18, 4)) AS wGroupThirdAmtHKD,
+	   CAST(r.wGroupThirdAmtHKD * (IIF(ISNULL(ermcsu.wCommRate, 0) = 0, ISNULL(ermcs.wCommRate, 0), ISNULL(ermcsu.wCommRate, 0))) / 100 AS NUMERIC(18, 4)) AS wGroupThirdAmtHKD,
 	   r.wGroupAgentList,
 	   r.wGroupOtherAgentList,
 	   r.wGroupThirdAgentList,
@@ -652,6 +652,7 @@ BEGIN
     IF OBJECT_ID('tempdb..#sMthReturnIOUResult') IS NOT NULL
 	   DROP TABLE #sMthReturnIOUResult;
 END;
+
 
 
 

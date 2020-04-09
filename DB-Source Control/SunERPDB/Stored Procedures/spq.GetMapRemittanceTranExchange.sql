@@ -229,7 +229,7 @@ BEGIN
 		re.Remark,
 		re.DtlRemark,
 		
-		ToCageRemark = CAST(FLOOR(re.Amt / 10000) AS VARCHAR(10)) + N'萬由' 
+		ToCageRemark = CAST(CONVERT(REAL,(re.TransferredAmt / 10000.00)) AS VARCHAR(10)) + N'萬由' 
 		+ CASE WHEN re.TranType = 'CS' THEN ma2.wAgentCode_Display ELSE ma.wAgentCode_Display END + N'轉帳到' 
 		+ CASE WHEN re.TranType = 'CS' THEN ma.wAgentCode_Display ELSE ma2.wAgentCode_Display END + CHAR(13)+CHAR(10)
 		+ re.ToCageRemark,
@@ -296,6 +296,7 @@ BEGIN
     DROP TABLE #sGetMapRemittanceTranExchange;
 
 END
+
 
 
 

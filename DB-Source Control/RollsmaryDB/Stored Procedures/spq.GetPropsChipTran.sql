@@ -21,30 +21,7 @@ AS
 BEGIN
 	--DECLARE @sUseArch VARCHAR(1)
 	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
-	--DECLARE @result TABLE (
-	--	RowID BIGINT,
-	--	wCompNo INT,
-	--	wCageCodeIn VARCHAR,
-	--	wCageCName NVARCHAR,
-	--	wEPlayType VARCHAR,
-	--	wType VARCHAR,
-	--	wDate DATE,
-	--	wCurDateTime DATETIME2,
-	--	wShift CHAR,
-	--	wTranType VARCHAR,
-	--	wChipCode VARCHAR,
-	--	wCurrCode VARCHAR,
-	--	wAmount NUMERIC,
-	--	wRollTranRid BIGINT,
-	--	wResponseStatus CHAR,
-	--	wRemark NVARCHAR,
-	--	wUpdBy BIGINT,
-	--	wUpdByCName NVARCHAR,
-	--	wUpdDt DATETIME2,
-	--	RecordCount INT
-	--)
-	--SELECT * FROM @result
-	--RETURN;
+
 	DECLARE @sTable VARCHAR(50),
 				@sDateTime VARCHAR(20),
 				@sUseArchPropsChipTran VARCHAR(1);

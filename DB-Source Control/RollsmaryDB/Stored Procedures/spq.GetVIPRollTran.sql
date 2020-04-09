@@ -57,8 +57,7 @@ BEGIN
 			SET @AgentIdenity_AgentType =  (SELECT TOP 1 wAgentType FROM @AgentIdentity)
 
 			SET @AgentIdenity_AgentType = 
-				CASE 
-				  WHEN @AgentIdenity_AgentType = 'SHARE' THEN N'股東'
+				CASE WHEN @AgentIdenity_AgentType = 'SHARE' THEN N'股東'
 				  WHEN @AgentIdenity_AgentType = 'SEC_SHARE' THEN N'二線股東'
 				  WHEN @AgentIdenity_AgentType = 'GAMBLERS' THEN N'玩家'
 				  WHEN @AgentIdenity_AgentType = 'AGENT' THEN N'代理'

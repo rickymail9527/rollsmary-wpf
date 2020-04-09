@@ -98,3 +98,5 @@ BEGIN
     	
 END
 GO
+GRANT EXECUTE ON  [apiGet].[UO_GetRollingByAgent] TO [ITUserSU]
+GO

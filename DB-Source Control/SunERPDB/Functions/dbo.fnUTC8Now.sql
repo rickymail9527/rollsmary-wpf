@@ -12,3 +12,5 @@ BEGIN
 END
 
 GO
+GRANT EXECUTE ON  [dbo].[fnUTC8Now] TO [ITUserSU]
+GO

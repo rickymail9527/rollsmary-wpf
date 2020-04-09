@@ -219,7 +219,7 @@ AS
                                FROM     dbo.eSettleTranIOUSpecialComm esti WITH ( NOLOCK )
                                         INNER JOIN cteAllIOUTran AS iou ON esti.wIOURefNo = iou.wRefNo
                                         INNER JOIN dbo.mCompany mc WITH ( NOLOCK ) ON mc.wCompNo = iou.wCompNo
-                               WHERE    iou.wTranType IN ( 'SO', 'IO', 'CIO','PO' )
+                               WHERE    iou.wTranType IN ( 'SO', 'IO', 'CIO' )
 										AND esti.wRecType IN ('CUR_COMM','BF_COMM')
                                         AND esti.wYearMth = @pYearMth
                                         AND ( @pLocationGrp = ''
@@ -436,7 +436,7 @@ AS
                 FROM     cteAllIOUTran iou
                         INNER JOIN dbo.mCompany mc WITH ( NOLOCK ) ON mc.wCompNo = iou.wCompNo
                 WHERE    --(iou.RowID = @pRowID  AND @pRefNo = '') OR (@pRowID = 0 AND iou.wRefNo = @pRefNo AND @pRefNo <> '' AND 
-                        iou.wTranType IN ( 'SO', 'IO', 'CIO','PO' )
+                        iou.wTranType IN ( 'SO', 'IO', 'CIO' )
                         AND iou.wRollSource IN ( 'CIO', 'CIOU', 'CREDIT', 'IOU' )
                         AND ( @pLocationGrp = ''
                                 OR mc.wLocationGrp = @pLocationGrp
@@ -520,7 +520,7 @@ AS
                                FROM     cteAllIOUTran iou
                                         INNER JOIN dbo.mCompany mc WITH ( NOLOCK ) ON mc.wCompNo = iou.wCompNo
                                WHERE    --(iou.RowID = @pRowID  AND @pRefNo = '') OR (@pRowID = 0 AND iou.wRefNo = @pRefNo AND @pRefNo <> '' AND 
-                                        iou.wTranType IN ( 'SO', 'IO', 'CIO','PO' )
+                                        iou.wTranType IN ( 'SO', 'IO', 'CIO' )
                                         AND iou.wRollSource IN ( 'CIO', 'CIOU', 'CREDIT', 'IOU' )
                                         AND ( @pLocationGrp = ''
                                               OR mc.wLocationGrp = @pLocationGrp

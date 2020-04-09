@@ -50,8 +50,7 @@ AS
 			@pRecordState	    VARCHAR(1),
 			@sDbRecStatus		VARCHAR(10),		
 			@sNow				DATETIME2 = dbo.fnUTC8Now(),
-			@sAgentCodeIn		VARCHAR(14),
-			@sEffectYearMth     VARCHAR(6) =  '',
+
 			@sNowYearMonth      VARCHAR(6) =  '';
         
 		--SET @sNowYearMonth =CONVERT(VARCHAR(4), YEAR(@sNow)) + CASE WHEN MONTH(@sNow)<10 THEN '0' ELSE '' END  + CONVERT(VARCHAR(4), MONTH(@sNow))
@@ -146,10 +145,6 @@ AS
             SELECT @sProcessXML =  (SELECT RowID, CompNo, CageCodeIn, CrtTimestamp, CrtBy, AgentCodeIn, RecStatus, EffectYearMth, ISNULL(ExpiredYearMth,'') AS ExpiredYearMth, ISNULL(Remark,'') AS Remark, UpdBy, UpdDT,
 			RecordState   FROM @vDataSet_TemDataForSet FOR XML RAW('Record'),ROOT('DataSet'));
 
-			---2019-05-31 更新這個SP的時候, 要更新AgentAccTypeSnapshot的AccountType='G01'
-			SELECT @sAgentCodeIn = AgentCodeIn, @sEffectYearMth = EffectYearMth FROM @vDataSet_TemDataForSet
-			UPDATE AgentAccTypeSnapshot SET AccountType = 'G01' WHERE AgentCodeIn = @sAgentCodeIn AND YearMth = @sEffectYearMth
-			
 			EXEC [spa].[SetAgentWynnPointSpecialSet] @sProcessXML, @pMainCompNo ,@pTestMode, @pNonceToken ,@pReturnResultSet,@pErrCode OUTPUT,@pErrMsg OUTPUT;
 
 			IF ISNULL(@pErrMsg,'') <> ''
@@ -162,7 +157,7 @@ AS
 		   IF ((@pRecordState = 'I' AND @pRecStatus = 'ACTIVE') OR
 				 (@pRecordState = 'U' AND @pRecStatus <> @sDbRecStatus AND @pRecStatus = 'CANCEL'))
 			BEGIN
-				DECLARE 
+				DECLARE @sAgentCodeIn VARCHAR(14),
 						@sSpParam nvarchar(max),
 						@sCompNo INT,
 				        @sActionType VARCHAR(30),

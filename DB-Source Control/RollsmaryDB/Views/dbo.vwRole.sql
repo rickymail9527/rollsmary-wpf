@@ -6,7 +6,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwRole]
+CREATE View [dbo].[vwRole]
 AS
 Select  r.RowID as wRoleRid, r.wCompNo, r.wCageCodeIn, r.wRoleCd, r.wTitle, r.wLineGrp, r.wCrtBy, r.wCrtDt, r.wUpdBy, r.wUpdDt,
 		c.wCName as wCompCName, c.wEName as wCompEName, c.wSortSeq as wCompSeq, c.wUserGrp,
@@ -14,8 +14,6 @@ Select  r.RowID as wRoleRid, r.wCompNo, r.wCageCodeIn, r.wRoleCd, r.wTitle, r.wL
 	From mRole r
 	Left Join mCompany c on c.wCompNo = r.wCompNo
 	Left Join mUsr p on p.RowId = r.wUpdBy
-
-
 
 
 

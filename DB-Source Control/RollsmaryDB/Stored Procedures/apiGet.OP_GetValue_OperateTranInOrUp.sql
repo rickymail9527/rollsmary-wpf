@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [apiGet].[OP_GetValue_OperateTranInOrUp]
 /*
 	版面:	運營管理,運營管理Dtl
@@ -40,15 +41,14 @@ BEGIN
 		wKey  VARCHAR(50)
 	)
 
-
-	--eIOUTran
+	 --eIOUTran
 	IF (SELECT COUNT(*) FROM @sKeyList WHERE wTableName = 'eIOUTran') > 0
 	BEGIN
 		;With cteAllRollTranDtl AS
 		(
-
-			SELECT wTranNo,wReferRID,wIOURefNo FROM dbo.eRollTranDtlIOU  WITH (nolock) 
-		
+			Select wTranNo,wIOURefNo from arch.vwRollTranDtl WITH (nolock)
+			UNION ALL
+			Select wTranNo,wIOURefNo from dbo.eRollTranDtl WITH (nolock)
 		)
 		INSERT INTO @sRtnList(wTableName, wKey, wValueFirst, wValueSecond, wValueThird, wValueFourth, wValueFifth)
 		SELECT DISTINCT 'eIOUTran' AS  wTableName, iou.RowId AS wKey, iou.RowId AS wValueFirst, iou.wRefNo AS wValueSecond, siou.wIOUType AS wValueThird, siou.RowID AS wValueFourth, siou.wRefNo AS wValueFifth
@@ -59,22 +59,21 @@ BEGIN
 		      IOU.wRefNo IN (SELECT DISTINCT wIOURefNo FROM cteAllRollTranDtl e WITH (nolock) INNER JOIN @sKeyList t ON t.wKey = e.wTranNo WHERE t.wTableName = 'eIOUTran')
 	END
 
-
-
 	--eRollTranDtl
     IF (SELECT COUNT(*) FROM @sKeyList WHERE wTableName = 'eRollTranDtl') > 0
 	BEGIN
 		;With cteAllRollTranDtl AS
 		(
-			SELECT wTranNo,wReferRID,wIOURefNo FROM dbo.eRollTranDtlIOU  WITH (nolock) 		
+			Select wTranNo,wIOURefNo,wSetType from arch.vwRollTranDtl WITH (nolock)
+			UNION ALL
+			Select wTranNo,wIOURefNo,wSetType from dbo.eRollTranDtl WITH (nolock)
 		)
 	    INSERT INTO @sRtnList(wTableName,wKey,wValueFirst,wValueSecond,wValueThird,wValueFourth,wValueFifth)
 		SELECT TOP 1 t.wTableName AS  wTableName, iou.RowID AS wKey, iou.wSPIOURefNo AS wValueFirst, NULL AS wValueSecond, NULL AS wValueThird, NULL AS wValueFourth, NULL AS wValueFifth
 		FROM cteAllRollTranDtl rtd WITH (NOLOCK)
 		INNER JOIN @sKeyList t ON t.wKey = rtd.wTranNo
 		INNER JOIN eIOUTran iou WITH (NOLOCK) ON rtd.wIOURefNo = iou.wRefNo
-		INNER JOIN dbo.eRollTranDtl ertd ON ertd.wTranNo=rtd.wTranNo
-		WHERE ertd.wSetType = 'KEY' AND 
+		WHERE rtd.wSetType = 'KEY' AND 
 		      RIGHT(iou.wTranType,1) = 'O' AND ISNULL(iou.wSPIOURefNo, '') != '' AND
 			  t.wTableName = 'eRollTranDtl'
 	END
@@ -128,5 +127,4 @@ BEGIN
 	--return
 	SELECT *  FROM @sRtnList;
 END
-
 GO

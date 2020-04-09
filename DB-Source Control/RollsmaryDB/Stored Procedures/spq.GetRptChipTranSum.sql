@@ -178,42 +178,156 @@ BEGIN
 	END
 	ELSE IF (@pIBType = 'B') begin
 		----- 存卡
-		with cteAllChipTran AS (
-	          SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
-	          FROM dbo.eChipTran AS ect WITH (nolock)
-	          UNION ALL
-	          SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
-	          FROM arch.vwChipTran AS vct WITH (nolock)
-	     ), ChipSum as (
-			select ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
-				SUM((CASE WHEN ct.wTranType = 'CS' THEN 1 ELSE -1 END) * 
-					isnull(ct.wCashChip + ct.wNNChip, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate,getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
-					'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
-			FROM cteAllChipTran ct
-			WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
-				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
-				AND	ct.wCurDateTime <= @pTDate
-				AND	ct.wType = @pIBType
-			GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,wCurrCode
+		IF	@pAgentCodeIn =''
+		BEGIN
+
+			WITH cteAllChipTran AS (
+				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
+				  FROM dbo.eChipTran AS ect WITH (nolock)
+				  UNION ALL
+				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
+				  FROM arch.vwChipTran AS vct WITH (nolock)
+			 ), ChipSum as (
+				select ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
+					SUM((CASE WHEN ct.wTranType = 'CS' THEN 1 ELSE -1 END) * 
+						isnull(ct.wCashChip + ct.wNNChip, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate,getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
+						'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
+				FROM cteAllChipTran ct
+				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
+					AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
+					AND	ct.wCurDateTime <= @pTDate
+					AND	ct.wType = @pIBType
+				GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,wCurrCode
+			), ChipDtl AS (
+			SELECT cs.wCompNo, cs.wCageCodeIn, cs.wAgentCodeIn, @pIBType as wType, convert(decimal(18,6), cs.wTranAmt) as wTranAmt,
+					a.wAgentCode, a.wAgentCode_Display, a.wCName as wAgentName, c.wCName as wCompName, mc.wCName AS wCageCName, cs.wRate, cs.wSaveDate,cs.wDayIssueInterest,cs.wRemark,cs.wRefNo, cs.wIOURefNo
+					,a.wAgentCode as wIOUAgentCode, a.wAgentCode_Display as wIOUAgentCode_Display, a.wCName as wIOUAgentName,cs.wCurrCode
+					, '' as wTelbCustomerID, '' as wCustCName, a.wLineGrp
+				FROM ChipSum cs
+					INNER JOIN mAgent a on cs.wAgentCodeIn = a.wAgentCodeIn
+					INNER JOIN mCompany c on c.wCompNo = cs.wCompNo
+					INNER JOIN dbo.mCage mc ON cs.wCageCodeIn = mc.wCageCodeIn
+				WHERE -- (a.wType in ('Agent','STORE','STOREC')) AND  -- remark at 2013/07/24 because some type is empty or other
+					(@pAgentCodeIn ='' OR cs.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))				
+					AND	((@pLineGrp = '' and cs.wAgentCodeIn not in (SELECT rAgentCodeIn FROM #exAgentList ))
+						 OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp)
+					AND round(cs.wTranAmt,6) <> 0
+					And (@pHaveInterestAcctOnly = 'N' Or (@pHaveInterestAcctOnly = 'Y' 
+							And (a.wType = 'AGENT' And a.wStoreNoInt = 'N' And isnull(a.wInternalUse,'')= '' And round(cs.wTranAmt,6) > 0)))
+					AND (@pLoacation='' or c.wLocation= @pLoacation)
+					AND (@pLoacationGrp = '' or c.wLocationGrp = @pLoacationGrp)
+		
 			)
-		SELECT cs.wCompNo, cs.wCageCodeIn, cs.wAgentCodeIn, @pIBType as wType, convert(decimal(18,6), cs.wTranAmt) as wTranAmt,
-				a.wAgentCode, a.wAgentCode_Display, a.wCName as wAgentName, c.wCName as wCompName, mc.wCName AS wCageCName, cs.wRate, cs.wSaveDate,cs.wDayIssueInterest,cs.wRemark,cs.wRefNo, cs.wIOURefNo
-				,a.wAgentCode as wIOUAgentCode, a.wAgentCode_Display as wIOUAgentCode_Display, a.wCName as wIOUAgentName,cs.wCurrCode
-				, '' as wTelbCustomerID, '' as wCustCName
-			FROM ChipSum cs
-				left join mAgent a on cs.wAgentCodeIn = a.wAgentCodeIn
-				inner join mCompany c on c.wCompNo = cs.wCompNo
-				INNER JOIN dbo.mCage mc ON cs.wCageCodeIn = mc.wCageCodeIn
-			WHERE -- (a.wType in ('Agent','STORE','STOREC')) AND  -- remark at 2013/07/24 because some type is empty or other
-				(@pAgentCodeIn ='' OR cs.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))				
-				AND	((@pLineGrp = '' and cs.wAgentCodeIn not in (SELECT rAgentCodeIn FROM #exAgentList ))
-					 OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp)
-				AND round(cs.wTranAmt,6) <> 0
-				And (@pHaveInterestAcctOnly = 'N' Or (@pHaveInterestAcctOnly = 'Y' 
-						And (a.wType = 'AGENT' And a.wStoreNoInt = 'N' And isnull(a.wInternalUse,'')= '' And round(cs.wTranAmt,6) > 0)))
-				AND (@pLoacation='' or c.wLocation= @pLoacation)
-				AND (@pLoacationGrp = '' or c.wLocationGrp = @pLoacationGrp)
-			Order by a.wAgentCode
+
+			SELECT cd.wCompNo,
+				   cd.wCageCodeIn,
+				   cd.wAgentCodeIn,
+				   cd.wType,
+				   cd.wTranAmt,
+				   cd.wAgentCode,
+				   cd.wAgentCode_Display,
+				   cd.wAgentName,
+				   cd.wCompName,
+				   cd.wCageCName,
+				   cd.wRate,
+				   cd.wSaveDate,
+				   cd.wDayIssueInterest,
+				   cd.wRemark,
+				   cd.wRefNo,
+				   cd.wIOURefNo,
+				   cd.wIOUAgentCode,
+				   cd.wIOUAgentCode_Display,
+				   cd.wIOUAgentName,
+				   cd.wCurrCode,
+				   cd.wTelbCustomerID,
+				   cd.wCustCName 
+			FROM ChipDtl cd	
+			LEFT JOIN dbo.mCompanyLineGrp mclg
+			ON cd.wLineGrp = mclg.wLineGrp
+			AND mclg.wExpireYearMth = ''
+			AND mclg.wHaveCounter = 1
+			AND cd.wCompNo = mclg.wCompNo
+			AND cd.wCageCodeIn = mclg.wCageCodeIn
+			AND mclg.wLineGrp != ''
+			WHERE mclg.RowID IS NULL 
+			Order by cd.wAgentCode
+		END
+		ELSE
+		BEGIN
+
+			WITH cteAllChipTran AS (
+				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
+				  FROM dbo.eChipTran AS ect WITH (nolock)
+				  UNION ALL
+				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
+				  FROM arch.vwChipTran AS vct WITH (nolock)
+			 ), ChipSum as (
+				select ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
+					SUM((CASE WHEN ct.wTranType = 'CS' THEN 1 ELSE -1 END) * 
+						isnull(ct.wCashChip + ct.wNNChip, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate,getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
+						'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
+				FROM cteAllChipTran ct
+				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
+					AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
+					AND	ct.wCurDateTime <= @pTDate
+					AND	ct.wType = @pIBType
+				GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,wCurrCode
+			), ChipDtl AS (
+			SELECT cs.wCompNo, cs.wCageCodeIn, cs.wAgentCodeIn, @pIBType as wType, convert(decimal(18,6), cs.wTranAmt) as wTranAmt,
+					a.wAgentCode, a.wAgentCode_Display, a.wCName as wAgentName, c.wCName as wCompName, mc.wCName AS wCageCName, cs.wRate, cs.wSaveDate,cs.wDayIssueInterest,cs.wRemark,cs.wRefNo, cs.wIOURefNo
+					,a.wAgentCode as wIOUAgentCode, a.wAgentCode_Display as wIOUAgentCode_Display, a.wCName as wIOUAgentName,cs.wCurrCode
+					, '' as wTelbCustomerID, '' as wCustCName, a.wLineGrp
+				FROM ChipSum cs
+					INNER JOIN mAgent a on cs.wAgentCodeIn = a.wAgentCodeIn
+					INNER JOIN mCompany c on c.wCompNo = cs.wCompNo
+					INNER JOIN dbo.mCage mc ON cs.wCageCodeIn = mc.wCageCodeIn
+					INNER JOIN #sAgentCodeIn sa ON cs.wAgentCodeIn = sa.wAgentCodeIn
+				WHERE -- (a.wType in ('Agent','STORE','STOREC')) AND  -- remark at 2013/07/24 because some type is empty or other
+					(@pAgentCodeIn ='' OR cs.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))				
+					AND	((@pLineGrp = '' and cs.wAgentCodeIn not in (SELECT rAgentCodeIn FROM #exAgentList ))
+						 OR a.wLineGrp = @pLineGrp OR a.wViewGrp = @pLineGrp)
+					AND round(cs.wTranAmt,6) <> 0
+					And (@pHaveInterestAcctOnly = 'N' Or (@pHaveInterestAcctOnly = 'Y' 
+							And (a.wType = 'AGENT' And a.wStoreNoInt = 'N' And isnull(a.wInternalUse,'')= '' And round(cs.wTranAmt,6) > 0)))
+					AND (@pLoacation='' or c.wLocation= @pLoacation)
+					AND (@pLoacationGrp = '' or c.wLocationGrp = @pLoacationGrp)
+		
+			)
+
+			SELECT cd.wCompNo,
+				   cd.wCageCodeIn,
+				   cd.wAgentCodeIn,
+				   cd.wType,
+				   cd.wTranAmt,
+				   cd.wAgentCode,
+				   cd.wAgentCode_Display,
+				   cd.wAgentName,
+				   cd.wCompName,
+				   cd.wCageCName,
+				   cd.wRate,
+				   cd.wSaveDate,
+				   cd.wDayIssueInterest,
+				   cd.wRemark,
+				   cd.wRefNo,
+				   cd.wIOURefNo,
+				   cd.wIOUAgentCode,
+				   cd.wIOUAgentCode_Display,
+				   cd.wIOUAgentName,
+				   cd.wCurrCode,
+				   cd.wTelbCustomerID,
+				   cd.wCustCName 
+			FROM ChipDtl cd	
+			LEFT JOIN dbo.mCompanyLineGrp mclg
+			ON cd.wLineGrp = mclg.wLineGrp
+			AND mclg.wExpireYearMth = ''
+			AND mclg.wHaveCounter = 1
+			AND cd.wCompNo = mclg.wCompNo
+			AND cd.wCageCodeIn = mclg.wCageCodeIn
+			AND mclg.wLineGrp != ''
+			WHERE mclg.RowID IS NULL 
+			Order by cd.wAgentCode
+
+		END
 	end
 	ELSE IF (@pIBType = 'TB') begin
 		----- 電投客人存卡
@@ -363,7 +477,7 @@ BEGIN
 					LEFT JOIN mAgent a ON cs.wAgentCodeIn = a.wAgentCodeIn
 					INNER JOIN mCompany c ON c.wCompNo = cs.wCompNo
 					INNER JOIN dbo.mCage mc ON cs.wCageCodeIn = mc.wCageCodeIn
-					INNER JOIN cteAllIOUTran AS EIOU ON EIOU.wRefNo=cs.wIOURefNo AND wTranType IN ('SO', 'IO', 'CIO','PO')
+					INNER JOIN cteAllIOUTran AS EIOU ON EIOU.wRefNo=cs.wIOURefNo AND wTranType IN ('SO', 'IO', 'CIO')
 					LEFT JOIN mAgent AS ma  ON EIOU.wAgentCodeIn=ma.wAgentCodeIn
 				WHERE
 					(@pAgentCodeIn ='' OR cs.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))
@@ -471,7 +585,7 @@ BEGIN
 					cs.wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM ChipSum cs
 					LEFT JOIN dbo.mAgent a ON cs.wAgentCodeIn = a.wAgentCodeIn
-					INNER JOIN cteAllIOUTran AS EIOU ON EIOU.wRefNo=cs.wIOURefNo AND wTranType IN ('SO', 'IO', 'CIO','PO')
+					INNER JOIN cteAllIOUTran AS EIOU ON EIOU.wRefNo=cs.wIOURefNo AND wTranType IN ('SO', 'IO', 'CIO')
 					INNER JOIN dbo.mCompany c ON c.wCompNo = EIOU.wCompNo
 					INNER JOIN dbo.mCage mc ON mc.wCageCodeIn = EIOU.wCageCodeIn
 					LEFT JOIN dbo.mAgent AS ma  ON EIOU.wAgentCodeIn=ma.wAgentCodeIn
@@ -915,6 +1029,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAllChipTran') IS NOT NULL
 		DROP TABLE #sAllChipTran;
 END
+
 
 
 

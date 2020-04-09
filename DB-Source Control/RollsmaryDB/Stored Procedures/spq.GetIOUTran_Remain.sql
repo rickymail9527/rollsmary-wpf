@@ -109,6 +109,4 @@ BEGIN
 		DROP TABLE #GetIOUTran_Remain_Result
 END
 
-
-
 GO

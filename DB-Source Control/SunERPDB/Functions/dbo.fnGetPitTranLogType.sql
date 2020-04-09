@@ -7,8 +7,8 @@ CREATE FUNCTION [dbo].[fnGetPitTranLogType]
 /*
 	版面: 
 	Remark : Task #35630 日誌log 
-	exec   [dbo].[fnGetPitTranLogType] N'<DataSet><Record RowID="0" PitTranRID="80000000010011" OperationType="9" UUID="20181129171441707_8000_PIT" PitAuthType="AUTH" AgentType="AGENT" TableRID="1000020030" SeatType="SIT" SeatID="6" SeatStatus="A" CapitalRemark="100C" LeaveRemark="" CurrCode="HKD" WinLoss="0" RollingAmt="0" TableAmt="0" TmpTableAmt="0" TableUpAmt="0" CustName="" FromFollowBy="0" ToFollowBy="0" OperateType="" Remark="" SMSRemark="" UpdBy="" UpdDT="2019-02-12 10:00:00.0000000" StartDT="" EndDT=""/></DataSet>',
-				N'<DataSet><Record RowID="0" PitTranRID="80000000010011" OperationType="9" UUID="20181129171441707_8000_PIT" PitAuthType="AUTH" AgentType="AGENT" TableRID="1000020030" SeatType="SIT" SeatID="7" SeatStatus="A" CapitalRemark="100C" LeaveRemark="" CurrCode="HKD" WinLoss="0" RollingAmt="0" TableAmt="0" TmpTableAmt="0" TableUpAmt="0" CustName="" FromFollowBy="0" ToFollowBy="0" OperateType="" Remark="" SMSRemark="" UpdBy="" UpdDT="2019-02-12 00:00:00.0000000" StartDT="" EndDT=""/></DataSet>',
+	exec   [dbo].[fnGetPitTranLogType] N'<DataSet><Record RowID="0" PitTranRID="80000000010011" OperationType="9" UUID="20181129171441707_8000_PIT" PitAuthType="AUTH" AgentType="AGENT" TableRID="1000020030" SeatType="SIT" SeatID="6" SeatStatus="A" CapitalRemark="100C" LeaveRemark="" CurrCode="HKD" WinLoss="0" RollingAmt="0" TableAmt="0" TmpTableAmt="0" TableUpAmt="0" CustName="" FromFollowBy="0" ToFollowBy="0" OperateType="" UpdBy="" UpdDT="2019-02-12 10:00:00.0000000" StartDT="" EndDT=""/></DataSet>',
+				N'<DataSet><Record RowID="0" PitTranRID="80000000010011" OperationType="9" UUID="20181129171441707_8000_PIT" PitAuthType="AUTH" AgentType="AGENT" TableRID="1000020030" SeatType="SIT" SeatID="7" SeatStatus="A" CapitalRemark="100C" LeaveRemark="" CurrCode="HKD" WinLoss="0" RollingAmt="0" TableAmt="0" TmpTableAmt="0" TableUpAmt="0" CustName="" FromFollowBy="0" ToFollowBy="0" OperateType="" UpdBy="" UpdDT="2019-02-12 00:00:00.0000000" StartDT="" EndDT=""/></DataSet>',
 											   1,1, 'PitTranLog'
 */
     @pXmlNew	XML,
@@ -38,10 +38,10 @@ BEGIN
 
 	--eCustWinLossTran
 	IF(@pTableName = 'PitTranLog') BEGIN
-		--INSERT INTO @sTableProperty VALUES('PitTranLog','SeatType') 
-		--INSERT INTO @sTableProperty VALUES('PitTranLog','SeatID') 
-		--INSERT INTO @sTableProperty VALUES('PitTranLog','SeatStatus') 
-		--INSERT INTO @sTableProperty VALUES('PitTranLog','TableRID') 
+		INSERT INTO @sTableProperty VALUES('PitTranLog','SeatType') 
+		INSERT INTO @sTableProperty VALUES('PitTranLog','SeatID') 
+		INSERT INTO @sTableProperty VALUES('PitTranLog','SeatStatus') 
+		INSERT INTO @sTableProperty VALUES('PitTranLog','TableRID') 
 		INSERT INTO @sTableProperty VALUES('PitTranLog','TableUpAmt') 
 		INSERT INTO @sTableProperty VALUES('PitTranLog','CapitalRemark') 
 		INSERT INTO @sTableProperty VALUES('PitTranLog','TableAmt') 
@@ -51,11 +51,8 @@ BEGIN
 		INSERT INTO @sTableProperty VALUES('PitTranLog','PitStatus') 
 		INSERT INTO @sTableProperty VALUES('PitTranLog','FromFollowBy') 
 		INSERT INTO @sTableProperty VALUES('PitTranLog','LeaveRemark') 
-		INSERT INTO @sTableProperty VALUES('PitTranLog','Remark') 
-		INSERT INTO @sTableProperty VALUES('PitTranLog','SMSRemark') 
-		INSERT INTO @sTableProperty VALUES('PitTranLog','CustNickName')
-		-- INSERT INTO @sTableProperty VALUES('PitTranLog','CapitalAmt')
-		INSERT INTO @sTableProperty VALUES('PitTranLog','ChangeSeatType')
+
+	
 
 	
 
@@ -65,23 +62,19 @@ BEGIN
 		RETURN '';
 	
 		/*  wOperationType:
-		new list as of 17/02/2020
-		1 更改座位 ChangeSeatType
-		2 確認更改座位 ChangeSeatType
-		3 拒絕/取消更改座位 ChangeSeatType
-		4 升紅 TableUpAmt
-		5 加彩/更改本金 CapitalRemark
-		6 枱面數  TableAmt
-		7 上下數 WinLoss
-		8 轉碼數  RollingAmt
-		9 新數入場  PitAuthType
-		10 離場  PitStatus
-		11 交接  FromFollowBy  ToFollowBy
-		12 重新入場  PitStatus
-		13 離枱數 LeaveRemark 
-		14 備註 Remark
-		15 SMS備註 SMSRemark
-		16 客人名稱 CustNickName
+		1	位置類型  SeatType
+		2	位置  SeatID, tableRID
+		3	位置狀態 SeatStatus
+		4	升紅  TableUpAmt
+		5	本金 CapitalRemark
+		6	枱面數  TableAmt
+		7 	上下數  WinLoss
+		8	轉碼數  RollingAmt
+		9	新增客人  PitAuthType
+		10 	離場 PitStatus
+		11	交接  FromFollowBy  ToFollowBy
+		12  重新入場	PitStatus
+		13 	離枱數 LeaveRemark 
 	*/
 
 	IF @pTableName = 'PitTranLog' BEGIN    
@@ -94,68 +87,56 @@ BEGIN
 			SELECT @sOrgVal =  @pXMLOrg.value('(/*/*[sql:variable("@pOrgIndex")]/@*[local-name()=sql:variable("@sFieldName")])[1]' , 'nvarchar(max)');
 			DECLARE @sPitStatus CHAR(1) = 'A'
 			SET @sPitStatus = @pXmlNew.value('(/DataSet/Record/@PitStatus)[1]', 'char(1)' )  
-
-			DECLARE 
-					@sOldSeaID NVARCHAR(MAX),
-					@sNewSeaID NVARCHAR(MAX)
-					--,
-					-- @SeatIDFieldName VARCHAR(20) = 'SeatID'
-
-					SELECT @sNewSeaID =  @pXmlNew.value('(/DataSet/Record/@SeatID)[1]' , 'nvarchar(max)')
-					SELECT @sOldSeaID =  @pXMLOrg.value('(/DataSet/Record/@SeatID)[1]' , 'nvarchar(max)');
-
 			IF(@sFieldName <> 'RowID' AND @sFieldName IS NOT NULL) BEGIN
-				IF @sFieldName = 'ChangeSeatType' AND (ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal, '') OR  @sNewSeaID <> @sOldSeaID) BEGIN					
-					IF @sNewVal = 'A' BEGIN -- 普通Assign位置
-						SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '1' 
-					END
-					IF @sNewVal = 'C' BEGIN --  確認新座位
-						SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '2' 
-					END
-					IF @sNewVal IN ('R', 'B')  BEGIN --  拒絕/ 取消轉枱
-						SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '3' 
+				IF @sFieldName = 'SeatType' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'') BEGIN					
+					SET @sLogType = @sLogType + ',' + '1'  
+				END
+				ELSE IF (@sFieldName = 'SeatID' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')) BEGIN					
+					SET @sLogType = @sLogType + ',' + '2'  
+				END
+				ELSE IF (@sFieldName = 'TableRID' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')) BEGIN	
+					IF CHARINDEX('2', @sLogType) <= 0 BEGIN 				
+						SET @sLogType = @sLogType + ',' + '2'  
 					END
 				END
+				ELSE IF @sFieldName = 'SeatStatus' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'') BEGIN					
+					SET @sLogType = @sLogType + ',' + '3'  
+				END
 				ELSE IF @sFieldName = 'TableUpAmt' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'') BEGIN					
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '4'  
+					SET @sLogType = @sLogType + ',' + '4'  
 				END          
-				ELSE IF @sFieldName = 'CapitalRemark' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')  BEGIN								
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '5'  					
+				ELSE IF @sFieldName = 'CapitalRemark' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')  BEGIN			
+					IF ISNULL(@sNewVal,'') <> ''	BEGIN	
+					SET @sLogType = @sLogType + ',' + '5'  
+					END
 				END
 				ELSE IF @sFieldName = 'TableAmt' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'') BEGIN					
 					IF ISNULL(@sNewVal,'') <> ''	BEGIN	
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '6'  
+					SET @sLogType = @sLogType + ',' + '6'  
 					END
 				END
 				ELSE IF @sFieldName = 'WinLoss' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'') BEGIN					
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '7'  
+					SET @sLogType = @sLogType + ',' + '7'  
 				END				
 				ELSE IF @sFieldName = 'RollingAmt' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'') BEGIN					
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '8'  
+					SET @sLogType = @sLogType + ',' + '8'  
 				END
 				ELSE IF @sFieldName = 'PitAuthType' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'') BEGIN					
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '9'  
+					SET @sLogType = @sLogType + ',' + '9'  
 				END
 				ELSE IF @sFieldName = 'PitStatus' AND @sPitStatus = 'T' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'') BEGIN					
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '10'  
+					SET @sLogType = @sLogType + ',' + '10'  
 				END
 				ELSE IF @sFieldName = 'FromFollowBy' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'') BEGIN					
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '11'  
+					SET @sLogType = @sLogType + ',' + '11'  
 				END								
 				ELSE IF @sFieldName = 'PitStatus' AND @sPitStatus = 'A' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'') BEGIN					
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '12' 
+					SET @sLogType = @sLogType + ',' + '12' 
 				END
-				ELSE IF @sFieldName = 'LeaveRemark' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')  BEGIN								
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '13'  
-				END
-				ELSE IF @sFieldName = 'Remark' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')  BEGIN								
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '14'  
-				END
-				ELSE IF @sFieldName = 'SMSRemark' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')  BEGIN								
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '15'  
-				END
-				ELSE IF @sFieldName = 'CustNickName' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')  BEGIN								
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '16'  
+				ELSE IF @sFieldName = 'LeaveRemark' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')  BEGIN			
+					IF ISNULL(@sNewVal,'') <> ''	BEGIN	
+					SET @sLogType = @sLogType + ',' + '13'  
+					END
 				END
 			END
 
@@ -166,7 +147,6 @@ BEGIN
 
 	RETURN @sLogType;
 END
-
 
 
 

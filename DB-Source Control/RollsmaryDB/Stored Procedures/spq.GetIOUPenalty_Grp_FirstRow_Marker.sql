@@ -181,7 +181,4 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
 		DROP TABLE #sTmpLevelList
 END
-
-
-
 GO

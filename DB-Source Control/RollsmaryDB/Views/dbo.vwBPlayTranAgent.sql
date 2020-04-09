@@ -11,8 +11,6 @@ SELECT        eft.RowID, eft.wBPlayTranRID, eft.wAgentCodeIn, eft.wRatio, eft.wC
 FROM            dbo.eBPlayTranAgent AS eft LEFT OUTER JOIN
                          dbo.mAgent AS m ON eft.wAgentCodeIn = m.wAgentCodeIn
 
-
-
 GO
 EXEC sp_addextendedproperty N'MS_DiagramPane1', N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
 Begin DesignProperties = 

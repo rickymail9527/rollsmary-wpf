@@ -11,7 +11,6 @@ CREATE PROCEDURE [spq].[GetRptTelebetDailyInfo]
 	EXEC [spq].[GetRptTelebetDailyInfo] '2018-11-10', 'Y','Y',0
 
 	2019-07-03 因為97是不會截更的，所以改為用34的截更日期
-	2019-09-20 UE暫時不會有34，改用33的截更日期
 	*/
 	@pDate			AS		DATETIME2,
 	@pIncludeMonth	AS		CHAR(1),  --Y/N
@@ -195,7 +194,7 @@ BEGIN
 	INNER JOIN #sSumAmt sa ON sa.AdmissionID = tt.AdmissionID
 	INNER JOIN RollsMary.dbo.mCustomer c ON c.RowID = tt.CustomerRid AND c.wIsTelbet = 'Y'	
 	LEFT JOIN dbo.TelebetTranPlayTypeInfo ttpti ON ttpti.AdmissionID = sa.AdmissionID AND ttpti.PlayType = 'BPLAY' --一個入場編號正常只有一個B數單
-	LEFT JOIN dbo.PitShift ps ON (ps.CageCodeIn = IIF(tt.CageCodeIn='9700000001','3300000001',tt.CageCodeIn) AND tt.CheckOutDT BETWEEN ps.StartDT and ps.EndDT) --因為97是不會截更的，所以改為用34的截更日期 --2019-09-20 UE暫時不會有34，改用33的截更日期
+	LEFT JOIN dbo.PitShift ps ON (ps.CageCodeIn = IIF(tt.CageCodeIn='9700000001','3400000001',tt.CageCodeIn) AND tt.CheckOutDT BETWEEN ps.StartDT and ps.EndDT) --因為97是不會截更的，所以改為用34的截更日期
 	WHERE  (ISNULL(@pTelbTranVer,0) = 0 OR tt.TelbTranVer = @pTelbTranVer) AND tt.SysStatus IN ('O','C')
 
 

@@ -24,6 +24,9 @@ BEGIN
 	RETURN 
 	--	*/
 
+	--SELECT PokerNewsRID,
+ --          [Group] FROM PokerNewsGroup
+
     DECLARE @sThisTableName VARCHAR(50) = 'PokerNewsGroup', -- For RowID
             @sBeginTranCount INT = 0,
             @sRowID BIGINT = 0,
@@ -35,11 +38,10 @@ BEGIN
 
     DECLARE @vDataSet_SetPokerNewsGroup  TABLE
     (
-        RowNum             BIGINT,
-		RowID              BIGINT,
+        RowNum      BIGINT,
         PokerNewsRID       BIGINT,    
-		[RecGroup]            VARCHAR(20), 
-		RecordState        VARCHAR(1)
+		[Group] VARCHAR(20), 
+		RecordState VARCHAR(1)
     );
 	
 
@@ -50,19 +52,17 @@ BEGIN
     INSERT INTO @vDataSet_SetPokerNewsGroup
     (
         RowNum,
-		RowID,
         PokerNewsRID,
-		[RecGroup],
+		[Group],
 		RecordState
     )   
-    SELECT ROW_NUMBER() OVER( ORDER BY 	   T.tmp.value('@RowID', 'BIGINT'))        AS RowNum,   
-	       T.tmp.value('@RowID', 'BIGINT')                                         AS RowID,    
-		   T.tmp.value('@PokerNewsRID', 'BIGINT')                                  AS PokerNewsRID,    
-		   T.tmp.value('@RecGroup', 'VARCHAR(20)')                                    AS [RecGroup],    
-           T.tmp.value('@RecordState', 'VARCHAR(1)')		                       AS RecordState
+    SELECT ROW_NUMBER() OVER( ORDER BY 	   T.tmp.value('@PokerNewsRID', 'BIGINT')) AS RowNum,   
+		   T.tmp.value('@PokerNewsRID', 'BIGINT')                    AS PokerNewsRID,    
+		   T.tmp.value('@Group', 'VARCHAR(20)')                    AS [GROUP],    
+           T.tmp.value('@RecordState', 'VARCHAR(1)')		  AS RecordState
     FROM @pXML.nodes('/DataSet/Record') AS T(tmp)
     WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
-
+	
     BEGIN TRY
         -- Try to make the transaction scope as small as possible to reduce locking
 
@@ -82,30 +82,16 @@ BEGIN
                 WHERE RowNum = @sLoopStart
             ) = 'I'
             BEGIN
-			    
-			   SELECT @sRowID = RowID
-			   FROM @vDataSet_SetPokerNewsGroup 
-			   WHERE RowNum = @sLoopStart
-			   IF(ISNULL(@sRowID,0) = 0)
-			   BEGIN
-			       EXEC spa.GetRowID @pMainCompNo,@sThisTableName,@sRowID OUTPUT 
+	
+				
 
-				   UPDATE @vDataSet_SetPokerNewsGroup
-				   SET RowID = @sRowID
-				   WHERE RowNum = @sLoopStart
-			   END
                 INSERT INTO dbo.PokerNewsGroup
                 (
-				  RowID,
                   PokerNewsRID,
-				  [RecGroup],
-				  RecStatus      
+				  [Group]      
                 )            
-              SELECT 
-			         RowID,
-			         PokerNewsRID,
-                     [RecGroup]  ,
-					 'A'              
+              SELECT PokerNewsRID,
+                     [Group]                   
                 FROM @vDataSet_SetPokerNewsGroup
                 WHERE RowNum = @sLoopStart;
 
@@ -118,13 +104,28 @@ BEGIN
                 WHERE RowNum = @sLoopStart
             ) = 'U'
             BEGIN
-			    UPDATE png 
-				SET png.PokerNewsRID=tmp.PokerNewsRID,
-					     png.[RecGroup]=tmp.[RecGroup]
+			    UPDATE png SET png.PokerNewsRID=tmp.PokerNewsRID,
+							   png.[Group]=tmp.[Group]
  				FROM dbo.PokerNewsGroup png
-				INNER JOIN @vDataSet_SetPokerNewsGroup tmp ON png.RowID = tmp.RowID
-				  WHERE RowNum = @sLoopStart;
-
+				INNER JOIN @vDataSet_SetPokerNewsGroup tmp ON png.PokerNewsRID=tmp.PokerNewsRID AND png.[Group]=tmp.[Group]
+				WHERE 1=0
+			/*
+                UPDATE pn	
+                SET pn.PokerTranRID=tmp.PokerTranRID,
+					pn.EffectDT=tmp.EffectDT,
+					pn.ExpireDT=tmp.EffectDT,
+					pn.PrivacyView=tmp.PrivacyView,
+					pn.PrivacyViewData=tmp.PrivacyViewData,
+					pn.NewsDT=tmp.NewsDT,
+					pn.IsPinTop=tmp.IsPinTop,
+					pn.RecStatus=tmp.RecStatus,
+					pn.UpdBy=tmp.UpdBy,
+					pn.UpdDT=tmp.UpdDT
+                FROM dbo.PokerNews                AS pn
+                INNER JOIN @vDataSet_SetPokerNews AS tmp
+                    ON tmp.RowNum = @sLoopStart
+                       AND pn.RowID = tmp.RowID;
+					   */
             END;
             ELSE IF
             (
@@ -134,13 +135,11 @@ BEGIN
             ) = 'D'
             BEGIN
 
-                UPDATE png SET
-							--png.PokerNewsRID=tmp.PokerNewsRID,
-							 --  png.[RecGroup]=tmp.[RecGroup],
-							   png.RecStatus='T'
+                UPDATE png SET png.PokerNewsRID=tmp.PokerNewsRID,
+							   png.[Group]=tmp.[Group]
  				FROM dbo.PokerNewsGroup png
-				INNER JOIN @vDataSet_SetPokerNewsGroup tmp ON png.RowID = tmp.RowID
-				  WHERE RowNum = @sLoopStart;
+				INNER JOIN @vDataSet_SetPokerNewsGroup tmp ON png.PokerNewsRID=tmp.PokerNewsRID AND png.[Group]=tmp.[Group]
+				WHERE 1=0
 
 
             END;
@@ -150,7 +149,12 @@ BEGIN
         END;
 
         -- Return RowID affected
-       SELECT @sRowID = RowID FROM @vDataSet_SetPokerNewsGroup
+    /*   SELECT
+           	RowID = RowID
+		--	AgentCodeIn = AgentCodeIn,
+		--	RecordState =RecordState
+             FROM
+             	@vDataSet_SetPokerAgentRoll*/
 				
         IF @sBeginTranCount = 0
            AND @@trancount > 0

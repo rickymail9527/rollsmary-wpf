@@ -7,7 +7,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwServiceLog]
+CREATE View [dbo].[vwServiceLog]
 AS
 SELECT sl.RowID,
       wProcessName,
@@ -22,8 +22,6 @@ SELECT sl.RowID,
   FROM eServiceLog sl
   LEFT JOIN
 	mUsr u on u.RowID = sl.wUpdBy
-
-
 
 
 

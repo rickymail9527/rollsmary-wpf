@@ -20,9 +20,3 @@ CREATE TABLE [dbo].[eKPICommSet]
 GO
 ALTER TABLE [dbo].[eKPICommSet] ADD CONSTRAINT [PK_eCommSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'IOU/CASH', 'SCHEMA', N'dbo', 'TABLE', N'eKPICommSet', 'COLUMN', N'wCommType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A/B/Y = 營運', 'SCHEMA', N'dbo', 'TABLE', N'eKPICommSet', 'COLUMN', N'wType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'W=上,L=下', 'SCHEMA', N'dbo', 'TABLE', N'eKPICommSet', 'COLUMN', N'wWinLossType'
-GO

@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spq].[GetRptForeignWinLossCust]
+CREATE  PROCEDURE [spq].[GetRptForeignWinLossCust]
 (
 	/*
 		版面: 

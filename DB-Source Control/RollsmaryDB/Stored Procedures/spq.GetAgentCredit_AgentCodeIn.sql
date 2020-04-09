@@ -43,13 +43,13 @@ BEGIN
 	;WITH cteAllCreditTran AS (
 		SELECT RowID, wCageCodeIn, wAgentCodeIn, wCreditAmt, wCashLoanAmt, wCapitalAmt, wCreditCapitalAmt, wMthInterestAmt,
 		wUpdDt, wMasterCasinoCreditAmt, wRemark, wCreditAmtForeign, wIOUContractNo, wForeignCapitalAmt, wCurrCode, wStatus,
-		wCreateDate, wUpdBy, wURemark, wCurDateTime, wCapitalAmtDiff, wCreditAmtDiff, wCreditCapitalAmtDiff,ect.wPokerCreditAmt, ect.wPokerCreditAmtDiff
+		wCreateDate, wUpdBy, wURemark, wCurDateTime, wCapitalAmtDiff, wCreditAmtDiff, wCreditCapitalAmtDiff
 		FROM dbo.eCreditTran AS ect WITH (nolock)
 		WHERE (ect.wCentralCreditUpdBy IS NULL OR ect.wCentralCreditUpdBy = '') AND (@pAgentCodeIn = '' OR ect.wAgentCodeIn = @pAgentCodeIn)
 		UNION ALL
 		SELECT RowID, wCageCodeIn, wAgentCodeIn, wCreditAmt, wCashLoanAmt, wCapitalAmt, wCreditCapitalAmt, wMthInterestAmt,
 		wUpdDt, wMasterCasinoCreditAmt, wRemark, wCreditAmtForeign, wIOUContractNo, wForeignCapitalAmt, wCurrCode, wStatus,
-		wCreateDate, wUpdBy, wURemark, wCurDateTime, wCapitalAmtDiff, wCreditAmtDiff, wCreditCapitalAmtDiff,vct.wPokerCreditAmt,vct.wPokerCreditAmtDiff
+		wCreateDate, wUpdBy, wURemark, wCurDateTime, wCapitalAmtDiff, wCreditAmtDiff, wCreditCapitalAmtDiff
 		FROM arch.vwCreditTran AS vct WITH (nolock) WHERE @sUseArchCreditTran = 'Y'
 		AND (vct.wCentralCreditUpdBy IS NULL OR vct.wCentralCreditUpdBy = '') AND (@pAgentCodeIn = '' OR vct.wAgentCodeIn = @pAgentCodeIn)
 	), cteAllCreditTranPreset AS (
@@ -79,8 +79,7 @@ BEGIN
 			/*ISNULL(ps.wPenaltyRate,0) AS wPercent,*/
 			CASE WHEN ectp.RowID IS NULL THEN ISNULL(ct.wRemark, '') ELSE ISNULL(ectp.wRemark, '') END as wRemark,  
 			ISNULL(ct.wURemark, '') as wURemark, ISNULL(ct.wCreditAmtForeign,0) AS wCreditAmtForeign, 
-			a.wAgentCode, a.wCName,	ct.wIOUContractNo, ISNULL(ct.wForeignCapitalAmt,0) AS wForeignCapitalAmt,
-			ISNULL(ct.wPokerCreditAmt,0) AS wPokerCreditAmt, ISNULL(ct.wPokerCreditAmtDiff,0) AS wPokerCreditAmtDiff
+			a.wAgentCode, a.wCName,	ct.wIOUContractNo, ISNULL(ct.wForeignCapitalAmt,0) AS wForeignCapitalAmt
 			,ct.wCurrCode, CASE WHEN upd.wAgentCodeIn IS NOT NULL THEN upd.wStatus ELSE ct.wStatus END AS wStatus, ct.wCreateDate AS wSetAmtDate
 	FROM
 		cteAllCreditTran ct

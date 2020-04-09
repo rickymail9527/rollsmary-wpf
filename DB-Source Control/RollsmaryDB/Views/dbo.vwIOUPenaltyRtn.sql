@@ -5,7 +5,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwIOUPenaltyRtn]
+CREATE View [dbo].[vwIOUPenaltyRtn]
 AS
 	Select sd.RowID, sd.wCompNo, sd.wCageCodeIn, sd.wPenaltyRID, sd.wSettleRID, sd.wAmount, sd.wType, sd.wUpdBy, sd.wUpdDt,
 			s.wDate as wSettleDate, s.wCurDateTime as wSettleDateTime, s.wRemark, t.wRefNo,	
@@ -19,8 +19,6 @@ AS
 	Left Join mSettlePeriod sp on sp.wPeriodCodeIn = s.wPeriodCodeIn
 	Left Join mCompany c on c.wCompNo = s.wCompNo
 	Left Join mUsr p on p.RowId = s.wUpdBy 
-
-
 
 
 

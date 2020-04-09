@@ -18,8 +18,6 @@ BEGIN
 	JOIN 
 		sys.server_event_sessions ss ON ds.Name = ss.Name
 	WHERE 
-		dt.target_name = 'ring_buffer'
-	AND 
 		ds.Name = @pExtendedEventName
 
 

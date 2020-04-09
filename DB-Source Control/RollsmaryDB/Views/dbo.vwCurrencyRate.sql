@@ -15,6 +15,4 @@ LEFT JOIN mUsr AS mu
 	ON mu.RowID = cp.wUpdBy
 		--inner Join mCompany p on p.wCompNo=c.wCompNo and p.wMain =1
 
-
-
 GO

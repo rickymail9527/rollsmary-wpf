@@ -17,14 +17,20 @@ CREATE PROCEDURE [spq].[GetAgentPointExpByComp]
 			@pErrMessage = N'' 
 	*/	
     @pYearMth VARCHAR(6),
-	@pAgentCodeIn VARCHAR(14),
+	@pAgentCodeIn varchar(14),
 	@pUpLvlAgentCodeIn VARCHAR(14)='' ,
-	@pLineGrp NVARCHAR(10),
-	@pRtnCode INT OUTPUT,
-	@pErrMessage NVARCHAR(2000) OUTPUT
+	@pLineGrp nvarchar(10),
+	@pRtnCode int output,
+	@pErrMessage nvarchar(2000) output
 )
 AS
 BEGIN
+--declare @pYearMth VARCHAR(6) = '201709',
+--	@pAgentCodeIn varchar(14) = '1000010180',
+--	@pUpLvlAgentCodeIn VARCHAR(14)='' ,
+--	@pLineGrp nvarchar(10) = '',
+--	@pRtnCode int  = 0,
+--	@pErrMessage nvarchar(2000)  = ''
 /*
 	-- for dbml
 	DECLARE @rst table(
@@ -48,13 +54,17 @@ BEGIN
         SET NOCOUNT ON;
         SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
         SET XACT_ABORT ON;  --  automatically rolls back the current transaction when a Transact-SQL statement raises a run-time error
+-- added by clifford
+--    	
 
+	-- HotFix 2018-04-18 by Nick
         SET @pLineGrp = '';
 
         DECLARE @sCageDate DATE;
 		--2018-11-05 OP#23371  [一熊API] yearmth不傳, 默認為當月 參考  [apiGet].[SUN_GetAgentSummary]
 	    Declare  @sCutOffDate Datetime
-
+	 -- User Assigned YYYYMM
+       --If @pYearMth !=''
        If @pYearMth !='' and @pYearMth!=CONVERT(varchar(6),Getdate(), 112)
        begin
               Set @sCutOffDate= dateadd(day, -1, dateadd(month, 1, convert(datetime, @pYearMth+'01', 112)))

@@ -75,7 +75,7 @@ AS
             FROM @vUserReadLog_DataSet tmp
             LEFT JOIN dbo.eAdviceActionLog a_log ON a_log.wAdviceRid = tmp.wTableRid AND a_log.RowID = tmp.wLatestLogRid AND tmp.wTable = 'eAdvice'
             LEFT JOIN dbo.eComplaintActionLog c_log ON c_log.wComplaintRid = tmp.wTableRid AND c_log.RowID = tmp.wLatestLogRid AND tmp.wTable = 'eComplaint'
-            LEFT JOIN SUNERP.dbo.CreditApplicationActionLog ca_log ON ca_log.CreditApplicationRID = tmp.wTableRid AND ca_log.RowID = tmp.wLatestLogRid AND tmp.wTable = 'CreditApplication'
+			LEFT JOIN SUNERP.dbo.CreditApplicationActionLog ca_log ON ca_log.CreditApplicationRID = tmp.wTableRid AND ca_log.RowID = tmp.wLatestLogRid AND tmp.wTable = 'CreditApplication'
             LEFT JOIN dbo.eUserReadLog r_log ON r_log.wADAccount = tmp.wADAccount AND r_log.wTable = tmp.wTable AND r_log.wTableRid = tmp.wTableRid
             WHERE r_log.wADAccount IS NOT NULL -- 曾經讀過相關訊息，更新閱讀位置
                 AND tmp.wLatestLogRid > r_log.wLatestLogRid -- 只能往前讀，不能Set已讀過的值
@@ -97,7 +97,7 @@ AS
             FROM @vUserReadLog_DataSet tmp
             LEFT JOIN dbo.eAdviceActionLog a_log ON a_log.wAdviceRid = tmp.wTableRid AND a_log.RowID = tmp.wLatestLogRid AND tmp.wTable = 'eAdvice'
             LEFT JOIN dbo.eComplaintActionLog c_log ON c_log.wComplaintRid = tmp.wTableRid AND c_log.RowID = tmp.wLatestLogRid AND tmp.wTable = 'eComplaint'
-            LEFT JOIN SUNERP.dbo.CreditApplicationActionLog ca_log ON ca_log.CreditApplicationRID = tmp.wTableRid AND ca_log.RowID = tmp.wLatestLogRid AND tmp.wTable = 'CreditApplication'
+			LEFT JOIN SUNERP.dbo.CreditApplicationActionLog ca_log ON ca_log.CreditApplicationRID = tmp.wTableRid AND ca_log.RowID = tmp.wLatestLogRid AND tmp.wTable = 'CreditApplication'
             LEFT JOIN dbo.eUserReadLog r_log ON r_log.wADAccount = tmp.wADAccount AND r_log.wTable = tmp.wTable AND r_log.wTableRid = tmp.wTableRid
             WHERE r_log.wADAccount IS NULL -- 從來未讀過相關訊息，新增閱讀位置
                 AND (a_log.RowID IS NOT NULL OR c_log.RowID IS NOT NULL OR ca_log.RowID IS NOT NULL); -- 必須要在Log table中揾到相關的record，不能隨便set data

@@ -86,5 +86,3 @@ ALTER TABLE [dbo].[PitLocation] ADD CONSTRAINT [PK_PitLocation] PRIMARY KEY CLUS
 GO
 CREATE NONCLUSTERED INDEX [PitLocation_idx01] ON [dbo].[PitLocation] ([CompNo], [CageCodeIn], [LocationName], [RecStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'A / T', 'SCHEMA', N'dbo', 'TABLE', N'PitLocation', 'COLUMN', N'RecStatus'
-GO

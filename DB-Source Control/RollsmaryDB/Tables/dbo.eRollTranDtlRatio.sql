@@ -7,9 +7,9 @@ CREATE TABLE [dbo].[eRollTranDtlRatio]
 [wRollRatio] [numeric] (18, 4) NULL,
 [wRatio] [numeric] (18, 4) NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eRollTran__wUpdD__7240C06F] DEFAULT ([dbo].[fnUTC8Now]()),
-[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__3ED88D07] DEFAULT ('N')
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eRollTran__wUpdD__7ABDCA7B] DEFAULT ([dbo].[fnUTC8Now]()),
+[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__79438F10] DEFAULT ('N')
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
@@ -87,13 +87,11 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[eRollTranDtlRatio] ADD CONSTRAINT [eRollTranDtlRatio_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+ALTER TABLE [dbo].[eRollTranDtlRatio] ADD CONSTRAINT [eRollTranDtlRatio_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eRollTranDtlRatio03] ON [dbo].[eRollTranDtlRatio] ([wReferRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE UNIQUE NONCLUSTERED INDEX [eRollTranDtlRatio_idx03] ON [dbo].[eRollTranDtlRatio] ([wReferRID], [wRollTypeCode]) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eRollTranDtlRatio02] ON [dbo].[eRollTranDtlRatio] ([wRollRatio]) INCLUDE ([wReferRID], [wRollTypeCode]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'eRollTranDtl.RowID', 'SCHEMA', N'dbo', 'TABLE', N'eRollTranDtlRatio', 'COLUMN', N'wReferRID'
+CREATE NONCLUSTERED INDEX [PI_eRollTranDtlRatio02] ON [dbo].[eRollTranDtlRatio] ([wRollRatio]) INCLUDE ([wReferRID], [wRollTypeCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'CASH/CAPITAL/IOU/CIOU', 'SCHEMA', N'dbo', 'TABLE', N'eRollTranDtlRatio', 'COLUMN', N'wRollTypeCode'
 GO

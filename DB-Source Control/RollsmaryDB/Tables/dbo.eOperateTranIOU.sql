@@ -8,12 +8,12 @@ CREATE TABLE [dbo].[eOperateTranIOU]
 [wIOUType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wIOURefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eOperateT__wUpdD__75CD617E] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eOperateT__wUpdD__68DF1162] DEFAULT ([dbo].[fnUTC8Now]())
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
 )
 GO
-ALTER TABLE [dbo].[eOperateTranIOU] ADD CONSTRAINT [eOperateTranIOU_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+ALTER TABLE [dbo].[eOperateTranIOU] ADD CONSTRAINT [eOperateTranIOU_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO

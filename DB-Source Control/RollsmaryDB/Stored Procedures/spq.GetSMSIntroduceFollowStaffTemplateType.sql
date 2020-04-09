@@ -107,5 +107,5 @@ BEGIN
 	END 
  
 	SELECT @sTemplateType AS wTemplateType, @sIsNeedSend  AS wIsNeedSend 
-END 
+END   
 GO

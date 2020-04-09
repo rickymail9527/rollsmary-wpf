@@ -98,14 +98,6 @@ BEGIN
 		SELECT esm.RowID,esm.wRefRowID,esm.wLang,esm.wMessage, 'ROLLSMARY' AS wDB FROM dbo.eSMSMessage esm
 		UNION ALL
 		SELECT sm.RowID,sm.RefRowID AS wRefRowID,sm.Lang AS wLang,sm.[Message] AS wMessage, 'SUNERP' AS wDB FROM SUNERP.dbo.SMSMessage sm
-	),
-	cteSunBindingAgentTel AS 
-	(
-		SELECT DISTINCT 
-				wAgentCodeIn,
-				('+' + eust.wDialCode +'-'+ eust.wTel) AS wTel
-		FROM  RollsMary.dbo.eUsrSMSTel eust 
-		WHERE  eust.wSunBinding='Y' AND eust.wSMSGrp='TEL_GRP_TEL' 	
 	)
 	SELECT  TOP (@pTop)
 		sd.wAgentCodeIn,
@@ -125,7 +117,6 @@ BEGIN
 		INNER JOIN cteAllSMSDtl sd WITH (NOLOCK) ON sh.RowID =sd.wRefRowID AND sd.wDB = sh.wDB
 		INNER JOIN cteSMSMessage esm ON sh.RowID = esm.wRefRowID AND sd.wLang = esm.wLang AND esm.wDB = sd.wDB
 		INNER JOIN mCompany c WITH (NOLOCK) ON c.wCompNo = (CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END)		
-		INNER JOIN cteSunBindingAgentTel  ctesbat ON ctesbat.wAgentCodeIn=sd.wAgentCodeIn  AND sd.wTel=ctesbat.wTel
 		LEFT JOIN dbo.mUsrSMSGroup us WITH (NOLOCK) ON us.wSMSType = sh.wType AND us.wType = 'AGENT'
 	WHERE 
 		--(sd.wTel like '%'+@sSMSTel +'%')

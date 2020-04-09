@@ -272,17 +272,17 @@ BEGIN
       AND e.wShift = 1
       AND e.wLineGrp = @sMainLineGrp
 
-	-- Get Place Date (場面截更日)
-	SELECT @rPlaceDate = e.PitDate
-	FROM (
-		SELECT TOP 1 ps.PitDate
-		FROM SUNERP.dbo.PitShift ps
-		WHERE 
-			ps.CompNo = @sCompNo
-			AND ps.CageCodeIn = @sCageCodeIn
-			AND ps.EndDT = SUNERP.dbo.fnShiftCurrEndDT()
-		ORDER BY ps.PitDate DESC
-		) e
+    -- Get Place Date (場面截更日)
+    SELECT
+           @rPlaceDate = e.wDate
+    FROM(SELECT TOP 1
+                wDate
+         FROM ePlaceShift
+         WHERE wCompNo = @sCompNo
+           AND wCageCodeIn = @sCageCodeIn
+           AND wComplete = 0
+         ORDER BY
+                  wDate DESC)e
 
     -- Get System Info & Sync Status
     SELECT

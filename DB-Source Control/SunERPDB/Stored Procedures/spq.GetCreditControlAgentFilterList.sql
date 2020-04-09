@@ -1828,9 +1828,8 @@ BEGIN
 				ON safl.AgentCodeIn = pt.AgentCodeIn
 			INNER JOIN dbo.PitTranCust ptc
 				ON ptc.PitTranRID = pt.RowID
-				AND ptc.IsCust = 'Y'
-				--AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
-				--	OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST'))
+				AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
+					OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST'))
 			WHERE 
 				pt.RecStatus <> 'D'
 				AND ptc.CustName LIKE '%' + @sBorrower + '%'

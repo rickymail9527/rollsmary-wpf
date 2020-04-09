@@ -95,7 +95,7 @@ BEGIN
 	DECLARE @sSql	AS  NVARCHAR(MAX),
 			@sSort	AS nvarchar(500),
 			@sJoin	AS nvarchar(200),
-			@sWhere	AS	nvarchar(max),
+			@sWhere	AS	varchar(max),
 			@sCount	AS int;
 
 	--Join Agent  wLineGrp Filter 
@@ -121,8 +121,8 @@ BEGIN
 	END	
 	SET @sWhere += ' AND rt.wCompNo = ' +  CAST(ISNULL(@mainCompNo,0) AS VARCHAR(10));
 	--  Filter Agent wLineGrp
-	SET @sWhere +=  ' AND ( '''+ REPLACE(ISNULL(@pLineGrp,''),'''','''''') + ''' = '''' OR wLineGrp = N''' +  REPLACE(ISNULL(@pLineGrp,''),'''','''''') + '''' +
-					' OR wViewGrp = N''' +  REPLACE(ISNULL(@pLineGrp,''),'''','''''') + ''')';
+	SET @sWhere +=  ' AND ( '''+ REPLACE(ISNULL(@pLineGrp,''),'''','''''') + ''' = '''' OR wLineGrp = ''' +  REPLACE(ISNULL(@pLineGrp,''),'''','''''') + '''' +
+					' OR wViewGrp = ''' +  REPLACE(ISNULL(@pLineGrp,''),'''','''''') + ''')';
 	--Order
 	--SET @sSort = ' ORDER BY wInDateTime';
 	
@@ -313,5 +313,4 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sExAgentList') IS NOT NULL
 		DROP TABLE #sExAgentList
 END
-
 GO

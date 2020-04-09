@@ -68,9 +68,9 @@ CREATE TABLE [dbo].[eSCMv3_BPlayTranDtl]
 [wAuthBy] [bigint] NULL,
 [wRollAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSCMv3_BPlayTranDtl_wRollAmount] DEFAULT ((0)),
 [wRefBPlayNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eSCMv3_BPlayTranDtl_wRefBPlayNo] DEFAULT ('')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eSCMv3_BPlayTranDtl] ADD CONSTRAINT [PK_eSCMv3_BPlayTranDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSCMv3_BPlayTranDtl] ADD CONSTRAINT [PK_eSCMv3_BPlayTranDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTranDtl01] ON [dbo].[eSCMv3_BPlayTranDtl] ([wBPlayTranRID], [wSeqNo], [wGameSite], [wStatusBPlay], [wCurDateTime]) INCLUDE ([RowID], [wAgentCodeIn], [wAgentPaySettle], [wAirTicketRebate], [wAmount], [wAuthBy], [wCageCodeIn], [wCapital], [wCapitalCurrCode], [wCapitalFxRate], [wCapitalFxRateDiv], [wCapitalTemp], [wCapitalTempRemark], [wCapitalTempSMS], [wCapitalToCompFxRate], [wCapitalToCompFxRateDiv], [wCapitalType], [wCashOut], [wChipCode], [wCommRate], [wCommType], [wCompNo], [wCreditDay], [wCustAmount], [wCustCurrCode], [wCustFxRate], [wCustFxRateDiv], [wCustToCompFxRate], [wCustToCompFxRateDiv], [wCustType], [wDate], [wDiscountRebateRate], [wDrinkRate], [wEndBy], [wExpense], [wExternalAgentCodeName], [wFollowStaff], [wGameSiteTax], [wGunterID], [wGunterLogin], [wGunterPassword], [wMainDailySeqNo], [wOnTableCapitalAmt], [wOpenBalance], [wOpenBalanceRemark], [wPeriodCodeIn], [wPlayType], [wRemark], [wRolling], [wRollTranNo], [wSendAgentSMS], [wSettleCurrCode], [wShift], [wStartBy], [wStatusPlace], [wStatusSMS], [wTableCheckOutAmt], [wTableName], [wUpdBy], [wUpdDt], [wWinLoss]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

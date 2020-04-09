@@ -2,8 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
-CREATE VIEW [dbo].[vwVIPAndShareholder]
+CREATE View [dbo].[vwVIPAndShareholder]
 AS
 SELECT
 	a.RowID, a.wCompNo, a.wCageCodeIn, a.wAgentCode, a.wSubCode, a.wAgentCodeIn, a.wCName, a.wEName, 
@@ -26,8 +25,5 @@ AND
 	a.wStatus = 'A'
 AND
 	(a.wAccountType IN ('VIP','VVIP', '3', '4', '5', '6', '7') OR ISNULL(ct.wCapitalAmt,0) > 0)
-
-
-
 
 GO

@@ -8,5 +8,4 @@ CREATE PROCEDURE [dbo].[GetCRMMonthlyRollingWinLoss]
 AS
 	SELECT @param1, @param2
 RETURN 0
-
 GO

@@ -7,12 +7,12 @@ CREATE TABLE [dbo].[TelebetTranDailySettlement]
 [PitDate] [date] NOT NULL,
 [PitYear] [varchar] (4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [PitMonth] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[Rolling] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__39E294A9] DEFAULT ((0)),
-[RollingC] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__3AD6B8E2] DEFAULT ((0)),
-[RollingS] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__3BCADD1B] DEFAULT ((0)),
-[RollingI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__3CBF0154] DEFAULT ((0)),
-[RollingCI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__3DB3258D] DEFAULT ((0)),
-[RollingMI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__3EA749C6] DEFAULT ((0))
+[Rolling] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__41A3B202] DEFAULT ((0)),
+[RollingC] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__4297D63B] DEFAULT ((0)),
+[RollingS] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__438BFA74] DEFAULT ((0)),
+[RollingI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__44801EAD] DEFAULT ((0)),
+[RollingCI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__457442E6] DEFAULT ((0)),
+[RollingMI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__4668671F] DEFAULT ((0))
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -97,7 +97,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetTranDailySettlement] ADD CONSTRAINT [PK__TelebetT__8BBBEEB0C81F10BF] PRIMARY KEY CLUSTERED  ([AdmissionID], [CageCodeIn], [PitDate]) ON [OLTP_DFG]
-GO
-EXEC sp_addextendedproperty N'ms_description', N'Staging, 每日未離場的臨時結算數', 'SCHEMA', N'dbo', 'TABLE', N'TelebetTranDailySettlement', NULL, NULL
+ALTER TABLE [dbo].[TelebetTranDailySettlement] ADD CONSTRAINT [PK__TelebetT__77DDE4837AA86B07] PRIMARY KEY CLUSTERED  ([AdmissionID], [CageCodeIn], [PitDate]) ON [OLTP_DFG]
 GO

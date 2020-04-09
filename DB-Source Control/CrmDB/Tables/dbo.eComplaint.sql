@@ -26,13 +26,9 @@ CREATE TABLE [dbo].[eComplaint]
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wCancelRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eComplaint_wCancelRemark] DEFAULT (''),
-[wIntroduction] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eComplain__wIntr__49E6544D] DEFAULT (''),
+[wIntroduction] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eComplaint_wIntroduction] DEFAULT (''),
 [wDealDt] [datetime2] NOT NULL
 ) ON [CRM_DATA]
 GO
 ALTER TABLE [dbo].[eComplaint] ADD CONSTRAINT [PK_eComplaint] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'投訴處理時間（第一次狀態轉換，同一狀態UpdDt，此值不變）', 'SCHEMA', N'dbo', 'TABLE', N'eComplaint', 'COLUMN', N'wDealDt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'簡介', 'SCHEMA', N'dbo', 'TABLE', N'eComplaint', 'COLUMN', N'wIntroduction'
 GO

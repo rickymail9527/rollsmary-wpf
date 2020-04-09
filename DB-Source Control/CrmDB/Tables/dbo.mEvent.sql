@@ -20,7 +20,3 @@ CREATE TABLE [dbo].[mEvent]
 GO
 ALTER TABLE [dbo].[mEvent] ADD CONSTRAINT [PK__mEvent__FFEE7451B7560DB5] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'特別事件，房間可以請求下訂截止日期', 'SCHEMA', N'dbo', 'TABLE', N'mEvent', 'COLUMN', N'wBookingEndDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'特別事件，房間可以請求下訂開始日期', 'SCHEMA', N'dbo', 'TABLE', N'mEvent', 'COLUMN', N'wBookingStartDate'
-GO

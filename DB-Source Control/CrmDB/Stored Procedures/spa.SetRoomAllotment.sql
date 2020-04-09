@@ -44,7 +44,7 @@ AS
         IF EXISTS ( SELECT 1 FROM #vAllotmentGroup_DataSet tmp 
                     WHERE EXISTS (  SELECT 1 
                                     FROM dbo.mAllotmentGroup ag WITH(NOLOCK)
-                                    WHERE (ag.wCode = tmp.wCode AND ag.wName = tmp.wName) 
+                                    WHERE (ag.wCode = tmp.wCode AND ag.wName = tmp.wName AND ag.wStatus = 'A') 
                                         AND (@pActionType = 'I' OR ( @pActionType = 'U' AND ag.RowID <> tmp.RowID ))
                                  )
                     )

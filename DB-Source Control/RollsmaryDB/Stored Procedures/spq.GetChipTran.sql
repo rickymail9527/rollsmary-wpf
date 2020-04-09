@@ -5,7 +5,7 @@ GO
 CREATE PROCEDURE [spq].[GetChipTran]
 /*
  版面： 存單管理，存卡管理
-  --2020-03-30_18:30:02 Hidden特別Case：最近我們將R, 跟外OW線搬入,太陽城我們搬之前有自己2020-03-26做了一埋平數的TRANSACTION 他們帳房想EXCLUDE 掉,不想看到, 主要是eChipTran eIOUTran
+ --2020-03-30_18:30:02 Hidden特別Case：最近我們將R, 跟外OW線搬入,太陽城我們搬之前有自己2020-03-26做了一埋平數的TRANSACTION 他們帳房想EXCLUDE 掉,不想看到, 主要是eChipTran eIOUTran
 -- exec [spq].[GetChipTran] '','', '','macau','',0,'HKD','2015-06-23 10:50:04', '2015-06-25 17:51:46.3169829','B','','O','','N','Y','',1,30
 -- exec [spq].[GetChipTran] '','', '','macau','',0,'HKD','2015-06-23 10:50:04', '2015-06-25 17:51:46.3169829','B','','O','','N','N','',1,30
 	exec [spq].[GetChipTran] 
@@ -32,7 +32,7 @@ CREATE PROCEDURE [spq].[GetChipTran]
 */
     @pAgentCodeIn VARCHAR(14) ,
     @pAgentCName NVARCHAR(30) ,
-    @pLineGrp NVARCHAR(10) ,
+    @pLineGrp NVARCHAR(50) ,
     @pLocation VARCHAR(50) ,
     @pLocationGrp VARCHAR(15) ,
     @pCompNo INT ,
@@ -347,10 +347,10 @@ AS
                                 AND ct.wType = @pType
 								AND ( @pIsInternal = 'Y' 
 								      OR ct.wIsInternal = @pIsInternal
-									)	
+									)
 								--2020-03-30_18:30:02 Hidden特別Case：最近我們將R, 跟外OW線搬入,太陽城我們搬之前有自己2020-03-26做了一埋平數的TRANSACTION 他們帳房想EXCLUDE 掉,不想看到, 主要是eChipTran eIOUTran
 								AND ct.RowID NOT IN(2900097939,2900097940,2900097942,2900097945,2900097946,2900097923,2900097924,2900097925,2900097926,2900097927,2900097928,2900097929,2900097930,2900097931,2900097932,2900097933,2900097934,2900097935,2900097936,2900097937,2900097938,2900097941,2900097943,2900097944,2900097947,2900097948,2900097949,86000001428898,86000001428899,86000001428900,86000001428901,86000001428902,86000001428903,86000001428904,86000001428905,86000001428906,86000001428907,86000001428908,86000001428909,86000001428910,86000001428911,86000001428912,86000001428913,86000001428914,86000001428915,86000001428916,86000001428917,86000001428918,86000001428919,86000001428920,86000001428921,86000001428922,86000001428923,86000001428924,86000001428925,86000001428926,86000001428927,86000001428928,86000001428929,86000001428930,86000001428931,86000001428932,86000001428933,86000001428934,86000001428935,86000001428936)
-                 ),
+                     ),
 				cteChipTranMapping AS (
 					--控制存單出唔出
 					SELECT 
@@ -478,10 +478,9 @@ AS
 
                        WHERE    (@pDepositor = '' OR mc.wCustCName LIKE '%' + @pDepositor + '%')
 								AND ((@pLineGrp <> '' AND f.wLineGrp = @pLineGrp AND f.wCompNo IS NOT NULL)  OR  -- 2017-4-24 R#30577 加上LineGrp處理 ->加上@pLineGrp <>  '' ，因為登入的@pLineGrp為外線時，如果不加上這一句，會查不到記錄.
-										(@pLineGrp = '' 
-										AND (@pIsIncForeignGrp = 'Y' OR (@pIsIncForeignGrp = 'N' AND f.wLineGrp IS NULL))
-										AND (@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran))
-									)					
+										(@pLineGrp = '' AND (@pIsIncForeignGrp = 'Y' OR (@pIsIncForeignGrp = 'N' AND f.wLineGrp IS NULL)))
+									)
+								AND (@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran)					
                      ),
                 cteCnt
                   AS ( SELECT   COUNT(cd.RowID) AS wRecordCount
@@ -581,7 +580,6 @@ AS
 	FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE )
     END
-
 
 
 

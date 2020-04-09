@@ -2,13 +2,13 @@ CREATE TABLE [dbo].[TelebetTranSettle]
 (
 [CompNo] [int] NOT NULL,
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[AdmissionID] [bigint] NOT NULL,
+[CrtTimestamp] [datetime2] NOT NULL,
+[RecType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [YearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[RecType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[RollTypeCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[CrtTimestamp] [datetime2] NOT NULL,
+[AdmissionID] [bigint] NOT NULL,
 [SettleCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[RollTypeCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [RollingAmt] [numeric] (18, 4) NOT NULL,
 [CommRate] [numeric] (18, 4) NOT NULL,
 [DrinkRate] [numeric] (18, 4) NOT NULL,
@@ -102,6 +102,4 @@ END
 
 GO
 ALTER TABLE [dbo].[TelebetTranSettle] ADD CONSTRAINT [PK_TelebetTranSettle_1] PRIMARY KEY CLUSTERED  ([CompNo], [CageCodeIn], [AdmissionID], [AgentCodeIn], [YearMth], [RecType], [RollTypeCode]) ON [OLTP_DFG]
-GO
-EXEC sp_addextendedproperty N'ms_description', N'電投結算', 'SCHEMA', N'dbo', 'TABLE', N'TelebetTranSettle', NULL, NULL
 GO

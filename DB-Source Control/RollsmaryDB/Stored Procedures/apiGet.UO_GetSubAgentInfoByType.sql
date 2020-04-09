@@ -178,7 +178,7 @@ BEGIN
     			#subAgentCodeIn al ON iou.wAgentCodeIn = al.wAgentCodeIn
 			WHERE				
             	--RIGHT(wTranType, 1) = 'O' 
-				wTranType IN ('SO','IO','CIO','PO')
+				wTranType IN ('SO','IO','CIO')
 			--AND wStatus = 'O'
 			AND
 				(@pCurrCode = '' OR iou.wCurrCode = @pCurrCode)
@@ -586,6 +586,6 @@ END
 
 
 
-
-
+GO
+GRANT EXECUTE ON  [apiGet].[UO_GetSubAgentInfoByType] TO [ITUserSU]
 GO

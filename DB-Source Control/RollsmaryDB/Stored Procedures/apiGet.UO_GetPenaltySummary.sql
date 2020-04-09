@@ -146,7 +146,7 @@ BEGIN
             WHERE 
     			--iou.wAgentCodeIn in (Select wAgentCodeIn from #subAgentCodeIn_Prev)
        --     AND
-    	     	iou.wTranType IN ('SO','IO','CIO','PO')
+    	     	iou.wTranType IN ('SO','IO','CIO')
             AND
             	iou.wCurDateTime<=@sPrevDateTime
             AND
@@ -190,7 +190,7 @@ BEGIN
 			INNER JOIN
 				#subAgentCodeIn_Prev sap with (nolock) on sap.wAgentCodeIn = iou.wAgentCodeIn
 		    WHERE
-            	iou.wTranType IN ('SR','IR','CIR','PR')
+            	iou.wTranType IN ('SR','IR','CIR')
             --AND
             --	iou.wAgentCodeIn in (Select wAgentCodeIn from #subAgentCodeIn_Prev)
             AND
@@ -310,7 +310,7 @@ BEGIN
 		LEFT JOIN 
 			mCustomer cust  with (nolock) on cust.RowID =iou.wCustomerRid 
         WHERE
-        	iou.wTranType IN ('SO','IO','CIO','PO')
+        	iou.wTranType IN ('SO','IO','CIO')
         --AND
         --	iou.wRefNo IN (SELECT wRefNo FROM cteRelatedRefNo)
         AND
@@ -364,7 +364,7 @@ BEGIN
             WHERE 
     			--iou.wAgentCodeIn in (Select wAgentCodeIn from #subAgentCodeIn_Cur)
        --     AND
-    	     	iou.wTranType IN ('SO','IO','CIO','PO')
+    	     	iou.wTranType IN ('SO','IO','CIO')
             AND
             	iou.wCurDateTime between @sStartDateTime and  @sEndDateTime
             AND
@@ -408,7 +408,7 @@ BEGIN
 			INNER JOIN
 				#subAgentCodeIn_Cur sac with (nolock) on sac.wAgentCodeIn = iou.wAgentCodeIn
 		    WHERE
-            	iou.wTranType IN ('SR','IR','CIR','PR')
+            	iou.wTranType IN ('SR','IR','CIR')
             --AND
             --	iou.wAgentCodeIn in (Select wAgentCodeIn from #subAgentCodeIn_Cur)
             AND
@@ -530,7 +530,7 @@ BEGIN
 		LEFT JOIN 
 			mCustomer cust  with (nolock) on cust.RowID =iou.wCustomerRid 
         WHERE
-        	iou.wTranType IN ('SO','IO','CIO','PO')
+        	iou.wTranType IN ('SO','IO','CIO')
         --AND
         --	iou.wRefNo IN (SELECT wRefNo FROM cteRelatedRefNo)
         AND
@@ -637,5 +637,6 @@ END
 
 
 
-
+GO
+GRANT EXECUTE ON  [apiGet].[UO_GetPenaltySummary] TO [ITUserSU]
 GO

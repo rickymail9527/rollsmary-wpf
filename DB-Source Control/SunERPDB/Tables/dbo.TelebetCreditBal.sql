@@ -97,5 +97,3 @@ END
 GO
 ALTER TABLE [dbo].[TelebetCreditBal] ADD CONSTRAINT [PK_TelebetCreditBal] PRIMARY KEY CLUSTERED  ([CreditType], [AgentCodeIn], [CustomerRID], [CurrCode]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'ms_description', N'貴賓房玩法中, 可使用額度結餘', 'SCHEMA', N'dbo', 'TABLE', N'TelebetCreditBal', NULL, NULL
-GO

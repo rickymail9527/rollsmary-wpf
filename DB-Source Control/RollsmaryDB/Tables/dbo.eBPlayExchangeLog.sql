@@ -11,14 +11,14 @@ CREATE TABLE [dbo].[eBPlayExchangeLog]
 [wCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wGuidGen] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBPlayExc__wGuid__4CC05EF3] DEFAULT (''),
 [wGuidVoid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBPlayExc__wStat__4DB4832C] DEFAULT ('A'),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBPlayExc__wStat__157CADAF] DEFAULT ('A'),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRequestLog] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eBPlayExchangeLog] ADD CONSTRAINT [PK_eBPlayExchangeLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eBPlayExchangeLog] ADD CONSTRAINT [PK_eBPlayExchangeLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eBPlayExchangeLog02] ON [dbo].[eBPlayExchangeLog] ([wAgentCodeIn], [wGuidGen]) INCLUDE ([wBPlayRefNo]) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eBPlayExchangeLog01] ON [dbo].[eBPlayExchangeLog] ([wBPlayRefNo], [wSeqNo], [wStatus]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eBPlayExchangeLog01] ON [dbo].[eBPlayExchangeLog] ([wBPlayRefNo], [wSeqNo], [wStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

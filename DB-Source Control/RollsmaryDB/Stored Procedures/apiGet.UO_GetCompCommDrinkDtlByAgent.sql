@@ -226,3 +226,5 @@ END
 
 
 GO
+GRANT EXECUTE ON  [apiGet].[UO_GetCompCommDrinkDtlByAgent] TO [ITUserSU]
+GO

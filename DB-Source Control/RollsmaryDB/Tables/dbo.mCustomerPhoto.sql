@@ -7,13 +7,13 @@ CREATE TABLE [dbo].[mCustomerPhoto]
 [wPassport] [varbinary] (max) NULL,
 [wAppForm] [varbinary] (max) NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCustomer__wUpdD__7192BC46] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCustomer__wUpdD__5CC35340] DEFAULT ([dbo].[fnUTC8Now]()),
 [wPhotoDt] [datetime2] NULL,
 [wIDCopyDt] [datetime2] NULL,
 [wPassportDt] [datetime2] NULL,
 [wAppFormDt] [datetime2] NULL,
 [wImportRid] [bigint] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -141,23 +141,23 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[mCustomerPhoto] ADD CONSTRAINT [PK__mCustomerPhoto__3864608B] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mCustomerPhoto] ADD CONSTRAINT [PK__mCustomerPhoto__3864608B] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-SET ANSI_NULLS ON
+SET NUMERIC_ROUNDABORT OFF
 GO
 SET ANSI_PADDING ON
 GO
 SET ANSI_WARNINGS ON
 GO
-SET ARITHABORT ON
-GO
 SET CONCAT_NULL_YIELDS_NULL ON
 GO
-SET NUMERIC_ROUNDABORT OFF
+SET ARITHABORT ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-CREATE UNIQUE NONCLUSTERED INDEX [UQ_mCustomerPhoto_wImportRid] ON [dbo].[mCustomerPhoto] ([wImportRid]) WHERE ([wImportRid] IS NOT NULL) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+SET ANSI_NULLS ON
 GO
-CREATE NONCLUSTERED INDEX [PI_mCustomerPhoto01] ON [dbo].[mCustomerPhoto] ([wRefRid]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE UNIQUE NONCLUSTERED INDEX [UQ_mCustomerPhoto_wImportRid] ON [dbo].[mCustomerPhoto] ([wImportRid]) WHERE ([wImportRid] IS NOT NULL) ON [OLTP_DFG]
+GO
+CREATE NONCLUSTERED INDEX [PI_mCustomerPhoto01] ON [dbo].[mCustomerPhoto] ([wRefRid]) ON [OLTP_DFG]
 GO

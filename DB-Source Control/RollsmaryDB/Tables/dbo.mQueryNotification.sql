@@ -8,11 +8,11 @@ CREATE TABLE [dbo].[mQueryNotification]
 [wQueryName] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wObserveCmd] [varchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wAnalyseCmd] [varchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wLastestUpdateTime] [datetime2] NULL,
 [wLastRowID] [bigint] NULL,
 [wNoticeID] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wExtraCondition] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY]
+[wExtraCondition] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wLastestUpdateTime] [datetime2] NULL
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mQueryNotification] ADD CONSTRAINT [PK_mQueryNotification] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mQueryNotification] ADD CONSTRAINT [PK_mQueryNotification] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

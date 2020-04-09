@@ -164,7 +164,7 @@ BEGIN
 		  ) AS wIOUOverdue
 	   FROM dbo.eIOUTran e WITH (NOLOCK)
 	   INNER JOIN #subAgentCodeIn al ON e.wAgentCodeIn = al.wAgentCodeIn
-	   WHERE e.wTranType IN ('SO', 'IO', 'CIO','PO')
+	   WHERE e.wTranType IN ('SO', 'IO', 'CIO')
 		    --AND
 		    --	e.wStatus = 'O'
 		    AND CONVERT(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) <= @sCutOffDate
@@ -416,6 +416,5 @@ BEGIN
 	   DROP TABLE #sIOUPenalty;
 
 END;
-
 
 GO

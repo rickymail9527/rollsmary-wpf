@@ -2,6 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
 CREATE PROCEDURE [spq].[GetNonTeamMemberList]
     (
 	 @pName NVARCHAR(50) = '',
@@ -9,10 +11,11 @@ CREATE PROCEDURE [spq].[GetNonTeamMemberList]
 	 @pDeptRID BIGINT
     )
 AS
-BEGIN
+    BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
-	SET NOCOUNT ON;
+	   SET NOCOUNT ON;
+
 
 	--dbml
         --DECLARE @RtnResult TABLE
@@ -34,6 +37,8 @@ BEGIN
 
     -- Insert statements for procedure here
 	
+
+
 	
 		;WITH cteAllTeamMembers AS (
 			SELECT etm.RowID, etm.wUsrRID, etm.wTeamRID, etm.wYearMth, etm.wStatus FROM dbo.eTeamMembers AS etm WITH (nolock)

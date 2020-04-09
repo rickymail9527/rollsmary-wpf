@@ -11,7 +11,6 @@ CREATE PROCEDURE [spq].[CheckCanBPlayMaxRatio]
 		如果戶口沒獨立戶口設定，也沒有上下設定，默認是不需要提示的
 
 		2019-08-20 R#61525,OP#32952 股東下線設定 附屬功能 提示優化, 如股東沒有開啟股東下線功能，不提示股東下線相關提示
-		2020-01-09 OP#35022, mBPlaySet 加wYearMth 參數過濾
 
 		DECLARE @pXML XML
 		SET @pXML=convert(XML,N'<DataSet><Record CompNo="34" CageCodeIn="3400000001" CapitalType="C" CustType="N" PlayType="LIVE" ChipCode="HKDCNYB" CurrCode="CNY" AgentCodeIn="1000050200" Ratio="88"/></DataSet>')
@@ -33,8 +32,7 @@ BEGIN
 			@sPlayType VARCHAR(10),
 			@sChipCode VARCHAR(10),
 			@sCurrCode VARCHAR(3),
-			@sLocationGrp VARCHAR(15),
-			@sYearMth VARCHAR(6);
+			@sLocationGrp VARCHAR(15)
 
 	DECLARE @vDataSet_CheckCanBPlayMaxRatio TABLE(
         wRowNum             BIGINT IDENTITY(1, 1) PRIMARY KEY,
@@ -46,8 +44,7 @@ BEGIN
 		ChipCode			VARCHAR(10),
 		CurrCode			VARCHAR(3),
         AgentCodeIn			VARCHAR(14),
-		Ratio				NUMERIC(18,4),
-		PeriodCodeIn        VARCHAR(14)
+		Ratio				NUMERIC(18,4)
     );
 
 	INSERT INTO @vDataSet_CheckCanBPlayMaxRatio
@@ -60,8 +57,7 @@ BEGIN
 		ChipCode,
 		CurrCode,
 	    AgentCodeIn,
-		Ratio,
-		PeriodCodeIn
+		Ratio	
 	)
 	 SELECT
 		CompNo			= T.tmp.value('@CompNo', 'INT'),
@@ -72,8 +68,7 @@ BEGIN
 		ChipCode		= T.tmp.value('@ChipCode', 'VARCHAR(10)'), 
 		CurrCode		= T.tmp.value('@CurrCode', 'VARCHAR(3)'),
 		AgentCodeIn		= T.tmp.value('@AgentCodeIn', 'VARCHAR(14)'), 
-		Ratio			= T.tmp.value('@Ratio',	'NUMERIC(18,4)'),
-		PeriodCodeIn    = T.tmp.value('@PeriodCodeIn','VARCHAR(14)')
+		Ratio			= T.tmp.value('@Ratio',	'NUMERIC(18,4)')
     FROM @pXML.nodes('/DataSet/Record') T (tmp)
 
 	SELECT @sCompNo = ds.CompNo,
@@ -85,7 +80,6 @@ BEGIN
 		   @sCurrCode = ds.CurrCode
 	FROM @vDataSet_CheckCanBPlayMaxRatio ds
 
-	SELECT  @sYearMth = wYear + wMonth FROM RollsMary.[dbo].[mSettlePeriod] sp INNER JOIN @vDataSet_CheckCanBPlayMaxRatio br ON sp.wPeriodCodeIn = br.PeriodCodeIn
 
 	SELECT @sMaxAgentRatio = MAX(mbs.wAgentRatio)
 	FROM RollsMary.dbo.mBPlaySet mbs WITH(NOLOCK)
@@ -96,7 +90,6 @@ BEGIN
 		  (mbs.wChipCode = @sChipCode OR ISNULL(@sChipCode,'') = '' OR ISNULL(mbs.wChipCode,'') = '') AND
 		  (mbs.wCurrCode = @sCurrCode OR ISNULL(@sCurrCode,'') = '' OR ISNULL(mbs.wCurrCode,'') = '') AND
 		  mbs.wExpireDate IS NULL
-		  AND mbs.wYearMth = @sYearMth
 
 	SELECT @sLocationGrp = mc.wLocationGrp
 	FROM RollsMary.dbo.mCompany mc

@@ -7,9 +7,6 @@ CREATE PROCEDURE [spa].[SetTelebetChangeZone] (
  版面: API SCMv3/changeZone
 
  2019-04-28 電投每日上落數PitTranRoll WinLoss改爲只算當日的(原本是算Total的), 從TelebetGameHist取當日的
- 2019-07-18 新SCM系統不会再發給SUNCITY了
- 2019-07-26 新SCM需要發給UE PEOPLE
- 2019-07-29,轉場的入場/離場SMS 已經不需要發了
 */
       @pXML XML ,      
 	  @pMainCompNo INT ,
@@ -224,7 +221,7 @@ BEGIN
 						CapitalAmt = ISNULL(lastTcz.CapitalAmt, 0) + ISNULL(cteGH.FundInCAmt, 0) + ISNULL(cteGH.FundInMAmt, 0),
 						CapitalCAmt = ISNULL(lastTcz.CapitalCAmt, 0) + ISNULL(cteGH.FundInCAmt, 0),
 						CapitalMAmt = ISNULL(lastTcz.CapitalMAmt, 0) + ISNULL(cteGH.FundInMAmt, 0),
-						CapitalWCAmt = ISNULL(lastTcz.CapitalWCAmt, 0) + ISNULL(cteGH.WinLossAmt, 0) - ISNULL(cteGH.FundOutAmt, 0) - ISNULL(cteGH.Tips, 0),
+						CapitalWCAmt = ISNULL(lastTcz.CapitalWCAmt, 0) + ISNULL(cteGH.WinLossAmt, 0) - ISNULL(cteGH.FundOutAmt, 0),
 						Tips = ISNULL(cteGH.Tips, 0)
 					FROM
 						[dbo].[TelebetChangeZone] tcz
@@ -290,7 +287,6 @@ BEGIN
 								@sCapitalCAmt NUMERIC(18,4),
 								@sCapitalMAmt NUMERIC(18,4),
 								@sCapitalWCAmt NUMERIC(18,4),
-								@sTips NUMERIC(18,4),
 								@sTableCheckOutAmt NUMERIC(18,4),
 								@sRollingAmt NUMERIC(18,4),
 								@sWinLossAmt NUMERIC(18,4) = 0,
@@ -425,7 +421,6 @@ BEGIN
 								   @sCapitalCAmt = tcz.CapitalCAmt,
 								   @sCapitalMAmt = tcz.CapitalMAmt,
 								   @sCapitalWCAmt = tcz.CapitalWCAmt,
-								   @sTips = tcz.Tips,
 								   @sTableCheckOutAmt = tcz.TableCheckOutAmt ,
 								   @sRollingAmt = tcz.RollingAmt, 
 								   @sSwitchZoneCount = tcz.SwitchZoneCount
@@ -767,8 +762,7 @@ BEGIN
 											@vToCustWinLossTranRowID BIGINT,
 											@vCustWinlossTranXML NVARCHAR(MAX),
 											@vCustWinlossRemarkXML  XML,
-											@vFromLeaveRemark NVARCHAR(MAX),
-											@vToCapitalRemark NVARCHAR(MAX)
+											@vFromLeaveRemark NVARCHAR(MAX)
 
 									DECLARE @vCustWinLossTranRtnTable TABLE (
 									   RowID   BIGINT
@@ -793,16 +787,13 @@ BEGIN
 											WHERE @sCapitalMAmt > 0   
 											UNION ALL
 											SELECT  RowID = 0, wCustWinLossTranRID = @vFromCustWinlossTranRowID, wRemarkType = 'LEAVE', wAction = 'S', wAmt = @sCapitalWCAmt / 10000.0, wAmtType = 'WC', wTempIndex = 3, wUpdDt = @sNow, wDate = @sNow, wIsAddCapital = 'N', wInputType = 'SCM',RecordState = 'I' 
-											WHERE @sCapitalWCAmt > 0
-											UNION ALL
-											SELECT  RowID = 0, wCustWinLossTranRID = @vFromCustWinlossTranRowID, wRemarkType = 'LEAVE', wAction = 'TIP', wAmt = @sTips / 10000.0, wAmtType = 'NIL', wTempIndex = 4, wUpdDt = @sNow, wDate = @sNow, wIsAddCapital = 'N', wInputType = 'SCM',RecordState = 'I' 
-											WHERE @sTips > 0 ) td FOR XML RAW ('Record'), ROOT ('DataSet'));
+											WHERE @sCapitalWCAmt > 0 ) td FOR XML RAW ('Record'), ROOT ('DataSet'));
 										END
 										ELSE
 										BEGIN --正常不會進來這裡
 											--update 離場備註為轉  wAction = 'S'
 											SET @vCustWinlossRemarkXML = (
-											SELECT RowID, wCustWinLossTranRID, wRemarkType, wAction = IIF(wAction<>'TIP','S','TIP'), wAmt, wAmtType, wSeqNo, wUpdDt = @sNow, wDate, wIsAddCapital, wInputType,RecordState = 'U'
+											SELECT RowID, wCustWinLossTranRID, wRemarkType, wAction = 'S', wAmt, wAmtType, wSeqNo, wUpdDt = @sNow, wDate, wIsAddCapital, wInputType,RecordState = 'U'
 											FROM [RollsMary].[dbo].[eCustWinLossRemark] 
 											WHERE wRemarkType = 'LEAVE' AND wCustWinLossTranRID = @vFromCustWinlossTranRowID  FOR XML RAW ('Record'), ROOT ('DataSet'));	 
 										END
@@ -817,7 +808,7 @@ BEGIN
 											RAISERROR (@pErrMsg, 16, 1);
 										END
 
-										SET @vFromLeaveRemark = STUFF((SELECT  '+' + IIF(wAction<>'TIP',N'轉',N'小費') + CONVERT(NVARCHAR,CONVERT(FLOAT ,wAmt)) 
+										SET @vFromLeaveRemark = STUFF((SELECT  '+' + N'轉' + CONVERT(NVARCHAR,CONVERT(FLOAT ,wAmt)) 
 																	   + CASE ISNULL(wAmtType,'') WHEN 'CMM' THEN N'公司MM' 
 																								  WHEN 'OM' THEN N'舊M' 
 																								  WHEN 'CA' THEN N'現' 
@@ -863,7 +854,7 @@ BEGIN
 											SELECT 
 												RowID = 0, wCompNo = @sToCompNo, wCageCodeIn = @sToCageCodeIn,
 												wRollTranNo = @sToRollTranNo, wDate = @sToDate, wCustName = cwt.wCustName,
-												wCapitalRemark = N'',
+												wCapitalRemark = REPLACE(@vFromLeaveRemark,N'轉',''),
 												wLeaveRemark = '', wCustRemark = '', wLikeRemark = '', 
 												wStartTime = @sNow, wEndTime = NULL, wWinLoss = 0,
 												wTableCodeIn = '', wRealStartTime = @sNow, wRealEndTime = NULL,
@@ -923,22 +914,6 @@ BEGIN
 											RAISERROR (@pErrMsg, 16, 1);
 										END
 
-										SET @vToCapitalRemark = STUFF((SELECT  '+' + CONVERT(NVARCHAR,CONVERT(FLOAT ,wAmt)) 
-																	   + CASE ISNULL(wAmtType,'') WHEN 'CMM' THEN N'公司MM' 
-																								  WHEN 'OM' THEN N'舊M' 
-																								  WHEN 'CA' THEN N'現' 
-																								  WHEN 'CH' THEN N'泥' 
-																								  WHEN 'WKC' THEN N'工作碼(卡C)'
-																								  WHEN 'WKM' THEN N'工作碼(M)' 
-																								  WHEN 'NIL' THEN N'(空白)' 
-																								  ELSE ISNULL(wAmtType,'') END  
-																		FROM [RollsMary].[dbo].[eCustWinLossRemark] 
-																		WHERE wRemarkType = 'CAPITAL' AND wCustWinLossTranRID = @vToCustWinLossTranRowID FOR XML PATH('')), 1, 1, '')
-
-										UPDATE RollsMary.dbo.eCustWinLossTran
-										SET wCapitalRemark = @vToCapitalRemark
-										WHERE RowID = @vToCustWinLossTranRowID
-
 										-- check if a existing trip should extend to cover this custwinlosstran (Trip enddate + 24hrs)
 										IF NOT EXISTS (SELECT 1
 													FROM RollsMary.dbo.eTrip AS et
@@ -989,41 +964,40 @@ BEGIN
 											END
 										END
 
-										--2019-07-29,轉場的入場/離場SMS 已經不需要發了
-										----R#55695, OP#23490, 轉場的入場/離場SMS 的 離場信息
-										----寫入eQueProcs wProcsType = 'SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS'
-										--SET @sSMSXMLStr = (
-										--		SELECT @vFromCustWinlossTranRowID AS RowID,
-										--				'C' AS wStatus, --其實直接用RowID去找也可以，但是為了怕延遲和容易對數據，順便給出了
-										--				'eCustWinLossTran' AS wTableName
-										--	FOR XML RAW('Record'), ROOT('DataSet'));
+										--R#55695, OP#23490, 轉場的入場/離場SMS 的 離場信息
+										--寫入eQueProcs wProcsType = 'SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS'
+										SET @sSMSXMLStr = (
+												SELECT @vFromCustWinlossTranRowID AS RowID,
+													   'C' AS wStatus, --其實直接用RowID去找也可以，但是為了怕延遲和容易對數據，順便給出了
+													   'eCustWinLossTran' AS wTableName
+											FOR XML RAW('Record'), ROOT('DataSet'));
 
-										--EXEC RollsMary.spa.SetQueProcs @pProcsType = 'SCMV3_TELEBET_CHANGE_ZONE_SMS',             -- varchar(50)
-										--								@pSpParamXML = @sSMSXMLStr,          -- xml
-										--								@pErrCode = @pErrCode OUTPUT, -- int
-										--								@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+										EXEC RollsMary.spa.SetQueProcs @pProcsType = 'SCMV3_TELEBET_CHANGE_ZONE_SMS',             -- varchar(50)
+																	   @pSpParamXML = @sSMSXMLStr,          -- xml
+																	   @pErrCode = @pErrCode OUTPUT, -- int
+																	   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 
-										--IF @pErrCode > 0 BEGIN
-										--	RAISERROR (@pErrMsg, 16, 1);
-										--END
+										IF @pErrCode > 0 BEGIN
+											RAISERROR (@pErrMsg, 16, 1);
+										END
 
-										----R#55695, OP#23490, 轉場的入場/離場SMS 的 入場信息
-										----寫入eQueProcs wProcsType = 'SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS'
-										--SET @sSMSXMLStr = (
-										--		SELECT @vToCustWinLossTranRowID AS RowID,
-										--				'O' AS wStatus, --其實直接用RowID去找也可以，但是為了怕延遲和容易對數據，順便給出了
-										--				'eCustWinLossTran' AS wTableName
-										--	FOR XML RAW('Record'), ROOT('DataSet'));
+										--R#55695, OP#23490, 轉場的入場/離場SMS 的 入場信息
+										--寫入eQueProcs wProcsType = 'SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS'
+										SET @sSMSXMLStr = (
+												SELECT @vToCustWinLossTranRowID AS RowID,
+													   'O' AS wStatus, --其實直接用RowID去找也可以，但是為了怕延遲和容易對數據，順便給出了
+													   'eCustWinLossTran' AS wTableName
+											FOR XML RAW('Record'), ROOT('DataSet'));
 
-										--EXEC RollsMary.spa.SetQueProcs @pProcsType = 'SCMV3_TELEBET_CHANGE_ZONE_SMS',             -- varchar(50)
-										--								@pSpParamXML = @sSMSXMLStr,          -- xml
-										--								@pErrCode = @pErrCode OUTPUT, -- int
-										--								@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+										EXEC RollsMary.spa.SetQueProcs @pProcsType = 'SCMV3_TELEBET_CHANGE_ZONE_SMS',             -- varchar(50)
+																	   @pSpParamXML = @sSMSXMLStr,          -- xml
+																	   @pErrCode = @pErrCode OUTPUT, -- int
+																	   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 		
 
-										--IF @pErrCode > 0 BEGIN
-										--	RAISERROR (@pErrMsg, 16, 1);
-										--END
+										IF @pErrCode > 0 BEGIN
+											RAISERROR (@pErrMsg, 16, 1);
+										END
 									END
 								END
 
@@ -1053,7 +1027,7 @@ BEGIN
 
 									IF(@vFromPitTranRowID > 0)
 									BEGIN
-										IF NOT EXISTS(SELECT 1 FROM dbo.PitTranCapital ptc WHERE ptc.PitTranRID = @vFromPitTranRowID AND ptc.RecType = 'LEAVE' AND ptc.RecStatus = 'A')
+										IF NOT EXISTS(SELECT 1 FROM dbo.PitTranCapital ptc WHERE ptc.PitTranRID = @vFromPitTranRowID AND ptc.RecType = 'LEAVE')
 										BEGIN
 											--insert 離場備註
 											SET @vPitTranCapitalXML = (
@@ -1114,25 +1088,6 @@ BEGIN
 														   NULL AS VoidDT,
 														   'I' AS RecordState
 													WHERE @sCapitalWCAmt > 0 
-													UNION ALL
-													SELECT 0 AS RowID,
-														   @vFromPitTranRowID AS PitTranRID,
-														   4 AS TempIndex,
-														   @sFromPitDate AS PitDate,
-														   'LEAVE' AS RecType,
-														   'TIP' AS LeaveAction,
-														   @sTips AS Amt,
-														   'NIL' AS AmtType,
-														   'N' AS IsAddCapital,
-														   'A' AS RecStatus,
-														   '' AS UUID,
-														   @sUpdBy AS UpdBy,
-														   @sNow  AS UpdDT,
-														   '' AS VoidUUID,
-														   0 AS VoidBy,
-														   NULL AS VoidDT,
-														   'I' AS RecordState
-													WHERE @sTips > 0 
 												) vspxc
 												FOR XML RAW ('Record'), ROOT ('DataSet')
 											);
@@ -1145,7 +1100,7 @@ BEGIN
 													   ptc.PitDate,
 													   ptc.CrtTimestamp,
 													   ptc.RecType,
-													   IIF(ptc.LeaveAction<>'TIP','S','TIP') AS LeaveAction, 
+													   'S' AS LeaveAction, 
 													   ptc.Amt,
 													   ptc.AmtType,
 													   ptc.IsAddCapital,
@@ -1160,7 +1115,6 @@ BEGIN
 												FROM dbo.PitTranCapital ptc
 												WHERE ptc.PitTranRID = @vFromPitTranRowID AND
 													  ptc.RecType = 'LEAVE'
-													  AND ptc.RecStatus ='A'
 												FOR XML RAW('Record'), ROOT('DataSet'));
 										END
 
@@ -1243,7 +1197,6 @@ BEGIN
 												dbo.PitTran pt
 											WHERE
 												pt.RowID = @vFromPitTranRowID 
-												AND pt.RecStatus <>'D'
 											FOR XML RAW('Record'),
 												ROOT('DataSet')
 										);
@@ -1343,8 +1296,6 @@ BEGIN
 														@pXMLCustomer = @vSetPitXMLCustomer,         -- xml
 														@pXMLPreference = @vSetPitXMLPreference,       -- xml
 														@pXMLAgent = @vSetPitXMLAgent,            -- xml
-														@pIsBlackList = 'N',
-														@pAuthBy = 0,
 														@pMainCompNo = @pMainCompNo,             -- int
 														@pTestMode = 0,               -- int
 														@pErrCode = @pErrCode OUTPUT, -- int
@@ -1354,47 +1305,47 @@ BEGIN
 											RAISERROR (@pErrMsg, 16, 1);
 										END
 
-										--2019-07-29,轉場的入場/離場SMS 已經不需要發了
-										--SELECT @vToPitTranRowID = pt.RowID 
-										--FROM dbo.PitTran pt
-										--WHERE pt.RollTranNo = @sToRollTranNo AND
-										--	  pt.RecStatus = 'A'
+										SELECT @vToPitTranRowID = pt.RowID 
+										FROM dbo.PitTran pt
+										WHERE pt.RollTranNo = @sToRollTranNo AND
+											  pt.RecStatus = 'A'
 									
-										----R#55695, OP#23490, 轉場的入場/離場SMS 的 離場信息
-										----寫入eQueProcs wProcsType = 'SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS'
-										--SET @sSMSXMLStr = (
-										--		SELECT @vFromPitTranRowID AS RowID,
-										--				'C' AS wStatus, --其實直接用RowID去找也可以，但是為了怕延遲和容易對數據，順便給出了
-										--				'PitTran' AS wTableName
-										--	FOR XML RAW('Record'), ROOT('DataSet'));
 
-										--EXEC RollsMary.spa.SetQueProcs @pProcsType = 'SCMV3_TELEBET_CHANGE_ZONE_SMS',             -- varchar(50)
-										--								@pSpParamXML = @sSMSXMLStr,          -- xml
-										--								@pErrCode = @pErrCode OUTPUT, -- int
-										--								@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+										--R#55695, OP#23490, 轉場的入場/離場SMS 的 離場信息
+										--寫入eQueProcs wProcsType = 'SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS'
+										SET @sSMSXMLStr = (
+												SELECT @vFromPitTranRowID AS RowID,
+													   'C' AS wStatus, --其實直接用RowID去找也可以，但是為了怕延遲和容易對數據，順便給出了
+													   'PitTran' AS wTableName
+											FOR XML RAW('Record'), ROOT('DataSet'));
+
+										EXEC RollsMary.spa.SetQueProcs @pProcsType = 'SCMV3_TELEBET_CHANGE_ZONE_SMS',             -- varchar(50)
+																	   @pSpParamXML = @sSMSXMLStr,          -- xml
+																	   @pErrCode = @pErrCode OUTPUT, -- int
+																	   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 		
 
-										--IF @pErrCode > 0 BEGIN
-										--	RAISERROR (@pErrMsg, 16, 1);
-										--END
+										IF @pErrCode > 0 BEGIN
+											RAISERROR (@pErrMsg, 16, 1);
+										END
 
-										----R#55695, OP#23490, 轉場的入場/離場SMS 的 入場信息
-										----寫入eQueProcs wProcsType = 'SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS'
-										--SET @sSMSXMLStr = (
-										--		SELECT @vToPitTranRowID AS RowID,
-										--				'O' AS wStatus, --其實直接用RowID去找也可以，但是為了怕延遲和容易對數據，順便給出了
-										--				'PitTran' AS wTableName
-										--	FOR XML RAW('Record'), ROOT('DataSet'));
+										--R#55695, OP#23490, 轉場的入場/離場SMS 的 入場信息
+										--寫入eQueProcs wProcsType = 'SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS'
+										SET @sSMSXMLStr = (
+												SELECT @vToPitTranRowID AS RowID,
+													   'O' AS wStatus, --其實直接用RowID去找也可以，但是為了怕延遲和容易對數據，順便給出了
+													   'PitTran' AS wTableName
+											FOR XML RAW('Record'), ROOT('DataSet'));
 
-										--EXEC RollsMary.spa.SetQueProcs @pProcsType = 'SCMV3_TELEBET_CHANGE_ZONE_SMS',             -- varchar(50)
-										--								@pSpParamXML = @sSMSXMLStr,          -- xml
-										--								@pErrCode = @pErrCode OUTPUT, -- int
-										--								@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+										EXEC RollsMary.spa.SetQueProcs @pProcsType = 'SCMV3_TELEBET_CHANGE_ZONE_SMS',             -- varchar(50)
+																	   @pSpParamXML = @sSMSXMLStr,          -- xml
+																	   @pErrCode = @pErrCode OUTPUT, -- int
+																	   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 		
 
-										--IF @pErrCode > 0 BEGIN
-										--	RAISERROR (@pErrMsg, 16, 1);
-										--END
+										IF @pErrCode > 0 BEGIN
+											RAISERROR (@pErrMsg, 16, 1);
+										END
 									END
 								END
 							END

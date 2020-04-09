@@ -1057,7 +1057,7 @@ BEGIN
 		AND mbps.wExpireDate IS NULL
 		AND (@pSettleType = 'MI' OR mbps.wCapitalType IN ('C', 'CM'))
 		AND mbps.wCommRate > 0
-		AND mbps.wYearMth = @pYearMth;  --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
+		--AND mbps.wYearMth = @pYearMth  --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 
 	INSERT INTO #sBPlaySet ( wCompNo, wAgentRatio, wCommRate, wCustType, wChipCode, wCurrCode, wPlayType, wCapitalType, wIsOverWrite )		
 	SELECT 
@@ -1078,7 +1078,7 @@ BEGIN
 		AND mbps.wExpireDate IS NULL
 		AND (@pSettleType = 'MI' OR mbps.wCapitalType IN ('C', 'CM'))
 		AND mbps.wCommRate > 0
-		AND mbps.wYearMth = @pYearMth;  --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
+		--AND mbps.wYearMth = @pYearMth  --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 
 
 	INSERT INTO #sBPlaySet ( wCompNo, wAgentRatio, wCommRate, wCustType, wChipCode, wCurrCode, wPlayType, wCapitalType, wIsOverWrite )		
@@ -1100,7 +1100,7 @@ BEGIN
 		AND mbps.wExpireDate IS NULL
 		AND (@pSettleType = 'MI' OR mbps.wCapitalType IN ('C', 'CM'))
 		AND mbps.wCommRate > 0
-		AND mbps.wYearMth = @pYearMth;  --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
+		--AND mbps.wYearMth = @pYearMth  --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 	
 	IF (SELECT COUNT(1) FROM #sBplayExcludeAgentList sbeal WHERE sbeal.wAgentCodeIn = @pAgentCodeIn) > 0 
 	BEGIN

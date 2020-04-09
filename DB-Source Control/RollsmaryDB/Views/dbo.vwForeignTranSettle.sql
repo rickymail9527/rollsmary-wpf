@@ -28,6 +28,4 @@ WITH cteCashOutDiff AS (SELECT DISTINCT wForeignTranRID, wSettleRealWinLoss AS w
                                     GROUP BY wForeignTranRID) AS ftd ON ftd.wForeignTranRID = fts.wForeignTranRID LEFT OUTER JOIN
                               cteCashOutDiff AS cod ON ftd.wForeignTranRID = cod.wForeignTranRID
 
-
-
 GO

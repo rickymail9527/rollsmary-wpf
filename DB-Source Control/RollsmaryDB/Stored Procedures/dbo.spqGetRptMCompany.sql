@@ -13,5 +13,4 @@ BEGIN
 	SELECT * FROM mCompany
 	WHERE (@pCompNo = 0 OR @pCompNo = wCompNo)
 END
-
 GO

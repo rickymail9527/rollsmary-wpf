@@ -34,24 +34,14 @@ BEGIN
     Declare @sPrvYear varchar(4), @sPrvMonth varchar(2), @sPrvStartDate datetime, @sPrvEndDate datetime
     Declare @sYear varchar(4), @sMonth varchar(2), @sStartDate datetime, @sEndDate datetime, @sStartDateTime datetime, @sEndDateTime datetime
     Declare @sPrvDateDiff_LastDate int, @sTmpDate datetime
-    Declare @sSyncQ_Filter nvarchar(100), @sSyncQ_LastUpdDt datetime, @sGenCount int, @sMaxGenCount INT
+    Declare @sSyncQ_Filter nvarchar(100), @sSyncQ_LastUpdDt datetime, @sGenCount int
     DECLARE @sYearMth VARCHAR(6);
     ----------------------------------------------------------------------------------------------------------------------
     SET @sGenCount = 1;
-	SET @sMaxGenCount = 0;
 	SET @pInputDate = Convert(Date, @pInputDate);
 	SET @pCompMainNo = (CASE WHEN @pCompMainNo = 0 THEN @pCompNo ELSE @pCompMainNo END);
     -- Find Company Period
 	Select @sRowID = RowID From mSettlePeriod Where wCompNo = @pCompNo AND wCageCodeIn = @pCageCodeIn And wStartDate <= @pInputDate And wEndDate >= @pInputDate
-	--
-	SET @sMaxGenCount =
-			ISNULL((SELECT TOP 1 
-					DATEDIFF(MONTH, CAST((wYear +'/'+ wMonth +'/01') AS DATE),
-									CAST((CONVERT(nvarchar(4), Year(@pInputDate)) + '/' + Convert(nvarchar(2), Month(@pInputDate)) +'/01') AS DATE))
-				FROM mSettlePeriod 
-				WHERE wCompNo = @pCompNo AND wCageCodeIn = @pCageCodeIn And wEndDate < @pInputDate Order by wEndDate DESC
-			), 12)
-
 	-- If Not Find, Create the Period Record
     IF (@sRowID is null And @pCreateRec = 'Y')
     BEGIN
@@ -108,8 +98,8 @@ STARTGEN:
 		--Set @sSyncQ_LastUpdDt = getdate();
 		--exec spaInsertSyncQ @pCompMainNo, 'mSettlePeriod', @sSyncQ_Filter , 0, 0, @sSyncQ_LastUpdDt;
 		-- Check the input date is between the period or not, if not create next period
-		IF not (@pInputDate between @sStartDate and @sEndDate) And @sGenCount<=@sMaxGenCount begin
-			SET @sGenCount += 1;
+		IF not (@pInputDate between @sStartDate and @sEndDate) And @sGenCount<=12 begin
+			SET @sGenCount += @sGenCount;
 			GOTO STARTGEN;
 		end
         

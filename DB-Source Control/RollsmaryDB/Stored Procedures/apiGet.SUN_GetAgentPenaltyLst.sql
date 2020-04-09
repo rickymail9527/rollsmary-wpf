@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [apiGet].[SUN_GetAgentPenaltyLst]
 (
 	/*	
@@ -154,7 +155,7 @@ BEGIN
             WHERE 
     			iou.wAgentCodeIn = @pAgentCodeIn
             AND
-    	     	iou.wTranType IN ('SO','IO','CIO','PO')
+    	     	iou.wTranType IN ('SO','IO','CIO')
             AND
             	iou.wCurDateTime <= @pDateTime
             AND
@@ -193,7 +194,7 @@ BEGIN
 		    FROM
     			eIOUTran iou  with (nolock) 
 		    WHERE
-            	iou.wTranType IN ('SR','IR','CIR','PR')
+            	iou.wTranType IN ('SR','IR','CIR')
             AND
             	iou.wAgentCodeIn = @pAgentCodeIn
             AND
@@ -316,7 +317,7 @@ BEGIN
 		LEFT JOIN 
 			mCustomer cust  with (nolock) on cust.RowID =iou.wCustomerRid 
         WHERE
-        	iou.wTranType IN ('SO','IO','CIO','PO')
+        	iou.wTranType IN ('SO','IO','CIO')
         AND
         	iou.wRefNo IN (SELECT wRefNo FROM cteRelatedRefNo)
         AND

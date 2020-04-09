@@ -3,7 +3,7 @@ CREATE TABLE [dbo].[eSCMv3_BPlayTranSettle]
 [RowID] [bigint] NOT NULL IDENTITY(1, 1),
 [wRefNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCompNo] [int] NULL,
-[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eSCMv3_BP__wCurD__495948D6] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eSCMv3_BP__wCurD__4CA78971] DEFAULT ([dbo].[fnUTC8Now]()),
 [wDate] [date] NULL,
 [wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -40,7 +40,7 @@ CREATE TABLE [dbo].[eSCMv3_BPlayTranSettle]
 [wSettleDateTime] [datetime2] NULL,
 [wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eSCMv3_BP__wUpdD__5F4889F5] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eSCMv3_BP__wUpdD__6296CA90] DEFAULT ([dbo].[fnUTC8Now]()),
 [wBPlayTranRID] [bigint] NULL,
 [wTranDate] [date] NULL,
 [wBPlayAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -57,19 +57,19 @@ CREATE TABLE [dbo].[eSCMv3_BPlayTranSettle]
 [wRemark] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCapitalTips] [numeric] (18, 4) NULL CONSTRAINT [DF_eSCMv3_BPlayTranSettle_wCapitalTips] DEFAULT ((0)),
 [wTableCheckOutAmt] [numeric] (18, 4) NULL,
-[wDiff] [numeric] (18, 4) NULL CONSTRAINT [DF__eSCMv3_BP__wDiff__6130D267] DEFAULT ((0)),
+[wDiff] [numeric] (18, 4) NULL CONSTRAINT [DF__eSCMv3_BP__wDiff__647F1302] DEFAULT ((0)),
 [wRollTranDtlRID] [bigint] NULL,
 [wRollTranYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSettleInstantTranNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eSCMv3_BPlayTranSettle] ADD CONSTRAINT [PK_eSCMv3_BPlayTranSettle] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSCMv3_BPlayTranSettle] ADD CONSTRAINT [PK_eSCMv3_BPlayTranSettle] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTranSettle_04] ON [dbo].[eSCMv3_BPlayTranSettle] ([wBPlayAgentCodeIn], [wRollTranYearMth], [wType]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTranSettle_04] ON [dbo].[eSCMv3_BPlayTranSettle] ([wBPlayAgentCodeIn], [wRollTranYearMth], [wType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTranSettle_02] ON [dbo].[eSCMv3_BPlayTranSettle] ([wBPlayTranRID]) INCLUDE ([wCompNo], [wCurDateTime], [wRollTranYearMth]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTranSettle_02] ON [dbo].[eSCMv3_BPlayTranSettle] ([wBPlayTranRID]) INCLUDE ([wCompNo], [wCurDateTime], [wRollTranYearMth]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTranSettle_01] ON [dbo].[eSCMv3_BPlayTranSettle] ([wRefNo], [wType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTranSettle_03] ON [dbo].[eSCMv3_BPlayTranSettle] ([wType], [wRollTranYearMth]) INCLUDE ([wBPlayAgentCodeIn], [wCommRate], [wDrinkRate], [wRefNo], [wRollTranDtlRID], [wSettleCommission], [wSettleCurrCode], [wSettleInstantTranNo]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTranSettle_03] ON [dbo].[eSCMv3_BPlayTranSettle] ([wType], [wRollTranYearMth]) INCLUDE ([wBPlayAgentCodeIn], [wCommRate], [wDrinkRate], [wRefNo], [wRollTranDtlRID], [wSettleCommission], [wSettleCurrCode], [wSettleInstantTranNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

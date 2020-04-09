@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [spq].[GetCreditControlAgentListByFilterSet]
 (
 	@pAgentCodeIn		VARCHAR(14),  
@@ -23,7 +24,7 @@ BEGIN
 	----------------------------------------------------------------------------
 	/*
 	DECLARE @sRtnTable TABLE(
-		wAgentCName NVARCHAR(50),
+		wAgentCName NVARCHAR(30),
 		wAgentCode_Display NVARCHAR(60),
 		wAgentCode NVARCHAR(20),
 		wLineGrp NVARCHAR(10),
@@ -102,7 +103,7 @@ BEGIN
 	-- All Result set
 	----------------------------------------------------------------------------
 	CREATE TABLE #RtnTable (
-		wAgentCName NVARCHAR(50),
+		wAgentCName NVARCHAR(30),
 		wAgentCode_Display NVARCHAR(60),
 		wAgentCode NVARCHAR(20),
 		wLineGrp NVARCHAR(10),
@@ -197,7 +198,6 @@ BEGIN
 		wColorB VARCHAR(20),
 		wTitle NVARCHAR(100),
 		wTextColor VARCHAR(20)
-		-- wRemark  NVARCHAR(2000) fix bug 20180504  --2018-02-06 OP#15282 查數易 [消費特批] 顯示備注,改了spq.GetAgentLabel 的返回值,所以相關的調用都加上wRemark 
 	)
 
 	INSERT INTO #sLabel
@@ -509,10 +509,10 @@ BEGIN
 	   SELECT RowID, wCurPenalty, wTotSettleAmt, wCurPenaltyHKD, wTotSettleAmtHKD, wAgentCodeIn, wActionType, wDisable_Current, 
 	   wDisable_Permanent, wStatus
 	   FROM dbo.eIOUPenalty AS eip WITH (NOLOCK)
-	--    UNION ALL
-	--    SELECT RowID, wCurPenalty, wTotSettleAmt, wCurPenaltyHKD, wTotSettleAmtHKD, wAgentCodeIn, wActionType, wDisable_Current, 
-	--    wDisable_Permanent, wStatus 
-	--    FROM arch.vwIOUPenalty AS vip WITH (NOLOCK)
+	   UNION ALL
+	   SELECT RowID, wCurPenalty, wTotSettleAmt, wCurPenaltyHKD, wTotSettleAmtHKD, wAgentCodeIn, wActionType, wDisable_Current, 
+	   wDisable_Permanent, wStatus 
+	   FROM arch.vwIOUPenalty AS vip WITH (NOLOCK)
      ),
 	cteIOUPenaltyALL AS (
 		SELECT 
@@ -641,8 +641,8 @@ BEGIN
 	), 
 	cteAllCreditControlCase AS (
 		SELECT RowID, wRefNo, wStatus FROM dbo.eCreditControlCase AS eccc WITH (nolock)
-		-- UNION ALL
-		-- SELECT RowID, wRefNo, wStatus FROM arch.vwCreditControlCase AS vccc WITH (nolock)
+		UNION ALL
+		SELECT RowID, wRefNo, wStatus FROM arch.vwCreditControlCase AS vccc WITH (nolock)
 	), 
 	cteAllCreditControlContact AS (
 		SELECT RowID, wAgentCodeIn, wSeq, wFollowDateTime, wAppointmentDate, wSolutionExpDate, wRefNo, wStatus, wContactDate,
@@ -1339,7 +1339,4 @@ BEGIN
 	--#sCurrRate
 	--
 END
-
-
-
 GO

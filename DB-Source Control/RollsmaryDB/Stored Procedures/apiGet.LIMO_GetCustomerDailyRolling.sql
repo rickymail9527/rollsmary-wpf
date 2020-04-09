@@ -2,11 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
--- =============================================
--- Author:		<Author,,Name>
--- Create date: <Create Date,,>
--- Description:	<Description,,>
--- =============================================
 CREATE PROCEDURE [apiGet].[LIMO_GetCustomerDailyRolling]
     @pAgentId VARCHAR(14) = '',
     @pStartDateTime DATETIME2(7) 
@@ -110,9 +105,7 @@ BEGIN
 	LEFT JOIN cteTotalHKDRollingMth cthrm ON cthrm.wAgentId = cr.wAgentId AND cthrm.wYearMth = cr.wPeriod
 	GROUP BY cr.wAgentId,cr.wPeriod,cr.wDate,ISNULL(cr.wLocalRolling,0),ISNULL(cr.wForeignRolling,0),ISNULL(cthrm.wLocalRollingMth,0),ISNULL(cthrm.wForeignRollingMth,0),cr.wUpdDatetime
 	ORDER BY cr.wAgentId, cr.wPeriod, cr.wDate
-	OPTION	(RECOMPILE)
 END;
-
 
 
 GO

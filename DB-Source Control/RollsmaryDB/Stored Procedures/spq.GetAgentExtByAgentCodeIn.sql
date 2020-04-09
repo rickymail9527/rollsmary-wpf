@@ -102,13 +102,7 @@ BEGIN
 		mae.wIsSpecialCreateAcct,
 		mae.wSpecialCreateDept,
 		mae.wSpecialCreateContent,
-		mae.wIsSpecialCreateQualified,
-		ISNULL(pa.IsActivatePoker,'N') AS wIsActivatePoker,
-		ISNULL( pa.IsInsurePoker,'N') AS wIsInsurePoker,
-		ISNULL(pa.IsPokerMNotic,'N') AS wIsPokerMNotic,
-		ISNULL(pa.ExcludePokerComm,'N') AS wExcludePokerComm,
-		mae.wOtherLineGrpStoreNegative,
-		mae.wOtherLineGrpStoreNegativeAmt
+		mae.wIsSpecialCreateQualified
 	FROM dbo.mAgentExt mae
 	LEFT JOIN mAgentIdentity mi ON mae.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
 	INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = mae.wAgentCodeIn
@@ -126,12 +120,11 @@ BEGIN
 	LEFT JOIN dbo.mCountryDtl city ON city.wCountryDtlCode = mae.wCityCode
 	LEFT JOIN dbo.mCountryDtl county ON county.wCountryDtlCode = mae.wCountyCode
 	LEFT JOIN dbo.mCountryDtl street ON street.wCountryDtlCode = mae.wStreetCode
-	LEFT JOIN SUNERP.dbo.PokerAgent pa ON pa.AgentCodeIn=mae.wAgentCodeIn
 	WHERE mae.wAgentCodeIn = @pAgentCodeIn
 
+
+	
 END
-
-
 
 
 

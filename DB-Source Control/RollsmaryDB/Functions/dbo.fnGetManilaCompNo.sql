@@ -29,3 +29,7 @@ BEGIN
 END
 
 GO
+GRANT SELECT ON  [dbo].[fnGetManilaCompNo] TO [acssupport]
+GO
+GRANT VIEW DEFINITION ON  [dbo].[fnGetManilaCompNo] TO [acssupport]
+GO

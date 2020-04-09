@@ -186,34 +186,16 @@ BEGIN
 				WHERE rt.wAgentCodeIn in (select wAgentCodeIn from  #subAgentCodeInRolling)
 					  and (pt.PitDate = @sTranDate or (@sTranDate is null And pt.PitDate between @sStartDate and @sEndDate))
 					  and (pt.CompNo =@sCompNo or @sCompNo =0)
-					  AND pt.RecStatus<>'D'
 				--	   and isnull(cwt.wRelateCustWLTranRID ,'0')<>0					
 	),
-	ctePitTranCapitalAmt AS (
-						SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-						FROM  dbo.PitTranCapital  ptc 
-						WHERE ptc.RecType='Capital'
-						AND ptc.RecStatus ='A'
-						GROUP BY ptc.PitTranRID
-    ),
-    ctePitTranLevelAmt AS (
-						SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-						FROM  dbo.PitTranCapital  ptc 
-						WHERE ptc.RecType='Leave'
-						AND ptc.RecStatus ='A'
-						GROUP BY ptc.PitTranRID
-	),
 	ctePitTranSummary AS (
-		SELECT pt.RowID, (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) AS WinLoss, ptr.Rolling
+		SELECT pt.RowID, ptr.WinLoss, ptr.Rolling
 		FROM dbo.PitTran pt WITH (NOLOCK)
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-		LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
-		LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
-		WHERE pt.RecStatus<>'D'
 	)
 
 	insert into #sCustWinLossTran (RowID , wWinLoss, wRollTranNo, wRelateCustWLTranRID, wAgentCodeIn, wRolling, wShowType, rt.wTelbSessionID, wRefNoOperate)
-		SELECT pt.RowID AS RowID , ptsy.WinLoss AS wWinLoss, pt.RollTranNo AS wRollTranNo, 0 AS wRelateCustWLTranRID, wAgentCodeIn, wRolling, wShowType, rt.wTelbSessionID, wRefNoOperate 
+		SELECT pt.RowID AS RowID , ptsy.WinLoss AS wWinLoss, pt.RollTranNo AS wRollTranNo, pt.RowID AS wRelateCustWLTranRID, wAgentCodeIn, wRolling, wShowType, rt.wTelbSessionID, wRefNoOperate 
 					from 
 					dbo.PitTran pt with (nolock)
 					inner join 
@@ -225,7 +207,6 @@ BEGIN
 								or pt.RollTranNo in (Select wRollTranNo from cteChkContinueByRollTranNo ) 
 						  )
 						  and (pt.CompNo =@sCompNo or @sCompNo =0)	
-						  AND pt.RecStatus<>'D'
 	;With cteChkContinue as (
 		Select  
 			cast(cwt.wRelateCustWLTranRID as bigint ) as RowID
@@ -246,27 +227,10 @@ BEGIN
 		*/
 			
 	),
-	ctePitTranCapitalAmt AS (
-						SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-						FROM  dbo.PitTranCapital  ptc 
-						WHERE ptc.RecType='Capital'
-						AND ptc.RecStatus = 'A'
-						GROUP BY ptc.PitTranRID
-    ),
-    ctePitTranLevelAmt AS (
-						SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-						FROM  dbo.PitTranCapital  ptc 
-						WHERE ptc.RecType='Leave'
-						AND ptc.RecStatus = 'A'
-						GROUP BY ptc.PitTranRID
-	),
 	ctePitTranSummary AS (
-		SELECT pt.RowID, (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) AS WinLoss, ptr.Rolling
+		SELECT pt.RowID, ptr.WinLoss, ptr.Rolling
 		FROM dbo.PitTran pt WITH (NOLOCK)
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-	    LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
-		LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
-		WHERE pt.RecStatus <>'D'
 	),
 	cteWinLossDtlWithContinue AS 
 	(
@@ -299,7 +263,6 @@ BEGIN
 			INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID 
 		inner join 
 			cteChkContinue c on c.RowID=pt.RowID
-		WHERE pt.RecStatus <>'D'
 		/*
 		SELECT MAX(cwt.RowID) AS RowID
 				--MAX(cwt.RowID) AS RowID
@@ -330,15 +293,12 @@ BEGIN
 				from dbo.PitTran pt with (nolock)
 				INNER JOIN cteWinLossDtl cwld ON pt.RowID = cwld.RowID and pt.RollTranNo=cwld.wRollTranNo
 				--inner join eRollTran rt with (nolock) on rt.wTranNo=cwt.wRollTranNo 
-	    WHERE pt.RecStatus <>'D'
 		GROUP BY pt.RollTranNo
-		
 	
 	),
 	
 	cteWinLoss AS (
-		SELECT pt.RowID, pt.PitDate AS wDate, pt.CompNo AS wCompNo, pt.CageCodeIn AS wCageCodeIn, pt.CurrCode AS wCurrCode ,  ISNULL(ma.wAgentCodeIn,cr.AgentCodeIn)  AS wAgentCodeIn, 
-		  (CASE WHEN ptc.CustType IN ('OWNER','AUTH','BOSS') THEN ma.wCName WHEN ptc.CustType = 'CUST' THEN ct.CustName WHEN ptc.CustType  ='TELBCUST' THEN mcust.wTelbCustomerID ELSE ptc.CustName END)  AS wCustName, 
+		SELECT pt.RowID, pt.PitDate AS wDate, pt.CompNo AS wCompNo, pt.CageCodeIn AS wCageCodeIn, pt.CurrCode AS wCurrCode ,  ISNULL(ma.wAgentCodeIn,cr.AgentCodeIn)  AS wAgentCodeIn,  ISNULL(ma.wCName, ISNULL(ct.CustName,ptc.CustName))  AS wCustName, 
 			 pt.CheckInDT as wInDateTime , pt.CheckOutDT as wOutDateTime,
 			 --cwt.wWinLoss as wCustWinLoss, 
 			 cwld.wWinLoss as wCustWinLoss, 
@@ -360,15 +320,13 @@ BEGIN
 			pt.RollTranNo AS wRollTranNo
 			from dbo.PitTran pt  with (nolock)
 			INNER JOIN cteWinLossDtl cwld ON pt.RowID = cwld.RowID
-			LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON  ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'
+			INNER JOIN dbo.PitTranCust ptc ON pt.RowID=ptc.PitTranRID
 			LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
 		    LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS') 
-			LEFT JOIN RollsMary.dbo.mCustomer mcust ON ptc.ReferRID = mcust.RowID AND ptc.CustType = 'TELBCUST'
 			LEFT JOIN dbo.CustomerRelate cr ON cr.CustomerRID=ct.RowID 
 		--	inner join RollsMary.dbo.mCustomer c  with (nolock) on c.RowID =cwt.wCustomerRid 
 			inner join #sAllRollTran rt with (nolock) on rt.wTranNo=pt.RollTranNo 
 			INNER JOIN cteRollingCount rc ON rc.wTranNo = pt.RollTranNo
-			WHERE pt.RecStatus <>'D'
 			
 			
 				 -- and (m.wYear + m.wMonth =@sYearMth)
@@ -520,7 +478,6 @@ BEGIN
 			#sRtn s ON s.RowID=pt.RowID
 		WHERE 
 			s.RowID>0
-			AND pt.RecStatus <>'D'
 		GROUP BY 
 			pt.RollTranNo 
 	 ), 
@@ -531,8 +488,6 @@ BEGIN
 		FROM dbo.PitTran pt WITH (NOLOCK)
 		WHERE RollTranNo  IN (SELECT wRollTranNo FROM cteTranNoLst)
 			AND pt.PitDate <=@sLastDate
-			AND pt.RecStatus <>'D'
-
 	 ), 
 	cteRemarkHist AS (
 		SELECT			 
@@ -550,7 +505,6 @@ BEGIN
 		WHERE 
 			--wCustWinLossTranRID in (select RowID from cteWinLoss)
 			 ptc.PitDate IS NULL
-	     AND ptc.RecStatus ='A'
 			--AND e.wInputType = ''
 	),cteTran AS
 		(SELECT 			
@@ -629,8 +583,6 @@ BEGIN
 		DROP TABLE #sAllRollTranDtl		
 	
 END
-
-
 
 
 

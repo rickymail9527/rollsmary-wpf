@@ -2,17 +2,17 @@ CREATE TABLE [dbo].[mFunctionFilter]
 (
 [RowID] [bigint] NOT NULL,
 [wFunctionCd] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__mFunction__wCurD__74C5C55A] DEFAULT ([dbo].[fnUTC8Now]()),
-[wLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wLine__75B9E993] DEFAULT (''),
-[wDept] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wDept__76AE0DCC] DEFAULT (''),
-[wFilterGrp] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wFilt__7A7E9EB0] DEFAULT (''),
-[wSeq] [int] NOT NULL CONSTRAINT [DF__mFunctionF__wSeq__7B72C2E9] DEFAULT ((0)),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__mFunction__wCurD__37F1C144] DEFAULT ([dbo].[fnUTC8Now]()),
+[wLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wLine__38E5E57D] DEFAULT (''),
+[wDept] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wDept__39DA09B6] DEFAULT (''),
 [wName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wFilter] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wStat__77A23205] DEFAULT ('A'),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wStat__3ACE2DEF] DEFAULT ('A'),
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mFunction__wUpdD__7896563E] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mFunction__wUpdD__3BC25228] DEFAULT ([dbo].[fnUTC8Now]()),
+[wFilterGrp] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFunction__wFilt__7A7E9EB0] DEFAULT (''),
+[wSeq] [int] NOT NULL CONSTRAINT [DF__mFunctionF__wSeq__7B72C2E9] DEFAULT ((0))
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -87,7 +87,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[mFunctionFilter] ADD CONSTRAINT [PK__mFunctio__FFEE74512361A538] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A/T', 'SCHEMA', N'dbo', 'TABLE', N'mFunctionFilter', 'COLUMN', N'wStatus'
+ALTER TABLE [dbo].[mFunctionFilter] ADD CONSTRAINT [PK__mFunctio__FFEE7451594C587C] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

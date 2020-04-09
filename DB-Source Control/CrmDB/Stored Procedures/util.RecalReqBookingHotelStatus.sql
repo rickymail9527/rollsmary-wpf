@@ -18,10 +18,10 @@ AS
 
         INSERT INTO @vDeptReqRoom_DataSet (RowID, wUpdBy, wFollowDeptCd, wFollowUserRid)
         SELECT tmp.RowID, tmp.wUpdBy, tmp.wFollowDeptCd, tmp.wFollowUserRid FROM (
-            SELECT RowID            = T.tmp.value('@wDeptReqRoomRid',  'BIGINT'),
-                   wUpdBy           = T.tmp.value('@wUpdBy',          'BIGINT'),
-                   wFollowDeptCd    = T.tmp.value('@wFollowDeptCd', 'VARCHAR(30)'),
-                   wFollowUserRid   = T.tmp.value('@wFollowUserRid', 'BIGINT')
+            SELECT RowID            = T.tmp.value('@wDeptReqRoomRid',   'BIGINT'),
+                   wUpdBy           = T.tmp.value('@wUpdBy',            'BIGINT'),
+                   wFollowDeptCd    = T.tmp.value('@wFollowDeptCd',     'VARCHAR(30)'),
+                   wFollowUserRid   = T.tmp.value('@wFollowUserRid',    'BIGINT')
             FROM @pXML.nodes('DataSet/Record') T(tmp)
         ) tmp WHERE tmp.RowID > 0 AND tmp.wUpdBy > 0
         GROUP BY tmp.RowID, tmp.wUpdBy, tmp.wFollowDeptCd, tmp.wFollowUserRid;

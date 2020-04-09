@@ -5,10 +5,6 @@ GO
 CREATE PROCEDURE [spq].[GetSettleTranSummary_Report] (
 	/*	
 	版面:糧單->第一部分
-		2019-08-14 OP#32688 UE糧單(佣金單 - 業績概況)添加轉碼 ***h***
-		2019-09-04 23:17:22 Fix UE糧單 OP#32688 轉碼跟spq.GetMthEndRpt_V2下線收益 Logic 不一致的Bug: 1.要用wCurrCodeLocal 2.wLocationGrp='mac01'才用w?_RollOrg否則用w?_Roll ***s***
-		2019-09-05 10:08:31 UE糧單 轉碼用wCommSettleCurrCode  &  w?_RollOrg(最終決定改spq.GetMthEndRpt_V2下線收益跟第一部分) ***s***
-
 		exec [spq].[GetSettleTranSummary_Report] '201808', '2300029879','N'
 		exec [spq].[GetSettleTranSummary_Report] '201601', '4000029818'
 	*/
@@ -232,50 +228,7 @@ BEGIN
 	IF (@pTryRunMode = 'Y')
 	BEGIN
 		--------------------
-		--2019-08-14 OP#32688 UE糧單(佣金單 - 業績概況)添加轉碼
-		--2019-09-04 23:17:22 Fix UE糧單 OP#32688 轉碼跟spq.GetMthEndRpt_V2下線收益 Logic 不一致的Bug: 1.要用wCurrCodeLocal 2.wLocationGrp='mac01'才用w?_RollOrg否則用w?_Roll
-		--2019-09-05 10:08:31 最終決定改spq.GetMthEndRpt_V2下線收益,用wCommSettleCurrCode  &  w?_RollOrg
-	   ;WITH cteSettleTranDtl AS (
-	     SELECT wCurrCode = estd.wCommSettleCurrCode, --estd.wCurrCodeLocal AS wCurrCode,
-				wComm = (estd.wC_RollOrg + estd.wS_RollOrg + estd.wI_RollOrg + estd.wCI_RollOrg + estd.wMI_RollOrg)
-			     --wComm = (CASE WHEN estd.wLocationGrp='mac01' THEN estd.wC_RollOrg + estd.wS_RollOrg + estd.wI_RollOrg + estd.wCI_RollOrg + estd.wMI_RollOrg
-							 -- ELSE estd.wC_Roll + estd.wS_Roll + estd.wI_Roll + estd.wCI_Roll + estd.wMI_Roll END) 
-            FROM dbo.eSettleTranDtl_TryRun AS estd WITH (nolock)
-	        WHERE estd.wYearMth = @pYearMth
-			AND estd.wSettleLineGrp = ''
-			AND estd.wAgentCodeIn = @pAgentCodeIn
-			AND estd.wTranType = 'D'
-			AND estd.wIsRewards = 'N'
-		UNION ALL
-	    SELECT  wCurrCode = vstd.wCommSettleCurrCode ,
-				wComm = (vstd.wC_RollOrg + vstd.wS_RollOrg + vstd.wI_RollOrg + vstd.wCI_RollOrg + vstd.wMI_RollOrg)
-				--vstd.wCurrCodeLocal AS wCurrCode,
-				--wComm = (CASE WHEN vstd.wLocationGrp='mac01' THEN  vstd.wC_RollOrg + vstd.wS_RollOrg + vstd.wI_RollOrg + vstd.wCI_RollOrg + vstd.wMI_RollOrg
-				--		ELSE vstd.wC_Roll + vstd.wS_Roll + vstd.wI_Roll + vstd.wCI_Roll + vstd.wMI_Roll END)
-            FROM arch.vwSettleTranDtl_TryRun AS vstd WITH (nolock)
-		    WHERE vstd.wYearMth = @pYearMth
-			AND vstd.wSettleLineGrp = ''
-			AND vstd.wAgentCodeIn = @pAgentCodeIn
-			AND vstd.wTranType = 'D'
-			AND vstd.wIsRewards = 'N'
-	   ),
-	    cteRoll AS (
-		   SELECT  estdtr.wCurrCode AS wCurrCode,SUM(ISNULL(estdtr.wComm,0)) AS wComm 
-            FROM cteSettleTranDtl estdtr 
-			GROUP BY estdtr.wCurrCode
-		)
-		INSERT INTO @sRtn
-		        ( wDataType ,
-		          wCurrCode ,
-		          wFxRate ,
-		          wAmount ,
-		          wAmountHKD
-		        )
-		SELECT 'Roll', cccd.wCurrCode, smefr.wFxRateDivide, ISNULL(cpr.wComm, 0), ISNULL(cpr.wComm, 0) / smefr.wFxRateDivide
-		FROM @sCurrCodeDedault cccd
-		LEFT JOIN cteRoll cpr ON cpr.wCurrCode = cccd.wCurrCode
-		LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = cccd.wCurrCode AND smefr.wToCurrCode = 'HKD'
-		------------------------
+
 		;WITH cteAllSettleTranDtlSum_TryRun AS (
 			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wSettleTranNo, wGuid, wTranType FROM dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock)
 			UNION ALL
@@ -444,53 +397,6 @@ BEGIN
 	ELSE
 	BEGIN
 		--------------------
-		--2019-08-14 OP#32688 UE糧單(佣金單 - 業績概況)添加轉碼
-		--2019-09-04 23:17:22 Fix UE糧單 OP#32688 轉碼跟spq.GetMthEndRpt_V2下線收益 Logic 不一致的Bug: 1.要用wCurrCodeLocal 2.wLocationGrp='mac01'才用w?_RollOrg否則用w?_Roll
-		--2019-09-05 10:08:31 最終決定改spq.GetMthEndRpt_V2下線收益,用wCommSettleCurrCode  &  w?_RollOrg
-	   ;WITH cteSettleTranDtl AS (
-	     SELECT 
-				wCurrCode = estd.wCommSettleCurrCode,
-				wComm = (estd.wC_RollOrg + estd.wS_RollOrg + estd.wI_RollOrg + estd.wCI_RollOrg + estd.wMI_RollOrg)
-				-- estd.wCurrCodeLocal AS wCurrCode,
-			     --wComm = (CASE WHEN estd.wLocationGrp='mac01' THEN estd.wC_RollOrg + estd.wS_RollOrg + estd.wI_RollOrg + estd.wCI_RollOrg + estd.wMI_RollOrg
-							 -- ELSE estd.wC_Roll + estd.wS_Roll + estd.wI_Roll + estd.wCI_Roll + estd.wMI_Roll END) 
-            FROM dbo.eSettleTranDtl AS estd WITH (nolock)
-	        WHERE estd.wYearMth = @pYearMth
-			AND estd.wSettleLineGrp = ''
-			AND estd.wAgentCodeIn = @pAgentCodeIn
-			AND estd.wTranType = 'D'
-			AND estd.wIsRewards = 'N'
-		UNION ALL
-	    SELECT 
-				wCurrCode = vstd.wCommSettleCurrCode,
-				wComm = (vstd.wC_RollOrg + vstd.wS_RollOrg + vstd.wI_RollOrg + vstd.wCI_RollOrg + vstd.wMI_RollOrg)
-				--vstd.wCurrCodeLocal AS wCurrCode,
-				--wComm = (CASE WHEN vstd.wLocationGrp='mac01' THEN  vstd.wC_RollOrg + vstd.wS_RollOrg + vstd.wI_RollOrg + vstd.wCI_RollOrg + vstd.wMI_RollOrg
-				--		ELSE vstd.wC_Roll + vstd.wS_Roll + vstd.wI_Roll + vstd.wCI_Roll + vstd.wMI_Roll END)
-            FROM arch.vwSettleTranDtl AS vstd WITH (nolock)
-		    WHERE vstd.wYearMth = @pYearMth
-			AND vstd.wSettleLineGrp = ''
-			AND vstd.wAgentCodeIn = @pAgentCodeIn
-			AND vstd.wTranType = 'D'
-			AND vstd.wIsRewards = 'N'
-	   ),
-	    cteRoll AS (
-		   SELECT  estdtr.wCurrCode AS wCurrCode,SUM(ISNULL(estdtr.wComm,0)) AS wComm 
-            FROM cteSettleTranDtl estdtr 
-			GROUP BY estdtr.wCurrCode
-		)
-		INSERT INTO @sRtn
-		        ( wDataType ,
-		          wCurrCode ,
-		          wFxRate ,
-		          wAmount ,
-		          wAmountHKD
-		        )
-		SELECT 'Roll', cccd.wCurrCode, smefr.wFxRateDivide, ISNULL(cpr.wComm, 0), ISNULL(cpr.wComm, 0) / smefr.wFxRateDivide
-		FROM @sCurrCodeDedault cccd
-		LEFT JOIN cteRoll cpr ON cpr.wCurrCode = cccd.wCurrCode
-		LEFT JOIN @sMthEndFxRate smefr ON smefr.wCurrCode = cccd.wCurrCode AND smefr.wToCurrCode = 'HKD'
-		------------------------
 		;WITH cteAllSettleTran AS (
 			SELECT wYearMth, wAgentCodeIn, wSettleTranNo, wStatus, wGuid FROM dbo.eSettleTran AS est
 			UNION ALL

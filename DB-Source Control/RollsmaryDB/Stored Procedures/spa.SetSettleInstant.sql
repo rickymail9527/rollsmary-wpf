@@ -11346,5 +11346,4 @@ ResultHandle:
 		
 END
 SET ANSI_NULLS ON
-
 GO

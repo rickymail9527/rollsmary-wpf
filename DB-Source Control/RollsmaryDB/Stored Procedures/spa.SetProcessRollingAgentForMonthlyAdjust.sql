@@ -290,16 +290,14 @@ BEGIN
 						wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, 
 						wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, 
 						wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID)
-					SELECT TOP 1 rtd.RowID, rtd.wCompNo, rtd.wCageCodeIn, rtd.wTranNo, rtd.wSeqNo, 
-							rtd.wDate, rtd.wShift, rtd.wPeriodCodeIn, rtd.wRollDateTime, rtd.wCashType, 
-							ISNULL(@pRolling,0) * (-1), rtd.wDailyBal, rtd.wMthBal, rtd.wRemark, rtd.wSetType, 
-							0, dbo.fnUTC8Now(), rtd.wPrtPage, rtd.wPrtRow, rtd.wRollTranBal, 
-							ertd.wIOURefNo, rtd.wSettleInstantTranNo, rtd.wYear, rtd.wMonth, rtd.wAgentCodeIn, 
-							rtd.wCageDailyBal, rtd.wCageMthBal, rtd.wCurrCode, rtd.wFxRate, rtd.wIsMthInterestRoll, 
-							rtd.wIsLocalCapital, rtd.wAuthBy, rtd.wFxRateChip, rtd.wRollingHKD, rtd.wTelbSessionID
-						FROM dbo.eRollTranDtl rtd 
-						LEFT JOIN dbo.eRollTranDtlIOU ertd ON rtd.RowID = ertd.wReferRID
-						WHERE rtd.wTranNo = @sTranNo AND rtd.wShift = '4' AND rtd.wRolling < 0;
+					SELECT TOP 1 RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, 
+							wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, 
+							ISNULL(@pRolling,0) * (-1), wDailyBal, wMthBal, wRemark, wSetType, 
+							0, dbo.fnUTC8Now(), wPrtPage, wPrtRow, wRollTranBal, 
+							wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, 
+							wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, 
+							wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID
+						FROM dbo.eRollTranDtl rtd WHERE wTranNo = @sTranNo AND wShift = '4' AND wRolling < 0;
 
 				 INSERT INTO @tRtd(RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, 
 						wDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, 
@@ -308,16 +306,14 @@ BEGIN
 						wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, 
 						wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, 
 						wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID)
-					SELECT TOP 1 rtd.RowID, rtd.wCompNo, rtd.wCageCodeIn, rtd.wTranNo, rtd.wSeqNo, 
-							@sEndDate, rtd.wShift, rtd.wPeriodCodeIn, rtd.wRollDateTime, rtd.wCashType, 
-							ISNULL(@pRolling,0), rtd.wDailyBal, rtd.wMthBal, rtd.wRemark, rtd.wSetType, 
-							@pUpdBy, dbo.fnUTC8Now(), rtd.wPrtPage, rtd.wPrtRow, rtd.wRollTranBal, 
-							ertd.wIOURefNo, rtd.wSettleInstantTranNo, rtd.wYear, rtd.wMonth, rtd.wAgentCodeIn, 
-							rtd.wCageDailyBal, rtd.wCageMthBal, rtd.wCurrCode, rtd.wFxRate, rtd.wIsMthInterestRoll, 
-							rtd.wIsLocalCapital, rtd.wAuthBy, rtd.wFxRateChip, rtd.wRollingHKD, rtd.wTelbSessionID
-						FROM dbo.eRollTranDtl rtd 
-						LEFT JOIN dbo.eRollTranDtlIOU ertd ON rtd.RowID = ertd.wReferRID
-						WHERE rtd.wTranNo = @sTranNo AND rtd.wShift = '4' AND   rtd.wRolling > 0;
+					SELECT TOP 1 RowID, wCompNo, wCageCodeIn, wTranNo, wSeqNo, 
+							@sEndDate, wShift, wPeriodCodeIn, wRollDateTime, wCashType, 
+							ISNULL(@pRolling,0), wDailyBal, wMthBal, wRemark, wSetType, 
+							@pUpdBy, dbo.fnUTC8Now(), wPrtPage, wPrtRow, wRollTranBal, 
+							wIOURefNo, wSettleInstantTranNo, wYear, wMonth, wAgentCodeIn, 
+							wCageDailyBal, wCageMthBal, wCurrCode, wFxRate, wIsMthInterestRoll, 
+							wIsLocalCapital, wAuthBy, wFxRateChip, wRollingHKD, wTelbSessionID
+						FROM dbo.eRollTranDtl rtd WHERE wTranNo = @sTranNo AND wShift = '4' AND   wRolling > 0;
 
 				--Need update @tRtdCancel & @tRtd
 				SELECT TOP 1 @sRtdCancelRowID = RowID FROM @tRtdCancel;

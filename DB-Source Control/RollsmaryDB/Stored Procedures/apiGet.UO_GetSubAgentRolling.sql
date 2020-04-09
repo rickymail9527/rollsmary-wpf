@@ -301,3 +301,5 @@ BEGIN
 */
 END
 GO
+GRANT EXECUTE ON  [apiGet].[UO_GetSubAgentRolling] TO [ITUserSU]
+GO

@@ -24,5 +24,4 @@ BEGIN
 	RETURN @dReturn;
 END
 
-
 GO

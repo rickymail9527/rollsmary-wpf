@@ -21,14 +21,14 @@ BEGIN
 
 	DECLARE @sTable VARCHAR(50),
 				@sDateTime VARCHAR(20),
-				--@sUseArchCustWinLossTran VARCHAR(1),
+				@sUseArchCustWinLossTran VARCHAR(1),
 				@sUseArchRollTran VARCHAR(1);
 
-		--SET @sTable = 'eCustWinLossTran';
-		--SET @sDateTime = @pDateFrom;
-		--EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		--                    @pDateTime = @sDateTime,	 -- varchar(20)
-		--					@pUseArch = @sUseArchCustWinLossTran OUTPUT;	--varchar(1)
+		SET @sTable = 'eCustWinLossTran';
+		SET @sDateTime = @pDateFrom;
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchCustWinLossTran OUTPUT;	--varchar(1)
 
 		SET @sTable = 'eRollTran';
 		SET @sDateTime = @pDateFrom;
@@ -38,32 +38,14 @@ BEGIN
 	;WITH cteAllRollTran AS
 	(
 		Select RowID, wAgentCodeIn, wTranNo, wCurrCode, wCustWinLoss, wShowType, wRolling, wRollingKey, wCompNo, wOutDateTime 
-		from arch.vwRollTran vwrt WITH (nolock) 
-		WHERE @sUseArchRollTran = 'Y'
-		AND 
-		@pDateFrom <= vwrt.wOutDateTime AND ISNULL(vwrt.wOutDateTime, DATEADD(YEAR, 10, GETDATE())) <= @pDateTo
-		AND ISNULL(vwrt.wShowType,'') in ('','BX', 'E')
+		from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wCurrCode, wCustWinLoss, wShowType, wRolling, wRollingKey, wCompNo, wOutDateTime 
-		from dbo.eRollTran ert WITH (nolock)
-		WHERE
-		@pDateFrom <= ert.wOutDateTime AND ISNULL(ert.wOutDateTime, DATEADD(YEAR, 10, GETDATE())) <= @pDateTo
-			AND ISNULL(ert.wShowType,'') in ('','BX', 'E')
+		from dbo.eRollTran WITH (nolock)
 	), cteAllCustWinLossTran AS (
-		-- New logic added on 24/06/2019
-		SELECT 
-		RowID,
-		RollTranNo AS wRollTranNo,
-		OperateType AS wOperateType
-		FROM
-		SUNERP.dbo.PitTran pt
-		WHERE
-		pt.OperateType = 'EXOP'
-		AND
-		pt.RecStatus <> 'D'	
-		-- SELECT RowID, wRollTranNo, wOperateType FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
-		--UNION ALL
-		--SELECT RowID, wRollTranNo, wOperateType FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
+		SELECT RowID, wRollTranNo, wOperateType FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
+		UNION ALL
+		SELECT RowID, wRollTranNo, wOperateType FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock) WHERE @sUseArchCustWinLossTran = 'Y'
 	), cteCustWinLossSummary AS (
     	SELECT
 	        rt.wAgentCodeIn,
@@ -74,9 +56,9 @@ BEGIN
         	cteAllCustWinLossTran cwt WITH (NOLOCK)
         INNER JOIN
         	cteAllRollTran rt WITH (NOLOCK) ON cwt.wRollTranNo = rt.wTranNo
-   --     WHERE
-   --     	@pDateFrom <= rt.wOutDateTime AND ISNULL(rt.wOutDateTime, DATEADD(YEAR, 10, GETDATE())) <= @pDateTo
-			--AND ISNULL(rt.wShowType,'') in ('','BX', 'E')
+        WHERE
+        	@pDateFrom <= rt.wOutDateTime AND ISNULL(rt.wOutDateTime, DATEADD(YEAR, 10, GETDATE())) <= @pDateTo
+			AND ISNULL(rt.wShowType,'') in ('','BX', 'E')
         GROUP BY
         	rt.wAgentCodeIn, rt.wTranNo
         HAVING 
@@ -92,7 +74,7 @@ BEGIN
         	cteAllRollTran rt WITH (NOLOCK)
         INNER JOIN
         	(SELECT DISTINCT wTranNo FROM cteCustWinLossSummary) AS fil ON rt.wTranNo = fil.wTranNo
-		-- WHERE ISNULL(rt.wShowType,'') in ('','BX', 'E')
+		WHERE ISNULL(rt.wShowType,'') in ('','BX', 'E')
         GROUP BY
         	rt.wAgentCodeIn, rt.wCurrCode
     ), cteRollTranSummary AS (
@@ -106,9 +88,9 @@ BEGIN
         	cteAllRollTran rt WITH (NOLOCK)
         INNER JOIN
         	(SELECT DISTINCT wAgentCodeIn FROM cteCustWinLossSummary) fil ON rt.wAgentCodeIn = fil.wAgentCodeIn
-   --     WHERE
-   --     	@pDateFrom <= rt.wOutDateTime AND ISNULL(rt.wOutDateTime, DATEADD(YEAR, 10, GETDATE())) <= @pDateTo
-			--AND ISNULL(rt.wShowType,'') in ('','BX', 'E')
+        WHERE
+        	@pDateFrom <= rt.wOutDateTime AND ISNULL(rt.wOutDateTime, DATEADD(YEAR, 10, GETDATE())) <= @pDateTo
+			AND ISNULL(rt.wShowType,'') in ('','BX', 'E')
         GROUP BY
         	rt.wAgentCodeIn, rt.wCurrCode
     ), cteOtherLineGrp AS (

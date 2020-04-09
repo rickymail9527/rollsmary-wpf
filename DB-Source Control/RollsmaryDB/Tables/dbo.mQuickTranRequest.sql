@@ -21,5 +21,5 @@ ALTER TABLE [dbo].[mQuickTranRequest] ADD CONSTRAINT [PK__mQuickTr__FFEE74510E4D
 GO
 CREATE NONCLUSTERED INDEX [PI_mQuickTranRequest_02] ON [dbo].[mQuickTranRequest] ([wToFollowBy], [wToDeviceUID], [wCustWinLossTranRID]) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_mQuickTranRequest_01] ON [dbo].[mQuickTranRequest] ([wUpdDt]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_mQuickTranRequest_01] ON [dbo].[mQuickTranRequest] ([wUpdDt]) ON [OLTP_IFG]
 GO

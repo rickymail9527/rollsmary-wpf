@@ -10,12 +10,12 @@ CREATE TABLE [dbo].[mAccountingAdditionalComp]
 [wExpiryYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wGroup] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wRollType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAccountingAdditionalComp_wRollType] DEFAULT (''),
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAccountingAdditionalComp_wStatus] DEFAULT ('A'),
 [wCrtBy] [bigint] NOT NULL,
 [wCrtDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL
+[wUpdDt] [datetime2] NOT NULL,
+[wRollType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAccountingAdditionalComp_wRollType] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
 ALTER TABLE [dbo].[mAccountingAdditionalComp] ADD CONSTRAINT [PK_mAccountingAdditionalComp] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]

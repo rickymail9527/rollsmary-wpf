@@ -68,43 +68,23 @@ BEGIN
 		FROM RollsMary.dbo.eBPlayTranAgent ebta
 		WHERE ISNULL(ebta.wAgentCodeIn,'') <> ''
 		GROUP BY ebta.wBPlayTranRID--,ebta.wAgentCodeIn
-	),ctePitTranCapitalAmt AS (
-			SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-			FROM  dbo.PitTranCapital  ptc 
-			WHERE ptc.RecType='CAPITAL'AND ptc.RecStatus='A' 
-			GROUP BY ptc.PitTranRID
-		),ctePitTranCapitalLeaveAmt AS (
-			SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-			FROM  dbo.PitTranCapital  ptc 
-			WHERE ptc.RecType='LEAVE' AND ptc.RecStatus='A' 
-			GROUP BY ptc.PitTranRID
-		),
-		ctePitTranSummary AS (
-			SELECT pt.RowID,(ISNULL(ptcla.LeaveAmt,0) - ISNULL(ptcca.CapitalAmt,0)) AS  WinLoss, ptr.Rolling,ptcca.CapitalAmt AS CapitalAmt
-			FROM dbo.PitTran pt WITH (NOLOCK)
-			LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-			LEFT JOIN  ctePitTranCapitalAmt ptcca  ON ptcca.PitTranRID = pt.RowID
-			LEFT JOIN  ctePitTranCapitalLeaveAmt ptcla  ON ptcla.PitTranRID = pt.RowID
-			WHERE pt.RecStatus <>'D'
-		)
-	SELECT ich.RowID,pt.RollTranNo AS wRollTranNo, (((ISNULL(ctepts.WinLoss, 0) * cl.wFxRate)) * ((100.0 - ISNULL(ebta.wRatio,0)) / 100.0)) AS wWinLossAmtHKD,
-	((ISNULL(ctepts.WinLoss, 0)) * ((100.0 - ISNULL(ebta.wRatio,0)) / 100.0)) AS wWinLossAmt,
+	)
+	SELECT ich.RowID,pt.RollTranNo AS wRollTranNo, ((SUM(ISNULL(ptr.WinLoss, 0) * cl.wFxRate)) * ((100.0 - ISNULL(ebta.wRatio,0)) / 100.0)) AS wWinLossAmtHKD,
+	((SUM(ISNULL(ptr.WinLoss, 0))) * ((100.0 - ISNULL(ebta.wRatio,0)) / 100.0)) AS wWinLossAmt,
 	ebta.wRatio AS wRatio
 	INTO #sWinLossTran
 	FROM RollsMary.dbo.eIOUNewCreditDayUpdateHistory ich
 	INNER JOIN RollsMary.dbo.eRollTran et
 	ON ich.wRollTranNo = et.wTranNo
 	LEFT JOIN dbo.PitTran pt ON pt.RollTranNo = et.wTranNo
-	LEFT JOIN ctePitTranSummary ctepts ON ctepts.RowID = pt.RowID
+	LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 	LEFT JOIN #sCurrList AS cl ON cl.wCurr = pt.CurrCode
 	LEFT JOIN RollsMary.dbo.eBPlayTran ebt ON et.wRefNoBPlay = ebt.wRefNo AND ebt.wAgentCodeIn = et.wAgentCodeIn
 	LEFT JOIN cteBplayRatio ebta ON ebta.wBPlayTranRID = ebt.RowID
 	WHERE  (et.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
 	AND ich.wDate BETWEEN @pFDate AND @pTDate
 	AND ich.wIsCertification = 'Y'
-	AND pt.RecStatus <>'D'
 	GROUP BY ich.RowID,pt.RollTranNo, ebta.wRatio
-
 
 	SELECT a.wAgentCode_Display, a.wCName AS wAgentCName, ich.wCustomerCName, ich.wCustomerIDType,
 	ich.wCustomerIDNo,  ich.wCageCodeIn, ich.wOutDateTime, c.wCName AS wCompCName, wIOURefNo, cy.wCName AS wCurrCName,
@@ -149,7 +129,6 @@ BEGIN
 
 
 END
-
 
 
 

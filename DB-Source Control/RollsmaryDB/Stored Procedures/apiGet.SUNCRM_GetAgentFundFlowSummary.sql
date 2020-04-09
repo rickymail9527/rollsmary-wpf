@@ -387,7 +387,7 @@ BEGIN
             FROM cteData AS d
             INNER JOIN cteAllIOU AS iou
                 ON iou.wRefNo = d.wRefNo
-                   AND iou.wTranType IN ( 'SR', 'IR', 'CIR','PR' )
+                   AND iou.wTranType IN ( 'SR', 'IR', 'CIR' )
             LEFT JOIN #sCurrRate AS scr
                 ON iou.wCurrCode = scr.wToCurrCode
             WHERE d.wTranType LIKE '%O%'
@@ -444,7 +444,7 @@ BEGIN
         FROM cteAllIOU AS iou WITH (NOLOCK)
         LEFT JOIN #sCurrRate AS scr
             ON iou.wCurrCode = scr.wToCurrCode
-        WHERE iou.wTranType IN ( 'SO', 'IO', 'CIO','PO' )
+        WHERE iou.wTranType IN ( 'SO', 'IO', 'CIO' )
               AND
               (
                   ISNULL(iou.wLastSettleDate, '1900-01-01') > @sOverdueCompareDate
@@ -600,7 +600,6 @@ BEGIN
         DROP TABLE #sCurrRate;
 
 END;
-
 
 
 

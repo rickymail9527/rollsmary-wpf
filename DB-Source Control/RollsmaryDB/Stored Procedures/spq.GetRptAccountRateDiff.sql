@@ -9,17 +9,20 @@ CREATE PROCEDURE [spq].[GetRptAccountRateDiff]
     (
 	/*
 			版面:		#會計理應匯差表
-			Remark: Exec [spq].[GetRptAccountRateDiff] 'mac01',0, '', '2017-03-31','2017-04-11', '','A'
+			Remark: 2019-04-17 會計理應匯差表 加數類Column 分返E, BE, BEX, 報表加了參數: mParam加了wFunctionCd = 'RACCOUNTRATEDIFFREPORT'
+			2019-04-18 turn速度
+			
+			Exec [spq].[GetRptAccountRateDiff] 'mac01',0, '', '2017-03-31','2017-04-11', ''
 			exec [spq].[GetRptAccountRateDiff] 'philip02',0, '', '2014-01-01','2016-01-31','',''
 	*/
-      -- exec spqGetRptAccountRateDiff 'philip02',0, '', '2014-01-01','2016-01-31',''
+      -- exec spqGetRptAccountRateDiff 'philip02',0, '', '2014-01-01','2016-01-31'
 	  @pLocationGrp AS NVARCHAR(15),
 	  @pCompNo AS INT,
       @pAgentCodeIn AS VARCHAR(14),
       @pFDate AS DATETIME,
       @pTDate AS DATETIME,
 	  @pLineGrp AS NVARCHAR(10),
-	  @pChipType AS NVARCHAR(10) ---2019-04-17  'A':A數 ， 'B':B數 ， ''：所有
+	  @pChipType AS NVARCHAR(10) = '' ---2019-04-17  'A':A數 ， 'B':B數 ， ''：所有
     )
 AS
 --DECLARE 
@@ -28,7 +31,8 @@ AS
 --      @pAgentCodeIn AS VARCHAR(14) = '',
 --      @pFDate AS DATETIME = '2019-04-01 00:00:00',
 --      @pTDate AS DATETIME = '2019-04-02 23:59:59',
---	  @pLineGrp AS NVARCHAR(10) = ''
+--	  @pLineGrp AS NVARCHAR(10) = '',
+--	  @pChipType AS NVARCHAR(10) = ''
 
 BEGIN
 SET NOCOUNT ON
@@ -56,7 +60,7 @@ SET NOCOUNT ON
 	--	wStatus CHAR(1),
 	--	wRefNoBPlay VARCHAR(200),
 	--	wChipCode VARCHAR(10),
-	--  wShowType VARCHAR(3),
+	--    wShowType VARCHAR(3),
 	--	wIOURowID BIGINT,
 	--	wIOUDateTime DATETIME2(7),
 	--	wIOURefNo VARCHAR(50),
@@ -129,88 +133,194 @@ SET NOCOUNT ON
 		@sTDate DATETIME2 = ISNULL(@pTDate,GETDATE())
 
 	
-	SELECT pt.RowID 
-	INTO #tmpPitTranRowID
-	FROM SUNERP.dbo.PitTran AS pt
-	INNER JOIN Rollsmary.dbo.mCompany AS mc ON mc.wCompNo = pt.CompNo
-	WHERE  (@pCompNo = 0 OR pt.CompNo = @pCompNo)
-			AND pt.PitDate BETWEEN @sFDate AND @sTDate
-			AND mc.wLocationGrp = @pLocationGrp
-			AND (@pAgentCodeIn = '' OR pt.AgentCodeIn = @pAgentCodeIn)
+	CREATE TABLE #sPitTranCapitalList (
+		PitTranRID		BIGINT,
+		CapitalAmt		NUMERIC(18,4)
+	)
 
-	SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt
-	INTO #tmpPitCapital
-	FROM  #tmpPitTranRowID tpt
-	INNER JOIN SUNERP.dbo.PitTranCapital  ptc ON tpt.RowID = ptc.PitTranRID
-	WHERE ptc.RecType='Capital'
-	GROUP BY ptc.PitTranRID
+	CREATE TABLE #sPitTranWinLoss (
+		PitTranRID		BIGINT,
+		CompNo			INT,
+		CageCodeIn		VARCHAR(14),
+		PitDate			DATE,
+		PitYear			VARCHAR(4),
+		PitMonth		VARCHAR(2),
+		RollTranNo		VARCHAR(14),
+		CurrCode		VARCHAR(3),
+		FxRate			NUMERIC(9,6),
+		WinLoss			NUMERIC(18, 4)
+	)
 
-	SELECT ptc.PitTranRID, SUM(ptc.amt) AS LeaveAmt 
-	INTO #tmpPitLeave  
-	FROM  #tmpPitTranRowID tpt
-	INNER JOIN SUNERP.dbo.PitTranCapital  ptc ON tpt.RowID = ptc.PitTranRID
-	WHERE ptc.RecType='Leave'
-	GROUP BY ptc.PitTranRID
+	CREATE TABLE  #sCustWinLoss(
+	    wPitTranRID		BIGINT,
+		wShowType       VARCHAR(3),
+		wRollTranNo     VARCHAR(14),
+		wCustRowID      BIGINT,
+		wDate           DATE,
+		wCompName       NVARCHAR(30), 
+		wCustName       NVARCHAR(50),
+		wCapitalAmt     NUMERIC(18,4),
+		wCapitalRemark  NVARCHAR(500),
+		wLeaveRemark    NVARCHAR(500),
+		wCustRemark     NVARCHAR(500),
+		wStartTime      DATETIME2(7),
+		wChipCode       VARCHAR(10),
+		wEndTime        DATETIME2(7),
+		wCurrCode       VARCHAR(3),
+		wWinLoss        NUMERIC(18, 4),
+		wPlayType       VARCHAR(10),
+		wStatus         CHAR(1),
+		wAgentCodeIn    VARCHAR(14), 
+		wCardCode       NVARCHAR(5),
+		wRefNoBPlay     VARCHAR(200)
+	)
+
+
+	;WITH cteTmpPitTranRoll AS (
+		SELECT 
+			ROW_NUMBER() OVER(PARTITION BY ptr.PitTranRID, ptr.PitDate ORDER BY ptr.CrtTimestamp DESC) AS RowNum, 
+			ptr.PitTranRID, 
+			pt.CompNo, 
+			pt.CageCodeIn, 
+			ptr.PitDate, 
+			ptr.PitYear, 
+			ptr.PitMonth, 
+			pt.RollTranNo, 
+			pt.CurrCode, 
+			pt.FxRate, 
+			ptr.WinLoss 
+		FROM sunerp.dbo.PitTranRoll ptr
+		INNER JOIN SUNERP.dbo.PitTran pt
+			ON pt.RowID = ptr.PitTranRID
+		INNER JOIN SUNERP.dbo.PitShift ps
+			ON ps.CompNo = pt.CompNo
+			AND ps.CageCodeIn = pt.CageCodeIn
+		WHERE 
+			(pt.AgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
+			AND ptr.PitDate = ps.PitDate
+			AND (
+				pt.RecStatus = 'A' AND pt.CheckInDT <= ps.EndDT -- 個更完結前入場
+				OR (pt.RecStatus = 'T' AND 
+					((pt.CheckOutDT >= ps.StartDT AND pt.CheckOutDT <= ps.EndDT) -- 當日離場
+					OR (pt.CheckInDT <= ps.StartDT AND pt.CheckOutDT > ps.EndDT) -- 已離場 + 當日在場
+					OR (pt.CheckInDT >= ps.StartDT AND pt.CheckInDT <= ps.EndDT) -- 已離場 + 當日入場
+						)
+					)
+			)
+			AND pt.RecStatus <> 'D'
+			AND (	  @pCompNo = 0
+					  OR pt.CompNo = @pCompNo
+				   )		   
+			AND
+			((   ISNULL(@sFDate, '') = ''
+					   OR ptr.PitDate >= @sFDate
+					)
+					AND (	  ISNULL(@sTDate, '') = ''
+						  OR ptr.PitDate <= @sTDate
+					)
+				   )
+	)
+	INSERT INTO #sPitTranWinLoss
+	(
+	    PitTranRID,
+	    CompNo,
+	    CageCodeIn,
+	    PitDate,
+	    PitYear,
+	    PitMonth,
+	    RollTranNo,
+	    CurrCode,
+	    FxRate,
+	    WinLoss
+	)
+	SELECT 
+        pr.PitTranRID,
+        pr.CompNo,
+        pr.CageCodeIn,
+        pr.PitDate,
+        pr.PitYear,
+        pr.PitMonth,
+        pr.RollTranNo,
+        pr.CurrCode,
+        pr.FxRate,
+        pr.WinLoss 
+	FROM cteTmpPitTranRoll pr 
+	WHERE pr.RowNum = 1
+
+	INSERT INTO #sPitTranCapitalList
+	(
+	    PitTranRID,
+	    CapitalAmt
+	)
+	SELECT 			
+		ptc.PitTranRID, 
+		SUM(ptc.Amt) AS CapitalAmt
+	FROM sunerp.dbo.PitTranCapital ptc
+	INNER JOIN #sPitTranWinLoss sptwl
+		ON sptwl.PitTranRID = ptc.PitTranRID
+	WHERE 
+		ptc.RecStatus = 'A'
+		AND ptc.RecType = 'CAPITAL'
+	GROUP BY 
+		ptc.PitTranRID
 
 	---2019-04-16 加數類Column 分返E, BE, BEX
-	--DECLARE @pChipType VARCHAR(1) = 'A'
 	SELECT tt.AdmissionID
 	INTO #TelebetTranAPlayBEX --取得開數 Agent wRatio =0, 有B數單爲偷食
 	FROM SUNERP.dbo.TelebetTran tt
 	INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti ON ttpti.AdmissionID = tt.AdmissionID AND ttpti.PlayType = 'BPLAY'
-	INNER JOIN dbo.eBPlayTran ebpt ON ebpt.wRefNo = ttpti.RefNo
-	INNER JOIN dbo.eBPlayTranAgent ebpta ON ebpta.wBPlayTranRID = ebpt.RowID AND ebpta.wAgentCodeIn = tt.AgentCodeIn
+	INNER JOIN RollsMary.dbo.eBPlayTran ebpt ON ebpt.wRefNo = ttpti.RefNo
+	INNER JOIN RollsMary.dbo.eBPlayTranAgent ebpta ON ebpta.wBPlayTranRID = ebpt.RowID AND ebpta.wAgentCodeIn = tt.AgentCodeIn
 	WHERE ebpta.wRatio = 0
 
 
 	;WITH 
 		ctePitTranSummary AS (
-			SELECT pt.RowID,(ISNULL(ptcla.LeaveAmt,0) - ISNULL(ptcca.CapitalAmt,0)) AS  WinLoss, ptr.Rolling,ptcca.CapitalAmt AS CapitalAmt
+			SELECT 
+				sptwl.PitTranRID, sptwl.PitDate, ISNULL(sptwl.WinLoss, 0) AS WinLoss, ptr.Rolling, sptcl.CapitalAmt AS CapitalAmt
+			FROM #sPitTranWinLoss sptwl WITH (NOLOCK)
+			LEFT JOIN SUNERP.dbo.PitTranRoll ptr 
+				ON ptr.PitTranRID = sptwl.PitTranRID 
+				AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
+			LEFT JOIN #sPitTranCapitalList sptcl 
+				ON sptcl.PitTranRID = sptwl.PitTranRID
+		)
+		    INSERT INTO #sCustWinLoss
+			SELECT pt.RowID AS wPitTranRID,
+			    CASE WHEN er.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL  THEN 'BEX' ELSE er.wShowType END AS wShowType, -- 2019-04-16 加數類Column 分返E, BE, BEX
+				pt.RollTranNo AS wRollTranNo,pt.RowID AS wCustRowID,ctepts.PitDate AS wDate,mc.wCName AS wCompName, 
+				'' AS wCustName,
+				ctepts.CapitalAmt AS wCapitalAmt,'' AS wCapitalRemark,'' AS wLeaveRemark,
+				pt.Remark AS wCustRemark,
+				pt.CheckInDT AS wStartTime,	er.wChipCode,pt.CheckOutDT AS wEndTime,pt.CurrCode AS wCurrCode,ctepts.WinLoss AS wWinLoss,pt.PlayType AS wPlayType,pt.RecStatus AS wStatus,er.wAgentCodeIn, er.wCardCode, ISNULL(er.wRefNoBPlay, '') AS wRefNoBPlay
 			FROM SUNERP.dbo.PitTran pt WITH (NOLOCK)
-			LEFT JOIN  SUNERP.dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-			LEFT JOIN  #tmpPitCapital ptcca  ON ptcca.PitTranRID = pt.RowID
-			LEFT JOIN  #tmpPitLeave ptcla  ON ptcla.PitTranRID = pt.RowID
-		), cteCustWinLoss AS ( 
-		SELECT 
-		CASE WHEN er.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL  THEN 'BEX' ELSE er.wShowType END AS wShowType, -- 2019-04-16 加數類Column 分返E, BE, BEX
-		pt.RollTranNo AS wRollTranNo,pt.RowID AS wCustRowID,pt.PitDate AS wDate,mc.wCName AS wCompName, --ISNULL(ma.wCName, ISNULL(ct.CustName,ISNULL(mcust.wTelbCustomerID,ptc.CustName))) AS wCustName,
-		--(CASE WHEN ptc.CustType IN ('OWNER','AUTH','BOSS') THEN ma.wCName WHEN ptc.CustType = 'CUST' THEN ct.CustName WHEN ptc.CustType  ='TELBCUST' THEN mcust.wTelbCustomerID ELSE ptc.CustName END) 
-		'' AS wCustName,
-		ctepts.CapitalAmt AS wCapitalAmt,'' AS wCapitalRemark,'' AS wLeaveRemark,--ct.CustRemark 
-		pt.Remark AS wCustRemark,
-		pt.CheckInDT AS wStartTime,	er.wChipCode,pt.CheckOutDT AS wEndTime,pt.CurrCode AS wCurrCode,ctepts.WinLoss AS wWinLoss,pt.PlayType AS wPlayType,pt.RecStatus AS wStatus,er.wAgentCodeIn, er.wCardCode, ISNULL(er.wRefNoBPlay, '') AS wRefNoBPlay
-		FROM SUNERP.dbo.PitTran pt WITH (NOLOCK)
-        INNER JOIN RollsMary.dbo.eRollTran er WITH (NOLOCK INDEX(PI_eRollTran01)) ON er.wTranNo = pt.RollTranNo
-		INNER JOIN RollsMary.dbo.mCompany mc WITH (NOLOCK) ON  mc.wCompNo = pt.CompNo 
-		--LEFT JOIN SUNERP.dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID
-		--LEFT JOIN SUNERP.dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
-		--LEFT JOIN SUNERP.dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
-		--LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
-		--LEFT JOIN RollsMary.dbo.mCustomer mcust ON  ptc.ReferRID = mc.RowID AND ptc.CustType  ='TELBCUST'	
-		LEFT JOIN ctePitTranSummary ctepts ON ctepts.RowID = pt.RowID
-		LEFT JOIN #TelebetTranAPlayBEX ttab ON er.wTelbSessionID = ttab.AdmissionID   --2019-04-16 加數類Column 分返E, BE, BEX
-		WHERE    
-			(@pCompNo = 0 OR pt.CompNo = @pCompNo)
-			AND pt.PitDate BETWEEN @sFDate AND @sTDate
-			AND mc.wLocationGrp = @pLocationGrp
-			AND (@pAgentCodeIn = '' OR er.wAgentCodeIn = @pAgentCodeIn)
-			--AND ((ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND pt.AgentType='AGENT') OR  pt.AgentType='GAMBLERS')
-		   AND(ISNULL(@pChipType, '') = '' 
-				   --不包括E城碼的Logic跟之前
-				   OR (er.wChipCode <> 'EC' AND ((@pChipType = 'A' AND ISNULL(er.wShowType,'') in ('','BX','E')) 
-				                                 OR (@pChipType = 'B' AND ISNULL(er.wShowType,'') in ('B','BG','BE'))))
-                   --E城碼的
-				   OR (er.wChipCode = 'EC' AND (
-						  --1.A數 E城碼 BE 包偷食
-						 (@pChipType = 'A' AND (ISNULL(er.wShowType,'') in ('','BX','E') OR (er.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL) )) OR
-						  --2.B數  E城碼  BE不包偷食
-						 (@pChipType = 'B' AND (ISNULL(er.wShowType,'') in ('B','BG') OR (er.wShowType = 'BE' AND ttab.AdmissionID IS  NULL))))
-					 )
-				)
-		),cteCapitalRemark AS (
-			SELECT * FROM sunerp.dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT wCustRowID AS RowID FROM cteCustWinLoss FOR XML PATH('XML'))AS XML) )		
+			INNER JOIN RollsMary.dbo.eRollTran er WITH (NOLOCK INDEX(PI_eRollTran01)) ON er.wTranNo = pt.RollTranNo
+			INNER JOIN RollsMary.dbo.mCompany mc WITH (NOLOCK) ON  mc.wCompNo = pt.CompNo 		
+			INNER JOIN ctePitTranSummary ctepts ON ctepts.PitTranRID = pt.RowID
+		    LEFT JOIN #TelebetTranAPlayBEX ttab ON er.wTelbSessionID = ttab.AdmissionID   --2019-04-16 加數類Column 分返E, BE, BEX
+
+			WHERE    
+				(@pCompNo = 0 OR pt.CompNo = @pCompNo)
+				AND pt.RecStatus <> 'D'
+				--AND pt.PitDate BETWEEN @sFDate AND @sTDate
+				AND mc.wLocationGrp = @pLocationGrp
+				AND (@pAgentCodeIn = '' OR er.wAgentCodeIn = @pAgentCodeIn)
+				AND (ISNULL(@pChipType,'') = '' OR
+						--1.A數 BE 包偷食
+						(@pChipType = 'A' AND (ISNULL(er.wShowType,'') in ('','BX','E') OR (er.wShowType = 'BE' AND ttab.AdmissionID IS NOT NULL) )) OR
+						--2.B數 BE不包偷食
+						(@pChipType = 'B' AND (ISNULL(er.wShowType,'') in ('B','BG') OR (er.wShowType = 'BE' AND ttab.AdmissionID IS  NULL) )))
+
+
+		--2019-04-18 turn速度
+		DECLARE @sCustWinLossXML AS XML	;
+
+		SELECT @sCustWinLossXML = CAST((SELECT DISTINCT wCustRowID AS RowID FROM #sCustWinLoss FOR XML PATH('XML'))AS XML);
+
+		;WITH cteCapitalRemark AS (
+			SELECT * FROM sunerp.dbo.fnGetPitTranCapitalDisplayListbyXml(@sCustWinLossXML)	--改爲先取XML,再Param In	
 		),cteWinLossResult AS (
-				SELECT
+				SELECT 
 				       ctecw.wShowType,
 					   ctecw.wRollTranNo,
 					   ctecw.wCustRowID,
@@ -231,20 +341,35 @@ SET NOCOUNT ON
 					   ctecw.wAgentCodeIn,
 					   ctecw.wCardCode,
 					   ctecw.wRefNoBPlay
-			    FROM cteCustWinLoss  ctecw
+			    FROM #sCustWinLoss  ctecw
 				LEFT JOIN cteCapitalRemark  cteRemark ON cteRemark.PitTranRID=ctecw.wCustRowID			
+		),cteRollingCentre AS (		
+			SELECT wl.wRollTranNo, rcd.wRefRid AS wIOURowID, rcd.wRefNo AS wIOURefNo FROM #sCustWinLoss wl
+			INNER JOIN RollsMary.dbo.eRollingCentreDtl rc
+			ON wl.wRollTranNo = rc.wRefNo
+			AND rc.wType = 'ROLLING'
+			INNER JOIN RollsMary.dbo.eRollingCentreDtl rcd
+			ON rc.wBatchGuid = rcd.wBatchGuid
+			AND rcd.wType = 'EIOU'
+			GROUP BY wl.wRollTranNo, rcd.wRefRid, rcd.wRefNo 		
+		),cteRollingCentreIOU AS (
+			SELECT rc.wRollTranNo AS wTranNo,e.RowID AS wIOURowID,ISNULL(e.wCheckOutDateTime,e.wCurDateTime) AS wIOUDateTime,rc.wIOURefNo,e.wTranType,e.wAmount,e.wTotSetAmt,
+				e.wFxRate,e.wAmountHKD,e.wTotSetAmtHKD 
+			FROM cteRollingCentre rc
+			INNER JOIN RollsMary.dbo.eIOUTran e WITH (NOLOCK INDEX(PI_TranRefNo))
+			 ON e.wRefNo = rc.wIOURefNo 
+			 AND e.wIsVoid != 'Y'
 		),
     cteTranInfo AS ( 
-		SELECT erd.wTranNo,e.RowID AS wIOURowID,ISNULL(e.wCheckOutDateTime,e.wCurDateTime) AS wIOUDateTime,rtdi.wIOURefNo,tcw.wRefNoBPlay,tcw.wChipCode,e.wTranType,e.wAmount,e.wTotSetAmt,
+		SELECT erd.wTranNo,e.RowID AS wIOURowID,ISNULL(e.wCheckOutDateTime,e.wCurDateTime) AS wIOUDateTime,erd.wIOURefNo,tcw.wChipCode,e.wTranType,e.wAmount,e.wTotSetAmt,
 				e.wFxRate,e.wAmountHKD,e.wTotSetAmtHKD
-		FROM cteCustWinLoss tcw
+		FROM #sCustWinLoss tcw
         INNER JOIN RollsMary.dbo.eRollTranDtl erd WITH (NOLOCK) ON erd.wTranNo = wRollTranNo
-		Left JOIN RollsMary.dbo.eRollTranDtlIOU rtdi WITH (NOLOCK) ON rtdi.wReferRID = erd.RowID
         LEFT JOIN RollsMary.dbo.eIOUTran e WITH (NOLOCK INDEX(PI_TranRefNo))
-			 ON e.wRefNo = rtdi.wIOURefNo 
+			 ON e.wRefNo = erd.wIOURefNo 
 			 AND e.wIsVoid != 'Y'
 		WHERE erd.wSetType = 'KEY'
-		GROUP BY erd.wTranNo,e.RowID,ISNULL(e.wCheckOutDateTime,e.wCurDateTime),erd.wIOURefNo,tcw.wRefNoBPlay,tcw.wChipCode,e.wTranType,e.wAmount,e.wTotSetAmt,
+		GROUP BY erd.wTranNo,e.RowID,ISNULL(e.wCheckOutDateTime,e.wCurDateTime),erd.wIOURefNo,tcw.wChipCode,e.wTranType,e.wAmount,e.wTotSetAmt,
 				e.wFxRate,e.wAmountHKD,e.wTotSetAmtHKD
 	)
     SELECT  
@@ -257,13 +382,25 @@ SET NOCOUNT ON
 		REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(cte.wLeaveRemark, CHAR(13) + CHAR(10), ''), CHAR(61), ''),CHAR(45), ''),CHAR(32), ''), CHAR(9), ''),CHAR(10), ''), CHAR(13), '') AS wLeaveRemark ,
         REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(cte.wCustRemark,CHAR(13) + CHAR(10), ''),CHAR(61), ''),CHAR(45), ''),CHAR(32), ''), CHAR(9), ''),CHAR(10), ''), CHAR(13), '') AS wCustRemark ,
         cte.wStartTime,cte.wEndTime,cte.wCurrCode,cte.wWinLoss,cte.wPlayType,cte.wStatus,
-		ISNULL(cte2.wRefNoBPlay, cte.wRefNoBPlay) AS wRefNoBPlay,
-		cte.wChipCode,cte.wShowType,cte2.wIOURowID,cte2.wIOUDateTime,cte2.wIOURefNo,cte2.wTranType,cte2.wAmount,cte2.wTotSetAmt,cte2.wFxRate,cte2.wAmountHKD,cte2.wTotSetAmtHKD,
+		cte.wRefNoBPlay AS wRefNoBPlay,
+		cte.wChipCode,
+		cte.wShowType,
+		ISNULL(cte2.wIOURowID,cte3.wIOURowID) AS wIOURowID,
+		ISNULL(cte2.wIOUDateTime,cte3.wIOUDateTime) AS wIOUDateTime,
+		ISNULL(cte2.wIOURefNo,cte3.wIOURefNo) AS wIOURefNo,
+		ISNULL(cte2.wTranType,cte3.wTranType) AS wTranType,
+		ISNULL(cte2.wAmount,cte3.wAmount) AS wAmount,
+		ISNULL(cte2.wTotSetAmt,cte3.wTotSetAmt) AS wTotSetAmt,
+		ISNULL(cte2.wFxRate,cte3.wFxRate) AS wFxRate,
+		ISNULL(cte2.wAmountHKD,cte3.wAmountHKD) AS wAmountHKD,
+		ISNULL(cte2.wTotSetAmtHKD,cte3.wTotSetAmtHKD) AS wTotSetAmtHKD ,
 		m.wAgentCode,cte.wCardCode,m.wCName AS wAgentName	
 	FROM cteWinLossResult cte
     INNER JOIN RollsMary.dbo.mAgent m WITH (NOLOCK) ON m.wAgentCodeIn = cte.wAgentCodeIn
 	LEFT JOIN 
 		cteTranInfo cte2 ON cte2.wTranNo = cte.wRollTranNo 
+	LEFT JOIN
+		cteRollingCentreIOU cte3 ON cte3.wTranNo = cte.wRollTranNo
 	
 	--;WITH cteCustWinLoss AS ( 
 	--	SELECT ec.wRollTranNo,ec.RowID AS wCustRowID,ec.wDate,mc.wCName,ec.wCustName,ec.wCapitalAmt,ec.wCapitalRemark,ec.wLeaveRemark,ec.wCustRemark,ec.wStartTime,
@@ -323,16 +460,17 @@ SET NOCOUNT ON
 	--	cteTranInfoRollHdr  cteRoll ON  cteRoll.wTranNo = cte.wRollTranNo 
 			--WHERE wWinLoss = -580000 AND wRollTranNo = '1000276820'
 
-		IF OBJECT_ID('tempdb..#tmpPitTranRowID') IS NOT NULL 
-			DROP TABLE #tmpPitTranRowID
-		IF OBJECT_ID('tempdb..#tmpPitCapital') IS NOT NULL 
-			DROP TABLE #tmpPitCapital
-		IF OBJECT_ID('tempdb..#tmpPitLeave') IS NOT NULL 
-			DROP TABLE #tmpPitLeave
-		IF OBJECT_ID('tempdb..#TelebetTranAPlayBEX')  IS NOT NULL
-			DROP TABLE  #TelebetTranAPlayBEX
+	IF OBJECT_ID('tempdb..#sPitTranWinLoss') IS NOT NULL 
+		DROP TABLE #sPitTranWinLoss
 
+	IF OBJECT_ID('tempdb..#sPitTranCapitalList') IS NOT NULL 
+		DROP TABLE #sPitTranCapitalList
+	IF OBJECT_ID('tempdb..#TelebetTranAPlayBEX')  IS NOT NULL
+		DROP TABLE  #TelebetTranAPlayBEX
+    IF OBJECT_ID('tempdb..#sCustWinLoss')  IS NOT NULL
+		DROP TABLE  #sCustWinLoss
 END
+
 
 
 

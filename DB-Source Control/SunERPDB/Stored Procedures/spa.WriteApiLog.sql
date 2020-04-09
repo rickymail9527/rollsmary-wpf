@@ -63,30 +63,7 @@ BEGIN
 		@sQueryType AS VARCHAR(20),
 		@sPriority AS INT = 5
 
-	DECLARE @sRtnCodeLog INT,
-	        @sErrMessageLog NVARCHAR(4000)
-
 	--RollsMary.Queue https://redmine.acsdev.net/issues/11784
-	IF @pApiName IN ('sms','SMS_MTHINT','sms_internal','sms_sunpeople','sms_sunsms','SMS_SUN_MTHINT','SMS_SC','AgentStatusChangeSMS','OpTeleBetMonitoringSMSToOpsMan') BEGIN
-		IF (SELECT TOP 1 wValue FROM Rollsmary.dbo.mSysTable WHERE wItemCode = 'ON_TELB') = 'Y' BEGIN
-				IF @pPostData LIKE N'%太陽城%' OR @pPostData LIKE N'%SUNCITY%'
-						OR  @pPostData LIKE N'%聯盟E城%' OR @pPostData LIKE N'%E-city%'
-						OR  @pPostData LIKE N'%好E投%' OR @pPostData LIKE N'%Easybet%'
-						OR  @pPostData LIKE N'SCM%' OR @pPostData LIKE '%Scm888.com%' BEGIN
-							SET @pQueryStr = '';
-							EXEC spa.WriteErrorLog 99, 99,'DB','SMS', 'spa.WriteApiLog', @pPostData, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
-				END
-			END ELSE BEGIN
-				IF @pPostData LIKE N'%環球貴賓會%' OR @pPostData LIKE N'%Universal Group%'
-					OR  @pPostData LIKE N'%環球E城%' OR @pPostData LIKE N'UE%'
-					OR  @pPostData LIKE N'%好運來%' OR @pPostData LIKE N'%Simplybet%'
-					OR  @pPostData LIKE N'%Easywin%' OR @pPostData LIKE '%ue-888.com%' BEGIN
-						SET @pQueryStr = '';
-						EXEC spa.WriteErrorLog 99, 99,'DB','SMS', 'spa.WriteApiLog', @pPostData, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
-				END
-			END
-	END
-
 	IF @pApiName = 'sms' BEGIN
 		SET @sQueryType = 'SMS_UO';
 		SET @sPriority = 4;

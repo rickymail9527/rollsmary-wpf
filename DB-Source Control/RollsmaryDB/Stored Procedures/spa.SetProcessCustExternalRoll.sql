@@ -33,8 +33,8 @@ CREATE PROCEDURE [spa].[SetProcessCustExternalRoll]
 )
 AS
 BEGIN
-	SET NOCOUNT ON;
 	RETURN;
+	SET NOCOUNT ON;
 	DECLARE
         @sThisTableName			VARCHAR(50) = 'eCustExternalRoll', -- For RowID
     	@sBeginTranCount		INT = 0,

@@ -7,7 +7,7 @@ CREATE PROCEDURE [spq].[GetCreditControlAssess_ByAgentCodeIn]
 	/*		
 		版面: 信貸 - 聯絡紀錄 - 評估及意見
 
-		exec spq.GetCreditControlAssess_ByAgentCodeIn '1000040033', '', 1, 20
+		exec spq.GetCreditControlAssess_ByAgentCodeIn '1000040033', '',  1, 20
 
 	*/
 	@pAgentCodeIn			VARCHAR(14), -- necessary

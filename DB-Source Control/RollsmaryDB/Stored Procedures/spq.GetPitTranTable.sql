@@ -13,9 +13,6 @@ CREATE PROCEDURE [spq].[GetPitTranTable]
 AS
 BEGIN
 
-DECLARE
-	@sCompNo INT = @pCompNo,
-	@sCageCodeIn VARCHAR(14) = @pCageCodeIn
 	/*
 	DECLARE @sResult TABLE (
 		RowID			BIGINT, 
@@ -48,11 +45,10 @@ DECLARE
 	LEFT JOIN mCompany c 
 		ON c.wCompNo = t.wCompNo 
 	WHERE 
-		(ISNULL(@sCompNo, 0) = 0 OR t.wCompNo = @sCompNo)
-		AND (ISNULL(@sCageCodeIn,'') = '' OR t.wCageCodeIn = @sCageCodeIn)
+		(ISNULL(@pCompNo, 0) = 0 OR t.wCompNo = @pCompNo)
+		AND (ISNULL(@pCageCodeIn,'') = '' OR t.wCageCodeIn = @pCageCodeIn)
 		AND t.wStatus = 'O'
 END
-
 
 
 GO

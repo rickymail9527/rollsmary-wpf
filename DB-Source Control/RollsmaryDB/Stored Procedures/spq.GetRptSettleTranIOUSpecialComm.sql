@@ -161,7 +161,7 @@ BEGIN
 			INNER JOIN mAgent ag  with (nolock) on ag.wAgentCodeIn = estig.wAgentCodeIn 
 			INNER JOIN mAgent dn  with (nolock) on dn.wAgentCodeIn = estig.wDnAgentCodeIn 
 			WHERE 
-				iou.wTranType IN ('SO','IO','CIO','PO');
+				iou.wTranType IN ('SO','IO','CIO');
 				
   END	
   ELSE	
@@ -246,7 +246,7 @@ BEGIN
 			INNER JOIN mAgent ag  with (nolock) on ag.wAgentCodeIn = estig.wAgentCodeIn 
 			INNER JOIN mAgent dn  with (nolock) on dn.wAgentCodeIn = estig.wDnAgentCodeIn 
 			WHERE 
-				iou.wTranType IN ('SO','IO','CIO','PO');
+				iou.wTranType IN ('SO','IO','CIO');
 
   END
   	--wOrder INT,--1.上月保留/2.本月應得/3.本月保留/4.本月過期

@@ -2,6 +2,9 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
+
 CREATE PROCEDURE [apiGet].[OP_GetRollTranDtlByOperateTranDtlRID](
 /*
 	版面:	營運管理Dtl

@@ -2,15 +2,15 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spq].[GetBPlaySet]
-/*
-    版面：B數->B數佣金設定
-	2020-01-03 OP#35022,加wYearMth字段，按週期設定
 
-	EXEC [spq].[GetBPlaySet] 10,'202001'
-*/
-	@pCompNo INT,
-	@pYearMth VARCHAR(6)
+-- =============================================
+-- Author:		<Author,,Name>
+-- Create date: <Create Date,,>
+-- Description:	<Description,,>
+-- =============================================
+CREATE PROCEDURE [spq].[GetBPlaySet]
+	@pCompNo INT
+
 AS
 BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
@@ -19,7 +19,6 @@ BEGIN
 
 	SELECT bps.RowID
 		,bps.wCompNo
-		,bps.wYearMth
 		,bps.wPlayType
 		,bps.wCapitalType
 		,bps.wCustType
@@ -45,7 +44,6 @@ BEGIN
 		ON bps.wUpdBy = mu.RowID
 	where bps.wExpireDate IS NULL 
 	and bps.wCompNo = @pCompNo
-	AND bps.wYearMth = @pYearMth
 
 
 END
