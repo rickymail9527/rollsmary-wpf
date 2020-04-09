@@ -1682,6 +1682,10 @@ namespace RollsMary.Data.Infos {
                 case "RCUSTBLACKLISTTRANLOGRPT":
                     _rpt = new ExRptBlackListTranLog(__valCollect);
                     break;
+                //2020-02-19 OP#36299 FEATURE 黑名單管理優化 黑名單報表
+                case "rBlackListReport":
+                    _rpt = new ExRptBlackListReport(__valCollect);
+                    break;
                 #endregion
 
                 default:

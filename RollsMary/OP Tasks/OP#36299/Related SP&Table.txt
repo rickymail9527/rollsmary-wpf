@@ -1,0 +1,14 @@
+SP:
+SUNERP.[spq].[GetRptBlackListByFilter]
+SUNERP.[spq].[GetBlackListList]
+
+TABLE:
+UPDATE bl SET bl.UpdBy = 1000000000 FROM SUNERP.dbo.BlackList AS bl WHERE bl.UpdBy = 0
+
+IF NOT EXISTS (SELECT * FROM  dbo.mFunction WHERE wFunctionCd='BLACKLISTLST' AND wActionType= 'EXPORT')BEGIN
+INSERT INTO dbo.mFunction
+( wFunctionCd, wParentCd,wNamespace,wActionType, wStatus,wDllName,wSort,wChkStaffCard,wChkActionCode, wChkAuthStaffCard,wChkAuthActionCode,wChkIVR, wIsKeepLog, wReqAgentLock,wDesc
+)VALUES
+( 'BLACKLISTLST', 'AGENT', 'RollsMary.Agent.View.BlackListLstView', 'EXPORT', 'A', 'RollsMary.Agent.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' )
+END 
+
