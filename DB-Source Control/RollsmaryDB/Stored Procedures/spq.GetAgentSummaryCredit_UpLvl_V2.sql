@@ -909,7 +909,7 @@ BEGIN
 			FROM #tmpAgentLvl_ASCV2 al
 				INNER JOIN dbo.eIOUTran eit WITH (NOLOCK) ON al.wAgentCodeIn = eit.wAgentCodeIn
 			Where eit.wStatus = 'O'
-				AND eit.wTranType IN ('CIO','IO','SO','PO')
+				AND eit.wTranType IN ('CIO','IO','SO')
 				AND eit.wMaxIOUHoldAmt > 0
 
 		UNION ALL
@@ -3532,4 +3532,6 @@ END
 
 
 
+GO
+GRANT EXECUTE ON  [spq].[GetAgentSummaryCredit_UpLvl_V2] TO [ITUserSU]
 GO

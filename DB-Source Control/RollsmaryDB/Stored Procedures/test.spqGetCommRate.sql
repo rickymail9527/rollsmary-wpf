@@ -196,9 +196,9 @@ BEGIN
 			Insert into #sAgentList_Fn
 				Select rd.wCompNo, t.wAgentCodeIn, rr.wRollTypeCode
 					From TmpSettleItemSetLevel v
-						inner Join dbo.eRollTranDtl rd on rd.wAgentCodeIn = v.wAgentCodeIn						
-						inner Join dbo.eRollTran t on t.wTranNo = rd.wTranNo
-						inner Join dbo.eRollTranDtlRatio rr on rr.wReferRID = rd.RowID 
+						inner Join eRollTranDtl rd on rd.wAgentCodeIn = v.wAgentCodeIn						
+						inner Join eRollTran t on t.wTranNo = rd.wTranNo
+						inner Join eRollTranDtlRatio rr on rr.wReferRID = rd.RowID 
 						--Left Join #sIOUBonus b on b.wRollTranNo = t.wTranNo	
 					Where rd.wYear + rd.wMonth = @pYearMth 
 							AND ((rr.wRollRatio !=0 AND ISNULL(t.wShowType,'') in (''))
@@ -206,6 +206,7 @@ BEGIN
 					Group by rd.wCompNo, t.wAgentCodeIn, rr.wRollTypeCode  --, b.wRid Having (SUM(rr.wRollRatio)<>0 or b.wRid is not null)					
 		END
 	END
+
 --select * from #sIOUBonus
 --select * from #sAgentList_Fn;return;
     --------------------------------------------------------------------------------------
@@ -312,8 +313,16 @@ BEGIN
 			wIntroDrinkRate01=0, wIntroDrinkRate02=0
 		Where wStatus='O'
     END
-    
-	
+	ELSE
+	BEGIN
+		Update #sSettleItemSet_Fn Set 
+			wCompCommRate=0, 
+			wCommRate01=0, wCommRate02=0, wCommRate03=0, wCommRate04=0, wCommRate05=0, wCommRate06=0, wCommRate07=0, wCommRate08=0, wCommRate09=0, wCommRate10=0,   
+			wIntroCommRate01=0, wIntroCommRate02=0
+		Where wStatus='O'
+	END
+
+select 'AA', * from #sSettleItemSet_Fn    
 	------------------------------------------------------------------------------------------------------
 	-- Level 0
 	Insert into #sRateList_Fn
@@ -368,6 +377,7 @@ BEGIN
 		select wCompNo, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wIntroducerCodeIn02, isnull(wIntroCommRate02,0)/@sBase, isnull(wIntroDrinkRate02,0)/@sBase
 			From #sSettleItemSet_Fn Where wIntroducerCodeIn02 != '' --And (wIntroCommRate02 <> 0  or wIntroDrinkRate02 <>0)
 	---
+Select 'AB', * From #sRateList_Fn
 	------------------------------------------------------------------------------------------------------
 	-- Update #sRateList_Fn set wCommRate = (isnull(wCommRate,0)/@sBase), wDrinkRate = (isnull(wDrinkRate,0)/@sBase)
 	IF (@pDnAgentCodeIn != '') BEGIN
@@ -377,16 +387,17 @@ BEGIN
 		Delete #sRateList_Fn Where wLvlAgentCodeIn != @pAgentCodeIn
 	END	
 	---	
+Select 'AC', * From #sRateList_Fn
 	
 	UPDATE fn SET 
 	wPlayType = '',
 	wChipCode = '',
 	wCurrCode = CASE WHEN wLocationGrp = 'mac01' THEN fn.wCurrCode ELSE '' END
 	FROM #sRateList_Fn fn INNER JOIN dbo.mCompany mc ON fn.wCompNo = mc.wCompNo
-	WHERE wLocationGrp NOT IN ('philip01','philip02')
+	WHERE wLocationGrp NOT IN ('philip01','philip02','viet01')
 
 	DELETE
-	FROM #sRateList_Fn  WHERE wCompNo IN (SELECT wCompNo FROM  dbo.mCompany WHERE wLocationGrp IN ('philip01','philip02'))
+	FROM #sRateList_Fn  WHERE wCompNo IN (SELECT wCompNo FROM  dbo.mCompany WHERE wLocationGrp IN ('philip01','philip02','viet01'))
 	AND ISNULL(wPlayType,'') = ''
 	--WHERE wLocationGrp = 'mac01'
 

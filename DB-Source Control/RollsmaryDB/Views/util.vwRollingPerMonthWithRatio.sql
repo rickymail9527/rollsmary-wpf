@@ -17,5 +17,4 @@ SELECT
   [util].[vwRollingPerMonth] b ON dbo.fnAddYearMth(a.wYearMth, -1) = b.wYearMth
   left join 
   [util].[vwRollingPerMonth] c ON dbo.fnAddYearMth(a.wYearMth, -12) = c.wYearMth
-
 GO

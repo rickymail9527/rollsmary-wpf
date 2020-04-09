@@ -143,3 +143,5 @@ BEGIN
 
 END
 GO
+GRANT EXECUTE ON  [apiGet].[UO_GetCurrencyRate] TO [ITUserSU]
+GO

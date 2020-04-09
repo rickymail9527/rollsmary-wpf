@@ -26,17 +26,17 @@ CREATE TABLE [dbo].[eRollingCentreDtl]
 [wTotSetAmt_Org] [numeric] (18, 4) NULL CONSTRAINT [DF_eRollingCentreDtl_wTotSetAmt_Org] DEFAULT ((0)),
 [wRollingXML] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollingCentreDtl_wRollingXML] DEFAULT (''),
 [wTransferXML] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollingCentreDtl_wTransferXML] DEFAULT ('')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eRollingCentreDtl] ADD CONSTRAINT [PK_eRollingCentreDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eRollingCentreDtl] ADD CONSTRAINT [PK_eRollingCentreDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eRollingCentreDtl01] ON [dbo].[eRollingCentreDtl] ([wBatchGuid], [wType], [wStatus]) INCLUDE ([wAmount], [wGuid], [wRefNo], [wRefRid], [wSourceType], [wTranType]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eRollingCentreDtl01] ON [dbo].[eRollingCentreDtl] ([wBatchGuid], [wType], [wStatus]) INCLUDE ([wAmount], [wGuid], [wRefNo], [wRefRid], [wSourceType], [wTranType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollingCentreDtl05] ON [dbo].[eRollingCentreDtl] ([wCompNo], [wType], [wStatus]) INCLUDE ([wCageCodeIn], [wRefNo]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollingCentreDtl04] ON [dbo].[eRollingCentreDtl] ([wCurDateTime]) INCLUDE ([wBatchGuid], [wRefNo], [wType]) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eRollingCentreDtl02] ON [dbo].[eRollingCentreDtl] ([wGuid], [wStatus]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eRollingCentreDtl02] ON [dbo].[eRollingCentreDtl] ([wGuid], [wStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollingCentreDtl03] ON [dbo].[eRollingCentreDtl] ([wRefNo], [wType]) INCLUDE ([wBatchGuid]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

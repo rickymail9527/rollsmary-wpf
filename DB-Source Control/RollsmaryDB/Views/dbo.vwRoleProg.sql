@@ -6,7 +6,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwRoleProg]
+CREATE View [dbo].[vwRoleProg]
 AS
 SELECT	COALESCE(src.wCompNo, '') AS wCompNo, COALESCE(src.wCageCodeIn, '') AS wCageCodeIn,
 		COALESCE(src.wSort, '') AS wSort, (space(3 * (len(wSort)-2))+ wCTitle) as wCTitleSort,	
@@ -27,7 +27,5 @@ SELECT	COALESCE(src.wCompNo, '') AS wCompNo, COALESCE(src.wCageCodeIn, '') AS wC
         FROM dbo.mRole r
         RIGHT JOIN dbo.mProg p ON 1 = 1) AS src
     ON rp.wRoleRid = src.wRoleRid AND rp.wProgCd = src.wProgCd
-
-
 
 GO

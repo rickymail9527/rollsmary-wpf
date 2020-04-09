@@ -47,40 +47,7 @@ BEGIN
 	AND ecs.wDate BETWEEN msp.wStartDateTime AND msp.wEndDateTime
 	WHERE ecs.wCompNo = 95 AND ecs.wComplete = 0
 
-	SET @pYearMth = CASE WHEN ISNULL(@pYearMth,'') = '' THEN @sSettleYear + @sSettleMth ELSE @pYearMth END
-
-	DECLARE @sYear VARCHAR(4)
-	DECLARE @sMonth VARCHAR(2)
-
-	SELECT @sYear = LEFT(@pYearMth ,4)
-	SELECT @sMonth = RIGHT(@pYearMth, 2)
-
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
-	
-		DECLARE @sTable VARCHAR(50),
-				@sDateTime VARCHAR(20),
-				@sUseArchExpTran VARCHAR(1),
-				@sUseArchSettleTran VARCHAR(1),
-				@sUseArchRollTran VARCHAR(1);
-
-		SET @sTable = 'eExpTran';
-		SET @sDateTime = @sSettleStartDateTime;
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                    @pDateTime = @sDateTime,	 -- varchar(20)
-							@pUseArch = @sUseArchExpTran OUTPUT;	--varchar(1)
-
-		SET @sTable = 'eSettleTran';
-		SET @sDateTime = @sSettleStartDateTime;
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                    @pDateTime = @sDateTime,	 -- varchar(20)
-							@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
-
-		SET @sTable = 'eRollTran';
-		SET @sDateTime = CONCAT(@pYearMth, '01');
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
+	SET @pYearMth = CASE WHEN ISNULL(@pYearMth,'') = '' THEN @sSettleYear + @sSettleMth ELSE @pYearMth END 
 
 	IF (@pCheckDnLv = 'Y')
 	BEGIN
@@ -90,7 +57,7 @@ BEGIN
 			,a.wCName, vs.wLvlAgentCodeIn
 		FROM
 			dbo.fnGetLevelListWithFilter(null, @pYearMth, 'N', 'N','',@pAgentCodeIn,0,'N') vs 
-			inner join dbo.mAgent a on a.wAgentCodeIn = vs.wAgentCodeIn
+			inner join mAgent a on a.wAgentCodeIn = vs.wAgentCodeIn
 	END
 	ELSE 
 	BEGIN
@@ -99,131 +66,111 @@ BEGIN
 			a.wAgentCodeIn, (CASE WHEN isnull(a.wAgentCode_Old,'')='' THEN a.wAgentCode ELSE a.wAgentCode_Old END)
 			,a.wCName, a.wUpLvlAgentCodeIn
 		FROM 
-			dbo.mAgent a
+			mAgent a
 		Where a.wAgentCodeIn = @pAgentCodeIn
 	END
 	--Select * from #sTmpLevelList; goto spReturn;
 	------------------------------------------------	
 	-- IOU
-	;WITH cteAllIOUTran AS (
-	   SELECT wCurrCode, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wStatus FROM dbo.eIOUTran AS eit
-	   UNION ALL
-	   SELECT wCurrCode, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wStatus FROM arch.vwIOUTran AS vit
-	)
 	Insert into #sAgentRec	
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, 'IOU' as wType, i.wCurrCode, isnull(sum(i.wAmount - i.wTotSetAmt),0)/@sBase, 'Y' as wCanMove
-			from cteAllIOUTran i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, 'IOU' as wType, wCurrCode, isnull(sum(wAmount - wTotSetAmt),0)/@sBase, 'Y' as wCanMove
+			from eIOUTran i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
-			Where i.wTranType In ('IO','SO','CIO','PO') And i.wStatus='O'
-		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
+			Where i.wTranType In ('IO','SO','CIO') And i.wStatus='O'
+		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, wCurrCode
 
 	-- 營運U
-	;WITH cteAllSpecialIOUTran AS (
-	   SELECT wCurrCode, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wStatus, wType FROM dbo.eSpecialIOUTran AS esit
-	   UNION ALL
-	   SELECT wCurrCode, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wStatus, wType FROM arch.vwSpecialIOUTran AS vsit
-	)
 	Insert into #sAgentRec	
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'營運U' as wType, i.wCurrCode, isnull(sum(i.wAmount - i.wTotSetAmt),0)/@sBase, 'Y' as wCanMove
-			from cteAllSpecialIOUTran i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'營運U' as wType, wCurrCode, isnull(sum(wAmount - wTotSetAmt),0)/@sBase, 'Y' as wCanMove
+			from eSpecialIOUTran i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wType='Y' And i.wTranType In ('IO','SO','CIO','TSO') And i.wStatus='O'
-		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
+		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, wCurrCode
 
 	-- 海外U
-	;WITH cteAllSpecialIOUTran AS (
-	   SELECT wCurrCode, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wStatus, wType FROM dbo.eSpecialIOUTran AS esit
-	   UNION ALL
-	   SELECT wCurrCode, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wStatus, wType FROM arch.vwSpecialIOUTran AS vsit
-	)
 	Insert into #sAgentRec	
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'海外U' as wType, i.wCurrCode, isnull(sum(i.wAmount - i.wTotSetAmt),0)/@sBase, 'Y' as wCanMove
-			from cteAllSpecialIOUTran i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'海外U' as wType, wCurrCode, isnull(sum(wAmount - wTotSetAmt),0)/@sBase, 'Y' as wCanMove
+			from eSpecialIOUTran i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wType='F' And i.wTranType In ('IO','SO','CIO','TSO') And i.wStatus='O'
-		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
+		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, wCurrCode
 
 	-- 存卡
 	Insert into #sAgentRec	
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'存卡' as wType, i.wCurrCode, isnull(sum(i.wStoreCashChip),0)/@sBase, 'N' as wCanMove
-			from dbo.mAgentBal i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'存卡' as wType, i.wCurrCode, isnull(sum(wStoreCashChip),0)/@sBase, 'N' as wCanMove
+			from mAgentBal i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wStoreCashChip<>0
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
 
 	-- 月息單
 	Insert into #sAgentRec	
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'月息單' as wType, i.wCurrCode, isnull(sum(i.wMthInterestAmt),0)/@sBase, 'Y' as wCanMove
-			from dbo.mAgentBal i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'月息單' as wType, i.wCurrCode, isnull(sum(wMthInterestAmt),0)/@sBase, 'Y' as wCanMove
+			from mAgentBal i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wMthInterestAmt<>0
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
 
 	-- 股本
 	Insert into #sAgentRec	
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'股本' as wType, i.wCurrCode, isnull(sum(i.wCapitalAmt),0)/@sBase, 'N' as wCanMove
-			from dbo.mAgentBal i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'股本' as wType, i.wCurrCode, isnull(sum(wCapitalAmt),0)/@sBase, 'N' as wCanMove
+			from mAgentBal i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wCapitalAmt<>0
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
 
 	-- 凍M卡
 	Insert into #sAgentRec	
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'凍M卡' as wType, i.wCurrCode, isnull(sum(i.wFreezeAmt),0)/@sBase, 'Y' as wCanMove
-			from dbo.mAgentBal i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'凍M卡' as wType, i.wCurrCode, isnull(sum(wFreezeAmt),0)/@sBase, 'Y' as wCanMove
+			from mAgentBal i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wFreezeAmt<>0
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
 
 	-- 食貨卡
 	Insert into #sAgentRec	
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'食貨卡' as wType, i.wCurrCode, isnull(sum(i.wYellowAmt),0)/@sBase, 'N' as wCanMove
-			from dbo.mAgentBal i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'食貨卡' as wType, i.wCurrCode, isnull(sum(wYellowAmt),0)/@sBase, 'N' as wCanMove
+			from mAgentBal i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wYellowAmt<>0
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
 
 	-- 營運卡
 	Insert into #sAgentRec	
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'營運卡' as wType, i.wCurrCode, isnull(sum(i.wOperateAmt),0)/@sBase, 'N' as wCanMove
-			from dbo.mAgentBal i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'營運卡' as wType, i.wCurrCode, isnull(sum(wOperateAmt),0)/@sBase, 'N' as wCanMove
+			from mAgentBal i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wOperateAmt<>0
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
 
 	-- 凍結存款單
 	Insert into #sAgentRec	
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'凍結存款單' as wType, i.wCurrCode, isnull(sum(i.wHoldChipAmt),0)/@sBase, 'N' as wCanMove
-			from dbo.mAgentBal i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'凍結存款單' as wType, i.wCurrCode, isnull(sum(wHoldChipAmt),0)/@sBase, 'N' as wCanMove
+			from mAgentBal i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wHoldChipAmt<>0
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
 
 	-- 團M存款
 	Insert into #sAgentRec	
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'團M存款' as wType, i.wCurrCode, isnull(sum(i.wGroupMarkerAmt),0)/@sBase, 'N' as wCanMove
-			from dbo.mAgentBal i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'團M存款' as wType, i.wCurrCode, isnull(sum(wGroupMarkerAmt),0)/@sBase, 'N' as wCanMove
+			from mAgentBal i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wHoldChipAmt<>0
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
 
 	-- 海外股本
 	Insert into #sAgentRec	
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'海外股本' as wType, i.wCurrCode, isnull(sum(i.wForeignCapitalAmt),0)/@sBase, 'N' as wCanMove
-			from dbo.mAgentBal i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'海外股本' as wType, i.wCurrCode, isnull(sum(wForeignCapitalAmt),0)/@sBase, 'N' as wCanMove
+			from mAgentBal i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wForeignCapitalAmt<>0
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
 
 	-- 存單
-	;WITH cteAllChipTran AS (
-	   SELECT wCurrCode, wCashChip, wTotSetAmt_Cash, wAgentCodeIn, wType, wTranType, wStatus FROM dbo.eChipTran AS ect
-	   UNION ALL
-	   SELECT wCurrCode, wCashChip, wTotSetAmt_Cash, wAgentCodeIn, wType, wTranType, wStatus FROM arch.vwChipTran AS vct
-	)
 	Insert into #sAgentRec	
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'存單' as wType, i.wCurrCode, isnull(sum(i.wCashChip - i.wTotSetAmt_Cash),0)/@sBase, 'Y' as wCanMove
-			from cteAllChipTran i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'存單' as wType, i.wCurrCode, isnull(sum(wCashChip - wTotSetAmt_Cash),0)/@sBase, 'Y' as wCanMove
+			from eChipTran i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wType='I' And i.wTranType='CS' And i.wStatus='O'
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
@@ -232,12 +179,12 @@ BEGIN
 	;WITH cteAllRollTran AS (
 		  SELECT ert.wAgentCodeIn, ert.wTranNo, ert.wCurrCode FROM dbo.eRollTran AS ert
 		  UNION ALL
-		  SELECT vrt.wAgentCodeIn, vrt.wTranNo, vrt.wCurrCode FROM arch.vwRollTran AS vrt WHERE @sUseArchRollTran = 'Y'
+		  SELECT vrt.wAgentCodeIn, vrt.wTranNo, vrt.wCurrCode FROM arch.vwRollTran AS vrt
 		),
 		cteAllRollTranDtl AS (
 		  SELECT ertd.wTranNo, ertd.wRolling, ertd.wYear, ertd.wMonth FROM dbo.eRollTranDtl AS ertd WHERE ertd.wYear + ertd.wMonth = @pYearMth
 		  UNION ALL
-		  SELECT vrtd.wTranNo, vrtd.wRolling, vrtd.wYear, vrtd.wMonth FROM arch.vwRollTranDtl AS vrtd WHERE @sUseArchRollTran = 'Y' AND vrtd.wYear = @sYear AND vrtd.wMonth = @sMonth
+		  SELECT vrtd.wTranNo, vrtd.wRolling, vrtd.wYear, vrtd.wMonth FROM arch.vwRollTranDtl AS vrtd WHERE vrtd.wYear + vrtd.wMonth = @pYearMth
 	)
 	Insert into #sAgentRec	
 		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'轉碼' as wType, rt.wCurrCode, isnull(sum(rd.wRolling),0)/@sBase, 'Y' as wCanMove
@@ -248,17 +195,10 @@ BEGIN
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, rt.wCurrCode
 		HAVING isnull(sum(rd.wRolling),0) <> 0 
 	
-	--SELECT @sUseArch = dbo.fnGetUseArch(@sSettleStartDateTime)
-
 	-- 消費
-	;WITH cteAllExpTran AS (
-	   SELECT wCurCode, wAmount, wAgentCodeIn, wExpGroup, wCurDateTime FROM dbo.eExpTran AS eet
-	   UNION ALL
-	   SELECT wCurCode, wAmount, wAgentCodeIn, wExpGroup, wCurDateTime FROM arch.vwExpTran WHERE @sUseArchExpTran = 'Y'
-	)
 	Insert into #sAgentRec	
 		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'消費' as wType, i.wCurCode, isnull(sum(i.wAmount),0)/@sBase, 'Y' as wCanMove
-			from cteAllExpTran i
+			from eExpTran i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wExpGroup != 'UO' 
 			AND i.wCurDateTime BETWEEN @sSettleStartDateTime AND @sSettleEndDateTime
@@ -266,71 +206,44 @@ BEGIN
 		Having isnull(sum(i.wAmount),0)<>0
 
 	-- 卡消費
-	;WITH cteAllExpTran AS (
-	   SELECT wCurCode, wAmount, wAgentCodeIn, wExpGroup, wCurDateTime FROM dbo.eExpTran AS eet
-	   UNION ALL
-	   SELECT wCurCode, wAmount, wAgentCodeIn, wExpGroup, wCurDateTime FROM arch.vwExpTran WHERE @sUseArchExpTran = 'Y'
-	)
 	Insert into #sAgentRec	
 		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'卡消費' as wType, i.wCurCode, isnull(sum(i.wAmount),0)/@sBase, 'N' as wCanMove
-			from cteAllExpTran i
+			from eExpTran i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			Where i.wExpGroup = 'UO' AND i.wCurDateTime BETWEEN @sSettleStartDateTime AND @sSettleEndDateTime
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurCode
 
 	-- 欠前消費
-	;WITH cteAllBFTran AS (
-	   SELECT wCurrCode, wInAmt, wTotSetAmt, wAgentCodeIn, wPeriodCodeIn, wActionType, wItemGrp, wStatus FROM dbo.eBFTran AS ebt
-	   UNION ALL
-	   SELECT wCurrCode, wInAmt, wTotSetAmt, wAgentCodeIn, wPeriodCodeIn, wActionType, wItemGrp, wStatus FROM arch.vwBFTran AS vbt
-	)
 	Insert into #sAgentRec	
 		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'欠前消費' as wType, i.wCurrCode, isnull(sum(i.wInAmt - isnull(i.wTotSetAmt,0)),0)/@sBase, 'N' as wCanMove
-			From cteAllBFTran i			
+			From eBFTran i			
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
-				inner join dbo.mSettlePeriod m on m.wPeriodCodeIn=i.wPeriodCodeIn
+				inner join mSettlePeriod m on m.wPeriodCodeIn=i.wPeriodCodeIn
 			Where i.wActionType ='' And i.wItemGrp = 'BFEXP' And i.wStatus = 'O'
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
 
 	-- 前食津
-	;WITH cteAllBFTran AS (
-	   SELECT wCurrCode, wInAmt, wTotSetAmt, wAgentCodeIn, wPeriodCodeIn, wActionType, wItemGrp, wStatus, wExpirePeriod FROM dbo.eBFTran AS ebt
-	   UNION ALL
-	   SELECT wCurrCode, wInAmt, wTotSetAmt, wAgentCodeIn, wPeriodCodeIn, wActionType, wItemGrp, wStatus, wExpirePeriod FROM arch.vwBFTran AS vbt
-	)
 	Insert into #sAgentRec
 		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'前食津' as wType, i.wCurrCode, isnull(sum(i.wInAmt - isnull(i.wTotSetAmt,0)),0)/@sBase, 'Y' as wCanMove
-			From cteAllBFTran i
+			From eBFTran i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
-				inner join dbo.mSettlePeriod m on m.wPeriodCodeIn=i.wPeriodCodeIn
+				inner join mSettlePeriod m on m.wPeriodCodeIn=i.wPeriodCodeIn
 			Where i.wActionType ='' And i.wItemGrp = N'DRINK' And i.wStatus = 'O' AND i.wExpirePeriod >= @sSettleYearMth
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
 
 	-- 贈送積分
-	;WITH cteAllBonusPoints AS (
-		  SELECT wPoints, wSettlePoints, wAgentCodeIn FROM dbo.eBonusPoints AS ebp
-		--   UNION ALL
-		--   SELECT wPoints, wSettlePoints, wAgentCodeIn FROM arch.vwBonusPoints AS vbp
-	)
 	Insert into #sAgentRec
 		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'贈送積分' as wType, 'HKD', isnull(sum(i.wPoints - isnull(i.wSettlePoints,0)),0)/@sBase, 'N' as wCanMove
-			From cteAllBonusPoints i
+			From eBonusPoints i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 		Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn
 
 	-- M息
-	;WITH cteAllIOUPenalty AS (
-		  SELECT wCurrCode, wInAmt, wTotSettleAmt, wAgentCodeIn, wPeriodCodeIn, wItemType, wActionType, wStatus,
-		  wDisable_Permanent, wDisable_Current FROM dbo.eIOUPenalty AS eip
-		--   UNION ALL
-		--   SELECT wCurrCode, wInAmt, wTotSettleAmt, wAgentCodeIn, wPeriodCodeIn, wItemType, wActionType, wStatus,
-		--   wDisable_Permanent, wDisable_Current FROM arch.vwIOUPenalty AS vip
-	)
 	Insert into #sAgentRec
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'M息' as wType, i.wCurrCode , isnull(sum(i.wInAmt - i.wTotSettleAmt),0)/@sBase, 'Y' as wCanMove
-			From cteAllIOUPenalty i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'M息' as wType, i.wCurrCode , isnull(sum(i.wInAmt - i.wTotSettleAmt),0)/@sBase, 'N' as wCanMove
+			From eIOUPenalty i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
-				inner join dbo.mSettlePeriod m on m.wPeriodCodeIn=i.wPeriodCodeIn
+				inner join mSettlePeriod m on m.wPeriodCodeIn=i.wPeriodCodeIn
 			WHERE i.wItemType ='' And i.wActionType ='' And i.wStatus = 'O'
 				And i.wDisable_Permanent != 1 And i.wDisable_Current != 1
 			Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
@@ -338,17 +251,9 @@ BEGIN
 	-- 月結單
 	DECLARE @sFilterYearMth varchar(6) = FORMAT(DATEADD(MONTH,-6,GETDATE()),'yyyyMM')
 
-	--SELECT @sFilterYearMth = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
-	set @sFilterYearMth = CONCAT(@pYearMth, '01')
-
-	;WITH cteAllSettleTran AS (
-		  SELECT wCurrCode, wCommissionCutoff, wAgentCodeIn, wYearMth, wStatus FROM dbo.eSettleTran AS est
-		  UNION ALL
-		  SELECT wCurrCode, wCommissionCutoff, wAgentCodeIn, wYearMth, wStatus FROM arch.vwSettleTran AS vst WHERE @sUseArchSettleTran = 'Y'
-	)
 	Insert into #sAgentRec
-		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'月結單' as wType, i.wCurrCode, isnull(sum(i.wCommissionCutoff),0)/@sBase, 'N' as wCanMove
-			From cteAllSettleTran i
+		Select v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, N'月結單' as wType, i.wCurrCode, isnull(sum(i.wCommissionCutOff),0)/@sBase, 'N' as wCanMove
+			From eSettleTran i
 				inner join #sTmpLevelList v on v.wAgentCodeIn=i.wAgentCodeIn
 			WHERE i.wStatus='O' And i.wCommissionCutoff >0 AND i.wYearMth > @sFilterYearMth
 			Group by v.wAgentCode, v.wAgentCName, v.wAgentCodeIn, i.wCurrCode
@@ -365,6 +270,4 @@ BEGIN
 	DROP TABLE #sTmpLevelList
 
 END
-
-
 GO

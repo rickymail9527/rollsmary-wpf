@@ -202,7 +202,7 @@ BEGIN
 				AND estds.wTranType IN ('H_PointDeExp', 'H_CommDeExp')
 			GROUP BY est.wAgentCodeIn, estds.wSettleTranNo
 		), ctePenalty AS (
-			SELECT est.wAgentCodeIn, estds.wSettleTranNo, SUM(ISNULL(estds.wExpense / smefr.wFxRateDivideDaily, 0)) AS wPenatly
+			SELECT est.wAgentCodeIn, estds.wSettleTranNo, SUM(ISNULL(estds.wExpense / smefr.wFxRateDivide, 0)) AS wPenatly
 			FROM dbo.eSettleTran_TryRun est
 			INNER JOIN dbo.eSettleTranDtlSum_TryRun estds
 				ON estds.wAgentCodeIn = est.wAgentCodeIn
@@ -383,6 +383,7 @@ BEGIN
 		ORDER BY ma.wSort1,
 			ma.wSort2,
 			ma.wSort3
+		OPTION (RECOMPILE);
 
 	END
 	ELSE 
@@ -498,7 +499,7 @@ BEGIN
 				AND estds.wTranType IN ('H_PointDeExp', 'H_CommDeExp')
 			GROUP BY est.wAgentCodeIn, estds.wSettleTranNo
 		), ctePenalty AS (
-			SELECT est.wAgentCodeIn, estds.wSettleTranNo, SUM(ISNULL(estds.wExpense / smefr.wFxRateDivideDaily, 0)) AS wPenatly
+			SELECT est.wAgentCodeIn, estds.wSettleTranNo, SUM(ISNULL(estds.wExpense / smefr.wFxRateDivide, 0)) AS wPenatly
 			FROM dbo.eSettleTran est
 			INNER JOIN dbo.eSettleTranDtlSum estds
 				ON estds.wAgentCodeIn = est.wAgentCodeIn
@@ -679,6 +680,7 @@ BEGIN
 		ORDER BY ma.wSort1,
 			ma.wSort2,
 			ma.wSort3
+		OPTION (RECOMPILE);
 
 	END
 END

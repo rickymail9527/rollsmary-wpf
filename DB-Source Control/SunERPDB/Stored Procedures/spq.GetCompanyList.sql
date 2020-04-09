@@ -43,7 +43,6 @@ BEGIN
 	FROM RollsMary.dbo.mCompany AS c
 	INNER JOIN RollsMary.dbo.mCage mc
 		ON mc.wCompNo = c.wCompNo
-		--ON mc.RowID = c.RowID
 	LEFT JOIN RollsMary.dbo.mLookUp mlu
 		ON mlu.wType = 'COUNTRY'
 		AND c.wLocation = mlu.wCode

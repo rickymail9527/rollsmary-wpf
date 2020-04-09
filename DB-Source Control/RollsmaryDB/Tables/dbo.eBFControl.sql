@@ -3,19 +3,19 @@ CREATE TABLE [dbo].[eBFControl]
 [RowID] [bigint] NOT NULL IDENTITY(1, 1),
 [wCompNo] [int] NOT NULL,
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eBFContro__wCurD__1A3FCC1E] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eBFContro__wCurD__42845E50] DEFAULT ([dbo].[fnUTC8Now]()),
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wDept] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUserLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wItemGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wPaymentMethod] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFContro__wPaym__34E8D562] DEFAULT (NULL),
-[wRemark] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFContro__wRema__35DCF99B] DEFAULT (NULL),
-[wHistory] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFContro__wHist__36D11DD4] DEFAULT (NULL),
-[wResponse] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFContro__wResp__37C5420D] DEFAULT (NULL),
-[wStatus] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFContro__wStat__38B96646] DEFAULT (NULL),
+[wPaymentMethod] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFContro__wPaym__43788289] DEFAULT (NULL),
+[wRemark] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFContro__wRema__446CA6C2] DEFAULT (NULL),
+[wHistory] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFContro__wHist__4560CAFB] DEFAULT (NULL),
+[wResponse] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFContro__wResp__4654EF34] DEFAULT (NULL),
+[wStatus] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBFContro__wStat__4749136D] DEFAULT (NULL),
 [wCrtBy] [bigint] NOT NULL,
-[wUpdBy] [bigint] NULL CONSTRAINT [DF__eBFContro__wUpdB__39AD8A7F] DEFAULT (NULL),
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eBFContro__wUpdD__1B33F057] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdBy] [bigint] NULL CONSTRAINT [DF__eBFContro__wUpdB__483D37A6] DEFAULT (NULL),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eBFContro__wUpdD__49315BDF] DEFAULT ([dbo].[fnUTC8Now]()),
 [wStartDate] [datetime2] NULL,
 [wEndDate] [datetime2] NULL,
 [wManageBy] [bigint] NULL,
@@ -23,7 +23,7 @@ CREATE TABLE [dbo].[eBFControl]
 [wEndBy] [bigint] NULL,
 [wAssignedCompNo] [int] NULL,
 [wNotifyDateTime] [datetime2] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -97,5 +97,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[eBFControl] ADD CONSTRAINT [PK_eBFControl] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eBFControl] ADD CONSTRAINT [PK_eBFControl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

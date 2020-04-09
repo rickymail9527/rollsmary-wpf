@@ -121,9 +121,6 @@ BEGIN
 			  wCreditPresetAmt	NUMERIC(18,4),
 			  wPokerCreditAmt	NUMERIC(18, 4),
 			  wPokerCreditAmtDiff	NUMERIC(18, 4),
-			  wPokerPropsCreditAmt numeric(18, 4),
-			  wPokerProsCreditAmtDiff numeric(18, 4),
-			  wPokerPropsUnlimit CHAR(1),
 			  wCreditAppRid BIGINT -- For update CreditApplication
 		   );
 

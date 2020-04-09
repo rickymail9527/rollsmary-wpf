@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[eSettleTranPointSum_TryRun]
 [wSettleYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wExpirePeriod] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wFxRateLocalToHKD_Point_OrgTran] [numeric] (12, 6) NULL CONSTRAINT [DF_eSettleTranPointSum_TryRun_wFxRateLocalToHKD_Point_OrgTran] DEFAULT ((0)),
+[wFxRateLocalToHKD_Point_OrgTran] [numeric] (12, 6) NULL CONSTRAINT [DF__eSettleTr__wFxRa__047DD58D] DEFAULT ((0)),
 [wFxRateLocalToHKD_Point] [numeric] (12, 6) NULL,
 [wDrinkMix_Org] [numeric] (18, 4) NULL,
 [wDrinkShare_Org] [numeric] (18, 4) NULL,
@@ -34,7 +34,13 @@ CREATE TABLE [dbo].[eSettleTranPointSum_TryRun]
 [wDrinkCurr] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wLocationGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eSettleTranPointSum_TryRun] ADD CONSTRAINT [PK_eSettleTranPointSum_TryRun] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSettleTranPointSum_TryRun] ADD CONSTRAINT [PK_eSettleTranPointSum_TryRun] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+GO
+GRANT DELETE ON  [dbo].[eSettleTranPointSum_TryRun] TO [acssupport]
+GO
+GRANT INSERT ON  [dbo].[eSettleTranPointSum_TryRun] TO [acssupport]
+GO
+GRANT SELECT ON  [dbo].[eSettleTranPointSum_TryRun] TO [acssupport]
 GO

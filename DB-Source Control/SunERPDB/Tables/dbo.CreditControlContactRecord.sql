@@ -17,5 +17,5 @@ CREATE TABLE [dbo].[CreditControlContactRecord]
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CreditControlContactRecord_RecStatus] DEFAULT ('A')
 ) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[CreditControlContactRecord] ADD CONSTRAINT [PK__CreditCo__FFEE7451DBB6A39D] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[CreditControlContactRecord] ADD CONSTRAINT [PK__CreditCo__FFEE745136E778D6] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

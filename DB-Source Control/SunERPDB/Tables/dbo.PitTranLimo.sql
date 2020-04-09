@@ -98,15 +98,3 @@ ALTER TABLE [dbo].[PitTranLimo] ADD CONSTRAINT [PK_PitTranLimo] PRIMARY KEY CLUS
 GO
 CREATE NONCLUSTERED INDEX [PitTranLimo_idx01] ON [dbo].[PitTranLimo] ([LimoTranNo], [CompNo], [CageCodeIn], [CrtTimestamp], [BookingAgentCodeIn], [CustType], [ReferRID], [CustName], [RequestUsrRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'客人種類
-OWNER - 戶主
-BOOS - 幕老
-STAFF - 伙記
-CUST - 實名客人
-(Empty) - 街客', 'SCHEMA', N'dbo', 'TABLE', N'PitTranLimo', 'COLUMN', N'CustType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'P - 跟進中
-C - 已完成
-T - 已取消
-R - 已拒絕', 'SCHEMA', N'dbo', 'TABLE', N'PitTranLimo', 'COLUMN', N'RecStatus'
-GO

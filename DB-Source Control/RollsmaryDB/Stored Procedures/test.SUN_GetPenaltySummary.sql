@@ -17,6 +17,7 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
+	PRINT '#START:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	--dbml
 	
 	--declare @sRtnLst as TABLE
@@ -152,7 +153,7 @@ BEGIN
 	WHERE m.wYear + m.wMonth = @sPrevYearMth AND c.wMain = 1
 
 	---------------------------------------------------------------------------------------------------------------
-			
+	PRINT '#2:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	IF @pShowType IN ('A', 'S')
 	BEGIN
 		-- 本月 /本月前
@@ -183,46 +184,44 @@ BEGIN
 	END
 
 	--SELECT * FROM #subAgentCodeIn
+	PRINT '#3:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	---------------------------------------------------------------------------------------------------------------
 
-	SELECT RowID, wAgentCodeIn, wTranType, wCurDateTime, wStatus, wLastSettleDate, wRefNo, wCurrCode, wAmount, wCustomerRid
-	INTO #sIOUTran FROM dbo.eIOUTran eit WHERE 0=1
+	SELECT * INTO #sIOUTran FROM dbo.eIOUTran eit WHERE 0=1
 	CREATE NONCLUSTERED INDEX IDX_IOUTran ON #sIOUTran (wAgentCodeIn,wTranType,wCurDateTime,wStatus,wLastSettleDate)
 	CREATE NONCLUSTERED INDEX IDX_IOUTran_RefNo ON #sIOUTran (wRefNo,wTranType,wCurrCode)
 
-	SELECT RowID, wAgentCodeIn,wTranType,wCurDateTime,wCheckOutDateTime,wStatus,wLastSettleDate, wRefNo, wCurrCode, wAmount, wCustomerRid
-	INTO #sSPIOUTran FROM dbo.eSpecialIOUTran eit WHERE 0=1
+	SELECT * INTO #sSPIOUTran FROM dbo.eSpecialIOUTran eit WHERE 0=1
 	CREATE NONCLUSTERED INDEX IDX_SPIOUTran ON #sSPIOUTran (wAgentCodeIn,wTranType,wCurDateTime,wCheckOutDateTime,wStatus,wLastSettleDate)
 	CREATE NONCLUSTERED INDEX IDX_DPIOUTran_RefNo ON #sSPIOUTran (wRefNo,wTranType,wCurrCode)
 
 	--Get IOU ---------------------------------------------------
 	INSERT INTO #sIOUTran
-	SELECT RowID, iou.wAgentCodeIn, wTranType, wCurDateTime, wStatus, wLastSettleDate, wRefNo, wCurrCode, wAmount, wCustomerRid
+	SELECT iou.*  
 	FROM eIOUTran iou WITH (INDEX (eIOUTran_idx))
 	INNER JOIN #subAgentCodeIn ag 
 	ON iou.wAgentCodeIn = ag.wAgentCodeIn
 		
 	INSERT INTO #sSPIOUTran
-	SELECT RowID, iou.wAgentCodeIn,wTranType,wCurDateTime,wCheckOutDateTime,wStatus,wLastSettleDate, wRefNo, wCurrCode, wAmount, wCustomerRid
+	SELECT iou.* 
 	FROM dbo.eSpecialIOUTran iou 
 	INNER JOIN #subAgentCodeIn ag 
 	ON iou.wAgentCodeIn = ag.wAgentCodeIn 
 	
 	--SELECT COUNT(*) FROM #sIOUTran
 	--SELECT COUNT(*) FROM #sSPIOUTran
-
+	PRINT '#4:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	---------------------------------------------------------------------------------------------------------------
 
-	SELECT RowID, wAgentCodeIn,wStatus,wPeriodCodeIn, wActionType, wMType, wDisable_Current, wIOURid, wRefNo, wDisable_Permanent,wCurrCode
-	INTO #sIOUPenalty FROM dbo.eIOUPenalty eip WHERE 0=1
+	SELECT * INTO #sIOUPenalty FROM dbo.eIOUPenalty eip WHERE 0=1
 	CREATE NONCLUSTERED INDEX IDX_IOUPenalty ON #sIOUPenalty (wAgentCodeIn,wStatus,wPeriodCodeIn)
 
 	INSERT INTO #sIOUPenalty
-	SELECT RowID, ioup.wAgentCodeIn,wStatus,wPeriodCodeIn, wActionType, wMType, wDisable_Current, wIOURid, wRefNo, wDisable_Permanent,wCurrCode
+	SELECT ioup.* 
 	FROM dbo.eIOUPenalty ioup 
 	INNER JOIN #subAgentCodeIn ag 
 	ON ioup.wAgentCodeIn = ag.wAgentCodeIn 
-
+	PRINT '#5:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	---------------------------------------------------------------------------------------------------------------
 
 	INSERT INTO #sBF_BackDayOutstanding (wRefNo)
@@ -243,6 +242,7 @@ BEGIN
 	GROUP BY iou.wRefNo
 
 	--SELECT * FROM #sBF_BackDayOutstanding
+	PRINT '#6:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	---------------------------------------------------------------------------------------------
 
 	INSERT INTO #sBF_BackDayTotSetAmt (wRefNo,wAmount)
@@ -263,6 +263,7 @@ BEGIN
     GROUP BY iou.wRefNo 
 
 	--SELECT * FROM #sBF_BackDayTotSetAmt
+	PRINT '#7:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	---------------------------------------------------------------------------------------------
 
 	INSERT INTO #sBF_BackDayPenalty (wIOURid,wRefNo,wPenaltyAmt)
@@ -285,6 +286,7 @@ BEGIN
 	GROUP BY iouP.wIOURid, iouP.wRefNo
 
 	--SELECT * FROM #sBF_BackDayPenalty
+	PRINT '#8:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	---------------------------------------------------------------------------------------------
 
 	INSERT INTO #sBF_BackDayPenaltyReturn (wIOURid,wRefNo,wPenaltySettleAmt)
@@ -315,6 +317,7 @@ BEGIN
 
 
 	--SELECT * FROM #sBF_BackDayPenaltyReturn
+	PRINT '#9:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	---------------------------------------------------------------------------------------------
 
 	;WITH cteRelatedRefNo_Source AS (
@@ -393,6 +396,7 @@ BEGIN
 			)
 
 	--SELECT * FROM #sTranLst
+	PRINT '#10:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	---------------------------------------------------------------------------------------------------------------
 
 	INSERT INTO #sCurr_BackDayOutstanding (wRefNo)
@@ -433,6 +437,7 @@ BEGIN
 	GROUP BY iou.wRefNo
       
 	--SELECT * FROM #sCurr_BackDayOutstanding
+	PRINT '#11:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	---------------------------------------------------------------------------------------------
 
 	INSERT INTO #sCurr_BackDayTotSetAmt (wRefNo,wAmount)
@@ -461,6 +466,7 @@ BEGIN
 	GROUP BY iou.wRefNo
 
 	--SELECT * FROM #sCurr_BackDayTotSetAmt
+	PRINT '#12:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	---------------------------------------------------------------------------------------------
 	INSERT INTO #sCurr_BackDayPenalty (wIOURid,wRefNo,wPenaltyAmt)
 	SELECT iouP.wIOURid,
@@ -485,6 +491,7 @@ BEGIN
 		iouP.wRefNo
 
 	--SELECT * FROM #sCurr_BackDayPenalty
+	PRINT '#13:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	---------------------------------------------------------------------------------------------
 
 	INSERT INTO #sCurr_BackDayPenaltyReturn (wIOURid,wRefNo,wPenaltySettleAmt)
@@ -510,6 +517,7 @@ BEGIN
 		iouP.wRefNo
 
 	--SELECT * FROM #sCurr_BackDayPenaltyReturn
+	PRINT '#14:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	---------------------------------------------------------------------------------------------
 
 	;with cteRelatedRefNo_Source AS (
@@ -574,6 +582,7 @@ BEGIN
 			)
 
 	--SELECT * FROM #sTranLst
+	PRINT '#15:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	---------------------------------------------------------------------------------------------------------------
 
 	SELECT *,
@@ -584,6 +593,12 @@ BEGIN
 		wType,
 		wAgentCodeIn
 
+	--SELECT wAgentCodeIn, wType, sum(wpenaltyamt)
+	--FROM #sTranLst
+	----ORDER BY wCurDateTime DESC,
+	--Group by wAgentCodeIn, wType 
+	--Order by wAgentCodeIn, wType
+	PRINT '#END:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 
 	IF OBJECT_ID('tempdb..#sTranLst') IS NOT NULL
 		DROP TABLE #sTranLst

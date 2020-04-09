@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [spq].[GetTelebetCompSet_Rolling] (
 /*
 exec [spq].[GetTelebetCompSet_Rolling] 30,'3000000001',''

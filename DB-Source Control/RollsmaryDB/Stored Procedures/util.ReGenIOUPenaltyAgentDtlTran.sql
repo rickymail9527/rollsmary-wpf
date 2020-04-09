@@ -46,23 +46,13 @@ BEGIN
 		wYearMth varchar(6)
 	);
 
-	--DECLARE @sUseArch VARCHAR(1)
-	--SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
-	
-		DECLARE @sTable VARCHAR(50),
-				@sDateTime VARCHAR(20),
-				@sUseArchIOUPenalty VARCHAR(1);
-
-		SET @sTable = 'eIOUPenalty';
-		SET @sDateTime = @pDate;
-		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
-		                            @pDateTime = @sDateTime, -- varchar(20)
-									@pUseArch = @sUseArchIOUPenalty OUTPUT;	--varchar(1)
+	DECLARE @sUseArch VARCHAR(1)
+	SELECT @sUseArch = dbo.fnGetUseArch(@pDate)
 	
 	;WITH cteAllIOUPenaltyDtl AS (
 	   SELECT RowID, wPenaltyRID, wDate, wRemainAmt, wIOURid, wMType, wYearMth, wStatus, wPenaltyDays, wCurPenalty FROM dbo.eIOUPenaltyDtl AS eipd
 	   UNION ALL
-	   SELECT RowID, wPenaltyRID, wDate, wRemainAmt, wIOURid, wMType, wYearMth, wStatus, wPenaltyDays, wCurPenalty FROM arch.vwIOUPenaltyDtl AS vipd WHERE @sUseArchIOUPenalty = 'Y'
+	   SELECT RowID, wPenaltyRID, wDate, wRemainAmt, wIOURid, wMType, wYearMth, wStatus, wPenaltyDays, wCurPenalty FROM arch.vwIOUPenaltyDtl AS vipd WHERE @sUseArch = 'Y'
 	)
 	INSERT INTO #tmpIOUPenatlyDtl
 	SELECT eid.RowID, eid.wPenaltyRID, eid.wDate, eid.wRemainAmt, eid.wIOURid, eid.wMType, eid.wYearMth

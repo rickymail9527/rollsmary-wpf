@@ -32,6 +32,7 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
+
 	DECLARE
 		@sCompNo				INT = @pCompNo,
 		@sCageCodeIn			VARCHAR(14) = @pCageCodeIn,
@@ -320,16 +321,13 @@ BEGIN
 		CustName			NVARCHAR(50),
 		CustNickName		NVARCHAR(50),
 		CustName_Display	NVARCHAR(110),
-		HaveIVR				CHAR(1),
-		IsCust				CHAR(1),
-		IsNotCustCount		INT
+		HaveIVR				CHAR(1)
 	)
 
 	CREATE TABLE #sPitCustList (
 		PitTranRID			BIGINT,
 		CustType			VARCHAR(10),
-		CustName_Display	NVARCHAR(500),
-		IsCust				CHAR(1)	
+		CustName_Display	NVARCHAR(500)
 	)
 
 	CREATE TABLE #sPitAuthList (
@@ -499,7 +497,6 @@ BEGIN
 		AND pts.RecStatus IN ('A', 'P')
 		AND pt.CompNo = @sCompNo
 		AND pt.CageCodeIn = @sCageCodeIn
-
 
 	-- 拎轉碼卡
 	INSERT INTO #sAgentRollLst
@@ -810,9 +807,7 @@ BEGIN
 	    CustName,
 	    CustNickName,
 		CustName_Display,
-		HaveIVR,
-		IsCust,
-		IsNotCustCount
+		HaveIVR
 	)
 	SELECT 		
         ptc.PitTranRID,
@@ -821,28 +816,10 @@ BEGIN
         ptc.CustName,
 		ISNULL(ptc.NickName, ''),
 		ptc.CustName + CASE WHEN ptc.NickName <> '' THEN ' (' + ptc.NickName + ')' ELSE '' END,
-		'N',
-		IsCust,
-		0
+		'N'
 	FROM dbo.PitTranCust ptc
 	INNER JOIN #sPitTranList sptl
 		ON sptl.PitTranRID = ptc.PitTranRID
-
-	;WITH ctePitTranCustIsCustList AS (
-	SELECT 
-	PitTranRID,
-	COUNT(1) AS IsNotCustCount FROM #sPitCustTmpList
-	WHERE IsCust = 'N'
-	GROUP BY PitTranRID
-	)
-	
-
-	UPDATE spctl 
-	SET spctl.IsNotCustCount = cptcil.IsNotCustCount
-	FROM #sPitCustTmpList spctl
-	INNER JOIN ctePitTranCustIsCustList cptcil
-	ON cptcil.PitTranRID = spctl.PitTranRID
-
 
 	-- 拎戶主, 幕老, 伙記名
 	UPDATE spctl
@@ -885,21 +862,17 @@ BEGIN
 	(
 	    PitTranRID,
 	    CustType,
-	    CustName_Display,
-		IsCust
+	    CustName_Display
 	)	
 	SELECT 
 		spctl.PitTranRID,
 		spctl.CustType,
-		STRING_AGG(spctl.CustName_Display, '、 '),
-		spctl.IsCust
+		STRING_AGG(spctl.CustName_Display, '、 ')
 	FROM #sPitCustTmpList spctl
 	GROUP BY 
 		spctl.PitTranRID,
-		spctl.CustType,
-		spctl.IsCust
+		spctl.CustType
 	
-
 	;WITH cteTmpList AS (
 		SELECT 
 			ROW_NUMBER() OVER (PARTITION BY spctl.PitTranRID, spctl.CustType ORDER BY spctl.HaveIVR DESC) AS RowNum,
@@ -910,10 +883,8 @@ BEGIN
 			spctl.HaveIVR 
 		FROM #sPitCustTmpList spctl
 		WHERE 
-			--spctl.CustType IN ('OWNER', 'BOSS', 'AUTH')
-			 ((spctl.CustType IN ('OWNER', 'BOSS', 'AUTH') AND Iscust = 'N') OR (spctl.CustType IN ('BOSS', 'OWNER') AND Iscust = 'Y' AND spctl.IsNotCustCount = 0))
+			spctl.CustType IN ('OWNER', 'BOSS', 'AUTH')
 	)
-
 	INSERT INTO #sPitAuthList
 	(
 	    PitTranRID,
@@ -930,6 +901,7 @@ BEGIN
         ctl.HaveIVR 
 	FROM cteTmpList ctl
 	WHERE ctl.RowNum = 1
+
 
 
 	;WITH cteCustFollowList AS (
@@ -1227,7 +1199,6 @@ BEGIN
 		AND sarl.RollTranSection = sptl.RollTranSection
 	LEFT JOIN #sPitCustList spcl
 		ON spcl.PitTranRID = sptl.PitTranRID
-		AND spcl.IsCust = 'Y'
 	LEFT JOIN #sPitCapital spc
 		ON spc.PitTranRID = sptl.PitTranRID
 	LEFT JOIN #sPitWinLoss spwl
@@ -1246,9 +1217,9 @@ BEGIN
 		ON sptl.ProgramCentreRID = pcen.RowID
 	LEFT JOIN dbo.Program p
 		ON p.RowID = pcen.ProgramRID
-	--WHERE 
-	--	((sptl.AgentType = 'AGENT' AND spcl.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
-	--	OR sptl.AgentType = 'GAMBLERS' AND spcl.CustType IN ('OWNER', 'BOSS'))
+	WHERE 
+		((sptl.AgentType = 'AGENT' AND spcl.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
+		OR sptl.AgentType = 'GAMBLERS' AND spcl.CustType IN ('OWNER', 'BOSS'))
 
 
 	;WITH cteRollTranSectionList AS (
@@ -1822,8 +1793,6 @@ BEGIN
 		(@sIsShiftCut = 'Y' AND sfl.TableRID IS NOT NULL AND sr.PitDate <= @sCurrPitDate))
 	ORDER BY sr.Seq
 	
-
-
 	IF OBJECT_ID('tempdb..#sAgentRollLst') IS NOT NULL 
 		DROP TABLE #sAgentRollLst
 

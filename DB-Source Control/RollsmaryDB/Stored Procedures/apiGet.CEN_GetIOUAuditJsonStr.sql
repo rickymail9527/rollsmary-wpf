@@ -47,3 +47,5 @@ AS
         SELECT  @_tmpJsonStr AS wJsonStr;
     END;
 GO
+GRANT EXECUTE ON  [apiGet].[CEN_GetIOUAuditJsonStr] TO [ITUserSU]
+GO

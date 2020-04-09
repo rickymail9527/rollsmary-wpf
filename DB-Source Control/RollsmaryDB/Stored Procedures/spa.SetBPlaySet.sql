@@ -2,8 +2,9 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spa].[SetBPlaySet]
-(
+	/****30- mBPlaySet ****/
+	 CREATE PROCEDURE [spa].[SetBPlaySet]
+	(
 		/*
 			- Get From GetBPlayComm
 				wIsDiffRate - B數佣金設定 (股東佣差)
@@ -12,16 +13,15 @@ CREATE PROCEDURE [spa].[SetBPlaySet]
 			- IF wIsDiffRate = 'Y', Then create 股東佣差 record at eBPlaySettleItemSet
 				(need 會計 to input and confirm)
 			- When Bplay Settle, will compare the commissin diff between agent and 上線 (eBPlaySettleItemSet)	
-			2020-01-03 OP#35022,加wYearMth字段，按週期設定
 		*/
 	    @pXML		    XML,
 	    @pMainCompNo	INT,
 	    @pNonceToken	VARCHAR(64), 
 	    @pErrCode		INT = 0 OUTPUT,
 	    @pErrMsg		NVARCHAR(200) OUTPUT
-)
-AS
-BEGIN
+	)
+	AS
+	BEGIN
 		SET NOCOUNT ON;
 		DECLARE
 	        @sThisTableName			VARCHAR(50) = 'mBPlaySet', -- For RowID
@@ -49,7 +49,7 @@ BEGIN
 	    	#sDataSet_SetBPlaySet
 	    FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
-			RowID bigint,wCompNo int,wYearMth varchar(6),wCapitalType varchar(15),wCustType char(1),wAgentRatio numeric(18, 4),
+			RowID bigint,wCompNo int,wCapitalType varchar(15),wCustType char(1),wAgentRatio numeric(18, 4),
 	        wShareRatio numeric(18, 4),wCommRate numeric(18, 4),wEffectDate datetime2(7),wExpireDate datetime2(7),wUpdBy bigint,
 	        wUpdDt datetime2(7),wForeignType char(1),wForeignCommRate numeric(18, 4),wPlayType varchar(10),wChipCode varchar(10),
 	        wCurrCode varchar(3),wConsumeRate numeric(18, 4), wIsDiffRate CHAR(1), RecordState VARCHAR(1)
@@ -71,12 +71,12 @@ BEGIN
 						--EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT					
 				
 						INSERT INTO 
-							[dbo].[mBPlaySet](wCompNo,wYearMth,wCapitalType,wCustType,wAgentRatio,
+							[dbo].[mBPlaySet](wCompNo,wCapitalType,wCustType,wAgentRatio,
 								wShareRatio,wCommRate,wEffectDate,wExpireDate,wUpdBy,
 								wUpdDt,wForeignType,wForeignCommRate,wPlayType,wChipCode,
 								wCurrCode,wConsumeRate,wIsDiffRate)
 						SELECT
-								wCompNo,wYearMth,wCapitalType,wCustType,wAgentRatio,
+								wCompNo,wCapitalType,wCustType,wAgentRatio,
 								wShareRatio,wCommRate,@sUpdDt,null,wUpdBy,
 								@sUpdDt,wForeignType,wForeignCommRate,wPlayType,wChipCode,
 								wCurrCode,wConsumeRate,wIsDiffRate
@@ -93,12 +93,12 @@ BEGIN
 						--EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT 		        
 				
 						INSERT INTO 
-							[dbo].[mBPlaySet](wCompNo,wYearMth,wCapitalType,wCustType,wAgentRatio,
+							[dbo].[mBPlaySet](wCompNo,wCapitalType,wCustType,wAgentRatio,
 								wShareRatio,wCommRate,wEffectDate,wExpireDate,wUpdBy,
 								wUpdDt,wForeignType,wForeignCommRate,wPlayType,wChipCode,
 								wCurrCode,wConsumeRate,wIsDiffRate)
 						SELECT
-								wCompNo,wYearMth,wCapitalType,wCustType,wAgentRatio,
+								wCompNo,wCapitalType,wCustType,wAgentRatio,
 								wShareRatio,wCommRate,@sUpdDt,null,wUpdBy,
 								@sUpdDt,wForeignType,wForeignCommRate,wPlayType,wChipCode,
 								wCurrCode,wConsumeRate,wIsDiffRate

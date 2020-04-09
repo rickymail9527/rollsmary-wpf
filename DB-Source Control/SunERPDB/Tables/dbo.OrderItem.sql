@@ -14,5 +14,3 @@ CREATE TABLE [dbo].[OrderItem]
 GO
 ALTER TABLE [dbo].[OrderItem] ADD CONSTRAINT [PK_OrderItem] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'A / T', 'SCHEMA', N'dbo', 'TABLE', N'OrderItem', 'COLUMN', N'RecStatus'
-GO

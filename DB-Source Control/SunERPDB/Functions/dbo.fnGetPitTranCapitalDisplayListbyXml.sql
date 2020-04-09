@@ -33,20 +33,6 @@ AS
         END;
 
 
-	-- Retrive all the value from table 'PitTranRemark' of database SUNERP_Warehouse
-
-	--INSERT INTO @sList (PitTranRID, wCapitalRemark, wLeaveRemark)
-	--SELECT PitTranRid, CapitalRemarkFull, LeaveRemark FROM SUNERP_Warehouse.dbo.PitTranRemark
-	--INNER JOIN @sPitTranRID sptr ON sptr.RowID = PitTranRid
-
-	--RETURN;
-
-
-
-
-
-
-	-- Previous Version
 	-- 拎本金
 	;WITH cteCapitalAmt AS(
 	SELECT 	
@@ -54,6 +40,7 @@ AS
 		 CAST(FORMAT(ptc.Amt / 10000, '0.####') AS VARCHAR(10)) + lui.Title AS AmtDisplay
 	FROM dbo.PitTranCapital ptc
 	INNER JOIN @sPitTranRID pitid ON pitid.RowID=ptc.PitTranRID
+
 	INNER JOIN dbo.LookUpItem lui
 		ON lui.RecCode = ptc.AmtType
 		AND lui.RecType = 'PIT_CAPITAL_TYPE'
@@ -80,7 +67,7 @@ AS
 		ISNULL(lui.Title, '') + CAST(FORMAT(ptc.Amt / 10000, '0.####') AS VARCHAR(10)) + lui2.Title AS AmtDisplay
 	FROM dbo.PitTranCapital ptc
 	INNER JOIN @sPitTranRID pitid ON pitid.RowID=ptc.PitTranRID
-	INNER JOIN dbo.LookUpItem lui
+	LEFT JOIN dbo.LookUpItem lui
 		ON lui.RecCode = ptc.LeaveAction
 		AND lui.RecType = 'PIT_LEAVE_ACTION'
 	INNER JOIN dbo.LookUpItem lui2

@@ -116,10 +116,10 @@ AS
        (@pStartDateTime IS NULL AND @pEndDateTime IS NULL)
 	   )AND
        (pt.TableRID=@pTableCodeIn OR ISNULL(@pTableCodeIn,'')='')
-	ORDER BY (CASE WHEN pt.RecStage = 'OPEN' THEN 1 
+	ORDER BY pt.CompNo,pt.RefNo, (CASE WHEN pt.RecStage = 'OPEN' THEN 1 
 				  WHEN pt.RecStage = 'PENDING' THEN 2
 				  WHEN pt.RecStage = 'FINISHED' THEN 3
-				  ELSE 4 END),pt.StartDT DESC, pt.RefNo desc
+				  ELSE 4 END),pt.StartDT DESC
     END;
 				
 

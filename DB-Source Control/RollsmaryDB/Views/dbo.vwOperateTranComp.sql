@@ -22,6 +22,4 @@ LEFT JOIN
 
 
 
-
-
 GO

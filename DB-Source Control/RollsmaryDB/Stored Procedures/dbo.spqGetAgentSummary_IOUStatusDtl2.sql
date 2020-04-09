@@ -113,7 +113,7 @@ BEGIN
 			From eIOUTran e
         	inner join (Select * from #sTmpLevelList) va on va.wAgentCodeIn = e.wAgentCodeIn			
 		WHERE
-			e.wTranType In ('IO','CIO','SO','PO')  
+			e.wTranType In ('IO','CIO','SO')  
 			And e.wStatus = 'O'
 			And (@pCompNo = 0 Or e.wCompNo = @pCompNo)
 			

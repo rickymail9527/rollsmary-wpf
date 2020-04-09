@@ -8,5 +8,5 @@ CREATE TABLE [dbo].[LabelDisplay]
 GO
 ALTER TABLE [dbo].[LabelDisplay] ADD CONSTRAINT [PK_LabelDisplay] PRIMARY KEY CLUSTERED  ([LabelCode], [LabelType], [DeptCode]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [IX_LabelDisplay] ON [dbo].[LabelDisplay] ([LabelCode], [DeptCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [IX_LabelDisplay] ON [dbo].[LabelDisplay] ([LabelCode], [DeptCode]) ON [OLTP_DFG]
 GO

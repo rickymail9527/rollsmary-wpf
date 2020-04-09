@@ -4,9 +4,6 @@ SET ANSI_NULLS ON
 GO
 --ref pRtRowId, pRt.pTelebetTranDtlRID, pRt.pCapitalType, pRt.pAmountChipB, pRt.pAmountMarker, pRt.pUpdDt,
 CREATE  PROCEDURE [spa].[SetTelebetTranDtlExt] (
-/*
-	2019-07-17 現在E城的SP, 預設COMPNO 如果不是30的成30  例如說拿ROWID 的
-*/
 	@pRtRowId       BIGINT,
 	@pTelebetTranDtlRID       BIGINT,
 	@pCapitalType       VARCHAR(15),
@@ -58,8 +55,6 @@ BEGIN
 
 	SET @sBeginTranCount = @@trancount;
     SELECT @pErrCode = 0, @pErrMsg = '';
-	--2019-07-17 現在E城的SP, 預設COMPNO 如果不是30的成30  例如說拿ROWID 的
-	SET @pMainCompNo = 30;
 
 	--check 是否存在TelebetTranDtlRID 
 	SELECT @sCount=COUNT(RowID) FROM TelebetTranDtlExt WHERE TelebetTranDtlRID=@pTelebetTranDtlRID

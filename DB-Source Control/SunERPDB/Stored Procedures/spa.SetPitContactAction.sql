@@ -10,10 +10,7 @@ CREATE PROCEDURE [spa].[SetPitContactAction]
 
 	Remarks: 
 	********
-	#OP : 35500 [場面V3] 接觸介面內新增可選擇接觸對像 
 	In this SP, We assume there's only one header shared by the details of the xml input. So no looping in handling PitContact
-
-	PIT_CONTACT_CONTENT_TYPE 係MULTIPLE CHOICE , 所以FRONTEND 要比UNTICK 左既RECORD, 轉 基本接觸 要UNTICK 番之前TICK 過既接觸內容
 
 	*/
     @pXML			XML,
@@ -38,8 +35,7 @@ BEGIN
 		@sPitContactXML			XML,
 		@sPitContactDtlXML		XML,
 		@sPitContactLogXML		XML,
-		@sContactCode			VARCHAR(30),
-		@sPersonalizedContactCode VARCHAR(30)
+		@sContactCode			VARCHAR(30)
 
 	-- table placeholder for 
 	DECLARE @vDataSet_SetPitContact TABLE(
@@ -48,9 +44,6 @@ BEGIN
 		CageCodeIn			VARCHAR(14),
 		PitTranRID			BIGINT,
 	    CrtTimestamp		DATETIME2(7),
-		PitAuthType			VARCHAR(10),
-		ReferRID			BIGINT,
-		CustName			NVARCHAR(50),
 	    ContactDetail		NVARCHAR(1000),
 	    RecStatus			CHAR(1),
 		CreateBy			BIGINT
@@ -58,9 +51,8 @@ BEGIN
 
 	DECLARE @vDataSet_SetPitContactDtl TABLE(
 		ActionDtlRowID		BIGINT,
-		PitContactRID		BIGINT, 
-		RecType				VARCHAR(30),
-		ItemCode			VARCHAR(30),
+		PitContactRID		BIGINT,
+		ContactCode			VARCHAR(30),
 		ContactValue		CHAR(1)
 	);
 
@@ -72,17 +64,33 @@ BEGIN
 		Step INT,
 		CrtTimestamp DATETIME2(7),
 		ContactCode VARCHAR(1000),
-		PersonalizedContactType  VARCHAR(30),
-		ContactContentCode VARCHAR(1000),
-		PitAuthType varchar(10),
-		ReferRID BIGINT,
-		CustName nvarchar(50),
+		ContactValue VARCHAR(1),
 		ContactDetail NVARCHAR(1000),
 		CreateBy BIGINT,
 		UpdBy BIGINT,
 		UpdDT DATETIME2(7)
 	);
 
+	--DECLARE @vDataSet_SetPitContactAction TABLE(
+	--	-- Header
+	--	RowID				BIGINT, 
+	--	CompNo				INT, 
+	--	CageCodeIn			VARCHAR(14),
+	--	PitTranRID			BIGINT,
+	--    CrtTimestamp		DATETIME2(7),
+	--    ContactDetail		NVARCHAR(1000),
+	--    RecStatus			CHAR(1),
+	--	CreateBy			BIGINT,
+
+	--	-- Dtl
+	--	ActionDtlRowID		BIGINT,
+	--	PitContactRID		BIGINT,
+	--	ContactCode			VARCHAR(30),
+	--	ContactValue		CHAR(1),
+	--	UpdBy				BIGINT, -- Dtl's UpdBy, not Header's ()
+	--    UpdDT				DATETIME2(7)
+
+	--);
 
 	CREATE TABLE #sPitContactList(
 		RowID				BIGINT, 
@@ -90,9 +98,6 @@ BEGIN
 		CageCodeIn			VARCHAR(14),
 		PitTranRID			BIGINT,
 	    CrtTimestamp		DATETIME2(7),
-		PitAuthType			VARCHAR(10),
-		ReferRID			BIGINT,
-		CustName			NVARCHAR(50),
 	    ContactDetail		NVARCHAR(1000),
 	    RecStatus			CHAR(1),
 		CreateBy			BIGINT,
@@ -103,8 +108,7 @@ BEGIN
 	CREATE TABLE #sPitContactDtlList (
 		RowID				BIGINT,
 		PitContactRID		BIGINT,
-		RecType				VARCHAR(30),
-		ItemCode			VARCHAR(30),
+		ContactCode			VARCHAR(30),
 		ContactValue		CHAR(1),
 		UpdBy				BIGINT, -- Dtl's UpdBy, not Header's ()
 	    UpdDT				DATETIME2(7),
@@ -127,25 +131,21 @@ BEGIN
 	    CageCodeIn,
 	    PitTranRID,
 	    CrtTimestamp,
-		PitAuthType,
-		ReferRID,
-		CustName,
 	    ContactDetail,
 	    RecStatus,
 	    CreateBy
 	)
 	SELECT
-		RowID				= T.tmp.value('@RowID',					'BIGINT'), 
-		CompNo				= T.tmp.value('@CompNo',				'INT'), 
-		CageCodeIn			= T.tmp.value('@CageCodeIn',			'VARCHAR(14)'), 
+		RowID				= T.tmp.value('@RowID',				'BIGINT'), 
+		CompNo				= T.tmp.value('@CompNo',			'INT'), 
+		CageCodeIn			= T.tmp.value('@CageCodeIn',		'VARCHAR(14)'), 
 	    PitTranRID			= T.tmp.value('@PitTranRID',			'BIGINT'),
 	    CrtTimestamp		= T.tmp.value('@CrtTimestamp',			'DATETIME2(7)'),
-		PitAuthType			= T.tmp.value('@PitAuthType',			'VARCHAR(10)'),
-		ReferRID			= T.tmp.value('@ReferRID',				'BIGINT'),
-		CustName			= T.tmp.value('@CustName',				'NVARCHAR(50)'),
 	    ContactDetail		= T.tmp.value('@ContactDetail',			'NVARCHAR(1000)'),
 	    RecStatus			= T.tmp.value('@RecStatus',				'CHAR(1)'),
 	    CreateBy			= T.tmp.value('@CreateBy',				'BIGINT')
+	    --UpdBy				= T.tmp.value('@UpdBy',				'BIGINT'),
+	    --UpdDT				= T.tmp.value('@UpdDT',			'DATETIME2(7)')
 	FROM @pXML.nodes('/DataSet/Record') T (tmp)
 	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL
 
@@ -155,17 +155,17 @@ BEGIN
 		-- Dtl
 	    ActionDtlRowID,
 	    PitContactRID,
-		RecType,
-	    ItemCode,
+	    ContactCode,
 	    ContactValue
 	)
 	SELECT
 		-- Dtl
 	    ActionDtlRowID		= T.tmp.value('@ActionDtlRowID',		'BIGINT'),
-	    PitContactRID		= T.tmp.value('@PitContactRID',			'BIGINT'), 
-		RecType				= T.tmp.value('@RecType',				'VARCHAR(30)'),
-		ItemCode			= T.tmp.value('@ItemCode',				'VARCHAR(30)'),
-	    ContactValue		= T.tmp.value('@ContactValue',			'CHAR(1)')
+	    PitContactRID		= T.tmp.value('@PitContactRID',		'BIGINT'), 
+		ContactCode			= T.tmp.value('@ContactCode',	'VARCHAR(30)'),
+	    ContactValue		= T.tmp.value('@ContactValue',	'CHAR(1)')
+	    --UpdBy				= T.tmp.value('@UpdBy',				'BIGINT'),
+	    --UpdDT				= T.tmp.value('@UpdDT',			'DATETIME2(7)')
 	FROM @pXMLDetail.nodes('/DataSet/Record') T (tmp)
 
 	
@@ -177,8 +177,7 @@ BEGIN
 	(
 	    RowID,
 	    PitContactRID,
-		RecType,
-	    ItemCode,
+	    ContactCode,
 	    ContactValue,
 	    UpdBy,
 	    UpdDT,
@@ -187,8 +186,7 @@ BEGIN
 	SELECT
 		vdsspcd.ActionDtlRowID,
 		vdsspcd.PitContactRID,
-		vdsspcd.RecType,
-		vdsspcd.ItemCode,
+		vdsspcd.ContactCode,
 		vdsspcd.ContactValue,
 		@pUpdBy AS UpdBy,
 		@sNow AS UpdDT,
@@ -196,16 +194,10 @@ BEGIN
 
 	FROM @vDataSet_SetPitContactDtl vdsspcd
 
-	-- get ItemCode 
+	-- get ContactCode for line: 312
 	SELECT TOP(1)
-	@sContactCode = spcdl.ItemCode
+	@sContactCode = spcdl.ContactCode
 	FROM #sPitContactDtlList spcdl
-	WHERE spcdl.RecType = 'PIT_CONTACT_TYPE'
-
-	SELECT 
-	@sPersonalizedContactCode = spcdl.ItemCode
-	FROM #sPitContactDtlList spcdl
-	WHERE spcdl.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE'
 	
 
 	-- header
@@ -218,9 +210,6 @@ BEGIN
 	    CageCodeIn,
 	    PitTranRID,
 	    CrtTimestamp,
-		PitAuthType,		
-		ReferRID,		
-		CustName,
 	    ContactDetail,
 	    RecStatus,
 	    CreateBy,
@@ -233,9 +222,6 @@ BEGIN
 		vdsspc.CageCodeIn,
 		vdsspc.PitTranRID,
 		vdsspc.CrtTimestamp,
-		vdsspc.PitAuthType,		
-		vdsspc.ReferRID,		
-		vdsspc.CustName,
 		vdsspc.ContactDetail,
 		vdsspc.RecStatus,
 		CASE WHEN vdsspc.RowID = 0 THEN @pUpdBy ELSE vdsspc.CreateBy END, -- use old CreateBy if the header record exist
@@ -271,36 +257,7 @@ BEGIN
 			RAISERROR (@pErrMsg, 11, 1);
 		END
 
-		IF (SELECT COUNT(*) FROM #sPitContactList spcl WHERE spcl.PitAuthType = '') > 0 BEGIN
-			SET @pErrCode = 2;
-			SET @pErrMsg = N'接觸對象選項為必填'
-			RAISERROR (@pErrMsg, 11, 1);
-		END 
-
-		IF @sActionType = 'I' AND (SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_CONTACT_TYPE' ) = 0 BEGIN
-			SET @pErrCode = 3;
-			SET @pErrMsg = N'接觸類型選項為必填'
-			RAISERROR (@pErrMsg, 11, 1);
-		END 
-
-		IF @sActionType = 'I' AND (SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' ) = 0 BEGIN
-			SET @pErrCode = 4;
-			SET @pErrMsg = N'個性化接觸選項為必填'
-			RAISERROR (@pErrMsg, 11, 1);
-		END 
-
-		IF	@sActionType = 'I' 
-			AND
-			(SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' AND  spcdl.ItemCode <> 'PRIMARYCONTACT') > 0 
-			AND
-            (SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_CONTACT_CONTENT_TYPE' ) = 0 
-		BEGIN
-			SET @pErrCode = 5;
-			SET @pErrMsg = N'基本接觸以外的接觸內容選項為必填'
-			RAISERROR (@pErrMsg, 11, 1);
-		END 
-
-		-- call Header and Detail SPs here 
+		-- call Header and Detail SPs here
 
 		-- Header SP 
 		SET @sPitContactXML = ''
@@ -311,9 +268,6 @@ BEGIN
 				spcl.CageCodeIn,
 				spcl.PitTranRID,
 				spcl.CrtTimestamp,
-				spcl.PitAuthType,		
-				spcl.ReferRID,		
-				spcl.CustName,
 				spcl.ContactDetail,
 				spcl.RecStatus,
 				spcl.CreateBy,
@@ -355,8 +309,7 @@ BEGIN
 		(
 			RowID,
 			PitContactRID,
-			RecType,
-			ItemCode,
+			ContactCode,
 			ContactValue,
 			UpdBy,
 			UpdDT,
@@ -365,105 +318,15 @@ BEGIN
 		SELECT
 			pcd.RowID,
 			pcd.PitContactRID,
-			pcd.RecType,
-			pcd.ItemCode,
+			pcd.ContactCode,
 			'N' AS ContactValue,
 			@pUpdBy AS UpdBy,
 			@sNow AS UpdDT,
 			'U'
 		FROM dbo.PitContactDtl pcd
 		WHERE pcd.PitContactRID = @sRowID
-		AND pcd.ItemCode <> @sContactCode
+		AND pcd.ContactCode <> @sContactCode
 		AND pcd.ContactValue = 'Y'
-		AND pcd.RecType = 'PIT_CONTACT_TYPE'
-
-
-		IF	@sActionType = 'U' 
-			AND
-			(
-				(SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_CONTACT_TYPE' AND spcdl.ContactValue = 'N') > 1 
-				OR 
-				(
-					(SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_CONTACT_TYPE' AND spcdl.ContactValue = 'N') = 1
-					AND	
-					(SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_CONTACT_TYPE') = 1
-				)
-			)
-		BEGIN
-			SET @pErrCode = 6;
-			SET @pErrMsg = N'接觸類型選項為必填, 不能修改為無接觸類型'
-			RAISERROR (@pErrMsg, 11, 1);
-		END 
-
-		-- 
-		INSERT INTO #sPitContactDtlList
-		(
-			RowID,
-			PitContactRID,
-			RecType,
-			ItemCode,
-			ContactValue,
-			UpdBy,
-			UpdDT,
-			RecordState
-		)
-		SELECT
-			pcd.RowID,
-			pcd.PitContactRID,
-			pcd.RecType,
-			pcd.ItemCode,
-			'N' AS ContactValue,
-			@pUpdBy AS UpdBy,
-			@sNow AS UpdDT,
-			'U'
-		FROM dbo.PitContactDtl pcd
-		WHERE pcd.PitContactRID = @sRowID
-		AND pcd.ItemCode <> @sPersonalizedContactCode
-		AND pcd.ContactValue = 'Y'
-		AND pcd.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE'
-
-		IF	@sActionType = 'U' 
-			AND
-			(
-				(SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' AND spcdl.ContactValue = 'N') > 1 
-				OR 
-				(
-					(SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' AND spcdl.ContactValue = 'N') = 1
-					AND	
-					(SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE') = 1
-				)
-			)
-		BEGIN
-			SET @pErrCode = 7;
-			SET @pErrMsg = N'個性化接觸選項為必填, 不能修改為無個性化接觸'
-			RAISERROR (@pErrMsg, 11, 1);
-		END 
-		
-		IF	@sActionType = 'U' 
-			AND
-			(
-				(SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' AND spcdl.ContactValue = 'Y' AND spcdl.ItemCode <> 'PRIMARYCONTACT' ) > 0 
-				OR
-                (
-					-- no update but original PIT_PERSONALIZED_CONTACT_TYPE is not PRIMARYCONTACT
-					(SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE') = 0
-					AND
-					(SELECT COUNT(*) FROM dbo.PitContactDtl pcd WHERE pcd.PitContactRID = @sRowID AND pcd.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' AND pcd.ContactValue = 'Y' AND pcd.ItemCode <> 'PRIMARYCONTACT') > 0 
-                )
-			)
-			AND
-            -- oringinal count + insert count - delete count <= 0   PIT_CONTACT_CONTENT_TYPE
-			(
-				(SELECT COUNT(*) FROM dbo.PitContactDtl pcd WHERE pcd.PitContactRID = @sRowID AND pcd.RecType = 'PIT_CONTACT_CONTENT_TYPE' AND pcd.ContactValue = 'Y' ) +
-				(SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_CONTACT_CONTENT_TYPE' AND spcdl.ContactValue = 'Y' ) -
-				(SELECT COUNT(*) FROM #sPitContactDtlList spcdl WHERE spcdl.RecType = 'PIT_CONTACT_CONTENT_TYPE' AND spcdl.ContactValue = 'N' ) 
-			) <= 0
-
-		BEGIN
-			SET @pErrCode = 8;
-			SET @pErrMsg = N'基本接觸以外的接觸內容選項為必填, 不能修改為無接觸內容'
-			RAISERROR (@pErrMsg, 11, 1);
-		END 
 
 
 		SET @sPitContactDtlXML = ''
@@ -471,8 +334,7 @@ BEGIN
 			SELECT
 				spcdl.RowID,
 				spcdl.PitContactRID,
-				spcdl.RecType,
-				spcdl.ItemCode,
+				spcdl.ContactCode,
 				spcdl.ContactValue,
 				spcdl.UpdBy,
 				spcdl.UpdDT,
@@ -496,10 +358,8 @@ BEGIN
 		
 		
 		;WITH ctePitContactLog AS(
-		SELECT 
-		PitContactRID, STRING_AGG(ItemCode, ',')  AS ContactContentCodeStr 
-		FROM dbo.PitContactDtl
-		WHERE PitContactRID = @sRowID AND ContactValue = 'Y' AND RecType = 'PIT_CONTACT_CONTENT_TYPE'
+		SELECT PitContactRID, STRING_AGG(ContactCode, ',')  AS ContactCodeStr FROM dbo.PitContactDtl
+		WHERE PitContactRID = @sRowID AND ContactValue = 'Y'
 		GROUP BY PitContactRID
 		)
 		INSERT INTO #sPitContactLogDtl
@@ -510,11 +370,7 @@ BEGIN
 		    Step,
 		    CrtTimestamp,
 		    ContactCode,
-		    PersonalizedContactType,
-			ContactContentCode,
-			PitAuthType,		
-			ReferRID,		
-			CustName,
+		    ContactValue,
 		    ContactDetail,
 		    CreateBy,
 		    UpdBy,
@@ -525,19 +381,13 @@ BEGIN
                spcl.PitTranRID,
 			   0,
 			   @sNow,
-               spcdl.ItemCode AS ContactCode,
-			   spcdl2.ItemCode AS PersonalizedContactType,
-			   ISNULL(cpcl.ContactContentCodeStr, '') AS ContactContentCode,
-			   spcl.PitAuthType,		
-			   spcl.ReferRID,		
-			   spcl.CustName,
+               ISNULL(cpcl.ContactCodeStr, ''),
+			   'Y',
                spcl.ContactDetail,
                spcl.CreateBy ,
 			   @pUpdBy,
 			   @sNow
-			   FROM #sPitContactList spcl			   
-			   INNER JOIN dbo.PitContactDtl spcdl ON spcl.RowID = spcdl.PitContactRID AND spcdl.RecType = 'PIT_CONTACT_TYPE' AND spcdl.ContactValue = 'Y'
-			   INNER JOIN dbo.PitContactDtl spcdl2 ON spcl.RowID = spcdl2.PitContactRID AND spcdl2.RecType = 'PIT_PERSONALIZED_CONTACT_TYPE' AND spcdl2.ContactValue = 'Y'
+			   FROM #sPitContactList spcl
 			   LEFT JOIN ctePitContactLog cpcl ON cpcl.PitContactRID = spcl.RowID
 
 			   	SET @sPitContactLogXML = ''
@@ -548,11 +398,7 @@ BEGIN
                        Step,
                        CrtTimestamp,
                        ContactCode,
-					   PersonalizedContactType,
-					   ContactContentCode,
-					   PitAuthType,		
-					   ReferRID,		
-					   CustName,
+                       ContactValue,
                        ContactDetail,
                        CreateBy,
                        UpdBy,
@@ -567,7 +413,13 @@ BEGIN
 			                          @pNonceToken = '',              -- varchar(64)
 			                          @pErrCode = @pErrCode OUTPUT,   -- int
 			                          @pErrMsg = @pErrMsg OUTPUT      -- nvarchar(200)
-
+			
+        --做完接觸要UPDATE返PITTRAN既ISENABLECONTACT
+		UPDATE pt
+		SET IsEnableContact = 'Y'
+		FROM dbo.PitTran pt
+		INNER JOIN #sPitContactList spcl
+		ON pt.RowID = spcl.PitTranRID
 		
 	IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
             IF @pTestMode = 1

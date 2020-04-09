@@ -18,5 +18,3 @@ CREATE TABLE [dbo].[ProgramCentreDtl]
 GO
 ALTER TABLE [dbo].[ProgramCentreDtl] ADD CONSTRAINT [PK_ProgramCentreDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'A / T', 'SCHEMA', N'dbo', 'TABLE', N'ProgramCentreDtl', 'COLUMN', N'RecStatus'
-GO

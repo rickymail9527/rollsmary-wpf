@@ -6,16 +6,15 @@ CREATE PROCEDURE [spq].[GetCiscoActionHistory_Enquiry]
     /*
 	版面：電話記錄查詢
 	EXEC [spq].[GetCiscoActionHistory_Enquiry] '','','',NULL,NULL,'','','','',1,100
-	EXEC [spq].[GetCiscoActionHistory_Enquiry] '','','',NULL,NULL,'3','','',1,100,1,20
+	EXEC [spq].[GetCiscoActionHistory_Enquiry] '','','',NULL,NULL,'3','','',1,100
 	EXEC [spq].[GetCiscoActionHistory_Enquiry] '','','','2017-03-01 19:53:50.1292194','2017-03-13 19:53:50.1292194','3','','',1,100,20,1
-	EXEC [spq].[GetCiscoActionHistory_Enquiry] '1000049257','','',NULL,NULL,'3','CLICK_TO_DIAL','',1,100, 1, 20
+	EXEC [spq].[GetCiscoActionHistory_Enquiry] '1000049257','','',NULL,NULL,'3','CLICK_TO_DIAL','',1,100
 */
     @pAgentCodeIn  VARCHAR(14), --戶口
     @pTelExt_In AS VARCHAR(10),
     @pIsSuccess AS VARCHAR(1),
     @pDateFrom AS  DATE,		  --時間段開始
     @pDateTo AS    DATE,		  ---時間段結束
-	--@pCompNo AS INT,
     @pTelNo AS	    VARCHAR(50), --電話
     @pType AS	    VARCHAR(50), -- 狀態,wType = 'CLICK_TO_DIAL' <-- Call out(撥出),wType = 'CALLER_DISPLAY' <-- Call in (撥入)
     @pGuid AS	    VARCHAR(200),
@@ -29,33 +28,33 @@ AS
     SET XACT_ABORT ON;
 
     --For dbml
+    /*
+	DECLARE @sTemp TABLE(
+		wStatus_Datetime Datetime,
+		wAgentCodeIn VARCHAR(14),
+		wAgentCode NVARCHAR(20),
+		wAgentCode_Display NVARCHAR(30),
+		wAgentCName NVARCHAR(30),
+		wTelNo VARCHAR(50),
+		wType VARCHAR(50),
+		wDuration INT,
+		wAnswerDt Datetime,
+		wTelExt_In VARCHAR(10),
+		wTelExt_Out VARCHAR(10),
+		wStatusCode VARCHAR(50),
+		wIs_Success VARCHAR(1),
+		wLang VARCHAR(50),
+		wAction_Name NVARCHAR(50),
+		wRequest_Guid VARCHAR(200),
+		wHasIVR Char(1),
+		wRequest_Data NVARCHAR(2000),
+		record_count INT
+	)
+	SELECT * FROM @sTemp
 
-	--DECLARE @sTemp TABLE(
-	--	wStatus_Datetime Datetime,
-	--	wAgentCodeIn VARCHAR(14),
-	--	wAgentCode NVARCHAR(20),
-	--	wAgentCode_Display NVARCHAR(30),
-	--	wAgentCName NVARCHAR(30),
-	--	wTelNo VARCHAR(50),
-	--	wType VARCHAR(50),
-	--	wDuration INT,
-	--	wAnswerDt Datetime,
-	--	wTelExt_In VARCHAR(10),
-	--	wTelExt_Out VARCHAR(10),
-	--	wStatusCode VARCHAR(50),
-	--	wIs_Success VARCHAR(1),
-	--	wLang VARCHAR(50),
-	--	wAction_Name NVARCHAR(50),
-	--	wRequest_Guid VARCHAR(200),
-	--	wHasIVR Char(1),
-	--	wRequest_Data NVARCHAR(2000),
-	--	record_count INT
-	--)
-	--SELECT * FROM @sTemp
 
-
-	--RETURN;
-
+	RETURN;
+	*/
 
 
     IF @@trancount = 0

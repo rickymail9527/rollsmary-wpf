@@ -109,7 +109,7 @@ AS
                                     wUpdDt = s.wUpdDt ,
                                     wUpdBy = s.wUpdBy,
 									wBookingRid = s.wBookingRid,
-									wBookingType = ISNULL(s.wBookingType,'')
+									wBookingType = ISNULL(s.wBookingType, '')
                             FROM    #sDataSet_SetUnqualified s;
                 END;
             ELSE

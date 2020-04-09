@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[mAgentPreference]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mAgentPreference] ADD CONSTRAINT [PK_mAgentPreference] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mAgentPreference] ADD CONSTRAINT [PK_mAgentPreference] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

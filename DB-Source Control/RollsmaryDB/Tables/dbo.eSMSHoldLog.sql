@@ -18,7 +18,7 @@ CREATE TABLE [dbo].[eSMSHoldLog]
 [wQueueType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eSMSHoldLog__wQueueType] DEFAULT (''),
 [wPriority] [int] NOT NULL CONSTRAINT [DF__eSMSHoldLog__wPriority] DEFAULT ((5)),
 [wUpdDt] [datetime2] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eSMSHoldLog] ADD CONSTRAINT [PK_eSMSHoldLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSMSHoldLog] ADD CONSTRAINT [PK_eSMSHoldLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

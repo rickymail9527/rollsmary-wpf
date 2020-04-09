@@ -4,9 +4,9 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetSMSQueProcs]
     @pXML         XML,
-    @pActionType  CHAR(1),           -- I/U/D
+    @pActionType  CHAR(1), -- I/U/D
     @pMainCompNo  INT,
-    @pTestMode    INT           = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
+    @pTestMode    INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
     @pIsReturnRID CHAR(1),
     @pNonceToken  VARCHAR(64),
     @pErrCode     INT           = 0 OUTPUT,
@@ -16,16 +16,13 @@ BEGIN
     -- SET NOCOUNT ON added to prevent extra result sets from
     -- interfering with SELECT statements.
     SET NOCOUNT ON;
-	DECLARE @sThisTableName  VARCHAR(50)  = 'SMSQueProcs', -- For RowID
-			@sBeginTranCount INT          = 0,
-			@sRecCount       INT          = 0,
-			@sRuningIndex    INT          = 1,
-			@sRowID          BIGINT       = 0,
-			@sNow            DATETIME2(7) = dbo.fnUTC8Now(),
-			@sDelaySec       INT          = 60,
-			@sActionDT		 DATETIME2(7) = NULL;
-
-	SET @sActionDT = (DATEADD(SECOND, @sDelaySec, @sNow));
+    DECLARE @sThisTableName VARCHAR(50) = 'SMSQueProcs', -- For RowID
+            @sBeginTranCount INT = 0,
+            @sRecCount INT = 0,
+            @sRuningIndex INT = 1,
+            @sRowID BIGINT = 0,
+            @sNow DATETIME2(7) = dbo.fnUTC8Now();
+				
 
     DECLARE @vDataSet_SMSQueProcs TABLE
     (
@@ -103,30 +100,31 @@ BEGIN
             BEGIN TRAN;
         END;
 
-        IF
-        (
-            SELECT COUNT(1) FROM @vDataSet_SMSQueProcs AS vdssqp
-        ) > 1
-        BEGIN
-            DECLARE @sRtnCodeLog1    INT,
-                    @sErrMessageLog1 NVARCHAR(4000);
-            DECLARE @slogMsg NVARCHAR(2000);
-            SET @slogMsg = N'SMS count > 0' + CAST(@pXML AS NVARCHAR(MAX));
-            EXEC spa.WriteErrorLog 99,
-                                   99,
-                                   'DB',
-                                   'SETQUEPROCS',
-                                   'SetSMSQueProcs',
-                                   @slogMsg,
-                                   @sRtnCodeLog1 OUTPUT,
-                                   @sErrMessageLog1 OUTPUT;
-        END;
+		IF (SELECT COUNT(1) FROM @vDataSet_SMSQueProcs AS vdssqp) > 1
+		BEGIN
+			DECLARE @sRtnCodeLog1 INT,
+	        @sErrMessageLog1 NVARCHAR(4000);
+			DECLARE @slogMsg NVARCHAR(2000);
+			SET @slogMsg = 'SMS count > 0' + CAST(@pXML AS NVARCHAR(MAX));
+		    EXEC spa.WriteErrorLog 99, 99, 'DB', 'SETQUEPROCS', 'SetSMSQueProcs', @slogMsg, @sRtnCodeLog1 OUTPUT, @sErrMessageLog1 OUTPUT
+		END
 
         IF @pActionType = 'I'
         BEGIN
-            -- Special Handling for 'PITTRAN', 'PITTRAN_TRIP' Hold SMS, 因為有可能係 Gen SMS 期間做左接觸, 所以要由 H --> O
-            BEGIN
-                IF EXISTS
+			-- Special Handling for 'PITTRAN', 'PITTRAN_TRIP' Hold SMS, 因為有可能係 Gen SMS 期間做左接觸, 所以要由 H --> O
+			BEGIN
+				--UPDATE vdssqp
+				--SET vdssqp.RecStatus = 'O'
+				--FROM @vDataSet_SMSQueProcs               AS vdssqp
+				--INNER JOIN dbo.PitTran                   AS pt
+				--	ON pt.RowID = vdssqp.ReferRID
+				--INNER JOIN Rollsmary.dbo.eMDContactNotes AS emcn
+				--	ON emcn.wRollTranNo = pt.RollTranNo
+				--	   AND vdssqp.RecStatus IN ( 'H' )
+				--	   AND vdssqp.SMSType IN ( 'PITTRAN', 'PITTRAN_TRIP' )
+				--WHERE pt.RecStatus <> 'D'
+
+				IF EXISTS
                 (
                     SELECT 1
                     FROM @vDataSet_SMSQueProcs AS vdssqp
@@ -145,7 +143,7 @@ BEGIN
                            AND vdssqp.SMSType IN ( 'PITTRAN', 'PITTRAN_TRIP' )
                     WHERE pt.RecStatus <> 'D';
                 END;
-            END;
+			END
 
             -- Set RowID by Sequence
             UPDATE @vDataSet_SMSQueProcs
@@ -181,8 +179,7 @@ BEGIN
                 Priority,
                 ActionDT
             )
-            SELECT TOP 1
-                   qp.RowID,
+            SELECT TOP 1 qp.RowID,
                    qp.CompNo,
                    qp.SMSType,
                    qp.ReferRID,
@@ -190,19 +187,17 @@ BEGIN
                    qp.JsonRequest,
                    qp.JsonContent,
                    qp.RecStatus,
-                   @sNow                                                                                                                                         AS CrtDT,
+                   @sNow                                                                                                            AS CrtDT,
                    qp.CrtBy,
-                   --IIF(qp.SMSType IN ( 'TABLEROLL', 'TELEBETEXIT' ), DATEADD(SECOND, @sDelaySec, @sNow), IIF(qp.RecStatus = 'O', DATEADD(SECOND, @sDelaySec, @sNow), qp.ActionDT)) AS UpdDT,
-				   @sNow AS UpdDT,
+                   IIF(qp.SMSType IN ( 'TABLEROLL', 'TELEBETEXIT' ), DATEADD(SECOND, 60, @sNow), IIF(qp.RecStatus = 'O', DATEADD(SECOND, 60, @sNow), qp.ActionDT)) AS UpdDT,
                    qp.UpdBy,
                    qp.Response,
-                   qp.Priority,
-                   --IIF(qp.SMSType IN ( 'TABLEROLL', 'TELEBETEXIT' ), DATEADD(SECOND, @sDelaySec, @sNow), IIF(qp.RecStatus = 'O', DATEADD(SECOND, @sDelaySec, @sNow), qp.ActionDT)) AS ActionDT
-				   IIF(qp.RecStatus = 'O', IIF(@sActionDT >= qp.ActionDT, @sActionDT, qp.ActionDT), qp.ActionDT) AS ActionDT
-            FROM @vDataSet_SMSQueProcs AS qp
-            WHERE qp.SMSType NOT IN ( 'PITTRAN', 'PITTRAN_TRIP', 'MD_TRIP' );
+                   qp.[Priority],
+                   IIF(qp.SMSType IN ( 'TABLEROLL', 'TELEBETEXIT' ), DATEADD(SECOND, 60, @sNow), IIF(qp.RecStatus = 'O', DATEADD(SECOND, 60, @sNow), qp.ActionDT)) AS ActionDT
+            FROM @vDataSet_SMSQueProcs qp
+			WHERE qp.SMSType NOT IN ('PITTRAN','PITTRAN_TRIP','MD_TRIP')
 
-            INSERT INTO dbo.SMSQueProcs
+			INSERT INTO dbo.SMSQueProcs
             (
                 RowID,
                 CompNo,
@@ -220,8 +215,7 @@ BEGIN
                 Priority,
                 ActionDT
             )
-            SELECT TOP 1
-                   qp.RowID,
+            SELECT TOP 1 qp.RowID,
                    qp.CompNo,
                    qp.SMSType,
                    qp.ReferRID,
@@ -229,23 +223,17 @@ BEGIN
                    qp.JsonRequest,
                    qp.JsonContent,
                    qp.RecStatus,
-                   @sNow                                                                                                                                         AS CrtDT,
+                   @sNow                                                                                                            AS CrtDT,
                    qp.CrtBy,
-                   --IIF(qp.SMSType IN ( 'TABLEROLL', 'TELEBETEXIT' ), DATEADD(SECOND, @sDelaySec, @sNow), IIF(qp.RecStatus = 'O', DATEADD(SECOND, @sDelaySec, @sNow), qp.ActionDT)) AS UpdDT,
-				   @sNow AS UpdDT,
+                   IIF(qp.SMSType IN ( 'TABLEROLL', 'TELEBETEXIT' ), DATEADD(SECOND, 60, @sNow), IIF(qp.RecStatus = 'O', DATEADD(SECOND, 60, @sNow), qp.ActionDT)) AS UpdDT,
                    qp.UpdBy,
                    qp.Response,
-                   qp.Priority,
-                   --IIF(qp.SMSType IN ( 'TABLEROLL', 'TELEBETEXIT' ), DATEADD(SECOND, @sDelaySec, @sNow), IIF(qp.RecStatus = 'O', DATEADD(SECOND, @sDelaySec, @sNow), qp.ActionDT)) AS ActionDT
-				   IIF(qp.RecStatus = 'O', IIF(@sActionDT >= qp.ActionDT, @sActionDT, qp.ActionDT), qp.ActionDT) AS ActionDT
-            FROM @vDataSet_SMSQueProcs        AS qp
-            LEFT JOIN dbo.PitTran             AS pt
-                ON qp.ReferRID = pt.RowID
-            LEFT JOIN RollsMary.dbo.mSysTable AS mst
-                ON mst.wItemCode IN ( 'PROPS_CHIP_ACCT', 'PROPS_CHIP_ACCT_SCMV3' )
-                   AND mst.wValue = pt.AgentCodeIn
-            WHERE qp.SMSType IN ( 'PITTRAN', 'PITTRAN_TRIP', 'MD_TRIP' )
-                  AND mst.wValue IS NULL;
+                   qp.[Priority],
+                   IIF(qp.SMSType IN ( 'TABLEROLL', 'TELEBETEXIT' ), DATEADD(SECOND, 60, @sNow), IIF(qp.RecStatus = 'O', DATEADD(SECOND, 60, @sNow), qp.ActionDT)) AS ActionDT
+            FROM @vDataSet_SMSQueProcs qp
+			LEFT JOIN dbo.PitTran AS pt ON qp.ReferRID = pt.RowID 
+			LEFT JOIN Rollsmary.dbo.mSysTable mst ON mst.wItemCode IN('PROPS_CHIP_ACCT','PROPS_CHIP_ACCT_SCMV3') AND mst.wValue = pt.AgentCodeIn
+			WHERE qp.SMSType IN ('PITTRAN','PITTRAN_TRIP','MD_TRIP') AND mst.wValue IS NULL
         END;
         ELSE IF @pActionType = 'U'
         BEGIN
@@ -293,12 +281,12 @@ BEGIN
 
     END TRY
     BEGIN CATCH
-        DECLARE @sErrorNum          INT,
+        DECLARE @sErrorNum INT,
                 @sCatchErrorMessage NVARCHAR(4000),
-                @xstate             INT,
-                @sProcedureName     VARCHAR(100),
-                @sRtnCodeLog        INT,
-                @sErrMessageLog     NVARCHAR(4000);
+                @xstate INT,
+                @sProcedureName VARCHAR(100),
+                @sRtnCodeLog INT,
+                @sErrMessageLog NVARCHAR(4000);
 
         SET @sErrorNum = ERROR_NUMBER();
         SET @sCatchErrorMessage = ERROR_MESSAGE();

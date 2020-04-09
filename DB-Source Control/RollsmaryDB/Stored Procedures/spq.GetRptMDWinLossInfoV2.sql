@@ -496,7 +496,7 @@ BEGIN
 			 (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), @sNow) - ISNULL(iou.wCreditDay, 0) + 1)) AS wDayPassed
 	   FROM #sLvAgentLst tala
 	   INNER JOIN dbo.eIOUTran AS iou WITH (NOLOCK) ON tala.wAgentCodeIn = iou.wAgentCodeIn
-											 AND iou.wTranType IN ('SO', 'IO', 'CIO','PO')
+											 AND iou.wTranType IN ('SO', 'IO', 'CIO')
 	   UNION ALL
 	   SELECT
 		  tala.wLvlAgentCodeIn,
@@ -507,7 +507,7 @@ BEGIN
 			 (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), @sNow) - ISNULL(iou.wCreditDay, 0) + 1)) AS wDayPassed
 	   FROM #sLvAgentLst tala
 	   INNER JOIN arch.vwIOUTran AS iou WITH (NOLOCK) ON tala.wAgentCodeIn = iou.wAgentCodeIn
-											   AND iou.wTranType IN ('SO', 'IO', 'CIO','PO')
+											   AND iou.wTranType IN ('SO', 'IO', 'CIO')
 	   UNION ALL
 	   SELECT
 		  tala.wLvlAgentCodeIn,
@@ -671,5 +671,4 @@ BEGIN
 	   IF object_id('tempdb..#sIOUDayPassed') IS NOT NULL
 			DROP TABLE #sIOUDayPassed
 END
-
 GO

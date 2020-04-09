@@ -178,7 +178,7 @@ BEGIN
 						FROM eIOUPenalty ip
 						LEFT JOIN mCompany mc
 							ON ip.wCompNo = mc.wCompNo
-						INNER join dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl ON cl.wCurr= ip.wCurrCode AND   wToCurr = @wCurrCode
+						INNER JOIN  dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl ON cl.wCurr= ip.wCurrCode AND   wToCurr = @wCurrCode
 						WHERE ip.wActionType = ''
 							AND ip.wDisable_Current = 0
 							AND ip.wDisable_Permanent = 0
@@ -268,7 +268,7 @@ BEGIN
 						FROM eIOUPenalty ip
 						LEFT JOIN mCompany mc
 							ON ip.wCompNo = mc.wCompNo
-						INNER join dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl ON cl.wCurr= ip.wCurrCode AND   wToCurr = @wCurrCode
+						INNER JOIN  dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl ON cl.wCurr= ip.wCurrCode AND   wToCurr = @wCurrCode
 						WHERE wGuid = @wGuid
 						
 					
@@ -374,7 +374,7 @@ BEGIN
 						exec dbo.spaGetRowID @pRowCompNo, 'eIOUPenalty', 1, @sRID output	
 						IF (isnull(@wRefNo, '') <> '') BEGIN	
 							if @wMType='IOU'		
-								SET @wIOURid = (Select RowID From eIOUTran Where wRefNo = @wRefNo And wTranType In ('IO','SO','CIO','PO'))
+								SET @wIOURid = (Select RowID From eIOUTran Where wRefNo = @wRefNo And wTranType In ('IO','SO','CIO'))
 							else
 								SET @wIOURid = (Select RowID From eSpecialIOUTran Where wRefNo = @wRefNo And wTranType In ('IO','SO','CIO') and wType=@wMType )
 						END
@@ -681,8 +681,8 @@ BEGIN
 							--		   Convert(nvarchar(17), @sRID) as wGuid, 'IOUPENALTY', p.wUpdBy, @sLogAddDateTimeLastSec, 0, 'N', 'N', '' as wInterestYearMth, null, null, 'N'
 							--	From #tmpIOUPenalty p
 							--		Left Join mAgent m on m.wAgentCodeIn = p.wAgentCodeIn		
-							--		LEFT join dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl ON cl.wCurr= p.wCurrCode AND   cl.wToCurr = ISNULL(wSettleCurrCode,'HKD')
-							--		LEFT join dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl2 ON cl2.wCurr= ISNULL(wSettleCurrCode,'HKD') AND   cl2.wToCurr = 'HKD'		
+							--		LEFT JOIN   dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl ON cl.wCurr= p.wCurrCode AND   cl.wToCurr = ISNULL(wSettleCurrCode,'HKD')
+							--		LEFT JOIN  dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl2 ON cl2.wCurr= ISNULL(wSettleCurrCode,'HKD') AND   cl2.wToCurr = 'HKD'		
 							--	 WHERE wRowID = @sLoopStart
 								DELETE FROM #sChipUpdate
 
@@ -705,8 +705,8 @@ BEGIN
 									   Convert(nvarchar(17), @sRID) as wGuid, 'IOUPENALTY', p.wUpdBy, @sLogAddDateTimeLastSec, 0, 'N', 'N', '' as wInterestYearMth, null, null, 'N',0,0,0,0,0,0
 								From #tmpIOUPenalty p
 									Left Join mAgent m on m.wAgentCodeIn = p.wAgentCodeIn		
-									LEFT join dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl ON cl.wCurr= p.wCurrCode AND   cl.wToCurr = ISNULL(wSettleCurrCode,'HKD')
-									LEFT join dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl2 ON cl2.wCurr= ISNULL(wSettleCurrCode,'HKD') AND   cl2.wToCurr = 'HKD'		
+									LEFT JOIN   dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl ON cl.wCurr= p.wCurrCode AND   cl.wToCurr = ISNULL(wSettleCurrCode,'HKD')
+									LEFT JOIN  dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl2 ON cl2.wCurr= ISNULL(wSettleCurrCode,'HKD') AND   cl2.wToCurr = 'HKD'		
 								 WHERE wRowID = @sLoopStart
 
 								 SELECT @sXMLStr = (SELECT * 
@@ -747,8 +747,8 @@ BEGIN
 							--		   Convert(nvarchar(17), @sRID) as wGuid, 'IOUPENALTY', p.wUpdBy, @sLogAddDateTime, 0, 'N', 'N', '' as wInterestYearMth, null, null, 'N'
 							--	From #tmpIOUPenalty p
 							--		Left Join mAgent m on m.wAgentCodeIn = p.wAgentCodeIn		
-							--		LEFT JOIN dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl ON cl.wCurr= p.wCurrCode AND   cl.wToCurr = ISNULL(wSettleCurrCode,'HKD')
-							--		LEFT JOIN dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl2 ON cl2.wCurr= ISNULL(wSettleCurrCode,'HKD') AND   cl2.wToCurr = 'HKD'				
+							--		LEFT JOIN   dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl ON cl.wCurr= p.wCurrCode AND   cl.wToCurr = ISNULL(wSettleCurrCode,'HKD')
+							--		LEFT JOIN  dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl2 ON cl2.wCurr= ISNULL(wSettleCurrCode,'HKD') AND   cl2.wToCurr = 'HKD'				
 							--	 WHERE wRowID = @sLoopStart
 
 								DELETE FROM #sChipUpdate
@@ -777,8 +777,8 @@ BEGIN
 									   ISNULL(@pGuid,Convert(nvarchar(17), @sRID)) as wGuid, 'IOUPENALTY', p.wUpdBy, @sLogAddDateTime, 0, 'N', 'N', '' as wInterestYearMth, null, null, 'N',0,0,0,0,0,0
 								From #tmpIOUPenalty p
 									Left Join mAgent m on m.wAgentCodeIn = p.wAgentCodeIn		
-									LEFT JOIN dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl ON cl.wCurr= p.wCurrCode AND   cl.wToCurr = ISNULL(wSettleCurrCode,'HKD')
-									LEFT JOIN dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl2 ON cl2.wCurr= ISNULL(wSettleCurrCode,'HKD') AND   cl2.wToCurr = 'HKD'				
+									LEFT JOIN   dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl ON cl.wCurr= p.wCurrCode AND   cl.wToCurr = ISNULL(wSettleCurrCode,'HKD')
+									LEFT JOIN  dbo.fnGetCurrListByDate('','', dbo.fnUTC8Now()) cl2 ON cl2.wCurr= ISNULL(wSettleCurrCode,'HKD') AND   cl2.wToCurr = 'HKD'				
 								 WHERE wRowID = @sLoopStart
 								 
 
@@ -876,6 +876,4 @@ BEGIN
 		RETURN -1
 	END CATCH
 END
-
-
 GO

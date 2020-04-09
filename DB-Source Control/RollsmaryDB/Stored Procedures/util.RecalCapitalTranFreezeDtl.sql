@@ -75,18 +75,9 @@ BEGIN
 		@wIOURefNo VARCHAR(15),
 		@wLocationGrp VARCHAR(15)
 
-	declare cuTemp cursor FOR
-		WITH cteAllCapitalTran AS (
-			 SELECT 
-				RowID, wCompNo, wAgentCodeIn, wAmount, wTranType, wType, wCurDateTime ,wLinkRefNo, wDate, wIOURid, wIOUType, wIOURefNo,wCurrCode,wFxRate, wAmountHKD 
-			 FROM dbo.eCapitalTran AS ect
-			 UNION ALL
-			 SELECT 
-				RowID, wCompNo, wAgentCodeIn, wAmount, wTranType, wType, wCurDateTime ,wLinkRefNo, wDate, wIOURid, wIOUType, wIOURefNo,wCurrCode,wFxRate, wAmountHKD 
-			 FROM arch.vwCapitalTran AS vct
-		)
+	declare cuTemp cursor for
 		select RowID, wCompNo, wAgentCodeIn, CASE WHEN wTranType = 'CS' THEN 1 ELSE -1 END * wAmount, wTranType, wType, wCurDateTime ,wLinkRefNo, wDate, wIOURid, wIOUType, wIOURefNo,wCurrCode,wFxRate, CASE WHEN wTranType = 'CS' THEN 1 ELSE -1 END * wAmountHKD
-			from cteAllCapitalTran WHERE wType = 'F'
+			from eCapitalTran WHERE wType = 'F'
 			order by wCurDateTime 
 	open cuTemp
     fetch from cuTemp into @RowId, @wCompNo, @wAgentCodeIn, @wAmount, @wTranType, @wType, @wCurDateTime,@wLinkRefNo, @wDate, @wIOURid, @wMType, @wIOURefNo,@wCurrCode,@wFxRate,@wAmountHKD
@@ -96,47 +87,37 @@ BEGIN
 	-- Code From Trigger
 	----------------------------------------------------------------------------
 			IF (@wMType = 'IOU') BEGIN
-				WITH cteAllIOUTran AS (
-				    SELECT RowID, wAgentCodeIn FROM dbo.eIOUTran AS eit
-				    UNION ALL
-				    SELECT RowID, wAgentCodeIn FROM arch.vwIOUTran AS vit
-				)
-				Select @sIOUAgentCodeIn = iou.wAgentCodeIn From cteAllIOUTran iou Where iou.RowID = @wIOURid
+				Select @sIOUAgentCodeIn = iou.wAgentCodeIn From eIOUTran iou Where iou.RowID = @wIOURid
 			END
 			ELSE IF (@wMType ='F' or @wMType ='Y') BEGIN
-				WITH cteAllSpecialIOUTran AS (
-				    SELECT RowID, wAgentCodeIn FROM dbo.eSpecialIOUTran AS eit
-				    UNION ALL
-				    SELECT RowID, wAgentCodeIn FROM arch.vwSpecialIOUTran AS vit
-				)
-				Select @sIOUAgentCodeIn = iou.wAgentCodeIn From cteAllSpecialIOUTran iou Where iou.RowID = @wIOURid
+				Select @sIOUAgentCodeIn = iou.wAgentCodeIn From eSpecialIOUTran iou Where iou.RowID = @wIOURid
 			END
 
 
 			IF @wAmount < 0 AND (Select count(*) from #eCapitalTranFreezeDtl Where wAgentCodeIn = @wAgentCodeIn And wIOUType = @wMType And wIOURefNo = @wIOURefNo AND wEndDate IS NULL) >0 BEGIN
                 INSERT INTO @sSettleCapitalTranFreezeDtl
 				SELECT * FROM #eCapitalTranFreezeDtl fd 
-				Where fd.wAgentCodeIn = @wAgentCodeIn And fd.wIOUType = @wMType And fd.wIOURefNo = @wIOURefNo AND fd.wEndDate IS NULL
+				Where wAgentCodeIn = @wAgentCodeIn And wIOUType = @wMType And wIOURefNo = @wIOURefNo AND wEndDate IS NULL
 				
 				SET @sTotalSettle = @wAmount * -1
 				SET @sTotalSettleHKD = @wAmountHKD * -1
 				WHILE (@sTotalSettle > 0) BEGIN
-					SELECT TOP 1 @sFreezeAmt = fd.wFreezeAmt,
-					@sSettleAmt = fd.wSettleAmt + (CASE WHEN @wAmount < 0 THEN CASE WHEN @sTotalSettle > fd.wFreezeAmt THEN fd.wFreezeAmt ELSE @sTotalSettle END ELSE 0 END),
-					@sFreezeAmtHKD = fd.wFreezeAmtHKD,
-					@sSettleAmtHKD = fd.wSettleAmtHKD + (CASE WHEN @wAmountHKD < 0 THEN CASE WHEN @sTotalSettleHKD > fd.wFreezeAmtHKD THEN fd.wFreezeAmtHKD ELSE @sTotalSettleHKD END ELSE 0 END),
+					SELECT TOP 1 @sFreezeAmt = wFreezeAmt,
+					@sSettleAmt = wSettleAmt + (CASE WHEN @wAmount < 0 THEN CASE WHEN @sTotalSettle > wFreezeAmt THEN wFreezeAmt ELSE @sTotalSettle END ELSE 0 END),
+					@sFreezeAmtHKD = wFreezeAmtHKD,
+					@sSettleAmtHKD = wSettleAmtHKD + (CASE WHEN @wAmountHKD < 0 THEN CASE WHEN @sTotalSettleHKD > wFreezeAmtHKD THEN wFreezeAmtHKD ELSE @sTotalSettleHKD END ELSE 0 END),
 					@sPreRowID = fd.RowID
 					From #eCapitalTranFreezeDtl fd 
-					Where fd.wAgentCodeIn = @wAgentCodeIn And fd.wIOUType = @wMType And fd.wIOURefNo = @wIOURefNo AND fd.wEndDate IS NULL
+					Where wAgentCodeIn = @wAgentCodeIn And wIOUType = @wMType And wIOURefNo = @wIOURefNo AND wEndDate IS NULL
 
-					Update fd Set fd.wFreezeAmt = @sFreezeAmt,
-						  fd.wSettleAmt = @sFreezeAmt,
-						  fd.wFreezeAmtHKD = @sFreezeAmtHKD,
-						  fd.wSettleAmtHKD = @sFreezeAmtHKD,
-						  fd.wFxRate= @wFxRate,
-						  fd.wEndDate = convert(date, @wDate)
+					Update fd Set wFreezeAmt = @sFreezeAmt,
+						  wSettleAmt = @sFreezeAmt,
+						  wFreezeAmtHKD = @sFreezeAmtHKD,
+						  wSettleAmtHKD = @sFreezeAmtHKD,
+						  wFxRate= @wFxRate,
+						  wEndDate = convert(date, @wDate)
 					From #eCapitalTranFreezeDtl fd 
-					Where fd.RowID = @sPreRowID
+					Where RowID = @sPreRowID
 
 					SET @sTotalSettle = @sTotalSettle - @sSettleAmt
 					SET @sTotalSettleHKD = @sTotalSettleHKD - @sSettleAmtHKD
@@ -150,9 +131,9 @@ BEGIN
                             wCurrCode, wFxRate, wFreezeAmtHKD, wSettleAmtHKD, wOrgDate
 						)
 						SELECT 
-                        	ectfd.wAgentCodeIn, @wCurDateTime, ectfd.wIOUAgentCodeIn, ectfd.wIOURid, ectfd.wIOUType, 
-                            ectfd.wIOURefNo, convert(date, @wDate), @sFreezeAmt - @sSettleAmt, 0, NULL, 
-                            ectfd.wCurrCode, ectfd.wFxRate, @sFreezeAmtHKD - @sSettleAmtHKD, 0, ectfd.wOrgDate
+                        	wAgentCodeIn, @wCurDateTime, wIOUAgentCodeIn, wIOURid, wIOUType, 
+                            wIOURefNo, convert(date, @wDate), @sFreezeAmt - @sSettleAmt, 0, NULL, 
+                            wCurrCode, wFxRate, @sFreezeAmtHKD - @sSettleAmtHKD, 0, wOrgDate
 						FROM 
                         	#eCapitalTranFreezeDtl ectfd 
                         WHERE 
@@ -181,11 +162,6 @@ BEGIN
 	DEALLOCATE cuTemp
     
     -- Return Different
-    ;WITH cteAllCapitalTranFreezeDtl AS (
-	   SELECT wIOURid, wStartDate, wEndDate, wFreezeAmt, wSettleAmt, RowID FROM dbo.eCapitalTranFreezeDtl AS ectfd
-	   UNION ALL
-	   SELECT wIOURid, wStartDate, wEndDate, wFreezeAmt, wSettleAmt, RowID FROM arch.vwCapitalTranFreezeDtl AS vctfd
-    )
     SELECT 
     	wCal = 'Calculate: ',
         tmp.wIOURefNo,
@@ -194,7 +170,7 @@ BEGIN
     FROM 
     	#eCapitalTranFreezeDtl tmp 
     LEFT JOIN
-    	cteAllCapitalTranFreezeDtl ctf ON 
+    	dbo.eCapitalTranFreezeDtl ctf ON 
         	tmp.wIOURid = ctf.wIOURid AND 
             tmp.wStartDate = ctf.wStartDate AND 
             ((tmp.wEndDate IS NULL AND ctf.wEndDate IS NULL) OR (tmp.wEndDate = ctf.wEndDate))
@@ -215,6 +191,4 @@ BEGIN
     
     DROP TABLE #eCapitalTranFreezeDtl
 END
-
-
 GO

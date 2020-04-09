@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [util].[spaOperateTran_Recal]
 	/*
 		Declare @sRtnCode int, @sErrMessage nvarchar(2000)
@@ -115,8 +116,6 @@ BEGIN
 		RETURN -1
 	END CATCH
 END
-
-
 
 
 GO

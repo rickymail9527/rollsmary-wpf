@@ -32,12 +32,8 @@ BEGIN
 		@pRowID				BIGINT,
 		@pAction			CHAR(1),
 		--end From xml
-		@sNow				DATETIME2 = dbo.fnUTC8Now(),
-		@pAgentCodeIn		VARCHAR(14)='';
-		
-	DECLARE @sAgentCodeInSyncToSUNPBX TABLE(
-		wAgentCodeIn VARCHAR(14)
-	)
+		@sNow				DATETIME2 = dbo.fnUTC8Now()
+
 	SET @sBeginTranCount = @@trancount;
     SELECT  @pErrCode = 0 ,
             @pErrMsg = '';
@@ -63,10 +59,6 @@ BEGIN
 			BEGIN
 				BEGIN TRAN;
 			END;
-
-			INSERT INTO @sAgentCodeInSyncToSUNPBX 
-			SELECT ti.wAgentCodeIn FROM #sTempImport ti 
-
 
 		--DELETE GROUP	除戶口下所有VIP Group and Codng
 
@@ -191,24 +183,9 @@ BEGIN
 		ON ti.wAgentCodeIn = af.wAgentCodeIn AND af.wDeptRid = dp.RowID AND af.wTeamRid = ta.RowID  AND af.wYearMth = '' AND af.wStatus = 'A'
 		WHERE ti.wActionCode = 'ADD AND SET MAIN'
 
-	  IF (SELECT wAgentCodeIn FROM @sAgentCodeInSyncToSUNPBX) IS NOT NULL
-		BEGIN							
-				DECLARE MY_CURSOR CURSOR 
-				LOCAL STATIC READ_ONLY FORWARD_ONLY
-				FOR 
-				SELECT DISTINCT wAgentCodeIn 
-				FROM @sAgentCodeInSyncToSUNPBX
 
-				OPEN MY_CURSOR
-				FETCH NEXT FROM MY_CURSOR INTO @pAgentCodeIn
-				WHILE @@FETCH_STATUS = 0
-				BEGIN 					
-					EXEC [spa].[SetSyncApiToSUNPBX] @pAgentCodeIn
-					FETCH NEXT FROM MY_CURSOR INTO @pAgentCodeIn
-				END
-				CLOSE MY_CURSOR
-				DEALLOCATE MY_CURSOR			
-		END	
+
+			
 	 END TRY
 	 BEGIN CATCH
 		DECLARE 

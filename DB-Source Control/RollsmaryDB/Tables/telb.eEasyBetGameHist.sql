@@ -23,13 +23,13 @@ CREATE TABLE [telb].[eEasyBetGameHist]
 [wFundInRid] [bigint] NOT NULL CONSTRAINT [DF_eEasyBetGameHist_wFundInRid] DEFAULT ((0)),
 [wFundOutRid] [bigint] NOT NULL CONSTRAINT [DF_eEasyBetGameHist_wFundOutRid] DEFAULT ((0)),
 [wPropsChipRollTranRid] [bigint] NOT NULL CONSTRAINT [DF_eEasyBetGameHist_wPropsChipRollTranRid] DEFAULT ((0)),
-[wHasSeat] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eEasyBetG__wHasS__26595A05] DEFAULT ('Y'),
-[wSeatNo] [int] NOT NULL CONSTRAINT [DF__eEasyBetG__wSeat__274D7E3E] DEFAULT ((0))
+[wSeatNo] [int] NOT NULL CONSTRAINT [DF__eEasyBetG__wSeat__3E9895E5] DEFAULT ((0)),
+[wHasSeat] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eEasyBetG__wHasS__26595A05] DEFAULT ('Y')
 ) ON [OLTP_DFG]
 GO
 ALTER TABLE [telb].[eEasyBetGameHist] ADD CONSTRAINT [PK_eEasyBetGameHist] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eEasyBetGameHist_02] ON [telb].[eEasyBetGameHist] ([wImportRid]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eEasyBetGameHist_02] ON [telb].[eEasyBetGameHist] ([wImportRid]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eEasyBetGameHist_01] ON [telb].[eEasyBetGameHist] ([wSessionID], [wTranDateTime], [wSeqNo]) INCLUDE ([wBalAmt], [wNRefBalAmt]) ON [OLTP_IFG]
 GO

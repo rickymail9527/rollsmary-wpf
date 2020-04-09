@@ -548,6 +548,7 @@ AS
 				ON 1 = 1
 					AND tl.Labels = 'HOLDGIFT'
 			OUTER APPLY (SELECT mai.wAgentCodeIn FROM dbo.mAgentIdentity mai 
+			                       INNER JOIN dbo.mAgentLabel ml ON ml.wLabelCode = mai.wType 
 								   INNER JOIN dbo.mDepartment dm ON mai.wDeptRid = dm.RowID AND dm.wCode = 'MEMBER' 
 								   WHERE  mai.wAgentCodeIn = dca.wAgentCodeIn AND  mai.wType =  'DE_FREEZE_GIFT' AND mai.wValue = 'Y') AS  maidf
 			WHERE dca.wDayPassed >= 100 AND maidf.wAgentCodeIn IS NULL 
@@ -565,6 +566,7 @@ AS
 				ON 1 = 1
 					AND tl.Labels = 'HOLDSERVICE'
 		    OUTER APPLY (SELECT mai.wAgentCodeIn FROM dbo.mAgentIdentity mai 
+			                       INNER JOIN dbo.mAgentLabel ml ON ml.wLabelCode = mai.wType 
 								   INNER JOIN dbo.mDepartment dm ON mai.wDeptRid = dm.RowID AND dm.wCode = 'MEMBER' 
 								   WHERE  mai.wAgentCodeIn = dca.wAgentCodeIn AND  mai.wType =  'DE_FREEZE_SERVICE' AND mai.wValue = 'Y') AS  maids
 			WHERE dca.wDayPassed >= 100 AND maids.wAgentCodeIn IS NULL
@@ -1128,6 +1130,7 @@ AS
 			DROP TABLE #GetAgentSummaryCredit_ResultData
 		
     END;
+
 
 
 

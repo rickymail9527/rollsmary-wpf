@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 
-CREATE VIEW [dbo].[vwCompanyCurrCode]
+Create View [dbo].[vwCompanyCurrCode]
 AS
 Select  
 	c.RowID, c.wCompNo, c.wCName, c.wEName, c.wShortName, c.wSortSeq, c.wCurrCode, c.wLocation, c.wStatus, c.wTerminateDate, 
@@ -21,8 +21,6 @@ Select
     	mCurrency curr ON c.wCurrCode = curr.wCurrCode
 	Left Join 
     	mUsr p on p.RowId = c.wUpdBy
-
-
 
 
 GO

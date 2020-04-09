@@ -17,5 +17,4 @@ BEGIN
 	  FROM [dbo].[eRollTranDtlRatio] WHERE wReferRID = @pReferRID
 	  ORDER BY wRollTypeCode DESC
 END
-
 GO

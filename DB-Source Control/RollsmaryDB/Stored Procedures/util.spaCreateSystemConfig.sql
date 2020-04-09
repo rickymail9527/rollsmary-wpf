@@ -2,14 +2,14 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [util].[spaCreateSystemConfig] (
 	/*
 		exec [util].[spaCreateSystemConfig] 'GEN_CURR_LIST'
 		exec [util].[spaCreateSystemConfig] 'CHECK_ROLLTRAN_FXRATE'
 		exec [util].[spaCreateSystemConfig] 'GEN_COMP_ACC'
-		exec [util].[spaCreateSystemConfig] 'GEN_SPECAPP_M_ACC'
 	*/
-	@pType VARCHAR(50) -- 'GEN_CURR_LIST'				-- 'GEN_SPECAPP_M_ACC'(要在Sp Daily Call 加上新增的類型(自動生成) OP#16359 [好e投] 設定好E投 [特批M戶口]  20180206) 
+	@pType VARCHAR(50) -- 'GEN_CURR_LIST'
 	)
 AS
 BEGIN
@@ -33,17 +33,6 @@ BEGIN
 		DECLARE @sPrevYearMth VARCHAR(6)
 		DECLARE @sCurDate DATE
 		
-		IF @pType = 'GEN_SPECAPP_M_ACC' OR @pType = 'GEN_COMP_ACC' BEGIN	-- 'GEN_SPECAPP_M_ACC'(要在Sp Daily Call 加上新增的類型(自動生成) OP#16359 [好e投] 設定好E投 [特批M戶口]  20180206) 
-			CREATE TABLE #sDataSet (
-					wRowNum BIGINT,
-					RowID BIGINT,
-					wType VARCHAR(30),
-					wValue NVARCHAR(30),
-					wYearMth VARCHAR(6),
-					wUpdBy BIGINT,
-					wRemark NVARCHAR(200)
-			)
-		END
 
 		SET @sCurDate = GETDATE()
 
@@ -289,16 +278,15 @@ BEGIN
 		IF (@pType = 'GEN_COMP_ACC')
 		BEGIN
 			
-			-- 'GEN_SPECAPP_M_ACC'(要在Sp Daily Call 加上新增的類型(自動生成) OP#16359 [好e投] 設定好E投 [特批M戶口]  20180206) 
-			--CREATE TABLE #sDataSet (
-			--	wRowNum BIGINT,
-			--	RowID BIGINT,
-			--	wType VARCHAR(30),
-			--	wValue NVARCHAR(30),
-			--	wYearMth VARCHAR(6),
-			--	wUpdBy BIGINT,
-			--	wRemark NVARCHAR(200)
-			--)
+			CREATE TABLE #sDataSet (
+				wRowNum BIGINT,
+				RowID BIGINT,
+				wType VARCHAR(30),
+				wValue NVARCHAR(30),
+				wYearMth VARCHAR(6),
+				wUpdBy BIGINT,
+				wRemark NVARCHAR(200)
+			)
 
 			SELECT @sYearMth = wYear + wMonth
 			FROM mSettlePeriod
@@ -373,81 +361,6 @@ BEGIN
 			--
 		END
         
-	-- (要在Sp Daily Call 加上新增的類型(自動生成) OP#16359 [好e投] 設定好E投 [特批M戶口]  20180206) 
-		IF (@pType = 'GEN_SPECAPP_M_ACC')
-		BEGIN	
-			SELECT @sYearMth = wYear + wMonth
-			FROM mSettlePeriod
-			WHERE wCompNo = 10
-				AND @sCurDate BETWEEN wStartDate AND wEndDate
-
-			IF (SELECT COUNT(1) FROM dbo.mAgentCategory mac WHERE mac.wType = 'SPECAPP_M_ACC' AND mac.wYearMth = @sYearMth) = 0
-			BEGIN
-				SELECT TOP 1 @sPrevYearMth = mac.wYearMth
-				FROM dbo.mAgentCategory mac
-				WHERE mac.wType = 'SPECAPP_M_ACC'
-					AND mac.wYearMth < @sYearMth
-				ORDER BY mac.wYearMth DESC
-				
-				INSERT INTO #sDataSet
-				        ( wRowNum ,
-				          RowID ,
-				          wType ,
-				          wValue ,
-				          wYearMth ,
-				          wUpdBy ,
-						  wRemark
-				        )
-				SELECT ROW_NUMBER() OVER ( ORDER BY RowID ),
-					   mac.RowID ,
-                       mac.wType ,
-                       mac.wValue ,
-                       @sYearMth ,
-                       1000000000 ,
-					   mac.wRemark
-				FROM dbo.mAgentCategory mac
-				WHERE mac.wYearMth = @sPrevYearMth
-					AND mac.wType = 'SPECAPP_M_ACC'
-
-				-- Set RowID by Sequence
-				UPDATE #sDataSet
-				SET RowID = 0;
-
-				SELECT @sRecCount = COUNT(*)
-				FROM #sDataSet
-
-				WHILE @sRuningIndex <= @sRecCount
-				BEGIN
-					EXEC spa.GetRowId 95, 'mAgentCategory', @sRowID OUTPUT
-
-					UPDATE #sDataSet
-					SET RowID = @sRowID
-					WHERE wRowNum = @sRuningIndex
-
-					SET @sRuningIndex = @sRuningIndex + 1;
-				END
-
-				INSERT INTO [dbo].[mAgentCategory] (
-					[RowID],
-					[wType],
-					[wValue],
-					[wYearMth],
-					[wUpdBy],
-					[wUpdDt],
-					[wRemark]
-					)
-				SELECT [RowID],
-					[wType],
-					[wValue],
-					[wYearMth],
-					[wUpdBy],
-					dbo.fnUTC8Now(),
-					[wRemark]
-				FROM #sDataSet
-
-			END
-			--
-		END
 
 		IF @sBeginTranCount = 0
 			AND @@trancount > 0
@@ -462,10 +375,9 @@ BEGIN
 		IF @@trancount <> 0
 			ROLLBACK TRAN
 
-		SELECT ERROR_MESSAGE()
+		SELECT error_message()
 
 		RETURN - 1
 	END CATCH
 END
-
 GO

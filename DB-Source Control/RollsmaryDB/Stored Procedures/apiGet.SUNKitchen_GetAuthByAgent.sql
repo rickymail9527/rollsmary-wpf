@@ -53,7 +53,7 @@ AS
                wForeground
          FROM CRM.dbo.fnGetAgentAccountType('zh-TW');
 	    ------------------------------------END 戶口級別--------------------------------------------
-
+        
         ------------------------------------戶口身份--------------------------------------------
         DECLARE @vAgentIdentity TABLE (
             wCode       VARCHAR(30) PRIMARY KEY,

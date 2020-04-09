@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -961,6 +961,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 房額配置.
+        /// </summary>
+        public static string action_ROOMALLOTMENT_type {
+            get {
+                return ResourceManager.GetString("action_ROOMALLOTMENT_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 無戶口限制.
         /// </summary>
         public static string action_RPT_CHECK_AGENT_type {
@@ -1033,6 +1042,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 服務備註.
+        /// </summary>
+        public static string action_SERVICEREMARK_type {
+            get {
+                return ResourceManager.GetString("action_SERVICEREMARK_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 截更.
         /// </summary>
         public static string action_SHIFTCUT_type {
@@ -1065,6 +1083,15 @@ namespace RollsMary.Share.Resources {
         public static string action_SHOWCAPITAL_type {
             get {
                 return ResourceManager.GetString("action_SHOWCAPITAL_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 訂房記錄.
+        /// </summary>
+        public static string action_SHOWDEPTROOMLOG_type {
+            get {
+                return ResourceManager.GetString("action_SHOWDEPTROOMLOG_type", resourceCulture);
             }
         }
         
@@ -31468,6 +31495,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 服務備註：.
+        /// </summary>
+        public static string txtDeptRoomServiceRemark {
+            get {
+                return ResourceManager.GetString("txtDeptRoomServiceRemark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 未完成.
         /// </summary>
         public static string txtDeptRoomUnCompleted {
@@ -33966,6 +34002,15 @@ namespace RollsMary.Share.Resources {
         public static string txtFilter {
             get {
                 return ResourceManager.GetString("txtFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 篩選....
+        /// </summary>
+        public static string txtFilterFollowStaff {
+            get {
+                return ResourceManager.GetString("txtFilterFollowStaff", resourceCulture);
             }
         }
         
@@ -48591,7 +48636,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 待定.
+        ///   Looks up a localized string similar to 待覆.
         /// </summary>
         public static string txtPending {
             get {
@@ -73248,6 +73293,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 分配率.
+        /// </summary>
+        public static string typeDEPTREQUESTROOM_FOLLOWSUMMARY_Core {
+            get {
+                return ResourceManager.GetString("typeDEPTREQUESTROOM_FOLLOWSUMMARY_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 貴賓服務部.
         /// </summary>
         public static string typeDEPTREQUESTROOM_HOUSEKEEPER_Core {
@@ -74504,6 +74558,24 @@ namespace RollsMary.Share.Resources {
         public static string typeHOTELROOMPRICELST_Core1 {
             get {
                 return ResourceManager.GetString("typeHOTELROOMPRICELST_Core1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 房價報表.
+        /// </summary>
+        public static string typeHOTELROOMPRICERPT_Core {
+            get {
+                return ResourceManager.GetString("typeHOTELROOMPRICERPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 房價報表.
+        /// </summary>
+        public static string typeHOTELROOMPRICERPT_CRMReport {
+            get {
+                return ResourceManager.GetString("typeHOTELROOMPRICERPT_CRMReport", resourceCulture);
             }
         }
         
@@ -83335,6 +83407,15 @@ namespace RollsMary.Share.Resources {
         public static string wAgentAccount {
             get {
                 return ResourceManager.GetString("wAgentAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 身份.
+        /// </summary>
+        public static string wAgentAccountType {
+            get {
+                return ResourceManager.GetString("wAgentAccountType", resourceCulture);
             }
         }
         

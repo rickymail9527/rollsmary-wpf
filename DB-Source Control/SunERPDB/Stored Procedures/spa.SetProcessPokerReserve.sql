@@ -4,12 +4,11 @@ SET ANSI_NULLS ON
 GO
 
 CREATE PROCEDURE [spa].[SetProcessPokerReserve]
-	@pXML XML,
-	-- @pPokerReserveRID BIGINT,
+	@pPokerReserveRID BIGINT,
     @pPokerTranRID BIGINT,
 	@pAgentCodeIn VARCHAR(14),
-	-- @pRecStage VARCHAR(10),
-	-- @pRecordState VARCHAR(1),
+	@pRecStage VARCHAR(10),
+	@pRecordState VARCHAR(1),
 	@pMainCompNo INT,
 	@pTestMode   INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	@pErrCode    INT     = 0 OUTPUT,
@@ -18,10 +17,12 @@ AS
 BEGIN
    	DECLARE @sNow DATETIME2(7) = dbo.fnUTC8Now(),
 		    @sBeginTranCount INT = 0,
-			-- @sRowID BIGINT = ISNULL(@pPokerReserveRID, 0),
-			@sSetPokerReserve XML;
-			-- @sThisTableName VARCHAR(50) = 'PokerReserve';
+			@sRowID BIGINT = ISNULL(@pPokerReserveRID, 0),
+			@sSetPokerReserve XML,
+			@sThisTableName VARCHAR(50) = 'PokerReserve';
 
+
+			   
     DECLARE @vDataSet_SetPokerReserve  TABLE
     (
         RowNum            BIGINT ,
@@ -51,68 +52,8 @@ BEGIN
     );
 
 	
-
-
-	INSERT INTO @vDataSet_SetPokerReserve
-    (	RowNum,
-        RowID,     
-        GameType,
-		PokerAgentRollRID,
-		AgentCodeIn,
-		CompNo,
-		CageCodeIn,
-		PokaiAppRID,
-		PokerTranRID,
-        PokerDate,
-        ReservedDT,
-        ReservedCount,
-        RecStage ,
-        CrtTimestamp,
-		CrtBy,
-		UpdBy, 
-		UpdDT,
-        RecordState,
-		IsInsertInvite,
-		CustPhoto,
-		CustNickName,
-		CustName,
-		CustID,
-		PokerCentreRID 
-    )
-    SELECT ROW_NUMBER() OVER( ORDER BY 	   T.tmp.value('@PokerReserveRID', 'BIGINT')) AS RowNum,   
-		   T.tmp.value('@PokerReserveRID', 'BIGINT')        AS RowID,      
-           pt.GameType							            AS GameType,
-		   0										        AS PokerAgentRollRID,
-		   @pAgentCodeIn                                    AS AgentCodeIn,
-		   pt.CompNo					                    AS CompNo,
-		   pt.CageCodeIn							        AS CageCodeIn,
-           ISNULL(pt.PokaiAppRID,'')			            AS PokaiAppRID,
-		   pt.RowID							                AS PokerTranRID,
-           pt.PokerDate						                AS PokerDate,
-           pt.StartDT								        AS ReservedDT,
-           1												AS ReservedCount,
-           CASE WHEN T.tmp.value('@RecStage', 'VARCHAR(10)') = '' THEN pr.RecStage ELSE T.tmp.value('@RecStage', 'VARCHAR(10)') END        AS RecStage,
-           @sNow											AS CrtTimestamp,
-		   0												AS CrtBy,
-		   0												AS UpdBy,
-		   @sNow											AS UpdDT,
-           T.tmp.value('@RecordState', 'VARCHAR(1)')        AS RecordState,
-		   CASE WHEN T.tmp.value('@RecordState','VARCHAR(1)')='INVITE' THEN 'Y' ELSE 'N' END,
-		   T.tmp.value('@CustPhoto', 'VARCHAR(50)')         AS CustPhone,
-		   T.tmp.value('@CustNickName', 'NVARCHAR(50)')     AS CustNickName,
-		   ''												AS CustName,
-		   ''												AS CustID,
-		   ''												AS PokerCentreRID
-    FROM @pXML.nodes('/DataSet/Record') AS T(tmp)
-	INNER JOIN dbo.PokerTran pt ON pt.RowID=@pPokerTranRID
-	LEFT JOIN dbo.PokerReserve pr ON pr.RowID=T.tmp.value('@PokerReserveRID', 'BIGINT')
-    WHERE T.tmp.value('@PokerReserveRID', 'BIGINT') IS NOT NULL
-	
-
-	
 --	SET @pMainCompNo= 	(SELECT  pt.CompNo  FROM dbo.PokerTran pt WHERE RowID=@pPokerTranRID);
 
-/*
 	IF(ISNULL(@sRowID,0) = 0) BEGIN
 		EXEC spa.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;                           
 	END
@@ -167,7 +108,6 @@ BEGIN
 		'',
 		0
 	FROM dbo.PokerTran pt WHERE RowID=@pPokerTranRID
-*/
 
 					
 			
@@ -213,10 +153,19 @@ BEGIN
 		                         @pNonceToken = '',            -- varchar(64)
 		                         @pErrCode = @pErrCode OUTPUT, -- int
 		                         @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+		
 
-		SELECT *
-        FROM dbo.PokerReserve WHERE PokerTranRID = @pPokerTranRID AND AgentCodeIn = @pAgentCodeIn AND RecStatus <> 'T'
 
+		SELECT RowID,             
+               AgentCodeIn,  
+               RecStage,            
+               UpdBy,
+               UpdDT
+         FROM dbo.PokerReserve WHERE RowID=@sRowID
+
+
+		 
+   
 	IF @sBeginTranCount = 0
 		AND @@trancount > 0
 	BEGIN		

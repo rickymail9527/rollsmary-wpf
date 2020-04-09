@@ -25,67 +25,17 @@ CREATE TABLE [dbo].[eCustWinLossReading]
 [wWinLoss_Cash] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCustWinLossDtlReading_wWinLoss_Cash] DEFAULT ((0)),
 [wRolling_NN] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCustWinLossDtlReading_wRolling] DEFAULT ((0)),
 [wRolling_Cash] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eCustWinLossReading_wRolling_Cash] DEFAULT ((0)),
-[wAmtType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossReading_wAmtType] DEFAULT (''),
 [wIsCapital] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossReading_wIsCapital] DEFAULT ('N'),
-[wStatus] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossReading_wStatus] DEFAULT (''),
 [wCustWinLossRemarkRID] [bigint] NULL,
 [wCustWinLossRemarkVoidRID] [bigint] NULL,
 [wFortuneNum] [int] NOT NULL CONSTRAINT [DF_eCustWinLossReading_wFortuneNum] DEFAULT ((0)),
 [wUpdBy] [bigint] NOT NULL CONSTRAINT [DF_eCustWinLossDtlReading_wUpdBy] DEFAULT ((0)),
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_eCustWinLossDtlReading_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_eCustWinLossDtlReading_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]()),
+[wAmtType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossReading_wAmtType] DEFAULT (''),
+[wStatus] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCustWinLossReading_wStatus] DEFAULT ('')
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eCustWinLossReading] ADD CONSTRAINT [PK_eCustWinLossReading] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+ALTER TABLE [dbo].[eCustWinLossReading] ADD CONSTRAINT [PK_eCustWinLossReading] PRIMARY KEY NONCLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE UNIQUE CLUSTERED INDEX [PK__eCustWinLossDtlReading__20160919-102010] ON [dbo].[eCustWinLossReading] ([wCustWinLossTranRID], [wSeqNo]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'庄 - 現金碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wBanker_Cash'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'庄 - 泥碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wBanker_NN'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'庄對 - 現金碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wBankerPair_Cash'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'庄對 - 泥碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wBankerPair_NN'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'日期', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wCurDateTime'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'靴數', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wFortuneNum'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'In - 現金碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wIn_Cash'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'In - 泥碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wIn_NN'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'加彩', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wIsCapital'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Out - 現金碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wOut_Cash'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Out - 泥碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wOut_NN'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'閒 - 現金碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wPlayer_Cash'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'閒 - 泥碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wPlayer_NN'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'閒對 - 現金碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wPlayerPair_Cash'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'閒對 - 泥碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wPlayerPair_NN'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'轉碼數 - 現金碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wRolling_Cash'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'轉碼數 - 泥碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wRolling_NN'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'局號', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wSeqNo'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'枱面數 - 現金碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wTableAmt_Cash'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'枱面數 - 泥碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wTableAmt_NN'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'枱號', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wTableCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'和 - 現金碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wTie_Cash'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'和 - 泥碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wTie_NN'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'上下數 - 現金碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wWinLoss_Cash'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'上下數 - 泥碼', 'SCHEMA', N'dbo', 'TABLE', N'eCustWinLossReading', 'COLUMN', N'wWinLoss_NN'
+CREATE UNIQUE CLUSTERED INDEX [PK__eCustWinLossDtlReading__20160919-102010] ON [dbo].[eCustWinLossReading] ([wCustWinLossTranRID], [wSeqNo]) ON [OLTP_DFG]
 GO

@@ -6,7 +6,6 @@ CREATE TABLE [dbo].[PitTranSeat]
 [TableRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranSeat_TableRID] DEFAULT ((0)),
 [SeatType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranSeat_SeatType] DEFAULT (''),
 [OccupiedTable] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranSeat_OccupiedTable] DEFAULT (''),
-[OccupiedRoom] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranSeat_] DEFAULT (''),
 [SeatID] [int] NOT NULL CONSTRAINT [DF_PitTranSeat_SeatID] DEFAULT ((0)),
 [IsTableUp] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranSeat_IsTableUp] DEFAULT (''),
 [TableUpAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranSeat_TableUpAmt] DEFAULT ((0)),
@@ -14,13 +13,15 @@ CREATE TABLE [dbo].[PitTranSeat]
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranSeat_Status] DEFAULT (''),
 [UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranSeat_Guid] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranSeat_UpdBy] DEFAULT ((0)),
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranSeat_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranSeat_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[OccupiedRoom] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranSeat_] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE TRIGGER [dbo].[trePitTranSeat] ON [dbo].[PitTranSeat]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -86,6 +87,7 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
 ALTER TABLE [dbo].[PitTranSeat] ADD CONSTRAINT [PK_PitTranSeat] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

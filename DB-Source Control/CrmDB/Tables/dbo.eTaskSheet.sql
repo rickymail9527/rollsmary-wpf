@@ -27,9 +27,9 @@ CREATE TABLE [dbo].[eTaskSheet]
 GO
 ALTER TABLE [dbo].[eTaskSheet] ADD CONSTRAINT [PK_eTaskSheet] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
 GO
-CREATE NONCLUSTERED INDEX [PI_eTaskSheet_02] ON [dbo].[eTaskSheet] ([wDate]) ON [CRM_DATA]
+CREATE NONCLUSTERED INDEX [PI_eTaskSheet03] ON [dbo].[eTaskSheet] ([wDate]) ON [CRM_IDX]
 GO
 CREATE NONCLUSTERED INDEX [PI_eTaskSheet02] ON [dbo].[eTaskSheet] ([wDate]) INCLUDE ([wCompNo], [wContent], [wCounterRid], [wCrtBy], [wCrtDt], [wDeptCd], [wHasDoc], [wIsInhouse], [wRelateAgentCodeIn], [wRelatedRid], [wRelatedType], [wRemark], [wStatus], [wSubTaskType], [wTaskSheetStatus], [wTaskType], [wUpdBy], [wUpdDt], [wUsrRid]) ON [CRM_IDX]
 GO
-CREATE NONCLUSTERED INDEX [PI_eTaskSheet_01] ON [dbo].[eTaskSheet] ([wRelatedType], [wRelatedRid], [wStatus]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eTaskSheet01] ON [dbo].[eTaskSheet] ([wRelatedType], [wRelatedRid], [wStatus]) ON [CRM_IDX]
 GO

@@ -7,7 +7,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwCounterRollInfo]
+CREATE View [dbo].[vwCounterRollInfo]
 AS
 SELECT        MAX(b.RowID) AS RowID, b.wCompNo AS rCompNo, b.wCageCodeIn AS rCageCodeIn, b.wDate AS rDate, b.wShift AS rShift, a.wCounter AS rCounter, 
                          c.wAgentCodeIn AS rAgentCodeIn, c.wAgentCode AS rAgentCode,  MAX(c.wAgentCode_Display) AS rAgentCode_Display, MAX(c.wCName) AS rCName, MAX(c.wEName) AS rEName, SUM(b.wRolling) AS rSumRollTot, 
@@ -22,8 +22,6 @@ FROM            dbo.eRollTran AS a LEFT OUTER JOIN
                          dbo.eRollTranDtl AS b ON a.wTranNo = b.wTranNo AND a.wCompNo = b.wCompNo LEFT OUTER JOIN
                          dbo.mAgent AS c ON c.wAgentCodeIn = a.wAgentCodeIn
 GROUP BY b.wCompNo, b.wCageCodeIn, b.wDate, b.wShift, a.wCounter, c.wAgentCodeIn, c.wAgentCode, c.wAgentCode_Display, c.wLineGrp, a.wCardCode,c.wSort1,c.wSort2,c.wSort3
-
-
 
 
 

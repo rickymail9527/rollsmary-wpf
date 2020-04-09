@@ -27,5 +27,4 @@ BEGIN
     	a.wAgentLevel
 END
 
-
 GO

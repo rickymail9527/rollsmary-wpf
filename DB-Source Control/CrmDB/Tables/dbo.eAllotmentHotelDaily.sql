@@ -25,3 +25,5 @@ ALTER TABLE [dbo].[eAllotmentHotelDaily] ADD CONSTRAINT [PK_eRoomAllotmentDailyR
 GO
 CREATE NONCLUSTERED INDEX [PI_eAllotmentHotelDaily_01] ON [dbo].[eAllotmentHotelDaily] ([wRoomRid], [wAllotmentGroupRid], [wDate]) INCLUDE ([RowId], [wBookedQty], [wExtraQty]) ON [CRM_IDX]
 GO
+CREATE NONCLUSTERED INDEX [IX_eAllotmentHotelDaily_01] ON [dbo].[eAllotmentHotelDaily] ([wStatus]) INCLUDE ([wAllotmentGroupRid], [wDate], [wRoomRid]) ON [CRM_IDX]
+GO

@@ -95,5 +95,6 @@ BEGIN
 
 
 END;
-
+GO
+GRANT EXECUTE ON  [apiGet].[UO_GetAgentCardBal] TO [ITUserSU]
 GO

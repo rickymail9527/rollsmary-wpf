@@ -11,9 +11,8 @@ GO
 
 
 
-
 CREATE VIEW [vipRpt].[vwAgentRollTran_VIP]
---2019-05-28  有從 eTelebetTranInfo_EasyBet讀取EASTBET 的WINLOSS 跟ROLLING 的SP/View都要加上E城數據(TelebetTranDailySnapshot) 
+--2019-05-27 eTelebetTranInfo_EasyBet 是給他們同來拿EASTBET 的WINLOSS 跟ROLLING 需要加上E城數據
 AS
 	WITH cteRollTran AS (
 			SELECT
@@ -120,7 +119,6 @@ AS
 			WHERE wToCurrCode = 'HKD'
 				AND wType = 'MONTH'
 		), 
-		--EASTBET 數據
 		cteWinLossEasyBet AS (
             SELECT  ettieb.wCompNo,  
 					ettieb.wSessionID ,					
@@ -137,8 +135,7 @@ AS
 					ettieb.wSessionID ,					
                     ettieb.wYearMth
 		), 
-	--2019-05-28 E城數據
-	cteWinLossSCMv3Snapshot AS
+	cteWinLossECity AS
 	(
 		SELECT 
 			ttds.CompNo AS wCompNo,
@@ -158,7 +155,6 @@ AS
 			 ttds.AdmissionID,
 			ttds.PitYear+ttds.PitMonth
 		),
-		--EASTBET 數據
 		cteRollTranEasyBet AS (
 				SELECT  ewl.wCompNo, 
 					ewl.wSessionID ,
@@ -171,20 +167,18 @@ AS
 					ewl.wSessionID ,					
                     ewl.wYearMth			
 		), 
-		--2019-05-28 E城數據
-		cteRollTranSCMv3Snapshot AS (
+		cteRollTranECity AS (
 		   SELECT  ewle.wCompNo, 
 					ewle.wSessionID ,
 					ewle.wYearMth,					                                       
 					MAX(ert.RowID) AS wRollRowID
-			FROM cteWinLossSCMv3Snapshot ewle
+			FROM cteWinLossECity ewle
 			INNER JOIN dbo.mSettlePeriod sp  WITH (NOLOCK) ON sp.wCompNo = ewle.wCompNo AND ewle.wYearMth=sp.wYear+sp.wMonth
 			INNER JOIN dbo.eRollTran ert WITH (NOLOCK) ON ert.wPeriodCodeIn = sp.wPeriodCodeIn AND ert.wCompNo = ewle.wCompNo AND  ewle.wSessionID = ert.wTelbSessionID
 			GROUP BY ewle.wCompNo,
 					ewle.wSessionID ,					
                     ewle.wYearMth		
 		),
-		--EasyBet 
 		cteRollingWinLossEasyBet AS (
 			SELECT  ert.wRollRowID,
 					--ettieb.wCompNo,  
@@ -195,27 +189,25 @@ AS
 					FROM cteWinLossEasyBet ettieb
 					INNER JOIN cteRollTranEasyBet ert ON ert.wCompNo=ettieb.wCompNo AND ert.wSessionID= ettieb.wSessionID AND ert.wYearMth=ettieb.wYearMth
 		),
-		--2019-05-28 E城數據
-		cteRollingWinLossSCMv3Snapshot AS (
+		cteRollingWinLossECity AS (
 			SELECT  ert.wRollRowID,
-					ewle.wWinLoss,
-					ewle.wWinLoss_HKD
-					FROM cteWinLossSCMv3Snapshot ewle
-					INNER JOIN cteRollTranSCMv3Snapshot ert ON ert.wCompNo=ewle.wCompNo AND ert.wSessionID= ewle.wSessionID AND ert.wYearMth=ewle.wYearMth
+					ettieb.wWinLoss,
+					ettieb.wWinLoss_HKD
+					FROM cteWinLossECity ettieb
+					INNER JOIN cteRollTranECity ert ON ert.wCompNo=ettieb.wCompNo AND ert.wSessionID= ettieb.wSessionID AND ert.wYearMth=ettieb.wYearMth
 		),
-		--2019-05-28  合併了 EASTBET & E城數據
 		cteRollingWinLossAll AS (
 			SELECT g.wRollRowID,SUM(ISNULL(g.wWinLoss,0)) AS wWinLoss, SUM(ISNULL(g.wWinLoss_HKD,0)) AS wWinLoss_HKD  FROM 
 				(
-				SELECT rweb.wRollRowID,
-					   rweb.wWinLoss,
-					   rweb.wWinLoss_HKD FROM 
-				cteRollingWinLossEasyBet rweb
+				SELECT rwe.wRollRowID,
+					   rwe.wWinLoss,
+					   rwe.wWinLoss_HKD FROM 
+				cteRollingWinLossEasyBet rwe
 				UNION ALL
 				SELECT rwe.wRollRowID,
 					   rwe.wWinLoss,
 					   rwe.wWinLoss_HKD	
-					FROM cteRollingWinLossSCMv3Snapshot rwe
+					FROM cteRollingWinLossECity rwe
 			) AS g
 			GROUP BY g.wRollRowID
 			
@@ -254,8 +246,9 @@ AS
 		INNER JOIN eRollTran ert ON ert.wTranNo = crt.wTranNo
 		--INNER JOIN dbo.mSettlePeriod sp ON sp.wPeriodCodeIn = ert.wPeriodCodeIn
 		--LEFT JOIN cteWinLossEasyBet wlEasy ON wlEasy.wSessionID = ert.wTelbSessionID AND wlEasy.wYearMth=sp.wYear+sp.wMonth
-		LEFT JOIN cteRollingWinLossAll wlEasy ON wlEasy.wRollRowID=ert.RowID --2019-05-28  cteRollingWinLossAll 合併了 EASTBET & E城數據 
-		--未合併前的 LEFT JOIN cteRollingWinLossEasyBet wlEasy ON wlEasy.wRollRowID=ert.RowID
+		--2019-05-27 eTelebetTranInfo_EasyBet 是給他們同來拿EASTBET 的WINLOSS 跟ROLLING 需要加上E城數據
+		LEFT JOIN cteRollingWinLossAll wlEasy ON wlEasy.wRollRowID=ert.RowID
+		--LEFT JOIN cteRollingWinLossEasyBet wlEasy ON wlEasy.wRollRowID=ert.RowID
 		
 		UNION
 		SELECT cfd.wRefNo, cfd.wAgentCodeIn, cfd.wCompNo, cfd.wStartDate AS wInDateTime, cfd.wEndDate AS wOutDateTime, cfd.wCapitalCurrCode,

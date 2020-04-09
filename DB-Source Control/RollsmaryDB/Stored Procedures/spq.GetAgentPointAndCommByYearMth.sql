@@ -71,7 +71,9 @@ BEGIN
 	cteAllAgentCommDrinkDtl AS (
 	   SELECT 
 		  eacdd.wCurr,
+		  eacdd.wCommSettleCurrCode,
 		  eacdd.wCommOrg,
+		  eacdd.wCommSettle,
 		  eacdd.wDrinkShareOrg,
 		  eacdd.wDrinkNonShareOrg,
 		  eacdd.wYearMth,
@@ -82,7 +84,9 @@ BEGIN
 	   UNION ALL
 	   SELECT  
 		  vacdd.wCurr,
+		  vacdd.wCommSettleCurrCode,
 		  vacdd.wCommOrg,
+		  vacdd.wCommSettle,
 		  vacdd.wDrinkShareOrg,
 		  vacdd.wDrinkNonShareOrg,
 		  vacdd.wYearMth,
@@ -94,14 +98,14 @@ BEGIN
 	),
 	cteAgentCommDrinkDtl
 	AS (
-		SELECT eacdd.wCurr,
-			SUM(ISNULL(eacdd.wCommOrg, 0)) AS wTotCommOrg,
+		SELECT eacdd.wCommSettleCurrCode AS wCurr,
+			SUM(ISNULL(eacdd.wCommSettle, 0)) AS wTotCommOrg,
 			SUM(ISNULL(eacdd.wDrinkShareOrg, 0)) AS wTotDrinkShareOrg,
 			SUM(ISNULL(eacdd.wDrinkNonShareOrg, 0)) AS wTotDrinkNonShareOrg
 		FROM cteAllAgentCommDrinkDtl eacdd
 		--WHERE eacdd.wYearMth = @pYearMth
 		--	AND eacdd.wAgentCodeIn = @pAgentCodeIn
-		GROUP BY eacdd.wCurr
+		GROUP BY eacdd.wCommSettleCurrCode
 		),
      cteAllSettleTran_TryRun AS (
 	   SELECT wAgentCodeIn, wSettleTranNo, wGuid, wYearMth, wStatus FROM dbo.eSettleTran_TryRun AS esttr

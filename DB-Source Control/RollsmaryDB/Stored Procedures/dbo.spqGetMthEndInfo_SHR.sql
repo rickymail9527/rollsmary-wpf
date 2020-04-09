@@ -7,8 +7,7 @@ GO
 CREATE PROCEDURE [dbo].[spqGetMthEndInfo_SHR]
 (	
 	/*
-	   2019-09-05  fix 報錯bug
-		exec [dbo].[spqGetMthEndInfo_SHR] 10,'201404', '1000010180','','H','Y','N','mac01','Y',1000000000	
+		exec dbo.spqGetCommRate 0, '201208', '1000010180', 'mac01', 'Y'	
 		exec dbo.spqGetMthEndInfo_SHR 10, '201307', '', '', '', 'N', 'N', 'mac01', 'N', 1000000000
 		exec dbo.spqGetMthEndInfo_SHR 10, '201404', '', '', 'H', 'Y', 'N', 'mac01', 'N', 1000000000
 		exec dbo.spqGetMthEndInfo_SHR 10, '201404', '1000010016', '', 'H', 'Y', 'N', 'mac01', 'N', 1000000000
@@ -64,10 +63,10 @@ BEGIN
 		wCI_Roll NUMERIC(22,4) default 0,
 		wCI_Comm NUMERIC(18,4) default 0,
 		wCI_Drink NUMERIC(18,4) default 0,
-		--wMI_RollOrg NUMERIC(22,4) default 0,
-		--wMI_Roll NUMERIC(22,4) default 0,
-		--wMI_Comm NUMERIC(18,4) default 0,
-		--wMI_Drink NUMERIC(18,4) default 0,
+		wMI_RollOrg NUMERIC(22,4) default 0,
+		wMI_Roll NUMERIC(22,4) default 0,
+		wMI_Comm NUMERIC(18,4) default 0,
+		wMI_Drink NUMERIC(18,4) default 0,
 		wBFDrink NUMERIC(18,4) default 0,
 		wBFExp NUMERIC(18,4) default 0,
 		wBFExpDeduct NUMERIC(18,4) default 0,
@@ -295,7 +294,7 @@ BEGIN
 							sum(e.wS_Roll) AS wS_RollOrg, sum(e.wS_Roll) AS wS_Roll, sum(e.wS_Comm) AS wS_Comm, sum(e.wS_Drink) AS wS_Drink, 
 							sum(e.wI_Roll) AS wI_RollOrg, sum(e.wI_Roll) AS wI_Roll, sum(e.wI_Comm) AS wI_Comm, sum(e.wI_Drink) AS wI_Drink,
 							sum(e.wCI_Roll) AS wCI_RollOrg, sum(e.wCI_Roll) AS wCI_Roll, sum(e.wCI_Comm) AS wCI_Comm, sum(e.wCI_Drink) AS wCI_Drink, 
-							--sum(e.wMI_Roll) AS wMI_RollOrg, sum(e.wMI_Roll) AS wMI_Roll, sum(e.wMI_Comm) AS wMI_Comm, sum(e.wMI_Drink) AS wMI_Drink, 
+							sum(e.wMI_Roll) AS wMI_RollOrg, sum(e.wMI_Roll) AS wMI_Roll, sum(e.wMI_Comm) AS wMI_Comm, sum(e.wMI_Drink) AS wMI_Drink, 
 							sum(e.wBFDrink) AS wBFDrink, sum(e.wBFExp) AS wBFExp, sum(e.wBFExpDeduct) AS wBFExpDeduct, sum(e.wPenaltyDeduct) AS wPenaltyDeduct,
 							sum(e.wPenalty) AS wPenalty, sum(e.wPenalty) as wBFPenalty ,
     						sum(e.wCurTotComm) AS wCurTotComm, sum(e.wCurTotDrink) AS wCurTotDrink, 
@@ -362,7 +361,7 @@ BEGIN
 							sum(e.wS_Roll) AS wS_RollOrg, sum(e.wS_Roll) AS wS_Roll, sum(e.wS_Comm) AS wS_Comm, sum(e.wS_Drink) AS wS_Drink, 
 							sum(e.wI_Roll) AS wI_RollOrg, sum(e.wI_Roll) AS wI_Roll, sum(e.wI_Comm) AS wI_Comm, sum(e.wI_Drink) AS wI_Drink,
 							sum(e.wCI_Roll) AS wCI_RollOrg, sum(e.wCI_Roll) AS wCI_Roll, sum(e.wCI_Comm) AS wCI_Comm, sum(e.wCI_Drink) AS wCI_Drink, 
-							--sum(e.wMI_Roll) AS wMI_RollOrg, sum(e.wMI_Roll) AS wMI_Roll, sum(e.wMI_Comm) AS wMI_Comm, sum(e.wMI_Drink) AS wMI_Drink, 
+							sum(e.wMI_Roll) AS wMI_RollOrg, sum(e.wMI_Roll) AS wMI_Roll, sum(e.wMI_Comm) AS wMI_Comm, sum(e.wMI_Drink) AS wMI_Drink, 
 							sum(e.wBFDrink) AS wBFDrink, sum(e.wBFExp) AS wBFExp, sum(e.wBFExpDeduct) AS wBFExpDeduct, sum(e.wPenaltyDeduct) AS wPenaltyDeduct,
 							sum(e.wPenalty) AS wPenalty, sum(e.wPenalty) as wBFPenalty ,
     						sum(e.wCurTotComm) AS wCurTotComm, sum(e.wCurTotDrink) AS wCurTotDrink, 

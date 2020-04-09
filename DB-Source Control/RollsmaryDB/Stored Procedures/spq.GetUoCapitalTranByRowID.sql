@@ -28,5 +28,4 @@ BEGIN
 		ON ct.wCustomerRid = mc.RowID	
 	WHERE @pRowId = ct.RowID
 END
-
 GO

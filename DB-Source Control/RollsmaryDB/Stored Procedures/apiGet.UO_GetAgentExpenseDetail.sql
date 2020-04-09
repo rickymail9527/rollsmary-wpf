@@ -133,3 +133,5 @@ END
 
 
 GO
+GRANT EXECUTE ON  [apiGet].[UO_GetAgentExpenseDetail] TO [ITUserSU]
+GO

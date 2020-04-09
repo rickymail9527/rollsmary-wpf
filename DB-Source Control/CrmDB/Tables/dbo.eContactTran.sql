@@ -34,21 +34,5 @@ ALTER TABLE [dbo].[eContactTran] ADD CONSTRAINT [PK_eContactTran] PRIMARY KEY CL
 GO
 CREATE NONCLUSTERED INDEX [PI_eContactTran01] ON [dbo].[eContactTran] ([wContactStatus]) INCLUDE ([wCategoryCd], [wContactTypeName], [wDateFrom], [wDateTo], [wDeptCd], [wLocation]) ON [CRM_IDX]
 GO
-CREATE NONCLUSTERED INDEX [IdxNC_eContactTran_wUpdDt] ON [dbo].[eContactTran] ([wUpdDt]) ON [CRM_DATA]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'意見需求編號', 'SCHEMA', N'dbo', 'TABLE', N'eContactTran', 'COLUMN', N'wAdviceRid'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'批准經理', 'SCHEMA', N'dbo', 'TABLE', N'eContactTran', 'COLUMN', N'wApprover'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'經理交報告日期', 'SCHEMA', N'dbo', 'TABLE', N'eContactTran', 'COLUMN', N'wApproverDt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'助理交報告日期', 'SCHEMA', N'dbo', 'TABLE', N'eContactTran', 'COLUMN', N'wAssistantDt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'時段', 'SCHEMA', N'dbo', 'TABLE', N'eContactTran', 'COLUMN', N'wPeriod'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'效益', 'SCHEMA', N'dbo', 'TABLE', N'eContactTran', 'COLUMN', N'wPurpose'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'應酬原因', 'SCHEMA', N'dbo', 'TABLE', N'eContactTran', 'COLUMN', N'wReason'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'地區', 'SCHEMA', N'dbo', 'TABLE', N'eContactTran', 'COLUMN', N'wRegion'
+CREATE NONCLUSTERED INDEX [IdxNC_eContactTran_wUpdDt] ON [dbo].[eContactTran] ([wUpdDt]) ON [CRM_IDX]
 GO

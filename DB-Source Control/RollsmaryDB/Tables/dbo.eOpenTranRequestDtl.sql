@@ -11,5 +11,3 @@ CREATE TABLE [dbo].[eOpenTranRequestDtl]
 GO
 ALTER TABLE [dbo].[eOpenTranRequestDtl] ADD CONSTRAINT [PK_eOpenTranRequestDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'DEPOSIT (存) / WITHDRAWAL (取) / RETURN (回) / ''''  (轉賬)', 'SCHEMA', N'dbo', 'TABLE', N'eOpenTranRequestDtl', 'COLUMN', N'wAction'
-GO

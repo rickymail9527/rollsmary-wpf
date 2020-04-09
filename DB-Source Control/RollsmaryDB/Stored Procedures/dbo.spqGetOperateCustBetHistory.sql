@@ -45,5 +45,4 @@ AND ot.wCustomerRID = @sCustomerRID
 END
 
 
-
 GO

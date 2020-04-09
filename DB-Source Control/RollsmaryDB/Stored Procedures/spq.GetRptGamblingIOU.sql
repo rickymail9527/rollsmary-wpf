@@ -137,7 +137,7 @@ AS
 				@pCageCodeIn = '' 
 				OR @pCageCodeIn = iou.wCageCodeIn
 				)
-			AND wTranType IN ('SO','IO','CIO','PO')
+			AND wTranType IN ('SO','IO','CIO')
 			AND (
 				@pAgentCodeIn = '' OR iou.wAgentCodeIn = @pAgentCodeIn
 				)
@@ -161,7 +161,7 @@ AS
 			ON iou.wUpdBy = u.RowID
 		LEFT OUTER JOIN dbo.mUsr AS ru WITH (NOLOCK)
 			ON iou.wRoveUpdBy = ru.RowID
-		WHERE wTranType IN ('SR','IR','CIR','PR')
+		WHERE wTranType IN ('SR','IR','CIR')
 	)
 	SELECT 
 		iou.RowID,

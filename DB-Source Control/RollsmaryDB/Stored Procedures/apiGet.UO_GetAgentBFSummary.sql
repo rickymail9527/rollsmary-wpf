@@ -230,3 +230,5 @@ END
 
 
 GO
+GRANT EXECUTE ON  [apiGet].[UO_GetAgentBFSummary] TO [ITUserSU]
+GO

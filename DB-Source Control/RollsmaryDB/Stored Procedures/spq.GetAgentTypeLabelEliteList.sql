@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE  PROCEDURE [spq].[GetAgentTypeLabelEliteList](
+CREATE PROCEDURE [spq].[GetAgentTypeLabelEliteList](
 	/*
 	 版面:新查數易- [尊華會]獲取Agent類別Label
 	 2019-08-20  fix 判斷轉碼要包含所有下線

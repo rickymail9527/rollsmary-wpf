@@ -317,11 +317,10 @@ BEGIN
 		IF (SELECT COUNT(1) 
 			FROM @vDataSet_SetProcessTelebetWalletTran ptwt
 			LEFT JOIN dbo.TelebetWalletTran otwt ON otwt.RowID = ptwt.RowID
-			WHERE (ptwt.CurrCode = 'HKD' AND ptwt.TranType = 'CS' AND (CAST(ptwt.Ratio AS INT) NOT IN(0,50,80,83,86) OR (CAST(ISNULL(otwt.Ratio,0) AS INT) != 86 AND CAST(ptwt.Ratio AS INT) = 86)))
-				OR (ptwt.CurrCode = 'HKD' AND ptwt.TranType = 'CR' AND CAST(ptwt.Ratio AS INT) NOT IN(0,50,80,83,86)) 
-				OR (ptwt.CurrCode = 'CNY' AND ptwt.TranType = 'CS' AND (CAST(ptwt.Ratio AS INT) NOT IN(0,50,85,87,88) OR (CAST(ISNULL(otwt.Ratio,0) AS INT) != 88 AND CAST(ptwt.Ratio AS INT) = 88))) 
-				OR (ptwt.CurrCode = 'CNY' AND ptwt.TranType = 'CR' AND CAST(ptwt.Ratio AS INT) NOT IN(0,50,85,87,88))
-			) > 0
+			WHERE (ptwt.CurrCode = 'HKD' AND ptwt.TranType = 'CS' AND (CAST(ptwt.Ratio AS INT) NOT IN(0,50,80,86) OR (CAST(ISNULL(otwt.Ratio,0) AS INT) != 86 AND CAST(ptwt.Ratio AS INT) = 86))) OR
+				  (ptwt.CurrCode = 'HKD' AND ptwt.TranType = 'CR' AND CAST(ptwt.Ratio AS INT) NOT IN(0,50,80,86)) OR
+				  (ptwt.CurrCode = 'CNY' AND ptwt.TranType = 'CS' AND (CAST(ptwt.Ratio AS INT) NOT IN(0,50,85,88) OR (CAST(ISNULL(otwt.Ratio,0) AS INT) != 88 AND CAST(ptwt.Ratio AS INT) = 88))) OR
+				  (ptwt.CurrCode = 'CNY' AND ptwt.TranType = 'CR' AND CAST(ptwt.Ratio AS INT) NOT IN(0,50,85,88))) > 0
 		BEGIN
 			SET @pErrCode = 1009
 			SET @pErrMsg = 'ERR_RATIO_CURRCODE_NOT_MAPPING'

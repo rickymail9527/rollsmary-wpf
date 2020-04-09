@@ -156,7 +156,7 @@ BEGIN
 
     SELECT @sYearMth = dbo.GetMDYearMthByDate(@pCurDateTime);
 
-    --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'));
+    SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'));
 
     --獲取當前月份	
     --本月的開始時間和結束時間

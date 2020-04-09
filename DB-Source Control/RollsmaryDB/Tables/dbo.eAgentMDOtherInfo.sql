@@ -25,12 +25,13 @@ CREATE TABLE [dbo].[eAgentMDOtherInfo]
 [wUpdBy] [bigint] NOT NULL CONSTRAINT [DF_eAgentMDOtherInfo_wUpdBy] DEFAULT ((0)),
 [wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_eAgentMDOtherInfo_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]()),
 [wRemark] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDOtherInfo_wRemark] DEFAULT ('')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE TRIGGER [dbo].[treAgentMDOtherInfoLog] ON [dbo].[eAgentMDOtherInfo]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -99,7 +100,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eAgentMDOtherInfo] ADD CONSTRAINT [PK_eAgentMDOtherInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'月轉碼', 'SCHEMA', N'dbo', 'TABLE', N'eAgentMDOtherInfo', 'COLUMN', N'wRollingMonthAmt'
+ALTER TABLE [dbo].[eAgentMDOtherInfo] ADD CONSTRAINT [PK_eAgentMDOtherInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

@@ -4,24 +4,24 @@ CREATE TABLE [dbo].[AgentProfileCommSet]
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_AgentProfileCommSet_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
 [AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_AgentCodeIn] DEFAULT (''),
 [ProfileTranType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_LvlAgentCodeIn] DEFAULT (''),
-[CageYear] [varchar] (4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_CageYear] DEFAULT (''),
-[CageMonth] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_CageMonth] DEFAULT (''),
 [BaseLevel] [int] NOT NULL CONSTRAINT [DF_AgentProfileCommSet_BaseLevel] DEFAULT ((0)),
-[RollTypeGroup] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_RollTypeGroup] DEFAULT (''),
+[UseAdvanced] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_UseAdvanced] DEFAULT (''),
 [LocationGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_LocationGrp] DEFAULT (''),
 [CompNo] [int] NOT NULL CONSTRAINT [DF_AgentProfileCommSet_CompNo] DEFAULT ((0)),
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_CageCodeIn] DEFAULT (''),
+[CageYear] [varchar] (4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_CageYear] DEFAULT (''),
+[CageMonth] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_CageMonth] DEFAULT (''),
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_CurrCode] DEFAULT (''),
-[UseAdvanced] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_UseAdvanced] DEFAULT (''),
+[RollTypeGroup] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_RollTypeGroup] DEFAULT (''),
 [CommRate] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_AgentProfileCommSet_CommRate] DEFAULT ((0)),
 [HavePoint] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_HavePoint] DEFAULT (''),
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_RecStatus] DEFAULT ('A'),
-[RecKey] [varchar] (36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_RecKey] DEFAULT (''),
+[UpdBy] [bigint] NOT NULL CONSTRAINT [DF_AgentProfileCommSet_UpdBy] DEFAULT ((0)),
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_AgentProfileCommSet_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [UpdDataSource] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_UpdDataSource] DEFAULT (''),
 [UpdDataAction] [int] NOT NULL CONSTRAINT [DF_AgentProfileCommSet_UpdDataAction] DEFAULT ((1)),
 [UpdUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_UpdUUID] DEFAULT (''),
-[UpdBy] [bigint] NOT NULL CONSTRAINT [DF_AgentProfileCommSet_UpdBy] DEFAULT ((0)),
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_AgentProfileCommSet_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+[RecKey] [varchar] (36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSet_RecKey] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -99,6 +99,7 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -200,48 +201,4 @@ GO
 ALTER TABLE [dbo].[AgentProfileCommSet] ADD CONSTRAINT [PK_AgentProfileCommSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_AgentProfileCommSet01] ON [dbo].[AgentProfileCommSet] ([AgentCodeIn], [ProfileTranType], [BaseLevel], [CageYear], [CageMonth], [RecStatus]) INCLUDE ([CageCodeIn], [CommRate], [CompNo], [CrtTimestamp], [CurrCode], [HavePoint], [LocationGrp], [RollTypeGroup], [UpdBy], [UpdDT], [UseAdvanced]) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'代理 ', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'AgentCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'BaseLevel:優先級, 1基本, 2地區, 3公司, 4貨幣', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'BaseLevel'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'BaseLevel=1基本/2地區時, CageCodeIn=''''', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'CageCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'月份(賬房)', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'CageMonth'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'年份(賬房)', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'CageYear'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'佣金(每10萬)', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'CommRate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'BaseLevel=1基本/2地區時, CompNo=0', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'CompNo'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'貨幣,只有BaseLevel=4貨幣時,CurrCode 才有值', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'CurrCode'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'是否有積分Y/N', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'HavePoint'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'地區', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'LocationGrp'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'I 自己/D下線預設', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'ProfileTranType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'每一行RecordRecKey都不同, 可以用於新增後找回RowID', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'RecKey'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A/T', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'RecStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'RollTypeGroup: 股本CAPTITAL/現金CASH/簽碼CHIP', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'RollTypeGroup'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'0沒有更新, 按Save時, 如果沒有Record更新, 就會將對應的最大的一層Set這個
-1直接更新,
-2下一層關聯更新,
-3上一層缺的補充.', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'UpdDataAction'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'更新來源
-SC_API1/2/3/4,
-ACTION_CONDSET,
-IMPORT: 數據導入', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'UpdDataSource'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'更新日期', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'UpdDT'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'一次更新一個 Guild', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'UpdUUID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'N基本或Y進階', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCommSet', 'COLUMN', N'UseAdvanced'
 GO

@@ -389,7 +389,7 @@ BEGIN
 				,sum(isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0)) AS wAmount
 				,sum((CASE WHEN DateAdd(d, e.wCreditDay - 1, Convert(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) < @sCutOffDate THEN isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0) ELSE 0 END)) AS wIOUExpireAmount
 			FROM cteAllIOUTran e
-			WHERE e.wTranType IN ('SO', 'IO', 'CIO','PO')
+			WHERE e.wTranType IN ('SO', 'IO', 'CIO')
 				AND @sShowIOU = 'Y'
 				AND e.wStatus = 'O'
 				AND e.wAgentCodeIn IN (

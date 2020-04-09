@@ -5,12 +5,12 @@ CREATE TABLE [dbo].[mAgentLevel]
 [wAgentLevel] [int] NOT NULL,
 [wLvlAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wEffectYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__tmp_ms_xx__wEffe__405C1EBC] DEFAULT (''),
-[wExpireYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__tmp_ms_xx__wExpi__415042F5] DEFAULT (''),
-[wIsShareGrp] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_mAgentLevel_wIsShareGrp] DEFAULT ('N'),
+[wEffectYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgentLev__wEffe__33F647D7] DEFAULT (''),
+[wExpireYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgentLev__wExpi__34EA6C10] DEFAULT (''),
+[wIsShareGrp] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mAgentLev__wIsSh__35DE9049] DEFAULT ('N'),
 [wShareLevel] [int] NULL,
-[wGroupHasCapital] [bit] NULL CONSTRAINT [DF__mAgentLev__wGrou__1B02DEE0] DEFAULT ((0))
-) ON [PRIMARY]
+[wGroupHasCapital] [bit] NULL CONSTRAINT [DF__mAgentLev__wGrou__36D2B482] DEFAULT ((0))
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -90,13 +90,13 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[mAgentLevel] ADD CONSTRAINT [mAgentLevel_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mAgentLevel] ADD CONSTRAINT [mAgentLevel_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PK_Agent] ON [dbo].[mAgentLevel] ([wAgentCodeIn], [wLvlAgentCodeIn]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_mAgentLevel01] ON [dbo].[mAgentLevel] ([wEffectYearMth], [wExpireYearMth]) INCLUDE ([wAgentCodeIn], [wAgentLevel], [wLvlAgentCodeIn], [wShareLevel]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
 CREATE NONCLUSTERED INDEX [PK_Agent_Level] ON [dbo].[mAgentLevel] ([wEffectYearMth], [wExpireYearMth]) INCLUDE ([wAgentCodeIn], [wLvlAgentCodeIn]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+GO
+CREATE NONCLUSTERED INDEX [PI_mAgentLevel01] ON [dbo].[mAgentLevel] ([wEffectYearMth], [wExpireYearMth]) INCLUDE ([wAgentCodeIn], [wAgentLevel], [wLvlAgentCodeIn], [wShareLevel]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_mAgentLevel04] ON [dbo].[mAgentLevel] ([wExpireYearMth]) INCLUDE ([wAgentCodeIn], [wAgentLevel], [wLvlAgentCodeIn]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

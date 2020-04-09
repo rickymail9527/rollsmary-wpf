@@ -80,7 +80,7 @@ BEGIN
 		rtd.wPrtPage,
 		rtd.wPrtRow,
 		rtd.wRollTranBal,
-		ertdi.wIOURefNo,
+		rtd.wIOURefNo,
 		rtd.wSettleInstantTranNo,
 		rtd.wYear,
 		rtd.wMonth,
@@ -115,8 +115,7 @@ BEGIN
 		isnull(rt.wStatus_Place, 'O') as wStatus_Place,
 		rt.wTelbSessionID
 	--		rtd.wCurrCode  --duplicated
-	FROM eRollTranDtl rtd 
-	left JOIN  dbo.eRollTranDtlIOU ertdi  ON rtd.RowID = ertdi.wReferRID
+	FROM eRollTranDtl rtd
 	LEFT JOIN eRollTran rt
 		ON rt.wTranNo = rtd.wTranNo
 	LEFT JOIN mCompany c
@@ -127,8 +126,6 @@ BEGIN
 		ON rtdr.wReferRID = rtd.RowID
 	WHERE rtd.wTranNo = @pRollTranNo
 END
-
-
 
 
 

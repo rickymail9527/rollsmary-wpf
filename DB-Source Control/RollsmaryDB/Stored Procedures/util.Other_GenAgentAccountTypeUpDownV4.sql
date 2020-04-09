@@ -5,10 +5,10 @@ GO
 CREATE PROCEDURE [util].[Other_GenAgentAccountTypeUpDownV4]
 (
 /*
-exec [util].[Other_GenAgentAccountTypeUpDownV4] 'Y' --Privew
+exec [util].[Other_GenAgentAccountTypeUpDownV4]'Y'
 
 
-exec [util].[Other_GenAgentAccountTypeUpDownV4] 'N' --RUN
+exec [util].[Other_GenAgentAccountTypeUpDownV4] 'N'
 */
 	@pIsPreview VARCHAR(1) = 'Y' --N/Y  
 )

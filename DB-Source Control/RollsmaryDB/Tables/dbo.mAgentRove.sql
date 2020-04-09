@@ -28,9 +28,9 @@ CREATE TABLE [dbo].[mAgentRove]
 [wCreateDate] [date] NOT NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wUpdBy] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mAgentRov__wUpdD__263B8EAF] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mAgentRov__wUpdD__7797450D] DEFAULT ([dbo].[fnUTC8Now]()),
 [wIDIssuedCountry] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mAgentRove] ADD CONSTRAINT [PK__mAgentRo__FFEE74519535B07D] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mAgentRove] ADD CONSTRAINT [PK__mAgentRo__FFEE74517509F55E] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

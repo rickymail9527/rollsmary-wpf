@@ -32,3 +32,7 @@ END
 
 
 GO
+GRANT EXECUTE ON  [fns].[ToString] TO [acssupport]
+GO
+GRANT VIEW DEFINITION ON  [fns].[ToString] TO [acssupport]
+GO

@@ -8,21 +8,22 @@ CREATE TABLE [dbo].[mCustBlackList]
 [wBirthDate] [date] NOT NULL,
 [wIDType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wIDNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wIsDICJBlackList] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustBlackList_wIsDICJBlackList] DEFAULT ('N'),
-[wIsCompBlackList] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustBlackList_wIsCompBlackList] DEFAULT ('N'),
-[wCompBlackList] [varchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustBlackList_wCompBlackList] DEFAULT (''),
-[wIsGroupBlackList] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustBlackList_wIsGroupBlackList] DEFAULT ('N'),
 [wRemark] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCurDateTime] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_mCustBlackList_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mCustBlac__wUpdD__4B7040BA] DEFAULT ([dbo].[fnUTC8Now]()),
+[wIsDICJBlackList] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustBlackList_wIsDICJBlackList] DEFAULT ('N'),
+[wIsCompBlackList] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustBlackList_wIsCompBlackList] DEFAULT ('N'),
+[wCompBlackList] [varchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustBlackList_wCompBlackList] DEFAULT (''),
+[wIsGroupBlackList] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustBlackList_wIsGroupBlackList] DEFAULT ('N')
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE TRIGGER [dbo].[trmCustBlackListLog] ON [dbo].[mCustBlackList]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -95,18 +96,11 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
-ALTER TABLE [dbo].[mCustBlackList] ADD CONSTRAINT [PK_mCustBlackList] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mCustBlackList] ADD CONSTRAINT [PK_mCustBlackList] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [IX_mCustBlackList_BirthDate] ON [dbo].[mCustBlackList] ([wBirthDate], [wCustCName], [wCustEName]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [IX_mCustBlackList_BirthDate] ON [dbo].[mCustBlackList] ([wBirthDate], [wCustCName], [wCustEName]) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mCustBlackList] ADD CONSTRAINT [UQ_mCustBlackList_CustName] UNIQUE NONCLUSTERED  ([wCustCName], [wIDNo], [wCustEName]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'多選不同賭場e.g.100000001,200000001', 'SCHEMA', N'dbo', 'TABLE', N'mCustBlackList', 'COLUMN', N'wCompBlackList'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'賭場黑名單', 'SCHEMA', N'dbo', 'TABLE', N'mCustBlackList', 'COLUMN', N'wIsCompBlackList'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'DICJ黑名單', 'SCHEMA', N'dbo', 'TABLE', N'mCustBlackList', 'COLUMN', N'wIsDICJBlackList'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'集團黑名單', 'SCHEMA', N'dbo', 'TABLE', N'mCustBlackList', 'COLUMN', N'wIsGroupBlackList'
+ALTER TABLE [dbo].[mCustBlackList] ADD CONSTRAINT [UQ_mCustBlackList_CustName] UNIQUE NONCLUSTERED  ([wCustCName], [wIDNo], [wCustEName]) ON [OLTP_DFG]
 GO

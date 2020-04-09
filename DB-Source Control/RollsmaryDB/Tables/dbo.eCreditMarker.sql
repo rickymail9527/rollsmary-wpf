@@ -7,7 +7,7 @@ CREATE TABLE [dbo].[eCreditMarker]
 [wMarkerAmt] [numeric] (18, 4) NOT NULL,
 [wMarkerExpireAmt] [numeric] (18, 4) NOT NULL,
 [wCheckedAmt] [numeric] (18, 4) NOT NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eCreditMarker] ADD CONSTRAINT [PK_eCreditMarker] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eCreditMarker] ADD CONSTRAINT [PK_eCreditMarker] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

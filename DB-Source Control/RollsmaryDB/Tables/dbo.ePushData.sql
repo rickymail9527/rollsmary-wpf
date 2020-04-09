@@ -2,13 +2,13 @@ CREATE TABLE [dbo].[ePushData]
 (
 [RowID] [bigint] NOT NULL IDENTITY(1, 1),
 [wTarget] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wKey] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ePushData_wKey] DEFAULT (''),
 [wValue] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wUpdDt] [datetime2] NOT NULL,
+[wKey] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ePushData_wKey] DEFAULT (''),
 [wDetails] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ePushData_wDetails] DEFAULT (''),
-[wStatusCode] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ePushData_wStatusCode] DEFAULT (''),
-[wUpdDt] [datetime2] NOT NULL
-) ON [PRIMARY]
+[wStatusCode] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ePushData_wStatusCode] DEFAULT ('')
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -46,7 +46,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[ePushData] ADD CONSTRAINT [PK_ePushData] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[ePushData] ADD CONSTRAINT [PK_ePushData] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_ePushData01] ON [dbo].[ePushData] ([wKey], [wStatusCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

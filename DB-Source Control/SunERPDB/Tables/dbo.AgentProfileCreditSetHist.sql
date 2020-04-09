@@ -96,23 +96,3 @@ END
 GO
 ALTER TABLE [dbo].[AgentProfileCreditSetHist] ADD CONSTRAINT [PK_AgentProfileConditionSetCreditHist] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'代理 ', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSetHist', 'COLUMN', N'AgentCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'AgentProfileCreditSet.RowID', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSetHist', 'COLUMN', N'AgentProfileCreditSetRID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'批額', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSetHist', 'COLUMN', N'CreditAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'批額狀態(O/C/R)', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSetHist', 'COLUMN', N'CreditStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'貨幣', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSetHist', 'COLUMN', N'CurrCode'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'是否APPS Update(Y/N)', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSetHist', 'COLUMN', N'IsUpdFromAPPS'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'修改前的批額', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSetHist', 'COLUMN', N'OrgCreditAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'unique唯一Key,可以用於新增後找回RowID', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSetHist', 'COLUMN', N'RecKey'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A/T', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSetHist', 'COLUMN', N'RecStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'AgentProfileCreditSetHist批額記錄', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileCreditSetHist', 'COLUMN', N'RowID'
-GO

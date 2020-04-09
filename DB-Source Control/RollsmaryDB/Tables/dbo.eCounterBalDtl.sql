@@ -1,20 +1,20 @@
 CREATE TABLE [dbo].[eCounterBalDtl]
 (
 [RowID] [bigint] NOT NULL,
-[wCompNo] [int] NOT NULL CONSTRAINT [DF__eCounterB__wComp__0D44F85C] DEFAULT ((0)),
-[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCounterB__wCage__0E391C95] DEFAULT (''),
-[wTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCounterB__wTran__0F2D40CE] DEFAULT (''),
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eCounterB__wCurD__3C94E422] DEFAULT ([dbo].[fnUTC8Now]()),
-[wItemCode] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCounterB__wItem__10216507] DEFAULT (''),
-[wChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCounterB__wChip__11158940] DEFAULT (''),
-[wAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wAmou__1209AD79] DEFAULT ((0)),
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__eCounterB__wComp__35A9861F] DEFAULT ((0)),
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCounterB__wCage__369DAA58] DEFAULT (''),
+[wTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCounterB__wTran__3791CE91] DEFAULT (''),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eCounterB__wCurD__3885F2CA] DEFAULT ([dbo].[fnUTC8Now]()),
+[wItemCode] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCounterB__wItem__397A1703] DEFAULT (''),
+[wChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCounterB__wChip__3A6E3B3C] DEFAULT (''),
+[wAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wAmou__3B625F75] DEFAULT ((0)),
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCounterB__wUpdD__3D89085B] DEFAULT ([dbo].[fnUTC8Now]()),
-[wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCounterB__wPeri__2025F002] DEFAULT (''),
-[wRemark] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCounterB__wRema__1411F17C] DEFAULT (''),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCounterB__wUpdD__3C5683AE] DEFAULT ([dbo].[fnUTC8Now]()),
+[wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCounterB__wPeri__3D4AA7E7] DEFAULT (''),
+[wRemark] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCounterB__wRema__3E3ECC20] DEFAULT (''),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFxRate] [numeric] (12, 6) NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
@@ -40,7 +40,6 @@ BEGIN
     
 	delete eCounterBalDtl where rowid in (select rowid from deleted)
 END
-
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -66,7 +65,6 @@ BEGIN
     
     
 END
-
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -140,7 +138,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[eCounterBalDtl] ADD CONSTRAINT [PK__eCounterBalDtl__0C50D423] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+ALTER TABLE [dbo].[eCounterBalDtl] ADD CONSTRAINT [PK__eCounterBalDtl__0C50D423] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eCounterBalDtl01] ON [dbo].[eCounterBalDtl] ([wCompNo], [wCageCodeIn], [wTranNo], [wItemCode]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO

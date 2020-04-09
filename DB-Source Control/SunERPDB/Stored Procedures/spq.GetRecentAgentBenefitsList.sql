@@ -8,7 +8,7 @@ CREATE PROCEDURE [spq].[GetRecentAgentBenefitsList]
 	/*
 	版面: 顯示禮遇清單
 	OP: 35995 PitPad 客人有最近禮遇和訂務popup (禮遇部分)
-	exec [spq].[GetRecentAgentBenefitsList] '4000029818'
+	exec [spq].[GetAgentBenefitsList] '4000029818'
 	*/
 AS
 BEGIN
@@ -21,8 +21,7 @@ BEGIN
 
 	/*
 	DECLARE @sResult TABLE (
-			AgentCodeIn VARCHAR(14) ,
-			AgentCodeDisplay  NVARCHAR(50),
+			AgentCodeIn VARCHAR(14) ,,
 			ConditionValue VARCHAR(50) ,
 			BenefitTypeName NVARCHAR(100) ,
 			BenefitTypeIconUrl VARCHAR(500) ,
@@ -75,7 +74,6 @@ BEGIN
 	'255,255,255'   -- FontColor - varchar(15)
 	)	SELECT 
 		ab.AgentCodeIn ,
-		ISNULL( ma.wAgentCode_Display, N'') AS AgentCodeDisplay, -- added on 25/03/2020,  #OP 36931  最近訂務及禮遇內容優化
 		ab.ConditionValue ,
 		ab.BenefitTypeName ,
 		ab.BenefitTypeIconUrl ,
@@ -86,8 +84,6 @@ BEGIN
 	FROM SUNERP_Warehouse.dbo.AgentBenefits ab
 	LEFT JOIN #sLabelColorList slcl
 	ON ab.ConditionValue = slcl.ConditionValue
-	LEFT JOIN RollsMary.dbo.mAgent ma
-		ON ma.wAgentCodeIn = ab.AgentCodeIn
 	WHERE  
 		ab.AgentCodeIn = @sAgentCodeIn
 		AND ((ab.CountUnused > 0 OR ab.CountUnused = -1 )

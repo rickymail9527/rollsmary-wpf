@@ -26,6 +26,19 @@ CREATE PROCEDURE [dbo].[spqGetRollRatioEnq]
 	@pCustType	  AS	VARCHAR(1) = ''
 )
 AS
+--DECLARE 	@pAgentCodeIn AS 	varchar(14),	
+--    @pCompNo	  AS	int  = 10,    
+--    @pFromDate	  AS	DATETIME = '2019-05-01',
+--	@pToDate	  AS	DATETIME = '2019-05-05',
+--	@pYearMth	  AS	varchar(6) = '201905',
+--	@pLineGrp	  AS	nvarchar(10) = '',
+--	@pGroupByCardCode	AS varchar(1) = 'N',			-- Whether group by card code (Y) or not (N)
+--	@pShowTour			AS varchar(1)='',		-- ''= 所有 / N = 非海外團 / T = 海外團 
+--	@pChipType			AS VARCHAR(1) = '',
+--	@pChipCode	  AS	varchar(10) = '',
+--	@pCurrCode	  AS	varchar(3) = '',
+--	@pPlayType	  AS	VARCHAR(10) = '',
+--	@pCustType	  AS	VARCHAR(1) = ''
 BEGIN
 	SET NOCOUNT ON
 
@@ -58,6 +71,7 @@ BEGIN
     Declare @sRollTranDtl table
     (
 		RowId bigint IDENTITY(1,1) NOT NULL,
+		RollTranDtlRowID BIGINT,
 		wAgentCodeIn varchar(14),
 		wCardCode NVARCHAR(5),
 		wDate datetime,
@@ -120,8 +134,8 @@ BEGIN
 
     
 	if @pYearMth <> '' begin    
-		Insert into @sRollTranDtl(wAgentCodeIn, wCardCode, wDate, wDateRatio, wRollType, wRollAmt, wSetType, wUpdBy, wRemark, wCompNo, wCurrCode)
-			Select rt.wAgentCodeIn, rt.wCardCode, rd.wDate, rd.wRollDateTime, CASE WHEN rr.wRollTypeCode = 'MI' THEN 'S' ELSE rr.wRollTypeCode END, 
+		Insert into @sRollTranDtl(RollTranDtlRowID, wAgentCodeIn, wCardCode, wDate, wDateRatio, wRollType, wRollAmt, wSetType, wUpdBy, wRemark, wCompNo, wCurrCode)
+			Select rd.RowID, rt.wAgentCodeIn, rt.wCardCode, rd.wDate, rd.wRollDateTime, CASE WHEN rr.wRollTypeCode = 'MI' THEN 'S' ELSE rr.wRollTypeCode END, 
 			SUM(rr.wRollRatio * ISNULL(rd.wFxRateChip,1)), rd.wSetType, rd.wUpdBy, rd.wRemark, rd.wCompNo,
 				--wFxRate = CASE WHEN @pCompNo <> 0 THEN 1 ELSE rd.wFxRate END,
 				rt.wCurrCode
@@ -145,11 +159,11 @@ BEGIN
 				AND (@pChipCode = '' or @pChipCode = rt.wChipCode)
 				AND (@pCurrCode = '' or @pCurrCode = rt.wCurrCode)
 				AND (@pCustType = '' or @pCustType = rt.wCustType)
-			Group by rt.wAgentCodeIn, rt.wCardCode, rd.wDate, rd.wRollDateTime, rr.wRollTypeCode, rd.wSetType, rd.wUpdBy, rd.wRemark, rd.wCompNo, rt.wCurrCode
+			Group by rd.RowID, rt.wAgentCodeIn, rt.wCardCode, rd.wDate, rd.wRollDateTime, rr.wRollTypeCode, rd.wSetType, rd.wUpdBy, rd.wRemark, rd.wCompNo, rt.wCurrCode
 	end
 	else begin
-		Insert into @sRollTranDtl(wAgentCodeIn, wCardCode, wDate, wDateRatio, wRollType, wRollAmt, wSetType, wUpdBy, wRemark, wCompNo, wCurrCode)
-			Select rt.wAgentCodeIn, rt.wCardCode, rd.wDate, rd.wRollDateTime, CASE WHEN rr.wRollTypeCode = 'MI' THEN 'S' ELSE rr.wRollTypeCode END,
+		Insert into @sRollTranDtl(RollTranDtlRowID, wAgentCodeIn, wCardCode, wDate, wDateRatio, wRollType, wRollAmt, wSetType, wUpdBy, wRemark, wCompNo, wCurrCode)
+			Select rd.RowID, rt.wAgentCodeIn, rt.wCardCode, rd.wDate, rd.wRollDateTime, CASE WHEN rr.wRollTypeCode = 'MI' THEN 'S' ELSE rr.wRollTypeCode END,
 			sum(rr.wRollRatio * ISNULL(rd.wFxRateChip,1)), rd.wSetType, rd.wUpdBy, rd.wRemark, rd.wCompNo,
 				--wFxRate = CASE WHEN @pCompNo = 0 THEN 1 ELSE rd.wFxRate END,
 				rd.wCurrCode
@@ -172,10 +186,14 @@ BEGIN
 				AND (@pChipCode = '' or @pChipCode = rt.wChipCode)
 				AND (@pCurrCode = '' or @pCurrCode = rt.wCurrCode)
 				AND (@pCustType = '' or @pCustType = rt.wCustType)
-			Group by rt.wAgentCodeIn, rt.wCardCode, rd.wDate, rd.wRollDateTime, rr.wRollTypeCode, rd.wSetType, rd.wUpdBy, rd.wRemark, rd.wCompNo, rd.wCurrCode
+			Group by rd.RowID, rt.wAgentCodeIn, rt.wCardCode, rd.wDate, rd.wRollDateTime, rr.wRollTypeCode, rd.wSetType, rd.wUpdBy, rd.wRemark, rd.wCompNo, rd.wCurrCode
 	end
 
 	--SELECT * FROM @sRollTranDtl; return;
+	UPDATE srtd SET srtd.wRemark = srtd.wRemark + '#' + STUFF((SELECT ',' +  wIOURefNo
+                FROM dbo.eRollTranDtlIOU AS ertdi WHERE ertdi.wReferRID = srtd.RollTranDtlRowID
+                FOR XML PATH('')), 1, 1, '')
+	FROM @sRollTranDtl AS srtd
 
 	Insert into @sRollSummary(wAgentCodeIn, wCardCode, wDate, wDateRatio, wSetType, wUpdBy, wRemark, wCashRollS, wCashRollC, wIOURoll, wCIOURoll, wCurrCode)
 	SELECT wAgentCodein, wCardCode, wDate, wDateRatio, wSetType, wUpdBy, wRemark, [S],[C],[I],[CI], wCurrCode 

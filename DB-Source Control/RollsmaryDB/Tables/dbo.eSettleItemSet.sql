@@ -50,15 +50,15 @@ CREATE TABLE [dbo].[eSettleItemSet]
 [wIntroDrinkRate02] [numeric] (18, 4) NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eSettleIt__wUpdD__07EC11B9] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eSettleIt__wUpdD__6D4EC0C4] DEFAULT ([dbo].[fnUTC8Now]()),
 [wDrinkToCashRate] [numeric] (18, 4) NULL,
-[wDrinkPeriod] [int] NULL CONSTRAINT [DF__eSettleIt__wDrin__7F841646] DEFAULT ((0)),
+[wDrinkPeriod] [int] NULL CONSTRAINT [DF__eSettleIt__wDrin__6E42E4FD] DEFAULT ((0)),
 [wDrinkStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy_Drink] [bigint] NOT NULL,
 [wUpdDt_Drink] [datetime2] NOT NULL,
-[wEffectYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eSettleIt__wEffe__7E8FF20D] DEFAULT (''),
-[wExpireYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eSettleIt__wExpi__7D9BCDD4] DEFAULT (''),
-[wDrinkToCashRate_Share] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleIt__wDrin__2DFE42B6] DEFAULT ((0)),
+[wEffectYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eSettleIt__wEffe__6F370936] DEFAULT (''),
+[wExpireYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eSettleIt__wExpi__702B2D6F] DEFAULT (''),
+[wDrinkToCashRate_Share] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleIt__wDrin__711F51A8] DEFAULT ((0)),
 [wLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eSettleIt__wLine__7CA7A99B] DEFAULT (''),
 [wAgentLevel01] [int] NULL,
 [wAgentLevel02] [int] NULL,
@@ -79,9 +79,9 @@ CREATE TABLE [dbo].[eSettleItemSet]
 [wRewardsCodeIn01] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eSettleItemSet_wRewardsCodeIn01] DEFAULT (''),
 [wRewardsCommRate01] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleItemSet_wRewardsCommRate01] DEFAULT ((0)),
 [wRewardsDrinkRate01] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleItemSet_wRewardsDrinkRate01] DEFAULT ((0))
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eSettleItemSet] ADD CONSTRAINT [PK__eSettleItemSetAll] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSettleItemSet] ADD CONSTRAINT [PK__eSettleItemSetAll] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PK_RollTypeAgent] ON [dbo].[eSettleItemSet] ([wAgentCodeIn], [wCompNo], [wRollTypeCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

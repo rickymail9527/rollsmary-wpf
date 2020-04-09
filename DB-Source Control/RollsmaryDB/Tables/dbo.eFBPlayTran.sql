@@ -3,7 +3,7 @@ CREATE TABLE [dbo].[eFBPlayTran]
 [RowID] [bigint] NOT NULL IDENTITY(1, 1),
 [wCompNo] [int] NOT NULL,
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eFBPlayTr__wCurD__4EB3945D] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eFBPlayTr__wCurD__76040256] DEFAULT ([dbo].[fnUTC8Now]()),
 [wDate] [datetime2] NOT NULL,
 [wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -11,10 +11,10 @@ CREATE TABLE [dbo].[eFBPlayTran]
 [wSPIOURefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCustomerRID] [bigint] NULL,
-[wCustCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eFBPlayTr__wCust__6EAB62A3] DEFAULT (''),
+[wCustCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eFBPlayTr__wCust__76F8268F] DEFAULT (''),
 [wFBPlayType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eFBPlayTr__wStat__27A7E190] DEFAULT ('O'),
-[wStatusSMS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eFBPlayTr__wStat__289C05C9] DEFAULT (''),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eFBPlayTr__wStat__77EC4AC8] DEFAULT ('O'),
+[wStatusSMS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eFBPlayTr__wStat__78E06F01] DEFAULT (''),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCapital] [numeric] (18, 4) NULL,
 [wRolling] [numeric] (18, 4) NULL,
@@ -23,18 +23,18 @@ CREATE TABLE [dbo].[eFBPlayTran]
 [wEndDate] [date] NULL,
 [wLastSeqNo] [int] NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eFBPlayTr__wUpdD__4FA7B896] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eFBPlayTr__wUpdD__79D4933A] DEFAULT ([dbo].[fnUTC8Now]()),
 [wCountryCode] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCustExtID] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eFBPlayTran_wCustExtID] DEFAULT (''),
-[wCustExtName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eFBPlayTran_wCustExtName] DEFAULT (''),
-[wCompCommRate] [numeric] (18, 4) NULL CONSTRAINT [DF_eFBPlayTran_wCompCommRate] DEFAULT ((0)),
-[wCompDrinkRate] [numeric] (18, 4) NULL CONSTRAINT [DF_eFBPlayTran_wCompDrinkCommRate] DEFAULT ((0)),
-[wCompDiscountRebateRate] [numeric] (18, 4) NULL CONSTRAINT [DF_eFBPlayTran_wCompDiscountRebate] DEFAULT ((0)),
-[wCapLimit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eFBPlayTran_wCapLimit] DEFAULT ('N'),
+[wCustExtID] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eFBPlayTr__wCust__7AC8B773] DEFAULT (''),
+[wCustExtName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eFBPlayTr__wCust__7BBCDBAC] DEFAULT (''),
+[wCompCommRate] [numeric] (18, 4) NULL CONSTRAINT [DF__eFBPlayTr__wComp__7CB0FFE5] DEFAULT ((0)),
+[wCompDrinkRate] [numeric] (18, 4) NULL CONSTRAINT [DF__eFBPlayTr__wComp__7DA5241E] DEFAULT ((0)),
+[wCompDiscountRebateRate] [numeric] (18, 4) NULL CONSTRAINT [DF__eFBPlayTr__wComp__7E994857] DEFAULT ((0)),
+[wCapLimit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eFBPlayTr__wCapL__7F8D6C90] DEFAULT ('N'),
 [wGuarantor] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wExchangeStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCapLimitAmt] [numeric] (18, 4) NULL CONSTRAINT [DF_eFBPlayTran_wCapLimitAmt] DEFAULT ((0))
-) ON [PRIMARY]
+[wCapLimitAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eFBPlayTr__wCapL__008190C9] DEFAULT ((0))
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eFBPlayTran] ADD CONSTRAINT [PK_eFBPlayTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eFBPlayTran] ADD CONSTRAINT [PK_eFBPlayTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

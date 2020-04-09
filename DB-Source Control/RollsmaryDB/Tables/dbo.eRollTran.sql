@@ -1,44 +1,44 @@
 CREATE TABLE [dbo].[eRollTran]
 (
 [RowID] [bigint] NOT NULL,
-[wCompNo] [int] NOT NULL CONSTRAINT [DF__eRollTran__wComp__7B9B496D] DEFAULT ((0)),
-[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wCage__7041D2B6] DEFAULT (''),
-[wTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wTran__6A88F960] DEFAULT (''),
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__eRollTran__wComp__0BE8567D] DEFAULT ((0)),
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wCage__0CDC7AB6] DEFAULT (''),
+[wTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wTran__0DD09EEF] DEFAULT (''),
 [wDate] [date] NOT NULL,
-[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wShif__68A0B0EE] DEFAULT (''),
-[wInDateTime] [datetime2] NULL CONSTRAINT [DF__eRollTran__wInDa__7D6E8346] DEFAULT ([dbo].[fnUTC8Now]()),
+[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wShif__0EC4C328] DEFAULT (''),
+[wInDateTime] [datetime2] NULL CONSTRAINT [DF__eRollTran__wInDa__0FB8E761] DEFAULT ([dbo].[fnUTC8Now]()),
 [wOutDateTime] [datetime2] NULL,
-[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wCoun__6994D527] DEFAULT (''),
-[wRollCount] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wRoll__6E598A44] DEFAULT (''),
-[wChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wChip__6C7141D2] DEFAULT (''),
-[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wAgen__6D65660B] DEFAULT (''),
+[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wCoun__10AD0B9A] DEFAULT (''),
+[wRollCount] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wRoll__11A12FD3] DEFAULT (''),
+[wChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wChip__1295540C] DEFAULT (''),
+[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wAgen__13897845] DEFAULT (''),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wCurr__67AC8CB5] DEFAULT (''),
 [wCardCode] [nvarchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRolling] [numeric] (22, 4) NOT NULL,
-[wRollingKey] [numeric] (22, 4) NULL CONSTRAINT [DF__eRollTran__wRoll__04308F6E] DEFAULT ((0)),
+[wRollingKey] [numeric] (22, 4) NULL CONSTRAINT [DF__eRollTran__wRoll__1571C0B7] DEFAULT ((0)),
 [wCustWinLoss] [numeric] (22, 4) NULL,
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wStat__65C44443] DEFAULT ('O'),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wStat__1665E4F0] DEFAULT ('O'),
 [wStatus_Place] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wStatus_SMS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eRollTran__wUpdD__7E62A77F] DEFAULT ([dbo].[fnUTC8Now]()),
-[wAgentStaffName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wAgen__0618D7E0] DEFAULT (''),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eRollTran__wUpdD__175A0929] DEFAULT ([dbo].[fnUTC8Now]()),
+[wAgentStaffName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wAgen__184E2D62] DEFAULT (''),
 [wSettleInstantTranNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wIsOperateTran] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wIsOp__070CFC19] DEFAULT ('N'),
-[wIsGrpFirst] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wIsGr__2EBEF373] DEFAULT ('N'),
-[wIsCageFirst] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wIsCa__2FB317AC] DEFAULT ('N'),
+[wIsOperateTran] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wIsOp__1942519B] DEFAULT ('N'),
+[wIsGrpFirst] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wIsGr__1A3675D4] DEFAULT ('N'),
+[wIsCageFirst] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wIsCa__1B2A9A0D] DEFAULT ('N'),
 [wFxRate] [numeric] (12, 6) NULL,
-[wIsPotentialAgent] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wIsPo__09E968C4] DEFAULT ('N'),
+[wIsPotentialAgent] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wIsPo__1C1EBE46] DEFAULT ('N'),
 [wPotentialFollowUpBy] [bigint] NULL,
 [wPotentialFollowUpDt] [datetime2] NULL,
-[wTableType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wTabl__0ADD8CFD] DEFAULT (''),
+[wTableType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wTabl__1D12E27F] DEFAULT (''),
 [wRefNoOperate] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRefNoForeign] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRefNoBPlay] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wShowType] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eRollTran_showType] DEFAULT (N''),
 [wTelbSessionID] [bigint] NULL,
-[wCustType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wCust__0BD1B136] DEFAULT ('N'),
+[wCustType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wCust__1E0706B8] DEFAULT ('N'),
 [wPlayType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wIsSCGunner] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollTran_wIsSCGunner] DEFAULT ('Y'),
 [wPointSettleType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollTran_wSettlePointType] DEFAULT (''),
@@ -46,11 +46,15 @@ CREATE TABLE [dbo].[eRollTran]
 [wTips] [numeric] (22, 4) NOT NULL CONSTRAINT [DF_eRollTran_wTips] DEFAULT ('0'),
 [wWinLoss] [numeric] (22, 4) NOT NULL CONSTRAINT [DF_eRollTran_wWinLoss] DEFAULT ('0'),
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollTran_wGuid] DEFAULT (''),
-[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__3366DA5B] DEFAULT ('N'),
+[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__784F6AD7] DEFAULT ('N'),
 [wIsSkipNation] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollTran_wIsSkipNation] DEFAULT ('N'),
 [wSettleCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollTran_wSettleCurrCode] DEFAULT (''),
 [wProgramCentreRID] [bigint] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
+WITH
+(
+DATA_COMPRESSION = PAGE
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -466,21 +470,21 @@ END
 GO
 DISABLE TRIGGER [dbo].[treRollTranStaging] ON [dbo].[eRollTran]
 GO
-ALTER TABLE [dbo].[eRollTran] ADD CONSTRAINT [PK_eRollTran] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+ALTER TABLE [dbo].[eRollTran] ADD CONSTRAINT [PK_eRollTran] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eRollTran02] ON [dbo].[eRollTran] ([wAgentCodeIn], [wCardCode], [wDate]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eRollTran02] ON [dbo].[eRollTran] ([wAgentCodeIn], [wCardCode], [wDate]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTran04] ON [dbo].[eRollTran] ([wCageCodeIn], [wStatus_SMS]) INCLUDE ([RowID], [wAgentCodeIn], [wAgentStaffName], [wCardCode], [wChipCode], [wCompNo], [wCounter], [wCurrCode], [wCustWinLoss], [wDate], [wInDateTime], [wIsCageFirst], [wIsGrpFirst], [wIsOperateTran], [wOutDateTime], [wPeriodCodeIn], [wRollCount], [wRolling], [wRollingKey], [wShift], [wStatus], [wStatus_Place], [wTranNo], [wUpdBy], [wUpdDt]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
+CREATE NONCLUSTERED INDEX [PI_eRollTran05] ON [dbo].[eRollTran] ([wCompNo]) INCLUDE ([wAgentCodeIn], [wTranNo]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
+GO
 CREATE NONCLUSTERED INDEX [PI_eRollTran06] ON [dbo].[eRollTran] ([wCompNo]) INCLUDE ([wAgentCodeIn], [wChipCode], [wCurrCode], [wCustType], [wPlayType], [wShowType], [wTranNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eRollTran05] ON [dbo].[eRollTran] ([wCompNo]) INCLUDE ([wAgentCodeIn], [wTranNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eRollTran03] ON [dbo].[eRollTran] ([wCompNo], [wStatus]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eRollTran03] ON [dbo].[eRollTran] ([wCompNo], [wStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eRollTran09] ON [dbo].[eRollTran] ([wTelbSessionID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eRollTran09] ON [dbo].[eRollTran] ([wTelbSessionID]) ON [OLTP_IFG]
-GO
-CREATE CLUSTERED INDEX [PI_eRollTran01] ON [dbo].[eRollTran] ([wTranNo]) ON [PRIMARY]
+CREATE CLUSTERED INDEX [PI_eRollTran01] ON [dbo].[eRollTran] ([wTranNo]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTran08] ON [dbo].[eRollTran] ([wTranNo], [wAgentCodeIn], [wCurrCode], [wShowType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
@@ -488,12 +492,4 @@ CREATE NONCLUSTERED INDEX [PI_eRollTran07] ON [dbo].[eRollTran] ([wUpdDt]) WITH 
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'雙重身份,
 如果係Y 海外廳唔比佣金', 'SCHEMA', N'dbo', 'TABLE', N'eRollTran', 'COLUMN', N'wCustType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Type - '''', ''NONE''', 'SCHEMA', N'dbo', 'TABLE', N'eRollTran', 'COLUMN', N'wPointSettleType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'離枱數', 'SCHEMA', N'dbo', 'TABLE', N'eRollTran', 'COLUMN', N'wTableCheckOutAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'水錢', 'SCHEMA', N'dbo', 'TABLE', N'eRollTran', 'COLUMN', N'wTips'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'上下數 = 離枱-本金+水錢', 'SCHEMA', N'dbo', 'TABLE', N'eRollTran', 'COLUMN', N'wWinLoss'
 GO

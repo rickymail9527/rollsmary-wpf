@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spq].[GetMthEndCommSummary]
+create PROCEDURE [spq].[GetMthEndCommSummary]
     (
       /*
 		exec [spq].[GetMthEndCommSummary] 10, '201510', '4000029818', ''

@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[eSettleTran_TryRun]
 [wSettleTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wDate] [date] NULL,
-[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wCurD__0BBCA29D] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wCurD__46BF0388] DEFAULT ([dbo].[fnUTC8Now]()),
 [wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSettleType] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -46,9 +46,9 @@ CREATE TABLE [dbo].[eSettleTran_TryRun]
 [wPaidBy] [bigint] NULL,
 [wPaidDt] [datetime2] NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wUpdD__0CB0C6D6] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wUpdD__47B327C1] DEFAULT ([dbo].[fnUTC8Now]()),
 [wSettleLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCurTotDrinkRemain] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wCurT__2962141D] DEFAULT ((0)),
+[wCurTotDrinkRemain] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wCurT__48A74BFA] DEFAULT ((0)),
 [wRecBy] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRemarkCancel] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -86,12 +86,13 @@ CREATE TABLE [dbo].[eSettleTran_TryRun]
 [wRewardsI_Comm] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTran_TryRun_wRewardsI_Comm] DEFAULT ((0)),
 [wRewardsCI_Comm] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTran_TryRun_wRewardsCI_Comm] DEFAULT ((0)),
 [wRewardsMI_Comm] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTran_TryRun_wRewardsMI_Comm] DEFAULT ((0))
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE TRIGGER [dbo].[treSettleTran_TryRunLog] ON [dbo].[eSettleTran_TryRun]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -159,14 +160,21 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
 DISABLE TRIGGER [dbo].[treSettleTran_TryRunLog] ON [dbo].[eSettleTran_TryRun]
 GO
-ALTER TABLE [dbo].[eSettleTran_TryRun] ADD CONSTRAINT [PK__eSettleTran_TryRun] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSettleTran_TryRun] ADD CONSTRAINT [PK__eSettleTran_TryRun] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eSettleTranTryRun01] ON [dbo].[eSettleTran_TryRun] ([wSettleLineGrp], [wYearMth], [wLocationGrp]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSettleTranTryRun01] ON [dbo].[eSettleTran_TryRun] ([wSettleLineGrp], [wYearMth], [wLocationGrp]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eSettleTranTryRun02] ON [dbo].[eSettleTran_TryRun] ([wSettleTranNo], [wAgentCodeIn], [wLocationGrp]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eSettleTranTryRun03] ON [dbo].[eSettleTran_TryRun] ([wYearMth], [wAgentCodeIn], [wSettleLineGrp]) INCLUDE ([wLocationGrp], [wNeedGen]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eSettleTranTryRun03] ON [dbo].[eSettleTran_TryRun] ([wYearMth], [wAgentCodeIn], [wSettleLineGrp]) INCLUDE ([wLocationGrp], [wNeedGen]) ON [OLTP_IFG]
+GO
+GRANT DELETE ON  [dbo].[eSettleTran_TryRun] TO [acssupport]
+GO
+GRANT INSERT ON  [dbo].[eSettleTran_TryRun] TO [acssupport]
+GO
+GRANT SELECT ON  [dbo].[eSettleTran_TryRun] TO [acssupport]
 GO

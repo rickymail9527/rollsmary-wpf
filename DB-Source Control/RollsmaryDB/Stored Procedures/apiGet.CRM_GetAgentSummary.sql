@@ -226,7 +226,7 @@ BEGIN
 			,e.wCurrCode AS wCurrCode
 			,sum(isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0)) AS wAmount
 		FROM dbo.eIOUTran e with (nolock)
-		WHERE e.wTranType IN ('SO', 'IO', 'CIO','PO')
+		WHERE e.wTranType IN ('SO', 'IO', 'CIO')
 			AND @sShowIOU = 'Y'
 			AND e.wStatus = 'O'
 			AND e.wAgentCodeIn = @pAgentCodeIn
@@ -490,6 +490,6 @@ SET ANSI_NULLS ON
 
 
 
-
-
+GO
+GRANT EXECUTE ON  [apiGet].[CRM_GetAgentSummary] TO [ITUserSU]
 GO

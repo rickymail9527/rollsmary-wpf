@@ -6,6 +6,8 @@ GO
 
 CREATE PROCEDURE [test].[GetAgentList]
 	/*
+		exec [test].[GetAgentList] '1000010180', 0, 1, '', '', N'黃曉浚', '', '', 0, 'AGENT', 'A', null, null, null, null, 0, null, 1, 20
+		exec [spq].[GetAgentList] '1000010180', 0, 1, '', '', N'黃曉浚', '', '', 0, 'AGENT', 'A', null, null, null, null, 0, null, 1, 20
 		exec [test].[GetAgentList] '1000010180', 0, 0, '', '', '', '', '', 0, 'AGENT', 'A', null, null, null, null, 0, null, 1, 20
 		exec [test].[GetAgentList] '4000030000', 0, 0, '', '', '', '', '', 0, 'AGENT', 'A', null, null, null, null, 0, null, 1, 20
 		
@@ -84,7 +86,7 @@ AS
 			END
 		END
 	END
-	select count(*) from #sTmpLevelList
+	select * from #sTmpLevelList where wAgentCodeIn='4000030000'
 
 	IF @pAgentType = 'AUTH' AND @pAgentCodeIn != ''
 	BEGIN
@@ -109,13 +111,15 @@ AS
 			LEFT JOIN #sTmpLevelList AS fil ON a.wAgentCodeIn = fil.wAgentCodeIn
 			LEFT OUTER JOIN
 				tSearchAgentLevel v ON v.wAgentCodeIn=a.wAgentCodeIn AND v.wShareLevel=a.wShareLevel
-			LEFT JOIN mAgent auth ON a.wAgentCodeIn = auth.wUpLvlAgentCodeIn 
-			AND auth.wType = 'AUTH' AND auth.wAuthIdentity = 'AUTH'
+			--LEFT JOIN mAgent auth ON a.wAgentCodeIn = auth.wUpLvlAgentCodeIn 
+			--AND auth.wType = 'AUTH' AND auth.wAuthIdentity = 'AUTH'
 		WHERE
 			(@sSHRInterfaceOn='N' OR fil.wAgentCodeIn IS NOT NULL) And
 			(@pLineGrp ='' Or a.wLineGrp = @pLineGrp Or a.wViewGrp = @pLineGrp) And
 			(@pStype='1' Or (('|'+a.wAgentCode_Src+'|'+a.wAgentCode_Old+'|') like '%' + @pAgentCode + '%' or a.wTel like '%' + @pTel + '%' or  a.wCName like '%'  + @pCName +'%') or a.wNickName like '%' + @pNickName +'%') AND 
-			(@pStype='0' Or (('|'+a.wAgentCode_Src+'|'+a.wAgentCode_Old+'|') like '%' + @pAgentCode + '%' and a.wTel like '%' + @pTel + '%' and (a.wCName like '%'  + @pCName +'%' or auth.wCName like '%'  + @pCName +'%')) and a.wNickName like '%' + @pNickName +'%') AND
+			(@pStype='0' Or (('|'+a.wAgentCode_Src+'|'+a.wAgentCode_Old+'|') like '%' + @pAgentCode + '%' and a.wTel like '%' + @pTel + '%' and (a.wCName like '%'  + @pCName +'%' 
+			--or auth.wCName like '%'  + @pCName +'%'
+			)) and a.wNickName like '%' + @pNickName +'%') AND
 			(@pShowLevel = 0 OR (CASE WHEN ISNULL(a.wAgentLevel-ISNULL(v.wAgentLevel,2) +2, 7)>3 THEN 7 ELSE ISNULL(a.wAgentLevel-ISNULL(v.wAgentLevel,2) +2, 7) END) = @pShowLevel) AND
 			(@pAgentType = '' OR a.wType = @pAgentType) AND 
 			(@pStatus = '' OR a.wStatus = @pStatus  ) AND (a.wStatus <> 'H') AND
@@ -165,7 +169,8 @@ AS
 		OFFSET (@pPageNum-1) * @pPageSize ROWS
 		FETCH NEXT @pPageSize ROWS ONLY;
 
-	
+	select 'tste', * from mAgent auth where auth.wUpLvlAgentCodeIn='4000030000' AND auth.wType = 'AUTH' AND auth.wAuthIdentity = 'AUTH'
+
 	;WITH tSearchAgentLevel AS (
     	SELECT wAgentCodeIn, wAgentLevel, wShareLevel FROM mAgentLevel (NOLOCK) WHERE wIsShareGrp='Y' AND wExpireYearMth='' GROUP BY wAgentCodeIn, wAgentLevel, wShareLevel
     ), tAgent AS (
@@ -179,20 +184,23 @@ AS
 			LEFT JOIN #sTmpLevelList AS fil ON a.wAgentCodeIn = fil.wAgentCodeIn
 			LEFT OUTER JOIN
 				tSearchAgentLevel v ON v.wAgentCodeIn=a.wAgentCodeIn AND v.wShareLevel=a.wShareLevel
-			LEFT JOIN mAgent auth ON a.wAgentCodeIn = auth.wUpLvlAgentCodeIn 
-			AND auth.wType = 'AUTH' AND auth.wAuthIdentity = 'AUTH'
+			--LEFT JOIN mAgent auth ON a.wAgentCodeIn = auth.wUpLvlAgentCodeIn 
+			--AND auth.wType = 'AUTH' AND auth.wAuthIdentity = 'AUTH'
 		WHERE
 			(@sSHRInterfaceOn='N' OR fil.wAgentCodeIn IS NOT NULL) And
 			(@pLineGrp ='' Or a.wLineGrp = @pLineGrp Or a.wViewGrp = @pLineGrp) And
 			(@pStype='1' Or (('|'+a.wAgentCode_Src+'|'+a.wAgentCode_Old+'|') like '%' + @pAgentCode + '%' or a.wTel like '%' + @pTel + '%' or  a.wCName like '%'  + @pCName +'%') or a.wNickName like '%' + @pNickName +'%') AND 
-			(@pStype='0' Or (('|'+a.wAgentCode_Src+'|'+a.wAgentCode_Old+'|') like '%' + @pAgentCode + '%' and a.wTel like '%' + @pTel + '%' and (a.wCName like '%'  + @pCName +'%' or auth.wCName like '%'  + @pCName +'%')) and a.wNickName like '%' + @pNickName +'%') AND
+			(@pStype='0' Or (('|'+a.wAgentCode_Src+'|'+a.wAgentCode_Old+'|') like '%' + @pAgentCode + '%' and a.wTel like '%' + @pTel + '%' and (a.wCName like '%'  + @pCName +'%' 
+			--or auth.wCName like '%'  + @pCName +'%'
+			or ( exists (Select * from mAgent auth where auth.wUpLvlAgentCodeIn =a.wAgentCodeIn and auth.wType='AUTH' and auth.wAuthIdentity ='AUTH' and auth.wCName like '%' + @pCName +'%'))
+			)) and a.wNickName like '%' + @pNickName +'%') AND
 			(@pShowLevel = 0 OR (CASE WHEN ISNULL(a.wAgentLevel-ISNULL(v.wAgentLevel,2) +2, 7)>3 THEN 7 ELSE ISNULL(a.wAgentLevel-ISNULL(v.wAgentLevel,2) +2, 7) END) = @pShowLevel) AND
 			(@pAgentType = '' OR a.wType = @pAgentType) AND 
 			(@pStatus = '' OR a.wStatus = @pStatus  ) AND (a.wStatus <> 'H') AND
 			(@pCompNo IS NULL OR @pCompNo=0 OR a.wCompNo = @pCompNo ) AND
             NOT (a.wAuthIdentity = 'ASSISTANT' AND a.wStatus = 'T') AND
 			((@pBeginCreateDate IS NULL OR a.wCreateDate >= @pBeginCreateDate) AND (@pEndCreateDate IS NULL OR a.wCreateDate <= @pEndCreateDate )) AND
-			((@pBeginBirthDate IS NULL OR a.wBirthDate >= @pBeginBirthDate ) AND (@pEndBirthDate IS NULL OR a.wBirthDate <= @pEndBirthDate))
+			((@pBeginBirthDate IS NULL OR a.wBirthDate >= @pBeginBirthDate ) AND (@pEndBirthDate IS NULL OR a.wBirthDate <= @pEndBirthDate))			
 	), tResult AS (
     	SELECT CASE @pSort
 			WHEN 'DEFAULT' THEN
@@ -229,8 +237,15 @@ AS
     ), tCount AS (
 		SELECT COUNT(*) AS wRecordCount FROM tResult
 	)
+	SELECT tResult.*, wRecordCount
+		FROM tResult,tCount		
+		ORDER BY wRowNum
+		OFFSET (@pPageNum-1) * @pPageSize ROWS
+		FETCH NEXT @pPageSize ROWS ONLY;
+	--SELECT count(*) FROM tResult
+	--select * from tAgent where wAgentCodeIn='4000030000'
 	--SELECT * FROM tResult where wAgentCodeIn='4000030000'
-	SELECT wAgentCodeIn FROM tResult group by wAgentCodeIn having count(*)>1
+	--SELECT wAgentCodeIn, count(*) FROM tResult group by wAgentCodeIn having count(*)>1
 
 	IF object_id('tempdb..#sTmpLevelList') IS NOT NULL
 		DROP TABLE #sTmpLevelList

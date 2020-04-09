@@ -36,25 +36,7 @@ AS
                 SET @pToDate = DATEADD(mm, DATEDIFF(mm, 0, @dData) + 1, -1);
             END;
 		
-       WITH ctePitTranCapitalAmt AS (
-			SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-			FROM  dbo.PitTranCapital  ptc 
-			WHERE ptc.RecType='CAPITAL'AND ptc.RecStatus='A' 
-			GROUP BY ptc.PitTranRID
-		),ctePitTranCapitalLeaveAmt AS (
-			SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-			FROM  dbo.PitTranCapital  ptc 
-			WHERE ptc.RecType='LEAVE' AND ptc.RecStatus='A' 
-			GROUP BY ptc.PitTranRID
-		),
-		ctePitTranSummary AS (
-			SELECT pt.RowID,(ISNULL(ptcla.LeaveAmt,0) - ISNULL(ptcca.CapitalAmt,0)) AS  WinLoss, ptr.Rolling,ptcca.CapitalAmt AS CapitalAmt
-			FROM dbo.PitTran pt WITH (NOLOCK)
-			LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-			LEFT JOIN  ctePitTranCapitalAmt ptcca  ON ptcca.PitTranRID = pt.RowID
-			LEFT JOIN  ctePitTranCapitalLeaveAmt ptcla  ON ptcla.PitTranRID = pt.RowID
-			WHERE pt.RecStatus <> 'D'
-		),cteData AS (
+       WITH cteData AS (
         SELECT  pt.RowID ,
                 a.wAgentCodeIn ,
                 a.wAgentCode ,
@@ -63,8 +45,8 @@ AS
                 ISNULL(d.wTableCName, '') AS wTableName ,
                 '' AS wCapitalRemark ,
                 '' AS wLeaveRemark ,
-                ctepts.WinLoss AS wWinLoss ,
-                ISNULL(ctepts.Rolling, 0) wRollingAmt ,
+                ptr.WinLoss AS wWinLoss ,
+                ISNULL(ptr.Rolling, 0) wRollingAmt ,
                 pt.CompNo AS wCompNo ,
                 c.wCName AS wCompName ,
                 pt.CheckInDT AS wStartTime ,
@@ -76,7 +58,7 @@ AS
 				pt.CheckInDT
         FROM    dbo.PitTran pt
 				INNER JOIN dbo.PitTranSeat pts ON pts.PitTranRID=pt.RowID AND pts.RecStatus='A'
-				LEFT JOIN  ctePitTranSummary ctepts ON ctepts.RowID = pt.RowID 
+				LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
                 LEFT OUTER JOIN RollsMary.dbo.eRollTran AS rt ON pt.RollTranNo = rt.wTranNo
                 LEFT OUTER JOIN RollsMary.dbo.mAgent AS a ON rt.wAgentCodeIn = a.wAgentCodeIn
                 LEFT OUTER JOIN RollsMary.dbo.mCompany AS c WITH ( NOLOCK ) ON c.wCompNo = pt.CompNo
@@ -102,7 +84,6 @@ AS
                 AND ( @pCompNo = 0
                       OR pt.CompNo = @pCompNo
                     )
-				AND pt.RecStatus <> 'D'
 			
 		),cteCapitalRemark AS (
 			SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
@@ -130,7 +111,6 @@ AS
 				  cd.CheckInDT				
 
     END;
-
 
 
 

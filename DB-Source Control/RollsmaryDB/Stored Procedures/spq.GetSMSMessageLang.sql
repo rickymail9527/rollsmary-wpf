@@ -41,4 +41,5 @@ BEGIN
 		)
 	SELECT * FROM cteData,cteCnt
 END
+
 GO

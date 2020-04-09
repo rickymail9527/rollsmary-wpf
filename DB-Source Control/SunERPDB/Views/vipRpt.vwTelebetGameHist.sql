@@ -6,7 +6,6 @@ GO
 
 
 
-
 CREATE VIEW [vipRpt].[vwTelebetGameHist]
 AS
 

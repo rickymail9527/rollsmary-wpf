@@ -9,30 +9,27 @@ CREATE PROCEDURE [spa].[SetProcessPokerTran]
     @pTestMode   INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
     @pNonceToken VARCHAR(64),
     @pErrCode    INT           = 0 OUTPUT,
-    @pErrMsg     NVARCHAR(200) OUTPUT,
-	@pPokerTranRID BIGINT OUTPUT
-	AS
+    @pErrMsg     NVARCHAR(200) OUTPUT
+AS
 BEGIN
     -- SET NOCOUNT ON added to prevent extra result sets from
     -- interfering with SELECT statements.
     SET NOCOUNT ON;
     DECLARE @sBeginTranCount INT = 0,
             @sRowID BIGINT = 0,
-            @sNow DATETIME2 = dbo.fnUTC8Now(),
-			@sPokerTableName VARCHAR(50) = 'PokerTran';
+            @sNow DATETIME2 = dbo.fnUTC8Now();
 
     DECLARE @sInsertPokerXML XML,
             @sInsertPlayerXML XML,
 			@sPokerReserveXML xml;
 
 	-- for dbml
-	/*
-	DECLARE @result TABLE(
+	/*DECLARE @result TABLE(
 			RowID BIGINT
 		)
 	SELECT * FROM @result 
     RETURN;
-	*/
+	--*/
 	
 
     DECLARE @vDataSet_SetProcessPokerTran_Poker TABLE
@@ -287,13 +284,11 @@ BEGIN
                                                   @pType = 'POKER',
                                                   @rtn = @sRefNo OUTPUT;
 
-			EXEC spa.GetRowID @pMainCompNo, @sPokerTableName, @sRowID OUTPUT;
-
             SET @sInsertPokerXML =
             (
-                SELECT @sRowID                         AS RowID,
+                SELECT 0                         AS RowID,
                        @sRefNo                   AS RefNo,
-                       (CASE WHEN ISNULL(pt.PokaiAppRID, '') = '' THEN  CAST(@sRowID AS VARCHAR(36))  ELSE    pt.PokaiAppRID  END) AS PokaiAppRID,
+                       pt.PokaiAppRID,
                        pt.GameType,
                        pt.CompetitionRID,
                        ISNULL(mc.wCompNo, 0)     AS CompNo,
@@ -378,7 +373,6 @@ BEGIN
                               @pErrCode = @pErrCode OUTPUT,
                               @pErrMsg = @pErrMsg OUTPUT;
 	
-		
 	
         IF (@pErrCode <> 0)
         BEGIN
@@ -387,7 +381,7 @@ BEGIN
 		
 		DECLARE @sPokerTranRID BIGINT;
 		SET @sPokerTranRID= (SELECT RowID FROM @sReturnRowID);
-		SET @pPokerTranRID=@sPokerTranRID;
+
 		
 	WITH cteResult AS(		
 		SELECT 0 AS RowID,
@@ -504,7 +498,7 @@ BEGIN
 			                         @pErrCode = @pErrCode OUTPUT, -- int
 			                         @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 			
-
+		
 
 
 

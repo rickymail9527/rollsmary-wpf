@@ -96,4 +96,8 @@ AS
         IF OBJECT_ID('tempdb..#sData_BookingRoomRid') IS NOT NULL
             DROP TABLE #sData_BookingRoomRid;
     END;
+
+
+
+
 GO

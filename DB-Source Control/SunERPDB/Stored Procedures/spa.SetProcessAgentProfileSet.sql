@@ -194,12 +194,12 @@ AS
 				IF EXISTS(SELECT 1 FROM #sDataSet_SyncAssistantContact_Enable)
 				BEGIN
 				    DECLARE @sProcessXML XML;
-					--DECLARE @sRtnSetAgentIdentity TABLE (
-					--  RowID BIGINT
-					--)
+					DECLARE @sRtnSetAgentIdentity TABLE (
+					  RowID BIGINT
+					)
 					SET @sProcessXml  = (SELECT *,UpdateType = 'SYNC' FROM  #sDataSet_SyncAssistantContact_Enable FOR XML RAW('Record'),ROOT('DataSet'))
-					--INSERT INTO @sRtnSetAgentIdentity(RowID)
-					EXEC [RollsMary].[spa].[SetAgentIdentity] @sProcessXml,@pMainCompNo,'N',NULL,@pErrCode OUTPUT,@pErrMsg OUTPUT
+					INSERT INTO @sRtnSetAgentIdentity(RowID)
+					EXEC [RollsMary].[spa].[SetAgentIdentity] @sProcessXml,@pMainCompNo,NULL,@pErrCode OUTPUT,@pErrMsg OUTPUT
 					IF @pErrCode > 0 BEGIN
 						RAISERROR (@pErrMsg, 16, 1);
 					END

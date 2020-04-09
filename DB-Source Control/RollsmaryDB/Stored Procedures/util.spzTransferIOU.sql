@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [util].[spzTransferIOU]
 (
 	/*
@@ -70,13 +71,13 @@ BEGIN
 	-- Get New AgentCodeIn
 	IF (@pNewAgentCodeIn = '') BEGIN
 		SELECT @sNewAgentCodeIn = wAgentCodeIn
-			FROM dbo.mAgent 
+			FROM mAgent 
 			WHERE wType ='AGENT' AND wStatus In ('A','I')
 				AND (wAgentCode = @pNewAgentCode or wAgentCode_Src = @pNewAgentCode or wAgentCode_Old = @pNewAgentCode)
 	END
 	ELSE BEGIN
 		SELECT @sNewAgentCodeIn = wAgentCodeIn
-			FROM dbo.mAgent 
+			FROM mAgent 
 			WHERE wType ='AGENT' AND wStatus In ('A','I') AND wAgentCodeIn = @pNewAgentCodeIn
 	END
 	IF (@sNewAgentCodeIn IS NULL) BEGIN
@@ -91,17 +92,6 @@ BEGIN
 		FROM dbo.fnSplit(@pIOURefNoStr, ',')
 
 	-- Get IOU List Detail
-	;WITH cteAllIOUTran AS (
-	   SELECT
-		  RowID, wAgentCodeIn, wAgentCodeInRoll, wGuarantorCodeIn, wCreditAgentCodeIn, wCustomerRid, wIOUContractNo, wCashIOUContractNo, wRefNo, wTranType,
-		  wCurrCode, wAmount
-	   FROM dbo.eIOUTran AS eit
-	   UNION ALL
-	   SELECT
-		  RowID, wAgentCodeIn, wAgentCodeInRoll, wGuarantorCodeIn, wCreditAgentCodeIn, wCustomerRid, wIOUContractNo, wCashIOUContractNo, wRefNo, wTranType,
-		  wCurrCode, wAmount
-	   FROM arch.vwIOUTran AS vit
-	)
 	INSERT INTO #sIOUListDtl ( wIOURid, wAgentCodeIn, wAgentCodeInRoll,
 	                           wGuarantorCodeIn, wCreditAgentCodeIn, wCustomerRid,
 	                           wCustCName, wIOUContractNo, wCashIOUContractNo,
@@ -134,10 +124,10 @@ BEGIN
 				'' AS wNewIOUContractNo, 			
 				'' AS wNewCashIOUContractNo 
 			--INTO #sIOUListDtl
-			FROM cteAllIOUTran i
+			FROM dbo.eIOUTran i
 				INNER JOIN #sIOUList il ON i.wRefNo = il.wIOURefNo
-				LEFT JOIN dbo.mCustomer c ON i.wAgentCodeIn = c.wAgentCodeIn AND i.wCustomerRid = c.RowID
-				LEFT JOIN dbo.mCustomer cn ON @pNewAgentCodeIn = cn.wAgentCodeIn AND c.wCustCName = cn.wCustCName		
+				LEFT JOIN mCustomer c ON i.wAgentCodeIn = c.wAgentCodeIn AND i.wCustomerRid = c.RowID
+				LEFT JOIN mCustomer cn ON @pNewAgentCodeIn = cn.wAgentCodeIn AND c.wCustCName = cn.wCustCName		
 			ORDER BY i.wRefNo
 
 	IF (SELECT COUNT(*) FROM (SELECT wagentcodein FROM #sIOUListDtl GROUP BY wAgentCodeIn) AS a) > 1 BEGIN
@@ -212,7 +202,7 @@ BEGIN
 								wTelbPw, wTelbSMS, wTelbCreditType, wTelbCredit, wTelbExpireDate, wTelbCurrCode, wTelbWrittenLang, wGameOpUserId,
 								wTelbBPlayRatio, wTelbCustomerNumID, wTelbShadowLoginID, wTelbShadowLoginPw, wCreateDateTime, wTelbNotifyAgent,
 								wIsSysTelbPw, wToUpdateRID, wRemark, wIsTelbPremiumAcc, wUpLvlCustomerRid, wTelbAcctVer, wPlatform
-							FROM dbo.mCustomer
+							FROM mCustomer
 							WHERE RowID = @sCustRID
 
 						SELECT @sStartRID AS RowID, 95 AS wCompNo, '9500000001' AS wCageCodeIn, @sNewAgentCodeIn AS wAgentCodeIn, wCustCName,
@@ -221,23 +211,18 @@ BEGIN
 								wTelbPw, wTelbSMS, wTelbCreditType, wTelbCredit, wTelbExpireDate, wTelbCurrCode, wTelbWrittenLang, wGameOpUserId,
 								wTelbBPlayRatio, wTelbCustomerNumID, wTelbShadowLoginID, wTelbShadowLoginPw, wCreateDateTime, wTelbNotifyAgent,
 								wIsSysTelbPw, wToUpdateRID, wRemark, wIsTelbPremiumAcc, wUpLvlCustomerRid, wTelbAcctVer, wPlatform
-							FROM dbo.mCustomer
+							FROM mCustomer
 							WHERE RowID = @sCustRID
 				--
 				UPDATE d SET d.wNewCustomerRid = @sStartRID, d.wNewCustCName = d.wCustCName
 					FROM #sIOUListDtl d				
-					WHERE d.wNewAgentCodeIn=@sNewAgentCodeIn AND d.wCustCName=@sCustCName
+					WHERE d.wNewAgentCodeIn=@sNewAgentCodeIn AND wCustCName=@sCustCName
 				
 				--
 				FETCH NEXT FROM @sCustCursor INTO @sCustRID, @sCustCName
 			END			
 
 			-- Update IOU
-			;WITH cteAllIOUTran AS (
-				SELECT wAgentCodeIn, wAgentCodeInRoll, wGuarantorCodeIn, wCreditAgentCodeIn, wCustomerRid, wIOUContractNo, wCashIOUContractNo, RowID FROM dbo.eIOUTran AS eit
-				UNION ALL
-				SELECT wAgentCodeIn, wAgentCodeInRoll, wGuarantorCodeIn, wCreditAgentCodeIn, wCustomerRid, wIOUContractNo, wCashIOUContractNo, RowID FROM arch.vwIOUTran AS vit
-			)
 			UPDATE i SET
 					/* move to 中央 */
 					--i.wCompNo=95, 
@@ -251,7 +236,7 @@ BEGIN
 					i.wCustomerRid = id.wNewCustomerRid,
 					i.wIOUContractNo = id.wNewIOUContractNo,
 					i.wCashIOUContractNo = id.wNewCashIOUContractNo
-				FROM cteAllIOUTran i
+				FROM eioutran i
 				INNER JOIN #sIOUListDtl id ON i.RowID = id.wIOURid
 
 			-------------------------------------------
@@ -274,33 +259,7 @@ BEGIN
 			SET @pErrMessage = ''
 			-- Result
 			SELECT * FROM #sIOUListDtl ORDER BY wRefNo
-
-			;WITH cteAllIOUTran AS (
-				SELECT
-				    eit.RowID, eit.wCompNo, eit.wCageCodeIn, eit.wDate, eit.wCurDateTime, eit.wShift, eit.wCounter, eit.wTranType, eit.wIOUType, eit.wAgentCodeIn,
-				    eit.wAgentCodeInRoll, eit.wAgentStaff, eit.wBorrower, eit.wOrgDate, eit.wRefNo, eit.wCurrCode, eit.wAmount, eit.wAmount_ToNew, eit.wCreditDay,
-				    eit.wPenaltyRate, eit.wRemark, eit.wGuarantorCodeIn, eit.wChqCodeIn, eit.wStatus, eit.wLastSettleDate, eit.wTotSetAmt, eit.wReferRID, eit.wLinkRefNo,
-				    eit.wPeriodCodeIn, eit.wUpdBy, eit.wUpdDt, eit.wReturnType, eit.wAuthBy, eit.wConditionType, eit.wIsMthInterestIOU, eit.wAgentCodeInFroze, eit.wFrozeDt,
-				    eit.wPenaltyRtnAmount, eit.wPenaltyRtnRid, eit.wCustomerRid, eit.wVoidRid, eit.wIsVoid, eit.wCageTotal, eit.wGroupTotal, eit.wGroupAllTotal,
-				    eit.wEliteCodeIn, eit.wSettleCompNo, eit.wSPIOURefNo, eit.wBadDebt, eit.wFxRate, eit.wAmountHKD, eit.wAmount_ToNewHKD, eit.wTotSetAmtHKD,
-				    eit.wPenaltyRtnAmountHKD, eit.wToken, eit.wIOUContractNo, eit.wIOUContractNoAgentCodeIn, eit.wCashIOUContractNo, eit.wSettleInstantTranNo,
-				    eit.wCheckOutDateTime, eit.wBPlayRefNo, eit.wFBPlayRefNo, eit.wTelbSessionID, eit.wSysRemark, eit.wGuid, eit.wRollSource, eit.wRateType, eit.wTelebetRid,
-				    eit.wTelebetSessionID, eit.wHoldStoreRate, eit.wMaxIOUHoldAmt, eit.wCreditAgentCodeIn
-				FROM dbo.eIOUTran AS eit
-				UNION ALL
-				SELECT
-				    vit.RowID, vit.wCompNo, vit.wCageCodeIn, vit.wDate, vit.wCurDateTime, vit.wShift, vit.wCounter, vit.wTranType, vit.wIOUType, vit.wAgentCodeIn,
-				    vit.wAgentCodeInRoll, vit.wAgentStaff, vit.wBorrower, vit.wOrgDate, vit.wRefNo, vit.wCurrCode, vit.wAmount, vit.wAmount_ToNew, vit.wCreditDay,
-				    vit.wPenaltyRate, vit.wRemark, vit.wGuarantorCodeIn, vit.wChqCodeIn, vit.wStatus, vit.wLastSettleDate, vit.wTotSetAmt, vit.wReferRID, vit.wLinkRefNo,
-				    vit.wPeriodCodeIn, vit.wUpdBy, vit.wUpdDt, vit.wReturnType, vit.wAuthBy, vit.wConditionType, vit.wIsMthInterestIOU, vit.wAgentCodeInFroze, vit.wFrozeDt,
-				    vit.wPenaltyRtnAmount, vit.wPenaltyRtnRid, vit.wCustomerRid, vit.wVoidRid, vit.wIsVoid, vit.wCageTotal, vit.wGroupTotal, vit.wGroupAllTotal,
-				    vit.wEliteCodeIn, vit.wSettleCompNo, vit.wSPIOURefNo, vit.wBadDebt, vit.wFxRate, vit.wAmountHKD, vit.wAmount_ToNewHKD, vit.wTotSetAmtHKD,
-				    vit.wPenaltyRtnAmountHKD, vit.wToken, vit.wIOUContractNo, vit.wIOUContractNoAgentCodeIn, vit.wCashIOUContractNo, vit.wSettleInstantTranNo,
-				    vit.wCheckOutDateTime, vit.wBPlayRefNo, vit.wFBPlayRefNo, vit.wTelbSessionID, vit.wSysRemark, vit.wGuid, vit.wRollSource, vit.wRateType, vit.wTelebetRid,
-				    vit.wTelebetSessionID, vit.wHoldStoreRate, vit.wMaxIOUHoldAmt, vit.wCreditAgentCodeIn
-				FROM arch.vwIOUTran AS vit
-			)
-			SELECT i.* FROM cteAllIOUTran i INNER JOIN #sIOUListDtl id ON i.RowID = id.wIOURid ORDER BY i.wRefNo
+			SELECT i.* FROM eIOUTran i INNER JOIN #sIOUListDtl id ON i.RowID = id.wIOURid ORDER BY i.wRefNo
 			-- Update Commit
 			--ROLLBACK	
 			COMMIT
@@ -353,5 +312,4 @@ END
 	from eIOUTran iou
 	Where wRefNo In ('A146905','A43130','A42698')
 */
-
 GO

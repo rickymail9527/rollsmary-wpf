@@ -2,6 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
+
 CREATE PROCEDURE [apiGet].[OP_GetValue_GetOperateSMS]
 /*
 	版面：營運每日訊息表

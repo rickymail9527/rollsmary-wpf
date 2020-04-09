@@ -6,18 +6,18 @@ CREATE TABLE [dbo].[eCounterBalAudit]
 [wDate] [date] NOT NULL,
 [wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__tmp_ms_xx__wLine__32CEB022] DEFAULT (''),
-[wCashAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wCash__06B7F65E] DEFAULT ((0)),
-[wCashChipAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wCash__07AC1A97] DEFAULT ((0)),
-[wNNChipAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wNNCh__08A03ED0] DEFAULT ((0)),
-[wNNChipForeignAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wNNCh__09946309] DEFAULT ((0)),
-[wPromissoryNoteAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wProm__0A888742] DEFAULT ((0)),
-[wBalToBeSettledAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wBalT__0B7CAB7B] DEFAULT ((0)),
-[wUpdBy] [bigint] NOT NULL CONSTRAINT [DF__eCounterB__wUpdB__0C70CFB4] DEFAULT ((0)),
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eCounterB__wUpdD__3BA0BFE9] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCashAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wCash__399A1294] DEFAULT ((0)),
+[wCashChipAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wCash__3A8E36CD] DEFAULT ((0)),
+[wNNChipAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wNNCh__3B825B06] DEFAULT ((0)),
+[wNNChipForeignAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wNNCh__3C767F3F] DEFAULT ((0)),
+[wPromissoryNoteAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wProm__3D6AA378] DEFAULT ((0)),
+[wBalToBeSettledAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eCounterB__wBalT__3E5EC7B1] DEFAULT ((0)),
+[wUpdBy] [bigint] NOT NULL CONSTRAINT [DF__eCounterB__wUpdB__3F52EBEA] DEFAULT ((0)),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eCounterB__wUpdD__40471023] DEFAULT ([dbo].[fnUTC8Now]()),
 [wType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFxRate] [numeric] (12, 6) NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
@@ -95,7 +95,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[eCounterBalAudit] ADD CONSTRAINT [PK__eCounter__FFEE74516FB6752B] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+ALTER TABLE [dbo].[eCounterBalAudit] ADD CONSTRAINT [PK__eCounter__FFEE7451E0FD82EB] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eCounterBalAudit01] ON [dbo].[eCounterBalAudit] ([wCompNo], [wCageCodeIn], [wDate], [wShift], [wLineGrp]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

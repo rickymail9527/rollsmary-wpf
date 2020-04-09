@@ -6,9 +6,6 @@ CREATE PROCEDURE [util].[Other2Agent_GenAgentAccountTypeUpDownV4]
 (
 /*
 exec [util].[Other2Agent_GenAgentAccountTypeUpDownV4] 'Y'
-
-
-exec [util].[Other2Agent_GenAgentAccountTypeUpDownV4] 'N'
 */
 	@pIsPreview VARCHAR(1) = 'Y' --N/Y  
 )

@@ -119,8 +119,8 @@ BEGIN
 		  DATEDIFF(dd, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), GETDATE()) + 1 AS wDaysPassed, 'IOUR' AS wDataType
 	   FROM @sChipTranRef r
 	   INNER JOIN cteAllIOUTran AS iou ON r.wIOURefNo = iou.wRefNo
-	   LEFT OUTER JOIN cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR','PR')
-										AND iouCS.wTranType IN ('SO', 'IO', 'CIO','PO')
+	   LEFT OUTER JOIN cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR')
+										AND iouCS.wTranType IN ('SO', 'IO', 'CIO')
 										AND iou.wRefNo = iouCS.wRefNo
 	   INNER JOIN dbo.mAgent AS a WITH (NOLOCK) ON iou.wAgentCodeIn = a.wAgentCodeIn
 	   LEFT OUTER JOIN dbo.mUsr AS u WITH (NOLOCK) ON iou.wUpdBy = u.RowID
@@ -144,7 +144,6 @@ BEGIN
 
     DROP TABLE #sChipTranLst; 
 END;
-
 
 
 

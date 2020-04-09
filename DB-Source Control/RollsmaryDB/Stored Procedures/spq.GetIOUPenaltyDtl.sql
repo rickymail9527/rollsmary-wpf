@@ -367,8 +367,8 @@ BEGIN
 		Insert into #sIOURtnCountList
 			Select er.wAgentCodeIn, er.wRefNo, count(*) as wRtnCount
 				From eIOUTran er
-					Left Join eIOUTran e on e.wTranType In ('IO','SO','CIO','PO') And er.wAgentCodeIn=e.wAgentCodeIn And er.wRefNo=e.wRefNo 
-				Where er.wTranType In ('IR','SR','CIR','PR') And convert(date, ISNULL(er.wCheckOutDateTime, er.wCurDateTime)) <= @sCutOffDate						
+					Left Join eIOUTran e on e.wTranType In ('IO','SO','CIO') And er.wAgentCodeIn=e.wAgentCodeIn And er.wRefNo=e.wRefNo 
+				Where er.wTranType In ('IR','SR','CIR') And convert(date, ISNULL(er.wCheckOutDateTime, er.wCurDateTime)) <= @sCutOffDate						
 						And DateAdd(d, e.wCreditDay, CONVERT(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) > @sStartDate
 				Group by er.wAgentCodeIn, er.wRefNo;
 			--Select wAgentCodeIn, wRefNo, count(*) as wRtnCount

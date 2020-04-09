@@ -25,6 +25,11 @@ BEGIN
 	--SELECT * FROM @sResultSet; RETURN
 	---------end result set--------
 
+	--上Live,舊版不用，停服先
+	SET @pErrCode = 002
+	SET @pErrMsg = N'請使用SCMv3,錢包已經停服'
+	RETURN;
+
     DECLARE @sThisTableName VARCHAR(50) = 'eTelebetAgentWalletTran' ,
         @sBeginTranCount	INT = 0 ,
         @sDocHandle			INT,

@@ -53,3 +53,5 @@ BEGIN
 	ORDER BY rt.wCompNo
 END
 GO
+GRANT EXECUTE ON  [apiGet].[SC_GetAgentInfo_PlaceStatus] TO [ITUserSU]
+GO

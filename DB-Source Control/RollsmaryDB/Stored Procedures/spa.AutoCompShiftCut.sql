@@ -23,16 +23,16 @@ BEGIN
 		wChipCode
 	)
 	VALUES
-	(   26,  -- wCompNo - int
-		'2600000001', -- wCageCodeIn - varchar(14)
-		'', -- wShowType - varchar(1)
-		'HKDA'  -- wChipCode - varchar(3)
-		),
-	(   26,  -- wCompNo - int
-		'2600000001', -- wCageCodeIn - varchar(14)
-		'B', -- wShowType - varchar(1)
-		'HKDB'  -- wChipCode - varchar(3)
-		),
+	--(   26,  -- wCompNo - int
+	--	'2600000001', -- wCageCodeIn - varchar(14)
+	--	'', -- wShowType - varchar(1)
+	--	'HKDA'  -- wChipCode - varchar(3)
+	--	),
+	--(   26,  -- wCompNo - int
+	--	'2600000001', -- wCageCodeIn - varchar(14)
+	--	'B', -- wShowType - varchar(1)
+	--	'HKDB'  -- wChipCode - varchar(3)
+	--	),
 	(   28,  -- wCompNo - int
 		'2800000001', -- wCageCodeIn - varchar(14)
 		'', -- wShowType - varchar(1)
@@ -52,27 +52,29 @@ BEGIN
 		'2800000001', -- wCageCodeIn - varchar(14)
 		'B', -- wShowType - varchar(1)
 		'CNYB'  -- wChipCode - varchar(3)
-		),
-	(   29,  -- wCompNo - int
-		'2900000001', -- wCageCodeIn - varchar(14)
-		'', -- wShowType - varchar(1)
-		'HKDA'  -- wChipCode - varchar(3)
-		),
-	(   29,  -- wCompNo - int
-		'2900000001', -- wCageCodeIn - varchar(14)
-		'B', -- wShowType - varchar(1)
-		'HKDB'  -- wChipCode - varchar(3)
-		),
-	(   85,  -- wCompNo - int
-		'8500000001', -- wCageCodeIn - varchar(14)
-		'', -- wShowType - varchar(1)
-		'HKDA'  -- wChipCode - varchar(3)
-		),
-	(   85,  -- wCompNo - int
-		'8500000001', -- wCageCodeIn - varchar(14)
-		'B', -- wShowType - varchar(1)
-		'HKDB'  -- wChipCode - varchar(3)
 		)
+	--	,
+	--(   29,  -- wCompNo - int
+	--	'2900000001', -- wCageCodeIn - varchar(14)
+	--	'', -- wShowType - varchar(1)
+	--	'HKDA'  -- wChipCode - varchar(3)
+	--	),
+	--(   29,  -- wCompNo - int
+	--	'2900000001', -- wCageCodeIn - varchar(14)
+	--	'B', -- wShowType - varchar(1)
+	--	'HKDB'  -- wChipCode - varchar(3)
+	--	)
+		--,
+	--(   85,  -- wCompNo - int
+	--	'8500000001', -- wCageCodeIn - varchar(14)
+	--	'', -- wShowType - varchar(1)
+	--	'HKDA'  -- wChipCode - varchar(3)
+	--	),
+	--(   85,  -- wCompNo - int
+	--	'8500000001', -- wCageCodeIn - varchar(14)
+	--	'B', -- wShowType - varchar(1)
+	--	'HKDB'  -- wChipCode - varchar(3)
+	--	)
 
 	-- Cut Comp Shift 
 	DECLARE @count INT
@@ -216,6 +218,55 @@ BEGIN
 								@pCageCodeIn = '9600000001', -- varchar(14)
 								@pLineGrp = N'',   -- nvarchar(10)
 								@pUpdBy = 1000000000        -- bigint
+								
+	EXEC spa.SetSwitchCompShift @pCompMainNo = 41,  -- int
+								@pCompNo = 41,      -- int
+								@pCageCodeIn = '4100000001', -- varchar(14)
+								@pLineGrp = N'',   -- nvarchar(10)
+								@pUpdBy = 1000000000        -- bigint
+							
+	EXEC spa.SetSwitchCompShift @pCompMainNo = 43,  -- int
+								@pCompNo = 43,      -- int
+								@pCageCodeIn = '4300000001', -- varchar(14)
+								@pLineGrp = N'',   -- nvarchar(10)
+								@pUpdBy = 1000000000        -- bigint
+							
+	EXEC spa.SetSwitchCompShift @pCompMainNo = 36,  -- int
+								@pCompNo = 36,      -- int
+								@pCageCodeIn = '3600000002', -- varchar(14)
+								@pLineGrp = N'',   -- nvarchar(10)
+								@pUpdBy = 1000000000        -- bigint
+
+	EXEC spa.SetSwitchCompShift @pCompMainNo = 34,  -- int
+								@pCompNo = 34,      -- int
+								@pCageCodeIn = '3400000001', -- varchar(14)
+								@pLineGrp = N'',   -- nvarchar(10)
+								@pUpdBy = 1000000000        -- bigint
+							
+	EXEC spa.SetSwitchCompShift @pCompMainNo = 34,  -- int
+								@pCompNo = 34,      -- int
+								@pCageCodeIn = '3400000002', -- varchar(14)
+								@pLineGrp = N'',   -- nvarchar(10)
+								@pUpdBy = 1000000000        -- bigint
+
+	EXEC spa.SetSwitchCompShift @pCompMainNo = 35,  -- int
+								@pCompNo = 35,      -- int
+								@pCageCodeIn = '3500000001', -- varchar(14)
+								@pLineGrp = N'',   -- nvarchar(10)
+								@pUpdBy = 1000000000        -- bigint
+							
+	EXEC spa.SetSwitchCompShift @pCompMainNo = 42,  -- int
+								@pCompNo = 42,      -- int
+								@pCageCodeIn = '4200000001', -- varchar(14)
+								@pLineGrp = N'',   -- nvarchar(10)
+								@pUpdBy = 1000000000        -- bigint
+							
+	EXEC spa.SetSwitchCompShift @pCompMainNo = 51,  -- int
+								@pCompNo = 51,      -- int
+								@pCageCodeIn = '5100000001', -- varchar(14)
+								@pLineGrp = N'',   -- nvarchar(10)
+								@pUpdBy = 1000000000        -- bigint
+
 
 END
 

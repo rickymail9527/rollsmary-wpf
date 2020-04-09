@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[eTelebetFundTran]
 [wUpdDt] [datetime2] NOT NULL,
 [wTelbBPlayRatio] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eTelebetF__wTelb__4E36081E] DEFAULT ((0)),
 [wRollingAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTelebetFundTran_wTelbBPlayRatio1] DEFAULT ((0))
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eTelebetFundTran] ADD CONSTRAINT [PK_eTelebetFundTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eTelebetFundTran] ADD CONSTRAINT [PK_eTelebetFundTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

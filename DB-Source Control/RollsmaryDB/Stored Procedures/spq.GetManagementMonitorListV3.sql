@@ -194,14 +194,14 @@ BEGIN
 	   @sLast3YearMth		  VARCHAR(6),
 	   @sLast6YearMth		  VARCHAR(6),
 	   @sLast12YearMth		  VARCHAR(6),
-	   --@sUseArch			  VARCHAR(1),
+	   @sUseArch			  VARCHAR(1),
 	   @sCnt				  INT,
 	   @sDefaultMainCompNo	  INT	    = 95, --直接用澳門中央賬房來獲取時間，因為每個月的31號都算下一個月
 	   @sDefaultMainCageCodeIn VARCHAR(14) = '9500000001';
 
     SELECT @sYearMth = dbo.GetMDYearMthByDate(@pCurDateTime);
 
-    --SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'));
+    SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@sYearMth, '01'));
 
     --獲取當前月份	
     --本月的開始時間和結束時間
@@ -2080,4 +2080,6 @@ END;
 
 
 
+GO
+GRANT EXECUTE ON  [spq].[GetManagementMonitorListV3] TO [ITUserSU]
 GO

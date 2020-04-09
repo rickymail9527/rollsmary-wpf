@@ -6,9 +6,9 @@ CREATE TABLE [dbo].[eRollTranDtlBPlay]
 [wBPlayTranRefNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wBPlayTranDtlRID] [bigint] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eRollTran__wUpdD__013F142A] DEFAULT ([dbo].[fnUTC8Now]()),
-[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__354F22CD] DEFAULT ('N')
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eRollTran__wUpdD__55AC415D] DEFAULT ([dbo].[fnUTC8Now]()),
+[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__7A37B349] DEFAULT ('N')
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -92,5 +92,5 @@ ALTER TABLE [dbo].[eRollTranDtlBPlay] ADD CONSTRAINT [PK_eRollTranDtlBPlay] PRIM
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtlBPlay02] ON [dbo].[eRollTranDtlBPlay] ([wBPlayTranRefNo]) INCLUDE ([wBPlayTranDtlRID], [wTranNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE CLUSTERED INDEX [PI_eRollTranDtlBPlay01] ON [dbo].[eRollTranDtlBPlay] ([wTranNo]) ON [PRIMARY]
+CREATE CLUSTERED INDEX [PI_eRollTranDtlBPlay01] ON [dbo].[eRollTranDtlBPlay] ([wTranNo]) ON [OLTP_DFG]
 GO

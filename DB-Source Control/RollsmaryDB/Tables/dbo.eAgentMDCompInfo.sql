@@ -34,12 +34,13 @@ CREATE TABLE [dbo].[eAgentMDCompInfo]
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRegisteredFund] [numeric] (18, 4) NULL CONSTRAINT [DF_SomeName] DEFAULT ((0)),
 [wRemark] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eAgentMDCompInfo_wRemark] DEFAULT ('')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE TRIGGER [dbo].[treAgentMDCompInfoLog] ON [dbo].[eAgentMDCompInfo]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -108,5 +109,77 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eAgentMDCompInfo] ADD CONSTRAINT [PK_eAgentMDCompInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eAgentMDCompInfo] ADD CONSTRAINT [PK_eAgentMDCompInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+GO
+DENY SELECT ([wProvinceCode]) ON [dbo].[eAgentMDCompInfo] TO [ITUser]
+GO
+DENY SELECT ([wCityCode]) ON [dbo].[eAgentMDCompInfo] TO [ITUser]
+GO
+DENY SELECT ([wCountyCode]) ON [dbo].[eAgentMDCompInfo] TO [ITUser]
+GO
+DENY SELECT ([wStreetCode]) ON [dbo].[eAgentMDCompInfo] TO [ITUser]
+GO
+DENY SELECT ([wHouse]) ON [dbo].[eAgentMDCompInfo] TO [ITUser]
+GO
+DENY SELECT ([wBuilding]) ON [dbo].[eAgentMDCompInfo] TO [ITUser]
+GO
+DENY SELECT ([wFloor]) ON [dbo].[eAgentMDCompInfo] TO [ITUser]
+GO
+DENY SELECT ([wBlock]) ON [dbo].[eAgentMDCompInfo] TO [ITUser]
+GO
+DENY SELECT ([wPostCode]) ON [dbo].[eAgentMDCompInfo] TO [ITUser]
+GO
+DENY SELECT ([wProvinceCode]) ON [dbo].[eAgentMDCompInfo] TO [ITUserSU]
+GO
+DENY SELECT ([wCityCode]) ON [dbo].[eAgentMDCompInfo] TO [ITUserSU]
+GO
+DENY SELECT ([wCountyCode]) ON [dbo].[eAgentMDCompInfo] TO [ITUserSU]
+GO
+DENY SELECT ([wStreetCode]) ON [dbo].[eAgentMDCompInfo] TO [ITUserSU]
+GO
+DENY SELECT ([wHouse]) ON [dbo].[eAgentMDCompInfo] TO [ITUserSU]
+GO
+DENY SELECT ([wBuilding]) ON [dbo].[eAgentMDCompInfo] TO [ITUserSU]
+GO
+DENY SELECT ([wFloor]) ON [dbo].[eAgentMDCompInfo] TO [ITUserSU]
+GO
+DENY SELECT ([wBlock]) ON [dbo].[eAgentMDCompInfo] TO [ITUserSU]
+GO
+DENY SELECT ([wPostCode]) ON [dbo].[eAgentMDCompInfo] TO [ITUserSU]
+GO
+DENY SELECT ([wProvinceCode]) ON [dbo].[eAgentMDCompInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wCityCode]) ON [dbo].[eAgentMDCompInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wCountyCode]) ON [dbo].[eAgentMDCompInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wStreetCode]) ON [dbo].[eAgentMDCompInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wHouse]) ON [dbo].[eAgentMDCompInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wBuilding]) ON [dbo].[eAgentMDCompInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wFloor]) ON [dbo].[eAgentMDCompInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wBlock]) ON [dbo].[eAgentMDCompInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wPostCode]) ON [dbo].[eAgentMDCompInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wProvinceCode]) ON [dbo].[eAgentMDCompInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wCityCode]) ON [dbo].[eAgentMDCompInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wCountyCode]) ON [dbo].[eAgentMDCompInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wStreetCode]) ON [dbo].[eAgentMDCompInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wHouse]) ON [dbo].[eAgentMDCompInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wBuilding]) ON [dbo].[eAgentMDCompInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wFloor]) ON [dbo].[eAgentMDCompInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wBlock]) ON [dbo].[eAgentMDCompInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wPostCode]) ON [dbo].[eAgentMDCompInfo] TO [VIPReportViewer]
 GO

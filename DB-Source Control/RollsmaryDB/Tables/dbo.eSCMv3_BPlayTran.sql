@@ -56,20 +56,13 @@ wIsSecretPlay] DEFAULT ('N'),
 [wSourceCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eSCMv3_BPlayTran_wSourceCurrCode] DEFAULT ('HKD'),
 [wRewardCommRate] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSCMv3_BPlayTran_wRewardCommRate] DEFAULT ('0'),
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eSCMv3_BPlayTran_wGuid] DEFAULT ('')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eSCMv3_BPlayTran] ADD CONSTRAINT [PK_eSCMv3_BPlayTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSCMv3_BPlayTran] ADD CONSTRAINT [PK_eSCMv3_BPlayTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTran02] ON [dbo].[eSCMv3_BPlayTran] ([wAgentCodeIn], [wRefNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTran03] ON [dbo].[eSCMv3_BPlayTran] ([wRefNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eSCMv3_BPlayTran01] ON [dbo].[eSCMv3_BPlayTran] ([wTelbSessionID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Y = 可超額(無上限)
-N = 不可超額(有上限)', 'SCHEMA', N'dbo', 'TABLE', N'eSCMv3_BPlayTran', 'COLUMN', N'wCapLimit'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'B數交易 還款數位 -4 = 萬位 -3 = 千位 -2 = 百位', 'SCHEMA', N'dbo', 'TABLE', N'eSCMv3_BPlayTran', 'COLUMN', N'wIOURtnDigit'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Is Diff Comm Rate', 'SCHEMA', N'dbo', 'TABLE', N'eSCMv3_BPlayTran', 'COLUMN', N'wIsDiffRate'
 GO

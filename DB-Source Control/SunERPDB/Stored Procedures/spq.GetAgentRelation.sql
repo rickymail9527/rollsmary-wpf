@@ -68,7 +68,7 @@ BEGIN
 		AND
 			((@sOtherAgent = 'N' AND vwar.wRelation IN ('AGENT', 'NORELATION'))
 			OR
-			(@sOtherAgent = 'Y' AND vwar.wRelation NOT IN ('AGENT', 'NORELATION')))  
+			(@sOtherAgent = 'Y' AND vwar.wRelation NOT IN ('AGENT', 'NORELATION')))   
 		)
 	, rtn AS ( SELECT
 		DISTINCT

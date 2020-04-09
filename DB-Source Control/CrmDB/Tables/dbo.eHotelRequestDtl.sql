@@ -20,5 +20,3 @@ CREATE TABLE [dbo].[eHotelRequestDtl]
 GO
 ALTER TABLE [dbo].[eHotelRequestDtl] ADD CONSTRAINT [PK_eHotelRequestDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'不派房時, 需要輸入原因', 'SCHEMA', N'dbo', 'TABLE', N'eHotelRequestDtl', 'COLUMN', N'wRemark'
-GO

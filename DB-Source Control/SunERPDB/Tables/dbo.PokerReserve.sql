@@ -96,5 +96,5 @@ END
 GO
 ALTER TABLE [dbo].[PokerReserve] ADD CONSTRAINT [PK_PokerReserve] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PokerReserve_idx01] ON [dbo].[PokerReserve] ([GameType], [PokerAgentRollRID], [AgentCodeIn], [PokerTranRID], [ReservedDT]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PokerReserve_idx01] ON [dbo].[PokerReserve] ([GameType], [PokerAgentRollRID], [AgentCodeIn], [PokerTranRID], [ReservedDT]) ON [OLTP_DFG]
 GO

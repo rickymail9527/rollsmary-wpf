@@ -10,14 +10,14 @@ CREATE TABLE [dbo].[mFlowSet]
 [wDisplayModel] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wParamField] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wValueField] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCanNew] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFlowSet__wCanNe__7F634F5E] DEFAULT ('N'),
+[wCanNew] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mFlowSet__wCanNe__22227BB6] DEFAULT ('N'),
 [wParamInModel] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wParamInField] [varchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wParamInDllName] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wQueryForNew] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wQueryForAlert] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wNextStep] [int] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -90,29 +90,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[mFlowSet] ADD CONSTRAINT [PK__mFlowSet__FFEE74516FD8CF80] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Show New Record Button', 'SCHEMA', N'dbo', 'TABLE', N'mFlowSet', 'COLUMN', N'wCanNew'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Check for display in Flow', 'SCHEMA', N'dbo', 'TABLE', N'mFlowSet', 'COLUMN', N'wCheckField'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Match then display', 'SCHEMA', N'dbo', 'TABLE', N'mFlowSet', 'COLUMN', N'wCheckValue'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Model for display', 'SCHEMA', N'dbo', 'TABLE', N'mFlowSet', 'COLUMN', N'wDisplayModel'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Param for Query', 'SCHEMA', N'dbo', 'TABLE', N'mFlowSet', 'COLUMN', N'wParamField'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Dll for ParamIn', 'SCHEMA', N'dbo', 'TABLE', N'mFlowSet', 'COLUMN', N'wParamInDllName'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Field for ParamIn', 'SCHEMA', N'dbo', 'TABLE', N'mFlowSet', 'COLUMN', N'wParamInField'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Model for ParamIn', 'SCHEMA', N'dbo', 'TABLE', N'mFlowSet', 'COLUMN', N'wParamInModel'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Load data in Flow', 'SCHEMA', N'dbo', 'TABLE', N'mFlowSet', 'COLUMN', N'wQuery'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Query For Alert', 'SCHEMA', N'dbo', 'TABLE', N'mFlowSet', 'COLUMN', N'wQueryForAlert'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Load Data For new Record', 'SCHEMA', N'dbo', 'TABLE', N'mFlowSet', 'COLUMN', N'wQueryForNew'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Value for Query', 'SCHEMA', N'dbo', 'TABLE', N'mFlowSet', 'COLUMN', N'wValueField'
+ALTER TABLE [dbo].[mFlowSet] ADD CONSTRAINT [PK__mFlowSet__FFEE745110411CA2] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

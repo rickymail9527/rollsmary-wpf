@@ -8,7 +8,7 @@ CREATE FUNCTION [dbo].[fnGetAccountTypeRuleGadeV4]
 	 OP#32175, OP#34846 取AccountType的層級
 	 Update: 2019-12-09_10:11:41
 
-	 select  SUNERP.dbo.fnGetAccountTypeRuleGadeV4('01')
+	 select  [dbo].[fnGetAccountTypeRuleGadeV4]('01')
 */
 	@pAccountType VARCHAR(14)
 )

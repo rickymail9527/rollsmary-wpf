@@ -74,7 +74,7 @@ BEGIN
 			AND 
 				e.wDate BETWEEN @sFromDate AND @sToDate 
 			AND
-        		wTranType IN ('SO','IO','CIO','PO')
+        		wTranType IN ('SO','IO','CIO')
 			AND
         		e.wStatus = 'O'
 			UNION ALL

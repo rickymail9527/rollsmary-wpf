@@ -21,9 +21,3 @@ CREATE TABLE [dbo].[ePointsTrading]
 GO
 ALTER TABLE [dbo].[ePointsTrading] ADD CONSTRAINT [PK_ePointsTradingTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'', 'SCHEMA', N'dbo', 'TABLE', N'ePointsTrading', 'COLUMN', N'RowID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'跟單員工', 'SCHEMA', N'dbo', 'TABLE', N'ePointsTrading', 'COLUMN', N'wFollowStaffRid'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'餘額', 'SCHEMA', N'dbo', 'TABLE', N'ePointsTrading', 'COLUMN', N'wOutstandAmt'
-GO

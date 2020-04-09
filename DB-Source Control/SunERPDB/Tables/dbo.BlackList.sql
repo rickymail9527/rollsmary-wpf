@@ -20,33 +20,3 @@ CREATE TABLE [dbo].[BlackList]
 GO
 ALTER TABLE [dbo].[BlackList] ADD CONSTRAINT [PK_BlackList] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'出生日期', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'BirthDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N' 場館  1.黑名單類型=''COMP''時要選場館 mCompany.wCompNo  2 .DICJ/GROUP 時  = 0', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'BlackListCompNo'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'黑名單名稱', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'BlackListName'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'黑名單譯音', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'BlackListTransliterate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'黑名單類型 DICJ/COMP/GROUP', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'BlackListType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'證件號碼', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'IDNo'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'證件類型(Input Text)', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'IDTypeName'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'國籍(OPTIONAL可不填) -->mCountry.wCountryCode', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'Nationality'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'禁止期限(結束)', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'ProhibitEndDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'狀態 A/T', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'RecStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'人事系統關聯的RID', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'RefRID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'備註', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'Remark'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'黑名單, 用於管理黑名單, From OP#33185', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'RowID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'經手人', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'UpdBy'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'更新日期', 'SCHEMA', N'dbo', 'TABLE', N'BlackList', 'COLUMN', N'UpdDT'
-GO

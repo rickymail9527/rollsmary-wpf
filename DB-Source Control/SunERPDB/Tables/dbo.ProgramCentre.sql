@@ -28,14 +28,3 @@ CREATE TABLE [dbo].[ProgramCentre]
 GO
 ALTER TABLE [dbo].[ProgramCentre] ADD CONSTRAINT [PK_ProgramCentre] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'OWNER - 戶主
-BOSS - 幕老
-CUST - 實名客人
-WALKIN  - 街客', 'SCHEMA', N'dbo', 'TABLE', N'ProgramCentre', 'COLUMN', N'CustType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'P - 待處理
-R - 準備完成
-A - 進行中
-S - 已結算
-T - 取消', 'SCHEMA', N'dbo', 'TABLE', N'ProgramCentre', 'COLUMN', N'RecStatus'
-GO

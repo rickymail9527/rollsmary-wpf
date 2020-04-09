@@ -8,7 +8,7 @@ CREATE TABLE [dbo].[eAgentMDTel]
 [wSeq] [int] NOT NULL CONSTRAINT [DF_eAgentMDTel_wSeq] DEFAULT ((0)),
 [wCountryCode] [char] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRelation] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -83,5 +83,29 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eAgentMDTel] ADD CONSTRAINT [PK__eAgentMD__FFEE7451828E390C] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eAgentMDTel] ADD CONSTRAINT [PK__eAgentMD__FFEE7451828E390C] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+GO
+DENY SELECT ([wDialCode]) ON [dbo].[eAgentMDTel] TO [ITUser]
+GO
+DENY SELECT ([wTel]) ON [dbo].[eAgentMDTel] TO [ITUser]
+GO
+DENY SELECT ([wCountryCode]) ON [dbo].[eAgentMDTel] TO [ITUser]
+GO
+DENY SELECT ([wDialCode]) ON [dbo].[eAgentMDTel] TO [ITUserSU]
+GO
+DENY SELECT ([wTel]) ON [dbo].[eAgentMDTel] TO [ITUserSU]
+GO
+DENY SELECT ([wCountryCode]) ON [dbo].[eAgentMDTel] TO [ITUserSU]
+GO
+DENY SELECT ([wDialCode]) ON [dbo].[eAgentMDTel] TO [MDReportViewer]
+GO
+DENY SELECT ([wTel]) ON [dbo].[eAgentMDTel] TO [MDReportViewer]
+GO
+DENY SELECT ([wCountryCode]) ON [dbo].[eAgentMDTel] TO [MDReportViewer]
+GO
+DENY SELECT ([wDialCode]) ON [dbo].[eAgentMDTel] TO [VIPReportViewer]
+GO
+DENY SELECT ([wTel]) ON [dbo].[eAgentMDTel] TO [VIPReportViewer]
+GO
+DENY SELECT ([wCountryCode]) ON [dbo].[eAgentMDTel] TO [VIPReportViewer]
 GO

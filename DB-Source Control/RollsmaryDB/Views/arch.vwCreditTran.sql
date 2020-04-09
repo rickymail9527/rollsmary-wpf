@@ -10,7 +10,6 @@ GO
 
 
 
-
 CREATE VIEW [arch].[vwCreditTran]
 AS
 SELECT
@@ -66,11 +65,7 @@ SELECT
     ect.wCentralCreditUpdDt,
 	ect.wCreditPresetAmt,
 	ect.wPokerCreditAmt, 
-	ect.wPokerCreditAmtDiff,
-	ect.wPokerPropsCreditAmt,
-	ect.wPokerProsCreditAmtDiff,
-	ect.wPokerPropsUnlimit
-
+	ect.wPokerCreditAmtDiff
 FROM [RollsMary].[dbo].eCreditTran AS ect
 WHERE 1 = 0;
 

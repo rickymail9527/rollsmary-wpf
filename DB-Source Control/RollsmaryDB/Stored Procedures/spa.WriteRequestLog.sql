@@ -36,6 +36,9 @@ SET @sDbName = 'WcfLog';
 SET @sTbName = 'eRequestLog' + FORMAT(GETDATE(),'yyyyMMdd');
 SET @pParams = LTRIM(RTRIM(@pParams));
 
+--IF CURRENT_USER IN ('RollsMaryUserReadOnly', 'RollexUserReadOnly') BEGIN
+-- RETURN
+--END
 Begin TRY
 	IF OBJECT_ID ('[' + @sDbName + '].[dbo].[' + @sTbName + ']', N'U') IS NULL
 	BEGIN

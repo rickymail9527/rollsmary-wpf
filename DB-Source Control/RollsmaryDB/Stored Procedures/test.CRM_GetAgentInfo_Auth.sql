@@ -2,9 +2,9 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-create PROCEDURE  [test].[CRM_GetAgentInfo_Auth]
+CREATE PROCEDURE  [test].[CRM_GetAgentInfo_Auth]
 (	
-	-- exec apiGet.CRM_GetAgentInfo_Auth '','STAFF PR'
+	-- exec test.CRM_GetAgentInfo_Auth '','STAFF PR'
 	-- exec apiGet.CRM_GetAgentInfo_Auth '1000010180',''
 
 	@pAgentCodeIn	VARCHAR(14),		-- AgentCodeIn
@@ -54,12 +54,15 @@ BEGIN
 	DECLARE @sSearchKey NVARCHAR(50) = replace(@pAgentCode,' ','')
 	DECLARE @sAgentCodeIn NVARCHAR(14) = @pAgentCodeIn
 
+	select @sSearchKey
+
     SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
 	--------------------------------------------------------------------------------------------------------------------------------
 	--Find AgentCodeIn if use key to search
 	IF ISNULL(@pAgentCodeIn, '') = ''
 		AND NOT ISNULL(@pAgentCode, '') = ''
 	BEGIN
+	select 'test'
 		SELECT @sAgentCodeIn = wAgentCodeIn 
 		FROM mAgent a with (nolock)
 		WHERE(@sSearchKey = '' Or replace(a.wAgentCode,' ','') = @sSearchKey Or replace(a.wAgentCode_Old,' ','') = @sSearchKey 

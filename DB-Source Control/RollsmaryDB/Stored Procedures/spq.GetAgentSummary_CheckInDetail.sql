@@ -299,7 +299,7 @@ BEGIN
 	    '#FFFFFF' AS wText,
 	    '#50c1c9' AS wBG
 	FROM cteAllIOUTran AS eit
-	WHERE eit.wTranType IN ('IO', 'CIO', 'SO','PO')
+	WHERE eit.wTranType IN ('IO', 'CIO', 'SO')
 		 AND eit.wAgentCodeIn = @pAgentCodeIn
 	UNION
 	SELECT
@@ -792,7 +792,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sInCnt') IS NOT NULL
 		DROP TABLE #sInCnt
 END;
-
 
 
 

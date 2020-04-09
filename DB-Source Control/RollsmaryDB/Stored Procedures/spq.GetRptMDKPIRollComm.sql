@@ -9,7 +9,8 @@ CREATE PROCEDURE [spq].[GetRptMDKPIRollComm] (
 )
 AS
 --DECLARE @pUsrRid BIGINT = 0,
---        @pYearMth VARCHAR(6) = '201510'
+--        @pYearMth VARCHAR(6) = '202002',
+--		@pIncludeProgramRolling AS VARCHAR(1) = 'N'
 /*
 	EXEC spq.GetRptMDKPIRollComm 0, '201808'
 */
@@ -414,14 +415,6 @@ BEGIN
 			FROM cteAgentFollow caf 
 			LEFT JOIN dbo.mAgentBalRollingDay AS mabrd ON mabrd.wAgentCodeIn = caf.wAgentCodeIn
 			GROUP BY caf.wAgentCodeIn
-		), cteAgentMD AS (
-			SELECT caf.wAgentCodeIn, COUNT(amci.RowID) AS wCompCnt, ISNULL(ami.LoyaltyRating, '') AS wLoyaltyRating 
-			FROM cteAgentFollow caf
-			LEFT JOIN SUNERP.dbo.AgentMD AS am ON am.AgentCodeIn = caf.wAgentCodeIn AND am.RecStatus <> 'D'
-			LEFT JOIN sunerp.dbo.AgentMDInfo AS ami ON ami.RefRID = am.RowID
-			LEFT JOIN SUNERP.dbo.AgentMDCompInfo AS amci ON amci.RefRID = am.RowID AND amci.RecStatus = 'A'
-			GROUP BY ISNULL(ami.LoyaltyRating, ''),
-                     caf.wAgentCodeIn
 		)
 		INSERT INTO #sTmpAgentMiss
 		(
@@ -453,13 +446,10 @@ BEGIN
 		FROM cteAgentFollow                                 AS caf
 		INNER JOIN dbo.mAgent                               AS ma
 			ON ma.wAgentCodeIn = caf.wAgentCodeIn
-		CROSS APPLY dbo.fnGetAgentIdentity(ma.wAgentCodeIn) AS fgai
 		INNER JOIN dbo.mAgentExt        AS mae
 			ON mae.wAgentCodeIn = ma.wAgentCodeIn
 		INNER JOIN cteAgentRollDayCount AS ardc
 			ON ardc.wAgentCodeIn = caf.wAgentCodeIn
-		INNER JOIN cteAgentMD           AS amd
-			ON amd.wAgentCodeIn = caf.wAgentCodeIn
 		WHERE (
 				  ISNULL(ma.wNickName, '') = ''
 				  OR
@@ -469,25 +459,6 @@ BEGIN
 					  (
 						  ISNULL(ma.wNationality, '') = 'CHN'
 						  AND ISNULL(mae.wProvinceCode, '') = ''
-					  )
-				  )
-				  OR
-				  (
-					  (
-						  (
-							  fgai.wIsCapital = 'Y'
-							  OR fgai.wAgentType = 'AGENT'
-						  )
-						  AND
-						  (
-							  amd.wCompCnt = 0
-							  OR amd.wLoyaltyRating = ''
-						  )
-					  )
-					  OR
-					  (
-						  fgai.wAgentType = 'GAMBLERS'
-						  AND amd.wCompCnt = 0
 					  )
 				  )
 			  )

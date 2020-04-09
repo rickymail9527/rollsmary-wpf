@@ -114,11 +114,9 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1
-                          THEN tResult.wShiftDt
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wShiftDt
                      END DESC ,
-                    CASE WHEN CHARINDEX('||', @pSort) = 1
-                         THEN tResult.wCounterRid
+                    CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wCounterRid
                     END DESC ,
                     CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.RowID
                     END DESC
@@ -128,6 +126,8 @@ AS
   
   
   
+
+
 
 
 GO

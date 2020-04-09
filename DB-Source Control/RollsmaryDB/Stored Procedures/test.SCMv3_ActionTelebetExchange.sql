@@ -23,10 +23,10 @@ CREATE PROCEDURE [test].[SCMv3_ActionTelebetExchange] (
 	EXEC [test].[SCMv3_ActionTelebetExchange] @pMainCompNo = 10,             -- int
 	                                          @pMainCageCodeIn = '1000000000',        -- varchar(14)
 	                                          @pMainCounter = '1',           -- varchar(2)
-	                                          @pAdmissionID = 3183458,            -- bigint
+	                                          @pAdmissionID = 3156315,            -- bigint
 	                                          @pUpdBy = 1000000000,                  -- bigint
 	                                          @pAuthBy = 1000000000,                 -- bigint
-	                                          @pTryRun = 'Y',                -- char(1)
+	                                          @pTryRun = 'N',                -- char(1)
 	                                          @pRefRid = 0,                 -- bigint
 	                                          @pNonceToken = '',            -- varchar(64)
 	                                          @pErrCode = @pErrCode OUTPUT, -- int
@@ -40,12 +40,12 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-	IF (SELECT tt.SysStage FROM SUNERP.dbo.TelebetTran tt WHERE tt.AdmissionID = @pAdmissionID) <> '308'
-	BEGIN
-		SET @pErrCode = 001
-		SET @pErrMsg = N'記錄未離場 或 已交易'
-		RETURN;
-	END
+	--IF (SELECT tt.SysStage FROM SUNERP.dbo.TelebetTran tt WHERE tt.AdmissionID = @pAdmissionID) <> '308'
+	--BEGIN
+	--	SET @pErrCode = 001
+	--	SET @pErrMsg = N'記錄未離場 或 已交易'
+	--	RETURN;
+	--END
 
 	IF (@pAuthBy <= 0 AND @pTryRun = 'N')
 	BEGIN
@@ -364,8 +364,8 @@ BEGIN
 				,@sRatio_Capital AS Ratio
 				,ISNULL(cca.wCapitalAmt,0) * (@sRatio_Capital) AS HoldAmt
 				,wl.wWinLoss + ISNULL(stofpd.wOverFlowPoint, 0) AS WinLoss
-				,CEILING(ISNULL(cca.wTipsAmt,0) * (@sRatio_Capital)) AS wTipsAmt
-				,IIF((ISNULL(cca.wCapitalAmt,0) + wl.wWinLoss + ISNULL(stofpd.wOverFlowPoint, 0)) * (@sRatio_Capital) < 0, ROUND((ISNULL(cca.wCapitalAmt,0) + wl.wWinLoss + ISNULL(stofpd.wOverFlowPoint, 0)) * (@sRatio_Capital), 0),CEILING((ISNULL(cca.wCapitalAmt,0) + wl.wWinLoss + ISNULL(stofpd.wOverFlowPoint, 0)) * (@sRatio_Capital))) AS BalAmt -- 館剩餘金額
+				,ISNULL(cca.wTipsAmt,0) * (@sRatio_Capital) AS wTipsAmt
+				,(ISNULL(cca.wCapitalAmt,0) + wl.wWinLoss + ISNULL(stofpd.wOverFlowPoint, 0)) * (@sRatio_Capital) AS BalAmt -- 館剩餘金額
 				,CAST(0 AS NUMERIC(18, 4)) AS TranOutAmt -- 館實際要轉出金額
 				,CAST(0 AS NUMERIC(18, 4)) AS TranInAmt -- 館實際要轉入金額
 				,CAST(0 AS NUMERIC(18, 4)) AS RtnAgentAmt -- 實際存入AGENT 金額
@@ -386,8 +386,6 @@ BEGIN
 			LEFT JOIN #sTeleBetOverflowPointData stofpd
 				ON stofpd.CompNo = wl.CompNo
 					AND stofpd.CageCodeIn = wl.CageCodeIn
-
-			SELECT * FROM #sTeleBetTranData stbtd
 			---------------------------------------------------------------------------------------
 			--Cal Bal Transaction
 			DECLARE @pTotalTranOutAmt NUMERIC(18,4)
@@ -707,14 +705,14 @@ BEGIN
 		--Checking******-------------------------------------------------------------------------------------------------------------------------------
 		DECLARE @sFinalWinLoss NUMERIC(18,4), @sFinalRtnAgent NUMERIC(18,4), @sFinalRtnAgent_Source NUMERIC(18,4)
 
-		SELECT @sFinalWinLoss = SUM(iif((ttco.FundInAmt + ttco.WinLoss - ttco.Tips) * @sRatio_Capital < 0, ROUND((ttco.FundInAmt + ttco.WinLoss - ttco.Tips) * @sRatio_Capital , 0), CEILING((ttco.FundInAmt + ttco.WinLoss - ttco.Tips) * @sRatio_Capital))) FROM SUNERP.dbo.TelebetTranCheckOut ttco
+		SELECT @sFinalWinLoss = SUM(ttco.FundInAmt + ttco.WinLoss - IIF(@pAdmissionID = 3152335, 0, ttco.Tips)) * @sRatio_Capital FROM SUNERP.dbo.TelebetTranCheckOut ttco
 		WHERE ttco.AdmissionID = @pAdmissionID
 
 		SELECT @sFinalRtnAgent = SUM(RtnAgentAmt - Agent_WithdrawalAgentAmt_TIPS),
 			@sFinalRtnAgent_Source = SUM(Agent_RtnAgentAmt_Store_C + Agent_RtnAgentAmt_WIN - Agent_WithdrawalAgentAmt_TIPS)
 		FROM #sTeleBetTranData
 
-		SELECT @sFinalWinLoss, @sFinalRtnAgent, @sFinalRtnAgent_Source
+		--SELECT @sFinalWinLoss, @sFinalRtnAgent, @sFinalRtnAgent_Source
 
 		IF (@sFinalWinLoss <> @sFinalRtnAgent OR @sFinalWinLoss <> @sFinalRtnAgent_Source OR @sFinalRtnAgent <> @sFinalRtnAgent_Source)
 		BEGIN
@@ -737,32 +735,32 @@ BEGIN
 		IF (@pTryRun = 'N')
 		BEGIN
 			PRINT  @sUUID 
-			SELECT @sXMLStr = (
-					SELECT 
-						@pAdmissionID AS AdmissionID,
-						@sUUID AS UUID,
-						@pRefRid AS RefRID
-					FOR XML RAW('Record'),
-						ROOT('DataSet')
-					)
+			--SELECT @sXMLStr = (
+			--		SELECT 
+			--			@pAdmissionID AS AdmissionID,
+			--			@sUUID AS UUID,
+			--			@pRefRid AS RefRID
+			--		FOR XML RAW('Record'),
+			--			ROOT('DataSet')
+			--		)
 
-			DECLARE 
-				@pTelebetTranDtlRid  BIGINT
+			--DECLARE 
+			--	@pTelebetTranDtlRid  BIGINT
 
-			EXEC SUNERP.spa.SetProcessTelebetTran @pMainCompNo = 10,                                 -- int
-			                               @pActionType = 'EXCHANGE',                 -- varchar(30)
-			                               @pXML = @sXMLStr,                                  -- xml
-			                               @pUpdBy = 1000000000,                              -- bigint
-			                               @pTestMode = 0,                                   -- int
-			                               @pNonceToken = '',                                -- varchar(64)
-			                               @pErrCode = @pErrCode OUTPUT,                     -- int
-			                               @pErrMsg = @pErrMsg OUTPUT,                       -- nvarchar(200)
-			                               @pTelebetTranDtlRid = @pTelebetTranDtlRid OUTPUT  -- bigint
+			--EXEC SUNERP.spa.SetProcessTelebetTran @pMainCompNo = 10,                                 -- int
+			--                               @pActionType = 'EXCHANGE',                 -- varchar(30)
+			--                               @pXML = @sXMLStr,                                  -- xml
+			--                               @pUpdBy = 1000000000,                              -- bigint
+			--                               @pTestMode = 0,                                   -- int
+			--                               @pNonceToken = '',                                -- varchar(64)
+			--                               @pErrCode = @pErrCode OUTPUT,                     -- int
+			--                               @pErrMsg = @pErrMsg OUTPUT,                       -- nvarchar(200)
+			--                               @pTelebetTranDtlRid = @pTelebetTranDtlRid OUTPUT  -- bigint
 
 			
-			IF @pErrCode > 0 BEGIN
-				RAISERROR (@pErrMsg, 16, 1);
-			END
+			--IF @pErrCode > 0 BEGIN
+			--	RAISERROR (@pErrMsg, 16, 1);
+			--END
 
 			IF (@sIsExtGrpAgent = 'Y')
 			BEGIN
@@ -936,10 +934,10 @@ BEGIN
 
 							FOR XML PATH('DataSet'))
 				
-							--SELECT @sXMLStr
+							SELECT @sXMLStr
 
-							INSERT INTO @Result
-							exec [spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
+							--INSERT INTO @Result
+							--exec [spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
   
 							IF @pErrCode > 0 BEGIN
 								RAISERROR (@pErrMsg, 16, 1);
@@ -1048,10 +1046,10 @@ BEGIN
 
 							FOR XML PATH('DataSet'))
 				
-							--SELECT @sXMLStr
+							SELECT @sXMLStr
 
-							INSERT INTO @Result
-							exec [spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
+							--INSERT INTO @Result
+							--exec [spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
   
 							IF @pErrCode > 0 BEGIN
 								RAISERROR (@pErrMsg, 16, 1);
@@ -1156,10 +1154,10 @@ BEGIN
 
 						FOR XML PATH('DataSet'))
 				
-						--SELECT @sXMLStr
+						SELECT @sXMLStr
 
-						INSERT INTO @Result
-						exec [spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
+						--INSERT INTO @Result
+						--exec [spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
   
 						IF @pErrCode > 0 BEGIN
 							RAISERROR (@pErrMsg, 16, 1);
@@ -1339,10 +1337,10 @@ BEGIN
 
 							FOR XML PATH('DataSet'))
 				
-							--SELECT @sXMLStr
+							SELECT @sXMLStr
 
-							INSERT INTO @Result
-							exec [spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
+							--INSERT INTO @Result
+							--exec [spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
   
 							IF @pErrCode > 0 BEGIN
 								RAISERROR (@pErrMsg, 16, 1);
@@ -1451,10 +1449,10 @@ BEGIN
 
 							FOR XML PATH('DataSet'))
 				
-							--SELECT @sXMLStr
+							SELECT @sXMLStr
 
-							INSERT INTO @Result
-							exec [spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
+							--INSERT INTO @Result
+							--exec [spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
   
 							IF @pErrCode > 0 BEGIN
 								RAISERROR (@pErrMsg, 16, 1);
@@ -1763,8 +1761,9 @@ BEGIN
 
 							FOR XML PATH('DataSet'))
 				
-							INSERT INTO @Result
-							exec [spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
+							SELECT @sXMLStr
+							--INSERT INTO @Result
+							--exec [spa].[SetTransferCentre] @sXMLStr, @pTryRun, '', 'Y', @sUUID output,@pErrCode output,@pErrMsg OUTPUT
   
 							IF @pErrCode > 0 BEGIN
 								RAISERROR (@pErrMsg, 16, 1);
@@ -3647,9 +3646,5 @@ BEGIN
 	DROP TABLE #sSCMBPlay
 	
 END
-
-
-
-
 
 GO

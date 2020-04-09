@@ -371,7 +371,7 @@ RETURN;
                 ON msp.wPeriodCodeIn = IOUT.wPeriodCodeIn
             WHERE --ISNULL(IOUT.wBPlayRefNo, '') = '' AND  -- A + B Remark by mark 2017-03-09 
                 --IOUT.wReturnType = 'C' AND
-                IOUT.wTranType IN ( 'SR', 'IR', 'CIR','PR')
+                IOUT.wTranType IN ( 'SR', 'IR', 'CIR' )
                 AND IOUT.wAgentCodeIn = @pAgentCodeIn
                 AND (msp.wYear + msp.wMonth) = @sCurYearMth
             GROUP BY (msp.wYear + msp.wMonth)

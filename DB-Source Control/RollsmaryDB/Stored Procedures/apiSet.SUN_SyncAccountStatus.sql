@@ -7,6 +7,7 @@ CREATE PROC [apiSet].[SUN_SyncAccountStatus]
 	/*
 	版面：OP#35685,[新會籍] 一熊API特批會籍解凍狀態sync過mary
 	2019-12-27, 更新時要update時間（dbo.mAgent.wUpdDt）
+	2019-12-30_10:18:29  調用 [spa].[SetAgentIdentity] 去掉一個參數 因為這個SP還沒上Live
 
 	DECLARE   @pErrCode INT = 0 ,
 			  @pErrMsg NVARCHAR(200);
@@ -131,7 +132,8 @@ BEGIN
 					SELECT * FROM #sUpdateLabelTemp FOR XML RAW('Record'),ROOT('DataSet')
 				 )
 
-				EXEC [spa].[SetAgentIdentity] @sPorcessXML,10,@pReturnResultSet,@sNonceToken,@pErrCode OUTPUT, @pErrMsg OUTPUT;
+				--EXEC [spa].[SetAgentIdentity] @sPorcessXML,10,@pReturnResultSet,@sNonceToken,@pErrCode OUTPUT, @pErrMsg OUTPUT;
+				EXEC [spa].[SetAgentIdentity] @sPorcessXML,10, @sNonceToken,@pErrCode OUTPUT, @pErrMsg OUTPUT;
 
 				IF @pErrCode <> 0 BEGIN
 					RAISERROR(@pErrMsg,16,1);

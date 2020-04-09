@@ -18,7 +18,6 @@ CREATE TABLE [dbo].[PitTranRequest_Api]
 [SeqNo] [int] NOT NULL CONSTRAINT [DF_PitTranRequest_Api_SeqNo] DEFAULT ((0)),
 [AuthAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_Api_AuthAgentCodeIn] DEFAULT (''),
 [ImportRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_Api_ImportRID] DEFAULT ((0)),
-[IVRType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_Api_IVRType] DEFAULT (''),
 [AppointmentDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequest_Api_AppointmentDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [RequestID] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_Api_RequestId] DEFAULT ((0)),
 [TableTranRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_Api_TableTranRID] DEFAULT ((0)),
@@ -29,7 +28,8 @@ CREATE TABLE [dbo].[PitTranRequest_Api]
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_Api_CurrCode] DEFAULT (''),
 [Amt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranRequest_Api_Amt] DEFAULT ((0)),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_Api_UpdBy] DEFAULT ((0)),
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequest_Api_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequest_Api_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[IVRType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_Api_IVRType] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
 ALTER TABLE [dbo].[PitTranRequest_Api] ADD CONSTRAINT [PK_PitTranRequest_Api] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]

@@ -23,8 +23,8 @@ BEGIN
 	-- if CompNo=-1, use default LocationCompNo 'mac01'
 	-- dbo.fnGetMainCompNo(-1, ''), dbo.fnGetMainCompNo(null, '')
 	IF (@pLocationCompNo = -1 Or isnull(@pLocationGrp,'') = '') BEGIN
-		--SET @pLocationGrp ='mac01'
-		SET @sMainCompNo = (Select top 1 wCompNo From mCompany Where wMain=1 Order by wSortSeq)
+		SET @pLocationGrp ='mac01'
+		SET @sMainCompNo = (Select top 1 wCompNo From mCompany Where wMain=1 And wLocationGrp=@pLocationGrp Order by wSortSeq)
 	END
 	ELSE BEGIN
 		IF (@pLocationGrp != '') BEGIN	
@@ -46,5 +46,10 @@ BEGIN
 	RETURN @sMainCompNo;
 END
 
-
+GO
+GRANT EXECUTE ON  [dbo].[fnGetMainCompNo] TO [acssupport]
+GO
+GRANT VIEW DEFINITION ON  [dbo].[fnGetMainCompNo] TO [acssupport]
+GO
+GRANT EXECUTE ON  [dbo].[fnGetMainCompNo] TO [ITUserSU]
 GO

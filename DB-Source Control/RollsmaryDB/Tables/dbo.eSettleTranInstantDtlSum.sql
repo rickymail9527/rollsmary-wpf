@@ -16,8 +16,6 @@ CREATE TABLE [dbo].[eSettleTranInstantDtlSum]
 [wComm] [numeric] (18, 4) NULL,
 [wCommCutOff] [numeric] (18, 4) NULL,
 [wCommDiff] [numeric] (18, 4) NULL,
-[wExpDeduct] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wExpDeduct] DEFAULT ((0)),
-[wBFExpDeduct] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wBFExpDeduct] DEFAULT ((0)),
 [wReferRID] [bigint] NULL,
 [wType] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wIsMthInterestRoll] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eSettleTr__wIsMt__6EF7DD6B] DEFAULT ('N'),
@@ -26,6 +24,8 @@ CREATE TABLE [dbo].[eSettleTranInstantDtlSum]
 [wRefNoBPlay] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wGuid] DEFAULT (''),
 [wItemCode] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eSettleTr__wItem__0C1FC2AC] DEFAULT (''),
+[wExpDeduct] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wExpDeduct] DEFAULT ((0)),
+[wBFExpDeduct] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wBFExpDeduct] DEFAULT ((0)),
 [wRpt_Macau_Share_HKD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eSettleTr__wRpt___7BB450B9] DEFAULT ((0)),
 [wRpt_Macau_Share_CNY] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eSettleTr__wRpt___7CA874F2] DEFAULT ((0)),
 [wRpt_Macau_NonShare_HKD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eSettleTr__wRpt___7D9C992B] DEFAULT ((0)),
@@ -71,19 +71,9 @@ CREATE TABLE [dbo].[eSettleTranInstantDtlSum]
 [wRpt_Macau_WynnShare_HKD] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wRpt_Macau_WynnShare_HKD] DEFAULT ((0)),
 [wRpt_Macau_WynnShare_CNY] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wRpt_Macau_WynnShare_CNY] DEFAULT ((0)),
 [wPt_IsWynnShare] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eSettleTranInstantDtlSum_wPt_IsWynnShare] DEFAULT ('N')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eSettleTranInstantDtlSum] ADD CONSTRAINT [PK_eSettleTranInstantDtlSum] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSettleTranInstantDtlSum] ADD CONSTRAINT [PK_eSettleTranInstantDtlSum] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [idx_SettleTranNo_TranType] ON [dbo].[eSettleTranInstantDtlSum] ([wSettleTranNo], [wTranType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Commission To AgentCodeIn', 'SCHEMA', N'dbo', 'TABLE', N'eSettleTranInstantDtlSum', 'COLUMN', N'wCC_ToAgentCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Commission To Amount', 'SCHEMA', N'dbo', 'TABLE', N'eSettleTranInstantDtlSum', 'COLUMN', N'wCC_ToAmount'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Commission in ChipTran', 'SCHEMA', N'dbo', 'TABLE', N'eSettleTranInstantDtlSum', 'COLUMN', N'wCC_ToCurrCode'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Commission To CompNo', 'SCHEMA', N'dbo', 'TABLE', N'eSettleTranInstantDtlSum', 'COLUMN', N'wCC_ToSettleCompNo'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'For TransferCenter''s Guid', 'SCHEMA', N'dbo', 'TABLE', N'eSettleTranInstantDtlSum', 'COLUMN', N'wGuid'
 GO

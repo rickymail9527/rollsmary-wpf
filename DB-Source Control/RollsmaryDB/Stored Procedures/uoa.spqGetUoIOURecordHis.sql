@@ -14,7 +14,7 @@ BEGIN
     SELECT
     	wCurDateTime = ISNULL(wCheckOutDateTime, wCurDateTime), 
         wPenaltyAmt = CAST(0 AS NUMERIC(18,4)), 
-        wAmount = CAST(CASE WHEN wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END * wAmountHKD AS NUMERIC(18,4))
+        wAmount = CAST(CASE WHEN wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END * wAmountHKD AS NUMERIC(18,4))
     FROM
     	eIOUTran
     WHERE
@@ -51,7 +51,6 @@ BEGIN
     
     
 END
-
 
 
 

@@ -16,12 +16,12 @@ CREATE TABLE [dbo].[mProg]
 [wCrtBy] [bigint] NULL,
 [wCrtDt] [datetime2] NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mProg__wUpdDt__5A7A4CC4] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mProg__wUpdDt__4E952F7A] DEFAULT ([dbo].[fnUTC8Now]())
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
 )
 GO
-ALTER TABLE [dbo].[mProg] ADD CONSTRAINT [mProg_PK] PRIMARY KEY CLUSTERED  ([wProgCd]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+ALTER TABLE [dbo].[mProg] ADD CONSTRAINT [mProg_PK] PRIMARY KEY CLUSTERED  ([wProgCd]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO

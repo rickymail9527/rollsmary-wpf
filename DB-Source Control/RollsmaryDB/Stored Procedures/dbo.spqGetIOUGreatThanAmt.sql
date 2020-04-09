@@ -27,8 +27,8 @@ GO
 	INSERT INTO #TmpIOUSumList(rCompNo,rAgentCodeIn,rRefNo,rOutAmt,rInAmt)
 	SELECT 
 	wCompNo,wAgentCodeIn,wRefNo,
-	SUM((CASE WHEN wTranType ='SO' THEN wAmount ELSE (CASE WHEN wTranType ='IO' THEN wAmount ELSE (CASE WHEN wTranType ='CIO' THEN wAmount ELSE (CASE WHEN wTranType ='PO' THEN wAmount ELSE 0 END) END) END) END)) AS rOutAmt,
-	SUM((CASE WHEN wTranType ='SR' THEN wAmount ELSE (CASE WHEN wTranType ='IR' THEN wAmount ELSE (CASE WHEN wTranType ='CIR' THEN wAmount ELSE (CASE WHEN wTranType ='PR' THEN wAmount ELSE 0 END) END) END) END)) AS rInAmt  
+	SUM((CASE WHEN wTranType ='SO' THEN wAmount ELSE (CASE WHEN wTranType ='IO' THEN wAmount ELSE (CASE WHEN wTranType ='CIO' THEN wAmount ELSE 0 END) END) END)) AS rOutAmt,
+	SUM((CASE WHEN wTranType ='SR' THEN wAmount ELSE (CASE WHEN wTranType ='IR' THEN wAmount ELSE (CASE WHEN wTranType ='CIR' THEN wAmount ELSE 0 END) END) END)) AS rInAmt  
 	FROM eIOUTran GROUP BY wCompNo,wAgentCodeIn,wRefNo
 
 	UPDATE #TmpIOUSumList SET

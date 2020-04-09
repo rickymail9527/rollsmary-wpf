@@ -14,7 +14,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwForeignGameSiteDtl]
+CREATE View [dbo].[vwForeignGameSiteDtl]
 AS
 select fgd.RowID,fgd.wForeignGameSiteRID,
 		fg.wGameSiteCode,l2.wTitle as wGameSiteCName,fgd.wType,
@@ -42,8 +42,6 @@ select fgd.RowID,fgd.wForeignGameSiteRID,
 		LEFT JOIN mLookup l2 on fg.wGameSiteCode = l2.wCode	
 	where 
 		l2.wType = 'F_GAMESITE' and l2.wActive = 'Y'
-
-
 
 
 

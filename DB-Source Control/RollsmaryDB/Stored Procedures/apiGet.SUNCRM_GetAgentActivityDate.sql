@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentActivityDate] (
     /*
-		EXEC [apiGet].[SUNCRM_GetAgentActivityDate] '1000024594', '2017-12-08', 0, ''
+		EXEC [test].[SUNCRM_GetAgentActivityDate] '1000024594', '2017-12-08', 0, ''
 	*/
     @pAgentCodeIn		VARCHAR(14),
 	@pDate				DATE,
@@ -64,26 +64,23 @@ BEGIN
 
 	--------------------------------------------------------------------------
 	-- Gaming
-	SELECT TOP 1 @sLastGamingStartDate = CAST(ISNULL(pt.CheckOutDT, pt.CheckInDT) AS DATE)
-	FROM SUNERP.dbo.PitTran pt
+	SELECT TOP 1 @sLastGamingStartDate = CAST(ISNULL(ecwlt.wRealEndTime, ecwlt.wRealStartTime) AS DATE)
+	FROM dbo.eCustWinLossTran ecwlt
 	INNER JOIN dbo.eRollTran ert
-		ON ert.wTranNo = pt.RollTranNo
-	WHERE 
-	ert.wAgentCodeIn = @pAgentCodeIn  
-	AND pt.RecStatus IN ('A', 'T')
-	AND CAST(ISNULL(pt.CheckOutDT, pt.CheckInDT) AS DATE) < @pDate
+		ON ert.wTranNo = ecwlt.wRollTranNo
+	WHERE CAST(ISNULL(ecwlt.wRealEndTime, ecwlt.wRealStartTime) AS DATE) < @pDate
+	AND ert.wAgentCodeIn = @pAgentCodeIn
 	AND ISNULL(ert.wTelbSessionID, 0) = 0
-	ORDER BY CAST(ISNULL(pt.CheckOutDT, pt.CheckInDT) AS DATE) DESC 
+	ORDER BY CAST(ISNULL(ecwlt.wRealEndTime, ecwlt.wRealStartTime) AS DATE) DESC 
 
-	SELECT TOP 1 @sNextGamingStartDate = CAST(ISNULL(pt.CheckOutDT, pt.CheckInDT) AS DATE)
-	FROM SUNERP.dbo.PitTran pt
+	SELECT TOP 1 @sNextGamingStartDate = CAST(ISNULL(ecwlt.wRealEndTime, ecwlt.wRealStartTime) AS DATE)
+	FROM dbo.eCustWinLossTran ecwlt
 	INNER JOIN dbo.eRollTran ert
-		ON ert.wTranNo = pt.RollTranNo
-	WHERE ert.wAgentCodeIn = @pAgentCodeIn
-	AND pt.RecStatus IN ('A', 'T')
-	AND CAST(ISNULL(pt.CheckOutDT, pt.CheckInDT) AS DATE) > @pDate
+		ON ert.wTranNo = ecwlt.wRollTranNo
+	WHERE CAST(ISNULL(ecwlt.wRealEndTime, ecwlt.wRealStartTime) AS DATE) > @pDate
+	AND ert.wAgentCodeIn = @pAgentCodeIn
 	AND ISNULL(ert.wTelbSessionID, 0) = 0
-	ORDER BY CAST(ISNULL(pt.CheckOutDT, pt.CheckInDT) AS DATE)  
+	ORDER BY CAST(ISNULL(ecwlt.wRealEndTime, ecwlt.wRealStartTime) AS DATE)  
 
 	--------------------------------------------------------------------------
 	-- Contact
@@ -387,8 +384,6 @@ BEGIN
 
 	--------------------------------------------------------------------------
 END
-
-
 
 
 GO

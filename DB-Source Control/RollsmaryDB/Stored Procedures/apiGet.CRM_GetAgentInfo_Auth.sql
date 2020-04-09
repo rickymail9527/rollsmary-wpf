@@ -159,3 +159,5 @@ BEGIN
 			AND luAuthId.wActive = 'Y'
 END
 GO
+GRANT EXECUTE ON  [apiGet].[CRM_GetAgentInfo_Auth] TO [ITUserSU]
+GO

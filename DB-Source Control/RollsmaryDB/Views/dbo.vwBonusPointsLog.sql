@@ -18,8 +18,6 @@ FROM            dbo.eBonusPointsLog AS bpl INNER JOIN
                          dbo.mLookUp AS ml ON ml.wType = 'AGENT_ACCT_TYPE' AND ag.wAccountType = ml.wCode
 WHERE        (bpl.wIsVoid = 'N') AND (al.wAgentLevel >= 3) AND (ag.wIsShareGrp <> 'Y')
 
-
-
 GO
 EXEC sp_addextendedproperty N'MS_DiagramPane1', N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
 Begin DesignProperties = 

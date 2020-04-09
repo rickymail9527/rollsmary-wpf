@@ -3,9 +3,9 @@ CREATE TABLE [dbo].[PitTranLimoDtl]
 [RowID] [bigint] NOT NULL,
 [PitTranLimoRID] [bigint] NOT NULL,
 [SeqNo] [int] NOT NULL,
-[PointName] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranLimoDtl_PointName] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranLimoDtl_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranLimoDtl_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[PointName] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranLimoDtl_PointName] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON

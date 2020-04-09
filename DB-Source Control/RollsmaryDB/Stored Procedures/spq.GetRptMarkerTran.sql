@@ -342,6 +342,13 @@ BEGIN
 				--			)
 				--		))
 			--and		(convert(date, iou.wCurDateTime) between @pFDate and @pTDate) 
+			LEFT JOIN dbo.mCompanyLineGrp mclg 
+			ON ag.wLineGrp = mclg.wLineGrp
+			AND mclg.wExpireYearMth = ''
+			AND mclg.wHaveCounter = 1
+			AND mclg.wCompNo = iou.wCompNo
+			AND mclg.wCageCodeIn = iou.wCageCodeIn
+			AND mclg.wLineGrp != ''
 			where (convert(date, iou.wCurDateTime) between @pFDate and @pTDate) 
 			and		((iou.wTranType in (@sOTranType, @sRTranType)) or @pIOUGroup = '')
 			and		(@pRefNo = '' or iou.wRefNo = @pRefNo)
@@ -353,7 +360,7 @@ BEGIN
 		
 			AND 
 					(@pRollSource = '' OR iou.wRollSource = @pRollSource)
-
+			AND mclg.RowID IS NULL
 
  -- select * from #taResult
 	-- Special Marker
@@ -385,6 +392,13 @@ BEGIN
 				--Left Join @exAgentList at on at.rAgentCodeIn = iou.wAgentCodeIn
 				Left Join @exAgentList at on at.rAgentCodeIn = iou.wAgentCodeIn and at.rCompNo = iou.wCompNo 
 				LEFT JOIN dbo.eIOUNewCreditDayUpdateHistory eicduh ON iou.wRefNo = eicduh.wIOURefNo
+				LEFT JOIN dbo.mCompanyLineGrp mclg 
+				ON ag.wLineGrp = mclg.wLineGrp
+				AND mclg.wExpireYearMth = ''
+				AND mclg.wHaveCounter = 1
+				AND mclg.wCompNo = iou.wCompNo
+				AND mclg.wCageCodeIn = iou.wCageCodeIn
+				AND mclg.wLineGrp != ''
 			where  
 				iou.wType In ('F','Y')
 				--And (@pCompNo = '' or (@pCompNo != '' And c.wCompNo is not null))
@@ -410,6 +424,7 @@ BEGIN
 		
 				AND 
 						(@pRollSource = '' OR iou.wRollSource = @pRollSource)
+				AND		mclg.RowID IS NULL
 
 	END
 
@@ -438,6 +453,13 @@ BEGIN
 				Left Join @exAgentList at on at.rAgentCodeIn = iou.wAgentCodeIn and at.rCompNo = iou.wCompNo 
 				INNER JOIN @taCompList c ON iou.wCompNo = c.wCompNo
 				INNER JOIN @sCageList ca On iou.wCageCodeIn = ca.wCageCodeIn
+				LEFT JOIN dbo.mCompanyLineGrp mclg 
+				ON ag.wLineGrp = mclg.wLineGrp
+				AND mclg.wExpireYearMth = ''
+				AND mclg.wHaveCounter = 1
+				AND mclg.wCompNo = iou.wCompNo
+				AND mclg.wCageCodeIn = iou.wCageCodeIn
+				AND mclg.wLineGrp != ''
 			where  --(@pCompNo = '' or iou.wCompNo in (select wCompNo from @taCompList))
 				--AND (@pCageCodeIn = '' OR iou.wCageCodeIn in (SELECT wCageCodeIn FROM @sCageList))
 				--and		(@pAgentCodeIn = '' or 
@@ -460,6 +482,7 @@ BEGIN
 		
 				AND 
 						(@pRollSource = '' OR iou.wRollSource = @pRollSource) 
+				AND		mclg.RowID IS NULL
 				--and		((@pLineGrp = '' and iou.wAgentCodeIn not in (select rAgentCodeIn from @exAgentList))
 				--		or a.wLineGrp = @pLineGrp)
 				group by iou.wAgentCodeIn, iou.wCurrCode
@@ -475,6 +498,13 @@ BEGIN
 				Left Join @exAgentList at on at.rAgentCodeIn = iou.wAgentCodeIn and at.rCompNo = iou.wCompNo
 				INNER JOIN @taCompList c ON c.wCompNo = iou.wCompNo
 				INNER JOIN @sCageList ca On ca.wCageCodeIn = iou.wCageCodeIn
+				LEFT JOIN dbo.mCompanyLineGrp mclg 
+				ON ag.wLineGrp = mclg.wLineGrp
+				AND mclg.wExpireYearMth = ''
+				AND mclg.wHaveCounter = 1
+				AND mclg.wCompNo = iou.wCompNo
+				AND mclg.wCageCodeIn = iou.wCageCodeIn
+				AND mclg.wLineGrp != ''
 			where  
 				iou.wType In ('F','Y')
 				--And (@pCompNo = '' or iou.wCompNo in (select wCompNo from @taCompList))
@@ -501,6 +531,7 @@ BEGIN
 						  )
 				AND 
 						(@pRollSource = '' OR iou.wRollSource = @pRollSource)
+				AND		mclg.RowID IS NULL
 				group by iou.wAgentCodeIn, iou.wCurrCode
 
 			 )
@@ -714,6 +745,7 @@ BEGIN
 
 	EXEC sys.sp_xml_removedocument @sDocHandle
 END
+
 
 
 

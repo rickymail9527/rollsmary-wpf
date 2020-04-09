@@ -26,62 +26,62 @@ BEGIN
 			AND ma.wAgentCodeIn = @pAgentCodeIn
 		)
 		SELECT ISNULL(ami.RowID, 0) AS RowID , 
-			ISNULL(ami.RefRID, 0) AS wRefRID ,
+			ISNULL(ami.wRefRID, 0) AS wRefRID ,
 			ma.wAgentCodeIn,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.CName ELSE ma.wCName END) AS wCName,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.EName ELSE ma.wEName END) AS wEName,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.NickName ELSE ma.wNickName END) AS wNickName,
-			ami.Feature AS wFeature,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.Sex ELSE ma.wSex END) AS wSex,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.BirthDate ELSE ma.wBirthDate END) AS wBirthDate,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.AgentType ELSE ma.wAgentType END) AS wAgentType,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.AccountType ELSE ma.wAccountType END) AS wAccountType,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.Nationality ELSE ma.wNationality END) AS wNationality,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.IDType ELSE ma.wIDType END) AS wIDType,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.IDNo ELSE ma.wIDNo END) AS wIDNo,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.PassptExpiry ELSE ma.wPassptExpiry END) AS wPassptExpiry,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.Lang1 ELSE ma.wLang1 END) AS wLang1,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.Email ELSE ma.wEmail END) AS wEmail,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.SMS_Remark ELSE ma.wSMS_Remark END) AS wSMS_Remark,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.QQ ELSE ma.wQQ END) AS wQQ,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.WeChat ELSE ma.wWeChat END) AS wWeChat,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.Whatsapp ELSE ma.wWhatsapp END) AS wWhatsapp,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.Line ELSE ma.wLine END) AS wLine,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.ProvinceCode ELSE mae.wProvinceCode END) AS wProvinceCode,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.CityCode ELSE mae.wCityCode END) AS wCityCode,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN ami.CountyCode ELSE mae.wCountyCode END) AS wCountyCode,
-			ami.Address AS wAddress,
-			ami.PostCode AS wPostCode,
-		    ami.AccountBook AS wAccountBook,
-			ami.AccountBookRemark AS wAccountBookRemark,
-			ami.Character AS wCharacter,
-			ami.AgentExperience AS wAgentExperience,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN cy5.wCName ELSE cy.wCName END) AS wNationalityName, 
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN cy6.wCName ELSE cy2.wCName END) AS wProvinceCName, 
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN cy7.wCName ELSE cy3.wCName END) AS wCityCName, 
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN cy8.wCName ELSE cy4.wCName END) AS wCountyCName, 
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN lang2.wCName ELSE lang.wCName END) AS wLangName,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN eam.DeptRid ELSE caf.wDeptRid END) AS wDeptRid,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN eam.TeamRid ELSE caf.wTeamRid END) AS wTeamRid,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' AND @pIsNew = 'N' THEN eam.FollowBy ELSE caf.wUsrRid END) AS wFollowBy,
-			eam.FollowDt AS wFollowDt,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wCName ELSE ma.wCName END) AS wCName,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wEName ELSE ma.wEName END) AS wEName,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wNickName ELSE ma.wNickName END) AS wNickName,
+			ami.wFeature,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wSex ELSE ma.wSex END) AS wSex,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wBirthDate ELSE ma.wBirthDate END) AS wBirthDate,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wAgentType ELSE ma.wAgentType END) AS wAgentType,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wAccountType ELSE ma.wAccountType END) AS wAccountType,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wNationality ELSE ma.wNationality END) AS wNationality,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wIDType ELSE ma.wIDType END) AS wIDType,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wIDNo ELSE ma.wIDNo END) AS wIDNo,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wPassptExpiry ELSE ma.wPassptExpiry END) AS wPassptExpiry,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wLang1 ELSE ma.wLang1 END) AS wLang1,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wEmail ELSE ma.wEmail END) AS wEmail,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wSMS_Remark ELSE ma.wSMS_Remark END) AS wSMS_Remark,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wQQ ELSE ma.wQQ END) AS wQQ,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wWeChat ELSE ma.wWeChat END) AS wWeChat,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wWhatsapp ELSE ma.wWhatsapp END) AS wWhatsapp,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wLine ELSE ma.wLine END) AS wLine,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wProvinceCode ELSE mae.wProvinceCode END) AS wProvinceCode,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wCityCode ELSE mae.wCityCode END) AS wCityCode,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN ami.wCountyCode ELSE mae.wCountyCode END) AS wCountyCode,
+			ami.wAddress,
+			ami.wPostCode,
+		    ami.wAccountBook,
+			ami.wAccountBookRemark,
+			ami.wCharacter,
+			ami.wAgentExperience,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN cy5.wCName ELSE cy.wCName END) AS wNationalityName, 
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN cy6.wCName ELSE cy2.wCName END) AS wProvinceCName, 
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN cy7.wCName ELSE cy3.wCName END) AS wCityCName, 
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN cy8.wCName ELSE cy4.wCName END) AS wCountyCName, 
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN lang2.wCName ELSE lang.wCName END) AS wLangName,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN eam.wDeptRid ELSE caf.wDeptRid END) AS wDeptRid,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN eam.wTeamRid ELSE caf.wTeamRid END) AS wTeamRid,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' AND @pIsNew = 'N' THEN eam.wFollowBy ELSE caf.wUsrRid END) AS wFollowBy,
+			eam.wFollowDt,
 			caf.wRole,
-			ami.LoyaltyRating AS wLoyaltyRating,
-			ami.FundSourceRemark AS wFundSourceRemark
+			ami.wLoyaltyRating,
+			ami.wFundSourceRemark
 		FROM dbo.mAgent ma
-		LEFT JOIN SUNERP.dbo.AgentMD eam ON eam.AgentCodeIn = ma.wAgentCodeIn AND (@pRefRID IS NULL OR eam.RowID = @pRefRID)
-		LEFT JOIN SUNERP.dbo.AgentMDInfo ami ON ma.wAgentCodeIn = ami.AgentCodeIn AND ami.RefRID = eam.RowID
+		LEFT JOIN dbo.eAgentMD eam ON eam.wAgentCodeIn = ma.wAgentCodeIn AND (@pRefRID IS NULL OR eam.RowID = @pRefRID)
+		LEFT JOIN dbo.eAgentMDInfo ami ON ma.wAgentCodeIn = ami.wAgentCodeIn AND ami.wRefRID = eam.RowID
 		LEFT JOIN dbo.mAgentExt mae ON mae.wAgentCodeIn = ma.wAgentCodeIn
 		LEFT JOIN dbo.mCountry cy ON cy.wCountryCode = ma.wNationality
 		LEFT JOIN dbo.mCountryDtl cy2 ON cy2.wCountryDtlCode = mae.wProvinceCode AND cy2.wLevel = 1
 		LEFT JOIN dbo.mCountryDtl cy3 ON cy3.wCountryDtlCode = mae.wCityCode AND cy3.wLevel = 2
 		LEFT JOIN dbo.mCountryDtl cy4 ON cy4.wCountryDtlCode = mae.wCountyCode AND cy4.wLevel = 3
-		LEFT JOIN dbo.mCountry cy5 ON cy5.wCountryCode = ami.Nationality AND ISNULL(ami.Nationality,'') <> ''
-		LEFT JOIN dbo.mCountryDtl cy6 ON cy6.wCountryDtlCode = ami.ProvinceCode AND cy6.wLevel = 1 AND ISNULL(ami.ProvinceCode,'') <> ''
-		LEFT JOIN dbo.mCountryDtl cy7 ON cy7.wCountryDtlCode = ami.CityCode AND cy7.wLevel = 2 AND ISNULL(ami.CityCode,'') <> ''
-		LEFT JOIN dbo.mCountryDtl cy8 ON cy8.wCountryDtlCode = ami.CountyCode AND cy8.wLevel = 3 AND ISNULL(ami.CountyCode,'') <> ''
+		LEFT JOIN dbo.mCountry cy5 ON cy5.wCountryCode = ami.wNationality AND ISNULL(ami.wNationality,'') <> ''
+		LEFT JOIN dbo.mCountryDtl cy6 ON cy6.wCountryDtlCode = ami.wProvinceCode AND cy6.wLevel = 1 AND ISNULL(ami.wProvinceCode,'') <> ''
+		LEFT JOIN dbo.mCountryDtl cy7 ON cy7.wCountryDtlCode = ami.wCityCode AND cy7.wLevel = 2 AND ISNULL(ami.wCityCode,'') <> ''
+		LEFT JOIN dbo.mCountryDtl cy8 ON cy8.wCountryDtlCode = ami.wCountyCode AND cy8.wLevel = 3 AND ISNULL(ami.wCountyCode,'') <> ''
 		LEFT JOIN dbo.mAgentLang lang ON lang.wLangCode = ma.wLang1
-		LEFT JOIN dbo.mAgentLang lang2 ON lang2.wLangCode = ami.Lang1 AND ISNULL(ami.Lang1,'') <> ''
+		LEFT JOIN dbo.mAgentLang lang2 ON lang2.wLangCode = ami.wLang1 AND ISNULL(ami.wLang1,'') <> ''
 		LEFT JOIN cteAgentFollow caf ON ma.wAgentCodeIn = caf.wAgentCodeIn
 		WHERE 
 		(ma.wAgentCodeIn = @pAgentCodeIn) --AND eam.RowID = @pRefRID AND ami.wRefRID = @pRefRID
@@ -89,64 +89,64 @@ BEGIN
 	ELSE
 	BEGIN
 		SELECT ISNULL(ami.RowID, 0) AS RowID , 
-			ISNULL(ami.RefRID, 0) AS wRefRID ,
+			ISNULL(ami.wRefRID, 0) AS wRefRID ,
 			ma.wAgentCodeIn,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.CName ELSE ma.wCName END) AS wCName,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.EName ELSE ma.wEName END) AS wEName,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.NickName ELSE ma.wNickName END) AS wNickName,
-			ami.Feature AS wFeature,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.Sex ELSE ma.wSex END) AS wSex,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.BirthDate ELSE ma.wBirthDate END) AS wBirthDate,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.AgentType ELSE ma.wAgentType END) AS wAgentType,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.AccountType ELSE ma.wAccountType END) AS wAccountType,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.Nationality ELSE ma.wNationality END) AS wNationality,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.IDType ELSE ma.wIDType END) AS wIDType,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.IDNo ELSE ma.wIDNo END) AS wIDNo,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.PassptExpiry ELSE ma.wPassptExpiry END) AS wPassptExpiry,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.Lang1 ELSE ma.wLang1 END) AS wLang1,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.Email ELSE ma.wEmail END) AS wEmail,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.SMS_Remark ELSE ma.wSMS_Remark END) AS wSMS_Remark,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.QQ ELSE ma.wQQ END) AS wQQ,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.WeChat ELSE ma.wWeChat END) AS wWeChat,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.Whatsapp ELSE ma.wWhatsapp END) AS wWhatsapp,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.Line ELSE ma.wLine END) AS wLine,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.ProvinceCode ELSE mae.wProvinceCode END) AS wProvinceCode,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.CityCode ELSE mae.wCityCode END) AS wCityCode,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN ami.CountyCode ELSE mae.wCountyCode END) AS wCountyCode,
-			ami.Address AS wAddress,
-			ami.PostCode AS wPostCode,
-		    ami.AccountBook AS wAccountBook,
-			ami.AccountBookRemark AS wAccountBookRemark,
-			ami.Character AS wCharacter,
-			ami.AgentExperience AS wAgentExperience,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN cy5.wCName ELSE cy.wCName END) AS wNationalityName, 
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN cy6.wCName ELSE cy2.wCName END) AS wProvinceCName, 
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN cy7.wCName ELSE cy3.wCName END) AS wCityCName, 
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN cy8.wCName ELSE cy4.wCName END) AS wCountyCName, 
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN lang2.wCName ELSE lang.wCName END) AS wLangName,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN eam.DeptRid ELSE 0 END) AS wDeptRid,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN eam.TeamRid ELSE 0 END) AS wTeamRid,
-			(CASE WHEN ISNULL(eam.RecStatus,'') = '' OR ISNULL(eam.AgentCodeIn,'') = '' THEN eam.FollowBy ELSE 0 END) AS wFollowBy,
-			eam.FollowDt AS wFollowDt,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wCName ELSE ma.wCName END) AS wCName,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wEName ELSE ma.wEName END) AS wEName,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wNickName ELSE ma.wNickName END) AS wNickName,
+			ami.wFeature,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wSex ELSE ma.wSex END) AS wSex,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wBirthDate ELSE ma.wBirthDate END) AS wBirthDate,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wAgentType ELSE ma.wAgentType END) AS wAgentType,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wAccountType ELSE ma.wAccountType END) AS wAccountType,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wNationality ELSE ma.wNationality END) AS wNationality,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wIDType ELSE ma.wIDType END) AS wIDType,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wIDNo ELSE ma.wIDNo END) AS wIDNo,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wPassptExpiry ELSE ma.wPassptExpiry END) AS wPassptExpiry,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wLang1 ELSE ma.wLang1 END) AS wLang1,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wEmail ELSE ma.wEmail END) AS wEmail,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wSMS_Remark ELSE ma.wSMS_Remark END) AS wSMS_Remark,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wQQ ELSE ma.wQQ END) AS wQQ,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wWeChat ELSE ma.wWeChat END) AS wWeChat,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wWhatsapp ELSE ma.wWhatsapp END) AS wWhatsapp,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wLine ELSE ma.wLine END) AS wLine,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wProvinceCode ELSE mae.wProvinceCode END) AS wProvinceCode,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wCityCode ELSE mae.wCityCode END) AS wCityCode,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN ami.wCountyCode ELSE mae.wCountyCode END) AS wCountyCode,
+			ami.wAddress,
+			ami.wPostCode,
+		    ami.wAccountBook,
+			ami.wAccountBookRemark,
+			ami.wCharacter,
+			ami.wAgentExperience,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN cy5.wCName ELSE cy.wCName END) AS wNationalityName, 
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN cy6.wCName ELSE cy2.wCName END) AS wProvinceCName, 
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN cy7.wCName ELSE cy3.wCName END) AS wCityCName, 
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN cy8.wCName ELSE cy4.wCName END) AS wCountyCName, 
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN lang2.wCName ELSE lang.wCName END) AS wLangName,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN eam.wDeptRid ELSE 0 END) AS wDeptRid,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN eam.wTeamRid ELSE 0 END) AS wTeamRid,
+			(CASE WHEN ISNULL(eam.wStatus,'') = '' OR ISNULL(eam.wAgentCodeIn,'') = '' THEN eam.wFollowBy ELSE 0 END) AS wFollowBy,
+			eam.wFollowDt,
 			'' as wRole,
-			ami.LoyaltyRating AS wLoyaltyRating,
-			ami.FundSourceRemark AS wFundSourceRemark
-		FROM SUNERP.dbo.AgentMD eam
-		LEFT JOIN dbo.mAgent ma ON eam.AgentCodeIn = ma.wAgentCodeIn AND (@pRefRID IS NULL OR eam.RowID = @pRefRID)
-		LEFT JOIN SUNERP.dbo.AgentMDInfo ami ON ami.RefRID = eam.RowID
+			ami.wLoyaltyRating,
+			ami.wFundSourceRemark
+		FROM dbo.eAgentMD eam
+		LEFT JOIN dbo.mAgent ma ON eam.wAgentCodeIn = ma.wAgentCodeIn AND (@pRefRID IS NULL OR eam.RowID = @pRefRID)
+		LEFT JOIN dbo.eAgentMDInfo ami ON ami.wRefRID = eam.RowID
 		LEFT JOIN dbo.mAgentExt mae ON mae.wAgentCodeIn = ma.wAgentCodeIn
 		LEFT JOIN dbo.mCountry cy ON cy.wCountryCode = ma.wNationality
 		LEFT JOIN dbo.mCountryDtl cy2 ON cy2.wCountryDtlCode = mae.wProvinceCode AND cy2.wLevel = 1
 		LEFT JOIN dbo.mCountryDtl cy3 ON cy3.wCountryDtlCode = mae.wCityCode AND cy3.wLevel = 2
 		LEFT JOIN dbo.mCountryDtl cy4 ON cy4.wCountryDtlCode = mae.wCountyCode AND cy4.wLevel = 3
-		LEFT JOIN dbo.mCountry cy5 ON cy5.wCountryCode = ami.Nationality AND ISNULL(ami.Nationality,'') <> ''
-		LEFT JOIN dbo.mCountryDtl cy6 ON cy6.wCountryDtlCode = ami.ProvinceCode AND cy6.wLevel = 1 AND ISNULL(ami.ProvinceCode,'') <> ''
-		LEFT JOIN dbo.mCountryDtl cy7 ON cy7.wCountryDtlCode = ami.CityCode AND cy7.wLevel = 2 AND ISNULL(ami.CityCode,'') <> ''
-		LEFT JOIN dbo.mCountryDtl cy8 ON cy8.wCountryDtlCode = ami.CountyCode AND cy8.wLevel = 3 AND ISNULL(ami.CountyCode,'') <> ''
+		LEFT JOIN dbo.mCountry cy5 ON cy5.wCountryCode = ami.wNationality AND ISNULL(ami.wNationality,'') <> ''
+		LEFT JOIN dbo.mCountryDtl cy6 ON cy6.wCountryDtlCode = ami.wProvinceCode AND cy6.wLevel = 1 AND ISNULL(ami.wProvinceCode,'') <> ''
+		LEFT JOIN dbo.mCountryDtl cy7 ON cy7.wCountryDtlCode = ami.wCityCode AND cy7.wLevel = 2 AND ISNULL(ami.wCityCode,'') <> ''
+		LEFT JOIN dbo.mCountryDtl cy8 ON cy8.wCountryDtlCode = ami.wCountyCode AND cy8.wLevel = 3 AND ISNULL(ami.wCountyCode,'') <> ''
 		LEFT JOIN dbo.mAgentLang lang ON lang.wLangCode = ma.wLang1
-		LEFT JOIN dbo.mAgentLang lang2 ON lang2.wLangCode = ami.Lang1 AND ISNULL(ami.Lang1,'') <> ''
+		LEFT JOIN dbo.mAgentLang lang2 ON lang2.wLangCode = ami.wLang1 AND ISNULL(ami.wLang1,'') <> ''
 		WHERE 
-		(eam.IDNo = @pIDNo)
+		(eam.wIDNo = @pIDNo)
 	END
 
 END

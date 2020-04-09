@@ -6,9 +6,7 @@ CREATE TABLE [dbo].[UsrSMSGroupSet]
 [CustomerRID] [bigint] NULL,
 [OutputType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[UsrSMSGroupSet] ADD CONSTRAINT [PK__UsrSMSGroupSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'SMS | UO | SC', 'SCHEMA', N'dbo', 'TABLE', N'UsrSMSGroupSet', 'COLUMN', N'OutputType'
+ALTER TABLE [dbo].[UsrSMSGroupSet] ADD CONSTRAINT [PK__UsrSMSGroupSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

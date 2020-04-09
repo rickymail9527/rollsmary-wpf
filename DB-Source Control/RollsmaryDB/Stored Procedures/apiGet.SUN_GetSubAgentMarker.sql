@@ -212,7 +212,7 @@ BEGIN
 		INNER JOIN #subAgentCodeIn al 
 			ON e.wAgentCodeIn = al.wAgentCodeIn		
 		WHERE
-        	wTranType IN ('SO','IO','CIO','PO')
+        	wTranType IN ('SO','IO','CIO')
 		AND
         	e.wStatus = 'O'
 		AND
@@ -452,6 +452,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sRtnIOUList') IS NOT NULL
 		DROP TABLE #sRtnIOUList
 END
-
 
 GO

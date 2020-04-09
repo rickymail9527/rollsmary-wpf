@@ -27,10 +27,8 @@ BEGIN
 		ON ert.wTranNo = ertd.wTranNo
 	INNER JOIN dbo.eRollTranDtlRatio ertdr
 		ON ertdr.wReferRID = ertd.RowID
-	LEFT JOIN dbo.eRollTranDtlIOU rtdi 
-	    ON ertd.RowID = rtdi.wReferRID
 	LEFT JOIN dbo.eIOUTran eit
-		ON eit.wRefNo = rtdi.wIOURefNo
+		ON eit.wRefNo = ertd.wIOURefNo
 	--INNER JOIN dbo.eCustWinLossTran ecwlt
 	--	ON ecwlt.wRollTranNo = ertd.wTranNo
 	WHERE ertd.wTranNo = @pTranNo

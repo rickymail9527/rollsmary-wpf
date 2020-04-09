@@ -90,5 +90,3 @@ END
 GO
 ALTER TABLE [dbo].[TelebetCreditTran] ADD CONSTRAINT [PK_TelebetCreditTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'ms_description', N'貴賓房玩法, 信貸額流水記錄', 'SCHEMA', N'dbo', 'TABLE', N'TelebetCreditTran', NULL, NULL
-GO

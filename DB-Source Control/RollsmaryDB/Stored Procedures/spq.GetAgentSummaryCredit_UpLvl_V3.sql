@@ -3345,7 +3345,7 @@ BEGIN
 				-- 介面顯示已簽額為已扣減 本人凍M 數
 				-- 需要再扣下線互凍之凍M
 			
-				,cd.wRealOutstanding_CAP		- cd.wIOUFreezeAmt_CAP			- cd.wOtherIOUFreezeAmt_CAP
+				,CASE WHEN cd.wRealOutstanding_CAP		- cd.wIOUFreezeAmt_CAP			- cd.wOtherIOUFreezeAmt_CAP < 0 THEN 0 ELSE cd.wRealOutstanding_CAP		- cd.wIOUFreezeAmt_CAP			- cd.wOtherIOUFreezeAmt_CAP END 
 				,cd.wRealOutstanding_MTH		- cd.wIOUFreezeAmt_MTH			- cd.wOtherIOUFreezeAmt_MTH
 				,cd.wRealOutstanding_MASTER		- cd.wIOUFreezeAmt_MASTER		- cd.wOtherIOUFreezeAmt_MASTER
 				,cd.wRealOutstanding_CREDIT		- cd.wIOUFreezeAmt_CREDIT		- cd.wOtherIOUFreezeAmt_CREDIT 
@@ -3355,7 +3355,7 @@ BEGIN
 				,cd.wRealOutstanding_Y			- cd.wIOUFreezeAmt_Y			- cd.wOtherIOUFreezeAmt_Y
 				,cd.wRealOutstanding_F			- cd.wIOUFreezeAmt_F			- cd.wOtherIOUFreezeAmt_F
 				,cd.wRealOutstanding_POKER		- cd.wIOUFreezeAmt_POKER		- cd.wOtherIOUFreezeAmt_POKER
-				,cd.wRealOutstanding_CAP_N		- cd.wIOUFreezeAmt_CAP_N 		- cd.wOtherIOUFreezeAmt_CAP_N 
+				,CASE WHEN cd.wRealOutstanding_CAP_N		- cd.wIOUFreezeAmt_CAP_N 		- cd.wOtherIOUFreezeAmt_CAP_N < 0 THEN 0 ELSE cd.wRealOutstanding_CAP_N		- cd.wIOUFreezeAmt_CAP_N 		- cd.wOtherIOUFreezeAmt_CAP_N END 
 				,cd.wRealOutstanding_MTH_N		- cd.wIOUFreezeAmt_MTH_N		- cd.wOtherIOUFreezeAmt_MTH_N
 				,cd.wRealOutstanding_MASTER_N	- cd.wIOUFreezeAmt_MASTER_N		- cd.wOtherIOUFreezeAmt_MASTER_N
 				,cd.wRealOutstanding_CREDIT_N	- cd.wIOUFreezeAmt_CREDIT_N		- cd.wOtherIOUFreezeAmt_CREDIT_N
@@ -3365,7 +3365,7 @@ BEGIN
 				,cd.wRealOutstanding_Y_N		- cd.wIOUFreezeAmt_Y_N			- cd.wOtherIOUFreezeAmt_Y_N
 				,cd.wRealOutstanding_F_N		- cd.wIOUFreezeAmt_F_N			- cd.wOtherIOUFreezeAmt_F_N
 				,cd.wRealOutstanding_POKER_N	- cd.wIOUFreezeAmt_POKER_N		- cd.wOtherIOUFreezeAmt_POKER_N
-				,cd.wRealOutstanding_CAP_OD		- cd.wIOUFreezeAmt_CAP_OD		- cd.wOtherIOUFreezeAmt_CAP_OD
+				,CASE WHEN cd.wRealOutstanding_CAP_OD		- cd.wIOUFreezeAmt_CAP_OD		- cd.wOtherIOUFreezeAmt_CAP_OD < 0 THEN 0 ELSE cd.wRealOutstanding_CAP_OD		- cd.wIOUFreezeAmt_CAP_OD		- cd.wOtherIOUFreezeAmt_CAP_OD  END 
 				,cd.wRealOutstanding_MTH_OD		- cd.wIOUFreezeAmt_MTH_OD		- cd.wOtherIOUFreezeAmt_MTH_OD
 				,cd.wRealOutstanding_MASTER_OD	- cd.wIOUFreezeAmt_MASTER_OD	- cd.wOtherIOUFreezeAmt_MASTER_OD
 				,cd.wRealOutstanding_CREDIT_OD	- cd.wIOUFreezeAmt_CREDIT_OD	- cd.wOtherIOUFreezeAmt_CREDIT_OD 

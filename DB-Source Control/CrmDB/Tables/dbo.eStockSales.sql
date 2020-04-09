@@ -37,7 +37,3 @@ CREATE TABLE [dbo].[eStockSales]
 GO
 ALTER TABLE [dbo].[eStockSales] ADD CONSTRAINT [PK_eStockSales] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'', 'SCHEMA', N'dbo', 'TABLE', N'eStockSales', 'COLUMN', N'RowID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'總成本', 'SCHEMA', N'dbo', 'TABLE', N'eStockSales', 'COLUMN', N'wTotalCost'
-GO

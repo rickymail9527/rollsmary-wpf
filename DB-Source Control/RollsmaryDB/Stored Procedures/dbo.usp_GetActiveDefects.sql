@@ -30,5 +30,4 @@ END
 --                            details.Assignee = reader.GetString(3);                            
 --                            details.CurrentStatus = reader.GetString(4);  
 
-
 GO

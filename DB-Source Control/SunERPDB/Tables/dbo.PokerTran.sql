@@ -7,7 +7,6 @@ CREATE TABLE [dbo].[PokerTran]
 [CompetitionRID] [varchar] (36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CompNo] [int] NOT NULL,
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[TableType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerTran_TableType] DEFAULT (''),
 [TableRID] [bigint] NOT NULL,
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [PokerDate] [date] NOT NULL,
@@ -28,7 +27,7 @@ CREATE TABLE [dbo].[PokerTran]
 [CrtTimestamp] [datetime2] NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL,
-[OwnerAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PokerTran_OwnerAgentCodeIn] DEFAULT ('')
+[TableType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerTran_TableType] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -104,9 +103,9 @@ END
 GO
 ALTER TABLE [dbo].[PokerTran] ADD CONSTRAINT [PK_PokerTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PokerTran_idx01] ON [dbo].[PokerTran] ([GameType], [PokerDate], [RecStatus], [RecStage]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PokerTran_idx01] ON [dbo].[PokerTran] ([GameType], [PokerDate], [RecStatus], [RecStage]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PokerTran_idx02] ON [dbo].[PokerTran] ([PokaiAppRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PokerTran_idx02] ON [dbo].[PokerTran] ([PokaiAppRID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PokerTran_idx03] ON [dbo].[PokerTran] ([RowID], [GameType], [CompNo], [PokerDate], [StartDT], [EndDT], [RecStatus], [RecStage]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PokerTran_idx03] ON [dbo].[PokerTran] ([RowID], [GameType], [CompNo], [PokerDate], [StartDT], [EndDT], [RecStatus], [RecStage]) ON [OLTP_DFG]
 GO

@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE  [spq].[GetVLineChipDepositSummary]
 (
-	-- exec [spq].[GetVLineChipDepositSummary] 1000, 1
+	-- exec [spq].[GetVLineChipDepositSummary] 10, 1
 	@pPageSize			AS int = 0,
 	@pPageNo			AS int = 1
 )
@@ -27,8 +27,8 @@ BEGIN
 		a.wAgentCode_Old as wAgentCode, 
         c.wCompNo,
 		ab.wCurrCode,
-     	wChipBBalanceHKD = ISNULL(ab.wStoreCashChip  * ISNULL(cp.wFxRate, 1), 0),
-		wChipIBalanceHKD = ISNULL(ab.wStoreChip * ISNULL(cp.wFxRate, 1), 0),
+     	wChipBBalanceHKD = ISNULL(CAST(ab.wStoreCashChip  * ISNULL(cp.wFxRate, 1) AS NUMERIC(18, 4)), 0),
+		wChipIBalanceHKD = ISNULL(CAST(ab.wStoreChip * ISNULL(cp.wFxRate, 1) AS NUMERIC(18, 4)), 0),
      	wChipBBalance = ISNULL(ab.wStoreCashChip, 0),
 		wChipIBalance = ISNULL(ab.wStoreChip, 0)
 		FROM 
@@ -38,7 +38,7 @@ BEGIN
         LEFT JOIN
         	dbo.mAgentBal ab WITH (NOLOCK) ON ab.wAgentCodeIn = a.wAgentCodeIn AND ab.wCompNo = c.wCompNo
 		LEFT JOIN 
-			dbo.fnGetCurrList('', 'HKD', '', '', '') AS cp ON ab.wCurrCode = cp.wToCurr
+			dbo.fnGetCurrList('', 'HKD', '', '', '') AS cp ON ab.wCurrCode = cp.wCurr
         WHERE
         	a.wLineGrp = 'V'
         AND

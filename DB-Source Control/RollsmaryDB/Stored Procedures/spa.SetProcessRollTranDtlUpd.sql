@@ -196,7 +196,6 @@ BEGIN
 			@pAgentCodeIn		= @dAgentCodeIn,
 			@pRun				= 1
 		*/
-
 		IF @pErrCode <> 0 RAISERROR (@pErrMsg, 16, 1);
 
 		--IF  EXISTS(Select 1 FROM  dbo.fnGetCompRollMode() WHERE wCompNo =  @dCompNo AND wCreateSettleSetWhenRoll='1') AND ISNULL(@sPlayType,'') != '' BEGIN

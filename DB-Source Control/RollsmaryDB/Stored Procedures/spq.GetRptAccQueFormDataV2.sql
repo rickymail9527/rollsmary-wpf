@@ -273,10 +273,10 @@ BEGIN
 		CASE WHEN PATINDEX('HIGHLYDISSATISFIED',	cqdl.wQuestion3_Value) > 0 THEN 'Y' ELSE 'N' END AS wQ3_HighlyDissatisfied,
 		cqdl.wQuestion3_OtherValue AS wQ3_OtherStr,
 
-		CASE WHEN CHARINDEX('DIGNITY',			cqdl.wQuestion4_Value) > 0 THEN 'Y' ELSE 'N' END AS wQ4_Dignity,
-		CASE WHEN CHARINDEX('DIVERSITY',	cqdl.wQuestion4_Value) > 0 THEN 'Y' ELSE 'N' END AS wQ4_Diversity,
-		CASE WHEN CHARINDEX('INNOVATION',		cqdl.wQuestion4_Value) > 0 THEN 'Y' ELSE 'N' END AS wQ4_Innovation,
-		CASE WHEN CHARINDEX('OTHERS',	cqdl.wQuestion4_Value) > 0 THEN 'Y' ELSE 'N' END AS wQ4_Others,
+		CASE WHEN PATINDEX('DIGNITY',			cqdl.wQuestion4_Value) > 0 THEN 'Y' ELSE 'N' END AS wQ4_Dignity,
+		CASE WHEN PATINDEX('DIVERSITY',	cqdl.wQuestion4_Value) > 0 THEN 'Y' ELSE 'N' END AS wQ4_Diversity,
+		CASE WHEN PATINDEX('INNOVATION',		cqdl.wQuestion4_Value) > 0 THEN 'Y' ELSE 'N' END AS wQ4_Innovation,
+		CASE WHEN PATINDEX('OTHERS',	cqdl.wQuestion4_Value) > 0 THEN 'Y' ELSE 'N' END AS wQ4_Others,
 		cqdl.wQuestion4_OtherValue AS wQ4_OtherStr,
 
 		CASE WHEN PATINDEX('YES',	cqdl.wQuestion5_Value) > 0 THEN 'Y' ELSE 'N' END AS wQ5_NoComment,

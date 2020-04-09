@@ -27,23 +27,21 @@ CREATE TABLE [dbo].[PitTranLog]
 [FromFollowBy] [bigint] NULL,
 [ToFollowBy] [bigint] NULL,
 [OperateType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[Remark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[SMSRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [FollowBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranLog_FollowBy] DEFAULT ((0)),
 [UpdBy] [bigint] NULL,
 [UpdDT] [datetime2] NULL,
 [StartDT] [datetime2] NULL,
 [EndDT] [datetime2] NULL,
 [PitStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranLog_PitStatus] DEFAULT ('A'),
-[CustNickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranLog_CustNickName] DEFAULT (''),
-[CapitalAmt] [numeric] (18, 4) NULL,
-[ChangeSeatType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+[Remark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[SMSRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE TRIGGER [dbo].[trePitTranLog] ON [dbo].[PitTranLog]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -109,6 +107,7 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+
 GO
 ALTER TABLE [dbo].[PitTranLog] ADD CONSTRAINT [PK_dbo.PitTranLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

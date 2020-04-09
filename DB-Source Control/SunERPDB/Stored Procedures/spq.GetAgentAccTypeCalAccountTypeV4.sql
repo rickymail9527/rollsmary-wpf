@@ -5,7 +5,7 @@ GO
 CREATE PROCEDURE [spq].[GetAgentAccTypeCalAccountTypeV4]
 (
 /*
-OP#35850  [新會籍] 需要把列表內戶口的數據填補(用於報表Call)
+OP#35850
 exec [spq].[GetAgentAccTypeCalAccountTypeV4] '1000057497','MANUAL_RECAL','Y',''
 */
 	@pAgentList NVARCHAR(max),
@@ -153,4 +153,6 @@ BEGIN
 
 
 END
+GO
+GRANT EXECUTE ON  [spq].[GetAgentAccTypeCalAccountTypeV4] TO [ITUserSU]
 GO

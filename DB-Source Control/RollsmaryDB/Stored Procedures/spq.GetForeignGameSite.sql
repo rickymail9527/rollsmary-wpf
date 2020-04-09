@@ -17,5 +17,4 @@ BEGIN
 	WHERE l2.wType = 'F_GAMESITE' AND (fg.RowID = @pRowId OR @pRowId = 0)
 	ORDER BY l2.wTitle;
 END
-
 GO

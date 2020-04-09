@@ -68,3 +68,5 @@ BEGIN
 END
 
 GO
+GRANT SELECT ON  [dbo].[fnGetCurrList] TO [acssupport]
+GO

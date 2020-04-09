@@ -3,6 +3,15 @@ GO
 SET ANSI_NULLS ON
 GO
 
+
+
+
+
+
+
+
+
+
 CREATE VIEW [mdRpt].[vwAgentBalRollingDay_MDV2]
 AS
 	/*
@@ -92,54 +101,6 @@ AS
 				ert.wShowType NOT IN ('E','BE')
 			GROUP BY
 				ertd.wTranNo,ertd.wAgentCodeIn,ertd.wCompNo,ertd.wDate,ertd.wCurrCode,ert.wShowType,ert.wTelbSessionID
-		UNION ALL
-            SELECT
-				ert.wAgentCodeIn,
-				ert.wCompNo,
-				ert.wDate,
-				ert.wCurrCode,
-				ert.wTranNo,
-				0 AS wRoll_C,
-				0 AS wRoll_CI,
-				0 AS wRoll_I,
-				0 AS wRoll_MI,
-				0 AS wRoll_S,
-
-				0 AS wRoll_C_HKD,
-				0 AS wRoll_CI_HKD,
-				0 AS wRoll_I_HKD,
-				0 AS wRoll_MI_HKD,
-				0 AS wRoll_S_HKD,
-				0 AS wRoll_Total,
-				0 AS wRoll_Total_HKD,
-				--
-				0 AS wRoll_Key_C,
-				0 AS wRoll_Key_CI,
-				0 AS wRoll_Key_I,
-				0 AS wRoll_Key_MI,
-				0 AS wRoll_Key_S,
-
-				0  AS wRoll_Key_C_HKD,
-				0 AS wRoll_Key_CI_HKD,
-				0 AS wRoll_Key_I_HKD,
-				0 AS wRoll_Key_MI_HKD,
-				0 AS wRoll_Key_S_HKD,
-				0 AS wRoll_Key_Total,
-				0 AS wRoll_Key_Total_HKD,
-				--
-				'' AS wYearMth,
-				(CASE WHEN ISNULL(ert.wTelbSessionID,0) <> 0 THEN 
-					(CASE WHEN ert.wShowType IN ('','BX') THEN 'T' ELSE 'BT' END) ELSE
-						(CASE WHEN ert.wShowType IN ('','BX') THEN 'A' ELSE 'B' END)	
-				END) AS wType
-			FROM dbo.eRollTran ert
-			left JOIN dbo.eRollTranDtl ertd ON ert.wTranNo = ertd.wTranNo
-			WHERE 
-				ert.wRolling = 0 AND ert.wRollingKey = 0 AND ert.wCustWinLoss <>0 AND ISNULL(ertd.RowID,0)=0 AND ert.wShowType NOT IN ('E','BE')
-			GROUP BY
-					ert.wTranNo,ert.wAgentCodeIn,ert.wCompNo,ert.wDate,ert.wCurrCode,ert.wShowType,ert.wTelbSessionID
-
-
 		--),ctePitTranCapitalAmt AS (
 		--	SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
 		--	FROM  SUNERP.mdRpt.vwPitTranCapital  ptc 

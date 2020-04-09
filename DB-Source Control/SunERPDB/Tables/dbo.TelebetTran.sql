@@ -16,11 +16,11 @@ CREATE TABLE [dbo].[TelebetTran]
 [AdmissionID] [bigint] NOT NULL CONSTRAINT [DF_TelebetTran_wSessionID] DEFAULT ((0)),
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_TelebetTran_wCurrCode] DEFAULT (''),
 [Ratio] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTran_wRatio] DEFAULT ((0)),
-[IsSCGunner] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_TelebetTran_IsSCGunner] DEFAULT ('N'),
 [SysStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_TelebetTran_wStatus] DEFAULT ('O'),
 [SysStage] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_TelebetTran_wSysStage] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL,
+[IsSCGunner] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_TelebetTran_IsSCGunner] DEFAULT ('N'),
 [UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_TelebetTran_UUID] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
@@ -98,17 +98,9 @@ END
 GO
 ALTER TABLE [dbo].[TelebetTran] ADD CONSTRAINT [PK_TelebetTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_TelebetTran02] ON [dbo].[TelebetTran] ([AdmissionID]) INCLUDE ([Ratio]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_TelebetTran02] ON [dbo].[TelebetTran] ([AdmissionID]) INCLUDE ([Ratio]) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_TelebetTran01] ON [dbo].[TelebetTran] ([AgentCodeIn], [CustomerRID], [AdmissionID], [CurrCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_TelebetTran01] ON [dbo].[TelebetTran] ([AgentCodeIn], [CustomerRID], [AdmissionID], [CurrCode]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_TelebetTran03] ON [dbo].[TelebetTran] ([SysStage], [UpdDT]) INCLUDE ([CompNo], [UpdBy]) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'ms_description', N'電投單記錄, 主要是給帳房的操作使用', 'SCHEMA', N'dbo', 'TABLE', N'TelebetTran', NULL, NULL
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'301 = "資金存入設定中" - 新數需要等待確認(只有V1玩法有)
-302 = "資金存入未確認" - 新數Rollsmary 已經確認,但SCM 未收到確認
-303 = "資金存入已確認" - 確認出點成功
-308 = "客人離場" - 客人已離場
-309 = "交易完成" - 交易完成', 'SCHEMA', N'dbo', 'TABLE', N'TelebetTran', 'COLUMN', N'SysStage'
 GO

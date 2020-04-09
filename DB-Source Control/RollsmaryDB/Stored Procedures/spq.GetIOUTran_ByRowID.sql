@@ -26,25 +26,6 @@ BEGIN
 	,@sIsIOUOverdue CHAR(1) --Y/N 過期的佣差直接show 0
 	,@sRefNo VARCHAR(15) --為了算佣差金額效率, 先取RefNo 出來;
 	,@sCurDate DATE = CONVERT(date, GETDATE()) --2018-09-05 加上Rolling過濾,只顯示本月的
-	,@sYearMth VARCHAR(6)
-	,@sAgentCodeIn VARCHAR(14)
-	,@sAgentListXML XML
-
-	CREATE TABLE #sRateList
-    (
-		wCompNo INT,
-		wCageCodeIn VARCHAR(14), 
-    	wRollTypeCode VARCHAR(10) ,
-		wPlayType VARCHAR(10) ,
-		wChipCode VARCHAR(10) ,
-		wCurrCode VARCHAR(3) ,
-		wAgentCodeIn VARCHAR(14) ,
-		wLvlAgentCodeIn VARCHAR(14) ,
-		wCommRate NUMERIC(18,6) DEFAULT 0,
-		wDiffRate NUMERIC(18,6) DEFAULT 0,
-		wDrinkRate NUMERIC(18,6) DEFAULT 0,
-		wIsRewards VARCHAR(1)
-    );
 
 	;With cteAllRollTran AS
 	(
@@ -56,14 +37,6 @@ BEGIN
 		Select RowID, wTranNo, wIOURefNo from arch.vwRollTranDtl WITH (nolock)
 		UNION ALL
 		Select RowID, wTranNo, wIOURefNo from dbo.eRollTranDtl WITH (nolock)
-	), 
-	  cteAllRollTranDtlWithIOURefNo AS
-	(
-	  SELECT DISTINCT 
-             rtd.wTranNo,
-             rtdi.wIOURefNo
-		from cteAllRollTranDtl rtd WITH (nolock)
-		Left JOIN eRollTranDtlIOU rtdi ON rtd.RowID = rtdi.wReferRID
 	), cteAllIOUBonus AS (
 	     SELECT
 		    eib.RowID, eib.wRollTranNo, eib.wDiffAmt, eib.wHoldAgentCodeIn, eib.wHoldDatetime, eib.wCompleteDatetime, eib.wCompleteYear, eib.wCompleteMonth,
@@ -84,14 +57,14 @@ BEGIN
 		SELECT iouB.* , iou.wAgentCodeIn 
 		FROM cteAllIOUTran AS iou 
 		INNER JOIN
-    		cteAllRollTranDtlWithIOURefNo rtd WITH (NOLOCK) ON iou.wRefNo = rtd.wIOURefNo
+    		cteAllRollTranDtl rtd WITH (NOLOCK) ON iou.wRefNo = rtd.wIOURefNo
 		INNER JOIN
     		cteAllIOUBonus iouB ON rtd.wTranNo = ioub.wRollTranNo
 		INNER JOIN
 			cteAllRollTran rt ON rt.wTranNo = rtd.wTranNo
 		WHERE 
 		((iou.RowID = @pRowID  AND @pRefNo = '') OR (@pRowID = 0 AND iou.wRefNo = @pRefNo AND @pRefNo <> ''))
-		AND iou.wTranType IN ('SO', 'IO', 'CIO','PO')
+		AND iou.wTranType IN ('SO', 'IO', 'CIO')
 		AND iouB.wStatus IN ('H','I','C')
 		AND ISNULL(rt.wShowType,'') in ('','BX','E')
 	)
@@ -116,11 +89,11 @@ BEGIN
 	FROM cteAllIOUTran iou
 	INNER JOIN cteAllIOUTran iouCS
 	ON iou.wRefNo = iouCS.wRefNo
-	AND iouCS.wTranType IN ('SO', 'IO', 'CIO','PO')
+	AND iouCS.wTranType IN ('SO', 'IO', 'CIO')
 	INNER JOIN cteAllCapitalTran cap
 	ON cap.wIOURid = iouCS.RowID
 	AND cap.wIOURefNo = iouCS.wRefNo
-	WHERE (iou.RowID = @pRowID  AND @pRefNo = '') OR (@pRowID = 0 AND iou.wRefNo = @pRefNo AND @pRefNo <> '' AND iou.wTranType IN ('SO', 'IO', 'CIO','PO'));
+	WHERE (iou.RowID = @pRowID  AND @pRefNo = '') OR (@pRowID = 0 AND iou.wRefNo = @pRefNo AND @pRefNo <> '' AND iou.wTranType IN ('SO', 'IO', 'CIO'));
 
 	/*2018-08-29 OP#21412 以下Code為算佣差金額*/
 	SET @sCutOffDate = CONVERT(date, GETDATE());
@@ -132,10 +105,9 @@ BEGIN
 	)
 	SELECT @sRefNo = iou.wRefNo,
 		   @sIOUCurDateTime = iou.wCurDateTime,
-		   @sIsIOUOverdue = CASE WHEN DATEADD(d, iou.wCreditDay-1, CONVERT(date, iou.wCurDateTime)) < @sCutOffDate  THEN 'Y' ELSE 'N' END,
-		   @sAgentCodeIn = iou.wAgentCodeIn		  
+		   @sIsIOUOverdue = CASE WHEN DATEADD(d, iou.wCreditDay-1, CONVERT(date, iou.wCurDateTime)) < @sCutOffDate  THEN 'Y' ELSE 'N' END		  
 		FROM cteAllIOUTran iou
-		WHERE (iou.RowID = @pRowID  AND @pRefNo = '') OR (@pRowID = 0 AND iou.wRefNo = @pRefNo AND @pRefNo <> '' AND iou.wTranType IN ('SO', 'IO', 'CIO','PO'));
+		WHERE (iou.RowID = @pRowID  AND @pRefNo = '') OR (@pRowID = 0 AND iou.wRefNo = @pRefNo AND @pRefNo <> '' AND iou.wTranType IN ('SO', 'IO', 'CIO'));
 
 	IF(@sRefNo <> '')
 	BEGIN
@@ -150,7 +122,7 @@ BEGIN
 		--2018-10-04 @sEndDateStr用于Check Agent 是否是股東的時間Filter(dbo.eCreditTran wCurDateTime<=@sEndDateStr), 算M特批佣金差額
 		DECLARE @sEndDateStr VARCHAR(8), @sDefaultMainCompNo INT = 95, @sDefaultMainCageCodeIn VARCHAR(14) = '9500000001'
 
-		SELECT @sEndDateStr= Convert(varchar(8), wEndDate, 112), @sYearMth = wYear + wMonth 
+		SELECT @sEndDateStr= Convert(varchar(8), wEndDate, 112) 
 			FROM dbo.mSettlePeriod 
 				WHERE wCompNo=@sDefaultMainCompNo AND wCageCodeIn = @sDefaultMainCageCodeIn And --wYear + wMonth = @pYearMth
 				@sCurDate BETWEEN wStartDate AND wEndDate --2018-10-04 原本月結的Logic用的是@pYearMth的, 現時是某張單的用了時間作Check, 參考了下面的cteCurYearMonth Rolling過濾
@@ -159,13 +131,7 @@ BEGIN
 		IF(@sIsDisableCheckStartDate = 'Y' OR @sIOUCurDateTime >= @sShiftStartDateTime) AND --UAT 測試(IS_DISABLE_IOURATEDIFF_CHECK_START_DATE='Y')或開單日期在8月31 第1更 之後
 			(@sIsIOUOverdue = 'N') --并且沒有過期 
 		BEGIN 
-			--2018-11-02 OP#22184, 特批佣金括免股東線(C,G,M,K)，改為XML去Get佣差
-			SELECT @sAgentListXML = (SELECT @sAgentCodeIn AS wAgentCodeIn
-									 FOR XML RAW('Record'), ROOT('DataSet'));
-		    INSERT INTO #sRateList (wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDiffRate, wDrinkRate, wIsRewards)
-		    EXEC [spq].[GetCommRateV2_ByAgentList] @sYearMth, @sAgentListXML
-		  
-		    ;WITH cteAllIOUTran AS (
+		  ;WITH cteAllIOUTran AS (
 			  SELECT wAgentCodeIn, wCompNo,wCageCodeIn,wCurrCode, wRefNo, RowID, wTranType, wCurDateTime,wCreditDay,wRollSource FROM dbo.eIOUTran WITH(NOLOCK) 
 			  UNION ALL
 			  SELECT wAgentCodeIn,wCompNo,wCageCodeIn,wCurrCode, wRefNo, RowID, wTranType,wCurDateTime,wCreditDay,wRollSource FROM arch.vwIOUTran WITH(NOLOCK) 
@@ -176,7 +142,7 @@ BEGIN
 						 wRollSource,
 					   wIsIOUOverdue = CASE WHEN DATEADD(d, iou.wCreditDay-1, CONVERT(date, iou.wCurDateTime)) < @sCutOffDate  THEN 'Y' ELSE 'N' END		  
 					FROM cteAllIOUTran iou
-					WHERE (iou.RowID = @pRowID  AND @pRefNo = '') OR (@pRowID = 0 AND iou.wRefNo = @pRefNo AND @pRefNo <> '' AND iou.wTranType IN ('SO', 'IO', 'CIO','PO'))
+					WHERE (iou.RowID = @pRowID  AND @pRefNo = '') OR (@pRowID = 0 AND iou.wRefNo = @pRefNo AND @pRefNo <> '' AND iou.wTranType IN ('SO', 'IO', 'CIO'))
 			),
 			cteCurYearMonth AS( --2018-09-05 加上Rolling過濾,只顯示本月的
 				SELECT wPeriodCodeIn,wStartDateTime,wEndDateTime,wCompNo,wCageCodeIn,wYear + wMonth AS wYearMth
@@ -204,11 +170,86 @@ BEGIN
 				AND 
 					rtdi.wRollTypeCode IN ('I','CI')
 				--INNER JOIN  dbo.eRollTranDtl rtd ON rtdi.wReferRID = rtd.RowID
-			),cteAllIOURateDiffGroup AS(
-				SELECT  srl.wCompNo,srl.wCageCodeIn,srl.wAgentCodeIn,srl.wCurrCode,srl.wRollTypeCode,srl.wPlayType,MAX(srl.wCommRate) AS wBasicRate,MAX(srl.wDiffRate) AS wIOURateDiff
-				FROM #sRateList srl
-				GROUP BY srl.wCompNo,srl.wCageCodeIn,srl.wAgentCodeIn,srl.wCurrCode,srl.wRollTypeCode,srl.wPlayType				
 			),
+			cteHasCapital AS( --2018-10-04 用于Check 股東, 算M特批佣金差額
+			 SELECT e.wAgentCodeIn AS wAgentCodeInCapital
+			   FROM dbo.eCreditTran e
+			   INNER JOIN (
+					  SELECT wAgentCodeIn,
+							 e.wCurrCode,
+							 max(wCurDateTime) AS wInputDateTime
+					  FROM dbo.eCreditTran e
+					  WHERE convert(VARCHAR(8), wCurDateTime, 112) <= @sEndDateStr
+					  GROUP BY wAgentCodeIn,
+							 e.wCurrCode
+					  ) c
+					  ON e.wAgentCodeIn = c.wAgentCodeIn
+							 AND e.wCurrCode = c.wCurrCode
+							 AND e.wCurDateTime = c.wInputDateTime
+			   WHERE (
+							 e.wCapitalAmt > 0
+							 OR e.wForeignCapitalAmt > 0
+							 )
+					  AND Convert(VARCHAR(8), e.wCurDateTime, 112) <= @sEndDateStr
+			   GROUP BY e.wAgentCodeIn
+			),
+			cteSettleItemSet --2018-09-06 IOURateDiff加上Group by , 因為有重復
+			AS (
+				SELECT 
+					esis.wCompNo,
+					esis.wCageCodeIn,
+					esis.wCurrCode,
+					esis.wRollTypeCode,
+					--2018-09-13 OP#21076->R#51786 佣金差LOGIC 修改
+					esis.wCommRate02+esis.wCommRate10 AS wShareCommRate,	--2018-10-04 股東compare佣差時用這個									
+					esis.wCommRate10   --2018-10-04 不是股東compare時佣差用這個
+				FROM dbo.eSettleItemSet esis
+				WHERE esis.wType = 'D'
+					AND esis.wExpireYearMth = ''
+					AND esis.wLineGrp = ''
+					AND esis.wRollTypeCode <> 'C'
+				GROUP BY esis.wCompNo,
+					esis.wCageCodeIn,
+					esis.wCurrCode,
+					esis.wRollTypeCode,
+					esis.wCommRate02+esis.wCommRate10,
+					esis.wCommRate10
+				),
+				cteAllIOURateDiff AS(
+				   SELECT 
+					esis.wCompNo,
+					esis.wCageCodeIn,
+					esis.wCurrCode,
+					esis.wRollTypeCode,
+					esis.wPlayType,
+					esis.wAgentCodeIn,
+					--2018-09-13 OP#21076->R#51786 佣金差LOGIC 修改
+					-- dbo.fnGetSettleItemSetBasicRate(esis.wAgentCodeIn,esis.wAgentCodeIn02,esis.wAgentCodeIn10,esis.wCommRate02,esis.wCommRate10,csis.wShareCommRate,csis.wCommRate10) AS wBasicRate,
+					-- dbo.fnGetSettleItemSetIOURateDiff(esis.wAgentCodeIn,esis.wAgentCodeIn02,esis.wAgentCodeIn10,esis.wCommRate02,esis.wCommRate10,csis.wShareCommRate,csis.wCommRate10) AS wIOURateDiff
+
+					--2018-10-02 如果AGENTCODEIN = AGENTCODEIN03 , 需要當做股東看, 所以對扣時LOGIC 都要看公司DEFAULT 的股東欄  并且要Agent自己的佣金要取wCommRate03
+					--2018-10-04 Logic 修改 1.不論任何AGENT, 果個AGENT只要有股本係我地公司,我地就用佢的佣金SETTING 同 公司DEFAULT (股東+代理)佣金設定 黎COMPARE,2.其他CASE 就用佢的佣金SETTING 同 公司DEFAULT (代理)佣金設定 黎COMPARE
+				    dbo.fnGetSettleItemSetBasicRateV2(esis.wAgentCodeIn,esis.wAgentCodeIn02,esis.wAgentCodeIn03,esis.wAgentCodeIn10,hcpt.wAgentCodeInCapital,esis.wCommRate02,esis.wCommRate03,esis.wCommRate10,ISNULL(csis.wShareCommRate,0),ISNULL(csis.wCommRate10,0)) AS wBasicRate,
+					dbo.fnGetSettleItemSetIOURateDiffV2(esis.wAgentCodeIn,esis.wAgentCodeIn02,esis.wAgentCodeIn03,esis.wAgentCodeIn10,hcpt.wAgentCodeInCapital,esis.wCommRate02,esis.wCommRate03,esis.wCommRate10,ISNULL(csis.wShareCommRate,0),ISNULL(csis.wCommRate10,0)) AS wIOURateDiff
+				FROM cteSettleItemSet csis
+				INNER JOIN dbo.eSettleItemSet esis
+					ON esis.wCompNo = csis.wCompNo
+						AND esis.wCageCodeIn = csis.wCageCodeIn
+						AND esis.wRollTypeCode = csis.wRollTypeCode
+						AND esis.wCurrCode = csis.wCurrCode
+				LEFT JOIN  cteHasCapital AS hcpt --2018-10-04 用于Check 股東, 算M特批佣金差額
+					 ON esis.wAgentCodeIn = hcpt.wAgentCodeInCapital
+				WHERE 
+					 esis.wExpireYearMth = ''
+					AND esis.wRollTypeCode <> 'C'
+					AND esis.wType = 'I'
+					AND esis.wStatus = 'C'
+				),
+				cteAllIOURateDiffGroup AS(
+				  SELECT  aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode,aird.wPlayType,MAX(aird.wBasicRate) AS wBasicRate,MAX(aird.wIOURateDiff) AS wIOURateDiff
+					FROM cteAllIOURateDiff aird
+					GROUP BY aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode,aird.wPlayType				
+				),
 			 cteIOURateDiffList AS(
 				SELECT 
 					esis.wCompNo,
@@ -267,8 +308,8 @@ BEGIN
 			iou.wConditionType, iou.wVoidRid, ISNULL(iou.wIsVoid, 'N') AS wIsVoid, iou.wCageTotal, iou.wGroupTotal, iou.wGroupAllTotal, iou.wSettleCompNo, iou.wSPIOURefNo, 
 			iou.wToken, iou.wCheckOutDateTime, aR.wAgentCode AS wAgentCodeRoll, aR.wAgentCode_Old AS wAgentCode_OldRoll, 
 			aR.wAgentCode_Src AS wAgentCode_SrcRoll, aR.wCName AS wAgentCNameRoll, m.wCName AS wCompCName, mc2.wShortName AS wCompShortName, 
-			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO','PO') THEN (iou.wAmount - iou.wTotSetAmt) ELSE (iouCS.wAmount - iouCS.wTotSetAmt) END AS wPendingAmount, 
-			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO','PO') THEN (iou.wAmountHKD - iou.wTotSetAmtHKD) ELSE (iouCS.wAmountHKD - iouCS.wTotSetAmtHKD) 
+			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO') THEN (iou.wAmount - iou.wTotSetAmt) ELSE (iouCS.wAmount - iouCS.wTotSetAmt) END AS wPendingAmount, 
+			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO') THEN (iou.wAmountHKD - iou.wTotSetAmtHKD) ELSE (iouCS.wAmountHKD - iouCS.wTotSetAmtHKD) 
 			END AS wPendingAmountHKD, a.wAgentCode, a.wAgentCode_Old, a.wAgentCode_Src, a.wCName AS wAgentCName, a.wEName AS wAgentEName, 
 			a.wAgentCode_Display, a.wUpLvlAgentCodeIn, a.wAllLevelAgentCodeIn, a.wLineGrp, a.wViewGrp, ag.wAgentCode AS wGuarantorCode, 
 			ag.wAgentCode_Old AS wGuarantorCode_Old, ag.wAgentCode_Src AS wGuarantorCode_Src, ag.wCName AS wGuarantorCName, ag.wEName AS wGuarantorEName, 
@@ -284,7 +325,7 @@ BEGIN
 			oa.wOARefNo, iou.wSourceCurrCode, iou.wSourceFxRate,
 			@sTotIOURateDiffAmount AS wTotIOURateDiffAmount
 	FROM	cteAllIOUTran AS iou LEFT OUTER JOIN
-			cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR','PR') AND iouCS.wTranType IN ('SO', 'IO', 'CIO','PO') AND iou.wRefNo = iouCS.wRefNo INNER JOIN
+			cteAllIOUTran AS iouCS ON iou.wTranType IN ('SR', 'IR', 'CIR') AND iouCS.wTranType IN ('SO', 'IO', 'CIO') AND iou.wRefNo = iouCS.wRefNo INNER JOIN
 			dbo.mAgent AS a WITH (NOLOCK) ON iou.wAgentCodeIn = a.wAgentCodeIn LEFT OUTER JOIN
 			dbo.mAgent AS ag WITH (NOLOCK) ON iou.wGuarantorCodeIn = ag.wAgentCodeIn LEFT OUTER JOIN
 			dbo.mAgent AS aR WITH (NOLOCK) ON iou.wAgentCodeInRoll = aR.wAgentCodeIn LEFT OUTER JOIN
@@ -298,14 +339,9 @@ BEGIN
 			dbo.eIOUTranOA oa WITH (NOLOCK) ON iou.RowID = oa.wIOURID
 
 
-	WHERE (iou.RowID = @pRowID  AND @pRefNo = '') OR (@pRowID = 0 AND iou.wRefNo = @pRefNo AND @pRefNo <> '' AND iou.wTranType IN ('SO', 'IO', 'CIO','PO'));
+	WHERE (iou.RowID = @pRowID  AND @pRefNo = '') OR (@pRowID = 0 AND iou.wRefNo = @pRefNo AND @pRefNo <> '' AND iou.wTranType IN ('SO', 'IO', 'CIO'));
 
-	IF OBJECT_ID('tempdb..#sRateList') IS NOT NULL
-		DROP TABLE #sRateList
 END
-
-
-
 
 
 GO

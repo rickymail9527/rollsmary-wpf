@@ -74,24 +74,24 @@ BEGIN
 		  fgcla.wCurrCodeAvailable
 	   FROM dbo.fnGetCurrList_All('', 'HKD', '', '') AS fgcla
     ),
-	--cteEasyBetSessionID AS(
- --       	SELECT ett.wSessionID 
-	--		FROM dbo.eTelebetTran ett
-	--		WHERE ett.wAgentCodeIn = @pAgentCodeIn
-	--),
+	cteEasyBetSessionID AS(
+        	SELECT ett.wSessionID 
+			FROM dbo.eTelebetTran ett
+			WHERE ett.wAgentCodeIn = @pAgentCodeIn
+	),
 	cteAllRollTran AS
 	(
 		Select vrt.RowID, vrt.wAgentCodeIn, vrt.wTranNo, vrt.wRollingKey, vrt.wCurrCode, vrt.wStatus from arch.vwRollTran vrt WITH (nolock)
-		--LEFT JOIN cteEasyBetSessionID cebs
-		--	ON cebs.wSessionID = vrt.wTelbSessionID
+		LEFT JOIN cteEasyBetSessionID cebs
+			ON cebs.wSessionID = vrt.wTelbSessionID
 		WHERE   vrt.wAgentCodeIn = @pAgentCodeIn
-			--AND cebs.wSessionID IS NULL
+			AND cebs.wSessionID IS NULL
 		UNION ALL
 		Select rt.RowID, rt.wAgentCodeIn, rt.wTranNo, rt.wRollingKey, rt.wCurrCode, rt.wStatus from dbo.eRollTran rt WITH (nolock)
-		--LEFT JOIN cteEasyBetSessionID cebs
-		--	ON cebs.wSessionID = rt.wTelbSessionID
+		LEFT JOIN cteEasyBetSessionID cebs
+			ON cebs.wSessionID = rt.wTelbSessionID
         WHERE   rt.wAgentCodeIn = @pAgentCodeIn
-			--AND cebs.wSessionID IS NULL
+			AND cebs.wSessionID IS NULL
 	),
 	    cteCapital AS
     (

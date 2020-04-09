@@ -8,9 +8,9 @@ CREATE TABLE [dbo].[mRptLang]
 [wValue] [nvarchar] (250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFontName] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFontSize] [int] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mRptLang] ADD CONSTRAINT [PK_mRptLang] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mRptLang] ADD CONSTRAINT [PK_mRptLang] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [idx_Type_Lang_FieldName] ON [dbo].[mRptLang] ([wType], [wLang], [wFieldName]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [idx_Type_Lang_FieldName] ON [dbo].[mRptLang] ([wType], [wLang], [wFieldName]) ON [OLTP_DFG]
 GO

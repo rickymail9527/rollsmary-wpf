@@ -170,7 +170,7 @@ BEGIN
 		  SELECT wAmount, wTranType, wAgentCodeIn, wCompNo, wCageCodeIn, wDate FROM arch.vwIOUTran AS vit
 	)
 	SELECT
-		@wMarkerTotal = SUM(iou.wAmount * (CASE WHEN iou.wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END))/@sBase
+		@wMarkerTotal = SUM(iou.wAmount * (CASE WHEN iou.wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END))/@sBase
 	FROM cteAllIOUTran iou
 		Left Join dbo.mAgent m on m.wAgentCodeIn = iou.wAgentCodeIn
 		Left Join @sCounterExcludeLineGrp g on g.wCompNo = iou.wCompNo And g.wLineGrp = m.wLineGrp

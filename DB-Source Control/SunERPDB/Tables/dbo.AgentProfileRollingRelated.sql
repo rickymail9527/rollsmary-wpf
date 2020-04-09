@@ -12,11 +12,3 @@ CREATE TABLE [dbo].[AgentProfileRollingRelated]
 GO
 ALTER TABLE [dbo].[AgentProfileRollingRelated] ADD CONSTRAINT [PK_AgentProfileRollingRelated] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'代理', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileRollingRelated', 'COLUMN', N'AgentCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A/T', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileRollingRelated', 'COLUMN', N'RecStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'連結戶口', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileRollingRelated', 'COLUMN', N'RelatedAgentCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'月息:MI/股本:S/現金:C/IOU:I/公司IOU:CI', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileRollingRelated', 'COLUMN', N'RollTypeCode'
-GO

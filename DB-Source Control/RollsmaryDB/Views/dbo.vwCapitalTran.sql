@@ -226,26 +226,6 @@ EXEC sp_addextendedproperty N'MS_DiagramPane2', N'       End
             DisplayFlags = 280
             TopColumn = 0
          End
-         Begin Table = "cu"
-            Begin Extent = 
-               Top = 666
-               Left = 38
-               Bottom = 805
-               Right = 212
-            End
-            DisplayFlags = 280
-            TopColumn = 0
-         End
-         Begin Table = "mcg"
-            Begin Extent = 
-               Top = 138
-               Left = 488
-               Bottom = 277
-               Right = 671
-            End
-            DisplayFlags = 280
-            TopColumn = 0
-         End
       End
    End
    Begin SQLPane = 

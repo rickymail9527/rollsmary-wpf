@@ -373,7 +373,6 @@ BEGIN
 					 (@pShowSubLevel = 'N' AND ert.wAgentCodeIn = @sAgentCodeIn)
 				)
 				AND (@pCurrCode = '' OR @pCurrCode = pt.CurrCode)
-				AND pt.RecStatus <>'D'
 		   GROUP BY ert.wAgentCodeIn,ert.wTranNo, CASE WHEN ISNULL(pt.CurrCode, '') = '' THEN 'HKD' ELSE pt.CurrCode END,ert.wDate
 		),
 		cteTmpBPlayRoll AS (

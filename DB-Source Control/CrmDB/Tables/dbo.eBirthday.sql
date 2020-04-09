@@ -21,7 +21,7 @@ CREATE TABLE [dbo].[eBirthday]
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wCreditAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eBirthday__wCred__1058D136] DEFAULT ((0)),
-[wIsNew] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBirthday__wIsNe__349631AC] DEFAULT ('Y')
+[wIsNew] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBirthday__wIsNe__1493766E] DEFAULT ('Y')
 ) ON [CRM_DATA]
 GO
 ALTER TABLE [dbo].[eBirthday] ADD CONSTRAINT [PK__eBirthda__FFEE7451920F1848] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]

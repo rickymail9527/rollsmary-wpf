@@ -10,7 +10,7 @@ CREATE PROCEDURE  [test].[UO_GetCurrencyRate]
 	即日貨幣兌換
 	*/
 
-	-- exec [test].[UO_GetCurrencyRate] ''
+	-- exec [test].[UO_GetCurrencyRate] 'AUD'
 	@pFrCurrCode	varchar(3)='HKD'
 	--@pCompNo		INT = 10
 	--@pShowType		VARCHAR(10) = 'DATE',		-- DATE = 日RATE

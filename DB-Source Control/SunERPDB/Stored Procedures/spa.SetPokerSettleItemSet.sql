@@ -3007,7 +3007,7 @@ BEGIN
                         SET @setRecwRemark = @cwRemark;
                         -----
                         --EXEC dbo.spaGetRowID @pRowCompNo, 'eSettleItemSet', 1, @sRID OUTPUT
-                        EXEC spa.GetRowID @pRowCompNo, 'eSettleItemSet', @sRID OUTPUT;
+                        EXEC spa.GetRowID @pRowCompNo, 'PokerSettleItemSet', @sRID OUTPUT;
                         SET @setRecRowID = @sRID;
                         SET @setRecwItemSetCodeIn = CAST(@sRID AS VARCHAR(MAX));
                         SET @setRecwPeriodCodeIn = @newPeriodCodeIn;
@@ -4118,14 +4118,12 @@ BEGIN
         END;
 
         -- Write Log
-        EXEC spa.WriteErrorLog @pMainCompNo,
-                               @pMainCompNo,
-							   'DB',
-                               'ERROR',
-                               @sProcedureName,
-                               @pErrMsg,
-                               @sRtnCodeLog OUTPUT,
-                               @sErrMessageLog OUTPUT;
+        --EXEC spa.WriteErrorLog @pMainCompNo,
+        --                       @pMainCompNo,
+        --                       @sProcedureName,
+        --                       @pErrMsg,
+        --                       @sRtnCodeLog OUTPUT,
+        --                       @sErrMessageLog OUTPUT;
     END CATCH;
 
     EXEC sys.sp_xml_removedocument @sDocHandle;

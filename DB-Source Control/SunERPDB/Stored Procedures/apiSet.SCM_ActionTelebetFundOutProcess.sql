@@ -5,8 +5,6 @@ GO
 CREATE PROCEDURE [apiSet].[SCM_ActionTelebetFundOutProcess]
 /*
 	版面: API
-	2019-07-18 新SCM系統不会再發給SUNCITY了
-	2019-07-26 新SCM需要發給UE PEOPLE
 */
 (
     @pAdmissionID						BIGINT,
@@ -31,7 +29,7 @@ BEGIN
 			AND ttd.ActionType = 'FUND_OUT_SUCCESS'
 		) > 0
 	BEGIN
-		SET @pErrCode = 7001
+		SET @pErrCode = 0
 		SET @pErrMsg = N'ERR_TRANSACTION_DONE_ALREADY'
 		RETURN;
 	END
@@ -262,14 +260,14 @@ BEGIN
 			----R#56404, OP#25066, [SCM V3]SunPeople好E投訊息(退點)
 			--寫入eQueProcs wProcsType = 'SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS'
 			SELECT  @sXMLStr = (
-					SELECT RowID 
+				  SELECT RowID 
 					FROM @sRtnWalletTran
 				FOR XML RAW('Record'), ROOT('DataSet'));
 
 			EXEC RollsMary.spa.SetQueProcs @pProcsType = 'SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS',             -- varchar(50)
-									@pSpParamXML = @sXMLStr,          -- xml
-									@pErrCode = @pErrCode OUTPUT, -- int
-									@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+			                     @pSpParamXML = @sXMLStr,          -- xml
+			                     @pErrCode = @pErrCode OUTPUT, -- int
+			                     @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 			
 
 			IF @pErrCode > 0 BEGIN

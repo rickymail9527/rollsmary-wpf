@@ -5,6 +5,8 @@ GO
 CREATE PROCEDURE [spq].[GetCreditControlPenaltyProblem_ByRowID]
 (
 @pRowID			BIGINT
+
+
 )
 AS
 BEGIN
@@ -20,9 +22,11 @@ BEGIN
 		FROM arch.vwCreditControlPenaltyProblem AS vccn WITH (nolock)
 	)
 	SELECT 
+		
 		cca.*
 		,ag.wCName
 		,wUpdByCName = usr.wCName
+		
 	FROM 
 		cteAllCreditControlPenaltyProblem cca
 	INNER JOIN 
@@ -33,6 +37,7 @@ BEGIN
 		ON cca.wUpdBy = usr.RowID      
 	WHERE cca.RowID = @pRowID
 	
+    
 END
 
 GO

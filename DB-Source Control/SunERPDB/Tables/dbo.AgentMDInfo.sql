@@ -110,14 +110,3 @@ END
 GO
 ALTER TABLE [dbo].[AgentMDInfo] ADD CONSTRAINT [PK_AgentMDInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'資金來源', 'SCHEMA', N'dbo', 'TABLE', N'AgentMDInfo', 'COLUMN', N'FundSourceRemark'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'股東 A+ = 沒有在其他機關入股或有批額及有轉碼  = SHARE_S
-股東 A   = 有在其他機關有批額及有轉碼  = SHARE_A
-股東 B   = 有在其他機關入股  = SHARE_B
-股東 C   = 在其他機關業績高於本公司 = SHARE_C
-
-代理 A   = 沒有在其他機關入股或有批額及有轉碼 = AGENT_A
-代理 B   = 有在其他機關有批額及有轉碼  = AGENT_B
-代理 C   = 在其他機關業績高於本公司 = AGENT_C', 'SCHEMA', N'dbo', 'TABLE', N'AgentMDInfo', 'COLUMN', N'LoyaltyRating'
-GO

@@ -9,6 +9,7 @@ AS
 BEGIN
 	
 
+
 	;WITH cteView
 	AS
 	(
@@ -23,7 +24,7 @@ BEGIN
 			(SELECT        'WINLOSS' AS wType, t .wRoomCName, t .wTableCName, pt.RowID, rt.wCompNo, ISNULL(ma.wCName, ISNULL(ct.CustName,ptc.CustName)) AS wCustName, pt.CheckInDT AS wStartTime, pt.CheckOutDT AS wEndTime, CONVERT(VARCHAR(14),pts.TableRID) AS wTableCodeIn, '' , 
 									  '' , pt.CurrCode AS wCurrCode, pt.FxRate AS wFxRate, a.wAgentCodeIn, a.wAgentCode, a.wCName AS wAgentCName, a.wAgentCode_Display, NULL, pt.UpdBy AS wUpdBy, pt.UpdDT AS wUpdDt
 			 FROM            dbo.PitTran pt LEFT JOIN 
-									  dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'	INNER JOIN
+									  dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')	INNER JOIN
 									  dbo.PitTranSeat pts ON pts.PitTranRID=pt.RowID AND pts.RecStatus='A' LEFT JOIN
 									  RollsMary.dbo.mTable t ON pts.TableRID = t .wTableCodeIn LEFT JOIN
 									  RollsMary.dbo.eRollTran rt ON pt.RollTranNo = rt.wTranNo LEFT JOIN

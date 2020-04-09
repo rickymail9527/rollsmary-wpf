@@ -86,5 +86,3 @@ END
 GO
 ALTER TABLE [dbo].[PitNote] ADD CONSTRAINT [PK_PItNote] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'A / T', 'SCHEMA', N'dbo', 'TABLE', N'PitNote', 'COLUMN', N'RecStatus'
-GO

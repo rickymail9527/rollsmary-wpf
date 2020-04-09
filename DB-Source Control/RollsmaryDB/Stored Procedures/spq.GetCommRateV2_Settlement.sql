@@ -26,7 +26,7 @@ CREATE PROCEDURE [spq].[GetCommRateV2_Settlement]
 		2018-10-05 修改的佣金優先級別(級別最高的優先給， 剩下不夠的就算特批，本戶的優先級最高)
 		2019-07-03 Turn速度 加上Index
 		2019-07-04 去掉Delete #sRateList_Fn Where  wLvlAgentCodeIn != @pAgentCodeIn  因爲如果Param戶口時, 佣差會根據上下線來算, 如果Delete後, 佣差將會不正確
-		2019-10-10_15:04:08 只出AGENTCODEIN = PASS 進來的AGENTCODEIN 
+		...  ...
 	*/
 	@pCompNo int,
 	@pCageCodeIn VARCHAR(14),
@@ -899,7 +899,7 @@ BEGIN
 								--	GROUP BY ma.wShareGrp
 								--	)
 								AND ma.wAgentCodeIn NOT IN ( -- Temp Use for 201811 MthEnd
-									'9500026786'
+									'3400020772' --AA1393 特批唔計佣差
 								)
 
    --demo
@@ -1060,7 +1060,6 @@ BEGIN
 
 	Select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate,wDiffRate, wDrinkRate, wIsRewards
 		from #sRateList_Fn --WHERE wDiffRate <> 0
-		 WHERE ISNULL(@pAgentCodeIn,'') = '' OR wAgentCodeIn = @pAgentCodeIn --2019-10-10_15:04:08 只出AGENTCODEIN = PASS 進來的AGENTCODEIN 
 
 	IF OBJECT_ID('tempdb..#sCompList_Fn') IS NOT NULL
 		DROP TABLE #sCompList_Fn

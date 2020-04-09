@@ -171,7 +171,4 @@ BEGIN
 	IF OBJECT_ID('tempdb..#stmpResult') IS NOT NULL
 		DROP TABLE #stmpResult
 END
-
-
-
 GO

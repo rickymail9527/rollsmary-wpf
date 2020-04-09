@@ -8,7 +8,7 @@ GO
 
 
 
-CREATE VIEW [eli].[vwExpense]
+CREATE View [eli].[vwExpense]
 AS
 Select  ex.*,
 		c.wCName as wCompCName, c.wEName as wCompEName, c.wSortSeq as wCompSeq,
@@ -62,8 +62,6 @@ Select  ex.*,
 	Left Join mCompany c on c.wCompNo = ex.wCompNo
 	Left Join mUsr p on p.RowId = ex.wUpdBy 
 	Where ex.wExpCode is not null
-
-
 
 
 

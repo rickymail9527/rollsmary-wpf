@@ -104,7 +104,7 @@ END
 GO
 ALTER TABLE [dbo].[PokerAgentRoll] ADD CONSTRAINT [PK_PokerAgentRoll] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PokerAgentRoll_idx02] ON [dbo].[PokerAgentRoll] ([AgentCodeIn], [CompNo], [StartDT], [EndDT], [RecStatus], [RollingCentreBatchGuid], [RollingCentreRefNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PokerAgentRoll_idx02] ON [dbo].[PokerAgentRoll] ([AgentCodeIn], [CompNo], [StartDT], [EndDT], [RecStatus], [RollingCentreBatchGuid], [RollingCentreRefNo]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PokerAgentRoll_idx01] ON [dbo].[PokerAgentRoll] ([AgentCodeIn], [RecStatus], [RecStage]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PokerAgentRoll_idx01] ON [dbo].[PokerAgentRoll] ([AgentCodeIn], [RecStatus], [RecStage]) ON [OLTP_DFG]
 GO

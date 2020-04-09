@@ -67,5 +67,4 @@ AS
 				LEFT JOIN cteTTLChip
 				ON cteTTLChip.wUsrRid = cteUsr.wUsrRid;		
 	END;
-
 GO

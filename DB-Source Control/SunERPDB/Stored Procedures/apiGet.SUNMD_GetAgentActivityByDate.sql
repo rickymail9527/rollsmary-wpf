@@ -16,8 +16,6 @@ CREATE PROCEDURE [apiGet].[SUNMD_GetAgentActivityByDate] (
 )
 AS
 BEGIN
-	SET NOCOUNT ON;
-
 	/* --DBML
 	
 	DECLARE @sTmpRtn AS TABLE (
@@ -146,7 +144,6 @@ BEGIN
 				)
 			)
 		AND pt.CheckInDT > '2016-12-31 00:00:00'
-		AND pt.RecStatus <> 'D'
 	GROUP BY pt.RowID 
 
 	-------
@@ -185,7 +182,6 @@ BEGIN
 		AND rcwltrl.wRelateCustWLTranRID IS NULL
 		AND ISNULL(ert.wTelbSessionID, 0) = 0
 		AND pt.CheckInDT > '2016-12-31 00:00:00'
-		AND pt.RecStatus <> 'D'
 
 	-------
 	SELECT 
@@ -197,20 +193,15 @@ BEGIN
 		MAX(pt.CheckOutDT) AS wRealEndTime,
 		MAX(pt.RollTranNo) AS wRollTranNo,
 		MAX(pt.CurrCode) AS wCurrCode,
-		MAX((CASE WHEN ptc.CustType IN ('OWNER','AUTH','BOSS') THEN ma.wCName WHEN ptc.CustType = 'CUST' THEN ct.CustName WHEN ptc.CustType  ='TELBCUST' THEN mcust.wTelbCustomerID ELSE ptc.CustName END)) AS wCustName,
+		MAX(ptc.CustName) AS wCustName,
 		MAX(pt.AgentType) AS wAgentType
 	INTO #sTempCustWinLossList
 	FROM dbo.PitTran pt WITH (NOLOCK)
-	LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'
-	--LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
+	INNER JOIN dbo.PitTranCust ptc ON ptc.PitTranRID=pt.RowID
 	INNER JOIN #sCustWinLossTranDate cwltd
 		ON cwltd.RowID = pt.RowID
 	INNER JOIN @sTmpDateList stdl
 		ON stdl.wDate BETWEEN cwltd.wStartDate AND cwltd.wEndDate
-	LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
-	LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
-	LEFT JOIN RollsMary.dbo.mCustomer mcust ON ptc.ReferRID = mcust.RowID AND ptc.CustType = 'TELBCUST'
-	WHERE pt.RecStatus <> 'D'
 	GROUP BY cwltd.wAgentCodeIn,
 		 pt.RowID,
 		stdl.wDate
@@ -223,7 +214,6 @@ BEGIN
 	FROM #sTempCustWinLossList ecwlt
 	INNER JOIN RollsMary.dbo.eRollTran ert ON ert.wTranNo = ecwlt.wRollTranNo
 	INNER JOIN dbo.PitTran pt ON pt.RollTranNo = ert.wTranNo
-	WHERE pt.RecStatus <> 'D'
 	GROUP BY ecwlt.wRelateCustWLTranRID	
 
 	;With cteCustList
@@ -239,7 +229,6 @@ BEGIN
 		FROM cteCustList ccl
 		INNER JOIN dbo.PitTran pt
 			ON ccl.wRelateCustWLTranRID =  pt.RowID 
-		WHERE pt.RecStatus <> 'D'
 		GROUP BY ccl.wRelateCustWLTranRID
 	)
 	SELECT ccwl.wRelateCustWLTranRID,
@@ -256,9 +245,8 @@ BEGIN
 			(
 				ptc.RecType = 'CAPITAL'
 				AND ptc.IsAddCapital = 'Y'
-				AND ptc.RecStatus = 'A'
 				)
-			OR (ptc.RecType = 'LEAVE' AND ptc.RecStatus = 'A')
+			OR (ptc.RecType = 'LEAVE')
 			)
 	GROUP BY ccwl.wRelateCustWLTranRID,
 		ptc.SeqNo,
@@ -308,27 +296,10 @@ BEGIN
 		FROM #sTempCustWinLossList ccwlds
 		INNER JOIN #sCustWinLossTotalSum ccwlts ON ccwlts.wRelateCustWLTranRID = ccwlds.wRelateCustWLTranRID
 		GROUP BY ccwlds.wRelateCustWLTranRID, ccwlts.wLastDate
-	),
-	 ctePitTranCapitalAmt AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Capital'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-	),ctePitTranLevelAmt AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Leave'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-	),
-	ctePitTranSummary AS (
-		SELECT pt.RowID, (ISNULL(ptl.LeaveAmt,0)-ISNULL(ptc.CapitalAmt,0)) AS WinLoss, ptr.Rolling
+	),ctePitTranSummary AS (
+		SELECT pt.RowID, ptr.WinLoss, ptr.Rolling
 		FROM dbo.PitTran pt WITH (NOLOCK)
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-		LEFT JOIN ctePitTranCapitalAmt ptc ON ptc.PitTranRID = pt.RowID
-		LEFT JOIN ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
-		WHERE pt.RecStatus <> 'D'
 	),
 	 cteCustWinLoss AS (
 		SELECT ccl.wRelateCustWLTranRID,
@@ -336,8 +307,7 @@ BEGIN
 			SUM(CASE WHEN pt.PitDate = ccl.wLastDate THEN ptsy.Rolling ELSE  0 END) AS wRollingAmt
 		FROM cteCustList ccl
 		INNER JOIN dbo.PitTran pt ON ccl.wRelateCustWLTranRID =pt.RowID 
-		INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID 		
-		WHERE pt.RecStatus <> 'D'			
+		INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID 					
 		GROUP BY ccl.wRelateCustWLTranRID
 	), cteCustCapital AS (
 		SELECT scwlr.wRelateCustWLTranRID, SUM(scwlr.wAmt) AS wCapital
@@ -1939,6 +1909,7 @@ spExit:
     IF OBJECT_ID('tempdb..#sTmpAgentList') IS NOT NULL
         DROP TABLE #sTmpAgentList;	
 END
+
 
 
 

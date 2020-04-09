@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[mSMSManageTel]
 [wTel] [varchar] (3000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wOutput] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mSMSManageTel] ADD CONSTRAINT [PK_mSMSManageTel] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mSMSManageTel] ADD CONSTRAINT [PK_mSMSManageTel] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

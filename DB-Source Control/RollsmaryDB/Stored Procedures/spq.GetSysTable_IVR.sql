@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetSysTable_IVR] ( 
 	/*
-		exec spq.GetSysTable_IVR 'CISCO_CLICK_TO_CALL_URL', 10
+		exec spq.GetSysTable_IVR 'CISCO_CLICK_TO_CALL_URL', 30
 		exec spq.GetSysTable_IVR 'CISCO_API_KEY', 0
 	*/
 	@pItemCode VARCHAR(50),

@@ -43,12 +43,7 @@ BEGIN
                      ) AS IOURefNoLst
         FROM dbo.PokerCentre AS pc
         GROUP BY pc.PokerAgentRollRID
-    ), cteAgentCreditFilter AS (
-		SELECT ect.wAgentCodeIn,MAX(ect.wPokerPropsUnlimit) AS wPokerPropsUnlimit
-		FROM RollsMary.dbo.eCreditTran AS ect
-		WHERE ect.wStatus = 'O'
-		GROUP BY ect.wAgentCodeIn
-	)
+    )
     SELECT DISTINCT
            par.RowID                                           AS PokerAgentRollRID,
            ma.wAgentCodeIn                                     AS AgentCodeIn,
@@ -67,8 +62,7 @@ BEGIN
            par.RollingCentreRefNo,
            ISNULL(erc.wPlayType, '')                           AS PlayType,
            par.RecStatus,
-           ISNULL(iou.IOURefNoLst, '')                         AS IOURefNoLst,
-		   ISNULL(ect.wPokerPropsUnlimit,'N')                  AS PokerPropsUnlimit
+           ISNULL(iou.IOURefNoLst, '')                         AS IOURefNoLst
     FROM dbo.PokerAgentRoll                AS par
     INNER JOIN RollsMary.dbo.mAgent        AS ma
         ON ma.wAgentCodeIn = par.AgentCodeIn
@@ -86,8 +80,6 @@ BEGIN
            AND ecs.wComplete = 0
     LEFT JOIN cteRelatedIOU                AS iou
         ON iou.PokerAgentRollRID = par.RowID
-	LEFT JOIN cteAgentCreditFilter ect 
-	    ON ect.wAgentCodeIn = par.AgentCodeIn
     WHERE par.RecStatus = 'A'
           AND
           (

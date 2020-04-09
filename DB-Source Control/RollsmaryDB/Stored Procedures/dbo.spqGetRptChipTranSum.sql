@@ -274,7 +274,7 @@ BEGIN
 			FROM ChipSum cs
 				left join mAgent a on cs.wAgentCodeIn = a.wAgentCodeIn
 				inner join mCompany c on c.wCompNo = cs.wCompNo
-				Left join eIOUTran as EIOU on EIOU.wRefNo=cs.wIOURefNo and wTranType in ('SO', 'IO', 'CIO','PO')
+				Left join eIOUTran as EIOU on EIOU.wRefNo=cs.wIOURefNo and wTranType in ('SO', 'IO', 'CIO')
 				left join mAgent as ma  on EIOU.wAgentCodeIn=ma.wAgentCodeIn
 			WHERE
 				(@pAgentCodeIn ='' OR cs.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))
@@ -389,7 +389,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sTmpAgentList') IS NOT NULL
 		DROP TABLE #sTmpAgentList
 END
-
 
 
 

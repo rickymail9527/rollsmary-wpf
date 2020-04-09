@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 
-CREATE VIEW [dbo].[vwTranLog]
+CREATE View [dbo].[vwTranLog]
 AS
 Select  e.RowID, e.wCurDateTime, e.wCompNo, e.wCageCodeIn, e.wAgentCodeIn, e.wRecRid, e.wDataCode, e.wLogDesc, e.wOperation, e.wRemark, e.wUpdBy, e.wUpdDt,
 		c.wCName as wCompCName, c.wEName as wCompEName, c.wSortSeq as wCompSeq, 
@@ -17,8 +17,6 @@ Select  e.RowID, e.wCurDateTime, e.wCompNo, e.wCageCodeIn, e.wAgentCodeIn, e.wRe
 	Left Join mUsr p on p.RowId = e.wUpdBy 
 	Left Join mAgent a on a.wAgentCodeIn = e.wAgentCodeIn
 	Left Join mTranLogTable tt on tt.wDataCode = e.wDataCode
-
-
 
 
 

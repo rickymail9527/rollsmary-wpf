@@ -155,7 +155,7 @@ BEGIN
 		wIOUDate datetime,
 		wCheckOutDateTime dateTime,
 		wTranType varchar(5),
-		wTranTypeName nvarchar(20),
+		wTranTypeName nvarchar(5),
 		wIOUAmount NUMERIC(18,4),
 		wIOUAmountHKD NUMERIC(18,4),
 		wRtnAmt NUMERIC(18,4),
@@ -662,7 +662,6 @@ BEGIN
 
 	EXEC sp_xml_removedocument @sDocHandle
 END
-
 
 
 

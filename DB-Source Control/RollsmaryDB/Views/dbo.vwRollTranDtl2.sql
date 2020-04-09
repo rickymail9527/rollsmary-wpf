@@ -22,8 +22,6 @@ FROM            dbo.eRollTranDtl AS rtd LEFT OUTER JOIN
                          dbo.mAgent AS a ON rt.wAgentCodeIn = a.wAgentCodeIn AND a.wStatus = 'A' LEFT OUTER JOIN
                          dbo.mUsr AS u WITH (NOLOCK) ON u.RowID = rtd.wUpdBy
 
-
-
 GO
 EXEC sp_addextendedproperty N'MS_DiagramPane1', N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
 Begin DesignProperties = 

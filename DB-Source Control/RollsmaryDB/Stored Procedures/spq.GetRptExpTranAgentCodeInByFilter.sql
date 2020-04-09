@@ -4,11 +4,6 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetRptExpTranAgentCodeInByFilter]
 (
-	/*
-	 版面:消費管理-->匯出(報表)
-
-	 2019-10-08_12:06:27 OP#33560 消費à消費管理 導出報表數據有誤 改爲跟卡消費管理([spq].[GetExpTranCard] wDate Filter)
-	*/
 	@pCompNo		int,
 	@pCageCodeIn	varchar(14),
 	@pExpTypeCode	varchar(30),
@@ -179,26 +174,21 @@ BEGIN
 				  dbo.mExpense AS em3 WITH (NOLOCK) ON em3.wCompNo = e.wCompNo AND em3.wCageCodeIn = e.wCageCodeIn AND em3.wExpCode = e.wExpSubCode1 AND em3.wType = 'EXPITEM' LEFT OUTER JOIN
 				  dbo.mExpense AS em4 WITH (NOLOCK) ON em4.wCompNo = e.wCompNo AND em4.wCageCodeIn = e.wCageCodeIn AND em4.wExpTypeCode = e.wExpTypeCode AND em4.wType = 'TYPE'
 	)
-	SELECT * FROM cteVwExpTran ept
-	WHERE (@pCompNo = -1 OR @pCompNo = 0 OR ept.wCompNo = @pCompNo)
-		AND (ISNULL(@pCageCodeIn,'') = '' OR ept.wCageCodeIn = @pCageCodeIn)
+	SELECT * FROM cteVwExpTran
+	WHERE (@pCompNo = -1 OR @pCompNo = 0 OR cteVwExpTran.wCompNo = @pCompNo)
+		AND (ISNULL(@pCageCodeIn,'') = '' OR cteVwExpTran.wCageCodeIn = @pCageCodeIn)
 		--AND (pAgentCode = '' OR (wAgentCode = pAgentCode OR wAgentCode_Old = pAgentCode OR wAgentCode_Src = pAgentCode OR wAgentCode_Display = pAgentCode) )
 		--AND (ISNULL(@pAgentCodeIn,'') = '' OR wAgentCodeIn = @pAgentCodeIn)
-		AND (ISNULL(@pExpTypeCode,'') = '' OR ept.wExpTypeCode = @pExpTypeCode)
-		AND (ISNULL(@pExpCategory,'') = '' OR ept.wExpCategory = @pExpCategory)
-	 /*--2019-10-08_12:06:27 OP#33560 消費à消費管理 導出報表數據有誤 改爲跟卡消費管理([spq].[GetExpTranCard] wDate Filter) 
-		-- 原本用的是wFmVoucherDate wToVoucherDate, 改爲&  wDate Filter: @pFromDate <= e.wDate AND @pToDate > e.wDate)
-		AND (@pFDate IS NULL OR ept.wFmVoucherDate >= @pFDate)
-		AND (@pTDate IS NULL OR ept.wToVoucherDate <= @pTDate)
-	*/
-		AND  (@pFDate IS NULL OR @pFDate <= ept.wDate) --2019-10-08_12:06:27 OP#33560 
-		AND (@pTDate IS NULL OR @pTDate > ept.wDate) --2019-10-08_12:06:27 OP#33560 
-		AND (ISNULL(@pPrtGrp,'') = '' OR ept.wPrtGrp = @pPrtGrp)
-		AND (ISNULL(@pVoucherNo,'') = '' OR ept.wVoucherNo = @pVoucherNo)
-		AND (ISNULL(@pStartWithRoomNo,'') = '' OR ept.wRoomNo LIKE (@pStartWithRoomNo + '%'))
-		AND (@pExpGroup IS NULL OR (@pExpGroup = '' AND ept.wExpGroup != 'UO') OR (@pExpGroup != '' AND ept.wExpGroup = @pExpGroup))
-		AND (@pExpSite IS NULL OR @pExpSite = 'ALL' OR ept.wExpSite = @pExpSite)
-		AND (ISNULL(@pLineGrp,'') = '' OR ept.wLineGrp = @pLineGrp OR ept.wViewGrp = @pLineGrp)
+		AND (ISNULL(@pExpTypeCode,'') = '' OR cteVwExpTran.wExpTypeCode = @pExpTypeCode)
+		AND (ISNULL(@pExpCategory,'') = '' OR cteVwExpTran.wExpCategory = @pExpCategory)
+		AND (@pFDate IS NULL OR cteVwExpTran.wFmVoucherDate >= @pFDate)
+		AND (@pTDate IS NULL OR cteVwExpTran.wToVoucherDate <= @pTDate)
+		AND (ISNULL(@pPrtGrp,'') = '' OR cteVwExpTran.wPrtGrp = @pPrtGrp)
+		AND (ISNULL(@pVoucherNo,'') = '' OR cteVwExpTran.wVoucherNo = @pVoucherNo)
+		AND (ISNULL(@pStartWithRoomNo,'') = '' OR cteVwExpTran.wRoomNo LIKE (@pStartWithRoomNo + '%'))
+		AND (@pExpGroup IS NULL OR (@pExpGroup = '' AND cteVwExpTran.wExpGroup != 'UO') OR (@pExpGroup != '' AND cteVwExpTran.wExpGroup = @pExpGroup))
+		AND (@pExpSite IS NULL OR @pExpSite = 'ALL' OR cteVwExpTran.wExpSite = @pExpSite)
+		AND (ISNULL(@pLineGrp,'') = '' OR cteVwExpTran.wLineGrp = @pLineGrp OR cteVwExpTran.wViewGrp = @pLineGrp)
 	
 END
 GO

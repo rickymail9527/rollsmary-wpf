@@ -5,6 +5,7 @@ GO
 
 
 
+
 CREATE VIEW [mdRpt].[vwAgentProfile_MD] AS 
 
 WITH cteAgentBal AS (

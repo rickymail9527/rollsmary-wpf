@@ -392,7 +392,6 @@ BEGIN
 		@sRollingCentrePlayType		VARCHAR(15) = '',		-- RollingCentre PlayType
 		@sXMLStr_RollingCentreDtl	NVARCHAR(MAX),			-- RollingCentre XML
 		@sRollingAgent				VARCHAR(14),			-- RollingCentre Agent
-		@sProgramCentreRID			BIGINT,			-- ProgramCentre RID
 		@sRequestRID				BIGINT,					-- PitTranRequest RID
 		@sIsSkipSMS					VARCHAR(1) = 'N'		-- 還原交易內容唔出SMS			
 
@@ -452,7 +451,6 @@ BEGIN
 		,wRollingCentreRefNo	VARCHAR(30)
 		,wRollingCentrePlayType	VARCHAR(15)
 		,wRollingAgentCodeIn	VARCHAR(14)
-		,wProgramCentreRID		BIGINT
 		,wRequestRID			BIGINT
 		,wIsSkipSMS				VARCHAR(1)
     );
@@ -484,7 +482,6 @@ BEGIN
 			@sRollingCentreRefNo = ISNULL(wRollingCentreRefNo,''),
 			@sRollingCentrePlayType = ISNULL(wRollingCentrePlayType, 'A'),
 			@sRollingAgent = ISNULL(wRollingAgentCodeIn,wAgentCodeIn),
-			@sProgramCentreRID = ISNULL(wProgramCentreRID,0),
 			@sRequestRID = ISNULL(wRequestRID, 0),
 			@sIsSkipSMS = ISNULL(wIsSkipSMS,'N')
 			
@@ -720,9 +717,7 @@ BEGIN
 		wTelebetRid					BIGINT,
 		wTelebetSessionID			BIGINT,
 
-		wCustExternalRollDtlRowID	BIGINT,
-
-		wMIType						VARCHAR(20)
+		wCustExternalRollDtlRowID	BIGINT
     )
 
 	SELECT * INTO #sIOUTranSourceDtl
@@ -872,7 +867,7 @@ BEGIN
 	SELECT tddTo.TranID,tddTo.wCurrCode, ROUND(tddTo.wAmount,0) AS wAmount
 	FROM #sTransferModelDtl tddFm
 	INNER JOIN (SELECT TranID,DtlID,wAgentCodeIn,wCompNo,wCageCodeIn,wCounter,wCurrCode,wAmount + wPenalty AS wAmount 
-		FROM #sTransferModelDtl WHERE wTransferTranType = 'TO' AND ((wTransferType = 'CHIP' AND wType ='B') OR wTransferType IN ('CASH','IOU','CAPITAL')) ) tddTo
+		FROM #sTransferModelDtl WHERE wTransferTranType = 'TO' AND ((wTransferType = 'CHIP' AND wType ='B') OR wTransferType IN ('CASH','IOU')) ) tddTo
 	ON tddFm.wTransferTranType = 'FROM'
 	AND wTransferType = 'CHIP'
 	AND wType = 'B'
@@ -1213,7 +1208,6 @@ BEGIN
 				,cap.wTelebetRid
 				,cap.wTelebetSessionID
 				,NULL AS wCustExternalRollDtlRowID
-				,'' AS wMIType
 			FROM #sTransferModelDtl tdd 
 				LEFT JOIN dbo.eIOUTran iou
 				ON tdd.wRefNo = iou.wRefNo
@@ -1456,7 +1450,6 @@ BEGIN
 				,CapDtl.wTelebetRid
 				,CapDtl.wTelebetSessionID
 				,CapDtl.wCustExternalRollDtlRowID
-				,CapDtl.wMIType
 			FROM #sTransferModelDtl tdd 
 				 INNER JOIN #sCapitalTranDtl CapDtl ON tdd.DtlID = CapDtl.DtlID
 			WHERE tdd.wTransferTranType = 'FROM'
@@ -2316,7 +2309,6 @@ BEGIN
 								,wTelebetRid = null
 								,wTelebetSessionID = NULL
                                 ,wCustExternalRollDtlRowID = NULL
-								,wMIType = ''
 								FROM #ReleaseFreezeUpdateTable rfut 
 								LEFT JOIN dbo.mAgentIOU iou ON rfut.wRefNo = iou.wRefNo
 								WHERE rfut.TmpID = @sFreezeLoopUpdateStart;
@@ -2533,27 +2525,27 @@ BEGIN
 		,tdd1.wCompNo,tdd1.wCageCodeIn,tdd1.wCounter
 		,tdd1.wCurrCode,tdd1.wAmount,tdd1.wChipStoreType,tdd2.wLocationGrp
 
-		,CASE WHEN @sWinFirst = 'N' OR @sWithStore = 'Y'
+		,CASE WHEN @sWinFirst = 'N' 
 		THEN CASE WHEN tdd1.wChipStoreType IN ('STORE_C') THEN FLOOR(ab.wChip_S_Cash) ELSE 0 END 
 		ELSE CASE WHEN tdd1.wChipStoreType IN ('WIN_C') THEN FLOOR(ab.wChip_W_Comm) ELSE 0 END
 		END AS wChip_Store1
-		,CASE WHEN @sWinFirst = 'N' OR @sWithStore = 'Y'
+		,CASE WHEN @sWinFirst = 'N' 
 		THEN CASE WHEN tdd1.wChipStoreType IN ('STORE_C','STORE_CC') THEN FLOOR(ab.wChip_S_CashChip) ELSE 0 END 
 		ELSE CASE WHEN tdd1.wChipStoreType IN ('WIN_C','WIN') THEN FLOOR(ab.wChip_W_Win) ELSE 0 END
 		END AS wChip_Store2
-		,CASE WHEN @sWinFirst = 'N' OR @sWithStore = 'Y'
+		,CASE WHEN @sWinFirst = 'N' 
 		THEN CASE WHEN tdd1.wChipStoreType IN ('STORE_C','STORE_CC','STORE_CH') THEN FLOOR(ab.wChip_S_Cheque) ELSE 0 END 
 		ELSE CASE WHEN @sWithStore = 'Y'  THEN FLOOR(ab.wChip_S_Cash) ELSE 0 END
 		END AS wChip_Store3
-		,CASE WHEN @sWinFirst = 'N' OR @sWithStore = 'Y'
+		,CASE WHEN @sWinFirst = 'N' 
 		THEN CASE WHEN tdd1.wChipStoreType IN ('WIN_R','STORE_C','STORE_CC','STORE_CH') THEN FLOOR(ab.wChip_W_Remittance) ELSE 0 END 
 		ELSE CASE WHEN @sWithStore = 'Y'  THEN FLOOR(ab.wChip_S_CashChip) ELSE 0 END
 		END AS wChip_Store4
-		,CASE WHEN @sWinFirst = 'N' OR @sWithStore = 'Y'
+		,CASE WHEN @sWinFirst = 'N' 
 		THEN CASE WHEN tdd1.wChipStoreType IN  ('WIN_C','WIN_R','STORE_C','STORE_CC','STORE_CH') THEN FLOOR(ab.wChip_W_Comm) ELSE 0 END 
 		ELSE CASE WHEN @sWithStore = 'Y' THEN FLOOR(ab.wChip_S_Cheque) ELSE 0 END
 		END AS wChip_Store5
-		,CASE WHEN @sWinFirst = 'N' OR @sWithStore = 'Y'
+		,CASE WHEN @sWinFirst = 'N' 
 		THEN FLOOR(ab.wChip_W_Win)  
 		ELSE CASE WHEN @sWithStore = 'Y' THEN FLOOR(ab.wChip_S_CashChip) ELSE 0 END
 		END AS wChip_Store6
@@ -2598,6 +2590,7 @@ BEGIN
 		AND FLOOR(ISNULL(ab.wStoreCashChip,0)) 
 		+ ISNULL((SELECT SUM(wAmount) FROM #sTransferChipAmount WHERE wCompNo = tdd1.wCompNo AND wCageCodeIn = tdd1.wCageCodeIn AND wCounter = tdd1.wCounter AND wCurrCode = tdd1.wCurrCode AND wAgentCodeIn = tdd1.wAgentCodeIn),0) 
 		>= tdd1.wAmount 
+
 
 		---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -2652,12 +2645,12 @@ BEGIN
 						WHEN @sSubLoopStart = 5 THEN CASE WHEN at.wAmount > at.wChip_Store5 THEN at.wChip_Store5 else at.wAmount END 
 						WHEN @sSubLoopStart = 6 THEN CASE WHEN at.wAmount > at.wChip_Store6 THEN at.wChip_Store6 else at.wAmount END END
 						,wChipStoreType = CASE 
-							WHEN @sSubLoopStart = 1 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'STORE_C' ELSE 'WIN_C' END 
-							WHEN @sSubLoopStart = 2 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'STORE_CC' ELSE 'WIN' END 
-							WHEN @sSubLoopStart = 3 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'STORE_CH' ELSE 'STORE_C' END 
-							WHEN @sSubLoopStart = 4 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'WIN_R' ELSE 'STORE_CC' END 
-							WHEN @sSubLoopStart = 5 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'WIN_C' ELSE 'STORE_CH' END 
-							WHEN @sSubLoopStart = 6 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'WIN' ELSE 'WIN_R' END END   
+							WHEN @sSubLoopStart = 1 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_C' ELSE 'WIN_C' END 
+							WHEN @sSubLoopStart = 2 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_CC' ELSE 'WIN' END 
+							WHEN @sSubLoopStart = 3 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_CH' ELSE 'STORE_C' END 
+							WHEN @sSubLoopStart = 4 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN_R' ELSE 'STORE_CC' END 
+							WHEN @sSubLoopStart = 5 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN_C' ELSE 'STORE_CH' END 
+							WHEN @sSubLoopStart = 6 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN' ELSE 'WIN_R' END END   
 						FROM #sTransferModelDtl tdd
 								INNER JOIN  #AdjustStoreTypeTable at ON at.TmpID = @sLoopStart AND tdd.wRowNum = at.wRowNum AND tdd.TranID = at.TranID AND tdd.DtlID = at.DtlID AND wPairNum = 0;
 					END
@@ -2694,12 +2687,12 @@ BEGIN
 							WHEN @sSubLoopStart = 5 THEN 1500000 
 							WHEN @sSubLoopStart = 6 THEN 1600000 END  
 							+ (SELECT wRowNum FROM #sRowNumMap WHERE wCompNo = tdd.wCompNo AND wCageCodeIn = tdd.wCageCodeIn AND wCounter = tdd.wCounter AND wStoreType = CASE 
-							WHEN @sSubLoopStart = 1 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'STORE_C' ELSE 'WIN_C' END 
-							WHEN @sSubLoopStart = 2 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'STORE_CC' ELSE 'WIN' END 
-							WHEN @sSubLoopStart = 3 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'STORE_CH' ELSE 'STORE_C' END 
-							WHEN @sSubLoopStart = 4 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'WIN_R' ELSE 'STORE_CC' END 
-							WHEN @sSubLoopStart = 5 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'WIN_C' ELSE 'STORE_CH' END 
-							WHEN @sSubLoopStart = 6 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'WIN' ELSE 'WIN_R' END END ) 
+							WHEN @sSubLoopStart = 1 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_C' ELSE 'WIN_C' END 
+							WHEN @sSubLoopStart = 2 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_CC' ELSE 'WIN' END 
+							WHEN @sSubLoopStart = 3 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_CH' ELSE 'STORE_C' END 
+							WHEN @sSubLoopStart = 4 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN_R' ELSE 'STORE_CC' END 
+							WHEN @sSubLoopStart = 5 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN_C' ELSE 'STORE_CH' END 
+							WHEN @sSubLoopStart = 6 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN' ELSE 'WIN_R' END END ) 
 							,RunData = 'Y'
 							,TranID = tdd.TranID				
 							,DtlID = tdd.DtlID 		
@@ -2722,12 +2715,12 @@ BEGIN
 							,wSysRemark = tdd.wSysRemark	
 							,wLocationGrp = tdd.wLocationGrp
 							,wChipStoreType = CASE 
-							WHEN @sSubLoopStart = 1 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'STORE_C' ELSE 'WIN_C' END 
-							WHEN @sSubLoopStart = 2 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'STORE_CC' ELSE 'WIN' END 
-							WHEN @sSubLoopStart = 3 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'STORE_CH' ELSE 'STORE_C' END 
-							WHEN @sSubLoopStart = 4 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'WIN_R' ELSE 'STORE_CC' END 
-							WHEN @sSubLoopStart = 5 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'WIN_C' ELSE 'STORE_CH' END 
-							WHEN @sSubLoopStart = 6 THEN CASE WHEN @sWinFirst = 'N' or @sWithStore = 'Y' THEN 'WIN' ELSE 'WIN_R' END END 
+							WHEN @sSubLoopStart = 1 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_C' ELSE 'WIN_C' END 
+							WHEN @sSubLoopStart = 2 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_CC' ELSE 'WIN' END 
+							WHEN @sSubLoopStart = 3 THEN CASE WHEN @sWinFirst = 'N' THEN 'STORE_CH' ELSE 'STORE_C' END 
+							WHEN @sSubLoopStart = 4 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN_R' ELSE 'STORE_CC' END 
+							WHEN @sSubLoopStart = 5 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN_C' ELSE 'STORE_CH' END 
+							WHEN @sSubLoopStart = 6 THEN CASE WHEN @sWinFirst = 'N' THEN 'WIN' ELSE 'WIN_R' END END 
 							,wPairNum = tdd.wPairNum
 						FROM #sTransferModelDtl tdd
 							INNER JOIN  #AdjustStoreTypeTable at ON at.TmpID = @sLoopStart AND tdd.wRowNum = at.wRowNum AND tdd.TranID = at.TranID AND tdd.DtlID = at.DtlID AND wPairNum = 0
@@ -7882,8 +7875,7 @@ BEGIN
 									,Dtl.wTelebetRid AS wTelebetRid	
 									,Dtl.wTelebetSessionID AS wTelebetSessionID				
 										
-									,Dtl.wCustExternalRollDtlRowID AS wCustExternalRollDtlRowID	-- eCustExternalRollDtl Use			
-									,Dtl.wMIType AS wMIType		
+									,Dtl.wCustExternalRollDtlRowID AS wCustExternalRollDtlRowID	-- eCustExternalRollDtl Use					
 								FROM @TranTable tt
 								LEFT JOIN #sCapitalTranDtl Dtl
 								ON tt.DtlID = Dtl.DtlID
@@ -8089,41 +8081,7 @@ BEGIN
 						ma.wAmount_Org,
 						wRollingXML = '',
 						wTransferXML = '',
-						ma.RecordStage FROM cteMissToAmt ma
-						
-						UNION ALL
-                        
-						SELECT TOP 1
-						RowID = -1
-						,wCompNo = @pCompNo
-						,wCageCodeIn = @pCageCodeIn
-						,wCurDateTime = @sCurDateTime
-						,wBatchGuid = @sRollingBatchGuid
-						,wGuid = @pGUID
-						,wRefRid = @sRequestRID
-						,wRefNo = ''
-						,wType = 'PITREQUEST'
-						,wTranType = ''
-						,wCurrCode = ''
-						,wAmount = 0
-						,wTotSetAmt = 0
-						,wSourceType = ''
-						,wStatus = 'C'
-						,wRemark = ''
-						,wCurrCode_Org = ''
-						,wFxRate = 0
-						,wCompNo_Org = 0
-						,wCageCodeIn_Org = ''
-						,wAgentCodeIn_Org = @sAgentCodeIn
-						,wAmount_Org = 0
-						,wRollingXML = ''
-						,wTransferXML = ''
-						,RecordStage = 'I'
-						FROM SUNERP.dbo.PitTranRequest ptr
-						LEFT JOIN dbo.eRollingCentreDtl AS ercd ON ercd.wRefRid = @sRequestRID AND ercd.wType = 'PITREQUEST'
-						WHERE ptr.RowID = @sRequestRID AND @sRequestRID <> 0 AND ercd.RowID IS NULL AND @pTryRun = 'N'
-						
-						) AS a
+						ma.RecordStage FROM cteMissToAmt ma) AS a
 
 						FOR XML RAW('Record'), TYPE)
 						FOR XML PATH('DataSet') 
@@ -8160,141 +8118,50 @@ BEGIN
 				END				
 
 				/****************************************************************************/ 
-				--Program Centre
-
-				IF EXISTS(
-					SELECT 1 FROM @TranTable tt
-							INNER JOIN SUNERP.dbo.ProgramCentreDtl pcd
-							ON tt.wRefNo = pcd.RefNo
-							AND pcd.RefTable = 'eCapitalTran'
-							AND pcd.RecType = 'HOLD'
-							WHERE tt.wTransferType = 'CAPITAL' AND tt.wType = 'H' AND tt.wTransferTranType = 'FROM'
-				)
-				BEGIN
-					SELECT @sProgramCentreRID = pcd.ProgramCentreRID
-					FROM @TranTable tt
-							INNER JOIN SUNERP.dbo.ProgramCentreDtl pcd
-							ON tt.wRefNo = pcd.RefNo
-							AND pcd.RefTable = 'eCapitalTran'
-							AND pcd.RecType = 'HOLD'
-							WHERE tt.wTransferType = 'CAPITAL' AND tt.wType = 'H' AND tt.wTransferTranType = 'FROM'
-				END
-
-				IF (@sProgramCentreRID > 0) 
-				BEGIN
-					DECLARE @sProgramCentreJson NVARCHAR(max), @sProgramBaseJson NVARCHAR(max)
-
-					SET @sProgramBaseJson = (SELECT '0' AS TestMode, 
-							'' AS NonceToken
-						FOR JSON PATH)
-	
-					SET @sProgramCentreJson = (
-						SELECT (
-							SELECT * FROM (
-								SELECT 
-								   0 AS RowID,
-								   @sUpdDt AS CrtTimestamp,
-								   @sProgramCentreRID AS ProgramCentreRID,
-								   @pGUID AS UUID,
-								   'eCapitalTran' AS RefTable,
-								   tt.RowID AS RefRID,
-								   tt.wRefNo AS RefNo,
-								   'HOLD' AS RecType,
-								   '' AS TranType,
-								   tt.wCurrCode AS CurrCode,
-								   tt.wAmount AS Amount,
-								   'A' AS RecStatus,
-								   @sUpdBy AS UpdBy,
-								   @sUpdDt AS UpdDT,
-								   'I' AS RecordState
-								FROM @TranTable tt
-								WHERE tt.wTransferType = 'CAPITAL' AND tt.wType = 'H' AND tt.wTransferTranType = 'TO' 
-								
-								UNION ALL 
-								SELECT
-								   pcd.RowID AS RowID,
-								   pcd.CrtTimestamp AS CrtTimestamp,
-								   pcd.ProgramCentreRID AS ProgramCentreRID,
-								   pcd.UUID AS UUID,
-								   pcd.RefTable AS RefTable,
-								   pcd.RefRID AS RefRID,
-								   pcd.RefNo AS RefNo,
-								   pcd.RecType AS RecType,
-								   pcd.TranType AS TranType,
-								   pcd.CurrCode AS CurrCode,
-								   pcd.Amount  AS Amount,
-								   'T' AS RecStatus,
-								   @sUpdBy AS UpdBy,
-								   @sUpdDt AS UpdDT,
-								   'U' AS RecordState
-								FROM @TranTable tt
-								INNER JOIN SUNERP.dbo.ProgramCentreDtl pcd
-								ON tt.wRefNo = pcd.RefNo
-								AND pcd.RefTable = 'eCapitalTran'
-								AND pcd.RecType = 'HOLD'
-								WHERE tt.wTransferType = 'CAPITAL' AND tt.wType = 'H' AND tt.wTransferTranType = 'FROM' 
-							) AS a
-						FOR JSON PATH))
-					
-					EXEC SUNERP.spa.SetProgramCentreDtl @pBaseJson = @sProgramBaseJson,             -- nvarchar(max)
-					                                    @pJson = @sProgramCentreJson,                 -- nvarchar(max)
-					                                    @pMainCompNo = @pMainCompNo,             -- int
-					                                    @pIsReturnRID = 'N',           -- char(1)
-					                                    @pErrCode = @pErrCode OUTPUT, -- int
-					                                    @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-			
-					IF @pErrCode > 0 BEGIN
-						RAISERROR ('UPDATE Program Centre ERROR', 16, 1);
-					END	
-			
-				END	
-
-				/****************************************************************************/ 
 				 --SUNERP PitTranRequest
-				--IF (@sRequestRID != 0 AND @pTryRun = 'N') 
-				--BEGIN
-				--	DECLARE @sReqXML	XML
+				IF (@sRequestRID != 0 AND @pTryRun = 'N') 
+				BEGIN
+					DECLARE @sReqXML	XML
             
-				--	SET @sReqXML = ''
-				--	SELECT @sReqXML = (
-				--		SELECT 
-				--			ptr.RowID,
-				--			ptr.CompNo,
-				--			ptr.CageCodeIn,
-				--			ptr.TicketNumber,
-				--			ptr.CrtTimestamp,
-				--			ptr.AgentCodeIn,
-				--			ptr.CustType,
-				--			ptr.CustReferRID,
-				--			ptr.CustName,
-				--			ptr.CustTel,
-				--			ptr.TranType,
-				--			'C' AS RecStatus,
-				--			ptr.RequestRemark,
-				--			ptr.ResponseRemark,
-				--			ptr.UUID,
-				--			@pGUID AS SettleUUID,
-				--			ptr.IsIVR,
-				--			ptr.IVRPwd,
-				--			ptr.SeqNo,
-				--			ptr.FollowBy,
-				--			ptr.UpdBy,
-				--			ptr.UpdDT,
-				--			'U' AS RecordState
-				--		FROM SUNERP.dbo.PitTranRequest ptr
-				--		WHERE ptr.RowID = @sRequestRID
-				--		FOR XML RAW('Record'),
-				--		ROOT('DataSet')
-				--		);
+					SET @sReqXML = ''
+					SELECT @sReqXML = (
+						SELECT 
+							ptr.RowID,
+							ptr.CompNo,
+							ptr.CageCodeIn,
+							ptr.TicketNumber,
+							ptr.CrtTimestamp,
+							ptr.AgentCodeIn,
+							ptr.CustType,
+							ptr.CustReferRID,
+							ptr.CustName,
+							ptr.CustTel,
+							ptr.TranType,
+							'C' AS RecStatus,
+							ptr.RequestRemark,
+							ptr.ResponseRemark,
+							ptr.UUID,
+							@pGUID AS SettleUUID,
+							ptr.IsIVR,
+							ptr.SeqNo,
+							ptr.FollowBy,
+							ptr.UpdBy,
+							ptr.UpdDT,
+							'U' AS RecordState
+						FROM SUNERP.dbo.PitTranRequest ptr
+						WHERE ptr.RowID = @sRequestRID
+						FOR XML RAW('Record'),
+						ROOT('DataSet')
+						);
 
 			
-				--	EXEC SUNERP.spa.SetPitTranRequest @sReqXML, @pCompNo, 0, 'N', NULL, @pErrCode OUTPUT, @pErrMsg OUTPUT
+					EXEC SUNERP.spa.SetPitTranRequest @sReqXML, @pCompNo, 0, 'N', NULL, @pErrCode OUTPUT, @pErrMsg OUTPUT
 	 
-				--	IF @pErrCode > 0 BEGIN
-				--		SET @pErrCode = 1;
-				--		RAISERROR (@pErrMsg, 16, 1);
-				--	END			
-				--END
+					IF @pErrCode > 0 BEGIN
+						SET @pErrCode = 1;
+						RAISERROR (@pErrMsg, 16, 1);
+					END			
+				END
 								
 				/****************************************************************************/ 
 				-- Run Recal IOU
@@ -8306,16 +8173,6 @@ BEGIN
 					EXEC util.RecalAgentIOU @sRecalAgentLst
 				END
 				 
-				/****************************************************************************/ 
-				-- CALL Set Queue for Over Half Rolling
-				IF EXISTS (SELECT 1 FROM @TranTable WHERE wTransferType IN ('IOU','SPIOU') AND wTransferTranType = 'FROM')
-				BEGIN
-					DECLARE @sIsSpecialIOU BIT
-					SELECT @sIsSpecialIOU = CASE WHEN wTransferType = 'SPIOU' THEN 1 ELSE 0 END FROM @TranTable WHERE wTransferType IN ('IOU','SPIOU') AND wTransferTranType = 'FROM'
-					EXEC spa.SetQueProcsSMSIOUForOverOutstandingHalf @pGuid = @pGUID,       -- varchar(30)
-					                                                 @pIsSpecial = @sIsSpecialIOU -- bit
-				END
-
 				 /****************************************************************************/ 
 				 --Update IOU Dail case when IOUDtl wIOUDialRID not null
 
@@ -8839,13 +8696,11 @@ BEGIN
 			FROM @Result rs
 			INNER JOIN dbo.mAgentExt mae
 			ON rs.wTranAgentCodeIn = mae.wAgentCodeIn
-			GROUP BY rs.wTranAgentCodeIn,rs.wTranAgentCode,rs.wTranAgentCode_Display,rs.wTransferType,rs.wType,rs.wTransferTranType,rs.wIsInternalTran,mae.wStoreOutOneTimeLimit,mae.wStoreOutOneTimeLimitAmt,rs.wAction,rs.wPrtPage
+			GROUP BY rs.wTranAgentCodeIn,rs.wTranAgentCode,rs.wTranAgentCode_Display,rs.wTransferType,rs.wType,rs.wTransferTranType,rs.wIsInternalTran,mae.wStoreOutOneTimeLimit,mae.wStoreOutOneTimeLimitAmt
 			HAVING rs.wTransferType = 'CHIP'
 			AND rs.wType = 'B'
 			AND rs.wTransferTranType = 'FROM'
 			AND rs.wIsInternalTran = 'N'
-			AND rs.wAction = 'Y'
-			AND rs.wPrtPage = 1
 			AND mae.wStoreOutOneTimeLimit = 'Y'
 			AND SUM(rs.wAmountHKD) > mae.wStoreOutOneTimeLimitAmt
 						
@@ -8904,10 +8759,8 @@ BEGIN
 				AND rs.wType = 'B'
 				AND rs.wTransferTranType = 'FROM'
 				AND rs.wIsInternalTran = 'N'
-				AND rs.wAction = 'Y'
-				AND rs.wPrtPage = 1
 				AND mae.wStoreOutPeriodLimit = 'Y'
-				GROUP BY rs.wTranAgentCodeIn,rs.wTranAgentCode,rs.wTranAgentCode_Display,rs.wTransferType,rs.wType,rs.wTransferTranType,mae.wStoreOutOneTimeLimit,rs.wAction,rs.wPrtPage
+				GROUP BY rs.wTranAgentCodeIn,rs.wTranAgentCode,rs.wTranAgentCode_Display,rs.wTransferType,rs.wType,rs.wTransferTranType,mae.wStoreOutOneTimeLimit
 			), cteAgentStoreOut_Sum AS (
 				SELECT aso.wTranAgentCodeIn , 
 			        aso.wTranAgentCode , 
@@ -9155,12 +9008,6 @@ BEGIN
 		DROP TABLE #sRemittanceCard
 
 END
-
-
-
-
-
-
 
 
 

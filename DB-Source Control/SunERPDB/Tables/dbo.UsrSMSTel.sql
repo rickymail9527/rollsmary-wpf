@@ -17,17 +17,7 @@ CREATE TABLE [dbo].[UsrSMSTel]
 [RefRID] [bigint] NULL,
 [RecipientType] [int] NULL,
 [IsHoldable] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_UsrSMSTel_IsHoldable] DEFAULT ('N')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[UsrSMSTel] ADD CONSTRAINT [PK__UsrSMSTe__FFEE7451E0A1D10C] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'AGENT | 
-USER | 
-MANAGE', 'SCHEMA', N'dbo', 'TABLE', N'UsrSMSTel', 'COLUMN', N'FlowType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'是否有HOLD SMS的可能', 'SCHEMA', N'dbo', 'TABLE', N'UsrSMSTel', 'COLUMN', N'IsHoldable'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'mUsr or mTeam', 'SCHEMA', N'dbo', 'TABLE', N'UsrSMSTel', 'COLUMN', N'RefRID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'mUsr or mTeam', 'SCHEMA', N'dbo', 'TABLE', N'UsrSMSTel', 'COLUMN', N'RefTable'
+ALTER TABLE [dbo].[UsrSMSTel] ADD CONSTRAINT [PK__UsrSMSTe__FFEE74517C6B4072] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

@@ -53,5 +53,4 @@ BEGIN
 	ORDER BY ectt.wCreditStartDate
 
 END
-
 GO

@@ -113,7 +113,7 @@ BEGIN
      SELECT @sTotalIOU = SUM(isnull(wAmount,0)-isnull(wtotSetAmt,0))/@sBase From cteAllIOUTran i
 			Left Join mAgent m on m.wAgentCodeIn = i.wAgentCodeIn
 			Left Join @sLineGrpLst g on g.wLineGrp IN (m.wLineGrp,m.wViewGrp) --2017-4-28  R#30371 加上wLineGrp處理
-			Where i.wCompNo=@pCompNo AND i.wCageCodeIn = @pCageCodeIn And i.wStatus ='O' And i.wTranType In ('IO','SO','CIO','PO') 
+			Where i.wCompNo=@pCompNo AND i.wCageCodeIn = @pCageCodeIn And i.wStatus ='O' And i.wTranType In ('IO','SO','CIO') 
 				And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
                 AND ((@sIsMultiCurrency = 0) or (@sIsMultiCurrency = 1 AND i.wCurrCode = @sCurrCode))
 	--- Special IOU	(營運,海外)
@@ -127,7 +127,7 @@ BEGIN
 		From cteAllSpecialIOUTran i WITH (NOLOCK)
 			Left Join mAgent m on m.wAgentCodeIn = i.wAgentCodeIn
 			Left Join @sLineGrpLst g on g.wLineGrp IN (m.wLineGrp,m.wViewGrp) --2017-4-28  R#30371 加上wLineGrp處理
-			Where i.wCompNo=@pCompNo AND i.wCageCodeIn = @pCageCodeIn And i.wStatus ='O' And i.wTranType In ('IO','SO','CIO','TSO','CWO','PO') 				
+			Where i.wCompNo=@pCompNo AND i.wCageCodeIn = @pCageCodeIn And i.wStatus ='O' And i.wTranType In ('IO','SO','CIO','TSO','CWO') 				
 				And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 				AND ((@sIsMultiCurrency = 0) or (@sIsMultiCurrency = 1 AND i.wCurrCode = @sCurrCode))
 --select @sTotalIOU
@@ -154,7 +154,7 @@ BEGIN
 								   FROM dbo.mCustomerBal mcb
 								   INNER JOIN mCustomer mc
 								   	ON mcb.wCustomerRID = mc.RowID
-								   		AND mc.wStatus = 'A'
+								   		--AND mc.wStatus = 'A'
 								   LEFT JOIN mAgent m
 								   	ON m.wAgentCodeIn = mc.wAgentCodeIn
 								   LEFT JOIN @sLineGrpLst g
@@ -390,6 +390,7 @@ BEGIN
 
 
 END
+
 
 
 

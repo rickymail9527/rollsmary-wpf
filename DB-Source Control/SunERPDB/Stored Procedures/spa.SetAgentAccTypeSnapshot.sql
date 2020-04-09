@@ -61,8 +61,7 @@ BEGIN
 					SET @pErrCode = 1;
 					RAISERROR ('Deleted operation is not allowed', 16, 1);
 				END
-				
-				IF (SELECT COUNT(*) FROM @vDataSet_SetAgentAccTypeSnapshot WHERE RecordState = 'I') > 0 BEGIN
+				ELSE IF (SELECT COUNT(*) FROM @vDataSet_SetAgentAccTypeSnapshot WHERE RecordState = 'I') > 0 BEGIN
 					INSERT INTO dbo.AgentAccTypeSnapshot
 					(
 						AgentCodeIn,
@@ -81,8 +80,7 @@ BEGIN
 						RecordState = 'I'
 
 				END
-				
-				IF (SELECT COUNT(*) FROM @vDataSet_SetAgentAccTypeSnapshot where RecordState = 'U') > 0 BEGIN						
+				ELSE IF (SELECT COUNT(*) FROM @vDataSet_SetAgentAccTypeSnapshot where RecordState = 'U') > 0 BEGIN						
 					UPDATE 
 						aats
 					SET

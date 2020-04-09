@@ -4,11 +4,11 @@ CREATE TABLE [dbo].[eRollTranDtlOperate]
 [wTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wReferRID] [bigint] NOT NULL,
 [wOperateTranRefNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wOperateTranDtlRID] [bigint] NOT NULL CONSTRAINT [DF__eRollTran__wOper__1A1FD08D] DEFAULT ((0)),
+[wOperateTranDtlRID] [bigint] NOT NULL CONSTRAINT [DF__eRollTran__wOper__027EE7D4] DEFAULT ((0)),
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eRollTran__wUpdD__03275C9C] DEFAULT ([dbo].[fnUTC8Now]()),
-[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__37376B3F] DEFAULT ('N')
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eRollTran__wUpdD__03730C0D] DEFAULT ([dbo].[fnUTC8Now]()),
+[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__7B2BD782] DEFAULT ('N')
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
@@ -94,5 +94,5 @@ END
 GO
 ALTER TABLE [dbo].[eRollTranDtlOperate] ADD CONSTRAINT [PK_eRollTranDtlOperate] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO
-CREATE CLUSTERED INDEX [PI_eRollTranDtlOperate01] ON [dbo].[eRollTranDtlOperate] ([wTranNo]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+CREATE CLUSTERED INDEX [PI_eRollTranDtlOperate01] ON [dbo].[eRollTranDtlOperate] ([wTranNo]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO

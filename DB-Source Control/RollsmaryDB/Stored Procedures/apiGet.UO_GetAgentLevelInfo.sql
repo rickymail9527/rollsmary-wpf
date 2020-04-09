@@ -48,3 +48,5 @@ BEGIN
 END
 
 GO
+GRANT EXECUTE ON  [apiGet].[UO_GetAgentLevelInfo] TO [ITUserSU]
+GO

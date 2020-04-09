@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spq].[GetExpenseDtl_EXP]
 /*
     版面：查數易--積分概況 -- 消費/卡消費 popup

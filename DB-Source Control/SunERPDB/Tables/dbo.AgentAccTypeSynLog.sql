@@ -15,15 +15,3 @@ CREATE TABLE [dbo].[AgentAccTypeSynLog]
 GO
 ALTER TABLE [dbo].[AgentAccTypeSynLog] ADD CONSTRAINT [PK_AgentAccTypeSynLog] PRIMARY KEY CLUSTERED  ([AgentCodeIn], [ApiName]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'OP#36540  ', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeSynLog', 'COLUMN', N'AgentCodeIn'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'這條Rec創建日期', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeSynLog', 'COLUMN', N'CrtTimestamp'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'欠M100天(扣除個人)/壞賬/停M戶口', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeSynLog', 'COLUMN', N'IsArrears100Days'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'eAPILogDone.wPostData', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeSynLog', 'COLUMN', N'PostData'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'eAPILogDone.wQueryStr', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeSynLog', 'COLUMN', N'QueryStr'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'eAPILogDone.RowID', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeSynLog', 'COLUMN', N'ReferRID'
-GO

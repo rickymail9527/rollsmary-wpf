@@ -262,14 +262,14 @@ BEGIN
 
 			--Account Lock------------------------------
 
-			IF @pErrCode = 0 AND (SELECT COUNT(1) FROM dbo.eApiAuthTranDtl eaatd WITH (NOLOCK)
+			IF @pErrCode = 0 AND EXISTS(SELECT 1 FROM dbo.eApiAuthTranDtl eaatd WITH (NOLOCK)
 				INNER JOIN dbo.eApiAuthTran eaat WITH (NOLOCK)
 				ON eaatd.wRefRowID = eaat.RowID
 				WHERE 
 				 eaatd.wStartDateTime >= DATEADD(MINUTE,@sFailLockTime * -1,@sCurDateTime)
 				AND eaatd.wProcessID = 'ACCOUNT_LOCK'
 				AND ((eaat.wAgentCodeIn = @sAgentCodeIn_Auth AND eaat.wAgentCodeIn_Auth = '') OR eaat.wAgentCodeIn_Auth = @sAgentCodeIn_Auth)
-				AND @pType NOT IN ('IPAD3BO','PITPAD')) > 0
+				AND @pType NOT IN ('IPAD3BO','PITPAD'))
 			BEGIN				
 				SET @pErrCode = '10016012';
 				--SET @pErrMsg = N'Account Suspended Due to over password verification failed times within time period';
@@ -287,7 +287,7 @@ BEGIN
 
 			SET @sFreeAgentLock = ISNULL(@sFreeAgentLock,'1900-01-01')
 
-			IF @pErrCode = 0 AND (SELECT COUNT(1) FROM dbo.eApiAuthTranDtl eaatd WITH (NOLOCK)
+			IF @pErrCode = 0 AND EXISTS(SELECT 1 FROM dbo.eApiAuthTranDtl eaatd WITH (NOLOCK)
 				INNER JOIN dbo.eApiAuthTran eaat WITH (NOLOCK)
 				ON eaatd.wRefRowID = eaat.RowID
 				WHERE 
@@ -300,7 +300,7 @@ BEGIN
 				AND eaatd.wStartDateTime >= @sFreeAgentLock
 				AND ((eaat.wAgentCodeIn = @sAgentCodeIn_Auth AND eaat.wAgentCodeIn_Auth = '') OR eaat.wAgentCodeIn_Auth = @sAgentCodeIn_Auth)
 				AND @pType NOT IN ('IPAD3BO','PITPAD')
-				) > 0
+				)
 			BEGIN				
 				SET @pErrCode = '10016004';
 				--SET @pErrMsg = N'Account Suspended Due to over password verification failed times within time period';

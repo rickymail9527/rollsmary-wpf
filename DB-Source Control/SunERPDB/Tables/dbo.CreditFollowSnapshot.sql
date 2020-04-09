@@ -25,18 +25,3 @@ CREATE TABLE [dbo].[CreditFollowSnapshot]
 GO
 ALTER TABLE [dbo].[CreditFollowSnapshot] ADD CONSTRAINT [PK_CreditFollowSnapshot] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'信貸跟進人', 'SCHEMA', N'dbo', 'TABLE', N'CreditFollowSnapshot', 'COLUMN', N'CreditFollowRID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'LIVE / DATE', 'SCHEMA', N'dbo', 'TABLE', N'CreditFollowSnapshot', 'COLUMN', N'DataType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'F: 已跟進
-W: 待審批
-N: 未跟進', 'SCHEMA', N'dbo', 'TABLE', N'CreditFollowSnapshot', 'COLUMN', N'RecStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'M: IOU
-F: 海外
-Y: 營運', 'SCHEMA', N'dbo', 'TABLE', N'CreditFollowSnapshot', 'COLUMN', N'RecType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'O - 借
-R - 還', 'SCHEMA', N'dbo', 'TABLE', N'CreditFollowSnapshot', 'COLUMN', N'TranType'
-GO

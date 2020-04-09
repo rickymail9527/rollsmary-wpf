@@ -6,5 +6,5 @@ CREATE TABLE [dbo].[CreditControlContactLabel]
 [ContinuousCount] [int] NOT NULL CONSTRAINT [DF_CreditControlContactLabel_ContinuousCount] DEFAULT ((0))
 ) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[CreditControlContactLabel] ADD CONSTRAINT [PK__CreditCo__E59E63BCC71A8534] PRIMARY KEY CLUSTERED  ([ContactRID], [LabelCode]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[CreditControlContactLabel] ADD CONSTRAINT [PK__CreditCo__E59E63BC63F71040] PRIMARY KEY CLUSTERED  ([ContactRID], [LabelCode]) ON [OLTP_DFG]
 GO

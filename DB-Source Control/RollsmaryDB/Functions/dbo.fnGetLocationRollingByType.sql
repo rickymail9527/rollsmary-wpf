@@ -47,7 +47,7 @@ BEGIN
 	CAST(sum(case when err.wRollTypeCode = 'CI' then err.wRollRatio * erd.wFxRateChip * erd.wFxRate else 0 end) AS numeric(22,4))
 	from cteAllRollTran er WITH (INDEX(PI_eRollTran01)) 
 	inner join cteAllRollTranDtl erd WITH (INDEX( PI_eRollTranDtl05)) ON er.wTranNo = erd.wTranNo
-	inner join Rollsmary.dbo.eRollTranDtlRatio err WITH (INDEX( eRollTranDtlRatio_idx)) ON erd.RowID = err.wReferRID
+	inner join Rollsmary.dbo.eRollTranDtlRatio err ON erd.RowID = err.wReferRID
 	where er.wDate between @StartDate and @EndDate
 	and er.wCompNo = @CompNo
 	and ((isnull(er.wRefNoBPlay,'') = '' and @Type = 'A')

@@ -391,7 +391,7 @@ AS
 						@sThisMonthEndDate DATE;				
 				SELECT @sThisMonthEndDate = msp.wEndDateTime FROM RollsMary.dbo.mSettlePeriod msp WITH(NOLOCK)
 				WHERE msp.wCompNo = 95 AND @sNowDate BETWEEN msp.wStartDateTime AND msp.wEndDateTime;
-				IF ISNULL(@sUpdDataSource,'')  <> 'MARY_UPDATE_COMMISSION_SETTING' AND  @sThisMonthEndDate = @sNowDate
+				IF ISNULL(@sUpdDataSource,'') <> 'MARY_UPDATE_COMMISSION_SETTING' AND  @sThisMonthEndDate = @sNowDate
 				BEGIN
 					SET @pErrMsg = N'每月最後一天為月結日,,不能修改下月佣金設定'
 					SET @pErrCode = 100301 

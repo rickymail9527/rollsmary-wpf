@@ -9,6 +9,4 @@ FROM mDevice d
 LEFT JOIN mCompany c ON d.wCompNo = c.wCompNo
 LEFT JOIN mLookUp l ON d.wUsageType = l.wCode
 
-
-
 GO

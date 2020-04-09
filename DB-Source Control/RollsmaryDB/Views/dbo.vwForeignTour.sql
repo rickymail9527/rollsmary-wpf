@@ -6,7 +6,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwForeignTour]
+CREATE View [dbo].[vwForeignTour]
 AS
 Select ft.RowID,ft.wCageCodeIn,ft.wCompNo,ft.wAgentCodeIn, m.wAgentCode_Display, 
 	   m.wCName as wAgentCName, ft.wTourType, ft.wForeignTourNo, ft.wDate, ft.wGameSite, l.wTitle as wGameSiteName, ft.wStartDate, ft.wRemark,
@@ -18,8 +18,6 @@ Select ft.RowID,ft.wCageCodeIn,ft.wCompNo,ft.wAgentCodeIn, m.wAgentCode_Display,
 	LEFT JOIN mAgent m ON m.wAgentCodeIn = ft.wAgentCodeIn
 	LEFT JOIN (Select distinct wForeignTourNo From eForeignTran) fta on fta.wForeignTourNo = ft.wForeignTourNo
 	
-
-
 
 
 

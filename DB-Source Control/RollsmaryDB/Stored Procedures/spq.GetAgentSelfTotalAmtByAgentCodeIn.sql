@@ -23,7 +23,7 @@ BEGIN
 		  UNION ALL
 		  SELECT RowID, wTranType, wAmount, wAgentCodeIn FROM arch.vwIOUTran AS vit
 	   )
-	   SELECT @pAgentSelfTotalAmount = SUM(CASE WHEN (wTranType='IR' OR wTranType = 'SR' OR wTranType = 'CIR' OR wTranType = 'PR') THEN (-1*wAmount) ELSE wAmount END) 
+	   SELECT @pAgentSelfTotalAmount = SUM(CASE WHEN (wTranType='IR' OR wTranType = 'SR' OR wTranType = 'CIR') THEN (-1*wAmount) ELSE wAmount END) 
 	   FROM cteAllIOUTran
 	   WHERE wAgentCodeIn = @pAgentCodeIn
 	ELSE BEGIN
@@ -31,5 +31,4 @@ BEGIN
 	END
 	RETURN 0
 END 
-
 GO

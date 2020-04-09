@@ -42,6 +42,11 @@ BEGIN
 		,wShowType VARCHAR(20)
 	)
 
+	CREATE TABLE #sMDAgentList(
+	    wAgentCodeIn VARCHAR(14),
+		wUpdDt DATETIME2
+	)
+
 	INSERT INTO @LabelList (
 		wLabel,
 		wSeq,
@@ -57,7 +62,7 @@ BEGIN
 		mal.wLabelTitle,
 		mal.wForeGroundColor
 	FROM dbo.mAgentLabel mal
-	WHERE mal.wLang = @pLang
+	WHERE mal.wLang = @pLang AND (mal.wLabelCode <> 'EXP_BOSS_SPECIAL' OR (mal.wLabelCode = 'EXP_BOSS_SPECIAL' AND mal.wDepartmentCD = 'ROOM'))
 
 	INSERT INTO #ShowLabel SELECT 'DIRECTCREDITACC', 'AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'HASIVRPWD','AGENTSUMMARY'
@@ -70,13 +75,18 @@ BEGIN
 	INSERT INTO #ShowLabel SELECT 'CREDITEXPIRE', 'AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'LVL2CREDIT', 'AGENTSUMMARY'
 
+
 	INSERT INTO #ShowLabel SELECT 'CASHSECRETPLAY', 'AGENTSUMMARY'			--偷食現金
 	INSERT INTO #ShowLabel SELECT 'CREDITSECRETPLAY', 'AGENTSUMMARY'		--偷食批額
 	INSERT INTO #ShowLabel SELECT 'SECRETPLAY', 'AGENTSUMMARY'				--兩者皆偷食
 	INSERT INTO #ShowLabel SELECT 'FREEMARGIN_UP', 'AGENTSUMMARY'			--免保證金-上線
 	--INSERT INTO #ShowLabel SELECT 'FREEMARGIN_DN', 'AGENTSUMMARY'			--免保證金-下線
 	INSERT INTO #ShowLabel SELECT 'COMPANY_ACCT', 'AGENTSUMMARY'			--公司戶口
-		
+	INSERT INTO #ShowLabel SELECT 'MD_CLIENT', 'AGENTSUMMARY'				--MD客戶
+	INSERT INTO #ShowLabel SELECT 'EXP_BOSS_SPECIAL', 'AGENTSUMMARY'		--消費特批
+
+	INSERT INTO #ShowLabel SELECT 'STATUS_RECOVER', 'AGENTSUMMARY'
+	INSERT INTO #ShowLabel SELECT 'NO_FOLLOW', 'AGENTSUMMARY'
 	---------------------------------------------------
 
 	--DECLARE @ResultData TABLE
@@ -96,7 +106,7 @@ BEGIN
 	CREATE TABLE #GetAgentLabel_ResultData
 	(
 		wAgentCodeIn VARCHAR(14)
-		,wLabel NVARCHAR(20)
+		,wLabel VARCHAR(30)
 		,wSeq INT
 		,wColorA VARCHAR(20)
 		,wColorB VARCHAR(20)
@@ -447,25 +457,59 @@ BEGIN
 		mAgentLevel int
 	)
 
+	SELECT ag.wAgentCodeIn
+	INTO #sAgentList
+	FROM dbo.mAgent ag WHERE wType = 'AGENT' AND (ag.wAgentCodeIn = @pAgentCodeIn	OR ISNULL(@pAgentCodeIn, '') = '')
+
 	-- CreditControl ------------------------------------------------------------------------------------------
-	;WITH cteLastSeq AS(
-		SELECT wAgentCodeIn, wSeq = MAX(wSeq)
-		FROM eCreditControlContact
-		WHERE wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = ''
-		GROUP BY wAgentCodeIn
+	;WITH cteAllCreditControlContact AS (
+		SELECT 
+		ect.RowID,
+		ect.wAgentCodeIn,
+		ect.wSeq,
+		ect.wRefNo,
+		ect.wStatus,
+		ect.wAppointmentStatus,
+		ect.wAppointmentDate,
+		ect.wSolution
+		FROM dbo.eCreditControlContact AS ect WITH (nolock) 
+		INNER JOIN #sAgentList al
+		ON ect.wAgentCodeIn = al.wAgentCodeIn
+		UNION ALL
+		SELECT 
+		vct.RowID,
+		vct.wAgentCodeIn,
+		vct.wSeq,
+		vct.wRefNo,
+		vct.wStatus,
+		vct.wAppointmentStatus,
+		vct.wAppointmentDate,
+		vct.wSolution
+		FROM arch.vwCreditControlContact AS vct WITH (nolock) 
+		INNER JOIN #sAgentList al
+		ON vct.wAgentCodeIn = al.wAgentCodeIn
+	), cteCreditControlContactLast AS (
+		SELECT ROW_NUMBER() OVER (PARTITION BY wAgentCodeIn ORDER BY wSeq DESC) RN, RowID, wAgentCodeIn, wSeq, wRefNo, wStatus, wAppointmentStatus, wAppointmentDate, wSolution FROM cteAllCreditControlContact
 	)
 
+	SELECT * INTO #sAllCreditControlContact
+	FROM cteCreditControlContactLast WITH (nolock)
+	WHERE RN = 1
 
-	SELECT ccc.wAgentCodeIn, ccc.RowID
-	INTO #sLastContact
-	FROM eCreditControlContact ccc
-	INNER JOIN cteLastSeq cls ON ccc.wSeq = cls.wSeq
-		
 	
-	;WITH  cteLastAssessDate AS (
+	
+	;WITH cteAllCreditControlAccess AS (
+		SELECT RowID, wAgentCodeIn, wDate, wRefNo, wDept, wStatus FROM dbo.eCreditControlAssess AS ecca WITH (nolock)
+		UNION ALL
+		SELECT RowID, wAgentCodeIn, wDate, wRefNo, wDept, wStatus FROM arch.vwCreditControlAssess AS vcca WITH (nolock)
+	),	cteAllCreditControlCase AS (
+		SELECT RowID, wRefNo, wStatus FROM dbo.eCreditControlCase AS ecca WITH (nolock)
+		UNION ALL
+		SELECT RowID, wRefNo, wStatus FROM arch.vwCreditControlCase AS vcca WITH (nolock)
+	),	cteLastAssessDate AS (
 		SELECT ca.wAgentCodeIn, wDate = MAX(ca.wDate)
-		FROM eCreditControlAssess ca
-		INNER JOIN dbo.eCreditControlCase cCase
+		FROM cteAllCreditControlAccess ca WITH (nolock) 
+		INNER JOIN cteAllCreditControlCase cCase WITH (nolock) 
 		ON ca.wRefNo = cCase.wRefNo
 		WHERE (ca.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '') 
 		AND ca.wDept = 'CENTRALCREDIT' -- 只睇信貸部
@@ -476,20 +520,26 @@ BEGIN
 
 	SELECT cca.wAgentCodeIn, cca.RowID
 	INTO #sLastAssess
-	FROM eCreditControlAssess cca
+	FROM cteAllCreditControlAccess cca WITH (nolock) 
 	INNER JOIN cteLastAssessDate cla ON cca.wDate = cla.wDate
 	
-
+	;WITH cteAllCreditControlCase AS (
+		SELECT RowID, wRefNo, wStatus, wAgentCodeIn FROM dbo.eCreditControlCase AS ecca WITH (nolock)
+		UNION ALL
+		SELECT RowID, wRefNo, wStatus, wAgentCodeIn FROM arch.vwCreditControlCase AS vcca WITH (nolock)
+	),
+	cteAllCreditControlContactDtl AS (
+		SELECT wContactRID, wSeqNo, wLabel, wRefNo FROM dbo.eCreditControlContactDtl AS ecccd WITH (nolock)
+		UNION ALL
+		SELECT wContactRID, wSeqNo, wLabel, wRefNo FROM arch.vwCreditControlContactDtl AS vcccd WITH (nolock)
+	)
 	INSERT INTO #GetAgentLabel_ResultData
 	SELECT cCase.wAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
-	FROM eCreditControlContact ccc
-	INNER JOIN dbo.eCreditControlCase cCase
+	FROM #sAllCreditControlContact ccc
+	INNER JOIN cteAllCreditControlCase cCase WITH (nolock) 
 		ON ccc.wRefNo = cCase.wRefNo
-	INNER JOIN dbo.eCreditControlContactDtl cccd
+	INNER JOIN cteAllCreditControlContactDtl cccd WITH (nolock) 
 		ON ccc.RowID = cccd.wContactRID
-	INNER JOIN #sLastContact lc 
-		ON ccc.RowID = lc.RowID 
-		AND ccc.wAgentCodeIn = lc.wAgentCodeIn
 	INNER JOIN @LabelList ll ON ll.wLabel  = cccd.wLabel
 	WHERE cCase.wStatus = 'A'
 		AND ccc.wStatus = 'A'
@@ -497,12 +547,17 @@ BEGIN
 	
 	
 	-- 資產配置中
+	;WITH cteAllCreditControlCase AS (
+		SELECT RowID, wRefNo, wStatus, wAgentCodeIn FROM dbo.eCreditControlCase AS ecca WITH (nolock)
+		UNION ALL
+		SELECT RowID, wRefNo, wStatus, wAgentCodeIn FROM arch.vwCreditControlCase AS vcca WITH (nolock)
+	)
 	INSERT INTO #GetAgentLabel_ResultData
 	SELECT cCase.wAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
-	FROM RollsMary_Doc.dbo.eDocument doc
-	INNER JOIN eCreditControlCase cCase
+	FROM RollsMary_Doc.dbo.eDocument doc WITH (nolock) 
+	INNER JOIN cteAllCreditControlCase cCase WITH (nolock) 
 		ON doc.wRefRID = cCase.wAgentCodeIn
-	INNER JOIN #sLastContact lc 
+	INNER JOIN #sAllCreditControlContact lc 
 		ON doc.wRefRID = lc.wAgentCodeIn
 	INNER JOIN @LabelList ll 
 		ON ll.wLabel = 'REALLOCATE'
@@ -513,12 +568,17 @@ BEGIN
 
 
 	-- 未評估戶口
+	;WITH cteAllCreditControlAccess AS (
+		SELECT RowID, wAgentCodeIn, wRemark FROM dbo.eCreditControlAssess AS ecca WITH (nolock)
+		UNION ALL
+		SELECT RowID, wAgentCodeIn, wRemark FROM arch.vwCreditControlAssess AS vcca WITH (nolock)
+	)
 	INSERT INTO #GetAgentLabel_ResultData
 	SELECT Ext.wAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
-	FROM dbo.mAgentExt Ext
-	INNER JOIN #sLastContact lc 
+	FROM dbo.mAgentExt Ext WITH (nolock) 
+	INNER JOIN #sAllCreditControlContact lc 
 		ON Ext.wAgentCodeIn = lc.wAgentCodeIn
-	INNER JOIN dbo.eCreditControlAssess ca
+	INNER JOIN cteAllCreditControlAccess ca WITH (nolock) 
 		ON lc.wAgentCodeIn = ca.wAgentCodeIn
 	INNER JOIN #sLastAssess cla
 		ON ca.RowID = cla.RowID
@@ -534,41 +594,66 @@ BEGIN
 
 	if (@pAgentCodeIn ='' and (@pType ='ALL' or @pType ='CREDITCONTROL') )  --  ALL Agent and Type
 	begin		
-		;with cteMarkerHold as 
+		;with cteAllIOUTran AS (
+		  SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM dbo.eIOUTran AS eit with (nolock)
+		  UNION ALL
+		  SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM arch.vwIOUTran AS vit with (nolock)
+		),
+		cteAllSpecialIOUTran AS (
+			SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM dbo.eSpecialIOUTran AS esit WITH (nolock)
+			UNION ALL
+			SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM arch.vwSpecialIOUTran AS vsit WITH (nolock)
+		),
+		cteMarkerHold as 
 		(
 			SELECT 
 				wAgentCodeIn	
 			FROM 
-				dbo.eIOUTran with (nolock) WHERE RIGHT(wTranType, 1) = 'O' AND wStatus = 'O'	AND wRollSource = 'HOLD_COMM'
+				cteAllIOUTran WITH (nolock) WHERE RIGHT(wTranType, 1) = 'O' AND wStatus = 'O'	AND wRollSource = 'HOLD_COMM'
 			UNION ALL
 			SELECT 
 				wAgentCodeIn	
 			FROM 
-				dbo.eSpecialIOUTran with (nolock) WHERE RIGHT(wTranType, 1) = 'O' AND wStatus = 'O'	AND wRollSource = 'HOLD_COMM'
+				cteAllSpecialIOUTran with (nolock) WHERE RIGHT(wTranType, 1) = 'O' AND wStatus = 'O'	AND wRollSource = 'HOLD_COMM'
 		)
 
 		INSERT  INTO #GetAgentLabel_ResultData
 		SELECT  
 			wAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
 		FROM 
-			cteMarkerHold
+			cteMarkerHold WITH (nolock) 
 		INNER JOIN @LabelList ll 
 			ON ll.wLabel = 'MARKERHOLDCOMM'
 	end
 	else
 	begin 
-		IF ((SELECT COUNT(1)
-				FROM dbo.eIOUTran
-				WHERE wAgentCodeIn = @pAgentCodeIn
-					AND RIGHT(wTranType, 1) = 'O'
-					AND wStatus = 'O'
-					AND wRollSource = 'HOLD_COMM') > 0 OR
-						(SELECT COUNT(1)
-							FROM dbo.eSpecialIOUTran
-							WHERE wAgentCodeIn = @pAgentCodeIn
-							AND RIGHT(wTranType, 1) = 'O'
-							AND wStatus = 'O'
-							AND wRollSource = 'HOLD_COMM') > 0 )
+		DECLARE @sIOUCnt INT = 0, @sSIOUCnt INT = 0;
+
+		WITH cteAllIOUTran AS (
+		  SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM dbo.eIOUTran AS eit WITH (nolock) 
+		  UNION ALL
+		  SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM arch.vwIOUTran AS vit WITH (nolock) 
+		)
+	     SELECT @sIOUCnt = COUNT(1)
+	     FROM cteAllIOUTran WITH (nolock) 
+	     WHERE wAgentCodeIn = @pAgentCodeIn
+	         AND RIGHT(wTranType, 1) = 'O'
+	         AND wStatus = 'O'
+	         AND wRollSource = 'HOLD_COMM';
+
+		WITH cteAllSpecialIOUTran AS (
+			SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM dbo.eSpecialIOUTran AS esit WITH (nolock)
+			UNION ALL
+			SELECT RowID, wAgentCodeIn, wTranType, wStatus, wRollSource FROM arch.vwSpecialIOUTran AS vsit WITH (nolock)
+		)
+		SELECT @sSIOUCnt = COUNT(1)
+		FROM cteAllSpecialIOUTran WITH (nolock) 
+		WHERE wAgentCodeIn = @pAgentCodeIn
+			   AND RIGHT(wTranType, 1) = 'O'
+			   AND wStatus = 'O'
+			   AND wRollSource = 'HOLD_COMM';
+
+		IF ((@sIOUCnt) > 0 OR (@sSIOUCnt) > 0 )
 		BEGIN
 			INSERT  INTO #GetAgentLabel_ResultData
 			SELECT  @pAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
@@ -589,7 +674,7 @@ BEGIN
 			SELECT
 				miou.wAgentCodein,
 				max(wCurDateTime) as wCurDateTime
-			FROM dbo.eIOUTran miou
+			FROM dbo.eIOUTran miou WITH (nolock) 
 			WHERE miou.wCurDateTime > @s60Days
 				AND RIGHT(wTranType, 1) = 'R'					
 				AND ISNULL(wIsVoid, 'N') != 'Y'
@@ -600,7 +685,7 @@ BEGIN
 			SELECT 
 				miou.wAgentCodein,
 				max(wCurDateTime) as wCurDateTime
-			FROM dbo.eSpecialIOUTran miou
+			FROM dbo.eSpecialIOUTran miou WITH (nolock) 
 			WHERE miou.wCurDateTime > @s60Days
 				AND RIGHT(wTranType, 1) = 'R'					
 				AND ISNULL(wIsVoid, 'N') != 'Y'
@@ -613,7 +698,7 @@ BEGIN
 			wAgentCodeIn, 
 			max(wCurDateTime) as wCurDateTime
 		from 
-			cteIOUDtl
+			cteIOUDtl WITH (nolock) 
 		group by
 			wAgentCodeIn
 		)
@@ -621,7 +706,7 @@ BEGIN
 		SELECT  
 			wAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
 		from 
-			cteIOU
+			cteIOU WITH (nolock) 
 		JOIN @LabelList ll 
 			ON ll.wLabel = '60RETURN'
 		where
@@ -630,11 +715,21 @@ BEGIN
 	ELSE
 	BEGIN
 		DECLARE @sIsShowReturn VARCHAR(1) = '';
-		WITH cteIOU
+		WITH cteAllIOUTran AS (
+		  SELECT RowID, wCurDateTime, wTranType, wAgentCodeIn, wIsVoid, wAmount FROM dbo.eIOUTran AS eit WITH (nolock)
+		  UNION ALL
+		  SELECT RowID, wCurDateTime, wTranType, wAgentCodeIn, wIsVoid, wAmount FROM arch.vwIOUTran AS vit WITH (nolock)
+		),
+		cteAllSpecialIOUTran AS (
+			SELECT RowID, wCurDateTime, wTranType, wAgentCodeIn, wIsVoid, wAmount FROM dbo.eSpecialIOUTran AS esit WITH (nolock)
+			UNION ALL
+			SELECT RowID, wCurDateTime, wTranType, wAgentCodeIn, wIsVoid, wAmount FROM arch.vwSpecialIOUTran AS vsit WITH (nolock)
+		),
+		cteIOU
 		AS ( 
 			SELECT
 				wCurDateTime
-			FROM dbo.eIOUTran miou
+			FROM cteAllIOUTran miou WITH (nolock) 
 			WHERE RIGHT(wTranType, 1) = 'R'
 					AND wAgentCodeIn = @pAgentCodeIn
 					AND ISNULL(wIsVoid, 'N') != 'Y'
@@ -642,14 +737,14 @@ BEGIN
 			UNION ALL
 			SELECT 
 				wCurDateTime
-			FROM dbo.eSpecialIOUTran miou
+			FROM cteAllSpecialIOUTran miou WITH (nolock) 
 			WHERE RIGHT(wTranType, 1) = 'R'
 					AND wAgentCodeIn = @pAgentCodeIn
 					AND ISNULL(wIsVoid, 'N') != 'Y'
 					AND wAmount > 0)
 		SELECT TOP 1
 			@sIsShowReturn = CASE when DATEDIFF(DAY, wCurDateTime, dbo.fnUTC8Now()) >= 60 THEN 'Y' ELSE '' END
-		FROM cteIOU
+		FROM cteIOU WITH (nolock) 
 		ORDER BY wCurDateTime DESC
 
 		IF (@sIsShowReturn = 'Y')
@@ -834,7 +929,7 @@ BEGIN
 			,wRealOutstanding_CH_OD
 			,wRealOutstanding_Y_OD
 			,wRealOutstanding_F_OD
-		FROM dbo.mAgentCredit WHERE wType = 'LIVE'
+		FROM dbo.mAgentCredit WITH (nolock) WHERE wType = 'LIVE'
 
 		INSERT INTO #GetAgentLabel_ResultData
 		  SELECT  
@@ -890,17 +985,21 @@ BEGIN
 	-- 批額到期
 	DECLARE @sCreditExpire VARCHAR(1) = '';
 	DECLARE @sExpiryDay INT;
-    SELECT  @sExpiryDay = CAST(wValue AS INT) FROM dbo.mSysTable WHERE wItemCode = 'DIRECTCREDITEXPIRYDAY' AND wType = 'SYS';
+    SELECT  @sExpiryDay = CAST(wValue AS INT) FROM dbo.mSysTable WITH (nolock) WHERE wItemCode = 'DIRECTCREDITEXPIRYDAY' AND wType = 'SYS';
 
 	IF (@pAgentCodeIn ='' and (@pType ='ALL' or @pType ='CREDITCONTROL') )  --  ALL Agent and Type
 	BEGIN
-		;with cteLastCredit as (
+		;with cteAllCreditTran AS (
+			SELECT RowID, wAgentCodeIn, wCurDateTime, wStatus, wCreditExpiryDate FROM dbo.eCreditTran AS ect WITH (nolock)
+			UNION ALL
+			SELECT RowID, wAgentCodeIn, wCurDateTime, wStatus, wCreditExpiryDate FROM arch.vwCreditTran AS vct WITH (nolock)
+		), cteLastCredit as (
 			SELECT 
 				(ROW_NUMBER() OVER(PARTITION BY ec.wAgentCodeIn ORDER BY ec.wAgentCodeIn ASC)) AS wRID,				
 				ec.wAgentCodeIn,			
 				max(ec.wCurDateTime) as wCurDateTime
 			FROM 
-				dbo.eCreditTran ec with (nolock)
+				cteAllCreditTran ec with (nolock)
 			INNER JOIN 
 				dbo.mAgent ma with (nolock) ON ma.wAgentCodeIn = ec.wAgentCodeIn
 			WHERE 
@@ -914,15 +1013,15 @@ BEGIN
 				ec.wAgentCodeIn
 				,wCreditExpire = CASE WHEN DATEDIFF(DAY, ISNULL(ec.wCreditExpiryDate, DATEADD(DAY, @sExpiryDay, ec.wCurDateTime)), CONVERT(DATE, dbo.fnUTC8Now())) > 0 THEN 'Y' ELSE 'N' END
 			FROM 
-				dbo.eCreditTran ec with (nolock)
+				cteAllCreditTran ec with (nolock)
 			INNER JOIN 
-				cteLastCredit cr ON cr.wAgentCodeIn = ec.wAgentCodeIn and ec.wCurDateTime=cr.wCurDateTime and cr.wRID=1
+				cteLastCredit cr WITH (nolock) ON cr.wAgentCodeIn = ec.wAgentCodeIn and ec.wCurDateTime=cr.wCurDateTime and cr.wRID=1
 		)
 		INSERT  INTO #GetAgentLabel_ResultData
 			SELECT  
 				wAgentCodeIn, ll.wLabel, ll.wSeq, ll.wColorA,ll.wColorB,ll.wTitle ,ll.wTextColor
 			FROM
-				cteCredit
+				cteCredit WITH (nolock) 
 			INNER JOIN
 				@LabelList ll 
 				ON ll.wLabel = 'CREDITEXPIRE'
@@ -931,10 +1030,15 @@ BEGIN
 	END
 	ELSE
 	BEGIN
+		;WITH cteAllCreditTran AS (
+			SELECT RowID, wAgentCodeIn, wStatus, wCurDateTime, wCreditExpiryDate FROM dbo.eCreditTran AS ect WITH (nolock)
+			-- UNION ALL
+			-- SELECT RowID, wAgentCodeIn, wStatus, wCurDateTime, wCreditExpiryDate FROM arch.vwCreditTran AS vct WITH (nolock)
+		)
 		SELECT TOP 1
 			@sCreditExpire = CASE WHEN DATEDIFF(DAY, ISNULL(ec.wCreditExpiryDate, DATEADD(DAY, @sExpiryDay, ec.wCurDateTime)), CONVERT(DATE, dbo.fnUTC8Now())) > 0 THEN 'Y' ELSE 'N' END
-		FROM dbo.eCreditTran ec
-		INNER JOIN dbo.mAgent ma 
+		FROM cteAllCreditTran ec
+		INNER JOIN dbo.mAgent ma WITH (nolock) 
 			ON ma.wAgentCodeIn = ec.wAgentCodeIn
 		WHERE 
 			ec.wAgentCodeIn = @pAgentCodeIn
@@ -979,10 +1083,7 @@ BEGIN
 	,ll.wColorB
 	,ll.wTitle  
 	,ll.wTextColor
-	FROM eCreditControlContact ccc	
-	INNER JOIN #sLastContact lc 
-		ON ccc.RowID = lc.RowID 
-		AND ccc.wAgentCodeIn = lc.wAgentCodeIn
+	FROM #sAllCreditControlContact ccc	
 	JOIN @LabelList ll 
 	ON 1 = 1
 	WHERE 
@@ -1002,14 +1103,19 @@ BEGIN
 		)
 
 	
-	
-	SELECT ag.wAgentCodeIn, ag.wType, ag.wIVRPwd, ag.wStatus, ag.wIsDirectCreditAcc, ag.wExpAutoTransfer, ag.wLvl2CreditContractNo,
-		ext.wStopM,ext.wCreditBlackList,ext.wSmallAmount,ext.wLabelCashSecretPlay,ext.wLabelCreditSecretPlay,ext.wLabelIsFreeMargin,ext.wStopSettleTran
+
+
+
+
+	SELECT ag.wAgentCodeIn, ag.wType, ag.wIVRPwd, ag.wStatus, ag.wIsDirectCreditAcc, ext.wExpAutoPay, ag.wLvl2CreditContractNo,
+		ext.wStopM,ext.wCreditBlackList,ext.wSmallAmount,ext.wLabelCashSecretPlay,ext.wLabelCreditSecretPlay,ext.wLabelIsFreeMargin,ext.wStopSettleTran,ext.wStatusRecoverCount
 	INTO #tmpAgentData
-	FROM dbo.mAgent ag
-	INNER JOIN dbo.mAgentExt ext
+	FROM #sAgentList al
+	INNER JOIN dbo.mAgent ag WITH (nolock) 
+		ON al.wAgentCodeIn = ag.wAgentCodeIn
+	INNER JOIN dbo.mAgentExt ext WITH (nolock) 
 		ON ag.wAgentCodeIn = ext.wAgentCodeIn
-	WHERE (ag.wAgentCodeIn = @pAgentCodeIn	OR ISNULL(@pAgentCodeIn, '') = '')
+
 
 
 	INSERT INTO #GetAgentLabel_ResultData
@@ -1018,7 +1124,7 @@ BEGIN
 	,ll.wSeq
 	,ll.wColorA
 	,ll.wColorB
-	,ll.wTitle
+	,CASE WHEN ll.wLabel = 'STATUS_RECOVER' THEN CONCAT(ll.wTitle, ag.wStatusRecoverCount) ELSE ll.wTitle END 
 	,ll.wTextColor
 	FROM #tmpAgentData ag 
 	JOIN @LabelList ll 
@@ -1030,16 +1136,19 @@ BEGIN
 	OR (ll.wLabel = 'INACTIVE' AND ag.wStatus = 'I' AND @pType IN ('ALL','AGENTSUMMARY'))
 	OR (ll.wLabel = 'STOPSETTLETRAN' AND ISNULL(ag.wStopSettleTran, 'N') = 'Y' AND @pType IN ('ALL','AGENTSUMMARY'))
 	OR (ll.wLabel = 'DIRECTCREDITACC' AND ISNULL(ag.wIsDirectCreditAcc, 'N') = 'Y' )	
-	OR (ll.wLabel = 'STOPM' AND ISNULL(ag.wStopM, 'N') = 'Y' AND ISNULL(ag.wCreditBlackList, 'N') = 'N')
+	OR (ll.wLabel = 'STOPM' AND ISNULL(ag.wStopM, 'N') = 'Y')-- AND ISNULL(ag.wCreditBlackList, 'N') = 'N')
 	OR (ll.wLabel = 'SMALL_CREDIT' AND ISNULL(ag.wSmallAmount, 'N') = 'Y')	
-	OR (ll.wLabel = 'AUTOPAY' AND ISNULL(ag.wExpAutoTransfer,'N') = 'Y' AND @pType IN ('ALL','AGENTSUMMARY'))
+	OR (ll.wLabel = 'AUTOPAY' AND ISNULL(ag.wExpAutoPay,'N') = 'Y' AND @pType IN ('ALL','AGENTSUMMARY'))
 	OR (ll.wLabel = 'LVL2CREDIT' AND ISNULL(ag.wLvl2CreditContractNo,'')<>'' AND ISNULL(ag.wIsDirectCreditAcc, 'N') = 'N' )
 	OR (ll.wLabel = 'CASHSECRETPLAY' AND ISNULL(ag.wLabelCashSecretPlay, 'N') = 'Y' AND ISNULL(ag.wLabelCreditSecretPlay, 'N') = 'N' AND @pType IN ('ALL','AGENTSUMMARY'))	
 	OR (ll.wLabel = 'CREDITSECRETPLAY' AND ISNULL(ag.wLabelCreditSecretPlay, 'N') = 'Y' AND ISNULL(ag.wLabelCashSecretPlay, 'N') = 'N' AND @pType IN ('ALL','AGENTSUMMARY'))	
 	OR (ll.wLabel = 'SECRETPLAY' AND ISNULL(ag.wLabelCashSecretPlay, 'N') = 'Y' AND ISNULL(ag.wLabelCreditSecretPlay, 'N') = 'Y' AND @pType IN ('ALL','AGENTSUMMARY'))	
 	OR (ll.wLabel = 'FREEMARGIN_UP' AND ISNULL(ag.wLabelIsFreeMargin, 'N') = 'Y' AND @pType IN ('ALL','AGENTSUMMARY'))	
+	OR (ll.wLabel = 'BLACKLIST' AND ISNULL(ag.wCreditBlackList, 'N') = 'Y' AND @pType IN ('ALL','CREDITCONTROL'))
+	OR (ll.wLabel = 'STATUS_RECOVER' AND ISNULL(ag.wStatusRecoverCount, 0) > 0 AND @pType IN ('ALL','AGENTSUMMARY'))	
 	)
 	
+
 	--公司戶口
 	INSERT INTO #GetAgentLabel_ResultData
 	SELECT ai.wAgentCodeIn
@@ -1049,10 +1158,149 @@ BEGIN
 	,ll.wColorB
 	,ll.wTitle
 	,ll.wTextColor
-	FROM dbo.mAgentIdentity ai
+	FROM dbo.mAgentIdentity ai WITH (nolock) 
 	JOIN @LabelList ll
 	ON ll.wLabel = 'COMPANY_ACCT'
-	WHERE ai.wType = 'COMPANY_ACCT' AND wValue = 'Y'
+	WHERE ai.wType = 'COMPANY_ACCT' AND wValue = 'Y' AND
+	(ai.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+
+	--消費特批
+	INSERT INTO #GetAgentLabel_ResultData
+	SELECT ai.wAgentCodeIn
+	,ll.wLabel
+	,ll.wSeq
+	,ll.wColorA
+	,ll.wColorB
+	,ll.wTitle
+	,ll.wTextColor
+	FROM dbo.mAgentIdentity ai WITH (nolock) 
+	JOIN @LabelList ll
+	ON ll.wLabel = 'EXP_BOSS_SPECIAL'
+	JOIN dbo.mDepartment md ON ai.wDeptRid = md.RowID AND md.wActive = 'A' AND md.wUserLineGrp = ''
+	WHERE ai.wType = 'EXP_BOSS_SPECIAL' AND wValue = 'Y' AND md.wCode = 'ROOM' AND
+	(ai.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+
+	----------------------------------------------
+	-- Get MD Agent List
+	/*
+	INSERT INTO #sMDAgentList (wAgentCodeIn, wUpdDt)
+	--EXEC [spq].[GetMDAgentServeLst] @pAgentCodeIn
+	SELECT * 
+	--INTO #sMDAgentList
+	FROM dbo.fnGetMDAgentLst()
+	WHERE (wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
+	*/
+
+	--/*
+	;WITH cteInLine AS (
+		SELECT ma.wAgentCodeIn, CASE WHEN md.wUpdDt > ISNULL(ma.wUpdDt,ma.wCreateDate) THEN md.wUpdDt ELSE ISNULL(ma.wUpdDt,ma.wCreateDate) END AS wUpdDt
+		FROM dbo.mAgent ma WITH (NOLOCK)
+		INNER JOIN mAgentMD md WITH (NOLOCK)
+		ON ma.wUpLvlAgentCodeIn = md.wAgentCodeIn
+		AND md.wStatus = 'A'
+		WHERE ma.wType = 'AGENT'
+			AND ma.wStatus = 'A'
+			AND md.wType = 'INCLUDE_LINE'
+	), cteExLine AS (
+		SELECT ma.wAgentCodeIn
+		FROM dbo.mAgent ma WITH (NOLOCK)
+		INNER JOIN mAgentMD md WITH (NOLOCK)
+		ON ma.wUpLvlAgentCodeIn = md.wAgentCodeIn
+		AND md.wStatus = 'A'
+		WHERE ma.wType = 'AGENT'
+			AND ma.wStatus = 'A'
+			AND md.wType = 'EXCLUDE_LINE'
+	), cteLine AS (
+		SELECT il.wAgentCodeIn, il.wUpdDt FROM cteInLine il
+		LEFT JOIN cteExLine el
+		ON il.wAgentCodeIn = el.wAgentCodeIn
+		WHERE el.wAgentCodeIn IS NULL
+	), cteInAgent AS (
+		SELECT il.wAgentCodeIn, il.wUpdDt FROM cteLine il
+		UNION ALL
+		SELECT ma.wAgentCodeIn, CASE WHEN md.wUpdDt > ISNULL(ma.wUpdDt,ma.wCreateDate) THEN md.wUpdDt ELSE ISNULL(ma.wUpdDt,ma.wCreateDate) END AS wUpdDt
+		FROM dbo.mAgent ma WITH (NOLOCK)
+		INNER JOIN mAgentMD md WITH (NOLOCK)
+		ON ma.wAgentCodeIn = md.wAgentCodeIn
+		AND md.wStatus = 'A'
+		WHERE ma.wType = 'AGENT'
+			AND ma.wStatus = 'A'
+			AND md.wType = 'INCLUDE_AGENT'
+	), cteInAgent_Group AS (
+		SELECT il.wAgentCodeIn, MAX(il.wUpdDt) AS wUpdDt FROM cteInAgent il GROUP BY il.wAgentCodeIn
+	), cteExAgent AS (
+		SELECT ma.wAgentCodeIn
+		FROM dbo.mAgent ma WITH (NOLOCK)
+		INNER JOIN mAgentMD md WITH (NOLOCK)
+		ON ma.wAgentCodeIn = md.wAgentCodeIn
+		AND md.wStatus = 'A'
+		WHERE ma.wType = 'AGENT'
+			AND ma.wStatus = 'A'
+			AND md.wType = 'EXCLUDE_AGENT'
+	), cteAgent AS (
+		SELECT il.wAgentCodeIn, il.wUpdDt FROM cteInAgent_Group il
+		LEFT JOIN cteExAgent el
+		ON il.wAgentCodeIn = el.wAgentCodeIn
+		WHERE el.wAgentCodeIn IS NULL
+	)	
+	INSERT INTO #sMDAgentList (wAgentCodeIn, wUpdDt)
+	SELECT * FROM cteAgent
+		WHERE @pAgentCodeIn = '' OR wAgentCodeIn = @pAgentCodeIn
+	--*/
+	----------------------------------------------
+
+
+	--MD客
+	INSERT INTO #GetAgentLabel_ResultData
+	SELECT ai.wAgentCodeIn
+	,ll.wLabel
+	,ll.wSeq
+	,ll.wColorA
+	,ll.wColorB
+	,ll.wTitle
+	,ll.wTextColor
+	FROM #sMDAgentList ai
+	INNER JOIN @LabelList ll
+	ON ll.wLabel = 'MD_CLIENT'
+	INNER JOIN #ShowLabel sl
+	ON ll.wLabel = sl.wLabel
+	WHERE @pType IN ('ALL','AGENTSUMMARY') AND
+	(ai.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+
+	--MD 客NO FOLLOW
+	;WITH cteMDFollow AS (
+		SELECT rd.wAgentCodeIn, ISNULL(mf.wStatus,'T') AS wStatus
+		FROM #GetAgentLabel_ResultData rd 
+		LEFT JOIN mAgentFollow mf WITH (nolock) 
+		ON rd.wAgentCodeIn = mf.wAgentCodeIn
+		WHERE rd.wLabel = 'MD_CLIENT'
+		AND mf.wYearMth = ''
+		AND mf.wStatus = 'A'
+	),
+	cteRollList AS (
+		SELECT DISTINCT smal.wAgentCodeIn FROM #sMDAgentList smal
+		INNER JOIN dbo.eRollTran ert WITH (nolock) 
+			ON ert.wAgentCodeIn = smal.wAgentCodeIn
+	)
+	INSERT INTO #GetAgentLabel_ResultData
+	SELECT distinct mda.wAgentCodeIn
+	,ll.wLabel
+	,ll.wSeq
+	,ll.wColorA
+	,ll.wColorB
+	,ll.wTitle
+	,ll.wTextColor
+	FROM #sMDAgentList mda
+	INNER JOIN @LabelList ll
+	ON ll.wLabel = 'NO_FOLLOW'
+	LEFT JOIN cteMDFollow mf WITH (nolock) 
+		ON mf.wAgentCodeIn = mda.wAgentCodeIn
+	LEFT JOIN cteRollList cr WITH (nolock) 
+		ON cr.wAgentCodeIn = mda.wAgentCodeIn
+	WHERE @pType IN ('ALL','AGENTSUMMARY') 
+	AND mf.wAgentCodeIn IS NULL
+	AND cr.wAgentCodeIn IS NULL
+	
 
 	--Up Level Agent-----------------------------------------------------------------------------------------------
 
@@ -1061,12 +1309,12 @@ BEGIN
 	,SUM(CASE WHEN mae.wLabelCreditSecretPlay = 'Y' THEN 1 ELSE 0 END) AS wLabelCreditSecretPlay
 	,SUM(CASE WHEN mae.wLabelIsFreeMargin = 'Y' THEN 1 ELSE 0 END) AS wLabelIsFreeMargin
 	INTO #UpLevelCheck
-	FROM dbo.mAgent ma 
-	INNER JOIN dbo.mAgentLevel mal
+	FROM dbo.mAgent ma WITH (nolock) 
+	INNER JOIN dbo.mAgentLevel mal WITH (nolock) 
 	ON ma.wAgentCodeIn = mal.wAgentCodeIn
 	AND ma.wAgentCodeIn != mal.wLvlAgentCodeIn
 	AND ISNULL(mal.wExpireYearMth,'') = '' 
-	INNER JOIN dbo.mAgentExt mae
+	INNER JOIN dbo.mAgentExt mae WITH (nolock) 
 	ON mal.wLvlAgentCodeIn = mae.wAgentCodeIn
 	WHERE ma.wType = 'AGENT'
 	AND (mae.wLabelCashSecretPlay = 'Y' OR mae.wLabelCreditSecretPlay = 'Y' OR mae.wLabelIsFreeMargin = 'Y')
@@ -1089,8 +1337,10 @@ BEGIN
 	OR (ll.wLabel = 'CREDITSECRETPLAY' AND uc.wLabelCreditSecretPlay > 0 AND uc.wLabelCashSecretPlay = 0)	
 	OR (ll.wLabel = 'SECRETPLAY' AND uc.wLabelCreditSecretPlay > 0 AND uc.wLabelCashSecretPlay > 0)
 	--OR (ll.wLabel = 'FREEMARGIN_DN' AND uc.wLabelIsFreeMargin > 0)
+	
 
 	---------------------------------------------------------------------------------------------------------------
+
 
 	--INSERT INTO #GetAgentLabel_ResultData
 	--SELECT ect.wAgentCodeIn
@@ -1150,8 +1400,6 @@ BEGIN
 	END
 
 
-	IF object_id('tempdb..#sLastContact') IS NOT NULL
-	DROP TABLE #sLastContact
 	IF object_id('tempdb..#sLastAssess') IS NOT NULL
 	DROP TABLE #sLastAssess
 	IF object_id('tempdb..#GetAgentLabel_ResultData') IS NOT NULL
@@ -1172,5 +1420,12 @@ BEGIN
 	DROP TABLE #FinalResultData
 	IF object_id('tempdb..#tmpAgentData') IS NOT NULL
 	DROP TABLE #tmpAgentData
+	IF object_id('tempdb..#sAllCreditControlContact') IS NOT NULL
+	DROP TABLE #sAllCreditControlContact
+	IF object_id('tempdb..#sAgentList') IS NOT NULL
+	DROP TABLE #sAgentList
+	IF object_id('tempdb..#sMDAgentList') IS NOT NULL
+	DROP TABLE #sMDAgentList
 END
+
 GO

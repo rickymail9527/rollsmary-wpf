@@ -87,7 +87,6 @@ BEGIN
 	--	IOURefNo  VARCHAR(20) NOT NULL,
 	--	TelebetTranDtlRID BIGINT,
 	--	RecordCount INT
-	--	,GrpTotAmount NUMERIC(18,4) NOT NULL
 	--)
 	--SELECT * FROM @sRtnTable;
 	--RETURN;
@@ -100,12 +99,10 @@ BEGIN
 		VALUES ('CNY', 0),
 			   ('CNY', 50.0000),
 			   ('CNY', 85.0000), --2018-08-02 好E投  代理佣金(18年8月1日起) CNY 從88-->85,   HKD 從86-->80,
-			   ('CNY', 87.0000),
 			   ('CNY', 88.0000),
 			   ('HKD', 0),
 			   ('HKD', 50.0000),
 			   ('HKD', 80.0000),
-			   ('HKD', 83.0000),
 			   ('HKD', 86.0000);
 
 	IF	 @pAgentCodeIn = ''
@@ -126,7 +123,6 @@ BEGIN
 				'' AS IOURefNo,
 				ttdfir.TelebetTranDtlRID,
 				ISNULL(ca.RemainAmount,0) AS RemainAmount 
-				,twt.GrpTotAmount AS GrpTotAmount 
 		FROM dbo.TelebetWalletTran AS twt
 				LEFT JOIN RollsMary.dbo.mAgent AS ma ON twt.AgentCodeIn = ma.wAgentCodeIn
 				LEFT JOIN RollsMary.dbo.mUsr AS mu ON twt.UpdBy = mu.RowID 
@@ -180,7 +176,6 @@ BEGIN
 				'' AS IOURefNo,
 				ttdfir.TelebetTranDtlRID,
 				ISNULL(ca.RemainAmount,0) AS RemainAmount
-				,twt.GrpTotAmount AS GrpTotAmount 
 		FROM dbo.TelebetWalletTran AS twt
 				LEFT JOIN RollsMary.dbo.mAgent AS ma ON twt.AgentCodeIn = ma.wAgentCodeIn
 				LEFT JOIN RollsMary.dbo.mUsr AS mu ON twt.UpdBy = mu.RowID 

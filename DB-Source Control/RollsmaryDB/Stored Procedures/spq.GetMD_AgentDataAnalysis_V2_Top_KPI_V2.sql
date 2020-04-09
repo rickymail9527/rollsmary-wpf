@@ -475,7 +475,7 @@ BEGIN
 			 (DATEDIFF(DAY, iou.wCurDateTime, @sCurMonthEndDate) - ISNULL(iou.wCreditDay, 0) + 1) AS wDayPassed
 		  FROM #sTmpAgentListAmt tala
 		  INNER JOIN dbo.eIOUTran iou WITH (NOLOCK) ON tala.wAgentCodeIn = iou.wAgentCodeIn
-											  AND iou.wTranType IN ('SO', 'IO', 'CIO','PO')
+											  AND iou.wTranType IN ('SO', 'IO', 'CIO')
 											  AND (	iou.wLastSettleDate > @sCurMonthEndDate
 													OR iou.wStatus = 'O'
 												 )
@@ -493,7 +493,7 @@ BEGIN
 		  FROM #sTmpAgentListAmt tala
 		  INNER JOIN arch.vwIOUTran aiou WITH (NOLOCK) ON @sUseArcheIOUTran = 'Y'
 												AND tala.wAgentCodeIn = aiou.wAgentCodeIn
-												AND aiou.wTranType IN ('SO', 'IO', 'CIO','PO')
+												AND aiou.wTranType IN ('SO', 'IO', 'CIO')
 												AND (   aiou.wLastSettleDate > @sCurMonthEndDate
 													   OR aiou.wStatus = 'O'
 												    )
@@ -1027,7 +1027,7 @@ BEGIN
 		  (	 SELECT SUM(eit.wAmountHKD) AS wAmountHKD
 			 FROM dbo.eIOUTran AS eit
 			 INNER JOIN #sTmpAllTeamFollowAgent AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
+			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
 				  AND eit.wStatus = 'C'
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
@@ -1035,7 +1035,7 @@ BEGIN
 			 SELECT SUM(eit.wAmountHKD) AS wAmountHKD
 			 FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 			 INNER JOIN #sTmpAllTeamFollowAgent AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR','PR')
+			 WHERE eit.wTranType IN ('IR', 'SR', 'CIR')
 				  AND eit.wStatus = 'C'
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
@@ -1066,7 +1066,7 @@ BEGIN
 		  (	 SELECT SUM(eit.wAmountHKD) AS wAmountHKD
 			 FROM dbo.eIOUTran AS eit
 			 INNER JOIN #sTmpAllTeamFollowAgent AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-			 WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
+			 WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
 				  --AND eit.wStatus = 'C'
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate
@@ -1074,7 +1074,7 @@ BEGIN
 			 SELECT SUM(eit.wAmountHKD) AS wAmountHKD
 			 FROM arch.vwIOUTran AS eit WITH (NOLOCK)
 			 INNER JOIN #sTmpAllTeamFollowAgent AS stgll ON stgll.wAgentCodeIn = eit.wAgentCodeIn
-			 WHERE eit.wTranType IN ('IO', 'SO', 'CIO','PO')
+			 WHERE eit.wTranType IN ('IO', 'SO', 'CIO')
 				  --AND eit.wStatus = 'C'
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) >= @sCurMonthStartDate
 				  AND ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) < @sCurMonthEndDate

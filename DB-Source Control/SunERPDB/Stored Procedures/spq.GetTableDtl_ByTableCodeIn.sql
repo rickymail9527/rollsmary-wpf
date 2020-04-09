@@ -79,7 +79,7 @@ BEGIN
 				(SELECT wTitle FROM RollsMary.dbo.mLookUp WHERE wActive='Y' AND wSeqNo = t.wGameRid AND wType = 'GameType') AS wGameCName
 			FROM dbo.PitTran pt
 			INNER JOIN dbo.PitTranSeat pts ON pts.PitTranRID=pt.RowID AND pts.RecStatus='A'
-			LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'
+			LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
 			LEFT JOIN RollsMary.dbo.mTable t
 				ON pts.TableRID = t.wTableCodeIn
 			LEFT JOIN RollsMary.dbo.eRollTran rt

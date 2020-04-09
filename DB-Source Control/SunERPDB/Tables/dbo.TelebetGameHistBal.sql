@@ -89,15 +89,3 @@ END
 GO
 ALTER TABLE [dbo].[TelebetGameHistBal] ADD CONSTRAINT [PK_TelebetGameHistBal] PRIMARY KEY CLUSTERED  ([AdmissionID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'ms_description', N'Staging, 由 game history 總結幾項關鍵金額', 'SCHEMA', N'dbo', 'TABLE', N'TelebetGameHistBal', NULL, NULL
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'投注金額, 預備定將來要做 雙面轉碼 Turnover ', 'SCHEMA', N'dbo', 'TABLE', N'TelebetGameHistBal', 'COLUMN', N'BetAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'客人枱面數, 暫時用來客人離場 check sum 用', 'SCHEMA', N'dbo', 'TABLE', N'TelebetGameHistBal', 'COLUMN', N'CustCurTableBal'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'轉碼金額, 由 game history中, 所有下數投注而來', 'SCHEMA', N'dbo', 'TABLE', N'TelebetGameHistBal', 'COLUMN', N'RollingAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'水錢', 'SCHEMA', N'dbo', 'TABLE', N'TelebetGameHistBal', 'COLUMN', N'Tips'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'輸贏數', 'SCHEMA', N'dbo', 'TABLE', N'TelebetGameHistBal', 'COLUMN', N'WinlossAmt'
-GO

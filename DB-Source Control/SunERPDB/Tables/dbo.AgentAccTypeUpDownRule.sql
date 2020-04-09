@@ -91,37 +91,3 @@ END
 GO
 ALTER TABLE [dbo].[AgentAccTypeUpDownRule] ADD CONSTRAINT [PK_AgentAccTypeUpDownRule] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'類別,N01, G01~G06, S01,S02', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'AccountType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'層級日期保留期,wLevelDate增加月份', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'LevelDateAddMonth'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'欠M不超過', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'MarkerNoReturnDay'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'會籍日期保留期 wMemberDate增加月份', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'MemberDateAddMonth'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Remark', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'Remark'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Check月份= 本月+ RollingCheckForwardMonth', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'RollingCheckForwardMonth'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'轉碼天數, rolling day, 每天那怕轉 10次碼, 也當1次', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'RollingDay'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'轉碼達到金額', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'RollingUpAmt10K'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N' 戶口AccountType升降級規則', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'RowID'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'RuleCheck類別
-1.RuleGroup: GAMBLERS 玩家
-RuleCheckType:CHECKIN 玩家身份開工 / ONE_GAME_ROLLING 單場 / MONTH_ROLLING  月轉碼
-2.RuleGroup: AGENT 戶口
-RuleCheckType:CHECKIN  代理身份開工 /MONTH_ROLLING_WITH_DOWNLINE 本戶連下經月轉碼  / THIS_MONTH_ROLLING_DAY 本戶當月轉碼天數
-3.RuleGroup: SHARE 股東
-RuleCheckType: ROLLING_WITH_DOWNLINE_IOU 本戶連下線月轉碼 +欠M', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'RuleCheckType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Rule Desc', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'RuleDesc'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'級別0~6, 0用於沒有中其他規則時的默認', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'RuleGade'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'規則類型: GAMBLERS 玩家/AGENT 戶口/ SHARE 股東', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'RuleGroup'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'RuleName', 'SCHEMA', N'dbo', 'TABLE', N'AgentAccTypeUpDownRule', 'COLUMN', N'RuleName'
-GO

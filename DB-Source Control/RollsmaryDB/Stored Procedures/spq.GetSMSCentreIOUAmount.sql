@@ -72,5 +72,4 @@ BEGIN
 	FROM @sIOUTranLst sil
 	GROUP BY sil.wAgentCodeIn, sil.wTranType, sil.wType, sil.wReturnType, sil.wCurrCode
 END
-
 GO

@@ -12,9 +12,9 @@ CREATE TABLE [dbo].[PitTranSMS]
 [FollowSMS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranSMS_FollowSMS] DEFAULT (''),
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranSMS_Status] DEFAULT (''),
 [UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranSMS_Guid] DEFAULT (''),
-[MacAddress] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranSMS_MacAddress] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranSMS_UpdBy] DEFAULT ((0)),
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranSMS_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranSMS_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[MacAddress] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranSMS_MacAddress] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON

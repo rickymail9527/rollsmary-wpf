@@ -10,20 +10,7 @@ CREATE PROC [dba].[MoveIndexToFileGroup] (
 	@IndexName sysname = null,  
 	@FileGroupName varchar(100)  
 ) WITH RECOMPILE
-/* Sample 
-USE Rollsmary;
 
-SELECT 'EXEC dba.MoveIndexToFileGroup '''
-    +TABLE_CATALOG+''','''
-    +TABLE_SCHEMA+''','''
-    +TABLE_NAME+''',NULL,''OLTP_IFG'';'
-    +char(13)+char(10)
-    +'GO'+char(13)+char(10)
-FROM INFORMATION_SCHEMA.TABLES
-WHERE TABLE_TYPE = 'BASE TABLE'
-ORDER BY TABLE_SCHEMA, TABLE_NAME;
-
-*/
 AS        
   
 BEGIN  

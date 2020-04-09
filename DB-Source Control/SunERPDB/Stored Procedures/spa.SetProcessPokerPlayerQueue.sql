@@ -386,7 +386,7 @@ AS
 				)
 
 
-			EXEC spa.SetPokerAgentRoll @pXML = @sPokerAgentRoll,     -- xml
+			EXEC spa.setPokerAgentRoll @pXML = @sPokerAgentRoll,     -- xml
 		                           @pMainCompNo = 0,             -- int
 		                           @pTestMode = 0,               -- int
 		                           @pNonceToken = '',            -- varchar(64)

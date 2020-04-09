@@ -11,8 +11,6 @@ FROM            dbo.eBonusGift AS bg LEFT OUTER JOIN
                          dbo.mCompany AS mc ON bg.wCompNo = mc.wCompNo LEFT OUTER JOIN
                          dbo.mLookUp AS lu ON bg.wType = lu.wCode AND lu.wType = 'BONUSGIFT_TYPE'
 
-
-
 GO
 EXEC sp_addextendedproperty N'MS_DiagramPane1', N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
 Begin DesignProperties = 

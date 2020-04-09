@@ -19,9 +19,6 @@ CREATE PROCEDURE [spa].[SetProcessPokerUpdateProfile]
 AS 
     BEGIN	  
 
-		DECLARE  @sRtn table (
-			RowID bigint
-		)
 	   	DECLARE @sNow DATETIME2(7) = dbo.fnUTC8Now(),
 		    @sBeginTranCount INT = 0,
 			@sRowID BIGINT = 0,
@@ -29,7 +26,7 @@ AS
 			@sThisTableName VARCHAR(50) = 'PokerAgent';
 			
 	
-		IF (SELECT COUNT(1) FROM dbo.PokerAgent pa WHERE pa.PokerNickName= @pPokerNickName AND ((pa.AgentCodeIn <> @pAgentCodeIn AND pa.AgentCodeIn <> '') OR (pa.AgentCodeIn = '' AND pa.UserId <> @pUserID AND CAST(pa.RowID AS VARCHAR(14)) <> @pAgentCodeIn)))>0 BEGIN
+		IF (SELECT COUNT(1) FROM dbo.PokerAgent pa WHERE pa.PokerNickName= @pPokerNickName AND ((pa.AgentCodeIn <> @pAgentCodeIn AND pa.AgentCodeIn <> '') OR (pa.AgentCodeIn = '' AND pa.UserId <> @pUserID)))>0 BEGIN
 			
 		  SET @pErrCode = 2001;
 		  SET @pErrMsg = N'玩家暱稱重複.';
@@ -127,11 +124,8 @@ AS
                      @sNow,
 					 'U' AS RecordState
 			  FROM dbo.PokerAgent pa 
-			  WHERE (pa.AgentCodeIn=@pAgentCodeIn OR
-					((ISNULL(pa.AgentCodeIn, '') = '' AND CAST(pa.RowID AS VARCHAR(14))=@pAgentCodeIn))) OR 
-					 (@pUserID!='' AND pa.UserId=@pUserID) 
-
-					 	
+			  WHERE pa.AgentCodeIn=@pAgentCodeIn OR
+					(ISNULL(pa.AgentCodeIn, '') = '' AND pa.UserId=@pUserID)
 
 			SET @sSetPokerAgent=(  SELECT dsspa.RowID,
 										  dsspa.AgentCodeIn,
@@ -161,7 +155,7 @@ AS
 									FOR XML RAW('Record'), ROOT('DataSet')
 									)
 												  
-	 INSERT INTO @sRtn	
+	SELECT  @sSetPokerAgent
 	 EXEC spa.SetPokerAgent @pXML = @sSetPokerAgent,                 -- xml
 	                        @pMainCompNo = @pMainCompNo,             -- int
 	                        @pTestMode = 0,               -- int
@@ -169,16 +163,16 @@ AS
 	                        @pErrCode = @pErrCode OUTPUT, -- int
 	                        @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 	 
-	  		    SELECT  @pAgentCodeIn AS AgentCodeIn,
-						ISNULL(ma.wAgentCode_Display,'') AS AgentCode_Display,
+	  		    SELECT  pa.AgentCodeIn,
+						ma.wAgentCode_Display AS AgentCode_Display,
 						'memeber' AS UserType,
 						pa.PokerNickName,
 						pa.ProfilePic,
 						pa.PokerShowWinPercent				
 				FROM dbo.PokerAgent pa
-				left JOIN RollsMary.dbo.mAgent ma ON pa.AgentCodeIn=ma.wAgentCodeIn
-				WHERE @pAgentCodeIn = CASE WHEN ISNULL(pa.AgentCodeIn,'')='' THEN  cast(pa.RowID  AS VARCHAR(14))  ELSE pa.AgentCodeIn  END 
-				
+				INNER JOIN RollsMary.dbo.mAgent ma ON pa.AgentCodeIn=ma.wAgentCodeIn
+				WHERE pa.AgentCodeIn=@pAgentCodeIn
+
 	
 																																																
 
@@ -189,13 +183,8 @@ AS
 	IF @sBeginTranCount = 0
 		AND @@trancount > 0
 	BEGIN		
-	 IF @pTestMode=0 BEGIN
+	--ROLLBACK	
 		COMMIT
-	END ELSE BEGIN
-		ROLLBACK
-	END
-    
-        
 	END
 	END TRY
 	

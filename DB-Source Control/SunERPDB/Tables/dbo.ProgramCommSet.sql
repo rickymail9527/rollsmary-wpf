@@ -13,9 +13,5 @@ CREATE TABLE [dbo].[ProgramCommSet]
 GO
 ALTER TABLE [dbo].[ProgramCommSet] ADD CONSTRAINT [PK_ProgramCommSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [ProgramCommSet_idx01] ON [dbo].[ProgramCommSet] ([ProgramDtlRID]) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'佣金率', 'SCHEMA', N'dbo', 'TABLE', N'ProgramCommSet', 'COLUMN', N'CommRate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'可禮還金率', 'SCHEMA', N'dbo', 'TABLE', N'ProgramCommSet', 'COLUMN', N'RewardsRate'
+CREATE NONCLUSTERED INDEX [ProgramCommSet_idx01] ON [dbo].[ProgramCommSet] ([ProgramDtlRID]) ON [OLTP_DFG]
 GO

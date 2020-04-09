@@ -388,6 +388,7 @@ BEGIN
         cteCreditTran credit ON credit.wAgentCodeIn = iou.wAgentCodeIn
 	LEFT JOIN
 		cteAgentBal agBal on iou.wAgentCodeIn = agBal.wAgentCodeIn
+	ORDER BY 1
 --    LEFT JOIN
 --    	cteCapitalTran ct ON iou.wAgentCodeIn = ct.wAgentCodeIn
 

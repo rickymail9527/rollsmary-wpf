@@ -5,7 +5,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwCountry]
+CREATE View [dbo].[vwCountry]
 AS
 SELECT 
 	mc.wCurrCode, wTitle = ISNULL(ml.wTitle,mc.wLocation),mc.wLocation , wLocationGrp = ISNULL(mc.wLocationGrp, ''),
@@ -23,8 +23,6 @@ and
 	mc.wStatus= 'A'
 GROUP BY 
 	mc.wCurrCode,ml.wTitle,mc.wLocation,mc.wLocationGrp
-
-
 
 
 

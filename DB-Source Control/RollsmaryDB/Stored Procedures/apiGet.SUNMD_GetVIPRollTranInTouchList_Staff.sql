@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 
-CREATE PROCEDURE [apiGet].[SUNMD_GetVIPRollTranInTouchList_Staff] (
+Create PROCEDURE [apiGet].[SUNMD_GetVIPRollTranInTouchList_Staff] (
 	
     @pRollTranNo VARCHAR(20) 
 	

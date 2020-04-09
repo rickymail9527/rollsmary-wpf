@@ -9,11 +9,11 @@ CREATE TABLE [dbo].[PokerTranAgentRoll]
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PokerTranAgentRoll_RecStatus] DEFAULT ('A'),
 [StartDT] [datetime2] NULL,
 [EndDT] [datetime2] NULL,
+[UpdBy] [bigint] NOT NULL,
+[UpdDT] [datetime2] NOT NULL,
 [ChipAmt] [numeric] (18, 4) NULL,
 [TableChipAmt] [numeric] (18, 4) NULL,
 [WinLossAmt] [numeric] (18, 4) NULL,
-[UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL,
 [CrtBy] [bigint] NOT NULL CONSTRAINT [DF_PokerTranAgentRoll_CrtBy] DEFAULT ((0)),
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_PokerTranAgentRoll_CrtTimestamp] DEFAULT (''),
 [PlayType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_PokerTranAgentRoll_PlayType] DEFAULT (''),
@@ -97,13 +97,7 @@ END
 GO
 ALTER TABLE [dbo].[PokerTranAgentRoll] ADD CONSTRAINT [PK_PokerTranAgentRoll] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PokerTranAgentRoll_idx01] ON [dbo].[PokerTranAgentRoll] ([PokerAgentRollRID], [PokerTranRID], [AgentCodeIn]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PokerTranAgentRoll_idx01] ON [dbo].[PokerTranAgentRoll] ([PokerAgentRollRID], [PokerTranRID], [AgentCodeIn]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PokerTranAgentRoll_idx02] ON [dbo].[PokerTranAgentRoll] ([PokerAgentRollRID], [PokerTranRID], [AgentCodeIn], [RecStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'CUST / WALKIN', 'SCHEMA', N'dbo', 'TABLE', N'PokerTranAgentRoll', 'COLUMN', N'CustType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'AGENT / GAMBLER', 'SCHEMA', N'dbo', 'TABLE', N'PokerTranAgentRoll', 'COLUMN', N'PlayType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'For Manage', 'SCHEMA', N'dbo', 'TABLE', N'PokerTranAgentRoll', 'COLUMN', N'SMSStage'
+CREATE NONCLUSTERED INDEX [PokerTranAgentRoll_idx02] ON [dbo].[PokerTranAgentRoll] ([PokerAgentRollRID], [PokerTranRID], [AgentCodeIn], [RecStatus]) ON [OLTP_DFG]
 GO

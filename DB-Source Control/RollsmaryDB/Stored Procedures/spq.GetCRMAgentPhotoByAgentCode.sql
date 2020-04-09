@@ -19,5 +19,4 @@ BEGIN
 		  AND ap.wSignature IS NOT NULL 
 		  AND a.wAgentCode IS NOT NULL ;
 END
-
 GO

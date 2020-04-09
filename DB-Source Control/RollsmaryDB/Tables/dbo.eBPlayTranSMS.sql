@@ -12,9 +12,9 @@ CREATE TABLE [dbo].[eBPlayTranSMS]
 [wSendDateTime] [datetime2] NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eBPlayTra__wUpdD__302F0D3D] DEFAULT ([dbo].[fnUTC8Now]()),
-[wNeedNotSend] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBPlayTra__wNeed__21A0F6C4] DEFAULT ('N')
-) ON [PRIMARY]
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eBPlayTra__wUpdD__78015961] DEFAULT ([dbo].[fnUTC8Now]()),
+[wNeedNotSend] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBPlayTra__wNeed__78F57D9A] DEFAULT ('N')
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eBPlayTranSMS] ADD CONSTRAINT [PK__eBPlay__FFEE745103588B68] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eBPlayTranSMS] ADD CONSTRAINT [PK__eBPlay__FFEE745103588B68] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

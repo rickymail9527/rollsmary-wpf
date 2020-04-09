@@ -5,6 +5,7 @@ GO
 
 
 
+
 CREATE VIEW [vipRpt].[vwAgentProfile_VIP] AS 
 
 WITH cteAgentBal AS (
@@ -55,7 +56,7 @@ LEFT JOIN dbo.mLookUp mlu
 	ON mlu.wType = 'ACCT_SPOKEN'
 	AND mlu.wCode = ma.wLang1 
 LEFT JOIN RollsMary_Doc.vipRpt.vwDocument ed
-	ON ma.RowID = ed.wRefRID and ed.wType ='PHOTO' AND ed.wStatus ='A'
+	ON ma.RowID = ed.wRefRID AND ed.wType ='PHOTO' AND ed.wStatus ='A'
 WHERE ma.wType = 'Agent' 
 GROUP BY 
 ma.wCompNo,

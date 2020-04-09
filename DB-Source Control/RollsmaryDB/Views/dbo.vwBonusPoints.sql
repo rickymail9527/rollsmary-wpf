@@ -11,8 +11,6 @@ FROM            dbo.eBonusPoints AS bp INNER JOIN
                          dbo.mAgent AS ag ON ag.wAgentCodeIn = bp.wAgentCodeIn LEFT OUTER JOIN
                          dbo.mUsr AS Usr ON bp.wUpdBy = Usr.RowID
 
-
-
 GO
 EXEC sp_addextendedproperty N'MS_DiagramPane1', N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
 Begin DesignProperties = 

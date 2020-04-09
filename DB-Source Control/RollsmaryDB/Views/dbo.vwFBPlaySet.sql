@@ -10,8 +10,6 @@ FROM            dbo.mFBPlaySet AS bps LEFT OUTER JOIN
                          dbo.mCompany AS mc ON bps.wCompNo = mc.wCompNo LEFT OUTER JOIN
                          dbo.mUsr AS mu ON bps.wUpdBy = mu.RowID
 
-
-
 GO
 EXEC sp_addextendedproperty N'MS_DiagramPane1', N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
 Begin DesignProperties = 

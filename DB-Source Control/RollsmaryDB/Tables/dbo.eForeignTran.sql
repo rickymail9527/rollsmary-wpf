@@ -3,7 +3,7 @@ CREATE TABLE [dbo].[eForeignTran]
 [RowID] [bigint] NOT NULL IDENTITY(1, 1),
 [wCompNo] [int] NOT NULL,
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eForeignT__wCurD__583CFE97] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eForeignT__wCurD__69933E79] DEFAULT ([dbo].[fnUTC8Now]()),
 [wDate] [datetime2] NOT NULL,
 [wShift] [char] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -12,10 +12,10 @@ CREATE TABLE [dbo].[eForeignTran]
 [wSPIOURefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCustomerRID] [bigint] NULL,
-[wCustCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__tmp_ms_xx__wCust__3D4C3E95] DEFAULT (''),
+[wCustCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eForeignT__wCust__6A8762B2] DEFAULT (''),
 [wForeignType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wStatus] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__tmp_ms_xx__wStat__3E4062CE] DEFAULT ('O'),
-[wStatusSMS] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__tmp_ms_xx__wStat__3F348707] DEFAULT (''),
+[wStatus] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eForeignT__wStat__6B7B86EB] DEFAULT ('O'),
+[wStatusSMS] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eForeignT__wStat__6C6FAB24] DEFAULT (''),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCapital] [numeric] (18, 4) NULL,
 [wRolling] [numeric] (18, 4) NULL,
@@ -24,15 +24,15 @@ CREATE TABLE [dbo].[eForeignTran]
 [wEndDate] [datetime2] NULL,
 [wLastSeqNo] [int] NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eForeignT__wUpdD__593122D0] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eForeignT__wUpdD__6D63CF5D] DEFAULT ([dbo].[fnUTC8Now]()),
 [wGameSiteCode] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCountryCode] [char] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCustExtID] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eForeignTran_wCustExtID] DEFAULT (''),
-[wCustExtName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eForeignTran_wCustExtName] DEFAULT (''),
-[wCompCommRate] [numeric] (18, 4) NULL CONSTRAINT [DF_eForeignTran_wCompCommRate] DEFAULT ((0)),
-[wCompDrinkRate] [numeric] (18, 4) NULL CONSTRAINT [DF_eForeignTran_wCompDrinkCommRate] DEFAULT ((0)),
-[wCompDiscountRebateRate] [numeric] (18, 4) NULL CONSTRAINT [DF_eForeignTran_wCompDiscountRebate] DEFAULT ((0))
-) ON [PRIMARY]
+[wCustExtID] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eForeignT__wCust__6E57F396] DEFAULT (''),
+[wCustExtName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eForeignT__wCust__6F4C17CF] DEFAULT (''),
+[wCompCommRate] [numeric] (18, 4) NULL CONSTRAINT [DF__eForeignT__wComp__70403C08] DEFAULT ((0)),
+[wCompDrinkRate] [numeric] (18, 4) NULL CONSTRAINT [DF__eForeignT__wComp__71346041] DEFAULT ((0)),
+[wCompDiscountRebateRate] [numeric] (18, 4) NULL CONSTRAINT [DF__eForeignT__wComp__7228847A] DEFAULT ((0))
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -112,5 +112,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[eForeignTran] ADD CONSTRAINT [PK_eForeignTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eForeignTran] ADD CONSTRAINT [PK_eForeignTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

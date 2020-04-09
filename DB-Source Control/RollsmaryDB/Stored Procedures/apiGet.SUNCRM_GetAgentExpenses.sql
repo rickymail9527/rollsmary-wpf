@@ -13,7 +13,6 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentExpenses]
 AS
 BEGIN
 	SET NOCOUNT ON;
-
         DECLARE @Result TABLE
             (
               wAgentCodeIn VARCHAR(14) ,
@@ -120,6 +119,8 @@ BEGIN
         FROM    @Result r;
 
     END;
+
+
 
 
 

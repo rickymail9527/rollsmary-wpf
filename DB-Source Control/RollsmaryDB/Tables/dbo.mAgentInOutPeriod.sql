@@ -11,9 +11,7 @@ CREATE TABLE [dbo].[mAgentInOutPeriod]
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentInOutPeriod_wType] DEFAULT ('A')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mAgentInOutPeriod] ADD CONSTRAINT [PK_mAgentInOutPeriod] PRIMARY KEY CLUSTERED  ([wAgentCodeIn], [wYear], [wMonth]) ON [PRIMARY]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A = Actual Record, D = Draft Record', 'SCHEMA', N'dbo', 'TABLE', N'mAgentInOutPeriod', 'COLUMN', N'wType'
+ALTER TABLE [dbo].[mAgentInOutPeriod] ADD CONSTRAINT [PK_mAgentInOutPeriod] PRIMARY KEY CLUSTERED  ([wAgentCodeIn], [wYear], [wMonth]) ON [OLTP_DFG]
 GO

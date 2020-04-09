@@ -9,8 +9,8 @@ CREATE PROCEDURE [test].[UO_GetSubAgentInfoByType]
 	8.2   Get Sub Agent Latest (下線管理列表-依類型)
 	*/
 	/*
-		exec test.UO_GetSubAgentInfoByType '3400020772', '', 'PO'
-		exec apiGet.UO_GetSubAgentInfoByType '1000010180', '', 'PS'
+		exec apiGet.UO_GetSubAgentInfoByType '1000031235', 'HKD', 'I', '', ''
+		exec apiGet.UO_GetSubAgentInfoByType '1000010180', 'HKD', 'I'
 		exec apiGet.UO_GetSubAgentInfoByType '1000010180', '', 'WL'
 		
 		-- Date: 2016-04-07 
@@ -24,22 +24,41 @@ CREATE PROCEDURE [test].[UO_GetSubAgentInfoByType]
 	@pAgentCodeIn	VARCHAR(14),
 	@pCurrCode		VARCHAR(3) = '',	-- 不輸入顯示所有
     @pShowType		VARCHAR(5) = 'I',	-- 顯示類型 I: 借貸, P: 罰息,  PO: 罰息(營運), PF: 罰息(海外), O: 營運, F: 海外, R: 轉碼, WL: 上下數, PS: 共通積分, PN: 永利積分
-	@pLocationGrp	VARCHAR(15) = ''
+	@pLocationGrp	VARCHAR(15) = '',
+	@pSearchKey		NVARCHAR(100)=''			
 )
 AS
 BEGIN
 	SET NOCOUNT ON;
-    
+    Declare @sCutOffDate Datetime
+	SET @pSearchKey = replace(isnull(@pSearchKey,''), ' ', '')
+	SET @pCurrCode =isnull(@pCurrCode,'')
+
+	Set @sCutOffDate = CONVERT(date, Getdate())
+
     -- FOR DBML
-/*
-    SELECT
-		wAgentCodeIn	= CAST('' AS VARCHAR(14)), 
-    	wAgentCode		= CAST('' AS NVARCHAR(20)), 
-        wAgentCName		= CAST('' AS NVARCHAR(30)),
-		wCurrCode		= CAST('' AS VARCHAR(3)),
-		wAmount			= CAST(0 AS NUMERIC(22, 4))
-	RETURN;
-*/
+	
+ --   SELECT
+	--	wAgentCode_up	= CAST('' AS NVARCHAR(20)), 
+ --       wAgentCodeIn_up	= CAST('' AS VARCHAR(14)), 
+ --       wAgentCName_up	= CAST('' AS NVARCHAR(30)),
+	--	wAgentLevel_up	= CAST(0 AS INT),	
+		
+	--	-- 直屬上線
+	--	wUpLvlAgentCode   =CAST('' AS NVARCHAR(20)), 
+	--	wUpLvlAgentCodeIn =CAST('' AS VARCHAR(14)), 
+	--	wUpLvlAgentCName  =CAST('' AS NVARCHAR(30)),
+	--	wUpLvlAgentLevel  =CAST(0 AS INT),
+
+	--	wAgentCodeIn	= CAST('' AS VARCHAR(14)), 
+ --   	wAgentCode		= CAST('' AS NVARCHAR(20)),
+	--	wAgentLevel		= CAST(0 AS INT),
+ --       wAgentCName		= CAST('' AS NVARCHAR(30)),
+	--	wCurrCode_TT	= CAST('TT_CURRENCY' AS VARCHAR(50)),
+	--	wCurrCode		= CAST('' AS VARCHAR(3)),
+	--	wAmount			= CAST(0 AS NUMERIC(22, 4))
+	--RETURN;
+	
 	CREATE TABLE #sRtnLst
 	(
 		wAgentCodeIn	VARCHAR(14) NOT NULL, 
@@ -53,7 +72,9 @@ BEGIN
 			@sType		VARCHAR(10),
 			@sAgentCodeIn VARCHAR(14),
 			@sMType		VARCHAR(5),
-			@sAgentLevel INT
+			@sAgentLevel INT,				
+			@sAgentCName_up	NVARCHAR(30)
+		
 
 	IF @pShowType='P'		-- 罰息(IOU)
 		SET @sMType='IOU'
@@ -65,9 +86,18 @@ BEGIN
 		SET @sMType=''
 
 	SET @sAgentCodeIn = @pAgentCodeIn
-	 SELECT @sAgentCode =  ma.wAgentCode,@sType = ma.wType, @sAgentLevel=wAgentLevel FROM dbo.mAgent ma  WITH (NOLOCK) WHERE ma.wAgentCodeIn = @pAgentCodeIn
+	 SELECT 
+		@sAgentCode =  ma.wAgentCode, @sType = ma.wType, @sAgentLevel=ma.wAgentLevel, @sAgentCName_up=ma.wCName
+	 FROM 
+		dbo.mAgent ma  WITH (NOLOCK) WHERE ma.wAgentCodeIn = @pAgentCodeIn
+
 	 IF (@sType != 'AGENT') BEGIN
-		SELECT @sAgentCodeIn = wAgentCodeIn, @sAgentLevel=wAgentLevel FROM dbo.mAgent ma  WITH (NOLOCK) WHERE ma.wAgentCode = @sAgentCode AND ma.wType = 'AGENT' AND ma.wStatus = 'A'
+		SELECT 
+			@sAgentCode =  ma.wAgentCode, @sType = ma.wType, @sAgentLevel=ma.wAgentLevel, @sAgentCName_up=ma.wCName			 
+		FROM 
+			dbo.mAgent ma  WITH (NOLOCK) 
+		WHERE 
+			ma.wAgentCode = @sAgentCode AND ma.wType = 'AGENT' AND ma.wStatus = 'A'
 	 END
 
 	DECLARE 
@@ -109,8 +139,8 @@ BEGIN
 	ELSE
 	BEGIN
 		SELECT * INTO #subAgentCodeIn FROM dbo.fnGetLevelListWithFilter(NULL, @sYearMth, 'N', 'N', '', @sAgentCodeIn, 0, 'N')
-		-- (I: 借貸,	O: 營運,	 F: 海外) 
-		if @pShowType not in ('I', 'O', 'F')
+		-- (I: 借貸,	O: 營運,	 F: 海外, P: 罰息) 
+		if @pShowType not in ('I', 'O', 'F', 'P')
 		begin
 			;with cteList as (
 				Select 
@@ -137,19 +167,30 @@ BEGIN
 	BEGIN
     	;WITH cteSorting AS (
 	        SELECT 
-            	wAgentCodeIn, 
+            	iou.wAgentCodeIn, 
 				wCurrCode,
 				SUM(wAmount - ISNULL(wTotSetAmt, 0)) AS wAmount 
             FROM 
-            	eIOUTran iou  WITH (NOLOCK)
-            WHERE 
-            	RIGHT(wTranType, 1) = 'O' AND wStatus = 'O'
+            	#subAgentCodeIn al
+            INNER JOIN
+    			eIOUTran iou  WITH (NOLOCK) ON iou.wAgentCodeIn = al.wAgentCodeIn
+			WHERE				
+            	--RIGHT(wTranType, 1) = 'O' 
+				wTranType IN ('SO','IO','CIO')
+			--AND wStatus = 'O'
 			AND
 				(@pCurrCode = '' OR iou.wCurrCode = @pCurrCode)
 			AND
 				iou.wAgentCodeIn != @sAgentCodeIn
+			AND Convert(DATE, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @sCutOffDate
+			AND (
+					(
+						iou.wStatus = 'O'
+						OR convert(DATE, iou.wLastSettleDate) > @sCutOffDate
+						)			
+				)
             GROUP BY
-            	wAgentCodeIn, wCurrCode
+            	iou.wAgentCodeIn, wCurrCode
         )
 		INSERT INTO 
 			#sRtnLst
@@ -211,23 +252,34 @@ BEGIN
 	BEGIN
     	;WITH cteSorting AS (
 	        SELECT 
-            	wAgentCodeIn, 
+            	iou.wAgentCodeIn, 
 				wCurrCode,
 				SUM(wAmount - ISNULL(wTotSetAmt, 0)) AS wAmount 
             FROM 
-            	eSpecialIOUTran iou  WITH (NOLOCK)
-            WHERE 
-            	RIGHT(wTranType, 1) = 'O' AND wStatus = 'O'
+				#subAgentCodeIn al
+            INNER JOIN
+    			eSpecialIOUTran iou  WITH (NOLOCK) ON iou.wAgentCodeIn = al.wAgentCodeIn
+			WHERE 
+				iou.wTranType IN ('SO','IO','CIO') 
+            	--RIGHT(wTranType, 1) = 'O' 
+			--AND wStatus = 'O'
 			AND
 				(@pCurrCode = '' OR iou.wCurrCode = @pCurrCode)
 			AND 
 				( (@pShowType = 'O' AND wType ='Y') OR (@pShowType = 'F' AND wType ='F') )
-			AND
-        		wCheckOutDateTime IS NOT NULL
+			--AND
+        	--	wCheckOutDateTime IS NOT NULL
+			AND Convert(DATE, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @sCutOffDate
+			AND (
+					(
+						iou.wStatus = 'O'
+						OR convert(DATE, iou.wLastSettleDate) > @sCutOffDate
+						)			
+				)
 			AND
 				iou.wAgentCodeIn != @sAgentCodeIn
             GROUP BY
-            	wAgentCodeIn, wCurrCode
+            	iou.wAgentCodeIn, wCurrCode
         )
 		INSERT INTO 
 			#sRtnLst
@@ -249,13 +301,22 @@ BEGIN
             	rtd.wAgentCodeIn,
 				rtd.wCurrCode,
 				SUM(rtd.wRolling) AS wRolling 
-            FROM 
-            	eRollTranDtl rtd  WITH (NOLOCK)
+   --         FROM 
+   --         	eRollTranDtl rtd  WITH (NOLOCK)
+			--INNER JOIN
+			--	eRollTran rt  WITH (NOLOCK) ON rt.wTranNo = rtd.wTranNo
+			--INNER JOIN 
+			--	#subAgentCodeInRolling r ON r.wAgentCodeIn = rt.wAgentCodeIn
+			 FROM 
+				#subAgentCodeInRolling r
+			INNER JOIN 
+				eRollTranDtl rtd  WITH (NOLOCK) ON r.wAgentCodeIn = rtd.wAgentCodeIn AND rtd.wYear = @sYear AND rtd.wMonth = @sMonth
 			INNER JOIN
 				eRollTran rt  WITH (NOLOCK) ON rt.wTranNo = rtd.wTranNo
             WHERE 
-            	wYear = @sYear AND wMonth = @sMonth
-				AND ISNULL(rt.wShowType,'') in ('','BX', 'B')
+    --        	wYear = @sYear AND wMonth = @sMonth
+				--AND 
+				ISNULL(rt.wShowType,'') in ('','BX', 'B')
 				AND
 					(@pCurrCode = '' OR rtd.wCurrCode = @pCurrCode)
 				AND
@@ -347,36 +408,48 @@ BEGIN
 		)	
 		SELECT * INTO #subAgentCodeInRoll FROM dbo.fnGetLevelListWithFilter(NULL, @sYearMth, 'N', 'Y', '', @sAgentCodeIn, 0, 'N')
 
+		;with cteList as (
+				Select 
+					s.wAgentCodeIn,
+					m.wAgentLevel
+				from 
+					#subAgentCodeInRoll s
+				inner join 
+					mAgent m on m.wAgentCodeIn=s.wAgentCodeIn
+			)
+			delete from #subAgentCodeInRoll
+			where 
+				wAgentCodeIn Not in (Select wAgentCodeIn from cteList where wAgentLevel= (@sAgentLevel + 1) )
+
 		;WITH cteSorting AS (
 	        SELECT 
             	rtd.wAgentCodeIn,
 				rtd.wCurrCode,
 				SUM(rtd.wRolling) AS wRolling 
             FROM 
-            	eRollTranDtl rtd  WITH (NOLOCK)
+				#subAgentCodeInRoll r
+			INNER JOIN 
+				eRollTranDtl rtd  WITH (NOLOCK) ON r.wAgentCodeIn = rtd.wAgentCodeIn AND rtd.wYear = @sYear AND rtd.wMonth = @sMonth
 			INNER JOIN
 				eRollTran rt  WITH (NOLOCK) ON rt.wTranNo = rtd.wTranNo
             WHERE 
-            	wYear = @sYear AND wMonth = @sMonth
-				AND ISNULL(rt.wShowType,'') in ('','BX')
+   --         	wYear = @sYear AND wMonth = @sMonth
+			--AND 
+				ISNULL(rt.wShowType,'') in ('','BX','B')
 				AND
 					(@pCurrCode = '' OR rtd.wCurrCode = @pCurrCode)
-				AND
-					rt.wAgentCodeIn != @sAgentCodeIn
+				AND rtd.wAgentCodeIn != @sAgentCodeIn
             GROUP BY
             	rtd.wAgentCodeIn, rtd.wCurrCode
         )
 		INSERT INTO 
 			#sRtnLst
     	SELECT 
-        	r.wAgentCodeIn, '', '',
+        	rtd.wAgentCodeIn, '', '',
 			rtd.wCurrCode,
             wAmount = ISNULL(rtd.wRolling, 0)
         FROM 
-        	#subAgentCodeInRoll r
-        INNER JOIN
-        	cteSorting rtd ON rtd.wAgentCodeIn = r.wAgentCodeIn
-		
+        	cteSorting rtd
 
 		INSERT INTO @sCurrLst (wCurrCode) VALUES ('HKD'), ('CNY'), ('PHP'), ('AUD'), ('KRW')
 		declare @sCurrCode varchar(3)
@@ -404,7 +477,7 @@ BEGIN
 				INSERT INTO #sLocalCommRtnList (wSeqNo,	wCompNo, wCompCName, wAgentCode, wAgentCodeIn, wAgentCName,	wLvlAgentCode,
 											wLvlAgentCodeIn, wLvlAgentCName, wRolling, wComm, wDrinkShare, wDrinkNonShare, wType)
 				--EXEC dbo.spqGetAgentCommDrinkDtl 0, @sYearMth, @sAgentCodeIn, '', '', '', @pLocationGrp, @sCurrCode
-				EXEC spq.GetAgentCommDrinkDtl 0, @sYearMth, @subAgentCodeIn, @subAgentCodeIn, '', '', @pLocationGrp, @sCurrCode
+				EXEC test.GetAgentCommDrinkDtl 0, @sYearMth, @subAgentCodeIn, @subAgentCodeIn, '', '', @pLocationGrp, @sCurrCode
  
 				update s  set s.wCurrCode=@sCurrCode,
 							  s.wDrinkShare=isnull(s.wDrinkShare,0), 
@@ -449,15 +522,28 @@ BEGIN
      
 	END
 	----- return
-	SELECT 		
+	SELECT 	
+		@sAgentCode		as	wAgentCode_up, 
+		@pAgentCodeIn	as	wAgentCodeIn_up, 
+		@sAgentCName_up	as	wAgentCName_up,
+		@sAgentLevel	as	wAgentLevel_up,
+		up.wAgentCode	as	wUpLvlAgentCode, 
+		up.wAgentCodeIn as	wUpLvlAgentCodeIn, 
+		up.wCName		as	wUpLvlAgentCName,
+		up.wAgentLevel	as	wUpLvlAgentLevel,
+		a.wAgentLevel, 
 		r.wAgentCodeIn, 
     	a.wAgentCode, 
         a.wCName AS wAgentCName,
+		'TT_CURRENCY' as wCurrCode_TT,
 		r.wCurrCode,
         r.wAmount
 	FROM #sRtnLst r
 		INNER JOIN mAgent a ON r.wAgentCodeIn = a.wAgentCodeIn
+		INNER JOIN mAgent up on up.wAgentCodeIn= a.wUpLvlAgentCodeIn
 	WHERE r.wAmount<>0
+		and (@pSearchKey = '' Or replace(a.wAgentCode,' ','') = @pSearchKey Or replace(a.wAgentCode_Old,' ','') = @pSearchKey Or replace(a.wAgentCode_Src,' ','') = @pSearchKey Or
+			 replace(a.wCName,' ','') like '%'+@pSearchKey+'%')
 	ORDER BY wAmount DESC, wAgentCode
 	
 	IF OBJECT_ID('tempdb..#sRtnLst') IS NOT NULL
@@ -468,8 +554,7 @@ BEGIN
 		DROP table #subAgentCodeInRoll
 	IF OBJECT_ID('tempdb..#sLocalCommRtnList') IS NOT NULL 			
 		DROP TABLE #sLocalCommRtnList
+	IF OBJECT_ID('tempdb..#subAgentCodeIn') IS NOT NULL 		
+		DROP TABLE #subAgentCodeIn
 END
-
-
-
 GO

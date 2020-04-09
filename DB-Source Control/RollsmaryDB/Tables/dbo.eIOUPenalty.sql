@@ -5,31 +5,31 @@ CREATE TABLE [dbo].[eIOUPenalty]
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wDate] [date] NULL,
 [wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eIOUPenal__wCurD__64A2D57C] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eIOUPenal__wCurD__4852463F] DEFAULT ([dbo].[fnUTC8Now]()),
 [wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wInAmt] [numeric] (18, 4) NULL,
 [wOutAmt] [numeric] (18, 4) NULL,
 [wSettleTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wTotSettleAmt] [numeric] (18, 4) NULL CONSTRAINT [DF_eIOUPenalty_wTotSettleAmt] DEFAULT ((0)),
+[wTotSettleAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eIOUPenal__wTotS__49466A78] DEFAULT ((0)),
 [wItemType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eIOUPenal__wUpdD__6596F9B5] DEFAULT ([dbo].[fnUTC8Now]()),
-[wRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eIOUPenal__wRefN__391002AF] DEFAULT (''),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eIOUPenal__wUpdD__4A3A8EB1] DEFAULT ([dbo].[fnUTC8Now]()),
+[wRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eIOUPenal__wRefN__4B2EB2EA] DEFAULT (''),
 [wIOURid] [bigint] NULL,
 [wCreateDate] [date] NULL,
-[wAmount] [numeric] (18, 4) NULL CONSTRAINT [DF__eIOUPenal__wAmou__776D27DB] DEFAULT ((0)),
-[wCreditDays] [int] NULL CONSTRAINT [DF__eIOUPenal__wCred__78614C14] DEFAULT ((0)),
+[wAmount] [numeric] (18, 4) NULL CONSTRAINT [DF__eIOUPenal__wAmou__4C22D723] DEFAULT ((0)),
+[wCreditDays] [int] NULL CONSTRAINT [DF__eIOUPenal__wCred__4D16FB5C] DEFAULT ((0)),
 [wPenaltyStartDate] [date] NULL,
-[wBFRemain] [numeric] (18, 4) NULL CONSTRAINT [DF__eIOUPenal__wBFRe__7A499486] DEFAULT ((0)),
-[wRtnAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eIOUPenal__wRtnA__7B3DB8BF] DEFAULT ((0)),
+[wBFRemain] [numeric] (18, 4) NULL CONSTRAINT [DF__eIOUPenal__wBFRe__4E0B1F95] DEFAULT ((0)),
+[wRtnAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eIOUPenal__wRtnA__4EFF43CE] DEFAULT ((0)),
 [wRtnDate] [date] NULL,
-[wPenaltyDays] [int] NULL CONSTRAINT [DF__eIOUPenal__wPena__7C31DCF8] DEFAULT ((0)),
-[wPenaltyRate] [numeric] (18, 4) NULL CONSTRAINT [DF__eIOUPenal__wPena__7D260131] DEFAULT ((0)),
-[wCurPenalty] [numeric] (18, 4) NULL CONSTRAINT [DF__eIOUPenal__wCurP__7E1A256A] DEFAULT ((0)),
-[wRemainAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eIOUPenal__wRema__7F0E49A3] DEFAULT ((0)),
+[wPenaltyDays] [int] NULL CONSTRAINT [DF__eIOUPenal__wPena__4FF36807] DEFAULT ((0)),
+[wPenaltyRate] [numeric] (18, 4) NULL CONSTRAINT [DF__eIOUPenal__wPena__50E78C40] DEFAULT ((0)),
+[wCurPenalty] [numeric] (18, 4) NULL CONSTRAINT [DF__eIOUPenal__wCurP__51DBB079] DEFAULT ((0)),
+[wRemainAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eIOUPenal__wRema__52CFD4B2] DEFAULT ((0)),
 [wDisable_Permanent] [smallint] NULL,
 [wDisable_Current] [smallint] NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -41,7 +41,7 @@ CREATE TABLE [dbo].[eIOUPenalty]
 [wLastGenDate] [date] NULL,
 [wSettleInstantTranNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wMType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wSettleType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eIOUPenal__wSett__4E81B78F] DEFAULT (NULL),
+[wSettleType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eIOUPenal__wSett__53C3F8EB] DEFAULT (NULL),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFxRate] [numeric] (12, 6) NULL,
 [wInAmtHKD] [numeric] (18, 4) NULL,
@@ -54,7 +54,11 @@ CREATE TABLE [dbo].[eIOUPenalty]
 [wRemainAmtHKD] [numeric] (18, 4) NULL,
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wDisable_Penalty] [smallint] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
+WITH
+(
+DATA_COMPRESSION = PAGE
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -133,17 +137,17 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eIOUPenalty] ADD CONSTRAINT [PK_eIOUPenalty] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eIOUPenalty] ADD CONSTRAINT [PK_eIOUPenalty] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eIOUPenalty04] ON [dbo].[eIOUPenalty] ([wActionType], [wCurrCode], [wCompNo], [wRefNo], [wCageCodeIn]) INCLUDE ([RowID], [wAgentCodeIn], [wAmount], [wAmountHKD], [wBFRemain], [wBFRemainHKD], [wCreateDate], [wCreditDays], [wCurDateTime], [wCurPenalty], [wCurPenaltyHKD], [wDate], [wDisable_Current], [wDisable_Permanent], [wFxRate], [wGuid], [wInAmt], [wInAmtHKD], [wIOURid], [wItemType], [wLastSettleDate], [wMType], [wOutAmt], [wOutAmtHKD], [wPenaltyDays], [wPenaltyRate], [wPenaltyRID], [wPenaltyStartDate], [wPeriodCodeIn], [wRemainAmt], [wRemainAmtHKD], [wRemark], [wRtnAmt], [wRtnAmtHKD], [wRtnDate], [wSettleTranNo], [wSettleType], [wShift], [wStatus], [wSystem], [wTotSettleAmt], [wTotSettleAmtHKD], [wTranNo], [wUpdBy], [wUpdDt]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eIOUPenalty02] ON [dbo].[eIOUPenalty] ([wActionType], [wMType], [wDisable_Permanent], [wDisable_Current]) INCLUDE ([RowID], [wAgentCodeIn], [wCompNo], [wCurPenalty], [wLastSettleDate], [wPeriodCodeIn], [wStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eIOUPenalty02] ON [dbo].[eIOUPenalty] ([wActionType], [wMType], [wDisable_Permanent], [wDisable_Current]) INCLUDE ([RowID], [wAgentCodeIn], [wCompNo], [wCurPenalty], [wLastSettleDate], [wPeriodCodeIn], [wStatus]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eIOUPenalty03] ON [dbo].[eIOUPenalty] ([wAgentCodeIn], [wStatus], [wActionType], [wDisable_Permanent], [wDisable_Current]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eIOUPenalty03] ON [dbo].[eIOUPenalty] ([wAgentCodeIn], [wStatus], [wActionType], [wDisable_Permanent], [wDisable_Current]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PK_eIOUPenalty_IOURID] ON [dbo].[eIOUPenalty] ([wIOURid], [wYearMth]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eIOUPenalty01] ON [dbo].[eIOUPenalty] ([wMType], [wActionType]) INCLUDE ([RowID], [wAgentCodeIn], [wCurDateTime], [wIOURid], [wLastGenDate], [wPeriodCodeIn], [wRemark]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eIOUPenalty01] ON [dbo].[eIOUPenalty] ([wMType], [wActionType]) INCLUDE ([RowID], [wAgentCodeIn], [wCurDateTime], [wIOURid], [wLastGenDate], [wPeriodCodeIn], [wRemark]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eIOUPenalty05] ON [dbo].[eIOUPenalty] ([wPeriodCodeIn]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

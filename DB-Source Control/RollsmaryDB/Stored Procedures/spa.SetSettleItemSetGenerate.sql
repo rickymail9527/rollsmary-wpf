@@ -357,7 +357,8 @@ BEGIN
 	IF (@pShowType = 'BX') BEGIN
 		-- 因為宜家同CurrCode會有多過1條, 所以要轉方法
 		--SELECT @sBXChipCode = wChipCode FROM dbo.mRollCombo mrc WHERE mrc.wLocationGrp = @sLocationGrp AND mrc.wPlayType = @pPlayType AND mrc.wCurrCode = @pCurrCode AND mrc.wShowType = ''
-		SELECT @sBXChipCode = mc.wSecretPlayGrpChip FROM dbo.mChip mc WHERE mc.wCompNo = @pCompNo AND mc.wCageCodeIn = @pCageCodeIn AND mc.wChipCode = @pChipCode AND mc.wStatus = 'A'
+		--SELECT @sBXChipCode = mc.wSecretPlayGrpChip FROM dbo.mChip mc WHERE mc.wCompNo = @pCompNo AND mc.wCageCodeIn = @pCageCodeIn AND mc.wChipCode = @pChipCode AND mc.wStatus = 'A'
+		SELECT TOP 1 @sBXChipCode = mc.wSecretPlayGrpChip FROM dbo.mChip mc WHERE mc.wCompNo = @pCompNo AND mc.wChipCode = @pChipCode AND mc.wStatus = 'A'
 		SET @sIsGenBXSetting = CASE WHEN @sBXChipCode = @pChipCode THEN 'N' ELSE 'Y' END;
 		SET @sIsDefaultStatus = 'Y'
 	END

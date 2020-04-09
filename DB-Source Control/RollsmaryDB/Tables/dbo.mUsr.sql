@@ -1,8 +1,8 @@
 CREATE TABLE [dbo].[mUsr]
 (
 [RowID] [bigint] NOT NULL,
-[wCompNo] [int] NOT NULL CONSTRAINT [DF__mUsr__wCompNo__26CFC035] DEFAULT ((0)),
-[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mUsr__wCageCodeI__27C3E46E] DEFAULT (''),
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__mUsr__wCompNo__4D2C09F5] DEFAULT ((0)),
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mUsr__wCageCodeI__4E202E2E] DEFAULT (''),
 [wUsrId] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wPass] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wRoleCd] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -16,39 +16,40 @@ CREATE TABLE [dbo].[mUsr]
 [wLstFailed] [datetime2] NULL,
 [wFailCnt] [smallint] NOT NULL,
 [wCrtBy] [bigint] NULL,
-[wCrtDt] [datetime2] NULL CONSTRAINT [DF__mUsr__wCrtDt__24D3FFD8] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCrtDt] [datetime2] NULL CONSTRAINT [DF__mUsr__wCrtDt__4F145267] DEFAULT ([dbo].[fnUTC8Now]()),
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mUsr__wUpdDt__25C82411] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mUsr__wUpdDt__500876A0] DEFAULT ([dbo].[fnUTC8Now]()),
 [wTerminationDate] [date] NULL,
 [wActionCode] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wDept] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wSysLang] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mUsr__wSysLang__0DF165D7] DEFAULT ('zh-TW'),
+[wSysLang] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mUsr__wSysLang__50FC9AD9] DEFAULT ('zh-TW'),
 [wACExpiryDate] [date] NULL,
 [wPwdExpiryDate] [date] NULL,
 [wStaffSMS] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wDomain] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_mUsr_wNamespace] DEFAULT (''),
+[wDomain] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__mUsr__wDomain__51F0BF12] DEFAULT (''),
 [wUserDefActionCode] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wStaffCardActionCode] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCardActCodeCrtDt] [datetime2] NULL,
 [wCheckActionMode] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSMSOption] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wSMSTelCountryCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mUsr_wSMSTelCountryCode] DEFAULT (''),
 [wSMSTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wPrivateTelCountryCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mUsr_wPrivateTelCountryCode] DEFAULT (''),
 [wPrivateTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAutoCheck] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mUsr_wAutoCheck] DEFAULT ('N'),
 [wTelExt] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mUsr_wTelExt] DEFAULT (''),
 [wIDNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSex] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mUsr_wSex] DEFAULT (''),
+[wSMSTelCountryCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mUsr_wSMSTelCountryCode] DEFAULT (''),
+[wPrivateTelCountryCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mUsr_wPrivateTelCountryCode] DEFAULT (''),
 [wADAccount] [varchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mUsr_wADAccount] DEFAULT (''),
 [wNickName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wDeskTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE TRIGGER [dbo].[trmUsrLog] ON [dbo].[mUsr]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -116,19 +117,13 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[mUsr] ADD CONSTRAINT [mUsr_PK] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mUsr] ADD CONSTRAINT [mUsr_PK] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mUsr] ADD CONSTRAINT [mUsr_uq] UNIQUE NONCLUSTERED  ([wActionCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+ALTER TABLE [dbo].[mUsr] ADD CONSTRAINT [mUsr_uq] UNIQUE NONCLUSTERED  ([wActionCode]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_mUsr_02] ON [dbo].[mUsr] ([wLineGrp]) INCLUDE ([wActionCode], [wStaffCardActionCode]) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_mUsr_03] ON [dbo].[mUsr] ([wRoleCd], [wLineGrp]) INCLUDE ([RowID], [wACExpiryDate], [wActionCode], [wDomain], [wStaffCardActionCode], [wStatus], [wUsrId]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_mUsr_03] ON [dbo].[mUsr] ([wRoleCd], [wLineGrp]) INCLUDE ([RowID], [wACExpiryDate], [wActionCode], [wDomain], [wStaffCardActionCode], [wStatus], [wUsrId]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_mUsr01] ON [dbo].[mUsr] ([wUsrId]) ON [OLTP_IFG]
-GO
-GRANT UPDATE ON  [dbo].[mUsr] TO [scaudit]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Suncity AD & SunPeople ID', 'SCHEMA', N'dbo', 'TABLE', N'mUsr', 'COLUMN', N'wADAccount'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'EMI用', 'SCHEMA', N'dbo', 'TABLE', N'mUsr', 'COLUMN', N'wPrivateTel'
 GO

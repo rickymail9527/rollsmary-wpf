@@ -27,9 +27,7 @@ BEGIN
 
    	 DECLARE @sPokerTranRID BIGINT,
 			 @sActivePlayer INT,
-			 @sPendingPlayer INT,
-			 @sCageCodeIn VARCHAR(14),
-			 @sGameType VARCHAR(15)
+			 @sPendingPlayer INT
 
     DECLARE @vDataSet_SetPokerReserve  TABLE
     (
@@ -119,7 +117,6 @@ BEGIN
     WHERE T.tmp.value('@PokerReserveRID', 'BIGINT') IS NOT NULL;
 
 
-
     BEGIN TRY
         -- Try to make the transaction scope as small as possible to reduce locking
 
@@ -138,14 +135,6 @@ BEGIN
 			--INNER JOIN dbo.PokerTran pt ON pt.RowID = pr.PokerTranRID
    --         WHERE RowNum = @sLoopStart AND (pt.RowID = ds.PokerTranRID OR ds.PokaiAppRID = pt.PokaiAppRID) 
 
-   	SELECT @sPokerTranRID = (CASE WHEN ISNULL(spr.PokerTranRID,0) = 0 THEN pt.RowID ELSE spr.PokerTranRID END) ,
-							   @sCageCodeIn  =(CASE WHEN ISNULL(spr.CageCodeIn,'') = '' THEN pt.CageCodeIn ELSE spr.CageCodeIn END) ,
-							   @sGameType  =(CASE WHEN ISNULL(spr.GameType,'') = '' THEN pt.GameType ELSE spr.GameType END)
-						FROM @vDataSet_SetPokerReserve spr
-						LEFT JOIN dbo.PokerTran AS pt ON pt.PokaiAppRID = spr.PokaiAppRID
-
-
-   		
             IF
             (
                 SELECT RecordState
@@ -162,7 +151,9 @@ BEGIN
 					EXEC spa.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;                           
 				END
 
-			
+				SELECT @sPokerTranRID = (CASE WHEN ISNULL(spr.PokerTranRID,0) = 0 THEN pt.RowID ELSE spr.PokerTranRID END) 
+				FROM @vDataSet_SetPokerReserve spr
+				LEFT JOIN dbo.PokerTran AS pt ON pt.PokaiAppRID = spr.PokaiAppRID
 
 				SELECT @sActivePlayer = COUNT(1) 
 				FROM dbo.PokerTran AS pt
@@ -175,7 +166,6 @@ BEGIN
                 WHERE( pr.RecStage='PENDING' OR (pr.RecStage='ACTIVE'AND pr.RecStatus='T'))
 						AND pt.RowID = @sPokerTranRID
 
-			
                 INSERT INTO dbo.PokerReserve
                 (
                     RowID,     
@@ -216,11 +206,7 @@ BEGIN
 					dsspr.CrtBy,
                     dsspr.UpdBy,
                     ISNULL(dsspr.UpdDT,@sNow),
-				    CASE WHEN pa.PokerNickName = dsspr.CustNickName THEN 
-						pa.ProfilePic
-					ELSE 
-						ISNULL(dsspr.CustPhoto,'')
-					END CustPhoto ,
+				    ISNULL(dsspr.CustPhoto,''),
 				    ISNULL(dsspr.CustNickName,''),
 					ISNULL(dsspr.CustName,''),
 					ISNULL(dsspr.CustID,''),
@@ -228,7 +214,6 @@ BEGIN
                 FROM @vDataSet_SetPokerReserve dsspr
 				LEFT JOIN dbo.PokerTran pt ON (dsspr.PokaiAppRID = pt.PokaiAppRID OR dsspr.PokerTranRID = pt.RowID)
 				LEFT JOIN RollsMary.dbo.mCage mc ON dsspr.CageCodeIn = mc.wCageCodeIn
-				LEFT JOIN dbo.PokerAgent pa ON pa.RowID=dsspr.AgentCodeIn AND pa.AgentCodeIn='' OR pa.AgentCodeIn=dsspr.AgentCodeIn
                 WHERE RowNum = @sLoopStart;
 
                 UPDATE @vDataSet_SetPokerReserve
@@ -245,11 +230,11 @@ BEGIN
 
                 UPDATE pn
                 SET 
-				      pn.GameType =CASE WHEN tmp.GameType='' THEN ISNULL(@sGameType,'') ELSE  tmp.GameType end,
+				      pn.GameType = ISNULL(tmp.GameType,pn.GameType),
 					  pn.PokerAgentRollRID = ISNULL(tmp.PokerAgentRollRID,pn.PokerAgentRollRID),
-					  pn.AgentCodeIn = CASE WHEN tmp.AgentCodeIn='' then pn.AgentCodeIn ELSE  tmp.AgentCodeIn END,
+					  pn.AgentCodeIn = ISNULL(tmp.AgentCodeIn,pn.AgentCodeIn),
 					  pn.CompNo = ISNULL(tmp.CompNo,pn.CompNo),
-					  pn.CageCodeIn = CASE WHEN tmp.CageCodeIn='' THEN @sCageCodeIn  ELSE  tmp.CageCodeIn END ,
+					  pn.CageCodeIn = ISNULL(mc.wCageCodeIn,pn.CageCodeIn),
 					  pn.PokerTranRID = ISNULL(tmp.PokerTranRID,pn.PokerTranRID),
 					  pn.PokerDate = ISNULL(tmp.PokerDate,pn.PokerDate),
 					  pn.ReservedDT =ISNULL( tmp.ReservedDT,pn.ReservedDT),
@@ -260,15 +245,14 @@ BEGIN
 					  pn.CrtBy = ISNULL(tmp.CrtBy,pn.CrtBy),
                       pn.UpdBy = ISNULL(tmp.UpdBy,0),
                       pn.UpdDT = ISNULL(tmp.UpdDT,@sNow),
-				      pn.CustPhoto  =   CASE WHEN pa.PokerNickName = tmp.CustNickName THEN pa.ProfilePic ELSE ISNULL(tmp.CustPhoto,'') END ,
+				      pn.CustPhoto = ISNULL(tmp.CustPhoto,''),
 				      pn.CustNickName = CASE WHEN ISNULL(tmp.CustNickName,'')='' THEN  pn.CustNickName  ELSE tmp.CustNickName END , 
 					  pn.CustName = CASE WHEN ISNULL(tmp.CustName,'')='' THEN  pn.CustName  ELSE tmp.CustName END ,
 					  pn.CustID = ISNULL(tmp.CustID,''),
-					  pn.PokerCentreRID = ISNULL(tmp.PokerCentreRID,0) 
+					  pn.PokerCentreRID = ISNULL(tmp.PokerCentreRID,0)   
                 FROM dbo.PokerReserve               AS pn
-                INNER JOIN @vDataSet_SetPokerReserve AS tmp ON tmp.RowNum = @sLoopStart AND pn.RowID = tmp.RowID			
+                INNER JOIN @vDataSet_SetPokerReserve AS tmp ON tmp.RowNum = @sLoopStart AND pn.RowID = tmp.RowID
 				LEFT JOIN RollsMary.dbo.mCage mc ON tmp.CageCodeIn = mc.wCageCodeIn
-				LEFT JOIN dbo.PokerAgent pa ON pa.RowID=tmp.AgentCodeIn AND pa.AgentCodeIn='' OR pa.AgentCodeIn=tmp.AgentCodeIn
                
 
             END;

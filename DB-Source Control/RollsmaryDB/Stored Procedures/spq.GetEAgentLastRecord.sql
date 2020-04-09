@@ -19,15 +19,15 @@ BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
 	
-	SELECT TOP 1 eam.RowID, eam.AgentCodeIn AS wAgentCodeIn,eam.DeptRid AS wDeptRid,eam.TeamRid AS wTeamRid,eam.FollowBy AS wFollowBy,eam.FollowDt AS wFollowDt
+	SELECT TOP 1 eam.RowID, eam.wAgentCodeIn,eam.wDeptRid,eam.wTeamRid,eam.wFollowBy,eam.wFollowDt
 		,mu.wPrivateTel
-	FROM SUNERP.dbo.AgentMD eam
-	LEFT JOIN dbo.mUsr mu ON eam.FollowBy = mu.RowID
-	WHERE ((eam.AgentCodeIn = @pAgentCodeIn) 
-	OR (ISNULL(@pAgentCodeIn,'') = '' AND @pIDNo = eam.IDNo)
+	FROM dbo.eAgentMD eam
+	LEFT JOIN dbo.mUsr mu ON eam.wFollowBy = mu.RowID
+	WHERE ((eam.wAgentCodeIn = @pAgentCodeIn) 
+	OR (ISNULL(@pAgentCodeIn,'') = '' AND @pIDNo = eam.wIDNo)
 	)
-	AND eam.RecStatus = 'C'
-	ORDER BY eam.CurDateTime DESC
+	AND eam.wStatus = 'C'
+	ORDER BY eam.wCurDateTime DESC
 	
 END
 

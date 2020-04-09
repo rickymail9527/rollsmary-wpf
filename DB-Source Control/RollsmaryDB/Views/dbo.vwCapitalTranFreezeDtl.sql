@@ -6,7 +6,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[vwCapitalTranFreezeDtl]
+CREATE View [dbo].[vwCapitalTranFreezeDtl]
 AS
 SELECT
 	ectf.RowID,
@@ -21,8 +21,6 @@ FROM
 	eCapitalTranFreezeDtl ectf 
 left join
 	mAgent as ma on ectf.wAgentCodeIn = ma.wAgentCodeIn
-
-
 
 
 

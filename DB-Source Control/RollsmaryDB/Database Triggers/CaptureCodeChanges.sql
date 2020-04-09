@@ -3,7 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 
-
 CREATE TRIGGER [CaptureCodeChanges] ON DATABASE
 WITH EXECUTE AS CALLER
 FOR
@@ -42,6 +41,8 @@ BEGIN
         @EventData.value('(/EVENT_INSTANCE/ObjectName)[1]',  'NVARCHAR(255)'),
         DB_NAME(), HOST_NAME(), @ip, PROGRAM_NAME(), SUSER_SNAME();
 END
+
+
 
 
 GO

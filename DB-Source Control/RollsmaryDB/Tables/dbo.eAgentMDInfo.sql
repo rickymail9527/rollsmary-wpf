@@ -33,7 +33,7 @@ CREATE TABLE [dbo].[eAgentMDInfo]
 [wCountyCode] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wCountyCode] DEFAULT (''),
 [wLoyaltyRating] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wLoyaltyRating] DEFAULT (''),
 [wFundSourceRemark] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentMDInfo_wFundSourceRemark] DEFAULT ('')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -108,16 +108,85 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eAgentMDInfo] ADD CONSTRAINT [PK_eAgentMDInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eAgentMDInfo] ADD CONSTRAINT [PK_eAgentMDInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'資金來源', 'SCHEMA', N'dbo', 'TABLE', N'eAgentMDInfo', 'COLUMN', N'wFundSourceRemark'
+GRANT SELECT ([wAddress]) ON [dbo].[eAgentMDInfo] TO [ITUser]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'股東 A+ = 沒有在其他機關入股或有批額及有轉碼  = SHARE_S
-股東 A   = 有在其他機關有批額及有轉碼  = SHARE_A
-股東 B   = 有在其他機關入股  = SHARE_B
-股東 C   = 在其他機關業績高於本公司 = SHARE_C
-
-代理 A   = 沒有在其他機關入股或有批額及有轉碼 = AGENT_A
-代理 B   = 有在其他機關有批額及有轉碼  = AGENT_B
-代理 C   = 在其他機關業績高於本公司 = AGENT_C', 'SCHEMA', N'dbo', 'TABLE', N'eAgentMDInfo', 'COLUMN', N'wLoyaltyRating'
+GRANT SELECT ([wEmail]) ON [dbo].[eAgentMDInfo] TO [ITUser]
+GO
+GRANT SELECT ([wSMS_Remark]) ON [dbo].[eAgentMDInfo] TO [ITUser]
+GO
+GRANT SELECT ([wQQ]) ON [dbo].[eAgentMDInfo] TO [ITUser]
+GO
+GRANT SELECT ([wWeChat]) ON [dbo].[eAgentMDInfo] TO [ITUser]
+GO
+GRANT SELECT ([wWhatsapp]) ON [dbo].[eAgentMDInfo] TO [ITUser]
+GO
+GRANT SELECT ([wLine]) ON [dbo].[eAgentMDInfo] TO [ITUser]
+GO
+GRANT SELECT ([wProvinceCode]) ON [dbo].[eAgentMDInfo] TO [ITUser]
+GO
+GRANT SELECT ([wCityCode]) ON [dbo].[eAgentMDInfo] TO [ITUser]
+GO
+GRANT SELECT ([wCountyCode]) ON [dbo].[eAgentMDInfo] TO [ITUser]
+GO
+GRANT SELECT ([wAddress]) ON [dbo].[eAgentMDInfo] TO [ITUserSU]
+GO
+GRANT SELECT ([wEmail]) ON [dbo].[eAgentMDInfo] TO [ITUserSU]
+GO
+GRANT SELECT ([wSMS_Remark]) ON [dbo].[eAgentMDInfo] TO [ITUserSU]
+GO
+GRANT SELECT ([wQQ]) ON [dbo].[eAgentMDInfo] TO [ITUserSU]
+GO
+GRANT SELECT ([wWeChat]) ON [dbo].[eAgentMDInfo] TO [ITUserSU]
+GO
+GRANT SELECT ([wWhatsapp]) ON [dbo].[eAgentMDInfo] TO [ITUserSU]
+GO
+GRANT SELECT ([wLine]) ON [dbo].[eAgentMDInfo] TO [ITUserSU]
+GO
+GRANT SELECT ([wProvinceCode]) ON [dbo].[eAgentMDInfo] TO [ITUserSU]
+GO
+GRANT SELECT ([wCityCode]) ON [dbo].[eAgentMDInfo] TO [ITUserSU]
+GO
+GRANT SELECT ([wCountyCode]) ON [dbo].[eAgentMDInfo] TO [ITUserSU]
+GO
+DENY SELECT ([wAddress]) ON [dbo].[eAgentMDInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wEmail]) ON [dbo].[eAgentMDInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wSMS_Remark]) ON [dbo].[eAgentMDInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wQQ]) ON [dbo].[eAgentMDInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wWeChat]) ON [dbo].[eAgentMDInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wWhatsapp]) ON [dbo].[eAgentMDInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wLine]) ON [dbo].[eAgentMDInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wProvinceCode]) ON [dbo].[eAgentMDInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wCityCode]) ON [dbo].[eAgentMDInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wCountyCode]) ON [dbo].[eAgentMDInfo] TO [MDReportViewer]
+GO
+DENY SELECT ([wAddress]) ON [dbo].[eAgentMDInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wEmail]) ON [dbo].[eAgentMDInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wSMS_Remark]) ON [dbo].[eAgentMDInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wQQ]) ON [dbo].[eAgentMDInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wWeChat]) ON [dbo].[eAgentMDInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wWhatsapp]) ON [dbo].[eAgentMDInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wLine]) ON [dbo].[eAgentMDInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wProvinceCode]) ON [dbo].[eAgentMDInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wCityCode]) ON [dbo].[eAgentMDInfo] TO [VIPReportViewer]
+GO
+DENY SELECT ([wCountyCode]) ON [dbo].[eAgentMDInfo] TO [VIPReportViewer]
 GO

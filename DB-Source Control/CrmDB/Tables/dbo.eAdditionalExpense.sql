@@ -35,7 +35,7 @@ CREATE NONCLUSTERED INDEX [PI_eAdditionalExpense_01] ON [dbo].[eAdditionalExpens
 GO
 CREATE NONCLUSTERED INDEX [PI_eAdditionalExpense_02] ON [dbo].[eAdditionalExpense] ([wBookingRid], [wExpenseType], [wBookingStatus]) ON [CRM_IDX]
 GO
-CREATE NONCLUSTERED INDEX [PI_eAdditionalExpense_03] ON [dbo].[eAdditionalExpense] ([wRoomBookingRid], [wStatus]) INCLUDE ([wBookingStatus], [wExpenseType], [wPaymentMethod]) ON [CRM_IDX]
-GO
 CREATE NONCLUSTERED INDEX [PI_eAdditionalExpense_04] ON [dbo].[eAdditionalExpense] ([wRoomBookingRid], [wStatus]) INCLUDE ([RowID], [wBookingRefRid], [wBookingRid], [wBookingStatus], [wCost], [wCrtBy], [wCrtDt], [wCurrcode], [wExpAmt], [wExpenseSubtype], [wExpenseType], [wIsUseBlackCard], [wOrderNo], [wPaymentMethod], [wReceiptNo], [wRemark], [wRestaurantRid], [wSeqNo], [wSpaRid], [wTotalAmt], [wTravelAgencyRid], [wUpdBy], [wUpdDt]) ON [CRM_IDX]
+GO
+CREATE NONCLUSTERED INDEX [PI_eAdditionalExpense_03] ON [dbo].[eAdditionalExpense] ([wRoomBookingRid], [wStatus]) INCLUDE ([wBookingStatus], [wExpenseType], [wPaymentMethod]) ON [CRM_IDX]
 GO

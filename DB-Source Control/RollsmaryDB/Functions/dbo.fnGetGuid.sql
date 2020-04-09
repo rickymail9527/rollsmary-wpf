@@ -56,8 +56,6 @@ Agent Type Import Batch No		'ATI'
 CreditApplication				'CA'
 
 PROGRAM 交易						'PCE'
-SetCashTransferRefundExchange	'CTR'
-
 */
 RETURNS varchar(30)
 AS
@@ -78,7 +76,6 @@ BEGIN
 	
 	RETURN @sGuid;
 END
-
 
 
 

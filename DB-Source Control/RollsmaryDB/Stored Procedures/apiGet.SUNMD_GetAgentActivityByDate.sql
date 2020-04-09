@@ -54,8 +54,8 @@ BEGIN
         wCategoryType				VARCHAR(20),
         wCategoryDetailType			VARCHAR(20),
         wDate						Date,
-        wStartDateTime				DATETIME2(2),
-        wEndDateTime				DATETIME2(2),
+        wStartDateTime				DATETIME2(7),
+        wEndDateTime				DATETIME2(7),
         wCategoryName				NVARCHAR(100),
         wLocationName				NVARCHAR(200),
         wShortRemark				NVARCHAR(4000),
@@ -1022,7 +1022,8 @@ BEGIN
 		SELECT 
 			elo.RowID, elo.wAgentCodeIn, elo.wEndDate, elo.wServiceTime, elo.wNumPassengers, elo.wPassengerLst, elo.wDomainCd, elo.wStatus
 		INTO #sLimoOrder
-		FROM dbo.eLimoOrder AS elo WITH (NOLOCK) 
+		FROM #sTmpAgentList AS a 
+		INNER JOIN dbo.eLimoOrder AS elo WITH (NOLOCK) ON elo.wAgentCodeIn = a.wAgentCodeIn
 		WHERE elo.wServiceTime BETWEEN @pFmDate AND @pToDate
 			AND elo.wStatus NOT IN ('CANCELLED','FAILED')
 

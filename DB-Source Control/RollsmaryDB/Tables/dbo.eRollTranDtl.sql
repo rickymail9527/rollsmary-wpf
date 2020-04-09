@@ -1,24 +1,24 @@
 CREATE TABLE [dbo].[eRollTranDtl]
 (
 [RowID] [bigint] NOT NULL,
-[wCompNo] [int] NOT NULL CONSTRAINT [DF__eRollTran__wComp__0CC5D56F] DEFAULT ((0)),
-[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wCage__0DB9F9A8] DEFAULT (''),
-[wTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wTran__0EAE1DE1] DEFAULT (''),
-[wSeqNo] [int] NOT NULL CONSTRAINT [DF__eRollTran__wSeqN__0FA2421A] DEFAULT ((1)),
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__eRollTran__wComp__7CA612ED] DEFAULT ((0)),
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wCage__7D9A3726] DEFAULT (''),
+[wTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wTran__7E8E5B5F] DEFAULT (''),
+[wSeqNo] [int] NOT NULL CONSTRAINT [DF__eRollTran__wSeqN__7F827F98] DEFAULT ((1)),
 [wDate] [date] NULL,
-[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wShif__10966653] DEFAULT (''),
+[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wShif__0076A3D1] DEFAULT (''),
 [wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wRollDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eRollTran__wRoll__7F56CBB8] DEFAULT ([dbo].[fnUTC8Now]()),
-[wCashType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wCash__118A8A8C] DEFAULT (''),
+[wRollDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eRollTran__wRoll__016AC80A] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCashType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wCash__025EEC43] DEFAULT (''),
 [wRolling] [numeric] (22, 4) NOT NULL,
 [wDailyBal] [numeric] (22, 4) NOT NULL,
 [wMthBal] [numeric] (22, 4) NOT NULL,
-[wRemark] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wRema__127EAEC5] DEFAULT (''),
+[wRemark] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eRollTran__wRema__0353107C] DEFAULT (''),
 [wSetType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eRollTran__wUpdD__004AEFF1] DEFAULT ([dbo].[fnUTC8Now]()),
-[wPrtPage] [int] NULL CONSTRAINT [DF__eRollTran__wPrtP__1372D2FE] DEFAULT ((0)),
-[wPrtRow] [int] NULL CONSTRAINT [DF__eRollTran__wPrtR__1466F737] DEFAULT ((0)),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eRollTran__wUpdD__044734B5] DEFAULT ([dbo].[fnUTC8Now]()),
+[wPrtPage] [int] NULL CONSTRAINT [DF__eRollTran__wPrtP__053B58EE] DEFAULT ((0)),
+[wPrtRow] [int] NULL CONSTRAINT [DF__eRollTran__wPrtR__062F7D27] DEFAULT ((0)),
 [wRollTranBal] [numeric] (22, 4) NULL,
 [wIOURefNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSettleInstantTranNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -28,21 +28,21 @@ CREATE TABLE [dbo].[eRollTranDtl]
 [wCageDailyBal] [numeric] (22, 4) NULL,
 [wCageMthBal] [numeric] (22, 4) NULL,
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wCurr__6FE114AC] DEFAULT ('HKD'),
-[wFxRate] [numeric] (12, 6) NOT NULL CONSTRAINT [DF__eRollTran__wFxRa__164F3FA9] DEFAULT ((1)),
+[wFxRate] [numeric] (12, 6) NOT NULL CONSTRAINT [DF__eRollTran__wFxRa__0817C599] DEFAULT ((1)),
 [wIsMthInterestRoll] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wIsLocalCapital] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAuthBy] [bigint] NULL,
-[wFxRateChip] [numeric] (12, 6) NOT NULL CONSTRAINT [DF__eRollTran__wFxRa__174363E2] DEFAULT ((1)),
-[wRollingHKD] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__eRollTran__wRoll__1837881B] DEFAULT ((0)),
+[wFxRateChip] [numeric] (12, 6) NOT NULL CONSTRAINT [DF__eRollTran__wFxRa__090BE9D2] DEFAULT ((1)),
+[wRollingHKD] [numeric] (22, 4) NOT NULL CONSTRAINT [DF__eRollTran__wRoll__0A000E0B] DEFAULT ((0)),
 [wTelbSessionID] [varchar] (35) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wRollSource] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollTranDtl_wRollSource] DEFAULT (''),
+[wRollSource] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollTranDtl_wIOUSource] DEFAULT (''),
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wGuid__616A6ED1] DEFAULT (''),
-[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__345AFE94] DEFAULT ('N'),
+[wArchive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eRollTran__wArch__775B469E] DEFAULT ('N'),
 [wSettleCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollTranDtl_wSettleCurrCode] DEFAULT (''),
 [wSettleInstantRefNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRollTranDtl_wSettleInstantRefNo] DEFAULT (''),
 [wPlaceUpdBy] [bigint] NOT NULL CONSTRAINT [DF_eRollTranDtl_wPlaceUpdBy] DEFAULT ((0)),
-[wSection] [int] NULL
-) ON [PRIMARY]
+[wSection] [int] NOT NULL CONSTRAINT [DF_eRollTranDtl_wSection] DEFAULT ('1')
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
@@ -125,6 +125,8 @@ BEGIN
 		END	
 	END
 END
+GO
+DISABLE TRIGGER [dbo].[treRollTranDtl_Label] ON [dbo].[eRollTranDtl]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -507,7 +509,7 @@ BEGIN
 					rtd.wTranNo
 
 				UPDATE ert
-				SET ert.wPointSettleType = (CASE WHEN ert.wShowType IN ('','E') AND (ISNULL(ert.wTelbSessionID, 0) <> 0) AND ert.wIsSCGunner = 'Y' AND @sTotRollingAmt BETWEEN 0 AND 200000 THEN 'NONE' ELSE '' END)
+				SET ert.wPointSettleType = (CASE WHEN ert.wShowType IN ('', 'E') AND (ISNULL(ert.wTelbSessionID, 0) <> 0) AND ert.wIsSCGunner = 'Y' AND @sTotRollingAmt BETWEEN 0 AND 200000 THEN 'NONE' ELSE '' END)
 				FROM dbo.eRollTran ert
 				WHERE wTranNo = @sTranNo
 			END
@@ -533,7 +535,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eRollTranDtl] ADD CONSTRAINT [PK_eRollTranDtl_1] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+ALTER TABLE [dbo].[eRollTranDtl] ADD CONSTRAINT [eRollTranDtl_pk] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtl15] ON [dbo].[eRollTranDtl] ([wAgentCodeIn]) INCLUDE ([RowID], [wCageCodeIn], [wCompNo], [wCurrCode], [wFxRateChip], [wMonth], [wRolling], [wSettleInstantTranNo], [wTranNo], [wYear]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
@@ -553,9 +555,11 @@ CREATE NONCLUSTERED INDEX [PI_eRollTranDtl07] ON [dbo].[eRollTranDtl] ([wIOURefN
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtl04] ON [dbo].[eRollTranDtl] ([wPeriodCodeIn]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO
-CREATE CLUSTERED INDEX [PI_eRollTranDtl05] ON [dbo].[eRollTranDtl] ([wTranNo]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+CREATE CLUSTERED INDEX [PI_eRollTranDtl05] ON [dbo].[eRollTranDtl] ([wTranNo]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtl14] ON [dbo].[eRollTranDtl] ([wYear], [wMonth], [wAgentCodeIn]) INCLUDE ([wCurrCode], [wRollDateTime], [wRolling], [wTranNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eRollTranDtl03] ON [dbo].[eRollTranDtl] ([wYear], [wMonth], [wDate]) INCLUDE ([wCompNo], [wTranNo]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eRollTranDtl03] ON [dbo].[eRollTranDtl] ([wYear], [wMonth], [wDate]) INCLUDE ([wCompNo], [wTranNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+GO
+CREATE STATISTICS [_WA_Sys_00000024_7BB1EEB4] ON [dbo].[eRollTranDtl] ([wRollSource])
 GO

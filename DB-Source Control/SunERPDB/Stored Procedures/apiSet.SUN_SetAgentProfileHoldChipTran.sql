@@ -18,7 +18,6 @@ CREATE PROCEDURE [apiSet].[SUN_SetAgentProfileHoldChipTran]
 		2019-07-24 OP#31889,自動生成凍結存款單
 		2019-08-04 09:53:36 HoldChipAmt保存時乘一萬  ***s***
 		2019-08-06 15:20:00 凍結sp改名  ***s***
-		2019-08-07 15:42 添加錯誤提示
 
 	*/
 	  @pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
@@ -156,11 +155,7 @@ BEGIN
 		                                                  @pReturnResultSet = 'Y',       -- char(1)
 		                                                  @pErrCode = @pErrCode OUTPUT, -- int
 		                                                  @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-           --2019-08-07 15:42 添加錯誤提示
-		   IF ISNULL(@pErrMsg,'') <> ''
-				BEGIN
-					RAISERROR(@pErrMsg,16,1);
-				END
+
 
            --2019-07-24,OP#31889,自動生成凍結存款單
 		   SELECT @sUpdateJson = (

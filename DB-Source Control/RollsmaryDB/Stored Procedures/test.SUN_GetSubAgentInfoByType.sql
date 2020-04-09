@@ -24,15 +24,18 @@ CREATE PROCEDURE [test].[SUN_GetSubAgentInfoByType]
 	*/
 	@pAgentCodeIn	VARCHAR(14),
 	@pCurrCode		VARCHAR(3) = '',	-- 不輸入顯示所有
-    @pShowType		VARCHAR(5) = 'I',	-- 顯示類型 I: 借貸, P: 罰息,  PO: 罰息(營運), PF: 罰息(海外), O: 營運, F: 海外, R: 轉碼, WL: 上下數, PS: 共通積分, PN: 永利積分, C:佣金 , IOF = 借貸 + 營運 + 海外
+    @pShowType		VARCHAR(5) = 'I',	-- 顯示類型 I: 借貸, P: 罰息,  PO: 罰息(營運), PF: 罰息(海外), O: 營運, F: 海外, R: 轉碼, WL: 上下數, PS: 共通積分, PN: 永利積分, C:佣金
 	@pLocationGrp	VARCHAR(15) = '',
 	@pSearchKey		NVARCHAR(100)=''			
 )
 AS
 BEGIN
 	SET NOCOUNT ON;
+    Declare @sCutOffDate Datetime
 	SET @pSearchKey = replace(isnull(@pSearchKey,''), ' ', '')
 	SET @pCurrCode =isnull(@pCurrCode,'')
+
+	Set @sCutOffDate = CONVERT(date, Getdate())
 
     -- FOR DBML
 	
@@ -140,7 +143,7 @@ BEGIN
 				((@pShowType != 'R' And a.wAgentLevel= (@sAgentLevel + 1)) -- 只取@pAgentCodeIn 之下第個Level
 				Or @pShowType = 'R')
 	END
-	ELSE IF (@pShowType In ('I','P','PO','PF','O','F','IOF'))
+	ELSE IF (@pShowType In ('I','P','PO','PF','O','F'))
 	BEGIN
 		-- (I: 借貸,	O: 營運,	 F: 海外, P: 罰息)
 		/*
@@ -159,14 +162,14 @@ BEGIN
 		WHERE (v.wEffectYearMth <= @sYearMth AND (v.wExpireYearMth='' OR v.wExpireYearMth>= @sYearMth))
 			AND v.wLvlAgentCodeIn=@sAgentCodeIn
 			AND 
-				((@pShowType not in ('I', 'O', 'F', 'P','IOF') And a.wAgentLevel= (@sAgentLevel + 1)) -- 只取@pAgentCodeIn 之下第個Level	
-					Or @pShowType in ('I', 'O', 'F', 'P','IOF')) 
+				((@pShowType not in ('I', 'O', 'F', 'P') And a.wAgentLevel= (@sAgentLevel + 1)) -- 只取@pAgentCodeIn 之下第個Level	
+					Or @pShowType in ('I', 'O', 'F', 'P')) 
 	END
 
 	--------------------------------------------------------------------------------------------------------------------------------
 	-- exec apiGet.SUN_GetSubAgentInfoByType '1000010180', '', 'I'
 	-- I: 借貸
-	IF (@pShowType IN ('I','IOF')) -- IOU
+	IF (@pShowType = 'I') -- IOU
 	BEGIN
     	;WITH cteSorting AS (
 	        SELECT 
@@ -174,17 +177,24 @@ BEGIN
 				wCurrCode,
 				SUM(wAmount - ISNULL(wTotSetAmt, 0)) AS wAmount 
             FROM 
-            	mAgentIOU iou  WITH (NOLOCK)
+            	eIOUTran iou  WITH (NOLOCK)
             INNER JOIN
     			#subAgentCodeIn al ON iou.wAgentCodeIn = al.wAgentCodeIn
 			WHERE				
-				iou.wMType IN ('IOU','CH')
-			AND
+            	--RIGHT(wTranType, 1) = 'O' 
 				wTranType IN ('SO','IO','CIO')
+			--AND wStatus = 'O'
 			AND
 				(@pCurrCode = '' OR iou.wCurrCode = @pCurrCode)
 			AND
 				iou.wAgentCodeIn != @sAgentCodeIn
+			AND Convert(DATE, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @sCutOffDate
+			AND (
+					(
+						iou.wStatus = 'O'
+						OR convert(DATE, iou.wLastSettleDate) > @sCutOffDate
+						)			
+				)
             GROUP BY
             	iou.wAgentCodeIn, wCurrCode
         )
@@ -202,7 +212,7 @@ BEGIN
 	---------------------------------------------
 	-- exec apiGet.SUN_GetSubAgentInfoByType '1000010180', '', 'P'
 	-- P: 罰息,  PO: 罰息(營運), PF: 罰息(海外)
-	IF (@pShowType in ( 'P', 'PO', 'PF' )) 
+	ELSE IF (@pShowType in ( 'P', 'PO', 'PF' )) 
 	BEGIN
 		;With cteSorting AS
 		(
@@ -245,8 +255,7 @@ BEGIN
 	---------------------------------------------
 	-- exec apiGet.SUN_GetSubAgentInfoByType '1000010180', '', 'F'
 	-- O: 營運, F: 海外
-	
-	IF (@pShowType IN ('O','F','IOF') )
+	ELSE IF (@pShowType = 'O' OR @pShowType = 'F')
 	BEGIN
     	;WITH cteSorting AS (
 	        SELECT 
@@ -254,15 +263,26 @@ BEGIN
 				wCurrCode,
 				SUM(wAmount - ISNULL(wTotSetAmt, 0)) AS wAmount 
             FROM 
-            	dbo.mAgentIOU iou  WITH (NOLOCK)
+            	eSpecialIOUTran iou  WITH (NOLOCK)
             INNER JOIN
     			#subAgentCodeIn al ON iou.wAgentCodeIn = al.wAgentCodeIn
 			WHERE 
 				iou.wTranType IN ('SO','IO','CIO') 
+            	--RIGHT(wTranType, 1) = 'O' 
+			--AND wStatus = 'O'
 			AND
 				(@pCurrCode = '' OR iou.wCurrCode = @pCurrCode)
 			AND 
-				( (@pShowType = 'O' AND wMType ='Y') OR (@pShowType = 'F' AND wMType ='F') OR (@pShowType = 'IOF' AND wMType IN ('Y','F')) )
+				( (@pShowType = 'O' AND wType ='Y') OR (@pShowType = 'F' AND wType ='F') )
+			--AND
+        	--	wCheckOutDateTime IS NOT NULL
+			AND Convert(DATE, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)) <= @sCutOffDate
+			AND (
+					(
+						iou.wStatus = 'O'
+						OR convert(DATE, iou.wLastSettleDate) > @sCutOffDate
+						)			
+				)
 			AND
 				iou.wAgentCodeIn != @sAgentCodeIn
             GROUP BY
@@ -282,7 +302,7 @@ BEGIN
 	---------------------------------------------
 	-- exec apiGet.SUN_GetSubAgentInfoByType '1000010180', '', 'R'
 	-- R: 轉碼
-	IF (@pShowType = 'R')
+	ELSE IF (@pShowType = 'R')
 	BEGIN
     	;WITH cteSorting AS (
 	        SELECT 
@@ -363,7 +383,7 @@ BEGIN
 	---------------------------------------------
 	-- exec apiGet.SUN_GetSubAgentInfoByType '1000010180', '', 'PS'
 	-- PS: 共通積分, PN: 永利積分, C:佣金
-	IF (@pShowType IN ('PS','PN','C'))
+	ELSE IF (@pShowType IN ('PS','PN','C'))
 	BEGIN
 		CREATE TABLE #sLocalCommRtnList
 		(	
@@ -502,12 +522,6 @@ BEGIN
     		wAgentCodeIn, wAgentCName, wAgentCode, r.wCurrCode    
 	END
 
-	;WITH cteSumRtnLst AS (
-		SELECT wAgentCodeIn,wCurrCode,SUM(wAmount) AS wAmount
-		FROM #sRtnLst
-		GROUP BY wAgentCodeIn,wCurrCode
-	)
-
 	----- return
 	SELECT 	
 		@sAgentCode		as	wAgentCode_up, 
@@ -525,7 +539,7 @@ BEGIN
 		'TT_CURRENCY' as wCurrCode_TT,
 		r.wCurrCode,
         r.wAmount
-	FROM cteSumRtnLst r
+	FROM #sRtnLst r
 		INNER JOIN mAgent a ON r.wAgentCodeIn = a.wAgentCodeIn
 		INNER JOIN mAgent up on up.wAgentCodeIn= a.wUpLvlAgentCodeIn
 	WHERE r.wAmount<>0

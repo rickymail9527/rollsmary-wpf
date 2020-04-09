@@ -8,12 +8,9 @@ CREATE PROCEDURE [spq].[GetCounterBalAuditV2]
 		版面: 第三更 帳房日結表
 		大薄+存款+貸款 = 現金+外館碼+現金碼+泥碼+本票+掛數
 
-		2019-04-26  越南B數櫃數表需要特別HANDLE(Update This SP@2019-04-30) 帳房日結表只有A數才會Show
-		(因爲UI上暫時沒用到ShiftRollingAmt,所以上不上Live都不影響)
-
-		exec spq.GetCounterBalAuditV2 21, '2100000001', '2013-01-30', '0', '', ''
-		exec spq.GetCounterBalAuditV2 30, '3000000001', '2012-06-20', '3', '', '1000000251', 'PHP'
-		exec spq.GetCounterBalAuditV2 10, '1000000001', '2014/10/28', '3', '', '1000000251', 'HKD'
+		exec dbo.spqGetCounterBalAuditV2 21, '2100000001', '2013-01-30', '0', '', ''
+		exec dbo.spqGetCounterBalAuditV2 30, '3000000001', '2012-06-20', '3', '', '1000000251', 'PHP'
+		exec dbo.spqGetCounterBalAuditV2 10, '1000000001', '2014/10/28', '3', '', '1000000251', 'HKD'
 	*/
 	@pCompNo	INT,
 	@pCageCodeIn VARCHAR(14),
@@ -334,9 +331,9 @@ BEGIN
 		  SELECT RowID, wAmount, wTranType, wDate, wShift, wAgentCodeIn, wCompNo, wCageCodeIn, wCurrCode FROM arch.vwIOUTran AS vit WITH (NOLOCK)
 	)
 	SELECT
-		@sTotalIOUAmt = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO','PO') THEN 1 ELSE -1 END)),
-        @sShiftIOUInAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SO','IO','CIO','PO') THEN wAmount ELSE 0 END),
-        @sShiftIOUOutAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SR','IR','CIR','PO') THEN wAmount ELSE 0 END)
+		@sTotalIOUAmt = SUM(wAmount * (CASE WHEN wTranType IN ('SO','IO','CIO') THEN 1 ELSE -1 END)),
+        @sShiftIOUInAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SO','IO','CIO') THEN wAmount ELSE 0 END),
+        @sShiftIOUOutAmt = SUM(CASE WHEN wDate = @pDate AND (@pShift IS NULL OR wShift=@pShift) AND wTranType IN ('SR','IR','CIR') THEN wAmount ELSE 0 END)
 	FROM 
 		cteAllIOUTran iou
 		Left Join #sExcludeAgentCodeIn ea on ea.wAgentCodeIn = iou.wAgentCodeIn
@@ -374,9 +371,9 @@ BEGIN
 
 	;With cteAllRollTran AS
 	(
-		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
+		Select RowID, wAgentCodeIn, wTranNo, wShowType from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
 		UNION ALL
-		Select RowID, wAgentCodeIn, wTranNo, wShowType, wCompNo from dbo.eRollTran WITH (nolock)
+		Select RowID, wAgentCodeIn, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
 		Select RowID, wAgentCodeIn, wTranNo, wRolling, wCompNo, wDate, wShift, wCurrCode from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
@@ -399,9 +396,9 @@ BEGIN
 		(rtd.wDate = @pDate AND (@pShift IS NULL OR rtd.wShift<=@pShift))
 	AND 
 		(rtd.wCurrCode = @sCurrCode OR @pCurrCode = '')
-	AND --2019-04-26  越南B數櫃數表需要特別HANDLE(Update This SP@2019-04-30) 帳房日結表只有A數才會Show
-		ISNULL(CASE WHEN (rt.wShowType = 'E' AND rt.wCompNo = 51) THEN 'BE' ELSE  rt.wShowType END,'') in ('','BX','E')
-        --ISNULL(rt.wShowType,'') in ('','BX','E')
+	AND 
+		ISNULL(rt.wShowType,'') in ('','BX','E')
+     
 	;WITH cteAllCounterBalAudit AS (
 		SELECT ecba.RowID, ecba.wCompNo, ecba.wCageCodeIn, ecba.wDate, ecba.wShift, ecba.wLineGrp, ecba.wCashAmt,
 				ecba.wCashChipAmt, ecba.wNNChipAmt, ecba.wNNChipForeignAmt, ecba.wPromissoryNoteAmt, ecba.wBalToBeSettledAmt,

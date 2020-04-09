@@ -10,11 +10,11 @@ CREATE TABLE [dbo].[eRemoteOperation]
 [wRequestUpdBy] [bigint] NULL,
 [wRequestDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eRemoteOp__wUpdD__7C7A5F0D] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eRemoteOp__wUpdD__22178EBE] DEFAULT ([dbo].[fnUTC8Now]()),
 [wRefRID] [bigint] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eRemoteOperation] ADD CONSTRAINT [PK_eRemoteOperation] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eRemoteOperation] ADD CONSTRAINT [PK_eRemoteOperation] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRemoteOperation01] ON [dbo].[eRemoteOperation] ([wCompNo], [wStatus], [wType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

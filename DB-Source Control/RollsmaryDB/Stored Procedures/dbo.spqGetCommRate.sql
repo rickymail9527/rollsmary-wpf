@@ -435,3 +435,5 @@ END
 
 
 GO
+GRANT EXECUTE ON  [dbo].[spqGetCommRate] TO [acssupport]
+GO

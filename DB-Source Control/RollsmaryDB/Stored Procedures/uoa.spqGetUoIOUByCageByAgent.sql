@@ -37,7 +37,7 @@ BEGIN
          AND
          	iou.wStatus = 'O'
          AND
-         	iou.wTranType IN ('SO','IO','CIO','PO')
+         	iou.wTranType IN ('SO','IO','CIO')
 		 AND
 			(iou.wCurrCode = @pCurrCode or @pCurrCode = '')
          ORDER BY
@@ -55,7 +55,7 @@ BEGIN
             AND 
             	wAgentCodeIn = @pAgentCodeIn 
 			AND
-    	     	wTranType IN ('SO','IO','CIO','PO')
+    	     	wTranType IN ('SO','IO','CIO')
             AND
             	wCurDateTime <= @pDateTime
             AND
@@ -76,7 +76,7 @@ BEGIN
 		    WHERE
     		 	wAgentCodeIn = @pAgentCodeIn
             AND
-            	wTranType IN ('SR','IR','CIR','PR')
+            	wTranType IN ('SR','IR','CIR')
 		    AND
     		 	(@pCompNo = 0 OR wCompNo = @pCompNo)
         	AND
@@ -108,7 +108,7 @@ BEGIN
 		AND
 			wAmount != ISNULL(bdout.wTotSetAmt, 0)
 		AND
-			wTranType IN ('SO','IO','CIO','PO')
+			wTranType IN ('SO','IO','CIO')
 		AND
 			(iou.wCurrCode = @pCurrCode or @pCurrCode = '')
 		ORDER BY
@@ -116,7 +116,6 @@ BEGIN
 
 	END
 END
-
 
 
 

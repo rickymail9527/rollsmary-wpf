@@ -202,3 +202,5 @@ SET ANSI_NULLS ON
 
 
 GO
+GRANT EXECUTE ON  [apiGet].[UO_GetAgentInHouseSummaryByCage] TO [ITUserSU]
+GO

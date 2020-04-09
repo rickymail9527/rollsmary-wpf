@@ -16,12 +16,6 @@ CREATE TABLE [dbo].[TelebetTranDtl]
 [AmountI] [numeric] (18, 4) NOT NULL,
 [AmountCI] [numeric] (18, 4) NOT NULL,
 [AmountMI] [numeric] (18, 4) NOT NULL,
-[TotAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmount] DEFAULT ((0)),
-[TotAmountC] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmountC] DEFAULT ((0)),
-[TotAmountS] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmountS] DEFAULT ((0)),
-[TotAmountI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmountI] DEFAULT ((0)),
-[TotAmountCI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmountCI] DEFAULT ((0)),
-[TotAmountMI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmountMI] DEFAULT ((0)),
 [WithdrawalCapital] [numeric] (18, 4) NOT NULL,
 [WithdrawalWin] [numeric] (18, 4) NOT NULL,
 [SysStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -30,6 +24,12 @@ CREATE TABLE [dbo].[TelebetTranDtl]
 [RefRID] [bigint] NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL,
+[TotAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmount] DEFAULT ((0)),
+[TotAmountC] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmountC] DEFAULT ((0)),
+[TotAmountS] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmountS] DEFAULT ((0)),
+[TotAmountI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmountI] DEFAULT ((0)),
+[TotAmountCI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmountCI] DEFAULT ((0)),
+[TotAmountMI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmountMI] DEFAULT ((0)),
 [ReservedBy] [bigint] NOT NULL CONSTRAINT [DF_TelebetTranDtl_ReservedBy] DEFAULT ((0))
 ) ON [OLTP_DFG]
 GO
@@ -107,19 +107,7 @@ END
 GO
 ALTER TABLE [dbo].[TelebetTranDtl] ADD CONSTRAINT [PK_TelebetTranDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_TeleteTranDtl01] ON [dbo].[TelebetTranDtl] ([ActionType], [SysStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_TeleteTranDtl01] ON [dbo].[TelebetTranDtl] ([ActionType], [SysStatus]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_TelebetTranDtl02] ON [dbo].[TelebetTranDtl] ([ActionType], [TelbTranVer], [UpdDT]) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'ms_description', N'電投單明細, 主要是給帳房的操作使用, 記錄變動的流水資料', 'SCHEMA', N'dbo', 'TABLE', N'TelebetTranDtl', NULL, NULL
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'FUND_IN = 點數存入
-FUND_IN_REQUEST = 存入要求
-FUND_OUT_REQUEST = 提取要求
-FUND_OUT_SUCCESS = 提取完成
-PLAY_EXIT = 客人離場
-TRANSFER_FUND_IN = 點數轉入
-TRANSFER_FUND_OUT = 點數轉出
-EXCHANGE = 交易完成
-ROLLBACK_EXCHANGE = 取消交易', 'SCHEMA', N'dbo', 'TABLE', N'TelebetTranDtl', 'COLUMN', N'ActionType'
 GO

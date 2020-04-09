@@ -352,7 +352,7 @@ BEGIN
 					group by ip.wAgentCodeIn, wRefNo 
 				) ioup on ioup.wRefNo =e.wRefNo and e.wAgentCodeIn=ioup.wAgentCodeIn  
 			WHERE 
-        		wTranType IN ('SO','IO','CIO','PO')
+        		wTranType IN ('SO','IO','CIO')
 			--AND
 			--	e.wStatus = 'O'
 			AND
@@ -425,7 +425,7 @@ BEGIN
 						iou.wCurDateTime,
 					    wIsIOUOverdue = CASE WHEN DATEADD(d, iou.wCreditDay-1, CONVERT(date, iou.wCurDateTime)) < @sCutOffDate  THEN 'Y' ELSE 'N' END		  
 				FROM cteAllIOUTran iou 
-				WHERE  iou.wTranType IN ('SO', 'IO', 'CIO','PO')
+				WHERE  iou.wTranType IN ('SO', 'IO', 'CIO')
 				AND iou.wRollSource IN('CREDIT','CIO','IOU') --2018-09-30 佣差修改 1.只看 IOU 單 借貸來源 IN(批額, IOU, 公U) iou.wRollSource IN('CREDIT','CIO','IOU') 2.還有只COMPARE ROLLTYPRCODE IN ('I','CI') wRollTypeCode IN ('I','CI')
 		),
 		cteCurYearMonth AS( --2018-09-05 加上Rolling過濾,只顯示本月的
@@ -446,8 +446,8 @@ BEGIN
 		),
 		cteRollTranDtlIOURatio AS(
 			SELECT rtdi.wRollTypeCode,rt.wPlayType,rtdi.wRatio,rtdi.wAmount,rtdi.wIOURefNo,iou.wAgentCodeIn,iou.wCompNo,iou.wCageCodeIn,iou.wCurrCode,iou.wCurDateTime,iou.wIsIOUOverdue
-			FROM dbo.eRollTranDtlIOURatio rtdi  INNER JOIN
-				 cteAllRollTranDtl AS rtd ON rtd.RowID = rtdi.wReferRID INNER JOIN 			
+			FROM dbo.eRollTranDtlIOURatio rtdi INNER JOIN
+				 cteAllRollTranDtl AS rtd ON rtd.RowID = rtdi.wReferRID INNER JOIN
 				 cteAllRollTran AS rt ON rtd.wTranNo = rt.wTranNo INNER JOIN
 				 cteIOUTran AS iou ON rtdi.wIOURefNo = iou.wRefNo INNER JOIN  --2018-09-05 加上Rolling過濾,只顯示本月的
 				 cteCurYearMonth AS cym ON rtd.wYearMth = cym.wYearMth AND rtd.wCompNo = cym.wCompNo AND rtd.wCageCodeIn = cym.wCageCodeIn
@@ -558,7 +558,7 @@ BEGIN
 					group by ip.wAgentCodeIn, wRefNo 
 				) ioup on ioup.wRefNo =e.wRefNo and e.wAgentCodeIn=ioup.wAgentCodeIn  
 			WHERE 
-        		wTranType IN ('SO','IO','CIO','PO')
+        		wTranType IN ('SO','IO','CIO')
 			--AND
 			--	e.wStatus = 'O'
 			AND
@@ -687,7 +687,7 @@ BEGIN
 				FROM cteAllIOUTran iou 
 					INNER JOIN #sRtnLst rtn ON iou.wRefNo = rtn.wRefNo
 				WHERE  
-					iou.wTranType IN ('SO', 'IO', 'CIO','PO') 
+					iou.wTranType IN ('SO', 'IO', 'CIO') 
 				AND iou.wRollSource IN('CREDIT','CIO','IOU') --2018-09-30 佣差修改 1.只看 IOU 單 借貸來源 IN(批額, IOU, 公U) iou.wRollSource IN('CREDIT','CIO','IOU') 2.還有只COMPARE ROLLTYPRCODE IN ('I','CI') wRollTypeCode IN ('I','CI')				
 
 		),
@@ -707,11 +707,10 @@ BEGIN
 		),
 		cteRollTranDtlIOURatio AS(
 			SELECT rtdi.wRollTypeCode,rt.wPlayType,rtdi.wRatio,rtdi.wAmount,rtdi.wIOURefNo,iou.wAgentCodeIn,iou.wCompNo,iou.wCageCodeIn,iou.wCurrCode,iou.wCurDateTime,iou.wIsIOUOverdue
-			FROM dbo.eRollTranDtlIOURatio rtdi
-			     INNER JOIN	cteAllRollTranDtl AS rtd ON rtd.RowID = rtdi.wReferRID
-				 INNER JOIN cteAllRollTran AS rt ON rtd.wTranNo = rt.wTranNo 			
-				 INNER JOIN	cteIOUTran AS iou ON rtdi.wIOURefNo = iou.wRefNo
-				 INNER JOIN  --2018-09-05 加上Rolling過濾,只顯示本月的
+			FROM dbo.eRollTranDtlIOURatio rtdi INNER JOIN
+				 cteAllRollTranDtl AS rtd ON rtd.RowID = rtdi.wReferRID INNER JOIN
+				 cteAllRollTran AS rt ON rtd.wTranNo = rt.wTranNo INNER JOIN
+				 cteIOUTran AS iou ON rtdi.wIOURefNo = iou.wRefNo INNER JOIN  --2018-09-05 加上Rolling過濾,只顯示本月的
 				 cteCurYearMonth AS cym ON rtd.wYearMth = cym.wYearMth AND rtd.wCompNo = cym.wCompNo AND rtd.wCageCodeIn = cym.wCageCodeIn
 			WHERE rtdi.wRollTypeCode IN ('I','CI') --2018-09-30 佣差修改 1.只看 IOU 單 借貸來源 IN(批額, IOU, 公U) iou.wRollSource IN('CREDIT','CIO','IOU') 2.還有只COMPARE ROLLTYPRCODE IN ('I','CI') wRollTypeCode IN ('I','CI')
 			--INNER JOIN  dbo.eRollTranDtl rtd ON rtdi.wReferRID = rtd.RowID
@@ -929,5 +928,4 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sIOUSpecialCommSum') IS NOT NULL
 		DROP TABLE #sIOUSpecialCommSum;
 END
-
 GO

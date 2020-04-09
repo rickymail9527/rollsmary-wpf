@@ -23,5 +23,3 @@ CREATE TABLE [dbo].[eAgentFollowMovementDtl]
 GO
 ALTER TABLE [dbo].[eAgentFollowMovementDtl] ADD CONSTRAINT [PK_eAgentFollowMovementDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'FOLLOW = 最新跟進, ISCOMM = 業績跟進', 'SCHEMA', N'dbo', 'TABLE', N'eAgentFollowMovementDtl', 'COLUMN', N'wType'
-GO

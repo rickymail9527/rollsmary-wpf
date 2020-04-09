@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[mAgentStatusLog]
 [wAuthBy] [bigint] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[mAgentStatusLog] ADD CONSTRAINT [PK_mAgentStatusLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mAgentStatusLog] ADD CONSTRAINT [PK_mAgentStatusLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

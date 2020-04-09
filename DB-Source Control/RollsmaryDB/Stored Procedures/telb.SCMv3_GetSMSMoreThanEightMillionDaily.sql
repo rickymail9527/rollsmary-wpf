@@ -8,8 +8,6 @@ CREATE PROCEDURE [telb].[SCMv3_GetSMSMoreThanEightMillionDaily] (
 			    OP#29936,集團每日客上大於800萬日結訊息
 		
 		2019-07-03 R#59839,OP#31457 集團每日客下大於800萬日結訊息
-		2019-07-18 新SCM系統才有可能发，但因為是發給SUNPEOPLE的，所有源頭已經停了
-		2019-07-26 新SCM需要發給UE PEOPLE
 
 		exec [telb].[SCMv3_GetSMSMoreThanEightMillionDaily] '2019-04-03','W'
 		exec [telb].[SCMv3_GetSMSMoreThanEightMillionDaily] '2019-04-03','L'
@@ -102,28 +100,28 @@ BEGIN
 
 	INSERT INTO #sCustomerLst
 	(
-		wAgentCodeIn,
-		wCustomerRID
+	    wAgentCodeIn,
+	    wCustomerRID
 	)
 	SELECT tt.AgentCodeIn,
-			tt.CustomerRID
+		   tt.CustomerRID
 	FROM SUNERP.dbo.TelebetGameHist tgh WITH(NOLOCK)
 	INNER JOIN SUNERP.dbo.TelebetTran tt WITH(NOLOCK) ON tt.AdmissionID = tgh.AdmissionID
 	LEFT JOIN #sCurrRate scr ON scr.wCurrCode = tt.CurrCode
 	WHERE tgh.PitDate = @pDate AND
-			tgh.TranTypeCd = 'BH' AND
-			tgh.RecStatus = 'A'
+		  tgh.TranTypeCd = 'BH' AND
+		  tgh.RecStatus = 'A'
 	GROUP BY tt.AgentCodeIn,
-			tt.CustomerRID
+		   tt.CustomerRID
 	HAVING ((((COUNT(DISTINCT tt.CurrCode) > 1 OR MAX(tt.CurrCode) <> 'CNY') AND SUM(tgh.WinlossAmt * ISNULL(scr.wFxRate,1)) >= 8000000) OR
-			(COUNT(DISTINCT tt.CurrCode) = 1 AND MAX(tt.CurrCode) = 'CNY' AND SUM(tgh.WinlossAmt) >= 8000000)) AND @pTranType = 'W') OR  --如果單獨是CNY的話，CNY要大於等於8000000
-			((((COUNT(DISTINCT tt.CurrCode) > 1 OR MAX(tt.CurrCode) <> 'CNY') AND SUM(tgh.WinlossAmt * ISNULL(scr.wFxRate,1)) <= -8000000) OR
-			(COUNT(DISTINCT tt.CurrCode) = 1 AND MAX(tt.CurrCode) = 'CNY' AND SUM(tgh.WinlossAmt) <= -8000000)) AND @pTranType = 'L')
+		   (COUNT(DISTINCT tt.CurrCode) = 1 AND MAX(tt.CurrCode) = 'CNY' AND SUM(tgh.WinlossAmt) >= 8000000)) AND @pTranType = 'W') OR  --如果單獨是CNY的話，CNY要大於等於8000000
+		   ((((COUNT(DISTINCT tt.CurrCode) > 1 OR MAX(tt.CurrCode) <> 'CNY') AND SUM(tgh.WinlossAmt * ISNULL(scr.wFxRate,1)) <= -8000000) OR
+		   (COUNT(DISTINCT tt.CurrCode) = 1 AND MAX(tt.CurrCode) = 'CNY' AND SUM(tgh.WinlossAmt) <= -8000000)) AND @pTranType = 'L')
 	INSERT INTO #sSCMv3DetailLst
 	(
 		wShowType,
-		wAgentCodeIn,
-		wCustomerRID,
+	    wAgentCodeIn,
+	    wCustomerRID,
 		wAgentCode_Display,
 		wAgentCName,
 		wNickName,
@@ -138,22 +136,22 @@ BEGIN
 		wCurrCodeCnt
 	)
 	SELECT 'D',
-			tt.AgentCodeIn,
-			tt.CustomerRID,
-			ma.wAgentCode_Display,
-			ma.wCName,
-			ma.wNickName,
-			mc.wTelbCustomerNumID,
-			tt.TelbTranVer,
-			CASE WHEN tt.Ratio=0 THEN 0
+		   tt.AgentCodeIn,
+		   tt.CustomerRID,
+		   ma.wAgentCode_Display,
+		   ma.wCName,
+		   ma.wNickName,
+		   mc.wTelbCustomerNumID,
+		   tt.TelbTranVer,
+		   CASE WHEN tt.Ratio=0 THEN 0
 				WHEN tt.Ratio>0 AND tt.Ratio<= 50 THEN 50
 				ELSE 100 END,
-			MAX(IIF(tt.CheckOutDT IS NULL OR ps.PitDate > @pDate,'3',IIF(tt.SysStage='309','1','2'))), --已結算1，已離場2, 在場3
-			SUM(tgh.WinlossAmt), --為了後面可能只是CNY用
-			SUM(tgh.WinlossAmt * ISNULL(scr.wFxRate,1)), --為了後面可能計算折算HKD用
-			IIF(COUNT(DISTINCT tt.CurrCode) > 1,SUM(tgh.WinlossAmt * ISNULL(scr.wFxRate,1)),SUM(tgh.WinlossAmt)),
-			IIF(COUNT(DISTINCT tt.CurrCode) > 1,'HKD',MAX(tt.CurrCode)),
-			COUNT(DISTINCT tt.CurrCode)
+		   MAX(IIF(tt.CheckOutDT IS NULL OR ps.PitDate > @pDate,'3',IIF(tt.SysStage='309','1','2'))), --已結算1，已離場2, 在場3
+		   SUM(tgh.WinlossAmt), --為了後面可能只是CNY用
+		   SUM(tgh.WinlossAmt * ISNULL(scr.wFxRate,1)), --為了後面可能計算折算HKD用
+		   IIF(COUNT(DISTINCT tt.CurrCode) > 1,SUM(tgh.WinlossAmt * ISNULL(scr.wFxRate,1)),SUM(tgh.WinlossAmt)),
+		   IIF(COUNT(DISTINCT tt.CurrCode) > 1,'HKD',MAX(tt.CurrCode)),
+		   COUNT(DISTINCT tt.CurrCode)
 	FROM SUNERP.dbo.TelebetGameHist tgh WITH(NOLOCK)
 	INNER JOIN SUNERP.dbo.TelebetTran tt WITH(NOLOCK) ON tt.AdmissionID = tgh.AdmissionID
 	INNER JOIN #sCustomerLst scl ON scl.wAgentCodeIn = tt.AgentCodeIn AND scl.wCustomerRID = tt.CustomerRID
@@ -162,53 +160,53 @@ BEGIN
 	INNER JOIN dbo.mCustomer mc ON mc.RowID = tt.CustomerRID
 	LEFT JOIN #sCurrRate scr ON scr.wCurrCode = tt.CurrCode
 	WHERE tgh.PitDate = @pDate AND
-			tgh.TranTypeCd = 'BH' AND
-			tgh.RecStatus = 'A'
+		  tgh.TranTypeCd = 'BH' AND
+		  tgh.RecStatus = 'A'
 	GROUP BY tt.AgentCodeIn,
-			tt.CustomerRID,
-			ma.wAgentCode_Display,
-			ma.wCName,
-			ma.wNickName,
-			mc.wTelbCustomerNumID,
-			tt.TelbTranVer,
-			CASE WHEN tt.Ratio=0 THEN 0
+		   tt.CustomerRID,
+		   ma.wAgentCode_Display,
+		   ma.wCName,
+		   ma.wNickName,
+		   mc.wTelbCustomerNumID,
+		   tt.TelbTranVer,
+		   CASE WHEN tt.Ratio=0 THEN 0
 				WHEN tt.Ratio>0 AND tt.Ratio<= 50 THEN 50
 				ELSE 100 END
 	ORDER BY tt.CustomerRID,tt.TelbTranVer
 
 	INSERT INTO #sSCMv3DetailLst
 	(
-		wShowType,
-		wAgentCodeIn,
-		wCustomerRID,
-		wAgentCode_Display,
-		wAgentCName,
-		wNickName,
-		wTelbCustomerNumID,
-		wTelbTranVer,
-		wRatio,
-		wSysStatus,
-		wRealWinLoss,
-		wRealWinLossHKD,
-		wDisplayWinLoss,
-		wCurrCode,
-		wCurrCodeCnt
+	    wShowType,
+	    wAgentCodeIn,
+	    wCustomerRID,
+	    wAgentCode_Display,
+	    wAgentCName,
+	    wNickName,
+	    wTelbCustomerNumID,
+	    wTelbTranVer,
+	    wRatio,
+	    wSysStatus,
+	    wRealWinLoss,
+	    wRealWinLossHKD,
+	    wDisplayWinLoss,
+	    wCurrCode,
+	    wCurrCodeCnt
 	)
 	SELECT 'S',
-			wAgentCodeIn,
-			0,
-			sdl.wAgentCode_Display,
-			sdl.wAgentCName,
-			sdl.wNickName,
-			N'',
-			0,
-			0,
-			N'0',
-			SUM(sdl.wRealWinLoss),
-			SUM(sdl.wRealWinLossHKD),
-			IIF(COUNT(DISTINCT sdl.wCurrCode) > 1,SUM(sdl.wRealWinLossHKD),SUM(sdl.wRealWinLoss)),
-			IIF(COUNT(DISTINCT sdl.wCurrCode) > 1,'HKD',MAX(sdl.wCurrCode)),
-			COUNT(DISTINCT sdl.wCurrCode)
+		   wAgentCodeIn,
+		   0,
+		   sdl.wAgentCode_Display,
+		   sdl.wAgentCName,
+		   sdl.wNickName,
+		   N'',
+		   0,
+		   0,
+		   N'0',
+		   SUM(sdl.wRealWinLoss),
+		   SUM(sdl.wRealWinLossHKD),
+		   IIF(COUNT(DISTINCT sdl.wCurrCode) > 1,SUM(sdl.wRealWinLossHKD),SUM(sdl.wRealWinLoss)),
+		   IIF(COUNT(DISTINCT sdl.wCurrCode) > 1,'HKD',MAX(sdl.wCurrCode)),
+		   COUNT(DISTINCT sdl.wCurrCode)
 	FROM #sSCMv3DetailLst sdl
 	GROUP BY sdl.wAgentCodeIn,
 			sdl.wAgentCode_Display,
@@ -344,7 +342,7 @@ BEGIN
 	--聯盟E城
 	IF EXISTS(SELECT 1 FROM #sSCMv3DetailLst)
 	BEGIN
-		SET @sDetailStr = CONCAT(N'<<環球E城>>',CHAR(13),CHAR(10))
+		SET @sDetailStr = CONCAT(N'<<聯盟E城>>',CHAR(13),CHAR(10))
 
 		;WITH cteSCMv3DetailLst AS(
 			SELECT ROW_NUMBER() OVER(ORDER BY sdl.wAgentCodeIn,sdl.wShowType,sdl.wCustomerRID,sdl.wTelbTranVer DESC) AS wRowNum,
@@ -371,7 +369,7 @@ BEGIN
 								IIF(sdl.wShowType='D',
 									CONCAT(IIF(sdl.wInnerRowNum>1,N'',CONCAT(N'[',sdl.wAgentCode_Display,N']',N'(rollsmary://',sdl.wAgentCodeIn,')',' ',sdl.wAgentCName,IIF(ISNULL(sdl.wNickName,'')='','',CONCAT('(',sdl.wNickName,')')),CHAR(13),CHAR(10))),
 									N'電投方式:',CASE sdl.wTelbTranVer WHEN 1 THEN N'電投' 
-																	  WHEN 2 THEN N'好運來'
+																	  WHEN 2 THEN N'好E投'
 																	  ELSE N'' END,CHAR(13),CHAR(10),
 									N'會員帳號:',sdl.wTelbCustomerNumID,CHAR(13),CHAR(10),
 									N'佔成:',CASE sdl.wRatio WHEN 0 THEN N'零佔'

@@ -64,5 +64,6 @@ BEGIN
 		and (@pCurrCode='' or ct.wCurrCode=@pCurrCode)
 	order by wCurDateTime desc
 END
-
+GO
+GRANT EXECUTE ON  [apiGet].[UO_GetFreezeDepositDtl] TO [ITUserSU]
 GO

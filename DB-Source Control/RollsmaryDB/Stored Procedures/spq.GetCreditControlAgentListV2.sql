@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE  PROCEDURE  [spq].[GetCreditControlAgentListV2] (
+CREATE PROCEDURE  [spq].[GetCreditControlAgentListV2] (
 	/*
 		版面: 信貸監控V2 (左面Main Panel)
 

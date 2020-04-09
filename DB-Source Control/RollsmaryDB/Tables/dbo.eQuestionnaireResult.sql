@@ -11,7 +11,7 @@ CREATE TABLE [dbo].[eQuestionnaireResult]
 [wApprovedBy] [bigint] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eQuestionnaireResult] ADD CONSTRAINT [PK_wQuestionnaireResult] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eQuestionnaireResult] ADD CONSTRAINT [PK_wQuestionnaireResult] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO

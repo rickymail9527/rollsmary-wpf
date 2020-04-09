@@ -78,8 +78,8 @@ AS
 					
 				--	UPDATE #sDataSet SET RowID = @sRowID WHERE wRowNum = @sRuningIndex
 	   --             SET @sRuningIndex = @sRuningIndex + 1;
-				--END
-                				
+				--END    		        
+				
 				-- MAIN Logic here, example here is inserting dataset to mCurrency
                     INSERT  INTO [dbo].mLookUp
                             ( wType,

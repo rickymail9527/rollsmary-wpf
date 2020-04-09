@@ -14,17 +14,5 @@ CREATE TABLE [dbo].[ProgramGroup]
 GO
 ALTER TABLE [dbo].[ProgramGroup] ADD CONSTRAINT [PK_ProgramGroup] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [ProgramGroup_idx01] ON [dbo].[ProgramGroup] ([StartDate], [EndDate], [RecStatus]) INCLUDE ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'CompNo 公司編號', 'SCHEMA', N'dbo', 'TABLE', N'ProgramGroup', 'COLUMN', N'CompNo'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'結束日期', 'SCHEMA', N'dbo', 'TABLE', N'ProgramGroup', 'COLUMN', N'EndDate'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'P - 待處理
-R - 準備完成
-A - 進行中
-S - 已結算
-T - 取消', 'SCHEMA', N'dbo', 'TABLE', N'ProgramGroup', 'COLUMN', N'RecStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'開始日期', 'SCHEMA', N'dbo', 'TABLE', N'ProgramGroup', 'COLUMN', N'StartDate'
+CREATE NONCLUSTERED INDEX [ProgramGroup_idx01] ON [dbo].[ProgramGroup] ([StartDate], [EndDate], [RecStatus]) INCLUDE ([RowID]) ON [OLTP_DFG]
 GO

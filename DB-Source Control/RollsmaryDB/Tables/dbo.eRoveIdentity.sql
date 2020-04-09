@@ -15,14 +15,12 @@ CREATE TABLE [dbo].[eRoveIdentity]
 [wEFirstName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wGender] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wIDType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wOtherIDType] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveIdentity_wOtherIDType] DEFAULT (''),
 [wIDIssuePlace] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wIDExpiryDate] [date] NULL,
 [wIDNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wNationality] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wOccupation] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wProfessionType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wOtherProfessionType] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveIdentity_wOtherProfessionType] DEFAULT (''),
 [wCountry] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wProvince] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCity] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -36,7 +34,9 @@ CREATE TABLE [dbo].[eRoveIdentity]
 [wDocRowIdID] [bigint] NULL,
 [wDocRowIdPassport] [bigint] NULL,
 [wIsBlacklist] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wDate] [date] NULL
+[wDate] [date] NULL,
+[wOtherIDType] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveIdentity_wOtherIDType] DEFAULT (''),
+[wOtherProfessionType] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eRoveIdentity_wOtherProfessionType] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
@@ -112,7 +112,7 @@ END
 GO
 ALTER TABLE [dbo].[eRoveIdentity] ADD CONSTRAINT [PK_eRoveIdentity] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_eRoveIdentity_02] ON [dbo].[eRoveIdentity] ([wAgentCodeIn], [wStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_eRoveIdentity_02] ON [dbo].[eRoveIdentity] ([wAgentCodeIn], [wStatus]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRoveIdentity_01] ON [dbo].[eRoveIdentity] ([wType], [wAgentCodeIn], [wCustomerRid], [wIDNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

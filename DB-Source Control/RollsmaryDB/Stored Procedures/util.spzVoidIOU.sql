@@ -30,55 +30,33 @@ BEGIN
 	SET @pIsRtnIOU = 'Y';	
 	---
 	IF @pVoidIOUType = 'IOU' BEGIN
-		WITH cteAllIOUTran AS (
-		  SELECT RowID, wRefNo FROM dbo.eIOUTran AS eit
-		  UNION ALL
-		  SELECT RowID, wRefNo FROM arch.vwIOUTran AS vit
-		)
-		Select @sRefNo =wRefNo From cteAllIOUTran Where RowID= @pVoidIOURID;
+		Select @sRefNo =wRefNo From eIOUTran Where RowID= @pVoidIOURID;
 	END
 	ELSE IF @pVoidIOUType = 'SIOU' BEGIN
-		WITH cteAllSpecialIOUTran AS (
-		  SELECT RowID, wRefNo FROM dbo.eSpecialIOUTran AS esit
-		  UNION ALL
-		  SELECT RowID, wRefNo FROM arch.vwSpecialIOUTran AS vsit
-		)
-		Select @sRefNo =wRefNo From cteAllSpecialIOUTran Where RowID= @pVoidIOURID;
+		Select @sRefNo =wRefNo From eSpecialIOUTran Where RowID= @pVoidIOURID;
 	END
 	--Select top 1 @pVoidIOURID = z.wIOURID, @pVoidIOUType = wType, @sRefNo =wRefNo From zCorrectIOUPenalty z;
 
 	--- Check
 	IF @pVoidIOUType = 'IOU' BEGIN
-		IF (Select COUNT(*) 
-			 FROM (SELECT RowID, wIsVoid FROM dbo.eIOUTran AS eit UNION ALL SELECT RowID, wIsVoid FROM arch.vwIOUTran AS vit) iou 
-			 WHERE RowID = @pVoidIOURID And wIsVoid = 'Y') > 0 
-		BEGIN
+		IF (Select COUNT(*) from eIOUTran Where RowID = @pVoidIOURID And wIsVoid = 'Y') > 0 BEGIN
 			set @pRtnCode = 1; set @pErrMessage = 'Transaction already Void';
 			raiserror (@pErrMessage, 11, 1)
 			goto spReturn;
 		END
-		IF @pIsRtnIOU = 'N' And (Select COUNT(*) 
-							 FROM (SELECT RowID, wRefNo, wTranType FROM dbo.eIOUTran AS eit UNION ALL SELECT RowID, wRefNo, wTranType FROM arch.vwIOUTran AS vit) iou 
-							 WHERE wRefNo = @sRefNo And wTranType like '%R%') > 0 
-		BEGIN
+		IF @pIsRtnIOU = 'N' And (Select COUNT(*) from eIOUTran Where wRefNo = @sRefNo And wTranType like '%R%') > 0 BEGIN
 			set @pRtnCode = 2; set @pErrMessage = 'Marker Return exsists';
 			raiserror (@pErrMessage, 11, 1)
 			goto spReturn;
 		END
 	END
 	ELSE IF @pVoidIOUType = 'SIOU' BEGIN
-		IF (Select COUNT(*) 
-			 FROM (SELECT RowID, wIsVoid FROM dbo.eSpecialIOUTran AS esit UNION ALL SELECT RowID, wIsVoid FROM arch.vwSpecialIOUTran AS vsit) siou 
-			 WHERE RowID = @pVoidIOURID And wIsVoid = 'Y') > 0 
-		BEGIN
+		IF (Select COUNT(*) from eSpecialIOUTran Where RowID = @pVoidIOURID And wIsVoid = 'Y') > 0 BEGIN
 			set @pRtnCode = 1; set @pErrMessage = 'Transaction already Void';
 			raiserror (@pErrMessage, 11, 1)
 			goto spReturn;
 		END
-		IF @pIsRtnIOU = 'N' And (Select COUNT(*) 
-							 FROM (SELECT RowID, wRefNo, wTranType FROM dbo.eSpecialIOUTran AS esit UNION ALL SELECT RowID, wRefNo, wTranType FROM arch.vwSpecialIOUTran AS vsit) siou 
-							 WHERE wRefNo = @sRefNo And wTranType like '%R%') > 0 
-		BEGIN
+		IF @pIsRtnIOU = 'N' And (Select COUNT(*) from eSpecialIOUTran Where wRefNo = @sRefNo And wTranType like '%R%') > 0 BEGIN
 			set @pRtnCode = 2; set @pErrMessage = 'Marker Return exsists';
 			raiserror (@pErrMessage, 11, 1)
 			goto spReturn;
@@ -87,24 +65,14 @@ BEGIN
 
 	IF @pPreview = 'N' BEGIN
 		IF @pVoidIOUType = 'IOU' BEGIN
-			WITH cteAllIOUTran AS (
-				SELECT RowID, wIsVoid, wStatus FROM dbo.eIOUTran AS eit
-				UNION ALL
-				SELECT RowID, wIsVoid, wStatus FROM arch.vwIOUTran AS vit
-			)
-			Update r Set r.wIsVoid = 'Y', r.wStatus = (CASE WHEN @pIsRtnIOU='N' THEN 'C' ELSE r.wStatus END)
-				From cteAllIOUTran r 
-				Where r.RowID = @pVoidIOURID
+			Update r Set wIsVoid = 'Y', wStatus = (CASE WHEN @pIsRtnIOU='N' THEN 'C' ELSE wStatus END)
+				From eIOUTran r 
+				Where RowID = @pVoidIOURID
 		END
 		ELSE IF @pVoidIOUType = 'SIOU' BEGIN
-			WITH cteAllSpecialIOUTran AS (
-				SELECT RowID, wIsVoid, wStatus FROM dbo.eSpecialIOUTran AS esit
-				UNION ALL
-				SELECT RowID, wIsVoid, wStatus FROM arch.vwSpecialIOUTran AS vsit
-			)
-			Update r Set r.wIsVoid = 'Y', r.wStatus = (CASE WHEN @pIsRtnIOU='N' THEN 'C' ELSE r.wStatus END)
-				From cteAllSpecialIOUTran r 
-				Where r.RowID = @pVoidIOURID
+			Update r Set wIsVoid = 'Y', wStatus = (CASE WHEN @pIsRtnIOU='N' THEN 'C' ELSE wStatus END)
+				From eSpecialIOUTran r 
+				Where RowID = @pVoidIOURID
 		END
 	END
 
@@ -209,5 +177,4 @@ spReturn:
 
 	*/
 END
-
 GO

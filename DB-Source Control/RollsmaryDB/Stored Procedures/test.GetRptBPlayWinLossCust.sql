@@ -29,7 +29,9 @@ CREATE PROCEDURE [test].[GetRptBPlayWinLossCust]
 	@pIsCompSummary AS		VARCHAR(1)='N',
 	@pRollTranYearMth AS    VARCHAR(6), -- 新增'月結結算週期'(R#16736 OP#69)
 	@pLineGrp       AS      NVARCHAR(10), --2017-05-22 R#30577 加上wLineGrp處理
-	@pShowEasyBetBOnly AS		VARCHAR(1) = 'N' -- OP#8377 , B數上下數報表要Exclude 好易投b 
+	@pShowEasyBetBOnly AS	VARCHAR(1) = 'N', -- OP#8377 , B數上下數報表要Exclude 好易投B， --2019-03-29 Exclude E城B
+	@pShowSCMv3BOnly AS		VARCHAR(1) = 'N', -- OP#8377 , B數上下數報表要Exclude 好易投B，--2019-03-29 Exclude E城B
+	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N'
 )
 AS
 BEGIN
@@ -119,9 +121,12 @@ BEGIN
 		wRewardComm				NUMERIC(18,4) DEFAULT 0
 
     );
+	CREATE TABLE #sSpecialBPlayRefNo(
+		wBPlayRefNo VARCHAR(15)
+	)
 	/* FOR edmx */
-	/*
-	Declare @sAfterRtnList Table
+	
+/*	Declare @sAfterRtnList Table
 		(
 			wRptType				char(1),
 			wSort					smallint,
@@ -184,8 +189,8 @@ BEGIN
 			wRewardComm				NUMERIC(18,4) DEFAULT 0
 	);
 	SELECT * from @sAfterRtnList;
-	return
-	*/
+	return  --*/
+	
 	----
 	--Declare @sMainCompRID bigint
 	--SET @sMainCompRID = isnull((Select RowID from mBPlayComp Where wMain =1),-1)
@@ -201,13 +206,79 @@ BEGIN
 	--------------------------------------------------------------------------------
 	/* 	BPlayTran wStatus: 設定中，未開場, 2: 在場, 3: 離場, 	4: 結算	
 		BPlayTranDtl wBPlayStatus: 1 設定中, 2 要求開場, 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場, 9 已取消, 10 已離場	 */		
-	IF ISNULL(@pShowEasyBetBOnly,'N') = 'Y' BEGIN -- OP#8377 , B數上下數報表要Exclude 好易投b
-		;With cteAllTelebetTranDtl AS (
-			SELECT RowID, wBPlayRefNo, wType FROM dbo.eTelebetTranDtl AS ettd WITH (nolock)
-			UNION ALL
-			SELECT RowID, wBPlayRefNo, wType FROM arch.vwTelebetTranDtl AS vttd WITH (nolock)
-		)
-		, cteAllBPlayTran AS (
+
+	IF (ISNULL(@pShowEasyBetBOnly,'N') = 'N' OR ISNULL(@pShowSCMv3BOnly,'N') = 'N') --如果兩個都為Y，不顯示數據
+	BEGIN
+		IF(ISNULL(@pShowEasyBetBOnly,'N') = 'N' AND ISNULL(@pShowSCMv3BOnly,'N') = 'N') --不包括好E投B數和E城B數
+		BEGIN
+			;With cteAllTelebetTranDtl AS (
+				SELECT RowID, wBPlayRefNo, wType FROM dbo.eTelebetTranDtl AS ettd WITH (nolock)
+				UNION ALL
+				SELECT RowID, wBPlayRefNo, wType FROM arch.vwTelebetTranDtl AS vttd WITH (nolock)
+			), cteEasyBetBPlay as 
+			(
+				Select DISTINCT ttd.wBPlayRefNo
+				From cteAllTelebetTranDtl ttd
+				Where ttd.wType = 'FUND_IN'
+					AND ISNULL(ttd.wBPlayRefNo,'') != ''
+			),cteSCMv3BPlay AS(
+				SELECT DISTINCT ttpti.RefNo AS wBPlayRefNo
+				FROM SUNERP.dbo.TelebetTranPlayTypeInfo ttpti
+				WHERE ttpti.PlayType ='BPlay' AND
+					  ttpti.RefNo <> ''
+			),cteAllSpecialBPlay AS(
+				SELECT wBPlayRefNo
+				FROM cteEasyBetBPlay
+				UNION
+				SELECT wBPlayRefNo
+				FROM cteSCMv3BPlay
+			)
+
+			INSERT INTO #sSpecialBPlayRefNo
+			(
+			    wBPlayRefNo
+			)
+			SELECT casbp.wBPlayRefNo
+			FROM cteAllSpecialBPlay casbp
+		END
+		ELSE IF(ISNULL(@pShowEasyBetBOnly,'N') = 'Y' AND ISNULL(@pShowSCMv3BOnly,'N') = 'N') -- 只顯示好E投B數
+		BEGIN
+			;With cteAllTelebetTranDtl AS (
+				SELECT RowID, wBPlayRefNo, wType FROM dbo.eTelebetTranDtl AS ettd WITH (nolock)
+				UNION ALL
+				SELECT RowID, wBPlayRefNo, wType FROM arch.vwTelebetTranDtl AS vttd WITH (nolock)
+			), cteEasyBetBPlay as 
+			(
+				Select DISTINCT ttd.wBPlayRefNo
+				From cteAllTelebetTranDtl ttd
+				Where ttd.wType = 'FUND_IN'
+					AND ISNULL(ttd.wBPlayRefNo,'') != ''
+			)
+			INSERT INTO #sSpecialBPlayRefNo
+			(
+			    wBPlayRefNo
+			)
+			SELECT cebbp.wBPlayRefNo
+			FROM cteEasyBetBPlay cebbp
+		END
+		ELSE IF(ISNULL(@pShowEasyBetBOnly,'N') = 'N' AND ISNULL(@pShowSCMv3BOnly,'N') = 'Y') --只顯示好E投B數
+		BEGIN
+			;With cteSCMv3BPlay AS(
+				SELECT DISTINCT ttpti.RefNo AS wBPlayRefNo
+				FROM SUNERP.dbo.TelebetTranPlayTypeInfo ttpti
+				WHERE ttpti.PlayType ='BPlay' AND
+					  ttpti.RefNo <> ''
+			)
+			INSERT INTO #sSpecialBPlayRefNo
+			(
+			    wBPlayRefNo
+			)
+			SELECT csbp.wBPlayRefNo
+			FROM cteSCMv3BPlay csbp
+		END
+
+
+		;With cteAllBPlayTran AS (
 		  SELECT RowID, wStartDate, wEndDate, wCurDateTime, wRefNo, wLastSeqNo, wAgentCodeIn, wCompNo, wStatus FROM dbo.eBPlayTran AS ebpt
 		  UNION ALL
 		  SELECT RowID, wStartDate, wEndDate, wCurDateTime, wRefNo, wLastSeqNo, wAgentCodeIn, wCompNo, wStatus FROM arch.vwBPlayTran AS vbpt
@@ -221,19 +292,12 @@ BEGIN
 			 wTableCheckOutAmt, wCommRate, wExpense, wCashOut , wCapitalType, wGameSite, wCapital, wBPlayTranRID, wSeqNo,
 			 wStatusPlace, wStatusBPlay, wRolling, wWinLoss FROM arch.vwBPlayTranDtl AS vbptd
 	     )	
-		, cteTelBPlay as 
-		(
-			Select DISTINCT ttd.wBPlayRefNo
-				From cteAllTelebetTranDtl ttd
-				Where ttd.wType = 'FUND_IN'
-					AND ISNULL(ttd.wBPlayRefNo,'') != ''
-		)
 		, cteBPlay as (
 			Select p.RowID as wBPlayTranRID, p.wStartDate, p.wEndDate, p.wCurDateTime as wStartDateTime, '' as wIsMainIntroduce, pd.wExternalAgentCodeName, pd.wCapitalCurrCode,
 					dbo.fnCalcFxRate(pd.wCapitalFxRate, pd.wCapitalFxRateDiv, pd.wCustFxRate, pd.wCustFxRateDiv) as wFxRate,
 					pd.wGameSite, l.wTitle as wGameSiteName, pde.wTableCheckOutAmt, pde.wCapital, 0 as wRatio, pd.wCommRate, pd.wExpense, pd.wCashOut , pd.wCapitalType
 				From cteAllBPlayTran p
-					INNER JOIN cteTelBPlay tb ON tb.wBPlayRefNo = p.wRefNo
+					LEFT JOIN #sSpecialBPlayRefNo sbprn ON sbprn.wBPlayRefNo = p.wRefNo
 					Left Join cteAllBPlayTranDtl pd on pd.wBPlayTranRID= p.RowID And pd.wSeqNo = 1				-- first Tran
 					Left Join cteAllBPlayTranDtl pde on pde.wBPlayTranRID = p.RowID And pde.wSeqNo = p.wLastSeqNo	-- Last Tran
 					LEFT JOIN (Select * from dbo.vwOperateGameSite) l ON pd.wGameSite = CAST(l.wCode AS INT)
@@ -243,6 +307,11 @@ BEGIN
 					And ((@pShowType = 'O' And p.wStatus In ('1', '2', '3') And p.wStartDate BETWEEN @pFDate AND @pTDate ) Or 
 						 (@pShowType = 'S' And p.wStatus = '4' And p.wEndDate BETWEEN @pFDate AND @pTDate))
 					AND (@pLineGrp = ''  OR @pLineGrp IN (ma.wLineGrp,ma.wViewGrp)) --2017-05-22 R#30577 加上wLineGrp處理
+					AND (
+						 (sbprn.wBPlayRefNo IS NOT NULL AND (ISNULL(@pShowEasyBetBOnly,'N') = 'Y' OR ISNULL(@pShowSCMv3BOnly,'N') = 'Y')) --只顯示好E投B數 或者 只顯示E城B數
+						 OR
+						 (sbprn.wBPlayRefNo IS NULL AND ISNULL(@pShowEasyBetBOnly,'N') = 'N' AND ISNULL(@pShowSCMv3BOnly,'N') = 'N') --不包括好E投B數和E城B數
+						)
 		)
 		,cteBPlay_TranNeed as (
 			Select distinct c.wBPlayTranRID 
@@ -264,70 +333,7 @@ BEGIN
 					((@pShowType = 'O' And Not ((td.wStatusBPlay  ='4' And td.wStatusPlace ='2') Or td.wStatusBPlay ='9')) Or
 					 (@pShowType = 'S' And td.wStatusBPlay = '11'))  -- 已結算
 				GROUP BY t.wBPlayTranRID, t.wStartDate, t.wEndDate, t.wStartDateTime, t.wCapitalCurrCode, t.wFxRate, t.wGameSite, t.wGameSiteName, t.wCapitalType
-	END
-	ELSE IF ISNULL(@pShowEasyBetBOnly,'N') = 'N' BEGIN
-		;With cteAllTelebetTranDtl AS (
-			SELECT RowID, wBPlayRefNo, wType FROM dbo.eTelebetTranDtl AS ettd WITH (nolock)
-			UNION ALL
-			SELECT RowID, wBPlayRefNo, wType FROM arch.vwTelebetTranDtl AS vttd WITH (nolock)
-		), cteAllBPlayTran AS (
-		  SELECT RowID, wStartDate, wEndDate, wCurDateTime, wRefNo, wLastSeqNo, wAgentCodeIn, wCompNo, wStatus FROM dbo.eBPlayTran AS ebpt
-		  UNION ALL
-		  SELECT RowID, wStartDate, wEndDate, wCurDateTime, wRefNo, wLastSeqNo, wAgentCodeIn, wCompNo, wStatus FROM arch.vwBPlayTran AS vbpt
-	     )	
-		, cteAllBPlayTranDtl AS (
-			 SELECT wExternalAgentCodeName, wCapitalCurrCode,wCapitalFxRate, wCapitalFxRateDiv, wCustFxRate, wCustFxRateDiv, 
-			 wTableCheckOutAmt, wCommRate, wExpense, wCashOut , wCapitalType, wGameSite, wCapital, wBPlayTranRID, wSeqNo,
-			 wStatusPlace, wStatusBPlay, wRolling, wWinLoss FROM dbo.eBPlayTranDtl AS ebptd
-			 UNION ALL
-			 SELECT wExternalAgentCodeName, wCapitalCurrCode,wCapitalFxRate, wCapitalFxRateDiv, wCustFxRate, wCustFxRateDiv, 
-			 wTableCheckOutAmt, wCommRate, wExpense, wCashOut , wCapitalType, wGameSite, wCapital, wBPlayTranRID, wSeqNo,
-			 wStatusPlace, wStatusBPlay, wRolling, wWinLoss FROM arch.vwBPlayTranDtl AS vbptd
-	     )
-		, cteTelBPlay as
-		(
-			Select DISTINCT ttd.wBPlayRefNo
-				From cteAllTelebetTranDtl ttd
-				Where ttd.wType = 'FUND_IN'
-					AND ISNULL(ttd.wBPlayRefNo,'') != ''
-		)
-		, cteBPlay as (
-			Select p.RowID as wBPlayTranRID, p.wStartDate, p.wEndDate, p.wCurDateTime as wStartDateTime, '' as wIsMainIntroduce, pd.wExternalAgentCodeName, pd.wCapitalCurrCode,
-					dbo.fnCalcFxRate(pd.wCapitalFxRate, pd.wCapitalFxRateDiv, pd.wCustFxRate, pd.wCustFxRateDiv) as wFxRate,
-					pd.wGameSite, l.wTitle as wGameSiteName, pde.wTableCheckOutAmt, pde.wCapital, 0 as wRatio, pd.wCommRate, pd.wExpense, pd.wCashOut , pd.wCapitalType
-				From cteAllBPlayTran p
-					Left Join cteAllBPlayTranDtl pd on pd.wBPlayTranRID= p.RowID And pd.wSeqNo = 1				-- first Tran
-					Left Join cteAllBPlayTranDtl pde on pde.wBPlayTranRID = p.RowID And pde.wSeqNo = p.wLastSeqNo	-- Last Tran
-					LEFT JOIN (Select * from dbo.vwOperateGameSite) l ON pd.wGameSite = CAST(l.wCode AS INT)
-					LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = p.wAgentCodeIn
-				Where (@pAgentCodeIn = '' OR @pAgentCodeIn = p.wAgentCodeIn)
-					AND (p.wCompNo = @pCompNo OR @pCompNo = 0)				
-					And ((@pShowType = 'O' And p.wStatus In ('1', '2', '3') And p.wStartDate BETWEEN @pFDate AND @pTDate ) Or 
-						 (@pShowType = 'S' And p.wStatus = '4' And p.wEndDate BETWEEN @pFDate AND @pTDate))
-					AND (@pLineGrp = ''  OR @pLineGrp IN (ma.wLineGrp,ma.wViewGrp)) --2017-05-22 R#30577 加上wLineGrp處理
-					AND NOT EXISTS (SELECT 1 from cteTelBPlay tb where tb.wBPlayRefNo = p.wRefNo)
-		)
-		,cteBPlay_TranNeed as (
-			Select distinct c.wBPlayTranRID 
-				From cteBPlay c
-					Left Join dbo.vwOperateGameSite tc on tc.wCode = c.wGameSite
-				Where (@pBPlayCompRID = 0 Or tc.RowID  = @pBPlayCompRID)
-					And (@sIsMainIntroduce='' Or (c.wIsMainIntroduce = @sIsMainIntroduce))
-		)
-		,cteBPlay_MainComp as (
-			Select o.* from cteBPlay o
-					Where o.wBPlayTranRID In (Select cteBPlay_TranNeed.wBPlayTranRID From cteBPlay_TranNeed)			
-		)
-		INSERT INTO #BPlayList
-			SELECT t.wBPlayTranRID, t.wStartDate, t.wEndDate, t.wStartDateTime, max(t.wExternalAgentCodeName), t.wCapitalCurrCode, t.wFxRate, 
-					t.wGameSite, t.wGameSiteName,max(isnull(t.wTableCheckOutAmt,0)), max(isnull(t.wCapital,0)), SUM(td.wRolling), SUM(td.wWinLoss), max(t.wRatio), max(t.wCommRate), SUM(td.wExpense), SUM(td.wCashOut), t.wCapitalType
-				FROM cteBPlay_MainComp t
-					Left Join cteAllBPlayTranDtl td on td.wBPlayTranRID  = t.wBPlayTranRID
-				Where 
-					((@pShowType = 'O' And Not ((td.wStatusBPlay  ='4' And td.wStatusPlace ='2') Or td.wStatusBPlay ='9')) Or
-					 (@pShowType = 'S' And td.wStatusBPlay = '11'))  -- 已結算
-				GROUP BY t.wBPlayTranRID, t.wStartDate, t.wEndDate, t.wStartDateTime, t.wCapitalCurrCode, t.wFxRate, t.wGameSite, t.wGameSiteName, t.wCapitalType
-	END
+    END
  --Select * from #BPlayList;return;
 	--------------------------------------------------------------------------------	
 		;With cteAllBPlayTran AS (
@@ -429,6 +435,8 @@ BEGIN
 				--LEFT JOIN (SELECT ect.wRefNo,sum(ect.wCashChip * CASE WHEN ect.wTranType = 'CS' THEN 1 ELSE -1 END) AS wDiffAmt FROM cteAllChipTran ect WHERE ect.wAgentCodeIn  = @sDiffAgent AND ISNULL(ect.wRefNo,'') != '' GROUP BY ect.wRefNo) AS ect ON t.wRefNo = ect.wRefNo
 				LEFT JOIN (SELECT estids.wRefNoBPlay, estids.wSettleTranNo, SUM(estids.wComm) AS wDiffAmt FROM dbo.eSettleTranInstantDtlSum	estids WHERE estids.wAgentCodeIn = @sDiffAgent GROUP BY estids.wRefNoBPlay, estids.wSettleTranNo) AS ect ON tsc.wRefNo = ect.wRefNoBPlay AND tsc.wSettleInstantTranNo = ect.wSettleTranNo
 			WHERE (tsce.wRollTranYearMth = @pRollTranYearMth OR ISNULL(@pRollTranYearMth, '') = '')
+			AND a1.wAgentCodeIn IS NOT NULL and (a1.wStatus='A' OR @pIncludeInactiveAccount='Y')
+		
 
 			IF @pIsCompSummary ='Y'
 			BEGIN 
@@ -482,8 +490,8 @@ BEGIN
 			abs(tsc.wFxRate) as wSettleFxRate, 
 			CASE WHEN tsc.wType in ('CUST_TIPS','CUST_CASH') THEN 0 ELSE tsc.wCapitalRealWinLoss END as wCapitalRealWinLoss,
 			0 as wCapitalRealWinLoss_Comp,
-			CASE WHEN tsc.wType in ('CUST_TIPS') THEN 0 ELSE tsc.wSettleRealWinLoss * CASE WHEN tsc.wType in ('CUST_CASH') THEN -1 ELSE 1 END END as wSettleRealWinLoss,
-			CASE WHEN tsc.wType not in ('CUST_CASH') THEN 0 ELSE tsc.wSettleRealWinLoss END as wSettleRealWinLoss_Comp,
+			CASE WHEN tsc.wType in ('CUST_TIPS','CUST_CASH') THEN 0 ELSE tsc.wSettleRealWinLoss END as wSettleRealWinLoss,
+			0 AS wSettleRealWinLoss_Comp,
 			tsc.wSettleCommission, cuSettle.wCName as wSettleCurrCName, tmp.wCapitalType, tsc.wBPlayAgentCodeIn,
 			0 as wShareRatio,
 			ISNULL((SELECT marker.wRefNo + ',' From
@@ -513,8 +521,9 @@ BEGIN
 			Left JOIN dbo.mCurrency cu ON cu.wCurrCode = tmp.wCapitalCurrCode
 			Left JOIN dbo.mCurrency cuSettle ON cuSettle.wCurrCode = tsc.wSettleCurrCode 
 			LEFT JOIN (SELECT ect.wRefNo,sum(ect.wCashChip * CASE WHEN ect.wTranType = 'CS' THEN 1 ELSE -1 END) AS wDiffAmt FROM cteAllChipTran ect WHERE ect.wAgentCodeIn  = @sDiffAgent AND ISNULL(ect.wRefNo,'') != '' GROUP BY ect.wRefNo) AS ect ON t.wRefNo = ect.wRefNo
-			where ( (@pShowCustWinLoss = 'Y') AND tsc.wType in ('CUST', 'CUST_CASH') ) OR ( (@pShowCustWinLoss = 'N') AND tsc.wType in ('CUST_CASH') ) AND
+			where ( (@pShowCustWinLoss = 'Y') AND tsc.wType in ('CUST') )  AND
 			      (tsce.wRollTranYearMth = @pRollTranYearMth OR ISNULL(@pRollTranYearMth, '') = '')
+		    AND  a1.wAgentCodeIn IS NOT NULL and (a1.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	
 	-- Add Bal. of Expense in Settle Tran
 	;With cteAllBPlayTran AS (
@@ -569,6 +578,7 @@ BEGIN
 			AND CAST(tmp.wBPlayTranRID AS VARCHAR) IN
 					(SELECT CAST(MAX(wBPlayTranRID) AS VARCHAR) FROM #BPlayList  )
 			AND (tsce.wRollTranYearMth = @pRollTranYearMth OR ISNULL(@pRollTranYearMth, '') = '')
+			AND a1.wAgentCodeIn IS NOT NULL and (a1.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	END
 --------------Summary--------------
 -- Select Sum(wRealWinLossHKD) from #sWinLossList
@@ -616,7 +626,7 @@ BEGIN
 				   max(m.wSettleFxRate),
 					isnull(sum(m.wCapitalRealWinLoss),0), isnull(sum(m.wCapitalRealWinLoss_Comp),0),
 					isnull(sum(m.wSettleRealWinLoss),0), isnull(sum(m.wSettleRealWinLoss_Comp),0),
-					isnull(sum(m.wCashOut),0),isnull(sum(m.wTips),0)
+					isnull(MAX(m.wCashOut),0),isnull(MAX(m.wTips),0)
 				FROM #sWinLossList m 
 				INNER JOIN #BPlayList tmp ON m.wBPlayTranRID = tmp.wBPlayTranRID
 				GROUP BY m.wIntroducerCode_Display, m.wIntroducerCName,tmp.wCapital, tmp.wRolling, tmp.wWinLoss
@@ -673,11 +683,16 @@ BEGIN
     DROP TABLE #sWinLossList
 	IF OBJECT_ID('tempdb..#iou') IS NOT NULL
 	DROP TABLE #iou
+	IF OBJECT_ID('tempdb..#sSpecialBPlayRefNo') IS NOT NULL
+	DROP TABLE #sSpecialBPlayRefNo
 
 	--IF EXISTS(SELECT 1 FROM #BPlayList)
 	--	DROP TABLE #BPlayList
 	--IF EXISTS(SELECT 1 FROM #sWinLossList)
 	--	DROP TABLE #sWinLossList
 END
+
+
+
 
 GO

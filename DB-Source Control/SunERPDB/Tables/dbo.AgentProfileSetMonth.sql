@@ -84,5 +84,5 @@ BEGIN
 END
 
 GO
-CREATE UNIQUE NONCLUSTERED INDEX [index_unique] ON [dbo].[AgentProfileSetMonth] ([AgentCodeIn], [CageYear], [CageMonth]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE UNIQUE NONCLUSTERED INDEX [index_unique] ON [dbo].[AgentProfileSetMonth] ([AgentCodeIn], [CageYear], [CageMonth]) ON [OLTP_DFG]
 GO

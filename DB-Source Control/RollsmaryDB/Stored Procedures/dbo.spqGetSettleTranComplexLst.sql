@@ -558,7 +558,7 @@ BEGIN
 			SELECT wAgentCodeIn,
 				SUM(wAmountHKD - wTotSetAmtHKD) AS wIOUAmt
 			FROM eIOUTran
-			WHERE wTranType IN ('IO', 'SO', 'CIO','PO')
+			WHERE wTranType IN ('IO', 'SO', 'CIO')
 				AND wStatus = 'O'
 			GROUP BY wAgentCodeIn
 			) AS iou
@@ -662,7 +662,7 @@ BEGIN
 			SELECT wAgentCodeIn,
 				SUM(wAmountHKD - wTotSetAmtHKD) AS wIOUAmt
 			FROM eIOUTran
-			WHERE wTranType IN ('IO', 'SO', 'CIO','PO')
+			WHERE wTranType IN ('IO', 'SO', 'CIO')
 				AND wStatus = 'O'
 			GROUP BY wAgentCodeIn
 			) AS iou

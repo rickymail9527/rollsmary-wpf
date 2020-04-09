@@ -1,19 +1,19 @@
 CREATE TABLE [dbo].[mCurrencyPeriod]
 (
 [RowID] [bigint] NOT NULL,
-[wCompNo] [int] NOT NULL CONSTRAINT [DF__mCurrency__wComp__4E88ABD4] DEFAULT ((0)),
-[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCurrency__wCage__4F7CD00D] DEFAULT (''),
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__mCurrency__wComp__57C993F9] DEFAULT ((0)),
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCurrency__wCage__58BDB832] DEFAULT (''),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mCurrency__wCurrCode] DEFAULT (''),
 [wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wFxRate] [numeric] (12, 6) NULL CONSTRAINT [DF__mCurrency__wFxRa__52593CB8] DEFAULT ((0)),
+[wFxRate] [numeric] (12, 6) NULL CONSTRAINT [DF__mCurrency__wFxRa__5AA600A4] DEFAULT ((0)),
 [wFxRateDivide] [numeric] (12, 6) NULL,
 [wToCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCurrency__wUpdD__6621099A] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__mCurrency__wUpdD__5B9A24DD] DEFAULT ([dbo].[fnUTC8Now]()),
 [wType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wDate] [date] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -93,15 +93,15 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[mCurrencyPeriod] ADD CONSTRAINT [PK__mCurrencyPeriod__4D94879B] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[mCurrencyPeriod] ADD CONSTRAINT [PK__mCurrencyPeriod__4D94879B] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_mCurrencyPeriod04] ON [dbo].[mCurrencyPeriod] ([wCurrCode], [wToCurrCode], [wYearMth]) INCLUDE ([wFxRate]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_mCurrencyPeriod04] ON [dbo].[mCurrencyPeriod] ([wCurrCode], [wToCurrCode], [wYearMth]) INCLUDE ([wFxRate]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_mCurrencyPeriod02] ON [dbo].[mCurrencyPeriod] ([wType], [wDate]) INCLUDE ([wCurrCode], [wToCurrCode]) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_mCurrencyPeriod01] ON [dbo].[mCurrencyPeriod] ([wType], [wToCurrCode], [wDate]) INCLUDE ([wCurrCode], [wFxRate], [wFxRateDivide]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_mCurrencyPeriod01] ON [dbo].[mCurrencyPeriod] ([wType], [wToCurrCode], [wDate]) INCLUDE ([wCurrCode], [wFxRate], [wFxRateDivide]) ON [OLTP_DFG]
 GO
-CREATE UNIQUE NONCLUSTERED INDEX [UQ_mCurrencyPeriod01] ON [dbo].[mCurrencyPeriod] ([wType], [wYearMth], [wDate], [wCurrCode], [wToCurrCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE UNIQUE NONCLUSTERED INDEX [UQ_mCurrencyPeriod01] ON [dbo].[mCurrencyPeriod] ([wType], [wYearMth], [wDate], [wCurrCode], [wToCurrCode]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_mCurrencyPeriod03] ON [dbo].[mCurrencyPeriod] ([wUpdDt] DESC) ON [OLTP_IFG]
 GO

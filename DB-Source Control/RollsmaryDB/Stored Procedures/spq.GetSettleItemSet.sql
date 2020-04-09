@@ -70,8 +70,7 @@ BEGIN
 		[wRollTypeCode] [varchar](10)  NOT NULL,
 		[wPlayTypeCode] [varchar](10)  NULL,
 		[wType] [varchar](5)  NULL,
-		[wAgentCodeIn] [varchar](14)  NULL,	
-		wEnableAppsSetting varchar(1) NOT NULL,
+		[wAgentCodeIn] [varchar](14)  NULL,		
 		[wCompCodeIn] [varchar](14)  NULL,
 		[wAgentCodeIn01] [varchar](14)  NULL,
 		[wAgentCodeIn02] [varchar](14)  NULL,
@@ -801,7 +800,7 @@ BEGIN
 				 sis.wDrinkRate03 = @pDrinkRate Or sis.wDrinkRate04 = @pDrinkRate Or sis.wDrinkRate05 = @pDrinkRate Or sis.wDrinkRate06 = @pDrinkRate Or
 				 sis.wDrinkRate07 = @pDrinkRate Or sis.wDrinkRate08 = @pDrinkRate Or sis.wDrinkRate09 = @pDrinkRate Or sis.wDrinkRate10 = @pDrinkRate Or 
 				 sis.wIntroDrinkRate01 = @pDrinkRate Or sis.wIntroDrinkRate02 = @pDrinkRate)))
-			AND ma.RowID IS NULL OR (ma.wStatus <> 'T')
+			--AND (ma.RowID IS NULL AND sis.wAgentCodeIn = '') OR (ma.wStatus <> 'T' AND sis.wAgentCodeIn <> '')
 	----------------------------------------------------------------------------------------------------------
 	IF (@pType ='I')
 	BEGIN

@@ -12,6 +12,8 @@ GO
 	AS
 	BEGIN
 		SET NOCOUNT ON;
+
+		SET FMTONLY OFF;
 		
 		EXEC msdb.dbo.sp_send_dbmail 'SUNCITY', @recipients=@sRecipients,
 		@Subject = @sSubject,
@@ -19,6 +21,5 @@ GO
 		@body_format = 'TEXT';
 
 	END
-
 
 GO

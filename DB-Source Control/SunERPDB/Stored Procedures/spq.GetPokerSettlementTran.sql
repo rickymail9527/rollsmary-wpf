@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 
-create PROCEDURE [spq].[GetPokerSettlementTran]
+CREATE PROCEDURE [spq].[GetPokerSettlementTran]
     (
 		@PokaiAppRID VARCHAR(36),
 		@PokerTranRid BIGINT=0
@@ -23,12 +23,12 @@ AS
 			 pst.UpdBy,
 			 mu.wCName AS UpdByCName
 	 FROM dbo.PokerSettlementTran pst
-		INNER JOIN dbo.PokerTran pt ON pt.RowID=pst.PokerTranRID	
+		INNER JOIN dbo.PokerTran pt ON pt.RowID=pst.PokerAgentRollRID AND 1 <> 1
 		 LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn=pst.AgentCodeIn
 		 LEFT JOIN RollsMary.dbo.mAgentExt mae ON mae.wAgentCodeIn=ma.wAgentCodeIn
 		  LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID=pst.UpdBy
 	 LEFT JOIN RollsMary.dbo.mUsr mu2 ON mu2.RowID=pst.CrtBy
-	 WHERE (PokerTranRID=@PokerTranRid OR PokerTranRID=0)	AND
+	 WHERE (pst.PokerAgentRollRID=@PokerTranRid OR pst.PokerAgentRollRID=0)	AND
 			(pt.PokaiAppRID=@PokaiAppRID OR @PokaiAppRID='')	 
 		
     END;

@@ -70,5 +70,4 @@ BEGIN
 	SET @pResult = ISNULL(@pAmount,0) - ISNULL(@pOutStanding,0)
 
 END
-
 GO

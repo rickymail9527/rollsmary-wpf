@@ -18,17 +18,3 @@ CREATE TABLE [dbo].[AgentProfileComm]
 GO
 ALTER TABLE [dbo].[AgentProfileComm] ADD CONSTRAINT [PK_AgentProfileComm] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'加佣金/減佣金', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileComm', 'COLUMN', N'AdjComm'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'股東條件SHARE_CON/現金條件CASH_CON/簽碼條件CHIP_CON', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileComm', 'COLUMN', N'CommCondition'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'不共通積分', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileComm', 'COLUMN', N'NoSharePoint'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'SELF自己/DOWN下線', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileComm', 'COLUMN', N'ProfileTranType'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A/T', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileComm', 'COLUMN', N'RecStatus'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N' 股本CAPTITAL/現金CASH/籌碼CHIP', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileComm', 'COLUMN', N'RollTypeGroup'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'共通積分 ', 'SCHEMA', N'dbo', 'TABLE', N'AgentProfileComm', 'COLUMN', N'SharePoint'
-GO

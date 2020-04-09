@@ -15,7 +15,7 @@ CREATE PROCEDURE [spq].[GetRptForeignWinLossComp]
 	@pFDate			AS		DATETIME2,
 	@pTDate			AS		DATETIME2,
 	@pShowType		AS		VARCHAR(1),		-- O - 未結算, S - 已結算
-	@pLineGrp		AS		NVARCHAR(10)=''	--20170516 R#30577 加上wLineGrp處理
+	@pLineGrp		AS		NVARCHAR(10)	--20170516 R#30577 加上wLineGrp處理
 )
 AS
 BEGIN

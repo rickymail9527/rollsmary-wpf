@@ -9,13 +9,13 @@ CREATE PROCEDURE [test].[GetRptMDWinLossMthDtl]
 	Remark:
 	exec [spq].[GetRptMDWinLossMthDtl] '','N'
 */
-
 	@pAgentCodeIn  VARCHAR(14),
-	@pShowSubLevel VARCHAR(1)
+	@pShowSubLevel VARCHAR(1),
+	@pLocation varchar(50) = ''
 )
 
 -- Test
--- exec [spq].[GetRptMDWinLossMthDtl] @pAgentCodeIn = '4000029818', @pShowSubLevel = 'Y'
+-- exec [spq].[GetRptMDWinLossMthDtl] @pAgentCodeIn = '4000029818', @pShowSubLevel = 'Y', @pLocation = ''
 -- exec [spq].[GetRptMDWinLossMthDtl] @pAgentCodeIn = '1000010180', @pShowSubLevel = 'Y'
 -- exec [spq].[GetRptMDWinLossMthDtl] @pAgentCodeIn = '1000010180', @pShowSubLevel = 'N'
 -- select top 100 * from mAgentBalRollingMth where wAgentCodeIn = '1000010180' order by wYearMth desc
@@ -23,6 +23,7 @@ CREATE PROCEDURE [test].[GetRptMDWinLossMthDtl]
 AS
 BEGIN
 	SET NOCOUNT ON;
+
 	IF @@TRANCOUNT = 0
 		SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
 
@@ -34,7 +35,6 @@ BEGIN
 	--)
 	--SELECT * FROM @Result
 
-
 -----------------------------------------------
 	DECLARE @sCurYearMth VARCHAR(6),
 			@sCount INT = 0,
@@ -44,7 +44,7 @@ BEGIN
 	-- Why year end, it is for display, user ask for display whole year, but better have a flag in #tmpShowYear, to indicate that those yearmoth dun need any calculation
 	DECLARE @LastDate  DATE = DATEADD(yy, DATEDIFF(yy,0,GETDATE()) + 1, -1);
 	DECLARE @StartDate DATE
-	SELECT @StartDate = wCreateDate FROM mAgent WHERE wAgentCodeIn = @pAgentCodeIn
+	SELECT @StartDate = wCreateDate FROM dbo.mAgent WHERE wAgentCodeIn = @pAgentCodeIn
 	CREATE TABLE #tmpShowYear(
 		wRowID	INT,
 		wYearMth  VARCHAR(6)
@@ -54,14 +54,26 @@ BEGIN
 
 	SELECT 0 AS RowID, @StartDate AS dt
 	UNION ALL
-	SELECT RowID + 1, DATEADD(MM, 1, dt)
+	SELECT s.RowID + 1, DATEADD(MM, 1, s.dt)
 	FROM cteDateRange s
-	WHERE DATEADD(MM, 1, dt) <= @LastDate
+	WHERE DATEADD(MM, 1, s.dt) <= @LastDate
 	)
 	INSERT INTO #tmpShowYear (wRowID, wYearMth)
-	SELECT RowID, CAST(dt AS VARCHAR(4)) + RIGHT('00'+CONVERT(VARCHAR(2),MONTH(dt)),2) AS wYearMTH
-	FROM cteDateRange 
+	SELECT 0,'201702'
+	--SELECT cteDateRange.RowID, CAST(cteDateRange.dt AS VARCHAR(4)) + RIGHT('00'+CONVERT(VARCHAR(2),MONTH(cteDateRange.dt)),2) AS wYearMTH
+	--FROM cteDateRange 
+	--OPTION (maxrecursion 0)
 	;
+
+--Get Company------------------------------------------------------
+	CREATE TABLE #tmpCompNo(
+		wCompNo INT
+	);
+
+	INSERT INTO #tmpCompNo
+	SELECT mc.wCompNo
+	FROM dbo.mCompany mc
+	WHERE @pLocation = '' OR mc.wLocation = @pLocation
 
 --Get Currency Rate------------------------------------------------------
 	CREATE TABLE #tmpCurrRate(
@@ -73,15 +85,15 @@ BEGIN
 	);
 
 	INSERT INTO #tmpCurrRate
-	Select DF.wCurrCode, DF.wYearMth, wFxRate, DefaultFxRate From
+	Select DF.wCurrCode, DF.wYearMth, CU.wFxRate, DF.DefaultFxRate From
 	(
-		Select distinct SY.wYearMth, wCurrCode, wToCurrCode, ISNULL(wFxRate, 1) AS DefaultFxRate  
-		From mCurrencyPeriod CP1, #tmpShowYear SY
-		Where wToCurrCode ='HKD' and wType = 'DEFAULT'
+		Select distinct SY.wYearMth, CP1.wCurrCode, CP1.wToCurrCode, ISNULL(CP1.wFxRate, 1) AS DefaultFxRate  
+		From dbo.mCurrencyPeriod CP1, #tmpShowYear SY
+		Where CP1.wToCurrCode ='HKD' and CP1.wType = 'DEFAULT'
 	) AS DF Left Join
 	(
 		Select wYearMth, wCurrCode, wToCurrCode, wFxRate 
-		From  mCurrencyPeriod
+		From  dbo.mCurrencyPeriod
 		Where wToCurrCode ='HKD' and wType = 'MONTH'
 	) AS CU
 	ON DF.wYearMth = CU.wYearMth AND DF.wCurrCode = CU.wCurrCode
@@ -122,12 +134,12 @@ BEGIN
 			SELECT 
 				mal.wAgentCodeIn, mal.wLvlAgentCodeIn, @sCurYearMth
 			FROM 
-				mAgentLevel mal
+				dbo.mAgentLevel mal
 			WHERE 
-				wEffectYearMth <= @sCurYearMth
+				mal.wEffectYearMth <= @sCurYearMth
 			AND (
-				wExpireYearMth = ''
-				OR wExpireYearMth >= @sCurYearMth
+				mal.wExpireYearMth = ''
+				OR mal.wExpireYearMth >= @sCurYearMth
 				)
 			AND 
 				mal.wLvlAgentCodeIn = @pAgentCodeIn
@@ -138,6 +150,14 @@ BEGIN
 		END
 		SET @sCount += 1;
 	END;
+
+	SELECT mabrm.wRollingBPlay,mabrm.wWinLossBPlay,* FROM #sTmpGrpLevelList tg
+	INNER JOIN dbo.mAgentBalRollingMonth mabrm
+	ON tg.wAgentCodeIn= mabrm.wAgentCodeIn
+	AND mabrm.wYearMth = tg.wYearMth
+	AND (mabrm.wRollingBPlay > 0 OR mabrm.wWinLossBPlay != 0)
+	
+
 -----------------------------------------------------------
 --get 轉碼
 	IF EXISTS(SELECT COUNT(*) FROM #sTmpGrpLevelList)
@@ -146,21 +166,71 @@ BEGIN
 		INSERT INTO #FinalResult (wShowType, wYearMth, wValue, wAmountType)
 		SELECT 'A',
 			mabrm.wYearMth,
-			SUM(mabrm.wRollingHKD - mabrm.wRollingBPlayHKD + (mabrm.wRollingInstantSettledHKD *-1)),
+			SUM(mabrm.wRollingAPlayHKD + (mabrm.wRollingInstantSettledAPlayHKD *-1) + (mabrm.wRollingInstantSettledBPlayHKD *-1)),
 			'Rolling'
-		FROM dbo.mAgentBalRollingMth mabrm
+		FROM dbo.mAgentBalRollingMonth mabrm
 		INNER JOIN #sTmpGrpLevelList GLL 
 		ON mabrm.wAgentCodeIn = GLL.wAgentCodeIn AND mabrm.wYearMth = GLL.wYearMth
-		WHERE (mabrm.wRolling - mabrm.wRollingBPlay + (mabrm.wRollingInstantSettled *-1)) <> 0
+		INNER JOIN #tmpCompNo tcn ON tcn.wCompNo = mabrm.wCompNo
+		WHERE (mabrm.wRollingAPlay + (mabrm.wRollingInstantSettledAPlay *-1) + (mabrm.wRollingInstantSettledBPlay *-1)) <> 0
+		GROUP BY mabrm.wYearMth
+
+		--Insert A Cash
+		INSERT INTO #FinalResult (wShowType, wYearMth, wValue, wAmountType)
+		SELECT 'A',
+			mabrm.wYearMth,
+			SUM(mabrm.wRollingAPlayTypeCHKD + mabrm.wRollingAPlayTypeMIHKD + (mabrm.wRollingInstantSettledAPlayHKD *-1) + (mabrm.wRollingInstantSettledBPlayHKD *-1)),
+			'Cash'
+		FROM dbo.mAgentBalRollingMonth mabrm
+		INNER JOIN #sTmpGrpLevelList GLL 
+		ON mabrm.wAgentCodeIn = GLL.wAgentCodeIn AND mabrm.wYearMth = GLL.wYearMth
+		INNER JOIN #tmpCompNo tcn ON tcn.wCompNo = mabrm.wCompNo
+		GROUP BY mabrm.wYearMth
+
+		--Insert A Marker
+		INSERT INTO #FinalResult (wShowType, wYearMth, wValue, wAmountType)
+		SELECT 'A',
+			mabrm.wYearMth,
+			SUM(mabrm.wRollingAPlayTypeSHKD + mabrm.wRollingAPlayTypeIHKD + mabrm.wRollingAPlayTypeCIHKD),
+			'Marker'
+		FROM dbo.mAgentBalRollingMonth mabrm
+		INNER JOIN #sTmpGrpLevelList GLL 
+		ON mabrm.wAgentCodeIn = GLL.wAgentCodeIn AND mabrm.wYearMth = GLL.wYearMth
+		INNER JOIN #tmpCompNo tcn ON tcn.wCompNo = mabrm.wCompNo
 		GROUP BY mabrm.wYearMth
 
 		--Insert B Rolling
 		INSERT INTO #FinalResult (wShowType, wYearMth, wValue, wAmountType)
 		SELECT 'B', mabrm.wYearMth, SUM(mabrm.wRollingBPlayHKD), 'Rolling'
-		FROM dbo.mAgentBalRollingMth mabrm
+		FROM dbo.mAgentBalRollingMonth mabrm
 		INNER JOIN #sTmpGrpLevelList GLL 
 		ON mabrm.wAgentCodeIn = GLL.wAgentCodeIn AND mabrm.wYearMth = GLL.wYearMth
+		INNER JOIN #tmpCompNo tcn ON tcn.wCompNo = mabrm.wCompNo
 		WHERE mabrm.wRollingBPlay <> 0
+		GROUP BY mabrm.wYearMth
+
+		--Insert B Cash
+		INSERT INTO #FinalResult (wShowType, wYearMth, wValue, wAmountType)
+		SELECT 'B',
+			mabrm.wYearMth,
+			SUM(mabrm.wRollingBPlayTypeCHKD + mabrm.wRollingBPlayTypeMIHKD),
+			'Cash'
+		FROM dbo.mAgentBalRollingMonth mabrm
+		INNER JOIN #sTmpGrpLevelList GLL 
+		ON mabrm.wAgentCodeIn = GLL.wAgentCodeIn AND mabrm.wYearMth = GLL.wYearMth
+		INNER JOIN #tmpCompNo tcn ON tcn.wCompNo = mabrm.wCompNo
+		GROUP BY mabrm.wYearMth
+
+		--Insert B Marker
+		INSERT INTO #FinalResult (wShowType, wYearMth, wValue, wAmountType)
+		SELECT 'B',
+			mabrm.wYearMth,
+			SUM(mabrm.wRollingBPlayTypeSHKD + mabrm.wRollingBPlayTypeIHKD + mabrm.wRollingBPlayTypeCIHKD),
+			'Marker'
+		FROM dbo.mAgentBalRollingMonth mabrm
+		INNER JOIN #sTmpGrpLevelList GLL 
+		ON mabrm.wAgentCodeIn = GLL.wAgentCodeIn AND mabrm.wYearMth = GLL.wYearMth
+		INNER JOIN #tmpCompNo tcn ON tcn.wCompNo = mabrm.wCompNo
 		GROUP BY mabrm.wYearMth
 
 		--Insert Y Rolling
@@ -176,6 +246,7 @@ BEGIN
 		ON ULL.wAgentCodeIn = eotd.wAgentCodeIn AND (msp.wYear + msp.wMonth) = ULL.wYearMth
 		LEFT JOIN #tmpCurrRate curr
 		ON eotd.wCustCurrCode = curr.wCurrCode AND curr.wYearMth = (msp.wYear + msp.wMonth)
+		INNER JOIN #tmpCompNo tcn ON tcn.wCompNo = eotd.wCompNo
 		WHERE 
 		--eotd.wStatusOperate NOT IN ('4', '9')
 		eotd.wStatusPlace = 2
@@ -186,21 +257,18 @@ BEGIN
 
 		--Insert F Rolling
 		INSERT INTO #FinalResult (wShowType, wYearMth, wValue, wAmountType)
-		SELECT 'F', (msp.wYear + msp.wMonth) AS wYearMth,
-		SUM(eotd.wRolling * mfgs.wCustFxRate / mfgs.wCustFxRateDiv) AS wRollingHKD, 'Rolling'
-		FROM dbo.eForeignTranDtl eotd
-		INNER JOIN dbo.mForeignGameSite mfgs
-		ON eotd.wGameSite = mfgs.wGameSiteCode
-		INNER JOIN dbo.mSettlePeriod msp
-		ON msp.wPeriodCodeIn = eotd.wPeriodCodeIn
+		SELECT 'F', mabrd.wYearMth AS wYearMth,
+		SUM(mabrd.wForeignTranHKD) AS wRollingHKD, 'Rolling'
+		FROM dbo.mAgentBalRollingDay AS mabrd
 		INNER JOIN #sTmpGrpLevelList ULL
-		ON eotd.wAgentCodeIn = ULL.wAgentCodeIn AND (msp.wYear + msp.wMonth) = ULL.wYearMth
-		WHERE 
-		eotd.wStatusForeign NOT IN ('4', '9')
-		--eotd.wStatusPlace = 2 AND eotd.wStatusForeign = 11
-		AND eotd.wAgentCodeIn <> ''
-		AND eotd.wRolling <> 0
-		GROUP BY (msp.wYear + msp.wMonth)
+		ON mabrd.wAgentCodeIn = ULL.wAgentCodeIn AND mabrd.wYearMth = ULL.wYearMth
+		INNER JOIN #tmpCompNo tcn ON tcn.wCompNo = mabrd.wCompNo
+		--WHERE 
+		--eotd.wStatusForeign NOT IN ('4', '9')
+		----eotd.wStatusPlace = 2 AND eotd.wStatusForeign = 11
+		--AND eotd.wAgentCodeIn <> ''
+		--AND eotd.wRolling <> 0
+		GROUP BY mabrd.wYearMth
 		----------------------------------------------------------
 		--Get 輸贏
 		--A WinLoss
@@ -227,45 +295,27 @@ BEGIN
 			wAmountType
 			)
 		SELECT 'A',
-			msp.wYear + msp.wMonth AS YearMth,
-			SUM(ecwlt.wWinLoss * isnull(CR.wFxRate, CR.wFxRate_Default)) AS wCustWinLoss,
+			mabrd.wYearMth AS YearMth,
+			SUM(mabrd.wWinLossAPlayHKD) AS wCustWinLoss,
 			'WinLoss'
-		FROM dbo.eCustWinLossTran ecwlt
-		INNER JOIN dbo.eRollTran ert
-			ON ecwlt.wRollTranNo = ert.wTranNo
-		INNER JOIN dbo.ePlaceShift eps
-			ON ecwlt.wCompNo = eps.wCompNo
-				AND ecwlt.wCageCodeIn = eps.wCageCodeIn
-				AND eps.wDate = ecwlt.wDate
-		INNER JOIN dbo.mSettlePeriod msp
-			ON eps.wCompNo = msp.wCompNo
-				AND eps.wCageCodeIn = msp.wCageCodeIn
-				AND eps.wDate BETWEEN msp.wStartDate AND msp.wEndDate
+		FROM dbo.mAgentBalRollingDay AS mabrd
 		INNER JOIN #sTmpGrpLevelList ULL
-			ON ULL.wAgentCodeIn = ert.wAgentCodeIn
-				AND (msp.wYear + msp.wMonth) = ULL.wYearMth
-		LEFT JOIN #tmpCurrRate CR
-			ON CR.wCurrCode = ecwlt.wCurrCode
-				AND CR.wYearMth = (msp.wYear + msp.wMonth)
-		WHERE ISNULL(ert.wShowType, '') IN ('', 'BX')
-		GROUP BY (msp.wYear + msp.wMonth)
-
+		ON mabrd.wAgentCodeIn = ULL.wAgentCodeIn AND mabrd.wYearMth = ULL.wYearMth
+		INNER JOIN #tmpCompNo tcn ON tcn.wCompNo = mabrd.wCompNo
+		--WHERE ISNULL(ert.wShowType, '') IN ('', 'BX')
+		GROUP BY mabrd.wYearMth
 
 		--B WinLoss
 		INSERT INTO #FinalResult (wShowType, wYearMth, wValue, wAmountType)
-		SELECT 'B', (msp.wYear + msp.wMonth), 
-		SUM(wWinLoss * isnull(CR.wFxRate, Isnull(CR.wFxRate_Default, 1))),
+		SELECT 'B', mabrd.wYearMth, 
+		SUM(mabrd.wWinLossBPlayHKD),
 		 'WinLoss'
-		FROM eBPlayTran BPT
-		INNER JOIN dbo.mSettlePeriod msp
-		ON msp.wPeriodCodeIn = bpt.wPeriodCodeIn
+		FROM dbo.mAgentBalRollingDay AS mabrd
 		INNER JOIN #sTmpGrpLevelList ULL
-		ON ULL.wAgentCodeIn = BPT.wAgentCodeIn AND (msp.wYear + msp.wMonth) = ULL.wYearMth
-		LEFT JOIN #tmpCurrRate CR
-		ON CR.wCurrCode = BPT.wCurrCode 
-		AND (msp.wYear + msp.wMonth) = CR.wYearMth
-		WHERE wStatus = '4'
-		GROUP BY (msp.wYear + msp.wMonth)
+		ON mabrd.wAgentCodeIn = ULL.wAgentCodeIn AND mabrd.wYearMth = ULL.wYearMth
+		INNER JOIN #tmpCompNo tcn ON tcn.wCompNo = mabrd.wCompNo
+		--WHERE wStatus = '4'
+		GROUP BY mabrd.wYearMth
 
 		--Y WinLoss
 		INSERT INTO #FinalResult (wShowType, wYearMth, wValue, wAmountType)
@@ -280,6 +330,7 @@ BEGIN
 		ON ULL.wAgentCodeIn = eotd.wAgentCodeIn AND (msp.wYear + msp.wMonth) = ULL.wYearMth
 		LEFT JOIN #tmpCurrRate curr
 		ON eotd.wCustCurrCode = curr.wCurrCode AND curr.wYearMth = (msp.wYear + msp.wMonth)
+		INNER JOIN #tmpCompNo tcn ON tcn.wCompNo = eotd.wCompNo
 		WHERE --eotd.wStatusOperate NOT IN ('4', '9')
 		eotd.wStatusPlace = 2 AND eotd.wStatusOperate = 11
 		AND eotd.wAgentCodeIn <> ''
@@ -294,31 +345,37 @@ BEGIN
 			wAmountType
 			)
 		SELECT 'F',
-			(msp.wYear + msp.wMonth) AS wYearMth,
-			SUM(eotd.wWinLoss * mfgs.wCustFxRate / mfgs.wCustFxRateDiv) AS wRollingHKD,
+			mabrd.wYearMth AS wYearMth,
+			SUM(mabrd.wWinLossForeignHKD) AS wRollingHKD,
 			'WinLoss'
-		FROM dbo.eForeignTranDtl eotd
-		INNER JOIN dbo.mForeignGameSite mfgs
-			ON eotd.wGameSite = mfgs.wGameSiteCode
-		INNER JOIN dbo.mSettlePeriod msp
-			ON msp.wPeriodCodeIn = eotd.wPeriodCodeIn
+		FROM dbo.mAgentBalRollingDay AS mabrd
 		INNER JOIN #sTmpGrpLevelList ULL
-			ON eotd.wAgentCodeIn = ULL.wAgentCodeIn
-				AND (msp.wYear + msp.wMonth) = ULL.wYearMth
-		WHERE eotd.wStatusForeign NOT IN ('4', '9')
-			--eotd.wStatusPlace = 2 AND eotd.wStatusForeign = 11
-			AND eotd.wAgentCodeIn <> ''
-			--AND eotd.wRolling <> 0
-			AND (msp.wYear + msp.wMonth) = @sCurYearMth
-		GROUP BY (msp.wYear + msp.wMonth)
+		ON mabrd.wAgentCodeIn = ULL.wAgentCodeIn AND mabrd.wYearMth = ULL.wYearMth
+		INNER JOIN #tmpCompNo tcn ON tcn.wCompNo = mabrd.wCompNo
+		--WHERE eotd.wStatusForeign NOT IN ('4', '9')
+		--	--eotd.wStatusPlace = 2 AND eotd.wStatusForeign = 11
+		--	AND eotd.wAgentCodeIn <> ''
+		--	--AND eotd.wRolling <> 0
+		--	AND (msp.wYear + msp.wMonth) = @sCurYearMth
+		GROUP BY mabrd.wYearMth
 
 		-------------------------------------------------------------
 		-- Info(I) - Get Return M
+		
+	   ;WITH cteAllIOUTran AS (
+		  SELECT wAmountHKD, wPeriodCodeIn, wAgentCodeIn, wReturnType, wTranType FROM dbo.eIOUTran AS eit
+		  UNION ALL
+		  SELECT wAmountHKD, wPeriodCodeIn, wAgentCodeIn, wReturnType, wTranType FROM arch.vwIOUTran AS vit
+	   ), cteAllSpecialIOUTran AS (
+			SELECT RowID, wAmountHKD, wPeriodCodeIn, wAgentCodeIn, wTranType, wReturnType FROM dbo.eSpecialIOUTran AS esit
+			UNION ALL
+			SELECT RowID, wAmountHKD, wPeriodCodeIn, wAgentCodeIn, wTranType, wReturnType FROM arch.vwSpecialIOUTran AS vsit
+		)
         INSERT INTO 
         	#FinalResult (wShowType, wYearMth, wValue, wAmountType)
 		SELECT 
-        	'I', wYearMth, 
-            SUM(CASE WHEN wType = 'IOU' OR dbo.fnSHRInterfaceOn(@pAgentCodeIn) = 'Y' THEN wAmountHKD ELSE 0 END), 
+        	'I', u.wYearMth, 
+            SUM(CASE WHEN u.wType = 'IOU' OR dbo.fnSHRInterfaceOn(@pAgentCodeIn) = 'Y' THEN u.wAmountHKD ELSE 0 END), 
             'ReturnM'
         FROM
         (
@@ -326,7 +383,7 @@ BEGIN
         	wType = 'IOU',
         	wYearMth = (msp.wYear + msp.wMonth), 
             wAmountHKD = ISNULL(SUM(IOUT.wAmountHKD), 0)
-		FROM eIOUTran IOUT
+		FROM cteAllIOUTran IOUT
 		INNER JOIN dbo.mSettlePeriod msp
 		ON msp.wPeriodCodeIn = IOUT.wPeriodCodeIn
 		INNER JOIN #sTmpGrpLevelList ULL
@@ -340,7 +397,7 @@ BEGIN
         	wType = 'SIOU',
         	wYearMth = (msp.wYear + msp.wMonth), 
             wAmountHKD = ISNULL(SUM(SOUT.wAmountHKD), 0)
-		FROM eSpecialIOUTran SOUT
+		FROM cteAllSpecialIOUTran SOUT
 		INNER JOIN dbo.mSettlePeriod msp
 			ON msp.wPeriodCodeIn = SOUT.wPeriodCodeIn
 		INNER JOIN #sTmpGrpLevelList ULL
@@ -350,49 +407,95 @@ BEGIN
 		GROUP BY (msp.wYear + msp.wMonth)
 		) AS u
         GROUP BY
-        	wYearMth
+        	u.wYearMth
         HAVING 
-        	SUM(CASE WHEN wType = 'IOU' OR dbo.fnSHRInterfaceOn(@pAgentCodeIn) = 'Y' THEN wAmountHKD ELSE 0 END) != 0
+        	SUM(CASE WHEN u.wType = 'IOU' OR dbo.fnSHRInterfaceOn(@pAgentCodeIn) = 'Y' THEN u.wAmountHKD ELSE 0 END) != 0
 
 		------------------------------------------------------------------
 		-- Info(I) - Get accumulate winloss tran count
+		--;WITH cteAllCustWinLossTran AS (
+		--	SELECT RowID, wRollTranNo, wCompNo, wCageCodeIn, wDate, wBatchNo FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
+		--	UNION ALL
+		--	SELECT RowID, wRollTranNo, wCompNo, wCageCodeIn, wDate, wBatchNo FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock)
+		--),
+		--cteAllPlaceShift AS (
+		--	SELECT wCompNo, wCageCodeIn, wDate FROM dbo.ePlaceShift AS eps
+		--	UNION ALL
+		--	SELECT wCompNo, wCageCodeIn, wDate FROM arch.vwPlaceShift AS vps
+		--)
+		--INSERT INTO 
+  --      	#FinalResult (wShowType, wYearMth, wValue, wAmountType)
+		--SELECT 'I',
+		--	(msp.wYear + msp.wMonth) AS wYearMth,
+		--	COUNT(1),
+		--	'PlaceCnt'
+		--FROM cteAllCustWinLossTran ecwlt
+		--INNER JOIN dbo.eRollTran ert
+		--	ON ecwlt.wRollTranNo = ert.wTranNo
+		--INNER JOIN cteAllPlaceShift eps
+		--	ON ecwlt.wCompNo = eps.wCompNo
+		--		AND ecwlt.wCageCodeIn = eps.wCageCodeIn
+		--		AND eps.wDate = ecwlt.wDate
+		--INNER JOIN dbo.mSettlePeriod msp
+		--	ON eps.wCompNo = msp.wCompNo
+		--		AND eps.wCageCodeIn = msp.wCageCodeIn
+		--		AND eps.wDate BETWEEN msp.wStartDate AND msp.wEndDate
+		--INNER JOIN #sTmpGrpLevelList ULL
+		--	ON ULL.wAgentCodeIn = ert.wAgentCodeIn
+		--		AND (msp.wYear + msp.wMonth) = ULL.wYearMth
+		--WHERE (
+		--		ecwlt.wBatchNo = ecwlt.RowID
+		--		OR ecwlt.wBatchNo IS NULL
+		--		)
+		--GROUP BY msp.wYear + msp.wMonth
+
+		--OP#15667 wPlaceCnt 需要以賬房出碼來count入場次數 2018-01-08
+		;WITH cteRolllTran AS (
+			SELECT RowID, wTranNo, wCompNo, wCageCodeIn, wPeriodCodeIn, wAgentCodeIn FROM dbo.eRollTran WITH(NOLOCK)
+			UNION ALL
+			SELECT RowID, wTranNo, wCompNo, wCageCodeIn, wPeriodCodeIn, wAgentCodeIn FROM arch.vwRollTran WITH(NOLOCK)
+		)
 		INSERT INTO 
         	#FinalResult (wShowType, wYearMth, wValue, wAmountType)
 		SELECT 'I',
 			(msp.wYear + msp.wMonth) AS wYearMth,
 			COUNT(1),
 			'PlaceCnt'
-		FROM dbo.eCustWinLossTran ecwlt
-		INNER JOIN dbo.eRollTran ert
-			ON ecwlt.wRollTranNo = ert.wTranNo
-		INNER JOIN dbo.ePlaceShift eps
-			ON ecwlt.wCompNo = eps.wCompNo
-				AND ecwlt.wCageCodeIn = eps.wCageCodeIn
-				AND eps.wDate = ecwlt.wDate
+		FROM cteRolllTran ert
 		INNER JOIN dbo.mSettlePeriod msp
-			ON eps.wCompNo = msp.wCompNo
-				AND eps.wCageCodeIn = msp.wCageCodeIn
-				AND eps.wDate BETWEEN msp.wStartDate AND msp.wEndDate
+			ON ert.wCompNo = msp.wCompNo
+				AND ert.wCageCodeIn = msp.wCageCodeIn
+				AND ert.wPeriodCodeIn = msp.wPeriodCodeIn
 		INNER JOIN #sTmpGrpLevelList ULL
 			ON ULL.wAgentCodeIn = ert.wAgentCodeIn
 				AND (msp.wYear + msp.wMonth) = ULL.wYearMth
-		WHERE (
-				ecwlt.wBatchNo = ecwlt.RowID
-				OR ecwlt.wBatchNo IS NULL
-				)
+		INNER JOIN #tmpCompNo mc ON mc.wCompNo = ert.wCompNo
 		GROUP BY msp.wYear + msp.wMonth
 
 		------------------------------------------------------------------
 		-- Info(I) - Get each custwinloss max capital
-		;WITH cteWinLossCapList AS
+		;WITH cteAllCustWinLossRemark AS (
+			SELECT RowID, wAmt, wCustWinLossTranRID, wInputType, wIsAddCapital, wAmtType FROM dbo.eCustWinLossRemark AS ect WITH (nolock)
+			UNION ALL
+			SELECT RowID, wAmt, wCustWinLossTranRID, wInputType, wIsAddCapital, wAmtType FROM arch.vwCustWinLossRemark AS vct WITH (nolock)
+		), cteAllCustWinLossTran AS (
+			SELECT RowID, wRollTranNo, wCompNo, wCageCodeIn, wDate FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
+			UNION ALL
+			SELECT RowID, wRollTranNo, wCompNo, wCageCodeIn, wDate FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock)
+		), cteAllPlaceShift AS (
+			SELECT wCompNo, wCageCodeIn, wDate FROM dbo.ePlaceShift AS eps
+			UNION ALL
+			SELECT wCompNo, wCageCodeIn, wDate FROM arch.vwPlaceShift AS vps
+		), cteWinLossCapList AS
 		(
 			SELECT (msp.wYear + msp.wMonth) AS wYearMth, ecwlt.RowID, SUM(ecwlr.wAmt * ISNULL(curr.wFxRate, 1) * 10000) AS wCapitalAmt
-			FROM dbo.eCustWinLossTran ecwlt
-			INNER JOIN dbo.eCustWinLossRemark ecwlr
-				ON ecwlr.wCustWinLossTranRID = ecwLt.RowID
+			FROM cteAllCustWinLossTran ecwlt
+			INNER JOIN cteAllCustWinLossRemark ecwlr
+				ON ecwlr.wCustWinLossTranRID = ecwlt.RowID
+				AND ecwlr.wInputType = ''
 			INNER JOIN dbo.eRollTran ert
 				ON ecwlt.wRollTranNo = ert.wTranNo
-			INNER JOIN dbo.ePlaceShift eps
+			INNER JOIN cteAllPlaceShift eps
 				ON ecwlt.wCompNo = eps.wCompNo
 					AND ecwlt.wCageCodeIn = eps.wCageCodeIn
 					AND eps.wDate = ecwlt.wDate
@@ -406,6 +509,7 @@ BEGIN
 			LEFT JOIN #tmpCurrRate curr
 				ON ert.wCurrCode = curr.wCurrCode
 					AND curr.wYearMth = (msp.wYear + msp.wMonth)
+			INNER JOIN #tmpCompNo tcn ON tcn.wCompNo = ert.wCompNo
 			WHERE (
 					(
 						ecwlr.wIsAddCapital = 'Y'
@@ -422,7 +526,7 @@ BEGIN
         	#FinalResult (wShowType, wYearMth, wValue, wAmountType)
 		SELECT  'I',
 			(cwlcl.wYearMth) AS wYearMth,
-			MAX(wCapitalAmt),
+			MAX(cwlcl.wCapitalAmt),
 			'MaxCustCapital'
 		FROM cteWinLossCapList cwlcl
 		GROUP BY cwlcl.wYearMth
@@ -431,11 +535,16 @@ BEGIN
 
 ------------------------------------------------------------------
 -- Info(I) - Expire due
-	;WITH cteIOUTran
+	;WITH cteAllIOUTran AS (
+		  SELECT wRefNo, wBPlayRefNo FROM dbo.eIOUTran AS eit
+		  UNION ALL
+		  SELECT wRefNo, wBPlayRefNo FROM arch.vwIOUTran AS vit
+	),
+	cteIOUTran
 	AS (
-		SELECT DISTINCT wRefNo
-		FROM eIOUTran
-		WHERE ISNULL(wBPlayRefNo, '') = ''
+		SELECT DISTINCT cait.wRefNo
+		FROM cteAllIOUTran cait
+		WHERE ISNULL(cait.wBPlayRefNo, '') = ''
 		)
 	INSERT INTO #FinalResult (
 		wShowType,
@@ -445,27 +554,29 @@ BEGIN
 		)
 	SELECT 'I',
 		SY.wYearMth,
-		wOverdueCount = COUNT(CASE WHEN miou.wOverdue = 'Y' THEN 1 ELSE 0 END),
+		wOverdueCount = SUM(CASE WHEN miou.wOverdue = 'Y' THEN 1 ELSE 0 END),
 		'ExpireDue'
-	FROM mAgentIOU miou
+	FROM dbo.mAgentIOU miou
 	INNER JOIN cteIOUTran ciou
 		ON ciou.wRefNo = miou.wRefNo
-	INNER JOIN mAgentLevel AL
+	INNER JOIN dbo.mAgentLevel AL
 		ON miou.wAgentCodeIn = AL.wAgentCodeIn
 			AND AL.wLvlAgentCodeIn = @pAgentCodeIn
-			AND al.wExpireYearMth = ''
+			AND AL.wExpireYearMth = ''
 	INNER JOIN #tmpShowYear SY
 		ON SY.wYearMth = CONVERT(VARCHAR(4), DATEPART(yyyy, miou.wCurDateTime)) + RIGHT('00' + CONVERT(VARCHAR(2), DATEPART(mm, miou.wCurDateTime)), 2)
 	WHERE miou.wCheckOutDateTime IS NOT NULL
 	GROUP BY SY.wYearMth
+	HAVING SUM(CASE WHEN miou.wOverdue = 'Y' THEN 1 ELSE 0 END) > 0
 ---------------------------------------------------------------------
 
-    SELECT  wShowType ,
-            wYearMth ,
-            wValue ,
-            wAmountType
-    FROM    #FinalResult
-    ORDER BY wAmountType, wYearMth; 
+    SELECT wShowType
+		,wYearMth
+		,wValue
+		,wAmountType
+	FROM #FinalResult
+	ORDER BY wAmountType
+		,wYearMth;
 
     IF OBJECT_ID('tempdb..#tmpShowYear') IS NOT NULL
         DROP TABLE #tmpShowYear;
@@ -483,5 +594,7 @@ BEGIN
         DROP TABLE #FinalResult;
 
 END
+
+
 
 GO

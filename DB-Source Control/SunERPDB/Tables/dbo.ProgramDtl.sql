@@ -11,10 +11,7 @@ CREATE TABLE [dbo].[ProgramDtl]
 GO
 ALTER TABLE [dbo].[ProgramDtl] ADD CONSTRAINT [PK_ProgramDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [ProgramDtl_idx02] ON [dbo].[ProgramDtl] ([ProgramDtlName]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [ProgramDtl_idx02] ON [dbo].[ProgramDtl] ([ProgramDtlName]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [ProgramDtl_idx01] ON [dbo].[ProgramDtl] ([ProgramRID]) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'A - 進行中
-T - 取消', 'SCHEMA', N'dbo', 'TABLE', N'ProgramDtl', 'COLUMN', N'RecStatus'
+CREATE NONCLUSTERED INDEX [ProgramDtl_idx01] ON [dbo].[ProgramDtl] ([ProgramRID]) ON [OLTP_DFG]
 GO

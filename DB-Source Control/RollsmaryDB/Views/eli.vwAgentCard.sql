@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 
-CREATE VIEW [eli].[vwAgentCard]
+CREATE View [eli].[vwAgentCard]
 AS
 	SELECT
 		ac.RowID, ac.wCompNo, ac.wAgentCodeIn, ac.wMainCardCodeIn, ac.wCardCodeIn, ac.wCardNo, ac.wCName_First, ac.wCName_Last, 
@@ -29,8 +29,6 @@ AS
 		mLookup lu WITH (NOLOCK) ON lu.wType = 'CardType' AND lu.wCode = ac.wType
 	LEFT JOIN
 		mUsr u WITH (NOLOCK) ON ac.wUpdBy = u.RowID
-
-
 
 
 

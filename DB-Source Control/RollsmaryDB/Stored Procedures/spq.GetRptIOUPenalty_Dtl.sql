@@ -416,8 +416,8 @@ BEGIN
 		Insert into #sIOURtnCountList
 			Select er.wAgentCodeIn, er.wRefNo, count(*) as wRtnCount
 				From eIOUTran er
-					Left Join eIOUTran e on e.wTranType In ('IO','SO','CIO','PO') And er.wAgentCodeIn=e.wAgentCodeIn And er.wRefNo=e.wRefNo 
-				Where er.wTranType In ('IR','SR','CIR','PR') And convert(date, ISNULL(er.wCheckOutDateTime, er.wCurDateTime)) <= @sCutOffDate						
+					Left Join eIOUTran e on e.wTranType In ('IO','SO','CIO') And er.wAgentCodeIn=e.wAgentCodeIn And er.wRefNo=e.wRefNo 
+				Where er.wTranType In ('IR','SR','CIR') And convert(date, ISNULL(er.wCheckOutDateTime, er.wCurDateTime)) <= @sCutOffDate						
 						And DateAdd(d, e.wCreditDay, CONVERT(date, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) > @sStartDate
 				Group by er.wAgentCodeIn, er.wRefNo;
 			--Select wAgentCodeIn, wRefNo, count(*) as wRtnCount
@@ -498,7 +498,7 @@ BEGIN
 					Left Join mAgent m on m.wAgentCodeIn = e.wAgentCodeIn
 					Left Join #sLineGrpLst g on g.wLineGrp In (m.wLineGrp, m.wViewGrp)
 					Left Join #sIOURtnCountList rc on rc.wAgentCodeIn = e.wAgentCodeIn And rc.wRefNo = e.wRefNo
-				Where e.wTranType In ('IO','SO','CIO','PO') And (@pAgentCodeIn='' Or (@pAgentCodeIn!='' 
+				Where e.wTranType In ('IO','SO','CIO') And (@pAgentCodeIn='' Or (@pAgentCodeIn!='' 
 						And (CASE WHEN e.wAgentCodeInRoll is null Or e.wAgentCodeInRoll ='' THEN 
 							 e.wAgentCodeIn ELSE e.wAgentCodeInRoll END)=@pAgentCodeIn))
 					And e.wPenaltyRate >0 				

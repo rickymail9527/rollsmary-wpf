@@ -176,7 +176,7 @@ BEGIN
             '#FFFFFF' AS wText,
             '#50c1c9' AS wBG
      FROM dbo.eIOUTran AS eit WITH (NOLOCK)
-     WHERE eit.wTranType IN ( 'IO', 'CIO', 'SO','PO' )
+     WHERE eit.wTranType IN ( 'IO', 'CIO', 'SO' )
            AND eit.wAgentCodeIn = @sAgentCodeIn
      UNION
      SELECT MAX(esit.wCurDateTime) AS wDate,

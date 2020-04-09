@@ -17,11 +17,11 @@ CREATE TABLE [dbo].[eSettleTranPokerComm_TryRun]
 [wCurDateTime] [datetime2] NULL,
 [wUpdBy] [bigint] NULL,
 [wUpdDt] [datetime2] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [dbo].[eSettleTranPokerComm_TryRun] ADD CONSTRAINT [PK_eSettleTranPokerComm_TryRun] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSettleTranPokerComm_TryRun] ADD CONSTRAINT [PK_eSettleTranPokerComm_TryRun] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_SettleTranPokerComm_TryRun01] ON [dbo].[eSettleTranPokerComm_TryRun] ([wYearMth]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_SettleTranPokerComm_TryRun01] ON [dbo].[eSettleTranPokerComm_TryRun] ([wYearMth]) ON [OLTP_IFG]
 GO
-CREATE NONCLUSTERED INDEX [PI_SettleTranPokerComm_TryRun02] ON [dbo].[eSettleTranPokerComm_TryRun] ([wYearMth], [wAgentCodeIn], [wUpLvlAgentCodeIn]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_SettleTranPokerComm_TryRun02] ON [dbo].[eSettleTranPokerComm_TryRun] ([wYearMth], [wAgentCodeIn], [wUpLvlAgentCodeIn]) ON [OLTP_IFG]
 GO

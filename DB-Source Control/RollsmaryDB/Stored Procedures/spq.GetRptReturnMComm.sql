@@ -271,10 +271,10 @@ BEGIN
 									  AND ISNULL(rtn.wCheckOutDateTime, rtn.wCurDateTime) < symism.wEndDateTime
 									  AND symism.wYearMth = @sCurYearMth
 	   INNER JOIN cteAllIOU AS iou ON iou.wRefNo = rtn.wRefNo
-							    AND iou.wTranType IN ('IO', 'SO', 'CIO','PO')
+							    AND iou.wTranType IN ('IO', 'SO', 'CIO')
 	   INNER JOIN #sSettlePeriod AS symism2 ON ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) >= symism2.wStartDateTime
 									   AND ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) < symism2.wEndDateTime
-	   WHERE rtn.wTranType IN ('IR', 'SR', 'CIR','PR')
+	   WHERE rtn.wTranType IN ('IR', 'SR', 'CIR')
 		    AND iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		    AND rtn.wAmount <> 0
 	   UNION ALL
@@ -298,10 +298,10 @@ BEGIN
 									  AND ISNULL(rtn.wCheckOutDateTime, rtn.wCurDateTime) < symism.wEndDateTime
 									  AND symism.wYearMth = @sCurYearMth
 	   INNER JOIN cteAllSIOU AS iou ON iou.wRefNo = rtn.wRefNo
-								AND iou.wTranType IN ('IO', 'SO', 'CIO','PO')
+								AND iou.wTranType IN ('IO', 'SO', 'CIO')
 	   INNER JOIN #sSettlePeriod AS symism2 ON ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) >= symism2.wStartDateTime
 									   AND ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) < symism2.wEndDateTime
-	   WHERE rtn.wTranType IN ('IR', 'SR', 'CIR','PR')
+	   WHERE rtn.wTranType IN ('IR', 'SR', 'CIR')
 		    AND iou.wRollSource IN ('IOU', 'CIOU', 'CIO')
 		    AND rtn.wAmount <> 0
     ),
@@ -443,7 +443,6 @@ BEGIN
     IF OBJECT_ID('tempdb..#sAllRtnIOU') IS NOT NULL
 	   DROP TABLE #sAllRtnIOU;
 END;
-
 
 
 

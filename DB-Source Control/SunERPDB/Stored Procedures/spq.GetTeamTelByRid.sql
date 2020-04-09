@@ -35,7 +35,7 @@ BEGIN
 		   IsHoldable ,
 		   RecordState=''
 	FROM dbo.UsrSMSTel ust
-	WHERE ust.RefRID = @pTeamRid AND ust.RefTable = 'mTeam' AND ust.SMSGrp = ''
+	WHERE ust.RefRID = @pTeamRid
 
 END;
 

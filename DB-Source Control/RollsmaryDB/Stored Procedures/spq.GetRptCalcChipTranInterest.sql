@@ -174,5 +174,4 @@ END CATCH
 
 	IF OBJECT_ID('tempdb..#sAllChipTran') IS NOT NULL
 		DROP TABLE #sAllChipTran;
-
 GO

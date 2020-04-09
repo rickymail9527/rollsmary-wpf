@@ -20,17 +20,10 @@ BEGIN
 		Select RowID, wTranNo, wShowType from dbo.eRollTran WITH (nolock)
 	), cteAllRollTranDtl AS
 	(
-		Select vrtd.RowID, vrtd.wTranNo, ertdi.wIOURefNo from arch.vwRollTranDtl vrtd WITH (nolock)
-		LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=vrtd.RowID
+		Select RowID, wTranNo, wIOURefNo from arch.vwRollTranDtl WITH (nolock)
 		UNION ALL
-		Select rtd.RowID, rtd.wTranNo, ertdi.wIOURefNo  from dbo.eRollTranDtl rtd WITH (nolock)
-		LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID=rtd.RowID
-	), cteIOURefNoList
-	AS (
-		SELECT DISTINCT ertd.wTranNo,wIOURefNo
-		FROM cteAllRollTranDtl ertd WITH (nolock)
-		
-		), cteAllIOUTran AS (
+		Select RowID, wTranNo, wIOURefNo  from dbo.eRollTranDtl WITH (nolock)
+	), cteAllIOUTran AS (
 		SELECT RowID, wRefNo, wTranType FROM dbo.eIOUTran AS eit WITH (nolock)
 		UNION ALL
 		SELECT RowID, wRefNo, wTranType FROM arch.vwIOUTran AS vit WITH (nolock)
@@ -45,7 +38,7 @@ BEGIN
     FROM
     	cteAllIOUTran iou
     INNER JOIN
-    	cteIOURefNoList rtd WITH (NOLOCK) ON iou.wRefNo = rtd.wIOURefNo
+    	cteAllRollTranDtl rtd WITH (NOLOCK) ON iou.wRefNo = rtd.wIOURefNo
     INNER JOIN
     	cteAllIOUBonus iouB ON rtd.wTranNo = ioub.wRollTranNo
     INNER JOIN
@@ -55,7 +48,7 @@ BEGIN
     WHERE
     	iou.wRefNo = @pRefNo
     AND
-    	iou.wTranType IN ('SO','IO','CIO','PO')
+    	iou.wTranType IN ('SO','IO','CIO')
     AND
     	iouB.wStatus IN ('H','I','C')
 	AND 
@@ -63,10 +56,6 @@ BEGIN
     GROUP BY
     	a.wAgentCodeIn, a.wAgentCode, a.wCName, a.wLineGrp, a.wAgentCode_Old
 END
-
-
-
-
 
 
 GO

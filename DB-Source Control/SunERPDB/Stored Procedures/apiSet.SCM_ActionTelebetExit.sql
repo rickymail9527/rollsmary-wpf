@@ -6,10 +6,6 @@ CREATE PROCEDURE [apiSet].[SCM_ActionTelebetExit]
 /*
 版面: API 離場  SP
 2019-04-28 電投每日上落數PitTranRoll WinLoss改爲只算當日的(原本是算Total的), 從TelebetGameHist取當日的
-2019-07-18 新SCM系統不会再發給SUNCITY了
-2019-07-19 17:24 新SCM系統要用33的CompNo為default
-2019-07-26 新SCM需要發給UE PEOPLE
-2020-02-24 OP#29655,場面里電投客人如果有小費，在離檯備註要顯示小費
 */
 	@pAdmissionID BIGINT,
 	@pRefRID BIGINT,
@@ -57,11 +53,6 @@ BEGIN
 		PitDate DATE,
 		PitYearMth VARCHAR(6)
 	)
-		
-	IF (@pMainCompNo = 10)
-	BEGIN
-		SET @pMainCompNo = 30
-	END
 
 	--------------------------------------------------------------------------------------
 	SET @sBeginTranCount = @@trancount;
@@ -201,15 +192,9 @@ BEGIN
 					@vXMLSetTelebetTran NVARCHAR(MAX) = '',
 					@vTelebetTranDtlRid BIGINT;
 
-				--2019-07-19 17:24 新SCM系統要用33的CompNo為default
-				--SET @vXMLSetTelebetTran = CONCAT(N'<DataSet>
-				--	  <Record AdmissionID="', @pAdmissionID , '" ZoneCD="SOL11" RefRID="', @pRefRID ,'" />
-				--	</DataSet>');
-
 				SET @vXMLSetTelebetTran = CONCAT(N'<DataSet>
-					  <Record AdmissionID="', @pAdmissionID , '" ZoneCD="SOL6" RefRID="', @pRefRID ,'" />
+					  <Record AdmissionID="', @pAdmissionID , '" ZoneCD="SOL11" RefRID="', @pRefRID ,'" />
 					</DataSet>');
-
 				EXEC spa.SetProcessTelebetTran @pMainCompNo = @pMainCompNo,                     -- int
 											   @pActionType = 'PLAY_EXIT',                      -- varchar(20)
 											   @pXML = @vXMLSetTelebetTran,                     -- xml
@@ -336,8 +321,7 @@ BEGIN
 						CapitalAmt NUMERIC(18,4) DEFAULT 0, 
 						CapitalCAmt NUMERIC(18,4) DEFAULT 0,
 						CapitalMAmt NUMERIC(18,4) DEFAULT 0, 
-						CapitalWCAmt NUMERIC(18,4) DEFAULT 0,
-						Tips NUMERIC(18,4) DEFAULT 0
+						CapitalWCAmt NUMERIC(18,4) DEFAULT 0
 					) 
 
 					;WITH cteGameHistSum AS (
@@ -346,13 +330,12 @@ BEGIN
 							WinLossAmt = SUM(CASE WHEN tgh.TranTypeCd IN ('BH') THEN tgh.WinlossAmt ELSE 0 END),
 							FundInCAmt = SUM(CASE WHEN tgh.TranTypeCd IN ('MFI', 'TFI') THEN ttd.AmountC ELSE 0 END),
 							FundInMAmt = SUM(CASE WHEN tgh.TranTypeCd IN ('MFI', 'TFI') THEN ttd.Amount - ttd.AmountC ELSE 0 END),
-							FundOutAmt = -1 * SUM(CASE WHEN tgh.TranTypeCd IN ('MFO', 'TFO') THEN tgh.CashChipAmt + tgh.NNChipAmt ELSE 0 END),
-							Tips = -1 * ISNULL(SUM(CASE WHEN tgh.TranTypeCd = 'PT' THEN tgh.CashChipAmt + tgh.NNChipAmt ELSE 0 END), 0)
+							FundOutAmt = -1 * SUM(CASE WHEN tgh.TranTypeCd IN ('MFO', 'TFO') THEN tgh.CashChipAmt + tgh.NNChipAmt ELSE 0 END)
 						FROM dbo.TelebetGameHist tgh
 						LEFT JOIN dbo.TelebetTranDtl ttd ON tgh.FundInRID = ttd.RowID
 						WHERE tgh.AdmissionID = @pAdmissionID AND 
 							  tgh.RecStatus = 'A' AND
-							  tgh.TranTypeCd IN ('MFI','MFO', 'TFI', 'TFO', 'BH', 'PT') 
+							  tgh.TranTypeCd IN ('MFI','MFO', 'TFI', 'TFO', 'BH') 
 						GROUP BY tgh.AdmissionID
 					)
 					INSERT INTO @sTelebetGameHistAmt
@@ -361,15 +344,13 @@ BEGIN
 					    CapitalAmt,
 					    CapitalCAmt,
 					    CapitalMAmt,
-					    CapitalWCAmt,
-						Tips
+					    CapitalWCAmt
 					)
 					SELECT cghs.AdmissionID,
 						   ISNULL(cghs.FundInCAmt, 0) + ISNULL(cghs.FundInMAmt, 0),
 						   ISNULL(cghs.FundInCAmt, 0),
 						   ISNULL(cghs.FundInMAmt, 0),
-						   ISNULL(cghs.WinLossAmt, 0) - ISNULL(cghs.FundOutAmt, 0) - ISNULL(cghs.Tips,0), --其實電投是不會有MFO和TFO的
-						   ISNULL(cghs.Tips,0)
+						   ISNULL(cghs.WinLossAmt, 0) - ISNULL(cghs.FundOutAmt, 0)
 					FROM cteGameHistSum cghs
 
 					-------------------------------------------------------
@@ -455,11 +436,7 @@ BEGIN
 								UNION ALL
 								SELECT  RowID = 0, wCustWinLossTranRID = @vCustWinlossTranRID, wRemarkType = 'LEAVE', wAction = 'D', wAmt = stgha.CapitalWCAmt / 10000.0, wAmtType = 'WC', wTempIndex = 3, wUpdDt = @sUpdDt, wDate = @sPitDate, wIsAddCapital = 'N', wInputType = 'SCM',RecordState = 'I' 
 								FROM @sTelebetGameHistAmt stgha	
-								WHERE stgha.CapitalWCAmt > 0
-								UNION ALL
-								SELECT  RowID = 0, wCustWinLossTranRID = @vCustWinlossTranRID, wRemarkType = 'LEAVE', wAction = 'TIP', wAmt = stgha.Tips / 10000.0, wAmtType = 'NIL', wTempIndex = 4, wUpdDt = @sUpdDt, wDate = @sPitDate, wIsAddCapital = 'N', wInputType = 'SCM',RecordState = 'I' 
-								FROM @sTelebetGameHistAmt stgha	
-								WHERE stgha.Tips > 0 ) td FOR XML RAW ('Record'), ROOT ('DataSet'));
+								WHERE stgha.CapitalWCAmt > 0 ) td FOR XML RAW ('Record'), ROOT ('DataSet'));
 
 								EXEC [Rollsmary].[spa].[SetCustWinLossRemark] @pXML = @vCustWinlossRemarkXML, 
 																@pMainCompNo = @pMainCompNo, 
@@ -517,7 +494,7 @@ BEGIN
 							BEGIN
 								RAISERROR(@pErrMsg, 11, 1);
 							END
-							
+
 							--電投數據追蹤(開場/離場/加彩) SMS
 							SET @sSpParam = '@pCustWinLossTranRID=''' + CONVERT(VARCHAR(20), @vCustWinlossTranRID) + ''''
 								+ ', @pLocation=''' + @vLocation  + ''''
@@ -572,7 +549,6 @@ BEGIN
 						FROM dbo.PitTran pt 
 						INNER JOIN dbo.PitShift ps ON ps.CageCodeIn = pt.CageCodeIn AND ps.EndDT = dbo.fnShiftCurrEndDT()
 						WHERE pt.RowID = @vPitTranRID
-						AND pt.RecStatus <> 'D'
 
 						-- 2019-04-28 電投每日上落數PitTranRoll WinLoss改爲只算當日的(原本是算Total的), 從TelebetGameHist取當日的
 						--因爲PitTranRoll的@sPitDate會重新從PitTran取, 所以再Copy一份
@@ -587,7 +563,7 @@ BEGIN
 						
 						IF @vPitTranRID > 0
 						BEGIN
-							IF NOT EXISTS(SELECT 1 FROM dbo.PitTranCapital ptc WHERE ptc.PitTranRID = @vPitTranRID AND ptc.RecType = 'LEAVE' AND ptc.RecStatus = 'A')
+							IF NOT EXISTS(SELECT 1 FROM dbo.PitTranCapital ptc WHERE ptc.PitTranRID = @vPitTranRID AND ptc.RecType = 'LEAVE')
 							BEGIN
 								--insert 離場備註
 								SET @vPitTranCapitalXML = (
@@ -650,27 +626,7 @@ BEGIN
 												NULL AS VoidDT,
 												'I' AS RecordState
 										FROM @sTelebetGameHistAmt stgha
-										WHERE stgha.CapitalWCAmt > 0
-										UNION ALL
-										SELECT 0 AS RowID,
-												@vPitTranRID AS PitTranRID,
-												4 AS TempIndex,
-												@sPitDate AS PitDate,
-												'LEAVE' AS RecType,
-												'TIP' AS LeaveAction,
-												stgha.Tips AS Amt,
-												'NIL' AS AmtType,
-												'N' AS IsAddCapital,
-												'A' AS RecStatus,
-												'' AS UUID,
-												@sUpdBy AS UpdBy,
-												@sUpdDt  AS UpdDT,
-												'' AS VoidUUID,
-												0 AS VoidBy,
-												NULL AS VoidDT,
-												'I' AS RecordState
-										FROM @sTelebetGameHistAmt stgha
-										WHERE stgha.Tips > 0  
+										WHERE stgha.CapitalWCAmt > 0 
 									) vspxc
 									FOR XML RAW ('Record'), ROOT ('DataSet')
 								);
@@ -1340,5 +1296,4 @@ BEGIN
             THROW; 
 	END CATCH
 END
-
 GO

@@ -4,7 +4,7 @@ CREATE TABLE [dbo].[PokerProvisionalAgent]
 [AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [PokerBetLimitRID] [bigint] NOT NULL,
 [ProvisionalDate] [date] NOT NULL,
-[PokerGameType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[GameType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL,

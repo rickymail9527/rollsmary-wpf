@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [test].[GetIOUBonusWorkList] (
-	-- exec [test].[GetIOUBonusWorkList] '','I',3,null, 'NORMAL', null,null,1,999
+	-- exec [spq].[GetIOUBonusWorkList] '','',3,null,null, 'F151299', null,1,99999
 	@pLineGrp NVARCHAR(10),
 	@pStatus VARCHAR(2),
 	@pNormalMDay INT = 3,
@@ -118,16 +118,13 @@ PRINT '#01:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 
 	SELECT @sLastSettleYearMth = MAX(wYearMth)
 	FROM eSettleTran;
-	PRINT @sLastSettleYearMth;
 
 	SELECT @sTodayAccountDate = MAX(wDate)
 	FROM eCompShift
 	WHERE wComplete = 0;
-	PRINT @sTodayAccountDate;
 
 	SET @sFromAccountYearMonth = CAST(YEAR(DATEADD(MONTH, - 3, @sTodayAccountDate)) AS VARCHAR(4)) + dbo.
 		fnFillZero(MONTH(DATEADD(MONTH, - 3, @sTodayAccountDate)), 2);
-	PRINT @sFromAccountYearMonth;
 
 	--SELECT @sLastSettleYearMth, @sTodayAccountDate
 PRINT '#02:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
@@ -149,11 +146,6 @@ PRINT '#02:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		eIOUBonus - Status 'A'[未處理]
 	*/
 
-	;WITH cteAllIOUBonus AS (
-		SELECT wRollTranNo, wStatus FROM dbo.eIOUBonus AS eib
-		UNION ALL
-		SELECT wRollTranNo, wStatus FROM arch.vwIOUBonus AS vib
-	)
 	INSERT INTO #sRollingRowId
 	SELECT rt.RowId,
 		rt.wTranNo,
@@ -185,7 +177,7 @@ PRINT '#02:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 				)
 			)
 		AND rtd.wYear + rtd.wMonth >= @sFromAccountYearMonth
-		AND ISNULL(rt.wShowType, '') IN ('', 'BX','E')
+		AND ISNULL(rt.wShowType, '') IN ('', 'BX')
 	GROUP BY rt.RowId, 
 		rt.wTranNo,
 		rt.wAgentCodeIn
@@ -195,7 +187,7 @@ PRINT '#02:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	SELECT rt.RowId,
 		rt.wTranNo,
 		rt.wAgentCodeIn
-	FROM cteAllIOUBonus AS iouB
+	FROM dbo.eIOUBonus AS iouB
 	INNER JOIN dbo.eRollTran AS rt WITH (NOLOCK)
 		ON iouB.wRollTranNo = rt.RowID
 	WHERE 
@@ -203,10 +195,10 @@ PRINT '#02:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		 OR ISNULL(iouB.wStatus, 'A') = @pStatus
 		 )			
 		AND iouB.wStatus != 'A'
-		AND ISNULL(rt.wShowType, '') IN ('', 'BX','E');
+		AND ISNULL(rt.wShowType, '') IN ('', 'BX');
 
 	---
-	Select * from #sRollingRowId
+	--Select * from #sRollingRowId
 	--goto exitsp
 PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 	-- --------------------------------------------------------------------------------
@@ -220,38 +212,20 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		ON x.wTranNo = rtd.wTranNo
 
 	------
-	;WITH cteAllIOUBonus AS (
-		  SELECT
-			 wRollTranNo, wDiffAmt, wHoldAgentCodeIn, wHoldDatetime, wCompleteDatetime, wCompleteYear, wCompleteMonth, wStatus, wPartialPercentage, wShareRolling,
-			 wIOURolling, wCIOURolling, wUpdBy, wUpdDt, wMIOURolling
-		  FROM dbo.eIOUBonus AS eib
-		  UNION ALL
-		  SELECT
-			 wRollTranNo, wDiffAmt, wHoldAgentCodeIn, wHoldDatetime, wCompleteDatetime, wCompleteYear, wCompleteMonth, wStatus, wPartialPercentage, wShareRolling,
-			 wIOURolling, wCIOURolling, wUpdBy, wUpdDt, wMIOURolling
-		  FROM arch.vwIOUBonus AS vib
-	), cteAllChipTran AS (
-		SELECT RowID, wIOURefNo, wType, wStatus, wTranType FROM dbo.eChipTran AS ect WITH (nolock)
-		UNION ALL
-		SELECT RowID, wIOURefNo, wType, wStatus, wTranType FROM arch.vwChipTran AS vct WITH (nolock) 
-	), cteAllIOUTran AS (
-		  SELECT RowID, wAmount, wTotSetAmt, wRefNo, wTranType FROM dbo.eIOUTran AS eit WITH (NOLOCK)
-		  UNION ALL
-		  SELECT RowID, wAmount, wTotSetAmt, wRefNo, wTranType FROM arch.vwIOUTran AS vit WITH (NOLOCK)
-	), cteRollIOU
+	;WITH cteRollIOU
 	AS (
 		SELECT rtd.wTranNo,
-			SUM(iou.wAmount) AS wAmount,
-			SUM(iou.wTotSetAmt) AS wTotSetAmt,
-			SUM(iou.wAmount - iou.wTotSetAmt) AS wOutstanding,
+			SUM(wAmount) AS wAmount,
+			SUM(wTotSetAmt) AS wTotSetAmt,
+			SUM(wAmount - wTotSetAmt) AS wOutstanding,
 			SUM(ct.wCnt) AS wChipTranICnt
 		FROM #sRollTranDtl rtd
-		INNER JOIN cteAllIOUTran iou
+		INNER JOIN dbo.eIOUTran iou WITH (NOLOCK)
 			ON rtd.wIOURefNo = iou.wRefNo
 		LEFT OUTER JOIN (
 			SELECT wIOURefNo,
 				COUNT(*) AS wCnt
-			FROM cteAllChipTran
+			FROM eChipTran
 			WHERE wType = 'I'
 				AND wStatus = 'O'
 				AND wTranType = 'CS'
@@ -270,12 +244,7 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		FROM #sRollTranDtl rtd
 		GROUP BY rtd.wTranNo,
 			rtd.wIOURefNo
-	),
-     cteAllRollTranDtlRatio AS (
-		SELECT wRollTypeCode, wReferRID, wRollRatio FROM dbo.eRollTranDtlRatio AS ertdr WITH (NOLOCK)
-		UNION ALL
-		SELECT wRollTypeCode, wReferRID, wRollRatio FROM arch.vwRollTranDtlRatio AS vrtdr WITH (NOLOCK)
-	),
+		),
 	cteRoll
 	AS (
 		SELECT rtd.wTranNo,
@@ -285,7 +254,7 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 			SUM(CASE WHEN rtdr.wRollTypeCode = 'CI' THEN rtdr.wRollRatio ELSE 0 END) AS wRollCI,
 			SUM(CASE WHEN rtdr.wRollTypeCode = 'MI' THEN rtdr.wRollRatio ELSE 0 END) AS wRollMI
 		FROM #sRollTranDtl rtd
-		INNER JOIN cteAllRollTranDtlRatio rtdr
+		INNER JOIN dbo.eRollTranDtlRatio rtdr WITH (NOLOCK)
 			ON rtd.RowID = rtdr.wReferRID
 		-- Adjust to C should not included 
 		WHERE rtd.wShift != 4
@@ -364,7 +333,7 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		ON rt.wPeriodCodeIn = sp.wPeriodCodeIn
 	LEFT OUTER JOIN cteRoll rtr
 		ON rt.wTranNo = rtr.wTranNo
-	LEFT OUTER JOIN cteAllIOUBonus ioub
+	LEFT OUTER JOIN dbo.eIOUBonus ioub
 		ON ioub.wRollTranNo = rt.wTranNo
 	LEFT OUTER JOIN dbo.mUsr u WITH (NOLOCK)
 		ON ioub.wUpdBy = u.RowID
@@ -389,7 +358,7 @@ PRINT '#03:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 			OR (ISNULL(rtr.wRollS, 0) + ISNULL(rtr.wRollI, 0) + ISNULL(rtr.wRollCI, 0) >= 25000000
 				)
 			)
-		AND ISNULL(rt.wShowType, '') IN ('', 'BX', 'E')
+		AND ISNULL(rt.wShowType, '') IN ('', 'BX')
 		AND (
 			rt.wAgentCodeIn = @pAgentCodeIn
 			OR ISNULL(@pAgentCodeIn, '') = ''
@@ -439,35 +408,6 @@ PRINT '#04:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		--UNION ALL
 
 		--SELECT @sFromAccountYearMonth
-	),
-	cteAllSettleItemSet AS (
-		 SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wPlayType, wChipCode, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
-				wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, 
-				wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
-				wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, wCompCommRate, 
-				wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, 
-				wCommRate08, wCommRate09, wCommRate10, 
-				wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, 
-				wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, 
-				wDrinkRate08, wDrinkRate09, wDrinkRate10, 
-				wIntroDrinkRate01, wIntroDrinkRate02,
-				wLineGrp, wStatus, wEffectYearMth, wExpireYearMth, wCageCodeIn,
-				wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10
-		 FROM dbo.eSettleItemSet AS esis
-		 UNION ALL
-		 SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wPlayType, wChipCode, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
-				wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, 
-				wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
-				wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, wCompCommRate, 
-				wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, 
-				wCommRate08, wCommRate09, wCommRate10, 
-				wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, 
-				wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, 
-				wDrinkRate08, wDrinkRate09, wDrinkRate10, 
-				wIntroDrinkRate01, wIntroDrinkRate02,
-				wLineGrp, wStatus, wEffectYearMth, wExpireYearMth, wCageCodeIn,
-				wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10
-		 FROM arch.vwSettleItemSet AS vsis
 	)
 	SELECT wAgentCodeIn,
 		wCompNo,
@@ -536,7 +476,7 @@ PRINT '#04:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 				wIntroCommRate01 + s.wIntroCommRate02
 				) AS wCommRate_T
 		FROM cteYearMthLst a
-		INNER JOIN cteAllSettleItemSet s
+		INNER JOIN eSettleItemSet s
 			ON s.wEffectYearMth <= a.wYearMth
 				AND (
 					s.wExpireYearMth = ''
@@ -860,5 +800,4 @@ exitsp:
 		DROP TABLE #sSettleRateList
 
 END
-
 GO

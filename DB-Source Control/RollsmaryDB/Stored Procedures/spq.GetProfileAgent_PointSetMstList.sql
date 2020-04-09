@@ -53,20 +53,21 @@ BEGIN
 			'mac001',
             0,            -- wCompNo - int
             '10000000',           -- wCageCodeIn - varchar(14)
-            N'永利1',          -- wCageName - nvarchar(30)
+            N'韓國仁川',          -- wCageName - nvarchar(30)
             'SHARE',           -- wType - varchar(10)
-            10,            -- wPointPeriod - int
-            N'',          -- wUpdByCName - nvarchar(30)
-            SYSDATETIME() -- wUpdDt - datetime2
+            1,            -- wPointPeriod - int
+            N'admin',          -- wUpdByCName - nvarchar(30)
+            '2018-10-30 13:07:51.8992718' -- wUpdDt - datetime2
        ),
-		( @pRegionGrp,           -- wRegionGrp - varchar(15)
+	
+		   ( @pRegionGrp,           -- wRegionGrp - varchar(15)
 				'mac001',
 				0,            -- wCompNo - int
 				'10000000',           -- wCageCodeIn - varchar(14)
 				N'永利1',          -- wCageName - nvarchar(30)
 				'NOSHARE',           -- wType - varchar(10)
-				10,            -- wPointPeriod - int
-				N'',          -- wUpdByCName - nvarchar(30)
+				999,            -- wPointPeriod - int
+				N'admin',          -- wUpdByCName - nvarchar(30)
 				SYSDATETIME() -- wUpdDt - datetime2
 		   ),
 		   ( @pRegionGrp,           -- wRegionGrp - varchar(15)
@@ -74,10 +75,10 @@ BEGIN
 				0,            -- wCompNo - int
 				'10000000',           -- wCageCodeIn - varchar(14)
 				N'新葡京',          -- wCageName - nvarchar(30)
-				'',           -- wType - varchar(10)
-				20,            -- wPointPeriod - int
-				N'',          -- wUpdByCName - nvarchar(30)
-				SYSDATETIME() -- wUpdDt - datetime2
+				'SHARE',           -- wType - varchar(10)
+				2,            -- wPointPeriod - int
+				N'admin',          -- wUpdByCName - nvarchar(30)
+				'2018-10-29 13:07:51.8992718' -- wUpdDt - datetime2
 		   )
 
 

@@ -5,7 +5,6 @@ GO
 CREATE PROCEDURE [apiSet].[SCM_ActionEasybetFundInAssignPoint]
 /*
 	版面: API
-	2019-07-19 新SCM系統要用33的CompNo為default
 */
 (
 	@pRowID								BIGINT,
@@ -171,17 +170,13 @@ BEGIN
 	DECLARE
 		@sCurDateTime			DATETIME2(7)= dbo.fnUTC8Now(),
 		@sXMLStr				XML,
-		--@sDefaultCompNo			INT = 34, --新SCM用33的
-		@sDefaultCompNo			INT = 33, 
-		--@sDefaultCageCodeIn		VARCHAR(14) = '3400000001', --新SCM用33的
-		@sDefaultCageCodeIn		VARCHAR(14) = '3300000001',
+		@sDefaultCompNo			INT = 34,
+		@sDefaultCageCodeIn		VARCHAR(14) = '3400000001',
 		@sCageDate				DATE,
 		@sCageShift				CHAR(1),
-		--@sDefaultZoneCD			VARCHAR(5) = 'SOL11',
-		@sDefaultZoneCD			VARCHAR(5) = 'SOL6', --新SCM用33的
+		@sDefaultZoneCD			VARCHAR(5) = 'SOL11',
 		@sBeginTranCount		INT = 0,
-		--@sUUID					VARCHAR(30) = RollsMary.dbo.fnGetGuid(34,'TBW'), --新SCM用33的
-		@sUUID					VARCHAR(30) = RollsMary.dbo.fnGetGuid(33,'TBW'),
+		@sUUID					VARCHAR(30) = RollsMary.dbo.fnGetGuid(34,'TBW'),
 		@sSysUsrRID				BIGINT = 1000000000;
 		
 	SELECT 

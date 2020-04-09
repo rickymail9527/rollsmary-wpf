@@ -8,7 +8,6 @@ CREATE  PROCEDURE [spa].[SetCustWinLossTranLog]
 		版面： 場面管理->客人; 場面平面圖->客人
 		備註 : Task #35630 場面客人 日誌log
 		
-		--2019-12-03 fixed Ambiguous column name 'wStep'
 	*/
 	
 	@pXML		    XML,
@@ -83,10 +82,10 @@ BEGIN
 			--END
 			IF (SELECT  COUNT(1) FROM dbo.eCustWinLossTranLog cwl
 					INNER JOIN #sDataSet_CustWinLossTranLog tcwl ON cwl.wCustWinLossTranRID = tcwl.wCustWinLossTranRID) > 0 BEGIN
-				SELECT  TOP 1   @sStep = ISNULL(cwl.wStep,1) + 1 
+				SELECT  TOP 1   @sStep = ISNULL(wStep,1) + 1 
 				FROM dbo.eCustWinLossTranLog cwl
 				INNER JOIN #sDataSet_CustWinLossTranLog tcwl ON cwl.wCustWinLossTranRID = tcwl.wCustWinLossTranRID
-				ORDER BY cwl.wStep DESC
+				ORDER BY wStep DESC
 			END
 			 		
 			-- Set RowID by Sequence
@@ -247,8 +246,6 @@ BEGIN
 	
 	EXEC sp_xml_removedocument @sDocHandle
 END
-
-
 
 
 

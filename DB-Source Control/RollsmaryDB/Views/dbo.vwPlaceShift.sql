@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE VIEW [dbo].[vwPlaceShift]
+CREATE View [dbo].[vwPlaceShift]
 AS
 select s.RowID, s.wCompNo, s.wCageCodeIn, s.wDate, s.wEndDateTime, wComplete, s.wUpdBy, s.wUpdDt,
 	sp.wPeriodCodeIn, sp.wYear, sp.wMonth, sp.wPeriod, 
@@ -14,8 +14,6 @@ select s.RowID, s.wCompNo, s.wCageCodeIn, s.wDate, s.wEndDateTime, wComplete, s.
 	Left Join mCage cg on cg.wCompNo=s.wCompNo and cg.wCageCodeIn=s.wCageCodeIn
 	Left Join mUsr p on p.RowId = s.wUpdBy 
 	Left Join mSettlePeriod sp on sp.wCompNo = s.wCompNo and s.wDate between wStartDate And wEndDate
-
-
 
 
 GO

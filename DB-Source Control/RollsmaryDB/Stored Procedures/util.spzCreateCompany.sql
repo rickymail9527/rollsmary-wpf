@@ -500,8 +500,8 @@ BEGIN
 			/***** mSysTable ****/
 			PRINT 'mSysTable'
 			Insert into dbo.mSysTable 
-					(wItemCode, wDesc, wValue, wType, wCompNo, wLocationGrp, wIsEditByUser)
-				Select wItemCode, wDesc, wValue, wType, @pCreateCompNo, wLocationGrp, wIsEditByUser
+					(wItemCode, wDesc, wValue, wType, wCompNo)
+				Select wItemCode, wDesc, wValue, wType, @pCreateCompNo
 					From dbo.mSysTable 
 					Where wCompNo=@pSourceCompNo
 

@@ -110,5 +110,3 @@ END
 GO
 ALTER TABLE [dbo].[TelebetWalletBal] ADD CONSTRAINT [PK_TelebetWalletBal] PRIMARY KEY CLUSTERED  ([AgentCodeIn], [CompNo], [CageCodeIn], [CurrCode], [Ratio], [ActionType], [StoreType]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'ms_description', N'電投錢包結餘', 'SCHEMA', N'dbo', 'TABLE', N'TelebetWalletBal', NULL, NULL
-GO

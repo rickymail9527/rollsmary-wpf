@@ -4,9 +4,8 @@ SET ANSI_NULLS ON
 GO
 CREATE FUNCTION [dbo].[fnGetAllFieldNameInTable] 
 (
-/*2019-07-24 14:31:50 NUMERIC/DECIMAL--NUMERIC/DECIMAL(18,4)
+/*
  select  [dbo].[fnGetAllFieldNameInTable] ('AgentProfileExt','','Y','N','N','','N')
-  select  [dbo].[fnGetAllFieldNameInTable] ('AgentProfileCreditSet','','Y','N','N','','N')
 */
 	@pTableName AS			VARCHAR(100),
     @pTableAlias AS			VARCHAR(100),
@@ -32,10 +31,7 @@ BEGIN
             CASE WHEN @pDeclareLocalVar = 'Y' THEN '@' ELSE '' END + 
             COLUMN_NAME + 
             CASE WHEN @pWithDataType = 'Y' 
-				THEN space(1) + UPPER(DATA_TYPE) + 
-				CASE WHEN UPPER(DATA_TYPE) = 'DATETIME2' THEN ISNULL('(' + CAST(DATETIME_PRECISION AS VARCHAR(50)) + ')','') 
-				     WHEN UPPER(DATA_TYPE) IN('DECIMAL','NUMERIC') THEN ISNULL('(' + CONCAT(NUMERIC_PRECISION,',',NUMERIC_SCALE) + ')','') 
-				ELSE ISNULL('(' + CAST(CHARACTER_MAXIMUM_LENGTH AS VARCHAR(50)) + ')','') END
+				THEN space(1) + UPPER(DATA_TYPE) + CASE WHEN UPPER(DATA_TYPE) = 'DATETIME2' THEN ISNULL('(' + CAST(DATETIME_PRECISION AS VARCHAR(50)) + ')','') ELSE ISNULL('(' + CAST(CHARACTER_MAXIMUM_LENGTH AS VARCHAR(50)) + ')','') END
             	-- THEN CHAR(9) + UPPER(DATA_TYPE) + ISNULL('(' + CAST(CHARACTER_MAXIMUM_LENGTH AS VARCHAR(50)) + ')','') 
                 ELSE '' END + 
             CASE WHEN @pForUpdate = 'Y'
@@ -43,10 +39,7 @@ BEGIN
                 ELSE ''
             END +
 			CASE WHEN @pForXMLInsert = 'Y'
-				THEN CHAR(9) + ' = T.tmp.value(''@' + COLUMN_NAME + ''', ''' + UPPER(DATA_TYPE) + 
-				CASE WHEN UPPER(DATA_TYPE) = 'DATETIME2' THEN ISNULL('(' + CAST(DATETIME_PRECISION AS VARCHAR(50)) + ')','') 
-				     WHEN UPPER(DATA_TYPE) IN('DECIMAL','NUMERIC') THEN ISNULL('(' + CONCAT(NUMERIC_PRECISION,',',NUMERIC_SCALE) + ')','') 
-				ELSE ISNULL('(' + CAST(CHARACTER_MAXIMUM_LENGTH AS VARCHAR(50)) + ')','') END + ''')'
+				THEN CHAR(9) + ' = T.tmp.value(''@' + COLUMN_NAME + ''', ''' + UPPER(DATA_TYPE) + CASE WHEN UPPER(DATA_TYPE) = 'DATETIME2' THEN ISNULL('(' + CAST(DATETIME_PRECISION AS VARCHAR(50)) + ')','') ELSE ISNULL('(' + CAST(CHARACTER_MAXIMUM_LENGTH AS VARCHAR(50)) + ')','') END + ''')'
 				ELSE ''
             END
     FROM   

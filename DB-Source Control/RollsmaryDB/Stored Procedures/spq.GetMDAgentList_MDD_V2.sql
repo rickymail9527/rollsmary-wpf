@@ -119,8 +119,8 @@ AS
 	*/
 
 	--NEW DBML FOR REPORT
-	
-/*	DECLARE @rtn TABLE
+	/*
+	DECLARE @rtn TABLE
 	(
 		wPhoto                     VARBINARY(MAX),
 		wPhotoGuid                 VARCHAR(30),
@@ -211,8 +211,6 @@ AS
 		wCurrTtlRolling_NonMac     NUMERIC(22, 4),
 		wRolling_OP                NUMERIC(22, 4),
 		wCurrTtlRolling_CNY        NUMERIC(22, 4),
-		wCurrTtlRollingProgram     NUMERIC(22, 4),
-        wCurrTtlWinLossProgram     NUMERIC(22, 4),
 		wCurrTtlRolling_M          NUMERIC(22, 4),
 		wCurrTtlRolling_C          NUMERIC(22, 4),
 		wCreditRollingRatio        NUMERIC(12, 6),
@@ -3239,4 +3237,6 @@ AS
 
 
 
+GO
+GRANT EXECUTE ON  [spq].[GetMDAgentList_MDD_V2] TO [ITUserSU]
 GO

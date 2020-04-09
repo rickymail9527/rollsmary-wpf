@@ -111,23 +111,13 @@ BEGIN
 		SET @sNewAgentCode_Display = REPLACE(REPLACE(@sAgentCode_DisplayFormat, '<wShareGrp>', @sShareGrp), '<wAgentCode>', @sNewAgentCode);
 		-------------
 		-- check New AgentCode Exist or Not
-		IF EXISTS(SELECT 1 FROM mAgent WHERE (wAgentCode=@sNewAgentCode_Src OR wAgentCode_Old=@sNewAgentCode_Src OR wAgentCode_Src=@sNewAgentCode_Src)) BEGIN
-			SELECT * 
+		IF (SELECT COUNT(*) FROM mAgent WHERE (wAgentCode=@sNewAgentCode_Src OR wAgentCode_Old=@sNewAgentCode_Src OR wAgentCode_Src=@sNewAgentCode_Src) And wStatus!='T') > 0 BEGIN
+			SELECT wStatus, * 
 			FROM mAgent 
 			WHERE (wAgentCode=@sNewAgentCode_Src OR wAgentCode_Old=@sNewAgentCode_Src OR wAgentCode_Src=@sNewAgentCode_Src)
 			---
 			SET @pRtnCode = 3
 			SET @pErrMessage = 'New Agent Existed'
-			RAISERROR (@pErrMessage, 11, 1)
-		END
-
-		IF EXISTS(SELECT 1 FROM dbo.mAgentCategory ac WHERE ac.wValue=@sNewAgentCode_Old AND ac.wType = 'RESERVED_ACC_NO' AND (ac.wYearMth = '' OR ac.wYearMth >= FORMAT(dbo.fnUTC8Now(), 'yyyyMM'))) BEGIN
-			SELECT * 
-			FROM dbo.mAgentCategory ac
-			WHERE ac.wValue=@sNewAgentCode_Old AND ac.wType = 'RESERVED_ACC_NO' AND (ac.wYearMth = '' OR ac.wYearMth >= FORMAT(dbo.fnUTC8Now(), 'yyyyMM'))
-			---
-			SET @pRtnCode = 3
-			SET @pErrMessage = 'New Agent Code exsits on mAgentCategory.wType = ''RESERVED_ACC_NO''';
 			RAISERROR (@pErrMessage, 11, 1)
 		END
 		-------------
@@ -208,29 +198,6 @@ BEGIN
 			ORDER BY a.wType, a.wAgentCodeIn
 		END 
 		ELSE BEGIN
-			/* --- AgentCode should not be reused --- */
-			DECLARE @vXMLAgentCategory XML
-			SET @vXMLAgentCategory = (
-				SELECT
-					DISTINCT
-					wType = 'RESERVED_ACC_NO',
-					wValue = m.wAgentCode_Old,
-					wYearMth = '',
-					wUpdBy = 1000000000,
-					wRemark = CONCAT(N'轉線 SP, 新戶號: ', @sNewAgentCode_Old)
-				FROM
-					dbo.mAgent m 
-				INNER JOIN
-					#sAgentList e ON e.wAgentCodeIn = m.wAgentCodeIn 
-				WHERE 
-					m.wAgentCode <> @sNewAgentCode
-				FOR XML RAW('Record'), ROOT('DataSet') 
-			)
-
-			IF @vXMLAgentCategory IS NOT NULL
-				EXEC [spa].[SetAgentCategory] @vXMLAgentCategory, 'I', 10, '', 0, '', 0;
-			/* --- END AgentCode should not be reused --- */
-
 			-- Update
 			UPDATE a SET			
 				wAgentCode = @sNewAgentCode,

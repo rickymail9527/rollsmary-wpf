@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [test].[SetGroupMarkerTrade] (
+Create PROCEDURE [test].[SetGroupMarkerTrade] (
 	 /*
 
 		版面：月結-> 外團結算
@@ -118,20 +118,16 @@ AS
 		BEGIN TRY		   
 
 			--Checking
-			IF (
-				 SELECT
-					COUNT(*)
-				 FROM
-					dbo.eGroupMarkerSettle AS egms
-				 WHERE
-					RowID = @pRowID
-					AND egms.wStatus IN ( 'T', 'C' )
-			   ) > 0
-				BEGIN
-					SET @pErrCode = '550';
-					SET @pErrMsg = N'交易已完成/取消,請檢查數據!';
+            IF ( SELECT COUNT(*)
+                 FROM   dbo.eGroupMarkerSettle AS egms
+                 WHERE  RowID = @pRowID
+                        AND egms.wStatus IN ( 'T', 'C' )
+               ) > 0
+                BEGIN
+                    SET @pErrCode = '550';
+                    SET @pErrMsg = N'交易已完成/取消,請檢查數據!';
 				--RAISERROR (@pErrMsg, 16, 1); 
-				END;
+                END;
 
 			----------------------------------------------------------------------------------------------
 				
@@ -466,9 +462,8 @@ AS
 						);
 								
 						SELECT 	@sXMLStr			
-						--PRINT @sXMLStr;
-					SELECT * FROM #sTmpGroupMarkerSettle
-						--PRINT @sGuid;
+							PRINT @sXMLStr;
+							--PRINT @sGuid;
 
 						INSERT	INTO @Result
 								( TranID,
@@ -515,14 +510,13 @@ AS
 							PRINT @pErrMsg;
 							RAISERROR (@pErrMsg, 16, 1); 
 						END;
-
 						SET @sRunIndex = @sRunIndex + 1
 					END
 					END
-					ELSE
-                    BEGIN
-					BEGIN --joe
-					
+				ELSE
+                BEGIN
+					BEGIN 
+
 				SELECT @sRunIndex = 1 , @sRunCnt = COUNT(*) FROM #sTmpGroupMarkerSettle
 			
 				WHILE @sRunIndex <= @sRunCnt 
@@ -569,7 +563,7 @@ AS
 					)
 					SELECT 
 					TranID = 1
-					,DtlID = @sRunIndex * 100
+					,DtlID = @sRunIndex
 					,wTranSeq = 1
 					,wTranSubSeq = 1
 					,wTransferTranType = 'FROM'
@@ -608,8 +602,6 @@ AS
 					,wCustomer = ''
 					,wPrtPage = ''
 					FROM #sTmpGroupMarkerSettle gms
-					INNER JOIN eGroupMarkerSettleDtl gmsd
-					ON gms.RowID = gmsd.wRefRID
 					INNER JOIN dbo.mAgent ma 
 					ON gms.wAgentCodeIn = ma.wAgentCodeIn
 					INNER JOIN mCompany mc
@@ -661,8 +653,6 @@ AS
 					,wCustomer = ''
 					,wPrtPage = ''
 					FROM #sTmpGroupMarkerSettle gms
-					INNER JOIN eGroupMarkerSettleDtl gmsd
-					ON gms.RowID = gmsd.wRefRID
 					INNER JOIN dbo.mAgent ma 
 					ON gms.wAgentCodeIn = ma.wAgentCodeIn
 					INNER JOIN mCompany mc
@@ -673,7 +663,6 @@ AS
 					ON gms.wCurrCode = curr.wCurr
 					WHERE gms.RunID = @sRunIndex
 					UNION
-					
 					SELECT 
 					TranID = CASE WHEN gms.wWinLoss < 0 THEN '1' ELSE '2' END
 					,DtlID = (@sRunIndex + 2) * 100
@@ -686,9 +675,9 @@ AS
 					,wStoreType = NULL
 					,wRefNo = ''
 					,RowID = 0
-					,wTranAgentCodeIn = CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma2.wAgentCodeIn ELSE ma.wAgentCodeIn END
-					,wTranAgentCode = CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma2.wAgentCode ELSE ma.wAgentCode END
-					,wTranAgentCode_Display = CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma2.wAgentCode_Display ELSE ma.wAgentCode_Display END
+					,wTranAgentCodeIn = CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma.wAgentCodeIn ELSE ma2.wAgentCodeIn END
+					,wTranAgentCode = CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma.wAgentCode ELSE ma2.wAgentCode END
+					,wTranAgentCode_Display = CASE WHEN gms.wGrpSettleAmt >= 0 THEN ma.wAgentCode_Display ELSE ma2.wAgentCode_Display END
 					,wRelateAgentCodeIn = ''
 					,wRelateAgentCode = ''
 					,wCompNo = gms.wCompNo
@@ -715,8 +704,6 @@ AS
 					,wCustomer = ''
 					,wPrtPage = ''
 					FROM #sTmpGroupMarkerSettle gms
-					INNER JOIN eGroupMarkerSettleDtl gmsd
-					ON gms.RowID = gmsd.wRefRID
 					INNER JOIN dbo.mAgent ma 
 					ON gms.wAgentCodeIn = ma.wAgentCodeIn
 					INNER JOIN mCompany mc
@@ -727,7 +714,7 @@ AS
 					ON gms.wCurrCode = curr.wCurr
 					INNER JOIN dbo.mAgent AS ma2 
 					ON ma2.wAgentCodeIn = @sGroupMCard
-					WHERE gms.RunID = @sRunIndex AND gms.wGrpSettleAmt > 0
+					WHERE gms.RunID = @sRunIndex AND ABS(gms.wGrpSettleAmt) > 0
 					UNION
 					SELECT 
 					TranID = CASE WHEN gms.wWinLoss < 0 THEN '1' ELSE '2' END
@@ -770,8 +757,6 @@ AS
 					,wCustomer = ''
 					,wPrtPage = ''
 					FROM #sTmpGroupMarkerSettle gms
-					INNER JOIN eGroupMarkerSettleDtl gmsd
-					ON gms.RowID = gmsd.wRefRID
 					INNER JOIN dbo.mAgent ma 
 					ON gms.wAgentCodeIn = ma.wAgentCodeIn
 					INNER JOIN mCompany mc
@@ -782,16 +767,12 @@ AS
 					ON gms.wCurrCode = curr.wCurr
 					INNER JOIN dbo.mAgent AS ma2 
 					ON ma2.wAgentCodeIn = @sGroupMCard
-					WHERE gms.RunID = @sRunIndex AND gms.wGrpSettleAmt > 0
+					WHERE gms.RunID = @sRunIndex AND ABS(gms.wGrpSettleAmt) > 0
 					SET @sRunIndex = @sRunIndex + 1
-
-			
+					END
 				END
 			END
-                    END
-                    
-
-
+                
 					IF ( @pTryRun = 'N' )
 						BEGIN
 							--SET @sXMLStr = (
@@ -848,20 +829,16 @@ AS
 								dbo.eGroupMarkerSettle AS egms
 							WHERE
 								egms.RowID = @pRowID;
+						END;			
 						END;
-					
-				END;
 
 			SELECT * FROM @Result;
 
 			IF @sBeginTranCount = 0
 				AND @@trancount > 0
 				BEGIN
-					--COMMIT;
 					ROLLBACK;
 				END;
-
-
 			RETURN;
 			
 		END TRY
@@ -900,11 +877,10 @@ AS
 
 		IF OBJECT_ID('tempdb..#sCurrList') IS NOT NULL
 			DROP TABLE #sCurrList;
+		IF OBJECT_ID('tempdb..#sTmpGroupMarkerSettle') IS NOT NULL
+			DROP TABLE #sTmpGroupMarkerSettle;
 	
 	END;
-
-
-
 
 
 GO

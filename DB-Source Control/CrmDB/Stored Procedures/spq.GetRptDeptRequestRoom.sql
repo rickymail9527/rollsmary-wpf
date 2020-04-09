@@ -106,7 +106,7 @@ BEGIN
             @pIsUnCompleted     = T.tmp.value('@pIsUnCompleted',      'CHAR(1)'),
             @pIsUnGetKey        = T.tmp.value('@pIsUnGetKey',         'CHAR(1)')
     FROM @pXMLFilter.nodes('Filter') T(tmp);
-
+        
     SET @pDeptCd            = NULLIF(@pDeptCd, '');
     SET @pAgentCodeIn       = NULLIF(@pAgentCodeIn, '');
     SET @pEventRid          = NULLIF(@pEventRid, 0);
@@ -127,7 +127,7 @@ BEGIN
     SET @pIsUnFollowed      = IIF(@pIsUnFollowed = 'Y', 'Y', NULL);
     SET @pIsUnCompleted     = IIF(@pIsUnCompleted = 'Y', 'Y', NULL);
     SET @pIsUnGetKey        = IIF(@pIsUnGetKey = 'Y', 'Y', NULL);
-
+    
     -- 預訂部門
     -----------------------------------------------------------------------------------
     DECLARE @vDept TABLE( wCode VARCHAR(30) PRIMARY KEY, wName NVARCHAR(50) );
@@ -137,7 +137,7 @@ BEGIN
     WHERE wType = 'DEPTREQROOM_DEPARMENT' 
         AND wLangCd = @pLangCd
         AND wCanSelect = 'Y';
-
+    
     -- 需求狀態對照表
     -----------------------------------------------------------------------------------
     DECLARE @vStatusMap AS TABLE(
@@ -331,7 +331,7 @@ BEGIN
             GROUP BY req.wAgentCodeIn, ym.wYearMonth
             FOR XML RAW('Record'), ROOT('DataSet')
         );
-
+        
         -- 集團、場館轉碼
         EXEC util.GetRollingAndWinLoss @pXML = @vXML, @pResultXML = @vResultXML OUTPUT;
 
@@ -447,11 +447,11 @@ BEGIN
                 OR (rawl.wCount >= 1 AND (@sNow < resp.wStartDate OR @sNow >= resp.wEndDate)) -- 三個月只有一個月有轉碼且不是訂當天房間
             );
         ----------------------------------------------------------------------*/
-
+        
         -- New
         ----------------------------------------------------------------------
         EXEC util.CaculateAgentImportantLevel @pRollingXML = @vResultXML, @pResultXML = @vResultXML OUTPUT;
-
+    
         CREATE TABLE #vAgentImportant (
             wAgentCodeIn    VARCHAR(14) PRIMARY KEY,
             wImportantLevel INT
@@ -625,11 +625,11 @@ BEGIN
     --    wIsCredit       CHAR(1),
     --    wAgentIdentity  VARCHAR(20)
     --);
-
+        
     --SET @vAgentXML = ( SELECT wAgentCodeIn FROM #vResult GROUP BY wAgentCodeIn FOR XML RAW('Record'), ROOT('DataSet') );
 
     --INSERT INTO #vAgentIdentity EXEC RollsMary.spq.GetAgentIdentity @pXML = @vAgentXML;
-
+        
     --UPDATE r
     --SET wAgentIdentity = vat.wTitle
     --FROM #vResult r
@@ -653,7 +653,7 @@ BEGIN
            wForeground,
            wSeqNo
     FROM dbo.fnGetAgentAccountType(@pLangCd);
-
+        
     UPDATE r
     SET wAgentIdentity = vat.wTitle
     FROM #vResult r

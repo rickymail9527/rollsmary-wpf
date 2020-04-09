@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spa].[SetAgentAuthAccess]
+create PROCEDURE [spa].[SetAgentAuthAccess]
     (
 	/*
 	 版面: 版面：戶口-->戶口列表-->新增授權人-->Save 

@@ -22,93 +22,41 @@ BEGIN
 	  FROM [dbo].[eAgentAccountTypeTranV2] 
 	  GROUP BY wAgentCodeIn
 	),cteAllUpdateAgent AS (
-	  SELECT ma.wAgentCodeIn,ma.wAccountType,att2.wMemberDate,att2.wLevelDate, att2.RowID,att2.wAgentLabelElite
+	  SELECT ma.wAgentCodeIn,ma.wAccountType,att2.wMemberDate,att2.wLevelDate 
 	  FROM cteAllAgent ma 
 	  INNER JOIN cteAccountTypeTran att ON ma.wAgentCodeIn = att.wAgentCodeIn
 	  INNER JOIN [dbo].[eAgentAccountTypeTranV2] att2 ON att.wAgentCodeIn = att2.wAgentCodeIn AND att.wUpdDt = att2.wUpdDt
 	  WHERE att2.wLevelDate < '2019-12-01'
 	)
-	SELECT RowID,wAgentCodeIn,wAccountType, wMemberDate, wLevelDate ,wAgentLabelElite,wRowNum = ROW_NUMBER() OVER ( ORDER BY wAgentCodeIn ) 
+	SELECT wAgentCodeIn,wAccountType, wMemberDate, wLevelDate 
 	INTO #sUpdateAgentTemp 
 	FROM cteAllUpdateAgent
 
-	DECLARE
-	@sThisTableName			VARCHAR(50) = 'eAgentAccountTypeTranV2', -- For RowID
-	@sRuningIndex			INT = 1,
-	@sBeginTranCount		INT = 0,
-	@sRecCount				INT,
-	@sBatchNo				INT,
-	@sNow                   DATETIME2 = dbo.fnUTC8Now(),
-	@sAgentCodeIn           VARCHAR(14),
-	@sAgentLabel            NVARCHAR(200),
-	@sRowID					BIGINT = 0;
-
-	DECLARE @sAgentLabel_ResultData TABLE
-		(
-			wAgentCodeIn VARCHAR(14)
-			,wLabel VARCHAR(30)
-			,wSeq INT
-			,wColorA VARCHAR(20)
-			,wColorB VARCHAR(20)
-			,wTitle NVARCHAR(100)
-			,wTextColor VARCHAR(20)
-		)
-
-   BEGIN TRAN
-    EXEC dbo.spaNextSeq @pCompNo = 10, @pTableCode = N'eAgentAccountTypeTranV2', @pSeqNo = @sBatchNo OUTPUT;
-
-    SELECT @sRecCount = COUNT(*) FROM #sUpdateAgentTemp
-	WHILE @sRuningIndex <= @sRecCount BEGIN
-		EXEC spa.GetRowId 10, 'eAgentAccountTypeTranV2', @sRowID OUTPUT
-		UPDATE #sUpdateAgentTemp SET RowID = @sRowID WHERE wRowNum = @sRuningIndex
-
-		SELECT @sAgentCodeIn = wAgentCodeIn FROM #sUpdateAgentTemp WHERE wRowNum = @sRuningIndex
-		INSERT INTO @sAgentLabel_ResultData
-		EXEC [spq].[GetAgentTypeLabelElite] @sAgentCodeIn
-		UPDATE #sUpdateAgentTemp SET wAgentLabelElite = RTRIM(@sAgentLabel) WHERE wRowNum = @sRuningIndex
-		DELETE FROM @sAgentLabel_ResultData;
-
-		SET @sRuningIndex = @sRuningIndex + 1;
-    END
-
-	INSERT INTO [dbo].[eAgentAccountTypeTranV2]
-					(
-					    [RowID],
-					    [wBatchNo],
-					    [wDate],
-					    [wAgentCodeIn],
-					    [wAccountTypeFm],
-					    [wAccountTypeTo],
-					    [wStatus],
-					    [wUpdBy],
-					    [wUpdDt],
-					    [wValidDate],
-					    [wNewStarCount],
-						[wPrePopStarCount],
-                        [wPopStarCount],
-						[wPreStarCount],
-					    [wStarCount],
-					    [wKingCount],
-					    [wRollingAmt],
-					    [wIsManual],
-						[wRemark] ,  
-						[wMemberDate],
-						[wLevelDate],
-						[wAgentLabelElite]
-					)	
-    SELECT RowID, wBatchNo = @sBatchNo,wDate = @sNow, wAgentCodeIn, wAccountTypeFm = wAccountType, wAccountTypeTo = wAccountType, wStatus = 'E', 
-			wUpdBy = 1000000000, wUpdDt = @sNow, wValidDate = @sNow, wNewStarCount = 0, wPrePopStarCount = 0,wPopStarCount = 0,wPreStarCount = 0, wStarCount = 0, wKingCount = 0, 
-			wRollingAmt= 0, wIsManual= 'Y',wRemark = N'延期一個月至12月31日' ,wMemberDate = DATEADD(SECOND,-1,DATEADD(MONTH,1,DATEADD(SECOND,1,wMemberDate))), wLevelDate = '2019-12-31 23:59:59',
-			wAgentLabelElite
-	FROM #sUpdateAgentTemp
-
-	UPDATE dbo.mAgent SET wUpdDt = @sNow WHERE wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sUpdateAgentTemp)
 
 	SELECT wAgentCodeIn,wAccountType,wMemberDate AS wMemberDateOld,DATEADD(SECOND,-1,DATEADD(MONTH,1,DATEADD(SECOND,1,wMemberDate))) AS wMemberDateNew,
 	       wLevelDate AS wLevelDateOld, CONVERT(DATETIME2,'2019-12-31 23:59:59') AS wLevelDateNew
 	FROM #sUpdateAgentTemp
 
-	SELECT * FROM [dbo].[eAgentAccountTypeTranV2] WHERE wupddt > DATEADD(SECOND,-1,@sNow)
+	DECLARE @sNow DATETIME2 = dbo.fnUTC8Now(),
+	        @sProcessBaseJson NVARCHAR(MAX),
+			@sProcessJson NVARCHAR(MAX),  
+			@pErrCode INT = 0,
+            @pErrMsg NVARCHAR(200);
+
+   BEGIN TRAN
+	SELECT @sProcessBaseJson = ( SELECT 0 AS TestMode, '' AS NonceToken ,@sNow AS LastUpdDT FOR JSON PATH);
+	SELECT @sProcessJson =  (
+            SELECT RowID = 0, wDate = @sNow, wAgentCodeIn, wAccountTypeFm = wAccountType, wAccountTypeTo = wAccountType, wStatus = 'E', 
+			wUpdBy = 1000000000, wUpdDt = @sNow, wNewStarCount = 0, wPrePopStarCount = 0,wPopStarCount = 0,wPreStarCount = 0, wStarCount = 0, wKingCount = 0, 
+			wRollingAmt= 0, wIsManual= 'Y',wMemberDate = DATEADD(SECOND,-1,DATEADD(MONTH,1,DATEADD(SECOND,1,wMemberDate))), wLevelDate = '2019-12-31 23:59:59',wRemark = N'延期一個月至12月31日' 
+			FROM #sUpdateAgentTemp FOR JSON PATH);
+	EXEC [spa].[SetAgentAccountTypeTranV4] @sProcessBaseJson, @sProcessJson,'I',10,'N',@pErrCode OUTPUT,@pErrMsg OUTPUT
+
+	IF ISNULL(@pErrCode,0) != 0 BEGIN
+		RAISERROR(@pErrMsg,16,1);
+	END
+	--select * FROM [dbo].[eAgentAccountTypeTranV2] where wupddt > @sNow
+	UPDATE dbo.mAgent SET wUpdDt = @sNow WHERE wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sUpdateAgentTemp)
 
 	IF @pTestMode = 0
 		COMMIT;

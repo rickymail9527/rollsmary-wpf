@@ -7,13 +7,13 @@ CREATE TABLE [dbo].[TelebetChangeZone]
 [ToZoneCD] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [TableCheckOutAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_TableCheckOutAmt] DEFAULT ((0)),
 [SwitchZoneCount] [int] NOT NULL CONSTRAINT [DF_TelebetChangeZone_SwitchZoneCount] DEFAULT ((1)),
+[CapitalAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_CapitalAmt] DEFAULT ((0)),
+[BetAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_BetAmt] DEFAULT ((0)),
+[RollingAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_RollingAmt] DEFAULT ((0)),
+[WinlossAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_WinlossAmt] DEFAULT ((0)),
 [FundInCAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_FundInCAmt] DEFAULT ((0)),
 [FundInMAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_FundInMAmt] DEFAULT ((0)),
 [FundOutAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_CapitalAmt1] DEFAULT ((0)),
-[WinlossAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_WinlossAmt] DEFAULT ((0)),
-[BetAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_BetAmt] DEFAULT ((0)),
-[RollingAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_RollingAmt] DEFAULT ((0)),
-[CapitalAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_CapitalAmt] DEFAULT ((0)),
 [CapitalCAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_CapitalCAmt] DEFAULT ((0)),
 [CapitalMAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_CapitalMAmt] DEFAULT ((0)),
 [CapitalWCAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_WithdrawalCapital] DEFAULT ((0)),
@@ -93,8 +93,4 @@ END
 
 GO
 ALTER TABLE [dbo].[TelebetChangeZone] ADD CONSTRAINT [PK_TelebetChangeZone] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'累計本金', 'SCHEMA', N'dbo', 'TABLE', N'TelebetChangeZone', 'COLUMN', N'FundOutAmt'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'水錢', 'SCHEMA', N'dbo', 'TABLE', N'TelebetChangeZone', 'COLUMN', N'Tips'
 GO

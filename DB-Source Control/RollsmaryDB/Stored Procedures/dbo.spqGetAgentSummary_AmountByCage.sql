@@ -562,7 +562,7 @@ BEGIN
 			sum(isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0)) AS wAmount,
 			sum((CASE WHEN DateAdd(d, e.wCreditDay - 1, Convert(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) < @sCutOffDate THEN isnull(e.wAmount, 0) - isnull(e.wTotSetAmt, 0) ELSE 0 END)) AS wIOUExpireAmount
 		FROM eIOUTran e
-		WHERE e.wTranType IN ('SO', 'IO', 'CIO','PO')
+		WHERE e.wTranType IN ('SO', 'IO', 'CIO')
 			AND @sShowIOU = 'Y'
 			AND e.wStatus = 'O'
 			AND e.wAgentCodeIn IN (
@@ -1222,5 +1222,4 @@ END
 ---------------------------------------------------------------------------------------------------
 /****** Object:  StoredProcedure [dbo].[spqGetAgentSummary_IOUStatus]    Script Date: 10/23/2012 23:05:59 ******/
 SET ANSI_NULLS ON
-
 GO

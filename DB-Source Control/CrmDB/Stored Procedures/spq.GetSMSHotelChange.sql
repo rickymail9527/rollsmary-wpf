@@ -201,7 +201,7 @@ AS
                 wReqAgentName = CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName ELSE a_r.wCName END ,
                 wReqAgentCode_Display = a_r.wAgentCode_Display ,
                 b.wDebitAgentCodeIn,
-                wDebitAgentName = CASE WHEN @pLangCd = 'en-gb' THEN a_d.wEName ELSE a_d.wCName END ,
+								wDebitAgentName = CASE WHEN @pLangCd = 'en-gb' THEN a_d.wEName ELSE a_d.wCName END ,
                 wDebitAgentCode_Display = a_d.wAgentCode_Display ,
                 wApprovalName = CASE WHEN @pLangCd = 'en-gb' THEN a_a.wEName ELSE a_a.wCName END ,
                 wApprovalAgentCode_Display = a_a.wAgentCode_Display ,
@@ -283,9 +283,4 @@ AS
         LEFT JOIN @vAdditionExpense cg ON cg.wHotelChangeRid = hc.RowID
         WHERE hc.RowID = @pHotelChangeRowId;
     END;
-
-
-
-
-
 GO

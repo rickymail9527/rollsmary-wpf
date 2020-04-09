@@ -3,7 +3,7 @@ CREATE TABLE [dbo].[eBPlayTran]
 [RowID] [bigint] NOT NULL IDENTITY(20, 1),
 [wCompNo] [int] NOT NULL,
 [wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eBPlayTra__wCurD__26A5A303] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eBPlayTra__wCurD__2FBBA29F] DEFAULT ([dbo].[fnUTC8Now]()),
 [wDate] [date] NOT NULL,
 [wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -11,10 +11,10 @@ CREATE TABLE [dbo].[eBPlayTran]
 [wSPIOURefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCustomerRID] [bigint] NULL,
-[wCustCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBPlayTra__wCust__4EA8A765] DEFAULT (''),
+[wCustCName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBPlayTra__wCust__30AFC6D8] DEFAULT (''),
 [wBPlayType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBPlayTra__wStat__6D904E94] DEFAULT ('O'),
-[wStatusSMS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBPlayTra__wStat__6E8472CD] DEFAULT (''),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBPlayTra__wStat__31A3EB11] DEFAULT ('O'),
+[wStatusSMS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBPlayTra__wStat__32980F4A] DEFAULT (''),
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCapital] [numeric] (18, 4) NULL,
 [wRolling] [numeric] (18, 4) NULL,
@@ -23,27 +23,26 @@ CREATE TABLE [dbo].[eBPlayTran]
 [wEndDate] [date] NULL,
 [wLastSeqNo] [int] NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eBPlayTra__wUpdD__2799C73C] DEFAULT ([dbo].[fnUTC8Now]()),
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__eBPlayTra__wUpdD__338C3383] DEFAULT ([dbo].[fnUTC8Now]()),
 [wCountryCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCustExtID] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eBPlayTran_wCustExtID] DEFAULT (''),
-[wCustExtName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eBPlayTran_wCustExtName] DEFAULT (''),
-[wCompCommRate] [numeric] (18, 4) NULL CONSTRAINT [DF_eBPlayTran_wCompCommRate] DEFAULT ((0)),
-[wCompDrinkRate] [numeric] (18, 4) NULL CONSTRAINT [DF_eBPlayTran_wCompDrinkCommRate] DEFAULT ((0)),
-[wCompDiscountRebateRate] [numeric] (18, 4) NULL CONSTRAINT [DF_eBPlayTran_wCompDiscountRebate] DEFAULT ((0)),
-[wCapLimit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eBPlayTran_wCapLimit] DEFAULT ('N'),
+[wCustExtID] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBPlayTra__wCust__348057BC] DEFAULT (''),
+[wCustExtName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBPlayTra__wCust__35747BF5] DEFAULT (''),
+[wCompCommRate] [numeric] (18, 4) NULL CONSTRAINT [DF__eBPlayTra__wComp__3668A02E] DEFAULT ((0)),
+[wCompDrinkRate] [numeric] (18, 4) NULL CONSTRAINT [DF__eBPlayTra__wComp__375CC467] DEFAULT ((0)),
+[wCompDiscountRebateRate] [numeric] (18, 4) NULL CONSTRAINT [DF__eBPlayTra__wComp__3850E8A0] DEFAULT ((0)),
+[wCapLimit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBPlayTra__wCapL__39450CD9] DEFAULT ('N'),
 [wGuarantor] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wExchangeStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCapLimitAmt] [numeric] (18, 4) NULL CONSTRAINT [DF_eBPlayTran_wCapLimitAmt] DEFAULT ((0)),
+[wCapLimitAmt] [numeric] (18, 4) NULL CONSTRAINT [DF__eBPlayTra__wCapL__3A393112] DEFAULT ((0)),
 [wForeignType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wForeignCommRate] [numeric] (18, 4) NULL,
-[wIsSecretPlay] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eBPlayTran_vwBPlayTranDtl
-wIsSecretPlay] DEFAULT ('N'),
-[wIsMaxIOU] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBPlayTra__wIsMa__592635D8] DEFAULT ('N'),
+[wIsSecretPlay] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBPlayTra__wIsSe__3B2D554B] DEFAULT ('N'),
+[wIsMaxIOU] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBPlayTra__wIsMa__3C217984] DEFAULT ('N'),
 [wStoreLocal] [numeric] (18, 4) NULL,
 [wLocalFxRate] [numeric] (12, 6) NULL,
 [wLocalFxRateDiff] [numeric] (12, 6) NULL,
 [wMaxIOUHoldAmt] [numeric] (18, 4) NULL,
-[wIsStoreLocal] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBPlayTra__wIsSt__5A1A5A11] DEFAULT ('N'),
+[wIsStoreLocal] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eBPlayTra__wIsSt__3D159DBD] DEFAULT ('N'),
 [wTelbSessionID] [varchar] (35) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wTelebetRid] [bigint] NULL,
 [wTelebetSessionID] [bigint] NULL,
@@ -55,7 +54,7 @@ wIsSecretPlay] DEFAULT ('N'),
 [wSourceCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBPlayTran_wSourceCurrCode] DEFAULT ('HKD'),
 [wRewardCommRate] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eBPlayTran_wRewardCommRate] DEFAULT ('0'),
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBPlayTran_wGuid] DEFAULT ('')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -135,18 +134,11 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[eBPlayTran] ADD CONSTRAINT [PK_eBPlayTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eBPlayTran] ADD CONSTRAINT [PK_eBPlayTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eBPlayTran02] ON [dbo].[eBPlayTran] ([wAgentCodeIn], [wRefNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eBPlayTran03] ON [dbo].[eBPlayTran] ([wRefNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eBPlayTran01] ON [dbo].[eBPlayTran] ([wTelbSessionID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Y = 可超額(無上限)
-N = 不可超額(有上限)', 'SCHEMA', N'dbo', 'TABLE', N'eBPlayTran', 'COLUMN', N'wCapLimit'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'B數交易 還款數位 -4 = 萬位 -3 = 千位 -2 = 百位', 'SCHEMA', N'dbo', 'TABLE', N'eBPlayTran', 'COLUMN', N'wIOURtnDigit'
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'Is Diff Comm Rate', 'SCHEMA', N'dbo', 'TABLE', N'eBPlayTran', 'COLUMN', N'wIsDiffRate'
 GO

@@ -7,8 +7,8 @@ CREATE TABLE [dbo].[eCapitalTranFreezeDtl]
 [wIOUType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wIOURefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wStartDate] [date] NULL,
-[wFreezeAmt] [numeric] (18, 6) NULL CONSTRAINT [DF__eCapitalT__wFree__379037E3] DEFAULT ((0)),
-[wSettleAmt] [numeric] (18, 6) NULL CONSTRAINT [DF__eCapitalT__wSett__38845C1C] DEFAULT ((0)),
+[wFreezeAmt] [numeric] (18, 6) NULL CONSTRAINT [DF__eCapitalT__wFree__46F40DB2] DEFAULT ((0)),
+[wSettleAmt] [numeric] (18, 6) NULL CONSTRAINT [DF__eCapitalT__wSett__47E831EB] DEFAULT ((0)),
 [wEndDate] [date] NULL,
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFxRate] [numeric] (12, 6) NULL,
@@ -16,7 +16,7 @@ CREATE TABLE [dbo].[eCapitalTranFreezeDtl]
 [wSettleAmtHKD] [numeric] (18, 4) NULL,
 [wOrgDate] [date] NULL,
 [wOrgRowID] [bigint] NULL
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 WITH
 (
 DATA_COMPRESSION = PAGE
@@ -62,7 +62,7 @@ BEGIN
 
 END
 GO
-ALTER TABLE [dbo].[eCapitalTranFreezeDtl] ADD CONSTRAINT [eCapitalTranFreezeDtl_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [PRIMARY]
+ALTER TABLE [dbo].[eCapitalTranFreezeDtl] ADD CONSTRAINT [eCapitalTranFreezeDtl_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eCapitalTranFreezeDtl01] ON [dbo].[eCapitalTranFreezeDtl] ([wIOUType], [wIOURefNo]) WITH (FILLFACTOR=100, DATA_COMPRESSION = PAGE) ON [OLTP_IFG]
 GO

@@ -29,5 +29,4 @@ ORDER BY migs.avg_total_user_cost * migs.avg_user_impact * (migs.user_seeks + mi
 END
 
 
-
 GO

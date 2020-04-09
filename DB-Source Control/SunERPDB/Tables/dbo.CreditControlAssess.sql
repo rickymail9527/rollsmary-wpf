@@ -17,5 +17,3 @@ CREATE TABLE [dbo].[CreditControlAssess]
 GO
 ALTER TABLE [dbo].[CreditControlAssess] ADD CONSTRAINT [PK_CreditControlAssess] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'A/T', 'SCHEMA', N'dbo', 'TABLE', N'CreditControlAssess', 'COLUMN', N'RecStatus'
-GO

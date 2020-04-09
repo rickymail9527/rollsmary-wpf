@@ -9,7 +9,6 @@ GO
 
 
 
-
 CREATE VIEW [dbo].[vwOperateTranDtl]
 AS
 WITH cteOperateTranSeqNo AS (
@@ -115,7 +114,6 @@ SELECT
     	mCurrency curCap ON curCap.wCurrCode = otdLast.wCapitalCurrCode
     LEFT JOIN
     	mCompany comp ON otd.wGameSite = comp.wCompNo AND comp.wStatus = 'A' AND comp.wHaveStaff = 1
-
 
 
 

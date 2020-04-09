@@ -65,7 +65,7 @@ BEGIN
 									@pUseArch = @sUseArchChipTran OUTPUT;	--varchar(1)
 
 	SET @pDepositor = ISNULL(@pDepositor, '');
-	SET @pIsSysTran = CASE WHEN ISNULL(@pIsSysTran, 'N') = '' THEN 'Y' ELSE ISNULL(@pIsSysTran, 'N') END 
+	SET @pIsSysTran = 'Y';--CASE WHEN ISNULL(@pIsSysTran, 'N') = '' THEN 'Y' ELSE ISNULL(@pIsSysTran, 'N') END 
 	/*For DBML*/
 /*
 SELECT TOP 1

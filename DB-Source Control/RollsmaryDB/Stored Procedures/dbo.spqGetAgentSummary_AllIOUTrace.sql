@@ -204,7 +204,7 @@ BEGIN
 				inner join mAgent ag2 WITH (NOLOCK) on ag2.wAgentCodeIn = iou.wAgentCodeIn
 				LEFT JOIN TmpIOUAfterRtnList ir on ir.wTranType=iou.wTranType And ir.wRefNo=iou.wRefNo And ir.wAgentCodeIn=iou.wAgentCodeIn And ir.wIOUType = 'IOU'
 			WHERE iou.wAgentCodeIn In (Select wAgentCodeIn From #sTmpLevelList)
-				And iou.wTranType in ('SO', 'IO', 'CIO','PO')
+				And iou.wTranType in ('SO', 'IO', 'CIO')
 				And (iou.wTranType In ('IO','CIO') or (iou.wTranType IN ('SO') and ag2.wShareLevel = @sRequestAgentShareLevel) or @pShow2ndShareIOU = 'Y')
 				And (iou.wStatus = 'O' or convert(date, iou.wLastSettleDate) >= @pStartDateTime)
 				AND	Convert(date, ISNULL(iou.wCheckOutDateTime,iou.wCurDateTime)) < @pStartDateTime	
@@ -262,7 +262,7 @@ BEGIN
 				inner join mAgent ag2 WITH (NOLOCK) on ag2.wAgentCodeIn = iou.wAgentCodeIn
 				INNER JOIN TmpIOUAfterOwnList ir on ir.wTranType=iou.wTranType And ir.wRefNo=iou.wRefNo And ir.wAgentCodeIn=iou.wAgentCodeIn And ir.wIOUType = 'IOU'
 			WHERE iou.wAgentCodeIn In (Select wAgentCodeIn From #sTmpLevelList)
-				And iou.wTranType in ('SR', 'IR', 'CIR','PR')
+				And iou.wTranType in ('SR', 'IR', 'CIR')
 				And (iou.wTranType In ('IR','CIR') or (iou.wTranType IN ('SR') and ag2.wShareLevel = @sRequestAgentShareLevel) or @pShow2ndShareIOU = 'Y')
 				--And (iou.wStatus = 'O' or convert(date, CASE WHEN iou.wCheckOutDateTime > iou.wLastSettleDate THEN iou.wCheckOutDateTime ELSE iou.wLastSettleDate END) >= @pStartDateTime)
 				AND	Convert(date, ISNULL(iou.wCheckOutDateTime,iou.wCurDateTime)) < @pStartDateTime	
@@ -299,7 +299,6 @@ BEGIN
 				(CASE WHEN e.wTranType In ('IO','IR') THEN 'IOU' 
 					  WHEN e.wTranType In ('SO','SR') THEN N'股本' 
 					  WHEN e.wTranType In ('CIO','CIR') THEN N'公U' 
-					  WHEN e.wTranType IN ('PO','PR') THEN 'Poker Marker'
 				 ELSE '' END) as wIOUTypeDesc, (CASE WHEN e.wTranType like '%R%' THEN N'還' ELSE N'借' END) as wTypeDesc,
 				e.wAgentCodeIn, e.wCustomerRid, e.wRefNo,e.wCurrCode,e.wAmount, e.wAmountHKD AS wAmountHKD, '' as wSiteDesc, e.wRemark, e.wUpdBy, e.wCageTotal, e.wGroupTotal, e.wGroupAllTotal,
 				e.wIsVoid, e.wVoidRid, e.wSettleCompNo, e.wCageCodeIn 

@@ -13,10 +13,8 @@ BEGIN
     	a.wAgentCode AS wHoldAgentCode, a.wAgentCodeIn AS wHoldAgentCodeIn, a.wCName AS wHoldAgentCName
     FROM
     	eIOUTran iou
-	INNER JOIN 
-		dbo.eRollTranDtlIOU ertdi ON ertdi.wIOURefNo=iou.wRefNo
-	INNER JOIN
-    	eROllTranDtl rtd WITH (NOLOCK) ON ertdi.wReferRID = rtd.RowID
+    INNER JOIN
+    	eROllTranDtl rtd WITH (NOLOCK) ON iou.wRefNo = rtd.wIOURefNo
     INNER JOIN
     	eIOUBonus iouB ON rtd.wTranNo = ioub.wRollTranNo
     INNER JOIN
@@ -24,9 +22,9 @@ BEGIN
 	INNER JOIN
 		eRollTran rt ON rt.wTranNo = rtd.wTranNo
     WHERE
-    (	iou.wRefNo = @pRefNo OR @pRefNo='')
+    	iou.wRefNo = @pRefNo
     AND
-    	iou.wTranType IN ('SO','IO','CIO','PO')
+    	iou.wTranType IN ('SO','IO','CIO')
     AND
     	iouB.wStatus IN ('H','I','C')
 	AND 
@@ -34,10 +32,6 @@ BEGIN
     GROUP BY
     	a.wAgentCodeIn, a.wAgentCode, a.wCName
 END
-
-
-
-
 
 
 

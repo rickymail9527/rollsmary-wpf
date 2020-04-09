@@ -11,9 +11,7 @@ CREATE TABLE [dbo].[ProgramCompSet]
 GO
 ALTER TABLE [dbo].[ProgramCompSet] ADD CONSTRAINT [PK_ProgramCompSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [ProgramCompSet_idx02] ON [dbo].[ProgramCompSet] ([CompNo], [CageCodeIn]) INCLUDE ([RowID]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [ProgramCompSet_idx02] ON [dbo].[ProgramCompSet] ([CompNo], [CageCodeIn]) INCLUDE ([RowID]) ON [OLTP_DFG]
 GO
-CREATE NONCLUSTERED INDEX [ProgramCompSet_idx01] ON [dbo].[ProgramCompSet] ([ProgramDtlRID]) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'CompNo 公司編號', 'SCHEMA', N'dbo', 'TABLE', N'ProgramCompSet', 'COLUMN', N'CompNo'
+CREATE NONCLUSTERED INDEX [ProgramCompSet_idx01] ON [dbo].[ProgramCompSet] ([ProgramDtlRID]) ON [OLTP_DFG]
 GO

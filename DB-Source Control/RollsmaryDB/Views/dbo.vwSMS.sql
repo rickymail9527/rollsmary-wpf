@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 
-CREATE VIEW [dbo].[vwSMS]
+CREATE View [dbo].[vwSMS]
 AS
 SELECT
 	s.RowID, s.wCompNo, s.wCageCodeIn, s.wDate, s.wCurDateTime, s.wShift, s.wSendGrp, s.wMessage, s.wSendDateTime, s.wType, s.wLineGrp, s.wStatus, 
@@ -23,8 +23,6 @@ Left join
 		From (Select wRefRowID, wTranID = '', wSeqNo, wStatus From eSMSDtl WITH (NOLOCK)) as p
 		PIVOT (COUNT(wStatus) FOR wStatus IN ([C1], [F], [O])) as pvt) as sd
 	on sd.wRefRowID = s.RowID
-
-
 
 
 

@@ -3,7 +3,6 @@ GO
 SET ANSI_NULLS ON
 GO
 
-
 CREATE VIEW [dbo].[vwRollTran]
 AS
 WITH cteCustWinLossTran AS (SELECT        wRollTranNo, COUNT(*) AS wPlaceCount, SUM(wWinLoss) AS wPlaceWinLoss
@@ -25,7 +24,6 @@ WITH cteCustWinLossTran AS (SELECT        wRollTranNo, COUNT(*) AS wPlaceCount, 
                               dbo.eOperateTranDtl AS otd ON otd.wRollTranNo = rt.wTranNo LEFT OUTER JOIN
                               cteHasOperate AS hasOp ON hasOp.wTranNo = rt.wTranNo LEFT OUTER JOIN
                               dbo.mCage AS mc ON mc.wCageCodeIn = rt.wCageCodeIn AND mc.wStatus = 'A'
-
 
 GO
 EXEC sp_addextendedproperty N'MS_DiagramPane1', N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]

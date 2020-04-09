@@ -323,23 +323,13 @@ BEGIN
 	    SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
 	    FROM  dbo.PitTranCapital  ptc 
 	    WHERE ptc.RecType='Capital'
-		AND ptc.RecStatus ='A'
 	    GROUP BY ptc.PitTranRID
 	),
-	 ctePitTranLevelAmt AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Leave'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-	   ),
     ctePitTranSummary AS (
-		SELECT pt.RowID, (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) AS WinLoss, ptr.Rolling, ptc.CapitalAmt
+		SELECT pt.RowID, ptr.WinLoss, ptr.Rolling, ptc.CapitalAmt
 		FROM dbo.PitTran pt WITH (NOLOCK)
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 		LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
-		LEFT JOIN ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
-		WHERE pt.RecStatus <> 'D'
 	)		
 		
 	INSERT INTO #sTable 
@@ -570,23 +560,12 @@ BEGIN
 	    SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
 	    FROM  dbo.PitTranCapital  ptc 
 	    WHERE ptc.RecType='Capital'
-		AND ptc.RecStatus = 'A'
 	    GROUP BY ptc.PitTranRID
-	),
-	 ctePitTranLevelAmt AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Leave'
-		AND ptc.RecStatus = 'A'
-		GROUP BY ptc.PitTranRID
-	   ),
-	ctePitTranSummary AS (
-		SELECT pt.RowID, (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) AS WinLoss, ptr.Rolling, ptc.CapitalAmt
+	),ctePitTranSummary AS (
+		SELECT pt.RowID, ptr.WinLoss, ptr.Rolling, ptc.CapitalAmt
 		FROM dbo.PitTran pt WITH (NOLOCK)
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 		LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
-		LEFT JOIN ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
-		WHERE pt.RecStatus <>'D'
 	),cteData as(
 		SELECT 
 		pt.RowID,
@@ -596,7 +575,7 @@ BEGIN
 		pt.RollTranNo AS wRollTranNo,
 		pts.SeatID AS wSeatID,
 		1 AS wCustCount,
-		(CASE WHEN ptc.CustType IN ('OWNER','AUTH','BOSS') THEN ma.wCName WHEN ptc.CustType = 'CUST' THEN c.CustName WHEN ptc.CustType  ='TELBCUST' THEN mcust.wTelbCustomerID ELSE ptc.CustName END) AS CustName,
+		ISNULL(c.CustName,ptc.CustName) AS wCustName,
 		substring(convert(varchar(10), c.BirthDate, 112),5,4) AS wBCName,--客人生日 0212
 		ISNULL(rt.wShowType, '') AS wShowType,
 		ISNULL(pt.PlayType, '') AS wPlayType,
@@ -629,7 +608,7 @@ BEGIN
 		FROM dbo.PitTran pt WITH (NOLOCK)
 		INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID 
 		INNER JOIN dbo.PitTranSeat lpts ON lpts.PitTranRID=pt.RowID AND lpts.RecStatus='A'
-		LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
+		LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
 		--INNER JOIN dbo.Customer c ON c .RowID = ptc.ReferRID
 		INNER JOIN dbo.PitTranSMS ptsms ON ptsms.PitTranRID=pt.RowID AND ptsms.RecStatus='A'
 		LEFT JOIN dbo.PitTranSeat pts ON pts.PitTranRID=pt.RowID
@@ -638,8 +617,6 @@ BEGIN
 		LEFT JOIN #sAgentRollLst rt
 			ON pt.RollTranNo = rt.wTranNo
 		LEFT JOIN dbo.Customer c ON c .RowID = ptc.ReferRID AND ptc.CustType = 'CUST'
-	    LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
-	    LEFT JOIN RollsMary.dbo.mCustomer mcust ON  ptc.ReferRID = mcust.RowID AND ptc.CustType  ='TELBCUST'	
 		LEFT JOIN #sWinLossCheckIn cwlc
 			ON cwlc.RowID = pt.RowID
 		LEFT JOIN #sAgentShareAmt ct
@@ -1130,25 +1107,17 @@ BEGIN
 				ertd.wSetType = 'KEY'
 			GROUP BY
 				ertd.wTranNo
-		),	ctePitTranCapitalAmt AS (
-			SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-			FROM  dbo.PitTranCapital  ptc 
-			WHERE ptc.RecType='CAPITAL'AND ptc.RecStatus='A' 
-			GROUP BY ptc.PitTranRID
-		),ctePitTranCapitalLeaveAmt AS (
-			SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
-			FROM  dbo.PitTranCapital  ptc 
-			WHERE ptc.RecType='LEAVE' AND ptc.RecStatus='A' 
-			GROUP BY ptc.PitTranRID
-		),
-		ctePitTranSummary AS (
-			SELECT pt.RowID,(ISNULL(ptcla.LeaveAmt,0) - ISNULL(ptcca.CapitalAmt,0)) AS  WinLoss, ptr.Rolling,ptcca.CapitalAmt AS CapitalAmt
+		), ctePitTranCapitalAmt AS (
+	    SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
+	    FROM  dbo.PitTranCapital  ptc 
+	    WHERE ptc.RecType='Capital'
+	    GROUP BY ptc.PitTranRID
+		),ctePitTranSummary AS (
+			SELECT pt.RowID, ptr.WinLoss, ptr.Rolling, ptc.CapitalAmt
 			FROM dbo.PitTran pt WITH (NOLOCK)
 			LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-			LEFT JOIN  ctePitTranCapitalAmt ptcca  ON ptcca.PitTranRID = pt.RowID
-			LEFT JOIN  ctePitTranCapitalLeaveAmt ptcla  ON ptcla.PitTranRID = pt.RowID
-			WHERE pt.RecStatus <>'D'
-		)
+			LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
+		)		
 		--顯示未入場客人
 	
 		INSERT INTO @sData
@@ -1191,7 +1160,7 @@ BEGIN
 			ON rtd.wTranNo = rt.wTranNo
 		LEFT JOIN dbo.PitTran pt WITH (NOLOCK)
 			ON rt.wTranNo = pt.RollTranNo
-		LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
+		LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
 		LEFT JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID
 		LEFT JOIN dbo.Customer c ON c.RowID=ptc.ReferRID AND ptc.CustType = 'CUST'
 		LEFT JOIN #sAgentLst cteA WITH (NOLOCK) 
@@ -1209,7 +1178,6 @@ BEGIN
 				)
 			AND (CHARINDEX(cteA.wLineGrp, @pPlaceExcludeLineGrp) <= 0)
 			AND ISNULL(cteA.wAgentCodeIn,'') <> ''
-			AND pt.RecStatus <>'D'
 	END	
 
 
@@ -1316,7 +1284,6 @@ BEGIN
 	
 	
 END
-
 
 
 

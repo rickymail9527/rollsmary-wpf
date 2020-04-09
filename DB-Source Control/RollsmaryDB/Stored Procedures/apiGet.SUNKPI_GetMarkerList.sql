@@ -21,7 +21,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    SET @pYearMth = '201802';
+    --SET @pYearMth = '201802';
 
     --DECLARE @sRtn TABLE
     --  (
@@ -124,7 +124,7 @@ BEGIN
                AND ISNULL(et.wCheckOutDateTime, et.wCurDateTime) <= sp.wEndDateTime
         LEFT JOIN #sCurrRate AS scr
             ON et.wCurrCode = scr.wToCurrCode
-        WHERE et.wTranType IN ( 'CIR', 'IR', 'SR','PR' )
+        WHERE et.wTranType IN ( 'CIR', 'IR', 'SR' )
         GROUP BY et.wAgentCodeIn,
                  et.wRefNo,
                  et.wCurrCode,
@@ -158,7 +158,7 @@ BEGIN
                AND ISNULL(et.wCheckOutDateTime, et.wCurDateTime) <= sp.wEndDateTime
         LEFT JOIN #sCurrRate AS scr
             ON et.wCurrCode = scr.wToCurrCode
-        WHERE et.wTranType IN ( 'CIR', 'IR', 'SR')
+        WHERE et.wTranType IN ( 'CIR', 'IR', 'SR' )
         GROUP BY et.wAgentCodeIn,
                  et.wRefNo,
                  et.wCurrCode,
@@ -203,7 +203,7 @@ BEGIN
                AND ISNULL(et.wCheckOutDateTime, et.wCurDateTime) <= sp.wEndDateTime
         LEFT JOIN #sCurrRate AS scr
             ON et.wCurrCode = scr.wToCurrCode
-        WHERE et.wTranType IN ( 'SO', 'IO', 'CIO','PO' )
+        WHERE et.wTranType IN ( 'SO', 'IO', 'CIO' )
         UNION
         SELECT et.wAgentCodeIn,
                et.wRefNo,
@@ -236,7 +236,7 @@ BEGIN
         --       AND ISNULL(et.wCheckOutDateTime, et.wCurDateTime) <= sp.wEndDateTime
         LEFT JOIN #sCurrRate AS scr
             ON et.wCurrCode = scr.wToCurrCode
-        WHERE et.wTranType IN ( 'SO', 'IO', 'CIO','PO' )
+        WHERE et.wTranType IN ( 'SO', 'IO', 'CIO' )
         UNION
         SELECT et.wAgentCodeIn,
                et.wRefNo,
@@ -310,7 +310,7 @@ BEGIN
         FROM cteIOU AS iou
         INNER JOIN dbo.eIOUTran AS et
             ON iou.wRefNo = et.wRefNo
-        WHERE et.wTranType IN ( 'CIR', 'IR', 'SR','PR' )
+        WHERE et.wTranType IN ( 'CIR', 'IR', 'SR' )
         GROUP BY et.wRefNo
 		UNION
 		SELECT et.wRefNo,
@@ -380,8 +380,6 @@ BEGIN
 
 
 END;
-
-
 
 
 

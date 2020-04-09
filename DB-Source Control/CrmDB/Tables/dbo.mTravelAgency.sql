@@ -15,14 +15,14 @@ CREATE TABLE [dbo].[mTravelAgency]
 [wIsTourGuide] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTravelAgency_wIsTourGuide] DEFAULT ('N'),
 [wIsLeading] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTravelAgency_wIsLeading] DEFAULT ('N'),
 [wIsPickup] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mTravelAgency_wIsPickup] DEFAULT ('N'),
-[wIsHelicopter] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsHe__77568294] DEFAULT ('N'),
-[wIsPrivatePlane] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsPr__784AA6CD] DEFAULT ('N'),
-[wIsRestaurant] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsRe__793ECB06] DEFAULT ('N'),
-[wIsCheckIn] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsCh__7A32EF3F] DEFAULT ('N'),
-[wIsVisa] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsVi__7B271378] DEFAULT ('N'),
-[wIsShip] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsSh__7C1B37B1] DEFAULT ('N'),
-[wIsTravelPac] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsTr__7D0F5BEA] DEFAULT ('N'),
-[wIsOtherExp] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsOt__02F3E920] DEFAULT ('N')
+[wIsHelicopter] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsHe__5AE46118] DEFAULT ('N'),
+[wIsPrivatePlane] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsPr__5BD88551] DEFAULT ('N'),
+[wIsRestaurant] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsRe__5CCCA98A] DEFAULT ('N'),
+[wIsCheckIn] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsCh__5DC0CDC3] DEFAULT ('N'),
+[wIsVisa] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsVi__5EB4F1FC] DEFAULT ('N'),
+[wIsShip] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsSh__5FA91635] DEFAULT ('N'),
+[wIsTravelPac] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsTr__609D3A6E] DEFAULT ('N'),
+[wIsOtherExp] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mTravelAg__wIsOt__102DE8AD] DEFAULT ('N')
 ) ON [CRM_DATA]
 GO
 ALTER TABLE [dbo].[mTravelAgency] ADD CONSTRAINT [PK_mTravelAgency] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]

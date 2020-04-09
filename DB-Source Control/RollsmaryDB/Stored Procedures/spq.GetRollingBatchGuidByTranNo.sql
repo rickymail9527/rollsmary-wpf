@@ -5,12 +5,12 @@ GO
 
 
 
-CREATE PROCEDURE [spq].[GetRollingBatchGuidByTranNo]
+Create PROCEDURE [spq].[GetRollingBatchGuidByTranNo]
 	/*
 		版面:一條龍管理修改
 	*/
 	@pTranNo AS VARCHAR(14) = NULL,
-	@pType  AS VARCHAR(20) = NULL
+	@pType  AS VARCHAR(10) = NULL
 	
 AS
 	SET NOCOUNT ON;

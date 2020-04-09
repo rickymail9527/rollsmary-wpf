@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[eSettleTranInstant]
 [wSettleTranNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wDate] [date] NULL,
-[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wCurD__108157BA] DEFAULT ([dbo].[fnUTC8Now]()),
+[wCurDateTime] [datetime2] NULL CONSTRAINT [DF__eSettleTr__wCurD__5EAB9BB2] DEFAULT ([dbo].[fnUTC8Now]()),
 [wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wSettleType] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -51,7 +51,7 @@ CREATE TABLE [dbo].[eSettleTranInstant]
 [wUpdBy] [bigint] NULL,
 [wUpdDt] [datetime2] NULL,
 [wSettleLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wCurTotDrinkRemain] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wCurT__43244825] DEFAULT ((0)),
+[wCurTotDrinkRemain] [numeric] (18, 4) NULL CONSTRAINT [DF__eSettleTr__wCurT__5F9FBFEB] DEFAULT ((0)),
 [wToAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRemark] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRefSettleTranNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -71,7 +71,7 @@ CREATE TABLE [dbo].[eSettleTranInstant]
 [wToDiffCardCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wRefChipMoveTranNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFxRate] [numeric] (12, 6) NULL,
-[wPaidAtMacau] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eSettleTranInstant_wPaidAtMacau] DEFAULT ('N'),
+[wPaidAtMacau] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eSettleTr__wPaid__6093E424] DEFAULT ('N'),
 [wLocationGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wGlobalPointFxRateToLocal] [numeric] (12, 6) NULL,
 [wGlobalPoint_InHKD] [numeric] (18, 4) NULL,
@@ -107,7 +107,7 @@ CREATE TABLE [dbo].[eSettleTranInstant]
 [wVoidAuthBy] [bigint] NULL,
 [wUpLvlAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eSettleTranInstant_wUpLvlAgentCodeIn] DEFAULT (''),
 [wToEasyBetAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eSettleTranInstant_wToAgentCodeIn_EasyBet] DEFAULT ('')
-) ON [PRIMARY]
+) ON [OLTP_DFG]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -187,11 +187,9 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[eSettleTranInstant] ADD CONSTRAINT [PK__eSettleTranInstant] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+ALTER TABLE [dbo].[eSettleTranInstant] ADD CONSTRAINT [PK__eSettleTranInstant] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eSettleTranInstant01] ON [dbo].[eSettleTranInstant] ([wSettleTranNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eSettleTranInstant02] ON [dbo].[eSettleTranInstant] ([wSettleTranNo], [wAgentCodeIn]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'當時上線', 'SCHEMA', N'dbo', 'TABLE', N'eSettleTranInstant', 'COLUMN', N'wUpLvlAgentCodeIn'
 GO

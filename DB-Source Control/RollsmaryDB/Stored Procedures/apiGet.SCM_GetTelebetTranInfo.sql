@@ -68,7 +68,7 @@ BEGIN
 			INNER JOIN dbo.eTelebetTranDtl ettd
 			 ON ettd.wTelebetTranRid = ett.RowID
 			INNER JOIN dbo.eIOUTran AS iou 
-			ON ettd.wIOUGuid = iou.wGuid AND iou.wTranType IN('CIO','IO','SO','PO') AND iou.wStatus = 'O'
+			ON ettd.wIOUGuid = iou.wGuid AND iou.wTranType IN('CIO','IO','SO') AND iou.wStatus = 'O'
 			WHERE ett.wSessionID = @pSessionID  AND ISNULL(ettd.wIOUGuid,'') <> ''
 			AND ettd.wType = 'FUND_IN'
 			GROUP BY ett.wSessionID,iou.wRefNo;
@@ -119,7 +119,7 @@ BEGIN
 			WHERE iou.wTelebetSessionID = @pSessionID
 				 AND iou.wStatus = 'O'
 				AND iou.wIOUType = 'IOU'
-				AND iou.wTranType IN('CIO','IO','SO','PO');
+				AND iou.wTranType IN('CIO','IO','SO');
 	END
 
   SELECT *  FROM #sRtn WHERE wRefNo IS NOT NULL OR wType = 'MAIN';
@@ -128,5 +128,4 @@ BEGIN
 	DROP TABLE #sRtn
 
 END
-
 GO

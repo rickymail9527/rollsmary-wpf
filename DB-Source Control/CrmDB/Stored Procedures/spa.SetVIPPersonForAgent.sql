@@ -21,7 +21,7 @@ AS
             -- New：判斷戶口是授權人亦或系AGENT（其他戶口類型，不做任何操作）
             SET @sAgentType = (SELECT 'AUTH' FROM RollsMary.dbo.mAgent WHERE wAgentCodeIn = @pAgentCodeIn AND wType = 'AUTH');
             SET @sAgentType = ISNULL(@sAgentType, (SELECT 'AGENT' FROM RollsMary.dbo.mAgent WHERE wAgentCodeIn = @pAgentCodeIn AND wType = 'AGENT'));
-            
+
             -- 授權人
             IF @sAgentType = 'AUTH'
             BEGIN
@@ -81,7 +81,6 @@ AS
                 -- 新加的授權人不會直接生成生日記錄，後面Call RecalVIPPersonBirthday只需要Update跟進
                 SET @sYear = YEAR(@sNow);
                 EXEC util.RecalVIPPersonBirthday @sYear, 'Y', @sVIPPersonRid, @pAgentCodeIn;
-
             END
         END
     END

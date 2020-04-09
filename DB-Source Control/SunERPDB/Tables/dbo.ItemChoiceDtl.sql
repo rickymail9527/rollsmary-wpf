@@ -7,5 +7,3 @@ CREATE TABLE [dbo].[ItemChoiceDtl]
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_ItemChoiceDtl_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
 ) ON [OLTP_DFG]
 GO
-EXEC sp_addextendedproperty N'MS_Description', N'A / T', 'SCHEMA', N'dbo', 'TABLE', N'ItemChoiceDtl', 'COLUMN', N'RecStatus'
-GO

@@ -17,14 +17,20 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 	SELECT ma.wAgentCodeIn AS AgentCodeIn,
-	      CONCAT(ma.wAgentCode, ' | ', ma.wCName) AS AgentCodeDisplay,
-		  ma.wAgentCode AS AgentCode, 
-		  ma.wAgentCode_Old AS AgentCode_Old,
-		  ma.wAgentCode_Src AS AgentCode_Src,
-		  ma.wCName AS AgentCName
-		FROM RollsMary.dbo.mAgent ma
-		WHERE ma.wUpLvlAgentCodeIn = @pLvlAgentCodeIn AND ma.wType = 'AGENT' AND ma.wStatus IN('A','I') AND ma.wIsShareGrp = ''
-
+		CONCAT (
+			ma.wAgentCode,
+			' | ',
+			ma.wCName
+			) AS AgentCodeDisplay,
+		ma.wAgentCode AS AgentCode,
+		ma.wAgentCode_Old AS AgentCode_Old,
+		ma.wAgentCode_Src AS AgentCode_Src,
+		ma.wCName AS AgentCName
+	FROM RollsMary.dbo.mAgent ma
+	WHERE ma.wUpLvlAgentCodeIn = @pLvlAgentCodeIn
+		AND ma.wType = 'AGENT'
+		AND ma.wStatus IN ('A', 'I')
+		AND ma.wIsShareGrp = ''
 
 END
 GO

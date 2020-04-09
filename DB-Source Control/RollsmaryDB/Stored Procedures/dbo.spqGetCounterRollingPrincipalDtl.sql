@@ -17,36 +17,32 @@ BEGIN
 --EXEC	[dbo].[spqGetCounterRollingPrincipalDtl] @pTranNo = N'1000280380'
 SET NOCOUNT ON
 	SELECT 
-		erd.RowID,
-		erd.wRolling/10000 as wRolling,
-		ISNULL(eit.wTranType,'CASH') as wTranType,
-		eit.wRefNo,
-		eit.wAmount/10000 as wAmount,
-		eit.wTotSetAmt/10000 as wTotSetAmt,
-		erd.wrollDateTime,
-		erd.wRemark,
-		erd.wIsMthInterestRoll,
-		erd.wIsLocalCapital 
+		ERD.RowID,
+		ERD.wRolling/10000 as wRolling,
+		ISNULL(EIT.wTranType,'CASH') as wTranType,
+		EIT.wRefNo,
+		EIT.wAmount/10000 as wAmount,
+		EIT.wTotSetAmt/10000 as wTotSetAmt,
+		ERD.wrollDateTime,
+		ERD.wRemark,
+		ERD.wIsMthInterestRoll,
+		ERD.wIsLocalCapital 
 	FROM 
-		eRollTranDtl as erd 
-	LEFT JOIN dbo.eRollTranDtlIOU ertdi ON ertdi.wReferRID = erd.RowID
+		eRollTranDtl as ERD 
 	LEFT JOIN 
-		eIOUTran as eit on  ertdi.wIOURefNo=eit.wRefNo
+		eIOUTran as EIT on  ERD.wIOURefNo=EIT.wRefNo
 	LEFT JOIN
-		eRollTran rt ON rt.wTranNo = ertdi.wTranNo
+		eRollTran rt ON rt.wTranNo = ERD.wTranNo
 	WHERE
-			ertdi.wTranNo=@pTranNo
+			ERD.wTranNo=@pTranNo
 		AND
-			(eit.wTranType  IN ('SO','IO','CIO','PO') or ISNULL(eit.wTranType,'CASH')='CASH')
+			(EIT.wTranType  IN ('SO','IO','CIO') or ISNULL(EIT.wTranType,'CASH')='CASH')
 		AND
-			erd.wSetType='KEY'
+			ERD.wSetType='KEY'
 
 
 
 END
-
-
-
 
 
 

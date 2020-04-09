@@ -279,11 +279,10 @@ AS
 			BEGIN
 				SET @sRefRowID=(SELECT  tr.RowID FROM #tempRowID tr WHERE tr.RowNum=@sLoopCount)
 			
-				EXEC spa.SetProcessAgentActivityDtl @pRefRowID = @sRefRowID,               -- bigint
-				                                    @pProcessCode = @pProcessCode,           -- varchar(50)
-				                                    @pErrCode = @pErrCode OUTPUT, -- int
-				                                    @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-			
+				EXEC spa.SetProcessAgentActivity @pRefRowID = @sRefRowID,               -- bigint
+				                                 @pProcessCode = @pProcessCode,           -- varchar(50)
+				                                 @pErrCode = @pErrCode OUTPUT, -- int
+				                                 @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 				
 				IF @pErrCode!=0 BEGIN
 					PRINT 'error code : ' +CAST( @pErrCode AS VARCHAR(10)) + ' , message: ' + @pErrMsg+' , rowid: '+ CAST(@sRefRowID AS NVARCHAR(30))

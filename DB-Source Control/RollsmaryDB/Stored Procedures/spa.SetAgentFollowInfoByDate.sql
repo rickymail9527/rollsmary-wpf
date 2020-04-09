@@ -31,14 +31,8 @@ BEGIN
 	   @sLoopStart		INT		  = 1,
 	   @sUpdDt		DATETIME2	  = dbo.fnUTC8Now(),
 	   @stmpCount INT = 0,
-	   @sTmpDtlRowID BIGINT = 0 ,
-	   @pIsSyncToSUNPBX BIT =0,
-	   @pAgentCodeIn VARCHAR(14);
+	   @sTmpDtlRowID BIGINT = 0 ;
     DECLARE @sReturnRowID TABLE (RowID BIGINT);
-
-	DECLARE @sAgentCodeInSyncToSUNPBX TABLE(
-		wAgentCodeIn VARCHAR(14)
-	)
 
    /*
 	SELECT RowID 
@@ -103,7 +97,7 @@ BEGIN
 	  	  IF (SELECT RecordState FROM #sDataSet_SetStaffFollow WHERE wRowNum = @sLoopStart) = 'I'
 		  BEGIN
 
-		  	IF ISNULL((SELECT wAgentFollowRid FROM #sDataSet_SetStaffFollow WHERE wRowNum = @sLoopStart), 0) = 0
+		  		 IF ISNULL((SELECT wAgentFollowRid FROM #sDataSet_SetStaffFollow WHERE wRowNum = @sLoopStart), 0) = 0
 			 BEGIN
 				EXEC spa.GetRowID @pMainCompNo, @sHdrTableName, @sHdrRowID OUTPUT;
 
@@ -141,9 +135,7 @@ BEGIN
 					 AND ISNULL(wAgentFollowRid, 0) = 0;
 			 END;
 
-		 SET @pIsSyncToSUNPBX=1;
-		 INSERT INTO @sAgentCodeInSyncToSUNPBX
-	     SELECT tmp.wAgentCodeIn FROM #sDataSet_SetStaffFollow tmp WHERE tmp.wRowNum = @sLoopStart;
+
 
 
 		 EXEC spa.GetRowID @pMainCompNo, @sDtlTableName, @sDtlRowID OUTPUT;
@@ -221,27 +213,6 @@ BEGIN
 
 	  END;
 	  
-	     IF @pIsSyncToSUNPBX =1
-		BEGIN							
-				DECLARE MY_CURSOR CURSOR 
-				LOCAL STATIC READ_ONLY FORWARD_ONLY
-				FOR 
-				SELECT DISTINCT wAgentCodeIn 
-				FROM @sAgentCodeInSyncToSUNPBX
-
-				OPEN MY_CURSOR
-				FETCH NEXT FROM MY_CURSOR INTO @pAgentCodeIn
-				WHILE @@FETCH_STATUS = 0
-				BEGIN 					
-					EXEC [spa].[SetSyncApiToSUNPBX] @pAgentCodeIn
-					FETCH NEXT FROM MY_CURSOR INTO @pAgentCodeIn
-				END
-				CLOSE MY_CURSOR
-				DEALLOCATE MY_CURSOR			
-		END
-
-
-
 	    SELECT tmp.RowID AS RowID FROM #sDataSet_SetStaffFollow tmp;
 	   	
 	   	
