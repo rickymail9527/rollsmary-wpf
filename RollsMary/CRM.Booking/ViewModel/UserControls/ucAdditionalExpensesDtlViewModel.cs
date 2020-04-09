@@ -2,6 +2,7 @@
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -1004,7 +1005,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                         () => _paymentMethodLst = this.LoadPaymentMethod(),
                         () => _expenseTypeLst = this.LoadExpenseType(),
                         () => _giftReasonLst = Helper.Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _travelAgencyList = LoadSupplier(),
+                        () => _travelAgencyList = TravelAgencyList.GetAddExpTravelAgencyLst(),
                         () => _spaLst = this.LoadSpa(),
                         () => _restaurantSettingsLst = this.LoadRestaurantSettings());
                 });
@@ -1018,8 +1019,9 @@ namespace CRM.Booking.ViewModel.UserControls {
                 GiftReasonLst = _giftReasonLst;
                 SupplierLst = _travelAgencyList;
 
-                if (SupplierLst?.Count > 0 && TravelAgencyRid > 0)
-                    SelectedSupplier = SupplierLst.FirstOrDefault(item => item.Key == TravelAgencyRid.ToString());
+                if (TravelAgencyRid > 0) {
+                    SelectedSupplier = this.SupplierLst?.FirstOrDefault(item => item.Key == TravelAgencyRid.ToString());
+                }
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingAirTicket, ParamIn.bActionType.ToString(), e.Message));
             }
@@ -1074,10 +1076,6 @@ namespace CRM.Booking.ViewModel.UserControls {
             _restaurantSettingsLst.AddRange(_rp?.wLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Key));
 
             return _restaurantSettingsLst;
-        }
-
-        private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(includeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadExpenseType() {

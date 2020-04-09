@@ -265,10 +265,10 @@ namespace CRM.Master.ViewModel {
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 rp = __repository.SetShiftDetails(rt, ParamIn.bActionType);
 
-                if (!rp.msg.Equals("OK") && rp.msg.Contains("50001")) {
-                    string _msg = rp.msg.Replace("(50001)", "");
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wShift, ParamIn.bActionType.ToString(), _msg));
+                if (!rp.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wShift, ParamIn.bActionType.ToString(), rp?.msg));
                 } else {
+                    ShowMessage(DialogType.Information, string.Format("{0} - {1}", ParamIn.bActionType.ToString(), Lang.global_msgSuccess));
                     Run_CloseCommand();
                 }
 
