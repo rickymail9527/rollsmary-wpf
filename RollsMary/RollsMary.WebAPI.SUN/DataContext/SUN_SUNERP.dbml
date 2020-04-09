@@ -867,27 +867,6 @@
       <Column Name="RecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetCreditFollowSnapshotAgentList" Method="SUN_GetCreditFollowSnapshotAgentList">
-    <Parameter Name="pRecDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pUsrID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="SUN_GetCreditFollowSnapshotAgentListResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(70)" CanBeNull="true" />
-      <Column Name="RecStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="TeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="RecDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="OverDueAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="FreezeAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="PenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="CreditFollowRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="CreditFollowCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CreditControlNoticeRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="RecCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUN_GetCreditControlDashboard" Method="SUN_GetCreditControlDashboard">
     <ElementType Name="SUN_GetCreditControlDashboardResult">
       <Column Name="RecType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
@@ -1192,6 +1171,28 @@
       <Column Name="DocumentType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="DocName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="DocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetCreditFollowSnapshotAgentList" Method="SUN_GetCreditFollowSnapshotAgentList">
+    <Parameter Name="pRecDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pUsrID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUN_GetCreditFollowSnapshotAgentListResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(70)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="TeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RecDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="OverDueAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="FreezeAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="PenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="CreditFollowRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreditFollowCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreditControlNoticeRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="IsDirectCreditAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="RecCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
