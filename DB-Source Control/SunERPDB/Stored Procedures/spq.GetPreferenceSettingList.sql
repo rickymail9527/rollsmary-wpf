@@ -101,14 +101,14 @@ BEGIN
 		ps.CrtBy,
 		ps.UpdBy,
 		ISNULL(mu.wCName,'') AS UpdCName,
-		ISNULL(mu2.wCName,'') AS CrtCName,
-		ISNULL(pd.RowID,0) AS PreferenceDeptRID,
-		ISNULL(pd.IsView,'') AS IsView,
-		ISNULL(ml.wCode,'') AS DeptCode
+		ISNULL(mu2.wCName,'') AS CrtCName
+		--ISNULL(pd.RowID,0) AS PreferenceDeptRID,
+		--ISNULL(pd.IsView,'') AS IsView,
+		--ISNULL(ml.wCode,'') AS DeptCode
 	FROM dbo.PreferenceSetting ps
 	INNER JOIN #sPreferenceCombineName cnn ON  ps.RowID = cnn.RowID
-	left JOIN SUNERP.dbo.PreferenceDept pd ON ps.RowID = pd.PreferenceSettingRID AND pd.RecStatus = 'A'
-	LEFT JOIN RollsMary.dbo.mLookUp ml ON ml.wCode = pd.DeptCode AND ml.wType = 'PREFERENCE_DEPT'
+	--left JOIN SUNERP.dbo.PreferenceDept pd ON ps.RowID = pd.PreferenceSettingRID AND pd.RecStatus = 'A'
+	--LEFT JOIN RollsMary.dbo.mLookUp ml ON ml.wCode = pd.DeptCode AND ml.wType = 'PREFERENCE_DEPT'
 	--left JOIN RollsMary.dbo.mDepartment mdt ON mdt.RowID = pd.DeptRID
 	LEFT JOIN RollsMary.dbo.mUsr mu ON ps.UpdBy = mu.RowID
 	LEFT JOIN RollsMary.dbo.mUsr mu2 ON ps.CrtBy = mu2.RowID

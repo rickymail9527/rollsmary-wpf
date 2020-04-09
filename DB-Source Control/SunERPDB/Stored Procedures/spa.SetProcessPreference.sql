@@ -8,7 +8,7 @@ CREATE PROCEDURE [spa].[SetProcessPreference]
 (
     @pBaseJson		NVARCHAR(MAX),
 	@pJson			NVARCHAR(MAX),
-	@pDeptJson       NVARCHAR(MAX),
+	--@pDeptJson       NVARCHAR(MAX),
     @pMainCompNo	INT,
 	@pIsReturnRID	CHAR(1) = 'Y',
     @pErrCode		INT = 0 OUTPUT,
@@ -23,7 +23,7 @@ BEGIN
     	@sBeginTranCount		INT = 0,
         @sRecCount				INT = 0,
         @sRuningIndex			INT = 1,
-        @sPreferenceSettingRID					BIGINT = 0,
+        --@sPreferenceSettingRID					BIGINT = 0,
 		@sJson				    NVARCHAR(MAX),
 		@sDeptJson				    NVARCHAR(MAX),
 		@sNow						DATETIME2 = dbo.fnUTC8Now(),
@@ -64,20 +64,20 @@ BEGIN
     );
 
 
-    DECLARE @vDataSet_SetPreferenceDept TABLE
-    (
-        RowID BIGINT, 
-	    PreferenceSettingRID BIGINT, 
-	    DeptRID  bigint, 
-		DeptCode VARCHAR(20),
-	    IsView char(1),
-	    RecStatus char(1),
-	    UpdBy bigint, 
-		UpdDT datetime2(7),
-		CrtBy bigint,
-		CrtTimestamp DATETIME2(7),
-		RecordState VARCHAR(1)
-    );
+  --  DECLARE @vDataSet_SetPreferenceDept TABLE
+  --  (
+  --      RowID BIGINT, 
+	 --   PreferenceSettingRID BIGINT, 
+	 --   DeptRID  bigint, 
+		--DeptCode VARCHAR(20),
+	 --   IsView char(1),
+	 --   RecStatus char(1),
+	 --   UpdBy bigint, 
+		--UpdDT datetime2(7),
+		--CrtBy bigint,
+		--CrtTimestamp DATETIME2(7),
+		--RecordState VARCHAR(1)
+  --  );
 
 
 	CREATE TABLE #sPreferenceSettingRID (
@@ -171,48 +171,48 @@ BEGIN
 	END;
 
 
-	IF @pDeptJson <>'' BEGIN
-		INSERT INTO @vDataSet_SetPreferenceDept
-		(
-			RowID, 
-			PreferenceSettingRID, 
-			DeptRID, 
-			DeptCode,
-		    IsView,
-			RecStatus,
-			UpdBy, 
-			UpdDT,
-			CrtBy,
-			CrtTimestamp,
-			RecordState
-		)   
-		SELECT  RowID, 
-			    PreferenceSettingRID, 
-			    DeptRID, 
-				DeptCode,
-		        IsView,
-			    RecStatus,
-			    UpdBy, 
-			    UpdDT,
-			    CrtBy,
-			    CrtTimestamp,
-			    RecordState
-		 FROM OPENJSON(@pDeptJson)
-			WITH
-			(
-			RowID			        BIGINT '$.RowID',
-			PreferenceSettingRID    BIGINT '$.PreferenceSettingRID',
-			DeptRID		            BIGINT '$.DeptRID',
-			DeptCode		        VARCHAR(20) '$.DeptCode',
-			IsView	                CHAR(1) '$.IsView',
-			RecStatus		        CHAR(1) '$.RecStatus', 
-			UpdBy                   BIGINT '$.UpdBy',
-			UpdDT                   DATETIME2(7) '$.UpdDT',
-			CrtBy                   BIGINT '$.CrtBy',
-			CrtTimestamp		    DATETIME2(7) '$.CrtTimestamp',
-			RecordState		        VARCHAR(1) '$.RecordState'
-			);
-	END;
+	--IF @pDeptJson <>'' BEGIN
+	--	INSERT INTO @vDataSet_SetPreferenceDept
+	--	(
+	--		RowID, 
+	--		PreferenceSettingRID, 
+	--		DeptRID, 
+	--		DeptCode,
+	--	    IsView,
+	--		RecStatus,
+	--		UpdBy, 
+	--		UpdDT,
+	--		CrtBy,
+	--		CrtTimestamp,
+	--		RecordState
+	--	)   
+	--	SELECT  RowID, 
+	--		    PreferenceSettingRID, 
+	--		    DeptRID, 
+	--			DeptCode,
+	--	        IsView,
+	--		    RecStatus,
+	--		    UpdBy, 
+	--		    UpdDT,
+	--		    CrtBy,
+	--		    CrtTimestamp,
+	--		    RecordState
+	--	 FROM OPENJSON(@pDeptJson)
+	--		WITH
+	--		(
+	--		RowID			        BIGINT '$.RowID',
+	--		PreferenceSettingRID    BIGINT '$.PreferenceSettingRID',
+	--		DeptRID		            BIGINT '$.DeptRID',
+	--		DeptCode		        VARCHAR(20) '$.DeptCode',
+	--		IsView	                CHAR(1) '$.IsView',
+	--		RecStatus		        CHAR(1) '$.RecStatus', 
+	--		UpdBy                   BIGINT '$.UpdBy',
+	--		UpdDT                   DATETIME2(7) '$.UpdDT',
+	--		CrtBy                   BIGINT '$.CrtBy',
+	--		CrtTimestamp		    DATETIME2(7) '$.CrtTimestamp',
+	--		RecordState		        VARCHAR(1) '$.RecordState'
+	--		);
+	--END;
 	-- 
 	BEGIN TRY
 		IF @sBeginTranCount = 0 BEGIN
@@ -288,36 +288,36 @@ BEGIN
 		   INNER JOIN dbo.PreferenceSetting ps ON cdl.lvRowID = ps.RowID
 	       WHERE cdl.lvRowID NOT IN (SELECT RowID FROM @vDataSet_SetPreferenceSetting WHERE RecStatus = 'T' AND RecordState = 'U') 
 
-		   INSERT INTO @vDataSet_SetPreferenceDept
-		   (
-		       RowID,
-		       PreferenceSettingRID,
-		       DeptRID,
-		       DeptCode,
-		       IsView,
-		       RecStatus,
-		       UpdBy,
-		       UpdDT,
-		       CrtBy,
-		       CrtTimestamp,
-		       RecordState
-		   )
-		   SELECT 
-		   pd.RowID,
-		   pd.PreferenceSettingRID,
-		   pd.DeptRID,
-		   pd.DeptCode,
-		   pd.IsView,
-		   'T',
-		   dssps.UpdBy,
-		   dssps.UpdDT,
-		   pd.CrtBy,
-		   pd.CrtTimestamp,
-		   'U'
-		   FROM 
-		   @vDataSet_SetPreferenceSetting dssps
-		   INNER JOIN dbo.PreferenceDept pd ON dssps.RowID = pd.PreferenceSettingRID 
-		   WHERE pd.RecStatus = 'A'
+		   --INSERT INTO @vDataSet_SetPreferenceDept
+		   --(
+		   --    RowID,
+		   --    PreferenceSettingRID,
+		   --    DeptRID,
+		   --    DeptCode,
+		   --    IsView,
+		   --    RecStatus,
+		   --    UpdBy,
+		   --    UpdDT,
+		   --    CrtBy,
+		   --    CrtTimestamp,
+		   --    RecordState
+		   --)
+		   --SELECT 
+		   --pd.RowID,
+		   --pd.PreferenceSettingRID,
+		   --pd.DeptRID,
+		   --pd.DeptCode,
+		   --pd.IsView,
+		   --'T',
+		   --dssps.UpdBy,
+		   --dssps.UpdDT,
+		   --pd.CrtBy,
+		   --pd.CrtTimestamp,
+		   --'U'
+		   --FROM 
+		   --@vDataSet_SetPreferenceSetting dssps
+		   --INNER JOIN dbo.PreferenceDept pd ON dssps.RowID = pd.PreferenceSettingRID 
+		   --WHERE pd.RecStatus = 'A'
 		   End
 		    
 			SET @sJson = ''
@@ -357,40 +357,40 @@ BEGIN
 				END;	
 		END
 
-		IF EXISTS(SELECT 1 FROM @vDataSet_SetPreferenceDept pd)
-		BEGIN
+		--IF EXISTS(SELECT 1 FROM @vDataSet_SetPreferenceDept pd)
+		--BEGIN
 		     
-			 SET  @sPreferenceSettingRID = (SELECT TOP 1 (RowID)  FROM #sPreferenceSettingRID)
-		     UPDATE @vDataSet_SetPreferenceDept SET PreferenceSettingRID = @sPreferenceSettingRID
+		--	 SET  @sPreferenceSettingRID = (SELECT TOP 1 (RowID)  FROM #sPreferenceSettingRID)
+		--     UPDATE @vDataSet_SetPreferenceDept SET PreferenceSettingRID = @sPreferenceSettingRID
 
-			 SET @sDeptJson = ''
-		 SELECT @sDeptJson =
-		( SELECT  RowID, 
-			      PreferenceSettingRID, 
-			      DeptRID, 
-				  DeptCode,
-		          IsView,
-			      RecStatus,
-			      UpdBy, 
-			      UpdDT,
-			      CrtBy,
-			      CrtTimestamp,
-			      RecordState
-				  FROM @vDataSet_SetPreferenceDept
-				  FOR JSON PATH, INCLUDE_NULL_VALUES)
+		--	 SET @sDeptJson = ''
+		-- SELECT @sDeptJson =
+		--( SELECT  RowID, 
+		--	      PreferenceSettingRID, 
+		--	      DeptRID, 
+		--		  DeptCode,
+		--          IsView,
+		--	      RecStatus,
+		--	      UpdBy, 
+		--	      UpdDT,
+		--	      CrtBy,
+		--	      CrtTimestamp,
+		--	      RecordState
+		--		  FROM @vDataSet_SetPreferenceDept
+		--		  FOR JSON PATH, INCLUDE_NULL_VALUES)
 
-				EXEC spa.SetPreferenceDept @pBaseJson = @pBaseJson,         -- nvarchar(max)
-				                           @pJSON = @sDeptJson,                 -- nvarchar(max)
-									       @pMainCompNo = @pMainCompNo,             -- int
-									       @pIsReturnRID = 'N',           -- char(1)
-									       @pErrCode = @pErrCode OUTPUT, -- int
-									       @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-				IF @pErrCode > 0
-				BEGIN
-					RAISERROR(@pErrMsg, 16, 1);
-				END;
+		--		EXEC spa.SetPreferenceDept @pBaseJson = @pBaseJson,         -- nvarchar(max)
+		--		                           @pJSON = @sDeptJson,                 -- nvarchar(max)
+		--							       @pMainCompNo = @pMainCompNo,             -- int
+		--							       @pIsReturnRID = 'N',           -- char(1)
+		--							       @pErrCode = @pErrCode OUTPUT, -- int
+		--							       @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+		--		IF @pErrCode > 0
+		--		BEGIN
+		--			RAISERROR(@pErrMsg, 16, 1);
+		--		END;
 
-		END
+		--END
 		
     	-- Return RowID affected
 		IF (@pIsReturnRID = 'Y') BEGIN

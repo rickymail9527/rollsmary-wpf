@@ -163,7 +163,8 @@ BEGIN
 						mata
 					SET
 			            mata.RecStatus = tmp.RecStatus,
-			            --mata.UpdBy = tmp.UpdBy,
+						mata.AgentType = tmp.AgentType,
+			            mata.UpdBy = tmp.UpdBy,
 						mata.UpdDT = @sUpdDt,
 						mata.ApprovedBy = tmp.ApprovedBy,
 						mata.Remark = tmp.Remark
