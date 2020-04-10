@@ -2947,7 +2947,7 @@
 
                             </StackPanel>
                             <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
-                                <CheckBox
+                                <CheckBox Visibility="Hidden"
                                     VerticalAlignment="Center"
                                     VerticalContentAlignment="Center"
                                     Content="{x:Static lang:Lang.txtIsActivatePoker}">
@@ -2961,7 +2961,7 @@
                                     </CheckBox.IsChecked>
                                 </CheckBox>
 
-                                <CheckBox
+                                <CheckBox Visibility="Hidden"
                                     Margin="20,0,0,0"
                                     VerticalAlignment="Center"
                                     VerticalContentAlignment="Center"
@@ -2975,7 +2975,7 @@
                                             ValidatesOnExceptions="True" />
                                     </CheckBox.IsChecked>
                                 </CheckBox>
-                                <CheckBox
+                                <CheckBox Visibility="Hidden"
                                     Margin="20,0,0,0"
                                     VerticalAlignment="Center"
                                     VerticalContentAlignment="Center"
@@ -2989,7 +2989,7 @@
                                             ValidatesOnExceptions="True" />
                                     </CheckBox.IsChecked>
                                 </CheckBox>
-                                <CheckBox
+                                <CheckBox Visibility="Hidden"
                                     Margin="20,0,0,0"
                                     VerticalAlignment="Center"
                                     VerticalContentAlignment="Center"

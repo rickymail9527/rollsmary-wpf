@@ -7,6 +7,7 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -680,14 +681,13 @@ namespace CRM.Booking.ViewModel {
 
 
             if (!string.IsNullOrWhiteSpace(BookingPickUpResult.wDestination) || !string.IsNullOrWhiteSpace(BookingPickUpResult.wDepartAirport)) {
-                var _airportLst = CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(true);
+                var _airportLst = CRM.Share.Global.OptionLst.AirportList.GetAirportLst(true);
                 SelectedDestination = _airportLst?.FirstOrDefault(x => x.Key == BookingPickUpResult.wDestination);
                 SelectedDepartAirport = _airportLst?.FirstOrDefault(x => x.Key == BookingPickUpResult.wDepartAirport);
             }
 
             if (BookingPickUpResult.wTravelAgencyRid > 0) {
-                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPickupTravelAgencyLst(true);
-                SelectedSupplier = _supplierLst?.FirstOrDefault(x => x.Key == BookingPickUpResult.wTravelAgencyRid.ToString());
+                SelectedSupplier = this.SupplierLst?.FirstOrDefault(x => x.Key == BookingPickUpResult.wTravelAgencyRid.ToString());
             }
 
             // SMS keep status for checking
@@ -1006,8 +1006,8 @@ namespace CRM.Booking.ViewModel {
                          () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                          () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
                          () => _pickUpLst = new ObservableCollection<Option>(CRMPickupDropOffLst.Options),
-                         () => _airportLst = LoadAirport(),
-                         () => _supplierLst = LoadSupplier());
+                         () => _airportLst = AirportList.GetAirportLst(false),
+                         () => _supplierLst = TravelAgencyList.GetPickupTravelAgencyLst());
                 });
 
                 PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR"));
@@ -1019,15 +1019,6 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
         }
-
-        private ObservableCollection<Option> LoadAirport() {
-            return CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(false);
-        }
-
-        private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetPickupTravelAgencyLst(false);
-        }
-
         private void LoadProgramAgentLst() {
             var _rt = new GetProgramAgentLstRt { bIp = LoginInfo.wCurrentIp };
             var _rp = this.__repository.GetProgramAgentLst(_rt);
@@ -1045,7 +1036,6 @@ namespace CRM.Booking.ViewModel {
 
             this.ProgramLst = new ObservableCollection<Option>(_lst);
         }
-
         #endregion
 
         #region Load Booking
@@ -2127,8 +2117,9 @@ namespace CRM.Booking.ViewModel {
             if (!string.IsNullOrWhiteSpace(Destination) && AirportLst?.Count > 0)
                 SelectedDestination = AirportLst.FirstOrDefault(item => item.Key == Destination);
 
-            if (BookingPickUpResult.wTravelAgencyRid > 0 && SupplierLst?.Count > 0)
-                SelectedSupplier = SupplierLst.FirstOrDefault(item => item.Key == BookingPickUpResult.wTravelAgencyRid.ToString());
+            if (BookingPickUpResult.wTravelAgencyRid > 0) {
+                SelectedSupplier = this.SupplierLst?.FirstOrDefault(item => item.Key == BookingPickUpResult.wTravelAgencyRid.ToString());
+            }
 
             UcDebitDateVM.UcUpdatedbyVM.wUpdByCName = BookingPickUpResult.wUpdByCName;
             UcDebitDateVM.UcUpdatedbyVM.wUpdDt = BookingPickUpResult.wUpdDt;

@@ -2601,14 +2601,29 @@ namespace RollsMary.Store.ViewModel {
 
                 List<Option> _rtn = new List<Option>();
 
-                if (Repayment_Full_Data != null) {
-                    foreach (var item in Repayment_Full_Data.Where(q => q.wRateType == 'M').OrderBy(o => o.wSourceCurrCode).GroupBy(g => g.wSourceCurrCode)) {
-                        _rtn.Add(new Option() { Key = item.Key, Title = Share.Global.OptionLst.CurrCodeLst.Options.Where(q => q.Key == item.Key).Select(s => s.Title).FirstOrDefault() });
+                if (Vis_Repayment) {
+                    if (Repayment_Full_Data != null) {
+                        foreach (var item in Repayment_Full_Data.Where(q => q.wRateType == 'M').OrderBy(o => o.wSourceCurrCode).GroupBy(g => g.wSourceCurrCode)) {
+                            _rtn.Add(new Option() { Key = item.Key, Title = Share.Global.OptionLst.CurrCodeLst.Options.Where(q => q.Key == item.Key).Select(s => s.Title).FirstOrDefault() });
+                        }
+                        if (_rtn.Count > 0) {
+                            ChipRtnCurrCode = _rtn.FirstOrDefault().Key;
+                        }
                     }
-                    if (_rtn.Count > 0) {
-                        ChipRtnCurrCode = _rtn.FirstOrDefault().Key;
+                } 
+
+                if (Vis_Allow_Freeze) {
+                    if (IOUAllowFreeze_Full_Data != null) {
+                        foreach (var item in IOUAllowFreeze_Full_Data.Where(q => q.wRateType == 'M').OrderBy(o => o.wSourceCurrCode).GroupBy(g => g.wSourceCurrCode)) {
+                            _rtn.Add(new Option() { Key = item.Key, Title = Share.Global.OptionLst.CurrCodeLst.Options.Where(q => q.Key == item.Key).Select(s => s.Title).FirstOrDefault() });
+                        }
+                        if (_rtn.Count > 0) {
+                            ChipRtnCurrCode = _rtn.FirstOrDefault().Key;
+                        }
                     }
                 }
+
+
 
                 return _rtn;
             }
@@ -2622,7 +2637,14 @@ namespace RollsMary.Store.ViewModel {
                     __UcAmountVM_To.wAmount_Win = 0;
                 }
                 Set(() => ChipRtnRate, ref __ChipRtnRate, value);
-                Load_IOUOutstandingByAgent();
+                if (Vis_Repayment) {
+                    Load_IOUOutstandingByAgent();
+                }
+
+                if (Vis_Allow_Freeze) {
+                    Load_IOU_AllowFreeze();
+                }
+                
                 Reset_ExchangeRate();
 
 
@@ -2634,12 +2656,25 @@ namespace RollsMary.Store.ViewModel {
 
                 List<Option> _rtn = new List<Option>();
 
-                if (Repayment_Full_Data != null) {
-                    foreach (var item in Repayment_Full_Data.Where(q => q.wRateType == 'M' && q.wSourceCurrCode == ChipRtnCurrCode).OrderBy(o => o.wSourceFxRate).GroupBy(g => g.wSourceFxRate)) {
-                        _rtn.Add(new Option() { Key = ((decimal)item.Key).ToString("#,##0.######"), Title = ((decimal)item.Key).ToString("#,##0.######") });
+                if (Vis_Repayment) {
+                    if (Repayment_Full_Data != null) {
+                        foreach (var item in Repayment_Full_Data.Where(q => q.wRateType == 'M' && q.wSourceCurrCode == ChipRtnCurrCode).OrderBy(o => o.wSourceFxRate).GroupBy(g => g.wSourceFxRate)) {
+                            _rtn.Add(new Option() { Key = ((decimal)item.Key).ToString("#,##0.######"), Title = ((decimal)item.Key).ToString("#,##0.######") });
+                        }
+                        if (_rtn.Count > 0) {
+                            ChipRtnRate = decimal.Parse(_rtn.FirstOrDefault().Key);
+                        }
                     }
-                    if (_rtn.Count > 0) {
-                        ChipRtnRate = decimal.Parse(_rtn.FirstOrDefault().Key);
+                }
+
+                if (Vis_Allow_Freeze) {
+                    if (IOUAllowFreeze_Full_Data != null) {
+                        foreach (var item in IOUAllowFreeze_Full_Data.Where(q => q.wRateType == 'M' && q.wSourceCurrCode == ChipRtnCurrCode).OrderBy(o => o.wSourceFxRate).GroupBy(g => g.wSourceFxRate)) {
+                            _rtn.Add(new Option() { Key = ((decimal)item.Key).ToString("#,##0.######"), Title = ((decimal)item.Key).ToString("#,##0.######") });
+                        }
+                        if (_rtn.Count > 0) {
+                            ChipRtnRate = decimal.Parse(_rtn.FirstOrDefault().Key);
+                        }
                     }
                 }
 
@@ -3725,15 +3760,15 @@ namespace RollsMary.Store.ViewModel {
                                         wCurrCode = _Fm_CurrCode,
                                         wFxRate = _Fm_FxRate,
                                         wFxRateToHKD = _Fm_FxRateToHKD,
-                                        wRefNo = "",
+                                        wRefNo = item.wRefNo,
                                         wRemark = _Final_Remark,
                                         wSysRemark = wSysRemark_Org,
                                         CapitalDtl = new CapitalTranDtl() {
                                             DtlID = _tmpDtlCount
                                             ,
-                                            wIOURefNo = item.wRefNo
+                                            wIOURefNo = item.wIOURefNo
                                             ,
-                                            wIOURid = item.wIOURid
+                                            wIOURid = item.wIOURid ?? 0
                                             ,
                                             wIOUType = item.wIOUType
                                             ,
@@ -6392,9 +6427,10 @@ namespace RollsMary.Store.ViewModel {
 
                 //Search and fill back the amt to iou
                 if (FinancialServiceType == "WITHDRAWAL" && FinancialActionType == "REPAYMENT") {
-   
-                    foreach (GetIOUOutstandingByAgentResult item in Repayment_Full_Data.Where(q => q.wRefNo == _data.wRefNo)) {
-                        item.wInputIOURtnAmt = Capital_Freeze_Data.Where(q => q.wRefNo == _data.wRefNo && q.wWithdrawAmt > 0).Sum(s => s.wWithdrawAmt);
+                    if (Repayment_Full_Data != null ) {
+                        foreach (GetIOUOutstandingByAgentResult item in Repayment_Full_Data.Where(q => q.wRefNo == _data.wIOURefNo)) {
+                            item.wInputIOURtnAmt = Capital_Freeze_Data.Where(q => q.wIOURefNo == _data.wIOURefNo && q.wWithdrawAmt > 0).Sum(s => s.wWithdrawAmt);
+                        }
                     }
                 }
             }
@@ -6437,6 +6473,11 @@ namespace RollsMary.Store.ViewModel {
                     if (Vis_Allow_Freeze) {
                         UcAmountVM.wAmount = 0;
                     }
+
+
+                    RaisePropertyChanged("Vis_ChipRtnRateType");
+                    RaisePropertyChanged("ChipRtnCurrCodeList");
+                    RaisePropertyChanged("ChipRtnRateList");
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
@@ -6493,7 +6534,16 @@ namespace RollsMary.Store.ViewModel {
         private void Load_IOU_AllowFreeze() {
             if (IOUAllowFreeze_Full_Data != null) {
                 IOUAllowFreeze_Data = new ObservableCollection<GetIOUAllowFreeze_ByAgentResult>(IOUAllowFreeze_Full_Data.Where(q => q.wMType == Freeze_MType).ToList());
+
+
+                if (ChipRtnRateType == "D") {
+                    IOUAllowFreeze_Data = new ObservableCollection<GetIOUAllowFreeze_ByAgentResult>(IOUAllowFreeze_Full_Data.Where(q => q.wMType == Freeze_MType && q.wRateType == ChipRtnRateType.First()).ToList());
+                } else {
+                    IOUAllowFreeze_Data = new ObservableCollection<GetIOUAllowFreeze_ByAgentResult>(IOUAllowFreeze_Full_Data.Where(q => q.wMType == Freeze_MType && q.wRateType == ChipRtnRateType.First() && q.wSourceCurrCode == ChipRtnCurrCode && q.wSourceFxRate == ChipRtnRate).ToList());
+                }
             }
+
+
         }
 
         //Group Marker--------------------------------------------------------------------------------------------------------------------------------------------
@@ -6689,7 +6739,7 @@ namespace RollsMary.Store.ViewModel {
 
         private void Reset_ExchangeRate() {
             UcAmountVM_To.IsMonthRate = false;
-            if (Vis_Repayment && ChipRtnRateType == "M" && ChipRtnRate != null && ChipRtnCurrCode != null) {
+            if ((Vis_Repayment || Vis_Allow_Freeze) && ChipRtnRateType == "M" && ChipRtnRate != null && ChipRtnCurrCode != null) {
 
                 //if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
                 //    wExchangeFxRate = 1;
@@ -7375,7 +7425,7 @@ namespace RollsMary.Store.ViewModel {
 
         public bool Vis_ChipRtnRateType {
             get {
-                if (Repayment_Full_Data != null) {
+                if (Vis_Repayment && Repayment_Full_Data != null) {
 
                     if (Repayment_Full_Data.Where(q => q.wRateType == 'M').Count() > 0) {
                         return AreaType == "O" || FinancialTranType == "CHIPI" ? true : false;
@@ -7386,6 +7436,15 @@ namespace RollsMary.Store.ViewModel {
                         return false;
                     }
 
+                } else if (Vis_Allow_Freeze && IOUAllowFreeze_Full_Data != null) {
+                    if (IOUAllowFreeze_Full_Data.Where(q => q.wRateType == 'M').Count() > 0) {
+                        return AreaType == "O" || FinancialTranType == "CHIPI" ? true : false;
+                    } else {
+                        if (ChipRtnRateType != "D") {
+                            ChipRtnRateType = "D";
+                        }
+                        return false;
+                    }
                 } else {
                     if (ChipRtnRateType != "D") {
                         ChipRtnRateType = "D";

@@ -152,6 +152,8 @@
     <Compile Include="Helper\MaryToReactFunction.cs" />
     <Compile Include="Helper\MenuHandler.cs" />
     <Compile Include="Model\GetBlackListListResult.cs" />
+    <Compile Include="Model\AgentUpdateInfoViewModel.cs" />
+    <Compile Include="Model\PopupAgentDtlLogModel.cs" />
     <Compile Include="Model\UcTelInputModel.cs" />
     <Compile Include="Model\AgentAuthAccessModel.cs" />
     <Compile Include="Model\AgentSummaryCreditInfoModel.cs" />
@@ -233,6 +235,7 @@
     <Compile Include="ViewModel\AgentIdentityLstViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentDtlLogChangeViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentAccountTypeDtlViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentBlackLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentSummaryListV2ViewModel.cs" />
@@ -316,6 +319,9 @@
     </Compile>
     <Compile Include="View\AgentSummary_DICJView.xaml.cs">
       <DependentUpon>AgentSummary_DICJView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAgentDtlLogChangeView.xaml.cs">
+      <DependentUpon>PopupAgentDtlLogChangeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupAgentAccountTypeDtlView.xaml.cs">
       <DependentUpon>PopupAgentAccountTypeDtlView.xaml</DependentUpon>
@@ -537,6 +543,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\AgentSummary_DICJView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupAgentDtlLogChangeView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

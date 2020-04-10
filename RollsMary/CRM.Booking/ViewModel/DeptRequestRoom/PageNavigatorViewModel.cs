@@ -24,5 +24,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             get { return __totalRecord; }
             set { this.SetValue(ref __totalRecord, value); }
         }
+
+        public void Reset() {
+            __pageNum = 1;
+        }
     }
 }

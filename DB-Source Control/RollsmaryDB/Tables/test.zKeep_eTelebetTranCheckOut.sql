@@ -1,0 +1,30 @@
+CREATE TABLE [test].[zKeep_eTelebetTranCheckOut]
+(
+[wRowID] [bigint] NULL,
+[wTranTypeCD] [nvarchar] (255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wMemberSessionID] [bigint] NULL,
+[wMemberUserCode] [float] NULL,
+[wFxCD] [nvarchar] (255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wSiteCD] [nvarchar] (255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wZoneCD] [nvarchar] (255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wZoneChipCDRollexTranID] [bigint] NULL,
+[wSeqNo] [int] NULL,
+[wOpenBal] [numeric] (18, 4) NULL,
+[wWinLoss] [numeric] (18, 4) NULL,
+[wBetAmt] [numeric] (18, 4) NULL,
+[wTips] [float] NULL,
+[wTableBal] [numeric] (18, 4) NULL,
+[wFundOutOpenBal] [numeric] (18, 4) NULL,
+[wFundOutWinLoss] [numeric] (18, 4) NULL,
+[wNRefPur] [numeric] (18, 4) NULL,
+[wTotOpenBal] [numeric] (18, 4) NULL,
+[wTotOpenBal_S] [numeric] (18, 4) NULL,
+[wTotOpenBal_MI] [numeric] (18, 4) NULL,
+[wTotOpenBal_C] [numeric] (18, 4) NULL,
+[wTotOpenBal_I] [numeric] (18, 4) NULL,
+[wTotOpenBal_CI] [numeric] (18, 4) NULL,
+[wIsExit] [bit] NULL,
+[wStatus] [nvarchar] (255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wStampDate] [datetime] NULL
+) ON [OLTP_DFG]
+GO
