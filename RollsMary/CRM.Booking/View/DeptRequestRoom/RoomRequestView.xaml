@@ -187,13 +187,6 @@
                         <Setter Property="BorderBrush" Value="{StaticResource Faded_Blue_FF347BCC}" />
                         <Setter Property="Background" Value="{StaticResource Faded_Blue_FF347BCC}" />
                     </Trigger>
-                    <MultiDataTrigger>
-                        <MultiDataTrigger.Conditions>
-                            <Condition Binding="{Binding IsEditabled}" Value="True" />
-                            <Condition Binding="{Binding IsEdit}" Value="True" />
-                        </MultiDataTrigger.Conditions>
-                        <Setter Property="IsEnabled" Value="True" />
-                    </MultiDataTrigger>
                 </Style.Triggers>
             </Style>
 
@@ -1166,7 +1159,7 @@
                                             </DockPanel>
                                         </Border>
 
-                                        <!--  服務備註  -->
+                                        <!--  客服備註  -->
                                         <StackPanel DockPanel.Dock="Bottom" DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=ListViewItem}}" Visibility="{Binding Source={StaticResource DataContextProxy}, Path=Value.IsServiceRemarkVisible, Converter={ValueToVisibility VisibleMode=VisibleOrCollapsed}, ConverterParameter='True'}">
                                             <Rectangle Height="1" Fill="{StaticResource Faded_Gray_FF8F8F8F}" />
                                             <TextBlock Padding="4,8" FontWeight="Bold" Foreground="{StaticResource TitleForeground}" Text="{x:Static lang:Lang.txtDeptRoomServiceRemark}" />
@@ -1389,12 +1382,19 @@
                                                         <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.global_btnRoomExt}" />
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
-                                                                <CheckBox Width="20" Height="20" IsChecked="{Binding IsExtRoom, Mode=TwoWay}" Style="{StaticResource InputCheckBoxStyle}" />
+                                                                <CheckBox Width="20" Height="20" IsChecked="{Binding IsExtRoom, Mode=TwoWay}" Style="{StaticResource InputCheckBoxStyle}">
+                                                                    <CheckBox.IsEnabled>
+                                                                        <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
+                                                                            <Binding Path="IsEditabled" />
+                                                                            <Binding Path="IsEdit" />
+                                                                        </MultiBinding>
+                                                                    </CheckBox.IsEnabled>
+                                                                </CheckBox>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
                                                     <!--  酒店名稱  -->
-                                                    <GridViewColumn Width="110">
+                                                    <GridViewColumn Width="100">
                                                         <GridViewColumnHeader Content="{x:Static lang:Lang.txtHotelNameTitle}" />
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
@@ -1774,7 +1774,7 @@
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
                                                     <!--  備註  -->
-                                                    <GridViewColumn Width="180" Header="{x:Static lang:Lang.txtRemarkTitle}">
+                                                    <GridViewColumn Width="160" Header="{x:Static lang:Lang.txtRemarkTitle}">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <TextBox
@@ -2049,10 +2049,11 @@
                                                                                     </MultiDataTrigger.Conditions>
                                                                                     <Setter Property="IsReadOnly" Value="False" />
                                                                                 </MultiDataTrigger>
-                                                                                <!--  中央訂房部，唔以走哂所有流程  -->
+                                                                                <!--  中央訂房部，唔以走哂所有流程 (CS轉介太旅、確認派房、已取匙)  -->
                                                                                 <MultiDataTrigger>
                                                                                     <MultiDataTrigger.Conditions>
                                                                                         <Condition Binding="{Binding RowId, Converter={StaticResource NotEqual}, ConverterParameter='0'}" Value="True" />
+                                                                                        <Condition Binding="{Binding IsBilled}" Value="True" />
                                                                                         <Condition Binding="{Binding OldDeptStatus, Converter={StaticResource InList}, ConverterParameter='CS_AH,CS_ST,TK'}" Value="True" />
                                                                                         <Condition Binding="{Binding OldResponseStatus, Converter={StaticResource NotInList}, ConverterParameter='C,CL,RJ,UQ'}" Value="True" />
                                                                                         <Condition Binding="{Binding Source={StaticResource LoginDeptProxy}, Path=Value, Converter={StaticResource Equal}, ConverterParameter='CS_ROOM'}" Value="True" />
@@ -2073,6 +2074,48 @@
                                                                         </Style>
                                                                     </ComboBox.Style>
                                                                 </ComboBox>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <!--  發單  -->
+                                                    <GridViewColumn Width="36">
+                                                        <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtIsBilled}" />
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <CheckBox Width="20" Height="20" IsChecked="{Binding IsBilled, Mode=TwoWay}">
+                                                                    <CheckBox.Style>
+                                                                        <Style TargetType="{x:Type CheckBox}" BasedOn="{StaticResource InputCheckBoxStyle}">
+                                                                            <Setter Property="IsEnabled" Value="False" />
+                                                                            <Style.Triggers>
+                                                                                <!--  CS轉介太旅  -->
+                                                                                <MultiDataTrigger>
+                                                                                    <MultiDataTrigger.Conditions>
+                                                                                        <Condition Binding="{Binding IsEditabled}" Value="True" />
+                                                                                        <Condition Binding="{Binding IsEdit}" Value="True" />
+                                                                                        <Condition Binding="{Binding RowId, Converter={StaticResource NotEqual}, ConverterParameter='0'}" Value="True" />
+                                                                                        <Condition Binding="{Binding OldDeptStatus, Converter={StaticResource Equal}, ConverterParameter='CS_ST'}" Value="True" />
+                                                                                        <Condition Binding="{Binding OldResponseStatus, Converter={StaticResource Equal}, ConverterParameter='P'}" Value="True" />
+                                                                                        <Condition Binding="{Binding Source={StaticResource LoginDeptProxy}, Path=Value, Converter={StaticResource Equal}, ConverterParameter='CS_ROOM'}" Value="True" />
+                                                                                    </MultiDataTrigger.Conditions>
+                                                                                    <Setter Property="IsEnabled" Value="True" />
+                                                                                </MultiDataTrigger>
+                                                                                <!--  確定派房  -->
+                                                                                <MultiDataTrigger>
+                                                                                    <MultiDataTrigger.Conditions>
+                                                                                        <Condition Binding="{Binding IsEditabled}" Value="True" />
+                                                                                        <Condition Binding="{Binding IsEdit}" Value="True" />
+                                                                                        <Condition Binding="{Binding RowId, Converter={StaticResource NotEqual}, ConverterParameter='0'}" Value="True" />
+                                                                                        <Condition Binding="{Binding BookingStatus, Converter={StaticResource Equal}, ConverterParameter='C'}" Value="True" />
+                                                                                        <Condition Binding="{Binding OldDeptStatus, Converter={StaticResource InList}, ConverterParameter='CS_AH, TK'}" Value="True" />
+                                                                                        <Condition Binding="{Binding OldResponseStatus, Converter={StaticResource Equal}, ConverterParameter='P'}" Value="True" />
+                                                                                        <Condition Binding="{Binding Source={StaticResource LoginDeptProxy}, Path=Value, Converter={StaticResource Equal}, ConverterParameter='CS_ROOM'}" Value="True" />
+                                                                                    </MultiDataTrigger.Conditions>
+                                                                                    <Setter Property="IsEnabled" Value="True" />
+                                                                                </MultiDataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </CheckBox.Style>
+                                                                </CheckBox>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
@@ -3586,7 +3629,6 @@
                     </GridView>
                 </ListView.View>
             </ListView>
-
         </DockPanel>
     </AdornerDecorator>
 </UserControl>

@@ -323,6 +323,15 @@
                                         <TextBlock Text="{x:Static lang:Lang.txtHotelRefNo}" />
                                     </GridViewColumnHeader>
                                 </GridViewColumn>
+                                <!--  發單  -->
+                                <GridViewColumn Width="36">
+                                    <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtIsBilled}" />
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox Width="20" Height="20" Style="{StaticResource InputCheckBoxStyle}" IsChecked="{Binding wIsBilled, Converter={Comparison}, ConverterParameter='Y'}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                                 <!--  修改日期/時間  -->
                                 <GridViewColumn DisplayMemberBinding="{Binding wUpdDt}">
                                     <GridViewColumnHeader Content="{x:Static lang:Lang.txtUpdDateTimeTitle}" />

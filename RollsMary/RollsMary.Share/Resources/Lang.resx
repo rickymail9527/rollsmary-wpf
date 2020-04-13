@@ -25898,7 +25898,7 @@
     <value>貴賓服務部</value>
   </data>
   <data name="action_SERVICEREMARK_type" xml:space="preserve">
-    <value>服務備註</value>
+    <value>客服備註</value>
   </data>
   <data name="typeDEPTREQUESTROOM_LOG_Core" xml:space="preserve">
     <value>訂房備註</value>
@@ -33580,7 +33580,7 @@
     <value>電話長度錯誤，請重新輸入</value>
   </data>
   <data name="txtDeptRoomServiceRemark" xml:space="preserve">
-    <value>服務備註：</value>
+    <value>客服備註：</value>
   </data>
   <data name="action_BLACKLIST_type" xml:space="preserve">
     <value>黑名單</value>
@@ -33626,5 +33626,8 @@
   </data>
   <data name="typeHOTELROOMPRICERPT_CRMReport" xml:space="preserve">
     <value>房價報表</value>
+  </data>
+  <data name="txtIsBilled" xml:space="preserve">
+    <value>發單</value>
   </data>
 </root>

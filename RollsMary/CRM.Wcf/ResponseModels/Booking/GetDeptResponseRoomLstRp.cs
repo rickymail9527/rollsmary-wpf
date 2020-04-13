@@ -136,6 +136,14 @@ namespace CRM.Wcf.ResponseModels.Booking {
         public string wEventType { get; set; }
 
         [DataMember]
+        [XmlAttribute]
+        public string wIsBilled { get; set; }
+
+        [DataMember]
+        [XmlAttribute]
+        public string wBookingStatus { get; set; }
+
+        [DataMember]
         [XmlArray("CheckInLst"), XmlArrayItem("CheckIn")]
         public List<CheckInResult> wCheckInLst { get; set; }
     }

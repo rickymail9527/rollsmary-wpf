@@ -340,6 +340,29 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __hotelBookingRid, value); }
         }
 
+        // eBooking.wBookingStatus
+        private string __bookingStatus;
+        [JsonIgnore]
+        public string BookingStatus {
+            get { return __bookingStatus; }
+            set { this.SetValue(ref __bookingStatus, value); }
+        }
+
+        // 發單
+        private bool __isBilled;
+        public bool IsBilled {
+            get { return __isBilled; }
+            set {
+                if (this.SetValue(ref __isBilled, value) && this.IsEdit) {
+                    if (value) {
+                        this.ResponseStatus = "C";
+                    } else {
+                        this.ResponseStatus = this.OldResponseStatus;
+                    }
+                }
+            }
+        }
+
         // 取消原因
         private string __cancelReason;
         public string CancelReason {

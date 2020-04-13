@@ -1042,7 +1042,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 服務備註.
+        ///   Looks up a localized string similar to 客服備註.
         /// </summary>
         public static string action_SERVICEREMARK_type {
             get {
@@ -31495,7 +31495,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 服務備註：.
+        ///   Looks up a localized string similar to 客服備註：.
         /// </summary>
         public static string txtDeptRoomServiceRemark {
             get {
@@ -38747,6 +38747,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIsAuthorized {
             get {
                 return ResourceManager.GetString("txtIsAuthorized", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 發單.
+        /// </summary>
+        public static string txtIsBilled {
+            get {
+                return ResourceManager.GetString("txtIsBilled", resourceCulture);
             }
         }
         

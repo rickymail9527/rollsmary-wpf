@@ -11576,7 +11576,16 @@ namespace CRM.Booking.BookingService {
         private char wIsApprovedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsBilledField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsExtRoomField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLatestDeptStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLatestRepStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
@@ -11794,6 +11803,19 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsBilled {
+            get {
+                return this.wIsBilledField;
+            }
+            set {
+                if ((this.wIsBilledField.Equals(value) != true)) {
+                    this.wIsBilledField = value;
+                    this.RaisePropertyChanged("wIsBilled");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsExtRoom {
             get {
                 return this.wIsExtRoomField;
@@ -11802,6 +11824,32 @@ namespace CRM.Booking.BookingService {
                 if ((this.wIsExtRoomField.Equals(value) != true)) {
                     this.wIsExtRoomField = value;
                     this.RaisePropertyChanged("wIsExtRoom");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLatestDeptStatus {
+            get {
+                return this.wLatestDeptStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLatestDeptStatusField, value) != true)) {
+                    this.wLatestDeptStatusField = value;
+                    this.RaisePropertyChanged("wLatestDeptStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLatestRepStatus {
+            get {
+                return this.wLatestRepStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLatestRepStatusField, value) != true)) {
+                    this.wLatestRepStatusField = value;
+                    this.RaisePropertyChanged("wLatestRepStatus");
                 }
             }
         }
@@ -58317,6 +58365,9 @@ namespace CRM.Booking.BookingService {
         private long wBookingRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBookingStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Booking.BookingService.CheckInResult[] wCheckInLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -58354,6 +58405,9 @@ namespace CRM.Booking.BookingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsApprovedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsBilledField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsExtRoomField;
@@ -58445,6 +58499,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wBookingRidField.Equals(value) != true)) {
                     this.wBookingRidField = value;
                     this.RaisePropertyChanged("wBookingRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBookingStatus {
+            get {
+                return this.wBookingStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBookingStatusField, value) != true)) {
+                    this.wBookingStatusField = value;
+                    this.RaisePropertyChanged("wBookingStatus");
                 }
             }
         }
@@ -58614,6 +58681,19 @@ namespace CRM.Booking.BookingService {
                 if ((object.ReferenceEquals(this.wIsApprovedField, value) != true)) {
                     this.wIsApprovedField = value;
                     this.RaisePropertyChanged("wIsApproved");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsBilled {
+            get {
+                return this.wIsBilledField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsBilledField, value) != true)) {
+                    this.wIsBilledField = value;
+                    this.RaisePropertyChanged("wIsBilled");
                 }
             }
         }
@@ -60629,6 +60709,9 @@ namespace CRM.Booking.BookingService {
         private char wIsApprovedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsBilledField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsExtRoomField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -60884,6 +60967,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wIsApprovedField.Equals(value) != true)) {
                     this.wIsApprovedField = value;
                     this.RaisePropertyChanged("wIsApproved");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsBilled {
+            get {
+                return this.wIsBilledField;
+            }
+            set {
+                if ((this.wIsBilledField.Equals(value) != true)) {
+                    this.wIsBilledField = value;
+                    this.RaisePropertyChanged("wIsBilled");
                 }
             }
         }

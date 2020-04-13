@@ -303,7 +303,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (roomResponse?.IsEditabled == true) {
                 roomResponse.IsEdit = true;
 
-                var copyRoomResponse = new RoomResponseModel(roomResponse.DeptRequestRoomRid, roomResponse.DeptStatus, roomResponse.ResponseStatus, roomResponse.GUID);
+                var copyRoomResponse = new RoomResponseModel(roomResponse.DeptRequestRoomRid, roomResponse.OldDeptStatus, roomResponse.OldResponseStatus, roomResponse.GUID);
                 RollsMary.Share.Utils.CopyClassProperties(roomResponse, ref copyRoomResponse);
                 this.EditRespRoomHistory.Add(copyRoomResponse);
             }
@@ -632,7 +632,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 Status = result.wStatus,
                 HotelBookingRid = result.wBookingRid,
                 HotelRefNo = result.wHotelRefNo,
-                IsExtRoom = result.wIsExtRoom == "Y"
+                BookingStatus = result.wBookingStatus,
+                IsExtRoom = result.wIsExtRoom == "Y",
+                IsBilled = result.wIsBilled == "Y",
             };
 
             if (_result != null && result.wCheckInLst?.Length > 0) {
@@ -797,7 +799,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 wGUID = pRoomResponse.GUID,
                 wBookingRid = pRoomResponse.HotelBookingRid,
                 wCancelReason = pRoomResponse.CancelReason,
-                wIsExtRoom = pRoomResponse.IsExtRoom ? 'Y' : 'N'
+                wIsExtRoom = pRoomResponse.IsExtRoom ? 'Y' : 'N',
+                wIsBilled = pRoomResponse.IsBilled ? 'Y' : 'N'
             };
         }
         #endregion
