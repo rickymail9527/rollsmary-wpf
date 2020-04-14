@@ -33611,4 +33611,7 @@
   <data name="action_NOTIFICATION_type" xml:space="preserve">
     <value>通知</value>
   </data>
+  <data name="typeSUNERP_APPROVAL_CAGEPROCESS_Core" xml:space="preserve">
+    <value>賬房處理</value>
+  </data>
 </root>
