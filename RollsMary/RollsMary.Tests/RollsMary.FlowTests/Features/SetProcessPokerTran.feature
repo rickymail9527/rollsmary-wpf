@@ -5,20 +5,20 @@
 
 Background:
 
-	Given get steps from feature Poker of processGrp 'SetProcessPokerTran'
+	Given [POKER] get steps from feature Poker of processGrp 'SetProcessPokerTran'
 
 Scenario: Test SetProcessPokerTran
 
-	Given fund in 100000 and prepare send SMS
+	Given [POKER] fund in 100000 and prepare send SMS
 
-	Then agent set process poker tran of 200000
+	Then [POKER] agent set process poker tran of 200000
 
-	Then set rolling (step 11, 12, 13)
+	Then [POKER] set rolling (step 11, 12, 13)
 
-	Then set rolling (step 14, 15, 16)
+	Then [POKER] set rolling (step 14, 15, 16)
 
-	Then set rolling centre poker
+	Then [POKER] set rolling centre poker
 
-	Then set rolling centre exchange
+	Then [POKER] set rolling centre exchange
 
-	Then end process
+	Then [POKER] end process

@@ -5,14 +5,14 @@
 	
 Background:
 
-	Given get steps from feature Scm of processGrp 'SetCustomerFundIn'
+	Given [SCM] get steps from feature Scm of processGrp 'SetCustomerFundIn'
 
 Scenario: Test SetCustomerFundIn
 
-	Given A new Telebet Customer with assign credit 90000
+	Given [SCM] A new Telebet Customer with assign credit 90000
 
-	Then fund in with no wallet
+	Then [SCM] fund in with no wallet
 
-	Then fund in approvalled
+	Then [SCM] fund in approvalled
 
-	Then customer leave
+	Then [SCM] customer leave

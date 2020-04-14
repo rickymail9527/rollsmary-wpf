@@ -7,7 +7,7 @@ namespace RollsMary.Data.TestsFlow.StepDefinitions {
 
         private Data.FlowTests.PokerFlowTests _flowTest = null;
 
-        [Given(@"get steps from feature Poker of processGrp '(.*)'")]
+        [Given(@"\[POKER] get steps from feature Poker of processGrp '(.*)'")]
         public void GivenGetStepsFromFeaturePokerOfProcessGrp(string p0) {
             _flowTest = new Data.FlowTests.PokerFlowTests();
             _flowTest.Setup();
@@ -15,7 +15,7 @@ namespace RollsMary.Data.TestsFlow.StepDefinitions {
             Assert.IsTrue(pass, "stepStart: it is OK?");
         }
 
-        [Given(@"fund in (.*) and prepare send SMS")]
+        [Given(@"\[POKER] fund in (.*) and prepare send SMS")]
         public void GivenFundInAndPrepareSendSMS(int p0) {
             bool pass = true;
 
@@ -36,7 +36,7 @@ namespace RollsMary.Data.TestsFlow.StepDefinitions {
 
         }
 
-        [Then(@"agent set process poker tran of (.*)")]
+        [Then(@"\[POKER] agent set process poker tran of (.*)")]
         public void ThenAgentSetProcessPokerTranOf(int p0) {
             bool pass = true;
 
@@ -67,7 +67,7 @@ namespace RollsMary.Data.TestsFlow.StepDefinitions {
 
         }
 
-        [Then(@"set rolling \(step (.*), (.*), (.*)\)")]
+        [Then(@"\[POKER] set rolling \(step (.*), (.*), (.*)\)")]
         public void ThenSetRollingStep(int p0, int p1, int p2) {
             bool pass = true;
 
@@ -88,7 +88,7 @@ namespace RollsMary.Data.TestsFlow.StepDefinitions {
 
         }
 
-        [Then(@"set rolling centre poker")]
+        [Then(@"\[POKER] set rolling centre poker")]
         public void ThenSetRollingCentrePoker() {
             bool pass = true;
 
@@ -109,7 +109,7 @@ namespace RollsMary.Data.TestsFlow.StepDefinitions {
 
         }
 
-        [Then(@"set rolling centre exchange")]
+        [Then(@"\[POKER] set rolling centre exchange")]
         public void ThenSetRollingCentreExchange() {
             bool pass = true;
 
@@ -130,7 +130,7 @@ namespace RollsMary.Data.TestsFlow.StepDefinitions {
 
         }
 
-        [Then(@"end process")]
+        [Then(@"\[POKER] end process")]
         public void ThenEndProcess() {
             bool pass = true;
 

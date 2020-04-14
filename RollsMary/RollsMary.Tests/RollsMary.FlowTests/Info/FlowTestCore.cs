@@ -317,7 +317,8 @@ namespace RollsMary.Data.FlowTests {
         }
 
         public bool stepDataCompare() {
-            return _ctrl.stepDataCompare();
+            return safeStep(_ctrl.stepDataCompare());
+            //return _ctrl.stepDataCompare();
         }
 
         public bool stepFinish() {
