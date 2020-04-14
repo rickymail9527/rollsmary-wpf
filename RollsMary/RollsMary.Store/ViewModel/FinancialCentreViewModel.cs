@@ -489,7 +489,7 @@ namespace RollsMary.Store.ViewModel {
                     AreaType = "L";
 
                     UcAmount_DepositTypeVM.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
-                    UcAmount_DepositTypeVM.wAmount = ((SUNAppQRCodeDtlModel)ParamIn.bData).amount * 10000;
+                    UcAmount_DepositTypeVM.wAmount = (((SUNAppQRCodeDtlModel)ParamIn.bData).amount ?? 0) * 10000;
                 }
 
                 if (((SUNAppQRCodeDtlModel)ParamIn.bData).serviceType == 3) {
@@ -498,7 +498,7 @@ namespace RollsMary.Store.ViewModel {
                     AreaType = "L";
 
                     UcAmountVM.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
-                    UcAmountVM.wAmount = ((SUNAppQRCodeDtlModel)ParamIn.bData).amount * 10000;
+                    UcAmountVM.wAmount = (((SUNAppQRCodeDtlModel)ParamIn.bData).amount ?? 0) * 10000;
                 }
   
             }
