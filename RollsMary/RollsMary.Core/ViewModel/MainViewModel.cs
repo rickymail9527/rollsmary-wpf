@@ -5028,7 +5028,7 @@ namespace RollsMary.Core.ViewModel {
                 recStatusKeys = new List<string> { CreditApplicationStatus.APPROVED.ToString() },
                 states = new List<string> { "UNCOMPLETED" }
             };
-            CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.ApprovalCefView", ViewModelCode.SUNERP_APPROVAL, new ModelBase() { bData = _filter });
+            CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.ApprovalCefView", ViewModelCode.SUNERP_APPROVAL, new ModelBase() { bData = _filter }, ActionType.NOTIFICATION);
         }
 
         private void OnPitCommand() {

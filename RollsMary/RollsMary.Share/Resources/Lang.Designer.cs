@@ -736,6 +736,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 通知.
+        /// </summary>
+        public static string action_NOTIFICATION_type {
+            get {
+                return ResourceManager.GetString("action_NOTIFICATION_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不發送SMS(不活躍戶口).
         /// </summary>
         public static string action_NOTSENDSMS_type {

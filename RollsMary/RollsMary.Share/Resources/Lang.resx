@@ -33608,4 +33608,7 @@
   <data name="txtCreditApplicationTempExpiryDateNullMsg" xml:space="preserve">
     <value>結束日期沒有存值。</value>
   </data>
+  <data name="action_NOTIFICATION_type" xml:space="preserve">
+    <value>通知</value>
+  </data>
 </root>
