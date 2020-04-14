@@ -2079,7 +2079,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             if (isSuccess) {
                 try {
-                    this.SendSunPeopleIMMessage(new SenSendSunPeopleIMMessageRt { pRequestNo = requestNo, pSender = userId });
+                    this.SendSunPeopleIMMessage(new SendSunPeopleIMMessageRt { pRequestNo = requestNo, pSender = userId });
                 } catch { }
             }
         }
@@ -2248,8 +2248,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         // 5.8 Send SunPeople IM Message
         [HttpPost]
-        public JsonResult<SenSendSunPeopleIMMessageRp> SendSunPeopleIMMessage([FromBody]SenSendSunPeopleIMMessageRt pRt) {
-            var _rp = new SenSendSunPeopleIMMessageRp() {
+        public JsonResult<SendSunPeopleIMMessageRp> SendSunPeopleIMMessage([FromBody]SendSunPeopleIMMessageRt pRt) {
+            var _rp = new SendSunPeopleIMMessageRp() {
                 wCode = 0,
                 wSuccess = true,
                 wMessage = string.Empty
@@ -2261,6 +2261,42 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 using (var _dc = new SUNVIPDataContext(__cs)) {
                     _dc.SUNVIP_SetSunPeopleIMMessage(XElement.Parse(_xml));
                 }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        // 5.9 OP#36993, 新增房價API
+        [HttpPost]
+        public JsonResult<GetDeptRoomPriceRp> GetDeptRoomPrice([FromBody]GetDeptRoomPriceRt pRt) {
+            var _rp = new GetDeptRoomPriceRp() {
+                wCode = 0,
+                wSuccess = true,
+                wMessage = string.Empty
+            };
+
+            try {
+                var _errMsg = string.Empty;
+                var _errCode = default(int?);
+                var _lst = default(SUNCRM_GetDeptRoomPriceResult[]);
+
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    _lst = _dc.SUNCRM_GetDeptRoomPrice(pRt.pDeptRespRoomRID, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                _rp.wCode = _errCode.GetValueOrDefault();
+                _rp.wSuccess = !(_errCode > 0);
+                _rp.wMessage = _errMsg;
+                _rp.wResult = !_rp.wSuccess ? null : _lst?.Select(item => new GetDeptRoomPriceResult {
+                    wDate = item.wDate,
+                    wCurrCode = item.wCurrCode,
+                    wPrice = item.wPrice,
+                    wRoomQty = item.wRoomQty,
+                }).ToArray();
             } catch (Exception e) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
