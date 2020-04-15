@@ -527,7 +527,7 @@
     <Compile Include="ResponseModels\Agent\CheckAgentIsCategoryInActiveWhiteListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeLabelRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPointExpCreditRp.cs" />
-    <Compile Include="ResponseModels\Agent\GetBlackListInfoByMatchKeyRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetBlackListInfoByMatchKeyV2Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackList_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummaryProfileNotifyByAgentCodeInRp.cs" />
@@ -614,7 +614,7 @@
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marker\GetAgentOverdueMarkerSummaryByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marker\GetBPlayTranDtl_MarkerRp.cs" />
-    <Compile Include="ResponseModels\Marker\GetBlackListInfoByMatchKeyRp.cs" />
+    <Compile Include="ResponseModels\Marker\GetBlackListInfoByMatchKeyV2Rp.cs" />
     <Compile Include="ResponseModels\Marker\GetTelebetWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marker\SetProcessTelebetWalletTranRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentFollowByIsCommRp.cs" />
@@ -939,7 +939,7 @@
     <Compile Include="ResponseModels\Poker\SetPokerAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Poker\SetProcessPokerNewsRp.cs" />
-    <Compile Include="ResponseModels\Rolling\GetBlackListInfoByMatchKeyRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetBlackListInfoByMatchKeyV2Rp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPitRequestListCountRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetProgramCentreAgentRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPokerAgentRollInfoRp.cs" />
@@ -1756,7 +1756,7 @@
     <Compile Include="ResponseModels\Store\GetAgentOverdueMarkerSummaryByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Store\GetAgentProfileHoldChipTranListRp.cs" />
     <Compile Include="ResponseModels\Store\GetBPlayTranDtl_StoreRp.cs" />
-    <Compile Include="ResponseModels\Store\GetBlackListInfoByMatchKeyRp.cs" />
+    <Compile Include="ResponseModels\Store\GetBlackListInfoByMatchKeyV2Rp.cs" />
     <Compile Include="ResponseModels\Store\GetGroupMarkerInfo_ByAgentRp.cs" />
     <Compile Include="ResponseModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetProgramCentreAgentRp.cs" />

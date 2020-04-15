@@ -283,6 +283,11 @@ namespace RollsMary.Core.ViewModel {
             //        ShowMessage(DialogType.Error, "IM Service Auth failure");
             //    }
             //});
+
+            if (!GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.IsRegistered<PopupBlackLstViewModel>()) {
+                GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Register<PopupBlackLstViewModel>();
+                Microsoft.Practices.ServiceLocation.ServiceLocator.Current.GetInstance<PopupBlackLstViewModel>();
+            }
         }
 
         //private void Xmpp_NewMessage(User arg1, string arg2) {

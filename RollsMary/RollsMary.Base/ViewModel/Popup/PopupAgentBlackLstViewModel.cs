@@ -1,20 +1,26 @@
 ﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Agent.Service;
+using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
+using RollsMary.Base.Service;
+using RollsMary.Base.View.Popup;
 using RollsMary.Base.View.UserControls;
-using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global.Constants;
+using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Threading;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 
-namespace RollsMary.Agent.ViewModel.Popup {
+namespace RollsMary.Base.ViewModel.Popup {
     public class PopupAgentBlackLstViewModel : ViewModelBase {
         public override void Cleanup() {
             base.Cleanup();
 
         }
-        private AgentRepository _repository = new AgentRepository();
+
+        private BaseRepository _repository = new BaseRepository();
         private string _title_;
         public string Title {
             get { return _title_; }
@@ -83,8 +89,18 @@ namespace RollsMary.Agent.ViewModel.Popup {
     }
 
     public class BlackListItem {
-        public string Text { get; set; }
+        public string BlackListName { get; set; }
+        public string BlackListType { get; set; }
+        public string BlackListCompName { get; set; }
+        public DateTime? BirthDate { get; set; }
+        public string IDNo { get; set; }
+        public string IDTypeName { get; set; }
+        public string IsMatchBirthDate { get; set; }
+        public string IsMatchIDNo { get; set; }
+        public string IsMatchName { get; set; }
+        public string Remark { get; set; }
         public BitmapImage Photo { get; set; }
+        public byte[] PhotoByte { get; set; }
         public string PhotoGuid { get; set; }
 
         private bool _VisPhoto = true;
@@ -96,6 +112,53 @@ namespace RollsMary.Agent.ViewModel.Popup {
             set {
                 _VisPhoto = value;
             }
+        }
+    }
+
+    public class PopupBlackLstViewModel : ViewModelBase {
+        public override void Cleanup() {
+            base.Cleanup();
+
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupBlackLstViewModel>(TypeKey);
+        }
+        public PopupBlackLstViewModel() {
+            Messenger.Default.Register<BlackLstMessage>(this, message => {
+                //PopupAgentBlackLstView pav = new PopupAgentBlackLstView(new PopupAgentBlackLstViewModel() {
+                //    Title = message.Title,
+                //    AgentBlackList = message.BlackList
+                //});
+                //((PopupAgentBlackLstViewModel)pav.DataContext).ParentWindow = pav;
+                //pav.ShowDialog();
+                if (Thread.CurrentThread == Dispatcher.CurrentDispatcher.Thread) {
+                    System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, (ThreadStart)delegate () {
+                        OnDialogMessage(message);
+                    });
+                } else {
+                    OnDialogMessage(message);
+                }
+            });
+        }
+
+        public void OnDialogMessage(BlackLstMessage msg) {
+            foreach (var item in msg.BlackList) {
+                BitmapImage _image = null;
+                if (item.PhotoByte != null) {
+                    using (var _ms = new MemoryStream(item.PhotoByte)) {
+                        _image = new BitmapImage();
+                        _image.BeginInit();
+                        _image.CacheOption = BitmapCacheOption.OnLoad;
+                        _image.StreamSource = _ms;
+                        _image.EndInit();
+                    }
+                }
+                item.Photo = _image;
+            }
+            PopupAgentBlackLstView pav = new PopupAgentBlackLstView(new PopupAgentBlackLstViewModel() {
+                Title = msg.Title,
+                AgentBlackList = msg.BlackList
+            });
+            ((PopupAgentBlackLstViewModel)pav.DataContext).ParentWindow = pav;
+            pav.ShowDialog();
         }
     }
 }

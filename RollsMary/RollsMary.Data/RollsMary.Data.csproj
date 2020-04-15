@@ -1954,7 +1954,7 @@
     <Compile Include="RequestModels\Agent\ActionSetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCategoryInActiveWhiteListRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
-    <Compile Include="RequestModels\Agent\GetBlackListInfoByMatchKeyRt.cs" />
+    <Compile Include="RequestModels\Agent\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetDocumentByCategoryTypeRt.cs" />
     <Compile Include="RequestModels\Agent\ImmediatelyAgentAccountTypeUpDownV4Rt.cs" />
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
@@ -2030,7 +2030,7 @@
     <Compile Include="RequestModels\Marker\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Marker\GetBPlayTranDtl_MarkerRt.cs" />
     <Compile Include="RequestModels\Marketing\GetDocumentByCategoryType_MarketingRt.cs" />
-    <Compile Include="RequestModels\Marker\GetBlackListInfoByMatchKeyRt.cs" />
+    <Compile Include="RequestModels\Marker\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />
     <Compile Include="RequestModels\Master\GetEditableLookUpItemRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamTelByRidRt.cs" />
@@ -2159,7 +2159,7 @@
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSet_SpecialRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerNewsRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerCardCodeRt.cs" />
-    <Compile Include="RequestModels\Rolling\GetBlackListInfoByMatchKeyRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Rolling\GetPitRequestListCountRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPokerAgentRollInfoRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerReserveLstRt.cs" />
@@ -2235,7 +2235,7 @@
     <Compile Include="RequestModels\Store\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentProfileHoldChipTranListRt.cs" />
     <Compile Include="RequestModels\Store\GetBPlayTranDtl_StoreRt.cs" />
-    <Compile Include="RequestModels\Store\GetBlackListInfoByMatchKeyRt.cs" />
+    <Compile Include="RequestModels\Store\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />
     <Compile Include="RequestModels\Store\GetProgramCentreAgentRt.cs" />
     <Compile Include="RequestModels\Store\GetTelebetPropsChipTranListByRowIDRt.cs" />
