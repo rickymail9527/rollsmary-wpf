@@ -83,7 +83,9 @@ namespace RollsMary.Others.ViewModel {
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            _filter = (ApprovalFilterModel)pRtn.bData;
+            if (ParamIn?.bData != null) {
+                _filter = (ApprovalFilterModel)ParamIn.bData;
+            }
         }
 
         //Execute js function from React
