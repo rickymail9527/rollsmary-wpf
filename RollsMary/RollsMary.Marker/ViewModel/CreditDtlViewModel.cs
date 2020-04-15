@@ -67,7 +67,7 @@ namespace RollsMary.Marker.ViewModel {
                             states = new List<string> { "UNCOMPLETED" },
                             actionType = "NOTIFICATION"
                         };
-                    } else {
+                    } else if (ParamIn.bType == "NONE") {
                         _filter = new ApprovalFilterModel {
                             actionType = "NONE"
                         };
