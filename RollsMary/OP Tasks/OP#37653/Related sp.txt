@@ -1,0 +1,3 @@
+[SUNERP].[apiSet].[SUN_SetCreditApplication]
+[SUNERP].[apiGet].[SUN_GetCreditApplication]
+[SUNERP].[spa].[SetCreditApplicationChange]
