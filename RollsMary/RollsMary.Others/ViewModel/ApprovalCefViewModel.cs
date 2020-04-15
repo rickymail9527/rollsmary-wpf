@@ -15,7 +15,9 @@ namespace RollsMary.Others.ViewModel {
     public class ApprovalCefViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
         private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
-        private ApprovalFilterModel _filter = new ApprovalFilterModel();
+        private ApprovalFilterModel _filter = new ApprovalFilterModel {
+            actionType = "NONE"
+        };
 
         public override void Cleanup() {
             base.Cleanup();
@@ -71,13 +73,17 @@ namespace RollsMary.Others.ViewModel {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
 
-            if (ParamIn.bData != null) {
+            if (ParamIn?.bData != null) {
                 _filter = (ApprovalFilterModel)ParamIn.bData;
             }
 
 
             //RegisterMessage();
             base.Preload();
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            _filter = (ApprovalFilterModel)pRtn.bData;
         }
 
         //Execute js function from React

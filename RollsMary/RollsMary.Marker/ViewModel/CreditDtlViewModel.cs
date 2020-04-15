@@ -1,4 +1,12 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Interactivity;
+using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marker.MarkerService;
 using RollsMary.Marker.Service;
@@ -8,13 +16,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Input;
-using System.Windows.Interactivity;
 
 namespace RollsMary.Marker.ViewModel {
     public class CreditDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -44,7 +45,7 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         public override void Preload() {
-
+            ApprovalFilterModel _filter = new ApprovalFilterModel();
             CreditTranURemarkOptList = new ObservableCollection<Option>(CreditTranURemarkOpt.Options);
             IsNew = PageActionType.HasFlag(ActionType.INSERT);
             LoadSysTable();
@@ -56,10 +57,21 @@ namespace RollsMary.Marker.ViewModel {
                     LoadCreditTran(ParamIn.bAgentCodeIn, "HKD");
                     //LoadCreditTran
                 }
-                if (ParamIn.bFunctionCd == ViewModelCode.CREDITDTL) {
+                if (ParamIn.bFunctionCd == ViewModelCode.CREDITDTL || ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL) {
                     __ApplicationRefRID = long.Parse(ParamIn.bRefNo);
                     __prevCurrCode = ParamIn.bCurrCode;
                     LoadCreditTran(ParamIn.bAgentCodeIn, __prevCurrCode);
+                    if (ParamIn.bType == "NOTIFICATION") {
+                        _filter = new ApprovalFilterModel {
+                            recStatusKeys = new List<string> { "APPROVED" },
+                            states = new List<string> { "UNCOMPLETED" },
+                            actionType = "NOTIFICATION"
+                        };
+                    } else {
+                        _filter = new ApprovalFilterModel {
+                            actionType = "NONE"
+                        };
+                    }
                 }
             }
             UcAgentCodeVM.wIsEnabled = IsNew;//wIsEnabled must be set before UcAgentCodeVM.wAgentCodeIn Set to avoid show agent remark in edit
@@ -71,6 +83,7 @@ namespace RollsMary.Marker.ViewModel {
             UcCompanyVM.IsCurrCodeEnabled = __IsAgentSummary ? __IsAgentSummary : IsNew;
             Set_CommandEnable(CommandLst.AddCommand, false, true);
 
+            ParamOut = new ModelBase() { bData = _filter };
             base.Preload();
         }
 

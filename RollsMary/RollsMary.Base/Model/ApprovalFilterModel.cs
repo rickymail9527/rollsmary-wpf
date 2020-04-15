@@ -12,5 +12,6 @@ namespace RollsMary.Base.Model {
         public string appliedReason { get; set; }
         public List<string> states { get; set; }
         public List<string> recStatusKeys { get; set; }
+        public string actionType { get; set; }
     }
 }
