@@ -95,6 +95,32 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
             return (DateTime)(a ?? DateTime.Now);
         }
 
+        public static string CurrencyAmtToAmtCurrencyStr(string pCash, decimal pCashChipHKD, string pLangCode) {
+
+            List<MultiCurrAmt> _multiStoreAmountLst = new List<MultiCurrAmt>();
+            string _msgStoretttl = "";
+            string[] _multiCurrAmt = pCash.Split("||".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < _multiCurrAmt.Length; i++) {
+                MultiCurrAmt _multiStoretotalAmount = new MultiCurrAmt();
+                string[] _multiCurrAmtLst = _multiCurrAmt[i].Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+                _multiStoretotalAmount.wCurrCode = _multiCurrAmtLst[0];
+                _multiStoretotalAmount.wAmount = Convert.ToDecimal(_multiCurrAmtLst[1]);
+                _multiStoreAmountLst.Add(_multiStoretotalAmount);
+            }
+            if (_multiStoreAmountLst.Any()) {
+                foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
+                    if (_multiStoretotalAmt.wCurrCode == "TWD")
+                        continue;
+                    if (pLangCode == "zh-TW") {
+                        _msgStoretttl += string.Format("{0} {1}", formatHKGAmtWithString(_multiStoretotalAmt.wAmount), _multiStoretotalAmt.wCurrCode.ToSMSLvl3Tag());
+                    } else {
+                        _msgStoretttl += string.Format("{0} {1}", formatAmtWithString(_multiStoretotalAmt.wAmount), _multiStoretotalAmt.wCurrCode.ToSMSLvl3Tag());
+                    }
+                }
+            }
+            return _msgStoretttl;
+        }
+
         public static string CurrencyAmtToListStr(string pCash, decimal pCashChipHKD, string pLangCode) {
 
             List<MultiCurrAmt> _multiStoreAmountLst = new List<MultiCurrAmt>();
@@ -109,7 +135,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
                 _multiStoreAmountLst.Add(_multiStoretotalAmount);
                 //}
             }
-            if (_multiStoreAmountLst.Count() > 0) {
+            if (_multiStoreAmountLst.Any()) {
 
 
                 foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
@@ -156,7 +182,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
                 _multiStoreAmountLst.Add(_multiStoretotalAmount);
                 //}
             }
-            if (_multiStoreAmountLst.Count() > 0) {
+            if (_multiStoreAmountLst.Any()) {
                 foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
                     _msgStoretttl += "<wtxtUpLvTotalM>：";
                     if (pLangCode == "zh-TW") {
@@ -184,7 +210,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
                 _multiStoreAmountLst.Add(_multiStoretotalAmount);
                 //}
             }
-            if (_multiStoreAmountLst.Count() > 0) {
+            if (_multiStoreAmountLst.Any()) {
                 foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
                     _msgStoretttl += "<wtxtUpLvLineTotalM><wtxtWithDownLv>：";
                     if (pLangCode == "zh-TW") {
@@ -214,7 +240,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
                 _multiStoreAmountLst.Add(_multiStoretotalAmount);
                 //}
             }
-            if (_multiStoreAmountLst.Count() > 0) {
+            if (_multiStoreAmountLst.Any()) {
                 foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
                     //if (_multiStoretotalAmt.wCurrCode != "USD") {
                     _msgStoretttl += _multiStoretotalAmt.wCurrCode.ToSMSLvl3Tag() + "：";
@@ -259,7 +285,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
                 _multiRtnAmountLst.Add(_multiRtnAmount);
                 //}
             }
-            if (_multiRtnAmountLst.Count() > 0) {
+            if (_multiRtnAmountLst.Any()) {
                 foreach (MultiIOURtn _multiStoretotalAmt in _multiRtnAmountLst) {
 
                     wtxtRefNo += Environment.NewLine;
@@ -299,7 +325,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
                 _multiRtnAmountLst.Add(_multiRtnAmount);
                 //}
             }
-            if (_multiRtnAmountLst.Count() > 0) {
+            if (_multiRtnAmountLst.Any()) {
 
 
                 foreach (MultiIOURtn _multiStoretotalAmt in _multiRtnAmountLst) {

@@ -30,7 +30,10 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCodeIn { get; set; }
 
-        public string wCurrCode { get; set; }
+        public string wCurrCodeDisplay { get; private set; }
+
+        public string _wCurrCode { get; set; }
+        public string wCurrCode { get { return _wCurrCode; } set { _wCurrCode = value; wCurrCodeDisplay = _wCurrCode?.ToSMSLvl3Tag(); } }
 
         public System.Nullable<decimal> wFxRate { get; set; }
 
@@ -223,10 +226,8 @@ namespace RollsMary.Share.Models.SMS {
                 //foreach (var _multiAmt in _multiAmountList) {
                 foreach (var _multiAmt in _multiAmountLst) {
                     //if (_msgttl != "")
-                    _msgttl += Environment.NewLine;
 
-                    _msgttl += _multiAmt.wCurrCode + ": ";
-                    _msgttl += Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                    _msgttl += string.Format("{0} {1}", Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y'), _multiAmt.wCurrCodeDisplay);
                     //_msgttl += "<" + _multiAmt.wCurrCode + "_S>";
                     //Luis format
                 }
@@ -240,7 +241,7 @@ namespace RollsMary.Share.Models.SMS {
                 string _wPhraseCommissionHKD = "";
                 //_wPhraseCommissionHKD = " (" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wCommissionCutoff), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "<wtxt"+wCurrCode+">" + ")";
                 //Luis format
-                _wPhraseCommissionHKD = Func.FormatAmtWithBillionString(Func.GetValueByBase(wCommissionCutoff), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
+                _wPhraseCommissionHKD = Func.FormatAmtWithBillionString(Func.GetValueByBase(wCommissionCutoff), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCodeDisplay;
 
                 return _wPhraseCommissionHKD;
             }

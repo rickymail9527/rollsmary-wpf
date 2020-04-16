@@ -23,6 +23,7 @@ namespace SMSEngine {
             Func<object, int> AsInt = SCalc.AsInt;
             Func<object, decimal> AsDecimal = SCalc.AsDecimal;
             Func<object, DateTime> AsDateTime = SCalc.AsDateTime;
+            Func<string, decimal, string, string> CurrencyAmtToAmtCurrencyStr = SCalc.CurrencyAmtToAmtCurrencyStr;
             Func<string, decimal, string, string> CurrencyAmtToListStr = SCalc.CurrencyAmtToListStr;
             Func<string, decimal, string, string> IOUCurrencyAmtToListStr = SCalc.IOUCurrencyAmtToListStr;
             Func<string, decimal, string, string> IOUUpLevelCurrencyAmtToListStr = SCalc.IOUUpLevelCurrencyAmtToListStr;
@@ -39,6 +40,7 @@ namespace SMSEngine {
             return new Dictionary<string, Delegate>() {
                 {"TestAdder1", TestAdder1},
                 {"GetTS", GetTS},
+                {"CurrencyAmtToAmtCurrencyStr", CurrencyAmtToAmtCurrencyStr },
                 {"CurrencyAmtToListStr", CurrencyAmtToListStr},
                 {"IOUCurrencyAmtToListStr", IOUCurrencyAmtToListStr},
                 {"IOUUpLevelCurrencyAmtToListStr", IOUUpLevelCurrencyAmtToListStr},
