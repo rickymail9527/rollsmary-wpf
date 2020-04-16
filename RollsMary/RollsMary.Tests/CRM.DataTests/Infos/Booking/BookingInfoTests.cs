@@ -7085,6 +7085,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
         [Test]
         public void GetPassengerDuplicateValuesTest() {
+            /* removed
             if (__testCaseList.Any(x => x.wFunctionName == "GetPassengerDuplicateValues")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPassengerDuplicateValues").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -7125,6 +7126,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 Assert.Fail(msg);
             }
+            */
         }
 
         //參數名發生變化，修改CRM.util.mUnitTest對應記錄，將wInputJson中的類型 pwStatus--》pStatus、TicketNo--》pTicketNo
@@ -9518,6 +9520,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
         [Test]
         public void GetPersonListTest() {
+            /* removed
             if (__testCaseList.Any(x => x.wFunctionName == "GetPersonList")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPersonList").ToList();
                 DateTime dtStart = DateTime.Now;
@@ -9558,6 +9561,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 Assert.Fail(msg);
             }
+            */
         }
 
         [Test]

@@ -10,15 +10,15 @@ namespace RollsMary.Data.TestsFlow.StepDefinitions {
         private bool _isPass = false;
 
         [Given(@"\[SCM] get steps from feature Scm of processGrp '(.*)'")]
-        public void GivenGetStepsFromFeatureScmOfProcessGrp(string p0) {
+        public void GivenGetStepsFromFeatureScmOfProcessGrp(string pProcessGrp) {
             _flowTest = new Data.FlowTests.SCMv3FlowTests();
             _flowTest.Setup();
-            _isPass = _flowTest.stepStart(p0, true);
+            _isPass = _flowTest.stepStart(pProcessGrp, true);
             try { Assert.IsTrue(_isPass, "Setup: it is OK?"); } catch { }
         }
 
         [Then(@"\[SCM] gunner bets (.*) at player, then client loses all \(easy bet\)")]
-        public void ThenGunnerBetsAtPlayerThenClientLosesAllEasyBet(int p0) {
+        public void ThenGunnerBetsAtPlayerThenClientLosesAllEasyBet(int pBet) {
 
             if (_isPass) {
                 _isPass = _flowTest.stepSyncGameHistory();
@@ -32,7 +32,7 @@ namespace RollsMary.Data.TestsFlow.StepDefinitions {
         }
 
         [Then(@"\[SCM] gunner bets (.*) at player, then client loses all")]
-        public void ThenGunnerBetsAtPlayerThenClientLosesAll(int p0) {
+        public void ThenGunnerBetsAtPlayerThenClientLosesAll(int pBet) {
 
             if (_isPass) {
                 _isPass = _flowTest.stepSyncGameHistory();
@@ -73,7 +73,7 @@ namespace RollsMary.Data.TestsFlow.StepDefinitions {
         }
 
         [Given(@"\[SCM] A new Telebet Customer with assign credit (.*)")]
-        public void GivenANewTelebetCustomerWithAssignCredit(int p0) {
+        public void GivenANewTelebetCustomerWithAssignCredit(int pCreditAmt) {
 
             if (_isPass) {
                 _isPass = _flowTest.stepNewTelebetCustomer();
@@ -86,7 +86,7 @@ namespace RollsMary.Data.TestsFlow.StepDefinitions {
             }
 
             if (_isPass) {
-                _isPass = _flowTest.stepEditCustPointWithAmount(p0);
+                _isPass = _flowTest.stepEditCustPointWithAmount(pCreditAmt);
                 try { Assert.IsTrue(_isPass, "stepEditCustPointOfValue: it is OK?"); } catch { }
             }
 

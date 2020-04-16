@@ -823,12 +823,12 @@ namespace CRM.Data.Infos.Share.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    List<GetTicketCollectionPointResult> _rtnList = null;
+                    List<GetTicketCollectionPoint_ShareResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
                             _rtnList = __info.GetTicketCollectionPoint(JsonConvert.DeserializeObject<GetTicketCollectionPoint_ShareRt>(_t.wInputJson), ref _rtnMsg);
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTicketCollectionPointResult), __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTicketCollectionPoint_ShareResult), __testresultlist);
 
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -2472,12 +2472,12 @@ namespace CRM.Data.Infos.Share.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    List<GetTravelAgencyListForShareResult> _rtnList = null;
+                    List<GetTravelAgencyList_ShareResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
                             _rtnList = __info.GetTravelAgencyList(JsonConvert.DeserializeObject<GetTravelAgencyList_ShareRt>(_t.wInputJson), ref _rtnMsg);
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTravelAgencyListForShareResult), __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTravelAgencyList_ShareResult), __testresultlist);
 
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";

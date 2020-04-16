@@ -175,9 +175,9 @@ namespace CRM.DataTests.StepDefinitions {
         private ObservableCollection<Option> LoadTicketCollectionPoint() {
             string _msg = "";
             var ticketCollectionPointLst = new ObservableCollection<Option>();
-            var lst = Common.GetTicketCollectionPointLst();
-            if (lst?.Count > 0) {
-                ticketCollectionPointLst.AddRange(lst.Where(item => item.wHasAirTic == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
+            var _list = __shareInfo.GetTicketCollectionPoint(new GetTicketCollectionPoint_ShareRt() { bIp = LoginInfo.wCurrentIp }, ref _msg);
+            if (_list != null && _list.Count > 0) {
+                ticketCollectionPointLst.AddRange(_list.Where(item => item.wIsAirTic == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, wDescr = item.wAddress }));
             }
 
             return ticketCollectionPointLst;

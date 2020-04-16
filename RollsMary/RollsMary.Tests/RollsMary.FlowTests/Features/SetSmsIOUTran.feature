@@ -9,14 +9,8 @@ Background:
 
 Scenario: Test SetSmsIOUTran
 
-	Given [SMS] do SetAgentLock by data of step 1
+	Given [SMS] lock agent (step 1, 2)
 
-	Given [SMS] do SetAgentLock by data of step 2
+	Given [SMS] agent loan marker and send sms
 
-	Given [SMS] do SetTransferCentre
-
-	Given [SMS] do SetTransferSMS
-
-	Given [SMS] do DataCompare of Sms
-
-	Given [SMS] do SetTestFlowTranDel of Sms
+	Given [SMS] finish
