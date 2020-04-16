@@ -12,10 +12,11 @@ CREATE PROCEDURE [spa].[SetPreferenceScene]
 	@pErrCode		INT = 0 OUTPUT,
     @pErrMsg		NVARCHAR(200) OUTPUT
 AS
-BEGIN
-	-- created on 13/02/2020
-	
+BEGIN	
 	SET NOCOUNT ON;
+
+
+
 	DECLARE @sBeginTranCount	INT = 0,
 			@sLoopStart			INT = 1,
 			@sRefNo				VARCHAR(15) = '', --  added on 30/01/2020
@@ -26,15 +27,14 @@ BEGIN
 			@sNonceToken		VARCHAR(64)
 
 
-
-	CREATE TABLE #sDataSet_SetPreferenceScene(
+	CREATE TABLE #DataSet_SetPreferenceScene(
 			RowNum INT,
 			RowID BIGINT, 
-			[DeptRID] [bigint], 
-			[DeptCode] [varchar] (20), 
-			[SysPage] [varchar] (30),
-			[SceneName] [nvarchar] (50), 
-			[RecStatus] [char] (1),
+			DeptRID bigint, 
+			DeptCode varchar(20), 
+			SysPage varchar(30),
+			SceneName NVARCHAR(50), 
+			RecStatus char(1),
 			UpdDT datetime2(7),
 			UpdBy bigint,
 			CrtBy  BIGINT,
@@ -60,6 +60,9 @@ BEGIN
 		NonceToken VARCHAR(64) '$.NonceToken'			
 	);
 
+
+
+
 	IF EXISTS(SELECT 1 FROM #baseInputDatatable b)
 		BEGIN
 			SELECT TOP 1 
@@ -67,7 +70,7 @@ BEGIN
 				@sNonceToken = ISNULL(b.NonceToken, '')
 			FROM #baseInputDatatable b
 		END
-		INSERT INTO #sDataSet_SetPreferenceScene
+		INSERT INTO #DataSet_SetPreferenceScene
 		(
 		    RowNum,
 		    RowID,
@@ -96,11 +99,11 @@ BEGIN
                 RecordState
         FROM OPENJSON(@pJson) WITH (
 		 	RowID BIGINT '$.RowID',
-			[DeptRID] [BIGINT] '$.DeptRID', 
-			[DeptCode] [varchar] (20) '$.DeptCode', 
-			[SysPage] [varchar] (30) '$.SysPage',
-			[SceneName] [nvarchar] (50) '$.SceneName', 
-			[RecStatus] [char] (1) '$.RecStatus',
+			DeptRID BIGINT '$.DeptRID', 
+			DeptCode varchar(20) '$.DeptCode', 
+			SysPage varchar(30) '$.SysPage',
+			SceneName nvarchar(50) '$.SceneName', 
+			RecStatus char(1) '$.RecStatus',
 			UpdDT datetime2(7) '$.UpdDT',
 			UpdBy BIGINT '$.UpdBy',
 			CrtBy  BIGINT '$.CrtBy',
@@ -117,13 +120,13 @@ BEGIN
         	BEGIN TRAN;
         END;
 	  SET @sLoopStart = 1
-			WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #sDataSet_SetPreferenceScene))
+			WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #DataSet_SetPreferenceScene))
 			BEGIN
-				IF (SELECT RecordState FROM #sDataSet_SetPreferenceScene WHERE RowNum = @sLoopStart) = 'I' BEGIN
+				IF (SELECT RecordState FROM #DataSet_SetPreferenceScene WHERE RowNum = @sLoopStart) = 'I' BEGIN
 
 				EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
 
-				UPDATE #sDataSet_SetPreferenceScene SET RowID=@sRowID WHERE RowNum = @sLoopStart 
+				UPDATE #DataSet_SetPreferenceScene SET RowID=@sRowID WHERE RowNum = @sLoopStart 
 
 					INSERT INTO dbo.PreferenceScene
 					(
@@ -145,17 +148,18 @@ BEGIN
                            SysPage,
                            SceneName,
                            RecStatus,
-                           UpdDT,
-                           UpdBy,
+						   UpdBy,
+                           UpdDT,                          
                            CrtBy,
                            CrtTimestamp							
-					FROM #sDataSet_SetPreferenceScene
+					FROM #DataSet_SetPreferenceScene
 					WHERE 
 						RowNum = @sLoopStart
 
 				END
-				ELSE IF (SELECT RecordState FROM #sDataSet_SetPreferenceScene where RowNum = @sLoopStart) = 'U' BEGIN
-											
+				ELSE IF (SELECT RecordState FROM #DataSet_SetPreferenceScene where RowNum = @sLoopStart) = 'U' BEGIN
+							
+							
 					UPDATE 
 						ps
 					SET 
@@ -167,12 +171,12 @@ BEGIN
                         ps.UpdBy=tmp.UpdBy,
                         ps.UpdDT=tmp.UpdDT			
 					FROM dbo.PreferenceScene ps
-					INNER JOIN #sDataSet_SetPreferenceScene tmp 
+					INNER JOIN #DataSet_SetPreferenceScene tmp 
 						ON tmp.RowID = ps.RowID
 					WHERE tmp.RowNum = @sLoopStart 
 
 				END
-				ELSE IF (SELECT RecordState FROM #sDataSet_SetPreferenceScene where RowNum = @sLoopStart) = 'D' BEGIN
+				ELSE IF (SELECT RecordState FROM #DataSet_SetPreferenceScene where RowNum = @sLoopStart) = 'D' BEGIN
 					SET @pErrCode = 1;
 
 						UPDATE 
@@ -182,7 +186,7 @@ BEGIN
 							UpdDT=tmp.UpdDT,
 							UpdBy=tmp.UpdBy		
 					FROM dbo.PreferenceScene ps
-					INNER JOIN #sDataSet_SetPreferenceScene tmp 
+					INNER JOIN #DataSet_SetPreferenceScene tmp 
 						ON tmp.RowID = ps.RowID
 					WHERE tmp.RowNum = @sLoopStart 
 
@@ -193,20 +197,24 @@ BEGIN
 				
 			
 			END
-			-- Return RowID affected
-		IF (@pIsReturnRID = 'Y') BEGIN
-			SELECT 
-			RowID 
-			FROM #sDataSet_SetPreferenceScene		
-		END
-		
 
-       IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
+	    IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
             IF @sTestMode = 1
                 ROLLBACK;
             ELSE
                 COMMIT;
         END;
+
+
+			-- Return RowID affected
+		IF (@pIsReturnRID = 'Y') BEGIN
+			SELECT 
+			RowID 
+			FROM #DataSet_SetPreferenceScene		
+		END
+		
+
+   
 	END TRY
     BEGIN CATCH
 
@@ -250,7 +258,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#baseInputDatatable') IS NOT NULL
         DROP TABLE #baseInputDatatable;
 
-	IF OBJECT_ID('tempdb..#sDataSet_SetPreferenceScene') IS NOT NULL
-        DROP TABLE #sDataSet_SetPreferenceScene;
+	IF OBJECT_ID('tempdb..#DataSet_SetPreferenceScene') IS NOT NULL
+        DROP TABLE #DataSet_SetPreferenceScene;
 END
 GO
