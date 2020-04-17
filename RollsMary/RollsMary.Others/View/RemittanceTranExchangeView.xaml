@@ -449,7 +449,14 @@
 
                                             <b:ListViewEx.View>
                                                 <GridView>
-                                                    <GridViewColumn CellTemplate="{StaticResource Template_DataGrid_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
+                                                    <!--<GridViewColumn CellTemplate="{StaticResource Template_DataGrid_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />-->
+
+
+                                                    <GridViewColumn CellTemplate="{StaticResource Template_Remittance_FmAgentCode}" Header="{x:Static lang:Lang.txtRemittanceFmAgentCode}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding FmCName}" Header="{x:Static lang:Lang.wCName}" />
+                                                    <GridViewColumn CellTemplate="{StaticResource Template_Remittance_ToAgentCode}" Header="{x:Static lang:Lang.txtRemittanceToAgentCode}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding ToCName}" Header="{x:Static lang:Lang.wCName}" />
+
 
                                                     <GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtRemark}">
                                                         <GridViewColumn.CellTemplate>
@@ -470,7 +477,7 @@
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
 
-                                                    <GridViewColumn DisplayMemberBinding="{Binding CName}" Header="{x:Static lang:Lang.wCName}" />
+                                                    <!--<GridViewColumn DisplayMemberBinding="{Binding CName}" Header="{x:Static lang:Lang.wCName}" />-->
                                                     <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.global_txtRefNo}" />
                                                     <GridViewColumn Width="80" Header="{x:Static lang:Lang.wTranType}">
                                                         <GridViewColumn.CellTemplate>
@@ -480,13 +487,13 @@
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
 
-                                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtTransferCard}">
+                                                    <!--<GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtTransferCard}">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <TextBlock Text="{Binding Store, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RemittanceStoreLst.Options}}" />
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
-                                                    </GridViewColumn>
+                                                    </GridViewColumn>-->
 
                                                     <!--<GridViewColumn DisplayMemberBinding="{Binding Amt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding HandlingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wHandlingAmt10K}" />

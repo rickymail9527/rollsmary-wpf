@@ -789,7 +789,7 @@ namespace RollsMary.Data.Infos {
         public List<GetRptRollingSumDailyResult> GetRollingSumDaily(int pAgentLevel, string pAgentCodeIn, string pCageCodeIn, string pShowLineGrp, string pShowSubLevel, string pCompNo,
                 DateTime? pDate, string pIncludeOthLineGrp, string pLineGrp, string pGroupByCardCode, string pShowTour, string pRtnCur, string pLocationGrp, string pChipType,
                 string pChipCode, string pCurrCode, string pPlayType, string pCustType, string pIsCompAcc, string pAgentCodeIn_CompRelate, string pLang, string pIsIncludeSecLine,
-                string pIncludeInactiveAccount = "Y", string pIsExcludePropsChipAcctRolling = "N") {
+                string pIncludeInactiveAccount = "Y", string pIsExcludePropsChipAcctRolling = "N", string pIncludeProgramRolling = "N") {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
@@ -797,7 +797,7 @@ namespace RollsMary.Data.Infos {
                 List<GetRptRollingSumDailyResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                     _return = _spDbCtx.GetRptRollingSumDaily(pAgentLevel, pAgentCodeIn, pShowLineGrp, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pDate, pIncludeOthLineGrp, pLineGrp, pGroupByCardCode,
-                        pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pAgentCodeIn_CompRelate, pLang, pIsIncludeSecLine, pIncludeInactiveAccount, pIsExcludePropsChipAcctRolling).ToList();
+                        pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pIsCompAcc, pAgentCodeIn_CompRelate, pLang, pIsIncludeSecLine, pIncludeInactiveAccount, pIsExcludePropsChipAcctRolling, pIncludeProgramRolling).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

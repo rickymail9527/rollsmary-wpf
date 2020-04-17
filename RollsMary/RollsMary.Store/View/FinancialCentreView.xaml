@@ -1200,6 +1200,7 @@
                                                                 <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
                                                                 <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
                                                                 <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wRefNo}" />
+                                                                <GridViewColumn DisplayMemberBinding="{Binding wIOURefNo}" Header="{x:Static lang:Lang.wIOURefNo}" />
                                                                 <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
                                                                 <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
                                                                 <GridViewColumn Header="{x:Static lang:Lang.txtWithDrawAmt_10K}">
@@ -2298,13 +2299,39 @@
                                     Text="{Binding FilterText_AC, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}" />
                                 <Button Style="{StaticResource ButtonStyle_TextBoxSearch}" />
                             </StackPanel>
+
                         </DockPanel>
                     </Border>
 
-                    <uc:UcAgentView
-                        Margin="0,5,0,0"
-                        DataContext="{Binding UcAgentVM_Freeze}"
-                        DockPanel.Dock="Top" />
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                        <uc:UcAgentView
+                            Margin="0,5,0,0"
+                            DataContext="{Binding UcAgentVM_Freeze}"
+                            DockPanel.Dock="Top" />
+
+                        <b:ListBoxEx
+                            Margin="10,0"
+                            DisplayMemberPath="Title"
+                            DockPanel.Dock="Left"
+                            ItemsSource="{x:Static opt:RateTypeOptLst.Options}"
+                            SelectedValue="{Binding ChipRtnRateType}"
+                            SelectedValuePath="Key"
+                            Visibility="{Binding Vis_ChipRtnRateType, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <ComboBox
+                            Margin="10,0"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{Binding ChipRtnCurrCodeList}"
+                            SelectedValue="{Binding ChipRtnCurrCode}"
+                            SelectedValuePath="Key"
+                            Visibility="{Binding Vis_ChipRtnRate, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <ComboBox
+                            Margin="10,0"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{Binding ChipRtnRateList}"
+                            SelectedValue="{Binding ChipRtnRate}"
+                            SelectedValuePath="Key"
+                            Visibility="{Binding Vis_ChipRtnRate, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>
 
                     <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                         <b:ListBoxEx

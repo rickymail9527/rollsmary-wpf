@@ -1,0 +1,163 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spa].[SetPitGamingInfo] (
+	@pXML			XML,
+    @pActionType	CHAR(1), -- I/U/D
+    @pMainCompNo	INT,
+	@pTestMode INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
+    @pNonceToken	VARCHAR(64), 
+	@pReturnResultSet CHAR(1) = 'N',
+    @pErrCode		INT = 0 OUTPUT,
+    @pErrMsg		NVARCHAR(200) OUTPUT
+)
+AS
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+	DECLARE
+        @sThisTableName			VARCHAR(50) = 'PitGamingInfo', -- For RowID
+    	@sBeginTranCount		INT = 0,
+        @sRecCount				INT = 0,
+        @sRuningIndex			INT = 1,
+        @sRowID					BIGINT = 0,
+		@sNow					DATETIME2(7) = dbo.fnUTC8Now()
+
+	DECLARE @vDataSet_SetPitGamingInfo TABLE(
+        wRowNum BIGINT IDENTITY(1, 1) PRIMARY KEY,
+        RowID BIGINT,
+		AdmissionID BIGINT,
+		CrtTimestamp DATETIME2(7),
+		RecType VARCHAR(20),
+		Amount NUMERIC(18,4)
+    );
+
+	SET @sBeginTranCount = @@trancount;
+    SELECT @pErrCode = 0, @pErrMsg = '';
+
+	INSERT INTO @vDataSet_SetPitGamingInfo
+	(
+	    RowID,
+		AdmissionID,
+	    CrtTimestamp,
+	    RecType,
+	    Amount
+	)
+	SELECT
+		RowID = T.tmp.value('@RowID', 'BIGINT'),
+		AdmissionID = T.tmp.value('@AdmissionID', 'BIGINT'),
+		CrtTimestamp = T.tmp.value('@CrtTimestamp', 'DATETIME2(7)'),
+		RecType = T.tmp.value('@RecType', 'VARCHAR(20)'),
+		Amount = T.tmp.value('@Amount', 'NUMERIC(18,4)')
+    FROM @pXML.nodes('/DataSet/Record') T (tmp)
+    
+	BEGIN TRY
+	    -- Try to make the transaction scope as small as possible to reduce locking
+        IF @sBeginTranCount = 0 
+		BEGIN
+        	BEGIN TRAN
+        END
+        
+        IF @pActionType = 'I' 
+		BEGIN
+			-- Set RowID by Sequence
+			UPDATE @vDataSet_SetPitGamingInfo SET RowID = 0;
+			SELECT @sRecCount = COUNT(*) FROM @vDataSet_SetPitGamingInfo
+			WHILE @sRuningIndex <= @sRecCount BEGIN
+				EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+				
+				UPDATE @vDataSet_SetPitGamingInfo SET RowID = @sRowID WHERE wRowNum = @sRuningIndex
+                SET @sRuningIndex = @sRuningIndex + 1;
+			END    		        
+			
+			-- MAIN Logic here, example here is inserting dataset to eChipTran
+			INSERT INTO dbo.PitGamingInfo
+			(
+			    RowID,
+			    AdmissionID,
+			    CrtTimestamp,
+			    RecType,
+			    Amount
+			)
+			SELECT
+				RowID,
+				AdmissionID,
+			    @sNow,
+			    RecType,
+			    Amount
+			FROM
+				@vDataSet_SetPitGamingInfo
+        END
+        ELSE IF @pActionType = 'U' 
+		BEGIN
+        	-- Comment field(s) not allow to update
+        	-- For exmaple Here, wCashChip & wNNChip is not allowed to update
+			UPDATE pgi
+            SET
+				AdmissionID = tmp.AdmissionID,
+				CrtTimestamp = tmp.CrtTimestamp,
+				RecType = tmp.RecType,
+				Amount = tmp.Amount
+			FROM 
+				dbo.PitGamingInfo pgi
+			INNER JOIN 
+				@vDataSet_SetPitGamingInfo tmp
+					ON pgi.RowID = tmp.RowID
+        END
+        ELSE IF @pActionType = 'D' BEGIN
+            SET @pErrCode = 1;
+			RAISERROR ('Deleted operation is not allowed', 16, 1);
+        END
+
+		-- Return RowID affected
+		IF (@pReturnResultSet = 'Y')
+		BEGIN
+			SELECT RowID = RowID FROM @vDataSet_SetPitGamingInfo
+		END
+
+		IF @sBeginTranCount = 0 AND @@trancount > 0 
+		BEGIN
+            IF @pTestMode = 1
+                ROLLBACK;
+            ELSE
+                COMMIT;
+        END
+    END TRY
+    BEGIN CATCH
+		DECLARE 
+        	@sErrorNum INT, 
+            @sCatchErrorMessage NVARCHAR(4000), 
+            @xstate INT,
+            @sProcedureName VARCHAR(100),
+            @sRtnCodeLog INT,
+            @sErrMessageLog NVARCHAR(4000)
+        
+			SET @sErrorNum = ERROR_NUMBER();
+            SET @sCatchErrorMessage = ERROR_MESSAGE();
+            SET @xstate = XACT_STATE();
+            SET @sProcedureName = OBJECT_NAME(@@PROCID);
+		
+        IF ISNULL(@pErrCode, 0) = 0 BEGIN
+        	SET @pErrCode = 999;
+        END
+        SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+		
+        IF @sBeginTranCount = 0 BEGIN
+			IF @xstate <> 0
+            ROLLBACK;
+			        
+        -- Write Log
+  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+		END
+		ELSE
+				THROW
+    END CATCH
+
+		   
+
+END
+
+
+GO

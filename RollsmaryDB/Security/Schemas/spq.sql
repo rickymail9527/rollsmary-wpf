@@ -1,3 +1,0 @@
-CREATE SCHEMA [spq]
-AUTHORIZATION [RollsMaryUser]
-GO

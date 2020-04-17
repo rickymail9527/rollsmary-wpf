@@ -671,6 +671,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         /// <returns></returns>
         public GetRptDeptRequestRoomProgressResult[] GetRptDeptRequestRoomProgress(string pFilterXML, string pLangCd, ref string pErrMsg) {
             GetRptDeptRequestRoomProgressResult[] list = null;
+
             try {
                 var _errCode = default(int?);
                 var _errMsg = string.Empty;
@@ -688,7 +689,24 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             return list;
         }
 
+        public GetRptHotelRoomPriceResult[] GetRptHotelRoomPrice(string pFilterXML, string pLangCd, ref string pErrMsg) {
+            GetRptHotelRoomPriceResult[] _lst = null;
+
+            try {
+                var _errCode = default(int?);
+                var _errMsg = string.Empty;
+
+                using (var _dc = this.ReportDataContext) {
+                    _lst = _dc.GetRptHotelRoomPrice(XElement.Parse(pFilterXML), pLangCd, ref _errCode, ref _errMsg).ToArray();
+                }
+
+                pErrMsg = string.IsNullOrWhiteSpace(_errMsg) ? "OK" : _errMsg;
+            } catch (Exception e) {
+                pErrMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptHotelRoomPrice", e);
+            }
+
+            return _lst;
+        }
     }
-
-
 }

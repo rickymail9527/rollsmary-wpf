@@ -1,77 +1,125 @@
-﻿<local:BaseCore x:Class="RollsMary.Agent.View.AgentLstView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:ignore="http://www.ignore.com"
-        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-        mc:Ignorable="d ignore">
+﻿<local:BaseCore
+    x:Class="RollsMary.Agent.View.AgentLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <uc:UcBusyCtrl x:Key="BusyUnderCtrl" />
+            <Style
+                x:Key="ButtonStyle_Display"
+                BasedOn="{StaticResource {x:Type Button}}"
+                TargetType="Button">
+                <Setter Property="ToolTip" Value="{x:Static lang:Lang.txtDisplay}" />
+                <Setter Property="MinWidth" Value="30" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Padding" Value="2" />
+
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <Image
+                                Width="20"
+                                Height="20"
+                                HorizontalAlignment="Center"
+                                Source="/RollsMary.Share;Component/Resources/images/Display.png" />
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="Cursor" Value="Hand" />
+
+                        <Setter Property="ContentTemplate">
+                            <Setter.Value>
+                                <DataTemplate>
+                                    <Image
+                                        Width="20"
+                                        Height="20"
+                                        Source="/RollsMary.Share;Component/Resources/images/Display.png" />
+                                </DataTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+
+            </Style>
         </DockPanel.Resources>
-        <!--戶口資料->戶口列表-->
+
+
+
+        <!--  戶口資料->戶口列表  -->
         <StackPanel DockPanel.Dock="Top">
-            <TextBlock Text="{x:Static lang:Lang.txtAgentLst}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.txtAgentLst}" />
         </StackPanel>
         <StackPanel DockPanel.Dock="Top">
-            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+            <local:SearchPanelView d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" DataContext="{Binding SearchPanelVM}" />
         </StackPanel>
 
-        <DockPanel  DockPanel.Dock="Right">
+        <DockPanel DockPanel.Dock="Right">
             <StackPanel DockPanel.Dock="Top">
-                <TextBlock Text="{x:Static lang:Lang.txtUnderAgent}" FontWeight="Bold" HorizontalAlignment="Left" />
+                <TextBlock
+                    HorizontalAlignment="Left"
+                    FontWeight="Bold"
+                    Text="{x:Static lang:Lang.txtUnderAgent}" />
             </StackPanel>
             <StackPanel DockPanel.Dock="Bottom">
-                <uc:UcPagerView DataContext="{Binding UcUnderPagerVM}" HorizontalAlignment="Right"  
-                        Visibility="{Binding Path=SelectedIndex, ElementName=lvUpperAgent, Converter={converter:ComparisonConverter CompareType=LT,IsInverse=True}, ConverterParameter=0, FallbackValue=Collapsed}"></uc:UcPagerView>
+                <uc:UcPagerView
+                    HorizontalAlignment="Right"
+                    DataContext="{Binding UcUnderPagerVM}"
+                    Visibility="{Binding Path=SelectedIndex, ElementName=lvUpperAgent, Converter={converter:ComparisonConverter CompareType=LT, IsInverse=True}, ConverterParameter=0, FallbackValue=Collapsed}" />
             </StackPanel>
             <AdornerDecorator>
-                <!--sub-->
-                <b:ListViewEx x:Name="lvUnderAgent"  ItemsSource="{Binding AgentUnderListResult}"
-                              SelectionMode="Single" VerticalAlignment="Stretch"
-                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                              ScrollViewer.HorizontalScrollBarVisibility="Visible"
-                              b:AdornerBehaviour.ShowAdorner="{Binding IsUnderBusy}" 
-                              b:AdornerBehaviour.Control="{StaticResource BusyUnderCtrl}">
+                <!--  sub  -->
+                <b:ListViewEx
+                    x:Name="lvUnderAgent"
+                    VerticalAlignment="Stretch"
+                    b:AdornerBehaviour.Control="{StaticResource BusyUnderCtrl}"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsUnderBusy}"
+                    ItemsSource="{Binding AgentUnderListResult}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    SelectionMode="Single">
                     <b:ListViewEx.View>
                         <GridView>
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompCName}" />-->
-                            <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompCName}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" Header="{x:Static lang:Lang.wComp}" />
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
                                                     <Button x:Name="btnAgentInfoLite" Padding="5,0"
                                                         Content="{Binding Path=wAgentCode}" DataContext="{Binding}"
-														Command="{Binding DataContext.PopupAgentAccountCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}}"
-														CommandParameter="{Binding}" />
+                                                        Command="{Binding DataContext.PopupAgentAccountCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}}"
+                                                        CommandParameter="{Binding}" />
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>-->
-                            <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
 
-                            <GridViewColumn DisplayMemberBinding="{Binding wCName}" 
-                                                    Header="{x:Static lang:Lang.wCName}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
-                                                    Header="{x:Static lang:Lang.wSex}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wTel}" 
-                                                    Header="{x:Static lang:Lang.wTel}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}"
-                                                    Header="{x:Static lang:Lang.txtAgentType}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wAgentLevel}" 
-                                                    Header="{x:Static lang:Lang.wAgentLevel}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, ConverterParameter={x:Static opt:AgentStatusLst.Options}, Converter={StaticResource OptionConverter}}" 
-                                                    Header="{x:Static lang:Lang.wStatus}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Header="{x:Static lang:Lang.wSex}" />
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wTel}"
+                                                    Header="{x:Static lang:Lang.wTel}"/>-->
+                            <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}" Header="{x:Static lang:Lang.txtAgentType}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wAgentLevel}" Header="{x:Static lang:Lang.wAgentLevel}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, ConverterParameter={x:Static opt:AgentStatusLst.Options}, Converter={StaticResource OptionConverter}}" Header="{x:Static lang:Lang.wStatus}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>
@@ -80,18 +128,26 @@
 
         <DockPanel DockPanel.Dock="Top">
             <StackPanel DockPanel.Dock="Top">
-                <TextBlock Text="{x:Static lang:Lang.txtUpperAgent}" FontWeight="Bold" HorizontalAlignment="Left" />
+                <TextBlock
+                    HorizontalAlignment="Left"
+                    FontWeight="Bold"
+                    Text="{x:Static lang:Lang.txtUpperAgent}" />
             </StackPanel>
             <StackPanel DockPanel.Dock="Bottom">
-                <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+                <uc:UcPagerView HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" />
             </StackPanel>
             <AdornerDecorator>
-                <!--Main(Upper)-->
-                <b:ListViewEx x:Name="lvUpperAgent" Tag="GetAgentListResult" ItemsSource="{Binding AgentListResult}"
-                              SelectionMode="Single"  SelectedItem="{Binding AgentResult,Mode=TwoWay}"
-                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
-                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                              VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                <!--  Main(Upper)  -->
+                <b:ListViewEx
+                    x:Name="lvUpperAgent"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    ItemsSource="{Binding AgentListResult}"
+                    SelectedItem="{Binding AgentResult, Mode=TwoWay}"
+                    SelectionMode="Single"
+                    Tag="GetAgentListResult">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="SelectionChanged">
                             <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvUpperAgent}" />
@@ -102,8 +158,10 @@
                             <GridViewColumn Header="">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <Button
+                                            Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -111,11 +169,13 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
-                                            <Button x:Name="btnNewUnderAgent" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnNewUnderAgent}" Content="{x:Static lang:Lang.global_btnNewUnderAgent}"
-                                                        Visibility="{Binding wType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='AGENT'}"
-                                                        Command="{Binding DataContext.NewUnderAgentCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-										                CommandParameter="{Binding}">
-                                            </Button>
+                                            <Button
+                                                x:Name="btnNewUnderAgent"
+                                                Command="{Binding DataContext.NewUnderAgentCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                                CommandParameter="{Binding}"
+                                                Content="{x:Static lang:Lang.global_btnNewUnderAgent}"
+                                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnNewUnderAgent}"
+                                                Visibility="{Binding wType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='AGENT'}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -123,10 +183,15 @@
                             <GridViewColumn Header="{x:Static lang:Lang.global_btnNew}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Button x:Name="btnNewAuthorize" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnNewAuthorize}" Content="{x:Static lang:Lang.global_btnNewAuthorize}"
-												Visibility="{Binding wType, ConverterParameter=AGENT, Converter={converter:ComparisonConverter CompareType=Contains}}" DataContext="{Binding}"
-												Command="{Binding DataContext.NewAuthorizeCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
-												CommandParameter="{Binding}" Padding="5,0" />
+                                        <Button
+                                            x:Name="btnNewAuthorize"
+                                            Padding="5,0"
+                                            Command="{Binding DataContext.NewAuthorizeCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                            CommandParameter="{Binding}"
+                                            Content="{x:Static lang:Lang.global_btnNewAuthorize}"
+                                            DataContext="{Binding}"
+                                            ToolTipService.ToolTip="{x:Static lang:Lang.global_btnNewAuthorize}"
+                                            Visibility="{Binding wType, ConverterParameter=AGENT, Converter={converter:ComparisonConverter CompareType=Contains}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -134,44 +199,59 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Button x:Name="btnAgentSummary" ToolTipService.ToolTip="{x:Static lang:Lang.global_txtAgentSummary}" Content="{x:Static lang:Lang.global_txtAgentSummary}"
-													Visibility="{Binding wType, ConverterParameter=AGENT, Converter={converter:ComparisonConverter CompareType=Contains}}" DataContext="{Binding}"
-													Command="{Binding DataContext.AgentSummaryCommand, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}, Mode=FindAncestor}}"
-													CommandParameter="{Binding}" Style="{StaticResource GridAgentButton}">
+                                                    Visibility="{Binding wType, ConverterParameter=AGENT, Converter={converter:ComparisonConverter CompareType=Contains}}" DataContext="{Binding}"
+                                                    Command="{Binding DataContext.AgentSummaryCommand, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}, Mode=FindAncestor}}"
+                                                    CommandParameter="{Binding}" Style="{StaticResource GridAgentButton}">
                                                 </Button>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>-->
-                            <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" 
-                                                    Header="{x:Static lang:Lang.wComp}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" Header="{x:Static lang:Lang.wComp}" />
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
                                                     <Button x:Name="btnAgentInfoLite" Style="{StaticResource FlatButtonStyle}" Padding="5,0"
                                                         Content="{Binding Path=wAgentCode}" DataContext="{Binding}"
-														Command="{Binding DataContext.PopupAgentAccountCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}}"
-														CommandParameter="{Binding}" />
+                                                        Command="{Binding DataContext.PopupAgentAccountCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}}"
+                                                        CommandParameter="{Binding}" />
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>-->
-                            <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode_PopAgentCodeIn}"/>
-                            <GridViewColumn DisplayMemberBinding="{Binding wCName}" 
-                                                    Header="{x:Static lang:Lang.wCName}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wNickName}" 
-                                                    Header="{x:Static lang:Lang.wNickName}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wSex,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SexOptLst.Options}}"
-                                                    Header="{x:Static lang:Lang.wSex}" />
-                            <!--<GridViewColumn DisplayMemberBinding="{Binding wTel}" 
-                                                    Header="{x:Static lang:Lang.wTel}" Width="180"/>-->
-                            <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}" 
-                                                    Header="{x:Static lang:Lang.txtAgentType}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" 
-                                                    Header="{x:Static lang:Lang.wAccountType}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wAgentLevel}" 
-                                                    Header="{x:Static lang:Lang.wAgentLevel}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentStatusLst.Options}}" 
-                                                    Header="{x:Static lang:Lang.wStatus}" Width="60" />
+                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode_PopAgentCodeIn}" Header="{x:Static lang:Lang.wAgentCode}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wNickName}" Header="{x:Static lang:Lang.wNickName}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Header="{x:Static lang:Lang.wSex}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wTel}">
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel HorizontalAlignment="left" Orientation="Horizontal">
+                                            <TextBlock
+                                                Margin="40,20,0,0"
+                                                FontSize="12"
+                                                Text="{x:Static lang:Lang.wTel}" />
+                                            <Button
+                                                Margin="35,10,0,0"
+                                                Command="{Binding DataContext.ShowTelCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}, Mode=FindAncestor}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_Display}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wTel}" Visibility="{Binding wIsShowTel, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}" Header="{x:Static lang:Lang.txtAgentType}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" Header="{x:Static lang:Lang.wAccountType}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wAgentLevel}" Header="{x:Static lang:Lang.wAgentLevel}" />
+                            <GridViewColumn
+                                Width="60"
+                                DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentStatusLst.Options}}"
+                                Header="{x:Static lang:Lang.wStatus}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>
