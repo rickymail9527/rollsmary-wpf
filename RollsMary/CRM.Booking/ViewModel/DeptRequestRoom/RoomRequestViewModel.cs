@@ -262,7 +262,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             //} else if (_event != null && _event.wEndDate < DateTime.Now.Date) {
             //    ShowMessage(DialogType.Information, string.Format(Lang.txtBookingDeptRoomHasEnd, _event.wName, _event.wEndDate.ToString("yyyy-MM-dd")));
             //} else {
-            var _roomReq = new RoomRequestModel<RoomResponseViewModel>(this.LoginDept, this.DeptCd, "ROOM", _eventRid, Guid.NewGuid()) { // 2019-02-23：OP#25033，跟進部門只能為房務部 
+            var _roomReq = new RoomRequestModel<RoomResponseViewModel>(this.LoginDept, this.DeptCd, "ROOM", _eventRid) { // 2019-02-23：OP#25033，跟進部門只能為房務部 
                 IsEdit = true,
                 CheckInDate = DateTime.Today
                 //CheckInDate = _event == null || _event.wStartDate < DateTime.Now.Date ? DateTime.Now.Date : _event.wStartDate
@@ -274,7 +274,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public void EditRoomRequest(RoomRequestModel<RoomResponseViewModel> roomReq) {
             if (roomReq?.IsEditabled == true) {
-                var copyRoomRequest = new RoomRequestModel<RoomResponseViewModel>(roomReq.ApplyDeptCd, roomReq.RequestDeptCd, roomReq.FollowedDeptCd, roomReq.EventRid, roomReq.GUID);
+                var copyRoomRequest = new RoomRequestModel<RoomResponseViewModel>(roomReq.ApplyDeptCd, roomReq.RequestDeptCd, roomReq.FollowedDeptCd, roomReq.EventRid);
 
                 // Copy不Load戶口轉碼
                 var _isExpanded = roomReq.IsExpanded;
@@ -634,13 +634,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         // 刪除Edit Record History（Edit時才會有History, New時沒有）
                         this.EditReqRoomHistory.Remove(item => item.RowId == _request.RowId);
 
-                        await this.LoadData(_request.RowId);
-
-                        _request = this.SelectedRoomRequest = this.RoomRequestLst.FirstOrDefault(item => item.RowId == _request.RowId);
                         // 退出Edit狀態
                         _request.IsEdit = false;
                         // 如果是 Add, 自動打開Response，否則保存原來的狀態
                         _request.IsExpanded = _actionType == 'I' ? true : _request.IsExpanded;
+
+                        await this.LoadData(_request, _request.RowId);
 
                         // Load回覆信息，必須放在Set _roomRequest.IsExpanded後面，_roomRequest.IsExpanded = true才Load數據
                         this.LoadRoomResponseData(_request);
@@ -1050,7 +1049,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             var roomReq = this.RoomRequestLst.FirstOrDefault(item => item.RowId == deptRoomReqRid);
 
             if (roomReq != null) {
-                await this.LoadData(deptRoomReqRid);
+                await this.LoadData(roomReq, deptRoomReqRid);
             }
 
             if (roomReq != null && updateSubRecord) {
@@ -1068,14 +1067,18 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         // Save、Response Message、SignalR
-        private async Task LoadData(long pRowID) {
-            var _rp = await Task.Run(() => this.LoadDeptRequestRoomByRowId(pRowID, true));
+        private async Task LoadData(RoomRequestModel<RoomResponseViewModel> roomRequest, long pDeptRequestRid) {
+            var _rp = await Task.Run(() => this.LoadDeptRequestRoomByRowId(pDeptRequestRid, roomRequest != null));
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
-                    var _result = this.SetRoomRequestModel(_rp.wLst.First());
-                    var _index = this.RoomRequestLst.FindIndex(item => item.RowId == _result.RowId);
-                    if (_index >= 0) {
-                        this.RoomRequestLst[_index] = _result;
+                    if (roomRequest != null) {
+                        this.SetRoomRequestModel(ref roomRequest, _rp.wLst.First());
+                    } else {
+                        // 此處要判斷集合是否有此record，否則新增會出現兩條record(main and sub record都推送一次)
+                        var _result = this.SetRoomRequestModel(_rp.wLst.First());
+                        if (this.RoomRequestLst.FirstOrDefault(item => item.RowId == _result.RowId) == null) {
+                            this.RoomRequestLst.Add(_result);
+                        }
                     }
                 }
             } else {
@@ -1276,8 +1279,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private RoomRequestModel<RoomResponseViewModel> SetRoomRequestModel(GetDeptRequestRoomLstResult result) {
-            var _request = new RoomRequestModel<RoomResponseViewModel>(result.wApplyDepartment, result.wRequestDepartment, result.wFollowedDeptCode, result.wEventRid, result.wGUID) {
+            var _request = new RoomRequestModel<RoomResponseViewModel>(result.wApplyDepartment, result.wRequestDepartment, result.wFollowedDeptCode, result.wEventRid) {
                 RowId = result.RowID,
+                GUID = result.wGUID,
                 AgentCodeIn = result.wAgentCodeIn,
                 AgentCode_Old = result.wAgentCode_Old,
                 AgentCode_Display = result.wAgentCode_Display,
@@ -1341,6 +1345,75 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
 
             return _request;
+        }
+
+        private void SetRoomRequestModel(ref RoomRequestModel<RoomResponseViewModel> roomRequest, GetDeptRequestRoomLstResult result) {
+            if (result == null) return;
+            
+            roomRequest.IsEdit = false;
+            roomRequest.RowId = result.RowID;
+            roomRequest.GUID = result.wGUID;
+            roomRequest.AgentCodeIn = result.wAgentCodeIn;
+            roomRequest.AgentCode_Old = result.wAgentCode_Old;
+            roomRequest.AgentCode_Display = result.wAgentCode_Display;
+            roomRequest.AgentCName = result.wAgentCode_Name;
+            roomRequest.AgentIdentity = result.wAgentIdentity;
+            roomRequest.AgentLevel = result.wAgentLevel;
+            roomRequest.AgentPortrait = this.ConvertToBitmapImage(result.wAgentPortrait?.ToArray());
+            roomRequest.ImportantLevel = result.wImportantLevel;
+            roomRequest.ImportantColor = result.wImportantColor;
+            roomRequest.TotalRollingAmt = result.wTotalRollingAmt / 10000; // 單位【萬】
+            roomRequest.TotalBookedRoomQty = result.wTotalBookedRoomQty;
+            roomRequest.IsExtRoom = result.wIsExtRoom == 'Y';
+            roomRequest.RequestNo = result.wRequestNo;
+            roomRequest.EventType = result.wEventType;
+            roomRequest.HotelRid = result.wHotelRid;
+            roomRequest.BigBedRoomQty = result.wBigBedQty;
+            roomRequest.DoubleBedRoomQty = result.wTwinBedQty;
+            roomRequest.SuiteRoom1Qty = result.wSuiteRoom1Qty;
+            roomRequest.SuiteRoom2Qty = result.wSuiteRoom2Qty;
+            roomRequest.SuiteRoom3Qty = result.wSuiteRoom3Qty;
+            roomRequest.CheckInDate = result.wStartDate;
+            roomRequest.CheckOutDate = result.wEndDate;
+            roomRequest.FollowedStaffRid = result.wFollowedStaffRid;
+            roomRequest.FollowedStaffDeskTel = result.wFollowedStaffDeskTel;
+            roomRequest.FollowedStaffTel = result.wFollowedStaffTel;
+            roomRequest.FollowedStaffTelExt = result.wFollowedStaffTelExt;
+            roomRequest.FollowedStaffTelCountryCd = result.wFollowedStaffTelCountryCd;
+            roomRequest.ApplyStaffRid = result.wApplyStaffRid;
+            roomRequest.ApplyStaffDeskTel = result.wApplyStaffDeskTel;
+            roomRequest.ApplyStaffTel = result.wApplyStaffTel;
+            roomRequest.ApplyStaffTelExt = result.wApplyStaffTelExt;
+            roomRequest.ApplyStaffTelCountryCd = result.wApplyStaffTelCountryCd;
+            roomRequest.Remark = result.wRemark;
+            roomRequest.RequestStatus = result.wReqStatus;
+            roomRequest.Status = result.wStatus;
+            roomRequest.RequestRoomQty = result.wRequestRoomQty;
+            roomRequest.UnCompletedRoomQty = result.wUnCompletedRoomQty;
+            roomRequest.CancelledRoomQty = result.wCancelledRoomQty;
+            roomRequest.CompletedNotReqRoomQty = result.wCompletedNotReqRoomQty;
+            roomRequest.CompletedReqRoomQty = result.wCompletedReqRoomQty;
+            roomRequest.CompletedRoomQty = result.wCompletedRoomQty;
+            roomRequest.AgentReqRoomQty = result.wAgentReqRoomQty;
+            roomRequest.IsNewRequest = result.wIsNewReqRoom == 'Y';
+            roomRequest.IsCancel = result.wIsCancel == 'Y';
+            roomRequest.IsEditabled = result.wIsBookingExpired != 'Y';
+            roomRequest.CrtDt = result.wCrtDt;
+            roomRequest.CrtByRid = result.wCrtBy;
+            roomRequest.CrtByCName = result.wCrtByCName;
+            roomRequest.CrtByEName = result.wCrtByEName;
+            roomRequest.UpdDt = result.wUpdDt;
+            roomRequest.UpdByRid = result.wUpdBy;
+            roomRequest.UpdByCName = result.wUpdByCName;
+            roomRequest.UpdByEName = result.wUpdByEName;
+            roomRequest.ApplyDeptCd = result.wApplyDepartment;
+            roomRequest.IsTestMode = result.wIsTestMode == 'Y';
+            roomRequest.ServiceRemark = result.wServiceRemark;
+
+            if (!string.IsNullOrWhiteSpace(result.wBookedHotelLst)) {
+                var _lst = XElement.Parse(result.wBookedHotelLst).Elements("Hotel").Select(item => new BookedHotelModel { HotelName = item.Attribute("wName").Value, BookedQty = item.Attribute("wRoomQty").Value.TryParse<int>() });
+                roomRequest.BookedHotelLst = new ObservableCollection<BookedHotelModel>(_lst);
+            }
         }
 
         private BitmapImage ConvertToBitmapImage(byte[] fileData) {
