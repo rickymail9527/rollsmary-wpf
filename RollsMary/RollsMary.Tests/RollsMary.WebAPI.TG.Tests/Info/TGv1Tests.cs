@@ -61,7 +61,6 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                         _rtnList = new List<TG_GetAgentBalLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new TG_GetAgentBalLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -98,7 +97,7 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 Assert.Fail(msg);
             }
         }
@@ -128,7 +127,6 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
                         _rtnList = new List<TG_GetRequestIDRemainTime>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
-                                _result = new TG_GetRequestIDRemainTime();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -165,7 +163,7 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 Assert.Fail(msg);
             }
         }
@@ -208,7 +206,7 @@ namespace RollsMary.WebAPI.TG.Info.Tests {
         //    } else {
         //        Stopwatch _sw = Stopwatch.StartNew();
         //        string msg = "No insert record into qa.mUnitTest table for testing.";
-        //        __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+        //        __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
         //        Assert.Fail(msg);
         //    }
         //}

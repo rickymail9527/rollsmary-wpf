@@ -81600,6 +81600,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 點餐設定.
+        /// </summary>
+        public static string typeSUNERP_FoodCategorySetting_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_FoodCategorySetting_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 其他部門接觸.
         /// </summary>
         public static string typeSUNERP_OTHERCONTACT_Core {
