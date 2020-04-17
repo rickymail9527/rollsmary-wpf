@@ -1042,7 +1042,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 服務備註.
+        ///   Looks up a localized string similar to 客服備註.
         /// </summary>
         public static string action_SERVICEREMARK_type {
             get {
@@ -31495,7 +31495,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 服務備註：.
+        ///   Looks up a localized string similar to 客服備註：.
         /// </summary>
         public static string txtDeptRoomServiceRemark {
             get {
