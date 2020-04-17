@@ -116,7 +116,6 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Helper\Xml.cs" />
-    <Compile Include="Models\GetUserInfoByActionCodeRt.cs" />
     <Compile Include="Models\SetTurnoverTranBetHistRt.cs" />
     <Compile Include="Models\ApiBase.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />
@@ -132,9 +131,6 @@
       <LastGenOutput>ROUTE.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </Content>
-    <None Include="DataContext\ROUTE.dbml.layout">
-      <DependentUpon>ROUTE.dbml</DependentUpon>
-    </None>
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

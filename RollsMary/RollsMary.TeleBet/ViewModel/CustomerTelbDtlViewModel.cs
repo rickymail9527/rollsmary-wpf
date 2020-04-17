@@ -259,8 +259,8 @@ namespace RollsMary.TeleBet.ViewModel {
                         UsrSMSGroupSet.Add(new GetUsrSMSGroupSet_TelbResult() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A' });
                     }
 
-                    UcTelVM.SMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_UO" && q.wSMSGrp != "SMS_GRP_TELEBET"));
-                    UcTelVM.AppData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "APP_UO" && q.wSMSGrp != "SMS_GRP_TELEBET"));
+                    UcTelVM.SMSData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "SMS_UO"));
+                    UcTelVM.AppData = new List<object>(UsrSMSGroupSet.Where(q => q.wOutputType == "APP_UO"));
                     break;
                 case ActionType.EDIT:
                     LoadData();
@@ -476,8 +476,8 @@ namespace RollsMary.TeleBet.ViewModel {
                     return;
                 }
                 //else if (_chkDuplicate == true) {
-                //  ShowMessage(DialogType.Information, Lang.global_msgInfoCustomerUsed);
-                //  return;
+                //	ShowMessage(DialogType.Information, Lang.global_msgInfoCustomerUsed);
+                //	return;
                 //} 
                 else if (CustomerResult.wCustCName == "") {
                     ShowMessage(DialogType.Information, Lang.global_msgInfoPlsInputCustomerName);
@@ -487,7 +487,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     return;
                 }
                 //else {
-                //  //AcsUtils.SetHelpMsg(MessageType.Information, pMsg);
+                //	//AcsUtils.SetHelpMsg(MessageType.Information, pMsg);
                 //}
             }
 

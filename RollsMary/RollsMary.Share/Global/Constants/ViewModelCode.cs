@@ -56,7 +56,6 @@
         public const string UCAGENTAPPOINTDINNER = "UCAGENTAPPOINTDINNER";
         public const string POPUPIOUREJECT = "POPUPIOUREJECT";
         public const string POPUPMODIFYBENEFITS = "POPUPMODIFYBENEFITS";
-        public const string AGENTLOGCHANGEDTL = "AGENTLOGCHANGEDTL";
 
         //Place
         public const string PLACE = "PLACE";

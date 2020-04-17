@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -307,7 +306,7 @@ namespace CRM.Booking.ViewModel {
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _supplierLst = TravelAgencyList.GetCheckInTravelAgencyLst(),
+                        () => _supplierLst = this.LoadSupplier(),
                         () => _vipRoomLst = this.LoadVIPRoom(),
                         () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
                         () => _bookingStatusLst = Helper.Utils.GetLookupList("BOARDING_SERVICE_BOOKING_STATUS", false, true));
@@ -338,6 +337,10 @@ namespace CRM.Booking.ViewModel {
             _list.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
 
             return _list;
+        }
+
+        private ObservableCollection<Option> LoadSupplier() {
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetCheckInTravelAgencyLst(true);
         }
 
         private ObservableCollection<Option> LoadVIPRoom() {

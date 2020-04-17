@@ -19,9 +19,9 @@ wIsNull,wInternalRemark,wHasAllOption,wSort)VALUES
 (  'RSPLITIOUPENALTYSTATUS', 'pCutOffDate={0}', 'txtCutOffDate_Preview', 'DATEPICKER', N'', NULL, NULL, NULL, 'N', N'截數日期(預視)', 'N', 4 ),
 (  'RSPLITIOUPENALTYSTATUS', 'pShowSubLevel={0}', '', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.ShowSubLevelRadioLst', NULL, 'N', N'單一/下線', 'N', 5 ), 
 (  'RSPLITIOUPENALTYSTATUS', 'pPenaltyType={0}', 'txtDisplay', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.PenaltyTypeLst', NULL, 'N', N'借貸/海外/運營', 'N', 6 ), 
-(  'RSPLITIOUPENALTYSTATUS', 'pShowPenaltyOpt={0}', 'txtDisplay', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.ShowPenaltyOptLst', NULL, 'N', N'累計罰息記錄/前欠罰息記錄/本月罰息記錄', 'N', 7 ), 
+(  'RSPLITIOUPENALTYSTATUS', 'pShowSettle={0}', 'txtDisplay', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.ShowSettleTypeLst', NULL, 'N', N'累計罰息記錄/前欠罰息記錄/本月罰息記錄', 'N', 7 ), 
 (  'RSPLITIOUPENALTYSTATUS', 'pIncludeInactiveAccount={0}', 'txtIncludeInactiveAccount', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'連不活躍戶口', 'N', 8 ),
 (  'RSPLITIOUPENALTYSTATUS', 'pPreviewSettle={0}', 'txtPreviewSettle', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'預視月結', 'N', 9 ),
-(  'RSPLITIOUPENALTYSTATUS', 'pIsShowRtn={0}', 'txtRtnInfo', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'歸還資料', 'N', 10 )
+(  'RSPLITIOUPENALTYSTATUS', 'pShowPenaltyOpt={0}', 'txtRtnInfo', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'歸還資料', 'N', 10 )
 END 
 

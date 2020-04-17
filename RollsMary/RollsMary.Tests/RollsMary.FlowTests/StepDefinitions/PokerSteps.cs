@@ -6,141 +6,142 @@ namespace RollsMary.Data.TestsFlow.StepDefinitions {
     public class PokerSteps {
 
         private Data.FlowTests.PokerFlowTests _flowTest = null;
-        private bool _isPass = false;
 
-        [Given(@"\[POKER] get steps from feature Poker of processGrp '(.*)'")]
-        public void GivenGetStepsFromFeaturePokerOfProcessGrp(string pProcessGrp) {
+        [Given(@"get steps from feature Poker of processGrp '(.*)'")]
+        public void GivenGetStepsFromFeaturePokerOfProcessGrp(string p0) {
             _flowTest = new Data.FlowTests.PokerFlowTests();
             _flowTest.Setup();
-            _isPass = _flowTest.stepStart(pProcessGrp, true);
-            Assert.IsTrue(_isPass, "stepStart: it is OK?");
+            bool pass = _flowTest.stepStart(p0, true);
+            Assert.IsTrue(pass, "stepStart: it is OK?");
         }
 
-        [Given(@"\[POKER] fund in poker (.*) and send sms")]
-        public void GivenFundInAndPrepareSendSMS(int pFundinAmt) {
+        [Given(@"fund in (.*) and prepare send SMS")]
+        public void GivenFundInAndPrepareSendSMS(int p0) {
+            bool pass = true;
 
-            if (_isPass) {
-                _isPass = _flowTest.stepSetProcessPokerAddCapitalRequest();
-                Assert.IsTrue(_isPass, "stepSetProcessPokerAddCapitalRequest: it is OK?");
+            if (pass) {
+                pass = _flowTest.stepSetProcessPokerAddCapitalRequest();
+                Assert.IsTrue(pass, "stepSetProcessPokerAddCapitalRequest: it is OK?");
             }
 
-            if (_isPass) {
-                _isPass = _flowTest.stepGetPokerTranCentreRequest();
-                Assert.IsTrue(_isPass, "stepGetPokerTranCentreRequest: it is OK?");
+            if (pass) {
+                pass = _flowTest.stepGetPokerTranCentreRequest();
+                Assert.IsTrue(pass, "stepGetPokerTranCentreRequest: it is OK?");
             }
 
-            if (_isPass) {
-                _isPass = _flowTest.stepSetPokerTranCentreApproval();
-                Assert.IsTrue(_isPass, "stepSetPokerTranCentreApproval: it is OK?");
-            }
-
-        }
-
-        [Then(@"\[POKER] agent check-in poker with caption (.*)")]
-        public void ThenAgentSetProcessPokerTranOf(int pCaptionAmt) {
-
-            if (_isPass) {
-                _isPass = _flowTest.stepGetPokerTranLst();
-                Assert.IsTrue(_isPass, "stepGetPokerTranLst: it is OK?");
-            }
-
-            if (_isPass) {
-                _isPass = _flowTest.stepGetPokerTranAgentLst();
-                Assert.IsTrue(_isPass, "stepGetPokerTranAgentLst: it is OK?");
-            }
-
-            if (_isPass) {
-                _isPass = _flowTest.stepSetProcessPokerTranAgent(8);
-                Assert.IsTrue(_isPass, "stepSetProcessPokerTranAgent: it is OK : 8 ?");
-            }
-        }
-
-        [Then(@"\[POKER] rolling (.*) at cage and send sms \(step (.*), (.*), (.*)\)")]
-        public void ThenSetRollingStep(int pRollingAmt, int pStep1, int pStep2, int pStep3) {
-
-            if (_isPass) {
-                _isPass = _flowTest.stepSetRollingV2(pStep1);
-                Assert.IsTrue(_isPass, "stepSetRollingV2: it is OK : " + pStep1 + " ?");
-            }
-
-            if (_isPass) {
-                _isPass = _flowTest.stepGetRollTranDtl_ByGuid(pStep2);
-                Assert.IsTrue(_isPass, "stepGetRollTranDtl_ByGuid: it is OK : " + pStep2 + " ?");
-            }
-
-            if (_isPass) {
-                _isPass = _flowTest.stepSetTransferSMS(pStep3);
-                Assert.IsTrue(_isPass, "stepSetTransferSMS: it is OK : " + pStep3 + " ?");
+            if (pass) {
+                pass = _flowTest.stepSetPokerTranCentreApproval();
+                Assert.IsTrue(pass, "stepSetPokerTranCentreApproval: it is OK?");
             }
 
         }
 
-        [Then(@"\[POKER] fund out poker chip (.*) at cage and send sms")]
-        public void ThenSetRollingCentrePoker(int pFundoutAmt) {
+        [Then(@"agent set process poker tran of (.*)")]
+        public void ThenAgentSetProcessPokerTranOf(int p0) {
+            bool pass = true;
 
-            if (_isPass) {
-                _isPass = _flowTest.stepSetRollingCentrePoker();
-                Assert.IsTrue(_isPass, "stepSetRollingCentrePoker: it is OK?");
+            if (pass) {
+                pass = _flowTest.stepGetPokerTranLst();
+                Assert.IsTrue(pass, "stepGetPokerTranLst: it is OK?");
             }
 
-            if (_isPass) {
-                _isPass = _flowTest.stepGetRollTranDtl_ByGuid(18);
-                Assert.IsTrue(_isPass, "stepGetRollTranDtl_ByGuid: it is OK : 18 ?");
+            if (pass) {
+                pass = _flowTest.stepGetPokerTranAgentLst();
+                Assert.IsTrue(pass, "stepGetPokerTranAgentLst: it is OK?");
             }
 
-            if (_isPass) {
-                _isPass = _flowTest.stepSetTransferSMS(19);
-                Assert.IsTrue(_isPass, "stepSetTransferSMS: it is OK : 19 ?");
+            if (pass) {
+                pass = _flowTest.stepSetProcessPokerTranAgent(8);
+                Assert.IsTrue(pass, "stepSetProcessPokerTranAgent: it is OK : 8 ?");
             }
 
-        }
-
-        [Then(@"\[POKER] leave at cage and exchange chip (.*)")]
-        public void ThenSetRollingCentreExchange(int pExchangeAmt) {
-
-            if (_isPass) {
-                _isPass = _flowTest.stepSetRollingCentreExchange();
-                Assert.IsTrue(_isPass, "stepSetRollingCentreExchange: it is OK?");
+            if (pass) {
+                pass = _flowTest.stepSetProcessPokerTranAgent(9);
+                Assert.IsTrue(pass, "stepSetProcessPokerTranAgent: it is OK : 9 ?");
             }
 
-            if (_isPass) {
-                _isPass = _flowTest.stepGetRollTranDtl_ByGuid(18);
-                Assert.IsTrue(_isPass, "stepGetRollTranDtl_ByGuid: it is OK : 18 ?");
-            }
-
-            if (_isPass) {
-                _isPass = _flowTest.stepSetTransferSMS(19);
-                Assert.IsTrue(_isPass, "stepSetTransferSMS: it is OK : 19 ?");
+            if (pass) {
+                pass = _flowTest.stepSetProcessPokerTranAgent(10);
+                Assert.IsTrue(pass, "stepSetProcessPokerTranAgent: it is OK : 10 ?");
             }
 
         }
 
-        [Then(@"\[POKER] agent check-out poker and leave")]
-        public void ThenAgentSetProcessPokerTranOf_Leave() {
+        [Then(@"set rolling \(step (.*), (.*), (.*)\)")]
+        public void ThenSetRollingStep(int p0, int p1, int p2) {
+            bool pass = true;
 
-            if (_isPass) {
-                _isPass = _flowTest.stepSetProcessPokerTranAgent(25);
-                Assert.IsTrue(_isPass, "stepSetProcessPokerTranAgent: it is OK : 25 ?");
+            if (pass) {
+                pass = _flowTest.stepSetRollingV2(p0);
+                Assert.IsTrue(pass, "stepSetRollingV2: it is OK : " + p0 + " ?");
             }
 
-            if (_isPass) {
-                _isPass = _flowTest.stepSetProcessPokerTranAgent(26);
-                Assert.IsTrue(_isPass, "stepSetProcessPokerTranAgent: it is OK : 26 ?");
+            if (pass) {
+                pass = _flowTest.stepGetRollTranDtl_ByGuid(p1);
+                Assert.IsTrue(pass, "stepGetRollTranDtl_ByGuid: it is OK : " + p1 + " ?");
+            }
+
+            if (pass) {
+                pass = _flowTest.stepSetTransferSMS(p2);
+                Assert.IsTrue(pass, "stepSetTransferSMS: it is OK : " + p2 + " ?");
             }
 
         }
 
-        [Then(@"\[POKER] end process")]
+        [Then(@"set rolling centre poker")]
+        public void ThenSetRollingCentrePoker() {
+            bool pass = true;
+
+            if (pass) {
+                pass = _flowTest.stepSetRollingCentrePoker();
+                Assert.IsTrue(pass, "stepSetRollingCentrePoker: it is OK?");
+            }
+
+            if (pass) {
+                pass = _flowTest.stepGetRollTranDtl_ByGuid(18);
+                Assert.IsTrue(pass, "stepGetRollTranDtl_ByGuid: it is OK : 18 ?");
+            }
+
+            if (pass) {
+                pass = _flowTest.stepSetTransferSMS(19);
+                Assert.IsTrue(pass, "stepSetTransferSMS: it is OK : 19 ?");
+            }
+
+        }
+
+        [Then(@"set rolling centre exchange")]
+        public void ThenSetRollingCentreExchange() {
+            bool pass = true;
+
+            if (pass) {
+                pass = _flowTest.stepSetRollingCentreExchange();
+                Assert.IsTrue(pass, "stepSetRollingCentreExchange: it is OK?");
+            }
+
+            if (pass) {
+                pass = _flowTest.stepGetRollTranDtl_ByGuid(18);
+                Assert.IsTrue(pass, "stepGetRollTranDtl_ByGuid: it is OK : 18 ?");
+            }
+
+            if (pass) {
+                pass = _flowTest.stepSetTransferSMS(19);
+                Assert.IsTrue(pass, "stepSetTransferSMS: it is OK : 19 ?");
+            }
+
+        }
+
+        [Then(@"end process")]
         public void ThenEndProcess() {
+            bool pass = true;
 
-            if (_isPass) {
-                _isPass = _flowTest.stepDataCompare();
-                Assert.IsTrue(_isPass, "stepDataCompare: it is OK?");
+            if (pass) {
+                pass = _flowTest.stepDataCompare();
+                Assert.IsTrue(pass, "stepDataCompare: it is OK?");
             }
 
-            if (_isPass) {
-                _isPass = _flowTest.stepFinish();
-                Assert.IsTrue(_isPass, "stepFinish: it is OK?");
+            if (pass) {
+                pass = _flowTest.stepFinish();
+                Assert.IsTrue(pass, "stepFinish: it is OK?");
             }
 
         }

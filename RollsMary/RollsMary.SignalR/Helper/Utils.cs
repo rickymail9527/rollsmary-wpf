@@ -1,5 +1,4 @@
-﻿using NLog;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -89,35 +88,6 @@ namespace RollsMary.SignalR.Helper {
             } catch {
                 return null;
             }
-        }
-
-        public class LogClass {
-            public Logger Logger { get;set; }
-            public LogEventInfo EventInfo { get; set; }
-        }
-
-        public static LogClass LogInfo(Logger logger, string message) {
-            var _eventInfo = new LogEventInfo(LogLevel.Info, logger.Name, message);
-            return new LogClass() { Logger = logger, EventInfo = _eventInfo };
-        }
-
-        public static LogClass LogWarning(Logger logger, string message) {
-            var _eventInfo = new LogEventInfo(LogLevel.Warn, logger.Name, message);
-            return new LogClass() { Logger = logger, EventInfo = _eventInfo };
-        }
-
-        public static LogClass LogError(Logger logger, string message) {
-            var _eventInfo = new LogEventInfo(LogLevel.Error, logger.Name, message);
-            return new LogClass() { Logger = logger, EventInfo = _eventInfo };
-        }
-
-        public static LogClass LogField(this LogClass logClass, string fieldName, string valueStr) {
-            logClass.EventInfo.Properties[fieldName] = valueStr;
-            return logClass;
-        }
-
-        public static void Log(this LogClass logClass) {
-            logClass.Logger.Log(logClass.EventInfo);
         }
     }
 }

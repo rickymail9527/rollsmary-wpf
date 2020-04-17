@@ -77,7 +77,6 @@ namespace RollsMary.Core.ViewModel {
         private IXDListener __listener;
         private IXDBroadcast __broadcast;
         private bool __isQREnabled = false;
-        private string __DB_Connect = "";
 
         private Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
 
@@ -88,11 +87,6 @@ namespace RollsMary.Core.ViewModel {
 
         //Constructor
         public MainViewModel(Service.ICoreRepository pICoreRepository, ISignalRHubService pSignalRHubService) {
-            if (App.GetWebConfigValue("IsDowntimeMode") == "Y") {
-                __DB_Connect = "LiveDowntime";
-            } else {
-                __DB_Connect = SysInfo.mSysTable.Where(q => q.wItemCode == "DB_CONNECT").Select(s => s.wValue).FirstOrDefault();
-            }
             __repository = pICoreRepository;
             __signalRHubService = pSignalRHubService;
             RegisterMessages();
@@ -411,7 +405,7 @@ namespace RollsMary.Core.ViewModel {
                     ShowQRCodeBtn = true;
                     SunAppsQRCodeVlaue = _res;
                     ShowQRCodeBtnValue = _res.serviceType.ToString();
-                    QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount??0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
+                    QRCodeRemark = string.Concat(Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", _res.amount.ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, " ", Lang.Remark, " : ", _res.remarks);
                     UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName);
                 } catch (Exception _ex) {
 
@@ -1589,13 +1583,11 @@ namespace RollsMary.Core.ViewModel {
 
         public LinearGradientBrush DB_Connect_Color {
             get {
-                switch (__DB_Connect) {
+                switch (SysInfo.mSysTable.Where(q => q.wItemCode == "DB_CONNECT").Select(s => s.wValue).FirstOrDefault()) {
                     case "V2":
                         return Application.Current.FindResource("Brush_Global_ButtonV2") as LinearGradientBrush;
                     case "UAT":
                         return Application.Current.FindResource("Brush_Global_ButtonUAT") as LinearGradientBrush;
-                    case "LiveDowntime":
-                        return Application.Current.FindResource("Brush_Global_ButtonLiveDownTime") as LinearGradientBrush;
                     default:
                         return Application.Current.FindResource("Brush_Global_Button") as LinearGradientBrush;
                 };
@@ -1916,13 +1908,8 @@ namespace RollsMary.Core.ViewModel {
                             IsPopupButton = true,
                             pParam = _tkt.TargetPageParam
                         });
-                        try {
-                            _Popup.Owner = Application.Current.Windows[Application.Current.Windows.Count - 2];
-                        } catch {
-                            _Popup.Owner = Application.Current.Windows[0];
 
-                        }
-
+                        _Popup.Owner = Application.Current.Windows[Application.Current.Windows.Count - 2];
 
                         _viewModel.Preload();
                         UpdateValuesWithViewModelData(_view);
@@ -4096,20 +4083,20 @@ namespace RollsMary.Core.ViewModel {
 
         private void QR_Call_RollingCentre() {
             if (UcAgentCdVMCardReader != null) {
-                //if (SunAppsQRCodeVlaue.openType == "B") {
+                if (SunAppsQRCodeVlaue.openType == "B") {
 
-                //    CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL
-                //           , new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }
-                //           , new BPlayModel() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bData = SunAppsQRCodeVlaue }, ActionType.INSERT);
-                //    OnClearAgentFromCardReader();
+                    CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL
+                           , new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }
+                           , new BPlayModel() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bData = SunAppsQRCodeVlaue }, ActionType.INSERT);
+                    OnClearAgentFromCardReader();
 
-                //} else {
+                } else {
                     CreatePopup("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL
                            , new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bRowID = 0, bFunctionCd = FunctionCd, bData = SunAppsQRCodeVlaue }
                            , true, ActionType.NONE, false);
                     OnClearAgentFromCardReader();
              
-                //}
+                }
             }
            
         }

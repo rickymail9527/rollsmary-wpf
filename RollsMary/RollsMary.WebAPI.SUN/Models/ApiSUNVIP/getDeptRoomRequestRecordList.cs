@@ -447,7 +447,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
         public string wResult { get; set; }
     }
 
-    public class SendSunPeopleIMMessageRt {
+    public class SenSendSunPeopleIMMessageRt {
         [JsonProperty("requestNo")]
         public string pRequestNo { get; set; }
 
@@ -455,35 +455,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
         public string pSender { get; set; }
     }
 
-    public class SendSunPeopleIMMessageRp : SUNVIPApiResponseBase {
+    public class SenSendSunPeopleIMMessageRp : SUNVIPApiResponseBase {
 
     }
-
-    public class GetDeptRoomPriceRt {
-        [JsonProperty("requestNoRid")]
-        public long pDeptRespRoomRID { get; set; }
-    }
-
-    public class GetDeptRoomPriceRp : SUNVIPApiResponseBase {
-        [JsonProperty("result")]
-        public GetDeptRoomPriceResult[] wResult { get; set; }
-    }
-
-    public class GetDeptRoomPriceResult {
-        [JsonProperty("date")]
-        [JsonConverter(typeof(DateTimeConverter), "yyyy-MM-dd")]
-        public DateTime wDate { get; set; }
-
-        [JsonProperty("currency")]
-        public string wCurrCode { get; set; }
-
-        [JsonProperty("price")]
-        public decimal wPrice { get; set; }
-
-        [JsonProperty("roomCount")]
-        public int wRoomQty { get; set; }
-    }
-
 
     public class DateTimeConverter : IsoDateTimeConverter {
         private IsoDateTimeConverter dtConverter;

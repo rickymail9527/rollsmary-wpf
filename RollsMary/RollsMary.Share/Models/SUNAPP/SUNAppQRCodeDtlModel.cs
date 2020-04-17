@@ -8,8 +8,7 @@ namespace RollsMary.Share.Models {
         public string agentTypeCode { get; set; }
         public string currencyCode { get; set; }
         public int? serviceType { get; set; }
-        public string serviceTypeName {
-            get {
+        public string serviceTypeName { get {
                 switch (serviceType) {
                     case 1:
                         return Lang.global_fnNewMarker;
@@ -26,29 +25,10 @@ namespace RollsMary.Share.Models {
                     default:
                         return "";
                 }
-            }
-        }
+            } }
         public string openType { get; set; }
-
-        private decimal? _amount = 0;
-        public decimal? amount {
-            get {
-                return _amount??0;
-            } set {
-                _amount = value;
-            }
-        }
+        public decimal amount { get; set; }
         public string remarks { get; set; }
-
-        private string _authorName = "";
-        public string authorName {
-            get {
-                return string.IsNullOrEmpty(_authorName) ? "" : _authorName;
-            }
-            set {
-                _authorName = value;
-            }
-        }
 
     }
 }

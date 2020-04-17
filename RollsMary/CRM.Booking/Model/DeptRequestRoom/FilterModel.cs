@@ -109,8 +109,8 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __selectedItem, value); }
         }
 
-        private ReadOnlyCollection<Option> __itemLst;
-        public ReadOnlyCollection<Option> ItemLst {
+        private ObservableCollection<Option> __itemLst;
+        public ObservableCollection<Option> ItemLst {
             get { return __itemLst; }
             set { this.SetValue(ref __itemLst, value); }
         }

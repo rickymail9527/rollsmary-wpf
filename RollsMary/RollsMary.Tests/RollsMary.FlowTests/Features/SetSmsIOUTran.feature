@@ -5,12 +5,18 @@
 	
 Background:
 
-	Given [SMS] get steps from feature Sms of processGrp 'SetSmsIOUTran'
+	Given get steps from feature Sms of processGrp 'SetSmsIOUTran'
 
 Scenario: Test SetSmsIOUTran
 
-	Given [SMS] lock agent (step 1, 2)
+	Given do SetAgentLock by data of step 1
 
-	Given [SMS] agent loan marker and send sms
+	Given do SetAgentLock by data of step 2
 
-	Given [SMS] finish
+	Given do SetTransferCentre
+
+	Given do SetTransferSMS
+
+	Given do DataCompare of Sms
+
+	Given do SetTestFlowTranDel of Sms

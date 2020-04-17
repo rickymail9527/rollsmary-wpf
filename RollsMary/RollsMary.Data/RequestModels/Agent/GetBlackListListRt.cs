@@ -37,8 +37,5 @@ namespace RollsMary.Data.RequestModels.Agent {
         [DataMember]
         public DateTime? pProhibitEndDate { get; set; }
 
-        [DataMember]
-        public string pRecStatus { get; set; }
-
     }
 }

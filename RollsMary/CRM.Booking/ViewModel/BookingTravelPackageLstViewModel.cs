@@ -2,7 +2,6 @@
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -311,7 +310,7 @@ namespace CRM.Booking.ViewModel {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _travelAgencyLst = TravelAgencyList.GetTravelPkgTravelAgencyLst(),
+                        () => _travelAgencyLst = this.LoadTravelAgency(),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _cityLst = Helper.Utils.GetLookupList(CRMConstant.City),
                         () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE"),
@@ -345,6 +344,10 @@ namespace CRM.Booking.ViewModel {
             _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
             return _serviceCounterLst;
+        }
+
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTravelPkgTravelAgencyLst(true);
         }
         #endregion
 

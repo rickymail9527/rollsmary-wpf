@@ -1,3 +1,0 @@
-CREATE SCHEMA [qaTest]
-AUTHORIZATION [dbo]
-GO

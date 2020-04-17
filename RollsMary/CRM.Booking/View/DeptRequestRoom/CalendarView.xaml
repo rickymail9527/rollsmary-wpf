@@ -38,16 +38,17 @@
             <b:AdornerBehaviour.ShowAdorner>
                 <MultiBinding Converter="{MultiBooleanOperator}">
                     <Binding Path="IsBusy" />
+                    <Binding Path="ShowBusyCtrl" />
                     <Binding Source="{StaticResource ExpandProxy}" Path="Value" />
                 </MultiBinding>
             </b:AdornerBehaviour.ShowAdorner>
-            <sdk:Calendar x:Name="Calendar" SelectedDate="{Binding SelectedDate, Mode=TwoWay}" Visibility="{Binding Source={StaticResource ExpandProxy}, Path=Value, Converter={ValueToVisibility}, ConverterParameter='True'}">
+            <sdk:Calendar x:Name="Calendar" SelectedDate="{Binding SelectedDate, Mode=OneWayToSource}" Visibility="{Binding Source={StaticResource ExpandProxy}, Path=Value, Converter={ValueToVisibility}, ConverterParameter='True'}">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="Loaded">
-                        <i:CallMethodAction MethodName="Calendar_ItemsChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=Calendar, Path=Items}" />
+                        <i:CallMethodAction MethodName="Calendar_ItemsChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=Calendar, Path=Items}"/>
                     </i:EventTrigger>
                     <ei:PropertyChangedTrigger Binding="{Binding ElementName=Calendar, Path=Items}">
-                        <i:CallMethodAction MethodName="Calendar_ItemsChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=Calendar, Path=Items}" />
+                        <i:CallMethodAction MethodName="Calendar_ItemsChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=Calendar, Path=Items}"/>
                     </ei:PropertyChangedTrigger>
                     <ei:PropertyChangedTrigger Binding="{Binding SelectedYearMonth}">
                         <i:Interaction.Behaviors>
@@ -166,7 +167,7 @@
                                                         MinWidth="{Binding ElementName=PART_RootBorder, Path=ActualWidth}"
                                                         MinHeight="{Binding ElementName=PART_RootBorder, Path=ActualHeight}"
                                                         IsOpen="{Binding ElementName=RoomCalendar, Path=(PopupProxy.IsOpened), Mode=OneWayToSource}">
-                                                        <ListBox Style="{StaticResource SpecialDayListBoxStyle}" ItemsSource="{Binding SpecialDayLst, Mode=OneWay, IsAsync=True}">
+                                                        <ListBox Style="{StaticResource SpecialDayListBoxStyle}" ItemsSource="{Binding SpecialDayLst, Mode=OneWay, IsAsync=True}" >
                                                             <i:Interaction.Triggers>
                                                                 <i:EventTrigger EventName="PreviewMouseWheel">
                                                                     <i:EventAction Handle="True" />

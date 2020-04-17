@@ -1,7 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Helper.OptionLst;
-using CRM.Booking.Model;
-using CRM.Booking.View;
+using CRM.Booking.Model.DeptRequestRoom;
+using CRM.Booking.Service;
 using RollsMary.Share.CRM.Controls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -11,68 +11,204 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
-    public sealed class WeekCalendarViewModel : DeptRoomBase {
-        #region PROPERTY
-        public long SelectedEventRid { get; set; }
+    public class WeekCalendarViewModel : DeptRoomBase {
+        private bool __isInitial = true;
+        // 向哪個部門申請酒店房間
+        private string __deptCd;
+        // 日曆權限，是否Load日曆數據
+        private bool __isWeekCalendarVisible;
+        // 默認地區
+        private readonly string __defaultRegion = "MFM";
 
+        private BackgroundWorker __bgWorker;
+        private readonly IBookingRepository __repository = new BookingRepository();
+
+        #region PROPERTY
         // 房數列表篩選條件
-        public Filter RoomFilterVM { get; } = new Filter();
+        private Filter __roomFilterVM;
+        public Filter RoomFilterVM {
+            get { return __roomFilterVM ?? (__roomFilterVM = new Filter()); }
+        }
 
         // 房額總數列表篩選條件
-        public Filter HotelFilterVM { get; } = new Filter();
+        private Filter __hotelFilterVM;
+        public Filter HotelFilterVM {
+            get { return __hotelFilterVM ?? (__hotelFilterVM = new Filter()); }
+        }
+
+        private long __selectedEventRid;
+        public long SelectedEventRid {
+            get { return __selectedEventRid; }
+            set { this.SetValue(ref __selectedEventRid, value); }
+        }
 
         // 房數列表一個禮拜（8列數據，第一列行頭，7列日期）
-        public WeekDay<HotelRoomModel, HotelRoomModel>[] RoomWeekDateLst { get; } = new[] {
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }}, // 行頭
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-        };
+        private ReadOnlyObservableCollection<WeekDay<HotelRoomModel, HotelRoomModel>> __roomWeekDateLst;
+        public ReadOnlyObservableCollection<WeekDay<HotelRoomModel, HotelRoomModel>> RoomWeekDateLst {
+            get {
+                if (__roomWeekDateLst == null) {
+                    __roomWeekDateLst = new ReadOnlyObservableCollection<WeekDay<HotelRoomModel, HotelRoomModel>>(new ObservableCollection<WeekDay<HotelRoomModel, HotelRoomModel>> {
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }}, // 行頭
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                    });
+                }
+
+                return __roomWeekDateLst;
+            }
+        }
 
         // 房額總表一個禮拜（8列數據，第一列行頭，7列日期）
-        public WeekDay<HotelRoomModel, HotelRoomModel>[] HotelWeekDateLst { get; } = new[] {
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }}, // 行頭
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-            new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
-        };
+        private ReadOnlyObservableCollection<WeekDay<HotelRoomModel, HotelRoomModel>> __hotelWeekDateLst;
+        public ReadOnlyObservableCollection<WeekDay<HotelRoomModel, HotelRoomModel>> HotelWeekDateLst {
+            get {
+                if (__hotelWeekDateLst == null) {
+                    __hotelWeekDateLst = new ReadOnlyObservableCollection<WeekDay<HotelRoomModel, HotelRoomModel>>(new ObservableCollection<WeekDay<HotelRoomModel, HotelRoomModel>> {
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }}, // 行頭
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                        new WeekDay<HotelRoomModel, HotelRoomModel>{ ScheduleItems = new ObservableCollection<HotelRoomModel> { }},
+                    });
+                }
+
+                return __hotelWeekDateLst;
+            }
+        }
         #endregion
 
         #region CONSTRUCTOR
         public WeekCalendarViewModel() {
-            this.InitialRoomFilter();
-            this.InitialHotelFilter();
+            this.InitialDefaultFilter();
+            this.SetRoomWeekDay(DateTime.Today);
+            this.SetHotelWeekDay(DateTime.Today);
         }
         #endregion
 
-        #region EVENTS
-        public void OnLoaded(object sender, RoutedEventArgs e) {
-            var _region1 = this.RoomFilterVM["Region"] as AutoCompleteTextBoxFilterItem;
-            _region1.ItemsSource = DeptRoomOptions.GetRegionLst(true);
-            _region1.SelectedItem = _region1.ItemsSource.FirstOrDefault(item => item.Key == DefaultRegion);
-
-            var _region2 = this.HotelFilterVM["Region"] as AutoCompleteTextBoxFilterItem;
-            _region2.ItemsSource = DeptRoomOptions.GetRegionLst(true);
-            _region2.SelectedItem = _region2.ItemsSource.FirstOrDefault(item => item.Key == DefaultRegion);
+        #region FILTER
+        private void InitialDefaultFilter() {
+            this.InitialRoomFilter();
+            this.InitialHotelFilter();
         }
 
-        public void OnUnloaded(object sender, RoutedEventArgs e) {
+        private void InitialRoomFilter() {
+            // 地區
+            var _region = new AutoCompleteTextBoxFilterItem("Region", 1) {
+                Ignore = true,
+                Title = Lang.txtRegionTitle,
+                Predicate = (op, filter) => op?.IsEnabled == true && ((op.Key ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || (op.Title ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0),
+            };
+            _region.PropertyChanged += RoomRegionFilter_PropertyChanged;
+            _region.LostFocus += filter => {
+                if (filter.SelectedItem == null)
+                    filter.SelectedItem = filter.ItemsSource?.FirstOrDefault(item => filter.Predicate?.Invoke(item, this.__defaultRegion) == true);
+            };
 
+            var _hotel = new AutoCompleteTextBoxFilterItem("Hotel", 2) {
+                Title = Lang.txtHotelTitle,
+                OptionType = OptionType.KeyID,
+                Predicate = (op, filter) => op?.IsEnabled == true && ((op.Key ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || (op.Title ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0),
+                StringFormat = "pHotelRid=\"{0}\""
+            };
+
+            var _startDate = new DateFilterItem("StartDate", 3) {
+                AllowNull = false,
+                DisplayMode = CalendarMode.Month,
+                Title = Lang.wStartDate,
+                SelectedDate = DateTime.Today,
+                StringFormat = "pRoomStartDate=\"{0}\""
+            };
+
+            this.RoomFilterVM.FilterLst.Add(_region);
+            this.RoomFilterVM.FilterLst.Add(_hotel);
+            this.RoomFilterVM.FilterLst.Add(_startDate);
         }
 
+        private async void RoomRegionFilter_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            var filter = sender as AutoCompleteTextBoxFilterItem;
+            if (filter != null) {
+                switch (e.PropertyName) {
+                    case nameof(filter.SelectedItem):
+                        var hotelFilter = this.RoomFilterVM.FilterLst.FirstOrDefault(item => item.Name == "Hotel") as AutoCompleteTextBoxFilterItem;
+                        if (hotelFilter != null) {
+                            var _regionCd = filter.SelectedItem?.Key;
+                            hotelFilter.ItemsSource = await Task.Run(() => HotelLst.Get(_regionCd, false, true));
+                            hotelFilter.SelectedItem = null;
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        private void InitialHotelFilter() {
+            // 地區
+            var _region = new AutoCompleteTextBoxFilterItem("Region", 1) {
+                OptionType = OptionType.Key,
+                Title = Lang.txtRegionTitle,
+                Predicate = (op, filter) => op?.IsEnabled == true && ((op.Key ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || (op.Title ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0),
+                StringFormat = "pRegion=\"{0}\""
+            };
+            _region.LostFocus += filter => {
+                if (filter.SelectedItem == null)
+                    filter.SelectedItem = filter.ItemsSource?.FirstOrDefault(item => filter.Predicate?.Invoke(item, this.__defaultRegion) == true);
+            };
+
+            var _startDate = new DateFilterItem("StartDate", 2) {
+                AllowNull = false,
+                DisplayMode = CalendarMode.Month,
+                Title = Lang.wStartDate,
+                SelectedDate = DateTime.Today,
+                StringFormat = "pHotelStartDate=\"{0}\""
+            };
+
+            var _longRoom = new ToggleButtonFilterItem("IncludeLongRoom", 3) {
+                AllowNull = false,
+                Title = Lang.txtIncludeLongRoom,
+                TitleWidth = 0,
+                StringFormat = "pIncludeLongRoom=\"{0}\""
+            };
+            _longRoom.PropertyChanged += (sender, e) => {
+                switch (e.PropertyName) {
+                    case nameof(_longRoom.IsChecked):
+                        this.FilterButton_Click("Hotel");
+                        break;
+                }
+            };
+
+            this.HotelFilterVM.FilterLst.Add(_region);
+            this.HotelFilterVM.FilterLst.Add(_startDate);
+            this.HotelFilterVM.FilterLst.Add(_longRoom);
+        }
+        #endregion
+
+        #region OVERRIDE
+        public override void Cleanup() {
+            this.__roomWeekDateLst = null;
+            this.__hotelWeekDateLst = null;
+            this.__bgWorker?.CancelAsync();
+
+            base.Cleanup();
+        }
+        #endregion
+
+        #region Event
         public void FilterButton_Click(string pCalendarType) {
             // 酒店
             var _hotelFilter = this.RoomFilterVM["Hotel"] as AutoCompleteTextBoxFilterItem;
@@ -101,76 +237,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.LoadData();
             }
         }
-
-        public void SetRoomAllotment(HotelRoomModel room, DateTime date) {
-            var _rt = new GetHotelAllotmentDailyLstRt() {
-                pHotelRid = room.HotelRID,
-                pRoomRid = room.RowID,
-                pFromDate = date,
-                pToDate = date,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _param = new ModelBase() {
-                bData = _rt,
-                bActionType = ActionType.SEARCH,
-                bFunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDLST
-            };
-            CreatePopup(typeof(RoomAllotmentDailyRecordLstView), string.Empty, _param, true, ActionType.SEARCH);
-        }
         #endregion
-
-        #region FILTER
-        #region ROOM FILTER
-        private void InitialRoomFilter() {
-            // 地區
-            var _region = new AutoCompleteTextBoxFilterItem("Region", 1) {
-                Ignore = true,
-                Title = Lang.txtRegionTitle,
-                Predicate = (op, filter) => op?.IsEnabled == true && ((op.Key ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || (op.Title ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0),
-            };
-            _region.PropertyChanged += (sender, e) => {
-                var region = sender as AutoCompleteTextBoxFilterItem;
-                switch (e.PropertyName) {
-                    case nameof(region.SelectedItem):
-                        var hotel = this.RoomFilterVM["Hotel"] as AutoCompleteTextBoxFilterItem;
-                        if (hotel != null) {
-                            hotel.ItemsSource = DeptRoomOptions.GetHotelLst(region.SelectedItem?.Key, false, true);
-                            hotel.SelectedItem = null;
-                        }
-                        break;
-                }
-            };
-            _region.LostFocus += filter => {
-                if (filter.SelectedItem == null) {
-                    filter.SelectedItem = filter.ItemsSource?.FirstOrDefault(item => filter.Predicate?.Invoke(item, DefaultRegion) == true);
-                }
-            };
-
-            // 酒店
-            var _hotel = new AutoCompleteTextBoxFilterItem("Hotel", 2) {
-                Title = Lang.txtHotelTitle,
-                OptionType = RollsMary.Share.CRM.Controls.OptionType.KeyID,
-                Predicate = (op, filter) => op?.IsEnabled == true && ((op.Key ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || (op.Title ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0),
-                StringFormat = "pHotelRid=\"{0}\""
-            };
-
-            // 开始日期
-            var _startDate = new DateFilterItem("StartDate", 3) {
-                AllowNull = false,
-                DisplayMode = CalendarMode.Month,
-                Title = Lang.wStartDate,
-                SelectedDate = DateTime.Today,
-                StringFormat = "pRoomStartDate=\"{0}\""
-            };
-
-            this.RoomFilterVM.FilterLst.Add(_region);
-            this.RoomFilterVM.FilterLst.Add(_hotel);
-            this.RoomFilterVM.FilterLst.Add(_startDate);
-
-            this.SetRoomWeekDay(DateTime.Today);
-        }
 
         private void SetRoomWeekDay(DateTime startDate) {
             if (startDate.Date != this.RoomWeekDateLst[1].Date) {
@@ -178,53 +245,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     this.RoomWeekDateLst[i].Date = startDate.AddDays(i - 1);
                 }
             }
-        }
-        #endregion
-
-        #region HOTEL FILTER
-        private void InitialHotelFilter() {
-            // 地區
-            var _region = new AutoCompleteTextBoxFilterItem("Region", 1) {
-                OptionType = RollsMary.Share.CRM.Controls.OptionType.Key,
-                Title = Lang.txtRegionTitle,
-                Predicate = (op, filter) => op?.IsEnabled == true && ((op.Key ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || (op.Title ?? string.Empty).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0),
-                StringFormat = "pRegion=\"{0}\""
-            };
-            _region.LostFocus += filter => {
-                if (filter.SelectedItem == null) {
-                    filter.SelectedItem = filter.ItemsSource?.FirstOrDefault(item => filter.Predicate?.Invoke(item, DefaultRegion) == true);
-                }
-            };
-
-            // 开始日期
-            var _startDate = new DateFilterItem("StartDate", 2) {
-                AllowNull = false,
-                DisplayMode = CalendarMode.Month,
-                Title = Lang.wStartDate,
-                SelectedDate = DateTime.Today,
-                StringFormat = "pHotelStartDate=\"{0}\""
-            };
-
-            // 长房
-            var _longRoom = new ToggleButtonFilterItem("IncludeLongRoom", 3) {
-                AllowNull = false,
-                Title = Lang.txtIncludeLongRoom,
-                TitleWidth = 0,
-                StringFormat = "pIncludeLongRoom=\"{0}\""
-            };
-            _longRoom.PropertyChanged += (sender, e) => {
-                switch (e.PropertyName) {
-                    case nameof(_longRoom.IsChecked):
-                        this.FilterButton_Click("Hotel");
-                        break;
-                }
-            };
-
-            this.HotelFilterVM.FilterLst.Add(_region);
-            this.HotelFilterVM.FilterLst.Add(_startDate);
-            this.HotelFilterVM.FilterLst.Add(_longRoom);
-
-            this.SetHotelWeekDay(DateTime.Today);
         }
 
         private void SetHotelWeekDay(DateTime startDate) {
@@ -234,8 +254,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 }
             }
         }
-        #endregion
-        #endregion
 
         public void SetRequestDate(DateTime startDate) {
             (this.RoomFilterVM["StartDate"] as DateFilterItem).SelectedDate = startDate;
@@ -250,47 +268,102 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 _hotelFilter.SelectedItem = _hotelFilter.ItemsSource?.FirstOrDefault(item => item.Key == _hotelFilter.Text || item.Title == _hotelFilter.Text);
             }
 
-            this.LoadData();
+            if (_hotelFilter.SelectedItem != null) {
+                this.LoadData();
+            }
         }
 
-        #region Load Data
-        private void LoadData() {
-            this.NotifyPropertyChanged("LoadWeekCalendarSummary");
+        public void SetRequestDepartment(string pDeptCd, bool pIsWeekCalendarVisible) {
+            this.__isWeekCalendarVisible = pIsWeekCalendarVisible;
+            if (this.Set(ref __deptCd, pDeptCd, false))
+                this.LoadData();
         }
 
         // SignalR
-        // 如果要更新的日期在當前Calendar中有顯示才Update
-        public GetDeptRoomWeekCalendarSummaryRt GetWeekCalendarSummaryRt(DateTime[] dateLst) {
-            return this.RoomWeekDateLst?.Any(item => dateLst?.Any(date => date.Date == item.Date.Date) == true) == true || this.HotelWeekDateLst?.Any(item => dateLst?.Any(date => date.Date == item.Date.Date) == true) == true ? this.GetWeekCalendarSummaryRt() : null;
+        public void LoadData(DateTime[] dateLst) {
+            Application.Current.Dispatcher.Invoke(() => {
+                if (dateLst?.Length > 0) {
+                    // 如果要更新的日期在當前Calendar中有顯示才Update
+                    if (this.RoomWeekDateLst.Any(item => dateLst.Any(date => date.Date == item.Date.Date)) || this.HotelWeekDateLst.Any(item => dateLst.Any(date => date.Date == item.Date.Date)))
+                        this.LoadData(false);
+                }
+            });
         }
 
-        public GetDeptRoomWeekCalendarSummaryRt GetWeekCalendarSummaryRt() {
-            return this.IsWeekCalendarVisible && (this.SelectedCalendarView == "Hotel" || this.SelectedCalendarView == "HotelRoom") ? new Func<GetDeptRoomWeekCalendarSummaryRt>(() => {
-                var _filterLst = new List<string> {
-                    $"pDeptCd=\"{this.DeptCd}\"",
-                    $"pEventRid=\"{this.SelectedEventRid}\""
-                };
+        // Calendar Changed
+        // Hotel Changed
+        // SinalR
+        // 整個界面刷新
+        // 保存更新
+        public void LoadData(bool pIsBusy = true) {
+            this.IsBusy = pIsBusy;
 
-                _filterLst.AddRange(this.RoomFilterVM.FilterLst.Select(item => item.ToString()));
-                _filterLst.AddRange(this.HotelFilterVM.FilterLst.Select(item => item.ToString()));
+            ObservableCollection<Option> _regionLst = null;
+            ObservableCollection<Option> _hotelLst = null;
+            GetDeptRoomWeekCalendarSummaryRp _weekRp = null;
 
-                return new GetDeptRoomWeekCalendarSummaryRt {
-                    pTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
-                    pFilterXML = $"<Filter {string.Join(" ", _filterLst.Where(filter => !string.IsNullOrWhiteSpace(filter)))} />",
-                    pLangCd = LoginInfo.wUsrSysLang,
-                    bIp = LoginInfo.wCurrentIp
-                };
-            })() : null;
+            var _filterLst = new List<string> {
+                $"pDeptCd=\"{this.__deptCd}\"",
+                $"pEventRid=\"{this.SelectedEventRid}\""
+            };
+
+            _filterLst.AddRange(this.RoomFilterVM.FilterLst.Select(item => item.ToString()));
+            _filterLst.AddRange(this.HotelFilterVM.FilterLst.Select(item => item.ToString()));
+
+            this.__bgWorker?.CancelAsync();
+            this.__bgWorker = BgWorker.DoWork(
+                () => Parallel.Invoke(
+                    () => _regionLst = this.__isInitial ? RegionLst.Get(true) : null,
+                    () => _hotelLst = this.__isInitial ? HotelLst.Get(__defaultRegion, false) : null,
+                    // 如果是初始化或沒有權限，不Load Summary數據
+                    () => _weekRp = (!this.__isInitial && this.__isWeekCalendarVisible) ? this.LoadDeptRoomWeekCalendarSummaryData(_filterLst) : null
+                ),
+                () => {
+                    // 第一次加載, Load一次Hotel list
+                    if (this.__isInitial && _regionLst?.Count > 0) {
+                        this.__isInitial = false;
+
+                        var _region = this.RoomFilterVM["Region"] as AutoCompleteTextBoxFilterItem;
+                        _region.ItemsSource = _regionLst;
+                        _region.SelectedItem = _regionLst.FirstOrDefault(item => item.Key == __defaultRegion);
+
+                        _region = this.HotelFilterVM["Region"] as AutoCompleteTextBoxFilterItem;
+                        _region.ItemsSource = _regionLst;
+                        _region.SelectedItem = _regionLst.FirstOrDefault(item => item.Key == __defaultRegion);
+
+                    }
+
+                    if (!this.__isInitial && this.__isWeekCalendarVisible) {
+                        LoadDeptRoomWeekCalendarSummaryDataCallback(_weekRp);
+                    }
+
+                    this.IsBusy = false;
+                },
+                e => {
+                    this.IsBusy = false;
+
+                    ShowMessage(DialogType.Error, e.Message);
+                }
+            );
         }
 
-        public void LoadWeekCalendarSummaryCallback(GetDeptRoomWeekCalendarSummaryRp _rp) {
-            if (_rp?.wLst?.Length > 0) {
-                var _hotelRID = (this.RoomFilterVM["Hotel"] as AutoCompleteTextBoxFilterItem).SelectedItem?.KeyID ?? 0;
+        private GetDeptRoomWeekCalendarSummaryRp LoadDeptRoomWeekCalendarSummaryData(IEnumerable<string> filterLst) {
+            var _xmlFilter = $"<Filter {(filterLst?.Any() == true ? string.Join(" ", filterLst.Where(filter => !string.IsNullOrWhiteSpace(filter))) : string.Empty)} />";
+            var _rt = new GetDeptRoomWeekCalendarSummaryRt {
+                pTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
+                pFilterXML = _xmlFilter,
+                pLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
 
+            return this.__repository.GetDeptRoomWeekCalendarSummary(_rt);
+        }
+
+        private void LoadDeptRoomWeekCalendarSummaryDataCallback(GetDeptRoomWeekCalendarSummaryRp rp) {
+            if (rp?.wLst?.Length > 0) {
                 this.RoomWeekDateLst.Foreach(item => {
                     // 房數列表
-                    var _lst = _rp.wLst.Where(x => x.wType == "HotelRoom" && x.wDate == item.Date).OrderBy(x => x.wSeqNo).ThenBy(x => x.RowID).Select(x => new HotelRoomModel {
-                        HotelRID = _hotelRID,
+                    var _lst = rp.wLst.Where(x => x.wType == "HotelRoom" && x.wDate == item.Date).OrderBy(x => x.wSeqNo).ThenBy(x => x.RowID).Select(x => new HotelRoomModel {
                         RowID = x.RowID,
                         Code = x.wCode,
                         Name = x.wName,
@@ -310,7 +383,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 });
 
                 this.HotelWeekDateLst.Foreach(item => {
-                    var _lst = _rp.wLst.Where(x => x.wType == "Hotel" && x.wDate == item.Date).OrderBy(x => x.wSeqNo).ThenBy(x => x.RowID).Select(x => new HotelRoomModel {
+                    var _lst = rp.wLst.Where(x => x.wType == "Hotel" && x.wDate == item.Date).OrderBy(x => x.wSeqNo).ThenBy(x => x.RowID).Select(x => new HotelRoomModel {
                         RowID = x.RowID,
                         Code = x.wCode,
                         Name = x.wName,
@@ -342,7 +415,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 });
             }
         }
-        #endregion
     }
 
     public class WeekDay<TItem, TSummary> : DependencyObject {

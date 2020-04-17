@@ -95,17 +95,13 @@ namespace RollsMary.Data.Infos.Report {
                     string currentType = "";
                     DateTime currentDate = new DateTime();
                     foreach (var item in _lst) {
-                        _ws.Cells["A" + _rowNumStr].Value = item.TranType == "CS" ? DbLang.wRemittanceDeposit : DbLang.wRemittanceWithdraw;
-                        _ws.Cells["A" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         _ws.Cells["V" + _rowNumStr].Value = Share.Global.OptionLst.Remittance.McTypeOptLst.Options.Where(q => q.Key == item.McType).Select(s => s.Title).FirstOrDefault();
                         _ws.Cells["V" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                         _ws.Cells["V" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         //_ws.Cells["W" + _rowNumStr].Value = ((item.McAmt == 0) ? 0 : item.McAmt / _sBase * (item.TranType == "CS" ? 1 : -1)).ToString().Replace(',', '.');
-                        //_ws.Cells["W" + _rowNumStr].Value = (item.McAmt / _sBase).ToString().Replace(',', '.');
-                        _ws.Cells["W" + _rowNumStr].Value = (item.McAmt / _sBase);
+                        _ws.Cells["W" + _rowNumStr].Value = (item.McAmt / _sBase).ToString().Replace(',', '.');
                         _ws.Cells["W" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                         _ws.Cells["W" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                        _ws.Cells["W" + _rowNumStr].Style.NumberFormat = "#,##0.00";
                         _ws.Cells["X" + _rowNumStr].Value = item.Mc;
                         _ws.Cells["X" + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                         _ws.Cells["X" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
@@ -129,7 +125,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["AD" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
 
                         if (item.RefNo != currentRefNo || item.TranType != currentType || currentDate != item.CrtTimestamp) {
-                            //_ws.Cells["A" + _rowNumStr].Value = item.TranType == "CS" ? DbLang.wRemittanceDeposit : DbLang.wRemittanceWithdraw;
+                            _ws.Cells["A" + _rowNumStr].Value = item.TranType == "CS" ? DbLang.wRemittanceDeposit : DbLang.wRemittanceWithdraw;
                             _ws.Cells["B" + _rowNumStr].Value = Share.Global.OptionLst.Remittance.RecStatusOptLst.Options_all.Where(q => q.Key == item.RecStatus).Select(s => s.Title).FirstOrDefault();
                             _ws.Cells["C" + _rowNumStr].Value = item.RefNo;
                             _ws.Cells["D" + _rowNumStr].Value = item.CageCName;
@@ -153,54 +149,39 @@ namespace RollsMary.Data.Infos.Report {
                             //出數反轉
                             if (item.TranType != "CS") {
                                 _ws.Cells["J" + _rowNumStr].Value = item.ToCurrCode;
-                                _ws.Cells["K" + _rowNumStr].Value = (item.TransferredAmt == 0) ? 0 : item.TransferredAmt / _sBase * -1 ;
-                                _ws.Cells["K" + _rowNumStr].Style.Font.Color = Color.Red;
-                                _ws.Cells["K" + _rowNumStr].Style.NumberFormat = "#,##0.00";
+                                _ws.Cells["K" + _rowNumStr].Value = "(" + ((item.TransferredAmt == 0) ? 0 : item.TransferredAmt / _sBase) + ")";
+                                _ws.Cells["K" + _rowNumStr].Style.Font.Color =  Color.Red ;
+
 
                                 _ws.Cells["N" + _rowNumStr].Value = item.FromCurrCode;
-                                _ws.Cells["O" + _rowNumStr].Value = ((item.HandlingAmt == 0) ? 0 : (item.HandlingAmt / _sBase));
-                                _ws.Cells["O" + _rowNumStr].Style.NumberFormat = "#,##0.00";
-                                //_ws.Cells["P" + _rowNumStr].Value = "(" + (item.Amt == 0 ? 0 : (item.Amt / _sBase)).ToString().Replace(',', '.') + ")";
-                                _ws.Cells["P" + _rowNumStr].Value = (item.Amt == 0 ? 0 : (item.Amt / _sBase) * -1);
+                                _ws.Cells["O" + _rowNumStr].Value = ((item.HandlingAmt == 0) ? 0 : (item.HandlingAmt / _sBase)).ToString().Replace(',', '.');
+                                _ws.Cells["P" + _rowNumStr].Value = "(" + (item.Amt == 0 ? 0 : (item.Amt / _sBase)).ToString().Replace(',', '.') + ")"; 
                                 _ws.Cells["P" + _rowNumStr].Style.Font.Color = Color.Red;
-                                _ws.Cells["P" + _rowNumStr].Style.NumberFormat = "#,##0.00";
                             } else {
                                 _ws.Cells["J" + _rowNumStr].Value = item.FromCurrCode;
-                                _ws.Cells["K" + _rowNumStr].Value = ((item.Amt == 0) ? 0 : (item.Amt / _sBase));
+                                _ws.Cells["K" + _rowNumStr].Value = ((item.Amt == 0) ? 0 : (item.Amt / _sBase)).ToString().Replace(',', '.');
                                 _ws.Cells["K" + _rowNumStr].Style.Font.Color = Color.Black;
-                                _ws.Cells["K" + _rowNumStr].Style.NumberFormat = "#,##0.00";
 
 
 
                                 _ws.Cells["N" + _rowNumStr].Value = item.ToCurrCode;
-                                _ws.Cells["O" + _rowNumStr].Value = ((item.HandlingAmt == 0) ? 0 : (item.HandlingAmt / _sBase));
-                                _ws.Cells["O" + _rowNumStr].Style.NumberFormat = "#,##0.00";
-                                _ws.Cells["P" + _rowNumStr].Value = ((item.TransferredAmt == 0) ? 0 : (item.TransferredAmt / _sBase));
+                                _ws.Cells["O" + _rowNumStr].Value = ((item.HandlingAmt == 0) ? 0 : (item.HandlingAmt / _sBase)).ToString().Replace(',', '.');
+                                _ws.Cells["P" + _rowNumStr].Value = ((item.TransferredAmt == 0) ? 0 : (item.TransferredAmt / _sBase)).ToString().Replace(',', '.');
                                 _ws.Cells["P" + _rowNumStr].Style.Font.Color = Color.Black;
-                                _ws.Cells["P" + _rowNumStr].Style.NumberFormat = "#,##0.00";
-                            }
-
-                            if (item.RefundAmt == 0) {
-                                _ws.Cells["Q" + _rowNumStr].Value = "";
-                            } else
-                            {
-                                _ws.Cells["Q" + _rowNumStr].Value = ((item.RefundedAmt / _sBase) * -1);
                             }
 
 
-                            //_ws.Cells["Q" + _rowNumStr].Value = (item.RefundedAmt == 0) ? "" : "(" + (item.RefundedAmt / _sBase).ToString() + ")";
+
+                            _ws.Cells["Q" + _rowNumStr].Value = (item.RefundedAmt == 0) ? "" : "(" + (item.RefundedAmt / _sBase).ToString() + ")";
                             _ws.Cells["Q" + _rowNumStr].Style.Font.Color = Color.Red;
-                            _ws.Cells["Q" + _rowNumStr].Style.NumberFormat = "#,##0.00";
-                            //_ws.Cells["R" + _rowNumStr].Value = (item.TranType != "CS" ? "(" + (item.TransferredAmt - item.RefundedAmt == 0 ? "0" : ((item.TransferredAmt - item.RefundedAmt) / _sBase).ToString()) + ")" : (((item.TransferredAmt - item.RefundedAmt) == 0) ? 0 : ((item.TransferredAmt - item.RefundedAmt) / _sBase)).ToString()).ToString().Replace(',', '.');
-                            _ws.Cells["R" + _rowNumStr].Value = (item.TranType != "CS" ? (item.TransferredAmt - item.RefundedAmt == 0 ? 0 : ((item.TransferredAmt - item.RefundedAmt) / _sBase * -1)) : (((item.TransferredAmt - item.RefundedAmt) == 0) ? 0 : ((item.TransferredAmt - item.RefundedAmt) / _sBase)));
+                            _ws.Cells["R" + _rowNumStr].Value = (item.TranType != "CS" ? "(" + (item.TransferredAmt - item.RefundedAmt == 0 ? "0" : ((item.TransferredAmt - item.RefundedAmt) / _sBase).ToString()) + ")" : (((item.TransferredAmt - item.RefundedAmt) == 0) ? 0 : ((item.TransferredAmt - item.RefundedAmt) / _sBase)).ToString()).ToString().Replace(',', '.');
                             _ws.Cells["R" + _rowNumStr].Style.Font.Color = (item.TranType != "CS" ? Color.Red : Color.Black);
-                            _ws.Cells["R" + _rowNumStr].Style.NumberFormat = "#,##0.00";
                             _ws.Cells["S" + _rowNumStr].Value = item.Remark;
                             _ws.Cells["S" + _rowNumStr].Style.WrapText = true;
                             _ws.Cells["T" + _rowNumStr].Value = item.UpdByCName;
                             _ws.Cells["U" + _rowNumStr].Value = item.AuthByCName;
 
-
+                
                             foreach (var charV in "ABCDEFGHIJKLMNOPQRSTU") {
                                 _ws.Cells[charV + _rowNumStr].Style.VerticalAlignment = VerticalAlignmentStyle.Bottom;
                                 _ws.Cells[charV + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;

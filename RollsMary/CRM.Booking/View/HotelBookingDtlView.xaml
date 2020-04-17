@@ -37,15 +37,6 @@
             <Setter Property="Width" Value="160" />
         </Style>
 
-        <Style x:Key="ComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}">
-            <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsEnabled}" Value="False">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-
         <Style x:Key="PaymentMethodItemStyle" TargetType="{x:Type ComboBoxItem}">
             <Style.Triggers>
                 <DataTrigger Binding="{Binding IsEnabled}" Value="False">
@@ -121,7 +112,7 @@
                             <ComboBox.IsEnabled>
                                 <MultiBinding Converter="{MultiBooleanOperator Operation=And}">
                                     <Binding Path="IsProcessEnable" />
-                                    <Binding Path="IsPaymentMethodEnabled" />
+                                    <Binding Path="IsPaymentMethodEnabled"/>
                                     <!--<Binding Path="BookingHotelResult.wSource" Converter="{Comparison Operator=NotEqual}" ConverterParameter="SunTrip"/>-->
                                 </MultiBinding>
                             </ComboBox.IsEnabled>
@@ -175,11 +166,9 @@
                             IsChecked="{Binding IsUseTravelAgency, Mode=TwoWay}"
                             Visibility="{Binding ElementName=UseAgentHotel, Path=IsChecked, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSupplier}" Visibility="{Binding ElementName=UseTravelAgency, Path=IsChecked, Mode=OneWay, Converter={StaticResource VisiblityConverter}}" />
-
                         <ComboBox
                             Margin="5,0,0,0"
                             Width="220"
-                            ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
                             DisplayMemberPath="Title"
                             SelectedValuePath="Key"
                             SelectedValue="{Binding TravelAgencyRid, Mode=TwoWay}"

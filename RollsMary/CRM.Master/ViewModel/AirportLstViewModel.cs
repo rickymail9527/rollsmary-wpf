@@ -184,7 +184,7 @@ namespace CRM.Master.ViewModel {
                 var _rp = __repository.SetAirport(rt, ActionType.DELETE);
                 if (_rp?.msg == "OK") {
                     //机场更新 static AirportList 要重新Load 更新 AirportList
-                    AirportList.ClearAirportLst();
+                    AirportLst.ClearAirportLst();
                     ShowMessage(DialogType.Information, string.Format("{0} - {1}", "Airport Delete", Lang.global_msgDelSuccess));
                     LoadAirportData();
                 } else {

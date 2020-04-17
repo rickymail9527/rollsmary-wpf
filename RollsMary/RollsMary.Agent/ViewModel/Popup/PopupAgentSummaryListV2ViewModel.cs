@@ -522,7 +522,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                           pIsInternal = IsShowInternalTran ? 'Y' : 'N',
                           bPageNum = __UcPagerVM.PageNum,
                           bPageSize = __UcPagerVM.PageSize,
-                          pIsSysTran = "Y"
+                          pIsSysTran = IsThisSysTran ? "Y" : "N"
                       });
                     if (__PopChipTranRp.msg == "OK") {
                         if (__PopChipTranRp.wRecordCount > 0) {

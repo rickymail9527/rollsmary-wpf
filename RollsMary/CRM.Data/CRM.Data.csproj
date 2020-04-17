@@ -224,7 +224,6 @@
     <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomRollingReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomSummaryReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\GiftReport.cs" />
-    <Compile Include="Infos\Report\ExcelReport\HotelRoomPriceReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\StockMovementReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\SUNCRM_DeptRoomSummaryReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\TaskSheetReport.cs" />
@@ -341,17 +340,20 @@
     <Compile Include="RequestModels\Booking\GetDeptReqRoomHotelDailyLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptReqRoomLogByRowIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptReqRoomLogLstRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptReqRoomSummaryRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRequestRoomLstByAgentCodeRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRequestRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptResponseRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomActionLogByDeptRespRoomRidRt.cs" />
-    <Compile Include="RequestModels\Booking\GetDeptRoomFollowQueryRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRoomCalendarSummaryRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomOptionsRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomRequestHotelLstRt.cs" />
-    <Compile Include="RequestModels\Booking\GetDeptRoomSummaryRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRoomWeekCalendarSummaryRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRoomEventLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetExpenseSubtypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetExpenseTypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelCheckInLstByHotelChangeRidRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRoomRequestSummaryLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetPersonAuthRt.cs" />
     <Compile Include="RequestModels\Booking\GetProgramAgentLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetProgramLstRt.cs" />
@@ -368,7 +370,6 @@
     <Compile Include="RequestModels\Booking\SetDeptRequsetRoomRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptRequsetRoomTestModeRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptResponseRoomRt.cs" />
-    <Compile Include="RequestModels\Booking\SetDeptRoomFollowQueryRt.cs" />
     <Compile Include="RequestModels\Booking\SUNTrip_GetHotelChangeRt.cs" />
     <Compile Include="RequestModels\IM\EditMessageRt.cs" />
     <Compile Include="RequestModels\IM\GetChatFilesRt.cs" />
@@ -442,6 +443,7 @@
     <Compile Include="RequestModels\Booking\GetHotelRequestDtlLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelRoomRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelRt.cs" />
+    <Compile Include="RequestModels\Booking\GetPassengerDuplicateValuesRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelBookingsByRequestRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetPersonRt.cs" />
     <Compile Include="RequestModels\Booking\GetPrivatePlaneRouteDtlLstRt.cs" />

@@ -157,7 +157,6 @@
     <Compile Include="Models\RequestModel\SC_SetGrpAdviceAndReqRt.cs" />
     <Compile Include="Models\RequestModel\SC_SetResetAgentLockRt.cs" />
     <Compile Include="Models\RequestModel\SetDocumentRt.cs" />
-    <Compile Include="Models\RequestModel\SetPitTranRequestApi_IVRRt.cs" />
     <Compile Include="Models\RequestModel\SUN_SetTransferCentreRt.cs" />
     <Compile Include="Models\ResponseModel\SC_NotifyExpenseRp.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />

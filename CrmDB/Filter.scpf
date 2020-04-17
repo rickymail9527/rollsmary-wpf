@@ -84,7 +84,7 @@
       </Rule>
       <Schema version="1">
         <Include>False</Include>
-        <Expression>(@NAME LIKE '%test%')</Expression>
+        <Expression>(@NAME LIKE 'test%')</Expression>
       </Schema>
       <SearchPropertyList version="1">
         <Include>True</Include>
@@ -132,7 +132,7 @@
       </UserDefinedType>
       <View version="1">
         <Include>False</Include>
-        <Expression>(@SCHEMA LIKE '%test%')</Expression>
+        <Expression>(@SCHEMA LIKE 'test%')</Expression>
       </View>
       <XmlSchemaCollection version="1">
         <Include>True</Include>

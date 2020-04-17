@@ -101,7 +101,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -120,11 +120,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     LIMO_CustomerDailyRollingList _result = null;
                     List<LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            LIMO_GetCustomerDailyRollingRt _rt = JsonConvert.DeserializeObject<LIMO_GetCustomerDailyRollingRt>(_t.wInputJson);                         
-                            _rt.StartDatetime = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
-                            _result = __info.GetCustomerDailyRolling(_rt);
-                        }
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+                            _result = __info.GetCustomerDailyRolling(JsonConvert.DeserializeObject<LIMO_GetCustomerDailyRollingRt>(_t.wInputJson));
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
@@ -159,7 +156,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -214,7 +211,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -233,12 +230,8 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
                     LIMO_CustomerProfileList _result = null;
                     List<LIMO_CustomerProfileList.LIMO_CustomerProfile> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {// when wType = [STRUCTURE] skip this 
-                            _t.wInputJson = _t.wInputJson.Replace("<<CurStartDate>>", DateTime.Now.AddDays(-30).ToString("yyyy-MM-dd hh:mm:ss"));
-                            _t.wInputJson = _t.wInputJson.Replace("<<CurEndDate>>", DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss"));
+                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _result = __info.GetCustomerProfile(JsonConvert.DeserializeObject<LIMO_GetCustomerProfileRt>(_t.wInputJson));
-
-                        }
 
                         if (_result != null) {
                             if (_result.wMsg != "") {
@@ -273,7 +266,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -328,7 +321,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -383,7 +376,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -438,7 +431,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -493,62 +486,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
-                Assert.Fail(msg);
-            }
-        }
-
-        [Test()]
-        public void GetProgramCentreAgentTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetProgramCentreAgent")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetProgramCentreAgent").ToList();
-                DateTime dtStart = DateTime.Now;
-                int iTestCaseSeqNo = 1;
-                string TestResult = "";
-                string errMsg = "";
-                foreach (TestCaseModel _t in _tcl) {
-                    string _rtnMsg = "";
-                    Stopwatch _sw = Stopwatch.StartNew();
-                    LIMO_GetProgramCentreAgentList _result = null;
-                    List<LIMO_GetProgramCentreAgentList.LIMO_GetProgramCentreAgent> _rtnList = null;
-                    try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _result = __info.GetProgramCentreAgent(JsonConvert.DeserializeObject<LIMO_GetProgramCentreAgentRt>(_t.wInputJson));
-
-                        if (_result != null) {
-                            if (_result.wMsg != "") {
-                                _t.wRtnMsg = _result.wMsg;
-                                _rtnMsg = _result.wMsg;
-                            } else {
-                                _rtnList = _result.Data;
-                                _t.wRtnMsg = "OK";
-                                _rtnMsg = "OK";
-                            }
-                        }
-
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(LIMO_GetProgramCentreAgentList), __testresultlist);
-                        //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail") {
-                            TestResult = "Fail";
-                            errMsg = _testResultDtlModel.wTestResultMessage;
-                        }
-                    } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
-                        //__testresultlist.Add(_testResultDtlModel);
-                        TestResult = "Fail";
-                        errMsg = _testResultDtlModel.wTestResultMessage;
-                    }
-                    iTestCaseSeqNo++;
-                }
-                if (TestResult == "Fail") {
-                    Assert.Fail(errMsg);
-                } else {
-                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-                }
-            } else {
-                Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -604,7 +542,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -659,7 +597,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -715,7 +653,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -758,7 +696,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
         //    } else {
         //        Stopwatch _sw = Stopwatch.StartNew();
         //        string msg = "No insert record into qa.mUnitTest table for testing.";
-        //        __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+        //        __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
         //        Assert.Fail(msg);
         //    }
         //}

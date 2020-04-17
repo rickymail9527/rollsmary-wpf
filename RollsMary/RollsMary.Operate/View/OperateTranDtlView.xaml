@@ -593,17 +593,11 @@
                                     Grid.Column="2"
                                     Style="{StaticResource BorderStyle_LeftTop}">
                                     <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                        <Grid>
-                                            <TextBox
-                                                IsEnabled="{Binding IsEnableTbCommDay}"
-                                                Style="{StaticResource TextBoxStyle_Text}"
-                                                Text="{Binding OperateTranDtl.wCommDay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                Visibility="{Binding VisCommDay}" />
-                                            <TextBlock
-                                                Style="{StaticResource TextStyle_Data}"
-                                                Text="{Binding TxtComm}"
-                                                Visibility="{Binding VisComm}" />
-                                        </Grid>
+                                        <TextBox
+                                            IsEnabled="{Binding IsEnableTbCommDay}"
+                                            Style="{StaticResource TextBoxStyle_Text}"
+                                            Text="{Binding OperateTranDtl.wCommDay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                            Visibility="{Binding VisCommDay}" />
                                     </Border>
                                 </Border>
 
@@ -2382,11 +2376,11 @@
                                         <sc:ListViewEx
                                             x:Name="dgOperateTableHis"
                                             VerticalAlignment="Stretch"
-                                            sc:AdornerBehaviour.Control="{StaticResource BusyCtrlOperateTableHis}"
-                                            sc:AdornerBehaviour.ShowAdorner="{Binding IsBusyCtrlOperateTableHis}"
                                             ItemsSource="{Binding OperateTableHisLst}"
                                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusyCtrlOperateTableHis}"
+                                            b:AdornerBehaviour.Control="{StaticResource BusyCtrlOperateTableHis}"
                                             Tag="GetOperateTableHisListResult">
                                             <sc:ListViewEx.View>
                                                 <GridView>

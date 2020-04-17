@@ -33,9 +33,9 @@ namespace RollsMary.Data.Infos.Report {
             try {
                 List<SetProcessMDKPICommResult> _Data = new List<SetProcessMDKPICommResult>();
                 if (__pType == "Y")
-                    _Data = _info.SetProcessMDKPIComm(pYearMth, "KPIMDMARKERDTLRPT_OP", "N");
+                    _Data = _info.SetProcessMDKPIComm(pYearMth, "KPIMDMARKERDTLRPT_OP");
                 else
-                    _Data = _info.SetProcessMDKPIComm(pYearMth, "KPIMDMARKERDTLRPT", "N");
+                    _Data = _info.SetProcessMDKPIComm(pYearMth, "KPIMDMARKERDTLRPT");
 
                 int _excelSheet = 0;
 

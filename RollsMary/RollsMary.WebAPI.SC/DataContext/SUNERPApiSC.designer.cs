@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SC.DataContext
     #endregion
 		
 		public SUNERPApiSCDataContext() : 
-				base(global::RollsMary.WebAPI.SC.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["SUNERPConnectionString1"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -159,59 +159,6 @@ namespace RollsMary.WebAPI.SC.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
 			pErrMsg = ((string)(result.GetParameterValue(4)));
 			return ((int)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPitTranRequestApi_IVR")]
-		public ISingleResult<SetPitTranRequestApi_IVRResult> SetPitTranRequestApi_IVR([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsReturnRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pIsReturnRID, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
-			pErrMsg = ((string)(result.GetParameterValue(4)));
-			return ((ISingleResult<SetPitTranRequestApi_IVRResult>)(result.ReturnValue));
-		}
-	}
-	
-	public partial class SetPitTranRequestApi_IVRResult
-	{
-		
-		private long _RowID;
-		
-		private string _UUID;
-		
-		public SetPitTranRequestApi_IVRResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UUID", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string UUID
-		{
-			get
-			{
-				return this._UUID;
-			}
-			set
-			{
-				if ((this._UUID != value))
-				{
-					this._UUID = value;
-				}
-			}
 		}
 	}
 }

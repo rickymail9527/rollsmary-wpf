@@ -3463,9 +3463,6 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<System.DateTime> wBookDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wBookDateTimeToField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3499,10 +3496,10 @@ namespace RollsMary.Place.PlaceService {
         private string wTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wUpdByField;
+        private System.Nullable<long> wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wUpdDtField;
+        private System.Nullable<System.DateTime> wUpdDtField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -3588,19 +3585,6 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wBookDateTimeField.Equals(value) != true)) {
                     this.wBookDateTimeField = value;
                     this.RaisePropertyChanged("wBookDateTime");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wBookDateTimeTo {
-            get {
-                return this.wBookDateTimeToField;
-            }
-            set {
-                if ((this.wBookDateTimeToField.Equals(value) != true)) {
-                    this.wBookDateTimeToField = value;
-                    this.RaisePropertyChanged("wBookDateTimeTo");
                 }
             }
         }
@@ -3749,7 +3733,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wUpdBy {
+        public System.Nullable<long> wUpdBy {
             get {
                 return this.wUpdByField;
             }
@@ -3762,7 +3746,7 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wUpdDt {
+        public System.Nullable<System.DateTime> wUpdDt {
             get {
                 return this.wUpdDtField;
             }

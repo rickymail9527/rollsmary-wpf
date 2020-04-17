@@ -17,6 +17,5 @@ namespace RollsMary.Data.FlowTests.Models {
         public long RollingRID { get; set; }
         public long RefRID { get; set; }
         public string CentreGuid { get; set; }
-        public DateTime TestStartDatetime { get; set; }
     }
 }

@@ -15,6 +15,11 @@
     TextBlock.FontSize="14"
     UseLayoutRounding="True"
     SnapsToDevicePixels="True">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <ei:CallMethodAction MethodName="OnLoaded" TargetObject="{Binding}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -63,36 +68,6 @@
             <Style x:Key="LabelDatePickerStyle" TargetType="{x:Type DatePicker}" BasedOn="{StaticResource DatePickerStyle}">
                 <Setter Property="IsEnabled" Value="False" />
                 <Style.Triggers>
-                    <MultiDataTrigger>
-                        <MultiDataTrigger.Conditions>
-                            <Condition Binding="{Binding IsEditabled}" Value="True" />
-                            <Condition Binding="{Binding IsEdit}" Value="True" />
-                        </MultiDataTrigger.Conditions>
-                        <Setter Property="IsEnabled" Value="True" />
-                    </MultiDataTrigger>
-                </Style.Triggers>
-            </Style>
-
-            <Style x:Key="HighlyCheckBoxStyle" TargetType="{x:Type CheckBox}">
-                <Setter Property="Cursor" Value="Hand" />
-                <Setter Property="IsEnabled" Value="False" />
-                <Setter Property="FontSize" Value="18" />
-                <Setter Property="Content" Value="&#xF712;" />
-                <Setter Property="Foreground" Value="#FFB9B9B9" />
-                <Setter Property="FontFamily" Value="{IconFontFamily}" />
-                <Setter Property="HorizontalContentAlignment" Value="Center" />
-                <Setter Property="VerticalContentAlignment" Value="Center" />
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="{x:Type CheckBox}">
-                            <TextBlock VerticalAlignment="Center" Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Content}" />
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-                <Style.Triggers>
-                    <Trigger Property="IsChecked" Value="True">
-                        <Setter Property="Foreground" Value="#FF00CD00" />
-                    </Trigger>
                     <MultiDataTrigger>
                         <MultiDataTrigger.Conditions>
                             <Condition Binding="{Binding IsEditabled}" Value="True" />
@@ -173,7 +148,11 @@
                     </i:Interaction.Triggers>
                 </Button>
             </Grid>
-            <Border Padding="24,16" Background="White" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay}">
+            <Border
+                Padding="24,16"
+                Background="White"
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay}">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="MouseLeftButtonDown">
                         <i:EventAction Handle="True" />
@@ -188,7 +167,7 @@
                     </Grid.RowDefinitions>
                     <StackPanel Grid.Row="0">
                         <TextBlock Padding="16,8" Foreground="{StaticResource Faded_Blue_FF347BCC}">
-                            <Run Text="{x:Static lang:Lang.txtDeptReqRoomLogLstTitle}" /><Run Text="{x:Static lang:Lang.global_btnSearch}" />
+                            <Run Text="{x:Static lang:Lang.txtDeptReqRoomLogLstTitle}"/><Run Text="{x:Static lang:Lang.global_btnSearch}"/>
                         </TextBlock>
                         <Rectangle Height="2" Fill="{StaticResource Faded_Blue_FF347BCC}" />
                         <TextBlock Padding="16,8,16,0" Foreground="{StaticResource Faded_Blue_FF347BCC}">
@@ -196,11 +175,11 @@
                             <Run Text=":" />
                         </TextBlock>
                         <StackPanel Orientation="Horizontal" Margin="16,0">
-                            <local:AgentTextBox x:Name="SearchAgent" Width="200" AgentCodeIn="{Binding AgentCodeIn, Mode=OneWayToSource}">
+                            <local:AgentTextBox x:Name="SearchAgent" Width="200">
                                 <i:Interaction.Triggers>
                                     <ei:PropertyChangedTrigger Binding="{Binding ElementName=SearchAgent, Path=AgentCodeIn}">
-                                        <ei:CallMethodAction MethodName="Clear" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value.RoomRequestLst}" />
-                                        <ei:CallMethodAction MethodName="Clear" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value.DeptRoomLogLst}" />
+                                        <ei:CallMethodAction MethodName="Clear" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value.RoomRequestLst}"/>
+                                        <ei:CallMethodAction MethodName="Clear" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value.DeptRoomLogLst}"/>
                                     </ei:PropertyChangedTrigger>
                                 </i:Interaction.Triggers>
                             </local:AgentTextBox>
@@ -256,7 +235,11 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Width="100">
-                                    <GridViewColumnHeader Padding="16,0,0,0" HorizontalContentAlignment="Left" SortBehavior.SortProperty="wRequestNo" Content="{x:Static lang:Lang.txtRequestNoTitle}" />
+                                    <GridViewColumnHeader
+                                        Padding="16,0,0,0"
+                                        HorizontalContentAlignment="Left"
+                                        SortBehavior.SortProperty="wRequestNo"
+                                        Content="{x:Static lang:Lang.txtRequestNoTitle}" />
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock>
@@ -283,10 +266,18 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Width="100" DisplayMemberBinding="{Binding wHotelName}">
-                                    <GridViewColumnHeader Padding="16,0,0,0" HorizontalContentAlignment="Left" SortBehavior.SortProperty="wHotelName" Content="{x:Static lang:Lang.txtHotelNameTitle}" />
+                                    <GridViewColumnHeader
+                                        Padding="16,0,0,0"
+                                        HorizontalContentAlignment="Left"
+                                        SortBehavior.SortProperty="wHotelName"
+                                        Content="{x:Static lang:Lang.txtHotelNameTitle}" />
                                 </GridViewColumn>
                                 <GridViewColumn Width="100" DisplayMemberBinding="{Binding wRoomName}">
-                                    <GridViewColumnHeader Padding="16,0,0,0" HorizontalContentAlignment="Left" SortBehavior.SortProperty="wRoomName" Content="{x:Static lang:Lang.txtRoomTypeTitle}" />
+                                    <GridViewColumnHeader
+                                        Padding="16,0,0,0"
+                                        HorizontalContentAlignment="Left"
+                                        SortBehavior.SortProperty="wRoomName"
+                                        Content="{x:Static lang:Lang.txtRoomTypeTitle}" />
                                 </GridViewColumn>
                                 <GridViewColumn>
                                     <GridViewColumnHeader Content="{x:Static lang:Lang.txtTotalRoomTitle}" />
@@ -321,7 +312,11 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Width="200">
-                                    <GridViewColumnHeader Padding="16,0,0,0" HorizontalContentAlignment="Left" SortBehavior.SortProperty="wRemark" Content="{x:Static lang:Lang.txtRemarkTitle}" />
+                                    <GridViewColumnHeader
+                                        Padding="16,0,0,0"
+                                        HorizontalContentAlignment="Left"
+                                        SortBehavior.SortProperty="wRemark"
+                                        Content="{x:Static lang:Lang.txtRemarkTitle}" />
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock TextWrapping="Wrap" Text="{Binding wRemark, Mode=OneWay}" />
@@ -340,7 +335,7 @@
                                                 DisplayMemberPath="Title"
                                                 SelectedValuePath="Key"
                                                 SelectedValue="{Binding wReqStatus, Mode=TwoWay}"
-                                                ItemsSource="{Binding Value.RequestStatusLst, Source={StaticResource DataContextProxy}}">
+                                                ItemsSource="{Binding Value.RequestRoomStatusLst, Source={StaticResource DataContextProxy}}">
                                                 <ComboBox.Style>
                                                     <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
                                                         <Style.Triggers>
@@ -388,7 +383,7 @@
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding wFollowDept}" Value="MD" />
+                                                                        <Condition Binding="{Binding wFollowDept}" Value="MD"/>
                                                                         <Condition Binding="{Binding wFollowedUsr, Converter={IsNullOrWhiteSpace}}" Value="False" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Visible" />
@@ -396,7 +391,7 @@
                                                                 </MultiDataTrigger>
                                                                 <MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding wFollowDept}" Value="CS" />
+                                                                        <Condition Binding="{Binding wFollowDept}" Value="CS"/>
                                                                         <Condition Binding="{Binding wFollowedUsr, Converter={IsNullOrWhiteSpace}}" Value="False" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Visible" />
@@ -404,7 +399,7 @@
                                                                 </MultiDataTrigger>
                                                                 <MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding wFollowDept}" Value="VIP" />
+                                                                        <Condition Binding="{Binding wFollowDept}" Value="VIP"/>
                                                                         <Condition Binding="{Binding wFollowedUsr, Converter={IsNullOrWhiteSpace}}" Value="False" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Visible" />
@@ -463,35 +458,38 @@
                         ItemsSource="{Binding DeptRoomLogLst, Mode=OneWay, IsAsync=True}">
                         <ListView.View>
                             <GridView>
-                                <GridViewColumn Width="8">
+                                <GridViewColumn Width="16">
                                     <GridViewColumnHeader IsHitTestVisible="False" />
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate />
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn Width="150">
+                                <GridViewColumn Width="120">
                                     <GridViewColumnHeader
                                         Padding="16,0,0,0"
                                         HorizontalContentAlignment="Left"
                                         IsHitTestVisible="False"
                                         SortBehavior.SortProperty="RemarkDate"
-                                        SortBehavior.SortMethod="Manual"
-                                        SortBehavior.SortCommand="{Binding Value.ReqRoomLogSortCommand, Source={StaticResource DataContextProxy}}"
                                         Content="{x:Static lang:Lang.txtRemarkDateTitle}" />
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <DockPanel>
-                                                <CheckBox Margin="0,0,2,0" Style="{StaticResource HighlyCheckBoxStyle}" IsChecked="{Binding IsHighly, Mode=TwoWay}" />
-                                                <DatePicker Height="32" Style="{StaticResource LabelDatePickerStyle}" SelectedDate="{Binding RemarkDate, Mode=TwoWay}" />
-                                            </DockPanel>
+                                            <DatePicker Height="32" Style="{StaticResource LabelDatePickerStyle}" SelectedDate="{Binding RemarkDate, Mode=TwoWay}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Width="120">
-                                    <GridViewColumnHeader Padding="16,0,0,0" HorizontalContentAlignment="Left" IsHitTestVisible="False" Content="{x:Static lang:Lang.txtRemarkTimeTitle}" />
+                                    <GridViewColumnHeader
+                                        Padding="16,0,0,0"
+                                        HorizontalContentAlignment="Left"
+                                        IsHitTestVisible="False"
+                                        Content="{x:Static lang:Lang.txtRemarkTimeTitle}" />
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBox Height="32" TextBoxProxy.BindEnterKey="True" Text="{Binding RemarkTime, Converter={TimeSpanFormat}}" Style="{StaticResource InputTextBoxStyle}" />
+                                            <TextBox
+                                                Height="32"
+                                                TextBoxProxy.BindEnterKey="True"
+                                                Text="{Binding RemarkTime, Converter={TimeSpanFormat}}"
+                                                Style="{StaticResource InputTextBoxStyle}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -500,8 +498,6 @@
                                         Padding="16,0,0,0"
                                         HorizontalContentAlignment="Left"
                                         SortBehavior.SortProperty="Remark"
-                                        SortBehavior.SortMethod="Manual"
-                                        SortBehavior.SortCommand="{Binding Value.ReqRoomLogSortCommand, Source={StaticResource DataContextProxy}}"
                                         Content="{x:Static lang:Lang.txtMDRemark}" />
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -520,8 +516,6 @@
                                         Padding="32,0,0,0"
                                         HorizontalContentAlignment="Left"
                                         SortBehavior.SortProperty="UpdBy"
-                                        SortBehavior.SortMethod="Manual"
-                                        SortBehavior.SortCommand="{Binding Value.ReqRoomLogSortCommand, Source={StaticResource DataContextProxy}}"
                                         Content="{x:Static lang:Lang.txtLastUpdByTitle}" />
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -558,7 +552,11 @@
                                                         </Style>
                                                     </TextBlock.Resources>
                                                 </TextBlock>
-                                                <TextBox Name="UpdBy" BorderBrush="{x:Null}" Text="{Binding UpdBy, Mode=OneWay}" Style="{StaticResource ReadOnlyTextBoxStyle}" />
+                                                <TextBox
+                                                    Name="UpdBy"
+                                                    BorderBrush="{x:Null}"
+                                                    Text="{Binding UpdBy, Mode=OneWay}"
+                                                    Style="{StaticResource ReadOnlyTextBoxStyle}" />
                                             </DockPanel>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
@@ -568,12 +566,14 @@
                                         Padding="16,0,0,0"
                                         HorizontalContentAlignment="Left"
                                         SortBehavior.SortProperty="UpdDt"
-                                        SortBehavior.SortMethod="Manual"
-                                        SortBehavior.SortCommand="{Binding Value.ReqRoomLogSortCommand, Source={StaticResource DataContextProxy}}"
                                         Content="{x:Static lang:Lang.txtLastUpdDateTimeTitle}" />
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBox BorderBrush="{x:Null}" VerticalAlignment="Center" Text="{Binding UpdDt, Mode=OneWay, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}" Style="{StaticResource ReadOnlyTextBoxStyle}" />
+                                            <TextBox
+                                                BorderBrush="{x:Null}"
+                                                VerticalAlignment="Center"
+                                                Text="{Binding UpdDt, Mode=OneWay, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}"
+                                                Style="{StaticResource ReadOnlyTextBoxStyle}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -629,7 +629,7 @@
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="True" />
+                                                                        <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="Visible" />
                                                                         <Condition Binding="{Binding IsEdit}" Value="True" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Visible" />
@@ -659,7 +659,7 @@
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="True" />
+                                                                        <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="Visible" />
                                                                         <Condition Binding="{Binding IsEdit}" Value="False" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Visible" />
@@ -684,7 +684,7 @@
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="True" />
+                                                                        <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="Visible" />
                                                                         <Condition Binding="{Binding IsEdit}" Value="True" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Visible" />
@@ -715,7 +715,7 @@
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding Value.IsDeleteEnabled, Source={StaticResource DataContextProxy}}" Value="True" />
+                                                                        <Condition Binding="{Binding Value.IsDeleteEnabled, Source={StaticResource DataContextProxy}}" Value="Visible" />
                                                                         <Condition Binding="{Binding IsEdit}" Value="False" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Visible" />

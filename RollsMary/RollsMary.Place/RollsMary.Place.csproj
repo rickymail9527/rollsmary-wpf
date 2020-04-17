@@ -605,9 +605,6 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesAgentTypeRatioRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesByRefRIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesByRollTranNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

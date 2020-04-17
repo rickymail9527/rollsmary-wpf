@@ -42,7 +42,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V3 {
 
                     var _serializer = new XmlSerializer(typeof(GetComplaintRequestListResult));
                     _rp.wResult = ((GetComplaintRequestListResult)_serializer.Deserialize(new StringReader(_result)));
-                    _rp.wResult.wLst = _rp.wResult.wLst?.OrderByDescending(item => item.wUpdDt).ToArray();
                 }
 
                 _rp.wCode = _errCode.GetValueOrDefault();

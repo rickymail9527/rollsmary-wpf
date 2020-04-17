@@ -269,7 +269,13 @@ namespace CRM.Booking.ViewModel {
             get { return __selectedProgram; }
             set {
                 Set(() => SelectedProgram, ref __selectedProgram, value);
-                BookingResult.wProgramCentreRid = (value?.Key).TryParse<long>();
+                if (BookingResult != null) {
+                    BookingResult.wProgramCentreRid = (value?.Key).TryParse<long>();
+                    if (!this.IsInitState) {
+                        this.IsPaymentMethod_DC = BookingResult.wProgramCentreRid <= 0;
+                        this.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = BookingResult.wProgramCentreRid <= 0;
+                    }
+                }
             }
         }
 
@@ -312,20 +318,12 @@ namespace CRM.Booking.ViewModel {
                     if (!this.IsInitState)
                         BookingResult.wGiftReasonCd = string.Empty;
                 }
-
-                // Program付款方式Lock住扣數戶口唔比改
-                if (!this.IsInitState) {
-                    this.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = this.PaymentMethod != "PR";
-                }
-
-                // 由Program付款方式切換到其他付款方式，扣數戶口自動切換回使用戶口
                 if (_oldValue == "PR" && value != "PR" && !this.IsInitState) {
                     this.SelectedProgram = null;
                     UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wAgentCode_Old;
                     UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
                 }
 
-                // 由其他付款方式切換到Program付款方式，扣數戶口自動切換回公司戶口，默認選中首個Program ID
                 if (_oldValue != "PR" && value == "PR" && !this.IsInitState) {
                     this.SetProgramPaymentMethodValue();
                 }
@@ -1013,13 +1011,11 @@ namespace CRM.Booking.ViewModel {
                 case "wAgentCodeIn":
                     TaskSheetLstRt.pRelateAgentCodeIn = UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn;
 
-                    // 是否可以揀選Program付款方式
+                    // Program付款方式
                     var _programAgent = this.__programAgentLst?.FirstOrDefault(ma => ma.wAgentCodeIn == UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn);
                     this.PaymentMethodLst.Where(item => item.Key == "PR").Foreach(item => item.IsEnabled = _programAgent != null);
-
-                    // 2020-02-12：不需要Default付款方式為Program，如果付款方式原來如果是PR，使用戶口不支持PR，付款方式Default為DA
-                    if (!this.IsInitState && _programAgent == null && this.PaymentMethod == "PR") {
-                        this.PaymentMethod = "DA";
+                    if (!this.IsInitState) {
+                        this.PaymentMethod = _programAgent != null ? "PR" : (this.PaymentMethod == "PR" ? "DA" : this.PaymentMethod);
                     }
                     break;
             }
@@ -2437,7 +2433,7 @@ namespace CRM.Booking.ViewModel {
         private async void SetProgramPaymentMethodValue() {
             var _programAgent = this.__programAgentLst?.FirstOrDefault(ma => ma.wAgentCodeIn == UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn);
             if (_programAgent != null) {
-                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = this.PRDebitAgentCode;
+                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = string.Compare(_programAgent.wLocation, "macau", true) == 0 ? "ZZ2992" : "ZZ2994";
                 UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
                 await this.LoadProgramLst(_programAgent.wAgentCodeIn);
             } else {
@@ -2701,7 +2697,7 @@ namespace CRM.Booking.ViewModel {
 
                 //COPY 狀態無設置
                 UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = this.PaymentMethod != "PR";
-                IsPaymentMethod_DC = true;
+                IsPaymentMethod_DC = this.PaymentMethod != "PR"; // Program付款方式不可以修改
                 IsProgramIDEnabled = true;
                 return;
             }
@@ -2712,6 +2708,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = true;
                 UcStrCounterAndAccountVM.IsReqServiceCounterEnable = true;
                 UcStrCounterAndAccountVM.IsAccReqEnable = true;
+                IsPaymentMethod_DC = (this.SelectedProgram?.Key).TryParse<long>() <= 0;
                 UcStrCounterAndAccountVM.IsAsstBookerEnable = true;
                 UcStrCounterAndAccountVM.IsAsstBookerPhoneEnable = true;
                 UcStrCounterAndAccountVM.IsClientReqEnable = true;
@@ -2720,7 +2717,6 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsStaffReqEnable = true;
                 UcStrCounterAndAccountVM.IsOwnerEnable = true;
                 UcStrCounterAndAccountVM.IsEnableDepositAmt = true;
-                UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = this.PaymentMethod != "PR";
                 UcTravelPackageVM.IsEnable = true;
 
                 // Booking Date fields
@@ -2729,7 +2725,7 @@ namespace CRM.Booking.ViewModel {
                 IsPaymentInProgress = true;
                 IsRouteAndDateEnabled = true;
                 IsAdditionalEnable = true;
-                IsPaymentMethod_DC = true;
+                IsPaymentMethod_DC = (this.SelectedProgram?.Key).TryParse<long>() <= 0;
                 IsProgramIDEnabled = true;
             } else if (pBookingStatus.ToLower().Equals("c")) { // Completed
                 IsRouteAndDateEnabled = false;
@@ -2974,12 +2970,6 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
             }
-
-            if (this.PaymentMethod == "PR" && UcStrCounterAndAccountVM.UcAgentVM1.AgentData?.wAgentCode_Old != this.PRDebitAgentCode) {
-                ShowMessage(DialogType.Caution, Lang.msgProgramPayDebitAgentError);
-                return false;
-            }
-
             return true;
         }
 

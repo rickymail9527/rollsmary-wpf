@@ -2,6 +2,9 @@
 using System.Windows.Controls;
 
 namespace CRM.Booking.View.DeptRequestRoom {
+    /// <summary>
+    /// Interaction logic for CalendarView.xaml
+    /// </summary>
     public partial class CalendarView : UserControl {
         public CalendarView() {
             InitializeComponent();

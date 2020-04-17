@@ -54,7 +54,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object _rtnListfin = null;
                     JsonResult<GetAgentInLostRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -75,8 +74,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             }
                         }
 
-                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentInLostRp), __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentInLostRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -98,7 +96,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -114,7 +112,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object _rtnListfin = null;
                     JsonResult<GetAgentInLostRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -135,8 +132,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             }
                         }
 
-                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentInLostRp), __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentInLostRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -158,7 +154,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -213,7 +209,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             //    {
             //        Stopwatch _sw = Stopwatch.StartNew();
             //        string msg = "No insert record into qa.mUnitTest table for testing.";
-            //        __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+            //        __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
             //        Assert.Fail(msg);
             //    }
         }
@@ -235,7 +231,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object _rtnListfin = null;
                     JsonResult<GetMDTeamListRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -256,8 +251,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             }
                         }
 
-                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetMDTeamListRp), __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetMDTeamListRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -279,7 +273,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -296,20 +290,18 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object _rtnList = null;
-                    JsonResult<GetAgentSummaryDetailRp> _rtnLst = null;
+                    JsonResult<GetAgentSummaryDetailRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnLst = __info.GetAgentSummaryDetail(JsonConvert.DeserializeObject<GetAgentSummaryDetailRt>(_t.wInputJson));
+                            _rtnList = __info.GetAgentSummaryDetail(JsonConvert.DeserializeObject<GetAgentSummaryDetailRt>(_t.wInputJson));
 
-                        if (_rtnLst != null) {
-                            if (_rtnLst.Content.wCode == 0) {
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wCode == 0) {
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
-                                _rtnList = _rtnLst.Content.wLst;
-                            } else if (_rtnLst.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnLst.Content.wMessage;
-                                _rtnMsg = _rtnLst.Content.wMessage;
+                            } else if (_rtnList.Content.wMessage != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
                                 _t.wRtnMsg = "Wrong Parameter";
@@ -340,7 +332,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -356,20 +348,18 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object _rtnList = null;
-                    JsonResult<GetAgentSummaryDetailRp> _rtnLst = null;
+                    JsonResult<GetAgentSummaryDetailRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnLst = __info.GetAgentSummaryDetailV2(JsonConvert.DeserializeObject<GetAgentSummaryDetailRt>(_t.wInputJson));
+                            _rtnList = __info.GetAgentSummaryDetailV2(JsonConvert.DeserializeObject<GetAgentSummaryDetailRt>(_t.wInputJson));
 
-                        if (_rtnLst != null) {
-                            if (_rtnLst.Content.wCode == 0) {
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wCode == 0) {
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
-                                _rtnList = _rtnLst.Content.wLst;
-                            } else if (_rtnLst.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnLst.Content.wMessage;
-                                _rtnMsg = _rtnLst.Content.wMessage;
+                            } else if (_rtnList.Content.wMessage != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _rtnMsg = _rtnList.Content.wMessage;
                                 _rtnList = null;
                             } else {
                                 _t.wRtnMsg = "Wrong Parameter";
@@ -400,7 +390,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -416,7 +406,6 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object _rtnListfin = null;
                     JsonResult<GetHistoricalMarkerSumbyAgentnYearRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
@@ -437,8 +426,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             }
                         }
 
-                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetHistoricalMarkerSumbyAgentnYearRp), __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetHistoricalMarkerSumbyAgentnYearRp), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -460,7 +448,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }

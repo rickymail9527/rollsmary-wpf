@@ -99,14 +99,14 @@
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\Constants\CRMConstant.cs" />
     <Compile Include="Global\Constants\CRMEnum.cs" />
-    <Compile Include="Global\OptionLst\AirportList.cs" />
+    <Compile Include="Global\OptionLst\AirportLst.cs" />
     <Compile Include="Global\OptionLst\EventCodeLst.cs" />
     <Compile Include="Global\OptionLst\UserLst.cs" />
     <Compile Include="Global\OptionLst\HotelLst.cs" />
     <Compile Include="Global\OptionLst\PromotionSMSAgentTabButtonLst.cs" />
     <Compile Include="Global\OptionLst\RouteLst.cs" />
     <Compile Include="Global\OptionLst\ServiceCounterLst.cs" />
-    <Compile Include="Global\OptionLst\TicketCollectionPointList.cs" />
+    <Compile Include="Global\OptionLst\TicketCollectionPointLst.cs" />
     <Compile Include="Global\OptionLst\TravelAgencyList.cs" />
     <Compile Include="Helper\ExportExcel.cs" />
     <Compile Include="Helper\Utils.cs" />

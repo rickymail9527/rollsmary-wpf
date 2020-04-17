@@ -718,38 +718,4 @@
                 TextWrapping="Wrap" />
         </Border>
     </DataTemplate>
-
-    <DataTemplate x:Key="Template_Remittance_FmAgentCode">
-        <Border Padding="3">
-            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding FmAgentCode_Display}">
-                <TextBlock.InputBindings>
-                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" MouseAction="LeftClick">
-                        <MouseBinding.CommandParameter>
-                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                <Binding Source="AgentSummary" />
-                                <Binding Path="FmAgentCodeIn" />
-                            </MultiBinding>
-                        </MouseBinding.CommandParameter>
-                    </MouseBinding>
-                </TextBlock.InputBindings>
-            </TextBlock>
-        </Border>
-    </DataTemplate>
-
-    <DataTemplate x:Key="Template_Remittance_ToAgentCode">
-        <Border Padding="3">
-            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding ToAgentCode_Display}">
-                <TextBlock.InputBindings>
-                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" MouseAction="LeftClick">
-                        <MouseBinding.CommandParameter>
-                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                <Binding Source="AgentSummary" />
-                                <Binding Path="ToAgentCodeIn" />
-                            </MultiBinding>
-                        </MouseBinding.CommandParameter>
-                    </MouseBinding>
-                </TextBlock.InputBindings>
-            </TextBlock>
-        </Border>
-    </DataTemplate>
 </ResourceDictionary>

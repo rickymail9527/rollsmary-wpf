@@ -1057,7 +1057,7 @@ namespace RollsMary.Data.Infos.VIP {
             int pCompNo = pRt.CompNo;
 
             try {
-                using (VIPDataContext _dc = new VIPDataContext(connectionString)) {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
 
                     _pXMLStr = Transform.ToXML(pRt.RollTranInTouchData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
@@ -1199,7 +1199,7 @@ namespace RollsMary.Data.Infos.VIP {
             int pCompNo = pRt.CompNo;
 
             try {
-                using (VIPDataContext _dc = new VIPDataContext(connectionString)) {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
 
                     _pXMLStr = Transform.ToXML(pRt.GetVIPServiceData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
@@ -1310,7 +1310,7 @@ namespace RollsMary.Data.Infos.VIP {
 
 
             try {
-                using (VIPDataContext _dc = new VIPDataContext(connectionString)) {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
 
                     _pXMLStr = Transform.ToXML(pRt.GetVIPServiceData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);

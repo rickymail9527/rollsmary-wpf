@@ -8,7 +8,6 @@ using System;
 using System.IO;
 using System.Linq;
 using System.ServiceModel;
-using System.Threading.Tasks;
 using System.Xml.Serialization;
 
 namespace CRM.Wcf.Services {
@@ -1129,6 +1128,16 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public GetPersonListRp GetPersonList() {
+            var _rp = new GetPersonListRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetPersonList(ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
         #endregion
 
         #region 酒店
@@ -1449,6 +1458,16 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
+        public GetPassengerDuplicateValuesRp GetPassengerDuplicateValues(GetPassengerDuplicateValuesRt pRt) {
+            var _rp = new GetPassengerDuplicateValuesRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetPassengerDuplicateValues(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
         public GetPassengerDetailsByAirTicketNoRp GetPassengerDetailsByAirTicketNo(GetPassengerDetailsByAirTicketNoRt pRt) {
             var _rp = new GetPassengerDetailsByAirTicketNoRp();
             var _msg = string.Empty;
@@ -1577,85 +1596,21 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region 部門酒店訂房管理
-        public GetDeptRoomSummaryRp GetDeptRoomSummary(GetDeptRoomSummaryRt pRt) {
-            var _summary = new Func<GetDeptReqRoomSummaryRt, GetDeptReqRoomSummaryRp>(_rt => {
-                var _rp = new GetDeptReqRoomSummaryRp();
-                var _msg = string.Empty;
-
-                var _result = this.Invoke(_info => _info.GetDeptReqRoomSummary(_rt, ref _msg), ref _msg)?.FirstOrDefault();
-
-                if (_result != null) {
-                    _rp.wUnFollowedQty = _result.wUnFollowedQty;
-                    _rp.wUnCompletedQty = _result.wUnCompletedQty;
-                    _rp.wPendingQty = _result.wPendingQty;
-                    _rp.wTUnFollowedQty = _result.wTUnFollowedQty;
-                    _rp.wTUnCompletedQty = _result.wTUnCompletedQty;
-                    _rp.wTPendingQty = _result.wTPendingQty;
-                    _rp.wPUnFollowedQty = _result.wPUnFollowedQty;
-                    _rp.wPUnCompletedQty = _result.wPUnCompletedQty;
-                    _rp.wPPendingQty = _result.wPPendingQty;
-                }
-
-                _rp.msg = _msg;
-
-                return _rp;
-            });
-
-            var _summaryLst = new Func<GetDeptRoomRequestSummaryLstRt, GetDeptRoomRequestSummaryLstRp>(_rt => {
-                var _rp = new GetDeptRoomRequestSummaryLstRp();
-                var _msg = string.Empty;
-
-                _rp.wLst = this.Invoke(_info => _info.GetDeptRoomRequestSummaryLst(_rt, ref _msg), ref _msg);
-                _rp.msg = _msg;
-
-                return _rp;
-            });
-
-            var _calendarSummary = new Func<GetDeptRoomCalendarSummaryRt, GetDeptRoomCalendarSummaryRp>(_rt => {
-                var _rp = new GetDeptRoomCalendarSummaryRp();
-                var _msg = string.Empty;
-
-                _rp.wLst = this.Invoke(_info => _info.GetDeptRoomCalendarSummary(_rt, ref _msg), ref _msg);
-                _rp.msg = _msg;
-
-                return _rp;
-            });
-
-            var _weekSummary = new Func<GetDeptRoomWeekCalendarSummaryRt, GetDeptRoomWeekCalendarSummaryRp>(_rt => {
-                var _rp = new GetDeptRoomWeekCalendarSummaryRp();
-                var _msg = string.Empty;
-
-                _rp.wLst = this.Invoke(_info => _info.GetDeptRoomWeekCalendarSummary(_rt, ref _msg), ref _msg);
-                _rp.msg = _msg;
-
-                return _rp;
-            });
-
-            var _summaryRp = default(GetDeptReqRoomSummaryRp);
-            var _summaryLstRp = default(GetDeptRoomRequestSummaryLstRp);
-            var _calendarSummaryRp = default(GetDeptRoomCalendarSummaryRp);
-            var _weekSummaryRp = default(GetDeptRoomWeekCalendarSummaryRp);
-
-            Parallel.Invoke(
-                () => _summaryRp = pRt.pSummaryRt == null ? null : _summary(pRt.pSummaryRt),
-                () => _summaryLstRp = pRt.pSummaryLstRt == null ? null : _summaryLst(pRt.pSummaryLstRt),
-                () => _calendarSummaryRp = pRt.pCalendarSummaryRt == null ? null : _calendarSummary(pRt.pCalendarSummaryRt),
-                () => _weekSummaryRp = pRt.pWeekSummaryRt == null ? null : _weekSummary(pRt.pWeekSummaryRt)
-            );
-
-            return new GetDeptRoomSummaryRp {
-                SummaryRp = _summaryRp,
-                SummaryLstRp = _summaryLstRp,
-                CalendarSummaryRp = _calendarSummaryRp,
-                WeekSummaryRp = _weekSummaryRp
-            };
-        }
-
         public GetDeptRoomRequestHotelLstRp GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt) {
             var _rp = new GetDeptRoomRequestHotelLstRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetDeptRoomRequestHotelLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetDeptRoomRequestSummaryLstRp GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt) {
+            var _rp = new GetDeptRoomRequestSummaryLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetDeptRoomRequestSummaryLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
@@ -1712,6 +1667,54 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
+        public GetDeptReqRoomSummaryRp GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt) {
+            var _rp = new GetDeptReqRoomSummaryRp();
+            var _msg = string.Empty;
+
+            var _result = this.Invoke(_info => _info.GetDeptReqRoomSummary(pRt, ref _msg), ref _msg)?.FirstOrDefault();
+
+            if (_result != null) {
+                _rp.wUnFollowedQty = _result.wUnFollowedQty;
+                _rp.wUnCompletedQty = _result.wUnCompletedQty;
+                _rp.wUnGetKeyQty = _result.wUnGetKeyQty;
+            }
+
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt) {
+            var _rp = new GetDeptRoomCalendarSummaryRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetDeptRoomCalendarSummary(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+
+        public GetDeptRoomEventLstRp GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt) {
+            var _rp = new GetDeptRoomEventLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetDeptRoomEventLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetDeptRoomWeekCalendarSummaryRp GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt) {
+            var _rp = new GetDeptRoomWeekCalendarSummaryRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetDeptRoomWeekCalendarSummary(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
         public GetRollingWinLossForDeptRoomRp GetRollingWinLossForDeptRoom(GetRollingWinLossForDeptRoomRt pRt) {
             var _rp = new GetRollingWinLossForDeptRoomRp();
             var _msg = string.Empty;
@@ -1726,15 +1729,8 @@ namespace CRM.Wcf.Services {
                 if (_result != null) {
                     _rp.GroupRollingLst = _result.GroupRollingLst;
                     _rp.CompanyRollingLst = _result.CompanyRollingLst;
+                    _rp.ExpPoint = _result.ExpPoint;
                 }
-            }
-
-            if (_lst?[0].wLatestCheckInDT != null) {
-                _rp.wLatestCheckInDT = _lst[0].wLatestCheckInDT;
-            }
-
-            if (_lst?[0].wLatestCheckinAmtHKD != null) {
-                _rp.wLatestCheckInAmt = _lst[0].wLatestCheckinAmtHKD;
             }
 
             _rp.msg = _msg;
@@ -1880,29 +1876,6 @@ namespace CRM.Wcf.Services {
             var _msg = string.Empty;
 
             var _lst = this.Invoke(_info => _info.GetDeptReqRoomFollowSummary(pRt, ref _msg), ref _msg);
-            _rp.msg = _msg;
-            _rp.wLst = _lst;
-
-            return _rp;
-        }
-
-        public SetDeptRoomFollowQueryRp SetDeptRoomFollowQuery(SetDeptRoomFollowQueryRt pRt) {
-            var _rp = new SetDeptRoomFollowQueryRp();
-            var _msg = string.Empty;
-            int? _errCode = 0;
-
-            this.Invoke(_info => _info.SetDeptRoomFollowQuery(pRt, ref _errCode, ref _msg), ref _msg);
-            _rp.ErrCode = _errCode;
-            _rp.msg = _msg;
-
-            return _rp;
-        }
-
-        public GetDeptRoomFollowQueryRp GetDeptRoomFollowQuery(GetDeptRoomFollowQueryRt pRt) {
-            var _rp = new GetDeptRoomFollowQueryRp();
-            var _msg = string.Empty;
-
-            var _lst = this.Invoke(_info => _info.GetDeptRoomFollowQuery(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
             _rp.wLst = _lst;
 

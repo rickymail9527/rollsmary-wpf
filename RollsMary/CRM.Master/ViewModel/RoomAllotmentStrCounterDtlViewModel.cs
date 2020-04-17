@@ -4,7 +4,6 @@ using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -35,8 +34,8 @@ namespace CRM.Master.ViewModel {
             set { Set(() => SelectedStrCounterLst, ref __selectedStrCounterLst, value); }
         }
 
-        private ObservableCollection<GetServiceCounterResult> __strCounterLst;
-        public ObservableCollection<GetServiceCounterResult> StrCounterLst {
+        private List<GetServiceCounterResult> __strCounterLst;
+        public List<GetServiceCounterResult> StrCounterLst {
             get { return __strCounterLst; }
             set { Set(() => StrCounterLst, ref __strCounterLst, value); }
         }
@@ -59,7 +58,7 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Preload() {
-            StrCounterLst = new ObservableCollection<GetServiceCounterResult>();
+            StrCounterLst = new List<GetServiceCounterResult>();
             SelectedStrCounterLst = new ObservableCollection<GetServiceCounterResult>();
 
             OnLoaded();

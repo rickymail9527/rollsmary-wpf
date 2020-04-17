@@ -2,7 +2,6 @@
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -341,7 +340,7 @@ namespace CRM.Booking.ViewModel {
                         () => _routeLst = this.LoadRoute(),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _ticketCollectionCdLst = this.LoadTicketCollectionCd(),
-                        () => _travelAgencyLst = TravelAgencyList.GetFerryTicketTravelAgencyLst(),
+                        () => _travelAgencyLst = this.LoadTravelAgency(),
                         () => _ticketTypeLst = Helper.Utils.GetLookupList(CRMConstant.FerryTicketType, false),
                         () => _classCdLst = Helper.Utils.GetLookupList(CRMConstant.FerryClass, true),
                         () => _bookingStatusLst = Helper.Utils.GetLookupList("FERRY_STATUS", false),
@@ -437,6 +436,10 @@ namespace CRM.Booking.ViewModel {
             }
 
             return _list;
+        }
+
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetFerryTicketTravelAgencyLst(true);
         }
 
         private async Task LoadData() {

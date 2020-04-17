@@ -11,7 +11,6 @@ namespace RollsMary.Share.Global.OptionLst {
                 _lst.Add(new Option() { Key = "DICJ", Title = Lang.IsDICJBlackList });
                 _lst.Add(new Option() { Key = "COMP", Title = Lang.IsCompBlackList });
                 _lst.Add(new Option() { Key = "GROUP", Title = Lang.IsGroupBlackList });
-                _lst.Add(new Option() { Key = "EMPLOYEE", Title = Lang.IsEmployeeBlackList });
                 return _lst;
             }
         }
@@ -22,7 +21,6 @@ namespace RollsMary.Share.Global.OptionLst {
                 _lstAll.Add(new Option() { Key = "DICJ", Title = Lang.IsDICJBlackList });
                 _lstAll.Add(new Option() { Key = "COMP", Title = Lang.IsCompBlackList });
                 _lstAll.Add(new Option() { Key = "GROUP", Title = Lang.IsGroupBlackList });
-                _lstAll.Add(new Option() { Key = "EMPLOYEE", Title = Lang.IsEmployeeBlackList });
                 return _lstAll;
             }
         }

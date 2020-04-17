@@ -56,8 +56,7 @@ namespace RollsMary.Data.FlowTests {
                     RollingCentreBatchGuid = "",
                     RollingCentreRefNo = "",
                     RollingGuid = "",
-                    RollingRID = 0,
-                    TestStartDatetime = DateTime.Now
+                    RollingRID = 0
                 };
             }
 

@@ -11,7 +11,6 @@ using System.Linq;
 using System.Transactions;
 using System.Web.Http.Results;
 
-
 namespace RollsMary.WebAPI.Route.Info.Tests {
     [TestFixture()]
     public class Routev1Tests {
@@ -21,7 +20,6 @@ namespace RollsMary.WebAPI.Route.Info.Tests {
         DateTime __dtTestStartTime;
         string __sGUIDForTestBatchNo = null;
         string __testProcessID = null;
-        private readonly int FromBody;
 
         [OneTimeSetUp]
         public void Setup() {
@@ -33,7 +31,7 @@ namespace RollsMary.WebAPI.Route.Info.Tests {
                 }
 
                 if (__info == null)
-                    __info = new  ApiRouteController();
+                    __info = new ApiRouteController();
 
                 if (__testresultlist == null)
                     __testresultlist = new List<TestResultDtlModel>();
@@ -56,67 +54,6 @@ namespace RollsMary.WebAPI.Route.Info.Tests {
         //        private method
         //    }
 
-
-        [Test()]
-        public void GetUserInfoByActionCodeTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetUserInfoByActionCode")) {
-                // GetUserInfoByActionCodeRt : don't know to code
-                //List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUserInfoByActionCode").ToList();
-                //DateTime dtStart = DateTime.Now;
-                //int iTestCaseSeqNo = 1;
-                //string TestResult = "";
-                //string errMsg = "";
-                //foreach (TestCaseModel _t in _tcl) {
-                //    string _rtnMsg = "";
-                //    Stopwatch _sw = Stopwatch.StartNew();
-                //    GetUserInfoByActionCodeRp _result = null;
-                //    JsonResult<GetUserInfoByActionCodeRp> _rtnList = null;
-                //    try {
-                //        if (Func.IsUnitTestCase(_t.wType)) { 
-                //            _result = __info.GetUserInfoByActionCode(JsonConvert.DeserializeObject<GetUserInfoByActionCodeRt> (_t.wInputJson));
-                //            if (_rtnList != null) {
-                //                if (_rtnList.Content.wCode == 0) {
-                //                    _t.wRtnMsg = "OK";
-                //                    _rtnMsg = "OK";
-                //                } else if (_rtnList.Content.wMessage != null) {
-                //                    _t.wRtnMsg = _rtnList.Content.wMessage;
-                //                    _rtnMsg = _rtnList.Content.wMessage;
-                //                    _rtnList = null;
-                //                } else {
-                //                    _t.wRtnMsg = "Wrong Parameter";
-                //                    _rtnMsg = "Wrong Parameter";
-                //                    _rtnList = null;
-                //                }
-                //            }
-                //        }
-
-                //        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetUserInfoByActionCodeRp), __testresultlist);
-                //        //__testresultlist.Add(_testResultDtlModel);
-                //        if (_testResultDtlModel.wTestResult == "Fail") {
-                //            TestResult = "Fail";
-                //            errMsg = _testResultDtlModel.wTestResultMessage;
-                //        }
-                //    } catch (Exception _ex) {
-                //        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
-                //        //__testresultlist.Add(_testResultDtlModel);
-                //        TestResult = "Fail";
-                //        errMsg = _testResultDtlModel.wTestResultMessage;
-                //    }
-                //    iTestCaseSeqNo++;
-                //}
-                //if (TestResult == "Fail") {
-                //    Assert.Fail(errMsg);
-                //} else {
-                //    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-                //}
-            } else {
-                Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
-                Assert.Fail(msg);
-            }
-        }
-
         [Test()]
         public void SetTurnoverTranBetHistTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "SetTurnoverTranBetHist")) {
@@ -128,7 +65,6 @@ namespace RollsMary.WebAPI.Route.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    object _rtnListfin = null;
                     JsonResult<SetTurnoverTranBetHistRp> _rtnList = null;
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
@@ -174,7 +110,7 @@ namespace RollsMary.WebAPI.Route.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }

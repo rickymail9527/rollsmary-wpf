@@ -369,8 +369,6 @@ namespace CRM.Data.Infos.Report {
                     return this.ExportToExcel<SUNCRM_DeptRoomSummaryReport>(@params);
                 case "DEPTREQUESTROOMPROGRESSRPT":
                     return this.ExportToExcel<DeptRequestRoomProgressReport>(@params);
-                case "HOTELROOMPRICERPT":
-                    return this.ExportToExcel<HotelRoomPriceReport>(@params);
                 default:
                     return new Tuple<string, byte[]>($"Invalid Report Type \'{pReportName}\'", null);
             }

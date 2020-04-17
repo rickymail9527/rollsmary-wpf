@@ -196,7 +196,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             if (pRt.pRowID != null) InsertUpdate_Mode = 'U';
 
             try {
-                using (var _dc = new SUNVIPDataContext(__cs)) {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
                     List<GetTipsTranResult> TipsTranLst = new List<GetTipsTranResult>();
                     TipsTranLst.Add(TipsTran);
                     _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;
@@ -267,7 +267,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             string _pXMLStr = "";
             SetTipsTranResult _TipsTranResult;
             try {
-                using (var _dc = new SUNVIPDataContext(__cs)) {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
 
                     GetTipsTranResult _Orgdata = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'O').FirstOrDefault(); //only allow closed record to update
                     if (_Orgdata == null) {
@@ -1014,7 +1014,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
             try {
-                using (var _dc = new SUNVIPDataContext(__cs)) {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
                     List<GetVIPRollTranInTouchResult> InTouchLst = new List<GetVIPRollTranInTouchResult>();
                     InTouchLst.Add(InTouchData);
 
@@ -1171,7 +1171,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
 
             try {
-                using (var _dc = new SUNVIPDataContext(__cs)) {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
 
                     List<GetVIPServiceResult> VIPServiceLst = new List<GetVIPServiceResult>();
                     VIPServiceLst.Add(VIPServiceData);
@@ -1514,7 +1514,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
 
             try {
-                using (var _dc = new SUNVIPDataContext(__cs)) {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
 
                     List<GetVIPRealTimeWorkResult> RealTimeWorkLst = new List<GetVIPRealTimeWorkResult>();
                     RealTimeWorkLst.Add(realTimeWorkResult);
@@ -2079,7 +2079,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             if (isSuccess) {
                 try {
-                    this.SendSunPeopleIMMessage(new SendSunPeopleIMMessageRt { pRequestNo = requestNo, pSender = userId });
+                    this.SendSunPeopleIMMessage(new SenSendSunPeopleIMMessageRt { pRequestNo = requestNo, pSender = userId });
                 } catch { }
             }
         }
@@ -2248,8 +2248,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         // 5.8 Send SunPeople IM Message
         [HttpPost]
-        public JsonResult<SendSunPeopleIMMessageRp> SendSunPeopleIMMessage([FromBody]SendSunPeopleIMMessageRt pRt) {
-            var _rp = new SendSunPeopleIMMessageRp() {
+        public JsonResult<SenSendSunPeopleIMMessageRp> SendSunPeopleIMMessage([FromBody]SenSendSunPeopleIMMessageRt pRt) {
+            var _rp = new SenSendSunPeopleIMMessageRp() {
                 wCode = 0,
                 wSuccess = true,
                 wMessage = string.Empty
@@ -2261,42 +2261,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 using (var _dc = new SUNVIPDataContext(__cs)) {
                     _dc.SUNVIP_SetSunPeopleIMMessage(XElement.Parse(_xml));
                 }
-            } catch (Exception e) {
-                _rp.wCode = 999;
-                _rp.wSuccess = false;
-                _rp.wMessage = e.Message;
-            }
-
-            return Json(_rp);
-        }
-
-        // 5.9 OP#36993, 新增房價API
-        [HttpPost]
-        public JsonResult<GetDeptRoomPriceRp> GetDeptRoomPrice([FromBody]GetDeptRoomPriceRt pRt) {
-            var _rp = new GetDeptRoomPriceRp() {
-                wCode = 0,
-                wSuccess = true,
-                wMessage = string.Empty
-            };
-
-            try {
-                var _errMsg = string.Empty;
-                var _errCode = default(int?);
-                var _lst = default(SUNCRM_GetDeptRoomPriceResult[]);
-
-                using (var _dc = new SUNVIPDataContext(__cs_API)) {
-                    _lst = _dc.SUNCRM_GetDeptRoomPrice(pRt.pDeptRespRoomRID, ref _errCode, ref _errMsg).ToArray();
-                }
-
-                _rp.wCode = _errCode.GetValueOrDefault();
-                _rp.wSuccess = !(_errCode > 0);
-                _rp.wMessage = _errMsg;
-                _rp.wResult = !_rp.wSuccess ? null : _lst?.Select(item => new GetDeptRoomPriceResult {
-                    wDate = item.wDate,
-                    wCurrCode = item.wCurrCode,
-                    wPrice = item.wPrice,
-                    wRoomQty = item.wRoomQty,
-                }).ToArray();
             } catch (Exception e) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;

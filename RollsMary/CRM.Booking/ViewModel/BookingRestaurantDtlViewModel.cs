@@ -2,7 +2,6 @@
 using CRM.Booking.Helper;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -637,7 +636,7 @@ namespace CRM.Booking.ViewModel {
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => _diningAreaLst = Utils.GetLookupList("DINING_AREA", false),
-                        () => _travelAgencyList = TravelAgencyList.GetRestaurantTravelAgencyLst(),
+                        () => _travelAgencyList = LoadTravelAgency(),
                         () => _restaurantLst = LoadRestaurant(),
                         () => _currencyLst = Utils.GetLookupList("CURRENCY"));
                 });
@@ -649,6 +648,10 @@ namespace CRM.Booking.ViewModel {
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingRestaurant, ParamIn.bActionType.ToString(), e.Message));
             }
+        }
+
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetRestaurantTravelAgencyLst(true);
         }
 
         private ObservableCollection<Option> LoadRestaurant() {

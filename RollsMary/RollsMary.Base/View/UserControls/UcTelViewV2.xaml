@@ -96,7 +96,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="False" Header="{x:Static lang:Lang.type_SMS_GRP_TELEBET}">
+                                <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_TELEBET}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <CheckBox VerticalAlignment="Center" IsChecked="{Binding SMS_GRP_TELEBET, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />

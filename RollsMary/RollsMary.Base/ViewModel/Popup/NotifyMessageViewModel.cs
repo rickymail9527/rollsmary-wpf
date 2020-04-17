@@ -4,7 +4,6 @@ using RollsMary.Base.View;
 using RollsMary.Base.View.Popup;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Threading;
@@ -59,16 +58,13 @@ namespace RollsMary.Base.ViewModel.Popup {
             if (pMessage.Title == "") {
                 pMessage.Title = Lang.msgErrorNotice;
             }
-            NotifyMessageBoxViewModel NotifyMessageBoxData = new NotifyMessageBoxViewModel();
+            var msgBox = new NotifyMessageBoxView(new NotifyMessageBoxViewModel());
             if (pMessage.dialogType == DialogType.Error || pMessage.dialogType == DialogType.Warning) {
-                NotifyMessageBoxData = new NotifyMessageBoxViewModel() { Title = pMessage.Title, Message = pMessage.Message, Backcolor = "Red" };
+                msgBox = new NotifyMessageBoxView(new NotifyMessageBoxViewModel() { Title = pMessage.Title, Message = pMessage.Message, Backcolor = "Red" });
             } else {
-                NotifyMessageBoxData = new NotifyMessageBoxViewModel() { Title = pMessage.Title, Message = pMessage.Message, Backcolor = "Black" };
+                msgBox = new NotifyMessageBoxView(new NotifyMessageBoxViewModel() { Title = pMessage.Title, Message = pMessage.Message, Backcolor = "Black" });
             }
-            var msgBox = new NotifyMessageBoxView(NotifyMessageBoxData);
-
             ((NotifyMessageBoxViewModel)msgBox.DataContext).ParentWindow = msgBox;
-            //msgBox.Uid = GenGuid("WIN");
             msgBox.ShowDialog();
         }
 

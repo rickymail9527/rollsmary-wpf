@@ -1,13 +1,13 @@
-﻿using GemBox.Spreadsheet;
+﻿using RollsMary.Share.Resources;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.DataContext.StaticSysContext;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
 using System.Linq;
+using GemBox.Spreadsheet;
 
 
 namespace RollsMary.Data.Infos.Report {
@@ -27,13 +27,13 @@ namespace RollsMary.Data.Infos.Report {
             // string pLocationGrp = "";
             //string pGroup = "";
             string pYearMth = "";
-            string pIncludeProgramRolling = "";
+
+
 
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
-            if (__valCollect["pIncludeProgramRolling"] is string) pIncludeProgramRolling = __valCollect["pIncludeProgramRolling"].ToString();
 
             // Test
-            // pYearMth = "201410";
+           // pYearMth = "201410";
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptAccountingLineGrpRolling.xlsx";
 
@@ -50,7 +50,7 @@ namespace RollsMary.Data.Infos.Report {
                                                                                             )
                                                                                      .OrderBy(s => s.wSortSeq).ToList();
 
-                List<GetRptAccountingLineGrpRollingResult> _lst = _info.GetRptAccountingLineGrpRolling(pYearMth, pIncludeProgramRolling);
+                List<GetRptAccountingLineGrpRollingResult> _lst = _info.GetRptAccountingLineGrpRolling(pYearMth);
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];

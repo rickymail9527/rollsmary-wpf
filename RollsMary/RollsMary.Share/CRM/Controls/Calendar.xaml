@@ -175,7 +175,8 @@
                             <!--  日  -->
                             <ListBox
                                 x:Name="PART_Days"
-                                ItemsSource="{Binding Source={StaticResource Items}, Mode=OneWay}">
+                                ItemsSource="{Binding Source={StaticResource Items}, Mode=OneWay, IsAsync=True}"
+                                SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
                                 <ListBox.GroupStyle>
                                     <GroupStyle>
                                         <GroupStyle.Panel>

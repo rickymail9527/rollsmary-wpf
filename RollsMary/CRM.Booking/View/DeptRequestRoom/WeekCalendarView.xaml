@@ -8,7 +8,6 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    xmlns:crm_util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
     x:Name="WeekCalendar"
     PopupProxy.IsOpened="False">
     <UserControl.Resources>
@@ -20,7 +19,6 @@
 
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
 
-            <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
             <BindingProxy x:Key="CalendarTypeProxy" Value="{Binding RelativeSource={RelativeSource AncestorType=local:WeekCalendarView}, Path=WeekCalendarType, Mode=OneWay}" />
             <BindingProxy x:Key="ExpandProxy" Value="{Binding RelativeSource={RelativeSource AncestorType=local:WeekCalendarView}, Path=IsWeekCalendarVisible, Mode=TwoWay}" />
             <BindingProxy x:Key="PopupProxy" Value="{Binding ElementName=WeekCalendar, Path=(PopupProxy.IsOpened), Mode=OneWayToSource}" />
@@ -325,23 +323,7 @@
                         <RowDefinition Height="*" />
                         <RowDefinition Height="1" />
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Column="0" VerticalAlignment="Center" TextAlignment="Center">
-                        <Hyperlink x:Name="RoomAllotmentLink" Foreground="{TemplateBinding Foreground}">
-                            <i:Interaction.Triggers>
-                                <i:EventTrigger EventName="Click">
-                                    <crm_util:CallMethodAction MethodName="SetRoomAllotment" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
-                                        <crm_util:CallMethodAction.Parameter>
-                                            <i:ParameterCollection>
-                                                <i:Parameter Key="room" Value="{Binding}" />
-                                                <i:Parameter Key="date" Value="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=DataContext.Date}" />
-                                            </i:ParameterCollection>
-                                        </crm_util:CallMethodAction.Parameter>
-                                    </crm_util:CallMethodAction>
-                                </i:EventTrigger>
-                            </i:Interaction.Triggers>
-                            <Run Text="{Binding AllotmentQty, Mode=OneWay}" />
-                        </Hyperlink>
-                    </TextBlock>
+                    <TextBlock Grid.Column="0" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding AllotmentQty, Mode=OneWay}" />
                     <TextBlock Grid.Column="1" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding BookedQty, Mode=OneWay}" />
                     <TextBlock Grid.Column="2" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding BalanceQty, Mode=OneWay}">
                         <TextBlock.Style>
@@ -374,16 +356,6 @@
                     <TextBlock Grid.Column="3" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding PendingQty, Mode=OneWay}" />
                     <Rectangle Grid.Row="1" Grid.ColumnSpan="5" Fill="{TemplateBinding BorderBrush}" />
                 </Grid>
-                <ControlTemplate.Triggers>
-                    <Trigger Property="Name" Value="Summary">
-                        <Setter Property="IsEnabled" TargetName="RoomAllotmentLink" Value="False"/>
-                        <Setter Property="TextBlock.TextDecorations" TargetName="RoomAllotmentLink" Value="{x:Null}"/>
-                    </Trigger>
-                    <DataTrigger Binding="{Binding Source={StaticResource DataContextProxy}, Path=Value.IsRoomAllotmentLinkVisible}" Value="False">
-                        <Setter Property="IsEnabled" TargetName="RoomAllotmentLink" Value="False"/>
-                        <Setter Property="TextBlock.TextDecorations" TargetName="RoomAllotmentLink" Value="{x:Null}"/>
-                    </DataTrigger>
-                </ControlTemplate.Triggers>
             </ControlTemplate>
 
             <!--  總額數據模板  -->
@@ -442,16 +414,9 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type ListBoxItem}">
                             <ListBox x:Name="ScheduleItems" Background="{TemplateBinding Background}" Style="{StaticResource BodyItemListBoxStyle}" ItemsSource="{Binding ScheduleItems, Mode=OneWay}">
-                                <i:Interaction.Triggers>
-                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
-                                        <ei:ChangePropertyAction PropertyName="IsSelected" Value="True" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
-                                    </i:EventTrigger>
-                                    <i:EventTrigger EventName="PreviewMouseRightButtonDown">
-                                        <ei:ChangePropertyAction PropertyName="IsSelected" Value="True" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
-                                    </i:EventTrigger>
-                                </i:Interaction.Triggers>
                                 <ListBox.ItemContainerStyle>
                                     <Style TargetType="{x:Type ListBoxItem}">
+                                        <Setter Property="IsHitTestVisible" Value="False" />
                                         <Setter Property="Height" Value="40" />
                                         <Setter Property="BorderThickness" Value="0,0,0,1" />
                                         <Setter Property="BorderBrush" Value="{StaticResource ItemBorderBrush}" />
@@ -473,7 +438,7 @@
                                                     <Setter.Value>
                                                         <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                                             <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-                                                                <TextBlock Padding="16,0,16,0" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap">
+                                                                <TextBlock  Padding="16,0,16,0" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap">
                                                                     <TextBlock.Text>
                                                                         <MultiBinding StringFormat="{}{0} - {1}">
                                                                             <Binding Path="Code" />
@@ -530,7 +495,7 @@
                                                     <Setter.Value>
                                                         <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                                             <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-                                                                <TextBlock Padding="16,0,16,0" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap">
+                                                                <TextBlock  Padding="16,0,16,0" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap">
                                                                     <TextBlock.Text>
                                                                         <MultiBinding StringFormat="{}{0} - {1}">
                                                                             <Binding Path="Code" />
@@ -563,7 +528,7 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                            <ContentControl Name="Summary" DataContext="{Binding Summary}" Background="{TemplateBinding Background}" Template="{StaticResource RoomTemplate}" />
+                            <ContentControl DataContext="{Binding Summary}" Background="{TemplateBinding Background}" Template="{StaticResource RoomTemplate}" />
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
@@ -663,7 +628,7 @@
                 Height="50"
                 Style="{StaticResource DropDownToggleButtonStyle}"
                 IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}"
-                Visibility="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value, Mode=OneWay, Converter={ValueToVisibility Operator=NotEqual, VisibleMode=VisibleOrHidden}, ConverterParameter='Hotel'}">
+                Visibility="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value, Mode=OneWay, Converter={ValueToVisibility Operator=NotEqual,VisibleMode=VisibleOrHidden}, ConverterParameter='Hotel'}">
                 <i:Interaction.Triggers>
                     <ei:PropertyChangedTrigger Binding="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value}">
                         <i:Interaction.Behaviors>
@@ -705,7 +670,13 @@
                 Text="{Binding Source={StaticResource CalendarTypeProxy}, Path=Value, Converter={ValueSelector TrueValue={x:Static lang:Lang.txtHotelTotalAllotmentQtyTitle}, FalseValue={x:Static lang:Lang.txtHotelRoomQtyTitle}}, ConverterParameter='Hotel'}" />
         </DockPanel>
         <AdornerDecorator>
-            <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay, IsAsync=True}">
+            <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                <b:AdornerBehaviour.ShowAdorner>
+                    <MultiBinding Converter="{MultiBooleanOperator}">
+                        <Binding Path="IsBusy" />
+                        <Binding Path="ShowBusyCtrl" />
+                    </MultiBinding>
+                </b:AdornerBehaviour.ShowAdorner>
                 <!--  Room Filter  -->
                 <ListBox
                     DockPanel.Dock="Top"
@@ -745,7 +716,7 @@
                     <ListBox.Resources>
                         <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource StandardToggleButtonStyle}">
                             <Setter Property="Cursor" Value="Hand" />
-                            <Setter Property="Padding" Value="16,0" />
+                            <Setter Property="Padding" Value="16, 0" />
                             <Setter Property="HorizontalAlignment" Value="Center" />
                             <Setter Property="BorderProxy.CornerRadius" Value="3" />
                             <Setter Property="Toggle.TrueForeground" Value="White" />

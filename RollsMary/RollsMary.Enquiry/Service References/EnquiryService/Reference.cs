@@ -464,9 +464,6 @@ namespace RollsMary.Enquiry.EnquiryService {
         private string pIncludeLineGrpTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pIncludeProgramRollingField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pIncludeRollingInstantField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -648,19 +645,6 @@ namespace RollsMary.Enquiry.EnquiryService {
                 if ((object.ReferenceEquals(this.pIncludeLineGrpTypeField, value) != true)) {
                     this.pIncludeLineGrpTypeField = value;
                     this.RaisePropertyChanged("pIncludeLineGrpType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pIncludeProgramRolling {
-            get {
-                return this.pIncludeProgramRollingField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pIncludeProgramRollingField, value) != true)) {
-                    this.pIncludeProgramRollingField = value;
-                    this.RaisePropertyChanged("pIncludeProgramRolling");
                 }
             }
         }

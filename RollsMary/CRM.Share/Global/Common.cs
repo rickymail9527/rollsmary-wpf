@@ -59,6 +59,37 @@ namespace CRM.Share.Global {
         }
         #endregion
 
+        #region 取票地點
+        private static List<GetTicketCollectionPointResult> __ticketCollectionPointLst;
+        // 清空緩存，重新Get db數據
+        public static void ClearTicketCollectionPointLst() {
+            __ticketCollectionPointLst = null;
+        }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static List<GetTicketCollectionPointResult> GetTicketCollectionPointLst() {
+            if (__ticketCollectionPointLst?.Any() != true) {
+                try {
+                    var _rt = new GetTicketCollectionPoint_ShareRt() {
+                        pStatus = 'A',
+                        bLangCd = LoginInfo.wUsrSysLang,
+                        pwCode = string.Empty,
+                        pName = string.Empty,
+                        bPageNum = 1,
+                        bPageSize = int.MaxValue,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+
+                    var _shareRepository = new ShareRepository();
+                    var _rp = _shareRepository.GetTicketCollectionPoint(_rt);
+                    __ticketCollectionPointLst = (_rp.msg == "OK" && _rp.wLst?.Length > 0) ? _rp.wLst.ToList() : null;
+                } catch { }
+            }
+
+            return __ticketCollectionPointLst;
+        }
+        #endregion
+
         #region 部門同事
         private static Dictionary<string, List<GetUsers_ByDeptResult>> __deptStaffLst = new Dictionary<string, List<GetUsers_ByDeptResult>>();
         // 清空緩存部門員工，重新Get db數據
@@ -123,6 +154,49 @@ namespace CRM.Share.Global {
                 tmphotelList = __hotelList;
             }
             return tmphotelList;
+        }
+
+        #endregion
+
+        #region 供应商
+        private static GetTravelAgencyListForShareResult[] __travelAgencyList;
+        public static void ClearTravelAgencyList() {
+            __travelAgencyList = null;
+        }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static GetTravelAgencyListForShareResult[] GetTravelAgencyList() {
+            if (__travelAgencyList?.Any() != true) {
+                var _rt = new GetTravelAgencyList_ShareRt() {
+                    pStatus = 'A',
+                    bPageNum = 1,
+                    bPageSize = int.MaxValue,
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _repository = new ShareRepository();
+                var rp = _repository.GetTravelAgencyList(_rt);
+                __travelAgencyList = rp.wLst;
+            }
+            return __travelAgencyList;
+        }
+
+
+        public static ObservableCollection<Option> GetHotelTravelAgency() {
+            GetTravelAgencyList();
+            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _travelAgencyList.AddRange(__travelAgencyList.Where(result => result.wIsHotel == 'Y').Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode }));
+
+            return _travelAgencyList;
+        }
+
+        public static ObservableCollection<Option> GetShowTicketTravelAgency() {
+            GetTravelAgencyList();
+            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _travelAgencyList.AddRange(__travelAgencyList.Where(result => result.wIsShowTic == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+
+            return _travelAgencyList;
         }
 
         #endregion

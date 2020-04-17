@@ -161,14 +161,6 @@ namespace CRM.Booking.ViewModel {
         private async void OnLoaded() {
             this.IsBusy = true;
             await LoadSearchPanelData();
-            if (ParamIn != null && ParamIn.bData != null) {
-                var ParamData = ParamIn.bData as GetHotelAllotmentDailyLstRt;
-                SearchPanelVM.UcList2VM.SelectedItem = __searchPanelVM.UcList2VM.ItemList.Where(x => x.Key == ParamData.pHotelRid.ToString()).FirstOrDefault();
-                SearchPanelVM.UcList3VM.SelectedItem = __searchPanelVM.UcList3VM.ItemList.Where(x => x.Key == ParamData.pRoomRid.ToString()).FirstOrDefault();
-                SearchPanelVM.UcDateVM.wDate = ParamData.pFromDate;
-                SearchPanelVM.UcDate2VM.wDate = ParamData.pToDate;
-
-            }
             SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;

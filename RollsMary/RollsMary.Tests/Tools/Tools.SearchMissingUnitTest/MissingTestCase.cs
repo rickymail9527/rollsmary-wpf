@@ -397,7 +397,7 @@ namespace MissingUnitTestCases {
             cls_Test.ClassName = "WebApiInfo";
             cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApiInfo) });
             cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApiInfoTests) });
-            lstClasses.Add(cls_Test);
+            lstClasses.Add(clsVIPInfo);
 
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             cls_Test.Project = "RollsMary";
@@ -840,13 +840,6 @@ namespace MissingUnitTestCases {
                     DT.Rows.Add(testProject, testClassName, tag, srcMethodsName);
                 }
             }
-
-            // find ut source list
-            //foreach (MethodDtl methoditem in desMethods) {
-            //    string srcMethodsName = methoditem.MethodName.Substring(0, (methoditem.MethodName.LastIndexOf("Test")) >= 0 ? (methoditem.MethodName.LastIndexOf("Test")) : methoditem.MethodName.Length);
-            //    DT.Rows.Add(testProject, testClassName, tag, srcMethodsName);
-            //}
-
             return DT;
 
         }

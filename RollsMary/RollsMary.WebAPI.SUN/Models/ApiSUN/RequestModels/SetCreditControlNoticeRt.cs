@@ -2,7 +2,7 @@
 
 namespace RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels {
     public class SetCreditControlNoticeRt {
-
+        
         [JsonProperty("RowID")]
         public long RowID { get; set; }
         [JsonProperty("CompNo")]
@@ -20,22 +20,19 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels {
         [JsonProperty("ApprovalRemark")]
         public string ApprovalRemark { get; set; }
 
+        [JsonProperty("ApprovalStatusKey")]
+        public string ApprovalStatusKey { get; set; }
+
+        [JsonProperty("ApprovalStatus")]
+        public char ApprovalStatus { get; set; }
+
         [JsonProperty("ApprovedBy")]
         public long ApprovedBy { get; set; }
         [JsonProperty("UpdBy")]
         public long UpdBy { get; set; }
-        [JsonProperty("NoticeTitle")]
-        public string NoticeTitle { get; set; }
-        [JsonProperty("ApproverSuggestion")]
-        public string ApproverSuggestion { get; set; }
-        [JsonProperty("SupervisorSuggestion")]
-        public string SupervisorSuggestion { get; set; }
-        [JsonProperty("SupervisorStatus")]
-        public string SupervisorStatus { get; set; }
-        [JsonProperty("PresidentSuggestion")]
-        public string PresidentSuggestion { get; set; }
         [JsonProperty("RecordState")]
         public string RecordState { get; set; }
+        
 
     }
 }

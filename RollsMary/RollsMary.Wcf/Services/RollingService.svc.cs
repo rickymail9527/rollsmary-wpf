@@ -1835,22 +1835,6 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
-        public GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
-            GetBlackListInfoByMatchKeyRp _rp = new GetBlackListInfoByMatchKeyRp();
-
-            string _msg = String.Empty;
-
-            try {
-                RollingInfo _info = new RollingInfo();
-                _rp.wLst = _info.GetBlackListInfoByMatchKey(pRt, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
 
         #region SUNERP
 

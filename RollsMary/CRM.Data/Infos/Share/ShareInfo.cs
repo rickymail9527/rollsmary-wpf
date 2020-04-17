@@ -337,18 +337,18 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region TicketCollectionPoint
-        public List<GetTicketCollectionPoint_ShareResult> GetTicketCollectionPoint(GetTicketCollectionPoint_ShareRt pRt, ref string pMsg) {
-            List<GetTicketCollectionPoint_ShareResult> _rtnList = null;
+        public List<GetTicketCollectionPointResult> GetTicketCollectionPoint(GetTicketCollectionPoint_ShareRt pRt, ref string pMsg) {
+            List<GetTicketCollectionPointResult> _rtnList = null;
             try {
                 using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetTicketCollectionPoint_Share().ToList();
+                    _rtnList = _dc.GetTicketCollectionPoint(pRt.pwCode, pRt.pName, pRt.pStatus, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd, pRt.pBookingType).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetTicketCollectionPoint_Share", _ex);
+                AcsUtils.WriteEvtLog("GetTicketCollectionPoint", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -1167,18 +1167,18 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region GetTravelAgencyList
-        public List<GetTravelAgencyList_ShareResult> GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt, ref string pMsg) {
-            List<GetTravelAgencyList_ShareResult> _rtnList = null;
+        public List<GetTravelAgencyListForShareResult> GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt, ref string pMsg) {
+            List<GetTravelAgencyListForShareResult> _rtnList = null;
             try {
                 using (var dc = new ShareDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = dc.GetTravelAgencyList_Share().ToList();
+                    _rtnList = dc.GetTravelAgencyListForShare(pRt.pwCode, pRt.pName, pRt.pStatus).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetTravelAgencyList_Share", _ex);
+                AcsUtils.WriteEvtLog("GetTravelAgencyList", _ex);
                 throw new Exception(_ex.Message);
             }
         }

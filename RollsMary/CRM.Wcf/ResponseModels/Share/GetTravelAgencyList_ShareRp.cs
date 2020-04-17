@@ -6,6 +6,6 @@ namespace CRM.Wcf.ResponseModels.Share {
     [DataContract]
     public class GetTravelAgencyList_ShareRp : BaseListRp {
         [DataMember]
-        public List<GetTravelAgencyList_ShareResult> wLst { get; set; }
+        public List<GetTravelAgencyListForShareResult> wLst { get; set; }
     }
 }

@@ -82,7 +82,6 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<INonStandardLossNoticeRepository>().To<NonStandardLossNoticeRepository>().InRequestScope();
             kernel.Bind<INonStandardLossNoticeService>().To<NonStandardLossNoticeService>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationCreatedRt>>().To<SetCreditApplicationCreatedRtValidator>().InRequestScope();
-            kernel.Bind<IValidator<SetCreditApplicationRt>>().To<SetCreditApplicationRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationExaminedRt>>().To<SetCreditApplicationExaminedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationCancelledRt>>().To<SetCreditApplicationCancelledRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationResubmittedRt>>().To<SetCreditApplicationResubmittedRtValidator>().InRequestScope();

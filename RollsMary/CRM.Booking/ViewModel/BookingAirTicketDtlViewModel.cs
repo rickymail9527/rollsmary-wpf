@@ -8,7 +8,6 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -271,7 +270,7 @@ namespace CRM.Booking.ViewModel {
 
         private GetBookingResult __bookingResult;
         public GetBookingResult BookingResult {
-            get { return __bookingResult ?? (__bookingResult = new GetBookingResult()); }
+            get { return __bookingResult; }
             set { Set(() => BookingResult, ref __bookingResult, value); }
         }
 
@@ -480,7 +479,14 @@ namespace CRM.Booking.ViewModel {
             get { return __selectedProgram; }
             set {
                 Set(() => SelectedProgram, ref __selectedProgram, value);
-                BookingResult.wProgramCentreRid = (value?.Key).TryParse<long>();
+                if (BookingResult != null) {
+                    BookingResult.wProgramCentreRid = (value?.Key).TryParse<long>();
+                    if (!this.IsInitState) {
+                        this.IsPaymentMethod_DC = BookingResult.wProgramCentreRid <= 0;
+                        this.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = BookingResult.wProgramCentreRid <= 0;
+                    }
+
+                }
             }
         }
 
@@ -533,23 +539,16 @@ namespace CRM.Booking.ViewModel {
                         break;
                 }
                 SetExpAmt();
-
-                // Program付款方式Lock住扣數戶口唔比改
-                if (!this.IsInitState) {
-                    this.UcStrCounterAndAccountVM.UcAgentVM1.wIsEnabled = this.PaymentMethod != "PR";
-                }
-
-                // 由Program付款方式切換到其他付款方式，扣數戶口自動切換回使用戶口
                 if (_oldValue == "PR" && value != "PR" && !this.IsInitState) {
                     this.SelectedProgram = null;
                     UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wAgentCode_Old;
                     UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
                 }
 
-                // 由其他付款方式切換到Program付款方式，扣數戶口自動切換回公司戶口，默認選中首個Program ID
                 if (_oldValue != "PR" && value == "PR" && !this.IsInitState) {
                     this.SetProgramPaymentMethodValue();
                 }
+
             }
         }
 
@@ -810,7 +809,8 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (BookingAirTicketResult.wTravelAgencyRid > 0) {
-                SelectedSupplier = this.TravelAgencyLst?.FirstOrDefault(item => item.Key == BookingAirTicketResult.wTravelAgencyRid.ToString());
+                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetAirTicketTravelAgencyLst(true);
+                SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == BookingAirTicketResult.wTravelAgencyRid.ToString());
             }
 
             if (_bookingStatus == "RF")
@@ -829,7 +829,8 @@ namespace CRM.Booking.ViewModel {
                 SelectedProgram = ProgramLst?.FirstOrDefault(item => item.Key == BookingResult.wProgramCentreRid.ToString());
             }
 
-            SelectedCollPoint = this.TicketCollectionPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult?.wTicCollPoint);
+            var _result = Share.Global.OptionLst.TicketCollectionPointLst.GetAirTicketCollectionPointLst(true);
+            SelectedCollPoint = _result?.FirstOrDefault(item => item.Key == TicketCollectionResult?.wTicCollPoint);
 
 
             base.Preload();
@@ -1117,16 +1118,16 @@ namespace CRM.Booking.ViewModel {
                 case "wAgentCodeIn":
                     TaskSheetLstRt.pRelateAgentCodeIn = UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn;
 
-                    // 是否可以揀選Program付款方式
+                    // Program付款方式
                     var _programAgent = this.__programAgentLst?.FirstOrDefault(ma => ma.wAgentCodeIn == UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn);
                     this.PaymentMethodLst.Where(item => item.Key == "PR").Foreach(item => item.IsEnabled = _programAgent != null);
-
-                    // 2020-02-12：不需要Default付款方式為Program，如果付款方式原來如果是PR，使用戶口不支持PR，付款方式Default為DA
-                    if (!this.IsInitState && _programAgent == null && this.PaymentMethod == "PR") {
-                        this.PaymentMethod = "DA";
+                    if (!this.IsInitState) {
+                        this.PaymentMethod = _programAgent != null ? "PR" : (this.PaymentMethod == "PR" ? "DA" : this.PaymentMethod);
                     }
                     break;
             }
+
+            RaisePropertyChanged("UcStrCounterAndAccountViewModel" + "_" + e.PropertyName);
         }
 
         private void UcTaskSheetLstVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -1158,7 +1159,6 @@ namespace CRM.Booking.ViewModel {
             RaisePropertyChanged("UcDebitDateViewModel" + "_" + e.PropertyName);
         }
         #endregion EVENTS
-
         #region LOADDROPDOWN
         private async Task LoadDropDownData() {
             try {
@@ -1188,8 +1188,8 @@ namespace CRM.Booking.ViewModel {
                         () => _travelClassLst = Utils.GetLookupList("AIR_CLASS"),
                         () => _airLineList = Utils.GetLookupList("AIRLINES"),
                         () => _airportLst = LoadAirport(),
-                        () => _travelAgencyList = TravelAgencyList.GetAirTicketTravelAgencyLst(),
-                        () => _ticketCollectionPointLst = TicketCollectionPointList.GetAirTicketCollectionPointLst());
+                        () => _travelAgencyList = LoadTravelAgency(),
+                        () => _ticketCollectionPointLst = LoadTicketCollectionPoint());
                 });
 
                 TicketChangeOptionLst = _ticketChangeOptionLst;
@@ -1210,6 +1210,10 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return Share.Global.OptionLst.TravelAgencyList.GetAirTicketTravelAgencyLst(false);
+        }
+
         private List<GetAirportListForBookingResult> LoadAirport() {
             var _rt = new GetAirportListForBookingRt() {
                 bIp = LoginInfo.wCurrentIp
@@ -1220,6 +1224,10 @@ namespace CRM.Booking.ViewModel {
             }
 
             return new List<GetAirportListForBookingResult>();
+        }
+
+        private ObservableCollection<Option> LoadTicketCollectionPoint() {
+            return Share.Global.OptionLst.TicketCollectionPointLst.GetAirTicketCollectionPointLst(false);
         }
 
         private void LoadProgramAgentLst() {
@@ -1372,8 +1380,8 @@ namespace CRM.Booking.ViewModel {
         private void LoadTicketCollectionDataCallback(GetTicketCollectionByBookingRidRp _rp) {
             if (_rp?.wLst?.Length > 0) {
                 TicketCollectionResult = _rp.wLst.First();
-                if (!string.IsNullOrWhiteSpace(TicketCollectionResult.wTicCollPoint)) {
-                    SelectedCollPoint = this.TicketCollectionPointLst?.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
+                if (!string.IsNullOrWhiteSpace(TicketCollectionResult.wTicCollPoint) && TicketCollectionPointLst?.Count > 0) {
+                    SelectedCollPoint = TicketCollectionPointLst.FirstOrDefault(item => item.Key == TicketCollectionResult.wTicCollPoint);
                 }
                 IsCollected = TicketCollectionResult.wIsCollected == "true" ? true : false;
 
@@ -2419,7 +2427,7 @@ namespace CRM.Booking.ViewModel {
             var _rtnLst = new ObservableCollection<UcAirTicketRouteModel>();
 
             if (routeLst?.Any() == true) {
-                var _result = Share.Global.OptionLst.AirportList.GetAirportLst(true);
+                var _result = Share.Global.OptionLst.AirportLst.GetAirportLst(true);
 
                 foreach (var item in routeLst.OrderBy(item => item.wLine)) {
                     var _route = new UcAirTicketRouteModel();
@@ -3230,9 +3238,8 @@ namespace CRM.Booking.ViewModel {
             if (pTicketCollectionResult != null) {
                 TicketCollectionResult.wTicCollPoint = pTicketCollectionResult.wTicCollPoint;
                 TicketCollectionResult.wCollRemark = TicketCollectionResult.wCollRemark = pTicketCollectionResult.wCollRemark;
-                if (!string.IsNullOrWhiteSpace(pTicketCollectionResult.wTicCollPoint)) {
-                    SelectedCollPoint = this.TicketCollectionPointLst?.FirstOrDefault(item => item.Key == pTicketCollectionResult.wTicCollPoint);
-                }
+                if (!string.IsNullOrWhiteSpace(pTicketCollectionResult.wTicCollPoint) && TicketCollectionPointLst?.Count > 0)
+                    SelectedCollPoint = TicketCollectionPointLst.FirstOrDefault(x => x.Key == pTicketCollectionResult.wTicCollPoint);
             }
         }
 
@@ -3283,10 +3290,8 @@ namespace CRM.Booking.ViewModel {
                 BookingAirTicketResult.wRemark = pBookingAirTicketResult.wRemark;
                 BookingAirTicketResult.wPaymentMethod = pBookingAirTicketResult.wPaymentMethod;
 
-                if (TravelAgencyLst?.Count > 0 && pBookingAirTicketResult.wTravelAgencyRid > 0) {
-                    SelectedSupplier = this.TravelAgencyLst?.FirstOrDefault(item => item.Key == BookingAirTicketResult.wTravelAgencyRid.ToString());
-
-                }
+                if (TravelAgencyLst?.Count > 0 && pBookingAirTicketResult.wTravelAgencyRid > 0)
+                    SelectedSupplier = TravelAgencyLst.FirstOrDefault(x => x.Key == pBookingAirTicketResult.wTravelAgencyRid.ToString());
             }
         }
 
@@ -3383,7 +3388,7 @@ namespace CRM.Booking.ViewModel {
         private async void SetProgramPaymentMethodValue() {
             var _programAgent = this.__programAgentLst?.FirstOrDefault(ma => ma.wAgentCodeIn == UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn);
             if (_programAgent != null) {
-                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = this.PRDebitAgentCode;
+                UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode = string.Compare(_programAgent.wLocation, "macau", true) == 0 ? "ZZ2992" : "ZZ2994";
                 UcStrCounterAndAccountVM.UcAgentVM1.wAgentCodeIn = null;
                 await this.LoadProgramLst(_programAgent.wAgentCodeIn);
             } else {
@@ -3461,7 +3466,7 @@ namespace CRM.Booking.ViewModel {
                 UcDebitDateVM.IsDebitDateEnable = true;
                 IsPaymentInProgress = true;
                 IsAdditionalEnable = true;
-                IsPaymentMethod_DC = true;
+                IsPaymentMethod_DC = (this.SelectedProgram?.Key).TryParse<long>() <= 0;
                 IsProgramIDEnabled = true;
             } else if (pBookingStatus.ToLower().Equals("c")) { // Completed
                 UcDateVM.IsEnable = false;
@@ -3683,14 +3688,9 @@ namespace CRM.Booking.ViewModel {
                     _isValid = false;
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wUser)));
                 } else if (PaymentMethod == "PR" && BookingResult.wProgramCentreRid <= 0) {
-                    _isValid = false;
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wProgramID)));
+                    return false;
                 }
-            }
-
-            if (this.PaymentMethod == "PR" && UcStrCounterAndAccountVM.UcAgentVM1.AgentData?.wAgentCode_Old != this.PRDebitAgentCode) {
-                _isValid = false;
-                ShowMessage(DialogType.Caution, Lang.msgProgramPayDebitAgentError);
             }
 
             return _isValid;

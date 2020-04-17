@@ -2,7 +2,6 @@
 using CRM.Master.Service;
 using CRM.Master.View;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
@@ -408,7 +407,6 @@ namespace CRM.Master.ViewModel {
         #endregion
         #region before_Save
         public override bool Before_SaveCommand() {
-
             if ((string.IsNullOrEmpty(ShowResultData.wShowName))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShow, " " + Lang.wName)));
                 return false;
@@ -427,7 +425,6 @@ namespace CRM.Master.ViewModel {
             }
             return base.Before_SaveCommand();
         }
-
         #endregion
 
         #region CloseCommand
@@ -479,6 +476,24 @@ namespace CRM.Master.ViewModel {
             return false;
         }
 
+        private async void LoadTravelAgency() {
+            IsBusy = true;
+            try {
+                ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
+                GetTravelAgencyRp _u = await __repository.GetTravelAgencyAsync(new GetTravelAgencyRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
+                travelAgencyList.Add(new Option { Title = string.Empty, Key = "-1" });
+                if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+                    foreach (GetTravelAgencyResult result in _u.wLst.Where(obj => obj.wIsShowTic == 'Y'))
+                        travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
+                }
+                TravelAgencyLst = travelAgencyList;
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Show Ticket Details", ParamIn.bActionType.ToString(), ex.Message));
+            } finally {
+                IsBusy = false;
+            }
+        }
+
         private async void LoadTicketData(long pwShowID) {
             IsBusy = true;
             _ticketPriceListCount = 0;
@@ -509,7 +524,7 @@ namespace CRM.Master.ViewModel {
             StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
             RegionLst = Helper.Utils.GetLookupList("REGION").ToList();
             CategoryLst = Helper.Utils.GetLookupList("SHOW_CATEGORY").ToList();
-            TravelAgencyLst = TravelAgencyList.GetShowTicketTravelAgencyLst();
+            LoadTravelAgency();
         }
 
         private void SaveDataShow() {
@@ -638,7 +653,6 @@ namespace CRM.Master.ViewModel {
             };
             return result;
         }
-
         #endregion
 
         #region ResetCommand

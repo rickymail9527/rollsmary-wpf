@@ -8,6 +8,6 @@ namespace CRM.Wcf.ResponseModels.Share {
     public class GetTicketCollectionPoint_ShareRp : BaseListRp {
 
         [DataMember]
-        public List<GetTicketCollectionPoint_ShareResult> wLst { get; set; }
+        public List<GetTicketCollectionPointResult> wLst { get; set; }
     }
 }

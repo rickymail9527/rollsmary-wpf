@@ -32,6 +32,12 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
     partial void OnCreated();
     #endregion
 		
+		public SUNVIPDataContext() : 
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryConnectionString"].ConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
+		
 		public SUNVIPDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -388,15 +394,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML);
 			return ((int)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetDeptRoomPrice")]
-		public ISingleResult<SUNCRM_GetDeptRoomPriceResult> SUNCRM_GetDeptRoomPrice([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pDeptRespRoomRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptRespRoomRID, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
-			pErrMsg = ((string)(result.GetParameterValue(2)));
-			return ((ISingleResult<SUNCRM_GetDeptRoomPriceResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -7767,86 +7764,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				if ((this._wFileData != value))
 				{
 					this._wFileData = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUNCRM_GetDeptRoomPriceResult
-	{
-		
-		private System.DateTime _wDate;
-		
-		private string _wCurrCode;
-		
-		private decimal _wPrice;
-		
-		private int _wRoomQty;
-		
-		public SUNCRM_GetDeptRoomPriceResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date NOT NULL")]
-		public System.DateTime wDate
-		{
-			get
-			{
-				return this._wDate;
-			}
-			set
-			{
-				if ((this._wDate != value))
-				{
-					this._wDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wCurrCode
-		{
-			get
-			{
-				return this._wCurrCode;
-			}
-			set
-			{
-				if ((this._wCurrCode != value))
-				{
-					this._wCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPrice", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wPrice
-		{
-			get
-			{
-				return this._wPrice;
-			}
-			set
-			{
-				if ((this._wPrice != value))
-				{
-					this._wPrice = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRoomQty", DbType="Int NOT NULL")]
-		public int wRoomQty
-		{
-			get
-			{
-				return this._wRoomQty;
-			}
-			set
-			{
-				if ((this._wRoomQty != value))
-				{
-					this._wRoomQty = value;
 				}
 			}
 		}

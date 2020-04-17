@@ -95,6 +95,9 @@
 
         <StackPanel x:Name="bgMain" DockPanel.Dock="Top">
             <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
+                    <uc:MenuView DataContext="{Binding MenuList}" />
+                </StackPanel>
                 <StackPanel
                     Margin="0,0,10,0"
                     DockPanel.Dock="Right"
@@ -153,9 +156,6 @@
                             <MouseBinding Command="{Binding ExitCommand}" MouseAction="LeftClick" />
                         </TextBlock.InputBindings>
                     </TextBlock>
-                </StackPanel>
-                <StackPanel DockPanel.Dock="Left" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
-                    <uc:MenuView DataContext="{Binding MenuList}" />
                 </StackPanel>
             </DockPanel>
         </StackPanel>

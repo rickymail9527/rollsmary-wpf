@@ -65,8 +65,6 @@
                                                     Header="{x:Static lang:Lang.wRoomId}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wTel}" 
                                                     Header="{x:Static lang:Lang.wTel}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wPitTel}" 
-                                                    Header="{x:Static lang:Lang.wPitTel}" />
                         <GridViewColumn Header="{x:Static lang:Lang.wSmsStaff}" Width="135">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>

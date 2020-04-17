@@ -1,11 +1,13 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Helper.OptionLst;
+using Microstar.Navigator.MvvmSharp;
 using Newtonsoft.Json;
 using RollsMary.Share.Global;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -13,22 +15,49 @@ using System.Reflection;
 using System.Windows.Media;
 
 namespace CRM.Booking.Model {
-    public sealed class RoomRequestModel<T> : DeptRequestRoomBaseModel where T : class, new() {
-        public RoomRequestModel(string applyDept, string reqDept, string followedDept, long eventRid, Guid guid) {
+    public sealed class RoomRequestModel<T> : MvvmObserver where T : class, new() {
+        private readonly GetDeptRoomEventLstResult[] __eventLst;
+
+        public RoomRequestModel(string applyDept, string reqDept, string followedDept, long eventRid, List<GetDeptRoomEventLstResult> eventLst) {
             this.ApplyDeptCd = applyDept;
             this.RequestDeptCd = reqDept;
             this.FollowedDeptCd = followedDept;
             this.EventRid = eventRid;
-            this.GUID = guid;
-            // 2019-02-23：OP#25033，跟進部門只能為房務部(ROOM)，跟進人默認為空
+            this.__eventLst = eventLst?.ToArray();
+
+            // 2019-02-23：OP#25033，跟進部門只能為房務部，跟進人默認為空
             // this.FollowedDeptCd = new[] { "DEVELOP", "ROOM", "HOUSEKEEPER" }.Contains(LoginInfo.wDept) ? LoginInfo.wDept : "DEVELOP";
             // this.FollowedStaffRid = LoginInfo.wUserRid;
+
             this.ApplyStaffRid = LoginInfo.wUserRid;
+        }
+
+        static RoomRequestModel() {
+            // 酒店
+            __hotelLst = new ReadOnlyObservableCollection<Option>(Helper.OptionLst.HotelLst.Get(null, false));
+
+            // 要求人
+            __applyStaffLst = new ReadOnlyObservableCollection<Option>(DeptRoomStaffLst.Get(RequestRoomDeptLst.Get(true).Select(item => item.Key).ToArray()));
+
+            // 跟進人
+            // 跟進人只能是房務部（IsEnabled=true）, 市場部、VIP部（IsEnabled = false），凈喺為佐舊數據Load出來可以正常顯示，但喺界面唔比User揀到呢D人）
+            //********************************************************
+            var _csStaffLst = DeptRoomStaffLst.Get("ROOM");
+            var _mdStaffLst = DeptRoomStaffLst.Get("DEVELOP").Foreach(item => item.IsEnabled = false);
+            var _vipStaffLst = DeptRoomStaffLst.Get("HOUSEKEEPER").Foreach(item => item.IsEnabled = false);
+
+            var _staffLst = new ObservableCollection<Option>();
+            _staffLst.AddRange(_csStaffLst);
+            _staffLst.AddRange(_mdStaffLst);
+            _staffLst.AddRange(_vipStaffLst);
+
+            __followedStaffLst = new ReadOnlyObservableCollection<Option>(_staffLst);
+            //********************************************************
         }
 
         // Save Session，每次Update都要把上一次Get到的GUID回傳到DB
         [JsonIgnore]
-        public Guid GUID { get; }
+        public Guid GUID { get; set; }
 
         private bool __isEditabled = true;
         [JsonIgnore]
@@ -42,6 +71,13 @@ namespace CRM.Booking.Model {
         public bool IsEdit {
             get { return __isEdit; }
             set { this.SetValue(ref __isEdit, value); }
+        }
+
+        private bool __isLoaded;
+        [JsonIgnore]
+        public bool IsLoaded {
+            get { return __isLoaded; }
+            set { this.SetValue(ref __isLoaded, value); }
         }
 
         private bool __isBusy;
@@ -166,14 +202,6 @@ namespace CRM.Booking.Model {
         }
 
         // 戶口編碼
-        private string __agentCode_Old;
-        [JsonIgnore]
-        public string AgentCode_Old {
-            get { return __agentCode_Old; }
-            set { this.SetValue(ref __agentCode_Old, value); }
-        }
-
-        // 戶口編碼
         private string __agentCode_Display;
         [JsonIgnore]
         public string AgentCode_Display {
@@ -256,14 +284,6 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __totalBookedRoomQty, value); }
         }
 
-        // 戶口當日已訂酒店
-        private ObservableCollection<BookedHotelModel> __bookedHotelLst;
-        [JsonIgnore]
-        public ObservableCollection<BookedHotelModel> BookedHotelLst {
-            get { return __bookedHotelLst ?? (__bookedHotelLst = new ObservableCollection<BookedHotelModel>()); }
-            set { this.SetValue(ref __bookedHotelLst, value); }
-        }
-
         // 續房
         private bool __isExtRoom;
         [JsonIgnore]
@@ -271,6 +291,11 @@ namespace CRM.Booking.Model {
             get { return __isExtRoom; }
             set { this.SetValue(ref __isExtRoom, value); }
         }
+
+        // 酒店
+        private static ReadOnlyObservableCollection<Option> __hotelLst;
+        [JsonIgnore]
+        public ReadOnlyObservableCollection<Option> HotelLst => __hotelLst;
 
         // 酒店
         // 酒店不允許為空，如果選擇了空值，用oldvalue替換回去
@@ -440,13 +465,20 @@ namespace CRM.Booking.Model {
             private set {
                 if (__followedDeptCd != value) {
                     this.SetValue(ref __followedDeptCd, value);
+
                     // 2019-02-23：OP#25033，跟進部門只能為房務部，跟進人默認為空
                     // this.FollowedStaffLst = DeptRoomStaffLst.Get(value);
+
                     this.FollowedStaff = null;
                     this.__oldFollowedStaff = null;
                 }
             }
         }
+
+        // 跟進人
+        private static ReadOnlyObservableCollection<Option> __followedStaffLst;
+        [JsonIgnore]
+        public ReadOnlyObservableCollection<Option> FollowedStaffLst => __followedStaffLst;
 
         // 跟進人
         private Option __oldFollowedStaff;
@@ -493,15 +525,6 @@ namespace CRM.Booking.Model {
             private set { this.SetValue(ref __followedStaffName, value); }
         }
 
-        // 跟進人枱頭電話
-        private string __followedStaffDeskTel;
-        [JsonIgnore]
-        public string FollowedStaffDeskTel {
-            get { return __followedStaffDeskTel; }
-            set { this.SetValue(ref __followedStaffDeskTel, value); }
-        }
-
-
         // 跟進人電話
         private string __followedStaffTel;
         [JsonIgnore]
@@ -536,6 +559,11 @@ namespace CRM.Booking.Model {
                 this.SetRoomResponse(nameof(ApplyDeptCd), value);
             }
         }
+
+        // 要求人
+        private static ReadOnlyObservableCollection<Option> __applyStaffLst;
+        [JsonIgnore]
+        public ReadOnlyObservableCollection<Option> ApplyStaffLst => __applyStaffLst;
 
         // 要求人
         private Option __oldApplyStaff;
@@ -580,14 +608,6 @@ namespace CRM.Booking.Model {
         public string ApplyStaffName {
             get { return __applyStaffName; }
             private set { this.SetValue(ref __applyStaffName, value); }
-        }
-
-        // 要求人枱頭電話
-        private string __applyStaffDeskTel;
-        [JsonIgnore]
-        public string ApplyStaffDeskTel {
-            get { return __applyStaffDeskTel; }
-            set { this.SetValue(ref __applyStaffDeskTel, value); }
         }
 
         // 要求人電話
@@ -678,13 +698,6 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __agentReqRoomQty, value); }
         }
 
-        // 服務備註
-        private string __serviceRemark;
-        public string ServiceRemark {
-            get { return __serviceRemark; }
-            set { this.SetValue(ref __serviceRemark, value); }
-        }
-
         // 創建人
         [JsonIgnore]
         public long CrtByRid { get; set; }
@@ -762,9 +775,9 @@ namespace CRM.Booking.Model {
 
         private void SetEvent() {
             if (this.IsEdit) {
-                var _event = default(Event);
+                var _event = default(GetDeptRoomEventLstResult);
                 if ((RequestNo == null || !RequestNo.StartsWith("T"))) {
-                    _event = EventLst.FirstOrDefault(@event =>
+                    _event = this.__eventLst.FirstOrDefault(@event =>
                            (@event.wStartDate <= this.CheckInDate && this.CheckInDate <= @event.wEndDate)
                         || (@event.wStartDate < this.CheckOutDate && this.CheckOutDate <= @event.wEndDate)
                         || (this.CheckInDate <= @event.wStartDate && @event.wStartDate < this.CheckOutDate)
@@ -773,9 +786,9 @@ namespace CRM.Booking.Model {
                 }
 
                 this.EventRid = _event?.RowID ?? 0;
-                var applyStaffDept = DeptRoomOptions.GetUsrDept(this.ApplyStaffRid.GetValueOrDefault());
+                var applyStaffDept = DeptRoomStaffLst.GetUsrDept(this.ApplyStaffRid.GetValueOrDefault());
                 // default模擬為Tick: 優先 = VIP部門 + 在特別事件預訂日期
-                this.IsTestMode = applyStaffDept == "HOUSEKEEPER" && this.EventRid > 0 && _event.wBookingEndDate.Date >= DateTime.Today;
+                this.IsTestMode = applyStaffDept == "HOUSEKEEPER" && this.EventRid > 0 && (_event.wBookingEndDate == null || _event.wBookingEndDate.Value.Date >= DateTime.Today);
             }
         }
 

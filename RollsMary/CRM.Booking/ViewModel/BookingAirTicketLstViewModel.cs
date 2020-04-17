@@ -2,7 +2,6 @@
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -318,7 +317,7 @@ namespace CRM.Booking.ViewModel {
                     Parallel.Invoke(
                         () => _departmentLst = this.LoadDepartment(),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
-                        () => _travelAgencyLst = TravelAgencyList.GetAirTicketTravelAgencyLst(),
+                        () => _travelAgencyLst = this.LoadTravelAgency(),
                         () => _isTicketCollectedLst = this.LoadIsTicketCollected(),
                         () => _ticketCollectionLst = this.LoadTicketCollectionPoint(),
                         () => _airportLst = this.LoadAirport(),
@@ -355,6 +354,10 @@ namespace CRM.Booking.ViewModel {
             _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
             return _serviceCounterLst;
+        }
+
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return Share.Global.OptionLst.TravelAgencyList.GetAirTicketTravelAgencyLst(true);
         }
 
         private ObservableCollection<Option> LoadIsTicketCollected() {

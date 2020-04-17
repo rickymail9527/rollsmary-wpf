@@ -5,9 +5,6 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class GetDeptReqRoomFollowSummaryRt : BaseRt {
         [DataMember]
-        public long pUserRID { get; set; }
-
-        [DataMember]
         public string pDeptCd { get; set; }
 
         [DataMember]

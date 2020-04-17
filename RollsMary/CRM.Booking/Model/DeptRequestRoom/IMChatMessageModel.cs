@@ -2,7 +2,7 @@
 using RollsMary.Share.IM.Helper;
 using System;
 
-namespace CRM.Booking.Model {
+namespace CRM.Booking.Model.DeptRequestRoom {
     public class IMChatMessageModel : MvvmObserver {
         // 最後回覆的部門
         public string IMChatDeptColor => DeptLst.GetDeptColor(this.IMChatDept);

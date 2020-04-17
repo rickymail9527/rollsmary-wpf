@@ -9,7 +9,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication
 {
     public interface ICreditApplicationRepository
     {
-        Tuple<bool, List<GetCreditApplicationTotalItemRp>> RetrieveCreditApplicationTotalByStatus(long pUserID, string pCreditType, string pRecStatusKeys, string pKeywords);
+        List<GetCreditApplicationTotalItemRp> RetrieveCreditApplicationTotalByStatus(long pUserID, string pCreditType, string pRecStatusKeys, string pKeywords);
 
         Tuple<int, List<GetCreditApplicationListItemRp>> RetrieveCreditApplicationListByStatus(long pUserID, string pCreditType, string pRecStatusKeys, string pKeywords, int pPage, int pPageSize);
 

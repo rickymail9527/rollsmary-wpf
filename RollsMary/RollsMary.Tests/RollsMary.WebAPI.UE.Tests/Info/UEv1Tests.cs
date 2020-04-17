@@ -68,6 +68,7 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
                         _rtnList = new List<AgentInfoLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
+                                _result = new AgentInfoLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -102,7 +103,7 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -126,6 +127,7 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
                         _rtnList = new List<LookUpLangLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
+                                _result = new LookUpLangLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -160,7 +162,7 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }
@@ -184,6 +186,7 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
                         _rtnList = new List<AgentSMSByPhoneNoBySequenceLst>();
                         if (_result != null) {
                             if (_result.wSuccess == true) {
+                                _result = new AgentSMSByPhoneNoBySequenceLst();
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList.Add(_result);
@@ -218,7 +221,7 @@ namespace RollsMary.WebAPI.UE.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
                 Assert.Fail(msg);
             }
         }

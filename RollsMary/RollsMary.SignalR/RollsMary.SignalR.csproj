@@ -87,7 +87,7 @@
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
-      <HintPath>..\packages\NLog.4.6.8\lib\net45\NLog.dll</HintPath>
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
     <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -121,6 +121,7 @@
     </Compile>
     <Compile Include="Func\Func.cs" />
     <Compile Include="Helper\Enum.cs" />
+    <Compile Include="Helper\LogUtil.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Hubs\CRMHub.cs" />
     <Compile Include="Infos\SignalRInfo.cs" />
@@ -179,10 +180,10 @@
       <LastGenOutput>QueryNotification.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
-    <Content Include="NLog.config">
+    <None Include="NLog.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <SubType>Designer</SubType>
-    </Content>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

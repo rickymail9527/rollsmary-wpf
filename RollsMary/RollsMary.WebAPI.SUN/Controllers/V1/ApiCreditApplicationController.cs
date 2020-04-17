@@ -27,20 +27,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
         #region 1.1 Update
         [HttpPost]
-        public IHttpActionResult SetCreditApplication(SetCreditApplicationRt pCreditApplicationRt)
-        {
-            var checkResult = CheckRequestValid();
-            if (checkResult != null)
-                return checkResult;
-            var rp = new SetCreditApplicationRp();
-            Func<SUNCRMApiResponseBase, SetCreditApplicationRp> logic = pRp => {
-                SetCreditApplicationRp response = (SetCreditApplicationRp)pRp;
-                response = _creditApplicationService.SetCreditApplication(pCreditApplicationRt.RowID, pCreditApplicationRt.UpdBy, (char)pCreditApplicationRt.RecStatus, pCreditApplicationRt.CreditType, pCreditApplicationRt.EffectiveDate, pCreditApplicationRt.CreditExpiryDate, pCreditApplicationRt.AppliedAmt, pCreditApplicationRt.CurrCode, pCreditApplicationRt.AppliedReason, pCreditApplicationRt.ExaminedReason);
-                return response;
-            };
-            return Json(Execute(rp, logic));
-        }
-        [HttpPost]
         public IHttpActionResult ExamineCreditApplication(SetCreditApplicationExaminedRt pCreditApplicationExaminedRt) {
             var checkResult = CheckRequestValid();
             if (checkResult != null)
@@ -48,7 +34,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             var rp = new SetCreditApplicationRp();
             Func<SUNCRMApiResponseBase, SetCreditApplicationRp> logic = pRp => {
                 SetCreditApplicationRp response = (SetCreditApplicationRp)pRp;
-                response = _creditApplicationService.ExamineCreditApplication(pCreditApplicationExaminedRt.RowID, pCreditApplicationExaminedRt.ExaminedBy, (char)pCreditApplicationExaminedRt.RecStatus, pCreditApplicationExaminedRt.AppliedAmt, pCreditApplicationExaminedRt.ExaminedReason);
+                response = _creditApplicationService.ExamineCreditApplication(pCreditApplicationExaminedRt.RowID, pCreditApplicationExaminedRt.ExaminedBy, (char)pCreditApplicationExaminedRt.RecStatus, pCreditApplicationExaminedRt.ExaminedReason);
                 return response;
             };
             return Json(Execute(rp, logic));

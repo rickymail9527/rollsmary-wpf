@@ -145,25 +145,6 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-                #region 截息現況列表 OP#36775,借貸截息列表
-                //借貸截息現況列表
-                case "RMARKERCUTPENALTYLSTRPT":
-                    _rpt = new ExRptMarkerCutPenaltyLstReport(__valCollect);
-                    break;
-                //營運截息現況列表
-                case "ROPSPECMARKERCUTPENALTYLSTRPT":
-                    _rpt = new ExRptSpecialMarkerCutPenaltyLstReport(__valCollect, "Y");
-                    break;
-                //海外截息現況列表
-                case "RFORSPECMARKERCUTPENALTYLSTRPT":
-                    _rpt = new ExRptSpecialMarkerCutPenaltyLstReport(__valCollect, "F");
-                    break;
-                //綜合截息現況列表
-                case "RCOMMARKERCUTPENALTYLSTRPT":
-                    _rpt = new ExRptComMarkerCutPenaltyLstReport(__valCollect);
-                    break;
-                #endregion
-
                 //2020-01-17 OP#36164,拆息明細現況報表
                 #region 拆息明細現況報表(RSPLITIOUPENALTYSTATUS)
                 // 轉碼系統->罰息現況報表->拆息明細現況報表     
@@ -1621,12 +1602,6 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-                #region MD戶口資料完善報表
-                case "MDAGENTDETAILINFO": //MD戶口資料完善報表
-                    _rpt = new ExRptMDAgentDetailInfo(__valCollect);
-                    break;
-                #endregion
-
 
                 #region VIP飯局/約會/應酬報表
                 case "VIPCONTACTTRANRPT":
@@ -1682,12 +1657,8 @@ namespace RollsMary.Data.Infos {
                 case "RCUSTBLACKLISTTRANLOGRPT":
                     _rpt = new ExRptBlackListTranLog(__valCollect);
                     break;
-                //2020-02-19 OP#36299 FEATURE 黑名單管理優化 黑名單報表
-                case "rBlackListReport":
-                    _rpt = new ExRptBlackListReport(__valCollect);
-                    break;
                 #endregion
-
+				
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

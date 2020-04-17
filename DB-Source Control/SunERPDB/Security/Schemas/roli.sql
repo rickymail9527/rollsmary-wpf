@@ -1,3 +1,0 @@
-CREATE SCHEMA [roli]
-AUTHORIZATION [dbo]
-GO

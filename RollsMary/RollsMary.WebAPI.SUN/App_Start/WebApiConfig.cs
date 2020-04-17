@@ -44,13 +44,7 @@ namespace RollsMary.WebAPI.SUN {
               defaults: new { action = RouteParameter.Optional }
           );
 
-            config.Routes.MapHttpRoute(
-                      name: "ApiSUNHR",
-                      routeTemplate: "{controller}/{namespace}/{action}/",
-                      defaults: new { action = RouteParameter.Optional }
-           );
-
-            config.Services.Replace(typeof(IHttpControllerSelector), new NamespaceHttpControllerSelector(config));
+           config.Services.Replace(typeof(IHttpControllerSelector), new NamespaceHttpControllerSelector(config));
         }
     }
 }

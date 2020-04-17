@@ -9,7 +9,6 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
-using System.Web.Http.ModelBinding;
 using System.Xml.Linq;
 using System.Xml.Serialization;
 
@@ -71,7 +70,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
                 {
                     wCode = 101,
                     wSuccess = false,
-                    wMessage = string.Join("\n\r",  ModelState.Values.Select(err => String.Concat(err.Errors.Where(e => !string.IsNullOrEmpty(e.ErrorMessage)).Select(e => e.ErrorMessage + " "))))
+                    wMessage = string.Join("\n\r", ModelState.Values.Select(err => String.Concat(err.Errors.Select(e => e.ErrorMessage + " "))))
                 };
                 return Json(rp);
             }

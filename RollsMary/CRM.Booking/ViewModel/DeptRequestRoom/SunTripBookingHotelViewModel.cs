@@ -1,22 +1,31 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Model;
+using CRM.Booking.Service;
+using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
-    public sealed class SunTripBookingHotelViewModel : DeptRoomBase {
+    public class SunTripBookingHotelViewModel : MvvmObserver {
         // Save Action Comes from RoomResponseViewModel
         private Func<RoomResponseModel, Task<bool>> SaveDeptRespRoom { get; }
+
+        private readonly IBookingRepository __repositoty = new BookingRepository();
+
         // Response
-        public RoomResponseModel DeptRespRoomResult { get; }
+        private RoomResponseModel __deptRespRoomResult;
+        public RoomResponseModel DeptRespRoomResult {
+            get { return __deptRespRoomResult; }
+            set { this.SetValue(ref __deptRespRoomResult, value); }
+        }
 
         private Option __selectedBookingHotel;
         public Option SelectedBookingHotel {
@@ -24,8 +33,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             set { this.SetValue(ref __selectedBookingHotel, value); }
         }
 
-        public ReadOnlyCollection<Option> __bookingHotelLst;
-        public ReadOnlyCollection<Option> BookingHotelLst {
+        public ReadOnlyObservableCollection<Option> __bookingHotelLst;
+        public ReadOnlyObservableCollection<Option> BookingHotelLst {
             get { return __bookingHotelLst; }
             private set { this.SetValue(ref __bookingHotelLst, value); }
         }
@@ -38,7 +47,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public async void OnLoaded(object sender, RoutedEventArgs e) {
             this.IsBusy = true;
 
-            await this.LoadBookingHotelOfSunTrip();
+            await this.LoadData();
 
             this.IsBusy = false;
         }
@@ -71,33 +80,37 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         #region Load Data
-        private async Task LoadBookingHotelOfSunTrip() {
-            var _rp = default(GetBookingHotelOfSunTripRp);
+        private async Task LoadData() {
+            var _rp = await Task.Run(() => this.LoadBookingHotelOfSunTrip());
+
+            this.LoadBookingHotelOfSunTripCallback(_rp);
+        }
+
+        private GetBookingHotelOfSunTripRp LoadBookingHotelOfSunTrip() {
+            var _rt = new GetBookingHotelOfSunTripRt {
+                bIp = LoginInfo.wCurrentIp
+            };
 
             try {
-                var _rt = new GetBookingHotelOfSunTripRt {
-                    bIp = LoginInfo.wCurrentIp
-                };
-
-                _rp = await Task.Run(() => Repository.GetBookingHotelOfSunTrip(_rt));
+                return this.__repositoty.GetBookingHotelOfSunTrip(_rt);
             } catch (Exception e) {
-                _rp = new GetBookingHotelOfSunTripRp { msg = e.Message };
-            } finally {
-                this.LoadBookingHotelOfSunTripCallback(_rp);
+                return new GetBookingHotelOfSunTripRp { msg = e.Message };
             }
         }
 
         private void LoadBookingHotelOfSunTripCallback(GetBookingHotelOfSunTripRp _rp) {
             if (_rp?.msg == "OK") {
-                var _lst = new List<Option>();
+                var _lst = new ObservableCollection<Option>();
 
                 if (this.DeptRespRoomResult != null) {
                     _lst.Add(new Option { Key = this.DeptRespRoomResult.HotelBookingRid.ToString(), KeyID = this.DeptRespRoomResult.HotelBookingRid, Title = this.DeptRespRoomResult.HotelRefNo });
                 }
 
-                _lst.AddRange(_rp.wLst?.OrderByDescending(item => item.wRefNo).Select(item => new Option { Key = item.wBookingRid.ToString(), KeyID = item.wBookingRid, Title = item.wRefNo }));
+                if (_rp.wLst?.Length > 0) {
+                    _lst.AddRange(_rp.wLst.OrderByDescending(item => item.wRefNo).Select(item => new Option { Key = item.wBookingRid.ToString(), KeyID = item.wBookingRid, Title = item.wRefNo }));
+                }
 
-                this.BookingHotelLst = new ReadOnlyCollection<Option>(_lst);
+                this.BookingHotelLst = new ReadOnlyObservableCollection<Option>(_lst);
 
                 this.SelectedBookingHotel = this.BookingHotelLst.FirstOrDefault();
             } else {

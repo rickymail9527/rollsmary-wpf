@@ -42,6 +42,6 @@ namespace RollsMary.Base.Model {
 
         public bool pIsShowAddCommand { get; set; }
         public bool pIsShowDelCommand { get; set; }
-        public bool pIsSUNERPDB { get; set; }
+
     }
 }

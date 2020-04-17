@@ -17,7 +17,6 @@ using System.Xml.Linq;
 using AcsFabric.Data.Helper;
 using System.Runtime.Serialization.Formatters.Binary;
 using RollsMary.Share.Global.Constants;
-
 //test
 namespace RollsMary.UnitTest {
     public static class Func {
@@ -743,7 +742,7 @@ namespace RollsMary.UnitTest {
         }
 
         public static TestResultDtlModel AddToTestResult(object pRtnList, string pGUIDForTestBatchNo, Stopwatch pSw, int pTestCaseSeqNo, TestCaseModel pTestCase, string pRtnMsg, bool pIsError,
-                                                            Type pResultModel, List<TestResultDtlModel> pTestResultList) {
+                                                            Type pResultModel = null, List<TestResultDtlModel> pTestResultList = null) {
 
             /* Checking 
                 => wType = 'UNIT' Or wType = 'UNITCP'  
@@ -872,17 +871,14 @@ namespace RollsMary.UnitTest {
 
                             // for testing (capture the result for review the accurate of input)
                             string _captureReturnList = "Y";
-                            string _jsonStr = "";
                             if (pRtnList != null && _captureReturnList == "Y") {
-                                try {
-                                    /*
-                                        1. pRtnList is IList and ((IList)pRtnList).Count > 0
-                                        2. pRtnList.GetType().FullName.Contains("System.Collections.Generic.Dictionary")
-                                        3. pRtnList is not List, it class model eg. RollsMary.WebAPI.BTM.Models.GetAgentInfoByQRRp
-                                    */
+                                if ((pRtnList is IList) && ((IList)pRtnList).Count > 0) {
                                     _returnData = JsonConvert.SerializeObject(pRtnList);
                                     _returnData = _returnData.Substring(0, (_returnData.Length > 50 ? 50 : _returnData.Length));
-                                } catch {
+                                } else if (pRtnList.GetType().FullName.Contains("System.Collections.Generic.Dictionary")) {
+                                    _returnData = JsonConvert.SerializeObject(pRtnList);
+                                    _returnData = _returnData.Substring(0, (_returnData.Length > 50 ? 50 : _returnData.Length));
+                                } else {
                                     _returnData = "None";
                                 }
                             }
@@ -1203,6 +1199,5 @@ namespace RollsMary.UnitTest {
             }
             //return rtnStatus;
         }
-             
     }
 }

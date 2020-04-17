@@ -5307,9 +5307,6 @@ namespace RollsMary.Master.MasterService {
         private System.Nullable<short> wNotForRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wPitTelField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRollingSeqField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5659,19 +5656,6 @@ namespace RollsMary.Master.MasterService {
                 if ((this.wNotForRollingField.Equals(value) != true)) {
                     this.wNotForRollingField = value;
                     this.RaisePropertyChanged("wNotForRolling");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wPitTel {
-            get {
-                return this.wPitTelField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wPitTelField, value) != true)) {
-                    this.wPitTelField = value;
-                    this.RaisePropertyChanged("wPitTel");
                 }
             }
         }
@@ -15698,9 +15682,6 @@ namespace RollsMary.Master.MasterService {
         private System.Nullable<short> wNotForRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wPitTelField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16053,19 +16034,6 @@ namespace RollsMary.Master.MasterService {
                 if ((this.wNotForRollingField.Equals(value) != true)) {
                     this.wNotForRollingField = value;
                     this.RaisePropertyChanged("wNotForRolling");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wPitTel {
-            get {
-                return this.wPitTelField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wPitTelField, value) != true)) {
-                    this.wPitTelField = value;
-                    this.RaisePropertyChanged("wPitTel");
                 }
             }
         }

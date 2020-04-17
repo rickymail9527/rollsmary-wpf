@@ -33,7 +33,7 @@
             </Menu.Style>
             <Menu.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <WrapPanel HorizontalAlignment="Left" />
+                    <DockPanel HorizontalAlignment="Left" />
                 </ItemsPanelTemplate>
             </Menu.ItemsPanel>
             <Menu.Resources>

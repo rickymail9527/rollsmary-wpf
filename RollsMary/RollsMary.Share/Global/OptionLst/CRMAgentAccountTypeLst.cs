@@ -45,21 +45,21 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstAll.Add(new Option() { Key = "S01", Title = Lang.global_txtAgentAccountType_S01, Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#ffffff")) });
             __lstAll.Add(new Option() { Key = "S02", Title = Lang.global_txtAgentAccountType_S02, Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#ffffff")) });
 
-            __lstAllColor.Add(new Option() { Key = "N01", Title = "#C2DEFF", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")), wDescr = "#000000" });
-            __lstAllColor.Add(new Option() { Key = "G01", Title = "#A84BFF", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")), wDescr = "#000000" });
-            __lstAllColor.Add(new Option() { Key = "G02", Title = "#FFE798", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")), wDescr = "#000000" });
-            __lstAllColor.Add(new Option() { Key = "G03", Title = "#FFC500", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")), wDescr = "#000000" });
-            __lstAllColor.Add(new Option() { Key = "G04", Title = "#EEEEEE", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")), wDescr = "#000000" });
-            __lstAllColor.Add(new Option() { Key = "G05", Title = "#B2B2B2", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")), wDescr = "#000000" });
-            __lstAllColor.Add(new Option() { Key = "G06", Title = "#000000", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#ffffff")), wDescr = "#FFFFFF" });
+            __lstAllColor.Add(new Option() { Key = "N01", Title = "#C2DEFF", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __lstAllColor.Add(new Option() { Key = "G01", Title = "#A84BFF", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __lstAllColor.Add(new Option() { Key = "G02", Title = "#FFE798", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __lstAllColor.Add(new Option() { Key = "G03", Title = "#FFC500", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __lstAllColor.Add(new Option() { Key = "G04", Title = "#EEEEEE", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __lstAllColor.Add(new Option() { Key = "G05", Title = "#B2B2B2", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __lstAllColor.Add(new Option() { Key = "G06", Title = "#000000", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#ffffff")) });
 
-            __lstAllColor.Add(new Option() { Key = "A01", Title = "#FF0000", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")), wDescr = "#000000" });
-            __lstAllColor.Add(new Option() { Key = "A02", Title = "#FFC500", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")), wDescr = "#000000" });
-            __lstAllColor.Add(new Option() { Key = "A03", Title = "#B2B2B2", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")), wDescr = "#000000" });
-            __lstAllColor.Add(new Option() { Key = "A04", Title = "#000000", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#ffffff")), wDescr = "#FFFFFF" });
+            __lstAllColor.Add(new Option() { Key = "A01", Title = "#FF0000", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __lstAllColor.Add(new Option() { Key = "A02", Title = "#FFC500", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __lstAllColor.Add(new Option() { Key = "A03", Title = "#B2B2B2", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#000000")) });
+            __lstAllColor.Add(new Option() { Key = "A04", Title = "#000000", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#ffffff")) });
 
-            __lstAllColor.Add(new Option() { Key = "S01", Title = "#004BA5", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#ffffff")), wDescr = "#FFFFFF" });
-            __lstAllColor.Add(new Option() { Key = "S02", Title = "#000000", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#ffffff")), wDescr = "#FFFFFF" });
+            __lstAllColor.Add(new Option() { Key = "S01", Title = "#004BA5", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#ffffff")) });
+            __lstAllColor.Add(new Option() { Key = "S02", Title = "#000000", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#ffffff")) });
 
 
             __lstAll.AddRange(__lst);

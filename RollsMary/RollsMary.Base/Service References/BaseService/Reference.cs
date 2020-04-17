@@ -72970,12 +72970,6 @@ namespace RollsMary.Base.BaseService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetDocumentByGuid", ReplyAction="http://tempuri.org/IBaseService/GetDocumentByGuidResponse")]
         System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetDocumentByGuidRp> GetDocumentByGuidAsync(RollsMary.Base.BaseService.GetDocumentByGuidRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetDocumentByGuidSUNERP", ReplyAction="http://tempuri.org/IBaseService/GetDocumentByGuidSUNERPResponse")]
-        RollsMary.Base.BaseService.GetDocumentByGuidRp GetDocumentByGuidSUNERP(RollsMary.Base.BaseService.GetDocumentByGuidRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetDocumentByGuidSUNERP", ReplyAction="http://tempuri.org/IBaseService/GetDocumentByGuidSUNERPResponse")]
-        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetDocumentByGuidRp> GetDocumentByGuidSUNERPAsync(RollsMary.Base.BaseService.GetDocumentByGuidRt pRt);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetMDAgentList_MDD_V2", ReplyAction="http://tempuri.org/IBaseService/GetMDAgentList_MDD_V2Response")]
         RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Rp GetMDAgentList_MDD_V2(RollsMary.Base.BaseService.GetMDAgentSearchRt pRt);
         
@@ -74082,14 +74076,6 @@ namespace RollsMary.Base.BaseService {
         
         public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetDocumentByGuidRp> GetDocumentByGuidAsync(RollsMary.Base.BaseService.GetDocumentByGuidRt pRt) {
             return base.Channel.GetDocumentByGuidAsync(pRt);
-        }
-        
-        public RollsMary.Base.BaseService.GetDocumentByGuidRp GetDocumentByGuidSUNERP(RollsMary.Base.BaseService.GetDocumentByGuidRt pRt) {
-            return base.Channel.GetDocumentByGuidSUNERP(pRt);
-        }
-        
-        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetDocumentByGuidRp> GetDocumentByGuidSUNERPAsync(RollsMary.Base.BaseService.GetDocumentByGuidRt pRt) {
-            return base.Channel.GetDocumentByGuidSUNERPAsync(pRt);
         }
         
         public RollsMary.Base.BaseService.GetMDAgentList_MDD_V2Rp GetMDAgentList_MDD_V2(RollsMary.Base.BaseService.GetMDAgentSearchRt pRt) {

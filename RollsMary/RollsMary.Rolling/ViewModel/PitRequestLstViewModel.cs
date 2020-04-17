@@ -158,19 +158,9 @@ namespace RollsMary.Rolling.ViewModel {
         public RelayCommand<object> Base_PopPageCommand {
             get {
                 if (__Base_PopPageCommand == null) {
-                    __Base_PopPageCommand = new RelayCommand<object>((param) => CreatePopup_AgentSummary_Normal(param));
+                    __Base_PopPageCommand = new RelayCommand<object>((param) => CreatePopup_AgentSummary(param));
                 }
                 return __Base_PopPageCommand;
-            }
-        }
-
-        private RelayCommand<object> __Base_PopPageCommand_WorkStart;
-        public RelayCommand<object> Base_PopPageCommand_WorkStart {
-            get {
-                if (__Base_PopPageCommand_WorkStart == null) {
-                    __Base_PopPageCommand_WorkStart = new RelayCommand<object>((param) => CreatePopup_AgentSummary_WorkStart(param));
-                }
-                return __Base_PopPageCommand_WorkStart;
             }
         }
 
@@ -810,6 +800,7 @@ namespace RollsMary.Rolling.ViewModel {
                     ShowMessage(DialogType.Error, Lang.msgErrorNotInitialFollower);
                 }
             } else {
+
                 // Core View
                 SetPitRequestCageActionRt _rt = (SetPitRequestCageActionRt)pParam.bData;
                 if (_rt.pRecStatus == "W") {
@@ -835,7 +826,7 @@ namespace RollsMary.Rolling.ViewModel {
             if (pFunctionCd == "POPUPPITREQUESTREMARK" && pRtnType == PopupResultType.Success) {
                 //LoadData();
                 Run_SearchCommand();
-            } else if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success && pFunctionCd != "IVR" && pFunctionCd != "AGENT_SUMMARY" && pFunctionCd != "AGENT_SUMMARY" && pFunctionCd != "ROLLCENTERDTL" && pFunctionCd != "BPLAY_DTL") {
+            } else if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success && pFunctionCd != "IVR" && pFunctionCd != "AGENT_SUMMARY") {
                 //LoadData();
                 Run_SearchCommand();
             } else if (pFunctionCd == "IVR" && pRtnType == PopupResultType.Success) {
@@ -861,12 +852,10 @@ namespace RollsMary.Rolling.ViewModel {
                 //LoadData();
                 Run_SearchCommand();
                 CancelIVR();
-
             } else if (pFunctionCd == "BPLAY_DTL") {
                 //LoadData();
                 Run_SearchCommand();
                 CancelIVR();
-
             } else if (pFunctionCd == "AGENT_SUMMARY" && pRtnType == PopupResultType.Success) {
                 var _list = PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.RowID == AccessToAgentSummaryRID);
                 foreach (var item in _list) {
@@ -908,19 +897,18 @@ namespace RollsMary.Rolling.ViewModel {
             if (pData != null) {
 
                 SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
-                GetPitRequestListResult _requestData = (GetPitRequestListResult)pData;
 
                 _rt.pCompNo = LoginInfo.wCompNo;
-                _rt.pRequestRID = _requestData.RowID ?? 0;
-                _rt.pResponseRemark = _requestData.ResponseRemark;
+                _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
+                _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
                 _rt.pAction = "I";
                 _rt.pSettleUUID = "";
-                _rt.pRecStatus = _requestData.RecStatus.ToString();
+                _rt.pRecStatus = ((GetPitRequestListResult)pData).RecStatus.ToString();
 
                 if (_rt.pRecStatus == "W") {
                     _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
                 } else {
-                    _rt.pUpdBy = _requestData.UpdBy ?? 0;
+                    _rt.pUpdBy = ((GetPitRequestListResult)pData).UpdBy ?? 0;
                 }
 
                 Check_ActionCodeProcess("UPDATE", new ModelBase() {
@@ -933,19 +921,18 @@ namespace RollsMary.Rolling.ViewModel {
         private void OnRemark(object pData) {
             if (pData != null) {
                 SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
-                GetPitRequestListResult _requestData = (GetPitRequestListResult)pData;
 
                 _rt.pCompNo = LoginInfo.wCompNo;
-                _rt.pRequestRID = _requestData.RowID ?? 0;
-                _rt.pResponseRemark = _requestData.ResponseRemark;
-                _rt.pAction = (_requestData.RecStatus ?? 'W').ToString();
-                _rt.pSettleUUID = _requestData.SettleUUID;
-                _rt.pTel = _requestData.CustTel;
-                _rt.pRecStatus = _requestData.RecStatus.ToString();
+                _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
+                _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
+                _rt.pAction = (((GetPitRequestListResult)pData).RecStatus ?? 'W').ToString();
+                _rt.pSettleUUID = ((GetPitRequestListResult)pData).SettleUUID;
+                _rt.pTel = ((GetPitRequestListResult)pData).CustTel;
+                _rt.pRecStatus = ((GetPitRequestListResult)pData).RecStatus.ToString();
                 if (_rt.pRecStatus == "W") {
                     _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
                 } else {
-                    _rt.pUpdBy = _requestData.UpdBy ?? 0;
+                    _rt.pUpdBy = ((GetPitRequestListResult)pData).UpdBy ?? 0;
                 }
 
                 CreatePopup(typeof(View.Popup.PopupRequestRemarkView), ViewModelCode.POPUPPITREQUESTREMARK, new ModelBase() { bData = _rt, }, true, ActionType.SAVE);
@@ -955,18 +942,17 @@ namespace RollsMary.Rolling.ViewModel {
         private void OnReject(object pData) {
             if (pData != null) {
                 SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
-                GetPitRequestListResult _requestData = (GetPitRequestListResult)pData;
 
                 _rt.pCompNo = LoginInfo.wCompNo;
-                _rt.pRequestRID = _requestData.RowID ?? 0;
-                _rt.pResponseRemark = _requestData.ResponseRemark;
+                _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
+                _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
                 _rt.pAction = "R";
                 _rt.pSettleUUID = "";
-                _rt.pRecStatus = _requestData.RecStatus.ToString();
+                _rt.pRecStatus = ((GetPitRequestListResult)pData).RecStatus.ToString();
                 if (_rt.pRecStatus == "W") {
                     _rt.pUpdBy = base.UpdateUserRid ?? 0;
                 } else {
-                    _rt.pUpdBy = _requestData.UpdBy ?? 0;
+                    _rt.pUpdBy = ((GetPitRequestListResult)pData).UpdBy ?? 0;
                 }
 
                 CreatePopup(typeof(View.Popup.PopupRequestRemarkView), ViewModelCode.POPUPPITREQUESTREMARK, new ModelBase() { bData = _rt }, true, ActionType.SAVE);
@@ -984,11 +970,11 @@ namespace RollsMary.Rolling.ViewModel {
                     SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
 
                     _rt.pCompNo = LoginInfo.wCompNo;
-                    _rt.pRequestRID = _pitReqData.RowID ?? 0;
-                    _rt.pResponseRemark = _pitReqData.ResponseRemark;
+                    _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
+                    _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
                     _rt.pAction = "I";
                     _rt.pSettleUUID = "";
-                    _rt.pRecStatus = _pitReqData.RecStatus.ToString();
+                    _rt.pRecStatus = ((GetPitRequestListResult)pData).RecStatus.ToString();
                     _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
                     Check_ActionCodeProcess("UPDATE", new ModelBase() {
                         bActionType = ActionType.UPDATE,
@@ -997,7 +983,7 @@ namespace RollsMary.Rolling.ViewModel {
                     LoadData();
 
                 } else {
-                    if (_pitReqData.IsAccessAgentSummary || !string.IsNullOrEmpty(_pitReqData.ATARefNo) || !string.IsNullOrEmpty(_pitReqData.BTARefNo)) {
+                    if (((GetPitRequestListResult)pData).IsAccessAgentSummary) {
                         Check_ActionCodeProcess("UPDATE", new ModelBase() {
                             bActionType = ActionType.INSERT,
                             bData = pData,
@@ -1017,23 +1003,25 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OnFinish(object pData) {
             if (pData != null) {
-                GetPitRequestListResult _pData = (GetPitRequestListResult)pData;
-                if ((_pData.ShowType == "A" && !string.IsNullOrEmpty(_pData.BTARefNo)) || (_pData.ShowType == "B" && !string.IsNullOrEmpty(_pData.ATARefNo))) {
-                    if (MessageBox.Show(Lang.msgCageShowTypeNotMatchRequested, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
-                        return;
-                    } else {
-                        CallAction_Finish(pData);
-                    }
-                } else if ((_pData.ShowType == "A" && !string.IsNullOrEmpty(_pData.ATARefNo)) || (_pData.ShowType == "B" && !string.IsNullOrEmpty(_pData.BTARefNo)) && _pData.RecStatus == 'I') {
-                    if (MessageBox.Show(Lang.msgCageRequestedAmtNotSameAsOutAmt, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
-                        return;
-                    } else {
-                        CallAction_Finish(pData);
-                    }
-
+                SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
+                _rt.pCompNo = LoginInfo.wCompNo;
+                _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
+                _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
+                _rt.pAction = "C";
+                _rt.pSettleUUID = "";
+                _rt.pRecStatus = ((GetPitRequestListResult)pData).RecStatus.ToString();
+                if (_rt.pRecStatus == "W") {
+                    _rt.pUpdBy = base.UpdateUserRid ?? 0;
                 } else {
-                    CallAction_Finish(pData);
+                    _rt.pUpdBy = ((GetPitRequestListResult)pData).UpdBy ?? 0;
                 }
+
+                Check_ActionCodeProcess("FINISH", new ModelBase() {
+                    bActionType = ActionType.UPDATE,
+                    bData = _rt
+                });
+
+                CancelIVR();
             }
         }
 
@@ -1066,21 +1054,25 @@ namespace RollsMary.Rolling.ViewModel {
 
 
         private void OnConfirmIVR(object pData) {
-            GetPitRequestListResult _requestData = (GetPitRequestListResult)pData;
-            if (_requestData.AUIOU == 'Y' && _requestData.AUSTORE == 'Y') {
-                ConfirmIVR(pData);
-            } else if (_requestData.AUIOU == 'Y' && _requestData.RollType == "IOU") {
-                ConfirmIVR(pData);
-            } else if (_requestData.AUSTORE == 'Y' && (_requestData.RollType == "CHIPB" || _requestData.RollType == "CHIPI")) {
-                ConfirmIVR(pData);
-            } else if (_requestData.RollType == "CHIPC" || _requestData.RollType == "CHIPNN" || _requestData.RollType == "CASH") {
-                ConfirmIVR(pData);
+            if (MessageBox.Show(Lang.msgIVRAccessRightNotMatchShowType, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+                return;
             } else {
-                if (MessageBox.Show(Lang.msgIVRAccessRightNotMatchShowType, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
-                    return;
+                Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                _symCrpt.Salt = Share.Resources.DbLang.wSalt;
+                string _privatekey = "BwIAAACkAABSU0EyAAQAAAEAAQCxdmy5umTFSiHetj1UKUnbGPS/1f2eymDmOrqgaqNV6LCBhoZQnT62sxCMKC8nwTxuKa+HdE+KOGEk5P7M/0ULlhVWHP02rdkkg2D/9zufrlzYukbCq4kKSEiJfpjSCNZnyWBYC4LDn0bxgfRtp6vx4WRqtCQi6fpkG3THvf/rreuoIMfIU8sGsBgy40H5NvnZgV0HpQ1KNE2zI+hyVYsED0mPaCHWofab1i1yXPa5SUet5GH5uUqXR7qr9f7YJsPTd/SBjSjyELq0h7FXVcHnEK6ECmFiMpLvrmO1W91ZTSOMyb0uncqtR83JE4ZQlDKqcpSqadUT6RhUFq07kSbk6XfyX3i5lpLkNJnZJPJoCYaRtY9KRqJogMGRPXYPP43dFyF/m7KwPfdgfhGSHgnlfpA/JUJ0aFH5xCJU/adZwVUyYryj0AV8BT7Oj9p2dCdipNyHCAWa8QWM/tPW43ThEqhYlnBhzgCMuZdvNdmSmfcKTbAzOkkpUDw82WQtoKPM7hfOPwhr4p/dnH6m4rLFQM83+o+xI4Oj6u7i35k0c214DjJyKrrDrYLm3BtEOYWEzZ/s684AQbGlS5E0oVNH9RYbj+NKAL0pYgvmg5ysReqq4XA8HqH/drpBkTeVEDKm1j9w4Y8N9rfKTUKWPjlhmp+a/wxo3n0PvUYlTcGc/n05q/nxZjnQ2XL3uXFXoW8baOCwuLTgHtesrEE8oGOcb2lNm6KPVeSCi0/GUxgH0YXpuxH5bsPRUnepCfGov5s=";
+                string _IVRPassword_PARTIAL = "";
+                if (string.IsNullOrEmpty(((GetPitRequestListResult)pData).IVRPwd)) {
+                    _IVRPassword_PARTIAL = "";
                 } else {
-                    ConfirmIVR(pData);
+                    _IVRPassword_PARTIAL = Share.Helper.API_Cryptography.Decrypt(_privatekey, ((GetPitRequestListResult)pData).IVRPwd);
+
                 }
+                SysInfo.IVR = new IVRModel();
+                SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
+                SysInfo.IVR.wAgentCodeIn = ((GetPitRequestListResult)pData).AgentCodeIn;
+                SysInfo.IVR.wCheckAgentCodeIn = ((GetPitRequestListResult)pData).AuthAgentCodeIn;
+                SysInfo.IVR.wIVRpw = _symCrpt.Encrypt(_IVRPassword_PARTIAL);
+                SysInfo.IVR.wAgentCode_Display = ((GetPitRequestListResult)pData).AuthAgentCodeInDisplay;
             }
 
         }
@@ -1225,12 +1217,8 @@ namespace RollsMary.Rolling.ViewModel {
             SysInfo.IVR.wIVRpw = "";
             SysInfo.IVR.wAgentCode_Display = "";
         }
-        private void CreatePopup_AgentSummary_Normal(object pData) {
-            PitTicketItemModel_Normal _record = pData as PitTicketItemModel_Normal;
-            CreatePopup_AgentSummary(_record.AgentCodeIn);
-        }
 
-        private void CreatePopup_AgentSummary_WorkStart(object pData) {
+        private void CreatePopup_AgentSummary(object pData) {
             PitTicketItemModel_WorkStart _record = pData as PitTicketItemModel_WorkStart;
             AccessToAgentSummaryRID = _record.RowID;
             bool _RtnResult = true;
@@ -1279,53 +1267,6 @@ namespace RollsMary.Rolling.ViewModel {
             });
         }
 
-        private void CallAction_Finish(object pData) {
-            SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
-            GetPitRequestListResult _requestData = (GetPitRequestListResult)pData;
-            _rt.pCompNo = LoginInfo.wCompNo;
-            _rt.pRequestRID = _requestData.RowID ?? 0;
-            _rt.pResponseRemark = _requestData.ResponseRemark;
-            _rt.pAction = "C";
-            _rt.pSettleUUID = "";
-            _rt.pRecStatus = _requestData.RecStatus.ToString();
-            if (_rt.pRecStatus == "W") {
-                _rt.pUpdBy = base.UpdateUserRid ?? 0;
-            } else {
-                _rt.pUpdBy = _requestData.UpdBy ?? 0;
-            }
-
-            Check_ActionCodeProcess("FINISH", new ModelBase() {
-                bActionType = ActionType.UPDATE,
-                bData = _rt
-            });
-
-            CancelIVR();
-        }
-
-        private void ConfirmIVR(object pData) {
-            GetPitRequestListResult _requestData = (GetPitRequestListResult)pData;
-            Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
-            _symCrpt.Salt = Share.Resources.DbLang.wSalt;
-            string _privatekey = "BwIAAACkAABSU0EyAAQAAAEAAQCxdmy5umTFSiHetj1UKUnbGPS/1f2eymDmOrqgaqNV6LCBhoZQnT62sxCMKC8nwTxuKa+HdE+KOGEk5P7M/0ULlhVWHP02rdkkg2D/9zufrlzYukbCq4kKSEiJfpjSCNZnyWBYC4LDn0bxgfRtp6vx4WRqtCQi6fpkG3THvf/rreuoIMfIU8sGsBgy40H5NvnZgV0HpQ1KNE2zI+hyVYsED0mPaCHWofab1i1yXPa5SUet5GH5uUqXR7qr9f7YJsPTd/SBjSjyELq0h7FXVcHnEK6ECmFiMpLvrmO1W91ZTSOMyb0uncqtR83JE4ZQlDKqcpSqadUT6RhUFq07kSbk6XfyX3i5lpLkNJnZJPJoCYaRtY9KRqJogMGRPXYPP43dFyF/m7KwPfdgfhGSHgnlfpA/JUJ0aFH5xCJU/adZwVUyYryj0AV8BT7Oj9p2dCdipNyHCAWa8QWM/tPW43ThEqhYlnBhzgCMuZdvNdmSmfcKTbAzOkkpUDw82WQtoKPM7hfOPwhr4p/dnH6m4rLFQM83+o+xI4Oj6u7i35k0c214DjJyKrrDrYLm3BtEOYWEzZ/s684AQbGlS5E0oVNH9RYbj+NKAL0pYgvmg5ysReqq4XA8HqH/drpBkTeVEDKm1j9w4Y8N9rfKTUKWPjlhmp+a/wxo3n0PvUYlTcGc/n05q/nxZjnQ2XL3uXFXoW8baOCwuLTgHtesrEE8oGOcb2lNm6KPVeSCi0/GUxgH0YXpuxH5bsPRUnepCfGov5s=";
-            string _IVRPassword_PARTIAL = "";
-            if (string.IsNullOrEmpty(_requestData.IVRPwd)) {
-                _IVRPassword_PARTIAL = "";
-            } else {
-                _IVRPassword_PARTIAL = Share.Helper.API_Cryptography.Decrypt(_privatekey, _requestData.IVRPwd);
-
-            }
-            SysInfo.IVR = new IVRModel();
-            SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
-            SysInfo.IVR.wAgentCodeIn = _requestData.AgentCodeIn;
-            SysInfo.IVR.wCheckAgentCodeIn = _requestData.AuthAgentCodeIn;
-            SysInfo.IVR.wIVRpw = _symCrpt.Encrypt(_IVRPassword_PARTIAL);
-            SysInfo.IVR.wAgentCode_Display = _requestData.AuthAgentCodeInDisplay;
-            if (SysInfo.IVR.wAgentCodeIn == _requestData.AgentCodeIn) {
-                ShowMessage(DialogType.Information, Lang.msgConfirmIVRSuccessed);
-            }
-
-
-        }
         #endregion
     }
 

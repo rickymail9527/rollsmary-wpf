@@ -67,7 +67,7 @@ namespace RollsMary.Data.Infos.Report {
                     foreach (var _header in _tmplst.GroupBy(p => new { p.wCurrCode }).Select(g => g.First()).ToList()) {
                         _lst = _tmplst.Where(q => q.wCurrCode == _header.wCurrCode).ToList();
                         _lst = (from e in _lst
-                                orderby e.wRowID
+                                orderby e.wRowId
                                 select e).ToList();
                         if (_excelSheet + 1 != _excelSheetCount) {
                             __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_header.wCurrCode) ? "NIL" : _header.wCurrCode, __excel.Worksheets[_excelSheet]);
@@ -87,7 +87,7 @@ namespace RollsMary.Data.Infos.Report {
                             _rowId = startRow.ToString();
                             _ws.Cells["A" + _rowId].Value = item.wAgentCode_Display;
                             _ws.Cells["B" + _rowId].Value = item.wAgentName;
-                            _ws.Cells["C" + _rowId].Value = item.wLocaionName;
+                            _ws.Cells["C" + _rowId].Value = _info.GetMCompanyLocationCNameByLocationGrp(item.wLocationGrp);
                             _ws.Cells["D" + _rowId].Value = item.wCurrCode;
                             _ws.Cells["E" + _rowId].Value = item.wNormInterst;
                             _ws.Cells["F" + _rowId].Value = item.wNormInterst - item.wInterest;
@@ -121,7 +121,7 @@ namespace RollsMary.Data.Infos.Report {
                         _rowNum = startRow.ToString();
                         _ws.Cells["A" + _rowNum].Value = item.wAgentCode_Display;
                         _ws.Cells["B" + _rowNum].Value = item.wAgentName;
-                        _ws.Cells["C" + _rowNum].Value = item.wLocaionName;
+                        _ws.Cells["C" + _rowNum].Value = _info.GetMCompanyLocationCNameByLocationGrp(item.wLocationGrp);
                         _ws.Cells["D" + _rowNum].Value = item.wCurrCode;
                         _ws.Cells["E" + _rowNum].Value = item.wNormInterst;
                         _ws.Cells["F" + _rowNum].Value = item.wNormInterst - item.wInterest;

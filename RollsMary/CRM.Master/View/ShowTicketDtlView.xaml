@@ -16,7 +16,6 @@
         <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <Color x:Key="LowlightColor">#FF4D4D4D</Color>
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-
         <SolidColorBrush
             x:Key="LowlightBrush"
             Options:Freeze="True"
@@ -30,15 +29,6 @@
             <Setter Property="MinWidth" Value="100" />
             <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
             <Setter Property="Margin" Value="0,0,5,0" />
-        </Style>
-
-        <Style x:Key="ComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}">
-            <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsEnabled}" Value="False">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-            </Style.Triggers>
         </Style>
     </local:BaseCore.Resources>
     <DockPanel>
@@ -209,10 +199,9 @@
                                     Margin="5,0,0,0"
                                     VerticalAlignment="Top"
                                     DisplayMemberPath="Title"
-                                    ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
-                                    ItemsSource="{Binding TravelAgencyLst,Mode=OneWay}"
+                                    ItemsSource="{Binding TravelAgencyLst}"
                                     SelectedValue="{Binding ShowResultData.wSupplier, Mode=TwoWay}"
-                                    SelectedValuePath="Key" />                            
+                                    SelectedValuePath="Key" />
                             </StackPanel>
                         </StackPanel>
                         <!--  Updated By User Control  -->
