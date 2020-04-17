@@ -674,6 +674,11 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty("updBy")]
         public long pUpdBy { get; set; }
     }
+
+    public class GetMDAgentTeamListRt {
+        [JsonProperty("teamName")]
+        public string pTeamName { get; set; }
+    }
     #endregion
 
     #region Response Models
@@ -889,6 +894,11 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class SetMDAgentTypeApproveAgentTypeRp : SUNMDApiResponseBase {
         [JsonProperty(PropertyName = "result")]
         public SetMDAgentTypeApproveAgentTypeModel wResult { get; set; }
+    }
+
+    public class GetMDAgentTeamListRp : SUNMDApiResponseBase {
+        [JsonProperty("result")]
+        public List<GetMDAgentTeamListModel> wLst { get; set; }
     }
     #endregion
 
@@ -2530,6 +2540,23 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class SetMDAgentTypeApproveAgentTypeModel {
         [JsonProperty(PropertyName = "rowID")]
         public long RowID { get; set; }
+    }
+
+    public class GetMDAgentTeamListModel {
+        [JsonProperty(PropertyName = "teamName")]
+        public string TeamName { get; set; }
+
+        [JsonProperty(PropertyName = "recStatus")]
+        public char RecStatus { get; set; }
+
+        [JsonProperty(PropertyName = "deptCName")]
+        public string DeptCName { get; set; }
+
+        [JsonProperty(PropertyName = "deptCode")]
+        public string DeptCode { get; set; }
+
+        [JsonProperty(PropertyName = "groupID")]
+        public string GroupID { get; set; }
     }
     #endregion
 

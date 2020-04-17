@@ -2415,6 +2415,36 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        //4.5
+        [HttpPost]
+        public JsonResult<GetMDAgentTeamListRp> GetMDAgentTeamList([FromBody] GetMDAgentTeamListRt pRt) {
+            string _msg = "";
+            int _errCode = 0;
+            GetMDAgentTeamListRp _rp = new GetMDAgentTeamListRp();
+
+            try {
+                _rp.wLst = new List<GetMDAgentTeamListModel>();
+                List<SUNMD_GetMDAgentTeamListResult> _lst = new List<SUNMD_GetMDAgentTeamListResult>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
+                    _lst = _dc.SUNMD_GetMDAgentTeamList(pRt.pTeamName).ToList();
+                }
+                if (_lst.Any()) {
+                    _lst.ForEach(e => _rp.wLst.Add(e.CastWithPropertyNames<GetMDAgentTeamListModel>()));
+                }
+                _rp.wCode = _errCode;
+                _rp.wSuccess = true;
+                _rp.wMessage = _msg;
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
 
 
 
