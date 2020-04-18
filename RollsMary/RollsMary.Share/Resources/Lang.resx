@@ -33630,4 +33630,7 @@
   <data name="txtIsBilled" xml:space="preserve">
     <value>發單</value>
   </data>
+  <data name="typeSUNERP_FoodCategorySetting_Core" xml:space="preserve">
+    <value>點餐設定</value>
+  </data>
 </root>

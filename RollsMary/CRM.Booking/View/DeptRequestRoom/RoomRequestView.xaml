@@ -1790,7 +1790,7 @@
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
                                                     <!--  金額  -->
-                                                    <GridViewColumn Width="70">
+                                                    <GridViewColumn Width="60">
                                                         <GridViewColumnHeader HorizontalContentAlignment="Stretch">
                                                             <TextBlock Text="{x:Static lang:Lang.Amount}" TextAlignment="Center" />
                                                         </GridViewColumnHeader>
