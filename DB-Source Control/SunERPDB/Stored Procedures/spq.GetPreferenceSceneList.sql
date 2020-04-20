@@ -29,7 +29,7 @@ AS
 		;WITH cteSceneSettingNum AS (
 			SELECT ps.RowID AS PreferenceSceneRID,COUNT(1) AS PreferenceSettingNum 
 			FROM dbo.PreferenceScene ps
-			INNER JOIN dbo.PreferenceSceneDtl psd ON psd.PreferenceSceneRID=ps.RowID AND psd.RecStatus='A'
+			INNER JOIN dbo.PreferenceSceneDtl psd ON psd.PreferenceSceneRID=ps.RowID AND psd.RecStatus='A' AND ps.RecStatus='A'
 			GROUP BY ps.RowID
 		)		
 		SELECT 
@@ -55,7 +55,7 @@ AS
 			  left JOIN RollsMary.dbo.mUsr mu ON mu.RowID=ps.UpdBy
 			  left JOIN RollsMary.dbo.mUsr mu2 ON mu2.RowID=ps.CrtBy
 			  LEFT JOIN cteSceneSettingNum cte ON cte.PreferenceSceneRID=ps.RowID
-			  WHERE (ps.RowID=@pPreferenceSceneRID OR  ISNULL(@pPreferenceSceneRID,0)=0)
+			  WHERE (ps.RowID=@pPreferenceSceneRID OR  ISNULL(@pPreferenceSceneRID,0)=0) AND ps.RecStatus='A'
 			  ORDER BY   ps.CrtTimestamp	
 			  OFFSET  (@pPageNum - 1) * @pPageSize ROWS FETCH NEXT @pPageSize ROWS ONLY OPTION  ( RECOMPILE )
 	 
