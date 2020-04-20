@@ -144,24 +144,31 @@ namespace RollsMary.Operate.ViewModel {
 
         private async void SetData(GetOperateTranDtl_PLACEResult pData) {
             if (pData != null) {
-                SetProcessOperatingApprovalRt _rt = new SetProcessOperatingApprovalRt();
-                _rt.pOperateTranDtlRID = pData.RowID;
-                _rt.pStatusOperate = pData.wStatusOperate;
-                _rt.pSetStatusPlace = StatusPlace;// pData.wStatusPlace;
-                _rt.pRolling = pData.wLastSectionRolling ?? 0;
-                _rt.pWinLoss = pData.wLastSectionWinLoss ?? 0;
-                _rt.pUpdBy = base.UpdateUserRid ?? 0;
-                _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                try {
+                    IsBusy = true;
+                    SetProcessOperatingApprovalRt _rt = new SetProcessOperatingApprovalRt();
+                    _rt.pOperateTranDtlRID = pData.RowID;
+                    _rt.pStatusOperate = pData.wStatusOperate;
+                    _rt.pSetStatusPlace = StatusPlace;// pData.wStatusPlace;
+                    _rt.pRolling = pData.wLastSectionRolling ?? 0;
+                    _rt.pWinLoss = pData.wLastSectionWinLoss ?? 0;
+                    _rt.pUpdBy = base.UpdateUserRid ?? 0;
+                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
 
-                SetProcessOperatingApprovalRp _rtn = await __repository.SetProcessOperatingApproval(_rt);
-                if (_rtn.msg == "OK" && _rtn.wLst != null && _rtn.wLst.Length > 0 && _rtn.wLst.FirstOrDefault().RowID != 0) {
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    ProcessSMS(pData, _rtn.wLst.FirstOrDefault());
-                    // base.Run_CloseCommand();
-                    LoadData();
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                    SetProcessOperatingApprovalRp _rtn = await __repository.SetProcessOperatingApproval(_rt);
+                    if (_rtn.msg == "OK" && _rtn.wLst != null && _rtn.wLst.Length > 0 && _rtn.wLst.FirstOrDefault().RowID != 0) {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        ProcessSMS(pData, _rtn.wLst.FirstOrDefault());
+                        // base.Run_CloseCommand();
+                        LoadData();
+                    } else {
+                        
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                    }
+                } finally {
+                    IsBusy = false;
                 }
+                
             }
         }
 

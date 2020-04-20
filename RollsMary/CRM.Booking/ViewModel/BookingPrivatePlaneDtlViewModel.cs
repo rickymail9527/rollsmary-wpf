@@ -7,6 +7,7 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -717,8 +718,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (BookingPrivatePlaneResult.wTravelAgencyRid > 0) {
-                var _taLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(true);
-                SelectedTravelSupplier = _taLst.FirstOrDefault(item => item.Key == BookingPrivatePlaneResult.wTravelAgencyRid.ToString());
+                SelectedTravelSupplier = this.TravelAgencyLst?.FirstOrDefault(item => item.Key == BookingPrivatePlaneResult.wTravelAgencyRid.ToString());
             }
 
             if (BookingPrivatePlaneResult.wHotelRid > 0)
@@ -1173,7 +1173,7 @@ namespace CRM.Booking.ViewModel {
                         () => _flightTypeLst = Utils.GetLookupList("AIR_TICKET_TYPE"),
                         () => _cityLst = Utils.GetLookupList("CITY"),
                         () => _hotelLst = this.LoadHotel(),
-                        () => _travelAgencyLst = this.LoadTravelAgency(),
+                        () => _travelAgencyLst = TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(),
                         () => _airportLst = this.LoadAirport());
 
                 });
@@ -1202,12 +1202,8 @@ namespace CRM.Booking.ViewModel {
             return _hotelLst;
         }
 
-        private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(false);
-        }
-
         private ObservableCollection<Option> LoadAirport() {
-            return CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.AirportList.GetAirportLst(isIncludeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadYN() {
@@ -1518,7 +1514,7 @@ namespace CRM.Booking.ViewModel {
 
         private void SetPrivatePlaneRoute(GetPrivatePlaneRouteDtlLstResult[] list) {
             var _lst = new List<PrivatePlaneRouteModel>();
-            var _airportLst = CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(true);
+            var _airportLst = CRM.Share.Global.OptionLst.AirportList.GetAirportLst(true);
 
             foreach (var item in list) {
                 var _route = new PrivatePlaneRouteModel();

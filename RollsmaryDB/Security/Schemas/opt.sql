@@ -1,3 +1,0 @@
-CREATE SCHEMA [opt]
-AUTHORIZATION [RollsMaryUser]
-GO
