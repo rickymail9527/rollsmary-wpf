@@ -867,58 +867,6 @@
       <Column Name="RecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetCreditControlNotice_ByRowID" Method="SUN_GetCreditControlNotice_ByRowID">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="SUN_GetCreditControlNotice_ByRowIDResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="Notice" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="NoticeDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="ApprovalRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="ApprovalStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="ApprovalStatusTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="ApprovedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="ApprovedByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="CreditFollower" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="NoticeTitle" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="NoticeTitleCH" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="ApproverSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="SupervisorSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="SupervisorStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="PresidentSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUN_GetCreditFollowSnapshotAgentList" Method="SUN_GetCreditFollowSnapshotAgentList">
-    <Parameter Name="pRecDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pUsrID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="SUN_GetCreditFollowSnapshotAgentListResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(70)" CanBeNull="true" />
-      <Column Name="RecStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="TeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="RecDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="OverDueAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="FreezeAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="PenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="CreditFollowRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="CreditFollowCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CreditControlNoticeRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="RecCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUN_GetCreditControlDashboard" Method="SUN_GetCreditControlDashboard">
     <ElementType Name="SUN_GetCreditControlDashboardResult">
       <Column Name="RecType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
@@ -995,39 +943,6 @@
       <Column Name="RecCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetCreditControlNoticeAndApproverLst_ByRowID" Method="SUN_GetCreditControlNoticeAndApproverLst_ByRowID">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pUsrRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="SUN_GetCreditControlNoticeAndApproverLst_ByRowIDResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="Notice" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="NoticeDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="ApprovalRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="ApprovalStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="ApprovalStatusTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="ApprovedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="ApprovedByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="CreditFollower" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="NoticeTitle" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="NoticeTitleCH" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="ApproverSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="SupervisorSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="SupervisorStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="PresidentSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="ApproverLst" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetDocumentWithThumbnail" Method="SetDocumentWithThumbnail">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
@@ -1061,6 +976,25 @@
       <Column Name="KeyValue" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="NeedToBeFollowed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCreditControlContactPastSolution" Method="GetCreditControlContactPastSolution">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIsShowAll" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetCreditControlContactPastSolutionResult">
+      <Column Name="RowNum" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SolutionDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Solution" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="SolutionStatus" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="TargetRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TargetPenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="OverdueAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RealRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RealPenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="StartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="EndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Postpone" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SolutionStatusTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.SUN_GetCreditControlFollowReportByAgentCodeIn" Method="SUN_GetCreditControlFollowReportByAgentCodeIn">
@@ -1113,25 +1047,113 @@
       <Column Name="RealPenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="HaveSolution" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="PresidentAppointment" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="DirectCreditAccOverdueHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="DirectCreditAccAmountHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="DirectCreditAccDayPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DirectCreditAccPenaltyHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="DirectCreditAccRtnAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="DirectCreditAccFreezeAmtHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="IsDirectCreditAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetCreditControlContactPastSolution" Method="GetCreditControlContactPastSolution">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pIsShowAll" Type="System.Char" DbType="Char(1)" />
-    <ElementType Name="GetCreditControlContactPastSolutionResult">
-      <Column Name="RowNum" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="SolutionDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="Solution" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="SolutionStatus" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="TargetRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="TargetPenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="OverdueAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RealRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RealPenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="StartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="EndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="Postpone" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="SolutionStatusTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+  <Function Name="apiGet.SUN_GetCreditControlNotice_ByRowID" Method="SUN_GetCreditControlNotice_ByRowID">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUN_GetCreditControlNotice_ByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="Notice" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NoticeDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ApprovalRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="ApprovalStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="ApprovalStatusTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ApprovedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ApprovedByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="CreditFollower" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="NoticeTitle" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="NoticeTitleCH" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ApproverSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="SupervisorSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="SupervisorStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="PresidentSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="SmsText" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetCreditControlNoticeDocument_ByRowID" Method="SUN_GetCreditControlNoticeDocument_ByRowID">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUN_GetCreditControlNoticeDocument_ByRowIDResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentNameDisplay" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="AuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="DocumentData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+      <Column Name="DocumentType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="DocName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="DocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetCreditFollowSnapshotAgentList" Method="SUN_GetCreditFollowSnapshotAgentList">
+    <Parameter Name="pRecDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pUsrID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUN_GetCreditFollowSnapshotAgentListResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(70)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="TeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RecDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="OverDueAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="FreezeAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="PenaltyRtnAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="CreditFollowRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreditFollowCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreditControlNoticeRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="IsDirectCreditAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="RecCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetCreditControlNoticeAndApproverLst_ByRowID" Method="SUN_GetCreditControlNoticeAndApproverLst_ByRowID">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUsrRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUN_GetCreditControlNoticeAndApproverLst_ByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="Notice" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NoticeDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ApprovalRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="ApprovalStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="ApprovalStatusTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ApprovedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ApprovedByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="CreditFollower" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="NoticeTitle" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="NoticeTitleCH" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ApproverSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="SupervisorSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="SupervisorStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="PresidentSuggestion" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="SmsText" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="ApproverLst" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.SUN_GetCreditApplication" Method="SUN_GetCreditApplication">

@@ -6,44 +6,54 @@ namespace RollsMary.Data.TestsFlow.StepDefinitions {
     public class SMSSteps {
 
         private Data.FlowTests.SMSFlowTests _flowTest = null;
+        private bool _isPass = false;
 
-        [Given(@"get steps from feature Sms of processGrp '(.*)'")]
-        public void GivenGetStepsFromFeatureSmsOfProcessGrp(string p0) {
+        [Given(@"\[SMS] get steps from feature Sms of processGrp '(.*)'")]
+        public void GivenGetStepsFromFeatureSmsOfProcessGrp(string pProcessGrp) {
             _flowTest = new Data.FlowTests.SMSFlowTests();
             _flowTest.Setup();
-            bool pass = _flowTest.stepStart(p0, true);
-            Assert.IsTrue(pass, "stepStart: it is OK?");
+            _isPass = _flowTest.stepStart(pProcessGrp, true);
+            Assert.IsTrue(_isPass, "stepStart: it is OK?");
         }
 
-        [Given(@"do DataCompare of Sms")]
-        public void GivenDoDataCompareOfSms() {
-            bool pass = _flowTest.stepDataCompare();
-            Assert.IsTrue(pass, "stepDataCompare: it is OK?");
+        [Given(@"\[SMS] lock agent \(step (.*), (.*)\)")]
+        public void GivenDoSetAgentLockByDataOfStep(int pStep1, int pStep2) {
+
+            if (_isPass) {
+                _isPass = _flowTest.stepSetAgentLock(pStep1);
+                Assert.IsTrue(_isPass, "stepSetAgentLock: it is OK : " + pStep1 + " ?");
+            }
+
+            if (_isPass) {
+                _isPass = _flowTest.stepSetAgentLock(pStep2);
+                Assert.IsTrue(_isPass, "stepSetAgentLock: it is OK : " + pStep2 + " ?");
+            }
         }
 
-        [Given(@"do SetTestFlowTranDel of Sms")]
-        public void GivenDoSetTestFlowTranDelOfSms() {
-            bool pass = _flowTest.stepFinish();
-            Assert.IsTrue(pass, "stepFinish: it is OK?");
-        }
-
-        [Given(@"do SetAgentLock by data of step (.*)")]
-        public void GivenDoSetAgentLockByDataOfStep(int p0) {
-            bool pass = _flowTest.stepSetAgentLock(p0);
-            Assert.IsTrue(pass, "stepSetAgentLock: it is OK : " + p0 + " ?");
-        }
-
-        [Given(@"do SetTransferCentre")]
+        [Given(@"\[SMS] agent loan marker and send sms")]
         public void GivenDoSetTransferCentre() {
-            bool pass = _flowTest.stepSetTransferCentre();
-            Assert.IsTrue(pass, "stepSetTransferCentre: it is OK?");
+            if (_isPass) {
+                _isPass = _flowTest.stepSetTransferCentre();
+                Assert.IsTrue(_isPass, "stepSetTransferCentre: it is OK?");
+            }
+
+            if (_isPass) {
+                _isPass = _flowTest.stepSetTransferSMS();
+                Assert.IsTrue(_isPass, "stepSetTransferSMS: it is OK?");
+            }
         }
 
-        [Given(@"do SetTransferSMS")]
-        public void GivenDoSetTransferSMS() {
-            bool pass = _flowTest.stepSetTransferSMS();
-            Assert.IsTrue(pass, "stepSetTransferSMS: it is OK?");
-        }
+        [Given(@"\[SMS] finish")]
+        public void GivenDoDataCompareOfSms() {
+            if (_isPass) {
+                _isPass = _flowTest.stepDataCompare();
+                Assert.IsTrue(_isPass, "stepDataCompare: it is OK?");
+            }
 
+            if (_isPass) {
+                _isPass = _flowTest.stepFinish();
+                Assert.IsTrue(_isPass, "stepFinish: it is OK?");
+            }
+        }
     }
 }

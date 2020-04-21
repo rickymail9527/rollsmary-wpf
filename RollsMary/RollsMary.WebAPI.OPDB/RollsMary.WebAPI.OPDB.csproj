@@ -75,6 +75,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config" />
+    <Content Include="DbConfigForAll.config" />
+    <Content Include="DbConfigForAllUAT.config" />
     <None Include="Properties\PublishProfiles\WebAPI.OPDB.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

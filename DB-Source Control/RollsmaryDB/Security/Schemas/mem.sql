@@ -1,0 +1,3 @@
+CREATE SCHEMA [mem]
+AUTHORIZATION [dbo]
+GO

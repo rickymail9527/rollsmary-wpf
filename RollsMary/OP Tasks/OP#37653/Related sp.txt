@@ -1,3 +1,5 @@
-[SUNERP].[apiSet].[SUN_SetCreditApplication]
 [SUNERP].[apiGet].[SUN_GetCreditApplication]
+[SUNERP].[apiSet].[SUN_SetCreditApplication]
 [SUNERP].[spa].[SetCreditApplicationChange]
+[RollsMary].[spa].[SetCreditTranPreset]
+[RollsMary].[spa].[SetAgentCreditInsert]
