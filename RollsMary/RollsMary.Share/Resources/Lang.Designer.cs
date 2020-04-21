@@ -1042,7 +1042,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 服務備註.
+        ///   Looks up a localized string similar to 客服備註.
         /// </summary>
         public static string action_SERVICEREMARK_type {
             get {
@@ -31495,7 +31495,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 服務備註：.
+        ///   Looks up a localized string similar to 客服備註：.
         /// </summary>
         public static string txtDeptRoomServiceRemark {
             get {
@@ -81623,6 +81623,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_CEFCREDITTEAM_CORE {
             get {
                 return ResourceManager.GetString("typeSUNERP_CEFCREDITTEAM_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 點餐設定.
+        /// </summary>
+        public static string typeSUNERP_FoodCategorySetting_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_FoodCategorySetting_Core", resourceCulture);
             }
         }
         
