@@ -1610,6 +1610,22 @@ namespace RollsMary.Wcf.Services {
         }
 
 
+        public GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt) {
+            GetAgentCNameRp _rp = new GetAgentCNameRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetAgentCName(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         #region SUN APPS
         public string SUNAPPS_GetQRCodeData(string pRt) {
             string _rp = string.Empty;
