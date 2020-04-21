@@ -218,6 +218,6 @@ namespace RollsMary.Rolling.Service {
         Task<GetAgentProfileConditionSetByAgentCodeInRp> GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt);
 
         Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
-
+        Task<GetBlackListInfoByMatchKeyRp> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt);
     }
 }

@@ -430,4 +430,37 @@
       <Column Name="MDFollower" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptBlackListByFilter" Method="GetRptBlackListByFilter">
+    <Parameter Name="pBlackListName" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pBlackListTransliterate" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pNationality" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pBeginBirthDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pEndBirthDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pIDTypeName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pIDNo" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pBlackListType" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pProhibitBeginDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pProhibitEndDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="GetRptBlackListByFilterResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="BlackListName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="BlackListTransliterate" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Nationality" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wCountryName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="BirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="IDTypeName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="IDNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="BlackListType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="BlackListCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ProhibitEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

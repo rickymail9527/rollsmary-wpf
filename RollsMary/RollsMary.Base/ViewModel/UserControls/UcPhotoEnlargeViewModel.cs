@@ -33,6 +33,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public override void Preload() {
             //wBytePhoto = (((UploadFileModel)ParamIn).wByteFile);
+            IsSUNERPDB = (((UploadFileModel)ParamIn).pIsSUNERPDB);
             wFilePath = (((UploadFileModel)ParamIn).wFile);
             wFileExtension = (((UploadFileModel)ParamIn).wFileExt);
             wDesc = (((UploadFileModel)ParamIn).wDesc);
@@ -334,6 +335,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     __SelectImageCommand = new RelayCommand<object>(OnSelectImageCommand);
                 }
                 return __SelectImageCommand;
+            }
+        }
+
+        public bool __IsSUNERPDB = false;
+        public bool IsSUNERPDB {
+            get { return __IsSUNERPDB; }
+            set {
+                Set(() => IsSUNERPDB, ref __IsSUNERPDB, value);
             }
         }
 
@@ -906,11 +915,20 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         private async void DisplayOrgSize(string pGuid, long pRowID) {
-            GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
-                pSizeType = 'O',
-                pGuid = pGuid
+            GetDocumentByGuidRp _PhotoRp;
+            if (IsSUNERPDB) {
+                _PhotoRp = await __repository.GetDocumentByGuidSUNERPAsync(new GetDocumentByGuidRt {
+                    pSizeType = 'O',
+                    pGuid = pGuid
 
-            });
+                });
+            } else {
+                _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+                    pSizeType = 'O',
+                    pGuid = pGuid
+
+                });
+            }
             if (_PhotoRp.wRecordCount > 0) {
 
                 RowID = pRowID;
@@ -947,7 +965,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 pByteFile = wBytePhoto,
                 bMainCompNo = LoginInfo.wCompMainNo
             };
-            _rtn = await __repository.SetDocumentAsync(rt);
+            if (IsSUNERPDB) {
+                _rtn = await __repository.SetDocumentSUNERPAsync(rt);
+            } else {
+                _rtn = await __repository.SetDocumentAsync(rt);
+            }
             if (_rtn.ErrCode == 0) {
                 ShowMessage(DialogType.Information, rt.bActionType.Equals('D') ? Lang.global_msgDelSuccess : Lang.global_msgSuccess);
                 Run_CloseCommand(PopupResultType.Success);

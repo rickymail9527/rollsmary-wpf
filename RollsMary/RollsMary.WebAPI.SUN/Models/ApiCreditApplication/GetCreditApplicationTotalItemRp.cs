@@ -19,6 +19,8 @@ namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication
         }
         [JsonIgnore]
         public char RecStatus { get; set; }
+        [JsonIgnore]
+        public bool IsOnlyApproverRole { get; set; }
         [JsonProperty("total")]
         public int Total { get; set; }
     }

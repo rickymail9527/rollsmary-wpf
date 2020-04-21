@@ -481,6 +481,12 @@
     <None Include="Service References\RollingService\RollingService11.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\RollingService\RollingService111.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService112.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\RollingService\RollingService12.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -539,6 +545,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetAgentProfileConditionSetByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetBlackListInfoByMatchKeyRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetBPlayTranDtlRp.datasource">

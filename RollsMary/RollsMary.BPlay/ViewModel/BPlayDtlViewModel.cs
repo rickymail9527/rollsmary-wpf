@@ -1122,7 +1122,7 @@ namespace RollsMary.BPlay.ViewModel {
                     BPlayTranDtlData.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
                     UcAgentVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
                     UcCustomerVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
-                    BPlayTranDtlData.wCapital = ((SUNAppQRCodeDtlModel)ParamIn.bData).amount * 10000;
+                    BPlayTranDtlData.wCapital = (((SUNAppQRCodeDtlModel)ParamIn.bData).amount ?? 0) * 10000;
 
                 }
 

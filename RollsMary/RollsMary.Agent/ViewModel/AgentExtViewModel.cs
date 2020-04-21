@@ -652,6 +652,8 @@ namespace RollsMary.Agent.ViewModel {
                     AgentDtlResult.wAgentType = AgentSummaryData.wAgentType;
                     //AgentDtlResult.wAccountType = AgentSummaryData.wAccountType;
                     AgentDtlResult.wNickName = AgentSummaryData.wNickName;
+                    //2020-04-14_10:52:11 查數易-->編輯資訊 Fix 更新戶口時，沒有傳經手人
+                    AgentDtlResult.wUpdBy = base.UpdateUserRid ?? 0;
                     AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
 
                     if (_usrSMSTelChangeList.Count() > 0) {

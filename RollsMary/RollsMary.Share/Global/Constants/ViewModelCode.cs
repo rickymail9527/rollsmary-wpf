@@ -56,6 +56,7 @@
         public const string UCAGENTAPPOINTDINNER = "UCAGENTAPPOINTDINNER";
         public const string POPUPIOUREJECT = "POPUPIOUREJECT";
         public const string POPUPMODIFYBENEFITS = "POPUPMODIFYBENEFITS";
+        public const string AGENTLOGCHANGEDTL = "AGENTLOGCHANGEDTL";
 
         //Place
         public const string PLACE = "PLACE";
@@ -1353,5 +1354,7 @@
         //SUNERP Program
         public const string SUNERP_PROGRAMMANAGEMENT = "SUNERP_PROGRAMMANAGEMENT";
         public const string SUNERP_PROGRAMSETTING = "SUNERP_PROGRAMSETTING";
+
+        public const string SUNERP_FOODCATEGORYSETTING = "SUNERP_FOODCATEGORYSETTING";
     }
 }

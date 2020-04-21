@@ -258,7 +258,7 @@
                                                                         Text="{Binding AgentCodeInDisplay}">
                                                                         <TextBlock.InputBindings>
                                                                             <MouseBinding
-                                                                                Command="{Binding Path=DataContext.Base_PopPageCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                Command="{Binding Path=DataContext.Base_PopPageCommand_WorkStart, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                 CommandParameter="{Binding}"
                                                                                 MouseAction="LeftClick" />
                                                                         </TextBlock.InputBindings>
@@ -495,8 +495,18 @@
                                                                                                 Command="{Binding Path=DataContext.FinishCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.global_txtComplete}"
-                                                                                                Style="{StaticResource ButtonStyle_Global}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                                                                                Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                        <Setter Property="IsEnabled" Value="True" />
+                                                                                                        <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding ATARefNoWithCardCode}" Value="">
+                                                                                                                <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>
+                                                                                            </Button>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -605,8 +615,9 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.ConfirmIVRCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtConfirmIVR}">
-                                                                                                <Button.Style>
+                                                                                                Content="{x:Static lang:Lang.txtConfirmIVR}"
+                                                                                                Style="{StaticResource ButtonStyle_Global}">
+                                                                                                <!--  <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
                                                                                                         <Style.Triggers>
@@ -624,7 +635,7 @@
                                                                                                             </DataTrigger>
                                                                                                         </Style.Triggers>
                                                                                                     </Style>
-                                                                                                </Button.Style>
+                                                                                                </Button.Style>-->
                                                                                             </Button>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
@@ -695,7 +706,7 @@
                                                                                                 Text="{Binding ToAgentCodeInDisplay}">
                                                                                                 <TextBlock.InputBindings>
                                                                                                     <MouseBinding
-                                                                                                        Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
+                                                                                                        Command="{Binding DataContext.Base_PopPageCommand_WorkStart, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                                                                                         CommandParameter="{Binding ToAgentCodeIn}"
                                                                                                         MouseAction="LeftClick" />
                                                                                                 </TextBlock.InputBindings>

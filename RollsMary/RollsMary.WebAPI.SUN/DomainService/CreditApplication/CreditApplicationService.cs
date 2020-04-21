@@ -13,10 +13,11 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
         }
         public List<GetCreditApplicationTotalItemRp> RetrieveCreditApplicationTotalByStatus(long pUserID, string pCreditType, CreditApplicationStatus? pRecStatusKey, string pKeywords) {
             var result = _creditApplicationRepository.RetrieveCreditApplicationTotalByStatus(pUserID, pCreditType, pRecStatusKey == null ? null : ((char)pRecStatusKey).ToString(), pKeywords);
-            result.AddRange(Share.Global.Constants.CreditApplication.VALID_STATUS_LIST
-                .Where(status => !result.Any(r => r.Key == status))
+
+            result.Item2.AddRange(Share.Global.Constants.CreditApplication.VALID_STATUS_LIST
+                .Where(status => !result.Item2.Any(r => r.Key == status) && (!result.Item1 || status != CreditApplicationStatus.REVIEWING))
                 .Select(status => new GetCreditApplicationTotalItemRp() { RecStatus = (char)status }));
-            return result;
+            return result.Item2;
         }
 
         public Tuple<int, List<GetCreditApplicationListItemRp>> RetrieveCreditApplicationListByStatus(long pUserID, string pCreditType, List<CreditApplicationStatus> pRecStatusKeys, string pKeywords, int pPage, int pPageSize) {

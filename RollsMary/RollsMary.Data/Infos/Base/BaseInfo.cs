@@ -2610,6 +2610,24 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public List<GetDocumentByGuidResult> GetDocumentByGuidSUNERP(GetDocumentByGuidRt pRt, ref string pMsg) {
+            List<GetDocumentByGuidResult> _rtnList = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerp)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetDocumentByGuid(pRt.pGuid, pRt.pSizeType).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetMDAgentList_MDD_V2Result> GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt, ref string pMsg) {
             List<GetMDAgentList_MDD_V2Result> _rtnLst = null;
             try {
@@ -3414,6 +3432,25 @@ namespace RollsMary.Data.Infos.Base {
                         if (_rtnLst2 != null && _rtnLst2.Count > 0)
                             _rtnLst = _rtnLst2.Select(s => s.CastWithPropertyNames<SetDocumentResult>()).ToList();
                     } else {
+                        _pXMLStr = Transform.ToXML<SetDocumentSUNERPModel>(pRt.pDocumentModel.Select(s => new SetDocumentSUNERPModel() {
+                            RowID = s.RowID,
+                            CompNo = s.wCompNo,
+                            CageCodeIn = s.wCageCodeIn,
+                            RefTable = s.wRefTable,
+                            RefRID = s.wRefRID,
+                            DocName = s.wDocName,
+                            DocExt = s.wDocExt,
+                            DocType = s.wType,
+                            Category = s.wCategory,
+                            DocDesc = s.wDesc,
+                            UpdBy = s.wUpdBy,
+                            UpdDt = s.wUpdDt,
+                            RecStatus = s.wStatus,
+                            SysRemark = s.wSysRemark,
+                            UUID = s.wGuid,
+                            SizeType = s.wSizeType
+                        }).ToList()).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
                         _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
                     }
 

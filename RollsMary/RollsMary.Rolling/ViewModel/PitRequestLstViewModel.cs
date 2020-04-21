@@ -158,9 +158,19 @@ namespace RollsMary.Rolling.ViewModel {
         public RelayCommand<object> Base_PopPageCommand {
             get {
                 if (__Base_PopPageCommand == null) {
-                    __Base_PopPageCommand = new RelayCommand<object>((param) => CreatePopup_AgentSummary(param));
+                    __Base_PopPageCommand = new RelayCommand<object>((param) => CreatePopup_AgentSummary_Normal(param));
                 }
                 return __Base_PopPageCommand;
+            }
+        }
+
+        private RelayCommand<object> __Base_PopPageCommand_WorkStart;
+        public RelayCommand<object> Base_PopPageCommand_WorkStart {
+            get {
+                if (__Base_PopPageCommand_WorkStart == null) {
+                    __Base_PopPageCommand_WorkStart = new RelayCommand<object>((param) => CreatePopup_AgentSummary_WorkStart(param));
+                }
+                return __Base_PopPageCommand_WorkStart;
             }
         }
 
@@ -898,18 +908,19 @@ namespace RollsMary.Rolling.ViewModel {
             if (pData != null) {
 
                 SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
+                GetPitRequestListResult _requestData = (GetPitRequestListResult)pData;
 
                 _rt.pCompNo = LoginInfo.wCompNo;
-                _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
-                _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
+                _rt.pRequestRID = _requestData.RowID ?? 0;
+                _rt.pResponseRemark = _requestData.ResponseRemark;
                 _rt.pAction = "I";
                 _rt.pSettleUUID = "";
-                _rt.pRecStatus = ((GetPitRequestListResult)pData).RecStatus.ToString();
+                _rt.pRecStatus = _requestData.RecStatus.ToString();
 
                 if (_rt.pRecStatus == "W") {
                     _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
                 } else {
-                    _rt.pUpdBy = ((GetPitRequestListResult)pData).UpdBy ?? 0;
+                    _rt.pUpdBy = _requestData.UpdBy ?? 0;
                 }
 
                 Check_ActionCodeProcess("UPDATE", new ModelBase() {
@@ -922,18 +933,19 @@ namespace RollsMary.Rolling.ViewModel {
         private void OnRemark(object pData) {
             if (pData != null) {
                 SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
+                GetPitRequestListResult _requestData = (GetPitRequestListResult)pData;
 
                 _rt.pCompNo = LoginInfo.wCompNo;
-                _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
-                _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
-                _rt.pAction = (((GetPitRequestListResult)pData).RecStatus ?? 'W').ToString();
-                _rt.pSettleUUID = ((GetPitRequestListResult)pData).SettleUUID;
-                _rt.pTel = ((GetPitRequestListResult)pData).CustTel;
-                _rt.pRecStatus = ((GetPitRequestListResult)pData).RecStatus.ToString();
+                _rt.pRequestRID = _requestData.RowID ?? 0;
+                _rt.pResponseRemark = _requestData.ResponseRemark;
+                _rt.pAction = (_requestData.RecStatus ?? 'W').ToString();
+                _rt.pSettleUUID = _requestData.SettleUUID;
+                _rt.pTel = _requestData.CustTel;
+                _rt.pRecStatus = _requestData.RecStatus.ToString();
                 if (_rt.pRecStatus == "W") {
                     _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
                 } else {
-                    _rt.pUpdBy = ((GetPitRequestListResult)pData).UpdBy ?? 0;
+                    _rt.pUpdBy = _requestData.UpdBy ?? 0;
                 }
 
                 CreatePopup(typeof(View.Popup.PopupRequestRemarkView), ViewModelCode.POPUPPITREQUESTREMARK, new ModelBase() { bData = _rt, }, true, ActionType.SAVE);
@@ -943,17 +955,18 @@ namespace RollsMary.Rolling.ViewModel {
         private void OnReject(object pData) {
             if (pData != null) {
                 SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
+                GetPitRequestListResult _requestData = (GetPitRequestListResult)pData;
 
                 _rt.pCompNo = LoginInfo.wCompNo;
-                _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
-                _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
+                _rt.pRequestRID = _requestData.RowID ?? 0;
+                _rt.pResponseRemark = _requestData.ResponseRemark;
                 _rt.pAction = "R";
                 _rt.pSettleUUID = "";
-                _rt.pRecStatus = ((GetPitRequestListResult)pData).RecStatus.ToString();
+                _rt.pRecStatus = _requestData.RecStatus.ToString();
                 if (_rt.pRecStatus == "W") {
                     _rt.pUpdBy = base.UpdateUserRid ?? 0;
                 } else {
-                    _rt.pUpdBy = ((GetPitRequestListResult)pData).UpdBy ?? 0;
+                    _rt.pUpdBy = _requestData.UpdBy ?? 0;
                 }
 
                 CreatePopup(typeof(View.Popup.PopupRequestRemarkView), ViewModelCode.POPUPPITREQUESTREMARK, new ModelBase() { bData = _rt }, true, ActionType.SAVE);
@@ -971,11 +984,11 @@ namespace RollsMary.Rolling.ViewModel {
                     SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
 
                     _rt.pCompNo = LoginInfo.wCompNo;
-                    _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
-                    _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
+                    _rt.pRequestRID = _pitReqData.RowID ?? 0;
+                    _rt.pResponseRemark = _pitReqData.ResponseRemark;
                     _rt.pAction = "I";
                     _rt.pSettleUUID = "";
-                    _rt.pRecStatus = ((GetPitRequestListResult)pData).RecStatus.ToString();
+                    _rt.pRecStatus = _pitReqData.RecStatus.ToString();
                     _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
                     Check_ActionCodeProcess("UPDATE", new ModelBase() {
                         bActionType = ActionType.UPDATE,
@@ -984,7 +997,7 @@ namespace RollsMary.Rolling.ViewModel {
                     LoadData();
 
                 } else {
-                    if (((GetPitRequestListResult)pData).IsAccessAgentSummary) {
+                    if (_pitReqData.IsAccessAgentSummary || !string.IsNullOrEmpty(_pitReqData.ATARefNo) || !string.IsNullOrEmpty(_pitReqData.BTARefNo)) {
                         Check_ActionCodeProcess("UPDATE", new ModelBase() {
                             bActionType = ActionType.INSERT,
                             bData = pData,
@@ -1212,8 +1225,12 @@ namespace RollsMary.Rolling.ViewModel {
             SysInfo.IVR.wIVRpw = "";
             SysInfo.IVR.wAgentCode_Display = "";
         }
+        private void CreatePopup_AgentSummary_Normal(object pData) {
+            PitTicketItemModel_Normal _record = pData as PitTicketItemModel_Normal;
+            CreatePopup_AgentSummary(_record.AgentCodeIn);
+        }
 
-        private void CreatePopup_AgentSummary(object pData) {
+        private void CreatePopup_AgentSummary_WorkStart(object pData) {
             PitTicketItemModel_WorkStart _record = pData as PitTicketItemModel_WorkStart;
             AccessToAgentSummaryRID = _record.RowID;
             bool _RtnResult = true;
@@ -1264,16 +1281,17 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void CallAction_Finish(object pData) {
             SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
+            GetPitRequestListResult _requestData = (GetPitRequestListResult)pData;
             _rt.pCompNo = LoginInfo.wCompNo;
-            _rt.pRequestRID = ((GetPitRequestListResult)pData).RowID ?? 0;
-            _rt.pResponseRemark = ((GetPitRequestListResult)pData).ResponseRemark;
+            _rt.pRequestRID = _requestData.RowID ?? 0;
+            _rt.pResponseRemark = _requestData.ResponseRemark;
             _rt.pAction = "C";
             _rt.pSettleUUID = "";
-            _rt.pRecStatus = ((GetPitRequestListResult)pData).RecStatus.ToString();
+            _rt.pRecStatus = _requestData.RecStatus.ToString();
             if (_rt.pRecStatus == "W") {
                 _rt.pUpdBy = base.UpdateUserRid ?? 0;
             } else {
-                _rt.pUpdBy = ((GetPitRequestListResult)pData).UpdBy ?? 0;
+                _rt.pUpdBy = _requestData.UpdBy ?? 0;
             }
 
             Check_ActionCodeProcess("FINISH", new ModelBase() {

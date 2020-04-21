@@ -1,36 +1,23 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.Model;
-using CRM.Booking.Service;
 using RollsMary.Share.CRM.Controls;
 using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Windows;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class CalendarViewModel : DeptRoomBase {
-        private bool __isInitial = true;
-        // 日曆權限，是否Load日曆數據
-        private bool __isCalendarVisible;
-        // 向哪個部門申請酒店房間
-        private string __deptCd;
-
-        private BackgroundWorker __bgWorker;
-        private readonly IBookingRepository __repository = new BookingRepository();
-
         #region PROPERTY
         // 日曆行程安排
         // Calendar_ItemsChanged事件中修改，ReadOnly
         private ReadOnlyObservableCollection<CalendarItem> __calendarDateLst;
-        public ReadOnlyObservableCollection<CalendarItem> CalendarDateLst => this.__calendarDateLst;
+        public ReadOnlyObservableCollection<CalendarItem> CalendarDateLst => __calendarDateLst;
 
         private DateTime __selectedYearMonth;
         public DateTime SelectedYearMonth {
@@ -38,173 +25,101 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             set { this.SetValue(ref __selectedYearMonth, value); }
         }
 
-        private DateTime __selectedDate;
+        private DateTime __selectedDate = DateTime.Today;
         public DateTime SelectedDate {
             get { return __selectedDate; }
             set { this.SetValue(ref __selectedDate, value); }
         }
 
-        private long __selectedEventRid;
-        public long SelectedEventRid {
-            get { return __selectedEventRid; }
-            set { this.SetValue(ref __selectedEventRid, value); }
-        }
+        public long SelectedEventRid { get; set; }
 
-        private Option __selectedRegion;
-        public Option SelectedRegigon {
-            get { return __selectedRegion; }
-            set { this.SetValue(ref __selectedRegion, value); }
-        }
+        public Option SelectedRegion { get; set; }
 
-        private Option __hotelType;
-        public Option SelectedHotelType {
-            get { return __hotelType; }
-            set { this.SetValue(ref __hotelType, value); }
-        }
+        public Option SelectedHotelType { get; set; }
 
         private Option __selectedHotel;
         public Option SelectedHotel {
             get { return __selectedHotel; }
-            private set { this.SetValue(ref __selectedHotel, value); }
+            set { this.SetValue(ref __selectedHotel, value); }
         }
 
         private Option __selectedRoom;
         public Option SelectedRoom {
             get { return __selectedRoom; }
-            private set { this.SetValue(ref __selectedRoom, value); }
+            set { this.SetValue(ref __selectedRoom, value); }
         }
         #endregion
 
-        #region OVERRIDE
-        public override void Cleanup() {
+        #region EVENTS
+        public void OnLoaded(object sender, RoutedEventArgs e) {
+
+        }
+
+        public void OnUnloaded(object sender, RoutedEventArgs e) {
             this.__calendarDateLst = null;
-            this.__bgWorker?.CancelAsync();
-
-            base.Cleanup();
         }
-        #endregion
 
         // Loaded Event會觸發一次ItemsChanged
         public void Calendar_ItemsChanged(ReadOnlyObservableCollection<CalendarItem> newCalendarDateLst) {
-            if (newCalendarDateLst == null) return;
+            if (newCalendarDateLst != null) {
+                newCalendarDateLst.Foreach(date => date.Schedule = new ScheduleModel());
 
-            this.__calendarDateLst = newCalendarDateLst;
-
-            this.CalendarDateLst.Foreach(item => item.Schedule = new ScheduleModel());
-
-            if (!this.__isInitial)
-                this.LoadData();
-        }
-
-        public void SetRequestDepartment(string pDeptCd, bool pIsCalendarVisible) {
-            this.__isCalendarVisible = pIsCalendarVisible;
-            if (this.SetValue(ref __deptCd, pDeptCd, false) && !this.__isInitial)
-                this.SelectedHotel = null;
-        }
-
-        public void SetRequestHotelRoom(Option pHotel, Option pRoomType) {
-            if (pHotel?.KeyID != this.SelectedHotel?.KeyID || pRoomType?.KeyID != this.SelectedRoom?.KeyID) {
-                this.SelectedHotel = pHotel;
-                this.SelectedRoom = pRoomType;
-                // 首次加載
-                this.LoadData();
+                this.SetValue(ref __calendarDateLst, newCalendarDateLst, this.IsLoaded && newCalendarDateLst.Count(date => date.Date == this.SelectedDate) == 1, nameof(CalendarDateLst));
             }
         }
+        #endregion
 
+        #region Load Data
         // SignalR
-        public void LoadData(DateTime[] dateLst) {
-            Application.Current.Dispatcher.Invoke(() => {
-                if (this.CalendarDateLst?.Count > 0 && dateLst?.Length > 0) {
-                    // 如果要更新的日期在當前Calendar中有顯示才Update
-                    if (this.CalendarDateLst.Any(item => dateLst.Any(date => date.Date == item.Date.Date)))
-                        this.LoadData(false);
-                }
-            });
+        // 如果要更新的日期在當前Calendar中有顯示才Update
+        public GetDeptRoomCalendarSummaryRt GetCalendarSummaryRt(DateTime[] dateLst) {
+            return this.CalendarDateLst?.Any(item => dateLst?.Any(date => date.Date == item.Date.Date) == true) == true ? this.GetCalendarSummaryRt() : null;
         }
 
-        // Calendar Changed
-        // Hotel Changed
-        // SinalR
-        // 整個界面刷新
-        // 保存更新
-        public void LoadData(bool pIsBusy = true) {
-            if (this.CalendarDateLst?.Count > 0) {
-                this.IsBusy = pIsBusy;
-
-                GetDeptRoomCalendarSummaryRp _roomSummaryRp = null;
-                GetDeptRoomEventLstRp _eventSummaryRp = null;
-
-                var _startDate = this.CalendarDateLst.First().Date;
-                var _endDate = this.CalendarDateLst.Last().Date;
+        public GetDeptRoomCalendarSummaryRt GetCalendarSummaryRt() {
+            return this.IsCalendarVisible && (!this.IsWeekCalendarVisible || this.SelectedCalendarView == "Calendar") && this.CalendarDateLst?.Count > 0 ? new Func<GetDeptRoomCalendarSummaryRt>(() => {
                 var _filterLst = new Dictionary<string, string> {
-                    { "pDeptCd", $"{this.__deptCd}" },
-                    { "pRegionCd", $"{this.SelectedRegigon?.Key}" },
+                    { "pDeptCd", $"{this.DeptCd}" },
+                    { "pRegionCd", $"{this.SelectedRegion?.Key}" },
                     { "pHotelType", $"{this.SelectedHotelType?.Key}" },
                     { "pHotelRid", $"{this.SelectedHotel?.KeyID}" },
                     { "pRoomRid", $"{this.SelectedRoom?.KeyID}"},
                     { "pEventRid", $"{this.SelectedEventRid}" },
-                    { "pStartDate", $"{_startDate.ToString("yyyy-MM-dd")}" },
-                    { "pEndDate", $"{_endDate.ToString("yyyy-MM-dd")}" }
+                    { "pStartDate", $"{this.CalendarDateLst.First().Date.ToString("yyyy-MM-dd")}" },
+                    { "pEndDate", $"{this.CalendarDateLst.Last().Date.ToString("yyyy-MM-dd")}" }
                 };
 
-                this.__bgWorker?.CancelAsync();
-                this.__bgWorker = BgWorker.DoWork(
-                    () => {
-                        Parallel.Invoke(
-                            () => _roomSummaryRp = this.__isCalendarVisible ? this.LoadCalendarSummary(_filterLst) : null,
-                            () => _eventSummaryRp = this.__isCalendarVisible ? DeptRoomEventLst.Get(false) : null
-                        );
-                    },
-                    () => {
-                        if (this.__isCalendarVisible)
-                            this.LoadCalendarSummaryCallback(_roomSummaryRp, _eventSummaryRp);
-
-                        this.__isInitial = false;
-                        this.IsBusy = false;
-                    },
-                    e => {
-                        this.IsBusy = false;
-
-                        ShowMessage(DialogType.Error, e.Message);
-                    });
-            }
+                return new GetDeptRoomCalendarSummaryRt {
+                    pTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
+                    pFilterXML = $"<Filter {string.Join(" ", _filterLst.Where(item => !string.IsNullOrWhiteSpace(item.Value)).Select(item => $"{item.Key}=\"{item.Value}\""))} />",
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+            })() : null;
         }
 
-        private GetDeptRoomCalendarSummaryRp LoadCalendarSummary(Dictionary<string, string> filterLst) {
-            var _rt = new GetDeptRoomCalendarSummaryRt {
-                pTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
-                pFilterXML = $"<Filter {string.Join(" ", filterLst.Where(item => !string.IsNullOrWhiteSpace(item.Value)).Select(item => $"{item.Key}=\"{item.Value}\""))} />",
-                pLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
+        public void LoadCalendarSummaryCallback(GetDeptRoomCalendarSummaryRp _rp) {
+            var _eventLst = DeptRoomOptions.Get()?.Options?.wEventLst;
 
-            return this.__repository.GetDeptRoomCalendarSummary(_rt);
-        }
-
-        private void LoadCalendarSummaryCallback(GetDeptRoomCalendarSummaryRp _roomSummaryRp, GetDeptRoomEventLstRp _eventSummaryRp) {
-            var _roomSummaryLst = _roomSummaryRp?.wLst;
-            var _eventSummaryLst = _eventSummaryRp?.wLst;
-
-            this.CalendarDateLst.Foreach(item => {
-                var _schedule = item.Schedule as ScheduleModel;
+            this.CalendarDateLst?.Foreach(date => {
+                var _schedule = date.Schedule as ScheduleModel;
                 if (_schedule == null) {
                     _schedule = new ScheduleModel();
-                    item.Schedule = _schedule;
+                    date.Schedule = _schedule;
                 }
 
-                var _room = _roomSummaryLst?.FirstOrDefault(x => x.wDate == item.Date);
-                if (_room != null) {
-                    _schedule.AllotmentQty = _room.wAllotmentQty;
-                    _schedule.RequestQty = _room.wRequestQty;
-                    _schedule.CompletedQty = _room.wCompletedQty;
-                    _schedule.QueueQty = _room.wQueueQty;
-                    _schedule.NewRequestQty = _room.wNewRequestQty;
-                }
+                var _room = _rp?.wLst?.FirstOrDefault(item => item.wDate == date.Date);
+                _schedule.AllotmentQty = _room?.wAllotmentQty ?? 0;
+                _schedule.RequestQty = _room?.wRequestQty ?? 0;
+                _schedule.CompletedQty = _room?.wCompletedQty ?? 0;
+                _schedule.QueueQty = _room?.wQueueQty ?? 0;
+                _schedule.NewRequestQty = _room?.wNewRequestQty ?? 0;
 
                 _schedule.SpecialDayLst = new ObservableCollection<SpecialDayModel>();
-                var _lst = _eventSummaryLst?.Where(x => item.Date >= x.wStartDate.Date && item.Date <= x.wEndDate.Date);
-                _schedule.SpecialDayLst.AddRange(_lst?.Select(result => new SpecialDayModel { Date = item.Date, Title = result.wName, Color = result.wColorRGB }));
+                var _lst = _eventLst?.Where(item => date.Date >= item.wStartDate.Date && date.Date <= item.wEndDate.Date);
+                _schedule.SpecialDayLst.AddRange(_lst?.Select(item => new SpecialDayModel { Date = date.Date, Title = item.wName, Color = item.wColorRGB }));
             });
         }
+        #endregion
     }
 }

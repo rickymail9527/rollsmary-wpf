@@ -1548,7 +1548,7 @@ namespace RollsMary.Marker.ViewModel {
 
                 if (ParamIn.bData is SUNAppQRCodeDtlModel) {
                     UcAmountVM.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
-                    UcAmountVM.wAmount = ((SUNAppQRCodeDtlModel)ParamIn.bData).amount * 10000;
+                    UcAmountVM.wAmount = (((SUNAppQRCodeDtlModel)ParamIn.bData).amount ?? 0) * 10000;
                 }
 
                 __isFromIVRAction = false;

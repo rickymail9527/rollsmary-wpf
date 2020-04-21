@@ -214,6 +214,22 @@
                         </Grid>
                     </StackPanel>
                     <StackPanel Margin="5" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wPitTel}" />
+                        <Grid>
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" DataContext="{Binding CompanyResult}">
+                                    <ComboBox
+                                        MinWidth="100"
+                                        DisplayMemberPath="wCNameAndDialCode"
+                                        ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                        SelectedValue="{Binding wPitDialCode}"
+                                        SelectedValuePath="wDialCode" />
+                                    <TextBox MinWidth="140" Text="{Binding wPitTel_Display}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>                        
+                    </StackPanel>                                
+                    <StackPanel Margin="5" Orientation="Horizontal">
                         <StackPanel>
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSmsStaff}" />
                             <!--<TextBox Width="300" Text="{Binding wSmsStaff}"></TextBox>-->

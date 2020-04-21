@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace RollsMary.Share.CRM.Controls {
@@ -18,6 +19,7 @@ namespace RollsMary.Share.CRM.Controls {
         private Button __calendarModeButton;
         private ListBox __daysListBox;
         private ListBox __yearOrMothsListBox;
+        private bool __setSelectedDate; // 是否可以更新選中日期（當更新Items，唔可以update選中日期，此時默認選中第一個，會多次觸發不對應的選中日期）
 
         private ICommand __changeYearOrMonthCommand;
         public ICommand ChangeYearOrDecadeCommand {
@@ -88,7 +90,7 @@ namespace RollsMary.Share.CRM.Controls {
         public static readonly DependencyProperty SelectedItemProperty = DependencyProperty.Register("SelectedItem", typeof(CalendarItem), typeof(Calendar), new FrameworkPropertyMetadata((sender, e) => {
             var _calendar = sender as Calendar;
             var _newValue = e.NewValue as CalendarItem;
-            if (_calendar.IsLoaded && _newValue != null) {
+            if (_calendar.IsLoaded && _newValue != null && _calendar.__setSelectedDate) { // 更新Items，自動選中的第一個日期，唔可以update選中日期
                 _calendar.SelectedDate = _newValue.Date;
             }
         }));
@@ -175,6 +177,7 @@ namespace RollsMary.Share.CRM.Controls {
             }
 
             if (this.__daysListBox != null) {
+                this.__daysListBox.SetBinding(ListBox.SelectedItemProperty, new Binding(nameof(this.SelectedItem)) { Source = this });
                 this.__daysListBox.SelectionChanged -= DaysListBox_SelectionChanged;
                 this.__daysListBox.SelectionChanged += DaysListBox_SelectionChanged;
 
@@ -271,8 +274,10 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         private void UpdateMonth(DateTime yearMonth) {
-            if (this.__daysListBox != null)
+            if (this.__daysListBox != null) {
                 this.__daysListBox.SelectionChanged -= DaysListBox_SelectionChanged;
+                this.__daysListBox.SelectedItem = null; // 解除綁定
+            }
 
             var dateTimes = new DateTime[42];
             var dt = new DateTime(yearMonth.Year, yearMonth.Month, 1);
@@ -292,11 +297,16 @@ namespace RollsMary.Share.CRM.Controls {
             var _items = new ReadOnlyObservableCollection<CalendarItem>(new ObservableCollection<CalendarItem>(dateTimes.Select(date => new CalendarItem(yearMonth, date.Date))));
             var _selectedItem = _items.FirstOrDefault(item => item.Date == this.SelectedDate) ?? (_items.FirstOrDefault(item => item.Date == DateTime.Now.Date && item.Date.Month == yearMonth.Month) ?? _items.FirstOrDefault(item => item.Date.Day == 1));
 
-            this.SelectedItem = _selectedItem;
+            this.__setSelectedDate = false; // 禁止update選中日期
             this.SetValue(ItemsProperty, _items);
+            this.__setSelectedDate = true;
+            this.SelectedItem = _selectedItem; // 選中日期
+            this.SelectedDate = _selectedItem.Date; // 此句一定要加（如果Update Items默認選中的第一項為_selectedItem，唔會update到選中日期）
 
-            if (this.__daysListBox != null)
+            if (this.__daysListBox != null) {
+                this.__daysListBox.SetBinding(ListBox.SelectedItemProperty, new Binding(nameof(this.SelectedItem)) { Source = this, Mode = BindingMode.TwoWay }); // 綁定選中日期
                 this.__daysListBox.SelectionChanged += DaysListBox_SelectionChanged;
+            }
         }
 
         #region 內部類
