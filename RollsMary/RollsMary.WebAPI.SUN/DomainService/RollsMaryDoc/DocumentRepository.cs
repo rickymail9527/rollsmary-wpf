@@ -21,7 +21,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc
             Func<SUNCRMDataContext, Tuple<int, List<GetDocumentByCategoryTypeRp>>> logic =
                 dc =>
                 {
-                    var recordCount = dc.GetDocumentTotalByCategoryAndTypes(pRefRID, pCategory, pTypeList).Select(r => r.Total ?? 0).FirstOrDefault();
+                    var recordCount = dc.GetDocumentTotalByCategoryAndTypes(pRefRID, pCategory, pTypeList, 'O').Select(r => r.Total ?? 0).FirstOrDefault();
                     var result = _autoMapper.Mapper.Map<IEnumerable<GetDocumentByCategoryAndTypesResult>, IEnumerable<GetDocumentByCategoryTypeRp>>(dc.GetDocumentByCategoryAndTypes(pRefRID, pCategory, pTypeList, pPageSize, pPage)).ToList();
                     return new Tuple<int, List<GetDocumentByCategoryTypeRp>>(recordCount, result);
                 };
