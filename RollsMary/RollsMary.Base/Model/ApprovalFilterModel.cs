@@ -10,7 +10,6 @@ namespace RollsMary.Base.Model {
         public string createdDateMin { get; set; }
         public string createdDateMax { get; set; }
         public string appliedReason { get; set; }
-        public List<string> states { get; set; }
         public List<string> recStatusKeys { get; set; }
         public string actionType { get; set; }
     }
