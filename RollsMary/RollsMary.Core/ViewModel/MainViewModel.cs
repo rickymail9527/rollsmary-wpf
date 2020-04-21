@@ -5031,7 +5031,6 @@ namespace RollsMary.Core.ViewModel {
         private void OnCreditApplicationCommand() {
             ApprovalFilterModel _filter = new ApprovalFilterModel {
                 recStatusKeys = new List<string> { CreditApplicationStatus.APPROVED.ToString() },
-                states = new List<string> { "UNCOMPLETED" },
                 actionType = "NOTIFICATION"
             };
             CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.ApprovalCefView", ViewModelCode.SUNERP_APPROVAL, new ModelBase() { bData = _filter }, ActionType.NOTIFICATION);
