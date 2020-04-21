@@ -80,7 +80,7 @@ namespace RollsMary.Data.Infos.Report {
 
                     foreach (var item in _allLst) {
                         // Settle
-                        _ws.Cells["A" + _startRowNum].Value = (item.PitDate == null) ? "" : item.PitDate.Value.ToString(ConstantString.STR_DATEMINUTE); 
+                        _ws.Cells["A" + _startRowNum].Value = (item.PitDate == null) ? "" : item.PitDate.Value.ToString(ConstantString.STR_DATE); 
                         _ws.Cells["B" + _startRowNum].Value = (item.CheckInDT == null) ? "" : item.CheckInDT.Value.ToString(ConstantString.STR_DATEMINUTE);
                         _ws.Cells["C" + _startRowNum].Value = (item.CheckOutDT == null) ? "" : item.CheckOutDT.Value.ToString(ConstantString.STR_DATEMINUTE);
                         _ws.Cells["D" + _startRowNum].Value = (item.CrtTimestamp == null) ? "" : item.CrtTimestamp.Value.ToString(ConstantString.STR_DATEMINUTE);
