@@ -17,9 +17,10 @@ CREATE PROCEDURE [spq].[GetSMSPitTranTrip]
 )
 AS
 
---DECLARE @pRowID AS BIGINT = 70000000149097,
---        @pUUID AS VARCHAR(30) = '20200108182244787_7000_PIT',
---        @pTripRid AS BIGINT;
+--DECLARE @pRowID AS BIGINT = 27000000075627,
+--        @pUUID AS VARCHAR(30) = '20200413135011750_2700_PIT',
+--        @pTripRid AS BIGINT,
+--		@pSkipSPCall BIT = 0;
 
 BEGIN
     SET NOCOUNT ON;
@@ -1278,8 +1279,8 @@ BEGIN
                vwrt.wCurrCode,
                vwrt.wChipCode,
                vwrt.wTranNo,
-               vwrt.wCageCodeIn,
-			   scwlt.RowID AS PitTranRID
+               vwrt.wCageCodeIn
+			   --scwlt.RowID AS PitTranRID
         FROM #sCustWinLossTran               AS scwlt
         INNER JOIN Rollsmary.arch.vwRollTran AS vwrt WITH (NOLOCK)
             ON scwlt.RollTranNo = vwrt.wTranNo
@@ -1296,8 +1297,8 @@ BEGIN
                ert.wCurrCode,
                ert.wChipCode,
                ert.wTranNo,
-               ert.wCageCodeIn,
-			   scwlt.RowID AS PitTranRID
+               ert.wCageCodeIn
+			   --scwlt.RowID AS PitTranRID
         FROM #sCustWinLossTran             AS scwlt
         INNER JOIN Rollsmary.dbo.eRollTran AS ert WITH (NOLOCK)
             ON scwlt.RollTranNo = ert.wTranNo
@@ -1326,8 +1327,8 @@ BEGIN
         INNER JOIN #sCustWinLossTran AS scwlt
             ON scwlt.RollTranNo = art.wTranNo
     )
-	SELECT @sIsGrpFirst  = MAX(IIF(r.PitTranRID = @pRowID, r.wIsGrpFirst, 'N')),
-		   @sIsCageFirst = MAX(IIF(r.PitTranRID = @pRowID, r.wIsCageFirst, 'N')),
+	SELECT @sIsGrpFirst  = MAX(IIF(pt.RowID = @pRowID, r.wIsGrpFirst, 'N')),
+		   @sIsCageFirst = MAX(IIF(pt.RowID = @pRowID, r.wIsCageFirst, 'N')),
 		   @sRolling     = SUM(   CASE
 									  WHEN @sRolling <> 0 THEN @sRolling
 									  ELSE crtd.wRolling * ISNULL(ccp.wFxRate, 1) * sacl.wFxRate
@@ -1338,12 +1339,14 @@ BEGIN
 		ON sacl.wCurrCode = r.wCurrCode
 	LEFT JOIN cteRollTranDtl                    AS crtd
 		ON crtd.wTranNo = r.wTranNo
+	LEFT JOIN dbo.PitTran AS pt
+		ON pt.RollTranNo = r.wTranNo AND pt.RowID = @pRowID
 	LEFT JOIN RollsMary.dbo.mChipCurrencyPeriod AS ccp
 		ON r.wCurrCode = ccp.wToCurrCode
 		   AND r.wChipCode = ccp.wChipCode
 		   AND ccp.wCageCodeIn = r.wCageCodeIn;
 
-    --SELECT * FROM @sLastTripCustWinLossTran AS sltcwlt;
+	--SELECT * FROM @sLastTripCustWinLossTran AS sltcwlt;
 
     -- 上個Trip 本金, 上下數
     WITH ctePitTranRoll AS
