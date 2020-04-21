@@ -57,6 +57,7 @@ namespace RollsMary.Marker.ViewModel {
                     LoadCreditTran(ParamIn.bAgentCodeIn, "HKD");
                     //LoadCreditTran
                 } else if (ParamIn.bFunctionCd == ViewModelCode.CREDITDTL || ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL) {
+                    __IsAgentSummary = true;
                     __ApplicationRefRID = long.Parse(ParamIn.bRefNo);
                     __prevCurrCode = ParamIn.bCurrCode;
                     LoadCreditTran(ParamIn.bAgentCodeIn, __prevCurrCode);
