@@ -1099,7 +1099,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             pRequestID = _rp.wRequestID,
                                             pLicense_Key = _rp.license_key,
                                             pTransferModel_FM = _fromData,
-                                            pTransferModel_TO = _toData
+                                            pTransferModel_TO = _toData,
+                                            pTransferModel_Preview = _requestData.SUN_SetTransferCentre_Preview
                                         }, ref __errNo, ref __errMsg);
 
                                         _transferCentreModel = _transferCentreResultLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTransferCentreModel>()).ToList();
@@ -3844,5 +3845,93 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             }
             return _rp;
         }
+
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public SUN_GetAllowTransferLocationRp SUN_GetAllowTransferLocation(SUN_GetAllowTransferLocationRt pRt) {
+            string _rtnMsg = string.Empty;
+            SUN_GetAllowTransferLocationRp _rtn = new SUN_GetAllowTransferLocationRp();
+            try {
+                List<SUN_GetAllowTransferLocationResult> _rs = _webApiInfo.SUN_GetAllowTransferLocation(pRt.wAgentCodeIn, pRt.wCurrCode, ref _rtnMsg);
+                _rtn.wMsg = _rtnMsg;
+                if (_rtnMsg != "OK") {
+                    _rtn.wMsgNo = 999;
+                } else {
+                    _rtn.wMsgNo = 0;
+                    _rtn.wLst = _rs;
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public SUN_GetTransferPreviewRp SUN_GetTransferPreview(SetRequest pRt) {
+            string _rtnMsg = string.Empty;
+            int? _rtnCode = 0;
+            SUN_GetTransferPreviewRp _rtn = new SUN_GetTransferPreviewRp();
+            try {
+
+                SUN_SetTransferCentreRt _rt = new SUN_SetTransferCentreRt();
+
+                string _SunAppsUpdateBy;
+                _SunAppsUpdateBy = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "SUNAPP_USER_RID" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
+
+                if (string.IsNullOrEmpty(_SunAppsUpdateBy)) {
+                    _SunAppsUpdateBy = "100000001";
+                }
+
+
+                List<SUNAppTransferModel> _fromData = new List<SUNAppTransferModel>();
+                List<SUNAppTransferModel> _toData = new List<SUNAppTransferModel>();
+
+                foreach (var item in pRt.SUN_SetTransferCentre_Data) {
+
+
+                    _fromData.Add(new SUNAppTransferModel() {
+                        wAgentCodeIn = item.wAgentCodeIn,
+                        wAgentCodeIn_Auth = item.wAgentCodeIn_auth,
+                        wCName = item.wCName,
+                        wCName_Auth = string.IsNullOrEmpty(item.wCName_auth) ? item.wCName : item.wCName_auth,
+                        wAmount = item.wAmount,
+                        wCurrCode = item.wCurrCode,
+                        wUpdBy = long.Parse(_SunAppsUpdateBy),
+                        wAuthby = long.Parse(_SunAppsUpdateBy),
+                    });
+
+                    foreach (var Subitem in item.Sub_Data) {
+
+                        _toData.Add(new SUNAppTransferModel() {
+                            wAgentCodeIn = Subitem.wAgentCodeIn,
+                            wCName = Subitem.wCName,
+                            wAmount = Subitem.wAmount,
+                            wCurrCode = Subitem.wCurrCode,
+                            wLocation = Subitem.wLocation
+                        });
+
+                    }
+                }
+
+
+                List<SUN_GetTransferPreviewResult> _rs = _webApiInfo.SUN_GetTransferPreview(new SUN_SetTransferCentreRt() {
+                    pLicense_Key = pRt.license_key,
+                    pTransferModel_FM = _fromData,
+                    pTransferModel_TO = _toData
+                }, ref _rtnCode, ref _rtnMsg);
+
+                _rtn.wMsg = _rtnMsg;
+                if (_rtnCode == 0) {
+                    _rtn.wLst = _rs;
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
     }
 }
