@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Input;
-using System.Windows.Interactivity;
-using GalaSoft.MvvmLight.Command;
+﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marker.MarkerService;
@@ -16,6 +9,13 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Interactivity;
 
 namespace RollsMary.Marker.ViewModel {
     public class CreditDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -56,8 +56,7 @@ namespace RollsMary.Marker.ViewModel {
                     __prevCurrCode = "HKD";
                     LoadCreditTran(ParamIn.bAgentCodeIn, "HKD");
                     //LoadCreditTran
-                }
-                if (ParamIn.bFunctionCd == ViewModelCode.CREDITDTL || ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL) {
+                } else if (ParamIn.bFunctionCd == ViewModelCode.CREDITDTL || ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL) {
                     __ApplicationRefRID = long.Parse(ParamIn.bRefNo);
                     __prevCurrCode = ParamIn.bCurrCode;
                     LoadCreditTran(ParamIn.bAgentCodeIn, __prevCurrCode);
@@ -240,7 +239,7 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
-        private bool __isCreditCapitalAmtEnabled;
+        private bool __isCreditCapitalAmtEnabled = true;
         public bool IsCreditCapitalAmtEnabled {
             get { return __isCreditCapitalAmtEnabled; }
             set {
@@ -325,16 +324,6 @@ namespace RollsMary.Marker.ViewModel {
                     __RefreshCreditTranCommand = new RelayCommand(() => LoadCreditTranTmp(UcAgentCodeVM.wAgentCodeIn, wCurrCode));
                 }
                 return __RefreshCreditTranCommand;
-            }
-        }
-
-        private ICommand __RefreshCreditApplicationCommand;
-        public ICommand RefreshCreditApplicationCommand {
-            get {
-                if (__RefreshCreditApplicationCommand == null) {
-                    __RefreshCreditApplicationCommand = new RelayCommand(() => LoadApprovedCreditApplications(UcAgentCodeVM.wAgentCodeIn));
-                }
-                return __RefreshCreditApplicationCommand;
             }
         }
         #endregion
