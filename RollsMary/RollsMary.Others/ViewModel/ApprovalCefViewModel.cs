@@ -1,14 +1,14 @@
-﻿using System;
-using System.Linq;
-using System.Windows;
-using System.Windows.Forms.Integration;
-using CefSharp;
+﻿using CefSharp;
 using RollsMary.Base.Model;
 using RollsMary.Others.Helper;
 using RollsMary.Others.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Linq;
+using System.Windows;
+using System.Windows.Forms.Integration;
 
 namespace RollsMary.Others.ViewModel {
 
