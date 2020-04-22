@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-ALTER PROCEDURE [spq].[GetRptMembership] (
+CREATE PROCEDURE [spq].[GetRptMembership] (
     /*	
 	  2019-10-11,OP#28419 (新會籍) 會籍部報表(report)
 	  2019-11-28 OP#34846,OP#32175, 取最後等級用新錶SUNERP.dbo.AgentAccType

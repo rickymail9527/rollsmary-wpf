@@ -5,7 +5,7 @@ GO
 /*
 	存碼細數報表
 */
-ALTER PROCEDURE [spq].[GetRptChipTranDtl]
+CREATE PROCEDURE [spq].[GetRptChipTranDtl]
 (
 	--exec [spq].[GetRptChipTranDtl] 0, '1000010180', '10/28/2014', '06/3/2016', 'B', '', '', 'N', '', 0, 'zh-TW','N','N'
 	--exec [spq].[GetRptChipTranDtl] 0, '1000048718', '01/01/2017', '04/21/2017', 'G', '', '', 'N', '', 0, 'zh-TW','N','N'
