@@ -26,6 +26,7 @@ namespace RollsMary.Share.WebAPI.Models {
 
         public decimal ResponseStatus { get; set; }
 
+        public string RequestHeader { get; set; }
         public string ResponseBody { get; set; }
 
         public long UserRID { get; set; }

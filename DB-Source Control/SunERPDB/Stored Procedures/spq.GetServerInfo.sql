@@ -1,0 +1,27 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spq].[GetServerInfo]
+	@pPassword		VARCHAR(20)
+
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	/*
+	DECLARE @sResult TABLE (
+		ServerName		NVARCHAR(200)
+	)
+	--*/
+
+	IF (@pPassword = '#123#') BEGIN
+		SELECT @@SERVERNAME AS ServerName
+	END 
+	ELSE
+	BEGIN
+		SELECT '' AS ServerName
+	END
+
+END
+GO

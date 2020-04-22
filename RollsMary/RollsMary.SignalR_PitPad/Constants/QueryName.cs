@@ -13,5 +13,7 @@
         public const string PokerAgentRollCapital = "PokerAgentRollCapital";
         public const string PokerTranAgentRoll = "PokerTranAgentRoll";
         public const string PokerReserve = "PokerReserve";
+        public const string PitTranRequest = "PitTranRequest";
+        public const string PitTranFoodOrder = "PitTranFoodOrder";
     }
 }

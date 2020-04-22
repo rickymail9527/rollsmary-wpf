@@ -284,15 +284,6 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			return ((ISingleResult<GetPokerTranAgentLstResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerTran")]
-		public ISingleResult<SetProcessPokerTranResult> SetProcessPokerTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPokerXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPlayerXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerXML, pPlayerXML, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
-			pErrMsg = ((string)(result.GetParameterValue(6)));
-			return ((ISingleResult<SetProcessPokerTranResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerTran_ByRowID")]
 		public ISingleResult<GetPokerTran_ByRowIDResult> GetPokerTran_ByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(Name="PokaiAppRID", DbType="VarChar(36)")] string pokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="PokerTranRid", DbType="BigInt")] System.Nullable<long> pokerTranRid)
 		{
@@ -344,15 +335,6 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			return ((ISingleResult<GetSysTableValue_ByItemCodeResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerTranAgent")]
-		public ISingleResult<SetProcessPokerTranAgentResult> SetProcessPokerTranAgent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(36)")] string pPokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pRecStage, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPokerTranAgentXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pChipAmtLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pLeaveAmtLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pContactLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerTranRID, pPokaiAppRID, pTableRID, pRecStage, pPokerTranAgentXML, pChipAmtLstXML, pLeaveAmtLstXML, pContactLstXML, pMainCompNo, pTestMode, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(10)));
-			pErrMsg = ((string)(result.GetParameterValue(11)));
-			return ((ISingleResult<SetProcessPokerTranAgentResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerOTPByPokerAgentRID")]
 		public ISingleResult<GetPokerOTPByPokerAgentRIDResult> GetPokerOTPByPokerAgentRID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerAgentRID)
 		{
@@ -360,20 +342,48 @@ namespace RollsMary.WebAPI.POKER.DataContext
 			return ((ISingleResult<GetPokerOTPByPokerAgentRIDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerOTP")]
-		public ISingleResult<SetProcessPokerOTPResult> SetProcessPokerOTP([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerAgentRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPassword, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessDeviceIdentityMapping")]
+		public ISingleResult<SetProcessDeviceIdentityMappingResult> SetProcessDeviceIdentityMapping([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerAgentRowID, pTel, pAction, pPassword, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
-			pErrMsg = ((string)(result.GetParameterValue(5)));
-			return ((ISingleResult<SetProcessPokerOTPResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pAction, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((ISingleResult<SetProcessDeviceIdentityMappingResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerLoginAccountLst")]
-		public ISingleResult<GetPokerLoginAccountLstResult> GetPokerLoginAccountLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pPassword)
+		public ISingleResult<GetPokerLoginAccountLstResult> GetPokerLoginAccountLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pPassword)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTel, pPassword);
 			return ((ISingleResult<GetPokerLoginAccountLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerTranAgent")]
+		public ISingleResult<SetProcessPokerTranAgentResult> SetProcessPokerTranAgent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(36)")] string pPokaiAppRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pNewTableRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pRecStage, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPokerTranAgentXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pChipAmtLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pLeaveAmtLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pContactLstXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerTranRID, pPokaiAppRID, pTableRID, pNewTableRID, pRecStage, pPokerTranAgentXML, pChipAmtLstXML, pLeaveAmtLstXML, pContactLstXML, pMainCompNo, pTestMode, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(11)));
+			pErrMsg = ((string)(result.GetParameterValue(12)));
+			return ((ISingleResult<SetProcessPokerTranAgentResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerTran")]
+		public ISingleResult<SetProcessPokerTranResult> SetProcessPokerTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPokerXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pPlayerXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pPokerTranRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerXML, pPlayerXML, pMainCompNo, pTestMode, pNonceToken, pErrCode, pErrMsg, pPokerTranRID);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			pPokerTranRID = ((System.Nullable<long>)(result.GetParameterValue(7)));
+			return ((ISingleResult<SetProcessPokerTranResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessPokerOTP")]
+		public ISingleResult<SetProcessPokerOTPResult> SetProcessPokerOTP([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerAgentRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPassword, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCaptcha, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerAgentRowID, pDialCode, pTel, pAction, pPassword, pCaptcha, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			pErrMsg = ((string)(result.GetParameterValue(7)));
+			return ((ISingleResult<SetProcessPokerOTPResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -5515,32 +5525,6 @@ namespace RollsMary.WebAPI.POKER.DataContext
 		}
 	}
 	
-	public partial class SetProcessPokerTranResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SetProcessPokerTranResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetPokerTran_ByRowIDResult
 	{
 		
@@ -7055,32 +7039,6 @@ namespace RollsMary.WebAPI.POKER.DataContext
 		}
 	}
 	
-	public partial class SetProcessPokerTranAgentResult
-	{
-		
-		private int _RowID;
-		
-		public SetProcessPokerTranAgentResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="Int NOT NULL")]
-		public int RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetPokerOTPByPokerAgentRIDResult
 	{
 		
@@ -7125,45 +7083,27 @@ namespace RollsMary.WebAPI.POKER.DataContext
 		}
 	}
 	
-	public partial class SetProcessPokerOTPResult
+	public partial class SetProcessDeviceIdentityMappingResult
 	{
 		
-		private long _RequestID;
+		private System.Nullable<long> _RowID;
 		
-		private System.Nullable<int> _OneTimePassword;
-		
-		public SetProcessPokerOTPResult()
+		public SetProcessDeviceIdentityMappingResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequestID", DbType="BigInt NOT NULL")]
-		public long RequestID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
 		{
 			get
 			{
-				return this._RequestID;
+				return this._RowID;
 			}
 			set
 			{
-				if ((this._RequestID != value))
+				if ((this._RowID != value))
 				{
-					this._RequestID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OneTimePassword", DbType="Int")]
-		public System.Nullable<int> OneTimePassword
-		{
-			get
-			{
-				return this._OneTimePassword;
-			}
-			set
-			{
-				if ((this._OneTimePassword != value))
-				{
-					this._OneTimePassword = value;
+					this._RowID = value;
 				}
 			}
 		}
@@ -7388,6 +7328,102 @@ namespace RollsMary.WebAPI.POKER.DataContext
 				if ((this._ActiveStatus != value))
 				{
 					this._ActiveStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessPokerTranAgentResult
+	{
+		
+		private int _RowID;
+		
+		public SetProcessPokerTranAgentResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="Int NOT NULL")]
+		public int RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessPokerTranResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetProcessPokerTranResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessPokerOTPResult
+	{
+		
+		private long _RequestID;
+		
+		private System.Nullable<int> _OneTimePassword;
+		
+		public SetProcessPokerOTPResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequestID", DbType="BigInt NOT NULL")]
+		public long RequestID
+		{
+			get
+			{
+				return this._RequestID;
+			}
+			set
+			{
+				if ((this._RequestID != value))
+				{
+					this._RequestID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OneTimePassword", DbType="Int")]
+		public System.Nullable<int> OneTimePassword
+		{
+			get
+			{
+				return this._OneTimePassword;
+			}
+			set
+			{
+				if ((this._OneTimePassword != value))
+				{
+					this._OneTimePassword = value;
 				}
 			}
 		}

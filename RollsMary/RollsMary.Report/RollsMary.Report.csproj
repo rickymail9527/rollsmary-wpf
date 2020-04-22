@@ -99,10 +99,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helpers\CRMRptOptionLst\AgencyRoomTypeLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\AgentAccountTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\AirTicketSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\BaseHotelLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\BookingTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\CheckInStatusLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\CompanyLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\DeptReqRoomDeptLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ExpenseTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryClassLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\DeptRoomEventLst.cs" />
@@ -139,6 +142,8 @@
     <Compile Include="Helpers\RptOptionLst\PokerChipCodeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\PokerCurrCodeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\RemittanceTransTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ShowPenaltyOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RollingIncludeProgramOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelbWalletTranRatioOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelebCurrCodeLst.cs" />

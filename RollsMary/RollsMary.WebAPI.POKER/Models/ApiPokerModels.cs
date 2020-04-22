@@ -249,6 +249,9 @@ namespace RollsMary.WebAPI.POKER.Models {
         [JsonProperty(PropertyName = "table_type")]
         public string TableType { get; set; }
 
+        [JsonProperty(PropertyName = "game_type")]
+        public string GameType { get; set; }
+
         [JsonProperty(PropertyName = "play_list")]
         public List<PokerTranAgentItem> PlayList { get; set; }
 
@@ -425,6 +428,9 @@ namespace RollsMary.WebAPI.POKER.Models {
 
         [JsonProperty(PropertyName = "table_type")]
         public string TableType { get; set; }
+
+        [JsonProperty(PropertyName = "game_type")]
+        public string GameType { get; set; }
     }
 
     public class PokerTranAgentItem {

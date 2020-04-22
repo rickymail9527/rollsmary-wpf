@@ -34,7 +34,7 @@ namespace RollsMary.Place.ViewModel {
 
         public WindowsFormsHost MyWindowsFormsHost {
             get {
-                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == "Pit_CLIENT_URL" && w.wType == "SYS").FirstOrDefault();
+                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == "SUNERP_CLIENT_URL" && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     // ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;

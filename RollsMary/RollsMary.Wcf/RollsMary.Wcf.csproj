@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -446,6 +446,9 @@
     <Content Include="ExcelTemplate\RptMDWinLossFormV5.xlsx" />
     <Content Include="ExcelTemplate\RptAgentAccTypeGInternalCond.xlsx" />
     <Content Include="ExcelTemplate\RptAgentAccTypeGUpDownLevel.xlsx" />
+    <Content Include="ExcelTemplate\RptSplitIOUPenaltyStatus.xlsx" />
+    <Content Include="ExcelTemplate\RptMDAgentDetailInfo.xlsx" />
+    <Content Include="ExcelTemplate\RptBlackList.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -524,11 +527,13 @@
     <Compile Include="ResponseModels\Agent\CheckAgentIsCategoryInActiveWhiteListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeLabelRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPointExpCreditRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetBlackListInfoByMatchKeyRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackList_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummaryProfileNotifyByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentTypeLabelEliteRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentUpLvlAccountTypeByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetDocumentByCategoryTypeRp.cs" />
     <Compile Include="ResponseModels\Agent\GetPokerCustWinLossTranListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetRemittanceLabelRp.cs" />
     <Compile Include="ResponseModels\Agent\GetCustWinLossTranEditLogRp.cs" />
@@ -579,6 +584,7 @@
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryLstRp.cs" />
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\BPlay\SetBPlayTranCommRateHistoryRp.cs" />
+    <Compile Include="ResponseModels\Core\GetAgentCNameRp.cs" />
     <Compile Include="ResponseModels\Core\GetALLRollComboRp.cs" />
     <Compile Include="ResponseModels\Core\GetAppSIPTelInfoBySIPNumberRp.cs" />
     <Compile Include="ResponseModels\Base\GetPreviewPrintOutInfoRp.cs" />
@@ -934,7 +940,9 @@
     <Compile Include="ResponseModels\Poker\SetPokerAgentRp.cs" />
     <Compile Include="ResponseModels\Poker\SetPokerSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Poker\SetProcessPokerNewsRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetBlackListInfoByMatchKeyRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPitRequestListCountRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetProgramCentreAgentRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetPokerAgentRollInfoRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerReserveLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollDtl_ByRowIDRp.cs" />
@@ -1752,6 +1760,7 @@
     <Compile Include="ResponseModels\Store\GetBlackListInfoByMatchKeyRp.cs" />
     <Compile Include="ResponseModels\Store\GetGroupMarkerInfo_ByAgentRp.cs" />
     <Compile Include="ResponseModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRp.cs" />
+    <Compile Include="ResponseModels\Store\GetProgramCentreAgentRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetAgentWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetPropsChipTranListByRowIDRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranInfo_StoreRp.cs" />
@@ -2366,6 +2375,8 @@
           <DevelopmentServerPort>65175</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost/RollsMary.Wcf</IISUrl>
+          <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
+          <IISAppRootUrl>http://localhost/RollsMary.Wcf</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

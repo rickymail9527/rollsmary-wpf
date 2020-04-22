@@ -2,6 +2,7 @@
 using RollsMary.Data;
 using RollsMary.Data.DataContext.CoreContext;
 using RollsMary.Data.DataContext.CRMDataContext;
+using RollsMary.Data.Helpers;
 using RollsMary.Data.Infos.Core;
 using RollsMary.Data.RequestModels.Core;
 using RollsMary.Share.Global.Constants;
@@ -1607,5 +1608,38 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+
+        public GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt) {
+            GetAgentCNameRp _rp = new GetAgentCNameRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetAgentCName(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        #region SUN APPS
+        public string SUNAPPS_GetQRCodeData(string pRt) {
+            string _rp = string.Empty;
+            int? _errcode = 0;
+            string _errmsg = string.Empty;
+            try {
+                SUNAPPSUtils _info = new SUNAPPSUtils();
+                _rp = _info.SUNAPPS_GetQRCodeData(pRt, ref _errcode, ref _errmsg);
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        #endregion
     }
 }

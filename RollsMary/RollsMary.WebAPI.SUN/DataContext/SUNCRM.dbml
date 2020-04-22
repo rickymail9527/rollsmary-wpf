@@ -914,14 +914,6 @@
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetDocumentTotalByCategoryAndTypes" Method="GetDocumentTotalByCategoryAndTypes">
-    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCategory" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pTypes" Type="System.String" DbType="VarChar(500)" />
-    <ElementType Name="GetDocumentTotalByCategoryAndTypesResult">
-      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetDocumentByRowID" Method="GetDocumentByRowID">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
@@ -994,6 +986,15 @@
       <Column Name="wYearMth" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
       <Column Name="wValue" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wAmountType" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDocumentTotalByCategoryAndTypes" Method="GetDocumentTotalByCategoryAndTypes">
+    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCategory" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(500)" />
+    <Parameter Name="pSizeType" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetDocumentTotalByCategoryAndTypesResult">
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

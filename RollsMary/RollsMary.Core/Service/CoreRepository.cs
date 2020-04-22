@@ -926,5 +926,33 @@ namespace RollsMary.Core.Service {
 
             return _rtn;
         }
+
+
+        public GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt) {
+            GetAgentCNameRp _rtn;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentCName(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+
+        #region SUNAPPS
+        public string SUNAPPS_GetQRCodeData(string pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.SUNAPPS_GetQRCodeData(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
+        #endregion
     }
 }

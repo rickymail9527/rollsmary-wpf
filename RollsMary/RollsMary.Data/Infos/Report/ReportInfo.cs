@@ -936,12 +936,12 @@ namespace RollsMary.Data.Infos {
 
         //GetRptChipCapitalTranByTypeResult
         public List<GetRptChipCapitalTranByTypeResult> GetChipCapitalTranByType(String pAgentCodeIn, String pTranType, String pType, String pLineGrp, DateTime? pFromDate,
-            DateTime? pToDate, Int32 pCompNo, string pCageCodeIn, String pAgentCName, String pCustCName, String pStatus, String pReportType, int pCustomerRid, String pLocation, String pLocationGrp, string pIsInternal, string pDepositor, string pIsInternalUse, string pIsSysTran, string pIncludeInactiveAccount = "Y") {
+            DateTime? pToDate, Int32 pCompNo, string pCageCodeIn, String pAgentCName, String pCustCName, String pStatus, String pReportType, int pCustomerRid, String pLocation, String pLocationGrp, string pIsInternal, string pDepositor, string pIsInternalUse, string pIsSysTran, string pIncludeInactiveAccount = "Y", string pDept = "") {
             try {
                 List<GetRptChipCapitalTranByTypeResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRptChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFromDate, pToDate, pCompNo, pCageCodeIn, pAgentCName, pCustCName,
-                        pStatus, pReportType, pCustomerRid, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse, pIsSysTran, pIncludeInactiveAccount).ToList();
+                        pStatus, pReportType, pCustomerRid, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse, pIsSysTran, pIncludeInactiveAccount, pDept).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -1580,11 +1580,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptRollingShareResult> GetRptRollingShare(DateTime? pDate, string pLineGrp, string pIncludeInactiveAccount = "Y") {
+        public List<GetRptRollingShareResult> GetRptRollingShare(DateTime? pDate, string pLineGrp, string pIncludeInactiveAccount = "Y", string pIncludeProgramRolling = "N") {
             List<GetRptRollingShareResult> _rtnList = null;
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRptRollingShare(pDate, pLineGrp, pIncludeInactiveAccount).ToList();
+                    _rtnList = _dc.GetRptRollingShare(pDate, pLineGrp, pIncludeInactiveAccount, pIncludeProgramRolling).ToList();
                 }
                 //pMsg = "OK";
                 return _rtnList;
@@ -2204,11 +2204,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptAccountingLineGrpRollingResult> GetRptAccountingLineGrpRolling(string pYearMth) {
+        public List<GetRptAccountingLineGrpRollingResult> GetRptAccountingLineGrpRolling(string pYearMth, string pIncludeProgramRolling) {
             try {
                 List<GetRptAccountingLineGrpRollingResult> _return = new List<GetRptAccountingLineGrpRollingResult>();
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _return = _dc.GetRptAccountingLineGrpRolling(pYearMth).ToList();
+                    _return = _dc.GetRptAccountingLineGrpRolling(pYearMth, pIncludeProgramRolling).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -2283,11 +2283,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptMDKPIRollCommResult> GetRptMDKPIRollComm(long pUsrRid, string pYearMth) {
+        public List<GetRptMDKPIRollCommResult> GetRptMDKPIRollComm(long pUsrRid, string pYearMth, string pIncludeProgramRolling = "N") {
             try {
                 List<GetRptMDKPIRollCommResult> _return = null;
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _return = _dc.GetRptMDKPIRollComm(pUsrRid, pYearMth).ToList();
+                    _return = _dc.GetRptMDKPIRollComm(pUsrRid, pYearMth, pIncludeProgramRolling).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -2618,6 +2618,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetRptMDAgentDetailInfoResult> GetRptMDAgentDetailInfo(string pAgentCodeIn, string pIncludeInactiveAccount) {
+            try {
+                List<GetRptMDAgentDetailInfoResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptMDAgentDetailInfo(pAgentCodeIn, pIncludeInactiveAccount).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDAgentDetailInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<DataContext.SUNERP.ReportContext.GetRptBlackListTranLogResult> GetRptBlackListTranLog(DateTime? pFDate, DateTime? pToDate, string pAgentCodeIn, int pCompNo, string pLogTransferType) {
             List<DataContext.SUNERP.ReportContext.GetRptBlackListTranLogResult> _rtnList = null;
             try {
@@ -2631,6 +2644,18 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+        public List<DataContext.SUNERP.ReportContext.GetRptBlackListByFilterResult> GetVwBlackListByFilter(string pBlackListName, string pBlackListTransliterate, string pNationality, DateTime? pBeginBirthDate, DateTime? pEndBirthDate, string pIDTypeName, string pIDNo, string pBlackListType, DateTime? pProhibitBeginDate, DateTime? pProhibitEndDate) {
+            List<DataContext.SUNERP.ReportContext.GetRptBlackListByFilterResult> _rtnList = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _rtnList = _dc.GetRptBlackListByFilter(pBlackListName, pBlackListTransliterate, pNationality, pBeginBirthDate, pEndBirthDate, pIDTypeName, pIDNo, pBlackListType, pProhibitBeginDate, pProhibitEndDate).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptBlackListByFilter", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
 
         public List<GetRollingCenterLstResult> GetRollingCenterLst(string pAgentCodeIn, int pCompNo, DateTime? pStartDate, DateTime? pEndDate, string pRefNo, char? pStatus,
                                                                 char? pShowOutStanding, int pPageSize, int pPageNum, string pCurrCode, string pRefTranNo, string pSort) {
@@ -2669,6 +2694,19 @@ namespace RollsMary.Data.Infos {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptMDV4CreditControlExtSummary", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult> GetRptMDV4AgentProgramRecord(string pAgentCodeIn) {
+            List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult> _rtnList = null;
+            try {
+                using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV4AgentProgramRecord(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4AgentProgramRecord", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtnList;

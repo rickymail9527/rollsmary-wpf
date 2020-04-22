@@ -166,7 +166,7 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
         /// </summary>
         private void GetAgentSummary() {
             string _msg = string.Empty;
-            List<Data.DataContext.WebApiContext.GetCurrList_AllResult> _currLst = new List<Data.DataContext.WebApiContext.GetCurrList_AllResult>();
+            List<Data.DataContext.WebApiContext.GetMthEndCurrListResult> _currLst = new List<Data.DataContext.WebApiContext.GetMthEndCurrListResult>();
             List<Data.DataContext.WebApiContext.GetAgentPointExpByCompResult> _agentPointLst = new List<Data.DataContext.WebApiContext.GetAgentPointExpByCompResult>();
 
             if ((string.IsNullOrEmpty(__agentCode) && string.IsNullOrEmpty(__cardNo)) || __yearMth.Length != 6) {
@@ -187,7 +187,9 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                 var _result_MthEndComm = _webApiInfo.GetMthEndComm(
                  new GetMthEndCommRt() { pCompNo = 10, pAgentCodeIn = "", pAgentCode = __agentCode, pYearMth = __yearMth, pLocationGrp = "mac01" }, ref _msg);
 
-                _currLst = _webApiInfo.GetCurrList_All("", "HKD", __yearMth, "", ref _msg);
+                //_currLst = _webApiInfo.GetCurrList_All("", "HKD", __yearMth, "", ref _msg);
+                _currLst = _webApiInfo.GetMthEndCurrList(new GetMthEndCurrListRt { pYearMth = __yearMth }, ref _msg);
+
                 GetAgentPointExpByCompRt _rt = new GetAgentPointExpByCompRt() {
                     pYearMth = __yearMth,
                     pAgentCodeIn = _result.Select(s => s.wAgentCodeIn).FirstOrDefault(),
@@ -215,19 +217,19 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                         _expAmount = 0;
                         _fxRate = 0;
                         // foreach (Data.DataContext.WebApiContext.GetAgentPointExpByCompResult _rec in _agentPointLst.Where(q => q.wCompNo == _rtn.wCompNo).ToList()) {
-                        foreach (Data.DataContext.WebApiContext.GetAgentPointExpByCompResult _rec in _agentPointLst.Where(q => q.wCageCodeIn == _rtn.wCageCodeIn ).ToList()) { 
-                            _fxRate = _currLst.Where(q => q.wCurrCode == _rec.wCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 0;
+                        foreach (Data.DataContext.WebApiContext.GetAgentPointExpByCompResult _rec in _agentPointLst.Where(q => q.wCageCodeIn == _rtn.wCageCodeIn).ToList()) {
+                            _fxRate = _currLst.Where(q => q.wCurrCode == _rec.wCurrCode && q.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 1;
 
                             if (_rec.wType == "SHARE_POINT_REMAIN") {
-                                _drinkShareAmount += _rec.wAmount_Share * _fxRate ?? 0;
-                                _drinkNonShareAmount += _rec.wAmount_NonShare * _fxRate ?? 0;
+                                _drinkShareAmount += _rec.wAmount_Share / _fxRate ?? 0;
+                                _drinkNonShareAmount += _rec.wAmount_NonShare / _fxRate ?? 0;
                             } else if (_rec.wType == "BONUS_POINT" || _rec.wType == "BF_TELB_POINT" || _rec.wType == "BF_POINT") {
-                                _bfdrinkAmount += ((_rec.wAmount_Share * _fxRate ?? 0) + (_rec.wAmount_NonShare * _fxRate ?? 0));
+                                _bfdrinkAmount += ((_rec.wAmount_Share / _fxRate ?? 0) + (_rec.wAmount_NonShare / _fxRate ?? 0));
 
                             } else if (_rec.wType == "BF_EXP" || _rec.wType == "BF_EXP_CARD") {
-                                _bfExpAmount += ((_rec.wAmount_Share * _fxRate ?? 0) + (_rec.wAmount_NonShare * _fxRate ?? 0));
+                                _bfExpAmount += ((_rec.wAmount_Share / _fxRate ?? 0) + (_rec.wAmount_NonShare / _fxRate ?? 0));
                             } else if (_rec.wType == "CUR_EXP" || _rec.wType == "CUR_EXP_CARD" || _rec.wType == "NEGPOINT_EXP") {
-                                _expAmount += ((_rec.wAmount_Share * _fxRate ?? 0) + (_rec.wAmount_NonShare * _fxRate ?? 0));
+                                _expAmount += ((_rec.wAmount_Share / _fxRate ?? 0) + (_rec.wAmount_NonShare / _fxRate ?? 0));
                             }
                         }
 
@@ -244,9 +246,9 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                         _commission = 0;
                         _rolling = 0;
                         foreach (Data.DataContext.WebApiContext.GetMthEndCommResult _rec in _result_MthEndComm.Where(q => q.wCompNo == _comp.wCompNo).ToList()) {
-                            _fxRate = _currLst.Where(q => q.wCurrCode == _rec.wCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 0;
-                            _commission += ((_rec.wCurTotComm ?? 0) * _fxRate);
-                            _rolling += (((_rec.wC_Roll + _rec.wI_Roll + _rec.wCI_Roll + _rec.wS_Roll + _rec.wMI_Roll) ?? 0) * _fxRate);
+                            _fxRate = _currLst.Where(q => q.wCurrCode == _rec.wCurrCode && q.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 1;
+                            _commission += ((_rec.wCurTotComm ?? 0) / _fxRate);
+                            _rolling += (((_rec.wC_Roll + _rec.wI_Roll + _rec.wCI_Roll + _rec.wS_Roll + _rec.wMI_Roll) ?? 0) / _fxRate);
                         }
                         _result.Where(q => q.wCompNo == _comp.wCompNo).Foreach(item => item.wCommAmount = Math.Round(_commission, 4));
                         _result.Where(q => q.wCompNo == _comp.wCompNo).Foreach(item => item.wRollingAmount = Math.Round(_rolling, 4));

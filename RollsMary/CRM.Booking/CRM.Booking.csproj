@@ -124,24 +124,21 @@
     <Compile Include="BookingReceipt\BookingReceipt.cs" />
     <Compile Include="Helper\MaryToReactFunction.cs" />
     <Compile Include="Helper\MenuHandler.cs" />
-    <Compile Include="Helper\OptionLst\AgentImportantLevelLst.cs" />
     <Compile Include="Helper\OptionLst\AllotmentRoomLst.cs" />
-    <Compile Include="Helper\OptionLst\DeptRoomEventLst.cs" />
-    <Compile Include="Helper\OptionLst\DeptStatusLst.cs" />
-    <Compile Include="Helper\OptionLst\EventTypeLst.cs" />
+    <Compile Include="Helper\OptionLst\DeptRoomOptions.cs" />
     <Compile Include="Helper\OptionLst\HotelLst.cs" />
-    <Compile Include="Helper\OptionLst\HotelRoomLst.cs" />
-    <Compile Include="Helper\OptionLst\RegionLst.cs" />
-    <Compile Include="Helper\OptionLst\RequestRoomDeptLst.cs" />
-    <Compile Include="Helper\OptionLst\RequestRoomStatusLst.cs" />
-    <Compile Include="Helper\OptionLst\DeptRoomStaffLst.cs" />
     <Compile Include="Helper\SerializeLoginInfo.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Model\AssignedRoomBookingDetailsModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\BookedHotelModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\CheckInModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\DeptRequestRoomBaseModel.cs" />
     <Compile Include="Model\DeptRequestRoom\FilterModel.cs" />
     <Compile Include="Model\DeptRequestRoom\DeptRoomLogModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\FollowQueryModel.cs" />
     <Compile Include="Model\DeptRequestRoom\HotelRoomModel.cs" />
     <Compile Include="Model\DeptRequestRoom\IMChatMessageModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\RoomRequestQtyFilterModel.cs" />
     <Compile Include="Model\PrivatePlaneRouteModel.cs" />
     <Compile Include="Model\DeptRequestRoom\RollingModel.cs" />
     <Compile Include="Model\DeptRequestRoom\RoomRequestModel.cs" />
@@ -173,6 +170,7 @@
     <Compile Include="ViewModel\DeptRequestRoom\DeptRespRoomActionLogViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\DeptRoomBase.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\DeptRoomMsgViewModel.cs" />
+    <Compile Include="ViewModel\DeptRequestRoom\DeptReqRoomFollowSummaryViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\PageNavigatorViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestSummaryViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestViewModel.cs" />
@@ -274,6 +272,9 @@
     </Compile>
     <Compile Include="View\DeptRequestRoom\DeptRoomMsgView.xaml.cs">
       <DependentUpon>DeptRoomMsgView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DeptRequestRoom\DeptReqRoomFollowSummaryView.xaml.cs">
+      <DependentUpon>DeptReqRoomFollowSummaryView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\DeptRequestRoom\RoomRequestSummaryView.xaml.cs">
       <DependentUpon>RoomRequestSummaryView.xaml</DependentUpon>
@@ -534,6 +535,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\DeptRequestRoom\DeptRoomMsgView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\DeptRequestRoom\DeptReqRoomFollowSummaryView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -879,6 +884,12 @@
     <None Include="Service References\BookingService\BookingService1.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BookingService\BookingService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BookingService\BookingService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BookingService\BookingService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1179,6 +1190,9 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCheckInPassengerLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptReqRoomFollowSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptReqRoomHotelDailyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1186,9 +1200,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptReqRoomLogLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptReqRoomSummaryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRequestRoomLstByAgentCodeRp.datasource">
@@ -1206,10 +1217,7 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomActionLogByDeptRespRoomRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomCalendarSummaryRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomEventLstRp.datasource">
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomFollowQueryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomOptionsRp.datasource">
@@ -1218,10 +1226,7 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomRequestHotelLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomRequestSummaryLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomWeekCalendarSummaryRp.datasource">
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRoomSummaryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDocumentByRowIDRp.datasource">
@@ -1290,16 +1295,10 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetPassengerDetailsByAirTicketNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetPassengerDuplicateValuesRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetPassengerTravelDocsRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetPersonAuthRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetPersonListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetPersonRp.datasource">
@@ -1312,6 +1311,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetPrivatePlaneRouteDtlLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetProgramAgentLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetProgramLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetRestaurantSettingByNameRp.datasource">
@@ -1402,6 +1407,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.SetDeptResponseRoomRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.SetDeptRoomFollowQueryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.SetDocumentRp.datasource">

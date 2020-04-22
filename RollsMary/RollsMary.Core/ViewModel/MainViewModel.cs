@@ -5,6 +5,7 @@ using GalaSoft.MvvmLight.Messaging;
 using Gma.System.MouseKeyHook;
 using Microsoft.Practices.ServiceLocation;
 using Microsoft.Win32;
+using Newtonsoft.Json;
 using RollsMary.Base.Model;
 using RollsMary.Base.View;
 using RollsMary.Base.View.Popup;
@@ -76,6 +77,7 @@ namespace RollsMary.Core.ViewModel {
         private IXDListener __listener;
         private IXDBroadcast __broadcast;
         private bool __isQREnabled = false;
+        private string __DB_Connect = "";
 
         private Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
 
@@ -86,6 +88,11 @@ namespace RollsMary.Core.ViewModel {
 
         //Constructor
         public MainViewModel(Service.ICoreRepository pICoreRepository, ISignalRHubService pSignalRHubService) {
+            if (App.GetWebConfigValue("IsDowntimeMode") == "Y") {
+                __DB_Connect = "LiveDowntime";
+            } else {
+                __DB_Connect = SysInfo.mSysTable.Where(q => q.wItemCode == "DB_CONNECT").Select(s => s.wValue).FirstOrDefault();
+            }
             __repository = pICoreRepository;
             __signalRHubService = pSignalRHubService;
             RegisterMessages();
@@ -119,6 +126,12 @@ namespace RollsMary.Core.ViewModel {
             Call_FinancialCentreCommand = new RelayCommand(Call_FinancialCentre);
             ClearAgentFromCardReader = new RelayCommand(OnClearAgentFromCardReader);
             RedirectCounterRolling = new RelayCommand(OnRedirectCounterRolling);
+
+
+            QR_AddNewIOUCommand = new RelayCommand(QR_OnAddNewIOUCommand);
+            QR_Call_FinancialCentreCommand = new RelayCommand(QR_Call_FinancialCentre);
+            QR_Call_RollingCentreCommand = new RelayCommand(QR_Call_RollingCentre);
+            QR_Call_SettlementCommand = new RelayCommand(QR_Call_Settlement);
 
             ShowIVRCommand = new RelayCommand(OnShowIVRCommand);
 
@@ -241,6 +254,7 @@ namespace RollsMary.Core.ViewModel {
                 InitApplicationInstanceMessage(XDTransportMode.WindowsMessaging);
 
                 __listener.RegisterChannel("RollsMaryQR");
+                __listener.RegisterChannel("RollsMaryQR_APPS");
 
                 //string _qrFilePath = AppDomain.CurrentDomain.BaseDirectory + "QRAgent.txt";
 
@@ -388,23 +402,61 @@ namespace RollsMary.Core.ViewModel {
 
             string _agentStr = e.DataGram.Message;
 
-            if (!string.IsNullOrEmpty(_agentStr)) {
+            if (e.DataGram.Channel == "RollsMaryQR_APPS") {
+
                 try {
-                    string[] _strArr = _agentStr.Split('|');
+                    Share.Models.SUNAppQRCodeDtlModel _res = JsonConvert.DeserializeObject<Share.Models.SUNAppQRCodeDtlModel>(_agentStr);
+                    
+                    GetAgentCNameRt _rt = new GetAgentCNameRt() {pAgentCName = _res.agentName, pAgentCode = _res.agentCode };
+                    GetAgentCNameRp _u = __repository.GetAgentCName(_rt);
+                    if (_u.msg == "OK") {
+                        if (_u.wLst != null) {
+                            ShowCardReaderBtn = false;
+                            ShowQRCodeBtn = true;
+                            SunAppsQRCodeVlaue = _res;
+                            ShowQRCodeBtnValue = _res.serviceType.ToString();
+                            QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
+                            UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName);
 
-                    if (_strArr.Length >= 3) {
-                        string _agentCode = _strArr[0] + _strArr[1];
-                        string _agentName = _strArr[2];
-
-                        if (!string.IsNullOrEmpty(_agentCode)) {
-                            if (UcAgentCdVMCardReader == null || UcAgentCdVMCardReader.wAgentCode != _agentCode || UcAgentCdVMCardReader.wAgentCName != _agentName)
-                                UpdateAgentDataFromInputDevice(_agentCode, _agentName);
+                        } else {
+                            ShowDialogMessage_QRCode(_res, "此戶口不存在", "MISSING_AGENT", DialogType.Information);
+                            
                         }
+                    } else {
+                        ShowDialogMessage_QRCode(_res, _u.msg, string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn) ? "MISSING_AGENT" : "WRONG_CNAME", DialogType.Information);
                     }
+
                 } catch (Exception _ex) {
+
                     MessageBox.Show(_ex.Message);
                 }
+
+            } else {
+
+                ShowCardReaderBtn = true;
+                ShowQRCodeBtn = false;
+                ShowQRCodeBtnValue = null;
+
+                if (!string.IsNullOrEmpty(_agentStr)) {
+                    try {
+                        string[] _strArr = _agentStr.Split('|');
+
+                        if (_strArr.Length >= 3) {
+                            string _agentCode = _strArr[0] + _strArr[1];
+                            string _agentName = _strArr[2];
+
+                            if (!string.IsNullOrEmpty(_agentCode)) {
+                                if (UcAgentCdVMCardReader == null || UcAgentCdVMCardReader.wAgentCode != _agentCode || UcAgentCdVMCardReader.wAgentCName != _agentName)
+                                    UpdateAgentDataFromInputDevice(_agentCode, _agentName);
+                            }
+                        }
+                    } catch (Exception _ex) {
+                        MessageBox.Show(_ex.Message);
+                    }
+                }
             }
+
+
         }
 
         private void SubscribeInputHook(IKeyboardMouseEvents pEvents) {
@@ -477,12 +529,15 @@ namespace RollsMary.Core.ViewModel {
                     _currentChar = 'a';
                 } else if (e.KeyCode == System.Windows.Forms.Keys.Z) {
                     _currentChar = 'z';
+                } else if (e.KeyCode == System.Windows.Forms.Keys.Y) {
+                    _currentChar = 'y';
                 } else if (e.KeyCode == System.Windows.Forms.Keys.NumPad0) {
                     _currentChar = '0';
                 } else if (e.KeyCode == System.Windows.Forms.Keys.LShiftKey) {
                     //Do nothing
                 } else if (e.KeyCode == System.Windows.Forms.Keys.Capital) {
                     //Do nothing
+
                 } else
                     _currentChar = (char)e.KeyCode;
 
@@ -501,7 +556,67 @@ namespace RollsMary.Core.ViewModel {
                 bool _isStart = __inputKeyStr.Contains(_prefix);//!(__startKeysPayttern.Except(__inputKeyList).Any());
                 bool _isEnd = __inputKeyStr.Contains("``z");//!(__endKeysPattern.Except(__inputKeyList).Any());
 
-                if (_isEnd) {
+
+                bool _isEnd_APPS = __inputKeyStr.Contains("``y");
+
+                if (_isEnd_APPS) {
+                    try {
+                        string __QRDataResult = Func.ExtractFromString(__inputKeyStr, _prefix, "``y").FirstOrDefault() ?? "";
+
+                        __inputKeyStr = "";
+
+                        e.Handled = true;
+
+                        __QRDataResult.Replace("!", "1"); //1
+                        __QRDataResult.Replace("@", "2"); //2
+                        __QRDataResult.Replace("#", "3"); //3
+                        __QRDataResult.Replace("$", "4"); //4
+                        __QRDataResult.Replace("%", "5"); //5
+                        __QRDataResult.Replace("^", "6"); //6
+                        __QRDataResult.Replace("&", "7"); //7
+                        __QRDataResult.Replace("*", "8"); //8
+                        __QRDataResult.Replace("(", "9"); //9
+                        __QRDataResult.Replace(")!", "0"); //0
+
+                        __QRDataResult = Func.StringToCaseSensitive(__QRDataResult, false, '-').Replace("`", "");
+
+                        string __privateKey_apps = "-----BEGIN RSA PRIVATE KEY-----"
+                            + "MIICXQIBAAKBgQDEbxvoY8sITwkWhK2I8tvo9GXlFGYpM/MHTgF3w5x/N0/DwTGW"
+                            + "kHoSqLEpAGzP9BfQ1yN+p8CA4AuJWDB0AT27mgnpI8PC6bRPyZIT34IzBriO/HUp"
+                            + "6+0wo/BiNtNUPFafrGuZZg48wrZIj4dAxeJoQCEi9C8WVwYdMJ5xpu8+WQIDAQAB"
+                            + "AoGBAJrrHdFrUqac3of533qQPks85FeEfQWlyNdL9/BiPzw9fRTfeqJKE1w/2miB"
+                            + "w09GLLox0faDiliZWb/Z42y5xdqYb+mISLQL/Br6/Gud6TC8TbpDWu3NeaOaUQnN"
+                            + "eGZs1zbop1d0sCGqwqrzd9TabjmrpR2LgFF1drkifc1MkkjhAkEA/HkbkCEdFm9f"
+                            + "toC8/rcJ1joKlHjTcT/BvR7IVhKRhN8ZWur0aOjzNtSf6EXCOyVH5b0NXtrSlWqT"
+                            + "ngdhkIEYDQJBAMctmEqgjlMsp0o3nPD+6piaidRNNFTR0ok+aF2JmENwprOestto"
+                            + "cCfMv6yU1OahkUWatbheBG2xdNLQ1eNggH0CQBLwMrUZBsmMCS3zcjnZGQ/MwsZo"
+                            + "WdQA6FN7X6O1ON0yrwA256aG8teGE4ik0vEE1uPQzpPy7iDvIauU+iiQxnECQHEC"
+                            + "LaYp8pa+fyxc4W7bM7/h7tHF/Csj4ZB9GDn6F6osAGlpYZGbcAck5JvG1gUFJqeX"
+                            + "YAN7VIfoZ6A1XSXlWwECQQCvLUsM4gz9wYUvt1GbMok3y+SVGg5bGSK4/e0P6V2E"
+                            + "2sUg6QuNhpaNgcWzLsKV9F92zGIKcnDX5TWle/WtHOax"
+                            + "-----END RSA PRIVATE KEY-----";
+
+
+                        string _decryptedStr = Share.Helper.API_Cryptography.DecryptAppsQRCode(__privateKey_apps, __QRDataResult);
+
+                        //_decryptedStr = "1";
+                        string appsqrcodestr = __repository.SUNAPPS_GetQRCodeData(_decryptedStr);
+
+
+                        if (!appsqrcodestr.Contains("\"status_code\":404") && !appsqrcodestr.StartsWith("[Err]")) {
+                            if (__isQREnabled)
+                                __broadcast.SendToChannel("RollsMaryQR_APPS", appsqrcodestr);
+                        } else {
+                            ShowMessage(DialogType.Error, appsqrcodestr);
+                        }
+
+
+                    } catch (Exception ex) {
+                        ShowMessage(DialogType.Error, ex.ToString());                        
+                    }
+
+                    
+                } else if (_isEnd) {
                     try {
                         string __QRDataResult = Func.ExtractFromString(__inputKeyStr, _prefix, "``z").FirstOrDefault() ?? "";
 
@@ -585,7 +700,7 @@ namespace RollsMary.Core.ViewModel {
                             __QRCodeStartInputTime = DateTime.Now;
 
                     //Expire and release if QR code input time > 5 seconds 
-                    if (__QRCodeStartInputTime.AddSeconds(5) < DateTime.Now) {
+                    if (__QRCodeStartInputTime.AddSeconds(10) < DateTime.Now) {
                         __inputKeyStr = "";//new List<System.Windows.Forms.Keys>() { System.Windows.Forms.Keys.D0, System.Windows.Forms.Keys.D0, System.Windows.Forms.Keys.D0, System.Windows.Forms.Keys.D0 };                        
                     }
 
@@ -1035,6 +1150,15 @@ namespace RollsMary.Core.ViewModel {
 
         public RelayCommand Call_FinancialCentreCommand { get; private set; }
 
+        public RelayCommand QR_AddNewIOUCommand { get; private set; }
+
+        public RelayCommand QR_Call_FinancialCentreCommand { get; private set; }
+
+        public RelayCommand QR_Call_RollingCentreCommand { get; private set; }
+
+        public RelayCommand QR_Call_SettlementCommand { get; private set; }
+
+
         public RelayCommand ClearAgentFromCardReader { get; private set; }
 
         public RelayCommand RedirectCounterRolling { get; private set; }
@@ -1076,6 +1200,51 @@ namespace RollsMary.Core.ViewModel {
             get { return __showNavHistory; }
             set {
                 Set(() => ShowNavHistory, ref __showNavHistory, value);
+            }
+        }
+
+        private SUNAppQRCodeDtlModel __sunAppsQRCodeVlaue;
+
+        public SUNAppQRCodeDtlModel SunAppsQRCodeVlaue {
+            get { return __sunAppsQRCodeVlaue; }
+            set {
+                Set(() => SunAppsQRCodeVlaue, ref __sunAppsQRCodeVlaue, value);
+            }
+        }
+
+        private string __QRCodeRemark = "";
+
+        public string QRCodeRemark {
+            get { return __QRCodeRemark; }
+            set {
+                Set(() => QRCodeRemark, ref __QRCodeRemark, value);
+            }
+        }
+
+        private string __showQRCodeBtnValue = "";
+
+        public string ShowQRCodeBtnValue {
+            get { return __showQRCodeBtnValue; }
+            set {
+                Set(() => ShowQRCodeBtnValue, ref __showQRCodeBtnValue, value);
+            }
+        }
+
+        private bool __showQRCodeBtn = false;
+
+        public bool ShowQRCodeBtn {
+            get { return __showQRCodeBtn; }
+            set {
+                Set(() => ShowQRCodeBtn, ref __showQRCodeBtn, value);
+            }
+        }
+
+        private bool __showCardReaderBtn = true;
+
+        public bool ShowCardReaderBtn {
+            get { return __showCardReaderBtn; }
+            set {
+                Set(() => ShowCardReaderBtn, ref __showCardReaderBtn, value);
             }
         }
 
@@ -1435,11 +1604,13 @@ namespace RollsMary.Core.ViewModel {
 
         public LinearGradientBrush DB_Connect_Color {
             get {
-                switch (SysInfo.mSysTable.Where(q => q.wItemCode == "DB_CONNECT").Select(s => s.wValue).FirstOrDefault()) {
+                switch (__DB_Connect) {
                     case "V2":
                         return Application.Current.FindResource("Brush_Global_ButtonV2") as LinearGradientBrush;
                     case "UAT":
                         return Application.Current.FindResource("Brush_Global_ButtonUAT") as LinearGradientBrush;
+                    case "LiveDowntime":
+                        return Application.Current.FindResource("Brush_Global_ButtonLiveDownTime") as LinearGradientBrush;
                     default:
                         return Application.Current.FindResource("Brush_Global_Button") as LinearGradientBrush;
                 };
@@ -1581,8 +1752,10 @@ namespace RollsMary.Core.ViewModel {
             UnsubscribeInputHook();
             //__watcher.Changed -= new FileSystemEventHandler(watcher_Changed);
             //StartListenQRNamedPipeServerStream();
-            if (__isQREnabled)
+            if (__isQREnabled) {
                 __listener.UnRegisterChannel("RollsMaryQR");
+                __listener.UnRegisterChannel("RollsMaryQR_APPS");
+            }
 
             base.Cleanup();
         }
@@ -1758,8 +1931,13 @@ namespace RollsMary.Core.ViewModel {
                             IsPopupButton = true,
                             pParam = _tkt.TargetPageParam
                         });
+                        try {
+                            _Popup.Owner = Application.Current.Windows[Application.Current.Windows.Count - 2];
+                        } catch {
+                            _Popup.Owner = Application.Current.Windows[0];
 
-                        _Popup.Owner = Application.Current.Windows[Application.Current.Windows.Count - 2];
+                        }
+
 
                         _viewModel.Preload();
                         UpdateValuesWithViewModelData(_view);
@@ -3903,7 +4081,7 @@ namespace RollsMary.Core.ViewModel {
 
         private void OnAddNewIOUCommand() {
             if (UcAgentCdVMCardReader != null) {
-                CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlView", ViewModelCode.MARKERDTL, new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTL }, ActionType.INSERT);
+                CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", ViewModelCode.MARKERDTL, new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTL }, ActionType.INSERT);
                 OnClearAgentFromCardReader();
             }
         }
@@ -3914,6 +4092,51 @@ namespace RollsMary.Core.ViewModel {
                 OnClearAgentFromCardReader();
             }
         }
+
+        private void QR_OnAddNewIOUCommand() {
+            if (UcAgentCdVMCardReader != null) {
+                CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", ViewModelCode.MARKERDTL, 
+                    new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTL, bData = SunAppsQRCodeVlaue }, ActionType.INSERT);
+                OnClearAgentFromCardReader();
+            }
+        }
+
+        private void QR_Call_FinancialCentre() {
+            if (UcAgentCdVMCardReader != null) {
+                CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", 
+                    new FinancialCentreModel { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, pDisplayType = FinancialDisplayType.ALL, bData = SunAppsQRCodeVlaue }, true, ActionType.NONE, false);
+                OnClearAgentFromCardReader();
+            }
+        }
+
+        private void QR_Call_RollingCentre() {
+            if (UcAgentCdVMCardReader != null) {
+                //if (SunAppsQRCodeVlaue.openType == "B") {
+
+                //    CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL
+                //           , new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }
+                //           , new BPlayModel() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bData = SunAppsQRCodeVlaue }, ActionType.INSERT);
+                //    OnClearAgentFromCardReader();
+
+                //} else {
+                    CreatePopup("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL
+                           , new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bRowID = 0, bFunctionCd = FunctionCd, bData = SunAppsQRCodeVlaue }
+                           , true, ActionType.NONE, false);
+                    OnClearAgentFromCardReader();
+             
+                //}
+            }
+           
+        }
+
+        private void QR_Call_Settlement() {
+            if (UcAgentCdVMCardReader != null) {
+                CreatePage("RollsMary.Settlement.dll", "RollsMary.Settlement.View.SettleTranComplexLstView", "",
+                    new ModelBase { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bData = SunAppsQRCodeVlaue }, ActionType.INSERT);
+                OnClearAgentFromCardReader();
+            }
+        }
+        
 
         private void OnClearAgentFromCardReader() {
             UcAgentCdVMCardReader = null;

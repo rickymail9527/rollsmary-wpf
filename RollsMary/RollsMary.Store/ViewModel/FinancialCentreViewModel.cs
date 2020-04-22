@@ -123,6 +123,7 @@ namespace RollsMary.Store.ViewModel {
         private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
         private string _CheckedCustomer = "";//當前已check黑名單客戶
 
+
         //用於記錄Hit中的黑名單
         private List<BlackListMatchModel> __blackListMatchList = new List<BlackListMatchModel>();
 
@@ -481,6 +482,28 @@ namespace RollsMary.Store.ViewModel {
                     UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                 }
             }
+
+            if (ParamIn.bData is SUNAppQRCodeDtlModel) {
+                if (((SUNAppQRCodeDtlModel)ParamIn.bData).serviceType == 2) {
+                    FinancialServiceType = "DEPOSIT";
+                    FinancialTranType = "CHIPB";
+                    AreaType = "L";
+
+                    UcAmount_DepositTypeVM.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
+                    UcAmount_DepositTypeVM.wAmount = (((SUNAppQRCodeDtlModel)ParamIn.bData).amount ?? 0) * 10000;
+                }
+
+                if (((SUNAppQRCodeDtlModel)ParamIn.bData).serviceType == 3) {
+                    FinancialServiceType = "WITHDRAWAL";
+                    FinancialTranType = "CHIPB";
+                    AreaType = "L";
+
+                    UcAmountVM.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
+                    UcAmountVM.wAmount = (((SUNAppQRCodeDtlModel)ParamIn.bData).amount ?? 0) * 10000;
+                }
+
+            }
+            isInitLoaded = true;
             base.Preload();
         }
 
@@ -715,9 +738,14 @@ namespace RollsMary.Store.ViewModel {
                     LoadAuth();
                     LoadAgentOverdueMarkerSummaryByAgentCodeIn(UcAgentVM.wAgentCodeIn);
                     //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
-                    if (UcAgentVM.wIsEnabled) {
-                        LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "AGENT", UcAgentVM.wAgentCodeIn, "", null, null, null, null);
+                    // if (UcAgentVM.wIsEnabled) {
+                    //2020-04-16_14:15:54 綜合理財新增時都查戶口黑名單,  注：要選了服務類型才Check黑名單
+                    LoadAgentBlackList();
+
+                    if (Vis_Program) {
+                        LoadProgramCentreAgent(UcAgentVM.wAgentCodeIn);
                     }
+
                     break;
                 case "AgentData":
                     if (UcAgentVM.AgentData != null) {
@@ -727,6 +755,26 @@ namespace RollsMary.Store.ViewModel {
                     break;
             }
         }
+
+        private bool __isInitLoaded = false;//用于判斷是否初始Data， 選了服務類型才Check黑名單
+        public bool isInitLoaded {
+            set {
+                if (!__isInitLoaded) {
+                    __isInitLoaded = value;
+                    LoadAgentBlackList();
+
+                } else {
+                    __isInitLoaded = value;
+                }
+            }
+        }
+
+        private void LoadAgentBlackList() {
+            if ((PageActionType == ActionType.INSERT || PageActionType == ActionType.NONE) && __isInitLoaded && (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) && !string.IsNullOrEmpty(FinancialServiceType)) {
+                LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "AGENT", UcAgentVM.wAgentCodeIn, "", null, null, null, null);
+            }
+        }
+
 
 
         private UcCustomerViewModel __ucCustomerVM;
@@ -1154,6 +1202,7 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+
         #endregion
 
         #region Binding
@@ -1188,7 +1237,9 @@ namespace RollsMary.Store.ViewModel {
         public string FinancialServiceType {
             get { return __FinancialServiceType; }
             set {
-                Set(() => FinancialServiceType, ref __FinancialServiceType, value);
+                //_isFromNullToHasValue 用于Check 黑名單
+                bool _isFromNullToHasValue = ((__FinancialServiceType == null) && value != null) ? true : false;
+                Set(() => FinancialServiceType, ref __FinancialServiceType, value);               
 
                 if (value != null) {
 
@@ -1211,6 +1262,7 @@ namespace RollsMary.Store.ViewModel {
                     RaisePropertyChanged("IsAutoAdjust");
                     RaisePropertyChanged("Vis_Transfer");
                     RaisePropertyChanged("Vis_WithStore");
+                    RaisePropertyChanged("Vis_IsInterest");
 
                     UcAmountVM.wAmount = 0;
                     UcAmountVM.wAmount_Win = 0;
@@ -1226,8 +1278,11 @@ namespace RollsMary.Store.ViewModel {
                     Reset_Detail_data();
 
                 }
-
                 RaisePropertyChanged("Vis_Centre");
+                //如果是null轉爲顯示， 則開始Check黑名單
+                if (_isFromNullToHasValue) {
+                    LoadAgentBlackList();
+                }
             }
         }
 
@@ -1268,6 +1323,8 @@ namespace RollsMary.Store.ViewModel {
 
                 RaisePropertyChanged("Vis_FinancialActionType");
                 RaisePropertyChanged("Vis_AreaType");
+                RaisePropertyChanged("Vis_IsInterest");
+
 
                 Reset_Detail_data();
 
@@ -1776,6 +1833,9 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        private long? __wProgramCentreRID;
+        public long? wProgramCentreRID { get { return __wProgramCentreRID; } set { Set(() => wProgramCentreRID, ref __wProgramCentreRID, value); } }
+
         private ObservableCollection<GetAgentChipsByCageResult> __AgentChipsByCage_Full_Data;
         public ObservableCollection<GetAgentChipsByCageResult> AgentChipsByCage_Full_Data {
             get { return __AgentChipsByCage_Full_Data; }
@@ -1853,6 +1913,17 @@ namespace RollsMary.Store.ViewModel {
 
         private ObservableCollection<GetChipIIOURefNo_ByAgentResult> __ChipIIOU_Data;
         public ObservableCollection<GetChipIIOURefNo_ByAgentResult> ChipIIOU_Data { get { return __ChipIIOU_Data; } set { Set(() => ChipIIOU_Data, ref __ChipIIOU_Data, value); } }
+
+        private ObservableCollection<GetProgramCentreAgentResult> _ProgramCentreAgentLst;
+        public ObservableCollection<GetProgramCentreAgentResult> ProgramCentreAgentLst {
+            get {
+                return _ProgramCentreAgentLst;
+            }
+
+            set {
+                Set(() => ProgramCentreAgentLst, ref _ProgramCentreAgentLst, value);
+            }
+        }
 
         #region Chips ByCage
 
@@ -2302,6 +2373,17 @@ namespace RollsMary.Store.ViewModel {
         private bool __iswMIType = false;
         public bool IswMIType { get { return __iswMIType; } set { Set(() => IswMIType, ref __iswMIType, value); } }
 
+        private char __wIsInterest = 'N';
+        public char wIsInterest {
+            get { return __wIsInterest; }
+            set { Set(() => wIsInterest, ref __wIsInterest, value); }
+        }
+
+        public bool Vis_IsInterest {
+            get { return FinancialServiceType == "DEPOSIT" && FinancialTranType == "HOLD"; }
+        }
+
+
         private string __wOperateRefNo;
         public string wOperateRefNo {
             get { return __wOperateRefNo; }
@@ -2559,14 +2641,29 @@ namespace RollsMary.Store.ViewModel {
 
                 List<Option> _rtn = new List<Option>();
 
-                if (Repayment_Full_Data != null) {
-                    foreach (var item in Repayment_Full_Data.Where(q => q.wRateType == 'M').OrderBy(o => o.wSourceCurrCode).GroupBy(g => g.wSourceCurrCode)) {
-                        _rtn.Add(new Option() { Key = item.Key, Title = Share.Global.OptionLst.CurrCodeLst.Options.Where(q => q.Key == item.Key).Select(s => s.Title).FirstOrDefault() });
-                    }
-                    if (_rtn.Count > 0) {
-                        ChipRtnCurrCode = _rtn.FirstOrDefault().Key;
+                if (Vis_Repayment) {
+                    if (Repayment_Full_Data != null) {
+                        foreach (var item in Repayment_Full_Data.Where(q => q.wRateType == 'M').OrderBy(o => o.wSourceCurrCode).GroupBy(g => g.wSourceCurrCode)) {
+                            _rtn.Add(new Option() { Key = item.Key, Title = Share.Global.OptionLst.CurrCodeLst.Options.Where(q => q.Key == item.Key).Select(s => s.Title).FirstOrDefault() });
+                        }
+                        if (_rtn.Count > 0) {
+                            ChipRtnCurrCode = _rtn.FirstOrDefault().Key;
+                        }
                     }
                 }
+
+                if (Vis_Allow_Freeze) {
+                    if (IOUAllowFreeze_Full_Data != null) {
+                        foreach (var item in IOUAllowFreeze_Full_Data.Where(q => q.wRateType == 'M').OrderBy(o => o.wSourceCurrCode).GroupBy(g => g.wSourceCurrCode)) {
+                            _rtn.Add(new Option() { Key = item.Key, Title = Share.Global.OptionLst.CurrCodeLst.Options.Where(q => q.Key == item.Key).Select(s => s.Title).FirstOrDefault() });
+                        }
+                        if (_rtn.Count > 0) {
+                            ChipRtnCurrCode = _rtn.FirstOrDefault().Key;
+                        }
+                    }
+                }
+
+
 
                 return _rtn;
             }
@@ -2580,7 +2677,14 @@ namespace RollsMary.Store.ViewModel {
                     __UcAmountVM_To.wAmount_Win = 0;
                 }
                 Set(() => ChipRtnRate, ref __ChipRtnRate, value);
-                Load_IOUOutstandingByAgent();
+                if (Vis_Repayment) {
+                    Load_IOUOutstandingByAgent();
+                }
+
+                if (Vis_Allow_Freeze) {
+                    Load_IOU_AllowFreeze();
+                }
+
                 Reset_ExchangeRate();
 
 
@@ -2592,12 +2696,25 @@ namespace RollsMary.Store.ViewModel {
 
                 List<Option> _rtn = new List<Option>();
 
-                if (Repayment_Full_Data != null) {
-                    foreach (var item in Repayment_Full_Data.Where(q => q.wRateType == 'M' && q.wSourceCurrCode == ChipRtnCurrCode).OrderBy(o => o.wSourceFxRate).GroupBy(g => g.wSourceFxRate)) {
-                        _rtn.Add(new Option() { Key = ((decimal)item.Key).ToString("#,##0.######"), Title = ((decimal)item.Key).ToString("#,##0.######") });
+                if (Vis_Repayment) {
+                    if (Repayment_Full_Data != null) {
+                        foreach (var item in Repayment_Full_Data.Where(q => q.wRateType == 'M' && q.wSourceCurrCode == ChipRtnCurrCode).OrderBy(o => o.wSourceFxRate).GroupBy(g => g.wSourceFxRate)) {
+                            _rtn.Add(new Option() { Key = ((decimal)item.Key).ToString("#,##0.######"), Title = ((decimal)item.Key).ToString("#,##0.######") });
+                        }
+                        if (_rtn.Count > 0) {
+                            ChipRtnRate = decimal.Parse(_rtn.FirstOrDefault().Key);
+                        }
                     }
-                    if (_rtn.Count > 0) {
-                        ChipRtnRate = decimal.Parse(_rtn.FirstOrDefault().Key);
+                }
+
+                if (Vis_Allow_Freeze) {
+                    if (IOUAllowFreeze_Full_Data != null) {
+                        foreach (var item in IOUAllowFreeze_Full_Data.Where(q => q.wRateType == 'M' && q.wSourceCurrCode == ChipRtnCurrCode).OrderBy(o => o.wSourceFxRate).GroupBy(g => g.wSourceFxRate)) {
+                            _rtn.Add(new Option() { Key = ((decimal)item.Key).ToString("#,##0.######"), Title = ((decimal)item.Key).ToString("#,##0.######") });
+                        }
+                        if (_rtn.Count > 0) {
+                            ChipRtnRate = decimal.Parse(_rtn.FirstOrDefault().Key);
+                        }
                     }
                 }
 
@@ -2911,7 +3028,7 @@ namespace RollsMary.Store.ViewModel {
             if (string.IsNullOrEmpty(UcCustomerVM.wCustCName)) {
                 //UcCustomerVM.wCustCName = UcAgentVM.wAgentCName;
 
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing,Lang.txtCustCName));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtCustCName));
                 return false;
 
             }
@@ -3058,6 +3175,7 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wRollingCentreRefNo = wRollingCentreRefNo;
                 pTM.wRollingCentrePlayType = wRollingCentrePlayType;
                 pTM.wRollingAgentCodeIn = wRollingAgentCodeIn;
+                pTM.wProgramCentreRID = wProgramCentreRID;
                 pTM.wRequestRID = wRequestRID;
                 pTM.wRequestSkipIVR = RequestDtl != null ? RequestDtl.HaveIVR : 'N';
                 //是否中了黑名單
@@ -3067,6 +3185,10 @@ namespace RollsMary.Store.ViewModel {
                     pTM.wWithStore = 'Y';
                     pTM.wWinFirst = 'Y';
                 }
+                if (FinancialServiceType == "TRANSFER") {
+                    pTM.wIsRecalStoreType = 'Y';
+                }
+
                 TransferModelExtend TCME = new TransferModelExtend();
                 TCME.FinancialTranType = FinancialTranType;
                 TCME.ActionType = FinancialActionType;
@@ -3678,15 +3800,15 @@ namespace RollsMary.Store.ViewModel {
                                         wCurrCode = _Fm_CurrCode,
                                         wFxRate = _Fm_FxRate,
                                         wFxRateToHKD = _Fm_FxRateToHKD,
-                                        wRefNo = "",
+                                        wRefNo = item.wRefNo,
                                         wRemark = _Final_Remark,
                                         wSysRemark = wSysRemark_Org,
                                         CapitalDtl = new CapitalTranDtl() {
                                             DtlID = _tmpDtlCount
                                             ,
-                                            wIOURefNo = item.wRefNo
+                                            wIOURefNo = item.wIOURefNo
                                             ,
-                                            wIOURid = item.wIOURid
+                                            wIOURid = item.wIOURid ?? 0
                                             ,
                                             wIOUType = item.wIOUType
                                             ,
@@ -4110,6 +4232,8 @@ namespace RollsMary.Store.ViewModel {
                                         wForeignRefNo = wForeignRefNo
                                         ,
                                         wOperateRefNo = wOperateRefNo
+                                        ,
+                                        wIsInterest = wIsInterest
                                     } :
                                     new CapitalTranDtl() {
                                         DtlID = _tmpDtlCount,
@@ -5344,7 +5468,7 @@ namespace RollsMary.Store.ViewModel {
             }
 
 
- 
+
 
 
             //wRemark = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To);
@@ -6345,8 +6469,10 @@ namespace RollsMary.Store.ViewModel {
 
                 //Search and fill back the amt to iou
                 if (FinancialServiceType == "WITHDRAWAL" && FinancialActionType == "REPAYMENT") {
-                    foreach (GetIOUOutstandingByAgentResult item in Repayment_Full_Data.Where(q => q.wRefNo == _data.wRefNo)) {
-                        item.wInputIOURtnAmt = _data.wWithdrawAmt;
+                    if (Repayment_Full_Data != null) {
+                        foreach (GetIOUOutstandingByAgentResult item in Repayment_Full_Data.Where(q => q.wRefNo == _data.wIOURefNo)) {
+                            item.wInputIOURtnAmt = Capital_Freeze_Data.Where(q => q.wIOURefNo == _data.wIOURefNo && q.wWithdrawAmt > 0).Sum(s => s.wWithdrawAmt);
+                        }
                     }
                 }
             }
@@ -6389,6 +6515,11 @@ namespace RollsMary.Store.ViewModel {
                     if (Vis_Allow_Freeze) {
                         UcAmountVM.wAmount = 0;
                     }
+
+
+                    RaisePropertyChanged("Vis_ChipRtnRateType");
+                    RaisePropertyChanged("ChipRtnCurrCodeList");
+                    RaisePropertyChanged("ChipRtnRateList");
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
@@ -6445,7 +6576,16 @@ namespace RollsMary.Store.ViewModel {
         private void Load_IOU_AllowFreeze() {
             if (IOUAllowFreeze_Full_Data != null) {
                 IOUAllowFreeze_Data = new ObservableCollection<GetIOUAllowFreeze_ByAgentResult>(IOUAllowFreeze_Full_Data.Where(q => q.wMType == Freeze_MType).ToList());
+
+
+                if (ChipRtnRateType == "D") {
+                    IOUAllowFreeze_Data = new ObservableCollection<GetIOUAllowFreeze_ByAgentResult>(IOUAllowFreeze_Full_Data.Where(q => q.wMType == Freeze_MType && q.wRateType == ChipRtnRateType.First()).ToList());
+                } else {
+                    IOUAllowFreeze_Data = new ObservableCollection<GetIOUAllowFreeze_ByAgentResult>(IOUAllowFreeze_Full_Data.Where(q => q.wMType == Freeze_MType && q.wRateType == ChipRtnRateType.First() && q.wSourceCurrCode == ChipRtnCurrCode && q.wSourceFxRate == ChipRtnRate).ToList());
+                }
             }
+
+
         }
 
         //Group Marker--------------------------------------------------------------------------------------------------------------------------------------------
@@ -6535,6 +6675,36 @@ namespace RollsMary.Store.ViewModel {
             #endregion
         }
 
+
+        private async void LoadProgramCentreAgent(string pAgentCodeIn) {
+            try {
+
+                GetProgramCentreAgentRt _rt = new GetProgramCentreAgentRt() {
+                    pAgentCodeIn = pAgentCodeIn
+                };
+
+                GetProgramCentreAgentRp programCentreRp = await __repository.GetProgramCentreAgentAsync(_rt);
+                if (programCentreRp.msg == "OK") {
+                    if (programCentreRp.wLst != null && programCentreRp.wLst.Any()) {
+                        ProgramCentreAgentLst = new ObservableCollection<GetProgramCentreAgentResult>()
+                        { new GetProgramCentreAgentResult() { RowID = 0, ProgramName = string.Empty } };
+
+                        foreach (var item in programCentreRp.wLst) {
+                            ProgramCentreAgentLst.Add(item);
+                        }
+
+                    } else {
+                        ProgramCentreAgentLst = null;
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, programCentreRp.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, ex.Message);
+            } finally {
+            }
+        }
+
         //--------------------------------------------------------------------------------------------------------------------------------------------
         private void Reset_ChipIIOU() {
             wIOURefNo = null;
@@ -6611,7 +6781,7 @@ namespace RollsMary.Store.ViewModel {
 
         private void Reset_ExchangeRate() {
             UcAmountVM_To.IsMonthRate = false;
-            if (Vis_Repayment && ChipRtnRateType == "M" && ChipRtnRate != null && ChipRtnCurrCode != null) {
+            if ((Vis_Repayment || Vis_Allow_Freeze) && ChipRtnRateType == "M" && ChipRtnRate != null && ChipRtnCurrCode != null) {
 
                 //if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
                 //    wExchangeFxRate = 1;
@@ -6706,6 +6876,7 @@ namespace RollsMary.Store.ViewModel {
             RaisePropertyChanged("Vis_OperateRefNo");
             RaisePropertyChanged("Vis_ForeignRefNo");
             RaisePropertyChanged("Vis_BPlayRefNo");
+            RaisePropertyChanged("Vis_Program");
         }
 
         private async void SendMessage(long? rowid, TransferCentreModel pTCM) {
@@ -7162,7 +7333,7 @@ namespace RollsMary.Store.ViewModel {
                     return true;
                 }
             }
-          
+
 
             return false;
         }
@@ -7296,7 +7467,7 @@ namespace RollsMary.Store.ViewModel {
 
         public bool Vis_ChipRtnRateType {
             get {
-                if (Repayment_Full_Data != null) {
+                if (Vis_Repayment && Repayment_Full_Data != null) {
 
                     if (Repayment_Full_Data.Where(q => q.wRateType == 'M').Count() > 0) {
                         return AreaType == "O" || FinancialTranType == "CHIPI" ? true : false;
@@ -7307,6 +7478,15 @@ namespace RollsMary.Store.ViewModel {
                         return false;
                     }
 
+                } else if (Vis_Allow_Freeze && IOUAllowFreeze_Full_Data != null) {
+                    if (IOUAllowFreeze_Full_Data.Where(q => q.wRateType == 'M').Count() > 0) {
+                        return AreaType == "O" || FinancialTranType == "CHIPI" ? true : false;
+                    } else {
+                        if (ChipRtnRateType != "D") {
+                            ChipRtnRateType = "D";
+                        }
+                        return false;
+                    }
                 } else {
                     if (ChipRtnRateType != "D") {
                         ChipRtnRateType = "D";
@@ -7374,6 +7554,7 @@ namespace RollsMary.Store.ViewModel {
         public bool Vis_ForeignRefNo { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
 
         public bool Vis_BPlayRefNo { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
+        public bool Vis_Program { get { return (FinancialTranType == "HOLD") && new string[] { "DEPOSIT" }.Contains(FinancialServiceType); } }
 
         public bool Vis_UcAgentVM_Repayment {
             get {
@@ -7452,5 +7633,5 @@ namespace RollsMary.Store.ViewModel {
         }
     }
 
-    
+
 }

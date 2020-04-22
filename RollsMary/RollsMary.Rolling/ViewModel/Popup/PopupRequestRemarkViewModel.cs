@@ -1,6 +1,7 @@
 ﻿using RollsMary.Rolling.RollingService;
 using RollsMary.Rolling.Service;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Windows;
 
@@ -36,6 +37,14 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             get { return __Remark; }
             set {
                 Set(() => Remark, ref __Remark, value);
+            }
+        }
+
+        private long? __UpdatedUserRID;
+        public long? UpdatedUserRID {
+            get { return __UpdatedUserRID; }
+            set {
+                Set(() => UpdatedUserRID, ref __UpdatedUserRID, value);
             }
         }
 
@@ -86,43 +95,45 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         public override void Run_SaveCommand() {
             _rt.pResponseRemark = Remark;
+            UpdatedUserRID = UpdateUserRid;
             if (_rt.pRecStatus == "W") {
                 _rt.pUpdBy = UpdateUserRid ?? 0;
             }
-            //if (_rt.pAction == "R") {
-            //    if (_rt.pUpdBy == UpdateUserRid) {
-            //        Check_ActionCodeProcess("REJECTREQUEST", new ModelBase(), "POPUPPITREQUESTREMARK");
-            //    } else {
-            //        ShowMessage(DialogType.Error, Lang.msgErrorNotInitialFollower);
-            //    }
-            //}
-
-            Save_Data(_rt);
-            base.Run_SaveCommand();
+            if (_rt.pAction == "R") {
+                Check_ActionCodeProcess("REJECTREQUEST", new ModelBase(), "POPUPPITREQUESTREMARK");
+            } else {
+                Save_Data(_rt);
+                base.Run_SaveCommand();
+            }
         }
 
         private async void Save_Data(SetPitRequestCageActionRt pRt) {
             if (pRt.pRecStatus == "W") {
-                pRt.pUpdBy = UpdateUserRid ?? 0;
+                pRt.pUpdBy = UpdatedUserRID ?? 0;
             }
-            if (pRt.pUpdBy == UpdateUserRid) {
-                string _rtn = await _repository.SetPitRequestCageAction(pRt);
-                if (_rtn == "OK") {
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    Run_CloseCommand(PopupResultType.Success);
+            if (pRt.pUpdBy == UpdatedUserRID) {
+                if (UpdatedUserRID != UpdateAuthRid) {
+                    string _rtn = await _repository.SetPitRequestCageAction(pRt);
+                    if (_rtn == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        Run_CloseCommand(PopupResultType.Success);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn);
+                    }
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn);
+                    ShowMessage(DialogType.WarningConfirm, Lang.global_msgConflictAuth);
                 }
             } else {
                 ShowMessage(DialogType.Error, Lang.msgErrorNotInitialFollower);
             }
         }
 
-        //public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-        //    if (pActionType == "REJECTREQUEST") {
-
-        //    }
-        //}
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "REJECTREQUEST") {
+                Save_Data(_rt);
+                base.Run_SaveCommand();
+            }
+        }
         #endregion
     }
 }

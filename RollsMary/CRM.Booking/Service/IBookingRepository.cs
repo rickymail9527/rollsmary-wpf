@@ -17,6 +17,10 @@ namespace CRM.Booking.Service {
 
         GetMUsr_ByIdRp GetMUsr_ById(GetMUsr_ByIdRt pRt);
 
+        GetProgramAgentLstRp GetProgramAgentLst(GetProgramAgentLstRt pRt);
+
+        GetProgramLstRp GetProgramLst(GetProgramLstRt pRt);
+
         #region 其他消費
         ActionBookingAdditionalExpensesRp ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, long pBookingRid, ActionType pType);
 
@@ -224,8 +228,6 @@ namespace CRM.Booking.Service {
         GetLockServiceCounterForHotelRequestRp GetLockServiceCounterForHotelRequest(GetLockServiceCounterForHotelRequestRt pRt);
 
         SetLockServiceCounterForHotelRequestRp SetLockServiceCounterForHotelRequest(SetLockServiceCounterForHotelRequestRt pRt, ActionType pType);
-
-        GetPersonListRp GetPersonList();
         #endregion
 
         #region 酒店
@@ -293,8 +295,6 @@ namespace CRM.Booking.Service {
 
         GetPassengerByBookingRidRp GetPassengerByBookingRid(GetPassengerByBookingRidRt pRt);
 
-        GetPassengerDuplicateValuesRp GetPassengerDuplicateValues(GetPassengerDuplicateValuesRt pRt);
-
         GetPassengerDetailsByAirTicketNoRp GetPassengerDetailsByAirTicketNo(GetPassengerDetailsByAirTicketNoRt pRt);
 
         GetPassengerDetailListByTypeRp GetPassengerDetailListByType(GetPassengerDetailListByTypeRt pRt);
@@ -321,9 +321,9 @@ namespace CRM.Booking.Service {
         #endregion
 
         #region 部門酒店訂房管理    
-        GetDeptRoomRequestHotelLstRp GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt);
+        GetDeptRoomSummaryRp GetDeptRoomSummary(GetDeptRoomSummaryRt pRt);
 
-        GetDeptRoomRequestSummaryLstRp GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt);
+        GetDeptRoomRequestHotelLstRp GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt);
 
         SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt);
 
@@ -332,14 +332,6 @@ namespace CRM.Booking.Service {
         GetDeptRequestRoomLstRp GetDeptRequestRoomLst(GetDeptRequestRoomLstRt pRt);
 
         GetDeptResponseRoomLstRp GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt);
-
-        GetDeptReqRoomSummaryRp GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt);
-
-        GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt);
-
-        GetDeptRoomEventLstRp GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt);
-
-        GetDeptRoomWeekCalendarSummaryRp GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt);
 
         GetRollingWinLossForDeptRoomRp GetRollingWinLossForDeptRoom(GetRollingWinLossForDeptRoomRt pRt);
 
@@ -366,6 +358,12 @@ namespace CRM.Booking.Service {
         GetBookingHotelOfSunTripRp GetBookingHotelOfSunTrip(GetBookingHotelOfSunTripRt pRt);
 
         SetDeptRequsetRoomTestModeRp SetDeptRequsetRoomTestMode(SetDeptRequsetRoomTestModeRt pRt);
+
+        GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt);
+
+        SetDeptRoomFollowQueryRp SetDeptRoomFollowQuery(SetDeptRoomFollowQueryRt pRt);
+
+        GetDeptRoomFollowQueryRp GetDeptRoomFollowQuery(GetDeptRoomFollowQueryRt pRt);
         #endregion
 
         #region Cash Transfer

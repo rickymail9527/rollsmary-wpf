@@ -59,6 +59,14 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetMUsr_ById(pRt));
         }
 
+        public GetProgramAgentLstRp GetProgramAgentLst(GetProgramAgentLstRt pRt) {
+            return this.Invoke(_client => _client.GetProgramAgentLst(pRt));
+        }
+
+        public GetProgramLstRp GetProgramLst(GetProgramLstRt pRt) {
+            return this.Invoke(_client => _client.GetProgramLst(pRt));
+        }
+
         #region 其他消費
         public ActionBookingAdditionalExpensesRp ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, long pBookingRid, ActionType pType) {
             return this.Invoke(_client => _client.ActionBookingAdditionalExpenses(pRt, pBookingRid, pType));
@@ -437,10 +445,6 @@ namespace CRM.Booking.Service {
         public SetLockServiceCounterForHotelRequestRp SetLockServiceCounterForHotelRequest(SetLockServiceCounterForHotelRequestRt pRt, ActionType pType) {
             return this.Invoke(_client => _client.SetLockServiceCounterForHotelRequest(pRt, pType));
         }
-
-        public GetPersonListRp GetPersonList() {
-            return this.Invoke(_client => _client.GetPersonList());
-        }
         #endregion
 
         #region 酒店
@@ -566,10 +570,6 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetPassengerByBookingRid(pRt));
         }
 
-        public GetPassengerDuplicateValuesRp GetPassengerDuplicateValues(GetPassengerDuplicateValuesRt pRt) {
-            return this.Invoke(_client => _client.GetPassengerDuplicateValues(pRt));
-        }
-
         public GetPassengerDetailsByAirTicketNoRp GetPassengerDetailsByAirTicketNo(GetPassengerDetailsByAirTicketNoRt pRt) {
             return this.Invoke(_client => _client.GetPassengerDetailsByAirTicketNo(pRt));
         }
@@ -620,12 +620,12 @@ namespace CRM.Booking.Service {
         #endregion
 
         #region 部門酒店訂房管理
-        public GetDeptRoomRequestHotelLstRp GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt) {
-            return this.Invoke(_client => _client.GetDeptRoomRequestHotelLst(pRt));
+        public GetDeptRoomSummaryRp GetDeptRoomSummary(GetDeptRoomSummaryRt pRt) {
+            return this.Invoke(_client => _client.GetDeptRoomSummary(pRt));
         }
 
-        public GetDeptRoomRequestSummaryLstRp GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt) {
-            return this.Invoke(_client => _client.GetDeptRoomRequestSummaryLst(pRt));
+        public GetDeptRoomRequestHotelLstRp GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt) {
+            return this.Invoke(_client => _client.GetDeptRoomRequestHotelLst(pRt));
         }
 
         public SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt) {
@@ -642,22 +642,6 @@ namespace CRM.Booking.Service {
 
         public GetDeptResponseRoomLstRp GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt) {
             return this.Invoke(_client => _client.GetDeptResponseRoomLst(pRt));
-        }
-
-        public GetDeptReqRoomSummaryRp GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt) {
-            return this.Invoke(_client => _client.GetDeptReqRoomSummary(pRt));
-        }
-
-        public GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt) {
-            return this.Invoke(_client => _client.GetDeptRoomCalendarSummary(pRt));
-        }
-
-        public GetDeptRoomEventLstRp GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt) {
-            return this.Invoke(_client => _client.GetDeptRoomEventLst(pRt));
-        }
-
-        public GetDeptRoomWeekCalendarSummaryRp GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt) {
-            return this.Invoke(_client => _client.GetDeptRoomWeekCalendarSummary(pRt));
         }
 
         public GetRollingWinLossForDeptRoomRp GetRollingWinLossForDeptRoom(GetRollingWinLossForDeptRoomRt pRt) {
@@ -710,6 +694,18 @@ namespace CRM.Booking.Service {
 
         public SetDeptRequsetRoomTestModeRp SetDeptRequsetRoomTestMode(SetDeptRequsetRoomTestModeRt pRt) {
             return this.Invoke(_client => _client.SetDeptRequsetRoomTestMode(pRt));
+        }
+
+        public GetDeptReqRoomFollowSummaryRp GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt) {
+            return this.Invoke(_client => _client.GetDeptReqRoomFollowSummary(pRt));
+        }
+
+        public SetDeptRoomFollowQueryRp SetDeptRoomFollowQuery(SetDeptRoomFollowQueryRt pRt) {
+            return this.Invoke(_client => _client.SetDeptRoomFollowQuery(pRt));
+        }
+
+        public GetDeptRoomFollowQueryRp GetDeptRoomFollowQuery(GetDeptRoomFollowQueryRt pRt) {
+            return this.Invoke(_client => _client.GetDeptRoomFollowQuery(pRt));
         }
         #endregion
 

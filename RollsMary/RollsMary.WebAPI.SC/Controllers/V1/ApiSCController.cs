@@ -89,16 +89,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         private const string __privateKey_SUNTRIP = __privatekey_SC;
 
         private const string __publickey_PIT_XML = "-----BEGIN PUBLIC KEY-----"
-                                                   + "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxigiCktM5CJBZnfoVqNr"
-                                                   + "lsGlcd0NYNe7zU/Tyo7HRF4WTYeLYxxdy+/Kv4Tv9oOxyOr2JRPvex66BHQaE9jf"
-                                                   + "VxZTDXdQ5/pyZZmdVxJK6fVRwJj8a0W6VHp3xoRHHPcNdb7dZ9X+y3Nb1Y86Mh9n"
-                                                   + "XdFi7GjJ6kI6/kShub2AwiLWDjMh3s78ZjmG0qAf4FHW6oDle9jatczkmrRXEPm2"
-                                                   + "gPOCThT4Woni7SqMxNYZp9UvLvEs2nDPmPeaurvXNaWm6cwoZXSE6dCRrUZdD/xH"
-                                                   + "LmHg7vwe+E7I8rTgHzFtLwQ02Hs4yf0AN8BlkWVIBgzuc/8x9gO9nXLXctc08WeY"
-                                                   + "1QIDAQAB"
+                                                   + "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCt6/+9x3QbZPrpIiS0amTh8aun"
+                                                   + "bfSB8Uafw4ILWGDJZ9YI0ph+iUhIComrwka62Fyunzv3/2CDJNmtNv0cVhWWC0X/"
+                                                   + "zP7kJGE4ik90h68pbjzBJy8ojBCztj6dUIaGgbDoVaNqoLo65mDKnv3Vv/QY20kp"
+                                                   + "VD223iFKxWS6uWx2sQIDAQAB"
                                                    + "-----END PUBLIC KEY-----";
-        private const string __publickey_PIT = "BgIAAACkAABSU0ExAAQAAAEAAQBRH43oQATwVEfTpOCMq2Rs8YKVFat0dX9B5US7UZhEjjp5agDS6a5vNsfqlifF8FneEbcYyEIvdxyoF5OQS1IgWb+KGAHn3lT4/aHSK0BkiRSU5hPdvWcXscIXzJh74GdROkKh7HsOnL35dwxG4G1mVCsudXPHj5yia0gWA9ozxw==";
-        private const string __privatekey_PIT = "BwIAAACkAABSU0EyAAQAAAEAAQBRH43oQATwVEfTpOCMq2Rs8YKVFat0dX9B5US7UZhEjjp5agDS6a5vNsfqlifF8FneEbcYyEIvdxyoF5OQS1IgWb+KGAHn3lT4/aHSK0BkiRSU5hPdvWcXscIXzJh74GdROkKh7HsOnL35dwxG4G1mVCsudXPHj5yia0gWA9ozx2Nt0CFekGOJhOboumOh2O29irpU9cK36LlYifiU1rxMXFJ1BU5+4fPQcK+PPuf927rkU2M8XbbwC2bsmPQpFf67aL8kChZYqqbismVuv2gmAy4yOeiLam6tvPghffvlj/AkKUxPSeKScKEOO1rIe615hevyoDw50DancpWjq7TINdfREh/AygR9pkWUjLC8goXGfwIxrquYw9vzr4OAUVQ4w5W9IPuT5L2dl+IuWBu3S9CJfDKq5uYZrIYp8BYCX2m9bkQN8tAmpqpBNsQSUCMHcBJRMKE6e0go3L750iw4jvU+84qYEKfzmU1fCp7tpu8V+qMnnxlI7q9fRkubcla6ENU40iz4hpWasZTL5hGBP2N3DzyDeB68vhuRIlYcS3Lz4DNYRQpdh89B15gRM7wEktaq1frmyorLwsqJAHBKEavgSIGZvj1m4EJ2q237GFJu8mTzGXmGywCaphT5MPBH2zjbvhGi8YTx0kmGB4blqkL+iKkspDkEDRKhEupSkmiDNQCLL9ZVcMgRoonxXuW6VvSVN2g33FyQvanSPQRMZNKbRb6wdEHA4Ip1jOjJwu1dVwEGhlFj8DsRx4FCt6E=";
+        private const string __publickey_PIT = "BgIAAACkAABSU0ExAAQAAAEAAQCxdmy5umTFSiHetj1UKUnbGPS/1f2eymDmOrqgaqNV6LCBhoZQnT62sxCMKC8nwTxuKa+HdE+KOGEk5P7M/0ULlhVWHP02rdkkg2D/9zufrlzYukbCq4kKSEiJfpjSCNZnyWBYC4LDn0bxgfRtp6vx4WRqtCQi6fpkG3THvf/rrQ==";
+        private const string __privatekey_PIT = "BwIAAACkAABSU0EyAAQAAAEAAQCxdmy5umTFSiHetj1UKUnbGPS/1f2eymDmOrqgaqNV6LCBhoZQnT62sxCMKC8nwTxuKa+HdE+KOGEk5P7M/0ULlhVWHP02rdkkg2D/9zufrlzYukbCq4kKSEiJfpjSCNZnyWBYC4LDn0bxgfRtp6vx4WRqtCQi6fpkG3THvf/rreuoIMfIU8sGsBgy40H5NvnZgV0HpQ1KNE2zI+hyVYsED0mPaCHWofab1i1yXPa5SUet5GH5uUqXR7qr9f7YJsPTd/SBjSjyELq0h7FXVcHnEK6ECmFiMpLvrmO1W91ZTSOMyb0uncqtR83JE4ZQlDKqcpSqadUT6RhUFq07kSbk6XfyX3i5lpLkNJnZJPJoCYaRtY9KRqJogMGRPXYPP43dFyF/m7KwPfdgfhGSHgnlfpA/JUJ0aFH5xCJU/adZwVUyYryj0AV8BT7Oj9p2dCdipNyHCAWa8QWM/tPW43ThEqhYlnBhzgCMuZdvNdmSmfcKTbAzOkkpUDw82WQtoKPM7hfOPwhr4p/dnH6m4rLFQM83+o+xI4Oj6u7i35k0c214DjJyKrrDrYLm3BtEOYWEzZ/s684AQbGlS5E0oVNH9RYbj+NKAL0pYgvmg5ysReqq4XA8HqH/drpBkTeVEDKm1j9w4Y8N9rfKTUKWPjlhmp+a/wxo3n0PvUYlTcGc/n05q/nxZjnQ2XL3uXFXoW8baOCwuLTgHtesrEE8oGOcb2lNm6KPVeSCi0/GUxgH0YXpuxH5bsPRUnepCfGov5s=";
 
         private const string __publickey_SCService = "BgIAAACkAABSU0ExAAgAAAEAAQDVmGfxNNdy13KdvQP2Mf9z7gwGSGWRZcA3AP3JOHvYNAQvbTEf4LTyyE74Hvzu4GEuR/wPXUatkdDphHRlKMzppqU117u6mveYz3DaLPEuL9WnGdbEjCrt4ola+BROgvOAtvkQV7Sa5My12th75YDq1lHgH6DShjlm/M7eITMO1iLCgL25oUT+OkLqyWjsYtFdZx8yOo/VW3PL/tVn3b51DfccR4TGd3pUukVr/JjAUfXpShJXnZllcvrnUHcNUxZX39gTGnQEuh577xMl9urIsYP274S/yu/LXRxji4dNFl5Ex47K00/Nu9dgDd1xpcGWa6NW6HdmQSLkTEsKIijG";
         private const string __privatekey_SCService = "BwIAAACkAABSU0EyAAgAAAEAAQDVmGfxNNdy13KdvQP2Mf9z7gwGSGWRZcA3AP3JOHvYNAQvbTEf4LTyyE74Hvzu4GEuR/wPXUatkdDphHRlKMzppqU117u6mveYz3DaLPEuL9WnGdbEjCrt4ola+BROgvOAtvkQV7Sa5My12th75YDq1lHgH6DShjlm/M7eITMO1iLCgL25oUT+OkLqyWjsYtFdZx8yOo/VW3PL/tVn3b51DfccR4TGd3pUukVr/JjAUfXpShJXnZllcvrnUHcNUxZX39gTGnQEuh577xMl9urIsYP274S/yu/LXRxji4dNFl5Ex47K00/Nu9dgDd1xpcGWa6NW6HdmQSLkTEsKIijGa2v5p5zNvPEAn8W4kotXOoSF/MG6/keWhdeeL02Ax0lEwYEo8pXsLxXM7eDl+5fowvPq/mytgFm8LCrBKd5ZsHGIXzBnynqQVZ1qNaLCsIch+TQbm4jSssovWPk1THI9Wf2xIcVZcQjc+gRD5cXS06l+e68kh2nSL6LkLUlXEf2/XKKGMmqTg8orwPWcsgJEY3oSMmkG3tjdVoMsLP9jrakOZL8Y9MLxD07cw6TiH3PXWINLMCzVSAq9+m6e3VyoX6ikdeSGKj80DY5UcVQUADpXnU1SujaqWQDlsHVKMWfQogGoYpSbyOjPr/SJD6p9OIOtdj+7JVZXsDtJvOlzyLUJ6tJmxMInX/cQnmEe6MTmF3q1UAb8frcyidiXfs0Jxif0jqFtfErjRW0+10piRCa25vQ8xeFdkk59Nf03RhwstcwF3GF8dlsSzsnnfFKAFsOj0Hfej0tAFKH/6z8Zyay0fxm1IsJ6R3McIFp+ecI0z1wDBuEefuLbBLJKu+6X5TTgJijbg63hKdZAnk0wBAvbbjFVDX3PbEW8wZUGFpcRQonmSk0llACPSb+B9fBRDjQCx2owlUOuvL2CZBFMpnbC1CEO88m+8xULdWdlGTSmuMftBxcNeKr58Wy+lXjRY3VhTnPmVAfC9oDgojEkWBKIpbN29dSeOjRBFaHuP8HAx3AF4DHhQRHde/tvfkAeLIj4kbvjDg/D6eM80yQjMt1WfzLmdVeq3dy4PjBe8Jpza0j9ah5SerzhHdJkRC/A/MuRRSrkjBphXYEL+Yde9n50DCYdiGq/zNL2OOw0uLHrNIws2doYWAO96YO2SmIBFWIm/O/a6508hWwNdss7ve3ppAcJr0sv2akWGTFJr24Mwp6qYQDhmS+8fgVE/fVgfxPqa8zjhm2voKO9O19tZSuN31TkWQRqJhVCCQUjpLD1KRdDa4lmEOW6xFWWiskzTb5Z4oIUtfNsz6C4Bp7TSYcXerC5JIL+viQY2gUDeH8ZEI8fjbtUDh3R+IYPlgiZLFBau+CvcyCcdVIcRa4srXOGImdV/a1SH3H+/PzdO4O0hvEVJHGq2CaBKdzQHMbbyUv3t5SMBOkxR3Zuwtnk4xmGQNcyqtw+eNPS3w5svs63kH9C/j33JjjQW6VCpyZdah5l++Djn14Cpt5pnwQXK7x+ujrGgMxSJJ2DwEwPeKk=";
@@ -327,7 +324,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
 
                     } else if (!(_rp.sys_source == "TG" && (_rp.sys_function == "SETEXPTRANSFER" || _rp.sys_function == "SETEXPTRANSFER_V2"))
-                        && !(_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETIVR", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" }.Contains(_rp.sys_function))
+                        && !(_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETIVR", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL",
+                            "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS",
+                            "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION",
+                            "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET",
+                            "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET",
+                            "RESERVATION_IVR"
+                        }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE", "SYNC_EXPENSE_V2", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
                         && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
@@ -337,7 +340,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wMsg += "Parameter: sys_source and sys_function not match";
                         _isValid = false;
                     } else if (_rp.sys_source != "PITPAD"
-                        && !(_rp.sys_source == "SUN" && new string[] { "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" }.Contains(_rp.sys_function))
+                        && !(_rp.sys_source == "SUN" && new string[] { "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET", "RESERVATION_IVR" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "SUNTRIP" && new string[] { "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function))
                         && _rp.TG_SetExpTransfer_Data.Count == 0
                         && _rp.SUN_SetTransferCentre_Data.Count == 0
@@ -388,7 +391,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
 
                     //Add verify_digits
-                    if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" }.Contains(_rp.sys_function)) ||
+                    if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" , "RESERVATION_IVR" }.Contains(_rp.sys_function)) ||
                             (_rp.sys_source == "SUNTRIP" && new string[] { "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function)) ||
                             (_rp.sys_source == "BTM" && new string[] { "QR_EXPENSE" }.Contains(_rp.sys_function))) {
                         if (_ivr != null) {
@@ -463,14 +466,17 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         string _smsResultMsg = "";
                         if (!(_rp.sys_source == "TG" && _rp.sys_function == "SETEXPTRANSFER_V2")
                         && !(_rp.sys_source == "SUN" && new string[] { "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT" ,
-                         "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE","SET_AG_BPLAYRATIO","SET_AG_BPLAYRATIO_COMP","SET_AG_SELF_CONDITIONSET","SET_AG_DOWN_CONDITIONSET","SET_AG_HOLD_CHIP_TRAN","SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET"}.Contains(_rp.sys_function))
+                         "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE","SET_AG_BPLAYRATIO","SET_AG_BPLAYRATIO_COMP",
+                         "SET_AG_SELF_CONDITIONSET","SET_AG_DOWN_CONDITIONSET","SET_AG_HOLD_CHIP_TRAN","SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET"}.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE_V2" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
                         && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
                         ) {
                             //_smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
-                            //if (_rp.dial_code == "86")
-                            _smsResultMsg = _smsInfo.SetOneTimePassword(_rp.dial_code, _rp.tel, _rp.agentcodein, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
+                            if (_rp.dial_code == "86")
+                                _smsResultMsg = _smsInfo.SetOneTimePassword(_rp.dial_code, _rp.tel, _rp.agentcodein, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
+                            else
+                                _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
                         } else {
                             _smsResultMsg = "OK";
                         }
@@ -1044,7 +1050,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 }
                                 break;
                             case "SUN":
-                            CaseSUN:
+                                CaseSUN:
                                 switch (_requestData.sys_function) {
                                     case "SETTRANSFERCENTRE":
                                         #region SETTRANSFERCENTRE
@@ -1093,7 +1099,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             pRequestID = _rp.wRequestID,
                                             pLicense_Key = _rp.license_key,
                                             pTransferModel_FM = _fromData,
-                                            pTransferModel_TO = _toData
+                                            pTransferModel_TO = _toData,
+                                            pTransferModel_Preview = _requestData.SUN_SetTransferCentre_Preview
                                         }, ref __errNo, ref __errMsg);
 
                                         _transferCentreModel = _transferCentreResultLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTransferCentreModel>()).ToList();
@@ -2093,6 +2100,38 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         }
                                         #endregion
                                         break;
+                                    case "RESERVATION_IVR":
+                                        #region RESERVATION_IVR
+
+                                        _webApiInfo.SetPitTranRequestApi_IVR(new SetPitTranRequestApi_IVRRt() {
+                                            pUUID = _requestData.guid,
+                                            pRequestID = _rp.wRequestID,
+                                            pAgentCodeIn_Auth = (string.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth),
+                                            pIVRPWD = _IVRPassword
+                                        }
+                                        , ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                        if (_apiDone_ErrCode != 0) {
+                                            _rtn.wStatus = "RESERVATION_IVR Failed";
+                                            _rtn.wStatusMsg = "All Password OK But RESERVATION_IVR Failed";
+                                            _rtn.wMsgNo = _apiDone_ErrCode ?? 999;
+                                            _rtn.wSuccess = false;
+                                            _rtn.wMsg += _apiDone_ErrMsg;
+                                            _isValid = false;
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                            return _rtn;
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "RESERVATION_IVR OK";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+                                        #endregion
+                                        break;
                                 }
                                 break;
                             case "IPAD3BO":
@@ -2208,15 +2247,16 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             _rtn.wSuccess = _rtn.wSuccess || (_syncExpRtn.wMsgNo == 0);
                                             if (_syncExpRtn.wSuccess) {
                                                 _rtnExpenseRid.Add(_rtn.wRtnStr);
-                                            } else {
-                                                return _rtn;
                                             }
+                                            //else {
+                                            //    return _rtn;
+                                            //}
                                         }
-                                        _rtn.wRtnStr = _rtnExpenseRid.Aggregate((i, j) => i + "," + j);
-
                                         if (_rtnExpenseRid.Count > 0) {
-                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                            _rtn.wRtnStr = _rtnExpenseRid.Aggregate((i, j) => i + "," + j);
                                         }
+
+                                        _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", (_syncExpRtn.wSuccess) ? 'Y' : 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                         #endregion
                                         break;
                                 }
@@ -2505,18 +2545,20 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         } else {
                             if (_resultLst.Count > 0) {
                                 SC_SetResetOTPResult _rec = _resultLst.FirstOrDefault();
-                                //Data.RequestModels.SMS.SetTransferSMSRt _smsRt = new Data.RequestModels.SMS.SetTransferSMSRt() {
-                                //    pTelNo = "+" + _rec.wDial_Code + "-" + _rec.wTel,
-                                //    pAgentCodeIn = _rec.wAgentCodeIn,
-                                //    pResult = _resultLst.FirstOrDefault().wOneTimePassword,
-                                //    pSMSType = SMSTemplateType.SMS_ONETIME_PW,
-                                //    pRowID = _resultLst.FirstOrDefault().wRequestID,
-                                //    pCompNo = 95
-                                //};
+                                Data.RequestModels.SMS.SetTransferSMSRt _smsRt = new Data.RequestModels.SMS.SetTransferSMSRt() {
+                                    pTelNo = "+" + _rec.wDial_Code + "-" + _rec.wTel,
+                                    pAgentCodeIn = _rec.wAgentCodeIn,
+                                    pResult = _resultLst.FirstOrDefault().wOneTimePassword,
+                                    pSMSType = SMSTemplateType.SMS_ONETIME_PW,
+                                    pRowID = _resultLst.FirstOrDefault().wRequestID,
+                                    pCompNo = 95
+                                };
                                 string _smsResultMsg = "";
                                 //_smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
-                                //if (_rp.dial_code == "86")
-                                _smsResultMsg = _smsInfo.SetOneTimePassword(_rec.wDial_Code, _rec.wTel, _rec.wAgentCodeIn, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
+                                if (_rec.wDial_Code == "86")
+                                    _smsResultMsg = _smsInfo.SetOneTimePassword(_rec.wDial_Code, _rec.wTel, _rec.wAgentCodeIn, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
+                                else
+                                    _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
 
                                 _rtn.wMsgNo = _smsResultMsg == "OK" ? 0 : 999;
                                 _rtn.wSuccess = _smsResultMsg == "OK" ? true : false;
@@ -3803,5 +3845,93 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             }
             return _rp;
         }
+
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public SUN_GetAllowTransferLocationRp SUN_GetAllowTransferLocation(SUN_GetAllowTransferLocationRt pRt) {
+            string _rtnMsg = string.Empty;
+            SUN_GetAllowTransferLocationRp _rtn = new SUN_GetAllowTransferLocationRp();
+            try {
+                List<SUN_GetAllowTransferLocationResult> _rs = _webApiInfo.SUN_GetAllowTransferLocation(pRt.wAgentCodeIn, pRt.wCurrCode, ref _rtnMsg);
+                _rtn.wMsg = _rtnMsg;
+                if (_rtnMsg != "OK") {
+                    _rtn.wMsgNo = 999;
+                } else {
+                    _rtn.wMsgNo = 0;
+                    _rtn.wLst = _rs;
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public SUN_GetTransferPreviewRp SUN_GetTransferPreview(SetRequest pRt) {
+            string _rtnMsg = string.Empty;
+            int? _rtnCode = 0;
+            SUN_GetTransferPreviewRp _rtn = new SUN_GetTransferPreviewRp();
+            try {
+
+                SUN_SetTransferCentreRt _rt = new SUN_SetTransferCentreRt();
+
+                string _SunAppsUpdateBy;
+                _SunAppsUpdateBy = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "SUNAPP_USER_RID" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
+
+                if (string.IsNullOrEmpty(_SunAppsUpdateBy)) {
+                    _SunAppsUpdateBy = "100000001";
+                }
+
+
+                List<SUNAppTransferModel> _fromData = new List<SUNAppTransferModel>();
+                List<SUNAppTransferModel> _toData = new List<SUNAppTransferModel>();
+
+                foreach (var item in pRt.SUN_SetTransferCentre_Data) {
+
+
+                    _fromData.Add(new SUNAppTransferModel() {
+                        wAgentCodeIn = item.wAgentCodeIn,
+                        wAgentCodeIn_Auth = item.wAgentCodeIn_auth,
+                        wCName = item.wCName,
+                        wCName_Auth = string.IsNullOrEmpty(item.wCName_auth) ? item.wCName : item.wCName_auth,
+                        wAmount = item.wAmount,
+                        wCurrCode = item.wCurrCode,
+                        wUpdBy = long.Parse(_SunAppsUpdateBy),
+                        wAuthby = long.Parse(_SunAppsUpdateBy),
+                    });
+
+                    foreach (var Subitem in item.Sub_Data) {
+
+                        _toData.Add(new SUNAppTransferModel() {
+                            wAgentCodeIn = Subitem.wAgentCodeIn,
+                            wCName = Subitem.wCName,
+                            wAmount = Subitem.wAmount,
+                            wCurrCode = Subitem.wCurrCode,
+                            wLocation = Subitem.wLocation
+                        });
+
+                    }
+                }
+
+
+                List<SUN_GetTransferPreviewResult> _rs = _webApiInfo.SUN_GetTransferPreview(new SUN_SetTransferCentreRt() {
+                    pLicense_Key = pRt.license_key,
+                    pTransferModel_FM = _fromData,
+                    pTransferModel_TO = _toData
+                }, ref _rtnCode, ref _rtnMsg);
+
+                _rtn.wMsg = _rtnMsg;
+                if (_rtnCode == 0) {
+                    _rtn.wLst = _rs;
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
     }
 }

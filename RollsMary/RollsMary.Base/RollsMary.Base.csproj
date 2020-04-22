@@ -407,6 +407,7 @@
     <Compile Include="ViewModel\Popup\PopupIVRStatusViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopUpMDCustomerTargetViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMDLeaveFollowReminderViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupMessageQRCodeViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMessageViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentRelateViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupFlowWindowViewModel.cs" />
@@ -477,6 +478,9 @@
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDNewAssignListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDTransferListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRM\UcDateRangeViewModel.cs" />
+    <Compile Include="View\Popup\PopupMessageQRCodeView.xaml.cs">
+      <DependentUpon>PopupMessageQRCodeView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupModifyBenefitsView.xaml.cs">
       <DependentUpon>PopupModifyBenefitsView.xaml</DependentUpon>
     </Compile>
@@ -699,6 +703,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupMessageQRCodeView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1955,7 +1963,13 @@
     <None Include="Service References\BaseService\BaseService232.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BaseService\BaseService233.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BaseService\BaseService24.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService241.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService3.xsd">

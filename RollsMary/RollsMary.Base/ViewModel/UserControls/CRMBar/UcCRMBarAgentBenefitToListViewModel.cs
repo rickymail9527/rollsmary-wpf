@@ -32,7 +32,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
 
             wTitle = Lang.txtBenefitToList;
-            wTitleImage = "/RollsMary.Share;Component/Resources/images/CRMBarImage/combined-bag@2x.png";
+            wTitleImage = "/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-gift.png";
         }
 
         #region commands

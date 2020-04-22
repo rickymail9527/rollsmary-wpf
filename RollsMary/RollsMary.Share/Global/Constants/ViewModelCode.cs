@@ -56,6 +56,7 @@
         public const string UCAGENTAPPOINTDINNER = "UCAGENTAPPOINTDINNER";
         public const string POPUPIOUREJECT = "POPUPIOUREJECT";
         public const string POPUPMODIFYBENEFITS = "POPUPMODIFYBENEFITS";
+        public const string AGENTLOGCHANGEDTL = "AGENTLOGCHANGEDTL";
 
         //Place
         public const string PLACE = "PLACE";
@@ -935,6 +936,8 @@
         public const string TEAMMEMBERBYUSRLST = "TEAMMEMBERBYUSRLST";
         public const string TEAMMEMBERBYUSRDTL = "TEAMMEMBERBYUSRDTL";
 
+        public const string CAPITALTRAN_H_LST_BOOKING = "CAPITALTRAN_H_LST_BOOKING";
+
         //CRM LOOKUP
         public const string LOOKUPLST_RELATE = "LOOKUPLST_RELATE";
         public const string LOOKUPDTL_RELATE = "LOOKUPDTL_RELATE";
@@ -1342,9 +1345,16 @@
         public const string SUNERP_REMITTANCE_EXCHANGE = "SUNERP_REMITTANCE_EXCHANGE";
         public const string SUNERP_REMITTANCE_CANCEL = "SUNERP_REMITTANCE_CANCEL";
         public const string SUNERP_REMITTANCE_EXCHANGE_CONFIRM = "SUNERP_REMITTANCE_EXCHANGE_CONFIRM";
+        public const string SUNERP_OTHERCONTACT = "SUNERP_OTHERCONTACT";
 
         //SUNERP LookUpItem
         public const string EDITABLELOOKUPITEMLST = "EDITABLELOOKUPITEMLST";
         public const string EDITABLELOOKUPITEMDTL = "EDITABLELOOKUPITEMDTL";
+
+        //SUNERP Program
+        public const string SUNERP_PROGRAMMANAGEMENT = "SUNERP_PROGRAMMANAGEMENT";
+        public const string SUNERP_PROGRAMSETTING = "SUNERP_PROGRAMSETTING";
+
+        public const string SUNERP_FOODCATEGORYSETTING = "SUNERP_FOODCATEGORYSETTING";
     }
 }

@@ -146,5 +146,11 @@ namespace RollsMary.Core.Service {
         Task<GetHoldChipTranCountRp> GetHoldChipTranCount(GetHoldChipTranCountRt pRt);
 
         GetSMSDisplayTypeListRp GetSMSDisplayTypeList();
+
+        GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt);
+
+        #region sunapps
+        string SUNAPPS_GetQRCodeData(string pRt);
+        #endregion
     }
 }

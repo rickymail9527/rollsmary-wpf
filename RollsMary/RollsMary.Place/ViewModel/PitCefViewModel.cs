@@ -1,6 +1,6 @@
 ﻿using CefSharp;
 using GalaSoft.MvvmLight.Messaging;
-//using RollsMary.Base.Model;
+using RollsMary.Base.Model;
 using RollsMary.Place.Helper;
 using RollsMary.Place.Service;
 using RollsMary.Share.Global;
@@ -36,8 +36,8 @@ namespace RollsMary.Place.ViewModel {
 
         public WindowsFormsHost MyWindowsFormsHost {
             get {
-                
-                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == (__sunerp_url_item_code) && w.wType == "SYS").FirstOrDefault();
+                string _foreign = !new string[] { "philippines", "vietnam", "cambodia" }.Contains(LoginInfo.wLocation) ? "" : "_FOREIGN";
+                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == (__sunerp_url_item_code + _foreign) && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     // ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;
@@ -90,18 +90,18 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private void RegisterMessage() {
-            //Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
+            Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
 
-            //Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
+            Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
 
-            //Console.WriteLine(string.Concat("Reg===================================================================================================================", TypeKey));
+            Console.WriteLine(string.Concat("Reg===================================================================================================================", TypeKey));
         }
 
-        //private void OnUpdateCountMessage(UpdateCountMessage pMsg) {
-        //    if (pMsg.Type == SignalRCode.CounterRolling) {
-        //        ExecuteReactFunction("app2maryBridge.refresh()");
-        //    }
-        //}
+        private void OnUpdateCountMessage(UpdateCountMessage pMsg) {
+            if (pMsg.Type == SignalRCode.CounterRolling) {
+                ExecuteReactFunction("app2maryBridge.refresh()");
+            }
+        }
 
 
         public override void Run_SaveCommand() {
