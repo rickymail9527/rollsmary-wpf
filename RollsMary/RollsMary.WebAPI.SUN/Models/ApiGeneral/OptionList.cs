@@ -25,10 +25,13 @@ namespace RollsMary.WebAPI.SUN.Models.ApiGeneral {
         MDCOMP,
         LOYALITYRATING,
         DOC_TYPE_AGENTMD,
+        DOC_TYPE_AGENTMDCOMP,
         MD_GAMBLING_TYPE,
         NSLN_REC_TYPE,
         NSLN_REC_STATUS,
-        COMPANY
+        COMPANY,
+        MD_TEL_RECTYPE,
+        AGENT_OTHER_CONTACT_RELATION
     }
     public static class StaticOptions {
         public static readonly Dictionary<OptionListKey, List<Option>> OptionListDict = new Dictionary<OptionListKey, List<Option>>()

@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
 using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
+using RollsMary.WebAPI.SUN.Models.ApiAgent;
 using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
 using RollsMary.WebAPI.SUN.Models.ApiGeneral;
@@ -14,9 +15,11 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
 
         public AutoMapperBase() {
             var config = new MapperConfiguration(cfg => {
+                cfg.CreateMap<GetAgentOtherContactsListResult, GetAgentOtherContactsRp>();
                 cfg.CreateMap<GetAgentMDLstResult, GetEAgentMDLstRp>();
                 cfg.CreateMap<GetAgentMDCompInfoResult, GetEAgentMDCompInfoRp>().ForMember(dest => dest.CountryDialCode,
                     opt => opt.MapFrom(src => src.CountryCode));
+                cfg.CreateMap<GetAgentMDTelResult, GetEAgentMDTelRp>();
                 cfg.CreateMap<GetAgentMDOtherInfoResult, GetEAgentMDOtherInfoRp>().ForMember(dest => dest.FromMonth,
                     opt => opt.MapFrom(src => src.StartDateTime.Value.Month)).ForMember(dest => dest.FromYear,
                     opt => opt.MapFrom(src => src.StartDateTime.Value.Year)).ForMember(dest => dest.ToMonth,

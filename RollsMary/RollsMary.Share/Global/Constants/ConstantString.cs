@@ -253,6 +253,7 @@ namespace RollsMary.Share.Global.Constants {
         public const int MOBILE_DOC_MAIN_COMPNO = 95;
 
         public const string AGENT_TABLE_NAME = "mAgent";
+        public const string AGENTMD_COMP_TABLE_NAME = "AgentMDCompInfo";
         public const string DOCUMENT_CAT_AGENT = "AGENT";
         public const string DOCUMENT_CAT_AGENTMD = "AgentMD";
 

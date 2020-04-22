@@ -9,6 +9,7 @@
         public const string TURNOVER = "TURNOVER";
         public const string HASNOT = "HAS_NOT";
         public const string DOC_TYPE_AGENTMD = "MD_AGENT_DOC_TYPE";
+        public const string DOC_TYPE_AGENTMDCOMP = "DOC_TYPE_AGENTMDCOMP";
         public const string MDCOMP = "MDCOMP";
         public const string CREDIT_APP_CREDIT_TYPE = "CREDIT_APP_CREDIT_TYPE";
         public const string LOYALITYRATING_SHARE = "MD_AGENT_LOYALTY_RATING_SHARE";
@@ -26,5 +27,7 @@
         public const string AGENT_ACTIVITY_CONTACT_STATUS = "AGENT_ACTIVITY_CONTACT_STATUS";
         public const string AGENT_ACTIVITY_BOOKING_STATUS = "AGENT_ACTIVITY_BOOKING_STATUS";
         public const string AGENT_ACTIVITY_COMPLAIN_STATUS = "AGENT_ACTIVITY_COMPLAIN_STATUS";
+        public const string MD_TEL_RECTYPE = "MD_TEL_RECTYPE";
+        public const string AGENT_OTHER_CONTACT_RELATION = "AGENT_OTHER_CONTACT_RELATION";
     }
 }

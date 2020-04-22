@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
+namespace RollsMary.WebAPI.SUN.Validator.AgentMD {
     public class SetEAgentMDOtherInfoValidator : AbstractValidator<SetEAgentMDOtherInfo> {
         private List<OptionView> _otherComp, _currCode, _gamblingType;
         private readonly int FROM_YEAR, TO_YEAR;

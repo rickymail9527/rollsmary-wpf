@@ -11,7 +11,8 @@ namespace RollsMary.WebAPI.SUN.DomainService.OptionList {
             { OptionListKey.TURNOVER, LookupType.TURNOVER }, {OptionListKey.HASPROOFASSETS, LookupType.HASNOT }, {OptionListKey.DOC_TYPE_AGENTMD, LookupType.DOC_TYPE_AGENTMD },
             { OptionListKey.CREDITTYPE, LookupType.CREDIT_APP_CREDIT_TYPE }, { OptionListKey.MDCOMP, LookupType.MDCOMP },
             { OptionListKey.MD_GAMBLING_TYPE, LookupType.MD_GAMBLING_TYPE }, { OptionListKey.NSLN_REC_TYPE, LookupType.NSLN_REC_TYPE },
-            { OptionListKey.NSLN_REC_STATUS, LookupType.NSLN_REC_STATUS }
+            { OptionListKey.NSLN_REC_STATUS, LookupType.NSLN_REC_STATUS }, { OptionListKey.MD_TEL_RECTYPE, LookupType.MD_TEL_RECTYPE },
+            { OptionListKey.DOC_TYPE_AGENTMDCOMP, LookupType.DOC_TYPE_AGENTMDCOMP }, {OptionListKey.AGENT_OTHER_CONTACT_RELATION, LookupType.AGENT_OTHER_CONTACT_RELATION}
         };
 
         private static readonly Dictionary<OptionListKey, OptionListRepository> FactoryKeyMap = new Dictionary<OptionListKey, OptionListRepository>()

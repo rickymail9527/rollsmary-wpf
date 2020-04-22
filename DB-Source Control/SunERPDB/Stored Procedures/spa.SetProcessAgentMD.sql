@@ -383,6 +383,36 @@ BEGIN
 		END
 	END
 
+	IF @pAgentMDTelXML IS NOT NULL AND EXISTS(
+		SELECT 
+			1
+		FROM 
+			#sDataSetAgentMDTel t
+		LEFT JOIN
+			dbo.AgentMDCompInfo c 
+		ON
+			c.RecStatus = 'A' 
+		AND
+			t.RefRID = c.RowID
+		LEFT JOIN 
+			dbo.AgentMD md 
+		ON 
+			md.RecStatus = 'C' 
+		AND
+			c.RefRID = md.RowID
+		AND
+			(ISNULL(@pAgentCodeIn, '') = '' OR md.AgentCodeIn = @pAgentCodeIn) 
+		WHERE 
+			RecType = 'COMP'
+		AND
+			(c.RowID IS NULL OR md.RowID IS NULL))
+	BEGIN
+		SET @pErrCode = 1401
+		SET @pErrMsg = N'AgentTel有不存在的AgentCompInfo RowID(s)。'
+		RETURN;
+	END
+		
+
 	/*IF(SELECT COUNT(1) 
 	FROM #sDataSetAgentMD sdsam
 	INNER JOIN dbo.AgentMD eam ON eam.RowID = sdsam.RowID
@@ -590,7 +620,7 @@ BEGIN
 			SELECT @sAgentMDTelXMLStr = (
 				SELECT RowID AS RowID, 
 					@sRefRID AS RefRID, 
-					ISNULL(Type,'') AS Type, 
+					ISNULL(RecType,'') AS RecType, 
 					DialCode AS DialCode, 
 					Tel AS Tel, 
 					ISNULL(Seq,1) AS Seq,

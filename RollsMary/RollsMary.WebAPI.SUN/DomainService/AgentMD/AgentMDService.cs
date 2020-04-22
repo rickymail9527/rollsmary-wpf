@@ -1,20 +1,25 @@
 ﻿using RollsMary.Share.Global.Constants;
 using RollsMary.WebAPI.SUN.DomainService.OptionList;
+using RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc;
 using RollsMary.WebAPI.SUN.Helper;
 using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
+using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
 
 namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
     public class AgentMDService : IAgentMDService {
-        private IAgentMDRepository _agentMDRepository;
-        private ICountryOptionRepository _countryOptionRepository;
+        private readonly IAgentMDRepository _agentMDRepository;
+        private readonly ICountryOptionRepository _countryOptionRepository;
+        private readonly IDocumentRepository _ownDocRepository;
 
 
-        public AgentMDService(IAgentMDRepository pAgentMDRepository, ICountryOptionRepository pCountryOptionRepository) {
+        public AgentMDService(IAgentMDRepository pAgentMDRepository, ICountryOptionRepository pCountryOptionRepository, IDocumentRepository pOwnDocRepository) {
             _agentMDRepository = pAgentMDRepository;
             _countryOptionRepository = pCountryOptionRepository;
+            _ownDocRepository = pOwnDocRepository;
         }
         public GetEAgentMDResult RetrieveEAgentMD(string pAgentCodeIn) {
             return _agentMDRepository.RetrieveEAgentMD(string.Empty, pAgentCodeIn, null, 0, 0, null, string.Empty);
@@ -32,8 +37,12 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
             return _agentMDRepository.RetrieveEAgentMDInfo(pAgentCodeIn, string.Empty, pIsNew);
         }
 
-        public SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, long pUpdBy) {
-            XElement agentMDCompInfoListXML = null, agentMDOtherInfoListXML = null;
+        public GetEAgentMDTelListRp RetrieveEAgentMDTelList(string pAgentCodeIn, string pRecType) {
+            return _agentMDRepository.RetrieveEAgentMDTelList(pAgentCodeIn, pRecType);
+        }
+
+        public SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, SetEAgentMDTel[] pEAgentMDTelList, long pUpdBy) {
+            XElement agentMDCompInfoListXML = null, agentMDOtherInfoListXML = null, agentMDTelListXML = null;
             if (pEAgentMDCompInfoList != null) {
                 var countryDialOptionList = _countryOptionRepository.RetrieveCountryList();
                 foreach (var compInfo in pEAgentMDCompInfoList) {
@@ -55,11 +64,25 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
                 }
                 agentMDOtherInfoListXML = pEAgentMDOtherInfoList != null ? XElement.Parse(Xml.Serializer(pEAgentMDOtherInfoList)) : null;
             }
-            return _agentMDRepository.SetProcessEAgentMD(pAgentCodeIn, null, agentMDCompInfoListXML, agentMDOtherInfoListXML, null, null, pUpdBy, ConstantString.MOBILE_MAIN_COMPNO, null);
+            if (pEAgentMDTelList != null) {
+                var countryDialOptionList = _countryOptionRepository.RetrieveCountryList();
+                foreach (var tel in pEAgentMDTelList) {
+                    if (!string.IsNullOrEmpty(tel.CountryCode)) {
+                        countryDialOptionList.Where(r => r.CountryCode.Equals(tel.CountryCode))
+                                             .Select(r => { tel.CountryCode = r.CountryCode; tel.DialCode = r.DialCode?.ToString(); return r; }).FirstOrDefault();
+                    }
+                }
+                agentMDTelListXML = pEAgentMDTelList != null ? XElement.Parse(Xml.Serializer(pEAgentMDTelList)) : null;
+            }
+            return _agentMDRepository.SetProcessEAgentMD(pAgentCodeIn, null, agentMDCompInfoListXML, agentMDOtherInfoListXML, agentMDTelListXML, null, pUpdBy, ConstantString.MOBILE_MAIN_COMPNO, null);
         }
 
         public SetEAgentMDRp SetEAgentMDInfoByRefRID(string pAgentCodeIn, string pLoyaltyRating, string pFundSourceRemark, long pUpdBy) {
             return _agentMDRepository.SetEAgentMDInfoByRefRID(pAgentCodeIn, ConstantString.MOBILE_MAIN_COMPNO, pLoyaltyRating, pFundSourceRemark, pUpdBy);
+        }
+
+        public Tuple<int, List<GetDocumentByCategoryTypeRp>> RetrieveCompDocumentList(long pAgentRowID, string[] pTypeList, int pPage, int pPageSize) {
+            return _ownDocRepository.GetDocumentByCategoryAndTypes(pAgentRowID, ConstantString.DOCUMENT_CAT_AGENTMD, pTypeList == null ? AgentMDCompInfoDocumentType.TYPE_LIST : pTypeList, pPage, pPageSize);
         }
     }
 }

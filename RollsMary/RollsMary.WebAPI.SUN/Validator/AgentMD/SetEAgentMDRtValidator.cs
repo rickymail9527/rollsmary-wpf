@@ -2,7 +2,7 @@
 using RollsMary.Share.Global.Constants;
 using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 
-namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
+namespace RollsMary.WebAPI.SUN.Validator.AgentMD {
     public class SetEAgentMDRtValidator : AbstractValidator<SetEAgentMDRt> {
         public SetEAgentMDRtValidator() {
             RuleFor(r => r).Must(CheckRowIDValidForUpdate).WithMessage("For recordStatus: UPDATE/DELETE, the row id must be inputted with a valid id.");

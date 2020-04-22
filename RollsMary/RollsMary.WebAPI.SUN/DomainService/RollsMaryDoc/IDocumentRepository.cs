@@ -2,11 +2,9 @@
 using System;
 using System.Collections.Generic;
 
-namespace RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc
-{
-    public interface IDocumentRepository
-    {
-        Tuple<int, List<GetDocumentByCategoryTypeRp>> GetDocumentByCategoryAndTypes(long? pRefRID, string pCategory, string pType, int pPage, int pPageSize);
+namespace RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc {
+    public interface IDocumentRepository {
+        Tuple<int, List<GetDocumentByCategoryTypeRp>> GetDocumentByCategoryAndTypes(long? pRefRID, string pCategory, string[] pTypeList, int pPage, int pPageSize);
         GetDocumentFileData GetDocumentFileDataBy(long pRowID, long pRefRID);
     }
 }

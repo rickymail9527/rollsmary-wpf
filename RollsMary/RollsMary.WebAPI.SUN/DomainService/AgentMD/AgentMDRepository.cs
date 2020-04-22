@@ -59,6 +59,20 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
             return RetrieveDataFromSUNERP(logic);
         }
 
+        public GetEAgentMDTelListRp RetrieveEAgentMDTelList(string pAgentCodeIn, string pRecType) {
+            Func<SUN_SUNERPDataContext, GetEAgentMDTelListRp> logic =
+                dc => {
+                    GetEAgentMDTelListRp rp = new GetEAgentMDTelListRp();
+                    long? refRID = GetEAgentMDRowIDBy(dc, rp, pAgentCodeIn);
+                    if (refRID != null) {
+                        rp.Result = _autoMapper.Mapper.Map<IEnumerable<GetAgentMDTelResult>, IEnumerable<GetEAgentMDTelRp>>(dc.GetAgentMDTel(refRID, pRecType)).ToList();
+                        rp.RecordCount = rp.Result.Count();
+                    }
+                    return rp;
+                };
+            return RetrieveDataFromSUNERP(logic);
+        }
+
         public SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, XElement pAgentMDInfoXML, XElement pAgentMDCompInfoXML, XElement pAgentMDOtherInfoXML, XElement pAgentMDTelXML, char? pActionType, long? pUpdBy, int pMainCompNo, string pNonceToken) {
 
             Func<SUN_SUNERPDataContext, SetEAgentMDRp> logic =

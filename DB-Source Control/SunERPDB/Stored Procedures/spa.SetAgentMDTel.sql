@@ -52,7 +52,7 @@ BEGIN
 		WITH (
 			RowID BIGINT, 
 			RefRID BIGINT, 
-			Type VARCHAR(10), 
+			RecType VARCHAR(10), 
 			DialCode VARCHAR(5), 
 			Tel VARCHAR(20), 
 			Seq INT,
@@ -86,9 +86,9 @@ BEGIN
 						INNER JOIN RollsMary.dbo.mCountry mc ON mc.RowID = ct.RowID
 					)
 					INSERT INTO 
-						[dbo].[AgentMDTel](RowID, RefRID, Type,  DialCode, Tel, Seq, CountryCode, Relation)
+						[dbo].[AgentMDTel](RowID, RefRID, RecType,  DialCode, Tel, Seq, CountryCode, Relation)
 					SELECT
-							@sRowID, dss.RefRID, dss.Type, dss.DialCode, dss.Tel, ISNULL(dss.Seq, 0), IIF(ISNULL(dss.CountryCode,'') = '', c.wCountryCode, dss.CountryCode),
+							@sRowID, dss.RefRID, dss.RecType, dss.DialCode, dss.Tel, ISNULL(dss.Seq, 0), IIF(ISNULL(dss.CountryCode,'') = '', c.wCountryCode, dss.CountryCode),
 							Relation
 					FROM
 						#sDataSet_SetAgentMDTel dss
@@ -113,7 +113,7 @@ BEGIN
 						ct
 					SET
 						RefRID = tmp.RefRID, 
-						RecType = tmp.Type,
+						RecType = tmp.RecType,
 						DialCode = tmp.DialCode, 
 						Tel = tmp.Tel, 
 						ct.Seq = ISNULL(tmp.Seq, ct.Seq), 

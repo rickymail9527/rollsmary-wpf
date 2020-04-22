@@ -1,11 +1,20 @@
-﻿using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
+﻿using Newtonsoft.Json;
+using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
+using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.DomainService.Base;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
+using RollsMary.WebAPI.SUN.Models.ApiAgent.Domain;
+using RollsMary.WebAPI.SUN.Models.AutoMapper;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace RollsMary.WebAPI.SUN.DomainService.Agent {
     public class AgentRepository : BaseRepository, IAgentRepository {
+        private IAutoMapper _autoMapper;
+        public AgentRepository(IAutoMapper pAutoMapper) {
+            _autoMapper = pAutoMapper;
+        }
 
         public GetAgentAchievementSummaryDBResult RetrieveAgentAchievementSummary(string pAgentCodeIn, string pShowSubLevel, string pLocation, string pShowTypes, DateTime pMinYearMthDate, DateTime pMaxYearMthDate, string pAmountTypes) {
             Func<SUNCRMDataContext, GetAgentAchievementSummaryDBResult> logic =
@@ -47,6 +56,35 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent {
             Func<SUNCRMDataContext, string> logic =
                 dc => dc.GetCageByCompNoLst(pCageCompNo).Select(r => r.wCageCodeIn).FirstOrDefault();
             return RetrieveDataFromRollsMary(logic);
+        }
+
+        public GetAgentOtherContactsListRp RetrieveAgentOtherContactsList(string pAgentCodeIn) {
+            Func<SUN_SUNERPDataContext, GetAgentOtherContactsListRp> logic =
+                dc => {
+                    GetAgentOtherContactsListRp rp = new GetAgentOtherContactsListRp();
+                    rp.Result = _autoMapper.Mapper.Map<IEnumerable<GetAgentOtherContactsListResult>, IEnumerable<GetAgentOtherContactsRp>>(dc.GetAgentOtherContactsList(pAgentCodeIn)).ToList();
+                    rp.wSuccess = true;
+                    rp.RecordCount = rp.Result.Count();
+                    return rp;
+                };
+            return RetrieveDataFromSUNERP(logic);
+        }
+
+        public SetAgentOtherContactsRp SetAgentOtherContacts(List<SetAgentOtherContactsInput> pRequestList, int pMainCompNo, long? pUpdBy) {
+
+            Func<SUN_SUNERPDataContext, SetAgentOtherContactsRp> logic =
+                dc => {
+                    int? errCode = null;
+                    string errMsg = null;
+                    SetAgentOtherContactsRp rp = new SetAgentOtherContactsRp();
+                    var result = dc.SetAgentOtherContacts(JsonConvert.SerializeObject(pRequestList), pMainCompNo, pUpdBy, 0, ref errCode, ref errMsg).FirstOrDefault();
+                    rp.wCode = errCode.GetValueOrDefault();
+                    rp.wSuccess = !(errCode > 0);
+                    rp.wMessage = errMsg;
+                    rp.RecordCount = !rp.wSuccess ? 0 : result?.AffectedRecordCount ?? 0;
+                    return rp;
+                };
+            return WriteDataToSUNERP(logic);
         }
     }
 }

@@ -21,7 +21,7 @@ AS
 				eam.Relation
         FROM    dbo.AgentMDTel eam
         WHERE   eam.RefRID = @pRefRID
-		AND (@pType = eam.RecType OR @pType = '')
+		AND (@pType = eam.RecType OR ISNULL(@pType, '') = '')
 
     END;
 GO

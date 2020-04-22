@@ -117,6 +117,7 @@
     <Compile Include="Global\Constants\AgentAchievement.cs" />
     <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
+    <Compile Include="Global\Constants\AgentMDCompInfoDocumentType.cs" />
     <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
     <Compile Include="Global\Constants\CreditNoticeApprovalStatus.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_RecStatus.cs" />
