@@ -76,8 +76,6 @@ namespace RollsMary.Marker.ViewModel {
             UcAgentCodeVM.wIsEnabled = IsNew;//wIsEnabled must be set before UcAgentCodeVM.wAgentCodeIn Set to avoid show agent remark in edit
             if (!__IsAgentSummary) {
                 InitCreditTran(ParamIn.bData as GetAgentCreditResult);
-                if (ParamIn.bMsg != null && ParamIn.bMsg.Equals(CreditApplicationCreditType.TEMP))
-                    PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo);
             }
             UcCompanyVM.IsCurrCodeEnabled = __IsAgentSummary ? __IsAgentSummary : IsNew;
             Set_CommandEnable(CommandLst.AddCommand, false, true);
@@ -254,6 +252,7 @@ namespace RollsMary.Marker.ViewModel {
                 Set(() => IsCreditApplicationListEnabled, ref __isCreditApplicationListEnabled, value);
             }
         }
+        private bool isPreload = true;
         #endregion
 
         #region ICommand
@@ -490,6 +489,11 @@ namespace RollsMary.Marker.ViewModel {
                             CreditCheckExists(UcAgentCodeVM.AgentData.wAgentCodeIn, UcCompanyVM.wCurrCode);
                             __prevAgentCodeIn = UcAgentCodeVM.AgentData.wAgentCodeIn;
                         }
+
+                        if (isPreload && ParamIn.bMsg != null && ParamIn.bMsg.Equals(CreditApplicationCreditType.TEMP)) {
+                            PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo);
+                            isPreload = false;
+                        }
                         //else {
                         //    __prevAgentCodeIn = "";
                         //}
@@ -618,11 +622,11 @@ namespace RollsMary.Marker.ViewModel {
         private void PopupCreditTranTmp(long pRowID, ActionType pActionType, string pCreditApplicationRID = null) {
             CreatePopup(typeof(CreditDtlPresetView), "CreditDtlPresetView",
                     new ModelBase {
-                        bAgentCodeIn = UcAgentCodeVM.wAgentCodeIn,
+                        bAgentCodeIn = UcAgentCodeVM?.wAgentCodeIn,
                         bRowID = pRowID,
                         bRefNo = pCreditApplicationRID,
                         bActionType = pActionType,
-                        bCurrCode = CreditTranData.wCurrCode
+                        bCurrCode = CreditTranData?.wCurrCode
                     },
                     true, pActionType);
         }

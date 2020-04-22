@@ -133,9 +133,8 @@ namespace RollsMary.Core {
                     ClearConnection();
                 }
 
-                //__connection = new HubConnection(SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "", "group=" + pCompNo + "," + "cage=" + pCageCodeIn + _channelStr);
+                __connection = new HubConnection(SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "", "group=" + pCompNo + "," + "cage=" + pCageCodeIn + _channelStr);
                 //__connection = new HubConnection("http://192.168.0.50:9900", "group =" + pCompNo + _channelStr);                
-                __connection = new HubConnection("http://localhost:8900", "group=" + pCompNo + "," + "cage=" + pCageCodeIn + _channelStr);
 
                 __proxy = __connection.CreateHubProxy("RollsMaryHub");
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateCount", OnUpdateCount);
