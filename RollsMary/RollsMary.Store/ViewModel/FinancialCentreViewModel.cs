@@ -1262,6 +1262,7 @@ namespace RollsMary.Store.ViewModel {
                     RaisePropertyChanged("IsAutoAdjust");
                     RaisePropertyChanged("Vis_Transfer");
                     RaisePropertyChanged("Vis_WithStore");
+                    RaisePropertyChanged("Vis_IsInterest");
 
                     UcAmountVM.wAmount = 0;
                     UcAmountVM.wAmount_Win = 0;
@@ -1322,6 +1323,8 @@ namespace RollsMary.Store.ViewModel {
 
                 RaisePropertyChanged("Vis_FinancialActionType");
                 RaisePropertyChanged("Vis_AreaType");
+                RaisePropertyChanged("Vis_IsInterest");
+
 
                 Reset_Detail_data();
 
@@ -2369,6 +2372,17 @@ namespace RollsMary.Store.ViewModel {
 
         private bool __iswMIType = false;
         public bool IswMIType { get { return __iswMIType; } set { Set(() => IswMIType, ref __iswMIType, value); } }
+
+        private char __wIsInterest = 'N';
+        public char wIsInterest {
+            get { return __wIsInterest; }
+            set { Set(() => wIsInterest, ref __wIsInterest, value); }
+        }
+
+        public bool Vis_IsInterest {
+            get { return FinancialServiceType == "DEPOSIT" && FinancialTranType == "HOLD"; }
+        }
+
 
         private string __wOperateRefNo;
         public string wOperateRefNo {
@@ -4218,6 +4232,8 @@ namespace RollsMary.Store.ViewModel {
                                         wForeignRefNo = wForeignRefNo
                                         ,
                                         wOperateRefNo = wOperateRefNo
+                                        ,
+                                        wIsInterest = wIsInterest
                                     } :
                                     new CapitalTranDtl() {
                                         DtlID = _tmpDtlCount,

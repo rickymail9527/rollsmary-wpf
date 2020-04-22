@@ -48924,6 +48924,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 司警凍結.
+        /// </summary>
+        public static string txtPJ_HOLD {
+            get {
+                return ResourceManager.GetString("txtPJ_HOLD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 注意:司警凍結不能生成利息.
+        /// </summary>
+        public static string txtPJ_HOLDWarning {
+            get {
+                return ResourceManager.GetString("txtPJ_HOLDWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 地區省份.
         /// </summary>
         public static string txtPlace {
