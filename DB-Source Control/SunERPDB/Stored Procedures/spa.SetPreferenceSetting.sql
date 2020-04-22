@@ -42,6 +42,7 @@ BEGIN
 			UpdDT datetime2(7),
 			UpdBy bigint,
 			CrtBy  BIGINT,
+			IsOption CHAR(1),
 			RecordState VARCHAR(1)
 	)
 
@@ -88,6 +89,7 @@ BEGIN
 				   UpdDT,
 			       UpdBy,
 				   CrtBy,
+				   IsOption,
 				   RecordState
 		)
         SELECT  RowNum = ROW_NUMBER() OVER ( ORDER BY RowID ),
@@ -107,6 +109,7 @@ BEGIN
 				UpdDT,
 			    UpdBy,
 				CrtBy,
+				IsOption,
 				RecordState
         FROM OPENJSON(@pJson) WITH (
 			RowID			BIGINT '$.RowID',
@@ -125,6 +128,7 @@ BEGIN
 			UpdDT			DATETIME2(7) '$.UpdDT',
 			UpdBy			BIGINT '$.UpdBy',
 			CrtBy			BIGINT '$.CrtBy',
+			IsOption        CHAR(1) '$.IsOption',
 			RecordState		VARCHAR(1) '$.RecordState'
 		)
 
@@ -161,7 +165,8 @@ BEGIN
 					    UpdDT,
 					    UpdBy,
 					    CrtBy,
-						PreferenceType
+						PreferenceType,
+						IsOption
 					)
 					SELECT
 						--@sRowID,
@@ -180,7 +185,8 @@ BEGIN
 					    @sUpdDt AS UpdDT,
 					    UpdBy,
 					    UpdBy,
-						'CUSTOM'
+						'CUSTOM',
+						IsOption
 						
 					FROM
 						 #sDataSet_SetPreferenceSetting

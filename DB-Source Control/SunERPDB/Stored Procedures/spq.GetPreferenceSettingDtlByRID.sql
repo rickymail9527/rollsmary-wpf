@@ -71,7 +71,8 @@ BEGIN
 		ps.UpdDT,
 		ps.CrtBy,
 		ps.UpdBy,
-		ISNULL(mu.wCName,'') AS UpdCName
+		ISNULL(mu.wCName,'') AS UpdCName,
+		ps.IsOption
 		--ISNULL(pd.RowID,0) AS PreferenceDeptRID,
 		--ISNULL(pd.IsView,'') AS IsView,
 		--ISNULL(ml.wCode,'') AS DeptCode--,

@@ -98,7 +98,8 @@ BEGIN
 		ps.UpdBy,
 		ps.PreferenceType,
 		ISNULL(mu.wCName,'') AS UpdCName,
-		ISNULL(mu2.wCName,'') AS CrtCName
+		ISNULL(mu2.wCName,'') AS CrtCName,
+		ps.IsOption
 	FROM dbo.PreferenceSetting ps
 	INNER JOIN #sPreferenceCombineName cnn ON  ps.RowID = cnn.RowID
 	LEFT JOIN RollsMary.dbo.mUsr mu ON ps.UpdBy = mu.RowID

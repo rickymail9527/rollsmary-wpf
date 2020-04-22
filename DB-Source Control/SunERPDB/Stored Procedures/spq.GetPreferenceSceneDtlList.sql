@@ -109,7 +109,7 @@ BEGIN
 	LEFT JOIN RollsMary.dbo.mUsr mu ON ps.UpdBy = mu.RowID
 	LEFT JOIN RollsMary.dbo.mUsr mu2 ON ps.CrtBy = mu2.RowID
 	WHERE
-     (@pPreferenceSceneRID=@sPreferenceSceneRID)
+     (psd.PreferenceSceneRID=@sPreferenceSceneRID)
     AND 
 	psd.RecStatus = 'A'
 	AND
