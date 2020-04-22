@@ -3902,7 +3902,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                         if (Func.IsUnitTestCase(_t.wType)) {
                             ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                             _rtnList = __info.GetPlaceExcludeLineGrp(rt.pLineGrp, rt.pYearMth, (int)rt.pCompNo, rt.pCageCodeIn);
-                            
+
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -12838,49 +12838,49 @@ namespace RollsMary.Data.Infos.Report.Tests {
         }
 
 
-        [Test()]
-        public void GetRptRoveTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRptRove")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptRove").ToList();
-                DateTime dtStart = DateTime.Now;
-                int iTestCaseSeqNo = 1;
-                string TestResult = "";
-                string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl) {
-                    string _rtnMsg = "";
-                    Stopwatch _sw = Stopwatch.StartNew();
-                    List<GetRptRoveResult> _rtnList = null;
-                    try {
-                        ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetRptRove((DateTime)rt.pDate, (int)rt.pCompNo, rt.pAgentCodeIn, rt.pCustomerRidLong).ToList();
+        //[Test()]
+        //public void GetRptRoveTest() {
+        //    if (__testCaseList.Any(x => x.wFunctionName == "GetRptRove")) {
+        //        List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptRove").ToList();
+        //        DateTime dtStart = DateTime.Now;
+        //        int iTestCaseSeqNo = 1;
+        //        string TestResult = "";
+        //        string rtnMsg = "";
+        //        foreach (TestCaseModel _t in _tcl) {
+        //            string _rtnMsg = "";
+        //            Stopwatch _sw = Stopwatch.StartNew();
+        //            List<GetRptRoveResult> _rtnList = null;
+        //            try {
+        //                ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
+        //                if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
+        //                    _rtnList = __info.GetRptRove((DateTime)rt.pDate, (int)rt.pCompNo, rt.pAgentCodeIn, rt.pCustomerRidLong).ToList();
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptRoveResult), __testresultlist);
-                        //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail") {
-                            TestResult = "Fail";
-                            rtnMsg = _testResultDtlModel.wTestResultMessage;
-                        }
-                    } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
-                        //__testresultlist.Add(_testResultDtlModel);
-                        TestResult = "Fail";
-                        rtnMsg = _testResultDtlModel.wTestResultMessage;
-                    }
-                    iTestCaseSeqNo++;
-                }
-                if (TestResult == "Fail") {
-                    Assert.Fail(rtnMsg);
-                } else {
-                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-                }
-            } else {
-                Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
-                Assert.Fail(msg);
-            }
-        }
+        //                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptRoveResult), __testresultlist);
+        //                //__testresultlist.Add(_testResultDtlModel);
+        //                if (_testResultDtlModel.wTestResult == "Fail") {
+        //                    TestResult = "Fail";
+        //                    rtnMsg = _testResultDtlModel.wTestResultMessage;
+        //                }
+        //            } catch (Exception _ex) {
+        //                TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+        //                //__testresultlist.Add(_testResultDtlModel);
+        //                TestResult = "Fail";
+        //                rtnMsg = _testResultDtlModel.wTestResultMessage;
+        //            }
+        //            iTestCaseSeqNo++;
+        //        }
+        //        if (TestResult == "Fail") {
+        //            Assert.Fail(rtnMsg);
+        //        } else {
+        //            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        //        }
+        //    } else {
+        //        Stopwatch _sw = Stopwatch.StartNew();
+        //        string msg = "No insert record into qa.mUnitTest table for testing.";
+        //        __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+        //        Assert.Fail(msg);
+        //    }
+        //}
 
 
         [Test()]

@@ -51688,6 +51688,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶主名.
+        /// </summary>
+        public static string txtQRCode_Apps_CName {
+            get {
+                return ResourceManager.GetString("txtQRCode_Apps_CName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口內容錯誤.
+        /// </summary>
+        public static string txtQRCode_Apps_WrongInput {
+            get {
+                return ResourceManager.GetString("txtQRCode_Apps_WrongInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 取消操作.
+        /// </summary>
+        public static string txtQRCode_Cancel {
+            get {
+                return ResourceManager.GetString("txtQRCode_Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 可提供數量.
         /// </summary>
         public static string txtQuantityAssigned {

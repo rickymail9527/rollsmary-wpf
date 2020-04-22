@@ -387,6 +387,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetSMSDisplayTypeList")]
         GetSMSDisplayTypeListRp GetSMSDisplayTypeList();
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCName")]
+        GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt);
+
         #region SUNAPPS
         [OperationInspectorBehavior]
         [OperationContract]

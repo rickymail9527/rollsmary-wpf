@@ -24,6 +24,7 @@ CREATE PROCEDURE [spa].[SetSMSDtl]
 	@pSMSProvider     VARCHAR(10),
 	@pSender		  VARCHAR(50) = '',
 	@pIsExpiredSMS    CHAR(1) = 'N',
+	@pExtraPostData	  NVARCHAR(MAX) = '',
 
 	@pMainCompNo	  INT,
 	@pResend		  VARCHAR(1) = 'N',
@@ -36,7 +37,8 @@ BEGIN
 	DECLARE
 	    @sThisTableName			VARCHAR(50) = 'eSMSDtl', -- For RowID
 	    @sBeginTranCount		INT = 0,	     
-	    @sRowID					BIGINT = 0;
+	    @sRowID					BIGINT = 0,
+		@sUseJsonForSunppl		CHAR(1) = 'Y';
 
 	--Declare @pOutputFlag varchar(1)='2'
 	-- For edmx
@@ -244,15 +246,40 @@ BEGIN
 						BEGIN
 							SET @pStatus = 'O';
 							SET @lJson = ''
-							SET @lJson = @lJson + 'text='+ ISNULL(@lSeqNoMessage,'') +'&group_id='+ ISNULL(@lTel, '') +'&token=4f022cc8c8b0cb221f4082b7cb2d750a&subtype=rollsmary_message';
-							IF (@sSunPeopleSender <> '') BEGIN
-								SET @lJson = @lJson + '&sender='+@sSunPeopleSender;
-							END
 
-							IF (ISNULL(@pIsExpiredSMS, 'N') = 'Y')
+							IF (@sUseJsonForSunppl = 'Y')
 							BEGIN
-							    SET @lJson = @lJson + '&bubble_color=#FFE9E9&text_color=#D55C5C&ts_color=#D55C5C';
+								SET @lJson = (
+									SELECT 
+											ISNULL(@lSeqNoMessage,'') AS [text],
+											ISNULL(@lTel, '') AS group_id,
+											'4f022cc8c8b0cb221f4082b7cb2d750a' AS token,
+											'rollsmary_message' AS subtype,
+											IIF(ISNULL(@sSunPeopleSender, '') <> '', @sSunPeopleSender, NULL) AS sender,
+											IIF(ISNULL(@pIsExpiredSMS, 'N') = 'Y', '#FFE9E9', NULL) AS bubble_color,
+											IIF(ISNULL(@pIsExpiredSMS, 'N') = 'Y', '#D55C5C', NULL) AS text_color,
+											IIF(ISNULL(@pIsExpiredSMS, 'N') = 'Y', '#D55C5C', NULL) AS ts_color
+									FOR JSON PATH, WITHOUT_ARRAY_WRAPPER
+								);
+
+								IF (ISNULL(@pExtraPostData, '') <> '')
+								BEGIN
+									SET @lJson = dbo.fnSimpleMerge2Json(@lJson, @pExtraPostData);				    
+								END
 							END
+							ELSE
+							BEGIN
+							    SET @lJson = @lJson + 'text='+ ISNULL(@lSeqNoMessage,'') +'&group_id='+ ISNULL(@lTel, '') +'&token=4f022cc8c8b0cb221f4082b7cb2d750a&subtype=rollsmary_message';
+								IF (@sSunPeopleSender <> '') BEGIN
+									SET @lJson = @lJson + '&sender='+@sSunPeopleSender;
+								END
+
+								IF (ISNULL(@pIsExpiredSMS, 'N') = 'Y')
+								BEGIN
+									SET @lJson = @lJson + '&bubble_color=#FFE9E9&text_color=#D55C5C&ts_color=#D55C5C';
+								END
+							END
+							
 							--+'&token=4f022cc8c8b0cb221f4082b7cb2d750a&senderName=Rollex&uuid=' + CAST(@sRowID AS VARCHAR(20));
 							--SET @lJson = dbo.fn_UrlEncode(@lJson);
 
@@ -327,17 +354,42 @@ BEGIN
 						BEGIN
 							SET @pStatus = 'O';
 							SET @lJson = ''
-							SET @lJson = @lJson + 'text='+ ISNULL(@lSeqNoMessage,'') +'&group_id='+ '' +'&names=' + ISNULL(@lTel, '') + '&token=007f6c988553e05a49e129099e969a90&subtype=rollsmary_message';
-							--+'&token=4f022cc8c8b0cb221f4082b7cb2d750a&senderName=Rollex&uuid=' + CAST(@sRowID AS VARCHAR(20));
-							--SET @lJson = dbo.fn_UrlEncode(@lJson);
-							IF (@sSunPeopleSender <> '') BEGIN
-								SET @lJson = @lJson + '&sender='+@sSunPeopleSender;
-							END
 
-							IF (ISNULL(@pIsExpiredSMS, 'N') = 'Y')
+							IF (@sUseJsonForSunppl = 'Y')
 							BEGIN
-							    SET @lJson = @lJson + '&bubble_color=#FFE9E9&text_color=#D55C5C&ts_color=#D55C5C';
+							    SET @lJson = (
+									SELECT 
+											ISNULL(@lSeqNoMessage,'') AS [text],
+											'' AS group_id,
+											ISNULL(@lTel, '') AS names,
+											'007f6c988553e05a49e129099e969a90' AS token,
+											'rollsmary_message' AS subtype,
+											IIF(ISNULL(@sSunPeopleSender, '') <> '', @sSunPeopleSender, NULL) AS sender,
+											IIF(ISNULL(@pIsExpiredSMS, 'N') = 'Y', '#FFE9E9', NULL) AS bubble_color,
+											IIF(ISNULL(@pIsExpiredSMS, 'N') = 'Y', '#D55C5C', NULL) AS text_color,
+											IIF(ISNULL(@pIsExpiredSMS, 'N') = 'Y', '#D55C5C', NULL) AS ts_color
+									FOR JSON PATH, WITHOUT_ARRAY_WRAPPER
+								);
+
+								IF (ISNULL(@pExtraPostData, '') <> '')
+								BEGIN
+									SET @lJson = dbo.fnSimpleMerge2Json(@lJson, @pExtraPostData);				    
+								END
 							END
+							ELSE
+								BEGIN
+									SET @lJson = @lJson + 'text='+ ISNULL(@lSeqNoMessage,'') +'&group_id='+ '' +'&names=' + ISNULL(@lTel, '') + '&token=007f6c988553e05a49e129099e969a90&subtype=rollsmary_message';
+								--+'&token=4f022cc8c8b0cb221f4082b7cb2d750a&senderName=Rollex&uuid=' + CAST(@sRowID AS VARCHAR(20));
+								--SET @lJson = dbo.fn_UrlEncode(@lJson);
+								IF (@sSunPeopleSender <> '') BEGIN
+									SET @lJson = @lJson + '&sender='+@sSunPeopleSender;
+								END
+
+								IF (ISNULL(@pIsExpiredSMS, 'N') = 'Y')
+								BEGIN
+									SET @lJson = @lJson + '&bubble_color=#FFE9E9&text_color=#D55C5C&ts_color=#D55C5C';
+								END
+							END							
 
 							EXEC spa.WriteApiLog
 							--(
