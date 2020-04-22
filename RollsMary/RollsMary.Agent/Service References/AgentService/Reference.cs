@@ -15671,7 +15671,7 @@ namespace RollsMary.Agent.AgentService {
         private string wDocNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.Binary wFileDataField;
+        private System.Data.Linq.Binary wFileDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.Guid> wFileDataStreamIDField;
@@ -15808,7 +15808,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.Binary wFileData {
+        public System.Data.Linq.Binary wFileData {
             get {
                 return this.wFileDataField;
             }
@@ -15959,51 +15959,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Binary", Namespace="http://schemas.datacontract.org/2004/07/System.Data.Linq")]
-    [System.SerializableAttribute()]
-    public partial class Binary : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private byte[] BytesField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public byte[] Bytes {
-            get {
-                return this.BytesField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.BytesField, value) != true)) {
-                    this.BytesField = value;
-                    this.RaisePropertyChanged("Bytes");
                 }
             }
         }
@@ -29983,7 +29938,7 @@ namespace RollsMary.Agent.AgentService {
         private string wDocNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.Binary wFileDataField;
+        private System.Data.Linq.Binary wFileDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.Guid> wFileDataStreamIDField;
@@ -30120,7 +30075,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.Binary wFileData {
+        public System.Data.Linq.Binary wFileData {
             get {
                 return this.wFileDataField;
             }
@@ -40614,7 +40569,7 @@ namespace RollsMary.Agent.AgentService {
         private long wDocumentRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.Binary wFileDataField;
+        private System.Data.Linq.Binary wFileDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Guid wFileDataStreamIDField;
@@ -40881,7 +40836,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.Binary wFileData {
+        public System.Data.Linq.Binary wFileData {
             get {
                 return this.wFileDataField;
             }
@@ -41475,7 +41430,7 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<decimal> wPaidAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.Binary wPhotoField;
+        private System.Data.Linq.Binary wPhotoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Windows.Media.Imaging.BitmapImage wPhotoImageField;
@@ -41960,7 +41915,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.Binary wPhoto {
+        public System.Data.Linq.Binary wPhoto {
             get {
                 return this.wPhotoField;
             }
@@ -42404,7 +42359,7 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<decimal> wPaidAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.Binary wPhotoField;
+        private System.Data.Linq.Binary wPhotoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Windows.Media.Imaging.BitmapImage wPhotoImageField;
@@ -42889,7 +42844,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.Binary wPhoto {
+        public System.Data.Linq.Binary wPhoto {
             get {
                 return this.wPhotoField;
             }
@@ -43333,7 +43288,7 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<decimal> wPaidAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.Binary wPhotoField;
+        private System.Data.Linq.Binary wPhotoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Windows.Media.Imaging.BitmapImage wPhotoImageField;
@@ -43818,7 +43773,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.Binary wPhoto {
+        public System.Data.Linq.Binary wPhoto {
             get {
                 return this.wPhotoField;
             }
@@ -45474,7 +45429,7 @@ namespace RollsMary.Agent.AgentService {
         private string wDocNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.Binary wFileDataField;
+        private System.Data.Linq.Binary wFileDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.Guid> wFileDataStreamIDField;
@@ -45614,7 +45569,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.Binary wFileData {
+        public System.Data.Linq.Binary wFileData {
             get {
                 return this.wFileDataField;
             }
@@ -71084,7 +71039,7 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<char> wHavephotoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.Binary wIDCopyField;
+        private System.Data.Linq.Binary wIDCopyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIDNationalityField;
@@ -71453,7 +71408,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.Binary wIDCopy {
+        public System.Data.Linq.Binary wIDCopy {
             get {
                 return this.wIDCopyField;
             }
@@ -71975,7 +71930,7 @@ namespace RollsMary.Agent.AgentService {
         private string wHavephotoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.Binary wIDCopyField;
+        private System.Data.Linq.Binary wIDCopyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIDNationalityField;
@@ -72303,7 +72258,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.Binary wIDCopy {
+        public System.Data.Linq.Binary wIDCopy {
             get {
                 return this.wIDCopyField;
             }
@@ -92534,7 +92489,7 @@ namespace RollsMary.Agent.AgentService {
         private string wDocNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.Binary wFileDataField;
+        private System.Data.Linq.Binary wFileDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Guid wFileDataStreamIDField;
@@ -92671,7 +92626,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.Binary wFileData {
+        public System.Data.Linq.Binary wFileData {
             get {
                 return this.wFileDataField;
             }

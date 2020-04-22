@@ -1042,7 +1042,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 服務備註.
+        ///   Looks up a localized string similar to 客服備註.
         /// </summary>
         public static string action_SERVICEREMARK_type {
             get {
@@ -31531,7 +31531,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 服務備註：.
+        ///   Looks up a localized string similar to 客服備註：.
         /// </summary>
         public static string txtDeptRoomServiceRemark {
             get {
@@ -48987,6 +48987,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 司警凍結.
+        /// </summary>
+        public static string txtPJ_HOLD {
+            get {
+                return ResourceManager.GetString("txtPJ_HOLD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 注意:司警凍結不能生成利息.
+        /// </summary>
+        public static string txtPJ_HOLDWarning {
+            get {
+                return ResourceManager.GetString("txtPJ_HOLDWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 地區省份.
         /// </summary>
         public static string txtPlace {
@@ -51702,6 +51720,33 @@ namespace RollsMary.Share.Resources {
         public static string txtPwdMatchError {
             get {
                 return ResourceManager.GetString("txtPwdMatchError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶主名.
+        /// </summary>
+        public static string txtQRCode_Apps_CName {
+            get {
+                return ResourceManager.GetString("txtQRCode_Apps_CName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口內容錯誤.
+        /// </summary>
+        public static string txtQRCode_Apps_WrongInput {
+            get {
+                return ResourceManager.GetString("txtQRCode_Apps_WrongInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 取消操作.
+        /// </summary>
+        public static string txtQRCode_Cancel {
+            get {
+                return ResourceManager.GetString("txtQRCode_Cancel", resourceCulture);
             }
         }
         
@@ -81659,6 +81704,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_CEFCREDITTEAM_CORE {
             get {
                 return ResourceManager.GetString("typeSUNERP_CEFCREDITTEAM_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 點餐設定.
+        /// </summary>
+        public static string typeSUNERP_FoodCategorySetting_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_FoodCategorySetting_Core", resourceCulture);
             }
         }
         

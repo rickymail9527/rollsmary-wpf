@@ -1,0 +1,123 @@
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.Model;
+using RollsMary.Share.Global.Constants;
+using System.Windows.Media;
+
+namespace RollsMary.Base.ViewModel.Popup {
+
+    /// <summary>
+    /// This class contains properties that a View can data bind to.
+    /// <para>
+    /// See http://www.galasoft.ch/mvvm
+    /// </para>
+    /// </summary>
+    public class PopupMessageQRCodeViewModel : ViewModelBase {
+
+        public override void Cleanup() {
+            base.Cleanup();
+
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupMessageQRCodeViewModel>(TypeKey);
+
+        }
+
+        protected RelayCommand __SubmitCommand;
+ 
+
+
+        /// <summary>
+        /// Initializes a new instance of the PopupMessageQRCodeViewModel class.
+        /// </summary>
+        public PopupMessageQRCodeViewModel() {
+
+            FunctionCd = "Pop_Dialog_Message";
+        }
+
+        public override void Preload() {
+            wErrMsg = ((MessageModel)ParamIn).pMessage;
+            wErrType = ((MessageModel)ParamIn).bType;
+            Share.Models.SUNAppQRCodeDtlModel _res = (Share.Models.SUNAppQRCodeDtlModel)((MessageModel)ParamIn).bData;
+
+            wAgentCode = _res.agentCode;
+            wCName = _res.agentName;
+            wAuthorName = _res.authorName;
+            wServiceTypeName = _res.serviceTypeName;
+            wAmount = _res.amount ?? 0;
+            wCurrCode = _res.currencyCode;
+            wRemark = _res.remarks;
+
+
+            base.Preload();
+        }
+
+        #region RelayCommand
+
+        public RelayCommand SubmitCommand {
+            get {
+                return __SubmitCommand ??
+                       (__SubmitCommand =
+                           new RelayCommand(() => PopupClose(true))
+                       );
+            }
+        }
+
+
+        #endregion RelayCommand
+
+        #region Binding
+
+
+
+        protected string __wErrType = "";
+        public string wErrType {
+            get { return __wErrType; }
+            private set {
+                Set(() => wErrType, ref __wErrType, value);
+
+                RaisePropertyChanged("VisMissingAgent");
+                RaisePropertyChanged("VisWrongAgentName");
+
+            }
+        }
+
+        protected string __wErrMsg = "";
+        public string wErrMsg { get { return __wErrMsg; } private set { Set(() => wErrMsg, ref __wErrMsg, value); } }
+
+        protected string __wAgentCode = "";
+        public string wAgentCode { get { return __wAgentCode; } private set { Set(() => wAgentCode, ref __wAgentCode, value); } }
+
+        protected string __wCName = "";
+        public string wCName { get { return __wCName; } private set { Set(() => wCName, ref __wCName, value); } }
+
+        protected string __wAuthorName = "";
+        public string wAuthorName { get { return __wAuthorName; } private set { Set(() => wAuthorName, ref __wAuthorName, value); } }
+
+        protected string __wServiceTypeName = "";
+        public string wServiceTypeName { get { return __wServiceTypeName; } private set { Set(() => wServiceTypeName, ref __wServiceTypeName, value); } }
+
+        protected decimal __wAmount = 0;
+        public decimal wAmount { get { return __wAmount; } private set { Set(() => wAmount, ref __wAmount, value); } }
+        protected string __wCurrCode = "";
+        public string wCurrCode { get { return __wCurrCode; } private set { Set(() => wCurrCode, ref __wCurrCode, value); } }
+        protected string __wRemark = "";
+        public string wRemark { get { return __wRemark; } private set { Set(() => wRemark, ref __wRemark, value); } }
+
+
+        public bool VisMissingAgent {
+            get { return wErrType == "MISSING_AGENT"; }
+        }
+        public bool VisWrongAgentName {
+            get { return wErrType == "WRONG_CNAME"; }
+        }
+
+
+
+
+
+        #endregion
+
+
+
+
+
+    }
+}

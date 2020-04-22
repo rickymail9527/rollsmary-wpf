@@ -10,11 +10,11 @@ namespace RollsMary.UnitTest.Data {
 
     public class Repository {
         private static Dictionary<string, string> __connectionStrDict = new Dictionary<string, string>();
-        private static string __tableNameStr = "";
         private static string __testEnvironment = "";
-        private static string __testFlowtableNameStr = "";
-        private static string __testFlowtableNameStr_CRM = "";
         private static string __testDBName = "";
+        //private static string __tableNameStr = "";
+        //private static string __testFlowtableNameStr = "";
+        //private static string __testFlowtableNameStr_CRM = "";
         //private static string _default_TestEnvironment = "UAT";
         //private static string _default_ConfigName = "";
 
@@ -25,10 +25,10 @@ namespace RollsMary.UnitTest.Data {
             //    LoadConfiguration(_default_ConfigName);
             //}
 
-            __tableNameStr = ConfigurationManager.AppSettings["ROLLSMARY_UNIT_TEST_TABLE_NAME"];
             __testEnvironment = ConfigurationManager.AppSettings["TEST_ENVIRONMENT"];
-            __testFlowtableNameStr = ConfigurationManager.AppSettings["ROLLSMARY_TEST_FLOW_TABLE_NAME"];
-            __testFlowtableNameStr_CRM = ConfigurationManager.AppSettings["CRM_TEST_FLOW_TABLE_NAME"];
+            //__tableNameStr = ConfigurationManager.AppSettings["ROLLSMARY_UNIT_TEST_TABLE_NAME"];
+            //__testFlowtableNameStr = ConfigurationManager.AppSettings["ROLLSMARY_TEST_FLOW_TABLE_NAME"];
+            //__testFlowtableNameStr_CRM = ConfigurationManager.AppSettings["CRM_TEST_FLOW_TABLE_NAME"];
 
             UnitTest.Data.Repository.InitRepository("UNITTEST");
         }
@@ -84,19 +84,18 @@ namespace RollsMary.UnitTest.Data {
             //set { __testEnvironment = value; }
         }
 
-        public static List<TestCaseModel> GetUnitTestQueryList(string version, string module, string projectName = "UNITTEST") {
+        public static List<TestCaseModel> GetUnitTestQueryList(string version, string module, string pDBName = "ROLLSMARY", string projectName = "UNITTEST") {
+            string _spName = (pDBName == "ROLLSMARY") ? "RollsmarySpq.GetUnitTest_Rm" : "CrmSpq.GetUnitTest_Crm";
             List<TestCaseModel> _rsltList = new List<TestCaseModel>();
 
             using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {
-                using (SqlCommand _sqlCmd = new SqlCommand()) {
-                    _sqlCmd.Connection = _sqlConn;
+                using (SqlCommand _sqlCmd = new SqlCommand(_spName, _sqlConn)) {
+                    _sqlCmd.CommandType = CommandType.StoredProcedure;
+                    _sqlCmd.Parameters.AddWithValue("@pEnvironment", __testEnvironment);
+                    _sqlCmd.Parameters.AddWithValue("@pModule", module);
 
                     if (_sqlCmd.Connection.State != ConnectionState.Open)
                         _sqlCmd.Connection.Open();
-
-                    _sqlCmd.CommandType = CommandType.Text;
-                    _sqlCmd.CommandText = "SELECT * FROM " + __tableNameStr + " WHERE wModule = '" + module + "' AND wEnvironment IN ('COMMON','" + __testEnvironment + "') AND wVersion = '" + version + "' AND wStatus = 'A' ORDER BY wSeq";
-                    _sqlCmd.Notification = null;
 
                     DataTable _tbl = new DataTable();
 
@@ -149,10 +148,10 @@ namespace RollsMary.UnitTest.Data {
 
                     _sqlCmd.CommandType = CommandType.Text;
                     _sqlCmd.CommandText =
-@"SELECT  name AS wColumnName ,
-        system_type_name AS wTypeStr
+            @"SELECT  name AS wColumnName ,
+system_type_name AS wTypeStr
 FROM    sys.dm_exec_describe_first_result_set_for_object(OBJECT_ID('" + schema + "." + storedProcedureName + @"'),
-                                                         NULL); ";
+                                             NULL); ";
 
                     _sqlCmd.Notification = null;
 
@@ -214,13 +213,13 @@ FROM    sys.dm_exec_describe_first_result_set_for_object(OBJECT_ID('" + schema +
 
                     _sqlCmd.CommandType = CommandType.Text;
                     _sqlCmd.CommandText =
-@"SELECT * FROM dbo.mFlowchart
+            @"SELECT * FROM dbo.mFlowchart
 WHERE (wType = '" + type + "'" +
-(type == "" ? " OR 1 = 1" : "") + @")
+            (type == "" ? " OR 1 = 1" : "") + @")
 AND (wActionType = '" + actionType + "'" +
-(actionType == "" ? " OR 1 = 1" : "") + @")
+            (actionType == "" ? " OR 1 = 1" : "") + @")
 AND (wVersion = '" + version + "'" +
-(version == "" ? " OR 1 = 1" : "") + @")
+            (version == "" ? " OR 1 = 1" : "") + @")
 AND wStatus = 'A'";
                     _sqlCmd.Notification = null;
 
@@ -237,23 +236,16 @@ AND wStatus = 'A'";
         }
 
         public static List<TestFlowCaseModel> GetFlowTestQueryList(string pDBName = "ROLLSMARY", string projectName = "UNITTEST") {
+            string _spName = (pDBName == "ROLLSMARY") ? "RollsmarySpq.GetFlowTest_Rm" : "CrmSpq.GetFlowTest_Crm";
             List<TestFlowCaseModel> _rsltList = new List<TestFlowCaseModel>();
-            string _tableNameStr = __testFlowtableNameStr;
-            __testDBName = pDBName;
-
-            if (pDBName == "CRM")
-                _tableNameStr = __testFlowtableNameStr_CRM;
 
             using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {
-                using (SqlCommand _sqlCmd = new SqlCommand()) {
-                    _sqlCmd.Connection = _sqlConn;
+                using (SqlCommand _sqlCmd = new SqlCommand(_spName, _sqlConn)) {
+                    _sqlCmd.CommandType = CommandType.StoredProcedure;
+                    _sqlCmd.Parameters.AddWithValue("@pEnvironment", __testEnvironment);
 
                     if (_sqlCmd.Connection.State != ConnectionState.Open)
                         _sqlCmd.Connection.Open();
-
-                    _sqlCmd.CommandType = CommandType.Text;
-                    _sqlCmd.CommandText = "SELECT * FROM " + _tableNameStr + " WHERE wEnvironment IN ('COMMON','" + __testEnvironment + "')  ORDER BY wProcessGrp, wStep";
-                    _sqlCmd.Notification = null;
 
                     DataTable _tbl = new DataTable();
 
@@ -268,3 +260,6 @@ AND wStatus = 'A'";
         }
     }
 }
+
+
+

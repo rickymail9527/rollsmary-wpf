@@ -25898,7 +25898,7 @@
     <value>貴賓服務部</value>
   </data>
   <data name="action_SERVICEREMARK_type" xml:space="preserve">
-    <value>服務備註</value>
+    <value>客服備註</value>
   </data>
   <data name="typeDEPTREQUESTROOM_LOG_Core" xml:space="preserve">
     <value>訂房備註</value>
@@ -33580,7 +33580,7 @@
     <value>電話長度錯誤，請重新輸入</value>
   </data>
   <data name="txtDeptRoomServiceRemark" xml:space="preserve">
-    <value>服務備註：</value>
+    <value>客服備註：</value>
   </data>
   <data name="action_BLACKLIST_type" xml:space="preserve">
     <value>黑名單</value>
@@ -33647,5 +33647,23 @@
   </data>
   <data name="txtHitName" xml:space="preserve">
     <value>姓名吻合</value>
+  </data>
+  <data name="typeSUNERP_FoodCategorySetting_Core" xml:space="preserve">
+    <value>點餐設定</value>
+  </data>
+  <data name="txtQRCode_Apps_WrongInput" xml:space="preserve">
+    <value>戶口內容錯誤</value>
+  </data>
+  <data name="txtQRCode_Apps_CName" xml:space="preserve">
+    <value>戶主名</value>
+  </data>
+  <data name="txtQRCode_Cancel" xml:space="preserve">
+    <value>取消操作</value>
+  </data>
+  <data name="txtPJ_HOLD" xml:space="preserve">
+    <value>司警凍結</value>
+  </data>
+  <data name="txtPJ_HOLDWarning" xml:space="preserve">
+    <value>注意:司警凍結不能生成利息</value>
   </data>
 </root>

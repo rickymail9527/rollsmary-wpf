@@ -500,6 +500,9 @@ namespace RollsMary.Share.Models {
         public long? wCustExternalRollDtlRowID { get; set; }
 
         public string wMIType { get; set; }
+
+        private char _wIsInterest = 'N';
+        public char wIsInterest { get { return _wIsInterest; } set { _wIsInterest = value; } }
     }
 
     public class IOUTranSourceDtl : TranDtl {

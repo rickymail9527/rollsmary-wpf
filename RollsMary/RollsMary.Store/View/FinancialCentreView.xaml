@@ -1620,7 +1620,27 @@
                             </Border>
                         </Border>
                         <!--  Row 10 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息 END  -->
-                        <!--  Row 10 單號碼 | 存入日期  -->
+                        <!--  Row 10 單號碼 | 司警凍結 | 存入日期  -->
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="0"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_IsInterest, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtPJ_HOLD}" />
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="1"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_IsInterest, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                <CheckBox IsChecked="{Binding wIsInterest, Converter={StaticResource CheckBoxValConverter}}" />
+                            </Border>
+                        </Border>
+
+
                         <Border
                             Grid.Row="10"
                             Grid.Column="0"
