@@ -2896,6 +2896,11 @@ namespace RollsMary.Operate.ViewModel {
                         //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
                         _compCommRate = LoginInfo.wOperateCompCommRate;
 
+                        //OP#36187, B數時 佔成佣金率都預設是2.75
+                        if (OperateTranDtl.wCommType == "7") {
+                            _compCommRate = 2.75M;
+                        }
+
                         //即結:  佣金率 2.4, 月結 自己館:  1.9  其他館: 1.8        2017-07-07公司新增佔成的時候佣金率不需要根據天數去判斷
                         //if (OperateTranDtl.wCommType == "1" || OperateTranDtl.wCommType == "3") {
                         //    _compCommRate = GetNewCompanyRate();
@@ -3616,6 +3621,10 @@ namespace RollsMary.Operate.ViewModel {
             decimal _compCommRate = LoginInfo.wOperateCompCommRate;
 
             foreach (var _data in OperateTranCompLst) {
+                //OP#36187, B數時 佔成佣金率都預設是2.75
+                if (OperateTranDtl.wCommType == "7") {
+                    _compCommRate = 2.75M;
+                }
                 if (OperateTranDtl.wPlayType != null) {
                     if (OperateTranDtl.wPlayType == "TEL" && _data.wIsMainComp == 'Y') {
                         _compCommRate = 2.2M;
