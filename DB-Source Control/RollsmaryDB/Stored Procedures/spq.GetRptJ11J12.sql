@@ -1,13 +1,17 @@
-SET QUOTED_IDENTIFIER ON
+﻿SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+/*
+	J11及J12博彩佣金報表
+*/
+
 CREATE PROCEDURE [spq].[GetRptJ11J12]
 (
 
 /*
 	版面: 報表->J11及J12博彩佣金報表
-	2019-11-05_15:33:59 eSettleTranDtl Filter wIsRewards = ''N''(Fix 轉碼有重複)
+	2019-11-05_15:33:59 eSettleTranDtl Filter wIsRewards = 'N'(Fix 轉碼有重複)  
 	備註:  exec  [spq].[GetRptJ11J12] '201710',0,'','N'
 */
 	@pDatePeroid AS		VARCHAR(6),
@@ -289,7 +293,7 @@ IF @pCompNo!=0 BEGIN
 				wSettleCompNo=@pCompNo 
 			AND 
 				wTranType='D' 
-			AND	 esd.wIsRewards = 'N' --2019-11-05_15:33:59 eSettleTranDtl Filter wIsRewards = 'N'(Fix 轉碼有重複)
+			AND	 esd.wIsRewards = 'N' --2019-11-05_15:33:59 eSettleTranDtl Filter wIsRewards = 'N'(Fix 轉碼有重複)  
 			AND 
 				((wC_Comm + ISNULL(wMI_Comm, 0) + wCI_Comm + wI_Comm + wS_Comm + 
 				 wC_Drink + ISNULL(wMI_Drink, 0) + wCI_Drink + wI_Drink + wS_Drink != 0 AND esd.wDnAgentCodeIn <> esd.wAgentCodeIn) OR esd.wDnAgentCodeIn = esd.wAgentCodeIn)
@@ -307,8 +311,8 @@ IF @pCompNo!=0 BEGIN
 		HAVING  
 		--((SUM(wC_Comm + ISNULL(wMI_Comm, 0) + wCI_Comm + wI_Comm + wS_Comm + 
 		--	wC_Drink + ISNULL(wMI_Drink, 0) + wCI_Drink + wI_Drink + wS_Drink) != 0 AND esd.wDnAgentCodeIn <> esd.wAgentCodeIn) OR esd.wDnAgentCodeIn = esd.wAgentCodeIn)
-		SUM(wC_Comm + ISNULL(wMI_Comm, 0) + wCI_Comm + wI_Comm + wS_Comm + 
-			wC_Drink + ISNULL(wMI_Drink, 0) + wCI_Drink + wI_Drink + wS_Drink) != 0
+		((SUM(wC_Comm + ISNULL(wMI_Comm, 0) + wCI_Comm + wI_Comm + wS_Comm + 
+			wC_Drink + ISNULL(wMI_Drink, 0) + wCI_Drink + wI_Drink + wS_Drink) != 0) OR wDnAgentCodeIn = esd.wAgentCodeIn)
 		UNION
 	    SELECT * FROM #sComm AS sc
 	    ) AS rtn
@@ -385,8 +389,8 @@ ELSE BEGIN
 		WHERE  
 			wYearMth=@pDatePeroid
 		AND 
-			wTranType='D'
-		AND	 esd.wIsRewards = 'N' --2019-11-05_15:33:59 eSettleTranDtl Filter wIsRewards = 'N'(Fix 轉碼有重複) 
+			wTranType='D' 
+		AND	 esd.wIsRewards = 'N' --2019-11-05_15:33:59 eSettleTranDtl Filter wIsRewards = 'N'(Fix 轉碼有重複)  
 	    AND
 	    	-- 報表只用於澳門
 	    	c.wLocation = 'macau'
@@ -404,8 +408,8 @@ ELSE BEGIN
 		HAVING  
 		--((SUM(wC_Comm + ISNULL(wMI_Comm, 0) + wCI_Comm + wI_Comm + wS_Comm + 
 		--	wC_Drink + ISNULL(wMI_Drink, 0) + wCI_Drink + wI_Drink + wS_Drink) != 0 AND esd.wDnAgentCodeIn <> esd.wAgentCodeIn) OR esd.wDnAgentCodeIn = esd.wAgentCodeIn)
-		SUM(wC_Comm + ISNULL(wMI_Comm, 0) + wCI_Comm + wI_Comm + wS_Comm + 
-			wC_Drink + ISNULL(wMI_Drink, 0) + wCI_Drink + wI_Drink + wS_Drink) != 0
+		((SUM(wC_Comm + ISNULL(wMI_Comm, 0) + wCI_Comm + wI_Comm + wS_Comm + 
+			wC_Drink + ISNULL(wMI_Drink, 0) + wCI_Drink + wI_Drink + wS_Drink) != 0) OR wDnAgentCodeIn = esd.wAgentCodeIn)
 		UNION
 	    SELECT * FROM #sComm AS sc
 	    ) AS rtn
@@ -418,5 +422,8 @@ END
 
 END
 
+DROP TABLE #sComm;
+DROP TABLE #sCommDrinkRate;
 
 
+GO

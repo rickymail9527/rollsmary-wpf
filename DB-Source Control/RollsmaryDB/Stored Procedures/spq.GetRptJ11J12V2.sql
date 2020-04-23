@@ -1,19 +1,19 @@
-SET QUOTED_IDENTIFIER ON
+ÔªøSET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetRptJ11J12V2]
 (
 /*
-	∞Ê√Ê: àÛ±Ì->J11º∞J12≤©≤ ”∂ΩàÛ±ÌV2 OP#31884,11º∞J12≤©≤ ”∂ΩàÛ±Ì
+	ÁâàÈù¢: Â†±Ë°®->J11ÂèäJ12ÂçöÂΩ©‰Ω£ÈáëÂ†±Ë°®V2 OP#31884,11ÂèäJ12ÂçöÂΩ©‰Ω£ÈáëÂ†±Ë°®
 	2020-04-23 CREATE SP  
     exec  [spq].[GetRptJ11J12V2] '201907',0,'','N','N'
 */
 	@pDatePeroid AS		VARCHAR(6),
 	@pCompNo	AS		INT,
-	@pLineGrp	AS		NVARCHAR(20),  --20170504  R#30577 º”…œwLineGrpÃé¿Ì
+	@pLineGrp	AS		NVARCHAR(20),  --20170504  R#30577 Âä†‰∏äwLineGrpËôïÁêÜ
 	@pIncludeInactiveAccount AS	VARCHAR(1),
-	@pOnlyGreaterThanMaxComm AS VARCHAR(1) = 'N'  --Y ÷ªÔ@ æ”∂Ω±»¬ ¥ÛÏ∂1.25%îµì˛
+	@pOnlyGreaterThanMaxComm AS VARCHAR(1) = 'N'  --Y Âè™È°ØÁ§∫‰Ω£ÈáëÊØîÁéáÂ§ßÊñº1.25%Êï∏Êìö
 )
 AS
 BEGIN
@@ -47,8 +47,8 @@ BEGIN
 						@pUseArch = @sUseArchSettleTran OUTPUT;	--varchar(1)
 
 
---VæÄëÙø⁄ OP#11253, J11J12àÛ±Ìº”Ô@ æVæÄëÙø⁄
---QæÄëÙø⁄ OP#17950,  J11J12àÛ±Ìº”»ÎOJæÄëÙø⁄ 2018-04-11 
+--VÁ∑öÊà∂Âè£ OP#11253, J11J12Â†±Ë°®Âä†È°ØÁ§∫VÁ∑öÊà∂Âè£
+--QÁ∑öÊà∂Âè£ OP#17950,  J11J12Â†±Ë°®Âä†ÂÖ•OJÁ∑öÊà∂Âè£ 2018-04-11 
 	BEGIN
 		CREATE TABLE #sComm (
 			wDnAgentCodeIn  VARCHAR(14),
@@ -160,7 +160,7 @@ BEGIN
 			    ma.wAgentCode,
 				ma.wCName
 		    HAVING SUM(ertd.wRolling) > 0
-		    UNION ALL --2018-04-11 º”QJæÄ(π…ñ|ΩM «OJ)
+		    UNION ALL --2018-04-11 Âä†QJÁ∑ö(ËÇ°Êù±ÁµÑÊòØOJ)
 			SELECT
 				ertd.wAgentCodeIn AS wDnAgentCodeIn,
 				ertd.wAgentCodeIn,
@@ -220,7 +220,7 @@ BEGIN
 				ma.wCName
 		    HAVING SUM(ertd.wRolling) > 0
 
-	    --End2018-04-11 º”QJæÄ
+	    --End2018-04-11 Âä†QJÁ∑ö
 		) AS tmp
 	    --WHERE ISNULL(@pOnlyGreaterThanMaxComm,'N') = 'N' OR 
 		GROUP BY tmp.wDnAgentCodeIn,
@@ -231,7 +231,7 @@ BEGIN
 		HAVING  ISNULL(@pOnlyGreaterThanMaxComm,'N') = 'N' OR (SUM(tmp.wTotalComm) + SUM(tmp.wTotalDrink)) / SUM(tmp.wTotalRoll) > (1.25 / 100)
 	END;
 
---2020-02-26, OP#31884 ‘ˆº”Bîµ
+--2020-02-26, OP#31884 Â¢ûÂä†BÊï∏
 	BEGIN
 		CREATE TABLE #sSpecialBPlayRefNo(
 				wBPlayRefNo VARCHAR(15)
@@ -317,7 +317,7 @@ BEGIN
 				FROM cteAllSpecialBPlay casbp
 
 		;With cteAllBPlayTran AS (
-			  SELECT RowID, wStartDate, wEndDate, wCurDateTime, wRefNo, wLastSeqNo, wAgentCodeIn, wCompNo, wStatus, wPeriodCodeIn FROM dbo.eBPlayTran AS ebpt --“ÚûÈ
+			  SELECT RowID, wStartDate, wEndDate, wCurDateTime, wRefNo, wLastSeqNo, wAgentCodeIn, wCompNo, wStatus, wPeriodCodeIn FROM dbo.eBPlayTran AS ebpt --Âõ†ÁÇ∫
 			  UNION ALL
 			  SELECT RowID, wStartDate, wEndDate, wCurDateTime, wRefNo, wLastSeqNo, wAgentCodeIn, wCompNo, wStatus, wPeriodCodeIn FROM arch.vwBPlayTran AS vbpt
 			 )	
@@ -333,7 +333,7 @@ BEGIN
 			, cteBPlay as (
 				Select p.RowID as wBPlayTranRID,p.wAgentCodeIn, p.wStartDate, p.wEndDate, p.wCurDateTime as wStartDateTime, '' as wIsMainIntroduce, pd.wExternalAgentCodeName, pd.wCapitalCurrCode,
 						dbo.fnCalcFxRate(pd.wCapitalFxRate, pd.wCapitalFxRateDiv, pd.wCustFxRate, pd.wCustFxRateDiv) as wFxRate,
-						pd.wGameSite, l.wTitle as wGameSiteName, pde.wTableCheckOutAmt, pde.wCapital, 0 as wRatio, pd.wCommRate, pd.wExpense, pd.wCashOut , pd.wCapitalType, p.wRefNo AS wRefBPlayNo --“ÚûÈ¡ÀàÛ±ÌSumøÇîµ“‘BîµÜŒÅÌgroup by
+						pd.wGameSite, l.wTitle as wGameSiteName, pde.wTableCheckOutAmt, pde.wCapital, 0 as wRatio, pd.wCommRate, pd.wExpense, pd.wCashOut , pd.wCapitalType, p.wRefNo AS wRefBPlayNo --Âõ†ÁÇ∫‰∫ÜÂ†±Ë°®SumÁ∏ΩÊï∏‰ª•BÊï∏ÂñÆ‰æÜgroup by
 					From cteAllBPlayTran p
 						LEFT JOIN #sSpecialBPlayRefNo sbprn ON sbprn.wBPlayRefNo = p.wRefNo
 						Left Join cteAllBPlayTranDtl pd on pd.wBPlayTranRID= p.RowID And pd.wSeqNo = 1				-- first Tran
@@ -346,19 +346,19 @@ BEGIN
 					 AND ((p.wCompNo = @pCompNo AND @pCompNo <> 0) OR (@pCompNo = 0 AND c.wLocation = 'macau'))
 					 AND (@pLineGrp = ''  OR @pLineGrp IN (ma.wLineGrp,ma.wViewGrp))
 					   --(@pAgentCodeIn = '' OR @pAgentCodeIn = p.wAgentCodeIn)			
-						--And ((@pShowType = 'O' And p.wStatus In ('1', '2', '3') And p.wStartDate BETWEEN @pFDate AND @pTDate ) Or  -- O - Œ¥ΩYÀ„, S
+						--And ((@pShowType = 'O' And p.wStatus In ('1', '2', '3') And p.wStartDate BETWEEN @pFDate AND @pTDate ) Or  -- O - Êú™ÁµêÁÆó, S
 						--	 (@pShowType = 'S' And p.wStatus = '4' And p.wEndDate BETWEEN @pFDate AND @pTDate))
-						--AND (@pLineGrp = ''  OR @pLineGrp IN (ma.wLineGrp,ma.wViewGrp)) --2017-05-22 R#30577 º”…œwLineGrpÃé¿Ì
-						And p.wStatus = '4'  -- “—ΩYÀ„
-						AND sbprn.wBPlayRefNo IS NULL --≤ª∞¸¿®∫√EÕ∂Bîµ∫ÕE≥«Bîµ
+						--AND (@pLineGrp = ''  OR @pLineGrp IN (ma.wLineGrp,ma.wViewGrp)) --2017-05-22 R#30577 Âä†‰∏äwLineGrpËôïÁêÜ
+						And p.wStatus = '4'  -- Â∑≤ÁµêÁÆó
+						AND sbprn.wBPlayRefNo IS NULL --‰∏çÂåÖÊã¨Â•ΩEÊäïBÊï∏ÂíåEÂüéBÊï∏
 			)
 			INSERT INTO #BPlayList
 			SELECT t.wBPlayTranRID,t.wRefBPlayNo, t.wAgentCodeIn,SUM(td.wRolling), SUM(td.wWinLoss)
 			FROM cteBPlay t
 			LEFT JOIN cteAllBPlayTranDtl td on td.wBPlayTranRID  = t.wBPlayTranRID
 			Where 
-				( --(@pShowType = 'O' And Not ((td.wStatusBPlay  ='4' And td.wStatusPlace ='2') Or td.wStatusBPlay ='9')) Or  -- Œ¥ΩYÀ„
-					(td.wStatusBPlay = '11'))  -- “—ΩYÀ„
+				( --(@pShowType = 'O' And Not ((td.wStatusBPlay  ='4' And td.wStatusPlace ='2') Or td.wStatusBPlay ='9')) Or  -- Êú™ÁµêÁÆó
+					(td.wStatusBPlay = '11'))  -- Â∑≤ÁµêÁÆó
 			GROUP BY  t.wBPlayTranRID,t.wRefBPlayNo, t.wAgentCodeIn
 
 		;WITH cteAllBPlayTranSettle AS (
@@ -375,15 +375,15 @@ BEGIN
 				tsc.wType, tmp.wRolling AS wTotalRoll, tmp.wWinLoss, tsc.wCapitalCommission AS wTotalComm, tsc.wCommRate,0 AS wTotalDrink
 		FROM #BPlayList tmp
 		Left Join cteAllBPlayTranSettle tsc ON tsc.wBPlayTranRID  = tmp.wBPlayTranRID AND tsc.wType In ('COMP','OVERSEA')
-		LEFT JOIN cteAllBPlayTranSettle tsce ON tsce.wBPlayTranRID = tmp.wBPlayTranRID AND tsce.wType = 'MTHCOMM' and tsce.wBPlayAgentCodeIn = tmp.wAgentCodeIn --‘≠AGENT
+		LEFT JOIN cteAllBPlayTranSettle tsce ON tsce.wBPlayTranRID = tmp.wBPlayTranRID AND tsce.wType = 'MTHCOMM' and tsce.wBPlayAgentCodeIn = tmp.wAgentCodeIn --ÂéüAGENT
 		INNER JOIN dbo.mAgent a1 ON a1.wAgentCodeIn = tmp.wAgentCodeIn
 		WHERE --tsc.wCapitalCommission > 0 AND tsce.wBPlayAgentCodeIn <> tsc.wBPlayAgentCodeIn  
 			tmp.wWinLoss <> 0 AND tsc.wCommRate > 0
 			AND (tsce.wRollTranYearMth = @pDatePeroid OR ISNULL(@pDatePeroid, '') = '')
 			AND  a1.wAgentCodeIn IS NOT NULL AND (a1.wStatus='A' OR @pIncludeInactiveAccount='Y')
 
-		--VæÄëÙø⁄ OP#11253, J11J12àÛ±Ìº”Ô@ æVæÄëÙø⁄
-		--QæÄëÙø⁄ OP#17950, J11J12àÛ±Ìº”»ÎOJæÄëÙø⁄
+		--VÁ∑öÊà∂Âè£ OP#11253, J11J12Â†±Ë°®Âä†È°ØÁ§∫VÁ∑öÊà∂Âè£
+		--QÁ∑öÊà∂Âè£ OP#17950, J11J12Â†±Ë°®Âä†ÂÖ•OJÁ∑öÊà∂Âè£
 		INSERT INTO #sCommBPlay(wDnAgentCodeIn,wAgentCodeIn,wAgentCode,wCName,wSettleLevel,wTotalRoll,wTotalComm,wTotalDrink, wWinLoss,wDataType)
 		SELECT
 		   tmp.wDnAgentCodeIn,
@@ -456,7 +456,7 @@ BEGIN
 				  ma.wAgentCode,
 				  ma.wCName
 		   HAVING SUM(ertd.wRolling) > 0
-		   UNION ALL --2018-04-11 º”QJæÄ(π…ñ|ΩM «OJ)
+		   UNION ALL --2018-04-11 Âä†QJÁ∑ö(ËÇ°Êù±ÁµÑÊòØOJ)
 			SELECT
 			  ertd.wAgentCodeIn AS wDnAgentCodeIn,
 			  ertd.wAgentCodeIn,
@@ -562,7 +562,7 @@ BEGIN
 					ELSE 
 						wSettleLevel 
 					END,0) AS wSettleLevel ,
-			-- ∞ƒÈTÖ^»À◊–, ∏€é≈Æî 1:1
+			-- Êæ≥ÈñÄÂçÄ‰∫∫‰ªî, Ê∏ØÂπ£Áï∂ 1:1
 			SUM(CASE WHEN ISNULL(c.wLocation, 'macau') = 'macau' AND esd.wCurrCode = 'CNY' THEN 
 	    		wC_RollOrg + ISNULL(wMI_RollOrg, 0) + wCI_RollOrg + wI_RollOrg + wS_RollOrg ELSE 
 				wC_Roll + ISNULL(wMI_Roll, 0) + wCI_Roll + wI_Roll + wS_Roll
@@ -604,11 +604,11 @@ BEGIN
 					wSettleCompNo=@pCompNo 
 				AND 
 					wTranType='D' 
-				AND	 esd.wIsRewards = 'N' --2019-11-05_15:33:59 eSettleTranDtl Filter wIsRewards = 'N'(Fix ﬁD¥a”–÷ÿ—})  
+				AND	 esd.wIsRewards = 'N' --2019-11-05_15:33:59 eSettleTranDtl Filter wIsRewards = 'N'(Fix ËΩâÁ¢ºÊúâÈáçË§á)  
 				AND 
 					((wC_Comm + ISNULL(wMI_Comm, 0) + wCI_Comm + wI_Comm + wS_Comm + 
 					 wC_Drink + ISNULL(wMI_Drink, 0) + wCI_Drink + wI_Drink + wS_Drink != 0 AND esd.wDnAgentCodeIn <> esd.wAgentCodeIn) OR esd.wDnAgentCodeIn = esd.wAgentCodeIn)
-				AND (ISNULL(@pLineGrp,'') = '' OR esd.wSettleLineGrp = @pLineGrp)  --20170504  R#30577 º”…œwLineGrpÃé¿Ì
+				AND (ISNULL(@pLineGrp,'') = '' OR esd.wSettleLineGrp = @pLineGrp)  --20170504  R#30577 Âä†‰∏äwLineGrpËôïÁêÜ
 				AND 
 					esd.wChipCode <> ''
 				AND 
@@ -690,7 +690,7 @@ BEGIN
 					ELSE 
 						wSettleLevel 
 					END,0) AS wSettleLevel ,
-			-- ∞ƒÈTÖ^»À◊–, ∏€é≈Æî 1:1
+			-- Êæ≥ÈñÄÂçÄ‰∫∫‰ªî, Ê∏ØÂπ£Áï∂ 1:1
 			SUM(CASE WHEN ISNULL(c.wLocation, 'macau') = 'macau' AND esd.wCurrCode = 'CNY' THEN 
 	    		wC_RollOrg + ISNULL(wMI_RollOrg, 0) + wCI_RollOrg + wI_RollOrg + wS_RollOrg ELSE 
 				wC_Roll + ISNULL(wMI_Roll, 0) + wCI_Roll + wI_Roll + wS_Roll
@@ -730,11 +730,11 @@ BEGIN
 				wYearMth=@pDatePeroid
 			AND 
 				wTranType='D' 
-			AND	 esd.wIsRewards = 'N' --2019-11-05_15:33:59 eSettleTranDtl Filter wIsRewards = 'N'(Fix ﬁD¥a”–÷ÿ—}) 
+			AND	 esd.wIsRewards = 'N' --2019-11-05_15:33:59 eSettleTranDtl Filter wIsRewards = 'N'(Fix ËΩâÁ¢ºÊúâÈáçË§á) 
 			AND
-	    		-- àÛ±Ì÷ª”√Ï∂∞ƒÈT
+	    		-- Â†±Ë°®Âè™Áî®ÊñºÊæ≥ÈñÄ
 	    		c.wLocation = 'macau'
-			AND (ISNULL(@pLineGrp,'') = '' OR  esd.wSettleLineGrp = @pLineGrp)  --20170504  R#30577 º”…œwLineGrpÃé¿Ì
+			AND (ISNULL(@pLineGrp,'') = '' OR  esd.wSettleLineGrp = @pLineGrp)  --20170504  R#30577 Âä†‰∏äwLineGrpËôïÁêÜ
 			AND
 				esd.wChipCode <> ''
 			AND 
