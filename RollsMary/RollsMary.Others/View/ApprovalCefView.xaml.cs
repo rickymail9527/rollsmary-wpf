@@ -18,8 +18,7 @@ namespace RollsMary.Others.View {
         }
 
         public override void ResetViewModel() {
-            base.ResetViewModel();
-            this.DataContext = ViewModel.ViewModelLocator.ApprovalCef(null);
+
         }
     }
 }
