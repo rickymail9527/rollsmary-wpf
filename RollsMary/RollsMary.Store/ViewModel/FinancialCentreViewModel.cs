@@ -505,7 +505,7 @@ namespace RollsMary.Store.ViewModel {
                 }
 
             }
-            isInitLoaded = true;
+            //isInitLoaded = true;
             base.Preload();
         }
 
@@ -740,10 +740,11 @@ namespace RollsMary.Store.ViewModel {
                     LoadAuth();
                     LoadAgentOverdueMarkerSummaryByAgentCodeIn(UcAgentVM.wAgentCodeIn);
                     //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
-                    // if (UcAgentVM.wIsEnabled) {
-                        var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn } };
-                        LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "AGENT", UcAgentVM.wAgentCodeIn, "", null, null, null, null);
-                    LoadAgentBlackList();
+                    if (UcAgentVM.wIsEnabled) {
+                        var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.wAgentCodeIn } };
+                        LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, checklist, true);
+                    }
+                    //LoadAgentBlackList();
 
                     if (Vis_Program) {
                         LoadProgramCentreAgent(UcAgentVM.wAgentCodeIn);
@@ -759,24 +760,24 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
-        private bool __isInitLoaded = false;//用于判斷是否初始Data， 選了服務類型才Check黑名單
-        public bool isInitLoaded {
-            set {
-                if (!__isInitLoaded) {
-                    __isInitLoaded = value;
-                    LoadAgentBlackList();
+        //private bool __isInitLoaded = false;//用于判斷是否初始Data， 選了服務類型才Check黑名單
+        //public bool isInitLoaded {
+        //    set {
+        //        if (!__isInitLoaded) {
+        //            __isInitLoaded = value;
+        //            LoadAgentBlackList();
 
-                } else {
-                    __isInitLoaded = value;
-                }
-            }
-        }
+        //        } else {
+        //            __isInitLoaded = value;
+        //        }
+        //    }
+        //}
 
-        private void LoadAgentBlackList() {
-            if ((PageActionType == ActionType.INSERT || PageActionType == ActionType.NONE) && __isInitLoaded && (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) && !string.IsNullOrEmpty(FinancialServiceType)) {
-                LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "AGENT", UcAgentVM.wAgentCodeIn, "", null, null, null, null);
-            }
-        }
+        //private void LoadAgentBlackList() {
+        //    if ((PageActionType == ActionType.INSERT || PageActionType == ActionType.NONE) && __isInitLoaded && (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) && !string.IsNullOrEmpty(FinancialServiceType)) {
+        //        LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "AGENT", UcAgentVM.wAgentCodeIn, "", null, null, null, null);
+        //    }
+        //}
 
 
 
@@ -1243,7 +1244,7 @@ namespace RollsMary.Store.ViewModel {
             set {
                 //_isFromNullToHasValue 用于Check 黑名單
                 bool _isFromNullToHasValue = ((__FinancialServiceType == null) && value != null) ? true : false;
-                Set(() => FinancialServiceType, ref __FinancialServiceType, value);               
+                Set(() => FinancialServiceType, ref __FinancialServiceType, value);
 
                 if (value != null) {
 
@@ -1284,8 +1285,9 @@ namespace RollsMary.Store.ViewModel {
                 }
                 RaisePropertyChanged("Vis_Centre");
                 //如果是null轉爲顯示， 則開始Check黑名單
-                if (_isFromNullToHasValue) {
-                    LoadAgentBlackList();
+                if (_isFromNullToHasValue && (PageActionType == ActionType.INSERT || PageActionType == ActionType.NONE) && !string.IsNullOrWhiteSpace(UcAgentVM.wAgentCodeIn)) {
+                    var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.wAgentCodeIn } };
+                    LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, checklist, true);
                 }
             }
         }
