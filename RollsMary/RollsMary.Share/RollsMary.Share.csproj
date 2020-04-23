@@ -954,6 +954,7 @@
     <Compile Include="Models\AgentFollowImportModel.cs" />
     <Compile Include="Models\AgentIdentifyUpdateModel.cs" />
     <Compile Include="Models\APICallLoggingModel.cs" />
+    <Compile Include="Models\BlackListCheckModel.cs" />
     <Compile Include="Models\BlackListInfoModel.cs" />
     <Compile Include="Models\BlackListMatchModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />

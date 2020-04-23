@@ -4,8 +4,8 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Wcf.ResponseModels.Rolling {
     [DataContract]
-    public class GetBlackListInfoByMatchKeyRp : BaseListRp {
+    public class GetBlackListInfoByMatchKeyV2Rp : BaseListRp {
         [DataMember]
-        public List<GetBlackListInfoByMatchKeyResult> wLst { get; set; }
+        public List<GetBlackListInfoByMatchKeyV2Result> wLst { get; set; }
     }
 }

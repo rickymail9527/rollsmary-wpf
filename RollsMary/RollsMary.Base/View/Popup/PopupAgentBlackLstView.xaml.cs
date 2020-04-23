@@ -1,7 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Input;
 
-namespace RollsMary.Agent.View.Popup {
+namespace RollsMary.Base.View.Popup {
     /// <summary>
     /// Interaction logic for PopupAgentBlackLstView.xaml
     /// </summary>

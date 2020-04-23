@@ -33648,6 +33648,27 @@
   <data name="typeHOTELROOMPRICERPT_CRMReport" xml:space="preserve">
     <value>房價報表</value>
   </data>
+  <data name="txtBalckLst" xml:space="preserve">
+    <value>黑名單列表</value>
+  </data>
+  <data name="txtCusHitBalckLst" xml:space="preserve">
+    <value>相關客人:{0}吻合{1}</value>
+  </data>
+  <data name="txtBalckLstID" xml:space="preserve">
+    <value>黑名單ID</value>
+  </data>
+  <data name="txtBalckLstBirthDate" xml:space="preserve">
+    <value>生日日期</value>
+  </data>
+  <data name="txtHitBirthDate" xml:space="preserve">
+    <value>生日日期吻合</value>
+  </data>
+  <data name="txtHitIDNo" xml:space="preserve">
+    <value>證件號碼吻合</value>
+  </data>
+  <data name="txtHitName" xml:space="preserve">
+    <value>姓名吻合</value>
+  </data>
   <data name="typeSUNERP_FoodCategorySetting_Core" xml:space="preserve">
     <value>點餐設定</value>
   </data>
@@ -33662,5 +33683,11 @@
   </data>
   <data name="typeRGAMINGCOMMISRPTV2_Report" xml:space="preserve">
     <value>博彩合作人佣金月結報告V2</value>
+  </data>
+  <data name="txtPJ_HOLD" xml:space="preserve">
+    <value>司警凍結</value>
+  </data>
+  <data name="txtPJ_HOLDWarning" xml:space="preserve">
+    <value>注意:司警凍結不能生成利息</value>
   </data>
 </root>

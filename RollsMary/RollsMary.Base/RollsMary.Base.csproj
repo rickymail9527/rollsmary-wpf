@@ -228,6 +228,7 @@
     <Compile Include="Model\MDAgentTripSubList_Month_MDDModel.cs" />
     <Compile Include="Model\Messages\AgentRemarkPopupMessage.cs" />
     <Compile Include="Model\Messages\AuthorizedMessage.cs" />
+    <Compile Include="Model\Messages\BlackLstMessage.cs" />
     <Compile Include="Model\Messages\BtnCommandMessage.cs" />
     <Compile Include="Model\Messages\ChartDisplayModelMessage.cs" />
     <Compile Include="Model\Messages\ChartPieDisplayModelMessage.cs" />
@@ -395,6 +396,7 @@
     <Compile Include="SystemClass\ZoomBox.cs" />
     <Compile Include="ViewModel\ElementViewModel.cs" />
     <Compile Include="ViewModel\MvvmObserver.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentBlackLstViewModel.cs" />
     <Compile Include="ViewModel\PopupIVRDirectCallViewModel.cs" />
     <Compile Include="ViewModel\Popup\CountDownViewModel.cs" />
     <Compile Include="ViewModel\Popup\NotifyMessageBoxViewModel.cs" />
@@ -478,6 +480,9 @@
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDNewAssignListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDTransferListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRM\UcDateRangeViewModel.cs" />
+    <Compile Include="View\Popup\PopupAgentBlackLstView.xaml.cs">
+      <DependentUpon>PopupAgentBlackLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupMessageQRCodeView.xaml.cs">
       <DependentUpon>PopupMessageQRCodeView.xaml</DependentUpon>
     </Compile>
@@ -703,6 +708,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupAgentBlackLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

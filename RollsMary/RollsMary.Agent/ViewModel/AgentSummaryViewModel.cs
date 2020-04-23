@@ -8,6 +8,7 @@ using RollsMary.Agent.View;
 using RollsMary.Agent.ViewModel.UserControls;
 using RollsMary.Base.Model;
 using RollsMary.Base.View.Popup;
+using RollsMary.Base.ViewModel.Popup;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
@@ -20,9 +21,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Text;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -2357,6 +2355,55 @@ namespace RollsMary.Agent.ViewModel {
         #endregion public functions
 
         #region private functions
+
+        private async void LoadBlackListInfoByMatchKey(int pCompNo, string pAgentCodeIn) {
+
+            var _rp = await __repository.GetBlackListInfoByMatchKeyV2Async(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT_SUMMARY", AgentCodeIn = pAgentCodeIn, CustFromDB = "", CustomerRID = null, CustIDNo = "", CustName = "", CustBirthDate = null } } });
+            if (_rp.msg == "OK") {
+                List<BlackListItem> _BlackListItem = new List<BlackListItem>();
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    string _blackCName = Lang.txtAgentBlackCName;
+                    foreach (var item in _rp.wLst) {
+                        string _blackBirthDate = "";
+                        if (item.BirthDate != null) {
+                            _blackBirthDate = ((DateTime)item.BirthDate).ToString(ConstantString.STR_DATE);
+                        }
+                        //string _blackListLogCondition = "";
+                        //_blackListLogCondition = string.IsNullOrWhiteSpace(item.LogCondition) ? "" : RollsMary.Share.Global.OptionLst.LogConditionOptLst.Options.Where(w => w.Key == item.LogCondition).FirstOrDefault()?.Title;
+                        string _blackListType = "";
+                        _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : RollsMary.Share.Global.OptionLst.LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
+                        byte[] pbyte = null;
+                        if (item.PhotoData != null) {
+                            pbyte = item.PhotoData.ToArray();
+                        }
+                        _BlackListItem.Add(new BlackListItem() {
+                            BlackListName = item.BlackListName,
+                            BlackListType = _blackListType,
+                            BlackListCompName = item.BlackListCompName,
+                            IDNo = item.IDNo,
+                            IDTypeName = item.IDTypeName,
+                            BirthDate = item.BirthDate,
+                            IsMatchBirthDate = item.IsMatchBirthDate,
+                            IsMatchIDNo = item.IsMatchIDNo,
+                            IsMatchName = item.IsMatchName,
+                            Remark = item.Remark + (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(" " + Lang.txtCusHitBalckLst, item.CheckName, _blackListType) : ""),
+                            //Photo = _image,
+                            PhotoByte = pbyte,
+                            PhotoGuid = item.PhotoUUID
+                        }); ;
+                    }
+
+                    Messenger.Default.Send(new BlackLstMessage {
+                        Title = Lang.txtBalckLst,
+                        BlackList = _BlackListItem
+                    });
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+        }
+
+
         private async void LoadAgentSummaryProfileNotify(string agentCodeIn) {
             //OP#30229 2019-06-25 根據個人化設定，顯示提示
             IsReturnIOUNotify = false;
@@ -2681,6 +2728,9 @@ namespace RollsMary.Agent.ViewModel {
 
                 //OP#30229 2019-06-25 根據個人化設定，顯示提示
                 LoadAgentSummaryProfileNotify(GetAgentSummaryRt.pAgentCodeIn);
+
+                //2020-04-14，OP#37040,查數易內相關客人HIT中黑名單時需要彈出提示 
+                LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, GetAgentSummaryRt.pAgentCodeIn);
             } finally {
                 this.IsBusy = false;
             }
