@@ -7,7 +7,9 @@ GO
 CREATE PROCEDURE [spq].[GetRptAccountingShareholderProfitAndLoss] ( /*
 		股東盈虧報表 (OP#15916)
 		EXEC spq.GetRptAccountingShareholderProfitAndLoss '2015-10-09'	
-
+		
+		2020-02-21 OP#36884股東業績不計算澳洲場館負轉碼數(股東盈虧報表中的轉碼倍數，不計算澳洲場館負轉碼數)
+		2020-03-11_17:10:10 OP#36884修改,澳洲場館, wAgentCodeIn參考原本的cteRolling 
 	*/ @pDate AS DATETIME )
 AS
     BEGIN
@@ -80,6 +82,34 @@ AS
               wProfitAndLossAmt NUMERIC(18, 4) NOT NULL ,
               wDeductAmt NUMERIC(18, 4) NOT NULL
             ); 
+
+		--澳洲場館 eRollTranDtl.wSetType = 'KEY' 的負Rolling不計
+		CREATE TABLE #sAustCompList_Cal(
+			wCompNo INT,
+			wCageCodeIn VARCHAR(14)
+		);
+
+		---取得開數 Agent wRatio =0, 有B數單爲偷食
+		CREATE TABLE #TelebetTranAPlayBEX_Cal
+		(
+			AdmissionID BIGINT
+		)
+
+		--澳洲兩個場館( "墨爾本皇冠" 和 "悉尼星億" ) eRollTranDtl.wSetType = 'KEY' 的負Rolling不計
+		INSERT INTO #sAustCompList_Cal(wCompNo, wCageCodeIn)
+			SELECT mc.wCompNo,mc.wCageCodeIn		
+				FROM Rollsmary.dbo.mCage AS mc INNER JOIN		
+				Rollsmary.dbo.mCompany AS c ON c.wCompNo = mc.wCompNo
+				WHERE (c.wLocationGrp = 'aust01') AND c.wStatus = 'A' AND c.wNotForRolling = 0 AND mc.wStatus = 'A';
+	
+	
+		INSERT INTO #TelebetTranAPlayBEX_Cal(AdmissionID )
+						SELECT tt.AdmissionID --取得開數 Agent wRatio =0, 有B數單爲偷食
+						FROM SUNERP.dbo.TelebetTran tt
+						INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti ON ttpti.AdmissionID = tt.AdmissionID AND ttpti.PlayType = 'BPLAY'
+						INNER JOIN Rollsmary.dbo.eBPlayTran ebpt ON ebpt.wRefNo = ttpti.RefNo
+						INNER JOIN Rollsmary.dbo.eBPlayTranAgent ebpta ON ebpta.wBPlayTranRID = ebpt.RowID AND ebpta.wAgentCodeIn = tt.AgentCodeIn
+						WHERE ebpta.wRatio = 0;
 
 
         SET @sDefaultMainCompNo = dbo.fnGetMainCompNo(NULL, @sLocationGrp);
@@ -253,7 +283,7 @@ AS
                                                                                             OR mag.wExpiryYearMth >= @pDate
                                                                                           )
                      ),
-                cteRolling
+                cteRolling --OP#36884 先排除澳洲兩個場館
                   AS ( SELECT   ( CASE WHEN cap.wGroupID IS NOT NULL THEN cap.wGroupID
                                        ELSE cap.wAgentCodeIn
                                   END ) AS wAgentCodeIn ,
@@ -266,12 +296,35 @@ AS
                        FROM     dbo.mAgentBalRollingDay b WITH ( NOLOCK )
                                 INNER JOIN dbo.mCompany mc WITH ( NOLOCK ) ON mc.wCompNo = b.wCompNo
                                 INNER JOIN cteAgentCapitalLst cap ON cap.wAgentCodeIn = b.wAgentCodeIn
+								LEFT  JOIN #sAustCompList_Cal sacl ON sacl.wCageCodeIn = b.wCageCodeIn
                        WHERE    b.wDate >= @sStartDate
                                 AND b.wDate <= @sDate
+								AND sacl.wCageCodeIn IS NULL
                        GROUP BY ( CASE WHEN cap.wGroupID IS NOT NULL THEN cap.wGroupID
                                        ELSE cap.wAgentCodeIn
                                   END )
-                     )
+                     ),cteRollTran AS (
+						SELECT wShowType = (CASE WHEN ert.wShowType = 'BE' AND ttapb.AdmissionID IS NOT NULL THEN 'BEX' ELSE ert.wShowType END), 
+									wTranNo, wStatus, wTelbSessionID, ert.wAgentCodeIn, wCurrCode 
+								FROM Rollsmary.dbo.eRollTran AS ert
+								INNER JOIN  cteRolling cr ON cr.wAgentCodeIn = ert.wAgentCodeIn
+								LEFT JOIN #TelebetTranAPlayBEX_Cal AS ttapb ON wTelbSessionID = ttapb.AdmissionID
+								WHERE ert.wDate >= @sStartDate AND ert.wDate <= @sDate
+					),cteRollingAust AS (--OP#36884再加回澳洲兩個場館("墨爾本皇冠" 和 "悉尼星億"  eRollTranDtl.wSetType = 'KEY' 的負Rolling不計)
+					--2020-03-11_17:10:10 OP#36884修改,澳洲場館, wAgentCodeIn參考原本的cteRolling  
+					SELECT (CASE WHEN cap.wGroupID IS NOT NULL THEN cap.wGroupID
+                                       ELSE cap.wAgentCodeIn
+                                  END) AS wAgentCodeIn,
+								 SUM((CASE WHEN ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E') THEN  ertd.wRolling * ertd.wFxRate * ertd.wFxRateChip ELSE 0 END)) AS wRollingAPlayHKD
+						FROM Rollsmary.dbo.eRollTranDtl AS ertd 
+						INNER JOIN cteAgentCapitalLst cap ON cap.wAgentCodeIn = ertd.wAgentCodeIn
+						INNER JOIN cteRollTran rt ON ertd.wTranNo = rt.wTranNo
+						INNER JOIN #sAustCompList_Cal AS sacl ON sacl.wCageCodeIn = ertd.wCageCodeIn 		  
+						WHERE  NOT (ISNULL(ertd.wSetType,'') = 'KEY'  AND ertd.wRolling < 0)
+						GROUP BY  ( CASE WHEN cap.wGroupID IS NOT NULL THEN cap.wGroupID
+                                       ELSE cap.wAgentCodeIn
+                                  END )
+					)
             UPDATE  cap
             SET     -- 股數  refer Excel Col(D)
                     wAgentShareMultiple = ROUND(cap.wCapitalAmt / @sCapitalAmt, 0, 1) ,
@@ -280,10 +333,11 @@ AS
 
 					--轉碼倍數 refer Excel Col(G)
                     wAgentRollingMultiple = ( CASE WHEN cap.wCapitalAmt = 0 THEN 0
-                                                   ELSE ( ( ISNULL(r.wRollingAPlayHKD, 0) + ( ISNULL(r.wRollingBPlayHKD_Philip, 0) / 2 ) ) / cap.wCapitalAmt )
+                                                   ELSE ( ( ISNULL(r.wRollingAPlayHKD, 0) +ISNULL(raust.wRollingAPlayHKD, 0)+ ( ISNULL(r.wRollingBPlayHKD_Philip, 0) / 2 ) ) / cap.wCapitalAmt )
                                               END )
             FROM    #sAgentCapitalLst cap
-                    LEFT JOIN cteRolling r ON r.wAgentCodeIn = cap.wAgentCodeIn;
+                    LEFT JOIN cteRolling r ON r.wAgentCodeIn = cap.wAgentCodeIn
+					LEFT JOIN cteRollingAust raust ON raust.wAgentCodeIn = cap.wAgentCodeIn;
 
 		-- 付過期M息     
 
@@ -621,8 +675,11 @@ AS
             DROP TABLE #sTmpList;
         IF OBJECT_ID('tempdb..#sAgentCapitalLst') IS NOT NULL
             DROP TABLE #sAgentCapitalLst;
+		IF OBJECT_ID('tempdb..#sAustCompList_Cal') IS NOT NULL
+            DROP TABLE #sAustCompList_Cal;
+		IF OBJECT_ID('tempdb..#TelebetTranAPlayBEX_Cal') IS NOT NULL
+            DROP TABLE #TelebetTranAPlayBEX_Cal;
 
     END;
-
 
 GO

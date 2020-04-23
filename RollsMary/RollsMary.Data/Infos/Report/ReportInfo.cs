@@ -409,6 +409,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //GetRptJ11J12V2Result
+        public List<GetRptJ11J12V2Result> GetRptJ11J12V2(string pDatePeroid, int pCompNo, string pLineGrp, string pIncludeInactiveAccount = "Y", string pOnlyGreaterThanMaxComm = "N") {
+            try {
+                List<GetRptJ11J12V2Result> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptJ11J12V2(pDatePeroid, pCompNo, pLineGrp, pIncludeInactiveAccount, pOnlyGreaterThanMaxComm).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         //GetRptMonthlyInterestResult
         public List<GetRptMonthlyInterestResult> GetRptMonthlyInterest(int pCompNo, string pCageCodeIn, string pAgentCodeIn, string pLineGrp, DateTime? pFIntDate, DateTime? pTIntDate, DateTime? pFUpdtDate, DateTime? pTUpdtDate, string pLocation, string pLocationGrp, string pIncludeInactiveAccount = "Y") {
             try {
@@ -2592,11 +2605,11 @@ namespace RollsMary.Data.Infos {
         }
 
         //2019-11-19 OP#34955報表--MD報表->尊悅卡（內部條件）報表  
-        public List<DataContext.SUNERP.ReportContext.GetRptAgentAccTypeGInternalCondResult> GetRptAgentAccTypeGInternalCond(string pAgentCodeIn, string pSpecialAccountType) {
+        public List<DataContext.SUNERP.ReportContext.GetRptAgentAccTypeGInternalCondResult> GetRptAgentAccTypeGInternalCond(string pAgentCodeIn, string pSpecialAccountType, string pToYear, string pToMth) {
             try {
                 List<DataContext.SUNERP.ReportContext.GetRptAgentAccTypeGInternalCondResult> _return = null;
                 using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
-                    _return = _dc.GetRptAgentAccTypeGInternalCond(pAgentCodeIn, pSpecialAccountType).ToList();
+                    _return = _dc.GetRptAgentAccTypeGInternalCond(pAgentCodeIn, pSpecialAccountType, pToYear, pToMth).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -2697,6 +2710,19 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
+        }
+
+        public List<GetRptAccTypeWillUpDnResult> GetRptAccTypeWillUpDn(string pAgentCodeIn, DateTime? pDate, string pSearchType, string pIncludeInactiveAgent) {
+            try {
+                List<GetRptAccTypeWillUpDnResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptAccTypeWillUpDn(pAgentCodeIn, pDate, pSearchType, pIncludeInactiveAgent).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptAccTypeWillUpDn", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
 
         public List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult> GetRptMDV4AgentProgramRecord(string pAgentCodeIn) {

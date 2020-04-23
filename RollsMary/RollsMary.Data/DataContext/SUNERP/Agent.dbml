@@ -144,16 +144,12 @@
       <Column Name="RecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetBlackListInfoByMatchKey" Method="GetBlackListInfoByMatchKey">
+  <Function Name="spq.GetBlackListInfoByMatchKeyV2" Method="GetBlackListInfoByMatchKeyV2">
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pLogType" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCustFromDB" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pCustomerRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pCustIDNo" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pCustBirthDate" Type="System.DateTime" DbType="Date" />
-    <ElementType Name="GetBlackListInfoByMatchKeyResult">
+    <Parameter Name="pRtnResult" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pResultJson" Type="System.String" DbType="NVarChar(MAX)" Direction="InOut" />
+    <ElementType Name="GetBlackListInfoByMatchKeyV2Result">
       <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="LogType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
@@ -172,8 +168,12 @@
       <Column Name="IDNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="BlackListType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="BlackListCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BlackListCompName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="PhotoData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
       <Column Name="PhotoUUID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="ProhibitEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CheckName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
