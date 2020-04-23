@@ -33660,4 +33660,7 @@
   <data name="txtQRCode_Cancel" xml:space="preserve">
     <value>取消操作</value>
   </data>
+  <data name="typeRGAMINGCOMMISRPTV2_Report" xml:space="preserve">
+    <value>博彩合作人佣金月結報告V2</value>
+  </data>
 </root>

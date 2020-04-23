@@ -409,6 +409,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //GetRptJ11J12V2Result
+        public List<GetRptJ11J12V2Result> GetRptJ11J12V2(string pDatePeroid, int pCompNo, string pLineGrp, string pIncludeInactiveAccount = "Y", string pOnlyGreaterThanMaxComm = "N") {
+            try {
+                List<GetRptJ11J12V2Result> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptJ11J12V2(pDatePeroid, pCompNo, pLineGrp, pIncludeInactiveAccount, pOnlyGreaterThanMaxComm).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         //GetRptMonthlyInterestResult
         public List<GetRptMonthlyInterestResult> GetRptMonthlyInterest(int pCompNo, string pCageCodeIn, string pAgentCodeIn, string pLineGrp, DateTime? pFIntDate, DateTime? pTIntDate, DateTime? pFUpdtDate, DateTime? pTUpdtDate, string pLocation, string pLocationGrp, string pIncludeInactiveAccount = "Y") {
             try {

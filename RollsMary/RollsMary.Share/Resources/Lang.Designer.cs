@@ -78882,6 +78882,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 博彩合作人佣金月結報告V2.
+        /// </summary>
+        public static string typeRGAMINGCOMMISRPTV2_Report {
+            get {
+                return ResourceManager.GetString("typeRGAMINGCOMMISRPTV2_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 大額名單報表.
         /// </summary>
         public static string typeRHIGHDEPOSITAGENTLSTRPT_Report {

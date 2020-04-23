@@ -435,6 +435,11 @@ namespace RollsMary.Data.Infos {
                     // _rtnArr = ExportRptGamingCommission(pIsReturnStream);
                     break;
 
+                //2020-04-23 Op#31884,J11及J12博彩佣金報表V2      --ok
+                case "RGAMINGCOMMISRPTV2":
+                    _rpt = new ExRptGamingCommissionReortV2(__valCollect);
+                    // _rtnArr = ExRptGamingCommissionReortV2(pIsReturnStream);
+                    break;
                 #endregion
 
                 #region 戶口留檯時間報表(RCUSTSTAYINFORPT)
