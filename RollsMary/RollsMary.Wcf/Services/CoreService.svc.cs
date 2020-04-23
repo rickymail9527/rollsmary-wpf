@@ -1609,6 +1609,30 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt) {
+           GetUpdateEndPointRp _rp = new GetUpdateEndPointRp();
+            string _msg = String.Empty;
+            string _pType = string.Empty;
+
+            try {
+                _rp.wUpdateEndPoint = "";
+                if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP01"] != null && pRt.pLocationGrp == "philip01") {
+                    _rp.wUpdateEndPoint = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP01"].ToString();
+                } else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP02"] != null && pRt.pLocationGrp == "philip02") {
+                    _rp.wUpdateEndPoint = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP02"].ToString();
+                } else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_VIET01"] != null && pRt.pLocationGrp == "viet01") {
+                    _rp.wUpdateEndPoint = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_VIET01"].ToString();
+                } else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_DEFAULT"] != null) {
+                    _rp.wUpdateEndPoint = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_DEFAULT"].ToString();
+                }
+
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
 
         #region SUN APPS
         public string SUNAPPS_GetQRCodeData(string pRt) {

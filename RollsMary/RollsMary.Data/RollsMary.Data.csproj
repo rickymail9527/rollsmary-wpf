@@ -2012,6 +2012,7 @@
     <Compile Include="RequestModels\Core\GetPitRequestCountRt.cs" />
     <Compile Include="RequestModels\Core\GetTelebetTranFundInRequestCountRt.cs" />
     <Compile Include="RequestModels\Core\GetTelebetTranListCountRt.cs" />
+    <Compile Include="RequestModels\Core\GetUpdateEndPointRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentFollowDtl_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentFollowRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgentFollowDtl_ByAgentCodeInRt.cs" />

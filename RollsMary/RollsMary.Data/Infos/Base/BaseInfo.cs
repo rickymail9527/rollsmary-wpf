@@ -30,6 +30,7 @@ namespace RollsMary.Data.Infos.Base {
 
     public partial class BaseInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString_MainDB = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString_MainDB;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
@@ -657,7 +658,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<SetUserEnquiryLogResult> SetUserEnquiryLog(SetUserEnquiryLogRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetUserEnquiryLogResult> _rtnLst = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_MainDB)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<Share.Models.UserEnquiryLogModel>(pRt.pLst).InnerXml;

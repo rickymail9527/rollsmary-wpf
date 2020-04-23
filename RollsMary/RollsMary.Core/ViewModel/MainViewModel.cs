@@ -90,9 +90,12 @@ namespace RollsMary.Core.ViewModel {
         public MainViewModel(Service.ICoreRepository pICoreRepository, ISignalRHubService pSignalRHubService) {
             if (App.GetWebConfigValue("IsDowntimeMode") == "Y") {
                 __DB_Connect = "LiveDowntime";
+                SysInfo.IsDownTimeMode = true;
             } else {
                 __DB_Connect = SysInfo.mSysTable.Where(q => q.wItemCode == "DB_CONNECT").Select(s => s.wValue).FirstOrDefault();
+                SysInfo.IsDownTimeMode = false;
             }
+
             __repository = pICoreRepository;
             __signalRHubService = pSignalRHubService;
             RegisterMessages();

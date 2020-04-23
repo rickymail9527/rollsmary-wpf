@@ -927,6 +927,19 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt) {
+            GetUpdateEndPointRp _rtn = new GetUpdateEndPointRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUpdateEndPoint(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
         #region SUNAPPS
         public string SUNAPPS_GetQRCodeData(string pRt) {
             using (var _client = CreateClient()) {
