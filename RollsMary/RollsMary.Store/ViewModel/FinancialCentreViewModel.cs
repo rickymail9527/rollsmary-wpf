@@ -1102,34 +1102,44 @@ namespace RollsMary.Store.ViewModel {
                     break;
                 case "wAmount_Win":
                     if (Vis_RtnPenalty) {
-                        if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
-                            AmountLock = true;
-                            if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
-                                UcAmountVM.wAmount_Win = (UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1);
-                            } else {
-                                UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                        try {
+                            if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
+                                AmountLock = true;
+                                if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
+                                    UcAmountVM.wAmount_Win = (UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1);
+                                } else {
+                                    UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                                }
+                                AmountLock = false;
+                            } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
+                                AmountLock = true;
+                                if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
+                                    UcAmountVM.wAmount_Win = UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1;
+                                } else {
+                                    UcAmountVM.wAmount_Win = 0;
+                                }
+                                AmountLock = false;
                             }
-                            AmountLock = false;
-                        } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
-                            AmountLock = true;
-                            if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
-                                UcAmountVM.wAmount_Win = UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1;
-                            } else {
-                                UcAmountVM.wAmount_Win = 0;
-                            }
+                        } catch (Exception ex) {
+
                             AmountLock = false;
                         }
+                       
                     } else {
-                        if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
-                            AmountLock = true;
-                            //UcAmountVM.wAmount_Win = Math.Ceiling(UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1);
-                            UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                        try {
+                            if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
+                                AmountLock = true;
+                                //UcAmountVM.wAmount_Win = Math.Ceiling(UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1);
+                                UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                                AmountLock = false;
+                            } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
+                                AmountLock = true;
+                                UcAmountVM.wAmount_Win = 0;
+                                AmountLock = false;
+                            }
+                        } catch (Exception ex) {
                             AmountLock = false;
-                        } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
-                            AmountLock = true;
-                            UcAmountVM.wAmount_Win = 0;
-                            AmountLock = false;
-                        }
+                        }     
                     }
                     Gen_Remark();
                     break;
