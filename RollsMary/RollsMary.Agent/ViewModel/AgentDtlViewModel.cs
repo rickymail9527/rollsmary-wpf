@@ -3662,6 +3662,7 @@ namespace RollsMary.Agent.ViewModel {
                             wTel = item.wTel,
                             wDialCode = item.wDialCode,
                             wCountryCode = item.wCountryCode,
+                            wSeq = item.wSeq,
                             wSMSGrpDisplay = (item.wSMSGrp == "TEL_GRP_TEL" || item.wSMSGrp == "TEL_GRP_APP") ? "TEL_GRP_TEL" : "TEL_GRP_OTHERS",
                             TEL_GRP_APP = 'T',
                             TEL_GRP_TEL = 'T',
@@ -3673,7 +3674,7 @@ namespace RollsMary.Agent.ViewModel {
                     PropertyInfo _propInfo = typeof(UcTelInputModel).GetProperty(item.wSMSGrp);
                     _propInfo.SetValue(_DisplayData.FirstOrDefault(), 'A');
                 }
-                UcTelInputVM.InputDataList = new ObservableCollection<dynamic>(UsrSMSTel_ByAgentCodeIn_Display.OrderByDescending(o => o.TEL_GRP_TEL == 'A').ThenBy(q => q.wDialCode).ThenBy(q => q.wTel));
+                UcTelInputVM.InputDataList = new ObservableCollection<dynamic>(UsrSMSTel_ByAgentCodeIn_Display.OrderBy(x => x.wSeq).ThenByDescending(o => o.TEL_GRP_TEL == 'A').ThenBy(q => q.wDialCode).ThenBy(q => q.wTel));
 
 
             } else {
@@ -5856,7 +5857,7 @@ namespace RollsMary.Agent.ViewModel {
                             pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
                             pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
                             pType = AgentDtlResult.wType,
-                            pUpdBy =  base.UpdateUserRid ?? 0
+                            pUpdBy = base.UpdateUserRid ?? 0
 
                         });
                     }
@@ -5942,8 +5943,8 @@ namespace RollsMary.Agent.ViewModel {
                             Type = Lang.txtBasicInfo,
                             ObjectName = item.wSMSGrp.StartsWith("SMS_GRP_") ? Lang.txtSMSTypeSet : Lang.global_txtTel,
                             Action = item.RecordState == "I" ? "INSERT" : (item.RecordState == "U" ? "EDIT" : "DELETE"),
-                            OldVaue = item.RecordState == "I" ? "" : item.wDialCode + "-" + item.wTel + "(" + _optionList.Title + ")",
-                            NewValue = item.RecordState == "I" ? item.wDialCode + "-" + item.wTel + "(" + _optionList.Title + ")" : "",
+                            OldVaue = item.RecordState == "I" ? "" : "(" + item.wSeq + ")" + item.wDialCode + "-" + item.wTel + "(" + _optionList.Title + ")",
+                            NewValue = item.RecordState == "I" ? "(" + item.wSeq + ")" + item.wDialCode + "-" + item.wTel + "(" + _optionList.Title + ")" : "",
                             OrderNum = _orderNumTel,
                         });
                     }
@@ -6092,15 +6093,16 @@ namespace RollsMary.Agent.ViewModel {
 
         private void Cal_UsrSMSTel_ByAgentCodeIn() {
             var _GroupQuery = from p in UcTelInputVM.InputDataList
-                              group p by new { p.wDialCode, p.wTel, p.wCountryCode } into g
+                              group p by new { p.wDialCode, p.wTel, p.wCountryCode, p.wSeq } into g
                               select new {
                                   wDialCode = g.Key.wDialCode,
                                   wTel = g.Key.wTel,
-                                  wCountryCode = g.Key.wCountryCode
+                                  wCountryCode = g.Key.wCountryCode,
+                                  wSeq = g.Key.wSeq
                               };
 
             foreach (var item in UsrSMSTel_ByAgentCodeIn.ToList()) {
-                if (!_GroupQuery.Where(q => q.wDialCode == item.wDialCode && q.wTel == item.wTel && q.wCountryCode == item.wCountryCode).Any()) {
+                if (!_GroupQuery.Where(q => q.wDialCode == item.wDialCode && q.wTel == item.wTel && q.wCountryCode == item.wCountryCode && q.wSeq == item.wSeq).Any()) {
                     UsrSMSTel_ByAgentCodeIn.Remove(item);
                 }
             }
@@ -6110,11 +6112,13 @@ namespace RollsMary.Agent.ViewModel {
             PropertyInfo _propInfo_wDialCode = typeof(UcTelInputModel).GetProperty("wDialCode");
             PropertyInfo _propInfo_wTel = typeof(UcTelInputModel).GetProperty("wTel");
             PropertyInfo _propInfo_wCountryCode = typeof(UcTelInputModel).GetProperty("wCountryCode");
+            PropertyInfo _propInfo_wSeq = typeof(UcTelInputModel).GetProperty("wSeq");
             foreach (var item in UcTelInputVM.InputDataList) {
                 string _wDialCode = _propInfo_wDialCode.GetValue(item);
                 string _wTel = _propInfo_wTel.GetValue(item);
                 string _wCountryCode = _propInfo_wCountryCode.GetValue(item);
-                var _DisplayData = UsrSMSTel_ByAgentCodeIn_Display.Where(q => q.wTel == item.wTel && q.wDialCode == item.wDialCode);
+                int _wSeq = _propInfo_wSeq.GetValue(item);
+                var _DisplayData = UsrSMSTel_ByAgentCodeIn_Display.Where(q => q.wTel == item.wTel && q.wDialCode == item.wDialCode && q.wSeq == item.wSeq);
                 if (!_DisplayData.Any()) {
                     UsrSMSTel_ByAgentCodeIn_Display.Add(new UcTelInputModel() {
                         wTel = item.wTel,
@@ -6123,23 +6127,24 @@ namespace RollsMary.Agent.ViewModel {
                         TEL_GRP_TEL = item.TEL_GRP_TEL,
                         TEL_GRP_APP = item.TEL_GRP_APP,
                         TEL_GRP_OTHERS = item.TEL_GRP_OTHERS,
+                        wSeq = item.wSeq,
                     });
                 }
                 foreach (var prop in _properties.Where(q => q.Name.Contains("TEL_GRP_"))) {
-                    var _query = UsrSMSTel_ByAgentCodeIn.Where(q => q.wDialCode == _wDialCode && q.wTel == _wTel && q.wSMSGrp == prop.Name && q.wCountryCode == _wCountryCode);
+                    var _query = UsrSMSTel_ByAgentCodeIn.Where(q => q.wDialCode == _wDialCode && q.wTel == _wTel && q.wSMSGrp == prop.Name && q.wCountryCode == _wCountryCode && q.wSeq == _wSeq);
                     char _itemvalue = prop.GetValue(item);
                     if (_query.Any()) {
                         if (_itemvalue == 'T') {
                             UsrSMSTel_ByAgentCodeIn.Remove(_query.FirstOrDefault());
                         }
                     } else if (_itemvalue == 'A') {
-                        UsrSMSTel_ByAgentCodeIn.Add(new GetUsrSMSTel_ByAgentCodeInResult() { wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wDialCode = _wDialCode, wTel = _wTel, wSMSGrp = prop.Name, wType = AgentDtlResult.wType, wCountryCode = _wCountryCode, wStatus = 'A' });
+                        UsrSMSTel_ByAgentCodeIn.Add(new GetUsrSMSTel_ByAgentCodeInResult() { wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wDialCode = _wDialCode, wTel = _wTel, wSMSGrp = prop.Name, wType = AgentDtlResult.wType, wCountryCode = _wCountryCode, wSeq = _wSeq, wStatus = 'A' });
                     }
                 }
 
             }
             foreach (UcTelInputModel item in UsrSMSTel_ByAgentCodeIn_Display.ToList()) {
-                var _RemoveDisplayData = UcTelInputVM.InputDataList.Where(q => q.wTel == item.wTel && q.wDialCode == item.wDialCode);
+                var _RemoveDisplayData = UcTelInputVM.InputDataList.Where(q => q.wTel == item.wTel && q.wDialCode == item.wDialCode && q.wSeq == item.wSeq);
                 if (!_RemoveDisplayData.Any()) {
                     UsrSMSTel_ByAgentCodeIn_Display.Remove(item);
                 }
