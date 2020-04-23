@@ -23,14 +23,12 @@ namespace RollsMary.Data.Infos.Report {
 
         public byte[] ExportExcelReport() {
             string pDatePeroid = "";
-            string pOnlyGreaterThanMaxComm = "N";
 
             if (__valCollect["pYearMth"] is string) pDatePeroid = __valCollect["pYearMth"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
             if (__valCollect["pYearMth"] is string) DateTime.TryParse(__valCollect["pYearMth"].ToString(), out pSettleDate);
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
-            if (__valCollect["pOnlyGreaterThanMaxComm"] is string) pOnlyGreaterThanMaxComm = __valCollect["pOnlyGreaterThanMaxComm"].ToString();
 
             //*wcf start
             var rpt = new ReportInfo();
@@ -51,7 +49,7 @@ namespace RollsMary.Data.Infos.Report {
                     _Header = lookup;
                 }
                 String _HeaderName = _Header.FirstOrDefault().wDescr;
-                List<GetRptJ11J12Result> _spqGetRptCommissionResult = rpt.GetRptJ11J12(pDatePeroid, pCompNo, pLineGrp, pIncludeInactiveAccount, pOnlyGreaterThanMaxComm);
+                List<GetRptJ11J12Result> _spqGetRptCommissionResult = rpt.GetRptJ11J12(pDatePeroid, pCompNo, pLineGrp, pIncludeInactiveAccount);
 
                 //var counts = _spqGetRptCommissionResult.GroupBy(x => x.wDnAgentCodeIn)
                 //.Select(g => g.Count());
@@ -61,7 +59,7 @@ namespace RollsMary.Data.Infos.Report {
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
                 int _headRowSource = 1;
-                int _headRowTaget = 10;
+                int _headRowTaget = 8;
 
                 //int _headNum = 5;
                 //int _HeadRowNum = 4;
@@ -74,8 +72,8 @@ namespace RollsMary.Data.Infos.Report {
 
                 _ws.Cells["C7"].Value = GetMonthName(pDatePeroid.Substring(4, 2)) + " " + pDatePeroid.Substring(0, 4);
                 _ws.Cells["C5"].Value = _HeaderName;
-                _ws.Cells["H7"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
-                _ws.Cells["J7"].Value = Lang.txtPrintLocation + ": " + __compMainName;
+                _ws.Cells["F7"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                _ws.Cells["H7"].Value = Lang.txtPrintLocation + ": " + __compMainName;
                 //_ws.Cells["G2"].Value = Lang.txtDisplay + "未歸還";
                 ////+ "及" + ((pIOUType == "Y") ? Lang.txtDisplay : "不" + Lang.txtDisplay) + "歸還資料";
                 //_ws.Cells["B3"].Value = pSettleDate.ToString("dd-MM-yyyy");
@@ -86,7 +84,6 @@ namespace RollsMary.Data.Infos.Report {
 
                 if (_spqGetRptCommissionResult.Count() > 0) {
                     var counts = from a in _spqGetRptCommissionResult
-                                 where a.wDataType == "A"
                                  group a by a.wDnAgentCodeIn into g
                                  let Count = g.Count()
                                  orderby Count descending
@@ -105,31 +102,31 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[8, _headRowTaget].Value = _ws.Cells[8, 3].Value;
                         //_ws.Columns[_headRowTaget].Width = (int)(13);//AutoFit();
                         _headRowTaget++;
+                        _ws.Cells[8, _headRowTaget].Style = _ws.Cells[8, 4].Style;
+                        _ws.Cells[8, _headRowTaget].Value = _ws.Cells[8, 4].Value;
+                        //_ws.Columns[_headRowTaget].Width = (int)(13);//AutoFit();
+                        _headRowTaget++;
                         _ws.Cells[8, _headRowTaget].Style = _ws.Cells[8, 5].Style;
                         _ws.Cells[8, _headRowTaget].Value = _ws.Cells[8, 5].Value;
                         //_ws.Columns[_headRowTaget].Width = (int)(13);//AutoFit();
                         _headRowTaget++;
+                        _ws.Cells[8, _headRowTaget].Style = _ws.Cells[8, 6].Style;
+                        _ws.Cells[8, _headRowTaget].Value = _ws.Cells[8, 6].Value;
+                        //_ws.Columns[_headRowTaget].Width = (int)(13);//AutoFit();
+                        _headRowTaget++;
                         _ws.Cells[8, _headRowTaget].Style = _ws.Cells[8, 7].Style;
                         _ws.Cells[8, _headRowTaget].Value = _ws.Cells[8, 7].Value;
-                        //_ws.Columns[_headRowTaget].Width = (int)(13);//AutoFit();
-                        _headRowTaget++;
-                        _ws.Cells[8, _headRowTaget].Style = _ws.Cells[8, 8].Style;
-                        _ws.Cells[8, _headRowTaget].Value = _ws.Cells[8, 8].Value;
-                        //_ws.Columns[_headRowTaget].Width = (int)(13);//AutoFit();
-                        _headRowTaget++;
-                        _ws.Cells[8, _headRowTaget].Style = _ws.Cells[8, 9].Style;
-                        _ws.Cells[8, _headRowTaget].Value = _ws.Cells[8, 9].Value;
                         //_ws.Columns[_headRowTaget].Width = (int)(15);//AutoFit();
                         _headRowTaget++;
                     }
                     _ws.Cells[8, _headRowTaget].Style = _ws.Cells[8, 1].Style;
-                    _ws.Cells[8, _headRowTaget].Value = _ws.Cells["L1"].Value;
-                    _ws.Cells[5, _headRowTaget].Style = _ws.Cells["K6"].Style;
-                    _ws.Cells[5, _headRowTaget].Value = _ws.Cells["K6"].Value + pCompaniesStr;
-                    _ws.Cells["L1"].Value = "";
-                    _ws.Cells["K6"].Value = "";
+                    _ws.Cells[8, _headRowTaget].Value = _ws.Cells["J1"].Value;
+                    _ws.Cells[5, _headRowTaget].Style = _ws.Cells["I6"].Style;
+                    _ws.Cells[5, _headRowTaget].Value = _ws.Cells["I6"].Value + pCompaniesStr;
+                    _ws.Cells["J1"].Value = "";
+                    _ws.Cells["I6"].Value = "";
                     foreach (var _i in _spqGetRptCommissionResult) {
-                        if (_tmpDNAgentCodeIn != "" && (_i.wDnAgentCodeIn != _tmpDNAgentCodeIn || _i.wDataType == "B")) {
+                        if (_tmpDNAgentCodeIn != "" && _i.wDnAgentCodeIn != _tmpDNAgentCodeIn) {
                             _formatColNum = _defColNum;
                             for (int i = 1; i <= Convert.ToInt32(countRecord.Counts); i++) {
                                 _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 1].Style;
@@ -138,29 +135,14 @@ namespace RollsMary.Data.Infos.Report {
                                 _formatColNum++;
                                 _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 3].Style;
                                 _formatColNum++;
-                                if (i == 1) {
-                                    _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 4].Style;
-                                    _formatColNum++;
-                                    _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 5].Style;
-                                    _formatColNum++;
-                                    _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 6].Style;
-                                    _formatColNum++;
-                                    _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 7].Style;
-                                    _formatColNum++;
-                                    _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 8].Style;
-                                    _formatColNum++;
-                                    _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 9].Style;
-                                    _formatColNum++;
-                                } else {
-                                    _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 5].Style;
-                                    _formatColNum++;
-                                    _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 7].Style;
-                                    _formatColNum++;
-                                    _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 8].Style;
-                                    _formatColNum++;
-                                    _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 9].Style;
-                                    _formatColNum++;
-                                }
+                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 4].Style;
+                                _formatColNum++;
+                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 5].Style;
+                                _formatColNum++;
+                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 6].Style;
+                                _formatColNum++;
+                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 7].Style;
+                                _formatColNum++;
                             }
                             _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 3].Style;
                             _RowNum++;
@@ -174,21 +156,8 @@ namespace RollsMary.Data.Infos.Report {
                         _ColNum++;
                         _ws.Cells[_RowNum, _ColNum].Value = _i.wTotalRoll;
                         _ColNum++;
-                        if (_ColNum < 10) {
-                            _ws.Cells[_RowNum, _ColNum].Value = _i.wDataType == "A" ? null : _i.wWinLoss;
-                            _ColNum++;
-                        }
-                        //_ws.Cells[_RowNum, _ColNum].Formula = String.Format("=(" + GetExcelColumnName(_ColNum + 4) + "{0}/" + GetExcelColumnName(_ColNum) + "{1})", _RowNum + 1, _RowNum + 1);
-                        if (_i.wTotalRoll != 0) {
-                            _ws.Cells[_RowNum, _ColNum].Value = _i.wDataType == "A" ? (_i.wTotalComm + _i.wTotalDrink) / _i.wTotalRoll : null;
-                        }
+                        _ws.Cells[_RowNum, _ColNum].Formula = String.Format("=(" + GetExcelColumnName(_ColNum + 4) + "{0}/" + GetExcelColumnName(_ColNum) + "{1})", _RowNum + 1, _RowNum + 1);
                         _ColNum++;
-                        if (_ColNum < 10) {
-                            if (_i.wWinLoss != 0) {
-                                _ws.Cells[_RowNum, _ColNum].Value = _i.wDataType == "A" ? null : _i.wTotalComm / _i.wWinLoss;
-                            }
-                            _ColNum++;
-                        }
                         _ws.Cells[_RowNum, _ColNum].Value = _i.wTotalComm;
                         _ColNum++;
                         _ws.Cells[_RowNum, _ColNum].Value = _i.wTotalDrink;
@@ -196,9 +165,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells[_RowNum, _ColNum].Formula = String.Format("=(" + GetExcelColumnName(_ColNum) + "{0} + " + GetExcelColumnName(_ColNum - 1) + "{1})", _RowNum + 1, _RowNum + 1);
                         _ColNum++;
 
-                        if (_i.wDataType == "A") {
-                            _tmpDNAgentCodeIn = _i.wDnAgentCodeIn;
-                        }
+                        _tmpDNAgentCodeIn = _i.wDnAgentCodeIn;
                     }
                     _formatColNum = _defColNum;
                     for (int i = 1; i <= Convert.ToInt32(countRecord.Counts); i++) {
@@ -208,31 +175,14 @@ namespace RollsMary.Data.Infos.Report {
                         _formatColNum++;
                         _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 3].Style;
                         _formatColNum++;
-                        if (i == 1) {
-                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 4].Style;
-                            _formatColNum++;
-                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 5].Style;
-                            _formatColNum++;
-                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 6].Style;
-                            _formatColNum++;
-                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 7].Style;
-                            _formatColNum++;
-                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 8].Style;
-                            _formatColNum++;
-                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 9].Style;
-                            _formatColNum++;
-
-                        } else {
-                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 5].Style;
-                            _formatColNum++;
-                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 7].Style;
-                            _formatColNum++;
-                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 8].Style;
-                            _formatColNum++;
-                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 9].Style;
-                            _formatColNum++;
-
-                        }
+                        _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 4].Style;
+                        _formatColNum++;
+                        _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 5].Style;
+                        _formatColNum++;
+                        _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 6].Style;
+                        _formatColNum++;
+                        _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 7].Style;
+                        _formatColNum++;
                     }
                     _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 3].Style;
 
@@ -252,39 +202,18 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 3].Style;
                             _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
                             _formatColNum++;
-                            if (i == 1) {
-                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 4].Style;
-                                _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
-                                _formatColNum++;
-                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 5].Style;
-                                _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
-                                _formatColNum++;
-                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 6].Style;
-                                _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
-                                _formatColNum++;
-                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 7].Style;
-                                _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
-                                _formatColNum++;
-                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 8].Style;
-                                _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
-                                _formatColNum++;
-                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 9].Style;
-                                _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
-                                _formatColNum++;
-                            } else {
-                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 5].Style;
-                                _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
-                                _formatColNum++;
-                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 7].Style;
-                                _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
-                                _formatColNum++;
-                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 8].Style;
-                                _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
-                                _formatColNum++;
-                                _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 9].Style;
-                                _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
-                                _formatColNum++;
-                            }
+                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 4].Style;
+                            _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _formatColNum++;
+                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 5].Style;
+                            _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _formatColNum++;
+                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 6].Style;
+                            _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _formatColNum++;
+                            _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 7].Style;
+                            _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _formatColNum++;
                         }
                         _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 3].Style;
                         _ws.Cells[_RowNum, _formatColNum].Style.Font.Weight = ExcelFont.BoldWeight;
@@ -295,16 +224,12 @@ namespace RollsMary.Data.Infos.Report {
                     _formatColNum = 0;
                     _ws.Cells[_RowNum, _formatColNum].Value = "Total";
                     for (int i = 1; i <= Convert.ToInt32(countRecord.Counts); i++) {
-                        if (i == 1) {
-                            _ws.Cells[_RowNum, (_formatColNum * 7) + 3].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 7) + 4) + "{0} : " + GetExcelColumnName((_formatColNum * 7) + 4) + "{1})", _defRowNum + 1, _RowNum - 1);
-                        } else {
-                            _ws.Cells[_RowNum, (_formatColNum * 7) + 5].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 7) + 6) + "{0} : " + GetExcelColumnName((_formatColNum * 7) + 6) + "{1})", _defRowNum + 1, _RowNum - 1);
-                        }
+                        _ws.Cells[_RowNum, (_formatColNum * 7) + 3].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 7) + 4) + "{0} : " + GetExcelColumnName((_formatColNum * 7) + 4) + "{1})", _defRowNum + 1, _RowNum - 1);
+                        _ws.Cells[_RowNum, (_formatColNum * 7) + 5].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 7) + 6) + "{0} : " + GetExcelColumnName((_formatColNum * 7) + 6) + "{1})", _defRowNum + 1, _RowNum - 1);
+
+                        _ws.Cells[_RowNum, (_formatColNum * 7) + 6].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 7) + 7) + "{0} : " + GetExcelColumnName((_formatColNum * 7) + 7) + "{1})", _defRowNum + 1, _RowNum - 1);
+
                         _ws.Cells[_RowNum, (_formatColNum * 7) + 7].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 7) + 8) + "{0} : " + GetExcelColumnName((_formatColNum * 7) + 8) + "{1})", _defRowNum + 1, _RowNum - 1);
-
-                        _ws.Cells[_RowNum, (_formatColNum * 7) + 8].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 7) + 9) + "{0} : " + GetExcelColumnName((_formatColNum * 7) + 9) + "{1})", _defRowNum + 1, _RowNum - 1);
-
-                        _ws.Cells[_RowNum, (_formatColNum * 7) + 9].Formula = String.Format("=SUM(" + GetExcelColumnName((_formatColNum * 7) + 10) + "{0} : " + GetExcelColumnName((_formatColNum * 7) + 10) + "{1})", _defRowNum + 1, _RowNum - 1);
 
                         _formatColNum++;
                     }

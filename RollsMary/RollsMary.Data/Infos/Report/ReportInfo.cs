@@ -397,11 +397,11 @@ namespace RollsMary.Data.Infos {
         }
 
         //GetRptJ11J12Result
-        public List<GetRptJ11J12Result> GetRptJ11J12(string pDatePeroid, int pCompNo, string pLineGrp, string pIncludeInactiveAccount = "Y", string pOnlyGreaterThanMaxComm = "N") {
+        public List<GetRptJ11J12Result> GetRptJ11J12(string pDatePeroid, int pCompNo, string pLineGrp, string pIncludeInactiveAccount = "Y") {
             try {
                 List<GetRptJ11J12Result> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptJ11J12(pDatePeroid, pCompNo, pLineGrp, pIncludeInactiveAccount, pOnlyGreaterThanMaxComm).ToList();
+                    _return = _db.GetRptJ11J12(pDatePeroid, pCompNo, pLineGrp, pIncludeInactiveAccount).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
