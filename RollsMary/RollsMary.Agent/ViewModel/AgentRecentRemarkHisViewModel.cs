@@ -347,7 +347,7 @@ namespace RollsMary.Agent.ViewModel {
                     //bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT ? 'U' : 'D',
                     bActionType = 'U',
                     pDocumentModel = photoLst.ToArray(),
-                    pByteFile = rtn.wFileData.Bytes,
+                    pByteFile = rtn.wFileData.ToArray(),
                     bMainCompNo = LoginInfo.wCompMainNo
                 };
 
@@ -363,7 +363,7 @@ namespace RollsMary.Agent.ViewModel {
                     //bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT ? 'U' : 'D',
                     bActionType = 'I',
                     pDocumentModel = medLst.ToArray(),
-                    pByteFile = _medImg.wFileData.Bytes,
+                    pByteFile = _medImg.wFileData.ToArray(),
                     bMainCompNo = LoginInfo.wCompMainNo
                 };
 
@@ -379,7 +379,7 @@ namespace RollsMary.Agent.ViewModel {
                     //bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT ? 'U' : 'D',
                     bActionType = 'I',
                     pDocumentModel = smlLst.ToArray(),
-                    pByteFile = _smlImg.wFileData.Bytes,
+                    pByteFile = _smlImg.wFileData.ToArray(),
                     bMainCompNo = LoginInfo.wCompMainNo
                 };
 

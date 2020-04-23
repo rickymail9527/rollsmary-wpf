@@ -1235,6 +1235,22 @@ namespace RollsMary.Data.Infos.Core {
             }
         }
 
+        public List<GetAgentCNameResult> GetAgentCName(GetAgentCNameRt pRt,  ref string pMsg) {
+            List<GetAgentCNameResult> _rtnList = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _rtnList = _dc.GetAgentCName(pRt.pAgentCode, pRt.pAgentCName, ref pMsg).ToList();
+                }
+                if (string.IsNullOrEmpty(pMsg)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         #region Private Function
 
         public Boolean GetSuncityGrpEmployeeID(String pUserWindowLoginId, ref string pRtnEmployeeID) {

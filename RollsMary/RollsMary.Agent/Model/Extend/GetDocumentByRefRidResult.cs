@@ -8,7 +8,7 @@ namespace RollsMary.Agent.AgentService {
     public partial class GetDocumentByRefRidResult {
         public bool IsEnabledDownLoad {
             get {
-                if (wFileData != null && wFileData.Bytes.Length > 0) {
+                if (wFileData != null && wFileData.ToArray().Length > 0) {
                     return true;
                 }
                 return false;

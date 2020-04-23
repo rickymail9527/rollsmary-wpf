@@ -1354,5 +1354,7 @@
         //SUNERP Program
         public const string SUNERP_PROGRAMMANAGEMENT = "SUNERP_PROGRAMMANAGEMENT";
         public const string SUNERP_PROGRAMSETTING = "SUNERP_PROGRAMSETTING";
+
+        public const string SUNERP_FOODCATEGORYSETTING = "SUNERP_FOODCATEGORYSETTING";
     }
 }

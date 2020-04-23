@@ -204,7 +204,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
             await Task.Factory.StartNew(() => {
                 Parallel.Invoke(
-                    () => _airportLst = CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(false),
+                    () => _airportLst = CRM.Share.Global.OptionLst.AirportList.GetAirportLst(false),
                     () => _flightType = Helper.Utils.GetLookupList(CRMConstant.FlightType),
                     () => _airLines = Helper.Utils.GetLookupList("AIRLINES"),
                     () => _airClass = Helper.Utils.GetLookupList("AIR_CLASS"));

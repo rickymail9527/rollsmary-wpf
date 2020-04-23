@@ -481,6 +481,7 @@
     <Compile Include="Models\ApiSUN\RequestModels\GetAgentByAgentCode_UserControlRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlContactPastSolutionRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNoticeAndApproverLst_ByRowID_Rt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNoticeDocument_ByRowIDRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNotice_ByNoticeGrpV2Rt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNotice_ByNoticeGrpRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlFollowReportByAgentCodelnRt.cs" />
@@ -497,6 +498,7 @@
     <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlDashboard.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlFollowReportByAgentCodeInRp.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNoticeAndApproverLst_ByRowIDRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNoticeDocument_ByRowIDRp.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNotice_ByNoticeGrpV2Rp.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNotice_ByNoticeGrpRp.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNotice_ByRowIDRp.cs" />

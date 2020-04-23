@@ -1083,7 +1083,7 @@ namespace RollsMary.Data.Infos.Poker {
                 using (PokerDataContext _dc = new PokerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-                    _rtnList = _dc.GetPokerNewsGroup(pRt.pPokerNewsRID, pRt.pGroup).ToList();
+                    _rtnList = _dc.GetPokerNewsGroup(pRt.pRowID, pRt.pPokerNewsRID, pRt.pGroup).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

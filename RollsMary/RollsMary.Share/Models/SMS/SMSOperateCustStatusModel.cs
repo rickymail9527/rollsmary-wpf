@@ -282,5 +282,12 @@ namespace RollsMary.Share.Models.SMS {
 
             }
         }
+
+        [DataMember]
+        public string wCommType { get; set; }
+
+        [DataMember]
+        public decimal wComm { get; set; }
+
     }
 }

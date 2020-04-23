@@ -28,6 +28,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
         private OperateDbRepository __repositoryDb;
         private string __orgOpenAmountStr = "";//開工金額 R#31279 2017-05-08
         private bool __isModifyOpenAmountStr = false;
+        private int __haveStaff = 1;//用於判斷是否是黑色的場地(0)，黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收,默認是1
         #endregion
 
         #region Constructor
@@ -53,6 +54,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
                     wLastSectionNo = OperateTranDtl.wLastSectionNo;
                     TxtNextOnTableCapitalAmt = OperateTranDtl.wCurSectionRealCapital;
                     _IsHavePlaceStaff = ((PopupOperateSectionRatioModel)ParamIn.bData).pIsHavePlaceStaff;
+                    __haveStaff = ((PopupOperateSectionRatioModel)ParamIn.bData).pHaveStaff;
                     TxtLastSecondCapital = OperateTranDtl.wLastSecondCapital;
                     TxtLastSecondRolling = OperateTranDtl.wLastSecondRolling;
                     TxtLastSecondWinLoss = OperateTranDtl.wLastSecondWinLoss;
@@ -124,7 +126,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
             if (TxtRolling == null || TxtWinLoss == null) {
                 ShowMessage(DialogType.Caution, Lang.global_msgPlsInputSettleRollingAndWinLossAmt);
                 return false;
-            } else if (TxtWinLoss < 0 && TxtRolling < Math.Abs(TxtWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
+            } else if (__haveStaff == 1 && TxtWinLoss < 0 && TxtRolling < Math.Abs(TxtWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgErrRollAmtCantLessThanlossAmt);
                 return false;
             } else if (PercentageTotalVal > OperateTranDtl.wMutiplyPercentage) {
@@ -647,8 +649,8 @@ namespace RollsMary.Operate.ViewModel.Popup {
         }
 
         private void OnNumWinLoseAndRollingLostFocusCommmand() {
-
-            if (OperateTranDtl.wWinLoss < 0 && OperateTranDtl.wRolling < Math.Abs(OperateTranDtl.wWinLoss) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
+            //2020-02-19黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收
+            if (__haveStaff == 1 && OperateTranDtl.wWinLoss < 0 && OperateTranDtl.wRolling < Math.Abs(OperateTranDtl.wWinLoss) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
                 ShowMessage(DialogType.Information, Lang.global_msgErrRollAmtCantLessThanlossAmt);
             }
 
