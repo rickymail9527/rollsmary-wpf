@@ -130,3 +130,4 @@ BEGIN
 	    AND (m.wStatus='A' OR @pIncludeInactiveAccount='Y')
 	ORDER BY m.wSort1, m.wSort2, m.wSort3, tra.wUpdDt
 END
+GO

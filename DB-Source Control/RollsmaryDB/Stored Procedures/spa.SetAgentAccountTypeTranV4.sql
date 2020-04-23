@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spa].[SetAgentAccountTypeTranV4]
+CREATE  PROCEDURE [spa].[SetAgentAccountTypeTranV4]
 (
 	/*
 	    版面：保存級別升降記錄
@@ -562,3 +562,4 @@ BEGIN
 	END
 
 
+GO
