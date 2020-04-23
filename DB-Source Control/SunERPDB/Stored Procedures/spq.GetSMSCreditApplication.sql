@@ -34,9 +34,6 @@ BEGIN
   --      ExaminedByUsrId      VARCHAR(15),
   --      ExaminedByCName      NVARCHAR(30),
   --      ExaminedByADAccount  VARCHAR(40),
-		--CageByUsrId			 VARCHAR(15),
-  --      CageByCName			 NVARCHAR(30),
-		--CageRemark			 NVARCHAR(MAX),
   --      CreditAmt            NUMERIC(18, 4),
   --      CreditPresetAmt      NUMERIC(18, 4),
   --      SumTTLOutstanding    NUMERIC(18, 4),
@@ -47,8 +44,8 @@ BEGIN
   --      StatusStr            NVARCHAR(5),
   --      TtlRolling           NUMERIC(18, 4)
   --  );
-  --  SELECT *
-  --  FROM @sRtn AS sr;
+    --SELECT *
+    --FROM @sRtn AS sr;
 
     DECLARE @sAgentCodeIn       VARCHAR(14)    = '',
             @sCreditAmt         NUMERIC(18, 4) = 0,
@@ -69,7 +66,7 @@ BEGIN
 		[CreditTranRID] [BIGINT] NULL,
 		[RefNo] [VARCHAR](30) NOT NULL,
 		[CreatedBy] [BIGINT] NOT NULL,
-		[AppliedBy] [BIGINT] NULL,
+		[AppliedBy] [BIGINT] NOT NULL,
 		[AgentCodeIn] [VARCHAR](14) NOT NULL,
 		[RecStatus] [CHAR](1) NOT NULL,
 		[CreditType] [VARCHAR](10) NOT NULL,
@@ -81,8 +78,6 @@ BEGIN
 		[ExaminedReason] [NVARCHAR](MAX) NULL,
 		[ExaminedDt] [DATETIME2](7) NULL,
 		[ExaminedBy] [BIGINT] NULL,
-		[CageRemark] [NVARCHAR](MAX) NULL,
-		[CageBy] [BIGINT] NULL,
 		[UpdDt] [DATETIME2](7) NOT NULL,
 		[UpdBy] [BIGINT] NOT NULL
 	);
@@ -108,8 +103,6 @@ BEGIN
 			[ExaminedReason],
 			[ExaminedDt],
 			[ExaminedBy],
-			[CageRemark],
-			[CageBy],
 			[UpdDt],
 			[UpdBy]
 		FROM
@@ -138,8 +131,6 @@ BEGIN
 			[ExaminedReason],
 			[ExaminedDt],
 			[ExaminedBy],
-			[CageRemark],
-			[CageBy],
 			[UpdDt],
 			[UpdBy]
 		FROM
@@ -480,9 +471,7 @@ BEGIN
     ('P', '#E59393', N'申請中'),
     ('A', '#55B85D', N'已批核'),
     ('R', '#000000', N'已拒絕'),
-    ('C', '#000000', N'已取消'),
-    ('M', '#55B85D', N'賬房完成'),
-    ('T', '#9B9B9B', N'賬房取消');
+    ('C', '#000000', N'已取消');
 
     -- Credit
     BEGIN
@@ -580,9 +569,6 @@ BEGIN
            ISNULL(examUsr.wUsrId, '')     AS ExaminedByUsrId,
            ISNULL(examUsr.wCName, '')     AS ExaminedByCName,
            ISNULL(examUsr.wADAccount, '') AS ExaminedByADAccount,
-		   ISNULL(cageUsr.wUsrId, '')     AS CageByUsrId,
-           ISNULL(cageUsr.wCName, '')     AS CageByCName,
-		   ca.CageRemark,
            @sCreditAmt                    AS CreditAmt,
            @sCreditPresetAmt              AS CreditPresetAmt,
            @sSumTTLOutstanding            AS SumTTLOutstanding,
@@ -601,8 +587,6 @@ BEGIN
         ON applUsr.RowID = ca.AppliedBy
     LEFT JOIN RollsMary.dbo.mUsr AS examUsr
         ON examUsr.RowID = ca.ExaminedBy
-	LEFT JOIN RollsMary.dbo.mUsr AS cageUsr
-        ON cageUsr.RowID = ca.CageBy
     LEFT JOIN cteAgentMD         AS eami
         ON eami.AgentCodeIn = ca.AgentCodeIn;
 

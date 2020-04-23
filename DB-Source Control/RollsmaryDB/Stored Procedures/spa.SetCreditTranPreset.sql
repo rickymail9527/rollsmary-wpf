@@ -21,15 +21,10 @@ GO
 	        @sRecCount					INT = 0,
 	        @sRuningIndex				INT = 1,
 	        @sRowID						BIGINT = 0,
-			@sCompNo					BIGINT,
-			@sCreditAppRid				BIGINT,
-			@sUpdBy						BIGINT,
 	        @sDocHandle					INT,
 			@sCreditTranPresetXMLNew    XML,  --TranLog
 			@sCreditTranPresetXMLOrg    XML,  --TranLog
-			@sNow						DATE,
-			@sLoopStart					INT,
-			@sTotalCAUpdatedRecords		INT
+			@sNow						DATE
 			
 	        
 	    DECLARE @sReturnRowID TABLE (
@@ -268,48 +263,15 @@ GO
 
 				EXEC [spa].[ProcessTranLog] 'eCreditTranPreset', NULL, @pActionType, @sCreditTranPresetXMLNew, @sCreditTranPresetXMLOrg, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 			END
-			SELECT @sTotalCAUpdatedRecords = COUNT(1) FROM #sDataSet_SetCreditTranPreset sdssctp
-			SET @sLoopStart = 1
-			WHILE (@sLoopStart <= @sTotalCAUpdatedRecords)
-			BEGIN
-				SELECT
-					@sRowID = RowID,
-					@sCompNo = wCompNo,
-					@sCreditAppRid = wCreditAppRid,
-					@sUpdBy = wUpdBy
-				FROM
-					#sDataSet_SetCreditTranPreset 
-				WHERE 
-					wCreditAppRid IS NOT NULL
-				AND
-					wCreditAppRid > 0
-				AND 
-					wRowNum = @sLoopStart
 
-				IF @sCreditAppRid > 0
-				BEGIN
-					EXEC [SUNERP].[apiSet].[SUN_SetCreditApplication] @pCARowID = @sCreditAppRid,                       -- bigint
-					                                                  @pCAExecutedBy = @sUpdBy,                  -- bigint
-					                                                  @pCAAgentCodeIn = NULL,                -- varchar(14)
-					                                                  @pCARecStatus = 'M',                  -- char(1)
-					                                                  @pCACreditType = NULL,                 -- varchar(10)
-					                                                  @pCAEffectiveDate = NULL,    -- date
-					                                                  @pCACreditExpiryDate = NULL, -- date
-					                                                  @pCAAppliedAmt = NULL,               -- numeric(18, 4)
-					                                                  @pCACurrCode = NULL,                   -- varchar(20)
-					                                                  @pCAAppliedReason = NULL,             -- nvarchar(max)
-					                                                  @pCAExaminedReason = NULL,            -- nvarchar(max)
-					                                                  @pActionType = 'U',                   -- char(1)
-					                                                  @pIsExamined = 0,                 -- bit
-					                                                  @pMainCompNo = @sCompNo,                    -- int
-																	  @pCreditTranRID = @sRowID,			-- bigint
-					                                                  @pTestMode = 0,                      -- int
-					                                                  @pErrCode = @pErrCode OUTPUT,        -- int
-					                                                  @pErrMsg = @pErrMsg OUTPUT           -- nvarchar(200)
-					
-				END
-				SET @sCreditAppRid = 0
-				SET @sLoopStart = @sLoopStart + 1
+			IF (SELECT COUNT(sdssctp.wCreditAppRid) FROM #sDataSet_SetCreditTranPreset sdssctp WHERE sdssctp.wCreditAppRid <> 0) > 0
+			BEGIN				
+				UPDATE ca SET ca.CreditTranRID = ds.RowID
+				FROM #sDataSet_SetCreditTranPreset ds
+				INNER JOIN SUNERP.dbo.CreditApplication ca
+					ON ca.RowID = ds.wCreditAppRid
+				WHERE 
+					ds.wCreditAppRid IS NOT NULL
 			END
 	
 			-- Return RowID affected
