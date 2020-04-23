@@ -23,9 +23,11 @@ BEGIN
 		dt.RowID,
 		dt.DisplayType,
 		dt.Title,
+		dt.Category,
 		dt.RecStatus
 	FROM dbo.SMSDisplayType dt
 	WHERE
 		dt.RecStatus = 'A'
+	ORDER BY dt.Seq;
 END
 GO
