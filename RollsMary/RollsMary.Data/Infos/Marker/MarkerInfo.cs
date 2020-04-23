@@ -17,6 +17,7 @@ namespace RollsMary.Data.Infos.Marker {
     public class MarkerInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string SUNERPRptConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
         public List<GetAgentCreditResult> GetAgentCredit(GetAgentCreditRt pRt, ref string pMsg) {
             List<GetAgentCreditResult> _rtnList = null;
             try {
@@ -1423,7 +1424,23 @@ namespace RollsMary.Data.Infos.Marker {
 
         }
         #endregion
-
+        #region CreditApplication
+        public List<GetCreditApplicationListResult> GetCreditApplicationList(GetCreditApplicationListRt pRt, ref string pMsg) {
+            List<GetCreditApplicationListResult> _rtn;
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(SUNERPRptConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetCreditApplicationList(pRt.pAgentCodeIn, pRt.pCreditType, string.Join("|", pRt.pRecStatusKeys.Select(r => ((char)r).ToString())), pRt.pIsCompleted).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+        #endregion
         public List<GetTelebetAgentWalletTranByRowIDResult> GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt, ref string pMsg) {
             List<GetTelebetAgentWalletTranByRowIDResult> _rtnList = new List<GetTelebetAgentWalletTranByRowIDResult>();
             try {

@@ -1454,6 +1454,22 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetUnCompletedApprovedCreditApplicationCountRp GetUnCompletedApprovedCreditApplicationCount(GetUnCompletedApprovedCreditApplicationCountRt pRt) {
+            GetUnCompletedApprovedCreditApplicationCountRp _rp = new GetUnCompletedApprovedCreditApplicationCountRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.Result = _info.GetUnCompletedApprovedCreditApplicationCount(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.Result = null;
+            }
+
+            return _rp;
+        }
+
         public GetPitRequestCountRp GetPitRequestCount(GetPitRequestCountRt pRt) {
             GetPitRequestCountRp _rp = new GetPitRequestCountRp();
             string _msg = String.Empty;

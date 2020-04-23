@@ -160,6 +160,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 賬房處理.
+        /// </summary>
+        public static string action_CAGEPROCESS_type {
+            get {
+                return ResourceManager.GetString("action_CAGEPROCESS_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 取消預訂.
         /// </summary>
         public static string Action_CancelBooking {
@@ -732,6 +741,15 @@ namespace RollsMary.Share.Resources {
         public static string action_NEW_type {
             get {
                 return ResourceManager.GetString("action_NEW_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 通知.
+        /// </summary>
+        public static string action_NOTIFICATION_type {
+            get {
+                return ResourceManager.GetString("action_NOTIFICATION_type", resourceCulture);
             }
         }
         
@@ -28083,6 +28101,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 金額(萬).
+        /// </summary>
+        public static string txtCreditApplicationAppliedAmtTitle {
+            get {
+                return ResourceManager.GetString("txtCreditApplicationAppliedAmtTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 申請單號.
+        /// </summary>
+        public static string txtCreditApplicationRefNoTitle {
+            get {
+                return ResourceManager.GetString("txtCreditApplicationRefNoTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 結束日期沒有存值。.
+        /// </summary>
+        public static string txtCreditApplicationTempExpiryDateNullMsg {
+            get {
+                return ResourceManager.GetString("txtCreditApplicationTempExpiryDateNullMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 批額約見.
         /// </summary>
         public static string txtCreditAppointment {
@@ -40619,6 +40664,15 @@ namespace RollsMary.Share.Resources {
         public static string txtLongtermAndPresetCreditRecord {
             get {
                 return ResourceManager.GetString("txtLongtermAndPresetCreditRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 長期批額申請列表.
+        /// </summary>
+        public static string txtLongTermCreditApplicationTitle {
+            get {
+                return ResourceManager.GetString("txtLongTermCreditApplicationTitle", resourceCulture);
             }
         }
         
@@ -63885,6 +63939,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 臨時批額申請列表.
+        /// </summary>
+        public static string txtTempCreditApplicationTitle {
+            get {
+                return ResourceManager.GetString("txtTempCreditApplicationTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 臨批.
         /// </summary>
         public static string txtTempIOU {
@@ -81744,6 +81807,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 賬房處理.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_CAGEPROCESS_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_CAGEPROCESS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 批額審核.
         /// </summary>
         public static string typeSUNERP_APPROVAL_Core {
@@ -83218,6 +83290,15 @@ namespace RollsMary.Share.Resources {
         public static string uIOUWarnLst {
             get {
                 return ResourceManager.GetString("uIOUWarnLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批額.
+        /// </summary>
+        public static string UnCompletedApprovedCreditApplicationTitle {
+            get {
+                return ResourceManager.GetString("UnCompletedApprovedCreditApplicationTitle", resourceCulture);
             }
         }
         

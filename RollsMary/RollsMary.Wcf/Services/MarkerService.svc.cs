@@ -1157,6 +1157,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+
+        public GetCreditApplicationListRp GetCreditApplicationList(GetCreditApplicationListRt pRt) {
+            GetCreditApplicationListRp _rp = new GetCreditApplicationListRp();
+            string _msg = string.Empty;
+
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.GetCreditApplicationList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
         public GetCreditTranPresetByRowIDRp GetCreditTranPresetByRowID(GetByRowIdRt pRt) {
             GetCreditTranPresetByRowIDRp _rp = new GetCreditTranPresetByRowIDRp();
             string _msg = string.Empty;

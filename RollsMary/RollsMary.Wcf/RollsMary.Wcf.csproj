@@ -591,6 +591,7 @@
     <Compile Include="ResponseModels\Base\GetPreviewPrintOutInfoRp.cs" />
     <Compile Include="ResponseModels\Core\GetCRMReqBookingQtyRp.cs" />
     <Compile Include="ResponseModels\Core\GetHoldChipTranCountRp.cs" />
+    <Compile Include="ResponseModels\Core\GetUnCompletedApprovedCreditApplicationCountRp.cs" />
     <Compile Include="ResponseModels\Core\GetRemittanceTranExchangeCountRp.cs" />
     <Compile Include="ResponseModels\Core\GetPitRequestCountRp.cs" />
     <Compile Include="ResponseModels\Core\GetSMSDisplayTypeListRp.cs" />
@@ -616,6 +617,7 @@
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marker\GetAgentOverdueMarkerSummaryByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marker\GetBPlayTranDtl_MarkerRp.cs" />
+    <Compile Include="ResponseModels\Marker\GetCreditApplicationListRp.cs" />
     <Compile Include="ResponseModels\Marker\GetBlackListInfoByMatchKeyV2Rp.cs" />
     <Compile Include="ResponseModels\Marker\GetTelebetWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marker\SetProcessTelebetWalletTranRp.cs" />

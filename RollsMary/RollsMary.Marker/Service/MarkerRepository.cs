@@ -934,6 +934,18 @@ namespace RollsMary.Marker.Service {
             return _rtn;
         }
 
+        public async Task<GetCreditApplicationListRp> GetCreditApplicationListAsync(GetCreditApplicationListRt pRt) {
+            GetCreditApplicationListRp _rtn = new GetCreditApplicationListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCreditApplicationListAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetCreditTranPresetByRowIDRp> GetCreditTranPresetByRowID(GetByRowIdRt pRt) {
             GetCreditTranPresetByRowIDRp _rtn = new GetCreditTranPresetByRowIDRp();
             using (var _client = CreateClient()) {
