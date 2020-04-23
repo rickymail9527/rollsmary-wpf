@@ -24980,6 +24980,9 @@
   <data name="txtUpdateTitle" xml:space="preserve">
     <value>更新數據</value>
   </data>
+  <data name="action_SHOWDEPTROOMLOG_type" xml:space="preserve">
+    <value>訂房記錄</value>
+  </data>
   <data name="txtDeptReqRoomLogTitle" xml:space="preserve">
     <value>訂房記錄</value>
   </data>
@@ -25893,6 +25896,9 @@
   </data>
   <data name="action_VIPROOM_Type" xml:space="preserve">
     <value>貴賓服務部</value>
+  </data>
+  <data name="action_SERVICEREMARK_type" xml:space="preserve">
+    <value>客服備註</value>
   </data>
   <data name="typeDEPTREQUESTROOM_LOG_Core" xml:space="preserve">
     <value>訂房備註</value>
@@ -30656,6 +30662,9 @@
   <data name="txtDeptRoomUnGetKey" xml:space="preserve">
     <value>未取匙</value>
   </data>
+  <data name="txtPending" xml:space="preserve">
+    <value>待覆</value>
+  </data>
   <data name="txtDeptRoomCrtUsr" xml:space="preserve">
     <value>建立人(場館客服)</value>
   </data>
@@ -33266,6 +33275,9 @@
   <data name="txtVIPCompany" xml:space="preserve">
     <value>酒店會員</value>
   </data>
+  <data name="action_ROOMALLOTMENT_type" xml:space="preserve">
+    <value>房額配置</value>
+  </data>
   <data name="txtHavePokerRollOnly" xml:space="preserve">
     <value>本月有出碼</value>
   </data>
@@ -33497,6 +33509,15 @@
   <data name="txtProgramRolling" xml:space="preserve">
     <value>Program轉碼</value>
   </data>
+  <data name="wAgentAccountType" xml:space="preserve">
+    <value>身份</value>
+  </data> 
+  <data name="txtFilterFollowStaff" xml:space="preserve">
+    <value>篩選...</value>
+  </data>
+  <data name="typeDEPTREQUESTROOM_FOLLOWSUMMARY_Core" xml:space="preserve">
+    <value>分配率</value>
+  </data>
   <data name="typeMDAGENTDETAILINFO_Core" xml:space="preserve">
     <value>MD戶口資料完善報表</value>
   </data>
@@ -33558,6 +33579,9 @@
   <data name="msg_IncorrectLengthofTelNo" xml:space="preserve">
     <value>電話長度錯誤，請重新輸入</value>
   </data>
+  <data name="txtDeptRoomServiceRemark" xml:space="preserve">
+    <value>客服備註：</value>
+  </data>
   <data name="action_BLACKLIST_type" xml:space="preserve">
     <value>黑名單</value>
   </data>
@@ -33596,5 +33620,29 @@
   </data>
   <data name="typeAGENTLOGCHANGEDTL_Core" xml:space="preserve">
     <value>修改確認版面</value>
+  </data>
+  <data name="typeHOTELROOMPRICERPT_Core" xml:space="preserve">
+    <value>房價報表</value>
+  </data>
+  <data name="typeHOTELROOMPRICERPT_CRMReport" xml:space="preserve">
+    <value>房價報表</value>
+  </data>
+  <data name="typeSUNERP_FoodCategorySetting_Core" xml:space="preserve">
+    <value>點餐設定</value>
+  </data>
+  <data name="txtQRCode_Apps_WrongInput" xml:space="preserve">
+    <value>戶口內容錯誤</value>
+  </data>
+  <data name="txtQRCode_Apps_CName" xml:space="preserve">
+    <value>戶主名</value>
+  </data>
+  <data name="txtQRCode_Cancel" xml:space="preserve">
+    <value>取消操作</value>
+  </data>
+  <data name="txtPJ_HOLD" xml:space="preserve">
+    <value>司警凍結</value>
+  </data>
+  <data name="txtPJ_HOLDWarning" xml:space="preserve">
+    <value>注意:司警凍結不能生成利息</value>
   </data>
 </root>

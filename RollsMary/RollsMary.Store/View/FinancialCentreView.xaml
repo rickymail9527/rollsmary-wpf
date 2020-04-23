@@ -1620,7 +1620,27 @@
                             </Border>
                         </Border>
                         <!--  Row 10 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息 END  -->
-                        <!--  Row 10 單號碼 | 存入日期  -->
+                        <!--  Row 10 單號碼 | 司警凍結 | 存入日期  -->
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="0"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_IsInterest, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtPJ_HOLD}" />
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="1"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_IsInterest, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                <CheckBox IsChecked="{Binding wIsInterest, Converter={StaticResource CheckBoxValConverter}}" />
+                            </Border>
+                        </Border>
+
+
                         <Border
                             Grid.Row="10"
                             Grid.Column="0"
@@ -2299,13 +2319,39 @@
                                     Text="{Binding FilterText_AC, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}" />
                                 <Button Style="{StaticResource ButtonStyle_TextBoxSearch}" />
                             </StackPanel>
+
                         </DockPanel>
                     </Border>
 
-                    <uc:UcAgentView
-                        Margin="0,5,0,0"
-                        DataContext="{Binding UcAgentVM_Freeze}"
-                        DockPanel.Dock="Top" />
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                        <uc:UcAgentView
+                            Margin="0,5,0,0"
+                            DataContext="{Binding UcAgentVM_Freeze}"
+                            DockPanel.Dock="Top" />
+
+                        <b:ListBoxEx
+                            Margin="10,0"
+                            DisplayMemberPath="Title"
+                            DockPanel.Dock="Left"
+                            ItemsSource="{x:Static opt:RateTypeOptLst.Options}"
+                            SelectedValue="{Binding ChipRtnRateType}"
+                            SelectedValuePath="Key"
+                            Visibility="{Binding Vis_ChipRtnRateType, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <ComboBox
+                            Margin="10,0"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{Binding ChipRtnCurrCodeList}"
+                            SelectedValue="{Binding ChipRtnCurrCode}"
+                            SelectedValuePath="Key"
+                            Visibility="{Binding Vis_ChipRtnRate, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <ComboBox
+                            Margin="10,0"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{Binding ChipRtnRateList}"
+                            SelectedValue="{Binding ChipRtnRate}"
+                            SelectedValuePath="Key"
+                            Visibility="{Binding Vis_ChipRtnRate, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>
 
                     <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                         <b:ListBoxEx

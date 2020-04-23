@@ -5,6 +5,7 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -1363,7 +1364,7 @@ namespace CRM.Booking.ViewModel {
                         // () => HotelRoomLst.Get(),
                         () => this.LoadProgramAgentLst(),
                         () => _companyLst = this.LoadCompany(),
-                        () => _travelAgencyLst = this.LoadTravelAgency(),
+                        () => _travelAgencyLst = TravelAgencyList.GetHotelTravelAgencyLst(),
                         () => _bedTypeLst = Utils.GetLookupList("BED_TYPE"),
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE_HOTEL"),
                         () => _keyCollectionMethodLst = Utils.GetLookupList("GET_KEY_METHOD", false),
@@ -1383,13 +1384,8 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingRoom, ParamIn.bActionType.ToString(), e.Message));
             }
         }
-
         private ObservableCollection<Option> LoadCompany() {
             return new ObservableCollection<Option>(SysInfo.UcCompany.Where(item => item.wCompNo > 0).GroupBy(item => new { item.wCompNo, item.wEName, item.wCName }).Select(item => new Option { Key = item.Key.wCompNo.ToString(), Title = string.Compare(LoginInfo.wUsrSysLang, "en-GB", true) == 0 ? item.Key.wEName : item.Key.wCName }).OrderBy(item => item.Title));
-        }
-
-        private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetHotelTravelAgencyLst(false);
         }
 
         // 加載酒店訂單指定地區的酒店選項

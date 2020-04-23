@@ -316,13 +316,6 @@ namespace RollsMary.Data.DataContext
 			return ((ISingleResult<GetPokerNewsContentByRowIDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerNewsGroup")]
-		public ISingleResult<GetPokerNewsGroupResult> GetPokerNewsGroup([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerNewsRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pGroup)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPokerNewsRID, pGroup);
-			return ((ISingleResult<GetPokerNewsGroupResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPokerAgent")]
 		public int SetPokerAgent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -508,6 +501,13 @@ namespace RollsMary.Data.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(10)));
 			pErrMsg = ((string)(result.GetParameterValue(11)));
 			return ((ISingleResult<SetProcessPokerTranAgentResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPokerNewsGroup")]
+		public ISingleResult<GetPokerNewsGroupResult> GetPokerNewsGroup([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPokerNewsRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pGroup)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pPokerNewsRID, pGroup);
+			return ((ISingleResult<GetPokerNewsGroupResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -7468,50 +7468,6 @@ namespace RollsMary.Data.DataContext
 				if ((this._CrtTimestamp != value))
 				{
 					this._CrtTimestamp = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetPokerNewsGroupResult
-	{
-		
-		private long _PokerNewsRID;
-		
-		private string _Group;
-		
-		public GetPokerNewsGroupResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerNewsRID", DbType="BigInt NOT NULL")]
-		public long PokerNewsRID
-		{
-			get
-			{
-				return this._PokerNewsRID;
-			}
-			set
-			{
-				if ((this._PokerNewsRID != value))
-				{
-					this._PokerNewsRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="[Group]", Storage="_Group", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string Group
-		{
-			get
-			{
-				return this._Group;
-			}
-			set
-			{
-				if ((this._Group != value))
-				{
-					this._Group = value;
 				}
 			}
 		}
@@ -16110,6 +16066,68 @@ namespace RollsMary.Data.DataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetPokerNewsGroupResult
+	{
+		
+		private long _RowID;
+		
+		private long _PokerNewsRID;
+		
+		private string _RecGroup;
+		
+		public GetPokerNewsGroupResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PokerNewsRID", DbType="BigInt NOT NULL")]
+		public long PokerNewsRID
+		{
+			get
+			{
+				return this._PokerNewsRID;
+			}
+			set
+			{
+				if ((this._PokerNewsRID != value))
+				{
+					this._PokerNewsRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecGroup", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string RecGroup
+		{
+			get
+			{
+				return this._RecGroup;
+			}
+			set
+			{
+				if ((this._RecGroup != value))
+				{
+					this._RecGroup = value;
 				}
 			}
 		}
