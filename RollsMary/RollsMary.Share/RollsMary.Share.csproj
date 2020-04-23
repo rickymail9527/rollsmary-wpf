@@ -183,6 +183,8 @@
     <Compile Include="Global\Constants\IsNew.cs" />
     <Compile Include="Global\Constants\NonStandardLossNotice.cs" />
     <Compile Include="Global\Constants\RecordStatus.cs" />
+    <Compile Include="Global\OptionLst\AccTypeWillUpDnOptLst.cs" />
+    <Compile Include="Global\OptionLst\AgentTypeAccOptLst.cs" />
     <Compile Include="Global\OptionLst\AgentDtlActionTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\AgentDtlFieldNameOptLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />

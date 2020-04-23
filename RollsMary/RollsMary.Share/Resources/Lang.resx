@@ -33266,6 +33266,18 @@
   <data name="txtHoldService" xml:space="preserve">
     <value>凍結服務</value>
   </data>
+  <data name="typeRACCTYPEWILLUPDNRPT_Report" xml:space="preserve">
+    <value>尊華會將升級&amp;維持身份報表</value>
+  </data>
+  <data name="txtAccTypeWillUp" xml:space="preserve">
+    <value>將升級</value>
+  </data>
+  <data name="txtAccTypeWillDn" xml:space="preserve">
+    <value>將下降</value>
+  </data>
+    <data name="txtAccTypeWillUpDn" xml:space="preserve">
+    <value>將升級&amp;將下降</value>
+  </data>
   <data name="txtDeptReqRoomFollowSummary" xml:space="preserve">
     <value>分配率</value>
   </data>
@@ -33545,6 +33557,15 @@
   <data name="txtProgramExpFreeAmt" xml:space="preserve">
     <value>特批金額</value>
   </data>
+  <data name="txtIsInternalRemark" xml:space="preserve">
+    <value>顯示內部備註</value>
+  </data>
+  <data name="txtSysRemark" xml:space="preserve">
+    <value>內部備註</value>
+  </data>
+  <data name="txtOnlyGreaterThanMaxComm" xml:space="preserve">
+    <value>佣金比率大於1.25%</value>
+  </data> 
   <data name="txtRemittanceFmAgentCode" xml:space="preserve">
     <value>取款戶口號碼</value>
   </data>
@@ -33659,6 +33680,9 @@
   </data>
   <data name="txtQRCode_Cancel" xml:space="preserve">
     <value>取消操作</value>
+  </data>
+  <data name="typeRGAMINGCOMMISRPTV2_Report" xml:space="preserve">
+    <value>博彩合作人佣金月結報告V2</value>
   </data>
   <data name="txtPJ_HOLD" xml:space="preserve">
     <value>司警凍結</value>

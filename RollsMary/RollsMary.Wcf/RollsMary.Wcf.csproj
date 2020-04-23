@@ -446,6 +446,7 @@
     <Content Include="ExcelTemplate\RptMDWinLossFormV5.xlsx" />
     <Content Include="ExcelTemplate\RptAgentAccTypeGInternalCond.xlsx" />
     <Content Include="ExcelTemplate\RptAgentAccTypeGUpDownLevel.xlsx" />
+    <Content Include="ExcelTemplate\RptAccTypeWillUpDn.xlsx" />
     <Content Include="ExcelTemplate\RptSplitIOUPenaltyStatus.xlsx" />
     <Content Include="ExcelTemplate\RptMDAgentDetailInfo.xlsx" />
     <Content Include="ExcelTemplate\RptBlackList.xlsx" />

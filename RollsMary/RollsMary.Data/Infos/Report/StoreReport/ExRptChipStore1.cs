@@ -31,6 +31,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             pCompaniesStr = "";
             bool pShowUsrId = true;
             string pIsSysTran = "";
+            string pIsInternalRemark = "";
 
             if (__valCollect["pIsInternal"] is string) _pIsInternal = __valCollect["pIsInternal"].ToString();
             if (__valCollect["bCageCodeIn"] is string) bCageCodeIn = __valCollect["bCageCodeIn"].ToString();
@@ -48,6 +49,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
             if (__valCollect["pIsSysTran"] is string) pIsSysTran = "Y";
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+            if (__valCollect["pIsInternalRemark"] is string) pIsInternalRemark = __valCollect["pIsInternalRemark"].ToString();
 
             var _info = new ReportInfo();
             try {
@@ -87,6 +89,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 AddLangDict("CapitalTranTypeH", _info.GetRptTranslatedCode(__langList, pLangCode, "CapitalTranTypeH", Lang.typeCAPITALTRAN_H_DTL_Core));              // 凍結存款單
                 AddLangDict("CapitalTranTypeO", _info.GetRptTranslatedCode(__langList, pLangCode, "CapitalTranTypeO", Lang.txtCapitalTranO));              // 營運卡
                 AddLangDict("CustChipTranTypeTB", _info.GetRptTranslatedCode(__langList, pLangCode, "CustChipTranTypeTB", Lang.txtCustChipTranTypeTB));        // 電投客人存卡
+                AddLangDict("CapitalTranTypeG", _info.GetRptTranslatedCode(__langList, pLangCode, "CapitalTranTypeG", Lang.txtGMCard));        // 團M存卡
                 AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(__langList, pLangCode, "CapitalTranTypeF", Lang.txtFMSCard));              // 凍M存卡
                 AddLangDict("txtFrom", _info.GetRptTranslatedCode(__langList, pLangCode, "txtFrom", Lang.txtFr));                                           // 由
                 AddLangDict("txtPreliminary", _info.GetRptTranslatedCode(__langList, pLangCode, "txtPreliminary", Lang.txtPreliminary));                    // 最初
@@ -99,6 +102,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 AddLangDict("txtYes", _info.GetRptTranslatedCode(__langList, pLangCode, "txtYes", Lang.txtStatusYes));                                                //是
                 AddLangDict("txtnot", _info.GetRptTranslatedCode(__langList, pLangCode, "txtnot", Lang.global_txtNo));                                                    //否
                 AddLangDict("txtIsSystemProcess", _info.GetRptTranslatedCode(__langList, pLangCode, "txtIsSystemProcess", Lang.global_txtIsSystemProcess));           //系統操作
+                AddLangDict("txtSysRemark", _info.GetRptTranslatedCode(__langList, pLangCode, "txtSysRemark", Lang.txtSysRemark));           //內部備註
 
                 List<GetLookUpLangResult> _lookupLangList = _info.GetLookUpLang("", "", pLangCode).Where(q => q.wType == "TT_COMP" ||
                                                                                                                 q.wType == "TT_CAGE" ||
@@ -164,6 +168,8 @@ namespace RollsMary.Data.Infos.Report.Store {
                 _sheet.Cells["G8"].Value = langDict["txtCustomer"];
                 _sheet.Cells["I8"].Value = langDict["txtUpdBy"];
                 _sheet.Cells["J8"].Value = langDict["txtRemark"];
+                if (pIsInternalRemark == "Y")
+                    _sheet.Cells["K8"].Value = langDict["txtSysRemark"];
                 _sheet.Cells["H8"].Value = langDict["txtIsSystemProcess"];
 
 
@@ -281,6 +287,8 @@ namespace RollsMary.Data.Infos.Report.Store {
                             _sheet.Cells["H" + _startRow].Value = langDict["txtnot"];
                         _sheet.Cells["I" + _startRow.ToString()].Value = pShowUsrId ? item.wUpUsrId : item.wUpUserName;
                         _sheet.Cells["J" + _startRow.ToString()].Value = item.wRemark;
+                        if (pIsInternalRemark == "Y")
+                            _sheet.Cells["K" + _startRow.ToString()].Value = item.wSysRemark;
                         _startRow++;
                     }
 

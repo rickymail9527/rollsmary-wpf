@@ -18916,6 +18916,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 將下降.
+        /// </summary>
+        public static string txtAccTypeWillDn {
+            get {
+                return ResourceManager.GetString("txtAccTypeWillDn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 將升級.
+        /// </summary>
+        public static string txtAccTypeWillUp {
+            get {
+                return ResourceManager.GetString("txtAccTypeWillUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 將升級&amp;將下降.
+        /// </summary>
+        public static string txtAccTypeWillUpDn {
+            get {
+                return ResourceManager.GetString("txtAccTypeWillUpDn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 累計.
         /// </summary>
         public static string txtAccumulate {
@@ -39003,6 +39030,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示內部備註.
+        /// </summary>
+        public static string txtIsInternalRemark {
+            get {
+                return ResourceManager.GetString("txtIsInternalRemark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 提供卡片.
         /// </summary>
         public static string txtIsNameCardProvided {
@@ -46956,6 +46992,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOnlyFreeze {
             get {
                 return ResourceManager.GetString("txtOnlyFreeze", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 佣金比率大於1.25%.
+        /// </summary>
+        public static string txtOnlyGreaterThanMaxComm {
+            get {
+                return ResourceManager.GetString("txtOnlyGreaterThanMaxComm", resourceCulture);
             }
         }
         
@@ -61981,6 +62026,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSyndicationBal {
             get {
                 return ResourceManager.GetString("txtSyndicationBal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 內部備註.
+        /// </summary>
+        public static string txtSysRemark {
+            get {
+                return ResourceManager.GetString("txtSysRemark", resourceCulture);
             }
         }
         
@@ -78000,6 +78054,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 尊華會將升級&amp;維持身份報表.
+        /// </summary>
+        public static string typeRACCTYPEWILLUPDNRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRACCTYPEWILLUPDNRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 業務進步約見名單.
         /// </summary>
         public static string typeRAGBOOKINGPRORPT_Report {
@@ -78896,6 +78959,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRGAMINGCOMMISRPT_Report {
             get {
                 return ResourceManager.GetString("typeRGAMINGCOMMISRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 博彩合作人佣金月結報告V2.
+        /// </summary>
+        public static string typeRGAMINGCOMMISRPTV2_Report {
+            get {
+                return ResourceManager.GetString("typeRGAMINGCOMMISRPTV2_Report", resourceCulture);
             }
         }
         
