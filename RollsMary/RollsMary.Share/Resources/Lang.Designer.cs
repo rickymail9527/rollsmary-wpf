@@ -39903,6 +39903,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 車務授權.
+        /// </summary>
+        public static string txtLimoAuth {
+            get {
+                return ResourceManager.GetString("txtLimoAuth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 線組.
         /// </summary>
         public static string txtLineGrp {
@@ -75233,6 +75242,15 @@ namespace RollsMary.Share.Resources {
         public static string typeMDWINLOSSRPT_ReportGrp {
             get {
                 return ResourceManager.GetString("typeMDWINLOSSRPT_ReportGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 會員卡.
+        /// </summary>
+        public static string typeMEMBERCARD_Core {
+            get {
+                return ResourceManager.GetString("typeMEMBERCARD_Core", resourceCulture);
             }
         }
         
