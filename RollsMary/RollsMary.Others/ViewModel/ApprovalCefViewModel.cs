@@ -1,4 +1,5 @@
 ﻿using CefSharp;
+using RollsMary.Base.Model;
 using RollsMary.Others.Helper;
 using RollsMary.Others.Service;
 using RollsMary.Share.Global.Constants;
@@ -14,6 +15,9 @@ namespace RollsMary.Others.ViewModel {
     public class ApprovalCefViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
         private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
+        private ApprovalFilterModel _filter = new ApprovalFilterModel {
+            actionType = "NONE"
+        };
 
         public override void Cleanup() {
             base.Cleanup();
@@ -47,6 +51,7 @@ namespace RollsMary.Others.ViewModel {
                         if (args.Frame.IsMain) {
                             _winFormsBrowser.ExecuteScriptAsync($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
                             _winFormsBrowser.ExecuteScriptAsync($"setRoleFunctionList('{SerializeLoginInfo.SerializeRoleFunctionList()}')");
+                            _winFormsBrowser.ExecuteScriptAsync($"setApprovalFilterInfo('{SerializeFilterInfo.ToJson(_filter)}')");
                         }
                     };
                 }
@@ -62,13 +67,35 @@ namespace RollsMary.Others.ViewModel {
         }
 
         public override void Preload() {
+            if (ParamIn?.bData != null) {
+                _filter = (ApprovalFilterModel)ParamIn.bData;
+            } else {
+                _filter = new ApprovalFilterModel {
+                    actionType = "NONE"
+                };
+            }
 
             var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
             WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "approval");
+            WinFormsBrowser.FrameLoadEnd += (sender, args) => {
+                if (args.Frame.IsMain) {
+                    _winFormsBrowser.ExecuteScriptAsync($"setApprovalFilterInfo('{SerializeFilterInfo.ToJson(_filter)}')");
+                }
+            };
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
+
+
+
+
             //RegisterMessage();
             base.Preload();
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            if (ParamIn?.bData != null) {
+                _filter = (ApprovalFilterModel)ParamIn.bData;
+            }
         }
 
         //Execute js function from React

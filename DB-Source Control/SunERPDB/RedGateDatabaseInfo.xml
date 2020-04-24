@@ -7,7 +7,9 @@
   <DefaultFilegroup>PRIMARY</DefaultFilegroup>
   <DatabaseVersion>14</DatabaseVersion>
   <IsAzure>False</IsAzure>
+  <ScriptFolderType>Default</ScriptFolderType>
   <MaxDataFileSize>10485760</MaxDataFileSize>
+  <ProjectGuid>670cbb54-6dc9-4d34-981f-53daecdcae0e</ProjectGuid>
   <WriteToFileOptions>
     <Prefixes>
       <None>

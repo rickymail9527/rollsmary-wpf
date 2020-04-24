@@ -812,6 +812,18 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public async Task<GetUnCompletedApprovedCreditApplicationCountRp> GetUnCompletedApprovedCreditApplicationCountAsync(GetUnCompletedApprovedCreditApplicationCountRt pRt) {
+            GetUnCompletedApprovedCreditApplicationCountRp _rtnList = new GetUnCompletedApprovedCreditApplicationCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetUnCompletedApprovedCreditApplicationCountAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
         public async Task<GetPitRequestCountRp> GetPitRequestCount(GetPitRequestCountRt pRt) {
             GetPitRequestCountRp _rtnList = new GetPitRequestCountRp();
             using (var _client = CreateClient()) {
@@ -926,6 +938,33 @@ namespace RollsMary.Core.Service {
 
             return _rtn;
         }
+
+        public GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt) {
+            GetUpdateEndPointRp _rtn = new GetUpdateEndPointRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUpdateEndPoint(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+		
+        public GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt) {
+            GetAgentCNameRp _rtn;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentCName(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
 
         #region SUNAPPS
         public string SUNAPPS_GetQRCodeData(string pRt) {

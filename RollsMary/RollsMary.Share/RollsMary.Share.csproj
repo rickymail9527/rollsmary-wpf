@@ -183,6 +183,8 @@
     <Compile Include="Global\Constants\IsNew.cs" />
     <Compile Include="Global\Constants\NonStandardLossNotice.cs" />
     <Compile Include="Global\Constants\RecordStatus.cs" />
+    <Compile Include="Global\OptionLst\AccTypeWillUpDnOptLst.cs" />
+    <Compile Include="Global\OptionLst\AgentTypeAccOptLst.cs" />
     <Compile Include="Global\OptionLst\AgentDtlActionTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\AgentDtlFieldNameOptLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
@@ -952,6 +954,7 @@
     <Compile Include="Models\AgentFollowImportModel.cs" />
     <Compile Include="Models\AgentIdentifyUpdateModel.cs" />
     <Compile Include="Models\APICallLoggingModel.cs" />
+    <Compile Include="Models\BlackListCheckModel.cs" />
     <Compile Include="Models\BlackListInfoModel.cs" />
     <Compile Include="Models\BlackListMatchModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />

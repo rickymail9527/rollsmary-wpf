@@ -19,5 +19,7 @@ namespace RollsMary.WebAPI.SC.Models.RequestModel
         public List<SUNAppTransferModel> pTransferModel_FM { get; set; }
         [DataMember]
         public List<SUNAppTransferModel> pTransferModel_TO { get; set; }
+        [DataMember]
+        public List<SUN_SetTransferCentre_Preview> pTransferModel_Preview { get; set; }
     }
 }

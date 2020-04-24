@@ -343,7 +343,7 @@ namespace RollsMary.Data.Infos.WebApi {
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetForeignTranDtlInOut(pRt.pCustExtID, pRt.pForeignTourNo).ToList();
+                    _rtnList = _dc.GetForeignTranDtlInOut(pRt.pRefNo, pRt.pForeignTourNo).ToList();
 
                     pMsg = "OK";
                     return _rtnList;

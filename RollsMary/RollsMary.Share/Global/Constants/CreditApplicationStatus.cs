@@ -5,6 +5,8 @@
         PENDING = 'P',//申請中
         APPROVED = 'A',
         REJECTED = 'R',
-        CANCELLED = 'C'
+        CANCELLED = 'C',
+        CAGECOMPLETE = 'M',
+        CAGECANCEL = 'T'
     }
 }

@@ -850,6 +850,7 @@
     <Compile Include="Infos\Report\AgentReport\ExRptAgentSpecialCreate.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentStatus.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptAgentAccTypeGInternalCond.cs" />
+    <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptGamingCommissionReortV2.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptOperateExternalV2.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReport.cs" />
     <Compile Include="Infos\Report\BFReport\ExRptMembership.cs" />
@@ -893,6 +894,7 @@
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetTranTransferFundSCMV3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRTelebWalletTranRemainAmountSCMv3.cs" />
     <Compile Include="Infos\Report\StoreReport\AtRptChipStore1Report_NoLineGrp.cs" />
+    <Compile Include="Infos\Report\VIPReport\ExRptAccTypeWillUpDn.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptCRMContactTran.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptHighDepositAgent.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouchManagement.cs" />
@@ -1956,7 +1958,7 @@
     <Compile Include="RequestModels\Agent\ActionSetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCategoryInActiveWhiteListRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
-    <Compile Include="RequestModels\Agent\GetBlackListInfoByMatchKeyRt.cs" />
+    <Compile Include="RequestModels\Agent\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetDocumentByCategoryTypeRt.cs" />
     <Compile Include="RequestModels\Agent\ImmediatelyAgentAccountTypeUpDownV4Rt.cs" />
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
@@ -2005,6 +2007,7 @@
     <Compile Include="RequestModels\BPlay\GetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetProcessTelebetTranPlayTypeInfoRt.cs" />
+    <Compile Include="RequestModels\Core\GetAgentCNameRt.cs" />
     <Compile Include="RequestModels\Core\GetCRMReqBookingQtyRt.cs" />
     <Compile Include="RequestModels\Core\GetHoldChipTranCountRt.cs" />
     <Compile Include="RequestModels\Core\GetRemittanceTranExchangeCountRt.cs" />
@@ -2014,6 +2017,8 @@
     <Compile Include="RequestModels\Core\GetPitRequestCountRt.cs" />
     <Compile Include="RequestModels\Core\GetTelebetTranFundInRequestCountRt.cs" />
     <Compile Include="RequestModels\Core\GetTelebetTranListCountRt.cs" />
+    <Compile Include="RequestModels\Core\GetUnCompletedApprovedCreditApplicationCountRt.cs" />
+    <Compile Include="RequestModels\Core\GetUpdateEndPointRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentFollowDtl_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentFollowRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgentFollowDtl_ByAgentCodeInRt.cs" />
@@ -2031,8 +2036,9 @@
     <Compile Include="RequestModels\Agent\GetExpTranSummaryByAgentCageRt.cs" />
     <Compile Include="RequestModels\Marker\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Marker\GetBPlayTranDtl_MarkerRt.cs" />
+    <Compile Include="RequestModels\Marker\GetCreditApplicationListRt.cs" />
     <Compile Include="RequestModels\Marketing\GetDocumentByCategoryType_MarketingRt.cs" />
-    <Compile Include="RequestModels\Marker\GetBlackListInfoByMatchKeyRt.cs" />
+    <Compile Include="RequestModels\Marker\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />
     <Compile Include="RequestModels\Master\GetEditableLookUpItemRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamTelByRidRt.cs" />
@@ -2161,7 +2167,7 @@
     <Compile Include="RequestModels\Poker\SetPokerSettleItemSet_SpecialRt.cs" />
     <Compile Include="RequestModels\Poker\SetProcessPokerNewsRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerCardCodeRt.cs" />
-    <Compile Include="RequestModels\Rolling\GetBlackListInfoByMatchKeyRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Rolling\GetPitRequestListCountRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPokerAgentRollInfoRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerReserveLstRt.cs" />
@@ -2237,7 +2243,7 @@
     <Compile Include="RequestModels\Store\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentProfileHoldChipTranListRt.cs" />
     <Compile Include="RequestModels\Store\GetBPlayTranDtl_StoreRt.cs" />
-    <Compile Include="RequestModels\Store\GetBlackListInfoByMatchKeyRt.cs" />
+    <Compile Include="RequestModels\Store\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />
     <Compile Include="RequestModels\Store\GetProgramCentreAgentRt.cs" />
     <Compile Include="RequestModels\Store\GetTelebetPropsChipTranListByRowIDRt.cs" />

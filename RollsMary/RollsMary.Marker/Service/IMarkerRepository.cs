@@ -123,6 +123,8 @@ namespace RollsMary.Marker.Service {
 
         Task<GetCreditTranPresetByAgentCodeInRp> GetCreditTranPresetByAgentCodeIn(GetCreditTranPresetByAgentCodeInRt pRt);
 
+        Task<GetCreditApplicationListRp> GetCreditApplicationListAsync(GetCreditApplicationListRt pRt);
+
         Task<GetCreditTranPresetByRowIDRp> GetCreditTranPresetByRowID(GetByRowIdRt pRt);
 
         Task<SetCreditTranPresetRp> SetCreditTranPreset(SetCreditTranPresetRt pRt);
@@ -141,7 +143,7 @@ namespace RollsMary.Marker.Service {
 
         Task<SetIVRActionVerifyRequestDtlRp> SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt);
         Task<GetBPlayTranDtl_MarkerRp> GetBPlayTranDtl_MarkerAsync(GetBPlayTranDtl_MarkerRt pRt);
-        Task<GetBlackListInfoByMatchKeyRp> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt);
+        Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
 
 
         #region "SUNERP"

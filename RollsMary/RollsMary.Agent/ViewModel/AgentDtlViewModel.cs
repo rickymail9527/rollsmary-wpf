@@ -7,6 +7,8 @@ using RollsMary.Agent.Service;
 using RollsMary.Agent.View;
 using RollsMary.Agent.ViewModel.UserControls;
 using RollsMary.Base.Model;
+using RollsMary.Base.View.Popup;
+using RollsMary.Base.ViewModel.Popup;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
@@ -5852,7 +5854,7 @@ namespace RollsMary.Agent.ViewModel {
                             pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
                             pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
                             pType = AgentDtlResult.wType,
-                            pUpdBy =  base.UpdateUserRid ?? 0
+                            pUpdBy = base.UpdateUserRid ?? 0
 
                         });
                     }
@@ -6546,43 +6548,31 @@ namespace RollsMary.Agent.ViewModel {
             var checkRet = _agenBlackListtCheckList.Where(s => s.pAgentName == pAgentName && s.pAgentIDNo == pAgentIDNo && s.pAgentBirthDate == pAgentBirthDate).FirstOrDefault();
             if (checkRet != null) {
                 if (checkRet.IsCheck) {
-                    View.Popup.PopupAgentBlackLstView pav = new View.Popup.PopupAgentBlackLstView(new Popup.PopupAgentBlackLstViewModel() {
+                    PopupAgentBlackLstView pav = new PopupAgentBlackLstView(new PopupAgentBlackLstViewModel() {
                         Title = Lang.msgBlackNotice,
-                        AgentBlackList = (List<Popup.BlackListItem>)checkRet.CheckResult
+                        AgentBlackList = (List<BlackListItem>)checkRet.CheckResult
                     });
-                    ((Popup.PopupAgentBlackLstViewModel)pav.DataContext).ParentWindow = pav;
+                    ((PopupAgentBlackLstViewModel)pav.DataContext).ParentWindow = pav;
                     pav.ShowDialog();
                     _IsMatchBlackList = true;
                 }
             } else {
-                var _rp = _repository.GetBlackListInfoByMatchKey(new GetBlackListInfoByMatchKeyRt { pCompNo = pCompNo, pLogType = pLogType, pAgentCodeIn = "", pCustFromDB = pAgentFromDB, pCustomerRID = pCustomerRID, pCustName = pAgentName, pCustIDNo = pAgentIDNo, pCustBirthDate = pAgentBirthDate });
+                var _rp = _repository.GetBlackListInfoByMatchKeyV2(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = new BlackListCheckModel[] { new BlackListCheckModel { LogType = pLogType, AgentCodeIn = "", CustFromDB = pAgentFromDB, CustomerRID = pCustomerRID, CustIDNo = pAgentIDNo, CustName = pAgentName, CustBirthDate = pAgentBirthDate } } });
                 if (_rp.msg == "OK") {
-                    List<Popup.BlackListItem> _BlackListItem = new List<Popup.BlackListItem>();
+                    List<BlackListItem> _BlackListItem = new List<BlackListItem>();
                     if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                         string _blackCName = Lang.txtAgentBlackCName;
-                        //GetDocumentByCategoryTypeRp rpPhoto = new GetDocumentByCategoryTypeRp();
                         foreach (var item in _rp.wLst) {
                             string _blackBirthDate = "";
                             if (item.BirthDate != null) {
                                 _blackBirthDate = ((DateTime)item.BirthDate).ToString(ConstantString.STR_DATE);
                             }
-                            string _blackListLogCondition = "";
-                            _blackListLogCondition = string.IsNullOrWhiteSpace(item.LogCondition) ? "" : RollsMary.Share.Global.OptionLst.LogConditionOptLst.Options.Where(w => w.Key == item.LogCondition).FirstOrDefault()?.Title;
+                            //string _blackListLogCondition = "";
+                            //_blackListLogCondition = string.IsNullOrWhiteSpace(item.LogCondition) ? "" : RollsMary.Share.Global.OptionLst.LogConditionOptLst.Options.Where(w => w.Key == item.LogCondition).FirstOrDefault()?.Title;
                             string _blackListType = "";
                             _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : RollsMary.Share.Global.OptionLst.LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
                             //獲取圖片
                             BitmapImage _image = null;
-                            //rpPhoto = _repository.GetDocumentByCategoryType(new GetDocumentByCategoryTypeRt() { pRefRID = item.BlackListRID, pCategory = "", pType = "PHOTO", pSizeType = "M" });
-                            //if (rpPhoto.wByteFileLst != null && rpPhoto.wByteFileLst.Length > 0) {
-                            //    wBytePhoto = rpPhoto.wByteFileLst[0];
-                            //    using (var _ms = new MemoryStream(wBytePhoto)) {
-                            //        _image = new BitmapImage();
-                            //        _image.BeginInit();
-                            //        _image.CacheOption = BitmapCacheOption.OnLoad; // here
-                            //        _image.StreamSource = _ms;
-                            //        _image.EndInit();
-                            //    }
-                            //}
                             if (item.PhotoData != null) {
                                 wBytePhoto = item.PhotoData.ToArray();
                                 using (var _ms = new MemoryStream(wBytePhoto)) {
@@ -6593,25 +6583,27 @@ namespace RollsMary.Agent.ViewModel {
                                     _image.EndInit();
                                 }
                             }
-                            _BlackListItem.Add(new Popup.BlackListItem() {
-                                Text = string.Format("{0}: {1}, {2}: {3}, {4}: {5}, {6}: {7}, {8}: {9}, [{11}]\n",
-                                               _blackCName, item.BlackListName,
-                                               Lang.txtBlackListTransliterate, item.BlackListTransliterate,
-                                               Lang.txtBlackListBirthDate, _blackBirthDate,
-                                               Lang.txtBlackListIDNo, item.IDNo,
-                                               Lang.txtBlackListLogCondition, _blackListLogCondition,
-                                               Lang.txtBlackListType, _blackListType),
+                            _BlackListItem.Add(new BlackListItem() {
+                                BlackListName = item.BlackListName,
+                                BlackListType = _blackListType,
+                                BlackListCompName = item.BlackListCompName,
+                                IDNo = item.IDNo,
+                                IDTypeName = item.IDTypeName,
+                                BirthDate = item.BirthDate,
+                                IsMatchBirthDate = item.IsMatchBirthDate,
+                                IsMatchIDNo = item.IsMatchIDNo,
+                                IsMatchName = item.IsMatchName,
+                                Remark = item.Remark,
                                 Photo = _image,
                                 PhotoGuid = item.PhotoUUID
-                                // ,PhotoResult = rpPhoto.wLst.FirstOrDefault()
                             });
                         }
 
-                        View.Popup.PopupAgentBlackLstView pav = new View.Popup.PopupAgentBlackLstView(new Popup.PopupAgentBlackLstViewModel() {
-                            Title = Lang.msgBlackNotice,
+                        PopupAgentBlackLstView pav = new PopupAgentBlackLstView(new PopupAgentBlackLstViewModel() {
+                            Title = Lang.txtBalckLst,
                             AgentBlackList = _BlackListItem
                         });
-                        ((Popup.PopupAgentBlackLstViewModel)pav.DataContext).ParentWindow = pav;
+                        ((PopupAgentBlackLstViewModel)pav.DataContext).ParentWindow = pav;
                         _IsMatchBlackList = true;
                         pav.ShowDialog();
                     }
@@ -6630,7 +6622,7 @@ namespace RollsMary.Agent.ViewModel {
             return _IsMatchBlackList;
         }
 
-        private void AddCheckBlackList(string pAgentName, string pAgentIDNo, DateTime? pAgentBirthDate, bool pIsBlackLst, List<Popup.BlackListItem> pCheckResult) {
+        private void AddCheckBlackList(string pAgentName, string pAgentIDNo, DateTime? pAgentBirthDate, bool pIsBlackLst, List<BlackListItem> pCheckResult) {
             AgentBlackListCheckModel _item = _agenBlackListtCheckList.Where(s => s.pAgentName == pAgentName && s.pAgentIDNo == pAgentIDNo && s.pAgentBirthDate == pAgentBirthDate).FirstOrDefault();
             if (_item != null) {
                 _agenBlackListtCheckList.Remove(_item);
