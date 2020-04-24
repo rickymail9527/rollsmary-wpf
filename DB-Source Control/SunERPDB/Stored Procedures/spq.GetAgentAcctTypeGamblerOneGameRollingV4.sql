@@ -5,7 +5,7 @@ GO
  CREATE PROCEDURE [spq].[GetAgentAcctTypeGamblerOneGameRollingV4]
  (
 	/*
-		OP#35026, OP#36675 取得玩家單場轉碼	
+		OP#35026, OP#36675  取得玩家單場轉碼	
 	*/
 	@pGamblersList NVARCHAR(MAX),
 	@pDate  	DATETIME2(7) = null,	    
@@ -14,6 +14,7 @@ GO
 	@pRtnResult CHAR(1) = 'Y',
 	@pResultJson NVARCHAR(max)  = '' OUTPUT
 /*
+2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加wUpdCompNo,wUpdCageCodeIn
 2020-02-05_14:54:56 OP#36675 會籍計算eRollTran, mAgentBalRollingDay, mAgentBalRollingMonth, Exclude Program Rolling(Rolling/本金/輸嬴數)
 2020-01-04_07:39:42 更新
 
@@ -22,32 +23,25 @@ exec  [spq].[GetAgentAcctTypeGamblerOneGameRollingV4]
 		N'[{"AgentCodeIn":"2100043860","RollDateTimeStartGreaterThan":"2019-11-20 10:30:29","RollDateTimeEnd":"2019-12-17 10:30","AccountTypeMin":"G03", "AccountTypeMax":"G05" },
 			{"AgentCodeIn":"10000000010002"},
 			{"AgentCodeIn":"10000000010090"}]'
-	    ,0,'','Y',''
+	    , null,0,'','Y',''
 
 exec  [spq].[GetAgentAcctTypeGamblerOneGameRollingV4] 
 		N'[{"AgentCodeIn":"2100043860","RollDateTimeStartGreaterThan":"2019-11-20 10:30:29","RollDateTimeEnd":"2019-12-17 10:30","AccountTypeMin":"G03", "AccountTypeMax":"G05" },
 			{"AgentCodeIn":"10000000010002"},
 			{"AgentCodeIn":"10000000010090"}]'
-	    ,0,'','Y',''
-
+	    ,null ,0,'','Y'
 
 
 exec  [spq].[GetAgentAcctTypeGamblerOneGameRollingV4] 
 		N'[{"AgentCodeIn":"2100043860","RollDateTimeStartGreaterThan":"2019-02-10 00:31:01.6606020","RollDateTimeEnd":"2019-12-17 10:30","AccountTypeMin":"G02", "AccountTypeMax":"G06"},
 		{"AgentCodeIn":"10000000010090"},
 		{"AgentCodeIn":"9500031227"}]',
-	    null,0,'','Y',''
+	    null,0,'','Y'
 
-		exec  [spq].[GetAgentAcctTypeGamblerOneGameRollingV4] 
+exec  [spq].[GetAgentAcctTypeGamblerOneGameRollingV4] 
 	N'[{"AgentCodeIn":"3600020017","RollDateTimeStartGreaterThan":"2016-01-01 00:31:01.6606020",
 		"RollDateTimeEnd":"2019-12-17 10:30","AccountTypeMin":"G02", "AccountTypeMax":"G06"}]',
-	    '2016-01-30',10,'','Y',''
-
-		--8721153.2880
-		exec [test].[test_GetAgentAcctTypeGamblerOneGameRollingV4]
-		N'[{"AgentCodeIn":"3600020017","RollDateTimeStartGreaterThan":"2016-01-01 00:31:01.6606020",
-		"RollDateTimeEnd":"2019-12-17 10:30","AccountTypeMin":"G02", "AccountTypeMax":"G06"}]',
-	    '2016-01-30',10,'','Y',''
+	    '2016-01-30',10,'','Y'
 
 	
 */
@@ -269,7 +263,7 @@ BEGIN
 		;WITH cteAllRollTran AS
 			(
 				SELECT CASE WHEN ert.wShowType = 'BE' AND ttapb.AdmissionID IS NOT NULL THEN 'BEX' ELSE ert.wShowType END AS wShowType, 
-					wTranNo, wStatus, wTelbSessionID, wAgentCodeIn, wCurrCode, wOutDateTime, wProgramCentreRID
+				wTranNo, wStatus, wTelbSessionID, wAgentCodeIn, wCurrCode, wOutDateTime, wProgramCentreRID
 				FROM Rollsmary.dbo.eRollTran AS ert WITH (NOLOCK)
 				LEFT JOIN #sTelebetTranAPlayBEX_GetAgentAcctTypeGamblerOneGameRollingV4 ttapb
 					ON wTelbSessionID = ttapb.AdmissionID
@@ -338,8 +332,8 @@ BEGIN
 				0   , -- RankByAgent - bigint
 				srt.wTranNo  , -- TranNo - varchar(14)
 				null, -- WDate - date
-				0   , -- CompNo - int
-				''  , -- CageCodeIn - varchar(14)
+				ert.wCompNo   , -- CompNo - int OP#35598.P1 升級時記錄計算用到最新的場館
+				ert.wCageCodeIn  , -- CageCodeIn - varchar(14)
 				srt.wYearMth  , -- YearMth - varchar(6)
 				srt.wOutDateTime, -- OutDateTime - datetime2(7)
 				srt.wOutDateTime, 
@@ -349,6 +343,7 @@ BEGIN
 				N''  -- Rule_RollingUpAmtDesc - nvarchar(50)
 			FROM #sRollTranOneGame_ExcludeUsed_GetAgentAcctTypeGamblerOneGameRollingV4 AS srt
 				INNER JOIN #sGamblersList_GetAgentAcctTypeGamblerOneGameRollingV4  AS sg ON srt.wAgentCodeIn = sg.AgentCodeIn 
+				INNER JOIN Rollsmary.dbo.eRollTran AS ert ON srt.wTranNo = ert.wTranNo --OP#35598.P1 升級時記錄計算用到最新的場館
     
 		  ;WITH cteAgentRank  AS (
 			SELECT sg.RowIndex, RankByAgent = RANK() OVER (PARTITION BY sg.AgentCodeIn ORDER BY sg.OutDateTime, sg.TranNo )
@@ -358,6 +353,7 @@ BEGIN
 			 SET r.RankByAgent = cpr.RankByAgent
 			FROM #sCalRollingUp_GetAgentAcctTypeGamblerOneGameRollingV4 AS r
 			INNER JOIN cteAgentRank cpr ON r.RowIndex = cpr.RowIndex;
+
 
 		IF @pTestMode = 10
 		BEGIN
@@ -500,6 +496,12 @@ BEGIN
    BEGIN
 	  SELECT * FROM  #sAccTypeRule_GetAgentAcctTypeGamblerOneGameRollingV4 AS satrgaatgrv
    END
+
+   	IF @pTestMode = 22
+	BEGIN
+		SELECT 'UpdComp #sCalRollingUp_GetAgentAcctTypeGamblerOneGameRollingV4',* FROM #sCalRollingUp_GetAgentAcctTypeGamblerOneGameRollingV4;
+	END
+
 
    IF @pTestMode = 10
    BEGIN

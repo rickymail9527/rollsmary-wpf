@@ -273,7 +273,7 @@ namespace CRM.Booking.ViewModel {
             };
 
             var _rp = __repository.GetHotelRoom(_rt);
-            return _rp?.msg == "OK" && _rp.wLst?.Length > 0 ? _rp.wLst.ToList() : new List<GetHotelRoom_BookingResult>();
+            return _rp?.msg == "OK" && _rp.wLst?.Length > 0 ? _rp.wLst.Where(item => item.wStatus == 'A').ToList() : new List<GetHotelRoom_BookingResult>();
         }
 
         private async Task LoadRoomAllotmentDailyRecordData() {

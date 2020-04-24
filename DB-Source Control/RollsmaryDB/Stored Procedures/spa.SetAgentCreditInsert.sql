@@ -23,11 +23,13 @@ BEGIN
 	   @sAgentXml		XML,
 	   @sThisTableName	VARCHAR(50) = 'eCreditTran', -- For RowID
 	   @sBeginTranCount INT		  = 0,
-	   @sRecCount		INT		  = 0,
-	   @sRuningIndex	INT		  = 1,
 	   @sRowID		BIGINT	  = 0,
+	   @sCompNo					BIGINT,
+	   @sCreditAppRid				BIGINT,
+	   @sUpdBy						BIGINT,
 	   @sDocHandle		INT,
-	   @sRtnRowID		BIGINT	  = 0;
+	   @sLoopStart					INT,
+	   @sTotalCAUpdatedRecords		INT;
 
     DECLARE
 	   @sIouContractNo		   NVARCHAR(50) = '',
@@ -121,6 +123,9 @@ BEGIN
 			  wCreditPresetAmt	NUMERIC(18,4),
 			  wPokerCreditAmt	NUMERIC(18, 4),
 			  wPokerCreditAmtDiff	NUMERIC(18, 4),
+			  wPokerPropsCreditAmt numeric(18, 4),
+			  wPokerProsCreditAmtDiff numeric(18, 4),
+			  wPokerPropsUnlimit CHAR(1),
 			  wCreditAppRid BIGINT -- For update CreditApplication
 		   );
 
@@ -261,15 +266,51 @@ BEGIN
 		  --	@sAgentXml
 		  --END
 
-		  IF (SELECT COUNT(sdssctp.wCreditAppRid) FROM #sDataSetProcess sdssctp WHERE sdssctp.wCreditAppRid <> 0) > 0
-			BEGIN				
-				UPDATE ca SET ca.CreditTranRID = @rtnRowId
-				FROM #sDataSetProcess ds
-				INNER JOIN SUNERP.dbo.CreditApplication ca
-					ON ca.RowID = ds.wCreditAppRid
-				WHERE 
-					ds.wCreditAppRid IS NOT NULL
+		SELECT @sTotalCAUpdatedRecords = COUNT(1) FROM #sDataSetProcess
+		SET @sLoopStart = 1
+		WHILE (@sLoopStart <= @sTotalCAUpdatedRecords)
+		BEGIN
+			SELECT
+				@sRowID = RowID,
+				@sCompNo = wCompNo,
+				@sCreditAppRid = wCreditAppRid,
+				@sUpdBy = wUpdBy
+			FROM
+				#sDataSetProcess 
+			WHERE 
+				wCreditAppRid IS NOT NULL
+			AND
+				wCreditAppRid > 0
+			AND 
+				wRowNum = @sLoopStart
+
+			IF @sCreditAppRid > 0
+			BEGIN
+				IF @sRowID <= 0 OR @sRowID IS NULL
+					SET @sRowID = @rtnRowId
+				EXEC [SUNERP].[apiSet].[SUN_SetCreditApplication] @pCARowID = @sCreditAppRid,                       -- bigint
+					                                                @pCAExecutedBy = @sUpdBy,                  -- bigint
+					                                                @pCAAgentCodeIn = NULL,                -- varchar(14)
+					                                                @pCARecStatus = 'M',                  -- char(1)
+					                                                @pCACreditType = NULL,                 -- varchar(10)
+					                                                @pCAEffectiveDate = NULL,    -- date
+					                                                @pCACreditExpiryDate = NULL, -- date
+					                                                @pCAAppliedAmt = NULL,               -- numeric(18, 4)
+					                                                @pCACurrCode = NULL,                   -- varchar(20)
+					                                                @pCAAppliedReason = NULL,             -- nvarchar(max)
+					                                                @pCAExaminedReason = NULL,            -- nvarchar(max)
+					                                                @pActionType = 'U',                   -- char(1)
+					                                                @pIsExamined = 0,                 -- bit
+					                                                @pMainCompNo = @sCompNo,                    -- int
+																	@pCreditTranRID = @sRowID,			-- bigint
+					                                                @pTestMode = 0,                      -- int
+					                                                @pErrCode = @pErrCode OUTPUT,        -- int
+					                                                @pErrMsg = @pErrMsg OUTPUT           -- nvarchar(200)
+					
 			END
+			SET @sCreditAppRid = 0
+			SET @sLoopStart = @sLoopStart + 1
+		END
 
 		  FETCH NEXT FROM cur1
 		  INTO

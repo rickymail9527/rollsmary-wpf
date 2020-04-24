@@ -20,6 +20,9 @@ using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class DeptReqRoomLogViewModel : DeptRoomBase {
+        private string _logSortPropertyName;
+        private ListSortDirection _logSortDirection;
+
         private BackgroundWorker __bgWorker;
         private List<DeptRoomLogModel> __editDeptRoomLogHistory = new List<DeptRoomLogModel>();
 
@@ -106,7 +109,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         // 刪除Edit Record History（Edit時才會有History, New時沒有）
                         this.__editDeptRoomLogHistory.Remove(item => item.RowId == _deptRoomLog.RowId);
 
-                        this.LoadDeptReqRoomLogByRowId(_deptRoomLog, _rp.RowID);
+                        await this.LoadDeptReqRoomLogByRowId(_deptRoomLog, _rp.RowID);
+
+                        var _lst = this.SortReqRoomLog(this.DeptRoomLogLst);
+                        this.DeptRoomLogLst.Clear();
+                        this.DeptRoomLogLst.AddRange(_lst);
                     }
                 } else {
                     ShowMessage(DialogType.Error, _rp.msg);
@@ -206,7 +213,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         #endregion
 
         #region LOAD DATA
-        private async void LoadDeptReqRoomLogByRowId(DeptRoomLogModel deptRoomLog, long deptRoomLogRid) {
+        private async Task LoadDeptReqRoomLogByRowId(DeptRoomLogModel deptRoomLog, long deptRoomLogRid) {
             var _rp = default(GetDeptReqRoomLogByRowIdRp);
 
             try {
@@ -275,10 +282,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.DeptRoomLogLst.Clear();
 
             if (_rp?.msg == "OK") {
-                this.DeptRoomLogLst.AddRange(_rp.wLst?.Select(item => this.SetDeptRoomLogModel(item)).OrderByDescending(item => item.IsHighly).ThenByDescending(item => item.RemarkDate).ThenByDescending(item => item.RemarkTime));
+                var _lst = this.SortReqRoomLog(_rp.wLst?.Select(item => this.SetDeptRoomLogModel(item)));
+                this.DeptRoomLogLst.AddRange(_lst);
             } else {
-                if (_rp != null)
+                if (_rp != null) {
                     ShowMessage(DialogType.Error, _rp.msg);
+                }
             }
         }
 
@@ -334,10 +343,37 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 var propertyName = (string)param.GetType().GetProperty("PropertyName").GetValue(param);
                 var direction = (ListSortDirection)param.GetType().GetProperty("Direction").GetValue(param);
 
-                listView.Items.SortDescriptions.Clear();
-                listView.Items.SortDescriptions.Add(new SortDescription("IsHighly", ListSortDirection.Descending));
-                listView.Items.SortDescriptions.Add(new SortDescription(propertyName, direction));
+                this._logSortPropertyName = propertyName;
+                this._logSortDirection = direction;
+
+                var _lst = this.SortReqRoomLog(this.DeptRoomLogLst);
+                this.DeptRoomLogLst.Clear();
+                this.DeptRoomLogLst.AddRange(_lst);
             }
+        }
+
+        private DeptRoomLogModel[] SortReqRoomLog(IEnumerable<DeptRoomLogModel> lst) {
+            var _lst = lst?.OrderByDescending(item => item.IsHighly);
+
+            switch (this._logSortPropertyName) {
+                case "RemarkDate":
+                    _lst = this._logSortDirection == ListSortDirection.Ascending ? _lst.ThenBy(item => item.RemarkDate).ThenBy(item => item.RemarkTime) : _lst.ThenByDescending(item => item.RemarkDate).ThenByDescending(item => item.RemarkTime);
+                    break;
+                case "Remark":
+                    _lst = this._logSortDirection == ListSortDirection.Ascending ? _lst.ThenBy(item => item.Remark) : _lst.ThenByDescending(item => item.Remark);
+                    break;
+                case "UpdBy":
+                    _lst = this._logSortDirection == ListSortDirection.Ascending ? _lst.ThenBy(item => item.UpdBy) : _lst.ThenByDescending(item => item.UpdBy);
+                    break;
+                case "UpdDt":
+                    _lst = this._logSortDirection == ListSortDirection.Ascending ? _lst.ThenBy(item => item.UpdDt) : _lst.ThenByDescending(item => item.UpdDt);
+                    break;
+                default:
+                    _lst = _lst.ThenByDescending(item => item.RemarkDate).ThenByDescending(item => item.RemarkTime);
+                    break;
+            }
+
+            return _lst?.ToArray();
         }
         #endregion
 

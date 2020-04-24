@@ -13,6 +13,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "MARKERDTLV2_Y", Title = Lang.typeMarkerDtlV2_Core });
             __lst.Add(new Option() { Key = "MARKERDTLV2_F", Title = Lang.typeMarkerDtlV2_Core });
             __lst.Add(new Option() { Key = "PIT", Title = Lang.typePLACE_ROOT_Core });
+            __lst.Add(new Option() { Key = "AGENT_INSERT", Title = Lang.global_txtAgentTypeNew });
         }
 
         public static List<Option> Options { get { return __lst; } }

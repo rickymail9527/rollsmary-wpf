@@ -6,7 +6,7 @@ namespace RollsMary.Data.RequestModels.WebApi {
     public class GetForeignTranDtlInOutRt : BaseListRt {
 
         [DataMember]
-        public string pCustExtID { get; set; }
+        public string pRefNo { get; set; }
 
         [DataMember]
         public string pForeignTourNo { get; set; }

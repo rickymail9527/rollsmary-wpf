@@ -43,6 +43,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.txtSite}" DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtYearMth}" DisplayMemberBinding="{Binding wYearMth}" />
                         <GridViewColumn Header="{x:Static lang:Lang.txtNonDoubleIdentity}" >
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>

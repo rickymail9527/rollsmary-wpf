@@ -1,0 +1,10 @@
+﻿Table:
+IF NOT EXISTS(SELECT 1 FROM  dbo.mParam WHERE  wFunctionCd ='RAGENTACCTYPEGINTERNALCONDRPT'  AND wInternalRemark =N'週期')BEGIN
+INSERT INTO dbo.mParam
+( wFunctionCd,  wParamName, wLabelName,wParamType,wDesc, wSourceType, wSource,wInputValidation, wIsNull, wInternalRemark, wHasAllOption, wSort)
+VALUES (  'RAGENTACCTYPEGINTERNALCONDRPT', 'pYearMth={0}', 'wYearMth', 'UC_DATE', N'', NULL, NULL, NULL, 'N', N'週期', 'N', 3 )
+END
+
+
+SP:
+[spq].[GetRptAgentAccTypeGInternalCond]

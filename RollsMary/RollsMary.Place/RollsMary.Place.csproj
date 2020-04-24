@@ -160,6 +160,7 @@
     <Compile Include="Service\PlaceRepository.cs" />
     <Compile Include="Service\IPlaceRepository.cs" />
     <Compile Include="ViewModel\CefTableFollowManagementViewModel.cs" />
+    <Compile Include="ViewModel\FoodCategorySettingCefViewModel.cs" />
     <Compile Include="ViewModel\PitSupportCefViewModel.cs" />
     <Compile Include="ViewModel\PitCefViewModel.cs" />
     <Compile Include="ViewModel\CefPitRegisterViewModel.cs" />
@@ -196,6 +197,9 @@
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\CefTableFollowManagementView.xaml.cs">
       <DependentUpon>CefTableFollowManagementView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\FoodCategorySettingCefView.xaml.cs">
+      <DependentUpon>FoodCategorySettingCefView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PitSupportCefView.xaml.cs">
       <DependentUpon>PitSupportCefView.xaml</DependentUpon>
@@ -764,6 +768,10 @@
   </ItemGroup>
   <ItemGroup>
     <Page Include="View\CefTableFollowManagementView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\FoodCategorySettingCefView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
