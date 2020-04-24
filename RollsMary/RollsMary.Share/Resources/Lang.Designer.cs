@@ -1087,6 +1087,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示生日日期.
+        /// </summary>
+        public static string action_SHOWBIRTHDATE_type {
+            get {
+                return ResourceManager.GetString("action_SHOWBIRTHDATE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示日曆.
         /// </summary>
         public static string action_SHOWCALENDAR_type {
@@ -1105,6 +1114,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示卡號.
+        /// </summary>
+        public static string action_SHOWCARDCODE_type {
+            get {
+                return ResourceManager.GetString("action_SHOWCARDCODE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示國家碼.
+        /// </summary>
+        public static string action_SHOWCOUNTRYCODE_type {
+            get {
+                return ResourceManager.GetString("action_SHOWCOUNTRYCODE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 訂房記錄.
         /// </summary>
         public static string action_SHOWDEPTROOMLOG_type {
@@ -1119,6 +1146,42 @@ namespace RollsMary.Share.Resources {
         public static string action_SHOWEEKCALENDAR_type {
             get {
                 return ResourceManager.GetString("action_SHOWEEKCALENDAR_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示持卡人姓名.
+        /// </summary>
+        public static string action_SHOWHOLDERCNAME_type {
+            get {
+                return ResourceManager.GetString("action_SHOWHOLDERCNAME_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示證件號碼.
+        /// </summary>
+        public static string action_SHOWIDNO_type {
+            get {
+                return ResourceManager.GetString("action_SHOWIDNO_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示會員卡證件號碼.
+        /// </summary>
+        public static string action_SHOWMEMBERIDNO_type {
+            get {
+                return ResourceManager.GetString("action_SHOWMEMBERIDNO_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示會員卡電話號碼.
+        /// </summary>
+        public static string action_SHOWMEMBERTELNO_type {
+            get {
+                return ResourceManager.GetString("action_SHOWMEMBERTELNO_type", resourceCulture);
             }
         }
         
@@ -1146,6 +1209,15 @@ namespace RollsMary.Share.Resources {
         public static string action_SHOWTEL_type {
             get {
                 return ResourceManager.GetString("action_SHOWTEL_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示電話號碼.
+        /// </summary>
+        public static string action_SHOWTELNO_type {
+            get {
+                return ResourceManager.GetString("action_SHOWTELNO_type", resourceCulture);
             }
         }
         
@@ -40380,6 +40452,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 車務授權.
+        /// </summary>
+        public static string txtLimoAuth {
+            get {
+                return ResourceManager.GetString("txtLimoAuth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 線組.
         /// </summary>
         public static string txtLineGrp {
@@ -76074,6 +76155,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 會員卡.
+        /// </summary>
+        public static string typeMEMBERCARD_Core {
+            get {
+                return ResourceManager.GetString("typeMEMBERCARD_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 會計什項記錄.
         /// </summary>
         public static string typeMISCDTL_Core {
@@ -81956,6 +82046,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_REMITTANCE_EXCHANGE_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_REMITTANCE_EXCHANGE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 匯款戶口管理.
+        /// </summary>
+        public static string typeSUNERP_REMITTANCE_LOOKUP_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REMITTANCE_LOOKUP_Core", resourceCulture);
             }
         }
         

@@ -302,6 +302,7 @@ namespace RollsMary.Agent.ViewModel {
             EditMDAgentCommand = new RelayCommand(OnEditMDAgent);
             EditAgentSMSTypeCommand = new RelayCommand(EditAgentSMSType);
             ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
+            ShowMemberIDTelNoCommand = new RelayCommand<object>((param) => OnShowMemberIDTelNoCommand(param));
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
             Messenger.Default.Register<MessengerAction>(this, OnReladData);
@@ -371,6 +372,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand EditMDAgentCommand { get; private set; }
 
         public RelayCommand EditAgentSMSTypeCommand { get; private set; }
+
+        public RelayCommand<object> ShowMemberIDTelNoCommand { get; private set; }
 
         private ICommand __RemarkHisListCommand;
 
@@ -3090,6 +3093,10 @@ namespace RollsMary.Agent.ViewModel {
 
                 //AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst.Where(p => p.wStatus == 'A'));
                 AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst);//wStatus == 'A'已經放到sp裡面
+                foreach (var info in AgentCardInfoDataList) {
+                    info.IsIDNoEnabled = true;
+                    info.IsTelNoEnabled = true;
+                }
                 _AgentCard_UcPagerVM.RecordCount = AgentCardInfoDataList.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
             } finally {
                 IsMemberCardBusy = false;
@@ -4812,7 +4819,6 @@ namespace RollsMary.Agent.ViewModel {
                 case "CREDITCONTROL":
                 case "LASTESTWINLOSS":
                 case "POKERLASTESTWINLOSS":
-                case "MEMBERCARD":
                 case "ROLLINGAMT":
                 case "AGENTDOC":
                 case "AGENTRELATEDDOC":
@@ -4823,6 +4829,24 @@ namespace RollsMary.Agent.ViewModel {
                     __Authorized = Authorized;
 
                     Show_Detail(pFunctionCd);
+
+                    break;
+
+                case "MEMBERCARD":
+                    if (pActionType == "SHOWMEMBERIDNO" && pParam.bType == "ShowMemberIDNo") {
+                        var selectedRecord = (GetAgentCardInfoResult)pParam.bData;
+                        selectedRecord.IsIDNoEnabled = false;
+                        selectedRecord.wShowIDNo = selectedRecord.wIdNo;
+                    } else if (pActionType == "SHOWMEMBERTELNO" && pParam.bType == "ShowMemberTelNo") {
+                        var selectedRecord = (GetAgentCardInfoResult)pParam.bData;
+                        selectedRecord.IsTelNoEnabled = false;
+                        selectedRecord.wShowTelNo = selectedRecord.wTelNo;
+                    } else {
+                        __Authorized = Authorized;
+
+                        Show_Detail(pFunctionCd);
+                    }
+
                     break;
                 case "AGENT_SUMMARY":
 
@@ -4875,9 +4899,9 @@ namespace RollsMary.Agent.ViewModel {
                             }
                         }
 
-
-
                     break;
+
+
                 case "AGENTDTL":
                     if (base.BaseIsTelB) {
                         CreatePage(typeof(AgentDtlV2View).Module.Name, typeof(AgentDtlV2View).FullName, "AGENTDTL", pParam, pParam.bActionType);
@@ -5052,6 +5076,30 @@ namespace RollsMary.Agent.ViewModel {
                     }
                 }
             }
+        }
+
+        private void OnShowMemberIDTelNoCommand(object pValue) {
+            string _pShowField = (pValue as object[])[0].ToString();
+            string _pValue = (pValue as object[]).Count() > 1 ? (pValue as object[])[1].ToString() : "";
+            object _pRecord = (pValue as object[]).Count() > 2 ? (pValue as object[])[2] : null;
+            GetAgentCardInfoResult GetAgentCardInfoResult = new GetAgentCardInfoResult();
+
+            switch (_pShowField) {
+                case "ShowMemberIDNo":
+                    SearchStr = "會員卡 - 證件號碼";
+                    GetAgentCardInfoResult = _pRecord as GetAgentCardInfoResult;
+                    Check_ActionCodeProcess("SHOWMEMBERIDNO", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bData = GetAgentCardInfoResult, bType = "ShowMemberIDNo" }, "MEMBERCARD", null);
+                    SearchStr = "";
+                    break;
+
+                case "ShowMemberTelNo":
+                    SearchStr = "會員卡 - 電話號碼";
+                    GetAgentCardInfoResult = _pRecord as GetAgentCardInfoResult;
+                    Check_ActionCodeProcess("SHOWMEMBERTELNO", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bData = GetAgentCardInfoResult, bType = "ShowMemberTelNo" }, "MEMBERCARD", null);
+                    SearchStr = "";
+                    break;
+            }
+
         }
 
         #endregion private functions

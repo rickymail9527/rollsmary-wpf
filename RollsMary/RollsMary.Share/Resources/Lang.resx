@@ -33392,6 +33392,33 @@
   <data name="msgProgramIDError" xml:space="preserve">
     <value>Program ID輸入不正確，請重新填寫</value>
   </data>
+    <data name="action_SHOWMEMBERIDNO_type" xml:space="preserve">
+    <value>顯示會員卡證件號碼</value>
+  </data>
+	<data name="action_SHOWMEMBERTELNO_type" xml:space="preserve">
+    <value>顯示會員卡電話號碼</value>
+  </data>
+	<data name="action_SHOWIDNO_type" xml:space="preserve">
+    <value>顯示證件號碼</value>
+  </data>
+	<data name="action_SHOWTELNO_type" xml:space="preserve">
+    <value>顯示電話號碼</value>
+  </data>
+	<data name="action_SHOWHOLDERCNAME_type" xml:space="preserve">
+    <value>顯示持卡人姓名</value>
+  </data>
+	<data name="action_SHOWBIRTHDATE_type" xml:space="preserve">
+    <value>顯示生日日期</value>
+  </data>
+	<data name="action_SHOWCOUNTRYCODE_type" xml:space="preserve">
+    <value>顯示國家碼</value>
+  </data>
+	<data name="action_SHOWCARDCODE_type" xml:space="preserve">
+    <value>顯示卡號</value>
+  </data>
+	<data name="typeSUNERP_REMITTANCE_LOOKUP_Core" xml:space="preserve">
+    <value>匯款戶口管理</value>
+  </data>
   <data name="txtAA77770FreezeAmt" xml:space="preserve">
     <value>AA77770凍結</value>
   </data>
@@ -33709,5 +33736,11 @@
   </data>
   <data name="txtPJ_HOLDWarning" xml:space="preserve">
     <value>注意:司警凍結不能生成利息</value>
+  </data>
+  <data name="txtLimoAuth" xml:space="preserve">
+    <value>車務授權</value>
+  </data>
+	<data name="typeMEMBERCARD_Core" xml:space="preserve">
+    <value>會員卡</value>
   </data>
 </root>

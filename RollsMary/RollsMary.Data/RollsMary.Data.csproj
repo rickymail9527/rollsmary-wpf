@@ -502,6 +502,8 @@
     <Compile Include="Extend\Accounting\GetGlVouImageListResult.cs" />
     <Compile Include="Extend\Accounting\GetGlVou_ByRowIDResult.cs" />
     <Compile Include="Extend\Accounting\GetVouDtlResult.cs" />
+    <Compile Include="Extend\Agent\GetAgentCardInfo_MDDResult.cs" />
+    <Compile Include="Extend\Agent\GetAgentCardInfoResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentListResult.cs" />
     <Compile Include="Extend\Base\GetAgentCardResult.cs" />
