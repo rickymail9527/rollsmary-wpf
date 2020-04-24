@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-ALTER PROCEDURE [spq].[GetBlackListInfoByMatchKeyV2](
+CREATE  PROCEDURE [spq].[GetBlackListInfoByMatchKeyV2](
 /*
   版面: 綜合理財/ 綜合借貸/查數易/存卡 時選戶口或查看單據,Check黑名單
   OP#37040: [Cage] 黑名單提示優化  
@@ -226,15 +226,18 @@ BEGIN
 					CustFromDB = @sCustFromDB,
 					CustomerRID = 	@sCustomerRID,
 					BlackListRID = bl.RowID,
-					IsMatchName =  CASE WHEN  (ISNULL(@sName,'') <> '' AND @sName IN(bl.BlackListName, bl.BlackListTransliterate)) THEN 'Y' ELSE 'N' END,
-					IsMatchIDNo = CASE WHEN  (EXISTS(SELECT 1 FROM #sIDNoList) AND bl.IDNo IN(SELECT IDNo FROM #sIDNoList)) THEN 'Y' ELSE 'N' END,
-					IsMatchBirthDate = CASE WHEN (@sBirthDate IS NOT NULL AND bl.BirthDate IS NOT NULL AND @sBirthDate = bl.BirthDate) THEN 'Y' ELSE 'N' END,		      
+					IsMatchName =  CASE WHEN (ISNULL(mc2.wCustCName,'') <> '' AND mc2.wCustCName IN(bl.BlackListName, bl.BlackListTransliterate)) THEN 'Y' ELSE 'N' END,
+					IsMatchIDNo = CASE WHEN  (mc.wIDNo = bl.IDNo) THEN 'Y' ELSE 'N' END,
+					IsMatchBirthDate = CASE WHEN (IIF(mc.RowID IS NULL,mc2.wBirthDate, mc.wBirthDate) IS NOT NULL AND bl.BirthDate IS NOT NULL AND IIF(mc.RowID IS NULL,mc2.wBirthDate, mc.wBirthDate) = bl.BirthDate) THEN 'Y' ELSE 'N' END,		      
 					bl.BlackListName, bl.BlackListTransliterate, bl.Nationality, bl.BirthDate, bl.IDTypeName,  bl.IDNo, bl.BlackListType, bl.BlackListCompNo,
 					bl.ProhibitEndDate,ISNULL(mc.wCustCName,mc2.wCustCName) AS CheckName,bl.Remark 
 			FROM dbo.BlackList bl 
 			LEFT JOIN RollsMary.dbo.mCustomer mc ON mc.wAgentCodeIn = @sAgentCodeIn AND mc.wStatus = 'A' AND bl.IDNo <> '' AND mc.wCustCName IS NOT NULL AND bl.IDNo = mc.wIDNo
 			LEFT JOIN RollsMary.dbo.mCustomer mc2 ON mc2.wAgentCodeIn = @sAgentCodeIn AND mc2.wStatus = 'A' AND mc2.wCustCName IS NOT NULL AND (bl.BlackListName = mc2.wCustCName OR bl.BlackListTransliterate = mc2.wCustCName)
 			WHERE bl.RecStatus = 'A' AND bl.ProhibitEndDate >= @sNow AND (mc.RowID IS NOT NULL OR mc2.RowID IS NOT NULL)
+			  AND (bl.BlackListType <> 'COMP' 
+					 OR (ISNULL(@pCompNo, 0) <> 0 AND bl.BlackListType = 'COMP' AND  bl.BlackListCompNo = @pCompNo)
+				  )
 		  )
 		  INSERT INTO #sRtnTable(CompNo, LogType, AgentCodeIn, CustFromDB, CustomerRID, BlackListRID, LogCondition, IsMatchName, IsMatchIDNo, IsMatchBirthDate, 
 				BlackListName, BlackListTransliterate, Nationality, BirthDate, IDTypeName, IDNo, BlackListType, BlackListCompNo, BlackListCompName, PhotoData, PhotoUUID, ProhibitEndDate, CheckName, Remark)
