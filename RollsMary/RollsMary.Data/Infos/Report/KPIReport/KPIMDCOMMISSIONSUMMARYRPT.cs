@@ -17,9 +17,11 @@ namespace RollsMary.Data.Infos.Report {
         public byte[] ExportExcelReport() {
             string pAgentCodeIn = "";
             string pYearMth = "";
+            string pIncludeProgramRolling = "N";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+            if (__valCollect["pIncludeProgramRolling"] is string) pIncludeProgramRolling = __valCollect["pIncludeProgramRolling"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\KPIRptCommissionSummary.xlsx";
 
@@ -28,7 +30,7 @@ namespace RollsMary.Data.Infos.Report {
 
             try {
                 List<SetProcessMDKPICommResult> _Data = new List<SetProcessMDKPICommResult>();
-                _Data = _info.SetProcessMDKPIComm(pYearMth, "KPIMDCOMMISSIONSUMMARYRPT");
+                _Data = _info.SetProcessMDKPIComm(pYearMth, "KPIMDCOMMISSIONSUMMARYRPT", pIncludeProgramRolling);
 
                 int _excelSheet = 0;
 

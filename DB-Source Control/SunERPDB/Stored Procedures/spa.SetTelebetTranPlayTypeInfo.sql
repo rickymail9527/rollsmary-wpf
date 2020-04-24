@@ -1,0 +1,147 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROC [spa].[SetTelebetTranPlayTypeInfo]
+(
+	/*
+	 DECLARE   @pErrCode INT = 0 ,
+      @pErrMsg NVARCHAR(200);
+	 exec  [spa].[SetTelebetTranPlayTypeInfo] 
+	 N'<DataSet><Record RowID="1" AdmissionID="10010010" PlayType="BPLAY" RefNo="1002230" RecordState="I" /></DataSet>'
+	 ,10,0,'','Y', @pErrCode OUTPUT, @pErrMsg OUTPUT
+     SELECT @pErrCode, @pErrMsg
+	*/
+      @pXML XML ,      
+	  @pMainCompNo INT ,
+	  @pTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
+	  @pNonceToken VARCHAR(64) ,
+	  @pReturnResultSet CHAR(1) = 'N',
+      @pErrCode INT = 0 OUTPUT ,
+      @pErrMsg NVARCHAR(200) OUTPUT
+)
+AS
+  BEGIN
+        SET NOCOUNT ON;
+        SET XACT_ABORT ON;
+        SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+		----------result set-----------
+		--DECLARE @sResultSet TABLE (
+		--  RowID  BIGINT
+		--)     
+		--SELECT * FROM @sResultSet; RETURN
+		---------end result set--------
+
+		 DECLARE  @sThisTableName	VARCHAR(50) = 'TelebetTranPlayTypeInfo', -- For RowID
+            @sBeginTranCount	INT = 0 ,
+            @sDocHandle			INT,
+            @sRecCount			INT = 0,
+			@sRowID				BIGINT = 0,
+			@sNow				DATETIME2 = dbo.fnUTC8Now();
+        
+        SET @sBeginTranCount = @@trancount;
+        SELECT  @pErrCode = 0 ,
+                @pErrMsg = '';
+    
+		DECLARE @vDataSet_TemDataForSet TABLE(
+			wRowNum  BIGINT IDENTITY(1, 1) PRIMARY KEY,
+			RowID BIGINT, AdmissionID BIGINT, PlayType VARCHAR(15), RefNo VARCHAR(30), 
+			RecordState VARCHAR(1)
+		)
+        
+		INSERT INTO @vDataSet_TemDataForSet(
+			RowID, AdmissionID, PlayType, RefNo,
+			RecordState 
+		)
+	    SELECT RowID	 = T.tmp.value('@RowID', 'BIGINT'), AdmissionID	 = T.tmp.value('@AdmissionID', 'BIGINT'), PlayType	 = T.tmp.value('@PlayType', 'VARCHAR(15)'), RefNo	 = T.tmp.value('@RefNo', 'VARCHAR(30)'),
+			RecordState  = T.tmp.value('@RecordState',	'VARCHAR(1)')
+	    FROM @pXML.nodes('/DataSet/Record') T (tmp)
+		        
+        BEGIN TRY	                
+            IF @sBeginTranCount = 0
+                BEGIN
+                    BEGIN TRAN;
+                END;
+        		
+            IF EXISTS ( SELECT  1
+                        FROM    @vDataSet_TemDataForSet
+						WHERE   RecordState = 'I' )
+                BEGIN
+					SELECT @sRecCount = COUNT(*) FROM @vDataSet_TemDataForSet WHERE RecordState = 'I'
+					EXEC spa.GetRowID_Mut @pMainCompNo, @sThisTableName, @sRecCount, @sRowID OUTPUT
+					SET @sRowID = @sRowID - @sRecCount
+
+					UPDATE @vDataSet_TemDataForSet SET RowID = wRowNum + @sRowID WHERE RecordState = 'I' ;
+
+					INSERT  INTO [dbo].[TelebetTranPlayTypeInfo]
+					(RowID, AdmissionID, PlayType, RefNo)
+					SELECT  RowID, AdmissionID, PlayType, RefNo
+					FROM @vDataSet_TemDataForSet
+					WHERE RecordState = 'I' 
+                END;
+			
+            IF EXISTS ( SELECT  1
+                        FROM    @vDataSet_TemDataForSet
+						WHERE RecordState = 'U' )
+                BEGIN
+                    UPDATE oth_t SET AdmissionID = tmp.AdmissionID, PlayType = tmp.PlayType, RefNo = tmp.RefNo 
+					FROM [dbo].[TelebetTranPlayTypeInfo] oth_t INNER JOIN @vDataSet_TemDataForSet tmp ON oth_t.RowID = tmp.RowID					
+                    WHERE tmp.RecordState = 'U';
+                END;
+
+		--      IF EXISTS ( SELECT  1 FROM #sDataSet_TemDataForSet WHERE RecordState = 'D' )
+		--        BEGIN			
+		--   		UPDATE [dbo].[TelebetTranPlayTypeInfo] SET wStatus = 'T' WHERE RowID IN (SELECT RowID FROM  #sDataSet_TemDataForSet WHERE RecordState = 'D');
+		--      END
+	
+			-- Return RowID affected
+			IF (@pReturnResultSet = 'Y')
+		    BEGIN
+				SELECT
+	        		RowID
+				FROM
+	        		@vDataSet_TemDataForSet
+	        END
+
+	        IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
+	        	IF @pTestMode = 1
+					ROLLBACK;
+				ELSE
+					COMMIT;
+	        END
+			
+	    END TRY
+	    BEGIN CATCH
+			DECLARE @sErrorNum INT ,
+                @sCatchErrorMessage NVARCHAR(4000) ,
+                @xstate INT ,
+                @sProcedureName VARCHAR(100) ,
+                @sRtnCodeLog INT ,
+                @sErrMessageLog NVARCHAR(4000);
+        
+            SET  @sErrorNum = ERROR_NUMBER();
+            SET	 @sCatchErrorMessage = ERROR_MESSAGE();
+			SET	 @xstate = XACT_STATE();
+            SET  @sProcedureName = OBJECT_NAME(@@PROCID);
+		
+            IF ISNULL(@pErrCode, 0) = 0
+                BEGIN
+                    SET @pErrCode = 999;
+                END;
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
+                                  @sCatchErrorMessage);
+		
+            IF @sBeginTranCount = 0
+                BEGIN
+                    IF @xstate <> 0
+                        ROLLBACK;
+		
+                    -- Write Log
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+                END;
+            ELSE
+                THROW;
+	    END CATCH
+END
+GO

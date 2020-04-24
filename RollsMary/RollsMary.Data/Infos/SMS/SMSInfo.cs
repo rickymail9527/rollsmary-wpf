@@ -3372,16 +3372,16 @@ namespace RollsMary.Data.Infos.SMS {
                                         //    AgentFollowLst = _SMSAgentFollow; // _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID).ToList();
                                         //    TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();
                                         //} else {
-                                            //OP#11497
-                                            if (_MDStaffFollowSMSLst.Contains(pRt.pSMSType.ToString()))
+                                        //OP#11497
+                                        if (_MDStaffFollowSMSLst.Contains(pRt.pSMSType.ToString()))
                                             _SMSAgentFollowTel = _dc.GetSMSAgentFollowTel(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
-                                            else if (pRt.pSMSType.ToString() == SMSTemplateType.SMS_FIRST_ROLL_FOLLOW.ToString())
+                                        else if (pRt.pSMSType.ToString() == SMSTemplateType.SMS_FIRST_ROLL_FOLLOW.ToString())
                                             _SMSAgentFollowTel = _dc.GetSMSAgentFollowTel(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "N").ToList();
-                                            else
+                                        else
                                             _SMSAgentFollowTel = _dc.GetSMSAgentFollowTel(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "", "N").ToList();
 
-                                            AgentFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "AD").ToList();
-                                            TeamFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "GROUP").ToList();
+                                        AgentFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "AD").ToList();
+                                        TeamFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "GROUP").ToList();
                                         //}
 
                                         if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString())) {
@@ -4051,7 +4051,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             //}
                                             //#endregion
 
-                                            AgentFollowLst = _SMSAgentFollowTel.Where(s=>s.wIDType == "AD").ToList();
+                                            AgentFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "AD").ToList();
                                             TeamFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "GROUP").ToList();
 
                                             if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString())) {
@@ -4842,27 +4842,27 @@ namespace RollsMary.Data.Infos.SMS {
             }
             #endregion
             //OP#25436 以下10 Team 的所有SMS 都係Gen多一條去   "id": "=bw5PE", "name": "D-Team 入場總大群"
-            string[] _DTeamLst = { "=bw5Sx", "=bw5RX", "=bw5Sa", "=bw5Sb", "=bw5Sc", "=bw5RV", "=bw5RW", "=bw5RY", "=bw5RZ", "=bw5RG" };
+            //string[] _DTeamLst = { "=bw5Sx", "=bw5RX", "=bw5Sa", "=bw5Sb", "=bw5Sc", "=bw5RV", "=bw5RW", "=bw5RY", "=bw5RZ", "=bw5RG" };
 
             if (!pPreviewMode) {
-                bool isDTeam = false;
-                foreach (eSMSTelDtl _telRecord in smsTelDtl) {
-                    if (_DTeamLst.Contains(_telRecord.wTelNo)) {
-                        isDTeam = true;
-                    }
-                }
-                if (isDTeam) {
-                    smsTelDtl.Add(new eSMSTelDtl {
-                        wLang = __Lang.HKG,
-                        wTelNo = "=bw5PE",
-                        wSMSGrp = "",
-                        wIsIntApp = 'N',
-                        wIsSunPeople = 'A',
-                        wIsUOApp = 'N',
-                        wIsUOSMS = 'N',
-                        wIsSunPeopleID = 'N'
-                    });
-                }
+                //bool isDTeam = false;
+                //foreach (eSMSTelDtl _telRecord in smsTelDtl) {
+                //    if (_DTeamLst.Contains(_telRecord.wTelNo)) {
+                //        isDTeam = true;
+                //    }
+                //}
+                //if (isDTeam) {
+                //    smsTelDtl.Add(new eSMSTelDtl {
+                //        wLang = __Lang.HKG,
+                //        wTelNo = "=bw5PE",
+                //        wSMSGrp = "",
+                //        wIsIntApp = 'N',
+                //        wIsSunPeople = 'A',
+                //        wIsUOApp = 'N',
+                //        wIsUOSMS = 'N',
+                //        wIsSunPeopleID = 'N'
+                //    });
+                //}
 
                 foreach (eSMSTelDtl _telRecord in smsTelDtl.OrderBy(q => q.wTelNo)) {
                     if (!string.IsNullOrEmpty(_telStr))
@@ -5508,8 +5508,10 @@ namespace RollsMary.Data.Infos.SMS {
 
                                         // 起飛時間
                                         if (_smsAirTicketDataSet.wTakeOffDateTime == DateTime.MinValue) {
-                                            _smsTripInfo += "\r\n<wtxtDepartDt>" + "未有確定使用日期";
-                                        } else { _smsTripInfo += "\r\n<wtxtDepartDt>" + _smsAirTicketDataSet.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm"); }
+                                            _smsTripInfo += "\r\n<wtxtDepartDt>" + "<wtxtNotConfirmDate>";
+                                        } else {
+                                            _smsTripInfo += "\r\n<wtxtDepartDt>" + _smsAirTicketDataSet.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm");
+                                        }
 
                                         if (_lookup.Where(q => q.wType == "AIR_CLASS" && q.wCode == _smsAirTicketDataSet.wClassCd).Any())
                                             _smsAirClassName = _lookup.Where(q => q.wType == "AIR_CLASS" && q.wCode == _smsAirTicketDataSet.wClassCd).FirstOrDefault().wTitle;
@@ -5532,8 +5534,12 @@ namespace RollsMary.Data.Infos.SMS {
                                         // x 張
                                         _smsTripInfo += _noOfClient.ToString() + "<wtxtQuantity>";
 
+                                        // 航班資料
+                                        var _flightInfo = string.Join("<wtxtComma>", new[] { _smsAirTicketDataSet.wDepartFlightNo, _smsAirlineName, _smsAirTicketDataSet.wDepartureTerminal }.Where(item => !string.IsNullOrWhiteSpace(item)));
+                                        _smsTripInfo += string.IsNullOrWhiteSpace(_flightInfo) ? string.Empty : "\r\n<wtxtFlightInfo>" + _flightInfo;
+
                                         // 航班編號
-                                        _smsTripInfo += "\r\n<wtxtFlightNo>" + _smsAirTicketDataSet.wDepartFlightNo;
+                                        //_smsTripInfo += "\r\n<wtxtFlightNo>" + _smsAirTicketDataSet.wDepartFlightNo;
 
                                         /*
                                         if (!string.IsNullOrEmpty(_smsAirTicketDataSet.wDepartureTerminal)) {
@@ -5542,7 +5548,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         }*/
 
                                         // 航空公司
-                                        _smsTripInfo += "\r\n<wtxtAirlineName>" + _smsAirlineName;
+                                        //_smsTripInfo += "\r\n<wtxtAirlineName>" + _smsAirlineName;
 
 
                                         /*
@@ -5602,7 +5608,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                                         // 去程起飛時間
                                         if (_OutboundFlight.wTakeOffDateTime == DateTime.MinValue) {
-                                            _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + "未有確定使用日期";
+                                            _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + "<wtxtNotConfirmDate>";
                                         } else {
                                             _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + _OutboundFlight.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm");
                                         }
@@ -5614,8 +5620,12 @@ namespace RollsMary.Data.Infos.SMS {
                                         // x 張
                                         _smsTripInfo += _noOfClient.ToString() + "<wtxtQuantity>";
 
+                                        // 航班資料
+                                        var _flightInfo = string.Join("<wtxtComma>", new[] { _OutboundFlight.wDepartFlightNo, _smsOutboundAirlineName, _OutboundFlight.wDepartureTerminal }.Where(item => !string.IsNullOrWhiteSpace(item)));
+                                        _smsTripInfo += string.IsNullOrWhiteSpace(_flightInfo) ? string.Empty : "\r\n<wtxtFlightInfo>" + _flightInfo;
+
                                         // 航班編號
-                                        _smsTripInfo += "\r\n<wtxtFlightNo>" + _OutboundFlight.wDepartFlightNo;
+                                        // _smsTripInfo += "\r\n<wtxtFlightNo>" + _OutboundFlight.wDepartFlightNo;
 
 
                                         /*
@@ -5624,15 +5634,15 @@ namespace RollsMary.Data.Infos.SMS {
                                         }*/
 
                                         // 航空公司                                        
-                                        if (string.IsNullOrEmpty(_smsOutboundAirlineName)) {
-                                            _smsTripInfo += "\r\n<wtxtAirlineName>";
-                                        } else if (_smsOutboundAirlineName != _smsReturnAirlineName && !string.IsNullOrEmpty(_smsOutboundAirlineName)) {
-                                            _smsTripInfo += "\r\n<wtxtAirlineName>" + _smsOutboundAirlineName;
-                                        }
+                                        //if (string.IsNullOrEmpty(_smsOutboundAirlineName)) {
+                                        //    _smsTripInfo += "\r\n<wtxtAirlineName>";
+                                        //} else if (_smsOutboundAirlineName != _smsReturnAirlineName && !string.IsNullOrEmpty(_smsOutboundAirlineName)) {
+                                        //    _smsTripInfo += "\r\n<wtxtAirlineName>" + _smsOutboundAirlineName;
+                                        //}
 
                                         // 回程起飛時間
                                         if (_ReturnFlight.wTakeOffDateTime == DateTime.MinValue) {
-                                            _smsTripInfo += "\r\n<wtxtReturnFlightDt>" + "未有確定使用日期";
+                                            _smsTripInfo += "\r\n<wtxtReturnFlightDt>" + "<wtxtNotConfirmDate>";
                                         } else {
                                             _smsTripInfo += "\r\n<wtxtReturnFlightDt>" + _ReturnFlight.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm");
                                         }
@@ -5644,15 +5654,19 @@ namespace RollsMary.Data.Infos.SMS {
                                         // x 張
                                         _smsTripInfo += _noOfClient.ToString() + "<wtxtQuantity>";
 
+                                        // 航班資料
+                                        _flightInfo = string.Join("<wtxtComma>", new[] { _ReturnFlight.wDepartFlightNo, _smsReturnAirlineName, _ReturnFlight.wDepartureTerminal }.Where(item => !string.IsNullOrWhiteSpace(item)));
+                                        _smsTripInfo += string.IsNullOrWhiteSpace(_flightInfo) ? string.Empty : "\r\n<wtxtFlightInfo>" + _flightInfo;
+
                                         // 航班編號
-                                        _smsTripInfo += "\r\n<wtxtFlightNo>" + _ReturnFlight.wDepartFlightNo;
+                                        // _smsTripInfo += "\r\n<wtxtFlightNo>" + _ReturnFlight.wDepartFlightNo;
 
                                         /*if (!string.IsNullOrEmpty(_ReturnFlight.wDepartureTerminal)) {
                                             _smsTripInfo += "<wtxtTerminalName>" + _ReturnFlight.wDepartureTerminal + "<wtxtComma>";
                                         }*/
 
                                         // 航空公司                                        
-                                        _smsTripInfo += "\r\n<wtxtAirlineName>" + _smsReturnAirlineName;
+                                        // _smsTripInfo += "\r\n<wtxtAirlineName>" + _smsReturnAirlineName;
 
                                         // 票號
                                         /*if (!string.IsNullOrEmpty(_OutboundFlight.wPNRNo)) {
@@ -5706,7 +5720,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                                             //_smsTripInfo += "<wtxtAirTicket>" + resultDtl.wQuantity.ToString() + "<wtxtQuantity>";
                                             if (resultDtl.wTakeOffDateTime == DateTime.MinValue) {
-                                                _smsTripInfo += "\r\n<wtxtDepartDt>" + "未有確定使用日期";
+                                                _smsTripInfo += "\r\n<wtxtDepartDt>" + "<wtxtNotConfirmDate>";
                                             } else {
                                                 _smsTripInfo += "\r\n<wtxtDepartDt>" + resultDtl.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm");
                                             }
@@ -5714,13 +5728,17 @@ namespace RollsMary.Data.Infos.SMS {
                                             // 艙等 + x 張
                                             _smsTripInfo += "\r\n<wtxtSeatClass>" + _smsAirClassName + resultDtl.wQuantity.ToString() + "<wtxtQuantity>";
 
+                                            // 航班資料
+                                            var _flightInfo = string.Join("<wtxtComma>", new[] { resultDtl.wDepartFlightNo, _smsAirlineName, resultDtl.wDepartureTerminal }.Where(item => !string.IsNullOrWhiteSpace(item)));
+                                            _smsTripInfo += string.IsNullOrWhiteSpace(_flightInfo) ? string.Empty : "\r\n<wtxtFlightInfo>" + _flightInfo;
+
                                             // 航班編號
-                                            _smsTripInfo += "\r\n<wtxtFlightNo>" + resultDtl.wDepartFlightNo;
+                                            // _smsTripInfo += "\r\n<wtxtFlightNo>" + resultDtl.wDepartFlightNo;
 
                                             // 航空公司                                        
-                                            if (_count == _smsAirTicketDataList.Count() || !_isAllinSameAirLine) {
-                                                _smsTripInfo += "\r\n<wtxtAirlineName>" + _smsAirlineName;
-                                            }
+                                            //if (_count == _smsAirTicketDataList.Count() || !_isAllinSameAirLine) {
+                                            //    _smsTripInfo += "\r\n<wtxtAirlineName>" + _smsAirlineName;
+                                            //}
 
                                             /*
                                             if (!string.IsNullOrEmpty(resultDtl.wDepartureTerminal)) {
@@ -5812,17 +5830,21 @@ namespace RollsMary.Data.Infos.SMS {
                                         _smsTripInfo += _smsAirTicketPassengerDataSet.wDepartureCityName + "<wtxtTo>" + _smsAirTicketPassengerDataSet.wArrivalCityName;
 
                                         // 起飛時間 , 等級 
-                                        _smsTripInfo += "\r\n<wtxtDepartDt>" + ((_smsAirTicketPassengerDataSet.wTakeOffDateTime != null && _smsAirTicketPassengerDataSet.wTakeOffDateTime != DateTime.MinValue) ? _smsAirTicketPassengerDataSet.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期") + "<wtxtComma>" + _smsAirClassName + "<wtxtComma>";
+                                        _smsTripInfo += "\r\n<wtxtDepartDt>" + ((_smsAirTicketPassengerDataSet.wTakeOffDateTime != null && _smsAirTicketPassengerDataSet.wTakeOffDateTime != DateTime.MinValue) ? _smsAirTicketPassengerDataSet.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "<wtxtNotConfirmDate>") + "<wtxtComma>" + _smsAirClassName;
+
+                                        // 航班資料
+                                        var _flightInfo = string.Join("<wtxtComma>", new[] { _smsAirTicketPassengerDataSet.wDepartFlightNo, _smsAirlineName, _smsAirTicketPassengerDataSet.wDepartureTerminal }.Where(item => !string.IsNullOrWhiteSpace(item)));
+                                        _smsTripInfo += string.IsNullOrWhiteSpace(_flightInfo) ? string.Empty : "\r\n<wtxtFlightInfo>" + _flightInfo;
 
                                         // 航班編號
-                                        _smsTripInfo += "<wtxtFlightNo>" + _smsAirTicketPassengerDataSet.wDepartFlightNo + "<wtxtComma>";
-                                        if (!string.IsNullOrEmpty(_smsAirTicketPassengerDataSet.wDepartureTerminal)) {
-                                            // 航站樓
-                                            _smsTripInfo += "<wtxtTerminalName>" + _smsAirTicketPassengerDataSet.wDepartureTerminal + "<wtxtComma>";
-                                        }
+                                        //_smsTripInfo += "<wtxtFlightNo>" + _smsAirTicketPassengerDataSet.wDepartFlightNo + "<wtxtComma>";
+                                        //if (!string.IsNullOrEmpty(_smsAirTicketPassengerDataSet.wDepartureTerminal)) {
+                                        //    // 航站樓
+                                        //    _smsTripInfo += "<wtxtTerminalName>" + _smsAirTicketPassengerDataSet.wDepartureTerminal + "<wtxtComma>";
+                                        //}
 
-                                        // 航空公司
-                                        _smsTripInfo += "\r\n<wtxtAirlineName>" + _smsAirlineName + "<wtxtComma>";
+                                        //// 航空公司
+                                        //_smsTripInfo += "\r\n<wtxtAirlineName>" + _smsAirlineName + "<wtxtComma>";
 
                                         // 票號
                                         if (!string.IsNullOrEmpty(_smsAirTicketPassengerDataSet.wPNRNo)) {
@@ -5874,24 +5896,34 @@ namespace RollsMary.Data.Infos.SMS {
                                         _smsTripInfo += _OutboundFlight.wDepartureCityName + "<wtxtFromTo>" + _OutboundFlight.wArrivalCityName;
 
 
-                                        _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + ((_OutboundFlight.wTakeOffDateTime != null && _OutboundFlight.wTakeOffDateTime != DateTime.MinValue) ? _OutboundFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期") + "<wtxtComma>" + _smsOutboundAirClassName;
-                                        _smsTripInfo += "<wtxtFlightNo>" + _OutboundFlight.wDepartFlightNo;
+                                        _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + ((_OutboundFlight.wTakeOffDateTime != null && _OutboundFlight.wTakeOffDateTime != DateTime.MinValue) ? _OutboundFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "<wtxtNotConfirmDate>") + "<wtxtComma>" + _smsOutboundAirClassName;
 
-                                        if (!string.IsNullOrEmpty(_OutboundFlight.wDepartureTerminal)) {
-                                            _smsTripInfo += "<wtxtTerminalName>" + _OutboundFlight.wDepartureTerminal;
-                                        }
+                                        // 航班資料
+                                        var _flightInfo = string.Join("<wtxtComma>", new[] { _OutboundFlight.wDepartFlightNo, _smsOutboundAirlineName, _OutboundFlight.wDepartureTerminal }.Where(item => !string.IsNullOrWhiteSpace(item)));
+                                        _smsTripInfo += string.IsNullOrWhiteSpace(_flightInfo) ? string.Empty : "\r\n<wtxtFlightInfo>" + _flightInfo;
 
-                                        _smsTripInfo += "\r\n<wtxtReturnFlightDt>" + ((_ReturnFlight.wTakeOffDateTime != null && _ReturnFlight.wTakeOffDateTime != DateTime.MinValue) ? _ReturnFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期") + "<wtxtComma>" + _smsReturnAirClassName;
-                                        _smsTripInfo += "<wtxtFlightNo>" + _ReturnFlight.wDepartFlightNo + "<wtxtComma>";
+                                        //_smsTripInfo += "<wtxtFlightNo>" + _OutboundFlight.wDepartFlightNo;
 
-                                        if (!string.IsNullOrEmpty(_ReturnFlight.wDepartureTerminal)) {
-                                            _smsTripInfo += "<wtxtTerminalName>" + _ReturnFlight.wDepartureTerminal + "<wtxtComma>";
-                                        }
+                                        //if (!string.IsNullOrEmpty(_OutboundFlight.wDepartureTerminal)) {
+                                        //    _smsTripInfo += "<wtxtTerminalName>" + _OutboundFlight.wDepartureTerminal;
+                                        //}
+
+                                        _smsTripInfo += "\r\n<wtxtReturnFlightDt>" + ((_ReturnFlight.wTakeOffDateTime != null && _ReturnFlight.wTakeOffDateTime != DateTime.MinValue) ? _ReturnFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "<wtxtNotConfirmDate>") + "<wtxtComma>" + _smsReturnAirClassName;
+
+                                        // 航班資料
+                                        _flightInfo = string.Join("<wtxtComma>", new[] { _ReturnFlight.wDepartFlightNo, _smsReturnAirlineName, _ReturnFlight.wDepartureTerminal }.Where(item => !string.IsNullOrWhiteSpace(item)));
+                                        _smsTripInfo += string.IsNullOrWhiteSpace(_flightInfo) ? string.Empty : "\r\n<wtxtFlightInfo>" + _flightInfo;
+
+                                        //_smsTripInfo += "<wtxtFlightNo>" + _ReturnFlight.wDepartFlightNo + "<wtxtComma>";
+
+                                        //if (!string.IsNullOrEmpty(_ReturnFlight.wDepartureTerminal)) {
+                                        //    _smsTripInfo += "<wtxtTerminalName>" + _ReturnFlight.wDepartureTerminal + "<wtxtComma>";
+                                        //}
 
                                         // 航空公司
-                                        if (!string.IsNullOrEmpty(_smsOutboundAirlineName)) {
-                                            _smsTripInfo += "\r\n<wtxtAirlineName>" + _smsOutboundAirlineName + "<wtxtComma>";
-                                        }
+                                        //if (!string.IsNullOrEmpty(_smsOutboundAirlineName)) {
+                                        //    _smsTripInfo += "\r\n<wtxtAirlineName>" + _smsOutboundAirlineName + "<wtxtComma>";
+                                        //}
 
                                         // 票號
                                         if (!string.IsNullOrEmpty(_OutboundFlight.wPNRNo)) {
@@ -5930,16 +5962,19 @@ namespace RollsMary.Data.Infos.SMS {
                                             if (_lookup.Where(q => q.wType == "AIR_CLASS" && q.wCode == resultDtl.wClassCd).Any())
                                                 _smsAirClassName = _lookup.Where(q => q.wType == "AIR_CLASS" && q.wCode == resultDtl.wClassCd).FirstOrDefault().wTitle;
 
-                                            _smsTripInfo += resultDtl.wDepartureCityName + "<wtxtTo>" + resultDtl.wArrivalCityName + "<wtxtComma>";
+                                            _smsTripInfo += resultDtl.wDepartureCityName + "<wtxtTo>" + resultDtl.wArrivalCityName;
 
                                             //_smsTripInfo += "<wtxtAirTicket>" + resultDtl.wQuantity.ToString() + "<wtxtQuantity>";
-                                            _smsTripInfo += "\r\n<wtxtDepartDt>" + ((resultDtl.wTakeOffDateTime != null && resultDtl.wTakeOffDateTime != DateTime.MinValue) ? resultDtl.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期");
-                                            _smsTripInfo += "\r\n" + _smsAirClassName + "<wtxtComma>";
-                                            _smsTripInfo += "<wtxtFlightNo>" + resultDtl.wDepartFlightNo + "<wtxtComma>";
+                                            _smsTripInfo += "\r\n<wtxtDepartDt>" + ((resultDtl.wTakeOffDateTime != null && resultDtl.wTakeOffDateTime != DateTime.MinValue) ? resultDtl.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "<wtxtNotConfirmDate>") + "<wtxtComma>" + _smsAirClassName;
 
-                                            if (!string.IsNullOrEmpty(resultDtl.wDepartureTerminal)) {
-                                                _smsTripInfo += "<wtxtTerminalName>" + resultDtl.wDepartureTerminal;
-                                            }
+                                            var _flightInfo = string.Join("<wtxtComma>", new[] { resultDtl.wDepartFlightNo, _smsAirlineName, resultDtl.wDepartureTerminal }.Where(item => !string.IsNullOrWhiteSpace(item)));
+                                            _smsTripInfo += string.IsNullOrWhiteSpace(_flightInfo) ? string.Empty : "\r\n<wtxtFlightInfo>" + _flightInfo;
+
+                                            //_smsTripInfo += "<wtxtFlightNo>" + resultDtl.wDepartFlightNo + "<wtxtComma>";
+
+                                            //if (!string.IsNullOrEmpty(resultDtl.wDepartureTerminal)) {
+                                            //    _smsTripInfo += "<wtxtTerminalName>" + resultDtl.wDepartureTerminal;
+                                            //}
 
                                             if (resultDtl.wLine == 1) {
                                                 _airlineName = _smsAirlineName;
@@ -5947,11 +5982,11 @@ namespace RollsMary.Data.Infos.SMS {
                                             }
                                             _count++;
 
-                                            if (_count <= _smsAirTicketPassengerDataList.Count())
-                                                _smsTripInfo += "<wtxtSemicolon>";
+                                            //if (_count <= _smsAirTicketPassengerDataList.Count())
+                                            //    _smsTripInfo += "<wtxtSemicolon>";
                                         }
 
-                                        _smsTripInfo += "\r\n<wtxtAirlineName>" + _airlineName + "<wtxtComma>";
+                                        //_smsTripInfo += "\r\n<wtxtAirlineName>" + _airlineName + "<wtxtComma>";
                                         _smsTripInfo += _airlineTickeNo;
                                     }
 
@@ -6170,7 +6205,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     _smsPickupDropOffDataSet.wRegionName = _smsRegionName;
                                     */
 
-                                    _smsPickupDropOffDataSet.wTripInfo = _smsPickupDropOffDataSet.wDepartureAirportName + "<wtxtTo>" + _smsPickupDropOffDataSet.wArrivalAirportName;
+                                    _smsPickupDropOffDataSet.wTripInfo = string.Join("<wtxtTo>", new[] { _smsPickupDropOffDataSet.wDepartureAirportName, _smsPickupDropOffDataSet.wArrivalAirportName }.Where(item => !string.IsNullOrWhiteSpace(item)));
 
                                     _agent = _dc.GetAgent_ByKey(_smsPickupDropOffDataSet.wReqAgentCodeIn).FirstOrDefault();
                                     _lang = !string.IsNullOrEmpty(pRt.bLang) ? pRt.bLang : LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
@@ -6298,13 +6333,17 @@ namespace RollsMary.Data.Infos.SMS {
                                             if (_rec.wIsWaiting == 'Y')
                                                 _smsTripInfo += "\r\n<wtxtDepartDt><wtxtNotConfirmDate>";
                                             else
-                                                _smsTripInfo += "\r\n<wtxtDepartDt>" + ((_rec.wTakeOffDateTime != null && _rec.wTakeOffDateTime != DateTime.MinValue) ? _rec.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期");
+                                                _smsTripInfo += "\r\n<wtxtDepartDt>" + ((_rec.wTakeOffDateTime != null && _rec.wTakeOffDateTime != DateTime.MinValue) ? _rec.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "<wtxtNotConfirmDate>");
 
                                             // 艙等
                                             _smsTripInfo += "\r\n<wtxtSeatClass>" + _smsAirClassName + _smsAirTicketChangeDataList.Count().ToString() + "<wtxtQuantity>";
 
+                                            // 航班資料
+                                            var _flightInfo = string.Join("<wtxtComma>", new[] { _rec.wDepartFlightNo, _smsAirlineName, _rec.wDepartureTerminal }.Where(item => !string.IsNullOrWhiteSpace(item)));
+                                            _smsTripInfo += string.IsNullOrWhiteSpace(_flightInfo) ? string.Empty : "\r\n<wtxtFlightInfo>" + _flightInfo;
+
                                             // 航班編號
-                                            _smsTripInfo += "\r\n<wtxtFlightNo>" + _rec.wDepartFlightNo;
+                                            // _smsTripInfo += "\r\n<wtxtFlightNo>" + _rec.wDepartFlightNo;
 
                                             /*if (!string.IsNullOrEmpty(_rec.wDepartureTerminal)) {
                                                 // 航站樓
@@ -6312,7 +6351,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             }*/
 
                                             // 航空公司
-                                            _smsTripInfo += "\r\n<wtxtAirlineName>" + _smsAirlineName;
+                                            // _smsTripInfo += "\r\n<wtxtAirlineName>" + _smsAirlineName;
 
                                             // 乘客姓名
                                             if (_smsAirTicketChangeDataSet.wIsCommonRoute == "N") {
@@ -6385,20 +6424,24 @@ namespace RollsMary.Data.Infos.SMS {
                                             if (_OutboundFlight.wIsWaiting == 'Y')
                                                 _line += "\r\n<wtxtOutboundFlightDt><wtxtNotConfirmDate>";
                                             else
-                                                _line += "\r\n<wtxtOutboundFlightDt>" + ((_OutboundFlight.wTakeOffDateTime != null && _OutboundFlight.wTakeOffDateTime != DateTime.MinValue) ? _OutboundFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期");
+                                                _line += "\r\n<wtxtOutboundFlightDt>" + ((_OutboundFlight.wTakeOffDateTime != null && _OutboundFlight.wTakeOffDateTime != DateTime.MinValue) ? _OutboundFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "<wtxtNotConfirmDate>");
 
                                             // 艙等
                                             _line += "\r\n<wtxtSeatClass>" + _smsOutboundAirClassName + _passengerLst.Count().ToString() + "<wtxtQuantity>";
 
+                                            // 航班資料
+                                            var _flightInfo = string.Join("<wtxtComma>", new[] { _OutboundFlight.wDepartFlightNo, _smsOutboundAirlineName, _OutboundFlight.wDepartureTerminal }.Where(item => !string.IsNullOrWhiteSpace(item)));
+                                            _line += string.IsNullOrWhiteSpace(_flightInfo) ? string.Empty : "\r\n<wtxtFlightInfo>" + _flightInfo;
+
                                             //航班編號
-                                            _line += "<wtxtFlightNo>" + _OutboundFlight.wDepartFlightNo;
+                                            // _line += "<wtxtFlightNo>" + _OutboundFlight.wDepartFlightNo;
 
                                             // 航空公司
-                                            if (_smsReturnAirlineName == _smsOutboundAirlineName || string.IsNullOrEmpty(_smsOutboundAirlineName)) {
-                                                _line += "\r\n<wtxtAirlineName>";
-                                            } else if (_smsReturnAirlineName != _smsOutboundAirlineName) {
-                                                _line += "\r\n<wtxtAirlineName>" + _smsOutboundAirlineName;
-                                            }
+                                            //if (_smsReturnAirlineName == _smsOutboundAirlineName || string.IsNullOrEmpty(_smsOutboundAirlineName)) {
+                                            //    _line += "\r\n<wtxtAirlineName>";
+                                            //} else if (_smsReturnAirlineName != _smsOutboundAirlineName) {
+                                            //    _line += "\r\n<wtxtAirlineName>" + _smsOutboundAirlineName;
+                                            //}
 
                                             /*if (!string.IsNullOrEmpty(_OutboundFlight.wDepartureTerminal)) {
                                                 _smsTripInfo += "<wtxtTerminalName>" + _OutboundFlight.wDepartureTerminal;
@@ -6409,13 +6452,17 @@ namespace RollsMary.Data.Infos.SMS {
                                             if (_ReturnFlight.wIsWaiting == 'Y')
                                                 _line += "\r\n<wtxtReturnFlightDt><wtxtNotConfirmDate>";
                                             else
-                                                _line += "\r\n<wtxtReturnFlightDt>" + ((_ReturnFlight.wTakeOffDateTime != null && _ReturnFlight.wTakeOffDateTime != DateTime.MinValue) ? _ReturnFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期");
+                                                _line += "\r\n<wtxtReturnFlightDt>" + ((_ReturnFlight.wTakeOffDateTime != null && _ReturnFlight.wTakeOffDateTime != DateTime.MinValue) ? _ReturnFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "<wtxtNotConfirmDate>");
 
                                             // 艙等
                                             _line += "\r\n<wtxtSeatClass>" + _smsReturnAirClassName + _passengerLst.Count().ToString() + "<wtxtQuantity>";
 
+                                            // 航班資料
+                                            _flightInfo = string.Join("<wtxtComma>", new[] { _ReturnFlight.wDepartFlightNo, _smsReturnAirlineName, _ReturnFlight.wDepartureTerminal }.Where(item => !string.IsNullOrWhiteSpace(item)));
+                                            _line += string.IsNullOrWhiteSpace(_flightInfo) ? string.Empty : "\r\n<wtxtFlightInfo>" + _flightInfo;
+
                                             //航班編號
-                                            _line += "<wtxtFlightNo>" + _ReturnFlight.wDepartFlightNo;
+                                            // _line += "<wtxtFlightNo>" + _ReturnFlight.wDepartFlightNo;
 
                                             /*if (!string.IsNullOrEmpty(_ReturnFlight.wDepartureTerminal)) {
                                                 _smsTripInfo += "<wtxtTerminalName>" + _ReturnFlight.wDepartureTerminal + "<wtxtComma>";
@@ -6423,7 +6470,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                                             // 航空公司
                                             //if (!string.IsNullOrEmpty(_smsReturnAirlineName)) {
-                                            _line += "\r\n<wtxtAirlineName>" + _smsReturnAirlineName;
+                                            // _line += "\r\n<wtxtAirlineName>" + _smsReturnAirlineName;
                                             //}
 
 
@@ -6528,19 +6575,23 @@ namespace RollsMary.Data.Infos.SMS {
                                                 if (resultDtl.wIsWaiting == 'Y')
                                                     _line += "\r\n<wtxtDepartDt><wtxtNotConfirmDate>";
                                                 else
-                                                    _line += "\r\n<wtxtDepartDt>" + ((resultDtl.wTakeOffDateTime != null && resultDtl.wTakeOffDateTime != DateTime.MinValue) ? resultDtl.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期");
+                                                    _line += "\r\n<wtxtDepartDt>" + ((resultDtl.wTakeOffDateTime != null && resultDtl.wTakeOffDateTime != DateTime.MinValue) ? resultDtl.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "<wtxtNotConfirmDate>");
 
 
 
                                                 // 艙等
                                                 _line += "\r\n<wtxtSeatClass>" + _smsAirClassName + resultDtl.wQuantity.ToString() + "<wtxtQuantity>";
 
+                                                // 航班資料
+                                                var _flightInfo = string.Join("<wtxtComma>", new[] { resultDtl.wDepartFlightNo, _smsAirlineName, resultDtl.wDepartureTerminal }.Where(item => !string.IsNullOrWhiteSpace(item)));
+                                                _line += string.IsNullOrWhiteSpace(_flightInfo) ? string.Empty : "\r\n<wtxtFlightInfo>" + _flightInfo;
+
                                                 //航班編號
-                                                _line += "\r\n<wtxtFlightNo>" + resultDtl.wDepartFlightNo;
+                                                // _line += "\r\n<wtxtFlightNo>" + resultDtl.wDepartFlightNo;
 
                                                 // 航空公司
                                                 //if (!_isSameAirline || _count == _smsAirTicketChangeDataList.Count()) {
-                                                _line += "\r\n<wtxtAirlineName>" + _smsAirlineName;
+                                                // _line += "\r\n<wtxtAirlineName>" + _smsAirlineName;
                                                 // }
 
                                                 /*if (!string.IsNullOrEmpty(resultDtl.wDepartureTerminal)) {

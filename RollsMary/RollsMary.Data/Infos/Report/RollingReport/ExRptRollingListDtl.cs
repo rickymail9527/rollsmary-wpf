@@ -35,6 +35,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             bool pShowUsrId = true;
             bool _ShowSettleCurrCode = false;
             string pIsExcludePropsChipAcctRolling = "";
+            string pIncludeProgramRolling = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pShowSubLevel"] is string) pShowSubLevel = __valCollect["pShowSubLevel"].ToString();
@@ -72,6 +73,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
             if (__valCollect["pIsExcludePropsChipAcctRolling"] is string) pIsExcludePropsChipAcctRolling = __valCollect["pIsExcludePropsChipAcctRolling"].ToString();
+            if (__valCollect["pIncludeProgramRolling"] is string) pIncludeProgramRolling = __valCollect["pIncludeProgramRolling"].ToString();
 
             ReportInfo _info = new ReportInfo();
             //pCompaniesStr = _info.GetRptFnCompaniesStr(pLocation, pLocationGrp, pCompanies);
@@ -129,7 +131,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             try {
                 List<GetRptRollingLstDtlResult> _allLst = _info.GetRollingListDtl(pAgentCodeIn, pShowSubLevel, pCompanies, pCages, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth,
                     pLineGrp, _groupByCardCode, pShowTour, pRtnCur, pLocationGrp, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAgentCodeIn_CompRelate, pLangCode, pIncludeInactiveAccount,
-                    pIsExcludePropsChipAcctRolling).ToList<GetRptRollingLstDtlResult>();
+                    pIsExcludePropsChipAcctRolling, pIncludeProgramRolling).ToList<GetRptRollingLstDtlResult>();
                 /*@pChipCode            AS varchar(10) = '',
                   @pCurrCode            AS varchar(3) = '',
                   @pPlayType      AS    VARCHAR(10) = '',
@@ -250,17 +252,17 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 //    _tempWS.Cells["P" + _RowNumStr].Value = langDict["txtRemark"];
                 //    _tempWS.Cells["Q" + _RowNumStr].Value = string.Empty;
                 //} else {
-                    _ALChars = "JKLMNO".ToCharArray();
+                _ALChars = "JKLMNO".ToCharArray();
 
-                    _tempWS.Cells["I" + _RowNumStr].Value = langDict["txtBRefNo"];
-                    _tempWS.Cells["J" + _RowNumStr].Value = langDict["txtRollingAmt"];
-                    _tempWS.Cells["K" + _RowNumStr].Value = langDict["txtCashAmt"];
-                    _tempWS.Cells["L" + _RowNumStr].Value = langDict["txtShowShareCredit"];
-                    _tempWS.Cells["M" + _RowNumStr].Value = langDict["txtIOURoll"];
-                    _tempWS.Cells["N" + _RowNumStr].Value = langDict["txtCIOURoll"];
-                    _tempWS.Cells["O" + _RowNumStr].Value = langDict["txtMIOURoll"];
-                    _tempWS.Cells["P" + _RowNumStr].Value = langDict["txtUpdBy"];
-                    _tempWS.Cells["Q" + _RowNumStr].Value = langDict["txtRemark"];
+                _tempWS.Cells["I" + _RowNumStr].Value = langDict["txtBRefNo"];
+                _tempWS.Cells["J" + _RowNumStr].Value = langDict["txtRollingAmt"];
+                _tempWS.Cells["K" + _RowNumStr].Value = langDict["txtCashAmt"];
+                _tempWS.Cells["L" + _RowNumStr].Value = langDict["txtShowShareCredit"];
+                _tempWS.Cells["M" + _RowNumStr].Value = langDict["txtIOURoll"];
+                _tempWS.Cells["N" + _RowNumStr].Value = langDict["txtCIOURoll"];
+                _tempWS.Cells["O" + _RowNumStr].Value = langDict["txtMIOURoll"];
+                _tempWS.Cells["P" + _RowNumStr].Value = langDict["txtUpdBy"];
+                _tempWS.Cells["Q" + _RowNumStr].Value = langDict["txtRemark"];
                 //}
 
                 foreach (KeyValuePair<string, List<GetRptRollingLstDtlResult>> _itemLst in _dict) {
@@ -297,15 +299,15 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         //    _ws.Cells["O" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUpdateUser;
                         //    _ws.Cells["P" + _rowNumStr].Value = item.wRemark;
                         //} else {
-                            _ws.Cells["I" + _rowNumStr].Value = item.wRefNoBPlay;
-                            _ws.Cells["J" + _rowNumStr].Value = item.wRolling;
-                            _ws.Cells["K" + _rowNumStr].Value = item.wCashAmt;
-                            _ws.Cells["L" + _rowNumStr].Value = item.wCapitalAmt;
-                            _ws.Cells["M" + _rowNumStr].Value = item.wIOUAmt;
-                            _ws.Cells["N" + _rowNumStr].Value = item.wCIOUAmt;
-                            _ws.Cells["O" + _rowNumStr].Value = item.wMIOUAmt;
-                            _ws.Cells["P" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUpdateUser;
-                            _ws.Cells["Q" + _rowNumStr].Value = item.wRemark;
+                        _ws.Cells["I" + _rowNumStr].Value = item.wRefNoBPlay;
+                        _ws.Cells["J" + _rowNumStr].Value = item.wRolling;
+                        _ws.Cells["K" + _rowNumStr].Value = item.wCashAmt;
+                        _ws.Cells["L" + _rowNumStr].Value = item.wCapitalAmt;
+                        _ws.Cells["M" + _rowNumStr].Value = item.wIOUAmt;
+                        _ws.Cells["N" + _rowNumStr].Value = item.wCIOUAmt;
+                        _ws.Cells["O" + _rowNumStr].Value = item.wMIOUAmt;
+                        _ws.Cells["P" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUpdateUser;
+                        _ws.Cells["Q" + _rowNumStr].Value = item.wRemark;
                         //}
 
 
@@ -325,7 +327,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         //if (pChipType == "A") {
                         //    crr["H"].Value = langDict["txtSum"] + ":";
                         //} else {
-                            crr["I"].Value = langDict["txtSum"] + ":";
+                        crr["I"].Value = langDict["txtSum"] + ":";
                         //}
                         foreach (char _c in _ALChars) {
                             crr[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRowNum, _rowNum - 1);

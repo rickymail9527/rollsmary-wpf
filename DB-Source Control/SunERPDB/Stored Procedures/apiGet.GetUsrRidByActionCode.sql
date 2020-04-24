@@ -1,0 +1,14 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [apiGet].[GetUsrRidByActionCode]
+	@pActionCode	VARCHAR(100)
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	SELECT RowID FROM RollsMary.dbo.mUsr u WHERE wActionCode = @pActionCode AND u.wStatus = 'ACTIVE';
+
+END
+GO
