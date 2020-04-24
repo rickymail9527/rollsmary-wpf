@@ -22,11 +22,25 @@ namespace RollsMary.Wcf.Services {
     public partial class UpdateClientService : Interfaces.IUpdateClientService {
 
         public string GetEndPointByCageCodeIn(string pCageCodeIn) {
+            GetEndPointByCageCodeInResult _endPointData = new GetEndPointByCageCodeInResult();
             string _rtnEndPointAddress = "";
             string _msg = "";
             try {
                 UpdateClientInfo _info = new UpdateClientInfo();
-                _rtnEndPointAddress = _info.GetEndPointByCageCodeIn(pCageCodeIn, ref _msg);
+                _endPointData = _info.GetEndPointByCageCodeIn(pCageCodeIn, ref _msg);
+
+                _rtnEndPointAddress = _endPointData.wValue;
+
+                if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP01"] != null && _endPointData.wLocationGrp == "philip01") {
+                    _rtnEndPointAddress = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP01"].ToString();
+                } else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP02"] != null && _endPointData.wLocationGrp == "philip02") {
+                    _rtnEndPointAddress = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP02"].ToString();
+                } else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_VIET01"] != null && _endPointData.wLocationGrp == "viet01") {
+                    _rtnEndPointAddress = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_VIET01"].ToString();
+                } else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_DEFAULT"] != null) {
+                    _rtnEndPointAddress = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_DEFAULT"].ToString();
+                }
+
                 //_rtn.ErrCode = _ErrCode;
                 //_rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 //_rtn.wGuid = _pGuid;

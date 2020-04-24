@@ -23,7 +23,8 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
                     opt => opt.MapFrom(src => src.EndDateTime.Value.Month)).ForMember(dest => dest.ToYear,
                     opt => opt.MapFrom(src => src.EndDateTime.Value.Year));
                 cfg.CreateMap<GetAgentMDInfoResult, GetEAgentMDInfoRp>();
-                cfg.CreateMap<SUN_GetCreditApplicationResult, GetCreditApplicationResultRp>();
+                cfg.CreateMap<SUN_GetCreditApplicationResult, GetCreditApplicationResultRp>().ForMember(dest => dest.ApplicationGrp,
+                    opt => opt.MapFrom(src => src.NoticeGrp));
                 cfg.CreateMap<SUN_GetCreditApplicationTotalByStatusResult, GetCreditApplicationTotalItemRp>().ForMember(dest => dest.RecStatus,
                     opt => opt.MapFrom(src => src.RecStatus.Value)).ForMember(dest => dest.Total,
                     opt => opt.MapFrom(src => src.Total.Value)).ForMember(dest => dest.Key, src => src.Ignore());

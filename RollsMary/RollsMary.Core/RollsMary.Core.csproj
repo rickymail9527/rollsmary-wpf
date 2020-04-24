@@ -563,6 +563,12 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetTranLogTableRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetUpdateEndPointRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetUnCompletedApprovedCreditApplicationCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetUserRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

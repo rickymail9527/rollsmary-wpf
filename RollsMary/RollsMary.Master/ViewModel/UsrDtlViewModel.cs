@@ -12,6 +12,7 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -29,6 +30,7 @@ namespace RollsMary.Master.ViewModel {
         private MasterRepository __repository = new MasterRepository();
         private BaseRepository __cardRepository = new BaseRepository();
         private bool __isUpdateActionCode = false;
+        private string __roleCodeOrg = "";
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.USRDTL;
@@ -142,6 +144,7 @@ namespace RollsMary.Master.ViewModel {
             //    return false;
             //}
 
+            SetChkAuthStaffCard(); //2020-03-05 OP#36757,權限修改加二次授權
             return base.Before_SaveCommand();
         }
         public override void Run_SaveCommand() {
@@ -179,6 +182,8 @@ namespace RollsMary.Master.ViewModel {
                         wSysLang = "zh-TW",
                         wPrivateTelCountryCode = ""
                     };
+                } else {
+                    __roleCodeOrg = UsrResult.wRoleCd;
                 }
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
@@ -355,6 +360,7 @@ namespace RollsMary.Master.ViewModel {
                 }
             }
             __isUpdateActionCode = true;
+            SetChkAuthStaffCard();
             Check_ActionCodeProcess("UPDATE", new ModelBase() { bRowID = -1, bActionType = ActionType.EDIT });
         }
 
@@ -449,6 +455,10 @@ namespace RollsMary.Master.ViewModel {
                 }
                 IsBusy = false;
             }
+        }
+
+        private void SetChkAuthStaffCard() {
+            LoginInfo.RoleFunctionList.Where(w => w.wFunctionCd == "USRDTL" && w.wActionType == "UPDATE").FirstOrDefault().wChkAuthStaffCard = (IsAddNew || __roleCodeOrg == UsrResult.wRoleCd) ? 'N' : 'Y';
         }
 
         #endregion

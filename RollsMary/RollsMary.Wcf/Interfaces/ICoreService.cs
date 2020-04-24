@@ -345,6 +345,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUnCompletedApprovedCreditApplicationCount")]
+        GetUnCompletedApprovedCreditApplicationCountRp GetUnCompletedApprovedCreditApplicationCount(GetUnCompletedApprovedCreditApplicationCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetPitRequestCount")]
         GetPitRequestCountRp GetPitRequestCount(GetPitRequestCountRt pRt);
         [OperationInspectorBehavior]
@@ -391,6 +396,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCName")]
         GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt);
+		
+		[OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUpdateEndPoint")]
+        GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt);
 
         #region SUNAPPS
         [OperationInspectorBehavior]
