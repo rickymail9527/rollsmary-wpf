@@ -23,6 +23,7 @@ BEGIN
 	DECLARE @ResultSet AS TABLE (wResult VARCHAR(1) DEFAULT('N'));
 	DECLARE @sResult VARCHAR(1) = 'N'
 
+	--如果AGENT IVR 唔同就FAIL
 	IF (
 			SELECT COUNT(*)
 			FROM mAgent
@@ -31,6 +32,31 @@ BEGIN
 			) > 0
 	BEGIN
 		SET @sResult = 'Y'
+	END
+
+	--如果CHECK AGENT 同GUID AGENT 無直接關系都FAIL
+	IF ISNULL(@pGuid, '') != ''
+	BEGIN
+		DECLARE @sOrgAgentCodeIn VARCHAR(14)
+
+		SELECT TOP 1 @sOrgAgentCodeIn = CASE WHEN ma.wType ='Agent' THEN ma.wAgentCodeIn ELSE ma.wUpLvlAgentCodeIn END
+		FROM dbo.eTelRequest etr 
+		INNER JOIN dbo.mAgent ma
+		ON etr.wAgentCodeIn = ma.wAgentCodeIn		
+		WHERE etr.wKey = @pGuid
+
+		IF ISNULL(@sOrgAgentCodeIn,'') != ''
+		BEGIN
+			IF (
+					SELECT COUNT(*)
+					FROM mAgent
+					WHERE wAgentCodeIn = @pCheckAgentCodeIn
+					AND (wAgentCodeIn = @sOrgAgentCodeIn OR wUpLvlAgentCodeIn = @sOrgAgentCodeIn)
+					) = 0
+			BEGIN
+				SET @sResult = 'N'
+			END
+		END
 	END
 
 	INSERT INTO @ResultSet (wResult)
@@ -60,4 +86,5 @@ BEGIN
 	SELECT *
 	FROM @ResultSet
 END
+
 GO
