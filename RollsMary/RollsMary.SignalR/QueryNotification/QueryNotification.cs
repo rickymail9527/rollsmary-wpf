@@ -5,9 +5,11 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Linq;
+using RollsMary.SignalR.QueryNotification;
 
 namespace RollsMary.QueryNotification {
     public class Core {
+        private const bool IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY = true;
         private const string RM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.RollsMaryConnectionString";
         private const string CRM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.CRMConnectionString";
         private const string SUNERP_CONNECTION_STR = "RollsMary.Data.Properties.Settings.SUNERPConnectionString";
@@ -18,6 +20,8 @@ namespace RollsMary.QueryNotification {
         private string __crmConnectionStr = ConfigurationManager.ConnectionStrings[CRM_CONNECTION_STR].ConnectionString;
         private string __sunerpConnectionStr = ConfigurationManager.ConnectionStrings[SUNERP_CONNECTION_STR].ConnectionString;
         private bool __disposed = false;
+
+        private RabbitClient __rabbitClient;
 
         NLog.Logger __logger = NLog.LogManager.GetCurrentClassLogger();
 
@@ -35,12 +39,18 @@ namespace RollsMary.QueryNotification {
                 return;
 
             __disposed = true;
-            SqlDependency.Stop(__connectionStr);
-            SqlDependency.Stop(__crmConnectionStr);
-            SqlDependency.Stop(__sunerpConnectionStr);
+            if (IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY) {
+                __rabbitClient?.Dispose();
+                __rabbitClient = null;
+            }
+            else {
+                SqlDependency.Stop(__connectionStr);
+                SqlDependency.Stop(__crmConnectionStr);
+                SqlDependency.Stop(__sunerpConnectionStr);
 
-            __logger.Info("stopped all SqlDependency");
-
+                __logger.Info("stopped all SqlDependency");
+            }
+            
             GC.SuppressFinalize(this);
         }
 
@@ -51,23 +61,24 @@ namespace RollsMary.QueryNotification {
                 throw new Exception(_errStr);
             }
 
-            __logger.Info("starting RollsMary SqlDependency...");
-            
-            SqlDependency.Stop(__connectionStr);
-            SqlDependency.Start(__connectionStr);
+            if (!IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY) {
+                __logger.Info("starting RollsMary SqlDependency...");
 
-            __logger.Info("starting CRM SqlDependency...");
+                SqlDependency.Stop(__connectionStr);
+                SqlDependency.Start(__connectionStr);
 
-            SqlDependency.Stop(__crmConnectionStr);
-            SqlDependency.Start(__crmConnectionStr);
+                __logger.Info("starting CRM SqlDependency...");
 
-            __logger.Info("starting SunERP SqlDependency...");
+                SqlDependency.Stop(__crmConnectionStr);
+                SqlDependency.Start(__crmConnectionStr);
 
-            SqlDependency.Stop(__sunerpConnectionStr);
-            SqlDependency.Start(__sunerpConnectionStr);
+                __logger.Info("starting SunERP SqlDependency...");
 
-            __logger.Info("started all SqlDependency");
+                SqlDependency.Stop(__sunerpConnectionStr);
+                SqlDependency.Start(__sunerpConnectionStr);
 
+                __logger.Info("started all SqlDependency");
+            }
             __observeQueryLst = GetQueryNotification();
 
             foreach (GetQueryNotificationResult _qn in __observeQueryLst) {
@@ -86,17 +97,19 @@ namespace RollsMary.QueryNotification {
                     string _dbConnStr = ConfigurationManager.ConnectionStrings[_dbStrName].ConnectionString;
 
                     if (!string.IsNullOrEmpty(_dbConnStr)) {
-                        // Update RollsMary.dbo.mQueryNotification's wLastestUpdateTime
-                        if (_qn.wLastestUpdateTime == null) {
-                            DateTime _latestUpdateTime;
-                            if (_qn.wDBName == "SUNERP") {
-                                _latestUpdateTime = SignalR.Func.GetSUNERPLatestUpdateTime<DateTime>(_qn.wTableName, _dbConnStr);
-                            } else {
-                                _latestUpdateTime = SignalR.Func.GetLatestUpdateTime<DateTime>(_qn.wTableName, _dbConnStr);
-                            }
-                            if (_latestUpdateTime != null) {
-                                _qn.wLastestUpdateTime = _latestUpdateTime;
-                                SignalR.Func.SetLatestUpdateTime(_qn.wQueryName, _qn.wLastestUpdateTime, __connectionStr);
+                        if (!IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY) {
+                            // Update RollsMary.dbo.mQueryNotification's wLastestUpdateTime
+                            if (_qn.wLastestUpdateTime == null) {
+                                DateTime _latestUpdateTime;
+                                if (_qn.wDBName == "SUNERP") {
+                                    _latestUpdateTime = SignalR.Func.GetSUNERPLatestUpdateTime<DateTime>(_qn.wTableName, _dbConnStr);
+                                } else {
+                                    _latestUpdateTime = SignalR.Func.GetLatestUpdateTime<DateTime>(_qn.wTableName, _dbConnStr);
+                                }
+                                if (_latestUpdateTime != null) {
+                                    _qn.wLastestUpdateTime = _latestUpdateTime;
+                                    SignalR.Func.SetLatestUpdateTime(_qn.wQueryName, _qn.wLastestUpdateTime, __connectionStr);
+                                }
                             }
                         }
 
@@ -105,8 +118,22 @@ namespace RollsMary.QueryNotification {
                 }
             }
 
-            foreach (QueryListenerModel _ql in __nameToQueryListener.Values) {
-                _ql.RebindDependency();
+            if (IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY) {
+                var queryNames = __nameToQueryListener.Keys;    // Use query name as routing key. 
+                __rabbitClient = new RabbitClient();
+                __rabbitClient.StartService(queryNames);
+                __rabbitClient.OnQueryNotificationDataReceived += (pSender, pData) => {
+                    if (__disposed) {
+                        return;
+                    }
+
+                    __nameToQueryListener[pData.QueryName].ProcessDataChanged(pData.DataTable);
+                };
+            }
+            else {
+                foreach (QueryListenerModel _ql in __nameToQueryListener.Values) {
+                    _ql.RebindDependency();
+                }
             }
         }
 

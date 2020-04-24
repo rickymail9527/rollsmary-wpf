@@ -55,6 +55,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.SignalR\Microsoft.AspNet.SignalR.Core.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.Diagnostics.Tracing.EventSource, Version=1.1.28.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+      <HintPath>..\packages\Microsoft.Diagnostics.Tracing.EventSource.Redist.1.1.28\lib\net46\Microsoft.Diagnostics.Tracing.EventSource.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="Microsoft.Owin, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.SignalR\Microsoft.Owin.dll</HintPath>
@@ -93,6 +97,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.SignalR\Owin.dll</HintPath>
     </Reference>
+    <Reference Include="RabbitMQ.Client, Version=5.0.0.0, Culture=neutral, PublicKeyToken=89e7d7c5feba84ce">
+      <HintPath>..\packages\RabbitMQ.Client.5.1.2\lib\net451\RabbitMQ.Client.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Configuration.Install" />
@@ -121,6 +129,7 @@
     </Compile>
     <Compile Include="Func\Func.cs" />
     <Compile Include="Helper\Enum.cs" />
+    <Compile Include="Helper\ExponentialBackoffWaitTime.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Hubs\CRMHub.cs" />
     <Compile Include="Infos\SignalRInfo.cs" />
@@ -149,6 +158,7 @@
     <Compile Include="Model\QueryTypeModel.cs" />
     <Compile Include="Process\ErrorHandleProcess.cs" />
     <Compile Include="QueryNotification\QueryNotification.cs" />
+    <Compile Include="QueryNotification\RabbitClient.cs" />
     <Compile Include="Hubs\RollsMaryHub.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
