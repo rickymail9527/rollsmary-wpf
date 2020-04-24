@@ -396,6 +396,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCName")]
         GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt);
+		
+		[OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUpdateEndPoint")]
+        GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt);
 
         #region SUNAPPS
         [OperationInspectorBehavior]

@@ -198,6 +198,36 @@ CREATE PROCEDURE [spa].[SetCapitalTran]
 					END 
 				END 
 
+				IF (SELECT COUNT(1) FROM #sDataSet_SetCapitalTran WHERE wType = 'F' AND wTranType = 'CR') > 0
+				BEGIN
+					IF (
+					SELECT count(1)
+					FROM #sDataSet_SetCapitalTran data
+					INNER JOIN eCapitalTran ct
+						ON data.wRefNo = ct.wRefNo
+					WHERE ct.wType = 'F'
+						AND ct.wTranType = 'CS'
+						AND ct.wStatus = 'C') = 1
+					BEGIN
+						SET @pErrCode = 10002003
+						RAISERROR (N'凍結借貸單已被提取', 16, 1);
+					END 
+
+					IF (
+					SELECT count(1)
+					FROM #sDataSet_SetCapitalTran data
+					INNER JOIN eCapitalTran ct
+						ON data.wRefNo = ct.wRefNo
+					WHERE ct.wType = 'F'
+						AND ct.wTranType = 'CS'
+						AND data.wCurrCode != ct.wCurrCode) = 1
+					BEGIN
+						SET @pErrCode = 10002004
+						RAISERROR (N'解凍貨幣不正確', 16, 1);
+					END 
+
+				END 
+
 				-- 股本金額不足
 				IF (SELECT COUNT(1) FROM #sDataSet_SetCapitalTran WHERE wType IN ('S','C') AND wTranType = 'CR') > 0
 				BEGIN  
@@ -368,11 +398,11 @@ CREATE PROCEDURE [spa].[SetCapitalTran]
 
 				*/
 
-				IF (SELECT COUNT(*) FROM #sDataSet_SetCapitalTran WHERE wType IN ('S','C','F','G')) > 0
+				IF (SELECT COUNT(*) FROM #sDataSet_SetCapitalTran WHERE wType IN ('S','C','G')) > 0
 				BEGIN					
 					UPDATE #sDataSet_SetCapitalTran SET wTranType = CASE WHEN wTranType = 'CS' THEN 'CR' ELSE 'CS' END									
 				END              
-				ELSE IF (SELECT COUNT(*) FROM #sDataSet_SetCapitalTran WHERE wType IN ('H','M')) > 0
+				ELSE IF (SELECT COUNT(*) FROM #sDataSet_SetCapitalTran WHERE wType IN ('H','M','F')) > 0
 				BEGIN
   
   					UPDATE ect SET
@@ -690,11 +720,11 @@ CREATE PROCEDURE [spa].[SetCapitalTran]
 				SET @sLocationGrp = ''
 				SET @sGenType = ''
 
-				IF (SELECT COUNT(1) FROM #sDataSet_SetCapitalTran WHERE wTranType = 'CS' AND (wType = 'H' OR wType = 'M')) > 0
+				IF (SELECT COUNT(1) FROM #sDataSet_SetCapitalTran WHERE wTranType = 'CS' AND (wType = 'H' OR wType = 'M' OR wType = 'F')) > 0
 				BEGIN
 					SELECT @sRecCount = COUNT(*), @sRuningIndex = 1 FROM #sDataSet_SetCapitalTran
 					WHILE @sRuningIndex <= @sRecCount BEGIN
-					IF (SELECT COUNT(*) FROM #sDataSet_SetCapitalTran WHERE wRowNum = @sRuningIndex AND wTranType = 'CS' AND (wType = 'H' OR wType = 'M')) > 0
+					IF (SELECT COUNT(*) FROM #sDataSet_SetCapitalTran WHERE wRowNum = @sRuningIndex AND wTranType = 'CS' AND (wType = 'H' OR wType = 'M' OR wType = 'F')) > 0
 						BEGIN
 							SELECT @sLocationGrp = mc.wLocationGrp,
 							@sGenType = 'CAPITAL' + data.wType,
@@ -703,20 +733,28 @@ CREATE PROCEDURE [spa].[SetCapitalTran]
 							INNER JOIN mCompany mc
 							ON data.wCompNo = mc.wCompNo
 							WHERE wRowNum = @sRuningIndex
-							DECLARE @IsAutoGenCapitalM char(1), @IsAutoGenCapitalH char(1)
+							DECLARE @IsAutoGenCapitalM char(1), @IsAutoGenCapitalH char(1), @IsAutoGenCapitalF char(1)
 
 							IF @sGenType = 'CAPITALH' BEGIN
 								SELECT TOP 1 @IsAutoGenCapitalH = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'IS_AUTOGEN_CAPITALH_REFNO'
 							END
 							ELSE IF @sGenType = 'CAPITALM' BEGIN
 								SELECT TOP 1 @IsAutoGenCapitalM = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'IS_AUTOGEN_CAPITALM_REFNO'
+							END IF @sGenType = 'CAPITALF' BEGIN
+								SELECT TOP 1 @IsAutoGenCapitalF = mst.wValue FROM dbo.mSysTable mst WHERE mst.wItemCode = 'IS_AUTOGEN_CAPITALF_REFNO'
 							END
 
-							IF ((@sGenType = 'CAPITALM' AND @IsAutoGenCapitalM = 'Y') OR (@sGenType = 'CAPITALH' AND @IsAutoGenCapitalH = 'Y') OR ISNULL(@sRefNo,'') = '')
+							IF ((@sGenType = 'CAPITALM' AND @IsAutoGenCapitalM = 'Y') 
+							OR (@sGenType = 'CAPITALH' AND @IsAutoGenCapitalH = 'Y') 
+							OR (@sGenType = 'CAPITALF' AND @IsAutoGenCapitalF = 'Y') 
+							OR ISNULL(@sRefNo,'') = '')
 							BEGIN
+
 								exec spaGetAutoGenRefNo @sCompNo,@sLocationGrp, @sGenType, @sRefNo output
 
-								UPDATE #sDataSet_SetCapitalTran SET wRefNo = @sRefNo WHERE wRowNum = @sRuningIndex
+								UPDATE #sDataSet_SetCapitalTran 
+								SET wRefNo = CASE WHEN wIsInterest = 'Y' THEN @sRefNo + '-PC' ELSE @sRefNo END 
+								WHERE wRowNum = @sRuningIndex
 							END
 						END
 						SET @sRuningIndex = @sRuningIndex + 1;
@@ -736,6 +774,23 @@ CREATE PROCEDURE [spa].[SetCapitalTran]
 					ect.wAmount_ToNewHKD = sds.wAmount_ToNewHKD,
 					ect.wTotSetAmt = (sds.wAmount - sds.wAmount_ToNew),
 					ect.wTotSetAmtHKD = (sds.wAmountHKD - sds.wAmount_ToNewHKD),
+					ect.wLastSettleDate = dbo.fnUTC8Now()
+					FROM dbo.eCapitalTran ect
+					INNER JOIN #sDataSet_SetCapitalTran sds ON sds.wRefNo = ect.wRefNo
+					WHERE ect.wTranType IN ('CS')
+				END
+
+				If(SELECT COUNT(*) FROM #sDataSet_SetCapitalTran WHERE wTranType = 'CR' AND ( wType = 'F')) > 0
+				BEGIN
+					UPDATE sds SET 
+					sds.wTotSetAmt = sds.wAmount,
+					sds.wTotSetAmtHKD = sds.wAmountHKD
+					FROM #sDataSet_SetCapitalTran sds
+
+					UPDATE ect SET
+					ect.wStatus = CASE WHEN ect.wTotSetAmt + sds.wAmount = ect.wAmount THEN  'C' ELSE 'O' END  ,
+					ect.wTotSetAmt = ect.wTotSetAmt + sds.wAmount,
+					ect.wTotSetAmtHKD = (ect.wTotSetAmt + sds.wAmount) * ect.wFxRate,
 					ect.wLastSettleDate = dbo.fnUTC8Now()
 					FROM dbo.eCapitalTran ect
 					INNER JOIN #sDataSet_SetCapitalTran sds ON sds.wRefNo = ect.wRefNo
@@ -1115,6 +1170,10 @@ CREATE PROCEDURE [spa].[SetCapitalTran]
 			DROP TABLE #sAgentSet
 			
 	END
+
+
+
+
 
 
 

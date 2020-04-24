@@ -150,6 +150,8 @@ namespace RollsMary.Core.Service {
         GetSMSDisplayTypeListRp GetSMSDisplayTypeList();
 
         GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt);
+		
+		GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt);
 
         #region sunapps
         string SUNAPPS_GetQRCodeData(string pRt);

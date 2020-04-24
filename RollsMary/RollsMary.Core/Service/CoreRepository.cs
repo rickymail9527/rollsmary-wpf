@@ -939,7 +939,19 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt) {
+            GetUpdateEndPointRp _rtn = new GetUpdateEndPointRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUpdateEndPoint(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
 
+            return _rtn;
+        }
+		
         public GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt) {
             GetAgentCNameRp _rtn;
             using (var _client = CreateClient()) {
