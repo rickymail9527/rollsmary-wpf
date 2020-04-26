@@ -1,0 +1,94 @@
+﻿<local:BaseCore
+    x:Class="CRM.Booking.View.UpdateFerryHelicopterTicketsCostLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries />
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
+                <convert:CRMStatusConverter x:Key="StatusConverterKey" />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{Binding TitleName}" />
+        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
+        <StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView
+                x:Name="pvUpdateFerryHelicopterTicketsCost"
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <b:ListViewEx
+                    x:Name="lvUpdateFerryHelicopterTicketsCost"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    b:GridViewSort.DataSort="True"
+                    b:GridViewSort.PagerObj="{Binding ElementName=lvUpdateFerryHelicopterTicketsCost}"
+                    ContextMenu="{StaticResource Template_ContextMenu_All}"
+                    ItemsSource="{Binding UpdateFerryHelicopterTicketsCostData}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    SelectionMode="Single"
+                    Tag="UpdateFerryHelicopterTicketsCostData">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button
+                                                Command="{Binding Path=DataContext.EditRecordCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                            <Button
+                                                Command="{Binding Path=DataContext.TerminateRecordCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
+                                                Style="{StaticResource ButtonStyle_ListView_Del}"
+                                                Visibility="Collapsed" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wTicType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}" Header="{x:Static lang:Lang.wFerryTicketType}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wStartDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtStartdate}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wEndDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtEnddate}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.wCurrency}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtRate}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wTax, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtTax}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wSellingPrice}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wRebatePrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRebatePrice}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wSellingAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCost}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wRoute}" Header="{x:Static lang:Lang.wRoute}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wFerryClass, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_CLASS'}" Header="{x:Static lang:Lang.txtTravelClass}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wCrtDt"
+                                DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                Header="{x:Static lang:Lang.wCrtDt}" />
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wUpdByCName"
+                                DisplayMemberBinding="{Binding wUpdByCName}"
+                                Header="{x:Static lang:Lang.wUpdBy}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
