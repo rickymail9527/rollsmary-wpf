@@ -119,9 +119,9 @@ namespace RollsMary.QueryNotification {
             }
 
             if (IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY) {
-                var queryNames = __nameToQueryListener.Keys;    // Use query name as routing key. 
+                var _queryNames = __nameToQueryListener.Keys;    // Use query name as routing key. 
                 __rabbitClient = new RabbitClient();
-                __rabbitClient.StartService(queryNames);
+                __rabbitClient.StartService(_queryNames);
                 __rabbitClient.OnQueryNotificationDataReceived += (pSender, pData) => {
                     if (__disposed) {
                         return;
