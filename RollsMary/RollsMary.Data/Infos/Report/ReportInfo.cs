@@ -976,18 +976,6 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        //GetRptCusWinLossResult
-        public List<GetRptCustWinLossResult> GetWinLoss(string pLocation, string pLocationGrp, int pCompNo, string pCageCodeIn, string pAgentCode, DateTime? pFDate, DateTime? pTDate, decimal? pAmt, string pLineGrp, string pIncludeOthLineGrp, string pIncludeInactiveAccount = "Y") {
-            try {
-                List<GetRptCustWinLossResult> _return = null;
-                using (ReportDataContext _db = new ReportDataContext(SUNERPconnectionString_rpt)) {
-                    _return = _db.GetRptCustWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp, pIncludeInactiveAccount).ToList();
-                }
-                return _return;
-            } catch (Exception _ex) {
-                throw new Exception(_ex.Message);
-            }
-        }
 
         #endregion "Rpt Report"
 
@@ -2716,7 +2704,11 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetRptAccTypeWillUpDnResult> _return = null;
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    int _timeout = _dc.CommandTimeout;
+                    //尊華會將升級&維持身份報表->實時計算會籍， 時間會比較久， 所以更改CommandTimeout時間 
+                    _dc.CommandTimeout = 20 * 60;
                     _return = _dc.GetRptAccTypeWillUpDn(pAgentCodeIn, pDate, pSearchType, pIncludeInactiveAgent).ToList();
+                    _dc.CommandTimeout = _timeout;
                 }
                 return _return;
             } catch (Exception _ex) {

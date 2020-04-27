@@ -33734,6 +33734,9 @@
   <data name="txtPJ_HOLD" xml:space="preserve">
     <value>司警凍結</value>
   </data>
+  <data name="txtStore_HOLD" xml:space="preserve">
+    <value>卡錢凍結</value>
+  </data>
   <data name="txtPJ_HOLDWarning" xml:space="preserve">
     <value>注意:司警凍結不能生成利息</value>
   </data>

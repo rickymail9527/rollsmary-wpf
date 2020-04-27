@@ -83,7 +83,7 @@ namespace RollsMary.Data.Infos.Report {
             return __streamArr;
         }
         private void FormatCell(ExcelWorksheet ws, int currRow) {
-            for (int i = 0; i < 10; i++) {
+            for (int i = 0; i < 11; i++) {
                 ws.Rows[currRow].Cells[i].Style.Borders.SetBorders(MultipleBorders.All, Color.Black, LineStyle.Dotted);
             }
         }
