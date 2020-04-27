@@ -96,6 +96,7 @@ BEGIN
            (
                ptc.PitTranRID = pt.RowID
                AND pt.AgentType = 'GAMBLERS'
+			   AND ptc.IsCust = 'Y'
            )
            OR
            (
