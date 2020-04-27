@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spa].[SetSMSQueProcsDailyRollingV3]
 /*
   版面:Job_每日集團轉碼報表V3
@@ -12,6 +11,7 @@ CREATE PROCEDURE [spa].[SetSMSQueProcsDailyRollingV3]
   --2019-11-21 ,只計算已經離場的轉碼
   --2020-02-05 OP#36675,轉碼排除 program下水(wProgramCentreRID 不為空)
   --2020-02-07 OP#36096 [新會籍] 澳洲場館的負轉碼數不計算在會籍
+  --2020-02-18 OP#36502,[新會籍] 限制線頭的SMS發送,每日轉碼SMS
 */
 	@pDate DATE,
 	@pAgentCodeIn varchar(14),
@@ -108,6 +108,7 @@ BEGIN
 				  solg.wLineGrp IS NULL AND
 				  ma.wAgentCodeIn NOT IN('5000013343','9500026158') AND --特別Handle，不是人來的，算外線
 				  ma.wAccountType <> 'N01' --N01暫時不發先，正常如果有轉碼，就不會是N01
+				  AND NOT (PATINDEX('%[^ A-z]%',ma.wAgentCode) = 0 OR ma.wAgentCode LIKE N'%組')  --2020-02-18 OP#36502,[新會籍] 限制線頭的SMS發送
 
 			-- Get Today agent List
 			INSERT INTO #sAgentSMSLst ( wAgentCodeIn )
