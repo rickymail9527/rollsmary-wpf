@@ -232,7 +232,6 @@ namespace RollsMary.SignalR.QueryNotification {
                 Utils.LogError(LogManager.GetCurrentClassLogger(), "OnQueryNotificationDataReceived failed: " + _ex.Message)
                      .LogField("query_name", _queryName)
                      .Log();
-                return;
             }
             
             lock (__mqLock) {
