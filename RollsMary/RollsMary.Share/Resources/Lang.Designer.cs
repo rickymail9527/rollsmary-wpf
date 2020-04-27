@@ -81627,6 +81627,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 喜好場景.
+        /// </summary>
+        public static string typeSUNERP_PREFERENCESCENE_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PREFERENCESCENE_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 喜好場景設定.
+        /// </summary>
+        public static string typeSUNERP_PREFERENCESCENEDTL_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PREFERENCESCENEDTL_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 喜好設定.
         /// </summary>
         public static string typeSUNERP_PREFERENCESETTING_CORE {
