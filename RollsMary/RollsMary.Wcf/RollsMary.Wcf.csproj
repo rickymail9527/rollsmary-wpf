@@ -453,6 +453,7 @@
     <Content Include="DBConfigForAllLocalReadOnly.config">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="ExcelTemplate\RptGamingCommissionV2.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
