@@ -1,0 +1,25 @@
+﻿1.[RollsMary].[spa].[CalcChipTranInterest]
+2.insert data into RollsMary.dbo.mSysTable
+
+IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mSysTable WHERE wItemCode = 'CHIP_INT_NEW_CAL_YEAR_MTH')
+BEGIN
+	INSERT INTO Rollsmary.dbo.mSysTable
+	(
+		wItemCode,
+		wDesc,
+		wValue,
+		wType,
+		wCompNo,
+		wIsEditByUser,
+		wLocationGrp
+	)
+	VALUES
+	(   'CHIP_INT_NEW_CAL_YEAR_MTH',  -- wItemCode - varchar(50)
+		N'存款回贈使用每日最低存款值計算的開始月份', -- wDesc - nvarchar(100)
+		N'202003', -- wValue - nvarchar(3000)
+		'SYS',  -- wType - varchar(10)
+		0,   -- wCompNo - int
+		0,   -- wIsEditByUser - smallint
+		''   -- wLocationGrp - varchar(15)
+		)
+END

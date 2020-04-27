@@ -1,0 +1,5 @@
+CREATE SCHEMA [scvvip]
+AUTHORIZATION [dbo]
+GO
+GRANT SELECT ON SCHEMA:: [scvvip] TO [scvvip]
+GO

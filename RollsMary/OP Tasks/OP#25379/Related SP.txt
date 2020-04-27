@@ -1,0 +1,23 @@
+﻿Add column:
+ ALTER TABLE dbo.eAgentAccountTypeTranV2 ADD wAgentLabelElite NVARCHAR(200) NULL
+ 
+insert data:
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mAgentLabel WHERE wLabelCode = 'AGENT_TYPE_NEW')
+BEGIN
+	INSERT dbo.mAgentLabel (wLang,wDepartmentCD,wLineGrp,wLabelCode,wSeqNo,wLabelTitle,wBackGroundColorA,wBackGroundColorB,wForeGroundColor)  
+	SELECT 'zh-TW','SYSTEM','','AGENT_TYPE_COMPANY',510,N'公司戶口','#e5b857','#e5b857','#000000'  UNION ALL
+	SELECT 'zh-TW','SYSTEM','','AGENT_TYPE_OVERSEAS',510,N'外團戶口','#e5b857','#e5b857','#000000'  UNION ALL
+	SELECT 'zh-TW','SYSTEM','','AGENT_TYPE_SLEEP_A',510,N'尊盈卡休息戶口','#e5b857','#e5b857','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM','','AGENT_TYPE_SLEEP_G',510,N'尊悅卡休息戶口','#e5b857','#e5b857','#000000'  UNION ALL
+	SELECT 'zh-TW','SYSTEM','','AGENT_TYPE_NOTYPE',510,N'未分類戶口','#e5b857','#e5b857','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM','','AGENT_TYPE_NEW',510,N'未曾開通戶口','#e5b857','#e5b857','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM','','AGENT_TYPE_TRANSFER',520,N'轉賬戶口','#e5b857','#e5b857','#000000' UNION ALL
+	SELECT 'zh-TW','SYSTEM','','AGENT_TYPE_EXPENSE',540,N'消費戶口','#e5b857','#e5b857','#000000' 
+END
+
+
+
+[spq].[GetAgentTypeLabelElite]
+[spa].[SetAgentAccountTypeTranV2]
+[spq].[GetAgentAccountTypeTranV2Lst]
