@@ -976,18 +976,6 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        //GetRptCusWinLossResult
-        public List<GetRptCustWinLossResult> GetWinLoss(string pLocation, string pLocationGrp, int pCompNo, string pCageCodeIn, string pAgentCode, DateTime? pFDate, DateTime? pTDate, decimal? pAmt, string pLineGrp, string pIncludeOthLineGrp, string pIncludeInactiveAccount = "Y") {
-            try {
-                List<GetRptCustWinLossResult> _return = null;
-                using (ReportDataContext _db = new ReportDataContext(SUNERPconnectionString_rpt)) {
-                    _return = _db.GetRptCustWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp, pIncludeInactiveAccount).ToList();
-                }
-                return _return;
-            } catch (Exception _ex) {
-                throw new Exception(_ex.Message);
-            }
-        }
 
         #endregion "Rpt Report"
 
