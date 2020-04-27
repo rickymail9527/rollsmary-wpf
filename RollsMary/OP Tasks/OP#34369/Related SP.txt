@@ -1,0 +1,196 @@
+﻿--1.[RollsMary].[spa].[SetAgentAccountTypeTranV4]
+--2.[RollsMary].[spa].[SetSMSDtl]
+--3.[RollsMary].[spq].[GetSMSAgentAccountType_G]
+--4.Insert data to mUsrSMSGroup,eUsrSMSGroupSet,eUsrSMSTel
+DECLARE @sThisTableName VARCHAR(50),
+	    @sRowID BIGINT
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mUsrSMSGroup WHERE wSMSGrp = 'SMS_GRP_AGENTACCOUNTTYPE_G')
+BEGIN
+ INSERT INTO RollsMary.dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (0 ,'SMS_GRP_AGENTACCOUNTTYPE_G' , 'SMS_AGENTACCOUNTTYPE_G' ,'MANAGE' ,N'新會籍客戶升級/降級訊息' ,1)
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.eUsrSMSGroupSet WHERE wSMSGrp = 'SMS_GRP_AGENTACCOUNTTYPE_G')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSGroupSet'
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSGroupSet(RowID,wSMSGrp,wAgentCodeIn,wCustomerRid,wOutputType,wStatus)
+ VALUES  ( @sRowID, 'SMS_GRP_AGENTACCOUNTTYPE_G',NULL,NULL,'SUNPEOPLE','A')
+END
+
+--上live的時候記得改為=bw6d3
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.eUsrSMSTel WHERE wSMSGrp = 'SMS_GRP_AGENTACCOUNTTYPE_G')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSTel'
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw53w','SMS_GRP_AGENTACCOUNTTYPE_G',NULL,0,NULL)
+END
+
+
+--5.update RollsMary.dbo.mSMSLexL1,mSMSLexL2,mSMSLexL3
+UPDATE RollsMary.dbo.mSMSLexL1
+SET wTemplateValue = N'<w2UpDownName> <wAccountCardCustomer>
+<wAgentCode_Display>
+<wtxtAgentName>:<wAgentCName><w2AgentNickName>
+<wAccountCardLevel>:<wAccountSubTypeFmName> > <wAccountSubTypeToName>
+<w2FollowStaff>
+<wtxtDateTime>:<wUpdDt>'
+WHERE wTemplateType = 'SMS_AGENTACCOUNTTYPE_G'
+
+INSERT INTO RollsMary.dbo.mSMSLexL2
+(
+	wSMSLex2Id,
+	wTemplateType,
+	wLang,
+	wRecipientType,
+	wTemplateName,
+	wPreCondition,
+	wIfCondition,
+	wIfTrueTemplateValue,
+	wIfFalseTemplateValue,
+	wL2FunctionCall,
+	wL3FormatCode,
+	wPostPrependText,
+	wPostAppendText,
+	wRemarks,
+	wIfTrueTemplateFunctionCall,
+	wIfFalseTemplateFunctionCall,
+	wFinalTemplateFunctionCall
+)
+VALUES
+(   NULL,   -- wSMSLex2Id - int
+	'SMS_AGENTACCOUNTTYPE_G',  -- wTemplateType - varchar(50)
+	'zh-TW',  -- wLang - varchar(10)
+	5,   -- wRecipientType - int
+	'w2FollowStaff',  -- wTemplateName - varchar(50)
+	NULL, -- wPreCondition - nvarchar(1000)
+	N'AgentAccountType.wIsSendVIPFollow == "Y"', -- wIfCondition - nvarchar(1000)
+	N'<wtxtVIPFollowStaff>:<wVIPFollowStaffCName>', -- wIfTrueTemplateValue - nvarchar(1000)
+	N'<wtxtMDFollowStaff>:<wMDFollowStaffCName>', -- wIfFalseTemplateValue - nvarchar(1000)
+	N'', -- wL2FunctionCall - nvarchar(500)
+	NULL, -- wL3FormatCode - nvarchar(100)
+	NULL, -- wPostPrependText - nvarchar(50)
+	NULL, -- wPostAppendText - nvarchar(50)
+	NULL, -- wRemarks - nvarchar(200)
+	NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	),
+(   NULL,   -- wSMSLex2Id - int
+	'SMS_AGENTACCOUNTTYPE_G',  -- wTemplateType - varchar(50)
+	'zh-TW',  -- wLang - varchar(10)
+	5,   -- wRecipientType - int
+	'wVIPFollowStaffCName',  -- wTemplateName - varchar(50)
+	NULL, -- wPreCondition - nvarchar(1000)
+	NULL, -- wIfCondition - nvarchar(1000)
+	NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	N'AgentAccountType.wVIPFollowStaffCName', -- wL2FunctionCall - nvarchar(500)
+	NULL, -- wL3FormatCode - nvarchar(100)
+	NULL, -- wPostPrependText - nvarchar(50)
+	NULL, -- wPostAppendText - nvarchar(50)
+	NULL, -- wRemarks - nvarchar(200)
+	NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	),
+(   NULL,   -- wSMSLex2Id - int
+	'SMS_AGENTACCOUNTTYPE_G',  -- wTemplateType - varchar(50)
+	'zh-TW',  -- wLang - varchar(10)
+	5,   -- wRecipientType - int
+	'wAccountCardCustomer',  -- wTemplateName - varchar(50)
+	NULL, -- wPreCondition - nvarchar(1000)
+	NULL, -- wIfCondition - nvarchar(1000)
+	NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	N'"<wtxtAccountCardCustomer_"+AgentAccountType.wAccountCard+">"', -- wL2FunctionCall - nvarchar(500)
+	NULL, -- wL3FormatCode - nvarchar(100)
+	NULL, -- wPostPrependText - nvarchar(50)
+	NULL, -- wPostAppendText - nvarchar(50)
+	NULL, -- wRemarks - nvarchar(200)
+	NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	),
+(   NULL,   -- wSMSLex2Id - int
+	'SMS_AGENTACCOUNTTYPE_G',  -- wTemplateType - varchar(50)
+	'zh-TW',  -- wLang - varchar(10)
+	5,   -- wRecipientType - int
+	'wAccountCardLevel',  -- wTemplateName - varchar(50)
+	NULL, -- wPreCondition - nvarchar(1000)
+	NULL, -- wIfCondition - nvarchar(1000)
+	NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	N'"<wtxtAccountCardLevel_"+AgentAccountType.wAccountCard+">"', -- wL2FunctionCall - nvarchar(500)
+	NULL, -- wL3FormatCode - nvarchar(100)
+	NULL, -- wPostPrependText - nvarchar(50)
+	NULL, -- wPostAppendText - nvarchar(50)
+	NULL, -- wRemarks - nvarchar(200)
+	NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	)
+
+
+UPDATE RollsMary.dbo.mSMSLexL3
+SET wTemplateName = 'txtAccountCardCustomer_G'
+WHERE wTemplateType = 'SMS_AGENTACCOUNTTYPE_G' AND wTemplateName = 'txtAgentAccountType_G'
+
+UPDATE RollsMary.dbo.mSMSLexL3
+SET wTemplateName = 'txtAccountCardLevel_G'
+WHERE wTemplateType = 'SMS_AGENTACCOUNTTYPE_G' AND wTemplateName = 'txtAccountType_G_Level'
+
+INSERT INTO RollsMary.dbo.mSMSLexL3
+(
+    wSMSLex3Id,
+    wTemplateType,
+    wLang,
+    wRecipientType,
+    wTemplateName,
+    wTemplateDesc,
+    wValue
+)
+VALUES
+(   NULL,   -- wSMSLex3Id - int
+	'SMS_AGENTACCOUNTTYPE_G',  -- wTemplateType - varchar(50)
+	'zh-TW',  -- wLang - varchar(10)
+	5,   -- wRecipientType - int
+	N'txtAccountCardCustomer_A', -- wTemplateName - nvarchar(40)
+	N'尊盈客戶 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	N'尊盈客戶'  -- wValue - nvarchar(3000)
+	),
+(   NULL,   -- wSMSLex3Id - int
+	'SMS_AGENTACCOUNTTYPE_G',  -- wTemplateType - varchar(50)
+	'zh-TW',  -- wLang - varchar(10)
+	5,   -- wRecipientType - int
+	N'txtAccountCardCustomer_S', -- wTemplateName - nvarchar(40)
+	N'尊皇客戶 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	N'尊皇客戶'  -- wValue - nvarchar(3000)
+	),
+(   NULL,   -- wSMSLex3Id - int
+	'SMS_AGENTACCOUNTTYPE_G',  -- wTemplateType - varchar(50)
+	'zh-TW',  -- wLang - varchar(10)
+	5,   -- wRecipientType - int
+	N'txtAccountCardLevel_A', -- wTemplateName - nvarchar(40)
+	N'尊盈級別 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	N'尊盈級別'  -- wValue - nvarchar(3000)
+	),
+(   NULL,   -- wSMSLex3Id - int
+	'SMS_AGENTACCOUNTTYPE_G',  -- wTemplateType - varchar(50)
+	'zh-TW',  -- wLang - varchar(10)
+	5,   -- wRecipientType - int
+	N'txtAccountCardLevel_S', -- wTemplateName - nvarchar(40)
+	N'尊皇級別 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	N'尊皇級別'  -- wValue - nvarchar(3000)
+	),
+(   NULL,   -- wSMSLex3Id - int
+	'SMS_AGENTACCOUNTTYPE_G',  -- wTemplateType - varchar(50)
+	'zh-TW',  -- wLang - varchar(10)
+	5,   -- wRecipientType - int
+	N'txtVIPFollowStaff', -- wTemplateName - nvarchar(40)
+	N'VIP跟進人 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	N'VIP跟進人'  -- wValue - nvarchar(3000)
+	)

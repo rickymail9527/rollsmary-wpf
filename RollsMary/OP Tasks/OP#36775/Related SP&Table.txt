@@ -1,0 +1,216 @@
+﻿--1.[RollsMary].[spq].[GetRptMarkerCutPenaltyList]
+--2.[RollsMary].[spq].[GetRptSpecialMarkerCutPenaltyLst]
+--3.[RollsMary].[spq].[GetRptMarkerCutPenalty_AA77770_ChipTranSum]
+
+--4.insert data into RollsMary.dbo.mFunction
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'CUTPENALTYLSTRPT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction
+	(
+		wFunctionCd,
+		wParentCd,
+		wNamespace,
+		wActionType,
+		wStatus,
+		wDllName,
+		wSort,
+		wChkStaffCard,
+		wChkActionCode,
+		wChkAuthStaffCard,
+		wChkAuthActionCode,
+		wChkIVR,
+		wIsKeepLog,
+		wReqAgentLock,
+		wDesc
+	)
+	VALUES
+	( 'CUTPENALTYLSTRPT', 'ROLLING_SYSRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORTGRP', 'A', 'RollsMary.Report.dll', 7, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'' ),
+	( 'RMARKERCUTPENALTYLSTRPT', 'CUTPENALTYLSTRPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' ), 
+	( 'RMARKERCUTPENALTYLSTRPT', 'CUTPENALTYLSTRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 1, 'N', 'N', 'N', 'N', 'N', 'Y', 'N', N'' ),
+	( 'ROPSPECMARKERCUTPENALTYLSTRPT', 'CUTPENALTYLSTRPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 2, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' ), 
+	( 'ROPSPECMARKERCUTPENALTYLSTRPT', 'CUTPENALTYLSTRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 2, 'N', 'N', 'N', 'N', 'N', 'Y', 'N', N'' ),
+	( 'RFORSPECMARKERCUTPENALTYLSTRPT', 'CUTPENALTYLSTRPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 3, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' ), 
+	( 'RFORSPECMARKERCUTPENALTYLSTRPT', 'CUTPENALTYLSTRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 3, 'N', 'N', 'N', 'N', 'N', 'Y', 'N', N'' ),
+	( 'RCOMMARKERCUTPENALTYLSTRPT', 'CUTPENALTYLSTRPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 4, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' ), 
+	( 'RCOMMARKERCUTPENALTYLSTRPT', 'CUTPENALTYLSTRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 4, 'N', 'N', 'N', 'N', 'N', 'Y', 'N', N'' )
+END
+
+--5.insert data into RollsMary.dbo.mParam
+--借貸截息現況列表
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mParam WHERE wFunctionCd = 'RMARKERCUTPENALTYLSTRPT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mParam
+	(
+		wFunctionCd,
+		wParamName,
+		wLabelName,
+		wParamType,
+		wDesc,
+		wSourceType,
+		wSource,
+		wInputValidation,
+		wIsNull,
+		wInternalRemark,
+		wHasAllOption,
+		wSort
+	)
+	VALUES
+	('RMARKERCUTPENALTYLSTRPT', 'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}', 'global_txtAgent', 'UC_AGENT', N'', NULL, NULL, NULL, 'Y', N'戶口', 'N', NULL ), 
+	('RMARKERCUTPENALTYLSTRPT', 'pShowSubLevel={0}', '', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.ShowSubLevelRadioLst', NULL, 'N', N'單一(下線)', 'N', 1 ), 
+	('RMARKERCUTPENALTYLSTRPT', 'pShowLineGrp={0}', 'txtLineGrp', 'TEXTBOX', N'A-Z', NULL, NULL, NULL, 'Y', N'線組', 'N', 1 ), 
+	('RMARKERCUTPENALTYLSTRPT', 'pIncludeOthLineGrp={0}', 'txtIncludePartner', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'包括外柜數', 'N', 1 ), 
+	('RMARKERCUTPENALTYLSTRPT', 'pLocation={0}&pLocationName={1}&pLocationGrp={2}&pCompanies={3}&pCages={10}', 'global_txtComp', 'UC_COMP_L', N'', NULL, NULL, NULL, 'N', N'地區和公司', 'N', NULL ), 
+	('RMARKERCUTPENALTYLSTRPT', 'pSettleDate={0}', 'txtExpireDate', 'DATEPICKER', N'', NULL, NULL, NULL, 'N', N'到期日', 'N', NULL ), 
+	('RMARKERCUTPENALTYLSTRPT', 'pRefNo={0}', 'wRefNo', 'TEXTBOX', N'', NULL, NULL, NULL, 'Y', N'單號碼', 'N', 2 ), 
+	('RMARKERCUTPENALTYLSTRPT', 'pShowOverDueOnly={0}', 'global_txtTypeCode', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.RpRadioLst', NULL, 'N', N'過期M,全部', 'N', 2 ), 
+	('RMARKERCUTPENALTYLSTRPT', 'pType={0}', 'wIOUType', 'COMBOBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.CashTypeLst', NULL, 'N', N'借貸類', 'Y', 1 ), 
+	('RMARKERCUTPENALTYLSTRPT', 'pRollSource={0}', 'wRollSource', 'COMBOBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.RollSourceLst', '', 'N', N'借貸來源', 'N', 99 ), 
+	('RMARKERCUTPENALTYLSTRPT', 'pIncludeInactiveAccount={0}', 'txtIncludeInactiveAccount', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'連不活躍戶口', 'N', 2 )
+END
+
+--營運借貸截息現況列表
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mParam WHERE wFunctionCd = 'ROPSPECMARKERCUTPENALTYLSTRPT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mParam
+	(
+		wFunctionCd,
+		wParamName,
+		wLabelName,
+		wParamType,
+		wDesc,
+		wSourceType,
+		wSource,
+		wInputValidation,
+		wIsNull,
+		wInternalRemark,
+		wHasAllOption,
+		wSort
+	)
+	VALUES
+	('ROPSPECMARKERCUTPENALTYLSTRPT', 'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}', 'global_txtAgent', 'UC_AGENT', N'', NULL, NULL, NULL, 'Y', N'戶口', 'N', NULL ), 
+    ('ROPSPECMARKERCUTPENALTYLSTRPT', 'pShowSubLevel={0}', '', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.ShowSubLevelRadioLst', NULL, 'N', N'單一(下線)', 'N', 1 ), 
+    ('ROPSPECMARKERCUTPENALTYLSTRPT', 'pShowLineGrp={0}', 'txtLineGrp', 'TEXTBOX', N'A-Z', NULL, NULL, NULL, 'Y', N'線組', 'N', 1 ), 
+    ('ROPSPECMARKERCUTPENALTYLSTRPT', 'pIncludeOthLineGrp={0}', 'txtIncludePartner', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'包括外柜數', 'N', 1 ), 
+    ('ROPSPECMARKERCUTPENALTYLSTRPT', 'pLocation={0}&pLocationName={1}&pLocationGrp={2}&pCompanies={3}&pCages={10}', 'global_txtComp', 'UC_COMP_L', N'', NULL, NULL, NULL, 'N', N'地區和公司', 'N', NULL ), 
+    ('ROPSPECMARKERCUTPENALTYLSTRPT', 'pSettleDate={0}', 'txtExpireDate', 'DATEPICKER', N'', NULL, NULL, NULL, 'N', N'到期日', 'N', 1 ), 
+    ('ROPSPECMARKERCUTPENALTYLSTRPT', 'pRefNo={0}', 'wRefNo', 'TEXTBOX', N'', NULL, NULL, NULL, 'Y', N'單號碼', 'N', 2 ), 
+    ('ROPSPECMARKERCUTPENALTYLSTRPT', 'pShowOverDueOnly={0}', 'global_txtTypeCode', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.RpRadioLst', NULL, 'N', N'過期M,全部', 'N', 1 ), 
+    ('ROPSPECMARKERCUTPENALTYLSTRPT', 'pShowByCurrCode={0}', 'txtShowByCurrCode', 'CHECKBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.RpRadioLst', NULL, 'N', N'分貨幣顯示', 'N', 3 ), 
+    ('ROPSPECMARKERCUTPENALTYLSTRPT', 'pIncludeInactiveAccount={0}', 'txtIncludeInactiveAccount', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'連不活躍戶口', 'N', 2 )
+END
+
+--海外借貸截息現況列表
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mParam WHERE wFunctionCd = 'RFORSPECMARKERCUTPENALTYLSTRPT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mParam
+	(
+		wFunctionCd,
+		wParamName,
+		wLabelName,
+		wParamType,
+		wDesc,
+		wSourceType,
+		wSource,
+		wInputValidation,
+		wIsNull,
+		wInternalRemark,
+		wHasAllOption,
+		wSort
+	)
+	VALUES
+	('RFORSPECMARKERCUTPENALTYLSTRPT', 'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}', 'global_txtAgent', 'UC_AGENT', N'', NULL, NULL, NULL, 'Y', N'戶口', 'N', NULL ), 
+	('RFORSPECMARKERCUTPENALTYLSTRPT', 'pShowSubLevel={0}', '', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.ShowSubLevelRadioLst', NULL, 'N', N'單一(下線)', 'N', 1 ), 
+	('RFORSPECMARKERCUTPENALTYLSTRPT', 'pShowLineGrp={0}', 'txtLineGrp', 'TEXTBOX', N'A-Z', NULL, NULL, NULL, 'Y', N'線組', 'N', 1 ), 
+	('RFORSPECMARKERCUTPENALTYLSTRPT', 'pIncludeOthLineGrp={0}', 'txtIncludePartner', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'包括外柜數', 'N', 1 ), 
+	('RFORSPECMARKERCUTPENALTYLSTRPT', 'pLocation={0}&pLocationName={1}&pLocationGrp={2}&pCompanies={3}&pCages={10}', 'global_txtComp', 'UC_COMP_L', N'', NULL, NULL, NULL, 'N', N'地區和公司', 'N', NULL ), 
+	('RFORSPECMARKERCUTPENALTYLSTRPT', 'pSettleDate={0}', 'txtExpireDate', 'DATEPICKER', N'', NULL, NULL, NULL, 'N', N'到期日', 'N', 1 ), 
+	('RFORSPECMARKERCUTPENALTYLSTRPT', 'pRefNo={0}', 'wRefNo', 'TEXTBOX', N'', NULL, NULL, NULL, 'Y', N'單號碼', 'N', 2 ), 
+	('RFORSPECMARKERCUTPENALTYLSTRPT', 'pShowOverDueOnly={0}', 'global_txtTypeCode', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.RpRadioLst', NULL, 'N', N'過期M,全部', 'N', 1 ), 
+	('RFORSPECMARKERCUTPENALTYLSTRPT', 'pIncludeNonSettle={0}', 'txtIncludeNonSettle', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'包括未結算', 'N', 2 ), 
+	('RFORSPECMARKERCUTPENALTYLSTRPT', 'pIncludeInactiveAccount={0}', 'txtIncludeInactiveAccount', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'連不活躍戶口', 'N', 2 )
+END 
+
+--綜合借貸截息現況列表
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mParam WHERE wFunctionCd = 'RCOMMARKERCUTPENALTYLSTRPT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mParam
+	(
+		wFunctionCd,
+		wParamName,
+		wLabelName,
+		wParamType,
+		wDesc,
+		wSourceType,
+		wSource,
+		wInputValidation,
+		wIsNull,
+		wInternalRemark,
+		wHasAllOption,
+		wSort
+	)
+	VALUES
+	('RCOMMARKERCUTPENALTYLSTRPT', 'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}', 'global_txtAgent', 'UC_AGENT', N'', NULL, NULL, NULL, 'Y', N'戶口', 'N', NULL ), 
+	('RCOMMARKERCUTPENALTYLSTRPT', 'pShowSubLevel={0}', '', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.ShowSubLevelRadioLst', NULL, 'N', N'單一(下線)', 'N', 1 ), 
+	('RCOMMARKERCUTPENALTYLSTRPT', 'pShowLineGrp={0}', 'txtLineGrp', 'TEXTBOX', N'A-Z', NULL, NULL, NULL, 'Y', N'線組', 'N', 1 ), 
+	('RCOMMARKERCUTPENALTYLSTRPT', 'pIncludeOthLineGrp={0}', 'txtIncludePartner', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'包括外柜數', 'N', 1 ), 
+	('RCOMMARKERCUTPENALTYLSTRPT', 'pLocation={0}&pLocationName={1}&pLocationGrp={2}&pCompanies={3}&pCages={10}', 'global_txtComp', 'UC_COMP_L', N'', NULL, NULL, NULL, 'N', N'地區和公司', 'N', NULL ), 
+	('RCOMMARKERCUTPENALTYLSTRPT', 'pSettleDate={0}', 'txtExpireDate', 'DATEPICKER', N'', NULL, NULL, NULL, 'N', N'到期日', 'N', NULL ), 
+	('RCOMMARKERCUTPENALTYLSTRPT', 'pRefNo={0}', 'wRefNo', 'TEXTBOX', N'', NULL, NULL, NULL, 'Y', N'單號碼', 'N', 2 ), 
+	('RCOMMARKERCUTPENALTYLSTRPT', 'pShowOverDueOnly={0}', 'global_txtTypeCode', 'LISTBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.RpRadioLst', NULL, 'N', N'過期M,全部', 'N', 2 ), 
+	('RCOMMARKERCUTPENALTYLSTRPT', 'pType={0}', 'wIOUType', 'COMBOBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.CashTypeLst', NULL, 'N', N'借貸類', 'Y', 1 ), 
+	('RCOMMARKERCUTPENALTYLSTRPT', 'pRollSource={0}', 'wRollSource', 'COMBOBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.RollSourceLst', '', 'N', N'借貸來源', 'N', 99 ), 
+	('RCOMMARKERCUTPENALTYLSTRPT', 'pShowByCurrCode={0}', 'txtShowByCurrCode', 'CHECKBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.RpRadioLst', NULL, 'N', N'分貨幣顯示', 'N', 3 ), 
+	('RCOMMARKERCUTPENALTYLSTRPT', 'pIncludeNonSettle={0}', 'txtIncludeNonSettle', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'包括未結算', 'N', 4 )
+END 
+
+--6.insert data into RollsMary.dbo.mRptLang
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mRptLang WHERE wType = 'rMarkerCutPenaltyLstReport')
+BEGIN
+	INSERT INTO RollsMary.dbo.mRptLang
+	(
+	    wType,
+	    wLang,
+	    wFieldName,
+	    wItemDesc,
+	    wValue,
+	    wFontName,
+	    wFontSize
+	)
+	VALUES
+	('rMarkerCutPenaltyLstReport','zh-TW','txtTitle',N'借貸截息現況列表',N'借貸截息現況列表',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtLineGrp',N'線組',N'線組',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtAgentCode',N'戶號',N'戶號',N'貨幣',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtAgentCName',N'戶口名稱',N'戶口名稱',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtRealCustName',N'有實名登記客人名稱',N'有實名登記客人名稱',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtCurDateTime',N'貸款時間',N'貸款時間',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtPenaltyDate',N'罰息日期',N'罰息日期',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtRefNo',N'單號碼',N'單號碼',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtPenaltyRate',N'息率',N'息率',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtOutstandingAmt',N'尚欠金額',N'尚欠金額',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtOutstanding_Round',N'尚欠金額(四捨5入)',N'尚欠金額(四捨5入)',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtOutstanding_Penalty',N'尚欠金額利息',N'尚欠金額利息',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtFreezeAmt',N'凍結',N'凍結',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtRptFreezeAmt_Round',N'凍結金額(四捨5入)',N'凍結金額(四捨5入)',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtRptFreezeAmt_Penalty',N'凍結金額利息',N'凍結金額利息',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtFreezeOutstanding',N'扣後尚欠',N'扣後尚欠',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtUplvlAgent',N'上線',N'上線',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtDirectCredit_CreditDay',N'天期',N'天期',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtDiffCreditDay',N'天期差',N'天期差',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtDays',N'日數',N'日數',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtDeadline',N'限期',N'限期',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtSubTotal',N'小計',N'小計',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtOverdueMarkerM',N'過期M',N'過期M',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtAgentLineGrp',N'代理線組',N'代理線組',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtShareLineGrp',N'股東線組',N'股東線組',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtReducePenaltyRate',N'減息率(或舊數)',N'減息率(或舊數)',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtCashM',N'現金M',N'現金M',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtDayOrMonthSettle',N'日結/月結數',N'日結/月結數',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtHoldCommNoCollect',N'HOLD佣不收',N'HOLD佣不收',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtAA77770FreezeAmt',N'AA77770凍結',N'AA77770凍結',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtChipFreezeAmt',N'存卡凍結',N'存卡凍結',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtCompNoCollect',N'公司不收',N'公司不收',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtTotalCapital',N'總本金',N'總本金',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtCurDayPenalty',N'當日利息數',N'當日利息數',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtCompanyTotalAmt',N'公司總數',N'公司總數',N'新細明體',11),
+	('rMarkerCutPenaltyLstReport','zh-TW','txtSumAgentAndShareAmt',N'綜合(代理+股東)',N'綜合(代理+股東)',N'新細明體',11)
+END

@@ -1,0 +1,2 @@
+--Current user fundin Data import to walle
+ [util].[Sync_TelebetTran_To_TelebetAgentWalletTran]
