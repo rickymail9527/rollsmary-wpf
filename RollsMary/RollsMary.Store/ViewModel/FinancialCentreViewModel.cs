@@ -1129,7 +1129,7 @@ namespace RollsMary.Store.ViewModel {
 
                             AmountLock = false;
                         }
-                       
+
                     } else {
                         try {
                             if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
@@ -1144,7 +1144,7 @@ namespace RollsMary.Store.ViewModel {
                             }
                         } catch (Exception ex) {
                             AmountLock = false;
-                        }     
+                        }
                     }
                     Gen_Remark();
                     break;
@@ -2389,11 +2389,48 @@ namespace RollsMary.Store.ViewModel {
         private bool __iswMIType = false;
         public bool IswMIType { get { return __iswMIType; } set { Set(() => IswMIType, ref __iswMIType, value); } }
 
-        private char __wIsInterest = 'N';
         public char wIsInterest {
-            get { return __wIsInterest; }
-            set { Set(() => wIsInterest, ref __wIsInterest, value); }
+            get { return (wIsInterest_PJ == 'Y' || wIsInterest_Store == 'Y') ? 'Y' : 'N'; }
         }
+
+        private bool __wIsInterest_Lock = false;
+
+        private char __wIsInterest_PJ = 'N';
+        public char wIsInterest_PJ {
+            get { return __wIsInterest_PJ; }
+            set {
+                Set(() => wIsInterest_PJ, ref __wIsInterest_PJ, value);
+                if (!__wIsInterest_Lock) {
+                    try {
+                        __wIsInterest_Lock = true;
+                        wIsInterest_Store = 'N';
+                    } catch (Exception ex) {
+
+                    } finally {
+                        __wIsInterest_Lock = false;
+                    }
+                }
+            }
+        }
+
+        private char __wIsInterest_Store = 'N';
+        public char wIsInterest_Store {
+            get { return __wIsInterest_Store; }
+            set {
+                Set(() => wIsInterest_Store, ref __wIsInterest_Store, value);
+                if (!__wIsInterest_Lock) {
+                    try {
+                        __wIsInterest_Lock = true;
+                        wIsInterest_PJ = 'N';
+                    } catch (Exception ex) {
+
+                    } finally {
+                        __wIsInterest_Lock = false;
+                    }
+                }
+            }
+        }
+
 
         public bool Vis_IsInterest {
             get { return FinancialServiceType == "DEPOSIT" && FinancialTranType == "HOLD"; }
@@ -4251,6 +4288,8 @@ namespace RollsMary.Store.ViewModel {
                                         wOperateRefNo = wOperateRefNo
                                         ,
                                         wIsInterest = wIsInterest
+                                        ,
+                                        wMIType = (wIsInterest_PJ == 'Y') ? "PJ_HOLD" : (wIsInterest_Store == 'Y') ? "STORE_HOLD" : ""
                                     } :
                                     new CapitalTranDtl() {
                                         DtlID = _tmpDtlCount,

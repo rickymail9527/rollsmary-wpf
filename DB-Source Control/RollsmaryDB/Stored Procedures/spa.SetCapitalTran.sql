@@ -753,7 +753,10 @@ CREATE PROCEDURE [spa].[SetCapitalTran]
 								exec spaGetAutoGenRefNo @sCompNo,@sLocationGrp, @sGenType, @sRefNo output
 
 								UPDATE #sDataSet_SetCapitalTran 
-								SET wRefNo = CASE WHEN wIsInterest = 'Y' THEN @sRefNo + '-PC' ELSE @sRefNo END 
+								SET wRefNo = CASE 
+									WHEN wMIType = 'PJ_HOLD' THEN @sRefNo + '-PC' 
+									WHEN wMIType = 'STORE_HOLD' THEN @sRefNo + '-FZ' 
+									ELSE @sRefNo END 
 								WHERE wRowNum = @sRuningIndex
 							END
 						END
