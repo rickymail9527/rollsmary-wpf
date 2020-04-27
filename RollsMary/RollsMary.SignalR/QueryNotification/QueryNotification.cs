@@ -122,12 +122,12 @@ namespace RollsMary.QueryNotification {
                 var _queryNames = __nameToQueryListener.Keys;    // Use query name as routing key. 
                 __rabbitClient = new RabbitClient();
                 __rabbitClient.StartService(_queryNames);
-                __rabbitClient.OnQueryNotificationDataReceived += (pSender, pData) => {
+                __rabbitClient.OnQueryNotificationDataReceived += (sender, data) => {
                     if (__disposed) {
                         return;
                     }
 
-                    __nameToQueryListener[pData.QueryName].ProcessDataChanged(pData.DataTable);
+                    __nameToQueryListener[data.QueryName].ProcessDataChanged(data.DataTable);
                 };
             }
             else {
