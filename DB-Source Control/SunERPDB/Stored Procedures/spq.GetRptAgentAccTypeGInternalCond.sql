@@ -9,8 +9,9 @@ CREATE PROCEDURE [spq].[GetRptAgentAccTypeGInternalCond](
 	  2020-02-03,OP#36389 [新會籍] 尊悅卡內部條件報表優化，新增一個Filter週期
 	  2020-02-05 OP#36675,轉碼排除 program下水(eRollTran.wProgramCentreRID 不為空)
 	  2020-03-24,OP#36389 添加F數當月下水 (萬)
+	  2020-04-27,OP#36389 修改A數和B數計算, 判斷“當月下水達標”條件
 
-	  EXEC spq.GetRptAgentAccTypeGInternalCond '',''
+	  EXEC spq.GetRptAgentAccTypeGInternalCond '','','2016','04'
 	*/
 	@pAgentCodeIn VARCHAR(14) ,
 	@pSpecialAccountType VARCHAR(10),
@@ -206,15 +207,7 @@ BEGIN
 	--   INNER JOIN cteLastTwoMonthEveryCapitalMoreThan300000  mt ON mt.AgentCodeIn = cal.AgentCodeIn AND mt.wYearMth = yml.wYearMth 
 	--   GROUP BY cal.AgentCodeIn
 	--),
-	 ;WITH  cteCurMonthWinLoss AS(
-		--本月上下數
-		SELECT tptc.AgentCodeIn, ABS(SUM(IIF(tptc.RecType = 'LEAVE',1,-1) * tptc.Amt)) / @sBaseAmt AS WinLossAmt10k
-		FROM #TempPitTranCapital tptc
-		--WHERE tptc.PitYear = @sCurYear AND
-		--	  tptc.PitMonth = @sCurMonth
-		GROUP BY tptc.AgentCodeIn
-		HAVING SUM(IIF(tptc.RecType = 'LEAVE',1,-1) * tptc.Amt) < 0 --只拿輸錢的
-	),cteCurMonthPlayTypeWinLoss AS(
+	 ;WITH cteCurMonthPlayTypeWinLoss AS(
 		--本月上下數
 		SELECT tptc.AgentCodeIn, 
 			   SUM(IIF(tptc.PlayType = 'A' AND mc.wCompNo IS NOT NULL,IIF(tptc.RecType = 'LEAVE',1,-1) * tptc.Amt,0)) * -1 / @sBaseAmt AS CurMthWinLossAPlay10k, --當月下水(萬)(A數), 注意：有可能顯示負數，代表贏錢
@@ -226,6 +219,12 @@ BEGIN
 		--WHERE tptc.PitYear = @sCurYear AND
 		--	  tptc.PitMonth = @sCurMonth
 		GROUP BY tptc.AgentCodeIn
+	), cteCurMonthWinLoss AS(
+		--本月上下數
+		SELECT cmt.AgentCodeIn,
+		 ABS(ISNULL(cmt.CurMthWinLossAPlay10k,0)+ISNULL(cmt.CurMthWinLossBPlay10k,0)) AS WinLossAmt10k
+		FROM cteCurMonthPlayTypeWinLoss cmt
+		WHERE ISNULL(cmt.CurMthWinLossAPlay10k,0)+ISNULL(cmt.CurMthWinLossBPlay10k,0) > 0   --只查正数 代表输钱
 	),cteForeignWinLoss AS(
 	  SELECT ABS(SUM(aft.wWinLossHKD))/@sBaseAmt AS  CurMthWinLossFPlay10k, 
 	         aft.wAgentCodeIn
