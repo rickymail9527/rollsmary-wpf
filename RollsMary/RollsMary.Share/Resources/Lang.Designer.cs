@@ -160,6 +160,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 賬房取消.
+        /// </summary>
+        public static string action_CAGECANCEL_type {
+            get {
+                return ResourceManager.GetString("action_CAGECANCEL_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賬房處理.
         /// </summary>
         public static string action_CAGEPROCESS_type {
