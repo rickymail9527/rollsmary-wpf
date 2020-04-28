@@ -130,7 +130,7 @@
                                                 <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtCreditApplicationRefNoTitle}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding EffectiveDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtStartDate}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding CreditExpiryDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtEndDate}" />
-                                                <GridViewColumn DisplayMemberBinding="{Binding AppliedAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_WITHOUT_TRAIL_ZERO_FORMAT}}" Header="{x:Static lang:Lang.txtCreditApplicationAppliedAmtTitle}" />
+                                                <GridViewColumn DisplayMemberBinding="{Binding AppliedAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCreditApplicationAppliedAmtTitle}" />
                                             </GridView>
                                         </b:ListViewEx.View>
                                     </b:ListViewEx>
