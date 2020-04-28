@@ -2733,7 +2733,7 @@ namespace RollsMary.Agent.ViewModel {
                 LoadAgentSummaryProfileNotify(GetAgentSummaryRt.pAgentCodeIn);
 
                 //2020-04-14，OP#37040,查數易內相關客人HIT中黑名單時需要彈出提示 
-                LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, GetAgentSummaryRt.pAgentCodeIn);
+                // LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, GetAgentSummaryRt.pAgentCodeIn);
             } finally {
                 this.IsBusy = false;
             }
@@ -5391,6 +5391,8 @@ namespace RollsMary.Agent.ViewModel {
                 case "CUSTOMER":
                     if (!IsShowCustomerDtl) {
                         Load_CustLst();
+                        //2020-04-28 OP#37040,查數易內Click開相關客人,HIT中黑名單時需要彈出提示 
+                        LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, GetAgentSummaryRt.pAgentCodeIn);
                     }
                     IsShowCustomerDtl = !IsShowCustomerDtl;
                     break;
