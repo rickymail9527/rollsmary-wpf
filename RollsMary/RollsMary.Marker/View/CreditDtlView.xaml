@@ -79,7 +79,7 @@
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtIOUContractNo}" />
                                     <TextBox
                                         x:Name="tbIOUContractNo"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         IsReadOnly="True"
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding wIOUContractNo}" />
@@ -243,7 +243,7 @@
                                         x:Name="numCreditAmt"
                                         Grid.Row="1"
                                         Grid.Column="3"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}">
                                         <i:Interaction.Triggers>
@@ -256,6 +256,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -303,7 +304,8 @@
                                             </i:EventTrigger>
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
-                                            <Binding
+                                            <Binding 
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -471,7 +473,7 @@
                                         x:Name="numYellowCreditAmt"
                                         Grid.Row="8"
                                         Grid.Column="3"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
                                         Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
@@ -485,6 +487,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -555,7 +558,7 @@
                                         x:Name="numForeignCreditAmt"
                                         Grid.Row="10"
                                         Grid.Column="3"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
                                         Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
@@ -569,6 +572,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -641,7 +645,7 @@
                                         x:Name="numCashLoanAmt"
                                         Grid.Row="12"
                                         Grid.Column="3"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
                                         Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
@@ -655,6 +659,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -692,7 +697,7 @@
                                         x:Name="numMasterCasinoCreditAmt"
                                         Grid.Row="13"
                                         Grid.Column="3"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
                                         Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
@@ -706,6 +711,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -743,7 +749,7 @@
                                         x:Name="numExtGrpCreditAmt"
                                         Grid.Row="14"
                                         Grid.Column="3"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
                                         Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
@@ -757,6 +763,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -795,7 +802,7 @@
                                         x:Name="numPokerCreditAmt"
                                         Grid.Row="15"
                                         Grid.Column="3"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
                                         Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
@@ -809,6 +816,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -847,7 +855,7 @@
                                         x:Name="numPokerPropsCreditAmt"
                                         Grid.Row="16"
                                         Grid.Column="3"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         PreviewTextInput="NumberValidationTextBox"
                                         Style="{StaticResource TextBoxStyle}"
                                         Visibility="{Binding DataContext.BaseIsTelB, RelativeSource={RelativeSource AncestorType=local:BaseCore}, Converter={StaticResource InverseBoolToVisibilityConverter}}">
@@ -861,6 +869,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"

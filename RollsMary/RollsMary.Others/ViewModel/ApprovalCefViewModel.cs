@@ -1,14 +1,14 @@
-﻿using System;
-using System.Linq;
-using System.Windows;
-using System.Windows.Forms.Integration;
-using CefSharp;
+﻿using CefSharp;
 using RollsMary.Base.Model;
 using RollsMary.Others.Helper;
 using RollsMary.Others.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Linq;
+using System.Windows;
+using System.Windows.Forms.Integration;
 
 namespace RollsMary.Others.ViewModel {
 
@@ -67,15 +67,25 @@ namespace RollsMary.Others.ViewModel {
         }
 
         public override void Preload() {
+            if (ParamIn?.bData != null) {
+                _filter = (ApprovalFilterModel)ParamIn.bData;
+            } else {
+                _filter = new ApprovalFilterModel {
+                    actionType = "NONE"
+                };
+            }
 
             var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
             WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "approval");
+            WinFormsBrowser.FrameLoadEnd += (sender, args) => {
+                if (args.Frame.IsMain) {
+                    _winFormsBrowser.ExecuteScriptAsync($"setApprovalFilterInfo('{SerializeFilterInfo.ToJson(_filter)}')");
+                }
+            };
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
 
-            if (ParamIn?.bData != null) {
-                _filter = (ApprovalFilterModel)ParamIn.bData;
-            }
+
 
 
             //RegisterMessage();

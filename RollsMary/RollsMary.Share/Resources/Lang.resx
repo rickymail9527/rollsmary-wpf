@@ -33650,4 +33650,7 @@
 	<data name="action_CAGEPROCESS_type" xml:space="preserve">
     <value>賬房處理</value>
   </data>
+	<data name="action_CAGECANCEL_type" xml:space="preserve">
+    <value>賬房取消</value>
+  </data>
 </root>
