@@ -371,7 +371,7 @@ BEGIN
 										ELSE maNew.wAgentNo END) ,
 					maNew.wShareGrp,
 				   wShareLevel = @sNewShareLevel ,
-				   wAgentLevel = (ma.wAgentLevel - @sAgentLevel + @sNewAgentLevel)  
+				   wAgentLevel = (ma.wAgentLevel - @sAgentLevel + @sNewAgentLevel)  + IIF(@pIsTargetAgentCopy = 'Y', 1, 0)
 				FROM dbo.mAgent AS ma
 				INNER JOIN cteNewAgentList maNew ON ma.wAgentCodeIn = maNew.wAgentCodeIn_From;
 
@@ -552,7 +552,7 @@ BEGIN
 							maOrg.wIntroducerCodeIn, 
 							maOrg.wIntroducerCodeIn2, maOrg.wIntroducerRemark, sal.wAllLevelAgentCodeIn, maOrg.wMemberCardNo, maOrg.wAuComm, maOrg.wAuStore, maOrg.wAuIOU, maOrg.wAuRoom, 
 							maOrg.wAuTicket, maOrg.wAuExp, maOrg.wAuStoreBook, maOrg.wAuOther, maOrg.wAuOtherRemark, maOrg.wRelateAgentCodeIn, wAccountType = 'N01', maOrg.wAccountType1, 
-							wCreateDate = @sNow, 
+							wCreateDate = IIF(@pIsTargetAgentCopy = 'Y',maOrg.wCreateDate, @sNow), 
 							maOrg.wTerminateDate, 
 							maNewLvl.wLineGrp,
 							maOrg.wStatus, maOrg.wCurAgentCodeIn, maOrg.wCurAgentCode, maOrg.wType,
@@ -610,7 +610,7 @@ BEGIN
 							sal.wAllLevelAgentCodeIn + + sau.wAgentCodeIn +'|', 
 							maOrg.wMemberCardNo, maOrg.wAuComm, maOrg.wAuStore, maOrg.wAuIOU, maOrg.wAuRoom, 
 							maOrg.wAuTicket, maOrg.wAuExp, maOrg.wAuStoreBook, maOrg.wAuOther, maOrg.wAuOtherRemark, maOrg.wRelateAgentCodeIn, wAccountType = 'N01', maOrg.wAccountType1, 
-							wCreateDate = @sNow, 
+							wCreateDate =  IIF(@pIsTargetAgentCopy = 'Y', maOrg.wCreateDate, @sNow), 
 							maOrg.wTerminateDate, 
 							maNewLvl.wLineGrp,
 							maOrg.wStatus, maOrg.wCurAgentCodeIn, maOrg.wCurAgentCode, maOrg.wType,
