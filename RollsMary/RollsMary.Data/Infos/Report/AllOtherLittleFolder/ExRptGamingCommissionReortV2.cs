@@ -71,6 +71,8 @@ namespace RollsMary.Data.Infos.Report {
                 int _formatColNum = _defRowNum;
                 string _tmpDNAgentCodeIn = "";
 
+                _ws.Name = pCompaniesStr + "-J12";
+                _ws.Cells["F7"].Value = pCompaniesStr;
                 _ws.Cells["C7"].Value = GetMonthName(pDatePeroid.Substring(4, 2)) + " " + pDatePeroid.Substring(0, 4);
                 _ws.Cells["C5"].Value = _HeaderName;
                 _ws.Cells["H7"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
@@ -124,11 +126,11 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[8, _headRowTaget].Style = _ws.Cells[8, 1].Style;
                     _ws.Cells[8, _headRowTaget].Value = _ws.Cells["L1"].Value;
                     _ws.Cells[5, _headRowTaget].Style = _ws.Cells["K6"].Style;
-                    _ws.Cells[5, _headRowTaget].Value = _ws.Cells["K6"].Value + pCompaniesStr;
+                    //_ws.Cells[5, _headRowTaget].Value = _ws.Cells["K6"].Value + pCompaniesStr;
                     _ws.Cells["L1"].Value = "";
-                    _ws.Cells["K6"].Value = "";
+                    //_ws.Cells["K6"].Value = "";
                     foreach (var _i in _spqGetRptCommissionResult) {
-                        if (_tmpDNAgentCodeIn != "" && (_i.wDnAgentCodeIn != _tmpDNAgentCodeIn || _i.wDataType == "B")) {
+                        if (_tmpDNAgentCodeIn == "" || _i.wDataType == "B" || (_tmpDNAgentCodeIn != "" && _i.wDnAgentCodeIn != _tmpDNAgentCodeIn)) {
                             _formatColNum = _defColNum;
                             for (int i = 1; i <= Convert.ToInt32(countRecord.Counts); i++) {
                                 _ws.Cells[_RowNum, _formatColNum].Style = _ws.Cells[9, 1].Style;
