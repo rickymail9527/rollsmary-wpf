@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interactivity;
@@ -491,7 +492,7 @@ namespace RollsMary.Marker.ViewModel {
                         }
 
                         if (isPreload && ParamIn.bMsg != null && ParamIn.bMsg.Equals(CreditApplicationCreditType.TEMP)) {
-                            PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo);
+                            Task.Run(() => PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo));
                             isPreload = false;
                         }
                         //else {
