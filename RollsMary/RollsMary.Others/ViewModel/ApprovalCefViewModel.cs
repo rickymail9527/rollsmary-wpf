@@ -81,13 +81,8 @@ namespace RollsMary.Others.ViewModel {
                 };
             }
 
-            var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
-            WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "approval");
-            WinFormsBrowser.FrameLoadEnd += (sender, args) => {
-                if (args.Frame.IsMain) {
-                    _winFormsBrowser.ExecuteScriptAsync($"setApprovalFilterInfo('{SerializeFilterInfo.ToJson(_filter)}')");
-                }
-            };
+            ReloadPage();
+
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
 
@@ -99,9 +94,21 @@ namespace RollsMary.Others.ViewModel {
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            if (ParamIn?.bData != null) {
-                _filter = (ApprovalFilterModel)ParamIn.bData;
+            if (pFunctionCd == "CREDITDTL" && pRtn?.bData is ApprovalFilterModel) {
+                _filter = (ApprovalFilterModel)pRtn.bData;
+
+                ReloadPage();
             }
+        }
+
+        private void ReloadPage() {
+            var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
+            WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "approval");
+            WinFormsBrowser.FrameLoadEnd += (sender, args) => {
+                if (args.Frame.IsMain) {
+                    _winFormsBrowser.ExecuteScriptAsync($"setApprovalFilterInfo('{SerializeFilterInfo.ToJson(_filter)}')");
+                }
+            };
         }
 
         //Execute js function from React
