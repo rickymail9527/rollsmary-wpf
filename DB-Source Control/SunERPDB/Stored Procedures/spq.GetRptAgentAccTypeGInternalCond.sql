@@ -167,12 +167,14 @@ BEGIN
 		wYearMth = msp.wYear + msp.wMonth,
 		wWinLossHKD = (eftd.wWinLoss * ISNULL(mcp.wFxRateDivide,mcp2.wFxRateDivide *eftd.wCapitalFxRate / eftd.wCapitalFxRateDiv))
 		FROM Rollsmary.dbo.eForeignTranDtl AS eftd
+			INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = eftd.wAgentCodeIn
 			INNER JOIN Rollsmary.dbo.mForeignGameSite AS mfgs ON eftd.wGameSite = mfgs.wGameSiteCode
 			INNER JOIN Rollsmary.dbo.mSettlePeriod AS msp WITH (NOLOCK) ON msp.wCompNo = 95 AND eftd.wCurDateTime BETWEEN msp.wStartDateTime AND msp.wEndDateTime
 			LEFT JOIN Rollsmary.dbo.mCurrencyPeriod mcp ON mcp.wCurrCode = 'HKD' AND mcp.wToCurrCode = eftd.wCapitalCurrCode AND mcp.wDate = eftd.wDate
 			LEFT JOIN Rollsmary.dbo.mCurrencyPeriod mcp2 ON mcp2.wCurrCode = 'HKD' AND mcp2.wToCurrCode = eftd.wCustCurrCode AND mcp2.wDate = eftd.wDate
 		WHERE eftd.wStatusForeign NOT IN ('4', '9') and eftd.wGameSite in(205,203)
-		      AND  msp.wYear = @sCurYear AND msp.wMonth = @sCurMonth
+		      AND msp.wYear = @sCurYear AND msp.wMonth = @sCurMonth
+			  AND LEFT(ma.wAccountType,1) = 'G'
 
 	;WITH cteAgentList AS(
 		SELECT tptc.AgentCodeIn AS wAgentCodeIn FROM #TempPitTranCapital tptc
