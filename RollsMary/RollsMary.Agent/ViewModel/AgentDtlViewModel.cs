@@ -6751,9 +6751,8 @@ namespace RollsMary.Agent.ViewModel {
                                 _agentDtlResultOld = _agentDtlResultOld == null ? "" : Share.Global.OptionLst.IDTypeOptionLst.Options.Where(q => q.Key == (_agentDtlResultOld.ToString())).FirstOrDefault().Title;
                                 break;
                             case "wOverseasArea":
-                                List<string> _areasListNew = (_agentDtlResultNew.ToString()).Split(',').ToList();
-                                List<string> _areasListOld = (_agentDtlResultOld.ToString()).Split(',').ToList();
-                                if (!string.IsNullOrEmpty(_agentDtlResultNew.ToString())) {
+                                if (_agentDtlResultNew != null) {
+                                    List<string> _areasListNew = (_agentDtlResultNew.ToString()).Split(',').ToList();
                                     for (int i = 0; i < _areasListNew.Count(); i++) {
                                         if (_areasListNew[i].Contains("OTHERS")) {
                                             OverseasTimesOthers = _areasListNew[i].Replace("OTHERS|", "").Replace("|", "");
@@ -6768,7 +6767,8 @@ namespace RollsMary.Agent.ViewModel {
                                         _agentDtlResultNew = _agentDtlResultNew.ToString().Replace("OTHERS|", "").Replace("|", "").Replace(OverseasTimesOthers, "");
                                     }
                                 }
-                                if (!string.IsNullOrEmpty(_agentDtlResultOld.ToString())) {
+                                if (_agentDtlResultOld != null) {
+                                    List<string> _areasListOld = (_agentDtlResultOld.ToString()).Split(',').ToList();
                                     for (int i = 0; i < _areasListOld.Count(); i++) {
                                         if (_areasListOld[i].Contains("OTHERS")) {
                                             OverseasTimesOthers_ORG = _areasListOld[i].Replace("OTHERS|", "").Replace("|", "");
