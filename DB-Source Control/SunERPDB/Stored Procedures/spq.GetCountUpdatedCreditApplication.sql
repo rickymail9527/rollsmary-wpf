@@ -19,8 +19,7 @@ BEGIN
 	FROM [SUNERP].[dbo].[CreditApplication] ca
 	LEFT JOIN RollsMary.dbo.mUsr mu WITH (NOLOCK) ON ca.UpdBy = mu.RowID
 	WHERE 
-		ca.CreditTranRID IS NULL AND ca.RecStatus = 'A' 
-		AND ca.UpdDT > @pLatestUpdateTime
+		ca.CreditTranRID IS NULL AND ca.RecStatus = 'A'
 END;
 
 GO
