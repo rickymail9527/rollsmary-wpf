@@ -430,7 +430,7 @@ namespace RollsMary.Core.ViewModel {
                             SunAppsQRCodeVlaue = _res;
                             ShowQRCodeBtnValue = _res.serviceType.ToString();
                             QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
-                            UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName);
+                            UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
 
                         } else {
                             ShowDialogMessage_QRCode(_res, "此戶口不存在", "MISSING_AGENT", DialogType.Information);
@@ -755,7 +755,7 @@ namespace RollsMary.Core.ViewModel {
             __broadcast = XDBroadcast.CreateBroadcast(mode, false);
         }
 
-        private async void UpdateAgentDataFromInputDevice(string pAgentCode, string pAgentName) {
+        private async void UpdateAgentDataFromInputDevice(string pAgentCode, string pAgentName, bool pCheckCardCode = true) {
             await Task.Delay(1);
 
             try {
@@ -788,7 +788,7 @@ namespace RollsMary.Core.ViewModel {
                                     UcAgentCdVMCardReader.PropertyChanged += UcAgentCdVMCardReader_PropertyChanged;
 
 
-                                    RefreshCardReadBarData();
+                                    RefreshCardReadBarData(pCheckCardCode);
                                 }
                             }
                         }
@@ -1097,10 +1097,14 @@ namespace RollsMary.Core.ViewModel {
             });
         }
 
-        private void RefreshCardReadBarData() {
+        private void RefreshCardReadBarData(bool pCheckCardCode = true) {
             Task.Run(async () => {
                 await Task.Delay(1);
-                UcAgentCdVMCardReader.GetCardCode();
+
+                if (pCheckCardCode) {
+                    UcAgentCdVMCardReader.GetCardCode();
+                }
+                
                 UcAgentCdVMCardReader.GetAgentInfo();
             });
         }
