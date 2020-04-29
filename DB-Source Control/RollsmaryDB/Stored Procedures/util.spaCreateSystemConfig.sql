@@ -465,13 +465,14 @@ BEGIN
 					AND @sCurDate BETWEEN wStartDate AND wEndDate;
 
 			--下一個月
-			SELECT TOP 1 @sNextYearMth = wYear + wMonth
-			FROM dbo.mSettlePeriod
-			WHERE wCompNo = 10 and  wYear + wMonth > @sYearMth
-			order by wYear + wMonth;
+			SELECT TOP 1 @sNextYearMth = FORMAT(DATEADD(MONTH, 1 , CAST(wYear + '-'+ wMonth + '-01' as DATE)),'yyyyMM')
+				FROM dbo.mSettlePeriod
+				WHERE wCompNo = 10
+					AND @sCurDate BETWEEN wStartDate AND wEndDate;
 
-			IF DATEPART(DAY,@sCurDate) >= 5  AND --每月5號生成， 如果5號沒有Gen到， 生成RUN時也會GEN
-				(@sNextYearMth IS NOT NULL) AND (SELECT COUNT(1) FROM dbo.mBPlaySet bs WHERE bs.wYearMth = @sNextYearMth) = 0
+			IF DATEPART(DAY,@sCurDate) >= 5   --每月5號生成， 如果5號沒有Gen到， 生成RUN時也會GEN
+				AND (SELECT COUNT(1) FROM dbo.mBPlaySet bs WHERE bs.wYearMth = @sNextYearMth) = 0  
+				AND EXISTS(SELECT * FROM dbo.mSettlePeriod msp WHERE msp.wCompNo = 10 AND msp.wYear + msp.wMonth = @sNextYearMth) --Check下一個月mSettlePeriod 存在才Gen
 			BEGIN
 				CREATE TABLE #sBPlaySet(
 					[RowID] [BIGINT] IDENTITY(1,1) NOT NULL,
