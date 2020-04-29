@@ -149,6 +149,8 @@ namespace RollsMary.Core.Service {
 
         GetSMSDisplayTypeListRp GetSMSDisplayTypeList();
 
+        Task<GetCashTransferRefundCountRp> GetCashTransferRefundCountAsync(GetCashTransferRefundCountRt pRt);
+
         GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt);
 		
 		GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt);

@@ -222,6 +222,7 @@
     <Compile Include="Model\IOUCallingListModel.cs" />
     <Compile Include="Model\IVRActionVerifyRequestModel.cs" />
     <Compile Include="Model\IVRDirectCallingModel.cs" />
+    <Compile Include="Model\LookUpItemRecTypeModel.cs" />
     <Compile Include="Model\MDAgentInfoModel.cs" />
     <Compile Include="Model\MDAgentTripSubTtlModel.cs" />
     <Compile Include="Model\MDAgentTripDataList_Month_MDDModel.cs" />
@@ -246,6 +247,7 @@
     <Compile Include="Model\Messages\UcMDMonthScheduleStartTimeChangedMessage.cs" />
     <Compile Include="Model\Messages\UpdateCreditApplicationCountMessage.cs" />
     <Compile Include="Model\Messages\UpdateRemittanceShiftCountMessage.cs" />
+    <Compile Include="Model\Messages\UpdateCashTransferRefundCountMessage.cs" />
     <Compile Include="Model\Messages\UpdateRemittanceTranExchangeCountMessage.cs" />
     <Compile Include="Model\Messages\UpdateReqBookingQtyMessage.cs" />
     <Compile Include="Model\Messages\UpdateTelebetTranFundInRequestCountMessage.cs" />

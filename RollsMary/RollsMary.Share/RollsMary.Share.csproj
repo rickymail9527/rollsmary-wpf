@@ -115,6 +115,7 @@
   <ItemGroup>
     <Compile Include="Class\CustomHttpBinding.cs" />
     <Compile Include="Global\Constants\AgentAchievement.cs" />
+    <Compile Include="Global\Constants\CashTransferRefundStatus.cs" />
     <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
     <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
@@ -189,6 +190,9 @@
     <Compile Include="Global\OptionLst\AgentDtlFieldNameOptLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\CRM\CRMCashTransferRefundStatusLst.cs" />
+    <Compile Include="Global\OptionLst\CRM\CRMTransferRefundStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\CRM\CRMTransferRefundTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollingIncludeProgramOptLst.cs" />
     <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />
@@ -1931,6 +1935,11 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\Display.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\btn_cancel.png" />
+    <Resource Include="Resources\Images\btn_complete.png" />
+    <Resource Include="Resources\Images\btn_process.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

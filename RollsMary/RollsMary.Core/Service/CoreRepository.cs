@@ -939,6 +939,18 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public async Task<GetCashTransferRefundCountRp> GetCashTransferRefundCountAsync(GetCashTransferRefundCountRt pRt) {
+            GetCashTransferRefundCountRp _rtn = new GetCashTransferRefundCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCashTransferRefundCountAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt) {
             GetUpdateEndPointRp _rtn = new GetUpdateEndPointRp();
             using (var _client = CreateClient()) {

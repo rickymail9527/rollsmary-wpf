@@ -68,6 +68,7 @@ namespace RollsMary.Core.ViewModel {
         private SearchCRMBookingViewModel __searchCRMBookingVM = null;
         private DispatcherTimer __timer;
         private DispatcherTimer __telbTimer;
+        private DispatcherTimer __cashTransferRefundTimer;
         private DispatcherTimer __creditApplicationTimer;
         private DispatcherTimer __pitTimer;
         private DispatcherTimer __exchangeTimer;
@@ -105,6 +106,11 @@ namespace RollsMary.Core.ViewModel {
             __timer.Interval = TimeSpan.FromSeconds(10);
             __timer.Tick += timer_Tick;
             __timer.Start();
+
+            __cashTransferRefundTimer = new DispatcherTimer();
+            __cashTransferRefundTimer.Tick += CashTransferRefundTimer_Tick;
+            __cashTransferRefundTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
+            __cashTransferRefundTimer.Start();
 
             __creditApplicationTimer = new DispatcherTimer();
             __creditApplicationTimer.Tick += CreditApplicationTimer_Tick;
@@ -213,6 +219,7 @@ namespace RollsMary.Core.ViewModel {
                     GetMonitorPhoto();
                     StartCageCardRead();
                 }
+                GetCashTransferRefundCount();
                 GetUnCompletedApprovedCreditApplicationCount();
                 GetPitRequestCount();
                 GetRemittanceTranExchangeCount();
@@ -1358,6 +1365,13 @@ namespace RollsMary.Core.ViewModel {
             set { Set(() => RemoteRollingStr, ref __remoteRollingStr, value); }
         }
 
+        private int __cashTransferRefundCnt = 0;
+
+        public int CashTransferRefundCnt {
+            get { return __cashTransferRefundCnt; }
+            set { Set(() => CashTransferRefundCnt, ref __cashTransferRefundCnt, value); }
+        }
+
         private int __creditApplicationCnt = 0;
 
         public int CreditApplicationCnt {
@@ -1440,6 +1454,20 @@ namespace RollsMary.Core.ViewModel {
         public string CompNameStr {
             get { return __compNameStr; }
             set { Set(() => CompNameStr, ref __compNameStr, value); }
+        }
+
+        private SolidColorBrush __cashTransferRefundBtnForegroundColor = new SolidColorBrush(Colors.White);
+
+        public SolidColorBrush CashTransferRefundBtnForegroundColor {
+            get { return __cashTransferRefundBtnForegroundColor; }
+            set { Set(() => CashTransferRefundBtnForegroundColor, ref __cashTransferRefundBtnForegroundColor, value); }
+        }
+
+        private SolidColorBrush __cashTransferRefundBtnBackgroundColor = new SolidColorBrush(Colors.Black);
+
+        public SolidColorBrush CashTransferRefundBtnBackgroundColor {
+            get { return __cashTransferRefundBtnBackgroundColor; }
+            set { Set(() => CashTransferRefundBtnBackgroundColor, ref __cashTransferRefundBtnBackgroundColor, value); }
         }
 
         private SolidColorBrush __creditApplicationBtnForegroundColor = new SolidColorBrush(Colors.White);
@@ -1827,6 +1855,7 @@ namespace RollsMary.Core.ViewModel {
                 __signalRHubService.UnRegisterListener();
                 __signalRHubService.RegisterListener();
 
+                GetCashTransferRefundCount();
                 GetUnCompletedApprovedCreditApplicationCount();
                 GetPitRequestCount();
                 GetRemittanceTranExchangeCount();
@@ -1875,6 +1904,7 @@ namespace RollsMary.Core.ViewModel {
             Messenger.Default.Register<RemoveDynamicTypeMessage>(this, OnRemoveDynamicType);
 
             Messenger.Default.Register<MessengerAction>(this, OnNavigateLastViewMessage);
+            Messenger.Default.Register<UpdateCashTransferRefundCountMessage>(this, OnUpdateGetCashTransferRefundCountMessage);
             Messenger.Default.Register<UpdateCreditApplicationCountMessage>(this, OnUpdateCreditApplicationCountMessage);
             Messenger.Default.Register<UpdatePitRequestCountMessage>(this, OnUpdatePitRequestCountMessage);
             Messenger.Default.Register<UpdateRemittanceTranExchangeCountMessage>(this, OnUpdateRemittanceTranExchangeCountMessage);
@@ -2641,6 +2671,11 @@ namespace RollsMary.Core.ViewModel {
         private void OnUpdateTelebetV2CountMessage(UpdateTelebetV2CountMessage pMessage) {
             GetTelebetV2TranCount();
 
+        }
+
+
+        private void OnUpdateGetCashTransferRefundCountMessage(UpdateCashTransferRefundCountMessage pMessage) {
+            GetCashTransferRefundCount();
         }
 
         private void OnUpdateCreditApplicationCountMessage(UpdateCreditApplicationCountMessage pMessage) {
@@ -3730,6 +3765,23 @@ namespace RollsMary.Core.ViewModel {
             //}
         }
 
+        private async void GetCashTransferRefundCount() {
+            try {
+                GetCashTransferRefundCountRt _rt = new GetCashTransferRefundCountRt() { pStatusKeys = new string[2] { CashTransferRefundStatus.PENDING, CashTransferRefundStatus.PROCESSING } };
+                GetCashTransferRefundCountRp _u = await __repository.GetCashTransferRefundCountAsync(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.Result == null) {
+                        ShowMessage(DialogType.Information, Lang.txtNoData);
+                    } else {
+                        GetCashTransferRefundCountResult _data = _u.Result;
+                        CashTransferRefundCnt = _data.Total ?? 0;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
         private async void GetUnCompletedApprovedCreditApplicationCount() {
             try {
                 GetUnCompletedApprovedCreditApplicationCountRt _rt = new GetUnCompletedApprovedCreditApplicationCountRt();
@@ -4212,6 +4264,21 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        private void CashTransferRefundTimer_Tick(object sender, EventArgs e) {
+            if (CashTransferRefundCnt > 0) {
+                if (Colors.Red.Equals(CashTransferRefundBtnBackgroundColor.Color)) {
+                    Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                    CashTransferRefundBtnBackgroundColor = new SolidColorBrush(color);
+                } else {
+                    CashTransferRefundBtnBackgroundColor = new SolidColorBrush(Colors.Red);
+                }
+            } else {
+                Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                CashTransferRefundBtnBackgroundColor = new SolidColorBrush(color);
+                CashTransferRefundBtnForegroundColor = new SolidColorBrush(Colors.White);
+            }
+        }
+
         private void CreditApplicationTimer_Tick(object sender, EventArgs e) {
             if (CreditApplicationCnt > 0) {
                 if (Colors.Red.Equals(CreditApplicationBtnBackgroundColor.Color)) {
@@ -4609,6 +4676,17 @@ namespace RollsMary.Core.ViewModel {
                     _TelbV2Command = new RelayCommand(OnTelbV2Command);
                 }
                 return _TelbV2Command;
+            }
+        }
+
+        private ICommand _CashTransferRefundCommand;
+
+        public ICommand CashTransferRefundCommand {
+            get {
+                if (_CashTransferRefundCommand == null) {
+                    _CashTransferRefundCommand = new RelayCommand(OnCashTransferRefundCommand);
+                }
+                return _CashTransferRefundCommand;
             }
         }
 
@@ -5053,6 +5131,10 @@ namespace RollsMary.Core.ViewModel {
 
         private void OnPokerAgentRollLstCommand() {
             CreatePage("RollsMary.Poker.dll", "RollsMary.Poker.View.PokerAgentRollLstView", ViewModelCode.POKERAGENTROLLLST, new ModelBase() { });
+        }
+
+        private void OnCashTransferRefundCommand() {
+            CreatePage("CRM.Booking.dll", "CRM.Booking.View.CashTransferRefundLstView", ViewModelCode.CASHTRANSFERLST, new ModelBase() { });
         }
 
         private void OnCreditApplicationCommand() {
