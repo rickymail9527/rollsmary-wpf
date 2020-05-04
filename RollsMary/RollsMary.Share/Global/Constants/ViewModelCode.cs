@@ -289,6 +289,7 @@
         public const string COMPLAINTNOTIFICATIONSETTING = "COMPLAINTNOTIFICATIONSETTING";
         public const string INACTIVEAGENTLST = "INACTIVEAGENTWHITELISTLST";
         public const string INACTIVEAGENTDTL = "INACTIVEAGENTWHITELISTDTL";
+        public const string EDITABLELOOKUPITEM = "EDITABLELOOKUPITEM";
 
 
         //User Control
@@ -932,6 +933,7 @@
         public const string LEADINGSERVICELST = "LEADINGSERVICELST";
         public const string CASHTRANSFERLST = "CASHTRANSFERLST";
         public const string CASHTRANSFERDTL = "CASHTRANSFERDTL";
+        public const string CASHTRANSFERREFUNDLST = "CASHTRANSFERREFUNDLST";
 
         public const string TEAMMEMBERBYUSRLST = "TEAMMEMBERBYUSRLST";
         public const string TEAMMEMBERBYUSRDTL = "TEAMMEMBERBYUSRDTL";

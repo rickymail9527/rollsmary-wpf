@@ -29595,7 +29595,10 @@
     <value>網絡來電戶口</value>
   </data>
   <data name="SMS_STORE_CRM_CASHTRANSFER" xml:space="preserve">
-    <value>存卡轉帳</value>
+    <value>存卡轉帳 - 扣存卡</value>
+  </data>
+  <data name="SMS_STORE_CRM_CASHTRANSFER_REFUND" xml:space="preserve">
+    <value>存卡轉帳 - 退存卡</value>
   </data>
   <data name="SMS_CRM_PURCHASE_REMINDER" xml:space="preserve">
     <value>客人購物提示</value>
@@ -33752,7 +33755,52 @@
   <data name="action_CAGECANCEL_type" xml:space="preserve">
     <value>賬房取消</value>
   </data>
-  <data name="txtQRCode_Apps_Input_CName" xml:space="preserve">
+  <data name="txtCRMTransferRefundStatus_P" xml:space="preserve">
+    <value>待處理</value>
+  </data>
+  <data name="txtCRMTransferRefundStatus_A" xml:space="preserve">
+    <value>處理中</value>
+  </data>
+  <data name="txtCRMTransferRefundStatus_C" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="txtCRMTransferRefundStatus_D" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="txtCRMTransferRefundType_USRFAIL" xml:space="preserve">
+    <value>員工出錯</value>
+  </data>
+  <data name="txtCRMTransferRefundType_REFUND" xml:space="preserve">
+    <value>客人寄賣/取消</value>
+  </data>
+  <data name="txtCRMTransferRefundType_CHANGE" xml:space="preserve">
+    <value>付款方式更改</value>
+  </data>
+  <data name="typeCASHTRANSFERREFUNDLST_Core" xml:space="preserve">
+    <value>退存卡申請管理</value>
+  </data>
+  <data name="txtCashTransferRefundTitle" xml:space="preserve">
+    <value>退存卡紀錄</value>
+  </data>
+  <data name="action_CANCEL_type" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="action_CONFIRM_type" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="action_PROCESS_type" xml:space="preserve">
+    <value>進行處理</value>
+  </data>
+  <data name="txtCashTransferDebitDt" xml:space="preserve">
+    <value>扣存卡日期</value>
+  </data>
+  <data name="CashTransferRefundTitle" xml:space="preserve">
+    <value>退存卡</value>
+  </data>
+	<data name="typeCASHTRANSFERREFUNDLST_SETTING_Core" xml:space="preserve">
+    <value>退存卡申請管理設定</value>
+  </data>
+</root>  <data name="txtQRCode_Apps_Input_CName" xml:space="preserve">
     <value>客人輸入姓名</value>
   </data>
   <data name="txtQRCode_Apps_Sys_CName" xml:space="preserve">

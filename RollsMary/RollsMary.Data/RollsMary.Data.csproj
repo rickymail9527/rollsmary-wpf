@@ -2010,6 +2010,7 @@
     <Compile Include="RequestModels\Core\GetAgentCNameRt.cs" />
     <Compile Include="RequestModels\Core\GetCRMReqBookingQtyRt.cs" />
     <Compile Include="RequestModels\Core\GetHoldChipTranCountRt.cs" />
+    <Compile Include="RequestModels\Core\GetCashTransferRefundCountRt.cs" />
     <Compile Include="RequestModels\Core\GetRemittanceTranExchangeCountRt.cs" />
     <Compile Include="RequestModels\Core\GetPokerTranCentreCountRt.cs" />
     <Compile Include="RequestModels\Core\GetAppSIPTelInfoBySIPNumberRt.cs" />
