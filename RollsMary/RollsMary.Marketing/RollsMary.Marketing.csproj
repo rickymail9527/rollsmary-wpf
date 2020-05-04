@@ -190,6 +190,7 @@
     <Compile Include="ViewModel\MDAgentInfoViewModel.cs" />
     <Compile Include="ViewModel\MDAgentTypeApproveViewModel.cs" />
     <Compile Include="ViewModel\MDPeriodFollowViewModel.cs" />
+    <Compile Include="ViewModel\PreferenceProfileViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionDtlViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionViewModel.cs" />
     <Compile Include="ViewModel\KPIRoleCommissionSettingViewModel.cs" />
@@ -228,6 +229,9 @@
     </Compile>
     <Compile Include="View\MDAgentInfoView.xaml.cs">
       <DependentUpon>MDAgentInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PreferenceProfileView.xaml.cs">
+      <DependentUpon>PreferenceProfileView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\MDVIPAgentFollowActionDtlView.xaml.cs">
       <DependentUpon>MDVIPAgentFollowActionDtlView.xaml</DependentUpon>
@@ -881,6 +885,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\MDAgentInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PreferenceProfileView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

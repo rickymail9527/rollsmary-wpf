@@ -1139,6 +1139,7 @@
         public const string MDPERIODFOLLOW = "MDPERIODFOLLOW";
         public const string POPUPMDAGENTCOMPINFO = "POPUPMDAGENTCOMPINFO";
         public const string POPUPMDAGENTOTHERINFO = "POPUPMDAGENTOTHERINFO";
+        public const string SUNERP_PREFERENCEPROFILE = "SUNERP_PREFERENCEPROFILE";
 
 
         //VIP

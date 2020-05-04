@@ -54,6 +54,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<PopUpMDAgentOtherInfoViewModel>();
                 SimpleIoc.Default.Register<PopUpMDAgentInfoDtlCefViewModel>();
                 SimpleIoc.Default.Register<MDAgentTypeApproveViewModel>();
+                SimpleIoc.Default.Register<PreferenceProfileViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -92,6 +93,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<PopUpMDAgentOtherInfoViewModel>();
                 SimpleIoc.Default.Register<PopUpMDAgentInfoDtlCefViewModel>();
                 SimpleIoc.Default.Register<MDAgentTypeApproveViewModel>();
+                SimpleIoc.Default.Register<PreferenceProfileViewModel>();
             }
 
         }
@@ -347,6 +349,14 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static PreferenceProfileViewModel PreferenceProfileView(string pKey)
+        {
+            string _key = Func.Get_RealKey<PreferenceProfileViewModel>(pKey);
+            PreferenceProfileViewModel _vm = ServiceLocator.Current.GetInstance<PreferenceProfileViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         /// <summary>
         /// Cleans up all the resources.
@@ -387,6 +397,7 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<PopUpMDAgentOtherInfoViewModel>();
             SimpleIoc.Default.Unregister<PopUpMDAgentInfoDtlCefViewModel>();
             SimpleIoc.Default.Unregister<MDAgentTypeApproveViewModel>();
+            SimpleIoc.Default.Unregister<PreferenceProfileViewModel>();
         }
     }
 }

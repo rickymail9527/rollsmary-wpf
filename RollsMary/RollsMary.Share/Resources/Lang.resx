@@ -33582,6 +33582,9 @@
   <data name="typeSUNERP_PREFERENCESETTING_CORE" xml:space="preserve">
     <value>喜好設定</value>
   </data>
+  <data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
+    <value>喜好調查表V2</value>
+  </data>
   <data name="typeSUNERP_PREFERENCESCENE_CORE" xml:space="preserve">
     <value>喜好場景</value>
   </data>
