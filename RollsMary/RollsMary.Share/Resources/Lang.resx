@@ -33800,7 +33800,7 @@
 	<data name="typeCASHTRANSFERREFUNDLST_SETTING_Core" xml:space="preserve">
     <value>退存卡申請管理設定</value>
   </data>
-</root>  <data name="txtQRCode_Apps_Input_CName" xml:space="preserve">
+<data name="txtQRCode_Apps_Input_CName" xml:space="preserve">
     <value>客人輸入姓名</value>
   </data>
   <data name="txtQRCode_Apps_Sys_CName" xml:space="preserve">
