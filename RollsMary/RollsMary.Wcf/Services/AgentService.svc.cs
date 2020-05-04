@@ -4473,5 +4473,23 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public CheckAgentAccAppFormVisibilityRp CheckAgentAccAppFormVisibility(CheckAgentAccAppFormVisibilityRt pRt) {
+            CheckAgentAccAppFormVisibilityRp _rp = new CheckAgentAccAppFormVisibilityRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wAccAppFormVisibility = _info.CheckAgentAccAppFormVisibility(pRt);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+
+            }
+
+            return _rp;
+
+        }
     }
 }
