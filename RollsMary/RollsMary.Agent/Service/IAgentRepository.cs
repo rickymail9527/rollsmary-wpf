@@ -419,5 +419,7 @@ namespace RollsMary.Agent.Service {
 
         GetDocumentByCategoryTypeRp GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);
 
+        CheckAgentAccAppFormVisibilityRp CheckAgentAccAppFormVisibility(CheckAgentAccAppFormVisibilityRt pRt);
+
     }
 }

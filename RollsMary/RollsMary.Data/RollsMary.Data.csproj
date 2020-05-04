@@ -1958,6 +1958,7 @@
     <Compile Include="RequestModels\Agent\ActionSetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCategoryInActiveWhiteListRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Agent\CheckAgentAccAppFormVisibilityRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetDocumentByCategoryTypeRt.cs" />
     <Compile Include="RequestModels\Agent\ImmediatelyAgentAccountTypeUpDownV4Rt.cs" />

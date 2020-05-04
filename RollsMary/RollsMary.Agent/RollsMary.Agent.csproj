@@ -905,6 +905,9 @@
     <None Include="Service References\AgentService\AgentService9.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.CheckAgentAccAppFormVisibilityRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.CheckAgentIsCategoryInActiveWhiteListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1224,9 +1227,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBFExpenseWithCurrCodeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListInfoByMatchKeyRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListInfoByMatchKeyV2Rp.datasource">

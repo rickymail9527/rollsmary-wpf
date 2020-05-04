@@ -4072,12 +4072,11 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             try {
-                GetAgentExtByAgentCodeInRp _agentExtRp = _repository.GetAgentExtByAgentCodeIn(new GetAgentExtByAgentCodeInRt() { pAgentCodeIn = pAgentCodeIn });
-                if (_agentExtRp.wLst.Count() > 0) {
-                    GetAgentExtByAgentCodeInResult _agentExt = _agentExtRp.wLst.FirstOrDefault();
-
-                    if (!string.IsNullOrEmpty(_agentExt.wAccAppFormData)) // && _agentExt.wAccAppFormSignRID != null
-                        ChangePrintAccAppFormVisibility = Visibility.Visible;
+                CheckAgentAccAppFormVisibilityRp _agentExtRp = _repository.CheckAgentAccAppFormVisibility(new CheckAgentAccAppFormVisibilityRt() { pAgentCodeIn = pAgentCodeIn });
+                if (_agentExtRp.wAccAppFormVisibility == "Y") {
+                    ChangePrintAccAppFormVisibility = Visibility.Visible;
+                } else {
+                    ChangePrintAccAppFormVisibility = Visibility.Collapsed;
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
