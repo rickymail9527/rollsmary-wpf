@@ -423,8 +423,13 @@ namespace RollsMary.Core.ViewModel {
                     
                     GetAgentCNameRt _rt = new GetAgentCNameRt() {pAgentCName = _res.agentName, pAgentCode = _res.agentCode };
                     GetAgentCNameRp _u = __repository.GetAgentCName(_rt);
-                    if (_u.msg == "OK") {
-                        if (_u.wLst != null) {
+
+
+                    if (_u.wLst != null) {
+                        _res.agentSysName = _u.wLst.First().wCName;
+
+                        if (_u.msg == "OK") {
+
                             ShowCardReaderBtn = false;
                             ShowQRCodeBtn = true;
                             SunAppsQRCodeVlaue = _res;
@@ -432,14 +437,34 @@ namespace RollsMary.Core.ViewModel {
                             QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
                             UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
 
-                        } else {
-                            ShowDialogMessage_QRCode(_res, "此戶口不存在", "MISSING_AGENT", DialogType.Information);
-                            
-                        }
-                    } else {
-                        ShowDialogMessage_QRCode(_res, _u.msg, string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn) ? "MISSING_AGENT" : "WRONG_CNAME", DialogType.Information);
-                    }
+                        } else if (_u.msg != "OK" && string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn)) {
 
+                            ShowDialogMessage_QRCode(_res, _u.msg, string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn) ? "MISSING_AGENT" : "WRONG_CNAME", DialogType.Information);
+                            
+                        } else  {
+                            
+                            if (ShowDialogMessage_QRCode(_res, _u.msg, "WRONG_CNAME", DialogType.Information)) {
+
+                                _res.agentName = _res.agentSysName;
+
+                                ShowCardReaderBtn = false;
+                                ShowQRCodeBtn = true;
+                                SunAppsQRCodeVlaue = _res;
+                                ShowQRCodeBtnValue = _res.serviceType.ToString();
+                                QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
+                                UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
+
+                            }
+                             
+                        }
+                        
+
+                    } else {
+                        ShowDialogMessage_QRCode(_res, "此戶口不存在", "MISSING_AGENT", DialogType.Information);
+
+                    }
+                    
+                    
                 } catch (Exception _ex) {
 
                     MessageBox.Show(_ex.Message);

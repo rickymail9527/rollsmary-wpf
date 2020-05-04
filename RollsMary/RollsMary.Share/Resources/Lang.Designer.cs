@@ -51922,7 +51922,25 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口內容錯誤.
+        ///   Looks up a localized string similar to 客人輸入姓名.
+        /// </summary>
+        public static string txtQRCode_Apps_Input_CName {
+            get {
+                return ResourceManager.GetString("txtQRCode_Apps_Input_CName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 系統姓名.
+        /// </summary>
+        public static string txtQRCode_Apps_Sys_CName {
+            get {
+                return ResourceManager.GetString("txtQRCode_Apps_Sys_CName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口內容不相符.
         /// </summary>
         public static string txtQRCode_Apps_WrongInput {
             get {
@@ -51936,6 +51954,15 @@ namespace RollsMary.Share.Resources {
         public static string txtQRCode_Cancel {
             get {
                 return ResourceManager.GetString("txtQRCode_Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 繼續操作.
+        /// </summary>
+        public static string txtQRCode_Submit {
+            get {
+                return ResourceManager.GetString("txtQRCode_Submit", resourceCulture);
             }
         }
         
