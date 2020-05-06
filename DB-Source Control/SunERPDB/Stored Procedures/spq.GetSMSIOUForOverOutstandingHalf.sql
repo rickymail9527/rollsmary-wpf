@@ -28,7 +28,7 @@ BEGIN
 		@sEquityOrMonthlyInterestAmt         NUMERIC(18, 4) = 0,
 		@sCreditAmt         NUMERIC(18, 4) = 0,
         @sCreditPresetAmt   NUMERIC(18, 4) = 0,
-		@sSumTTLOutstanding NUMERIC(18, 4) = 0,
+		@sSumTtlCredit NUMERIC(18, 4) = 0,
 		@sSumTTLIOUFreezeAmt NUMERIC(18, 4) = 0,
 		@sSumIOUAmt			NUMERIC(18, 4) = 0,
 		@sSumOverdue		NUMERIC(18, 4) = 0,
@@ -90,7 +90,7 @@ BEGIN
 	--	EquityOrMonthlyInterestAmt		NUMERIC(18, 4),
 	--	CreditAmt						NUMERIC(18, 4),
  --       CreditPresetAmt				NUMERIC(18, 4),
- --       SumTTLOutstanding				NUMERIC(18, 4),
+ --       SumTtlCredit				NUMERIC(18, 4),
 	--	SumIOUAmt						NUMERIC(18, 4),
 	--	SumOverdue						NUMERIC(18, 4),
 	--	WholeLineMaxDayPassed			INT,
@@ -113,13 +113,21 @@ BEGIN
 		@sUpLvAgentCName				NVARCHAR(50),
 		@sUpLvAgentIdentity				NVARCHAR(50)
 	SELECT
-		@sUpLvAgentCodeIn = wUpLvlAgentCodeIn		
+		@sUpLvAgentCodeIn = al.wLvlAgentCodeIn		
 	FROM 
-		RollsMary.dbo.mAgent WITH (NOLOCK)
-	WHERE
-		wAgentCodeIn = @sAgentCodeIn
+		RollsMary.dbo.mAgent a WITH (NOLOCK)
+	INNER JOIN
+		RollsMary.dbo.mAgentLevel al WITH (NOLOCK)
+	ON
+		al.wExpireYearMth = ''
 	AND
-		wAgentLevel > 3 --如果是線頭不用找上線
+		a.wAgentCodeIn = al.wAgentCodeIn
+	AND
+		al.wAgentLevel = 3
+	WHERE
+		a.wAgentCodeIn = @sAgentCodeIn
+	AND
+		a.wAgentLevel > 3 --如果是線頭不用找上線
 
 	IF ISNULL(@sUpLvAgentCodeIn, '') <> ''
     BEGIN
@@ -329,17 +337,12 @@ BEGIN
 		)
         INSERT INTO @GetAgentSummaryCredit_UpLvl_V3_ResultData
         EXEC RollsMary.spq.GetAgentSummaryCredit_UpLvl_V3 @sUpLvAgentCodeIn,
-                                                          'N',
+                                                          'Y',
                                                           'A',
                                                           'HKD';
 
-        SELECT @sSumTTLOutstanding
-				= (gasculvrd.wTTLOutstanding_CAP_N + gasculvrd.wTTLOutstanding_MTH_N + gasculvrd.wTTLOutstanding_MASTER_N + gasculvrd.wTTLOutstanding_CREDIT_N + gasculvrd.wTTLOutstanding_IOU_N
-				+ gasculvrd.wTTLOutstanding_CIO_N + gasculvrd.wTTLOutstanding_CH_N + gasculvrd.wTTLOutstanding_Y_N + gasculvrd.wTTLOutstanding_F_N
-				)
-				+ (gasculvrd.wTTLOutstanding_CAP_OD + gasculvrd.wTTLOutstanding_MTH_OD + gasculvrd.wTTLOutstanding_MASTER_OD + gasculvrd.wTTLOutstanding_CREDIT_OD + gasculvrd.wTTLOutstanding_IOU_OD
-                 + gasculvrd.wTTLOutstanding_CIO_OD + gasculvrd.wTTLOutstanding_CH_OD + gasculvrd.wTTLOutstanding_Y_OD + gasculvrd.wTTLOutstanding_F_OD
-                ),
+        SELECT @sSumTtlCredit
+				= wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt,
 				@sSumIOUAmt 
 				= (wRealOutstanding_CAP + wRealOutstanding_MTH + wRealOutstanding_MASTER + wRealOutstanding_CREDIT)
 				+ (wRealOutstanding_IOU + wRealOutstanding_CIO) + wRealOutstanding_F + wRealOutstanding_Y
@@ -433,7 +436,7 @@ BEGIN
 			@sEquityOrMonthlyInterestAmt AS EquityOrMonthlyInterestAmt,
 			@sCreditAmt AS CreditAmt,
 			@sCreditPresetAmt AS CreditPresetAmt,
-			@sSumTTLOutstanding AS SumTTLOutstanding,
+			@sSumTtlCredit AS SumTtlCredit,
 			@sSumIOUAmt AS SumIOUAmt,
 			@sSumOverdue AS SumOverdue,
 			@sWholeLineMaxDayPassed AS WholeLineMaxDayPassed,
@@ -523,7 +526,7 @@ BEGIN
 			@sEquityOrMonthlyInterestAmt AS EquityOrMonthlyInterestAmt,
 			@sCreditAmt AS CreditAmt,
 			@sCreditPresetAmt AS CreditPresetAmt,
-			@sSumTTLOutstanding AS SumTTLOutstanding,
+			@sSumTtlCredit AS SumTtlCredit,
 			@sSumIOUAmt AS SumIOUAmt,
 			@sSumOverdue AS SumOverdue,
 			@sWholeLineMaxDayPassed AS WholeLineMaxDayPassed,

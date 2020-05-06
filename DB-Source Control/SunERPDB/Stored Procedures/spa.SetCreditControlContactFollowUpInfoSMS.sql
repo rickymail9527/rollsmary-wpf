@@ -4,6 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 CREATE PROCEDURE [spa].[SetCreditControlContactFollowUpInfoSMS]
+	@pRowID			BIGINT,
 	@pTestMode		INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	@pErrCode		INT = 0 OUTPUT,
     @pErrMsg		NVARCHAR(200) OUTPUT
@@ -12,51 +13,28 @@ BEGIN
 	
 	SET NOCOUNT ON;
 	DECLARE @sBeginTranCount INT = 0,
-			@sTotalSMS INT,
-			@sSuccessfulRecords INT = 0,
 			@sNow DATE = CAST(dbo.fnUTC8Now() AS DATE),
-			@sRowID BIGINT,
+			@sRowID BIGINT = 0,
 			@sCompNo INT
 
-	DECLARE @sDataSet_SetCreditControlContact TABLE(
-			RowNum INT,
-			RowID BIGINT,
-			CompNo INT
-	)
-	
-	INSERT INTO @sDataSet_SetCreditControlContact(
-		RowNum,
-		RowID,
-		CompNo
-	)
+
 	SELECT 
-		RowNum = ROW_NUMBER() OVER ( ORDER BY RowID ),
-		RowID,
-		CompNo
+		@sRowID = RowID,
+		@sCompNo = CompNo
     FROM 
 		dbo.CreditControlContact AS ccc WITH (NOLOCK)
 	WHERE
+		ccc.RowID = @pRowID
+	AND
 		ccc.NextFollowDate > @sNow
 
-	SELECT @sTotalSMS = COUNT(1) FROM @sDataSet_SetCreditControlContact
-	
-	IF @sTotalSMS > 0
+	IF @sRowID > 0
     BEGIN TRY
-		DECLARE @sLoopStart INT = 1,
-				@sXML_SMSQue             XML = NULL,
+		DECLARE @sXML_SMSQue             XML = NULL,
 				@sJsonSMSQueRequest      NVARCHAR(4000)
 		IF @sBeginTranCount = 0 BEGIN
 			BEGIN TRAN
 		END
-		WHILE (@sLoopStart <= @sTotalSMS)
-		BEGIN
-			SELECT
-				@sRowID = RowID,
-				@sCompNo = CompNo
-			FROM
-				@sDataSet_SetCreditControlContact 
-			WHERE 
-				RowNum = @sLoopStart
 
 				SET @sJsonSMSQueRequest =
 			(
@@ -109,12 +87,6 @@ BEGIN
 				BEGIN
 					RAISERROR(@pErrMsg, 16, 1);
 				END;
-				ELSE
-				BEGIN
-					SET @sSuccessfulRecords = @sSuccessfulRecords + 1
-				END
-			Set @sLoopStart = @sLoopStart + 1
-		END
 
 		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 			IF @pTestMode = 1
@@ -126,7 +98,6 @@ BEGIN
 				COMMIT;
 			END
 		END
-		SELECT @sSuccessfulRecords AS SuccessfulRecords
 	END TRY
     BEGIN CATCH
 
