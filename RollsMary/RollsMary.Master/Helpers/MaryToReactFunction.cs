@@ -1,4 +1,5 @@
 ﻿using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 
@@ -21,6 +22,11 @@ namespace RollsMary.Master.Helpers {
 
         public void showSaveFailMessage(string errmsg) {
             __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Error, Lang.global_msgFail + "," + errmsg);
+        }
+
+        public void showFailMessage(string errorMsg)
+        {
+            __callbackVM.ShowMessage(DialogType.Error, errorMsg);
         }
 
     }
