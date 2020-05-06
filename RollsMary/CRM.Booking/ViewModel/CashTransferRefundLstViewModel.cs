@@ -45,7 +45,7 @@ namespace CRM.Booking.ViewModel {
         public PageNavigatorViewModel PageVM {
             get {
                 if (__pageVM == null) {
-                    __pageVM = new PageNavigatorViewModel { PageSize = 15, PageNum = 1 };
+                    __pageVM = new PageNavigatorViewModel { PageSize = 10, PageNum = 1 };
                     __pageVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
                             case nameof(__pageVM.PageSize):
@@ -171,7 +171,6 @@ namespace CRM.Booking.ViewModel {
             this.FilterLst.Add(new FilterModel("RefNo", FilterType.TextBox, 0) { Title = Lang.txtCashTransferRefundRefNo, IsManual = false, IsKeyVisible = false, StringFormat = "pRefNo=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("InAgentCodeIn", FilterType.TextBox, 1) { Title = Lang.txtAgentCodeInTitle, IsManual = false, IsKeyVisible = false, StringFormat = "pInAgentCodeIn=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("CrtDt", FilterType.Date, 2) { Title = Lang.txtQueryCrtDt, IsManual = false, DateType = DateType.Range, StringFormat = "pCrtFmDate=\"{0}\" pCrtToDate=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("CashTransferRefNo", FilterType.TextBox, 3) { Title = Lang.txtCashTransferRelatedRefNo, IsManual = false, IsKeyVisible = false, StringFormat = "pCashTransferRefNo=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("DebitDt", FilterType.Date, 4) { Title = Lang.txtCashTransferDebitDt, IsManual = false, DateType = DateType.Range, StringFormat = "pTransferFmDate=\"{0}\" pTransferToDate=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("Status", FilterType.ComboBox, 5) { Title = Lang.txtStatusTitle, OptionType = OptionType.keyID, IsManual = false, StringFormat = "pStatus=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("OutAgentCodeIn", FilterType.TextBox, 6) { Title = Lang.txtOutAgentCodeIn, IsManual = false, IsKeyVisible = false, StringFormat = "pOutAgentCodeIn=\"{0}\"" });
@@ -249,7 +248,6 @@ namespace CRM.Booking.ViewModel {
                                     info.wHasProcessed = true;
                                     break;
                             }
-                            info.wFormatAmount = info.wAmount / 10000;
                         }
                         __pageVM.TotalRecord = CashTransferRefundLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                     } else {
@@ -381,6 +379,8 @@ namespace CRM.Booking.ViewModel {
                         SendExchangeSMS(__guid, "CashTransferRefundLstViewModel");
                     }
                     this.LoadData();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
                 }
 
             } catch (Exception _ex) {
@@ -393,32 +393,37 @@ namespace CRM.Booking.ViewModel {
         private async void SetCashTransferRefund(GetCashTransferRefundLstResult pRecord, string caseType) {
             IsBusy = true;
 
-            List<SetCashTransferRefund> _rtList = new List<SetCashTransferRefund>();
+            List<SetProcessCashTransferRefund> _rtList = new List<SetProcessCashTransferRefund>();
+            var newRt = pRecord.CastWithPropertyNames<SetProcessCashTransferRefund>();
 
             try {
                 switch (caseType) {
                     case "PROCESS":
-                        pRecord.wStatus = 'A';
+                        newRt.wStatus = 'A';
                         break;
                     case "CANCEL":
-                        pRecord.wStatus = 'T';
+                        newRt.wStatus = 'T';
                         break;
                 }
 
-                pRecord.RecordState = "U";
-                _rtList.Add(pRecord.CastWithPropertyNames<SetCashTransferRefund>());
+                newRt.wUpdBy = this.UpdateUserRid.GetValueOrDefault(0);
 
-                SetCashTransferRefundRt _rt = new SetCashTransferRefundRt {
+                newRt.RecordState = "U";
+                _rtList.Add(newRt);
+
+                SetProcessCashTransferRefundRt _rt = new SetProcessCashTransferRefundRt {
                     pLst = _rtList.ToArray(),
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bNonceToken = __nonceGuid,
                 };
 
 
-                SetCashTransferRefundRp _u = await Task.Factory.StartNew(() => __repository.SetCashTransferRefund(_rt));
+                SetProcessCashTransferRefundRp _u = await Task.Factory.StartNew(() => __repository.SetProcessCashTransferRefund(_rt));
 
                 if (_u.msg.Equals("OK")) {
                     this.LoadData();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
                 }
 
             } catch (Exception _ex) {

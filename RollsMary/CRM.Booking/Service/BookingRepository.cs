@@ -801,6 +801,10 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.SetCashTransferRefundExchange(pRt));
         }
 
+        public SetProcessCashTransferRefundRp SetProcessCashTransferRefund(SetProcessCashTransferRefundRt pRt) {
+            return this.Invoke(_client => _client.SetProcessCashTransferRefund(pRt));
+        }
+
         #endregion
 
         public GetTravelAgencyInvoiceRp GetTravelAgencyInvoice(GetTravelAgencyInvoiceRt pRt) {

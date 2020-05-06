@@ -2147,6 +2147,18 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
+        public SetProcessCashTransferRefundRp SetProcessCashTransferRefund(SetProcessCashTransferRefundRt pRt) {
+            var _rp = new SetProcessCashTransferRefundRp();
+            var _msg = string.Empty;
+            int? _errCode = 0;
+
+            _rp.wLst = this.Invoke(_info => _info.SetProcessCashTransferRefund(pRt, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
         #endregion
     }
 }
