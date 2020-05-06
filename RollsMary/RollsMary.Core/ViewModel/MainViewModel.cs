@@ -417,6 +417,7 @@ namespace RollsMary.Core.ViewModel {
             return false; //先不顯示
         }
 
+        private bool QrCodePopUpOnOff = true;
         private void OnMessageReceived(object sender, XDMessageEventArgs e) {
             if (e == null || e.DataGram.Message == null)
                 return;
@@ -425,34 +426,21 @@ namespace RollsMary.Core.ViewModel {
 
             if (e.DataGram.Channel == "RollsMaryQR_APPS") {
 
-                try {
-                    Share.Models.SUNAppQRCodeDtlModel _res = JsonConvert.DeserializeObject<Share.Models.SUNAppQRCodeDtlModel>(_agentStr);
-                    
-                    GetAgentCNameRt _rt = new GetAgentCNameRt() {pAgentCName = _res.agentName, pAgentCode = _res.agentCode };
-                    GetAgentCNameRp _u = __repository.GetAgentCName(_rt);
+                if (QrCodePopUpOnOff) {
+                    try {
+
+                        QrCodePopUpOnOff = false;
+
+                        Share.Models.SUNAppQRCodeDtlModel _res = JsonConvert.DeserializeObject<Share.Models.SUNAppQRCodeDtlModel>(_agentStr);
+
+                        GetAgentCNameRt _rt = new GetAgentCNameRt() { pAgentCName = _res.agentName, pAgentCode = _res.agentCode };
+                        GetAgentCNameRp _u = __repository.GetAgentCName(_rt);
 
 
-                    if (_u.wLst != null) {
-                        _res.agentSysName = _u.wLst.First().wCName;
+                        if (_u.wLst != null) {
+                            _res.agentSysName = _u.wLst.First().wCName;
 
-                        if (_u.msg == "OK") {
-
-                            ShowCardReaderBtn = false;
-                            ShowQRCodeBtn = true;
-                            SunAppsQRCodeVlaue = _res;
-                            ShowQRCodeBtnValue = _res.serviceType.ToString();
-                            QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
-                            UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
-
-                        } else if (_u.msg != "OK" && string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn)) {
-
-                            ShowDialogMessage_QRCode(_res, _u.msg, string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn) ? "MISSING_AGENT" : "WRONG_CNAME", DialogType.Information);
-                            
-                        } else  {
-                            
-                            if (ShowDialogMessage_QRCode(_res, _u.msg, "WRONG_CNAME", DialogType.Information)) {
-
-                                _res.agentName = _res.agentSysName;
+                            if (_u.msg == "OK") {
 
                                 ShowCardReaderBtn = false;
                                 ShowQRCodeBtn = true;
@@ -461,20 +449,38 @@ namespace RollsMary.Core.ViewModel {
                                 QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
                                 UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
 
+                            } else if (_u.msg != "OK" && string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn)) {
+
+                                ShowDialogMessage_QRCode(_res, _u.msg, string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn) ? "MISSING_AGENT" : "WRONG_CNAME", DialogType.Information);
+
+                            } else {
+
+                                if (ShowDialogMessage_QRCode(_res, _u.msg, "WRONG_CNAME", DialogType.Information)) {
+
+                                    _res.agentName = _res.agentSysName;
+
+                                    ShowCardReaderBtn = false;
+                                    ShowQRCodeBtn = true;
+                                    SunAppsQRCodeVlaue = _res;
+                                    ShowQRCodeBtnValue = _res.serviceType.ToString();
+                                    QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
+                                    UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
+
+                                }
+
                             }
-                             
+
+                        } else {
+                            ShowDialogMessage_QRCode(_res, "此戶口不存在", "MISSING_AGENT", DialogType.Information);
+
                         }
-                        
 
-                    } else {
-                        ShowDialogMessage_QRCode(_res, "此戶口不存在", "MISSING_AGENT", DialogType.Information);
+                    } catch (Exception _ex) {
 
+                        MessageBox.Show(_ex.Message);
+                    } finally {
+                        QrCodePopUpOnOff = true;
                     }
-                    
-                    
-                } catch (Exception _ex) {
-
-                    MessageBox.Show(_ex.Message);
                 }
 
             } else {
