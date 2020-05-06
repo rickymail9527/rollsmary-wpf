@@ -19,6 +19,7 @@ namespace RollsMary.Data.Infos.Place {
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string SUNERPconnectionString_rpt = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
+        private string connectionString_MainDB = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString_MainDB;
 
 
         public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
@@ -910,7 +911,7 @@ namespace RollsMary.Data.Infos.Place {
         public List<SetUserEnquiryLogResult> SetUserEnquiryLog(SetUserEnquiryLogRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetUserEnquiryLogResult> _rtnLst = null;
             try {
-                using (Place_PitPadDataContext _dc = new Place_PitPadDataContext(connectionString)) {
+                using (Place_PitPadDataContext _dc = new Place_PitPadDataContext(connectionString_MainDB)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<Share.Models.UserEnquiryLogModel>(pRt.pLst).InnerXml;

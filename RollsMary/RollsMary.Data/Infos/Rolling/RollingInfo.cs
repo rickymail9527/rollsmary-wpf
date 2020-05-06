@@ -3157,13 +3157,14 @@ namespace RollsMary.Data.Infos.Rolling {
         }
 
         //2020-02-19 戶口名稱中有戶口黑名單時需要彈出提示
-        public List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyResult> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyResult> _rtn = null;
+        public List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyV2Result> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyV2Result> _rtn = null;
 
             try {
                 using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPRptConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetBlackListInfoByMatchKey(pRt.pCompNo, pRt.pLogType, pRt.pAgentCodeIn, pRt.pCustFromDB, pRt.pCustomerRID, pRt.pCustName, pRt.pCustIDNo, pRt.pCustBirthDate).ToList();
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetBlackListInfoByMatchKeyV2(JsonConvert.SerializeObject(pRt.pCheckLst), pRt.pCompNo, 'Y', ref strOut).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;

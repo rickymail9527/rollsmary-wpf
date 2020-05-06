@@ -1,6 +1,7 @@
 ﻿using CefSharp;
 using RollsMary.Base.Model;
 using RollsMary.Rolling.Helper;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -32,8 +33,11 @@ namespace RollsMary.Rolling.ViewModel {
 
         public WindowsFormsHost MyWindowsFormsHost {
             get {
+                if (SysInfo.IsDownTimeMode) {
+                    __sunerp_url_item_code = "SUNERP_CLIENT_DOWNTIME_URL";
+                }
 
-                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == (__sunerp_url_item_code) && w.wType == "SYS").FirstOrDefault();
+                var sysMode = SysInfo.mSysTable.Where(w => w.wItemCode == (__sunerp_url_item_code) && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     // ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;

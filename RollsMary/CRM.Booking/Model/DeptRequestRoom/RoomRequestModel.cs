@@ -14,12 +14,11 @@ using System.Windows.Media;
 
 namespace CRM.Booking.Model {
     public sealed class RoomRequestModel<T> : DeptRequestRoomBaseModel where T : class, new() {
-        public RoomRequestModel(string applyDept, string reqDept, string followedDept, long eventRid, Guid guid) {
+        public RoomRequestModel(string applyDept, string reqDept, string followedDept, long eventRid) {
             this.ApplyDeptCd = applyDept;
             this.RequestDeptCd = reqDept;
             this.FollowedDeptCd = followedDept;
             this.EventRid = eventRid;
-            this.GUID = guid;
             // 2019-02-23：OP#25033，跟進部門只能為房務部(ROOM)，跟進人默認為空
             // this.FollowedDeptCd = new[] { "DEVELOP", "ROOM", "HOUSEKEEPER" }.Contains(LoginInfo.wDept) ? LoginInfo.wDept : "DEVELOP";
             // this.FollowedStaffRid = LoginInfo.wUserRid;
@@ -28,7 +27,7 @@ namespace CRM.Booking.Model {
 
         // Save Session，每次Update都要把上一次Get到的GUID回傳到DB
         [JsonIgnore]
-        public Guid GUID { get; }
+        public Guid GUID { get; set; }
 
         private bool __isEditabled = true;
         [JsonIgnore]

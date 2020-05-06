@@ -2126,5 +2126,54 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        #region Cash Transfer Refund
+
+
+        public GetCashTransferRefundLstRp GetCashTransferRefundLst(GetCashTransferRefundLstRt pRt) {
+            var _rp = new GetCashTransferRefundLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetCashTransferRefundLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetCashTransferRefund_RefNoRp GetCashTransferRefund_RefNo(GetCashTransferRefund_RefNoRt pRt) {
+            var _rp = new GetCashTransferRefund_RefNoRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetCashTransferRefund_RefNo(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public SetCashTransferRefundRp SetCashTransferRefund(SetCashTransferRefundRt pRt) {
+            var _rp = new SetCashTransferRefundRp();
+            var _msg = string.Empty;
+            int? _errCode = 0;
+
+            _rp.wLst = this.Invoke(_info => _info.SetCashTransferRefund(pRt, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public SetCashTransferRefundExchangeRp SetCashTransferRefundExchange(SetCashTransferRefundExchangeRt pRt) {
+            var _rp = new SetCashTransferRefundExchangeRp();
+            var _msg = string.Empty;
+            int? _errCode = 0;
+
+            _rp.wLst = this.Invoke(_info => _info.SetCashTransferRefundExchange(pRt, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        #endregion
     }
 }

@@ -8,14 +8,12 @@ namespace RollsMary.Data.DataContext.AgentContext {
         [DataMember]
         public BitmapImage wPhotoImage {
             get {
-              
+
                 return _wPhotoImage;
             }
             set {
                 _wPhotoImage = value;
             }
         }
-
-
     }
 }

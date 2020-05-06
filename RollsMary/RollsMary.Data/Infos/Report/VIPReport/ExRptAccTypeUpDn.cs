@@ -82,12 +82,15 @@ namespace RollsMary.Data.Infos.Report {
                     int _rowNum = _startRow;
                     string _rowNumStr = _rowNum.ToString();
                     foreach (var item in _AccTypeUpDnLst) {
-                        _ws.Cells["A" + _rowNumStr].Value = item.wDate.ToString(ConstantString.STR_DATE);
+                        _ws.Cells["A" + _rowNumStr].Value = (item.wUpdDt == null) ? "" : item.wUpdDt.Value.ToString(ConstantString.STR_DATEMINUTE);
                         _ws.Cells["B" + _rowNumStr].Value = item.wAgentCode_Display;
                         _ws.Cells["C" + _rowNumStr].Value = item.wAgentName;
                         _ws.Cells["D" + _rowNumStr].Value = (item.wStatus == 'U') ? Lang.txtAccTypeUpDn_U : (item.wStatus == 'E') ? Lang.AccTypeExtend : (item.wStatus == 'D') ? Lang.txtAccTypeUpDn_D : (item.wStatus == '-') ? Lang.txtChangeLevel : "";
                         _ws.Cells["E" + _rowNumStr].Value = item.wFmTypeDesc;
                         _ws.Cells["F" + _rowNumStr].Value = item.wToTypeDesc;
+                        _ws.Cells["G" + _rowNumStr].Value = item.wUpdBy_name;
+                        _ws.Cells["H" + _rowNumStr].Value = item.wRemark;
+                        _ws.Cells["I" + _rowNumStr].Value = item.wCName;
 
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();

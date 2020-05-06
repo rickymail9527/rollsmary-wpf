@@ -2,6 +2,7 @@ CREATE TABLE [dbo].[mBPlaySet]
 (
 [RowID] [bigint] NOT NULL IDENTITY(1, 1),
 [wCompNo] [int] NOT NULL,
+[wYearMth] [varchar](6) NULL,
 [wCapitalType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wCustType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wAgentRatio] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__mBPlaySet__wAgen__5C793A7D] DEFAULT ((0)),

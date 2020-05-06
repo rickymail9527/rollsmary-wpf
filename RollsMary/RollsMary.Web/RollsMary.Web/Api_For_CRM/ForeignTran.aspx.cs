@@ -330,7 +330,9 @@ namespace RollsMary.Web.Api_For_CRM {
                 __errMsg = "Invalid parameter(s) provided";
             } else {
                 //[spq].[GetForeignTranDtlInOut] @pCustExtId= __customerID, @pForeignTourNo = __tourNo   need to do
-                List<GetForeignTranDtlInOutResult> _result = _WebApiInfo.GetForeignTranDtlInOut(new GetForeignTranDtlInOutRt() { pCustExtID = __customerID, pForeignTourNo = __tourNo }, ref __errMsg);
+                List<GetForeignTranDtlInOutResult> _result = _WebApiInfo.GetForeignTranDtlInOut(new GetForeignTranDtlInOutRt() {
+                    //pCustExtID = __customerID, 2020-04-22_12:04:18 因爲SP(spq.GetForeignTranDtlInOut)有改， @pCustExtId-->@pRefNo， 而這個API又沒有再用， 所以comment掉這個參數.
+                    pForeignTourNo = __tourNo }, ref __errMsg);
 
                 if (__errCode == 0) {
                     __responseXml = new XElement("result",
