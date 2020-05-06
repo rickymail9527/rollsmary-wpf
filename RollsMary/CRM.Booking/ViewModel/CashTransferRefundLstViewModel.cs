@@ -171,6 +171,7 @@ namespace CRM.Booking.ViewModel {
             this.FilterLst.Add(new FilterModel("RefNo", FilterType.TextBox, 0) { Title = Lang.txtCashTransferRefundRefNo, IsManual = false, IsKeyVisible = false, StringFormat = "pRefNo=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("InAgentCodeIn", FilterType.TextBox, 1) { Title = Lang.txtAgentCodeInTitle, IsManual = false, IsKeyVisible = false, StringFormat = "pInAgentCodeIn=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("CrtDt", FilterType.Date, 2) { Title = Lang.txtQueryCrtDt, IsManual = false, DateType = DateType.Range, StringFormat = "pCrtFmDate=\"{0}\" pCrtToDate=\"{0}\"" });
+            this.FilterLst.Add(new FilterModel("CashTransferRefNo", FilterType.TextBox, 3) { Title = Lang.txtCashTransferRelatedRefNo, IsManual = false, IsKeyVisible = false, StringFormat = "pCashTransferRefNo=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("DebitDt", FilterType.Date, 4) { Title = Lang.txtCashTransferDebitDt, IsManual = false, DateType = DateType.Range, StringFormat = "pTransferFmDate=\"{0}\" pTransferToDate=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("Status", FilterType.ComboBox, 5) { Title = Lang.txtStatusTitle, OptionType = OptionType.keyID, IsManual = false, StringFormat = "pStatus=\"{0}\"" });
             this.FilterLst.Add(new FilterModel("OutAgentCodeIn", FilterType.TextBox, 6) { Title = Lang.txtOutAgentCodeIn, IsManual = false, IsKeyVisible = false, StringFormat = "pOutAgentCodeIn=\"{0}\"" });
@@ -380,7 +381,7 @@ namespace CRM.Booking.ViewModel {
                     }
                     this.LoadData();
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + '\n' + _u.msg);
                 }
 
             } catch (Exception _ex) {
@@ -423,7 +424,7 @@ namespace CRM.Booking.ViewModel {
                 if (_u.msg.Equals("OK")) {
                     this.LoadData();
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + '\n' + _u.msg);
                 }
 
             } catch (Exception _ex) {
