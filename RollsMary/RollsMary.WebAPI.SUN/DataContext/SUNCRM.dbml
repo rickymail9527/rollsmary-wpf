@@ -991,8 +991,7 @@
   <Function Name="spq.GetDocumentTotalByCategoryAndTypes" Method="GetDocumentTotalByCategoryAndTypes">
     <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pCategory" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(500)" />
-    <Parameter Name="pSizeType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pTypes" Type="System.String" DbType="VarChar(500)" />
     <ElementType Name="GetDocumentTotalByCategoryAndTypesResult">
       <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>

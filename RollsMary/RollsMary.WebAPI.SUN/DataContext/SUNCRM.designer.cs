@@ -470,9 +470,9 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDocumentTotalByCategoryAndTypes")]
-		public ISingleResult<GetDocumentTotalByCategoryAndTypesResult> GetDocumentTotalByCategoryAndTypes([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pCategory, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(500)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pSizeType)
+		public ISingleResult<GetDocumentTotalByCategoryAndTypesResult> GetDocumentTotalByCategoryAndTypes([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pCategory, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(500)")] string pTypes)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefRID, pCategory, pType, pSizeType);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefRID, pCategory, pTypes);
 			return ((ISingleResult<GetDocumentTotalByCategoryAndTypesResult>)(result.ReturnValue));
 		}
 	}
