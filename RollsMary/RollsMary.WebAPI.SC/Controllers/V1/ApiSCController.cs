@@ -1368,6 +1368,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wTelebetCurrCode = "CNY",
                                                 wTelbCashType = "CREDIT",
                                                 wCName = _saad.pName,
+                                                wNickName = _saad.pNickName,
                                                 wAuthIdentity = _saad.pAuthIdentity,
                                                 wAgentType = _saad.pAgentType,
                                                 wIDType = _saad.pIdCardType,

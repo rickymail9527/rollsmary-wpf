@@ -246,6 +246,7 @@ namespace RollsMary.Share.Models {
     public class SetAgentAuth_Data {
         public string pAgentCodeIn { get; set; }
         public string pName { get; set; }
+        public string pNickName { get; set; }
         public string pAgentType { get; set; }
         public string pAuthIdentity { get; set; }
         public string pTelCode { get; set; }
