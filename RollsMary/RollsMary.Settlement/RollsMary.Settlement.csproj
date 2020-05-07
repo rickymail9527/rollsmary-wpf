@@ -40,6 +40,14 @@
     <StartupObject />
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="CefSharp, Version=75.1.143.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\CefSharp.Common.75.1.143\CefSharp\x86\CefSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.WinForms, Version=75.1.143.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\CefSharp.WinForms.75.1.143\CefSharp\x86\CefSharp.WinForms.dll</HintPath>
+    </Reference>
     <Reference Include="GalaSoft.MvvmLight">
       <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
     </Reference>
@@ -52,10 +60,15 @@
     <Reference Include="Microsoft.Practices.ServiceLocation">
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\MvvmLightLibs.5.0.2.0\lib\net45\System.Windows.Interactivity.dll</HintPath>
     </Reference>
@@ -70,9 +83,14 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsFormsIntegration" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Converters\StatusSymbolConverter.cs" />
+    <Compile Include="Helper\DownloadHandler.cs" />
+    <Compile Include="Helper\MaryToReactFunction.cs" />
+    <Compile Include="Helper\MenuHandler.cs" />
+    <Compile Include="Helper\SerializeStatic.cs" />
     <Compile Include="Model\ErrorMessageLstViewResult.cs" />
     <Compile Include="Model\GetSettleInstantCommSetLstResult.cs" />
     <Compile Include="Model\InstantRollingModelV2.cs" />
@@ -122,6 +140,7 @@
     <Compile Include="ViewModel\BFTranTransferLstViewModel.cs" />
     <Compile Include="ViewModel\SettleInstantV2ViewModel.cs" />
     <Compile Include="ViewModel\SettleItemSetDtlViewModel.cs" />
+    <Compile Include="ViewModel\SettleItemSetLstV2ViewModel.cs" />
     <Compile Include="ViewModel\SettleOutlineItemSetLstViewModel.cs" />
     <Compile Include="ViewModel\SettleTranAdminModeViewModel.cs" />
     <Compile Include="ViewModel\SettleTranComplexLst_DICJViewModel.cs" />
@@ -212,6 +231,9 @@
     </Compile>
     <Compile Include="View\SettleItemSetDtlView.xaml.cs">
       <DependentUpon>SettleItemSetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleItemSetLstV2View.xaml.cs">
+      <DependentUpon>SettleItemSetLstV2View.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SettleOutlineItemSetLstView.xaml.cs">
       <DependentUpon>SettleOutlineItemSetLstView.xaml</DependentUpon>
@@ -381,6 +403,10 @@
     <Page Include="View\SettleItemSetDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleItemSetLstV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\SettleOutlineItemSetLstView.xaml">
       <SubType>Designer</SubType>
