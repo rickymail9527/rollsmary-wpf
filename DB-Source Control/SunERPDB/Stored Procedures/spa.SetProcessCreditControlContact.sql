@@ -187,6 +187,8 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 	@sRowID					BIGINT = 0, -- the rowid from param
 	@sNewRowID				BIGINT = 0, --the rowid after inserting the CreditControlContact
 	@sNewSolutionRowID      BIGINT = 0,
+	@sNextFollowDate		DATETIME2,
+	@sOriginalNextFollowDate DATETIME2 = NULL,
     @sLoopStart				INT = 1,
 	@sUpdDt					DATETIME2(7) = dbo.fnUTC8Now(),
 	@sTestMode				INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test  -- added on 28/08/2019
@@ -633,11 +635,13 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 			@sRowID = RowID,
 			@sIsNotice = IsNotice,
 			@sCompNo = CompNo,
-			@sCageCodeIn = CageCodeIn
+			@sCageCodeIn = CageCodeIn,
+			@sNextFollowDate = NextFollowDate
 		FROM @vDataSet_SetCreditControlContact
 
 		SELECT 
-		@sOldSolutionRID = ISNULL(ccc.SolutionRID, 0 )
+		@sOldSolutionRID = ISNULL(ccc.SolutionRID, 0),
+		@sOriginalNextFollowDate = ccc.NextFollowDate
 		FROM dbo.CreditControlContact ccc 
 		WHERE ccc.AgentCodeIn = @sAgentCodeIn AND ccc.RecStatus = 'A'
 
@@ -1498,58 +1502,69 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 			
 			--1.8 SetSMSQueProcs------------------------------------------------------------------------------------------------------
 			IF @sIsNotice = 'Y' BEGIN
-			SET @sJsonSMSQueRequest =
-			(
-				SELECT 'CREDIT_CONTROL_CONTACT_RESPONSE' AS pSMSType,
-					   ccc.AgentCodeIn                   AS pAgentCodeIn,
-					   ccc.RowID                         AS pRowID,
-					   NULL                              AS pUUID,
-					   NULL                              AS pRefNoBPlay,
-					   NULL                              AS pCageCName,
-					   NULL                              AS pCageEName,
-					   @pMainCompNo                      AS pCompNo,
-					   @sCageCodeIn                      AS pCageCodeIn,
-					   ccc.UpdBy                         AS pUpdBy
-				FROM dbo.CreditControlContact AS ccc
-				WHERE ccc.RowID = @sNewRowID
-				FOR JSON AUTO, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES
-			);
+				SET @sJsonSMSQueRequest =
+				(
+					SELECT 'CREDIT_CONTROL_CONTACT_RESPONSE' AS pSMSType,
+						   ccc.AgentCodeIn                   AS pAgentCodeIn,
+						   ccc.RowID                         AS pRowID,
+						   NULL                              AS pUUID,
+						   NULL                              AS pRefNoBPlay,
+						   NULL                              AS pCageCName,
+						   NULL                              AS pCageEName,
+						   @pMainCompNo                      AS pCompNo,
+						   @sCageCodeIn                      AS pCageCodeIn,
+						   ccc.UpdBy                         AS pUpdBy
+					FROM dbo.CreditControlContact AS ccc
+					WHERE ccc.RowID = @sNewRowID
+					FOR JSON AUTO, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES
+				);
 
-			SET @sXML_SMSQue =
-			(
-				SELECT --TOP 1
-					0                                 AS RowID,
-					@pMainCompNo                      AS CompNo,
-					'CREDIT_CONTROL_CONTACT_RESPONSE' AS SMSType,
-					@sNewRowID                           AS ReferRID,
-					''                                AS UUID,
-					@sJsonSMSQueRequest               AS JsonRequest,
-					''                                AS JsonContent,
-					'O'                               AS RecStatus,
-					@sNow                             AS CrtDT,
-					@sUpdBy                           AS CrtBy,
-					@sNow                             AS UpdDT,
-					@sUpdBy                           AS UpdBy,
-					''                                AS Response,
-					5                                 AS Priority,
-					@sNow                             AS ActionDT
-				FOR XML RAW('Record'), ROOT('DataSet')
-			);
+				SET @sXML_SMSQue =
+				(
+					SELECT --TOP 1
+						0                                 AS RowID,
+						@pMainCompNo                      AS CompNo,
+						'CREDIT_CONTROL_CONTACT_RESPONSE' AS SMSType,
+						@sNewRowID                           AS ReferRID,
+						''                                AS UUID,
+						@sJsonSMSQueRequest               AS JsonRequest,
+						''                                AS JsonContent,
+						'O'                               AS RecStatus,
+						@sNow                             AS CrtDT,
+						@sUpdBy                           AS CrtBy,
+						@sNow                             AS UpdDT,
+						@sUpdBy                           AS UpdBy,
+						''                                AS Response,
+						5                                 AS Priority,
+						@sNow                             AS ActionDT
+					FOR XML RAW('Record'), ROOT('DataSet')
+				);
 
-			EXEC spa.SetSMSQueProcs @pXML = @sXML_SMSQue,
-									@pActionType = 'I',
-									@pMainCompNo = @pMainCompNo,
-									@pTestMode = 0,
-									@pIsReturnRID = 'N',
-									@pNonceToken = '',
-									@pErrCode = @pErrCode OUTPUT,
-									@pErrMsg = @pErrMsg OUTPUT;
-			IF @pErrCode > 0
+				EXEC spa.SetSMSQueProcs @pXML = @sXML_SMSQue,
+										@pActionType = 'I',
+										@pMainCompNo = @pMainCompNo,
+										@pTestMode = 0,
+										@pIsReturnRID = 'N',
+										@pNonceToken = '',
+										@pErrCode = @pErrCode OUTPUT,
+										@pErrMsg = @pErrMsg OUTPUT;
+				IF @pErrCode > 0
 				BEGIN
 					RAISERROR(@pErrMsg, 16, 1);
-				END;			
+				END;
 			END
-		
+
+			IF (@sNextFollowDate IS NOT NULL AND @sOriginalNextFollowDate IS NULL) OR @sNextFollowDate <> @sOriginalNextFollowDate
+			BEGIN
+				EXEC [spa].[SetCreditControlContactFollowUpInfoSMS] @pRowID = @sNewRowID,
+																	@pTestMode = 0,               -- int
+																	@pErrCode = @pErrCode OUTPUT, -- int
+																	@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+				IF @pErrCode > 0
+				BEGIN
+					RAISERROR(@pErrMsg, 16, 1);
+				END;		
+			END
 		SET @sLatestContactRID = 0
 		;WITH cteContactRIDList AS (		
 			SELECT	

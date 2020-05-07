@@ -26,6 +26,7 @@
         public const string CRM_DeptRespRoom = "DeptRespRoom";
         public const string CRM_AllotmentHotelDaily = "AllotmentHotelDaily";
         public const string CRM_ReqBookingFilterLog = "ReqBookingFilterLog";
+        public const string CRM_CashTransferRefund = "CashTransferRefund";
 
         //SUNERP
         public const string CreditApplication = "CreditApplication";

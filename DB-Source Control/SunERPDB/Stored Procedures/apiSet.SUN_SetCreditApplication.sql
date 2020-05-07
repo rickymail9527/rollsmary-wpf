@@ -49,6 +49,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			@sCAAppliedReason NVARCHAR(MAX),
 			@sCAExaminedReason NVARCHAR(MAX),
 			@sCAExaminedDt DATETIME2,
+			@sCACageDt DATETIME2,
 			--@sCARowID BIGINT,
 			--@sCACreditTranID BIGINT,
 			--@sCARefNo VARCHAR(30),
@@ -150,7 +151,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 	END
 	ELSE
 	BEGIN
-		SELECT @sCreatedBy = CreatedBy, @sCARecStatus = RecStatus, @sCACreditType = CreditType, @sCAEffectiveDate = EffectiveDate, @sCACreditExpiryDate = CreditExpiryDate, @sCAAppliedAmt = AppliedAmt, @sCACurrCode = CurrCode, @sCAAppliedReason = AppliedReason, @sCAExaminedReason = ExaminedReason, @sCAExaminedDt = ExaminedDt FROM [dbo].[CreditApplication] WHERE RowID = @pCARowID
+		SELECT @sCreatedBy = CreatedBy, @sCARecStatus = RecStatus, @sCACreditType = CreditType, @sCAEffectiveDate = EffectiveDate, @sCACreditExpiryDate = CreditExpiryDate, @sCAAppliedAmt = AppliedAmt, @sCACurrCode = CurrCode, @sCAAppliedReason = AppliedReason, @sCAExaminedReason = ExaminedReason, @sCAExaminedDt = ExaminedDt, @sCACageDt = CageDt FROM [dbo].[CreditApplication] WHERE RowID = @pCARowID
 		DECLARE @sIsNonChangableProcessingFieldUpdate BIT
 
 
@@ -165,7 +166,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 		END
 		IF (@pActionType = 'U')
 		BEGIN
-			IF @pCARecStatus = 'W' AND @pCARecStatus <> @sCARecStatus AND ((@sCARecStatus <> 'R' AND @sCARecStatus <> 'T') OR @sCAExaminedDt IS NULL OR @sCreatedBy <> @pCAExecutedBy OR DATEDIFF_BIG(millisecond, @sCAExaminedDt, @sNow) > @sOneDayInMilli)
+			IF @pCARecStatus = 'W' AND @pCARecStatus <> @sCARecStatus AND ((@sCARecStatus <> 'R' AND @sCARecStatus <> 'T') OR @sCAExaminedDt IS NULL OR @sCreatedBy <> @pCAExecutedBy OR (@sCARecStatus = 'R' AND DATEDIFF_BIG(millisecond, @sCAExaminedDt, @sNow) > @sOneDayInMilli) OR (@sCARecStatus = 'T' AND DATEDIFF_BIG(millisecond, @sCACageDt, @sNow) > @sOneDayInMilli))
 			BEGIN
 				SET @pErrCode = 208;
 				SET @pErrMsg = 'The credit application cannot be resubmitted.';
@@ -406,7 +407,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			--	  + N'","pRefNoBPlay":null,"pCageCName":null,"pCageEName":null,"pCompNo":' + CAST(@pMainCompNo AS VARCHAR(2)) + N',"pCageCodeIn":"","pUpdBy":' 
 			--	  + CAST(ca.UpdBy AS VARCHAR(14)) + N'}'
 			--	  FROM dbo.CreditApplication ca WHERE ca.RowID = @sRowID
-		IF @sCARecStatus = 'R' AND @pCARecStatus = 'W' AND @pActionType = 'U'
+		IF (@sCARecStatus = 'R' OR @sCARecStatus = 'T') AND @pCARecStatus = 'W' AND @pActionType = 'U'
 		BEGIN
 			SET @sIsResubmit = 1
 		END

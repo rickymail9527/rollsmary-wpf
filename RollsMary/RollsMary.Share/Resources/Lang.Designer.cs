@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -160,11 +160,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 賬房取消.
+        /// </summary>
+        public static string action_CAGECANCEL_type {
+            get {
+                return ResourceManager.GetString("action_CAGECANCEL_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賬房處理.
         /// </summary>
         public static string action_CAGEPROCESS_type {
             get {
                 return ResourceManager.GetString("action_CAGEPROCESS_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 取消.
+        /// </summary>
+        public static string action_CANCEL_type {
+            get {
+                return ResourceManager.GetString("action_CANCEL_type", resourceCulture);
             }
         }
         
@@ -363,6 +381,15 @@ namespace RollsMary.Share.Resources {
         public static string action_COMPLETE_type {
             get {
                 return ResourceManager.GetString("action_COMPLETE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 完成.
+        /// </summary>
+        public static string action_CONFIRM_type {
+            get {
+                return ResourceManager.GetString("action_CONFIRM_type", resourceCulture);
             }
         }
         
@@ -822,6 +849,15 @@ namespace RollsMary.Share.Resources {
         public static string action_PRINT_type {
             get {
                 return ResourceManager.GetString("action_PRINT_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 進行處理.
+        /// </summary>
+        public static string action_PROCESS_type {
+            get {
+                return ResourceManager.GetString("action_PROCESS_type", resourceCulture);
             }
         }
         
@@ -2604,6 +2640,15 @@ namespace RollsMary.Share.Resources {
         public static string Capital {
             get {
                 return ResourceManager.GetString("Capital", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 退存卡.
+        /// </summary>
+        public static string CashTransferRefundTitle {
+            get {
+                return ResourceManager.GetString("CashTransferRefundTitle", resourceCulture);
             }
         }
         
@@ -17530,11 +17575,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 存卡轉帳.
+        ///   Looks up a localized string similar to 存卡轉帳 - 扣存卡.
         /// </summary>
         public static string SMS_STORE_CRM_CASHTRANSFER {
             get {
                 return ResourceManager.GetString("SMS_STORE_CRM_CASHTRANSFER", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存卡轉帳 - 退存卡.
+        /// </summary>
+        public static string SMS_STORE_CRM_CASHTRANSFER_REFUND {
+            get {
+                return ResourceManager.GetString("SMS_STORE_CRM_CASHTRANSFER_REFUND", resourceCulture);
             }
         }
         
@@ -25787,6 +25841,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 扣存卡日期.
+        /// </summary>
+        public static string txtCashTransferDebitDt {
+            get {
+                return ResourceManager.GetString("txtCashTransferDebitDt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 存卡轉賬單號.
         /// </summary>
         public static string txtCashTransferRefNo {
@@ -25810,6 +25873,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCashTransferRefundRefNo {
             get {
                 return ResourceManager.GetString("txtCashTransferRefundRefNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 退存卡紀錄.
+        /// </summary>
+        public static string txtCashTransferRefundTitle {
+            get {
+                return ResourceManager.GetString("txtCashTransferRefundTitle", resourceCulture);
             }
         }
         
@@ -29519,6 +29591,69 @@ namespace RollsMary.Share.Resources {
         public static string txtCRMTotalCredit {
             get {
                 return ResourceManager.GetString("txtCRMTotalCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 處理中.
+        /// </summary>
+        public static string txtCRMTransferRefundStatus_A {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundStatus_A", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已完成.
+        /// </summary>
+        public static string txtCRMTransferRefundStatus_C {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundStatus_C", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已取消.
+        /// </summary>
+        public static string txtCRMTransferRefundStatus_D {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundStatus_D", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 待處理.
+        /// </summary>
+        public static string txtCRMTransferRefundStatus_P {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundStatus_P", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 付款方式更改.
+        /// </summary>
+        public static string txtCRMTransferRefundType_CHANGE {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundType_CHANGE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人寄賣/取消.
+        /// </summary>
+        public static string txtCRMTransferRefundType_REFUND {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundType_REFUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 員工出錯.
+        /// </summary>
+        public static string txtCRMTransferRefundType_USRFAIL {
+            get {
+                return ResourceManager.GetString("txtCRMTransferRefundType_USRFAIL", resourceCulture);
             }
         }
         
@@ -51913,7 +52048,25 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口內容錯誤.
+        ///   Looks up a localized string similar to 客人輸入姓名.
+        /// </summary>
+        public static string txtQRCode_Apps_Input_CName {
+            get {
+                return ResourceManager.GetString("txtQRCode_Apps_Input_CName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 系統姓名.
+        /// </summary>
+        public static string txtQRCode_Apps_Sys_CName {
+            get {
+                return ResourceManager.GetString("txtQRCode_Apps_Sys_CName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口內容不相符.
         /// </summary>
         public static string txtQRCode_Apps_WrongInput {
             get {
@@ -51927,6 +52080,15 @@ namespace RollsMary.Share.Resources {
         public static string txtQRCode_Cancel {
             get {
                 return ResourceManager.GetString("txtQRCode_Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 繼續操作.
+        /// </summary>
+        public static string txtQRCode_Submit {
+            get {
+                return ResourceManager.GetString("txtQRCode_Submit", resourceCulture);
             }
         }
         
@@ -61724,6 +61886,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 卡錢凍結.
+        /// </summary>
+        public static string txtStore_HOLD {
+            get {
+                return ResourceManager.GetString("txtStore_HOLD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 存M.
         /// </summary>
         public static string txtStore_Marker {
@@ -71174,6 +71345,24 @@ namespace RollsMary.Share.Resources {
         public static string typeCASHTRANSFERLST_Core {
             get {
                 return ResourceManager.GetString("typeCASHTRANSFERLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 退存卡申請管理.
+        /// </summary>
+        public static string typeCASHTRANSFERREFUNDLST_Core {
+            get {
+                return ResourceManager.GetString("typeCASHTRANSFERREFUNDLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 退存卡申請管理設定.
+        /// </summary>
+        public static string typeCASHTRANSFERREFUNDLST_SETTING_Core {
+            get {
+                return ResourceManager.GetString("typeCASHTRANSFERREFUNDLST_SETTING_Core", resourceCulture);
             }
         }
         

@@ -241,6 +241,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.SelectedDate = dateFilter.StartDate ?? DateTime.Today;
             }
 
+            this.LoadSummary();
+
             this.PageVM.PageNum = 1;
             this.NotifyPropertyChanged(nameof(this.SelectedDate));
         }
@@ -1168,6 +1170,21 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
+        private async void LoadSummary() {
+            try {
+                var _rt = new GetDeptRoomSummaryRt {
+                    pSummaryRt = this.GetSummaryRt(),
+                    pIp = LoginInfo.wCurrentIp
+                };
+
+                var _rp = await Task.Run(() => Repository.GetDeptRoomSummary(_rt));
+
+                this.LoadDeptReqRoomSummaryCallback(_rp?.SummaryRp);
+            } catch {
+
+            }
+        }
+
         public GetDeptReqRoomSummaryRt GetSummaryRt() {
             var _filters = this.GetFilter();
 
@@ -1349,7 +1366,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private void SetRoomRequestModel(ref RoomRequestModel<RoomResponseViewModel> roomRequest, GetDeptRequestRoomLstResult result) {
             if (result == null) return;
-            
+
             roomRequest.IsEdit = false;
             roomRequest.RowId = result.RowID;
             roomRequest.GUID = result.wGUID;

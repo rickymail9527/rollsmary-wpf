@@ -1,4 +1,12 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Interactivity;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marker.MarkerService;
@@ -9,13 +17,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Input;
-using System.Windows.Interactivity;
 
 namespace RollsMary.Marker.ViewModel {
     public class CreditDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -57,31 +58,33 @@ namespace RollsMary.Marker.ViewModel {
                     LoadCreditTran(ParamIn.bAgentCodeIn, "HKD");
                     //LoadCreditTran
                 } else if (ParamIn.bFunctionCd == ViewModelCode.CREDITDTL || ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL) {
-                    __IsAgentSummary = true;
-                    __ApplicationRefRID = long.Parse(ParamIn.bRefNo);
-                    __prevCurrCode = ParamIn.bCurrCode;
-                    LoadCreditTran(ParamIn.bAgentCodeIn, __prevCurrCode);
-                    if (ParamIn.bType == "NOTIFICATION") {
-                        _filter = new ApprovalFilterModel {
-                            recStatusKeys = new List<string> { "APPROVED" },
-                            actionType = "NOTIFICATION"
-                        };
-                    } else if (ParamIn.bType == "NONE") {
-                        _filter = new ApprovalFilterModel {
-                            actionType = "NONE"
-                        };
+                    if (ParamIn.bFunctionCd == ViewModelCode.CREDITDTL) {
+                        __IsAgentSummary = true;
+                        __ApplicationRefRID = long.Parse(ParamIn.bRefNo);
+                        __prevCurrCode = ParamIn.bCurrCode;
+                        LoadCreditTran(ParamIn.bAgentCodeIn, __prevCurrCode);
+                        if (ParamIn.bType == "NOTIFICATION") {
+                            _filter = new ApprovalFilterModel {
+                                recStatusKeys = new List<string> { "APPROVED" },
+                                actionType = "NOTIFICATION"
+                            };
+                        } else if (ParamIn.bType == "NONE") {
+                            _filter = new ApprovalFilterModel {
+                                actionType = "NONE"
+                            };
+                        }
                     }
                 }
-            }
-            UcAgentCodeVM.wIsEnabled = IsNew;//wIsEnabled must be set before UcAgentCodeVM.wAgentCodeIn Set to avoid show agent remark in edit
-            if (!__IsAgentSummary) {
-                InitCreditTran(ParamIn.bData as GetAgentCreditResult);
-            }
-            UcCompanyVM.IsCurrCodeEnabled = __IsAgentSummary ? __IsAgentSummary : IsNew;
-            Set_CommandEnable(CommandLst.AddCommand, false, true);
+                UcAgentCodeVM.wIsEnabled = IsNew;//wIsEnabled must be set before UcAgentCodeVM.wAgentCodeIn Set to avoid show agent remark in edit
+                if (!__IsAgentSummary) {
+                    InitCreditTran(ParamIn.bData as GetAgentCreditResult);
+                }
+                UcCompanyVM.IsCurrCodeEnabled = __IsAgentSummary ? __IsAgentSummary : IsNew;
+                Set_CommandEnable(CommandLst.AddCommand, false, true);
 
-            ParamOut = new ModelBase() { bData = _filter };
-            base.Preload();
+                ParamOut = new ModelBase() { bData = _filter };
+                base.Preload();
+            }
         }
 
         //public override void Run_ListViewExportCommand(object pListView) {
@@ -491,7 +494,7 @@ namespace RollsMary.Marker.ViewModel {
                         }
 
                         if (isPreload && ParamIn.bMsg != null && ParamIn.bMsg.Equals(CreditApplicationCreditType.TEMP)) {
-                            PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo);
+                            Task.Run(() => PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo));
                             isPreload = false;
                         }
                         //else {

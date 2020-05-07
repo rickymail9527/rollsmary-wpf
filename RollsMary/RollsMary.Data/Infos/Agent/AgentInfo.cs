@@ -5344,5 +5344,19 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public string CheckAgentAccAppFormVisibility(CheckAgentAccAppFormVisibilityRt pRt) {
+            string _accAppFormVisibility = "N";
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _accAppFormVisibility = _dc.CheckAgentAccAppFormVisibility(pRt.pAgentCodeIn).FirstOrDefault().wAccAppFormVisibility;
+                }                
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("CheckAgentAccAppFormVisibility", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _accAppFormVisibility;
+        }
     }
 }

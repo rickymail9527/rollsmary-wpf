@@ -284,6 +284,30 @@
                     </Button>
                     
                     <Button
+                        x:Name="btnCashTransferRefund"
+                        Width="Auto"
+                        MaxWidth="280"
+                        Margin="0,0,3,0"
+                        Background="{Binding CashTransferRefundBtnBackgroundColor}"
+                        Command="{Binding CashTransferRefundCommand}"
+                        Foreground="{Binding CashTransferRefundBtnForegroundColor}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ConverterParameter=CASHTRANSFERREFUNDLST, Converter={StaticResource RoleFunctionToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.CashTransferRefundTitle}" />
+                            <Border
+                                x:Name="brdCashTransferRefundCnt"
+                                Margin="3,0,0,0"
+                                Padding="3,0"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                CornerRadius="2">
+                                <TextBlock Text="{Binding CashTransferRefundCnt}" />
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                    
+                    <Button
                         x:Name="btnPitV2"
                         Width="Auto"
                         MaxWidth="280"

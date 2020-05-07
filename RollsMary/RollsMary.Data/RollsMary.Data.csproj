@@ -1958,6 +1958,7 @@
     <Compile Include="RequestModels\Agent\ActionSetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCategoryInActiveWhiteListRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Agent\CheckAgentAccAppFormVisibilityRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetDocumentByCategoryTypeRt.cs" />
     <Compile Include="RequestModels\Agent\ImmediatelyAgentAccountTypeUpDownV4Rt.cs" />
@@ -2010,6 +2011,7 @@
     <Compile Include="RequestModels\Core\GetAgentCNameRt.cs" />
     <Compile Include="RequestModels\Core\GetCRMReqBookingQtyRt.cs" />
     <Compile Include="RequestModels\Core\GetHoldChipTranCountRt.cs" />
+    <Compile Include="RequestModels\Core\GetCashTransferRefundCountRt.cs" />
     <Compile Include="RequestModels\Core\GetRemittanceTranExchangeCountRt.cs" />
     <Compile Include="RequestModels\Core\GetPokerTranCentreCountRt.cs" />
     <Compile Include="RequestModels\Core\GetAppSIPTelInfoBySIPNumberRt.cs" />

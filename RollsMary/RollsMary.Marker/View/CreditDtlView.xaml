@@ -256,6 +256,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -303,7 +304,8 @@
                                             </i:EventTrigger>
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
-                                            <Binding
+                                            <Binding 
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -485,6 +487,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -569,6 +572,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -655,6 +659,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -706,6 +711,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -757,6 +763,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -809,6 +816,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
@@ -861,6 +869,7 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"

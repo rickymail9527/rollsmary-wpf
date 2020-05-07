@@ -23,6 +23,7 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private PlaceRepository _repository = new PlaceRepository();
+        private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
         private string _function_url = "groupContact";
         private GroupContactModel _groupContact;
     
@@ -35,9 +36,12 @@ namespace RollsMary.Place.ViewModel {
 
         public WindowsFormsHost MyWindowsFormsHost {
             get {
-                string _itemCode = "Pit_CLIENT_URL";
+                if (SysInfo.IsDownTimeMode) {
+                    __sunerp_url_item_code = "SUNERP_CLIENT_DOWNTIME_URL";
+                }
+
                 string _foreign = !new string[] { "philippines", "vietnam", "cambodia" }.Contains(LoginInfo.wLocation) ? "" : "_FOREIGN";
-                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == (_itemCode + _foreign) && w.wType == "SYS").FirstOrDefault();
+                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == (__sunerp_url_item_code + _foreign) && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     return null;
                 }

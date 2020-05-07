@@ -3446,5 +3446,17 @@ namespace RollsMary.Agent.Service {
 
             return _rtn;
         }
+
+        public CheckAgentAccAppFormVisibilityRp CheckAgentAccAppFormVisibility(CheckAgentAccAppFormVisibilityRt pRt) {
+            CheckAgentAccAppFormVisibilityRp _rtn = new CheckAgentAccAppFormVisibilityRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.CheckAgentAccAppFormVisibility(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

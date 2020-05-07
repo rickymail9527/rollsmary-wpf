@@ -50,5 +50,7 @@ namespace RollsMary.Share.Models {
             }
         }
 
+        public string agentSysName { get; set; }
+
     }
 }
