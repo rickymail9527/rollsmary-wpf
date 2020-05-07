@@ -1107,4 +1107,13 @@
       <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentCName" Method="GetAgentCName">
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pAgentCName" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="pMsg" Type="System.String" DbType="NVarChar(100)" Direction="InOut" />
+    <ElementType Name="GetAgentCNameResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

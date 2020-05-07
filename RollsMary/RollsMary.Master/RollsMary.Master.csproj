@@ -107,6 +107,7 @@
     <Compile Include="Model\ActionItemParamModel.cs" />
     <Compile Include="Model\EventArgs\BindableDataGridArgs.cs" />
     <Compile Include="Model\EventArgs\ResultsArgs.cs" />
+    <Compile Include="Model\Extend\GetCompany_ByRowIDResult.cs" />
     <Compile Include="Model\Extend\GetCompanyPublicIPResult.cs" />
     <Compile Include="Model\Extend\GetCurrencyRateResult.cs" />
     <Compile Include="Model\Extend\GetDeviceListResult.cs" />

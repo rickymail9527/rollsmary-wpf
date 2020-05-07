@@ -211,6 +211,14 @@ namespace RollsMary.Share.Models {
         /// </summary>
         public bool wIsBlackListTran { get {return _wIsBlackListTran; } set { _wIsBlackListTran = value; } }
 
+        private char _wIsRecalStoreType = 'N';
+        /// <summary>
+        /// StoreType 如果轉帳需要修改重計
+        /// </summary>
+        public char wIsRecalStoreType { get { return _wIsRecalStoreType; } set { _wIsRecalStoreType = value; } }
+
+
+
         /// <summary>
         /// Transfer Detail
         /// </summary>
@@ -371,6 +379,7 @@ namespace RollsMary.Share.Models {
         public Char wIsSkipNation { get; set; }
         public string wSettleCurrCode { get; set; }
         public decimal wMthRate { get; set; }
+        public string wRemark { get; set; }
     }
 
     public class RequestModel {
@@ -491,6 +500,9 @@ namespace RollsMary.Share.Models {
         public long? wCustExternalRollDtlRowID { get; set; }
 
         public string wMIType { get; set; }
+
+        private char _wIsInterest = 'N';
+        public char wIsInterest { get { return _wIsInterest; } set { _wIsInterest = value; } }
     }
 
     public class IOUTranSourceDtl : TranDtl {

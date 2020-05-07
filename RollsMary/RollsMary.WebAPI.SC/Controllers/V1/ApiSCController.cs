@@ -1,4 +1,16 @@
-﻿using AcsFabric.Data.Helper;
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Web.Http;
+using System.Web.Http.Cors;
+using System.Web.Http.Results;
+using System.Xml.Linq;
+using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
 using RollsMary.Data.Infos.IVR;
 using RollsMary.Data.Infos.SMS;
@@ -17,18 +29,6 @@ using RollsMary.WebAPI.SC.DataContext.Rollsmary_SyncDataContext;
 using RollsMary.WebAPI.SC.Models;
 using RollsMary.WebAPI.SC.Models.RequestModel;
 using RollsMary.WebAPI.SC.Service;
-using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using System.Web.Http;
-using System.Web.Http.Cors;
-using System.Web.Http.Results;
-using System.Xml.Linq;
 
 namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
@@ -391,7 +391,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
 
                     //Add verify_digits
-                    if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" , "RESERVATION_IVR" }.Contains(_rp.sys_function)) ||
+                    if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET", "RESERVATION_IVR" }.Contains(_rp.sys_function)) ||
                             (_rp.sys_source == "SUNTRIP" && new string[] { "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function)) ||
                             (_rp.sys_source == "BTM" && new string[] { "QR_EXPENSE" }.Contains(_rp.sys_function))) {
                         if (_ivr != null) {
@@ -473,8 +473,10 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
                         ) {
                             //_smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
-                            //if (_rp.dial_code == "86")
-                            _smsResultMsg = _smsInfo.SetOneTimePassword(_rp.dial_code, _rp.tel, _rp.agentcodein, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
+                            if (_rp.dial_code == "86")
+                                _smsResultMsg = _smsInfo.SetOneTimePassword(_rp.dial_code, _rp.tel, _rp.agentcodein, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
+                            else
+                                _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
                         } else {
                             _smsResultMsg = "OK";
                         }
@@ -1048,7 +1050,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 }
                                 break;
                             case "SUN":
-                                CaseSUN:
+                            CaseSUN:
                                 switch (_requestData.sys_function) {
                                     case "SETTRANSFERCENTRE":
                                         #region SETTRANSFERCENTRE
@@ -1097,7 +1099,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             pRequestID = _rp.wRequestID,
                                             pLicense_Key = _rp.license_key,
                                             pTransferModel_FM = _fromData,
-                                            pTransferModel_TO = _toData
+                                            pTransferModel_TO = _toData,
+                                            pTransferModel_Preview = _requestData.SUN_SetTransferCentre_Preview
                                         }, ref __errNo, ref __errMsg);
 
                                         _transferCentreModel = _transferCentreResultLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTransferCentreModel>()).ToList();
@@ -1392,6 +1395,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wTelebetCurrCode = "CNY",
                                                 wTelbCashType = "CREDIT",
                                                 wCName = _saad.pName,
+                                                wNickName = _saad.pNickName,
                                                 wAuthIdentity = "APPSAUTH",
                                                 wAgentType = _saad.pAgentType,
                                                 wIDType = _saad.pIdCardType,
@@ -2542,18 +2546,20 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         } else {
                             if (_resultLst.Count > 0) {
                                 SC_SetResetOTPResult _rec = _resultLst.FirstOrDefault();
-                                //Data.RequestModels.SMS.SetTransferSMSRt _smsRt = new Data.RequestModels.SMS.SetTransferSMSRt() {
-                                //    pTelNo = "+" + _rec.wDial_Code + "-" + _rec.wTel,
-                                //    pAgentCodeIn = _rec.wAgentCodeIn,
-                                //    pResult = _resultLst.FirstOrDefault().wOneTimePassword,
-                                //    pSMSType = SMSTemplateType.SMS_ONETIME_PW,
-                                //    pRowID = _resultLst.FirstOrDefault().wRequestID,
-                                //    pCompNo = 95
-                                //};
+                                Data.RequestModels.SMS.SetTransferSMSRt _smsRt = new Data.RequestModels.SMS.SetTransferSMSRt() {
+                                    pTelNo = "+" + _rec.wDial_Code + "-" + _rec.wTel,
+                                    pAgentCodeIn = _rec.wAgentCodeIn,
+                                    pResult = _resultLst.FirstOrDefault().wOneTimePassword,
+                                    pSMSType = SMSTemplateType.SMS_ONETIME_PW,
+                                    pRowID = _resultLst.FirstOrDefault().wRequestID,
+                                    pCompNo = 95
+                                };
                                 string _smsResultMsg = "";
                                 //_smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
-                                //if (_rp.dial_code == "86")
-                                _smsResultMsg = _smsInfo.SetOneTimePassword(_rec.wDial_Code, _rec.wTel, _rec.wAgentCodeIn, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
+                                if (_rec.wDial_Code == "86")
+                                    _smsResultMsg = _smsInfo.SetOneTimePassword(_rec.wDial_Code, _rec.wTel, _rec.wAgentCodeIn, _resultLst.FirstOrDefault().wOneTimePassword, _resultLst.FirstOrDefault().wRequestID);
+                                else
+                                    _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
 
                                 _rtn.wMsgNo = _smsResultMsg == "OK" ? 0 : 999;
                                 _rtn.wSuccess = _smsResultMsg == "OK" ? true : false;
@@ -3840,5 +3846,93 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             }
             return _rp;
         }
+
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public SUN_GetAllowTransferLocationRp SUN_GetAllowTransferLocation(SUN_GetAllowTransferLocationRt pRt) {
+            string _rtnMsg = string.Empty;
+            SUN_GetAllowTransferLocationRp _rtn = new SUN_GetAllowTransferLocationRp();
+            try {
+                List<SUN_GetAllowTransferLocationResult> _rs = _webApiInfo.SUN_GetAllowTransferLocation(pRt.wAgentCodeIn, pRt.wCurrCode, ref _rtnMsg);
+                _rtn.wMsg = _rtnMsg;
+                if (_rtnMsg != "OK") {
+                    _rtn.wMsgNo = 999;
+                } else {
+                    _rtn.wMsgNo = 0;
+                    _rtn.wLst = _rs;
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public SUN_GetTransferPreviewRp SUN_GetTransferPreview(SetRequest pRt) {
+            string _rtnMsg = string.Empty;
+            int? _rtnCode = 0;
+            SUN_GetTransferPreviewRp _rtn = new SUN_GetTransferPreviewRp();
+            try {
+
+                SUN_SetTransferCentreRt _rt = new SUN_SetTransferCentreRt();
+
+                string _SunAppsUpdateBy;
+                _SunAppsUpdateBy = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "SUNAPP_USER_RID" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
+
+                if (string.IsNullOrEmpty(_SunAppsUpdateBy)) {
+                    _SunAppsUpdateBy = "100000001";
+                }
+
+
+                List<SUNAppTransferModel> _fromData = new List<SUNAppTransferModel>();
+                List<SUNAppTransferModel> _toData = new List<SUNAppTransferModel>();
+
+                foreach (var item in pRt.SUN_SetTransferCentre_Data) {
+
+
+                    _fromData.Add(new SUNAppTransferModel() {
+                        wAgentCodeIn = item.wAgentCodeIn,
+                        wAgentCodeIn_Auth = item.wAgentCodeIn_auth,
+                        wCName = item.wCName,
+                        wCName_Auth = string.IsNullOrEmpty(item.wCName_auth) ? item.wCName : item.wCName_auth,
+                        wAmount = item.wAmount,
+                        wCurrCode = item.wCurrCode,
+                        wUpdBy = long.Parse(_SunAppsUpdateBy),
+                        wAuthby = long.Parse(_SunAppsUpdateBy),
+                    });
+
+                    foreach (var Subitem in item.Sub_Data) {
+
+                        _toData.Add(new SUNAppTransferModel() {
+                            wAgentCodeIn = Subitem.wAgentCodeIn,
+                            wCName = Subitem.wCName,
+                            wAmount = Subitem.wAmount,
+                            wCurrCode = Subitem.wCurrCode,
+                            wLocation = Subitem.wLocation
+                        });
+
+                    }
+                }
+
+
+                List<SUN_GetTransferPreviewResult> _rs = _webApiInfo.SUN_GetTransferPreview(new SUN_SetTransferCentreRt() {
+                    pLicense_Key = pRt.license_key,
+                    pTransferModel_FM = _fromData,
+                    pTransferModel_TO = _toData
+                }, ref _rtnCode, ref _rtnMsg);
+
+                _rtn.wMsg = _rtnMsg;
+                if (_rtnCode == 0) {
+                    _rtn.wLst = _rs;
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
     }
 }

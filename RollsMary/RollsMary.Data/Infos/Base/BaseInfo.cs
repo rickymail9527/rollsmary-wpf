@@ -30,6 +30,7 @@ namespace RollsMary.Data.Infos.Base {
 
     public partial class BaseInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString_MainDB = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString_MainDB;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
@@ -657,7 +658,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<SetUserEnquiryLogResult> SetUserEnquiryLog(SetUserEnquiryLogRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetUserEnquiryLogResult> _rtnLst = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_MainDB)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<Share.Models.UserEnquiryLogModel>(pRt.pLst).InnerXml;
@@ -731,7 +732,7 @@ namespace RollsMary.Data.Infos.Base {
 
         public void WriteRequestLog(WriteRequestLogRt pRt) {
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_MainDB)) {
                     _dc.WriteRequestLog(pRt.pDBName, pRt.pIISName, pRt.pThreadID, pRt.pType, pRt.pModuleName, pRt.pOperateName, pRt.pParams, (Int64)pRt.pTimeSpent.TotalMilliseconds, pRt.pDataLength, pRt.pTimeSpent,
                         pRt.pTraceID, pRt.pIP, DateTime.Parse(pRt.bClientRtDt), pRt.pTraceRemark);
                 }
@@ -2610,6 +2611,24 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public List<GetDocumentByGuidResult> GetDocumentByGuidSUNERP(GetDocumentByGuidRt pRt, ref string pMsg) {
+            List<GetDocumentByGuidResult> _rtnList = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_sunerp)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetDocumentByGuid(pRt.pGuid, pRt.pSizeType).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetMDAgentList_MDD_V2Result> GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt, ref string pMsg) {
             List<GetMDAgentList_MDD_V2Result> _rtnLst = null;
             try {
@@ -3414,6 +3433,25 @@ namespace RollsMary.Data.Infos.Base {
                         if (_rtnLst2 != null && _rtnLst2.Count > 0)
                             _rtnLst = _rtnLst2.Select(s => s.CastWithPropertyNames<SetDocumentResult>()).ToList();
                     } else {
+                        _pXMLStr = Transform.ToXML<SetDocumentSUNERPModel>(pRt.pDocumentModel.Select(s => new SetDocumentSUNERPModel() {
+                            RowID = s.RowID,
+                            CompNo = s.wCompNo,
+                            CageCodeIn = s.wCageCodeIn,
+                            RefTable = s.wRefTable,
+                            RefRID = s.wRefRID,
+                            DocName = s.wDocName,
+                            DocExt = s.wDocExt,
+                            DocType = s.wType,
+                            Category = s.wCategory,
+                            DocDesc = s.wDesc,
+                            UpdBy = s.wUpdBy,
+                            UpdDt = s.wUpdDt,
+                            RecStatus = s.wStatus,
+                            SysRemark = s.wSysRemark,
+                            UUID = s.wGuid,
+                            SizeType = s.wSizeType
+                        }).ToList()).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
                         _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
                     }
 
@@ -3587,12 +3625,12 @@ namespace RollsMary.Data.Infos.Base {
                     try {
                         ModifyBenefitsRp _apiRtn = Utils.CallApi<ModifyBenefitsRp>(_endPoint, "/benefits/changeBenefitStatus", _rt);
                         if (_apiRtn != null && (_apiRtn.code != 0 || _apiRtn.status_code != 200)) {
-                            if(_apiRtn.code != 0) {
+                            if (_apiRtn.code != 0) {
                                 _apiMsg = "Call Api changeBenefitStatus Failed:" + "code:" + _apiRtn.code.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) ? (",message:" + _apiRtn.message) : string.Empty);
-                            }else if(_apiRtn.status_code != 200) {
+                            } else if (_apiRtn.status_code != 200) {
                                 _apiMsg = "Call Api changeBenefitStatus Failed:" + "status_code:" + _apiRtn.status_code.ToString() + ((_apiRtn != null && !string.IsNullOrEmpty(_apiRtn.message)) ? (",message:" + _apiRtn.message) : string.Empty);
                             }
-                            
+
                         } else {
                             _apiSuccess = true;
                         }

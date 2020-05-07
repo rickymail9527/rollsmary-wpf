@@ -48,22 +48,13 @@
                     <Binding Path="Value" Source="{StaticResource ExpandProxy}" />
                 </MultiBinding>
             </b:AdornerBehaviour.ShowAdorner>
-            <sdk:Calendar
-                x:Name="Calendar"
-                SelectedDate="{Binding SelectedDate, Mode=OneWayToSource}"
-                Visibility="{Binding Source={StaticResource ExpandProxy}, Path=Value, Converter={ValueToVisibility}, ConverterParameter='True'}">
+            <sdk:Calendar x:Name="Calendar" SelectedDate="{Binding SelectedDate, Mode=TwoWay}" Visibility="{Binding Source={StaticResource ExpandProxy}, Path=Value, Converter={ValueToVisibility}, ConverterParameter='True'}">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="Loaded">
-                        <i:CallMethodAction
-                            MethodName="Calendar_ItemsChanged"
-                            Parameter="{Binding ElementName=Calendar, Path=Items}"
-                            TargetObject="{Binding}" />
+                        <i:CallMethodAction MethodName="Calendar_ItemsChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=Calendar, Path=Items}" />
                     </i:EventTrigger>
                     <ei:PropertyChangedTrigger Binding="{Binding ElementName=Calendar, Path=Items}">
-                        <i:CallMethodAction
-                            MethodName="Calendar_ItemsChanged"
-                            Parameter="{Binding ElementName=Calendar, Path=Items}"
-                            TargetObject="{Binding}" />
+                        <i:CallMethodAction MethodName="Calendar_ItemsChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=Calendar, Path=Items}" />
                     </ei:PropertyChangedTrigger>
                     <ei:PropertyChangedTrigger Binding="{Binding SelectedYearMonth}">
                         <i:Interaction.Behaviors>

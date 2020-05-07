@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNet.SignalR;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using NLog;
 using RollsMary.SignalR.Constants;
 using RollsMary.SignalR.Helper;
 using RollsMary.SignalR.Hubs;
@@ -24,6 +25,8 @@ namespace RollsMary.SignalR.Model {
         private string __queryName = QueryName.NONE;
         private string __queryType = QueryType.COUNT;
         private string __queryDBName = "";
+
+        Logger __logger = NLog.LogManager.GetCurrentClassLogger();
         //public event UserChangeLogDelegate OnUserChangeLogChanged;
         //public event SessionChangedDelegate OnSessionChanged;
         //public event UserCreditAdjTranChangedDelegate OnUserCreditAdjTranChanged;
@@ -203,7 +206,13 @@ namespace RollsMary.SignalR.Model {
                             }
                         }
                     }
-                } catch (Exception) {
+                } catch (Exception _ex) {
+                    Utils.LogError(__logger, __queryDBName + " rebind failed : " + _ex.Message)
+                     .LogField("query_db", __queryDBName)
+                     .LogField("query_name", __queryName)
+                     .LogField("table_name", __tableName)
+                     .Log();
+
                     System.Threading.Thread.Sleep(5000);
                 }
             }
@@ -211,7 +220,11 @@ namespace RollsMary.SignalR.Model {
 
         private void dependency_OnDataChangedDelegate(object sender, SqlNotificationEventArgs e) {
             if (e.Type != SqlNotificationType.Change) {
-                EventLog.WriteEntry("RollsMarySignalRService", "SignalR Broker Service Special Type: " + SqlNotificationType.Change.ToString(), EventLogEntryType.Information);
+                Utils.LogInfo(__logger, __queryDBName + " special event triggered: " + ((SqlNotificationType)e.Type).ToString() + ", " + ((SqlNotificationInfo)e.Info).ToString() + ", " + ((SqlNotificationSource)e.Source).ToString())
+                     .LogField("query_db", __queryDBName)
+                     .LogField("query_name", __queryName)
+                     .LogField("table_name", __tableName)
+                     .Log();
                 return;
             }
 
@@ -249,7 +262,9 @@ namespace RollsMary.SignalR.Model {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
 
 
-                                        if (__queryName == QueryName.PitRequest.ToString()) {
+                                        if (__queryName == QueryName.CreditApplication.ToString()) {
+                                            _context.Clients.All.pushUpdateCreditApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.PitRequest.ToString()) {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdatePitRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         } else if (__queryName == QueryName.RemittanceTranExchange.ToString()) {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceTranExchangeCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
@@ -271,6 +286,12 @@ namespace RollsMary.SignalR.Model {
                                         } else {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         }
+
+                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, record update count: " + _dataList.Count().ToString())
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                     }
 
                                     DateTime _latestUpdateTime = Func.GetSUNERPLatestUpdateTime<DateTime>(TableName, __connectionStr);
@@ -301,6 +322,12 @@ namespace RollsMary.SignalR.Model {
                                         } else {
                                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
                                         }
+
+                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, record update count: " + _dataList.Count().ToString())
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                     }
 
                                     DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
@@ -328,6 +355,12 @@ namespace RollsMary.SignalR.Model {
                                                 _context.Clients.Group(_compNo.ToString()).pushPitPadVersion(_model.wVersion, _model.wForceUpdate);
                                             }
                                         }
+
+                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_model))
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                     }
                                 } else if (__queryName == QueryName.CurrencyPeriod) {
                                     List<CurrencyChangeModel> _dataList = _tbl.DataTableToList<CurrencyChangeModel>();
@@ -340,6 +373,13 @@ namespace RollsMary.SignalR.Model {
                                         foreach (int _compNo in _compNoList) {
                                             List<long> _rowIDList = _tbl.DataTableToList<CurrencyChangeModel>().Select(s => s.RowID).ToList();
                                             _context.Clients.Group(_compNo.ToString()).pushUpdateRowID(__queryName, _rowIDList.FirstOrDefault());
+
+                                            if (_rowIDList.Count() > 0)
+                                                Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_rowIDList.FirstOrDefault()))
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                         }
                                     }
                                 } else if (__queryName == QueryName.Function || __queryName == QueryName.RoleFunction) {
@@ -353,6 +393,13 @@ namespace RollsMary.SignalR.Model {
                                         foreach (int _compNo in _compNoList) {
                                             List<string> _functionCdList = _tbl.DataTableToList<FunctionChangeModel>().Select(s => s.wFunctionCd).ToList();
                                             _context.Clients.Group(_compNo.ToString()).pushUpdateStringKey(__queryName, _functionCdList.FirstOrDefault() ?? "");
+
+                                            if (_functionCdList.FirstOrDefault() != null)
+                                                Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_functionCdList.FirstOrDefault()))
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                         }
                                     }
                                 } else if (__queryName == QueryName.SysTable) {
@@ -366,6 +413,13 @@ namespace RollsMary.SignalR.Model {
                                         foreach (int _compNo in _compNoList) {
                                             List<string> _itemCodeList = _tbl.DataTableToList<SysTableChangeModel>().Select(s => s.wItemCode).ToList();
                                             _context.Clients.Group(_compNo.ToString()).pushUpdateStringKey(__queryName, _itemCodeList.FirstOrDefault() ?? "");
+
+                                            if (_itemCodeList.FirstOrDefault() != null)
+                                                Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_itemCodeList.FirstOrDefault()))
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                         }
                                     }
                                 } else if (__queryName == QueryName.UserSettings) {
@@ -379,6 +433,13 @@ namespace RollsMary.SignalR.Model {
                                         foreach (int _compNo in _compNoList) {
                                             List<string> _userIDList = _tbl.DataTableToList<UserSettingsChangeModel>().Select(s => s.wUsrId).ToList();
                                             _context.Clients.Group(_compNo.ToString()).pushUpdateStringKey(__queryName, _userIDList.FirstOrDefault() ?? "");
+
+                                            if (_userIDList.FirstOrDefault() != null)
+                                                Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_userIDList.FirstOrDefault()))
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                         }
                                     }
                                 } else if (__queryName == QueryName.CustomerTelebetLog) {
@@ -389,6 +450,13 @@ namespace RollsMary.SignalR.Model {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
                                         List<long> _rowIDList = _tbl.DataTableToList<CustomerTelebetLogChangeModel>().Select(s => s.RowID).ToList();
                                         _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateRowID(__queryName, _rowIDList.FirstOrDefault());
+
+                                        if (_rowIDList.Count() > 0)
+                                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_rowIDList.FirstOrDefault()))
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                     }
                                 } else if (__queryName == QueryName.CustExtRollRequest) {
                                     List<CustExtRollRequestChangeModel> _dataList = _tbl.DataTableToList<CustExtRollRequestChangeModel>();
@@ -398,6 +466,13 @@ namespace RollsMary.SignalR.Model {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
                                         List<long> _rowIDList = _tbl.DataTableToList<CustExtRollRequestChangeModel>().Select(s => s.RowID).ToList();
                                         _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateRowID(__queryName, _rowIDList.FirstOrDefault());
+
+                                        if (_rowIDList.Count() > 0)
+                                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_rowIDList.FirstOrDefault()))
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                     }
                                 } else if (__queryName == QueryName.PushData) {
                                     List<PushDataChangeModel> _pushDataList = _tbl.DataTableToList<PushDataChangeModel>();
@@ -406,8 +481,13 @@ namespace RollsMary.SignalR.Model {
 
                                         foreach (PushDataChangeModel _pd in _pushDataList) {
                                             _context.Clients.Group(_pd.wType + "_" + _pd.wTarget).pushDeviceData(_pd.wValue, _pd.wType);
-                                        }
 
+                                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_pd))
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
+                                        }
                                     }
                                 } else if (__queryName == QueryName.CompleteDeptNotification.ToString()) {
                                     List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
@@ -420,6 +500,12 @@ namespace RollsMary.SignalR.Model {
                                         foreach (int _compNo in _compNoList) {
                                             _context.Clients.Group(_compNo.ToString()).pushUpdateRowID(__queryName, _model.RowID);
                                         }
+
+                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_model))
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                     }
                                 } else if (__queryName == QueryName.QuickTranRequest.ToString()) {
                                     //ipad quicktran
@@ -451,6 +537,12 @@ namespace RollsMary.SignalR.Model {
                                             } else if (item.wAction == "UPDATE") {
                                                 _context.Clients.Group(item.wCompNo.ToString()).pushUpdateRowIDLst(__queryName, null);
                                             }
+
+                                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(item))
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                         }
 
                                         foreach (var item in lsNoLogin.Except(lsLogin)) {
@@ -467,6 +559,12 @@ namespace RollsMary.SignalR.Model {
                                     if (!string.IsNullOrWhiteSpace(_message)) {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
                                         _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+
+                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, message: " + _message)
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                     }
                                 } else if (__queryName == QueryName.CRM_DeptRespRoom) {
                                     var _message = string.Empty;
@@ -478,6 +576,12 @@ namespace RollsMary.SignalR.Model {
                                     if (!string.IsNullOrWhiteSpace(_message)) {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
                                         _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+
+                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, message: " + _message)
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                     }
                                 } else if (__queryName == QueryName.CRM_ReqBookingFilterLog) {
                                     var _lst = _tbl.DataTableToList<CRM.ReqBookingFilterLogChangeModel>();
@@ -487,6 +591,12 @@ namespace RollsMary.SignalR.Model {
 
                                         foreach (var item in _lst) {
                                             _context.Clients.All.PushCRMDataChanged(__queryName, string.Format("Usr={0}&Qty={1}", item.wUserRid.ToString(), item.wProgressQty.ToString()));
+
+                                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(item))
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                         }
                                     }
                                 } else if (__queryName == QueryName.IVRActionVerifyRequest) {
@@ -496,6 +606,12 @@ namespace RollsMary.SignalR.Model {
 
                                         foreach (IVRActionVerifyRequestChangeModel _pd in _IVRActionVerifyRequestList) {
                                             _context.Clients.Group("CISCO_" + _pd.wTelExt_In).pushIVRActionVerifyRequestData(_pd.wGuid, _pd.wStatus);
+
+                                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_pd))
+                                                .LogField("query_db", __queryDBName)
+                                                .LogField("query_name", __queryName)
+                                                .LogField("table_name", __tableName)
+                                                .Log();
                                         }
                                     }
                                 } else if (__queryName == QueryName.CRM_DeptReqRoom) {
@@ -508,6 +624,12 @@ namespace RollsMary.SignalR.Model {
                                     if (!string.IsNullOrWhiteSpace(_message)) {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
                                         _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+
+                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, message: " + _message)
+                                             .LogField("query_db", __queryDBName)
+                                             .LogField("query_name", __queryName)
+                                             .LogField("table_name", __tableName)
+                                             .Log();
                                     }
                                 }
 
@@ -522,6 +644,11 @@ namespace RollsMary.SignalR.Model {
             } catch (Exception _ex) {
                 Console.WriteLine(_ex.Message);
                 EventLog.WriteEntry("RollsMarySignalRService", "SignalR Push Data Error:" + _ex.Message, EventLogEntryType.Error);
+                Utils.LogError(__logger, __queryDBName + " push data failed: " + _ex.Message)
+                     .LogField("query_db", __queryDBName)
+                     .LogField("query_name", __queryName)
+                     .LogField("table_name", __tableName)
+                     .Log();
             } finally {
                 RebindDependency();
             }

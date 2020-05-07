@@ -1,5 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel.Popup;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Rolling.Model;
 using RollsMary.Rolling.RollingService;
@@ -56,6 +58,9 @@ namespace RollsMary.Rolling.ViewModel {
         private string _CountyCode_Org = "";
         private string _CityCode_Org = "";
         private bool __bInputBtnClicked = true;
+
+        //用於記錄Hit中的黑名單
+        private List<BlackListMatchModel> __blackListMatchList = new List<BlackListMatchModel>();
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -139,6 +144,10 @@ namespace RollsMary.Rolling.ViewModel {
                 //個人化 (OP#30229, 股東下線設定 附屬功能) 帪房出碼電話通知 符合條件時 增加紅色文字提示
                 LoadAgentProfileConditionSet(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
                 LoadAgentProfileOverdueMarkerSet(UcAgentVM.AgentData == null ? null : UcAgentVM.AgentData.wAgentCodeIn);
+                //2020-02-19 填寫戶口當戶口為黑名單時需要彈出提示並顯示
+                if (UcAgentVM.wIsEnabled) {
+                    LoadBlackListInfoByMatchKey(_UcCompanyVM.wCompNo, new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn } }, true);
+                }
             }
 
 
@@ -866,6 +875,14 @@ namespace RollsMary.Rolling.ViewModel {
             get { return _wIsSkipNation; }
             set {
                 Set(() => wIsSkipNation, ref _wIsSkipNation, value);
+            }
+        }
+
+        public string _wRemark = "";
+        public string wRemark {
+            get { return _wRemark; }
+            set {
+                Set(() => wRemark, ref _wRemark, value);
             }
         }
 
@@ -1990,27 +2007,29 @@ namespace RollsMary.Rolling.ViewModel {
                         wRollCombo = RollComboLst.Where(q => q.wCurrCode == LoginInfo.wCurrCode).Select(s => s.wRollCombo).FirstOrDefault();
                     }
 
-                    foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
-                        switch (item.RollType) {
-                            case "IOU":
-                                InputIOU = item.Amt;
-                                break;
-                            case "CASH":
-                                InputCash = item.Amt;
-                                break;
-                            case "CHIPB":
-                                InputChip = item.Amt;
-                                break;
-                            case "CHIPNN":
-                                InputNNChip = item.Amt;
-                                break;
-                            case "CHIPC":
-                                InputCashChip = item.Amt;
-                                break;
-                            case "CHIPI":
-                                break;
-                            default:
-                                break;
+                    if (ParamIn.bActionType == ActionType.INSERT) {
+                        foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
+                            switch (item.RollType) {
+                                case "IOU":
+                                    InputIOU = item.Amt;
+                                    break;
+                                case "CASH":
+                                    InputCash = item.Amt;
+                                    break;
+                                case "CHIPB":
+                                    InputChip = item.Amt;
+                                    break;
+                                case "CHIPNN":
+                                    InputNNChip = item.Amt;
+                                    break;
+                                case "CHIPC":
+                                    InputCashChip = item.Amt;
+                                    break;
+                                case "CHIPI":
+                                    break;
+                                default:
+                                    break;
+                            }
                         }
                     }
                 }
@@ -2022,6 +2041,9 @@ namespace RollsMary.Rolling.ViewModel {
                         LoadData(curBatchGuid);
                         this.TitleName = wViewTitle = Lang.typeROLLCENTERDTL_Core_EDIT;
 
+                        //2020-04-15，OP#37040,查看紀錄時HIT中黑名單時需要彈出提示 
+                        var checklist = new List<BlackListCheckModel> { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.wAgentCodeIn } };
+                        LoadBlackListInfoByMatchKey(_UcCompanyVM.wCompNo, checklist.ToArray(), false);
                         break;
                     case ActionType.INSERT:
                         curBatchGuid = GenGuid(__GuidType);
@@ -2035,9 +2057,6 @@ namespace RollsMary.Rolling.ViewModel {
                         } else {
                             UcAgentVM.wIsEnabled = true;
                         }
-
-
-
                         break;
                 }
             }
@@ -2312,6 +2331,8 @@ namespace RollsMary.Rolling.ViewModel {
             pTM.wRateBase = 'D';
             pTM.wCanVoid = 'Y';
 
+            //是否中了黑名單
+            pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, null, null);
             TransferCentreModel pTCM = new TransferCentreModel();
             pTCM.pTM = pTM;
 
@@ -2400,7 +2421,9 @@ namespace RollsMary.Rolling.ViewModel {
                     wIOUAmt = wRollIOUAmt,
                     wCIOUAmt = wRollCIOUAmt,
                     wMIOUAmt = wRollMIOUAmt,
-                    wSetType = (wDrawAmount > 0 || ChipTranLst.Count > 0 || IOULst.Count > 0) ? "KEY" : "NORM"
+                    wSetType = (wDrawAmount > 0 || ChipTranLst.Count > 0 || IOULst.Count > 0) ? "KEY" : "NORM",
+                    wRemark = wRemark
+
 
                 });
 
@@ -2458,7 +2481,8 @@ namespace RollsMary.Rolling.ViewModel {
                         rbm.PitRequest = new List<PitRequestModel>() { };
                         rbm.PitRequest.Add(new PitRequestModel() {
                             RowID = ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().ReferRID
-                            , PitTranRequestRID = ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID
+                            ,
+                            PitTranRequestRID = ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID
                         });
                     }
                 }
@@ -2597,6 +2621,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wSettleCurrCode = _info.wSettleCurrCode;
                     agentStaffName = _info.wAgentStaffName;
                     wMthRate = _info.wFxRate;
+                    wRemark = _info.wRemark;
 
                     if (GetRollingCentreAgentInfoLst.FirstOrDefault().wCompNo != LoginInfo.wCompNo) {
                         Set_CommandEnable(CommandLst.SaveCommand, false);
@@ -3043,8 +3068,7 @@ namespace RollsMary.Rolling.ViewModel {
                             }
                         }
                         ProgramCentreAgentLst = programCentreAgentLst;
-                        if(ParamIn.bActionType == ActionType.INSERT && totalProgramCentres > 0)
-                        {
+                        if (ParamIn.bActionType == ActionType.INSERT && totalProgramCentres > 0) {
                             ShowDialogMessage(Lang.txtAgentHaveProgramCentreMsg, DialogType.Warning);
                         }
                     } else {
@@ -3162,7 +3186,8 @@ namespace RollsMary.Rolling.ViewModel {
             if (RollTranDtl.wSetType == "KEY") {
 
                 GetRollingTranDtlByTranNoRt _rt = new GetRollingTranDtlByTranNoRt() {
-                    pTranNo = RollTranDtl.wTranNo, pRowID = RollTranDtl.RowID
+                    pTranNo = RollTranDtl.wTranNo,
+                    pRowID = RollTranDtl.RowID
                 };
                 GetRollTranDtlByTranNo_PrintRp _u = _repository.GetRollTranDtlByTranNo_Print(_rt);
 
@@ -3539,7 +3564,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wRollingBatchGuid = curBatchGuid,
                     wRollingCentrePlayType = "A",
                     wRollingAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                    RollingDtl = new TransferRollingModel() { wChipCode = wChipCode, wCurrCode = wCurrCode, wSettleCurrCode = wSettleCurrCode, wIsSkipNation = wIsSkipNation, wRateType = RateType, wMthRate = wMthRate },
+                    RollingDtl = new TransferRollingModel() { wChipCode = wChipCode, wCurrCode = wCurrCode, wSettleCurrCode = wSettleCurrCode, wIsSkipNation = wIsSkipNation, wRateType = RateType, wMthRate = wMthRate, wRemark = wRemark },
                     bFunctionCd = FunctionCd,
                     bFlowCd = FunctionCd,
                     wAmount = pAmount,
@@ -3606,7 +3631,7 @@ namespace RollsMary.Rolling.ViewModel {
                         wRollingCentrePlayType = "A",
                         wRollingAgentCodeIn = UcAgentVM.wAgentCodeIn,
                         wCurrCode = wCurrCode,
-                        RollingDtl = new TransferRollingModel() { wChipCode = wChipCode, wCurrCode = wCurrCode, wSettleCurrCode = wSettleCurrCode, wIsSkipNation = wIsSkipNation, wRateType = RateType, wMthRate = wMthRate },
+                        RollingDtl = new TransferRollingModel() { wChipCode = wChipCode, wCurrCode = wCurrCode, wSettleCurrCode = wSettleCurrCode, wIsSkipNation = wIsSkipNation, wRateType = RateType, wMthRate = wMthRate, wRemark = wRemark },
                         wAmount = pAmount,
                         MarkerActionType = pMarkerActionType,
                         wSettleCurrCode = wSettleCurrCode,
@@ -4223,6 +4248,81 @@ namespace RollsMary.Rolling.ViewModel {
             SetSlipMulti(RollDtlLstBySection, true);
         }
 
+        //2020-02-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
+        private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist, bool isAddNew) {
+            var _rp = await _repository.GetBlackListInfoByMatchKeyV2(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+            if (_rp.msg == "OK") {
+                //記錄有提示的黑名單
+                List<BlackListItem> _BlackListItem = new List<BlackListItem>();
+                bool _isMatch = (_rp.wLst != null && _rp.wLst.Count() > 0);
+                if (isAddNew) {
+                    AddBlackListMatch(pChecklist[0].LogType, pChecklist[0].AgentCodeIn, pChecklist[0].CustomerRID, pChecklist[0].CustName, _isMatch);
+                }
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    foreach (var item in _rp.wLst) {
+                        string _blackListType = "";
+                        _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
+
+                        byte[] pbyte = null;
+                        if (item.PhotoData != null) {
+                            pbyte = item.PhotoData.Bytes;
+                        }
+                        _BlackListItem.Add(new BlackListItem() {
+                            BlackListName = item.BlackListName,
+                            BlackListType = _blackListType,
+                            BlackListCompName = item.BlackListCompName,
+                            IDNo = item.IDNo,
+                            IDTypeName = item.IDTypeName,
+                            BirthDate = item.BirthDate,
+                            IsMatchBirthDate = item.IsMatchBirthDate,
+                            IsMatchIDNo = item.IsMatchIDNo,
+                            IsMatchName = item.IsMatchName,
+                            Remark = item.Remark,
+                            //Photo = _image,
+                            PhotoByte = pbyte,
+                            PhotoGuid = item.PhotoUUID
+                        });
+                    }
+
+                    Messenger.Default.Send(new BlackLstMessage {
+                        Title = Lang.txtBalckLst,
+                        BlackList = _BlackListItem
+                    });
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+        }
+
+        /// <summary>
+        /// 記錄現時的戶口是否中了黑名單
+        /// </summary>
+        private void AddBlackListMatch(string pLogType, string pAgentCodeIn, long? pCustomerRID, string pCustName, bool pIsMatch) {
+            BlackListMatchModel _item = __blackListMatchList.Where(s => s.pLogType == pLogType && s.pAgentCodeIn == pAgentCodeIn && s.pCustomerRID == pCustomerRID && s.pCustName == pCustName).FirstOrDefault();
+            if (_item != null) {
+                __blackListMatchList.Remove(_item);
+            }
+            __blackListMatchList.Add(new BlackListMatchModel() {
+                pLogType = pLogType,
+                pAgentCodeIn = pAgentCodeIn,
+                pCustomerRID = pCustomerRID,
+                pCustName = pCustName,
+                IsMatch = pIsMatch
+            });
+        }
+
+        /// <summary>
+        /// Check是否黑名單記錄
+        /// </summary>
+        /// <param name="pAgentCodeIn"></param>
+        /// <returns></returns>
+        private bool CheckIsBlackListTran(string pAgentCodeIn, long? pCustomerRID, string pCustName) {
+            if (__blackListMatchList.Where(s => s.pLogType == "AGENT" && s.pAgentCodeIn == pAgentCodeIn && s.IsMatch == true).Count() > 0) {
+                return true;
+            }
+
+            return false;
+        }
         #endregion
 
 

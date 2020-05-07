@@ -1,4 +1,9 @@
-DELETE FROM RollsMary.dbo.mParam WHERE wFunctionCd IN ('RCHIPTRANRPT','CHIPSTORE1RPT') AND wParamName = 'pIsSystran={0}'
+--DELETE FROM RollsMary.dbo.mParam WHERE wFunctionCd IN ('RCHIPTRANRPT','CHIPSTORE1RPT') AND wParamName = 'pIsSystran={0}'
+
+SELECT *,mp.wFunctionCd+ '_bk'
+--UPDATE mp SET mp.wFunctionCd =   mp.wFunctionCd+ '_bk'
+FROM RollsMary.dbo.mParam mp WHERE wFunctionCd IN ('RCHIPTRANRPT','CHIPSTORE1RPT') AND wParamName = 'pIsSystran={0}'
+
 --for backup
 --INSERT INTO Rollsmary.dbo.mParam
 --(

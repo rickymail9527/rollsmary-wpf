@@ -128,8 +128,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     _usrSMSTelChangeList,
                     new List<GetUsrSMSGroupSetResult>(),
             new List<GetAgentAccountTypeTranV2LstResult>() { },
-                    //new List<GetAgentAccountTypeTranV2LstResult>() { _AgentAccountTypeLog },
-                    'U');
+                     //new List<GetAgentAccountTypeTranV2LstResult>() { _AgentAccountTypeLog },
+                     'U');
 
             if (_rtn.msg == "OK") {
 

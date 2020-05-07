@@ -19,5 +19,6 @@ namespace RollsMary.Data.RequestModels.Agent {
 
         [DataMember]
         public List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData { get; set; }
+
     }
 }

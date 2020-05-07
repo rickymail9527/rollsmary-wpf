@@ -617,7 +617,7 @@
 
 
 
-                                                    <GridViewColumn>
+                                                    <GridViewColumn Width="120">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <Button

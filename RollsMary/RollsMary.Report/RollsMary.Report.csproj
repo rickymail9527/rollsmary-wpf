@@ -99,10 +99,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helpers\CRMRptOptionLst\AgencyRoomTypeLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\AgentAccountTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\AirTicketSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\BaseHotelLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\BookingTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\CheckInStatusLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\CompanyLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\DeptReqRoomDeptLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\ExpenseTypeLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\FerryClassLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\DeptRoomEventLst.cs" />
@@ -124,6 +127,7 @@
     <Compile Include="Helpers\CRMRptOptionLst\VoucherTypeLst.cs" />
     <Compile Include="Helpers\InsertAutoCompleteTextBox.cs" />
     <Compile Include="Helpers\InsertMComboBox.cs" />
+    <Compile Include="Helpers\RptOptionLst\AccTypeWillUpDnLst.cs" />
     <Compile Include="Helpers\RptOptionLst\AgentAccSpecialIdentityLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ChipTypeAllLst.cs" />
     <Compile Include="Helpers\RptOptionLst\AgentAccountTypeLst.cs" />

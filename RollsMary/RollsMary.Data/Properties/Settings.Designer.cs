@@ -169,49 +169,6 @@ namespace RollsMary.Data.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;" +
-            "User ID=RollsmaryUser;Password=1qaz@WSX")]
-        public string RollsMaryConnectionString1 {
-            get {
-                return ((string)(this["RollsMaryConnectionString1"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=192.168.1.22;Initial Catalog=RollsMary;Persist Security Info=True;Use" +
-            "r ID=RollsmaryUser;Password=1qaz@WSX")]
-        public string RollsMaryConnectionString2 {
-            get {
-                return ((string)(this["RollsMaryConnectionString2"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=192.168.1.22;Initial Catalog=RollsMary;Integrated Security=True")]
-        public string RollsMaryConnectionString3 {
-            get {
-                return ((string)(this["RollsMaryConnectionString3"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=ACS-SQL17-SVR01;Initial Catalog=RollsMary;Persist Security Info=True;" +
-            "User ID=RollsmaryUser;Password=1qaz@WSX")]
-        public string RollsMaryConnectionString4 {
-            get {
-                return ((string)(this["RollsMaryConnectionString4"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
         [global::System.Configuration.DefaultSettingValueAttribute("Data Source=192.168.1.22;Initial Catalog=SUNERP_Warehouse;Persist Security Info=T" +
             "rue;User ID=RollsmaryUser;Password=1qaz@WSX")]
         public string SUNERPWarehouseConnectionString {
@@ -239,6 +196,17 @@ namespace RollsMary.Data.Properties {
         public string SUNERP_WarehouseConnectionString {
             get {
                 return ((string)(this["SUNERP_WarehouseConnectionString"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;" +
+            "User ID=RollsmaryUser")]
+        public string RollsMaryConnectionString_MainDB {
+            get {
+                return ((string)(this["RollsMaryConnectionString_MainDB"]));
             }
         }
     }

@@ -21,9 +21,12 @@ namespace RollsMary.Share.Global {
 
         public static string SysVer = "";
 
+        public static bool IsDownTimeMode = false;
+
         private static bool __IsAutoInputActionForDev = false;
 
         private static bool __signalRConnected = false;
+
 
         public static bool SignalRConnected {
             get { return __signalRConnected; }
@@ -874,7 +877,7 @@ namespace RollsMary.Share.Global {
         public static string PopupDtlTitle { get; set; }
 
         public static bool IsTelB { get { return (SysInfo.mSysTable.Where(x => x.wItemCode == "ON_TELB" && x.wCompNo == 0 && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N") == "Y"; } }
-        
+
 
         //private static List<RollsMary.Share.Models.GlDeptModel> __GlDept = new List<RollsMary.Share.Models.GlDeptModel>();
 

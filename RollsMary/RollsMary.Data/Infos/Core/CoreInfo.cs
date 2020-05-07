@@ -1095,6 +1095,22 @@ namespace RollsMary.Data.Infos.Core {
             return _rtn;
         }
 
+        public DataContext.SUNERP.CoreContext.GetUnCompletedApprovedCreditApplicationCountResult GetUnCompletedApprovedCreditApplicationCount(GetUnCompletedApprovedCreditApplicationCountRt pRt, ref string pMsg) {
+            DataContext.SUNERP.CoreContext.GetUnCompletedApprovedCreditApplicationCountResult _rtn;
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetUnCompletedApprovedCreditApplicationCount().FirstOrDefault();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetUnCompletedApprovedCreditApplicationCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
         public List<DataContext.SUNERP.CoreContext.GetPitRequestCountResult> GetPitRequestCount(GetPitRequestCountRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.CoreContext.GetPitRequestCountResult> _rtn = new List<DataContext.SUNERP.CoreContext.GetPitRequestCountResult>();
             try {
@@ -1110,6 +1126,7 @@ namespace RollsMary.Data.Infos.Core {
             }
             return _rtn;
         }
+
         public List<DataContext.SUNERP.CoreContext.GetTelebetTranFundInRequestCountResult> GetTelebetTranFundInRequestCount(GetTelebetTranFundInRequestCountRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.CoreContext.GetTelebetTranFundInRequestCountResult> _rtnList = null;
             try {
@@ -1250,6 +1267,23 @@ namespace RollsMary.Data.Infos.Core {
             }
             return _rtn;
         }
+
+        public List<GetAgentCNameResult> GetAgentCName(GetAgentCNameRt pRt, ref string pMsg) {
+            List<GetAgentCNameResult> _rtnList = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _rtnList = _dc.GetAgentCName(pRt.pAgentCode, pRt.pAgentCName, ref pMsg).ToList();
+                }
+                if (string.IsNullOrEmpty(pMsg)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         #region Private Function
 
         public Boolean GetSuncityGrpEmployeeID(String pUserWindowLoginId, ref string pRtnEmployeeID) {

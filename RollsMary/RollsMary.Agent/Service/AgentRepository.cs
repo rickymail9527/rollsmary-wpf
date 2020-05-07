@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-
 namespace RollsMary.Agent.Service {
 
     public class AgentRepository : IAgentRepository {
@@ -3391,6 +3390,68 @@ namespace RollsMary.Agent.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.CheckAgentIsCategoryInActiveWhiteList(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rtn = new GetBlackListInfoByMatchKeyV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetBlackListInfoByMatchKeyV2(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2Async(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rtn = new GetBlackListInfoByMatchKeyV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBlackListInfoByMatchKeyV2Async(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public GetDocumentByCategoryTypeRp GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt) {
+            GetDocumentByCategoryTypeRp _rtn = new GetDocumentByCategoryTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetDocumentByCategoryType(pGetDocumentByCategoryTypeRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByCategoryTypeResult wResult in _rtn.wLst) {
+                            System.Data.Linq.Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            //  wResult.wFileDataByte = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
+                } catch (Exception) {
+                    throw;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public CheckAgentAccAppFormVisibilityRp CheckAgentAccAppFormVisibility(CheckAgentAccAppFormVisibilityRt pRt) {
+            CheckAgentAccAppFormVisibilityRp _rtn = new CheckAgentAccAppFormVisibilityRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.CheckAgentAccAppFormVisibility(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

@@ -3155,6 +3155,25 @@ namespace RollsMary.Data.Infos.Rolling {
                 throw new Exception(_ex.Message);
             }
         }
+
+        //2020-02-19 戶口名稱中有戶口黑名單時需要彈出提示
+        public List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyV2Result> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyV2Result> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPRptConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetBlackListInfoByMatchKeyV2(JsonConvert.SerializeObject(pRt.pCheckLst), pRt.pCompNo, 'Y', ref strOut).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKey", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         #endregion
 
     }

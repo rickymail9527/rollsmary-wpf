@@ -1,5 +1,6 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Data.DataContext.Report_SUNERPDataContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -399,6 +400,7 @@ namespace RollsMary.Data.Infos.Report {
                                     _ws.Cells["S" + _rowNumStr].Value = item.wRefNoOperate;
                                     _ws.Cells["T" + _rowNumStr].Value = item.wRefNoBPlay;
                                     _ws.Cells["U" + _rowNumStr].Value = item.ProgramName;
+                                    _ws.Cells["V" + _rowNumStr].Value = item.ATARefNo;
                                     _rowNum++;
                                     _rowNumStr = _rowNum.ToString();
                                 }
@@ -517,6 +519,7 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells["X" + _rowNumStr].Value = item.wRefNoOperate;
                                 _ws.Cells["Y" + _rowNumStr].Value = item.wRefNoBPlay;
                                 _ws.Cells["Z" + _rowNumStr].Value = item.ProgramName;
+                                _ws.Cells["AA" + _rowNumStr].Value = item.ATARefNo;
                                 _rowNum++;
                                 _rowNumStr = _rowNum.ToString();
                             }

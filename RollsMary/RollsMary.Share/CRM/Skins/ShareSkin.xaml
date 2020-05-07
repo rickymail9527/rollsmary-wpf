@@ -424,16 +424,22 @@
 
     <!--  RadioButton  -->
     <Style x:Key="StandardRadioButtonStyle" TargetType="{x:Type RadioButton}">
-        <Setter Property="IsTabStop" Value="True" />
-        <Setter Property="Width" Value="90" />
-        <Setter Property="Height" Value="26" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="{x:Null}" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Foreground" Value="White" />
-        <Setter Property="Margin" Value="2,0" />
-        <Setter Property="Background" Value="#FF838383" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="RenderTransformOrigin" Value=".5,.5" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="crm_util:BorderProxy.CornerRadius" Value="0" />
+        <Setter Property="crm_util:Toggle.TrueBackground" Value="Transparent" />
+        <Setter Property="crm_util:Toggle.FalseBackground" Value="Transparent" />
+        <Setter Property="crm_util:Toggle.TrueBorderBrush" Value="{x:Null}" />
+        <Setter Property="crm_util:Toggle.FalseBorderBrush" Value="{x:Null}" />
+        <Setter Property="crm_util:Toggle.TrueForeground" Value="Black" />
+        <Setter Property="crm_util:Toggle.FalseForeground" Value="Black" />
+        <Setter Property="crm_util:Toggle.TrueContent" Value="{x:Null}" />
+        <Setter Property="crm_util:Toggle.FalseContent" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type RadioButton}">
@@ -442,15 +448,24 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="3">
+                        CornerRadius="{TemplateBinding crm_util:BorderProxy.CornerRadius}">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
         <Style.Triggers>
+            <Trigger Property="IsChecked" Value="False">
+                <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.FalseBackground), Mode=OneWay}" />
+                <Setter Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.FalseBorderBrush), Mode=OneWay}" />
+                <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.FalseForeground), Mode=OneWay}" />
+                <Setter Property="Content" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.FalseContent), Mode=OneWay}" />
+            </Trigger>
             <Trigger Property="IsChecked" Value="True">
-                <Setter Property="Background" Value="#FF347BCC" />
+                <Setter Property="Background" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.TrueBackground), Mode=OneWay}" />
+                <Setter Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.TrueBorderBrush), Mode=OneWay}" />
+                <Setter Property="Foreground" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.TrueForeground), Mode=OneWay}" />
+                <Setter Property="Content" Value="{Binding RelativeSource={RelativeSource Self}, Path=(crm_util:Toggle.TrueContent), Mode=OneWay}" />
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -1074,6 +1089,17 @@
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
                 <Setter Property="Background" Value="Transparent" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="{x:Type Hyperlink}">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="#FF0C6ED3" />
+        <Setter Property="TextDecorations" Value="None" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="TextDecorations" Value="UnderLine" />
             </Trigger>
         </Style.Triggers>
     </Style>

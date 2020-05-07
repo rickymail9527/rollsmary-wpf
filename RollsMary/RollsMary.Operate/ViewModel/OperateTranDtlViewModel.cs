@@ -166,7 +166,8 @@ namespace RollsMary.Operate.ViewModel {
                 return false;
             }
 
-            if (OperateTranDtl.wStatusOperate == "6" && TxtCurSectionWinLoss < 0 && OperateTranDtl.wCurSectionRolling < Math.Abs(TxtCurSectionWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
+            //2020-02-19黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收
+            if (UcGameSiteVM.GameSiteData.wHaveStaffField == 1 && OperateTranDtl.wStatusOperate == "6" && TxtCurSectionWinLoss < 0 && OperateTranDtl.wCurSectionRolling < Math.Abs(TxtCurSectionWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgErrRollAmtCantLessThanlossAmt);
                 return false;
             }
@@ -755,6 +756,16 @@ namespace RollsMary.Operate.ViewModel {
             }
         }
 
+        private Visibility _VisComm = Visibility.Collapsed;
+        public Visibility VisComm {
+            get {
+                return _VisComm;
+            }
+            set {
+                Set(() => VisComm, ref _VisComm, value);
+            }
+        }
+
         private Visibility _VisAddSpecialCapital = Visibility.Collapsed;
         public Visibility VisAddSpecialCapital {
             get {
@@ -879,6 +890,19 @@ namespace RollsMary.Operate.ViewModel {
             }
             set {
                 Set(() => CommTypeOptLst, ref _CommTypeOptLst, value);
+            }
+        }
+
+        private List<Share.Models.Option> _CommOptLst;
+        public List<Share.Models.Option> CommOptLst {
+            get {
+                if (_CommOptLst == null) {
+                    _CommOptLst = new List<Share.Models.Option>();
+                }
+                return _CommOptLst;
+            }
+            set {
+                Set(() => CommOptLst, ref _CommOptLst, value);
             }
         }
 
@@ -1188,6 +1212,15 @@ namespace RollsMary.Operate.ViewModel {
                     CalcwAmount();//#35269 2017-07-20 结算金额是可以手动填的，默认是本金 * 汇率
                 }
             }
+        }
+
+        private string _TxtComm;
+        public string TxtComm {
+            get {
+
+                return _TxtComm;
+            }
+            set { Set(() => TxtComm, ref _TxtComm, value); }
         }
 
         private bool _IsEnableCbPlayType = true;
@@ -2085,7 +2118,7 @@ namespace RollsMary.Operate.ViewModel {
         //}
 
         private void LoadLookUpByTypeLst() {
-            var rp = __repositoryDb.GetLookUpByTypeLst(new GetLookUpByTypeLstRt() { pType = "COMMTYPERATE|COMMTYPE|COMMTYPERATE_D" });//2017-08-23將這個function改成同步的
+            var rp = __repositoryDb.GetLookUpByTypeLst(new GetLookUpByTypeLstRt() { pType = "COMMTYPERATE|COMMTYPE|COMMTYPERATE_D|COMM" });//2017-08-23將這個function改成同步的
 
             if (rp.msg != "OK") {
                 ShowMessage(DialogType.Error, rp.msg);
@@ -2094,6 +2127,10 @@ namespace RollsMary.Operate.ViewModel {
                 if (rp.wRecordCount > 0) {
                     LookUpByTypeLst = new ObservableCollection<GetLookUpByTypeLstResult>(rp.wLst);
                     CommTypeOptLst = LookUpByTypeLst.Where(s => s.wType == "COMMTYPE").Select(x => new Option() {
+                        Key = x.wCode,
+                        Title = x.wTitle
+                    }).ToList();
+                    CommOptLst = LookUpByTypeLst.Where(s => s.wType == "COMM").Select(x => new Option() {
                         Key = x.wCode,
                         Title = x.wTitle
                     }).ToList();
@@ -2107,6 +2144,10 @@ namespace RollsMary.Operate.ViewModel {
 
                     if (CommTypeOptLst != null) {
                         CommTypeOptLst.Clear();
+                    }
+
+                    if (CommOptLst != null) {
+                        CommOptLst.Clear();
                     }
                 }
             }
@@ -2855,6 +2896,11 @@ namespace RollsMary.Operate.ViewModel {
                         //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
                         _compCommRate = LoginInfo.wOperateCompCommRate;
 
+                        //OP#36187, B數時 佔成佣金率都預設是2.75
+                        if (OperateTranDtl.wCommType == "7") {
+                            _compCommRate = 2.75M;
+                        }
+
                         //即結:  佣金率 2.4, 月結 自己館:  1.9  其他館: 1.8        2017-07-07公司新增佔成的時候佣金率不需要根據天數去判斷
                         //if (OperateTranDtl.wCommType == "1" || OperateTranDtl.wCommType == "3") {
                         //    _compCommRate = GetNewCompanyRate();
@@ -3015,7 +3061,8 @@ namespace RollsMary.Operate.ViewModel {
         }
 
         private void OnNumWinLoseAndRollingLostFocusCommmand() {
-            if (TxtCurSectionWinLoss < 0 && OperateTranDtl.wCurSectionRolling < Math.Abs(TxtCurSectionWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
+            //2020-02-19黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收
+            if (UcGameSiteVM.GameSiteData.wHaveStaffField == 1 && TxtCurSectionWinLoss < 0 && OperateTranDtl.wCurSectionRolling < Math.Abs(TxtCurSectionWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
                 ShowMessage(DialogType.Information, Lang.global_msgErrRollAmtCantLessThanlossAmt);
             }
         }
@@ -3494,6 +3541,7 @@ namespace RollsMary.Operate.ViewModel {
                 _modle.pIsHavePlaceStaff = false;
                 __isHavePlaceStaff = false;
             }
+            _modle.pHaveStaff = OperateTranDtl.wHavePlaceStaff;
             CreatePopup(typeof(PopupOperateSectionRatioView), "SectionRatio", new ModelBase() { bData = _modle }, true, ActionType.INSERT);
         }
 
@@ -3522,7 +3570,7 @@ namespace RollsMary.Operate.ViewModel {
                     OperateTranDtl.wCommRate = 0;
                 }
             }
-
+            SetComm();//2020-02-05 R#67922,OP#36187,營運代理佣金率及SMS修改,這裡的代理佣金只是顯示用，不參與計算
         }
 
         private void SetVisCommDay() {
@@ -3531,6 +3579,18 @@ namespace RollsMary.Operate.ViewModel {
             } else {
 
                 VisCommDay = Visibility.Collapsed;
+            }
+        }
+
+        private void SetComm() {
+            if (CommOptLst != null && CommOptLst.Count() > 0) {
+                TxtComm = Lang.wAgentComm + ":" + CommOptLst.Where(s => s.Key == OperateTranDtl.wCommType).Select(p => p.Title).FirstOrDefault() ?? string.Empty;
+                if (OperateTranDtl != null && OperateTranDtl.wCommType == "7") {
+                    VisComm = Visibility.Visible;
+                } else {
+
+                    VisComm = Visibility.Collapsed;
+                }
             }
         }
 
@@ -3561,6 +3621,10 @@ namespace RollsMary.Operate.ViewModel {
             decimal _compCommRate = LoginInfo.wOperateCompCommRate;
 
             foreach (var _data in OperateTranCompLst) {
+                //OP#36187, B數時 佔成佣金率都預設是2.75
+                if (OperateTranDtl.wCommType == "7") {
+                    _compCommRate = 2.75M;
+                }
                 if (OperateTranDtl.wPlayType != null) {
                     if (OperateTranDtl.wPlayType == "TEL" && _data.wIsMainComp == 'Y') {
                         _compCommRate = 2.2M;

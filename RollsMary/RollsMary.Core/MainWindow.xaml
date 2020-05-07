@@ -95,9 +95,6 @@
 
         <StackPanel x:Name="bgMain" DockPanel.Dock="Top">
             <DockPanel LastChildFill="False">
-                <StackPanel DockPanel.Dock="Left" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
-                    <uc:MenuView DataContext="{Binding MenuList}" />
-                </StackPanel>
                 <StackPanel
                     Margin="0,0,10,0"
                     DockPanel.Dock="Right"
@@ -156,6 +153,9 @@
                             <MouseBinding Command="{Binding ExitCommand}" MouseAction="LeftClick" />
                         </TextBlock.InputBindings>
                     </TextBlock>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Left" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
+                    <uc:MenuView DataContext="{Binding MenuList}" />
                 </StackPanel>
             </DockPanel>
         </StackPanel>
@@ -259,6 +259,30 @@
                             </Border>
                         </StackPanel>
                     </Button>-->
+                    <Button
+                        x:Name="btnCreditApplication"
+                        Width="Auto"
+                        MaxWidth="280"
+                        Margin="0,0,3,0"
+                        Background="{Binding CreditApplicationBtnBackgroundColor}"
+                        Command="{Binding CreditApplicationCommand}"
+                        Foreground="{Binding CreditApplicationBtnForegroundColor}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ConverterParameter=SUNERP_APPROVAL|NOTIFICATION, Converter={StaticResource RoleFunctionToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.UnCompletedApprovedCreditApplicationTitle}" />
+                            <Border
+                                x:Name="brdCreditApplicationCnt"
+                                Margin="3,0,0,0"
+                                Padding="3,0"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                CornerRadius="2">
+                                <TextBlock Text="{Binding CreditApplicationCnt}" />
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                    
                     <Button
                         x:Name="btnCashTransferRefund"
                         Width="Auto"

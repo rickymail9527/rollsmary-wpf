@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using CRM.Booking.BookingService;
+﻿using CRM.Booking.BookingService;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Booking.ViewModel.DeptRequestRoom;
@@ -16,6 +10,12 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
 
 namespace CRM.Booking.ViewModel {
     public class CashTransferRefundLstViewModel : ViewModelBase {
@@ -194,9 +194,9 @@ namespace CRM.Booking.ViewModel {
 
             var filter = this.FilterLst.FirstOrDefault(item => item.Name == "Status");
             if (filter != null) {
-                var list = new ObservableCollection<Option>(statusLst.Select(item => new Option { Key = item.Key, Title = item.Title }));
+                var list = new List<Option>(statusLst.Select(item => new Option { Key = item.Key, Title = item.Title }));
                 list.Insert(0, new Option { Key = string.Empty, Title = string.Empty });
-                filter.ItemLst = list;
+                filter.ItemLst = new ReadOnlyCollection<Option>(list);
             }
         }
 

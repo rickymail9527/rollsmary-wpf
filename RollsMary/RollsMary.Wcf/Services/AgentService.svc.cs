@@ -3738,7 +3738,7 @@ namespace RollsMary.Wcf.Services {
             GetImagesWithoutThumbRp _rp = new GetImagesWithoutThumbRp();
             SetDocument_AgentRp _SetDocRp = new SetDocument_AgentRp();
             DateTime _startTime = DateTime.UtcNow.AddHours(8);
-            
+
             string _msg = String.Empty;
             int? _ErrCode = 0;
             try {
@@ -4430,6 +4430,66 @@ namespace RollsMary.Wcf.Services {
             }
 
             return _rp;
+        }
+
+        public GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rp = new GetBlackListInfoByMatchKeyV2Rp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetBlackListInfoByMatchKeyV2(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetDocumentByCategoryTypeRp GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pRt) {
+            GetDocumentByCategoryTypeRp _rp = new GetDocumentByCategoryTypeRp();
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetDocumentByCategoryType(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
+                byte[] byteArray = null;
+                //if (_rp.wLst.Count > 0) {
+                //foreach (GetDocumentByCategoryTypeResult wResult in _rp.wLst) {
+                //    Binary bin = wResult.wFileData;
+                //    _rp.wByteFileLst.Add(bin.ToArray());
+                //}
+                //}
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public CheckAgentAccAppFormVisibilityRp CheckAgentAccAppFormVisibility(CheckAgentAccAppFormVisibilityRt pRt) {
+            CheckAgentAccAppFormVisibilityRp _rp = new CheckAgentAccAppFormVisibilityRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wAccAppFormVisibility = _info.CheckAgentAccAppFormVisibility(pRt);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+
+            }
+
+            return _rp;
+
         }
     }
 }

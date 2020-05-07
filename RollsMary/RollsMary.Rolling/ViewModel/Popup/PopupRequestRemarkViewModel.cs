@@ -40,14 +40,6 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
-        private long? __UpdatedUserRID;
-        public long? UpdatedUserRID {
-            get { return __UpdatedUserRID; }
-            set {
-                Set(() => UpdatedUserRID, ref __UpdatedUserRID, value);
-            }
-        }
-
         private string __Tel;
         public string Tel {
             get { return __Tel; }
@@ -89,29 +81,27 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
-            return base.Before_SaveCommand();
+            if (_rt.pAction == "R") {
+                Check_ActionCodeProcess("REJECTREQUEST", new ModelBase(), "POPUPPITREQUESTREMARK");
+                return false;
+            } else {
+                return base.Before_SaveCommand();
+            }
         }
 
 
         public override void Run_SaveCommand() {
             _rt.pResponseRemark = Remark;
-            UpdatedUserRID = UpdateUserRid;
-            if (_rt.pRecStatus == "W") {
-                _rt.pUpdBy = UpdateUserRid ?? 0;
-            }
-            if (_rt.pAction == "R") {
-                Check_ActionCodeProcess("REJECTREQUEST", new ModelBase(), "POPUPPITREQUESTREMARK");
-            } else {
-                Save_Data(_rt);
-                base.Run_SaveCommand();
-            }
+            Save_Data(_rt);
+            base.Run_SaveCommand();
+
         }
 
         private async void Save_Data(SetPitRequestCageActionRt pRt) {
-            if (pRt.pRecStatus == "W") {
-                pRt.pUpdBy = UpdateUserRid ?? 0;
+            if (_rt.pRecStatus == "W") {
+                _rt.pUpdBy = base.UpdateUserRid ?? 0;
             }
-            if (pRt.pUpdBy == UpdatedUserRID) {
+            if (pRt.pUpdBy == base.UpdateUserRid) {
                 string _rtn = await _repository.SetPitRequestCageAction(pRt);
                 if (_rtn == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);

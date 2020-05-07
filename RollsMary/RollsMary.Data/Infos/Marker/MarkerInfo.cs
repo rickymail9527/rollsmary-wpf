@@ -1,4 +1,5 @@
 ﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
 using RollsMary.Data.DataContext.MarkerContext;
 using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.Marker;
@@ -16,6 +17,7 @@ namespace RollsMary.Data.Infos.Marker {
     public class MarkerInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private string SUNERPRptConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
         public List<GetAgentCreditResult> GetAgentCredit(GetAgentCreditRt pRt, ref string pMsg) {
             List<GetAgentCreditResult> _rtnList = null;
             try {
@@ -1422,7 +1424,23 @@ namespace RollsMary.Data.Infos.Marker {
 
         }
         #endregion
-
+        #region CreditApplication
+        public List<GetCreditApplicationListResult> GetCreditApplicationList(GetCreditApplicationListRt pRt, ref string pMsg) {
+            List<GetCreditApplicationListResult> _rtn;
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(SUNERPRptConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetCreditApplicationList(pRt.pAgentCodeIn, pRt.pCreditType, string.Join("|", pRt.pRecStatusKeys.Select(r => ((char)r).ToString())), pRt.pIsCompleted).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+        #endregion
         public List<GetTelebetAgentWalletTranByRowIDResult> GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt, ref string pMsg) {
             List<GetTelebetAgentWalletTranByRowIDResult> _rtnList = new List<GetTelebetAgentWalletTranByRowIDResult>();
             try {
@@ -1551,19 +1569,20 @@ namespace RollsMary.Data.Infos.Marker {
 
 
         //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示
-        public List<DataContext.SUNERP.MarkerContext.GetBlackListInfoByMatchKeyResult> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.MarkerContext.GetBlackListInfoByMatchKeyResult> _rtn = null;
+        public List<DataContext.SUNERP.MarkerContext.GetBlackListInfoByMatchKeyV2Result> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.MarkerContext.GetBlackListInfoByMatchKeyV2Result> _rtn = null;
 
             try {
                 using (DataContext.SUNERP.MarkerContext.MarkerDataContext _dc = new DataContext.SUNERP.MarkerContext.MarkerDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetBlackListInfoByMatchKey(pRt.pCompNo, pRt.pLogType, pRt.pAgentCodeIn, pRt.pCustFromDB, pRt.pCustomerRID, pRt.pCustName, pRt.pCustIDNo, pRt.pCustBirthDate).ToList();
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetBlackListInfoByMatchKeyV2(JsonConvert.SerializeObject(pRt.pCheckLst), pRt.pCompNo, 'Y', ref strOut).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKey", _ex);
+                AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKeyV2", _ex);
                 throw new Exception(_ex.Message);
             }
         }
