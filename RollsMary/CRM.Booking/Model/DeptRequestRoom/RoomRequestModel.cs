@@ -492,15 +492,6 @@ namespace CRM.Booking.Model {
             private set { this.SetValue(ref __followedStaffName, value); }
         }
 
-        // 跟進人枱頭電話
-        private string __followedStaffDeskTel;
-        [JsonIgnore]
-        public string FollowedStaffDeskTel {
-            get { return __followedStaffDeskTel; }
-            set { this.SetValue(ref __followedStaffDeskTel, value); }
-        }
-
-
         // 跟進人電話
         private string __followedStaffTel;
         [JsonIgnore]
@@ -579,14 +570,6 @@ namespace CRM.Booking.Model {
         public string ApplyStaffName {
             get { return __applyStaffName; }
             private set { this.SetValue(ref __applyStaffName, value); }
-        }
-
-        // 要求人枱頭電話
-        private string __applyStaffDeskTel;
-        [JsonIgnore]
-        public string ApplyStaffDeskTel {
-            get { return __applyStaffDeskTel; }
-            set { this.SetValue(ref __applyStaffDeskTel, value); }
         }
 
         // 要求人電話

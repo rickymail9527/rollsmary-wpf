@@ -187,7 +187,10 @@ namespace RollsMary.Store.ViewModel {
             //        }
             //, true, ActionType.INSERT);
             CreatePopup(typeof(FinancialCentreView), "FINANCIALCENTRE_RTN",
-                new FinancialCentreModel { pDisplayType = capitalType == 'M' ? FinancialDisplayType.MTHINTEREST_DEPOSIT : FinancialDisplayType.HOLD_DEPOSIT }, true, ActionType.INSERT, false);
+                new FinancialCentreModel { pDisplayType = capitalType == 'M' ? FinancialDisplayType.MTHINTEREST_DEPOSIT : FinancialDisplayType.HOLD_DEPOSIT
+                , wCRMSkipAuth = ((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_H_LST_BOOKING 
+                , wIsShowDollar = ((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_H_LST_BOOKING }
+                , true, ActionType.INSERT, false);
 
             base.Run_AddCommand();
         }
