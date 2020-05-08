@@ -3840,6 +3840,27 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
+        public List<SetProcessCashTransferRefundResult> SetProcessCashTransferRefund(SetProcessCashTransferRefundRt pRt, ref int? pErrCode, ref string pMsg) {
+            XElement _xml = null;
+            if (pRt.pLst?.Count > 0)
+                _xml = XElement.Parse(Transform.ToXML(pRt.pLst).InnerXml);
+
+            long? _cashTransferRid = 0;
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetProcessCashTransferRefund(
+                _xml,
+                pRt.bMainCompNo,
+                'Y',
+                pRt.bNonceToken,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref _msg);
+
+            pMsg = _msg;
+            return _lst;
+        }
         #endregion
 
 
