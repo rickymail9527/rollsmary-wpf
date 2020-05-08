@@ -363,6 +363,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCreditApplicationList")]
+        GetCreditApplicationListRp GetCreditApplicationList(GetCreditApplicationListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCreditTranPresetByRowID")]
         GetCreditTranPresetByRowIDRp GetCreditTranPresetByRowID(GetByRowIdRt pRt);
 

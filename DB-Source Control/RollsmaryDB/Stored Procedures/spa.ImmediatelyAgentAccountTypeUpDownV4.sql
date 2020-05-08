@@ -1,42 +1,52 @@
 SET QUOTED_IDENTIFIER ON
 GO
+																														
 SET ANSI_NULLS ON
 GO
+						
+  
 CREATE PROCEDURE [spa].[ImmediatelyAgentAccountTypeUpDownV4]
 (
 /*
  OP#34846, OP#35026  FEATURE [新會籍] 尊悅條件更新
- Update:2019-12-26_10:14:59 
+ Update: 2020-03-02_16:22:57 
  */
 	@pAgentList NVARCHAR(MAX) = '', --爲了方便處理,可以接收Json或單個Agent(不是Json格式), 注, 立即執行, @pAgentList不能傳null
 	@pJson NVARCHAR(MAX),--UpdDataAction VARCHAR(20), --更新的Action   CHECKOUT/CHANGE_CAPITAL/CHANGE_RULEGROUP/MANUAL_RECAL/MANUAL_CHG_ACCT_TYPE/DAILY_ALL_AGENT
 	@pErrCode INT = 0 OUTPUT, 
 	@pErrMsg NVARCHAR(200) = '' OUTPUT
+/*
+ 2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加wCompNo,wCageCodeIn
+
+*/
 )
 /*
 
-declare @pErrCode INT , @pErrMsg NVARCHAR(200), @pAgentCodeIn varchar(14) = '2100043860';
-exec Rollsmary.spa.ImmediatelyAgentAccountTypeUpDownV4 
-		@pAgentList = '2100043860', 
-		@pJson = N'{"Data":"2019-11-29",
-			"TestModel":1,
-			"UpdDataSource":"spa.SetProcessAgentAccountType",
-			"UpdDataAction": "CHECKOUT",
-			"UpdDataTableName":"eRollTran",
-			"UpdDataTableRid":1000003002,
-			"Remark":"離場升級",
-			"SysRemark":"離場升級Ref#30000301",
-			"UpdBy":1001,
-			"ReturnResultSet":"Y"}',
-		@pErrCode = @pErrCode OUTPUT,
-		@pErrMsg = @pErrMsg OUTPUT
-SELECT @pErrCode as ErrCode, @pErrMsg  AS ErrMsg
-SELECT 'mAgent',ma.wType,ma.wAccountType,ma.wUpdDt,* 
-FROM Rollsmary.dbo.mAgent AS ma WHERE ma.wAgentCodeIn = @pAgentCodeIn;
-SELECT 'AgentAccType',aat.SysRemark,* FROM SUNERP.dbo.AgentAccType AS aat WHERE aat.AgentCodeIn = @pAgentCodeIn
-SELECT TOP 2 'AgentAccTypeSnapshot',* FROM SUNERP.dbo.AgentAccTypeSnapshot AS aats WHERE aats.AgentCodeIn = @pAgentCodeIn ORDER BY aats.UpdDT desc
-SELECT TOP 3 'eAgentAccountTypeTranV2',* FROM Rollsmary.dbo.eAgentAccountTypeTranV2 AS eaattv WHERE eaattv.wAgentCodeIn = @pAgentCodeIn ORDER BY eaattv.wUpdDt DESC
-SELECT 'AgentAccTypeLog',* FROM SUNERP.dbo.AgentAccTypeLog AS aatl WHERE aatl.AgentCodeIn = @pAgentCodeIn ORDER BY aatl.UpdDT DESC
+BEGIN TRAN
+	DECLARE @pAgentCodeIn varchar(14) = '2100043860';
+	declare @pErrCode INT , @pErrMsg NVARCHAR(200),  @sNow DATETIME2(7) = SUNERP.dbo.fnUTC8Now();
+	SELECT 'AgentAccType',aat.SysRemark,* FROM SUNERP.dbo.AgentAccType AS aat WHERE aat.AgentCodeIn = @pAgentCodeIn
+	exec Rollsmary.spa.ImmediatelyAgentAccountTypeUpDownV4 
+			@pAgentList = @pAgentCodeIn, 
+			@pJson = N'{"Data":"2020-03-03",
+				"TestModel":0,
+				"UpdDataSource":"spa.SetProcessAgentAccountType",
+				"UpdDataAction": "CHECKOUT",
+				"UpdDataTableName":"eRollTran",
+				"UpdDataTableRid":1000003002,
+				"Remark":"離場升級",
+				"SysRemark":"離場升級Ref#30000301",
+				"UpdBy":1001,
+				"ReturnResultSet":"Y"}',
+			@pErrCode = @pErrCode OUTPUT,
+			@pErrMsg = @pErrMsg OUTPUT;
+	SELECT @pErrCode as ErrCode, @pErrMsg  AS ErrMsg;
+	SELECT 'AgentAccType',aat.SysRemark,* FROM SUNERP.dbo.AgentAccType AS aat WHERE aat.AgentCodeIn = @pAgentCodeIn;
+	SELECT 'mAgent',ma.wType,ma.wAccountType,ma.wUpdDt,* FROM Rollsmary.dbo.mAgent AS ma WHERE ma.wAgentCodeIn = @pAgentCodeIn;
+	SELECT  'eAgentAccountTypeTranV2',eaattv.wUpdCompNo, eaattv.wUpdCageCodeIn, eaattv.wRollingMaxDate,* FROM Rollsmary.dbo.eAgentAccountTypeTranV2 AS eaattv WHERE eaattv.wUpdDt >= @sNow ORDER BY eaattv.wUpdDt DESC;
+	SELECT  'AgentAccTypeLog',* FROM SUNERP.dbo.AgentAccTypeLog AS aatl WHERE aatl.UpdDT >= @sNow  ORDER BY aatl.UpdDT DESC;
+	SELECT 'AgentAccTypeSnapshot',* FROM SUNERP.dbo.AgentAccTypeSnapshot AS aats WHERE aats.AgentCodeIn = @pAgentCodeIn ORDER BY aats.UpdDT DESC;
+ROLLBACK
 
 */
 AS BEGIN
@@ -143,8 +153,10 @@ AS BEGIN
 			wUpdDataSource  VARCHAR(50), --更新來源
 			wUpdDataAction VARCHAR(20), --更新方法
 			wUpdDataTableName VARCHAR(50), --更新的Table
-			wUpdDataTableRid INT
+			wUpdDataTableRid INT,
 			--END 2019-11-19_10:41:44 新增
+			wCompNo INT,--OP#35598.P1 升級時記錄計算用到最新的場館
+			wCageCodeIn VARCHAR(14) --OP#35598.P1 升級時記錄計算用到最新的場館
 		);
 	END
 	--------------END ***Part01***  Declare Variable &  Create Temp Table-------------------------------------------
@@ -218,7 +230,7 @@ AS BEGIN
 				wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, wMoreRollingAmtHKD_ToKeepGade,
 				wNewRuleRid, wYearMth_CheckIn, wRuleCheckType_New, wRuleYearMth_New, wRollingAmtHKD_Month_ExcludeUsed, wIsManual, wIsFmManualChangeAcctType, wIsFmChangeRuleGroup, wIsFmFirstCal, 
 				wIsFmManualRecal, wIsFmExpired, wRsIsUp, wRsIsDown, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown, wRollingMaxDate, 
-				wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo,wLevelUsedLastRollTranNo, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid)
+				wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo,wLevelUsedLastRollTranNo, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid,wCompNo, wCageCodeIn)
 			 SELECT wRowIndex, wAgentCodeIn, wSysRemark, wCalUpKeepJson,wDate, wAgentType, wRuleGroup, wYearMth, wHasUpdate, wIsNeedUpDown, wIsNeedRefreshDate, wRuleCheckType_Cal, 
 				wYearMth_Cal, wAccountType_Org, wAccountType_Cal, wAccountType_New, wRollingAmtHKD_Month, wRollingAmtHKD_OneGame, wRollingDay, wIOUOverDay, wRollingUpAmt_Month_Rule, 
 				wRollingUpAmt_OneGame_Rule, wRollingDay_In_Cal, wIOUOverDay_In_Cal, wMemberDate_Org, wMemberDate_Cal, wMemberDate_New, wLevelDate_Org, wLevelDate_Cal, wLevelDate_New, 
@@ -226,7 +238,8 @@ AS BEGIN
 				wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, wMoreRollingAmtHKD_ToKeepGade,
 				wNewRuleRid, wYearMth_CheckIn, wRuleCheckType_New, wRuleYearMth_New, wRollingAmtHKD_Month_ExcludeUsed, wIsManual, wIsFmManualChangeAcctType, wIsFmChangeRuleGroup, wIsFmFirstCal, 
 				wIsFmManualRecal, wIsFmExpired, wRsIsUp, wRsIsDown, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown, wRollingMaxDate, 
-				wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo,wLevelUsedLastRollTranNo, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid 
+				wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo,wLevelUsedLastRollTranNo, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid,
+				wCompNo, wCageCodeIn
 				FROM OPENJSON(@sResultJson)
 				WITH (
 					wRowIndex	INT , --用於查回自己方便一些
@@ -300,7 +313,9 @@ AS BEGIN
 					wUpdDataSource  VARCHAR(50), --更新來源
 					wUpdDataAction VARCHAR(20), --更新方法
 					wUpdDataTableName VARCHAR(50), --更新的Table
-					wUpdDataTableRid INT
+					wUpdDataTableRid INT,
+					wCompNo INT,--OP#35598.P1 升級時記錄計算用到最新的場館
+					wCageCodeIn VARCHAR(14) --OP#35598.P1 升級時記錄計算用到最新的場館
 					);
 		
 
@@ -326,7 +341,8 @@ AS BEGIN
 					   srli.wYearMth_CheckIn, srli.wRuleCheckType_New, srli.wRuleYearMth_New, srli.wRollingAmtHKD_Month_ExcludeUsed, srli.wIsManual, srli.wIsFmManualChangeAcctType, srli.wIsFmChangeRuleGroup, 
 					   srli.wIsFmFirstCal, srli.wIsFmManualRecal, srli.wIsFmExpired, srli.wRsIsUp, srli.wRsIsDown, srli.wRsIsExtendMemberDt, srli.wRsIsExtendLevelDt, srli.wRsIsUpdUsedRollingDt, 
 					   srli.wRsIsThisMonthNearlyDown, srli.wRollingMaxDate, srli.wUsedRollingStartDt, srli.wUsedRollingEndDt, srli.wOneGameRolling_RollTranNo,
-					   srli.wLevelUsedLastRollTranNo, srli.wRecKey, srli.wUpdDataSource, srli.wUpdDataAction, wUpdDataTableName = @pUpdDataTableName, wUpdDataTableRid = @pUpdDataTableRid 
+					   srli.wLevelUsedLastRollTranNo, srli.wRecKey, srli.wUpdDataSource, srli.wUpdDataAction, wUpdDataTableName = @pUpdDataTableName, wUpdDataTableRid = @pUpdDataTableRid,
+					   srli.wCompNo, srli.wCageCodeIn
 					FROM #sRtnList_Immediately AS srli 
 					--WHERE srli.wHasUpdate = 'Y'
 					FOR JSON PATH

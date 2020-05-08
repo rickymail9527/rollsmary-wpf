@@ -2989,9 +2989,9 @@ CREATE PROCEDURE [spa].[SetRollingV2]
                 ptr.UpdDT,
                 'U' AS RecordState
 			FROM SUNERP.dbo.PitTranRequest ptr
-			INNER JOIN @PitTranRowId ptri
-				ON ptri.PitTranRowID = ptr.ReferRID
-				AND ptr.ReferTable = 'PITTRAN'
+			INNER JOIN #sDataSet_SetPitTran ptri
+				ON ptri.PitTranRequestRID = ptr.RowID
+				--AND ptr.ReferTable = 'PITTRAN'
 			FOR XML RAW('Record'),
 				ROOT('DataSet')
 			)

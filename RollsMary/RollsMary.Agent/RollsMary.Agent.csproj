@@ -160,6 +160,8 @@
     <Compile Include="Model\CustMemberClubMappingModel.cs" />
     <Compile Include="Model\DataItem.cs" />
     <Compile Include="Model\DataService.cs" />
+    <Compile Include="Model\Extend\GetAgentCardInfo_MDDResult.cs" />
+    <Compile Include="Model\Extend\GetAgentCardInfoResult.cs" />
     <Compile Include="Model\Extend\GetAgentIdentityLstResult.cs" />
     <Compile Include="Model\Extend\GetAgentCommentResult.cs" />
     <Compile Include="Model\Extend\GetAgentExpCreditResult.cs" />
@@ -879,9 +881,6 @@
     <None Include="Service References\AgentService\AgentService191.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\AgentService\AgentService192.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\AgentService\AgentService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -906,10 +905,10 @@
     <None Include="Service References\AgentService\AgentService9.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.CheckAgentIsCategoryInActiveWhiteListRp.datasource">
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.CheckAgentAccAppFormVisibilityRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.DailyAgentAccountTypeUpDownV4Rp.datasource">
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.CheckAgentIsCategoryInActiveWhiteListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GenAccessTokenRp.datasource">
@@ -1230,7 +1229,7 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBFExpenseWithCurrCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListInfoByMatchKeyRp.datasource">
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListInfoByMatchKeyV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListListRp.datasource">

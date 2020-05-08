@@ -55,7 +55,11 @@ BEGIN
 				UpdBy = c.UpdBy,
 				UUID = @pUUID,
 				AppliedDt = c.AppliedDt,
-				AppliedBy = c.AppliedBy
+				AppliedBy = c.AppliedBy,
+				CageRemark = c.CageRemark,
+				CageBy = c.CageBy,
+				CageDt = c.CageDt,
+				NoticeGrp = c.NoticeGrp
 			FROM dbo.CreditApplication c
 			WHERE c.RowID = @pRowID;
 		END
@@ -91,7 +95,11 @@ BEGIN
 					UpdBy = c.UpdBy,
 					UUID = @pUUID,
 					AppliedDt = c.AppliedDt,
-					AppliedBy = c.AppliedBy
+					AppliedBy = c.AppliedBy,
+					CageRemark = c.CageRemark,
+					CageBy = c.CageBy,
+					CageDt = c.CageDt,
+					NoticeGrp = c.NoticeGrp
 				FROM dbo.CreditApplication c
 				WHERE c.RowID = @pRowID;
 			END
@@ -118,7 +126,11 @@ BEGIN
 					UpdDt = c.UpdDt,
 					UpdBy = c.UpdBy,
 					AppliedDt = c.AppliedDt,
-					AppliedBy = c.AppliedBy
+					AppliedBy = c.AppliedBy,
+					CageRemark = c.CageRemark,
+					CageBy = c.CageBy,
+					CageDt = c.CageDt,
+					NoticeGrp = c.NoticeGrp
 				FROM
 					dbo.CreditApplicationActionLog actionLog
 				INNER JOIN

@@ -1454,6 +1454,22 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetUnCompletedApprovedCreditApplicationCountRp GetUnCompletedApprovedCreditApplicationCount(GetUnCompletedApprovedCreditApplicationCountRt pRt) {
+            GetUnCompletedApprovedCreditApplicationCountRp _rp = new GetUnCompletedApprovedCreditApplicationCountRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.Result = _info.GetUnCompletedApprovedCreditApplicationCount(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.Result = null;
+            }
+
+            return _rp;
+        }
+
         public GetPitRequestCountRp GetPitRequestCount(GetPitRequestCountRt pRt) {
             GetPitRequestCountRp _rp = new GetPitRequestCountRp();
             string _msg = String.Empty;
@@ -1609,6 +1625,61 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt) {
+           GetUpdateEndPointRp _rp = new GetUpdateEndPointRp();
+            string _msg = String.Empty;
+            string _pType = string.Empty;
+
+            try {
+                _rp.wUpdateEndPoint = "";
+                if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP01"] != null && pRt.pLocationGrp == "philip01") {
+                    _rp.wUpdateEndPoint = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP01"].ToString();
+                } else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP02"] != null && pRt.pLocationGrp == "philip02") {
+                    _rp.wUpdateEndPoint = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_PHILIP02"].ToString();
+                } else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_VIET01"] != null && pRt.pLocationGrp == "viet01") {
+                    _rp.wUpdateEndPoint = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_VIET01"].ToString();
+                } else if (System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_DEFAULT"] != null) {
+                    _rp.wUpdateEndPoint = System.Configuration.ConfigurationManager.AppSettings["UPDATE_ENDPOINT_DEFAULT"].ToString();
+                }
+
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        public GetCashTransferRefundCountRp GetCashTransferRefundCount(GetCashTransferRefundCountRt rt) {
+            GetCashTransferRefundCountRp _rp = new GetCashTransferRefundCountRp();
+            try {
+                string _msg = String.Empty;
+                CoreInfo _info = new CoreInfo();
+                GetCashTransferRefundCountResult _value = _info.GetCashTransferRefundCount(rt, ref _msg);
+                _msg = DaoFactory.Instance.ReturnSuccessMsg(0, _msg);
+
+                if (!_msg.Equals(ResultMsg.OK.ToString())) {
+                    _rp.Result = null;
+                } else {
+                    _rp.Result = _value;
+                }
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (RequestException _re) {
+                string _exParam = String.Empty;
+                if (string.IsNullOrWhiteSpace(_re.errorLog))
+                    _exParam += ",@ip=" + _re.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "CoreService_GetCashTransferRefundCount", _re, _exParam);
+                _rp.msg = _re.Message;
+                _rp.Result = null;
+            } catch (Exception _ex) {
+                string _exParam = String.Empty;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "CoreService_GetCashTransferRefundCount", _ex, _exParam);
+                _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                _rp.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+                _rp.Result = null;
+            }
+            return _rp;
+        }
 
         public GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt) {
             GetAgentCNameRp _rp = new GetAgentCNameRp();
@@ -1625,7 +1696,6 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-
         #region SUN APPS
         public string SUNAPPS_GetQRCodeData(string pRt) {
             string _rp = string.Empty;

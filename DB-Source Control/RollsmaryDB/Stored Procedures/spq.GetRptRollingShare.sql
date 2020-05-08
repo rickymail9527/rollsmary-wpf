@@ -35,6 +35,7 @@ CREATE PROCEDURE [spq].[GetRptRollingShare]
 		轉碼達到月息本金4倍: 回贈0.8%
 		轉碼達到月息本金5倍: 回贈1%
 
+		--2020-02-21 OP#36884股東業績不計算澳洲場館負轉碼數
 	*/
 	@pDate AS DATETIME,
 	@pLineGrp AS NVARCHAR(10), --2017-05-16 R#30577 加上wLineGrp處理
@@ -405,10 +406,23 @@ BEGIN
 	)
 	  CREATE CLUSTERED INDEX idx_tmp_taChangeAgentLine ON #ChangeAgentLine(wAgentLine)
 
+	--澳洲場館 eRollTranDtl.wSetType = 'KEY' 的負Rolling不計
+	CREATE TABLE #sAustCompList_Cal(
+		wCompNo INT,
+		wCageCodeIn VARCHAR(14)
+	);
+
 	DECLARE @sFixedBonusAgents AS TABLE (
 		wAgentCodeIn	VARCHAR(14),
 		wBonusRatio		INT
 	)
+
+	--澳洲兩個場館( "墨爾本皇冠" 和 "悉尼星億" ) eRollTranDtl.wSetType = 'KEY' 的負Rolling不計
+	INSERT INTO #sAustCompList_Cal(wCompNo, wCageCodeIn)
+		SELECT mc.wCompNo,mc.wCageCodeIn		
+			FROM Rollsmary.dbo.mCage AS mc INNER JOIN		
+			Rollsmary.dbo.mCompany AS c ON c.wCompNo = mc.wCompNo
+			WHERE (c.wLocationGrp = 'aust01') AND c.wStatus = 'A' AND c.wNotForRolling = 0 AND mc.wStatus = 'A';
 
 	----------------------Hard Code 退股 的Agent 轉到 某一個上線戶口
 	--INSERT INTO #ChangeAgentUpLvl ( wOrgAgentCode_Old, wChangeAgentCode_Old ) VALUES  ( N'AD1', N'AA1')
@@ -1123,11 +1137,17 @@ BEGIN
 	-- All RollTranDtl	
 	;WITH cteAllRollTranDtl AS
 	(
-		Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, wMonth, wDate
-		from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+		Select vrtd.RowID, vrtd.wTranNo, vrtd.wAgentCodeIn, vrtd.wRolling, vrtd.wFxRateChip, vrtd.wCompNo, vrtd.wCageCodeIn, vrtd.wYear, vrtd.wMonth, vrtd.wDate
+		from arch.vwRollTranDtl vrtd WITH (nolock) 
+		LEFT JOIN #sAustCompList_Cal AS sacl ON sacl.wCageCodeIn = vrtd.wCageCodeIn
+		                 AND vrtd.wSetType = 'KEY' AND vrtd.wRolling < 0
+		WHERE @sUseArchRollTran = 'Y' AND sacl.wCageCodeIn IS NULL
 		UNION ALL
-		Select RowID, wTranNo, wAgentCodeIn, wRolling, wFxRateChip, wCompNo, wCageCodeIn, wYear, wMonth, wDate
-		from dbo.eRollTranDtl WITH (nolock)
+		Select ertd.RowID, ertd.wTranNo, ertd.wAgentCodeIn, ertd.wRolling, ertd.wFxRateChip, ertd.wCompNo, ertd.wCageCodeIn, ertd.wYear, ertd.wMonth, ertd.wDate
+		from dbo.eRollTranDtl ertd WITH (nolock)
+		LEFT JOIN #sAustCompList_Cal AS sacl ON sacl.wCageCodeIn = ertd.wCageCodeIn
+		                 AND ertd.wSetType = 'KEY' AND ertd.wRolling < 0
+	    WHERE sacl.wCageCodeIn IS NULL
 	)
 	SELECT rtd.* INTO #sAllRollTranDtl
 	FROM cteAllRollTranDtl rtd WITH (nolock)

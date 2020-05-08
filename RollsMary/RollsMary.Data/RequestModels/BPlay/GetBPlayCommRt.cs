@@ -36,5 +36,8 @@ namespace RollsMary.Data.RequestModels.BPlay {
 
         [DataMember]
         public char pIsSecretPlay { get; set; }
+
+        [DataMember]
+        public string pPeriodCodeIn { get; set; }
     }
 }

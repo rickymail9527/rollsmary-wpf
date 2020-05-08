@@ -505,7 +505,7 @@ namespace RollsMary.Store.ViewModel {
                 }
 
             }
-            isInitLoaded = true;
+            //isInitLoaded = true;
             base.Preload();
         }
 
@@ -740,10 +740,11 @@ namespace RollsMary.Store.ViewModel {
                     LoadAuth();
                     LoadAgentOverdueMarkerSummaryByAgentCodeIn(UcAgentVM.wAgentCodeIn);
                     //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
-                    // if (UcAgentVM.wIsEnabled) {
-                        var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn } };
-                        LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "AGENT", UcAgentVM.wAgentCodeIn, "", null, null, null, null);
-                    LoadAgentBlackList();
+                    if (UcAgentVM.wIsEnabled) {
+                        var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.wAgentCodeIn } };
+                        LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, checklist, true);
+                    }
+                    //LoadAgentBlackList();
 
                     if (Vis_Program) {
                         LoadProgramCentreAgent(UcAgentVM.wAgentCodeIn);
@@ -759,24 +760,24 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
-        private bool __isInitLoaded = false;//用于判斷是否初始Data， 選了服務類型才Check黑名單
-        public bool isInitLoaded {
-            set {
-                if (!__isInitLoaded) {
-                    __isInitLoaded = value;
-                    LoadAgentBlackList();
+        //private bool __isInitLoaded = false;//用于判斷是否初始Data， 選了服務類型才Check黑名單
+        //public bool isInitLoaded {
+        //    set {
+        //        if (!__isInitLoaded) {
+        //            __isInitLoaded = value;
+        //            LoadAgentBlackList();
 
-                } else {
-                    __isInitLoaded = value;
-                }
-            }
-        }
+        //        } else {
+        //            __isInitLoaded = value;
+        //        }
+        //    }
+        //}
 
-        private void LoadAgentBlackList() {
-            if ((PageActionType == ActionType.INSERT || PageActionType == ActionType.NONE) && __isInitLoaded && (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) && !string.IsNullOrEmpty(FinancialServiceType)) {
-                LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "AGENT", UcAgentVM.wAgentCodeIn, "", null, null, null, null);
-            }
-        }
+        //private void LoadAgentBlackList() {
+        //    if ((PageActionType == ActionType.INSERT || PageActionType == ActionType.NONE) && __isInitLoaded && (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) && !string.IsNullOrEmpty(FinancialServiceType)) {
+        //        LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "AGENT", UcAgentVM.wAgentCodeIn, "", null, null, null, null);
+        //    }
+        //}
 
 
 
@@ -1106,32 +1107,42 @@ namespace RollsMary.Store.ViewModel {
                     break;
                 case "wAmount_Win":
                     if (Vis_RtnPenalty) {
-                        if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
-                            AmountLock = true;
-                            if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
-                                UcAmountVM.wAmount_Win = (UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1);
-                            } else {
-                                UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                        try {
+                            if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
+                                AmountLock = true;
+                                if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
+                                    UcAmountVM.wAmount_Win = (UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1);
+                                } else {
+                                    UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                                }
+                                AmountLock = false;
+                            } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
+                                AmountLock = true;
+                                if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
+                                    UcAmountVM.wAmount_Win = UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1;
+                                } else {
+                                    UcAmountVM.wAmount_Win = 0;
+                                }
+                                AmountLock = false;
                             }
-                            AmountLock = false;
-                        } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
-                            AmountLock = true;
-                            if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
-                                UcAmountVM.wAmount_Win = UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1;
-                            } else {
-                                UcAmountVM.wAmount_Win = 0;
-                            }
+                        } catch (Exception ex) {
+
                             AmountLock = false;
                         }
+
                     } else {
-                        if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
-                            AmountLock = true;
-                            //UcAmountVM.wAmount_Win = Math.Ceiling(UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1);
-                            UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
-                            AmountLock = false;
-                        } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
-                            AmountLock = true;
-                            UcAmountVM.wAmount_Win = 0;
+                        try {
+                            if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
+                                AmountLock = true;
+                                //UcAmountVM.wAmount_Win = Math.Ceiling(UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1);
+                                UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                                AmountLock = false;
+                            } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
+                                AmountLock = true;
+                                UcAmountVM.wAmount_Win = 0;
+                                AmountLock = false;
+                            }
+                        } catch (Exception ex) {
                             AmountLock = false;
                         }
                     }
@@ -1243,7 +1254,7 @@ namespace RollsMary.Store.ViewModel {
             set {
                 //_isFromNullToHasValue 用于Check 黑名單
                 bool _isFromNullToHasValue = ((__FinancialServiceType == null) && value != null) ? true : false;
-                Set(() => FinancialServiceType, ref __FinancialServiceType, value);               
+                Set(() => FinancialServiceType, ref __FinancialServiceType, value);
 
                 if (value != null) {
 
@@ -1284,8 +1295,9 @@ namespace RollsMary.Store.ViewModel {
                 }
                 RaisePropertyChanged("Vis_Centre");
                 //如果是null轉爲顯示， 則開始Check黑名單
-                if (_isFromNullToHasValue) {
-                    LoadAgentBlackList();
+                if (_isFromNullToHasValue && (PageActionType == ActionType.INSERT || PageActionType == ActionType.NONE) && !string.IsNullOrWhiteSpace(UcAgentVM.wAgentCodeIn)) {
+                    var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.wAgentCodeIn } };
+                    LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, checklist, true);
                 }
             }
         }
@@ -2377,11 +2389,48 @@ namespace RollsMary.Store.ViewModel {
         private bool __iswMIType = false;
         public bool IswMIType { get { return __iswMIType; } set { Set(() => IswMIType, ref __iswMIType, value); } }
 
-        private char __wIsInterest = 'N';
         public char wIsInterest {
-            get { return __wIsInterest; }
-            set { Set(() => wIsInterest, ref __wIsInterest, value); }
+            get { return (wIsInterest_PJ == 'Y' || wIsInterest_Store == 'Y') ? 'Y' : 'N'; }
         }
+
+        private bool __wIsInterest_Lock = false;
+
+        private char __wIsInterest_PJ = 'N';
+        public char wIsInterest_PJ {
+            get { return __wIsInterest_PJ; }
+            set {
+                Set(() => wIsInterest_PJ, ref __wIsInterest_PJ, value);
+                if (!__wIsInterest_Lock) {
+                    try {
+                        __wIsInterest_Lock = true;
+                        wIsInterest_Store = 'N';
+                    } catch (Exception ex) {
+
+                    } finally {
+                        __wIsInterest_Lock = false;
+                    }
+                }
+            }
+        }
+
+        private char __wIsInterest_Store = 'N';
+        public char wIsInterest_Store {
+            get { return __wIsInterest_Store; }
+            set {
+                Set(() => wIsInterest_Store, ref __wIsInterest_Store, value);
+                if (!__wIsInterest_Lock) {
+                    try {
+                        __wIsInterest_Lock = true;
+                        wIsInterest_PJ = 'N';
+                    } catch (Exception ex) {
+
+                    } finally {
+                        __wIsInterest_Lock = false;
+                    }
+                }
+            }
+        }
+
 
         public bool Vis_IsInterest {
             get { return FinancialServiceType == "DEPOSIT" && FinancialTranType == "HOLD"; }
@@ -4239,6 +4288,8 @@ namespace RollsMary.Store.ViewModel {
                                         wOperateRefNo = wOperateRefNo
                                         ,
                                         wIsInterest = wIsInterest
+                                        ,
+                                        wMIType = (wIsInterest_PJ == 'Y') ? "PJ_HOLD" : (wIsInterest_Store == 'Y') ? "STORE_HOLD" : ""
                                     } :
                                     new CapitalTranDtl() {
                                         DtlID = _tmpDtlCount,

@@ -2843,4 +2843,11 @@
       <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSCRMCashTransferRefundCounter" Method="GetSMSCRMCashTransferRefundCounter">
+    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetSMSCRMCashTransferRefundCounterResult">
+      <Column Name="wTransferSMSName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
