@@ -304,11 +304,11 @@
     <Compile Include="View\TableTranLstView.xaml.cs">
       <DependentUpon>TableTranLstView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\TableTranView.xaml.cs">
-      <DependentUpon>TableTranView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="View\PitCefView.xaml.cs">
       <DependentUpon>PitCefView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TableTranView.xaml.cs">
+      <DependentUpon>TableTranView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcCaptialRollDtlView.xaml.cs">
       <DependentUpon>UcCaptialRollDtlView.xaml</DependentUpon>
@@ -895,11 +895,11 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\TableTranView.xaml">
+    <Page Include="View\PitCefView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\PitCefView.xaml">
+    <Page Include="View\TableTranView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

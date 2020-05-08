@@ -150,8 +150,23 @@
                                 <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" Header="{x:Static lang:Lang.wCompNo}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wRoomCName}" Header="{x:Static lang:Lang.wRoomCName}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wTableCName}" Header="{x:Static lang:Lang.wTableCName}" />
-
                                 <GridViewColumn DisplayMemberBinding="{Binding wGameCName}" Header="{x:Static lang:Lang.wGame}" />
+
+                                <!--<GridViewColumn DisplayMemberBinding="{Binding wOccupiedRoom}" Header="{x:Static lang:Lang.txtOccupiedRoom}" />-->
+                                <GridViewColumn Header="{x:Static lang:Lang.txtOccupiedRoom}"  >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox  
+                                        IsChecked="{Binding wOccupiedRoom, Converter={StaticResource CheckBoxValConverter}}"
+                                        IsEnabled="False"
+                                        HorizontalAlignment="Center"
+                                        />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding wMinAmtDisplay}" Header="{x:Static lang:Lang.txtMinAmt}"  />
+                                
+                                
 
                                 <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" Header="{x:Static lang:Lang.txtTableFollower}" />

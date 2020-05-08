@@ -8,6 +8,8 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using RollsMary.Share.Models;
+
 
 namespace RollsMary.Place.ViewModel {
     public class TableTranViewModel : ViewModelBase {
@@ -51,6 +53,18 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        public List<CurrencyModel> CurrCodeResult
+        {
+            get
+            {
+                List<CurrencyModel> _rtn;
+                _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
+                
+                return _rtn;
+            }
+        }
+
+
         private GetTable_ByRowIdResult _TableResult;
         public GetTable_ByRowIdResult TableResult { get { return _TableResult; } set { Set(() => TableResult, ref _TableResult, value); } }
 
@@ -68,6 +82,7 @@ namespace RollsMary.Place.ViewModel {
         private bool _IsEdit = true;
         public bool IsEdit { get { return _IsEdit; } set { Set(() => IsEdit, ref _IsEdit, value); } }
 
+    
         #endregion getter and setter
 
         #region ICommand
@@ -143,13 +158,15 @@ namespace RollsMary.Place.ViewModel {
             if (TableResult != null) {
                 _UcCompanyVM.SelectedCompany = _UcCompanyVM.CompanyResult.Where(r => r.wCompNo == TableResult.wCompNo).FirstOrDefault();
             }
-
         }
 
         private async void SaveData() {
             List<GetTable_ByRowIdResult> _tables = new List<GetTable_ByRowIdResult>();
+
+            
             _tables.Add(TableResult);
             SetTableRt _rt = new SetTableRt() {
+                
                 pData = _tables.ToArray(),
                 bActionType = PageActionType == ActionType.INSERT ? 'I' : 'U',
                 bMainCompNo = LoginInfo.wCompMainNo

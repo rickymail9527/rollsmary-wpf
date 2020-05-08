@@ -33806,4 +33806,10 @@
   <data name="txtQRCode_Apps_Sys_CName" xml:space="preserve">
     <value>系統姓名</value>
   </data>
+  <data name="txtOccupiedRoom" xml:space="preserve">
+    <value>包房</value>
+  </data>
+  <data name="txtMinAmt" xml:space="preserve">
+    <value>最低金額</value>
+  </data>
 </root>

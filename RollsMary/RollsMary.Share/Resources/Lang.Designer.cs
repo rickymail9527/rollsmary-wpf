@@ -44394,6 +44394,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 最低金額.
+        /// </summary>
+        public static string txtMinAmt {
+            get {
+                return ResourceManager.GetString("txtMinAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本金下限(萬).
         /// </summary>
         public static string txtMinCapital {
@@ -47100,6 +47109,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNumOfRecords {
             get {
                 return ResourceManager.GetString("txtNumOfRecords", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 包房.
+        /// </summary>
+        public static string txtOccupiedRoom {
+            get {
+                return ResourceManager.GetString("txtOccupiedRoom", resourceCulture);
             }
         }
         
