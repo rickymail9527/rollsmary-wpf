@@ -124,7 +124,7 @@ namespace RollsMary.Store.ViewModel {
         private bool __isCheckAgentIsCreateQualified = false;//2018-09-04 OP#20576,會計開戶條件,判斷需不需要再check多一次
         private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
         private string _CheckedCustomer = "";//當前已check黑名單客戶
-
+        private bool _wCRMSkipAuth = false;
 
         //用於記錄Hit中的黑名單
         private List<BlackListMatchModel> __blackListMatchList = new List<BlackListMatchModel>();
@@ -146,6 +146,14 @@ namespace RollsMary.Store.ViewModel {
             }
             GenTransferGuid();
             if (ParamIn != null && ParamIn is FinancialCentreModel) {
+
+                //CRM Capital Hold
+                _wCRMSkipAuth = ((FinancialCentreModel)ParamIn).wCRMSkipAuth;
+                if (((FinancialCentreModel)ParamIn).wIsShowDollar) {
+                    UcAmountVM.IsShowDollar = true;
+                }                
+
+
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
 
                     UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
@@ -981,7 +989,7 @@ namespace RollsMary.Store.ViewModel {
         public UcAmountViewModel UcAmountVM {
             get {
                 if (__UcAmountVM == null) {
-                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true, IsCNameWithCurrCode = true };
+                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true, IsCNameWithCurrCode = true};
                     __UcAmountVM.PropertyChanged += __UcAmountVM_PropertyChanged;
                 }
                 return __UcAmountVM;
@@ -3232,6 +3240,7 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wProgramCentreRID = wProgramCentreRID;
                 pTM.wRequestRID = wRequestRID;
                 pTM.wRequestSkipIVR = RequestDtl != null ? RequestDtl.HaveIVR : 'N';
+                pTM.wCRMSkipAuth = _wCRMSkipAuth ? 'Y':'N'; // CRM 凍結SKIP 二次 OP#36973
                 //是否中了黑名單
                 pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName);
                 pTM.RollingDtl = RollingDtl;

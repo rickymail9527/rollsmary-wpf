@@ -3847,6 +3847,11 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             return _rp;
         }
 
+        /// <summary>
+        /// 2.12 SUN_GetAllowTransferLocation    
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         [HttpPost]
         [EnableCors(origins: "*", headers: "*", methods: "*")]
         public SUN_GetAllowTransferLocationRp SUN_GetAllowTransferLocation(SUN_GetAllowTransferLocationRt pRt) {
@@ -3868,6 +3873,11 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             return _rtn;
         }
 
+        /// <summary>
+        /// 2.11 SUN_GetTransferPreview
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         [HttpPost]
         [EnableCors(origins: "*", headers: "*", methods: "*")]
         public SUN_GetTransferPreviewRp SUN_GetTransferPreview(SetRequest pRt) {

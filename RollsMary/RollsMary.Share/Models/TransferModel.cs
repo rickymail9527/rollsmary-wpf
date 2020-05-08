@@ -162,6 +162,11 @@ namespace RollsMary.Share.Models {
         private char _wCRMSkipIVR = 'N';
         public char wCRMSkipIVR { get { return _wCRMSkipIVR; } set { _wCRMSkipIVR = value; } }
 
+        /// <summary>
+        /// Skip AUTH with CRM Call
+        /// </summary>
+        private char _wCRMSkipAuth = 'N';
+        public char wCRMSkipAuth { get { return _wCRMSkipAuth; } set { _wCRMSkipAuth = value; } }
 
         /// <summary>
         /// RollingCentre AgentCodeIn
