@@ -828,7 +828,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wEnableAppsSetting}"
                                             DisplayMemberBinding="{Binding wEnableAppsSetting,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:DoubleIdentityOptLst.Options}}" />
 
-                            <!-- 4 -->
+                            <!-- 5 -->
                             <GridViewColumn>
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -904,7 +904,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 5 -->
+                            <!-- 6 -->
                             <GridViewColumn>
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -1002,7 +1002,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 6 -->
+                            <!-- 7 -->
                             <GridViewColumn>
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -1099,7 +1099,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 7 -->
+                            <!-- 8 -->
                             <GridViewColumn >
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -1196,7 +1196,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 8 -->
+                            <!-- 9 -->
                             <GridViewColumn>
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -1293,7 +1293,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 9 -->
+                            <!-- 10 -->
                             <GridViewColumn >
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -1390,7 +1390,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 10 -->
+                            <!-- 11 -->
                             <GridViewColumn>
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -1469,7 +1469,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 11 -->
+                            <!-- 12 -->
                             <GridViewColumn>
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -1550,7 +1550,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 12 -->
+                            <!-- 13 -->
                             <GridViewColumn>
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -1628,7 +1628,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 13 -->
+                            <!-- 14 -->
                             <GridViewColumn>
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -1705,7 +1705,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 14 -->
+                            <!-- 15 -->
                             <GridViewColumn>
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -1801,7 +1801,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 15 -->
+                            <!-- 16 -->
                             <GridViewColumn>
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -1897,7 +1897,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 16 -->
+                            <!-- 17 -->
                             <GridViewColumn>
                                 <GridViewColumn.HeaderTemplate>
                                     <DataTemplate>
@@ -1993,7 +1993,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 17 -->
+                            <!-- 18 -->
                             <GridViewColumn Header="{x:Static lang:Lang.wTotal}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -2013,7 +2013,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 18 -->
+                            <!-- 19 -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtSettleCurrCode}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -2040,7 +2040,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <!-- 19 -->
+                            <!-- 20 -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtSettleRemark}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -2052,7 +2052,7 @@
                             </GridViewColumn>
 
                             <!--
-                                20. wUpdBy
+                                21. wUpdBy
                             -->
                             <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
                                             DisplayMemberBinding="{Binding wUpdCName}"/>

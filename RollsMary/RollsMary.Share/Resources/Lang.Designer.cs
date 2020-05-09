@@ -81132,15 +81132,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 佣金設定表V2.
-        /// </summary>
-        public static string typeSETTLEITEMSETLSTV2_Core {
-            get {
-                return ResourceManager.GetString("typeSETTLEITEMSETLSTV2_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 月結其他設定記錄.
         /// </summary>
         public static string typeSETTLEITEMSETOTHERDTL_Core {
@@ -82271,6 +82262,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_SEARCHPANELCONFIG_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_SEARCHPANELCONFIG_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 佣金設定表V2.
+        /// </summary>
+        public static string typeSUNERP_SETTLEITEMSETLSTV2_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_SETTLEITEMSETLSTV2_Core", resourceCulture);
             }
         }
         

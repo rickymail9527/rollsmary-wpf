@@ -33806,7 +33806,7 @@
   <data name="txtQRCode_Apps_Sys_CName" xml:space="preserve">
     <value>系統姓名</value>
   </data>
-  <data name="typeSETTLEITEMSETLSTV2_Core" xml:space="preserve">
+  <data name="typeSUNERP_SETTLEITEMSETLSTV2_Core" xml:space="preserve">
     <value>佣金設定表V2</value>
   </data>
 </root>

@@ -23,9 +23,9 @@ namespace RollsMary.Settlement.ViewModel {
         private string __function_url = "SettleItemSetV2";
 
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.SETTLEITEMSETLSTV2;
-            ModuleTitle = Lang.typeSETTLEITEMSETLSTV2_Core;
-            TitleName = Lang.typeSETTLEITEMSETLSTV2_Core;
+            FunctionCd = ViewModelCode.SUNERP_SETTLEITEMSETLSTV2;
+            ModuleTitle = Lang.typeSUNERP_SETTLEITEMSETLSTV2_Core;
+            TitleName = Lang.typeSUNERP_SETTLEITEMSETLSTV2_Core;
             base.Set_ViewModel();
         }
 
@@ -59,7 +59,7 @@ namespace RollsMary.Settlement.ViewModel {
 
         private CefSharp.WinForms.ChromiumWebBrowser _winFormsBrowser;
         public override void Preload() {
-            Set_CommandEnable(CommandLst.SaveCommand, false);
+            //Set_CommandEnable(CommandLst.SaveCommand, false);
             base.Preload();
         }
 
