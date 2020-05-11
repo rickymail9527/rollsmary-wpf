@@ -70,6 +70,7 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<EditableLookUpItemLstViewModel>();
                 SimpleIoc.Default.Register<EditableLookUpItemDtlViewModel>();
                 SimpleIoc.Default.Register<PreferenceSettingViewModel>();
+				SimpleIoc.Default.Register<EditableLookUpItemLstCefViewModel>();
             } else {
                 SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
                 SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
@@ -132,6 +133,7 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<EditableLookUpItemDtlViewModel>();
 
                 SimpleIoc.Default.Register<PreferenceSettingViewModel>();
+                SimpleIoc.Default.Register<EditableLookUpItemLstCefViewModel>();
             }
 
         }
@@ -524,6 +526,12 @@ namespace RollsMary.Master.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        public static EditableLookUpItemLstCefViewModel EditableLookUpItemLstCefView(string pKey) {
+            string _key = Func.Get_RealKey<EditableLookUpItemLstCefViewModel>(pKey);
+            EditableLookUpItemLstCefViewModel _vm = ServiceLocator.Current.GetInstance<EditableLookUpItemLstCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Master.Service.IMasterRepository>();
@@ -581,6 +589,7 @@ namespace RollsMary.Master.ViewModel {
             SimpleIoc.Default.Unregister<EditableLookUpItemDtlViewModel>();
 
             SimpleIoc.Default.Unregister<PreferenceSettingViewModel>();
+            SimpleIoc.Default.Register<EditableLookUpItemLstCefViewModel>();
         }
     }
 }

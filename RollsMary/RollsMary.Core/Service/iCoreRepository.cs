@@ -130,6 +130,8 @@ namespace RollsMary.Core.Service {
 
         GetAppSIPTelInfoBySIPNumberRp GetAppSIPTelInfoBySIPNumber(GetAppSIPTelInfoBySIPNumberRt pRt);
 
+        Task<GetUnCompletedApprovedCreditApplicationCountRp> GetUnCompletedApprovedCreditApplicationCountAsync(GetUnCompletedApprovedCreditApplicationCountRt pRt);
+
         Task<GetPitRequestCountRp> GetPitRequestCount(GetPitRequestCountRt pRt);
 
         Task<GetTelebetTranFundInRequestCountRp> GetTelebetTranFundInRequestCountAsync(GetTelebetTranFundInRequestCountRt pRt);
@@ -146,6 +148,12 @@ namespace RollsMary.Core.Service {
         Task<GetHoldChipTranCountRp> GetHoldChipTranCount(GetHoldChipTranCountRt pRt);
 
         GetSMSDisplayTypeListRp GetSMSDisplayTypeList();
+
+        Task<GetCashTransferRefundCountRp> GetCashTransferRefundCountAsync(GetCashTransferRefundCountRt pRt);
+
+        GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt);
+		
+		GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt);
 
         #region sunapps
         string SUNAPPS_GetQRCodeData(string pRt);

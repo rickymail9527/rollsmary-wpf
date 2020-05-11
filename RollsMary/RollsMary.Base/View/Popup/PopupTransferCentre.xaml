@@ -28,6 +28,13 @@
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy1}"
                 Orientation="Vertical">
 
+                <StackPanel>
+                    <TextBlock
+                        FontSize="20"
+                        Foreground="Red"
+                        Text="{Binding WarningMsg}"
+                        Visibility="{Binding WarningMsg, Converter={converter:ComparisonConverter CompareType=NullOrEmpty, IsInverse=True}, ConverterParameter=''}" />
+                </StackPanel>
                 <StackPanel Visibility="{Binding IsFlowTransferCentre, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}">
                     <TabControl>
                         <!--<TabItem Header="{x:Static lang:Lang.action_EXCHANGE_type}" >

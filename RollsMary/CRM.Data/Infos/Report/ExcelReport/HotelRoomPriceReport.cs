@@ -86,7 +86,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
                     var _rowIndex = 4;
                     var _columnIndex = 2;
-                    foreach (var date in hotel.GroupBy(item => item.wRoomCode).First().OrderBy(item => item.wDate)) {
+                    foreach (var date in hotel.GroupBy(item => new { item.wRoomCode, item.wRoomName }).First().OrderBy(item => item.wDate)) {
                         ws.Columns[_columnIndex].SetWidth(128, LengthUnit.Pixel);
 
                         ws.Cells[0, _columnIndex].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;

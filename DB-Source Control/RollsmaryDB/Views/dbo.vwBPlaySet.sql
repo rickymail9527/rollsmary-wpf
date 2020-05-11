@@ -2,15 +2,10 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
-
-
-
-
-
 CREATE VIEW [dbo].[vwBPlaySet]
+--2020-01-03, OP#35022, mBPlaySet 加wYearMth
 AS
-SELECT        bps.RowID, bps.wCompNo, bps.wPlayType, bps.wCapitalType, bps.wCustType, bps.wAgentRatio, bps.wShareRatio, bps.wCommRate, bps.wEffectDate, ISNULL(bps.wExpireDate, 
+SELECT        bps.RowID, bps.wCompNo,bps.wYearMth, bps.wPlayType, bps.wCapitalType, bps.wCustType, bps.wAgentRatio, bps.wShareRatio, bps.wCommRate, bps.wEffectDate, ISNULL(bps.wExpireDate, 
                          DATEADD(hour, 9, getutcdate())) AS wExpireDate, bps.wUpdBy, bps.wUpdDt, mc.wCName, mu.wCName AS wUpdByCName, bps.wForeignType, 
                          bps.wForeignCommRate, ISNULL(bps.wChipCode, '') AS wChipCode, ISNULL(bps.wCurrCode, '') AS wCurrCode, ISNULL(bps.wConsumeRate, 0) AS wConsumeRate
 FROM            dbo.mBPlaySet AS bps LEFT OUTER JOIN
@@ -23,8 +18,11 @@ FROM            dbo.mBPlaySet AS bps LEFT OUTER JOIN
 
 
 
+
+
 GO
-EXEC sp_addextendedproperty N'MS_DiagramPane1', N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
+
+EXEC sys.sp_addextendedproperty @name=N'MS_DiagramPane1', @value=N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
 Begin DesignProperties = 
    Begin PaneConfigurations = 
       Begin PaneConfiguration = 0
@@ -165,9 +163,8 @@ Begin DesignProperties =
       End
    End
 End
-', 'SCHEMA', N'dbo', 'VIEW', N'vwBPlaySet', NULL, NULL
+' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'VIEW',@level1name=N'vwBPlaySet'
 GO
-DECLARE @xp int
-SELECT @xp=1
-EXEC sp_addextendedproperty N'MS_DiagramPaneCount', @xp, 'SCHEMA', N'dbo', 'VIEW', N'vwBPlaySet', NULL, NULL
+
+EXEC sys.sp_addextendedproperty @name=N'MS_DiagramPaneCount', @value=1 , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'VIEW',@level1name=N'vwBPlaySet'
 GO

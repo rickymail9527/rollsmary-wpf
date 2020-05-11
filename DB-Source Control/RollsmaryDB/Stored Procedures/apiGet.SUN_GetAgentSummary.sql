@@ -160,7 +160,7 @@ BEGIN
 	else
 	begin
 		-- Get Current Date of Shift
-		Set @sCutOffDate = CONVERT(date, Getdate())
+		Set @sCutOffDate =  GETDATE()
 	end
 
 	--2018-10-09 OP#22408 改成用mSettlePeriod的中央賬房拿數據

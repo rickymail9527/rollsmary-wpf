@@ -432,9 +432,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         if (pIsUnitTestMode == false) {
                             MthEndInfoGenerate(_rp.yearmth, _rp.agent_codein, 1000000000, ref ErrCode, ref pMsg);
+                        } else {
+                            pMsg = "OK";
                         }
-                        if (pMsg == "OK") {
 
+                        if (pMsg == "OK") {
                             pMsg = "";
                             _resultLst = _dc_api.SUN_GetAgentPointDtlByMth(_rp.agent_codein, _rp.yearmth, _rp.currency_code, _rp.points_type).ToList();
                             pMsg = "OK";

@@ -30,7 +30,6 @@ namespace RollsMary.Data.RequestModels.Agent {
         [DataMember]
         public string pBlackListType { get; set; }
 
-
         [DataMember]
         public DateTime? pProhibitBeginDate { get; set; }
 

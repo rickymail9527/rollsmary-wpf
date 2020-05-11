@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [util].[spzCheckMthEndProblem]
 (
 	/*		
@@ -31,6 +30,7 @@ CREATE PROCEDURE [util].[spzCheckMthEndProblem]
 		16. Month end excluded account, normally has rolling
 		17. Data Check - 佣金設定表GroupBy count>1 And wExpireYearMth <wEffectYearMth
 
+		2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 	*/
 	@pYearMth AS VARCHAR(6),
 	@pUpdate AS VARCHAR(1) = 'N'
@@ -48,6 +48,28 @@ BEGIN
     
 	SET @sNextYearMth = dbo.fnAddYearMth(@pYearMth, 1);
     SET @sNow = dbo.fnUTC8Now();
+
+	--
+
+	--DECLARE @sUseArch VARCHAR(1)
+	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
+	
+		DECLARE @sTable VARCHAR(50),
+				@sDateTime VARCHAR(20),
+				@sUseArchSettleItemSet VARCHAR(1),
+				@sUseArchSettleItemSetLevel VARCHAR(1);
+
+		SET @sTable = 'eSettleItemSet';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                    @pDateTime = @sDateTime,	 -- varchar(20)
+							@pUseArch = @sUseArchSettleItemSet OUTPUT;	--varchar(1)
+
+		SET @sTable = 'eSettleItemSetLevel';
+		SET @sDateTime = CONCAT(@pYearMth, '01');
+		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
+		                            @pDateTime = @sDateTime, -- varchar(20)
+									@pUseArch = @sUseArchSettleItemSetLevel OUTPUT;	--varchar(1)
 
 	--SELECT * FROM dbo.mRollCombo
 	----------------------------------------------------------------------------
@@ -273,7 +295,7 @@ BEGIN
 		  UNION ALL
 		  SELECT wCompNo, wAgentCodeIn, wRollTypeCode, wPlayType, wCageCodeIn,
 		  wChipCode, wType, wCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp
-		  FROM arch.vwSettleItemSet AS vsis
+		  FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 	     )
 		SELECT  
         	[7, 佣金設定轉碼類型不符五種] = '',v.wCompNo,v.wCageCodeIn,v.wChipCode,v.wCurrCode,ISNULL(v.wPlayType,''),v.wAgentCodeIn,COUNT(*) 
@@ -455,7 +477,7 @@ BEGIN
     ;WITH cteAllSettleItemSetLevel AS (
 	   SELECT wAgentCodeIn, wLvlAgentCodeIn, wEffectYearMth, wExpireYearMth, wAgentLevel FROM dbo.eSettleItemSetLevel AS esisl
 	   UNION ALL
-	   SELECT wAgentCodeIn, wLvlAgentCodeIn, wEffectYearMth, wExpireYearMth, wAgentLevel FROM arch.vwSettleItemSetLevel AS vsisl
+	   SELECT wAgentCodeIn, wLvlAgentCodeIn, wEffectYearMth, wExpireYearMth, wAgentLevel FROM arch.vwSettleItemSetLevel AS vsisl WHERE @sUseArchSettleItemSetLevel = 'Y'
     ), cteAgentLevel AS (
 		SELECT 
         	v.wAgentCodeIn, v.wLvlAgentCodeIn 
@@ -579,6 +601,7 @@ BEGIN
 		    AND dtl.wPlayType = bs.wPlayType
 		    AND bt.wCurrCode = bs.wCurrCode
 		    AND bt.wCurDateTime > bs.wEffectDate AND bt.wCurDateTime < ISNULL(bs.wExpireDate, @sNow)
+			AND bs.wYearMth = @pYearMth
     WHERE 
     	bt.wDate >= CONCAT(@pYearMth, '01')
     AND 
@@ -635,7 +658,7 @@ BEGIN
 	   UNION ALL
 	   SELECT wCompNo, wAgentCodeIn, wRollTypeCode, wPlayType, wCageCodeIn,
         wChipCode, wType, wCurrCode, wEffectYearMth, wExpireYearMth, wLineGrp
-	   FROM arch.vwSettleItemSet AS vsis
+	   FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
     )
     SELECT  
 		[17. 佣金設定表 GroupBy count > 1] = '', 

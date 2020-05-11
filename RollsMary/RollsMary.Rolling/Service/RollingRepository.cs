@@ -1469,11 +1469,11 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
-        public async Task<GetBlackListInfoByMatchKeyRp> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
-            GetBlackListInfoByMatchKeyRp _rtn = new GetBlackListInfoByMatchKeyRp();
+        public async Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rtn = new GetBlackListInfoByMatchKeyV2Rp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetBlackListInfoByMatchKeyAsync(pRt);
+                    _rtn = await _client.GetBlackListInfoByMatchKeyV2Async(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

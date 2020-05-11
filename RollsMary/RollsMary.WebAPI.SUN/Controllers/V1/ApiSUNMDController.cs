@@ -2346,5 +2346,110 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return Json(_rp);
         }
+
+        //4.3
+        [HttpPost]
+        public JsonResult<GetMDAgentTypeApproveListRp> GetMDAgentTypeApproveList([FromBody] GetMDAgentTypeApproveListRt pRt) {
+            string _msg = "";
+            int _errCode = 0;
+            GetMDAgentTypeApproveListRp _rp = new GetMDAgentTypeApproveListRp();
+
+            try {
+                _rp.wLst = new List<GetMDAgentTypeApproveListModel>();
+                List<SUNMD_GetMDAgentTypeApproveListResult> _lst = new List<SUNMD_GetMDAgentTypeApproveListResult>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
+                    _lst = _dc.SUNMD_GetMDAgentTypeApproveList(pRt.pRecStatus).ToList();
+                }
+                if (_lst.Any()) {
+                    _lst.ForEach(e => _rp.wLst.Add(e.CastWithPropertyNames<GetMDAgentTypeApproveListModel>()));
+                }
+                _rp.wCode = _errCode;
+                _rp.wSuccess = true;
+                _rp.wMessage = _msg;
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        //4.4
+        [HttpPost]
+        public JsonResult<SetMDAgentTypeApproveAgentTypeRp> SetMDAgentTypeApproveAgentType([FromBody] SetMDAgentTypeApproveAgentTypeRt pRt) {
+            string _msg = "";
+            int? _errCode = 0;
+
+            SetMDAgentTypeApproveAgentTypeRp _rp = new SetMDAgentTypeApproveAgentTypeRp();
+            _rp.wResult = new SetMDAgentTypeApproveAgentTypeModel();
+
+            SUNMD_SetMDAgentTypeApproveAgentTypeResult _rtn = new SUNMD_SetMDAgentTypeApproveAgentTypeResult();
+
+
+
+            if (pRt.pRequestRID == 0 || pRt.pUpdBy == 0) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
+                        _rtn = _dc.SUNMD_SetMDAgentTypeApproveAgentType(pRt.pRequestRID, pRt.pAgentType, pRt.pAgentCodeIn, pRt.pUpdBy, 0, "", ref _errCode, ref _msg).FirstOrDefault();
+                    }
+
+                    _rp.wResult.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+                    _rp.wCode = _errCode ?? 0;
+                    _rp.wSuccess = _errCode == 0 ? true : false;
+                    _rp.wMessage = _msg;
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
+
+        //4.5
+        [HttpPost]
+        public JsonResult<GetMDAgentTeamListRp> GetMDAgentTeamList([FromBody] GetMDAgentTeamListRt pRt) {
+            string _msg = "";
+            int _errCode = 0;
+            GetMDAgentTeamListRp _rp = new GetMDAgentTeamListRp();
+
+            try {
+                _rp.wLst = new List<GetMDAgentTeamListModel>();
+                List<SUNMD_GetMDAgentTeamListResult> _lst = new List<SUNMD_GetMDAgentTeamListResult>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API_SUNERP)) {
+                    _lst = _dc.SUNMD_GetMDAgentTeamList(pRt.pTeamName).ToList();
+                }
+                if (_lst.Any()) {
+                    _lst.ForEach(e => _rp.wLst.Add(e.CastWithPropertyNames<GetMDAgentTeamListModel>()));
+                }
+                _rp.wCode = _errCode;
+                _rp.wSuccess = true;
+                _rp.wMessage = _msg;
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+
+
+
+
+
+
     }
 }
