@@ -41343,6 +41343,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 簽碼.
+        /// </summary>
+        public static string txtMarkerCheckIn {
+            get {
+                return ResourceManager.GetString("txtMarkerCheckIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 借貸貨幣.
         /// </summary>
         public static string txtMarkerCurrency {
@@ -65920,6 +65929,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 操作類型.
+        /// </summary>
+        public static string txtTranType {
+            get {
+                return ResourceManager.GetString("txtTranType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 旅遊.
         /// </summary>
         public static string txtTravel {
@@ -80408,6 +80426,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRPITTRANFOLLOWERRPT_Report {
             get {
                 return ResourceManager.GetString("typeRPITTRANFOLLOWERRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 場面預約功能報表.
+        /// </summary>
+        public static string typeRPITTRANREQUESTAPIRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRPITTRANREQUESTAPIRPT_Report", resourceCulture);
             }
         }
         

@@ -33812,4 +33812,13 @@
   <data name="txtMinAmt" xml:space="preserve">
     <value>最低金額</value>
   </data>
+  <data name="typeRPITTRANREQUESTAPIRPT_Report" xml:space="preserve">
+    <value>場面預約功能報表</value>
+  </data>
+  <data name="txtTranType" xml:space="preserve">
+    <value>操作類型</value>
+  </data>
+  <data name="txtMarkerCheckIn" xml:space="preserve">
+    <value>簽碼</value>
+  </data>
 </root>
