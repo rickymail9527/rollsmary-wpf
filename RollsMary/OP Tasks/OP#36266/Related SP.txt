@@ -1,0 +1,5 @@
+
+Update label data:
+
+UPDATE mAgentLabel set wBackGroundColorA = '#99FFCC',wBackGroundColorB='#99FFCC',wForeGroundColor='#000000' 
+WHERE wLabelCode IN ('DE_FREEZE_GIFT','DE_FREEZE_SERVICE')

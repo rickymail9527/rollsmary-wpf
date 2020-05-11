@@ -1,0 +1,9 @@
+1.[spq].[GetRptCustWinLoss]
+
+2.Insert data to mparam:
+
+IF NOT EXISTS(SELECT 1 FROM mParam WHERE wFunctionCd = 'RCUSTWINLOSSRPT' AND wLabelName = 'txtChipType')
+BEGIN
+ INSERT INTO mParam(wFunctionCd,wParamName,wLabelName,wParamType,wDesc,wSourceType,wSource,wInputValidation,wIsNull,wInternalRemark,wHasAllOption,wSort)
+ SELECT 'RCUSTWINLOSSRPT','pChipType={0}','txtChipType','COMBOBOX',N'','APP','RollsMary.Report.Helpers.RptOptionLst.ChipTypeAllLst','NULL','Y',N'îµÓê','N',0 
+END

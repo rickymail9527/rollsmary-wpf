@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.Hosting.OData</name>
+	</assembly>
+	<members>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory">
+			<summary>表示 <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 執行個體的網域資料服務端點處理站。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory.#ctor">
+			<summary>初始化 <see cref="T:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory"></see> 類別的新執行個體。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory.CreateEndpoints(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.ServiceModel.DomainServices.Hosting.DomainServiceHost)">
+			<summary>根據指定的描述建立端點。</summary>
+			<returns>已建立的端點。</returns>
+			<param name="description">要建立端點之網域服務的 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>。</param>
+			<param name="serviceHost">將要建立端點的服務主機。</param>
+		</member>
+		<member name="N:System.ServiceModel.DomainServices.Hosting.OData">
+			<summary>提供用於處理資料服務的類別。</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService">
+			<summary>在網域服務上方提供資料服務。</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService.GetService(System.Type)">
+			<summary>取得指定之型別的資料服務物件。</summary>
+			<returns>serviceType 中指定之型別的資料服務物件。</returns>
+			<param name="serviceType">物件，指定要取得的資料服務物件型別。</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService.InitializeService(System.Data.Services.DataServiceConfiguration)">
+			<summary>初始化服務執行個體的組態。</summary>
+			<param name="config">服務的組態設定。</param>
+		</member>
+	</members>
+</doc>

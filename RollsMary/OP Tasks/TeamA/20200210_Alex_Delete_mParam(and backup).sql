@@ -1,0 +1,65 @@
+--DELETE FROM RollsMary.dbo.mParam WHERE wFunctionCd IN ('RCHIPTRANRPT','CHIPSTORE1RPT') AND wParamName = 'pIsSystran={0}'
+
+SELECT *,mp.wFunctionCd+ '_bk'
+--UPDATE mp SET mp.wFunctionCd =   mp.wFunctionCd+ '_bk'
+FROM RollsMary.dbo.mParam mp WHERE wFunctionCd IN ('RCHIPTRANRPT','CHIPSTORE1RPT') AND wParamName = 'pIsSystran={0}'
+
+--for backup
+--INSERT INTO Rollsmary.dbo.mParam
+--(
+--    wFunctionCd,
+--    wParamName,
+--    wLabelName,
+--    wParamType,
+--    wDesc,
+--    wSourceType,
+--    wSource,
+--    wInputValidation,
+--    wIsNull,
+--    wInternalRemark,
+--    wHasAllOption,
+--    wSort
+--)
+--VALUES
+--(   'CHIPSTORE1RPT',  -- wFunctionCd - varchar(40)
+--    'pIsSystran={0}',  -- wParamName - varchar(200)
+--    'global_txtIsSystemProcess',  -- wLabelName - varchar(50)
+--    'CHECKBOX',  -- wParamType - varchar(10)
+--    N'', -- wDesc - nvarchar(50)
+--    null,  -- wSourceType - varchar(10)
+--    null,  -- wSource - varchar(100)
+--    null,  -- wInputValidation - varchar(300)
+--    'N',  -- wIsNull - char(1)
+--    N'', -- wInternalRemark - nvarchar(30)
+--    '',  -- wHasAllOption - char(1)
+--    null    -- wSort - int
+--    )
+--	INSERT INTO Rollsmary.dbo.mParam
+--(
+--    wFunctionCd,
+--    wParamName,
+--    wLabelName,
+--    wParamType,
+--    wDesc,
+--    wSourceType,
+--    wSource,
+--    wInputValidation,
+--    wIsNull,
+--    wInternalRemark,
+--    wHasAllOption,
+--    wSort
+--)
+--VALUES
+--(   'RCHIPTRANRPT',  -- wFunctionCd - varchar(40)
+--    'pIsSystran={0}',  -- wParamName - varchar(200)
+--    'global_txtIsSystemProcess',  -- wLabelName - varchar(50)
+--    'CHECKBOX',  -- wParamType - varchar(10)
+--    N'', -- wDesc - nvarchar(50)
+--    null,  -- wSourceType - varchar(10)
+--    null,  -- wSource - varchar(100)
+--    null,  -- wInputValidation - varchar(300)
+--    'N',  -- wIsNull - char(1)
+--    N'', -- wInternalRemark - nvarchar(30)
+--    '',  -- wHasAllOption - char(1)
+--    0    -- wSort - int
+--    )

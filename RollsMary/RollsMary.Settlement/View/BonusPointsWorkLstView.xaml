@@ -1,0 +1,150 @@
+﻿<local:BaseCore x:Class="RollsMary.Settlement.View.BonusPointsWorkLstView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+            mc:Ignorable="d" 
+            xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share" 
+            xmlns:opts="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share" 
+            xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+            xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+            xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+            xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+            xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base" >
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:AmountConvertor x:Key="AmountConvertor" />
+            <converter:StatusConverter x:Key="StatusConverter" />
+        </DockPanel.Resources>
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeBONUSPOINTSWORKLST_Core}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,5" >
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="btnGen" Content="{x:Static lang:Lang.btnGenBonusPoints}" Command="{Binding GenCommand}" Margin="0,5,10,0"  Padding="5" MinWidth="100" />
+                <Button x:Name="btnApprove" Content="{x:Static lang:Lang.txtApprove}" Command="{Binding ApproveCommand}" Margin="0,5,10,0"  Padding="5" MinWidth="100" />
+                <!--<Button x:Name="btnExport" Content="{x:Static lang:Lang.btnExport}" Command="{Binding ExportCommand}" Margin="0,5,10,0"  Padding="5" MinWidth="100" />-->
+            </StackPanel>
+            <!--<uc:UcYearMthView DataContext="{Binding YearMonthVM}"></uc:UcYearMthView>-->
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" />
+
+        </StackPanel>
+        <AdornerDecorator >
+            <DockPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerOperateCompLstVM}" HorizontalAlignment="Right"/>
+                <b:ListViewEx x:Name="dgBonusPoints" 
+                          ItemsSource="{Binding BonusPointLst}"
+                          VerticalAlignment="Stretch">
+                    <b:ListViewEx.View>
+                        <GridView>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.txtUpdateStatus}" DisplayMemberBinding="{Binding wUpdateStatus}" Width="80"/>
+
+                            <GridViewColumn x:Name="dgwStatusC" Header="{x:Static lang:DbLang.wStatus}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" MaxHeight="28" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <ComboBox x:Name="cbwStatusC"  ItemsSource="{x:Static opts:BonusPointsStatusLst.Options}"  DisplayMemberPath="Title" SelectedValuePath="Key" 
+                    							SelectedItem="{Binding wStatus, ConverterParameter={x:Static opts:BonusPointsStatusLst.Options}, Converter={StaticResource StatusConverter}, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"  Width="60" Margin="0,0,5,0" 
+                    							IsEnabled="{Binding wStatusA, ConverterParameter=N, Converter={converter:ComparisonConverter CompareType=Contains}}" >
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="SelectionChanged">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.StatusSelectChgCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </ComboBox>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn x:Name="dgwStatusA" Header="{x:Static lang:Lang.txtApproveStatus}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" MaxHeight="28" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <ComboBox x:Name="cbwStatusA"  ItemsSource="{x:Static opts:BonusPointsStatusAppLst.Options}"  DisplayMemberPath="Title" SelectedValuePath="Key" 
+                    							SelectedItem="{Binding wStatusA, ConverterParameter={x:Static opts:BonusPointsStatusAppLst.Options}, Converter={StaticResource StatusConverter}, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"  Width="60" Margin="0,0,5,0" 
+                    							IsEnabled="False">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="SelectionChanged">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.StatusSelectChgCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </ComboBox>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="{x:Static lang:DbLang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+
+                            <GridViewColumn Header="{x:Static lang:DbLang.wAgentCode}" DisplayMemberBinding="{Binding wAgentCode_Old}"/>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtName}" DisplayMemberBinding="{Binding wCName}"/>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.wRolling_100M}" DisplayMemberBinding="{Binding wLineRolling, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.wSelfRolling_100M}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.txtBonusPoints}" DisplayMemberBinding="{Binding wPoints, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.txtBonusPointsReceive}" DisplayMemberBinding="{Binding wReceive, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+
+                            <GridViewColumn x:Name="wRealReceive" Header="{x:Static lang:Lang.txtBonusPointsRealReceive}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <TextBox Text="{Binding wRealReceive, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                    						Width="100" Height="30"
+                    						IsEnabled="{Binding wStatusA, ConverterParameter=N, Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="SelectionChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RealReceiveChgCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.txtBonusPointsSubReceive}" DisplayMemberBinding="{Binding wSubReceive, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+
+                            <GridViewColumn Header="{x:Static lang:DbLang.wExpireDate}" DisplayMemberBinding="{Binding wExpireDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+
+                            <GridViewColumn x:Name="wRemark" Header="{x:Static lang:DbLang.wRemark}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <TextBox x:Name="txtwRemark"  MaxLength="400"  Width="200" 
+                    						Text="{Binding wRemark, Mode=TwoWay}"  VerticalScrollBarVisibility="Visible" 
+                    						AcceptsReturn="True" TextWrapping="Wrap"
+                    						IsEnabled="{Binding wStatusA, ConverterParameter=N, Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RemarkChgCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="{x:Static lang:DbLang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.txtApprovePerson}" DisplayMemberBinding="{Binding wAppByCName}"/>
+
+                            <GridViewColumn Header="{x:Static lang:DbLang.wModifiedDate}" DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

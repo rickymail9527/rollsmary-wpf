@@ -1,0 +1,845 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Marketing.View.Popup.PopUpMDAgentCompInfoView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <Style x:Key="TitleLabel_Style" TargetType="TextBlock">
+
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Foreground" Value="#000000" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style x:Key="BorderStyle_Left" TargetType="Border">
+            <Setter Property="BorderBrush" Value="#FFFFFF" />
+            <Setter Property="BorderThickness" Value="1,1,0,0" />
+        </Style>
+    </local:BaseCore.Resources>
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.txtMDAGENTCOMPINFO}" />
+        </StackPanel>
+        <!--  第三部分: 公司資訊  -->
+        <AdornerDecorator>
+            <StackPanel Margin="0,0,0,10">
+                <Grid Margin="0,0,0,3">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition MinWidth="125" />
+                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition MinWidth="125" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <!--  就業情況  -->
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtEmployStatus}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <ComboBox
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding EmployStatusLst}"
+                                SelectedValue="{Binding GetEAgentMDCompInfoRst.wWorkInfo}"
+                                SelectedValuePath="Key" />
+                        </Border>
+                    </Border>
+                    <!--  名稱  -->
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtQueryDisplayName}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                            <TextBox Style="{StaticResource TextBoxStyle}">
+
+                                <TextBox.Text>
+                                    <Binding Mode="TwoWay" Path="GetEAgentMDCompInfoRst.wCompName" />
+                                </TextBox.Text>
+                            </TextBox>
+
+                        </Border>
+                    </Border>
+
+                    <!--  上市公司?  -->
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtListedCompany}" />
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="?" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <ComboBox
+                                    Height="22"
+                                    VerticalAlignment="Bottom"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding IsListedCompanyOptLst}"
+                                    SelectedValue="{Binding GetEAgentMDCompInfoRst.wIsListed}"
+                                    SelectedValuePath="Key" />
+
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtListingNumber}" />
+
+
+                                <TextBox MaxLength="40" Style="{StaticResource TextBoxStyle}">
+
+                                    <TextBox.Text>
+                                        <Binding Mode="TwoWay" Path="GetEAgentMDCompInfoRst.wListedNo" />
+                                    </TextBox.Text>
+                                </TextBox>
+
+                            </StackPanel>
+
+                        </Border>
+                    </Border>
+
+                    <!--  規模  -->
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtScale}" />
+
+
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                            <ComboBox
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding ScaleOptLst}"
+                                SelectedValue="{Binding GetEAgentMDCompInfoRst.wCompScale}"
+                                SelectedValuePath="Key" />
+
+                        </Border>
+                    </Border>
+
+                    <!--  類型  -->
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.global_txtTypeCode}" />
+
+
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                            <ComboBox
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding EnterpriseTypeOptLst}"
+                                SelectedValue="{Binding GetEAgentMDCompInfoRst.wCompType}"
+                                SelectedValuePath="Key" />
+
+                        </Border>
+                    </Border>
+
+                    <!--  經營業務  -->
+                    <!--  <Border
+                        Grid.Row="5"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtBusinessOperations}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                            <ComboBox
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding BusinessOperationsOptLst}"
+                                SelectedValue="{Binding GetEAgentMDCompInfoRst.wBusiness}"
+                                SelectedValuePath="Key" />
+
+                        </Border>
+                    </Border>-->
+
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtJobCategory}" />
+                                <TextBlock
+                                    Margin="0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="*" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <ComboBox
+                                DisplayMemberPath="Title"
+                                ItemsSource="{x:Static opt:MDAgentJobCategory.OptionAll}"
+                                SelectedValue="{Binding GetEAgentMDCompInfoRst.wBusinessCategory}"
+                                SelectedValuePath="Key" />
+
+                        </Border>
+                    </Border>
+
+
+
+
+
+
+
+                    <!--  主業 / 副業  -->
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtJobType}" />
+                                <TextBlock
+                                    Margin="0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="*" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                            <ComboBox
+                                DisplayMemberPath="Title"
+                                ItemsSource="{x:Static opt:MDAgentJobType.OptionAll}"
+                                SelectedValue="{Binding GetEAgentMDCompInfoRst.wBusinessType}"
+                                SelectedValuePath="Key" />
+
+                        </Border>
+                    </Border>
+
+                    <!--  資產證明  -->
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtProofAssets}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                            <ComboBox
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding HasProofAssetsLst}"
+                                SelectedValue="{Binding GetEAgentMDCompInfoRst.wHasAssetCert}"
+                                SelectedValuePath="Key" />
+
+                        </Border>
+                    </Border>
+
+                    <!--  總部公司地址  -->
+                    <Border
+                        Grid.Row="8"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtHeadquartersCompanyAddress}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="8"
+                        Grid.Column="1"
+                        Grid.ColumnSpan="3"
+                        Style="{StaticResource BorderStyle_RightBottom}">
+
+                        <StackPanel>
+                            <!--  省/市/縣  -->
+                            <uc:UcNationView DataContext="{Binding UcNationCompVM}" />
+                            <!--  街道名稱  -->
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.txtStreetName}" />
+                                <TextBox MaxLength="40" Style="{StaticResource TextBoxStyle}">
+
+                                    <TextBox.Text>
+                                        <Binding Mode="TwoWay" Path="GetEAgentMDCompInfoRst.wStreetCode" />
+                                    </TextBox.Text>
+                                </TextBox>
+                            </StackPanel>
+                            <!--  門牌編號  -->
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.txtDoorNum}" />
+                                <TextBox Style="{StaticResource TextBoxStyle}">
+
+                                    <TextBox.Text>
+                                        <Binding Mode="TwoWay" Path="GetEAgentMDCompInfoRst.wHouse" />
+                                    </TextBox.Text>
+                                </TextBox>
+                            </StackPanel>
+                            <!--  大廈名稱  -->
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.wBuilding}" />
+                                <TextBox Style="{StaticResource TextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding Mode="TwoWay" Path="GetEAgentMDCompInfoRst.wBuilding" />
+                                    </TextBox.Text>
+                                </TextBox>
+                            </StackPanel>
+                            <!--  樓層, 樓座  -->
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.wFloor}" />
+                                <TextBox Style="{StaticResource TextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding Mode="TwoWay" Path="GetEAgentMDCompInfoRst.wFloor" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.txtBlockNo}" />
+                                <TextBox Style="{StaticResource TextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding Mode="TwoWay" Path="GetEAgentMDCompInfoRst.wBlock" />
+                                    </TextBox.Text>
+
+                                </TextBox>
+                            </StackPanel>
+                            <!--  郵政編碼  -->
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.txtZipNo}" />
+                                <TextBox Style="{StaticResource TextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding Mode="TwoWay" Path="GetEAgentMDCompInfoRst.wPostCode" />
+                                    </TextBox.Text>
+
+                                </TextBox>
+                            </StackPanel>
+
+                        </StackPanel>
+
+
+                    </Border>
+
+
+                    <Border
+                        Grid.Row="9"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.global_txtRemark}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="9"
+                        Grid.Column="1"
+                        Grid.ColumnSpan="3"
+                        Style="{StaticResource BorderStyle_RightBottom}">
+
+                        <StackPanel>
+                            <!--  備註  -->
+                            <StackPanel Orientation="Horizontal">
+                                <!--<TextBox
+                                    Height="150"
+                                    MinWidth="770"
+                                    AcceptsReturn="True"
+                                    AcceptsTab="True"
+                                    FontSize="18"
+                                    MaxLength="1000"
+                                    SpellCheck.IsEnabled="True"
+                                    Text="{Binding GetEAgentMDCompInfoRst.wRemark, Mode=TwoWay}"
+                                    TextWrapping="Wrap"
+                                    VerticalScrollBarVisibility="Auto" />-->
+
+
+                                <TextBox
+                                    Width="750"
+                                    Height="150"
+                                    Margin="0,2,0,0"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Left"
+                                    VerticalContentAlignment="Top"
+                                    AcceptsReturn="True"
+                                    BorderBrush="LightGray"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                    Style="{Binding TextContentStyle}"
+                                    Text="{Binding GetEAgentMDCompInfoRst.wRemark, Mode=TwoWay}"
+                                    TextWrapping="Wrap" />
+
+
+                            </StackPanel>
+
+
+
+
+
+
+                        </StackPanel>
+                    </Border>
+
+                    <!--  操作人員  -->
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtMDAgentUpdtBy}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                            <TextBox IsReadOnly="True" Style="{StaticResource TextBoxStyle}">
+
+                                <TextBox.Text>
+                                    <Binding Mode="TwoWay" Path="GetEAgentMDCompInfoRst.UpdCName" />
+                                </TextBox.Text>
+                            </TextBox>
+                        </Border>
+                    </Border>
+
+
+
+
+
+
+                    <!--  職位  -->
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.wPost}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                            <TextBox Style="{StaticResource TextBoxStyle}">
+
+                                <TextBox.Text>
+                                    <Binding Mode="TwoWay" Path="GetEAgentMDCompInfoRst.wPosition" />
+                                </TextBox.Text>
+                            </TextBox>
+
+                        </Border>
+                    </Border>
+
+                    <!--  公司電話  -->
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtCompTelNo}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <ComboBox
+                                    DisplayMemberPath="wCNameAndDialCode"
+                                    ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                    SelectedValue="{Binding CompDialCode}"
+                                    SelectedValuePath="wCountryCodeAndDialCode" />
+
+                                <TextBox
+                                    MinWidth="150"
+                                    Margin="5,0,0,0"
+                                    Style="{StaticResource TextBoxStyle_Text}"
+                                    Text="{Binding GetEAgentMDCompInfoRst.wTel}" />
+
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <!--  公司註冊國籍  -->
+                    <!--<Border
+                                Grid.Row="2"
+                                Grid.Column="2"
+                                Style="{StaticResource BorderStyle_Left}">
+                                <Border Style="{StaticResource BorderStyle_Label}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource TitleLabel_Style}" Text="{x:Static lang:Lang.txtCompRegisterNation}" Margin="0"/>
+                                        <TextBlock Style="{StaticResource TitleLabel_Style}" Text = "*" Foreground="Red" Margin="0"/>
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="3"
+                                Style="{StaticResource BorderStyle_Left}">
+                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                                    <ComboBox
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding AgentMarketLevelLst}"
+                                    SelectedValue="{Binding AgentExtByAgentCodeIn.wMarketLevelType}"
+                                    SelectedValuePath="Key" />
+
+                                </Border>
+                            </Border>-->
+                    <!--  公司成立年份  -->
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtEstablishment}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                            <TextBox MaxLength="4" Style="{StaticResource TextBoxStyle}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="LostFocus">
+                                        <i:InvokeCommandAction Command="{Binding ChangeEstablishmentCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox}, Mode=FindAncestor}}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+
+                                <TextBox.Text>
+                                    <Binding
+                                        Mode="TwoWay"
+                                        NotifyOnValidationError="True"
+                                        Path="GetEAgentMDCompInfoRst.wEstablishment"
+                                        ValidatesOnExceptions="True" />
+                                </TextBox.Text>
+
+                            </TextBox>
+
+
+
+                        </Border>
+                    </Border>
+                    <!--  公司成立年資  -->
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtEstablishmentYears}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                            <TextBox IsEnabled="False" Style="{StaticResource TextBoxStyle}">
+
+                                <TextBox.Text>
+                                    <Binding
+                                        Mode="TwoWay"
+                                        NotifyOnValidationError="True"
+                                        Path="wCompYears"
+                                        ValidatesOnExceptions="True" />
+                                </TextBox.Text>
+                            </TextBox>
+
+                        </Border>
+                    </Border>
+                    <!--  財務狀況(資產價值)  -->
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtFinancialStatus}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                            <ComboBox
+                                DisplayMemberPath="Title"
+                                ItemsSource="{Binding TurnoverOptLst}"
+                                SelectedValue="{Binding GetEAgentMDCompInfoRst.wCompAsset}"
+                                SelectedValuePath="Key" />
+
+                        </Border>
+                    </Border>
+
+                    <!--  財務狀況(資產價值)  -->
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtMDAgentRegisteredFund}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                            <TextBox
+                                MinWidth="150"
+                                Margin="0,0,0,0"
+                                Style="{StaticResource TextBoxStyle_Text}"
+                                Text="{Binding GetEAgentMDCompInfoRst.wRegisteredFund, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        </Border>
+                    </Border>
+
+
+                    <!--  操作人員  -->
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.wModifiedDate}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+
+                            <TextBox
+                                IsReadOnly="True"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding UpdDt, Mode=TwoWay}" />
+                        </Border>
+                    </Border>
+                    <!--  行業分類  -->
+                    <!--   <Border
+                        Grid.Row="6"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0"
+                                    Style="{StaticResource TitleLabel_Style}"
+                                    Text="{x:Static lang:Lang.txtJobCategory}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_Left}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <ComboBox
+                                DisplayMemberPath="Title"
+                                ItemsSource="{x:Static opt:MDAgentJobCategory.OptionAll}"
+                                SelectedValue="{Binding GetEAgentMDCompInfoRst.wBusinessCategory}"
+                                SelectedValuePath="Key" />
+                        </Border>
+                    </Border>-->
+                </Grid>
+                <StackPanel
+                    Margin="5,5,5,5"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+                    <Button Command="{Binding SubmitCommand}" Content="{x:Static lang:Lang.global_btnEnter}" />
+                    <Button
+                        Margin="5,0,0,0"
+                        Command="{Binding CancelCommand}"
+                        Content="{x:Static lang:Lang.global_btnCancel}" />
+                </StackPanel>
+            </StackPanel>
+
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
