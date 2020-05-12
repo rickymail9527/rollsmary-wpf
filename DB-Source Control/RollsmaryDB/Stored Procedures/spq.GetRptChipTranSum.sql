@@ -17,6 +17,8 @@ CREATE PROCEDURE [spq].[GetRptChipTranSum]
 		exec [spq].[GetRptChipTranSum] 10, '1000000001', '', '12/12/2013', 'M', '', '', 'N', 'N', 'N', 0, 'macau', 'mac01', 'N', 'N'
 		exec [spq].[GetRptChipTranSum] 10, '1000000001', '', '2014-01-13', 'F', '', '', 'N', 'Y', 'N', 0, 'macau', 'mac01', 'N', 'N'
 		exec [spq].[GetRptChipTranSum] 0, '', '1000010180', '09/01/2014', 'B', '', '', 'N', 'N', 'N', 0, 'macau', 'mac01', 'N', 'N'
+		
+		2020-05-12 OP#38288 [Cage] 存碼報表增加篩選選項
 	*/
 	@pCompNo				AS INT,
 	@pCageCodeIn			AS VARCHAR(14),
@@ -32,7 +34,9 @@ CREATE PROCEDURE [spq].[GetRptChipTranSum]
 	@pLoacation				AS VARCHAR(50)='macau',
 	@pLoacationGrp			AS VARCHAR(15)='mac01',
 	@pIsShowComp_F			AS CHAR(1) = 'Y', -- Special for 凍M存卡報表 顯示場館+流水帳 / 不顯示場館及流水帳
-	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N'
+	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N',
+	@pShowPJHold		AS VARCHAR(1) = 'N',   --'Y'/'N'   'Y' = 只顯示司警凍結
+	@pShowStoreHoldM	AS VARCHAR(1) = 'N'    --'Y'/'N'   'Y' = 只顯示卡錢更M
 )
 AS
 BEGIN
@@ -887,11 +891,11 @@ BEGIN
 		----- 營運卡卡 O,
 			with cteAllCapitalTran AS (
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType,wMIType
 			     FROM dbo.eCapitalTran AS ect WITH (nolock)
 			     UNION ALL
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType,wMIType
 			     FROM arch.vwCapitalTran AS vct WITH (nolock)
 			), ChipSum as (
 			select ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -903,6 +907,13 @@ BEGIN
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
 				AND	ct.wType = @pIBType
+			    AND (
+						(@pShowPJHold = 'Y' AND ct.wMIType ='PJ_HOLD' )
+						OR
+						(@pShowStoreHoldM = 'Y' AND ct.wMIType ='STORE_HOLD')
+						OR
+						( @pShowPJHold='N' AND @pShowStoreHoldM = 'N' )
+					)
 			GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo,wCurrCode
 			)
 			SELECT cs.wCompNo, cs.wCageCodeIn, cs.wAgentCodeIn, @pIBType as wType, cs.wTranAmt,
@@ -1029,14 +1040,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAllChipTran') IS NOT NULL
 		DROP TABLE #sAllChipTran;
 END
-
-
-
-
-
-
-
-
 
 
 

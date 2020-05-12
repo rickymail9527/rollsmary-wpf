@@ -120,7 +120,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 string _prevAgentName = "";
 
                 // List<spqGetRptChipTran2Result> _TranDataLstMain = __wcf.GetRptChipTran2(pType, pCompNo, pFAgentCode, pTAgentCode, pFDate, pTDate, pSearchType, pLineGrp, _pIsInternal, pLocation, pLocationGrp).OrderBy(c => c.wAgentCode).ToList();
-                List<GetRptChipTranDtlResult> _TranDataLstMain = _info.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFDate, pTDate, pSearchType, pLineGrp, pRefNo, _pIsInternal, pLocation, pCustomerRid, pIsSysTran, pIncludeInactiveAccount).OrderBy(c => c.wAgentCode).ToList();
+                List<GetRptChipTranDtlResult> _TranDataLstMain = _info.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFDate, pTDate, pSearchType, pLineGrp, pRefNo, _pIsInternal, pLocation, pCustomerRid, pIsSysTran, pIncludeInactiveAccount, "zh-TW", pShowPJHold, pShowStoreHoldM).OrderBy(c => c.wAgentCode).ToList();
                 if (_TranDataLstMain.Count() > 0) {
                     foreach (GetRptChipTranDtlResult _r in _TranDataLstMain) {
                         _r.wUpUserName = (_r.wRptType == "D" ? _r.wUpUserName : Lang.txtSystem);

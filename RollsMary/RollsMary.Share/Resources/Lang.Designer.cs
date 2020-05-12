@@ -39464,9 +39464,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 只顯示卡錢更M.
         /// </summary>
-        public static string txtIsShowspStoreHoldM {
+        public static string txtIsShowStoreHoldM {
             get {
-                return ResourceManager.GetString("txtIsShowspStoreHoldM", resourceCulture);
+                return ResourceManager.GetString("txtIsShowStoreHoldM", resourceCulture);
             }
         }
         

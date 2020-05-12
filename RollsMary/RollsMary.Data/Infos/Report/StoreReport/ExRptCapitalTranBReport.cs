@@ -64,7 +64,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                         pCompaniesStr = _companiesStr;
                     }
                 }
-                List<GetRptChipCapitalTranByTypeResult> _lstMain = _info.GetChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName, pCustName, "", "CH", 0, pLocation, pLocationGrp, pIsInternal, "", pIsInternalUse, pIsSysTran, pIncludeInactiveAccount);
+                List<GetRptChipCapitalTranByTypeResult> _lstMain = _info.GetChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName, pCustName, "", "CH", 0, pLocation, pLocationGrp, pIsInternal, "", pIsInternalUse, pIsSysTran, pIncludeInactiveAccount, "", pShowPJHold, pShowStoreHoldM);
 
                 if (!__isMacauTime && _lstMain.Count() > 0) {
                     foreach (GetRptChipCapitalTranByTypeResult _rec in _lstMain) {

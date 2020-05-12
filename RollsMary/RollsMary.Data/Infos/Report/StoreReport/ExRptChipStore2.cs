@@ -146,7 +146,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 string _mainCompanyStr = _info.GetRptFnCompaniesStrByCompNoByLang(String.Empty, String.Empty, __compMainNo, pLangCode);
 
                 List<GetRptChipTranSumResult> _lstMain = _info.GetRptChipTranSum(pCompNo, pCageCodeIn, pAgentCodeIn, pFDate, pSearchType, pLineGrp, _pDayIssueInterest, _pIsInternal,
-                    _pSubAgentChecked, _pHaveInterestAcctOnly, pCustomerRid, pLocation, pLocationGrp, Convert.ToChar(pIsShowComp_F), pIncludeInactiveAccount).ToList();
+                    _pSubAgentChecked, _pHaveInterestAcctOnly, pCustomerRid, pLocation, pLocationGrp, Convert.ToChar(pIsShowComp_F), pIncludeInactiveAccount, pShowPJHold, pShowStoreHoldM).ToList();
 
                 foreach (GetRptChipTranSumResult _r in _lstMain) {
                     _r.wType = _r.wType == "I" ? langDict["GrpChip"] :

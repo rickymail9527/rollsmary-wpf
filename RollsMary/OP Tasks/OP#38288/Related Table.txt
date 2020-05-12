@@ -1,4 +1,13 @@
-﻿Table:
+﻿SP:
+[RollsMary].[spq].[GetRptChipTranDtl]
+[RollsMary].[spq].[GetRptChipTranSum]
+[RollsMary].[spq].[GetRptChipCapitalTranByType]
+
+
+
+
+
+Table:
 
 UPDATE dbo.mParam  SET wParamName ='pSearchType={0}&pDayIssueInterest={1}&pVoucherNo={2}&pShowPJHold={3}&pShowStoreHoldM={4}'  WHERE wFunctionCd ='CHIPSTORE2RPT' AND wParamType = 'UC_DEPS_D'
 

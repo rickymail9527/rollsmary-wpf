@@ -10,6 +10,7 @@ CREATE PROCEDURE [spq].[GetRptChipTranDtl]
 	--exec [spq].[GetRptChipTranDtl] 0, '1000010180', '10/28/2014', '06/3/2016', 'B', '', '', 'N', '', 0, 'zh-TW','N','N'
 	--exec [spq].[GetRptChipTranDtl] 0, '1000048718', '01/01/2017', '04/21/2017', 'G', '', '', 'N', '', 0, 'zh-TW','N','N'
 	--2020-02-18 OP#36496 FEATURE 存碼細數表新增內部備註
+	--2020-05-12 OP#38288 [Cage] 存碼報表增加篩選選項
 	@pCompNo		AS INT,
 	@pAgentCodeIn 	AS VARCHAR(14),
 	@pFDate			AS DATETIME,
@@ -22,7 +23,9 @@ CREATE PROCEDURE [spq].[GetRptChipTranDtl]
 	@pCustomerRID   AS INT = 0,
 	@pLang			AS	VARCHAR(5)='zh-TW',
 	@pIsSysTran		VARCHAR(5) = 'N', ----'Y'/'N', N＝顯示非系統操作　Y＝顯示全部
-	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N'
+	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N',
+	@pShowPJHold		AS VARCHAR(1) = 'N',   --'Y'/'N'   'Y' = 只顯示司警凍結
+	@pShowStoreHoldM	AS VARCHAR(1) = 'N'    --'Y'/'N'   'Y' = 只顯示卡錢更M
 )
 AS
 BEGIN
@@ -233,11 +236,11 @@ BEGIN
     ELSE IF (@pIBType = 'M' OR @pIBType = 'Y' OR @pIBType = 'S' OR @pIBType = 'F' OR @pIBType = 'O' OR @pIBType = 'H' OR @pIBType = 'G' ) BEGIN
 		;WITH cteAllCapitalTran AS (
 			SELECT RowID,wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wGrpTotAmt, wType, wRefNo, wRemark,wSysRemark, 
-			wIOURefNo, wUpdBy, wCurrCode , wCustomerRid, wIsInternal, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			wIOURefNo, wUpdBy, wCurrCode , wCustomerRid, wIsInternal, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END,wMIType
 			FROM dbo.eCapitalTran AS ect WITH (nolock)
 			UNION ALL
 			SELECT RowID,wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wGrpTotAmt, wType, wRefNo, wRemark,wSysRemark, 
-			wIOURefNo, wUpdBy, wCurrCode , wCustomerRid, wIsInternal, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			wIOURefNo, wUpdBy, wCurrCode , wCustomerRid, wIsInternal, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END,wMIType
 			FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArchCapitalTran = 'Y'
 		)
 		INSERT INTO 
@@ -264,6 +267,13 @@ BEGIN
 					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn IN (SELECT rAgentCodeIn FROM @exAgentList))
 					AND ct.wIsInternal = (CASE WHEN @pIsInternal = 'Y' THEN ct.wIsInternal ELSE @pIsInternal END)
 					AND (@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran)
+					AND (
+						(@pShowPJHold = 'Y' AND ct.wMIType ='PJ_HOLD' )
+						OR
+						(@pShowStoreHoldM = 'Y' AND ct.wMIType ='STORE_HOLD')
+						OR
+						( @pShowPJHold='N' AND @pShowStoreHoldM = 'N' )
+					)
     END
 	/* -- 計算前額, 每個交易既結餘, 已無需要
 	if @pRefNo = '' begin
@@ -360,17 +370,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sCompanyList') IS NOT NULL
 		DROP TABLE #sCompanyList	  
 END
-
-
-
-
-
-
-
-
-
-
-
 
 
 GO

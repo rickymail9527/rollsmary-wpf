@@ -22,7 +22,7 @@
                 <CheckBox Content="{x:Static lang:Lang.txtIsShowPJHOLD}" IsChecked="{Binding PJHold, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"  IsEnabled="{Binding VisShowPJHold}" />
             </StackPanel>
             <StackPanel x:Name="spStoreHoldM" Orientation="Horizontal" VerticalAlignment="Center" Margin="105,10,0,0" Visibility="{Binding VisShowStoreHoldM}">
-                <CheckBox Content="{x:Static lang:Lang.txtIsShowspStoreHoldM}" IsChecked="{Binding StoreHoldM, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"  IsEnabled="{Binding VisShowStoreHoldM}" />
+                <CheckBox Content="{x:Static lang:Lang.txtIsShowStoreHoldM}" IsChecked="{Binding StoreHoldM, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"  IsEnabled="{Binding VisShowStoreHoldM}" />
             </StackPanel>
         </StackPanel>
     </Grid>
