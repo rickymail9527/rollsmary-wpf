@@ -308,8 +308,13 @@ namespace RollsMary.WebAPI.SC.Service {
                     string _XMLStr_to = Transform.ToXML<SUNAppTransferModel>(pRt.pTransferModel_TO).InnerXml;
                     _pXML_to = XElement.Parse(_XMLStr_to);
 
+                    XElement _pXML_preview = null;
+                    string _XMLStr_preview = Transform.ToXML<SUN_SetTransferCentre_Preview>(pRt.pTransferModel_Preview).InnerXml;
+                    _pXML_to = XElement.Parse(_XMLStr_to);
 
-                    _rtn = _dc.SUN_SetTransferCentre(pRt.pLicense_Key, _pXML_fm, _pXML_to, pRt.pRequestID, ref pErrCode, ref pMsg).ToList();
+
+
+                    _rtn = _dc.SUN_SetTransferCentre(pRt.pLicense_Key, _pXML_fm, _pXML_to, _pXML_preview, pRt.pRequestID, ref pErrCode, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -1428,5 +1433,49 @@ namespace RollsMary.WebAPI.SC.Service {
 
             return _rtn;
         }
+
+        public List<SUN_GetAllowTransferLocationResult> SUN_GetAllowTransferLocation(string pAgentCodeIn, string pCurrCode, ref string pMsg) {
+            List<SUN_GetAllowTransferLocationResult> _rtnList = null;
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString_api)) {
+                    _rtnList = _dc.SUN_GetAllowTransferLocation(pAgentCodeIn, pCurrCode).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUN_GetAllowTransferLocation", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<SUN_GetTransferPreviewResult> SUN_GetTransferPreview(SUN_SetTransferCentreRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SUN_GetTransferPreviewResult> _rtnList = null;
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString)) {
+
+                    XElement _pXML_fm = null;
+                    string _XMLStr_fm = Transform.ToXML<SUNAppTransferModel>(pRt.pTransferModel_FM).InnerXml;
+                    _pXML_fm = XElement.Parse(_XMLStr_fm);
+
+
+                    XElement _pXML_to = null;
+                    string _XMLStr_to = Transform.ToXML<SUNAppTransferModel>(pRt.pTransferModel_TO).InnerXml;
+                    _pXML_to = XElement.Parse(_XMLStr_to);
+
+
+                    _rtnList = _dc.SUN_GetTransferPreview(pRt.pLicense_Key, _pXML_fm, _pXML_to, ref pErrCode, ref pMsg).ToList();
+
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUN_GetAllowTransferLocation", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
     }
 }

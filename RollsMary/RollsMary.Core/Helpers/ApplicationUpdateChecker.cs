@@ -48,11 +48,17 @@ namespace RollsMary.Core {
                 NLog.Logger _log = NLog.LogManager.GetCurrentClassLogger();
 
                 string _updateEndPoint = "";
-                if (SysInfo.mSysTable.Where(s => s.wLocationGrp == "" && s.wItemCode == "UPDATE_ENDPOINT").Count() > 0)
-                    _updateEndPoint = SysInfo.mSysTable.Where(s => s.wLocationGrp == "" && s.wItemCode == "UPDATE_ENDPOINT").FirstOrDefault().wValue;
-                if (SysInfo.mSysTable.Where(s => s.wLocationGrp == pLocationGrp && s.wItemCode == "UPDATE_ENDPOINT").Count() > 0)
-                    _updateEndPoint = SysInfo.mSysTable.Where(s => s.wLocationGrp == pLocationGrp && s.wItemCode == "UPDATE_ENDPOINT").FirstOrDefault().wValue;
-
+                GetUpdateEndPointRp _endPointRp = new GetUpdateEndPointRp();
+                _endPointRp = CoreRepository.GetUpdateEndPoint(new GetUpdateEndPointRt() { pLocationGrp = pLocationGrp });
+                if (_endPointRp != null) {
+                    _updateEndPoint = _endPointRp.wUpdateEndPoint;
+                }
+                if (string.IsNullOrEmpty(_updateEndPoint)) {
+                    if (SysInfo.mSysTable.Where(s => s.wLocationGrp == "" && s.wItemCode == "UPDATE_ENDPOINT").Count() > 0)
+                        _updateEndPoint = SysInfo.mSysTable.Where(s => s.wLocationGrp == "" && s.wItemCode == "UPDATE_ENDPOINT").FirstOrDefault().wValue;
+                    if (SysInfo.mSysTable.Where(s => s.wLocationGrp == pLocationGrp && s.wItemCode == "UPDATE_ENDPOINT").Count() > 0)
+                        _updateEndPoint = SysInfo.mSysTable.Where(s => s.wLocationGrp == pLocationGrp && s.wItemCode == "UPDATE_ENDPOINT").FirstOrDefault().wValue;
+                }
                 if (pIsUpdateMary)
                     _rp = CoreRepository.CheckUpdateAppFile(new CheckUpdateAppFileRt() { wFileInfoDict = _fileDateTimeDict, wFolderName = "RollsMary" }, _updateEndPoint);
                 else

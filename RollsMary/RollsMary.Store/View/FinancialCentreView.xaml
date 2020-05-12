@@ -1621,6 +1621,38 @@
                         </Border>
                         <!--  Row 10 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息 END  -->
                         <!--  Row 10 單號碼 | 存入日期  -->
+                        <!--  司警凍結 | 卡錢凍結  -->
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="0"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_IsInterest, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.global_txtIOUFreeze}" />
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="1"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_IsInterest, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                <StackPanel Orientation="Horizontal">
+                                    <CheckBox
+                                        VerticalAlignment="Center"
+                                        Content="{x:Static lang:Lang.txtPJ_HOLD}"
+                                        IsChecked="{Binding wIsInterest_PJ, Converter={StaticResource CheckBoxValConverter}}"
+                                        Style="{StaticResource CheckBoxTextStyle}" />
+                                    <CheckBox
+                                        VerticalAlignment="Center"
+                                        Content="{x:Static lang:Lang.txtStore_HOLD}"
+                                        IsChecked="{Binding wIsInterest_Store, Converter={StaticResource CheckBoxValConverter}}"
+                                        Style="{StaticResource CheckBoxTextStyle}" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+
+
                         <Border
                             Grid.Row="10"
                             Grid.Column="0"

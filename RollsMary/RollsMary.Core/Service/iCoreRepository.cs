@@ -149,6 +149,12 @@ namespace RollsMary.Core.Service {
 
         GetSMSDisplayTypeListRp GetSMSDisplayTypeList();
 
+        Task<GetCashTransferRefundCountRp> GetCashTransferRefundCountAsync(GetCashTransferRefundCountRt pRt);
+
+        GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt);
+		
+		GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt);
+
         #region sunapps
         string SUNAPPS_GetQRCodeData(string pRt);
         #endregion

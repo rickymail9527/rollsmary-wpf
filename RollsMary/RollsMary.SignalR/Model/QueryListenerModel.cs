@@ -317,6 +317,8 @@ namespace RollsMary.SignalR.Model {
                                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
                                         } else if (__queryName == QueryName.TelebetTranDtl.ToString()) {
                                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetV2Count(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                                        } else if (__queryName == QueryName.CRM_CashTransferRefund) {
+                                            _context.Clients.All.pushUpdateCashTransferRefundCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
                                         } else {
                                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
                                         }

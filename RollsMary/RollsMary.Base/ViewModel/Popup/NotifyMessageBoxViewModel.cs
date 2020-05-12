@@ -51,6 +51,12 @@ namespace RollsMary.Base.ViewModel.Popup {
             //base.Run_CloseCommand(true);
             this.ParentWindow.DialogResult = true;
             this.ParentWindow.Close();
+            //for (int i = Application.Current.Windows.Count - 1; i >= 0; i--) {
+            //    if (Application.Current.Windows[i].Uid == this.ParentWindow.Uid && !string.IsNullOrEmpty(Application.Current.Windows[i].Uid)) {
+            //        Application.Current.Windows[i].Close();
+            //        break;
+            //    }
+            //}
         }
 
         private RelayCommand __LoadedCommand;

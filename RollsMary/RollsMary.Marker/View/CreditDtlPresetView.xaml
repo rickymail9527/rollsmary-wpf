@@ -45,7 +45,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.wCreditCapitalAmt}"  Style="{StaticResource LabelStyle}" />
                                 <TextBox x:Name="numCreditCapitalAmt" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle}" IsEnabled="{Binding IsCreditApplicationAutoFieldsEnabled}">
                                     <TextBox.Text>
-                                        <Binding Mode="TwoWay" Path="CreditTranPresetData.wCreditCapitalAmt" Converter="{StaticResource Amount10kConvertor}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                        <Binding Mode="TwoWay" Path="CreditTranPresetData.wCreditCapitalAmt" StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" Converter="{StaticResource Amount10kConvertor}" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
                                     </TextBox.Text>
                                 </TextBox>
                                 <TextBlock Text="{Binding CreditTranPresetData.wURemark,Mode=OneWay, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTranPresetURemarkOpt.Options}}" VerticalAlignment="Center" TextAlignment="Right" Visibility="Collapsed" />

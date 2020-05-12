@@ -1,20 +1,22 @@
-﻿using System;
-using System.Linq;
-using System.Windows;
-using System.Windows.Forms.Integration;
-using CefSharp;
+﻿using CefSharp;
 using RollsMary.Base.Model;
 using RollsMary.Others.Helper;
 using RollsMary.Others.Service;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Linq;
+using System.Windows;
+using System.Windows.Forms.Integration;
 
 namespace RollsMary.Others.ViewModel {
 
     public class ApprovalCefViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
         private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
+        private string _function_url = "approval";
         private ApprovalFilterModel _filter = new ApprovalFilterModel {
             actionType = "NONE"
         };
@@ -38,12 +40,16 @@ namespace RollsMary.Others.ViewModel {
 
         public WindowsFormsHost MyWindowsFormsHost {
             get {
-                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
+                if (SysInfo.IsDownTimeMode) {
+                    __sunerp_url_item_code = "SUNERP_CLIENT_DOWNTIME_URL";
+                }
+
+                var sysMode = SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     return null;
                 }
                 if (_winFormsBrowser == null) {
-                    _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "approval");
+                    _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + _function_url);
                     _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                     _winFormsBrowser.MenuHandler = new MenuHandler();
                     _winFormsBrowser.DownloadHandler = new DownloadHandler();
@@ -67,15 +73,20 @@ namespace RollsMary.Others.ViewModel {
         }
 
         public override void Preload() {
+            if (ParamIn?.bData != null) {
+                _filter = (ApprovalFilterModel)ParamIn.bData;
+            } else {
+                _filter = new ApprovalFilterModel {
+                    actionType = "NONE"
+                };
+            }
 
-            var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
-            WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "approval");
+            ReloadPage();
+
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
 
-            if (ParamIn?.bData != null) {
-                _filter = (ApprovalFilterModel)ParamIn.bData;
-            }
+
 
 
             //RegisterMessage();
@@ -83,9 +94,21 @@ namespace RollsMary.Others.ViewModel {
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            if (ParamIn?.bData != null) {
-                _filter = (ApprovalFilterModel)ParamIn.bData;
+            if (pFunctionCd == "CREDITDTL" && pRtn?.bData is ApprovalFilterModel) {
+                _filter = (ApprovalFilterModel)pRtn.bData;
+
+                ReloadPage();
             }
+        }
+
+        private void ReloadPage() {
+            var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
+            WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "approval");
+            WinFormsBrowser.FrameLoadEnd += (sender, args) => {
+                if (args.Frame.IsMain) {
+                    _winFormsBrowser.ExecuteScriptAsync($"setApprovalFilterInfo('{SerializeFilterInfo.ToJson(_filter)}')");
+                }
+            };
         }
 
         //Execute js function from React

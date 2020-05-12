@@ -1,5 +1,4 @@
-﻿using RollsMary.Data.Helpers;
-using RollsMary.Data.RequestModels.Core;
+﻿using RollsMary.Data.RequestModels.Core;
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.Core;
 using System.ServiceModel;
@@ -391,6 +390,21 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetSMSDisplayTypeList")]
         GetSMSDisplayTypeListRp GetSMSDisplayTypeList();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferRefundCount")]
+        GetCashTransferRefundCountRp GetCashTransferRefundCount(GetCashTransferRefundCountRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCName")]
+        GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt);
+		
+		[OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUpdateEndPoint")]
+        GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt);
 
         #region SUNAPPS
         [OperationInspectorBehavior]
