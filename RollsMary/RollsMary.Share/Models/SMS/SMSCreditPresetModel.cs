@@ -77,8 +77,12 @@ namespace RollsMary.Share.Models.SMS {
         private string __wDateRangeStr = "";
         public string wDateRangeStr {
             get {
-                string _rtn = "";
-                _rtn = wCreditStartDate.ToString(ConstantString.STR_DATE) + " <wtxtTo> " + wCreditEndDate.ToString(ConstantString.STR_DATE);
+                string _rtn;
+
+                if (wWrittenLang.Equals(LangList.jp_JP.ToString()))
+                    _rtn = wCreditStartDate.ToString(ConstantString.STR_DATE) + " <wtxtFr> " + wCreditEndDate.ToString(ConstantString.STR_DATE) + " <wtxtTo>";
+                else
+                    _rtn = wCreditStartDate.ToString(ConstantString.STR_DATE) + " <wtxtTo> " + wCreditEndDate.ToString(ConstantString.STR_DATE);
                 return _rtn;
             }
             set { __wDateRangeStr = value; }

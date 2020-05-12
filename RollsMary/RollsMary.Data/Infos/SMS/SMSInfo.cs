@@ -3372,16 +3372,16 @@ namespace RollsMary.Data.Infos.SMS {
                                         //    AgentFollowLst = _SMSAgentFollow; // _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID).ToList();
                                         //    TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();
                                         //} else {
-                                            //OP#11497
-                                            if (_MDStaffFollowSMSLst.Contains(pRt.pSMSType.ToString()))
+                                        //OP#11497
+                                        if (_MDStaffFollowSMSLst.Contains(pRt.pSMSType.ToString()))
                                             _SMSAgentFollowTel = _dc.GetSMSAgentFollowTel(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
-                                            else if (pRt.pSMSType.ToString() == SMSTemplateType.SMS_FIRST_ROLL_FOLLOW.ToString())
+                                        else if (pRt.pSMSType.ToString() == SMSTemplateType.SMS_FIRST_ROLL_FOLLOW.ToString())
                                             _SMSAgentFollowTel = _dc.GetSMSAgentFollowTel(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "N").ToList();
-                                            else
+                                        else
                                             _SMSAgentFollowTel = _dc.GetSMSAgentFollowTel(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "", "N").ToList();
 
-                                            AgentFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "AD").ToList();
-                                            TeamFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "GROUP").ToList();
+                                        AgentFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "AD").ToList();
+                                        TeamFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "GROUP").ToList();
                                         //}
 
                                         if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString())) {
@@ -4051,7 +4051,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             //}
                                             //#endregion
 
-                                            AgentFollowLst = _SMSAgentFollowTel.Where(s=>s.wIDType == "AD").ToList();
+                                            AgentFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "AD").ToList();
                                             TeamFollowLst = _SMSAgentFollowTel.Where(s => s.wIDType == "GROUP").ToList();
 
                                             if (_smsTypeToFollowStaff.Contains(pRt.pSMSType.ToString())) {

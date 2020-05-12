@@ -296,8 +296,6 @@ namespace RollsMary.Share.Models.SMS {
                     if (_multiStoreAmountLst.Count > 0) {
                         //_t.wMessage = _t.wMessage.Replace("<tagGrpCommTtlDtl>",getMessageByItemCode("tagGrpCommTtlDtl", _t.wWrittenLang));
                         string _msgStoretttl = "";
-                        string _location = "";
-                        string _locationStr = "";
                         int count = 0;
                         foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
                             if (count > 0)

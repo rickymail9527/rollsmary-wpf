@@ -471,6 +471,7 @@ namespace RollsMary.Share.Global {
             string pNumFormat = ConstantString.STR_AMT_FORMAT;
             _prevtypeName = (prevType == "1" ? "<wtxtCommon>" : prevType == "2" ? "<wtxtSettleAlone>" : FormatAmtString((prev / _base), writtenLang, pNumFormat, 'N'));
             _currtypeName = (currType == "1" ? "<wtxtCommon>" : currType == "2" ? "<wtxtSettleAlone>" : FormatAmtString((curr / _base), writtenLang, pNumFormat, 'N'));
+            string langJP = LangList.jp_JP.ToString(), langKO = LangList.ko_KR.ToString();
             switch (fieldName) {
                 case "wCreditAmtForeign":
                 case "wCreditAmtYellow":
@@ -480,9 +481,13 @@ namespace RollsMary.Share.Global {
                         else _rtn = "--"; // logically should not be here...
                     } else if ((prev == -1 && curr != -1) || (prev == curr && currType == "0" && prevType == "0")) {
                         _rtn = FormatAmtString((curr / _base), writtenLang, ConstantString.STR_AMT_FORMAT, 'Y');
-                    } else
+                    } else if (writtenLang.Equals(langJP) || writtenLang.Equals(langKO)) {
+                        _rtn = (prev == 0 ? _prevtypeName : FormatAmtString((prev / _base), writtenLang, pNumFormat, 'N')) + " <wtxtFr> " +
+                                 (curr == 0 ? _currtypeName : FormatAmtString((curr / _base), writtenLang, pNumFormat, 'N')) + " <wtxtChangeTo>";
+                    } else {
                         _rtn = "<wtxtFr>" + " " + (prev == 0 ? _prevtypeName : FormatAmtString((prev / _base), writtenLang, pNumFormat, 'N')) + " " +
                                "<wtxtChangeTo>" + " " + (curr == 0 ? _currtypeName : FormatAmtString((curr / _base), writtenLang, pNumFormat, 'N'));
+                    }
                     break;
 
                 default: // all other cases
@@ -490,9 +495,13 @@ namespace RollsMary.Share.Global {
                         _rtn = "0";
                     } else if ((prev == -1 && curr != -1) || (prev == curr)) {
                         _rtn = (curr / _base).ToString(pNumFormat);
-                    } else
+                    } else if (writtenLang.Equals(langJP) || writtenLang.Equals(langKO)) {
+                        _rtn = (prev == 0 ? "0" : FormatAmtString((prev / _base), writtenLang, pNumFormat, 'N')) + " <wtxtFr> " +
+                                 (curr == 0 ? "0" : FormatAmtString((curr / _base), writtenLang, pNumFormat, 'N')) + " <wtxtChangeTo>";
+                    } else {
                         _rtn = "<wtxtFr>" + " " + (prev == 0 ? "0" : FormatAmtString((prev / _base), writtenLang, pNumFormat, 'N')) + " " +
                                "<wtxtChangeTo>" + " " + (curr == 0 ? "0" : FormatAmtString((curr / _base), writtenLang, pNumFormat, 'N'));
+                    }
                     break;
             }
             return _rtn;
