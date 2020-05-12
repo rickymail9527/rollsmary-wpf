@@ -78,6 +78,7 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<UcCashTransferViewModel>();
                 SimpleIoc.Default.Register<UcRelatedCashTransferViewModel>();
                 SimpleIoc.Default.Register<ReqBookingManagementViewModel>();
+                SimpleIoc.Default.Register<CashTransferRefundLstViewModel>();
             } else {
                 SimpleIoc.Default.Register<IBookingRepository, BookingRepository>();
                 SimpleIoc.Default.Register<FerryTicketsAllotmentViewModel>();
@@ -139,6 +140,7 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<UcCashTransferViewModel>();
                 SimpleIoc.Default.Register<UcRelatedCashTransferViewModel>();
                 SimpleIoc.Default.Register<ReqBookingManagementViewModel>();
+                SimpleIoc.Default.Register<CashTransferRefundLstViewModel>();
             }
 
         }
@@ -632,6 +634,13 @@ namespace CRM.Booking.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        internal static CashTransferRefundLstViewModel CashTransferRefundLstViewMain(string pKey) {
+            string _key = Func.Get_RealKey<CashTransferRefundLstViewModel>(pKey);
+            CashTransferRefundLstViewModel _vm = ServiceLocator.Current.GetInstance<CashTransferRefundLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         #endregion
 
         internal static ReqBookingManagementViewModel ReqBookingManagement(string pKey) {
@@ -640,6 +649,7 @@ namespace CRM.Booking.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
 
 
         /// <summary>
@@ -703,6 +713,7 @@ namespace CRM.Booking.ViewModel {
             SimpleIoc.Default.Unregister<UcCashTransferViewModel>();
             SimpleIoc.Default.Unregister<UcRelatedCashTransferViewModel>();
             SimpleIoc.Default.Unregister<ReqBookingManagementViewModel>();
+            SimpleIoc.Default.Unregister<CashTransferRefundLstViewModel>();
         }
     }
 }

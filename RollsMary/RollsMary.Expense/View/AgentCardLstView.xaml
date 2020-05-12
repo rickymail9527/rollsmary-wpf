@@ -17,6 +17,8 @@
     <DockPanel>
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
         </DockPanel.Resources>
         <!--會員卡管理-->
         <StackPanel DockPanel.Dock="Top">
@@ -87,20 +89,212 @@
                                                     Header="{x:Static lang:Lang.wCName}" />
                         <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wCardNo}" 
-                                                    Header="{x:Static lang:Lang.wCardCode}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wHolderCName}" 
-                                                    Header="{x:Static lang:Lang.txtHolderCName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDay,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
+                                                    Header="{x:Static lang:Lang.wCardCode}" /> -->
+                        <GridViewColumn Header="{x:Static lang:Lang.wCardCode}" Width="120">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                            Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                            Style="{StaticResource TextStyle_Path}"
+                                            Text="{Binding wShowCardCode}"
+                                            IsEnabled="{Binding IsCardCodeEnabled}"
+                                            HorizontalAlignment="Center"
+                                        >
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command ="{Binding DataContext.showDetailCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="ShowCardCode" />
+                                                        <Binding Source="" />
+                                                        <Binding />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <!--<StackPanel Orientation="Horizontal">
+                                        <TextBlock                                                        
+                                            Margin="5,0,0,0"
+                                            Text="{Binding wCardCode}"
+                                            Visibility="{Binding wIsShowCardCode, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        
+                                    </StackPanel>-->
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wHolderCName}" 
+                                                    Header="{x:Static lang:Lang.txtHolderCName}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtHolderCName}" Width="80">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                            Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                            Style="{StaticResource TextStyle_Path}"
+                                            Text="{Binding wShowHolderCName}"
+                                            IsEnabled="{Binding IsHolderCNameEnabled}"
+                                            HorizontalAlignment="Center"
+                                        >
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command ="{Binding DataContext.showDetailCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="ShowHolderCName" />
+                                                        <Binding Source="" />
+                                                        <Binding />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <!--<StackPanel Orientation="Horizontal">
+                                        <TextBlock                                                        
+                                            Margin="5,0,0,0"
+                                            Text="{Binding wHolderCName}"
+                                            Visibility="{Binding wIsShowHolderCName, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        
+                                    </StackPanel>-->
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wBirthDay,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
                                                     Header="{x:Static lang:Lang.global_txtBirthDay}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtBirthDay}" Width="80">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                            Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                            Style="{StaticResource TextStyle_Path}"
+                                            Text="{Binding wShowBirthDate}"
+                                            IsEnabled="{Binding IsBirthDateEnabled}"
+                                            HorizontalAlignment="Center"
+                                        >
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command ="{Binding DataContext.showDetailCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="ShowBirthDate" />
+                                                        <Binding Source="" />
+                                                        <Binding />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <!--<StackPanel Orientation="Horizontal">
+                                        <TextBlock                                                        
+                                            Margin="5,0,0,0"
+                                            Text="{Binding wBirthDay,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                            Visibility="{Binding wIsShowBirthDate, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        
+                                    </StackPanel>-->
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" 
                                                     Header="{x:Static lang:Lang.global_txtTypeCode}" />
                         <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wIdNo}" 
-                                                    Header="{x:Static lang:Lang.wIDNo}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wTelCountryCode}" 
-                                                    Header="{x:Static lang:Lang.txtCountryCode}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wTelNo}" 
+                                                    Header="{x:Static lang:Lang.wIDNo}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.wIDNo}" Width="120">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                            Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                            Style="{StaticResource TextStyle_Path}"
+                                            Text="{Binding wShowIDNo}"
+                                            IsEnabled="{Binding IsIDNoEnabled}"
+                                            HorizontalAlignment="Center"
+                                        >
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command ="{Binding DataContext.showDetailCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="ShowIDNo" />
+                                                        <Binding Source="" />
+                                                        <Binding />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <!--<StackPanel Orientation="Horizontal">
+                                        <TextBlock                                                        
+                                            Margin="5,0,0,0"
+                                            Text="{Binding wIdNo}"
+                                            Visibility="{Binding wIsShowIDNo, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        
+                                    </StackPanel>-->
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wTelCountryCode}" 
+                                                    Header="{x:Static lang:Lang.txtCountryCode}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtCountryCode}" Width="80">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                            Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                            Style="{StaticResource TextStyle_Path}"
+                                            Text="{Binding wShowCountryCode}"
+                                            IsEnabled="{Binding IsCountryCodeEnabled}"
+                                            HorizontalAlignment="Center"
+                                        >
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command ="{Binding DataContext.showDetailCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="ShowCountryCode" />
+                                                        <Binding Source="" />
+                                                        <Binding />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <!--<StackPanel Orientation="Horizontal">
+                                        <TextBlock                                                        
+                                            Margin="5,0,0,0"
+                                            Text="{Binding wCountryCode}"
+                                            Visibility="{Binding wIsShowCountryCode, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        
+                                    </StackPanel>-->
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wTelNo}" 
                                                     Header="{x:Static lang:Lang.global_txtTelNo}" />-->
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtTelNo}" Width="120">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock 
+                                            Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                            Style="{StaticResource TextStyle_Path}"
+                                            Text="{Binding wShowTelNo}"
+                                            IsEnabled="{Binding IsTelNoEnabled}"
+                                            HorizontalAlignment="Center"
+                                        >
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command ="{Binding DataContext.showDetailCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="ShowTelNo" />
+                                                        <Binding Source="" />
+                                                        <Binding />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <!--<StackPanel Orientation="Horizontal">
+                                        <TextBlock                                                        
+                                            Margin="5,0,0,0"
+                                            Text="{Binding wTelNo}"
+                                            Visibility="{Binding wIsShowTelNo, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        
+                                    </StackPanel>-->
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wCreditAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                     Header="{x:Static lang:Lang.txtCreditAmt}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wTempCreditAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 

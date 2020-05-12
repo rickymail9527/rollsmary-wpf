@@ -435,6 +435,11 @@ namespace RollsMary.Data.Infos {
                     // _rtnArr = ExportRptGamingCommission(pIsReturnStream);
                     break;
 
+                //2020-04-23 Op#31884,J11及J12博彩佣金報表V2      --ok
+                case "RGAMINGCOMMISRPTV2":
+                    _rpt = new ExRptGamingCommissionReortV2(__valCollect);
+                    // _rtnArr = ExRptGamingCommissionReortV2(pIsReturnStream);
+                    break;
                 #endregion
 
                 #region 戶口留檯時間報表(RCUSTSTAYINFORPT)
@@ -1155,7 +1160,11 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAccTypeUpDn(__valCollect);
                     // _rtnArr = ExportRptAccTypeUpDn(pIsReturnStream);
                     break;
-
+                //2019-12-25,OP#35293,尊華會將升級&維持身份報表 
+                case "RACCTYPEWILLUPDNRPT":
+                    _rpt = new ExRptAccTypeWillUpDn(__valCollect);
+                    // _rtnArr = ExportRptAccTypeUpDn(pIsReturnStream);
+                    break;
                 //2019-10-24 OP#34547 查詢-->大額名單報表 ->列印
                 case "RHIGHDEPOSITAGENTLSTRPT":
                     _rpt = new ExRptHighDepositAgent(__valCollect);

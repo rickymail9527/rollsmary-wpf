@@ -5,7 +5,7 @@ namespace RollsMary.Report.Service {
     public interface IReportRepository {
         Task<GenAccessTokenRp> GenAccessToken(string pParam);
 
-        Task<GetExcelExportRp> GetExcelExport(string pToken);
+        Task<GetExcelExportRp> GetExcelExport(string pToken, string pFunctionCd);
         Task<GetActiveRptRp> GetActiveReport(string pToken);
 
         Task<GetParamListRp> GetParamList(string pFunctionCd);

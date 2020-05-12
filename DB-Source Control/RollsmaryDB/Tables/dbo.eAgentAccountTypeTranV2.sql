@@ -60,7 +60,9 @@ CREATE TABLE [dbo].[eAgentAccountTypeTranV2]
 [wRuleYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentAccountTypeTranV2_wRuleYearMth] DEFAULT (''),
 [wLevelUsedLastRollTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentAccountTypeTranV2_wLevelUsedLastRollTranNo] DEFAULT (''),
 [wMemberDateOrg] [datetime2] NULL,
-[wLevelDateOrg] [datetime2] NULL
+[wLevelDateOrg] [datetime2] NULL,
+[wUpdCompNo] [int] NOT NULL CONSTRAINT [DF_eAgentAccountTypeTranV2_wUpdCompNo] DEFAULT ((0)),
+[wUpdCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAgentAccountTypeTranV2_wUpdCageCodeIn] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
 ALTER TABLE [dbo].[eAgentAccountTypeTranV2] ADD CONSTRAINT [PK_eAgentAccountTypeTranV2] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]

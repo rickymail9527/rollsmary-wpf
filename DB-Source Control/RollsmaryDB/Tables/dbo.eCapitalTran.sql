@@ -1,48 +1,49 @@
 CREATE TABLE [dbo].[eCapitalTran]
 (
 [RowID] [bigint] NOT NULL IDENTITY(1, 1),
-[wCompNo] [int] NOT NULL CONSTRAINT [DF__eCapitalT__wComp__17E4190E] DEFAULT ((0)),
-[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wCage__18D83D47] DEFAULT (''),
+[wCompNo] [int] NOT NULL CONSTRAINT [DF__eCapitalT__wComp__22951AFD] DEFAULT ((0)),
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wCage__23893F36] DEFAULT (''),
 [wDate] [date] NOT NULL,
-[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eCapitalT__wCurD__19CC6180] DEFAULT ([dbo].[fnUTC8Now]()),
-[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wShif__1AC085B9] DEFAULT (''),
+[wCurDateTime] [datetime2] NOT NULL CONSTRAINT [DF__eCapitalT__wCurD__31233176] DEFAULT ([dbo].[fnUTC8Now]()),
+[wShift] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wShif__247D636F] DEFAULT (''),
+[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCapitalTran_wCounter] DEFAULT ('1'),
 [wOrgDate] [datetime2] NOT NULL,
-[wTranType] [char] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wTran__1BB4A9F2] DEFAULT (''),
-[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wAgen__1CA8CE2B] DEFAULT (''),
-[wDepositor] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCapitalT__wDepo__1D9CF264] DEFAULT (''),
+[wTranType] [char] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wTran__257187A8] DEFAULT (''),
+[wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wAgen__2665ABE1] DEFAULT (''),
+[wDepositor] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCapitalT__wDepo__2759D01A] DEFAULT (''),
 [wRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wChip__1E91169D] DEFAULT (''),
-[wAmount] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__eCapitalT__wAmou__1F853AD6] DEFAULT ((0)),
-[wAmount_ToNew] [numeric] (18, 6) NULL CONSTRAINT [DF__eCapitalT__wAmou__20795F0F] DEFAULT ((0)),
+[wChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wChip__284DF453] DEFAULT (''),
+[wAmount] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__eCapitalT__wAmou__2942188C] DEFAULT ((0)),
+[wAmount_ToNew] [numeric] (18, 6) NULL CONSTRAINT [DF__eCapitalT__wAmou__2A363CC5] DEFAULT ((0)),
 [wDayIssueInterest] [smallint] NULL,
-[wType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wType__216D8348] DEFAULT (''),
+[wType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wType__2B2A60FE] DEFAULT (''),
 [wSysRemark] [nvarchar] (1500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wRemark] [nvarchar] (1500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCapitalT__wRema__2261A781] DEFAULT (''),
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wStat__2355CBBA] DEFAULT ('O'),
+[wRemark] [nvarchar] (1500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCapitalT__wRema__2C1E8537] DEFAULT (''),
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wStat__2D12A970] DEFAULT ('O'),
 [wLastSettleDate] [date] NULL,
-[wTotSetAmt] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__eCapitalT__wTotS__2449EFF3] DEFAULT ((0)),
-[wGrpTotAmt] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__eCapitalT__wGrpT__253E142C] DEFAULT ((0)),
+[wTotSetAmt] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__eCapitalT__wTotS__2E06CDA9] DEFAULT ((0)),
+[wGrpTotAmt] [numeric] (18, 6) NOT NULL CONSTRAINT [DF__eCapitalT__wGrpT__2EFAF1E2] DEFAULT ((0)),
 [wPeriodCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wPrtPage] [int] NOT NULL CONSTRAINT [DF__eCapitalT__wPrtP__26323865] DEFAULT ((0)),
-[wPrtRow] [int] NOT NULL CONSTRAINT [DF__eCapitalT__wPrtR__27265C9E] DEFAULT ((0)),
+[wPrtPage] [int] NOT NULL CONSTRAINT [DF__eCapitalT__wPrtP__2FEF161B] DEFAULT ((0)),
+[wPrtRow] [int] NOT NULL CONSTRAINT [DF__eCapitalT__wPrtR__30E33A54] DEFAULT ((0)),
 [wLinkRefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wUpdBy] [bigint] NULL,
-[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCapitalT__wUpdD__281A80D7] DEFAULT ([dbo].[fnUTC8Now]()),
-[wIsInternal] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wIsIn__290EA510] DEFAULT ('N'),
-[wIsInterest] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wIsIn__2A02C949] DEFAULT ('N'),
-[wInterestYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wInte__2AF6ED82] DEFAULT (''),
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eCapitalT__wUpdD__321755AF] DEFAULT ([dbo].[fnUTC8Now]()),
+[wIsInternal] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wIsIn__31D75E8D] DEFAULT ('N'),
+[wIsInterest] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wIsIn__32CB82C6] DEFAULT ('N'),
+[wInterestYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eCapitalT__wInte__33BFA6FF] DEFAULT (''),
 [wAuthBy] [bigint] NULL,
 [wCustomerRid] [bigint] NULL,
 [wRate] [numeric] (7, 4) NULL,
-[wIsIncludeCredit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCapitalT__wIsIn__2BEB11BB] DEFAULT ('N'),
+[wIsIncludeCredit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCapitalT__wIsIn__34B3CB38] DEFAULT ('N'),
 [wVoidRid] [bigint] NULL,
-[wIsVoid] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCapitalT__wIsVo__2CDF35F4] DEFAULT ('N'),
+[wIsVoid] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_eCapitalTran_wIsVoid] DEFAULT ('N'),
 [wIOURid] [bigint] NULL,
 [wIOUType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wIOURefNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wFreezeType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wOperateRefNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCapitalT__wOper__2DD35A2D] DEFAULT (''),
+[wOperateRefNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eCapitalT__wOper__369C13AA] DEFAULT (''),
 [wForeignRefNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wForeignTourNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
@@ -59,9 +60,8 @@ CREATE TABLE [dbo].[eCapitalTran]
 [wLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wTelebetRid] [bigint] NULL,
 [wTelebetSessionID] [bigint] NULL,
-[wCounter] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCapitalTran_wCounter] DEFAULT ('1'),
 [wMIType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCapitalTran_wMIType] DEFAULT ('')
-) ON [OLTP_DFG]
+) ON [PRIMARY]
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -95,7 +95,9 @@ BEGIN
 		@wMType			VARCHAR(10),
 		@wIOURefNo		VARCHAR(15),
 		@wLocationGrp	VARCHAR(15),
-        @wLineGrp		NVARCHAR(10)
+        @wLineGrp		NVARCHAR(10),
+		@wShift			CHAR(1),
+		@wIsInterest	CHAR(1)
 
     select * into #Inserted from Inserted 
 
@@ -109,12 +111,12 @@ BEGIN
 
 	declare cuTemp cursor for
 		select RowID, wCompNo, wCageCodeIn, wCounter, wAgentCodeIn, CASE WHEN wTranType = 'CS' THEN 1 ELSE -1 END * wAmount, wTranType, wType, wCurDateTime ,wLinkRefNo, wDate, wIOURid, wIOUType, wIOURefNo,wCurrCode,wFxRate, CASE WHEN wTranType = 'CS' THEN 1 ELSE -1 END * wAmountHKD
-			, isnull(wLineGrp,'')
+			, isnull(wLineGrp,''), wShift, wIsInterest
 			from #Inserted 
 			order by wCurDateTime 
 	open cuTemp
     fetch from cuTemp into @RowId, @wCompNo, @wCageCodeIn, @wCounter, @wAgentCodeIn, @wAmount, @wTranType, @wType, @wCurDateTime,@wLinkRefNo, @wDate, @wIOURid, @wMType, @wIOURefNo,@wCurrCode,@wFxRate,@wAmountHKD
-    ,@wLineGrp
+    ,@wLineGrp,@wShift,@wIsInterest
 	while @@FETCH_STATUS = 0 begin
     
     	-- UPDATE mAgentBal for the current Balance for each Transaction
@@ -257,14 +259,44 @@ BEGIN
 		UPDATE
 			#Inserted
 		SET
-			wTotSetAmt = @wTotSetAmt,
-			wTotSetAmtHKD = @wTotSetAmt * ISNULL(wFxRate,1),
+			--wTotSetAmt = @wTotSetAmt,
+			--wTotSetAmtHKD = @wTotSetAmt * ISNULL(wFxRate,1),
 			wGrpTotAmt = @wGrpTotAmt,
 			wGrpTotAmtHKD = @wGrpTotAmt * ISNULL(wFxRate,1)
 		WHERE
 			RowID = @RowId
+
+		--OP#37985, 存卡和司警凍結存款單的時候需要記錄running bal，為了計算 存款回贈
+		IF @wType = 'H' AND @wIsInterest = 'Y'
+		BEGIN
+			DECLARE @sForIntXML XML,
+					@sForIntErrCode INT,
+					@sForIntErrMsg NVARCHAR(200)
+
+			SET @sForIntXML = (
+				SELECT @wAgentCodeIn AS wAgentCodeIn,
+					   @wCompNo AS wCompNo,
+					   @wCageCodeIn AS wCageCodeIn,
+					   @wCurDateTime AS wCurDateTime,
+					   @wDate AS wDate,
+					   @wShift AS wShift,
+					   @wTranType AS wTranType,
+					   'eCapitalTran' AS wRefTableName,
+					   @RowID AS wRefRID,
+					   IIF(@wTranType = 'CS',@wAmount,@wAmount * (-1)) AS wRefOrgAmt, 
+					   @wCurrCode AS wRefCurrCode
+				FROM #Inserted ct
+				FOR XML RAW('Record'), ROOT('DataSet')
+			);
+
+			EXEC spa.SetProcessChipTranForInt @pXML = @sForIntXML,                 -- xml
+											  @pMainCompNo = @wCompNo,             -- int
+											  @pTestMode = 0,               -- int
+											  @pErrCode = @sForIntErrCode OUTPUT, -- int
+											  @pErrMsg = @sForIntErrMsg OUTPUT    -- nvarchar(200)
+		END
         
-    	FETCH FROM cuTemp INTO @RowId, @wCompNo, @wCageCodeIn, @wCounter, @wAgentCodeIn, @wAmount, @wTranType, @wType, @wCurDateTime,@wLinkRefNo, @wDate, @wIOURid, @wMType, @wIOURefNo,@wCurrCode,@wFxRate,@wAmountHKD, @wLineGrp
+    	FETCH FROM cuTemp INTO @RowId, @wCompNo, @wCageCodeIn, @wCounter, @wAgentCodeIn, @wAmount, @wTranType, @wType, @wCurDateTime,@wLinkRefNo, @wDate, @wIOURid, @wMType, @wIOURefNo,@wCurrCode,@wFxRate,@wAmountHKD, @wLineGrp, @wShift, @wIsInterest
     END
     
    	CLOSE cuTemp
@@ -599,9 +631,9 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[eCapitalTran] ADD CONSTRAINT [PK__eCapital__FFEE74502A1CDB54] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+ALTER TABLE [dbo].[eCapitalTran] ADD CONSTRAINT [PK__eCapital__FFEE74508F7D9571] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
-CREATE CLUSTERED INDEX [IdxC_eCapitalTran_01_wAgentCodeIn] ON [dbo].[eCapitalTran] ([wAgentCodeIn], [wType]) ON [OLTP_DFG]
+CREATE CLUSTERED INDEX [IdxC_eCapitalTran_01_wAgentCodeIn] ON [dbo].[eCapitalTran] ([wAgentCodeIn], [wType]) ON [PRIMARY]
 GO
 CREATE NONCLUSTERED INDEX [IdxNC_eCapitalTran_03] ON [dbo].[eCapitalTran] ([wGuid]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO

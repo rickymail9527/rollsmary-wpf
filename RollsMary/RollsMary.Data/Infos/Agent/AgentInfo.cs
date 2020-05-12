@@ -5312,22 +5312,24 @@ namespace RollsMary.Data.Infos.Agent {
             return _rtnList;
         }
 
-        public List<DataContext.SUNERP.AgentContext.GetBlackListInfoByMatchKeyResult> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.AgentContext.GetBlackListInfoByMatchKeyResult> _rtn = null;
+        public List<DataContext.SUNERP.AgentContext.GetBlackListInfoByMatchKeyV2Result> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetBlackListInfoByMatchKeyV2Result> _rtn = null;
 
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetBlackListInfoByMatchKey(pRt.pCompNo, pRt.pLogType, pRt.pAgentCodeIn, pRt.pCustFromDB, pRt.pCustomerRID, pRt.pCustName, pRt.pCustIDNo, pRt.pCustBirthDate).ToList();
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetBlackListInfoByMatchKeyV2(JsonConvert.SerializeObject(pRt.pCheckLst), pRt.pCompNo, 'Y', ref strOut).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKey", _ex);
+                AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKeyV2", _ex);
                 throw new Exception(_ex.Message);
             }
         }
+
         public List<DataContext.SUNERP.AgentContext.GetDocumentByCategoryTypeResult> GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.AgentContext.GetDocumentByCategoryTypeResult> _rtnList = null;
             try {
@@ -5341,6 +5343,20 @@ namespace RollsMary.Data.Infos.Agent {
                 //AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public string CheckAgentAccAppFormVisibility(CheckAgentAccAppFormVisibilityRt pRt) {
+            string _accAppFormVisibility = "N";
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _accAppFormVisibility = _dc.CheckAgentAccAppFormVisibility(pRt.pAgentCodeIn).FirstOrDefault().wAccAppFormVisibility;
+                }                
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("CheckAgentAccAppFormVisibility", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _accAppFormVisibility;
         }
     }
 }

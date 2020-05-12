@@ -1122,7 +1122,7 @@ namespace RollsMary.BPlay.ViewModel {
                     BPlayTranDtlData.wCurrCode = ((SUNAppQRCodeDtlModel)ParamIn.bData).currencyCode;
                     UcAgentVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
                     UcCustomerVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
-                    BPlayTranDtlData.wCapital = ((SUNAppQRCodeDtlModel)ParamIn.bData).amount * 10000;
+                    BPlayTranDtlData.wCapital = (((SUNAppQRCodeDtlModel)ParamIn.bData).amount ?? 0) * 10000;
 
                 }
 
@@ -1439,7 +1439,7 @@ namespace RollsMary.BPlay.ViewModel {
             }
 
             if (BPlayTranRatioData != null && BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).Any()) {
-                bool _isCanBPlayMaxRatio = CheckCanBPlayMaxRatio(UcCompanyVM.wCompNo, UcCompanyVM.wCageCodeIn, BPlayTranDtlData.wCapitalType, BPlayTranDtlData.wCustType, BPlayTranDtlData.wPlayType, BPlayTranDtlData.wChipCode, BPlayTranDtlData.wCustCurrCode, BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).ToList());
+                bool _isCanBPlayMaxRatio = CheckCanBPlayMaxRatio(UcCompanyVM.wCompNo, UcCompanyVM.wCageCodeIn, BPlayTranDtlData.wCapitalType, BPlayTranDtlData.wCustType, BPlayTranDtlData.wPlayType, BPlayTranDtlData.wChipCode, BPlayTranDtlData.wCustCurrCode, BPlayTranRatioData.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn) && s.wRatio > 0).ToList(), BPlayTranDtlData.wPeriodCodeIn);
                 if (_isCanBPlayMaxRatio == false) {
                     return false;
                 }
@@ -1640,7 +1640,8 @@ namespace RollsMary.BPlay.ViewModel {
                     pCurrCode = BPlayTranDtlData.wCustCurrCode,
                     pPlayType = BPlayTranDtlData.wPlayType,
                     pAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                    pIsSecretPlay = BPlayTranDtlData.wIsSecretPlay
+                    pIsSecretPlay = BPlayTranDtlData.wIsSecretPlay,
+                    pPeriodCodeIn = BPlayTranDtlData.wPeriodCodeIn
                 });
 
 
@@ -1966,7 +1967,7 @@ namespace RollsMary.BPlay.ViewModel {
             }
         }
 
-        private bool CheckCanBPlayMaxRatio(int pCompNo, string pCageCodeIn, string pCapitalType, char? pCustType, string pPlayType, string pChipCode, string pCurrCode, List<GetBPlayTranAgentResult> pAgentRatioList) {
+        private bool CheckCanBPlayMaxRatio(int pCompNo, string pCageCodeIn, string pCapitalType, char? pCustType, string pPlayType, string pChipCode, string pCurrCode, List<GetBPlayTranAgentResult> pAgentRatioList, string pPeriodCodeIn) {
             bool _isCanBPlayMaxRatio = true;
             try {
                 List<CheckCanBPlayMaxRatioModel> _modelList = new List<CheckCanBPlayMaxRatioModel>();
@@ -1980,7 +1981,8 @@ namespace RollsMary.BPlay.ViewModel {
                         ChipCode = pChipCode,
                         CurrCode = pCurrCode,
                         AgentCodeIn = s.wAgentCodeIn,
-                        Ratio = s.wRatio
+                        Ratio = s.wRatio,
+                        PeriodCodeIn = pPeriodCodeIn
                     }));
                 }
                 CheckCanBPlayMaxRatioRt _rt = new CheckCanBPlayMaxRatioRt() { pLst = _modelList.ToArray() };

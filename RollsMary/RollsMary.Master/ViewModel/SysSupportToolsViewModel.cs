@@ -1,6 +1,7 @@
 ﻿using CefSharp;
 using RollsMary.Base.ViewModel;
 using RollsMary.Master.Helpers;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -17,6 +18,8 @@ namespace RollsMary.Master.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<SysSupportToolsViewModel>(TypeKey);
         }
 
+        private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
+        private string __function_url = "SupportTools";
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.SYSSUPPORTTOOLS;
@@ -26,12 +29,16 @@ namespace RollsMary.Master.ViewModel {
 
         public WindowsFormsHost SysSupportToolsWindowsFormsHost {
             get {
-                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == "SUNERP_CLIENT_URL" && w.wType == "SYS").FirstOrDefault();
+                if (SysInfo.IsDownTimeMode) {
+                    __sunerp_url_item_code = "SUNERP_CLIENT_DOWNTIME_URL";
+                }
+
+                var sysMode = SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;
                 }
-                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "SupportTools");
+                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
                 _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                 _winFormsBrowser.MenuHandler = new MenuHandler();
                 return new WindowsFormsHost() { Child = _winFormsBrowser };

@@ -90,6 +90,8 @@ SET NOCOUNT ON
 			((@sIsApprover = 1 OR @sIsReadonly = 1) AND (cp.RecStatus <> 'C' OR cp.AppliedBy IS NOT NULL) AND (@sIsApprover <> 1 OR cp.RecStatus <> 'W'))
 		OR
 			@sIsReviewer = 1
+		OR
+			(cp.RecStatus IN ('M', 'T') AND (@sIsApprover = 1 OR @sIsReadonly = 1))
 	)
 	GROUP BY
 		RecStatus
@@ -115,6 +117,8 @@ SET NOCOUNT ON
 			((@sIsApprover = 1 OR @sIsReadonly = 1) AND (cp.RecStatus <> 'C' OR cp.AppliedBy IS NOT NULL) AND (@sIsApprover <> 1 OR cp.RecStatus <> 'W'))
 		OR
 			@sIsReviewer = 1
+		OR
+			(cp.RecStatus IN ('M', 'T') AND (@sIsApprover = 1 OR @sIsReadonly = 1))
 		)
 	GROUP BY
 		RecStatus

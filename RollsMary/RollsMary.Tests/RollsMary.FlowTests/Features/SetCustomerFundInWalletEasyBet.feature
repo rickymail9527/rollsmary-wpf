@@ -5,14 +5,14 @@
 	
 Background:
 
-	Given get steps from feature Scm of processGrp 'SetCustomerFundInWalletEasyBet'
+	Given [SCM] get steps from feature Scm of processGrp 'SetCustomerFundInWalletEasyBet'
 
 Scenario: Test SetCustomerFundInWalletEasyBet
 
-	Given A new Telebet Customer
+	Given [SCM] A new Telebet Customer
 
-	Then withdrawal from local
+	Then [SCM] withdrawal from local
 
-	Then gunner bets 10000 at player, then client loses all (easy bet)
+	Then [SCM] gunner bets 10000 at player, then client loses all (easy bet)
 
-	Then customer cashout and leave
+	Then [SCM] customer cashout and leave

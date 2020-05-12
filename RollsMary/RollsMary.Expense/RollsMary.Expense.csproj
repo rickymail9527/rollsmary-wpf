@@ -71,6 +71,7 @@
     <Compile Include="Model\BTMVisaCardModel.cs" />
     <Compile Include="Model\AgentCardTranModel.cs" />
     <Compile Include="Model\AgentCardModel.cs" />
+    <Compile Include="Model\Extend\GetAgentCardResult.cs" />
     <Compile Include="Model\Messages\EditExpTranCardMessage.cs" />
     <Compile Include="Model\Messages\EditExpTranMessage.cs" />
     <Compile Include="Model\Messages\ExpTranOtherMessage.cs" />
