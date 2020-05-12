@@ -17,6 +17,10 @@ BEGIN
 		@sPageSize		    INT = @pPageSize,
 		@sPageNum 		    INT = @pPageNum;
 
+	IF @sPageNum=0
+		SET @sPageNum=1
+	IF @sPageSize=0
+		SET @sPageSize=99999
 	  /*
 	
 		DECLARE @sResult TABLE (
@@ -45,8 +49,8 @@ BEGIN
 	--*/
     CREATE TABLE #sPreferenceCombineName(
 	    RowID BIGINT,
-		CName NVARCHAR(2000),
-		EName VARCHAR(2000)
+		CName NVARCHAR(500),
+		EName VARCHAR(500)
 	)
 
 	;WITH cteCombineName AS (
@@ -118,7 +122,25 @@ BEGIN
 	  FROM dbo.PreferenceSceneDtl AS psd 
 	  GROUP BY psd.PreferenceSettingRID
 	)
-	 SELECT rtn.*,(SELECT TotalCount FROM cteResultCount) AS TotalCount,ISNULL(pfs.PreferenceSceneCount,0) AS PreferenceSceneCount 
+	 SELECT 
+	 rtn.RowID,
+	 rtn.PreferenceCd,
+	 rtn.ParentCd,
+	 rtn.PreferenceLevel,
+	 rtn.CName,
+	 rtn.EName,
+	 rtn.SeqNo,
+	 rtn.RecStatus,
+	 rtn.CrtTimestamp,
+	 rtn.UpdDT,
+	 rtn.CrtBy,
+	 rtn.UpdBy,
+	 rtn.PreferenceType,
+	 rtn.UpdCName,
+	 rtn.CrtCName,
+	 rtn.IsOption,
+	 (SELECT TotalCount FROM cteResultCount) AS TotalCount,
+	 ISNULL(pfs.PreferenceSceneCount,0) AS PreferenceSceneCount 
 	 FROM cteResult rtn
 	 left JOIN ctePreferenceSceneCount pfs
 	 ON rtn.RowID = pfs.PreferenceSettingRID

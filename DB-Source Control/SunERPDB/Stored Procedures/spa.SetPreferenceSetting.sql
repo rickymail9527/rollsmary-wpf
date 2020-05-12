@@ -213,6 +213,7 @@ BEGIN
 					    CName = tmp.CName,
 					    EName = tmp.EName,
 					    SeqNo = tmp.SeqNo,
+						IsOption = tmp.IsOption,
 					    RecStatus = tmp.RecStatus,
 					    UpdDT = @sUpdDt,
 					    UpdBy = tmp.UpdBy
