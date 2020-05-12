@@ -33821,4 +33821,7 @@
   <data name="txtMarkerCheckIn" xml:space="preserve">
     <value>簽碼</value>
   </data>
+  <data name="txtMinAmt_tenk" xml:space="preserve">
+    <value>最低金額(萬)</value>
+  </data>
 </root>

@@ -44412,6 +44412,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 最低金額(萬).
+        /// </summary>
+        public static string txtMinAmt_tenk {
+            get {
+                return ResourceManager.GetString("txtMinAmt_tenk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本金下限(萬).
         /// </summary>
         public static string txtMinCapital {

@@ -164,10 +164,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wMinAmtDisplay}" Header="{x:Static lang:Lang.txtMinAmt}"  />
-                                
-                                
-
+                                <GridViewColumn DisplayMemberBinding="{Binding wMinAmtDisplay}" Header="{x:Static lang:Lang.txtMinAmt_tenk}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" Header="{x:Static lang:Lang.txtTableFollower}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wTableStatus}" 
