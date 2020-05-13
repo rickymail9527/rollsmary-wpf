@@ -359,21 +359,23 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     } else if (_rp.sys_function == "SET_AGENT_AUTH") {
                         SetAgentAuth_Data _saad = new SetAgentAuth_Data();
                         _saad = _rp.SetAgentAuth_Data.FirstOrDefault();
-                        if (string.IsNullOrEmpty(_saad.pAuthIdentity)) {
-                            _rtn.wMsgNo = 999;
-                            _rtn.wSuccess = false;
-                            _rtn.wMsg += "AuthIdentity cannot be null.";
-                            _isValid = false;
-                        } else if (_saad.Lst == null) {
+                        //if (string.IsNullOrEmpty(_saad.pAuthIdentity)) {
+                        //    _rtn.wMsgNo = 999;
+                        //    _rtn.wSuccess = false;
+                        //    _rtn.wMsg += "AuthIdentity cannot be null.";
+                        //    _isValid = false;
+                        //} else 
+                        if (_saad.Lst == null) {
                             _rtn.wMsgNo = 999;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "AgentAuthAceessRight List cannot be null.";
                             _isValid = false;
                         } else if (_saad.pSex == '\0') {
-                            _rtn.wMsgNo = 999;
-                            _rtn.wSuccess = false;
-                            _rtn.wMsg += "Sex cannot be null.";
-                            _isValid = false;
+                            _saad.pSex = char.MinValue;
+                            //_rtn.wMsgNo = 999;
+                            //_rtn.wSuccess = false;
+                            //_rtn.wMsg += "Sex cannot be null.";
+                            //_isValid = false;
                         }
                     }
                 }
