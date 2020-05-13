@@ -200,7 +200,9 @@ BEGIN
 					INNER JOIN dbo.PreferenceSetting ps ON dssps.PreferenceCd = ps.PreferenceCd AND dssps.ParentCd = ps.ParentCd
 					WHERE RowNum = @sLoopStart
 
-					UPDATE ps SET ps.PreferenceCd = ps.ParentCd+'_'+CAST(ps.RowID as varchar(max))
+					
+					UPDATE ps SET 
+					ps.PreferenceCd = (CASE WHEN ps.ParentCd <>'0' THEN ps.ParentCd+'_'+CAST(ps.RowID as varchar(max)) ELSE CAST(ps.RowID as varchar(max)) END)
 					FROM #sDataSet_SetPreferenceSetting dssps
 					INNER JOIN dbo.PreferenceSetting ps ON dssps.RowID = ps.RowID
 					WHERE RowNum = @sLoopStart
