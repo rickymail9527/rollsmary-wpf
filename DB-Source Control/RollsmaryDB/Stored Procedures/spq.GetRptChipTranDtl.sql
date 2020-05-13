@@ -11,6 +11,7 @@ CREATE PROCEDURE [spq].[GetRptChipTranDtl]
 	--exec [spq].[GetRptChipTranDtl] 0, '1000048718', '01/01/2017', '04/21/2017', 'G', '', '', 'N', '', 0, 'zh-TW','N','N'
 	--2020-02-18 OP#36496 FEATURE 存碼細數表新增內部備註
 	--2020-05-12 OP#38288 [Cage] 存碼報表增加篩選選項
+	--2020-05-12 14:42 OP#38394,HIDE前外團櫃數報表記錄
 	@pCompNo		AS INT,
 	@pAgentCodeIn 	AS VARCHAR(14),
 	@pFDate			AS DATETIME,
@@ -31,6 +32,7 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
+	--2020-05-13_10:09:22 加上UAT &  Live差異，未Sync回Local的部分(Original UAT Updated by ACS\carey.chan 2020-04-06 16:09)
 	--IF ISNULL(@pIsSysTran,'') =''
 	--BEGIN
 		SET @pIsSysTran='Y';
@@ -95,7 +97,8 @@ BEGIN
 
 	
 	-- For dbml
-/*	DECLARE @taChipTran TABLE
+/*	
+	DECLARE @taChipTran TABLE
     (
     	wRowId				BIGINT IDENTITY (1, 1) NOT NULL,
 		wRptType			NVARCHAR(1) NOT NULL,
@@ -160,10 +163,12 @@ BEGIN
 		;WITH cteAllChipTran AS (
 			SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wCashChip, wNNChip, wGrpTotAmt_Cash, wType,
 			wRefNo, wUpdBy, wRemark, wSysRemark, wCustomerRid, wIsInternal, wCurrCode, ect.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			, wPeriodCodeIn
 			FROM dbo.eChipTran AS ect WITH (nolock)
 			UNION ALL
 			SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wCashChip, wNNChip, wGrpTotAmt_Cash, wType,
 			wRefNo, wUpdBy, wRemark, wSysRemark, wCustomerRid, wIsInternal, wCurrCode, vct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			, wPeriodCodeIn
 			FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArchChipTran = 'Y'
 		)
 		INSERT INTO 
@@ -184,6 +189,7 @@ BEGIN
 						AND ct.wCompNo = mclg.wCompNo
 						AND ct.wCageCodeIn = mclg.wCageCodeIn
 						AND mclg.wLineGrp != ''
+						INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 					--AND a.wType IN ('AGENT','STORE','STOREC')
 					AND	ct.wCurDateTime between @pFDate and @pTDate
@@ -196,17 +202,21 @@ BEGIN
 					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn in (SELECT rAgentCodeIn FROM @exAgentList))
 					AND ct.wIsInternal = (case when @pIsInternal = 'Y' then ct.wIsInternal else @pIsInternal end)
 					AND mclg.RowID IS NULL
-
+					AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+					AND NOT ((ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+					AND NOT ((ISNULL(a.wLineGrp,'') = 'F' OR ISNULL(a.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 	END
 	ELSE IF (@pIBType = 'TB') BEGIN
 		;WITH cteAllCustomerChipTran AS
 		(
 			SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCurDateTime, wTranType, wCashChip, wNNChip, wGrpTotAmt_Cash,
 			wType, wRefNo, wUpdBy, wRemark, NULL AS wSysRemark, wCustomerRid, wIsInternal, wCurrCode , ecct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', ecct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ecct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			, wPeriodCodeIn
 			FROM dbo.eCustomerChipTran AS ecct
 			UNION
 			SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCurDateTime, wTranType, wCashChip, wNNChip, wGrpTotAmt_Cash,
 			wType, wRefNo, wUpdBy, wRemark, NULL AS  wSysRemark, wCustomerRid, wIsInternal, wCurrCode, vcct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', vcct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vcct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			, wPeriodCodeIn
 			FROM arch.vwCustomerChipTran AS vcct WHERE @sUseArchCustomerChipTran = 'Y'
 		)
 		INSERT INTO 
@@ -220,6 +230,7 @@ BEGIN
 				FROM cteAllCustomerChipTran ct 
 						inner join mAgent a on ct.wAgentCodeIn = a.wAgentCodeIn
 						LEFT JOIN mCustomer mc on ct.wCustomerRid=mc.RowID
+						INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 					--AND a.wType IN ('AGENT','STORE','STOREC')
 					AND	ct.wCurDateTime between @pFDate and @pTDate
@@ -232,15 +243,20 @@ BEGIN
 					AND (@pRefNo = '' OR ct.wRefNo = @pRefNo)
 					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn in (SELECT rAgentCodeIn FROM @exAgentList))
 					AND ct.wIsInternal = (case when @pIsInternal = 'Y' then ct.wIsInternal else @pIsInternal end)
+					AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+					AND NOT ((ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+					AND NOT ((ISNULL(a.wLineGrp,'') = 'F' OR ISNULL(a.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 	END
     ELSE IF (@pIBType = 'M' OR @pIBType = 'Y' OR @pIBType = 'S' OR @pIBType = 'F' OR @pIBType = 'O' OR @pIBType = 'H' OR @pIBType = 'G' ) BEGIN
 		;WITH cteAllCapitalTran AS (
 			SELECT RowID,wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wGrpTotAmt, wType, wRefNo, wRemark,wSysRemark, 
 			wIOURefNo, wUpdBy, wCurrCode , wCustomerRid, wIsInternal, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END,wMIType
+		    , wPeriodCodeIn
 			FROM dbo.eCapitalTran AS ect WITH (nolock)
 			UNION ALL
 			SELECT RowID,wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wGrpTotAmt, wType, wRefNo, wRemark,wSysRemark, 
 			wIOURefNo, wUpdBy, wCurrCode , wCustomerRid, wIsInternal, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END,wMIType
+			, wPeriodCodeIn
 			FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArchCapitalTran = 'Y'
 		)
 		INSERT INTO 
@@ -255,6 +271,7 @@ BEGIN
 				FROM cteAllCapitalTran ct 
 						INNER JOIN mAgent a ON ct.wAgentCodeIn = a.wAgentCodeIn
 						LEFT JOIN mCustomer mc ON ct.wCustomerRid=mc.RowID
+						INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				WHERE (@pCompNo = 0 OR ct.wCompNo = @pCompNo)
 					--AND a.wType IN ('AGENT','STORE','STOREC')
 					AND	ct.wCurDateTime BETWEEN @pFDate AND @pTDate
@@ -267,6 +284,9 @@ BEGIN
 					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn IN (SELECT rAgentCodeIn FROM @exAgentList))
 					AND ct.wIsInternal = (CASE WHEN @pIsInternal = 'Y' THEN ct.wIsInternal ELSE @pIsInternal END)
 					AND (@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran)
+					AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+					AND NOT ((ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+					AND NOT ((ISNULL(a.wLineGrp,'') = 'F' OR ISNULL(a.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 					AND (
 						(@pShowPJHold = 'Y' AND ct.wMIType ='PJ_HOLD' )
 						OR
@@ -370,6 +390,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sCompanyList') IS NOT NULL
 		DROP TABLE #sCompanyList	  
 END
-
 
 GO
