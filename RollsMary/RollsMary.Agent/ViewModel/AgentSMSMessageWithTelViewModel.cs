@@ -128,7 +128,7 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             foreach (var item in UcTelInputVM.InputDataList) {
-                if ((item.wDialCode == "852" && item.wTel.Length != 8) || (item.wDialCode == "86" && (item.wTel.Length != 7 || item.wTel.Length != 8 || item.wTel.Length != 11))) {
+                if ((item.wDialCode == "852" && item.wTel.Length != 8) || (item.wDialCode == "86" && (item.wTel.Length != 7 && item.wTel.Length != 8 && item.wTel.Length != 11))) {
                     ShowMessage(DialogType.Error, Lang.msg_IncorrectLengthofTelNo);
                     return false;
                 }
