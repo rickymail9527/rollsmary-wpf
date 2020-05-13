@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 /*
 	借貸提存表(營運/海外)
 */
@@ -10,6 +9,7 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarkerTran]
 (
 	/*
 		版面: 借貸提存表(營運/海外)
+		2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
 		declare @sCompNoXML xml
 		set @sCompNoXML=convert(xml,N'<DataSet><Record wCompNo="10"/><Record wCompNo="10"/><Record wCompNo="62"/><Record wCompNo="18"/><Record wCompNo="61"/><Record wCompNo="70"/></DataSet>')
 		declare @sCageXML xml
@@ -255,11 +255,11 @@ BEGIN
     -------------------------------------------------------------------------------
 	;WITH cteAllSpecialIOUTran AS (
 		SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wLoanDateTime, wCheckOutDateTime, wTranType, wRefNo,
-		wSite, wFxRate, wAmountHKD, wType
+		wSite, wFxRate, wAmountHKD, wType, wPeriodCodeIn
 		FROM dbo.eSpecialIOUTran AS esit
 		UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wLoanDateTime, wCheckOutDateTime, wTranType, wRefNo,
-		wSite, wFxRate, wAmountHKD, wType
+		wSite, wFxRate, wAmountHKD, wType, wPeriodCodeIn
 		FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran  = 'Y'
 	)
 	Insert into #taResult (wRptType, wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate,wLoanDate,wCheckOutDate, wORefNo, wRRefNo , 
@@ -285,6 +285,7 @@ BEGIN
 			Left Join @exAgentList at on at.rAgentCodeIn = iou.wAgentCodeIn
 			--LEFT JOIN @sCageList scl ON scl.wCageCodeIn = iou.wCageCodeIn
 			INNER JOIN @sCageList scl ON scl.wCageCodeIn = iou.wCageCodeIn
+			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 		where 
 		--(@pCompNo = '' or (@pCompNo != '' And c.wCompNo is not null))
 		--AND		(@pCageCodeIn = '' OR (@pCageCodeIn != '' AND scl.wCageCodeIn IS NOT NULL))
@@ -294,6 +295,9 @@ BEGIN
 		and		((@pLineGrp = '' and at.rAgentCodeIn is null) or ag.wLineGrp = @pLineGrp 
 					OR ag.wViewGrp = @pLineGrp   --20170505  R#30577 加上wLineGrp處理
 				)
+		AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+		AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+		AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 		--and		iou.wType=@pType
 		and     ((@pType = 'F' and lk.wType IN ('IOUSITE','F_GAMESITE') and lk.wActive='Y' and iou.wType='F') or (@pType in ('Y','C') and iou.wType = @pType and isNull(iou.wSite,'') = ''))
 		and		(iou.wTranType In ('IO','CIO','IR','CIR') or  
@@ -305,11 +309,11 @@ BEGIN
 	IF @pRefNo = '' BEGIN
 		with cteAllSpecialIOUTran AS (
 				SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wLoanDateTime, wCheckOutDateTime, wTranType, wRefNo,
-				wSite, wFxRate, wAmountHKD, wType
+				wSite, wFxRate, wAmountHKD, wType, wPeriodCodeIn
 				FROM dbo.eSpecialIOUTran AS esit
 				UNION ALL
 				SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wLoanDateTime, wCheckOutDateTime, wTranType, wRefNo,
-				wSite, wFxRate, wAmountHKD, wType
+				wSite, wFxRate, wAmountHKD, wType, wPeriodCodeIn
 				FROM arch.vwSpecialIOUTran AS vsit
 			)
 			,SumIOU as (
@@ -324,6 +328,7 @@ BEGIN
 				inner join mAgent ag2 on ag2.wAgentCodeIn = v.wLvlAgentCodeIn and ag2.wType = 'Agent'
 				inner join @taCompList c on c.wCompNo = IOU.wCompNo
 				inner join @sCageList ca on ca.wCageCodeIn = iou.wCageCodeIn
+				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 			where 
 			--		(@pCompNo = '' or iou.wCompNo in (select wCompNo from @taCompList))
 			--AND		(@pCageCodeIn = '' OR (@pCageCodeIn != '' AND iou.wCageCodeIn IS NOT NULL))
@@ -334,6 +339,9 @@ BEGIN
 			--and		(@pType in ('Y','C')  and iou.wType=@pType)
 			and     ((@pType = 'F' and lk.wType IN ('IOUSITE','F_GAMESITE') and lk.wActive='Y' and iou.wType='F') or (@pType in ('Y','C') and iou.wType = @pType and isNull(iou.wSite,'') = ''))
 			AND    (iou.wCheckOutDateTime IS NOT NULL OR @pIncludeNonSettle = 'Y')
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 			group by iou.wAgentCodeIn )
 		----
 		Insert into #taResult (wRptType, wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate,wLoanDate,wCheckOutDate, wOAmt, wRAmt)

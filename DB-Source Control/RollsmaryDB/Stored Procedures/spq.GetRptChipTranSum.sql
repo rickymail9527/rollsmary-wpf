@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 /*
 	存碼現況總數表
 */
@@ -17,8 +16,9 @@ CREATE PROCEDURE [spq].[GetRptChipTranSum]
 		exec [spq].[GetRptChipTranSum] 10, '1000000001', '', '12/12/2013', 'M', '', '', 'N', 'N', 'N', 0, 'macau', 'mac01', 'N', 'N'
 		exec [spq].[GetRptChipTranSum] 10, '1000000001', '', '2014-01-13', 'F', '', '', 'N', 'Y', 'N', 0, 'macau', 'mac01', 'N', 'N'
 		exec [spq].[GetRptChipTranSum] 0, '', '1000010180', '09/01/2014', 'B', '', '', 'N', 'N', 'N', 0, 'macau', 'mac01', 'N', 'N'
-		
-		2020-05-12 OP#38288 [Cage] 存碼報表增加篩選選項
+
+		2020-05-13 10:00 OP#38394,HIDE前外團櫃數報表記錄
+		2020-05-13 10:06 OP#38288 [Cage] 存碼報表增加篩選選項
 	*/
 	@pCompNo				AS INT,
 	@pCageCodeIn			AS VARCHAR(14),
@@ -142,10 +142,10 @@ BEGIN
 	IF @pIBType = 'I' begin
 		----- 存單
 	     ;WITH cteAllChipTran AS (
-	          SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
+	          SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode, wPeriodCodeIn 
 	          FROM dbo.eChipTran AS ect WITH (NOLOCK)
 	          UNION ALL
-	          SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
+	          SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode, wPeriodCodeIn 
 	          FROM arch.vwChipTran AS vct WITH (NOLOCK)
 	     ), ChipSum AS (
 			SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, 
@@ -154,11 +154,16 @@ BEGIN
 				CAST(0  AS DECIMAL)  AS wRate, GETDATE() AS wSaveDate, CAST (0 AS SMALLINT) AS wDayIssueInterest, '' AS wRemark, '' AS wRefNo, '' AS wIOURefNo,
 				wCurrCode
 			FROM cteAllChipTran ct
+			LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 			WHERE (@pCompNo = 0 OR ct.wCompNo = @pCompNo)
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
 				-- and ct.wTranType = 'CS'
 				AND	ct.wType = @pIBType
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 			GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,wCurrCode
 		)
 		SELECT cs.wCompNo, cs.wCageCodeIn, cs.wAgentCodeIn, @pIBType AS wType, CONVERT(DECIMAL(18,6), (cs.wTranAmt- cs.wSettleTranAmt)) AS wTranAmt,
@@ -186,10 +191,10 @@ BEGIN
 		BEGIN
 
 			WITH cteAllChipTran AS (
-				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
+				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode, wPeriodCodeIn  
 				  FROM dbo.eChipTran AS ect WITH (nolock)
 				  UNION ALL
-				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
+				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode, wPeriodCodeIn 
 				  FROM arch.vwChipTran AS vct WITH (nolock)
 			 ), ChipSum as (
 				select ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -197,10 +202,15 @@ BEGIN
 						isnull(ct.wCashChip + ct.wNNChip, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate,getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
 						'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
 				FROM cteAllChipTran ct
+				LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 					AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 					AND	ct.wCurDateTime <= @pTDate
 					AND	ct.wType = @pIBType
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 				GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,wCurrCode
 			), ChipDtl AS (
 			SELECT cs.wCompNo, cs.wCageCodeIn, cs.wAgentCodeIn, @pIBType as wType, convert(decimal(18,6), cs.wTranAmt) as wTranAmt,
@@ -260,10 +270,10 @@ BEGIN
 		BEGIN
 
 			WITH cteAllChipTran AS (
-				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
+				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode, wPeriodCodeIn 
 				  FROM dbo.eChipTran AS ect WITH (nolock)
 				  UNION ALL
-				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
+				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode, wPeriodCodeIn 
 				  FROM arch.vwChipTran AS vct WITH (nolock)
 			 ), ChipSum as (
 				select ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -271,10 +281,15 @@ BEGIN
 						isnull(ct.wCashChip + ct.wNNChip, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate,getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
 						'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
 				FROM cteAllChipTran ct
+				LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 					AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 					AND	ct.wCurDateTime <= @pTDate
 					AND	ct.wType = @pIBType
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 				GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,wCurrCode
 			), ChipDtl AS (
 			SELECT cs.wCompNo, cs.wCageCodeIn, cs.wAgentCodeIn, @pIBType as wType, convert(decimal(18,6), cs.wTranAmt) as wTranAmt,
@@ -371,21 +386,26 @@ BEGIN
 		----- 月息存單
 		;WITH cteAllCapitalTran AS (
 	          SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-	          wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+	          wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 	          FROM dbo.eCapitalTran AS ect WITH (NOLOCK)
 	          UNION ALL
 	          SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-	          wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+	          wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 	          FROM arch.vwCapitalTran AS vct WITH (NOLOCK)
 	     ), ChipSettle AS (
 			SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wRefNo, '' AS wIOURefNo, ISNULL(SUM(ct.wAmount),0) AS wSettleTranAmt,wCurrCode
 			FROM cteAllCapitalTran ct
+			LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 			WHERE (@pCompNo = 0 OR ct.wCompNo = @pCompNo)				
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
 				AND ct.wTranType = 'CR'
 				AND	ct.wType = @pIBType
 				AND (@pDayIssueInterest=' ' OR ct.wDayIssueInterest=@pDayIssueInterest)
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 			GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wRefNo,wCurrCode
 		)
 		,ChipSum AS (
@@ -440,11 +460,11 @@ BEGIN
 
 			;WITH cteAllCapitalTran AS (
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 			     FROM dbo.eCapitalTran AS ect WITH (NOLOCK)
 			     UNION ALL
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 			     FROM arch.vwCapitalTran AS vct WITH (NOLOCK)
 			), cteAllIOUTran AS (
 				SELECT wRefNo, wTranType, wAgentCodeIn FROM dbo.eIOUTran AS eit
@@ -454,10 +474,15 @@ BEGIN
 			ChipSumCS AS (
 				SELECT ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo, ct.wCurrCode, CONVERT(varchar(10),MIN(ct.wCurDateTime),120)  AS wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM cteAllCapitalTran ct
+				LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				WHERE 
 					ct.wCurDateTime <= @pTDate
 					AND	ct.wType = 'F'
 					AND ct.wTranType = 'CS'
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 				GROUP BY ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo,ct.wCurrCode
 			),ChipSum AS (
 				SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -550,11 +575,11 @@ BEGIN
 
 			;WITH cteAllCapitalTran AS (
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 			     FROM dbo.eCapitalTran AS ect WITH (NOLOCK)
 			     UNION ALL
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 			     FROM arch.vwCapitalTran AS vct WITH (NOLOCK)
 			), cteAllIOUTran AS (
 				SELECT wRefNo, wTranType, wCompNo, wCageCodeIn, wAgentCodeIn FROM dbo.eIOUTran AS eit
@@ -564,10 +589,15 @@ BEGIN
 			ChipSumCS AS (
 				SELECT ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo, ct.wCurrCode,CONVERT(varchar(10),MIN(ct.wCurDateTime),120)  AS wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM cteAllCapitalTran ct
+				LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				WHERE 
 					ct.wCurDateTime <= @pTDate
 					AND	ct.wType = 'F'
 					AND ct.wTranType = 'CS'
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 				GROUP BY ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo,ct.wCurrCode
 			),ChipSum AS (
 				SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -671,11 +701,11 @@ BEGIN
 
 			;WITH cteAllCapitalTran AS (
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 			     FROM dbo.eCapitalTran AS ect WITH (NOLOCK)
 			     UNION ALL
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 			     FROM arch.vwCapitalTran AS vct WITH (NOLOCK)
 			), cteAllIOUTran AS (
 				SELECT wRefNo, wTranType, wAgentCodeIn FROM dbo.eSpecialIOUTran AS eit WHERE eit.wType = CASE WHEN @pIBType = 'FY' THEN 'Y' ELSE 'F' END 
@@ -685,10 +715,15 @@ BEGIN
 			ChipSumCS AS (
 				SELECT ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo, ct.wCurrCode, CONVERT(varchar(10),MIN(ct.wCurDateTime),120)  AS wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM cteAllCapitalTran ct
+				LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				WHERE 
 					ct.wCurDateTime <= @pTDate
 					AND	ct.wType = 'F'
 					AND ct.wTranType = 'CS'
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 				GROUP BY ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo,ct.wCurrCode
 			),ChipSum AS (
 				SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -781,11 +816,11 @@ BEGIN
 
 			;WITH cteAllCapitalTran AS (
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 			     FROM dbo.eCapitalTran AS ect WITH (NOLOCK)
 			     UNION ALL
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 			     FROM arch.vwCapitalTran AS vct WITH (NOLOCK)
 			), cteAllIOUTran AS (
 				SELECT wRefNo, wTranType, wCompNo, wCageCodeIn, wAgentCodeIn FROM dbo.eSpecialIOUTran AS eit WHERE eit.wType = CASE WHEN @pIBType = 'FY' THEN 'Y' ELSE 'F' END
@@ -795,10 +830,15 @@ BEGIN
 			ChipSumCS AS (
 				SELECT ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo, ct.wCurrCode,CONVERT(varchar(10),MIN(ct.wCurDateTime),120)  AS wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM cteAllCapitalTran ct
+				LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				WHERE 
 					ct.wCurDateTime <= @pTDate
 					AND	ct.wType = 'F'
 					AND ct.wTranType = 'CS'
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 				GROUP BY ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo,ct.wCurrCode
 			),ChipSum AS (
 				SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -891,11 +931,11 @@ BEGIN
 		----- 營運卡卡 O,
 			with cteAllCapitalTran AS (
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType,wMIType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn,wMIType
 			     FROM dbo.eCapitalTran AS ect WITH (nolock)
 			     UNION ALL
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType,wMIType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn,wMIType
 			     FROM arch.vwCapitalTran AS vct WITH (nolock)
 			), ChipSum as (
 			select ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -903,16 +943,21 @@ BEGIN
 					isnull(ct.wAmount, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate, getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
 					'' as wRemark,'' as wRefNo, ct.wIOUType, ct.wIOURefNo ,wCurrCode
 			FROM cteAllCapitalTran ct
+			LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 			WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
 				AND	ct.wType = @pIBType
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 			    AND (
-						(@pShowPJHold = 'Y' AND ct.wMIType ='PJ_HOLD' )
+						(@pShowPJHold = 'Y' AND ct.wMIType = 'PJ_HOLD' )
 						OR
-						(@pShowStoreHoldM = 'Y' AND ct.wMIType ='STORE_HOLD')
+						(@pShowStoreHoldM = 'Y' AND ct.wMIType = 'STORE_HOLD')
 						OR
-						( @pShowPJHold='N' AND @pShowStoreHoldM = 'N' )
+						( @pShowPJHold = 'N' AND @pShowStoreHoldM = 'N' )
 					)
 			GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo,wCurrCode
 			)
@@ -939,11 +984,11 @@ BEGIN
 		----- 股本存卡
 		with cteAllCapitalTran AS (
 	          SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-	          wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+	          wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 	          FROM dbo.eCapitalTran AS ect WITH (nolock)
 	          UNION ALL
 	          SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-	          wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+	          wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 	          FROM arch.vwCapitalTran AS vct WITH (nolock)
 	     ), StoreSum as (
 			select ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -951,10 +996,15 @@ BEGIN
 					isnull(ct.wAmount, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate,getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
 					'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
 			FROM cteAllCapitalTran ct
+			LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 			WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
 				AND	ct.wType = @pIBType
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 			GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, wCurrCode
 		)
 
@@ -984,11 +1034,11 @@ BEGIN
 		----- 海外股本存卡
 		;WITH cteAllCapitalTran AS (
 	          SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-	          wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+	          wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 	          FROM dbo.eCapitalTran AS ect WITH (NOLOCK)
 	          UNION ALL
 	          SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-	          wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+	          wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wPeriodCodeIn
 	          FROM arch.vwCapitalTran AS vct WITH (NOLOCK)
 	     ), StoreSum AS (
 			SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -996,10 +1046,15 @@ BEGIN
 					ISNULL(ct.wAmount, 0))/@sAmtUnit AS wTranAmt,CAST(0  AS DECIMAL)  AS wRate,GETDATE() AS wSaveDate,CAST (0 AS SMALLINT) AS wDayIssueInterest,
 					'' AS wRemark,'' AS wRefNo, '' AS wIOURefNo ,wCurrCode
 			FROM cteAllCapitalTran ct
+			LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 			WHERE (@pCompNo = 0 OR ct.wCompNo = @pCompNo)
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
 				AND	ct.wType = @pIBType
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 			GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, wCurrCode
 		)
 
@@ -1040,6 +1095,14 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAllChipTran') IS NOT NULL
 		DROP TABLE #sAllChipTran;
 END
+
+
+
+
+
+
+
+
 
 
 

@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 /*
 	借貸現況表(營運/海外)
 */
@@ -10,6 +9,7 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarker]
 (
 	/*
 	版面:	報表->轉碼系統->營運借貸報表->借貸現況表
+	2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
 	Remark:  		@ExportExcelReport @ExportPDFReport  function
 
 	-- AgentLevel =0
@@ -416,13 +416,13 @@ BEGIN
 			SELECT RowID, wDate, wCurDateTime, wCompNo, wCageCodeIn, wRefNo, wTranType, wIOUType, wAgentCodeIn, wCreditDay, wCheckOutDateTime,
 			wCurrCode, wSettleCurrCode, wAmount, wTotSetAmt, wRemark, wAgentCodeInRoll, wOrgDate, wPenaltyRate, wType, wSite,
 			wRateType, wFxRateHKD, wInputDateTime, wLoanDateTime, wBetLocation, wOperateRefNo, wForeignRefNo, wForeignTourNo,
-			wAmountForeign, wUpdBy, wCustomerRid, wStatus, wLastSettleDate
+			wAmountForeign, wUpdBy, wCustomerRid, wStatus, wLastSettleDate, wPeriodCodeIn
 			FROM dbo.eSpecialIOUTran AS esit
 			UNION ALL
 			SELECT RowID, wDate, wCurDateTime, wCompNo, wCageCodeIn, wRefNo, wTranType, wIOUType, wAgentCodeIn, wCreditDay, wCheckOutDateTime,
 			wCurrCode, wSettleCurrCode, wAmount, wTotSetAmt, wRemark, wAgentCodeInRoll, wOrgDate, wPenaltyRate, wType, wSite,
 			wRateType, wFxRateHKD, wInputDateTime, wLoanDateTime, wBetLocation, wOperateRefNo, wForeignRefNo, wForeignTourNo,
-			wAmountForeign, wUpdBy, wCustomerRid, wStatus, wLastSettleDate
+			wAmountForeign, wUpdBy, wCustomerRid, wStatus, wLastSettleDate, wPeriodCodeIn
 			FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran  = 'Y'
 		)
 		INSERT INTO #SpecialMarkertmp
@@ -513,7 +513,8 @@ BEGIN
 		LEFT JOIN cteAllOperateTran eo
 			ON eo.wRefNo = iou.wOperateRefNo
 		INNER JOIN @sCompList c
-			ON c.wCompNo = iou.wCompNo		
+			ON c.wCompNo = iou.wCompNo
+		INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 		WHERE
 				(@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 			And 
@@ -537,6 +538,9 @@ BEGIN
 				ag.wLineGrp = @pLineGrp 
 				OR ag.wViewGrp = @pLineGrp --20170505  R#30577 加上wLineGrp處理
 				)
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 			AND	
 				((datediff(day, CONVERT(date, isnull(iou.wCheckOutDateTime,@pDate)), @sCutOffDate)+1-iou.wCreditDay) > 
 				(case when @pShowOverDueOnly = 'N' then 
@@ -582,13 +586,13 @@ BEGIN
 			SELECT RowID, wDate, wCurDateTime, wCompNo, wCageCodeIn, wRefNo, wTranType, wIOUType, wAgentCodeIn, wCreditDay, wCheckOutDateTime,
 			wCurrCode, wSettleCurrCode, wAmount, wTotSetAmt, wRemark, wAgentCodeInRoll, wOrgDate, wPenaltyRate, wType, wSite,
 			wRateType, wFxRateHKD, wInputDateTime, wLoanDateTime, wBetLocation, wOperateRefNo, wForeignRefNo, wForeignTourNo,
-			wAmountForeign, wUpdBy, wCustomerRid, wStatus, wLastSettleDate
+			wAmountForeign, wUpdBy, wCustomerRid, wStatus, wLastSettleDate, wPeriodCodeIn
 			FROM dbo.eSpecialIOUTran AS esit
 			UNION ALL
 			SELECT RowID, wDate, wCurDateTime, wCompNo, wCageCodeIn, wRefNo, wTranType, wIOUType, wAgentCodeIn, wCreditDay, wCheckOutDateTime,
 			wCurrCode, wSettleCurrCode, wAmount, wTotSetAmt, wRemark, wAgentCodeInRoll, wOrgDate, wPenaltyRate, wType, wSite,
 			wRateType, wFxRateHKD, wInputDateTime, wLoanDateTime, wBetLocation, wOperateRefNo, wForeignRefNo, wForeignTourNo,
-			wAmountForeign, wUpdBy, wCustomerRid, wStatus, wLastSettleDate
+			wAmountForeign, wUpdBy, wCustomerRid, wStatus, wLastSettleDate, wPeriodCodeIn
 			FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran  = 'Y'
 		)
 		INSERT INTO #SpecialMarkertmp
@@ -680,6 +684,7 @@ BEGIN
 			ON eo.wRefNo = iou.wOperateRefNo
 		INNER JOIN @sCompList c
 			ON c.wCompNo = iou.wCompNo
+		INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 		WHERE
     			(@pAgentCodeIn = '' OR v.wLvlAgentCodeIn = @pAgentCodeIn)
 			AND 
@@ -703,6 +708,9 @@ BEGIN
 				ag.wLineGrp = @pLineGrp
 				OR ag.wViewGrp = @pLineGrp --20170505  R#30577 加上wLineGrp處理
 				)
+		    AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 			AND	
 				((DATEDIFF(DAY, CONVERT(DATE,  ISNULL(iou.wCheckOutDateTime,@pDate)), @sCutOffDate)+1-iou.wCreditDay) > 
 				(CASE WHEN @pShowOverDueOnly = 'N' THEN 

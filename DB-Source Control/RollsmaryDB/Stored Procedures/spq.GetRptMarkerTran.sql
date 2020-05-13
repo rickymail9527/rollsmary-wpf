@@ -5,6 +5,7 @@ GO
 CREATE PROCEDURE [spq].[GetRptMarkerTran]
 (
 	/*	借貸提存表
+	2020-05-12 OP#38394,HIDE前外團櫃數報表記錄 
 		declare @sCompNoXML xml
 			set @sCompNoXML=convert(xml,N'<DataSet><Record wCompNo="10"/><Record wCompNo="10"/><Record wCompNo="62"/><Record wCompNo="18"/><Record wCompNo="61"/><Record wCompNo="70"/></DataSet>')
 			declare @sCageXML xml
@@ -302,9 +303,9 @@ BEGIN
 									@pUseArch = @sUseArchSpecialIOUTran OUTPUT;	--varchar(1)
 
 	;WITH cteAllIOUTran AS (
-		  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wRollSource, wAmount, wCurrCode, wIOUType FROM dbo.eIOUTran AS eit
+		  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wRollSource, wAmount, wCurrCode, wIOUType, wPeriodCodeIn FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wRollSource, wAmount, wCurrCode, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
+		  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wRollSource, wAmount, wCurrCode, wIOUType, wPeriodCodeIn FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
 	)
 	Insert into #taResult (wRptType, wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate, wORefNo, wRRefNo,wRollSource , 
 				wTranType, wOAmt, wRAmt, wTranAmt, wBalAmt, wCurrCode, wRealCustName)
@@ -349,10 +350,14 @@ BEGIN
 			AND mclg.wCompNo = iou.wCompNo
 			AND mclg.wCageCodeIn = iou.wCageCodeIn
 			AND mclg.wLineGrp != ''
+			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 			where (convert(date, iou.wCurDateTime) between @pFDate and @pTDate) 
 			and		((iou.wTranType in (@sOTranType, @sRTranType)) or @pIOUGroup = '')
 			and		(@pRefNo = '' or iou.wRefNo = @pRefNo)
 			and		((@pLineGrp = '' and at.rAgentCodeIn is null) or ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp)
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 			and		(iou.wTranType In ('IO','CIO','PO','IR','CIR','PR') or  
 					(iou.wTranType IN ('SO','SR') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			And 
@@ -366,9 +371,9 @@ BEGIN
 	-- Special Marker
 	IF (@sSHRInterfaceOn = 'Y') BEGIN
 		;WITH cteAllSpecialIOUTran AS (
-			SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wAmount, wIOUType, wCurrCode, wType, wRollSource FROM dbo.eSpecialIOUTran AS esit
+			SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wAmount, wIOUType, wCurrCode, wType, wRollSource, wPeriodCodeIn FROM dbo.eSpecialIOUTran AS esit
 			UNION ALL
-			SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wAmount, wIOUType, wCurrCode, wType, wRollSource FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
+			SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wRefNo, wAmount, wIOUType, wCurrCode, wType, wRollSource, wPeriodCodeIn FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 		)
 		Insert into #taResult (wRptType, wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate, wORefNo, wRRefNo,wRollSource , 
 					wTranType, wOAmt, wRAmt, wTranAmt, wBalAmt, wCurrCode, wRealCustName)
@@ -399,6 +404,7 @@ BEGIN
 				AND mclg.wCompNo = iou.wCompNo
 				AND mclg.wCageCodeIn = iou.wCageCodeIn
 				AND mclg.wLineGrp != ''
+				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 			where  
 				iou.wType In ('F','Y')
 				--And (@pCompNo = '' or (@pCompNo != '' And c.wCompNo is not null))
@@ -417,6 +423,9 @@ BEGIN
 				and		((@pLineGrp = '' and at.rAgentCodeIn is null) or ag.wLineGrp = @pLineGrp 
 						  OR ag.wViewGrp = @pLineGrp -- 20170503  R#30577 加上wLineGrp處理
 						 )
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 				and		(iou.wTranType In ('IO','CIO','IR','CIR') or  
 						(iou.wTranType IN ('SO','SR','TSO','TSR','CWO','CWR') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 				And 
@@ -432,9 +441,9 @@ BEGIN
 	---------------------------------------------------------------------------------------------------
 	IF @pRefNo = '' BEGIN
 		with cteAllIOUTran AS (
-		  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wCurrCode, wIOUType, wRollSource FROM dbo.eIOUTran AS eit
+		  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wCurrCode, wIOUType, wRollSource, wPeriodCodeIn FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wCurrCode, wIOUType, wRollSource FROM arch.vwIOUTran AS vit
+		  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wCurrCode, wIOUType, wRollSource, wPeriodCodeIn FROM arch.vwIOUTran AS vit
 		),
 		cteAllSpecialIOUTran AS (
 			SELECT RowID, wAgentCodeIn, wTranType, wAmountHKD, wCurrCode, wCompNo, wCageCodeIn, wType, wCurDateTime, wIOUType, wRollSource FROM dbo.eSpecialIOUTran AS esit
@@ -460,6 +469,7 @@ BEGIN
 				AND mclg.wCompNo = iou.wCompNo
 				AND mclg.wCageCodeIn = iou.wCageCodeIn
 				AND mclg.wLineGrp != ''
+				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 			where  --(@pCompNo = '' or iou.wCompNo in (select wCompNo from @taCompList))
 				--AND (@pCageCodeIn = '' OR iou.wCageCodeIn in (SELECT wCageCodeIn FROM @sCageList))
 				--and		(@pAgentCodeIn = '' or 
@@ -478,7 +488,9 @@ BEGIN
 				And 
 						(@pType = '' Or iou.wIOUType = @pType)
 				and		((@pLineGrp = '' and at.rAgentCodeIn is null) or ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp)
-			
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 		
 				AND 
 						(@pRollSource = '' OR iou.wRollSource = @pRollSource) 
@@ -505,6 +517,7 @@ BEGIN
 				AND mclg.wCompNo = iou.wCompNo
 				AND mclg.wCageCodeIn = iou.wCageCodeIn
 				AND mclg.wLineGrp != ''
+				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 			where  
 				iou.wType In ('F','Y')
 				--And (@pCompNo = '' or iou.wCompNo in (select wCompNo from @taCompList))
@@ -529,6 +542,9 @@ BEGIN
 				and		((@pLineGrp = '' and at.rAgentCodeIn is null) or ag.wLineGrp = @pLineGrp 
 							  OR ag.wViewGrp = @pLineGrp -- 20170503  R#30577 加上wLineGrp處理 
 						  )
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 				AND 
 						(@pRollSource = '' OR iou.wRollSource = @pRollSource)
 				AND		mclg.RowID IS NULL
@@ -745,11 +761,5 @@ BEGIN
 
 	EXEC sys.sp_xml_removedocument @sDocHandle
 END
-
-
-
-
-
-
 
 GO

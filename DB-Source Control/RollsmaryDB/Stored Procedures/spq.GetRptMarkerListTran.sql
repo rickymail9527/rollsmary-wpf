@@ -7,7 +7,8 @@ GO
 */
 CREATE PROCEDURE [spq].[GetRptMarkerListTran]
 (
-	/*	
+	/*
+	  2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
 		declare @sCompNoXML xml
 				set @sCompNoXML=convert(xml,N'<DataSet><Record wCompNo="10"/><Record wCompNo="10"/><Record wCompNo="62"/><Record wCompNo="18"/><Record wCompNo="61"/><Record wCompNo="70"/></DataSet>')
 				declare @sCageXML xml
@@ -24,7 +25,7 @@ CREATE PROCEDURE [spq].[GetRptMarkerListTran]
 		@pLineGrp = N'', -- nvarchar(10)
 		@pType = '', -- varchar(5)
 		@pRollSource = '', -- varchar(10)
-		@pLang = 'en-GB' -- varchar(10),
+		@pLang = 'en-GB', -- varchar(10),
 		@pIncludeInactiveAccount = 'N'
 
 		Remark : sunCity doesnt' show the record with wTotSetAMt is zero
@@ -592,9 +593,9 @@ BEGIN
 --	--	----------------------------------------------------------------------------------------------------------------
 ----	---- Normal Marker
      ;WITH cteAllIOUTran AS (
-		  SELECT wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmount, wTranType, wCurrCode, wAgentCodeIn, wRemark, wUpdBy, wCustomerRid, wIOUType FROM dbo.eIOUTran AS eit
+		  SELECT wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmount, wTranType, wCurrCode, wAgentCodeIn, wRemark, wUpdBy, wCustomerRid, wIOUType, wPeriodCodeIn FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmount, wTranType, wCurrCode, wAgentCodeIn, wRemark, wUpdBy, wCustomerRid, wIOUType FROM arch.vwIOUTran AS vit
+		  SELECT wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmount, wTranType, wCurrCode, wAgentCodeIn, wRemark, wUpdBy, wCustomerRid, wIOUType, wPeriodCodeIn FROM arch.vwIOUTran AS vit
 	)
 	Insert into #MarkerListTran (wCompNo, wCageCodeIn, wAgentCode, wAgentCode_Display, wAgentCName, wBorrower, wCurDateTime, wRefNo,wRollSource, 
 								 wAmount, wTotSetAmt, wOutstanding, wParentAgent, wTranType, wTranTypeDesc, wRemark, 
@@ -649,6 +650,7 @@ BEGIN
 			left join mUsr usr on iou.wUpdBy = usr.RowID 
 			LEFT JOIN dbo.mCustomer mc on iou.wCustomerRid=mc.RowID
 			LEFT JOIN dbo.eIOUNewCreditDayUpdateHistory eicduh ON iou.wRefNo = eicduh.wIOURefNo
+			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 		WHERE
 			iou.wTranType in ('SO', 'IO', 'CIO','PO')
 		--AND
@@ -658,6 +660,9 @@ BEGIN
 				(select * from #TmpExcludeAgentLst t 
 					where t.rAgentCodeIn = iou.wAgentCodeIn and t.rCompNo = iou.wCompNo))
 				OR (ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp))
+        AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+		AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+		AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 		And	(iou.wTranType In ('IO','CIO','PO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 		And 
@@ -745,11 +750,11 @@ BEGIN
 	
 		;WITH cteAllSpecialIOUTran AS (
 			SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmount, wAgentCodeIn, wTranType, wUpdBy, wType,
-			wRemark, wCurrCode, wCustomerRid
+			wRemark, wCurrCode, wCustomerRid, wPeriodCodeIn
 			FROM dbo.eSpecialIOUTran AS esit
 			UNION ALL
 			SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmount, wAgentCodeIn, wTranType, wUpdBy, wType,
-			wRemark, wCurrCode, wCustomerRid 
+			wRemark, wCurrCode, wCustomerRid, wPeriodCodeIn 
 			FROM arch.vwSpecialIOUTran AS vsit
 		)
 		Insert into #MarkerListTran
@@ -803,6 +808,7 @@ BEGIN
 				left join mUsr usr on iou.wUpdBy = usr.RowID 
 				LEFT JOIN dbo.mCustomer mc on iou.wCustomerRid=mc.RowID
 				LEFT JOIN dbo.eIOUNewCreditDayUpdateHistory eicduh ON iou.wRefNo = eicduh.wIOURefNo
+				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 			WHERE
 				iou.wType In ('F','Y')
 			AND
@@ -816,6 +822,9 @@ BEGIN
 					OR ag.wLineGrp = @pLineGrp
 					 OR ag.wViewGrp = @pLineGrp --20170503  R#30577 加上wLineGrp處理
 					)
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 			And	(iou.wTranType In ('IO','CIO') or  
 					(iou.wTranType IN ('SO','TSO','CWO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			And exists (Select * from #taSpecialRtnList where wAgentCodeIn = iou.wAgentCodeIn and wRefNo = iou.wRefNo and wCurDateTime = iou.wCurDateTime)

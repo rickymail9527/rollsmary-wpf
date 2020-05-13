@@ -8,6 +8,7 @@ GO
 CREATE PROCEDURE [spq].[GetRptMarkerReturnTypeLst]
 (
 	/*
+	   2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
 		exec spq.GetRptMarkerReturnTypeLst '', 'N', '10,40,50,90,27,16,86,19,21,24,29,22,60,70,18,61,15,23,25,26,80,28,85,62,95', '2015-09-14 00:00:00', '2015-11-15 00:00:00', '', '', 'N', '', '', 'Y', '2015-11-15 00:00:00',''
 
 		 declare @sCompNoXML xml
@@ -32,7 +33,7 @@ CREATE PROCEDURE [spq].[GetRptMarkerReturnTypeLst]
 			@pRollSource = '', -- varchar(10)
 			@pLang = 'en-GB',
 			@pIncludeNonSettle = 'Y',
-			@pIncludeInactiveAccoun = 'N'
+			@pIncludeInactiveAccount = 'N'
 
 
 	*/
@@ -155,7 +156,7 @@ BEGIN
 		wIOUDate datetime,
 		wCheckOutDateTime dateTime,
 		wTranType varchar(5),
-		wTranTypeName nvarchar(5),
+		wTranTypeName nvarchar(20),
 		wIOUAmount NUMERIC(18,4),
 		wIOUAmountHKD NUMERIC(18,4),
 		wRtnAmt NUMERIC(18,4),
@@ -344,10 +345,10 @@ BEGIN
 	BEGIN
 		WITH cteAllIOUTran AS (
 		     SELECT wCompNo, wCageCodeIn, wRefNo, wRollSource, wCurDateTime, wCheckOutDateTime, wAgentCodeIn, wTranType, wAmount,
-			wAmountHKD, wReturnType, wUpdBy, wCurrCode, wCreditDay, RowID, wCustomerRid, wIOUType, wRateType, wSourceFxRate, wSourceCurrCode FROM dbo.eIOUTran AS eit
+			wAmountHKD, wReturnType, wUpdBy, wCurrCode, wCreditDay, RowID, wCustomerRid, wIOUType, wRateType, wSourceFxRate, wSourceCurrCode, wPeriodCodeIn FROM dbo.eIOUTran AS eit
 		     UNION ALL
 		     SELECT wCompNo, wCageCodeIn, wRefNo, wRollSource, wCurDateTime, wCheckOutDateTime, wAgentCodeIn, wTranType, wAmount,
-			wAmountHKD, wReturnType, wUpdBy, wCurrCode, wCreditDay, RowID, wCustomerRid, wIOUType, wRateType, wSourceFxRate, wSourceCurrCode FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
+			wAmountHKD, wReturnType, wUpdBy, wCurrCode, wCreditDay, RowID, wCustomerRid, wIOUType, wRateType, wSourceFxRate, wSourceCurrCode, wPeriodCodeIn FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
 		)
 		Insert into #MarkerReturnTypeList (wCompNo,	wCompanyName, wCageCodeIn, wCageCName, wAgentCode, wAgentCode_Display, wAgentCode_Old, wAgentCodeIn, wAgentName,	wBorrower, wRefNo, wRollSource, wIOUDate, wCheckOutDateTime,
 											wTranType, wTranTypeName, wIOUAmount, wIOUAmountHKD, wRtnAmt, wRtnAmtHKD, wDeposit_toM, wReturnM_toM, wCashChip_toM, wWinCash_toM, wComm_toM, wRemittance_toM,
@@ -407,6 +408,7 @@ BEGIN
 			LEFT JOIN #tmpCurrRate currSrc
 				ON currSrc.wCurrCode = 'HKD'
 				AND currSrc.wToCurrCode = iou.wSourceCurrCode
+			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 		where 
 			rtn.wTranType in ('SR', 'IR', 'CIR','PR')
 		AND
@@ -422,6 +424,9 @@ BEGIN
 			(@pReturnType='' OR @pReturnType = rtn.wReturnType )
 		AND
 			((@pLineGrp = '' AND at.rAgentCodeIn is null) OR ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp)
+		AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+		AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+		AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 		And	(iou.wTranType In ('IO','CIO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 		And 
@@ -436,11 +441,11 @@ BEGIN
 	IF ((@sSHRInterfaceOn = 'Y' AND @pMarkerType != 'O') OR @pMarkerType = 'Y' OR @pMarkerType = 'F') BEGIN   --2019-03-26 OP#26372,加O狀態,不包括營運和海外
 		;WITH cteAllSpecialIOUTran AS (
 			SELECT RowID, wCompNo, wCageCodeIn, wRefNo, wRollSource, wLoanDateTime, wCheckOutDateTime, wTranType, wAmount, wAmountHKD,
-			wReturnType, wCurDateTime, wUpdBy, wCurrCode, wCreditDay, wType, wAgentCodeIn, wCustomerRid, wRateType, wSourceFxRate, wSourceCurrCode
+			wReturnType, wCurDateTime, wUpdBy, wCurrCode, wCreditDay, wType, wAgentCodeIn, wCustomerRid, wRateType, wSourceFxRate, wSourceCurrCode, wPeriodCodeIn
 			FROM dbo.eSpecialIOUTran AS esit
 			UNION ALL
 			SELECT RowID, wCompNo, wCageCodeIn, wRefNo, wRollSource, wLoanDateTime, wCheckOutDateTime, wTranType, wAmount, wAmountHKD,
-			wReturnType, wCurDateTime, wUpdBy, wCurrCode, wCreditDay, wType, wAgentCodeIn, wCustomerRid, wRateType, wSourceFxRate, wSourceCurrCode
+			wReturnType, wCurDateTime, wUpdBy, wCurrCode, wCreditDay, wType, wAgentCodeIn, wCustomerRid, wRateType, wSourceFxRate, wSourceCurrCode, wPeriodCodeIn
 			FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 		)
 		Insert into #MarkerReturnTypeList (wCompNo,	wCompanyName, wCageCodeIn, wCageCName, wAgentCode, wAgentCode_Display, wAgentCode_Old, wAgentCodeIn, wAgentName,	wBorrower, wRefNo, wRollSource, wIOUDate, wCheckOutDateTime,
@@ -500,6 +505,7 @@ BEGIN
 				LEFT JOIN #tmpCurrRate currSrc
 					ON currSrc.wCurrCode = 'HKD'
 					AND currSrc.wToCurrCode = iou.wSourceCurrCode
+				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 			where 
 				((rtn.wType In ('F','Y') AND @pMarkerType = 'N') OR @pMarkerType = rtn.wType)
 			And
@@ -519,6 +525,9 @@ BEGIN
 				((@pLineGrp = '' AND at.rAgentCodeIn is null) OR ag.wLineGrp = @pLineGrp
 					OR ag.wViewGrp = @pLineGrp --20170503  R#30577 加上wLineGrp處理 
 				)
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
 			And	(iou.wTranType In ('IO','CIO') or  
 					(iou.wTranType IN ('SO','TSO','CWO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)	
 					
@@ -662,6 +671,7 @@ BEGIN
 
 	EXEC sp_xml_removedocument @sDocHandle
 END
+
 
 
 
