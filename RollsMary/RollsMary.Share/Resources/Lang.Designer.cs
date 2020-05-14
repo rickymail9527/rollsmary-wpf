@@ -14668,6 +14668,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請選擇共同跟進戶口.
+        /// </summary>
+        public static string msgPlsChooseFollowUpTogetherAgent {
+            get {
+                return ResourceManager.GetString("msgPlsChooseFollowUpTogetherAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請等待完成上一項動作.
         /// </summary>
         public static string msgPlsWaitUntilPerviousActionEnded {

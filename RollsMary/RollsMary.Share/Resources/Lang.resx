@@ -33611,4 +33611,7 @@
   <data name="txtCreditCapitalAmt" xml:space="preserve">
     <value>公U額</value>
   </data>
+  <data name="msgPlsChooseFollowUpTogetherAgent" xml:space="preserve">
+    <value>請選擇共同跟進戶口</value>
+  </data>
 </root>
