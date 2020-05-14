@@ -265,8 +265,8 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private ICommand _OnDisableDiffAgentCommand;
-        public ICommand OnDisableDiffAgentCommand {
+        private RelayCommand _OnDisableDiffAgentCommand;
+        public RelayCommand OnDisableDiffAgentCommand {
             get {
                 if (_OnDisableDiffAgentCommand == null) {
                     _OnDisableDiffAgentCommand = new RelayCommand(() => OnDisableDiffAgent());
@@ -275,8 +275,8 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private ICommand _OnEnableAllAgentCommand;
-        public ICommand OnEnableAllAgentCommand {
+        private RelayCommand _OnEnableAllAgentCommand;
+        public RelayCommand OnEnableAllAgentCommand {
             get {
                 if (_OnEnableAllAgentCommand == null) {
                     _OnEnableAllAgentCommand = new RelayCommand(() => OnEnableAllAgent());
