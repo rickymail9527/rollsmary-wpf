@@ -56,15 +56,6 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			OnCreated();
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPitRequestCageAction")]
-		public ISingleResult<SetPitRequestCageActionResult> SetPitRequestCageAction([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] string pResponseRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSettleUUID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pRequestRID, pResponseRemark, pAction, pSettleUUID, pUpdBy, pTestMode, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(7)));
-			pErrMsg = ((string)(result.GetParameterValue(8)));
-			return ((ISingleResult<SetPitRequestCageActionResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPitRequestDtl")]
 		public ISingleResult<GetPitRequestDtlResult> GetPitRequestDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPitTranRequestRID)
 		{
@@ -94,31 +85,14 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pAgentCodeIn, pTicketNumber, pStartDT, pEndDT, pRecStatus, pReferNo);
 			return ((ISingleResult<GetPitRequestListResult>)(result.ReturnValue));
 		}
-	}
-	
-	public partial class SetPitRequestCageActionResult
-	{
 		
-		private System.Nullable<long> _RowID;
-		
-		public SetPitRequestCageActionResult()
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPitRequestCageAction")]
+		public ISingleResult<SetPitRequestCageActionResult> SetPitRequestCageAction([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pFollowUpTogetherRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] string pResponseRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSettleUUID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pRequestRID, pFollowUpTogetherRID, pResponseRemark, pAction, pSettleUUID, pUpdBy, pTestMode, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(8)));
+			pErrMsg = ((string)(result.GetParameterValue(9)));
+			return ((ISingleResult<SetPitRequestCageActionResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1247,6 +1221,32 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._BTARefNo != value))
 				{
 					this._BTARefNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetPitRequestCageActionResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetPitRequestCageActionResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

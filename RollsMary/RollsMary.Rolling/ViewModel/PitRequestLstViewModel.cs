@@ -265,6 +265,26 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _OnDisableDiffAgentCommand;
+        public ICommand OnDisableDiffAgentCommand {
+            get {
+                if (_OnDisableDiffAgentCommand == null) {
+                    _OnDisableDiffAgentCommand = new RelayCommand(() => OnDisableDiffAgent());
+                }
+                return _OnDisableDiffAgentCommand;
+            }
+        }
+
+        private ICommand _OnEnableAllAgentCommand;
+        public ICommand OnEnableAllAgentCommand {
+            get {
+                if (_OnEnableAllAgentCommand == null) {
+                    _OnEnableAllAgentCommand = new RelayCommand(() => OnEnableAllAgent());
+                }
+                return _OnEnableAllAgentCommand;
+            }
+        }
+
         private List<GetPitRequestListResult> _GetPitRequestLst;
         public List<GetPitRequestListResult> GetPitRequestLst {
             get { return _GetPitRequestLst; }
@@ -548,7 +568,9 @@ namespace RollsMary.Rolling.ViewModel {
                                                              item.RecStatus,
                                                              item.RowID,
                                                              item.IsAccessAgentSummary,
-                                                             item.IsExistedRefNo
+                                                             item.IsExistedRefNo,
+                                                             item.FollowUpTogether,
+                                                             item.IsEnableFollowUpTogether,
                                                          } into x
                                                          select new PitTicketItemModel_WorkStart {
                                                              TicketNumber = x.Key.TicketNumber,
@@ -581,7 +603,9 @@ namespace RollsMary.Rolling.ViewModel {
                                                              RecStatus = x.Key.RecStatus,
                                                              RowID = x.Key.RowID,
                                                              IsAccessAgentSummary = x.Key.IsAccessAgentSummary,
-                                                             IsExistedRefNo = x.Key.IsExistedRefNo
+                                                             IsExistedRefNo = x.Key.IsExistedRefNo,
+                                                             FollowUpTogether = x.Key.FollowUpTogether,
+                                                             IsEnableFollowUpTogether = x.Key.IsEnableFollowUpTogether,
                                                          };
                             List<PitListItem> _lst_WorkStart = new List<PitListItem>();
 
@@ -977,42 +1001,73 @@ namespace RollsMary.Rolling.ViewModel {
             if (pData != null) {
                 //SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
                 GetPitRequestListResult _pitReqData = new GetPitRequestListResult();
-
                 _pitReqData = (GetPitRequestListResult)pData;
+                bool _checkFollowUpTogether = CheckFollowUpTogether(_pitReqData.RowID ?? 0);
+                if (_checkFollowUpTogether) {
 
-                if (_pitReqData.RecStatus == 'W') {
-                    SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
+                    if (_pitReqData.RecStatus == 'W') {
+                        SetPitRequestCageActionRt _rt = new SetPitRequestCageActionRt();
+                        List<SetPitRequestCageActionResult> _followUpList = GenFollowUpTogetherList(_pitReqData.RowID ?? 0);
 
-                    _rt.pCompNo = LoginInfo.wCompNo;
-                    _rt.pRequestRID = _pitReqData.RowID ?? 0;
-                    _rt.pResponseRemark = _pitReqData.ResponseRemark;
-                    _rt.pAction = "I";
-                    _rt.pSettleUUID = "";
-                    _rt.pRecStatus = _pitReqData.RecStatus.ToString();
-                    _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
-                    Check_ActionCodeProcess("UPDATE", new ModelBase() {
-                        bActionType = ActionType.UPDATE,
-                        bData = _rt
-                    });
-                    LoadData();
+                        _rt.pCompNo = LoginInfo.wCompNo;
+                        _rt.pRequestRID = _pitReqData.RowID ?? 0;
+                        _rt.pResponseRemark = _pitReqData.ResponseRemark;
+                        _rt.pAction = "I";
+                        _rt.pSettleUUID = "";
+                        _rt.pRecStatus = _pitReqData.RecStatus.ToString();
+                        _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
+                        _rt.pFollowUpTogetherRidXML = _followUpList.ToArray();
 
-                } else {
-                    if (_pitReqData.IsAccessAgentSummary || !string.IsNullOrEmpty(_pitReqData.ATARefNo) || !string.IsNullOrEmpty(_pitReqData.BTARefNo)) {
                         Check_ActionCodeProcess("UPDATE", new ModelBase() {
-                            bActionType = ActionType.INSERT,
-                            bData = pData,
-                            bType = "ONPROGRESS"
+                            bActionType = ActionType.UPDATE,
+                            bData = _rt
                         });
-                    } else {
-                        ShowMessage(DialogType.WarningConfirm, Lang.txtMsgGoToAgentSummaryMainViewFirst);
-                    }
+                        LoadData();
 
+                    } else {
+                        if (_pitReqData.IsAccessAgentSummary || !string.IsNullOrEmpty(_pitReqData.ATARefNo) || !string.IsNullOrEmpty(_pitReqData.BTARefNo)) {
+                            Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                                bActionType = ActionType.INSERT,
+                                bData = pData,
+                                bType = "ONPROGRESS"
+                            });
+                        } else {
+                            ShowMessage(DialogType.WarningConfirm, Lang.txtMsgGoToAgentSummaryMainViewFirst);
+                        }
+
+                    }
+                } else {
+                    ShowMessage(DialogType.WarningConfirm, Lang.msgPlsChooseFollowUpTogetherAgent);
                 }
 
             }
+        }
 
+        private bool CheckFollowUpTogether(long _pitRequestRID) {
+            var _followUp = GetPitRequestLst_WorkStart.Where(q => q.FollowUpTogether == 'Y');
+            var tets1 = GetPitRequestLst_WorkStart.Where(x => x.RowID == _pitRequestRID).ToList().FirstOrDefault();
+            if (_followUp.Count() > 0) {
+                if (GetPitRequestLst_WorkStart.Where(x => x.RowID == _pitRequestRID).ToList().FirstOrDefault().FollowUpTogether == 'N') {
+                    return false;
+                } else {
+                    return true;
+                }
+            } else {
+                return true;
+            }
+        }
 
-
+        private List<SetPitRequestCageActionResult> GenFollowUpTogetherList(long _pitRequestRID) {
+            var _followUp = GetPitRequestLst_WorkStart.Where(q => q.FollowUpTogether == 'Y');
+            List<SetPitRequestCageActionResult> _followUpList = new List<SetPitRequestCageActionResult>();
+            if (_followUp.Count() > 1) {
+                foreach (var item in _followUp) {
+                    if (item.RowID != _pitRequestRID) {
+                        _followUpList.Add(new SetPitRequestCageActionResult { RowID = item.RowID });
+                    }
+                }
+            }
+            return _followUpList;
         }
 
         private void OnFinish(object pData) {
@@ -1218,12 +1273,15 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void CancelIVR() {
-            SysInfo.IVR = new IVRModel();
-            SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
-            SysInfo.IVR.wAgentCodeIn = "";
-            SysInfo.IVR.wCheckAgentCodeIn = "";
-            SysInfo.IVR.wIVRpw = "";
-            SysInfo.IVR.wAgentCode_Display = "";
+            var _agentList = GetPitRequestLst_WorkStart.Where(q => q.AgentCodeIn == SysInfo.IVR.wAgentCodeIn);
+            if (_agentList.Where(q => q.RecStatus == 'I').Count() == 0) {
+                SysInfo.IVR = new IVRModel();
+                SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
+                SysInfo.IVR.wAgentCodeIn = "";
+                SysInfo.IVR.wCheckAgentCodeIn = "";
+                SysInfo.IVR.wIVRpw = "";
+                SysInfo.IVR.wAgentCode_Display = "";
+            }
         }
         private void CreatePopup_AgentSummary_Normal(object pData) {
             PitTicketItemModel_Normal _record = pData as PitTicketItemModel_Normal;
@@ -1326,161 +1384,179 @@ namespace RollsMary.Rolling.ViewModel {
 
 
         }
-        #endregion
-    }
 
-
-    public class PitListItem : INotifyPropertyChanged {
-
-        private bool _IsShowTabRequestDtl = false;
-        public bool IsShowTabRequestDtl {
-            get { return _IsShowTabRequestDtl; }
-            set {
-                _IsShowTabRequestDtl = value;
-                OnPropertyChanged("IsShowTabRequestDtl");
+        private void OnDisableDiffAgent() {
+            var _followUp = GetPitRequestLst_WorkStart.Where(q => q.FollowUpTogether == 'Y');
+            var _disableAgentExists = GetPitRequestLst_WorkStart.Where(q => q.IsEnableFollowUpTogether == 'N').Count() > 0 ? true : false;
+            if (_followUp.Count() > 0 && !_disableAgentExists) {
+                var _agentCodeIn = _followUp.FirstOrDefault().AgentCodeIn;
+                GetPitRequestLst_WorkStart.Where(q => q.AgentCodeIn != _agentCodeIn).ToList().ForEach(q => q.IsEnableFollowUpTogether = 'N');
             }
         }
 
-        private List<PitTicketItemModel_Normal> _GetPitTicketLst_Normal;
-        public List<PitTicketItemModel_Normal> GetPitTicketLst_Normal {
-            get { return _GetPitTicketLst_Normal; }
-            set {
-                _GetPitTicketLst_Normal = value;
-                OnPropertyChanged("GetPitTicketLst_Normal");
+        private void OnEnableAllAgent() {
+            var _followUp = GetPitRequestLst_WorkStart.Where(q => q.FollowUpTogether == 'Y');
+            if (_followUp.Count() == 0) {
+                GetPitRequestLst_WorkStart.ForEach(q => q.IsEnableFollowUpTogether = 'Y');
             }
+            #endregion
         }
 
-        private List<PitTicketItemModel_WorkStart> _GetPitTicketLst_WorkStart;
-        public List<PitTicketItemModel_WorkStart> GetPitTicketLst_WorkStart {
-            get { return _GetPitTicketLst_WorkStart; }
-            set {
-                _GetPitTicketLst_WorkStart = value;
-                OnPropertyChanged("GetPitTicketLst_WorkStart");
-            }
-        }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public class PitListItem : INotifyPropertyChanged {
 
-        private void OnPropertyChanged(string propertyName) {
-            PropertyChangedEventHandler changed = PropertyChanged;
-            if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
-        }
-    }
-
-    public class PitTicketItemModel_Normal : INotifyPropertyChanged {
-
-        private bool _IsShowRequestDtl = false;
-        public bool IsShowRequestDtl {
-            get { return _IsShowRequestDtl; }
-            set {
-                _IsShowRequestDtl = value;
-                OnPropertyChanged("IsShowRequestDtl");
-            }
-        }
-        public string TicketNumber { get; set; }
-        public string AgentCodeIn { get; set; }
-        public string AgentCode { get; set; }
-        public string AgentCodeInDisplay { get; set; }
-        public string AgentCName { get; set; }
-        public string ReferTable { get; set; }
-        public long ReferRID { get; set; }
-        public string CustType { get; set; }
-        public string CustName { get; set; }
-        public long CustReferRID { get; set; }
-        public string CustTel { get; set; }
-        public char IsIVR { get; set; }
-        public char TicketRecStatus { get; set; }
-        public string FollowByStaffName { get; set; }
-        public string UpdByStaffName { get; set; }
-        public DateTime UpdDT { get; set; }
-
-        private List<GetPitRequestListResult> _GetPitRequestLst_Normal;
-        public List<GetPitRequestListResult> GetPitRequestLst_Normal {
-            get {
-                if (_GetPitRequestLst_Normal == null) {
-                    _GetPitRequestLst_Normal = new List<GetPitRequestListResult>();
+            private bool _IsShowTabRequestDtl = false;
+            public bool IsShowTabRequestDtl {
+                get { return _IsShowTabRequestDtl; }
+                set {
+                    _IsShowTabRequestDtl = value;
+                    OnPropertyChanged("IsShowTabRequestDtl");
                 }
-                return _GetPitRequestLst_Normal;
             }
-            set {
-                _GetPitRequestLst_Normal = value;
-                OnPropertyChanged("GetPitRequestLst_Normal");
-            }
-        }
 
-        public event PropertyChangedEventHandler PropertyChanged;
-        private void OnPropertyChanged(string propertyName) {
-            PropertyChangedEventHandler changed = PropertyChanged;
-            if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
-        }
-        public char IsPriority { get; set; }
-        public char AUCOMM { get; set; }
-        public char AUIOU { get; set; }
-        public char AUSTORE { get; set; }
-    }
-
-    public class PitTicketItemModel_WorkStart : INotifyPropertyChanged {
-
-        private bool _IsShowRequestDtl = false;
-        public bool IsShowRequestDtl {
-            get { return _IsShowRequestDtl; }
-            set {
-                _IsShowRequestDtl = value;
-                OnPropertyChanged("IsShowRequestDtl");
-            }
-        }
-        public string TicketNumber { get; set; }
-        public string AgentCodeIn { get; set; }
-        public string AgentCode { get; set; }
-        public string AgentCodeInDisplay { get; set; }
-        public string AgentCName { get; set; }
-        public string ReferTable { get; set; }
-        public long ReferRID { get; set; }
-        public string CustType { get; set; }
-        public string CustName { get; set; }
-        public long CustReferRID { get; set; }
-        public string CustTel { get; set; }
-        public char IsIVR { get; set; }
-        public char TicketRecStatus { get; set; }
-        public string FollowByStaffName { get; set; }
-        public string UpdByStaffName { get; set; }
-        public DateTime UpdDT { get; set; }
-
-        private List<GetPitRequestListResult> _GetPitRequestLst_WorkStart;
-        public List<GetPitRequestListResult> GetPitRequestLst_WorkStart {
-            get {
-                if (_GetPitRequestLst_WorkStart == null) {
-                    _GetPitRequestLst_WorkStart = new List<GetPitRequestListResult>();
+            private List<PitTicketItemModel_Normal> _GetPitTicketLst_Normal;
+            public List<PitTicketItemModel_Normal> GetPitTicketLst_Normal {
+                get { return _GetPitTicketLst_Normal; }
+                set {
+                    _GetPitTicketLst_Normal = value;
+                    OnPropertyChanged("GetPitTicketLst_Normal");
                 }
-                return _GetPitRequestLst_WorkStart;
             }
-            set {
-                _GetPitRequestLst_WorkStart = value;
-                OnPropertyChanged("GetPitRequestLst_WorkStart");
+
+            private List<PitTicketItemModel_WorkStart> _GetPitTicketLst_WorkStart;
+            public List<PitTicketItemModel_WorkStart> GetPitTicketLst_WorkStart {
+                get { return _GetPitTicketLst_WorkStart; }
+                set {
+                    _GetPitTicketLst_WorkStart = value;
+                    OnPropertyChanged("GetPitTicketLst_WorkStart");
+                }
+            }
+
+            public event PropertyChangedEventHandler PropertyChanged;
+
+            private void OnPropertyChanged(string propertyName) {
+                PropertyChangedEventHandler changed = PropertyChanged;
+                if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
-        private void OnPropertyChanged(string propertyName) {
-            PropertyChangedEventHandler changed = PropertyChanged;
-            if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
+        public class PitTicketItemModel_Normal : INotifyPropertyChanged {
+
+            private bool _IsShowRequestDtl = false;
+            public bool IsShowRequestDtl {
+                get { return _IsShowRequestDtl; }
+                set {
+                    _IsShowRequestDtl = value;
+                    OnPropertyChanged("IsShowRequestDtl");
+                }
+            }
+            public string TicketNumber { get; set; }
+            public string AgentCodeIn { get; set; }
+            public string AgentCode { get; set; }
+            public string AgentCodeInDisplay { get; set; }
+            public string AgentCName { get; set; }
+            public string ReferTable { get; set; }
+            public long ReferRID { get; set; }
+            public string CustType { get; set; }
+            public string CustName { get; set; }
+            public long CustReferRID { get; set; }
+            public string CustTel { get; set; }
+            public char IsIVR { get; set; }
+            public char TicketRecStatus { get; set; }
+            public string FollowByStaffName { get; set; }
+            public string UpdByStaffName { get; set; }
+            public DateTime UpdDT { get; set; }
+
+            private List<GetPitRequestListResult> _GetPitRequestLst_Normal;
+            public List<GetPitRequestListResult> GetPitRequestLst_Normal {
+                get {
+                    if (_GetPitRequestLst_Normal == null) {
+                        _GetPitRequestLst_Normal = new List<GetPitRequestListResult>();
+                    }
+                    return _GetPitRequestLst_Normal;
+                }
+                set {
+                    _GetPitRequestLst_Normal = value;
+                    OnPropertyChanged("GetPitRequestLst_Normal");
+                }
+            }
+
+            public event PropertyChangedEventHandler PropertyChanged;
+            private void OnPropertyChanged(string propertyName) {
+                PropertyChangedEventHandler changed = PropertyChanged;
+                if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
+            }
+            public char IsPriority { get; set; }
+            public char AUCOMM { get; set; }
+            public char AUIOU { get; set; }
+            public char AUSTORE { get; set; }
         }
-        public char IsSecretPlay { get; set; }
-        public char IsCashSecretPlay { get; set; }
-        public char IsCreditSecretPlay { get; set; }
-        public char IsPriority { get; set; }
-        public char AUCOMM { get; set; }
-        public char AUIOU { get; set; }
-        public char AUSTORE { get; set; }
-        public string StatusStr { get; set; }
-        public bool CanConfirmIVR { get; set; }
-        public string ATARefNoWithCardCode { get; set; }
-        public string RollingCard { get; set; }
-        public string OperateRemark { get; set; }
-        public long UpdBy { get; set; }
-        public char? RecStatus { get; set; }
-        public long? RowID { get; set; }
-        public bool IsAccessAgentSummary { get; set; }
-        public char IsExistedRefNo { get; set; }
+
+        public class PitTicketItemModel_WorkStart : INotifyPropertyChanged {
+
+            private bool _IsShowRequestDtl = false;
+            public bool IsShowRequestDtl {
+                get { return _IsShowRequestDtl; }
+                set {
+                    _IsShowRequestDtl = value;
+                    OnPropertyChanged("IsShowRequestDtl");
+                }
+            }
+            public string TicketNumber { get; set; }
+            public string AgentCodeIn { get; set; }
+            public string AgentCode { get; set; }
+            public string AgentCodeInDisplay { get; set; }
+            public string AgentCName { get; set; }
+            public string ReferTable { get; set; }
+            public long ReferRID { get; set; }
+            public string CustType { get; set; }
+            public string CustName { get; set; }
+            public long CustReferRID { get; set; }
+            public string CustTel { get; set; }
+            public char IsIVR { get; set; }
+            public char TicketRecStatus { get; set; }
+            public string FollowByStaffName { get; set; }
+            public string UpdByStaffName { get; set; }
+            public DateTime UpdDT { get; set; }
+
+            private List<GetPitRequestListResult> _GetPitRequestLst_WorkStart;
+            public List<GetPitRequestListResult> GetPitRequestLst_WorkStart {
+                get {
+                    if (_GetPitRequestLst_WorkStart == null) {
+                        _GetPitRequestLst_WorkStart = new List<GetPitRequestListResult>();
+                    }
+                    return _GetPitRequestLst_WorkStart;
+                }
+                set {
+                    _GetPitRequestLst_WorkStart = value;
+                    OnPropertyChanged("GetPitRequestLst_WorkStart");
+                }
+            }
+
+            public event PropertyChangedEventHandler PropertyChanged;
+            private void OnPropertyChanged(string propertyName) {
+                PropertyChangedEventHandler changed = PropertyChanged;
+                if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
+            }
+            public char IsSecretPlay { get; set; }
+            public char IsCashSecretPlay { get; set; }
+            public char IsCreditSecretPlay { get; set; }
+            public char IsPriority { get; set; }
+            public char AUCOMM { get; set; }
+            public char AUIOU { get; set; }
+            public char AUSTORE { get; set; }
+            public string StatusStr { get; set; }
+            public bool CanConfirmIVR { get; set; }
+            public string ATARefNoWithCardCode { get; set; }
+            public string RollingCard { get; set; }
+            public string OperateRemark { get; set; }
+            public long UpdBy { get; set; }
+            public char? RecStatus { get; set; }
+            public long? RowID { get; set; }
+            public bool IsAccessAgentSummary { get; set; }
+            public char IsExistedRefNo { get; set; }
+            public char FollowUpTogether { get; set; }
+            public char IsEnableFollowUpTogether { get; set; }
+        }
     }
 }
