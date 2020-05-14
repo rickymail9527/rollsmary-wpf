@@ -33806,4 +33806,7 @@
   <data name="txtQRCode_Apps_Sys_CName" xml:space="preserve">
     <value>系統姓名</value>
   </data>
+	<data name="action_SHOWCONTACTTEL_type" xml:space="preserve">
+    <value>顯示其他聯絡人電話</value>
+  </data>
 </root>
