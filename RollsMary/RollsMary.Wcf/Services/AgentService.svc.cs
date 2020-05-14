@@ -4411,6 +4411,22 @@ namespace RollsMary.Wcf.Services {
             Util.UpdateSetBaseRpReturn(_rtn);
             return _rtn;
         }
+
+        public GetBlackListByIDNoInEmployeeBlackListRp GetBlackListByIDNoInEmployeeBlackList(GetBlackListByIDNoInEmployeeBlackListRt pRt) {
+            GetBlackListByIDNoInEmployeeBlackListRp _rp = new GetBlackListByIDNoInEmployeeBlackListRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetBlackListByIDNoInEmployeeBlackList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
         #endregion
 
         public GetAgentTypeLabelEliteRp GetAgentTypeLabelElite(GetAgentTypeLabelEliteRt pRt) {

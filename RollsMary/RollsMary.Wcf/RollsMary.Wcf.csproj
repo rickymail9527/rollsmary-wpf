@@ -535,6 +535,7 @@
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeLabelRp.cs" />
     <Compile Include="ResponseModels\Agent\CheckAgentAccAppFormVisibilityRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPointExpCreditRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetBlackListByIDNoInEmployeeBlackListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListImportRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListInfoByMatchKeyV2Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListListRp.cs" />

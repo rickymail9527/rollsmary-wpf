@@ -3287,6 +3287,18 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public async Task<GetBlackListByIDNoInEmployeeBlackListRp> GetBlackListByIDNoInEmployeeBlackList(GetBlackListByIDNoInEmployeeBlackListRt pRt) {
+            GetBlackListByIDNoInEmployeeBlackListRp _rtn = new GetBlackListByIDNoInEmployeeBlackListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBlackListByIDNoInEmployeeBlackListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
         #endregion BlackListLst
 
         #region SUNERP

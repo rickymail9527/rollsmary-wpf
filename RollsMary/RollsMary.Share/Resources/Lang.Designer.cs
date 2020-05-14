@@ -5659,6 +5659,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 該證件號碼已在員工黑名單上.
+        /// </summary>
+        public static string global_msgInfoBlackListIDNoInEmployeeBlackList {
+            get {
+                return ResourceManager.GetString("global_msgInfoBlackListIDNoInEmployeeBlackList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 必須輸入黑名單名稱/譯音/證件號碼其中一項.
         /// </summary>
         public static string global_msgInfoBlackListNameOrTransliterateOrIDNo {

@@ -33830,4 +33830,7 @@
   <data name="txtPoker" xml:space="preserve">
     <value>撲克</value>
   </data>
+  <data name="global_msgInfoBlackListIDNoInEmployeeBlackList" xml:space="preserve">
+    <value>該證件號碼已在員工黑名單上</value>
+  </data>
 </root>

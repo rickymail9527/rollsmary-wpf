@@ -7,6 +7,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 
 namespace RollsMary.Agent.ViewModel {
@@ -113,10 +114,28 @@ namespace RollsMary.Agent.ViewModel {
             set {
                 Set(() => IsCompBlackList, ref _IsCompBlackList, value);
                 RaisePropertyChanged("VisCompNoBlackLst");
+                RaisePropertyChanged("BlackListIDNo");
             }
         }
+
         public bool VisCompNoBlackLst {
             get { return IsCompBlackList == "COMP"; }
+        }
+
+        //2020-05-13 OP#38426 FEATURE [黑名單]新增優化   
+        private string _BlackListIDNo;
+        public string BlackListIDNo {
+            get {
+
+                if (IsCompBlackList == "EMPLOYEE" && !string.IsNullOrEmpty(_BlackListIDNo)) {
+                    CheckBlackListByIDNoInEmployeeBlackList(_BlackListIDNo);
+                }
+                return _BlackListIDNo;
+            }
+            set {
+                Set(() => BlackListIDNo, ref _BlackListIDNo, value);
+
+            }
         }
 
 
@@ -152,6 +171,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public override bool Before_SaveCommand() {
             BlackListResult.BlackListType = IsCompBlackList;
+            BlackListResult.IDNo = BlackListIDNo;
             if (IsCompBlackList != "COMP") {
                 BlackListResult.BlackListCompNo = 0;
             }
@@ -191,6 +211,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private async void LoadData() {
             IsCompBlackList = "";
+            BlackListIDNo = "";
             UcCompanyVM.wCompNo = LoginInfo.wCompNo;
             GetBlackList_ByRowIDRp _c = await _repository.GetBlackList_ByRowID((ParamIn == null) ? -1 : ((EditAgentMessage)ParamIn).RowId);
             BlackListResult = _c.wLst;
@@ -202,6 +223,7 @@ namespace RollsMary.Agent.ViewModel {
                     BlackListResult.BlackListCompNo = 0;
                 }
                 UcPhotooSUNERVM1.wRefRID = BlackListResult.RowID;
+                BlackListIDNo = BlackListResult.IDNo;
                 IsEnable = false;
 
             } else {
@@ -244,6 +266,18 @@ namespace RollsMary.Agent.ViewModel {
                 base.Run_CloseCommand();
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+            }
+        }
+
+
+        private async void CheckBlackListByIDNoInEmployeeBlackList(string BlackListIDNo) {
+            var _rp = await _repository.GetBlackListByIDNoInEmployeeBlackList(new GetBlackListByIDNoInEmployeeBlackListRt { pIDNo = BlackListIDNo });
+            if (_rp.msg == "OK") {
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    ShowMessage(DialogType.Error, Lang.global_msgInfoBlackListIDNoInEmployeeBlackList);
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
         }
 
