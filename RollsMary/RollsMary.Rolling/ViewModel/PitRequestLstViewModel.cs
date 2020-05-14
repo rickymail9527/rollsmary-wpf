@@ -1045,7 +1045,6 @@ namespace RollsMary.Rolling.ViewModel {
 
         private bool CheckFollowUpTogether(long _pitRequestRID) {
             var _followUp = GetPitRequestLst_WorkStart.Where(q => q.FollowUpTogether == 'Y');
-            var tets1 = GetPitRequestLst_WorkStart.Where(x => x.RowID == _pitRequestRID).ToList().FirstOrDefault();
             if (_followUp.Count() > 0) {
                 if (GetPitRequestLst_WorkStart.Where(x => x.RowID == _pitRequestRID).ToList().FirstOrDefault().FollowUpTogether == 'N') {
                     return false;
