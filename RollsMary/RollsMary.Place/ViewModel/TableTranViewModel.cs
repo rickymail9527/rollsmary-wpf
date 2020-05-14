@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RollsMary.Share.Models;
+using RollsMary.Share.Global.OptionLst;
 
 
 namespace RollsMary.Place.ViewModel {
@@ -53,15 +54,11 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        public List<CurrencyModel> CurrCodeResult
-        {
-            get
-            {
-                List<CurrencyModel> _rtn;
-                _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
-                
-                return _rtn;
-            }
+
+        List<Option> __currCodeList = new List<Option>();
+        public List<Option> CurrCodeList {
+            get { return __currCodeList; }
+            set { Set(() => CurrCodeList, ref __currCodeList, value); }
         }
 
 
@@ -158,6 +155,17 @@ namespace RollsMary.Place.ViewModel {
             if (TableResult != null) {
                 _UcCompanyVM.SelectedCompany = _UcCompanyVM.CompanyResult.Where(r => r.wCompNo == TableResult.wCompNo).FirstOrDefault();
             }
+             string _currCodeAvailable = LoginInfo.wCurrCodeAvailable;
+            if (LoginInfo.wCompLocationGrp == "mac01") {
+                        _currCodeAvailable += ",HKD";
+                        _currCodeAvailable += ",CNY";
+                    } else {
+                        _currCodeAvailable += ",CNY"; // oversea, if R card, then 'RMB'
+                    }
+
+            string[] _includeCurrCode = _currCodeAvailable.Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+            CurrCodeLst _currCodeTypeLst = new CurrCodeLst();
+            CurrCodeList = CurrCodeLst.Options.OrderBy(p => p.Title).Where(q => _includeCurrCode.Contains(q.Key)).Distinct().ToList();
         }
 
         private async void SaveData() {

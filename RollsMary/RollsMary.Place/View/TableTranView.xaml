@@ -57,8 +57,13 @@
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="50,10,0,0">
                     <TextBlock Text="{x:Static lang:Lang.txtMinAmt}" Style="{StaticResource LabelStyle}"/>
-                    <ComboBox DisplayMemberPath="wCurrCode" IsEnabled="True" ItemsSource="{Binding CurrCodeResult}"
-                            SelectedValue="{Binding TableResult.wCurrCode}" SelectedValuePath="wCurrCode" />
+                    <ComboBox
+                                            x:Name="cbCurrCode"
+                                            DisplayMemberPath="Title"
+                                            IsEnabled="{Binding AllowCurrCode}"
+                                            ItemsSource="{Binding CurrCodeList}"
+                                            SelectedValue="{Binding Path=TableResult.wCurrCode}"
+                                            SelectedValuePath="Key" />
                     <TextBox Text="{Binding TableResult.wMinAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"   IsEnabled="True" Style="{StaticResource TextBoxStyle}" />
                     <TextBlock
                             Margin="5,0,0,0"
