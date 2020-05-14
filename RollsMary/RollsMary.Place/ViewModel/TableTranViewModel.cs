@@ -8,6 +8,9 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using RollsMary.Share.Models;
+using RollsMary.Share.Global.OptionLst;
+
 
 namespace RollsMary.Place.ViewModel {
     public class TableTranViewModel : ViewModelBase {
@@ -51,6 +54,14 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+
+        List<Option> __currCodeList = new List<Option>();
+        public List<Option> CurrCodeList {
+            get { return __currCodeList; }
+            set { Set(() => CurrCodeList, ref __currCodeList, value); }
+        }
+
+
         private GetTable_ByRowIdResult _TableResult;
         public GetTable_ByRowIdResult TableResult { get { return _TableResult; } set { Set(() => TableResult, ref _TableResult, value); } }
 
@@ -68,6 +79,7 @@ namespace RollsMary.Place.ViewModel {
         private bool _IsEdit = true;
         public bool IsEdit { get { return _IsEdit; } set { Set(() => IsEdit, ref _IsEdit, value); } }
 
+    
         #endregion getter and setter
 
         #region ICommand
@@ -143,13 +155,26 @@ namespace RollsMary.Place.ViewModel {
             if (TableResult != null) {
                 _UcCompanyVM.SelectedCompany = _UcCompanyVM.CompanyResult.Where(r => r.wCompNo == TableResult.wCompNo).FirstOrDefault();
             }
+             string _currCodeAvailable = LoginInfo.wCurrCodeAvailable;
+            if (LoginInfo.wCompLocationGrp == "mac01") {
+                        _currCodeAvailable += ",HKD";
+                        _currCodeAvailable += ",CNY";
+                    } else {
+                        _currCodeAvailable += ",CNY"; // oversea, if R card, then 'RMB'
+                    }
 
+            string[] _includeCurrCode = _currCodeAvailable.Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+            CurrCodeLst _currCodeTypeLst = new CurrCodeLst();
+            CurrCodeList = CurrCodeLst.Options.OrderBy(p => p.Title).Where(q => _includeCurrCode.Contains(q.Key)).Distinct().ToList();
         }
 
         private async void SaveData() {
             List<GetTable_ByRowIdResult> _tables = new List<GetTable_ByRowIdResult>();
+
+            
             _tables.Add(TableResult);
             SetTableRt _rt = new SetTableRt() {
+                
                 pData = _tables.ToArray(),
                 bActionType = PageActionType == ActionType.INSERT ? 'I' : 'U',
                 bMainCompNo = LoginInfo.wCompMainNo

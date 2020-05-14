@@ -882,6 +882,7 @@
     <Compile Include="Infos\Report\OtherReport\RptMDWinLossV4.cs" />
     <Compile Include="Infos\Report\OtherReport\RptMDWinLossV5.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPitContact.cs" />
+    <Compile Include="Infos\Report\PlaceReport\ExRptPitTranRequestApi.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptRptPokerCounterBal.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptPokerAgentAndUpLvlAgentCommAmt.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptRptPokerTotalRolling.cs" />

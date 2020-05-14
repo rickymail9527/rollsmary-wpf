@@ -759,6 +759,15 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 埸面預約功能報表(RIOUPENASETTLERPT)
+                // 埸面預約功能報表
+                case "RPITTRANREQUESTAPIRPT":
+                    _rpt = new ExRptPitTranRequestApi(__valCollect);
+                    //  _rtnArr = ExRptPitContact(pIsReturnStream);
+                    break;
+                #endregion
+
+
                 #region 埸面跟單人報表(RIOUPENASETTLERPT)
                 // 埸面跟單人報表
                 case "RPITTRANFOLLOWERRPT":
