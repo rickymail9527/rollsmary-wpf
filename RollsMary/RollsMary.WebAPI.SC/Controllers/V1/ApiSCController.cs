@@ -359,21 +359,23 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     } else if (_rp.sys_function == "SET_AGENT_AUTH") {
                         SetAgentAuth_Data _saad = new SetAgentAuth_Data();
                         _saad = _rp.SetAgentAuth_Data.FirstOrDefault();
-                        if (string.IsNullOrEmpty(_saad.pAuthIdentity)) {
-                            _rtn.wMsgNo = 999;
-                            _rtn.wSuccess = false;
-                            _rtn.wMsg += "AuthIdentity cannot be null.";
-                            _isValid = false;
-                        } else if (_saad.Lst == null) {
+                        //if (string.IsNullOrEmpty(_saad.pAuthIdentity)) {
+                        //    _rtn.wMsgNo = 999;
+                        //    _rtn.wSuccess = false;
+                        //    _rtn.wMsg += "AuthIdentity cannot be null.";
+                        //    _isValid = false;
+                        //} else 
+                        if (_saad.Lst == null) {
                             _rtn.wMsgNo = 999;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "AgentAuthAceessRight List cannot be null.";
                             _isValid = false;
                         } else if (_saad.pSex == '\0') {
-                            _rtn.wMsgNo = 999;
-                            _rtn.wSuccess = false;
-                            _rtn.wMsg += "Sex cannot be null.";
-                            _isValid = false;
+                            _saad.pSex = char.MinValue;
+                            //_rtn.wMsgNo = 999;
+                            //_rtn.wSuccess = false;
+                            //_rtn.wMsg += "Sex cannot be null.";
+                            //_isValid = false;
                         }
                     } else if (_rp.sys_function == "SYNC_EXPENSE_V2") {
                         if (_rp.SunTrip_SyncExpense_Data.Any(d => !string.IsNullOrEmpty(d.currCode) && !Enum.GetNames(typeof(EXP_CURRCODE)).Contains(d.currCode))) {
@@ -3847,6 +3849,11 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             return _rp;
         }
 
+        /// <summary>
+        /// 2.12 SUN_GetAllowTransferLocation    
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         [HttpPost]
         [EnableCors(origins: "*", headers: "*", methods: "*")]
         public SUN_GetAllowTransferLocationRp SUN_GetAllowTransferLocation(SUN_GetAllowTransferLocationRt pRt) {
@@ -3868,6 +3875,11 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             return _rtn;
         }
 
+        /// <summary>
+        /// 2.11 SUN_GetTransferPreview
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         [HttpPost]
         [EnableCors(origins: "*", headers: "*", methods: "*")]
         public SUN_GetTransferPreviewRp SUN_GetTransferPreview(SetRequest pRt) {

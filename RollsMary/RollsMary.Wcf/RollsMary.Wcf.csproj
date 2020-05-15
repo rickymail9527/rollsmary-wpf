@@ -1769,6 +1769,7 @@
     <Compile Include="ResponseModels\Store\GetAgentProfileHoldChipTranListRp.cs" />
     <Compile Include="ResponseModels\Store\GetBPlayTranDtl_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetBlackListInfoByMatchKeyV2Rp.cs" />
+    <Compile Include="ResponseModels\Store\GetCapitalTran_FreezeSourceRp.cs" />
     <Compile Include="ResponseModels\Store\GetGroupMarkerInfo_ByAgentRp.cs" />
     <Compile Include="ResponseModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetProgramCentreAgentRp.cs" />

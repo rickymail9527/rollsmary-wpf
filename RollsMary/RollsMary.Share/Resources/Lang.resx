@@ -33806,4 +33806,22 @@
   <data name="txtQRCode_Apps_Sys_CName" xml:space="preserve">
     <value>系統姓名</value>
   </data>
+  <data name="txtOccupiedRoom" xml:space="preserve">
+    <value>包房</value>
+  </data>
+  <data name="txtMinAmt" xml:space="preserve">
+    <value>最低金額</value>
+  </data>
+  <data name="typeRPITTRANREQUESTAPIRPT_Report" xml:space="preserve">
+    <value>場面預約功能報表</value>
+  </data>
+  <data name="txtTranType" xml:space="preserve">
+    <value>操作類型</value>
+  </data>
+  <data name="txtMarkerCheckIn" xml:space="preserve">
+    <value>簽碼</value>
+  </data>
+  <data name="txtMinAmt_tenk" xml:space="preserve">
+    <value>最低金額(萬)</value>
+  </data>
 </root>
