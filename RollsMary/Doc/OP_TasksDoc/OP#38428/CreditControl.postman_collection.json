@@ -20,12 +20,11 @@
 					}
 				},
 				"url": {
-					"raw": "localhost/RollsMary.WebAPI.SUN/ApiCreditControl/V1/GetCreditControlAssetByAgentCodeIn",
+					"raw": "{{DOMAIN_URL}}/ApiCreditControl/V1/GetCreditControlAssetByAgentCodeIn",
 					"host": [
-						"localhost"
+						"{{DOMAIN_URL}}"
 					],
 					"path": [
-						"RollsMary.WebAPI.SUN",
 						"ApiCreditControl",
 						"V1",
 						"GetCreditControlAssetByAgentCodeIn"
@@ -49,12 +48,11 @@
 					}
 				},
 				"url": {
-					"raw": "localhost/RollsMary.WebAPI.SUN/ApiCreditControl/V1/GetAgentCreditHistory",
+					"raw": "{{DOMAIN_URL}}/ApiCreditControl/V1/GetAgentCreditHistory",
 					"host": [
-						"localhost"
+						"{{DOMAIN_URL}}"
 					],
 					"path": [
-						"RollsMary.WebAPI.SUN",
 						"ApiCreditControl",
 						"V1",
 						"GetAgentCreditHistory"
@@ -78,12 +76,11 @@
 					}
 				},
 				"url": {
-					"raw": "localhost/RollsMary.WebAPI.SUN/ApiCreditControl/V1/GetCreditControl",
+					"raw": "{{DOMAIN_URL}}/ApiCreditControl/V1/GetCreditControl",
 					"host": [
-						"localhost"
+						"{{DOMAIN_URL}}"
 					],
 					"path": [
-						"RollsMary.WebAPI.SUN",
 						"ApiCreditControl",
 						"V1",
 						"GetCreditControl"
@@ -107,12 +104,11 @@
 					}
 				},
 				"url": {
-					"raw": "localhost/RollsMary.WebAPI.SUN/ApiAgent/V1/GetAgentCreditSummary",
+					"raw": "{{DOMAIN_URL}}/ApiAgent/V1/GetAgentCreditSummary",
 					"host": [
-						"localhost"
+						"{{DOMAIN_URL}}"
 					],
 					"path": [
-						"RollsMary.WebAPI.SUN",
 						"ApiAgent",
 						"V1",
 						"GetAgentCreditSummary"
@@ -136,12 +132,11 @@
 					}
 				},
 				"url": {
-					"raw": "localhost/RollsMary.WebAPI.SUN/ApiCreditControl/V1/GetCreditControlContactPastSolution",
+					"raw": "{{DOMAIN_URL}}/ApiCreditControl/V1/GetCreditControlContactPastSolution",
 					"host": [
-						"localhost"
+						"{{DOMAIN_URL}}"
 					],
 					"path": [
-						"RollsMary.WebAPI.SUN",
 						"ApiCreditControl",
 						"V1",
 						"GetCreditControlContactPastSolution"
@@ -165,15 +160,14 @@
 					}
 				},
 				"url": {
-					"raw": "localhost/RollsMary.WebAPI.SUN/ApiCreditControl/V1/GetCreditControlContactPastSolution",
+					"raw": "{{DOMAIN_URL}}/ApiCreditControl/V1/GetCreditControlContactPastResponse",
 					"host": [
-						"localhost"
+						"{{DOMAIN_URL}}"
 					],
 					"path": [
-						"RollsMary.WebAPI.SUN",
 						"ApiCreditControl",
 						"V1",
-						"GetCreditControlContactPastSolution"
+						"GetCreditControlContactPastResponse"
 					]
 				}
 			},
@@ -194,12 +188,11 @@
 					}
 				},
 				"url": {
-					"raw": "localhost/RollsMary.WebAPI.SUN/ApiCreditControl/V1/GetCreditControlAgentDocument",
+					"raw": "{{DOMAIN_URL}}/ApiCreditControl/V1/GetCreditControlAgentDocument",
 					"host": [
-						"localhost"
+						"{{DOMAIN_URL}}"
 					],
 					"path": [
-						"RollsMary.WebAPI.SUN",
 						"ApiCreditControl",
 						"V1",
 						"GetCreditControlAgentDocument"
@@ -223,12 +216,11 @@
 					}
 				},
 				"url": {
-					"raw": "localhost/RollsMary.WebAPI.SUN/ApiCreditControl/V1/SetCreditControlAsset",
+					"raw": "{{DOMAIN_URL}}/ApiCreditControl/V1/SetCreditControlAsset",
 					"host": [
-						"localhost"
+						"{{DOMAIN_URL}}"
 					],
 					"path": [
-						"RollsMary.WebAPI.SUN",
 						"ApiCreditControl",
 						"V1",
 						"SetCreditControlAsset"
@@ -252,12 +244,11 @@
 					}
 				},
 				"url": {
-					"raw": "localhost/RollsMary.WebAPI.SUN/ApiCreditControl/V1/SetCreditControl",
+					"raw": "{{DOMAIN_URL}}/ApiCreditControl/V1/SetCreditControl",
 					"host": [
-						"localhost"
+						"{{DOMAIN_URL}}"
 					],
 					"path": [
-						"RollsMary.WebAPI.SUN",
 						"ApiCreditControl",
 						"V1",
 						"SetCreditControl"
@@ -281,12 +272,11 @@
 					}
 				},
 				"url": {
-					"raw": "localhost/RollsMary.WebAPI.SUN/ApiCreditControl/V1/SetDocuments",
+					"raw": "{{DOMAIN_URL}}/ApiCreditControl/V1/SetDocuments",
 					"host": [
-						"localhost"
+						"{{DOMAIN_URL}}"
 					],
 					"path": [
-						"RollsMary.WebAPI.SUN",
 						"ApiCreditControl",
 						"V1",
 						"SetDocuments"
