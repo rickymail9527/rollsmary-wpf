@@ -330,6 +330,7 @@ BEGIN
 	END
 
 	IF @pAgentMDTelXML IS NOT NULL
+	BEGIN
 		SELECT
 			RowNum = ROW_NUMBER() OVER(ORDER BY RowID), 
 			*
@@ -347,6 +348,7 @@ BEGIN
 			Relation varchar(15),
 			RecordState VARCHAR(1)
 		)
+	END
 
 	IF @pAgentMDInfoXML IS NOT NULL
 	BEGIN
@@ -383,7 +385,9 @@ BEGIN
 		END
 	END
 
-	IF @pAgentMDTelXML IS NOT NULL AND EXISTS(
+	IF @pAgentMDTelXML IS NOT NULL 
+	BEGIN
+		IF EXISTS(
 		SELECT 
 			1
 		FROM 
@@ -406,13 +410,12 @@ BEGIN
 			RecType = 'COMP'
 		AND
 			(c.RowID IS NULL OR md.RowID IS NULL))
-	BEGIN
-		SET @pErrCode = 1401
-		SET @pErrMsg = N'AgentTel有不存在的AgentCompInfo RowID(s)。'
-		RETURN;
+		BEGIN
+			SET @pErrCode = 1401
+			SET @pErrMsg = N'AgentTel有不存在的AgentCompInfo RowID(s)。'
+			RETURN;
+		END
 	END
-		
-
 	/*IF(SELECT COUNT(1) 
 	FROM #sDataSetAgentMD sdsam
 	INNER JOIN dbo.AgentMD eam ON eam.RowID = sdsam.RowID
@@ -560,7 +563,7 @@ BEGIN
 					ISNULL(BusinessType,'') AS BusinessType,
 					ISNULL(BusinessCategory,'') AS BusinessCategory,
 					ISNULL(UpdBy,0) AS UpdBy,
-					ISNULL(UpdDt,dbo.fnUTC8Now()) AS UpdDt,
+					ISNULL(UpdDt,@sNow) AS UpdDt,
 					ISNULL(DialCode,'') AS DialCode,
 					ISNULL(Tel,'') AS Tel,
 					ISNULL(CountryCode,'') AS CountryCode,
@@ -604,7 +607,7 @@ BEGIN
 					RecordState AS RecordState,
 					ISNULL(CapitalAmt,0) AS CapitalAmt,
 				    ISNULL(UpdBy,0) AS UpdBy,
-					ISNULL(UpdDt,dbo.fnUTC8Now()) AS UpdDt,
+					ISNULL(UpdDt,@sNow) AS UpdDt,
 					ISNULL(Remark,'') AS Remark,
 					ISNULL(GamblingType,'-1') AS GamblingType
 				FROM #sDataSetAgentMDOtherInfo s
@@ -619,7 +622,7 @@ BEGIN
 		BEGIN
 			SELECT @sAgentMDTelXMLStr = (
 				SELECT RowID AS RowID, 
-					@sRefRID AS RefRID, 
+					s.RefRID AS RefRID, 
 					ISNULL(RecType,'') AS RecType, 
 					DialCode AS DialCode, 
 					Tel AS Tel, 
@@ -632,7 +635,7 @@ BEGIN
 					ROOT('DataSet')
 				)
 				
-			EXEC [spa].[SetAgentMDTel] @sAgentMDTelXMLStr, @pMainCompNo, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT,'N'
+			EXEC [spa].[SetAgentMDTel] @sAgentMDTelXMLStr, @pMainCompNo, @pUpdBy, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT,'N'
 		END
 		--SELECT @sAgentMDTelXMLStr, @pMainCompNo, @pNonceToken, @pErrCode,@pErrMsg
 

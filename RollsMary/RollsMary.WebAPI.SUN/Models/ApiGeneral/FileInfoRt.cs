@@ -15,5 +15,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiGeneral {
         public string File { get; set; }
         [JsonProperty("fileName")]
         public string FileName { get; set; }
+        [JsonIgnore]
+        public string RefTable { get; set; }
+        [JsonIgnore]
+        public long RefRID { get; set; }
     }
 }

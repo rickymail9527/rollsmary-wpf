@@ -731,66 +731,6 @@
       <Column Name="wAmountType" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptMDV4CreditSummary" Method="GetRptMDV4CreditSummary">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetRptMDV4CreditSummaryResult">
-      <Column Name="wOutstanding_CAP_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_MTH_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_MASTER_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_CREDIT_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_CIO_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_CH_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_Y_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_F_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSumOutstanding_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_CAP_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_MTH_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_MASTER_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_CREDIT_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_CIO_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_CH_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_Y_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_F_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSumOutstanding_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_CAP_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_MTH_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_MASTER_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_CREDIT_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_CIO_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_CH_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_Y_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_F_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSumTTLOutstanding_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_CAP_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_MTH_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_MASTER_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_CREDIT_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_CIO_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_CH_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_Y_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTTLOutstanding_F_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSumTTLOutstanding_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMaxDayPassed_CAP" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMaxDayPassed_MTH" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMaxDayPassed_MASTER" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMaxDayPassed_CREDIT" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMaxDayPassed_CIO" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMaxDayPassed_CH" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMaxDayPassed_Y" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMaxDayPassed_F" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMaxDayPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCreditCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMthInterestAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wForeignCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMasterCasinoCreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCashLoanAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCreditAmtForeign" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCreditAmtYellow" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCreditPresetAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentByCodeIn" Method="GetAgentByCodeIn">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetAgentByCodeInResult">
@@ -886,61 +826,6 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetDocumentByCategoryAndTypes" Method="GetDocumentByCategoryAndTypes">
-    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCategory" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pTypes" Type="System.String" DbType="VarChar(500)" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetDocumentByCategoryAndTypesResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wRefTable" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wRefRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wFileDataStreamID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
-      <Column Name="wDocName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wDocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wCategory" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wSizeType" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetDocumentByRowID" Method="GetDocumentByRowID">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetDocumentByRowIDResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wRefTable" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wRefRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wFileDataStreamID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
-      <Column Name="wDocName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wDocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wCategory" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wSizeType" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUNCRM_GetAgentProfile" Method="SUNCRM_GetAgentProfile">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="SUNCRM_GetAgentProfileResult">
@@ -988,12 +873,75 @@
       <Column Name="wAmountType" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetDocumentTotalByCategoryAndTypes" Method="GetDocumentTotalByCategoryAndTypes">
-    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pCategory" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pTypes" Type="System.String" DbType="VarChar(500)" />
-    <ElementType Name="GetDocumentTotalByCategoryAndTypesResult">
-      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+  <Function Name="spq.GetRptMDV4CreditSummary" Method="GetRptMDV4CreditSummary">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetRptMDV4CreditSummaryResult">
+      <Column Name="wOutstanding_CAP_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_MTH_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_MASTER_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_CREDIT_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_CIO_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_CH_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_Y_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_F_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_P_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSumOutstanding_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_CAP_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_MTH_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_MASTER_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_CREDIT_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_CIO_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_CH_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_Y_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_F_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_P_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSumOutstanding_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_CAP_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_MTH_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_MASTER_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_CREDIT_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_CIO_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_CH_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_Y_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_F_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_P_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSumTTLOutstanding_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_CAP_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_MTH_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_MASTER_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_CREDIT_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_CIO_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_CH_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_Y_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_F_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLOutstanding_P_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSumTTLOutstanding_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMaxDayPassed_CAP" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMaxDayPassed_MTH" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMaxDayPassed_MASTER" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMaxDayPassed_CREDIT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMaxDayPassed_CIO" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMaxDayPassed_CH" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMaxDayPassed_Y" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMaxDayPassed_F" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMaxDayPassed_P" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMaxDayPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCreditCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMthInterestAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wForeignCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMasterCasinoCreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCashLoanAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCreditAmtForeign" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCreditAmtYellow" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wPokerCreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCreditPresetAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTTLFreezeAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wURemark" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wOverdueAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

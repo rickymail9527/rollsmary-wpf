@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.Validator.Agent {
         }
 
         private bool CheckRecordStatusKeyValid(RecordStatus pRecordStatus) {
-            return pRecordStatus != RecordStatus.UNKNOWN;
+            return Share.Global.Constants.General.VALID_RECORD_STATUS_LIST.Any(opt => opt == pRecordStatus);
         }
     }
 }

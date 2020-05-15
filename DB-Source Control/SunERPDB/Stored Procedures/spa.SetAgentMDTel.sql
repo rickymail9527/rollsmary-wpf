@@ -7,6 +7,7 @@ CREATE PROCEDURE [spa].[SetAgentMDTel]
 (
 	@pXML		    XML,
 	@pMainCompNo	INT,
+	@pUpdBy			BIGINT,
 	@pNonceToken	VARCHAR(64), 
 	@pErrCode		INT = 0 OUTPUT,
 	@pErrMsg		NVARCHAR(200) OUTPUT,
@@ -86,10 +87,10 @@ BEGIN
 						INNER JOIN RollsMary.dbo.mCountry mc ON mc.RowID = ct.RowID
 					)
 					INSERT INTO 
-						[dbo].[AgentMDTel](RowID, RefRID, RecType,  DialCode, Tel, Seq, CountryCode, Relation)
+						[dbo].[AgentMDTel](RowID, RefRID, RecType,  DialCode, Tel, Seq, CountryCode, Relation, CrtBy, CrtDt, UpdBy, UpdDt, RecStatus)
 					SELECT
 							@sRowID, dss.RefRID, dss.RecType, dss.DialCode, dss.Tel, ISNULL(dss.Seq, 0), IIF(ISNULL(dss.CountryCode,'') = '', c.wCountryCode, dss.CountryCode),
-							Relation
+							Relation, @pUpdBy, @sUpdDt, @pUpdBy, @sUpdDt, 'A'
 					FROM
 						#sDataSet_SetAgentMDTel dss
 					LEFT JOIN cteCountry c ON c.wDialCode = dss.DialCode
@@ -118,7 +119,9 @@ BEGIN
 						Tel = tmp.Tel, 
 						ct.Seq = ISNULL(tmp.Seq, ct.Seq), 
 						CountryCode = IIF(ISNULL(tmp.CountryCode,'') = '', c.wCountryCode, tmp.CountryCode),
-						Relation = tmp.Relation
+						Relation = tmp.Relation,
+						UpdBy = @pUpdBy,
+						UpdDt = @sUpdDt
 					FROM
 	            		[dbo].[AgentMDTel] ct 
 					INNER JOIN
@@ -131,7 +134,10 @@ BEGIN
 
 					--Delete mean update wExpireDate to now
 
-					DELETE ct
+					UPDATE 
+						ct
+					SET
+						RecStatus = 'T'
 					FROM 							
 	            		[dbo].[AgentMDTel] ct 
 					INNER JOIN

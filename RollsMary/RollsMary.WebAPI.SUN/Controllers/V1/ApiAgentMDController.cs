@@ -69,7 +69,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             if (checkResult != null)
                 return checkResult;
             Func<SUNCRMApiResponseBase, GetEAgentMDTelListRp> logic = pRp => {
-                return _agentMDService.RetrieveEAgentMDTelList(pEAgentMDTelRt.AgentCodeIn, pEAgentMDTelRt.RecType);
+                return _agentMDService.RetrieveEAgentMDTelList(pEAgentMDTelRt.RefRID, pEAgentMDTelRt.RecType);
             };
             return Json(Execute(null, logic));
         }
@@ -145,8 +145,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;
+            foreach (var doc in pUploadDocumentsRt.FileInfoList) {
+                doc.RefTable = ConstantString.AGENTMD_COMP_TABLE_NAME;
+                doc.RefRID = pUploadDocumentsRt.RefRID;
+            }
             SetAgentDocumentsRp rp = new SetAgentDocumentsRp();
-            Func<SUNCRMApiResponseBase, Task<SetAgentDocumentsRp>> logic = async pRp => await SetDocumentsAsync(_documentService, ConstantString.AGENTMD_COMP_TABLE_NAME, pUploadDocumentsRt.RefRID, ConstantString.DOCUMENT_CAT_AGENTMD, pUploadDocumentsRt, pRp);
+            Func<SUNCRMApiResponseBase, Task<SetAgentDocumentsRp>> logic = async pRp => await SetDocumentsAsync(_documentService, ConstantString.DOCUMENT_CAT_AGENTMD, pUploadDocumentsRt, pRp);
             return Json(await ExecuteAsync(rp, logic));
         }
         #endregion

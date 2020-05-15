@@ -16,5 +16,13 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
         public int Seq { get; set; }
         [JsonProperty("relation")]
         public string Relation { get; set; }
+        [JsonProperty("crtBy")]
+        public int CrtBy { get; set; }
+        [JsonProperty("crtByName")]
+        public string CrtByName { get; set; }
+        [JsonProperty("updBy")]
+        public int UpdBy { get; set; }
+        [JsonProperty("updByName")]
+        public string UpdByName { get; set; }
     }
 }

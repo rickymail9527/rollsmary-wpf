@@ -40,10 +40,11 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent {
                     if (!bAgentExist)
                         throw new Exception("There is not \"active\" agent with the agent code.");
                     else {
-                        GetAgentCreditSummary result = dc.GetRptMDV4CreditSummary(pAgentCodeIn).Select(r => new GetAgentCreditSummary() {
+                        GetAgentCreditSummary result = dc.GetRptMDV4CreditSummary(pAgentCodeIn, "Y").Select(r => new GetAgentCreditSummary() {
                             DirectCreditAmt = r.wCreditAmt,
                             TempCreditAmt = r.wCreditPresetAmt,
-                            TotalCreditDebitAmt = (r.wSumTTLOutstanding_N ?? 0) + (r.wSumTTLOutstanding_OD ?? 0)
+                            TotalCreditDebitAmt = (r.wSumTTLOutstanding_N ?? 0) + (r.wSumTTLOutstanding_OD ?? 0),
+                            TotalOverdueAmt = r.wOverdueAmt
                         }).FirstOrDefault();
                         return result;
                     }

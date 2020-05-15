@@ -37,8 +37,8 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
             return _agentMDRepository.RetrieveEAgentMDInfo(pAgentCodeIn, string.Empty, pIsNew);
         }
 
-        public GetEAgentMDTelListRp RetrieveEAgentMDTelList(string pAgentCodeIn, string pRecType) {
-            return _agentMDRepository.RetrieveEAgentMDTelList(pAgentCodeIn, pRecType);
+        public GetEAgentMDTelListRp RetrieveEAgentMDTelList(long pRefRID, string pRecType) {
+            return _agentMDRepository.RetrieveEAgentMDTelList(pRefRID, pRecType);
         }
 
         public SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, SetEAgentMDTel[] pEAgentMDTelList, long pUpdBy) {
@@ -82,7 +82,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
         }
 
         public Tuple<int, List<GetDocumentByCategoryTypeRp>> RetrieveCompDocumentList(long pAgentRowID, string[] pTypeList, int pPage, int pPageSize) {
-            return _ownDocRepository.GetDocumentByCategoryAndTypes(pAgentRowID, ConstantString.DOCUMENT_CAT_AGENTMD, pTypeList == null ? AgentMDCompInfoDocumentType.TYPE_LIST : pTypeList, pPage, pPageSize);
+            return _ownDocRepository.GetDocumentByCategoryAndTypes(pAgentRowID, ConstantString.DOCUMENT_CAT_AGENTMD, pTypeList == null ? AgentMDCompInfoDocumentType.TYPE_LIST : pTypeList, new DocumentStatus[1] { DocumentStatus.ACTIVE }, pPage, pPageSize);
         }
     }
 }

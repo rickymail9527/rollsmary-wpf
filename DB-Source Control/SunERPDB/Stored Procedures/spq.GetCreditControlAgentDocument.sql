@@ -8,7 +8,7 @@ CREATE PROCEDURE [spq].[GetCreditControlAgentDocument]
 	@pAgentCodeIn			VARCHAR(14),
 	@pIncludeSubsidiary		CHAR(1) = 'Y',
 	@pStatus				CHAR(1) = '',
-	@pSizeType varchar(1) = 'O',
+	@pSizeType CHAR(1) = 'O',
 	@pPageNum INT,
 	@pPageSize INT
    
@@ -19,37 +19,36 @@ BEGIN
     DECLARE @sAgentCodeIn VARCHAR(14) = @pAgentCodeIn,
 	@sIncludeSubsidiary	CHAR(1) = @pIncludeSubsidiary,
 	@sStatus CHAR(1) = @pStatus,
-	@sSizeType varchar(1) = @pSizeType,
+	@sSizeType CHAR(1) = @pSizeType,
 	@sPageSize int = CASE WHEN ISNULL(@pPageSize, 0) = 0 THEN 10 WHEN @pPageSize = -1 THEN 999 ELSE @pPageSize END,
 	@sPageNum INT = CASE WHEN ISNULL(@pPageNum , 0) <= 0 THEN 1 ELSE @pPageNum END;
 	
-	/*
-	DECLARE @rtn TABLE (	
-		RowNum				int,
-		RowID				BIGINT NOT NULL,
-		CompNo				INT NOT NULL,
-		CageCodeIn			VARCHAR(14) NOT NULL,
-		RefRID				BIGINT NOT NULL,
-		FileDataStreamID	UNIQUEIDENTIFIER NOT NULL,
-		-- FileData			VARBINARY(MAX), -- removed on 14/10/2019
-		DocName			NVARCHAR(100), --附件
-		DocExt				VARCHAR(5),
-		Type				VARCHAR(20), --種類
-		Category			VARCHAR(20),
-		Des				NVARCHAR(100), -- 備註
-		Status				CHAR(1) NOT NULL, --狀態
-		UpdBy				BIGINT,
-		UpdDt				DATE, --日期
-		SysRemark       nvarchar(200),
-		AgentCodeIn		VARCHAR(14),
-		AgentCode_Display	NVARCHAR(30),
-		UpdByCName			NVARCHAR(30),
-		Guid				VARCHAR(30),
-		SizeType			char(1),
-		RecordCount		INT
-	)
-	SELECT * FROM @rtn r RETURN
-	--*/
+
+	--DECLARE @rtn TABLE (	
+	--	RowID				BIGINT NOT NULL,
+	--	CompNo				INT NOT NULL,
+	--	CageCodeIn			VARCHAR(14) NOT NULL,
+	--	RefRID				BIGINT NOT NULL,
+	--	FileDataStreamID	UNIQUEIDENTIFIER NOT NULL,
+	--	-- FileData			VARBINARY(MAX), -- removed on 14/10/2019
+	--	DocName			NVARCHAR(100), --附件
+	--	DocExt				VARCHAR(5),
+	--	Type				VARCHAR(20), --種類
+	--	Category			VARCHAR(20),
+	--	Des				NVARCHAR(100), -- 備註
+	--	Status				NVARCHAR(10) NOT NULL, --狀態
+	--	UpdBy				BIGINT,
+	--	UpdDt				DATE, --日期
+	--	SysRemark       nvarchar(200),
+	--	AgentCodeIn		VARCHAR(14),
+	--	AgentCode_Display	NVARCHAR(30),
+	--	UpdByCName			NVARCHAR(30),
+	--	Guid				VARCHAR(30),
+	--	SizeType			char(1),
+	--	RecordCount		INT
+	--)
+	--SELECT * FROM @rtn r RETURN
+
     DECLARE @tAgentCodeIn TABLE (
     	wAgentCodeIn VARCHAR(14) NOT NULL PRIMARY KEY
     )

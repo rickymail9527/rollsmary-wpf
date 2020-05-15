@@ -36,7 +36,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc {
             return rp;
         }
 
-        public async Task<List<long>> ManageDocuments(long pRefRID, string pRefTable, string pCategory, List<FileInfoRt> pFileInfoList, long pUpdBy) {
+        public async Task<List<long>> ManageDocuments(string pCategory, List<FileInfoRt> pFileInfoList, long pUpdBy) {
             var cageCodeIn = _agentRepository.GetCageCodeInBy(ConstantString.MOBILE_DOC_MAIN_COMPNO);
             if (string.IsNullOrWhiteSpace(cageCodeIn)) {
                 throw new Exception($"There is not cageCodeIn for the compNo: {ConstantString.MOBILE_DOC_MAIN_COMPNO}.");
@@ -49,7 +49,9 @@ namespace RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc {
                 string type = postedFile.Type;
                 string desc = postedFile.Desc;
                 RecordStatus recordStatus = postedFile.RecordStatus;
-                taskList.Add(Task<long?>.Factory.StartNew(() => SetDocument(pRefRID, pRefTable, pCategory, string.IsNullOrWhiteSpace(postedFile.File) ? null : Convert.FromBase64String(postedFile.File), postedFile.FileName, rowID, type, desc, recordStatus, cageCodeIn, currentTime, pUpdBy)));
+                string refTable = postedFile.RefTable;
+                long refRID = postedFile.RefRID;
+                taskList.Add(Task<long?>.Factory.StartNew(() => SetDocument(refRID, refTable, pCategory, string.IsNullOrWhiteSpace(postedFile.File) ? null : Convert.FromBase64String(postedFile.File), postedFile.FileName, rowID, type, desc, recordStatus, cageCodeIn, currentTime, pUpdBy)));
                 Thread.Sleep(1000);//avoid same Guids when generating a new guid at the same time
             }
             return await Task.WhenAll(taskList.ToArray()).ContinueWith(rowIDs => rowIDs.Result.Where(r => r.HasValue).Select(r => r.Value).ToList());

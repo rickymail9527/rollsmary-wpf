@@ -1,9 +1,10 @@
 ﻿using AutoMapper;
 using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
-using RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
 using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
+using RollsMary.WebAPI.SUN.Models.ApiCreditControl;
+using RollsMary.WebAPI.SUN.Models.ApiCreditControl.Domain;
 using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 using RollsMary.WebAPI.SUN.Models.ApiNonStandardLossNotice;
 using System;
@@ -37,8 +38,17 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
                     opt => opt.MapFrom(src => src.wFileData == null ? null : Convert.ToBase64String(src.wFileData.ToArray(), Base64FormattingOptions.None)));
                 cfg.CreateMap<SUN_GetNonStandardLossNoticeResult, GetNonStandardLossNoticeBaseRp>();
                 cfg.CreateMap<SUN_GetNonStandardLossNoticeTotalByStatusResult, GetNonStandardLossNoticeTotalItemRp>();
+                cfg.CreateMap<SetCreditControlAsset, SetCreditControlAssetDomain>().ForMember(dest => dest.RecordState,
+                    opt => opt.MapFrom(src => (char)src.RecordState));
+                cfg.CreateMap<SetCreditControl, SetCreditControlDomain>().ForMember(dest => dest.RecordState,
+                    opt => opt.MapFrom(src => (char)src.RecordState));
+                cfg.CreateMap<GetCreditControlContactAsset_ByAgentCodeInResult, GetCreditControlAssetByAgentCodeInItemRp>();
+                cfg.CreateMap<GetCreditControlResult, GetCreditControlItemRp>();
+                cfg.CreateMap<GetAgentCreditHistoryResult, GetAgentCreditHistoryItemRp>();
+                cfg.CreateMap<GetCreditControlContactPastSolutionResult, GetCreditControlContactPastSolutionItemRp>();
+                cfg.CreateMap<GetCreditControlContactPastResponseResult, GetCreditControlContactPastResponseItemRp>();
+                cfg.CreateMap<GetCreditControlAgentDocumentResult, GetCreditControlAgentDocumentItemRp>();
             });
-
             _mapper = config.CreateMapper();
         }
     }
