@@ -11,6 +11,7 @@ CREATE PROCEDURE [spq].[GetRptMarkerCutPenalty_AA77770_ChipTranSum]
 		Remark:參考sp:GetRptChipTranSum, 獲取AA77770包下線的存碼
 
 		2020-02-25 加上分貨幣
+		2020-05-15 fixed 線組顯示錯誤
 	*/
 	@pIBType		  VARCHAR(5),
 	@pLineGrp 		  NVARCHAR(10),
@@ -166,7 +167,7 @@ BEGIN
 		GROUP BY mab.wAgentCodeIn
 		HAVING SUM(mab.wCapitalAmt + mab.wForeignCapitalAmt) > 0
 	),cteShareAgentLevel AS(
-		SELECT staa.wAgentCodeIn,MIN(mal.wAgentLevel + 1) AS wAgentLevel --股東組的下一層
+		SELECT staa.wAgentCodeIn,MAX(mal.wAgentLevel + 1) AS wAgentLevel --股東組的下一層
 		FROM #sTempAgentAmt staa
 		INNER JOIN dbo.mAgentLevel mal ON mal.wAgentCodeIn = staa.wAgentCodeIn
 		WHERE (mal.wEffectYearMth <= @sYearMth AND (mal.wExpireYearMth = '' OR mal.wExpireYearMth >= @sYearMth)) AND
