@@ -21,8 +21,8 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         protected RelayCommand __SubmitCommand;
- 
 
+        protected RelayCommand __CancelCommand;
 
         /// <summary>
         /// Initializes a new instance of the PopupMessageQRCodeViewModel class.
@@ -39,6 +39,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             wAgentCode = _res.agentCode;
             wCName = _res.agentName;
+            wSysCName = _res.agentSysName;
             wAuthorName = _res.authorName;
             wServiceTypeName = _res.serviceTypeName;
             wAmount = _res.amount ?? 0;
@@ -60,6 +61,14 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
+        public RelayCommand CancelCommand {
+            get {
+                return __CancelCommand ??
+                       (__CancelCommand =
+                           new RelayCommand(() => PopupClose(false))
+                       );
+            }
+        }
 
         #endregion RelayCommand
 
@@ -87,6 +96,9 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         protected string __wCName = "";
         public string wCName { get { return __wCName; } private set { Set(() => wCName, ref __wCName, value); } }
+
+        protected string __wSysCName = "";
+        public string wSysCName { get { return __wSysCName; } private set { Set(() => wSysCName, ref __wSysCName, value); } }
 
         protected string __wAuthorName = "";
         public string wAuthorName { get { return __wAuthorName; } private set { Set(() => wAuthorName, ref __wAuthorName, value); } }

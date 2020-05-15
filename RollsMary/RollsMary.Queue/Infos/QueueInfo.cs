@@ -2,6 +2,8 @@
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
 using Newtonsoft.Json;
 using RollsMary.Data;
+using RollsMary.Data.Api.RequestModels;
+using RollsMary.Data.Api.ResponseModels;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Helper;
@@ -6653,6 +6655,37 @@ namespace RollsMary.Queue.Infos {
             }
         }
 
+        public void CheckIfNeedCheckInRemindComp(string pAgentCodeIn, string pRollTranNo, ref int? pErrCode, ref string pErrMsg) {
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+
+                    string _endPoint = _dc.GetSysTable_ByItemCode("BENEFITTOLIST_URL").Select(s => s.wValue).FirstOrDefault();
+                    BenefitToListRt _rt = new BenefitToListRt();
+                    _rt.agent_code_in = pAgentCodeIn;
+
+                    List<BenefitToList_Data> _rtnResult = null;
+                    string _hasBenefit = "N";
+                    try {
+                         _rtnResult = Utils.CallApi<List<BenefitToList_Data>>(_endPoint, "/benefits/withAgentCodeIn", _rt, 5000, Utils.CallApiMethod.POST);
+                        if (_rtnResult != null && _rtnResult.Where(s => s.count_unused > 0 || s.count_unused == -1).Any()) {
+                            _hasBenefit = "Y";
+                        }
+                    } catch (Exception _apiEx) {
+                        pErrCode = 999;
+                        pErrMsg = "Call Api withAgentCodeIn Failed：" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                    }
+
+                    if (AcsUtils.IsOutputMessageOK(pErrMsg, pErrCode)) {
+                        using (SUNERPDataContext _sunerpdc = new SUNERPDataContext(SUNERPConnectionString)) {
+                            _sunerpdc.SetSMSQueue_CheckInRemindComp(pRollTranNo, _hasBenefit, ref pErrCode, ref pErrMsg);
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("CheckIfNeedCheckInRemindComp", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         public void SetSMSQueProcsPitTran10MLoss(long? pRowID, string pUUID, ref int? pErrCode, ref string ErrMsg) {
             try {
 

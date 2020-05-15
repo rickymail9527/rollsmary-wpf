@@ -956,15 +956,33 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-        public GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
-            GetBlackListInfoByMatchKeyRp _rp = new GetBlackListInfoByMatchKeyRp();
+        public GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rp = new GetBlackListInfoByMatchKeyV2Rp();
 
             string _msg = String.Empty;
 
             try {
                 StoreInfo _info = new StoreInfo();
-                _rp.wLst = _info.GetBlackListInfoByMatchKey(pRt, ref _msg);
+                _rp.wLst = _info.GetBlackListInfoByMatchKeyV2(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetCapitalTran_FreezeSourceRp GetCapitalTran_FreezeSource(GetCapitalTran_FreezeSourceRt pRt) {
+            GetCapitalTran_FreezeSourceRp _rp = new GetCapitalTran_FreezeSourceRp();
+
+            string _msg = String.Empty;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetCapitalTran_FreezeSource(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;

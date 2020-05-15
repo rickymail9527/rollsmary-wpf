@@ -3,6 +3,7 @@ using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.Place.Helper;
 using RollsMary.Place.Service;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -21,6 +22,8 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private PlaceRepository _repository = new PlaceRepository();
+        private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
+        private string __function_url = "TableFollowManagement";
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.CEFTABLEFOLLOWMANAGEMENT;
@@ -34,13 +37,17 @@ namespace RollsMary.Place.ViewModel {
 
         public WindowsFormsHost MyWindowsFormsHost {
             get {
-                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == "SUNERP_CLIENT_URL" && w.wType == "SYS").FirstOrDefault();
+                if (SysInfo.IsDownTimeMode) {
+                    __sunerp_url_item_code = "SUNERP_CLIENT_DOWNTIME_URL";
+                }
+
+                var sysMode = SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     // ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;
                 }
                 if (_winFormsBrowser == null) {
-                    _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "TableFollowManagement");
+                    _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
                     _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                     _winFormsBrowser.MenuHandler = new MenuHandler();
                     //_winFormsBrowser.FrameLoadEnd += (sender, args) => {

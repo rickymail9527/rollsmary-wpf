@@ -91,7 +91,9 @@ namespace RollsMary.Store.Service {
 
         Task<SetBaseRp> CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt);
         Task<GetBPlayTranDtl_StoreRp> GetBPlayTranDtl_StoreAsync(GetBPlayTranDtl_StoreRt pRt);
-        Task<GetBlackListInfoByMatchKeyRp> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt);
+        Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
+
+        Task<GetCapitalTran_FreezeSourceRp> GetCapitalTran_FreezeSourceAsync(GetCapitalTran_FreezeSourceRt pRt);
 
         #region "SUNERP"
 

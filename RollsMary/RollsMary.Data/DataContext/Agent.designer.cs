@@ -2002,6 +2002,13 @@ namespace RollsMary.Data.DataContext.AgentContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetUsrSMSTel_ByAgentCodeInResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.CheckAgentAccAppFormVisibility")]
+		public ISingleResult<CheckAgentAccAppFormVisibilityResult> CheckAgentAccAppFormVisibility([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<CheckAgentAccAppFormVisibilityResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetCustomerMergerResult
@@ -93675,6 +93682,32 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wStatus != value))
 				{
 					this._wStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class CheckAgentAccAppFormVisibilityResult
+	{
+		
+		private string _wAccAppFormVisibility;
+		
+		public CheckAgentAccAppFormVisibilityResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccAppFormVisibility", DbType="VarChar(1)")]
+		public string wAccAppFormVisibility
+		{
+			get
+			{
+				return this._wAccAppFormVisibility;
+			}
+			set
+			{
+				if ((this._wAccAppFormVisibility != value))
+				{
+					this._wAccAppFormVisibility = value;
 				}
 			}
 		}

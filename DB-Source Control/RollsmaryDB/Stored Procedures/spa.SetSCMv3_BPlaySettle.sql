@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spa].[SetSCMv3_BPlaySettle]
 	/*
 		海外VERSION---
@@ -15,6 +14,7 @@ CREATE PROCEDURE [spa].[SetSCMv3_BPlaySettle]
 			真正上/下數 =  (上/下數 – (上/下數 * (政府稅率/100))) * 匯率
 		** 可用坡幣玩, 客收用人民幣結算, 食貨公司用港幣結算
 		---------------------------------------------------------
+		2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 
 		Declare @sRtnCode int, @sErrMessage nvarchar(2000)
 		--exec spa.SetBPlaySettle 10, 'BTA00088', null, 'Y', 'N', 'Y', 0, @sRtnCode output , @sErrMessage output	-- Is Delete
@@ -541,6 +541,7 @@ BEGIN
 						AND (dtl.wCapitalCurrCode = bs.wCurrCode
 								OR ISNULL(bs.wCurrCode,'') = '')
 						AND dtl.wChipCode = bs.wChipCode
+						AND bs.wYearMth = @sSettleYearMth  --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 				INNER JOIN cteSCMv3_BPlayDtlAgent ebpta
 					ON  bs.wAgentRatio = ebpta.wRatio
 			END

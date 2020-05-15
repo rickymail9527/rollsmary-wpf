@@ -26,12 +26,19 @@ namespace RollsMary.Report.Service {
             return _rtn;
         }
 
-        public async Task<GetExcelExportRp> GetExcelExport(string pToken) {
+        public async Task<GetExcelExportRp> GetExcelExport(string pToken, string pFunctionCd = "") {
             GetExcelExportRp _rtn = new GetExcelExportRp();
             try {
                 using (var _client = CreateClient()) {
+                    //因爲Report 會Timeout， 要RUN 10多Min， 所以加上這個
+                    if (pFunctionCd == "RACCTYPEWILLUPDNRPT") {
+                        _client.Endpoint.Binding.ReceiveTimeout = new TimeSpan(0, 30, 0);
+                        _client.Endpoint.Binding.OpenTimeout = new TimeSpan(0, 30, 0);
+                        _client.Endpoint.Binding.SendTimeout = new TimeSpan(0, 30, 0);
+                        _client.Endpoint.Binding.CloseTimeout = new TimeSpan(0, 30, 0);
+                    }                 
                     GetExcelExportRt _rt = new GetExcelExportRt();
-                    _rt.wReportToken = pToken;
+                    _rt.wReportToken = pToken;                    
                     _rtn = await _client.ExcelExportAsync(_rt);
                 }
             } catch (Exception ex) {

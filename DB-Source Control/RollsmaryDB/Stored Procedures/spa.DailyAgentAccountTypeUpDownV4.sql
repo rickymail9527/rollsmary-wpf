@@ -1,34 +1,10 @@
-SET QUOTED_IDENTIFIER ON
-GO
 SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
 GO
 CREATE PROCEDURE [spa].[DailyAgentAccountTypeUpDownV4]
 	/*
 	版面: 每日Job 計算Agent會籍,Logic 看 CalAgentAccountTypeUpDownV4
-	  2019-10-09 R#63448,OP#33889,[一熊API] suncitygroup/account/sync和apiSUN/V1/GetAgent 加月結身份
-	  2019-10-09,OP#32175,FEATURE [新會籍] 尊華會條件優化
-	  2019-10-26_15:30:23  加上eCalAgentAccountTypeUpDownLog ***s***
-	  2019-10-29, [CalAgentAccountTypeUpDownV4] 加字段
-	  2019-11-01, 計算@sCurPeriod 時加一天,@pIsManual = 'Y' 時算自己
-	  2019-11-05, 加參數@pUpdBy，手動時傳
-	  2019-11-12, [spa].[CalAgentAccountTypeUpDownV4],手動時傳加參數{"IsManual":"Y"}
-      2019-11-13, 因為code沒上live,傳有默認值，手動時暫時固定參數"IsManual":"Y"
-	  2019-11-21_08:50:45 Fix  Rollsmary.dbo.eAgentAccountTypeTranV2  wRollingAmt is null  Error
-	  2019-11-22_07:05:29 臨時增加: 不更新平級的,並且層級日期算出的還小的
-	  2019-11-25_19:38:15 Fix 更新Snapshot有問題, 更新不了.
-	  2019-11-26_06:35:25 加Snapshot Log
-	  2019-11-27_17:28:33 將保留期延到12月31, 不想這個月有人降級(UI上重新計算, 也不要降級)(2019-12-31日前)
-	  2019-12-10_15:11:38 OP#32175, OP#34846 用於計算尊華會升降級, FEATURE [新會籍] 尊悅條件更新
-	  2019-12-27_15:46:12 OP#35026  加CallUpKeepJson
-
-	  EXEC [spa].[DailyAgentAccountTypeUpDownV4] 
-			@pAgentCodeIn = '7000032509', -- varchar(14)
-			@pDate = NULL, -- date
-			@pIsUpdate = 'Y', -- char(1)
-			@pIsKeepLog = 'Y', -- char(1)
-			@pIsManual = 'N',
-			@pFilterJson = N'{"ReturnAgentLimitParamIn":"N"}',
-			@pUpdBy = 0
 	*/
 	@pAgentCodeIn VARCHAR(14) = '', -- 1000010180  --爲了方便處理,可以接收Json或單個Agent(不是Json格式)
 	@pDate DATE = NULL, -- null就Get今日
@@ -37,6 +13,37 @@ CREATE PROCEDURE [spa].[DailyAgentAccountTypeUpDownV4]
 	@pIsManual 	CHAR(1) = 'N',  --是否手動，手動情況下會立即更新級別，不考慮過期
 	@pFilterJson  NVARCHAR(MAX)  = '',  -- N'{"ReturnAgentLimitParamIn":"N"}', N'{ "ComingDegradeBeforeDay":"15" }'  --用於查降級前多少天未達到維持層級轉碼。發sms用
 	@pUpdBy BIGINT =0      --0默認系統1000000000
+/*
+	  2020-05-06_15:29:30 加上Gen [spq].[GetRptAccTypeWillUpDn]的Data， 因爲要RUN 很久，所以每天8:00 RUN一次 預先Gen Data
+	  2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加CompNo,CageCodeIn
+	  2019-12-27_15:46:12 OP#35026  加CallUpKeepJson
+	  2019-12-10_15:11:38 OP#32175, OP#34846 用於計算尊華會升降級, FEATURE [新會籍] 尊悅條件更新
+	  2019-11-27_17:28:33 將保留期延到12月31, 不想這個月有人降級(UI上重新計算, 也不要降級)(2019-12-31日前)
+	  2019-11-26_06:35:25 加Snapshot Log
+	  2019-11-25_19:38:15 Fix 更新Snapshot有問題, 更新不了.
+	  2019-11-22_07:05:29 臨時增加: 不更新平級的,並且層級日期算出的還小的
+	  2019-11-21_08:50:45 Fix  Rollsmary.dbo.eAgentAccountTypeTranV2  wRollingAmt is null  Error
+      2019-11-13, 因為code沒上live,傳有默認值，手動時暫時固定參數"IsManual":"Y"
+	  2019-11-12, [spa].[CalAgentAccountTypeUpDownV4],手動時傳加參數{"IsManual":"Y"}
+	  2019-11-05, 加參數@pUpdBy，手動時傳
+	  2019-11-01, 計算@sCurPeriod 時加一天,@pIsManual = 'Y' 時算自己
+	  2019-10-29, [CalAgentAccountTypeUpDownV4] 加字段
+	  2019-10-26_15:30:23  加上eCalAgentAccountTypeUpDownLog ***s***
+	  2019-10-09,OP#32175,FEATURE [新會籍] 尊華會條件優化
+	  2019-10-09 R#63448,OP#33889,[一熊API] suncitygroup/account/sync和apiSUN/V1/GetAgent 加月結身份
+	
+*/
+/*
+
+EXEC [spa].[DailyAgentAccountTypeUpDownV4] 
+	@pAgentCodeIn = '7000032509', -- varchar(14)
+	@pDate = NULL, -- date
+	@pIsUpdate = 'Y', -- char(1)
+	@pIsKeepLog = 'Y', -- char(1)
+	@pIsManual = 'N',
+	@pFilterJson = N'{"ReturnAgentLimitParamIn":"N"}',
+	@pUpdBy = 0
+*/
 
 AS BEGIN
     SET NOCOUNT ON;
@@ -151,8 +158,10 @@ AS BEGIN
 			wUpdDataSource  VARCHAR(50), --更新來源
 			wUpdDataAction VARCHAR(20), --更新方法
 			wUpdDataTableName VARCHAR(50), --更新的Table
-			wUpdDataTableRid INT
+			wUpdDataTableRid INT,
 			--END 2019-11-19_10:41:44 新增
+			wCompNo INT,--OP#35598.P1 升級時記錄計算用到最新的場館
+			wCageCodeIn VARCHAR(14) --OP#35598.P1 升級時記錄計算用到最新的場館
 		);
 	END
 	--------------END ***Part02***  Declare Variable &  Create Temp Table-------------------------------------------
@@ -233,7 +242,7 @@ AS BEGIN
 				wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, wMoreRollingAmtHKD_ToKeepGade,
 				wNewRuleRid, wYearMth_CheckIn, wRuleCheckType_New, wRuleYearMth_New, wRollingAmtHKD_Month_ExcludeUsed, wIsManual, wIsFmManualChangeAcctType, wIsFmChangeRuleGroup, wIsFmFirstCal, 
 				wIsFmManualRecal, wIsFmExpired, wRsIsUp, wRsIsDown, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown, wRollingMaxDate, 
-				wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo,wLevelUsedLastRollTranNo, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid)
+				wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo,wLevelUsedLastRollTranNo, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn)
 			 SELECT wRowIndex, wAgentCodeIn, wSysRemark, wCalUpKeepJson,wDate, wAgentType, wRuleGroup, wYearMth, wHasUpdate, wIsNeedUpDown, wIsNeedRefreshDate, wRuleCheckType_Cal, 
 				wYearMth_Cal, wAccountType_Org, wAccountType_Cal, wAccountType_New, wRollingAmtHKD_Month, wRollingAmtHKD_OneGame, wRollingDay, wIOUOverDay, wRollingUpAmt_Month_Rule, 
 				wRollingUpAmt_OneGame_Rule, wRollingDay_In_Cal, wIOUOverDay_In_Cal, wMemberDate_Org, wMemberDate_Cal, wMemberDate_New, wLevelDate_Org, wLevelDate_Cal, wLevelDate_New, 
@@ -241,7 +250,7 @@ AS BEGIN
 				wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, wMoreRollingAmtHKD_ToKeepGade,
 				wNewRuleRid, wYearMth_CheckIn, wRuleCheckType_New, wRuleYearMth_New, wRollingAmtHKD_Month_ExcludeUsed, wIsManual, wIsFmManualChangeAcctType, wIsFmChangeRuleGroup, wIsFmFirstCal, 
 				wIsFmManualRecal, wIsFmExpired, wRsIsUp, wRsIsDown, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown, wRollingMaxDate, 
-				wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo,wLevelUsedLastRollTranNo, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid 
+				wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo,wLevelUsedLastRollTranNo, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn
 				FROM OPENJSON(@sResultJson)
 				WITH (
 					wRowIndex	INT , --用於查回自己方便一些
@@ -315,7 +324,9 @@ AS BEGIN
 					wUpdDataSource  VARCHAR(50), --更新來源
 					wUpdDataAction VARCHAR(20), --更新方法
 					wUpdDataTableName VARCHAR(50), --更新的Table
-					wUpdDataTableRid INT
+					wUpdDataTableRid INT,
+					wCompNo INT,--OP#35598.P1 升級時記錄計算用到最新的場館
+					wCageCodeIn VARCHAR(14) --OP#35598.P1 升級時記錄計算用到最新的場館
 					);
 
 		END
@@ -334,6 +345,12 @@ AS BEGIN
 					WHERE srli.wHasUpdate = 'Y'
 					FOR JSON PATH
 				);
+
+		IF @pTestModel = 10
+		BEGIN
+			    SELECT srli.*  
+					FROM #sRtnList_Immediately AS srli 
+		END
 
 		SELECT @sCalBaseJson = (
 			SELECT ds.pDate, ds.TestModel, ds.UpdDataSource, ds.UpdDataAction, ds.UpdDataTableName, ds.UpdDataTableRid, ds.Remark, SysRemark = CONCAT(N' #RF101 每天RUN ',ds.SysRemark), ds.UpdBy, ds.ReturnResultSet,
@@ -355,6 +372,12 @@ AS BEGIN
 				RAISERROR(@pErrMsg,16,1);
 			END	
 		END
+
+		--2020-05-06_15:29:30 加上Gen [spq].[GetRptAccTypeWillUpDn]的Data， 因爲要RUN 很久，所以每天8:00 RUN一次 預先Gen Data
+		IF ISNULL(@pAgentCodeIn,'') = ''
+		BEGIN
+			EXEC [util].[GenRptAccTypeWillUpDnDataV4] @pDate = NULL
+        END
 
 		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 			--PRINT('--Imm ROLLBACK/COMMIT---')
@@ -413,4 +436,3 @@ AS BEGIN
 		DROP TABLE #sFilterJsonDataSet_DailyAgentAccountTypeUpDownV4;
 
 END;
-GO

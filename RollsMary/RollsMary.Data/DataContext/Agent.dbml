@@ -7145,4 +7145,10 @@
       <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.CheckAgentAccAppFormVisibility" Method="CheckAgentAccAppFormVisibility">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="CheckAgentAccAppFormVisibilityResult">
+      <Column Name="wAccAppFormVisibility" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -69,7 +69,7 @@ GO
 			)
 					    
 			-- Validation format
-			IF EXISTS(SELECT 1 FROM #sDataSet_SetUsrSMSTel t WHERE (wDialCode IN ('852','853') AND LEN(wTel) NOT IN (0,8)) OR (wDialCode = '86' AND LEN(wTel) NOT IN (0, 7, 8, 11))) BEGIN
+			IF EXISTS(SELECT 1 FROM #sDataSet_SetUsrSMSTel t WHERE t.RecordState IN ('I','U') AND ((wDialCode IN ('852','853') AND LEN(wTel) NOT IN (0,8)) OR (wDialCode = '86' AND LEN(wTel) NOT IN (0, 7, 8, 11)))) BEGIN
 	            SET @pErrCode = 1;
 				RAISERROR ('Incorrect Length of tel number', 16, 1);
 			END

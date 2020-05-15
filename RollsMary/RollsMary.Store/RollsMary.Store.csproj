@@ -249,7 +249,7 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentProfileOthers_ByAgentCodeInRp2.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetBlackListInfoByMatchKeyRp.datasource">
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetBlackListInfoByMatchKeyV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetBPlayTranDtl_StoreRp.datasource">
@@ -271,6 +271,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCapitalTran_ByAgent_StoreRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCapitalTran_FreezeSourceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCapitalTran_StoreRp.datasource">
@@ -422,6 +425,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService123.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService124.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService2.xsd">

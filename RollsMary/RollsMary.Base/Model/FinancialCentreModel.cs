@@ -72,5 +72,11 @@ namespace RollsMary.Base.Model {
 
         public TransferRollingModel RollingDtl { get; set; }
 
+        private bool _wCRMSkipAuth = false;
+        public bool wCRMSkipAuth { get { return _wCRMSkipAuth; } set { _wCRMSkipAuth = value; } }
+
+        private bool _wIsShowDollar = false;
+        public bool wIsShowDollar { get { return _wIsShowDollar; } set { _wIsShowDollar = value; } }
+
     }
 }

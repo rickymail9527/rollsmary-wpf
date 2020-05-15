@@ -1,0 +1,12 @@
+GRANT DELETE ON SCHEMA:: [dbo] TO [acsTest]
+GO
+GRANT EXECUTE ON SCHEMA:: [dbo] TO [acsTest]
+GO
+GRANT INSERT ON SCHEMA:: [dbo] TO [acsTest]
+GO
+GRANT SELECT ON SCHEMA:: [dbo] TO [acsTest]
+GO
+GRANT UPDATE ON SCHEMA:: [dbo] TO [acsTest]
+GO
+GRANT VIEW DEFINITION ON SCHEMA:: [dbo] TO [acsTest]
+GO

@@ -194,9 +194,8 @@ BEGIN
 		ON msg.SMSType = sfs.SMSType
 		   AND msg.FlowType = 'FOLLOW' 
     LEFT JOIN dbo.UsrSMSTel              AS ust
-        ON ust.RefRID = mt.RowId
-           AND ((@sIsCreditDept = 1 AND ust.RefTable = 'CreditTeam') OR (@sIsCreditDept = 0 AND ust.RefTable = 'mTeam'))
-		   AND ((msg.RowID IS NOT NULL AND ust.SMSGrp = msg.SMSGrp) OR (msg.RowID IS NULL)) --因為有些Team要求的GROUPID跟默認的不同(類似OP#35810)，所以需要特別處理
+        ON ((@sIsCreditDept = 1 AND ust.RefTable = 'CreditTeam' AND ust.RefRID = ctm.TeamRid) OR (@sIsCreditDept = 0 AND ust.RefTable = 'mTeam' AND ust.RefRID = mt.RowId))
+		   AND ((msg.RowID IS NOT NULL AND ust.SMSGrp = msg.SMSGrp) OR (msg.RowID IS NULL AND ust.SMSGrp = '')) --因為有些Team要求的GROUPID跟默認的不同(類似OP#35810)，所以需要特別處理
     WHERE 
 		sfs.DeptCode = @pDeptCode
      AND 

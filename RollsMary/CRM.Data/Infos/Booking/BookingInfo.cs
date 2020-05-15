@@ -3769,6 +3769,101 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
+        //退存卡
+        #region Cash Transfer Refund
+        public List<GetCashTransferRefundLstResult> GetCashTransferRefundLst(GetCashTransferRefundLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetCashTransferRefundLst(
+                pRt.pRefNo,
+                pRt.pInAgentCodeIn,
+                pRt.pOutAgentCodeIn,
+                pRt.pCrtFmDate,
+                pRt.pCrtToDate,
+                pRt.pCashTransferRefNo,
+                pRt.pTransferFmDate,
+                pRt.pTransferToDate,
+                pRt.pStatus,
+                pRt.bPageNum,
+                pRt.bPageSize
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetCashTransferRefund_RefNoResult> GetCashTransferRefund_RefNo(GetCashTransferRefund_RefNoRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetCashTransferRefund_RefNo(
+                pRt.pRefNo
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<SetCashTransferRefundResult> SetCashTransferRefund(SetCashTransferRefundRt pRt, ref int? pErrCode, ref string pMsg) {
+            XElement _xml = null;
+            if (pRt.pLst?.Count > 0)
+                _xml = XElement.Parse(Transform.ToXML(pRt.pLst).InnerXml);
+
+            long? _cashTransferRid = 0;
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetCashTransferRefund(
+                _xml,
+                pRt.bMainCompNo,
+                'Y',
+                pRt.bNonceToken,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref _msg);
+
+            pMsg = _msg;
+            return _lst;
+        }
+
+        public List<SetCashTransferRefundExchangeResult> SetCashTransferRefundExchange(SetCashTransferRefundExchangeRt pRt, ref int? pErrCode, ref string pMsg) {
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetCashTransferRefundExchange(
+               pRt.pRowID,
+               pRt.bMainCompNo,
+               pRt.bMainCageCodeIn,
+               pRt.pCompNo,
+               pRt.bCageCodeIn,
+               'Y',
+               pRt.bNonceToken,
+               pRt.pUpdBy,
+               ref _errCode,
+                ref _msg
+                ), pRt, ref _msg);
+
+            pMsg = _msg;
+            return _lst;
+        }
+
+        public List<SetProcessCashTransferRefundResult> SetProcessCashTransferRefund(SetProcessCashTransferRefundRt pRt, ref int? pErrCode, ref string pMsg) {
+            XElement _xml = null;
+            if (pRt.pLst?.Count > 0)
+                _xml = XElement.Parse(Transform.ToXML(pRt.pLst).InnerXml);
+
+            long? _cashTransferRid = 0;
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetProcessCashTransferRefund(
+                _xml,
+                pRt.bMainCompNo,
+                'Y',
+                pRt.bNonceToken,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref _msg);
+
+            pMsg = _msg;
+            return _lst;
+        }
+        #endregion
+
+
         #region Private XML Method
         private XElement CastToXML<T>(T pResult, string pRootName, string pNodeName) where T : class {
             XElement _xml = null;
