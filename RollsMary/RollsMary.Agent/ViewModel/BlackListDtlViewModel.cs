@@ -123,11 +123,14 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         //2020-05-13 OP#38426 FEATURE [黑名單]新增優化   
+
+        private bool _IsCheckIDNo = false;
+        public bool IsCheckIDNo { get { return _IsCheckIDNo; } set { Set(() => IsCheckIDNo, ref _IsCheckIDNo, value); } }
+
         private string _BlackListIDNo;
         public string BlackListIDNo {
             get {
-
-                if (IsCompBlackList == "EMPLOYEE" && !string.IsNullOrEmpty(_BlackListIDNo)) {
+                if (ParamIn.bActionType == ActionType.INSERT && !IsCheckIDNo && IsCompBlackList == "EMPLOYEE" && !string.IsNullOrEmpty(_BlackListIDNo)) {
                     CheckBlackListByIDNoInEmployeeBlackList(_BlackListIDNo);
                 }
                 return _BlackListIDNo;
@@ -170,6 +173,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+            IsCheckIDNo = true;
             BlackListResult.BlackListType = IsCompBlackList;
             BlackListResult.IDNo = BlackListIDNo;
             if (IsCompBlackList != "COMP") {
@@ -210,8 +214,8 @@ namespace RollsMary.Agent.ViewModel {
         #region private Function        
 
         private async void LoadData() {
+            IsCheckIDNo = false;
             IsCompBlackList = "";
-            BlackListIDNo = "";
             UcCompanyVM.wCompNo = LoginInfo.wCompNo;
             GetBlackList_ByRowIDRp _c = await _repository.GetBlackList_ByRowID((ParamIn == null) ? -1 : ((EditAgentMessage)ParamIn).RowId);
             BlackListResult = _c.wLst;
