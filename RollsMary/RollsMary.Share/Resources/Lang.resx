@@ -33833,4 +33833,13 @@
   <data name="global_msgInfoBlackListIDNoInEmployeeBlackList" xml:space="preserve">
     <value>該證件號碼已在員工黑名單上</value>
   </data>
+  <data name="txtABPlayRefNo" xml:space="preserve">
+    <value>AB數編號</value>
+  </data>  
+  <data name="txtOperateTranNo" xml:space="preserve">
+    <value>Y數編號</value>
+  </data>
+  <data name="txtIsSecretPlay" xml:space="preserve">
+    <value>被偷食</value>
+  </data>
 </root>

@@ -65618,6 +65618,9 @@ namespace RollsMary.Agent.AgentService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wABPayRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAccountTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -65738,6 +65741,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<long> wOperateTranDtlRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wOperateTranNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wOperateTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -65769,6 +65775,9 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRouteUsrIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSecretPlayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSort1Field;
@@ -65831,6 +65840,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wABPayRefNo {
+            get {
+                return this.wABPayRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wABPayRefNoField, value) != true)) {
+                    this.wABPayRefNoField = value;
+                    this.RaisePropertyChanged("wABPayRefNo");
                 }
             }
         }
@@ -66356,6 +66378,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wOperateTranNo {
+            get {
+                return this.wOperateTranNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wOperateTranNoField, value) != true)) {
+                    this.wOperateTranNoField = value;
+                    this.RaisePropertyChanged("wOperateTranNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wOperateType {
             get {
                 return this.wOperateTypeField;
@@ -66494,6 +66529,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wRouteUsrIDField, value) != true)) {
                     this.wRouteUsrIDField = value;
                     this.RaisePropertyChanged("wRouteUsrID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSecretPlay {
+            get {
+                return this.wSecretPlayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSecretPlayField, value) != true)) {
+                    this.wSecretPlayField = value;
+                    this.RaisePropertyChanged("wSecretPlay");
                 }
             }
         }
