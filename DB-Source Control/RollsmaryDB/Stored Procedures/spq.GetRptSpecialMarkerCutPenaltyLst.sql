@@ -29,6 +29,7 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarkerCutPenaltyLst]
 		OP#36164,營運/海外借貸報表-->借貸截息現況列表
 		Remark:參考sp:GetRptSpecialMarkerLst
 
+		2020-05-15 fixed 線組顯示錯誤
 	*/
 
 	@pAgentCodeIn				VARCHAR(14) = NULL,
@@ -716,7 +717,7 @@ BEGIN
 		GROUP BY mab.wAgentCodeIn
 		HAVING SUM(mab.wCapitalAmt + mab.wForeignCapitalAmt) > 0
 	),cteShareAgentLevel AS(
-		SELECT ml.wAgentCodeIn,MIN(mal.wAgentLevel + 1) AS wAgentLevel --股東組的下一層
+		SELECT ml.wAgentCodeIn,MAX(mal.wAgentLevel + 1) AS wAgentLevel --股東組的下一層
 		FROM #sSpecialMarkerList ml
 		INNER JOIN dbo.mAgentLevel mal ON mal.wAgentCodeIn = ml.wAgentCodeIn
 		WHERE (mal.wEffectYearMth <= @sYearMth AND (mal.wExpireYearMth = '' OR mal.wExpireYearMth >= @sYearMth)) AND
