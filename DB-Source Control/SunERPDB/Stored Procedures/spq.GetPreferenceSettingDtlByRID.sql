@@ -73,21 +73,9 @@ BEGIN
 		ps.UpdBy,
 		ISNULL(mu.wCName,'') AS UpdCName,
 		ps.IsOption
-		--ISNULL(pd.RowID,0) AS PreferenceDeptRID,
-		--ISNULL(pd.IsView,'') AS IsView,
-		--ISNULL(ml.wCode,'') AS DeptCode--,
-		--ISNULL(cpn.RowID,0) AS ParentPreferenceSettingRID,
-		--ISNULL(cpn.PreferenceCd,'') AS ParentPreferenceCd,
-		--ISNULL(cpn.PreferenceLevel,0) AS ParentPreferenceLevel,
-		--ISNULL(cpn.EName,'') AS ParentEName,
-		--ISNULL(cpn.CName,'') AS ParentCName
+	
 	FROM dbo.PreferenceSetting ps
-    --left JOIN SUNERP.dbo.PreferenceDept pd ON ps.RowID = pd.PreferenceSettingRID AND pd.RecStatus = 'A'
-	--LEFT JOIN RollsMary.dbo.mLookUp ml ON ml.wCode = pd.DeptCode AND ml.wType = 'PREFERENCE_DEPT'
-	--left JOIN RollsMary.dbo.mDepartment mdt ON mdt.RowID = pd.DeptRID
 	LEFT JOIN RollsMary.dbo.mUsr mu ON ps.UpdBy = mu.RowID
-	--left JOIN cteParentName cpn ON cpn.DownLvlRID = ps.RowID
-
 	WHERE
 	ps.RowID = @sPreferenceSettingRID
 	AND ps.RecStatus ='A'

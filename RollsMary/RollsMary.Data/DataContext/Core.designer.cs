@@ -503,6 +503,14 @@ namespace RollsMary.Data.DataContext.CoreContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
 			return ((ISingleResult<GetSMSDisplayTypeListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentCName")]
+		public ISingleResult<GetAgentCNameResult> GetAgentCName([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pAgentCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pAgentCName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] ref string pMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCode, pAgentCName, pMsg);
+			pMsg = ((string)(result.GetParameterValue(2)));
+			return ((ISingleResult<GetAgentCNameResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetCompShiftResult
@@ -13820,6 +13828,50 @@ namespace RollsMary.Data.DataContext.CoreContext
 				if ((this._RecStatus != value))
 				{
 					this._RecStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentCNameResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wCName;
+		
+		public GetAgentCNameResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
 				}
 			}
 		}

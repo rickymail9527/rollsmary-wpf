@@ -34,6 +34,7 @@ class AuthRoutesContainers extends Component {
         case "SETTRANSFERCENTRE":
         case "SET_AUTH_ACCESS":
         case "SET_AGENT_AUTH":
+        case "RESERVATION_IVR":
           this.props.history.push("/AUTH_IVR_OTP" + this.props.location.search);
           break;
         case "QR_EXPENSE":

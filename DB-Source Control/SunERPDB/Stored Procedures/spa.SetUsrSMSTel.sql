@@ -142,7 +142,7 @@ BEGIN
                        IIF(ISNULL(dss.CountryCode, '') = '', c.wCountryCode, dss.CountryCode),
                        'N',--dss.wSunBinding
 					   dss.Lang,
-					   (CASE WHEN ISNULL(dss.RefRID,0) <> 0 THEN 'mTeam' ELSE NULL END),--dss.RefTable,
+					   (CASE WHEN ISNULL(dss.RefRID,0) <> 0 THEN IIF(ISNULL(dss.RefTable, '') = '', 'mTeam', dss.RefTable) ELSE NULL END),--dss.RefTable,
 					   dss.RefRID,
 					   dss.RecipientType,
 					   dss.IsHoldable

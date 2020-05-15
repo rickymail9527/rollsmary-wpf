@@ -2004,7 +2004,7 @@ namespace RollsMary.Report.ViewModel {
                         this.IsBusy = true;
                         SetTaskInProgress(true, "Excel", _taskKey, Utils.GetLangByKey("type" + pFunctionCd + "_Report"), true, null, "", "", null);
                         
-                        _grp = await _repository.GetExcelExport(_rp.bToken);
+                        _grp = await _repository.GetExcelExport(_rp.bToken, pFunctionCd);
 
                         if (_grp.msg == "OK") {
                             if (_grp.pData == null || _grp.pData.Length == 0) {

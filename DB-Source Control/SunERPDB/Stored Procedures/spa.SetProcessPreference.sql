@@ -225,6 +225,27 @@ BEGIN
 
 		IF EXISTS(SELECT 1 FROM @vDataSet_SetPreferenceSetting p)
 		BEGIN
+		    IF EXISTS(SELECT 1 FROM @vDataSet_SetPreferenceSetting p
+			          INNER JOIN dbo.PreferenceSetting AS ps ON ps.ParentCd = p.ParentCd AND ps.CName = p.CName
+					  WHERE p.RecordState = 'I'
+					  )
+			BEGIN
+			SET @pErrCode=999;
+		    SET @pErrMsg=N'喜好設定已經存在';
+		    RETURN;
+		    END
+
+
+			IF EXISTS(SELECT 1 FROM @vDataSet_SetPreferenceSetting p
+			          WHERE (p.ParentCd = '' OR p.CName = '')
+					  AND p.RecordState = 'I'
+					  )
+			BEGIN
+			SET @pErrCode=1000;
+		    SET @pErrMsg=N'喜好設定路徑不能為空';
+		    RETURN;
+		    END
+
 		     IF(EXISTS(SELECT 1 FROM @vDataSet_SetPreferenceSetting p WHERE p.RecStatus = 'T' AND p.RecordState = 'U'))
 			 BEGIN
 		   ;WITH cteDownLvlList AS (

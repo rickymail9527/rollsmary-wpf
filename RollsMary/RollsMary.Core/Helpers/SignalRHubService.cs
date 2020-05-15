@@ -134,7 +134,7 @@ namespace RollsMary.Core {
                 }
 
                 __connection = new HubConnection(SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "", "group=" + pCompNo + "," + "cage=" + pCageCodeIn + _channelStr);
-                //__connection = new HubConnection("http://192.168.0.50:9900", "group =" + pCompNo + _channelStr);                
+                //__connection = new HubConnection("http://192.168.0.50:9900", "group =" + pCompNo + _channelStr);
 
                 __proxy = __connection.CreateHubProxy("RollsMaryHub");
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateCount", OnUpdateCount);
@@ -155,6 +155,8 @@ namespace RollsMary.Core {
                 __proxy.On<string, List<long>>("pushUpdateRowIDLst", OnPushUpdateRowIDLst);
                 __proxy.On<string, string>("pushUpdateStringKey", OnPushUpdateStringKey);
                 __proxy.On<int>("updateUsersOnlineCount", OnSubcribeChannel);
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateCashTransferRefundCount", OnUpdateCashTransferRefundCount);
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateCreditApplicationCount", OnUpdateCreditApplicationCount);
 
                 _crmHubProxy = __connection.CreateHubProxy("CRMHub");
                 _crmHubProxy.On<string, string>("PushCRMDataChanged", OnCRMDataChanged);
@@ -346,7 +348,7 @@ namespace RollsMary.Core {
                 UpdByName = pUpdByName
             });
         }
-        
+
         private static void OnUpdateTelebetTranListCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
             Messenger.Default.Send(new UpdateTelebetTranListCountMessage {
                 Type = pType,
@@ -367,6 +369,32 @@ namespace RollsMary.Core {
             });
 
             OnPushMessage(new UpdateTelebetV2CountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+
+        private static void OnUpdateCashTransferRefundCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdateCashTransferRefundCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdateCashTransferRefundCountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+
+        private static void OnUpdateCreditApplicationCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdateCreditApplicationCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdateCreditApplicationCountMessage {
                 Type = pType,
                 Count = pCount,
                 UpdByName = pUpdByName
@@ -418,7 +446,7 @@ namespace RollsMary.Core {
                 UpdByName = pUpdByName
             });
         }
-        
+
         private static void OnPushDeviceData(string pValue, string pType) {
             if (pType == "CISCO") {
                 string[] _valueArr = pValue.Split('|');
