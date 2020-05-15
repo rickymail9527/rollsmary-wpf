@@ -19,6 +19,7 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 
@@ -124,7 +125,7 @@ namespace RollsMary.Store.ViewModel {
         private bool __isCheckAgentIsCreateQualified = false;//2018-09-04 OP#20576,會計開戶條件,判斷需不需要再check多一次
         private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
         private string _CheckedCustomer = "";//當前已check黑名單客戶
-
+        private bool _wCRMSkipAuth = false;
 
         //用於記錄Hit中的黑名單
         private List<BlackListMatchModel> __blackListMatchList = new List<BlackListMatchModel>();
@@ -146,6 +147,14 @@ namespace RollsMary.Store.ViewModel {
             }
             GenTransferGuid();
             if (ParamIn != null && ParamIn is FinancialCentreModel) {
+
+                //CRM Capital Hold
+                _wCRMSkipAuth = ((FinancialCentreModel)ParamIn).wCRMSkipAuth;
+                if (((FinancialCentreModel)ParamIn).wIsShowDollar) {
+                    UcAmountVM.IsShowDollar = true;
+                }                
+
+
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
 
                     UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
@@ -634,6 +643,16 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        private ICommand __OnPopupCapital_FreezeSourceCommand;
+        public ICommand OnPopupCapital_FreezeSourceCommand {
+             get {
+                if (__OnPopupCapital_FreezeSourceCommand == null) {
+                    __OnPopupCapital_FreezeSourceCommand = new RelayCommand<object>((param) => OnPopCapital_FreezeSource(param));
+                }
+                return __OnPopupCapital_FreezeSourceCommand;
+            }
+        }
+
         #endregion
 
         #region UserControl
@@ -981,7 +1000,7 @@ namespace RollsMary.Store.ViewModel {
         public UcAmountViewModel UcAmountVM {
             get {
                 if (__UcAmountVM == null) {
-                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true, IsCNameWithCurrCode = true };
+                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true, IsCNameWithCurrCode = true};
                     __UcAmountVM.PropertyChanged += __UcAmountVM_PropertyChanged;
                 }
                 return __UcAmountVM;
@@ -1107,32 +1126,42 @@ namespace RollsMary.Store.ViewModel {
                     break;
                 case "wAmount_Win":
                     if (Vis_RtnPenalty) {
-                        if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
-                            AmountLock = true;
-                            if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
-                                UcAmountVM.wAmount_Win = (UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1);
-                            } else {
-                                UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                        try {
+                            if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
+                                AmountLock = true;
+                                if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
+                                    UcAmountVM.wAmount_Win = (UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1);
+                                } else {
+                                    UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                                }
+                                AmountLock = false;
+                            } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
+                                AmountLock = true;
+                                if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
+                                    UcAmountVM.wAmount_Win = UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1;
+                                } else {
+                                    UcAmountVM.wAmount_Win = 0;
+                                }
+                                AmountLock = false;
                             }
-                            AmountLock = false;
-                        } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
-                            AmountLock = true;
-                            if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
-                                UcAmountVM.wAmount_Win = UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1;
-                            } else {
-                                UcAmountVM.wAmount_Win = 0;
-                            }
+                        } catch (Exception ex) {
+
                             AmountLock = false;
                         }
+
                     } else {
-                        if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
-                            AmountLock = true;
-                            //UcAmountVM.wAmount_Win = Math.Ceiling(UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1);
-                            UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
-                            AmountLock = false;
-                        } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
-                            AmountLock = true;
-                            UcAmountVM.wAmount_Win = 0;
+                        try {
+                            if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
+                                AmountLock = true;
+                                //UcAmountVM.wAmount_Win = Math.Ceiling(UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1);
+                                UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                                AmountLock = false;
+                            } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
+                                AmountLock = true;
+                                UcAmountVM.wAmount_Win = 0;
+                                AmountLock = false;
+                            }
+                        } catch (Exception ex) {
                             AmountLock = false;
                         }
                     }
@@ -2379,11 +2408,48 @@ namespace RollsMary.Store.ViewModel {
         private bool __iswMIType = false;
         public bool IswMIType { get { return __iswMIType; } set { Set(() => IswMIType, ref __iswMIType, value); } }
 
-        private char __wIsInterest = 'N';
         public char wIsInterest {
-            get { return __wIsInterest; }
-            set { Set(() => wIsInterest, ref __wIsInterest, value); }
+            get { return (wIsInterest_PJ == 'Y' || wIsInterest_Store == 'Y') ? 'Y' : 'N'; }
         }
+
+        private bool __wIsInterest_Lock = false;
+
+        private char __wIsInterest_PJ = 'N';
+        public char wIsInterest_PJ {
+            get { return __wIsInterest_PJ; }
+            set {
+                Set(() => wIsInterest_PJ, ref __wIsInterest_PJ, value);
+                if (!__wIsInterest_Lock) {
+                    try {
+                        __wIsInterest_Lock = true;
+                        wIsInterest_Store = 'N';
+                    } catch (Exception ex) {
+
+                    } finally {
+                        __wIsInterest_Lock = false;
+                    }
+                }
+            }
+        }
+
+        private char __wIsInterest_Store = 'N';
+        public char wIsInterest_Store {
+            get { return __wIsInterest_Store; }
+            set {
+                Set(() => wIsInterest_Store, ref __wIsInterest_Store, value);
+                if (!__wIsInterest_Lock) {
+                    try {
+                        __wIsInterest_Lock = true;
+                        wIsInterest_PJ = 'N';
+                    } catch (Exception ex) {
+
+                    } finally {
+                        __wIsInterest_Lock = false;
+                    }
+                }
+            }
+        }
+
 
         public bool Vis_IsInterest {
             get { return FinancialServiceType == "DEPOSIT" && FinancialTranType == "HOLD"; }
@@ -3185,6 +3251,7 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wProgramCentreRID = wProgramCentreRID;
                 pTM.wRequestRID = wRequestRID;
                 pTM.wRequestSkipIVR = RequestDtl != null ? RequestDtl.HaveIVR : 'N';
+                pTM.wCRMSkipAuth = _wCRMSkipAuth ? 'Y':'N'; // CRM 凍結SKIP 二次 OP#36973
                 //是否中了黑名單
                 pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName);
                 pTM.RollingDtl = RollingDtl;
@@ -4241,6 +4308,8 @@ namespace RollsMary.Store.ViewModel {
                                         wOperateRefNo = wOperateRefNo
                                         ,
                                         wIsInterest = wIsInterest
+                                        ,
+                                        wMIType = (wIsInterest_PJ == 'Y') ? "PJ_HOLD" : (wIsInterest_Store == 'Y') ? "STORE_HOLD" : ""
                                     } :
                                     new CapitalTranDtl() {
                                         DtlID = _tmpDtlCount,
@@ -6712,6 +6781,7 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+
         //--------------------------------------------------------------------------------------------------------------------------------------------
         private void Reset_ChipIIOU() {
             wIOURefNo = null;
@@ -7344,6 +7414,61 @@ namespace RollsMary.Store.ViewModel {
 
 
             return false;
+        }
+        
+        private Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
+
+        public async void OnPopCapital_FreezeSource(object record) {
+            GetCapitalTran_FreezeSourceRp _u = await __repository.GetCapitalTran_FreezeSourceAsync(new GetCapitalTran_FreezeSourceRt() {
+                pRowID = ((GetIOUOutstandingByAgentResult)record).wIOURid,
+                pRefNo = ((GetIOUOutstandingByAgentResult)record).wRefNo
+            });
+
+            if (_u.msg == "OK") {
+                if (_u.wRecordCount > 0) {
+
+                    GridViewColumn _Col_wAgentCodeIn_Display = new GridViewColumn { Header = Lang.global_txtAgent, CellTemplate = Application.Current.FindResource("Template_AgentCodeIn_Display") as DataTemplate };
+                    GridViewColumn _Col_wCompCName = new GridViewColumn { Header = Lang.wComp, DisplayMemberBinding = new Binding("wCompCName") };
+                    GridViewColumn _Col_wCurDateTime = new GridViewColumn { Header = Lang.wCurDateTime, DisplayMemberBinding = new Binding("wCurDateTime") { StringFormat = ConstantString.STR_DATETIME } };
+                    GridViewColumn _Col_wCName = new GridViewColumn { Header = Lang.txtAgentName, DisplayMemberBinding = new Binding("wCName") };
+                    GridViewColumn _Col_wRefNo_Text = new GridViewColumn { Header = Lang.wRefNo, DisplayMemberBinding = new Binding("wRefNo") };
+
+                    GridViewColumn _Col_wLocation = new GridViewColumn { Header = Lang.MD_txtWithDraw + Lang.txtLocation, DisplayMemberBinding = new Binding("wLocation") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.LocationLst.Options } };
+
+                    GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtIOUFreeze + Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+                    GridViewColumn _Col_wCurrCode_Org = new GridViewColumn { Header = Lang.MD_txtWithDraw + Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode_Org") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+
+                    GridViewColumn _Col_wAmount = new GridViewColumn { Header = Lang.wAmount, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+                    GridViewColumn _Col_wAmount_Org = new GridViewColumn { Header = Lang.wAmount, DisplayMemberBinding = new Binding("wAmount_Org") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+
+                    GridViewColumn _Col_wRemark = new GridViewColumn { Header = Lang.wRemark, CellTemplate = Application.Current.FindResource("Template_Remark") as DataTemplate };
+                    GridViewColumn _Col_wSysRemark = new GridViewColumn { Header = Lang.wSysRemark, CellTemplate = Application.Current.FindResource("Template_SysRemark") as DataTemplate };
+
+                    var _GridView = new GridView();
+
+                    _GridView.Columns.Add(_Col_wCompCName);
+                    _GridView.Columns.Add(_Col_wCurDateTime);
+                    _GridView.Columns.Add(_Col_wAgentCodeIn_Display);
+                    _GridView.Columns.Add(_Col_wCName);
+                    _GridView.Columns.Add(_Col_wRefNo_Text);
+                    _GridView.Columns.Add(_Col_wCurrCode_Org);
+                    _GridView.Columns.Add(_Col_wLocation);
+                    _GridView.Columns.Add(_Col_wAmount_Org);
+                    _GridView.Columns.Add(_Col_wCurrCode);
+                    _GridView.Columns.Add(_Col_wAmount);
+                    _GridView.Columns.Add(_Col_wRemark);
+                    _GridView.Columns.Add(_Col_wSysRemark);
+
+
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = new List<object>(_u.wLst),
+                        pDataSet_Summary = new List<PopupList_Summary>() {},
+                        pTitle = Lang.txtDetailInfo
+                    });
+                }
+            }
+
         }
         #endregion
 

@@ -44,4 +44,9 @@
       <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetUnCompletedApprovedCreditApplicationCount" Method="GetUnCompletedApprovedCreditApplicationCount">
+    <ElementType Name="GetUnCompletedApprovedCreditApplicationCountResult">
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

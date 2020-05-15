@@ -502,6 +502,8 @@
     <Compile Include="Extend\Accounting\GetGlVouImageListResult.cs" />
     <Compile Include="Extend\Accounting\GetGlVou_ByRowIDResult.cs" />
     <Compile Include="Extend\Accounting\GetVouDtlResult.cs" />
+    <Compile Include="Extend\Agent\GetAgentCardInfo_MDDResult.cs" />
+    <Compile Include="Extend\Agent\GetAgentCardInfoResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentListResult.cs" />
     <Compile Include="Extend\Base\GetAgentCardResult.cs" />
@@ -880,6 +882,7 @@
     <Compile Include="Infos\Report\OtherReport\RptMDWinLossV4.cs" />
     <Compile Include="Infos\Report\OtherReport\RptMDWinLossV5.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPitContact.cs" />
+    <Compile Include="Infos\Report\PlaceReport\ExRptPitTranRequestApi.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptRptPokerCounterBal.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptPokerAgentAndUpLvlAgentCommAmt.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptRptPokerTotalRolling.cs" />
@@ -1956,6 +1959,7 @@
     <Compile Include="RequestModels\Agent\ActionSetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCategoryInActiveWhiteListRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Agent\CheckAgentAccAppFormVisibilityRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetDocumentByCategoryTypeRt.cs" />
     <Compile Include="RequestModels\Agent\ImmediatelyAgentAccountTypeUpDownV4Rt.cs" />
@@ -2008,6 +2012,7 @@
     <Compile Include="RequestModels\Core\GetAgentCNameRt.cs" />
     <Compile Include="RequestModels\Core\GetCRMReqBookingQtyRt.cs" />
     <Compile Include="RequestModels\Core\GetHoldChipTranCountRt.cs" />
+    <Compile Include="RequestModels\Core\GetCashTransferRefundCountRt.cs" />
     <Compile Include="RequestModels\Core\GetRemittanceTranExchangeCountRt.cs" />
     <Compile Include="RequestModels\Core\GetPokerTranCentreCountRt.cs" />
     <Compile Include="RequestModels\Core\GetAppSIPTelInfoBySIPNumberRt.cs" />
@@ -2015,6 +2020,8 @@
     <Compile Include="RequestModels\Core\GetPitRequestCountRt.cs" />
     <Compile Include="RequestModels\Core\GetTelebetTranFundInRequestCountRt.cs" />
     <Compile Include="RequestModels\Core\GetTelebetTranListCountRt.cs" />
+    <Compile Include="RequestModels\Core\GetUnCompletedApprovedCreditApplicationCountRt.cs" />
+    <Compile Include="RequestModels\Core\GetUpdateEndPointRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentFollowDtl_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentFollowRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgentFollowDtl_ByAgentCodeInRt.cs" />
@@ -2032,6 +2039,7 @@
     <Compile Include="RequestModels\Agent\GetExpTranSummaryByAgentCageRt.cs" />
     <Compile Include="RequestModels\Marker\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Marker\GetBPlayTranDtl_MarkerRt.cs" />
+    <Compile Include="RequestModels\Marker\GetCreditApplicationListRt.cs" />
     <Compile Include="RequestModels\Marketing\GetDocumentByCategoryType_MarketingRt.cs" />
     <Compile Include="RequestModels\Marker\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />
@@ -2239,6 +2247,7 @@
     <Compile Include="RequestModels\Store\GetAgentProfileHoldChipTranListRt.cs" />
     <Compile Include="RequestModels\Store\GetBPlayTranDtl_StoreRt.cs" />
     <Compile Include="RequestModels\Store\GetBlackListInfoByMatchKeyV2Rt.cs" />
+    <Compile Include="RequestModels\Store\GetCapitalTran_FreezeSourceRt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />
     <Compile Include="RequestModels\Store\GetProgramCentreAgentRt.cs" />
     <Compile Include="RequestModels\Store\GetTelebetPropsChipTranListByRowIDRt.cs" />

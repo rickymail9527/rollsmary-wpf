@@ -262,6 +262,11 @@ BEGIN
 			 SELECT
 				ect.wTranType, ect.wCashChip, ect.wType, ect.wAgentCodeIn, ect.wCompNo, ect.wCageCodeIn, ect.wCurrCode, ect.wCurDateTime, ect.wStoreType, ect.RowID
 			 FROM #sChipTran AS ect WITH (NOLOCK)
+				INNER JOIN dbo.mAgent ma
+			    ON ect.wAgentCodeIn = ma.wAgentCodeIn
+			    LEFT JOIN dbo.mCompanyLineGrp mclg ON ma.wLineGrp = mclg.wLineGrp AND ect.wCompNo = mclg.wCompNo AND ect.wCageCodeIn = mclg.wCageCodeIn AND mclg.wExpireYearMth = '' AND mclg.wHaveCounter = 1
+			    WHERE (ISNULL(@pLineGrp, '') = '' AND mclg.RowID IS NULL)
+			    OR mclg.wLineGrp = @pLineGrp
 	     )
 		SELECT 
 			@sRunAmt_Cash = (

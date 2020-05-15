@@ -9,8 +9,10 @@ CREATE PROCEDURE [spq].[GetRptAgentAccTypeGInternalCond](
 	  2020-02-03,OP#36389 [新會籍] 尊悅卡內部條件報表優化，新增一個Filter週期
 	  2020-02-05 OP#36675,轉碼排除 program下水(eRollTran.wProgramCentreRID 不為空)
 	  2020-03-24,OP#36389 添加F數當月下水 (萬)
+	  2020-04-27,OP#36389 修改A數和B數計算, 判斷“當月下水達標”條件
+	  2020-05-08_15:43:04 改爲從dbo.PitTranRoll取上下數， 因爲PitTranCapital是記錄入場離場的本金， 這個月有入場， 未離場， 不應該只拿本月的本金，就說是他這個月的上下數。
 
-	  EXEC spq.GetRptAgentAccTypeGInternalCond '',''
+	  EXEC spq.GetRptAgentAccTypeGInternalCond '','','2016','04'
 	*/
 	@pAgentCodeIn VARCHAR(14) ,
 	@pSpecialAccountType VARCHAR(10),
@@ -56,13 +58,14 @@ BEGIN
 	)
 	CREATE INDEX index_admissinID ON #TempTelebetTranAPlayBEX(AdmissionID)
 
-	CREATE TABLE #TempPitTranCapital(
+	--2020-05-08_15:43:04 上下數改爲從dbo.PitTranRoll取上下數， 因爲PitTranCapital是記錄入場離場的本金， 這個月有入場， 未離場， 不應該只拿本月的本金，就說是他這個月的上下數。
+	CREATE TABLE #TempPitTranRoll(
 		AgentCodeIn VARCHAR(14),
 		PitTranRID BIGINT,
 		PitYear VARCHAR(4),
 		PitMonth VARCHAR(2),
-		RecType VARCHAR(10),
-		Amt NUMERIC(18,4),
+	--	RecType VARCHAR(10),
+		WinLoss NUMERIC(18,4),
 		PlayType VARCHAR(1)
 	)
 
@@ -131,21 +134,22 @@ BEGIN
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wShowType FROM RollsMary.dbo.eRollTran WITH (nolock) WHERE  wProgramCentreRID IS NULL   --2020-02-05 OP#36675,轉碼排除 program下水(wProgramCentreRID 不為空)
 	)
-	INSERT INTO #TempPitTranCapital
+	INSERT INTO #TempPitTranRoll
 	(
 	    AgentCodeIn,
 	    PitTranRID,
 	    PitYear,
 	    PitMonth,
-	    RecType,
-	    Amt,
+	    --RecType,
+	    WinLoss,
 		PlayType
 	)
-	SELECT pt.AgentCodeIn, pt.RowID, ptc.PitYear, ptc.PitMonth, ptc.RecType, SUM(ptc.Amt * pt.FxRate) AS Amt, 
+	SELECT pt.AgentCodeIn, pt.RowID, ptc.PitYear, ptc.PitMonth, --ptc.RecType, 
+			SUM(ptc.WinLoss * pt.FxRate) AS WinLoss, 
 	       IIF(cart.wShowType IN( '', 'BX', 'E' ) OR (cart.wShowType = 'BE' AND tttab.AdmissionID IS NOT NULL),'A','B')
 	FROM RollsMary.dbo.mAgent ma WITH(NOLOCK)
 	INNER JOIN SUNERP.dbo.PitTran pt WITH(NOLOCK) ON pt.AgentCodeIn = ma.wAgentCodeIn
-	INNER JOIN SUNERP.dbo.PitTranCapital ptc WITH(NOLOCK) ON ptc.PitTranRID = pt.RowID
+	INNER JOIN SUNERP.dbo.PitTranRoll ptc WITH(NOLOCK) ON ptc.PitTranRID = pt.RowID
 	--INNER JOIN #sYearMonthList yml ON yml.wYearMth = ptc.PitYear + ptc.PitMonth
 	INNER JOIN cteAllRollTran cart ON cart.wTranNo = pt.RollTranNo
 	LEFT JOIN #TempTelebetTranAPlayBEX tttab ON tttab.AdmissionID = pt.AdmissionID
@@ -153,7 +157,8 @@ BEGIN
 	      AND ptc.RecStatus = 'A' 
 		  AND pt.RecStatus <>  'D'
 		  AND ptc.PitYear = @sCurYear AND  ptc.PitMonth = @sCurMonth
-	GROUP BY pt.AgentCodeIn, pt.RowID, ptc.PitYear, ptc.PitMonth, ptc.RecType,IIF(cart.wShowType IN( '', 'BX', 'E' ) OR (cart.wShowType = 'BE' AND tttab.AdmissionID IS NOT NULL),'A','B')
+	GROUP BY pt.AgentCodeIn, pt.RowID, ptc.PitYear, ptc.PitMonth, --ptc.RecType,
+	IIF(cart.wShowType IN( '', 'BX', 'E' ) OR (cart.wShowType = 'BE' AND tttab.AdmissionID IS NOT NULL),'A','B')
 	
 	INSERT INTO #sAgentForeignTran(
 		wAgentCodeIn,
@@ -166,15 +171,17 @@ BEGIN
 		wYearMth = msp.wYear + msp.wMonth,
 		wWinLossHKD = (eftd.wWinLoss * ISNULL(mcp.wFxRateDivide,mcp2.wFxRateDivide *eftd.wCapitalFxRate / eftd.wCapitalFxRateDiv))
 		FROM Rollsmary.dbo.eForeignTranDtl AS eftd
+			INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = eftd.wAgentCodeIn
 			INNER JOIN Rollsmary.dbo.mForeignGameSite AS mfgs ON eftd.wGameSite = mfgs.wGameSiteCode
 			INNER JOIN Rollsmary.dbo.mSettlePeriod AS msp WITH (NOLOCK) ON msp.wCompNo = 95 AND eftd.wCurDateTime BETWEEN msp.wStartDateTime AND msp.wEndDateTime
 			LEFT JOIN Rollsmary.dbo.mCurrencyPeriod mcp ON mcp.wCurrCode = 'HKD' AND mcp.wToCurrCode = eftd.wCapitalCurrCode AND mcp.wDate = eftd.wDate
 			LEFT JOIN Rollsmary.dbo.mCurrencyPeriod mcp2 ON mcp2.wCurrCode = 'HKD' AND mcp2.wToCurrCode = eftd.wCustCurrCode AND mcp2.wDate = eftd.wDate
 		WHERE eftd.wStatusForeign NOT IN ('4', '9') and eftd.wGameSite in(205,203)
-		      AND  msp.wYear = @sCurYear AND msp.wMonth = @sCurMonth
+		      AND msp.wYear = @sCurYear AND msp.wMonth = @sCurMonth
+			  AND LEFT(ma.wAccountType,1) = 'G'
 
 	;WITH cteAgentList AS(
-		SELECT tptc.AgentCodeIn AS wAgentCodeIn FROM #TempPitTranCapital tptc
+		SELECT tptc.AgentCodeIn AS wAgentCodeIn FROM #TempPitTranRoll tptc
         UNION ALL 
 		SELECT aft.wAgentCodeIn FROM #sAgentForeignTran  aft
 	)
@@ -185,14 +192,14 @@ BEGIN
 	--	   yml.wYearMth
 	--	FROM #sYearMonthList yml
 	--	INNER JOIN cteAgentList cal ON 1 = 1
-	--	LEFT JOIN #TempPitTranCapital tptc ON tptc.PitYear+tptc.PitMonth = yml.wYearMth AND cal.AgentCodeIn = tptc.AgentCodeIn AND tptc.RecType = 'CAPITAL'
+	--	LEFT JOIN #TempPitTranRoll tptc ON tptc.PitYear+tptc.PitMonth = yml.wYearMth AND cal.AgentCodeIn = tptc.AgentCodeIn AND tptc.RecType = 'CAPITAL'
 	--	WHERE ISNULL(tptc.Amt,0) < 30 * @sBaseAmt
 	--),cteLastTwoMonthEveryCapitalMoreThan300000 AS(--每次本金>=30萬
 	--	SELECT cal.AgentCodeIn,
 	--	       yml.wYearMth
 	--	FROM   #sYearMonthList yml
 	--	INNER JOIN cteAgentList cal ON 1 = 1
-	--	INNER JOIN #TempPitTranCapital tptc ON tptc.PitYear+tptc.PitMonth = yml.wYearMth AND cal.AgentCodeIn = tptc.AgentCodeIn AND tptc.RecType = 'CAPITAL'
+	--	INNER JOIN #TempPitTranRoll tptc ON tptc.PitYear+tptc.PitMonth = yml.wYearMth AND cal.AgentCodeIn = tptc.AgentCodeIn AND tptc.RecType = 'CAPITAL'
 	--	LEFT  JOIN cteLastTwoMonthExistCapitalLessThan300000 lt ON lt.AgentCodeIn = cal.AgentCodeIn AND lt.wYearMth = yml.wYearMth
 	--	WHERE lt.AgentCodeIn IS NULL
 	--	GROUP BY cal.AgentCodeIn ,yml.wYearMth
@@ -206,26 +213,24 @@ BEGIN
 	--   INNER JOIN cteLastTwoMonthEveryCapitalMoreThan300000  mt ON mt.AgentCodeIn = cal.AgentCodeIn AND mt.wYearMth = yml.wYearMth 
 	--   GROUP BY cal.AgentCodeIn
 	--),
-	 ;WITH  cteCurMonthWinLoss AS(
-		--本月上下數
-		SELECT tptc.AgentCodeIn, ABS(SUM(IIF(tptc.RecType = 'LEAVE',1,-1) * tptc.Amt)) / @sBaseAmt AS WinLossAmt10k
-		FROM #TempPitTranCapital tptc
-		--WHERE tptc.PitYear = @sCurYear AND
-		--	  tptc.PitMonth = @sCurMonth
-		GROUP BY tptc.AgentCodeIn
-		HAVING SUM(IIF(tptc.RecType = 'LEAVE',1,-1) * tptc.Amt) < 0 --只拿輸錢的
-	),cteCurMonthPlayTypeWinLoss AS(
+	 ;WITH cteCurMonthPlayTypeWinLoss AS(
 		--本月上下數
 		SELECT tptc.AgentCodeIn, 
-			   SUM(IIF(tptc.PlayType = 'A' AND mc.wCompNo IS NOT NULL,IIF(tptc.RecType = 'LEAVE',1,-1) * tptc.Amt,0)) * -1 / @sBaseAmt AS CurMthWinLossAPlay10k, --當月下水(萬)(A數), 注意：有可能顯示負數，代表贏錢
-			   SUM(IIF(tptc.PlayType = 'B' AND bct.wCompNo IS NOT NULL,IIF(tptc.RecType = 'LEAVE',1,-1) * tptc.Amt,0)) * -1 /@sBaseAmt AS CurMthWinLossBPlay10k --當月下水(萬)(B數), 注意：有可能顯示負數，代表贏錢
-		FROM #TempPitTranCapital tptc
+			   SUM(IIF(tptc.PlayType = 'A' AND mc.wCompNo IS NOT NULL,  tptc.WinLoss, 0)) * -1 / @sBaseAmt AS CurMthWinLossAPlay10k, --當月下水(萬)(A數), 注意：有可能顯示負數，代表贏錢
+			   SUM(IIF(tptc.PlayType = 'B' AND bct.wCompNo IS NOT NULL, tptc.WinLoss, 0)) * -1 /@sBaseAmt AS CurMthWinLossBPlay10k --當月下水(萬)(B數), 注意：有可能顯示負數，代表贏錢
+		FROM #TempPitTranRoll tptc
 		LEFT JOIN SUNERP.dbo.PitTran pt ON pt.RowID =tptc.PitTranRID
 		LEFT JOIN #sBPlayCompList bct ON bct.wCompNo = pt.CompNo
 		LEFT JOIN RollsMary.dbo.mCompany mc ON mc.wCompNo = pt.CompNo AND mc.wStatus = 'A'
 		--WHERE tptc.PitYear = @sCurYear AND
 		--	  tptc.PitMonth = @sCurMonth
 		GROUP BY tptc.AgentCodeIn
+	), cteCurMonthWinLoss AS(
+		--本月上下數
+		SELECT cmt.AgentCodeIn,
+		 ABS(ISNULL(cmt.CurMthWinLossAPlay10k,0)+ISNULL(cmt.CurMthWinLossBPlay10k,0)) AS WinLossAmt10k
+		FROM cteCurMonthPlayTypeWinLoss cmt
+		WHERE ISNULL(cmt.CurMthWinLossAPlay10k,0)+ISNULL(cmt.CurMthWinLossBPlay10k,0) > 0   --只查正数 代表输钱
 	),cteForeignWinLoss AS(
 	  SELECT ABS(SUM(aft.wWinLossHKD))/@sBaseAmt AS  CurMthWinLossFPlay10k, 
 	         aft.wAgentCodeIn
@@ -314,8 +319,8 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#TempTelebetTranAPlayBEX') IS NOT NULL
 		DROP TABLE #TempTelebetTranAPlayBEX
-	IF OBJECT_ID('tempdb..#TempPitTranCapital') IS NOT NULL
-		DROP TABLE #TempPitTranCapital;
+	IF OBJECT_ID('tempdb..#TempPitTranRoll') IS NOT NULL
+		DROP TABLE #TempPitTranRoll;
 	IF OBJECT_ID('tempdb..#sYearMonthList') IS NOT NULL
 		DROP TABLE #sYearMonthList;
 	IF OBJECT_ID('tempdb..#sBPlayCompList') IS NOT NULL

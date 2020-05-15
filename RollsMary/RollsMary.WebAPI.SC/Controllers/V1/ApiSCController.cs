@@ -1,4 +1,16 @@
-﻿using AcsFabric.Data.Helper;
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Web.Http;
+using System.Web.Http.Cors;
+using System.Web.Http.Results;
+using System.Xml.Linq;
+using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
 using RollsMary.Data.Infos.IVR;
 using RollsMary.Data.Infos.SMS;
@@ -17,18 +29,6 @@ using RollsMary.WebAPI.SC.DataContext.Rollsmary_SyncDataContext;
 using RollsMary.WebAPI.SC.Models;
 using RollsMary.WebAPI.SC.Models.RequestModel;
 using RollsMary.WebAPI.SC.Service;
-using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using System.Web.Http;
-using System.Web.Http.Cors;
-using System.Web.Http.Results;
-using System.Xml.Linq;
 
 namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
@@ -359,21 +359,23 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     } else if (_rp.sys_function == "SET_AGENT_AUTH") {
                         SetAgentAuth_Data _saad = new SetAgentAuth_Data();
                         _saad = _rp.SetAgentAuth_Data.FirstOrDefault();
-                        if (string.IsNullOrEmpty(_saad.pAuthIdentity)) {
-                            _rtn.wMsgNo = 999;
-                            _rtn.wSuccess = false;
-                            _rtn.wMsg += "AuthIdentity cannot be null.";
-                            _isValid = false;
-                        } else if (_saad.Lst == null) {
+                        //if (string.IsNullOrEmpty(_saad.pAuthIdentity)) {
+                        //    _rtn.wMsgNo = 999;
+                        //    _rtn.wSuccess = false;
+                        //    _rtn.wMsg += "AuthIdentity cannot be null.";
+                        //    _isValid = false;
+                        //} else 
+                        if (_saad.Lst == null) {
                             _rtn.wMsgNo = 999;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "AgentAuthAceessRight List cannot be null.";
                             _isValid = false;
                         } else if (_saad.pSex == '\0') {
-                            _rtn.wMsgNo = 999;
-                            _rtn.wSuccess = false;
-                            _rtn.wMsg += "Sex cannot be null.";
-                            _isValid = false;
+                            _saad.pSex = char.MinValue;
+                            //_rtn.wMsgNo = 999;
+                            //_rtn.wSuccess = false;
+                            //_rtn.wMsg += "Sex cannot be null.";
+                            //_isValid = false;
                         }
                     } else if (_rp.sys_function == "SYNC_EXPENSE_V2") {
                         if (_rp.SunTrip_SyncExpense_Data.Any(d => !string.IsNullOrEmpty(d.currCode) && !Enum.GetNames(typeof(EXP_CURRCODE)).Contains(d.currCode))) {
@@ -391,7 +393,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
 
                     //Add verify_digits
-                    if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" , "RESERVATION_IVR" }.Contains(_rp.sys_function)) ||
+                    if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET", "RESERVATION_IVR" }.Contains(_rp.sys_function)) ||
                             (_rp.sys_source == "SUNTRIP" && new string[] { "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function)) ||
                             (_rp.sys_source == "BTM" && new string[] { "QR_EXPENSE" }.Contains(_rp.sys_function))) {
                         if (_ivr != null) {
@@ -1050,7 +1052,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 }
                                 break;
                             case "SUN":
-                                CaseSUN:
+                            CaseSUN:
                                 switch (_requestData.sys_function) {
                                     case "SETTRANSFERCENTRE":
                                         #region SETTRANSFERCENTRE
@@ -1395,6 +1397,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wTelebetCurrCode = "CNY",
                                                 wTelbCashType = "CREDIT",
                                                 wCName = _saad.pName,
+                                                wNickName = _saad.pNickName,
                                                 wAuthIdentity = "APPSAUTH",
                                                 wAgentType = _saad.pAgentType,
                                                 wIDType = _saad.pIdCardType,
@@ -3846,6 +3849,11 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             return _rp;
         }
 
+        /// <summary>
+        /// 2.12 SUN_GetAllowTransferLocation    
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         [HttpPost]
         [EnableCors(origins: "*", headers: "*", methods: "*")]
         public SUN_GetAllowTransferLocationRp SUN_GetAllowTransferLocation(SUN_GetAllowTransferLocationRt pRt) {
@@ -3867,6 +3875,11 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             return _rtn;
         }
 
+        /// <summary>
+        /// 2.11 SUN_GetTransferPreview
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
         [HttpPost]
         [EnableCors(origins: "*", headers: "*", methods: "*")]
         public SUN_GetTransferPreviewRp SUN_GetTransferPreview(SetRequest pRt) {

@@ -22446,6 +22446,26 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CheckAgentAccAppFormVisibilityRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class CheckAgentAccAppFormVisibilityRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummary_PermitRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetAgentSummary_PermitRt : RollsMary.SMS.SMSService.BaseListRt {
@@ -30687,6 +30707,26 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CheckAgentAccAppFormVisibilityRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class CheckAgentAccAppFormVisibilityRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAccAppFormVisibilityField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAccAppFormVisibility {
+            get {
+                return this.wAccAppFormVisibilityField;
+            }
+            set {
+                this.wAccAppFormVisibilityField = value;
             }
         }
     }
@@ -67195,10 +67235,16 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<char> wShowExpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowIDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wShowIOUField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wShowRollField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowTelNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wStatusField;
@@ -67589,6 +67635,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowIDNo {
+            get {
+                return this.wShowIDNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowIDNoField, value) != true)) {
+                    this.wShowIDNoField = value;
+                    this.RaisePropertyChanged("wShowIDNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<char> wShowIOU {
             get {
                 return this.wShowIOUField;
@@ -67610,6 +67669,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wShowRollField.Equals(value) != true)) {
                     this.wShowRollField = value;
                     this.RaisePropertyChanged("wShowRoll");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowTelNo {
+            get {
+                return this.wShowTelNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowTelNoField, value) != true)) {
+                    this.wShowTelNoField = value;
+                    this.RaisePropertyChanged("wShowTelNo");
                 }
             }
         }
@@ -67852,10 +67924,16 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<char> wShowExpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowIDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wShowIOUField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wShowRollField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowTelNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wStatusField;
@@ -68246,6 +68324,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowIDNo {
+            get {
+                return this.wShowIDNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowIDNoField, value) != true)) {
+                    this.wShowIDNoField = value;
+                    this.RaisePropertyChanged("wShowIDNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<char> wShowIOU {
             get {
                 return this.wShowIOUField;
@@ -68267,6 +68358,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wShowRollField.Equals(value) != true)) {
                     this.wShowRollField = value;
                     this.RaisePropertyChanged("wShowRoll");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowTelNo {
+            get {
+                return this.wShowTelNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowTelNoField, value) != true)) {
+                    this.wShowTelNoField = value;
+                    this.RaisePropertyChanged("wShowTelNo");
                 }
             }
         }
@@ -101372,6 +101476,12 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetDocumentByCategoryType", ReplyAction="http://tempuri.org/IAgentService/GetDocumentByCategoryTypeResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetDocumentByCategoryTypeRp> GetDocumentByCategoryTypeAsync(RollsMary.Agent.AgentService.GetDocumentByCategoryTypeRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/CheckAgentAccAppFormVisibility", ReplyAction="http://tempuri.org/IAgentService/CheckAgentAccAppFormVisibilityResponse")]
+        RollsMary.Agent.AgentService.CheckAgentAccAppFormVisibilityRp CheckAgentAccAppFormVisibility(RollsMary.Agent.AgentService.CheckAgentAccAppFormVisibilityRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/CheckAgentAccAppFormVisibility", ReplyAction="http://tempuri.org/IAgentService/CheckAgentAccAppFormVisibilityResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.CheckAgentAccAppFormVisibilityRp> CheckAgentAccAppFormVisibilityAsync(RollsMary.Agent.AgentService.CheckAgentAccAppFormVisibilityRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Permit", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_PermitResponse")]
         RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt);
         
@@ -103060,6 +103170,14 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetDocumentByCategoryTypeRp> GetDocumentByCategoryTypeAsync(RollsMary.Agent.AgentService.GetDocumentByCategoryTypeRt pRt) {
             return base.Channel.GetDocumentByCategoryTypeAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.CheckAgentAccAppFormVisibilityRp CheckAgentAccAppFormVisibility(RollsMary.Agent.AgentService.CheckAgentAccAppFormVisibilityRt pRt) {
+            return base.Channel.CheckAgentAccAppFormVisibility(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.CheckAgentAccAppFormVisibilityRp> CheckAgentAccAppFormVisibilityAsync(RollsMary.Agent.AgentService.CheckAgentAccAppFormVisibilityRt pRt) {
+            return base.Channel.CheckAgentAccAppFormVisibilityAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt) {

@@ -15,5 +15,6 @@
         public const string PokerReserve = "PokerReserve";
         public const string PitTranRequest = "PitTranRequest";
         public const string PitTranFoodOrder = "PitTranFoodOrder";
+        public const string PitTranRequest_Api = "PitTranRequest_Api";
     }
 }

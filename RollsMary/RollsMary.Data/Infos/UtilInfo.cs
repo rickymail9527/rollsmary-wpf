@@ -10,6 +10,7 @@ namespace RollsMary.Data.Infos {
 
     public class UtilInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString_MainDB = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString_MainDB;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
 
         //public spqCheckBeforeProcessResult CheckBeforeProcess(CheckBeforeProcessRt pRt, ref string pStatus, ref string pMsg) {
@@ -382,7 +383,7 @@ namespace RollsMary.Data.Infos {
 
         public string WriteUserEnquiryLog(WriteUserEnquiryLogRt pRt, ref string pMsg) {
             try {
-                using (BaseDataContext _dc = new BaseDataContext()) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_MainDB)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _dc.WriteUserEnquiryLog_V2(pRt.pRecordType, pRt.pComputerName, pRt.pMacAddress, pRt.pAgentCodeIn, pRt.pPage,
                             pRt.pPageName, pRt.pAction, pRt.pImgType, pRt.pCompNo, pRt.pUserRID, pRt.pActionDesc);

@@ -2,10 +2,12 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spq].[GetRptAccTypeWillUpDn]
+CREATE  PROCEDURE [spq].[GetRptAccTypeWillUpDn]
 (
 	/*
 		版面：2019-12-25,OP#35293,會員報表-尊華會將升級&維持身份報表 
+		2020-05-06_15:29:30 由於出所有戶口的Report要RUN很久， 所以改每天8:00 預先RUN一次， 查所有戶口時， Get 預先Gen的([util].[GenRptAccTypeWillUpDnDataV4])
+		2020-05-15_11:01:52 Fix跟進人字符少一位
 
 		EXEC [spq].[GetRptAccTypeWillUpDn] '1000010180','2019-12-25','','N'
 	*/
@@ -91,10 +93,16 @@ BEGIN
 		wNewRuleRid BIGINT, --中的Rule
 		wYearMth_CheckIn VARCHAR(6) --CheckIn的月份,CheckIn後會籍日
 	);
+	CREATE INDEX idx_AgentAccountTypeCall_wAgentCodeIn ON #sAgentAccountTypeCall(wAgentCodeIn);
+
+	CREATE TABLE #sAgentLstTemp(
+		wAgentCodeIn VARCHAR(14)	
+	);
+	CREATE INDEX idx_AgentLstTemp_wAgentCodeIn ON #sAgentLstTemp(wAgentCodeIn);
 
 	--get agent
+	INSERT INTO #sAgentLstTemp(wAgentCodeIn)
 	SELECT wAgentCodeIn
-	INTO #sAgentLstTemp
 		FROM mAgent ma
 		WHERE ma.wAgentLevel >= 3 AND wType = 'AGENT'
 			AND (ma.wStatus = 'A' OR (ma.wStatus = 'I' AND ISNULL(@pIncludeInactiveAgent,'') = 'Y'))
@@ -104,10 +112,32 @@ BEGIN
 			AND ma.wAgentCodeIn NOT IN (SELECT wAgentCodeIn FROM mAgentIdentity WHERE wType = 'COMPANY_ACCT' AND wValue = 'Y')
 			AND (ma.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
 
-	INSERT INTO #sAgentAccountTypeCall (wRowIndex, wAgentCodeIn, wDate, wAgentType, wRuleGroup, wYearMth, wHasUpdate, wIsNeedUpDown, wIsNeedRefreshDate, wRuleCheckType_Cal, wYearMth_Cal, wAccountType_Org, wAccountType_Cal, wAccountType_New, wRollingAmtHKD_Month, wRollingAmtHKD_OneGame, wRollingDay, wIOUOverDay, wRollingAmtHKD_Month_In_Cal, wRollingAmtHKD_OneGame_In_Cal, wRollingDay_In_Cal, wIOUOverDay_In_Cal, 
-			wMemberDate_Org, wMemberDate_Cal, wMemberDate_New, wLevelDate_Org, wLevelDate_Cal, wLevelDate_New, wAccountTypeGroup_Org, wAccountTypeGroup_AgentType, wAccountTypeGroup_Cal, wAccountTypeGroup_New, wRuleGade_Org, wRuleGade_Cal, wRuleGade_New, wComingDegradeDay, wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, wMoreRollingAmtHKD_ToKeepGade, wNewRuleRid, wYearMth_CheckIn)
-	EXEC RollsMary.spa.CalAgentAccountTypeUpDownV4 @pAgentCodeIn, @pDate; 
+	IF @pAgentCodeIn = ''
+	BEGIN
+		 --	2020-05-06_15:29:30 由於出所有戶口的Report要RUN很久， 所以改每天8:00 預先RUN一次， 查所有戶口時， Get 預先Gen的([util].[GenRptAccTypeWillUpDnDataV4])
 
+		 --因爲是預先 Gen的, 所以取當月(後面會用這個Data來對比)
+		 SET  @sYearMth  = CONVERT(VARCHAR(6),dbo.fnUTC8Now(),112);
+		 
+
+		INSERT INTO #sAgentAccountTypeCall(wRowIndex, wAgentCodeIn, wDate, wAgentType, wRuleGroup, wYearMth, wHasUpdate, wIsNeedUpDown, wIsNeedRefreshDate, wRuleCheckType_Cal, wYearMth_Cal, 
+			wAccountType_Org, wAccountType_Cal, wAccountType_New, wRollingAmtHKD_Month, wRollingAmtHKD_OneGame, wRollingDay, wIOUOverDay, wRollingAmtHKD_Month_In_Cal, wRollingAmtHKD_OneGame_In_Cal, wRollingDay_In_Cal, wIOUOverDay_In_Cal, wMemberDate_Org, wMemberDate_Cal, wMemberDate_New, wLevelDate_Org, wLevelDate_Cal, wLevelDate_New, wAccountTypeGroup_Org, wAccountTypeGroup_AgentType, wAccountTypeGroup_Cal, wAccountTypeGroup_New, wRuleGade_Org, wRuleGade_Cal, wRuleGade_New, wComingDegradeDay, wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, wMoreRollingAmtHKD_ToKeepGade, wNewRuleRid, wYearMth_CheckIn)
+			SELECT rtpd.wRowIndex, rtpd.wAgentCodeIn, rtpd.wDate, rtpd.wAgentType, rtpd.wRuleGroup, rtpd.wYearMth, rtpd.wHasUpdate, rtpd.wIsNeedUpDown, rtpd.wIsNeedRefreshDate, rtpd.wRuleCheckType_Cal, 
+			rtpd.wYearMth_Cal, rtpd.wAccountType_Org, rtpd.wAccountType_Cal, rtpd.wAccountType_New, rtpd.wRollingAmtHKD_Month, rtpd.wRollingAmtHKD_OneGame, rtpd.wRollingDay, rtpd.wIOUOverDay, 
+			rtpd.wRollingAmtHKD_Month_In_Cal, rtpd.wRollingAmtHKD_OneGame_In_Cal, rtpd.wRollingDay_In_Cal, rtpd.wIOUOverDay_In_Cal, rtpd.wMemberDate_Org, rtpd.wMemberDate_Cal, 
+			rtpd.wMemberDate_New, rtpd.wLevelDate_Org, rtpd.wLevelDate_Cal, rtpd.wLevelDate_New, rtpd.wAccountTypeGroup_Org, rtpd.wAccountTypeGroup_AgentType, rtpd.wAccountTypeGroup_Cal, 
+			rtpd.wAccountTypeGroup_New, rtpd.wRuleGade_Org, rtpd.wRuleGade_Cal, rtpd.wRuleGade_New, rtpd.wComingDegradeDay, rtpd.wNeedRollingAmtHKD_OneGame_ToNextGade,
+			 rtpd.wMoreRollingAmtHKD_ToNextGade, rtpd.wThisGameMoreRollingAmtHKD_ToNextGade, rtpd.wNeedRollingAmtHKD_OneGame_ToKeepGade, rtpd.wMoreRollingAmtHKD_ToKeepGade, 
+			 rtpd.wNewRuleRid, rtpd.wYearMth_CheckIn
+			FROM Rollsmary_Sync.dbo.eRptAccTypeWillUpDnDataV4 AS rtpd;
+
+	END
+	ELSE
+    BEGIN
+		INSERT INTO #sAgentAccountTypeCall (wRowIndex, wAgentCodeIn, wDate, wAgentType, wRuleGroup, wYearMth, wHasUpdate, wIsNeedUpDown, wIsNeedRefreshDate, wRuleCheckType_Cal, wYearMth_Cal, wAccountType_Org, wAccountType_Cal, wAccountType_New, wRollingAmtHKD_Month, wRollingAmtHKD_OneGame, wRollingDay, wIOUOverDay, wRollingAmtHKD_Month_In_Cal, wRollingAmtHKD_OneGame_In_Cal, wRollingDay_In_Cal, wIOUOverDay_In_Cal, 
+				wMemberDate_Org, wMemberDate_Cal, wMemberDate_New, wLevelDate_Org, wLevelDate_Cal, wLevelDate_New, wAccountTypeGroup_Org, wAccountTypeGroup_AgentType, wAccountTypeGroup_Cal, wAccountTypeGroup_New, wRuleGade_Org, wRuleGade_Cal, wRuleGade_New, wComingDegradeDay, wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, wMoreRollingAmtHKD_ToKeepGade, wNewRuleRid, wYearMth_CheckIn)
+		EXEC RollsMary.spa.CalAgentAccountTypeUpDownV4 @pAgentCodeIn, @pDate; 
+	END
 	;WITH cteAllTeamMembers AS (
 		SELECT RowID, wUsrRID, wTeamRID, wStatus, wYearMth FROM RollsMary.dbo.eTeamMembers etm WITH (NOLOCK)
 		UNION ALL
@@ -163,10 +193,10 @@ BEGIN
 		   wWillDownRollingAmtHKD = IIF(wWillDown = 'Y',wWillDownRollingAmtHKD, null),
 		   wWillDownMoreRollingAmtHKD = IIF(wWillDown = 'Y',wWillDownMoreRollingAmtHKD, null),
 		   wToKeepGadePercent = IIF(wWillDown = 'Y',wToKeepGadePercent, null),
-		   wMDFollowTeamName = IIF(wMDFollowTeamName = '','',SUBSTRING(wMDFollowTeamName,0,LEN(wMDFollowTeamName)-1)),
-		   wMDFollowUserName = IIF(wMDFollowUserName = '','',SUBSTRING(wMDFollowUserName,0,LEN(wMDFollowUserName)-1)),
-		   wVIPFollowTeamName = IIF(wVIPFollowTeamName = '','',SUBSTRING(wVIPFollowTeamName,0,LEN(wVIPFollowTeamName)-1)),
-		   wVIPFollowUserName = IIF(wVIPFollowUserName = '','',SUBSTRING(wVIPFollowUserName,0,LEN(wVIPFollowUserName)-1))
+		   wMDFollowTeamName = IIF(wMDFollowTeamName = '','',SUBSTRING(wMDFollowTeamName,1,LEN(wMDFollowTeamName)-1)),
+		   wMDFollowUserName = IIF(wMDFollowUserName = '','',SUBSTRING(wMDFollowUserName,1,LEN(wMDFollowUserName)-1)),
+		   wVIPFollowTeamName = IIF(wVIPFollowTeamName = '','',SUBSTRING(wVIPFollowTeamName,1,LEN(wVIPFollowTeamName)-1)),
+		   wVIPFollowUserName = IIF(wVIPFollowUserName = '','',SUBSTRING(wVIPFollowUserName,1,LEN(wVIPFollowUserName)-1))
 	FROM cteAccTypeWillUpDn
 	WHERE ISNULL(@pSearchType,'') = ''
 	  OR (wWillUp = 'Y' AND ISNULL(@pSearchType,'') IN ('U','UD')) 
