@@ -78,6 +78,7 @@ namespace RollsMary.Marketing.ViewModel
         {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
+            Set_CommandEnable(CommandLst.SearchCommand, false);
             RegisterMessage();
             base.Preload();
         }

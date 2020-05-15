@@ -78,6 +78,7 @@ namespace RollsMary.Master.ViewModel
         {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
+            Set_CommandEnable(CommandLst.SearchCommand, false);
             RegisterMessage();
             base.Preload();
         }
@@ -123,6 +124,11 @@ namespace RollsMary.Master.ViewModel
         {
             ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('INSERT','{this.FunctionCd}','{UpdateUserRid}','{UpdateAuthRid}')");
             base.Run_AddCommand();
+        }
+        public override void Run_SearchCommand()
+        {
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SEARCH','{this.FunctionCd}','{UpdateUserRid}','{UpdateAuthRid}')");
+            base.Run_SearchCommand();
         }
 
 
