@@ -148,11 +148,17 @@ BEGIN
 			IF ( SELECT RecordState FROM #sDataSet_SetPreferenceScene WHERE RowNum=@sLoopCount)='I' BEGIN
 				PRINT 'Insert'
 		
+
+		IF (SELECT COUNT(1) FROM dbo.PreferenceScene ps 
+			INNER JOIN #sDataSet_SetPreferenceScene sdssps ON sdssps.DeptCode=ps.DeptCode AND sdssps.SysPage =ps.SysPage WHERE RowNum=@sLoopCount ) >0 BEGIN
+			RAISERROR ('Preference Scene  is already exist', 16, 1);
+		END
+        
 		SET @sJson = ''
 		 set @sJson =
 		( SELECT  
                  ISNULL(PreferenceSceneRID,0) AS  RowID,
-                 DeptRID,
+                 ISNULL(md.RowID,0) AS DeptRID,
                  DeptCode,
                  SysPage,
                  SceneName,
@@ -162,7 +168,8 @@ BEGIN
                  CrtBy,
                 ISNULL(CrtTimestamp,@sNow)  CrtTimestamp,
                  RecordState		
-				  FROM #sDataSet_SetPreferenceScene 
+				  FROM #sDataSet_SetPreferenceScene dsps
+				  LEFT JOIN RollsMary.dbo.mDepartment md ON  md.wActive = 'A' AND md.wUserLineGrp = '' AND  md.wCode=dsps.DeptCode
 				  WHERE RowNum=@sLoopCount
 				  FOR JSON PATH, INCLUDE_NULL_VALUES);
 				 
@@ -184,7 +191,7 @@ BEGIN
 		set @sJson =
 		( SELECT  
                   ISNULL(PreferenceSceneRID,0)  RowID,
-                 DeptRID,
+                   ISNULL(md.RowID,0) AS DeptRID,
                  DeptCode,
                  SysPage,
                  SceneName,
@@ -194,7 +201,8 @@ BEGIN
                  CrtBy,
                  CrtTimestamp,
                  RecordState		
-				  FROM #sDataSet_SetPreferenceScene 
+				  FROM #sDataSet_SetPreferenceScene dsps
+				   LEFT JOIN RollsMary.dbo.mDepartment md ON md.wCode=dsps.DeptCode AND md.wActive = 'A'
 				  WHERE RowNum=@sLoopCount
 				  FOR JSON PATH, INCLUDE_NULL_VALUES);
 

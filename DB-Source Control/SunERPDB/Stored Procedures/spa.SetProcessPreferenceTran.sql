@@ -15,6 +15,7 @@ CREATE PROCEDURE [spa].[SetProcessPreferenceTran]
 AS
 BEGIN
 	SET NOCOUNT ON;
+
 	DECLARE
         @sThisTableName			VARCHAR(50) = 'PreferenceTran', -- For RowID
     	@sBeginTranCount		INT = 0,
@@ -25,7 +26,9 @@ BEGIN
 		@sNow						DATETIME2 = dbo.fnUTC8Now(),
 		@sTestMode		INT = 0,	
 	    @sNonceToken VARCHAR(64),
+		@sBatchGuid VARCHAR(36)=NEWID(),
 		@sLoopCount INT=1; 
+		
 
 	-- DECLARE @sReturnRowID TABLE (
 	 --   	RowID		BIGINT
@@ -38,8 +41,27 @@ BEGIN
 		TestMode INT, 
 		NonceToken VARCHAR(64)
 	);
-		
+	
+
 	DECLARE @vDataSet_SetPreferenceTran  TABLE
+    (	RowNum BIGINT IDENTITY(1,1),
+        [RowID] [bigint]  ,
+		[RefTable] [varchar] (50)  ,
+		[RefRid] [bigint],
+		[PreferenceRID] [bigint] ,
+		[PreferenceType] [varchar] (50) ,
+		[IsLike] [char] (1)  ,
+		[IsOther] [char] (1) ,
+		[PreferenceName] [nvarchar] (50) ,
+		[Remark] [nvarchar] (200) ,
+		[RecStatus] [char] (1) ,
+		[SysPage] [varchar] (50),
+		[UpdBy] [bigint] ,
+		[UpdDT] [datetime2] 
+    );
+
+		
+	DECLARE @sDataSet_SetPreferenceTran  TABLE
     (	RowNum BIGINT IDENTITY(1,1),
         [RowID] [bigint]  ,
 		[RefTable] [varchar] (50)  ,
@@ -55,10 +77,9 @@ BEGIN
 		[SysPage] [varchar] (50),
 		[UpdBy] [bigint] ,
 		[UpdDT] [datetime2] ,
+		
 		RecordState VARCHAR(1)
     );
-
-		
 
 	CREATE TABLE #sPreferenceTranRID (
 		RowID BIGINT
@@ -99,31 +120,26 @@ BEGIN
 		    PreferenceType,
 		    IsLike,
 		    IsOther,
-		    RecValue,
-		    RecValueNum,
+		    PreferenceName,
 		    Remark,
 		    RecStatus,
 		    SysPage,
 		    UpdBy,
-		    UpdDT,
-		    RecordState
-		)
-	
+		    UpdDT
+		)	
 		SELECT RowID,
                RefTable,
                RefRid,
                PreferenceRID,
                PreferenceType,
                IsLike,
-               IsOther,
-               RecValue,
-               RecValueNum,
+                CASE WHEN ISNULL(IsOther,'')='' THEN 'N' ELSE IsOther END IsOther,
+               PreferenceName,           
                Remark,
                RecStatus,
                SysPage,
                UpdBy,
-               UpdDT,
-               RecordState
+               UpdDT
 		FROM OPENJSON(@pJSON)
 			WITH
 			(		
@@ -134,35 +150,17 @@ BEGIN
 			[PreferenceType] [varchar] (50)  '$.PreferenceType',
 			[IsLike] [char] (1)  '$.IsLike',
 			[IsOther] [char] (1) '$.IsOther',
-			[RecValue] [nvarchar] (50) '$.RecValue',
-			[RecValueNum] [numeric] (22, 6)'$.RecValueNum',
+			PreferenceName [nvarchar] (50) '$.PreferenceName',
 			[Remark] [nvarchar] (200)'$.Remark',
 			[RecStatus] [char] (1)  '$.RecStatus',
 			[SysPage] [varchar] (50)'$.SysPage',
 			[UpdBy] [bigint] '$.UpdBy',
-			[UpdDT] [datetime2] '$.UpdDT',
-			RecordState VARCHAR(1) '$.RecordState'
+			[UpdDT] [datetime2] '$.UpdDT'
 			);
+		
 
-
-			INSERT INTO @vDataSet_SetPreferenceTran
-			(
-			    RowID,
-			    RefTable,
-			    RefRid,
-			    PreferenceRID,
-			    PreferenceType,
-			    IsLike,
-			    IsOther,
-			    RecValue,
-			    RecValueNum,
-			    Remark,
-			    RecStatus,
-			    SysPage,
-			    UpdBy,
-			    UpdDT,
-			    RecordState
-			)			
+		
+			WITH cteResult AS (
 			SELECT pt.RowID,
 				   pt.RefTable,
 				   pt.RefRid,
@@ -179,14 +177,93 @@ BEGIN
 				   pt.UpdDT,
 				   'D'RecordState
 			FROM @vDataSet_SetPreferenceTran spt
-			INNER JOIN dbo.PreferenceTran pt  ON pt.RefTable=spt.RefTable AND pt.RefRid=spt.RefRid AND pt.PreferenceRID=spt.PreferenceRID AND pt.PreferenceType=spt.PreferenceType
+			INNER JOIN dbo.PreferenceTran pt  ON pt.RefRid=spt.RefRid AND pt.RefTable=spt.RefTable AND pt.PreferenceRID=spt.PreferenceRID  AND (pt.RecValue=spt.PreferenceName OR ISNULL(spt.IsOther,'N')='N') AND pt.RecStatus='A'
 			WHERE (spt.IsLike !=pt.IsLike or 
 			spt.IsOther!=pt.IsOther OR
-			spt.RecValue!=pt.RecValue OR
-			spt.RecValueNum!=spt.RecValueNum OR
+			(spt.preferenceName!=pt.RecValue AND spt.IsOther='Y') OR
+		--	spt.RecValueNum!=spt.RecValueNum OR
+			spt.Remark!=pt.Remark) 
+
+			UNION ALL
+			SELECT 0,
+				   pt.RefTable,
+				   pt.RefRid,
+				   pt.PreferenceRID,
+				   pt.PreferenceType,
+				   spt.IsLike,
+				   CASE WHEN ISNULL(spt.IsOther,'')='' THEN 'N' ELSE spt.IsOther END IsOther,
+				   CASE WHEN spt.IsOther='Y' THEN spt.preferenceName ELSE ''  END RecValue,
+				   pt.RecValueNum,
+				   spt.Remark,
+				   pt.RecStatus,
+				   pt.SysPage,
+				   pt.UpdBy,
+				   pt.UpdDT,
+				   'I'RecordState
+			FROM @vDataSet_SetPreferenceTran spt
+			INNER JOIN dbo.PreferenceTran pt   ON pt.RowID=spt.RowID
+			WHERE (spt.IsLike !=pt.IsLike or 
+			spt.IsOther!=pt.IsOther OR
+			(spt.preferenceName!=pt.RecValue AND spt.IsOther='Y') OR
+		--	spt.RecValueNum!=spt.RecValueNum OR
 			spt.Remark!=pt.Remark) AND
-			pt.RecStatus='A'
-			AND spt.RecordState='I'	
+			pt.RecStatus='A'	  AND spt.IsLike!=''	
+			UNION ALL
+			SELECT 0,
+				   spt.RefTable,
+				   spt.RefRid,
+				   spt.PreferenceRID,
+				   ps.PreferenceType,
+				   spt.IsLike,
+				   CASE WHEN ISNULL(spt.IsOther,'')='' THEN 'N' ELSE spt.IsOther END IsOther,
+				   CASE WHEN spt.IsOther='Y' THEN spt.preferenceName ELSE ''  END RecValue,
+				   0 AS RecValueNum,
+				   spt.Remark,
+				   'A' RecStatus,
+				   spt.SysPage,
+				   spt.UpdBy,
+				   spt.UpdDT,
+				   'I'RecordState
+			FROM @vDataSet_SetPreferenceTran spt
+			left JOIN dbo.PreferenceTran pt  ON pt.RefTable=spt.RefTable AND pt.RefRid=spt.RefRid AND pt.PreferenceRID=spt.PreferenceRID AND pt.PreferenceType=spt.PreferenceType
+			INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=spt.PreferenceRID
+			WHERE 	pt.RowID IS NULL AND spt.RowID=0  AND spt.IsLike!=''
+			)
+			INSERT INTO @sDataSet_SetPreferenceTran
+			(
+			    RowID,
+			    RefTable,
+			    RefRid,
+			    PreferenceRID,
+			    PreferenceType,
+			    IsLike,
+			    IsOther,
+			    RecValue,
+			    RecValueNum,
+			    Remark,
+			    RecStatus,
+			    SysPage,
+			    UpdBy,
+			    UpdDT,
+			    RecordState
+			)	
+			SELECT cteResult.RowID,
+                   cteResult.RefTable,
+                   cteResult.RefRid,
+                   cteResult.PreferenceRID,
+                   cteResult.PreferenceType,
+                   cteResult.IsLike,
+                   cteResult.IsOther,
+                   cteResult.RecValue,
+                   cteResult.RecValueNum,
+                   cteResult.Remark,
+                   cteResult.RecStatus,
+                   cteResult.SysPage,
+                   cteResult.UpdBy,
+                   cteResult.UpdDT,
+                   cteResult.RecordState FROM cteResult
+
+
 	END;
 
 
@@ -196,15 +273,15 @@ BEGIN
 	        BEGIN TRAN
 	    END
 
-		IF EXISTS(SELECT 1 FROM @vDataSet_SetPreferenceTran p)	BEGIN
+		IF EXISTS(SELECT 1 FROM @sDataSet_SetPreferenceTran p)	BEGIN
 	--	SELECT MAX(RowNum) FROM #sDataSet_SetPreferenceScene
 
-		 WHILE(@sLoopCount<= (SELECT MAX(RowNum) FROM @vDataSet_SetPreferenceTran)) BEGIN
+		 WHILE(@sLoopCount<= (SELECT MAX(RowNum) FROM @sDataSet_SetPreferenceTran)) BEGIN
 
-			IF ( SELECT RecordState FROM @vDataSet_SetPreferenceTran WHERE RowNum=@sLoopCount)='I' BEGIN
+			IF ( SELECT RecordState FROM @sDataSet_SetPreferenceTran WHERE RowNum=@sLoopCount)='I' BEGIN
 				PRINT 'Insert'
 				
-			    IF( SELECT COUNT(1) FROM   @vDataSet_SetPreferenceTran spt
+			    IF( SELECT COUNT(1) FROM   @sDataSet_SetPreferenceTran spt
 		 			INNER JOIN dbo.PreferenceTran pt  ON pt.RefTable=spt.RefTable AND pt.RefRid=spt.RefRid AND pt.PreferenceRID=spt.PreferenceRID AND pt.PreferenceType=spt.PreferenceType
 					WHERE (spt.IsLike =pt.IsLike AND 
 					spt.IsOther=pt.IsOther AND
@@ -230,8 +307,9 @@ BEGIN
 							 SysPage,
 							 ISNULL(UpdDT,@sNow) as UpdDT,
 							 UpdBy,
+							 @sBatchGuid AS RecGuid,
 							 RecordState                		
-							  FROM @vDataSet_SetPreferenceTran 
+							  FROM @sDataSet_SetPreferenceTran 
 							  WHERE RowNum=@sLoopCount
 							  FOR JSON PATH, INCLUDE_NULL_VALUES);
 				 
@@ -246,10 +324,10 @@ BEGIN
 												 @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 				 END
 			END 
-			ELSE IF ( SELECT RecordState FROM @vDataSet_SetPreferenceTran WHERE RowNum=@sLoopCount)='U' BEGIN
+			ELSE IF ( SELECT RecordState FROM @sDataSet_SetPreferenceTran WHERE RowNum=@sLoopCount)='U' BEGIN
 				PRINT 'Update'     
 				
-		SET @sJson = ''
+		/*SET @sJson = ''
 		set @sJson =
 		( SELECT  
                  ISNULL(RowID,0) AS  RowID,				
@@ -281,9 +359,9 @@ BEGIN
 		                             @pErrCode = @pErrCode OUTPUT, -- int
 		                             @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 		 
-		
+		*/
 			END   
-			ELSE IF ( SELECT RecordState FROM @vDataSet_SetPreferenceTran WHERE RowNum=@sLoopCount)='D' BEGIN
+			ELSE IF ( SELECT RecordState FROM @sDataSet_SetPreferenceTran WHERE RowNum=@sLoopCount)='D' BEGIN
 				PRINT 'Term'
 
 				SET @sJson = ''
@@ -303,8 +381,9 @@ BEGIN
 					 SysPage,
 					 ISNULL(UpdDT,@sNow) as UpdDT,
 					 UpdBy,
+					 '' AS RecGuid,
 					 RecordState                		
-					  FROM @vDataSet_SetPreferenceTran 
+					  FROM @sDataSet_SetPreferenceTran 
 					  WHERE RowNum=@sLoopCount
 					  FOR JSON PATH, INCLUDE_NULL_VALUES);
 				 
@@ -381,8 +460,6 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sPreferenceTranRID') IS NOT NULL
         DROP TABLE #sPreferenceTranRID;
-	IF OBJECT_ID('tempdb..#sDataSet_SetPreferenceTran') IS NOT NULL
-        DROP TABLE #sDataSet_SetPreferenceTran;
 
 
 END

@@ -106,8 +106,8 @@ BEGIN
 	FROM dbo.PreferenceSceneDtl AS psd
 	INNER JOIN #sPreferenceCombineName cnn ON  psd.PreferenceSettingRID = cnn.RowID
 	INNER JOIN dbo.PreferenceSetting AS ps ON psd.PreferenceSettingRID = ps.RowID
-	LEFT JOIN RollsMary.dbo.mUsr mu ON ps.UpdBy = mu.RowID
-	LEFT JOIN RollsMary.dbo.mUsr mu2 ON ps.CrtBy = mu2.RowID
+	LEFT JOIN RollsMary.dbo.mUsr mu ON psd.UpdBy = mu.RowID
+	LEFT JOIN RollsMary.dbo.mUsr mu2 ON psd.CrtBy = mu2.RowID
 	WHERE
      (psd.PreferenceSceneRID=@sPreferenceSceneRID)
     AND 

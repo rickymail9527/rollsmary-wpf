@@ -165,6 +165,7 @@ BEGIN
 	END;
 
 
+
 	BEGIN TRY
 		IF @sBeginTranCount = 0 BEGIN
 	        BEGIN TRAN
@@ -181,7 +182,7 @@ BEGIN
 
 
 				IF (SELECT COUNT(1) FROM DBO.PreferenceSceneDtl  psd
-				INNER JOIN @vDataSet_SetPreferenceSceneDtl spsd ON spsd.PreferenceSceneRID=psd.PreferenceSceneRID AND spsd.PreferenceSettingRID=psd.PreferenceSettingRID AND psd.RecStatus='A')>0 BEGIN
+				INNER JOIN @vDataSet_SetPreferenceSceneDtl spsd ON spsd.PreferenceSceneRID=psd.PreferenceSceneRID AND spsd.PreferenceSettingRID=psd.PreferenceSettingRID AND psd.RecStatus='A' AND spsd.RowNum=@sLoopCount)>0 BEGIN
 				
 					RAISERROR ('Preference Setting is already exist', 16, 1);
 				End
@@ -230,7 +231,47 @@ BEGIN
 			END ELSE IF ( SELECT RecordState FROM @vDataSet_SetPreferenceSceneDtl WHERE RowNum=@sLoopCount)='U' BEGIN
 				PRINT 'Update'     
 				
+				
+
+				  
 		SET @sJson = ''
+		 SELECT @sJson =
+		( SELECT  
+                 psd.RowID,
+                 psd.PreferenceSceneRID,
+                 psd.PreferenceSettingRID,
+                 psd.ShowType,
+                 psd.PageNo,
+                 psd.PageType,
+                 psd.IsShow,
+                 psd.IsReadOnly,
+                 psd.IsMust,
+                 psd.IsSingle,
+                 psd.RecSeq,
+                 psd.RecStatus,
+                 psd.UpdBy,
+                 psd.UpdDT,
+                 psd.CrtBy,
+                 psd.CrtTimestamp,
+                 'D'AS RecordState
+				  FROM @vDataSet_SetPreferenceSceneDtl dspsd
+				  INNER JOIN dbo.PreferenceSceneDtl psd  ON psd.RowID=dspsd.PreferenceSceneDtlRID
+				  WHERE RowNum=@sLoopCount
+				  FOR JSON PATH, INCLUDE_NULL_VALUES)
+				 
+						
+		        INSERT INTO #sPreferenceSceneDtlRID ( RowID )		
+				EXEC spa.SetPreferenceSceneDtl @pBaseJson =@pBaseJson,              -- nvarchar(max)
+				                               @pJson = @sJson,                  -- nvarchar(max)
+				                               @pMainCompNo = 0,              -- int
+				                               @pIsReturnRID = 'Y',            -- char(1)
+				                               @pErrCode = @pErrCode OUTPUT, -- int
+				                               @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+			
+
+
+
+		 SET @sJson = ''
 		 SELECT @sJson =
 		( SELECT  
                   PreferenceSceneDtlRID AS RowID,
@@ -249,7 +290,7 @@ BEGIN
 				  ISNULL(UpdDT,@sNow) as UpdDT,
                   CrtBy,
                   CrtTimestamp,
-                  RecordState
+                  'I' AS RecordState
 				  FROM @vDataSet_SetPreferenceSceneDtl 
 				  WHERE RowNum=@sLoopCount
 				  FOR JSON PATH, INCLUDE_NULL_VALUES)
@@ -317,7 +358,7 @@ BEGIN
 
     	-- Return RowID affected
 		IF (@pIsReturnRID = 'Y') BEGIN			
-			SELECT TOP 1 (RowID) AS RowID  FROM #sPreferenceSceneDtlRID 
+			SELECT  (RowID) AS RowID  FROM #sPreferenceSceneDtlRID 
 			ORDER BY RowID
 		END
 
