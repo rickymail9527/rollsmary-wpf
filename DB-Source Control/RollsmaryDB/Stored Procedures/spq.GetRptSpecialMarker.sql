@@ -10,6 +10,7 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarker]
 	/*
 	版面:	報表->轉碼系統->營運借貸報表->借貸現況表
 	2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
+	2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
 	Remark:  		@ExportExcelReport @ExportPDFReport  function
 
 	-- AgentLevel =0
@@ -139,6 +140,13 @@ BEGIN
 		wLvlAgentCodeIn varchar(14),
 		wLevel int
 	);
+
+	--外線團
+	SELECT RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth
+	INTO #sCompanyLineGrp
+	FROM dbo.mCompanyLineGrp AS mclg 
+	WHERE mclg.wLineGrp <> '' AND mclg.wHaveCounter = 1 and wLineGrp in('R',N'外OW','F') and wExpireYearMth <> ''
+	ORDER BY wLineGrp DESC,mclg.wExpireYearMth DESC
 
 	--For DBML/EDMX
 	
@@ -515,6 +523,10 @@ BEGIN
 		INNER JOIN @sCompList c
 			ON c.wCompNo = iou.wCompNo
 		INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+		OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 		WHERE
 				(@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 			And 
@@ -538,9 +550,7 @@ BEGIN
 				ag.wLineGrp = @pLineGrp 
 				OR ag.wViewGrp = @pLineGrp --20170505  R#30577 加上wLineGrp處理
 				)
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 			AND	
 				((datediff(day, CONVERT(date, isnull(iou.wCheckOutDateTime,@pDate)), @sCutOffDate)+1-iou.wCreditDay) > 
 				(case when @pShowOverDueOnly = 'N' then 
@@ -685,6 +695,10 @@ BEGIN
 		INNER JOIN @sCompList c
 			ON c.wCompNo = iou.wCompNo
 		INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+		OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 		WHERE
     			(@pAgentCodeIn = '' OR v.wLvlAgentCodeIn = @pAgentCodeIn)
 			AND 
@@ -708,9 +722,7 @@ BEGIN
 				ag.wLineGrp = @pLineGrp
 				OR ag.wViewGrp = @pLineGrp --20170505  R#30577 加上wLineGrp處理
 				)
-		    AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+		    AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 			AND	
 				((DATEDIFF(DAY, CONVERT(DATE,  ISNULL(iou.wCheckOutDateTime,@pDate)), @sCutOffDate)+1-iou.wCreditDay) > 
 				(CASE WHEN @pShowOverDueOnly = 'N' THEN 
@@ -819,6 +831,8 @@ BEGIN
 		DROP TABLE #sTmpLevelList
 	IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL
 		DROP TABLE #sCurrRate
+	IF OBJECT_ID('tempdb..#sCompanyLineGrp') is not null
+	    DROP TABLE #sCompanyLineGrp;
 
 	EXEC sys.sp_xml_removedocument @sDocHandle
 END

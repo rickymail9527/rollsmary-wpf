@@ -19,6 +19,7 @@ CREATE PROCEDURE [spq].[GetRptChipTranSum]
 
 		2020-05-13 10:00 OP#38394,HIDE前外團櫃數報表記錄
 		2020-05-13 10:06 OP#38288 [Cage] 存碼報表增加篩選選項
+		2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
 	*/
 	@pCompNo				AS INT,
 	@pCageCodeIn			AS VARCHAR(14),
@@ -102,6 +103,13 @@ BEGIN
 		END
     END
 
+	--外線團
+	SELECT RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth
+	INTO #sCompanyLineGrp
+	FROM dbo.mCompanyLineGrp AS mclg 
+	WHERE mclg.wLineGrp <> '' AND mclg.wHaveCounter = 1 and wLineGrp in('R',N'外OW','F') and wExpireYearMth <> ''
+	ORDER BY wLineGrp DESC,mclg.wExpireYearMth DESC
+
 	--;WITH cteAllCapitalTran AS (
 	--	SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
 	--	wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
@@ -154,16 +162,18 @@ BEGIN
 				CAST(0  AS DECIMAL)  AS wRate, GETDATE() AS wSaveDate, CAST (0 AS SMALLINT) AS wDayIssueInterest, '' AS wRemark, '' AS wRefNo, '' AS wIOURefNo,
 				wCurrCode
 			FROM cteAllChipTran ct
-			LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 			WHERE (@pCompNo = 0 OR ct.wCompNo = @pCompNo)
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
 				-- and ct.wTranType = 'CS'
 				AND	ct.wType = @pIBType
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 			GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,wCurrCode
 		)
 		SELECT cs.wCompNo, cs.wCageCodeIn, cs.wAgentCodeIn, @pIBType AS wType, CONVERT(DECIMAL(18,6), (cs.wTranAmt- cs.wSettleTranAmt)) AS wTranAmt,
@@ -202,15 +212,17 @@ BEGIN
 						isnull(ct.wCashChip + ct.wNNChip, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate,getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
 						'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
 				FROM cteAllChipTran ct
-				LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 					AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 					AND	ct.wCurDateTime <= @pTDate
 					AND	ct.wType = @pIBType
-					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-					AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-					AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 				GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,wCurrCode
 			), ChipDtl AS (
 			SELECT cs.wCompNo, cs.wCageCodeIn, cs.wAgentCodeIn, @pIBType as wType, convert(decimal(18,6), cs.wTranAmt) as wTranAmt,
@@ -281,15 +293,17 @@ BEGIN
 						isnull(ct.wCashChip + ct.wNNChip, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate,getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
 						'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
 				FROM cteAllChipTran ct
-				LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 					AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 					AND	ct.wCurDateTime <= @pTDate
 					AND	ct.wType = @pIBType
-					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-					AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-					AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 				GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,wCurrCode
 			), ChipDtl AS (
 			SELECT cs.wCompNo, cs.wCageCodeIn, cs.wAgentCodeIn, @pIBType as wType, convert(decimal(18,6), cs.wTranAmt) as wTranAmt,
@@ -395,17 +409,19 @@ BEGIN
 	     ), ChipSettle AS (
 			SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wRefNo, '' AS wIOURefNo, ISNULL(SUM(ct.wAmount),0) AS wSettleTranAmt,wCurrCode
 			FROM cteAllCapitalTran ct
-			LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 			WHERE (@pCompNo = 0 OR ct.wCompNo = @pCompNo)				
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
 				AND ct.wTranType = 'CR'
 				AND	ct.wType = @pIBType
 				AND (@pDayIssueInterest=' ' OR ct.wDayIssueInterest=@pDayIssueInterest)
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 			GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wRefNo,wCurrCode
 		)
 		,ChipSum AS (
@@ -474,15 +490,17 @@ BEGIN
 			ChipSumCS AS (
 				SELECT ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo, ct.wCurrCode, CONVERT(varchar(10),MIN(ct.wCurDateTime),120)  AS wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM cteAllCapitalTran ct
-				LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 				WHERE 
 					ct.wCurDateTime <= @pTDate
 					AND	ct.wType = 'F'
 					AND ct.wTranType = 'CS'
-					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-					AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-					AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 				GROUP BY ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo,ct.wCurrCode
 			),ChipSum AS (
 				SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -589,15 +607,17 @@ BEGIN
 			ChipSumCS AS (
 				SELECT ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo, ct.wCurrCode,CONVERT(varchar(10),MIN(ct.wCurDateTime),120)  AS wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM cteAllCapitalTran ct
-				LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 				WHERE 
 					ct.wCurDateTime <= @pTDate
 					AND	ct.wType = 'F'
 					AND ct.wTranType = 'CS'
-					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-					AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-					AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 				GROUP BY ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo,ct.wCurrCode
 			),ChipSum AS (
 				SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -715,15 +735,17 @@ BEGIN
 			ChipSumCS AS (
 				SELECT ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo, ct.wCurrCode, CONVERT(varchar(10),MIN(ct.wCurDateTime),120)  AS wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM cteAllCapitalTran ct
-				LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 				WHERE 
 					ct.wCurDateTime <= @pTDate
 					AND	ct.wType = 'F'
 					AND ct.wTranType = 'CS'
-					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-					AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-					AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 				GROUP BY ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo,ct.wCurrCode
 			),ChipSum AS (
 				SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -830,15 +852,17 @@ BEGIN
 			ChipSumCS AS (
 				SELECT ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo, ct.wCurrCode,CONVERT(varchar(10),MIN(ct.wCurDateTime),120)  AS wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM cteAllCapitalTran ct
-				LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 				WHERE 
 					ct.wCurDateTime <= @pTDate
 					AND	ct.wType = 'F'
 					AND ct.wTranType = 'CS'
-					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-					AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-					AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+					AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 				GROUP BY ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo,ct.wCurrCode
 			),ChipSum AS (
 				SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -943,15 +967,17 @@ BEGIN
 					isnull(ct.wAmount, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate, getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
 					'' as wRemark,'' as wRefNo, ct.wIOUType, ct.wIOURefNo ,wCurrCode
 			FROM cteAllCapitalTran ct
-			LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 			WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
 				AND	ct.wType = @pIBType
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 			    AND (
 						(@pShowPJHold = 'Y' AND ct.wMIType = 'PJ_HOLD' )
 						OR
@@ -996,15 +1022,17 @@ BEGIN
 					isnull(ct.wAmount, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate,getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
 					'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
 			FROM cteAllCapitalTran ct
-			LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 			WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
 				AND	ct.wType = @pIBType
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 			GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, wCurrCode
 		)
 
@@ -1046,15 +1074,17 @@ BEGIN
 					ISNULL(ct.wAmount, 0))/@sAmtUnit AS wTranAmt,CAST(0  AS DECIMAL)  AS wRate,GETDATE() AS wSaveDate,CAST (0 AS SMALLINT) AS wDayIssueInterest,
 					'' AS wRemark,'' AS wRefNo, '' AS wIOURefNo ,wCurrCode
 			FROM cteAllCapitalTran ct
-			LEFT JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
+			INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 			WHERE (@pCompNo = 0 OR ct.wCompNo = @pCompNo)
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
 				AND	ct.wType = @pIBType
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 			GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, wCurrCode
 		)
 
@@ -1094,6 +1124,9 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sAllChipTran') IS NOT NULL
 		DROP TABLE #sAllChipTran;
+
+	IF OBJECT_ID('tempdb..#sCompanyLineGrp') IS NOT NULL
+	    DROP TABLE #sCompanyLineGrp;
 END
 
 

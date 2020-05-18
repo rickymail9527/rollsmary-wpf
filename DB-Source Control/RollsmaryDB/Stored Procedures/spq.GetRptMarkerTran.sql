@@ -5,7 +5,8 @@ GO
 CREATE PROCEDURE [spq].[GetRptMarkerTran]
 (
 	/*	借貸提存表
-	2020-05-12 OP#38394,HIDE前外團櫃數報表記錄 
+	2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
+	2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
 		declare @sCompNoXML xml
 			set @sCompNoXML=convert(xml,N'<DataSet><Record wCompNo="10"/><Record wCompNo="10"/><Record wCompNo="62"/><Record wCompNo="18"/><Record wCompNo="61"/><Record wCompNo="70"/></DataSet>')
 			declare @sCageXML xml
@@ -210,7 +211,14 @@ BEGIN
 			WHERE
 				ca.wStatus = 'A'
 		END
-	END 
+	END
+	
+	--外線團
+	SELECT RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth
+	INTO #sCompanyLineGrp
+	FROM dbo.mCompanyLineGrp AS mclg 
+	WHERE mclg.wLineGrp <> '' AND mclg.wHaveCounter = 1 and wLineGrp in('R',N'外OW','F') and wExpireYearMth <> ''
+	ORDER BY wLineGrp DESC,mclg.wExpireYearMth DESC
 
 	--declare @exAgentList table (rAgentCodeIn varchar(14))
 	--modify for the Bug #219 借貸提存報表 有揀場館和沒揀場館, 同一館的數量不同 (eg. 永1)
@@ -351,13 +359,15 @@ BEGIN
 			AND mclg.wCageCodeIn = iou.wCageCodeIn
 			AND mclg.wLineGrp != ''
 			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg2
 			where (convert(date, iou.wCurDateTime) between @pFDate and @pTDate) 
 			and		((iou.wTranType in (@sOTranType, @sRTranType)) or @pIOUGroup = '')
 			and		(@pRefNo = '' or iou.wRefNo = @pRefNo)
 			and		((@pLineGrp = '' and at.rAgentCodeIn is null) or ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp)
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg2.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 			and		(iou.wTranType In ('IO','CIO','PO','IR','CIR','PR') or  
 					(iou.wTranType IN ('SO','SR') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			And 
@@ -405,6 +415,10 @@ BEGIN
 				AND mclg.wCageCodeIn = iou.wCageCodeIn
 				AND mclg.wLineGrp != ''
 				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg2
 			where  
 				iou.wType In ('F','Y')
 				--And (@pCompNo = '' or (@pCompNo != '' And c.wCompNo is not null))
@@ -423,9 +437,7 @@ BEGIN
 				and		((@pLineGrp = '' and at.rAgentCodeIn is null) or ag.wLineGrp = @pLineGrp 
 						  OR ag.wViewGrp = @pLineGrp -- 20170503  R#30577 加上wLineGrp處理
 						 )
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg2.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 				and		(iou.wTranType In ('IO','CIO','IR','CIR') or  
 						(iou.wTranType IN ('SO','SR','TSO','TSR','CWO','CWR') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 				And 
@@ -446,9 +458,9 @@ BEGIN
 		  SELECT wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wCurrCode, wIOUType, wRollSource, wPeriodCodeIn FROM arch.vwIOUTran AS vit
 		),
 		cteAllSpecialIOUTran AS (
-			SELECT RowID, wAgentCodeIn, wTranType, wAmountHKD, wCurrCode, wCompNo, wCageCodeIn, wType, wCurDateTime, wIOUType, wRollSource FROM dbo.eSpecialIOUTran AS esit
+			SELECT RowID, wAgentCodeIn, wTranType, wAmountHKD, wCurrCode, wCompNo, wCageCodeIn, wType, wCurDateTime, wIOUType, wRollSource, wPeriodCodeIn FROM dbo.eSpecialIOUTran AS esit
 			UNION ALL
-			SELECT RowID, wAgentCodeIn, wTranType, wAmountHKD, wCurrCode, wCompNo, wCageCodeIn, wType, wCurDateTime, wIOUType, wRollSource FROM arch.vwSpecialIOUTran AS vsit
+			SELECT RowID, wAgentCodeIn, wTranType, wAmountHKD, wCurrCode, wCompNo, wCageCodeIn, wType, wCurDateTime, wIOUType, wRollSource, wPeriodCodeIn FROM arch.vwSpecialIOUTran AS vsit
 		),
 		tmpSumIOU as (
 			select iou.wAgentCodeIn,
@@ -470,6 +482,10 @@ BEGIN
 				AND mclg.wCageCodeIn = iou.wCageCodeIn
 				AND mclg.wLineGrp != ''
 				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg2
 			where  --(@pCompNo = '' or iou.wCompNo in (select wCompNo from @taCompList))
 				--AND (@pCageCodeIn = '' OR iou.wCageCodeIn in (SELECT wCageCodeIn FROM @sCageList))
 				--and		(@pAgentCodeIn = '' or 
@@ -488,10 +504,7 @@ BEGIN
 				And 
 						(@pType = '' Or iou.wIOUType = @pType)
 				and		((@pLineGrp = '' and at.rAgentCodeIn is null) or ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp)
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
-		
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg2.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 				AND 
 						(@pRollSource = '' OR iou.wRollSource = @pRollSource) 
 				AND		mclg.RowID IS NULL
@@ -518,6 +531,10 @@ BEGIN
 				AND mclg.wCageCodeIn = iou.wCageCodeIn
 				AND mclg.wLineGrp != ''
 				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg2
 			where  
 				iou.wType In ('F','Y')
 				--And (@pCompNo = '' or iou.wCompNo in (select wCompNo from @taCompList))
@@ -542,9 +559,7 @@ BEGIN
 				and		((@pLineGrp = '' and at.rAgentCodeIn is null) or ag.wLineGrp = @pLineGrp 
 							  OR ag.wViewGrp = @pLineGrp -- 20170503  R#30577 加上wLineGrp處理 
 						  )
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg2.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 				AND 
 						(@pRollSource = '' OR iou.wRollSource = @pRollSource)
 				AND		mclg.RowID IS NULL
@@ -758,6 +773,8 @@ BEGIN
 		DROP TABLE #tempSubLevelList
 	IF OBJECT_ID('tempdb..#sTmpSubLineBfList') IS NOT NULL
 		DROP TABLE #sTmpSubLineBfList
+	IF OBJECT_ID('tempdb..#sCompanyLineGrp') is not null
+	    DROP TABLE #sCompanyLineGrp;
 
 	EXEC sys.sp_xml_removedocument @sDocHandle
 END

@@ -10,6 +10,7 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarkerTran]
 	/*
 		版面: 借貸提存表(營運/海外)
 		2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
+		2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
 		declare @sCompNoXML xml
 		set @sCompNoXML=convert(xml,N'<DataSet><Record wCompNo="10"/><Record wCompNo="10"/><Record wCompNo="62"/><Record wCompNo="18"/><Record wCompNo="61"/><Record wCompNo="70"/></DataSet>')
 		declare @sCageXML xml
@@ -129,6 +130,13 @@ BEGIN
 		wLvlAgentCodeIn varchar(14),
 		wLevel int
 	);
+
+	--外線團
+	SELECT RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth
+	INTO #sCompanyLineGrp
+	FROM dbo.mCompanyLineGrp AS mclg 
+	WHERE mclg.wLineGrp <> '' AND mclg.wHaveCounter = 1 and wLineGrp in('R',N'外OW','F') and wExpireYearMth <> ''
+	ORDER BY wLineGrp DESC,mclg.wExpireYearMth DESC
 	
 	declare @taCompList table 
 	( 
@@ -286,6 +294,10 @@ BEGIN
 			--LEFT JOIN @sCageList scl ON scl.wCageCodeIn = iou.wCageCodeIn
 			INNER JOIN @sCageList scl ON scl.wCageCodeIn = iou.wCageCodeIn
 			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 		where 
 		--(@pCompNo = '' or (@pCompNo != '' And c.wCompNo is not null))
 		--AND		(@pCageCodeIn = '' OR (@pCageCodeIn != '' AND scl.wCageCodeIn IS NOT NULL))
@@ -295,9 +307,7 @@ BEGIN
 		and		((@pLineGrp = '' and at.rAgentCodeIn is null) or ag.wLineGrp = @pLineGrp 
 					OR ag.wViewGrp = @pLineGrp   --20170505  R#30577 加上wLineGrp處理
 				)
-		AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-		AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-		AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+		AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 		--and		iou.wType=@pType
 		and     ((@pType = 'F' and lk.wType IN ('IOUSITE','F_GAMESITE') and lk.wActive='Y' and iou.wType='F') or (@pType in ('Y','C') and iou.wType = @pType and isNull(iou.wSite,'') = ''))
 		and		(iou.wTranType In ('IO','CIO','IR','CIR') or  
@@ -329,6 +339,10 @@ BEGIN
 				inner join @taCompList c on c.wCompNo = IOU.wCompNo
 				inner join @sCageList ca on ca.wCageCodeIn = iou.wCageCodeIn
 				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 			where 
 			--		(@pCompNo = '' or iou.wCompNo in (select wCompNo from @taCompList))
 			--AND		(@pCageCodeIn = '' OR (@pCageCodeIn != '' AND iou.wCageCodeIn IS NOT NULL))
@@ -339,9 +353,7 @@ BEGIN
 			--and		(@pType in ('Y','C')  and iou.wType=@pType)
 			and     ((@pType = 'F' and lk.wType IN ('IOUSITE','F_GAMESITE') and lk.wActive='Y' and iou.wType='F') or (@pType in ('Y','C') and iou.wType = @pType and isNull(iou.wSite,'') = ''))
 			AND    (iou.wCheckOutDateTime IS NOT NULL OR @pIncludeNonSettle = 'Y')
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 			group by iou.wAgentCodeIn )
 		----
 		Insert into #taResult (wRptType, wCompNo, wCageCodeIn, wAgentCodeIn, wTranDate,wLoanDate,wCheckOutDate, wOAmt, wRAmt)
@@ -453,6 +465,8 @@ BEGIN
 		DROP TABLE #taResult
 	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
 		DROP TABLE #sTmpLevelList
+	IF OBJECT_ID('tempdb..#sCompanyLineGrp') is not null
+	    DROP TABLE #sCompanyLineGrp;
 
 	EXEC sp_xml_removedocument @sDocHandle
 END

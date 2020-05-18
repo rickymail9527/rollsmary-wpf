@@ -13,6 +13,7 @@ CREATE PROCEDURE [spq].[GetRptMarker]
 	股東組 (包括下線) Total Amount = 股東 (包括下線) Total Amount
 	大股東 (包括下線) Total Amount = 代理 (單一) Total Amount
 	2020-05-12 OP#38394,HIDE前外團櫃數報表記錄 
+	2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
 	-- AgentLevel =0
 		 exec [spq].[GetRptMarker] '', 'N','O','N','N', '10,15,16,17,18,19,21,22,23,25,26,40,50,60,70,90','', '09/01/2012','3', '0', '', 'Y', -5, '', 'IOU'
 		 exec [spq].[GetRptMarker] '', 'N','O','N','N', '10,15,16,17,18,19,21,22,23,25,26,40,50,60,70,90','', '09/09/2013','3', '0', '', 'Y', -5, '', '','IOU'
@@ -115,6 +116,13 @@ BEGIN
 		WITH (
 			wCageCodeIn VARCHAR(14)
 		);
+
+	--外線團
+	SELECT RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth
+	INTO #sCompanyLineGrp
+	FROM dbo.mCompanyLineGrp AS mclg 
+	WHERE mclg.wLineGrp <> '' AND mclg.wHaveCounter = 1 and wLineGrp in('R',N'外OW','F') and wExpireYearMth <> ''
+	ORDER BY wLineGrp DESC,mclg.wExpireYearMth DESC
 
 	delete from @sCompList where wCompNo = '';
 	delete from @sCageList where wCageCodeIn = '';
@@ -511,6 +519,10 @@ BEGIN
 				INNER JOIN @sCageList AS scl2 ON scl2.wCageCodeIn = iou.wCageCodeIn
 				LEFT JOIN dbo.eIOUNewCreditDayUpdateHistory eicduh ON iou.wRefNo = eicduh.wIOURefNo
 				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 			WHERE		
 				(@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 			And 
@@ -536,9 +548,7 @@ BEGIN
 				((@pLineGrp = '' and not exists (select * from #TmpExcludeAgentLst tmp where tmp.rAgentCodeIn = iou.wAgentCodeIn and tmp.rCompNo=iou.wCompNo) )
 				or 
 				ag.wLineGrp = @pLineGrp or ag.wViewGrp = @pLineGrp)
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄 
-			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄 
 			AND	
 				--((datediff(day, iou.wdate, getdate())+1-iou.wCreditDay) > 
 				--(case when @pShowOverDueOnly = 'N' then ((datediff(day, iou.wdate, getdate())+1-iou.wCreditDay) -1) else 0 end))
@@ -604,6 +614,10 @@ BEGIN
 					INNER JOIN @sCageList AS scl2 ON scl2.wCageCodeIn = iou.wCageCodeIn
 					LEFT JOIN dbo.eIOUNewCreditDayUpdateHistory eicduh ON iou.wRefNo = eicduh.wIOURefNo
 					INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+					OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							    WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 				WHERE		
 					iou.wType In ('F','Y')
 				And
@@ -631,9 +645,7 @@ BEGIN
 					((@pLineGrp = '' and not exists (select * from #TmpExcludeAgentLst tmp where tmp.rAgentCodeIn = iou.wAgentCodeIn and tmp.rCompNo=iou.wCompNo) )
 					or 
 					ag.wLineGrp = @pLineGrp or ag.wViewGrp = @pLineGrp)
-			    AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄 
-				AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-				AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+			    AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 				AND	
 					((datediff(day, CONVERT(date, iou.wCurDateTime), @sCutOffDate)+1-iou.wCreditDay) > 
 					(case when @pShowOverDueOnly = 'N' then 
@@ -879,6 +891,10 @@ BEGIN
 				INNER JOIN @sCageList AS scl2 ON scl2.wCageCodeIn = iou.wCageCodeIn
 				LEFT JOIN dbo.eIOUNewCreditDayUpdateHistory eicduh ON iou.wRefNo = eicduh.wIOURefNo
 				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 			WHERE
     			(@pAgentCodeIn = '' or v.wLvlAgentCodeIn = @pAgentCodeIn)
 			And 
@@ -904,9 +920,7 @@ BEGIN
 				((@pLineGrp = '' and not exists (select * from #TmpExcludeAgentLst tmp where tmp.rAgentCodeIn = iou.wAgentCodeIn and tmp.rCompNo=iou.wCompNo) )
 				or 
 				ag.wLineGrp = @pLineGrp or ag.wViewGrp = @pLineGrp)
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄 
-			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 			AND	
 				--((datediff(day, iou.wdate, getdate())+1-iou.wCreditDay) > 
 				--(case when @pShowOverDueOnly = 'N' then ((datediff(day, iou.wdate, getdate())+1-iou.wCreditDay) -1) else 0 end))
@@ -975,6 +989,10 @@ BEGIN
 				INNER JOIN @sCageList AS scl2 ON scl2.wCageCodeIn = iou.wCageCodeIn
 				LEFT JOIN	dbo.eIOUNewCreditDayUpdateHistory eicduh ON iou.wRefNo = eicduh.wIOURefNo
 				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 			WHERE
 				iou.wType In ('F','Y')
 			And
@@ -1002,9 +1020,7 @@ BEGIN
 				((@pLineGrp = '' and not exists (select * from #TmpExcludeAgentLst tmp where tmp.rAgentCodeIn = iou.wAgentCodeIn and tmp.rCompNo=iou.wCompNo) )
 				or 
 				ag.wLineGrp = @pLineGrp or ag.wViewGrp = @pLineGrp)
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄 
-			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 			AND	
 				((datediff(day, CONVERT(date, iou.wCurDateTime), @sCutOffDate)+1-iou.wCreditDay) > 
 				(case when @pShowOverDueOnly = 'N' then 
@@ -1196,6 +1212,8 @@ BEGIN
 		DROP TABLE #TmpExcludeAgentLst
 	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
 		DROP TABLE #sTmpLevelList
+	IF OBJECT_ID('tempdb..#sCompanyLineGrp') is not null
+	    DROP TABLE #sCompanyLineGrp;
 
 	EXEC sys.sp_xml_removedocument @sDocHandle
 END

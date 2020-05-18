@@ -12,6 +12,7 @@ CREATE PROCEDURE [spq].[GetRptChipTranDtl]
 	--2020-02-18 OP#36496 FEATURE 存碼細數表新增內部備註
 	--2020-05-12 OP#38288 [Cage] 存碼報表增加篩選選項
 	--2020-05-12 14:42 OP#38394,HIDE前外團櫃數報表記錄
+	--2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
 	@pCompNo		AS INT,
 	@pAgentCodeIn 	AS VARCHAR(14),
 	@pFDate			AS DATETIME,
@@ -158,6 +159,13 @@ BEGIN
     --RETURN;
     ----------------------------------------------------------------------------
 	
+	--外線團
+	SELECT RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth
+	INTO #sCompanyLineGrp
+	FROM dbo.mCompanyLineGrp AS mclg 
+	WHERE mclg.wLineGrp <> '' AND mclg.wHaveCounter = 1 and wLineGrp in('R',N'外OW','F') and wExpireYearMth <> ''
+	ORDER BY wLineGrp DESC,mclg.wExpireYearMth DESC
+
 	IF (@pIBType = 'I' or @pIBType = 'B') BEGIN
 
 		;WITH cteAllChipTran AS (
@@ -190,6 +198,10 @@ BEGIN
 						AND ct.wCageCodeIn = mclg.wCageCodeIn
 						AND mclg.wLineGrp != ''
 						INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+						OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE a.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg2
 				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 					--AND a.wType IN ('AGENT','STORE','STOREC')
 					AND	ct.wCurDateTime between @pFDate and @pTDate
@@ -202,9 +214,7 @@ BEGIN
 					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn in (SELECT rAgentCodeIn FROM @exAgentList))
 					AND ct.wIsInternal = (case when @pIsInternal = 'Y' then ct.wIsInternal else @pIsInternal end)
 					AND mclg.RowID IS NULL
-					AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-					AND NOT ((ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-					AND NOT ((ISNULL(a.wLineGrp,'') = 'F' OR ISNULL(a.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+					AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wLineGrp,'') = 'F') AND mclg2.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 	END
 	ELSE IF (@pIBType = 'TB') BEGIN
 		;WITH cteAllCustomerChipTran AS
@@ -231,6 +241,10 @@ BEGIN
 						inner join mAgent a on ct.wAgentCodeIn = a.wAgentCodeIn
 						LEFT JOIN mCustomer mc on ct.wCustomerRid=mc.RowID
 						INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+						OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE a.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 					--AND a.wType IN ('AGENT','STORE','STOREC')
 					AND	ct.wCurDateTime between @pFDate and @pTDate
@@ -243,9 +257,7 @@ BEGIN
 					AND (@pRefNo = '' OR ct.wRefNo = @pRefNo)
 					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn in (SELECT rAgentCodeIn FROM @exAgentList))
 					AND ct.wIsInternal = (case when @pIsInternal = 'Y' then ct.wIsInternal else @pIsInternal end)
-					AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-					AND NOT ((ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-					AND NOT ((ISNULL(a.wLineGrp,'') = 'F' OR ISNULL(a.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+					AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 	END
     ELSE IF (@pIBType = 'M' OR @pIBType = 'Y' OR @pIBType = 'S' OR @pIBType = 'F' OR @pIBType = 'O' OR @pIBType = 'H' OR @pIBType = 'G' ) BEGIN
 		;WITH cteAllCapitalTran AS (
@@ -272,6 +284,10 @@ BEGIN
 						INNER JOIN mAgent a ON ct.wAgentCodeIn = a.wAgentCodeIn
 						LEFT JOIN mCustomer mc ON ct.wCustomerRid=mc.RowID
 						INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+						OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE a.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 				WHERE (@pCompNo = 0 OR ct.wCompNo = @pCompNo)
 					--AND a.wType IN ('AGENT','STORE','STOREC')
 					AND	ct.wCurDateTime BETWEEN @pFDate AND @pTDate
@@ -284,9 +300,7 @@ BEGIN
 					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn IN (SELECT rAgentCodeIn FROM @exAgentList))
 					AND ct.wIsInternal = (CASE WHEN @pIsInternal = 'Y' THEN ct.wIsInternal ELSE @pIsInternal END)
 					AND (@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran)
-					AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-					AND NOT ((ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-					AND NOT ((ISNULL(a.wLineGrp,'') = 'F' OR ISNULL(a.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+					AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 					AND (
 						(@pShowPJHold = 'Y' AND ct.wMIType ='PJ_HOLD' )
 						OR
@@ -388,7 +402,20 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAgentCodeIn') IS NOT NULL
 		DROP TABLE #sAgentCodeIn
 	IF OBJECT_ID('tempdb..#sCompanyList') IS NOT NULL
-		DROP TABLE #sCompanyList	  
+		DROP TABLE #sCompanyList	
+	IF OBJECT_ID('tempdb..#sCompanyLineGrp') IS NOT NULL
+	    DROP TABLE #sCompanyLineGrp;
 END
+
+
+
+
+
+
+
+
+
+
+
 
 GO

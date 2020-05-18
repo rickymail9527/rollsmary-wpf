@@ -9,6 +9,7 @@ CREATE PROCEDURE [spq].[GetRptMarkerListTran]
 (
 	/*
 	  2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
+	  2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
 		declare @sCompNoXML xml
 				set @sCompNoXML=convert(xml,N'<DataSet><Record wCompNo="10"/><Record wCompNo="10"/><Record wCompNo="62"/><Record wCompNo="18"/><Record wCompNo="61"/><Record wCompNo="70"/></DataSet>')
 				declare @sCageXML xml
@@ -163,6 +164,12 @@ BEGIN
 		wRealCustName nvarchar(30)
 	);
 
+	--外線團
+	SELECT RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth
+	INTO #sCompanyLineGrp
+	FROM dbo.mCompanyLineGrp AS mclg 
+	WHERE mclg.wLineGrp <> '' AND mclg.wHaveCounter = 1 and wLineGrp in('R',N'外OW','F') and wExpireYearMth <> ''
+	ORDER BY wLineGrp DESC,mclg.wExpireYearMth DESC
 
 	--dbml
 	/*
@@ -651,6 +658,10 @@ BEGIN
 			LEFT JOIN dbo.mCustomer mc on iou.wCustomerRid=mc.RowID
 			LEFT JOIN dbo.eIOUNewCreditDayUpdateHistory eicduh ON iou.wRefNo = eicduh.wIOURefNo
 			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 		WHERE
 			iou.wTranType in ('SO', 'IO', 'CIO','PO')
 		--AND
@@ -660,9 +671,7 @@ BEGIN
 				(select * from #TmpExcludeAgentLst t 
 					where t.rAgentCodeIn = iou.wAgentCodeIn and t.rCompNo = iou.wCompNo))
 				OR (ag.wLineGrp = @pLineGrp OR ag.wViewGrp = @pLineGrp))
-        AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-		AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-		AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+        AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 		And	(iou.wTranType In ('IO','CIO','PO') or  
 				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 		And 
@@ -809,6 +818,10 @@ BEGIN
 				LEFT JOIN dbo.mCustomer mc on iou.wCustomerRid=mc.RowID
 				LEFT JOIN dbo.eIOUNewCreditDayUpdateHistory eicduh ON iou.wRefNo = eicduh.wIOURefNo
 				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 			WHERE
 				iou.wType In ('F','Y')
 			AND
@@ -822,9 +835,7 @@ BEGIN
 					OR ag.wLineGrp = @pLineGrp
 					 OR ag.wViewGrp = @pLineGrp --20170503  R#30577 加上wLineGrp處理
 					)
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wViewGrp,'') = 'R') AND (sp.wYear + sp.wMonth) <= '201909')          --2020-05-12 OP#38394, R線唔顯示2019-09或之前既記錄
-			AND NOT ((ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wViewGrp,'') = N'OW線') AND (sp.wYear + sp.wMonth) <= '202001')  --2020-05-12 OP#38394, 外OW線唔顯示2020-01或之前既記錄
-			AND NOT ((ISNULL(ag.wLineGrp,'') = 'F' OR ISNULL(ag.wViewGrp,'') = 'F') AND (sp.wYear + sp.wMonth) <= '202004')          --2020-05-12 OP#38394, F線唔顯示2020-04或之前既記錄
+			AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 			And	(iou.wTranType In ('IO','CIO') or  
 					(iou.wTranType IN ('SO','TSO','CWO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
 			And exists (Select * from #taSpecialRtnList where wAgentCodeIn = iou.wAgentCodeIn and wRefNo = iou.wRefNo and wCurDateTime = iou.wCurDateTime)
@@ -899,6 +910,8 @@ BEGIN
 		DROP TABLE #sTmpSpecialIouBfList
 	IF OBJECT_ID('tempdb..#MarkerListTran') IS NOT NULL
 		DROP TABLE #MarkerListTran
+	IF OBJECT_ID('tempdb..#sCompanyLineGrp') is not null
+	    DROP TABLE #sCompanyLineGrp;
 
 	EXEC sp_xml_removedocument @sDocHandle
 END
