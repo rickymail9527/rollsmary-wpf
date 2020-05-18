@@ -14,3 +14,4 @@
 [SUNERP].[spa].[GetCreditControlAsset_ByAgentCodeIn]
 [SUNERP].[spa].[GetCreditControlContactPastResponse]
 [SUNERP].[spa].[GetCreditControlContactPastSolution]
+[SUNERP].[spq].[GetAgentMDCompInfoWithTelList]

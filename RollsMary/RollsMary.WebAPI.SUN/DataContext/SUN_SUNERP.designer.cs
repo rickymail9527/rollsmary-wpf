@@ -269,13 +269,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			return ((ISingleResult<SetProcessAgentMDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentMDCompInfo")]
-		public ISingleResult<GetAgentMDCompInfoResult> GetAgentMDCompInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefRID);
-			return ((ISingleResult<GetAgentMDCompInfoResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentMDInfo")]
 		public ISingleResult<GetAgentMDInfoResult> GetAgentMDInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pIDNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsNew)
 		{
@@ -566,13 +559,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			return ((ISingleResult<SetCreditControlResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentMDTel")]
-		public ISingleResult<GetAgentMDTelResult> GetAgentMDTel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefRID, pType);
-			return ((ISingleResult<GetAgentMDTelResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentCreditHistory")]
 		public ISingleResult<GetAgentCreditHistoryResult> GetAgentCreditHistory([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
 		{
@@ -606,6 +592,20 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pIsShowAll);
 			return ((ISingleResult<GetCreditControlContactPastResponseResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentMDCompInfoWithTelList")]
+		public ISingleResult<GetAgentMDCompInfoWithTelListResult> GetAgentMDCompInfoWithTelList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefRID);
+			return ((ISingleResult<GetAgentMDCompInfoWithTelListResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentMDTel")]
+		public ISingleResult<GetAgentMDTelResult> GetAgentMDTel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRefRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefRID, pType);
+			return ((ISingleResult<GetAgentMDTelResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -5350,734 +5350,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetAgentMDCompInfoResult
-	{
-		
-		private long _RowID;
-		
-		private long _RefRID;
-		
-		private string _WorkInfo;
-		
-		private string _Position;
-		
-		private string _CompName;
-		
-		private char _IsListed;
-		
-		private string _ListedNo;
-		
-		private string _CompNationality;
-		
-		private string _CompScale;
-		
-		private string _Establishment;
-		
-		private string _CompType;
-		
-		private string _Business;
-		
-		private string _CompAsset;
-		
-		private char _HasAssetCert;
-		
-		private string _Nationality;
-		
-		private string _ProvinceCode;
-		
-		private string _CityCode;
-		
-		private string _CountyCode;
-		
-		private string _StreetAddr;
-		
-		private string _HouseAddr;
-		
-		private string _BuildingAddr;
-		
-		private string _FloorAddr;
-		
-		private string _BlockAddr;
-		
-		private string _PostCode;
-		
-		private string _NationalityName;
-		
-		private string _ProvinceCName;
-		
-		private string _CityCName;
-		
-		private string _CountyCName;
-		
-		private string _BusinessType;
-		
-		private string _BusinessCategory;
-		
-		private long _UpdBy;
-		
-		private System.DateTime _UpdDt;
-		
-		private string _DialCode;
-		
-		private string _Tel;
-		
-		private string _CountryCode;
-		
-		private char _RecStatus;
-		
-		private string _Remark;
-		
-		private decimal _RegisteredFund;
-		
-		private string _UpdCName;
-		
-		private string _UpdNickName;
-		
-		public GetAgentMDCompInfoResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefRID", DbType="BigInt NOT NULL")]
-		public long RefRID
-		{
-			get
-			{
-				return this._RefRID;
-			}
-			set
-			{
-				if ((this._RefRID != value))
-				{
-					this._RefRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WorkInfo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string WorkInfo
-		{
-			get
-			{
-				return this._WorkInfo;
-			}
-			set
-			{
-				if ((this._WorkInfo != value))
-				{
-					this._WorkInfo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Position", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string Position
-		{
-			get
-			{
-				return this._Position;
-			}
-			set
-			{
-				if ((this._Position != value))
-				{
-					this._Position = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string CompName
-		{
-			get
-			{
-				return this._CompName;
-			}
-			set
-			{
-				if ((this._CompName != value))
-				{
-					this._CompName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsListed", DbType="Char(1) NOT NULL")]
-		public char IsListed
-		{
-			get
-			{
-				return this._IsListed;
-			}
-			set
-			{
-				if ((this._IsListed != value))
-				{
-					this._IsListed = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ListedNo", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string ListedNo
-		{
-			get
-			{
-				return this._ListedNo;
-			}
-			set
-			{
-				if ((this._ListedNo != value))
-				{
-					this._ListedNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNationality", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string CompNationality
-		{
-			get
-			{
-				return this._CompNationality;
-			}
-			set
-			{
-				if ((this._CompNationality != value))
-				{
-					this._CompNationality = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompScale", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string CompScale
-		{
-			get
-			{
-				return this._CompScale;
-			}
-			set
-			{
-				if ((this._CompScale != value))
-				{
-					this._CompScale = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Establishment", DbType="VarChar(4) NOT NULL", CanBeNull=false)]
-		public string Establishment
-		{
-			get
-			{
-				return this._Establishment;
-			}
-			set
-			{
-				if ((this._Establishment != value))
-				{
-					this._Establishment = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string CompType
-		{
-			get
-			{
-				return this._CompType;
-			}
-			set
-			{
-				if ((this._CompType != value))
-				{
-					this._CompType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Business", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string Business
-		{
-			get
-			{
-				return this._Business;
-			}
-			set
-			{
-				if ((this._Business != value))
-				{
-					this._Business = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompAsset", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string CompAsset
-		{
-			get
-			{
-				return this._CompAsset;
-			}
-			set
-			{
-				if ((this._CompAsset != value))
-				{
-					this._CompAsset = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HasAssetCert", DbType="Char(1) NOT NULL")]
-		public char HasAssetCert
-		{
-			get
-			{
-				return this._HasAssetCert;
-			}
-			set
-			{
-				if ((this._HasAssetCert != value))
-				{
-					this._HasAssetCert = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Nationality", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string Nationality
-		{
-			get
-			{
-				return this._Nationality;
-			}
-			set
-			{
-				if ((this._Nationality != value))
-				{
-					this._Nationality = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProvinceCode", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string ProvinceCode
-		{
-			get
-			{
-				return this._ProvinceCode;
-			}
-			set
-			{
-				if ((this._ProvinceCode != value))
-				{
-					this._ProvinceCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CityCode", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string CityCode
-		{
-			get
-			{
-				return this._CityCode;
-			}
-			set
-			{
-				if ((this._CityCode != value))
-				{
-					this._CityCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountyCode", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string CountyCode
-		{
-			get
-			{
-				return this._CountyCode;
-			}
-			set
-			{
-				if ((this._CountyCode != value))
-				{
-					this._CountyCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StreetAddr", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string StreetAddr
-		{
-			get
-			{
-				return this._StreetAddr;
-			}
-			set
-			{
-				if ((this._StreetAddr != value))
-				{
-					this._StreetAddr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HouseAddr", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string HouseAddr
-		{
-			get
-			{
-				return this._HouseAddr;
-			}
-			set
-			{
-				if ((this._HouseAddr != value))
-				{
-					this._HouseAddr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BuildingAddr", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string BuildingAddr
-		{
-			get
-			{
-				return this._BuildingAddr;
-			}
-			set
-			{
-				if ((this._BuildingAddr != value))
-				{
-					this._BuildingAddr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FloorAddr", DbType="NVarChar(15) NOT NULL", CanBeNull=false)]
-		public string FloorAddr
-		{
-			get
-			{
-				return this._FloorAddr;
-			}
-			set
-			{
-				if ((this._FloorAddr != value))
-				{
-					this._FloorAddr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BlockAddr", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string BlockAddr
-		{
-			get
-			{
-				return this._BlockAddr;
-			}
-			set
-			{
-				if ((this._BlockAddr != value))
-				{
-					this._BlockAddr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PostCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string PostCode
-		{
-			get
-			{
-				return this._PostCode;
-			}
-			set
-			{
-				if ((this._PostCode != value))
-				{
-					this._PostCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NationalityName", DbType="NVarChar(100)")]
-		public string NationalityName
-		{
-			get
-			{
-				return this._NationalityName;
-			}
-			set
-			{
-				if ((this._NationalityName != value))
-				{
-					this._NationalityName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProvinceCName", DbType="NVarChar(100)")]
-		public string ProvinceCName
-		{
-			get
-			{
-				return this._ProvinceCName;
-			}
-			set
-			{
-				if ((this._ProvinceCName != value))
-				{
-					this._ProvinceCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CityCName", DbType="NVarChar(100)")]
-		public string CityCName
-		{
-			get
-			{
-				return this._CityCName;
-			}
-			set
-			{
-				if ((this._CityCName != value))
-				{
-					this._CityCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountyCName", DbType="NVarChar(100)")]
-		public string CountyCName
-		{
-			get
-			{
-				return this._CountyCName;
-			}
-			set
-			{
-				if ((this._CountyCName != value))
-				{
-					this._CountyCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BusinessType", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string BusinessType
-		{
-			get
-			{
-				return this._BusinessType;
-			}
-			set
-			{
-				if ((this._BusinessType != value))
-				{
-					this._BusinessType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BusinessCategory", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string BusinessCategory
-		{
-			get
-			{
-				return this._BusinessCategory;
-			}
-			set
-			{
-				if ((this._BusinessCategory != value))
-				{
-					this._BusinessCategory = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
-		public long UpdBy
-		{
-			get
-			{
-				return this._UpdBy;
-			}
-			set
-			{
-				if ((this._UpdBy != value))
-				{
-					this._UpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime UpdDt
-		{
-			get
-			{
-				return this._UpdDt;
-			}
-			set
-			{
-				if ((this._UpdDt != value))
-				{
-					this._UpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DialCode", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string DialCode
-		{
-			get
-			{
-				return this._DialCode;
-			}
-			set
-			{
-				if ((this._DialCode != value))
-				{
-					this._DialCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string Tel
-		{
-			get
-			{
-				return this._Tel;
-			}
-			set
-			{
-				if ((this._Tel != value))
-				{
-					this._Tel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountryCode", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string CountryCode
-		{
-			get
-			{
-				return this._CountryCode;
-			}
-			set
-			{
-				if ((this._CountryCode != value))
-				{
-					this._CountryCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
-		public char RecStatus
-		{
-			get
-			{
-				return this._RecStatus;
-			}
-			set
-			{
-				if ((this._RecStatus != value))
-				{
-					this._RecStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(4000) NOT NULL", CanBeNull=false)]
-		public string Remark
-		{
-			get
-			{
-				return this._Remark;
-			}
-			set
-			{
-				if ((this._Remark != value))
-				{
-					this._Remark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RegisteredFund", DbType="Decimal(18,4) NOT NULL")]
-		public decimal RegisteredFund
-		{
-			get
-			{
-				return this._RegisteredFund;
-			}
-			set
-			{
-				if ((this._RegisteredFund != value))
-				{
-					this._RegisteredFund = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdCName", DbType="NVarChar(30)")]
-		public string UpdCName
-		{
-			get
-			{
-				return this._UpdCName;
-			}
-			set
-			{
-				if ((this._UpdCName != value))
-				{
-					this._UpdCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdNickName", DbType="NVarChar(40)")]
-		public string UpdNickName
-		{
-			get
-			{
-				return this._UpdNickName;
-			}
-			set
-			{
-				if ((this._UpdNickName != value))
-				{
-					this._UpdNickName = value;
 				}
 			}
 		}
@@ -16115,230 +15387,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		}
 	}
 	
-	public partial class GetAgentMDTelResult
-	{
-		
-		private long _RowID;
-		
-		private System.Nullable<long> _RefRID;
-		
-		private string _RecType;
-		
-		private string _DialCode;
-		
-		private string _Tel;
-		
-		private int _Seq;
-		
-		private string _CountryCode;
-		
-		private string _Relation;
-		
-		private long _CrtBy;
-		
-		private string _CrtByName;
-		
-		private long _UpdBy;
-		
-		private string _UpdByName;
-		
-		public GetAgentMDTelResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefRID", DbType="BigInt")]
-		public System.Nullable<long> RefRID
-		{
-			get
-			{
-				return this._RefRID;
-			}
-			set
-			{
-				if ((this._RefRID != value))
-				{
-					this._RefRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string RecType
-		{
-			get
-			{
-				return this._RecType;
-			}
-			set
-			{
-				if ((this._RecType != value))
-				{
-					this._RecType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DialCode", DbType="VarChar(5)")]
-		public string DialCode
-		{
-			get
-			{
-				return this._DialCode;
-			}
-			set
-			{
-				if ((this._DialCode != value))
-				{
-					this._DialCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string Tel
-		{
-			get
-			{
-				return this._Tel;
-			}
-			set
-			{
-				if ((this._Tel != value))
-				{
-					this._Tel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Seq", DbType="Int NOT NULL")]
-		public int Seq
-		{
-			get
-			{
-				return this._Seq;
-			}
-			set
-			{
-				if ((this._Seq != value))
-				{
-					this._Seq = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountryCode", DbType="Char(3)")]
-		public string CountryCode
-		{
-			get
-			{
-				return this._CountryCode;
-			}
-			set
-			{
-				if ((this._CountryCode != value))
-				{
-					this._CountryCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Relation", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
-		public string Relation
-		{
-			get
-			{
-				return this._Relation;
-			}
-			set
-			{
-				if ((this._Relation != value))
-				{
-					this._Relation = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtBy", DbType="BigInt NOT NULL")]
-		public long CrtBy
-		{
-			get
-			{
-				return this._CrtBy;
-			}
-			set
-			{
-				if ((this._CrtBy != value))
-				{
-					this._CrtBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtByName", DbType="NVarChar(30)")]
-		public string CrtByName
-		{
-			get
-			{
-				return this._CrtByName;
-			}
-			set
-			{
-				if ((this._CrtByName != value))
-				{
-					this._CrtByName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
-		public long UpdBy
-		{
-			get
-			{
-				return this._UpdBy;
-			}
-			set
-			{
-				if ((this._UpdBy != value))
-				{
-					this._UpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdByName", DbType="NVarChar(30)")]
-		public string UpdByName
-		{
-			get
-			{
-				return this._UpdByName;
-			}
-			set
-			{
-				if ((this._UpdByName != value))
-				{
-					this._UpdByName = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetAgentCreditHistoryResult
 	{
 		
@@ -17796,6 +16844,1156 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._Response != value))
 				{
 					this._Response = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentMDCompInfoWithTelListResult
+	{
+		
+		private long _RowID;
+		
+		private long _RefRID;
+		
+		private string _WorkInfo;
+		
+		private string _Position;
+		
+		private string _CompName;
+		
+		private char _IsListed;
+		
+		private string _ListedNo;
+		
+		private string _CompNationality;
+		
+		private string _CompScale;
+		
+		private string _Establishment;
+		
+		private string _CompType;
+		
+		private string _CompAsset;
+		
+		private char _HasAssetCert;
+		
+		private string _Nationality;
+		
+		private string _ProvinceCode;
+		
+		private string _CityCode;
+		
+		private string _CountyCode;
+		
+		private string _StreetAddr;
+		
+		private string _HouseAddr;
+		
+		private string _BuildingAddr;
+		
+		private string _FloorAddr;
+		
+		private string _BlockAddr;
+		
+		private string _PostCode;
+		
+		private string _NationalityName;
+		
+		private string _ProvinceCName;
+		
+		private string _CityCName;
+		
+		private string _CountyCName;
+		
+		private string _BusinessType;
+		
+		private string _BusinessCategory;
+		
+		private System.Nullable<long> _UpdBy;
+		
+		private System.Nullable<System.DateTime> _UpdDt;
+		
+		private string _Tel;
+		
+		private string _CountryCode;
+		
+		private System.Nullable<char> _RecStatus;
+		
+		private string _Remark;
+		
+		private System.Nullable<decimal> _RegisteredFund;
+		
+		private string _UpdCName;
+		
+		private string _UpdNickName;
+		
+		private System.Nullable<long> _TelRowID;
+		
+		private string _CompTel;
+		
+		private System.Nullable<int> _TelSeq;
+		
+		private string _TelCountryCode;
+		
+		private string _TelRelation;
+		
+		private System.Nullable<long> _TelCrtBy;
+		
+		private string _TelCrtByCName;
+		
+		private System.Nullable<System.DateTime> _TelCrtDt;
+		
+		private System.Nullable<long> _TelUpdBy;
+		
+		private string _TelUpdByCName;
+		
+		private System.Nullable<System.DateTime> _TelUpdDt;
+		
+		public GetAgentMDCompInfoWithTelListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefRID", DbType="BigInt NOT NULL")]
+		public long RefRID
+		{
+			get
+			{
+				return this._RefRID;
+			}
+			set
+			{
+				if ((this._RefRID != value))
+				{
+					this._RefRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WorkInfo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string WorkInfo
+		{
+			get
+			{
+				return this._WorkInfo;
+			}
+			set
+			{
+				if ((this._WorkInfo != value))
+				{
+					this._WorkInfo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Position", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string Position
+		{
+			get
+			{
+				return this._Position;
+			}
+			set
+			{
+				if ((this._Position != value))
+				{
+					this._Position = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string CompName
+		{
+			get
+			{
+				return this._CompName;
+			}
+			set
+			{
+				if ((this._CompName != value))
+				{
+					this._CompName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsListed", DbType="Char(1) NOT NULL")]
+		public char IsListed
+		{
+			get
+			{
+				return this._IsListed;
+			}
+			set
+			{
+				if ((this._IsListed != value))
+				{
+					this._IsListed = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ListedNo", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string ListedNo
+		{
+			get
+			{
+				return this._ListedNo;
+			}
+			set
+			{
+				if ((this._ListedNo != value))
+				{
+					this._ListedNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNationality", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string CompNationality
+		{
+			get
+			{
+				return this._CompNationality;
+			}
+			set
+			{
+				if ((this._CompNationality != value))
+				{
+					this._CompNationality = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompScale", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string CompScale
+		{
+			get
+			{
+				return this._CompScale;
+			}
+			set
+			{
+				if ((this._CompScale != value))
+				{
+					this._CompScale = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Establishment", DbType="VarChar(4) NOT NULL", CanBeNull=false)]
+		public string Establishment
+		{
+			get
+			{
+				return this._Establishment;
+			}
+			set
+			{
+				if ((this._Establishment != value))
+				{
+					this._Establishment = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string CompType
+		{
+			get
+			{
+				return this._CompType;
+			}
+			set
+			{
+				if ((this._CompType != value))
+				{
+					this._CompType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompAsset", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string CompAsset
+		{
+			get
+			{
+				return this._CompAsset;
+			}
+			set
+			{
+				if ((this._CompAsset != value))
+				{
+					this._CompAsset = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HasAssetCert", DbType="Char(1) NOT NULL")]
+		public char HasAssetCert
+		{
+			get
+			{
+				return this._HasAssetCert;
+			}
+			set
+			{
+				if ((this._HasAssetCert != value))
+				{
+					this._HasAssetCert = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Nationality", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string Nationality
+		{
+			get
+			{
+				return this._Nationality;
+			}
+			set
+			{
+				if ((this._Nationality != value))
+				{
+					this._Nationality = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProvinceCode", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string ProvinceCode
+		{
+			get
+			{
+				return this._ProvinceCode;
+			}
+			set
+			{
+				if ((this._ProvinceCode != value))
+				{
+					this._ProvinceCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CityCode", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string CityCode
+		{
+			get
+			{
+				return this._CityCode;
+			}
+			set
+			{
+				if ((this._CityCode != value))
+				{
+					this._CityCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountyCode", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string CountyCode
+		{
+			get
+			{
+				return this._CountyCode;
+			}
+			set
+			{
+				if ((this._CountyCode != value))
+				{
+					this._CountyCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StreetAddr", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string StreetAddr
+		{
+			get
+			{
+				return this._StreetAddr;
+			}
+			set
+			{
+				if ((this._StreetAddr != value))
+				{
+					this._StreetAddr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HouseAddr", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string HouseAddr
+		{
+			get
+			{
+				return this._HouseAddr;
+			}
+			set
+			{
+				if ((this._HouseAddr != value))
+				{
+					this._HouseAddr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BuildingAddr", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string BuildingAddr
+		{
+			get
+			{
+				return this._BuildingAddr;
+			}
+			set
+			{
+				if ((this._BuildingAddr != value))
+				{
+					this._BuildingAddr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FloorAddr", DbType="NVarChar(15) NOT NULL", CanBeNull=false)]
+		public string FloorAddr
+		{
+			get
+			{
+				return this._FloorAddr;
+			}
+			set
+			{
+				if ((this._FloorAddr != value))
+				{
+					this._FloorAddr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BlockAddr", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string BlockAddr
+		{
+			get
+			{
+				return this._BlockAddr;
+			}
+			set
+			{
+				if ((this._BlockAddr != value))
+				{
+					this._BlockAddr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PostCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string PostCode
+		{
+			get
+			{
+				return this._PostCode;
+			}
+			set
+			{
+				if ((this._PostCode != value))
+				{
+					this._PostCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NationalityName", DbType="NVarChar(100)")]
+		public string NationalityName
+		{
+			get
+			{
+				return this._NationalityName;
+			}
+			set
+			{
+				if ((this._NationalityName != value))
+				{
+					this._NationalityName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProvinceCName", DbType="NVarChar(100)")]
+		public string ProvinceCName
+		{
+			get
+			{
+				return this._ProvinceCName;
+			}
+			set
+			{
+				if ((this._ProvinceCName != value))
+				{
+					this._ProvinceCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CityCName", DbType="NVarChar(100)")]
+		public string CityCName
+		{
+			get
+			{
+				return this._CityCName;
+			}
+			set
+			{
+				if ((this._CityCName != value))
+				{
+					this._CityCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountyCName", DbType="NVarChar(100)")]
+		public string CountyCName
+		{
+			get
+			{
+				return this._CountyCName;
+			}
+			set
+			{
+				if ((this._CountyCName != value))
+				{
+					this._CountyCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BusinessType", DbType="NVarChar(10)")]
+		public string BusinessType
+		{
+			get
+			{
+				return this._BusinessType;
+			}
+			set
+			{
+				if ((this._BusinessType != value))
+				{
+					this._BusinessType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BusinessCategory", DbType="NVarChar(50)")]
+		public string BusinessCategory
+		{
+			get
+			{
+				return this._BusinessCategory;
+			}
+			set
+			{
+				if ((this._BusinessCategory != value))
+				{
+					this._BusinessCategory = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt")]
+		public System.Nullable<long> UpdBy
+		{
+			get
+			{
+				return this._UpdBy;
+			}
+			set
+			{
+				if ((this._UpdBy != value))
+				{
+					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> UpdDt
+		{
+			get
+			{
+				return this._UpdDt;
+			}
+			set
+			{
+				if ((this._UpdDt != value))
+				{
+					this._UpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(20)")]
+		public string Tel
+		{
+			get
+			{
+				return this._Tel;
+			}
+			set
+			{
+				if ((this._Tel != value))
+				{
+					this._Tel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountryCode", DbType="VarChar(14)")]
+		public string CountryCode
+		{
+			get
+			{
+				return this._CountryCode;
+			}
+			set
+			{
+				if ((this._CountryCode != value))
+				{
+					this._CountryCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1)")]
+		public System.Nullable<char> RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(4000)")]
+		public string Remark
+		{
+			get
+			{
+				return this._Remark;
+			}
+			set
+			{
+				if ((this._Remark != value))
+				{
+					this._Remark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RegisteredFund", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RegisteredFund
+		{
+			get
+			{
+				return this._RegisteredFund;
+			}
+			set
+			{
+				if ((this._RegisteredFund != value))
+				{
+					this._RegisteredFund = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdCName", DbType="NVarChar(30)")]
+		public string UpdCName
+		{
+			get
+			{
+				return this._UpdCName;
+			}
+			set
+			{
+				if ((this._UpdCName != value))
+				{
+					this._UpdCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdNickName", DbType="NVarChar(40)")]
+		public string UpdNickName
+		{
+			get
+			{
+				return this._UpdNickName;
+			}
+			set
+			{
+				if ((this._UpdNickName != value))
+				{
+					this._UpdNickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelRowID", DbType="BigInt")]
+		public System.Nullable<long> TelRowID
+		{
+			get
+			{
+				return this._TelRowID;
+			}
+			set
+			{
+				if ((this._TelRowID != value))
+				{
+					this._TelRowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompTel", DbType="VarChar(20)")]
+		public string CompTel
+		{
+			get
+			{
+				return this._CompTel;
+			}
+			set
+			{
+				if ((this._CompTel != value))
+				{
+					this._CompTel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelSeq", DbType="Int")]
+		public System.Nullable<int> TelSeq
+		{
+			get
+			{
+				return this._TelSeq;
+			}
+			set
+			{
+				if ((this._TelSeq != value))
+				{
+					this._TelSeq = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelCountryCode", DbType="Char(3)")]
+		public string TelCountryCode
+		{
+			get
+			{
+				return this._TelCountryCode;
+			}
+			set
+			{
+				if ((this._TelCountryCode != value))
+				{
+					this._TelCountryCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelRelation", DbType="VarChar(15)")]
+		public string TelRelation
+		{
+			get
+			{
+				return this._TelRelation;
+			}
+			set
+			{
+				if ((this._TelRelation != value))
+				{
+					this._TelRelation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelCrtBy", DbType="BigInt")]
+		public System.Nullable<long> TelCrtBy
+		{
+			get
+			{
+				return this._TelCrtBy;
+			}
+			set
+			{
+				if ((this._TelCrtBy != value))
+				{
+					this._TelCrtBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelCrtByCName", DbType="NVarChar(30)")]
+		public string TelCrtByCName
+		{
+			get
+			{
+				return this._TelCrtByCName;
+			}
+			set
+			{
+				if ((this._TelCrtByCName != value))
+				{
+					this._TelCrtByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelCrtDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> TelCrtDt
+		{
+			get
+			{
+				return this._TelCrtDt;
+			}
+			set
+			{
+				if ((this._TelCrtDt != value))
+				{
+					this._TelCrtDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelUpdBy", DbType="BigInt")]
+		public System.Nullable<long> TelUpdBy
+		{
+			get
+			{
+				return this._TelUpdBy;
+			}
+			set
+			{
+				if ((this._TelUpdBy != value))
+				{
+					this._TelUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelUpdByCName", DbType="NVarChar(30)")]
+		public string TelUpdByCName
+		{
+			get
+			{
+				return this._TelUpdByCName;
+			}
+			set
+			{
+				if ((this._TelUpdByCName != value))
+				{
+					this._TelUpdByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TelUpdDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> TelUpdDt
+		{
+			get
+			{
+				return this._TelUpdDt;
+			}
+			set
+			{
+				if ((this._TelUpdDt != value))
+				{
+					this._TelUpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentMDTelResult
+	{
+		
+		private long _RowID;
+		
+		private System.Nullable<long> _RefRID;
+		
+		private string _RecType;
+		
+		private string _DialCode;
+		
+		private string _Tel;
+		
+		private int _Seq;
+		
+		private string _CountryCode;
+		
+		private string _Relation;
+		
+		private long _CrtBy;
+		
+		private string _CrtByName;
+		
+		private System.DateTime _CrtDt;
+		
+		private long _UpdBy;
+		
+		private string _UpdByName;
+		
+		private System.DateTime _UpdDt;
+		
+		public GetAgentMDTelResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefRID", DbType="BigInt")]
+		public System.Nullable<long> RefRID
+		{
+			get
+			{
+				return this._RefRID;
+			}
+			set
+			{
+				if ((this._RefRID != value))
+				{
+					this._RefRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string RecType
+		{
+			get
+			{
+				return this._RecType;
+			}
+			set
+			{
+				if ((this._RecType != value))
+				{
+					this._RecType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DialCode", DbType="VarChar(5)")]
+		public string DialCode
+		{
+			get
+			{
+				return this._DialCode;
+			}
+			set
+			{
+				if ((this._DialCode != value))
+				{
+					this._DialCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Tel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string Tel
+		{
+			get
+			{
+				return this._Tel;
+			}
+			set
+			{
+				if ((this._Tel != value))
+				{
+					this._Tel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Seq", DbType="Int NOT NULL")]
+		public int Seq
+		{
+			get
+			{
+				return this._Seq;
+			}
+			set
+			{
+				if ((this._Seq != value))
+				{
+					this._Seq = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountryCode", DbType="Char(3)")]
+		public string CountryCode
+		{
+			get
+			{
+				return this._CountryCode;
+			}
+			set
+			{
+				if ((this._CountryCode != value))
+				{
+					this._CountryCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Relation", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string Relation
+		{
+			get
+			{
+				return this._Relation;
+			}
+			set
+			{
+				if ((this._Relation != value))
+				{
+					this._Relation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtBy", DbType="BigInt NOT NULL")]
+		public long CrtBy
+		{
+			get
+			{
+				return this._CrtBy;
+			}
+			set
+			{
+				if ((this._CrtBy != value))
+				{
+					this._CrtBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtByName", DbType="NVarChar(30)")]
+		public string CrtByName
+		{
+			get
+			{
+				return this._CrtByName;
+			}
+			set
+			{
+				if ((this._CrtByName != value))
+				{
+					this._CrtByName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CrtDt
+		{
+			get
+			{
+				return this._CrtDt;
+			}
+			set
+			{
+				if ((this._CrtDt != value))
+				{
+					this._CrtDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
+		public long UpdBy
+		{
+			get
+			{
+				return this._UpdBy;
+			}
+			set
+			{
+				if ((this._UpdBy != value))
+				{
+					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdByName", DbType="NVarChar(30)")]
+		public string UpdByName
+		{
+			get
+			{
+				return this._UpdByName;
+			}
+			set
+			{
+				if ((this._UpdByName != value))
+				{
+					this._UpdByName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime UpdDt
+		{
+			get
+			{
+				return this._UpdDt;
+			}
+			set
+			{
+				if ((this._UpdDt != value))
+				{
+					this._UpdDt = value;
 				}
 			}
 		}

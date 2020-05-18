@@ -17,11 +17,11 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
         [JsonProperty("relation")]
         public string Relation { get; set; }
         [JsonProperty("crtBy")]
-        public int CrtBy { get; set; }
+        public long CrtBy { get; set; }
         [JsonProperty("crtByName")]
         public string CrtByName { get; set; }
         [JsonProperty("updBy")]
-        public int UpdBy { get; set; }
+        public long UpdBy { get; set; }
         [JsonProperty("updByName")]
         public string UpdByName { get; set; }
     }

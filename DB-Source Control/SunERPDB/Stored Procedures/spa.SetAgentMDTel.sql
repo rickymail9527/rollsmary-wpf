@@ -61,8 +61,7 @@ BEGIN
 			Relation varchar(15),
 			RecordState VARCHAR(1)
 		)
-					    
-
+					   
 	
 	    IF @sBeginTranCount = 0 BEGIN
 	        BEGIN TRAN
@@ -137,7 +136,9 @@ BEGIN
 					UPDATE 
 						ct
 					SET
-						RecStatus = 'T'
+						RecStatus = 'T',
+						UpdBy = @pUpdBy,
+						UpdDt = @sUpdDt
 					FROM 							
 	            		[dbo].[AgentMDTel] ct 
 					INNER JOIN

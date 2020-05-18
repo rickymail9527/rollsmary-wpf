@@ -429,51 +429,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentMDCompInfo" Method="GetAgentMDCompInfo">
-    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetAgentMDCompInfoResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="RefRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="WorkInfo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="Position" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="CompName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="IsListed" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="ListedNo" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="CompNationality" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="CompScale" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="Establishment" Type="System.String" DbType="VarChar(4) NOT NULL" CanBeNull="false" />
-      <Column Name="CompType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="Business" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="CompAsset" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="HasAssetCert" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="Nationality" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="ProvinceCode" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="CityCode" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="CountyCode" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="StreetAddr" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="HouseAddr" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="BuildingAddr" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="FloorAddr" Type="System.String" DbType="NVarChar(15) NOT NULL" CanBeNull="false" />
-      <Column Name="BlockAddr" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="PostCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="NationalityName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="ProvinceCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="CityCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="CountyCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="BusinessType" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="BusinessCategory" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="UpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="DialCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="Tel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="CountryCode" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="Remark" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
-      <Column Name="RegisteredFund" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="UpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="UpdNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentMDInfo" Method="GetAgentMDInfo">
     <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -1311,24 +1266,6 @@
       <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentMDTel" Method="GetAgentMDTel">
-    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetAgentMDTelResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="RefRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="RecType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="DialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="Tel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="Seq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="CountryCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
-      <Column Name="Relation" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
-      <Column Name="CrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="CrtByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="UpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentCreditHistory" Method="GetAgentCreditHistory">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -1443,6 +1380,80 @@
       <Column Name="RowNum" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="ResponseDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="Response" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentMDCompInfoWithTelList" Method="GetAgentMDCompInfoWithTelList">
+    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetAgentMDCompInfoWithTelListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="RefRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WorkInfo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="Position" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CompName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="IsListed" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="ListedNo" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="CompNationality" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="CompScale" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="Establishment" Type="System.String" DbType="VarChar(4) NOT NULL" CanBeNull="false" />
+      <Column Name="CompType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CompAsset" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="HasAssetCert" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="Nationality" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="ProvinceCode" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="CityCode" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="CountyCode" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="StreetAddr" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="HouseAddr" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="BuildingAddr" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="FloorAddr" Type="System.String" DbType="NVarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="BlockAddr" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="PostCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="NationalityName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ProvinceCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CityCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CountyCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="BusinessType" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="BusinessCategory" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="Tel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CountryCode" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="RegisteredFund" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="UpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpdNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="TelRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CompTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="TelSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TelCountryCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="TelRelation" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="TelCrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TelCrtByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="TelCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="TelUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TelUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="TelUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentMDTel" Method="GetAgentMDTel">
+    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetAgentMDTelResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="RefRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RecType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="DialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="Tel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Seq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CountryCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="Relation" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="CrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CrtByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="UpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

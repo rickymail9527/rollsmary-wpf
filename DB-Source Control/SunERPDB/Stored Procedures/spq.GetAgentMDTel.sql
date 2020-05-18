@@ -21,8 +21,10 @@ AS
 				eam.Relation,
 				eam.CrtBy,
 				crt.wCName AS CrtByName, 
+				eam.CrtDt,
 				eam.UpdBy,
-				upd.wCName AS UpdByName
+				upd.wCName AS UpdByName,
+				eam.UpdDt
         FROM    
 			dbo.AgentMDTel eam WITH(NOLOCK)
 		LEFT JOIN

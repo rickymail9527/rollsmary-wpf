@@ -96,7 +96,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             if (checkResult != null)
                 return checkResult;
             Func<SUNCRMApiResponseBase, SetEAgentMDRp> logic = pRp => {
-                return _agentMDService.SetProcessEAgentMD(pEAgentMDCompInfoRt.AgentCodeIn, pEAgentMDCompInfoRt.eAgentMDCompInfoList, null, null, pEAgentMDCompInfoRt.UpdBy);
+                return _agentMDService.SetProcessEAgentMD(pEAgentMDCompInfoRt.AgentCodeIn, pEAgentMDCompInfoRt.eAgentMDCompInfoList, null, pEAgentMDCompInfoRt.UpdBy);
             };
             return Json(Execute(null, logic));
         }
@@ -106,7 +106,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             if (checkResult != null)
                 return checkResult;
             Func<SUNCRMApiResponseBase, SetEAgentMDRp> logic = pRp => {
-                return _agentMDService.SetProcessEAgentMD(pEAgentMDOtherInfoRt.AgentCodeIn, null, pEAgentMDOtherInfoRt.eAgentMDOtherInfoList, null, pEAgentMDOtherInfoRt.UpdBy);
+                return _agentMDService.SetProcessEAgentMD(pEAgentMDOtherInfoRt.AgentCodeIn, null, pEAgentMDOtherInfoRt.eAgentMDOtherInfoList, pEAgentMDOtherInfoRt.UpdBy);
             };
             return Json(Execute(null, logic));
         }
@@ -127,16 +127,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return checkResult;
             Func<SUNCRMApiResponseBase, SetEAgentMDRp> logic = pRp => {
                 return _agentMDService.SetEAgentMDInfoByRefRID(pEAgentMDFundSourceRemarkRt.AgentCodeIn, null, pEAgentMDFundSourceRemarkRt.FundSourceRemark, pEAgentMDFundSourceRemarkRt.UpdBy);
-            };
-            return Json(Execute(null, logic));
-        }
-        [HttpPost]
-        public IHttpActionResult SetEAgentMDTel(SetEAgentMDTelRt pEAgentMDTelRt) {
-            var checkResult = CheckRequestValid();
-            if (checkResult != null)
-                return checkResult;
-            Func<SUNCRMApiResponseBase, SetEAgentMDRp> logic = pRp => {
-                return _agentMDService.SetProcessEAgentMD(pEAgentMDTelRt.AgentCodeIn, null, null, pEAgentMDTelRt.eAgentMDTelList, pEAgentMDTelRt.UpdBy);
             };
             return Json(Execute(null, logic));
         }

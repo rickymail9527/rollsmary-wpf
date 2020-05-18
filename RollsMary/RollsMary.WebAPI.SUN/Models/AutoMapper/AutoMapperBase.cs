@@ -18,7 +18,7 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
             var config = new MapperConfiguration(cfg => {
                 cfg.CreateMap<GetAgentOtherContactsListResult, GetAgentOtherContactsRp>();
                 cfg.CreateMap<GetAgentMDLstResult, GetEAgentMDLstRp>();
-                cfg.CreateMap<GetAgentMDCompInfoResult, GetEAgentMDCompInfoRp>().ForMember(dest => dest.CountryDialCode,
+                cfg.CreateMap<GetAgentMDCompInfoWithTelListResult, GetEAgentMDCompInfoRp>().ForMember(dest => dest.CountryDialCode,
                     opt => opt.MapFrom(src => src.CountryCode));
                 cfg.CreateMap<GetAgentMDTelResult, GetEAgentMDTelRp>();
                 cfg.CreateMap<GetAgentMDOtherInfoResult, GetEAgentMDOtherInfoRp>().ForMember(dest => dest.FromMonth,

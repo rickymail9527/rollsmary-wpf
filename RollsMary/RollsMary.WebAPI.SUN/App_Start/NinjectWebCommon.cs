@@ -99,6 +99,7 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetAgentOtherContacts>>().To<SetAgentOtherContactsValidator>().InRequestScope();
             kernel.Bind<IValidator<SetEAgentMDCompInfoRt>>().To<SetEAgentMDBaseValidator>().InRequestScope();
             kernel.Bind<IValidator<SetEAgentMDCompInfo>>().To<SetEAgentMDCompInfoValidator>().InRequestScope();
+            kernel.Bind<IValidator<SetEAgentMDCompTel>>().To<SetEAgentMDTelBaseValidator>().InRequestScope();
             kernel.Bind<IValidator<SetEAgentMDOtherInfoRt>>().To<SetEAgentMDBaseValidator>().InRequestScope();
             kernel.Bind<IValidator<SetEAgentMDOtherInfo>>().To<SetEAgentMDOtherInfoValidator>().InRequestScope();
             kernel.Bind<IValidator<SetEAgentMDInfoBase>>().To<SetEAgentMDInfoBaseValidator>().InRequestScope();

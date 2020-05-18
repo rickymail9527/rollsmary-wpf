@@ -394,8 +394,11 @@
     <Compile Include="IMService\XMPPHelper.cs" />
     <Compile Include="Info\DataAccessObject.cs" />
     <Compile Include="Models\ApiAgentMD\GetEAgentMDTelListRp.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDCompTelRp.cs" />
     <Compile Include="Models\ApiAgentMD\GetEAgentMDTelRp .cs" />
     <Compile Include="Models\ApiAgentMD\GetEAgentMDTelListRt.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDCompTel.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDTelBase.cs" />
     <Compile Include="Models\ApiAgentMD\SetEAgentMDTel.cs" />
     <Compile Include="Models\ApiAgentMD\SetEAgentMDTelRt.cs" />
     <Compile Include="Models\ApiAgent\Domain\SetAgentOtherContactsInput.cs" />
@@ -708,6 +711,7 @@
     <Compile Include="Validator\AgentMD\GetEAgentMDRelatedInfoRtValidator.cs" />
     <Compile Include="Validator\AgentMD\GetEAgentMDLstRtValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDBaseValidator.cs" />
+    <Compile Include="Validator\AgentMD\SetEAgentMDTelBaseValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDTelValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDLoyaltyRatingRtValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDOtherInfoValidator.cs" />
