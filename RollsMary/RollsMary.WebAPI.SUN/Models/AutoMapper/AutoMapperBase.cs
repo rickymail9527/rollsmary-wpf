@@ -47,7 +47,8 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
                 cfg.CreateMap<GetAgentCreditHistoryResult, GetAgentCreditHistoryItemRp>();
                 cfg.CreateMap<GetCreditControlContactPastSolutionResult, GetCreditControlContactPastSolutionItemRp>();
                 cfg.CreateMap<GetCreditControlContactPastResponseResult, GetCreditControlContactPastResponseItemRp>();
-                cfg.CreateMap<GetCreditControlAgentDocumentResult, GetCreditControlAgentDocumentItemRp>();
+                cfg.CreateMap<GetCreditControlAgentDocumentResult, GetCreditControlAgentDocumentItemRp>().ForMember(dest => dest.DocName,
+                    opt => opt.MapFrom(src => string.Concat(src.DocName, ".", src.DocExt)));
             });
             _mapper = config.CreateMapper();
         }

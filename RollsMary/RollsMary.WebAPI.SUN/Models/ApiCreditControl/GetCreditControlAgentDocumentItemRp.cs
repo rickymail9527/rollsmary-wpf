@@ -6,11 +6,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiCreditControl {
         public long RowID { get; set; }
         [JsonProperty("docName")]
         public string DocName { get; set; }
-        [JsonProperty("docExt")]
-        public string DocExt { get; set; }
         [JsonProperty("type")]
         public string Type { get; set; }
-        [JsonProperty("des")]
+        [JsonProperty("desc")]
         public string Des { get; set; }
         [JsonProperty("status")]
         public string Status { get; set; }
