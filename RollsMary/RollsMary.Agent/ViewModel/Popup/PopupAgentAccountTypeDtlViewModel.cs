@@ -660,7 +660,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
 
         private void _UcDateVM1_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (AgentDtlResult != null && AgentAccTypeInfo.wLevelDate != null) {
+            if (AgentDtlResult != null && VisLevelDateNewYearMth) {
                 switch (e.PropertyName) {
                     case "wYear":
                     case "wMonth":
@@ -673,7 +673,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         private void _UcDateVM2_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (AgentDtlResult != null && AgentAccTypeInfo.wMemberDate != null) {
+            if (AgentDtlResult != null && VisMemberDateNewYearMth) {
                 switch (e.PropertyName) {
                     case "wYear":
                     case "wMonth":
