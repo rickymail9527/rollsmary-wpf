@@ -113,8 +113,8 @@ namespace RollsMary.Agent.ViewModel {
             }
             set {
                 Set(() => IsCompBlackList, ref _IsCompBlackList, value);
+                CheckBlackListByIDNoInEmployeeBlackList();
                 RaisePropertyChanged("VisCompNoBlackLst");
-                RaisePropertyChanged("BlackListIDNo");
             }
         }
 
@@ -130,13 +130,11 @@ namespace RollsMary.Agent.ViewModel {
         private string _BlackListIDNo;
         public string BlackListIDNo {
             get {
-                if (ParamIn.bActionType == ActionType.INSERT && !IsCheckIDNo && IsCompBlackList == "EMPLOYEE" && !string.IsNullOrEmpty(_BlackListIDNo)) {
-                    CheckBlackListByIDNoInEmployeeBlackList(_BlackListIDNo);
-                }
                 return _BlackListIDNo;
             }
             set {
                 Set(() => BlackListIDNo, ref _BlackListIDNo, value);
+                CheckBlackListByIDNoInEmployeeBlackList();
 
             }
         }
@@ -274,14 +272,16 @@ namespace RollsMary.Agent.ViewModel {
         }
 
 
-        private async void CheckBlackListByIDNoInEmployeeBlackList(string BlackListIDNo) {
-            var _rp = await _repository.GetBlackListByIDNoInEmployeeBlackList(new GetBlackListByIDNoInEmployeeBlackListRt { pIDNo = BlackListIDNo });
-            if (_rp.msg == "OK") {
-                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
-                    ShowMessage(DialogType.Error, Lang.global_msgInfoBlackListIDNoInEmployeeBlackList);
+        private async void CheckBlackListByIDNoInEmployeeBlackList() {
+            if (ParamIn.bActionType == ActionType.INSERT && !IsCheckIDNo && IsCompBlackList == "EMPLOYEE" && !string.IsNullOrEmpty(BlackListIDNo)) {
+                var _rp = await _repository.GetBlackListByIDNoInEmployeeBlackList(new GetBlackListByIDNoInEmployeeBlackListRt { pIDNo = BlackListIDNo });
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                        ShowMessage(DialogType.Error, Lang.global_msgInfoBlackListIDNoInEmployeeBlackList);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
         }
 
