@@ -76,8 +76,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;
+            foreach (var doc in pUploadDocumentsRt.FileInfoList) {
+                doc.RefTable = ConstantString.AGENT_TABLE_NAME;
+                doc.RefRID = pUploadDocumentsRt.AgentRowID;
+            }
             SetAgentDocumentsRp rp = new SetAgentDocumentsRp();
-            Func<SUNCRMApiResponseBase, Task<SetAgentDocumentsRp>> logic = async pRp => await SetDocumentsAsync(_documentService, ConstantString.AGENT_TABLE_NAME, pUploadDocumentsRt.AgentRowID, ConstantString.DOCUMENT_CAT_AGENTMD, pUploadDocumentsRt, pRp);
+            Func<SUNCRMApiResponseBase, Task<SetAgentDocumentsRp>> logic = async pRp => await SetDocumentsAsync(_documentService, ConstantString.DOCUMENT_CAT_AGENTMD, pUploadDocumentsRt, pRp);
             return Json(await ExecuteAsync(rp, logic));
         }
         [HttpPost]

@@ -16,7 +16,7 @@
     <RootNamespace>RollsMary.WebAPI.SUN</RootNamespace>
     <AssemblyName>RollsMary.WebAPI.SUN</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -293,6 +293,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="App_Start\WebApiValidatorFactory.cs" />
     <Compile Include="Controllers\V1\ApiAgentController.cs" />
+    <Compile Include="Controllers\V1\ApiCreditControlController.cs" />
     <Compile Include="Controllers\V1\ApiNonStandardLossNoticeController.cs" />
     <Compile Include="Controllers\V1\ApiCreditApplicationController.cs" />
     <Compile Include="Controllers\V1\ApiGeneralController.cs" />
@@ -355,6 +356,10 @@
     <Compile Include="DomainService\Agent\IAgentRepository.cs" />
     <Compile Include="DomainService\Agent\IAgentService.cs" />
     <Compile Include="DomainService\Base\BaseRepository.cs" />
+    <Compile Include="DomainService\CreditControl\CreditControlRepository.cs" />
+    <Compile Include="DomainService\CreditControl\CreditControlService.cs" />
+    <Compile Include="DomainService\CreditControl\ICreditControlRepository.cs" />
+    <Compile Include="DomainService\CreditControl\ICreditControlService.cs" />
     <Compile Include="DomainService\NonStandardLossNotice\NonStandardLossNoticeRepository.cs" />
     <Compile Include="DomainService\NonStandardLossNotice\NonStandardLossNoticeService.cs" />
     <Compile Include="DomainService\NonStandardLossNotice\INonStandardLossNoticeRepository.cs" />
@@ -389,8 +394,11 @@
     <Compile Include="IMService\XMPPHelper.cs" />
     <Compile Include="Info\DataAccessObject.cs" />
     <Compile Include="Models\ApiAgentMD\GetEAgentMDTelListRp.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDCompTelRp.cs" />
     <Compile Include="Models\ApiAgentMD\GetEAgentMDTelRp .cs" />
     <Compile Include="Models\ApiAgentMD\GetEAgentMDTelListRt.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDCompTel.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDTelBase.cs" />
     <Compile Include="Models\ApiAgentMD\SetEAgentMDTel.cs" />
     <Compile Include="Models\ApiAgentMD\SetEAgentMDTelRt.cs" />
     <Compile Include="Models\ApiAgent\Domain\SetAgentOtherContactsInput.cs" />
@@ -400,10 +408,40 @@
     <Compile Include="Models\ApiAgent\SetAgentOtherContacts.cs" />
     <Compile Include="Models\ApiAgent\SetAgentOtherContactsListRt.cs" />
     <Compile Include="Models\ApiAgent\SetAgentOtherContactsRp.cs" />
+    <Compile Include="Models\ApiCreditControl\Domain\SetCreditControlDomain.cs" />
+    <Compile Include="Models\ApiCreditControl\Domain\SetCreditControlAssetDomain.cs" />
+    <Compile Include="Models\ApiCreditControl\GetAgentCreditHistoryItemRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAgentDocumentItemRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAgentDocumentListRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetAgentCreditHistoryRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetAgentCreditHistoryRt.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAgentDocumentRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAgentDocumentRt.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlContactPastResponseItemRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlContactPastSolutionItemRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlContactPastResponseRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlContactPastSolutionRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlContactPastResponseRt.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAssetByAgentCodeInRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlContactPastSolutionRt.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlRt.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAssetByAgentCodeInRt.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlItemRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAssetByAgentCodeInItemRp.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControl.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlAsset.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlBase.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlAssetBase.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlRp.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlRt.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlAssetRt.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlAssetRp.cs" />
     <Compile Include="Models\ApiGeneral\FileInfoRt.cs" />
     <Compile Include="Models\ApiAgent\GetCageAndAgentMDInfo.cs" />
     <Compile Include="Models\ApiCreditApplication\SetCreditApplicationRt.cs" />
     <Compile Include="Models\ApiCreditApplication\SetCreditApplicationResubmittedRt.cs" />
+    <Compile Include="Models\ApiGeneral\GetCreditControlAgentDocumentListRt.cs" />
     <Compile Include="Models\ApiGeneral\GetGeneralDocumentListRt.cs" />
     <Compile Include="Models\ApiGeneral\GetAgentMDCompDocumentListRt.cs" />
     <Compile Include="Models\ApiGeneral\GetDocumentListRt.cs" />
@@ -427,6 +465,7 @@
     <Compile Include="Models\ApiAgentMD\SetEAgentMDLoyaltyRatingRt.cs" />
     <Compile Include="Models\ApiAgentMD\SetEAgentMDOtherInfoRt.cs" />
     <Compile Include="Models\ApiAgentMD\SetEAgentMDOtherInfo.cs" />
+    <Compile Include="Models\ApiGeneral\SetCreditControlDocumentsRt.cs" />
     <Compile Include="Models\ApiGeneral\SetGeneralDocumentsRt.cs" />
     <Compile Include="Models\ApiGeneral\SetAgentMDCompDocumentsRt.cs" />
     <Compile Include="Models\ApiGeneral\SetAgentDocumentsRt.cs" />
@@ -672,6 +711,7 @@
     <Compile Include="Validator\AgentMD\GetEAgentMDRelatedInfoRtValidator.cs" />
     <Compile Include="Validator\AgentMD\GetEAgentMDLstRtValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDBaseValidator.cs" />
+    <Compile Include="Validator\AgentMD\SetEAgentMDTelBaseValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDTelValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDLoyaltyRatingRtValidator.cs" />
     <Compile Include="Validator\AgentMD\SetEAgentMDOtherInfoValidator.cs" />
@@ -681,6 +721,16 @@
     <Compile Include="Validator\Agent\GetSetAgentOtherContactsListRtValidator.cs" />
     <Compile Include="Validator\Agent\SetAgentOtherContactsListRtValidator.cs" />
     <Compile Include="Validator\Agent\SetAgentOtherContactsListValidator.cs" />
+    <Compile Include="Validator\CreditControl\GetAgentCreditHistoryRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\GetCreditControlAgentDocumentRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\GetCreditControlContactPastResponseRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\GetCreditControlContactPastSolutionRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\GetCreditControlRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\GetCreditControlAssetByAgentCodeInRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\SetCreditControlRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\SetCreditControlAssetRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\SetCreditControlValidator.cs" />
+    <Compile Include="Validator\CreditControl\SetCreditControlAssetValidator.cs" />
     <Compile Include="Validator\General\GetGeneralDocumentListRtValidator.cs" />
     <Compile Include="Validator\General\GetDocumentListRtValidator.cs" />
     <Compile Include="Validator\General\SetAgentMDCompDocumentsRtValidator.cs" />

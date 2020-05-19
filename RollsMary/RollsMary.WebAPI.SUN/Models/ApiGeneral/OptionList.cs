@@ -31,7 +31,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiGeneral {
         NSLN_REC_STATUS,
         COMPANY,
         MD_TEL_RECTYPE,
-        AGENT_OTHER_CONTACT_RELATION
+        AGENT_OTHER_CONTACT_RELATION,
+        CREDIT_DOC_TYPE,
+        CREDIT_ASSET_TYPE
     }
     public static class StaticOptions {
         public static readonly Dictionary<OptionListKey, List<Option>> OptionListDict = new Dictionary<OptionListKey, List<Option>>()

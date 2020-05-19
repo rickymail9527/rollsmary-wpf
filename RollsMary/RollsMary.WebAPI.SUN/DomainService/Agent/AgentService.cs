@@ -65,7 +65,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.Agent {
         }
 
         public Tuple<int, List<GetDocumentByCategoryTypeRp>> RetrieveEAgentDocumentList(long pAgentRowID, string[] pTypeList, int pPage, int pPageSize) {
-            return _ownDocRepository.GetDocumentByCategoryAndTypes(pAgentRowID, ConstantString.DOCUMENT_CAT_AGENTMD, pTypeList == null ? CreditApplicationDocumentType.TYPE_LIST : pTypeList, pPage, pPageSize);
+            return _ownDocRepository.GetDocumentByCategoryAndTypes(pAgentRowID, ConstantString.DOCUMENT_CAT_AGENTMD, pTypeList == null ? CreditApplicationDocumentType.TYPE_LIST : pTypeList, new DocumentStatus[1] { DocumentStatus.ACTIVE }, pPage, pPageSize);
         }
 
         public GetAgentOtherContactsListRp RetrieveAgentOtherContactsList(string pAgentCodeIn) {

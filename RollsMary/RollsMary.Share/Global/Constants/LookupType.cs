@@ -29,5 +29,7 @@
         public const string AGENT_ACTIVITY_COMPLAIN_STATUS = "AGENT_ACTIVITY_COMPLAIN_STATUS";
         public const string MD_TEL_RECTYPE = "MD_TEL_RECTYPE";
         public const string AGENT_OTHER_CONTACT_RELATION = "AGENT_OTHER_CONTACT_RELATION";
+        public const string CREDIT_DOC_TYPE = "CREDIT_DOC_TYPE";
+        public const string CREDIT_ASSET_TYPE = "CREDIT_ASSET_TYPE";
     }
 }

@@ -12,10 +12,10 @@ CREATE PROCEDURE [spa].[SetAgentOtherContacts]
     @pErrMsg		NVARCHAR(200) OUTPUT
 AS
 BEGIN
-	DECLARE @sResult TABLE(
-		AffectedRecordCount INT
-	)
-	SELECT * FROM @sResult; RETURN
+	--DECLARE @sResult TABLE(
+	--	AffectedRecordCount INT
+	--)
+	--SELECT * FROM @sResult; RETURN
 	SET NOCOUNT ON;
 	DECLARE @sBeginTranCount INT = 0,
 			@sTotalPendingUpdatedRecords INT,

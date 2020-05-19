@@ -37,21 +37,37 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
             return _agentMDRepository.RetrieveEAgentMDInfo(pAgentCodeIn, string.Empty, pIsNew);
         }
 
-        public GetEAgentMDTelListRp RetrieveEAgentMDTelList(string pAgentCodeIn, string pRecType) {
-            return _agentMDRepository.RetrieveEAgentMDTelList(pAgentCodeIn, pRecType);
+        public GetEAgentMDTelListRp RetrieveEAgentMDTelList(long pRefRID, string pRecType) {
+            return _agentMDRepository.RetrieveEAgentMDTelList(pRefRID, pRecType);
         }
 
-        public SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, SetEAgentMDTel[] pEAgentMDTelList, long pUpdBy) {
+        public SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, long pUpdBy) {
             XElement agentMDCompInfoListXML = null, agentMDOtherInfoListXML = null, agentMDTelListXML = null;
             if (pEAgentMDCompInfoList != null) {
+                int tmpRowID = 1;
                 var countryDialOptionList = _countryOptionRepository.RetrieveCountryList();
+                List<SetEAgentMDCompTel> agentMDTelList = null;
                 foreach (var compInfo in pEAgentMDCompInfoList) {
+                    if (compInfo.RecordState == RecordStatus.INSERT)
+                        compInfo.RowID = tmpRowID++;
                     if (!string.IsNullOrEmpty(compInfo.CountryDialCode)) {
                         countryDialOptionList.Where(r => r.CountryCode.Equals(compInfo.CountryDialCode))
                                              .Select(r => { compInfo.CountryCode = r.CountryCode; compInfo.DialCode = r.DialCode?.ToString(); return r; }).FirstOrDefault();
                     }
+
+                    if (compInfo.AgentMDTelList.Any() && agentMDTelList == null)
+                        agentMDTelList = new List<SetEAgentMDCompTel>();
+                    foreach (var tel in compInfo.AgentMDTelList) {
+                        tel.RefRID = compInfo.RowID;
+                        if (!string.IsNullOrEmpty(tel.CountryCode)) {
+                            countryDialOptionList.Where(r => r.CountryCode.Equals(tel.CountryCode))
+                                                 .Select(r => { tel.CountryCode = r.CountryCode; tel.DialCode = r.DialCode?.ToString(); return r; }).FirstOrDefault();
+                        }
+                    }
+                    agentMDTelList.AddRange(compInfo.AgentMDTelList);
                 }
                 agentMDCompInfoListXML = pEAgentMDCompInfoList != null ? XElement.Parse(Xml.Serializer(pEAgentMDCompInfoList)) : null;
+                agentMDTelListXML = agentMDTelList != null ? XElement.Parse(Xml.Serializer(agentMDTelList.ToArray())) : null;
             }
             if (pEAgentMDOtherInfoList != null) {
                 foreach (var otherInfo in pEAgentMDOtherInfoList) {
@@ -64,16 +80,6 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
                 }
                 agentMDOtherInfoListXML = pEAgentMDOtherInfoList != null ? XElement.Parse(Xml.Serializer(pEAgentMDOtherInfoList)) : null;
             }
-            if (pEAgentMDTelList != null) {
-                var countryDialOptionList = _countryOptionRepository.RetrieveCountryList();
-                foreach (var tel in pEAgentMDTelList) {
-                    if (!string.IsNullOrEmpty(tel.CountryCode)) {
-                        countryDialOptionList.Where(r => r.CountryCode.Equals(tel.CountryCode))
-                                             .Select(r => { tel.CountryCode = r.CountryCode; tel.DialCode = r.DialCode?.ToString(); return r; }).FirstOrDefault();
-                    }
-                }
-                agentMDTelListXML = pEAgentMDTelList != null ? XElement.Parse(Xml.Serializer(pEAgentMDTelList)) : null;
-            }
             return _agentMDRepository.SetProcessEAgentMD(pAgentCodeIn, null, agentMDCompInfoListXML, agentMDOtherInfoListXML, agentMDTelListXML, null, pUpdBy, ConstantString.MOBILE_MAIN_COMPNO, null);
         }
 
@@ -82,7 +88,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
         }
 
         public Tuple<int, List<GetDocumentByCategoryTypeRp>> RetrieveCompDocumentList(long pAgentRowID, string[] pTypeList, int pPage, int pPageSize) {
-            return _ownDocRepository.GetDocumentByCategoryAndTypes(pAgentRowID, ConstantString.DOCUMENT_CAT_AGENTMD, pTypeList == null ? AgentMDCompInfoDocumentType.TYPE_LIST : pTypeList, pPage, pPageSize);
+            return _ownDocRepository.GetDocumentByCategoryAndTypes(pAgentRowID, ConstantString.DOCUMENT_CAT_AGENTMD, pTypeList == null ? AgentMDCompInfoDocumentType.TYPE_LIST : pTypeList, new DocumentStatus[1] { DocumentStatus.ACTIVE }, pPage, pPageSize);
         }
     }
 }

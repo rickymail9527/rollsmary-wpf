@@ -6,18 +6,21 @@ using Ninject.Web.Common.WebHost;
 using RollsMary.WebAPI.SUN.DomainService.Agent;
 using RollsMary.WebAPI.SUN.DomainService.AgentMD;
 using RollsMary.WebAPI.SUN.DomainService.CreditApplication;
+using RollsMary.WebAPI.SUN.DomainService.CreditControl;
 using RollsMary.WebAPI.SUN.DomainService.NonStandardLossNotice;
 using RollsMary.WebAPI.SUN.DomainService.OptionList;
 using RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
 using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
+using RollsMary.WebAPI.SUN.Models.ApiCreditControl;
 using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 using RollsMary.WebAPI.SUN.Models.ApiNonStandardLossNotice;
 using RollsMary.WebAPI.SUN.Models.AutoMapper;
 using RollsMary.WebAPI.SUN.Validator.Agent;
 using RollsMary.WebAPI.SUN.Validator.AgentMD;
 using RollsMary.WebAPI.SUN.Validator.CreditApplication;
+using RollsMary.WebAPI.SUN.Validator.CreditControl;
 using RollsMary.WebAPI.SUN.Validator.General;
 using RollsMary.WebAPI.SUN.Validator.NonStandardLossNotice;
 using System;
@@ -75,6 +78,8 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IAgentMDService>().To<AgentMDService>().InRequestScope();
             kernel.Bind<ICreditApplicationRepository>().To<CreditApplicationRepository>().InRequestScope();
             kernel.Bind<ICreditApplicationService>().To<CreditApplicationService>().InRequestScope();
+            kernel.Bind<ICreditControlRepository>().To<CreditControlRepository>().InRequestScope();
+            kernel.Bind<ICreditControlService>().To<CreditControlService>().InRequestScope();
             kernel.Bind<ICountryOptionRepository>().To<CountryOptionRepository>().InRequestScope();
             kernel.Bind<IAgentRepository>().To<AgentRepository>().InRequestScope();
             kernel.Bind<IAgentService>().To<AgentService>().InRequestScope();
@@ -94,6 +99,7 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetAgentOtherContacts>>().To<SetAgentOtherContactsValidator>().InRequestScope();
             kernel.Bind<IValidator<SetEAgentMDCompInfoRt>>().To<SetEAgentMDBaseValidator>().InRequestScope();
             kernel.Bind<IValidator<SetEAgentMDCompInfo>>().To<SetEAgentMDCompInfoValidator>().InRequestScope();
+            kernel.Bind<IValidator<SetEAgentMDCompTel>>().To<SetEAgentMDTelBaseValidator>().InRequestScope();
             kernel.Bind<IValidator<SetEAgentMDOtherInfoRt>>().To<SetEAgentMDBaseValidator>().InRequestScope();
             kernel.Bind<IValidator<SetEAgentMDOtherInfo>>().To<SetEAgentMDOtherInfoValidator>().InRequestScope();
             kernel.Bind<IValidator<SetEAgentMDInfoBase>>().To<SetEAgentMDInfoBaseValidator>().InRequestScope();
@@ -119,6 +125,16 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<GetNonStandardLossNoticeTotalByStatusRt>>().To<GetNonStandardLossNoticeTotalByStatusRtValidator>().InRequestScope();
             kernel.Bind<IValidator<GetNonStandardLossNoticeListByStatusRt>>().To<GetNonStandardLossNoticeListByStatusRtValidator>().InRequestScope();
             kernel.Bind<IValidator<GetNonStandardLossNoticeRt>>().To<GetNonStandardLossNoticeRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetAgentCreditHistoryRt>>().To<GetAgentCreditHistoryRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetCreditControlContactPastResponseRt>>().To<GetCreditControlContactPastResponseRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetCreditControlContactPastSolutionRt>>().To<GetCreditControlContactPastSolutionRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetCreditControlRt>>().To<GetCreditControlRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetCreditControlAssetByAgentCodeInRt>>().To<GetCreditControlAssetByAgentCodeInRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<SetCreditControlRt>>().To<SetCreditControlRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<SetCreditControlAssetRt>>().To<SetCreditControlAssetRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<SetCreditControl>>().To<SetCreditControlValidator>().InRequestScope();
+            kernel.Bind<IValidator<SetCreditControlAsset>>().To<SetCreditControlAssetValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetCreditControlAgentDocumentRt>>().To<GetCreditControlAgentDocumentRtValidator>().InRequestScope();
         }
     }
 }

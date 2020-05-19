@@ -68,8 +68,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(rp);
         }
 
-        protected async Task<SetAgentDocumentsRp> SetDocumentsAsync(IDocumentService pDocumentService, string pRefTable, long pRefRID, string pCategory, SetDocumentsRt uploadDocumentsRt, SUNCRMApiResponseBase pRp) {
-            return await pDocumentService.ManageDocuments(pRefRID, pRefTable, pCategory, uploadDocumentsRt.FileInfoList, uploadDocumentsRt.UpdBy)
+        protected async Task<SetAgentDocumentsRp> SetDocumentsAsync(IDocumentService pDocumentService, string pCategory, SetDocumentsRt pUploadDocumentsRt, SUNCRMApiResponseBase pRp) {
+            return await pDocumentService.ManageDocuments(pCategory, pUploadDocumentsRt.FileInfoList, pUploadDocumentsRt.UpdBy)
                                             .ContinueWith(r => {
                                                 SetAgentDocumentsRp response = (SetAgentDocumentsRp)pRp;
                                                 response.DocumentResult = r.Result;
