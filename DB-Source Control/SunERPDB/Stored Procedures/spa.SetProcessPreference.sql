@@ -230,9 +230,7 @@ BEGIN
 					  WHERE p.RecordState = 'I'
 					  )
 			BEGIN
-			SET @pErrCode=999;
-		    SET @pErrMsg=N'喜好設定已經存在';
-		    RETURN;
+			RAISERROR ('喜好設定已經存在', 16, 1);
 		    END
 
 
@@ -241,9 +239,7 @@ BEGIN
 					  AND p.RecordState = 'I'
 					  )
 			BEGIN
-			SET @pErrCode=1000;
-		    SET @pErrMsg=N'喜好設定路徑不能為空';
-		    RETURN;
+			RAISERROR ('喜好設定路徑不能為空', 16, 1);
 		    END
 
 		     IF(EXISTS(SELECT 1 FROM @vDataSet_SetPreferenceSetting p WHERE p.RecStatus = 'T' AND p.RecordState = 'U'))
