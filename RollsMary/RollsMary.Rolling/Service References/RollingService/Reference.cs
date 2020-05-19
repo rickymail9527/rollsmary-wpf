@@ -42543,6 +42543,12 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<char> TicketRecStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ToAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ToAgentCodeInDisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -43294,6 +43300,32 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.TicketRecStatusField.Equals(value) != true)) {
                     this.TicketRecStatusField = value;
                     this.RaisePropertyChanged("TicketRecStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ToAgentCodeIn {
+            get {
+                return this.ToAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ToAgentCodeInField, value) != true)) {
+                    this.ToAgentCodeInField = value;
+                    this.RaisePropertyChanged("ToAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ToAgentCodeInDisplay {
+            get {
+                return this.ToAgentCodeInDisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ToAgentCodeInDisplayField, value) != true)) {
+                    this.ToAgentCodeInDisplayField = value;
+                    this.RaisePropertyChanged("ToAgentCodeInDisplay");
                 }
             }
         }
