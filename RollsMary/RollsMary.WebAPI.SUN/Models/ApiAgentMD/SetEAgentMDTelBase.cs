@@ -13,7 +13,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
         [XmlAttribute]
         [JsonIgnore]
         public string DialCode { get; set; }
-        [XmlIgnore]
+        [XmlAttribute]
         [JsonProperty("countryCode")]
         public string CountryCode { get; set; }
         [XmlAttribute]
