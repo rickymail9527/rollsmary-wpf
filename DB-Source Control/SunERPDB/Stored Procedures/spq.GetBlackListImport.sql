@@ -2,17 +2,17 @@
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spq].[GetBlackListImport] (
 	/*
 	   版面：黑名單管理-黑名單匯入 OP#35169  新增黑名單匯入功能
 	   2020-04-23 CREATE SP
+	   2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 
 	   exec [spq].[GetBlackListImport]  '','','',1,20
 	 */
 	@pBatchNo VARCHAR(20),
     @pBlackListName	NVARCHAR(50),
-    @pIDNo	  VARCHAR(30),
+    @pIDNo	  VARCHAR(100),
     @pPageNum 	INT,
     @pPageSize 	INT
 )
@@ -54,8 +54,9 @@ BEGIN
     SELECT *
     FROM cteData cd,
 	    cteCnt cc
-    ORDER BY cd.BatchNo DESC, cd.CrtTimestamp DESC OFFSET @pPageSize * (@pPageNum - 1) ROWS FETCH NEXT @pPageSize ROWS ONLY;
+    ORDER BY  cd.CrtTimestamp DESC OFFSET @pPageSize * (@pPageNum - 1) ROWS FETCH NEXT @pPageSize ROWS ONLY;
 END;
+
 
 
 GO

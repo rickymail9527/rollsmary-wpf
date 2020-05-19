@@ -2,14 +2,13 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spa].[SetBlackList]
     (
 	/*
 	版面: 戶口-->黑名單管理  OP#33185 save黑名單信息.  
 	2020-03-16 OP#35169,增加RefRID字段
 	2020-04-24 OP#35169,增加BatchNo字段
-
+	2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 	*/
 	  @pBaseJson NVARCHAR(MAX),--TestMode, NonceToken & LastUpdDT
       @pJson NVARCHAR(MAX) ,    
@@ -74,7 +73,7 @@ AS
         FROM    
 			OPENJSON(@pJson)		
 		WITH (
-         RowID BIGINT, CrtTimestamp DATETIME2(7), BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), Nationality VARCHAR(3), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), BlackListCompNo INT, ProhibitEndDate DATE, Remark NVARCHAR(200), RecStatus CHAR(1), UpdBy BIGINT, UpdDT DATETIME2(7),RefRID BIGINT,BatchNo VARCHAR(14), RecordState VARCHAR(1));        
+         RowID BIGINT, CrtTimestamp DATETIME2(7), BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), Nationality VARCHAR(3), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), BlackListCompNo INT, ProhibitEndDate DATE, Remark NVARCHAR(200), RecStatus CHAR(1), UpdBy BIGINT, UpdDT DATETIME2(7),RefRID BIGINT,BatchNo VARCHAR(14), RecordState VARCHAR(1));        
         BEGIN TRY	                
             IF @sBeginTranCount = 0
                 BEGIN

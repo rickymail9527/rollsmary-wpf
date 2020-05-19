@@ -2,13 +2,12 @@
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spa].[SetBlackListImport]
     (
 	/*
 	版面：黑名單管理-黑名單匯入 OP#35169  新增黑名單匯入功能
 	2020-04-23 CREATE SP
-
+	2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 	*/
 	  @pBaseJson NVARCHAR(MAX),--TestMode, NonceToken & LastUpdDT
       @pJson NVARCHAR(MAX) ,    
@@ -56,7 +55,7 @@ BEGIN
 		BlackListTransliterate VARCHAR(14) ,
 		Nationality VARCHAR(3) ,
 		IDTypeName NVARCHAR(30) ,
-		IDNo VARCHAR(30) ,
+		IDNo VARCHAR(100) ,
 		BlackListType VARCHAR(10),
 		BlackListCompNo INT,
 		ProhibitEndDate DATE,
@@ -133,7 +132,7 @@ BEGIN
 			)		
 		WITH (
 				BlackListName NVARCHAR(50),BlackListTransliterate VARCHAR(14) ,Nationality VARCHAR(3) ,
-				IDTypeName NVARCHAR(30) ,IDNo VARCHAR(30) ,BlackListType VARCHAR(10),BlackListCompNo INT,
+				IDTypeName NVARCHAR(30) ,IDNo VARCHAR(100) ,BlackListType VARCHAR(10),BlackListCompNo INT,
 				ProhibitEndDate DATE,Remark NVARCHAR(200)
 		);
 
@@ -188,8 +187,7 @@ BEGIN
 				bl.BlackListType,bl.BlackListCompNo, bl.ProhibitEndDate, bl.Remark, bl.RecStatus, bl.UpdBy, bl.UpdDT
 			FROM SUNERP.dbo.BlackList bl
 			INNER JOIN #sBlackList_ReturnRowID br ON  br.RowID = bl.RowID
-			WHERE BlackListType = 'DICJ' 
-				AND RefRID IS NULL 
+			WHERE RefRID IS NULL 
 				AND BatchNo IS NOT NULL
 			FOR JSON PATH
 		);
@@ -280,5 +278,4 @@ BEGIN
 		 DROP TABLE #sData_BlackListImport;		 
 		 		
 END;
-
 GO

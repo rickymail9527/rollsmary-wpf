@@ -10,7 +10,7 @@ CREATE  PROCEDURE [spa].[SetProcessBlackList]
 	2020-03-09 OP#37134, 新增員工黑名單
 	2020-03-16 OP#35169,增加RefRID字段
 	2020-04-24 OP#35169,增加BatchNo字段
-
+	2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 */
 	  @pBaseJson NVARCHAR(MAX),--TestMode, NonceToken & LastUpdDT
       @pJson NVARCHAR(MAX) ,    
@@ -107,7 +107,7 @@ BEGIN
 	        --從@pJson 取得信息(黑名單信息)
 		CREATE TABLE #sBlackList_SetProcessBlackList ( RowNum BIGINT,
 	       RowID BIGINT, CrtTimestamp DATETIME2(7), BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), 
-		   Nationality VARCHAR(3), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), 
+		   Nationality VARCHAR(3), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), 
 		   BlackListCompNo INT, ProhibitEndDate DATE, Remark NVARCHAR(200), RecStatus CHAR(1), UpdBy BIGINT, UpdDT DATETIME2(7), RefRID BIGINT,BatchNo VARCHAR(14),  RecordState VARCHAR(1));      
 
         --------------------CREATE  TABLE  END---------------------------
@@ -120,7 +120,7 @@ BEGIN
 			OPENJSON(@pJson)		
 		WITH (
 		   RowID BIGINT, CrtTimestamp DATETIME2(7), BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), 
-		   Nationality VARCHAR(3), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), 
+		   Nationality VARCHAR(3), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), 
 		   BlackListCompNo INT, ProhibitEndDate DATE, Remark NVARCHAR(200), RecStatus CHAR(1), UpdBy BIGINT, UpdDT DATETIME2(7), RefRID BIGINT,BatchNo VARCHAR(14));
 
         BEGIN TRY	
@@ -240,6 +240,5 @@ BEGIN
     IF OBJECT_ID('tempdb..#sBlackList_SetProcessBlackList') IS NOT NULL
         DROP TABLE #sBlackList_SetProcessBlackList;
 END
-
 
 GO

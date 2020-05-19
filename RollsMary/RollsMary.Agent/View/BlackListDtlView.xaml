@@ -62,7 +62,7 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                         <TextBlock Text="{x:Static lang:Lang.IDNo}" Style="{StaticResource LabelStyle}"/>
-                        <TextBox MaxLength="30" MinWidth="120" Text="{Binding BlackListIDNo,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}"></TextBox>
+                        <TextBox MaxLength="100" MinWidth="120" Text="{Binding BlackListIDNo,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}"></TextBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                         <TextBlock Text="{x:Static lang:Lang.BlackListType}" Style="{StaticResource LabelStyle}"/>
