@@ -82167,6 +82167,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 喜好更改內容.
+        /// </summary>
+        public static string typeSUNERP_PREFERENCECHANGELOG_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PREFERENCECHANGELOG_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 喜好調查表V2.
         /// </summary>
         public static string typeSUNERP_PREFERENCEPROFILE_CORE {

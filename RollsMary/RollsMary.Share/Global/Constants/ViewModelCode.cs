@@ -291,8 +291,8 @@
         public const string INACTIVEAGENTDTL = "INACTIVEAGENTWHITELISTDTL";
         public const string EDITABLELOOKUPITEM = "EDITABLELOOKUPITEM";
 
-        public const string SUNERP_PREFERENCESETTING = "SUNERP_PREFERENCESETTING";
-
+        public const string SUNERP_PREFERENCESETTING = "SUNERP_PREFERENCESETTING";        
+        public const string SUNERP_PREFERENCECHANGELOG = "SUNERP_PREFERENCECHANGELOG";
         //User Control
         public const string USRDTL = "USRDTL";
 

@@ -55,6 +55,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<PopUpMDAgentInfoDtlCefViewModel>();
                 SimpleIoc.Default.Register<MDAgentTypeApproveViewModel>();
                 SimpleIoc.Default.Register<PreferenceProfileViewModel>();
+                SimpleIoc.Default.Register<PreferenceChangeLogViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -94,6 +95,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<PopUpMDAgentInfoDtlCefViewModel>();
                 SimpleIoc.Default.Register<MDAgentTypeApproveViewModel>();
                 SimpleIoc.Default.Register<PreferenceProfileViewModel>();
+                SimpleIoc.Default.Register<PreferenceChangeLogViewModel>();
             }
 
         }
@@ -341,22 +343,26 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
-        public static MDAgentTypeApproveViewModel MDAgentTypeApproveView(string pKey)
-        {
+        public static MDAgentTypeApproveViewModel MDAgentTypeApproveView(string pKey) {
             string _key = Func.Get_RealKey<MDAgentTypeApproveViewModel>(pKey);
             MDAgentTypeApproveViewModel _vm = ServiceLocator.Current.GetInstance<MDAgentTypeApproveViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
 
-        public static PreferenceProfileViewModel PreferenceProfileView(string pKey)
-        {
+        public static PreferenceProfileViewModel PreferenceProfileView(string pKey) {
             string _key = Func.Get_RealKey<PreferenceProfileViewModel>(pKey);
             PreferenceProfileViewModel _vm = ServiceLocator.Current.GetInstance<PreferenceProfileViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
-
+        
+        public static PreferenceChangeLogViewModel PreferenceChangeLogView(string pKey) {
+            string _key = Func.Get_RealKey<PreferenceChangeLogViewModel>(pKey);
+            PreferenceChangeLogViewModel _vm = ServiceLocator.Current.GetInstance<PreferenceChangeLogViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         /// <summary>
         /// Cleans up all the resources.
@@ -398,6 +404,7 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<PopUpMDAgentInfoDtlCefViewModel>();
             SimpleIoc.Default.Unregister<MDAgentTypeApproveViewModel>();
             SimpleIoc.Default.Unregister<PreferenceProfileViewModel>();
+            SimpleIoc.Default.Unregister<PreferenceChangeLogViewModel>();            
         }
     }
 }
