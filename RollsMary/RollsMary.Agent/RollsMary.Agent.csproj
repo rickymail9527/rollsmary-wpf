@@ -1406,6 +1406,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetLargeSizeImagesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetLookUpItemListByTypesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetMDAgentList_MDDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

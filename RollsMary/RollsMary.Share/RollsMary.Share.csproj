@@ -193,6 +193,7 @@
     <Compile Include="Global\OptionLst\CRM\CRMCashTransferRefundStatusLst.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMTransferRefundStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMTransferRefundTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\AccTypeDateExtendTypeLst.cs" />
     <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollingIncludeProgramOptLst.cs" />
     <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />

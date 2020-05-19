@@ -33824,4 +33824,34 @@
   <data name="txtMinAmt_tenk" xml:space="preserve">
     <value>最低金額(萬)</value>
   </data>
+  <data name="txtSelfDefYearMth" xml:space="preserve">
+    <value>自定月份</value>
+  </data>
+  <data name="txtSpecApprovalType" xml:space="preserve">
+    <value>特批標示</value>
+  </data>
+  <data name="txtLevelDateExtend" xml:space="preserve">
+    <value>級別延伸時間(月)</value>
+  </data>
+  <data name="txtMemberDateExtend" xml:space="preserve">
+    <value>會籍延伸時間(月)</value>
+  </data>
+  <data name="txtAccountTypeOrg" xml:space="preserve">
+    <value>會員級別(舊)</value>
+  </data>
+  <data name="txtIdentityCondition" xml:space="preserve">
+    <value>按身份條件</value>
+  </data>
+  <data name="txtMemberDateOrg" xml:space="preserve">
+    <value>會籍日期(舊)</value>
+  </data>
+  <data name="txtOldLevelDateOrg" xml:space="preserve">
+    <value>級別日期(舊)</value>
+  </data>
+  <data name="msgEditAgentTypeErr6" xml:space="preserve">
+    <value>不能夠把S01 降到N01</value>
+  </data>
+  <data name="msgEditAgentTypeErr7" xml:space="preserve">
+    <value>延伸日期限制, 不能延期</value>
+  </data>
 </root>

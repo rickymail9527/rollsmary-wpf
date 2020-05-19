@@ -1,12 +1,19 @@
-﻿using GalaSoft.MvvmLight.Messaging;
+﻿using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Service;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.OleDb;
 using System.Linq;
+using System.Windows.Forms;
+using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel.Popup {
     public class PopupAgentAccountTypeDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -25,6 +32,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
         public PopupAgentAccountTypeDtlViewModel(IAgentRepository pRepository) {
             __repository = pRepository;
         }
+
+        private bool IswAccountTypeUpLevel = true;
 
         private RollsMary.Base.ViewModel.UserControls.UcAgentViewModel _UcAgentCodeVM;
         public RollsMary.Base.ViewModel.UserControls.UcAgentViewModel UcAgentCodeVM {
@@ -55,6 +64,28 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
+        private string __wAccountType_New;
+        public string wAccountType_New {
+            get {
+                return __wAccountType_New;
+            }
+            set {
+                Set(() => wAccountType_New, ref __wAccountType_New, value);
+                GetAccountTypeUpDownLevel();
+                RaisePropertyChanged("VisExtendDate");
+                RaisePropertyChanged("VisAgentAccountTypeInfo_Org");
+            }
+        }
+
+
+        private string __SpecApprovalType;
+        public string SpecApprovalType {
+            get { return __SpecApprovalType; }
+            set {
+                Set(() => SpecApprovalType, ref __SpecApprovalType, value);
+            }
+        }
+
         private GetAgentUpLvlAccountTypeByAgentCodeInResult __AgentInfo_UpLvl;
         public GetAgentUpLvlAccountTypeByAgentCodeInResult AgentInfo_UpLvl {
             get { return __AgentInfo_UpLvl; }
@@ -62,6 +93,15 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 Set(() => AgentInfo_UpLvl, ref __AgentInfo_UpLvl, value);
             }
         }
+
+        private GetAgentAccountTypeTranV2LstResult __AgentAccTypeInfo;
+        public GetAgentAccountTypeTranV2LstResult AgentAccTypeInfo {
+            get { return __AgentAccTypeInfo; }
+            set {
+                Set(() => AgentAccTypeInfo, ref __AgentAccTypeInfo, value);
+            }
+        }
+
         private string __EditRemark;
         public string EditRemark {
             get { return __EditRemark; }
@@ -69,9 +109,155 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 Set(() => EditRemark, ref __EditRemark, value);
             }
         }
+
+        private string __AgentAccountTypeInfo_Org;
+        public string AgentAccountTypeInfo_Org {
+            get { return __AgentAccountTypeInfo_Org; }
+            set {
+                Set(() => AgentAccountTypeInfo_Org, ref __AgentAccountTypeInfo_Org, value);
+            }
+        }
+
+        private string __AgentAccountTypeDateInfo_Org;
+        public string AgentAccountTypeDateInfo_Org {
+            get { return __AgentAccountTypeDateInfo_Org; }
+            set {
+                Set(() => AgentAccountTypeDateInfo_Org, ref __AgentAccountTypeDateInfo_Org, value);
+            }
+        }
+
+        private string __LevelDateNewYearMth = "";
+        public string LevelDateNewYearMth {
+            get { return __LevelDateNewYearMth; }
+            set {
+                Set(() => LevelDateNewYearMth, ref __LevelDateNewYearMth, value);
+                RaisePropertyChanged("VisLevelDateNewYearMth");
+            }
+        }
+
+        private string __MemberDateNewYearMth = "";
+        public string MemberDateNewYearMth {
+            get { return __MemberDateNewYearMth; }
+            set {
+                Set(() => MemberDateNewYearMth, ref __MemberDateNewYearMth, value);
+                RaisePropertyChanged("VisMemberDateNewYearMth");
+            }
+        }
+
+        public bool VisAgentAccountTypeInfo_Org {
+            get {
+                return wAccountType_Org != wAccountType_New;
+            }
+        }
+
+
+        public bool VisExtendDate {
+            get {
+                return IswAccountTypeUpLevel;
+            }
+        }
+
+        public bool VisLevelDateNewYearMth {
+            get {
+                return IswAccountTypeUpLevel && LevelDateNewYearMth == "SELECT_MONTH";
+            }
+        }
+
+        public bool VisMemberDateNewYearMth {
+            get {
+                return IswAccountTypeUpLevel && MemberDateNewYearMth == "SELECT_MONTH";
+            }
+        }
+
+        private bool __IsEnabledLevelDateNewYearMth = true;
+        public bool IsEnabledLevelDateNewYearMth {
+            get { return __IsEnabledLevelDateNewYearMth; }
+            set {
+                Set(() => IsEnabledLevelDateNewYearMth, ref __IsEnabledLevelDateNewYearMth, value);
+            }
+        }
+
+
+        public List<Option> LevelDateExtendType {
+            get {
+                return Share.Global.OptionLst.AccTypeDateExtendTypeLst.Options.ToList();
+            }
+        }
+        public List<Option> MemberDateExtendType {
+            get {
+                return Share.Global.OptionLst.AccTypeDateExtendTypeLst.Options.ToList();
+            }
+        }
         public List<Option> AgentAccountTypeLst {
             get {
                 return Share.Global.OptionLst.AgentAccountTypeLst.Options_AccountTypeAll.ToList();
+            }
+        }
+
+        private GetLookUpItemListByTypesResult[] _SpecApprovalTypeLst;
+        public GetLookUpItemListByTypesResult[] SpecApprovalTypeLst {
+            get { return _SpecApprovalTypeLst; }
+            set {
+                Set(() => SpecApprovalTypeLst, ref _SpecApprovalTypeLst, value);
+            }
+        }
+
+
+        private UcDateViewModel _UcDateVM1;
+        public UcDateViewModel UcDateVM1 {
+            get {
+                if (_UcDateVM1 == null) {
+                    _UcDateVM1 = new UcDateViewModel();
+                    _UcDateVM1.IsShowYearMth = true;
+                    _UcDateVM1.IsShowYearMthText = false;
+                    _UcDateVM1.PropertyChanged += _UcDateVM1_PropertyChanged;
+                    //UcDateVM2.wYearMth = _UcDateVM1.wYearMth;
+                }
+                return _UcDateVM1;
+            }
+        }
+
+
+        private UcDateViewModel _UcDateVM2;
+        public UcDateViewModel UcDateVM2 {
+            get {
+                if (_UcDateVM2 == null) {
+                    _UcDateVM2 = new UcDateViewModel();
+                    _UcDateVM2.IsShowYearMth = true;
+                    _UcDateVM2.IsShowYearMthText = false;
+                    _UcDateVM2.PropertyChanged += _UcDateVM2_PropertyChanged;
+                }
+                return _UcDateVM2;
+            }
+        }
+
+        private bool __IsPopDate = false;
+        public bool IsPopDate {
+            get { return __IsPopDate; }
+            set {
+                Set(() => IsPopDate, ref __IsPopDate, value);
+            }
+        }
+
+        private ICommand _ImportCommand;
+
+        public ICommand ImportCommand {
+            get {
+                if (_ImportCommand == null) {
+                    _ImportCommand = new RelayCommand(OnImportCommand);
+                }
+                return _ImportCommand;
+            }
+        }
+
+        private ICommand _ExportSampleCommand;
+
+        public ICommand ExportSampleCommand {
+            get {
+                if (_ExportSampleCommand == null) {
+                    _ExportSampleCommand = new RelayCommand(OnExcelReport);
+                }
+                return _ExportSampleCommand;
             }
         }
 
@@ -114,12 +300,46 @@ namespace RollsMary.Agent.ViewModel.Popup {
         private async void LoadAgent() {
             try {
                 IsBusy = true;
+                GetLookUpItemListByTypes();
                 GetAgent_ByKeyRp _rp = await __repository.GetAgent_ByKey(null, ParamIn.bAgentCodeIn);
                 if (_rp != null && _rp.msg == "OK" && _rp.wResult != null) {
                     AgentDtlResult = _rp.wResult;
                     UcAgentCodeVM.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
                     __wAccountType_Org = _rp.wResult.wAccountType;
+                    wAccountType_New = _rp.wResult.wAccountType;
+                    //2020-05-19 取戶口級別時間(舊)&會籍時間(舊)
+                    GetAgentAccountTypeTranV2LstRp _v2rp = await __repository.GetAgentAccountTypeTranV2Lst(new GetAgentAccountTypeTranV2LstRt {
 
+                        pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                        bPageNum = 1,
+                        bPageSize = 4,
+                    });
+                    if (_v2rp.msg == "OK" && _v2rp.wRecordCount > 0) {
+                        string _wLevelDateStr = string.Empty;
+                        string _wMemberDateStr = string.Empty;
+                        AgentAccTypeInfo = _v2rp.wLst.OrderByDescending(l => l.wUpdDt).FirstOrDefault();
+                        DateTime? _wLevelDate = AgentAccTypeInfo.wLevelDate;
+                        if (_wLevelDate != null) {
+                            _wLevelDateStr = ((DateTime)_wLevelDate).ToString(ConstantString.STR_DATE);
+                            if (_wLevelDateStr == ConstantString.STR_VALID_DATE_PERMANENT) {
+                                _wLevelDateStr = Lang.txtOldLevelDateOrg + ":" + Lang.DatePermanent;
+                            } else {
+                                _wLevelDateStr = Lang.txtOldLevelDateOrg + ":" + _wLevelDateStr;
+                                UcDateVM1.wYearMth = ((DateTime)_wLevelDate).ToString(ConstantString.STR_DATE_YEARMTH);
+                            }
+                        }
+                        DateTime? _wMemberDate = AgentAccTypeInfo.wMemberDate;
+                        if (_wMemberDate != null) {
+                            _wMemberDateStr = ((DateTime)_wMemberDate).ToString(ConstantString.STR_DATE);
+                            if (_wMemberDateStr == ConstantString.STR_VALID_DATE_PERMANENT) {
+                                _wMemberDateStr = Lang.txtMemberDateOrg + ":" + Lang.DatePermanent;
+                            } else {
+                                _wMemberDateStr = Lang.txtMemberDateOrg + ":" + _wMemberDateStr;
+                                UcDateVM2.wYearMth = ((DateTime)_wMemberDate).ToString(ConstantString.STR_DATE_YEARMTH);
+                            }
+                        }
+                        AgentAccountTypeDateInfo_Org = _wLevelDateStr + " " + _wMemberDateStr;
+                    }
                     //2019-20-25  取上線信息，用於保存判斷
                     var _rp2 = await __repository.GetAgentUpLvlAccountTypeByAgentCodeIn(new GetByAgentCodeIn { pAgentCodeIn = UcAgentCodeVM.wAgentCodeIn });
                     if (_rp2 != null && _rp2.msg == "OK") {
@@ -142,7 +362,106 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
+
+        private void GetAccountTypeUpDownLevel() {
+            bool Isvalid = true;
+            string sOld = string.IsNullOrWhiteSpace(wAccountType_Org) ? "" : wAccountType_Org.Substring(0, 1);
+            string sNew = string.IsNullOrWhiteSpace(wAccountType_New) ? "" : wAccountType_New.Substring(0, 1);
+
+            if (wAccountType_Org != wAccountType_New) {
+                string wAccountTypeOrg = Share.Global.OptionLst.AgentAccountTypeLst.Options_All.Where(x => x.Key.Equals(wAccountType_Org)).Select(x => x.Title).FirstOrDefault();
+                AgentAccountTypeInfo_Org = Lang.txtAccountTypeOrg + ":" + wAccountTypeOrg;
+            }
+
+            //if (AgentInfo_UpLvl != null) {
+            //    if (AgentInfo_UpLvl.wIsShareAgent == "Y") {
+            //        if (sNew != "S") {
+            //            ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr1);
+            //            Isvalid = false;
+            //        }
+            //    } else if (AgentInfo_UpLvl.wIsShareAgentLvl == "Y" || AgentInfo_UpLvl.wAgentTypeLvl == "AGENT") {
+            //        if (sNew != "N" && sNew != "A") {
+            //            if (AgentInfo_UpLvl.wAgentLevel <= 3) {
+            //                ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr2);
+            //            } else {
+            //                ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr3);
+            //            }
+            //            Isvalid = false;
+            //        }
+            //    } else {
+            //        if (sNew != "N" && sNew != "G") {
+            //            if (AgentInfo_UpLvl.wAgentLevel <= 3) {
+            //                ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr4);
+            //            } else {
+            //                ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr5);
+            //            }
+            //            Isvalid = false;
+            //        }
+            //    }
+            //}
+            if (!Isvalid) {
+                ClearConditionData();
+            }
+            //2020-05-18 OP#35292,如果這個戶口, 是 A01, S01, N01, G01 便不能選擇級別日期, 因為他們沒有任何級別日期可以延
+            string[] showLevelDatewAccountType = { "N01", "G01", "A01", "S01" };
+            if (showLevelDatewAccountType.Contains(wAccountType_New)) {
+                LevelDateNewYearMth = "";
+                IsEnabledLevelDateNewYearMth = false;
+            } else {
+                IsEnabledLevelDateNewYearMth = true;
+            }
+
+            //2020-05-18 OP#35292,判斷會籍升降級
+            if (sOld == sNew) {
+                if (int.Parse(wAccountType_Org.Substring(2, 1)) <= int.Parse(wAccountType_New.Substring(2, 1))) {
+                    IswAccountTypeUpLevel = true;
+                } else {
+                    IswAccountTypeUpLevel = false;
+                }
+            } else if (sOld != sNew) {
+                if (sOld == "S" && sNew == "N") {
+                    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr6);
+                } else if (sOld == "N" && (sNew == "A" || sNew == "G" || sNew == "S")) {
+                    IswAccountTypeUpLevel = true;
+                } else if ((sOld == "G" || sOld == "A") && sNew == "N") {
+                    IswAccountTypeUpLevel = false;
+                }
+            }
+            GetLookUpItemListByTypes();
+        }
+
+        //當選擇會員級別不符合條件時，清空特批標示、級別延伸時間(月)、會籍延伸時間(月)數據
+        private void ClearConditionData() {
+            wAccountType_New = wAccountType_Org;
+            SpecApprovalType = "";
+            LevelDateNewYearMth = "";
+            MemberDateNewYearMth = "";
+        }
+
+        private void GetLookUpItemListByTypes() {
+            var lookUpItemRt = new GetLookUpItemListByTypesRt();
+            lookUpItemRt.pRecTypes = string.Format("|{0}|{1}|", LookupType.ACCTYPE_SPEC_APPROVAL_TYPE, LookupType.ACCTYPE_SPEC_APPROVAL_DN_TYPE);
+            var lookUpItemRp = __repository.GetLookUpItemListByTypes(lookUpItemRt);
+            if (lookUpItemRp.wResult != null) {
+                if (IswAccountTypeUpLevel) {
+                    SpecApprovalTypeLst = lookUpItemRp.wResult[LookupType.ACCTYPE_SPEC_APPROVAL_TYPE];
+                } else {
+                    SpecApprovalTypeLst = lookUpItemRp.wResult[LookupType.ACCTYPE_SPEC_APPROVAL_DN_TYPE];
+                }
+            }
+        }
+        private void GetMemberDateNewYearMth() {
+            string wCurYearMth = DateTime.UtcNow.AddHours(8).ToString("yyyyMM");
+            if (string.Compare(UcDateVM1.wYearMth, wCurYearMth) < 0 || string.Compare(UcDateVM2.wYearMth, wCurYearMth) < 0) {
+                ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr7);
+            } else {
+                // UcDateVM2.wYearMth = int.Parse(UcDateVM1.wYearMth.Substring(0, 4)) - DateTime.UtcNow.Year;
+            }
+
+        }
         public override bool Before_SaveCommand() {
+            AgentDtlResult.wAccountType = wAccountType_New;
+
             if (AgentDtlResult == null) {
                 return false;
             }
@@ -167,6 +486,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             if (AgentInfo_UpLvl.wIsShareAgent == "Y") {
                 if (sNew != "S") {
                     ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr1);
+
                     return false;
                 }
             } else if (AgentInfo_UpLvl.wIsShareAgentLvl == "Y" || AgentInfo_UpLvl.wAgentTypeLvl == "AGENT") {
@@ -256,6 +576,112 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + ex.Message);
             } finally {
                 IsBusy = false;
+            }
+        }
+
+        private void OnImportCommand() {
+            OpenFileDialog openFileDialog1 = new OpenFileDialog();
+            openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
+            DialogResult result = openFileDialog1.ShowDialog(); // Show the dialog.
+            bool IsVaild = true;
+            if (result == DialogResult.OK) {
+                string file = openFileDialog1.FileName;
+                try {
+                    IsBusy = true;
+                    string strConn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + file + "; Extended Properties=\"Excel 12.0;HDR=YES;IMEX=0\"";
+                    OleDbConnection conn = new OleDbConnection(strConn);
+                    conn.Open();
+                    string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
+                    OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
+
+                    OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
+
+                    conn.Close();
+
+                    if (IsVaild) {
+                        // Import(ImportLst);
+                    }
+
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
+                }
+            }
+        }
+        //private async void Import(List<BlackListImportDataModel> pList) {
+        //    List<GetBlackListImportResult> _dtlRst = new List<GetBlackListImportResult>();
+        //    try {
+        //        SetBaseRp _rp = await _repository.SetBlackListImport(pList);
+        //        if (_rp.msg == "OK") {
+        //            LoadData();
+        //        } else {
+        //            ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+        //        }
+        //    } catch (Exception _ex) {
+
+        //        ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+        //    }
+
+
+        //}
+        private void OnExcelReport() {
+            string strExtend = string.Empty;
+
+            strExtend = string.Format("pReport={0}", "EXAGENTACCOUNTTYPEIMPORTDTL_Template");
+
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+            IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await __repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await __repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+
+        private void _UcDateVM1_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (AgentDtlResult != null && AgentAccTypeInfo.wLevelDate != null) {
+                switch (e.PropertyName) {
+                    case "wYear":
+                    case "wMonth":
+                        GetMemberDateNewYearMth();
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        private void _UcDateVM2_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (AgentDtlResult != null && AgentAccTypeInfo.wMemberDate != null) {
+                switch (e.PropertyName) {
+                    case "wYear":
+                    case "wMonth":
+                        GetMemberDateNewYearMth();
+                        break;
+                    default:
+                        break;
+                }
             }
         }
 

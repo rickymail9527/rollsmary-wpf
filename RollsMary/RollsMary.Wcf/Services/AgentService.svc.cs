@@ -4491,5 +4491,21 @@ namespace RollsMary.Wcf.Services {
             return _rp;
 
         }
+
+        public GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt) {
+            GetLookUpItemListByTypesRp _rp = new GetLookUpItemListByTypesRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wResult = _info.GetLookUpItemListByTypes(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wResult.Sum(r => r.Value.Count);
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
     }
 }

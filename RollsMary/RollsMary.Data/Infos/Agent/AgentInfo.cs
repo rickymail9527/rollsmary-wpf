@@ -5358,5 +5358,20 @@ namespace RollsMary.Data.Infos.Agent {
             }
             return _accAppFormVisibility;
         }
+
+        public Dictionary<string, List<GetLookUpItemListByTypesResult>> GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt, ref string pMsg) {
+            Dictionary<string, List<GetLookUpItemListByTypesResult>> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetLookUpItemListByTypes(pRt.pRecTypes).GroupBy(r => r.RecType).ToDictionary(r => r.Key, r => r.ToList());
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

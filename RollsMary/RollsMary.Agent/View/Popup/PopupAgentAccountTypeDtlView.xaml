@@ -22,33 +22,89 @@
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
-        <AdornerDecorator>
-            <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal">
+                <!--<AdornerDecorator>
+            <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">-->
                 <StackPanel>
-                    <!--<Border Margin="0,0,0,5" Style="{StaticResource BorderStyle_Header}">
-                        <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtBasicInfo}" />
-                    </Border>-->
+
                     <StackPanel Margin="0,20,0,0" Orientation="Horizontal">
                         <uc:UcAgentView DataContext="{Binding UcAgentCodeVM}" IsEnabled="False" />
                     </StackPanel>
-
-                    <StackPanel Margin="0,20,0,0"  Orientation="Horizontal">
+                    <StackPanel  Margin="0,20,0,0"  Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAccountType}" />
                         <ComboBox
-                                            x:Name="cbAgentType"
-                                            MinWidth="120"
-                                            DisplayMemberPath="Title"
-                                            ItemsSource="{Binding AgentAccountTypeLst}"
-                                            SelectedValue="{Binding Path=AgentDtlResult.wAccountType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
-                                            SelectedValuePath="Key" />
+                                                x:Name="cbAgentType"
+                                                MinWidth="120"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{Binding AgentAccountTypeLst}"
+                                                SelectedValue="{Binding Path=wAccountType_New, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
+                                                SelectedValuePath="Key" />
+
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSpecApprovalType}" />
+                        <ComboBox
+                                                x:Name="cbSpecApprovalType"
+                                                MinWidth="120"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{Binding SpecApprovalTypeLst}"
+                                                SelectedValue="{Binding Path=SpecApprovalType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
+                                                SelectedValuePath="Key" />
+                    </StackPanel>
+
+                    <StackPanel  Margin="0,20,0,0"  Orientation="Horizontal"  Visibility="{Binding VisExtendDate, Converter={StaticResource BoolToVisibilityConverter}}">
+              
+                        <TextBlock  Margin="25,0,0,0" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtLevelDateExtend}" />
+                        <ComboBox
+                                                x:Name="cbLevelDateExtend"
+                                                MinWidth="100"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{Binding LevelDateExtendType}"
+                                                SelectedValue="{Binding Path=LevelDateNewYearMth, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"                           
+                                                IsEnabled="{Binding IsEnabledLevelDateNewYearMth}"
+                                                SelectedValuePath="Key"/>
+                        <StackPanel   Margin="5,2,0,0" Visibility="{Binding VisLevelDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <uc:UcDateView  DataContext="{Binding DataContext.UcDateVM1,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"/>
+                        </StackPanel>
+
+                        <TextBlock Margin="20,0,0,0"  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtMemberDateExtend}" />
+                        <ComboBox
+                                                x:Name="cbMemberDateExtend"
+                                                MinWidth="100"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{Binding MemberDateExtendType}"
+                                                SelectedValue="{Binding Path=MemberDateNewYearMth, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
+                                                SelectedValuePath="Key"/>
+                        <StackPanel  Margin="5,2,0,0" Visibility="{Binding VisMemberDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <uc:UcDateView DataContext="{Binding DataContext.UcDateVM2,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"  />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel  Margin="0,20,0,0"  Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource LabelStyle}"  Text="{x:Static lang:Lang.Remark}" />
+                        <TextBox MaxLength="500" Style="{StaticResource TextBoxStyle}" MinWidth="290" Text="{Binding EditRemark, Mode=TwoWay}" />
+                    </StackPanel>
+                    <StackPanel  Margin="25,20,0,20">
+                        <StackPanel   Orientation="Horizontal" Visibility="{Binding VisAgentAccountTypeInfo_Org, Converter={StaticResource BoolToVisibilityConverter}}">
+                             <TextBlock Style="{StaticResource LabelStyle}"  Text="{Binding AgentAccountTypeInfo_Org}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}"  Text="{Binding AgentAccountTypeDateInfo_Org}" />
+                        </StackPanel>
                     </StackPanel>
                     
-                    <StackPanel  Margin="0,20,0,20" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="備註" />
-                        <TextBox MaxLength="500" Style="{StaticResource TextBoxStyle}" MinWidth="500" Text="{Binding EditRemark, Mode=TwoWay}" />
-                    </StackPanel>
                 </StackPanel>
             </StackPanel>
-        </AdornerDecorator>
+            <StackPanel  Margin="50,20,0,0" Orientation="Vertical">
+                <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,0" Height="130">
+                    <StackPanel Margin="20">
+                        <TextBlock Text="{x:Static lang:Lang.txtAction}" FontSize="18"/>
+                        <Button Command="{Binding ImportCommand}" Content="{x:Static lang:Lang.txtImportData}" Padding="5" Margin="0,0,0,0" MinWidth="80" />
+                        <Button Command="{Binding ExportSampleCommand}" Content="{x:Static lang:Lang.txtExportSample}" Padding="5" Margin="0,2,0,0" MinWidth="80" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            <!--</StackPanel>-->
+            <!--</AdornerDecorator>-->
+        </StackPanel>
     </DockPanel>
 </local:BaseCore>
