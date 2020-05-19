@@ -115,7 +115,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
                                 UpdBy = r.TelUpdBy ?? 0,
                                 UpdByName = r.TelUpdByCName,
                                 UpdDt = r.TelUpdDt
-                            }).ToList() : null
+                            }).OrderBy(r => r.Seq).ToList() : null
                         }).ToList();
                         rp.RecordCount = rp.Result.Count();
                     }

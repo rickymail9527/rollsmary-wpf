@@ -34,5 +34,7 @@ BEGIN
 		AND
 			amt.RecStatus = 'A'
 		WHERE amc.RefRID = @pRefRID AND amc.RecStatus = 'A'
+		ORDER BY
+			amc.RowID, amt.Seq, amt.RowID
 END
 GO
