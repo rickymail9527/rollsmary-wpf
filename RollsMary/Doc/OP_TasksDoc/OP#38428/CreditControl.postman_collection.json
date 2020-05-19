@@ -458,64 +458,6 @@
 				}
 			},
 			"response": []
-		},
-		{
-			"name": "GetEAgentMDTelList",
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"name": "Content-Type",
-						"type": "text",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n\t\"refRID\" : 99000000010005,\n\t\"recType\": \"COMP\",\n\t\"userID\" : \"1000000262\"\n}"
-				},
-				"url": {
-					"raw": "{{DOMAIN_URL}}/ApiAgentMD/V1/GetEAgentMDTelList",
-					"host": [
-						"{{DOMAIN_URL}}"
-					],
-					"path": [
-						"ApiAgentMD",
-						"V1",
-						"GetEAgentMDTelList"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "SetEAgentMDTel",
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n\t\"agentCodeIn\" : \"1000010098\",\r\n\t\"updBy\" : \"1000000262\",\r\n\t\"eAgentMDTelList\":[\r\n\t\t{\r\n\t\t\t\"rowID\" : 0,\r\n\t\t\t\"refRID\" : 99000000010005,\r\n\t\t\t\"recType\": \"COMP\",\r\n\t\t\t\"countryCode\" : \"RUS\",\r\n\t\t\t\"tel\" : \"10000022223\",\r\n\t\t\t\"seq\": 1,\r\n            \"relation\": \"parent\",\r\n\t\t\t\"recordStatus\" : \"INSERT\"\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"rowID\" : 0,\r\n\t\t\t\"refRID\" : 99000000010005,\r\n\t\t\t\"recType\": \"COMP\",\r\n\t\t\t\"countryCode\" : \"RUS\",\r\n\t\t\t\"tel\" : \"9876\",\r\n\t\t\t\"seq\": 2,\r\n            \"relation\": \"son\",\r\n\t\t\t\"recordStatus\" : \"INSERT\"\r\n\t\t}\t\r\n\t]\r\n}"
-				},
-				"url": {
-					"raw": "{{DOMAIN_URL}}/ApiAgentMD/V1/SetEAgentMDTel",
-					"host": [
-						"{{DOMAIN_URL}}"
-					],
-					"path": [
-						"ApiAgentMD",
-						"V1",
-						"SetEAgentMDTel"
-					]
-				}
-			},
-			"response": []
 		}
 	],
 	"protocolProfileBehavior": {}
