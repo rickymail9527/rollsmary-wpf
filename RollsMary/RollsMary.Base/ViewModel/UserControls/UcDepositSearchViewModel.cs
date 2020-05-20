@@ -130,8 +130,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public string PJHold {
             get {
-                if (string.IsNullOrEmpty(_PJHold)) return "N";
-                return _PJHold;
+                if (!string.IsNullOrEmpty(_PJHold) && wSearchType.Equals(DepCondSearchType.H.ToString())) {
+                    return _PJHold;
+                } else {
+                    return "N";
+                }
             }
             set {
                 Set(() => PJHold, ref _PJHold, value);
@@ -143,8 +146,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public string StoreHoldM {
             get {
-                if (string.IsNullOrEmpty(_StoreHoldM)) return "N";
-                return _StoreHoldM;
+                if (!string.IsNullOrEmpty(_StoreHoldM) && wSearchType.Equals(DepCondSearchType.H.ToString())) {
+                    return _StoreHoldM;
+                } else {
+                    return "N";
+                }
             }
             set {
                 Set(() => StoreHoldM, ref _StoreHoldM, value);

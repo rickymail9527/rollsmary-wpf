@@ -9,6 +9,8 @@ CREATE PROCEDURE  [spq].[GetRptChipCapitalTranByType]
 		exec [spq].[GetRptChipCapitalTranByType] '', 'CS', 'M', '', '02/01/2013', '10/21/2013', 10, '', '', 'O', 'CH',0,'macau', 'mac01','N','','N','N','N'
 		exec [spq].[GetRptChipCapitalTranByType] '', 'CA', 'TB', '', '02/01/2013', '10/23/2016', 10, '','', '', 'O', 'CH',0,'macau', 'mac01','N','','N','N','N'
 	    --2020-05-12 OP#38288 [Cage] 存碼報表增加篩選選項
+		--2020-05-13_11:13:02 加上UAT &  Live差異，未Sync回Local的部分(Original UAT Updated by ACS\carey.chan 2020-04-06 16:08)
+		--2020-05-20 17:07 OP#38288 Fix 搜尋類型選擇凍結存款單（@pType='H'）時增加篩選選項，類型類型也過濾問題
 	*/
 	@pAgentCodeIn AS VARCHAR(14) = NULL,
 	@pTranType AS VARCHAR(2),
@@ -68,9 +70,6 @@ BEGIN
 									@pUseArch = @sUseArchChipTran OUTPUT;	--varchar(1)
 
 	SET @pDepositor = ISNULL(@pDepositor, '');
-
-	--2020-05-13_11:13:02 加上UAT &  Live差異，未Sync回Local的部分(Original UAT Updated by ACS\carey.chan 2020-04-06 16:08)
-
 	SET @pIsSysTran = 'Y';--CASE WHEN ISNULL(@pIsSysTran, 'N') = '' THEN 'Y' ELSE ISNULL(@pIsSysTran, 'N') END 
 	/*For DBML*/
 /*
@@ -500,7 +499,8 @@ SELECT TOP 1
 		            a.wAgentCodeIn IS NOT NULL --and (a.wStatus='A' OR @pIncludeInactiveAccount='Y')
 				AND
 					(@pDept = '' OR @pDept = u.wDept)
-                AND (
+                AND ( 
+				         @pType <> 'H' OR --2020-05-20 17:07 OP#38288 Fix 搜尋類型選擇凍結存款單（@pType='H'）時增加篩選選項，類型類型也過濾問題
 						(@pShowPJHold = 'Y' AND ct.wMIType ='PJ_HOLD' )
 						OR
 						(@pShowStoreHoldM = 'Y' AND ct.wMIType ='STORE_HOLD')
@@ -518,7 +518,6 @@ SELECT TOP 1
 	IF OBJECT_ID('tempdb..#exLineGrpCompList') IS NOT NULL 
 		DROP TABLE #exLineGrpCompList		
 END
-
 
 
 

@@ -20,6 +20,7 @@ CREATE PROCEDURE [spq].[GetRptChipTranSum]
 		2020-05-13 10:00 OP#38394,HIDE前外團櫃數報表記錄
 		2020-05-13 10:06 OP#38288 [Cage] 存碼報表增加篩選選項
 		2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
+		2020-05-20 16:58 OP#38288 Fix 搜尋類型選擇凍結存款單（@pIBType='H'）時增加篩選選項，營運卡也過濾問題
 	*/
 	@pCompNo				AS INT,
 	@pCageCodeIn			AS VARCHAR(14),
@@ -979,6 +980,7 @@ BEGIN
 				AND	ct.wType = @pIBType
 				AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 			    AND (
+						@pIBType <> 'H' OR     --2020-05-20 16:58 OP#38288 Fix 搜尋類型選擇凍結存款單（@pIBType='H'）時增加篩選選項，營運卡也過濾問題
 						(@pShowPJHold = 'Y' AND ct.wMIType = 'PJ_HOLD' )
 						OR
 						(@pShowStoreHoldM = 'Y' AND ct.wMIType = 'STORE_HOLD')

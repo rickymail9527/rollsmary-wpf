@@ -292,7 +292,7 @@ namespace RollsMary.Data.Infos {
 
         //GetRptChipTranSumResult
         public List<GetRptChipTranSumResult> GetRptChipTranSum(int pCompNo, string pCageCodeIn, string pAgentCodeIn, DateTime? pTDate, string pIBType, string pLineGrp, string pDayIssueInterest,
-                                string pIsInternal, string pSubAgentChecked, string pHaveInterestAcctOnly, int? pCustomerRid, string pLocation, string pLocationGrp, char? pIsShowComp_F, string pIncludeInactiveAccount = "Y", string pShowPJHold = "Y", string pShowStoreHoldM = "Y") {
+                                string pIsInternal, string pSubAgentChecked, string pHaveInterestAcctOnly, int? pCustomerRid, string pLocation, string pLocationGrp, char? pIsShowComp_F, string pIncludeInactiveAccount = "Y", string pShowPJHold = "N", string pShowStoreHoldM = "N") {
             try {
                 List<GetRptChipTranSumResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {

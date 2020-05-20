@@ -13,6 +13,7 @@ CREATE PROCEDURE [spq].[GetRptChipTranDtl]
 	--2020-05-12 OP#38288 [Cage] 存碼報表增加篩選選項
 	--2020-05-12 14:42 OP#38394,HIDE前外團櫃數報表記錄
 	--2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
+	--2020-05-20 17:03 OP#38288 Fix 搜尋類型選擇凍結存款單（@pIBType='H'）時增加篩選選項，類型類型也過濾問題
 	@pCompNo		AS INT,
 	@pAgentCodeIn 	AS VARCHAR(14),
 	@pFDate			AS DATETIME,
@@ -302,6 +303,7 @@ BEGIN
 					AND (@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran)
 					AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 					AND (
+					     @pIBType <> 'H' OR --2020-05-20 17:03 OP#38288 Fix 搜尋類型選擇凍結存款單（@pIBType='H'）時增加篩選選項，類型類型也過濾問題
 						(@pShowPJHold = 'Y' AND ct.wMIType ='PJ_HOLD' )
 						OR
 						(@pShowStoreHoldM = 'Y' AND ct.wMIType ='STORE_HOLD')
@@ -406,6 +408,10 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sCompanyLineGrp') IS NOT NULL
 	    DROP TABLE #sCompanyLineGrp;
 END
+
+
+
+
 
 
 
