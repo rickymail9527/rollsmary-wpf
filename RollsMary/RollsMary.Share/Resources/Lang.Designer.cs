@@ -862,6 +862,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to QRCODE.
+        /// </summary>
+        public static string action_QRCODE_type {
+            get {
+                return ResourceManager.GetString("action_QRCODE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 重新取匙.
         /// </summary>
         public static string Action_ReCollectKey {
@@ -52075,6 +52084,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口即時服務.
+        /// </summary>
+        public static string txtQRCode_Apps {
+            get {
+                return ResourceManager.GetString("txtQRCode_Apps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶主名.
         /// </summary>
         public static string txtQRCode_Apps_CName {
@@ -52120,7 +52138,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 繼續操作.
+        ///   Looks up a localized string similar to 繼續操作 - 跳到票單管理.
         /// </summary>
         public static string txtQRCode_Submit {
             get {
@@ -77843,6 +77861,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOPROLLINGEXCHANGEDTL_Core {
             get {
                 return ResourceManager.GetString("typePOPROLLINGEXCHANGEDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 資金處理.
+        /// </summary>
+        public static string typePOPROLLINGFUNDPROCESSING_Core {
+            get {
+                return ResourceManager.GetString("typePOPROLLINGFUNDPROCESSING_Core", resourceCulture);
             }
         }
         

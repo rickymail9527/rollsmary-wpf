@@ -220,5 +220,16 @@ namespace RollsMary.Data.Properties {
                 return ((string)(this["RollsMaryConnectionString1"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=ACS-SQL17-Svr01;Initial Catalog=Rollsmary;Persist Security Info=True;" +
+            "User ID=RollsmaryUser;Password=1qaz@WSX")]
+        public string RollsmaryConnectionString2 {
+            get {
+                return ((string)(this["RollsmaryConnectionString2"]));
+            }
+        }
     }
 }
