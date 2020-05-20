@@ -1267,8 +1267,8 @@ namespace RollsMary.Rolling.ViewModel {
                     bAgentCodeIn = pitReqData.AgentCodeIn,
                     pDisplayType = FinancialDisplayType.REQUEST,
                     RequestDtl = new RequestModel() {
-                        TranType = pitReqData.TranType,
-                        CashFlow = pitReqData.RollType,
+                        TranType = pitReqData.TranType == "RETURN" ? "DEPOSIT" : pitReqData.TranType,
+                        CashFlow = "CHIPB",
                         Action = "",
                         ToAgentCodeIn = pitReqData.AgentCodeIn,
                         CurrCode = pitReqData.CurrCode,
