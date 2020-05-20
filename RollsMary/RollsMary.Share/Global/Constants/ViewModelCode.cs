@@ -291,7 +291,8 @@
         public const string INACTIVEAGENTDTL = "INACTIVEAGENTWHITELISTDTL";
         public const string EDITABLELOOKUPITEM = "EDITABLELOOKUPITEM";
 
-
+        public const string SUNERP_PREFERENCESETTING = "SUNERP_PREFERENCESETTING";        
+        public const string SUNERP_PREFERENCECHANGELOG = "SUNERP_PREFERENCECHANGELOG";
         //User Control
         public const string USRDTL = "USRDTL";
 
@@ -1080,6 +1081,7 @@
         public const string UCMDCHARTDINING = "UCMDCHARTDINING";
         public const string UCMDCHARTRETURNMCOMM = "UCMDCHARTRETURNMCOMM";
         public const string UCMDCHARTAPPOINTDINNER = "UCMDCHARTAPPOINTDINNER";
+        public const string SUNERP_MDAGENTTYPEAPPROVE = "SUNERP_MDAGENTTYPEAPPROVE";
 
         //客戶組別分析
         public const string TEAMANALYSIS = "TEAMANALYSIS";
@@ -1139,6 +1141,7 @@
         public const string MDPERIODFOLLOW = "MDPERIODFOLLOW";
         public const string POPUPMDAGENTCOMPINFO = "POPUPMDAGENTCOMPINFO";
         public const string POPUPMDAGENTOTHERINFO = "POPUPMDAGENTOTHERINFO";
+        public const string SUNERP_PREFERENCEPROFILE = "SUNERP_PREFERENCEPROFILE";
 
 
         //VIP

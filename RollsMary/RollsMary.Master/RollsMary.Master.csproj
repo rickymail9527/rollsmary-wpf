@@ -132,6 +132,7 @@
     </Compile>
     <Compile Include="Service\IMasterRepository.cs" />
     <Compile Include="Service\MasterRepository.cs" />
+    <Compile Include="ViewModel\PreferenceSettingViewModel.cs" />
     <Compile Include="ViewModel\EditableLookUpItemLstCefViewModel.cs" />
     <Compile Include="ViewModel\EditableLookUpItemDtlViewModel.cs" />
     <Compile Include="ViewModel\EditableLookUpItemLstViewModel.cs" />
@@ -236,6 +237,9 @@
     </Compile>
     <Compile Include="View\AgentCategoryDtlView.xaml.cs">
       <DependentUpon>AgentCategoryDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PreferenceSettingView.xaml.cs">
+      <DependentUpon>PreferenceSettingView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\EditableLookUpItemLstCefView.xaml.cs">
       <DependentUpon>EditableLookUpItemLstCefView.xaml</DependentUpon>
@@ -421,6 +425,10 @@
     <Page Include="View\AgentCategoryDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PreferenceSettingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\EditableLookUpItemLstCefView.xaml">
       <SubType>Designer</SubType>

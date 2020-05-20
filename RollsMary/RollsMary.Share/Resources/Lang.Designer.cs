@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -82329,6 +82329,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口AP判斷.
+        /// </summary>
+        public static string typeSUNERP_MDAGENTTYPEAPPROVE_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_MDAGENTTYPEAPPROVE_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 其他部門接觸.
         /// </summary>
         public static string typeSUNERP_OTHERCONTACT_Core {
@@ -82343,6 +82352,51 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_PIT_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_PIT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 喜好更改內容.
+        /// </summary>
+        public static string typeSUNERP_PREFERENCECHANGELOG_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PREFERENCECHANGELOG_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 喜好調查表V2.
+        /// </summary>
+        public static string typeSUNERP_PREFERENCEPROFILE_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PREFERENCEPROFILE_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 喜好場景.
+        /// </summary>
+        public static string typeSUNERP_PREFERENCESCENE_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PREFERENCESCENE_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 喜好場景設定.
+        /// </summary>
+        public static string typeSUNERP_PREFERENCESCENEDTL_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PREFERENCESCENEDTL_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 喜好設定.
+        /// </summary>
+        public static string typeSUNERP_PREFERENCESETTING_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PREFERENCESETTING_CORE", resourceCulture);
             }
         }
         
