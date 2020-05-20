@@ -55,8 +55,7 @@ BEGIN
     SET @sBeginTranCount = @@trancount;
     SELECT @pErrCode = 0,
            @pErrMsg  = '';
-		   
-		   
+
 
     INSERT INTO @vDataSet_SetPokerBetLimitSet
     (
@@ -141,7 +140,7 @@ BEGIN
                 )          
                 
              SELECT @sRowID,                     
-                    CompNo,
+                    CASE WHEN ISNULL(CompNo,0)=0 THEN mc.wCompNo ELSE  [@vDataSet_SetPokerBetLimitSet].CompNo END,
                     CageCodeIn,
                     CurrCode,
                     BigBlind,
@@ -153,7 +152,8 @@ BEGIN
                     UpdDT,
                     CrtBy,
                     CrtTimestamp               
-                FROM @vDataSet_SetPokerBetLimitSet
+                FROM @vDataSet_SetPokerBetLimitSet 
+				INNER JOIN Rollsmary.dbo.mCage mc ON mc.wCageCodeIn=[@vDataSet_SetPokerBetLimitSet].CageCodeIn
                 WHERE RowNum = @sLoopStart;
 
                 UPDATE @vDataSet_SetPokerBetLimitSet

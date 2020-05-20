@@ -8,7 +8,7 @@ CREATE TABLE [dbo].[PitTranFoodOrderDtl]
 [Remark] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranFoodOrderDtl_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -84,5 +84,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranFoodOrderDtl] ADD CONSTRAINT [PK_PitTranFoodOrderDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranFoodOrderDtl] ADD CONSTRAINT [PK_PitTranFoodOrderDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO

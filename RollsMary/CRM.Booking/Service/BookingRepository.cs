@@ -1,8 +1,8 @@
-﻿using System;
-using CRM.Booking.BookingService;
+﻿using CRM.Booking.BookingService;
 using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using System;
 
 namespace CRM.Booking.Service {
     internal class BookingRepository : IBookingRepository {
@@ -783,6 +783,10 @@ namespace CRM.Booking.Service {
 
         public SetCashTransferRefundExchangeRp SetCashTransferRefundExchange(SetCashTransferRefundExchangeRt pRt) {
             return this.Invoke(_client => _client.SetCashTransferRefundExchange(pRt));
+        }
+
+        public SetProcessCashTransferRefundRp SetProcessCashTransferRefund(SetProcessCashTransferRefundRt pRt) {
+            return this.Invoke(_client => _client.SetProcessCashTransferRefund(pRt));
         }
 
         #endregion

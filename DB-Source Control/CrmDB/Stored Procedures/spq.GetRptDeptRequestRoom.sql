@@ -61,7 +61,8 @@ BEGIN
     SET @pLangCd = ISNULL(NULLIF(@pLangCd, ''), 'zh-TW');
 
     DECLARE @pDeptCd            VARCHAR(30),
-            @pAgentCodeIn       VARCHAR(14),
+            @pAgentCodeIn       NVARCHAR(50),
+            @pEventType         VARCHAR(30),
             @pEventRid          BIGINT,
             @pRequestNo         VARCHAR(30),
             @pRequestStatus     VARCHAR(30),
@@ -72,19 +73,25 @@ BEGIN
             @pHotelRoomRid      BIGINT,
             @pFollowDeptCd      VARCHAR(30),
             @pFollowStaffRid    BIGINT,
-            @pApplyStaffRid     BIGINT,
+            @pApplyStaffRid      BIGINT,
             @pDeptStatus        VARCHAR(20),
             @pHotelRefNo        VARCHAR(30),
-            @pDeptReqRoomRid    BIGINT,
+            @pImportantLevel    INT,
             @pIsNewOnly         CHAR(1),
             @pIsHightlyAgent    CHAR(1),
             @pIsUnFollowed      CHAR(1),
             @pIsUnCompleted     CHAR(1),
-            @pIsUnGetKey        CHAR(1),
-            @pImportantLevel    INT;
+            @pIsPending         CHAR(1),
+            @pIsTUnFollowed     CHAR(1),
+            @pIsTUnCompleted    CHAR(1),
+            @pIsTPending        CHAR(1),
+            @pIsPUnFollowed     CHAR(1),
+            @pIsPUnCompleted    CHAR(1),
+            @pIsPPending        CHAR(1);
 
     SELECT  @pDeptCd            = T.tmp.value('@pDeptCd',             'VARCHAR(30)'),
-            @pAgentCodeIn       = T.tmp.value('@pAgentCodeIn',        'VARCHAR(14)'),
+            @pAgentCodeIn       = T.tmp.value('@pAgentCodeIn',        'NVARCHAR(50)'),
+            @pEventType         = T.tmp.value('@pEventType',          'VARCHAR(30)'),
             @pEventRid          = T.tmp.value('@pEventRid',           'BIGINT'),
             @pRequestNo         = T.tmp.value('@pRequestNo',          'VARCHAR(30)'),
             @pRequestStatus     = T.tmp.value('@pRequestStatus',      'VARCHAR(30)'),
@@ -98,17 +105,23 @@ BEGIN
             @pApplyStaffRid     = T.tmp.value('@pApplyStaffRid',      'BIGINT'),
             @pDeptStatus        = T.tmp.value('@pDeptStatus',         'VARCHAR(20)'),
             @pHotelRefNo        = T.tmp.value('@pHotelRefNo',         'VARCHAR(30)'),
-            @pDeptReqRoomRid    = T.tmp.value('@pDeptReqRoomRid',     'BIGINT'),
             @pImportantLevel    = T.tmp.value('@pImportantLevel',     'INT'),
             @pIsNewOnly         = T.tmp.value('@pIsNewOnly',          'CHAR(1)'),
             @pIsHightlyAgent    = T.tmp.value('@pIsHightlyAgent',     'CHAR(1)'),
             @pIsUnFollowed      = T.tmp.value('@pIsUnFollowed',       'CHAR(1)'),
             @pIsUnCompleted     = T.tmp.value('@pIsUnCompleted',      'CHAR(1)'),
-            @pIsUnGetKey        = T.tmp.value('@pIsUnGetKey',         'CHAR(1)')
+            @pIsPending         = T.tmp.value('@pIsPending',          'CHAR(1)'),
+            @pIsTUnFollowed     = T.tmp.value('@pIsTUnFollowed',      'CHAR(1)'),
+            @pIsTUnCompleted    = T.tmp.value('@pIsTUnCompleted',     'CHAR(1)'),
+            @pIsTPending        = T.tmp.value('@pIsTPending',         'CHAR(1)'),
+            @pIsPUnFollowed     = T.tmp.value('@pIsPUnFollowed',      'CHAR(1)'),
+            @pIsPUnCompleted    = T.tmp.value('@pIsPUnCompleted',     'CHAR(1)'),
+            @pIsPPending        = T.tmp.value('@pIsPPending',         'CHAR(1)')
     FROM @pXMLFilter.nodes('Filter') T(tmp);
-        
+
     SET @pDeptCd            = NULLIF(@pDeptCd, '');
     SET @pAgentCodeIn       = NULLIF(@pAgentCodeIn, '');
+    SET @pEventType         = NULLIF(@pEventType, '');
     SET @pEventRid          = NULLIF(@pEventRid, 0);
     SET @pRequestNo         = NULLIF(@pRequestNo,'');
     SET @pRequestStatus     = NULLIF(@pRequestStatus, '');
@@ -120,14 +133,19 @@ BEGIN
     SET @pApplyStaffRid     = NULLIF(@pApplyStaffRid, 0);
     SET @pDeptStatus        = NULLIF(@pDeptStatus, '');
     SET @pHotelRefNo        = NULLIF(@pHotelRefNo, '');
-    SET @pDeptReqRoomRid    = NULLIF(@pDeptReqRoomRid, 0);
-    SET @pImportantLevel    = IIF(@pImportantLevel <= 0, NULL, @pImportantLevel);
+    SET @pImportantLevel    = NULLIF(@pImportantLevel, 0);
     SET @pIsNewOnly         = IIF(@pIsNewOnly NOT IN ('Y', 'N'), NULL, @pIsNewOnly);
     SET @pIsHightlyAgent    = IIF(@pIsHightlyAgent NOT IN ('Y', 'N'), NULL, @pIsHightlyAgent);
-    SET @pIsUnFollowed      = IIF(@pIsUnFollowed = 'Y', 'Y', NULL);
-    SET @pIsUnCompleted     = IIF(@pIsUnCompleted = 'Y', 'Y', NULL);
-    SET @pIsUnGetKey        = IIF(@pIsUnGetKey = 'Y', 'Y', NULL);
-    
+    SET @pIsUnFollowed      = IIF(@pIsUnFollowed   = 'Y', 'Y', NULL);
+    SET @pIsUnCompleted     = IIF(@pIsUnCompleted  = 'Y', 'Y', NULL);
+    SET @pIsPending         = IIF(@pIsPending      = 'Y', 'Y', NULL);
+    SET @pIsTUnFollowed     = IIF(@pIsTUnFollowed  = 'Y', 'Y', NULL);
+    SET @pIsTUnCompleted    = IIF(@pIsTUnCompleted = 'Y', 'Y', NULL);
+    SET @pIsTPending        = IIF(@pIsTPending     = 'Y', 'Y', NULL);
+    SET @pIsPUnFollowed     = IIF(@pIsPUnFollowed  = 'Y', 'Y', NULL);
+    SET @pIsPUnCompleted    = IIF(@pIsPUnCompleted = 'Y', 'Y', NULL);
+    SET @pIsPPending        = IIF(@pIsPPending     = 'Y', 'Y', NULL);
+
     -- 預訂部門
     -----------------------------------------------------------------------------------
     DECLARE @vDept TABLE( wCode VARCHAR(30) PRIMARY KEY, wName NVARCHAR(50) );
@@ -137,7 +155,7 @@ BEGIN
     WHERE wType = 'DEPTREQROOM_DEPARMENT' 
         AND wLangCd = @pLangCd
         AND wCanSelect = 'Y';
-    
+
     -- 需求狀態對照表
     -----------------------------------------------------------------------------------
     DECLARE @vStatusMap AS TABLE(
@@ -174,16 +192,17 @@ BEGIN
     INSERT INTO #vDeptReqRoom( RowID, wAgentCodeIn, wAccountType )
     SELECT req.RowID, req.wAgentCodeIn, ISNULL(ma.wAccountType, '')
     FROM dbo.eDeptReqRoom AS req WITH(NOLOCK)
+    INNER JOIN RollsMary.dbo.mAgent AS ma WITH(NOLOCK) ON ma.wAgentCodeIn  = req.wAgentCodeIn
     LEFT JOIN dbo.eDeptRespRoom AS rep WITH(NOLOCK) ON rep.wDeptReqRoomRid = req.RowID AND rep.wStatus = 'A'
     LEFT JOIN dbo.eBooking AS eb WITH(NOLOCK) ON eb.RowID = rep.wBookingRid
     LEFT JOIN dbo.mHotel AS hr WITH(NOLOCK) ON hr.RowID = rep.wHotelRid
-    LEFT JOIN RollsMary.dbo.mAgent AS ma WITH(NOLOCK) ON ma.wAgentCodeIn  = req.wAgentCodeIn
+    LEFT JOIN dbo.mEvent me WITH(NOLOCK) ON me.RowID = req.wEventRid AND me.wStatus = 'A'
     LEFT JOIN RollsMary.dbo.mAgentIdentity AS mi WITH(NOLOCK) ON mi.wAgentCodeIn = ma.wAgentCodeIn AND mi.wValue = 'Y' AND (mi.wType = 'STAR' OR mi.wType = 'HIGHLY_VALUED')
+    LEFT JOIN RollsMary.dbo.mUsr mu WITH(NOLOCK) ON mu.RowID = req.wApplyStaffRid
     WHERE req.wStatus = 'A'
         AND (@pAgentCodeIn IS NULL OR ma.wAgentCode = @pAgentCodeIn Or ma.wAgentCode_Old = @pAgentCodeIn Or ma.wAgentCode_Src = @pAgentCodeIn Or ma.wAgentCode_Display = @pAgentCodeIn)
-        AND ((@pDeptCd IS NULL AND (@pRequestNo IS NOT NULL OR @pDeptReqRoomRid IS NOT NULL)) OR @pDeptCd = req.wRequestDepartment) -- 部門為空時， 預訂編號不允許為空（精確單號查詢）
+        AND ((@pDeptCd IS NULL AND @pRequestNo IS NOT NULL ) OR @pDeptCd = req.wRequestDepartment) -- 部門為空時， 預訂編號不允許為空（精確單號查詢）
         AND (@pRequestNo IS NULL OR @pRequestNo = req.wRequestNo)
-        AND (@pDeptReqRoomRid IS NULL OR @pDeptReqRoomRid = req.RowID)
         AND (@pHotelRefNo IS NULL OR @pHotelRefNo = eb.wRefNo)
         AND (@pRequestStatus IS NULL OR @pRequestStatus = req.wReqStatus OR @pRequestStatus = rep.wRepStatus)
         AND (@pRegionCd IS NULL OR @pRegionCd = hr.wRegion)
@@ -195,16 +214,32 @@ BEGIN
         AND (@pDeptStatus IS NULL OR @pDeptStatus = rep.wDeptStatus)
         AND (@pIsNewOnly IS NULL OR @pIsNewOnly = req.wIsNewReqRoom)
         AND (@pIsHightlyAgent IS NULL OR (@pIsHightlyAgent = 'N' AND mi.RowID IS NULL) OR (@pIsHightlyAgent = 'Y' AND mi.RowID IS NOT NULL))
-        AND (@pIsUnFollowed IS NULL OR (@pIsUnFollowed = 'Y' AND rep.wDeptStatus = 'RA' AND rep.wRepStatus = 'P' AND req.wStaffFollowedRid <= 0))
-        AND (@pIsUnCompleted IS NULL OR (@pIsUnCompleted = 'Y' AND rep.wRepStatus = 'P' AND req.wStaffFollowedRid > 0))
-        AND (@pIsUnGetKey IS NULL OR (@pIsUnGetKey = 'Y' AND rep.wDeptStatus = 'CS_AH' AND rep.wRepStatus = 'C'))
-        AND ((@pEventRid IS NOT NULL AND @pEventRid = req.wEventRid) -- 如果Filter特別事件，就返回所有與此事件相關的訂單，不關注入住日期和退房日期
-          OR (@pEventRid IS NULL AND ((@pCheckInDate IS NULL AND @pCheckOutDate IS NULL)
-                                   OR (@pCheckInDate IS NOT NULL AND @pCheckOutDate IS NULL AND @pCheckInDate < rep.wEndDate)
-                                   OR (@pCheckInDate IS NULL AND @pCheckOutDate IS NOT NULL AND @pCheckOutDate >= rep.wStartDate)
-                                   OR (@pCheckInDate <= @pCheckOutDate AND NOT (@pCheckInDate >= rep.wEndDate OR @pCheckOutDate < rep.wStartDate))
-                                )
+        AND (@pIsUnFollowed IS NULL OR (req.wReqStatus = 'P' AND req.wStaffFollowedRid <= 0))
+        AND (@pIsUnCompleted IS NULL OR (req.wReqStatus = 'P' AND req.wStaffFollowedRid > 0))
+        AND (@pIsPending IS NULL OR (req.wReqStatus = 'P' AND rep.wDeptStatus IN ('CS_RU', 'CS_RC', 'CS_ST')))
+        AND (@pIsTUnFollowed IS NULL OR (req.wReqStatus = 'P' AND req.wStaffFollowedRid <= 0 AND LEFT(req.wRequestNo, 1) = 'T'))
+        AND (@pIsTUnCompleted IS NULL OR (req.wReqStatus = 'P' AND req.wStaffFollowedRid > 0 AND LEFT(req.wRequestNo, 1) = 'T'))
+        AND (@pIsTPending IS NULL OR (req.wReqStatus = 'P' AND rep.wDeptStatus IN ('CS_RU', 'CS_RC', 'CS_ST') AND LEFT(req.wRequestNo, 1) = 'T'))
+        AND (@pIsPUnFollowed IS NULL OR (req.wReqStatus = 'P' AND req.wStaffFollowedRid <= 0 AND LEFT(req.wRequestNo, 1) = 'P'))
+        AND (@pIsPUnCompleted IS NULL OR (req.wReqStatus = 'P' AND req.wStaffFollowedRid > 0 AND LEFT(req.wRequestNo, 1) = 'P'))
+        AND (@pIsPPending IS NULL OR (req.wReqStatus = 'P' AND rep.wDeptStatus IN ('CS_RU', 'CS_RC', 'CS_ST') AND LEFT(req.wRequestNo, 1) = 'P'))
+        --AND ((@pEventRid IS NOT NULL AND @pEventRid = req.wEventRid) -- 如果Filter特別事件，就返回所有與此事件相關的訂單，不關注入住日期和退房日期
+        --  OR (@pEventRid IS NULL AND ((@pCheckInDate IS NULL AND @pCheckOutDate IS NULL)
+        --                           OR (@pCheckInDate IS NOT NULL AND @pCheckOutDate IS NULL AND @pCheckInDate < rep.wEndDate)
+        --                           OR (@pCheckInDate IS NULL AND @pCheckOutDate IS NOT NULL AND @pCheckOutDate >= rep.wStartDate)
+        --                           OR (@pCheckInDate <= @pCheckOutDate AND NOT (@pCheckInDate >= rep.wEndDate OR @pCheckOutDate < rep.wStartDate))
+        --                        )
+        --    )
+        --)
+        AND ((@pEventType = 'PRIORITY' AND me.RowID = @pEventRid AND mu.wDept = 'HOUSEKEEPER' AND @sNow <= me.wEndDate AND (me.wBookingEndDate IS NULL OR req.wCrtDt < DATEADD(DAY, 1, me.wBookingEndDate))) -- 優先
+          OR (@pEventType = 'HOLIDAY' AND me.RowID = @pEventRid AND NOT (mu.wDept = 'HOUSEKEEPER' AND @sNow <= me.wEndDate AND (me.wBookingEndDate IS NULL OR req.wCrtDt < DATEADD(DAY, 1, me.wBookingEndDate)))) -- 節日
+          OR ((@pEventType IS NULL OR @pEventType = 'ALL' OR (@pEventType = 'NORMAL' AND req.wEventRid = 0)) -- 全部/一般
+            AND ((@pCheckInDate IS NULL AND @pCheckOutDate IS NULL)
+              OR (@pCheckInDate IS NOT NULL AND @pCheckOutDate IS NULL AND @pCheckInDate < rep.wEndDate)
+              OR (@pCheckInDate IS NULL AND @pCheckOutDate IS NOT NULL AND @pCheckOutDate >= rep.wStartDate)
+              OR (@pCheckInDate <= @pCheckOutDate AND NOT (@pCheckInDate >= rep.wEndDate OR @pCheckOutDate < rep.wStartDate))
             )
+          )
         )
     GROUP BY req.RowID, req.wAgentCodeIn, ma.wAccountType
     OPTION(RECOMPILE);
@@ -331,7 +366,7 @@ BEGIN
             GROUP BY req.wAgentCodeIn, ym.wYearMonth
             FOR XML RAW('Record'), ROOT('DataSet')
         );
-        
+
         -- 集團、場館轉碼
         EXEC util.GetRollingAndWinLoss @pXML = @vXML, @pResultXML = @vResultXML OUTPUT;
 
@@ -447,11 +482,11 @@ BEGIN
                 OR (rawl.wCount >= 1 AND (@sNow < resp.wStartDate OR @sNow >= resp.wEndDate)) -- 三個月只有一個月有轉碼且不是訂當天房間
             );
         ----------------------------------------------------------------------*/
-        
+
         -- New
         ----------------------------------------------------------------------
         EXEC util.CaculateAgentImportantLevel @pRollingXML = @vResultXML, @pResultXML = @vResultXML OUTPUT;
-    
+
         CREATE TABLE #vAgentImportant (
             wAgentCodeIn    VARCHAR(14) PRIMARY KEY,
             wImportantLevel INT
@@ -625,11 +660,11 @@ BEGIN
     --    wIsCredit       CHAR(1),
     --    wAgentIdentity  VARCHAR(20)
     --);
-        
+
     --SET @vAgentXML = ( SELECT wAgentCodeIn FROM #vResult GROUP BY wAgentCodeIn FOR XML RAW('Record'), ROOT('DataSet') );
 
     --INSERT INTO #vAgentIdentity EXEC RollsMary.spq.GetAgentIdentity @pXML = @vAgentXML;
-        
+
     --UPDATE r
     --SET wAgentIdentity = vat.wTitle
     --FROM #vResult r
@@ -653,7 +688,7 @@ BEGIN
            wForeground,
            wSeqNo
     FROM dbo.fnGetAgentAccountType(@pLangCd);
-        
+
     UPDATE r
     SET wAgentIdentity = vat.wTitle
     FROM #vResult r

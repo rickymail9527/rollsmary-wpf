@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[mTicketCollectionPoint]
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wAddress] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mTicketCollectionPoint] ADD CONSTRAINT [PK_mTicketCollectionPoint] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mTicketCollectionPoint] ADD CONSTRAINT [PK_mTicketCollectionPoint] PRIMARY KEY CLUSTERED  ([RowID])
 GO

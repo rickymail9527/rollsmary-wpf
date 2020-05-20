@@ -199,4 +199,31 @@
       <Column Name="ProgramName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptPitTranRequestApi" Method="GetRptPitTranRequestApi">
+    <Parameter Name="pStartDT" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDT" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pTranType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptPitTranRequestApiResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CrtTimeStamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AppointmentDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AuthAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AuthAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TranTypeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RoomCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CurrCodeTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Amt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RecStatusTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CancelReason" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="SyncDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

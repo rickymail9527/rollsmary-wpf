@@ -666,6 +666,19 @@ namespace RollsMary.Store.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetCapitalTran_FreezeSourceRp> GetCapitalTran_FreezeSourceAsync(GetCapitalTran_FreezeSourceRt pRt) {
+            GetCapitalTran_FreezeSourceRp _rtn = new GetCapitalTran_FreezeSourceRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCapitalTran_FreezeSourceAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region "SUNERP"
         public async Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt) {
             using (var _client = CreateClient()) {

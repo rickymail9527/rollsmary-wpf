@@ -8,7 +8,7 @@ CREATE TABLE [dbo].[PitLocation]
 [CrtTimestamp] [datetime2] NOT NULL,
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitLocation_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitLocation_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -82,7 +82,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitLocation] ADD CONSTRAINT [PK_PitLocation] PRIMARY KEY CLUSTERED  ([RowID], [CompNo], [CageCodeIn]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitLocation] ADD CONSTRAINT [PK_PitLocation] PRIMARY KEY CLUSTERED  ([RowID], [CompNo], [CageCodeIn])
 GO
-CREATE NONCLUSTERED INDEX [PitLocation_idx01] ON [dbo].[PitLocation] ([CompNo], [CageCodeIn], [LocationName], [RecStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitLocation_idx01] ON [dbo].[PitLocation] ([CompNo], [CageCodeIn], [LocationName], [RecStatus])
 GO

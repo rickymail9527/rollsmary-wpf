@@ -30,5 +30,5 @@ CREATE TABLE [dbo].[eComplaintActionLog]
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wRecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [CRM_DATA]
+)
 GO

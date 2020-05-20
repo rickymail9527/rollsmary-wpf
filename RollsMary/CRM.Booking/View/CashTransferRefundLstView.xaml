@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:crm_util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -589,6 +590,7 @@
 
                                 <!--  CashTransferRefundLst  -->
                                 <ListView
+                                    Height="600"
                                     DockPanel.Dock="Bottom"
                                     ItemsSource="{Binding CashTransferRefundLstData, Mode=OneWay, IsAsync=True}"
                                     ScrollViewer.CanContentScroll="False"
@@ -616,14 +618,14 @@
                                     </ListView.Resources>
                                     <ListView.View>
                                         <GridView>
-                                            <GridViewColumn Width="140" Header="{x:Static lang:Lang.txtCashTransferRefundRefNo}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtCashTransferRefundRefNo}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Text="{Binding wRefNo}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="140" Header="{x:Static lang:Lang.txtAgentCodeInTitle}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtAgentCodeInTitle}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBlock
@@ -640,77 +642,77 @@
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="140" Header="{x:Static lang:Lang.txtAgentNameTitle}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtAgentNameTitle}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Height="19" Text="{Binding wInCName, Mode=OneWay}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="140" Header="{x:Static lang:Lang.txtOutAgentCodeIn}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtOutAgentCodeIn}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Height="19" Text="{Binding wOutAgentCode_Display, Mode=OneWay}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtRollingCenterList_CurrName}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtRollingCenterList_CurrName}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Height="19" Text="{Binding wCurrCode, Mode=OneWay}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.global_txtAmount10k}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <TextBlock Height="19" Text="{Binding wFormatAmount, Mode=OneWay}" />
+                                                        <TextBlock Height="19" Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Mode=OneWay}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.global_txtTypeCode}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Text="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMTransferRefundTypeOptLst.Options}}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.wReason}">
+                                            <GridViewColumn Width="250" Header="{x:Static lang:Lang.wReason}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Height="19" Text="{Binding wRemark, Mode=OneWay}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="105" Header="{x:Static lang:Lang.txtCashTransferRefundCrtBy}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtCashTransferRefundCrtBy}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Text="{Binding wCrtByCName}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="180" Header="{x:Static lang:Lang.wApplyDate}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.wApplyDate}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Height="19" Text="{Binding wCrtDt, Mode=OneWay}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtCashTransferRelatedRefNo}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtCashTransferRelatedRefNo}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Height="19" Text="{Binding wCashTransferRefNo, Mode=OneWay}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="180" Header="{x:Static lang:Lang.txtCashTransferDebitDt}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtCashTransferDebitDt}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Height="19" Text="{Binding wDebitDt, Mode=OneWay}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtStatusTitle}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtStatusTitle}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <WrapPanel>
@@ -734,21 +736,21 @@
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="105" Header="{x:Static lang:Lang.global_txtActionCode}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtActionCode}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Text="{Binding wUpdByCName}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="180" Header="{x:Static lang:Lang.txtUpdt}">
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtUpdt}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Height="19" Text="{Binding wUpdDt, Mode=OneWay}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
-                                            <GridViewColumn Width="250">
+                                            <GridViewColumn Width="180">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">

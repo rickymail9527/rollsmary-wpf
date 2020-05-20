@@ -49,7 +49,7 @@ AS
         -- 當@pXMLVoucher IS NULL時也要Call，因為刪除的時候，可能不會傳值過來
         -- @pXMLVoucher IS NULL 刪除所有eVoucher.wBookingRid = @pBookingRid 的消費券
         EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 					
-
+	    
         -- 2020-01-19: OP#36050，新增Program付款方式（射數SUNERP ProgramCentreDtl）
         ---------------------------------------------------
         EXEC spa.SUNERP_SetProgramCentreDtl @pBookingRID = @pBookingRid,

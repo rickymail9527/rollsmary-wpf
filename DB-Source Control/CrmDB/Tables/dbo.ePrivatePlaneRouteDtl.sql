@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[ePrivatePlaneRouteDtl]
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wIsDestination] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__ePrivateP__wIsDe__505E47B2] DEFAULT ('N')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[ePrivatePlaneRouteDtl] ADD CONSTRAINT [PK_ePrivatePlaneRouteDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[ePrivatePlaneRouteDtl] ADD CONSTRAINT [PK_ePrivatePlaneRouteDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO

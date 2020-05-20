@@ -11,7 +11,7 @@ CREATE TABLE [dbo].[mRoute]
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wIsTwoWay] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mRoute_wIsTwoWay] DEFAULT ('N')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mRoute] ADD CONSTRAINT [PK_mRoute] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mRoute] ADD CONSTRAINT [PK_mRoute] PRIMARY KEY CLUSTERED  ([RowID])
 GO

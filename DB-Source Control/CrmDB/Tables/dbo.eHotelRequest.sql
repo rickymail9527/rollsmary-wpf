@@ -29,7 +29,7 @@ CREATE TABLE [dbo].[eHotelRequest]
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wCounterRid] [bigint] NOT NULL,
-[wTravePkgRid] [bigint] NOT NULL CONSTRAINT [DF__eHotelReq__wTrav__20B7BF83] DEFAULT ((-1)),
+[wTravePkgRid] [bigint] NOT NULL DEFAULT ((-1)),
 [wEventCodeRid] [bigint] NOT NULL CONSTRAINT [DF_eHotelRequest_wEventCodeRid] DEFAULT ((-1)),
 [wAsstBookerEmail] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eHotelRequest_wAsstBookerEmail] DEFAULT (''),
 [wDeptFollwedCd] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eHotelRequest_wDeptFollwedCd] DEFAULT (''),
@@ -37,16 +37,16 @@ CREATE TABLE [dbo].[eHotelRequest]
 [wStaffTelephone] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eHotelRequest_wStaffTelephone] DEFAULT (''),
 [wOwnerAuthTelephone] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eHotelRequest_wOwnerAuthTelephone] DEFAULT (''),
 [wCancelReasonCd] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wOtherReason] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eHotelReq__wOthe__4A7A85D3] DEFAULT (NULL),
+[wOtherReason] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL DEFAULT (NULL),
 [wCancelDt] [datetime2] NULL,
 [wCancelBy] [bigint] NULL,
 [wUnqualifiedRid] [bigint] NULL,
-[wIsSelectRoom] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eHotelReq__wIsSe__5F75A2B9] DEFAULT ('N'),
+[wIsSelectRoom] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT ('N'),
 [wCoordinator] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eHotelReq__wCoor__369388B7] DEFAULT (''),
 [wIsUser] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eHotelReq__wIsUs__3787ACF0] DEFAULT ('N'),
 [wUser] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eHotelReq__wUser__387BD129] DEFAULT (''),
 [wHotelRidSVC] [varchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eHotelReq__wHote__7F0E49A3] DEFAULT ('')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eHotelRequest] ADD CONSTRAINT [PK_eHotelRequest] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eHotelRequest] ADD CONSTRAINT [PK_eHotelRequest] PRIMARY KEY CLUSTERED  ([RowID])
 GO

@@ -2,6 +2,9 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+						
+				 
+  
 CREATE PROCEDURE [spq].[GetCreditControlAgentListV4] (
 	/*
 		版面: 信貸監控V4 Search List
@@ -1449,91 +1452,54 @@ BEGIN
 	),
 	cteRtnOverDueIOU  AS (
 		SELECT 
-		eiou.wAgentCodeIn,
-		eiou.wDate,
-		eiou.wCurDateTime,
-		eiou.wCheckOutDateTime,
-		eiou.wLastSettleDate,
-		DATEDIFF(DAY,  CAST(eiou.wCheckOutDateTime AS DATE), eiou.wLastSettleDate ) - eiou.wCreditDay AS OverdueCount 
+			eiou.wAgentCodeIn,
+			eiou.wDate,
+			eiou.wCurDateTime,
+			eiou.wCheckOutDateTime,
+			eiou.wLastSettleDate,
+			eiou.wCreditDay
 		FROM RollsMary.dbo.eIOUTran eiou
 		INNER JOIN #sFilterAgentList fil
-			ON  fil.AgentCodeIn = eiou.wAgentCodeIn
+			ON fil.AgentCodeIn = eiou.wAgentCodeIn
 		Where
-		(eiou.wCheckOutDateTime IS NOT NULL)
-		AND
-		(eiou.wLastSettleDate IS NOT NULL)
-		AND 
-			RIGHT(eiou.wTranType, 1) = 'O'
-		AND
-		DATEDIFF(DAY, CAST(eiou.wCheckOutDateTime AS DATE) , eiou.wLastSettleDate) - eiou.wCreditDay  > 0
-		AND 
-			(@sShowHoldComm = '' OR (CASE WHEN eiou.wRollSource = 'HOLD_COMM' THEN 'Y' ELSE 'N' END = @sShowHoldComm)) -- HOLD佣
-		AND 
-			(@sShowShare = '' OR (CASE WHEN eiou.wRollSource IN ('CAPITAL', 'CAPITAL_M') THEN 'Y' ELSE 'N' END = @sShowShare)) -- 股本
-		AND 
-			(@sShowMthInterest = '' OR (CASE WHEN eiou.wRollSource IN ('MTHINT', 'MTHINT_M') THEN 'Y' ELSE 'N' END = @sShowMthInterest)) -- 月息
-		AND 
-			(@sShowHoldStore = '' OR (CASE WHEN eiou.wRollSource = 'HOLD_STORE' THEN 'Y' ELSE 'N' END = @sShowHoldStore)) -- 凍卡
+			(eiou.wCheckOutDateTime IS NOT NULL)
+			AND (eiou.wLastSettleDate IS NOT NULL)
+			AND RIGHT(eiou.wTranType, 1) = 'O'
+			AND	DATEDIFF(DAY, CAST(eiou.wCheckOutDateTime AS DATE) , eiou.wLastSettleDate) - eiou.wCreditDay  > 0			
+			AND (@sShowHoldComm = '' OR (CASE WHEN eiou.wRollSource = 'HOLD_COMM' THEN 'Y' ELSE 'N' END = @sShowHoldComm)) -- HOLD佣
+			AND (@sShowShare = '' OR (CASE WHEN eiou.wRollSource IN ('CAPITAL', 'CAPITAL_M') THEN 'Y' ELSE 'N' END = @sShowShare)) -- 股本
+			AND (@sShowMthInterest = '' OR (CASE WHEN eiou.wRollSource IN ('MTHINT', 'MTHINT_M') THEN 'Y' ELSE 'N' END = @sShowMthInterest)) -- 月息
+			AND (@sShowHoldStore = '' OR (CASE WHEN eiou.wRollSource = 'HOLD_STORE' THEN 'Y' ELSE 'N' END = @sShowHoldStore)) -- 凍卡
+		
 		UNION ALL
+
 		SELECT 
-		esiou.wAgentCodeIn,
-		esiou.wDate,
-		esiou.wCurDateTime,
-		esiou.wCheckOutDateTime,
-		esiou.wLastSettleDate,
-		DATEDIFF(DAY,  CAST(esiou.wCheckOutDateTime AS DATE), esiou.wLastSettleDate ) - esiou.wCreditDay AS OverdueCount 
+			esiou.wAgentCodeIn,
+			esiou.wDate,
+			esiou.wCurDateTime,
+			esiou.wCheckOutDateTime,
+			esiou.wLastSettleDate,
+			esiou.wCreditDay
 		FROM RollsMary.dbo.eSpecialIOUTran esiou
 		INNER JOIN #sFilterAgentList fil
-			ON  fil.AgentCodeIn = esiou.wAgentCodeIn
+			ON fil.AgentCodeIn = esiou.wAgentCodeIn
 		where
-		(esiou.wCheckOutDateTime IS NOT NULL)
-		AND
-		(esiou.wLastSettleDate IS NOT NULL)
-		AND 
-			RIGHT(esiou.wTranType, 1) = 'O'
-		AND
-		DATEDIFF(DAY, CAST(esiou.wCheckOutDateTime AS DATE) , esiou.wLastSettleDate) - esiou.wCreditDay  > 0
-		AND 
-			(@sShowHoldComm = '' OR (CASE WHEN esiou.wRollSource = 'HOLD_COMM' THEN 'Y' ELSE 'N' END = @sShowHoldComm)) -- HOLD佣
-		AND 
-			(@sShowShare = '' OR (CASE WHEN esiou.wRollSource IN ('CAPITAL', 'CAPITAL_M') THEN 'Y' ELSE 'N' END = @sShowShare)) -- 股本
-		AND 
-			(@sShowMthInterest = '' OR (CASE WHEN esiou.wRollSource IN ('MTHINT', 'MTHINT_M') THEN 'Y' ELSE 'N' END = @sShowMthInterest)) -- 月息
-		AND 
-			(@sShowHoldStore = '' OR (CASE WHEN esiou.wRollSource = 'HOLD_STORE' THEN 'Y' ELSE 'N' END = @sShowHoldStore)) -- 凍卡
-
-	),
-	cteGroupedRtnOverDueIOU AS (
-		-- for handling records having same maxcount
-		SELECT 
-		ROW_NUMBER() OVER (PARTITION BY wAgentCodeIn, OverdueCount ORDER BY wCurDateTime DESC) AS RowNum,
-		croi.wAgentCodeIn,
-		croi.wDate,
-		croi.wCheckOutDateTime,
-		croi.wLastSettleDate,
-		croi.OverdueCount
-		FROM cteRtnOverDueIOU croi
-
-	),
-	cteMaxOverDueCount AS (
-		SELECT 
-		cgroi.wAgentCodeIn,
-		MAX(OverdueCount) AS MaxOverDueCount
-		FROM  cteGroupedRtnOverDueIOU cgroi
-		GROUP BY cgroi.wAgentCodeIn
-	),
+			(esiou.wCheckOutDateTime IS NOT NULL)
+			AND (esiou.wLastSettleDate IS NOT NULL)
+			AND RIGHT(esiou.wTranType, 1) = 'O'
+			AND	DATEDIFF(DAY, CAST(esiou.wCheckOutDateTime AS DATE) , esiou.wLastSettleDate) - esiou.wCreditDay  > 0			
+			AND (@sShowHoldComm = '' OR (CASE WHEN esiou.wRollSource = 'HOLD_COMM' THEN 'Y' ELSE 'N' END = @sShowHoldComm)) -- HOLD佣
+			AND (@sShowShare = '' OR (CASE WHEN esiou.wRollSource IN ('CAPITAL', 'CAPITAL_M') THEN 'Y' ELSE 'N' END = @sShowShare)) -- 股本
+			AND (@sShowMthInterest = '' OR (CASE WHEN esiou.wRollSource IN ('MTHINT', 'MTHINT_M') THEN 'Y' ELSE 'N' END = @sShowMthInterest)) -- 月息
+			AND (@sShowHoldStore = '' OR (CASE WHEN esiou.wRollSource = 'HOLD_STORE' THEN 'Y' ELSE 'N' END = @sShowHoldStore)) -- 凍卡
+	),	
 	cteLastRtnDate AS (
 		SELECT
-		cgroi.wAgentCodeIn AS AgentCodeIn,
-		cgroi.wDate AS LastRtnDate
-		FROM cteMaxOverDueCount cmoc
-		INNER JOIN  cteGroupedRtnOverDueIOU cgroi 
-			ON cmoc.wAgentCodeIn = cgroi.wAgentCodeIn 
-			AND cmoc.MaxOverDueCount = cgroi.OverdueCount
-		WHERE cgroi.RowNum = 1
+			crodi.wAgentCodeIn AS AgentCodeIn,
+			MAX(crodi.wLastSettleDate) AS LastRtnDate
+		FROM cteRtnOverDueIOU crodi
+		GROUP BY crodi.wAgentCodeIn
 	)
-
-	
 	INSERT INTO #RtnTable
 	(
 	    AgentCName,
@@ -1962,4 +1928,6 @@ BEGIN
 
 		
 END
+  
+
 GO

@@ -10,9 +10,15 @@ AS
 
         --------------------dbml------------------------
         --DECLARE @vResult TABLE (
-        --    wUnFollowedQty  INT NOT NULL,
-        --    wUnCompletedQty INT NOT NULL,
-        --    wUnGetKeyQty    INT NOT NULL
+        --    wUnFollowedQty   INT NOT NULL,
+        --    wUnCompletedQty  INT NOT NULL,
+        --    wPendingQty      INT NOT NULL,
+        --    wTUnFollowedQty  INT NOT NULL,
+        --    wTUnCompletedQty INT NOT NULL,
+        --    wTPendingQty     INT NOT NULL,
+        --    wPUnFollowedQty  INT NOT NULL,
+        --    wPUnCompletedQty INT NOT NULL,
+        --    wPPendingQty     INT NOT NULL
         --);
 
         --SELECT * FROM @vResult;
@@ -24,7 +30,13 @@ AS
         -- Result
         DECLARE @vUnFollowedQty     INT,
                 @vUnCompletedQty    INT,
-                @vUnGetKeyQty       INT;
+                @vPendingQty        INT,
+                @vTUnFollowedQty    INT,
+                @vTUnCompletedQty   INT,
+                @vTPendingQty       INT,
+                @vPUnFollowedQty    INT,
+                @vPUnCompletedQty   INT,
+                @vPPendingQty       INT;
 
         -- Check一下舊記錄，如果有結果，唔使再計一次
         -----------------------------------------------------------------------------
@@ -56,7 +68,6 @@ AS
         FROM dbo.eDeptReqRoomFilterLog WITH(NOLOCK) 
         WHERE wSPName = @sThisSPName
             AND wMD5 = @vMD5
-            -- AND wExpirationDate >= @sNow
         ORDER BY wUpdDt DESC;
             
         SET @vResultXML = (SELECT TOP(1) CONVERT(XML, NULLIF(wResult, '')) FROM @vDeptReqRoomFilterLog_DataSet);
@@ -65,10 +76,24 @@ AS
         BEGIN
             SELECT  @vUnFollowedQty     = T.tmp.value('@wUnFollowedQty',    'INT'),
                     @vUnCompletedQty    = T.tmp.value('@wUnCompletedQty',   'INT'),
-                    @vUnGetKeyQty       = T.tmp.value('@wUnGetKeyQty',      'INT')
+                    @vPendingQty        = T.tmp.value('@wPendingQty',       'INT'),
+                    @vTUnFollowedQty    = T.tmp.value('@wTUnFollowedQty',   'INT'),
+                    @vTUnCompletedQty   = T.tmp.value('@wTUnCompletedQty',  'INT'),
+                    @vTPendingQty       = T.tmp.value('@wTPendingQty',      'INT'),
+                    @vPUnFollowedQty    = T.tmp.value('@wPUnFollowedQty',   'INT'),
+                    @vPUnCompletedQty   = T.tmp.value('@wPUnCompletedQty',  'INT'),
+                    @vPPendingQty       = T.tmp.value('@wPPendingQty',      'INT')
             FROM @vResultXML.nodes('DataSet/Record') T(tmp);
 
-            SELECT wUnFollowedQty = ISNULL(@vUnFollowedQty, 0), wUnCompletedQty = ISNULL(@vUnCompletedQty, 0), wUnGetKeyQty = ISNULL(@vUnGetKeyQty, 0);
+            SELECT  wUnFollowedQty   = ISNULL(@vUnFollowedQty, 0), 
+                    wUnCompletedQty  = ISNULL(@vUnCompletedQty, 0), 
+                    wPendingQty      = ISNULL(@vPendingQty, 0),
+                    wTUnFollowedQty  = ISNULL(@vTUnFollowedQty, 0), 
+                    wTUnCompletedQty = ISNULL(@vTUnCompletedQty, 0), 
+                    wTPendingQty     = ISNULL(@vTPendingQty, 0),
+                    wPUnFollowedQty  = ISNULL(@vPUnFollowedQty, 0), 
+                    wPUnCompletedQty = ISNULL(@vPUnCompletedQty, 0), 
+                    wPPendingQty     = ISNULL(@vPPendingQty, 0);
 
             RETURN;
         END
@@ -94,7 +119,6 @@ AS
                 @pIsNewOnly         CHAR(1),
                 @pIsHightlyAgent    CHAR(1);
 
-        
         SELECT  @pDeptCd            = T.tmp.value('@pDeptCd',             'VARCHAR(30)'),
                 @pAgentCodeIn       = T.tmp.value('@pAgentCodeIn',        'VARCHAR(14)'),
                 @pEventType         = T.tmp.value('@pEventType',          'VARCHAR(30)'),
@@ -163,14 +187,6 @@ AS
             AND (@pDeptStatus IS NULL OR @pDeptStatus = rep.wDeptStatus)
             AND (@pIsNewOnly IS NULL OR @pIsNewOnly = req.wIsNewReqRoom)
             AND (@pIsHightlyAgent IS NULL OR (@pIsHightlyAgent = 'N' AND mi.RowID IS NULL) OR (@pIsHightlyAgent = 'Y' AND mi.RowID IS NOT NULL))
-            --AND ((@pEventRid IS NOT NULL AND @pEventRid = req.wEventRid) -- 如果Filter特別事件，就返回所有與此事件相關的訂單，不關注入住日期和退房日期
-            --  OR (@pEventRid IS NULL AND ((@pCheckInDate IS NULL AND @pCheckOutDate IS NULL)
-            --                           OR (@pCheckInDate IS NOT NULL AND @pCheckOutDate IS NULL AND @pCheckInDate < rep.wEndDate)
-            --                           OR (@pCheckInDate IS NULL AND @pCheckOutDate IS NOT NULL AND @pCheckOutDate >= rep.wStartDate)
-            --                           OR (@pCheckInDate <= @pCheckOutDate AND NOT (@pCheckInDate >= rep.wEndDate OR @pCheckOutDate < rep.wStartDate))
-            --                        )
-            --    )
-            --)
             AND ((@pEventType = 'PRIORITY' AND me.RowID IS NOT NULL AND @sNow <= me.wEndDate AND req.wCrtDt < me.wBookingEndDate) -- 優先
               OR (@pEventType = 'HOLIDAY' AND me.RowID IS NOT NULL AND @sNow <= me.wEndDate AND req.wCrtDt > me.wBookingEndDate) -- 節日
               OR ((@pEventType = 'ALL' OR (@pEventType = 'NORMAL' AND req.wEventRid = 0)) -- 全部/一般
@@ -185,48 +201,61 @@ AS
         OPTION(RECOMPILE);
         -----------------------------------------------------------------------------
         
-        SET @vUnFollowedQty = (
-            SELECT COUNT(1) FROM (
-                SELECT dr.RowID
-                FROM #vDeptReqRoom vdr
-                INNER JOIN dbo.eDeptReqRoom dr WITH(NOLOCK) ON dr.RowID = vdr.RowID
-                INNER JOIN dbo.eDeptRespRoom drr WITH(NOLOCK) ON drr.wDeptReqRoomRid = dr.RowID
-                LEFT JOIN RollsMary.dbo.mUsr uu WITH(NOLOCK) ON uu.RowID = dr.wStaffFollowedRid
-                WHERE drr.wRepStatus = 'P'
-                    AND drr.wDeptStatus = 'RA'
-                    AND uu.RowID IS NULL
-                GROUP BY dr.RowID
-            ) tmp
-        );
+        -- 未跟進
+        SELECT  @vUnFollowedQty     = SUM(1),
+                @vTUnFollowedQty    = SUM(IIF(LEFT(tmp.wRequestNo, 1) = 'T', 1, 0)),
+                @vPUnFollowedQty    = SUM(IIF(LEFT(tmp.wRequestNo, 1) = 'P', 1, 0))
+        FROM (
+            SELECT dr.RowID, dr.wRequestNo
+            FROM #vDeptReqRoom vdr
+            INNER JOIN dbo.eDeptReqRoom dr WITH(NOLOCK) ON dr.RowID = vdr.RowID
+            WHERE dr.wReqStatus = 'P'
+                AND dr.wStaffFollowedRid <= 0
+            GROUP BY dr.RowID, dr.wRequestNo
+        ) tmp;
         
-        SET @vUnCompletedQty = (
-            SELECT COUNT(1) FROM (
-                SELECT dr.RowID
-                FROM #vDeptReqRoom vdr
-                INNER JOIN dbo.eDeptReqRoom dr WITH(NOLOCK) ON dr.RowID = vdr.RowID
-                INNER JOIN dbo.eDeptRespRoom drr WITH(NOLOCK) ON drr.wDeptReqRoomRid = dr.RowID
-                LEFT JOIN RollsMary.dbo.mUsr uu WITH(NOLOCK) ON uu.RowID = dr.wStaffFollowedRid
-                WHERE drr.wRepStatus = 'P'
-                    AND uu.RowID IS NOT NULL
-                GROUP BY dr.RowID
-            ) tmp
-        );
+        -- 跟進、未完成
+        SELECT  @vUnCompletedQty     = SUM(1),
+                @vTUnCompletedQty    = SUM(IIF(LEFT(tmp.wRequestNo, 1) = 'T', 1, 0)),
+                @vPUnCompletedQty    = SUM(IIF(LEFT(tmp.wRequestNo, 1) = 'P', 1, 0))
+        FROM (
+            SELECT dr.RowID, dr.wRequestNo
+            FROM #vDeptReqRoom vdr
+            INNER JOIN dbo.eDeptReqRoom dr WITH(NOLOCK) ON dr.RowID = vdr.RowID
+            WHERE dr.wReqStatus = 'P'
+                AND dr.wStaffFollowedRid > 0
+            GROUP BY dr.RowID, dr.wRequestNo
+        ) tmp;
 
-        SET @vUnGetKeyQty = (
-            SELECT COUNT(1) FROM (
-                SELECT dr.RowID
-                FROM #vDeptReqRoom vdr
-                INNER JOIN dbo.eDeptReqRoom dr WITH(NOLOCK) ON dr.RowID = vdr.RowID
-                INNER JOIN dbo.eDeptRespRoom drr WITH(NOLOCK) ON drr.wDeptReqRoomRid = dr.RowID
-                WHERE drr.wRepStatus = 'C'
-                    AND drr.wDeptStatus = 'CS_AH'
-                GROUP BY dr.RowID
-            ) tmp
-        );
+        -- 待覆
+        SELECT  @vPendingQty     = SUM(1),
+                @vTPendingQty    = SUM(IIF(LEFT(tmp.wRequestNo, 1) = 'T', 1, 0)),
+                @vPPendingQty    = SUM(IIF(LEFT(tmp.wRequestNo, 1) = 'P', 1, 0))
+        FROM (
+            SELECT dr.RowID, dr.wRequestNo
+            FROM #vDeptReqRoom vdr
+            INNER JOIN dbo.eDeptReqRoom dr WITH(NOLOCK) ON dr.RowID = vdr.RowID
+            INNER JOIN dbo.eDeptRespRoom drr WITH(NOLOCK) ON drr.wDeptReqRoomRid = dr.RowID
+            WHERE dr.wReqStatus = 'P'
+                AND drr.wStatus = 'A'
+                AND drr.wDeptStatus IN ('CS_RU', 'CS_RC', 'CS_ST')
+            GROUP BY dr.RowID, dr.wRequestNo
+        ) tmp;
 
         -- 將結果保存，下一次修改前所有call此sp的，直接Return結果，唔使重新再計算一次
         ----------------------------------------------------------
-        SET @vResultXML = (SELECT wUnFollowedQty = ISNULL(@vUnFollowedQty, 0), wUnCompletedQty = ISNULL(@vUnCompletedQty, 0), wUnGetKeyQty = ISNULL(@vUnGetKeyQty, 0) FOR XML RAW('Record'), ROOT('DataSet'));
+        SET @vResultXML = (
+            SELECT  wUnFollowedQty   = ISNULL(@vUnFollowedQty, 0), 
+                    wUnCompletedQty  = ISNULL(@vUnCompletedQty, 0), 
+                    wPendingQty      = ISNULL(@vPendingQty, 0),
+                    wTUnFollowedQty  = ISNULL(@vTUnFollowedQty, 0), 
+                    wTUnCompletedQty = ISNULL(@vTUnCompletedQty, 0), 
+                    wTPendingQty     = ISNULL(@vTPendingQty, 0),
+                    wPUnFollowedQty  = ISNULL(@vPUnFollowedQty, 0), 
+                    wPUnCompletedQty = ISNULL(@vPUnCompletedQty, 0), 
+                    wPPendingQty     = ISNULL(@vPPendingQty, 0)
+            FOR XML RAW('Record'), ROOT('DataSet')
+        );
 
         IF EXISTS (SELECT 1 FROM @vDeptReqRoomFilterLog_DataSet)
         BEGIN
@@ -234,7 +263,7 @@ AS
                 SELECT  RowID,
                         wSPName  = @sThisSPName,
                         wParams  = @vFilterXML,
-                        wResult  = CONVERT(NVARCHAR(MAX), @vResultXML),
+                        wResult  = CONVERT(NVARCHAR(4000), @vResultXML),
                         RecordState = 'U'
                 FROM @vDeptReqRoomFilterLog_DataSet
                 FOR XML RAW('Record'), ROOT('DataSet')
@@ -246,7 +275,7 @@ AS
                 SELECT  RowID    = 0,
                         wSPName  = @sThisSPName,
                         wParams  = @vFilterXML,
-                        wResult  = CONVERT(NVARCHAR(MAX), @vResultXML),
+                        wResult  = CONVERT(NVARCHAR(4000), @vResultXML),
                         RecordState = 'I'
                 FOR XML RAW('Record'), ROOT('DataSet')
             );
@@ -267,7 +296,15 @@ AS
         ----------------------------------------------------------
 
         -- return result
-        SELECT wUnFollowedQty = ISNULL(@vUnFollowedQty, 0), wUnCompletedQty = ISNULL(@vUnCompletedQty, 0), wUnGetKeyQty = ISNULL(@vUnGetKeyQty, 0);
+        SELECT  wUnFollowedQty   = ISNULL(@vUnFollowedQty, 0), 
+                wUnCompletedQty  = ISNULL(@vUnCompletedQty, 0), 
+                wPendingQty      = ISNULL(@vPendingQty, 0),
+                wTUnFollowedQty  = ISNULL(@vTUnFollowedQty, 0), 
+                wTUnCompletedQty = ISNULL(@vTUnCompletedQty, 0), 
+                wTPendingQty     = ISNULL(@vTPendingQty, 0),
+                wPUnFollowedQty  = ISNULL(@vPUnFollowedQty, 0), 
+                wPUnCompletedQty = ISNULL(@vPUnCompletedQty, 0), 
+                wPPendingQty     = ISNULL(@vPPendingQty, 0);
 
         IF OBJECT_ID('tempdb..#vDeptReqRoom') IS NOT NULL
             DROP TABLE #vDeptReqRoom;

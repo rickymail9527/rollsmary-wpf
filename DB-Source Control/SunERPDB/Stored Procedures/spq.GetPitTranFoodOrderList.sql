@@ -5,7 +5,7 @@ GO
 CREATE PROCEDURE [spq].[GetPitTranFoodOrderList]
 
 /*
-			exec [spq].[GetPitTranFoodOrderList] 80 ,'8000000001', 1000000000
+			exec [spq].[GetPitTranFoodOrderList] 80 ,'8000000001', 0 , 'DEFAULT'
 	*/
 
 	@pCompNo		INT,
@@ -31,7 +31,7 @@ BEGIN
 		AgentCodeDisplay	NVARCHAR(400),
 		OrderTranNo			varchar(20), 
 		Qty					INT,
-		LocationName		NVARCHAR(30),
+		LocationName		NVARCHAR(500), -- updated on 16/04/2020
 		RecStatus			CHAR(1), 
 		UpdDT				DATETIME2(7)
 	)
@@ -44,7 +44,7 @@ BEGIN
 		AgentCodeDisplay	NVARCHAR(400),
 		OrderTranNo			varchar(20), 
 		Qty					INT,
-		LocationName		NVARCHAR(30),
+		LocationName		NVARCHAR(500), -- updated on 16/04/2020
 		RecStatus			CHAR(1), 
 		UpdDT				DATETIME2(7)
 	)
@@ -56,7 +56,7 @@ BEGIN
 		SELECT COUNT(ptdo.RowID) AS Qty , ptdod.PitTranFoodOrderRID
 		FROM dbo.PitTranFoodOrderDtl ptdod
 		INNER JOIN dbo.PitTranFoodOrder ptdo ON ptdo.RowID = ptdod.PitTranFoodOrderRID
-		WHERE ptdo.CompNo = @sCompNo AND ptdo.CageCodeIn = @sCageCodeIn AND ptdo.UpdBy = @sFollowBy
+		WHERE ptdo.CompNo = @sCompNo AND ptdo.CageCodeIn = @sCageCodeIn AND (ptdo.UpdBy = @sFollowBy OR @sFollowBy = 0)
 		GROUP BY ptdod.PitTranFoodOrderRID
 	)    
 	INSERT INTO #sDataList
@@ -74,20 +74,18 @@ BEGIN
 		ma.wAgentCode_Display + ' | ' + ma.wCName + CASE WHEN ma.wNickName <> '' THEN ' (' + ma.wNickName + ')' ELSE '' END,
 		ptdo.OrderTranNo,
 		ISNULL(coq.Qty, 0),
-		pl.LocationName,
+		ptdo.LocationName,  -- updated on 16/04/2020
 		ptdo.RecStatus,
 		ptdo.UpdDT
 	FROM dbo.PitTranFoodOrder ptdo
 	INNER JOIN RollsMary.dbo.mAgent ma
 		ON ma.wAgentCodeIn = ptdo.AgentCodeIn
-	INNER JOIN dbo.PitLocation pl 
-		ON pl.RowID = ptdo.LocationRID
 	LEFT JOIN cteOrderQty coq 
 		ON coq.PitTranFoodOrderRID = ptdo.RowID
 	WHERE 
 		ptdo.CompNo = @sCompNo
 		AND ptdo.CageCodeIn = @sCageCodeIn
-		AND ptdo.UpdBy = @sFollowBy
+		AND (ptdo.UpdBy = @sFollowBy OR @sFollowBy = 0)
   
 
   	;WITH cteExpiredRequest AS (
@@ -113,13 +111,13 @@ BEGIN
 		FROM #sDataList sdl
 	)
 	SELECT 
-        sdl.UpdDT,
+        sdl.RowID ,
         sdl.RecStatus,
         sdl.LocationName,
         sdl.Qty,
         sdl.OrderTranNo,
-        sdl.AgentCodeDisplay,
-        sdl.RowID 
+        sdl.AgentCodeDisplay,       
+		sdl.UpdDT
 	FROM cteResult sdl
 	ORDER BY sdl.wRowNum
 

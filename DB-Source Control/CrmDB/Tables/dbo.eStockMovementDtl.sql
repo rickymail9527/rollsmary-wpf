@@ -13,7 +13,7 @@ CREATE TABLE [dbo].[eStockMovementDtl]
 [wSalesType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wPurchaseRid] [bigint] NOT NULL CONSTRAINT [DF__eStockMov__wPurc__6E6DCD86] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eStockMovementDtl] ADD CONSTRAINT [PK_eStockMovementDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eStockMovementDtl] ADD CONSTRAINT [PK_eStockMovementDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO

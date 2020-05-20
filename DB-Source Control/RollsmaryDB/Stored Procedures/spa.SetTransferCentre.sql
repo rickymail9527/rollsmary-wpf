@@ -23,7 +23,11 @@ AS
 
 --DECLARE 
 
---@pXML			XML =convert(xml,N'<DataSet><CapitalTranDtl wDayIssueInterest="0" wRate="0" wIOURefNo="D003987-C" wIOURid="10000000158477" wIOUType="IOU" wMType="IOU" wTtlAmt="0" DtlID="1"/><TransferModelDtl RunData="Y" TranID="1" DtlID="1" wTranSeq="1" RowID="0" wAgentCodeIn="1000048544" wTransferTranType="FROM" wTransferType="CAPITAL" wType="F" wCompNo="42" wCageCodeIn="4200000001" wCounter="1" wAmount="5000000" wPenalty="0" wCurrCode="KRW" wFxRate="0.006452" wFxRateToHKD="0.006452" wRefNo="FI017811" wRemark="" wSysRemark="[提取凍結借貸單號 #FI017811 金額(萬) 500 韓幣]&#x0D;&#x0A;[存入 (XI) 286組 555 張X 金額(萬) 500 韓幣]"/><ChipTranDtl wStoreType="STORE_C" wTtlAmt="0" DtlID="2"/><TransferModelDtl RunData="Y" TranID="1" DtlID="2" wTranSeq="2" RowID="0" wAgentCodeIn="1000048544" wTransferTranType="TO" wTransferType="CHIP" wType="B" wCompNo="42" wCageCodeIn="4200000001" wCounter="1" wAmount="5000000" wPenalty="0" wCurrCode="KRW" wFxRate="0.006452" wFxRateToHKD="0.006452" wRefNo="" wRemark="" wSysRemark="[提取凍結借貸單號 #FI017811 金額(萬) 500 韓幣]&#x0D;&#x0A;[存入 (XI) 286組 555 張X 金額(萬) 500 韓幣]"/><TransferModel wMainCompNo="10" wMainCageCodeIn="1000000001" wMainCounter="1" wCompNo="42" wCageCodeIn="4200000001" wCounter="1" wUpdBy="1000000124" wDepositor="張杰" wCustomerRid="8500029497" wIDNo="123456" wFuncCd="FINANCIAL_CENTRE" wAgentCodeIn="1000048544" wSearchOverSea="N" wRemark="" wSMSRemark="[提取凍結借貸單號 #FI017811 金額(萬) 500 韓幣]&#x0D;&#x0A;[存入 (XI) 286組 555 張X 金額(萬) 500 韓幣]" wCheckGuid="Y" wCanVoid="Y" wRateBase="D" wType="" pSendSMS="True" wWithStore="N" wWinFirst="N" wSelfTransfer="N" wDiffCurrRtnMRate="N" wHardCodeFlow1="N" wSkipSpecialIOU="N" wCRMSkipIVR="N" wRequestRID="0" wRequestSkipIVR="N" wIsBlackListTran="True" wIsRecalStoreType="N"/></DataSet>')
+--@pXML			XML =convert(xml,N'<DataSet><ChipTranDtl wStoreType="" wTtlAmt="0" DtlID="1"/><TransferModelDtl RunData="Y" TranID="1" DtlID="1" wTranSeq="1" RowID="0" wAgentCodeIn="1600031988" 
+--wTransferTranType="FROM" wTransferType="CHIP" wType="B" wCompNo="0" wCageCodeIn="" wCounter="" wAmount="91100.0000" wPenalty="0" wCurrCode="HKD" wFxRate="1.000000" wFxRateToHKD="1.000000" 
+--wRefNo="" wRemark="" wSysRemark="[提取 (AP) 082組 393 楊XX 金額(萬) 9.11 港幣]&#x0D;&#x0A;[貸款單號 M#H139129 金額(萬) 0.11 港幣，歸還罰息(萬) 0 港幣]&#x0D;&#x0A;[貸款單號 M#H139124 金額(萬) 9 港幣，歸還罰息(萬) 0 
+--港幣]"/><IOUTranDtl wReturnType="C" wCreditDay="0" wFxRateHKD="0" wAmountForeign="0" wRateType="D" wHoldStoreRate="0" wMaxIOUHoldAmt="0" wCreditAgentCodeIn="" wSourceCurrCode="" wSourceFxRate="0" wIOUDialRID="0" DtlID="2"/><TransferModelDtl RunData="Y" TranID="1" DtlID="2" wTranSeq="2" RowID="0" wAgentCodeIn="" wTransferTranType="TO" wTransferType="IOU" wType="IOU" wCompNo="0" wCageCodeIn="" wCounter="" wAmount="1100.00" wPenalty="0.0000" wCurrCode="HKD" wFxRate="1.000000" wFxRateToHKD="1.000000" wRefNo="H139129" wRemark="" wSysRemark="[提取 (AP) 082組 393 楊XX 金額(萬) 0.11 港幣]&#x0D;&#x0A;[貸款單號 M#H139129 金額(萬) 0.11 港幣，歸還罰息(萬) 0 港幣]"/><IOUTranDtl wReturnType="C" wCreditDay="0" wFxRateHKD="0" wAmountForeign="0" wRateType="D" wHoldStoreRate="0" wMaxIOUHoldAmt="0" wCreditAgentCodeIn="" wSourceCurrCode="" wSourceFxRate="0" wIOUDialRID="0" DtlID="3"/><TransferModelDtl RunData="Y" TranID="1" DtlID="3" wTranSeq="3" RowID="0" wAgentCodeIn="" wTransferTranType="TO" wTransferType="IOU" wType="IOU" wCompNo="0" wCageCodeIn="" wCounter="" wAmount="90000" wPenalty="0.0000" wCurrCode="HKD" wFxRate="1.000000" 
+--wFxRateToHKD="1.000000" wRefNo="H139124" wRemark="" wSysRemark="[提取 (AP) 082組 393 楊XX 金額(萬) 9 港幣]&#x0D;&#x0A;[貸款單號 M#H139124 金額(萬) 9 港幣，歸還罰息(萬) 0 港幣]"/><TransferModel wMainCompNo="95" wMainCageCodeIn="9500000001" wMainCounter="1" wCompNo="95" wCageCodeIn="9500000001" wCounter="1" wUpdBy="1000000124" wDepositor="楊秀成" wCustomerRid="1000065251" wIDNo="" wFuncCd="FINANCIAL_CENTRE" wAgentCodeIn="1600031988" wSearchOverSea="N" wRemark="" wSMSRemark="[提取 (AP) 082組 393 楊XX 金額(萬) 9.11 港幣]&#x0D;&#x0A;[貸款單號 M#H139129 金額(萬) 0.11 港幣，歸還罰息(萬) 0 港幣]&#x0D;&#x0A;[貸款單號 M#H139124 金額(萬) 9 港幣，歸還罰息(萬) 0 港幣]" wCheckGuid="Y" wCanVoid="Y" wRateBase="D" wType="" pSendSMS="True" wWithStore="N" wWinFirst="N" wSelfTransfer="N" wDiffCurrRtnMRate="N" wHardCodeFlow1="N" wSkipSpecialIOU="N" wCRMSkipIVR="N" wRequestRID="0" wRequestSkipIVR="N" wIsBlackListTran="False" wIsRecalStoreType="N"/></DataSet>')
 
 --,
 --@pTryRun		CHAR(1) = 'Y',
@@ -2183,7 +2187,33 @@ BEGIN
 			FROM #sTransferModelDtl dtl 
 			WHERE dtl.wTransferType = 'CAPITAL' AND dtl.wTransferTranType = 'FROM' AND dtl.wType = 'F' 
 
-			SELECT ROW_NUMBER() OVER (PARTITION BY ect.wRefNo ORDER BY ect.wCurDateTime) AS RunID, ect.*, ISNULL(mai.wRateType ,'D') AS wRateType
+			SELECT ROW_NUMBER() OVER (PARTITION BY ect.wRefNo ORDER BY ect.wCurDateTime) AS RunID, ect.RowID,
+                                                                                                   ect.wCompNo,
+                                                                                                   ect.wCageCodeIn,
+                                                                                                   ect.wCurDateTime,
+                                                                                                   ect.wBatchGuid,
+                                                                                                   ect.wGuid,
+                                                                                                   ect.wRefRid,
+                                                                                                   ect.wRefNo,
+																								   CASE WHEN ect.wType = 'CASH' THEN 'STORE_C' ELSE ect.wType END AS wType,
+																								   ect.wTranType,
+																								   ect.wCurrCode,
+																								   ect.wAmount,
+																								   ect.wTotSetAmt,
+																								   CASE WHEN ect.wSourceType = 'CASH' THEN 'STORE_C' ELSE ect.wSourceType END AS wSourceType,
+                                                                                                   ect.wStatus,
+                                                                                                   ect.wRemark,
+                                                                                                   ect.wCurrCode_Org,
+                                                                                                   ect.wFxRate,
+                                                                                                   ect.wCompNo_Org,
+                                                                                                   ect.wCageCodeIn_Org,
+                                                                                                   ect.wAgentCodeIn_Org,
+                                                                                                   ect.wAmount_Org,
+                                                                                                   ect.wSettleRid,
+                                                                                                   ect.wTotSetAmt_Org,
+                                                                                                   ect.wRollingXML,
+                                                                                                   ect.wTransferXML, 
+																								   ISNULL(mai.wRateType ,'D') AS wRateType
 			INTO #sRtnCapitalSource	
 			FROM #sTransferModelDtl dtl 
 			INNER JOIN dbo.eCapitalTranFreezeSource ect
@@ -2225,7 +2255,7 @@ BEGIN
 
 						DECLARE @sFreezeMthRateCurr VARCHAR(3), @sFreezeMthRate NUMERIC(12,4), @sFreezeDateRate NUMERIC(12,4)
 
-						SELECT @sFreezeMthRateCurr = mai.wSourceCurrCode, @sFreezeMthRate = mai.wFxRate, @sFreezeDateRate = cc.wFxRate
+						SELECT @sFreezeMthRateCurr = mai.wSourceCurrCode, @sFreezeMthRate = mai.wSourceFxRate, @sFreezeDateRate = cc.wFxRate
 						FROM #sRtnCapitalSource cs
 						INNER JOIN dbo.eCapitalTran ect
 						ON cs.wRefRid = ect.RowID
@@ -2574,9 +2604,39 @@ BEGIN
 				DECLARE @sFreezeLoopUpdateStart INT = 1;				
 
 				WHILE (@sFreezeLoopUpdateStart <= (SELECT COUNT(*) FROM #ReleaseFreezeUpdateTable))
-				BEGIN                
+				BEGIN             
+				
+					IF object_id('tempdb..#sRtnCapitalSource_iou') IS NOT NULL
+					BEGIN
+						DROP TABLE #sRtnCapitalSource_iou
+					END
 
-					SELECT ROW_NUMBER() OVER (ORDER BY ect.wCurDateTime) AS RunID, ectfs.* 
+					SELECT ROW_NUMBER() OVER (ORDER BY ect.wCurDateTime) AS RunID, ectfs.RowID,
+                                                                                   ectfs.wCompNo,
+                                                                                   ectfs.wCageCodeIn,
+                                                                                   ectfs.wCurDateTime,
+                                                                                   ectfs.wBatchGuid,
+                                                                                   ectfs.wGuid,
+                                                                                   ectfs.wRefRid,
+                                                                                   ectfs.wRefNo,
+                                                                                   CASE WHEN ectfs.wType = 'CASH' THEN 'STORE_C' ELSE ectfs.wType END AS wType,
+                                                                                   ectfs.wTranType,
+                                                                                   ectfs.wCurrCode,
+                                                                                   ectfs.wAmount,
+                                                                                   ectfs.wTotSetAmt,
+                                                                                   CASE WHEN ectfs.wSourceType = 'CASH' THEN 'STORE_C' ELSE ectfs.wSourceType END AS wSourceType,
+                                                                                   ectfs.wStatus,
+                                                                                   ectfs.wRemark,
+                                                                                   ectfs.wCurrCode_Org,
+                                                                                   ectfs.wFxRate,
+                                                                                   ectfs.wCompNo_Org,
+                                                                                   ectfs.wCageCodeIn_Org,
+                                                                                   ectfs.wAgentCodeIn_Org,
+                                                                                   ectfs.wAmount_Org,
+                                                                                   ectfs.wSettleRid,
+                                                                                   ectfs.wTotSetAmt_Org,
+                                                                                   ectfs.wRollingXML,
+                                                                                   ectfs.wTransferXML 
 					INTO #sRtnCapitalSource_iou	
 					FROM #ReleaseFreezeUpdateTable ut
 					INNER JOIN dbo.eCapitalTran ect
@@ -2590,7 +2650,6 @@ BEGIN
 					AND ectfs.wStatus = 'O'
 					AND ectfs.wTranType = 'CS'
 					WHERE ut.TmpID = @sFreezeLoopUpdateStart
-
 
 					DECLARE @sRtnCapitalFAmount_iou NUMERIC(18,4)
 					SELECT @sRtnCapitalFAmount_iou = wSettleAmount FROM #ReleaseFreezeUpdateTable WHERE TmpID = @sFreezeLoopUpdateStart
@@ -2768,7 +2827,7 @@ BEGIN
 								IF	@sRateBase = 'M'
 								BEGIN
 									--SELECT mai.wFxRate,cc.*,mai.*
-									SELECT @sFreezeMthRateCurr_iou = mai.wSourceCurrCode, @sFreezeMthRate_iou = mai.wFxRate, @sFreezeDateRate_iou = cc.wFxRate
+									SELECT @sFreezeMthRateCurr_iou = mai.wSourceCurrCode, @sFreezeMthRate_iou = mai.wSourceFxRate, @sFreezeDateRate_iou = cc.wFxRate
 									FROM #sRtnCapitalSource_iou cs
 									INNER JOIN dbo.eCapitalTran ect
 									ON cs.wRefRid = ect.RowID
@@ -2788,10 +2847,10 @@ BEGIN
 								
 
 								INSERT INTO #sTransferModelDtl
-								SELECT wRowNum = 70000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 + 1
+								SELECT wRowNum = 70000 + @sLoopStart * 1000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 + 1
 									,RunData = 'Y'
-									,TranID = 70000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10
-									,DtlID = 70000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 + 1		
+									,TranID = 70000 + @sLoopStart * 1000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10
+									,DtlID = 70000 + @sLoopStart * 1000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 + 1		
 									,wTranSeq = 1
 									,wTransferTranType = 'FROM'	
 									,wTransferType = 'CHIP'	
@@ -2811,7 +2870,7 @@ BEGIN
 									,wSysRemark = CONCAT(N'系統解凍 ' + @sRtnCapitalFRefNo_iou + N'- 借貸單 ' ,rfut.wRefNo , N' 金額 ', FORMAT(@sRtnCapitalFAmount_Settle_iou / 10000,'#,##0.######'), N' 萬 ', mc.wCName)
 									,wLocationGrp = mcc.wLocationGrp
 									,wChipStoreType = 'STORE_C'
-									,wPairNum = 70000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 
+									,wPairNum = 70000 + @sLoopStart * 1000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 
 								FROM #ReleaseFreezeUpdateTable rfut
 								INNER JOIN #sRtnCapitalSource_iou rf
 								ON 1=1
@@ -2823,10 +2882,10 @@ BEGIN
 								AND rf.RunID = @sRtnCapitalSourceIdx_iou
 
 								INSERT INTO #sTransferModelDtl
-								SELECT wRowNum = 70000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 + 2
+								SELECT wRowNum = 70000 + @sLoopStart * 1000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 + 2
 									,RunData = 'Y'
-									,TranID = 70000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 + CASE WHEN @sLocalToLocal = 'Y' THEN 1 ELSE 0 END 
-									,DtlID = 70000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 + 2		
+									,TranID = 70000 + @sLoopStart * 1000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 + CASE WHEN @sLocalToLocal = 'Y' THEN 1 ELSE 0 END 
+									,DtlID = 70000 + @sLoopStart * 1000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 + 2		
 									,wTranSeq = 2
 									,wTransferTranType = 'TO'	
 									,wTransferType = 'CHIP'	
@@ -2857,7 +2916,7 @@ BEGIN
 									,wSysRemark = CONCAT(N'系統解凍 ' + @sRtnCapitalFRefNo_iou + N'- 借貸單 ' ,rfut.wRefNo , N' 金額 ', FORMAT(@sRtnCapitalFAmount_Settle_iou / 10000,'#,##0.######'), N' 萬 ', mc.wCName)
 									,wLocationGrp = mcc.wLocationGrp
 									,wChipStoreType = rf.wSourceType
-									,wPairNum = 70000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 
+									,wPairNum = 70000 + @sLoopStart * 1000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 
 								FROM #ReleaseFreezeUpdateTable rfut
 								INNER JOIN #sRtnCapitalSource_iou rf
 								ON 1=1
@@ -2869,7 +2928,7 @@ BEGIN
 								AND rf.RunID = @sRtnCapitalSourceIdx_iou
 
 								INSERT INTO #sChipTranDtl
-								SELECT 70000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 + 2 AS DtlID
+								SELECT 70000 + @sLoopStart * 1000 + @sFreezeLoopUpdateStart * 100 + @sRtnCapitalSourceIdx_iou * 10 + 2 AS DtlID
 									,rf.wSourceType AS wStoreType
 									,NULL AS wIOURefNo
 									,'0' AS wTtlAmt
@@ -3259,7 +3318,7 @@ BEGIN
 			FROM #sTransferModelDtl tdd
 			INNER JOIN @sReleaseFreezeRemark rfm
 			ON tdd.wAgentCodeIn = rfm.wAgentCodeIn 
-			WHERE TranID > 70000 AND TranID < 72000 AND wTransferTranType = 'TO' AND wTransferType = 'CHIP' AND wType = 'B'
+			WHERE TranID > 70000 AND TranID < 79000 AND wTransferTranType = 'TO' AND wTransferType = 'CHIP' AND wType = 'B'
 
 		END          
 
@@ -3277,7 +3336,7 @@ BEGIN
 	(SELECT TranID,wLocationGrp,wCurrCode FROM #sTransferModelDtl WHERE wTransferTranType = 'TO' AND wTransferType NOT IN ('IOU','SPIOU') GROUP BY TranID,wLocationGrp,wCurrCode) tdd2 ON tdd1.TranID = tdd2.TranID			
 	WHERE wCompNo != 0 AND wTransferTranType = 'FROM' AND wTransferType = 'CHIP' AND tdd1.wChipStoreType != 'WIN_C' AND (tdd1.wLocationGrp != tdd2.wLocationGrp OR tdd1.wCurrCode != tdd2.wCurrCode) AND @sDiffCurrRtnMRate = 'N' AND @sFixStoreType = 'N'
 	AND @sWithStore = 'N'
-	AND tdd1.TranID NOT BETWEEN 70000 AND 72000
+	AND tdd1.TranID NOT BETWEEN 70000 AND 79000
 
 	--Checking Part 2--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -4758,7 +4817,7 @@ BEGIN
 			AND tddFm.wType NOT IN  ('I','M','F','S','C','H','G')
 			AND NOT(tddFm.wTransferType = 'CHIP' AND tddFm.wType = 'B' AND tddFm.wCurrCode != tddTo.wCurrCode) 
 			AND tddFm.TranID != 400 -- special for 暫存未取
-			AND tddFm.TranID NOT BETWEEN 70000 AND 72000
+			AND tddFm.TranID NOT BETWEEN 70000 AND 79000
 
 		--CheckPoint 3
 		IF (SELECT COUNT(*) FROM @RunCheckPoint WHERE  CheckPointNum = 3) > 0 BEGIN
@@ -5093,7 +5152,7 @@ BEGIN
 		WHERE tdd.wTransferTranType = 'FROM' 
 			AND tdd.wTransferType = 'CASH'
 			AND (TranID < 300 OR TranID > 399)
-			AND (TranID NOT BETWEEN 70000 AND 72000)
+			AND (TranID NOT BETWEEN 70000 AND 79000)
 
 	--CheckPoint 4
 	IF (SELECT COUNT(*) FROM @RunCheckPoint WHERE  CheckPointNum = 4) > 0 BEGIN
@@ -5747,6 +5806,7 @@ BEGIN
 			AND tt.wCompNo = @pCompNo
 			AND tt.wCageCodeIn = @pCageCodeIn
 			AND tt.wCounter = @pCounter
+			AND tt.TranID NOT BETWEEN 70000 AND 79000
 
 	  --CheckPoint 12
 	  IF (SELECT COUNT(1) FROM @RunCheckPoint WHERE  CheckPointNum = 12) > 0 BEGIN
@@ -6104,7 +6164,7 @@ BEGIN
 
 	  --Special Handle
 	  DELETE itt
-	  FROM #InternalTranTable itt WHERE itt.TranID BETWEEN 70000 AND 72000 AND wFmTransferType = 'CASH'
+	  FROM #InternalTranTable itt WHERE itt.TranID BETWEEN 70000 AND 79000 AND wFmTransferType = 'CASH'
 	  -------------------------------------------------------------------------------------------------------------------------------
 	  	--CheckPoint 6
 		IF (SELECT COUNT(*) FROM @RunCheckPoint WHERE  CheckPointNum = 6) > 0 BEGIN
@@ -6134,15 +6194,37 @@ BEGIN
 					WHERE TranID = @sAdjTranID
 					AND wFmCurrCode != wToCurrCode
 
-					;WITH cteUpdateData AS (
-					SELECT TOP 1 *
+					IF	(
+					SELECT  COUNT(*)
 					FROM #InternalTranTable
 					WHERE TranID = @sAdjTranID
-					AND wFmCurrCode != wToCurrCode
-					ORDER BY wToAmount desc)
+					AND wFmCurrCode != wToCurrCode ) = @sResultAmount - @sTTLAmount
+					BEGIN
+						;WITH cteUpdateData AS (
+						SELECT TOP 1000 *
+						FROM #InternalTranTable
+						WHERE TranID = @sAdjTranID
+						AND wFmCurrCode != wToCurrCode
+						ORDER BY wToAmount desc)
                     
-					UPDATE cteUpdateData SET 
-					wToAmount = wToAmount + (@sResultAmount - @sTTLAmount)
+						UPDATE cteUpdateData SET 
+						wToAmount = wToAmount + 1
+					END
+					ELSE
+					BEGIN
+
+						;WITH cteUpdateData AS (
+						SELECT TOP 1 *
+						FROM #InternalTranTable
+						WHERE TranID = @sAdjTranID
+						AND wFmCurrCode != wToCurrCode
+						ORDER BY wToAmount desc)
+                    
+						UPDATE cteUpdateData SET 
+						wToAmount = wToAmount + (@sResultAmount - @sTTLAmount)
+
+					END
+					
 				END
 
 				SET @sLoopStart = @sLoopStart + 1
@@ -6403,7 +6485,7 @@ BEGIN
 						,wPeriodCodeIn = NULL
 						,wShiftDate = NULL
 						,wShift = NULL
-						,wChipStoreType = CASE WHEN tt.TranID BETWEEN 70000 AND 72000 THEN (SELECT TOP 1 ft.wChipStoreType FROM @TranTable ft WHERE ft.TranID = tt.TranID AND ft.wTransferTranType = 'TO') ELSE ISNULL(tt.wChipStoreType,'STORE_C') END  
+						,wChipStoreType = CASE WHEN tt.TranID BETWEEN 70000 AND 79000 THEN (SELECT TOP 1 ft.wChipStoreType FROM @TranTable ft WHERE ft.TranID = tt.TranID AND ft.wTransferTranType = 'TO') ELSE ISNULL(tt.wChipStoreType,'STORE_C') END  
 						,wCustomerRid = (SELECT TOP 1 RowID FROM dbo.mCustomer Cust
 							INNER JOIN 
 							(SELECT TOP 1 wAgentCodeIn,wCName FROM mAgent WHERE wType = 'STOREC' AND wCompNo = tt.wCompNo AND wStatus = 'A') ag
@@ -6548,7 +6630,7 @@ BEGIN
 						,wPeriodCodeIn = NULL
 						,wShiftDate = NULL
 						,wShift = NULL
-						,wChipStoreType = CASE WHEN tt.TranID BETWEEN 70000 AND 72000 THEN (SELECT TOP 1 ft.wChipStoreType FROM @TranTable ft WHERE ft.TranID = tt.TranID AND ft.wTransferTranType = 'TO') ELSE ISNULL(tt.wChipStoreType,'STORE_C') END 
+						,wChipStoreType = CASE WHEN tt.TranID BETWEEN 70000 AND 79000 THEN (SELECT TOP 1 ft.wChipStoreType FROM @TranTable ft WHERE ft.TranID = tt.TranID AND ft.wTransferTranType = 'TO') ELSE ISNULL(tt.wChipStoreType,'STORE_C') END 
 						,wCustomerRid = @sCustomerRid_Rate
 						,wCustomerCName = 'RATE'	
 						,wNeedGroupTran = 'N'		
@@ -6609,7 +6691,7 @@ BEGIN
 						OR (tt.wTransferType = 'CAPITAL' AND tt.wType NOT IN ('M','S','F','C','G')))
 						AND @sSelfTransfer = 'N'
 						AND @sDiffCurrRtnMRate = 'N'
-						AND tt.TranID NOT BETWEEN 70000 AND 72000
+						AND tt.TranID NOT BETWEEN 70000 AND 79000
 						--AND 'OFF2611' = 'OFF'
 											          
 				END       
@@ -6965,7 +7047,7 @@ BEGIN
 						,wPeriodCodeIn = NULL
 						,wShiftDate = NULL
 						,wShift = NULL
-						,wChipStoreType = CASE WHEN tt.TranID BETWEEN 70000 AND 72000 THEN (SELECT TOP 1 ft.wChipStoreType FROM @TranTable ft WHERE ft.TranID = tt.TranID AND ft.wTransferTranType = 'TO') ELSE ISNULL(tt.wChipStoreType,'STORE_C') END 
+						,wChipStoreType = CASE WHEN tt.TranID BETWEEN 70000 AND 79000 THEN (SELECT TOP 1 ft.wChipStoreType FROM @TranTable ft WHERE ft.TranID = tt.TranID AND ft.wTransferTranType = 'TO') ELSE ISNULL(tt.wChipStoreType,'STORE_C') END 
 						,wCustomerRid = @sTranCustomerRID  
 						,wCustomerCName = @sTranAgentCode 
 						,wNeedGroupTran = 'N'    
@@ -7027,7 +7109,7 @@ BEGIN
 							OR (tt.wTransferType = 'CAPITAL' AND tt.wType NOT IN ('M','S','F','C','G')))
 						AND @sSelfTransfer = 'N'
 						AND NOT (@sDiffCurrRtnMRate = 'Y' AND @sHardCodeFlow1 = 'N' AND tt.TranID = 1 ) -- OP#985 wDiffCurrRtnMRate = 'Y' HardCodeFlow1 = 'N' 第一個TRAN 唔做
-						AND tt.TranID NOT BETWEEN 70000 AND 72000
+						AND tt.TranID NOT BETWEEN 70000 AND 79000
 						--AND 'OFF2611' = 'OFF'
 					
 				END        
@@ -7160,7 +7242,7 @@ BEGIN
 						,wPeriodCodeIn = NULL
 						,wShiftDate = NULL
 						,wShift = NULL
-						,wChipStoreType = CASE WHEN tt.TranID BETWEEN 70000 AND 72000 THEN (SELECT TOP 1 ft.wChipStoreType FROM @TranTable ft WHERE ft.TranID = tt.TranID AND ft.wTransferTranType = 'TO') ELSE ISNULL(tt.wChipStoreType,'STORE_C') END  
+						,wChipStoreType = CASE WHEN tt.TranID BETWEEN 70000 AND 79000 THEN (SELECT TOP 1 ft.wChipStoreType FROM @TranTable ft WHERE ft.TranID = tt.TranID AND ft.wTransferTranType = 'TO') ELSE ISNULL(tt.wChipStoreType,'STORE_C') END  
 						,wCustomerRid = @sTranCustomerRID  
 						,wCustomerCName = @sTranAgentCode 
 						,wNeedGroupTran = 'N'    
@@ -7222,7 +7304,7 @@ BEGIN
 							OR (tt.wTransferType = 'CAPITAL' AND tt.wType NOT IN ('M','S','F','C','G')))
 						AND @sSelfTransfer = 'N'
 						AND NOT (@sDiffCurrRtnMRate = 'Y' AND @sHardCodeFlow1 = 'N' AND tt.TranID = 1 ) -- OP#985 wDiffCurrRtnMRate = 'Y' HardCodeFlow1 = 'N' 第一個TRAN 唔做
-						AND tt.TranID NOT BETWEEN 70000 AND 72000
+						AND tt.TranID NOT BETWEEN 70000 AND 79000
 						--AND 'OFF2611' = 'OFF'
 
 				END   
@@ -9324,6 +9406,25 @@ BEGIN
 					WHERE tt.wTransferType = 'CAPITAL' AND tt.wType = 'F' AND tt.wTransferTranType = 'TO'
 					GROUP BY tt.wTranSeq,tt.wCompNo, tt.wCageCodeIn, tt.wTransferTranType, tt.wTransferType, tt.wType, tt.wChipStoreType, tt.wFxRate, tt.wCurrCode, IOUDtl.wRollSource, tt.RowID, tt.wRefNo, IOUDtl.wTranType, sctd.wMType
 					
+					--From Cash
+					IF (SELECT COUNT(*) FROM @TranTable WHERE wTransferTranType = 'FROM' AND wTransferType = 'CASH' ) = 1
+					BEGIN
+						INSERT INTO #sCapitalSourceFm
+						SELECT RunID = (SELECT COUNT(*) FROM #sCapitalSourceFm) + 1,
+                               wCompNo = tt.wCompNo,
+                               wCageCodeIn = tt.wCageCodeIn,
+                               wTransferType = tt.wTransferType,
+                               wTransferTranType = tt.wTransferTranType,
+                               wSourceType = 'CASH',
+                               wFmAmount = tt.wAmount,
+                               wAmount = tt.wAmount,
+                               wFxRate = 1,
+                               wCurrCode = tt.wCurrCode,
+                               wPairNum = 0
+						FROM @TranTable tt
+						WHERE wTransferTranType = 'FROM' AND wTransferType = 'CASH'
+					END
+
 					--SELECT * FROM #sCapitalSourceFm
 					--SELECT * FROM #sCapitalSourceTo
 
@@ -9332,12 +9433,14 @@ BEGIN
 
 						DECLARE @sCapitalCurrCode VARCHAR(3)
 						SELECT TOP 1 @sCapitalCurrCode = wCurrCode FROM @TranTable WHERE wTransferType = 'CAPITAL' AND wTransferTranType = 'TO'
-						
+
 						;WITH cteFmLocal AS (
 							SELECT tt.wTransferType, tt.wTransferTranType, tt.wChipStoreType, SUM(tt.wAmount) AS wAmount
 							FROM @TranTable tt 
 							WHERE tt.wIsInternalTran = 'N' AND  wAction = 'Y' AND tt.wCageCodeIn = @pCageCodeIn AND tt.wCurrCode = @sCapitalCurrCode AND tt.wTransferTranType = 'FROM'
 							GROUP BY tt.wTransferType, tt.wTransferTranType, tt.wChipStoreType
+						), cteGrpSourceFm AS (
+								SELECT wSourceType, SUM(wAmount) AS wAmount FROM #sCapitalSourceFm GROUP BY wSourceType
 						)
 
 						INSERT INTO #sCapitalSourceFm
@@ -9353,7 +9456,7 @@ BEGIN
                                wCurrCode = @sCapitalCurrCode,
                                wPairNum = 0
 						FROM cteFmLocal fl
-						INNER JOIN #sCapitalSourceFm fm
+						INNER JOIN cteGrpSourceFm fm
 						ON fl.wChipStoreType = fm.wSourceType
 						AND fl.wAmount <> ISNULL(fm.wAmount,0)
 
@@ -9365,6 +9468,8 @@ BEGIN
 								FROM @TranTable tt 
 								WHERE tt.wIsInternalTran = 'N' AND  wAction = 'Y' AND tt.wCageCodeIn = @pCageCodeIn AND tt.wCurrCode = @sCapitalCurrCode AND tt.wTransferTranType = 'FROM'
 								GROUP BY tt.wTransferType, tt.wTransferTranType, tt.wChipStoreType
+							), cteGrpSourceFm AS (
+								SELECT wSourceType, SUM(wAmount) AS wAmount FROM #sCapitalSourceFm GROUP BY wSourceType
 							)
 
 							INSERT INTO #sCapitalSourceFm
@@ -9380,9 +9485,9 @@ BEGIN
 								   wCurrCode = @sCapitalCurrCode,
 								   wPairNum = 0
 							FROM cteFmLocal fl
-							LEFT JOIN #sCapitalSourceFm fm
+							LEFT JOIN cteGrpSourceFm fm
 							ON fl.wChipStoreType = fm.wSourceType
-							AND fl.wAmount <> ISNULL(fm.wAmount,0)
+							WHERE fl.wAmount <> ISNULL(fm.wAmount,0)
 
 						END 
 						
@@ -10366,6 +10471,7 @@ BEGIN
 				AND ect.wDate >= @sStoreOutLimitPeriod
 				AND ect.wTranType = 'CR'
 				AND ect.wIsInternal = 'N'
+				AND ect.wPrtPage = 1
 				GROUP BY ic.wAgentCodeIn
 			), cteAgentStoreOut AS (			
 				SELECT rs.wTranAgentCodeIn , 

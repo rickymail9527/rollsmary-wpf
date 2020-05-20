@@ -12,7 +12,7 @@ CREATE TABLE [dbo].[AgentAccFormTranLog]
 [UsrSMSTelData] [xml] NULL,
 [AuthAccessData] [xml] NULL,
 [SunAppsPermissionData] [xml] NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[AgentAccFormTranLog] ADD CONSTRAINT [PK_AgentAccFormTranLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentAccFormTranLog] ADD CONSTRAINT [PK_AgentAccFormTranLog] PRIMARY KEY CLUSTERED  ([RowID])
 GO

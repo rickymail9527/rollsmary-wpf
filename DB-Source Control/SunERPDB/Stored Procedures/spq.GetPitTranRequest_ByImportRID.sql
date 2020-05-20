@@ -46,6 +46,7 @@ BEGIN
 		,AgentCodeIn VARCHAR(14)
 		,RecStatus CHAR(1)
 		,AgentCName NVARCHAR(50)
+		,LoginAppAgentCodeInDisplay nvarchar(30)
 		,UpdBy  bigint
 		,UpdDT  datetime2(7)
 	)
@@ -80,6 +81,7 @@ BEGIN
 		   ma.wAccountType AS AccountType,
 		   ptr.AgentCodeIn,
 		   ma.wCName AS AgentCName,
+		   ISNULL(ma2.wAgentCode_Display + ' ', '') + ISNULL(ma2.wCName, '') AS LoginAppAgentCodeInDisplay,
            ptr.UpdBy ,
            ptr.UpdDT FROM dbo.PitTranRequest_Api ptr
 		   INNER JOIN RollsMary.dbo.mAgent ma
@@ -92,6 +94,8 @@ BEGIN
 		   ON ett.RowID = ptr.TableTranRID 
 		   LEFT JOIN RollsMary.dbo.mTable mt
 		   ON ett.wTableCodeIn = mt.wTableCodeIn
+		   LEFT JOIN RollsMary.dbo.magent ma2
+		   ON ptr.loginAppAgentCodeIn = ma2.wAgentCodeIn
 		   WHERE ptr.UUID = @sUUID
 		)
 		
@@ -119,6 +123,7 @@ BEGIN
 		ptr.AgentCodeIn,
 		ptr.RecStatus,
 		ptr.AgentCName,
+		ptr.LoginAppAgentCodeInDisplay,
         ptr.UpdBy,
         ptr.UpdDT 
 		FROM ctePitTranRequest_Api ptr

@@ -9,5 +9,5 @@ CREATE TABLE [dbo].[eArchTable]
 [wCurrentExecutionDateTime] [datetime2] NOT NULL,
 [wNextExecutionDateTime] [datetime2] NOT NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [OLTP_DFG]
+)
 GO

@@ -143,7 +143,19 @@ BEGIN
     SELECT @pErrCode = 0, @pErrMsg = '';
 	BEGIN TRY
 	    -- Try to make the transaction scope as small as possible to reduce locking
-		
+		INSERT INTO #sCurrRate_IOU
+		(
+			CurrCode,
+			ToCurrCode,
+			FxRate,
+			RateType
+		)	
+		SELECT 
+			wToCurr AS wCurrCode,
+			wCurr AS wToCurrCode,
+			1 / ISNULL(wFxRate,1) AS wFxRate,
+			'D' AS wRateType
+		FROM RollsMary.dbo.fnGetCurrListByDate('HKD','', @pUpdDT)
 
 
 		IF @sBeginTranCount = 0 BEGIN
@@ -235,8 +247,6 @@ BEGIN
 		LEFT JOIN #sCurrRate_IOU scr 
 			ON eit.wCurrCode = scr.CurrCode
 		WHERE eit.wDate BETWEEN stccs.StartDate AND @sNowDate
-
-		
 
 
 		INSERT INTO #sAllRtnIOU

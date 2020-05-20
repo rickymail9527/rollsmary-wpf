@@ -977,6 +977,18 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public SetQRCodeInfoRp SetQRCodeInfo(SetQRCodeInfoRt pRt) {
+            SetQRCodeInfoRp _rtn;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetQRCodeInfo(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
 
         #region SUNAPPS
         public string SUNAPPS_GetQRCodeData(string pRt) {

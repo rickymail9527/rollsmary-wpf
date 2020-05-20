@@ -160,6 +160,19 @@ BEGIN
 		FxRate		NUMERIC(12,6),
 		RateType	CHAR(1)
 	)
+
+	-- added on 08/04/2020
+	CREATE TABLE #sAllRtnIOU(
+		SolutionRID			BIGINT,
+		AmtHKD				NUMERIC(18,4),
+		PenaltyRtnAmountHKD NUMERIC(18,4)
+	)
+
+	-- added on 08/04/2020
+	CREATE TABLE #sTmpCreditControlSolutionRefIOU (
+		SolutionRID  BIGINT,
+		IOURefNo	VARCHAR(15)
+	)
 	
 	CREATE TABLE #sCreditRefIOUUpdateList(
 		RowID		BIGINT,
@@ -554,8 +567,98 @@ BEGIN
 		INNER JOIN cteOverDueAmt coda
 		ON coda.AgentCodeIn = ccs.AgentCodeIn
 		
-		
+
+
 		END
+
+		-- 改方案日期的話 , recal 還左幾錢
+		IF (
+			SELECT COUNT(*)  
+			FROM #sCreditControlSolution sccs
+			INNER JOIN dbo.CreditControlSolution ccs
+			ON sccs.RowID = ccs.RowID
+			WHERE 
+			RecordState = 'U' 
+			AND (ccs.SolutionExpDate <> sccs.SolutionExpDate OR @sIsUpdateStartDate = 'Y')
+			) 
+		> 0 
+		BEGIN
+
+			INSERT INTO #sTmpCreditControlSolutionRefIOU
+			(
+				SolutionRID,
+				IOURefNo
+			)
+			SELECT DISTINCT
+			SolutionRID,
+			IOURefNo
+			FROM dbo.CreditControlSolutionRefIOU ccsri
+			INNER JOIN	#sCreditControlSolution stccs
+				ON stccs.RowID = ccsri.SolutionRID
+
+			INSERT INTO #sAllRtnIOU
+			(
+				SolutionRID,
+				AmtHKD,
+				PenaltyRtnAmountHKD
+			)
+			SELECT 
+			stccs.RowID AS SolutionRID,
+			eit.wAmount * ISNULL(CASE WHEN eit.wRateType = 'D' THEN scr.FxRate ELSE eit.wFxRate END, 1) AS AmtHKD,
+			eit.wPenaltyRtnAmount * ISNULL(CASE WHEN eit.wRateType = 'D' THEN scr.FxRate ELSE eit.wFxRate END, 1) AS PenaltyRtnAmountHKD
+			FROM #sCreditControlSolution stccs
+			INNER JOIN #sTmpCreditControlSolutionRefIOU tccsri
+				ON stccs.RowID = tccsri.SolutionRID
+			INNER JOIN RollsMary.dbo.eIOUTran eit
+				ON eit.wRefNo = tccsri.IOURefNo AND eit.wIOUType <> 'CH'
+					AND RIGHT(eit.wTranType, 1) = 'R'	
+					AND eit.wReturnType IN ('C', 'W', 'S', 'T')
+			LEFT JOIN #sCurrRate_IOU scr 
+				ON eit.wCurrCode = scr.CurrCode
+			WHERE eit.wDate BETWEEN stccs.StartDate AND stccs.SolutionExpDate
+
+			INSERT INTO #sAllRtnIOU
+			(
+				SolutionRID,
+				AmtHKD,
+				PenaltyRtnAmountHKD
+			)
+			SELECT
+			stccs.RowID AS SolutionRID,
+			esit.wAmount * ISNULL(CASE WHEN esit.wRateType = 'D' THEN scr.FxRate ELSE esit.wFxRate END, 1) AS AmtHKD,
+			esit.wPenaltyRtnAmount * ISNULL(CASE WHEN esit.wRateType = 'D' THEN scr.FxRate ELSE esit.wFxRate END, 1) AS PenaltyRtnAmountHKD
+			FROM  #sCreditControlSolution stccs
+			INNER JOIN #sTmpCreditControlSolutionRefIOU tccsri
+				ON stccs.RowID = tccsri.SolutionRID
+			INNER JOIN RollsMary.dbo.eSpecialIOUTran esit
+				ON esit.wRefNo = tccsri.IOURefNo AND esit.wIOUType <> 'CH'
+					AND RIGHT(esit.wTranType, 1) = 'R'	
+					AND esit.wReturnType IN ('C', 'W', 'S', 'T')
+			LEFT JOIN #sCurrRate_IOU scr 
+				ON esit.wCurrCode = scr.CurrCode
+			WHERE esit.wDate BETWEEN stccs.StartDate AND stccs.SolutionExpDate
+
+	
+
+			-- Update #sCreditControlSolution
+			;WITH cteSumRtnIOU AS (
+				SELECT 
+				SolutionRID,
+				SUM(AmtHKD) AS RealRtnAmt,
+				SUM(PenaltyRtnAmountHKD) AS RealPenaltyRtnAmt
+				FROM #sAllRtnIOU sari
+				GROUP BY sari.SolutionRID
+			)
+			UPDATE stccs
+			SET 
+			stccs.RealRtnAmt = ISNULL(csri.RealRtnAmt, 0 ),
+			stccs.RealPenaltyRtnAmt = ISNULL(csri.RealPenaltyRtnAmt, 0)
+			FROM #sCreditControlSolution stccs
+			LEFT JOIN cteSumRtnIOU csri
+				ON csri.SolutionRID = stccs.RowID
+
+		END
+
 		
 		-- 1.3 方案達標情況判定 (只有佢改過Postpone/EndDate, 先會做判定)
 		
@@ -756,6 +859,12 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sCurrRate_IOU') IS NOT NULL
         DROP TABLE #sCurrRate_IOU;
+	
+	IF OBJECT_ID('tempdb..#sAllRtnIOU') IS NOT NULL
+        DROP TABLE #sAllRtnIOU;
+	
+	IF OBJECT_ID('tempdb..#sTmpCreditControlSolutionRefIOU') IS NOT NULL
+        DROP TABLE #sTmpCreditControlSolutionRefIOU;
 
 	IF OBJECT_ID('tempdb..#sSolutionRowID') IS NOT NULL
         DROP TABLE #sSolutionRowID;

@@ -497,7 +497,7 @@ SELECT TOP 1
 				AND 
 					(@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran)
 				AND
-		            a.wAgentCodeIn IS NOT NULL and (a.wStatus='A' OR @pIncludeInactiveAccount='Y')
+		            a.wAgentCodeIn IS NOT NULL --and (a.wStatus='A' OR @pIncludeInactiveAccount='Y')
 				AND
 					(@pDept = '' OR @pDept = u.wDept)
                 AND (

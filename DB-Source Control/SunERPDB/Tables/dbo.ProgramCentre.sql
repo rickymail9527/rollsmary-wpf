@@ -24,7 +24,7 @@ CREATE TABLE [dbo].[ProgramCentre]
 [Remark] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ProgramCentre_Remark] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_ProgramCentre_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[ProgramCentre] ADD CONSTRAINT [PK_ProgramCentre] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[ProgramCentre] ADD CONSTRAINT [PK_ProgramCentre] PRIMARY KEY CLUSTERED  ([RowID])
 GO

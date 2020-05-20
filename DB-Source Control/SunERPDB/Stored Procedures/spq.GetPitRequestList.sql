@@ -115,6 +115,7 @@ CREATE TABLE #sPitTranRequest
 		UUID VARCHAR(30),
 		SettleUUID VARCHAR(30),
 		UpdBy BIGINT,
+		UpdByStaffName NVARCHAR(30),
 		UpdDT DATETIME2(7),
 		AUCOMM	CHAR(1),	
 		AUIOU	CHAR(1),
@@ -235,6 +236,7 @@ CREATE TABLE #sPitTranRequest
 	    UUID,
 	    SettleUUID,
 		UpdBy,
+		UpdByStaffName,
 	    UpdDT,
 	    AUCOMM,
 		AUIOU,
@@ -272,6 +274,7 @@ CREATE TABLE #sPitTranRequest
 		ptr.UUID,
 		ptr.SettleUUID,
 		ptr.UpdBy,
+		mu2.wCName AS UpdByStaffName,
 		ptr.UpdDT,
 		'N',
 		'N',
@@ -294,6 +297,8 @@ CREATE TABLE #sPitTranRequest
 		ON mu.RowID = ptr.FollowBy
 	LEFT JOIN RollsMary.dbo.mAgentExt mae 
 		ON mae.wAgentCodeIn = ptr.AgentCodeIn
+	LEFT JOIN RollsMary.dbo.mUsr mu2 
+		ON mu2.RowID = ptr.UpdBy
 
 		-- 拎戶主, 幕老, 伙記名
 	UPDATE sptr
@@ -383,7 +388,7 @@ CREATE TABLE #sPitTranRequest
 		ptrd.RollType NOT IN ('BPLAY')
 	
 	
-	;WITH cteATARefNo AS (
+	;WITH cteTmpATARefNo AS (
 		--SELECT
 		--ptrd.ReferNo,
 		--ISNULL(erc.wRefNo, '') AS ATARefNo
@@ -440,7 +445,7 @@ CREATE TABLE #sPitTranRequest
 		ptrd.RollTranNo,
 	    '' AS ReferNo,
 		ISNULL(erc.wRefNo, '') AS ATARefNo,
-		ercd.wRefNo AS RollingCenterDtlRefNo
+		ptrd.RollTranNo AS RollingCenterDtlRefNo
 		FROM
 		#sPitTranRequestDtl  ptrd
 		INNER JOIN RollsMary.dbo.eRollingCentreDtl ercd
@@ -477,9 +482,18 @@ CREATE TABLE #sPitTranRequest
 		--LEFT JOIN RollsMary.dbo.eRollTranDtlBPlay etdbp ON ptrd.ReferNo = etdbp.wBPlayTranRefNo
 		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd2.ReferNo
         
+	),
+	cteATARefNo AS (
+		SELECT 
+			DISTINCT
+			c.PitTranRequestRID,
+            c.RowID,
+            c.RollTranNo,
+            c.ReferNo,
+            c.ATARefNo,
+            c.RollingCenterDtlRefNo
+		FROM cteTmpATARefNo c
 	)
-
-	
 	SELECT 
 		ptr.RowID,
 		ptr.TicketNumber,
@@ -503,7 +517,7 @@ CREATE TABLE #sPitTranRequest
 		ptr.ResponseRemark,
 		ptr.IsIVR,
 		ptr.FollowBy, 
-		ptr.FollowByStaffName,
+		ptr.FollowByStaffName AS UpdByStaffName,
 		ptrd.RollTranNo,
 		ptrd.RollType,
 		ptrd.ReferNo,
@@ -511,7 +525,7 @@ CREATE TABLE #sPitTranRequest
 		ptrd.CurrCode,
 		ptrd.Amt,
 		ptr.UpdBy,
-		ptrd.UpdByStaffName,
+		ptr.UpdByStaffName AS FollowByStaffName,
 		ptr.UUID,
 		ptr.SettleUUID,
 		ptr.UpdDT,
