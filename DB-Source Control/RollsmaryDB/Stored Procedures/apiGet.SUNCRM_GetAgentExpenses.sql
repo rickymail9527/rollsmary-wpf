@@ -13,18 +13,18 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentExpenses]
 AS
 BEGIN
 	SET NOCOUNT ON;
-        DECLARE @Result TABLE
-            (
-              wAgentCodeIn VARCHAR(14) ,
-              wAvgExpAmtHKD DECIMAL(18, 4) ,
-              wAmountHKD_eat DECIMAL(18, 4) ,
-              wAmountHKD_stay DECIMAL(18, 4) ,
-              wAmountHKD_tran DECIMAL(18, 4) ,
-              wAmountHKD_shop DECIMAL(18, 4) ,
-              wAmountHKD_entertain DECIMAL(18, 4) ,
-              wSuggestRefuneAmtHKD DECIMAL(18, 4),
-			  wThisMonthSuggestRefuneAmtHKD DECIMAL(18, 4)		-- OP#17549  API : apisuncrm/V1/GetAgentExpenses review suggest_comp_amount_HKD field 及 加新欄位 20180409
-            );
+     --   DECLARE @Result TABLE
+     --       (
+     --         wAgentCodeIn VARCHAR(14) ,
+     --         wAvgExpAmtHKD DECIMAL(18, 4) ,
+     --         wAmountHKD_eat DECIMAL(18, 4) ,
+     --         wAmountHKD_stay DECIMAL(18, 4) ,
+     --         wAmountHKD_tran DECIMAL(18, 4) ,
+     --         wAmountHKD_shop DECIMAL(18, 4) ,
+     --         wAmountHKD_entertain DECIMAL(18, 4) ,
+     --         wSuggestRefuneAmtHKD DECIMAL(18, 4),
+			  --wThisMonthSuggestRefuneAmtHKD DECIMAL(18, 4)		-- OP#17549  API : apisuncrm/V1/GetAgentExpenses review suggest_comp_amount_HKD field 及 加新欄位 20180409
+     --       )
 
 		--SELECT * FROM @Result RETURN
 
@@ -91,7 +91,7 @@ BEGIN
                                 cteExpTran.wAmountHKD
                        FROM     cteExpTran
                      )
-            INSERT  INTO @Result
+            --INSERT  INTO @Result
                     SELECT  @pAgentCodeIn AS wAgentCodeIn ,
                             SUM(CASE WHEN cteAllExp.wExpCategory = 'ALL' THEN cteAllExp.wAmountHKD
                                      ELSE 0
@@ -115,8 +115,8 @@ BEGIN
 							@pThisMthCompAmount AS wThisMonthSuggestRefuneAmtHKD		-- OP#17549  API : apisuncrm/V1/GetAgentExpenses review suggest_comp_amount_HKD field 及 加新欄位 20180409
                     FROM    cteAllExp;	
 
-        SELECT  *
-        FROM    @Result r;
+        --SELECT  *
+        --FROM    @Result r;
 
     END;
 

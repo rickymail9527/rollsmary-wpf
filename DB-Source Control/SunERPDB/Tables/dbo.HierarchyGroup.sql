@@ -11,7 +11,7 @@ CREATE TABLE [dbo].[HierarchyGroup]
 [CrtDT] [datetime2] NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[HierarchyGroup] ADD CONSTRAINT [PK__Hierarch__FFEE74515D06C39F] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[HierarchyGroup] ADD CONSTRAINT [PK__Hierarch__FFEE74515D06C39F] PRIMARY KEY CLUSTERED  ([RowID])
 GO

@@ -33,22 +33,22 @@ BEGIN
 	
 		DECLARE @sresultTable TABLE
 			(
-				RowID	bigint,
-				CompNo	int,
-				CageCodeIn	varchar(14),
-				CrtTimestamp	datetime2(7),
-				AgentCodeIn	varchar(14),
-				NoticeGrp	varchar(10),
-				Notice	nvarchar(max),
-				NoticeDate	Date,
-				ApprovalRemark	nvarchar(1000),
-				ApprovalStatus	char(1),
+				RowID					bigint,
+				CompNo					int,
+				CageCodeIn				varchar(14),
+				CrtTimestamp			datetime2(7),
+				AgentCodeIn				varchar(14),
+				NoticeGrp				varchar(10),
+				Notice					nvarchar(max),
+				NoticeDate				Date,
+				ApprovalRemark			nvarchar(1000),
+				ApprovalStatus			char(1),
 				ApprovalStatusTitle		NVARCHAR(30), -- 審批狀態
-				ApprovedBy	bigint,
-				ApprovedByCName	nvarchar(30),
-				UpdBy	bigint,
-				UpdByCName nvarchar(30),
-				UpdDT datetime2(7),
+				ApprovedBy				bigint,
+				ApprovedByCName			nvarchar(30),
+				UpdBy					bigint,
+				UpdByCName				nvarchar(30),
+				UpdDT					datetime2(7),
 				AgentCode_Display		NVARCHAR(30), -- added on 22/10/2019
 				AgentCName				NVARCHAR(50), -- added on 22/10/2019
 				AgentEName				NVARCHAR(40), -- added on 22/10/2019
@@ -59,31 +59,33 @@ BEGIN
 				SupervisorSuggestion	nvarchar(1000),
 				SupervisorStatus		char(1),
 				PresidentSuggestion		nvarchar(1000),
+				SmsText					NVARCHAR(1000), -- added on 09/04/2020
 				ApproverLst				NVARCHAR(1000)
 			)
 
 			SELECT * FROM @sresultTable st
 			RETURN
-	*/
+	--*/
 		
 		CREATE TABLE #sTmpResult (
-			RowID	bigint,
-			CompNo	int,
-			CageCodeIn	varchar(14),
-			CrtTimestamp	datetime2(7),
-			AgentCodeIn	varchar(14),
-			NoticeGrp	varchar(10),
-			Notice	nvarchar(max),
-			NoticeDate	Date,
-			ApprovalRemark	nvarchar(1000),
-			ApprovalStatus	char(1),
+			RowID					BIGINT,
+			CompNo					INT,
+			CageCodeIn				VARCHAR(14),
+			CrtTimestamp			DATETIME2(7),
+			AgentCodeIn				VARCHAR(14),
+			NoticeGrp				VARCHAR(10),
+			Notice					NVARCHAR(max),
+			NoticeDate				DATE,
+			ApprovalRemark			NVARCHAR(1000),
+			ApprovalStatus			CHAR(1),
 			ApprovalStatusTitle		NVARCHAR(30), 
-			ApprovedBy	bigint,
-			ApprovedByCName	nvarchar(30),
-			UpdBy	bigint,
-			UpdByCName nvarchar(30),			
+			ApprovedBy				BIGINT,
+			ApprovedByCName			NVARCHAR(30),
+			UpdBy					BIGINT,
+			UpdByCName				NVARCHAR(30),			
 			AgentCode_Display		NVARCHAR(30), 
-			AgentCName				NVARCHAR(50), 
+			AgentCName				NVARCHAR(50),
+			AgentNickName			NVARCHAR(40), -- added on 09/04/2020 -- null 
 			AgentEName				NVARCHAR(40), 
 			UpdDT					DATETIME2(7),
 			CreditFollower			NVARCHAR(30),			
@@ -91,14 +93,14 @@ BEGIN
 			NoticeTitleCH			NVARCHAR(50),
 			ApproverSuggestion		nvarchar(1000),
 			SupervisorSuggestion	nvarchar(1000),
-			SupervisorStatus		char(1),
-			PresidentSuggestion		nvarchar(1000)
+			SupervisorStatus		CHAR(1),
+			PresidentSuggestion		nvarchar(1000),
 		)
 
 		CREATE TABLE #sApproverLst (
-		UserID	BIGINT,
-		CName	NVARCHAR(30),
-		ApproverType VARCHAR(20)
+			UserID				BIGINT,
+			CName				NVARCHAR(30),
+			ApproverType		VARCHAR(20)
 		)
 
 		CREATE TABLE #sTeamList (
@@ -163,6 +165,7 @@ BEGIN
 		                          UpdByCName ,
 		                          AgentCode_Display ,
 		                          AgentCName ,
+								  AgentNickName , -- added on 09/04/2020 -- null
 		                          AgentEName ,
 								  UpdDT,
 		                          CreditFollower ,
@@ -189,6 +192,7 @@ BEGIN
 		   ISNULL(u1.wCName,N'') AS UpdByCName,
 		   ma.wAgentCode_Display AS AgentCode_Display,
 		   ma.wCName AS AgentCName,
+		   ma.wNickName AS AgentNickName , -- added on 09/04/2020 
 		   ma.wEName AS AgentEName,
 		    ccn.UpdDT,
 		   ISNULL(stl.UsrName, N'') CreditFollower,
@@ -232,8 +236,8 @@ BEGIN
 	SELECT ap.UserID, mu.wCName AS CName, ap.ApproverType FROM dbo.Approver ap
 	INNER JOIN RollsMary.dbo.mUsr mu ON ap.UserID = mu.RowID
 	WHERE ap.ApproverType = CASE WHEN @sApprovalStatus = 'C' THEN 'PRESIDENT' WHEN @sApprovalStatus = 'P' THEN 'APPROVER' WHEN @sApprovalStatus = 'S' THEN 'SUPERVISOR' ELSE ''END
-	AND ap.RecStatus = 'A' AND @sApprovalStatus IN ('C', 'P', 'S')
-	AND ap.GroupType = 'CREDITNOTICEV2'
+	AND ap.RecStatus = 'A' AND @sApprovalStatus IN ('C', 'P', 'S') AND ap.GroupType = 'CREDITNOTICEV2'
+
 	SET @sApproverJson = (
 	SELECT UserID,
            CName,
@@ -241,33 +245,39 @@ BEGIN
 	FOR JSON AUTO, INCLUDE_NULL_VALUES, WITHOUT_ARRAY_WRAPPER 
 	)
 
-	SELECT RowID ,
-           CompNo ,
-           CageCodeIn ,
-           CrtTimestamp ,
-           AgentCodeIn ,
-           NoticeGrp ,
-           Notice ,
-           NoticeDate ,
-           ApprovalRemark ,
-           ApprovalStatus ,
-		   ApprovalStatusTitle,
-           ApprovedBy ,
-           ApprovedByCName ,
-           UpdBy ,
-           UpdByCName ,
-           UpdDT ,
-           AgentCode_Display ,
-           AgentCName ,
-           AgentEName ,
-           CreditFollower ,
-		   NoticeTitle,
-           NoticeTitleCH ,
-           ApproverSuggestion ,
-           SupervisorSuggestion ,
-           SupervisorStatus ,
-           PresidentSuggestion,
-		   @sApproverJson AS ApproverLst FROM #sTmpResult
+	SELECT 
+	sr.RowID ,
+    sr.CompNo ,
+    sr.CageCodeIn ,
+    sr.CrtTimestamp ,
+    sr.AgentCodeIn ,
+    sr.NoticeGrp ,
+    sr.Notice ,
+    sr.NoticeDate ,
+    sr.ApprovalRemark ,
+    sr.ApprovalStatus ,
+	sr.ApprovalStatusTitle,
+    sr.ApprovedBy ,
+    sr.ApprovedByCName ,
+    sr.UpdBy ,
+    sr.UpdByCName ,
+    sr.UpdDT ,
+    sr.AgentCode_Display ,
+    sr.AgentCName ,
+    sr.AgentEName ,
+    sr.CreditFollower ,
+	sr.NoticeTitle,
+    sr.NoticeTitleCH ,
+    sr.ApproverSuggestion ,
+    sr.SupervisorSuggestion ,
+    sr.SupervisorStatus ,
+    sr.PresidentSuggestion,
+	-- SMS Col
+	N'[待信貸回覆](css://text?sp_text_color=#FF0000&sp_text_style=bold)' + CHAR(10) + CHAR(10) +
+	N'通報審批: [' + CAST(sr.RowID AS VARCHAR(14)) + N'](assistant://credit_control_notice?rowid=' + CAST(sr.RowID AS VARCHAR(14)) + N'&status=PENDING)' + CHAR(10) + CHAR(10) +
+	N'戶口：['+ sr.AgentCode_Display + N'](rollsmary://'+ sr.AgentCodeIn + N') ' +  sr.AgentCName + CASE WHEN ISNULL(sr.AgentNickName, '') != '' THEN '(' + sr.AgentNickName + ')' ELSE '' END AS  SmsText, -- added on 08/04/2020
+	@sApproverJson AS ApproverLst 
+	FROM #sTmpResult sr
 	
 		IF OBJECT_ID('tempdb..#sTmpResult') IS NOT NULL
 		DROP TABLE #sTmpResult

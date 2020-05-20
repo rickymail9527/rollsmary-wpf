@@ -8,7 +8,7 @@ CREATE TABLE [dbo].[CreditTeamMember]
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_CreditTeamMember_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_CreditTeamMember_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [IsLeader] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CreditTeamMember_IsLeader] DEFAULT ('N')
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[CreditTeamMember] ADD CONSTRAINT [PK_CreditTeamMember] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[CreditTeamMember] ADD CONSTRAINT [PK_CreditTeamMember] PRIMARY KEY CLUSTERED  ([RowID])
 GO

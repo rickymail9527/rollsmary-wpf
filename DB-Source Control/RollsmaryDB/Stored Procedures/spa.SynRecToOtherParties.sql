@@ -754,6 +754,8 @@ BEGIN
 					
 			/*******************/
 			-- Sync To Poker 一熊  OP#25936	
+		/*
+		
 			SET @sSyncUrl= ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_POKER_AGENTPROFILE_SUNAPP_URL' ), '');	
 				IF (@sAgent_Type IN ('AGENT') AND @sAgent_AuthIdentity != 'MDBOSS') AND @sSyncUrl != '' BEGIN	
 				SET @sApiName = 'SUN_POKER';
@@ -830,12 +832,12 @@ BEGIN
 									@pErrMsg = @pErrMsg OUTPUT
 				END
 			END
+					   
 
-
-
-		  IF (@pActionType = 'I' AND ISNULL(@sPokerPassword,'') <> '') BEGIN			
+			 IF (@pActionType = 'I' AND ISNULL(@sPokerPassword,'') <> '') BEGIN			
 			/*******************/
-			-- Sync To Poker 一熊  update_agent
+			-- Sync To Poker 一熊  update_agent		
+
 			SET @sSyncUrl= ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SYNC_POKER_AGENTPROFILE_SUNAPP_URL' ), '');	
 				IF (@sAgent_Type IN ('AGENT') AND @sAgent_AuthIdentity != 'MDBOSS') AND @sSyncUrl != '' BEGIN	
 				SET @sApiName = 'SUN_POKER';
@@ -884,9 +886,7 @@ BEGIN
 							SET @sDataStr = (SELECT '{"agent_code_in":"' + m.wAgentCodeIn+ '"}'  
 											FROM #sSyncAgentList m
 											)
-																					
-
-					
+																									
 												
 											
 				IF @sDataStr <> ''
@@ -909,7 +909,7 @@ BEGIN
 				END
 			END
 			END
-
+			*/
 
 			/*******************/
 			-- Sync To SUNPBX  OP#23671					
@@ -1429,19 +1429,4 @@ END
 			AND wCrtDt > '2017/11/01 14:56'
 	ORDER BY wCrtDt Desc
 */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 GO

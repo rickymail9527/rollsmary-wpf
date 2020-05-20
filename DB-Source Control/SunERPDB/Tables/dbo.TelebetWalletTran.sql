@@ -28,7 +28,7 @@ CREATE TABLE [dbo].[TelebetWalletTran]
 [AuthBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL,
 [PitDate] [date] NOT NULL CONSTRAINT [DF_TelebetWalletTran_PitDate] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -102,5 +102,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetWalletTran] ADD CONSTRAINT [PK_TelebetWalletTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetWalletTran] ADD CONSTRAINT [PK_TelebetWalletTran] PRIMARY KEY CLUSTERED  ([RowID])
 GO

@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetPitTranTableFollowCancel]
-	@pTableFollowRID		BIGINT,
+	@pXML					XML,
 	@pUpdBy					BIGINT,
     @pMainCompNo			INT,
 	@pTestMode				INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
@@ -21,6 +21,23 @@ BEGIN
 		@sUpdDt					DATETIME2 = dbo.fnUTC8Now(),
 		@sPitTranTableFollowXML XML; -- prepare XML variable
 
+	CREATE TABLE #sPitTranTableFollowRID(
+		RowID				BIGINT
+	)
+
+
+	INSERT INTO	#sPitTranTableFollowRID
+	(
+	    RowID
+	)
+	SELECT
+	RowID			= T.tmp.value('@RowID', 'BIGINT')
+	FROM @pXML.nodes('/DataSet/Record') T (tmp)
+    WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL
+
+
+	SET @sBeginTranCount = @@trancount;
+    SELECT @pErrCode = 0, @pErrMsg = '';
 	
 	BEGIN TRY
 	    -- Try to make the transaction scope as small as possible to reduce locking
@@ -31,7 +48,7 @@ BEGIN
 
 		SET @sPitTranTableFollowXML = ''
 
-		-- get the original record by its RowID
+		-- get the original records by their RowIDs
 		-- no need the check for its RecStatus, coz it should be 'A'
 		;WITH cteTempPitTranTableFollow AS(
 			SELECT 
@@ -46,8 +63,8 @@ BEGIN
             pttf.UpdBy,
             pttf.UpdDT 
 			FROM dbo.PitTranTableFollow pttf
-			WHERE
-			pttf.RowID = @pTableFollowRID
+			INNER JOIN #sPitTranTableFollowRID spttfr
+				ON pttf.RowID = spttfr.RowID
 		)
 		SELECT @sPitTranTableFollowXML = (
 			SELECT
@@ -73,18 +90,7 @@ BEGIN
 		                               @pErrCode = @pErrCode OUTPUT, -- int
 		                               @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
   
-		-- unused logic commented on 24/06/2019
-		--UPDATE pttf
-		--SET 
-		--pttf.RecStatus = 'T',
-		--pttf.UpdBy = @pUpdBy,
-		--pttf.UpdDT = @sUpdDt
-		--FROM
-		--dbo.PitTranTableFollow pttf
-		--WHERE
-		--pttf.RowID = @pTableFollowRID
-		--AND
-		--pttf.RecStatus = 'A'
+
 
        IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
             IF @pTestMode = 1
@@ -125,6 +131,12 @@ BEGIN
             ELSE
                 THROW;
         END CATCH;
+
+
+
+		IF OBJECT_ID('tempdb..#sPitTranTableFollowRID') IS NOT NULL
+		DROP TABLE #sPitTranTableFollowRID
+
 END
 
 

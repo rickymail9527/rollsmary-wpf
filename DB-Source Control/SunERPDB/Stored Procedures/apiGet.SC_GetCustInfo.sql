@@ -85,7 +85,7 @@ BEGIN
 		)
 		SELECT 
 			ptc.PitTranRID AS wCustWinLossTranRID,
-			SUM(ptc.Amt) * 10000 AS wLeaveAmt 			
+			SUM(ptc.Amt)   AS wLeaveAmt 			
 		INTO #WinLossLeaveAmt
 		FROM dbo.PitTranCapital ptc 
 		INNER JOIN dbo.PitTran pt
@@ -106,20 +106,32 @@ BEGIN
 				@pCageCodeIn = ''
 				OR pt.CageCodeIn = @pCageCodeIn  
 				)
+			AND ptc.RecStatus = 'A'
+			AND pt.RecStatus <> 'D'
 		GROUP BY ptc.PitTranRID
 		CREATE CLUSTERED INDEX IDX_Agent_TranRID ON #WinLossLeaveAmt(wCustWinLossTranRID)
 
 		;WITH ctePitTranCapitalAmt AS (
-		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
-		FROM  dbo.PitTranCapital  ptc 
-		WHERE ptc.RecType='Capital'
-		GROUP BY ptc.PitTranRID
+		    SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
+		    FROM  dbo.PitTranCapital  ptc 
+		    WHERE ptc.RecType='Capital'
+			AND ptc.RecStatus = 'A'
+		    GROUP BY ptc.PitTranRID
 		),
+		ctePitTranLevelAmt AS (
+			SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
+			FROM  dbo.PitTranCapital  ptc 
+			WHERE ptc.RecType='Leave'
+			AND ptc.RecStatus = 'A'
+			GROUP BY ptc.PitTranRID
+	            ),
 		ctePitTranSummary AS (
-			SELECT pt.RowID, pt.RollTranNo, ptr.WinLoss, ptr.Rolling, ptc.CapitalAmt
+			SELECT pt.RowID, pt.RollTranNo, (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) AS WinLoss, ptr.Rolling, ptc.CapitalAmt
 			FROM dbo.PitTran pt WITH (NOLOCK)
 			LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 			LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
+			LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
+		    WHERE pt.RecStatus <>'D'
 		),cteAllRollTran AS
 		(
 			Select rt.RowID, rt.wAgentCodeIn, rt.wCurrCode, rt.wInDateTime, rt.wStatus, rt.wShowType, rt.wRefNoBPlay, rt.wRefNoOperate, rt.wTelbSessionID,
@@ -133,7 +145,9 @@ BEGIN
 			from RollsMary.dbo.eRollTran ert  WITH (nolock)
 			LEFT JOIN ctePitTranSummary ptsy ON ptsy.RollTranNo=ert.wTranNo
 		)
-		SELECT pt.RowID, pt.RollTranNo AS wRollTranNo, ptc.ReferRID AS wCustomerRid,  ISNULL(ma.wCName, ISNULL(ct.CustName,ptc.CustName)) AS  wCustCName, rt.CapitalAmt AS wCapitalAmt, rt.Rolling AS wRollingAmt, rt.WinLoss AS wWinLoss, pt.CheckInDT AS wRealStartTime, pt.CheckOutDT AS wRealEndTime, 
+		SELECT pt.RowID, pt.RollTranNo AS wRollTranNo, ptc.ReferRID AS wCustomerRid,  
+		         (CASE WHEN ptc.CustType IN ('OWNER','AUTH','BOSS') THEN ma.wCName WHEN ptc.CustType = 'CUST' THEN ct.CustName WHEN ptc.CustType  ='TELBCUST' THEN mcust.wTelbCustomerID ELSE ptc.CustName END)  AS  wCustCName, 
+				rt.CapitalAmt AS wCapitalAmt, rt.Rolling AS wRollingAmt, rt.WinLoss AS wWinLoss, pt.CheckInDT AS wRealStartTime, pt.CheckOutDT AS wRealEndTime, 
 				pt.remark AS wRemark, pt.UpdDT AS wUpdDt, pts.TableRID as wTableCodeIn, CONVERT(VARCHAR(10), pts.SeatID)  as wSeatID, pts.SeatType AS wSeatType,
 				rt.wAgentCodeIn as wRollAgentCodeIn, rt.wCurrCode as wRollCurrCode, 
 				rt.wInDateTime as wRollInDateTime, rt.wStatus as wRollStatus, rt.wShowType, rt.wRefNoOperate, rt.wTelbSessionID,
@@ -148,9 +162,10 @@ BEGIN
 		FROM dbo.PitTran pt
 	--	INNER JOIN #stemp_PitTranSummary ptsy ON ptsy.RowID=pt.RowID
 		INNER JOIN dbo.PitTranSeat pts ON pts.PitTranRID =pt.RowID AND pts.RecStatus='A'
-		INNER JOIN dbo.PitTranCust ptc ON ptc.PitTranRID =pt.RowID		
+		LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'
 		LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
 		LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
+		LEFT JOIN RollsMary.dbo.mCustomer AS mcust ON ptc.ReferRID = mcust.RowID AND ptc.CustType = 'TELBCUST'
 		INNER join cteAllRollTran rt WITH (nolock) on rt.wTranNo = pt.RollTranNo
 		WHERE pt.PitDate = @pDate
 			AND (@pAgentCodeIn = '' OR rt.wAgentCodeIn = @pAgentCodeIn) 
@@ -164,6 +179,7 @@ BEGIN
 				 @pCageCodeIn = ''
 				 OR pt.CageCodeIn = @pCageCodeIn
 				)
+			AND pt.RecStatus <>'D'
 		CREATE CLUSTERED INDEX IDX_Agent_TranNo ON #WinLossTran(wRollAgentCodeIn, wRollTranNo)
 	--Select * from #WinLossTran
 		----------------------------------------
@@ -173,6 +189,7 @@ BEGIN
 			WHERE ptc.IsAddCapital='Y' AND ptc.PitDate IS NULL
 				AND ptc.PitTranRID  IN (SELECT RowID FROM #WinLossTran)
 				AND RecType = 'CAPITAL'
+				AND ptc.RecStatus = 'A'
 			GROUP BY ptc.PitTranRID ,  ptc.PitDate
 		) 
 		,cteWinLossTranGroup AS (
@@ -258,14 +275,6 @@ BEGIN
 	
 
 END
-
-
-
-
-
-
-
-
 
 
 

@@ -33729,7 +33729,7 @@
     <value>戶主名</value>
   </data>
   <data name="txtQRCode_Submit" xml:space="preserve">
-    <value>繼續操作</value>
+    <value>繼續操作 - 跳到票單管理</value>
   </data>
   <data name="txtQRCode_Cancel" xml:space="preserve">
     <value>取消操作</value>
@@ -33854,4 +33854,15 @@
   <data name="msgEditAgentTypeErr7" xml:space="preserve">
     <value>延伸日期限制, 不能延期</value>
   </data>
+
+  <data name="txtQRCode_Apps" xml:space="preserve">
+    <value>戶口即時服務</value>
+  </data>
+  <data name="typePOPROLLINGFUNDPROCESSING_Core" xml:space="preserve">
+    <value>資金處理</value>
+  </data>
+  <data name="action_QRCODE_type" xml:space="preserve">
+    <value>QRCODE</value>
+  </data>
+
 </root>

@@ -154,5 +154,3 @@ BEGIN
 
 END
 GO
-GRANT EXECUTE ON  [spq].[GetAgentAccTypeCalAccountTypeV4] TO [ITUserSU]
-GO

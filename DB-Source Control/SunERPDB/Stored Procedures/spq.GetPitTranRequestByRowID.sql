@@ -15,6 +15,8 @@ BEGIN
 
 	/*
 	DECLARE @sResult TABLE (
+		CompNo					INT, -- added on 20/04/2020
+		CageCodeIn				varchar(14), -- added on 20/04/2020
 		TicketNumber			VARCHAR(10), 
 		TickType                VARCHAR(5), -- added on 14/11/2019
 		ReferTable				VARCHAR(30), 
@@ -29,11 +31,20 @@ BEGIN
 		TranType				VARCHAR(20),
 		SeqNo					INT,
 		RecStatus				CHAR(1),
+		IsIVR					char(1), -- added on 20/04/2020
+		IVRPwd					varchar(500), -- added on 20/04/2020
+		ImportRID				BIGINT, -- added on 20/04/2020
+		FollowBy				BIGINT, -- added on 20/04/2020
+		AuthAgentCodeIn			varchar(14), -- added on 20/04/2020
+		IVRType					varchar(20), -- added on 20/04/2020
+		TableTranRID			bigint, -- added on 20/04/2020
+		AppointmentCode			varchar(14), -- added on 20/04/2020
+
 		
-		ShowType				VARCHAR(5),
-		RollType				VARCHAR(20),
-		CurrCode				VARCHAR(3),
-		Amt						NUMERIC(18,4),
+		ShowType				VARCHAR(5), -- dbo.PitTranRequestDtl
+		RollType				VARCHAR(20), -- dbo.PitTranRequestDtl
+		CurrCode				VARCHAR(3), -- dbo.PitTranRequestDtl
+		Amt						NUMERIC(18,4), -- dbo.PitTranRequestDtl
 		RequestRemark			NVARCHAR(2000),
 		ResponseRemark			NVARCHAR(2000),
 		UUID					VARCHAR(30),
@@ -75,6 +86,8 @@ BEGIN
 	END
 	
 	SELECT 
+		ptr.CompNo, -- added on 20/04/2020
+		ptr.CageCodeIn, -- added on 20/04/2020
         ptr.TicketNumber,   
 		ptr.TickType, 
 		ptr.ReferTable,
@@ -89,6 +102,16 @@ BEGIN
         ptr.TranType,
         ptr.SeqNo,
 		ptr.RecStatus,
+		ptr.IsIVR, -- added on 20/04/2020
+		ptr.IVRPwd, -- added on 20/04/2020
+		ptr.ImportRID, -- added on 20/04/2020
+		ptr.FollowBy, -- added on 20/04/2020
+		ptr.AuthAgentCodeIn, -- added on 20/04/2020
+		ptr.IVRType, -- added on 20/04/2020
+		ptr.TableTranRID, -- added on 20/04/2020
+		ptr.AppointmentCode, -- added on 20/04/2020
+
+
 		ptrd.ShowType,
 		ptrd.RollType,
 		ptrd.CurrCode,

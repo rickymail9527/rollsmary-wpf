@@ -23,6 +23,7 @@ BEGIN
             dlog.wAgentCodeIn, 
             dlog.wRemark, 
             wRemarkDt = FORMAT(dlog.wRemarkDt, 'yyyy-MM-dd HH:mm:ss'), 
+            dlog.wIsHighly,
             dlog.wStatus,
             dlog.wCrtDt, 
             wUpdByDept = CASE mu.wDept WHEN 'DEVELOP'   THEN 'MD'

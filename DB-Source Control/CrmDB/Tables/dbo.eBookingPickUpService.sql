@@ -35,9 +35,9 @@ CREATE TABLE [dbo].[eBookingPickUpService]
 [wDepartDt] [datetime2] NOT NULL CONSTRAINT [DF_eBookingPickUpService_wDepartDt] DEFAULT ('0001-01-01 00:00:00.0000000'),
 [wArrivalDt] [datetime2] NOT NULL CONSTRAINT [DF_eBookingPickUpService_wArrivalDt] DEFAULT ('0001-01-01 00:00:00.0000000'),
 [wUnqualifiedRid] [bigint] NOT NULL CONSTRAINT [DF_eBookingPickUpService_wUnqualifiedRid] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingPickUpService] ADD CONSTRAINT [PK_eBookingPickUpService] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingPickUpService] ADD CONSTRAINT [PK_eBookingPickUpService] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBookingPickUpService_01] ON [dbo].[eBookingPickUpService] ([wBookingRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBookingPickUpService_01] ON [dbo].[eBookingPickUpService] ([wBookingRid])
 GO

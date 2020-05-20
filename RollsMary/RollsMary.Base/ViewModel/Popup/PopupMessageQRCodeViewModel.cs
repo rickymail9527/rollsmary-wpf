@@ -1,6 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using System.Windows.Media;
 
 namespace RollsMary.Base.ViewModel.Popup {
@@ -56,7 +57,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             get {
                 return __SubmitCommand ??
                        (__SubmitCommand =
-                           new RelayCommand(() => PopupClose(true))
+                           new RelayCommand(() => OnSubmitCommand())
                        );
             }
         }
@@ -84,6 +85,9 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                 RaisePropertyChanged("VisMissingAgent");
                 RaisePropertyChanged("VisWrongAgentName");
+                RaisePropertyChanged("VisWrongAgentMsg");
+                RaisePropertyChanged("VisBtn");
+                RaisePropertyChanged("VisHeaderMsg");
 
             }
         }
@@ -117,12 +121,34 @@ namespace RollsMary.Base.ViewModel.Popup {
         public bool VisMissingAgent {
             get { return wErrType == "MISSING_AGENT"; }
         }
+
         public bool VisWrongAgentName {
             get { return wErrType == "WRONG_CNAME"; }
         }
 
+        public bool VisWrongAgentMsg {
+            get { return wErrType != ""; }
+        }
+        public bool VisHeaderMsg {
+            get { return wErrType == ""; }
+        }
 
+        public bool VisBtn {
+            get { return wErrType == "" || wErrType == "WRONG_CNAME"; }
+        }
 
+        public void OnSubmitCommand() {
+
+            Set_FunctionEvent("SKIP_AUTH", (wErrType == "" ? "Y" : "N"), typeof(string));
+
+            Check_ActionCodeProcess("QRCODE", new Share.Models.ModelBase(), "PITREQUESTLST");
+            
+        }
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pFunctionCd == "PITREQUESTLST" && pActionType == "QRCODE") {
+                PopupClose(true);
+            }
+        }
 
 
         #endregion

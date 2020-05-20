@@ -15,7 +15,9 @@ BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
-
+	--DECLARE
+	--@pPitTranRID			BIGINT = 80000000011173,
+	--@pPitDate			DATE = ''
 /*
 	DECLARE @sResult TABLE (
 		PitTranRID				BIGINT,
@@ -87,13 +89,15 @@ BEGIN
 		ReferRID			BIGINT,
 		CustName			NVARCHAR(50),
 		CustNickName		NVARCHAR(50),
-		CustNameDisplay		NVARCHAR(110)
+		CustNameDisplay		NVARCHAR(110),
+		IsCust				CHAR(1)
 	)
 
 	CREATE TABLE #sPitCustList (
 		PitTranRID			BIGINT,
 		CustType			VARCHAR(10),
-		CustNameDisplay		NVARCHAR(500)
+		CustNameDisplay		NVARCHAR(500),
+		IsCust				CHAR(1)
 	)
 
 	CREATE TABLE #sPitWinLoss (
@@ -297,7 +301,8 @@ BEGIN
 	    ReferRID,
 	    CustName,
 	    CustNickName,
-		CustNameDisplay
+		CustNameDisplay,
+		IsCust
 	)
 	SELECT 		
         ptc.PitTranRID,
@@ -305,9 +310,12 @@ BEGIN
         ptc.ReferRID,
         ptc.CustName,
 		ptc.NickName,
-		ptc.CustName + CASE WHEN ptc.NickName <> '' THEN ' (' + ptc.NickName + ')' ELSE '' END
+		ptc.CustName + CASE WHEN ptc.NickName <> '' THEN ' (' + ptc.NickName + ')' ELSE '' END,
+		ptc.IsCust
 	FROM dbo.PitTranCust ptc
 	WHERE ptc.PitTranRID = @pPitTranRID
+
+
 	
 	-- 拎戶主, 幕老, 伙記名
 	UPDATE spctl
@@ -348,7 +356,8 @@ BEGIN
 	(
 	    PitTranRID,
 	    CustType,
-	    CustNameDisplay
+	    CustNameDisplay,
+		IsCust
 	)	
 	SELECT 
 		spctl.PitTranRID,
@@ -361,8 +370,10 @@ BEGIN
 					spctl2.PitTranRID = spctl.PitTranRID
 					AND spctl2.CustType = spctl.CustType
 				FOR XML PATH (''))
-				, 1, 0, '')  AS CustNameDisplay
+				, 1, 0, '')  AS CustNameDisplay,
+		spctl.IsCust
 	FROM #sPitCustTmpList spctl
+
 
 	UPDATE srll SET srll.CustNameDisplay = REPLACE(LEFT(srll.CustNameDisplay, LEN(srll.CustNameDisplay)-1), '+', '')
 	FROM #sPitCustList srll
@@ -496,6 +507,7 @@ BEGIN
 	FROM #sTmpPitTran pt
 	LEFT JOIN #sPitCustList spcl
 		ON pt.RowID = spcl.PitTranRID
+		AND spcl.IsCust = 'Y'
 	LEFT JOIN dbo.PitTranSeat pts
 		ON pt.RowID = pts.PitTranRID
 		AND pts.RecStatus IN ('A', 'P')
@@ -504,10 +516,10 @@ BEGIN
 	LEFT JOIN dbo.PitTranSMS pts2
 		ON pt.RowID = pts2.PitTranRID
 		AND pts2.RecStatus = 'A'
-	WHERE 
-		(
-			(pt.AgentType = 'AGENT' AND spcl.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
-			OR pt.AgentType = 'GAMBLERS' AND spcl.CustType IN ('OWNER', 'BOSS'))
+	--WHERE 
+	--	(
+	--		(pt.AgentType = 'AGENT' AND spcl.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
+	--		OR pt.AgentType = 'GAMBLERS' AND spcl.CustType IN ('OWNER', 'BOSS'))
 
 	INSERT INTO #sWinLoss
 	(
@@ -695,25 +707,6 @@ BEGIN
 
 
 END
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 GO

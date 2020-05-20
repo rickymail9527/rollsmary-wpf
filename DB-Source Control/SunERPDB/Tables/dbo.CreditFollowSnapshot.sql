@@ -21,7 +21,7 @@ CREATE TABLE [dbo].[CreditFollowSnapshot]
 [PenaltyRtnAmtHKD] [numeric] (22, 4) NOT NULL CONSTRAINT [DF_CreditFollowSnapshot_PenaltyRtnAmtHKD] DEFAULT ((0)),
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_CreditFollowSnapshot_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
 [DataType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CreditFollowSnapshot_DataType] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[CreditFollowSnapshot] ADD CONSTRAINT [PK_CreditFollowSnapshot] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[CreditFollowSnapshot] ADD CONSTRAINT [PK_CreditFollowSnapshot] PRIMARY KEY CLUSTERED  ([RowID])
 GO

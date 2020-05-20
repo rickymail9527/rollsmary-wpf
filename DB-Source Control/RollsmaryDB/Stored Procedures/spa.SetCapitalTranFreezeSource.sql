@@ -124,7 +124,7 @@ GO
 							@sRowID,
 							wCompNo,
 							wCageCodeIn,
-							wCurDateTime,
+							GETDATE(),
 							wBatchGuid,
 							wGuid,
 							wRefRid,

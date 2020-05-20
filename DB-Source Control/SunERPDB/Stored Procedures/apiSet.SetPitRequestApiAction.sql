@@ -21,10 +21,10 @@ BEGIN
 
 
 --DECLARE
---	@pBaseJson		NVARCHAR(MAX) =  N'{"TestMode":0,"NonceToken":""}' ,
---	@pJson			NVARCHAR(MAX) =  N'[{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"DEPOSIT","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"","SeqNo":"1","ImportRID":100,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":1000020029,"AppointmentCode":"R2Y7H7","Title":"存款標題","AppointmentContent":"存款","CurrCode":"HKD","Amt":40000,"UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"},{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"PAYCOMM","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"11111","SeqNo":"2","ImportRID":101,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":1000020030,"AppointmentCode":"R2Y7H7","Title":"出佣標題","AppointmentContent":"出佣","CurrCode":"HKD","Amt":5000,"UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"},{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"PAYCOMM","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"11111","SeqNo":"2","ImportRID":102,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":0,"AppointmentCode":"R2Y7H7","Title":"出佣標題","AppointmentContent":"出佣","CurrCode":"HKD","Amt":5000,"UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"}]',
+--	  @pBaseJson		NVARCHAR(MAX) =  N'{"TestMode":0,"NonceToken":""}' ,
+--	  @pJson			NVARCHAR(MAX) =  N'[{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"DEPOSIT","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"","SeqNo":"1","ImportRID":100,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":1000020029,"AppointmentCode":"R2Y7H7","Title":"存款標題","AppointmentContent":"存款","CurrCode":"HKD","Amt":40000,"UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"},{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"PAYCOMM","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"11111","SeqNo":"2","ImportRID":101,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":1000020030,"AppointmentCode":"R2Y7H7","Title":"出佣標題","AppointmentContent":"出佣","CurrCode":"HKD","Amt":5000,"UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"},{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"PAYCOMM","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"11111","SeqNo":"2","ImportRID":102,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":0,"AppointmentCode":"R2Y7H7","Title":"出佣標題","AppointmentContent":"出佣","CurrCode":"HKD","Amt":5000,"CancelReason":"","LoginAppAgentCodeIn":"","UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"}]',
 --    @pMainCompNo	INT = 80,
---	@pIsReturnRID	CHAR(1) = 'Y',
+--	  @pIsReturnRID	CHAR(1) = 'Y',
 --    @pErrCode		INT = 0 ,
 --    @pErrMsg		NVARCHAR(200) 
 
@@ -88,6 +88,7 @@ BEGIN
 		AppointmentContent	NVARCHAR(500), 
 		CurrCode			VARCHAR(3), 
 		Amt					NUMERIC(18,4),	
+		LoginAppAgentCodeIn VARCHAR(14),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7)
     );
@@ -121,6 +122,8 @@ BEGIN
 		ShowType			varchar(5),
 		CurrCode			VARCHAR(3), 
 		Amt					NUMERIC(18,4),	
+		CancelReason		NVARCHAR(2000), -- added on 08/04/2020
+		LoginAppAgentCodeIn VARCHAR(14),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		RecordState			VARCHAR(1)
@@ -182,6 +185,7 @@ BEGIN
 	                                          AppointmentContent ,
 	                                          CurrCode ,
 	                                          Amt ,
+											  LoginAppAgentCodeIn,
 	                                          UpdBy ,
 	                                          UpdDT )
 		SELECT  RowID ,
@@ -206,34 +210,36 @@ BEGIN
 				AppointmentContent ,
 				CurrCode ,
 				Amt ,
+				LoginAppAgentCodeIn,
 				UpdBy ,
 				UpdDT
 		FROM
 		   OPENJSON(@pJson)
-			   WITH ( RowID BIGINT '$.RowID' ,
-					  CompNo INT '$.CompNo' ,
-					  CageCodeIn VARCHAR(14) '$.CageCodeIn' ,
-					  AgentCodeIn VARCHAR(14) '$.AgentCodeIn' ,
-					  CustReferRID BIGINT '$.CustReferRID' ,
-					  CustName NVARCHAR(50) '$.CustName' ,
-					  CustTel VARCHAR(20) '$.CustTel' ,
-					  TranType VARCHAR(20) '$.TranType' ,
-					  RecStatus CHAR(1) '$.RecStatus' ,
-					  ResponseRemark NVARCHAR(2000) '$.ResponseRemark' ,
-					  IVRPwd VARCHAR(64) '$.IVRPwd' ,	
-					  SeqNo INT '$.SeqNo' ,					
-					  ImportRID BIGINT '$.ImportRID' ,
-					  IVRType VARCHAR(10) '$.IVRType' , -- added on 20/02/2020
-					  AppointmentDT DATETIME2(7) '$.AppointmentDT' ,
-					  RequestID BIGINT '$.RequestID' ,
-					  TableTranRID BIGINT '$.TableTranRID' ,
-					  AppointmentCode VARCHAR(14) '$.AppointmentCode' ,
-					  Title NVARCHAR(50) '$.Title' ,
-					  AppointmentContent NVARCHAR(500) '$.AppointmentContent' ,				  
-					  CurrCode VARCHAR(3) '$.CurrCode' ,
-					  Amt NUMERIC(18, 4) '$.Amt' ,
-					  UpdBy BIGINT '$.UpdBy' ,
-					  UpdDT DATETIME2(7) '$.UpdDT' )
+			   WITH ( RowID					BIGINT		'$.RowID' ,
+					  CompNo				INT			'$.CompNo' ,
+					  CageCodeIn			VARCHAR(14) '$.CageCodeIn' ,
+					  AgentCodeIn			VARCHAR(14) '$.AgentCodeIn' ,
+					  CustReferRID			BIGINT		'$.CustReferRID' ,
+					  CustName				NVARCHAR(50) '$.CustName' ,
+					  CustTel				VARCHAR(20) '$.CustTel' ,
+					  TranType				VARCHAR(20) '$.TranType' ,
+					  RecStatus				CHAR(1)		'$.RecStatus' ,
+					  ResponseRemark		NVARCHAR(2000) '$.ResponseRemark' ,
+					  IVRPwd				VARCHAR(64) '$.IVRPwd' ,	
+					  SeqNo					INT			'$.SeqNo' ,					
+					  ImportRID				BIGINT		'$.ImportRID' ,
+					  IVRType				VARCHAR(10) '$.IVRType' , -- added on 20/02/2020
+					  AppointmentDT			DATETIME2(7) '$.AppointmentDT' ,
+					  RequestID				BIGINT		'$.RequestID' ,
+					  TableTranRID			BIGINT		'$.TableTranRID' ,
+					  AppointmentCode		VARCHAR(14) '$.AppointmentCode' ,
+					  Title					NVARCHAR(50) '$.Title' ,
+					  AppointmentContent	NVARCHAR(500) '$.AppointmentContent' ,				  
+					  CurrCode				VARCHAR(3)	'$.CurrCode' ,
+					  Amt					NUMERIC(18, 4) '$.Amt' ,
+					  LoginAppAgentCodeIn	VARCHAR(14) '$.LoginAppAgentCodeIn' ,
+					  UpdBy					BIGINT		'$.UpdBy' ,
+					  UpdDT					DATETIME2(7) '$.UpdDT' )
 
 			
 	SELECT TOP 1 @sAgentCodeIn = AgentCodeIn FROM #sDataSet_SetPitRequest_Api
@@ -270,6 +276,8 @@ BEGIN
 	                               ShowType ,
 	                               CurrCode ,
 	                               Amt ,
+								   CancelReason, -- added on 08/04/2020
+								   LoginAppAgentCodeIn,
 	                               UpdBy ,
 	                               UpdDT ,
 	                               RecordState )
@@ -301,6 +309,8 @@ BEGIN
 		'A',
 		vdsspr.CurrCode,
 		vdsspr.Amt,
+		N'', -- added on 08/04/2020
+		vdsspr.LoginAppAgentCodeIn,
 		vdsspr.UpdBy,
 		@sUpdDT,
 		'I' 
@@ -329,7 +339,7 @@ BEGIN
 		vdsspr.SeqNo,
 		ptrapi.AuthAgentCodeIn,
 		vdsspr.ImportRID,
-		vdsspr.IVRType, -- added on 20/02/2020
+		ptrapi.IVRType, -- added on 20/02/2020
 		vdsspr.AppointmentDT,
 		ptrapi.RequestID,
 		vdsspr.TableTranRID,
@@ -339,6 +349,8 @@ BEGIN
 		ptrapi.ShowType,
 		vdsspr.CurrCode,
 		vdsspr.Amt,
+		ptrapi.CancelReason, -- added on 08/04/2020
+		vdsspr.LoginAppAgentCodeIn,
 		vdsspr.UpdBy,
 		@sUpdDT,
 		'U' 
@@ -470,6 +482,8 @@ BEGIN
 						sprl.ShowType,
 						sprl.CurrCode,
 						sprl.Amt,
+						sprl.CancelReason, -- added on 08/04/2020
+						sprl.LoginAppAgentCodeIn,
 						sprl.UpdBy,
 						sprl.UpdDT,
 						sprl.RecordState 

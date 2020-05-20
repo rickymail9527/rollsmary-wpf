@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[TelebetCreditBal]
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [Amount] [numeric] (18, 4) NOT NULL,
 [UpdDT] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -95,5 +95,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetCreditBal] ADD CONSTRAINT [PK_TelebetCreditBal] PRIMARY KEY CLUSTERED  ([CreditType], [AgentCodeIn], [CustomerRID], [CurrCode]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetCreditBal] ADD CONSTRAINT [PK_TelebetCreditBal] PRIMARY KEY CLUSTERED  ([CreditType], [AgentCodeIn], [CustomerRID], [CurrCode])
 GO

@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[ItemCategory]
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ItemCategory_RecStatus] DEFAULT ('A'),
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_ItemCategory_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[ItemCategory] ADD CONSTRAINT [PK_ItemCategory] PRIMARY KEY CLUSTERED  ([RowID], [CategoryRID], [CompNo]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[ItemCategory] ADD CONSTRAINT [PK_ItemCategory] PRIMARY KEY CLUSTERED  ([RowID], [CategoryRID], [CompNo])
 GO

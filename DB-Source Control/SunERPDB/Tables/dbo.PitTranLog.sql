@@ -34,8 +34,11 @@ CREATE TABLE [dbo].[PitTranLog]
 [EndDT] [datetime2] NULL,
 [PitStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranLog_PitStatus] DEFAULT ('A'),
 [Remark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[SMSRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [OLTP_DFG]
+[SMSRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CustNickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranLog_CustNickName] DEFAULT (''),
+[CapitalAmt] [numeric] (18, 4) NULL,
+[ChangeSeatType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -109,5 +112,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranLog] ADD CONSTRAINT [PK_dbo.PitTranLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranLog] ADD CONSTRAINT [PK_dbo.PitTranLog] PRIMARY KEY CLUSTERED  ([RowID])
 GO

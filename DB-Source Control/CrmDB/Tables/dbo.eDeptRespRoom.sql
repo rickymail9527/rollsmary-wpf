@@ -28,11 +28,11 @@ CREATE TABLE [dbo].[eDeptRespRoom]
 [wIsExtRoom] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptResp__wIsEx__70AB1BB3] DEFAULT ('N'),
 [wLatestDeptStatus] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptResp__wLate__6C70767B] DEFAULT (''),
 [wLatestRepStatus] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptResp__wLate__6D649AB4] DEFAULT ('')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eDeptRespRoom] ADD CONSTRAINT [PK__eDeptRes__FFEE745193BEE201] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eDeptRespRoom] ADD CONSTRAINT [PK__eDeptRes__FFEE745193BEE201] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eDeptRespRoom01] ON [dbo].[eDeptRespRoom] ([wRepStatus]) INCLUDE ([wDeptReqRoomRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eDeptRespRoom01] ON [dbo].[eDeptRespRoom] ([wRepStatus]) INCLUDE ([wDeptReqRoomRid])
 GO
-CREATE NONCLUSTERED INDEX [IX_eDeptRespRoom_01] ON [dbo].[eDeptRespRoom] ([wStatus], [wRepStatus], [wDeptStatus]) INCLUDE ([wDeptReqRoomRid], [wEndDate], [wHotelRid], [wStartDate]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [IX_eDeptRespRoom_01] ON [dbo].[eDeptRespRoom] ([wStatus], [wRepStatus], [wDeptStatus]) INCLUDE ([wDeptReqRoomRid], [wEndDate], [wHotelRid], [wStartDate])
 GO

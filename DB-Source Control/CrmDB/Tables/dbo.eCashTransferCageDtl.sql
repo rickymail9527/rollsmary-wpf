@@ -10,9 +10,9 @@ CREATE TABLE [dbo].[eCashTransferCageDtl]
 [wCrtDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eCashTransferCageDtl] ADD CONSTRAINT [PK_eCashTransferCageDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eCashTransferCageDtl] ADD CONSTRAINT [PK_eCashTransferCageDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO
 ALTER TABLE [dbo].[eCashTransferCageDtl] ADD CONSTRAINT [FK_eCashTransferCageDtl_eCashTransfer] FOREIGN KEY ([wCashTranID]) REFERENCES [dbo].[eCashTransfer] ([RowID])
 GO

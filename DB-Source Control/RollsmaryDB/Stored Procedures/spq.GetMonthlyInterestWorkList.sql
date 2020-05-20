@@ -106,7 +106,7 @@ BEGIN
 	);
 
 	DECLARE @sMoneyRate AS NUMERIC(18,4)= 0.5
-
+	
 	DECLARE @sYearMth VARCHAR(6), @sDefaultMainCompNo INT, @sDefaultMainCageCodeIn Varchar(14)
 	DECLARE @sEmployeeAgentCodeIn  VARCHAR(14) 
 	select @sEmployeeAgentCodeIn = wAgentCodeIn from mAgent where wLineGrp='Z' And wShareGrp='ZZS' And wAgentCode_Old='ZZS1' And wType ='AGENT' AND wStatus = 'A'
@@ -130,6 +130,11 @@ BEGIN
 	IF  @sYearMth is Null BEGIN
 		SET @sYearMth=CAST(YEAR(@pDate) as VARCHAR(4)) +  RIGHT ('0'+convert(VARCHAR(2), DATEPART(mm, @pDate)),2 )
 	END 
+
+	DECLARE @sDayInterestRate AS NUMERIC(12,6) 
+	SELECT @sDayInterestRate = (MIN(mir.wInterestRate) / 365 * 31)*100
+	FROM dbo.mInterestRate mir
+	WHERE mir.wYear + mir.wMonth = '202003'
 	----
 	PRINT @sYearMth
 
@@ -179,11 +184,11 @@ BEGIN
 
 			--GET 尚未派月息記錄
 			;WITH cteAllCapitalTran AS (
-				SELECT RowID, wCustomerRid, wCurrCode, wCompNo, wCageCodeIn, wCounter, wRefNo, wAmount, @sMoneyRate AS wRate, wAgentCodeIn,
+				SELECT RowID, wCustomerRid, wCurrCode, wCompNo, wCageCodeIn, wCounter, wRefNo, wAmount, @sDayInterestRate AS wRate, wAgentCodeIn,
 					   wType, wTranType, wOrgDate, wStatus, wLastSettleDate
 				FROM dbo.eCapitalTran AS ect WITH (nolock)
 				UNION ALL
-				SELECT RowID, wCustomerRid, wCurrCode, wCompNo, wCageCodeIn, wCounter, wRefNo, wAmount, @sMoneyRate AS wRate, wAgentCodeIn,
+				SELECT RowID, wCustomerRid, wCurrCode, wCompNo, wCageCodeIn, wCounter, wRefNo, wAmount, @sDayInterestRate AS wRate, wAgentCodeIn,
 					   wType, wTranType, wOrgDate, wStatus, wLastSettleDate 
 				FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArcheCapitalTran = 'Y'
 			)

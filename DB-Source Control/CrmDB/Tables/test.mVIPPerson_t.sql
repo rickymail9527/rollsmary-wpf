@@ -16,5 +16,5 @@ CREATE TABLE [test].[mVIPPerson_t]
 [wMonthDay] [nvarchar] (255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wBudgetRatio] [float] NULL,
 [wSourceCd] [nvarchar] (255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [CRM_DATA]
+)
 GO

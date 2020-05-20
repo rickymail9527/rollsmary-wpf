@@ -4,9 +4,10 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiSet].[SetPitTranRequest_ApiCancel]
 	/*
-		exec [apiSet].[SetPitTranRequest_ApiCancel] '546,547' 0, ''
+		exec [apiSet].[SetPitTranRequest_ApiCancel] '546,547', N'Cancel Reason' 0, ''
 	*/
     @pImportRID		VARCHAR(2000),
+	@pCancelReason	NVARCHAR(2000),
     @pErrCode       INT OUTPUT,
     @pErrMsg        NVARCHAR(200) OUTPUT
 
@@ -44,7 +45,11 @@ BEGIN
 			SELECT value  FROM STRING_SPLIT(@pImportRID, ',')
 			
 			UPDATE ptr
-			SET RecStatus = 'T', UpdBy = 1000000000, UpdDT = @sUpdDT
+			SET 
+			RecStatus = 'T',
+			CancelReason = @pCancelReason,
+			UpdBy = 1000000000,
+			UpdDT = @sUpdDT
 			FROM dbo.PitTranRequest_Api ptr
 			INNER JOIN #sImportLst sil 
 			ON ptr.ImportRID = sil.ImportRID

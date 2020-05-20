@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE  PROCEDURE [spq].[GetBlackListInfoByMatchKeyV2](
+CREATE PROCEDURE [spq].[GetBlackListInfoByMatchKeyV2](
 /*
   版面: 綜合理財/ 綜合借貸/查數易/存卡 時選戶口或查看單據,Check黑名單
   OP#37040: [Cage] 黑名單提示優化  
@@ -293,3 +293,4 @@ BEGIN
         DROP TABLE #sDataSet_InputCheckLst;
 END
 
+GO
