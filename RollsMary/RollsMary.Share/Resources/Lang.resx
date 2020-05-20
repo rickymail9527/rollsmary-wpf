@@ -4,7 +4,7 @@
     Microsoft ResX Schema 
     
     Version 2.0
-    
+ 
     The primary goals of this format is to allow a simple XML format 
     that is mostly human readable. The generation and parsing of the 
     various data types are done through the TypeConverter classes 
@@ -33832,6 +33832,42 @@
   </data>
   <data name="action_QRCODE_type" xml:space="preserve">
     <value>QRCODE</value>
+  </data>
+  <data name="txtAmtExculdeFreezeAmt" xml:space="preserve">
+    <value>數據已扣除凍結</value>
+  </data>
+  <data name="txtFreezeOwnWithDownLine" xml:space="preserve">
+    <value>凍結 本戶連下線(本戶)</value>
+  </data>
+  <data name="txtMarker_MaxCreditDay_Overdue" xml:space="preserve">
+    <value>借貸, 過期及天數已扣 *凍結本戶</value>
+  </data>
+  <data name="txtClientSituation" xml:space="preserve">
+    <value>本戶概況</value>
+  </data>
+  <data name="txtClientWithFreeze" xml:space="preserve">
+    <value>凍結本戶</value>
+  </data>
+  <data name="txtFreezeByClient" xml:space="preserve">
+    <value>*本戶凍結</value>
+  </data>
+  <data name="txtFreezeByLvlAgent" xml:space="preserve">
+    <value>*被上線凍結</value>
+  </data>
+  <data name="txtFreezeDownLv" xml:space="preserve">
+    <value>本戶凍結下線</value>
+  </data>
+  <data name="txtLongTermAmt" xml:space="preserve">
+    <value>長期額</value>
+  </data>
+  <data name="txtCredit_U_PokerAmt" xml:space="preserve">
+    <value>長期額</value>
+  </data>
+  <data name="txtCreditCapitalAmt" xml:space="preserve">
+    <value>公U額</value>
+  </data>
+  <data name="msgPlsChooseFollowUpTogetherAgent" xml:space="preserve">
+    <value>請選擇共同跟進戶口</value>
   </data>
 
 

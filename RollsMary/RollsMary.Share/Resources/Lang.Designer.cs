@@ -14866,6 +14866,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請選擇共同跟進戶口.
+        /// </summary>
+        public static string msgPlsChooseFollowUpTogetherAgent {
+            get {
+                return ResourceManager.GetString("msgPlsChooseFollowUpTogetherAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請等待完成上一項動作.
         /// </summary>
         public static string msgPlsWaitUntilPerviousActionEnded {
@@ -21571,6 +21580,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 數據已扣除凍結.
+        /// </summary>
+        public static string txtAmtExculdeFreezeAmt {
+            get {
+                return ResourceManager.GetString("txtAmtExculdeFreezeAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 扣除凍結數.
         /// </summary>
         public static string txtAmtWithoutFreeze {
@@ -26714,11 +26732,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 本戶概況.
+        /// </summary>
+        public static string txtClientSituation {
+            get {
+                return ResourceManager.GetString("txtClientSituation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 有新的版本, 將會更新!.
         /// </summary>
         public static string txtClientUpdated {
             get {
                 return ResourceManager.GetString("txtClientUpdated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 凍結本戶.
+        /// </summary>
+        public static string txtClientWithFreeze {
+            get {
+                return ResourceManager.GetString("txtClientWithFreeze", resourceCulture);
             }
         }
         
@@ -28182,6 +28218,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 長期額.
+        /// </summary>
+        public static string txtCredit_U_PokerAmt {
+            get {
+                return ResourceManager.GetString("txtCredit_U_PokerAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 信貨部Winnie.
         /// </summary>
         public static string txtCREDIT_W {
@@ -28295,6 +28340,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCreditAppointmentStatus {
             get {
                 return ResourceManager.GetString("txtCreditAppointmentStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 公U額.
+        /// </summary>
+        public static string txtCreditCapitalAmt {
+            get {
+                return ResourceManager.GetString("txtCreditCapitalAmt", resourceCulture);
             }
         }
         
@@ -35420,6 +35474,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to *本戶凍結.
+        /// </summary>
+        public static string txtFreezeByClient {
+            get {
+                return ResourceManager.GetString("txtFreezeByClient", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to *被上線凍結.
+        /// </summary>
+        public static string txtFreezeByLvlAgent {
+            get {
+                return ResourceManager.GetString("txtFreezeByLvlAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本戶凍結下線.
+        /// </summary>
+        public static string txtFreezeDownLv {
+            get {
+                return ResourceManager.GetString("txtFreezeDownLv", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 扣後尚欠.
         /// </summary>
         public static string txtFreezeOutstanding {
@@ -35443,6 +35524,15 @@ namespace RollsMary.Share.Resources {
         public static string txtFreezeOutstanding_Round {
             get {
                 return ResourceManager.GetString("txtFreezeOutstanding_Round", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 凍結 本戶連下線(本戶).
+        /// </summary>
+        public static string txtFreezeOwnWithDownLine {
+            get {
+                return ResourceManager.GetString("txtFreezeOwnWithDownLine", resourceCulture);
             }
         }
         
@@ -40884,6 +40974,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 長期額.
+        /// </summary>
+        public static string txtLongTermAmt {
+            get {
+                return ResourceManager.GetString("txtLongTermAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 長期批額＋3個月臨時批額記錄.
         /// </summary>
         public static string txtLongtermAndPresetCreditRecord {
@@ -41303,6 +41402,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMarker_M_10k {
             get {
                 return ResourceManager.GetString("txtMarker_M_10k", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 借貸, 過期及天數已扣 *凍結本戶.
+        /// </summary>
+        public static string txtMarker_MaxCreditDay_Overdue {
+            get {
+                return ResourceManager.GetString("txtMarker_MaxCreditDay_Overdue", resourceCulture);
             }
         }
         

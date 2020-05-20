@@ -1,4 +1,6 @@
-﻿using RollsMary.Share.Models;
+﻿using RollsMary.Data.DataContext.Rolling_SUNERPContext;
+using RollsMary.Share.Models;
+using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace RollsMary.Data.RequestModels.Rolling {
@@ -11,6 +13,9 @@ namespace RollsMary.Data.RequestModels.Rolling {
 
         [DataMember]
         public long pRequestRID { get; set; }
+
+        [DataMember]
+        public List<SetPitRequestCageActionResult> pFollowUpTogetherRidXML { get; set; }
 
         [DataMember]
         public string pResponseRemark { get; set; }
