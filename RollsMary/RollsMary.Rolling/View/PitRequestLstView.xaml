@@ -734,7 +734,7 @@
                                                                                                 Text="{Binding ToAgentCodeInDisplay}">
                                                                                                 <TextBlock.InputBindings>
                                                                                                     <MouseBinding
-                                                                                                        Command="{Binding DataContext.CreatePopup_AgentSummary_Normal, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
+                                                                                                        Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                                                                                         CommandParameter="{Binding ToAgentCodeIn}"
                                                                                                         MouseAction="LeftClick" />
                                                                                                 </TextBlock.InputBindings>
