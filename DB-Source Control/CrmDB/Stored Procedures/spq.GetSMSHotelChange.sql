@@ -188,7 +188,7 @@ AS
                 wIsMDFollow = @sIsMDFollow, -- 非MD轉介的戶口, 跟進部部門為MD、要求同事為MD / VIP / FRONT
                 wHeaderType = CAST(IIF( sc_debit.wCode IN ( 'CR', 'FY-MFM' ), 'SUNTRAVEL', 'SUNGROUP') AS VARCHAR(30)),--"碼頭服務部" 及 "中央訂務部"  --> 顯示 「太陽旅遊溫馨提示：」 ---> SUNTRAVEL  = CR, FY-MFM, AP-MFM (Not Sure)      tp.RowID ,
                 hc.RowID ,
-                b.wRefNo ,
+                eb.wRefNo ,
                 b.wReqAgentCodeIn ,
                 b.wAsstBooker ,
                 b.wAssBookerTel ,
@@ -201,7 +201,7 @@ AS
                 wReqAgentName = CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName ELSE a_r.wCName END ,
                 wReqAgentCode_Display = a_r.wAgentCode_Display ,
                 b.wDebitAgentCodeIn,
-								wDebitAgentName = CASE WHEN @pLangCd = 'en-gb' THEN a_d.wEName ELSE a_d.wCName END ,
+                wDebitAgentName = CASE WHEN @pLangCd = 'en-gb' THEN a_d.wEName ELSE a_d.wCName END ,
                 wDebitAgentCode_Display = a_d.wAgentCode_Display ,
                 wApprovalName = CASE WHEN @pLangCd = 'en-gb' THEN a_a.wEName ELSE a_a.wCName END ,
                 wApprovalAgentCode_Display = a_a.wAgentCode_Display ,
@@ -271,8 +271,9 @@ AS
                 wAdditionExpBookingStatus = cg.wBookingStatus,
                 br.wPaymentMethod
         FROM dbo.eHotelChange hc
+        INNER JOIN dbo.eBooking b ON b.RowID = hc.wBookingRid
         INNER JOIN dbo.eBookingRoom br ON hc.wRoomBookingRid = br.RowID AND br.wStatus = 'A'
-        INNER JOIN dbo.eBooking b ON hc.wBookingRid = b.RowID
+        INNER JOIN dbo.eBooking eb ON eb.RowID = br.wBookingRid
         LEFT JOIN dbo.mServiceCounter sc_debit ON sc_debit.RowID = b.wDebitCounterRid
         LEFT JOIN dbo.mHotelRoom hr ON hr.RowID = br.wHotelRoomRid
         LEFT JOIN dbo.mHotel h ON h.RowID = br.wHotelRid
@@ -283,4 +284,9 @@ AS
         LEFT JOIN @vAdditionExpense cg ON cg.wHotelChangeRid = hc.RowID
         WHERE hc.RowID = @pHotelChangeRowId;
     END;
+
+
+
+
+
 GO

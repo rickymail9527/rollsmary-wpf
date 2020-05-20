@@ -10,8 +10,9 @@ CREATE TABLE [dbo].[PokerSession]
 [UpdDT] [datetime2] NOT NULL,
 [VoidBy] [bigint] NULL,
 [VoidDT] [datetime2] NULL,
-[UserType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [OLTP_DFG]
+[UserType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[UsrRID] [bigint] NOT NULL DEFAULT ((0))
+)
 GO
-ALTER TABLE [dbo].[PokerSession] ADD CONSTRAINT [PK_PokerSession] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PokerSession] ADD CONSTRAINT [PK_PokerSession] PRIMARY KEY CLUSTERED  ([RowID])
 GO

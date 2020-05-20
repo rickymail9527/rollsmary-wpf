@@ -595,8 +595,8 @@ BEGIN
 		END
 		-- end of loop here 
 
-		-- After all previous steps are done , update records in dbo.PitTranRequest_Api to 'P'
-		-- SYNC 完要UPDATE dbo.PitTranRequest_Api 個STATUS 做 P
+		-- After all previous steps are done , update records in dbo.PitTranRequest_Api to 'C'
+		-- SYNC 完要UPDATE dbo.PitTranRequest_Api 個STATUS 做 C
 
 		DECLARE @sPitTranRequestApiJSONdata NVARCHAR(MAX) = 
 		(
@@ -629,6 +629,7 @@ BEGIN
                 ptra.ShowType,
                 ptra.CurrCode,
                 ptra.Amt,
+				ptra.CancelReason, -- added on 08/04/2020 
                 @pUpdBy AS UpdBy,
                 @sNow AS UpdDT,
 				'U' AS RecordState

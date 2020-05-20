@@ -557,6 +557,8 @@ CREATE NONCLUSTERED INDEX [PI_eRollTranDtl04] ON [dbo].[eRollTranDtl] ([wPeriodC
 GO
 CREATE CLUSTERED INDEX [PI_eRollTranDtl05] ON [dbo].[eRollTranDtl] ([wTranNo]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
+CREATE NONCLUSTERED INDEX [PI_eRollTranDtl16] ON [dbo].[eRollTranDtl] ([wTranNo], [RowID]) ON [OLTP_DFG]
+GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtl14] ON [dbo].[eRollTranDtl] ([wYear], [wMonth], [wAgentCodeIn]) INCLUDE ([wCurrCode], [wRollDateTime], [wRolling], [wTranNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtl03] ON [dbo].[eRollTranDtl] ([wYear], [wMonth], [wDate]) INCLUDE ([wCompNo], [wTranNo]) WITH (FILLFACTOR=100) ON [OLTP_IFG]

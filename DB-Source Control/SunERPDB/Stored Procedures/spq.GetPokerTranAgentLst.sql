@@ -305,7 +305,7 @@ AS
 					 ptar.CustRid,
 					 pr.CustName AS CustCName,
 					 pr.CustNickName AS CustNickName,
-				     pr.CustPhoto,				
+				     CASE WHEN pr.CustNickName=pa.PokerNickName THEN pa.ProfilePic ELSE pr.CustPhoto END AS CustPhoto,				
 					 pr.PokerCentreRID,
 					 pa.Tel
 			FROM PokerReserve pr

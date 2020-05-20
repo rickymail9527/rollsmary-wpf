@@ -1,6 +1,6 @@
-SET ANSI_NULLS ON
-GO
 SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SupportTools_CloneAgentLine]
 (
@@ -9,11 +9,9 @@ CREATE PROCEDURE [spa].[SupportTools_CloneAgentLine]
 2020-03-05_10:55:30 加限制：不能Clone戶口有重覆戶口號
 2020-02-28 增加複製 eUsrSMSTel 和 eUsrSMSGroupSet
 2020-03-09 增加授權人也需要複製表 mAgentRemarkHis, mAgentExt, eUsrSMSTel 和 eUsrSMSGroupSet
-2020-04-28 增加@pIsTargetAgentCopy參數, Y時複製包括自己
 */
 	@pAgentCode		NVARCHAR(20), 
 	@pAgentCodeNew	NVARCHAR(20),
-	@pIsTargetAgentCopy VARCHAR(1), ---Y/N  Y包括自己， N不包括自己
 	@pIsUpdate		VARCHAR(1) = 'N',--N/Y,  N: Prview, Y: Update, ?: Test Model, 會顯示額外的信息
 	@pUpdBy			BIGINT,
     @pRtnCode		INT				OUTPUT,
@@ -22,7 +20,6 @@ CREATE PROCEDURE [spa].[SupportTools_CloneAgentLine]
 DECLARE @pRtnCode INT, @pErrMessage NVARCHAR(2000);
 EXEC Rollsmary.[spa].[SupportTools_CloneAgentLine] @pAgentCode=N'2100042455', -- nvarchar(20)
     @pAgentCodeNew=N'AA20', -- nvarchar(20)
-	@pIsTargetAgentCopy = 'N', -- varchar(1)
     @pIsUpdate='N', -- varchar(1)
     @pUpdBy=1000000022, -- bigint
     @pRtnCode=@pRtnCode OUTPUT, -- int
@@ -139,8 +136,7 @@ BEGIN
 		END
 		-----END Declare------------
 
-		SET @pIsTargetAgentCopy = ISNULL(@pIsTargetAgentCopy,'N')
-
+		
 		IF ISNULL(@pIsUpdate, '') <> '?' AND  @sBeginTranCount = 0 BEGIN
 			 BEGIN TRAN
 		END
@@ -166,7 +162,7 @@ BEGIN
 				RAISERROR(@pErrMessage, 11, 1)
 			END
 
-			IF (SELECT COUNT(1) FROM dbo.mAgent AS ma WHERE ma.wType = 'AGENT' AND ma.wStatus IN ('A','I')  AND(ma.wAgentCode = @pAgentCode OR ma.wAgentCode_Old = @pAgentCode OR ma.wAgentCode_Src = @pAgentCode OR ma.wAgentCodeIn = @pAgentCode)) = 0
+			IF (SELECT COUNT(1) FROM dbo.mAgent AS ma WHERE ma.wType = 'AGENT' AND(ma.wAgentCode = @pAgentCode OR ma.wAgentCode_Old = @pAgentCode OR ma.wAgentCode_Src = @pAgentCode OR ma.wAgentCodeIn = @pAgentCode)) = 0
 			BEGIN
 				SET @pRtnCode = 2
 				SET @pErrMessage = 'Agent Not Found'
@@ -181,7 +177,7 @@ BEGIN
 				RAISERROR(@pErrMessage, 11, 1)
 			END
 
-			IF (SELECT COUNT(1) FROM dbo.mAgent AS ma WHERE ma.wType = 'AGENT' AND ma.wStatus IN ('A','I')  AND(ma.wAgentCode = @pAgentCodeNew OR ma.wAgentCode_Old = @pAgentCodeNew OR ma.wAgentCode_Src = @pAgentCodeNew OR ma.wAgentCodeIn = @pAgentCodeNew)) = 0
+			IF (SELECT COUNT(1) FROM dbo.mAgent AS ma WHERE ma.wType = 'AGENT' AND(ma.wAgentCode = @pAgentCodeNew OR ma.wAgentCode_Old = @pAgentCodeNew OR ma.wAgentCode_Src = @pAgentCodeNew OR ma.wAgentCodeIn = @pAgentCodeNew)) = 0
 			BEGIN
 				SET @pRtnCode = 2
 				SET @pErrMessage = 'Agent Not Found'
@@ -190,21 +186,19 @@ BEGIN
 
 			----Current  Agent--------
 			SELECT @sAgentCodeIn = ma.wAgentCodeIn 
-				FROM  dbo.mAgent AS ma WHERE ma.wType = 'AGENT' AND ma.wStatus IN ('A','I') AND(ma.wAgentCode = @pAgentCode OR ma.wAgentCode_Old = @pAgentCode OR ma.wAgentCode_Src = @pAgentCode OR ma.wAgentCodeIn = @pAgentCode);
+				FROM  dbo.mAgent AS ma WHERE ma.wType = 'AGENT' AND(ma.wAgentCode = @pAgentCode OR ma.wAgentCode_Old = @pAgentCode OR ma.wAgentCode_Src = @pAgentCode OR ma.wAgentCodeIn = @pAgentCode);
 
 
 			-------New  Agent-------------
 			SELECT @sNewAgentCodeIn = ma.wAgentCodeIn 
-				FROM  dbo.mAgent AS ma WHERE ma.wType = 'AGENT' AND ma.wStatus IN ('A','I') AND(ma.wAgentCode = @pAgentCodeNew OR ma.wAgentCode_Old = @pAgentCodeNew OR ma.wAgentCode_Src = @pAgentCodeNew OR ma.wAgentCodeIn = @pAgentCodeNew);
+				FROM  dbo.mAgent AS ma WHERE ma.wType = 'AGENT' AND(ma.wAgentCode = @pAgentCodeNew OR ma.wAgentCode_Old = @pAgentCodeNew OR ma.wAgentCode_Src = @pAgentCodeNew OR ma.wAgentCodeIn = @pAgentCodeNew);
 
 
 			--OP#35573.P2 兩個限制 1) 如果複製目標 下線有2線股東組 就THROW ERROR
 			IF (SELECT COUNT(1) 
 						FROM dbo.mAgent AS ma
 						INNER JOIN dbo.mAgentLevel AS mal ON mal.wAgentCodeIn = ma.wAgentCodeIn AND  mal.wExpireYearMth = ''
-						WHERE ma.wShareLevel = 2 
-						  AND (@pIsTargetAgentCopy = 'Y' OR (@pIsTargetAgentCopy = 'N' AND mal.wLvlAgentCodeIn <> mal.wAgentCodeIn)) 
-						  AND mal.wLvlAgentCodeIn = @sAgentCodeIn AND EXISTS(
+						WHERE ma.wShareLevel = 2 AND mal.wLvlAgentCodeIn <> mal.wAgentCodeIn AND mal.wLvlAgentCodeIn = @sAgentCodeIn AND EXISTS(
 										SELECT * FROM dbo.mAgentBal AS mab 
 										WHERE mab.wCapitalAmt > 0 OR mab.wForeignCapitalAmt > 0 AND mab.wAgentCodeIn = ma.wAgentCodeIn)) > 1
 			BEGIN
@@ -337,8 +331,8 @@ BEGIN
 						   REPLACE(REPLACE(@sAgentCode_Format_Group, '<wGroupNo>', @sNewGroupNo), '<wAgentNo>', ma.wAgentNo) AS wAgentCode
 				FROM dbo.mAgent AS ma
 				INNER JOIN dbo.mAgentLevel AS mal ON ma.wAgentCodeIn = mal.wAgentCodeIn AND mal.wExpireYearMth = ''
-				WHERE mal.wLvlAgentCodeIn = @sAgentCodeIn  AND ma.wStatus IN('A','I') 
-				  AND (@pIsTargetAgentCopy = 'Y' OR (@pIsTargetAgentCopy = 'N' AND mal.wLvlAgentCodeIn <> mal.wAgentCodeIn)) 
+				WHERE mal.wLvlAgentCodeIn = @sAgentCodeIn  AND mal.wAgentCodeIn <> mal.wLvlAgentCodeIn AND ma.wStatus IN('A','I') 
+
 		END
 	
 		--取得要Copy的Agent下線
@@ -351,8 +345,7 @@ BEGIN
 						   REPLACE(REPLACE(@sAgentCode_Format_Group, '<wGroupNo>', @sNewGroupNo), '<wAgentNo>', ma.wAgentNo) AS wAgentCode
 				FROM dbo.mAgent AS ma
 				INNER JOIN dbo.mAgentLevel AS mal ON ma.wAgentCodeIn = mal.wAgentCodeIn AND mal.wExpireYearMth = ''
-				WHERE mal.wLvlAgentCodeIn = @sAgentCodeIn AND ma.wStatus IN('A','I') --OP#35573.P10 (b)STATUS IN ('I', 'A') 的AGENT 才CLONE
-			      AND (@pIsTargetAgentCopy = 'Y' OR (@pIsTargetAgentCopy = 'N' AND mal.wLvlAgentCodeIn <> mal.wAgentCodeIn)) 
+				WHERE mal.wLvlAgentCodeIn = @sAgentCodeIn  AND mal.wAgentCodeIn <> mal.wLvlAgentCodeIn AND ma.wStatus IN('A','I') --OP#35573.P10 (b)STATUS IN ('I', 'A') 的AGENT 才CLONE
 			)
 			INSERT INTO #sAgentList(wAgentCodeIn_From, wGroupNo_From, wAgentNo_From, wAgentCode_From,wAgentCode_Src_From, wAgentCode_Display_From, wAgentCode_Old_From, wShareLevel_From, 
 				wAgentLevel_From, wUpLvlAgentCodeIn_From, wAllLevelAgentCodeIn_From,
@@ -371,7 +364,7 @@ BEGIN
 										ELSE maNew.wAgentNo END) ,
 					maNew.wShareGrp,
 				   wShareLevel = @sNewShareLevel ,
-				   wAgentLevel = (ma.wAgentLevel - @sAgentLevel + @sNewAgentLevel)  + IIF(@pIsTargetAgentCopy = 'Y', 1, 0)
+				   wAgentLevel = (ma.wAgentLevel - @sAgentLevel + @sNewAgentLevel)  
 				FROM dbo.mAgent AS ma
 				INNER JOIN cteNewAgentList maNew ON ma.wAgentCodeIn = maNew.wAgentCodeIn_From;
 
@@ -394,7 +387,7 @@ BEGIN
 		;WITH cteCurrNewAgentList AS (
 			SELECT ma.*
 				FROM dbo.mAgent AS ma
-				WHERE ma.wType = 'AGENT' and ma.wStatus In ('A','I')
+				WHERE ma.wType = 'agent'
 				--INNER JOIN dbo.mAgentLevel AS mal ON ma.wAgentCodeIn = mal.wAgentCodeIn AND mal.wExpireYearMth = ''
 				--WHERE mal.wLvlAgentCodeIn = @sNewAgentCodeIn AND mal.wLvlAgentCodeIn <> mal.wAgentCodeIn
 		)
@@ -488,23 +481,19 @@ BEGIN
 					SET sal.wUpLvlAgentCodeIn =  @sNewAgentCodeIn, 
 						sal.wAllLevelAgentCodeIn = @sNewAllLevelAgentCodeIn + sal.wAgentCodeIn + '|'
 					FROM #sAgentList AS sal
-					WHERE (@pIsTargetAgentCopy = 'N' AND sal.wUpLvlAgentCodeIn_From = @sAgentCodeIn) 
-					   OR (@pIsTargetAgentCopy = 'Y' AND sal.wAgentCodeIn_From = @sAgentCodeIn)
-
+					WHERE sal.wUpLvlAgentCodeIn_From = @sAgentCodeIn
 				--2.否則就是下線, 即找新上線wLvlAgentCodeIn_From=wAgentCodeIn_From, 找wAgentCodeIn
 				UPDATE sal
 						SET sal.wUpLvlAgentCodeIn = Uplvl.wAgentCodeIn					
 					FROM #sAgentList AS sal
 					INNER JOIN #sAgentList AS Uplvl ON sal.wUpLvlAgentCodeIn_From = Uplvl.wAgentCodeIn_From
-					WHERE (@pIsTargetAgentCopy = 'N' AND sal.wUpLvlAgentCodeIn_From <> @sAgentCodeIn)
-					  OR  (@pIsTargetAgentCopy = 'Y' AND sal.wAgentCodeIn_From <> @sAgentCodeIn)
+					WHERE sal.wUpLvlAgentCodeIn_From <> @sAgentCodeIn
 
 
 				;WITH cteAllLevelAgent AS (
 					SELECT sal.wAgentCodeIn, sal.wAllLevelAgentCodeIn
 						FROM #sAgentList AS sal
-						WHERE (@pIsTargetAgentCopy = 'N' AND sal.wUpLvlAgentCodeIn_From = @sAgentCodeIn)
-						   OR (@pIsTargetAgentCopy = 'Y' AND sal.wAgentCodeIn_From = @sAgentCodeIn)
+						WHERE sal.wUpLvlAgentCodeIn_From = @sAgentCodeIn
 					UNION ALL
 					SELECT sal.wAgentCodeIn, wAllLevelAgentCodeIn = CAST(upLvl.wAllLevelAgentCodeIn + sal.wAgentCodeIn + '|' AS VARCHAR(200))
 						FROM #sAgentList sal 
@@ -514,8 +503,7 @@ BEGIN
 					SET sal.wAllLevelAgentCodeIn = upd.wAllLevelAgentCodeIn
 					FROM #sAgentList AS sal
 					INNER JOIN cteAllLevelAgent upd ON sal.wAgentCodeIn = upd.wAgentCodeIn
-					WHERE  (@pIsTargetAgentCopy = 'N' AND sal.wUpLvlAgentCodeIn_From <> @sAgentCodeIn)
-					   OR  (@pIsTargetAgentCopy = 'Y' AND sal.wAgentCodeIn_From <> @sAgentCodeIn)
+					WHERE sal.wUpLvlAgentCodeIn_From <> @sAgentCodeIn
 			END
 
 			IF @pIsUpdate = '?'
@@ -552,7 +540,7 @@ BEGIN
 							maOrg.wIntroducerCodeIn, 
 							maOrg.wIntroducerCodeIn2, maOrg.wIntroducerRemark, sal.wAllLevelAgentCodeIn, maOrg.wMemberCardNo, maOrg.wAuComm, maOrg.wAuStore, maOrg.wAuIOU, maOrg.wAuRoom, 
 							maOrg.wAuTicket, maOrg.wAuExp, maOrg.wAuStoreBook, maOrg.wAuOther, maOrg.wAuOtherRemark, maOrg.wRelateAgentCodeIn, wAccountType = 'N01', maOrg.wAccountType1, 
-							wCreateDate = IIF(@pIsTargetAgentCopy = 'Y',maOrg.wCreateDate, @sNow), 
+							wCreateDate = @sNow, 
 							maOrg.wTerminateDate, 
 							maNewLvl.wLineGrp,
 							maOrg.wStatus, maOrg.wCurAgentCodeIn, maOrg.wCurAgentCode, maOrg.wType,
@@ -610,7 +598,7 @@ BEGIN
 							sal.wAllLevelAgentCodeIn + + sau.wAgentCodeIn +'|', 
 							maOrg.wMemberCardNo, maOrg.wAuComm, maOrg.wAuStore, maOrg.wAuIOU, maOrg.wAuRoom, 
 							maOrg.wAuTicket, maOrg.wAuExp, maOrg.wAuStoreBook, maOrg.wAuOther, maOrg.wAuOtherRemark, maOrg.wRelateAgentCodeIn, wAccountType = 'N01', maOrg.wAccountType1, 
-							wCreateDate =  IIF(@pIsTargetAgentCopy = 'Y', maOrg.wCreateDate, @sNow), 
+							wCreateDate = @sNow, 
 							maOrg.wTerminateDate, 
 							maNewLvl.wLineGrp,
 							maOrg.wStatus, maOrg.wCurAgentCodeIn, maOrg.wCurAgentCode, maOrg.wType,
@@ -731,8 +719,7 @@ BEGIN
 						FROM (
 						     SELECT 1 RowNo FROM  dbo.mAgentLevel AS malOrg
 							 LEFT JOIN #sAgentList AS sal ON 1=1 
-							 WHERE malOrg.wAgentCodeIn = @sNewAgentCodeIn AND malOrg.wExpireYearMth = ''
-							   AND (@pIsTargetAgentCopy = 'Y' OR (@pIsTargetAgentCopy = 'N' AND malOrg.wAgentCodeIn <> malOrg.wLvlAgentCodeIn))
+							 WHERE malOrg.wAgentCodeIn = @sNewAgentCodeIn AND malOrg.wAgentCodeIn <> malOrg.wLvlAgentCodeIn
 							UNION ALL
 							 SELECT 1 RowNo FROM dbo.mAgentLevel AS malOrg
 							 INNER JOIN #sAgentList AS sal ON malOrg.wAgentCodeIn = sal.wAgentCodeIn_From
@@ -750,12 +737,11 @@ BEGIN
 							 malOrg.wType,malOrg.wEffectYearMth, malOrg.wExpireYearMth, malOrg.wIsShareGrp, malOrg.wShareLevel,malOrg.wGroupHasCapital
 					 FROM  dbo.mAgentLevel AS malOrg
 					 LEFT JOIN #sAgentList AS sal ON 1=1 
-					 WHERE malOrg.wAgentCodeIn = @sNewAgentCodeIn AND malOrg.wExpireYearMth = ''
-					  AND (@pIsTargetAgentCopy = 'Y' OR (@pIsTargetAgentCopy = 'N' AND malOrg.wAgentCodeIn <> malOrg.wLvlAgentCodeIn))
+					 WHERE malOrg.wAgentCodeIn = @sNewAgentCodeIn AND malOrg.wAgentCodeIn <> malOrg.wLvlAgentCodeIn AND malOrg.wExpireYearMth = ''
 					 UNION ALL
 					 SELECT malOrg.RowID, sal.wAgentCodeIn, 
-						  wAgentLevel = malOrg.wAgentLevel + (CASE WHEN @pIsTargetAgentCopy = 'N' THEN (@sNewAgentLevel - @sAgentLevel) ELSE (@sNewAgentLevel - @sAgentLevel + 1) END),
-						  wLvlAgentCodeIn = CASE WHEN malOrg.wLvlAgentCodeIn = @sAgentCodeIn THEN IIF(@pIsTargetAgentCopy = 'N',@sNewAgentCodeIn,sal2.wAgentCodeIn) ELSE sal2.wAgentCodeIn END,
+						  wAgentLevel = malOrg.wAgentLevel + (@sNewAgentLevel - @sAgentLevel),
+						  wLvlAgentCodeIn = CASE WHEN malOrg.wLvlAgentCodeIn = @sAgentCodeIn THEN @sNewAgentCodeIn ELSE sal2.wAgentCodeIn END,
 						  malOrg.wType,malOrg.wEffectYearMth, malOrg.wExpireYearMth, malOrg.wIsShareGrp, malOrg.wShareLevel,malOrg.wGroupHasCapital
 					 FROM dbo.mAgentLevel AS malOrg
 					 INNER JOIN #sAgentList AS sal ON malOrg.wAgentCodeIn = sal.wAgentCodeIn_From
@@ -984,3 +970,4 @@ BEGIN
 		DROP TABLE #sAuthList;
 
 END
+GO

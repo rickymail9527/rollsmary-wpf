@@ -10,9 +10,9 @@ CREATE TABLE [dbo].[CustomerID]
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustomerID_Status] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_CustomerID_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_CustomerID_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[CustomerID] ADD CONSTRAINT [PK_CustomerID] PRIMARY KEY CLUSTERED  ([RowID], [CustomerRID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[CustomerID] ADD CONSTRAINT [PK_CustomerID] PRIMARY KEY CLUSTERED  ([RowID], [CustomerRID])
 GO
-CREATE NONCLUSTERED INDEX [CustomerID_idx01] ON [dbo].[CustomerID] ([CustomerRID], [CrtTimestamp], [RecStatus]) INCLUDE ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [CustomerID_idx01] ON [dbo].[CustomerID] ([CustomerRID], [CrtTimestamp], [RecStatus]) INCLUDE ([RowID])
 GO

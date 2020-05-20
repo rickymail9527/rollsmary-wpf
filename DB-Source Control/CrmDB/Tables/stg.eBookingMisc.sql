@@ -4,7 +4,7 @@ CREATE TABLE [stg].[eBookingMisc]
 [wLangCd] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wItemCd] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wValue] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [stg].[eBookingMisc] ADD CONSTRAINT [PK_eBookingMisc] PRIMARY KEY CLUSTERED  ([wBookingRid], [wLangCd], [wItemCd]) ON [CRM_DATA]
+ALTER TABLE [stg].[eBookingMisc] ADD CONSTRAINT [PK_eBookingMisc] PRIMARY KEY CLUSTERED  ([wBookingRid], [wLangCd], [wItemCd])
 GO

@@ -12,7 +12,7 @@ CREATE TABLE [dbo].[OtherContact]
 [CrtBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL,
 [UpdBy] [bigint] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[OtherContact] ADD CONSTRAINT [PK_dbo.OtherContact] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[OtherContact] ADD CONSTRAINT [PK_dbo.OtherContact] PRIMARY KEY CLUSTERED  ([RowID])
 GO

@@ -153,13 +153,33 @@ BEGIN
 		ert.wAgentCodeIn,
 		ert.wCompNo,
 		'MD',
-		emcn.wOnSiteRemark + CASE WHEN emcn.wContactRemark <> '' THEN CHAR(13)+CHAR(10)+ CHAR(13)+CHAR(10) + emcn.wContactRemark ELSE '' END,
+		--emcn.wOnSiteRemark + CASE WHEN emcn.wContactRemark <> '' THEN CHAR(13)+CHAR(10)+ CHAR(13)+CHAR(10) + emcn.wContactRemark ELSE '' END,  -- old
+		-- OP#35991, 集團接觸MD內容修正
+		CASE WHEN emcn.wOnSiteRemark <> '' THEN
+			N'MD駐場接觸' + CHAR(13) + CHAR(10) +
+			N'負責人:' + ISNULL(mu.wCName, '') + CHAR(13) + CHAR(10) +
+			N'接觸簡報:' + emcn.wOnSiteRemark
+		ELSE
+			''
+		END
+		+ CASE WHEN emcn.wContactRemark <> '' THEN CHAR(13) + CHAR(10) + CHAR(13) + CHAR(10) ELSE '' END +
+		CASE WHEN emcn.wContactRemark <> '' THEN
+			N'MD原跟進接觸' + CHAR(13) + CHAR(10) +
+			N'負責人:' + ISNULL(mu2.wCName, '') + CHAR(13) + CHAR(10) +
+			N'接觸簡報:' + emcn.wContactRemark
+		ELSE
+			''
+		END,
 		ert.wTranNo,
 		ert.wStatus,
 		emcn.wUpdDt
 	FROM Rollsmary.dbo.eMDContactNotes emcn
 	INNER JOIN Rollsmary.dbo.eRollTran ert
 		ON emcn.wRollTranNo = ert.wTranNo
+	LEFT JOIN RollsMary.dbo.mUsr mu -- 駐場接觸
+		ON emcn.wOnSiteContactBy = mu.RowID
+	LEFT JOIN RollsMary.dbo.mUsr mu2 -- MD原跟進接觸
+		ON emcn.wFollowBy = mu2.RowID
 	WHERE 
 		ert.wAgentCodeIn = @sAgentCodeIn
 		AND (ert.wCompNo = @sCompNo OR @sCompNo = 0)

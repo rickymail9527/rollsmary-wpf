@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE  PROCEDURE [spq].[GetRptAccTypeWillUpDn]
+CREATE PROCEDURE [spq].[GetRptAccTypeWillUpDn]
 (
 	/*
 		版面：2019-12-25,OP#35293,會員報表-尊華會將升級&維持身份報表 
@@ -211,3 +211,4 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAgentFollowTemp') IS NOT NULL
 		DROP TABLE #sAgentFollowTemp
 END
+GO

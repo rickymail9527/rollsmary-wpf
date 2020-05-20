@@ -470,8 +470,8 @@ BEGIN
 	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(saxc.wWeChat, N'') ELSE N'' END AS WeChat,
 	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(saxc.wMemberCardNo, '') ELSE '' END AS MemberCardNo,
 	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(saxc.wStaffReferral, N'') ELSE N'' END AS StaffReferral,
-	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(mai.wCName, N'') + CASE WHEN mai.wShareGrp IS NOT NULL THEN  ' (' + ISNULL(mai.wShareGrp, N'') + ') ' ELSE N'' END  + ISNULL(mai.wAgentCode, N'')ELSE N'' END AS IntroducerCName,
-	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(mau.wCName, N'') +  CASE WHEN mau.wShareGrp IS NOT NULL THEN  ' (' + ISNULL(mau.wShareGrp, N'') + ') ' ELSE N'' END + ISNULL(mau.wAgentCode, N'') ELSE N'' END AS UpLvlAgentCName,
+	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(mai.wAgentCode_Display, N'') ELSE N'' END AS IntroducerCName,
+	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(mau.wAgentCode_Display, N'') ELSE N'' END AS UpLvlAgentCName,
 	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(saxc.wAcctNum, N'') ELSE N'' END AS AcctNum,
 	CASE WHEN saaftl.AgentType = 'AGENT' THEN saxc.wCreateDate ELSE NULL END AS CreateDate,
 	sstt.UsrSMSTelData AS UsrSMSTelData,
@@ -479,8 +479,8 @@ BEGIN
 	ISNULL(saaftl.SunAppsPermissionData, '') AS SunAppsPermissionData, -- added on 27/11/2019
 	ISNULL(saaftl.AppTermsData, N'') AS AppTerms,
 	ed.wFileData AS SignatureDoc,
-	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(mufollow.wCName, N'') ELSE N'' END AS FollowByCName,
-	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(mucrt.wCName, N'')  ELSE N'' END AS CrtbyCName,
+	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(mufollow.wUsrId, N'') ELSE N'' END AS FollowByCName,
+	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(mucrt.wUsrId, N'')  ELSE N'' END AS CrtbyCName,
 	-- 批准人
 	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(muapprv.wUsrId,'') ELSE '' END AS Approvedby, -- StaffNumber
 	CASE WHEN saaftl.AgentType = 'AGENT' THEN ISNULL(muapprv.wCName, N'') ELSE N'' END AS ApprovedbyCName,

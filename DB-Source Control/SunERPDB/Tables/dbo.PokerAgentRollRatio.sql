@@ -5,7 +5,7 @@ CREATE TABLE [dbo].[PokerAgentRollRatio]
 [RollTypeCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [RollKey] [numeric] (18, 4) NOT NULL,
 [Ratio] [numeric] (12, 6) NOT NULL
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -78,7 +78,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[PokerAgentRollRatio] ADD CONSTRAINT [PK_PokerAgentRollRatio] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PokerAgentRollRatio] ADD CONSTRAINT [PK_PokerAgentRollRatio] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PokerAgentRollCapital_idx01] ON [dbo].[PokerAgentRollRatio] ([PokerAgentRollRID], [RollTypeCode]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PokerAgentRollCapital_idx01] ON [dbo].[PokerAgentRollRatio] ([PokerAgentRollRID], [RollTypeCode])
 GO

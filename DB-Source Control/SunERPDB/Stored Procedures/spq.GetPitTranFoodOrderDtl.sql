@@ -30,7 +30,7 @@ BEGIN
 		Amt					NUMERIC(18, 4),
 		CustType			VARCHAR(10),
 		Remark				NVARCHAR(50),
-		LocationName		NVARCHAR(200),
+		LocationName		NVARCHAR(500), -- updated on 16/04/2020
 		OrderUpdDT			DATETIME2(7)
 	)
 	--*/
@@ -45,7 +45,7 @@ BEGIN
 		Amt					NUMERIC(18, 4),
 		CustType			VARCHAR(10),
 		Remark				NVARCHAR(50),
-		LocationRID			BIGINT,
+		LocationName		NVARCHAR(500), -- updated on 16/04/2020
 		CustName			NVARCHAR(50),
 		OrderUpdDT			DATETIME2(7)		
 	)
@@ -79,7 +79,7 @@ BEGIN
 	    Amt,
 		CustType,
 		Remark,
-		LocationRID,
+		LocationName,  -- updated on 16/04/2020
 		CustName,
 	    OrderUpdDT
 		
@@ -94,9 +94,9 @@ BEGIN
 	ot.amt,
 	ptfo.CustType,
 	ptfod.Remark,
-	ptfo.LocationRID,
+	ptfo.LocationName,  -- updated on 16/04/2020
 	ptfo.CustName,
-	ptfo.UpdDT
+	ptfo.CrtTimestamp
 	FROM dbo.PitTranFoodOrderDtl ptfod
 	INNER JOIN dbo.PitTranFoodOrder ptfo ON ptfo.RowID = @sPitTranFoodOrderRID
 	INNER JOIN dbo.OrderItem ot ON ot.RowID = ptfod.OrderItemRID
@@ -119,11 +119,10 @@ BEGIN
 	so.Amt,
 	so.CustType,
 	so.Remark,
-	pl.LocationName,
+	so.LocationName,  -- updated on 16/04/2020
 	so.OrderUpdDT
 	FROM #sFoodOrder so
 	INNER JOIN RollsMary.dbo.mAgent ma ON so.AgentCodeIn = ma.wAgentCodeIn
-	INNER JOIN dbo.PitLocation pl ON pl.RowID = so.LocationRID
 
 
 

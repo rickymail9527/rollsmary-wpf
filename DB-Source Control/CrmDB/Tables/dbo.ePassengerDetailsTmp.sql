@@ -42,5 +42,5 @@ CREATE TABLE [dbo].[ePassengerDetailsTmp]
 [wOrderNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wExpiryDt] [datetime2] NOT NULL,
 [wOtherReason] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [CRM_DATA]
+)
 GO

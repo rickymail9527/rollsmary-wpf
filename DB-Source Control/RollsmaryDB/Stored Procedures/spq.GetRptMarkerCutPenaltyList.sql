@@ -27,7 +27,7 @@ CREATE PROCEDURE [spq].[GetRptMarkerCutPenaltyList]
 
 		OP#36164,借貸截息現況列表
 		Remark:參考sp:GetRptMarkerList
-		
+
 		--2020-05-15 fixed 線組顯示錯誤
 	*/
 
@@ -909,4 +909,5 @@ BEGIN
 	EXEC sys.sp_xml_removedocument @sDocHandle
 
 END
+
 GO
