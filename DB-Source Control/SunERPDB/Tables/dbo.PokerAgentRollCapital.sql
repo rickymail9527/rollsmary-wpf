@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[PokerAgentRollCapital]
 [VoidBy] [bigint] NOT NULL CONSTRAINT [DF_PokerAgentRollCapital_VoidBy] DEFAULT ((0)),
 [VoidDT] [datetime2] NULL CONSTRAINT [DF_PokerAgentRollCapital_VoidDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [PokerTranAgentRollRID] [bigint] NOT NULL CONSTRAINT [DF_PokerAgentRollCapital_PokerTranAgentRollRID] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -88,7 +88,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[PokerAgentRollCapital] ADD CONSTRAINT [PK_PokerAgentRollCapital] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PokerAgentRollCapital] ADD CONSTRAINT [PK_PokerAgentRollCapital] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PokerAgentRollCapital_idx01] ON [dbo].[PokerAgentRollCapital] ([PokerAgentRollRID], [PokerTranAgentRollRID], [RecStatus]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PokerAgentRollCapital_idx01] ON [dbo].[PokerAgentRollCapital] ([PokerAgentRollRID], [PokerTranAgentRollRID], [RecStatus])
 GO

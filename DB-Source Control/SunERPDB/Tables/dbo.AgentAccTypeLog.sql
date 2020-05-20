@@ -56,7 +56,7 @@ CREATE TABLE [dbo].[AgentAccTypeLog]
 [UpdDataTableRid] [bigint] NOT NULL CONSTRAINT [DF_AgentAccTypeLog_UpdDataTableRid] DEFAULT ((0)),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_AgentAccTypeLog_UpdBy] DEFAULT ((0)),
 [CalUpKeepJson] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentAccTypeLog_CalUpKeepJson] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[AgentAccTypeLog] ADD CONSTRAINT [PK_AgentAccTypeLog] PRIMARY KEY CLUSTERED  ([AgentCodeIn], [UpdDataAction]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentAccTypeLog] ADD CONSTRAINT [PK_AgentAccTypeLog] PRIMARY KEY CLUSTERED  ([AgentCodeIn], [UpdDataAction])
 GO

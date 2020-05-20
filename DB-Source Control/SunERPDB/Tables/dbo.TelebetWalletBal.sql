@@ -13,7 +13,7 @@ CREATE TABLE [dbo].[TelebetWalletBal]
 [AmountI] [numeric] (18, 4) NOT NULL,
 [AmountCI] [numeric] (18, 4) NOT NULL,
 [AmountMI] [numeric] (18, 4) NOT NULL
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -108,5 +108,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetWalletBal] ADD CONSTRAINT [PK_TelebetWalletBal] PRIMARY KEY CLUSTERED  ([AgentCodeIn], [CompNo], [CageCodeIn], [CurrCode], [Ratio], [ActionType], [StoreType]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetWalletBal] ADD CONSTRAINT [PK_TelebetWalletBal] PRIMARY KEY CLUSTERED  ([AgentCodeIn], [CompNo], [CageCodeIn], [CurrCode], [Ratio], [ActionType], [StoreType])
 GO

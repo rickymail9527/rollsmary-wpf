@@ -1471,5 +1471,17 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+        //
+        public List<GetRptPitTranRequestApiResult> GetRptPitTranRequestApi(DateTime? pFromDate, DateTime? pToDate, string pTranType, int pCompNo, string pCageCodeIn, string pAgentCodeIn) {
+            try {
+                List<GetRptPitTranRequestApiResult> _return = null;
+                using (Report_SUNERPDataContext _spDbSUNERPCtx = new Report_SUNERPDataContext(SUNERPconnectionString_rpt)) {
+                    _return = _spDbSUNERPCtx.GetRptPitTranRequestApi(pFromDate, pToDate, pTranType, pCompNo, pCageCodeIn, pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+            throw new Exception(_ex.Message);
+            }
+        }
     }
 }

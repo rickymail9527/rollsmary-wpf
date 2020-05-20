@@ -17,8 +17,17 @@
             <StackPanel Orientation="Vertical">
 
                 <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.txtQRCode_Apps_WrongInput}" />
+                    <TextBlock
+                        Style="{StaticResource DataTextBlock}"
+                        Text="{x:Static lang:Lang.txtQRCode_Apps}"
+                        Visibility="{Binding VisHeaderMsg, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <TextBlock
+                        Foreground="Red"
+                        Style="{StaticResource DataTextBlock}"
+                        Text="{x:Static lang:Lang.txtQRCode_Apps_WrongInput}"
+                        Visibility="{Binding VisWrongAgentMsg, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
+
                 <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtAgent}" />
                     <TextBlock Style="{StaticResource DataTextBlock}" Text=":" />
@@ -80,7 +89,7 @@
                             Background="Red"
                             Command="{Binding SubmitCommand}"
                             Content="{x:Static lang:Lang.txtQRCode_Submit}"
-                            Visibility="{Binding VisWrongAgentName, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            Visibility="{Binding VisBtn, Converter={StaticResource BoolToVisibilityConverter}}" />
                     </StackPanel>
                     <StackPanel DockPanel.Dock="Right">
                         <Button Command="{Binding CancelCommand}" Content="{x:Static lang:Lang.txtQRCode_Cancel}" />

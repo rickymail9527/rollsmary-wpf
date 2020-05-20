@@ -188,7 +188,7 @@ AS
             );
 
 
-        DECLARE @sSettleExcludeLineGrp VARCHAR(30),
+        DECLARE @sSettleExcludeLineGrp NVARCHAR(30) = '',
 		        @sExcludeLineGrp VARCHAR(30) = '[F][Q][V][OJ]'; --2020-03-20 OP#37398,綜合出糧管理隱藏外團戶口
 
 	----------------------------------------------------------
@@ -414,12 +414,12 @@ AS
                                           OR ( ( @sSettleExcludeLineGrp NOT LIKE '%' + est.wSettleLineGrp + '%'
                                                  OR est.wSettleLineGrp = ''
                                                )
-                                               AND @pUserLineGrp = ''
+                                               AND @pUserLineGrp = '' AND est.wSettleLineGrp = ''
                                              )
 										  OR ( --2020-03-20 OP#37398,綜合出糧管理隱藏外團戶口
 											       (@sExcludeLineGrp NOT LIKE '%[' + ISNULL(ma.wViewGrp,'') + ']%' OR ISNULL(ma.wViewGrp,'') = '')
 											   AND (@sExcludeLineGrp NOT LIKE '%[' + ISNULL(ma.wLineGrp,'') + ']%' OR ISNULL(ma.wLineGrp,'') = '')
-                                               AND @pUserLineGrp = ''
+                                               AND @pUserLineGrp = '' AND est.wSettleLineGrp = ''
 										     )
                                         )
                                     AND ( est.wAgentCodeIn = @pAgentCodeIn
@@ -670,14 +670,14 @@ AS
                                                 AND @pUserLineGrp <> ''
                                               )
                                               OR ( ( @sSettleExcludeLineGrp NOT LIKE '%' + est.wSettleLineGrp + '%'
-                                                     OR est.wSettleLineGrp = ''
+                                                     OR est.wSettleLineGrp = '' AND est.wSettleLineGrp = ''
                                                    )
                                                    AND @pUserLineGrp = ''
                                                  )
 											  OR ( --2020-03-20 OP#37398,綜合出糧管理隱藏外團戶口
 													   (@sExcludeLineGrp NOT LIKE '%[' + ISNULL(ma.wViewGrp,'') + ']%' OR ISNULL(ma.wViewGrp,'') = '')
 												   AND (@sExcludeLineGrp NOT LIKE '%[' + ISNULL(ma.wLineGrp,'') + ']%' OR ISNULL(ma.wLineGrp,'') = '')
-												   AND @pUserLineGrp = ''
+												   AND @pUserLineGrp = '' AND est.wSettleLineGrp = ''
 										       )
                                             )
                                         AND ( est.wAgentCodeIn = @pAgentCodeIn

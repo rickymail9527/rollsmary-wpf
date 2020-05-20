@@ -2,11 +2,12 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE  PROCEDURE [spq].[GetRptAccTypeWillUpDn]
+CREATE PROCEDURE [spq].[GetRptAccTypeWillUpDn]
 (
 	/*
 		版面：2019-12-25,OP#35293,會員報表-尊華會將升級&維持身份報表 
 		2020-05-06_15:29:30 由於出所有戶口的Report要RUN很久， 所以改每天8:00 預先RUN一次， 查所有戶口時， Get 預先Gen的([util].[GenRptAccTypeWillUpDnDataV4])
+		2020-05-15_11:01:52 Fix跟進人字符少一位
 
 		EXEC [spq].[GetRptAccTypeWillUpDn] '1000010180','2019-12-25','','N'
 	*/
@@ -192,10 +193,10 @@ BEGIN
 		   wWillDownRollingAmtHKD = IIF(wWillDown = 'Y',wWillDownRollingAmtHKD, null),
 		   wWillDownMoreRollingAmtHKD = IIF(wWillDown = 'Y',wWillDownMoreRollingAmtHKD, null),
 		   wToKeepGadePercent = IIF(wWillDown = 'Y',wToKeepGadePercent, null),
-		   wMDFollowTeamName = IIF(wMDFollowTeamName = '','',SUBSTRING(wMDFollowTeamName,0,LEN(wMDFollowTeamName)-1)),
-		   wMDFollowUserName = IIF(wMDFollowUserName = '','',SUBSTRING(wMDFollowUserName,0,LEN(wMDFollowUserName)-1)),
-		   wVIPFollowTeamName = IIF(wVIPFollowTeamName = '','',SUBSTRING(wVIPFollowTeamName,0,LEN(wVIPFollowTeamName)-1)),
-		   wVIPFollowUserName = IIF(wVIPFollowUserName = '','',SUBSTRING(wVIPFollowUserName,0,LEN(wVIPFollowUserName)-1))
+		   wMDFollowTeamName = IIF(wMDFollowTeamName = '','',SUBSTRING(wMDFollowTeamName,1,LEN(wMDFollowTeamName)-1)),
+		   wMDFollowUserName = IIF(wMDFollowUserName = '','',SUBSTRING(wMDFollowUserName,1,LEN(wMDFollowUserName)-1)),
+		   wVIPFollowTeamName = IIF(wVIPFollowTeamName = '','',SUBSTRING(wVIPFollowTeamName,1,LEN(wVIPFollowTeamName)-1)),
+		   wVIPFollowUserName = IIF(wVIPFollowUserName = '','',SUBSTRING(wVIPFollowUserName,1,LEN(wVIPFollowUserName)-1))
 	FROM cteAccTypeWillUpDn
 	WHERE ISNULL(@pSearchType,'') = ''
 	  OR (wWillUp = 'Y' AND ISNULL(@pSearchType,'') IN ('U','UD')) 
@@ -210,3 +211,4 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAgentFollowTemp') IS NOT NULL
 		DROP TABLE #sAgentFollowTemp
 END
+GO

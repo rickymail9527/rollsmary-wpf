@@ -18,7 +18,7 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentScheduleByDate] (
 	@pFmDate			DATETIME2(7),
 	@pToDate			DATETIME2(7),
     @pErrCode			INT= 0 OUTPUT,
-    @pErrMsg			NVARCHAR(200) OUTPUT
+    @pErrMsg			NVARCHAR(200) ='' OUTPUT
 )
 AS
 BEGIN
@@ -138,7 +138,8 @@ BEGIN
 			MAX(pt.RollTranNo) AS wRollTranNo,
 			MAX(pt.CompNo) AS wCompNo
 		FROM dbo.PitTran pt
-		LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
+		--LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
+		LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'
 		INNER JOIN RollsMary.dbo.eRollTran ert ON ert.wTranNo = pt.RollTranNo
 		LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
 		LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')

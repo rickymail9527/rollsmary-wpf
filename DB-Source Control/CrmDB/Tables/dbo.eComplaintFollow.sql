@@ -14,7 +14,7 @@ CREATE TABLE [dbo].[eComplaintFollow]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eComplaintFollow] ADD CONSTRAINT [PK_eComplaintFollow] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eComplaintFollow] ADD CONSTRAINT [PK_eComplaintFollow] PRIMARY KEY CLUSTERED  ([RowID])
 GO

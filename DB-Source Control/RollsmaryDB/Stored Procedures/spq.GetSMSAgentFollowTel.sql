@@ -152,7 +152,7 @@ BEGIN
 	)
 	SELECT 'GROUP', ust.Tel, MAX(sr.wIsMainInCharge), sr.wTeamRID
 	FROM @sResult AS sr
-	INNER JOIN SUNERP.dbo.UsrSMSTel AS ust ON sr.wTeamRID = ust.RefRID AND ust.RefTable = 'mTeam'
+	INNER JOIN SUNERP.dbo.UsrSMSTel AS ust ON sr.wTeamRID = ust.RefRID AND ust.RefTable = 'mTeam' AND ust.SMSGrp = ''
 	WHERE wIDType = 'AD'
 	GROUP BY sr.wTeamRID, ust.Tel
 

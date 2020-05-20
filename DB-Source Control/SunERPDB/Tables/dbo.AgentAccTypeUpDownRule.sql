@@ -16,7 +16,7 @@ CREATE TABLE [dbo].[AgentAccTypeUpDownRule]
 [RuleDesc] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentAccTypeUpDownRule_RuleDesc] DEFAULT (''),
 [Remark] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentAccTypeUpDownRule_Remark] DEFAULT (''),
 [UpdDt] [datetime2] NOT NULL CONSTRAINT [DF_AgentAccTypeUpDownRule_UpdDt] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -89,5 +89,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[AgentAccTypeUpDownRule] ADD CONSTRAINT [PK_AgentAccTypeUpDownRule] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentAccTypeUpDownRule] ADD CONSTRAINT [PK_AgentAccTypeUpDownRule] PRIMARY KEY CLUSTERED  ([RowID])
 GO

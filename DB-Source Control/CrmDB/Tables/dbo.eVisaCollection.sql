@@ -12,5 +12,5 @@ CREATE TABLE [dbo].[eVisaCollection]
 [wCrtDt] [datetime] NOT NULL,
 [wUpdDt] [datetime] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO

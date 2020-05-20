@@ -16,7 +16,7 @@ CREATE TABLE [dbo].[AgentProfileCreditSetHist]
 [RecKey] [varchar] (36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCreditSetHist_RecKey] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_AgentProfileConditionSetCreditHist_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_AgentProfileConditionSetCreditHist_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -94,5 +94,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[AgentProfileCreditSetHist] ADD CONSTRAINT [PK_AgentProfileConditionSetCreditHist] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentProfileCreditSetHist] ADD CONSTRAINT [PK_AgentProfileConditionSetCreditHist] PRIMARY KEY CLUSTERED  ([RowID])
 GO

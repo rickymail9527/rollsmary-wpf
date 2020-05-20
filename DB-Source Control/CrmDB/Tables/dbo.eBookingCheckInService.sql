@@ -40,9 +40,9 @@ CREATE TABLE [dbo].[eBookingCheckInService]
 [wBookingStatus] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCheckInService_wStatus] DEFAULT ('P'),
 [wUnqualifiedRid] [bigint] NOT NULL CONSTRAINT [DF_eBookingCheckInService_wUnqualifiedRid] DEFAULT ((0)),
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingCheckInService_wStatus] DEFAULT ('A')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingCheckInService] ADD CONSTRAINT [PK_eCheckInService] PRIMARY KEY CLUSTERED  ([RowId]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingCheckInService] ADD CONSTRAINT [PK_eCheckInService] PRIMARY KEY CLUSTERED  ([RowId])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBookingCheckInService_01] ON [dbo].[eBookingCheckInService] ([wBookingRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBookingCheckInService_01] ON [dbo].[eBookingCheckInService] ([wBookingRid])
 GO

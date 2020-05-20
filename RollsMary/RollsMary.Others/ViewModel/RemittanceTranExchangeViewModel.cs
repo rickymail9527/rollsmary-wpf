@@ -167,6 +167,16 @@ namespace RollsMary.Others.ViewModel {
             }
         }
 
+        private RelayCommand<object> _PopPageCommand;
+        public RelayCommand<object> PopPageCommand {
+            get {
+                if (_PopPageCommand == null) {
+                    _PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
+                }
+                return _PopPageCommand;
+            }
+        }
+
         private ICommand _PopDetail;
 
         public ICommand PopDetail {
@@ -243,7 +253,7 @@ namespace RollsMary.Others.ViewModel {
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
 
-            if (pRtnType == PopupResultType.Success) {
+            if (pFunctionCd != "Pop_Dialog_Message" && pRtnType == PopupResultType.Success) {
                 Run_Base_Command(CommandLst.SearchCommand);
             }
 
@@ -325,11 +335,14 @@ namespace RollsMary.Others.ViewModel {
 
         private void OnExchange(object pData) {
             var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pData);
-            __PageAgentCodeIn = selectedItem.AgentCodeIn;
-            selectedItem.SubList.ForEach(sub => sub.WithStore = selectedItem.WithStore ? 'Y' : 'N');
+            if (selectedItem.CanExchange) {
+                __PageAgentCodeIn = selectedItem.AgentCodeIn;
+                selectedItem.SubList.ForEach(sub => sub.WithStore = selectedItem.WithStore ? 'Y' : 'N');
 
-            Check_ActionCodeProcess("UPDATE", new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.UPDATE });
-
+                Check_ActionCodeProcess("UPDATE", new EditRemittanceTranMessage() { bData = selectedItem, bActionType = ActionType.UPDATE });
+            } else {
+                ShowMessage(DialogType.Information, Lang.txtMsgGoToAgentSummaryMainViewFirst);
+            }
         }
         private void OnCancel(object pData) {
             var selectedItem = ((GetRemittanceTranExchangeHeaderModel)pData);
@@ -375,7 +388,12 @@ namespace RollsMary.Others.ViewModel {
             new Task(() => CreatePopup_AgentRemark(pAgentCodeIn, _AgentRemarkResult.ToArray())).Start();
         }
 
-
+        public void Pop_Page(object pValue) {
+            
+            var selectedItem = ((GetRemittanceTranExchangeModel)(pValue as object[])[2]);
+            RemittanceTranExchangeListResult.Where(q => q.BatchUUID == selectedItem.BatchUUID).FirstOrDefault().CanExchange = true;
+            Base_Pop_Page(pValue);
+        }
         #endregion
     }
 }

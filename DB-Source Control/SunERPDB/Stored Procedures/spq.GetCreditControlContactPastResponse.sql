@@ -69,8 +69,8 @@ BEGIN
 
 	FROM dbo.CreditControlContact ccc
 	WHERE 
-	ccc.ContactDate < @slatestContactDate
-	AND 
+	--ccc.ContactDate < @slatestContactDate
+	--AND 
 	ccc.AgentCodeIn = @sAgentCodeIn
 
 

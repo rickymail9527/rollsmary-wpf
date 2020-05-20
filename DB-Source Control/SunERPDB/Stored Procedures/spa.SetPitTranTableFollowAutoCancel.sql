@@ -22,6 +22,9 @@ BEGIN
 		@sUpdDt					DATETIME2 = dbo.fnUTC8Now(),
 		@sPitTranTableFollowXML XML; -- prepare XML variable
 
+	SET @sBeginTranCount = @@trancount;
+    SELECT @pErrCode = 0, @pErrMsg = '';
+
 	
 	BEGIN TRY
 	    -- Try to make the transaction scope as small as possible to reduce locking
@@ -32,11 +35,11 @@ BEGIN
 		
         SET @sPitTranTableFollowXML = ''
 
-		-- get Last records with 'A' of different TableRID in the cage
+		-- get Last records of different TableRID in the cage
 		-- cte 
 		;WITH cteTempPitTranTableFollow AS(
 			SELECT 
-			ROW_NUMBER() OVER(PARTITION BY pttf.TableRID ORDER BY pttf.CrtTimestamp DESC) AS RowNum, 
+			ROW_NUMBER() OVER(PARTITION BY pttf.TableRID, pttf.FollowBy ORDER BY pttf.CrtTimestamp DESC) AS RowNum, 
 			pttf.RowID,
             pttf.CompNo,
             pttf.CageCodeIn,
@@ -54,8 +57,6 @@ BEGIN
 			pttf.CageCodeIn = @pCageCodeIn
 			AND
 			pttf.FollowBy = @pFollowBy
-			AND
-			pttf.RecStatus = 'A'
 		), 
 		-- this table is used to get the  Last records with RecStatus 'A' of different TableRID
 		cteLastPitTranTableFollow AS (
@@ -71,7 +72,10 @@ BEGIN
             ctpttra.UpdBy,
             ctpttra.UpdDT 
 			FROM cteTempPitTranTableFollow ctpttra
-			WHERE ctpttra.RowNum = 1
+			WHERE 
+			ctpttra.RowNum = 1
+			AND
+			ctpttra.RecStatus = 'A'
 		)
 		SELECT @sPitTranTableFollowXML = (
 			SELECT
@@ -98,22 +102,7 @@ BEGIN
 		                               @pErrCode = @pErrCode OUTPUT, -- int
 		                               @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 
-		-- unused logic commented on 24/06/2019
-		--UPDATE pttf
-		--SET 
-		--pttf.RecStatus = 'T',
-		--pttf.UpdBy = @pFollowBy,
-		--pttf.UpdDT = @sUpdDt
-		--FROM
-		--dbo.PitTranTableFollow pttf
-		--WHERE
-		--pttf.CompNo = @pCompNo
-		--AND
-		--pttf.CageCodeIn = @pCageCodeIn
-		--AND
-		--pttf.FollowBy = @pFollowBy
-		--AND
-		--pttf.RecStatus = 'A'
+
        
 
        IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN

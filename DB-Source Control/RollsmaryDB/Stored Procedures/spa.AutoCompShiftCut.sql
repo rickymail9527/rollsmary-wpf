@@ -249,6 +249,8 @@ BEGIN
 								@pLineGrp = N'',   -- nvarchar(10)
 								@pUpdBy = 1000000000        -- bigint
 
+	--Foreign Company
+	/* 2020-04-20 Skip korea request by luis
 	EXEC spa.SetSwitchCompShift @pCompMainNo = 35,  -- int
 								@pCompNo = 35,      -- int
 								@pCageCodeIn = '3500000001', -- varchar(14)
@@ -260,14 +262,16 @@ BEGIN
 								@pCageCodeIn = '4200000001', -- varchar(14)
 								@pLineGrp = N'',   -- nvarchar(10)
 								@pUpdBy = 1000000000        -- bigint
-							
+	*/
+			
+	/* 2020-05-09 Skip by Support				
 	EXEC spa.SetSwitchCompShift @pCompMainNo = 51,  -- int
 								@pCompNo = 51,      -- int
 								@pCageCodeIn = '5100000001', -- varchar(14)
 								@pLineGrp = N'',   -- nvarchar(10)
 								@pUpdBy = 1000000000        -- bigint
 
-
+	*/
 END
 
 GO

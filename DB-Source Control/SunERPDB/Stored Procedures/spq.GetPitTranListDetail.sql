@@ -111,13 +111,15 @@ BEGIN
 		ReferRID			BIGINT,
 		AuthName			NVARCHAR(50),
 		AuthNickName		NVARCHAR(50),
-		AuthNameDisplay		NVARCHAR(110)
+		AuthNameDisplay		NVARCHAR(110),
+		IsCust				CHAR(1)
 	)
 
 	CREATE TABLE #sPitCustList (
 		PitTranRID			BIGINT,
 		CustType			VARCHAR(10),
-		AuthNameDisplay		NVARCHAR(500)
+		AuthNameDisplay		NVARCHAR(500),
+		IsCust				CHAR(1)
 	)
 
 	INSERT INTO #sPitTranSeat
@@ -307,7 +309,8 @@ BEGIN
 		ReferRID,
 		AuthName,
 		AuthNickName,
-		AuthNameDisplay
+		AuthNameDisplay,
+		IsCust
 	)
 	SELECT 
 		ptc.PitTranRID,
@@ -315,7 +318,8 @@ BEGIN
 		ptc.ReferRID,
 		ptc.CustName,
 		ptc.NickName AS CustNickName,
-		ptc.CustName + CASE WHEN ptc.NickName <> '' THEN	' (' + ptc.NickName + ')'	ELSE ''	END AS AuthNameDisplay
+		ptc.CustName + CASE WHEN ptc.NickName <> '' THEN	' (' + ptc.NickName + ')'	ELSE ''	END AS AuthNameDisplay,
+		ptc.IsCust
 	FROM dbo.PitTranCust ptc
 	WHERE ptc.PitTranRID = @pPitTranRID AND ptc.CustType IN ( 'OWNER', 'BOSS', 'AUTH' );
 
@@ -337,40 +341,51 @@ BEGIN
 	(
 		PitTranRID,
 		CustType,
-		AuthNameDisplay
+		AuthNameDisplay,
+		IsCust
 	)
 	SELECT 
 		spctl.PitTranRID,
 		spctl.CustType,
-		STUFF(
-			(
-				SELECT spctl2.AuthNameDisplay + N'、 '
-				FROM #sPitCustTmpList spctl2
-				WHERE spctl2.PitTranRID = spctl.PitTranRID
-						AND spctl2.CustType = spctl.CustType
-				FOR XML PATH('')
-			), 1, 0, '') AS AuthNameDisplay
-	FROM #sPitCustTmpList spctl;
+		STRING_AGG(spctl.AuthNameDisplay,  N'、 ') AS CustName_Display,
+		spctl.IsCust
+	FROM #sPitCustTmpList spctl
+	GROUP BY 
+		spctl.PitTranRID,
+		spctl.CustType,
+		spctl.IsCust
 
-
-	
-	UPDATE srll
-	SET 
-		srll.AuthNameDisplay = LEFT(srll.AuthNameDisplay, LEN(srll.AuthNameDisplay) - 1)
-	FROM #sPitCustList srll
-	WHERE LEN(srll.AuthNameDisplay) > 2;
-
-
-	;WITH cteIPADDetail AS(
-	SELECT pts.PitTranRID,
-	mu.wCName AS PitPadStaffCName,
-	pr.MachineName AS MachineName,
-	pts.UpdDT AS PitPadUpdDT,
-	'' AS PitPadStatus -- add later
-	FROM dbo.PitTranSMS pts
-	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = pts.UpdBy
-	LEFT JOIN dbo.PitRegister pr ON pr.MacAddress = pts.MacAddress
-	WHERE pts.RecStatus = 'A' AND pts.PitTranRID = @pPitTranRID)
+	-------------------
+	-- 係PitPad修改先出
+	-- 最上一次係IPAD 修改先出     ( X )
+	-- 出最後IPAD 修改既人         ( O )
+	;WITH cteIPADTempTable AS (
+		SELECT 
+			ROW_NUMBER() OVER( ORDER BY pts.UpdDT DESC ) AS RowNum,
+			pts.PitTranRID,
+			mu.wCName AS PitPadStaffCName,
+			pr.MachineName AS MachineName,
+			pts.UpdDT AS PitPadUpdDT,
+			'' AS PitPadStatus -- add later
+		FROM dbo.PitTranSMS pts
+		LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = pts.UpdBy
+		LEFT JOIN dbo.PitRegister pr ON pr.MacAddress = pts.MacAddress
+		WHERE 
+			pts.InputType = 'PITPAD'
+			AND 
+			pts.PitTranRID = @pPitTranRID
+	)
+	,cteIPADDetail AS(
+		SELECT 
+			PitTranRID,
+			PitPadStaffCName,
+			MachineName,
+			PitPadUpdDT,
+			PitPadStatus
+		FROM cteIPADTempTable ciptt
+		WHERE ciptt.RowNum = 1
+	)
+	------------------
 	SELECT
 		pt.RowID AS PitTranRID,
 		ISNULL(srtdtl.CapitalAmt, 0) AS CapitalAmt,
@@ -391,7 +406,7 @@ BEGIN
 		ISNULL(cipadd.MachineName, '') AS MachineName,
 		ap.Photo,
 		cipadd.PitPadUpdDT,
-		ISNULL(cipadd.PitPadStatus, '') AS PitPadStatus,
+		'' AS PitPadStatus,
 		ISNULL(spcl.AuthNameDisplay, '') AS AuthNameDisplay,
 	    srtd.InDateTime,
 	    srtd.OutDateTime,
@@ -409,16 +424,19 @@ BEGIN
 	LEFT JOIN #sRollTranDetail srtd ON pt.RowID = srtd.PitTranRID
 	LEFT JOIN #sCustomerDetail scd ON pt.RowID = scd.PitTranRID
 	LEFT JOIN #sRollTranDtl srtdtl ON pt.RowID = srtdtl.PitTranRID
-	LEFT JOIN cteIPADDetail cipadd ON pt.RowID = cipadd.PitTranRID
+	LEFT JOIN cteIPADDetail cipadd ON cipadd.PitTranRID = srtd.PitTranRID 
 	LEFT JOIN #sAgentPhoto ap ON pt.RowID = ap.PitTranRID
 	LEFT JOIN #sPitCustList spcl ON pt.RowID = spcl.PitTranRID
+	AND spcl.CustType = pt.PitAuthType
+	--AND ((Iscust = 'N') OR (spcl.CustType IN ('BOSS', 'OWNER') AND Iscust = 'Y' AND spcl.IsNotCustCount = 0))
 	LEFT JOIN #sPitTranSeat spts ON pt.RowID = spts.PitTranRID
-	LEFT JOIN RollsMary.dbo.mLookUp mlu ON pt.AgentType = mlu.wCode AND mlu.wType = 'ACCT_AGENTTYPE'
+	LEFT JOIN RollsMary.dbo.mLookUp mlu ON pt.AgentType = mlu.wCode AND mlu.wType = 'AGENTTYPE'
 	 WHERE 
 		--((pt.AgentType = 'AGENT' AND spcl.CustType IN ('CUST', 'WALKIN', 'AUTH'))
 		--OR pt.AgentType = 'GAMBLERS' AND spcl.CustType IN ('OWNER', 'BOSS'))
 		--AND 
 		pt.RowID = @pPitTranRID 
+	
 
 
 	IF OBJECT_ID('tempdb..#sRollTranDetail') IS NOT NULL 
@@ -440,18 +458,5 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sPitTranSeat') IS NOT NULL 
 		DROP TABLE #sPitTranSeat
 END
-	
-
-
-
-
-
-
-
-
-
-
-
-
 
 GO

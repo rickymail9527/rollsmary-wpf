@@ -17,7 +17,7 @@ CREATE TABLE [dbo].[AgentProfileBPlayRatio]
 [UpdDataSource] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileBPlayRatio_UpdDataSource] DEFAULT (''),
 [UpdDataAction] [int] NOT NULL CONSTRAINT [DF_AgentProfileBPlayRatio_UpdDataAction] DEFAULT ((1)),
 [UpdUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileBPlayRatio_UpdUUID] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -96,5 +96,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[AgentProfileBPlayRatio] ADD CONSTRAINT [PK_AgentProfileBPlayRatio] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentProfileBPlayRatio] ADD CONSTRAINT [PK_AgentProfileBPlayRatio] PRIMARY KEY CLUSTERED  ([RowID])
 GO

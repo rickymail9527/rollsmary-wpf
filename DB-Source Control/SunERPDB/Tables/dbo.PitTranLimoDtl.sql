@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[PitTranLimoDtl]
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranLimoDtl_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [PointName] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranLimoDtl_PointName] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -81,7 +81,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranLimoDtl] ADD CONSTRAINT [PK_PitTranLimoDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranLimoDtl] ADD CONSTRAINT [PK_PitTranLimoDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTranLimoDtl_idx01] ON [dbo].[PitTranLimoDtl] ([PitTranLimoRID], [SeqNo], [PointName]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTranLimoDtl_idx01] ON [dbo].[PitTranLimoDtl] ([PitTranLimoRID], [SeqNo], [PointName])
 GO

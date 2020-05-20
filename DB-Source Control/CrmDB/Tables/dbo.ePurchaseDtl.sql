@@ -16,7 +16,7 @@ CREATE TABLE [dbo].[ePurchaseDtl]
 [wValidDate] [datetime2] NULL,
 [wHandleStatus] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ePurchaseDtl_wHandleStatus] DEFAULT (''),
 [wHandleRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ePurchaseDtl_wHandleRemark] DEFAULT ('')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[ePurchaseDtl] ADD CONSTRAINT [PK_ePurchaseDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[ePurchaseDtl] ADD CONSTRAINT [PK_ePurchaseDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO

@@ -18,7 +18,7 @@ CREATE TABLE [dbo].[AgentAccFormTran]
 [AuthAccessXML] [xml] NULL,
 [SunAppsPermissionXML] [xml] NULL,
 [TermsVer] [int] NOT NULL CONSTRAINT [DF_AgentAccFormTran_TermsVer] DEFAULT ((1))
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[AgentAccFormTran] ADD CONSTRAINT [PK_AgentAccFormTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentAccFormTran] ADD CONSTRAINT [PK_AgentAccFormTran] PRIMARY KEY CLUSTERED  ([RowID])
 GO

@@ -20,7 +20,7 @@ CREATE TABLE [dbo].[ePointsTradingHistory]
 [wUpdBy] [bigint] NOT NULL,
 [wPaymentTime] [datetime2] NULL,
 [wDelReason] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[ePointsTradingHistory] ADD CONSTRAINT [PK_ePointsTradingHistory] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[ePointsTradingHistory] ADD CONSTRAINT [PK_ePointsTradingHistory] PRIMARY KEY CLUSTERED  ([RowID])
 GO

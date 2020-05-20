@@ -11,7 +11,7 @@ CREATE TABLE [dbo].[PitTranRequestDtl]
 [RollType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_RollType] DEFAULT (''),
 [ShowType] [varchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_ShowType] DEFAULT (''),
 [SettleUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_SettleUUID] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -85,7 +85,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranRequestDtl] ADD CONSTRAINT [PK_PitTranRequestDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranRequestDtl] ADD CONSTRAINT [PK_PitTranRequestDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTranRequestDtl_idx01] ON [dbo].[PitTranRequestDtl] ([PitTranRequestRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTranRequestDtl_idx01] ON [dbo].[PitTranRequestDtl] ([PitTranRequestRID])
 GO

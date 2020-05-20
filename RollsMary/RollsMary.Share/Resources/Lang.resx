@@ -33729,7 +33729,7 @@
     <value>戶主名</value>
   </data>
   <data name="txtQRCode_Submit" xml:space="preserve">
-    <value>繼續操作</value>
+    <value>繼續操作 - 跳到票單管理</value>
   </data>
   <data name="txtQRCode_Cancel" xml:space="preserve">
     <value>取消操作</value>
@@ -33842,4 +33842,33 @@
   <data name="txtIsSecretPlay" xml:space="preserve">
     <value>被偷食</value>
   </data>
+  <data name="txtOccupiedRoom" xml:space="preserve">
+    <value>包房</value>
+  </data>
+  <data name="txtMinAmt" xml:space="preserve">
+    <value>最低金額</value>
+  </data>
+  <data name="typeRPITTRANREQUESTAPIRPT_Report" xml:space="preserve">
+    <value>場面預約功能報表</value>
+  </data>
+  <data name="txtTranType" xml:space="preserve">
+    <value>操作類型</value>
+  </data>
+  <data name="txtMarkerCheckIn" xml:space="preserve">
+    <value>簽碼</value>
+  </data>
+  <data name="txtMinAmt_tenk" xml:space="preserve">
+    <value>最低金額(萬)</value>
+  </data>
+  <data name="txtQRCode_Apps" xml:space="preserve">
+    <value>戶口即時服務</value>
+  </data>
+  <data name="typePOPROLLINGFUNDPROCESSING_Core" xml:space="preserve">
+    <value>資金處理</value>
+  </data>
+  <data name="action_QRCODE_type" xml:space="preserve">
+    <value>QRCODE</value>
+  </data>
+
+
 </root>

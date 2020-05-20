@@ -274,7 +274,7 @@ BEGIN
 				@sRowID = RowID,
 				@sCompNo = wCompNo,
 				@sCreditAppRid = wCreditAppRid,
-				@sUpdBy = CASE WHEN wUpdBy IS NULL OR wUpdBy <= 0 THEN wCentralCreditUpdBy ELSE wUpdBy END
+				@sUpdBy = ISNULL(wUpdBy, wCentralCreditUpdBy)
 			FROM
 				#sDataSetProcess 
 			WHERE 

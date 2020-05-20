@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[mShift]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mShift] ADD CONSTRAINT [PK_mShift] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mShift] ADD CONSTRAINT [PK_mShift] PRIMARY KEY CLUSTERED  ([RowID])
 GO

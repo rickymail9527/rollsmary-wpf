@@ -11,7 +11,7 @@ CREATE TABLE [dbo].[AgentProfileCustCredit]
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCustCredit_RecStatus] DEFAULT ('A'),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_AgentProfileCustCredit_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_AgentProfileCustCredit_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[AgentProfileCustCredit] ADD CONSTRAINT [PK_AgentProfileCustCredit] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentProfileCustCredit] ADD CONSTRAINT [PK_AgentProfileCustCredit] PRIMARY KEY CLUSTERED  ([RowID])
 GO

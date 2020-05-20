@@ -19,7 +19,7 @@ CREATE TABLE [dbo].[mShow]
 [wUpdBy] [bigint] NOT NULL,
 [wSupplier] [bigint] NOT NULL CONSTRAINT [DF_mShow_wSupplier_1] DEFAULT ((-1)),
 [wHaveTicket] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mShow_wHaveTicket] DEFAULT ('N')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mShow] ADD CONSTRAINT [PK_mShow] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mShow] ADD CONSTRAINT [PK_mShow] PRIMARY KEY CLUSTERED  ([RowID])
 GO

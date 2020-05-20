@@ -28,7 +28,7 @@ CREATE TABLE [dbo].[eDeptRespRoomActionLog]
 [wUpdBy] [bigint] NOT NULL,
 [wRecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wIsExtRoom] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptResp__wIsEx__719F3FEC] DEFAULT ('N')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eDeptRespRoomActionLog] ADD CONSTRAINT [PK__eDeptRes__FFEE74514DF1E016] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eDeptRespRoomActionLog] ADD CONSTRAINT [PK__eDeptRes__FFEE74514DF1E016] PRIMARY KEY CLUSTERED  ([RowID])
 GO

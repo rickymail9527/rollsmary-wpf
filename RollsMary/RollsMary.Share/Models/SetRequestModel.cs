@@ -140,6 +140,7 @@ namespace RollsMary.Share.Models {
     }
 
     public class SUN_SetTransferCentre_Preview {
+        public string wAgentCodeIn { get; set; }
         public string wLocation { get; set; }
         public string wCurrCode { get; set; }
         public decimal wAmount { get; set; }

@@ -31,7 +31,7 @@ CREATE TABLE [dbo].[TelebetTranDtl]
 [TotAmountCI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmountCI] DEFAULT ((0)),
 [TotAmountMI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDtl_TotAmountMI] DEFAULT ((0)),
 [ReservedBy] [bigint] NOT NULL CONSTRAINT [DF_TelebetTranDtl_ReservedBy] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -105,9 +105,9 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetTranDtl] ADD CONSTRAINT [PK_TelebetTranDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetTranDtl] ADD CONSTRAINT [PK_TelebetTranDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_TeleteTranDtl01] ON [dbo].[TelebetTranDtl] ([ActionType], [SysStatus]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_TeleteTranDtl01] ON [dbo].[TelebetTranDtl] ([ActionType], [SysStatus])
 GO
-CREATE NONCLUSTERED INDEX [PI_TelebetTranDtl02] ON [dbo].[TelebetTranDtl] ([ActionType], [TelbTranVer], [UpdDT]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_TelebetTranDtl02] ON [dbo].[TelebetTranDtl] ([ActionType], [TelbTranVer], [UpdDT])
 GO

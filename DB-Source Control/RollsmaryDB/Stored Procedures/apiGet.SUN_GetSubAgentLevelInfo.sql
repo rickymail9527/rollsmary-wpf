@@ -93,6 +93,8 @@ BEGIN
 			cteAgentLevel lv on lv.wAgentCodeIn=m.wAgentCodeIn
 		WHERE
 			(m.wAgentLevel != 1 OR m.wAgentCodeIn = @pAgentCodeIn)
+		AND 
+			m.wStatus = 'A'
 		order by
 			m.wAgentLevel
 

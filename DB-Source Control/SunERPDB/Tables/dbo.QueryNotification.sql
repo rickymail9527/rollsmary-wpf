@@ -13,7 +13,7 @@ CREATE TABLE [dbo].[QueryNotification]
 [NoticeID] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [ExtraCondition] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [GroupType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_QueryNotification_GroupType] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[QueryNotification] ADD CONSTRAINT [PK_mQueryNotification_PitPad] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[QueryNotification] ADD CONSTRAINT [PK_mQueryNotification_PitPad] PRIMARY KEY CLUSTERED  ([RowID])
 GO

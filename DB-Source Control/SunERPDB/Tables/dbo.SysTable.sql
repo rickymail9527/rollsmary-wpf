@@ -8,7 +8,7 @@ CREATE TABLE [dbo].[SysTable]
 [CompNo] [int] NOT NULL,
 [IsEditByUser] [smallint] NOT NULL,
 [LocationGrp] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[SysTable] ADD CONSTRAINT [PK_SysTable] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[SysTable] ADD CONSTRAINT [PK_SysTable] PRIMARY KEY CLUSTERED  ([RowID])
 GO

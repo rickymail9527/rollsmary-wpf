@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [spa].[SetTelebetRolling_Settlement] (
 	@pMainCompNo INT,
 	@pMainCageCodeIn VARCHAR(14),
@@ -13,8 +14,6 @@ CREATE PROCEDURE [spa].[SetTelebetRolling_Settlement] (
 	@pErrCode INT = 0 OUTPUT,
 	@pErrMsg NVARCHAR(200) OUTPUT
 	/*
-	2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
-
 	EXEC [spa].[SetTelebetRolling_Settlement]
 		@pMainCompNo = 10, -- int
 		@pMainCageCodeIn = '1000000001', -- varchar(14)
@@ -346,6 +345,7 @@ BEGIN
 		WHERE ettco.wSessionID = @pSessionID
 			AND ecs.wComplete = 0
 			AND ettco.wCapital <> 0
+			AND ettco.wRolling <> 0
 			AND ettco.wType = 'MTH_END_SETTLE'
 			AND ettco.wYearMth = @pYearMth
 
@@ -950,7 +950,6 @@ BEGIN
 									AND @sRatio <= 50
 									)
 								)
-                            AND mbps.wYearMth = @pYearMth   --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 						GROUP BY mbps.wCompNo,
 							mbps.wCapitalType
 					)
@@ -968,7 +967,6 @@ BEGIN
 						AND mbps.wPlayType = 'TEL'
 						AND mbps.wCurrCode = @sCurrCode
 						AND mbps.wExpireDate IS NULL
-						AND mbps.wYearMth = @pYearMth   --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 
 					SET @sCommRate_C = ISNULL(@sCommRate_C, 0)
 					SET @sCommRate_S  = ISNULL(@sCommRate_S , 0)
@@ -1358,6 +1356,5 @@ BEGIN
 	DROP TABLE #tmpCardCodeLst
 
 END
-
 
 GO

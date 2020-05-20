@@ -29,11 +29,11 @@ CREATE TABLE [dbo].[eBookingHeli]
 [wIsCharteredFlight] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingHeli_wIsCharteredFlight_1] DEFAULT (''),
 [wChangeOrderCount] [int] NOT NULL CONSTRAINT [DF_eBookingHeli_wChangeOrderCount_1] DEFAULT ((0)),
 [wUnqualifiedRid] [bigint] NOT NULL CONSTRAINT [DF_eBookingHeli_wUnqualifiedRid] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingHeli] ADD CONSTRAINT [PK_eBookingHeli] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingHeli] ADD CONSTRAINT [PK_eBookingHeli] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBookingHeli_01] ON [dbo].[eBookingHeli] ([wBookingRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBookingHeli_01] ON [dbo].[eBookingHeli] ([wBookingRid])
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'Additional expenses for services: e.g. Handling fee for correction of tickets ', 'SCHEMA', N'dbo', 'TABLE', N'eBookingHeli', 'COLUMN', N'wAdditionalExp'
 GO
