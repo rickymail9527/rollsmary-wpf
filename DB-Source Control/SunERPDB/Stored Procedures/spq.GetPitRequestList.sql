@@ -80,7 +80,9 @@ DECLARE @sResult TABLE
 		SeqNo					INT,
 		IVRPwd                  varchar(500),
 		CardCode                NVARCHAR(5),  
-		BTARefNo				VARCHAR(30)
+		BTARefNo				VARCHAR(30),
+		ToAgentCodeIn           VARCHAR(14),
+		ToAgentCodeInDisplay    NVARCHAR(30)
 	)
 	select * from @sResult return
 	--*/
@@ -115,6 +117,7 @@ CREATE TABLE #sPitTranRequest
 		UUID VARCHAR(30),
 		SettleUUID VARCHAR(30),
 		UpdBy BIGINT,
+		UpdByStaffName NVARCHAR(30),
 		UpdDT DATETIME2(7),
 		AUCOMM	CHAR(1),	
 		AUIOU	CHAR(1),
@@ -138,7 +141,9 @@ CREATE TABLE #sPitTranRequest
 		SettleUUID VARCHAR(30),
 		ShowType varchar(5),
 		UpdBy BIGINT,
-		UpdByStaffName NVARCHAR(30)
+		UpdByStaffName NVARCHAR(30),
+		ToAgentCodeIn  VARCHAR(14),
+		ToAgentCodeInDisplay  NVARCHAR(30)
 	)
 
 	CREATE TABLE #sStatusSort
@@ -235,6 +240,7 @@ CREATE TABLE #sPitTranRequest
 	    UUID,
 	    SettleUUID,
 		UpdBy,
+		UpdByStaffName,
 	    UpdDT,
 	    AUCOMM,
 		AUIOU,
@@ -272,6 +278,7 @@ CREATE TABLE #sPitTranRequest
 		ptr.UUID,
 		ptr.SettleUUID,
 		ptr.UpdBy,
+		mu2.wCName AS UpdByStaffName,
 		ptr.UpdDT,
 		'N',
 		'N',
@@ -294,6 +301,8 @@ CREATE TABLE #sPitTranRequest
 		ON mu.RowID = ptr.FollowBy
 	LEFT JOIN RollsMary.dbo.mAgentExt mae 
 		ON mae.wAgentCodeIn = ptr.AgentCodeIn
+	LEFT JOIN RollsMary.dbo.mUsr mu2 
+		ON mu2.RowID = ptr.UpdBy
 
 		-- 拎戶主, 幕老, 伙記名
 	UPDATE sptr
@@ -362,7 +371,9 @@ CREATE TABLE #sPitTranRequest
 		SettleUUID,
 		ShowType,
 		UpdBy,
-		UpdByStaffName
+		UpdByStaffName,
+		ToAgentCodeIn,
+		ToAgentCodeInDisplay
 	)
 	SELECT 
 	    ptrd.RowID,
@@ -375,15 +386,18 @@ CREATE TABLE #sPitTranRequest
 		ptrd.SettleUUID,
 		ptrd.ShowType,
 		ptrd.UpdBy,
-		mu.wCName
+		mu.wCName,
+		ptrd.ToAgentCodeIn,
+		ISNULL(ma.wAgentCode_Display,'') AS ToAgentCodeInDisplay
 	FROM SUNERP.dbo.PitTranRequestDtl ptrd
 	INNER JOIN #sPitTranRequest ptr ON ptr.RowID = ptrd.PitTranRequestRID
 	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = ptrd.UpdBy
+	LEFT JOIN RollsMary.dbo.mAgent AS ma ON ma.wAgentCodeIn = ptrd.ToAgentCodeIn
 	WHERE 
 		ptrd.RollType NOT IN ('BPLAY')
 	
 	
-	;WITH cteATARefNo AS (
+	;WITH cteTmpATARefNo AS (
 		--SELECT
 		--ptrd.ReferNo,
 		--ISNULL(erc.wRefNo, '') AS ATARefNo
@@ -440,7 +454,7 @@ CREATE TABLE #sPitTranRequest
 		ptrd.RollTranNo,
 	    '' AS ReferNo,
 		ISNULL(erc.wRefNo, '') AS ATARefNo,
-		ercd.wRefNo AS RollingCenterDtlRefNo
+		ptrd.RollTranNo AS RollingCenterDtlRefNo
 		FROM
 		#sPitTranRequestDtl  ptrd
 		INNER JOIN RollsMary.dbo.eRollingCentreDtl ercd
@@ -477,9 +491,18 @@ CREATE TABLE #sPitTranRequest
 		--LEFT JOIN RollsMary.dbo.eRollTranDtlBPlay etdbp ON ptrd.ReferNo = etdbp.wBPlayTranRefNo
 		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd2.ReferNo
         
+	),
+	cteATARefNo AS (
+		SELECT 
+			DISTINCT
+			c.PitTranRequestRID,
+            c.RowID,
+            c.RollTranNo,
+            c.ReferNo,
+            c.ATARefNo,
+            c.RollingCenterDtlRefNo
+		FROM cteTmpATARefNo c
 	)
-
-	
 	SELECT 
 		ptr.RowID,
 		ptr.TicketNumber,
@@ -503,7 +526,7 @@ CREATE TABLE #sPitTranRequest
 		ptr.ResponseRemark,
 		ptr.IsIVR,
 		ptr.FollowBy, 
-		ptr.FollowByStaffName,
+		ptr.FollowByStaffName AS UpdByStaffName,
 		ptrd.RollTranNo,
 		ptrd.RollType,
 		ptrd.ReferNo,
@@ -511,7 +534,7 @@ CREATE TABLE #sPitTranRequest
 		ptrd.CurrCode,
 		ptrd.Amt,
 		ptr.UpdBy,
-		ptrd.UpdByStaffName,
+		ptr.UpdByStaffName AS FollowByStaffName,
 		ptr.UUID,
 		ptr.SettleUUID,
 		ptr.UpdDT,
@@ -525,7 +548,9 @@ CREATE TABLE #sPitTranRequest
 		ptr.SeqNo,
 		ptr.IVRPwd,
 		ISNULL(CASE WHEN ISNULL(ert.wCardCode, '')<>'' THEN ert.wCardCode ELSE cbrn.CardCode END,'') AS CardCode,
-		ISNULL(cbrn.BTARefNo, '') AS BTARefNo
+		ISNULL(cbrn.BTARefNo, '') AS BTARefNo,
+		ptrd.ToAgentCodeIn,
+		ptrd.ToAgentCodeInDisplay
 	FROM #sPitTranRequest ptr
 	INNER JOIN #sPitTranRequestDtl ptrd ON ptrd.PitTranRequestRID = ptr.RowID
 	LEFT JOIN cteATARefNo carn ON carn.RollTranNo = ptrd.RollTranNo AND carn.PitTranRequestRID = ptrd.PitTranRequestRID AND ptrd.RowID = carn.RowID
