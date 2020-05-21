@@ -99,7 +99,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditControl {
         public Tuple<int, List<GetCreditControlAgentDocumentItemRp>> GetCreditControlAgentDocument(string pAgentCodeIn, bool pIncludeSubsidiary, char? pStatus, char pSizeType, int pPage, int pPageSize) {
             Func<SUN_SUNERPDataContext, Tuple<int, List<GetCreditControlAgentDocumentItemRp>>> logic =
                 dc => {
-                    var dbResult = dc.GetCreditControlAgentDocument(pAgentCodeIn, pIncludeSubsidiary ? 'Y' : 'N', pStatus, pSizeType, pPage, pPageSize).ToList();
+                    var dbResult = dc.GetCreditControlAgentDocument(pAgentCodeIn, pIncludeSubsidiary ? 'Y' : 'N', pStatus, pSizeType.ToString(), pPage, pPageSize).ToList();
                     var result = _autoMapper.Mapper.Map<List<GetCreditControlAgentDocumentResult>, List<GetCreditControlAgentDocumentItemRp>>(dbResult);
                     int total = 0;
                     if (result.Any()) {

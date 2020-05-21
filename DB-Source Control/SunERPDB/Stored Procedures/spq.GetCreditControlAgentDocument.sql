@@ -8,7 +8,7 @@ CREATE PROCEDURE [spq].[GetCreditControlAgentDocument]
 	@pAgentCodeIn			VARCHAR(14),
 	@pIncludeSubsidiary		CHAR(1) = 'Y',
 	@pStatus				CHAR(1) = '',
-	@pSizeType CHAR(1) = 'O',
+	@pSizeType VARCHAR(1) = 'O',
 	@pPageNum INT,
 	@pPageSize INT
    
