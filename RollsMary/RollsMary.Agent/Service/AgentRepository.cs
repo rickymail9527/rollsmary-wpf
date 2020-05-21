@@ -3468,5 +3468,16 @@ namespace RollsMary.Agent.Service {
                 }
             }
         }
+
+        public async Task<SetProcessImportManualAgentAccountTypeV4Rp> SetProcessImportManualAgentAccountTypeV4(SetProcessImportManualAgentAccountTypeV4Rt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.SetProcessImportManualAgentAccountTypeV4Async(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
     }
 }

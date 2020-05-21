@@ -10,7 +10,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.OleDb;
 using System.Linq;
 using System.Windows.Forms;
 using System.Windows.Input;
@@ -292,9 +291,20 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
         //2019-05-28 加上經手人check
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            if (pActionType == ActionType.UPDATE.ToString()) {
+            if (pFunctionCd == "POPUPAGENTACCTYPEIMPORTPREVIEW") {
+                OpenFileDialog openFileDialog1 = new OpenFileDialog();
+                openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
+                DialogResult result = openFileDialog1.ShowDialog();
+                if (result == DialogResult.OK) {
+                    CreatePopup(typeof(View.Popup.PopUpAgentAccTypeImportPreviewView), "", new ModelBase() {
+                        bFunctionCd = ViewModelCode.POPUPAGENTACCTYPEIMPORTPREVIEW,
+                        bData = openFileDialog1.FileName,
+                    }, true, ActionType.EDIT);
+                }
+            } else if (pActionType == ActionType.UPDATE.ToString()) {
                 SaveData();
             }
+
         }
 
         private async void LoadAgent() {
@@ -580,34 +590,32 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         private void OnImportCommand() {
-            OpenFileDialog openFileDialog1 = new OpenFileDialog();
-            openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
-            DialogResult result = openFileDialog1.ShowDialog(); // Show the dialog.
-            bool IsVaild = true;
-            if (result == DialogResult.OK) {
-                string file = openFileDialog1.FileName;
-                try {
-                    IsBusy = true;
-                    string strConn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + file + "; Extended Properties=\"Excel 12.0;HDR=YES;IMEX=0\"";
-                    OleDbConnection conn = new OleDbConnection(strConn);
-                    conn.Open();
-                    string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
-                    OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
+            Check_ActionCodeProcess(ActionType.UPDATE.ToString(), null, "POPUPAGENTACCTYPEIMPORTPREVIEW", null, false);
 
-                    OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
 
-                    conn.Close();
 
-                    if (IsVaild) {
-                        // Import(ImportLst);
-                    }
+            //    try {
+            //        IsBusy = true;
+            //        string strConn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + file + "; Extended Properties=\"Excel 12.0;HDR=YES;IMEX=0\"";
+            //        OleDbConnection conn = new OleDbConnection(strConn);
+            //        conn.Open();
+            //        string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
+            //        OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
 
-                } catch (Exception ex) {
-                    ShowMessage(DialogType.Error, ex.Message);
-                } finally {
-                    IsBusy = false;
-                }
-            }
+            //        OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
+
+            //        conn.Close();
+
+            //        if (IsVaild) {
+            //            // Import(ImportLst);
+            //        }
+
+            //    } catch (Exception ex) {
+            //        ShowMessage(DialogType.Error, ex.Message);
+            //    } finally {
+            //        IsBusy = false;
+            //    }
+
         }
         //private async void Import(List<BlackListImportDataModel> pList) {
         //    List<GetBlackListImportResult> _dtlRst = new List<GetBlackListImportResult>();

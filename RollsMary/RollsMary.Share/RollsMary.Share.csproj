@@ -194,6 +194,7 @@
     <Compile Include="Global\OptionLst\CRM\CRMTransferRefundStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMTransferRefundTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\AccTypeDateExtendTypeLst.cs" />
+    <Compile Include="Global\OptionLst\ExcelImportStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollingIncludeProgramOptLst.cs" />
     <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />
@@ -289,6 +290,7 @@
     <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMv3TelbSMSTypeLst.cs" />
     <Compile Include="Global\OptionLst\SeatNumberList.cs" />
+    <Compile Include="Global\OptionLst\SpecApproveTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SUNERPLookUpItem\LookUpItemRecStatusLst.cs" />
     <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
@@ -954,6 +956,7 @@
     <Compile Include="Helper\WebApiRpMsg.cs" />
     <Compile Include="Helper\XmlUtil.cs" />
     <Compile Include="Models\AgentAccountTypeOption.cs" />
+    <Compile Include="Models\AgentAccTypeImportModel.cs" />
     <Compile Include="Models\AgentBlackListCheckModel.cs" />
     <Compile Include="Models\AgentFollowImportV2Model.cs" />
     <Compile Include="Models\AgentFollowImportModel.cs" />

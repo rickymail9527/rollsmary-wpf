@@ -5373,5 +5373,30 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+
+        public List<DataContext.SUNERP.AgentContext.SetProcessImportManualAgentAccountTypeV4Result> SetProcessImportManualAgentAccountTypeV4(SetProcessImportManualAgentAccountTypeV4Rt pRt, ref int? pErrCode, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.SetProcessImportManualAgentAccountTypeV4Result> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                        TestMode = pRt.pIsPreview ? "1" : "0",
+                        NonceToken = "",
+                        UpdDataSource = "PopUpAgentAccTypeImportPreviewViewModel",
+                        UpdDataAction = "MANUAL_CHG_ACCT_TYPE",
+                        UpdBy = pRt.pUpdBy,
+                        SysRemark = ""
+                    };
+                    _rtn = _dc.SetProcessImportManualAgentAccountTypeV4(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(pRt.pImportData), ref pErrCode, ref pMsg).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetProcessImportManualAgentAccountTypeV4", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

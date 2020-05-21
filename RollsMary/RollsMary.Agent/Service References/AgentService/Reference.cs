@@ -5799,6 +5799,83 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessImportManualAgentAccountTypeV4Rt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessImportManualAgentAccountTypeV4Rt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.AgentAccTypeImportModel[] pImportDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool pIsPreviewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.AgentAccTypeImportModel[] pImportData {
+            get {
+                return this.pImportDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pImportDataField, value) != true)) {
+                    this.pImportDataField = value;
+                    this.RaisePropertyChanged("pImportData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool pIsPreview {
+            get {
+                return this.pIsPreviewField;
+            }
+            set {
+                if ((this.pIsPreviewField.Equals(value) != true)) {
+                    this.pIsPreviewField = value;
+                    this.RaisePropertyChanged("pIsPreview");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummaryRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetAgentSummaryRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -30727,6 +30804,424 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.wAccAppFormVisibilityField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessImportManualAgentAccountTypeV4Rp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessImportManualAgentAccountTypeV4Rp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Agent.AgentService.SetProcessImportManualAgentAccountTypeV4Result[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Agent.AgentService.SetProcessImportManualAgentAccountTypeV4Result[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessImportManualAgentAccountTypeV4Result", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.AgentCo" +
+        "ntext")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessImportManualAgentAccountTypeV4Result : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountType_NewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountType_OrgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentCode_OldField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChkErrMsgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChkIsValidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChkIsValidAccountTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChkIsValidAgentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChkIsValidLevelDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChkIsValidMemberDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChkIsValidRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> GradeUpRankField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> LevelDate_ExtendMonthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> LevelDate_NewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> LevelDate_OrgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> MemberData_NewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> MemberDate_ExtendMonthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> MemberDate_OrgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RuleGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SpecApprovalTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SpecApprovalTypeTitleField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountType_New {
+            get {
+                return this.AccountType_NewField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountType_NewField, value) != true)) {
+                    this.AccountType_NewField = value;
+                    this.RaisePropertyChanged("AccountType_New");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountType_Org {
+            get {
+                return this.AccountType_OrgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountType_OrgField, value) != true)) {
+                    this.AccountType_OrgField = value;
+                    this.RaisePropertyChanged("AccountType_Org");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentCName {
+            get {
+                return this.AgentCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AgentCNameField, value) != true)) {
+                    this.AgentCNameField = value;
+                    this.RaisePropertyChanged("AgentCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentCodeIn {
+            get {
+                return this.AgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
+                    this.AgentCodeInField = value;
+                    this.RaisePropertyChanged("AgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentCode_Old {
+            get {
+                return this.AgentCode_OldField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AgentCode_OldField, value) != true)) {
+                    this.AgentCode_OldField = value;
+                    this.RaisePropertyChanged("AgentCode_Old");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChkErrMsg {
+            get {
+                return this.ChkErrMsgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChkErrMsgField, value) != true)) {
+                    this.ChkErrMsgField = value;
+                    this.RaisePropertyChanged("ChkErrMsg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChkIsValid {
+            get {
+                return this.ChkIsValidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChkIsValidField, value) != true)) {
+                    this.ChkIsValidField = value;
+                    this.RaisePropertyChanged("ChkIsValid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChkIsValidAccountType {
+            get {
+                return this.ChkIsValidAccountTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChkIsValidAccountTypeField, value) != true)) {
+                    this.ChkIsValidAccountTypeField = value;
+                    this.RaisePropertyChanged("ChkIsValidAccountType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChkIsValidAgent {
+            get {
+                return this.ChkIsValidAgentField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChkIsValidAgentField, value) != true)) {
+                    this.ChkIsValidAgentField = value;
+                    this.RaisePropertyChanged("ChkIsValidAgent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChkIsValidLevelDate {
+            get {
+                return this.ChkIsValidLevelDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChkIsValidLevelDateField, value) != true)) {
+                    this.ChkIsValidLevelDateField = value;
+                    this.RaisePropertyChanged("ChkIsValidLevelDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChkIsValidMemberDate {
+            get {
+                return this.ChkIsValidMemberDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChkIsValidMemberDateField, value) != true)) {
+                    this.ChkIsValidMemberDateField = value;
+                    this.RaisePropertyChanged("ChkIsValidMemberDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChkIsValidRemark {
+            get {
+                return this.ChkIsValidRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChkIsValidRemarkField, value) != true)) {
+                    this.ChkIsValidRemarkField = value;
+                    this.RaisePropertyChanged("ChkIsValidRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> GradeUpRank {
+            get {
+                return this.GradeUpRankField;
+            }
+            set {
+                if ((this.GradeUpRankField.Equals(value) != true)) {
+                    this.GradeUpRankField = value;
+                    this.RaisePropertyChanged("GradeUpRank");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> LevelDate_ExtendMonth {
+            get {
+                return this.LevelDate_ExtendMonthField;
+            }
+            set {
+                if ((this.LevelDate_ExtendMonthField.Equals(value) != true)) {
+                    this.LevelDate_ExtendMonthField = value;
+                    this.RaisePropertyChanged("LevelDate_ExtendMonth");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> LevelDate_New {
+            get {
+                return this.LevelDate_NewField;
+            }
+            set {
+                if ((this.LevelDate_NewField.Equals(value) != true)) {
+                    this.LevelDate_NewField = value;
+                    this.RaisePropertyChanged("LevelDate_New");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> LevelDate_Org {
+            get {
+                return this.LevelDate_OrgField;
+            }
+            set {
+                if ((this.LevelDate_OrgField.Equals(value) != true)) {
+                    this.LevelDate_OrgField = value;
+                    this.RaisePropertyChanged("LevelDate_Org");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> MemberData_New {
+            get {
+                return this.MemberData_NewField;
+            }
+            set {
+                if ((this.MemberData_NewField.Equals(value) != true)) {
+                    this.MemberData_NewField = value;
+                    this.RaisePropertyChanged("MemberData_New");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> MemberDate_ExtendMonth {
+            get {
+                return this.MemberDate_ExtendMonthField;
+            }
+            set {
+                if ((this.MemberDate_ExtendMonthField.Equals(value) != true)) {
+                    this.MemberDate_ExtendMonthField = value;
+                    this.RaisePropertyChanged("MemberDate_ExtendMonth");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> MemberDate_Org {
+            get {
+                return this.MemberDate_OrgField;
+            }
+            set {
+                if ((this.MemberDate_OrgField.Equals(value) != true)) {
+                    this.MemberDate_OrgField = value;
+                    this.RaisePropertyChanged("MemberDate_Org");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Remark {
+            get {
+                return this.RemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RemarkField, value) != true)) {
+                    this.RemarkField = value;
+                    this.RaisePropertyChanged("Remark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RuleGroup {
+            get {
+                return this.RuleGroupField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RuleGroupField, value) != true)) {
+                    this.RuleGroupField = value;
+                    this.RaisePropertyChanged("RuleGroup");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SpecApprovalType {
+            get {
+                return this.SpecApprovalTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SpecApprovalTypeField, value) != true)) {
+                    this.SpecApprovalTypeField = value;
+                    this.RaisePropertyChanged("SpecApprovalType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SpecApprovalTypeTitle {
+            get {
+                return this.SpecApprovalTypeTitleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SpecApprovalTypeTitleField, value) != true)) {
+                    this.SpecApprovalTypeTitleField = value;
+                    this.RaisePropertyChanged("SpecApprovalTypeTitle");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
     }
@@ -101790,6 +102285,14 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetLookUpItemListByTypes", ReplyAction="http://tempuri.org/IAgentService/GetLookUpItemListByTypesResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetLookUpItemListByTypesRp> GetLookUpItemListByTypesAsync(RollsMary.Agent.AgentService.GetLookUpItemListByTypesRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetProcessImportManualAgentAccountTypeV4", ReplyAction="http://tempuri.org/IAgentService/SetProcessImportManualAgentAccountTypeV4Response" +
+            "")]
+        RollsMary.Agent.AgentService.SetProcessImportManualAgentAccountTypeV4Rp SetProcessImportManualAgentAccountTypeV4(RollsMary.Agent.AgentService.SetProcessImportManualAgentAccountTypeV4Rt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetProcessImportManualAgentAccountTypeV4", ReplyAction="http://tempuri.org/IAgentService/SetProcessImportManualAgentAccountTypeV4Response" +
+            "")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetProcessImportManualAgentAccountTypeV4Rp> SetProcessImportManualAgentAccountTypeV4Async(RollsMary.Agent.AgentService.SetProcessImportManualAgentAccountTypeV4Rt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Permit", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_PermitResponse")]
         RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt);
         
@@ -103494,6 +103997,14 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetLookUpItemListByTypesRp> GetLookUpItemListByTypesAsync(RollsMary.Agent.AgentService.GetLookUpItemListByTypesRt pRt) {
             return base.Channel.GetLookUpItemListByTypesAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.SetProcessImportManualAgentAccountTypeV4Rp SetProcessImportManualAgentAccountTypeV4(RollsMary.Agent.AgentService.SetProcessImportManualAgentAccountTypeV4Rt pRt) {
+            return base.Channel.SetProcessImportManualAgentAccountTypeV4(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetProcessImportManualAgentAccountTypeV4Rp> SetProcessImportManualAgentAccountTypeV4Async(RollsMary.Agent.AgentService.SetProcessImportManualAgentAccountTypeV4Rt pRt) {
+            return base.Channel.SetProcessImportManualAgentAccountTypeV4Async(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt) {

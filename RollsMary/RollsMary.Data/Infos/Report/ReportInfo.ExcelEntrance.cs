@@ -1520,6 +1520,14 @@ namespace RollsMary.Data.Infos {
 
                 #endregion
 
+                #region 會籍導入 Template
+                case "EXAGENTACCOUNTTYPEIMPORTDTL_Template":
+                    _rpt = new ExAgentAccountTypeImportDtl_Template(__valCollect);
+
+                    break;
+
+                #endregion
+
                 #region KPI 業績佣金設置 Template / KPI 職級佣金佔成設定 Template / KPI回M及開發目標設定
                 case "ExKPICommSet_Template": // KPI 業績佣金設置
                 case "ExKPIRoleCommSet_Template": // KPI 職級佣金佔成設定
