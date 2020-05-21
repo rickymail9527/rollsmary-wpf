@@ -406,6 +406,8 @@ namespace RollsMary.Agent.Service {
 
         Task<SendTelbAgentWebPasswordSMSRp> SendTelbAgentWebPasswordSMSAsync(SendTelbAgentWebPasswordSMSRt pRt);
         Task<SetBaseRp> SetProcessAgentAccountType(SetProcessAgentAccountTypeRt pRt);
+        Task<SetProcessManualAgentAccountTypeV4Rp> SetProcessManualAgentAccountTypeV4(SetProcessManualAgentAccountTypeV4Rt pRt);
+        Task<GetAgentAccTypeInfoByAgentCodeInV4Rp> GetAgentAccTypeInfoByAgentCodeInV4(GetAgentAccTypeInfoByAgentCodeInV4Rt pRt);
         Task<GetAgentUpLvlAccountTypeByAgentCodeInRp> GetAgentUpLvlAccountTypeByAgentCodeIn(GetByAgentCodeIn pRt);
         Task<GetAgentAccountTypeLabelRp> GetAgentAccountTypeLabel(GetAgentAccountTypeLabelRt pRt);
         Task<GetAgentTypeLabelEliteRp> GetAgentTypeLabelElite(GetAgentTypeLabelEliteRt pRt);
@@ -423,5 +425,8 @@ namespace RollsMary.Agent.Service {
 
         CheckAgentAccAppFormVisibilityRp CheckAgentAccAppFormVisibility(CheckAgentAccAppFormVisibilityRt pRt);
 
+        GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt);
+
+        Task<SetProcessImportManualAgentAccountTypeV4Rp> SetProcessImportManualAgentAccountTypeV4(SetProcessImportManualAgentAccountTypeV4Rt pRt);
     }
 }

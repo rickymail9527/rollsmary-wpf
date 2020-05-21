@@ -1299,6 +1299,24 @@ namespace RollsMary.Data.Infos.Core {
             }
         }
 
+        public void SetPitRequestAction_QRCode(SetQRCodeRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(SUNERPConnectionString)) {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<Share.Models.SUNAppQRCodeDataModel>(pRt.pRequestList).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetPitRequestAction_QRCode(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetPitRequestAction_QRCode", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         #region Private Function
 
         public Boolean GetSuncityGrpEmployeeID(String pUserWindowLoginId, ref string pRtnEmployeeID) {

@@ -4289,6 +4289,43 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SetProcessManualAgentAccountTypeV4Rp SetProcessManualAgentAccountTypeV4(SetProcessManualAgentAccountTypeV4Rt pRt) {
+            SetProcessManualAgentAccountTypeV4Rp _rp = new SetProcessManualAgentAccountTypeV4Rp();
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.SetProcessManualAgentAccountTypeV4(pRt, ref _ErrCode, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+
+            return _rp;
+        }
+
+        public GetAgentAccTypeInfoByAgentCodeInV4Rp GetAgentAccTypeInfoByAgentCodeInV4(GetAgentAccTypeInfoByAgentCodeInV4Rt pRt) {
+            GetAgentAccTypeInfoByAgentCodeInV4Rp _rp = new GetAgentAccTypeInfoByAgentCodeInV4Rp();
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentAccTypeInfoByAgentCodeInV4(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+
+            return _rp;
+        }
+
         public GetAgentUpLvlAccountTypeByAgentCodeInRp GetAgentUpLvlAccountTypeByAgentCodeIn(GetByAgentCodeIn pRt) {
             GetAgentUpLvlAccountTypeByAgentCodeInRp _rp = new GetAgentUpLvlAccountTypeByAgentCodeInRp();
 
@@ -4540,6 +4577,38 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
 
+        }
+
+        public GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt) {
+            GetLookUpItemListByTypesRp _rp = new GetLookUpItemListByTypesRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wResult = _info.GetLookUpItemListByTypes(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wResult.Sum(r => r.Value.Count);
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public SetProcessImportManualAgentAccountTypeV4Rp SetProcessImportManualAgentAccountTypeV4(SetProcessImportManualAgentAccountTypeV4Rt pRt) {
+            SetProcessImportManualAgentAccountTypeV4Rp _rp = new SetProcessImportManualAgentAccountTypeV4Rp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.SetProcessImportManualAgentAccountTypeV4(pRt, ref _ErrCode, ref _msg);
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
         }
     }
 }

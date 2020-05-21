@@ -80,7 +80,9 @@ DECLARE @sResult TABLE
 		SeqNo					INT,
 		IVRPwd                  varchar(500),
 		CardCode                NVARCHAR(5),  
-		BTARefNo				VARCHAR(30)
+		BTARefNo				VARCHAR(30),
+		ToAgentCodeIn           VARCHAR(14),
+		ToAgentCodeInDisplay    NVARCHAR(30)
 	)
 	select * from @sResult return
 	--*/
@@ -139,7 +141,9 @@ CREATE TABLE #sPitTranRequest
 		SettleUUID VARCHAR(30),
 		ShowType varchar(5),
 		UpdBy BIGINT,
-		UpdByStaffName NVARCHAR(30)
+		UpdByStaffName NVARCHAR(30),
+		ToAgentCodeIn  VARCHAR(14),
+		ToAgentCodeInDisplay  NVARCHAR(30)
 	)
 
 	CREATE TABLE #sStatusSort
@@ -367,7 +371,9 @@ CREATE TABLE #sPitTranRequest
 		SettleUUID,
 		ShowType,
 		UpdBy,
-		UpdByStaffName
+		UpdByStaffName,
+		ToAgentCodeIn,
+		ToAgentCodeInDisplay
 	)
 	SELECT 
 	    ptrd.RowID,
@@ -380,10 +386,13 @@ CREATE TABLE #sPitTranRequest
 		ptrd.SettleUUID,
 		ptrd.ShowType,
 		ptrd.UpdBy,
-		mu.wCName
+		mu.wCName,
+		ptrd.ToAgentCodeIn,
+		ISNULL(ma.wAgentCode_Display,'') AS ToAgentCodeInDisplay
 	FROM SUNERP.dbo.PitTranRequestDtl ptrd
 	INNER JOIN #sPitTranRequest ptr ON ptr.RowID = ptrd.PitTranRequestRID
 	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = ptrd.UpdBy
+	LEFT JOIN RollsMary.dbo.mAgent AS ma ON ma.wAgentCodeIn = ptrd.ToAgentCodeIn
 	WHERE 
 		ptrd.RollType NOT IN ('BPLAY')
 	
@@ -539,7 +548,9 @@ CREATE TABLE #sPitTranRequest
 		ptr.SeqNo,
 		ptr.IVRPwd,
 		ISNULL(CASE WHEN ISNULL(ert.wCardCode, '')<>'' THEN ert.wCardCode ELSE cbrn.CardCode END,'') AS CardCode,
-		ISNULL(cbrn.BTARefNo, '') AS BTARefNo
+		ISNULL(cbrn.BTARefNo, '') AS BTARefNo,
+		ptrd.ToAgentCodeIn,
+		ptrd.ToAgentCodeInDisplay
 	FROM #sPitTranRequest ptr
 	INNER JOIN #sPitTranRequestDtl ptrd ON ptrd.PitTranRequestRID = ptr.RowID
 	LEFT JOIN cteATARefNo carn ON carn.RollTranNo = ptrd.RollTranNo AND carn.PitTranRequestRID = ptrd.PitTranRequestRID AND ptrd.RowID = carn.RowID

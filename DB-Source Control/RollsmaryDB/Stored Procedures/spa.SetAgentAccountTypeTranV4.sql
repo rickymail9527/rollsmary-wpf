@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE  PROCEDURE [spa].[SetAgentAccountTypeTranV4]
+CREATE PROCEDURE [spa].[SetAgentAccountTypeTranV4]
 (
 	/*
 	    版面：保存級別升降記錄
@@ -13,6 +13,7 @@ CREATE  PROCEDURE [spa].[SetAgentAccountTypeTranV4]
 		2019-12-01_08:24:17  OP#32175, OP#34846 用於計算尊華會升降級, FEATURE [新會籍] 尊悅條件更新,
 		2020-02-18 OP#36502,[新會籍] 限制線頭的SMS發送,已升級SMS
 		2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加wUpdCompNo,wUpdCageCodeIn
+		2020-05-20_15:44:34 OP#35292  [新會籍] 手動編輯會籍功能優化 加wSpecApprovalType
 
 	*/
 	@pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
@@ -162,7 +163,8 @@ BEGIN
 			wRollingDay INT, wIOUOverDay INT, wSysRemark NVARCHAR(1500), wRecKey VARCHAR(36),wMemberDateOrg DATETIME2(7), wLevelDateOrg DATETIME2(7),  wUpdDataSource VARCHAR(50), wUpdDataAction VARCHAR(20), wUpdDataTableName VARCHAR(50), 
 			wUpdDataTableRid BIGINT,
 			wUpdCompNo INT,--OP#35598.P1 升級時記錄計算用到最新的場館
-			wUpdCageCodeIn VARCHAR(14) 
+			wUpdCageCodeIn VARCHAR(14),
+			wSpecApprovalType VARCHAR(30)
 		);  
 
 	    SET @sBeginTranCount = @@trancount;
@@ -171,8 +173,7 @@ BEGIN
 		--PRINT(@pBaseJson)
         --PRINT(@sBatchNo)
 
-		--有傳wAgentLabelElite，不再重新取
-		SELECT * FROM #sDataSet_SetAgentAccountTypeTranV4 
+		--有傳wAgentLabelElite，不再重新取	
 		IF NOT EXISTS(SELECT 1 FROM #sDataSet_SetAgentAccountTypeTranV4 WHERE wAgentLabelElite IS NOT NULL) BEGIN
 		   SET @sIsGetAgentLabelElite = 'Y'
 		END
@@ -446,7 +447,8 @@ BEGIN
 						wRuleGroupFm, wRuleGroupTo, wSnapshotAccountTypeFm, wSnapshotAccountTypeTo, wRuleCheckType, wRuleYearMth, wRollingAmtHKD_Month, wRollingAmtHKD_Month_ExcludeUsed, wRollingAmtHKD_OneGame, wOneGameRolling_RollTranNo, 
 						wLevelUsedLastRollTranNo, wRollingDay, wIOUOverDay, wSysRemark, wRecKey,wMemberDateOrg, wLevelDateOrg, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid,
 						wUpdCompNo,--OP#35598.P1 升級時記錄計算用到最新的場館
-						wUpdCageCodeIn
+						wUpdCageCodeIn,
+						wSpecApprovalType
 					)					
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eAgentAccountTypeTranV2','','N','N','N','') to get below string
@@ -498,7 +500,8 @@ BEGIN
 					wRuleGroupFm, wRuleGroupTo, wSnapshotAccountTypeFm, wSnapshotAccountTypeTo, wRuleCheckType, wRuleYearMth, wRollingAmtHKD_Month, wRollingAmtHKD_Month_ExcludeUsed, wRollingAmtHKD_OneGame, wOneGameRolling_RollTranNo, 
 					wLevelUsedLastRollTranNo, wRollingDay, wIOUOverDay, wSysRemark, wRecKey, wMemberDateOrg, wLevelDateOrg, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid,
 					wUpdCompNo,
-					wUpdCageCodeIn
+					wUpdCageCodeIn,
+					ds.wSpecApprovalType
 				FROM #sDataSet_SetAgentAccountTypeTranV4 ds
 			END
 			ELSE IF @pActionType = 'U' BEGIN
@@ -560,6 +563,7 @@ BEGIN
 		IF OBJECT_ID('tempdb..#sDataSet_SetAgentAccountTypeTranV4') IS NOT NULL
 			DROP TABLE  #sDataSet_SetAgentAccountTypeTranV4;
 	END
+
 
 
 GO

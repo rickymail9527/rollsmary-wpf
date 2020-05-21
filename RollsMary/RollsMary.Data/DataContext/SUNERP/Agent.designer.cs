@@ -126,27 +126,15 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			return ((ISingleResult<GetBlackListInfoByMatchKeyV2Result>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessBlackListImport")]
-		public ISingleResult<SetProcessBlackListImportResult> SetProcessBlackListImport([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pMainCompNo, pReturnResultSet, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
-			pErrMsg = ((string)(result.GetParameterValue(5)));
-			return ((ISingleResult<SetProcessBlackListImportResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBlackListImport")]
-		public ISingleResult<GetBlackListImportResult> GetBlackListImport([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pBatchNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pBlackListName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pIDNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBatchNo, pBlackListName, pIDNo, pPageNum, pPageSize);
-			return ((ISingleResult<GetBlackListImportResult>)(result.ReturnValue));
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBlackListByIDNoInEmployeeBlackList")]
-		public ISingleResult<GetBlackListByIDNoInEmployeeBlackListResult> GetBlackListByIDNoInEmployeeBlackList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pIDNo)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pIDNo);
-			return ((ISingleResult<GetBlackListByIDNoInEmployeeBlackListResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -2096,12 +2084,9 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 		}
 	}
 	
-	public partial class SetProcessBlackListImportResult
 	{
 		
-		private System.Nullable<long> _RowID;
 		
-		public SetProcessBlackListImportResult()
 		{
 		}
 		
@@ -2125,43 +2110,25 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 	public partial class GetBlackListImportResult
 	{
 		
-		private long _RowID;
 		
-		private System.DateTime _CrtTimestamp;
 		
-		private string _wUpdByCName;
 		
-		private string _BatchNo;
 		
-		private int _TotalImportData;
 		
-		private int _TotalClearData;
 		
-		private string _BlackListName;
 		
-		private string _BlackListTransliterate;
 		
-		private string _Nationality;
 		
-		private string _IDTypeName;
 		
-		private string _IDNo;
 		
-		private string _BlackListType;
 		
-		private string _wCompCName;
 		
-		private System.Nullable<System.DateTime> _ProhibitEndDate;
 		
-		private string _Remark;
 		
-		private System.Nullable<int> _wRecordCount;
 		
-		public GetBlackListImportResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
 			get
@@ -2182,7 +2149,6 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 		{
 			get
 			{
-				return this._CrtTimestamp;
 			}
 			set
 			{
@@ -2193,7 +2159,6 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30)")]
 		public string wUpdByCName
 		{
 			get
@@ -2209,7 +2174,6 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BatchNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string BatchNo
 		{
 			get
@@ -2225,7 +2189,6 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalImportData", DbType="Int NOT NULL")]
 		public int TotalImportData
 		{
 			get
@@ -2241,34 +2204,24 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalClearData", DbType="Int NOT NULL")]
-		public int TotalClearData
 		{
 			get
 			{
-				return this._TotalClearData;
 			}
 			set
 			{
-				if ((this._TotalClearData != value))
 				{
-					this._TotalClearData = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BlackListName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string BlackListName
 		{
 			get
 			{
-				return this._BlackListName;
 			}
 			set
 			{
-				if ((this._BlackListName != value))
 				{
-					this._BlackListName = value;
 				}
 			}
 		}
@@ -2289,103 +2242,72 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Nationality", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string Nationality
 		{
 			get
 			{
-				return this._Nationality;
 			}
 			set
 			{
-				if ((this._Nationality != value))
 				{
-					this._Nationality = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IDTypeName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string IDTypeName
 		{
 			get
 			{
-				return this._IDTypeName;
 			}
 			set
 			{
-				if ((this._IDTypeName != value))
 				{
-					this._IDTypeName = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IDNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string IDNo
 		{
 			get
 			{
-				return this._IDNo;
 			}
 			set
 			{
-				if ((this._IDNo != value))
 				{
-					this._IDNo = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BlackListType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string BlackListType
 		{
 			get
 			{
-				return this._BlackListType;
 			}
 			set
 			{
-				if ((this._BlackListType != value))
 				{
-					this._BlackListType = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
-		public string wCompCName
 		{
 			get
 			{
-				return this._wCompCName;
 			}
 			set
 			{
-				if ((this._wCompCName != value))
 				{
-					this._wCompCName = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProhibitEndDate", DbType="Date")]
-		public System.Nullable<System.DateTime> ProhibitEndDate
 		{
 			get
 			{
-				return this._ProhibitEndDate;
 			}
 			set
 			{
-				if ((this._ProhibitEndDate != value))
 				{
-					this._ProhibitEndDate = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
 		public string Remark
 		{
 			get
@@ -2401,241 +2323,490 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LevelDate_New", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> LevelDate_New
 		{
 			get
 			{
-				return this._wRecordCount;
+				return this._LevelDate_New;
 			}
 			set
 			{
-				if ((this._wRecordCount != value))
+				if ((this._LevelDate_New != value))
 				{
-					this._wRecordCount = value;
+					this._LevelDate_New = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberData_New", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> MemberData_New
+		{
+			get
+			{
+				return this._MemberData_New;
+			}
+			set
+			{
+				if ((this._MemberData_New != value))
+				{
+					this._MemberData_New = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SpecApprovalType", DbType="VarChar(30)")]
+		public string SpecApprovalType
+		{
+			get
+			{
+				return this._SpecApprovalType;
+			}
+			set
+			{
+				if ((this._SpecApprovalType != value))
+				{
+					this._SpecApprovalType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LevelDate_Org", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> LevelDate_Org
+		{
+			get
+			{
+				return this._LevelDate_Org;
+			}
+			set
+			{
+				if ((this._LevelDate_Org != value))
+				{
+					this._LevelDate_Org = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberDate_Org", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> MemberDate_Org
+		{
+			get
+			{
+				return this._MemberDate_Org;
+			}
+			set
+			{
+				if ((this._MemberDate_Org != value))
+				{
+					this._MemberDate_Org = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RuleGroup", DbType="VarChar(10)")]
+		public string RuleGroup
+		{
+			get
+			{
+				return this._RuleGroup;
+			}
+			set
+			{
+				if ((this._RuleGroup != value))
+				{
+					this._RuleGroup = value;
+				}
+			}
+		}
+		
+		{
+			get
+			{
+			}
+			set
+			{
+				{
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValid", DbType="VarChar(1)")]
+		public string ChkIsValid
+		{
+			get
+			{
+				return this._ChkIsValid;
+			}
+			set
+			{
+				if ((this._ChkIsValid != value))
+				{
+					this._ChkIsValid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkErrMsg", DbType="NVarChar(500)")]
+		public string ChkErrMsg
+		{
+			get
+			{
+				return this._ChkErrMsg;
+			}
+			set
+			{
+				if ((this._ChkErrMsg != value))
+				{
+					this._ChkErrMsg = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidAgent", DbType="VarChar(1)")]
+		public string ChkIsValidAgent
+		{
+			get
+			{
+				return this._ChkIsValidAgent;
+			}
+			set
+			{
+				if ((this._ChkIsValidAgent != value))
+				{
+					this._ChkIsValidAgent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidAccountType", DbType="VarChar(1)")]
+		public string ChkIsValidAccountType
+		{
+			get
+			{
+				return this._ChkIsValidAccountType;
+			}
+			set
+			{
+				if ((this._ChkIsValidAccountType != value))
+				{
+					this._ChkIsValidAccountType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidRemark", DbType="VarChar(1)")]
+		public string ChkIsValidRemark
+		{
+			get
+			{
+				return this._ChkIsValidRemark;
+			}
+			set
+			{
+				if ((this._ChkIsValidRemark != value))
+				{
+					this._ChkIsValidRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidLevelDate", DbType="VarChar(1)")]
+		public string ChkIsValidLevelDate
+		{
+			get
+			{
+				return this._ChkIsValidLevelDate;
+			}
+			set
+			{
+				if ((this._ChkIsValidLevelDate != value))
+				{
+					this._ChkIsValidLevelDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidMemberDate", DbType="VarChar(1)")]
+		public string ChkIsValidMemberDate
+		{
+			get
+			{
+				return this._ChkIsValidMemberDate;
+			}
+			set
+			{
+				if ((this._ChkIsValidMemberDate != value))
+				{
+					this._ChkIsValidMemberDate = value;
 				}
 			}
 		}
 	}
 	
-	public partial class GetBlackListByIDNoInEmployeeBlackListResult
 	{
 		
-		private long _RowID;
+		private string _AgentCodeIn;
 		
-		private System.DateTime _CrtTimestamp;
 		
-		private string _BlackListName;
+		private string _ChkErrMsg;
 		
-		private string _BlackListTransliterate;
 		
-		private string _Nationality;
 		
-		private System.Nullable<System.DateTime> _BirthDate;
 		
-		private string _IDTypeName;
+		private string _ChkIsValidMemberDate;
 		
-		private string _IDNo;
+		private string _AccountType_Org;
 		
-		private string _BlackListType;
 		
-		private int _BlackListCompNo;
 		
-		private System.Nullable<System.DateTime> _ProhibitEndDate;
+		private System.Nullable<System.DateTime> _RsLevelDate_New;
+		
+		private System.Nullable<System.DateTime> _MemberDate_Org;
+		
+		private System.Nullable<System.DateTime> _RsMemberData_New;
+		
+		
+		
+		
+		
 		
 		private string _Remark;
 		
-		private char _RecStatus;
 		
-		private long _UpdBy;
 		
-		private System.DateTime _UpdDT;
-		
-		private System.Nullable<long> _RefRID;
-		
-		private string _BatchNo;
-		
-		public GetBlackListByIDNoInEmployeeBlackListResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
 		{
 			get
 			{
-				return this._RowID;
+				return this._AgentCodeIn;
 			}
 			set
 			{
-				if ((this._RowID != value))
+				if ((this._AgentCodeIn != value))
 				{
-					this._RowID = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtTimestamp", DbType="DateTime2 NOT NULL")]
-		public System.DateTime CrtTimestamp
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValid", DbType="VarChar(1)")]
+		public string ChkIsValid
 		{
 			get
 			{
-				return this._CrtTimestamp;
 			}
 			set
 			{
-				if ((this._CrtTimestamp != value))
+				if ((this._ChkIsValid != value))
 				{
-					this._CrtTimestamp = value;
+					this._ChkIsValid = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BlackListName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string BlackListName
+		public string ChkErrMsg
 		{
 			get
 			{
-				return this._BlackListName;
+				return this._ChkErrMsg;
 			}
 			set
 			{
-				if ((this._BlackListName != value))
+				if ((this._ChkErrMsg != value))
 				{
-					this._BlackListName = value;
+					this._ChkErrMsg = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BlackListTransliterate", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string BlackListTransliterate
 		{
 			get
 			{
-				return this._BlackListTransliterate;
 			}
 			set
 			{
-				if ((this._BlackListTransliterate != value))
 				{
-					this._BlackListTransliterate = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Nationality", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string Nationality
 		{
 			get
 			{
-				return this._Nationality;
 			}
 			set
 			{
-				if ((this._Nationality != value))
 				{
-					this._Nationality = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BirthDate", DbType="Date")]
-		public System.Nullable<System.DateTime> BirthDate
 		{
 			get
 			{
-				return this._BirthDate;
 			}
 			set
 			{
-				if ((this._BirthDate != value))
 				{
-					this._BirthDate = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IDTypeName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string IDTypeName
 		{
 			get
 			{
-				return this._IDTypeName;
 			}
 			set
 			{
-				if ((this._IDTypeName != value))
 				{
-					this._IDTypeName = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IDNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string IDNo
+		public string AccountType_Org
 		{
 			get
 			{
-				return this._IDNo;
+				return this._AccountType_Org;
 			}
 			set
 			{
-				if ((this._IDNo != value))
+				if ((this._AccountType_Org != value))
 				{
-					this._IDNo = value;
+					this._AccountType_Org = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BlackListType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string BlackListType
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountType_New", DbType="VarChar(10)")]
 		{
 			get
 			{
-				return this._BlackListType;
 			}
 			set
 			{
-				if ((this._BlackListType != value))
 				{
-					this._BlackListType = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BlackListCompNo", DbType="Int NOT NULL")]
-		public int BlackListCompNo
 		{
 			get
 			{
-				return this._BlackListCompNo;
 			}
 			set
 			{
-				if ((this._BlackListCompNo != value))
 				{
-					this._BlackListCompNo = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProhibitEndDate", DbType="Date")]
-		public System.Nullable<System.DateTime> ProhibitEndDate
 		{
 			get
 			{
-				return this._ProhibitEndDate;
+				return this._RsLevelDate_New;
 			}
 			set
 			{
-				if ((this._ProhibitEndDate != value))
+				if ((this._RsLevelDate_New != value))
 				{
-					this._ProhibitEndDate = value;
+					this._RsLevelDate_New = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberDate_Org", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> MemberDate_Org
+		{
+			get
+			{
+			}
+			set
+			{
+				{
+				}
+			}
+		}
+		
+		{
+			get
+			{
+			}
+			set
+			{
+				{
+				}
+			}
+		}
+		
+		{
+			get
+			{
+			}
+			set
+			{
+				{
+				}
+			}
+		}
+		
+		{
+			get
+			{
+			}
+			set
+			{
+				{
+				}
+			}
+		}
+		
+		{
+			get
+			{
+			}
+			set
+			{
+				{
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberDate_New_YearMth", DbType="VarChar(6)")]
+		public string MemberDate_New_YearMth
+		{
+			get
+			{
+				return this._MemberDate_New_YearMth;
+			}
+			set
+			{
+				if ((this._MemberDate_New_YearMth != value))
+				{
+					this._MemberDate_New_YearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SpecApprovalType", DbType="VarChar(30)")]
+		public string SpecApprovalType
+		{
+			get
+			{
+				return this._SpecApprovalType;
+			}
+			set
+			{
+				if ((this._SpecApprovalType != value))
+				{
+					this._SpecApprovalType = value;
+				}
+			}
+		}
+		
 		public string Remark
 		{
 			get
@@ -2651,82 +2822,125 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
-		public char RecStatus
 		{
 			get
 			{
-				return this._RecStatus;
 			}
 			set
 			{
-				if ((this._RecStatus != value))
 				{
-					this._RecStatus = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
-		public long UpdBy
 		{
 			get
 			{
-				return this._UpdBy;
 			}
 			set
 			{
-				if ((this._UpdBy != value))
 				{
-					this._UpdBy = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentAccTypeInfoByAgentCodeInV4Result
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _AccountType;
+		
+		private string _RuleGroup;
+		
+		private string _RuleGroupTitle;
+		
+		private System.Nullable<System.DateTime> _MemberDate;
+		
+		private System.Nullable<System.DateTime> _LevelDate;
+		
+		public GetAgentAccTypeInfoByAgentCodeInV4Result()
+		{
+		}
+		
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2 NOT NULL")]
-		public System.DateTime UpdDT
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountType", DbType="VarChar(10)")]
 		{
 			get
 			{
-				return this._UpdDT;
 			}
 			set
 			{
-				if ((this._UpdDT != value))
 				{
-					this._UpdDT = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefRID", DbType="BigInt")]
-		public System.Nullable<long> RefRID
 		{
 			get
 			{
-				return this._RefRID;
 			}
 			set
 			{
-				if ((this._RefRID != value))
 				{
-					this._RefRID = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BatchNo", DbType="VarChar(14)")]
-		public string BatchNo
 		{
 			get
 			{
-				return this._BatchNo;
+				return this._RuleGroupTitle;
 			}
 			set
 			{
-				if ((this._BatchNo != value))
+				if ((this._RuleGroupTitle != value))
 				{
-					this._BatchNo = value;
+					this._RuleGroupTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> MemberDate
+		{
+			get
+			{
+				return this._MemberDate;
+			}
+			set
+			{
+				if ((this._MemberDate != value))
+				{
+					this._MemberDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LevelDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> LevelDate
+		{
+			get
+			{
+			}
+			set
+			{
+				{
 				}
 			}
 		}

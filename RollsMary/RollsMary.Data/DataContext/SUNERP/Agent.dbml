@@ -234,4 +234,75 @@
       <Column Name="BatchNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetProcessImportManualAgentAccountTypeV4" Method="SetProcessImportManualAgentAccountTypeV4">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetProcessImportManualAgentAccountTypeV4Result">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AccountType_Org" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AccountType_New" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="LevelDate_ExtendMonth" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MemberDate_ExtendMonth" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SpecApprovalTypeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="LevelDate_New" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="MemberData_New" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="SpecApprovalType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="LevelDate_Org" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="MemberDate_Org" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="RuleGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="GradeUpRank" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ChkIsValid" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="ChkErrMsg" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="ChkIsValidAgent" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="ChkIsValidAccountType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="ChkIsValidRemark" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="ChkIsValidLevelDate" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="ChkIsValidMemberDate" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessManualAgentAccountTypeV4" Method="SetProcessManualAgentAccountTypeV4">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetProcessManualAgentAccountTypeV4Result">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="ChkIsValid" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="ChkErrMsg" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="ChkIsValidAccountType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="ChkIsValidRemark" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="ChkIsValidLevelDate" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="ChkIsValidMemberDate" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="AccountType_Org" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AccountType_New" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="LevelDate_Org" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="RsLevelDate_New" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="MemberDate_Org" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="RsMemberData_New" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="LevelDate_Extend_Type" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="LevelDate_New_YearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="MemberDate_Extend_Type" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="MemberDate_New_YearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="SpecApprovalType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="RsRuleGroup" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="RsGradeUpRank" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentAccTypeInfoByAgentCodeInV4" Method="GetAgentAccTypeInfoByAgentCodeInV4">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetAgentAccTypeInfoByAgentCodeInV4Result">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="RuleGroup" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="RuleGroupTitle" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="MemberDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="LevelDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

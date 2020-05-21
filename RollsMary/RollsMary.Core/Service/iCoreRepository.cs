@@ -159,6 +159,8 @@ namespace RollsMary.Core.Service {
 
         #region sunapps
         string SUNAPPS_GetQRCodeData(string pRt);
+
+        SetQRCodeRp SetPitRequestAction_QRCode(SetQRCodeRt pRt);
         #endregion
     }
 }

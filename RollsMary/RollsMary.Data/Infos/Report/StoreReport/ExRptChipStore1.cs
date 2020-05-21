@@ -49,9 +49,8 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pCustomerRid"] is string) int.TryParse(__valCollect["pCustomerRid"].ToString(), out pCustomerRid);
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
-            if (__valCollect["pIsSysTran"] is string) pIsSysTran = "Y";
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
-            if (__valCollect["pIsInternalRemark"] is string) pIsInternalRemark = __valCollect["pIsInternalRemark"].ToString();
+            pIsSysTran = "Y";
             if (__valCollect["pShowPJHold"] is string) pShowPJHold = __valCollect["pShowPJHold"].ToString();
             if (__valCollect["pShowStoreHoldM"] is string) pShowStoreHoldM = __valCollect["pShowStoreHoldM"].ToString();
 
