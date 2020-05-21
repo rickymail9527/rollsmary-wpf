@@ -29078,8 +29078,11 @@
   <data name="txtMsgMoreThanICRAmount" xml:space="preserve">
     <value>總數不能大於存單金額</value>
   </data>
+  <data name="txtBPlayRefNo" xml:space="preserve">
+    <value>B數編號</value>
+  </data>
   <data name="txtATARefNo" xml:space="preserve">
-    <value>ATA單號</value>
+    <value>ATA編號</value>
   </data>
   <data name="txtLastModifiedDateTime" xml:space="preserve">
     <value>最後修改時間</value>
@@ -33833,8 +33836,8 @@
   <data name="global_msgInfoBlackListIDNoInEmployeeBlackList" xml:space="preserve">
     <value>該證件號碼已在員工黑名單上</value>
   </data>
-  <data name="txtABPlayRefNo" xml:space="preserve">
-    <value>AB數編號</value>
+  <data name="txtATARefNo" xml:space="preserve">
+    <value>ATA編號</value>
   </data>  
   <data name="txtOperateTranNo" xml:space="preserve">
     <value>Y數編號</value>

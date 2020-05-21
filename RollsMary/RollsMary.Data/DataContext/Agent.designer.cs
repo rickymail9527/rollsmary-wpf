@@ -92650,7 +92650,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 		
 		private System.Nullable<char> _wHaveEditLog;
 		
-		private string _wABPayRefNo;
+		private string _wRefNoATA;
 		
 		private string _wSecretPlay;
 		
@@ -93702,18 +93702,18 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wABPayRefNo", DbType="VarChar(200)")]
-		public string wABPayRefNo
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNoATA", DbType="VarChar(200)")]
+		public string wRefNoATA
 		{
 			get
 			{
-				return this._wABPayRefNo;
+				return this._wRefNoATA;
 			}
 			set
 			{
-				if ((this._wABPayRefNo != value))
+				if ((this._wRefNoATA != value))
 				{
-					this._wABPayRefNo = value;
+					this._wRefNoATA = value;
 				}
 			}
 		}

@@ -12,6 +12,7 @@ CREATE PROCEDURE [spq].[GetCustWinLossTranList]
 
 		--2019-06-25,OP#29496,OP#30647,查數易電投數沒有內容, 上下數改為從PitTranRoll裡面拿，因為好E投沒PitTranCapital
 		--2020-05-15 OP#38401,[查數易] 查數易最近輸贏數介面新增內容,加入 ATA 編號,y數編號,被偷食 字段
+		--2020-05-21 OP#38401,營運單從eOPTranDtlSection取 
 	  */
       @pAgentCodeIn VARCHAR(14) ,
       @pLineGrp AS VARCHAR(2) ,
@@ -99,7 +100,7 @@ AS
 		wBPlaySeqNo	int	,
 		wAgentType	varchar(15)	,
 		wHaveEditLog CHAR(1),
-		wABPayRefNo varchar(200),   
+		wRefNoATA varchar(200),   
 		wSecretPlay varchar(1),
 		wOperateTranNo varchar(20),
 		wCnt	int						
@@ -195,7 +196,7 @@ AS
 			AND ( pt.PitDate >= ISNULL(@pStartDate, '1900-01-01') )
             AND ( pt.PitDate <= ISNULL(@pEndDate, '2099-12-31') )
 			AND pt.AgentCodeIn = @pAgentCodeIn
-			AND ( @pPlayType = '' OR pt.PlayType = @pPlayType)
+			AND ( @pPlayType = '' OR (@pPlayType = 'LIVE_RM' AND pt.OperateType IN('OP','EXOP')) OR pt.PlayType = @pPlayType)
                                
 
         ;WITH    cteAgentBal
@@ -340,10 +341,8 @@ AS
 					--  UNION ALL
 					--  SELECT votd.RowID, votd.wStatusOperate, votd.wStatusPlace, votd.wAmount, votd.wRolling, votd.wWinLoss, votd.wRollTranNo FROM arch.vwOperateTranDtl AS votd
 				 ),
-				 cteAllOperateTran AS (
-					 SELECT eot.RowID,eot.wRefNo FROM RollsMary.dbo.eOperateTran AS eot
-					--  UNION ALL
-					--  SELECT votd.RowID, votd.wStatusOperate, votd.wStatusPlace, votd.wAmount, votd.wRolling, votd.wWinLoss, votd.wRollTranNo FROM arch.vwOperateTranDtl AS votd
+				 cteOPTranDtlSection AS (
+					 SELECT RowID,wRefNo,wRollTranNo FROM RollsMary.opt.eOPTranDtlSection
 				 )
 				 ,
 				 cteAllRollTranDtlBPlay AS (
@@ -440,7 +439,7 @@ AS
                                 cwt.wAgentType,
 								cwt.whaveEditLog  AS wHaveEditLog,
 								--2020-05-15 OP#38401,[查數易] 查數易最近輸贏數介面新增內容
-								wABPayRefNo = CASE WHEN rc.wRefNo IS NULL THEN rt.wRefNoBPlay ELSE rc.wRefNo END,   
+								wRefNoATA = rc.wRefNo,   
 								wSecretPlay = CASE WHEN ISNULL(rt.wShowType,'') = 'BX' THEN 'Y' ELSE 'N' END,
 								wOperateTranNo = ot.wRefNo 
                        FROM     #sCustWinLossTran AS cwt
@@ -463,8 +462,8 @@ AS
                                                               AND rt.wCurrCode = ab.wCurrCode
                                 LEFT OUTER JOIN cteAllOperateTranDtl AS otd ON otd.wRollTranNo = rt.wTranNo
                                 LEFT OUTER JOIN cteAllBplayTranDtl AS bpd ON bpd.RowID = rbp.wBPlayTranDtlRID
-								LEFT JOIN cteAllOperateTran ot ON otd.wOperateTranRID = ot.RowID
-								LEFT JOIN RollsMary.dbo.eRollingCentreDtl rcd ON rcd.wType = 'ROLLING' AND rcd.wRefNo = rt.wTranNo
+								LEFT JOIN cteOPTranDtlSection ot ON ot.wRollTranNo = rt.wTranNo
+								LEFT JOIN RollsMary.dbo.eRollingCentreDtl rcd ON rcd.wType = 'ROLLING' AND rcd.wRefNo = rt.wTranNo --關聯參考RollsMary.[spq].[GetRollingCentreInfo] 
 								LEFT JOIN RollsMary.dbo.eRollingCentre rc ON rc.wBatchGuid = rcd.wBatchGuid
                        WHERE    a.wAgentCodeIn = @pAgentCodeIn
 								AND pt.RecStatus <> 'D'
@@ -561,7 +560,7 @@ AS
 					ISNULL(cd.wBPlaySeqNo, 0) AS wBPlaySeqNo	,
 					cd.wAgentType	,
 					cd.wHaveEditLog	,
-					cd.wABPayRefNo,   
+					cd.wRefNoATA,   
 					cd.wSecretPlay,
 					cd.wOperateTranNo,
 					cc.wCnt

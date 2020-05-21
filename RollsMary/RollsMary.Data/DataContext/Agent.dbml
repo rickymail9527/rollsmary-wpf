@@ -7148,7 +7148,7 @@
       <Column Name="wBPlaySeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wHaveEditLog" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wABPayRefNo" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wRefNoATA" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
       <Column Name="wSecretPlay" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wOperateTranNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />

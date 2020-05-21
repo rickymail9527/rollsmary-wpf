@@ -18556,15 +18556,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to AB數編號.
-        /// </summary>
-        public static string txtABPlayRefNo {
-            get {
-                return ResourceManager.GetString("txtABPlayRefNo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 海外團.
         /// </summary>
         public static string txtAbroad {
@@ -22291,7 +22282,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ATA單號.
+        ///   Looks up a localized string similar to ATA編號.
         /// </summary>
         public static string txtATARefNo {
             get {
@@ -24171,6 +24162,15 @@ namespace RollsMary.Share.Resources {
         public static string txtBPlayRatio {
             get {
                 return ResourceManager.GetString("txtBPlayRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to B數編號.
+        /// </summary>
+        public static string txtBPlayRefNo {
+            get {
+                return ResourceManager.GetString("txtBPlayRefNo", resourceCulture);
             }
         }
         

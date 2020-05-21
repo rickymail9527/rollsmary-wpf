@@ -65618,9 +65618,6 @@ namespace RollsMary.Agent.AgentService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wABPayRefNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAccountTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -65756,6 +65753,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<System.DateTime> wRealStartTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoATAField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefNoBPlayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -65840,19 +65840,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wABPayRefNo {
-            get {
-                return this.wABPayRefNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wABPayRefNoField, value) != true)) {
-                    this.wABPayRefNoField = value;
-                    this.RaisePropertyChanged("wABPayRefNo");
                 }
             }
         }
@@ -66438,6 +66425,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wRealStartTimeField.Equals(value) != true)) {
                     this.wRealStartTimeField = value;
                     this.RaisePropertyChanged("wRealStartTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNoATA {
+            get {
+                return this.wRefNoATAField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoATAField, value) != true)) {
+                    this.wRefNoATAField = value;
+                    this.RaisePropertyChanged("wRefNoATA");
                 }
             }
         }
