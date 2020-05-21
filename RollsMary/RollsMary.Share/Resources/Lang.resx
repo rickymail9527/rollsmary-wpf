@@ -33845,8 +33845,8 @@
   <data name="txtMemberDateNew" xml:space="preserve">
     <value>會籍日期(新)</value>
   </data>
-  <data name="txtSpecApprovalType" xml:space="preserve">
-    <value>特批指標(必填)</value>
+  <data name="txtSpecApprovalTypeMf" xml:space="preserve">
+    <value>特批標示(必填)</value>
   </data>
   <data name="txtRemarkMustFill" xml:space="preserve">
     <value>備註(必填)</value>

@@ -67,7 +67,7 @@
                         <GridViewColumn DisplayMemberBinding="{Binding MemberDate_ExtendMonth}" Header="{x:Static lang:Lang.txtMemberDateExtMth}" />
                         <GridViewColumn DisplayMemberBinding="{Binding MemberDate_Org, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtMemberDateOrg}" />
                         <GridViewColumn DisplayMemberBinding="{Binding MemberData_New, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtMemberDateNew}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding SpecApprovalTypeTitle}" Header="{x:Static lang:Lang.txtSpecApprovalType}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding SpecApprovalTypeTitle}" Header="{x:Static lang:Lang.txtSpecApprovalTypeMf}" />
                         <GridViewColumn DisplayMemberBinding="{Binding Remark}" Header="{x:Static lang:Lang.txtRemarkMustFill}" />
                         <GridViewColumn DisplayMemberBinding="{Binding ChkIsValid, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ExcelImportStatusOptLst.Options}}" Header="{x:Static lang:Lang.global_txtStatus}" />
                         <GridViewColumn DisplayMemberBinding="{Binding ChkErrMsg}" Header="{x:Static lang:Lang.txtErrMsg}" />

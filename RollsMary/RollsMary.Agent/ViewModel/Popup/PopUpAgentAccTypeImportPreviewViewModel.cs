@@ -169,7 +169,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                             data.LevelDate_ExtendMonth = tryParse;
                         }
                         if (int.TryParse(myReader["會籍延伸日期(月)"].ToString(), out tryParse)) {
-                            data.LevelDate_ExtendMonth = tryParse;
+                            data.MemberDate_ExtendMonth = tryParse;
                         }
                         data.SpecApprovalTypeTitle = (string)myReader["特批標示(必填)"].ToString();
                         data.Remark = (string)myReader["備註(必填)"].ToString();
@@ -204,14 +204,21 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         private async void SaveData() {
-            SetProcessImportManualAgentAccountTypeV4Rt _rt = new SetProcessImportManualAgentAccountTypeV4Rt() { pImportData = importExcelLst.ToArray(), bMainCompNo = LoginInfo.wCompNo, pIsPreview = false, pUpdBy = base.UpdateUserRid ?? 0 };
-            SetProcessImportManualAgentAccountTypeV4Rp _rp = await __repository.SetProcessImportManualAgentAccountTypeV4(_rt);
-            if (_rp.msg == "OK") {
-                //importAccTypeLstAll = _rp.wLst.ToList();
-                //ImportAccTypeLst = new ObservableCollection<SetProcessImportManualAgentAccountTypeV4Result>(importAccTypeLstAll);
-                Run_CloseCommand();
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+            try {
+                IsBusy = true;
+                SetProcessImportManualAgentAccountTypeV4Rt _rt = new SetProcessImportManualAgentAccountTypeV4Rt() { pImportData = importExcelLst.ToArray(), bMainCompNo = LoginInfo.wCompNo, pIsPreview = false, pUpdBy = base.UpdateUserRid ?? 0 };
+                SetProcessImportManualAgentAccountTypeV4Rp _rp = await __repository.SetProcessImportManualAgentAccountTypeV4(_rt);
+                if (_rp.msg == "OK") {
+                    //importAccTypeLstAll = _rp.wLst.ToList();
+                    //ImportAccTypeLst = new ObservableCollection<SetProcessImportManualAgentAccountTypeV4Result>(importAccTypeLstAll);
+                    Run_CloseCommand();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, ex.Message);
+            } finally {
+                IsBusy = false;
             }
         }
     }
