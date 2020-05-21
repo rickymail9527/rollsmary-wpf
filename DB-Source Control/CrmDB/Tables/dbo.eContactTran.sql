@@ -28,11 +28,11 @@ CREATE TABLE [dbo].[eContactTran]
 [wAssistantDt] [datetime2] NULL,
 [wApproverDt] [datetime2] NULL,
 [wSubCategoryCd] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eContactT__wSubC__3B8D47FE] DEFAULT ('')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eContactTran] ADD CONSTRAINT [PK_eContactTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eContactTran] ADD CONSTRAINT [PK_eContactTran] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eContactTran01] ON [dbo].[eContactTran] ([wContactStatus]) INCLUDE ([wCategoryCd], [wContactTypeName], [wDateFrom], [wDateTo], [wDeptCd], [wLocation]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eContactTran01] ON [dbo].[eContactTran] ([wContactStatus]) INCLUDE ([wCategoryCd], [wContactTypeName], [wDateFrom], [wDateTo], [wDeptCd], [wLocation])
 GO
-CREATE NONCLUSTERED INDEX [IdxNC_eContactTran_wUpdDt] ON [dbo].[eContactTran] ([wUpdDt]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [IdxNC_eContactTran_wUpdDt] ON [dbo].[eContactTran] ([wUpdDt])
 GO

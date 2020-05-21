@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[mTaskSheetType]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mTaskSheetType] ADD CONSTRAINT [PK_mTaskSheetType] PRIMARY KEY CLUSTERED  ([wDepartmentCode], [wCode]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mTaskSheetType] ADD CONSTRAINT [PK_mTaskSheetType] PRIMARY KEY CLUSTERED  ([wDepartmentCode], [wCode])
 GO

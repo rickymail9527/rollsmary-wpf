@@ -30,7 +30,7 @@ AS
 		SET @pMsg = N'此戶口不存在'
 	END
 
-	IF ISNULL(@sAgentCName, '') <> @pAgentCName
+	IF REPLACE(ISNULL(TRIM(LOWER(@sAgentCName)), ''),' ','') <> REPLACE(TRIM(LOWER(@pAgentCName)),' ','')
 	BEGIN
 		SET @pMsg = N'戶口名不正確'
 	END

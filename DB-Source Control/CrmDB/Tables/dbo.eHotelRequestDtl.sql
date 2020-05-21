@@ -16,7 +16,7 @@ CREATE TABLE [dbo].[eHotelRequestDtl]
 [wPriority] [int] NOT NULL CONSTRAINT [DF_eHotelRequestDtl_wPriority] DEFAULT ((0)),
 [wRemark] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eHotelRequestDtl_wRemark] DEFAULT (N''),
 [wHotelRid] [bigint] NOT NULL CONSTRAINT [DF__eHotelReq__wHote__7E1A256A] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eHotelRequestDtl] ADD CONSTRAINT [PK_eHotelRequestDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eHotelRequestDtl] ADD CONSTRAINT [PK_eHotelRequestDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO

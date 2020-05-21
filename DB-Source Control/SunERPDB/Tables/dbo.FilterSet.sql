@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[FilterSet]
 [HasCustomOption] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [IsAdvanced] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CanNegative] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FilterSet_CanNegative] DEFAULT ('N')
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[FilterSet] ADD CONSTRAINT [PK__FilterSe__FFEE745127B42290] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[FilterSet] ADD CONSTRAINT [PK__FilterSe__FFEE745127B42290] PRIMARY KEY CLUSTERED  ([RowID])
 GO

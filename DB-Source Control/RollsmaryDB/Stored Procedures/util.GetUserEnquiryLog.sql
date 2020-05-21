@@ -55,12 +55,12 @@ BEGIN
 	SET @sAgentCodeIn = ''
 	SET @sUsrRid = 0
 	IF (@pAgentCode != N'') BEGIN
-		IF (SELECT COUNT(*) FROM dbo.mAgent WHERE (wAgentCode = @pAgentCode or wAgentCode_Old = @pAgentCode) AND wStatus IN ('A','I') AND wType = 'AGENT') =0 BEGIN
+		IF (SELECT COUNT(*) FROM dbo.mAgent WHERE (wAgentCode = @pAgentCode or wAgentCode_Old = @pAgentCode) AND wStatus IN ('A','I','T') AND wType = 'AGENT') =0 BEGIN
 			RAISERROR ('AgentCode Not Found', 16, 1);
 			GOTO ExitSP
 		END
 		ELSE BEGIN
-			SET @sAgentCodeIn = ISNULL((SELECT wAgentCodeIn FROM dbo.mAgent WHERE (wAgentCode = @pAgentCode or wAgentCode_Old = @pAgentCode) AND wStatus IN ('A','I') AND wType = 'AGENT'), '')
+			SET @sAgentCodeIn = ISNULL((SELECT wAgentCodeIn FROM dbo.mAgent WHERE (wAgentCode = @pAgentCode or wAgentCode_Old = @pAgentCode) AND wStatus IN ('A','I','T') AND wType = 'AGENT'), '')
 		END
 	END
 	IF (@pUsrId != '') BEGIN

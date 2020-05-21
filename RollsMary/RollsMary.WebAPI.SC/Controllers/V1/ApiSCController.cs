@@ -3865,6 +3865,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 if (_rtnMsg != "OK") {
                     _rtn.wMsgNo = 999;
                 } else {
+                    _rtn.wSuccess = true;
                     _rtn.wMsgNo = 0;
                     _rtn.wLst = _rs;
                 }
@@ -3937,6 +3938,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                 _rtn.wMsg = _rtnMsg;
                 if (_rtnCode == 0) {
+                    _rtn.wSuccess = true;
                     _rtn.wLst = _rs;
                 }
 

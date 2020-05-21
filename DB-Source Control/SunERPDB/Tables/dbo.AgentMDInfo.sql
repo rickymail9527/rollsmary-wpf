@@ -33,7 +33,7 @@ CREATE TABLE [dbo].[AgentMDInfo]
 [CountyCode] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDInfo_CountyCode] DEFAULT (''),
 [LoyaltyRating] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDInfo_LoyaltyRating] DEFAULT (''),
 [FundSourceRemark] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDInfo_FundSourceRemark] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -108,5 +108,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[AgentMDInfo] ADD CONSTRAINT [PK_AgentMDInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentMDInfo] ADD CONSTRAINT [PK_AgentMDInfo] PRIMARY KEY CLUSTERED  ([RowID])
 GO

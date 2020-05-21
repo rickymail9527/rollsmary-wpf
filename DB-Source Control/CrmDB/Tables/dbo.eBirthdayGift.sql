@@ -20,7 +20,7 @@ CREATE TABLE [dbo].[eBirthdayGift]
 [wCrtDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBirthdayGift] ADD CONSTRAINT [PK__eBirthda__FFEE74516FA8986F] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBirthdayGift] ADD CONSTRAINT [PK__eBirthda__FFEE74516FA8986F] PRIMARY KEY CLUSTERED  ([RowID])
 GO

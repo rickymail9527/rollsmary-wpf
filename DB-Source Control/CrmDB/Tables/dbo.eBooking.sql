@@ -25,7 +25,7 @@ CREATE TABLE [dbo].[eBooking]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wTravePkgRid] [bigint] NOT NULL CONSTRAINT [DF__eBooking__wTrave__0FC23DAB] DEFAULT ((0)),
+[wTravePkgRid] [bigint] NOT NULL DEFAULT ((0)),
 [wEventCodeRid] [bigint] NOT NULL,
 [wAsstBookerEmail] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBooking_wAsstBookerEmail] DEFAULT (''),
 [wDeptFollwedCd] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBooking_wDeptFollwedCd] DEFAULT (''),
@@ -43,17 +43,17 @@ CREATE TABLE [dbo].[eBooking]
 [wUser] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBooking__wUser__31CED39A] DEFAULT (''),
 [wIsUser] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBooking__wIsUse__32C2F7D3] DEFAULT ('N'),
 [wProgramCentreRid] [bigint] NOT NULL CONSTRAINT [DF__eBooking__wProgr__36D37FD9] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBooking] ADD CONSTRAINT [PK_eBooking] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBooking] ADD CONSTRAINT [PK_eBooking] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBooking_04] ON [dbo].[eBooking] ([wDebitCounterRid]) INCLUDE ([RowID], [wDebitAgentCodeIn], [wReqAgentCodeIn]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBooking_04] ON [dbo].[eBooking] ([wDebitCounterRid]) INCLUDE ([RowID], [wDebitAgentCodeIn], [wReqAgentCodeIn])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBooking_01] ON [dbo].[eBooking] ([wDebitDt]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBooking_01] ON [dbo].[eBooking] ([wDebitDt])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBooking_02] ON [dbo].[eBooking] ([wDebitDt]) INCLUDE ([RowID], [wDebitAgentCodeIn], [wDebitCounterRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBooking_02] ON [dbo].[eBooking] ([wDebitDt]) INCLUDE ([RowID], [wDebitAgentCodeIn], [wDebitCounterRid])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBooking_03] ON [dbo].[eBooking] ([wReqAgentCodeIn]) INCLUDE ([wReqDepartment], [wReqUserRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBooking_03] ON [dbo].[eBooking] ([wReqAgentCodeIn]) INCLUDE ([wReqDepartment], [wReqUserRid])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBooking_05] ON [dbo].[eBooking] ([wTravePkgRid]) INCLUDE ([RowID]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBooking_05] ON [dbo].[eBooking] ([wTravePkgRid]) INCLUDE ([RowID])
 GO

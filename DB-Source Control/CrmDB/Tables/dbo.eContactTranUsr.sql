@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[eContactTranUsr]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eContactTranUsr] ADD CONSTRAINT [PK_eContactTranUsr] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eContactTranUsr] ADD CONSTRAINT [PK_eContactTranUsr] PRIMARY KEY CLUSTERED  ([RowID])
 GO

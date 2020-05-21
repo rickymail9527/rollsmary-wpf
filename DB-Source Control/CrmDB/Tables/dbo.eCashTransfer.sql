@@ -28,7 +28,7 @@ CREATE TABLE [dbo].[eCashTransfer]
 [wIsByPass] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCashTransfer_wIsByPass] DEFAULT ('N'),
 [wIsIVRProcess] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eCashTransfer_wIsIVRProcess] DEFAULT ('Y'),
 [wExchangeFxRate] [numeric] (12, 6) NOT NULL CONSTRAINT [DF__eCashTran__wExch__173AD8EF] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eCashTransfer] ADD CONSTRAINT [PK_eCashTransfer] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eCashTransfer] ADD CONSTRAINT [PK_eCashTransfer] PRIMARY KEY CLUSTERED  ([RowID])
 GO

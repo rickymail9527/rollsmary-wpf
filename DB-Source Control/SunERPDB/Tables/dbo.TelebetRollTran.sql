@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[TelebetRollTran]
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_TelebetRollTran_CageCodeIn] DEFAULT (''),
 [PitDate] [date] NOT NULL,
 [UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -80,5 +80,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetRollTran] ADD CONSTRAINT [PK_TelebetRollTran_1] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetRollTran] ADD CONSTRAINT [PK_TelebetRollTran_1] PRIMARY KEY CLUSTERED  ([RowID])
 GO

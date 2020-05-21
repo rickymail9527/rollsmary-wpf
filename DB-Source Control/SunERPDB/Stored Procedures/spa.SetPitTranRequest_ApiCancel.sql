@@ -4,9 +4,10 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetPitTranRequest_ApiCancel]
 	/*
-		exec [spa].[SetPitTranRequest_ApiCancel] 337, 36000000010000, '2020-02-17 09:58:34.5887544', 'Y', 10, 0, 0, ''
+		exec [spa].[SetPitTranRequest_ApiCancel] 337, N'入錯DATA', 36000000010000, '2020-02-17 09:58:34.5887544', 'Y', 10, 0, 0, ''
 	*/
     @pImportRID		BIGINT,
+	@pCancelReason	NVARCHAR(2000), -- added on 08/04/2020
 	@pUpdBy			BIGINT ,
 	@pUpdDT			DATETIME2(7),
 	@pIsReturnRID	CHAR(1),
@@ -41,7 +42,11 @@ BEGIN
 			WHERE ImportRID = @pImportRID
 
 			UPDATE ptr
-			SET RecStatus = 'T', UpdBy = @pUpdBy, UpdDT = @sUpdDT
+			SET 
+			RecStatus = 'T',
+			CancelReason = @pCancelReason, -- added on 08/04/2020
+			UpdBy = @pUpdBy, 
+			UpdDT = @sUpdDT
 			FROM dbo.PitTranRequest_Api ptr
 			WHERE ptr.UUID = @sUUID	
 

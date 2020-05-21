@@ -33,10 +33,11 @@ CREATE TABLE [dbo].[eDeptReqRoom]
 [wGUID] [uniqueidentifier] NOT NULL CONSTRAINT [DF__eDeptReqR__wGUID__33D7179D] DEFAULT (newid()),
 [wReqStatus] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptReqR__wReqS__6AF2425D] DEFAULT (''),
 [wIsExtRoom] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptReqR__wIsEx__6FB6F77A] DEFAULT ('N'),
-[wIsTestMode] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptReqR__wIsTe__6B7C5242] DEFAULT ('Y')
-) ON [CRM_DATA]
+[wIsTestMode] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptReqR__wIsTe__6B7C5242] DEFAULT ('Y'),
+[wServiceRemark] [nvarchar] (1024) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eDeptReqR__wServ__42453285] DEFAULT ('')
+)
 GO
-ALTER TABLE [dbo].[eDeptReqRoom] ADD CONSTRAINT [PK__eDeptReq__FFEE745153623CCE] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eDeptReqRoom] ADD CONSTRAINT [PK__eDeptReq__FFEE745153623CCE] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eDeptReqRoom01] ON [dbo].[eDeptReqRoom] ([wRequestDepartment], [wStatus]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eDeptReqRoom01] ON [dbo].[eDeptReqRoom] ([wRequestDepartment], [wStatus])
 GO

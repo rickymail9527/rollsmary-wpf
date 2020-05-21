@@ -228,10 +228,10 @@ BEGIN
 						ResponseRemark = tmp.ResponseRemark,
 						SettleUUID = tmp.SettleUUID,
 						ptr.FollowBy = tmp.FollowBy,
-						AuthAgentCodeIn = tmp.AuthAgentCodeIn, -- added on 12/02/2020
-						IVRType = tmp.IVRType, -- added on 12/02/2020
-						TableTranRID = tmp.TableTranRID, -- added on 12/02/2020
-						AppointmentCode = tmp.AppointmentCode, -- added on 12/02/2020
+						AuthAgentCodeIn = ISNULL(tmp.AuthAgentCodeIn, ptr.AuthAgentCodeIn), -- added on 12/02/2020
+						IVRType = ISNULL(tmp.IVRType, ptr.IVRType), -- added on 12/02/2020
+						TableTranRID = ISNULL(tmp.TableTranRID, ptr.TableTranRID), -- added on 12/02/2020
+						AppointmentCode = ISNULL(tmp.AppointmentCode, ptr.AppointmentCode), -- added on 12/02/2020
 						UpdBy = tmp.UpdBy, 
 						UpdDt = @sUpdDt
 					FROM dbo.PitTranRequest ptr

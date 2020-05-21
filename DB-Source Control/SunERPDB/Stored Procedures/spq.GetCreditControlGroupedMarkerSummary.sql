@@ -26,9 +26,12 @@ BEGIN
 	SET NOCOUNT ON	
 
 	DECLARE 	
-	@sAgentCodeIn	    varchar(14) = @pAgentCodeIn,
-	@sNow DATETIME2(7) = dbo.fnUTC8Now();
-	--@sNow DATETIME2(7) = '2015-10-29 00:00:00.0000000';
+		@sAgentCodeIn			VARCHAR(14) = @pAgentCodeIn,
+		@sNow					DATETIME2(7) = dbo.fnUTC8Now(),
+		@sCurrPeriodStartDate	DATETIME2(7),
+		@sCurrMth				VARCHAR(6),
+		@sLastThreeMth			VARCHAR(6),
+		@sLastSixMth			VARCHAR(6)
 		
 	/*
     DECLARE @sRtnLst TABLE
@@ -48,12 +51,12 @@ BEGIN
 	--*/
 	
 	CREATE TABLE #sCurrRate (
-	CurrCode VARCHAR(3),
-	CName nvarchar(20),
-	EName  nvarchar(20),
-	FxRate numeric(12, 6),
-	FxRateDivide numeric(12, 6),
-	ToCurr VARCHAR(3)
+		CurrCode		VARCHAR(3),
+		CName			NVARCHAR(20),
+		EName			NVARCHAR(20),
+		FxRate			NUMERIC(12, 6),
+		FxRateDivide	NUMERIC(12, 6),
+		ToCurr			VARCHAR(3)
 	)
 
 	CREATE TABLE #sGroupedMarkerSummary (
@@ -69,9 +72,10 @@ BEGIN
 		PaidAmt						NUMERIC (18,4) DEFAULT 0
 	)
 
-
 	CREATE TABLE #sIOU(
 		RowID				BIGINT,
+		CompNo				INT,
+		CageCodeIn			VARCHAR(14),
 		TableName			VARCHAR(30), -- eIOUTran, eSpecialIOUTran
 		wRefNo				VARCHAR(15),
 		wCreditDay			INT,
@@ -88,13 +92,32 @@ BEGIN
 		wReturnType			VARCHAR(10),
 		wIsVoid				CHAR(1)
 	)
-	
-	INSERT INTO #sCurrRate ( CurrCode ,
-	                         CName ,
-	                         EName ,
-	                         FxRate ,
-	                         FxRateDivide ,
-	                         ToCurr )
+
+	SELECT 
+		@sCurrMth = msp.wYear + msp.wMonth, 
+		@sCurrPeriodStartDate = msp.wStartDate 
+	FROM Rollsmary.dbo.mSettlePeriod msp
+	WHERE msp.wCompNo = 10 AND msp.wCageCodeIn = '1000000001' AND @sNow BETWEEN msp.wStartDateTime AND msp.wEndDateTime
+
+	SELECT 
+		@sLastThreeMth = msp.wYear + msp.wMonth
+	FROM Rollsmary.dbo.mSettlePeriod msp
+	WHERE msp.wCompNo = 10 AND msp.wCageCodeIn = '1000000001' AND EOMONTH(@sCurrPeriodStartDate, -2) BETWEEN msp.wStartDate AND msp.wEndDate
+
+	SELECT 
+		@sLastSixMth = msp.wYear + msp.wMonth
+	FROM Rollsmary.dbo.mSettlePeriod msp
+	WHERE msp.wCompNo = 10 AND msp.wCageCodeIn = '1000000001' AND EOMONTH(@sCurrPeriodStartDate, -5) BETWEEN msp.wStartDate AND msp.wEndDate	
+
+	INSERT INTO #sCurrRate 
+	( 
+		CurrCode,
+	    CName,
+	    EName,
+	    FxRate,
+	    FxRateDivide,
+	    ToCurr
+	)
 	EXEC spq.GetCurrListByDate @pCurrCode = '' ,     -- varchar(3)
 	                           @pToCurrCode = 'HKD' ,   -- varchar(3)
 	                           @pDate = @sNow -- date
@@ -104,6 +127,8 @@ BEGIN
 	INSERT INTO #sIOU
 	(
 	    RowID,
+		CompNo,
+		CageCodeIn,
 	    TableName,
 	    wRefNo,
 	    wCreditDay,
@@ -121,21 +146,20 @@ BEGIN
 	    wIsVoid
 	)
 	SELECT 
-	RowID, 'eIOUTran', wRefNo, wCreditDay, wCheckOutDateTime, wCurDateTime, wTranType, wAgentCodeIn, wDate, wCurrCode, wAmount,
-	wRateType, wFxRate, wPenaltyRtnAmount, wReturnType , wIsVoid
+		RowID, iou.wCompNo, iou.wCageCodeIn, 'eIOUTran', wRefNo, wCreditDay, wCheckOutDateTime, wCurDateTime, wTranType, wAgentCodeIn, wDate, wCurrCode, wAmount,
+		wRateType, wFxRate, wPenaltyRtnAmount, wReturnType , wIsVoid
 	FROM RollsMary.dbo.eIOUTran iou
 	WHERE iou.wAgentCodeIn = @sAgentCodeIn
+
 	UNION ALL
+
 	SELECT 
-	RowID, 'eSpecialIOUTran', wRefNo, wCreditDay, wCheckOutDateTime, wCurDateTime, wTranType, wAgentCodeIn, wDate, wSettleCurrCode, wAmount,
-	wRateType, wFxRate, wPenaltyRtnAmount, wReturnType , wIsVoid
+		RowID, siou.wCompNo, siou.wCageCodeIn, 'eSpecialIOUTran', wRefNo, wCreditDay, wCheckOutDateTime, wCurDateTime, wTranType, wAgentCodeIn, wDate, wSettleCurrCode, wAmount,
+		wRateType, wFxRate, wPenaltyRtnAmount, wReturnType , wIsVoid
 	FROM RollsMary.dbo.eSpecialIOUTran siou
 	WHERE siou.wAgentCodeIn = @sAgentCodeIn
 
-
-
-	;WITH 
-	cteIOUDueDateList AS (
+	;WITH cteIOUDueDateList AS (
 		SELECT 
 			DISTINCT
 			iou.TableName,
@@ -144,10 +168,12 @@ BEGIN
 		FROM 
 			#sIOU iou
 		WHERE 
-			RIGHT(iou.wTranType,1)='O'
+			RIGHT(iou.wTranType,1) = 'O'
 			AND iou.wAgentCodeIn = @sAgentCodeIn
 			AND iou.TableName = 'eIOUTran'
-		UNION ALL 
+
+		UNION ALL
+		
 		SELECT 
 			DISTINCT
 			iou.TableName,
@@ -156,7 +182,7 @@ BEGIN
 		FROM 
 			#sIOU iou
 		WHERE 
-			RIGHT(iou.wTranType,1)='O'
+			RIGHT(iou.wTranType,1) = 'O'
 			AND iou.wAgentCodeIn = @sAgentCodeIn
 			AND iou.TableName = 'eSpecialIOUTran'
 
@@ -164,101 +190,116 @@ BEGIN
 	cteIOU AS (
 		SELECT 
 			iou.wDate,
+			msp.wYear + msp.wMonth AS wYearMth,
 			ISNULL(iou.wCurrCode, '') AS wCurrCode,
 			SUM(iou.wAmount) AS wAmount,
 			SUM(iou.wAmount * CASE WHEN iou.wRateType = 'D' THEN  ISNULL(cr.FxRate, 1) ELSE iou.wFxRate END) AS wAmountHKD,
 			SUM(CASE WHEN iou.wCheckOutDateTime > cid.wDueDate THEN iou.wAmount * CASE WHEN iou.wRateType = 'D' THEN ISNULL(cr.FxRate, 1) ELSE iou.wFxRate END ELSE 0 END) AS wOverDueAmountHKD,
 			SUM(iou.wPenaltyRtnAmount) AS wPenalty,
 			SUM(ISNULL(iou.wPenaltyRtnAmount, 0) * CASE WHEN iou.wRateType = 'D' THEN  ISNULL(cr.FxRate, 1) ELSE iou.wFxRate END) AS wPenaltyHKD
-		FROM 
-			#sIOU iou
+		FROM #sIOU iou
 		INNER JOIN cteIOUDueDateList cid
 			ON cid.wRefNo = iou.wRefNo AND cid.TableName = iou.TableName
+		INNER JOIN Rollsmary.dbo.mSettlePeriod msp
+			ON msp.wCompNo = iou.CompNo
+			AND msp.wCageCodeIn = iou.CageCodeIn
 		LEFT JOIN #sCurrRate cr 
 			ON iou.wCurrCode = cr.CurrCode
 		WHERE 
 			RIGHT(iou.wTranType,1)='R' AND iou.wReturnType IN ('C','T','W')
-			AND ISNULL(wIsVoid,'N')!= 'Y'
+			AND ISNULL(wIsVoid,'N') != 'Y'
 			AND iou.wAgentCodeIn = @sAgentCodeIn
 			AND iou.TableName = 'eIOUTran'
+			AND iou.wDate BETWEEN msp.wStartDate AND msp.wEndDate
 		GROUP BY 
-			iou.wDate,iou.wCurrCode
+			iou.wDate,
+			iou.wCurrCode, 
+			msp.wYear, 
+			msp.wMonth
+
 		UNION ALL
+
 		SELECT  
 			iou.wDate,
+			msp.wYear + msp.wMonth AS wYearMth,
 			iou.wCurrCode AS wCurrCode,
 			SUM(iou.wAmount) AS wAmount,
 			SUM(iou.wAmount * CASE WHEN iou.wRateType = 'D' THEN  ISNULL(cr.FxRate, 1) ELSE iou.wFxRate END) AS wAmountHKD,
 			SUM(CASE WHEN iou.wCheckOutDateTime > cid.wDueDate THEN iou.wAmount * CASE WHEN iou.wRateType = 'D' THEN ISNULL(cr.FxRate, 1) ELSE iou.wFxRate END ELSE 0 END) AS wOverDueAmountHKD,
 			SUM(iou.wPenaltyRtnAmount) AS wPenalty,
 			SUM(ISNULL(iou.wPenaltyRtnAmount, 0) * CASE WHEN iou.wRateType = 'D' THEN  ISNULL(cr.FxRate, 1) ELSE iou.wFxRate END) AS wPenaltyHKD
-		FROM 
-			#sIOU iou
+		FROM #sIOU iou
 		INNER JOIN cteIOUDueDateList cid
 			ON cid.wRefNo = iou.wRefNo AND cid.TableName = iou.TableName
+		INNER JOIN Rollsmary.dbo.mSettlePeriod msp
+			ON msp.wCompNo = iou.CompNo
+			AND msp.wCageCodeIn = iou.CageCodeIn
 		LEFT JOIN #sCurrRate cr 
 			ON iou.wCurrCode = cr.CurrCode
 		WHERE 
-				RIGHT(iou.wTranType,1)='R' 
+			RIGHT(iou.wTranType,1)='R' 
 			AND iou.wReturnType IN ('C','T','W')
 			AND iou.wTranType NOT IN ('CWR','TSR')
-			AND ISNULL(wIsVoid,'N')!= 'Y'
+			AND ISNULL(wIsVoid,'N') != 'Y'
 			AND iou.wAgentCodeIn = @sAgentCodeIn
 			AND iou.TableName = 'eSpecialIOUTran'
+			AND iou.wDate BETWEEN msp.wStartDate AND msp.wEndDate
 		GROUP BY 
-			iou.wDate,iou.wCurrCode
- )
-	, tResult AS (
-
-	 SELECT 
-		4 AS GroupSeqNo,
-		N'普通' AS RecType,
-		cteIOU.wDate AS IOUDate,
-		cteIOU.wCurrCode AS CurrCode,
-		ISNULL(SUM(cteIOU.wAmount), 0) AS Amount,
-		ISNULL(SUM(cteIOU.wAmountHKD), 0) AS AmountHKD,
-		ISNULL(SUM(cteIOU.wOverDueAmountHKD), 0) AS OverDueAmountHKD,
-		ISNULL(SUM(cteIOU.wPenalty), 0) AS Penalty,
-		ISNULL(SUM(cteIOU.wPenaltyHKD), 0) AS PenaltyHKD,
-		ISNULL(SUM(cteIOU.wAmount),0) +ISNULL(SUM(cteIOU.wPenalty), 0) AS PaidAmt
-	FROM cteIOU 
-	GROUP BY cteIOU.wDate,cteIOU.wCurrCode
+			iou.wDate,
+			iou.wCurrCode, 
+			msp.wYear, 
+			msp.wMonth
+	), 
+	tResult AS (
+		SELECT 
+			4 AS GroupSeqNo,
+			N'普通' AS RecType,
+			cteIOU.wDate AS IOUDate,
+			cteIOU.wCurrCode AS CurrCode,
+			ISNULL(SUM(cteIOU.wAmount), 0) AS Amount,
+			ISNULL(SUM(cteIOU.wAmountHKD), 0) AS AmountHKD,
+			ISNULL(SUM(cteIOU.wOverDueAmountHKD), 0) AS OverDueAmountHKD,
+			ISNULL(SUM(cteIOU.wPenalty), 0) AS Penalty,
+			ISNULL(SUM(cteIOU.wPenaltyHKD), 0) AS PenaltyHKD,
+			ISNULL(SUM(cteIOU.wAmount),0) +ISNULL(SUM(cteIOU.wPenalty), 0) AS PaidAmt
+		FROM cteIOU 
+		GROUP BY cteIOU.wDate,cteIOU.wCurrCode
 	),
 	cteMonthIOU AS (
 		SELECT
-		1 AS GroupSeqNo,
-        N'本月' AS RecType,
-		ISNULL(SUM(cteIOU.wAmountHKD), 0) AS AmountHKD,
-		ISNULL(SUM(cteIOU.wOverDueAmountHKD), 0) AS OverDueAmountHKD,
-		ISNULL(SUM(cteIOU.wPenaltyHKD), 0) AS PenaltyHKD,
-		ISNULL(SUM(cteIOU.wAmount),0) +ISNULL(SUM(cteIOU.wPenalty), 0) AS PaidAmt
+			1 AS GroupSeqNo,
+			N'本月' AS RecType,
+			ISNULL(SUM(cteIOU.wAmountHKD), 0) AS AmountHKD,
+			ISNULL(SUM(cteIOU.wOverDueAmountHKD), 0) AS OverDueAmountHKD,
+			ISNULL(SUM(cteIOU.wPenaltyHKD), 0) AS PenaltyHKD,
+			ISNULL(SUM(cteIOU.wAmount),0) +ISNULL(SUM(cteIOU.wPenalty), 0) AS PaidAmt
 		FROM cteIOU 
-		WHERE cteIOU.wDate 
-		BETWEEN  CAST(DATEADD(MONTH, -1, CAST(@sNow AS DATE)) AS DATE) AND CAST(@sNow AS DATE) 
+		WHERE 
+			cteIOU.wYearMth	= @sCurrMth
 	),
 	cteThreeMonthIOU AS (
 		SELECT
-		2 AS GroupSeqNo,
-        N'三個月' AS RecType,
-		ISNULL(SUM(cteIOU.wAmountHKD), 0) AS AmountHKD,
-		ISNULL(SUM(cteIOU.wOverDueAmountHKD), 0) AS OverDueAmountHKD,
-		ISNULL(SUM(cteIOU.wPenaltyHKD), 0) AS PenaltyHKD,
-		ISNULL(SUM(cteIOU.wAmount),0) +ISNULL(SUM(cteIOU.wPenalty), 0) AS PaidAmt
+			2 AS GroupSeqNo,
+			N'三個月' AS RecType,
+			ISNULL(SUM(cteIOU.wAmountHKD), 0) AS AmountHKD,
+			ISNULL(SUM(cteIOU.wOverDueAmountHKD), 0) AS OverDueAmountHKD,
+			ISNULL(SUM(cteIOU.wPenaltyHKD), 0) AS PenaltyHKD,
+			ISNULL(SUM(cteIOU.wAmount),0) +ISNULL(SUM(cteIOU.wPenalty), 0) AS PaidAmt
 		FROM cteIOU 
-		WHERE cteIOU.wDate 
-		BETWEEN  CAST(DATEADD(MONTH, -3, CAST(@sNow AS DATE)) AS DATE) AND CAST(@sNow AS DATE) 
+		WHERE 
+			cteIOU.wYearMth BETWEEN @sLastThreeMth AND @sCurrMth
 	),
 	cteSixMonthIOU AS (
 		SELECT
-		2 AS GroupSeqNo,
-        N'六個月' AS RecType,
-		ISNULL(SUM(cteIOU.wAmountHKD), 0) AS AmountHKD,
-		ISNULL(SUM(cteIOU.wOverDueAmountHKD), 0) AS OverDueAmountHKD,
-		ISNULL(SUM(cteIOU.wPenaltyHKD), 0) AS PenaltyHKD,
-		ISNULL(SUM(cteIOU.wAmount),0) +ISNULL(SUM(cteIOU.wPenalty), 0) AS PaidAmt
+			3 AS GroupSeqNo,
+			N'六個月' AS RecType,
+			ISNULL(SUM(cteIOU.wAmountHKD), 0) AS AmountHKD,
+			ISNULL(SUM(cteIOU.wOverDueAmountHKD), 0) AS OverDueAmountHKD,
+			ISNULL(SUM(cteIOU.wPenaltyHKD), 0) AS PenaltyHKD,
+			ISNULL(SUM(cteIOU.wAmount),0) +ISNULL(SUM(cteIOU.wPenalty), 0) AS PaidAmt
 		FROM cteIOU 
-		WHERE cteIOU.wDate 
-		BETWEEN  CAST(DATEADD(MONTH, -6, CAST(@sNow AS DATE)) AS DATE) AND CAST(@sNow AS DATE) 
+		WHERE 
+			cteIOU.wYearMth BETWEEN @sLastSixMth AND @sCurrMth
 	)
 	INSERT INTO #sGroupedMarkerSummary
 	(
@@ -324,20 +365,17 @@ BEGIN
 		tr.PenaltyHKD,
 		tr.PaidAmt 
 	FROM tResult tr
-	
-	
-
 
 	SELECT 
-	sgms.RecType,
-    sgms.IOUDate,
-    sgms.CurrCode,
-    sgms.Amount,
-    sgms.AmountHKD,
-    sgms.OverDueAmountHKD,
-    sgms.Penalty,
-    sgms.PenaltyHKD,
-    sgms.PaidAmt 
+		sgms.RecType,
+		sgms.IOUDate,
+		sgms.CurrCode,
+		sgms.Amount,
+		sgms.AmountHKD,
+		sgms.OverDueAmountHKD,
+		sgms.Penalty,
+		sgms.PenaltyHKD,
+		sgms.PaidAmt 
 	FROM #sGroupedMarkerSummary sgms
 	ORDER BY GroupSeqNo,IOUDate DESC
 

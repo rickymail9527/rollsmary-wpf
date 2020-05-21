@@ -9,9 +9,9 @@ CREATE TABLE [dbo].[CustomerPreference]
 [CrtDT] [datetime2] NOT NULL CONSTRAINT [DF_CustomerPreference_CrtDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_CustomerPreference_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_CustomerPreference_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[CustomerPreference] ADD CONSTRAINT [PK_CustomerPreference] PRIMARY KEY CLUSTERED  ([RowID], [CustomerRID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[CustomerPreference] ADD CONSTRAINT [PK_CustomerPreference] PRIMARY KEY CLUSTERED  ([RowID], [CustomerRID])
 GO
-CREATE NONCLUSTERED INDEX [CustomerPreference_idx01] ON [dbo].[CustomerPreference] ([CustomerRID], [PreferenceCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [CustomerPreference_idx01] ON [dbo].[CustomerPreference] ([CustomerRID], [PreferenceCode])
 GO

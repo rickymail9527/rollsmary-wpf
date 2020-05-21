@@ -5,6 +5,7 @@ GO
 
 
 CREATE PROCEDURE [spq].[GetCustWinLossTranLog] (@pCustWinLossTranRID BIGINT)
+--2020-04-17， 改返回字段數據類型
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -72,22 +73,22 @@ BEGIN
 	   a.wCName,
 	   a.wAccountType,
 	   '' AS wDealCName,
-	   0 AS wPlayRatio,
+	   CONVERT(DECIMAL(18,4),0) AS wPlayRatio,
 	    '' AS wCustName,
 	   '' AS wCapitalRemark,
 	   ''AS wLeaveRemark,
 	   '' AS wCustRemark,
 	   '' AS wLikeRemark,
-	    '' AS wRealStartTime,
-	   '' AS wRealEndTime,
+	   null AS wRealStartTime,
+	   null AS wRealEndTime,
 	   '' AS wCurrCode,
-	    0 AS wWinLossAmt,
-	    0 AS wRollingAmt,
+	    CONVERT(DECIMAL(18,4),0) AS wWinLossAmt,
+	    CONVERT(DECIMAL(18,4),0) AS wRollingAmt,
 	   '' AS wPlayType,
 	    '' AS wRefNoBPlay,
-		  0 AS wTopAmt,
+		  CONVERT(DECIMAL(18,4),0) AS wTopAmt,
 	   u.wCName AS wUpdByCName,
-	   '' AS wUpdDt
+	   null AS wUpdDt
     FROM dbo.PitTran pt
    -- INNER JOIN RollsMary.dbo.eCustWinLossTranLog cwl ON cwl.wCustWinLossTranRID = pt.RowID
     INNER JOIN RollsMary.dbo.eRollTran rt ON rt.wTranNo = pt.RollTranNo

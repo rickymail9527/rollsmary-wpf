@@ -16,7 +16,7 @@ CREATE TABLE [dbo].[BlackList]
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_BlackList_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL,
 [RefRID] [bigint] NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[BlackList] ADD CONSTRAINT [PK_BlackList] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[BlackList] ADD CONSTRAINT [PK_BlackList] PRIMARY KEY CLUSTERED  ([RowID])
 GO

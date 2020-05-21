@@ -44,6 +44,7 @@ BEGIN
 	CREATE TABLE #LabelList (
 		AgentCodeIn		VARCHAR(14),
 		LabelCode		VARCHAR(30),
+		LabelCount		INT,
 		RecordState		VARCHAR(1)
 	)
 
@@ -177,11 +178,13 @@ BEGIN
 		(
 		    AgentCodeIn,
 		    LabelCode,
+			LabelCount,
 		    RecordState
 		)
 		SELECT 
 			cll.AgentCodeIn,
             cll.LabelCode,
+			-1,
 			'I' 
 		FROM #ShowLabel sl
 		INNER JOIN #CurrLabelList cll
@@ -198,11 +201,13 @@ BEGIN
 		(
 		    AgentCodeIn,
 		    LabelCode,
+			LabelCount,
 			RecordState
 		)
 		SELECT 
 			als.AgentCodeIn,
             als.LabelCode,
+			als.LabelCount,
 			'D' 
 		FROM #ShowLabel sl
 		INNER JOIN dbo.AgentLabelSnapshot als

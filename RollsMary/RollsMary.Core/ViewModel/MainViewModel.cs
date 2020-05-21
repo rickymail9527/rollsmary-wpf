@@ -433,8 +433,8 @@ namespace RollsMary.Core.ViewModel {
 
                         Share.Models.SUNAppQRCodeDtlModel _res = JsonConvert.DeserializeObject<Share.Models.SUNAppQRCodeDtlModel>(_agentStr);
 
-                        GetAgentCNameRt _rt = new GetAgentCNameRt() { pAgentCName = _res.agentName, pAgentCode = _res.agentCode };
-                        GetAgentCNameRp _u = __repository.GetAgentCName(_rt);
+                        SetQRCodeInfoRt _rt = new SetQRCodeInfoRt() { pAgentCName = _res.agentName, pAgentCode = _res.agentCode, pQRCodeStr = _agentStr };
+                        SetQRCodeInfoRp _u = __repository.SetQRCodeInfo(_rt);
 
 
                         if (_u.wLst != null) {
@@ -442,16 +442,21 @@ namespace RollsMary.Core.ViewModel {
 
                             if (_u.msg == "OK") {
 
-                                ShowCardReaderBtn = false;
-                                ShowQRCodeBtn = true;
-                                SunAppsQRCodeVlaue = _res;
-                                ShowQRCodeBtnValue = _res.serviceType.ToString();
-                                QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
-                                UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
+                                if (ShowDialogMessage_QRCode(_res, _u.msg, "", DialogType.Information)) {
+
+                                    OnPitCommand();
+
+                                    //ShowCardReaderBtn = false;
+                                    //ShowQRCodeBtn = true;
+                                    //SunAppsQRCodeVlaue = _res;
+                                    //ShowQRCodeBtnValue = _res.serviceType.ToString();
+                                    //QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
+                                    //UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
+                                }
 
                             } else if (_u.msg != "OK" && string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn)) {
 
-                                ShowDialogMessage_QRCode(_res, _u.msg, string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn) ? "MISSING_AGENT" : "WRONG_CNAME", DialogType.Information);
+                                ShowDialogMessage_QRCode(_res, _u.msg, "MISSING_AGENT" ,  DialogType.Information);
 
                             } else {
 
@@ -459,12 +464,14 @@ namespace RollsMary.Core.ViewModel {
 
                                     _res.agentName = _res.agentSysName;
 
-                                    ShowCardReaderBtn = false;
-                                    ShowQRCodeBtn = true;
-                                    SunAppsQRCodeVlaue = _res;
-                                    ShowQRCodeBtnValue = _res.serviceType.ToString();
-                                    QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
-                                    UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
+                                    OnPitCommand();
+
+                                    //ShowCardReaderBtn = false;
+                                    //ShowQRCodeBtn = true;
+                                    //SunAppsQRCodeVlaue = _res;
+                                    //ShowQRCodeBtnValue = _res.serviceType.ToString();
+                                    //QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
+                                    //UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
 
                                 }
 

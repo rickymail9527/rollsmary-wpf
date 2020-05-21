@@ -4,24 +4,24 @@ CREATE TABLE [dbo].[TelebetTranDailySnapshot]
 [CompNo] [int] NOT NULL,
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [HasSeat] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF__TelebetTr__CrtTi__10CB707D] DEFAULT ([dbo].[fnUTC8Now]()),
+[CrtTimestamp] [datetime2] NOT NULL DEFAULT ([dbo].[fnUTC8Now]()),
 [PitDate] [date] NOT NULL,
 [PitYear] [varchar] (4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [PitMonth] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[FundInTotal] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__FundI__11BF94B6] DEFAULT ((0)),
-[FundIn] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__FundI__12B3B8EF] DEFAULT ((0)),
-[WithdrawalCapital] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Withd__13A7DD28] DEFAULT ((0)),
-[WithdrawalWin] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Withd__149C0161] DEFAULT ((0)),
-[RollingTotal] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__1590259A] DEFAULT ((0)),
-[Rolling] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__168449D3] DEFAULT ((0)),
-[WinLossTotal] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__WinLo__17786E0C] DEFAULT ((0)),
-[WinLoss] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__WinLo__186C9245] DEFAULT ((0)),
-[TableCheckOutAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Table__1960B67E] DEFAULT ((0)),
-[BetTotal] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__BetTo__1A54DAB7] DEFAULT ((0)),
-[Bet] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTran__Bet__1B48FEF0] DEFAULT ((0)),
+[FundInTotal] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[FundIn] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[WithdrawalCapital] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[WithdrawalWin] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[RollingTotal] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[Rolling] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[WinLossTotal] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[WinLoss] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[TableCheckOutAmt] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[BetTotal] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[Bet] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
 [Tips] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDailySnapshot_Tips] DEFAULT ((0)),
 [Exchange] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranDailySnapshot_Exchange] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -105,5 +105,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetTranDailySnapshot] ADD CONSTRAINT [PK__TelebetT__934310795D4BAE7E] PRIMARY KEY CLUSTERED  ([AdmissionID], [CageCodeIn], [PitDate], [HasSeat]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetTranDailySnapshot] ADD PRIMARY KEY CLUSTERED  ([AdmissionID], [CageCodeIn], [PitDate], [HasSeat])
 GO

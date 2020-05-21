@@ -8,7 +8,7 @@ CREATE TABLE [dbo].[AppRegister]
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_AppRegister_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[AppRegister] ADD CONSTRAINT [PK_AppRegister] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AppRegister] ADD CONSTRAINT [PK_AppRegister] PRIMARY KEY CLUSTERED  ([RowID])
 GO

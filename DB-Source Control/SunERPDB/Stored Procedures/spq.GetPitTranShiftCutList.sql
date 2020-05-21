@@ -21,6 +21,8 @@ BEGIN
 	@sCageCodeIn	VARCHAR(14) = @pCageCodeIn,
 	@sPitDate		DATE = @pPitDate
 
+	
+
 			/*
 	DECLARE @sResult TABLE (
 		RowID				BIGINT,
@@ -224,6 +226,7 @@ BEGIN
 	FROM dbo.PitTranCust ptc
 	INNER JOIN #sPitTranList sptl
 	ON sptl.RowID = ptc.PitTranRID
+	AND ptc.IsCust = 'Y'
 
 	-- 拎戶主, 幕老, 伙記名
 	UPDATE spctl
@@ -295,10 +298,9 @@ BEGIN
 	cpcl.CustType,
 	cpcl.CustName_Display
 	FROM ctePitCustList cpcl
-	-- INNER JOIN #sPitCustTmpList ON 
 	INNER JOIN #sPitTranList sptl ON cpcl.PitTranRID = sptl.RowID
-	AND ((sptl.AgentType = 'AGENT' AND cpcl.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
-			OR sptl.AgentType = 'GAMBLERS' AND cpcl.CustType IN ('OWNER', 'BOSS', 'TELBCUST')) 
+	--AND ((sptl.AgentType = 'AGENT' AND cpcl.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
+	--		OR sptl.AgentType = 'GAMBLERS' AND cpcl.CustType IN ('OWNER', 'BOSS', 'TELBCUST')) 
 
 	-- SELECT * FROM #sPitCustList
 	------------------------------------------------------------------------
@@ -475,16 +477,6 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sPitTranRoll') IS NOT NULL 
 		DROP TABLE #sPitTranRoll
+
 	END
-
-
-
-
-
-
-
-
-
-
-
 GO

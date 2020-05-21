@@ -19,7 +19,7 @@ CREATE TABLE [dbo].[CreditControlSolution]
 [OverdueAmt] [numeric] (22, 4) NOT NULL CONSTRAINT [DF_CreditControlSolution_OverdueAmt] DEFAULT ((0)),
 [RealRtnAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_CreditControlSolution_RealRtnAmt] DEFAULT ((0)),
 [RealPenaltyRtnAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_CreditControlSolution_RealPenaltyRtnAmt] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[CreditControlSolution] ADD CONSTRAINT [PK_CreditControlSolution] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[CreditControlSolution] ADD CONSTRAINT [PK_CreditControlSolution] PRIMARY KEY CLUSTERED  ([RowID])
 GO

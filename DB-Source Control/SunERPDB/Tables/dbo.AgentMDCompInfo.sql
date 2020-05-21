@@ -34,7 +34,7 @@ CREATE TABLE [dbo].[AgentMDCompInfo]
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [RegisteredFund] [numeric] (18, 4) NULL CONSTRAINT [DF_SomeName] DEFAULT ((0)),
 [Remark] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_AgentMDCompInfo_Remark] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -108,5 +108,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[AgentMDCompInfo] ADD CONSTRAINT [PK_AgentMDCompInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentMDCompInfo] ADD CONSTRAINT [PK_AgentMDCompInfo] PRIMARY KEY CLUSTERED  ([RowID])
 GO

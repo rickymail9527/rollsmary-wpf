@@ -29,7 +29,7 @@ CREATE TABLE [dbo].[PokerAgentRoll]
 [RollingCentreRefNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PokerAgentRoll_RollingCentreRefNo] DEFAULT (''),
 [HasSendSMS] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerAgentRoll_HasSendSMS] DEFAULT ('N'),
 [CardCode] [nvarchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PokerAgentRoll_CardCode] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -102,9 +102,9 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[PokerAgentRoll] ADD CONSTRAINT [PK_PokerAgentRoll] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PokerAgentRoll] ADD CONSTRAINT [PK_PokerAgentRoll] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PokerAgentRoll_idx02] ON [dbo].[PokerAgentRoll] ([AgentCodeIn], [CompNo], [StartDT], [EndDT], [RecStatus], [RollingCentreBatchGuid], [RollingCentreRefNo]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PokerAgentRoll_idx02] ON [dbo].[PokerAgentRoll] ([AgentCodeIn], [CompNo], [StartDT], [EndDT], [RecStatus], [RollingCentreBatchGuid], [RollingCentreRefNo])
 GO
-CREATE NONCLUSTERED INDEX [PokerAgentRoll_idx01] ON [dbo].[PokerAgentRoll] ([AgentCodeIn], [RecStatus], [RecStage]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PokerAgentRoll_idx01] ON [dbo].[PokerAgentRoll] ([AgentCodeIn], [RecStatus], [RecStage])
 GO
