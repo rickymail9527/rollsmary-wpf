@@ -27,7 +27,7 @@ namespace RollsMary.Data.Helpers {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _syncURL = _dc.GetSysTable_ByItemCode_Base("SUNAPPS_QRCODE_DATA_URL").Select(s => s.wValue).FirstOrDefault();
                     _syncURL += QrCodeID;
-                    _syncURL += "/qrCodeData";
+                    _syncURL += "/getV2QrCodeData";
 
                     //Try 5 times for network issue
                     int _tryCnt = 5;
