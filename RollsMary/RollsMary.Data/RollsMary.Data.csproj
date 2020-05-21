@@ -847,6 +847,7 @@
     <Compile Include="Infos\Poker\PokerInfo.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptPokerAgentRollAndWinLoss.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptRemittanceTranListReport.cs" />
+    <Compile Include="Infos\Report\AgentReport\ExAgentAccountTypeImportDtl_Template.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentSpecialCreate.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentStatus.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptAgentAccTypeGInternalCond.cs" />
@@ -1983,6 +1984,7 @@
     <Compile Include="RequestModels\Agent\SetApiGoogleTranslateRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentAccountTypeRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentStatusChangeSMSRt.cs" />
+    <Compile Include="RequestModels\Agent\SetProcessImportManualAgentAccountTypeV4Rt.cs" />
     <Compile Include="RequestModels\Base\CallModifyBenefitsRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />

@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -18970,6 +18970,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 由層級(舊).
+        /// </summary>
+        public static string txtAccountTypeFromOrg {
+            get {
+                return ResourceManager.GetString("txtAccountTypeFromOrg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 會籍保持身份.
         /// </summary>
         public static string txtAccountTypeKeep {
@@ -19002,6 +19011,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAccountTypeRemind {
             get {
                 return ResourceManager.GetString("txtAccountTypeRemind", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批至層級(新).
+        /// </summary>
+        public static string txtAccountTypeToNew {
+            get {
+                return ResourceManager.GetString("txtAccountTypeToNew", resourceCulture);
             }
         }
         
@@ -21243,6 +21261,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentUpd {
             get {
                 return ResourceManager.GetString("txtAgentUpd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口有效.
+        /// </summary>
+        public static string txtAgentValid {
+            get {
+                return ResourceManager.GetString("txtAgentValid", resourceCulture);
             }
         }
         
@@ -30874,6 +30901,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 有不可上載數據，請檢查.
+        /// </summary>
+        public static string txtDataErrorCheck {
+            get {
+                return ResourceManager.GetString("txtDataErrorCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to (數據提供人).
         /// </summary>
         public static string txtDataProvider {
@@ -33300,6 +33336,15 @@ namespace RollsMary.Share.Resources {
         public static string txtErrImportData {
             get {
                 return ResourceManager.GetString("txtErrImportData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 錯誤信息.
+        /// </summary>
+        public static string txtErrMsg {
+            get {
+                return ResourceManager.GetString("txtErrMsg", resourceCulture);
             }
         }
         
@@ -40596,6 +40641,51 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 級別延伸日期(月).
+        /// </summary>
+        public static string txtLevelDateExtMth {
+            get {
+                return ResourceManager.GetString("txtLevelDateExtMth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 級別日期(新).
+        /// </summary>
+        public static string txtLevelDateNew {
+            get {
+                return ResourceManager.GetString("txtLevelDateNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 級別日期(舊).
+        /// </summary>
+        public static string txtLevelDateOrg {
+            get {
+                return ResourceManager.GetString("txtLevelDateOrg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 級別日期有效.
+        /// </summary>
+        public static string txtLevelDateValid {
+            get {
+                return ResourceManager.GetString("txtLevelDateValid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 級別有效.
+        /// </summary>
+        public static string txtLevelValid {
+            get {
+                return ResourceManager.GetString("txtLevelValid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 限額.
         /// </summary>
         public static string txtLimit {
@@ -44376,11 +44466,38 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 會籍延伸日期(月).
+        /// </summary>
+        public static string txtMemberDateExtMth {
+            get {
+                return ResourceManager.GetString("txtMemberDateExtMth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 會籍日期(新).
+        /// </summary>
+        public static string txtMemberDateNew {
+            get {
+                return ResourceManager.GetString("txtMemberDateNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 會籍日期(舊).
         /// </summary>
         public static string txtMemberDateOrg {
             get {
                 return ResourceManager.GetString("txtMemberDateOrg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 會籍日期有效.
+        /// </summary>
+        public static string txtMemberDateValid {
+            get {
+                return ResourceManager.GetString("txtMemberDateValid", resourceCulture);
             }
         }
         
@@ -55280,6 +55397,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 備註(必填).
+        /// </summary>
+        public static string txtRemarkMustFill {
+            get {
+                return ResourceManager.GetString("txtRemarkMustFill", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 電投備註.
         /// </summary>
         public static string txtRemarkTelb {
@@ -55303,6 +55429,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRemarkTitle {
             get {
                 return ResourceManager.GetString("txtRemarkTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 備註有效.
+        /// </summary>
+        public static string txtRemarkValid {
+            get {
+                return ResourceManager.GetString("txtRemarkValid", resourceCulture);
             }
         }
         
@@ -61153,6 +61288,60 @@ namespace RollsMary.Share.Resources {
         public static string txtSpecApprovalType {
             get {
                 return ResourceManager.GetString("txtSpecApprovalType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 內部要求(降級).
+        /// </summary>
+        public static string txtSpecApproveType_DIR {
+            get {
+                return ResourceManager.GetString("txtSpecApproveType_DIR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 系統修復(降級).
+        /// </summary>
+        public static string txtSpecApproveType_DSF {
+            get {
+                return ResourceManager.GetString("txtSpecApproveType_DSF", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 華哥特批.
+        /// </summary>
+        public static string txtSpecApproveType_HA {
+            get {
+                return ResourceManager.GetString("txtSpecApproveType_HA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 內部條件.
+        /// </summary>
+        public static string txtSpecApproveType_IC {
+            get {
+                return ResourceManager.GetString("txtSpecApproveType_IC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 系統修復.
+        /// </summary>
+        public static string txtSpecApproveType_SF {
+            get {
+                return ResourceManager.GetString("txtSpecApproveType_SF", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 體驗層級.
+        /// </summary>
+        public static string txtSpecApproveType_TL {
+            get {
+                return ResourceManager.GetString("txtSpecApproveType_TL", resourceCulture);
             }
         }
         
@@ -77987,6 +78176,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOPUPAGENTACCOUNTTYPEDTL_Core {
             get {
                 return ResourceManager.GetString("typePOPUPAGENTACCOUNTTYPEDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 會籍導入預覽.
+        /// </summary>
+        public static string typePOPUPAGENTACCTYPEIMPORTPREVIEW_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPAGENTACCTYPEIMPORTPREVIEW_Core", resourceCulture);
             }
         }
         
