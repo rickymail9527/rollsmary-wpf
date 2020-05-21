@@ -1977,6 +1977,7 @@
     <Compile Include="RequestModels\Agent\GetRemittanceTranListRt.cs" />
     <Compile Include="RequestModels\Agent\GetCustWinLossTranEditLogRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAppsAuthAccessRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentAccTypeInfoByAgentCodeInV4Rt.cs" />
     <Compile Include="RequestModels\Agent\SendTelbAgentResetWebPasswordSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SendTelbAgentWebPasswordSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentAppsAuthAccessRt.cs" />

@@ -948,6 +948,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccountTypeTranV2LstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAnyTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

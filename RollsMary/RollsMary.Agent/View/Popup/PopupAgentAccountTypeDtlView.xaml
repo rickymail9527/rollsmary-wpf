@@ -60,7 +60,7 @@
                                                 DisplayMemberPath="Title"
                                                 ItemsSource="{Binding LevelDateExtendTypeLst}"
                                                 SelectedValue="{Binding Path=LevelDateExtendType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"                           
-                                                IsEnabled="{Binding IsEnabledNewYearMth}"
+                                                IsEnabled="{Binding IsEnabledLevelDateNewYearMth}"
                                                 SelectedValuePath="Key"/>
                         <StackPanel   Margin="5,2,0,0" Visibility="{Binding VisLevelDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
                             <uc:UcDateView  DataContext="{Binding DataContext.UcDateVM1,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"/>
@@ -73,7 +73,7 @@
                                                 DisplayMemberPath="Title"
                                                 ItemsSource="{Binding MemberDateExtendTypeLst}"
                                                 SelectedValue="{Binding Path=MemberDateExtendType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
-                                                IsEnabled="{Binding IsEnabledNewYearMth}"                    
+                                                IsEnabled="{Binding IsEnabledMemberDateNewYearMth}"                    
                                                 SelectedValuePath="Key"/>   
                         <StackPanel  Margin="5,2,0,0" Visibility="{Binding VisMemberDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
                             <uc:UcDateView DataContext="{Binding DataContext.UcDateVM2,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"  />

@@ -236,4 +236,15 @@
       <Column Name="RsGradeUpRank" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentAccTypeInfoByAgentCodeInV4" Method="GetAgentAccTypeInfoByAgentCodeInV4">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetAgentAccTypeInfoByAgentCodeInV4Result">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="RuleGroup" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="RuleGroupTitle" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="MemberDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="LevelDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

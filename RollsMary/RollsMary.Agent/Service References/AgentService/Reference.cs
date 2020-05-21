@@ -5439,6 +5439,51 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAccTypeInfoByAgentCodeInV4Rt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentAccTypeInfoByAgentCodeInV4Rt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummaryProfileNotifyByAgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetAgentSummaryProfileNotifyByAgentCodeInRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -57421,6 +57466,152 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAccTypeInfoByAgentCodeInV4Rp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentAccTypeInfoByAgentCodeInV4Rp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Result[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Result[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAccTypeInfoByAgentCodeInV4Result", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.AgentCo" +
+        "ntext")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentAccTypeInfoByAgentCodeInV4Result : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> LevelDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> MemberDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RuleGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RuleGroupTitleField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountType {
+            get {
+                return this.AccountTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountTypeField, value) != true)) {
+                    this.AccountTypeField = value;
+                    this.RaisePropertyChanged("AccountType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AgentCodeIn {
+            get {
+                return this.AgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
+                    this.AgentCodeInField = value;
+                    this.RaisePropertyChanged("AgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> LevelDate {
+            get {
+                return this.LevelDateField;
+            }
+            set {
+                if ((this.LevelDateField.Equals(value) != true)) {
+                    this.LevelDateField = value;
+                    this.RaisePropertyChanged("LevelDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> MemberDate {
+            get {
+                return this.MemberDateField;
+            }
+            set {
+                if ((this.MemberDateField.Equals(value) != true)) {
+                    this.MemberDateField = value;
+                    this.RaisePropertyChanged("MemberDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RuleGroup {
+            get {
+                return this.RuleGroupField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RuleGroupField, value) != true)) {
+                    this.RuleGroupField = value;
+                    this.RaisePropertyChanged("RuleGroup");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RuleGroupTitle {
+            get {
+                return this.RuleGroupTitleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RuleGroupTitleField, value) != true)) {
+                    this.RuleGroupTitleField = value;
+                    this.RaisePropertyChanged("RuleGroupTitle");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentUpLvlAccountTypeByAgentCodeInRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetAgentUpLvlAccountTypeByAgentCodeInRp : RollsMary.Base.BaseService.BaseListRp {
@@ -102960,6 +103151,12 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetProcessManualAgentAccountTypeV4", ReplyAction="http://tempuri.org/IAgentService/SetProcessManualAgentAccountTypeV4Response")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetProcessManualAgentAccountTypeV4Rp> SetProcessManualAgentAccountTypeV4Async(RollsMary.Agent.AgentService.SetProcessManualAgentAccountTypeV4Rt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentAccTypeInfoByAgentCodeInV4", ReplyAction="http://tempuri.org/IAgentService/GetAgentAccTypeInfoByAgentCodeInV4Response")]
+        RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Rp GetAgentAccTypeInfoByAgentCodeInV4(RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Rt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentAccTypeInfoByAgentCodeInV4", ReplyAction="http://tempuri.org/IAgentService/GetAgentAccTypeInfoByAgentCodeInV4Response")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Rp> GetAgentAccTypeInfoByAgentCodeInV4Async(RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Rt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentUpLvlAccountTypeByAgentCodeIn", ReplyAction="http://tempuri.org/IAgentService/GetAgentUpLvlAccountTypeByAgentCodeInResponse")]
         RollsMary.Agent.AgentService.GetAgentUpLvlAccountTypeByAgentCodeInRp GetAgentUpLvlAccountTypeByAgentCodeIn(RollsMary.Agent.AgentService.GetByAgentCodeIn pRt);
         
@@ -104656,6 +104853,14 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetProcessManualAgentAccountTypeV4Rp> SetProcessManualAgentAccountTypeV4Async(RollsMary.Agent.AgentService.SetProcessManualAgentAccountTypeV4Rt pRt) {
             return base.Channel.SetProcessManualAgentAccountTypeV4Async(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Rp GetAgentAccTypeInfoByAgentCodeInV4(RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Rt pRt) {
+            return base.Channel.GetAgentAccTypeInfoByAgentCodeInV4(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Rp> GetAgentAccTypeInfoByAgentCodeInV4Async(RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Rt pRt) {
+            return base.Channel.GetAgentAccTypeInfoByAgentCodeInV4Async(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentUpLvlAccountTypeByAgentCodeInRp GetAgentUpLvlAccountTypeByAgentCodeIn(RollsMary.Agent.AgentService.GetByAgentCodeIn pRt) {

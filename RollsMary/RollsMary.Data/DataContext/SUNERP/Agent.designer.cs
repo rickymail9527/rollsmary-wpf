@@ -143,6 +143,13 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SetProcessManualAgentAccountTypeV4Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentAccTypeInfoByAgentCodeInV4")]
+		public ISingleResult<GetAgentAccTypeInfoByAgentCodeInV4Result> GetAgentAccTypeInfoByAgentCodeInV4([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetAgentAccTypeInfoByAgentCodeInV4Result>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentProfileAppsSettingResult
@@ -2894,6 +2901,122 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 				if ((this._RsGradeUpRank != value))
 				{
 					this._RsGradeUpRank = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentAccTypeInfoByAgentCodeInV4Result
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _AccountType;
+		
+		private string _RuleGroup;
+		
+		private string _RuleGroupTitle;
+		
+		private System.Nullable<System.DateTime> _MemberDate;
+		
+		private System.Nullable<System.DateTime> _LevelDate;
+		
+		public GetAgentAccTypeInfoByAgentCodeInV4Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountType", DbType="VarChar(10)")]
+		public string AccountType
+		{
+			get
+			{
+				return this._AccountType;
+			}
+			set
+			{
+				if ((this._AccountType != value))
+				{
+					this._AccountType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RuleGroup", DbType="VarChar(14)")]
+		public string RuleGroup
+		{
+			get
+			{
+				return this._RuleGroup;
+			}
+			set
+			{
+				if ((this._RuleGroup != value))
+				{
+					this._RuleGroup = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RuleGroupTitle", DbType="NVarChar(200)")]
+		public string RuleGroupTitle
+		{
+			get
+			{
+				return this._RuleGroupTitle;
+			}
+			set
+			{
+				if ((this._RuleGroupTitle != value))
+				{
+					this._RuleGroupTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> MemberDate
+		{
+			get
+			{
+				return this._MemberDate;
+			}
+			set
+			{
+				if ((this._MemberDate != value))
+				{
+					this._MemberDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LevelDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> LevelDate
+		{
+			get
+			{
+				return this._LevelDate;
+			}
+			set
+			{
+				if ((this._LevelDate != value))
+				{
+					this._LevelDate = value;
 				}
 			}
 		}
