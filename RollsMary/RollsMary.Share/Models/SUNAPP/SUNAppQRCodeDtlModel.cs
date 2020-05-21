@@ -3,6 +3,7 @@
 namespace RollsMary.Share.Models {
 
     public class SUNAppQRCodeDtlModel {
+        public string serviceNo { get; set; }
         public string agentCode { get; set; }
         public string agentName { get; set; }
         public string agentTypeCode { get; set; }
@@ -20,8 +21,6 @@ namespace RollsMary.Share.Models {
                     case 4:
                         return Lang.txtSMSSCMv3BuyChip;
                     case 5:
-                        return Lang.btnSetType;
-                    case 6:
                         return Lang.global_txtShowAgentSummaryCommPay;
                     default:
                         return "";
@@ -51,6 +50,8 @@ namespace RollsMary.Share.Models {
         }
 
         public string agentSysName { get; set; }
+
+        public int seqNo { get; set; }
 
     }
 }

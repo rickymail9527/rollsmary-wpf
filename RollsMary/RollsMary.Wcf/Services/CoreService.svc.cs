@@ -1712,6 +1712,7 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
         #region SUN APPS
         public string SUNAPPS_GetQRCodeData(string pRt) {
             string _rp = string.Empty;
@@ -1726,6 +1727,21 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SetQRCodeRp SetPitRequestAction_QRCode(SetQRCodeRt pRt) {
+            SetQRCodeRp _rp = new SetQRCodeRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _info.SetPitRequestAction_QRCode(pRt, ref _errCode, ref _msg);
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
         #endregion
     }
 }
