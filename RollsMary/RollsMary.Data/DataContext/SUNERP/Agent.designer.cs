@@ -125,6 +125,31 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			pResultJson = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<GetBlackListInfoByMatchKeyV2Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessImportManualAgentAccountTypeV4")]
+		public ISingleResult<SetProcessImportManualAgentAccountTypeV4Result> SetProcessImportManualAgentAccountTypeV4([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SetProcessImportManualAgentAccountTypeV4Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessManualAgentAccountTypeV4")]
+		public ISingleResult<SetProcessManualAgentAccountTypeV4Result> SetProcessManualAgentAccountTypeV4([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SetProcessManualAgentAccountTypeV4Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentAccTypeInfoByAgentCodeInV4")]
+		public ISingleResult<GetAgentAccTypeInfoByAgentCodeInV4Result> GetAgentAccTypeInfoByAgentCodeInV4([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetAgentAccTypeInfoByAgentCodeInV4Result>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentProfileAppsSettingResult
@@ -2068,6 +2093,930 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 				if ((this._Remark != value))
 				{
 					this._Remark = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessImportManualAgentAccountTypeV4Result
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCName;
+		
+		private string _AgentCode_Old;
+		
+		private string _AccountType_Org;
+		
+		private string _AccountType_New;
+		
+		private System.Nullable<int> _LevelDate_ExtendMonth;
+		
+		private System.Nullable<int> _MemberDate_ExtendMonth;
+		
+		private string _SpecApprovalTypeTitle;
+		
+		private string _Remark;
+		
+		private System.Nullable<System.DateTime> _LevelDate_New;
+		
+		private System.Nullable<System.DateTime> _MemberData_New;
+		
+		private string _SpecApprovalType;
+		
+		private System.Nullable<System.DateTime> _LevelDate_Org;
+		
+		private System.Nullable<System.DateTime> _MemberDate_Org;
+		
+		private string _RuleGroup;
+		
+		private System.Nullable<int> _GradeUpRank;
+		
+		private string _ChkIsValid;
+		
+		private string _ChkErrMsg;
+		
+		private string _ChkIsValidAgent;
+		
+		private string _ChkIsValidAccountType;
+		
+		private string _ChkIsValidRemark;
+		
+		private string _ChkIsValidLevelDate;
+		
+		private string _ChkIsValidMemberDate;
+		
+		public SetProcessImportManualAgentAccountTypeV4Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Old", DbType="NVarChar(20)")]
+		public string AgentCode_Old
+		{
+			get
+			{
+				return this._AgentCode_Old;
+			}
+			set
+			{
+				if ((this._AgentCode_Old != value))
+				{
+					this._AgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountType_Org", DbType="VarChar(10)")]
+		public string AccountType_Org
+		{
+			get
+			{
+				return this._AccountType_Org;
+			}
+			set
+			{
+				if ((this._AccountType_Org != value))
+				{
+					this._AccountType_Org = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountType_New", DbType="VarChar(10)")]
+		public string AccountType_New
+		{
+			get
+			{
+				return this._AccountType_New;
+			}
+			set
+			{
+				if ((this._AccountType_New != value))
+				{
+					this._AccountType_New = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LevelDate_ExtendMonth", DbType="Int")]
+		public System.Nullable<int> LevelDate_ExtendMonth
+		{
+			get
+			{
+				return this._LevelDate_ExtendMonth;
+			}
+			set
+			{
+				if ((this._LevelDate_ExtendMonth != value))
+				{
+					this._LevelDate_ExtendMonth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberDate_ExtendMonth", DbType="Int")]
+		public System.Nullable<int> MemberDate_ExtendMonth
+		{
+			get
+			{
+				return this._MemberDate_ExtendMonth;
+			}
+			set
+			{
+				if ((this._MemberDate_ExtendMonth != value))
+				{
+					this._MemberDate_ExtendMonth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SpecApprovalTypeTitle", DbType="NVarChar(50)")]
+		public string SpecApprovalTypeTitle
+		{
+			get
+			{
+				return this._SpecApprovalTypeTitle;
+			}
+			set
+			{
+				if ((this._SpecApprovalTypeTitle != value))
+				{
+					this._SpecApprovalTypeTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(500)")]
+		public string Remark
+		{
+			get
+			{
+				return this._Remark;
+			}
+			set
+			{
+				if ((this._Remark != value))
+				{
+					this._Remark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LevelDate_New", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> LevelDate_New
+		{
+			get
+			{
+				return this._LevelDate_New;
+			}
+			set
+			{
+				if ((this._LevelDate_New != value))
+				{
+					this._LevelDate_New = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberData_New", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> MemberData_New
+		{
+			get
+			{
+				return this._MemberData_New;
+			}
+			set
+			{
+				if ((this._MemberData_New != value))
+				{
+					this._MemberData_New = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SpecApprovalType", DbType="VarChar(30)")]
+		public string SpecApprovalType
+		{
+			get
+			{
+				return this._SpecApprovalType;
+			}
+			set
+			{
+				if ((this._SpecApprovalType != value))
+				{
+					this._SpecApprovalType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LevelDate_Org", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> LevelDate_Org
+		{
+			get
+			{
+				return this._LevelDate_Org;
+			}
+			set
+			{
+				if ((this._LevelDate_Org != value))
+				{
+					this._LevelDate_Org = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberDate_Org", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> MemberDate_Org
+		{
+			get
+			{
+				return this._MemberDate_Org;
+			}
+			set
+			{
+				if ((this._MemberDate_Org != value))
+				{
+					this._MemberDate_Org = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RuleGroup", DbType="VarChar(10)")]
+		public string RuleGroup
+		{
+			get
+			{
+				return this._RuleGroup;
+			}
+			set
+			{
+				if ((this._RuleGroup != value))
+				{
+					this._RuleGroup = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GradeUpRank", DbType="Int")]
+		public System.Nullable<int> GradeUpRank
+		{
+			get
+			{
+				return this._GradeUpRank;
+			}
+			set
+			{
+				if ((this._GradeUpRank != value))
+				{
+					this._GradeUpRank = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValid", DbType="VarChar(1)")]
+		public string ChkIsValid
+		{
+			get
+			{
+				return this._ChkIsValid;
+			}
+			set
+			{
+				if ((this._ChkIsValid != value))
+				{
+					this._ChkIsValid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkErrMsg", DbType="NVarChar(500)")]
+		public string ChkErrMsg
+		{
+			get
+			{
+				return this._ChkErrMsg;
+			}
+			set
+			{
+				if ((this._ChkErrMsg != value))
+				{
+					this._ChkErrMsg = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidAgent", DbType="VarChar(1)")]
+		public string ChkIsValidAgent
+		{
+			get
+			{
+				return this._ChkIsValidAgent;
+			}
+			set
+			{
+				if ((this._ChkIsValidAgent != value))
+				{
+					this._ChkIsValidAgent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidAccountType", DbType="VarChar(1)")]
+		public string ChkIsValidAccountType
+		{
+			get
+			{
+				return this._ChkIsValidAccountType;
+			}
+			set
+			{
+				if ((this._ChkIsValidAccountType != value))
+				{
+					this._ChkIsValidAccountType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidRemark", DbType="VarChar(1)")]
+		public string ChkIsValidRemark
+		{
+			get
+			{
+				return this._ChkIsValidRemark;
+			}
+			set
+			{
+				if ((this._ChkIsValidRemark != value))
+				{
+					this._ChkIsValidRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidLevelDate", DbType="VarChar(1)")]
+		public string ChkIsValidLevelDate
+		{
+			get
+			{
+				return this._ChkIsValidLevelDate;
+			}
+			set
+			{
+				if ((this._ChkIsValidLevelDate != value))
+				{
+					this._ChkIsValidLevelDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidMemberDate", DbType="VarChar(1)")]
+		public string ChkIsValidMemberDate
+		{
+			get
+			{
+				return this._ChkIsValidMemberDate;
+			}
+			set
+			{
+				if ((this._ChkIsValidMemberDate != value))
+				{
+					this._ChkIsValidMemberDate = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessManualAgentAccountTypeV4Result
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _ChkIsValid;
+		
+		private string _ChkErrMsg;
+		
+		private string _ChkIsValidAccountType;
+		
+		private string _ChkIsValidRemark;
+		
+		private string _ChkIsValidLevelDate;
+		
+		private string _ChkIsValidMemberDate;
+		
+		private string _AccountType_Org;
+		
+		private string _AccountType_New;
+		
+		private System.Nullable<System.DateTime> _LevelDate_Org;
+		
+		private System.Nullable<System.DateTime> _RsLevelDate_New;
+		
+		private System.Nullable<System.DateTime> _MemberDate_Org;
+		
+		private System.Nullable<System.DateTime> _RsMemberData_New;
+		
+		private string _LevelDate_Extend_Type;
+		
+		private string _LevelDate_New_YearMth;
+		
+		private string _MemberDate_Extend_Type;
+		
+		private string _MemberDate_New_YearMth;
+		
+		private string _SpecApprovalType;
+		
+		private string _Remark;
+		
+		private string _RsRuleGroup;
+		
+		private System.Nullable<int> _RsGradeUpRank;
+		
+		public SetProcessManualAgentAccountTypeV4Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValid", DbType="VarChar(1)")]
+		public string ChkIsValid
+		{
+			get
+			{
+				return this._ChkIsValid;
+			}
+			set
+			{
+				if ((this._ChkIsValid != value))
+				{
+					this._ChkIsValid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkErrMsg", DbType="NVarChar(500)")]
+		public string ChkErrMsg
+		{
+			get
+			{
+				return this._ChkErrMsg;
+			}
+			set
+			{
+				if ((this._ChkErrMsg != value))
+				{
+					this._ChkErrMsg = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidAccountType", DbType="VarChar(1)")]
+		public string ChkIsValidAccountType
+		{
+			get
+			{
+				return this._ChkIsValidAccountType;
+			}
+			set
+			{
+				if ((this._ChkIsValidAccountType != value))
+				{
+					this._ChkIsValidAccountType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidRemark", DbType="VarChar(1)")]
+		public string ChkIsValidRemark
+		{
+			get
+			{
+				return this._ChkIsValidRemark;
+			}
+			set
+			{
+				if ((this._ChkIsValidRemark != value))
+				{
+					this._ChkIsValidRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidLevelDate", DbType="VarChar(1)")]
+		public string ChkIsValidLevelDate
+		{
+			get
+			{
+				return this._ChkIsValidLevelDate;
+			}
+			set
+			{
+				if ((this._ChkIsValidLevelDate != value))
+				{
+					this._ChkIsValidLevelDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChkIsValidMemberDate", DbType="VarChar(1)")]
+		public string ChkIsValidMemberDate
+		{
+			get
+			{
+				return this._ChkIsValidMemberDate;
+			}
+			set
+			{
+				if ((this._ChkIsValidMemberDate != value))
+				{
+					this._ChkIsValidMemberDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountType_Org", DbType="VarChar(10)")]
+		public string AccountType_Org
+		{
+			get
+			{
+				return this._AccountType_Org;
+			}
+			set
+			{
+				if ((this._AccountType_Org != value))
+				{
+					this._AccountType_Org = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountType_New", DbType="VarChar(10)")]
+		public string AccountType_New
+		{
+			get
+			{
+				return this._AccountType_New;
+			}
+			set
+			{
+				if ((this._AccountType_New != value))
+				{
+					this._AccountType_New = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LevelDate_Org", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> LevelDate_Org
+		{
+			get
+			{
+				return this._LevelDate_Org;
+			}
+			set
+			{
+				if ((this._LevelDate_Org != value))
+				{
+					this._LevelDate_Org = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RsLevelDate_New", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> RsLevelDate_New
+		{
+			get
+			{
+				return this._RsLevelDate_New;
+			}
+			set
+			{
+				if ((this._RsLevelDate_New != value))
+				{
+					this._RsLevelDate_New = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberDate_Org", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> MemberDate_Org
+		{
+			get
+			{
+				return this._MemberDate_Org;
+			}
+			set
+			{
+				if ((this._MemberDate_Org != value))
+				{
+					this._MemberDate_Org = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RsMemberData_New", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> RsMemberData_New
+		{
+			get
+			{
+				return this._RsMemberData_New;
+			}
+			set
+			{
+				if ((this._RsMemberData_New != value))
+				{
+					this._RsMemberData_New = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LevelDate_Extend_Type", DbType="VarChar(20)")]
+		public string LevelDate_Extend_Type
+		{
+			get
+			{
+				return this._LevelDate_Extend_Type;
+			}
+			set
+			{
+				if ((this._LevelDate_Extend_Type != value))
+				{
+					this._LevelDate_Extend_Type = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LevelDate_New_YearMth", DbType="VarChar(6)")]
+		public string LevelDate_New_YearMth
+		{
+			get
+			{
+				return this._LevelDate_New_YearMth;
+			}
+			set
+			{
+				if ((this._LevelDate_New_YearMth != value))
+				{
+					this._LevelDate_New_YearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberDate_Extend_Type", DbType="VarChar(20)")]
+		public string MemberDate_Extend_Type
+		{
+			get
+			{
+				return this._MemberDate_Extend_Type;
+			}
+			set
+			{
+				if ((this._MemberDate_Extend_Type != value))
+				{
+					this._MemberDate_Extend_Type = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberDate_New_YearMth", DbType="VarChar(6)")]
+		public string MemberDate_New_YearMth
+		{
+			get
+			{
+				return this._MemberDate_New_YearMth;
+			}
+			set
+			{
+				if ((this._MemberDate_New_YearMth != value))
+				{
+					this._MemberDate_New_YearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SpecApprovalType", DbType="VarChar(30)")]
+		public string SpecApprovalType
+		{
+			get
+			{
+				return this._SpecApprovalType;
+			}
+			set
+			{
+				if ((this._SpecApprovalType != value))
+				{
+					this._SpecApprovalType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(500)")]
+		public string Remark
+		{
+			get
+			{
+				return this._Remark;
+			}
+			set
+			{
+				if ((this._Remark != value))
+				{
+					this._Remark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RsRuleGroup", DbType="VarChar(10)")]
+		public string RsRuleGroup
+		{
+			get
+			{
+				return this._RsRuleGroup;
+			}
+			set
+			{
+				if ((this._RsRuleGroup != value))
+				{
+					this._RsRuleGroup = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RsGradeUpRank", DbType="Int")]
+		public System.Nullable<int> RsGradeUpRank
+		{
+			get
+			{
+				return this._RsGradeUpRank;
+			}
+			set
+			{
+				if ((this._RsGradeUpRank != value))
+				{
+					this._RsGradeUpRank = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentAccTypeInfoByAgentCodeInV4Result
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _AccountType;
+		
+		private string _RuleGroup;
+		
+		private string _RuleGroupTitle;
+		
+		private System.Nullable<System.DateTime> _MemberDate;
+		
+		private System.Nullable<System.DateTime> _LevelDate;
+		
+		public GetAgentAccTypeInfoByAgentCodeInV4Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountType", DbType="VarChar(10)")]
+		public string AccountType
+		{
+			get
+			{
+				return this._AccountType;
+			}
+			set
+			{
+				if ((this._AccountType != value))
+				{
+					this._AccountType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RuleGroup", DbType="VarChar(14)")]
+		public string RuleGroup
+		{
+			get
+			{
+				return this._RuleGroup;
+			}
+			set
+			{
+				if ((this._RuleGroup != value))
+				{
+					this._RuleGroup = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RuleGroupTitle", DbType="NVarChar(200)")]
+		public string RuleGroupTitle
+		{
+			get
+			{
+				return this._RuleGroupTitle;
+			}
+			set
+			{
+				if ((this._RuleGroupTitle != value))
+				{
+					this._RuleGroupTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> MemberDate
+		{
+			get
+			{
+				return this._MemberDate;
+			}
+			set
+			{
+				if ((this._MemberDate != value))
+				{
+					this._MemberDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LevelDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> LevelDate
+		{
+			get
+			{
+				return this._LevelDate;
+			}
+			set
+			{
+				if ((this._LevelDate != value))
+				{
+					this._LevelDate = value;
 				}
 			}
 		}

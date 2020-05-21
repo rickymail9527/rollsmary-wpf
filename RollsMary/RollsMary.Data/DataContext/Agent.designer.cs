@@ -2009,6 +2009,13 @@ namespace RollsMary.Data.DataContext.AgentContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<CheckAgentAccAppFormVisibilityResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetLookUpItemListByTypes")]
+		public ISingleResult<GetLookUpItemListByTypesResult> GetLookUpItemListByTypes([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1000)")] string pRecTypes)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRecTypes);
+			return ((ISingleResult<GetLookUpItemListByTypesResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetCustomerMergerResult
@@ -93708,6 +93715,248 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wAccAppFormVisibility != value))
 				{
 					this._wAccAppFormVisibility = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetLookUpItemListByTypesResult
+	{
+		
+		private long _RowID;
+		
+		private string _RecType;
+		
+		private string _RecCode;
+		
+		private short _SeqNo;
+		
+		private string _Title;
+		
+		private string _RecDesc;
+		
+		private char _RecStatus;
+		
+		private long _UpdBy;
+		
+		private System.DateTime _UpdDT;
+		
+		private string _UserLineGrp;
+		
+		private string _ParentCode;
+		
+		private char _CanEdit;
+		
+		private char _CanSelect;
+		
+		public GetLookUpItemListByTypesResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RecType
+		{
+			get
+			{
+				return this._RecType;
+			}
+			set
+			{
+				if ((this._RecType != value))
+				{
+					this._RecType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RecCode
+		{
+			get
+			{
+				return this._RecCode;
+			}
+			set
+			{
+				if ((this._RecCode != value))
+				{
+					this._RecCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeqNo", DbType="SmallInt NOT NULL")]
+		public short SeqNo
+		{
+			get
+			{
+				return this._SeqNo;
+			}
+			set
+			{
+				if ((this._SeqNo != value))
+				{
+					this._SeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string Title
+		{
+			get
+			{
+				return this._Title;
+			}
+			set
+			{
+				if ((this._Title != value))
+				{
+					this._Title = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecDesc", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string RecDesc
+		{
+			get
+			{
+				return this._RecDesc;
+			}
+			set
+			{
+				if ((this._RecDesc != value))
+				{
+					this._RecDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
+		public long UpdBy
+		{
+			get
+			{
+				return this._UpdBy;
+			}
+			set
+			{
+				if ((this._UpdBy != value))
+				{
+					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2 NOT NULL")]
+		public System.DateTime UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserLineGrp", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
+		public string UserLineGrp
+		{
+			get
+			{
+				return this._UserLineGrp;
+			}
+			set
+			{
+				if ((this._UserLineGrp != value))
+				{
+					this._UserLineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ParentCode", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string ParentCode
+		{
+			get
+			{
+				return this._ParentCode;
+			}
+			set
+			{
+				if ((this._ParentCode != value))
+				{
+					this._ParentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CanEdit", DbType="Char(1) NOT NULL")]
+		public char CanEdit
+		{
+			get
+			{
+				return this._CanEdit;
+			}
+			set
+			{
+				if ((this._CanEdit != value))
+				{
+					this._CanEdit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CanSelect", DbType="Char(1) NOT NULL")]
+		public char CanSelect
+		{
+			get
+			{
+				return this._CanSelect;
+			}
+			set
+			{
+				if ((this._CanSelect != value))
+				{
+					this._CanSelect = value;
 				}
 			}
 		}

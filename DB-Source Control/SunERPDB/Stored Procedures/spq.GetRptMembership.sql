@@ -9,6 +9,8 @@ CREATE PROCEDURE [spq].[GetRptMembership] (
 	  2019-12-30 OP#34841,FEATURE[新會籍] 會籍報表update
 	  2020-02-06 OP#36675,轉碼排除 program下水
 	  2020-02-07 OP#36096 [新會籍] 澳洲場館的負轉碼數不計算在會籍
+	  2020-04-28 OP#34841 修改開戶經手人員工號碼    
+	  2020-05-21 OP#35292 加特批日期&特批次數
 
 	  Remark：公司戶口，外團戶口。。等是參考sp：[RollsMary].[spq].[GetAgentTypeLabelElite]
 
@@ -550,6 +552,8 @@ BEGIN
         INNER JOIN SUNERP.dbo.AgentAccType aat ON aat.AgentCodeIn = aatsd.AgentCodeIn AND aatsd.SendSMSDT BETWEEN aat.UpdDT AND IIF(aat.MemberDate>aat.LevelDate,aat.LevelDate,aat.MemberDate) --2019-11-28 取最後等級用新錶SUNERP.dbo.AgentAccType
 		WHERE aatsd.SMSType = 'ACCOUNTTYPE_KEEP'
 		GROUP BY aatsd.AgentCodeIn
+	),cteAccountTypeTranSpec AS (
+	  SELECT RowID,wAgentCodeIn,wDate,wStatus FROM RollsMary.dbo.eAgentAccountTypeTranV2 WHERE wRecStatus = 'A' AND ISNULL(wSpecApprovalType,'') <> ''
 	)
 	INSERT INTO #sTmpAgentList(wAgentCodeIn, wAgentType, wCName, wIDNo, wBirthDate, wAccountType, wUpLvlAgentCodeIn, wHasAgentCard, wAuthCnt, wSubAgentCardCnt, 
 			wMainCageCName, wMemberDate, wIsShare, wLevelDate, wUpLvlAgentCode_Display, wIsAccounTypeHigherThanUpLvl, wExpAutoTransfer, wHasCardExpWithin180Days, 
@@ -617,8 +621,8 @@ BEGIN
 			0, -- wWinLossHKD_ThisMonth - numeric(18, 4)
 			0, -- wWinLossHKD_Pre1Month - numeric(18, 4)
 			0, -- wWinLossHKD_Pre2Month - numeric(18, 4)
-			NULL, -- wSpecialAccountTypeCond2LastDate - datetime2(7)
-			0   , -- wSpecialAccountTypeCond2Count - int
+			(SELECT MAX(wDate) FROM cteAccountTypeTranSpec WHERE wAgentCodeIn = ma.wAgentCodeIn) AS wSpecialAccountTypeCond2LastDate, -- wSpecialAccountTypeCond2LastDate - datetime2(7)
+			(SELECT COUNT(*) FROM cteAccountTypeTranSpec WHERE wAgentCodeIn = ma.wAgentCodeIn AND wStatus <> 'D') AS  wSpecialAccountTypeCond2Count, -- wSpecialAccountTypeCond2Count - int
 			0, -- wWinLossHKD_PreYear - numeric(18, 4)
 			N'' , -- wRelateAgentStr - nvarchar(max)
 			N'' , -- wOtherAgentStr - nvarchar(max)
