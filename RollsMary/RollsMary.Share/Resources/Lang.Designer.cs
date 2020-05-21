@@ -61319,6 +61319,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 特批標示(必填).
+        /// </summary>
+        public static string txtSpecApprovalTypeMf {
+            get {
+                return ResourceManager.GetString("txtSpecApprovalTypeMf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 內部要求(降級).
         /// </summary>
         public static string txtSpecApproveType_DIR {
