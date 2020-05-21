@@ -5134,6 +5134,24 @@ namespace RollsMary.Data.Infos.Agent {
         }
 
         #region "SUNERP"
+        public List<DataContext.SUNERP.AgentContext.SetProcessManualAgentAccountTypeV4Result> SetProcessManualAgentAccountTypeV4(SetProcessManualAgentAccountTypeV4Rt pRt, ref int? pErrCode, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.SetProcessManualAgentAccountTypeV4Result> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string _pBaseJson = JsonConvert.SerializeObject(pRt.pBaseJsonData);
+                    string _pJson = JsonConvert.SerializeObject(pRt.pJsonData);
+                    _rtnList = _dc.SetProcessManualAgentAccountTypeV4(_pBaseJson, _pJson, ref pErrCode, ref pMsg).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public void SendTelbAgentWebPasswordSMS(SendTelbAgentWebPasswordSMSRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
@@ -5351,7 +5369,7 @@ namespace RollsMary.Data.Infos.Agent {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _accAppFormVisibility = _dc.CheckAgentAccAppFormVisibility(pRt.pAgentCodeIn).FirstOrDefault().wAccAppFormVisibility;
-                }                
+                }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("CheckAgentAccAppFormVisibility", _ex);
                 throw new Exception(_ex.Message);

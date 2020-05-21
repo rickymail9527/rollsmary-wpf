@@ -48,7 +48,7 @@
                                                 DisplayMemberPath="Title"
                                                 ItemsSource="{Binding SpecApprovalTypeLst}"
                                                 SelectedValue="{Binding Path=SpecApprovalType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
-                                                SelectedValuePath="Key" />
+                                                SelectedValuePath="RecCode" />
                     </StackPanel>
 
                     <StackPanel  Margin="0,20,0,0"  Orientation="Horizontal"  Visibility="{Binding VisExtendDate, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -58,9 +58,9 @@
                                                 x:Name="cbLevelDateExtend"
                                                 MinWidth="100"
                                                 DisplayMemberPath="Title"
-                                                ItemsSource="{Binding LevelDateExtendType}"
-                                                SelectedValue="{Binding Path=LevelDateNewYearMth, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"                           
-                                                IsEnabled="{Binding IsEnabledLevelDateNewYearMth}"
+                                                ItemsSource="{Binding LevelDateExtendTypeLst}"
+                                                SelectedValue="{Binding Path=LevelDateExtendType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"                           
+                                                IsEnabled="{Binding IsEnabledNewYearMth}"
                                                 SelectedValuePath="Key"/>
                         <StackPanel   Margin="5,2,0,0" Visibility="{Binding VisLevelDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
                             <uc:UcDateView  DataContext="{Binding DataContext.UcDateVM1,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"/>
@@ -71,9 +71,10 @@
                                                 x:Name="cbMemberDateExtend"
                                                 MinWidth="100"
                                                 DisplayMemberPath="Title"
-                                                ItemsSource="{Binding MemberDateExtendType}"
-                                                SelectedValue="{Binding Path=MemberDateNewYearMth, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
-                                                SelectedValuePath="Key"/>
+                                                ItemsSource="{Binding MemberDateExtendTypeLst}"
+                                                SelectedValue="{Binding Path=MemberDateExtendType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
+                                                IsEnabled="{Binding IsEnabledNewYearMth}"                    
+                                                SelectedValuePath="Key"/>   
                         <StackPanel  Margin="5,2,0,0" Visibility="{Binding VisMemberDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
                             <uc:UcDateView DataContext="{Binding DataContext.UcDateVM2,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"  />
                         </StackPanel>

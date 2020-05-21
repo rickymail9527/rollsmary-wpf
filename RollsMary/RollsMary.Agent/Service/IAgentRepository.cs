@@ -404,6 +404,7 @@ namespace RollsMary.Agent.Service {
 
         Task<SendTelbAgentWebPasswordSMSRp> SendTelbAgentWebPasswordSMSAsync(SendTelbAgentWebPasswordSMSRt pRt);
         Task<SetBaseRp> SetProcessAgentAccountType(SetProcessAgentAccountTypeRt pRt);
+        Task<SetProcessManualAgentAccountTypeV4Rp> SetProcessManualAgentAccountTypeV4(SetProcessManualAgentAccountTypeV4Rt pRt);
         Task<GetAgentUpLvlAccountTypeByAgentCodeInRp> GetAgentUpLvlAccountTypeByAgentCodeIn(GetByAgentCodeIn pRt);
         Task<GetAgentAccountTypeLabelRp> GetAgentAccountTypeLabel(GetAgentAccountTypeLabelRt pRt);
         Task<GetAgentTypeLabelEliteRp> GetAgentTypeLabelElite(GetAgentTypeLabelEliteRt pRt);

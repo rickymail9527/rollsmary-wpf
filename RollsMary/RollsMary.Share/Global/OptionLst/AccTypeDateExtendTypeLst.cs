@@ -9,8 +9,8 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lstAll = new List<Option>();
 
         static AccTypeDateExtendTypeLst() {
-            __lst.Add(new Option() { Key = "SELECT_IDENTITY_CONDITION", Title = Lang.txtIdentityCondition });
-            __lst.Add(new Option() { Key = "SELECT_MONTH", Title = Lang.txtSelfDefYearMth });
+            __lst.Add(new Option() { Key = "AGENT_TYPE", Title = Lang.txtDateExtendByAgentType });
+            __lst.Add(new Option() { Key = "SELECT_MONTH", Title = Lang.txtDateExtendBySelectMonth });
         }
 
         public static List<Option> Options { get { return __lst; } }

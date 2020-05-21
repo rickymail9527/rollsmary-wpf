@@ -1,0 +1,17 @@
+﻿Table:
+
+
+IF NOT EXISTS (SELECT * FROM dbo.mFunction WHERE wFunctionCd  = 'POPUPAGENTACCOUNTTYPECONFIRMPREVIEW')
+BEGIN
+	INSERT INTO dbo.mFunction
+	( wFunctionCd,  wParentCd,   wNamespace,   wActionType,   wStatus,  wDllName,   wSort,  wChkStaffCard,  wChkActionCode, wChkAuthStaffCard, wChkAuthActionCode,  wChkIVR, wIsKeepLog, wReqAgentLock,wDesc)
+	VALUES
+	( 'POPUPAGENTACCOUNTTYPECONFIRMPREVIEW', 'POPUPAGENTACCOUNTTYPEDTL', 'RollsMary.Agent.View.Popup.PopupAgentAccountTypeInfoPreviewView', 'VIEW', 'A', 'RollsMary.Agent.dll', 1, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'' )
+
+END
+
+
+
+SP:
+
+[SUNERP].[spa].[SetProcessManualAgentAccountTypeV4]

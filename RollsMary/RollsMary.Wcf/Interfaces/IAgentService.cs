@@ -1243,6 +1243,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessManualAgentAccountTypeV4")]
+        SetProcessManualAgentAccountTypeV4Rp SetProcessManualAgentAccountTypeV4(SetProcessManualAgentAccountTypeV4Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentUpLvlAccountTypeByAgentCodeIn")]
         GetAgentUpLvlAccountTypeByAgentCodeInRp GetAgentUpLvlAccountTypeByAgentCodeIn(Data.RequestModels.GetByAgentCodeIn pRt);
         [OperationInspectorBehavior]

@@ -3326,6 +3326,18 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public async Task<SetProcessManualAgentAccountTypeV4Rp> SetProcessManualAgentAccountTypeV4(SetProcessManualAgentAccountTypeV4Rt pRt) {
+            SetProcessManualAgentAccountTypeV4Rp _rtn = new SetProcessManualAgentAccountTypeV4Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessManualAgentAccountTypeV4Async(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetAgentUpLvlAccountTypeByAgentCodeInRp> GetAgentUpLvlAccountTypeByAgentCodeIn(GetByAgentCodeIn pRt) {
             GetAgentUpLvlAccountTypeByAgentCodeInRp _rtn = new GetAgentUpLvlAccountTypeByAgentCodeInRp();
             using (var _client = CreateClient()) {

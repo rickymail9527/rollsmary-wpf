@@ -4289,6 +4289,25 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SetProcessManualAgentAccountTypeV4Rp SetProcessManualAgentAccountTypeV4(SetProcessManualAgentAccountTypeV4Rt pRt) {
+            SetProcessManualAgentAccountTypeV4Rp _rp = new SetProcessManualAgentAccountTypeV4Rp();
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.SetProcessManualAgentAccountTypeV4(pRt, ref _ErrCode, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+
+            return _rp;
+        }
+
         public GetAgentUpLvlAccountTypeByAgentCodeInRp GetAgentUpLvlAccountTypeByAgentCodeIn(GetByAgentCodeIn pRt) {
             GetAgentUpLvlAccountTypeByAgentCodeInRp _rp = new GetAgentUpLvlAccountTypeByAgentCodeInRp();
 

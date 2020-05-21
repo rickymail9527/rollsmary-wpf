@@ -13,6 +13,7 @@
         public const string POPUPCENTROIDPERSONCHECK = "POPUPCENTROIDPERSONCHECK";
         public const string POPUPADDRESS = "POPUPADDRESS";
         public const string POPUPNAMECARD = "POPUPNAMECARD";
+        public const string POPUPAGENTACCOUNTTYPECONFIRMPREVIEW = "POPUPAGENTACCOUNTTYPECONFIRMPREVIEW";
 
         public const string IVR = "IVR";
         public const string IVRACTIONVERIFYREQUEST = "IVRACTIONVERIFYREQUEST";

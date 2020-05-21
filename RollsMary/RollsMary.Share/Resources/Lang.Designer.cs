@@ -19006,6 +19006,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 會員級別(新).
+        /// </summary>
+        public static string txtAccountTypeNew {
+            get {
+                return ResourceManager.GetString("txtAccountTypeNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 會員級別(舊).
         /// </summary>
         public static string txtAccountTypeOrg {
@@ -30955,6 +30964,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 按身份條件.
+        /// </summary>
+        public static string txtDateExtendByAgentType {
+            get {
+                return ResourceManager.GetString("txtDateExtendByAgentType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 自定月份.
+        /// </summary>
+        public static string txtDateExtendBySelectMonth {
+            get {
+                return ResourceManager.GetString("txtDateExtendBySelectMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 約見.
         /// </summary>
         public static string txtDateMeet {
@@ -37334,15 +37361,6 @@ namespace RollsMary.Share.Resources {
         public static string txtIdentityAndLevel {
             get {
                 return ResourceManager.GetString("txtIdentityAndLevel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 按身份條件.
-        /// </summary>
-        public static string txtIdentityCondition {
-            get {
-                return ResourceManager.GetString("txtIdentityCondition", resourceCulture);
             }
         }
         
@@ -58853,15 +58871,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 自定月份.
-        /// </summary>
-        public static string txtSelfDefYearMth {
-            get {
-                return ResourceManager.GetString("txtSelfDefYearMth", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 自僱.
         /// </summary>
         public static string txtSelfEmployed {
@@ -78194,6 +78203,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOPUPADDSETTLEINSTANTCOMM_Core {
             get {
                 return ResourceManager.GetString("typePOPUPADDSETTLEINSTANTCOMM_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 手動編輯會籍確認.
+        /// </summary>
+        public static string typePOPUPAGENTACCOUNTTYPECONFIRMPREVIEW_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPAGENTACCOUNTTYPECONFIRMPREVIEW_Core", resourceCulture);
             }
         }
         

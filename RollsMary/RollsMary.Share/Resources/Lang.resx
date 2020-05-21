@@ -33896,7 +33896,7 @@
   <data name="txtMinAmt_tenk" xml:space="preserve">
     <value>最低金額(萬)</value>
   </data>
-  <data name="txtSelfDefYearMth" xml:space="preserve">
+  <data name="txtDateExtendBySelectMonth" xml:space="preserve">
     <value>自定月份</value>
   </data>
   <data name="txtSpecApprovalType" xml:space="preserve">
@@ -33911,7 +33911,7 @@
   <data name="txtAccountTypeOrg" xml:space="preserve">
     <value>會員級別(舊)</value>
   </data>
-  <data name="txtIdentityCondition" xml:space="preserve">
+  <data name="txtDateExtendByAgentType" xml:space="preserve">
     <value>按身份條件</value>
   </data>
   <data name="txtMemberDateOrg" xml:space="preserve">
@@ -33936,5 +33936,10 @@
   <data name="action_QRCODE_type" xml:space="preserve">
     <value>QRCODE</value>
   </data>
-
+  <data name="txtAccountTypeNew" xml:space="preserve">
+    <value>會員級別(新)</value>
+  </data>
+  <data name="typePOPUPAGENTACCOUNTTYPECONFIRMPREVIEW_Core" xml:space="preserve">
+    <value>手動編輯會籍確認</value>
+  </data>
 </root>
