@@ -313,14 +313,14 @@ BEGIN
 		UPDATE srs
 			SET srs.LevelDate_Org = aat.LevelDate,
 				srs.MemberDate_Org = aat.MemberDate,
-				srs.LevelDate_New = CASE WHEN srs.LevelDate_ExtendMonth = 0 THEN aat.LevelDate 
-										  WHEN srs.AccountType_New IN('A01', 'S01', 'N01', 'G01') THEN '2099-12-31 23:59:59.0000000'
+				srs.LevelDate_New = CASE  WHEN srs.AccountType_New IN('A01', 'S01', 'N01', 'G01') THEN '2099-12-31 23:59:59.0000000'
+										  WHEN srs.LevelDate_ExtendMonth = 0 THEN aat.LevelDate 										
 										  WHEN srs.LevelDate_ExtendMonth > 0 THEN 
 										  		Rollsmary.dbo.fnGetAcctLevelMemberDateTime(IIF(CAST(aat.LevelDate AS DATE) = '2099-12-31',@sNow,aat.LevelDate),null,srs.LevelDate_ExtendMonth,DEFAULT)
 										  ELSE aat.LevelDate END,
-			   srs.MemberData_New = CASE WHEN srs.MemberDate_ExtendMonth = 0 THEN aat.MemberDate 
-										  WHEN srs.AccountType_New IN('S01', 'N01') THEN '2099-12-31 23:59:59.0000000'
-										  WHEN srs.MemberDate_ExtendMonth > 0 THEN Rollsmary.dbo.fnGetAcctLevelMemberDateTime(IIF(CAST(aat.MemberDate AS DATE) = '2099-12-31',@sNow,aat.LevelDate),null,srs.MemberDate_ExtendMonth,DEFAULT)
+			   srs.MemberData_New = CASE  WHEN srs.AccountType_New IN('S01', 'N01') THEN '2099-12-31 23:59:59.0000000'
+			   							WHEN srs.MemberDate_ExtendMonth = 0 THEN aat.MemberDate 
+										  WHEN srs.MemberDate_ExtendMonth > 0 THEN Rollsmary.dbo.fnGetAcctLevelMemberDateTime(IIF(CAST(aat.MemberDate AS DATE) = '2099-12-31',@sNow,aat.MemberDate),null,srs.MemberDate_ExtendMonth,DEFAULT)
 										  ELSE aat.MemberDate END
 		 FROM #sResult_spimaat AS srs
 		 LEFT JOIN dbo.AgentAccType AS aat ON aat.AgentCodeIn = srs.AgentCodeIn
