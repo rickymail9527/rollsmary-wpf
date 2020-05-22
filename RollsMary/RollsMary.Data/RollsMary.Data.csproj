@@ -847,6 +847,7 @@
     <Compile Include="Infos\Poker\PokerInfo.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptPokerAgentRollAndWinLoss.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptRemittanceTranListReport.cs" />
+    <Compile Include="Infos\Report\AgentReport\ExAgentAccountTypeImportDtl_Template.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentSpecialCreate.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentStatus.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptAgentAccTypeGInternalCond.cs" />
@@ -1962,6 +1963,7 @@
     <Compile Include="RequestModels\Agent\CheckAgentAccAppFormVisibilityRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetDocumentByCategoryTypeRt.cs" />
+    <Compile Include="RequestModels\Agent\GetLookUpItemListByTypesRt.cs" />
     <Compile Include="RequestModels\Agent\ImmediatelyAgentAccountTypeUpDownV4Rt.cs" />
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
     <Compile Include="RequestModels\Agent\AgentTestModel.cs" />
@@ -1975,6 +1977,7 @@
     <Compile Include="RequestModels\Agent\GetRemittanceTranListRt.cs" />
     <Compile Include="RequestModels\Agent\GetCustWinLossTranEditLogRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAppsAuthAccessRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentAccTypeInfoByAgentCodeInV4Rt.cs" />
     <Compile Include="RequestModels\Agent\SendTelbAgentResetWebPasswordSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SendTelbAgentWebPasswordSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentAppsAuthAccessRt.cs" />
@@ -1982,6 +1985,8 @@
     <Compile Include="RequestModels\Agent\SetApiGoogleTranslateRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentAccountTypeRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentStatusChangeSMSRt.cs" />
+    <Compile Include="RequestModels\Agent\SetProcessImportManualAgentAccountTypeV4Rt.cs" />
+    <Compile Include="RequestModels\Agent\SetProcessManualAgentAccountTypeV4Rt.cs" />
     <Compile Include="RequestModels\Base\CallModifyBenefitsRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />

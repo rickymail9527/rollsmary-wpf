@@ -237,6 +237,8 @@
     <Compile Include="ViewModel\AgentIdentityLstViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentAccountTypeConfirmPreviewViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopUpAgentAccTypeImportPreviewViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentDtlLogChangeViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentAccountTypeDtlViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentSummaryListV2ViewModel.cs" />
@@ -320,6 +322,12 @@
     </Compile>
     <Compile Include="View\AgentSummary_DICJView.xaml.cs">
       <DependentUpon>AgentSummary_DICJView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAgentAccountTypeConfirmPreviewView.xaml.cs">
+      <DependentUpon>PopupAgentAccountTypeConfirmPreviewView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopUpAgentAccTypeImportPreviewView.xaml.cs">
+      <DependentUpon>PopUpAgentAccTypeImportPreviewView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupAgentDtlLogChangeView.xaml.cs">
       <DependentUpon>PopupAgentDtlLogChangeView.xaml</DependentUpon>
@@ -543,6 +551,14 @@
     <Page Include="View\AgentSummary_DICJView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupAgentAccountTypeConfirmPreviewView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopUpAgentAccTypeImportPreviewView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupAgentDtlLogChangeView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -930,6 +946,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccountTypeTranV2LstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAnyTranRp.datasource">
@@ -1406,6 +1425,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetLargeSizeImagesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetLookUpItemListByTypesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetMDAgentList_MDDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1545,6 +1567,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetIOURejectLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetProcessImportManualAgentAccountTypeV4Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetProcessManualAgentAccountTypeV4Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetRoveRp.datasource">

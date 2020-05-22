@@ -33818,6 +33818,78 @@
 	<data name="typeCASHTRANSFERREFUNDLST_SETTING_Core" xml:space="preserve">
     <value>退存卡申請管理設定</value>
   </data>
+  <data name="typePOPUPAGENTACCTYPEIMPORTPREVIEW_Core" xml:space="preserve">
+    <value>會籍導入預覽</value>
+  </data>
+  <data name="txtSpecApproveType_IC" xml:space="preserve">
+    <value>內部條件</value>
+  </data>
+  <data name="txtSpecApproveType_HA" xml:space="preserve">
+    <value>華哥特批</value>
+  </data>
+  <data name="txtSpecApproveType_SF" xml:space="preserve">
+    <value>系統修復</value>
+  </data>
+  <data name="txtSpecApproveType_TL" xml:space="preserve">
+    <value>體驗層級</value>
+  </data>
+  <data name="txtSpecApproveType_DSF" xml:space="preserve">
+    <value>系統修復(降級)</value>
+  </data>
+  <data name="txtSpecApproveType_DIR" xml:space="preserve">
+    <value>內部要求(降級)</value>
+  </data>
+  <data name="txtAccountTypeFromOrg" xml:space="preserve">
+    <value>由層級(舊)</value>
+  </data>
+  <data name="txtAccountTypeToNew" xml:space="preserve">
+    <value>特批至層級(新)</value>
+  </data>
+  <data name="txtLevelDateExtMth" xml:space="preserve">
+    <value>級別延伸日期(月)</value>
+  </data>
+  <data name="txtLevelDateOrg" xml:space="preserve">
+    <value>級別日期(舊)</value>
+  </data>
+  <data name="txtLevelDateNew" xml:space="preserve">
+    <value>級別日期(新)</value>
+  </data>
+  <data name="txtMemberDateExtMth" xml:space="preserve">
+    <value>會籍延伸日期(月)</value>
+  </data>
+  <data name="txtMemberDateOrg" xml:space="preserve">
+    <value>會籍日期(舊)</value>
+  </data>
+  <data name="txtMemberDateNew" xml:space="preserve">
+    <value>會籍日期(新)</value>
+  </data>
+  <data name="txtSpecApprovalTypeMf" xml:space="preserve">
+    <value>特批標示(必填)</value>
+  </data>
+  <data name="txtRemarkMustFill" xml:space="preserve">
+    <value>備註(必填)</value>
+  </data>
+  <data name="txtErrMsg" xml:space="preserve">
+    <value>錯誤信息</value>
+  </data>
+  <data name="txtAgentValid" xml:space="preserve">
+    <value>戶口有效</value>
+  </data>
+  <data name="txtLevelValid" xml:space="preserve">
+    <value>級別有效</value>
+  </data>
+  <data name="txtRemarkValid" xml:space="preserve">
+    <value>備註有效</value>
+  </data>
+  <data name="txtLevelDateValid" xml:space="preserve">
+    <value>級別日期有效</value>
+  </data>
+  <data name="txtMemberDateValid" xml:space="preserve">
+    <value>會籍日期有效</value>
+  </data>
+  <data name="txtDataErrorCheck" xml:space="preserve">
+    <value>有不可上載數據，請檢查</value>
+  </data>
 	<data name="txtQRCode_Apps_Input_CName" xml:space="preserve">
     <value>客人輸入姓名</value>
   </data>
@@ -33842,6 +33914,37 @@
   <data name="txtMinAmt_tenk" xml:space="preserve">
     <value>最低金額(萬)</value>
   </data>
+  <data name="txtDateExtendBySelectMonth" xml:space="preserve">
+    <value>自定月份</value>
+  </data>
+  <data name="txtSpecApprovalType" xml:space="preserve">
+    <value>特批標示</value>
+  </data>
+  <data name="txtLevelDateExtend" xml:space="preserve">
+    <value>級別延伸時間(月)</value>
+  </data>
+  <data name="txtMemberDateExtend" xml:space="preserve">
+    <value>會籍延伸時間(月)</value>
+  </data>
+  <data name="txtAccountTypeOrg" xml:space="preserve">
+    <value>會員級別(舊)</value>
+  </data>
+  <data name="txtDateExtendByAgentType" xml:space="preserve">
+    <value>按身份條件</value>
+  </data>
+  <data name="txtMemberDateOrg" xml:space="preserve">
+    <value>會籍日期(舊)</value>
+  </data>
+  <data name="txtOldLevelDateOrg" xml:space="preserve">
+    <value>級別日期(舊)</value>
+  </data>
+  <data name="msgEditAgentTypeErr6" xml:space="preserve">
+    <value>不能夠把S01 降到N01</value>
+  </data>
+  <data name="msgEditAgentTypeErr7" xml:space="preserve">
+    <value>延伸日期限制, 不能延期</value>
+  </data>
+
   <data name="txtQRCode_Apps" xml:space="preserve">
     <value>戶口即時服務</value>
   </data>
@@ -33850,6 +33953,12 @@
   </data>
   <data name="action_QRCODE_type" xml:space="preserve">
     <value>QRCODE</value>
+  </data>
+  <data name="txtAccountTypeNew" xml:space="preserve">
+    <value>會員級別(新)</value>
+  </data>
+  <data name="typePOPUPAGENTACCOUNTTYPECONFIRMPREVIEW_Core" xml:space="preserve">
+    <value>手動編輯會籍確認</value>
   </data>
   <data name="txtAmtExculdeFreezeAmt" xml:space="preserve">
     <value>數據已扣除凍結</value>
@@ -33887,6 +33996,4 @@
   <data name="msgPlsChooseFollowUpTogetherAgent" xml:space="preserve">
     <value>請選擇共同跟進戶口</value>
   </data>
-
-
 </root>
