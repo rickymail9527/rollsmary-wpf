@@ -455,6 +455,7 @@
     </Content>
     <Content Include="ExcelTemplate\RptGamingCommissionV2.xlsx" />
     <Content Include="ExcelTemplate\RptMembership.xlsx" />
+    <Content Include="ExcelTemplate\ExAgentAccountTypeImportDtl_Template.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -541,6 +542,7 @@
     <Compile Include="ResponseModels\Agent\GetAgentTypeLabelEliteRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentUpLvlAccountTypeByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Agent\GetDocumentByCategoryTypeRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetLookUpItemListByTypesRp.cs" />
     <Compile Include="ResponseModels\Agent\GetPokerCustWinLossTranListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetRemittanceLabelRp.cs" />
     <Compile Include="ResponseModels\Agent\GetCustWinLossTranEditLogRp.cs" />
@@ -572,6 +574,9 @@
     <Compile Include="ResponseModels\Agent\SendTelbAgentWebPasswordSMSRp.cs" />
     <Compile Include="ResponseModels\Agent\SetAgentAppsAuthAccessRp.cs" />
     <Compile Include="ResponseModels\Agent\SetApiGoogleTranslateRp.cs" />
+    <Compile Include="ResponseModels\Agent\SetProcessImportManualAgentAccountTypeV4Rp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentAccTypeInfoByAgentCodeInV4Rp.cs" />
+    <Compile Include="ResponseModels\Agent\SetProcessManualAgentAccountTypeV4Rp.cs" />
     <Compile Include="ResponseModels\Base\CallModifyBenefitsRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthTelByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentCardRp.cs" />

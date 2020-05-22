@@ -13,6 +13,7 @@
         public const string POPUPCENTROIDPERSONCHECK = "POPUPCENTROIDPERSONCHECK";
         public const string POPUPADDRESS = "POPUPADDRESS";
         public const string POPUPNAMECARD = "POPUPNAMECARD";
+        public const string POPUPAGENTACCOUNTTYPECONFIRMPREVIEW = "POPUPAGENTACCOUNTTYPECONFIRMPREVIEW";
 
         public const string IVR = "IVR";
         public const string IVRACTIONVERIFYREQUEST = "IVRACTIONVERIFYREQUEST";
@@ -57,6 +58,7 @@
         public const string POPUPIOUREJECT = "POPUPIOUREJECT";
         public const string POPUPMODIFYBENEFITS = "POPUPMODIFYBENEFITS";
         public const string AGENTLOGCHANGEDTL = "AGENTLOGCHANGEDTL";
+        public const string POPUPAGENTACCTYPEIMPORTPREVIEW = "POPUPAGENTACCTYPEIMPORTPREVIEW";
 
         //Place
         public const string PLACE = "PLACE";

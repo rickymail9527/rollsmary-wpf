@@ -3326,6 +3326,29 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public async Task<SetProcessManualAgentAccountTypeV4Rp> SetProcessManualAgentAccountTypeV4(SetProcessManualAgentAccountTypeV4Rt pRt) {
+            SetProcessManualAgentAccountTypeV4Rp _rtn = new SetProcessManualAgentAccountTypeV4Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessManualAgentAccountTypeV4Async(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetAgentAccTypeInfoByAgentCodeInV4Rp> GetAgentAccTypeInfoByAgentCodeInV4(GetAgentAccTypeInfoByAgentCodeInV4Rt pRt) {
+            GetAgentAccTypeInfoByAgentCodeInV4Rp _rtn = new GetAgentAccTypeInfoByAgentCodeInV4Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentAccTypeInfoByAgentCodeInV4Async(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetAgentUpLvlAccountTypeByAgentCodeInRp> GetAgentUpLvlAccountTypeByAgentCodeIn(GetByAgentCodeIn pRt) {
             GetAgentUpLvlAccountTypeByAgentCodeInRp _rtn = new GetAgentUpLvlAccountTypeByAgentCodeInRp();
             using (var _client = CreateClient()) {
@@ -3457,6 +3480,27 @@ namespace RollsMary.Agent.Service {
                 }
             }
             return _rtn;
+        }
+        public GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.GetLookUpItemListByTypes(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
+
+        public async Task<SetProcessImportManualAgentAccountTypeV4Rp> SetProcessImportManualAgentAccountTypeV4(SetProcessImportManualAgentAccountTypeV4Rt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.SetProcessImportManualAgentAccountTypeV4Async(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
         }
     }
 }

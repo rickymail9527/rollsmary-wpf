@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [spa].[SetProcessAgentAccTypeV4]
 (
 /*
@@ -15,6 +16,7 @@ CREATE PROCEDURE [spa].[SetProcessAgentAccTypeV4]
 	@pPreviewHistJson		NVARCHAR(max) = '' OUTPUT,
 	@pPreviewHistUpdJson	NVARCHAR(max) = '' OUTPUT 
 /*
+2020-05-20_15:52:32  OP#35292  [新會籍] 手動編輯會籍功能優化  加特批指示 wSpecApprovalType 
 2020-03-13_15:40:34  加上Preview Log
 2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加wCompNo,wCageCodeIn
 2020-02-28_23:25:03 月底DailyRUN 加入Log到 AgentAccTypeHist
@@ -196,7 +198,8 @@ BEGIN
 			wUpdDataTableRid BIGINT,
 			--END 2019-11-19_10:41:44 新增
 			wCompNo INT, --OP#35598.P1 升級時記錄計算用到最新的場館
-			wCageCodeIn VARCHAR(14)
+			wCageCodeIn VARCHAR(14),
+			wSpecApprovalType varchar(30)
 		);
 
 	    --準備寫入AgentAccountTypeTranV2的
@@ -265,7 +268,8 @@ BEGIN
 			wUpdDataTableName varchar(50),
 			wUpdDataTableRid BIGINT,
 			wUpdCompNo INT, --OP#35598.P1 升級時記錄計算用到最新的場館
-			wUpdCageCodeIn VARCHAR(14)
+			wUpdCageCodeIn VARCHAR(14),
+			wSpecApprovalType varchar(30)
 		 );
 
 	   --準備寫入AgentAccType
@@ -397,14 +401,14 @@ BEGIN
 					wRuleGade_Org, wRuleGade_Cal, wRuleGade_New, wComingDegradeDay, wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, 
 					wMoreRollingAmtHKD_ToKeepGade, wNewRuleRid, wYearMth_CheckIn, wRuleCheckType_New, wRuleYearMth_New, wRollingAmtHKD_Month_ExcludeUsed, wIsManual, wIsFmManualChangeAcctType,wIsFmManualChangeData, wIsFmChangeRuleGroup, wIsFmFirstCal,
 					wIsFmManualRecal, wIsFmExpired, wRsIsUp, wRsIsDown, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown, wRollingMaxDate, wUsedRollingStartDt, wUsedRollingEndDt, 
-					wOneGameRolling_RollTranNo, wLevelUsedLastRollTranNo, wSysRemark, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn)
+					wOneGameRolling_RollTranNo, wLevelUsedLastRollTranNo, wSysRemark, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn, wSpecApprovalType)
 				SELECT wRowIndex, wAgentCodeIn,wCalUpKeepJson, wDate, wAgentType, wRuleGroup, wYearMth, wHasUpdate, wIsNeedUpDown, wIsNeedRefreshDate, wRuleCheckType_Cal, wYearMth_Cal, wAccountType_Org, wAccountType_Cal, 
 						wAccountType_New, wRollingAmtHKD_Month, wRollingAmtHKD_OneGame, wRollingDay, wIOUOverDay, wRollingUpAmt_Month_Rule, wRollingUpAmt_OneGame_Rule, wRollingDay_In_Cal, wIOUOverDay_In_Cal, 
 						wMemberDate_Org, wMemberDate_Cal, wMemberDate_New, wLevelDate_Org, wLevelDate_Cal, wLevelDate_New, wAccountTypeGroup_Org, wAccountTypeGroup_AgentType, wAccountTypeGroup_Cal, wAccountTypeGroup_New, 
 						wRuleGade_Org, wRuleGade_Cal, wRuleGade_New, wComingDegradeDay, wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, 
 						wMoreRollingAmtHKD_ToKeepGade, wNewRuleRid, wYearMth_CheckIn, wRuleCheckType_New, wRuleYearMth_New, wRollingAmtHKD_Month_ExcludeUsed, wIsManual, wIsFmManualChangeAcctType,wIsFmManualChangeData, wIsFmChangeRuleGroup, 
 						wIsFmFirstCal, wIsFmManualRecal, wIsFmExpired, wRsIsUp, wRsIsDown, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown, wRollingMaxDate, 
-						wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo, wLevelUsedLastRollTranNo,wSysRemark, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn
+						wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo, wLevelUsedLastRollTranNo,wSysRemark, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn, wSpecApprovalType
 					FROM 
 						OPENJSON(@pJson) 
 						WITH (
@@ -482,7 +486,8 @@ BEGIN
 							wUpdDataTableName VARCHAR(50), --更新的Table
 							wUpdDataTableRid BIGINT,
 							wCompNo INT, --OP#35598.P1 升級時記錄計算用到最新的場館
-							wCageCodeIn VARCHAR(14)
+							wCageCodeIn VARCHAR(14),
+							wSpecApprovalType VARCHAR(30)
 						);
 
 
@@ -844,7 +849,8 @@ BEGIN
 					wUpdDataTableName = ISNULL(ds.wUpdDataTableName, @pUpdDataTableName), 
 					wUpdDataTableRid = ISNULL(ds.wUpdDataTableRid, @pUpdDataTableRid), 
 					wUpdCompNo = ISNULL(ds.wCompNo, 0),
-					wUpdCageCodeIn = ISNULL(wCageCodeIn, '')
+					wUpdCageCodeIn = ISNULL(wCageCodeIn, ''),
+					wSpecApprovalType = ISNULL(wSpecApprovalType,'')
 				FROM #sDataSet_SetProcessAgentAccTypeV4 AS ds
 				LEFT JOIN  SUNERP.dbo.AgentAccType aat ON aat.AgentCodeIn = ds.wAgentCodeIn
 				LEFT JOIN SUNERP.dbo.AgentAccTypeSnapshot AS aats ON aats.AgentCodeIn = ds.wAgentCodeIn AND aats.YearMth = @sCurSnapshotYearMth
@@ -855,13 +861,13 @@ BEGIN
 				wRecStatus, wLastTranV2Rid, wRollingMaxDate, wUsedRollingStartDt, wUsedRollingEndDt, wIsFmManualChangeAcctType,wIsFmManualChangeData, wIsFmManualRecal, wIsFmChangeRuleGroup, wIsFmFirstCal, wIsFmExpired, 
 				wRsIsUp, wRsIsDown, wRsIsUpdAccTypeLevel, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown, 
 				wRuleGroupFm, wRuleGroupTo, wSnapshotAccountTypeFm, wSnapshotAccountTypeTo, wRuleCheckType, wRuleYearMth, wRollingAmtHKD_Month, wRollingAmtHKD_Month_ExcludeUsed, wRollingAmtHKD_OneGame, wOneGameRolling_RollTranNo, 
-				wLevelUsedLastRollTranNo, wRollingDay, wIOUOverDay, wSysRemark, wCalUpKeepJson, wRecKey, wMemberDateOrg, wLevelDateOrg, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wUpdCompNo, wUpdCageCodeIn)
+				wLevelUsedLastRollTranNo, wRollingDay, wIOUOverDay, wSysRemark, wCalUpKeepJson, wRecKey, wMemberDateOrg, wLevelDateOrg, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wUpdCompNo, wUpdCageCodeIn, wSpecApprovalType)
 			  SELECT v.RowID, v.wHasUpdate, v.wBatchNo, v.wDate, v.wAgentCodeIn, v.wAccountTypeFm, v.wAccountTypeTo, v.wStatus, v.wUpdBy, v.wUpdDt, v.wValidDate, v.wNewStarCount, v.wRollingAmt,
 				v.wIsManual, v.wStarCount, v.wKingCount, v.wRemark, v.wMemberDate, v.wLevelDate, v.wAgentLabelElite, v.wPopStarCount, v.wPrePopStarCount, v.wPreStarCount, 
 				v.wRecStatus, v.wLastTranV2Rid, v.wRollingMaxDate, v.wUsedRollingStartDt, v.wUsedRollingEndDt, v.wIsFmManualChangeAcctType, v.wIsFmManualChangeData, v.wIsFmManualRecal, v.wIsFmChangeRuleGroup, v.wIsFmFirstCal, v.wIsFmExpired, 
 				  wRsIsUp, wRsIsDown, wRsIsUpdAccTypeLevel, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown,
 				wRuleGroupFm, wRuleGroupTo, wSnapshotAccountTypeFm, wSnapshotAccountTypeTo, wRuleCheckType, wRuleYearMth, wRollingAmtHKD_Month, wRollingAmtHKD_Month_ExcludeUsed, wRollingAmtHKD_OneGame, wOneGameRolling_RollTranNo, 
-				wLevelUsedLastRollTranNo, wRollingDay, wIOUOverDay, wSysRemark, v.wCalUpKeepJson, wRecKey,wMemberDateOrg, wLevelDateOrg, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wUpdCompNo, wUpdCageCodeIn
+				wLevelUsedLastRollTranNo, wRollingDay, wIOUOverDay, wSysRemark, v.wCalUpKeepJson, wRecKey,wMemberDateOrg, wLevelDateOrg, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wUpdCompNo, wUpdCageCodeIn, v.wSpecApprovalType
 				FROM cteAgentAccountTypeTranV2 v
 
 			--Update AgentAccTypeSnapshot
@@ -967,7 +973,7 @@ BEGIN
 							ds.wRuleGroupFm, ds.wRuleGroupTo, ds.wSnapshotAccountTypeFm, ds.wSnapshotAccountTypeTo, ds.wRuleCheckType, ds.wRuleYearMth, ds.wRollingAmtHKD_Month, 
 							ds.wRollingAmtHKD_Month_ExcludeUsed, ds.wRollingAmtHKD_OneGame, ds.wOneGameRolling_RollTranNo, ds.wLevelUsedLastRollTranNo, ds.wRollingDay, 
 							ds.wIOUOverDay, ds.wSysRemark, ds.wRecKey, ds.wMemberDateOrg, ds.wLevelDateOrg, ds.wUpdDataSource, ds.wUpdDataAction, ds.wUpdDataTableName, ds.wUpdDataTableRid,
-							ds.wUpdCompNo, ds.wUpdCageCodeIn
+							ds.wUpdCompNo, ds.wUpdCageCodeIn, ds.wSpecApprovalType
 						FROM #sAgentAccountTypeTranV2_SetProcessAgentAccTypeV4 AS ds
 						WHERE ds.wHasUpdate = 'Y'
 						FOR JSON PATH
