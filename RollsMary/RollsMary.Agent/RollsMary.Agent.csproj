@@ -206,6 +206,7 @@
     <Compile Include="Service\AgentRepository.cs" />
     <Compile Include="Service\IAgentRepository.cs" />
     <Compile Include="ViewModel\BlackListDtlViewModel.cs" />
+    <Compile Include="ViewModel\BlackListImportDtlViewModel.cs" />
     <Compile Include="ViewModel\BlackListLstViewModel.cs" />
     <Compile Include="ViewModel\AgentContactLstViewModel.cs" />
     <Compile Include="ViewModel\AgentDtlViewModel.cs" />
@@ -285,6 +286,9 @@
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\BlackListDtlView.xaml.cs">
       <DependentUpon>BlackListDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BlackListImportDtlView.xaml.cs">
+      <DependentUpon>BlackListImportDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\BlackListLstView.xaml.cs">
       <DependentUpon>BlackListLstView.xaml</DependentUpon>
@@ -525,6 +529,10 @@
       <DependentUpon>UcTelInputView.xaml</DependentUpon>
     </Compile>
     <Page Include="View\BlackListDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BlackListImportDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1246,6 +1254,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBFExpenseWithCurrCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListByIDNoInEmployeeBlackListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListImportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListInfoByMatchKeyV2Rp.datasource">

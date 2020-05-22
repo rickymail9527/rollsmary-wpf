@@ -64,6 +64,12 @@ BEGIN
 		OverdueAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealRtnAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealPenaltyRtnAmt	NUMERIC(18, 4), -- added on 18/03/2020
+		-- OP# 38519  分期方案管理
+		ReturnType			VARCHAR(15), -- added on 15/05/2020
+		TotalRtnAmt			NUMERIC(18,4),  -- added on 15/05/2020
+		CurrPeriod			INT, -- added on 15/05/2020
+		TotalPeriod			INT, -- added on 15/05/2020
+		--
 		RecStatus			CHAR(1),
 		UpdBy				BIGINT,
 	    UpdDT				DATETIME2(7)	
@@ -113,6 +119,12 @@ BEGIN
 		OverdueAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealRtnAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealPenaltyRtnAmt	NUMERIC(18, 4), -- added on 18/03/2020
+		-- OP# 38519  分期方案管理
+		ReturnType			VARCHAR(15), -- added on 15/05/2020
+		TotalRtnAmt			NUMERIC(18,4),  -- added on 15/05/2020
+		CurrPeriod			INT, -- added on 15/05/2020
+		TotalPeriod			INT, -- added on 15/05/2020
+		--
 		RecStatus			CHAR(1),
 		UpdBy				BIGINT,
 	    UpdDT				DATETIME2(7)	
@@ -158,6 +170,10 @@ BEGIN
 		OverdueAmt,
 		RealRtnAmt,
 		RealPenaltyRtnAmt,
+		ReturnType, -- added on 15/05/2020
+		TotalRtnAmt,  -- added on 15/05/2020
+		CurrPeriod, -- added on 15/05/2020
+		TotalPeriod, -- added on 15/05/2020
 		RecStatus,
 		UpdBy,
 		UpdDT
@@ -179,6 +195,10 @@ BEGIN
 		ccs.OverdueAmt,
 		ccs.RealRtnAmt,
 		ccs.RealPenaltyRtnAmt,
+		ccs.ReturnType, -- added on 15/05/2020
+		ccs.TotalRtnAmt,  -- added on 15/05/2020
+		ccs.CurrPeriod, -- added on 15/05/2020
+		ccs.TotalPeriod, -- added on 15/05/2020
 		ccs.RecStatus,
 		ccs.UpdBy,
 		ccs.UpdDT
@@ -257,16 +277,16 @@ BEGIN
 	)
 	UPDATE stccs
 	SET 
-	SolutionStatus = CASE WHEN csri.RealRtnAmt >= stccs.TargetRtnAmt AND csri.RealPenaltyRtnAmt >= stccs.TargetPenaltyRtnAmt 
+	SolutionStatus = CASE WHEN ISNULL(csri.RealRtnAmt, 0) >= stccs.TargetRtnAmt AND ISNULL(csri.RealPenaltyRtnAmt, 0) >= stccs.TargetPenaltyRtnAmt 
 						THEN 'SUCCESS' ELSE
 							CASE WHEN  stccs.SolutionExpDate >= @sUpdDT 
 							THEN 'FOLLOWUP' 
 							ELSE 'FAIL' END
 						END,
-	stccs.RealRtnAmt = csri.RealRtnAmt,
-	stccs.RealPenaltyRtnAmt = csri.RealPenaltyRtnAmt
+	stccs.RealRtnAmt = ISNULL(csri.RealRtnAmt, 0 ),
+	stccs.RealPenaltyRtnAmt = ISNULL(csri.RealPenaltyRtnAmt,0)
 	FROM #sTmpCreditControlSolution stccs
-	INNER JOIN cteSumRtnIOU csri
+	LEFT JOIN cteSumRtnIOU csri
 		ON csri.SolutionRID = stccs.RowID
 
 
@@ -299,6 +319,10 @@ BEGIN
 							  OverdueAmt,
 							  ISNULL(RealRtnAmt, 0 ) AS RealRtnAmt,
 							  ISNULL(RealPenaltyRtnAmt, 0 ) AS RealPenaltyRtnAmt,
+							  ReturnType, -- added on 15/05/2020
+							  TotalRtnAmt,  -- added on 15/05/2020
+							  CurrPeriod, -- added on 15/05/2020
+							  TotalPeriod, -- added on 15/05/2020
 							  RecStatus,
 							  @sUpdBy AS UpdBy,
 							  @sUpdDT AS UpdDT,
@@ -433,6 +457,10 @@ BEGIN
     OverdueAmt,
     RealRtnAmt,
     RealPenaltyRtnAmt,
+	ReturnType, -- added on 15/05/2020
+	TotalRtnAmt,  -- added on 15/05/2020
+	CurrPeriod, -- added on 15/05/2020
+	TotalPeriod, -- added on 15/05/2020
     RecStatus,
     UpdBy,
     UpdDT

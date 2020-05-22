@@ -19,6 +19,7 @@ CREATE PROCEDURE [spq].[GetBlackListInfoByMatchKey](
   2020-03-25_15:43:19 SUNERP_Doc.[dbo].[Document]加入Filter: RefTable = 'BlackList'
   2020-03-30_09:20:17 黑名單要return埋禁止期限ProhibitEndDate
   2020-03-31_09:40:59 開戶只要出集團黑名單同員工黑名單就可以了 & 加多兩個Param In， 可以返回Json(用于spa.SetProcessBlackListTranLog)
+  2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 
   --1.找某個戶口
   exec  [spq].[GetBlackListInfoByMatchKey] '10','AGENT','1000050182'
@@ -63,7 +64,7 @@ BEGIN
 		IsMatchIDNo VARCHAR(1),
 		IsMatchBirthDate VARCHAR(1),
 		BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), Nationality VARCHAR(3), 
-		BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), BlackListCompNo INT
+		BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), BlackListCompNo INT
 		,PhotoData VARBINARY(MAX),PhotoUUID VARCHAR(30)
 	);
 	SELECT * FROM @sRtnTable;
@@ -81,18 +82,18 @@ BEGIN
 		IsMatchIDNo VARCHAR(1),
 		IsMatchBirthDate VARCHAR(1),
 		BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), Nationality VARCHAR(3), 
-		BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), BlackListCompNo INT
+		BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), BlackListCompNo INT
 		,PhotoData VARBINARY(MAX),PhotoUUID VARCHAR(30),ProhibitEndDate DATE
 	);
 
 	DECLARE @sName  NVARCHAR(30),--AGENT/CUST  Name
 			@sBirthDate  DATE,-- BirthDate
 			@sIDType VARCHAR(10),
-			@sIDNo VARCHAR(30);
+			@sIDNo VARCHAR(100);
 
 	CREATE TABLE #sIDNoList(
 	  IDType VARCHAR(10),
-	  IDNo VARCHAR(30) --IDNo List
+	  IDNo VARCHAR(100) --IDNo List
 	);
 
 	IF @pLogType = 'AGENT'
