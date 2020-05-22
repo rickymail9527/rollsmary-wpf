@@ -63,9 +63,8 @@
                                                 SelectedValue="{Binding Path=LevelDateExtendType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"                           
                                                 IsEnabled="{Binding IsEnabledLevelDateNewYearMth}"
                                                 SelectedValuePath="Key"/>
-                        <StackPanel   Margin="5,2,0,0" Orientation="Horizontal" Visibility="{Binding VisLevelDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <!--<uc:UcDateView  DataContext="{Binding DataContext.UcDateVM1,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"/>-->
-                            <ComboBox           x:Name="cbLevelYear"
+                            <StackPanel   Margin="5,2,0,0" Orientation="Horizontal" Visibility="{Binding VisLevelDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ComboBox           x:Name="cbLevelYear"
                                                 Visibility="{Binding VisLevelDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}"
                                                 MinWidth="80"
                                                 DisplayMemberPath="Title"
@@ -91,15 +90,16 @@
                                                 SelectedValue="{Binding Path=MemberDateExtendType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
                                                 IsEnabled="{Binding IsEnabledMemberDateNewYearMth}"                    
                                                 SelectedValuePath="Key"/>
-                        <StackPanel  Margin="5,2,0,0" Orientation="Horizontal" Visibility="{Binding VisMemberDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <!--<uc:UcDateView DataContext="{Binding DataContext.UcDateVM2,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"  />-->
+                            <StackPanel  Margin="5,2,0,0" Orientation="Horizontal" Visibility="{Binding VisMemberDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <ComboBox       x:Name="cbMemberYear"
                                                 Visibility="{Binding VisMemberDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                DisplayMemberPath="Title"
                                                 MinWidth="80"
                                                 ItemsSource="{Binding YearLstResult}"
                                                 SelectedValue="{Binding MemberYear}"
                                                 SelectedValuePath="Key" />
                                 <ComboBox       x:Name="cbMemberMonth"
+                                                DisplayMemberPath="Title"
                                                 Visibility="{Binding VisMemberDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}"
                                                 MinWidth="40"
                                                 Margin="10,0,0,0"
