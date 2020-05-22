@@ -1712,6 +1712,12 @@ namespace RollsMary.Data.Infos {
                 case "rBlackListReport":
                     _rpt = new ExRptBlackListReport(__valCollect);
                     break;
+
+                // 2020-04-26 OP#35169,新增黑名單匯入功能 FEATURE
+                case "EXBLACKLISTIMPORTDTL_Template":
+                    _rpt = new ExBlackListImportDtl_Template(__valCollect);
+
+                    break;
                 #endregion
 
                 default:

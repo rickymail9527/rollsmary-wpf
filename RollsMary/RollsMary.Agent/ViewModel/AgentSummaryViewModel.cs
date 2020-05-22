@@ -1619,6 +1619,10 @@ namespace RollsMary.Agent.ViewModel {
                     UcCustPhotoVM.wRefRID = __selectedCustItemData.RowID;
                     UcCustPhotoVM.isVisReadOnly = System.Windows.Visibility.Visible;
                     UcCustPhotoVM.wTagDesc = __selectedCustItemData.wCustCName;
+                    //2020-05-14，OP#38426,[黑名單]新增優化,"相關客人" 只擊該客人才彈出黑名單提示
+                    var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "CUST", CustFromDB = "RollsMary", CustomerRID = __selectedCustItemData.RowID, CustName = __selectedCustItemData.wCustCName, CustIDNo = __selectedCustItemData.wIDNo } };
+                    LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, checklist);
+
                 } else {
                     UcCustPhotoVM.wRefRID = null;
                     UcCustPhotoVM.isVisReadOnly = System.Windows.Visibility.Hidden;
@@ -2359,9 +2363,9 @@ namespace RollsMary.Agent.ViewModel {
 
         #region private functions
 
-        private async void LoadBlackListInfoByMatchKey(int pCompNo, string pAgentCodeIn) {
-
-            var _rp = await __repository.GetBlackListInfoByMatchKeyV2Async(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT_SUMMARY", AgentCodeIn = pAgentCodeIn, CustFromDB = "", CustomerRID = null, CustIDNo = "", CustName = "", CustBirthDate = null } } });
+        private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist) {
+            var _rp = await __repository.GetBlackListInfoByMatchKeyV2Async(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+            //var _rp = await __repository.GetBlackListInfoByMatchKeyV2Async(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT_SUMMARY", AgentCodeIn = pAgentCodeIn, CustFromDB = "", CustomerRID = null, CustIDNo = "", CustName = "", CustBirthDate = null } } });
             if (_rp.msg == "OK") {
                 List<BlackListItem> _BlackListItem = new List<BlackListItem>();
                 if (_rp.wLst != null && _rp.wLst.Count() > 0) {
@@ -5392,7 +5396,7 @@ namespace RollsMary.Agent.ViewModel {
                     if (!IsShowCustomerDtl) {
                         Load_CustLst();
                         //2020-04-28 OP#37040,查數易內Click開相關客人,HIT中黑名單時需要彈出提示 
-                        LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, GetAgentSummaryRt.pAgentCodeIn);
+                        //LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, GetAgentSummaryRt.pAgentCodeIn);
                     }
                     IsShowCustomerDtl = !IsShowCustomerDtl;
                     break;

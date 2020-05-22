@@ -184,12 +184,12 @@ namespace RollsMary.BPlay.ViewModel {
 
         private void Insert_Data() {
 
-            BPlaySetData.Add(new GetBPlaySetResult() {
+            BPlaySetData.Insert(0, new GetBPlaySetResult() {
                 wCompNo = _spvm.UcCompanyVM.wCompNo,
                 wYearMth = _spvm.UcDateVM.wYearMth,
                 wPlayType = "ALL",
                 wCapitalType = "C",
-                wCustType = 'Y',
+                wCustType = 'N',
                 wForeignType = 'N',
                 wForeignCommRate = 0,
                 wUpdDt = DateTime.UtcNow.AddHours(8),

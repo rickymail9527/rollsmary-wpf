@@ -10625,7 +10625,7 @@
     <value>(全部)</value>
   </data>
 	<data name="txtSearchDeposit" xml:space="preserve">
-    <value>搜尋存單</value>
+    <value>存單</value>
   </data>
 	<data name="txtSearchItem" xml:space="preserve">
     <value>產品搜尋</value>
@@ -10634,7 +10634,7 @@
     <value>尋找字眼</value>
   </data>
 	<data name="txtSearchMarker" xml:space="preserve">
-    <value>搜尋借貸</value>
+    <value>借貸</value>
   </data>
 	<data name="txtSearchPanelFilter" xml:space="preserve">
     <value>過濾器設定</value>
@@ -27467,7 +27467,7 @@
     <value>部份跟進人沒有SunPeople賬號，是否繼續發送SMS？</value>
   </data>
 	<data name="txtSearchCRMBookingNo" xml:space="preserve">
-    <value>搜尋預訂單號</value>
+    <value>預訂單號</value>
   </data>
 	<data name="typeSEARCHBOOKING_Core" xml:space="preserve">
     <value>預訂單號搜尋</value>
@@ -29078,8 +29078,11 @@
 	<data name="txtMsgMoreThanICRAmount" xml:space="preserve">
     <value>總數不能大於存單金額</value>
   </data>
+  <data name="txtBPlayRefNo" xml:space="preserve">
+    <value>B數編號</value>
+  </data>
 	<data name="txtATARefNo" xml:space="preserve">
-    <value>ATA單號</value>
+    <value>ATA編號</value>
   </data>
 	<data name="txtLastModifiedDateTime" xml:space="preserve">
     <value>最後修改時間</value>
@@ -31626,7 +31629,7 @@
     <value>卡錢+出M的金額與出碼金額不一致</value>
   </data>
 	<data name="txtReqBooking" xml:space="preserve">
-    <value>訂務需求</value>
+    <value>訂務</value>
   </data>
 	<data name="typeREQBOOKING_Core" xml:space="preserve">
     <value>訂務需求管理</value>
@@ -33895,6 +33898,42 @@
   </data>
 	<data name="txtQRCode_Apps_Sys_CName" xml:space="preserve">
     <value>系統姓名</value>
+  </data>
+  <data name="txtBlackListImportData" xml:space="preserve">
+    <value>黑名單匯入</value>
+  </data>
+  <data name="txtTotalClearData" xml:space="preserve">
+    <value>匯入時清除總數</value>
+  </data>
+  <data name="txtTotalImportData" xml:space="preserve">
+    <value>匯入總數</value>
+  </data>
+  <data name="typeBLACKLISTIMPORTDTL_Core" xml:space="preserve">
+    <value>黑名單匯入</value>
+  </data>
+  <data name="txtIsShowPJHOLD" xml:space="preserve">
+    <value>只顯示司警凍結</value>
+  </data>
+  <data name="txtIsShowStoreHoldM" xml:space="preserve">
+    <value>只顯示卡錢更M</value>
+  </data>
+  <data name="txtSearchAgent" xml:space="preserve">
+    <value>戶口</value>
+  </data>
+  <data name="txtPoker" xml:space="preserve">
+    <value>撲克</value>
+  </data>
+  <data name="global_msgInfoBlackListIDNoInEmployeeBlackList" xml:space="preserve">
+    <value>該證件號碼已在員工黑名單上</value>
+  </data>
+  <data name="txtATARefNo" xml:space="preserve">
+    <value>ATA編號</value>
+  </data>  
+  <data name="txtOperateTranNo" xml:space="preserve">
+    <value>Y數編號</value>
+  </data>
+  <data name="txtIsSecretPlay" xml:space="preserve">
+    <value>被偷食</value>
   </data>
   <data name="txtOccupiedRoom" xml:space="preserve">
     <value>包房</value>
