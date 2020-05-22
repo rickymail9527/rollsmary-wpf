@@ -33,7 +33,10 @@ CREATE PROCEDURE [spa].[SetCreditControl]
     @pErrMsg		NVARCHAR(200) OUTPUT
 AS
 BEGIN
-	
+	--	DECLARE @sResult TABLE(
+	--	AgentCodeIn VARCHAR(14)
+	--)
+	--SELECT * FROM @sResult; RETURN;
 	SET NOCOUNT ON;
 	DECLARE @sBeginTranCount INT = 0,
 			@sLoopStart INT = 1,

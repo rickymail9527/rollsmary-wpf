@@ -59,8 +59,8 @@ BEGIN
 	 --interfering with SELECT statements.
 	 --DECLARE 
 	 --@pBaseJson NVARCHAR(MAX) = N'{"TestMode":0,"NonceToken":""}',
-	 --@pJson NVARCHAR(MAX) =  N'[{"RowID":95000000010000,"CompNo":10,"CageCodeIn":"1000000001","AgentCodeIn":"2500030538","StartDate":"2020-03-01T00:00:00Z","EndDate":"2020-04-26T00:00:00Z","Solution":"2018/9/15約見：今月先回500-600萬，老闆批6月佣扣息27.7072萬不退，8月佣扣息退返86.5025萬。然後8月佣扣86.5025萬連同截至9月底欠公司利息不收，10月起重新計息","Postpone":0,"SolutionExpDate":"2019-04-26","SolutionStatus":"SUCCESS","TargetRtnAmt":100000,"TargetPenaltyRtnAmt":20000,"OverdueAmt":0,"RealRtnAmt":0,"RealPenaltyRtnAmt":0},
-	 --{"RowID":0,"CompNo":10,"CageCodeIn":"1000000001","AgentCodeIn":"2500030538","StartDate":"2020-03-02T00:00:00Z","EndDate":"2020-04-26T00:00:00Z","Solution":"2018/9/15約見：今月先回500-600萬，老闆批6月佣扣息27.7072萬不退，8月佣扣息退返86.5025萬。然後8月佣扣86.5025萬連同截至9月底欠公司利息不收，10月起重新計息","Postpone":0,"SolutionExpDate":"2019-04-26","SolutionStatus":"SUCCESS","TargetRtnAmt":100000,"TargetPenaltyRtnAmt":20000,"OverdueAmt":0,"RealRtnAmt":0,"RealPenaltyRtnAmt":0}]',       -- nvarchar(max),
+	 -- @pJson NVARCHAR(MAX) =  N'[{"RowID":95000000010000,"CompNo":10,"CageCodeIn":"1000000001","AgentCodeIn":"2500030538","StartDate":"2020-03-01T00:00:00Z","EndDate":"2020-04-26T00:00:00Z","Solution":"2018/9/15約見：今月先回500-600萬，老闆批6月佣扣息27.7072萬不退，8月佣扣息退返86.5025萬。然後8月佣扣86.5025萬連同截至9月底欠公司利息不收，10月起重新計息","Postpone":0,"SolutionExpDate":"2019-04-26","SolutionStatus":"SUCCESS","TargetRtnAmt":100000,"TargetPenaltyRtnAmt":20000,"OverdueAmt":0,"RealRtnAmt":0,"RealPenaltyRtnAmt":0, "ReturnType":"SINGLE","TotalRtnAmt":100000,"CurrPeriod": 1,"TotalPeriod": 1, "RecStatus":"A"},
+	 --{"RowID":0,"CompNo":10,"CageCodeIn":"1000000001","AgentCodeIn":"2500030538","StartDate":"2020-03-02T00:00:00Z","EndDate":"2020-04-26T00:00:00Z","Solution":"2018/9/15約見：今月先回500-600萬，老闆批6月佣扣息27.7072萬不退，8月佣扣息退返86.5025萬。然後8月佣扣86.5025萬連同截至9月底欠公司利息不收，10月起重新計息","Postpone":0,"SolutionExpDate":"2019-04-26","SolutionStatus":"SUCCESS","TargetRtnAmt":100000,"TargetPenaltyRtnAmt":20000,"OverdueAmt":0,"RealRtnAmt":0,"RealPenaltyRtnAmt":0,"ReturnType":"SINGLE","TotalRtnAmt":100000,"CurrPeriod": 1,"TotalPeriod": 1, "RecStatus":"A"}]',       -- nvarchar(max),
 	 --@pPage VARCHAR(20) = 'CONTACT', --SOLUTION/CONTACT
 	 --@pMainCompNo	INT  = 80,
 	 --@pIsReturnRID	CHAR(1) = 'Y',
@@ -82,6 +82,8 @@ BEGIN
 	@sHasNewRowID				CHAR(1) = 'N',
 	@sCount						INT = 0,
 	@sToday						DATE = dbo.fnUTC8Now(),
+	@sOrgReturnType				VARCHAR(15), -- added on 19/05/2020
+	@sLatestSolutionRID			BIGINT, -- added on 19/05/2020
 	@sRefIOUJson				NVARCHAR(MAX) = '',
 	@sJson						NVARCHAR(MAX),
 	@sIsUpdateStartDate			 CHAR(1) = 'N' --startDate若被UPDATE, overDueAmt和CreditControlSolutionRefIOU 亦會不同
@@ -109,6 +111,12 @@ BEGIN
 		OverdueAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealRtnAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealPenaltyRtnAmt	NUMERIC(18, 4), -- added on 18/03/2020
+		-- OP# 38519  分期方案管理
+		ReturnType			VARCHAR(15), -- added on 15/05/2020
+		TotalRtnAmt			NUMERIC(18,4),  -- added on 15/05/2020
+		CurrPeriod			INT, -- added on 15/05/2020
+		TotalPeriod			INT, -- added on 15/05/2020
+		--
 		RecStatus			VARCHAR(1) 
 		
 	);
@@ -130,6 +138,12 @@ BEGIN
 		OverdueAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealRtnAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealPenaltyRtnAmt	NUMERIC(18, 4), -- added on 18/03/2020
+		-- OP# 38519  分期方案管理
+		ReturnType			VARCHAR(15), -- added on 15/05/2020
+		TotalRtnAmt			NUMERIC(18,4),  -- added on 15/05/2020
+		CurrPeriod			INT, -- added on 15/05/2020
+		TotalPeriod			INT, -- added on 15/05/2020
+		--
 		RecStatus			CHAR(1),
 		UpdBy				BIGINT,
 	    UpdDT				DATETIME2(7),
@@ -226,6 +240,10 @@ BEGIN
 		OverdueAmt, -- added on 18/03/2020
 		RealRtnAmt, -- added on 18/03/2020
 		RealPenaltyRtnAmt,
+		ReturnType, -- added on 15/05/2020
+		TotalRtnAmt,  -- added on 15/05/2020
+		CurrPeriod, -- added on 15/05/2020
+		TotalPeriod, -- added on 15/05/2020
 		RecStatus
 	)
 	SELECT 
@@ -244,6 +262,10 @@ BEGIN
 		OverdueAmt, -- added on 18/03/2020
 		RealRtnAmt, -- added on 18/03/2020
 		RealPenaltyRtnAmt,
+		ReturnType, -- added on 15/05/2020
+		TotalRtnAmt,  -- added on 15/05/2020
+		CurrPeriod, -- added on 15/05/2020
+		TotalPeriod, -- added on 15/05/2020
 		RecStatus
 	FROM OPENJSON(@pJson) WITH (
 		RowID				BIGINT			'$.RowID',
@@ -261,6 +283,10 @@ BEGIN
 		OverdueAmt			NUMERIC(18,4)	'$.OverdueAmt',
 		RealRtnAmt			NUMERIC(18,4)	'$.RealRtnAmt',
 		RealPenaltyRtnAmt	NUMERIC(18,4)	'$.RealPenaltyRtnAmt',
+		ReturnType			VARCHAR(15)		'$.ReturnType', -- added on 15/05/2020
+		TotalRtnAmt			NUMERIC(18,4)	'$.TotalRtnAmt',  -- added on 15/05/2020
+		CurrPeriod			INT				'$.CurrPeriod', -- added on 15/05/2020
+		TotalPeriod			INT				'$.TotalPeriod', -- added on 15/05/2020
 		RecStatus			CHAR(1)			'$.RecStatus'
 	)
 	
@@ -318,6 +344,14 @@ BEGIN
 						vdsccs.RealRtnAmt <> ccs.RealRtnAmt
 						OR
 						vdsccs.RealPenaltyRtnAmt <> ccs.RealPenaltyRtnAmt
+						OR
+						vdsccs.ReturnType <> ccs.ReturnType -- added on 15/05/2020
+						OR
+						vdsccs.TotalRtnAmt  <> ccs.TotalRtnAmt -- added on 15/05/2020
+						OR
+						vdsccs.CurrPeriod <> ccs.CurrPeriod -- added on 15/05/2020
+						OR
+						vdsccs.TotalPeriod <> ccs.TotalPeriod -- added on 15/05/2020
 					)
 				) > 0 BEGIN
 					SET @pErrCode = 8;
@@ -327,14 +361,155 @@ BEGIN
 		END
 
 	
+	
 			IF (SELECT COUNT(1) FROM @vDataSet_SetCreditControlSolution
 				WHERE EndDate <= StartDate
 				) > 0 BEGIN
-					SET @pErrCode = 8;
+					SET @pErrCode = 11; -- 為左唔同SetProcessCreditControlContact 撞ERRCODE , ErrCode由11 開始
 					SET @pErrMsg = N'方案結束日期不能小於或等同於開始日期';		
 					RAISERROR(@pErrMsg, 11, 1);
 			END
-		
+
+
+			-- 
+			IF (
+				SELECT COUNT(1) FROM @vDataSet_SetCreditControlSolution vdsccs
+				WHERE 
+				vdsccs.ReturnType = 'SINGLE'
+				AND
+				(vdsccs.TotalRtnAmt <> 0 
+				OR
+				vdsccs.CurrPeriod <> 1 
+				OR
+				vdsccs.TotalPeriod <> 1 )
+			) > 0 BEGIN
+				SET @pErrCode = 12;
+				SET @pErrMsg = N'方案回款模式為單次時, 總回款金額 需入0 , 回款總期數及回款現期數需入1';		
+				RAISERROR(@pErrMsg, 11, 1);
+			END
+
+			IF (
+				SELECT COUNT(1) FROM @vDataSet_SetCreditControlSolution vdsccs
+				WHERE 
+				vdsccs.ReturnType = 'INSTALLMENT'
+				AND
+				(vdsccs.TotalRtnAmt <= 0.000 
+				OR
+				vdsccs.CurrPeriod <= 0 
+				OR
+				vdsccs.TotalPeriod <= 1 )
+			) > 0 BEGIN
+				SET @pErrCode = 13;
+				SET @pErrMsg = N'方案回款模式為分期時, 總回款金額 需大於0 , 回款總期數需大於1 及 回款現期數需大於0';		
+				RAISERROR(@pErrMsg, 11, 1);
+			END
+
+
+			IF (
+				SELECT COUNT(1) FROM @vDataSet_SetCreditControlSolution vdsccs
+				WHERE 
+				vdsccs.CurrPeriod > vdsccs.TotalPeriod
+			) > 0 BEGIN
+				SET @pErrCode = 14;
+				SET @pErrMsg = N'回款現期數不能大於回款總期數';		
+				RAISERROR(@pErrMsg, 11, 1);
+			END
+
+
+			-- get latest solution RowID
+			-- condition: 有新方案 AND 有舊方案
+			SELECT 
+			@sLatestSolutionRID = ccc.SolutionRID,
+			@sOrgReturnType = ccs.ReturnType
+			FROM dbo.CreditControlContact ccc
+			INNER JOIN dbo.CreditControlSolution AS ccs
+				ON ccs.RowID = ccc.SolutionRID
+			INNER JOIN @vDataSet_SetCreditControlSolution vdsccs
+				ON vdsccs.AgentCodeIn = ccc.AgentCodeIn
+			WHERE
+			vdsccs.RowID = 0
+			AND 
+			ccc.RecStatus = 'A'
+			AND 
+			ccs.RecStatus = 'A'
+			AND
+            ccc.HaveSolution = 'Y'
+
+			IF 
+			(
+				@sLatestSolutionRID IS NULL
+				AND
+                (
+					(SELECT COUNT(1)
+					FROM @vDataSet_SetCreditControlSolution vdsccs 
+					WHERE vdsccs.RowID = 0
+					AND vdsccs.ReturnType = 'INSTALLMENT'
+					AND vdsccs.CurrPeriod <> 1
+					) > 0
+				)
+            )
+			BEGIN
+				SET @pErrCode = 15;
+				SET @pErrMsg = N'新方案回款模式為分期時, 回款現期數需入1';		
+				RAISERROR(@pErrMsg, 11, 1);
+
+			END
+
+
+
+
+			IF(
+				(   SELECT COUNT(1)
+					FROM dbo.CreditControlSolution ccs
+					INNER JOIN @vDataSet_SetCreditControlSolution vdsccs
+					ON ccs.RowID = vdsccs.RowID
+					WHERE 
+					vdsccs.RowID <> 0
+					AND 
+					(vdsccs.ReturnType <> ccs.ReturnType -- added on 15/05/2020
+					OR
+					vdsccs.TotalPeriod <> ccs.TotalPeriod -- added on 15/05/2020
+					)
+				) > 0 
+			)
+			BEGIN
+				SET @pErrCode = 16;
+				SET @pErrMsg = N'修改舊方案時不能更改舊方案的回款模式/回款總期數';		
+				RAISERROR(@pErrMsg, 11, 1);
+
+			END
+
+
+			IF 
+			(
+				@sLatestSolutionRID IS NOT NULL AND @sLatestSolutionRID <> 0
+				AND
+                (
+					@sOrgReturnType = 'INSTALLMENT'
+					AND
+					(SELECT COUNT(1)
+					 FROM dbo.CreditControlSolution AS ccs
+					 INNER JOIN @vDataSet_SetCreditControlSolution AS vdsccs
+						ON ccs.AgentCodeIn = vdsccs.AgentCodeIn 
+					 WHERE 
+					 ccs.RowID = @sLatestSolutionRID
+					 AND
+					 vdsccs.ReturnType = 'INSTALLMENT'
+					 AND 
+					 vdsccs.CurrPeriod <> ccs.CurrPeriod + 1 
+					 AND 
+					 vdsccs.RowID = 0
+					) > 0
+				)
+            )
+			BEGIN
+				SET @pErrCode = 17;
+				SET @pErrMsg = N'回款模式為分期時, 新方案的回款現期數要是舊方案的回款現期數 +1';		
+				RAISERROR(@pErrMsg, 11, 1);
+
+			END
+
+
 
 			--Insert part
 			INSERT INTO #sCreditControlSolution
@@ -355,6 +530,10 @@ BEGIN
 					OverdueAmt, -- added on 18/03/2020
 					RealRtnAmt,  -- added on 18/03/2020
 					RealPenaltyRtnAmt,
+					ReturnType, -- added on 15/05/2020
+					TotalRtnAmt,  -- added on 15/05/2020
+					CurrPeriod, -- added on 15/05/2020
+					TotalPeriod, -- added on 15/05/2020
 					RecStatus,
 					UpdBy,
 					UpdDT,
@@ -377,6 +556,10 @@ BEGIN
 				vdssccs.OverdueAmt, -- added on 18/03/2020
 				0,  -- added on 18/03/2020
 				0,  -- added on 18/03/2020
+				vdssccs.ReturnType, -- added on 15/05/2020
+				vdssccs.TotalRtnAmt,  -- added on 15/05/2020
+				vdssccs.CurrPeriod, -- added on 15/05/2020
+				vdssccs.TotalPeriod, -- added on 15/05/2020
 				'A',
 				@pUpdBy AS UpdBy,
 				@sNow AS UpdDT,
@@ -404,6 +587,10 @@ BEGIN
 					OverdueAmt, -- added on 18/03/2020
 					RealRtnAmt,  -- added on 18/03/2020
 					RealPenaltyRtnAmt,
+					ReturnType, -- added on 15/05/2020
+					TotalRtnAmt,  -- added on 15/05/2020
+					CurrPeriod, -- added on 15/05/2020
+					TotalPeriod, -- added on 15/05/2020
 					RecStatus,
 					UpdBy,
 					UpdDT,
@@ -426,6 +613,10 @@ BEGIN
 				ccs.OverdueAmt, -- added on 18/03/2020
 				ccs.RealRtnAmt,  -- added on 18/03/2020
 				ccs.RealPenaltyRtnAmt,
+				vdssccs.ReturnType, -- added on 15/05/2020
+				vdssccs.TotalRtnAmt,  -- added on 15/05/2020
+				vdssccs.CurrPeriod, -- added on 15/05/2020
+				vdssccs.TotalPeriod, -- added on 15/05/2020
 				CASE WHEN @pPage = 'SOLUTION' THEN vdssccs.RecStatus WHEN @pPage = 'CONTACT' THEN (CASE WHEN @sCount > 1 THEN 'T' ELSE 'A' END) END,
 				@pUpdBy AS UpdBy,
 				@sNow AS UpdDT,
@@ -480,6 +671,10 @@ BEGIN
 					OverdueAmt, -- added on 18/03/2020
 					RealRtnAmt,  -- added on 18/03/2020
 					RealPenaltyRtnAmt,
+					ReturnType, -- added on 15/05/2020
+					TotalRtnAmt,  -- added on 15/05/2020
+					CurrPeriod, -- added on 15/05/2020
+					TotalPeriod, -- added on 15/05/2020
 					RecStatus,
 					UpdBy,
 					UpdDT,
@@ -502,6 +697,10 @@ BEGIN
 				ccs.OverdueAmt, -- added on 18/03/2020
 				ccs.RealRtnAmt,  -- added on 18/03/2020
 				ccs.RealPenaltyRtnAmt,  -- added on 18/03/2020
+				ccs.ReturnType, -- added on 15/05/2020
+				ccs.TotalRtnAmt,  -- added on 15/05/2020
+				ccs.CurrPeriod, -- added on 15/05/2020
+				ccs.TotalPeriod, -- added on 15/05/2020
 				CASE WHEN (SELECT COUNT(*) FROM @vDataSet_SetCreditControlSolution ) > 1 THEN 'T' ELSE 'A' END,
 				@pUpdBy AS UpdBy,
 				@sNow AS UpdDT,
@@ -695,6 +894,10 @@ BEGIN
 						  OverdueAmt, -- added on 18/03/2020
 						  RealRtnAmt,  -- added on 18/03/2020
 						  RealPenaltyRtnAmt,
+						  ReturnType, -- added on 15/05/2020
+						  TotalRtnAmt,  -- added on 15/05/2020
+						  CurrPeriod, -- added on 15/05/2020
+						  TotalPeriod, -- added on 15/05/2020
 						  RecStatus,
 						  UpdBy,
 						  UpdDT,
