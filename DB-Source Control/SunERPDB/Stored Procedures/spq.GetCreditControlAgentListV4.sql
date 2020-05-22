@@ -77,7 +77,8 @@ CREATE PROCEDURE [spq].[GetCreditControlAgentListV4] (
 		}',
 		@pFilterTag = '',
 		@pFilterTeam = '',
-		@pUsrRID = 0
+		@pUsrRID = 0,
+		@pIsShowPhoto = 'N'
 	*/	
 	@pFilterJson					NVARCHAR(MAX)	= '',					-- 普通Filter Json
 	@pFilterTag						VARCHAR(1000)	= '',					-- Filter標籤
@@ -87,6 +88,7 @@ CREATE PROCEDURE [spq].[GetCreditControlAgentListV4] (
 )
 AS
 BEGIN
+
 
 	/*
 	DECLARE @RtnResult TABLE  (
@@ -112,6 +114,7 @@ BEGIN
 		MthInterestAmt			NUMERIC(22,4),		-- 月息 (萬)
 		MasterCasinoCreditAmt	NUMERIC(22,4),		-- 娛樂場額 (萬)
 		ToTalCreditAmt			NUMERIC(22,4),		-- 總信貸額 (萬)
+		OutstandingStoreAmt		NUMERIC(22,4),      -- 暫存未取數 (萬) -- 
 		HaveSolution			VARCHAR(1),			-- 方案
 		HaveBoss				VARCHAR(1),			-- 有幕佬
 		SolutionExpireDate		DATE,				-- 方案到期日
@@ -230,6 +233,7 @@ BEGIN
 		MthInterestAmt				NUMERIC(22,4),		-- 月息 (萬)
 		MasterCasinoCreditAmt		NUMERIC(22,4),		-- 娛樂場額 (萬)
 		TotalCreditAmt				NUMERIC(22,4),		-- 總信貸額 (萬)
+		OutstandingStoreAmt			NUMERIC(22,4),      -- 暫存未取數 (萬) -- added on 05/05/2020
 		SolutionExpireDate			DATE,				-- 方案到期日
 		AppointmentDate				DATE,				-- 約見日期
 		CreditFollower				NVARCHAR(100),		-- 信貸跟進
@@ -358,6 +362,47 @@ BEGIN
 		Title NVARCHAR(50), 
 		NoticeFlowType VARCHAR(20)
 	)
+
+	
+
+	-- added on 04/05/2020
+	CREATE TABLE #sSpecialIOU (
+		wAgentCodeIn	VARCHAR(14),
+		wRefNo			VARCHAR(15),
+		wCompNo			INT,
+		wCageCodeIn		VARCHAR(14),
+		wOutstanding	NUMERIC(18, 4),
+		wOutstandingHKD	NUMERIC(18, 4),
+		wMType			VARCHAR(5),
+		wTranType		VARCHAR(5),
+		wRateType		CHAR(1),
+		wSourceFxRate	NUMERIC(12,6),
+		wIsSettle		CHAR(1),
+		wCurrCode		VARCHAR(3),
+		wSourceCurrCode	VARCHAR(3)
+
+	)
+
+	CREATE TABLE #sAgentOutstandingStore(
+		wAgentCodeIn  VARCHAR(14),
+		OutstandingStore NUMERIC(18, 4)
+	)
+
+
+	CREATE TABLE #tmpCurrRate
+	(
+		wCurrCode VARCHAR(3),
+		wCName NVARCHAR(30),
+		wEName VARCHAR(30),
+		wFxRate DECIMAL(18,6),
+		wFxRateDivide DECIMAL(18,6),
+		wFxRate_Mth DECIMAL(18,6),
+		wFxRateDivide_Mth DECIMAL(18,6),
+		wToCurrCode VARCHAR(3),
+		wCurrCodeAvailable CHAR(1)
+	)
+
+
 
 	----------------------------------------------------------------------------
     -- Exclude LineGrp (HaveCounter = -2, 無counter 但當外線)
@@ -829,6 +874,35 @@ BEGIN
         wFxRate,
         'D' AS wRateType
     FROM RollsMary.dbo.fnGetCurrListByDate('', 'HKD', RollsMary.dbo.fnUTC8Now())
+
+
+	-- added on 05/05/2020
+	INSERT INTO #tmpCurrRate
+	(
+	    wCurrCode,
+	    wCName,
+	    wEName,
+	    wFxRate,
+	    wFxRateDivide,
+	    wFxRate_Mth,
+	    wFxRateDivide_Mth,
+	    wToCurrCode,
+	    wCurrCodeAvailable
+	)
+	SELECT 
+	wCurrCode,
+    wCName,
+    wEName,
+    wFxRate,
+    wFxRateDivide,
+    wFxRate_Mth,
+    wFxRateDivide_Mth,
+    wToCurrCode,
+    wCurrCodeAvailable
+	FROM RollsMary.[dbo].[fnGetCurrList_All]('HKD', '', '', '')
+
+
+
 	 
 	--------------------------------------------------
 	IF (@sTagFilterJson = '')
@@ -1241,6 +1315,64 @@ BEGIN
 	END
 
 
+	------
+	-- added on 05/05/2020
+	INSERT INTO #sSpecialIOU
+	(
+	    wAgentCodeIn,
+	    wRefNo,
+	    wCompNo,
+	    wCageCodeIn,
+	    wOutstanding,
+	    wOutstandingHKD,
+	    wMType,
+	    wTranType,
+	    wRateType,
+	    wSourceFxRate,
+	    wIsSettle,
+	    wCurrCode,
+	    wSourceCurrCode
+	)
+	SELECT
+    iou.wAgentCodeIn,
+    iou.wRefNo,
+    iou.wCompNo,
+    iou.wCageCodeIn,
+    iou.wAmount AS wOutstanding,
+    iou.wAmountHKD AS wOutstandingHKD,
+    iou.wType AS wMType,
+    iou.wTranType,
+    iou.wRateType,
+    iou.wSourceFxRate,
+    CASE WHEN iou.wCheckOutDateTime IS NULL THEN 'N' ELSE 'Y' END AS wIsSettle,
+    iou.wCurrCode,
+    iou.wSourceCurrCode
+	FROM #sFilterAgentList al
+		INNER JOIN RollsMary.dbo.eSpecialIOUTran iou
+		on al.AgentCodeIn = iou.wAgentCodeIn
+		WHERE iou.wStatus = 'O'
+		AND iou.wTranType IN ('CWO','TSO')	
+
+
+   -- added on 05/05/2020
+   INSERT INTO #sAgentOutstandingStore
+   (
+       wAgentCodeIn,
+       OutstandingStore
+   )
+   SELECT
+   iou.wAgentCodeIn,
+   SUM(iou.wOutstanding 
+	* CASE WHEN iou.wRateType = 'D' THEN (1 / curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate)) END
+	* CASE WHEN iou.wIsSettle = 'Y' THEN 1 ELSE 0 END
+	* CASE WHEN iou.wTranType in ('CWO','TSO') THEN 1 ELSE 0 END) AS OutstandingStore
+   FROM #sSpecialIOU iou
+   LEFT JOIN #tmpCurrRate curr
+		ON curr.wToCurrCode = iou.wCurrCode
+   LEFT JOIN #tmpCurrRate currSrc
+		ON currSrc.wToCurrCode = iou.wSourceCurrCode
+   GROUP BY iou.wAgentCodeIn
+
 	----------------------------------------------------------------------------
     -- END filter out agent
     ----------------------------------------------------------------------------
@@ -1499,7 +1631,27 @@ BEGIN
 			MAX(crodi.wLastSettleDate) AS LastRtnDate
 		FROM cteRtnOverDueIOU crodi
 		GROUP BY crodi.wAgentCodeIn
+	),
+	cteLitigate AS ( --出最早果個開始訴訟日期 (個條有結束日期就吾睇) --OP38413
+	SELECT ROW_NUMBER() OVER (PARTITION BY ccl.AgentCodeIn ORDER BY ccl.LitigateStartDate, ccld.RecDate DESC) AS RowNum, 
+	ccl.AgentCodeIn,
+	ccl.RowID, 
+	ccl.LitigateStartDate, 
+	ccl.LitigateEndDate,
+	ccld.RecDate, 
+	ccld.RecRemark 
+	FROM #sFilterAgentList AS fil
+	INNER JOIN dbo.CreditControlLitigate AS ccl
+	ON fil.AgentCodeIn = ccl.AgentCodeIn
+	LEFT JOIN dbo.CreditControlLitigateDtl AS ccld
+	ON ccld.CreditLitigateRID = ccl.RowID
+	AND ccld.RecStatus = 'A'
+	WHERE 
+	 ccl.LitigateEndDate IS NULL
+	 AND ccl.RecStatus = 'A'
+
 	)
+
 	INSERT INTO #RtnTable
 	(
 	    AgentCName,
@@ -1527,6 +1679,7 @@ BEGIN
 		MthInterestAmt,
 		MasterCasinoCreditAmt,
 		TotalCreditAmt,
+		OutstandingStoreAmt, -- added on 05/05/2020
 	    SolutionExpireDate,
 	    AppointmentDate,
 	    CreditFollower,
@@ -1580,6 +1733,9 @@ BEGIN
 		ISNULL(cca.MthInterestAmt, 0) AS MthInterestAmt,
 		ISNULL(cca.MasterCasinoCreditAmt, 0) AS MasterCasinoCreditAmt,
 		ISNULL(cca.TotalCreditAmt, 0) AS TotalCreditAmt,
+		ISNULL(saos.OutstandingStore, 0) AS OutstandingStoreAmt, -- added on 05/05/2020
+		--
+
 		ccs.SolutionExpDate AS SolutionExpireDate,
 		ccc.AppointmentDate,
 		ISNULL(tl.UsrName, '') AS CreditFollower,
@@ -1591,10 +1747,8 @@ BEGIN
 		ISNULL(ccc.Remark,N'') AS Remark,
 		cccd.RecStartDate AS AssetDate,
 		ISNULL(cccd.RecRemark, '') AS AssetRemark, 
-		cccd2.RecStartDate AS LitigateDate, 
-		ISNULL(cccd2.RecRemark, '') AS LitigateRemark, 
-		
-
+		cl.LitigateStartDate AS LitigateDate, 
+		ISNULL(cl.RecRemark, '') AS LitigateRemark, 		
 		CASE WHEN aboss.BossAgentCodeIn IS NOT NULL THEN 'Y' ELSE 'N' END AS HaveBoss,
 		ISNULL(clc.LabelCount, 0) AS LabelCount,
 		a.wAgentNo AS AgentNo,
@@ -1638,12 +1792,16 @@ BEGIN
 		ON cfs.AgentCodeIn = sfal.AgentCodeIn
 	LEFT JOIN  dbo.CreditControlContactDtl cccd
 		ON cccd.ContactRID = ccc.RowID AND cccd.RecType = 'ASSET'
-	LEFT JOIN  dbo.CreditControlContactDtl cccd2
-		ON cccd2.ContactRID = ccc.RowID AND cccd2.RecType = 'LITIGATE'
+	--LEFT JOIN dbo.CreditControlContactDtl cccd2
+	--	ON cccd2.ContactRID = ccc.RowID AND cccd2.RecType = 'LITIGATE'
+	LEFT JOIN cteLitigate cl 
+		ON sfal.AgentCodeIn = cl.AgentCodeIn AND cl.RowNum = 1
 	LEFT JOIN cteLatestCreditControlNotice clccn
 		ON clccn.AgentCodeIn = sfal.AgentCodeIn
 	LEFT JOIN cteLastRtnDate clrd
 		ON clrd.AgentCodeIn = sfal.AgentCodeIn
+	LEFT JOIN #sAgentOutstandingStore AS saos -- added on 05/05/2020
+		ON saos.wAgentCodeIn = sfal.AgentCodeIn
 	WHERE 
 		a.wStatus <> 'T'
 		AND a.wAgentLevel >= 3
@@ -1703,6 +1861,8 @@ BEGIN
 			rtn.MthInterestAmt,
 			rtn.MasterCasinoCreditAmt,
 			rtn.TotalCreditAmt,
+			rtn.OutstandingStoreAmt, -- added on 05/05/2020
+
 			rtn.HaveSolution,
 			rtn.Response,
 			rtn.Solution,
@@ -1766,6 +1926,7 @@ BEGIN
 			cr.MthInterestAmt,
 			cr.MasterCasinoCreditAmt,
 			cr.TotalCreditAmt,
+			cr.OutstandingStoreAmt, -- added on 05/05/2020
 			cr.HaveSolution,
 			cr.Response,
 			cr.Solution,
@@ -1835,6 +1996,7 @@ BEGIN
 		cr.MthInterestAmt,
 		cr.MasterCasinoCreditAmt,
 		cr.TotalCreditAmt,
+		cr.OutstandingStoreAmt, -- added on 05/05/2020
         cr.HaveSolution,
 		cr.Response,
 		cr.Solution,
@@ -1924,7 +2086,17 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sTmpCreditNoticeFlowLvl') IS NOT NULL
 		DROP TABLE #sTmpCreditNoticeFlowLvl		
 
+	-- added on 05/05/2020
+	
 
+	IF OBJECT_ID('tempdb..#sSpecialIOU') IS NOT NULL
+		DROP TABLE #sSpecialIOU
+
+	IF OBJECT_ID('tempdb..#sAgentOutstandingStore') IS NOT NULL
+		DROP TABLE #sAgentOutstandingStore
+	
+	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
+		DROP TABLE #tmpCurrRate
 
 		
 END

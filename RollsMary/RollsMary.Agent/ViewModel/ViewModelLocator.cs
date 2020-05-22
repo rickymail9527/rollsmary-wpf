@@ -48,6 +48,7 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<NewAgentCodeLstViewModel>();
                 SimpleIoc.Default.Register<CustBlackListLstViewModel>();
                 SimpleIoc.Default.Register<CustBlackListDtlViewModel>();
+                SimpleIoc.Default.Register<BlackListImportDtlViewModel>();
 
                 SimpleIoc.Default.Register<Popup.PreviewEnlargedImageViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupByCageItemViewModel>();
@@ -131,6 +132,7 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<NewAgentCodeLstViewModel>();
                 SimpleIoc.Default.Register<CustBlackListLstViewModel>();
                 SimpleIoc.Default.Register<CustBlackListDtlViewModel>();
+                SimpleIoc.Default.Register<BlackListImportDtlViewModel>();
 
                 SimpleIoc.Default.Register<Popup.PreviewEnlargedImageViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupByCageItemViewModel>();
@@ -392,6 +394,12 @@ namespace RollsMary.Agent.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        public static BlackListImportDtlViewModel BlackListImportDtl(string pKey) {
+            string _key = Func.Get_RealKey<BlackListImportDtlViewModel>(pKey);
+            BlackListImportDtlViewModel _vm = ServiceLocator.Current.GetInstance<BlackListImportDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         public static RoveLstViewModel RoveLstViewMain(string pKey) {
             string _key = Func.Get_RealKey<RoveLstViewModel>(pKey);
@@ -629,6 +637,7 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<NewAgentCodeLstViewModel>();
             SimpleIoc.Default.Unregister<CustBlackListLstViewModel>();
             SimpleIoc.Default.Unregister<CustBlackListDtlViewModel>();
+            SimpleIoc.Default.Unregister<BlackListImportDtlViewModel>();
 
             SimpleIoc.Default.Unregister<Popup.PreviewEnlargedImageViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupByCageItemViewModel>();

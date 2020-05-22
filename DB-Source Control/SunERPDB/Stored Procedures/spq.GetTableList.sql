@@ -34,6 +34,7 @@ BEGIN
 		BookDateTime		DATETIME2(7), 留枱時間 from
 		BookDateTimeTo		DATETIME2(7), 留枱時間 To -- null
 		Remark				NVARCHAR(200) -- 備註
+		RoomCName			NVARCHAR(50) -- 賭房
 	)
 	*/
 	DECLARE
@@ -145,6 +146,7 @@ BEGIN
         t.RowID,
 		t.wTableCodeIn AS TableCodeIn,
 		t.wTableCName AS TableCName,
+		t.wRoomCName AS RoomCName,
 		CASE 
 			WHEN ISNULL(ccc.OccupiedCount, 0) <> 0 THEN 'OCC_TABLE'
 			WHEN ISNULL(ccc.CustomerCount, 0) <> 0 THEN 'OCCUPIED'
@@ -216,7 +218,8 @@ BEGIN
 	END AS AgentCodeDisplay,
 	cltt.BookDateTime,
 	cltt.BookDateTimeTo,
-	ISNULL(cltt.Remark, N'') AS Remark
+	ISNULL(cltt.Remark, N'') AS Remark,
+	cttl.RoomCName
 
 	FROM cteTmpTableList cttl
 	LEFT JOIN #sTableFollowList AS ecwlts 

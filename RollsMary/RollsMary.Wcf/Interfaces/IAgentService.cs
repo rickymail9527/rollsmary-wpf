@@ -1286,6 +1286,21 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetBlackList")]
         ResponseModels.SetBaseRp SetBlackList(SetBlackListRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListImport")]
+        GetBlackListImportRp GetBlackListImport(GetBlackListImportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetBlackListImport")]
+        ResponseModels.SetBaseRp SetBlackListImport(SetBlackListImportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListByIDNoInEmployeeBlackList")]
+        GetBlackListByIDNoInEmployeeBlackListRp GetBlackListByIDNoInEmployeeBlackList(GetBlackListByIDNoInEmployeeBlackListRt pRt);
+
         #endregion BlackList
 
         [OperationInspectorBehavior]
