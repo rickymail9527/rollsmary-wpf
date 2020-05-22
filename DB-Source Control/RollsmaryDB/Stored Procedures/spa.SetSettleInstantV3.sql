@@ -32,6 +32,8 @@ CREATE PROCEDURE [spa].[SetSettleInstantV3]
 	@pGUID						VARCHAR(30)
 
 	/*
+		2020-05-14 OP#38420, 永利1 永利2 永利皇宮(61, 18, 70), AA844 / JK844 轉JK840 
+
 		#1	Create Tmp Table
 		#2	Insert Log Data
 		#3	Convert XML to tmp table
@@ -1541,7 +1543,10 @@ BEGIN
 		@curCardType					VARCHAR(20),
 		@sCount							INT,
 		@sShift							VARCHAR(1),
-		@sChipTranDefaultRemark			NVARCHAR(100) = N'佣金存入';
+		@sChipTranDefaultRemark			NVARCHAR(100) = N'佣金存入',
+		@sAgentCodeIn_JK840				VARCHAR(14),
+		@sAgentCodeIn_JK844				VARCHAR(14),
+		@sAgentCodeIn_AA844				VARCHAR(14);
 
 	
 	SET @sLogProcessKey = CAST(newid() AS NVARCHAR(128));
@@ -1760,7 +1765,10 @@ BEGIN
 		@sPointPayAgentCodeIn			VARCHAR(14),
 		@sPointPayCardCName				NVARCHAR(100),
 
-		@sBFExpCust						VARCHAR(14)
+		@sBFExpCust						VARCHAR(14),
+
+		@sCustRid_JK840					BIGINT,
+		@sCustName_JK840				NVARCHAR(100)
 
 
 	INSERT INTO #sCardSet
@@ -1848,30 +1856,38 @@ BEGIN
 		SET @sSecretInstantCodeIn = @sInstCardCodeIn
 		SET @sSecretInstantCardCName = @sInstCardCName
 		SET @sSecretInstantCustRid = @sInstCustRid
-
-
-		-- 改偷食即食卡 (JK840下線, 由AA844變做AA840)
-		--IF (@pLocationGrp = 'viet01')
-		--BEGIN
-		--	/*
-		--		5000013343  AA844
-		--		9000013335	AA840
-		--	*/
-		--	IF (@sSecretInstantCodeIn = '5000013343')
-		--	BEGIN
-		--		SELECT
-		--			@sSecretInstantCodeIn = ma.wAgentCodeIn,
-		--			@sSecretInstantCardCName = ma.wCName
-		--		FROM dbo.mAgent ma
-		--		WHERE ma.RowID = 9000013335
-
-		--		SELECT TOP 1 @sInstCustRid = mc.RowID FROM dbo.mCustomer mc
-		--		WHERE 
-		--			mc.wAgentCodeIn = @sInstCardCodeIn
-		--			AND mc.wType = 'CAPITAL'
-		--	END
-		--END
 	END
+
+	-- OP#38420, Get spec Agent setting (JK840, JK844, AA844)
+	SELECT @sAgentCodeIn_JK840 = ma.wAgentCodeIn 	
+	FROM dbo.mAgent ma
+	WHERE 
+		ma.wType = 'AGENT'
+		AND ma.wAgentCode_Old = 'JK840'
+
+	SELECT @sAgentCodeIn_AA844 = ma.wAgentCodeIn
+	FROM dbo.mAgent ma
+	WHERE 
+		ma.wType = 'AGENT'
+		AND ma.wAgentCode_Old = 'AA844'
+
+	SELECT @sAgentCodeIn_JK844 = ma.wAgentCodeIn
+	FROM dbo.mAgent ma
+	WHERE 
+		ma.wType = 'AGENT'
+		AND ma.wAgentCode_Old = 'JK844'
+
+	SELECT 
+		TOP 1 
+		@sCustRid_JK840 = c.RowID, 
+		@sCustName_JK840 = c.wCustCName 
+	FROM dbo.mCustomer c
+	LEFT join mAgent m WITH (NOLOCK) 
+		ON m.wAgentCodeIn = c.wAgentCodeIn 
+		AND m.wCName = c.wCustCName
+	WHERE 
+		m.wAgentCodeIn = @sAgentCodeIn_JK840
+		AND c.wStatus = 'A'
 
 
 	-- #4 Cancel Instant Transaction
@@ -3132,16 +3148,6 @@ VoidErrorHandle:
 		AND ebpt.wAgentCodeIn = @pAgentCodeIn
 		AND ((@pSettleType = 'I' AND ISNULL(ebptd.wCapitalType,'') IN ('C','CM')) OR @pSettleType = 'MI')
 		AND bps.wSettleCommission > 0
-		AND ttpti.AdmissionID NOT IN (		
-			3151759,
-			3154833,
-			3155926,
-			3155050,
-			3157166,
-			3156983,
-			3153455,
-			3158474
-		)
 
 
 	-- Get Curr Month BPlay
@@ -3241,6 +3247,13 @@ VoidErrorHandle:
         bps.wRefNo,
         bps.wRollTranYearMth
 
+	/*
+		OP#35780
+		(JK840下線, 由AA844變做AA840)
+		5000013343  AA844
+		9000013335	AA840
+		
+	*/
 	INSERT INTO #sInstant_BX_List
 	(
 	    wRefNo,
@@ -3255,8 +3268,21 @@ VoidErrorHandle:
 		ON ebpt.wRefNo = bsl.wRefNo
 	INNER JOIN dbo.eBPlayTranAgent ebpta
 		ON ebpta.wBPlayTranRID = ebpt.RowID
+	INNER JOIN dbo.mCompany mc
+		ON mc.wCompNo = ebpt.wCompNo
 	WHERE
-		ebpta.wAgentCodeIn <> @sSecretInstantCodeIn
+		(
+			(mc.wLocationGrp <> 'viet01' AND ebpta.wAgentCodeIn <> @sSecretInstantCodeIn) 
+			OR 
+			(mc.wLocationGrp = 'viet01' 
+				AND 
+				(
+					(@sSecretInstantCodeIn = '5000013343' AND ebpta.wAgentCodeIn <> '9000013335')
+					OR @sSecretInstantCodeIn <> '5000013343'
+				)
+				AND ebpta.wAgentCodeIn <> @sSecretInstantCodeIn
+			)
+		)
 		AND ebpta.wRatio > 0
 		AND ebpt.wIsSecretPlay = 'Y'
 		
@@ -11246,6 +11272,23 @@ VoidErrorHandle:
 	UPDATE
 		c SET c.wGUID= FORMAT(wGuidDateTime, 'yyyyMMddHHmmssfff') + '_' + CAST(@sCompNoMain AS VARCHAR(2))+'00_INS'
 	FROM #sChipTranFromTo c
+
+	-- OP#38420, 永利1 永利2 永利皇宮(61, 18, 70), AA844 / JK844 轉JK840 
+	IF (@sInstCardCodeIn = @sAgentCodeIn_JK844) OR (@sInstCardCodeIn = @sAgentCodeIn_AA844) BEGIN					
+		UPDATE sctft SET sctft.wAgentCodeIn = @sAgentCodeIn_JK840
+		FROM #sChipTranFromTo sctft
+		WHERE 
+			sctft.wAgentCodeIn = @sInstCardCodeIn
+			AND sctft.wCompNo IN (18, 61, 70)
+
+		UPDATE sctft SET sctft.wDepositor = @sCustName_JK840, sctft.wCustomerRid = @sCustRid_JK840
+		FROM #sChipTranFromTo sctft
+		INNER JOIN dbo.mAgent ma
+			ON ma.wAgentCodeIn = sctft.wAgentCodeIn
+		WHERE 
+			sctft.wAgentCodeIn = @sAgentCodeIn_JK840
+			AND sctft.wCompNo IN (18, 61, 70)
+	END
 	
 	-- 負數既數, From To 對調
 	;WITH cteExchangeFromTo AS (
@@ -12327,6 +12370,23 @@ VoidErrorHandle:
 				--UPDATE
 				--	r SET r.wGUID = dbo.fnGetGuid(@sCompNoMain,'INS')
 				--FROM #sRollTranDtl r
+
+				-- OP#38420, 永利1 永利2 永利皇宮(61, 18, 70), AA844 (5000013343) / JK844 (9500026451) 轉JK840 (9500026263)				
+				IF (@sInstCardCodeIn = @sAgentCodeIn_AA844) OR (@sInstCardCodeIn = @sAgentCodeIn_JK844) BEGIN					
+					UPDATE srtd SET srtd.wAgentCodeIn = @sAgentCodeIn_JK840
+					FROM #sRollTranDtl srtd
+					WHERE 
+						srtd.wAgentCodeIn = @sInstCardCodeIn
+						AND srtd.wCompNo IN (18, 61, 70)
+
+					UPDATE srtd SET srtd.wCName = ma.wCName, srtd.wLineGrp = ma.wLineGrp
+					FROM #sRollTranDtl srtd
+					INNER JOIN dbo.mAgent ma
+						ON ma.wAgentCodeIn = srtd.wAgentCodeIn
+					WHERE 
+						srtd.wAgentCodeIn = @sAgentCodeIn_JK840
+						AND srtd.wCompNo IN (18, 61, 70)
+				END
 
 				-- Get Shift List
 				INSERT INTO #sShiftList

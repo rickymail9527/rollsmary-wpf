@@ -11,7 +11,7 @@ CREATE PROCEDURE [spq].[GetCreditControlContact_ByAgentCodeIn]
 (
 	@pAgentCodeIn			VARCHAR(14)
 	/*
-	EXEC [spq].[GetCreditControlContact_ByAgentCodeIn] '1000010332'
+	EXEC [spq].[GetCreditControlContact_ByAgentCodeIn] '1000010182'
 	EXEC [spq].[GetCreditControlContact_ByAgentCodeIn] '1000048722'
 	*/
 )
@@ -45,7 +45,7 @@ BEGIN
 		ResponseStatus varchar(30), --接聽狀態
 		LitigateDate	DATE, --訴訟日期
 		AssetDate		DATE, --資產日期
-		LitigateRemark  nvarchar(2000), --訴訟情況
+		LitigateRemark  nvarchar(3000), --訴訟情況
 		AssetRemark		nvarchar(2000), --資產情況
 		LabelTitle		nvarchar(200),--標籤
 		SolutionRID		BIGINT, 
@@ -123,6 +123,40 @@ BEGIN
 		ON cccc.RowID = cccr.ContactRID
 		WHERE cccr.RecStatus = 'A'
 		GROUP BY cccr.ContactRID
+	)	
+	, cteCreditLitigateDtl AS (
+		SELECT ROW_NUMBER() OVER ( PARTITION BY ccld.CreditLitigateRID 
+							   ORDER BY ccld.CrtTimestamp desc, ccld.RecDate  DESC ) AS RowNum ,
+		ccl.RowID, ccld.RecDate, ccld.RecRemark , ccl.CaseRefNo, ccl.LitigateStartDate, ccl.AgentCodeIn
+		FROM dbo.CreditControlLitigate AS ccl	
+		LEFT JOIN dbo.CreditControlLitigateDtl AS ccld
+		ON ccl.RowID = ccld.CreditLitigateRID
+		AND ccld.RecStatus = 'A'	
+		WHERE  ccl.AgentCodeIn = @sAgentCodeIn
+		AND ccl.RecStatus = 'A'		
+	)
+	, cteLitigateRemark AS (
+		SELECT ccld.CaseRefNo + ' (' +CAST(ccld.LitigateStartDate AS VARCHAR(10)) + ') ' + CASE WHEN ccld.RecDate IS NULL THEN '' ELSE N'更新日期:' + CAST(ccld.RecDate AS VARCHAR(10)) END + CASE WHEN ccld.RecRemark IS NULL THEN '' ELSE  N' 內容:' + ccld.RecRemark END AS LitigateRemark , 
+		AgentCodeIn
+		FROM cteCreditLitigateDtl ccld
+		WHERE ccld.RowNum = 1
+	)
+	,cteStringAggLitigateRemark AS (
+		SELECT STRING_AGG(clr.LitigateRemark, '\n') AS LitigateRemark,
+		clr.AgentCodeIn
+		FROM cteLitigateRemark clr
+		GROUP BY clr.AgentCodeIn
+	),
+	cteLitigate AS ( --出最早果個開始訴訟日期 (個條有結束日期就吾睇) --OP38413
+	SELECT TOP 1
+	ccl.AgentCodeIn,
+	ccl.LitigateStartDate
+	FROM dbo.CreditControlLitigate AS ccl
+	WHERE 
+	 ccl.AgentCodeIn = @sAgentCodeIn
+	 AND ccl.LitigateEndDate IS NULL
+	 AND ccl.RecStatus = 'A'
+	 ORDER BY ccl.LitigateStartDate
 	)
 
 	SELECT		 eccc.RowID ,
@@ -144,9 +178,9 @@ BEGIN
                  eccc.AppointmentDate , --約見日期
                  eccc.SolutionExpDate , --方案到期日 
                  eccc.ResponseStatus , --接聽狀態
-				 cccd.RecStartDate AS LitigateDate, --訴訟日期
+				 cl.LitigateStartDate AS LitigateDate, --訴訟日期
 				 cccd2.RecStartDate AS AssetDate, --資產日期
-				 ISNULL(cccd.RecRemark, '') AS LitigateRemark, --訴訟情況
+				 ISNULL(csalr.LitigateRemark, '') AS LitigateRemark, --訴訟情況
 				 ISNULL(cccd2.RecRemark, '') AS AssetRemark, --資產情況
 				 ISNULL(ecccl.LabelCode, '') AS LabelTitle, --標籤
 				 eccc.SolutionRID,
@@ -165,9 +199,10 @@ BEGIN
 	FROM cteCreditControlContact eccc
 	Left JOIN cteContactReocrdCount ccrc ON ccrc.ContactRID = eccc.RowID 
 	LEFT JOIN cteCreditControlNotice AS cccn ON cccn.AgentCodeIn = eccc.AgentCodeIn
-	LEFT JOIN  dbo.CreditControlContactDtl cccd ON cccd.ContactRID = eccc.RowID AND cccd.RecType = 'LITIGATE'
 	LEFT JOIN  dbo.CreditControlContactDtl cccd2 ON cccd2.ContactRID = eccc.RowID AND cccd2.RecType = 'ASSET'
 	LEFT JOIN cteCreditControlContactLabelCode ecccl ON ecccl.ContactRID = eccc.RowID
+	LEFT JOIN cteStringAggLitigateRemark csalr ON csalr.AgentCodeIn = eccc.AgentCodeIn
+	LEFT JOIN cteLitigate cl ON cl.AgentCodeIn = eccc.AgentCodeIn
 	
 END
 

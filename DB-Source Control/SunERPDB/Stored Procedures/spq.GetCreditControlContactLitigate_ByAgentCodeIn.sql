@@ -13,11 +13,9 @@ CREATE PROCEDURE [spq].[GetCreditControlContactLitigate_ByAgentCodeIn]
 
 	Example Execution:
 	******************
-		exec [spq].[GetCreditControlContactLitigate_ByAgentCodeIn] '2500030538', 1, 20
+		exec [spq].[GetCreditControlContactLitigate_ByAgentCodeIn] '2500030538'
 	*/
-    @pAgentCodeIn			VARCHAR(14), -- necessary
-	@pPageNum				INT,
-    @pPageSize				INT
+    @pAgentCodeIn			VARCHAR(14) -- necessary
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -26,84 +24,53 @@ BEGIN
 	DECLARE @sResult TABLE
 	(
 		RowID				BIGINT,
-		ContactRID			BIGINT,
-		AgentCodeIn			VARCHAR(14),
-		RecDate				Date, -- 日期
-		IOUOutstandingTTL	NUMERIC(18, 4)	-- 總簽金額
-		IOUOverdue			NUMERIC(18, 4), -- 過期金額
-		DayPassed			INT ,-- 天數 
-		Penalty				NUMERIC(18, 4), -- 利息
-		RecRemark			NVARCAHR(2000), -- 情況
-		UpdBy				BIGINT,
-		UpdByCName			NVARCAHR(30), -- 經手人
-		RecStartDate		Date -- 資產處置日期,
-		RecordCount			INT
+		LitigateStartDate	datetime2(7),
+		CaseRefNo			varchar(50),
+		CaseLocation		nvarchar(200),
+		LoanCertCurrCode	varchar(3),
+		LoanCertAmt			NUMERIC(18,4),	
+		LastUpDate			DATE,
+		RecRemark			nvarchar(2000)
 	)
 	*/
-	DECLARE @sAgentCodeIn VARCHAR(14) = @pAgentCodeIn,
-			@sPageSize int = CASE WHEN ISNULL(@pPageSize, 0) <= 0 THEN 10 ELSE @pPageSize END,
-			@sPageNum INT = CASE WHEN ISNULL(@pPageNum , 0) <= 0 THEN 1 ELSE @pPageNum END;
 
-	;WITH cteCreditControlContactLitigate AS (
-	SELECT ROW_NUMBER() OVER ( PARTITION BY cccd.RecDate ,
-											cccd.RecStartDate
-							   ORDER BY cccd.UpdDT DESC ) AS RowNum ,
-		   cccd.RowID,
-		   cccd.ContactRID, 
-		   ccc.AgentCodeIn,
-		   cccd.RecDate,
-		   (ccc.IOUOutstanding + ccc.IOUOutstandingF + ccc.IOUOutstandingY) AS IOUOutstandingTTL,
-		   ccc.IOUOverdue,
-		   ccc.DayPassed, 	
-		   ccc.Penalty,
-		   cccd.RecRemark,
-		   cccd.UpdBy,
-		   cccd.RecStartDate
-	FROM   dbo.CreditControlContact ccc
-		   INNER JOIN dbo.CreditControlContactDtl cccd ON ccc.RowID = cccd.ContactRID
-	WHERE  ccc.AgentCodeIn = @sAgentCodeIn
-		   AND cccd.RecType = 'LITIGATE'
-	),
-	 cteResult AS (
-		SELECT
-		cccl.RowID,
-		cccl.ContactRID, 
-		cccl.AgentCodeIn,
-		cccl.RecDate,
-		cccl.IOUOutstandingTTL,
-		cccl.IOUOverdue,
-		cccl.DayPassed, 	
-		cccl.Penalty,
-		cccl.RecRemark,
-		cccl.UpdBy,
-		ISNULL(mu.wCName, N'') AS UpdByCName,
-		cccl.RecStartDate
-		FROM cteCreditControlContactLitigate cccl
-		LEFT JOIN
-    		RollsMary.dbo.mUsr mu ON cccl.UpdBy = mu.RowID
-		WHERE cccl.RowNum = 1
+	DECLARE @sAgentCodeIn VARCHAR(14) = @pAgentCodeIn
+
+
+	 ;WITH cteResult AS (
+	 SELECT
+		   ccl.RowID,			
+		   ccl.LitigateStartDate,
+		   ccl.CaseRefNo,			
+		   ccl.CaseLocation	,	
+		   ccl.LoanCertCurrCode	,
+		   ccl.LoanCertAmt		
+	FROM   dbo.CreditControlLitigate AS ccl		   
+	WHERE  ccl.AgentCodeIn = @sAgentCodeIn
+	AND ccl.RecStatus = 'A'
 		
-	), tCount AS (
-		SELECT COUNT(*) AS RecordCount FROM cteResult
+	)
+	, cteDtl AS (
+		SELECT ROW_NUMBER() OVER ( PARTITION BY ccld.CreditLitigateRID 
+							   ORDER BY ccld.RecDate  DESC , ccld.CrtTimestamp DESC  ) AS RowNum ,
+		ccld.CreditLitigateRID, ccld.RecDate, ccld.RecRemark FROM dbo.CreditControlLitigateDtl AS ccld
+		INNER JOIN cteResult cr
+		ON cr.RowID = ccld.CreditLitigateRID
+		WHERE ccld.RecStatus = 'A'
+	
 	)
 
-	SELECT
-	ctr.RowID,
-	ctr.ContactRID, 
-	ctr.AgentCodeIn,
-	ctr.RecDate,
-	ctr.IOUOutstandingTTL,
-	ctr.IOUOverdue,
-	ctr.DayPassed, 
-	ctr.Penalty,
-	ctr.RecRemark,
-	ctr.UpdBy,
-	ctr.UpdByCName,
-	ctr.RecStartDate,
-	cnt.RecordCount
-	FROM cteResult ctr, tCount cnt
-	ORDER BY ctr.RecDate desc
-	OFFSET @sPageSize * ( @sPageNum - 1 ) ROWS
-	FETCH NEXT @sPageSize ROWS ONLY;
+	SELECT ctr.RowID,
+           ctr.LitigateStartDate,
+           ctr.CaseRefNo,
+           ctr.CaseLocation,
+           ctr.LoanCertCurrCode,
+           ctr.LoanCertAmt	,
+		   cdl.RecDate AS LastUpDate,
+		   ISNULL(cdl.RecRemark, '') AS RecRemark
+	FROM cteResult ctr
+	LEFT JOIN  cteDtl cdl
+	ON ctr.RowID = cdl.CreditLitigateRID AND cdl.RowNum = 1
+
 END
 GO
