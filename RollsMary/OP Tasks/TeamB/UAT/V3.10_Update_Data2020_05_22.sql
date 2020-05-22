@@ -15,8 +15,8 @@ END
 
 
 
-IF NOT EXISTS(SELECT 1 FROM rollsmary.dbomFunction WHERE wFunctionCd = 'POPUPAGENTACCTYPEIMPORTPREVIEW') BEGIN
-	INSERT INTO rollsmary.dbomFunction(wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock,wDesc)
+IF NOT EXISTS(SELECT 1 FROM rollsmary.dbo.mFunction WHERE wFunctionCd = 'POPUPAGENTACCTYPEIMPORTPREVIEW') BEGIN
+	INSERT INTO rollsmary.dbo.mFunction(wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock,wDesc)
 	SELECT 'POPUPAGENTACCTYPEIMPORTPREVIEW','POPUPAGENTACCOUNTTYPEDTL','RollsMary.Agent.View.Popup.PopUpAgentAccTypeImportPreviewView','UPDATE','A','RollsMary.Agent.dll',1,'Y','N','N','N','N','Y','N',N''
 END
 
