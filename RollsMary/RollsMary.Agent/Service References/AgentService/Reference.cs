@@ -22446,7 +22446,7 @@ namespace RollsMary.Agent.AgentService {
         private string LevelDate_New_YearMthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime LevelDate_OrgField;
+        private System.Nullable<System.DateTime> LevelDate_OrgField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MemberDate_Extend_TypeField;
@@ -22455,7 +22455,7 @@ namespace RollsMary.Agent.AgentService {
         private string MemberDate_New_YearMthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime MemberDate_OrgField;
+        private System.Nullable<System.DateTime> MemberDate_OrgField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RemarkField;
@@ -22539,7 +22539,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime LevelDate_Org {
+        public System.Nullable<System.DateTime> LevelDate_Org {
             get {
                 return this.LevelDate_OrgField;
             }
@@ -22578,7 +22578,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime MemberDate_Org {
+        public System.Nullable<System.DateTime> MemberDate_Org {
             get {
                 return this.MemberDate_OrgField;
             }
