@@ -1211,12 +1211,13 @@ BEGIN
 			'' AS ContacType, -- added on 30/01/2020
 			1 - CASE WHEN sarl.IsHighlyValued = 'Y' THEN 1 ELSE 0 END
 		FROM cteRollTran sarl
-		LEFT JOIN #sPitTranList sptl
-			ON sptl.AgentCodeIn = sarl.AgentCodeIn			
-			AND sptl.RollTranNo = sarl.RollTranNo
-			AND sptl.RollTranSection = sarl.RolltranSection
+		LEFT JOIN dbo.PitTran pt
+			ON pt.AgentCodeIn = sarl.AgentCodeIn			
+			AND pt.RollTranNo = sarl.RollTranNo
+			AND pt.RollTranSection = sarl.RolltranSection
+			AND pt.RecStatus IN ('A', 'T')
 		WHERE 
-			sptl.PitTranRID IS NULL
+			pt.RowID IS NULL
 	END
 
 	-- 轉碼卡離場, 有開過場面數就唔出
