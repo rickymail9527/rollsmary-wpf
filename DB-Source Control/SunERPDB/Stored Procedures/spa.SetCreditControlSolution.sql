@@ -57,6 +57,12 @@ BEGIN
 		OverdueAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealRtnAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealPenaltyRtnAmt	NUMERIC(18, 4), -- added on 18/03/2020
+		-- OP# 38519  分期方案管理
+		ReturnType			VARCHAR(15), -- added on 15/05/2020
+		TotalRtnAmt			NUMERIC(18,4),  -- added on 15/05/2020
+		CurrPeriod			INT, -- added on 15/05/2020
+		TotalPeriod			INT, -- added on 15/05/2020
+		--
 		RecStatus			CHAR(1),
 		UpdBy				BIGINT,
 	    UpdDT				DATETIME2(7),
@@ -107,6 +113,10 @@ BEGIN
 		OverdueAmt, -- added on 18/03/2020
 		RealRtnAmt,  -- added on 18/03/2020
 		RealPenaltyRtnAmt,  -- added on 18/03/2020
+		ReturnType, -- added on 15/05/2020
+		TotalRtnAmt,  -- added on 15/05/2020
+		CurrPeriod, -- added on 15/05/2020
+		TotalPeriod, -- added on 15/05/2020
 		RecStatus, 
 		UpdBy,
 		UpdDT,
@@ -129,6 +139,10 @@ BEGIN
 		OverdueAmt, -- added on 18/03/2020
 		RealRtnAmt,  -- added on 18/03/2020
 		RealPenaltyRtnAmt,  -- added on 18/03/2020
+		ReturnType, -- added on 15/05/2020
+		TotalRtnAmt,  -- added on 15/05/2020
+		CurrPeriod, -- added on 15/05/2020
+		TotalPeriod, -- added on 15/05/2020
 		RecStatus,
 		UpdBy,
 		UpdDT,
@@ -150,6 +164,11 @@ BEGIN
 		OverdueAmt			NUMERIC(18,4)	'$.OverdueAmt',
 		RealRtnAmt			NUMERIC(18,4)	'$.RealRtnAmt',
 		RealPenaltyRtnAmt	NUMERIC(18,4)	'$.RealPenaltyRtnAmt',
+		ReturnType			VARCHAR(15)		'$.ReturnType', -- added on 15/05/2020
+		TotalRtnAmt			NUMERIC(18,4)	'$.TotalRtnAmt',  -- added on 15/05/2020
+		CurrPeriod			INT				'$.CurrPeriod', -- added on 15/05/2020
+		TotalPeriod			INT				'$.TotalPeriod', -- added on 15/05/2020
+
 		RecStatus			CHAR(1)			'$.RecStatus',
 		UpdBy				BIGINT			'$.UpdBy',
 		UpdDt				DATETIME2(7)	'$.UpdDt',
@@ -194,6 +213,10 @@ BEGIN
 						OverdueAmt, -- added on 18/03/2020
 						RealRtnAmt,  -- added on 18/03/2020
 						RealPenaltyRtnAmt,
+						ReturnType, -- added on 15/05/2020
+						TotalRtnAmt,  -- added on 15/05/2020
+						CurrPeriod, -- added on 15/05/2020
+						TotalPeriod, -- added on 15/05/2020
 						RecStatus,
 						UpdBy,
 						UpdDT
@@ -215,6 +238,10 @@ BEGIN
 						OverdueAmt, -- added on 18/03/2020
 						RealRtnAmt,  -- added on 18/03/2020
 						RealPenaltyRtnAmt,
+						ReturnType, -- added on 15/05/2020
+						TotalRtnAmt,  -- added on 15/05/2020
+						CurrPeriod, -- added on 15/05/2020
+						TotalPeriod, -- added on 15/05/2020
 						RecStatus,
 						UpdBy,
 						@sUpdDt AS UpdDT
@@ -243,6 +270,10 @@ BEGIN
 						OverdueAmt = tmp.OverdueAmt, -- added on 18/03/2020
 						RealRtnAmt = tmp.RealRtnAmt,  -- added on 18/03/2020
 						RealPenaltyRtnAmt = tmp.RealPenaltyRtnAmt,
+						ReturnType = tmp.ReturnType, -- added on 15/05/2020
+						TotalRtnAmt = tmp.TotalRtnAmt,  -- added on 15/05/2020
+						CurrPeriod = tmp.CurrPeriod, -- added on 15/05/2020
+						TotalPeriod = tmp.TotalPeriod, -- added on 15/05/2020
 					    RecStatus = tmp.RecStatus,
 						UpdBy = tmp.UpdBy,
 						UpdDt = @sUpdDt

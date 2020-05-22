@@ -24,14 +24,14 @@ CREATE PROCEDURE [spq].[GetCreditControlContactPastResponse]
 AS
 BEGIN
     SET NOCOUNT ON;
-	/*
-	DECLARE @sResult TABLE
-	(
-		RowNum			INT,
-		ResponseDate	DATE, -- 日期
-		Response		NVARCHAR(1000) -- 回應內容
-	)
-	*/
+
+	--DECLARE @sResult TABLE
+	--(
+	--	RowNum			BIGINT,
+	--	ResponseDate	DATE, -- 日期
+	--	Response		NVARCHAR(1000) -- 回應內容
+	--)
+	--SELECT * FROM @sResult; RETURN
 
 	DECLARE 
 	@slatestContactDate DATE,

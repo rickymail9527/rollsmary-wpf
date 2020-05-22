@@ -4414,6 +4414,56 @@ namespace RollsMary.Wcf.Services {
             Util.UpdateSetBaseRpReturn(_rtn);
             return _rtn;
         }
+
+        public GetBlackListImportRp GetBlackListImport(GetBlackListImportRt pRt) {
+            GetBlackListImportRp _rp = new GetBlackListImportRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetBlackListImport(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public SetBaseRp SetBlackListImport(SetBlackListImportRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            ResponseModels.SetBaseRp _rtn = new ResponseModels.SetBaseRp();
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rtn.ReturnRowID = _info.SetBlackListImport(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.ReturnRowID = -1;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            Util.UpdateSetBaseRpReturn(_rtn);
+            return _rtn;
+        }
+
+        public GetBlackListByIDNoInEmployeeBlackListRp GetBlackListByIDNoInEmployeeBlackList(GetBlackListByIDNoInEmployeeBlackListRt pRt) {
+            GetBlackListByIDNoInEmployeeBlackListRp _rp = new GetBlackListByIDNoInEmployeeBlackListRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetBlackListByIDNoInEmployeeBlackList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
         #endregion
 
         public GetAgentTypeLabelEliteRp GetAgentTypeLabelElite(GetAgentTypeLabelEliteRt pRt) {

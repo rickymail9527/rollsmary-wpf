@@ -104,6 +104,7 @@
         public const string GROUPMARKERSET = "GROUPMARKERSET";
         public const string BLACKLISTLST = "BLACKLISTLST";
         public const string BLACKLISTDTL = "BLACKLISTDTL";
+        public const string BLACKLISTIMPORTDTL = "BLACKLISTIMPORTDTL";
         //public const string AGENTROVEDTL = "AGENTROVEDTL";
         //public const string AGENTROVELST = "AGENTROVELST";
         //public const string AGENTROVETRANLST = "AGENTROVETRANLST";
