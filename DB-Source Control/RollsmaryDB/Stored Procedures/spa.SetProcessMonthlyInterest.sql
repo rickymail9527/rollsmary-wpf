@@ -1073,7 +1073,7 @@ BEGIN
 						,wFxRate = 1
 						,wFxRateToHKD = (SELECT TOP 1 wFxRate FROM #tmpCurrRate WHERE wCurrCode = mi.wCurrCode AND wToCurrCode = 'HKD')
 
-						,wRemark = wRemark 
+						,wRemark = ''--wRemark 
 						,wSysRemark = wRemark 
 
 						FROM @tMonthlyInterest mi
@@ -1097,7 +1097,7 @@ BEGIN
 						,wFxRate = 1
 						,wFxRateToHKD = (SELECT TOP 1 wFxRate FROM #tmpCurrRate WHERE wCurrCode = mi.wCurrCode AND wToCurrCode = 'HKD')
 
-						,wRemark = wRemark 
+						,wRemark = ''--wRemark 
 						,wSysRemark = wRemark 
 
 						FROM @tMonthlyInterest mi
@@ -1169,7 +1169,8 @@ BEGIN
 						,0 AS wNNChip_ToNew
 						,'WIN' AS wStoreType
 						,'B' AS wType
-						,mi.wRemark AS wRemark
+						--,mi.wRemark AS wRemark
+						,'' AS wRemark
 						,'O' AS wStatus
 						,NULL AS wLastSettleDate
 						,0 AS wTotSetAmt_Cash
