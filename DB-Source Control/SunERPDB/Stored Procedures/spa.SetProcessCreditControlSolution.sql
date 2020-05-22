@@ -397,10 +397,10 @@ BEGIN
 				OR
 				vdsccs.CurrPeriod <= 0 
 				OR
-				vdsccs.TotalPeriod <= 1 )
+				vdsccs.TotalPeriod <= 0 )
 			) > 0 BEGIN
 				SET @pErrCode = 13;
-				SET @pErrMsg = N'方案回款模式為分期時, 總回款金額 需大於0 , 回款總期數需大於1 及 回款現期數需大於0';		
+				SET @pErrMsg = N'方案回款模式為分期時, 總回款金額 需大於0 , 回款總期數需大於0 及 回款現期數需大於0';		
 				RAISERROR(@pErrMsg, 11, 1);
 			END
 
