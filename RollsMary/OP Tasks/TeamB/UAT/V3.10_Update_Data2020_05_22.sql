@@ -1,0 +1,24 @@
+
+IF NOT EXISTS(SELECT * FROM SUNERP.dbo.LookUpItem AS lui WHERE lui.RecType IN('ACCTYPE_SPEC_APPROVAL_TYPE','ACCTYPE_SPEC_APPROVAL_DN_TYPE'))
+BEGIN
+	INSERT INTO SUNERP.dbo.LookUpItem(RecType, RecCode, SeqNo, Title, RecDesc, RecStatus, UpdBy, UpdDT, UserLineGrp, ParentCode, CanEdit, CanSelect)
+		VALUES
+		('ACCTYPE_SPEC_APPROVAL_TYPE', 'INTERNAL_CONDITION', 1, N'內部條件', N'INTERNAL_CONDITION  內部條件', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
+		('ACCTYPE_SPEC_APPROVAL_TYPE', 'HUAGE_APPROVA', 2, N'華哥特批', N'HUAGE_APPROVA 華哥特批  ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
+		('ACCTYPE_SPEC_APPROVAL_TYPE', 'SYS_FIX', 3, N'系統修復', N'SYS_FIX系統修復 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
+		( 'ACCTYPE_SPEC_APPROVAL_TYPE', 'TRY_LEVEL', 4, N'体驗層級', N'TRY_LEVE体驗層級 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
+		('ACCTYPE_SPEC_APPROVAL_DN_TYPE', 'DN_SYS_FIX', 1, N'系統修服', N'DN_SYS_FIX 系統修服 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
+		( 'ACCTYPE_SPEC_APPROVAL_DN_TYPE', 'DN_INTERNAL_REQ', 2, N'內部要求', N'DN_INTERNAL_REQ 內部要求 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' )
+END
+
+
+
+
+
+IF NOT EXISTS(SELECT 1 FROM rollsmary.dbo.mFunction WHERE wFunctionCd = 'POPUPAGENTACCTYPEIMPORTPREVIEW') BEGIN
+	INSERT INTO rollsmary.dbo.mFunction(wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock,wDesc)
+	SELECT 'POPUPAGENTACCTYPEIMPORTPREVIEW','POPUPAGENTACCOUNTTYPEDTL','RollsMary.Agent.View.Popup.PopUpAgentAccTypeImportPreviewView','UPDATE','A','RollsMary.Agent.dll',1,'Y','N','N','N','N','Y','N',N''
+END
+
+
+
