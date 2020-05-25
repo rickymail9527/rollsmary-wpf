@@ -14,9 +14,9 @@ CREATE TABLE [dbo].[eFerryUsedAllotment]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eFerryUsedAllotment] ADD CONSTRAINT [PK_eFerryUsedAllotment] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eFerryUsedAllotment] ADD CONSTRAINT [PK_eFerryUsedAllotment] PRIMARY KEY CLUSTERED  ([RowID])
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'LookUp Table, (refer to FERRY_CLASS)', 'SCHEMA', N'dbo', 'TABLE', N'eFerryUsedAllotment', 'COLUMN', N'wClassCd'
 GO

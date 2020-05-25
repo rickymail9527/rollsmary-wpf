@@ -94,6 +94,7 @@ BEGIN
     FROM @pXML.nodes('/DataSet/Record') AS T(tmp)
     WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
 	
+
     BEGIN TRY
         -- Try to make the transaction scope as small as possible to reduce locking
 
@@ -176,7 +177,7 @@ BEGIN
                 UPDATE pn	
                 SET pn.PokerTranRID=tmp.PokerTranRID,
 					pn.EffectDT=tmp.EffectDT,
-					pn.ExpireDT=tmp.EffectDT,
+					pn.ExpireDT=tmp.ExpireDT,
 					pn.PrivacyView=tmp.PrivacyView,
 					pn.PrivacyViewData=tmp.PrivacyViewData,
 					pn.NewsDT=tmp.NewsDT,
@@ -213,13 +214,6 @@ BEGIN
         END;
 
         -- Return RowID affected
-    /*   SELECT
-           	RowID = RowID
-		--	AgentCodeIn = AgentCodeIn,
-		--	RecordState =RecordState
-             FROM
-             	@vDataSet_SetPokerAgentRoll*/
-
 		SELECT @pRowID = RowID FROM @vDataSet_SetPokerNews
 				
         IF @sBeginTranCount = 0

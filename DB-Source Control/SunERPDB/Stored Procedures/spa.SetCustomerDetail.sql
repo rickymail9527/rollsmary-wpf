@@ -15,10 +15,13 @@ AS
         SET NOCOUNT ON;
         DECLARE 
             @sBeginTranCount	INT = 0 ,
+			@sEnablePitLog CHAR(1) = 'N',
 			@sXML_Customer		XML,
 			@sXML_CustMemberClub		XML,
 			@sXML_CustID		XML,
 			@sXML_PitTranCust   XML,
+			@sOrgXMLStr NVARCHAR(MAX),
+			@sLogXMLStr NVARCHAR(MAX),
 			@sUpdDT DATETIME2(7) = dbo.fnUTC8Now();
 
 DECLARE @vDataSet_SetCustomerDetail TABLE
@@ -92,8 +95,88 @@ CREATE TABLE #sPitTranCust(
 		CustRemark			NVARCHAR(500),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
+		IsCust				VARCHAR(1),
 		RecordState			VARCHAR(1)
 );
+
+DECLARE @sOrgPitTranLog AS TABLE (
+		RowID  BIGINT,
+		PitTranRID  BIGINT,
+		CompNo  INT,
+		CageCodeIn  varchar(14),
+		AgentCodeIn  varchar(14),
+		UUID  varchar(30),
+		PitAuthType  varchar(10),
+		AgentType  varchar(15),
+		TableRID  BIGINT,
+		SeatType  varchar(5),
+		SeatID   INT,
+		SeatStatus CHAR(1),
+		CapitalRemark   nvarchar(1000),
+		LeaveRemark   nvarchar(400),
+		CurrCode   varchar(3),
+		WinLoss   numeric(18, 4),
+		RollingAmt   numeric(18, 4),
+		TableAmt   numeric(18, 4),
+		TmpTableAmt   numeric(18, 4),
+		TableUpAmt   numeric(18, 4),
+		AuthName   nvarchar(50),
+		CustName   nvarchar(50),
+		FromFollowBy BIGINT,
+		ToFollowBy BIGINT,
+		OperateType   varchar(5),
+		Remark		NVARCHAR(500),
+		SMSRemark		NVARCHAR(500),
+		FollowBy   BIGINT,
+		UpdBy   BIGINT,
+		UpdDT   datetime2(7),
+		StartDT   datetime2(7),
+		EndDT   datetime2(7),
+		PitStatus CHAR(1),
+		CustNickName NVARCHAR(50), -- added on 10/02/2020	
+		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
+		ChangeSeatType CHAR(1) -- added on 18/02/2020
+)
+
+DECLARE @sNewPitTranLog AS TABLE (
+		RowID  BIGINT,
+		PitTranRID  BIGINT,
+		CompNo  INT,
+		CageCodeIn  varchar(14),
+		AgentCodeIn  varchar(14),
+		UUID  varchar(30),
+		PitAuthType  varchar(10),
+		AgentType  varchar(15),
+		TableRID  BIGINT,
+		SeatType  varchar(5),
+		SeatID   INT,
+		SeatStatus CHAR(1),
+		CapitalRemark   nvarchar(1000),
+		LeaveRemark   nvarchar(400),
+		CurrCode   varchar(3),
+		WinLoss   numeric(18, 4),
+		RollingAmt   numeric(18, 4),
+		TableAmt   numeric(18, 4),
+		TmpTableAmt   numeric(18, 4),
+		TableUpAmt   numeric(18, 4),
+		AuthName   nvarchar(50),
+		CustName   nvarchar(50),
+		FromFollowBy BIGINT,
+		ToFollowBy BIGINT,
+		OperateType   varchar(5),
+		Remark		NVARCHAR(500),
+		SMSRemark		NVARCHAR(500),
+		FollowBy   BIGINT,
+		UpdBy   BIGINT,
+		UpdDT   datetime2(7),
+		StartDT   datetime2(7),
+		EndDT   datetime2(7),
+		PitStatus CHAR(1),
+		CustNickName NVARCHAR(50), -- added on 10/02/2020	
+		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
+		ChangeSeatType CHAR(1) -- added on 18/02/2020			
+)
+
 
 
 	INSERT INTO @vDataSet_SetCustomerDetail
@@ -126,12 +209,9 @@ CREATE TABLE #sPitTranCust(
 
 	DECLARE @sPitTranRID  BIGINT,
 			@sCustomerRID BIGINT;
-			--@sCustRemark NVARCHAR(500),
-			--@sUpdBy BIGINT;
+			
 	SELECT  @sPitTranRID	= PitTranRID,
 			@sCustomerRID = CustomerRID
-			--@sCustRemark = CustRemark,
-			--@sUpdBy = UpdBy
 	FROM @vDataSet_SetCustomerDetail
 
 	-- check if @sCustomerRID is 0, 0 means WALKIN
@@ -241,6 +321,7 @@ CREATE TABLE #sPitTranCust(
 		    CustRemark,
 		    UpdBy,
 		    UpdDT,
+		    IsCust,
 		    RecordState
 		)
 		SELECT
@@ -253,6 +334,7 @@ CREATE TABLE #sPitTranCust(
 			vdscd.CustRemark,
 			vdscd.UpdBy,
 			@sUpdDT AS UpdDT,
+			ptc.IsCust,
 			'U' AS RecordState
 		FROM dbo.PitTranCust ptc
 		INNER JOIN @vDataSet_SetCustomerDetail vdscd 
@@ -272,6 +354,53 @@ CREATE TABLE #sPitTranCust(
 		BEGIN
 			BEGIN TRAN;
 		END;
+
+
+			SELECT @sEnablePitLog = ItemValue FROM dbo.SysTable WHERE ItemCode = 'Is_Enable_PitLog'
+			IF @sEnablePitLog = 'Y' BEGIN
+			INSERT INTO @sOrgPitTranLog
+			(
+				RowID,
+				PitTranRID,
+				CompNo,
+				CageCodeIn,
+				AgentCodeIn,
+				UUID,
+				PitAuthType,
+				AgentType,
+				TableRID,
+				SeatType,
+				SeatID,
+				SeatStatus,
+				CapitalRemark,
+				LeaveRemark,
+				CurrCode,
+				WinLoss,
+				RollingAmt,
+				TableAmt,
+				TmpTableAmt,
+				TableUpAmt,
+				AuthName,
+				CustName,
+				FromFollowBy,
+				ToFollowBy,
+				OperateType,
+				Remark,
+				SMSRemark,
+				FollowBy,
+				UpdBy,
+				UpdDT,
+				StartDT,
+				EndDT,
+				PitStatus,
+				CustNickName,
+				CapitalAmt, -- added on 18/02/2020
+				ChangeSeatType -- added on 18/02/2020
+			)
+			EXEC spq.GetPitTranForLog @pPitTranRID = @sPitTranRID -- bigint
+			END
+
+
 			IF @sCustomerRID <> 0 
 			BEGIN -- CASE of CUST
 				
@@ -381,17 +510,18 @@ CREATE TABLE #sPitTranCust(
 			BEGIN -- Case of WALKIN
 				SET @sXML_PitTranCust = '';					
 					SELECT  @sXML_PitTranCust = (
-					SELECT  RowID,
-							PitTranRID,
-							CustType,
-							ReferRID,
-							CustName,
-							NickName,
-							CustRemark,
-							UpdBy,
-							UpdDT,
-							RecordState 
-					FROM #sPitTranCust
+					SELECT  ptc.RowID,
+                            ptc.PitTranRID,
+                            ptc.CustType,
+                            ptc.ReferRID,
+                            ptc.CustName,
+                            ptc.NickName,
+                            ptc.CustRemark,
+                            ptc.UpdBy,
+                            ptc.UpdDT,
+                            ptc.IsCust,
+                            ptc.RecordState
+					FROM #sPitTranCust ptc
 				FOR
 					XML RAW('Record') ,
 						ROOT('DataSet')
@@ -414,6 +544,192 @@ CREATE TABLE #sPitTranCust(
 
 				
 			END
+
+
+			
+		--寫log
+		
+		IF @sEnablePitLog = 'Y' BEGIN
+			INSERT INTO @sNewPitTranLog
+			(	RowID,		 
+			    PitTranRID,
+			    CompNo,
+			    CageCodeIn,
+			    AgentCodeIn,
+			    UUID,
+			    PitAuthType,
+			    AgentType,
+			    TableRID,
+			    SeatType,
+			    SeatID,
+				SeatStatus,
+			    CapitalRemark,
+			    LeaveRemark,
+			    CurrCode,
+			    WinLoss,
+			    RollingAmt,
+			    TableAmt,
+			    TmpTableAmt,
+			    TableUpAmt,
+			    AuthName,
+			    CustName,
+				FromFollowBy,
+				ToFollowBy,
+			    OperateType,
+				Remark,
+				SMSRemark,
+			    FollowBy,
+			    UpdBy,
+			    UpdDT,
+			    StartDT,
+			    EndDT,
+				PitStatus,
+				CustNickName,
+				CapitalAmt, -- added on 18/02/2020
+				ChangeSeatType -- added on 18/02/2020
+			)
+			SELECT RowID,
+                   PitTranRID,
+                   CompNo,
+                   CageCodeIn,
+                   AgentCodeIn,
+                   UUID,
+                   PitAuthType,
+                   AgentType,
+                   TableRID,
+                   SeatType,
+                   SeatID,
+				   SeatStatus,
+                   CapitalRemark,
+                   LeaveRemark,
+                   CurrCode,
+                   WinLoss,
+                   RollingAmt,
+                   TableAmt,
+                   TmpTableAmt,
+                   TableUpAmt,
+                   AuthName,
+                   CustName,
+				   FromFollowBy,
+				   ToFollowBy,
+                   OperateType,
+				   Remark,
+				   SMSRemark,
+                   FollowBy,
+                   UpdBy,
+                   UpdDT,
+                   StartDT,
+                   EndDT,
+				   PitStatus,
+				   CustNickName,
+				   CapitalAmt, -- added on 18/02/2020
+				   ChangeSeatType -- added on 18/02/2020
+				   FROM @sOrgPitTranLog
+
+
+				IF (SELECT COUNT(*) FROM #sCustomer) > 0 BEGIN 	
+
+					UPDATE swptl SET
+					swptl.UpdBy = sc.UpdBy,
+					swptl.UpdDT = sc.UpdDT,
+					swptl.CustNickName = sc.NickName
+					FROM @sNewPitTranLog swptl,  #sCustomer sc 
+
+				END
+				
+
+			SET @sOrgXMLStr = (SELECT tempXML.RowID,
+									  tempXML.PitTranRID,
+									  tempXML.CompNo,
+									  tempXML.CageCodeIn,
+									  tempXML.AgentCodeIn,
+									  tempXML.UUID,
+									  tempXML.PitAuthType,
+									  tempXML.AgentType,
+									  tempXML.TableRID,
+									  tempXML.SeatType,
+									  tempXML.SeatID,
+									  tempXML.SeatStatus,
+									  tempXML.CapitalRemark,
+									  tempXML.LeaveRemark,
+									  tempXML.CurrCode,
+									  tempXML.WinLoss,
+									  tempXML.RollingAmt,
+									  tempXML.TableAmt,
+									  tempXML.TmpTableAmt,
+									  tempXML.TableUpAmt,
+									  tempXML.AuthName,
+									  tempXML.CustName,
+									  tempXML.FromFollowBy,
+									  tempXML.ToFollowBy,
+									  tempXML.OperateType,
+									  tempXML.Remark,
+									  tempXML.SMSRemark,
+									  tempXML.FollowBy,
+									  tempXML.UpdBy,
+									  tempXML.UpdDT,
+									  tempXML.StartDT,
+									  tempXML.EndDT,
+									  tempXML.PitStatus,
+									  tempXML.CustNickName,
+									  tempXML.CapitalAmt, -- added on 18/02/2020
+									  tempXML.ChangeSeatType -- added on 18/02/2020
+									  FROM @sOrgPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
+
+			SET @sLogXMLStr = (SELECT tempXML.RowID,
+									  tempXML.PitTranRID,
+                                      tempXML.CompNo,
+                                      tempXML.CageCodeIn,
+                                      tempXML.AgentCodeIn,
+                                      tempXML.UUID,
+                                      tempXML.PitAuthType,
+                                      tempXML.AgentType,
+                                      tempXML.TableRID,
+                                      tempXML.SeatType,
+                                      tempXML.SeatID,
+									  tempXML.SeatStatus,
+                                      tempXML.CapitalRemark,
+                                      tempXML.LeaveRemark,
+                                      tempXML.CurrCode,
+                                      tempXML.WinLoss,
+                                      tempXML.RollingAmt,
+                                      tempXML.TableAmt,
+                                      tempXML.TmpTableAmt,
+                                      tempXML.TableUpAmt,
+                                      tempXML.AuthName,
+                                      tempXML.CustName,
+									  tempXML.FromFollowBy,
+									  tempXML.ToFollowBy,
+                                      tempXML.OperateType,
+									  tempXML.Remark,
+									  tempXML.SMSRemark,
+                                      tempXML.FollowBy,
+                                      tempXML.UpdBy,
+                                      tempXML.UpdDT,
+                                      tempXML.StartDT,
+                                      tempXML.EndDT,
+									  tempXML.PitStatus,
+									  tempXML.CustNickName,
+									  tempXML.CapitalAmt, -- added on 18/02/2020
+									  tempXML.ChangeSeatType -- added on 18/02/2020
+									  FROM @sNewPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
+
+
+
+			EXEC spa.ProcessPitTranLog @pXML = @sLogXMLStr,      -- xml
+			                           @pOldXML = @sOrgXMLStr,   -- xml
+			                           @pActionType = 'I', -- char(1)
+			                           @pMainCompNo = @pMainCompNo,  -- int
+			                           @pNonceToken = NULL, -- varchar(64)
+			                           @pRtnRowID = 0,    -- bigint
+			                           @pErrCode = @pErrCode OUTPUT , -- int
+									   @pErrMsg = @pErrMsg OUTPUT;    -- nvarchar(200)
+				IF @pErrCode > 0 BEGIN
+					RAISERROR (@pErrMsg, 16, 1);
+				END		
+			END	
+
+
 
 			-- trancount handling
 			IF @sBeginTranCount = 0 AND @@trancount > 0

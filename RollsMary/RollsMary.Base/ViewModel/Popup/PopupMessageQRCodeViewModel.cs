@@ -1,6 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using System.Windows.Media;
 
 namespace RollsMary.Base.ViewModel.Popup {
@@ -21,8 +22,8 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         protected RelayCommand __SubmitCommand;
- 
 
+        protected RelayCommand __CancelCommand;
 
         /// <summary>
         /// Initializes a new instance of the PopupMessageQRCodeViewModel class.
@@ -39,6 +40,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             wAgentCode = _res.agentCode;
             wCName = _res.agentName;
+            wSysCName = _res.agentSysName;
             wAuthorName = _res.authorName;
             wServiceTypeName = _res.serviceTypeName;
             wAmount = _res.amount ?? 0;
@@ -55,11 +57,19 @@ namespace RollsMary.Base.ViewModel.Popup {
             get {
                 return __SubmitCommand ??
                        (__SubmitCommand =
-                           new RelayCommand(() => PopupClose(true))
+                           new RelayCommand(() => OnSubmitCommand())
                        );
             }
         }
 
+        public RelayCommand CancelCommand {
+            get {
+                return __CancelCommand ??
+                       (__CancelCommand =
+                           new RelayCommand(() => PopupClose(false))
+                       );
+            }
+        }
 
         #endregion RelayCommand
 
@@ -75,6 +85,9 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                 RaisePropertyChanged("VisMissingAgent");
                 RaisePropertyChanged("VisWrongAgentName");
+                RaisePropertyChanged("VisWrongAgentMsg");
+                RaisePropertyChanged("VisBtn");
+                RaisePropertyChanged("VisHeaderMsg");
 
             }
         }
@@ -87,6 +100,9 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         protected string __wCName = "";
         public string wCName { get { return __wCName; } private set { Set(() => wCName, ref __wCName, value); } }
+
+        protected string __wSysCName = "";
+        public string wSysCName { get { return __wSysCName; } private set { Set(() => wSysCName, ref __wSysCName, value); } }
 
         protected string __wAuthorName = "";
         public string wAuthorName { get { return __wAuthorName; } private set { Set(() => wAuthorName, ref __wAuthorName, value); } }
@@ -105,12 +121,34 @@ namespace RollsMary.Base.ViewModel.Popup {
         public bool VisMissingAgent {
             get { return wErrType == "MISSING_AGENT"; }
         }
+
         public bool VisWrongAgentName {
             get { return wErrType == "WRONG_CNAME"; }
         }
 
+        public bool VisWrongAgentMsg {
+            get { return wErrType != ""; }
+        }
+        public bool VisHeaderMsg {
+            get { return wErrType == ""; }
+        }
 
+        public bool VisBtn {
+            get { return wErrType == "" || wErrType == "WRONG_CNAME"; }
+        }
 
+        public void OnSubmitCommand() {
+
+            Set_FunctionEvent("SKIP_AUTH", (wErrType == "" ? "Y" : "N"), typeof(string));
+
+            Check_ActionCodeProcess("QRCODE", new Share.Models.ModelBase(), "PITREQUESTLST");
+            
+        }
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pFunctionCd == "PITREQUESTLST" && pActionType == "QRCODE") {
+                PopupClose(true);
+            }
+        }
 
 
         #endregion

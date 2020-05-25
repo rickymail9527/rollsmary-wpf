@@ -1,5 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel.Popup;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -17,6 +19,7 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 
@@ -122,7 +125,7 @@ namespace RollsMary.Store.ViewModel {
         private bool __isCheckAgentIsCreateQualified = false;//2018-09-04 OP#20576,會計開戶條件,判斷需不需要再check多一次
         private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
         private string _CheckedCustomer = "";//當前已check黑名單客戶
-
+        private bool _wCRMSkipAuth = false;
 
         //用於記錄Hit中的黑名單
         private List<BlackListMatchModel> __blackListMatchList = new List<BlackListMatchModel>();
@@ -144,6 +147,14 @@ namespace RollsMary.Store.ViewModel {
             }
             GenTransferGuid();
             if (ParamIn != null && ParamIn is FinancialCentreModel) {
+
+                //CRM Capital Hold
+                _wCRMSkipAuth = ((FinancialCentreModel)ParamIn).wCRMSkipAuth;
+                if (((FinancialCentreModel)ParamIn).wIsShowDollar) {
+                    UcAmountVM.IsShowDollar = true;
+                }                
+
+
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
 
                     UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
@@ -503,7 +514,7 @@ namespace RollsMary.Store.ViewModel {
                 }
 
             }
-            isInitLoaded = true;
+            //isInitLoaded = true;
             base.Preload();
         }
 
@@ -632,6 +643,16 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        private ICommand __OnPopupCapital_FreezeSourceCommand;
+        public ICommand OnPopupCapital_FreezeSourceCommand {
+             get {
+                if (__OnPopupCapital_FreezeSourceCommand == null) {
+                    __OnPopupCapital_FreezeSourceCommand = new RelayCommand<object>((param) => OnPopCapital_FreezeSource(param));
+                }
+                return __OnPopupCapital_FreezeSourceCommand;
+            }
+        }
+
         #endregion
 
         #region UserControl
@@ -738,9 +759,11 @@ namespace RollsMary.Store.ViewModel {
                     LoadAuth();
                     LoadAgentOverdueMarkerSummaryByAgentCodeIn(UcAgentVM.wAgentCodeIn);
                     //2019-09-11 填寫戶口當戶口為黑名單時需要彈出提示並顯示
-                    // if (UcAgentVM.wIsEnabled) {
-                    //2020-04-16_14:15:54 綜合理財新增時都查戶口黑名單,  注：要選了服務類型才Check黑名單
-                    LoadAgentBlackList();
+                    if (UcAgentVM.wIsEnabled) {
+                        var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.wAgentCodeIn } };
+                        LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, checklist, true);
+                    }
+                    //LoadAgentBlackList();
 
                     if (Vis_Program) {
                         LoadProgramCentreAgent(UcAgentVM.wAgentCodeIn);
@@ -756,24 +779,24 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
-        private bool __isInitLoaded = false;//用于判斷是否初始Data， 選了服務類型才Check黑名單
-        public bool isInitLoaded {
-            set {
-                if (!__isInitLoaded) {
-                    __isInitLoaded = value;
-                    LoadAgentBlackList();
+        //private bool __isInitLoaded = false;//用于判斷是否初始Data， 選了服務類型才Check黑名單
+        //public bool isInitLoaded {
+        //    set {
+        //        if (!__isInitLoaded) {
+        //            __isInitLoaded = value;
+        //            LoadAgentBlackList();
 
-                } else {
-                    __isInitLoaded = value;
-                }
-            }
-        }
+        //        } else {
+        //            __isInitLoaded = value;
+        //        }
+        //    }
+        //}
 
-        private void LoadAgentBlackList() {
-            if ((PageActionType == ActionType.INSERT || PageActionType == ActionType.NONE) && __isInitLoaded && (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) && !string.IsNullOrEmpty(FinancialServiceType)) {
-                LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "AGENT", UcAgentVM.wAgentCodeIn, "", null, null, null, null);
-            }
-        }
+        //private void LoadAgentBlackList() {
+        //    if ((PageActionType == ActionType.INSERT || PageActionType == ActionType.NONE) && __isInitLoaded && (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) && !string.IsNullOrEmpty(FinancialServiceType)) {
+        //        LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "AGENT", UcAgentVM.wAgentCodeIn, "", null, null, null, null);
+        //    }
+        //}
 
 
 
@@ -809,7 +832,8 @@ namespace RollsMary.Store.ViewModel {
             System.Threading.Thread.Sleep(500);
             if (!UcCustomerVM.IsFocusText && !string.IsNullOrWhiteSpace(UcCustomerVM.wCustCName) && !UcCustomerVM.IsPopupList && UcCustomerVM.wIsEnabled) {
                 //2019-09-11 填寫存/提款人當存款人為黑名單時需要彈出提示並顯示
-                LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
+                var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "CUST", CustFromDB = "RollsMary", CustomerRID = UcCustomerVM.wCustomerRID, CustName = UcCustomerVM.wCustCName, CustIDNo = UcCustomerVM.wIDNo } };
+                LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, checklist, true);
                 _CheckedCustomer = UcCustomerVM.wCustCName;
             }
         }
@@ -976,7 +1000,7 @@ namespace RollsMary.Store.ViewModel {
         public UcAmountViewModel UcAmountVM {
             get {
                 if (__UcAmountVM == null) {
-                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true, IsCNameWithCurrCode = true };
+                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true, IsCNameWithCurrCode = true};
                     __UcAmountVM.PropertyChanged += __UcAmountVM_PropertyChanged;
                 }
                 return __UcAmountVM;
@@ -1102,32 +1126,42 @@ namespace RollsMary.Store.ViewModel {
                     break;
                 case "wAmount_Win":
                     if (Vis_RtnPenalty) {
-                        if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
-                            AmountLock = true;
-                            if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
-                                UcAmountVM.wAmount_Win = (UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1);
-                            } else {
-                                UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                        try {
+                            if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
+                                AmountLock = true;
+                                if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
+                                    UcAmountVM.wAmount_Win = (UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1);
+                                } else {
+                                    UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                                }
+                                AmountLock = false;
+                            } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
+                                AmountLock = true;
+                                if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
+                                    UcAmountVM.wAmount_Win = UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1;
+                                } else {
+                                    UcAmountVM.wAmount_Win = 0;
+                                }
+                                AmountLock = false;
                             }
-                            AmountLock = false;
-                        } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
-                            AmountLock = true;
-                            if (UcAmountVM_To_Penalty.wAmount_Win > 0) {
-                                UcAmountVM.wAmount_Win = UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1;
-                            } else {
-                                UcAmountVM.wAmount_Win = 0;
-                            }
+                        } catch (Exception ex) {
+
                             AmountLock = false;
                         }
+
                     } else {
-                        if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
-                            AmountLock = true;
-                            //UcAmountVM.wAmount_Win = Math.Ceiling(UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1);
-                            UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
-                            AmountLock = false;
-                        } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
-                            AmountLock = true;
-                            UcAmountVM.wAmount_Win = 0;
+                        try {
+                            if (!AmountLock && UcAmountVM_To.wAmount_Win > 0) {
+                                AmountLock = true;
+                                //UcAmountVM.wAmount_Win = Math.Ceiling(UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1);
+                                UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                                AmountLock = false;
+                            } else if (!AmountLock && UcAmountVM_To.wAmount_Win == 0) {
+                                AmountLock = true;
+                                UcAmountVM.wAmount_Win = 0;
+                                AmountLock = false;
+                            }
+                        } catch (Exception ex) {
                             AmountLock = false;
                         }
                     }
@@ -1239,7 +1273,7 @@ namespace RollsMary.Store.ViewModel {
             set {
                 //_isFromNullToHasValue 用于Check 黑名單
                 bool _isFromNullToHasValue = ((__FinancialServiceType == null) && value != null) ? true : false;
-                Set(() => FinancialServiceType, ref __FinancialServiceType, value);               
+                Set(() => FinancialServiceType, ref __FinancialServiceType, value);
 
                 if (value != null) {
 
@@ -1280,8 +1314,9 @@ namespace RollsMary.Store.ViewModel {
                 }
                 RaisePropertyChanged("Vis_Centre");
                 //如果是null轉爲顯示， 則開始Check黑名單
-                if (_isFromNullToHasValue) {
-                    LoadAgentBlackList();
+                if (_isFromNullToHasValue && (PageActionType == ActionType.INSERT || PageActionType == ActionType.NONE) && !string.IsNullOrWhiteSpace(UcAgentVM.wAgentCodeIn)) {
+                    var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = UcAgentVM.wAgentCodeIn } };
+                    LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, checklist, true);
                 }
             }
         }
@@ -2373,11 +2408,48 @@ namespace RollsMary.Store.ViewModel {
         private bool __iswMIType = false;
         public bool IswMIType { get { return __iswMIType; } set { Set(() => IswMIType, ref __iswMIType, value); } }
 
-        private char __wIsInterest = 'N';
         public char wIsInterest {
-            get { return __wIsInterest; }
-            set { Set(() => wIsInterest, ref __wIsInterest, value); }
+            get { return (wIsInterest_PJ == 'Y' || wIsInterest_Store == 'Y') ? 'Y' : 'N'; }
         }
+
+        private bool __wIsInterest_Lock = false;
+
+        private char __wIsInterest_PJ = 'N';
+        public char wIsInterest_PJ {
+            get { return __wIsInterest_PJ; }
+            set {
+                Set(() => wIsInterest_PJ, ref __wIsInterest_PJ, value);
+                if (!__wIsInterest_Lock) {
+                    try {
+                        __wIsInterest_Lock = true;
+                        wIsInterest_Store = 'N';
+                    } catch (Exception ex) {
+
+                    } finally {
+                        __wIsInterest_Lock = false;
+                    }
+                }
+            }
+        }
+
+        private char __wIsInterest_Store = 'N';
+        public char wIsInterest_Store {
+            get { return __wIsInterest_Store; }
+            set {
+                Set(() => wIsInterest_Store, ref __wIsInterest_Store, value);
+                if (!__wIsInterest_Lock) {
+                    try {
+                        __wIsInterest_Lock = true;
+                        wIsInterest_PJ = 'N';
+                    } catch (Exception ex) {
+
+                    } finally {
+                        __wIsInterest_Lock = false;
+                    }
+                }
+            }
+        }
+
 
         public bool Vis_IsInterest {
             get { return FinancialServiceType == "DEPOSIT" && FinancialTranType == "HOLD"; }
@@ -3139,7 +3211,8 @@ namespace RollsMary.Store.ViewModel {
 
             if (_CheckedCustomer != UcCustomerVM.wCustCName && UcCustomerVM.wIsEnabled) {
                 //2019-09-17 如果沒有check過，這裡check一次
-                LoadBlackListInfoByMatchKey(UcAmountVM_To.wCompNo, "CUST", null, "RollsMary", UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName, UcCustomerVM.wIDNo, null);
+                var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "CUST", CustFromDB = "RollsMary", CustomerRID = UcCustomerVM.wCustomerRID, CustName = UcCustomerVM.wCustCName, CustIDNo = UcCustomerVM.wIDNo } };
+                LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, checklist, true);
                 _CheckedCustomer = UcCustomerVM.wCustCName;
             }
 
@@ -3178,6 +3251,7 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wProgramCentreRID = wProgramCentreRID;
                 pTM.wRequestRID = wRequestRID;
                 pTM.wRequestSkipIVR = RequestDtl != null ? RequestDtl.HaveIVR : 'N';
+                pTM.wCRMSkipAuth = _wCRMSkipAuth ? 'Y':'N'; // CRM 凍結SKIP 二次 OP#36973
                 //是否中了黑名單
                 pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName);
                 pTM.RollingDtl = RollingDtl;
@@ -4234,6 +4308,8 @@ namespace RollsMary.Store.ViewModel {
                                         wOperateRefNo = wOperateRefNo
                                         ,
                                         wIsInterest = wIsInterest
+                                        ,
+                                        wMIType = (wIsInterest_PJ == 'Y') ? "PJ_HOLD" : (wIsInterest_Store == 'Y') ? "STORE_HOLD" : ""
                                     } :
                                     new CapitalTranDtl() {
                                         DtlID = _tmpDtlCount,
@@ -6705,6 +6781,7 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+
         //--------------------------------------------------------------------------------------------------------------------------------------------
         private void Reset_ChipIIOU() {
             wIOURefNo = null;
@@ -7252,47 +7329,48 @@ namespace RollsMary.Store.ViewModel {
         }
 
         //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
-        private async void LoadBlackListInfoByMatchKey(int pCompNo, string pLogType, string pAgentCodeIn, string pCustFromDB, long? pCustomerRID, string pCustName, string pCustIDNo, DateTime? pCustBirthDate) {
-            if (!string.IsNullOrEmpty(pCustName) || !string.IsNullOrEmpty(pAgentCodeIn)) {
-                var _rp = await __repository.GetBlackListInfoByMatchKey(new GetBlackListInfoByMatchKeyRt { pCompNo = pCompNo, pLogType = pLogType, pAgentCodeIn = pAgentCodeIn, pCustFromDB = pCustFromDB, pCustomerRID = pCustomerRID, pCustName = pCustName, pCustIDNo = pCustIDNo, pCustBirthDate = pCustBirthDate });
-                if (_rp.msg == "OK") {
-                    //記錄有提示的黑名單
-                    bool _isMatch = (_rp.wLst != null && _rp.wLst.Count() > 0);
-                    AddBlackListMatch(pLogType, pAgentCodeIn, pCustomerRID, pCustName, _isMatch);
-                    if (_rp.wLst != null && _rp.wLst.Count() > 0) {
-                        string _blackListInfo = "";
-                        string _blackCName = "";
-                        if (pLogType == "AGENT") {
-                            _blackCName = Lang.txtAgentBlackCName;
-                        }
-                        if (pLogType == "CUST") {
-                            _blackCName = Lang.txtCustBlackCName;
-                        }
-                        foreach (var item in _rp.wLst) {
-                            string _blackBirthDate = "";
-                            if (item.BirthDate != null) {
-                                _blackBirthDate = ((DateTime)item.BirthDate).ToString(ConstantString.STR_DATE);
-                            }
-                            string _blackListLogCondition = "";
-                            _blackListLogCondition = string.IsNullOrWhiteSpace(item.LogCondition) ? "" : LogConditionOptLst.Options.Where(w => w.Key == item.LogCondition).FirstOrDefault()?.Title;
-                            string _blackListType = "";
-                            _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
-
-                            _blackListInfo += string.Format("{0}: {1}, {2}: {3}, {4}: {5}, {6}: {7}, {8}: {9}, [{11}]\n",
-                                                   _blackCName, item.BlackListName,
-                                                   Lang.txtBlackListTransliterate, item.BlackListTransliterate,
-                                                   Lang.txtBlackListBirthDate, _blackBirthDate,
-                                                   Lang.txtBlackListIDNo, item.IDNo,
-                                                   Lang.txtBlackListLogCondition, _blackListLogCondition,
-                                                   Lang.txtBlackListType, _blackListType);
-                            // _blackListInfo = _blackListInfo + _blackCName + item.BlackListName + "，" + Lang.txtBlackListBirthDate + "：" + _blackBirthDate + " " + Lang.txtBlackListIDNo + "：" + item.IDNo + " " + Lang.txtBlackListType + "：" + _BlackListType + "\n";
-
-                        }
-                        ShowMessage(DialogType.PopupInfo, _blackListInfo, 6, false, Lang.msgBlackNotice);
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+        private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist, bool isAddNew) {
+            var _rp = await __repository.GetBlackListInfoByMatchKeyV2(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+            if (_rp.msg == "OK") {
+                //記錄有提示的黑名單
+                List<BlackListItem> _BlackListItem = new List<BlackListItem>();
+                bool _isMatch = (_rp.wLst != null && _rp.wLst.Count() > 0);
+                if (isAddNew) {
+                    AddBlackListMatch(pChecklist[0].LogType, pChecklist[0].AgentCodeIn, pChecklist[0].CustomerRID, pChecklist[0].CustName, _isMatch);
                 }
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    foreach (var item in _rp.wLst) {
+                        string _blackListType = "";
+                        _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
+
+                        byte[] pbyte = null;
+                        if (item.PhotoData != null) {
+                            pbyte = item.PhotoData.Bytes;
+                        }
+                        _BlackListItem.Add(new BlackListItem() {
+                            BlackListName = item.BlackListName,
+                            BlackListType = _blackListType,
+                            BlackListCompName = item.BlackListCompName,
+                            IDNo = item.IDNo,
+                            IDTypeName = item.IDTypeName,
+                            BirthDate = item.BirthDate,
+                            IsMatchBirthDate = item.IsMatchBirthDate,
+                            IsMatchIDNo = item.IsMatchIDNo,
+                            IsMatchName = item.IsMatchName,
+                            Remark = item.Remark,
+                            //Photo = _image,
+                            PhotoByte = pbyte,
+                            PhotoGuid = item.PhotoUUID
+                        });
+                    }
+
+                    Messenger.Default.Send(new BlackLstMessage {
+                        Title = Lang.txtBalckLst,
+                        BlackList = _BlackListItem
+                    });
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
         }
 
@@ -7336,6 +7414,61 @@ namespace RollsMary.Store.ViewModel {
 
 
             return false;
+        }
+        
+        private Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
+
+        public async void OnPopCapital_FreezeSource(object record) {
+            GetCapitalTran_FreezeSourceRp _u = await __repository.GetCapitalTran_FreezeSourceAsync(new GetCapitalTran_FreezeSourceRt() {
+                pRowID = ((GetIOUOutstandingByAgentResult)record).wIOURid,
+                pRefNo = ((GetIOUOutstandingByAgentResult)record).wRefNo
+            });
+
+            if (_u.msg == "OK") {
+                if (_u.wRecordCount > 0) {
+
+                    GridViewColumn _Col_wAgentCodeIn_Display = new GridViewColumn { Header = Lang.global_txtAgent, CellTemplate = Application.Current.FindResource("Template_AgentCodeIn_Display") as DataTemplate };
+                    GridViewColumn _Col_wCompCName = new GridViewColumn { Header = Lang.wComp, DisplayMemberBinding = new Binding("wCompCName") };
+                    GridViewColumn _Col_wCurDateTime = new GridViewColumn { Header = Lang.wCurDateTime, DisplayMemberBinding = new Binding("wCurDateTime") { StringFormat = ConstantString.STR_DATETIME } };
+                    GridViewColumn _Col_wCName = new GridViewColumn { Header = Lang.txtAgentName, DisplayMemberBinding = new Binding("wCName") };
+                    GridViewColumn _Col_wRefNo_Text = new GridViewColumn { Header = Lang.wRefNo, DisplayMemberBinding = new Binding("wRefNo") };
+
+                    GridViewColumn _Col_wLocation = new GridViewColumn { Header = Lang.MD_txtWithDraw + Lang.txtLocation, DisplayMemberBinding = new Binding("wLocation") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.LocationLst.Options } };
+
+                    GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtIOUFreeze + Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+                    GridViewColumn _Col_wCurrCode_Org = new GridViewColumn { Header = Lang.MD_txtWithDraw + Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode_Org") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+
+                    GridViewColumn _Col_wAmount = new GridViewColumn { Header = Lang.wAmount, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+                    GridViewColumn _Col_wAmount_Org = new GridViewColumn { Header = Lang.wAmount, DisplayMemberBinding = new Binding("wAmount_Org") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+
+                    GridViewColumn _Col_wRemark = new GridViewColumn { Header = Lang.wRemark, CellTemplate = Application.Current.FindResource("Template_Remark") as DataTemplate };
+                    GridViewColumn _Col_wSysRemark = new GridViewColumn { Header = Lang.wSysRemark, CellTemplate = Application.Current.FindResource("Template_SysRemark") as DataTemplate };
+
+                    var _GridView = new GridView();
+
+                    _GridView.Columns.Add(_Col_wCompCName);
+                    _GridView.Columns.Add(_Col_wCurDateTime);
+                    _GridView.Columns.Add(_Col_wAgentCodeIn_Display);
+                    _GridView.Columns.Add(_Col_wCName);
+                    _GridView.Columns.Add(_Col_wRefNo_Text);
+                    _GridView.Columns.Add(_Col_wCurrCode_Org);
+                    _GridView.Columns.Add(_Col_wLocation);
+                    _GridView.Columns.Add(_Col_wAmount_Org);
+                    _GridView.Columns.Add(_Col_wCurrCode);
+                    _GridView.Columns.Add(_Col_wAmount);
+                    _GridView.Columns.Add(_Col_wRemark);
+                    _GridView.Columns.Add(_Col_wSysRemark);
+
+
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = new List<object>(_u.wLst),
+                        pDataSet_Summary = new List<PopupList_Summary>() {},
+                        pTitle = Lang.txtDetailInfo
+                    });
+                }
+            }
+
         }
         #endregion
 

@@ -2256,16 +2256,16 @@ BEGIN TRY
         BEGIN
              EXEC spa.SetQueProcsCustwinlossOpenSMSCRM @pRollTranRowID = @sRollTranRowNo
 
-			 ----2019-12-25 R#67491,OP#35492 [新會籍] 客人入場提示會籍部SMS
-			 --DECLARE @sCheckIfNeedRemindCompErrCode INT = 0,
-				--	 @sCheckIfNeedRemindCompErrMsg NVARCHAR(200)
+			 --2019-12-25 R#67491,OP#35492 [新會籍] 客人入場提示會籍部SMS
+			 DECLARE @sCheckIfNeedRemindCompErrCode INT = 0,
+					 @sCheckIfNeedRemindCompErrMsg NVARCHAR(200)
 
-			 --EXEC spa.SetQueProcsCheckIfNeedRemindComp @wTranNo, @sCheckIfNeedRemindCompErrCode OUTPUT, @sCheckIfNeedRemindCompErrMsg OUTPUT
+			 EXEC spa.SetQueProcsCheckIfNeedRemindComp @wTranNo, @sCheckIfNeedRemindCompErrCode OUTPUT, @sCheckIfNeedRemindCompErrMsg OUTPUT
 
-			 --IF	@sCheckIfNeedRemindCompErrCode <> 0
-			 --BEGIN
-				-- RAISERROR(@sCheckIfNeedRemindCompErrMsg, 11, 1)
-			 --END
+			 IF	@sCheckIfNeedRemindCompErrCode <> 0
+			 BEGIN
+				 RAISERROR(@sCheckIfNeedRemindCompErrMsg, 11, 1)
+			 END
         END;
 
 	SET @vLogInfo_flow += ', #32:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))      
@@ -2540,6 +2540,7 @@ IF OBJECT_ID('tempdb..#tmpRollTranDtlSourceRatio') IS NOT NULL
 IF object_id('tempdb..#sMDAgentLst') IS NOT NULL
 	DROP TABLE #sMDAgentLst	
 /*ENDREGION*/
+
 
 
 

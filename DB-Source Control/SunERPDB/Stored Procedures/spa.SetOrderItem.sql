@@ -124,12 +124,15 @@ BEGIN
 					UPDATE 
 						oi
 					SET
+						ItemCategoryRID = tmp.ItemCategoryRID,
 						SubCategoryCName = tmp.SubCategoryCName,
 						SubCategoryEName = tmp.SubCategoryEName,
 						Amt = tmp.Amt,
 						ServiceCharge = tmp.ServiceCharge,
 						ItemChoiceRID = tmp.ItemChoiceRID,
-						RecStatus = tmp.RecStatus
+						RecStatus = tmp.RecStatus,
+						UpdBy = tmp.UpdBy,
+						UpdDT = @sUpdDt
 					FROM dbo.OrderItem oi
 					INNER JOIN @vDataSet_SetOrderItem tmp 
 						ON tmp.wRowNum = @sLoopStart 

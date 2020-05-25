@@ -21,7 +21,7 @@ CREATE TABLE [dbo].[eAccountAnalysis]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eAccountAnalysis] ADD CONSTRAINT [PK_eAccountAnalysis] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eAccountAnalysis] ADD CONSTRAINT [PK_eAccountAnalysis] PRIMARY KEY CLUSTERED  ([RowID])
 GO

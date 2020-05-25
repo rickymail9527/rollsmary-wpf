@@ -29,7 +29,7 @@ CREATE TABLE [dbo].[ePurchase]
 [wTelephone] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__ePurchase__wTele__5C4F1D4B] DEFAULT (''),
 [wServiceCounterRid] [bigint] NOT NULL CONSTRAINT [DF__ePurchase__wServ__6113D268] DEFAULT ((0)),
 [wPurchaseCounterRid] [bigint] NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[ePurchase] ADD CONSTRAINT [PK_ePurchase] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[ePurchase] ADD CONSTRAINT [PK_ePurchase] PRIMARY KEY CLUSTERED  ([RowID])
 GO

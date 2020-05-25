@@ -3,15 +3,16 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetPitRequestCageAction]
-	@pCompNo			INT,
-	@pRequestRID		BIGINT,
-	@pResponseRemark	NVARCHAR(2000),
-	@pAction			VARCHAR(1),
-	@pSettleUUID		VARCHAR(30),
-	@pUpdBy				BIGINT,
-	@pTestMode			INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
-	@pErrCode			INT = 0 OUTPUT,
-	@pErrMsg			NVARCHAR(200) OUTPUT
+	@pCompNo			  INT,
+	@pRequestRID		  BIGINT,
+	@pFollowUpTogetherRID XML,
+	@pResponseRemark	  NVARCHAR(2000),
+	@pAction			  VARCHAR(1),
+	@pSettleUUID		  VARCHAR(30),
+	@pUpdBy				  BIGINT,
+	@pTestMode			  INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
+	@pErrCode			  INT = 0 OUTPUT,
+	@pErrMsg			  NVARCHAR(200) OUTPUT
 
 AS
 BEGIN
@@ -28,6 +29,16 @@ BEGIN
 	DECLARE	
 		@sRequest				XML,	
 		@sBeginTranCount		INT = 0
+
+	CREATE TABLE #sFollowUpTogetherRID(RowID BIGINT);
+
+	 INSERT INTO #sFollowUpTogetherRID
+    (
+        RowID
+    )
+    SELECT T.tmp.value('@RowID', 'BIGINT')    AS PokaiAppRID
+    FROM @pFollowUpTogetherRID.nodes('/DataSet/Record') AS T(tmp);
+
     
 	SET @sBeginTranCount = @@trancount;
 
@@ -36,6 +47,50 @@ BEGIN
 		IF @sBeginTranCount = 0 BEGIN
 	        BEGIN TRAN
 	    END
+		IF EXISTS(SELECT 1 FROM #sFollowUpTogetherRID WHERE RowID <>0)
+		BEGIN
+		   
+		SET @sRequest = ''
+		SELECT @sRequest = (
+			SELECT 
+				ptr.RowID,
+                ptr.CompNo,
+                ptr.CageCodeIn,
+                ptr.TicketNumber,
+				ptr.TickType,
+                ptr.CrtTimestamp,
+				ptr.ReferTable,
+				ptr.ReferRID,
+                ptr.AgentCodeIn,
+                ptr.CustType,
+                ptr.CustReferRID,
+                ptr.CustName,
+                ptr.CustTel,
+                ptr.TranType,
+                'I' AS RecStatus,
+                ptr.RequestRemark,
+                @pResponseRemark AS ResponseRemark,
+                ptr.UUID,
+                @pSettleUUID AS SettleUUID,
+                ptr.IsIVR,
+				ptr.IVRPwd,
+				ptr.ImportRID, -- added on 05/02/2020
+                ptr.SeqNo,
+                ptr.FollowBy,
+                @pUpdBy AS UpdBy,
+                ptr.UpdDT,
+			    ptr.AuthAgentCodeIn,
+				ptr.IVRType,
+				ptr.TableTranRID,
+				ptr.AppointmentCode,
+				'U' AS RecordState
+			FROM dbo.PitTranRequest ptr
+			INNER JOIN #sFollowUpTogetherRID ftr ON ptr.RowID = ftr.RowID
+			FOR XML RAW('Record'),
+			ROOT('DataSet')
+			);
+		EXEC spa.SetPitTranRequest @sRequest, @pCompNo, @pTestMode, 'Y', NULL, @pErrCode OUTPUT, @pErrMsg OUTPUT
+		END
 
 		SET @sRequest = ''
 		SELECT @sRequest = (
@@ -125,15 +180,8 @@ BEGIN
 			THROW
     END CATCH
 
-	IF OBJECT_ID('tempdb..#sTmpShiftList') IS NOT NULL 
-		DROP TABLE #sTmpShiftList
-
-	IF OBJECT_ID('tempdb..#sShiftList') IS NOT NULL 
-		DROP TABLE #sShiftList
-
-	IF OBJECT_ID('tempdb..#sNonShiftCutTableList') IS NOT NULL 
-		DROP TABLE #sNonShiftCutTableList
-
+	IF OBJECT_ID('tempdb..#sFollowUpTogetherRID') IS NOT NULL 
+		DROP TABLE #sFollowUpTogetherRID
 END
 
 GO

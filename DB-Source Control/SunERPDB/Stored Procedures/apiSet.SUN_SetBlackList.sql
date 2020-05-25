@@ -2,13 +2,13 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
-CREATE  PROCEDURE [apiSet].[SUN_SetBlackList]
+CREATE PROCEDURE [apiSet].[SUN_SetBlackList]
 (
 /*
     版面: 戶口-->黑名單管理  OP#35169,API save 員工黑名單
 	2020-03-26_14:18:33 Update  Remark allow null
 	2020-03-27_16:42:10 加上 BlackListName & BlackListTransliterate爲Empty的Check
+	2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 */
 	  @pBaseJson NVARCHAR(MAX),--TestMode, NonceToken & LastUpdDT
       @pJson NVARCHAR(MAX) ,    
@@ -95,7 +95,7 @@ BEGIN
 	        --從@pJson 取得信息(黑名單信息)
 		CREATE TABLE #sBlackList_SUNSetBlackList ( RowNum BIGINT,
 	       RowID BIGINT, CrtTimestamp DATETIME2(7), BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), 
-		   Nationality NVARCHAR(30), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), 
+		   Nationality NVARCHAR(30), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), 
 		   BlackListCompNo INT, ProhibitEndDate DATE, Remark NVARCHAR(200), RecStatus VARCHAR(10), UpdBy BIGINT, UpdDT DATETIME2(7),RefRID BIGINT, RecordState VARCHAR(1));      
 
         --------------------CREATE  TABLE  END---------------------------
@@ -108,7 +108,7 @@ BEGIN
 			OPENJSON(@pJson)		
 		WITH (
 		   RowID BIGINT, CrtTimestamp DATETIME2(7), BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), 
-		   Nationality NVARCHAR(30), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), 
+		   Nationality NVARCHAR(30), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), 
 		   BlackListCompNo INT, ProhibitEndDate DATE, Remark NVARCHAR(200), RecStatus VARCHAR(10), UpdBy BIGINT, UpdDT DATETIME2(7), RefRID BIGINT);
 
         BEGIN TRY	

@@ -38,11 +38,25 @@ BEGIN
 	    
 	    
 
-	  	DECLARE @vDataSet_PitContactLog TABLE  
-	   (
-		wRowNum BIGINT IDENTITY(1, 1) PRIMARY KEY ,RowID BIGINT , PitContactRID BIGINT , PitTranRID BIGINT, Step INT, CrtTimestamp datetime2(7), 
-		 ContactCode varchar(1000), ContactValue varchar(1), ContactDetail nvarchar(1000),  CreateBy bigint, UpdBy bigint,  UpdDT datetime2(7)
-	);
+	DECLARE @vDataSet_PitContactLog TABLE
+		(
+			wRowNum BIGINT IDENTITY(1, 1) PRIMARY KEY ,
+			RowID BIGINT ,
+			PitContactRID BIGINT ,
+			PitTranRID BIGINT ,
+			Step INT ,
+			CrtTimestamp DATETIME2(7) ,
+			ContactCode VARCHAR(1000) ,
+			PersonalizedContactType VARCHAR(1000),
+			ContactContentCode	VARCHAR(1000),
+			PitAuthType varchar(10),
+			ReferRID BIGINT,
+			CustName nvarchar(50),
+			ContactDetail NVARCHAR(1000) ,
+			CreateBy BIGINT ,
+			UpdBy BIGINT ,
+			UpdDT DATETIME2(7)
+		);
 
 	INSERT INTO @vDataSet_PitContactLog
 	(
@@ -52,23 +66,32 @@ BEGIN
 		Step,
 	    CrtTimestamp,
 	    ContactCode,
-	    ContactValue,
+		PersonalizedContactType,
+		ContactContentCode,
+		PitAuthType,
+		ReferRID,
+		CustName,
 	    ContactDetail,
 	    CreateBy,
 	    UpdBy,
 	    UpdDT
 	)
-	SELECT RowID = T.tmp.value('@RowID', 'BIGINT'),
-		   PitContactRID = T.tmp.value('@PitContactRID', 'BIGINT'),
-		   PitTranRID = T.tmp.value('@PitTranRID', 'BIGINT'),
-		   Step = T.tmp.value('@Step', 'INT'),
-		   CrtTimestamp = T.tmp.value('@CrtTimestamp', 'DATETIME2(7)'),
-		   ContactCode = T.tmp.value('@ContactCode', 'VARCHAR(1000)'),
-		   ContactValue = T.tmp.value('@ContactValue', 'VARCHAR(1)'),
-		   ContactDetail = T.tmp.value('@ContactDetail', 'NVARCHAR(1000)'),
-		   CreateBy = T.tmp.value('@CreateBy', 'BIGINT'),
-		   UpdBy = T.tmp.value('@UpdBy', 'BIGINT'),
-		   UpdDT = T.tmp.value('@UpdDT', 'DATETIME2(7)')
+	SELECT 
+		RowID					= T.tmp.value('@RowID', 'BIGINT'),
+		PitContactRID			= T.tmp.value('@PitContactRID', 'BIGINT'),
+		PitTranRID				= T.tmp.value('@PitTranRID', 'BIGINT'),
+		Step					= T.tmp.value('@Step', 'INT'),
+		CrtTimestamp			= T.tmp.value('@CrtTimestamp', 'DATETIME2(7)'),
+		ContactCode				= T.tmp.value('@ContactCode', 'VARCHAR(1000)'),
+		PersonalizedContactType = T.tmp.value('@PersonalizedContactType', 'VARCHAR(1000)'),
+		ContactContentCode		= T.tmp.value('@ContactContentCode', 'VARCHAR(1000)'),
+		PitAuthType				= T.tmp.value('@PitAuthType', 'VARCHAR(10)'),
+		ReferRID				= T.tmp.value('@ReferRID', 'BIGINT'),
+		CustName				= T.tmp.value('@CustName', 'NVARCHAR(50)'),
+		ContactDetail			= T.tmp.value('@ContactDetail', 'NVARCHAR(1000)'),
+		CreateBy				= T.tmp.value('@CreateBy', 'BIGINT'),
+		UpdBy					= T.tmp.value('@UpdBy', 'BIGINT'),
+		UpdDT					= T.tmp.value('@UpdDT', 'DATETIME2(7)')
 	FROM @pXML.nodes('/DataSet/Record') T(tmp)
 	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
 
@@ -105,19 +128,22 @@ BEGIN
 	            SET @sRuningIndex = @sRuningIndex + 1;
 			END    	
 
-			INSERT INTO dbo.PitContactLog
-			(
-			    RowID,
-			    PitContactRID,
-			    PitTranRID,
-				Step,
-			    CrtTimestamp,
-			    ContactCode,
-			    ContactValue,
-			    ContactDetail,
-			    CreateBy,
-			    UpdBy,
-			    UpdDT
+			INSERT INTO dbo.PitContactLog ( 
+					RowID ,
+					PitContactRID ,
+					PitTranRID ,
+					Step ,
+					CrtTimestamp ,
+					ContactCode ,
+					PersonalizedContactType,
+					ContactContentCode,
+					PitAuthType ,
+					ReferRID ,
+					CustName ,
+					ContactDetail ,
+					CreateBy ,
+					UpdBy ,
+					UpdDT 
 			)
 			SELECT 
                    RowID,
@@ -126,18 +152,24 @@ BEGIN
 				   @sStep,
                    CrtTimestamp,
                    ContactCode,
-                   ContactValue,
+				   PersonalizedContactType,
+				   ContactContentCode,
+				   PitAuthType,
+				   ReferRID,
+				   CustName,
                    ContactDetail,
                    CreateBy,
                    UpdBy,
-                   @sUpdDT FROM @vDataSet_PitContactLog
+                   @sUpdDT 
+			FROM @vDataSet_PitContactLog
 	    END
 	    ELSE IF @pActionType = 'U' BEGIN
 
 		UPDATE pcl SET
                ContactCode = tmp.ContactCode ,
-               ContactValue = tmp.ContactValue ,
-               ContactDetail = tmp.ContactDetail ,
+			   PersonalizedContactType = tmp.PersonalizedContactType,
+			   ContactContentCode = tmp.ContactContentCode,
+               ContactDetail = tmp.ContactDetail,
                UpdBy = tmp.UpdBy ,
                UpdDT = @sUpdDT  FROM dbo.PitContactLog pcl
 			   INNER JOIN @vDataSet_PitContactLog AS tmp ON pcl.RowID = tmp.RowID 

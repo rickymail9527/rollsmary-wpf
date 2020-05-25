@@ -26,7 +26,7 @@ CREATE TABLE [dbo].[AgentMDOtherInfo]
 [UpdDt] [datetime2] NOT NULL CONSTRAINT [DF_AgentMDOtherInfo_UpdDt] DEFAULT ([dbo].[fnUTC8Now]()),
 [Remark] [nvarchar] (4000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDOtherInfo_Remark] DEFAULT (''),
 [GamblingType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentMDOtherInfo_GamblingType] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -100,5 +100,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[AgentMDOtherInfo] ADD CONSTRAINT [PK_AgentMDOtherInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentMDOtherInfo] ADD CONSTRAINT [PK_AgentMDOtherInfo] PRIMARY KEY CLUSTERED  ([RowID])
 GO

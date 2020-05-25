@@ -20,9 +20,9 @@ CREATE TABLE [dbo].[eTicketPricing]
 [wCharteredAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTicketPricing_wCharteredAmount_1] DEFAULT ((-1)),
 [wCharteredCost] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTicketPricing_wCharteredCost_1] DEFAULT ((-1)),
 [wCharteredHandlingFee] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eTicketPricing_wCharteredHandlingFee_1] DEFAULT ((-1))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eTicketPricing] ADD CONSTRAINT [PK_eTicketPricing] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eTicketPricing] ADD CONSTRAINT [PK_eTicketPricing] PRIMARY KEY CLUSTERED  ([RowID])
 GO
 ALTER TABLE [dbo].[eTicketPricing] WITH NOCHECK ADD CONSTRAINT [FK_eTicketPricing_mRoute] FOREIGN KEY ([wRouteId]) REFERENCES [dbo].[mRoute] ([RowID])
 GO

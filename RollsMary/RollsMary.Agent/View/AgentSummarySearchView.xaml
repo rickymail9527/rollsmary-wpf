@@ -15,7 +15,7 @@
 
 
     <StackPanel Orientation="Horizontal" Height="25">
-        <TextBlock Text="{x:Static lang:Lang.global_txtSearchAgent}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+        <TextBlock Text="{x:Static lang:Lang.txtSearchAgent}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
         <TextBox x:Name="wtbAgentCode"  Text="{Binding Path=GetAgentSummaryRt.pDisplayAgentCode}" Height="25" CharacterCasing="Upper" Style="{StaticResource TextBoxStyle_Search}">
             <TextBox.InputBindings>
                 <KeyBinding Key="Enter"

@@ -30,7 +30,7 @@ CREATE TABLE [dbo].[PitTranRequest]
 [IVRType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_IVRType] DEFAULT (''),
 [TableTranRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_TableTranRID] DEFAULT ((0)),
 [AppointmentCode] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_AppointmentCode] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -104,7 +104,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranRequest] ADD CONSTRAINT [PK_PitTranRequest] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranRequest] ADD CONSTRAINT [PK_PitTranRequest] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTranRequest_idx01] ON [dbo].[PitTranRequest] ([TicketNumber], [TranType], [RecStatus], [UUID], [SettleUUID], [AgentCodeIn]) INCLUDE ([FollowBy]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTranRequest_idx01] ON [dbo].[PitTranRequest] ([TicketNumber], [TranType], [RecStatus], [UUID], [SettleUUID], [AgentCodeIn]) INCLUDE ([FollowBy])
 GO

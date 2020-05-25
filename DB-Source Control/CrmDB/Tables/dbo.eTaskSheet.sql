@@ -23,13 +23,13 @@ CREATE TABLE [dbo].[eTaskSheet]
 [wFollowUpDt] [datetime2] NOT NULL CONSTRAINT [DF_eTaskSheet_wFollowedDt] DEFAULT ('1900-01-01'),
 [wFollowUpBy] [bigint] NOT NULL CONSTRAINT [DF_eTaskSheet_wFollowedBy] DEFAULT ((0)),
 [wUsrRid] [bigint] NOT NULL CONSTRAINT [DF_eTaskSheet_wUsrRid] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eTaskSheet] ADD CONSTRAINT [PK_eTaskSheet] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eTaskSheet] ADD CONSTRAINT [PK_eTaskSheet] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eTaskSheet03] ON [dbo].[eTaskSheet] ([wDate]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eTaskSheet03] ON [dbo].[eTaskSheet] ([wDate])
 GO
-CREATE NONCLUSTERED INDEX [PI_eTaskSheet02] ON [dbo].[eTaskSheet] ([wDate]) INCLUDE ([wCompNo], [wContent], [wCounterRid], [wCrtBy], [wCrtDt], [wDeptCd], [wHasDoc], [wIsInhouse], [wRelateAgentCodeIn], [wRelatedRid], [wRelatedType], [wRemark], [wStatus], [wSubTaskType], [wTaskSheetStatus], [wTaskType], [wUpdBy], [wUpdDt], [wUsrRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eTaskSheet02] ON [dbo].[eTaskSheet] ([wDate]) INCLUDE ([wCompNo], [wContent], [wCounterRid], [wCrtBy], [wCrtDt], [wDeptCd], [wHasDoc], [wIsInhouse], [wRelateAgentCodeIn], [wRelatedRid], [wRelatedType], [wRemark], [wStatus], [wSubTaskType], [wTaskSheetStatus], [wTaskType], [wUpdBy], [wUpdDt], [wUsrRid])
 GO
-CREATE NONCLUSTERED INDEX [PI_eTaskSheet01] ON [dbo].[eTaskSheet] ([wRelatedType], [wRelatedRid], [wStatus]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eTaskSheet01] ON [dbo].[eTaskSheet] ([wRelatedType], [wRelatedRid], [wStatus])
 GO

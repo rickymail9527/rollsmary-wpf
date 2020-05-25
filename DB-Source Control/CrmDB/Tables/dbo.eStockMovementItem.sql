@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[eStockMovementItem]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eStockMovementItem] ADD CONSTRAINT [PK_eStockMovementDtlRid] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eStockMovementItem] ADD CONSTRAINT [PK_eStockMovementDtlRid] PRIMARY KEY CLUSTERED  ([RowID])
 GO

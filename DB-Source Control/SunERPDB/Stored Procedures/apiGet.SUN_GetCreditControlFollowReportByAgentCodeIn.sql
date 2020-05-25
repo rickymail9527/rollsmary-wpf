@@ -9,6 +9,7 @@ CREATE PROCEDURE [apiGet].[SUN_GetCreditControlFollowReportByAgentCodeIn]
 
 		exec apiGet.SUN_GetCreditControlFollowReportByAgentCodeIn '1000031235', '2020-02-21'
 		
+
 	*/
 	@pAgentCodeIn	VARCHAR(14),
 	@pRecDate		DATE
@@ -27,7 +28,10 @@ BEGIN
 		@sUpLvlAgentCodeIn		VARCHAR(14),
 		@sLabelJson				NVARCHAR(MAX),
 		@sNow					DATETIME2(7)	= dbo.fnUTC8Now(),
-		@sMaxTagDate			DATE
+		@sMaxTagDate			DATE,
+		@sIsDirectCreditAcc		CHAR(1) = 'N'
+
+
 	
 	DECLARE
 		@sDataType  VARCHAR(5) = 'DATE',
@@ -86,11 +90,29 @@ BEGIN
 		RealRtnAmt			NUMERIC(18, 4), -- 已回本金額
 		RealPenaltyRtnAmt	NUMERIC(18, 4), -- 已回息金額
 		HaveSolution		CHAR(1),		-- 有冇方案
-		PresidentAppointment CHAR(1)     -- 總裁約見
+		PresidentAppointment CHAR(1),     -- 總裁約見
+		DirectCreditAccOverdueHKD		NUMERIC(22,4),		-- 全線過期 (直接授信) added on 08/04/2020 OP#35717 (SunPeople 信貸監控新增直接授信數據)
+		DirectCreditAccAmountHKD		NUMERIC(22,4),		-- 全線借貸 (直接授信) 	
+		DirectCreditAccDayPassed		INT,				-- 全線最長天期(直接授信
+		DirectCreditAccPenaltyHKD		NUMERIC(22,4),		-- 全線罰息 (直接授信) 	
+		DirectCreditAccRtnAmt			NUMERIC(22, 4),		-- 全線本日回款
+		DirectCreditAccFreezeAmtHKD		NUMERIC(22,4),		-- 全線已凍結 (直接授信) 	
+		IsDirectCreditAcc				CHAR(1)				-- 是否直接授信
 
 	);
 	SELECT * FROM @sRtnLst RETURN
-	*/
+	--*/
+
+	CREATE TABLE #sAgentGrouping (
+    	wAgentCodeIn		VARCHAR(14) NOT NULL,
+        wLvlAgentCodeIn		VARCHAR(14)	NOT NULL,
+        wAgentLevel			INT
+    )
+
+	CREATE TABLE #sAgentGroupingList (
+    	wAgentCodeIn		VARCHAR(14) NOT NULL,
+        wLvlAgentCodeIn		VARCHAR(14)	NOT NULL
+    )
 
     CREATE TABLE #sLabel
 	(
@@ -121,7 +143,7 @@ BEGIN
 		NextOverdueAmt				NUMERIC(22,4),-- 到期數 
 		PenaltyRtnAmt				NUMERIC(22, 4), --當天回息金額				
 		DayPassed					INT,		  -- 最長天期
-		PenaltyHKD					NUMERIC(22,4),-- 罰息 
+		Penalty						NUMERIC(22,4),-- 罰息 
 		CreditAmt					NUMERIC(22,4),-- 總信貸額
 		ContactType					VARCHAR(10), --聯絡方式
 		ContactTypeTitle			NVARCHAR(50), --聯絡方式Title
@@ -152,6 +174,13 @@ BEGIN
 		RealPenaltyRtnAmt			NUMERIC(18, 4), -- 已回息金額
 		HaveSolution				CHAR(1),		-- 有冇方案
 		PresidentAppointment		CHAR(1),       -- 總裁約見
+		DirectCreditAccOverdueHKD	NUMERIC(22,4),		-- 全線過期 (直接授信)  
+		DirectCreditAccAmountHKD	NUMERIC(22,4),		-- 全線借貸 (直接授信) 	
+		DirectCreditAccDayPassed	INT,				-- 全線最長天期(直接授信
+		DirectCreditAccPenaltyHKD	NUMERIC(22,4),		-- 全線罰息 (直接授信) 	
+		DirectCreditAccRtnAmt		NUMERIC(22, 4),		-- 全線本日回款
+		DirectCreditAccFreezeAmtHKD	NUMERIC(22,4),		-- 全線已凍結 (直接授信) 	
+		IsDirectCreditAcc			CHAR(1)				-- 是否直接授信
 	)
 
 	CREATE TABLE #sCurrRate_CreditAmt
@@ -290,6 +319,9 @@ BEGIN
 				FontColor
 			FROM #sLabel
 			FOR JSON PATH, INCLUDE_NULL_VALUES)
+
+	SELECT @sIsDirectCreditAcc= 'Y' FROM #sLabel AS sl
+	WHERE sl.LabelCode = 'DIRECTCREDITACC'
 
 	-- CreditAmt 相關用既CurrList
 	INSERT INTO #sCurrRate_CreditAmt
@@ -496,7 +528,7 @@ BEGIN
 	    NextOverdueAmt,
 	    PenaltyRtnAmt,
 	    DayPassed,
-	    PenaltyHKD,
+	    Penalty,
 	    CreditAmt,
 	    ContactType,
 	    ContactTypeTitle,
@@ -526,7 +558,14 @@ BEGIN
 	    RealRtnAmt,
 	    RealPenaltyRtnAmt,
 	    HaveSolution,
-	    PresidentAppointment
+	    PresidentAppointment,
+		DirectCreditAccOverdueHKD	,
+		DirectCreditAccAmountHKD	,
+		DirectCreditAccDayPassed	,
+		DirectCreditAccPenaltyHKD	,
+		DirectCreditAccRtnAmt		,
+		DirectCreditAccFreezeAmtHKD	,
+		IsDirectCreditAcc			
 	)
 	SELECT 
 		DISTINCT
@@ -536,7 +575,7 @@ BEGIN
 		ma2.wAgentCode_Display + ' | ' + ma2.wCName,
 		ISNULL(cfs.RecStatus, 'N'),
 		ISNULL(ccfac.FollowAssistantCName, ''),
-		ccf.UserName,
+		ISNULL(ccf.UserName, ''),
 		CASE WHEN scfss.RecStatus = 'T' THEN N'今天已跟進' WHEN scfss.RecStatus = 'P' THEN N'今天跟進中' WHEN scfss.RecStatus = 'W' THEN N'今天待跟進' ELSE N'未需跟進' END, 
 		ISNULL(ciou.wOverdueHKD, 0),
 		ISNULL(ciou.wAmountHKD, 0),
@@ -545,7 +584,7 @@ BEGIN
 		ISNULL(ciou.wAlmostDueHKD, 0),
 		ISNULL(cr.PenaltyRtnAmt, 0),
 		ISNULL(ciou.wDayPassed, 0),
-		ISNULL(cipa.wIOUPenaltyHKD, 0),
+		ROUND(ISNULL(cipa.wIOUPenaltyHKD, 0), 0),
 		ISNULL(cca.CreditAmt, 0),
 		'',
 		'',
@@ -575,7 +614,14 @@ BEGIN
 		ISNULL(ccs.RealRtnAmt,0),
 		ISNULL(ccs.RealPenaltyRtnAmt,0),
 		'',
-		''
+		'',
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		@sIsDirectCreditAcc
 	FROM RollsMary.dbo.mAgent ma
 	LEFT JOIN #sCreditFollowSnapshot scfss 
 		ON ma.wAgentCodeIn = scfss.AgentCodeIn
@@ -613,7 +659,6 @@ BEGIN
 		ma.wAgentCodeIn = @sAgentCodeIn
 
 	
-
 	UPDATE sr 
 	SET 
 		ContactType = ccc.ContactType,
@@ -642,6 +687,152 @@ BEGIN
 		AND lui2.RecCode = ccc.ContactType
 	WHERE ccc.RecStatus = 'A'
 
+	--當有直接授信標籤, 加入全線數據
+	IF (@sIsDirectCreditAcc = 'Y') BEGIN
+
+	DECLARE
+	@sDirectCreditAccAmountHKD		NUMERIC(22,4),		-- 總借貸 (直接授信) 	
+	@sDirectCreditAccOverdueHKD		NUMERIC(22,4),		-- 總過期欠款 (直接授信) 	
+	@sDirectCreditAccPenaltyHKD		NUMERIC(22,4),		-- 罰息 (直接授信) 	
+	@sDirectCreditAccDayPassed		INT,				-- 最長天期(直接授信) 	
+	@sDirectCreditAccRtnAmt			NUMERIC(22,4),				-- 最長天期(直接授信) 	
+	@sDirectCreditAccFreezeAmtHKD	NUMERIC(22,4)					-- 最長天期(直接授信) 	
+			
+	-- getAgentGrouping---------------------------------------------------------------------------------------------
+	INSERT INTO #sAgentGrouping (wAgentCodeIn, wLvlAgentCodeIn, wAgentLevel)
+	SELECT 
+		f.wAgentCodeIn,
+        f.wLvlAgentCodeIn,
+        f.wAgentLevel 
+	FROM Rollsmary.dbo.fnGetDirectCreditAccAgentList(@sAgentCodeIn, 'Y') f WHERE f.wLvlAgentCodeIn = @sAgentCodeIn
+
+	INSERT INTO #sAgentGroupingList
+	(
+	    wAgentCodeIn,
+	    wLvlAgentCodeIn
+	)
+	SELECT 
+		sag.wAgentCodeIn,
+        sag.wLvlAgentCodeIn
+	FROM #sAgentGrouping sag
+	-- IOU---------------------------------------------------------------------------------------------
+	;WITH cteIOUList AS (
+		SELECT 
+			wAgentCodeIn = fil.wLvlAgentCodeIn 
+			,wAmountHKD = ISNULL(miou.wOutstanding, 0) * ISNULL(CASE WHEN miou.wRateType = 'D' THEN scr.FxRate ELSE miou.wFxRate END, 1)
+			,wOverdueHKD = CASE WHEN miou.wOverdue = 'Y' THEN miou.wOutstanding * CASE WHEN miou.wRateType = 'D' THEN scr.FxRate ELSE miou.wFxRate END ELSE 0 END
+			,wAlmostDueHKD = CASE WHEN DATEDIFF(DAY,DATEADD(DAY, -1, DATEADD(DAY, miou.wCreditDay, CAST(ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime) AS DATE))), @sNow) BETWEEN -2 AND 0  THEN 
+							(miou.wAmount - miou.wTotSetAmt) * CASE WHEN miou.wRateType = 'D' THEN scr.FxRate ELSE miou.wFxRate END ELSE 0 END
+			,wFreezeAmtHKD = ISNULL(miou.wFreezeAmt, 0) * ISNULL(CASE WHEN miou.wRateType = 'D' THEN scr.FxRate ELSE miou.wFxRate END, 1)
+			,wDayPassed =CASE WHEN miou.wMType IN ('Y','F')
+						  THEN  
+								DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime,miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1
+						  ELSE
+								DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1
+						  END
+		FROM 
+			RollsMary.dbo.mAgent ma
+		LEFT JOIN RollsMary.dbo.mAgentIOU miou
+			ON miou.wAgentCodeIn = ma.wAgentCodeIn		
+		INNER JOIN #sAgentGroupingList fil -- updated on 26/09/2019
+			ON ma.wAgentCodeIn = fil.wAgentCodeIn 
+		LEFT JOIN #sCurrRate_IOU scr 
+			ON miou.wCurrCode = scr.CurrCode
+		LEFT JOIN #sExcludeLineGrp filLineGrp 
+			ON ma.wLineGrp = filLineGrp.wLineGrp
+		WHERE 
+			miou.wCheckOutDateTime IS NOT NULL
+			AND
+				(
+					(
+					ma.wLineGrp = 'Q'
+					AND miou.wCurDateTime > CAST('30-JUN-2016' AS DATETIME))
+				OR (
+					ma.wLineGrp = 'R'
+					AND miou.wCompNo != 29)
+				OR (filLineGrp.wLineGrp IS NULL And ma.wLineGrp Not In ('Q','R')))
+			AND miou.wMType <> 'CH'
+			--AND (@sShowHoldComm = '' OR (CASE WHEN miou.wRollSource = 'HOLD_COMM' THEN 'Y' ELSE 'N' END = @sShowHoldComm)) -- HOLD佣
+			--AND (@sShowShare = '' OR (CASE WHEN miou.wRollSource IN ('CAPITAL', 'CAPITAL_M') THEN 'Y' ELSE 'N' END = @sShowShare)) -- 股本
+			--AND (@sShowMthInterest = '' OR (CASE WHEN miou.wRollSource IN ('MTHINT', 'MTHINT_M') THEN 'Y' ELSE 'N' END = @sShowMthInterest)) -- 月息
+			--AND (@sShowHoldStore = '' OR (CASE WHEN miou.wRollSource = 'HOLD_STORE' THEN 'Y' ELSE 'N' END = @sShowHoldStore)) -- 凍卡
+		)
+		,cteIOUALL AS (
+		SELECT 
+			cil.wAgentCodeIn
+			,wAmountHKD = SUM(cil.wAmountHKD)
+			,wOverdueHKD = SUM(cil.wOverdueHKD)
+			,wAlmostDueHKD = SUM(cil.wAlmostDueHKD)
+			,wFreezeAmtHKD = SUM(cil.wFreezeAmtHKD)
+			,wDayPassed = MAX(cil.wDayPassed)
+		FROM 
+			cteIOUList cil		
+		GROUP BY 
+			cil.wAgentCodeIn
+	)
+	SELECT @sDirectCreditAccAmountHKD = SUM(wAmountHKD),
+	@sDirectCreditAccDayPassed = MAX(iou.wDayPassed),
+	@sDirectCreditAccOverdueHKD = SUM(iou.wOverdueHKD),
+	@sDirectCreditAccFreezeAmtHKD = SUM(iou.wFreezeAmtHKD)
+	FROM cteIOUALL iou
+	GROUP BY iou.wAgentCodeIn
+	ORDER BY iou.wAgentCodeIn
+	
+	--Penalty-------------------------------------------------------------------------------------------------------------
+	;WITH cteDirectAccIOUPenaltyALL AS (
+		SELECT 
+        	wAgentCodeIn = fil.wLvlAgentCodeIn,
+			wIOUPenalty = SUM(ISNULL(eip.wCurPenalty,0)- ISNULL(eip.wTotSettleAmt,0)),
+			wIOUPenaltyHKD = SUM(ISNULL(eip.wCurPenaltyHKD,0)- ISNULL(eip.wTotSettleAmtHKD,0))
+		FROM RollsMary.dbo.eIOUPenalty AS eip WITH (NOLOCK)
+		INNER JOIN #sAgentGroupingList fil 
+			ON eip.wAgentCodeIn = fil.wAgentCodeIn
+        WHERE 
+        	eip.wActionType = '' 
+			AND eip.wDisable_Current != 1 
+			AND eip.wDisable_Permanent != 1 
+			AND eip.wStatus = 'O'
+			AND 
+			(
+				(ISNULL(eip.wCurPenalty,0) - ISNULL(eip.wTotSettleAmt,0)) > 1
+				OR ISNULL(eip.wCurPenalty,0) - ISNULL(eip.wTotSettleAmt,0) < 0)
+        GROUP BY
+        	fil.wLvlAgentCodeIn
+	
+    )
+	SELECT @sDirectCreditAccPenaltyHKD =  SUM(cda.wIOUPenaltyHKD)
+	FROM 
+		cteDirectAccIOUPenaltyALL cda
+	GROUP BY 
+		cda.wAgentCodeIn
+
+	--RtnAmt------------------------------------------------------------------------------------------------------------------------------------------------------
+	;WITH cteCreditFollowSnapShotALL AS (
+	SELECT 
+		wAgentCodeIn = fil.wLvlAgentCodeIn,
+		cfss.RecStatus,
+		cfss.CreditTeamRID,
+		cfss.CreditFollowRID,
+		cfss.RecDate,
+		cfss.AmtHKD		
+	FROM dbo.CreditFollowSnapshot cfss
+	INNER JOIN #sAgentGroupingList AS fil
+	ON fil.wAgentCodeIn = cfss.AgentCodeIn
+	WHERE 
+	((RecDate = @sRecDate AND @sDataType = 'DATE')
+	OR (@sDataType = 'LIVE')) 
+	AND DataType = @sDataType
+	AND TranType = 'R'
+	)
+	
+	SELECT @sDirectCreditAccRtnAmt =  SUM(ccfssa.AmtHKD)
+	FROM 
+		cteCreditFollowSnapShotALL ccfssa
+	GROUP BY 
+		ccfssa.wAgentCodeIn
+
+	END
+
 
 	SELECT 
 		AgentCodeIn,
@@ -659,7 +850,8 @@ BEGIN
         NextOverdueAmt,
         PenaltyRtnAmt,
         DayPassed,
-        PenaltyHKD,
+        --Penalty,
+		0 AS PenaltyHKD,
         CreditAmt,
         ContactType,
         ContactTypeTitle,
@@ -689,7 +881,14 @@ BEGIN
 		RealRtnAmt,
 		RealPenaltyRtnAmt,
 		HaveSolution,
-		PresidentAppointment
+		PresidentAppointment,
+		ISNULL(@sDirectCreditAccOverdueHKD, 0) As DirectCreditAccOverdueHKD,
+		ISNULL(@sDirectCreditAccAmountHKD, 0) As DirectCreditAccAmountHKD,
+		ISNULL(@sDirectCreditAccDayPassed, 0) As DirectCreditAccDayPassed,
+		ISNULL(@sDirectCreditAccPenaltyHKD, 0) As DirectCreditAccPenaltyHKD,
+		ISNULL(@sDirectCreditAccRtnAmt, 0) As DirectCreditAccRtnAmt,
+		ISNULL(@sDirectCreditAccFreezeAmtHKD, 0) As DirectCreditAccFreezeAmtHKD,
+		IsDirectCreditAcc
 	FROM #sRtn
 
 	IF OBJECT_ID('tempdb..#sRtn') IS NOT NULL
@@ -712,6 +911,11 @@ BEGIN
 	
 	IF OBJECT_ID('tempdb..#sCreditControlTagSnapshot') IS NOT NULL
 		DROP TABLE #sCreditControlTagSnapshot
-
+	
+	IF OBJECT_ID('tempdb..#sAgentGrouping') IS NOT NULL
+		DROP TABLE #sAgentGrouping		
+	
+	IF OBJECT_ID('tempdb..#sAgentGroupingList') IS NOT NULL
+		DROP TABLE #sAgentGroupingList
 END
 GO

@@ -2,13 +2,14 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 /*
 	借貸現況列表 (營運/海外)
 */
 CREATE PROCEDURE [spq].[GetRptSpecialMarkerLst]
 (
 	/*
+	   2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
+	   2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
 		declare @sCompNoXML xml
 		set @sCompNoXML=convert(xml,N'<DataSet><Record wCompNo="10"/><Record wCompNo="10"/><Record wCompNo="62"/><Record wCompNo="18"/><Record wCompNo="61"/><Record wCompNo="70"/></DataSet>')
 		declare @sCageXML xml
@@ -134,6 +135,14 @@ BEGIN
 		wSort2 nvarchar(20),
 		wSort3 nvarchar(20)
 	);
+
+	--外線團
+	SELECT RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth
+	INTO #sCompanyLineGrp
+	FROM dbo.mCompanyLineGrp AS mclg 
+	WHERE mclg.wLineGrp <> '' AND mclg.wHaveCounter = 1 and wLineGrp in('R',N'外OW','F') and wExpireYearMth <> ''
+	ORDER BY wLineGrp DESC,mclg.wExpireYearMth DESC
+
     ---------------------------------------------------------------------
     Declare @sAgentCount int, @sEndDateTime as datetime
     Declare @sCurrentDate Datetime
@@ -293,12 +302,12 @@ BEGIN
 	;WITH cteAllSpecialIOUTran AS (
 		SELECT RowID, wCurDateTime, wCheckOutDateTime, wRefNo, wCurrCode, wAmount, wTotSetAmt, wTranType, wRemark, wSite,
 		wCreditDay, wFxRate, wType, wLoanDateTime, wBetLocation, wOperateRefNo, wForeignRefNo, wCompNo, wCageCodeIn, wAgentCodeIn,
-		wCustomerRid, wStatus, wRateType, wLastSettleDate, wFxRateHKD
+		wCustomerRid, wStatus, wRateType, wLastSettleDate, wFxRateHKD, wPeriodCodeIn
 		FROM dbo.eSpecialIOUTran AS esit
 		UNION ALL
 		SELECT RowID, wCurDateTime, wCheckOutDateTime, wRefNo, wCurrCode, wAmount, wTotSetAmt, wTranType, wRemark, wSite,
 		wCreditDay, wFxRate, wType, wLoanDateTime, wBetLocation, wOperateRefNo, wForeignRefNo, wCompNo, wCageCodeIn, wAgentCodeIn,
-		wCustomerRid, wStatus, wRateType, wLastSettleDate, wFxRateHKD 
+		wCustomerRid, wStatus, wRateType, wLastSettleDate, wFxRateHKD, wPeriodCodeIn 
 		FROM arch.vwSpecialIOUTran AS vsit WHERE @sUseArchSpecialIOUTran = 'Y'
 	)
     SELECT
@@ -355,6 +364,11 @@ BEGIN
 		LEFT JOIN dbo.mLookUpLang cage ON cage.wType = 'TT_CAGE' AND cage.wCode = iou.wCageCodeIn AND cage.wLang = @pLang
 		INNER JOIN @sCompList c ON c.wCompNo = iou.wCompNo
 		LEFT JOIN #sCurrRate scr ON iou.wCurrCode = scr.wCurrCode
+		INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+		OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE ag.wLineGrp = mclg.wLineGrp
+								AND iou.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
     WHERE
 		--(@pCompNo = '' OR iou.wCompNo IN (SELECT wCompNo FROM @sCompList))
   --  AND
@@ -370,6 +384,7 @@ BEGIN
 		 OR ag.wLineGrp = @pLineGrp
 		 OR ag.wViewGrp = @pLineGrp  --20170505  R#30577 加上wLineGrp處理
 		 )
+    AND NOT ((ISNULL(ag.wLineGrp,'') = 'R' OR ISNULL(ag.wLineGrp,'') = N'OW線' OR ISNULL(ag.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 	AND ((DATEDIFF(DAY, CONVERT(DATE, ISNULL(iou.wCheckOutDateTime,@pCutOffDate)), @pCutOffDate)+1-iou.wCreditDay) > 
 		(CASE WHEN @pShowOverDueOnly = 'N' THEN 
 			((DATEDIFF(DAY, CONVERT(DATE, ISNULL(iou.wCheckOutDateTime,@pCutOffDate)), @pCutOffDate)+1-iou.wCreditDay) -1) 
@@ -399,6 +414,8 @@ BEGIN
 		DROP TABLE #sTmpShareLevelList
 	IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL
 		DROP TABLE #sCurrRate
+	IF OBJECT_ID('tempdb..#sCompanyLineGrp') IS NOT NULL
+	    DROP TABLE #sCompanyLineGrp;
 	EXEC sp_xml_removedocument @sDocHandle
 END
 

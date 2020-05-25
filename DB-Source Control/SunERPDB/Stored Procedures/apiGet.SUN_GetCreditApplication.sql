@@ -69,7 +69,7 @@ SET NOCOUNT ON
 		CASE WHEN (cp.RecStatus IN ('W', 'P') AND (cp.CreatedBy = @pUserID OR @sIsReviewer = 1)) THEN 1 ELSE 0 END AS CanBeCancelled,
 		CASE WHEN cp.RecStatus = 'W' AND @sIsReviewer = 1 THEN 1 ELSE 0 END AS CanBeReviewed,
 		CASE WHEN cp.RecStatus = 'P' AND cp.CreatedBy <> @pUserID AND @sIsApprover = 1 THEN 1 ELSE 0 END AS CanBeApproved,
-		CASE WHEN cp.CreatedBy = @pUserID AND cp.RecStatus = 'R' AND cp.ExaminedDt IS NOT NULL AND DATEDIFF_BIG(millisecond, cp.ExaminedDt, @sNow) <= @sOneDayInMilli THEN 1 ELSE 0 END AS CanBeResubmitted,
+		CASE WHEN cp.CreatedBy = @pUserID AND ((cp.RecStatus = 'R' AND cp.ExaminedDt IS NOT NULL AND DATEDIFF_BIG(millisecond, cp.ExaminedDt, @sNow) <= @sOneDayInMilli) OR (cp.RecStatus = 'T' AND cp.CageDt IS NOT NULL AND DATEDIFF_BIG(millisecond, cp.CageDt, @sNow) <= @sOneDayInMilli)) THEN 1 ELSE 0 END AS CanBeResubmitted,
 		CreditTranRID,
 		RefNo,
 		CreatedBy,
@@ -91,6 +91,10 @@ SET NOCOUNT ON
 		ExaminedDt,
 		ExaminedBy,
 		examiner.wCName AS ExaminerName,
+		CageRemark,
+		CageDt,
+		CageBy,
+		cager.wCName AS CagerName,
 		CurDateTime,		
 		cp.UpdDt,
 		cp.UpdBy,
@@ -98,7 +102,8 @@ SET NOCOUNT ON
 		AppliedBy,
 		appliedBy.wUsrId AS AppliedByUsrID,
 		appliedBy.wCName AS AppliedByName,
-		AppliedDt
+		AppliedDt,
+		cp.NoticeGrp
 	FROM
 		[dbo].[CreditApplication] cp
 	INNER JOIN
@@ -116,8 +121,11 @@ SET NOCOUNT ON
 	LEFT JOIN
 		[RollsMary].[dbo].[mUsr] appliedBy
 	ON cp.AppliedBy = appliedBy.RowID
+	LEFT JOIN
+		[RollsMary].[dbo].[mUsr] cager
+	ON cp.CageBy = cager.RowID
 	WHERE
-	cp.RowID = @pRowID
+		cp.RowID = @pRowID
 	AND
 		(
 			cp.CreatedBy = @pUserID
@@ -125,6 +133,8 @@ SET NOCOUNT ON
 			((@sIsApprover = 1 OR @sIsReadonly = 1) AND (cp.RecStatus <> 'C' OR cp.AppliedBy IS NOT NULL) AND (@sIsApprover <> 1 OR cp.RecStatus <> 'W'))
 		OR
 			@sIsReviewer = 1
+		OR
+			(cp.RecStatus IN ('M', 'T') AND (@sIsApprover = 1 OR @sIsReadonly = 1))
 		)
 END
 GO

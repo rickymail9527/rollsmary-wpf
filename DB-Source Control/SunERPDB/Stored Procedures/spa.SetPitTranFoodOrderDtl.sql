@@ -31,6 +31,7 @@ BEGIN
 		Qty					INT, 
 		Amt					NUMERIC(18,4), 
 		Remark				NVARCHAR(50), 
+		RecStatus			CHAR(1),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		RecordState			VARCHAR(1)
@@ -48,6 +49,7 @@ BEGIN
 	    Qty,
 	    Amt,
 	    Remark,
+		RecStatus,
 	    UpdBy,
 	    UpdDT,
 	    RecordState
@@ -59,6 +61,7 @@ BEGIN
 		Qty						= T.tmp.value('@Qty',					'INT'), 
 		Amt						= T.tmp.value('@Amt',					'NUMERIC(18, 4)'), 
 		Remark					= T.tmp.value('@Remark',				'NVARCHAR(50)'), 
+		RecStatus				= T.tmp.value('@RecStatus',				'CHAR(1)'), 
 		UpdBy					= T.tmp.value('@UpdBy',					'BIGINT'), 
 		UpdDT					= T.tmp.value('@UpdDT',					'DATETIME2(7)'),
 		RecordState				= T.tmp.value('@RecordState',			'VARCHAR(1)')
@@ -89,6 +92,7 @@ BEGIN
 					    Qty,
 					    Amt,
 					    Remark,
+						RecStatus,
 					    UpdBy,
 					    UpdDT
 					)
@@ -99,6 +103,7 @@ BEGIN
                         Qty,
                         Amt,
                         Remark,
+						RecStatus,
                         UpdBy,                       
                         @sUpdDt
 					FROM
@@ -111,8 +116,13 @@ BEGIN
 				END
 				ELSE IF (SELECT RecordState FROM @vDataSet_SetPitTranFoodOrderDtl where wRowNum = @sLoopStart) = 'U' BEGIN						
 
-					SET @pErrCode = 1;
-					RAISERROR ('Update operation is not allowed', 16, 1);
+					UPDATE ptfod
+					SET ptfod.RecStatus = vdssptfod.RecStatus,
+					ptfod.UpdDT = vdssptfod.UpdDT,
+					ptfod.UpdBy = vdssptfod.UpdBy
+					FROM dbo.PitTranFoodOrderDtl ptfod
+					INNER JOIN @vDataSet_SetPitTranFoodOrderDtl AS vdssptfod
+					ON vdssptfod.RowID = ptfod.RowID
 
 				END
 				ELSE IF (SELECT RecordState FROM @vDataSet_SetPitTranFoodOrderDtl where wRowNum = @sLoopStart) = 'D' BEGIN

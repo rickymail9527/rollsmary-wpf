@@ -13,11 +13,11 @@ CREATE TABLE [dbo].[Program]
 [CapitalAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_Program_CapitalAmt] DEFAULT ((0)),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_Program_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_Program_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[Program] ADD CONSTRAINT [PK_Program] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[Program] ADD CONSTRAINT [PK_Program] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [Program_idx01] ON [dbo].[Program] ([ProgramGroupRID]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [Program_idx01] ON [dbo].[Program] ([ProgramGroupRID])
 GO
-CREATE NONCLUSTERED INDEX [Program_idx02] ON [dbo].[Program] ([RefNo]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [Program_idx02] ON [dbo].[Program] ([RefNo])
 GO

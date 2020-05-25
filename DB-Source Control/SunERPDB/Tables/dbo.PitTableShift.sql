@@ -11,9 +11,9 @@ CREATE TABLE [dbo].[PitTableShift]
 [EndDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTableShift_EndDT] DEFAULT ('2099-12-31 00:00:00'),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitShift_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitShift_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[PitTableShift] ADD CONSTRAINT [PK_PitTableShift] PRIMARY KEY CLUSTERED  ([CompNo], [CageCodeIn], [PitDate], [TableRID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTableShift] ADD CONSTRAINT [PK_PitTableShift] PRIMARY KEY CLUSTERED  ([CompNo], [CageCodeIn], [PitDate], [TableRID])
 GO
-CREATE UNIQUE NONCLUSTERED INDEX [PitTableShift_idx01] ON [dbo].[PitTableShift] ([CompNo], [CageCodeIn], [PitDate], [TableRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE UNIQUE NONCLUSTERED INDEX [PitTableShift_idx01] ON [dbo].[PitTableShift] ([CompNo], [CageCodeIn], [PitDate], [TableRID])
 GO

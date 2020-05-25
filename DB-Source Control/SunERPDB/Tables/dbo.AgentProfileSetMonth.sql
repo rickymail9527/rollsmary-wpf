@@ -5,7 +5,7 @@ CREATE TABLE [dbo].[AgentProfileSetMonth]
 [CageYear] [varchar] (4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CageMonth] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [UpdDT] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -84,5 +84,5 @@ BEGIN
 END
 
 GO
-CREATE UNIQUE NONCLUSTERED INDEX [index_unique] ON [dbo].[AgentProfileSetMonth] ([AgentCodeIn], [CageYear], [CageMonth]) ON [OLTP_DFG]
+CREATE UNIQUE NONCLUSTERED INDEX [index_unique] ON [dbo].[AgentProfileSetMonth] ([AgentCodeIn], [CageYear], [CageMonth])
 GO

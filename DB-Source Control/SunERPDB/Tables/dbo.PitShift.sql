@@ -11,7 +11,7 @@ CREATE TABLE [dbo].[PitShift]
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitShift_UpdBy_1] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitShift_UpdDT_1] DEFAULT ([dbo].[fnUTC8Now]()),
 [IsShiftSumPeriod] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitShift_IsShiftSumPeriod] DEFAULT ('N')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -87,7 +87,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitShift] ADD CONSTRAINT [PK_PitShift] PRIMARY KEY CLUSTERED  ([CompNo], [CageCodeIn], [PitDate]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitShift] ADD CONSTRAINT [PK_PitShift] PRIMARY KEY CLUSTERED  ([CompNo], [CageCodeIn], [PitDate])
 GO
-CREATE NONCLUSTERED INDEX [PitShift_idx01] ON [dbo].[PitShift] ([CageCodeIn], [StartDT], [EndDT]) INCLUDE ([PitDate]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitShift_idx01] ON [dbo].[PitShift] ([CageCodeIn], [StartDT], [EndDT]) INCLUDE ([PitDate])
 GO

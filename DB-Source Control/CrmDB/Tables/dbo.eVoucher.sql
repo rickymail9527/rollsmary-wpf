@@ -17,9 +17,9 @@ CREATE TABLE [dbo].[eVoucher]
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wVoucherRid] [bigint] NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eVoucher] ADD CONSTRAINT [PK_eVoucher] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eVoucher] ADD CONSTRAINT [PK_eVoucher] PRIMARY KEY CLUSTERED  ([RowID])
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'Price of Coupon', 'SCHEMA', N'dbo', 'TABLE', N'eVoucher', 'COLUMN', N'wAmount'
 GO

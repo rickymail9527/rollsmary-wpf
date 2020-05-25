@@ -428,6 +428,7 @@ BEGIN
                    (
                        ptc.PitTranRID = ecwlt.RowID
                        AND ecwlt.AgentType = 'GAMBLERS'
+					   AND ptc.IsCust = 'Y'
                    )
             LEFT JOIN dbo.Customer    AS c WITH (NOLOCK)
                 ON c.RowID = ptc.ReferRID
@@ -771,6 +772,7 @@ BEGIN
 					   (
 						   ptc.PitTranRID = ecwlt.RowID
 						   AND ecwlt.AgentType = 'GAMBLERS'
+						   AND ptc.IsCust = 'Y'
 					   )
 				LEFT JOIN dbo.Customer    AS c WITH (NOLOCK)
 					ON c.RowID = ptc.ReferRID
@@ -1197,6 +1199,7 @@ BEGIN
                (
                    ptc.PitTranRID = ecwlt.RowID
                    AND ecwlt.AgentType = 'GAMBLERS'
+				   AND ptc.IsCust = 'Y'
                )
         LEFT JOIN dbo.Customer    AS c WITH (NOLOCK)
             ON c.RowID = ptc.ReferRID

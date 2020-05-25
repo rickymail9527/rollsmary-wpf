@@ -18,9 +18,9 @@ CREATE TABLE [dbo].[eTravelAgencyInvoice]
 [wBedType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wPersonName] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wAgentCode] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eTravelAgencyInvoice] ADD CONSTRAINT [PK_eTravelAgencyInvoice] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eTravelAgencyInvoice] ADD CONSTRAINT [PK_eTravelAgencyInvoice] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eTravelAgencyInvoice_01] ON [dbo].[eTravelAgencyInvoice] ([wHotelBookingRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eTravelAgencyInvoice_01] ON [dbo].[eTravelAgencyInvoice] ([wHotelBookingRid])
 GO

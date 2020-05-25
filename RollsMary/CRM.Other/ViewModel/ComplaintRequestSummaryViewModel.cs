@@ -21,6 +21,9 @@ namespace CRM.Other.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ComplaintRequestSummaryViewModel>(TypeKey);
         }
 
+        private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
+        private string __function_url = "CRM/ComplaintRequest";
+
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.COMPLAINTREQUESTSUMMARY;
             TitleName = Lang.typeCOMPLAINTREQUESTSUMMARY_Core;
@@ -34,12 +37,16 @@ namespace CRM.Other.ViewModel {
         private ChromiumWebBrowser _winFormsBrowser;
         public WindowsFormsHost ComplaintRequestSummaryWindowsFormsHost {
             get {
-                var sysMode = RollsMary.Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == "SUNERP_CLIENT_URL" && w.wType == "SYS").FirstOrDefault();
+                if (SysInfo.IsDownTimeMode) {
+                    __sunerp_url_item_code = "SUNERP_CLIENT_DOWNTIME_URL";
+                }
+
+                var sysMode = SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;
                 }
-                _winFormsBrowser = new ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "CRM/ComplaintRequest");
+                _winFormsBrowser = new ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
                 _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                 _winFormsBrowser.MenuHandler = new MenuHandler();
                 _winFormsBrowser.FrameLoadEnd += _winFormBrowser_FrameLoadEnd;

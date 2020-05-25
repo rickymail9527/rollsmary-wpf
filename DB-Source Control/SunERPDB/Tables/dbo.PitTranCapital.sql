@@ -19,7 +19,7 @@ CREATE TABLE [dbo].[PitTranCapital]
 [VoidUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCapital_VoidUUID] DEFAULT (''),
 [VoidBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranCapital_UpdBy1] DEFAULT ((0)),
 [VoidDT] [datetime2] NULL CONSTRAINT [DF_PitTranCapital_UpdDT1] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -95,7 +95,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranCapital] ADD CONSTRAINT [PK_PitTranCapital] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranCapital] ADD CONSTRAINT [PK_PitTranCapital] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTranCapital_idx01] ON [dbo].[PitTranCapital] ([PitTranRID], [PitDate], [RecType], [IsAddCapital], [SeqNo], [UUID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTranCapital_idx01] ON [dbo].[PitTranCapital] ([PitTranRID], [PitDate], [RecType], [IsAddCapital], [SeqNo], [UUID])
 GO

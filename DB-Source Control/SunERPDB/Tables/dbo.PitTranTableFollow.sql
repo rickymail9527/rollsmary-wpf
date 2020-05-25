@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[PitTranTableFollow]
 [StartDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranTableFollow_StartDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranTableFollow_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranTableFollow_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -84,7 +84,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranTableFollow] ADD CONSTRAINT [PK_PitTranTableFollow] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranTableFollow] ADD CONSTRAINT [PK_PitTranTableFollow] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTranTableFollow_idx01] ON [dbo].[PitTranTableFollow] ([CompNo], [CageCodeIn], [CrtTimestamp], [TableRID], [FollowBy]) INCLUDE ([RecStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTranTableFollow_idx01] ON [dbo].[PitTranTableFollow] ([CompNo], [CageCodeIn], [CrtTimestamp], [TableRID], [FollowBy]) INCLUDE ([RecStatus])
 GO

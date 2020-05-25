@@ -45,7 +45,7 @@ BEGIN
 			ptfo.CustType,
 			ptfo.CustReferRID,
 			ptfo.CustName,
-			ptfo.LocationRID,
+			ptfo.LocationName, -- updated on 16/04/2020
 			'T' AS RecStatus,
 			@pUpdBy AS UpdBy,
 			@sUpdDT AS UpdDT
