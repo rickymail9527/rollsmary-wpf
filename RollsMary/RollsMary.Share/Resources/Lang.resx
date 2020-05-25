@@ -34035,4 +34035,10 @@
   <data name="msgPlsChooseFollowUpTogetherAgent" xml:space="preserve">
     <value>請選擇共同跟進戶口</value>
   </data>
+  <data name="txtPITPAD" xml:space="preserve">
+    <value>PitPad</value>
+  </data>
+  <data name="txtQRCODE" xml:space="preserve">
+    <value>QRCode</value>
+  </data>
 </root>

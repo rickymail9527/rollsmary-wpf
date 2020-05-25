@@ -95,6 +95,17 @@ namespace RollsMary.Rolling.ViewModel {
                         pText_Text = Lang.global_txtRefNo
                     });
 
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList2,
+                        pSeq = 7,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ShowType = UcListShowType.ListBox,
+                        pUcList_ItemList = Share.Global.OptionLst.Pit.RequestSourceTypeLst.Options,
+                        pUcList_ItemListName = Lang.wChannel,
+                        pUcList_SelectionMode = SelectionMode.Single,
+                    });
+
                     _spvm.UcList1VM.ItemList.Where(q => q.Key == "W" || q.Key == "I").ToList().ForEach(c => c.IsSelected = true);
                 }
 
@@ -438,7 +449,8 @@ namespace RollsMary.Rolling.ViewModel {
                     pStartDT = _spvm.UcDateTimePeriodVM.wFmDateTime,
                     pEndDT = _spvm.UcDateTimePeriodVM.wToDateTime,
                     pRecStatus = _pStatus,
-                    pReferNo = _spvm.wText2
+                    pReferNo = _spvm.wText2,
+                    pSourceType = _spvm.UcList2VM.SelectedValue
                 };
 
                 GetPitRequestListCountRt _rtCount = new GetPitRequestListCountRt() {
@@ -495,7 +507,8 @@ namespace RollsMary.Rolling.ViewModel {
                                                           item.RecStatus,
                                                           item.UpdBy,
                                                           item.ToAgentCodeIn,
-                                                          item.ToAgentCodeInDisplay
+                                                          item.ToAgentCodeInDisplay,
+                                                          item.SourceType,
                                                       } into x
                                                       select new PitTicketItemModel_Normal {
                                                           TicketNumber = x.Key.TicketNumber,
@@ -520,7 +533,8 @@ namespace RollsMary.Rolling.ViewModel {
                                                           RecStatus = x.Key.RecStatus,
                                                           UpdBy = x.Key.UpdBy ?? 0,
                                                           ToAgentCodeIn = x.Key.ToAgentCodeIn,
-                                                          ToAgentCodeInDisplay = x.Key.ToAgentCodeInDisplay
+                                                          ToAgentCodeInDisplay = x.Key.ToAgentCodeInDisplay,
+                                                          SourceType = x.Key.SourceType
                                                       };
                             List<PitListItem> _lst_Normal = new List<PitListItem>();
                             List<PitTicketItemModel_Normal> _ticketLst_Normal = new List<PitTicketItemModel_Normal>();
@@ -1601,6 +1615,8 @@ namespace RollsMary.Rolling.ViewModel {
             public char? RecStatus { get; set; }
             public string ToAgentCodeIn { get; set; }
             public string ToAgentCodeInDisplay { get; set; }
+
+            public string SourceType { get; set; }
         }
 
         public class PitTicketItemModel_WorkStart : INotifyPropertyChanged {
@@ -1668,6 +1684,8 @@ namespace RollsMary.Rolling.ViewModel {
             public char IsExistedRefNo { get; set; }
             public char FollowUpTogether { get; set; }
             public char IsEnableFollowUpTogether { get; set; }
+
+            public string SourceType { get; set; }
         }
     }
 }

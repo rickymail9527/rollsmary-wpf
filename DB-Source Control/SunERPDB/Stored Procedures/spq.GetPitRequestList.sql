@@ -15,7 +15,8 @@ CREATE PROCEDURE [spq].[GetPitRequestList]
 	@pStartDT			DATETIME2(7),
 	@pEndDT				DATETIME2(7),
 	@pRecStatus			VARCHAR(20),  -- 可接受多於一個recstatus
-	@pReferNo			VARCHAR(15)
+	@pReferNo			VARCHAR(15),
+	@pSourceType		VARCHAR(15)
 AS
 BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
@@ -31,10 +32,11 @@ BEGIN
 	@sStartDT			DATETIME2(7) = @pStartDT,
 	@sEndDT				DATETIME2(7) = @pEndDT,
 	@sRecStatus			VARCHAR(20) = @pRecStatus,  -- 可接受多於一個recstatus
-	@sReferNo			VARCHAR(15) = @pReferNo
+	@sReferNo			VARCHAR(15) = @pReferNo,
+	@sSourceType		VARCHAR(15) = @pSourceType
 
 	/*
-DECLARE @sResult TABLE
+	DECLARE @sResult TABLE
 	(
 		RowID					BIGINT,	
 		TicketNumber			VARCHAR(10),
@@ -82,52 +84,53 @@ DECLARE @sResult TABLE
 		CardCode                NVARCHAR(5),  
 		BTARefNo				VARCHAR(30),
 		ToAgentCodeIn           VARCHAR(14),
-		ToAgentCodeInDisplay    NVARCHAR(30)
+		ToAgentCodeInDisplay    NVARCHAR(30),
+		SourceType				VARCHAR(15)
 	)
 	select * from @sResult return
 	--*/
 
 	
 
-CREATE TABLE #sPitTranRequest
+	CREATE TABLE #sPitTranRequest
 	(
-		RowID BIGINT,
-		TicketNumber VARCHAR(10),
-		TickType VARCHAR(5),
-		ReferTable VARCHAR(30),
-		ReferRID BIGINT,
-		AgentCodeIn VARCHAR(14),
-		AuthAgentCodeIn VARCHAR(14),
-		AgentCode NVARCHAR(20),
-		AgentCodeInDisplay NVARCHAR(30),
-		AuthAgentCodeInDisplay NVARCHAR(30),
-		AgentCName NVARCHAR(50),
-		CustType VARCHAR(10),
-		CustReferRID BIGINT,
-		CustName NVARCHAR(50),
-		CustTel VARCHAR(20),
-		TranType VARCHAR(20),
-		TicketRecStatus CHAR(1),
-		RecStatus CHAR(1),
-		RequestRemark NVARCHAR(2000),
-		ResponseRemark NVARCHAR(2000),
-		IsIVR CHAR(1),
-		FollowBy BIGINT,
-		FollowByStaffName NVARCHAR(30),
-		UUID VARCHAR(30),
-		SettleUUID VARCHAR(30),
-		UpdBy BIGINT,
-		UpdByStaffName NVARCHAR(30),
-		UpdDT DATETIME2(7),
-		AUCOMM	CHAR(1),	
-		AUIOU	CHAR(1),
-		AUSTORE	CHAR(1),
-		AUOTHER	CHAR(1),
-		LabelCashSecretPlay		CHAR(1),
-		LabelCreditSecretPlay	CHAR(1),
-		SeqNo INT,
-		IVRPwd VARCHAR(500)
-		
+		RowID						BIGINT,
+		TicketNumber				VARCHAR(10),
+		TickType					VARCHAR(5),
+		ReferTable					VARCHAR(30),
+		ReferRID					BIGINT,
+		AgentCodeIn					VARCHAR(14),
+		AuthAgentCodeIn				VARCHAR(14),
+		AgentCode					NVARCHAR(20),
+		AgentCodeInDisplay			NVARCHAR(30),
+		AuthAgentCodeInDisplay		NVARCHAR(30),
+		AgentCName					NVARCHAR(50),
+		CustType					VARCHAR(10),
+		CustReferRID				BIGINT,
+		CustName					NVARCHAR(50),
+		CustTel						VARCHAR(20),
+		TranType					VARCHAR(20),
+		TicketRecStatus				CHAR(1),
+		RecStatus					CHAR(1),
+		RequestRemark				NVARCHAR(2000),
+		ResponseRemark				NVARCHAR(2000),
+		IsIVR						CHAR(1),
+		FollowBy					BIGINT,
+		FollowByStaffName			NVARCHAR(30),
+		UUID						VARCHAR(30),
+		SettleUUID					VARCHAR(30),
+		UpdBy						BIGINT,
+		UpdByStaffName				NVARCHAR(30),
+		UpdDT						DATETIME2(7),
+		AUCOMM						CHAR(1),	
+		AUIOU						CHAR(1),
+		AUSTORE						CHAR(1),
+		AUOTHER						CHAR(1),
+		LabelCashSecretPlay			CHAR(1),
+		LabelCreditSecretPlay		CHAR(1),
+		SeqNo						INT,
+		IVRPwd						VARCHAR(500),
+		SourceType					VARCHAR(15)
 	);
 
 	CREATE TABLE #sPitTranRequestDtl(
@@ -161,15 +164,12 @@ CREATE TABLE #sPitTranRequest
 	)
 
 	CREATE TABLE #sAuthAccess(
-	AgentCodeIn VARCHAR(14),
-	AUCOMM	CHAR(1),	
-	AUIOU	CHAR(1),
-	AUSTORE	CHAR(1),
-	AUOTHER	CHAR(1),
+		AgentCodeIn VARCHAR(14),
+		AUCOMM	CHAR(1),	
+		AUIOU	CHAR(1),
+		AUSTORE	CHAR(1),
+		AUOTHER	CHAR(1),
 	)
-	
-
-	
 
 	IF (@sStartDT IS NOT NULL AND @sEndDT IS NULL)BEGIN
 		SET @sEndDT = dbo.fnUTC8Now()
@@ -205,6 +205,7 @@ CREATE TABLE #sPitTranRequest
 			OR (ptr.UpdDT BETWEEN @sStartDT AND @sEndDT ))
 		AND (@sReferNo = '' OR ptrd.ReferNo = @sReferNo)
 		AND ptrd.RollType NOT IN ('BPLAY')
+		AND (@sSourceType = '' OR @sSourceType = ptr.SourceType)
 	GROUP BY 
 		ptr.CompNo,
 		ptr.CageCodeIn,
@@ -249,7 +250,8 @@ CREATE TABLE #sPitTranRequest
 		LabelCashSecretPlay,
 		LabelCreditSecretPlay,
 	    SeqNo,
-		IVRPwd
+		IVRPwd,
+		SourceType
 	)
 	SELECT 
 		ptr.RowID,
@@ -287,7 +289,8 @@ CREATE TABLE #sPitTranRequest
 		CASE WHEN ma.wType IN ('AGENT', 'STORE') AND ISNULL(mae.wLabelCashSecretPlay, 'N') = 'Y' THEN 'Y' ELSE 'N' END,
 		CASE WHEN ma.wType IN ('AGENT', 'STORE') AND ISNULL(mae.wLabelCreditSecretPlay, 'N') = 'Y' THEN 'Y' ELSE 'N' END,
 		ptr.SeqNo,
-		ptr.IVRPwd
+		ptr.IVRPwd,
+		ptr.SourceType
 	FROM SUNERP.dbo.PitTranRequest ptr
 	INNER JOIN #sShowDataList ssdl
 		ON ssdl.TicketNumber = ptr.TicketNumber
@@ -324,9 +327,9 @@ CREATE TABLE #sPitTranRequest
 
 
 	;WITH cteAuthAccess AS (
-	SELECT wAgentCodeIn, wAuTypeCode, wValue FROM RollsMary.dbo.mAgentAuthAccess maa
-	INNER JOIN #sPitTranRequest sptr ON sptr.AuthAgentCodeIn = maa.wAgentCodeIn
-	WHERE maa.wAuTypeCode IN ('AU_COMM','AU_STORE', 'AU_IOU', 'AUOTHER')
+		SELECT wAgentCodeIn, wAuTypeCode, wValue FROM RollsMary.dbo.mAgentAuthAccess maa
+		INNER JOIN #sPitTranRequest sptr ON sptr.AuthAgentCodeIn = maa.wAgentCodeIn
+		WHERE maa.wAuTypeCode IN ('AU_COMM','AU_STORE', 'AU_IOU', 'AUOTHER')
 	)
 	INSERT INTO #sAuthAccess
 	(
@@ -337,26 +340,26 @@ CREATE TABLE #sPitTranRequest
 	    AUOTHER
 	)
 	SELECT
-	wAgentCodeIn,
-	Max(CASE WHEN wAuTypeCode = 'AU_COMM' THEN wValue END) AS 'AU_COMM',
-	Max(CASE WHEN wAuTypeCode = 'AU_IOU' THEN wValue END) AS 'AU_IOU',
-	Max(CASE WHEN wAuTypeCode = 'AU_STORE' THEN wValue END) AS 'AU_STORE',
-	Max(CASE WHEN wAuTypeCode = 'AUOTHER' THEN wValue END) AS 'AUOTHER'		
+		wAgentCodeIn,
+		Max(CASE WHEN wAuTypeCode = 'AU_COMM' THEN wValue END) AS 'AU_COMM',
+		Max(CASE WHEN wAuTypeCode = 'AU_IOU' THEN wValue END) AS 'AU_IOU',
+		Max(CASE WHEN wAuTypeCode = 'AU_STORE' THEN wValue END) AS 'AU_STORE',
+		Max(CASE WHEN wAuTypeCode = 'AUOTHER' THEN wValue END) AS 'AUOTHER'		
 	FROM cteAuthAccess group by wAgentCodeIn
 	
 	UPDATE sptr
 	SET sptr.AUCOMM = ISNULL(saa.AUCOMM, 'N'),
-	sptr.AUIOU = ISNULL(saa.AUIOU, 'N'),
-	sptr.AUSTORE = ISNULL(saa.AUSTORE, 'N'),
-	sptr.AUOTHER = ISNULL(saa.AUOTHER, 'N')
+		sptr.AUIOU = ISNULL(saa.AUIOU, 'N'),
+		sptr.AUSTORE = ISNULL(saa.AUSTORE, 'N'),
+		sptr.AUOTHER = ISNULL(saa.AUOTHER, 'N')
 	FROM #sPitTranRequest sptr
 	INNER JOIN #sAuthAccess saa ON saa.AgentCodeIn = sptr.AuthAgentCodeIn
 
 	UPDATE sptr
 	SET sptr.AUCOMM = 'Y',
-	sptr.AUIOU = 'Y',
-	sptr.AUSTORE = 'Y',
-	sptr.AUOTHER = 'Y'
+		sptr.AUIOU = 'Y',
+		sptr.AUSTORE = 'Y',
+		sptr.AUOTHER = 'Y'
 	FROM #sPitTranRequest sptr WHERE sptr.CustType = 'OWNER'
 
 	INSERT INTO #sPitTranRequestDtl
@@ -413,80 +416,81 @@ CREATE TABLE #sPitTranRequest
 		--ptrd.RollType = 'CHIPI' 
 
 	    SELECT
-		ptrd.PitTranRequestRID,
-		ptrd.RowID,
-		ptrd.RollTranNo,
-		 '' AS ReferNo,
-		ISNULL(erc.wRefNo, '') AS ATARefNo,
-		ercd.wRefNo AS RollingCenterDtlRefNo
-		FROM
-		#sPitTranRequestDtl ptrd
+			ptrd.PitTranRequestRID,
+			ptrd.RowID,
+			ptrd.RollTranNo,
+			 '' AS ReferNo,
+			ISNULL(erc.wRefNo, '') AS ATARefNo,
+			ercd.wRefNo AS RollingCenterDtlRefNo
+		FROM #sPitTranRequestDtl ptrd
 		LEFT JOIN RollsMary.dbo.eRollingCentreDtl ercd
-		ON ptrd.RollTranNo = ercd.wRefNo
-	    AND ercd.wType = 'ROLLING'
-	    AND ercd.wStatus = 'O'
+			ON ptrd.RollTranNo = ercd.wRefNo
+			AND ercd.wType = 'ROLLING'
+			AND ercd.wStatus = 'O'
 		INNER JOIN RollsMary.dbo.eRollingCentre erc
-		ON erc.wBatchGuid = ercd.wBatchGuid
+			ON erc.wBatchGuid = ercd.wBatchGuid
 		WHERE ptrd.RollTranNo <>''
 		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd.RollTranNo,erc.wRefNo,ercd.wRefNo
+		
 		UNION ALL
+		
 		SELECT
-		ptrd.PitTranRequestRID,
-		ptrd.RowID,
-		'' AS RollTranNo,
-	    ptrd.ReferNo AS ReferNo,
-		ISNULL(erc.wRefNo, '') AS ATARefNo,
-		ercd.wRefNo AS RollingCenterDtlRefNo
-		FROM
-		#sPitTranRequestDtl  ptrd
+			ptrd.PitTranRequestRID,
+			ptrd.RowID,
+			'' AS RollTranNo,
+			ptrd.ReferNo AS ReferNo,
+			ISNULL(erc.wRefNo, '') AS ATARefNo,
+			ercd.wRefNo AS RollingCenterDtlRefNo
+		FROM #sPitTranRequestDtl  ptrd
 		LEFT JOIN RollsMary.dbo.eRollingCentreDtl ercd
-		ON ercd.wRefNo = ptrd.ReferNo
-		AND ercd.wType = 'ECHIP_I' 
+			ON ercd.wRefNo = ptrd.ReferNo
+			AND ercd.wType = 'ECHIP_I' 
 		--AND ercd.wStatus = 'O'
 		INNER JOIN RollsMary.dbo.eRollingCentre erc
 			ON erc.wBatchGuid = ercd.wBatchGuid
 		WHERE ptrd.ReferNo <> '' AND ptrd.RollType = 'CHIPI'
 		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd.ReferNo,erc.wRefNo,ercd.wRefNo
+		
 		UNION ALL
+		
 		SELECT
-		ptrd.PitTranRequestRID,
-		ptrd.RowID,
-		ptrd.RollTranNo,
-	    '' AS ReferNo,
-		ISNULL(erc.wRefNo, '') AS ATARefNo,
-		ptrd.RollTranNo AS RollingCenterDtlRefNo
-		FROM
-		#sPitTranRequestDtl  ptrd
+			ptrd.PitTranRequestRID,
+			ptrd.RowID,
+			ptrd.RollTranNo,
+			'' AS ReferNo,
+			ISNULL(erc.wRefNo, '') AS ATARefNo,
+			ptrd.RollTranNo AS RollingCenterDtlRefNo
+		FROM #sPitTranRequestDtl  ptrd
 		INNER JOIN RollsMary.dbo.eRollingCentreDtl ercd
-		ON ercd.wRefRid = ptrd.PitTranRequestRID
-		AND ercd.wType = 'PITREQUEST' 
+			ON ercd.wRefRid = ptrd.PitTranRequestRID
+			AND ercd.wType = 'PITREQUEST' 
 		INNER JOIN RollsMary.dbo.eRollingCentre erc
 			ON erc.wBatchGuid = ercd.wBatchGuid
 		WHERE ptrd.ReferNo='' AND ercd.wStatus = 'C'
 		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd.ReferNo,erc.wRefNo,ercd.wRefNo,ptrd.RollTranNo
 	),cteBTARefNo AS (
 	    SELECT
-		ptrd.PitTranRequestRID,
-		ptrd.RowID,
-		ptrd.RollTranNo,
-		etdbp.wBPlayTranRefNo AS BTARefNo,
-		et.wCardCode AS CardCode
-		FROM
-		#sPitTranRequestDtl ptrd
+			ptrd.PitTranRequestRID,
+			ptrd.RowID,
+			ptrd.RollTranNo,
+			etdbp.wBPlayTranRefNo AS BTARefNo,
+			et.wCardCode AS CardCode
+		FROM #sPitTranRequestDtl ptrd
 		INNER JOIN RollsMary.dbo.eRollTranDtlBPlay etdbp
-		ON ptrd.RollTranNo = etdbp.wTranNo
+			ON ptrd.RollTranNo = etdbp.wTranNo
 		LEFT JOIN RollsMary.dbo.eRollTran et ON ptrd.RollTranNo = et.wTranNo 
 		WHERE ptrd.RollTranNo <>'' AND ptrd.ShowType IN ('B','BX')
 		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd.RollTranNo,etdbp.wBPlayTranRefNo,et.wCardCode
+		
 		UNION ALL
+		
 		SELECT
-		ptrd.PitTranRequestRID,
-		ptrd.RowID,
-		'' AS RollTranNo,
-		ptrd2.ReferNo AS BTARefNo,
-		'' AS CardCode
-		FROM
-		#sPitTranRequestDtl ptrd
+			ptrd.PitTranRequestRID,
+			ptrd.RowID,
+			'' AS RollTranNo,
+			ptrd2.ReferNo AS BTARefNo,
+			'' AS CardCode
+		FROM #sPitTranRequestDtl ptrd
 		inner JOIN dbo.PitTranRequestDtl ptrd2 ON ptrd.PitTranRequestRID = ptrd2.PitTranRequestRID AND ptrd2.ReferNo <>'' AND ptrd2.RollType = 'BPLAY'
 		--LEFT JOIN RollsMary.dbo.eRollTranDtlBPlay etdbp ON ptrd.ReferNo = etdbp.wBPlayTranRefNo
 		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd2.ReferNo
@@ -550,13 +554,13 @@ CREATE TABLE #sPitTranRequest
 		ISNULL(CASE WHEN ISNULL(ert.wCardCode, '')<>'' THEN ert.wCardCode ELSE cbrn.CardCode END,'') AS CardCode,
 		ISNULL(cbrn.BTARefNo, '') AS BTARefNo,
 		ptrd.ToAgentCodeIn,
-		ptrd.ToAgentCodeInDisplay
+		ptrd.ToAgentCodeInDisplay,
+		ptr.SourceType
 	FROM #sPitTranRequest ptr
 	INNER JOIN #sPitTranRequestDtl ptrd ON ptrd.PitTranRequestRID = ptr.RowID
 	LEFT JOIN cteATARefNo carn ON carn.RollTranNo = ptrd.RollTranNo AND carn.PitTranRequestRID = ptrd.PitTranRequestRID AND ptrd.RowID = carn.RowID
 	LEFT JOIN Rollsmary.dbo.eRollTran ert ON ert.wTranNo = carn.RollingCenterDtlRefNo
 	LEFT JOIN cteBTARefNo cbrn ON cbrn.RollTranNo = ptrd.RollTranNo AND cbrn.PitTranRequestRID = ptrd.PitTranRequestRID AND ptrd.RowID = cbrn.RowID
-	
 	ORDER BY case when (ptr.TickType = 'B') then 1 else 2 END,  ptr.TicketNumber,ptr.SeqNo 
 
 

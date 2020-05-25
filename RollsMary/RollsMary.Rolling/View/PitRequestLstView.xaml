@@ -369,6 +369,7 @@
 
                                                         <DataGridTextColumn Binding="{Binding TicketRecStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestStatusLst.Options}}" Header="{x:Static lang:Lang.txtRecStatus}" />
                                                         <DataGridTextColumn Binding="{Binding FollowByStaffName}" Header="{x:Static lang:Lang.wFollowStaff}" />
+                                                        <DataGridTextColumn Binding="{Binding SourceType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestSourceTypeLst.Options}}" Header="{x:Static lang:Lang.wChannel}" />
                                                     </DataGrid.Columns>
 
                                                     <!--  GetPitRequestLst  -->
@@ -1083,6 +1084,7 @@
                                                                 </DataTemplate>
                                                             </DataGridTemplateColumn.CellTemplate>
                                                         </DataGridTemplateColumn>
+                                                        <DataGridTextColumn Binding="{Binding SourceType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestSourceTypeLst.Options}}" Header="{x:Static lang:Lang.wChannel}" />
                                                     </DataGrid.Columns>
 
                                                     <!--  GetPitRequestLst  -->

@@ -68,6 +68,7 @@
     <Parameter Name="pEndDT" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pRecStatus" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pReferNo" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pSourceType" Type="System.String" DbType="VarChar(15)" />
     <ElementType Name="GetPitRequestListResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="TicketNumber" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
@@ -116,6 +117,7 @@
       <Column Name="BTARefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="ToAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="ToAgentCodeInDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="SourceType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

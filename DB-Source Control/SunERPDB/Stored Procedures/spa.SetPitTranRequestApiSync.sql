@@ -90,6 +90,7 @@ BEGIN
 		IVRType				VARCHAR(20), -- added on 12/02/2020
 		TableTranRID		BIGINT, -- added on 12/02/2020
 		AppointmentCode		VARCHAR(14),  -- added on 12/02/2020
+		SourceType			VARCHAR(15),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		-- InsertSeqNo			INT,
@@ -125,6 +126,7 @@ BEGIN
 		IVRType				VARCHAR(20), -- added on 12/02/2020
 		TableTranRID		BIGINT, -- added on 12/02/2020
 		AppointmentCode		VARCHAR(14),  -- added on 12/02/2020
+		SourceType			VARCHAR(15),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		InsertSeqNo			INT,
@@ -223,6 +225,7 @@ BEGIN
 		IVRType,  -- added on 12/02/2020
 		TableTranRID,  -- added on 12/02/2020
 		AppointmentCode,  -- added on 12/02/2020
+		SourceType,
 	    UpdBy,
 	    UpdDT,
 	    RecordState
@@ -266,6 +269,7 @@ BEGIN
 		END AS IVRType,  -- added on 12/02/2020
 		ptra.TableTranRID AS TableTranRID,  -- added on 12/02/2020
 		ptra.AppointmentCode AS AppointmentCode,  -- added on 12/02/2020
+		'PITPAD' AS SourceType,
 		@pUpdBy AS UpdBy, -- added on 21/02/2020
 		@sNow AS UpdDT,
 		'I' AS RecordState
@@ -347,6 +351,7 @@ BEGIN
 	    IVRType,
 	    TableTranRID,
 	    AppointmentCode,
+		SourceType,
 	    UpdBy,
 	    UpdDT,
 	    InsertSeqNo,
@@ -380,6 +385,7 @@ BEGIN
 		ssptr.IVRType,
 		ssptr.TableTranRID,
 		ssptr.AppointmentCode,
+		ssptr.SourceType,
 		ssptr.UpdBy,
 		ssptr.UpdDT,
 		ROW_NUMBER() OVER (PARTITION BY ssptr.SeqNo ORDER BY ImportRID) AS InsertSeqNo,
@@ -531,6 +537,7 @@ BEGIN
 				sdsptr.IVRType,
 				sdsptr.TableTranRID,
 				sdsptr.AppointmentCode,
+				sdsptr.SourceType,
 				sdsptr.UpdBy,
 				sdsptr.UpdDT,
 				sdsptr.RecordState
