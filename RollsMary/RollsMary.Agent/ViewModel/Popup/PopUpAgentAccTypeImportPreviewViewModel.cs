@@ -11,9 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data;
-using System.Data.OleDb;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
@@ -146,42 +144,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         private async void LoadImportData(string fileName) {
             try {
-                //IsBusy = true;
-                var lst = await Task.Run(() => {
-                    Thread.Sleep(200);
-                    IsBusy = true;
-                    string strConn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + fileName + "; Extended Properties=\"Excel 12.0;HDR=YES;IMEX=0\"";
-                    OleDbConnection conn = new OleDbConnection(strConn);
-                    conn.Open();
-                    string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
-                    OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
-
-                    OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
-
-                    List<AgentAccTypeImportModel> ImportLst = new List<AgentAccTypeImportModel>();
-                    int tryParse = 0;
-                    while (myReader.Read()) {
-                        AgentAccTypeImportModel data = new AgentAccTypeImportModel();
-                        data.AgentCode_Old = (string)myReader["戶口"].ToString();
-                        data.AccountType_Org = (string)myReader["由層級（舊）"].ToString();
-                        data.AccountType_New = (string)myReader["特批至至層級（新）"].ToString();
-                        if (int.TryParse(myReader["級別延伸時間(月)"].ToString(), out tryParse)) {
-                            data.LevelDate_ExtendMonth = tryParse;
-                        }
-                        if (int.TryParse(myReader["會籍延伸日期(月)"].ToString(), out tryParse)) {
-                            data.MemberDate_ExtendMonth = tryParse;
-                        }
-                        data.SpecApprovalTypeTitle = (string)myReader["特批標示(必填)"].ToString();
-                        data.Remark = (string)myReader["備註(必填)"].ToString();
-
-                        //data.wSpecApproveType = SpecApproveTypeOptLst.Options.Where(w => w.Title == data.wSpecApproveType).FirstOrDefault()?.Key;
-
-                        ImportLst.Add(data);
-                    }
-
-                    conn.Close();
-                    return ImportLst;
-                });
+                IsBusy = true;
+                List<AgentAccTypeImportModel> lst = await Task.Run(() => RollsMary.Share.Utils.ImportFromExcelWithModelDesc<AgentAccTypeImportModel>(fileName));
                 importExcelLst = lst;
                 ImportAccTypeLst = new ObservableCollection<SetProcessImportManualAgentAccountTypeV4Result>();
                 if (importExcelLst.Count() > 0) {
