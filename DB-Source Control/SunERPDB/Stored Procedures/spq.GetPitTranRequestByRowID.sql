@@ -45,6 +45,7 @@ BEGIN
 		RollType				VARCHAR(20), -- dbo.PitTranRequestDtl
 		CurrCode				VARCHAR(3), -- dbo.PitTranRequestDtl
 		Amt						NUMERIC(18,4), -- dbo.PitTranRequestDtl
+		ToAgentCodeIn			VARCHAR(14), -- dbo.PitTranRequestDtl -- added on 14/05/2020
 		RequestRemark			NVARCHAR(2000),
 		ResponseRemark			NVARCHAR(2000),
 		UUID					VARCHAR(30),
@@ -116,6 +117,7 @@ BEGIN
 		ptrd.RollType,
 		ptrd.CurrCode,
 		ptrd.Amt,
+		ptrd.ToAgentCodeIn, -- added on 14/05/2020
 		ptr.RequestRemark,
         ptr.ResponseRemark,
         ptr.UUID,

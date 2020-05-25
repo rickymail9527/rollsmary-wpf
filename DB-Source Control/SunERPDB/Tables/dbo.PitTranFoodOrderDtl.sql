@@ -6,6 +6,7 @@ CREATE TABLE [dbo].[PitTranFoodOrderDtl]
 [Qty] [int] NOT NULL,
 [Amt] [numeric] (18, 4) NOT NULL,
 [Remark] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranFoodOrderDtl_RecStatus] DEFAULT ('P'),
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranFoodOrderDtl_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
 )
@@ -14,7 +15,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE TRIGGER [dbo].[trePitTranFoodOrderDtl] ON [dbo].[PitTranFoodOrderDtl]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -82,7 +82,6 @@ BEGIN
         DEALLOCATE curData
 	END
 END
-
 GO
 ALTER TABLE [dbo].[PitTranFoodOrderDtl] ADD CONSTRAINT [PK_PitTranFoodOrderDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO

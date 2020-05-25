@@ -33,7 +33,8 @@ BEGIN
 		Qty					INT,
 		LocationName		NVARCHAR(500), -- updated on 16/04/2020
 		RecStatus			CHAR(1), 
-		UpdDT				DATETIME2(7)
+		UpdDT				DATETIME2(7),
+		OrderUpdDT			DATETIME2(7)
 	)
 	--*/
 
@@ -46,7 +47,8 @@ BEGIN
 		Qty					INT,
 		LocationName		NVARCHAR(500), -- updated on 16/04/2020
 		RecStatus			CHAR(1), 
-		UpdDT				DATETIME2(7)
+		UpdDT				DATETIME2(7),
+		OrderUpdDT			DATETIME2(7)
 	)
 
 	DECLARE
@@ -67,7 +69,8 @@ BEGIN
 	    Qty,
 	    LocationName,
 	    RecStatus,
-	    UpdDT
+	    UpdDT,
+		OrderUpdDT
 	)
 	SELECT 
 		ptdo.RowID,
@@ -76,7 +79,8 @@ BEGIN
 		ISNULL(coq.Qty, 0),
 		ptdo.LocationName,  -- updated on 16/04/2020
 		ptdo.RecStatus,
-		ptdo.UpdDT
+		ptdo.UpdDT,
+		ptdo.CrtTimestamp
 	FROM dbo.PitTranFoodOrder ptdo
 	INNER JOIN RollsMary.dbo.mAgent ma
 		ON ma.wAgentCodeIn = ptdo.AgentCodeIn
@@ -117,7 +121,8 @@ BEGIN
         sdl.Qty,
         sdl.OrderTranNo,
         sdl.AgentCodeDisplay,       
-		sdl.UpdDT
+		sdl.UpdDT,
+		sdl.OrderUpdDT
 	FROM cteResult sdl
 	ORDER BY sdl.wRowNum
 

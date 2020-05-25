@@ -21,4 +21,10 @@ IF NOT EXISTS(SELECT 1 FROM rollsmary.dbo.mFunction WHERE wFunctionCd = 'POPUPAG
 END
 
 
+UPDATE dbo.mParam  SET wParamName ='pSearchType={0}&pDayIssueInterest={1}&pVoucherNo={2}&pShowPJHold={3}&pShowStoreHoldM={4}'  WHERE wFunctionCd ='CHIPSTORE2RPT' AND wParamType = 'UC_DEPS_D'
+
+UPDATE dbo.mParam  SET wParamName ='pSearchType={0}&pDayIssueInterest={1}&pVoucherNo={2}&pShowPJHold={3}&pShowStoreHoldM={4}' WHERE wFunctionCd ='CHIPSTORE1RPT' AND wParamType = 'UC_DEPS_V'
+
+UPDATE  dbo.mParam  SET wParamName ='pType={0}&pDayIssueInterest={1}&pVoucherNo={2}&pShowPJHold={3}&pShowStoreHoldM={4}',wParamType ='UC_DEPS_D',wSourceType=NULL,wSource=NULL,wSort=6  WHERE wFunctionCd='RCHIPTRANRPT' AND wLabelName='global_txtSearchType'
+
 

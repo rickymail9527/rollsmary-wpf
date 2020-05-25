@@ -142,6 +142,7 @@ BEGIN
 		ReferNo				VARCHAR(15), 
 		CurrCode			VARCHAR(3), 
 		Amt					NUMERIC(18,4), 
+		ToAgentCodeIn		VARCHAR(14),
 		SettleUUID			VARCHAR(30), 
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
@@ -403,6 +404,7 @@ BEGIN
 	    ReferNo,
 	    CurrCode,
 	    Amt,
+		ToAgentCodeIn,
 	    SettleUUID,
 	    UpdBy,
 	    UpdDT,
@@ -421,6 +423,7 @@ BEGIN
 	    '' AS ReferNo,
 	    CurrCode,
 	    Amt,
+		'' AS ToAgentCodeIn,
 	    '' AS SettleUUID,
 	    @pUpdBy AS UpdBy,
 	    @sNow AS UpdDT,
@@ -456,7 +459,22 @@ BEGIN
 			SET @pErrMsg = N'預約記錄已提交/被取消, 所以不能提交';
 			RAISERROR(@pErrMsg, 11, 1);
 		END
-		 
+
+	
+		IF 
+		(
+			SELECT 
+			COUNT(*)
+			FROM dbo.PitTranRequest_Api ptra
+			INNER JOIN #sPitTranRequestApiRID sptrar
+				ON sptrar.RowID = ptra.RowID
+			WHERE ptra.AgentCodeIn = ''
+		) > 0 
+		BEGIN
+			SET @pErrCode = 2;
+			SET @pErrMsg = N'沒有戶口及戶口名不能提交預約記錄';
+			RAISERROR(@pErrMsg, 11, 1);
+		END
 		
 		SET @sLoopStart = 1
 		WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #sSetPitTranRequestInput))
@@ -564,6 +582,7 @@ BEGIN
 				ssptrd.ReferNo,
 				ssptrd.CurrCode,
 				ssptrd.Amt,
+				ssptrd.ToAgentCodeIn,
 				ssptrd.SettleUUID,
 				ssptrd.UpdBy,
 				ssptrd.UpdDT,
@@ -630,6 +649,7 @@ BEGIN
                 ptra.CurrCode,
                 ptra.Amt,
 				ptra.CancelReason, -- added on 08/04/2020 
+				ptra.LoginAppAgentCodeIn,
                 @pUpdBy AS UpdBy,
                 @sNow AS UpdDT,
 				'U' AS RecordState

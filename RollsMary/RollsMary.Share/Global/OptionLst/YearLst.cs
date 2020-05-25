@@ -17,8 +17,8 @@ namespace RollsMary.Share.Global.OptionLst {
                 __lst.Add(new Option() { Key = i.ToString(), Title = i.ToString() });
             }
 
-            //2020-05-22 OP#35292,[新會籍] 手動編輯會籍功能優化
-            for (int i = thisYear - 5; i <= thisYear + 1; i++) {
+            //2020-05-22 OP#35292,[新會籍] 手動編輯會籍功能優化-->不能給用家選擇比現在更舊的月份. (介面上會delete 左D 唔應該既月份)
+            for (int i = thisYear ; i <= thisYear + 6; i++) {
                 __lstExtend.Add(new Option() { Key = i.ToString(), Title = i.ToString() });
             }
         }

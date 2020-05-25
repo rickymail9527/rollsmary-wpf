@@ -1059,6 +1059,100 @@ BEGIN
 		END
 
 
+		IF (
+			(  -- 自賭 CASES
+				@pAgentType = 'GAMBLERS' AND @pPitAuthType IN ('OWNER', 'BOSS')
+				AND
+				(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('OWNER','BOSS') AND IsCust <> 'Y'  ) > 0
+			)
+			OR
+			(	
+				@pAgentType = 'GAMBLERS' AND @pPitAuthType = 'AUTH'
+				AND 
+				-- have auth and boss/owner in #sTmpPitTranCust
+				(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType = 'AUTH' ) > 0 
+				AND 
+				(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('OWNER','BOSS') AND IsCust <> 'Y' ) > 0
+			)
+			OR
+            (	-- OWNER/ BOSS + CUST CASE
+				@pAgentType = 'AGENT' AND @pPitAuthType IN ('OWNER', 'BOSS')
+				AND
+				(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('OWNER','BOSS') AND IsCust <> 'N'  ) > 0
+			)
+		)
+		BEGIN
+			SET @pErrCode = 4;
+            SET @pErrMsg = N'有幕老/戶主 API資料輸入錯誤, 不能更改操作人及客人';
+            RAISERROR(@pErrMsg, 11, 1);
+		END
+
+		IF  (
+			@pAgentType = 'GAMBLERS'
+			AND 
+			(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('CUST', 'WALKIN', 'TELBCUST') ) > 0
+		)
+		BEGIN
+			SET @pErrCode = 5;
+            SET @pErrMsg = N'更改場面數類型為玩家時不能有實名客人/街客';
+            RAISERROR(@pErrMsg, 11, 1);
+		END
+
+		IF (
+			@pAgentType = 'AGENT'
+			AND
+			(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('CUST', 'WALKIN', 'TELBCUST') ) = 0
+		)
+		BEGIN
+			SET @pErrCode = 6;
+            SET @pErrMsg = N'更改場面數類型為代理時,不能沒有實名客人/街客';
+            RAISERROR(@pErrMsg, 11, 1);
+		END
+
+
+		IF (
+			@pAgentType = 'GAMBLERS' AND @pPitAuthType IN ('OWNER', 'BOSS')
+			AND
+			(SELECT COUNT(*) FROM #sTmpPitTranCust ) > 1
+		)
+		BEGIN
+			SET @pErrCode = 7;
+            SET @pErrMsg = N'更改場面數為幕老/戶主自賭 時, 不能有其他操作人/客人';
+            RAISERROR(@pErrMsg, 11, 1);
+		END
+
+		IF (
+			@pAgentType = 'AGENT' AND @pPitAuthType IN ('OWNER', 'BOSS')
+			AND
+            (SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('OWNER', 'BOSS') ) > 1
+		)
+		BEGIN
+			SET @pErrCode = 8;
+            SET @pErrMsg = N'幕老/戶主帶客時, 操作人不能多於一個人';
+            RAISERROR(@pErrMsg, 11, 1);
+		END
+
+		IF (
+			(
+				@pAgentType = 'AGENT' AND @pPitAuthType = 'AUTH'
+				AND
+				(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType <> 'AUTH'  ) > 1
+			)
+			OR
+			(
+				@pAgentType = 'AGENT' AND @pPitAuthType IN ('OWNER', 'BOSS')
+				AND
+                (SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType NOT IN ('OWNER', 'BOSS') ) > 1
+			)
+		)
+		BEGIN
+			SET @pErrCode = 9;
+            SET @pErrMsg = N'伙記或幕老/戶主帶客時, 客人不能多於一個人';
+            RAISERROR(@pErrMsg, 11, 1);
+		END
+
+
+
 
 		-- exec SPs
 		
