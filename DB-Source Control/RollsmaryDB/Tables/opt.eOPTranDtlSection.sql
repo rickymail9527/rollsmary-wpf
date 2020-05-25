@@ -29,11 +29,8 @@ CREATE TABLE [opt].[eOPTranDtlSection]
 [wWinLoss] [numeric] (18, 4) NOT NULL,
 [wImportRid] [bigint] NOT NULL,
 [wSettleCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wSettleAmount] [numeric] (18, 4) NULL,
-[wGameSite] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eOPTranDtlSection_wGameSite] DEFAULT ('')
-)
+[wSettleAmount] [numeric] (18, 4) NULL
+) ON [OLTP_DFG]
 GO
-ALTER TABLE [opt].[eOPTranDtlSection] ADD CONSTRAINT [PK_opt.eOPTranDtlSection] PRIMARY KEY CLUSTERED  ([RowID])
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'From RollsMary_Operate.dbo.eOperateTranDtl.wGameSite, 用wImportRid(eOperateTranDtlSection.RowID)關聯 OP#35207', 'SCHEMA', N'opt', 'TABLE', N'eOPTranDtlSection', 'COLUMN', N'wGameSite'
+ALTER TABLE [opt].[eOPTranDtlSection] ADD CONSTRAINT [PK_opt.eOPTranDtlSection] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
