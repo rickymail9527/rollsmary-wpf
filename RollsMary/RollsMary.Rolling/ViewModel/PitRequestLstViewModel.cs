@@ -363,11 +363,19 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private long? __AccessToAgentSummaryRID = 0;
-        public long? AccessToAgentSummaryRID {
-            get { return __AccessToAgentSummaryRID; }
+        //private long? __AccessToAgentSummaryRID = 0;
+        //public long? AccessToAgentSummaryRID {
+        //    get { return __AccessToAgentSummaryRID; }
+        //    set {
+        //        Set(() => AccessToAgentSummaryRID, ref __AccessToAgentSummaryRID, value);
+        //    }
+        //}
+
+        private string __AccessToAgentSummaryTicketNumber;
+        public string AccessToAgentSummaryTicketNumber {
+            get { return __AccessToAgentSummaryTicketNumber; }
             set {
-                Set(() => AccessToAgentSummaryRID, ref __AccessToAgentSummaryRID, value);
+                Set(() => AccessToAgentSummaryTicketNumber, ref __AccessToAgentSummaryTicketNumber, value);
             }
         }
 
@@ -438,7 +446,8 @@ namespace RollsMary.Rolling.ViewModel {
                     pStartDT = _spvm.UcDateTimePeriodVM.wFmDateTime,
                     pEndDT = _spvm.UcDateTimePeriodVM.wToDateTime,
                     pRecStatus = _pStatus,
-                    pReferNo = _spvm.wText2
+                    pReferNo = _spvm.wText2,
+                    pSourceType = ""
                 };
 
                 GetPitRequestListCountRt _rtCount = new GetPitRequestListCountRt() {
@@ -491,11 +500,11 @@ namespace RollsMary.Rolling.ViewModel {
                                                           item.AUCOMM,
                                                           item.AUIOU,
                                                           item.AUSTORE,
-                                                          item.RowID,
+                                                          //item.RowID,
                                                           item.RecStatus,
                                                           item.UpdBy,
-                                                          item.ToAgentCodeIn,
-                                                          item.ToAgentCodeInDisplay
+                                                          //item.ToAgentCodeIn,
+                                                          //item.ToAgentCodeInDisplay
                                                       } into x
                                                       select new PitTicketItemModel_Normal {
                                                           TicketNumber = x.Key.TicketNumber,
@@ -516,11 +525,11 @@ namespace RollsMary.Rolling.ViewModel {
                                                           AUCOMM = x.Key.AUCOMM ?? 'N',
                                                           AUIOU = x.Key.AUIOU ?? 'N',
                                                           AUSTORE = x.Key.AUSTORE ?? 'N',
-                                                          RowID = x.Key.RowID,
+                                                          //RowID = x.Key.RowID,
                                                           RecStatus = x.Key.RecStatus,
                                                           UpdBy = x.Key.UpdBy ?? 0,
-                                                          ToAgentCodeIn = x.Key.ToAgentCodeIn,
-                                                          ToAgentCodeInDisplay = x.Key.ToAgentCodeInDisplay
+                                                          //ToAgentCodeIn = x.Key.ToAgentCodeIn,
+                                                          //ToAgentCodeInDisplay = x.Key.ToAgentCodeInDisplay
                                                       };
                             List<PitListItem> _lst_Normal = new List<PitListItem>();
                             List<PitTicketItemModel_Normal> _ticketLst_Normal = new List<PitTicketItemModel_Normal>();
@@ -589,17 +598,17 @@ namespace RollsMary.Rolling.ViewModel {
                                                              item.AUIOU,
                                                              item.AUSTORE,
                                                              item.StatusStr,
-                                                             item.CanConfirmIVR,
-                                                             item.ATARefNoWithCardCode,
-                                                             item.RollingCard,
-                                                             item.OperateRemark,
+                                                             //item.CanConfirmIVR,
+                                                             //item.ATARefNoWithCardCode,
+                                                             //item.RollingCard,
+                                                             //item.OperateRemark,
                                                              item.UpdBy,
                                                              item.RecStatus,
-                                                             item.RowID,
-                                                             item.IsAccessAgentSummary,
-                                                             item.IsExistedRefNo,
-                                                             item.FollowUpTogether,
-                                                             item.IsEnableFollowUpTogether,
+                                                             //item.RowID,
+                                                             //item.IsAccessAgentSummary,
+                                                             //item.IsExistedRefNo,
+                                                             //item.FollowUpTogether,
+                                                             //item.IsEnableFollowUpTogether,
                                                          } into x
                                                          select new PitTicketItemModel_WorkStart {
                                                              TicketNumber = x.Key.TicketNumber,
@@ -624,17 +633,17 @@ namespace RollsMary.Rolling.ViewModel {
                                                              AUIOU = x.Key.AUIOU ?? 'N',
                                                              AUSTORE = x.Key.AUSTORE ?? 'N',
                                                              StatusStr = x.Key.StatusStr,
-                                                             CanConfirmIVR = x.Key.CanConfirmIVR,
-                                                             ATARefNoWithCardCode = x.Key.ATARefNoWithCardCode,
-                                                             RollingCard = x.Key.RollingCard,
-                                                             OperateRemark = x.Key.OperateRemark,
+                                                             //CanConfirmIVR = x.Key.CanConfirmIVR,
+                                                             //ATARefNoWithCardCode = x.Key.ATARefNoWithCardCode,
+                                                             //RollingCard = x.Key.RollingCard,
+                                                             //OperateRemark = x.Key.OperateRemark,
                                                              UpdBy = x.Key.UpdBy ?? 0,
                                                              RecStatus = x.Key.RecStatus,
-                                                             RowID = x.Key.RowID,
-                                                             IsAccessAgentSummary = x.Key.IsAccessAgentSummary,
-                                                             IsExistedRefNo = x.Key.IsExistedRefNo,
-                                                             FollowUpTogether = x.Key.FollowUpTogether,
-                                                             IsEnableFollowUpTogether = x.Key.IsEnableFollowUpTogether,
+                                                             //RowID = x.Key.RowID,
+                                                             //IsAccessAgentSummary = x.Key.IsAccessAgentSummary,
+                                                             //IsExistedRefNo = x.Key.IsExistedRefNo,
+                                                             //FollowUpTogether = x.Key.FollowUpTogether,
+                                                             //IsEnableFollowUpTogether = x.Key.IsEnableFollowUpTogether,
                                                          };
                             List<PitListItem> _lst_WorkStart = new List<PitListItem>();
 
@@ -923,18 +932,18 @@ namespace RollsMary.Rolling.ViewModel {
                 CancelIVR();
 
             } else if (pFunctionCd == "AGENT_SUMMARY" && pRtnType == PopupResultType.Success) {
-                var _list_WorkStart = PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.RowID == AccessToAgentSummaryRID);
-                var _list_Normal = PitItemLst_Normal.FirstOrDefault().GetPitTicketLst_Normal.Where(q => q.RowID == AccessToAgentSummaryRID);
+                var _list_WorkStart = PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.TicketNumber == AccessToAgentSummaryTicketNumber);
+                var _list_Normal = PitItemLst_Normal.FirstOrDefault().GetPitTicketLst_Normal.Where(q => q.TicketNumber == AccessToAgentSummaryTicketNumber);
 
                 if (_list_WorkStart.Count() > 0) {
                     foreach (var item in _list_WorkStart) {
-                        item.GetPitRequestLst_WorkStart.Where(q => q.RowID == AccessToAgentSummaryRID).ToList().ForEach(x => x.IsAccessAgentSummary = true);
+                        item.GetPitRequestLst_WorkStart.Where(q => q.TicketNumber == AccessToAgentSummaryTicketNumber).ToList().ForEach(x => x.IsAccessAgentSummary = true);
                     }
                 }
 
                 if (_list_Normal.Count() > 0) {
                     foreach (var item in _list_Normal) {
-                        item.GetPitRequestLst_Normal.Where(q => q.RowID == AccessToAgentSummaryRID).ToList().ForEach(x => x.IsAccessAgentSummary = true);
+                        item.GetPitRequestLst_Normal.Where(q => q.TicketNumber == AccessToAgentSummaryTicketNumber).ToList().ForEach(x => x.IsAccessAgentSummary = true);
                     }
                 }
             }
@@ -1362,10 +1371,12 @@ namespace RollsMary.Rolling.ViewModel {
             PitTicketItemModel_Normal _recordNormal = new PitTicketItemModel_Normal();
             if (_pPage == "WorkStart") {
                 _recordWorkStart = _pRecord as PitTicketItemModel_WorkStart;
-                AccessToAgentSummaryRID = _recordWorkStart.RowID;
+                //AccessToAgentSummaryRID = _recordWorkStart.RowID;
+                AccessToAgentSummaryTicketNumber = _recordWorkStart.TicketNumber;
             } else {
                 _recordNormal = _pRecord as PitTicketItemModel_Normal;
-                AccessToAgentSummaryRID = _recordNormal.RowID;
+                //AccessToAgentSummaryRID = _recordNormal.RowID;
+                AccessToAgentSummaryTicketNumber = _recordNormal.TicketNumber;
             }
 
 
@@ -1596,11 +1607,11 @@ namespace RollsMary.Rolling.ViewModel {
             public char AUCOMM { get; set; }
             public char AUIOU { get; set; }
             public char AUSTORE { get; set; }
-            public long? RowID { get; set; }
+            //public long? RowID { get; set; }
             public long UpdBy { get; set; }
             public char? RecStatus { get; set; }
-            public string ToAgentCodeIn { get; set; }
-            public string ToAgentCodeInDisplay { get; set; }
+            //public string ToAgentCodeIn { get; set; }
+            //public string ToAgentCodeInDisplay { get; set; }
         }
 
         public class PitTicketItemModel_WorkStart : INotifyPropertyChanged {
@@ -1657,17 +1668,17 @@ namespace RollsMary.Rolling.ViewModel {
             public char AUIOU { get; set; }
             public char AUSTORE { get; set; }
             public string StatusStr { get; set; }
-            public bool CanConfirmIVR { get; set; }
-            public string ATARefNoWithCardCode { get; set; }
-            public string RollingCard { get; set; }
-            public string OperateRemark { get; set; }
+            //public bool CanConfirmIVR { get; set; }
+            //public string ATARefNoWithCardCode { get; set; }
+            //public string RollingCard { get; set; }
+            //public string OperateRemark { get; set; }
             public long UpdBy { get; set; }
             public char? RecStatus { get; set; }
-            public long? RowID { get; set; }
-            public bool IsAccessAgentSummary { get; set; }
-            public char IsExistedRefNo { get; set; }
-            public char FollowUpTogether { get; set; }
-            public char IsEnableFollowUpTogether { get; set; }
+            //public long? RowID { get; set; }
+            //public bool IsAccessAgentSummary { get; set; }
+            //public char IsExistedRefNo { get; set; }
+            //public char FollowUpTogether { get; set; }
+            //public char IsEnableFollowUpTogether { get; set; }
         }
     }
 }
