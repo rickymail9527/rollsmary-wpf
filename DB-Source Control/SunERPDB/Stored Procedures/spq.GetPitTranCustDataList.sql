@@ -231,7 +231,8 @@ BEGIN
 		ViewGrp				NVARCHAR(10),
 		StoreCashChip		NUMERIC(22, 4),
 		CapitalAmt			NUMERIC(22, 4),
-		MthInterestAmt		NUMERIC(22, 4)
+		MthInterestAmt		NUMERIC(22, 4),
+		HaveIVR				CHAR(1)
 	)
 	CREATE CLUSTERED INDEX idx_sAgentLst ON #sAgentLst(AgentCodeIn)
 
@@ -1169,7 +1170,7 @@ BEGIN
 		ISNULL(spal.CustType, ''),
 		ISNULL(spal.ReferRID, 0),
 		ISNULL(spal.AuthName_Display, ''),
-		ISNULL(spal.HaveIVR, 'N'),
+		'N',
 		sptl.Remark,
 		sptl.SMSRemark,
 		sptl.PitDate,
@@ -1441,7 +1442,8 @@ BEGIN
 	    ViewGrp,
 	    StoreCashChip,
 	    CapitalAmt,
-	    MthInterestAmt
+	    MthInterestAmt,
+		HaveIVR
 	)
 	SELECT 
 		ma.wAgentCodeIn,
@@ -1460,7 +1462,8 @@ BEGIN
 		ma.wViewGrp,
 		SUM(ISNULL(mab.wStoreCashChip, 0)) AS wStoreCashChip,
 		SUM(ISNULL(mab.wCapitalAmt, 0)) AS wCapitalAmt,
-		SUM(ISNULL(mab.wMthInterestAmt, 0)) AS wMthInterestAmt
+		SUM(ISNULL(mab.wMthInterestAmt, 0)) AS wMthInterestAmt,
+		CASE WHEN ISNULL(ma.wIVRPwd, '') = '' THEN 'N' ELSE 'Y' END
 	FROM RollsMary.dbo.mAgent ma WITH (NOLOCK)
 	INNER JOIN cteAgentList sdl
 		ON ma.wAgentCodeIn = sdl.AgentCodeIn
@@ -1486,7 +1489,9 @@ BEGIN
 		CASE WHEN ma.wBirthDate IS NULL THEN '' ELSE RIGHT('00' + CAST(MONTH(ma.wBirthDate) AS VARCHAR(2)), 2) + RIGHT('00' + CAST(DAY(ma.wBirthDate) AS VARCHAR(2)), 2) END,
         ma.wStoreLock,
         ma.wLineGrp,
-        ma.wViewGrp
+        ma.wViewGrp,
+		ma.wIVRPwd
+
 
 	-- 禮遇或訂務 (戶口名稱變紅)
 	-- OP# 36018 (10/01/2020)
@@ -1672,7 +1677,7 @@ BEGIN
 		sr.AuthCustType,
 		sr.AuthReferRID,
 		sr.AuthName_Display,
-		sr.HaveIVR,
+		sal.HaveIVR,
 		ISNULL(stfl.UsrCName, '') AS FollowName,		
 		ISNULL(srl.RequestRID, 0) AS RequestRID,
 		ISNULL(srl.RequestStatus, '') AS RequestStatus,

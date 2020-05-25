@@ -11,21 +11,19 @@ CREATE PROCEDURE [spa].[SetPitFoodOrderChangeStatus]
 	@pIsReturnRID	CHAR(1) = 'Y',-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	@pErrCode		INT = 0 OUTPUT,
 	@pErrMsg		NVARCHAR(200) OUTPUT
-	/*
-	頁面:
-	1.點餐 Pitpad 下單系統介面
-	ACTION:公關取消及完成
-	2.Pitpad上, 給bar 台或店舖的介面
-	ACTION:完成
+--	/*
+--	頁面:
+--	1.點餐 Pitpad 下單系統介面
+--	ACTION:公關取消及完成
 
-	已取消 --T
-	已完成 --C
-	*/
+--	已取消 --T
+--	已完成 --C
+--	*/
 
 AS
 BEGIN
 	SET NOCOUNT ON;
- 
+
 
 	IF (SELECT COUNT(ptfo.RowID) FROM dbo.PitTranFoodOrder ptfo WHERE ptfo.RowID = @pPitTranFoodOrderRID AND ptfo.RecStatus IN ('C', 'T', 'R')) > 0 BEGIN
 		SET @pErrCode = 1
@@ -35,6 +33,7 @@ BEGIN
 
 	DECLARE	
 		@sRequest				XML,	
+		@sRequestDtl			XML,
 		@sBeginTranCount		INT = 0,
 		@sUpdDT					DATETIME2 = dbo.fnUTC8Now();
 	SET @sBeginTranCount = @@trancount;
@@ -45,41 +44,78 @@ BEGIN
 	        BEGIN TRAN
 	    END
 		
-		SET @sRequest = ''
-		SELECT @sRequest = (
-			SELECT 
-			ptfo.RowID,
-			ptfo.CompNo,
-			ptfo.CageCodeIn,
-			ptfo.OrderTranNo,
-			ptfo.AgentCodeIn,
-			ptfo.CustType,
-			ptfo.CustReferRID,
-			ptfo.CustName,
-			ptfo.LocationName, -- updated on 16/04/2020
-			@pRecStatus AS RecStatus,
-			@pUpdBy AS UpdBy,
-			@sUpdDT AS UpdDT
-			FROM dbo.PitTranFoodOrder ptfo
-			WHERE ptfo.RowID = @pPitTranFoodOrderRID
-			FOR XML RAW('Record'),
-			ROOT('DataSet')
-			);
+		
+			SET @sRequest = ''
+			SELECT @sRequest = (
+				SELECT 
+				ptfo.RowID,
+				ptfo.CompNo,
+				ptfo.CageCodeIn,
+				ptfo.OrderTranNo,
+				ptfo.AgentCodeIn,
+				ptfo.CustType,
+				ptfo.CustReferRID,
+				ptfo.CustName,
+				ptfo.LocationName, -- updated on 16/04/2020
+				@pRecStatus AS RecStatus,
+				@pUpdBy AS UpdBy,
+				@sUpdDT AS UpdDT
+				FROM dbo.PitTranFoodOrder ptfo
+				WHERE ptfo.RowID = @pPitTranFoodOrderRID
+				FOR XML RAW('Record'),
+				ROOT('DataSet')
+				);
+	
+	
+			EXEC spa.SetPitTranFoodOrder @pXML = @sRequest,                 -- xml
+										 @pActionType = 'U',            -- char(1)
+										 @pMainCompNo = @pMainCompNo,             -- int
+										 @pTestMode = @pTestMode,               -- int
+										 @pIsReturnRID = @pIsReturnRID,           -- char(1)
+										 @pNonceToken = '',            -- varchar(64)
+										 @pErrCode = @pErrCode OUTPUT, -- int
+										 @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+
+			IF @pErrCode > 0 BEGIN
+				SET @pErrCode = 1;
+				RAISERROR (@pErrMsg, 16, 1);
+			END
+
+			SET @sRequestDtl = ''
+			SELECT @sRequestDtl = (
+				SELECT 
+				ptfod.RowID,
+                ptfod.PitTranFoodOrderRID,
+                ptfod.OrderItemRID,
+                ptfod.Qty,
+                ptfod.Amt,
+                ptfod.Remark,
+				@pRecStatus AS RecStatus,
+				@pUpdBy AS UpdBy,
+				@sUpdDT AS UpdDT,
+				'U' AS RecordState 
+				FROM dbo.PitTranFoodOrderDtl AS ptfod 
+				WHERE ptfod.PitTranFoodOrderRID = @pPitTranFoodOrderRID
+				FOR XML RAW('Record'),
+				ROOT('DataSet')
+				);
+
+			
+			EXEC spa.SetPitTranFoodOrderDtl @pXML = @sRequestDtl,                 -- xml
+			                                @pMainCompNo = @pMainCompNo,             -- int
+			                                @pTestMode = @pTestMode,               -- int
+			                                @pIsReturnRID = 'N',           -- char(1)
+			                                @pNonceToken = '',            -- varchar(64)
+			                                @pErrCode = @pErrCode OUTPUT, -- int
+			                                @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+			IF @pErrCode > 0 BEGIN
+				SET @pErrCode = 1;
+				RAISERROR (@pErrMsg, 16, 1);
+			END
+
 	
 
-	EXEC spa.SetPitTranFoodOrder @pXML = @sRequest,                 -- xml
-	                             @pActionType = 'U',            -- char(1)
-								 @pMainCompNo = @pMainCompNo,             -- int
-								 @pTestMode = @pTestMode,               -- int
-								 @pIsReturnRID = @pIsReturnRID,           -- char(1)
-								 @pNonceToken = '',            -- varchar(64)
-								 @pErrCode = @pErrCode OUTPUT, -- int
-								 @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-
-		IF @pErrCode > 0 BEGIN
-			SET @pErrCode = 1;
-			RAISERROR (@pErrMsg, 16, 1);
-		END
+	
 
 		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
         	IF @pTestMode = 1
