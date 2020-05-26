@@ -543,12 +543,12 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(LevelDateExtendType) && IsEnabledLevelDateNewYearMth) {
+            if (string.IsNullOrWhiteSpace(LevelDateExtendType) && VisExtendDate) {
                 ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.txtLevelDateExtend);
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(MemberDateExtendType) && IsEnabledLevelDateNewYearMth) {
+            if (string.IsNullOrWhiteSpace(MemberDateExtendType) && VisExtendDate) {
                 ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.txtMemberDateExtend);
                 return false;
             }
