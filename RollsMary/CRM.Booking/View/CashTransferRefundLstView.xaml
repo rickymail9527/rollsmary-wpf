@@ -165,7 +165,7 @@
                     <Style x:Key="FilterControlStyle" TargetType="{x:Type Control}">
                         <Setter Property="Background" Value="White" />
                         <Style.Triggers>
-                            <DataTrigger Binding="{Binding FilterType}" Value="TextBox">
+                            <DataTrigger Binding="{Binding FilterTypeV2}" Value="TextBox">
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="{x:Type Control}">
@@ -177,7 +177,7 @@
                                     </Setter.Value>
                                 </Setter>
                             </DataTrigger>
-                            <DataTrigger Binding="{Binding FilterType}" Value="AutoCompleteTextBox">
+                            <DataTrigger Binding="{Binding FilterTypeV2}" Value="AutoCompleteTextBox">
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="{x:Type Control}">
@@ -248,51 +248,7 @@
                                     </Setter.Value>
                                 </Setter>
                             </DataTrigger>
-                            <!--<DataTrigger Binding="{Binding FilterType}" Value="StaffAutoCompleteTextBox">
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type Control}">
-                                            <editors:AutoCompleteTextBox
-                                                x:Name="ItemsLst"
-                                                Height="32"
-                                                Background="{TemplateBinding Background}"
-                                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
-                                                DisplayMember="Title"
-                                                IsDropDownOpen="{Binding Source={StaticResource PopupProxy}, Path=Value, Mode=OneWayToSource}"
-                                                Provider="{Binding ItemLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
-                                                SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
-                                                <i:Interaction.Triggers>
-                                                    <i:EventTrigger EventName="LostFocus">
-                                                        <i:Interaction.Behaviors>
-                                                            <ei:ConditionBehavior>
-                                                                <ei:ConditionalExpression>
-                                                                    <ei:ComparisonCondition LeftOperand="{Binding ElementName=ItemsLst, Path=IsDropDownOpen}" RightOperand="False" />
-                                                                </ei:ConditionalExpression>
-                                                            </ei:ConditionBehavior>
-                                                        </i:Interaction.Behaviors>
-                                                        <i:CallMethodAction
-                                                            MethodName="SelectedItemChanged"
-                                                            Parameter="{Binding ElementName=ItemsLst, Path=Text}"
-                                                            TargetObject="{Binding}" />
-                                                    </i:EventTrigger>
-                                                </i:Interaction.Triggers>
-                                                <editors:AutoCompleteTextBox.Style>
-                                                    <Style BasedOn="{StaticResource {x:Type editors:AutoCompleteTextBox}}" TargetType="{x:Type editors:AutoCompleteTextBox}">
-                                                        <Setter Property="ItemTemplate">
-                                                            <Setter.Value>
-                                                                <DataTemplate>
-                                                                    <TextBlock IsHitTestVisible="False" Text="{Binding wDescr}" />
-                                                                </DataTemplate>
-                                                            </Setter.Value>
-                                                        </Setter>
-                                                    </Style>
-                                                </editors:AutoCompleteTextBox.Style>
-                                            </editors:AutoCompleteTextBox>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </DataTrigger>-->
-                            <DataTrigger Binding="{Binding FilterType}" Value="ComboBox">
+                            <DataTrigger Binding="{Binding FilterTypeV2}" Value="ComboBox">
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="{x:Type Control}">
@@ -309,26 +265,7 @@
                             </DataTrigger>
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding FilterType}" Value="Date" />
-                                    <Condition Binding="{Binding DateType}" Value="Day" />
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type Control}">
-                                            <DatePicker
-                                                skin:CalendarSkin.AllowNull="False"
-                                                Background="{TemplateBinding Background}"
-                                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
-                                                IsDropDownOpen="{Binding Source={StaticResource PopupProxy}, Path=Value, Mode=OneWayToSource}"
-                                                SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
-                                                Style="{StaticResource DatePickerStyle}" />
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </MultiDataTrigger>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding FilterType}" Value="Date" />
+                                    <Condition Binding="{Binding FilterTypeV2}" Value="Date" />
                                     <Condition Binding="{Binding DateType}" Value="Range" />
                                 </MultiDataTrigger.Conditions>
                                 <Setter Property="Template">
@@ -348,7 +285,7 @@
                                                     <DatePicker
                                                         x:Name="PART_StartDate"
                                                         Grid.Column="0"
-                                                        skin:CalendarSkin.AllowNull="False"
+                                                        skin:CalendarSkin.AllowNull="True"
                                                         skin:CalendarSkin.IsChineseCalendar="False"
                                                         skin:CalendarSkin.IsChineseFormat="False"
                                                         skin:CalendarSkin.IsReadOnly="{Binding IsEnabled, Converter={ValueSelector TrueValue='False', FalseValue='True'}, ConverterParameter='True'}"

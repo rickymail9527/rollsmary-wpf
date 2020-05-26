@@ -1,4 +1,10 @@
-﻿using CRM.Booking.BookingService;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using CRM.Booking.BookingService;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Booking.ViewModel.DeptRequestRoom;
@@ -10,12 +16,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
 
 namespace CRM.Booking.ViewModel {
     public class CashTransferRefundLstViewModel : ViewModelBase {
@@ -71,9 +71,9 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => CashTransferRefundLstData, ref __cashTransferRefundLstData, value); }
         }
 
-        private ObservableCollection<FilterModel> __filterLst;
-        public ObservableCollection<FilterModel> FilterLst {
-            get { return __filterLst ?? (__filterLst = new ObservableCollection<FilterModel>()); }
+        private ObservableCollection<FilterModelV2> __filterLst;
+        public ObservableCollection<FilterModelV2> FilterLst {
+            get { return __filterLst ?? (__filterLst = new ObservableCollection<FilterModelV2>()); }
         }
 
         private ObservableCollection<Option> __statusLst;
@@ -168,13 +168,13 @@ namespace CRM.Booking.ViewModel {
 
         #region FILTER
         private void InitialDefaultFilter() {
-            this.FilterLst.Add(new FilterModel("RefNo", FilterType.TextBox, 0) { Title = Lang.txtCashTransferRefundRefNo, IsManual = false, IsKeyVisible = false, StringFormat = "pRefNo=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("InAgentCodeIn", FilterType.TextBox, 1) { Title = Lang.txtAgentCodeInTitle, IsManual = false, IsKeyVisible = false, StringFormat = "pInAgentCodeIn=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("CrtDt", FilterType.Date, 2) { Title = Lang.txtQueryCrtDt, IsManual = false, DateType = DateType.Range, StringFormat = "pCrtFmDate=\"{0}\" pCrtToDate=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("CashTransferRefNo", FilterType.TextBox, 3) { Title = Lang.txtCashTransferRelatedRefNo, IsManual = false, IsKeyVisible = false, StringFormat = "pCashTransferRefNo=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("DebitDt", FilterType.Date, 4) { Title = Lang.txtCashTransferDebitDt, IsManual = false, DateType = DateType.Range, StringFormat = "pTransferFmDate=\"{0}\" pTransferToDate=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("Status", FilterType.ComboBox, 5) { Title = Lang.txtStatusTitle, OptionType = OptionType.keyID, IsManual = false, StringFormat = "pStatus=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("OutAgentCodeIn", FilterType.TextBox, 6) { Title = Lang.txtOutAgentCodeIn, IsManual = false, IsKeyVisible = false, StringFormat = "pOutAgentCodeIn=\"{0}\"" });
+            this.FilterLst.Add(new FilterModelV2("RefNo", FilterTypeV2.TextBox, 0) { Title = Lang.txtCashTransferRefundRefNo, IsManual = false, IsKeyVisible = false, StringFormat = "pRefNo=\"{0}\"" });
+            this.FilterLst.Add(new FilterModelV2("InAgentCodeIn", FilterTypeV2.TextBox, 1) { Title = Lang.txtAgentCodeInTitle, IsManual = false, IsKeyVisible = false, StringFormat = "pInAgentCodeIn=\"{0}\"" });
+            this.FilterLst.Add(new FilterModelV2("CrtDt", FilterTypeV2.Date, 2) { Title = Lang.txtQueryCrtDt, IsManual = false, DateType = DateTypeV2.Range, StringFormat = "pCrtFmDate=\"{0}\" pCrtToDate=\"{0}\"" });
+            this.FilterLst.Add(new FilterModelV2("CashTransferRefNo", FilterTypeV2.TextBox, 3) { Title = Lang.txtCashTransferRelatedRefNo, IsManual = false, IsKeyVisible = false, StringFormat = "pCashTransferRefNo=\"{0}\"" });
+            this.FilterLst.Add(new FilterModelV2("DebitDt", FilterTypeV2.Date, 4) { Title = Lang.txtCashTransferDebitDt, IsManual = false, DateType = DateTypeV2.Range, StringFormat = "pTransferFmDate=\"{0}\" pTransferToDate=\"{0}\"" });
+            this.FilterLst.Add(new FilterModelV2("Status", FilterTypeV2.ComboBox, 5) { Title = Lang.txtStatusTitle, OptionType = OptionType.keyID, IsManual = false, StringFormat = "pStatus=\"{0}\"" });
+            this.FilterLst.Add(new FilterModelV2("OutAgentCodeIn", FilterTypeV2.TextBox, 6) { Title = Lang.txtOutAgentCodeIn, IsManual = false, IsKeyVisible = false, StringFormat = "pOutAgentCodeIn=\"{0}\"" });
         }
 
         #endregion FILTER

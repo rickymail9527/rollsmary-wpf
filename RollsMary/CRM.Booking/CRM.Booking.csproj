@@ -137,6 +137,7 @@
     <Compile Include="Model\DeptRequestRoom\BookedHotelModel.cs" />
     <Compile Include="Model\DeptRequestRoom\CheckInModel.cs" />
     <Compile Include="Model\DeptRequestRoom\DeptRequestRoomBaseModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\FilterModelV2.cs" />
     <Compile Include="Model\DeptRequestRoom\FilterModel.cs" />
     <Compile Include="Model\DeptRequestRoom\DeptRoomLogModel.cs" />
     <Compile Include="Model\DeptRequestRoom\FollowQueryModel.cs" />
