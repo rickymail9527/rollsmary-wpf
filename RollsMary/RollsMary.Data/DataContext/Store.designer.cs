@@ -607,11 +607,11 @@ namespace RollsMary.Data.DataContext.StoreContext
 			return ((ISingleResult<GetIOUAllowFreeze_ByAgentResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCapitalTran_FreezeSource")]
-		public ISingleResult<GetCapitalTran_FreezeSourceResult> GetCapitalTran_FreezeSource([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pRefNo)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentDailyCashOut")]
+		public ISingleResult<GetAgentDailyCashOutResult> GetAgentDailyCashOut([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCashOut)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pRefNo);
-			return ((ISingleResult<GetCapitalTran_FreezeSourceResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCashOut);
+			return ((ISingleResult<GetAgentDailyCashOutResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -30561,243 +30561,81 @@ namespace RollsMary.Data.DataContext.StoreContext
 		}
 	}
 	
-	public partial class GetCapitalTran_FreezeSourceResult
+	public partial class GetAgentDailyCashOutResult
 	{
 		
-		private string _wCompCName;
+		private string _Column1;
 		
-		private System.DateTime _wCurDateTime;
+		private decimal _wInAmountHKD;
 		
-		private string _wAgentCode_Display;
+		private decimal _wOutAmountHKD;
 		
-		private string _wCName;
+		private System.Nullable<decimal> _wDailyLimit;
 		
-		private string _wAgentCodeIn;
-		
-		private string _wRefNo;
-		
-		private string _wCurrCode_Org;
-		
-		private string _wLocation;
-		
-		private System.Nullable<decimal> _wAmount_Org;
-		
-		private string _wCurrCode;
-		
-		private System.Nullable<decimal> _wAmount;
-		
-		private string _wRemark;
-		
-		private string _wSysRemark;
-		
-		public GetCapitalTran_FreezeSourceResult()
+		public GetAgentDailyCashOutResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string wCompCName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="", Storage="_Column1", DbType="VarChar(14)")]
+		public string Column1
 		{
 			get
 			{
-				return this._wCompCName;
+				return this._Column1;
 			}
 			set
 			{
-				if ((this._wCompCName != value))
+				if ((this._Column1 != value))
 				{
-					this._wCompCName = value;
+					this._Column1 = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCurDateTime
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInAmountHKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wInAmountHKD
 		{
 			get
 			{
-				return this._wCurDateTime;
+				return this._wInAmountHKD;
 			}
 			set
 			{
-				if ((this._wCurDateTime != value))
+				if ((this._wInAmountHKD != value))
 				{
-					this._wCurDateTime = value;
+					this._wInAmountHKD = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutAmountHKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutAmountHKD
 		{
 			get
 			{
-				return this._wAgentCode_Display;
+				return this._wOutAmountHKD;
 			}
 			set
 			{
-				if ((this._wAgentCode_Display != value))
+				if ((this._wOutAmountHKD != value))
 				{
-					this._wAgentCode_Display = value;
+					this._wOutAmountHKD = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
-		public string wCName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDailyLimit", DbType="Decimal(21,4)")]
+		public System.Nullable<decimal> wDailyLimit
 		{
 			get
 			{
-				return this._wCName;
+				return this._wDailyLimit;
 			}
 			set
 			{
-				if ((this._wCName != value))
+				if ((this._wDailyLimit != value))
 				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(15)")]
-		public string wRefNo
-		{
-			get
-			{
-				return this._wRefNo;
-			}
-			set
-			{
-				if ((this._wRefNo != value))
-				{
-					this._wRefNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode_Org", DbType="VarChar(3)")]
-		public string wCurrCode_Org
-		{
-			get
-			{
-				return this._wCurrCode_Org;
-			}
-			set
-			{
-				if ((this._wCurrCode_Org != value))
-				{
-					this._wCurrCode_Org = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="VarChar(50)")]
-		public string wLocation
-		{
-			get
-			{
-				return this._wLocation;
-			}
-			set
-			{
-				if ((this._wLocation != value))
-				{
-					this._wLocation = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount_Org", DbType="Decimal(19,4)")]
-		public System.Nullable<decimal> wAmount_Org
-		{
-			get
-			{
-				return this._wAmount_Org;
-			}
-			set
-			{
-				if ((this._wAmount_Org != value))
-				{
-					this._wAmount_Org = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string wCurrCode
-		{
-			get
-			{
-				return this._wCurrCode;
-			}
-			set
-			{
-				if ((this._wCurrCode != value))
-				{
-					this._wCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount", DbType="Decimal(19,4)")]
-		public System.Nullable<decimal> wAmount
-		{
-			get
-			{
-				return this._wAmount;
-			}
-			set
-			{
-				if ((this._wAmount != value))
-				{
-					this._wAmount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(1500)")]
-		public string wRemark
-		{
-			get
-			{
-				return this._wRemark;
-			}
-			set
-			{
-				if ((this._wRemark != value))
-				{
-					this._wRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSysRemark", DbType="NVarChar(1500)")]
-		public string wSysRemark
-		{
-			get
-			{
-				return this._wSysRemark;
-			}
-			set
-			{
-				if ((this._wSysRemark != value))
-				{
-					this._wSysRemark = value;
+					this._wDailyLimit = value;
 				}
 			}
 		}

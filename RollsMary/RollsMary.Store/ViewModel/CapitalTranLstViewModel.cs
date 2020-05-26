@@ -305,7 +305,9 @@ namespace RollsMary.Store.ViewModel {
                 bRowID = ((GetCapitalTran_StoreResult)pRecord).RowID,
                 bRefNo = ((GetCapitalTran_StoreResult)pRecord).wRefNo,
                 bAgentCodeIn = ((GetCapitalTran_StoreResult)pRecord).wAgentCodeIn,
-                wCurrCode = ((GetCapitalTran_StoreResult)pRecord).wCurrCode
+                wCurrCode = ((GetCapitalTran_StoreResult)pRecord).wCurrCode,
+                wCRMSkipAuth = ((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_H_LST_BOOKING,
+                wIsShowDollar = ((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_H_LST_BOOKING
             }, true, ActionType.UPDATE, false);
         }
 

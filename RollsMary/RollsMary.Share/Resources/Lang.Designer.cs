@@ -241,6 +241,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 取款日上限.
+        /// </summary>
+        public static string action_CASHOUTLIMIT_Type {
+            get {
+                return ResourceManager.GetString("action_CASHOUTLIMIT_Type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 中央信貸部權限.
         /// </summary>
         public static string action_CENTRALCENTRE_type {
@@ -35537,6 +35546,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 免手續費.
+        /// </summary>
+        public static string txtFreeHandlingFee {
+            get {
+                return ResourceManager.GetString("txtFreeHandlingFee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 凍M.
         /// </summary>
         public static string txtFreeze_action {
@@ -68294,6 +68312,24 @@ namespace RollsMary.Share.Resources {
         public static string txtWarehouseLst {
             get {
                 return ResourceManager.GetString("txtWarehouseLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 大於本日免通知金額, 請致電市場部.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimit {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本日已提取{0}萬,本日已存入{1}萬.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl", resourceCulture);
             }
         }
         

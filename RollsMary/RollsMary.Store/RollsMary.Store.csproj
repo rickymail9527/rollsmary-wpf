@@ -109,6 +109,7 @@
     <Compile Include="ViewModel\ChipTranWithdrawViewModel.cs" />
     <Compile Include="ViewModel\FinancialCentreViewModel.cs" />
     <Compile Include="ViewModel\MthInterWorkLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupMessageConfirmCashOutViewModel.cs" />
     <Compile Include="ViewModel\Popup\PrintPreviewCapitalTranBReceiptViewModel.cs" />
     <Compile Include="ViewModel\Popup\PrintPreviewCapitalTranViewModel.cs" />
     <Compile Include="ViewModel\Popup\PrintPreviewChipTranCardViewModel.cs" />
@@ -173,6 +174,9 @@
     <Compile Include="View\MthInterWorkLstView.xaml.cs">
       <DependentUpon>MthInterWorkLstView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\Popup\PopupMessageConfirmCashOutView.xaml.cs">
+      <DependentUpon>PopupMessageConfirmCashOutView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PrintPreviewCapitalTran.xaml.cs">
       <DependentUpon>PrintPreviewCapitalTran.xaml</DependentUpon>
     </Compile>
@@ -231,6 +235,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentChipsByCageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentDailyCashOutRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentHoldAmount_ByCurrCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -271,9 +278,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCapitalTran_ByAgent_StoreRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCapitalTran_FreezeSourceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCapitalTran_StoreRp.datasource">
@@ -552,6 +556,10 @@
     <Page Include="View\MthInterWorkLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupMessageConfirmCashOutView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PrintPreviewCapitalTran.xaml">
       <SubType>Designer</SubType>

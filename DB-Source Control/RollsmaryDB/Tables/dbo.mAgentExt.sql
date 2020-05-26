@@ -3,11 +3,10 @@ CREATE TABLE [dbo].[mAgentExt]
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wOutsideCreditRemark] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wIntroducerCredit] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
-[wUpdBy] [bigint] NOT NULL,
-[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mAgentExt__wUpdD__5F8AB152] DEFAULT ([dbo].[fnUTC8Now]()),
-[wStopM] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wStop__607ED58B] DEFAULT ('N'),
-[wStopSettleTran] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wStop__6172F9C4] DEFAULT ('N'),
-[wCreditBlackList] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wCred__62671DFD] DEFAULT ('N'),
+[wStopM] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wStop__6AF3D90B] DEFAULT ('N'),
+[wStopMRecoverCount] [int] NOT NULL CONSTRAINT [DF__mAgentExt__wStop__6BE7FD44] DEFAULT ((0)),
+[wStopSettleTran] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wStop__6CDC217D] DEFAULT ('N'),
+[wCreditBlackList] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mAgentExt__wCred__6DD045B6] DEFAULT ('N'),
 [wLastSettleDt] [datetime2] NULL,
 [wLastOverdueSettleDt] [datetime2] NULL,
 [wExpCreditAmt] [numeric] (18, 4) NULL CONSTRAINT [DF_mAgentExt_wChip_Win] DEFAULT ((0)),
@@ -25,10 +24,11 @@ CREATE TABLE [dbo].[mAgentExt]
 [wCardValidFrom] [datetime2] NULL,
 [wFirstChoiceMessage] [varchar] (36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wFirstChoiceMessage] DEFAULT ('0'),
 [wMembershipClubRemark] [nvarchar] (300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wMembershipClubRemark] DEFAULT (''),
-[wStopMRecoverCount] [int] NOT NULL CONSTRAINT [DF__mAgentExt__wStop__6BE7FD44] DEFAULT ((0)),
 [wInternalUse] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wInternalUse] DEFAULT ('N'),
 [wPlaceOfIssue] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wPlaceOfIssue] DEFAULT (''),
 [wBindingSunAppTel] [nvarchar] (300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wBindingSunAppTel] DEFAULT (''),
+[wUpdBy] [bigint] NOT NULL,
+[wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF__mAgentExt__wUpdD__7A361C9B] DEFAULT ([dbo].[fnUTC8Now]()),
 [wIsSupremacy] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_IsSupremacy] DEFAULT ('N'),
 [wStoreOutPeriodLimit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wStoreOutPeriodLimit] DEFAULT ('N'),
 [wStoreOutPeriodLimitAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentExt_wStoreOutPeriodLimitAmt] DEFAULT ((0)),
@@ -66,18 +66,13 @@ CREATE TABLE [dbo].[mAgentExt]
 [wIsSpecialCreateQualified] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsSpecialCreateQualified] DEFAULT ('I'),
 [wOtherLineGrpStoreNegative] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wOtherLineGrpStoreNegative] DEFAULT ('N'),
 [wOtherLineGrpStoreNegativeAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentExt_wOtherLineGrpStoreNegativeAmt] DEFAULT ((0)),
-[wPokerNickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wPokerNickName] DEFAULT (''),
-[wIsActivatePoker] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsActivatePoker] DEFAULT ('N'),
-[wIsInsurePoker] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsInsurePoker] DEFAULT ('N'),
-[wIsPokerMNotic] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsPokerMNotic] DEFAULT ('N'),
-[wExcludePokerComm] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [OLTP_DFG]
+[wFreeHandlingFee] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wFreeHandlingFee] DEFAULT ('N')
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE TRIGGER [dbo].[treAgentExt_Label] ON [dbo].[mAgentExt]
 WITH EXECUTE AS CALLER
 AFTER INSERT, UPDATE, DELETE
@@ -86,7 +81,7 @@ BEGIN
 	SET NOCOUNT ON;
 	DECLARE @sContext_info varbinary(128) = CONTEXT_INFO()
 
-	IF @sContext_info IS NULL OR CAST(@sContext_info AS VARCHAR(128)) <> N'skipTableLog' BEGIN
+	IF @sContext_info is null or cast(@sContext_info as varchar(128)) <> N'skipTableLog' BEGIN
 		DECLARE @sAgentCodeIn	VARCHAR(14),
 				@sRowID         BIGINT,
 				@sUpdBy         BIGINT = 0,
@@ -213,7 +208,7 @@ BEGIN
 							,[wIsPatron], [wIsMDCount], [wMDAdjust],[wIsNewsSubscripted],[wIsIntroSunChat],[wIsOnDontDisturbList],[wAgentTypeRemark]
 							,[wExtGrpProfitRate],[wIsExtGrp],[wLabelCashSecretPlay],[wLabelCreditSecretPlay],[wLabelIsFreeMargin],[wSunAppTransferLimit],[wIsFamous],[wPlaceOfIssue]
 							,[wProvinceCode],[wCityCode],[wCountyCode],[wStreetCode],[wIsCompRelate],[wAgentCodeIn_CompRelate],[wFollowByUsrID],[wIsSpecialCreateAcct],[wIsSpecialCreateQualified]
-							,[wPokerNickName],[wIsActivatePoker],[wIsInsurePoker]
+							,[wFreeHandlingFee]
 						FROM inserted WHERE wAgentCodeIn = @sAgentCodeIn FOR XML AUTO)
 
 				SET @sContentOld =
@@ -224,7 +219,7 @@ BEGIN
 							,[wIsPatron], [wIsMDCount], [wMDAdjust],[wIsNewsSubscripted],[wIsIntroSunChat],[wIsOnDontDisturbList],[wAgentTypeRemark]
 							,[wExtGrpProfitRate],[wIsExtGrp],[wLabelCashSecretPlay],[wLabelCreditSecretPlay],[wLabelIsFreeMargin],[wSunAppTransferLimit],[wIsFamous],[wPlaceOfIssue]
 							,[wProvinceCode],[wCityCode],[wCountyCode],[wStreetCode],[wIsCompRelate],[wAgentCodeIn_CompRelate],[wFollowByUsrID],[wIsSpecialCreateAcct],[wIsSpecialCreateQualified]
-							,[wPokerNickName],[wIsActivatePoker],[wIsInsurePoker]
+							,[wFreeHandlingFee]
 						FROM deleted WHERE wAgentCodeIn = @sAgentCodeIn FOR XML AUTO)			
 			END
 
@@ -241,11 +236,11 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[mAgentExt] ADD CONSTRAINT [PK__mAgentEx__A23A7F57ABC01E42] PRIMARY KEY CLUSTERED  ([wAgentCodeIn]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[mAgentExt] ADD CONSTRAINT [PK__mAgentEx__A23A7F57CEABF2AD] PRIMARY KEY CLUSTERED  ([wAgentCodeIn])
 GO
-CREATE NONCLUSTERED INDEX [mAgentExt_idx] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wLastOverdueSettleDt], [wLastSettleDt]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [mAgentExt_idx] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wLastOverdueSettleDt], [wLastSettleDt])
 GO
-CREATE NONCLUSTERED INDEX [mAgentExt_idx02] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wCreditBlackList], [wLabelCashSecretPlay], [wLabelCreditSecretPlay], [wLabelIsFreeMargin], [wSmallAmount], [wStopM], [wStopSettleTran]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [mAgentExt_idx02] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wCreditBlackList], [wLabelCashSecretPlay], [wLabelCreditSecretPlay], [wLabelIsFreeMargin], [wSmallAmount], [wStopM], [wStopSettleTran])
 GO
 GRANT SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [ITUser]
 GO
