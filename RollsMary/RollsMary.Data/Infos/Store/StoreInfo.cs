@@ -1303,6 +1303,24 @@ namespace RollsMary.Data.Infos.Store {
             }
         }
 
+        public List<GetAgentDailyCashOutResult> GetAgentDailyCashOut(GetAgentDailyCashOutRt pRt, ref string pMsg) {
+            List<GetAgentDailyCashOutResult> _rtn = null;
+
+            try {
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetAgentDailyCashOut(pRt.pAgentCodeIn, pRt.pCashOut).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentDailyCashOut", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
 
         // "SUNERP db"

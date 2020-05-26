@@ -905,6 +905,9 @@
     <None Include="Service References\AgentService\AgentService191.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\AgentService\AgentService192.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\AgentService\AgentService2.xsd">
       <SubType>Designer</SubType>
     </None>

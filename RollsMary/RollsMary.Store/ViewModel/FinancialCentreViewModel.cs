@@ -2179,6 +2179,13 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        private bool __IsFreeHandlingFee = false;
+        public bool IsFreeHandlingFee {
+            get { return __IsFreeHandlingFee; }
+            set {
+                Set(() => IsFreeHandlingFee, ref __IsFreeHandlingFee, value);
+            }
+        }
 
 
 
@@ -3230,6 +3237,25 @@ namespace RollsMary.Store.ViewModel {
 
         private void Save(bool isPrint = false) {
             if (!__SaveImage) {
+
+                //Check CashOut
+                if (FinancialActionType == "CASH") {
+                    StoreRepository _repository = new StoreRepository();
+                    GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn, pCashOut = UcAmountVM.wAmountHKD });
+
+                    if ((_rtn.wRecordCount?? 0) > 0) {
+                        if (_rtn.wLst.FirstOrDefault().wDailyLimit > 0) {
+                            if (!CreatePopup(typeof(View.Popup.PopupMessageConfirmCashOutView), "", new MessageModel() { dialogType = DialogType.Warning
+                                , pMessage = string.Concat(Lang.txtWarningCashOutOverDailyLimit,"\r\n",
+                                string.Format(Lang.txtWarningCashOutOverDailyLimitDtl
+                                , (_rtn.wLst.FirstOrDefault().wOutAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)
+                                , (_rtn.wLst.FirstOrDefault().wInAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT))) })) {
+                                return;
+                            }                            
+                        }
+                    }
+                }
+
                 TransferCentreModel pTCM = new Base.Model.TransferCentreModel();
                 pTCM.pGUID = TransferGuid;
 
@@ -3261,6 +3287,10 @@ namespace RollsMary.Store.ViewModel {
                 }
                 if (FinancialServiceType == "TRANSFER") {
                     pTM.wIsRecalStoreType = 'Y';
+                }
+
+                if (IsShowUCAmtDepositType) {
+                    pTM.wIsFreeHandlingFee = IsFreeHandlingFee ? 'Y' : 'N';
                 }
 
                 TransferModelExtend TCME = new TransferModelExtend();

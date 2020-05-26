@@ -223,6 +223,12 @@ namespace RollsMary.Share.Models {
         public char wIsRecalStoreType { get { return _wIsRecalStoreType; } set { _wIsRecalStoreType = value; } }
 
 
+        private char _wIsFreeHandlingFee = 'N';
+        /// <summary>
+        /// 存款手續費
+        /// </summary>
+        public char wIsFreeHandlingFee { get { return _wIsFreeHandlingFee; } set { _wIsFreeHandlingFee = value; } }
+
 
         /// <summary>
         /// Transfer Detail

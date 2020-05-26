@@ -613,6 +613,13 @@ namespace RollsMary.Data.DataContext.StoreContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pRefNo);
 			return ((ISingleResult<GetCapitalTran_FreezeSourceResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentDailyCashOut")]
+		public ISingleResult<GetAgentDailyCashOutResult> GetAgentDailyCashOut([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCashOut)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCashOut);
+			return ((ISingleResult<GetAgentDailyCashOutResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentByCodeInResult
@@ -30798,6 +30805,86 @@ namespace RollsMary.Data.DataContext.StoreContext
 				if ((this._wSysRemark != value))
 				{
 					this._wSysRemark = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentDailyCashOutResult
+	{
+		
+		private string _Column1;
+		
+		private decimal _wInAmountHKD;
+		
+		private decimal _wOutAmountHKD;
+		
+		private System.Nullable<decimal> _wDailyLimit;
+		
+		public GetAgentDailyCashOutResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="", Storage="_Column1", DbType="VarChar(14)")]
+		public string Column1
+		{
+			get
+			{
+				return this._Column1;
+			}
+			set
+			{
+				if ((this._Column1 != value))
+				{
+					this._Column1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInAmountHKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wInAmountHKD
+		{
+			get
+			{
+				return this._wInAmountHKD;
+			}
+			set
+			{
+				if ((this._wInAmountHKD != value))
+				{
+					this._wInAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutAmountHKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wOutAmountHKD
+		{
+			get
+			{
+				return this._wOutAmountHKD;
+			}
+			set
+			{
+				if ((this._wOutAmountHKD != value))
+				{
+					this._wOutAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDailyLimit", DbType="Decimal(21,4)")]
+		public System.Nullable<decimal> wDailyLimit
+		{
+			get
+			{
+				return this._wDailyLimit;
+			}
+			set
+			{
+				if ((this._wDailyLimit != value))
+				{
+					this._wDailyLimit = value;
 				}
 			}
 		}

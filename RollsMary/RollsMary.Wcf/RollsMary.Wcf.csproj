@@ -456,7 +456,7 @@
     <Content Include="ExcelTemplate\RptGamingCommissionV2.xlsx" />
     <Content Include="ExcelTemplate\RptMembership.xlsx" />
     <Content Include="ExcelTemplate\ExAgentAccountTypeImportDtl_Template.xlsx" />
-     <Content Include="ExcelTemplate\RptBlackListImportDtl_Template.xlsx" />
+    <Content Include="ExcelTemplate\RptBlackListImportDtl_Template.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -1777,6 +1777,7 @@
     <Compile Include="ResponseModels\Store\GetAgentIsCreateQualifiedRp.cs" />
     <Compile Include="ResponseModels\Store\GetAgentOverdueMarkerSummaryByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Store\GetAgentProfileHoldChipTranListRp.cs" />
+    <Compile Include="ResponseModels\Store\GetAgentDailyCashOutRp.cs" />
     <Compile Include="ResponseModels\Store\GetBPlayTranDtl_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetBlackListInfoByMatchKeyV2Rp.cs" />
     <Compile Include="ResponseModels\Store\GetCapitalTran_FreezeSourceRp.cs" />
