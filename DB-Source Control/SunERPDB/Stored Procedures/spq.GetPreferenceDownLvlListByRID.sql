@@ -50,7 +50,8 @@ BEGIN
 		ps.ParentCd,
 		ps.PreferenceLevel,
 		ps.CName,
-	    ps.EName
+	    ps.EName,
+		ps.PreferenceType
 		
 	FROM dbo.PreferenceSetting ps
 	INNER JOIN cteResult rtn ON  ps.RowID = rtn.lvRowID
@@ -67,7 +68,8 @@ BEGIN
 		ps.ParentCd,
 		ps.PreferenceLevel,
 		ps.CName,
-	    ps.EName
+	    ps.EName,
+		ps.PreferenceType
 		
 	FROM dbo.PreferenceSetting ps
 	WHERE @pPreferenceSettingRID = 0 AND ps.RecStatus = 'A'
