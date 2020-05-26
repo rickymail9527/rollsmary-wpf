@@ -374,11 +374,19 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private long? __AccessToAgentSummaryRID = 0;
-        public long? AccessToAgentSummaryRID {
-            get { return __AccessToAgentSummaryRID; }
+        //private long? __AccessToAgentSummaryRID = 0;
+        //public long? AccessToAgentSummaryRID {
+        //    get { return __AccessToAgentSummaryRID; }
+        //    set {
+        //        Set(() => AccessToAgentSummaryRID, ref __AccessToAgentSummaryRID, value);
+        //    }
+        //}
+
+        private string __AccessToAgentSummaryTicketNumber;
+        public string AccessToAgentSummaryTicketNumber {
+            get { return __AccessToAgentSummaryTicketNumber; }
             set {
-                Set(() => AccessToAgentSummaryRID, ref __AccessToAgentSummaryRID, value);
+                Set(() => AccessToAgentSummaryTicketNumber, ref __AccessToAgentSummaryTicketNumber, value);
             }
         }
 
@@ -463,7 +471,7 @@ namespace RollsMary.Rolling.ViewModel {
                     pRecStatus = _pStatus,
                     pReferNo = _spvm.wText2
                 };
-                LoadRequestCount(_rtCount);
+                //LoadRequestCount(_rtCount);
 
                 GetPitRequestListRp _rp = await _repository.GetPitRequestList(_rt);
 
@@ -479,7 +487,7 @@ namespace RollsMary.Rolling.ViewModel {
                         GetPitRequestLst = _rp.wLst.ToList();
                         this.PitItemLst_Normal = new List<PitListItem>();
                         this.PitItemLst_WorkStart = new List<PitListItem>();
-                        GetPitRequestLst_Normal = _rp.wLst.Where(q => q.TranType == "PAYCOMM" || q.TranType == "DEPOSIT" || q.TranType == "WITHDRAWAL" || q.TranType == "TRANSFER").ToList();
+                        GetPitRequestLst_Normal = _rp.wLst.Where(q => q.TranType == "PAYCOMM" || q.TranType == "DEPOSIT" || q.TranType == "WITHDRAWAL" || q.TranType == "TRANSFER" || q.TranType == "RETURN").ToList();
                         GetPitRequestLst_WorkStart = _rp.wLst.Where(q => q.TranType == "CHECKIN" || q.TranType == "ADDCAPITAL").ToList();
 
                         if (GetPitRequestLst_Normal.Count() > 0) {
@@ -547,8 +555,9 @@ namespace RollsMary.Rolling.ViewModel {
                             //    item.IsShowRequestDtl = true;
                             //    _ticketLst_Normal.Add(item);
                             //}
-                            if (_ticketQuery_Normal.Where(q => q.RecStatus == 'I' && q.UpdBy == base.UpdateUserRid).Count() > 0) {
-                                foreach (PitTicketItemModel_Normal item in _ticketQuery_Normal.Where(q => q.RecStatus == 'I' && q.UpdBy == base.UpdateUserRid)) {
+                            var _processNormalItem = _ticketQuery_Normal.Where(q => q.RecStatus == 'I' && q.UpdBy == base.UpdateUserRid);
+                            if (_processNormalItem.Count() > 0) {
+                                foreach (PitTicketItemModel_Normal item in _processNormalItem) {
                                     var _ticketItem_Normal = GetPitRequestLst_Normal.Where(x => x.TicketNumber == item.TicketNumber).ToList();
                                     item.GetPitRequestLst_Normal = new List<GetPitRequestListResult>();
                                     item.GetPitRequestLst_Normal = _ticketItem_Normal.ToList();
@@ -603,17 +612,17 @@ namespace RollsMary.Rolling.ViewModel {
                                                              item.AUIOU,
                                                              item.AUSTORE,
                                                              item.StatusStr,
-                                                             item.CanConfirmIVR,
-                                                             item.ATARefNoWithCardCode,
-                                                             item.RollingCard,
-                                                             item.OperateRemark,
+                                                             //item.CanConfirmIVR,
+                                                             //item.ATARefNoWithCardCode,
+                                                             //item.RollingCard,
+                                                             //item.OperateRemark,
                                                              item.UpdBy,
                                                              item.RecStatus,
-                                                             item.RowID,
-                                                             item.IsAccessAgentSummary,
-                                                             item.IsExistedRefNo,
-                                                             item.FollowUpTogether,
-                                                             item.IsEnableFollowUpTogether,
+                                                             //item.RowID,
+                                                             //item.IsAccessAgentSummary,
+                                                             //item.IsExistedRefNo,
+                                                             //item.FollowUpTogether,
+                                                             //item.IsEnableFollowUpTogether,
                                                          } into x
                                                          select new PitTicketItemModel_WorkStart {
                                                              TicketNumber = x.Key.TicketNumber,
@@ -638,26 +647,26 @@ namespace RollsMary.Rolling.ViewModel {
                                                              AUIOU = x.Key.AUIOU ?? 'N',
                                                              AUSTORE = x.Key.AUSTORE ?? 'N',
                                                              StatusStr = x.Key.StatusStr,
-                                                             CanConfirmIVR = x.Key.CanConfirmIVR,
-                                                             ATARefNoWithCardCode = x.Key.ATARefNoWithCardCode,
-                                                             RollingCard = x.Key.RollingCard,
-                                                             OperateRemark = x.Key.OperateRemark,
+                                                             //CanConfirmIVR = x.Key.CanConfirmIVR,
+                                                             //ATARefNoWithCardCode = x.Key.ATARefNoWithCardCode,
+                                                             //RollingCard = x.Key.RollingCard,
+                                                             //OperateRemark = x.Key.OperateRemark,
                                                              UpdBy = x.Key.UpdBy ?? 0,
                                                              RecStatus = x.Key.RecStatus,
-                                                             RowID = x.Key.RowID,
-                                                             IsAccessAgentSummary = x.Key.IsAccessAgentSummary,
-                                                             IsExistedRefNo = x.Key.IsExistedRefNo,
-                                                             FollowUpTogether = x.Key.FollowUpTogether,
-                                                             IsEnableFollowUpTogether = x.Key.IsEnableFollowUpTogether,
+                                                             //RowID = x.Key.RowID,
+                                                             //IsAccessAgentSummary = x.Key.IsAccessAgentSummary,
+                                                             //IsExistedRefNo = x.Key.IsExistedRefNo,
+                                                             //FollowUpTogether = x.Key.FollowUpTogether,
+                                                             //IsEnableFollowUpTogether = x.Key.IsEnableFollowUpTogether,
                                                          };
                             List<PitListItem> _lst_WorkStart = new List<PitListItem>();
 
                             List<PitTicketItemModel_WorkStart> _ticketLst_WorkStart = new List<PitTicketItemModel_WorkStart>();
 
 
-
-                            if (_ticketQuery_WorkStart.Where(q => q.RecStatus == 'I' && q.UpdBy == base.UpdateUserRid).Count() > 0) {
-                                foreach (PitTicketItemModel_WorkStart item in _ticketQuery_WorkStart.Where(q => q.RecStatus == 'I' && q.UpdBy == base.UpdateUserRid)) {
+                            var _processWorkStartItem = _ticketQuery_WorkStart.Where(q => q.RecStatus == 'I' && q.UpdBy == base.UpdateUserRid);
+                            if (_processWorkStartItem.Count() > 0) {
+                                foreach (PitTicketItemModel_WorkStart item in _processWorkStartItem) {
                                     var _ticketItem_WorkStart = GetPitRequestLst_WorkStart.Where(x => x.TicketNumber == item.TicketNumber).ToList();
                                     item.GetPitRequestLst_WorkStart = new List<GetPitRequestListResult>();
                                     item.GetPitRequestLst_WorkStart = _ticketItem_WorkStart.ToList();
@@ -885,8 +894,14 @@ namespace RollsMary.Rolling.ViewModel {
                     _rt.pUpdBy = base.UpdateUserRid ?? 0;
                 }
                 if (_rt.pAction == "W" || _rt.pUpdBy == base.UpdateUserRid) {
-                    if (_rt.pAction == "I") {
+                    if (_rt.pAction == "I" && (_rt.TranType == "ADDCAPITAL") || (_rt.TranType == "CHECKIN")) {
                         if (PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.UpdBy == base.UpdateUserRid && q.RecStatus == 'I').Count() == 0) {
+                            Save_Data(_rt);
+                        } else {
+                            ShowMessage(DialogType.WarningConfirm, Lang.txtMsgHavingItemInProgress);
+                        }
+                    } else if (_rt.pAction == "I" && _rt.TranType != "ADDCAPITAL" && _rt.TranType != "CHECKIN") {
+                        if (PitItemLst_Normal.FirstOrDefault().GetPitTicketLst_Normal.Where(q => q.UpdBy == base.UpdateUserRid && q.RecStatus == 'I').Count() == 0) {
                             Save_Data(_rt);
                         } else {
                             ShowMessage(DialogType.WarningConfirm, Lang.txtMsgHavingItemInProgress);
@@ -937,18 +952,18 @@ namespace RollsMary.Rolling.ViewModel {
                 CancelIVR();
 
             } else if (pFunctionCd == "AGENT_SUMMARY" && pRtnType == PopupResultType.Success) {
-                var _list_WorkStart = PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.RowID == AccessToAgentSummaryRID);
-                var _list_Normal = PitItemLst_Normal.FirstOrDefault().GetPitTicketLst_Normal.Where(q => q.RowID == AccessToAgentSummaryRID);
+                var _list_WorkStart = PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.TicketNumber == AccessToAgentSummaryTicketNumber);
+                var _list_Normal = PitItemLst_Normal.FirstOrDefault().GetPitTicketLst_Normal.Where(q => q.TicketNumber == AccessToAgentSummaryTicketNumber);
 
                 if (_list_WorkStart.Count() > 0) {
                     foreach (var item in _list_WorkStart) {
-                        item.GetPitRequestLst_WorkStart.Where(q => q.RowID == AccessToAgentSummaryRID).ToList().ForEach(x => x.IsAccessAgentSummary = true);
+                        item.GetPitRequestLst_WorkStart.Where(q => q.TicketNumber == AccessToAgentSummaryTicketNumber).ToList().ForEach(x => x.IsAccessAgentSummary = true);
                     }
                 }
 
                 if (_list_Normal.Count() > 0) {
                     foreach (var item in _list_Normal) {
-                        item.GetPitRequestLst_Normal.Where(q => q.RowID == AccessToAgentSummaryRID).ToList().ForEach(x => x.IsAccessAgentSummary = true);
+                        item.GetPitRequestLst_Normal.Where(q => q.TicketNumber == AccessToAgentSummaryTicketNumber).ToList().ForEach(x => x.IsAccessAgentSummary = true);
                     }
                 }
             }
@@ -1072,6 +1087,7 @@ namespace RollsMary.Rolling.ViewModel {
                         _rt.pRecStatus = _pitReqData.RecStatus.ToString();
                         _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
                         _rt.pFollowUpTogetherRidXML = _followUpList.ToArray();
+                        _rt.TranType = _pitReqData.TranType;
 
                         Check_ActionCodeProcess("UPDATE", new ModelBase() {
                             bActionType = ActionType.UPDATE,
@@ -1376,10 +1392,12 @@ namespace RollsMary.Rolling.ViewModel {
             PitTicketItemModel_Normal _recordNormal = new PitTicketItemModel_Normal();
             if (_pPage == "WorkStart") {
                 _recordWorkStart = _pRecord as PitTicketItemModel_WorkStart;
-                AccessToAgentSummaryRID = _recordWorkStart.RowID;
+                //AccessToAgentSummaryRID = _recordWorkStart.RowID;
+                AccessToAgentSummaryTicketNumber = _recordWorkStart.TicketNumber;
             } else {
                 _recordNormal = _pRecord as PitTicketItemModel_Normal;
-                AccessToAgentSummaryRID = _recordNormal.RowID;
+                //AccessToAgentSummaryRID = _recordNormal.RowID;
+                AccessToAgentSummaryTicketNumber = _recordNormal.TicketNumber;
             }
 
 

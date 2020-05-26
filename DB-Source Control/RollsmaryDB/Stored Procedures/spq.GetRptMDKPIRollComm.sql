@@ -9,8 +9,7 @@ CREATE PROCEDURE [spq].[GetRptMDKPIRollComm] (
 )
 AS
 --DECLARE @pUsrRid BIGINT = 0,
---        @pYearMth VARCHAR(6) = '202002',
---		@pIncludeProgramRolling AS VARCHAR(1) = 'N'
+--        @pYearMth VARCHAR(6) = '201510'
 /*
 	EXEC spq.GetRptMDKPIRollComm 0, '201808'
 */
@@ -39,7 +38,8 @@ BEGIN
 		wRollAmtHKD        NUMERIC(22, 4),
 		wRollComm          NUMERIC(22, 4),
 		wIsMiss			   CHAR(1), 
-		wIsBossCustomer VARCHAR(1)
+		wIsBossCustomer VARCHAR(1),
+		wDetailRemark		NVARCHAR(4000)
 	);
 	--SELECT * FROM @sRtn AS sr;
 	--RETURN;
@@ -121,7 +121,9 @@ BEGIN
 		wTeamRID BIGINT,
 		wIsNickName CHAR(1),
 		wIsNationality CHAR(1),
-		wRollAmtHKD NUMERIC(22,4)
+		wRollAmtHKD NUMERIC(22,4),
+		wIsMDCompInfo CHAR(1),
+		wIsMDLoyaltyRating CHAR(1)
 	)
 
     CREATE TABLE #sTmpAgentRollTran
@@ -380,7 +382,38 @@ BEGIN
 
     --SELECT * FROM #sAllTeamLeader AS satl;
 
-    INSERT INTO #sTmpAgentFollow
+ --   INSERT INTO #sTmpAgentFollow
+ --   (
+ --       wTeamRID,
+ --       wGroupID,
+ --       wUsrRiD,
+ --       wRole,
+ --       wLvlAgentCodeIn,
+ --       wAgentCodeIn,
+ --       wIsFollow,
+	--	wIsBossCustomer
+ --   )
+ --   SELECT faf.wTeamRID,
+ --          faf.wGroupID,
+ --          faf.wUsrRiD,
+ --          faf.wRole,
+ --          faf.wLvlAgentCodeIn,
+ --          faf.wAgentCodeIn,
+ --          faf.wIsFollow,
+	--	   faf.wIsBossCustomer
+ --   FROM dbo.fnGetMDKPI_AgentFollow(@pUsrRid, @sCurYearMth, @pLineGrp, @pRole, @sIsCurrent, '') AS faf
+	--WHERE faf.wRole = 'MEMBER'
+
+	DECLARE @pJsonOutput NVARCHAR(MAX);
+	EXEC spq.GetMDKPI_AgentFollow @pUsrRid = @pUsrRid,                       
+								  @pYearMth = @sCurYearMth,               
+								  @pLineGrp = @pLineGrp,                    
+								  @pRole = @pRole,                  
+								  @pIsCurrent = @sIsCurrent,                  
+								  @pTeamList = '',                    
+								  @pJsonOutput = @pJsonOutput OUTPUT;
+
+	INSERT INTO #sTmpAgentFollow
     (
         wTeamRID,
         wGroupID,
@@ -391,15 +424,28 @@ BEGIN
         wIsFollow,
 		wIsBossCustomer
     )
-    SELECT faf.wTeamRID,
-           faf.wGroupID,
-           faf.wUsrRiD,
-           faf.wRole,
-           faf.wLvlAgentCodeIn,
-           faf.wAgentCodeIn,
-           faf.wIsFollow,
+	SELECT faf.wTeamRID,
+		   faf.wGroupID,
+		   faf.wUsrRiD,
+		   faf.wRole,
+		   faf.wLvlAgentCodeIn,
+		   faf.wAgentCodeIn,
+		   faf.wIsFollow,
 		   faf.wIsBossCustomer
-    FROM dbo.fnGetMDKPI_AgentFollow(@pUsrRid, @sCurYearMth, @pLineGrp, @pRole, @sIsCurrent, '') AS faf
+	--FROM dbo.fnGetMDKPI_AgentFollow(@pUsrRid, @sCurYearMth, @pLineGrp, @pRole, @sIsCurrent, '') as faf
+	FROM
+	OPENJSON(@pJsonOutput)
+	WITH
+	(
+		wTeamRID BIGINT '$.wTeamRID',
+		wGroupID NVARCHAR(100) '$.wGroupID',
+		wUsrRiD BIGINT '$.wUsrRiD',
+		wRole VARCHAR(10) '$.wRole',
+		wLvlAgentCodeIn VARCHAR(14) '$.wLvlAgentCodeIn',
+		wAgentCodeIn VARCHAR(14) '$.wAgentCodeIn',
+		wIsFollow VARCHAR(1) '$.wIsFollow', -- 'Y' = Follow Agent    
+		wIsBossCustomer VARCHAR(1) '$.wIsBossCustomer'
+	) AS faf
 	WHERE faf.wRole = 'MEMBER'
 
     --SELECT * FROM #sTmpAgentFollow AS staf WHERE staf.wRole = 'MEMBER';
@@ -415,6 +461,14 @@ BEGIN
 			FROM cteAgentFollow caf 
 			LEFT JOIN dbo.mAgentBalRollingDay AS mabrd ON mabrd.wAgentCodeIn = caf.wAgentCodeIn
 			GROUP BY caf.wAgentCodeIn
+		), cteAgentMD AS (
+			SELECT caf.wAgentCodeIn, COUNT(amci.RowID) AS wCompCnt, ISNULL(ami.LoyaltyRating, '') AS wLoyaltyRating 
+			FROM cteAgentFollow caf
+			LEFT JOIN SUNERP.dbo.AgentMD AS am ON am.AgentCodeIn = caf.wAgentCodeIn AND am.RecStatus <> 'D'
+			LEFT JOIN sunerp.dbo.AgentMDInfo AS ami ON ami.RefRID = am.RowID
+			LEFT JOIN SUNERP.dbo.AgentMDCompInfo AS amci ON amci.RefRID = am.RowID AND amci.RecStatus = 'A'
+			GROUP BY ISNULL(ami.LoyaltyRating, ''),
+                     caf.wAgentCodeIn
 		)
 		INSERT INTO #sTmpAgentMiss
 		(
@@ -423,7 +477,9 @@ BEGIN
 			wTeamRID,
 			wIsNickName,
 			wIsNationality,
-			wRollAmtHKD
+			wRollAmtHKD,
+			wIsMDCompInfo,
+			wIsMDLoyaltyRating
 		)
 		SELECT caf.wAgentCodeIn,
 			   caf.wUsrRiD,
@@ -442,14 +498,19 @@ BEGIN
 					ELSE 'N'
 				END
 			   )                                                               AS wIsNationality,
-			   0
+			   0,
+			   IIF(amd.wCompCnt = 0, 'Y', 'N') AS wIsMDCompInfo,
+			   IIF((fgai.wIsCapital = 'Y' OR fgai.wAgentType = 'AGENT') AND amd.wLoyaltyRating = '', 'Y', 'N') AS wIsMDLoyaltyRating
 		FROM cteAgentFollow                                 AS caf
 		INNER JOIN dbo.mAgent                               AS ma
 			ON ma.wAgentCodeIn = caf.wAgentCodeIn
+		CROSS APPLY dbo.fnGetAgentIdentity(ma.wAgentCodeIn) AS fgai
 		INNER JOIN dbo.mAgentExt        AS mae
 			ON mae.wAgentCodeIn = ma.wAgentCodeIn
 		INNER JOIN cteAgentRollDayCount AS ardc
 			ON ardc.wAgentCodeIn = caf.wAgentCodeIn
+		INNER JOIN cteAgentMD           AS amd
+			ON amd.wAgentCodeIn = caf.wAgentCodeIn
 		WHERE (
 				  ISNULL(ma.wNickName, '') = ''
 				  OR
@@ -459,6 +520,25 @@ BEGIN
 					  (
 						  ISNULL(ma.wNationality, '') = 'CHN'
 						  AND ISNULL(mae.wProvinceCode, '') = ''
+					  )
+				  )
+				  OR
+				  (
+					  (
+						  (
+							  fgai.wIsCapital = 'Y'
+							  OR fgai.wAgentType = 'AGENT'
+						  )
+						  AND
+						  (
+							  amd.wCompCnt = 0
+							  OR amd.wLoyaltyRating = ''
+						  )
+					  )
+					  OR
+					  (
+						  fgai.wAgentType = 'GAMBLERS'
+						  AND amd.wCompCnt = 0
 					  )
 				  )
 			  )
@@ -923,8 +1003,10 @@ IIF(eftd.wCapitalType IN ( 'C', 'S' ), 'CASH', 'IOU'),
                crts.wRollAmtHKD,
                crts.wRollComm,
 			   crts.wIsMiss,
-			   crts.wIsBossCustomer
+			   crts.wIsBossCustomer,
+			   CAST(TRIM(IIF(stam.wIsNickName = 'Y', N'暱稱 ', '') + IIF(stam.wIsNationality = 'Y', N'地區 ', '') + IIF(stam.wIsMDCompInfo = 'Y', N'業務背景 ', '') + IIF(stam.wIsMDLoyaltyRating = 'Y', N'評級定義 ', '')) AS NVARCHAR(4000)) AS wDetailRemark
 		FROM #tmpRollSum crts
+		LEFT JOIN #sTmpAgentMiss AS stam ON stam.wAgentCodeIn = crts.wLvlAgentCodeIn
 		ORDER BY crts.wTeamRID,
                  crts.wUsrRiD,
                  crts.wLvlAgentCodeIn,
