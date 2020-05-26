@@ -280,9 +280,6 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCapitalTran_ByAgent_StoreRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCapitalTran_FreezeSourceRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCapitalTran_StoreRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

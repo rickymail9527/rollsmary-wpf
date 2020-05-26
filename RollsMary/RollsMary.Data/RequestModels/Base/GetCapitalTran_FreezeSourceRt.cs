@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.Serialization;
 
-namespace RollsMary.Data.RequestModels.Store {
+namespace RollsMary.Data.RequestModels.Base {
 
     [DataContract]
     public class GetCapitalTran_FreezeSourceRt : BaseListRt {

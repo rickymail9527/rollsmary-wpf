@@ -2259,7 +2259,7 @@
     <Compile Include="RequestModels\Store\GetBPlayTranDtl_StoreRt.cs" />
     <Compile Include="RequestModels\Store\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Store\GetAgentDailyCashOutRt.cs" />
-    <Compile Include="RequestModels\Store\GetCapitalTran_FreezeSourceRt.cs" />
+    <Compile Include="RequestModels\Base\GetCapitalTran_FreezeSourceRt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />
     <Compile Include="RequestModels\Store\GetProgramCentreAgentRt.cs" />
     <Compile Include="RequestModels\Store\GetTelebetPropsChipTranListByRowIDRt.cs" />

@@ -1283,25 +1283,7 @@ namespace RollsMary.Data.Infos.Store {
                 throw new Exception(_ex.Message);
             }
         }
-
-
-        public List<GetCapitalTran_FreezeSourceResult> GetCapitalTran_FreezeSource(GetCapitalTran_FreezeSourceRt pRt, ref string pMsg) {
-            List<GetCapitalTran_FreezeSourceResult> _rtn = null;
-
-            try {
-                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    string strOut = string.Empty;
-                    _rtn = _dc.GetCapitalTran_FreezeSource(pRt.pRowID, pRt.pRefNo).ToList();
-                }
-                pMsg = "OK";
-                return _rtn;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetCapitalTran_FreezeSource", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+               
 
         public List<GetAgentDailyCashOutResult> GetAgentDailyCashOut(GetAgentDailyCashOutRt pRt, ref string pMsg) {
             List<GetAgentDailyCashOutResult> _rtn = null;

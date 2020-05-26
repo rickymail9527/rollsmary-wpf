@@ -1,8 +1,8 @@
-﻿using RollsMary.Data.DataContext.StoreContext;
+﻿using RollsMary.Data.DataContext.BaseContext;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
-namespace RollsMary.Wcf.ResponseModels.Store {
+namespace RollsMary.Wcf.ResponseModels.Base {
     [DataContract]
     public class GetCapitalTran_FreezeSourceRp : BaseListRp{
         [DataMember]
