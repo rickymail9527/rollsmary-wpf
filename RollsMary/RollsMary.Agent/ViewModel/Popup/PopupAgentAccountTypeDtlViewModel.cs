@@ -380,6 +380,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
         //2019-05-28 加上經手人check
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pFunctionCd == "POPUPAGENTACCTYPEIMPORTPREVIEW") {
+                __isFirstSave = false;
                 OpenFileDialog openFileDialog1 = new OpenFileDialog();
                 openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
                 DialogResult result = openFileDialog1.ShowDialog();
@@ -487,9 +488,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 }
             }
 
-            //2020-05-18 OP#35292,如果這個戶口, 是 A01, S01, N01, G01 便不能選擇級別日期, 因為他們沒有任何級別日期可以延,如果是N01和S01會籍日期不可延長
+            //2020-05-18 OP#35292,如果這個戶口, 是 A01, S01, N01, G01 便不能選擇級別日期, 因為他們沒有任何級別日期可以延,如果是N01,S01,S02會籍日期不可延長
             string[] showLevelDatewAccountType = { "N01", "G01", "A01", "S01" };
-            string[] showMemberDatewAccountType = { "N01", "S01" };
+            string[] showMemberDatewAccountType = { "N01", "S01", "S02" };
             if (showLevelDatewAccountType.Contains(wAccountType_New) || !VisExtendDate) {
                 LevelDateExtendType = "";
                 IsEnabledLevelDateNewYearMth = false;

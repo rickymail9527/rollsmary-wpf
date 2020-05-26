@@ -33915,7 +33915,7 @@
     <value>只顯示司警凍結</value>
   </data>
   <data name="txtIsShowStoreHoldM" xml:space="preserve">
-    <value>只顯示卡錢更M</value>
+    <value>只顯示卡錢凍M</value>
   </data>
   <data name="txtSearchAgent" xml:space="preserve">
     <value>戶口</value>
