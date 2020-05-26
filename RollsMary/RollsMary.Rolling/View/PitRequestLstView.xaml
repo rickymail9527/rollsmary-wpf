@@ -1068,7 +1068,17 @@
                                                                 </DataTemplate>
                                                             </DataGridTemplateColumn.CellTemplate>
                                                         </DataGridTemplateColumn>
-
+                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.typeIVR_Core}">
+                                                            <DataGridTemplateColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <CheckBox
+                                                                        HorizontalAlignment="Center"
+                                                                        VerticalAlignment="Center"
+                                                                        IsChecked="{Binding IsIVR, Converter={converter:BoolYNConverter}}"
+                                                                        IsEnabled="False" />
+                                                                </DataTemplate>
+                                                            </DataGridTemplateColumn.CellTemplate>
+                                                        </DataGridTemplateColumn>
                                                         <DataGridTextColumn Binding="{Binding TicketRecStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestStatusLst.Options}}" Header="{x:Static lang:Lang.txtRecStatus}" />
                                                         <DataGridTextColumn Binding="{Binding FollowByStaffName}" Header="{x:Static lang:Lang.wFollowStaff}" />
                                                         <DataGridTemplateColumn Header="{x:Static lang:Lang.txtPriority}">
@@ -1166,7 +1176,7 @@
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.global_txtComplete}"
                                                                                                 Style="{StaticResource ButtonStyle_Global}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}" />
+                                                                                                Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}" />
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -1251,7 +1261,7 @@
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.txtReject}"
                                                                                                 Style="{StaticResource ButtonStyle_Global}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}">
                                                                                                 <!--<Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
