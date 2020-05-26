@@ -60,7 +60,9 @@ BEGIN
 			LEFT JOIN
 				RollsMary.dbo.mAgent AS auth WITH (NOLOCK)
 			ON
-				a.wAuthBy = auth.RowID
+				auth.wUpLvlAgentCodeIn = a.wAgentCodeIn 
+			AND 
+				auth.wType = 'AUTH'
 			AND
 				auth.wStatus = 'A'
 			AND
