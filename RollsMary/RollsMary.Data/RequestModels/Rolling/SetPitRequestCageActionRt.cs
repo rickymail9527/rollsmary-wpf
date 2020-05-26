@@ -37,5 +37,8 @@ namespace RollsMary.Data.RequestModels.Rolling {
 
         [DataMember]
         public bool IsAccessAgentSummary { get; set; }
+
+        [DataMember]
+        public string TranType { get; set; }
     }
 }

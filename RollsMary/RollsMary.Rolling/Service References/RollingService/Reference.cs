@@ -14682,6 +14682,9 @@ namespace RollsMary.Rolling.RollingService {
         private bool IsAccessAgentSummaryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TranTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pActionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14727,6 +14730,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.IsAccessAgentSummaryField.Equals(value) != true)) {
                     this.IsAccessAgentSummaryField = value;
                     this.RaisePropertyChanged("IsAccessAgentSummary");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TranType {
+            get {
+                return this.TranTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TranTypeField, value) != true)) {
+                    this.TranTypeField = value;
+                    this.RaisePropertyChanged("TranType");
                 }
             }
         }
