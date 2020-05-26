@@ -27,7 +27,7 @@ CREATE TABLE [dbo].[eBookingShow]
 [wBookingStatus] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingShow_wBookingStatus] DEFAULT ('P'),
 [wOtherName] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingShow_wOtherName] DEFAULT (''),
 [wUnqualifiedRid] [bigint] NOT NULL CONSTRAINT [DF_eBookingShow_wUnqualifiedRid] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingShow] ADD CONSTRAINT [PK_eBookingShow] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingShow] ADD CONSTRAINT [PK_eBookingShow] PRIMARY KEY CLUSTERED  ([RowID])
 GO

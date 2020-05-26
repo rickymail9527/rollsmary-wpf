@@ -286,7 +286,7 @@ BEGIN
 		IIF(pt.AgentType = 'GAMBLERS', ma.wCName, IIF(ptc.CustType = 'TELBCUST', mc.wTelbCustomerID, ISNULL(c.CustName, ptc.CustName))) AS RightTitle,
 		pc.RowID,
 		NULL AS ContentCat,
-		ISNULL(lui.Title, pcd.ContactCode) AS Content
+		ISNULL(lui.Title, pcd.ItemCode) AS Content
 	FROM 
 		dbo.PitTran pt WITH (NOLOCK)
 	INNER JOIN
@@ -299,8 +299,10 @@ BEGIN
 		pc.RowID = pcd.PitContactRID 
 	AND 
 		pcd.ContactValue = 'Y'
+	AND 
+		pcd.RecType = 'PIT_CONTACT_TYPE'
 	LEFT JOIN 
-		dbo.LookUpItem AS lui WITH (NOLOCK) ON lui.RecType = 'PIT_CONTACT_TYPE' AND lui.RecCode = pcd.ContactCode AND lui.RecStatus = 'A'		
+		dbo.LookUpItem AS lui WITH (NOLOCK) ON lui.RecType = 'PIT_CONTACT_TYPE' AND lui.RecCode = pcd.ItemCode AND lui.RecStatus = 'A'		
     LEFT JOIN dbo.PitTranCust         AS ptc WITH (NOLOCK)
         ON (
                 ptc.CustType IN ( 'CUST', 'WALKIN' )

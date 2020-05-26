@@ -20,15 +20,15 @@ CREATE TABLE [dbo].[eHotelCheckIn]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wHotelChangeRid] [bigint] NOT NULL CONSTRAINT [DF__eHotelChe__wHote__0B5424F7] DEFAULT ((-1)),
+[wHotelChangeRid] [bigint] NOT NULL DEFAULT ((-1)),
 [wBreakfastPrice] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eHotelChe__wBrea__4BAEA12E] DEFAULT ((0)),
 [wExtraBedPrice] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eHotelChe__wExtr__4CA2C567] DEFAULT ((0)),
 [wExtraBed] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eHotelChe__wExtr__4D96E9A0] DEFAULT ('N')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eHotelCheckIn] ADD CONSTRAINT [PK_eHotelCheckIn] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eHotelCheckIn] ADD CONSTRAINT [PK_eHotelCheckIn] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eHotelCheckIn_01] ON [dbo].[eHotelCheckIn] ([wRoomBookingRid], [wStatus], [wDismiss]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eHotelCheckIn_01] ON [dbo].[eHotelCheckIn] ([wRoomBookingRid], [wStatus], [wDismiss])
 GO
-CREATE NONCLUSTERED INDEX [PI_eHotelCheckIn_02] ON [dbo].[eHotelCheckIn] ([wStatus]) INCLUDE ([wBookingDate], [wHotelRid], [wRoomBookingRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eHotelCheckIn_02] ON [dbo].[eHotelCheckIn] ([wStatus]) INCLUDE ([wBookingDate], [wHotelRid], [wRoomBookingRid])
 GO

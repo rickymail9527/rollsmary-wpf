@@ -28,6 +28,9 @@
                 <converter:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <!--  Pls use CRMBookingStatusConverterKey instead of CRMLookupConverterKey in this case because of various booking types  -->
                 <converter:CRMBookingStatusConverter x:Key="CRMBookingStatusConverterKey" />
+
+                <converter:MatchedStrToTrueConverter x:Key="MatchedStrToTrueConverter" />
+                <converter:ParamMatchToVisibilityConverter x:Key="ParamMatchToVisibilityConverter" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -216,7 +219,8 @@
                                                 IsEnabled="{Binding IsEnable}"
                                                 ItemsSource="{Binding InAgentLst}"
                                                 SelectedValue="{Binding UcInAgentVM.wAgentCodeIn, Mode=TwoWay}"
-                                                SelectedValuePath="Key"  Text="{Binding InAgentName,Mode=TwoWay}"/>
+                                                SelectedValuePath="Key"
+                                                Text="{Binding InAgentName, Mode=TwoWay}" />
                                         </StackPanel>
                                         <StackPanel
                                             Margin="90,0,0,0"
@@ -379,7 +383,7 @@
                                 </StackPanel>
 
                                 <StackPanel Orientation="Horizontal">
-                                    <StackPanel Margin="0,10,0,0">
+                                    <!--<StackPanel Margin="0,10,0,0">
                                         <DockPanel DockPanel.Dock="Top">
                                             <TextBlock
                                                 VerticalAlignment="Top"
@@ -435,13 +439,20 @@
                                                 </StackPanel>
                                             </DockPanel>
                                         </DockPanel>
-                                    </StackPanel>
-                                    <StackPanel Margin="-20,10,0,0">
-                                        <DockPanel DockPanel.Dock="Top" Visibility="{Binding IsShowCashTransfer, Converter={StaticResource VisiblityConverter}}">
-                                            <TextBlock
-                                                VerticalAlignment="Top"
-                                                Style="{StaticResource LabelStyle}"
-                                                Text="{x:Static lang:Lang.txtRelatedRefNoDetails}" />
+                                    </StackPanel>-->
+
+
+                                    <StackPanel
+                                        Margin="0,10,0,0"
+                                        Orientation="Vertical"
+                                        Visibility="{Binding IsShowCashTransfer, Converter={StaticResource VisiblityConverter}}">
+                                        <TextBlock
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top"
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.txtRelatedRefNoDetails}" />
+
+                                        <!--<DockPanel DockPanel.Dock="Top">
                                             <DockPanel DockPanel.Dock="Left">
                                                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                                                     <Button
@@ -459,47 +470,168 @@
                                                         IsEnabled="{Binding IsActive}"
                                                         Style="{StaticResource ButtonStyle_Default}" />
                                                 </StackPanel>
-                                                <StackPanel DockPanel.Dock="Top">
-                                                    <b:ListViewEx
-                                                        x:Name="lvSelectedBookingRefNoLstData"
-                                                        MaxHeight="300"
-                                                        HorizontalAlignment="Stretch"
-                                                        ItemsSource="{Binding SelectedBookingRefNoLstData}"
-                                                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                                        ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                                        SelectionMode="Single">
-                                                        <b:ListViewEx.View>
-                                                            <GridView>
-                                                                <GridViewColumn>
+                                            </DockPanel>
+                                        </DockPanel>-->
+                                        <Line
+                                            Margin="0,5"
+                                            Stroke="Black"
+                                            StrokeThickness="3"
+                                            X1="60"
+                                            X2="800" />
+
+                                        <StackPanel Margin="60,0,0,0" DockPanel.Dock="Top">
+                                            <b:ListViewEx
+                                                x:Name="lvSelectedBookingRefNoLstData"
+                                                MaxHeight="300"
+                                                HorizontalAlignment="Stretch"
+                                                ItemsSource="{Binding SelectedBookingRefNoLstData}"
+                                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                                SelectionMode="Single">
+                                                <b:ListViewEx.View>
+                                                    <GridView>
+                                                        <!--<GridViewColumn>
+                                                            <CheckBox
+                                                                VerticalAlignment="Center"
+                                                                IsChecked="{Binding IsAllChosenRefNoSelected}"
+                                                                IsEnabled="{Binding IsActive}" />
+                                                            <GridViewColumn.CellTemplate>
+                                                                <DataTemplate>
                                                                     <CheckBox
                                                                         VerticalAlignment="Center"
-                                                                        IsChecked="{Binding IsAllChosenRefNoSelected}"
-                                                                        IsEnabled="{Binding IsActive}" />
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-                                                                            <CheckBox
-                                                                                VerticalAlignment="Center"
-                                                                                IsChecked="{Binding wIsSelected, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"
-                                                                                IsEnabled="{Binding Path=DataContext.IsActive, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-                                                                <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtBookingRefNo}" />
-                                                                <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDebitDate}" />
-                                                                <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryAgentCode_Display}" />
-                                                                <GridViewColumn DisplayMemberBinding="{Binding wAgentCodeByName}" Header="{x:Static lang:Lang.wDebitClient}" />
-                                                                <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wOrderNoOrConfirmationNo}" />
-                                                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.wCurrCode}" />
-                                                                <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmount}" />
-                                                                <!--  Pls use CRMBookingStatusConverterKey instead of CRMLookupConverterKey in this case because of various booking types  -->
-                                                                <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMBookingStatusConverterKey}}" Header="{x:Static lang:Lang.txtStatus}" />
-                                                                <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
-                                                            </GridView>
-                                                        </b:ListViewEx.View>
-                                                    </b:ListViewEx>
-                                                </StackPanel>
-                                            </DockPanel>
-                                        </DockPanel>
+                                                                        IsChecked="{Binding wIsSelected, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"
+                                                                        IsEnabled="{Binding Path=DataContext.IsActive, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
+                                                                </DataTemplate>
+                                                            </GridViewColumn.CellTemplate>
+                                                        </GridViewColumn>-->
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtBookingRefNo}" />
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDebitDate}" />
+                                                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryAgentCode_Display}" />
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCodeByName}" Header="{x:Static lang:Lang.wDebitClient}" />
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wOrderNoOrConfirmationNo}" />
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.wCurrCode}" />
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmount}" />
+                                                        <!--  Pls use CRMBookingStatusConverterKey instead of CRMLookupConverterKey in this case because of various booking types  -->
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMBookingStatusConverterKey}}" Header="{x:Static lang:Lang.txtStatus}" />
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
+                                                    </GridView>
+                                                </b:ListViewEx.View>
+                                            </b:ListViewEx>
+                                        </StackPanel>
+
+
+
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel
+                                    Margin="0,10,0,0"
+                                    Orientation="Vertical"
+                                    Visibility="{Binding IsShowCashTransferRefund, Converter={StaticResource VisiblityConverter}}">
+
+                                    <DockPanel>
+
+                                        <TextBlock
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top"
+                                            DockPanel.Dock="Left"
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.txtRelatedRefundDetails}" />
+                                        <Button
+                                            Margin="0,0,15,0"
+                                            HorizontalAlignment="Right"
+                                            Command="{Binding AddRefundCommand}"
+                                            Content="{x:Static lang:Lang.global_btnAdd}"
+                                            DockPanel.Dock="Right" />
+                                    </DockPanel>
+                                    <Line
+                                        Margin="0,5"
+                                        Stroke="Black"
+                                        StrokeThickness="3"
+                                        X1="45"
+                                        X2="1225" />
+
+                                    <StackPanel Margin="60,0,0,0" DockPanel.Dock="Top">
+                                        <b:ListViewEx
+                                            MaxHeight="300"
+                                            HorizontalAlignment="Stretch"
+                                            ItemsSource="{Binding GetCashTransferRefund_RefNoData}"
+                                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                            ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                            SelectionMode="Single">
+                                            <b:ListViewEx.View>
+                                                <GridView>
+
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtCashTransferRefundRefNo}" />
+                                                    <GridViewColumn CellTemplate="{StaticResource Template_InAgentCode_Refund}" Header="{x:Static lang:Lang.txtAgentCode_Display}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wInCName}" Header="{x:Static lang:Lang.txtAgentNameTitle}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wOutCName}" Header="{x:Static lang:Lang.txtOutAgentCodeIn}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.wCurrCode}" />
+
+
+                                                    <!--<GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmount}" />-->
+                                                    <!--<GridViewColumn DisplayMemberBinding="{Binding wType}" Header="{x:Static lang:Lang.global_txtType}" />-->
+
+                                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.wAmount}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <b:TextBoxEx
+                                                                    IsEnabled="{Binding wStatus, Converter={StaticResource MatchedStrToTrueConverter}, ConverterParameter='P'}"
+                                                                    Style="{StaticResource TextBoxStyle_Text}"
+                                                                    Text="{Binding wAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtType}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <ComboBox
+                                                                    DisplayMemberPath="Title"
+                                                                    IsEnabled="{Binding wStatus, Converter={StaticResource MatchedStrToTrueConverter}, ConverterParameter='P'}"
+                                                                    ItemsSource="{x:Static opt:CRMTransferRefundTypeOptLst.Options}"
+                                                                    SelectedValue="{Binding wType}"
+                                                                    SelectedValuePath="Key" />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+                                                    <GridViewColumn Width="200" Header="{x:Static lang:Lang.wReason}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <TextBox
+                                                                    IsEnabled="{Binding wStatus, Converter={StaticResource MatchedStrToTrueConverter}, ConverterParameter='P'}"
+                                                                    Style="{StaticResource TextBoxStyle_Text}"
+                                                                    Text="{Binding wRemark}" />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtByCName}" Header="{x:Static lang:Lang.txtCashTransferRefundCrtBy}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wApplyDate}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCashTransferRefNo}" Header="{x:Static lang:Lang.txtCashTransferRelatedRefNo}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDebitDate}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMTransferRefundStatusOptLst.Options}}" Header="{x:Static lang:Lang.txtStatus}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDate}" />
+
+
+
+                                                    <GridViewColumn Width="120">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <Button
+                                                                    VerticalAlignment="Center"
+                                                                    Command="{Binding DataContext.SaveRefundCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                                    CommandParameter="{Binding}"
+                                                                    Content="SAVE"
+                                                                    Visibility="{Binding wStatus, Converter={StaticResource ParamMatchToVisibilityConverter}, ConverterParameter='P'}" />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                </GridView>
+                                            </b:ListViewEx.View>
+                                        </b:ListViewEx>
                                     </StackPanel>
                                 </StackPanel>
 

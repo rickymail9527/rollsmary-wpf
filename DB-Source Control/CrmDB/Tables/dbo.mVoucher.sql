@@ -12,7 +12,7 @@ CREATE TABLE [dbo].[mVoucher]
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL CONSTRAINT [DF_mVoucher_wUpdDt] DEFAULT ([dbo].[fnUTC8Now]()),
 [wVoucherStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mVoucher_wStatus] DEFAULT ('A')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mVoucher] ADD CONSTRAINT [PK_mVoucher] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mVoucher] ADD CONSTRAINT [PK_mVoucher] PRIMARY KEY CLUSTERED  ([RowID])
 GO

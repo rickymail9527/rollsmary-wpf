@@ -1,6 +1,4 @@
-﻿using RollsMary.Data.DataContext.MarkerContext;
-using System.Collections.Generic;
-using System.Runtime.Serialization;
+﻿using System.Runtime.Serialization;
 
 namespace RollsMary.Data.RequestModels.Marker {
 

@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[AgentLabelSnapshot_Log]
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_AgentLabelSnapshot_Log_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_AgentLabelSnapshot_Log_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [RecStatus] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[AgentLabelSnapshot_Log] ADD CONSTRAINT [PK_AgentLabelSnapshot_Log] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentLabelSnapshot_Log] ADD CONSTRAINT [PK_AgentLabelSnapshot_Log] PRIMARY KEY CLUSTERED  ([RowID])
 GO

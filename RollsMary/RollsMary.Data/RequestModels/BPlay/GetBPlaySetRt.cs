@@ -8,5 +8,7 @@ namespace RollsMary.Data.RequestModels.BPlay {
 
         [DataMember]
         public int pCompNo { get; set; }
+        [DataMember]
+        public string pYearMth { get; set; }
     }
 }

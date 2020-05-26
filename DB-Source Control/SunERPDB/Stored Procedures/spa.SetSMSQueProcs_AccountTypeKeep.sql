@@ -7,6 +7,7 @@ CREATE PROCEDURE [spa].[SetSMSQueProcs_AccountTypeKeep] (
 		版面：每日12点需要用job去call，insert data 到SUNERP.dbo.SMSQueProcs
 		Remark: R#63633,OP#34381 會籍部需要發送SMS, 會籍保持身份
 		2019-10-29, [CalAgentAccountTypeUpDownV4] 加字段
+		2020-02-18 OP#36502,[新會籍] 限制線頭的SMS發送,保持身份SMS
 
 		DECLARE @sErrCode INT, 
 			    @sErrMsg NVARCHAR(200);
@@ -144,6 +145,7 @@ BEGIN
 				  solg.wLineGrp IS NULL AND--2019-10-31 OP#34905,每日轉碼/每日消費/已升級/保持身份 都exclude 外團線
 				  ma.wAgentCodeIn NOT IN('5000013343','9500026158') AND--特別Handle，不是人來的，算外線
 				  ma.wStatus IN ('A','I')
+				  AND NOT (PATINDEX('%[^ A-z]%',ma.wAgentCode) = 0 OR ma.wAgentCode LIKE N'%組') --2020-02-18 OP#36502,[新會籍] 限制線頭的SMS發送
 
 			SELECT @sRecCount = COUNT(1)
 			FROM #sAccountTypeKeepList

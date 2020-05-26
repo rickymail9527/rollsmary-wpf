@@ -22,7 +22,7 @@ CREATE TABLE [dbo].[mRestaurant]
 [wUpdBy] [bigint] NOT NULL,
 [wAwards] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mRestaurantSettings_wAwards_1] DEFAULT (''),
 [wDressRequire] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mRestaurant] ADD CONSTRAINT [PK_mRestaurantSettings] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mRestaurant] ADD CONSTRAINT [PK_mRestaurantSettings] PRIMARY KEY CLUSTERED  ([RowID])
 GO

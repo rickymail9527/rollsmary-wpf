@@ -528,7 +528,7 @@ namespace RollsMary.Store.Service {
                 }
             }
             return _rtn;
-        }      
+        }
 
         public async Task<SetTelebetTranDtlRp> SetTelebetTranDtl(GetTelebetTranDtlResult pData, string pFunctionCD, string pIsEasyBetFlow, char pActionType) {
             SetTelebetTranDtlRp _rtn = new SetTelebetTranDtlRp();
@@ -655,17 +655,30 @@ namespace RollsMary.Store.Service {
             return _rtn;
         }
 
-        public async Task<GetBlackListInfoByMatchKeyRp> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
-            GetBlackListInfoByMatchKeyRp _rtn = new GetBlackListInfoByMatchKeyRp();
+        public async Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rtn = new GetBlackListInfoByMatchKeyV2Rp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetBlackListInfoByMatchKeyAsync(pRt);
+                    _rtn = await _client.GetBlackListInfoByMatchKeyV2Async(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }
             }
             return _rtn;
         }
+
+        public async Task<GetCapitalTran_FreezeSourceRp> GetCapitalTran_FreezeSourceAsync(GetCapitalTran_FreezeSourceRt pRt) {
+            GetCapitalTran_FreezeSourceRp _rtn = new GetCapitalTran_FreezeSourceRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCapitalTran_FreezeSourceAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region "SUNERP"
         public async Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt) {
             using (var _client = CreateClient()) {
@@ -708,8 +721,8 @@ namespace RollsMary.Store.Service {
 
             pRt.pRowID = telebetPropsChipRowId;
             pRt.pUuidChipB = inputGuid;
-            pRt.pUuidRolling = "";            
-            pRt.pIsUuidChipB="Y";
+            pRt.pUuidRolling = "";
+            pRt.pIsUuidChipB = "Y";
             pRt.pIsUuidRolling = "N";
             pRt.pUpdBy = pUpdBy;
 

@@ -262,7 +262,9 @@ namespace RollsMary.SignalR.Model {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
 
 
-                                        if (__queryName == QueryName.PitRequest.ToString()) {
+                                        if (__queryName == QueryName.CreditApplication.ToString()) {
+                                            _context.Clients.All.pushUpdateCreditApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.PitRequest.ToString()) {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdatePitRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         } else if (__queryName == QueryName.RemittanceTranExchange.ToString()) {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceTranExchangeCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
@@ -315,6 +317,8 @@ namespace RollsMary.SignalR.Model {
                                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
                                         } else if (__queryName == QueryName.TelebetTranDtl.ToString()) {
                                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetV2Count(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                                        } else if (__queryName == QueryName.CRM_CashTransferRefund) {
+                                            _context.Clients.All.pushUpdateCashTransferRefundCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
                                         } else {
                                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
                                         }

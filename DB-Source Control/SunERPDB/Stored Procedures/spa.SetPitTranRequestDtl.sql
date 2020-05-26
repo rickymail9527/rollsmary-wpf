@@ -33,6 +33,7 @@ BEGIN
 		ReferNo				VARCHAR(15), 
 		CurrCode			VARCHAR(3), 
 		Amt					NUMERIC(18,4), 
+		ToAgentCodeIn		VARCHAR(14),
 		SettleUUID			VARCHAR(30), 
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
@@ -53,6 +54,7 @@ BEGIN
 	    ReferNo,
 	    CurrCode,
 	    Amt,
+		ToAgentCodeIn,
 	    SettleUUID,
 	    UpdBy,
 	    UpdDT,
@@ -67,6 +69,7 @@ BEGIN
 		ReferNo				= T.tmp.value('@ReferNo',			'VARCHAR(15)'), 
 		CurrCode			= T.tmp.value('@CurrCode',			'VARCHAR(3)'), 
 		Amt					= T.tmp.value('@Amt',				'NUMERIC(18,4)'), 
+		ToAgentCodeIn		= T.tmp.value('@ToAgentCodeIn',		'VARCHAR(14)'), 
 		SettleUUID			= T.tmp.value('@SettleUUID',		'VARCHAR(30)'), 
 		UpdBy				= T.tmp.value('@UpdBy',				'BIGINT'), 
 		UpdDT				= T.tmp.value('@UpdDT',				'DATETIME2(7)'),
@@ -100,6 +103,7 @@ BEGIN
 					    ReferNo,
 					    CurrCode,
 					    Amt,
+						ToAgentCodeIn,
 					    SettleUUID,
 					    UpdBy,
 					    UpdDT
@@ -113,6 +117,7 @@ BEGIN
                         ReferNo,
                         CurrCode,
                         Amt,
+						ToAgentCodeIn,
 						SettleUUID,
                         UpdBy,                        
                         @sUpdDt
@@ -135,6 +140,7 @@ BEGIN
 						ReferNo = tmp.ReferNo,
 						CurrCode = tmp.CurrCode,
 						Amt = tmp.Amt,
+						ptr.ToAgentCodeIn = tmp.ToAgentCodeIn,
 						SettleUUID = tmp.SettleUUID,
 						UpdBy = tmp.UpdBy, 
 						UpdDt = @sUpdDt

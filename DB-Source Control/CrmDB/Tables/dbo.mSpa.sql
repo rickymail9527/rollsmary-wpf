@@ -13,7 +13,7 @@ CREATE TABLE [dbo].[mSpa]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mSpa] ADD CONSTRAINT [PK__mSpa__FFEE7451F4BE45B3] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mSpa] ADD PRIMARY KEY CLUSTERED  ([RowID])
 GO

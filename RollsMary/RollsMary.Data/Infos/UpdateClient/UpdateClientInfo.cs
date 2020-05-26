@@ -28,18 +28,19 @@ namespace RollsMary.Data.Infos.UpdateClient {
             }
         }
 
-        public string GetEndPointByCageCodeIn(string pCageCodeIn, ref string pMsg) {
+        public GetEndPointByCageCodeInResult GetEndPointByCageCodeIn(string pCageCodeIn, ref string pMsg) {
             List<GetEndPointByCageCodeInResult> _lst = new List<GetEndPointByCageCodeInResult>();
-            string _endPoint = "";
+
+            GetEndPointByCageCodeInResult _endPointData = new GetEndPointByCageCodeInResult();
             try {
                 using (UpdateClientDataContext _dc = new UpdateClientDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
                     _lst = _dc.GetEndPointByCageCodeIn(pCageCodeIn).ToList();
                     if (_lst.Count > 0)
-                        _endPoint = _lst.FirstOrDefault().wValue;
+                        _endPointData = _lst.FirstOrDefault();
                     pMsg = "OK";
                 }
-                return _endPoint;
+                return _endPointData;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetEndPointByCageCodeIn", _ex);

@@ -23,7 +23,10 @@ BEGIN
 				--(SELECT game.wName FROM dbo.mGame game WHERE game.RowID = t.wGameRid) AS wGameName
 				
 				(SELECT wTitle FROM RollsMary.dbo.mLookUp WHERE wSeqNo=t.wGameRid AND  wType = 'GameType' AND wActive = 'Y' ) AS wGameCName,
-				(SELECT wCode FROM RollsMary.dbo.mLookUp WHERE wSeqNo=t.wGameRid AND  wType = 'GameType' AND wActive = 'Y' ) AS wGameName
+				(SELECT wCode FROM RollsMary.dbo.mLookUp WHERE wSeqNo=t.wGameRid AND  wType = 'GameType' AND wActive = 'Y' ) AS wGameName,
+				t.wMinAmt,
+				t.wOccupiedRoom,
+				t.wCurrCode
 	FROM
 		RollsMary.dbo.mTable t 
 	LEFT JOIN

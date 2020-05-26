@@ -13,7 +13,7 @@ CREATE TABLE [dbo].[DeviceIdentityMapping]
 [UpdDt] [datetime2] NOT NULL,
 [CrtBy] [bigint] NOT NULL,
 [CrtTimestamp] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[DeviceIdentityMapping] ADD CONSTRAINT [PK_DeviceIdentityMapping] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[DeviceIdentityMapping] ADD CONSTRAINT [PK_DeviceIdentityMapping] PRIMARY KEY CLUSTERED  ([RowID])
 GO

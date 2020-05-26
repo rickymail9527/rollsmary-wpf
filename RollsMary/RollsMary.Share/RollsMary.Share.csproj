@@ -115,6 +115,7 @@
   <ItemGroup>
     <Compile Include="Class\CustomHttpBinding.cs" />
     <Compile Include="Global\Constants\AgentAchievement.cs" />
+    <Compile Include="Global\Constants\CashTransferRefundStatus.cs" />
     <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
     <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
@@ -183,10 +184,17 @@
     <Compile Include="Global\Constants\IsNew.cs" />
     <Compile Include="Global\Constants\NonStandardLossNotice.cs" />
     <Compile Include="Global\Constants\RecordStatus.cs" />
+    <Compile Include="Global\OptionLst\AccTypeWillUpDnOptLst.cs" />
+    <Compile Include="Global\OptionLst\AgentTypeAccOptLst.cs" />
     <Compile Include="Global\OptionLst\AgentDtlActionTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\AgentDtlFieldNameOptLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptionLst.cs" />
     <Compile Include="Global\OptionLst\BlackListTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\CRM\CRMCashTransferRefundStatusLst.cs" />
+    <Compile Include="Global\OptionLst\CRM\CRMTransferRefundStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\CRM\CRMTransferRefundTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\AccTypeDateExtendTypeLst.cs" />
+    <Compile Include="Global\OptionLst\ExcelImportStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollingIncludeProgramOptLst.cs" />
     <Compile Include="Global\OptionLst\RollTranDtlStatusLst.cs" />
@@ -282,6 +290,7 @@
     <Compile Include="Global\OptionLst\SCMV3ChipCodeTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SCMv3TelbSMSTypeLst.cs" />
     <Compile Include="Global\OptionLst\SeatNumberList.cs" />
+    <Compile Include="Global\OptionLst\SpecApproveTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SUNERPLookUpItem\LookUpItemRecStatusLst.cs" />
     <Compile Include="Global\OptionLst\TelbTranVerOptLst.cs" />
     <Compile Include="Global\OptionLst\TelebetAccountStatusOptLst.cs" />
@@ -947,11 +956,13 @@
     <Compile Include="Helper\WebApiRpMsg.cs" />
     <Compile Include="Helper\XmlUtil.cs" />
     <Compile Include="Models\AgentAccountTypeOption.cs" />
+    <Compile Include="Models\AgentAccTypeImportModel.cs" />
     <Compile Include="Models\AgentBlackListCheckModel.cs" />
     <Compile Include="Models\AgentFollowImportV2Model.cs" />
     <Compile Include="Models\AgentFollowImportModel.cs" />
     <Compile Include="Models\AgentIdentifyUpdateModel.cs" />
     <Compile Include="Models\APICallLoggingModel.cs" />
+    <Compile Include="Models\BlackListCheckModel.cs" />
     <Compile Include="Models\BlackListInfoModel.cs" />
     <Compile Include="Models\BlackListMatchModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />
@@ -1146,6 +1157,7 @@
     <Compile Include="Models\LocationCodeToTitleModel.cs" />
     <Compile Include="Models\ModelBase.cs" />
     <Compile Include="Models\SUNAPP\SUNAppQRCodeDtlModel.cs" />
+    <Compile Include="Models\SUNAPP\SUNAppQRCodeDataModel.cs" />
     <Compile Include="Models\SUNAPP\SUNAppQRCodeModel.cs" />
     <Compile Include="Models\SUNAPP\SUNAppResultModel.cs" />
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
@@ -1928,6 +1940,11 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\Display.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\btn_cancel.png" />
+    <Resource Include="Resources\Images\btn_complete.png" />
+    <Resource Include="Resources\Images\btn_process.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

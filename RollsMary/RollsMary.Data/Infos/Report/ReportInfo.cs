@@ -292,11 +292,11 @@ namespace RollsMary.Data.Infos {
 
         //GetRptChipTranSumResult
         public List<GetRptChipTranSumResult> GetRptChipTranSum(int pCompNo, string pCageCodeIn, string pAgentCodeIn, DateTime? pTDate, string pIBType, string pLineGrp, string pDayIssueInterest,
-                                string pIsInternal, string pSubAgentChecked, string pHaveInterestAcctOnly, int? pCustomerRid, string pLocation, string pLocationGrp, char? pIsShowComp_F, string pIncludeInactiveAccount = "Y") {
+                                string pIsInternal, string pSubAgentChecked, string pHaveInterestAcctOnly, int? pCustomerRid, string pLocation, string pLocationGrp, char? pIsShowComp_F, string pIncludeInactiveAccount = "Y", string pShowPJHold = "N", string pShowStoreHoldM = "N") {
             try {
                 List<GetRptChipTranSumResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptChipTranSum(pCompNo, pCageCodeIn, pAgentCodeIn, pTDate, pIBType, pLineGrp, pDayIssueInterest, pIsInternal, pSubAgentChecked, pHaveInterestAcctOnly, pCustomerRid, pLocation, pLocationGrp, pIsShowComp_F, pIncludeInactiveAccount).ToList();
+                    _return = _db.GetRptChipTranSum(pCompNo, pCageCodeIn, pAgentCodeIn, pTDate, pIBType, pLineGrp, pDayIssueInterest, pIsInternal, pSubAgentChecked, pHaveInterestAcctOnly, pCustomerRid, pLocation, pLocationGrp, pIsShowComp_F, pIncludeInactiveAccount, pShowPJHold, pShowStoreHoldM).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -402,6 +402,19 @@ namespace RollsMary.Data.Infos {
                 List<GetRptJ11J12Result> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRptJ11J12(pDatePeroid, pCompNo, pLineGrp, pIncludeInactiveAccount).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //GetRptJ11J12V2Result
+        public List<GetRptJ11J12V2Result> GetRptJ11J12V2(string pDatePeroid, int pCompNo, string pLineGrp, string pIncludeInactiveAccount = "Y", string pOnlyGreaterThanMaxComm = "N") {
+            try {
+                List<GetRptJ11J12V2Result> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptJ11J12V2(pDatePeroid, pCompNo, pLineGrp, pIncludeInactiveAccount, pOnlyGreaterThanMaxComm).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -936,12 +949,12 @@ namespace RollsMary.Data.Infos {
 
         //GetRptChipCapitalTranByTypeResult
         public List<GetRptChipCapitalTranByTypeResult> GetChipCapitalTranByType(String pAgentCodeIn, String pTranType, String pType, String pLineGrp, DateTime? pFromDate,
-            DateTime? pToDate, Int32 pCompNo, string pCageCodeIn, String pAgentCName, String pCustCName, String pStatus, String pReportType, int pCustomerRid, String pLocation, String pLocationGrp, string pIsInternal, string pDepositor, string pIsInternalUse, string pIsSysTran, string pIncludeInactiveAccount = "Y", string pDept = "") {
+            DateTime? pToDate, Int32 pCompNo, string pCageCodeIn, String pAgentCName, String pCustCName, String pStatus, String pReportType, int pCustomerRid, String pLocation, String pLocationGrp, string pIsInternal, string pDepositor, string pIsInternalUse, string pIsSysTran, string pIncludeInactiveAccount = "Y", string pDept = "", string pShowPJHold = "N", string pShowStoreHoldM = "N") {
             try {
                 List<GetRptChipCapitalTranByTypeResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRptChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFromDate, pToDate, pCompNo, pCageCodeIn, pAgentCName, pCustCName,
-                        pStatus, pReportType, pCustomerRid, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse, pIsSysTran, pIncludeInactiveAccount, pDept).ToList();
+                        pStatus, pReportType, pCustomerRid, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse, pIsSysTran, pIncludeInactiveAccount, pDept, pShowPJHold, pShowStoreHoldM).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -963,18 +976,6 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        //GetRptCusWinLossResult
-        public List<GetRptCustWinLossResult> GetWinLoss(string pLocation, string pLocationGrp, int pCompNo, string pCageCodeIn, string pAgentCode, DateTime? pFDate, DateTime? pTDate, decimal? pAmt, string pLineGrp, string pIncludeOthLineGrp, string pIncludeInactiveAccount = "Y") {
-            try {
-                List<GetRptCustWinLossResult> _return = null;
-                using (ReportDataContext _db = new ReportDataContext(SUNERPconnectionString_rpt)) {
-                    _return = _db.GetRptCustWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp, pIncludeInactiveAccount).ToList();
-                }
-                return _return;
-            } catch (Exception _ex) {
-                throw new Exception(_ex.Message);
-            }
-        }
 
         #endregion "Rpt Report"
 
@@ -2592,11 +2593,11 @@ namespace RollsMary.Data.Infos {
         }
 
         //2019-11-19 OP#34955報表--MD報表->尊悅卡（內部條件）報表  
-        public List<DataContext.SUNERP.ReportContext.GetRptAgentAccTypeGInternalCondResult> GetRptAgentAccTypeGInternalCond(string pAgentCodeIn, string pSpecialAccountType) {
+        public List<DataContext.SUNERP.ReportContext.GetRptAgentAccTypeGInternalCondResult> GetRptAgentAccTypeGInternalCond(string pAgentCodeIn, string pSpecialAccountType, string pToYear, string pToMth) {
             try {
                 List<DataContext.SUNERP.ReportContext.GetRptAgentAccTypeGInternalCondResult> _return = null;
                 using (var _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
-                    _return = _dc.GetRptAgentAccTypeGInternalCond(pAgentCodeIn, pSpecialAccountType).ToList();
+                    _return = _dc.GetRptAgentAccTypeGInternalCond(pAgentCodeIn, pSpecialAccountType, pToYear, pToMth).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -2697,6 +2698,23 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
+        }
+
+        public List<GetRptAccTypeWillUpDnResult> GetRptAccTypeWillUpDn(string pAgentCodeIn, DateTime? pDate, string pSearchType, string pIncludeInactiveAgent) {
+            try {
+                List<GetRptAccTypeWillUpDnResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    int _timeout = _dc.CommandTimeout;
+                    //尊華會將升級&維持身份報表->實時計算會籍， 時間會比較久， 所以更改CommandTimeout時間 
+                    _dc.CommandTimeout = 20 * 60;
+                    _return = _dc.GetRptAccTypeWillUpDn(pAgentCodeIn, pDate, pSearchType, pIncludeInactiveAgent).ToList();
+                    _dc.CommandTimeout = _timeout;
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptAccTypeWillUpDn", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
 
         public List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult> GetRptMDV4AgentProgramRecord(string pAgentCodeIn) {

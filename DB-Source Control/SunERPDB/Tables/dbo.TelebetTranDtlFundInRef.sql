@@ -7,7 +7,7 @@ CREATE TABLE [dbo].[TelebetTranDtlFundInRef]
 [UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_Table_1_RefNo] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -81,5 +81,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetTranDtlFundInRef] ADD CONSTRAINT [PK_TelebetTranDtlFundInRef] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetTranDtlFundInRef] ADD CONSTRAINT [PK_TelebetTranDtlFundInRef] PRIMARY KEY CLUSTERED  ([RowID])
 GO

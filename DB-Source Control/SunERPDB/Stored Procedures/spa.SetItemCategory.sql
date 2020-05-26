@@ -78,6 +78,51 @@ BEGIN
         IF @sBeginTranCount = 0 BEGIN
 	        BEGIN TRAN
 	    END
+			
+
+			IF (
+				SELECT COUNT(*)
+				FROM @vDataSet_SetItemCategory vdssic 
+				INNER JOIN dbo.ItemCategory AS ic 
+					ON vdssic.RowID = ic.CategoryRID
+				WHERE 
+				vdssic.RecordState = 'U'
+				AND
+				vdssic.RecStatus = 'T'
+				AND 
+                vdssic.CategoryLevel = 1
+				and
+				ic.RecStatus = 'A'
+			) > 0 
+			BEGIN
+				SET @pErrCode = 1;
+				SET @pErrMsg = N'此分類還有有效的下一屠分類, 不能直接刪除'
+				RAISERROR (@pErrMsg, 11, 1);
+			END
+
+			--- 如果USER 想DELETE 分類, 但菜品用緊個分類既話, 唔比DEL
+			IF (
+			SELECT COUNT(*)
+				FROM @vDataSet_SetItemCategory vdssic
+				INNER JOIN dbo.ItemCategory AS ic 
+					ON vdssic.RowID = ic.RowID
+				INNER JOIN dbo.OrderItem AS oi
+					ON oi.ItemCategoryRID = ic.RowID
+				WHERE
+				vdssic.RecordState = 'U'
+				AND
+				vdssic.RecStatus = 'T'
+				AND
+				oi.RecStatus = 'A'
+				AND
+                ic.RecStatus = 'A'
+			) > 0
+			BEGIN
+				SET @pErrCode = 2;
+				SET @pErrMsg = N'還有菜品使用此分類, 不能直接刪除'
+				RAISERROR (@pErrMsg, 11, 1);
+			END
+
 				        
 			SET @sLoopStart = 1
 			WHILE (@sLoopStart <= (SELECT COUNT(*) FROM @vDataSet_SetItemCategory))

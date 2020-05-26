@@ -12,11 +12,11 @@ CREATE TABLE [dbo].[mPersonTravelDoc]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wRefRID] [bigint] NOT NULL CONSTRAINT [DF__mPersonTr__wRefR__4C9641C1] DEFAULT ((-1)),
+[wRefRID] [bigint] NOT NULL DEFAULT ((-1)),
 [wEnglishPinyin] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mPersonTravelDoc_wEnglishPinyin] DEFAULT ('')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mPersonTravelDoc] ADD CONSTRAINT [PK_mPersonTravelDoc] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mPersonTravelDoc] ADD CONSTRAINT [PK_mPersonTravelDoc] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_mPersonTravelDoc_01] ON [dbo].[mPersonTravelDoc] ([wPersonRID]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_mPersonTravelDoc_01] ON [dbo].[mPersonTravelDoc] ([wPersonRID])
 GO

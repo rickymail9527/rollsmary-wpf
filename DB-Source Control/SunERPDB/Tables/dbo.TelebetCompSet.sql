@@ -5,7 +5,7 @@ CREATE TABLE [dbo].[TelebetCompSet]
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [TelebetChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__TelebetCo__Telbe__4E546D01] DEFAULT (''),
 [EasyBetChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__TelebetCo__EasyB__4F48913A] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[TelebetCompSet] ADD CONSTRAINT [PK_TelebetCompSet_1] PRIMARY KEY CLUSTERED  ([ZoneCD], [CompNo], [CageCodeIn]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetCompSet] ADD CONSTRAINT [PK_TelebetCompSet_1] PRIMARY KEY CLUSTERED  ([ZoneCD], [CompNo], [CageCodeIn])
 GO

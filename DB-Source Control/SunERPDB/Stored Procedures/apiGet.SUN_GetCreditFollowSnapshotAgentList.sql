@@ -38,6 +38,7 @@ BEGIN
 	SELECT @sDataType = 'LIVE'
 	WHERE @sRecDate = @sToday
 
+
 	 /*
 	    DECLARE @sRtnLst TABLE
     (
@@ -54,10 +55,11 @@ BEGIN
 		CreditFollowRID BIGINT,
 		CreditFollowCName NVARCHAR(30),
 		CreditControlNoticeRID BIGINT,
+		IsDirectCreditAcc	CHAR(1), --直接授信標籤
 		RecCount INT
 	);
 	SELECT * FROM @sRtnLst return
-	*/
+	--*/
 	
 
 	CREATE TABLE #sTmpRtn (
@@ -73,7 +75,8 @@ BEGIN
 		PenaltyRtnAmt NUMERIC(22, 4), --當天回息金額
 		CreditFollowRID BIGINT,
 		CreditFollowCName NVARCHAR(30),
-		CreditControlNoticeRID BIGINT
+		CreditControlNoticeRID BIGINT,
+		IsDirectCreditAcc	CHAR(1)
 	)
 
 	
@@ -153,7 +156,8 @@ BEGIN
 	    PenaltyRtnAmt,
 	    CreditFollowRID,
 	    CreditFollowCName,
-	    CreditControlNoticeRID
+	    CreditControlNoticeRID,
+		IsDirectCreditAcc
 	)
 	SELECT DISTINCT 
 		   AgentCodeIn,
@@ -168,8 +172,14 @@ BEGIN
 		   0,
            CreditFollowRID,
            CreditFollowCName,
-           CreditControlNoticeRID
-           FROM #sCreditFollowSnapshot
+           CreditControlNoticeRID,
+		   ma.wIsDirectCreditAcc
+           FROM #sCreditFollowSnapshot scfss
+		   INNER JOIN RollsMary.dbo.mAgent AS ma
+		   ON scfss.AgentCodeIn = ma.wAgentCodeIn
+		   WHERE 
+		   ma.wType IN ('AGENT', 'STORE')
+		   AND ma.wStatus IN ('A', 'I')
 
 	;WITH CteLoan AS (
 	SELECT AgentCodeIn,SUM(Amount) AS Amount , SUM(OverDueAmt) AS OverDueAmt, SUM(FreezeAmt) AS FreezeAmt  FROM #sCreditFollowSnapshot
@@ -225,6 +235,7 @@ BEGIN
            CreditFollowRID,
            CreditFollowCName,
            CreditControlNoticeRID,
+		   IsDirectCreditAcc,
            @sRecCount AS RecCount FROM #sTmpRtn
 
 

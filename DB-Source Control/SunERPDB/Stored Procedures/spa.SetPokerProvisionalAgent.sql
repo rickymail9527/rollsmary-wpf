@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-create PROCEDURE [spa].[SetPokerProvisionalAgent]
+CREATE PROCEDURE [spa].[SetPokerProvisionalAgent]
     @pXML        XML,
     @pMainCompNo INT,
     @pTestMode   INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
@@ -39,7 +39,7 @@ BEGIN
 		[AgentCodeIn] [varchar] (14),
 		[PokerBetLimitRID] [bigint] ,
 		[ProvisionalDate] [date] ,
-		[GameType] [varchar] (20) ,
+		[PokerGameType] [varchar] (20) ,
 		[RecStatus] [char] (1),
 		[UpdBy] [bigint],
 		[UpdDT]  datetime2(7),
@@ -60,7 +60,7 @@ BEGIN
         AgentCodeIn,
         PokerBetLimitRID,
         ProvisionalDate,
-        GameType,
+        PokerGameType,
         RecStatus,  
 		UpdBy,
         UpdDT,
@@ -73,7 +73,7 @@ BEGIN
 		   T.tmp.value('@AgentCodeIn', 'VARCHAR(14)')         AS AgentCodeIn,      
     	   T.tmp.value('@PokerBetLimitRID', 'BIGINT')         AS PokerBetLimitRID,    
 		   T.tmp.value('@ProvisionalDate', 'Date')			  AS ProvisionalDate,      
-		   T.tmp.value('@GameType', 'varchar(20)')            AS GameType,    
+		   T.tmp.value('@PokerGameType', 'varchar(20)')       AS PokerGameType,    
 		   T.tmp.value('@RecStatus', 'char(1)')				  AS RecStatus,      
 		   T.tmp.value('@UpdBy', 'BIGINT')					  AS UpdBy,
 		   T.tmp.value('@UpdDT', 'datetime2(7)')			  AS UpdDT,
@@ -82,7 +82,7 @@ BEGIN
 		   T.tmp.value('@RecordState', 'VARCHAR(1)')		  AS RecordState
     FROM @pXML.nodes('/DataSet/Record') AS T(tmp)
     WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
-	
+
     BEGIN TRY
         -- Try to make the transaction scope as small as possible to reduce locking
 
@@ -118,7 +118,7 @@ BEGIN
                     AgentCodeIn,
                     PokerBetLimitRID,
                     ProvisionalDate,
-                    GameType,
+                    PokerGameType,
                     RecStatus,
                     UpdBy,
                     UpdDT,
@@ -130,7 +130,7 @@ BEGIN
                      AgentCodeIn,
                      PokerBetLimitRID,
                      ProvisionalDate,
-                     GameType,
+                     PokerGameType,
                      RecStatus,
                      UpdBy,
                      UpdDT,
@@ -150,14 +150,13 @@ BEGIN
                 WHERE RowNum = @sLoopStart
             ) = 'U'
             BEGIN
-			
 
                 UPDATE ppa	
-                SET ppa.AgentCodeIn=tmp.AgentCodeIn,
-					ppa.PokerBetLimitRID=tmp.PokerBetLimitRID,
-					ppa.ProvisionalDate=tmp.ProvisionalDate,
-					ppa.GameType=tmp.GameType,
-					ppa.RecStatus=tmp.RecStatus,
+                SET ppa.AgentCodeIn=ISNULL(tmp.AgentCodeIn,ppa.AgentCodeIn),
+					ppa.PokerBetLimitRID=ISNULL(tmp.PokerBetLimitRID,ppa.PokerBetLimitRID),
+					ppa.ProvisionalDate=ISNULL(tmp.ProvisionalDate,ppa.ProvisionalDate),
+					ppa.PokerGameType=ISNULL(tmp.PokerGameType,ppa.PokerGameType),
+					ppa.RecStatus=ISNULL(tmp.RecStatus,ppa.RecStatus),
 					ppa.UpdBy=tmp.UpdBy,
 					ppa.UpdDT=tmp.UpdDT
                 FROM dbo.PokerProvisionalAgent                AS ppa
@@ -249,6 +248,7 @@ BEGIN
 
 
 END;
+
 
 
 

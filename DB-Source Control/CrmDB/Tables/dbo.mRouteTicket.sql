@@ -9,9 +9,9 @@ CREATE TABLE [dbo].[mRouteTicket]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mRouteTicket] ADD CONSTRAINT [PK_mRouteTicket] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mRouteTicket] ADD CONSTRAINT [PK_mRouteTicket] PRIMARY KEY CLUSTERED  ([RowID])
 GO
 ALTER TABLE [dbo].[mRouteTicket] WITH NOCHECK ADD CONSTRAINT [FK_mRouteTicket_mRoute] FOREIGN KEY ([wRouteRid]) REFERENCES [dbo].[mRoute] ([RowID])
 GO

@@ -1,9 +1,9 @@
-﻿using Newtonsoft.Json;
-using RollsMary.Share.Global;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Newtonsoft.Json;
+using RollsMary.Share.Global;
 
 namespace RollsMary.Others.Helper {
     class SerializeLoginInfo {
@@ -36,6 +36,26 @@ namespace RollsMary.Others.Helper {
         public static string SerializeRoleFunctionList() {
             try {
                 return JsonConvert.SerializeObject(LoginInfo.RoleFunctionList);
+            } catch {
+                return string.Empty;
+            }
+        }
+    }
+
+    static class SerializeFilterInfo {
+        public static string ToJson(object data) {
+            try {
+                PropertyInfo[] fields = typeof(Base.Model.ApprovalFilterModel).GetProperties();
+                PropertyInfo[] filteredFields = fields.ToArray();
+                dynamic DynamicObj = new System.Dynamic.ExpandoObject();
+                int i = 0;
+                foreach (PropertyInfo field in filteredFields) {
+                    ((IDictionary<String, Object>)DynamicObj).Add(field.Name, field.GetValue(data));
+                    i++;
+                };
+
+                string _str = JsonConvert.SerializeObject(DynamicObj);
+                return _str;
             } catch {
                 return string.Empty;
             }

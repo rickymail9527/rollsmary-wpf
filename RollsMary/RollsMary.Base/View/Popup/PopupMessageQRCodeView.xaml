@@ -8,7 +8,7 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Width="300"
+    MinWidth="500"
     Loaded="BaseCore_Loaded"
     mc:Ignorable="d ignore">
 
@@ -17,8 +17,17 @@
             <StackPanel Orientation="Vertical">
 
                 <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.txtQRCode_Apps_WrongInput}" />
+                    <TextBlock
+                        Style="{StaticResource DataTextBlock}"
+                        Text="{x:Static lang:Lang.txtQRCode_Apps}"
+                        Visibility="{Binding VisHeaderMsg, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <TextBlock
+                        Foreground="Red"
+                        Style="{StaticResource DataTextBlock}"
+                        Text="{x:Static lang:Lang.txtQRCode_Apps_WrongInput}"
+                        Visibility="{Binding VisWrongAgentMsg, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
+
                 <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtAgent}" />
                     <TextBlock Style="{StaticResource DataTextBlock}" Text=":" />
@@ -29,15 +38,26 @@
                         Text="{Binding wErrMsg}"
                         Visibility="{Binding VisMissingAgent, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
+
                 <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.txtQRCode_Apps_CName}" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.txtQRCode_Apps_Sys_CName}" />
                     <TextBlock Style="{StaticResource DataTextBlock}" Text=":" />
-                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wCName}" />
-                    <TextBlock
-                        Foreground="Red"
-                        Style="{StaticResource DataTextBlock}"
-                        Text="{Binding wErrMsg}"
-                        Visibility="{Binding VisWrongAgentName, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wSysCName}" />
+                    <StackPanel
+                        Margin="5,5,5,5"
+                        Orientation="Horizontal"
+                        Visibility="{Binding VisWrongAgentName, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="(" />
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.txtQRCode_Apps_Input_CName}" />
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text=":" />
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wCName}" />
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text=")" />
+                        <!--<TextBlock
+                    Foreground="Red"
+                    Style="{StaticResource DataTextBlock}"
+                    Text="{Binding wErrMsg}"
+                    Visibility="{Binding VisWrongAgentName, Converter={StaticResource BoolToVisibilityConverter}}" />-->
+                    </StackPanel>
                 </StackPanel>
                 <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.txtOperator}" />
@@ -62,13 +82,21 @@
                 </StackPanel>
 
 
-                <StackPanel
-                    Margin="5,5,5,5"
-                    HorizontalAlignment="Right"
-                    Orientation="Horizontal">
-                    <Button Command="{Binding SubmitCommand}" Content="{x:Static lang:Lang.txtQRCode_Cancel}" />
+                <DockPanel Margin="5,5,5,5" LastChildFill="False">
 
-                </StackPanel>
+                    <StackPanel DockPanel.Dock="Left">
+                        <Button
+                            Background="Red"
+                            Command="{Binding SubmitCommand}"
+                            Content="{x:Static lang:Lang.txtQRCode_Submit}"
+                            Visibility="{Binding VisBtn, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Right">
+                        <Button Command="{Binding CancelCommand}" Content="{x:Static lang:Lang.txtQRCode_Cancel}" />
+                    </StackPanel>
+
+
+                </DockPanel>
             </StackPanel>
         </Border>
     </Grid>

@@ -5,6 +5,7 @@ GO
 
 CREATE PROCEDURE [spa].[SetBlackListTranLog]
     (
+	--2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 	  @pBaseJson NVARCHAR(MAX),--TestMode, NonceToken & LastUpdDT
       @pJson NVARCHAR(MAX) ,    
 	  @pMainCompNo INT,  	  
@@ -68,7 +69,7 @@ AS
         FROM    
 			OPENJSON(@pJson)		
 		WITH (
-         RowID BIGINT, CrtTimestamp DATETIME2(7), CompNo INT, CageCodeIn VARCHAR(14), AgentCodeIn VARCHAR(14), LogType VARCHAR(15), CustFromDB VARCHAR(15), CustomerRID BIGINT, BlackListRID BIGINT, BlackListType VARCHAR(10), LogTransferType VARCHAR(20), LogFinancialTranType VARCHAR(20), LogActionType VARCHAR(20), LogTranType VARCHAR(10), UUID VARCHAR(30), TranNo VARCHAR(15), LogCondition VARCHAR(30), AgentCName NVARCHAR(30), AgentEName NVARCHAR(40), AgentIDType VARCHAR(10), AgentIDNo VARCHAR(30), AgentBirthDate DATE, CustCName NVARCHAR(30), CustEName NVARCHAR(40), CustIDType VARCHAR(10), CustIDNo VARCHAR(30), CustBirthDate DATE, BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), BlackListNationality VARCHAR(3), BlackListIDTypeName NVARCHAR(30), BlackListIDNo VARCHAR(30), BlackListBirthDate DATE, AuthBy BIGINT, UpdBy BIGINT, UpdDT DATETIME2(7), RecordState VARCHAR(1));        
+         RowID BIGINT, CrtTimestamp DATETIME2(7), CompNo INT, CageCodeIn VARCHAR(14), AgentCodeIn VARCHAR(14), LogType VARCHAR(15), CustFromDB VARCHAR(15), CustomerRID BIGINT, BlackListRID BIGINT, BlackListType VARCHAR(10), LogTransferType VARCHAR(20), LogFinancialTranType VARCHAR(20), LogActionType VARCHAR(20), LogTranType VARCHAR(10), UUID VARCHAR(30), TranNo VARCHAR(15), LogCondition VARCHAR(30), AgentCName NVARCHAR(30), AgentEName NVARCHAR(40), AgentIDType VARCHAR(10), AgentIDNo VARCHAR(100), AgentBirthDate DATE, CustCName NVARCHAR(30), CustEName NVARCHAR(40), CustIDType VARCHAR(10), CustIDNo VARCHAR(100), CustBirthDate DATE, BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), BlackListNationality VARCHAR(3), BlackListIDTypeName NVARCHAR(30), BlackListIDNo VARCHAR(100), BlackListBirthDate DATE, AuthBy BIGINT, UpdBy BIGINT, UpdDT DATETIME2(7), RecordState VARCHAR(1));        
         BEGIN TRY	                
             IF @sBeginTranCount = 0
                 BEGIN

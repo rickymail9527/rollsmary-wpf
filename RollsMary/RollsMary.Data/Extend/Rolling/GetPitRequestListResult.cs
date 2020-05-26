@@ -220,5 +220,29 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
                 _IsExistedRefNo = value;
             }
         }
+
+        private char _FollowUpTogether = 'N';
+        [DataMember]
+        public char FollowUpTogether {
+            get {
+                _FollowUpTogether = 'N';
+                return _FollowUpTogether;
+            }
+            set {
+                _FollowUpTogether = value;
+            }
+        }
+
+        private char _IsEnableFollowUpTogether = 'Y';
+        [DataMember]
+        public char IsEnableFollowUpTogether {
+            get {
+                _IsEnableFollowUpTogether = 'Y';
+                return _IsEnableFollowUpTogether;
+            }
+            set {
+                _IsEnableFollowUpTogether = value;
+            }
+        }
     }
 }
