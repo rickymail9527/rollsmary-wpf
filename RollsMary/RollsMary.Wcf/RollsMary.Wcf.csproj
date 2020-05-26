@@ -457,6 +457,8 @@
     <Content Include="ExcelTemplate\RptMembership.xlsx" />
     <Content Include="ExcelTemplate\ExAgentAccountTypeImportDtl_Template.xlsx" />
     <Content Include="ExcelTemplate\RptBlackListImportDtl_Template.xlsx" />
+    <Content Include="ExcelTemplate\RptBlackListImportDtl_Template.xlsx" />
+    <Content Include="ExcelTemplate\RptPitTranRequestApi.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

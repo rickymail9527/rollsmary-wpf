@@ -34047,4 +34047,10 @@
   <data name="action_CASHOUTLIMIT_Type" xml:space="preserve">
     <value>取款日上限</value>
   </data>
+  <data name="txtPITPAD" xml:space="preserve">
+    <value>PitPad</value>
+  </data>
+  <data name="txtQRCODE" xml:space="preserve">
+    <value>QRCode</value>
+  </data>
 </root>

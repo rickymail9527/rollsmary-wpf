@@ -15,7 +15,7 @@ CREATE PROCEDURE [spq].[GetPitTranDeletedList]
 	
 	Example Execution:
 	******************
-	exec [spq].[GetPitTranDeletedList] 18, '1800000001', '' , ''
+	exec [spq].[GetPitTranDeletedList] 10, '1000000001', '' , ''
 
 	*/
     @pCompNo			INT,
@@ -68,6 +68,7 @@ BEGIN
 	CREATE TABLE #sTmpResult (
 		PitTranRID			BIGINT, 
 		RollTranNo			VARCHAR(14),
+		RollTranSection		INT,	
 		AgentCodeDisplay	NVARCHAR(500), -- 戶口
 		AgentCName			NVARCHAR(50), -- 戶口名稱
 		AuthName			NVARCHAR(500), -- 操作人
@@ -89,6 +90,7 @@ BEGIN
 	(
 	    PitTranRID,
 		RollTranNo,
+		RollTranSection,
 	    AgentCodeDisplay,
 	    AgentCName,
 	    AuthName,
@@ -101,6 +103,7 @@ BEGIN
 	SELECT
 	pt.RowID AS PitTranRID,
 	pt.RollTranNo,
+	pt.RollTranSection,
 	ma.wAgentCode_Display  AS AgentCodeDisplay,
 	ma.wCName AS AgentCName,
 	N'' AS AuthName,
@@ -130,31 +133,29 @@ BEGIN
 	;WITH ctetmpAgentName AS (
 		SELECT 
 		ptc.PitTranRID,
-		ma.wCName + CASE WHEN ma.wNickName <> '' THEN ' (' + ma.wNickName + ')' ELSE '' END AS AuthName,
-		ptc.CustType
+		ptc.CustType,
+		STRING_AGG(ma.wCName + CASE WHEN ma.wNickName <> '' THEN ' (' + ma.wNickName + ')' ELSE '' END, N'、 ') AS AuthName
 		FROM dbo.PitTranCust ptc
 		INNER JOIN #sTmpResult sstr
 			ON ptc.PitTranRID = sstr.PitTranRID
 		INNER JOIN RollsMary.dbo.mAgent ma
 		ON ma.RowID = ptc.ReferRID
-		WHERE 
-			ptc.CustType IN ( 'OWNER', 'BOSS', 'AUTH' )
+		GROUP BY 
+		ptc.PitTranRID,
+		ptc.CustType
 	),
 
 	cteAgentRollData AS (
 		SELECT DISTINCT
 		PitTranRID,
-		ISNULL(ertd.wSection, 1) AS Section,
 		ISNULL(ert.wCardCode, '') AS CardCode
 		FROM RollsMary.dbo.eRollTran ert
-		LEFT JOIN RollsMary.dbo.eRollTranDtl ertd
-			ON ertd.wTranNo = ert.wTranNo
 		INNER JOIN #sTmpResult sstr
 			ON ert.wTranNo = sstr.RollTranNo
 	)
 	SELECT
     sstr.PitTranRID,
-	sstr.AgentCodeDisplay + cteard.CardCode + CASE WHEN ISNULL(cteard.Section, 0) != 0 THEN ' (' + CAST(cteard.Section AS VARCHAR(3)) + ')' ELSE '' END AS AgentCodeDisplay,
+	sstr.AgentCodeDisplay +  ISNULL(cteard.CardCode,'') + CASE WHEN ISNULL(sstr.RollTranSection, 0) <> 0 THEN ' (' + CAST(sstr.RollTranSection AS VARCHAR(3)) + ')' ELSE '' END  AS AgentCodeDisplay,
 	sstr.AgentCName,
 	ISNULL(ctan.AuthName, N'') AS AuthName,
 	sstr.RollTranNo, -- added on 24/02/2020

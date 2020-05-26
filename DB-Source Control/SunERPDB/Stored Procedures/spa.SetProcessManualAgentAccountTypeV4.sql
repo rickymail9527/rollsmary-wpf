@@ -80,7 +80,9 @@ BEGIN
 				@sResultJson					NVARCHAR(max),				
 				@sBeginTranCount			INT = 0,
 				@sNow                       DATETIME2(7) = dbo.fnUTC8Now(),
-				@sCurYearMth			    VARCHAR(6);
+				@sCurYearMth			    VARCHAR(6)
+	
+		DECLARE @pTestModel INT = 0;
 
 		SET @sCurYearMth = FORMAT(@sNow,'yyyyMM');
 
@@ -195,6 +197,7 @@ BEGIN
 			SELECT AgentCodeIn, AccountType_Org, AccountType_New, LevelDate_Org, MemberDate_Org, LevelDate_Extend_Type, LevelDate_New_YearMth, MemberDate_Extend_Type, MemberDate_New_YearMth, SpecApprovalType, Remark
 				FROM #sDataSet_spmaat AS ds;
 
+		SELECT @pTestModel = bdss.TestModel FROM #sBaseDataSet_spmaat bdss
 
 	END
 
@@ -359,10 +362,24 @@ BEGIN
 					FOR JSON PATH				
 			);
 
+		    IF @sBeginTranCount = 0 BEGIN
+				BEGIN TRAN
+			END
+
+
 			EXEC spa.SetProcessBaseManualAgentAccountTypeV4 @pBaseJson=@sCalBaseJson, -- nvarchar(max)
 			    @pJson=@sCalJson, -- nvarchar(max)
 			    @pErrCode=@pErrCode OUTPUT, -- int
-			    @pErrMsg=@pErrMsg OUTPUT; -- nvarchar(200)			
+			    @pErrMsg=@pErrMsg OUTPUT; -- nvarchar(200)	
+				
+									
+			IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
+				PRINT('--SetProcess COMMIT 1002---')
+				IF @pTestModel <> 0
+					ROLLBACK
+				ELSE
+		      		COMMIT
+			END		
 
 	END	
 

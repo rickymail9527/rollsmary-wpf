@@ -69,6 +69,7 @@ BEGIN
 		IVRType				VARCHAR(20), -- added on 12/02/2020
 		TableTranRID		BIGINT, -- added on 12/02/2020
 		AppointmentCode		VARCHAR(14),  -- added on 12/02/2020
+		SourceType			VARCHAR(15),
 
 		-- Dtl
 		RequestDtlRowID		BIGINT, 
@@ -113,6 +114,7 @@ BEGIN
 		IVRType				VARCHAR(20), -- added on 12/02/2020
 		TableTranRID		BIGINT, -- added on 12/02/2020
 		AppointmentCode		VARCHAR(14),  -- added on 12/02/2020
+		SourceType			VARCHAR(15),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		RecordState			VARCHAR(1)
@@ -169,6 +171,7 @@ BEGIN
 		IVRType,  -- added on 12/02/2020
 		TableTranRID,  -- added on 12/02/2020
 		AppointmentCode,  -- added on 12/02/2020
+		SourceType,
 
 	    RequestDtlRowID,
 	    PitTranRequestRID,
@@ -210,6 +213,7 @@ BEGIN
 		IVRType				= T.tmp.value('@IVRType',	'VARCHAR(20)'),   -- added on 12/02/2020
 		TableTranRID		= T.tmp.value('@TableTranRID',		'BIGINT'),  -- added on 12/02/2020
 		AppointmentCode		= T.tmp.value('@AppointmentCode',	'VARCHAR(14)'),  -- added on 12/02/2020
+		SourceType			= T.tmp.value('@SourceType',		'VARCHAR(15)'),
 		 
 
 		RequestDtlRowID		= T.tmp.value('@RequestDtlRowID',	'BIGINT'), 
@@ -302,6 +306,7 @@ BEGIN
 		IVRType, -- added on 12/02/2020
 		TableTranRID, -- added on 12/02/2020
 		AppointmentCode, -- added on 12/02/2020
+		SourceType,
 	    UpdBy,
 	    UpdDT,
 	    RecordState
@@ -335,6 +340,7 @@ BEGIN
 		vdsspr.IVRType, -- added on 12/02/2020
 		vdsspr.TableTranRID, -- added on 12/02/2020
 		vdsspr.AppointmentCode, -- added on 12/02/2020
+		ISNULL(vdsspr.SourceType, 'PITPAD'),
 		vdsspr.UpdBy,
 		vdsspr.UpdDT,
 		CASE WHEN vdsspr.RowID = 0 THEN 'I' ELSE 'U' END
@@ -471,6 +477,7 @@ BEGIN
 						sprl.IVRType, -- added on 12/02/2020
 						sprl.TableTranRID, -- added on 12/02/2020
 						sprl.AppointmentCode, -- added on 12/02/2020
+						sprl.SourceType,
 						sprl.UpdBy,
 						sprl.UpdDT,
 						sprl.RecordState 

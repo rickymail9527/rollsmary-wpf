@@ -49743,6 +49743,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to PitPad.
+        /// </summary>
+        public static string txtPITPAD {
+            get {
+                return ResourceManager.GetString("txtPITPAD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 司警凍結.
         /// </summary>
         public static string txtPJ_HOLD {
@@ -52485,6 +52494,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPwdMatchError {
             get {
                 return ResourceManager.GetString("txtPwdMatchError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to QRCode.
+        /// </summary>
+        public static string txtQRCODE {
+            get {
+                return ResourceManager.GetString("txtQRCODE", resourceCulture);
             }
         }
         

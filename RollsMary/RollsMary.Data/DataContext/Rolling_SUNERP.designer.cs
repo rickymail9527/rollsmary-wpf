@@ -89,9 +89,9 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPitRequestList")]
-		public ISingleResult<GetPitRequestListResult> GetPitRequestList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pTicketNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pStartDT, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pEndDT, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pReferNo)
+		public ISingleResult<GetPitRequestListResult> GetPitRequestList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pTicketNumber, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pStartDT, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pEndDT, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pReferNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pSourceType)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pAgentCodeIn, pTicketNumber, pStartDT, pEndDT, pRecStatus, pReferNo);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pAgentCodeIn, pTicketNumber, pStartDT, pEndDT, pRecStatus, pReferNo, pSourceType);
 			return ((ISingleResult<GetPitRequestListResult>)(result.ReturnValue));
 		}
 	}
@@ -530,6 +530,8 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		private string _ToAgentCodeIn;
 		
 		private string _ToAgentCodeInDisplay;
+		
+		private string _SourceType;
 		
 		public GetPitRequestListResult()
 		{
@@ -1283,6 +1285,22 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._ToAgentCodeInDisplay != value))
 				{
 					this._ToAgentCodeInDisplay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SourceType", DbType="VarChar(15)")]
+		public string SourceType
+		{
+			get
+			{
+				return this._SourceType;
+			}
+			set
+			{
+				if ((this._SourceType != value))
+				{
+					this._SourceType = value;
 				}
 			}
 		}

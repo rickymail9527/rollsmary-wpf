@@ -90,7 +90,8 @@ BEGIN
 		Amt					NUMERIC(18,4),	
 		LoginAppAgentCodeIn VARCHAR(14),
 		UpdBy				BIGINT, 
-		UpdDT				DATETIME2(7)
+		UpdDT				DATETIME2(7),
+		AgentName			NVARCHAR(100)
     );
 
 	CREATE TABLE #sPitRequestList (
@@ -130,7 +131,7 @@ BEGIN
 	)
 
 	CREATE TABLE #sRtnTableTranRID (
-	ROWID BIGINT
+		RowID		BIGINT
 	)
 
 
@@ -163,83 +164,92 @@ BEGIN
 	END
 
 
-	INSERT INTO #sDataSet_SetPitRequest_Api ( RowID ,
-	                                          CompNo ,
-	                                          CageCodeIn ,
-	                                          AgentCodeIn ,
-	                                          CustReferRID ,
-	                                          CustName ,
-	                                          CustTel ,
-	                                          TranType ,
-	                                          RecStatus ,
-	                                          ResponseRemark ,
-	                                          IVRPwd ,
-	                                          SeqNo ,
-	                                          ImportRID ,
-											  IVRType, -- added on 20/02/2020
-	                                          AppointmentDT ,
-	                                          RequestID ,
-	                                          TableTranRID ,
-	                                          AppointmentCode ,
-	                                          Title ,
-	                                          AppointmentContent ,
-	                                          CurrCode ,
-	                                          Amt ,
-											  LoginAppAgentCodeIn,
-	                                          UpdBy ,
-	                                          UpdDT )
-		SELECT  RowID ,
-				CompNo ,
-				CageCodeIn ,
-				AgentCodeIn ,
-				CustReferRID ,
-				CustName ,
-				CustTel ,
-				TranType ,
-				RecStatus ,
-				ResponseRemark ,
-				IVRPwd ,
-				SeqNo ,
-				ImportRID ,
-				IVRType, -- added on 20/02/2020
-				AppointmentDT ,
-				RequestID ,
-				TableTranRID ,
-				AppointmentCode ,
-				Title ,
-				AppointmentContent ,
-				CurrCode ,
-				Amt ,
-				LoginAppAgentCodeIn,
-				UpdBy ,
-				UpdDT
-		FROM
-		   OPENJSON(@pJson)
-			   WITH ( RowID					BIGINT		'$.RowID' ,
-					  CompNo				INT			'$.CompNo' ,
-					  CageCodeIn			VARCHAR(14) '$.CageCodeIn' ,
-					  AgentCodeIn			VARCHAR(14) '$.AgentCodeIn' ,
-					  CustReferRID			BIGINT		'$.CustReferRID' ,
-					  CustName				NVARCHAR(50) '$.CustName' ,
-					  CustTel				VARCHAR(20) '$.CustTel' ,
-					  TranType				VARCHAR(20) '$.TranType' ,
-					  RecStatus				CHAR(1)		'$.RecStatus' ,
-					  ResponseRemark		NVARCHAR(2000) '$.ResponseRemark' ,
-					  IVRPwd				VARCHAR(64) '$.IVRPwd' ,	
-					  SeqNo					INT			'$.SeqNo' ,					
-					  ImportRID				BIGINT		'$.ImportRID' ,
-					  IVRType				VARCHAR(10) '$.IVRType' , -- added on 20/02/2020
-					  AppointmentDT			DATETIME2(7) '$.AppointmentDT' ,
-					  RequestID				BIGINT		'$.RequestID' ,
-					  TableTranRID			BIGINT		'$.TableTranRID' ,
-					  AppointmentCode		VARCHAR(14) '$.AppointmentCode' ,
-					  Title					NVARCHAR(50) '$.Title' ,
-					  AppointmentContent	NVARCHAR(500) '$.AppointmentContent' ,				  
-					  CurrCode				VARCHAR(3)	'$.CurrCode' ,
-					  Amt					NUMERIC(18, 4) '$.Amt' ,
-					  LoginAppAgentCodeIn	VARCHAR(14) '$.LoginAppAgentCodeIn' ,
-					  UpdBy					BIGINT		'$.UpdBy' ,
-					  UpdDT					DATETIME2(7) '$.UpdDT' )
+	INSERT INTO #sDataSet_SetPitRequest_Api
+	(
+	    RowID,
+	    CompNo,
+	    CageCodeIn,
+	    AgentCodeIn,
+	    CustReferRID,
+	    CustName,
+	    CustTel,
+	    TranType,
+	    RecStatus,
+	    ResponseRemark,
+	    IVRPwd,
+	    SeqNo,
+	    ImportRID,
+	    IVRType,
+	    AppointmentDT,
+	    RequestID,
+	    TableTranRID,
+	    AppointmentCode,
+	    Title,
+	    AppointmentContent,
+	    CurrCode,
+	    Amt,
+	    LoginAppAgentCodeIn,
+	    UpdBy,
+	    UpdDT,
+	    AgentName
+	)
+	SELECT  
+		RowID ,
+		CompNo ,
+		CageCodeIn ,
+		AgentCodeIn ,
+		CustReferRID ,
+		CustName ,
+		CustTel ,
+		TranType ,
+		RecStatus ,
+		ResponseRemark ,
+		IVRPwd ,
+		SeqNo ,
+		ImportRID ,
+		IVRType, -- added on 20/02/2020
+		AppointmentDT ,
+		RequestID ,
+		TableTranRID ,
+		AppointmentCode ,
+		Title ,
+		AppointmentContent ,
+		CurrCode ,
+		Amt ,
+		LoginAppAgentCodeIn,
+		UpdBy ,
+		UpdDT,
+		AgentName
+	FROM
+	OPENJSON(@pJson)
+	WITH ( 
+		RowID				BIGINT			'$.RowID' ,
+		CompNo				INT				'$.CompNo' ,
+		CageCodeIn			VARCHAR(14)		'$.CageCodeIn' ,
+		AgentCodeIn			VARCHAR(14)		'$.AgentCodeIn' ,
+		CustReferRID		BIGINT			'$.CustReferRID' ,
+		CustName			NVARCHAR(50)	'$.CustName' ,
+		CustTel				VARCHAR(20)		'$.CustTel' ,
+		TranType			VARCHAR(20)		'$.TranType' ,
+		RecStatus			CHAR(1)			'$.RecStatus' ,
+		ResponseRemark		NVARCHAR(2000)	'$.ResponseRemark' ,
+		IVRPwd				VARCHAR(64)		'$.IVRPwd' ,	
+		SeqNo				INT				'$.SeqNo' ,					
+		ImportRID			BIGINT			'$.ImportRID' ,
+		IVRType				VARCHAR(10)		'$.IVRType' , -- added on 20/02/2020
+		AppointmentDT		DATETIME2(7)	'$.AppointmentDT' ,
+		RequestID			BIGINT			'$.RequestID' ,
+		TableTranRID		BIGINT			'$.TableTranRID' ,
+		AppointmentCode		VARCHAR(14)		'$.AppointmentCode' ,
+		Title				NVARCHAR(50)	'$.Title' ,
+		AppointmentContent	NVARCHAR(500)	'$.AppointmentContent' ,				  
+		CurrCode			VARCHAR(3)		'$.CurrCode' ,
+		Amt					NUMERIC(18, 4)	'$.Amt' ,
+		LoginAppAgentCodeIn	VARCHAR(14)		'$.LoginAppAgentCodeIn' ,
+		UpdBy				BIGINT			'$.UpdBy' ,
+		UpdDT				DATETIME2(7)	'$.UpdDT',
+		AgentName			NVARCHAR(100)	'$.AgentName' 
+	)
 
 			
 	SELECT TOP 1 @sAgentCodeIn = AgentCodeIn FROM #sDataSet_SetPitRequest_Api
@@ -249,45 +259,48 @@ BEGIN
 
 
 	SET @sUUID = RollsMary.dbo.fnGetGuid(@pMainCompNo,'PIT')
-	INSERT INTO #sPitRequestList ( RowID ,
-	                               CompNo ,
-	                               CageCodeIn ,
-	                               TicketNumber ,
-	                               AgentCodeIn ,
-	                               CustType ,
-	                               CustReferRID ,
-	                               CustName ,
-	                               CustTel ,
-	                               TranType ,
-	                               RecStatus ,
-	                               ResponseRemark ,
-	                               UUID ,
-	                               IVRPwd ,
-	                               SeqNo ,
-	                               AuthAgentCodeIn ,
-	                               ImportRID ,
-								   IVRType, -- added on 20/02/2020
-	                               AppointmentDT ,
-	                               RequestID ,
-	                               TableTranRID ,
-	                               AppointmentCode ,
-	                               Title ,
-	                               AppointmentContent ,
-	                               ShowType ,
-	                               CurrCode ,
-	                               Amt ,
-								   CancelReason, -- added on 08/04/2020
-								   LoginAppAgentCodeIn,
-	                               UpdBy ,
-	                               UpdDT ,
-	                               RecordState )
+	INSERT INTO #sPitRequestList
+	(
+	    RowID,
+	    CompNo,
+	    CageCodeIn,
+	    TicketNumber,
+	    AgentCodeIn,
+	    CustType,
+	    CustReferRID,
+	    CustName,
+	    CustTel,
+	    TranType,
+	    RecStatus,
+	    ResponseRemark,
+	    UUID,
+	    IVRPwd,
+	    SeqNo,
+	    AuthAgentCodeIn,
+	    ImportRID,
+	    IVRType,
+	    AppointmentDT,
+	    RequestID,
+	    TableTranRID,
+	    AppointmentCode,
+	    Title,
+	    AppointmentContent,
+	    ShowType,
+	    CurrCode,
+	    Amt,
+	    CancelReason,
+	    LoginAppAgentCodeIn,
+	    UpdBy,
+	    UpdDT,
+	    RecordState
+	)
 	SELECT 
 		vdsspr.RowID,
 		vdsspr.CompNo,
 		vdsspr.CageCodeIn,
 		'',
-		vdsspr.AgentCodeIn,
-		CASE WHEN ISNULL(ma.wAuthIdentity, '') IN ('OWNER', 'BOSS', '') THEN ISNULL(ma.wAuthIdentity, '') ELSE 'AUTH' END,
+		CASE WHEN ISNULL(a.wCName, '') = vdsspr.AgentName THEN vdsspr.AgentCodeIn ELSE '' END,
+		CASE WHEN ma.RowID IS NULL THEN 'OTHER' ELSE CASE WHEN ISNULL(ma.wAuthIdentity, '') IN ('OWNER', 'BOSS', '') THEN ISNULL(ma.wAuthIdentity, '') ELSE 'AUTH' END END,
 		vdsspr.CustReferRID,
 		vdsspr.CustName,
 		vdsspr.CustTel,
@@ -315,7 +328,9 @@ BEGIN
 		@sUpdDT,
 		'I' 
 	FROM #sDataSet_SetPitRequest_Api vdsspr
-	INNER JOIN RollsMary.dbo.mAgent ma
+	LEFT JOIN RollsMary.dbo.mAgent a
+		ON vdsspr.AgentCodeIn = a.wAgentCodeIn
+	LEFT JOIN RollsMary.dbo.mAgent ma
 		ON vdsspr.CustReferRID = ma.RowID
 	WHERE vdsspr.RowID = 0
 
@@ -397,118 +412,118 @@ BEGIN
 			WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #sPitRequestList))
 			BEGIN
 
-			-- call [spa].[SetTableTran] 進行BK台
-			SET @sXML_TableTran = '';
+				-- call [spa].[SetTableTran] 進行BK台
+				SET @sXML_TableTran = '';
 
-			SELECT @sXML_TableTran = (
-				SELECT
-					0 AS RowID,
-					CompNo AS wCompNo,
-					CAST(TableTranRID AS VARCHAR(14)) AS wTableCodeIn,
-					@sUpdDt AS wCurDateTime,
-					@sAgentCodeIn AS wAgentCodeIn,
-					CustName AS wCustName,
-					AppointmentDT AS wBookDateTime,
-					NULL AS wBookDateTimeTo,
-					AppointmentDT AS wInDateTime,
-					NULL AS wOutDateTime,
-					NULL AS wCapital,
-					NULL AS wRemark,
-					'O' AS wStatus,
-					UpdBy AS wUpdBy,
-					@sUpdDt AS wUpdDt,
-					NULL AS wCurrCode,
-					NULL AS wFxRate			
-				FROM #sPitRequestList 
-				WHERE wRowNum = @sLoopStart AND TableTranRID != 0
-				FOR XML RAW('Record'), ROOT('DataSet')
-			);
-
-			IF @sXML_TableTran IS NOT NULL BEGIN
-			INSERT INTO #sRtnTableTranRID
-			(
-			    ROWID
-			)
-			EXEC RollsMary.spa.SetTableTran @pXML = @sXML_TableTran,                 -- xml
-			                                @pActionType = 'I',           -- char(1)
-			                                @pMainCompNo = @pMainCompNo , -- int
-			                                @pNonceToken = '',            -- varchar(64)
-			                                @pErrCode = @pErrCode OUTPUT, -- int
-			                                @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-			
-			IF @pErrCode > 0
-			BEGIN
-				RAISERROR(@pErrMsg, 16, 1);
-			END;
-			
-			SET @sRtnTableTranRID = ''
-			SELECT @sRtnTableTranRID = ROWID
-			FROM #sRtnTableTranRID
-
-			UPDATE sprl 		
-			SET TableTranRID = @sRtnTableTranRID
-			FROM #sPitRequestList sprl
-			WHERE sprl.wRowNum = @sLoopStart
-
-			END
-
-				DECLARE @sRequestJSONdata NVARCHAR(MAX) = 
-				(
-					SELECT 						
-						sprl.RowID,
-						sprl.CompNo,
-						sprl.CageCodeIn,
-						CASE WHEN sprl.RecordState = 'I' THEN @sTicketNo ELSE sprl.TicketNumber END AS TicketNumber,
-						sprl.AgentCodeIn,
-						sprl.CustType,
-						sprl.CustReferRID,
-						sprl.CustName,
-						sprl.CustTel,
-						sprl.TranType,
-						sprl.RecStatus,
-						sprl.ResponseRemark,
-						ISNULL(sprl.UUID, @sUUID) AS UUID,
-						sprl.IVRPwd,
-						sprl.SeqNo,
-						sprl.AuthAgentCodeIn,
-						sprl.ImportRID,	
-						sprl.IVRType, -- added on 20/02/2020
-						sprl.AppointmentDT,
-						sprl.RequestID,
-						sprl.TableTranRID,
-						sprl.AppointmentCode,
-						sprl.Title,
-						sprl.AppointmentContent,
-						sprl.ShowType,
-						sprl.CurrCode,
-						sprl.Amt,
-						sprl.CancelReason, -- added on 08/04/2020
-						sprl.LoginAppAgentCodeIn,
-						sprl.UpdBy,
-						sprl.UpdDT,
-						sprl.RecordState 
-					FROM #sPitRequestList sprl 
-					WHERE wRowNum = @sLoopStart
-				FOR JSON AUTO, INCLUDE_NULL_VALUES,  WITHOUT_ARRAY_WRAPPER 
+				SELECT @sXML_TableTran = (
+					SELECT
+						0 AS RowID,
+						CompNo AS wCompNo,
+						CAST(TableTranRID AS VARCHAR(14)) AS wTableCodeIn,
+						@sUpdDt AS wCurDateTime,
+						@sAgentCodeIn AS wAgentCodeIn,
+						CustName AS wCustName,
+						AppointmentDT AS wBookDateTime,
+						NULL AS wBookDateTimeTo,
+						AppointmentDT AS wInDateTime,
+						NULL AS wOutDateTime,
+						NULL AS wCapital,
+						NULL AS wRemark,
+						'O' AS wStatus,
+						UpdBy AS wUpdBy,
+						@sUpdDt AS wUpdDt,
+						NULL AS wCurrCode,
+						NULL AS wFxRate			
+					FROM #sPitRequestList 
+					WHERE wRowNum = @sLoopStart AND TableTranRID != 0
+					FOR XML RAW('Record'), ROOT('DataSet')
 				);
 
-				INSERT INTO #sPitTranRequestRID	(RowID, UUID)
-				EXEC spa.SetPitTranRequest_Api @pBaseJson = @pBaseJson ,             -- nvarchar(max)
-				                               @pJson = @sRequestJSONdata ,                 -- nvarchar(max)
-				                               @pMainCompNo = @pMainCompNo ,             -- int
-				                               @pIsReturnRID = @pIsReturnRID ,           -- char(1)
-				                               @pErrCode = @pErrCode OUTPUT , -- int
-				                               @pErrMsg = @pErrMsg OUTPUT     -- nvarchar(200)
+				IF @sXML_TableTran IS NOT NULL BEGIN
+				INSERT INTO #sRtnTableTranRID
+				(
+					RowID
+				)
+				EXEC RollsMary.spa.SetTableTran @pXML = @sXML_TableTran,                 -- xml
+												@pActionType = 'I',           -- char(1)
+												@pMainCompNo = @pMainCompNo , -- int
+												@pNonceToken = '',            -- varchar(64)
+												@pErrCode = @pErrCode OUTPUT, -- int
+												@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+			
+				IF @pErrCode > 0
+				BEGIN
+					RAISERROR(@pErrMsg, 16, 1);
+				END;
+			
+				SET @sRtnTableTranRID = ''
+				SELECT @sRtnTableTranRID = RowID
+				FROM #sRtnTableTranRID
+
+				UPDATE sprl 		
+				SET TableTranRID = @sRtnTableTranRID
+				FROM #sPitRequestList sprl
+				WHERE sprl.wRowNum = @sLoopStart
+
+			END
+
+			DECLARE @sRequestJSONdata NVARCHAR(MAX) = 
+			(
+				SELECT 						
+					sprl.RowID,
+					sprl.CompNo,
+					sprl.CageCodeIn,
+					CASE WHEN sprl.RecordState = 'I' THEN @sTicketNo ELSE sprl.TicketNumber END AS TicketNumber,
+					sprl.AgentCodeIn,
+					sprl.CustType,
+					sprl.CustReferRID,
+					sprl.CustName,
+					sprl.CustTel,
+					sprl.TranType,
+					sprl.RecStatus,
+					sprl.ResponseRemark,
+					ISNULL(sprl.UUID, @sUUID) AS UUID,
+					sprl.IVRPwd,
+					sprl.SeqNo,
+					sprl.AuthAgentCodeIn,
+					sprl.ImportRID,	
+					sprl.IVRType, -- added on 20/02/2020
+					sprl.AppointmentDT,
+					sprl.RequestID,
+					sprl.TableTranRID,
+					sprl.AppointmentCode,
+					sprl.Title,
+					sprl.AppointmentContent,
+					sprl.ShowType,
+					sprl.CurrCode,
+					sprl.Amt,
+					sprl.CancelReason, -- added on 08/04/2020
+					sprl.LoginAppAgentCodeIn,
+					sprl.UpdBy,
+					sprl.UpdDT,
+					sprl.RecordState 
+				FROM #sPitRequestList sprl 
+				WHERE wRowNum = @sLoopStart
+			FOR JSON AUTO, INCLUDE_NULL_VALUES,  WITHOUT_ARRAY_WRAPPER 
+			);
+
+			INSERT INTO #sPitTranRequestRID	(RowID, UUID)
+			EXEC spa.SetPitTranRequest_Api @pBaseJson = @pBaseJson ,             -- nvarchar(max)
+				                            @pJson = @sRequestJSONdata ,                 -- nvarchar(max)
+				                            @pMainCompNo = @pMainCompNo ,             -- int
+				                            @pIsReturnRID = @pIsReturnRID ,           -- char(1)
+				                            @pErrCode = @pErrCode OUTPUT , -- int
+				                            @pErrMsg = @pErrMsg OUTPUT     -- nvarchar(200)
 				
 			
-				IF @pErrCode > 0 BEGIN
-					RAISERROR (@pErrMsg, 16, 1);
-				END
-				SELECT @sRowID = sptrr.RowID FROM #sPitTranRequestRID sptrr
-								
-				Set @sLoopStart = @sLoopStart + 1
-	
+			IF @pErrCode > 0 BEGIN
+				RAISERROR (@pErrMsg, 16, 1);
 			END
+			SELECT @sRowID = sptrr.RowID FROM #sPitTranRequestRID sptrr
+								
+			Set @sLoopStart = @sLoopStart + 1
+	
+		END
 			
 	   IF @pIsReturnRID = 'Y' BEGIN
 	   SELECT RowID, UUID  FROM #sPitTranRequestRID

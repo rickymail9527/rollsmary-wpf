@@ -29,5 +29,8 @@ namespace RollsMary.Data.RequestModels.Rolling {
 
         [DataMember]
         public string pReferNo { get; set; }
+
+        [DataMember]
+        public string pSourceType { get; set; }
     }
 }
