@@ -459,22 +459,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 AgentAccountTypeInfo_Org = Lang.txtAccountTypeOrg + ":" + wAccountTypeOrg;
             }
 
-            //2020-05-18 OP#35292,如果這個戶口, 是 A01, S01, N01, G01 便不能選擇級別日期, 因為他們沒有任何級別日期可以延,如果是N01和S01會籍日期不可延長
-            string[] showLevelDatewAccountType = { "N01", "G01", "A01", "S01" };
-            string[] showMemberDatewAccountType = { "N01", "S01" };
-            if (showLevelDatewAccountType.Contains(wAccountType_New)) {
-                LevelDateExtendType = "";
-                IsEnabledLevelDateNewYearMth = false;
-            } else {
-                IsEnabledLevelDateNewYearMth = true;
-            }
-            if (showMemberDatewAccountType.Contains(wAccountType_New)) {
-                MemberDateExtendType = "";
-                IsEnabledMemberDateNewYearMth = false;
-            } else {
-                IsEnabledMemberDateNewYearMth = true;
-            }
-
             //2020-05-18 OP#35292,判斷會籍升降級
             if (sOld == sNew) {
                 if (int.Parse(wAccountType_Org.Substring(2, 1)) <= int.Parse(wAccountType_New.Substring(2, 1))) {
@@ -491,6 +475,23 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     IswAccountTypeUpLevel = false;
                 }
             }
+
+            //2020-05-18 OP#35292,如果這個戶口, 是 A01, S01, N01, G01 便不能選擇級別日期, 因為他們沒有任何級別日期可以延,如果是N01和S01會籍日期不可延長
+            string[] showLevelDatewAccountType = { "N01", "G01", "A01", "S01" };
+            string[] showMemberDatewAccountType = { "N01", "S01" };
+            if (showLevelDatewAccountType.Contains(wAccountType_New) || !VisExtendDate) {
+                LevelDateExtendType = "";
+                IsEnabledLevelDateNewYearMth = false;
+            } else {
+                IsEnabledLevelDateNewYearMth = true;
+            }
+            if (showMemberDatewAccountType.Contains(wAccountType_New) || !VisExtendDate) {
+                MemberDateExtendType = "";
+                IsEnabledMemberDateNewYearMth = false;
+            } else {
+                IsEnabledMemberDateNewYearMth = true;
+            }
+
             GetLookUpItemListByTypes();
         }
 
@@ -543,12 +544,12 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(LevelDateExtendType) && VisExtendDate) {
+            if (string.IsNullOrWhiteSpace(LevelDateExtendType) && IsEnabledLevelDateNewYearMth) {
                 ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.txtLevelDateExtend);
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(MemberDateExtendType) && VisExtendDate) {
+            if (string.IsNullOrWhiteSpace(MemberDateExtendType) && IsEnabledMemberDateNewYearMth) {
                 ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.txtMemberDateExtend);
                 return false;
             }
