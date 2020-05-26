@@ -308,6 +308,13 @@ BEGIN
 			WHERE  ISNULL(ds.MemberDate_New_YearMth,'')  <> '' AND  ds.MemberDate_New_YearMth < @sCurYearMth;
 
 
+		UPDATE ds
+			SET ds.ChkIsValidLevelDate = 'N',
+				ds.ChkErrMsg = CONCAT(N'層級日期， 不能大于會籍日期, 層級日期:',ds.LevelDate_New_YearMth,N', 會籍日期:',ds.MemberDate_New_YearMth,';' ,ds.ChkErrMsg)
+			FROM #sResult_spmaat AS ds
+			WHERE  ds.LevelDate_Extend_Type = 'SELECT_MONTH' AND ds.MemberDate_Extend_Type = 'SELECT_MONTH' AND  ds.LevelDate_New_YearMth > ds.MemberDate_New_YearMth;
+
+
 		--總ChkIsValid
 		UPDATE ds
 			SET ds.ChkIsValid = IIF(ds.ChkIsValidAccountType = 'Y' AND ChkIsValidRemark = 'Y' AND ChkIsValidLevelDate = 'Y' AND ChkIsValidMemberDate = 'Y' AND ChkIsValidAgent = 'Y','Y','N')
@@ -325,17 +332,31 @@ BEGIN
 	BEGIN
 		PRINT('-----')
 		UPDATE srs
+			SET srs.LevelDate_Extend_Type = IIF(srs.AccountType_New IN('A01', 'S01', 'N01', 'G01'), '',srs.LevelDate_Extend_Type),
+				srs.MemberDate_Extend_Type = IIF(srs.AccountType_New IN('S01', 'N01'), '',srs.MemberDate_Extend_Type)
+			 FROM #sResult_spmaat AS srs
+
+		--更新LevelDate
+		UPDATE srs
 			SET srs.RsLevelDate_New = CASE 	WHEN srs.AccountType_New IN('A01', 'S01', 'N01', 'G01') THEN '2099-12-31 23:59:59.0000000'
 										   WHEN srs.LevelDate_Extend_Type = '' THEN aat.LevelDate 
 										  WHEN srs.LevelDate_Extend_Type = 'AGENT_TYPE' THEN Rollsmary.dbo.fnGetAcctLevelMemberDateTime(@sNow, NULL, saatr.LevelDateAddMonth, DEFAULT)
-										  WHEN srs.LevelDate_Extend_Type = 'SELECT_MONTH' THEN   Rollsmary.dbo.fnGetAcctLevelMemberDateTime(null,srs.LevelDate_New_YearMth,0,DEFAULT) ELSE aat.LevelDate END,
-			  srs.RsMemberData_New = CASE WHEN srs.AccountType_New IN('S01', 'N01') THEN '2099-12-31 23:59:59.0000000'
-			  							  WHEN srs.LevelDate_Extend_Type = '' THEN aat.MemberDate 
-										  WHEN srs.LevelDate_Extend_Type = 'AGENT_TYPE' THEN Rollsmary.dbo.fnGetAcctLevelMemberDateTime(@sNow, NULL, saatr.MemberDateAddMonth, DEFAULT)
-										  WHEN srs.LevelDate_Extend_Type = 'SELECT_MONTH' THEN   Rollsmary.dbo.fnGetAcctLevelMemberDateTime(null,srs.MemberDate_New_YearMth,0,DEFAULT) ELSE aat.MemberDate END
-		 FROM #sResult_spmaat AS srs
-		 LEFT JOIN dbo.AgentAccType AS aat ON aat.AgentCodeIn = srs.AgentCodeIn
-		 LEFT JOIN #sAgentAccTypeRule_spmaat AS saatr ON saatr.AccountType = srs.AccountType_New;
+										  WHEN srs.LevelDate_Extend_Type = 'SELECT_MONTH' THEN   Rollsmary.dbo.fnGetAcctLevelMemberDateTime(null,srs.LevelDate_New_YearMth,0,DEFAULT) ELSE aat.LevelDate END
+			 FROM #sResult_spmaat AS srs
+			 LEFT JOIN dbo.AgentAccType AS aat ON aat.AgentCodeIn = srs.AgentCodeIn
+			 LEFT JOIN #sAgentAccTypeRule_spmaat AS saatr ON saatr.AccountType = srs.AccountType_New;
+
+		--更新MemberData
+		--如果佢地改左個夠級日期, 會籍日期應該係用個個最新既級別日期再延
+		UPDATE srs
+			SET   srs.RsMemberData_New = CASE WHEN srs.AccountType_New IN('S01', 'N01') THEN '2099-12-31 23:59:59.0000000'
+			  							  WHEN srs.MemberDate_Extend_Type = '' THEN IIF(srs.AccountType_New NOT IN('A01', 'S01', 'N01', 'G01') AND srs.RsLevelDate_New > aat.MemberDate, srs.RsLevelDate_New,aat.MemberDate) 
+										  WHEN srs.MemberDate_Extend_Type = 'AGENT_TYPE' THEN Rollsmary.dbo.fnGetAcctLevelMemberDateTime(IIF(srs.LevelDate_Extend_Type = 'SELECT_MONTH',srs.RsLevelDate_New,@sNow), NULL, saatr.MemberDateAddMonth, DEFAULT)
+										  WHEN srs.MemberDate_Extend_Type = 'SELECT_MONTH' THEN  Rollsmary.dbo.fnGetAcctLevelMemberDateTime(null,srs.MemberDate_New_YearMth,0,DEFAULT) ELSE aat.MemberDate END
+			 FROM #sResult_spmaat AS srs
+			 LEFT JOIN dbo.AgentAccType AS aat ON aat.AgentCodeIn = srs.AgentCodeIn
+			 LEFT JOIN #sAgentAccTypeRule_spmaat AS saatr ON saatr.AccountType = srs.AccountType_New;
+
 
 		 DECLARE @sUpdDataTableRid BIGINT = 0;
 			SELECT @sUpdDataTableRid = ma.RowID 

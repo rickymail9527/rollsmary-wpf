@@ -241,7 +241,7 @@ BEGIN
 		
 		--Check AgentCodeIn
 		UPDATE ds
-			 SET  ds.ChkIsValidAgent = 'Y',
+			 SET  ds.ChkIsValidAgent = 'N',
 				ds.ChkErrMsg = N'戶口不存在'
 			FROM #sResult_spimaat AS ds
 			WHERE ISNULL(ds.AgentCodeIn,'') = '';
@@ -284,6 +284,12 @@ BEGIN
 
 			
 		--Check  ChkIsValidLevelDate
+				UPDATE ds
+			SET ds.ChkIsValidLevelDate = 'N',
+				ds.ChkErrMsg = CONCAT(N'層級日期， 不能大于會籍日期, 層級日期，延伸',ds.LevelDate_ExtendMonth,N'月, 會籍日期, 延伸',ds.MemberDate_ExtendMonth,N'月;' ,ds.ChkErrMsg)
+			FROM #sResult_spimaat AS ds
+			WHERE   ds.LevelDate_ExtendMonth <> 0 AND ds.MemberDate_ExtendMonth <> 0 AND LevelDate_ExtendMonth > MemberDate_ExtendMonth;
+
 
 		
 		--如果這個戶口, 是 A01, S01, N01, G01 便不能選擇, 因為他們沒有任何級別日期可以延
@@ -357,9 +363,10 @@ BEGIN
 				    @pJson=@sCalJson, -- nvarchar(max)
 				    @pErrCode=@pErrCode OUTPUT, -- int
 				    @pErrMsg=@pErrMsg OUTPUT; -- nvarchar(200)	
-			 PRINT(@sCalBaseJson)
-			 PRINT(@sCalJson)
-			 PRINT(@pTestMode)
+
+				 PRINT(@sCalBaseJson)
+				 PRINT(@sCalJson)
+				 PRINT(@pTestMode)
 
 				DECLARE @pImportKey VARCHAR(50) = '',
 						@pTotalImportData INT = 0,
@@ -397,7 +404,7 @@ BEGIN
 			ds.SpecApprovalTypeTitle, ds.Remark, ds.LevelDate_New, ds.MemberData_New, ds.SpecApprovalType, ds.LevelDate_Org, ds.MemberDate_Org, ds.RuleGroup, ds.GradeUpRank,
 			ds.ChkIsValidAgent, ds.ChkIsValidAccountType, ds.ChkIsValidRemark, ds.ChkIsValidLevelDate, ds.ChkIsValidMemberDate
 		FROM #sResult_spimaat AS ds
-		INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ds.AgentCodeIn
+		LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ds.AgentCodeIn
 
 
 	IF OBJECT_ID('tempdb..#sBaseDataSet_spimaat') IS NOT NULL

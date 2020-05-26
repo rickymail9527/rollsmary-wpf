@@ -401,14 +401,14 @@ BEGIN
 					wRuleGade_Org, wRuleGade_Cal, wRuleGade_New, wComingDegradeDay, wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, 
 					wMoreRollingAmtHKD_ToKeepGade, wNewRuleRid, wYearMth_CheckIn, wRuleCheckType_New, wRuleYearMth_New, wRollingAmtHKD_Month_ExcludeUsed, wIsManual, wIsFmManualChangeAcctType,wIsFmManualChangeData, wIsFmChangeRuleGroup, wIsFmFirstCal,
 					wIsFmManualRecal, wIsFmExpired, wRsIsUp, wRsIsDown, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown, wRollingMaxDate, wUsedRollingStartDt, wUsedRollingEndDt, 
-					wOneGameRolling_RollTranNo, wLevelUsedLastRollTranNo, wSysRemark, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn, wSpecApprovalType)
+					wOneGameRolling_RollTranNo, wLevelUsedLastRollTranNo, wRemark, wSysRemark, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn, wSpecApprovalType)
 				SELECT wRowIndex, wAgentCodeIn,wCalUpKeepJson, wDate, wAgentType, wRuleGroup, wYearMth, wHasUpdate, wIsNeedUpDown, wIsNeedRefreshDate, wRuleCheckType_Cal, wYearMth_Cal, wAccountType_Org, wAccountType_Cal, 
 						wAccountType_New, wRollingAmtHKD_Month, wRollingAmtHKD_OneGame, wRollingDay, wIOUOverDay, wRollingUpAmt_Month_Rule, wRollingUpAmt_OneGame_Rule, wRollingDay_In_Cal, wIOUOverDay_In_Cal, 
 						wMemberDate_Org, wMemberDate_Cal, wMemberDate_New, wLevelDate_Org, wLevelDate_Cal, wLevelDate_New, wAccountTypeGroup_Org, wAccountTypeGroup_AgentType, wAccountTypeGroup_Cal, wAccountTypeGroup_New, 
 						wRuleGade_Org, wRuleGade_Cal, wRuleGade_New, wComingDegradeDay, wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, 
 						wMoreRollingAmtHKD_ToKeepGade, wNewRuleRid, wYearMth_CheckIn, wRuleCheckType_New, wRuleYearMth_New, wRollingAmtHKD_Month_ExcludeUsed, wIsManual, wIsFmManualChangeAcctType,wIsFmManualChangeData, wIsFmChangeRuleGroup, 
 						wIsFmFirstCal, wIsFmManualRecal, wIsFmExpired, wRsIsUp, wRsIsDown, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown, wRollingMaxDate, 
-						wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo, wLevelUsedLastRollTranNo,wSysRemark, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn, wSpecApprovalType
+						wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo, wLevelUsedLastRollTranNo,wRemark, wSysRemark, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn, wSpecApprovalType
 					FROM 
 						OPENJSON(@pJson) 
 						WITH (
@@ -479,6 +479,7 @@ BEGIN
 							wUsedRollingEndDt  DATETIME2(7), --升級用到的轉碼 (結束時間) <=
 							wOneGameRolling_RollTranNo VARCHAR(14),--單場轉碼的RollTranNo
 							wLevelUsedLastRollTranNo VARCHAR(14),
+							wRemark   NVARCHAR(500),
 							wSysRemark NVARCHAR(1500), --系統備註, .g.  Fix Data時可以標記
 							wRecKey   VARCHAR(36), --每條Record重新生成, 用於關聯AgentAccType或Log
 							wUpdDataSource  VARCHAR(50), --更新來源
@@ -779,7 +780,7 @@ BEGIN
 	  UPDATE ds
 		SET ds.wRecKey = ISNULL(ds.wRecKey,CONVERT(VARCHAR(36), NEWID())),
 			 ds.wSysRemark = CONCAT(@pSysRemark, ' ',ds.wSysRemark),
-			 ds.wRemark = @pRemark
+			 ds.wRemark = IIF(ISNULL(ds.wRemark,'') <> '', ds.wRemark, @pRemark)
 		FROM #sDataSet_SetProcessAgentAccTypeV4 ds
 
 		 -- 2020-01-05_10:24:23 OP#35351 因為離場後更新了會籍日期已新增記錄
