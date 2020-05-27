@@ -418,7 +418,7 @@ namespace RollsMary.Rolling.ViewModel {
                         break;
                     case "NORMAL":
                         TabControlSelectedIndex = 1;
-                        break;                    
+                        break;
                     default:
                         TabControlSelectedIndex = -1;
                         break;
@@ -534,7 +534,7 @@ namespace RollsMary.Rolling.ViewModel {
                                                           item.AUCOMM,
                                                           item.AUIOU,
                                                           item.AUSTORE,
-                                                          item.RowID,
+                                                          //item.RowID,
                                                           //item.RecStatus,
                                                           item.UpdBy,
                                                           item.UUID,
@@ -561,7 +561,7 @@ namespace RollsMary.Rolling.ViewModel {
                                                           AUCOMM = x.Key.AUCOMM ?? 'N',
                                                           AUIOU = x.Key.AUIOU ?? 'N',
                                                           AUSTORE = x.Key.AUSTORE ?? 'N',
-                                                          RowID = x.Key.RowID,
+                                                          //RowID = x.Key.RowID,
                                                           //RecStatus = x.Key.RecStatus,
                                                           UpdBy = x.Key.UpdBy ?? 0,
                                                           UUID = x.Key.UUID,
@@ -1665,7 +1665,7 @@ namespace RollsMary.Rolling.ViewModel {
             //public char? RecStatus { get; set; }
             //public string ToAgentCodeIn { get; set; }
             //public string ToAgentCodeInDisplay { get; set; }
-			public string SourceType { get; set; }
+            public string SourceType { get; set; }
             public string UUID { get; set; }
         }
 
@@ -1735,7 +1735,6 @@ namespace RollsMary.Rolling.ViewModel {
             public char IsExistedRefNo { get; set; }
             public char FollowUpTogether { get; set; }
             public char IsEnableFollowUpTogether { get; set; }
-			public string UUID { get; set; }
             public string SourceType { get; set; }
         }
     }
