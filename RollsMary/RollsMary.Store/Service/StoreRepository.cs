@@ -748,6 +748,18 @@ namespace RollsMary.Store.Service {
                 }
             }
         }
+
+        public async Task<SendSunERPSMSResultRp> SendSunERPSMSResultAsync(SendSunERPSMSResultRt pRt) {
+            SendSunERPSMSResultRp _rtn = new SendSunERPSMSResultRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SendSunERPSMSResultAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion
     }
 }

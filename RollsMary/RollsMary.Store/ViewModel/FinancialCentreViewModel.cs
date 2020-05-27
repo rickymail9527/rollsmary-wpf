@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
+using Newtonsoft.Json;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.Popup;
 using RollsMary.Base.ViewModel.UserControls;
@@ -152,7 +153,7 @@ namespace RollsMary.Store.ViewModel {
                 _wCRMSkipAuth = ((FinancialCentreModel)ParamIn).wCRMSkipAuth;
                 if (((FinancialCentreModel)ParamIn).wIsShowDollar) {
                     UcAmountVM.IsShowDollar = true;
-                }                
+                }
 
 
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
@@ -645,7 +646,7 @@ namespace RollsMary.Store.ViewModel {
 
         private ICommand __OnPopupCapital_FreezeSourceCommand;
         public ICommand OnPopupCapital_FreezeSourceCommand {
-             get {
+            get {
                 if (__OnPopupCapital_FreezeSourceCommand == null) {
                     __OnPopupCapital_FreezeSourceCommand = new RelayCommand<object>((param) => OnPopCapital_FreezeSource(param));
                 }
@@ -1000,7 +1001,7 @@ namespace RollsMary.Store.ViewModel {
         public UcAmountViewModel UcAmountVM {
             get {
                 if (__UcAmountVM == null) {
-                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true, IsCNameWithCurrCode = true};
+                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true, IsCNameWithCurrCode = true };
                     __UcAmountVM.PropertyChanged += __UcAmountVM_PropertyChanged;
                 }
                 return __UcAmountVM;
@@ -3235,23 +3236,67 @@ namespace RollsMary.Store.ViewModel {
             return true;
         }
 
-        private void Save(bool isPrint = false) {
+        private async void Save(bool isPrint = false) {
             if (!__SaveImage) {
+                WithdrawLimitSMSRequest _jsonRequest = new WithdrawLimitSMSRequest();
+                SendSunERPSMSResultRt pRt = new SendSunERPSMSResultRt();
+                bool IsWithdraw = false;
 
                 //Check CashOut
                 if (FinancialActionType == "CASH") {
                     StoreRepository _repository = new StoreRepository();
                     GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn, pCashOut = UcAmountVM.wAmountHKD });
 
-                    if ((_rtn.wRecordCount?? 0) > 0) {
+                    if ((_rtn.wRecordCount ?? 0) > 0) {
                         if (_rtn.wLst.FirstOrDefault().wDailyLimit > 0) {
-                            if (!CreatePopup(typeof(View.Popup.PopupMessageConfirmCashOutView), "", new MessageModel() { dialogType = DialogType.Warning
-                                , pMessage = string.Concat(Lang.txtWarningCashOutOverDailyLimit,"\r\n",
+                            IsWithdraw = true;
+                            if (!CreatePopup(typeof(View.Popup.PopupMessageConfirmCashOutView), "", new MessageModel() {
+                                dialogType = DialogType.Warning
+                                , pMessage = string.Concat(Lang.txtWarningCashOutOverDailyLimit, "\r\n",
                                 string.Format(Lang.txtWarningCashOutOverDailyLimitDtl
                                 , (_rtn.wLst.FirstOrDefault().wOutAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)
-                                , (_rtn.wLst.FirstOrDefault().wInAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT))) })) {
+                                , (_rtn.wLst.FirstOrDefault().wInAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)))
+                            })) {
+                                IsWithdraw = false;
+                            }
+
+                            if (!IsWithdraw) {
+                                _jsonRequest = new WithdrawLimitSMSRequest();
+                                _jsonRequest.pSMSType = "WITHDRAW_LIMIT";
+                                _jsonRequest.pAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                                _jsonRequest.pRowID = 0;
+                                _jsonRequest.pUUID = "";
+                                _jsonRequest.pCageCName = LoginInfo.wCageCName;
+                                _jsonRequest.pCageEName = LoginInfo.wCageEName;
+                                _jsonRequest.pCompNo = UcCompanyVM.wCompNo;
+                                _jsonRequest.pCageCodeIn = UcCompanyVM.wCageCodeIn;
+                                _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;
+                                _jsonRequest.pAuthBy = base.UpdateAuthRid ?? 0;
+                                _jsonRequest.pCashOutAmt = UcAmountVM.wAmountHKD;
+                                _jsonRequest.pRemark = "";
+                                _jsonRequest.pIsWithdraw = IsWithdraw;
+
+                                pRt = new SendSunERPSMSResultRt();
+                                pRt.RowID = 0;
+                                pRt.CompNo = UcCompanyVM.wCompNo;
+                                pRt.SMSType = "WITHDRAW_LIMIT";
+                                pRt.ReferRID = UcAgentVM.AgentData.RowID;
+                                pRt.UUID = "";
+                                pRt.JsonRequest = JsonConvert.SerializeObject(_jsonRequest);
+                                pRt.JsonContent = "";
+                                pRt.RecStatus = "O";
+                                pRt.CrtDT = DateTime.UtcNow.AddHours(8);
+                                pRt.CrtBy = base.UpdateUserRid ?? 0;
+                                pRt.UpdDT = DateTime.UtcNow.AddHours(8);
+                                pRt.UpdBy = base.UpdateUserRid ?? 0;
+                                pRt.Response = "";
+                                pRt.Priority = 5;
+                                pRt.ActionDT = DateTime.UtcNow.AddHours(8);
+
+                                SendSunERPSMSResultRp _u = await _repository.SendSunERPSMSResultAsync(pRt);
+
                                 return;
-                            }                            
+                            }
                         }
                     }
                 }
@@ -3277,7 +3322,7 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wProgramCentreRID = wProgramCentreRID;
                 pTM.wRequestRID = wRequestRID;
                 pTM.wRequestSkipIVR = RequestDtl != null ? RequestDtl.HaveIVR : 'N';
-                pTM.wCRMSkipAuth = _wCRMSkipAuth ? 'Y':'N'; // CRM 凍結SKIP 二次 OP#36973
+                pTM.wCRMSkipAuth = _wCRMSkipAuth ? 'Y' : 'N'; // CRM 凍結SKIP 二次 OP#36973
                 //是否中了黑名單
                 pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName);
                 pTM.RollingDtl = RollingDtl;
@@ -5048,6 +5093,44 @@ namespace RollsMary.Store.ViewModel {
                 bool _RtnResult = Set_Transfer(ref pTCM, true, isPrint);
 
                 if (_RtnResult) {
+                    //OP#38645 超出上限SMS
+                    if (IsWithdraw) {
+                        _jsonRequest = new WithdrawLimitSMSRequest();
+                        _jsonRequest.pSMSType = "WITHDRAW_LIMIT";
+                        _jsonRequest.pAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                        _jsonRequest.pRowID = 0;
+                        _jsonRequest.pUUID = "";
+                        _jsonRequest.pCageCName = LoginInfo.wCageCName;
+                        _jsonRequest.pCageEName = LoginInfo.wCageEName;
+                        _jsonRequest.pCompNo = UcCompanyVM.wCompNo;
+                        _jsonRequest.pCageCodeIn = UcCompanyVM.wCageCodeIn;
+                        _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;
+                        _jsonRequest.pAuthBy = base.UpdateAuthRid ?? 0;
+                        _jsonRequest.pCashOutAmt = UcAmountVM.wAmountHKD;
+                        _jsonRequest.pRemark = wSysRemark_Org;
+                        _jsonRequest.pIsWithdraw = IsWithdraw;
+
+                        pRt = new SendSunERPSMSResultRt();
+                        pRt.RowID = 0;
+                        pRt.CompNo = UcCompanyVM.wCompNo;
+                        pRt.SMSType = "WITHDRAW_LIMIT";
+                        pRt.ReferRID = UcAgentVM.AgentData.RowID;
+                        pRt.UUID = "";
+                        pRt.JsonRequest = JsonConvert.SerializeObject(_jsonRequest);
+                        pRt.JsonContent = "";
+                        pRt.RecStatus = "O";
+                        pRt.CrtDT = DateTime.UtcNow.AddHours(8);
+                        pRt.CrtBy = base.UpdateUserRid ?? 0;
+                        pRt.UpdDT = DateTime.UtcNow.AddHours(8);
+                        pRt.UpdBy = base.UpdateUserRid ?? 0;
+                        pRt.Response = "";
+                        pRt.Priority = 5;
+                        pRt.ActionDT = DateTime.UtcNow.AddHours(8);
+
+                        StoreRepository _repository = new StoreRepository();
+                        await _repository.SendSunERPSMSResultAsync(pRt);
+                    }
+
                     if (FinancialTranType == "CAPITAL" && _Fm_CurrCode == "HKD")
                         BecomeShareHolderSMS();
                     __CustomerRID = pTCM.TransferCentreResult.FirstOrDefault().wCustomerRID.ToString();
@@ -7445,7 +7528,7 @@ namespace RollsMary.Store.ViewModel {
 
             return false;
         }
-        
+
 
 
         public async void OnPopCapital_FreezeSource(object record) {
@@ -7716,7 +7799,21 @@ namespace RollsMary.Store.ViewModel {
         #endregion
 
 
-
+        public class WithdrawLimitSMSRequest {
+            public string pSMSType { get; set; }
+            public string pAgentCodeIn { get; set; }
+            public long? pRowID { get; set; }
+            public string pUUID { get; set; }
+            public string pCageCName { get; set; }
+            public string pCageEName { get; set; }
+            public int pCompNo { get; set; }
+            public string pCageCodeIn { get; set; }
+            public long? pUpdBy { get; set; }
+            public long? pAuthBy { get; set; }
+            public decimal? pCashOutAmt { get; set; }
+            public string pRemark { get; set; }
+            public bool pIsWithdraw { get; set; }
+        }
     }
 
     public class TransferAgentModel : INotifyPropertyChanged {
@@ -7745,7 +7842,7 @@ namespace RollsMary.Store.ViewModel {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+
+        
     }
-
-
 }
