@@ -28,3 +28,21 @@ UPDATE dbo.mParam  SET wParamName ='pSearchType={0}&pDayIssueInterest={1}&pVouch
 UPDATE  dbo.mParam  SET wParamName ='pType={0}&pDayIssueInterest={1}&pVoucherNo={2}&pShowPJHold={3}&pShowStoreHoldM={4}',wParamType ='UC_DEPS_D',wSourceType=NULL,wSource=NULL,wSort=6  WHERE wFunctionCd='RCHIPTRANRPT' AND wLabelName='global_txtSearchType'
 
 
+IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mQueProcsGroup WHERE wGroupCode = 'DAILY_RECAL')
+BEGIN
+	INSERT INTO RollsMary.dbo.mQueProcsGroup
+	(
+		wGroupCode,
+		wProcsType,
+		wStatus,
+		wProcsTypeDesc,
+		wUpdDt
+	)
+	VALUES
+	(   'DAILY_RECAL',           -- wGroupCode - varchar(20)
+		'RECAL_CHIPTRAN_FOR_INT',           -- wProcsType - varchar(50)
+		'A',           -- wStatus - varchar(3)
+		N'每天生成方便存款回贈計算的記錄',          -- wProcsTypeDesc - nvarchar(500)
+		'2020-04-30 00:00:00.0000000' -- wUpdDt - datetime2(7)
+		)
+END
