@@ -2524,6 +2524,7 @@ namespace RollsMary.Store.ViewModel {
             }
         }
         void __UcAgentVM_Transfer_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+
             if (e.PropertyName == "AgentData") {
                 if (__UcAgentVM_Transfer.AgentData != null) {
                     if (TransferAgent_Data.Where(q => q.wAgentCodeIn == __UcAgentVM_Transfer.AgentData.wAgentCodeIn).Any()) {
@@ -2539,7 +2540,8 @@ namespace RollsMary.Store.ViewModel {
                                 || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "BPlay"
                                 || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet_V3" //2018-11-14 R#52752  SCM V3 
                                 || ((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "IVR_Chip_transfer"
-                                || ((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_APlay" || ((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_BPlay") {
+                                || ((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_APlay" || ((FinancialCentreModel)ParamIn).bFlowCd == "SCMv3_BPlay"
+                                || ((FinancialCentreModel)ParamIn).bFlowCd == "PITREQUESTLST") {
                                 _transferAmt = ((FinancialCentreModel)ParamIn).wAmount;
                             }
 
@@ -2562,7 +2564,7 @@ namespace RollsMary.Store.ViewModel {
             } else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet"
                 && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet_V3" && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_EasyBet"
                 && ((FinancialCentreModel)ParamIn).bFlowCd != "IVR_Chip_transfer" && (((FinancialCentreModel)ParamIn).bFlowCd != "IVR_ChipB_Roll")
-                && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_APlay" && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_BPlay") {
+                && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_APlay" && ((FinancialCentreModel)ParamIn).bFlowCd != "SCMv3_BPlay" && ((FinancialCentreModel)ParamIn).bFlowCd != "PITREQUESTLST") {
                 if (e.PropertyName == "wAgentCodeIn") {
                     UcAgentVM_Transfer.Reset();
                 }

@@ -643,8 +643,17 @@
                                                                                                 Command="{Binding Path=DataContext.ConfirmIVRCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.txtConfirmIVR}"
-                                                                                                Style="{StaticResource ButtonStyle_Global}"
                                                                                                 Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                        <Setter Property="IsEnabled" Value="True" />
+                                                                                                        <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsIVR}" Value="N">
+                                                                                                                <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>
                                                                                                 <!--  <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
@@ -1309,8 +1318,18 @@
                                                                                                 Command="{Binding Path=DataContext.ConfirmIVRCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.txtConfirmIVR}"
-                                                                                                Style="{StaticResource ButtonStyle_Global}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}" />
+                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                        <Setter Property="IsEnabled" Value="True" />
+                                                                                                        <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsIVR}" Value="N">
+                                                                                                                <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>
+                                                                                            </Button>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
