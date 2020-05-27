@@ -46,3 +46,19 @@ BEGIN
 		'2020-04-30 00:00:00.0000000' -- wUpdDt - datetime2(7)
 		)
 END
+
+
+UPDATE [SUNERP].[dbo].[SMSLexL1] SET wTemplateValue = N'太陽城集團尊華會會員轉碼里程數據：
+截至<wDate>，您的戶口<wAgentCode> <wAgentCName>
+<wAccountTypeName>
+
+全月轉碼數 ：
+<wRollAmt_Str><w2NextLine><w2AccountTypeToUpDown><w2NextLine>
+轉碼詳情可於手機應用程式太陽城查數易查詢
+http://bit.ly/2MGnh8u' WHERE wTemplateType = 'ROLLINGDAILY_V3' AND wRecipientType = 5
+
+
+IF NOT EXISTS(SELECT 1 FROM [SUNERP].[dbo].[SMSLexL2] WHERE wRecipientType = 5 AND wTemplateType = 'ROLLINGDAILY_V3' AND wTemplateName = 'wAgentCName') BEGIN
+	INSERT INTO [SUNERP].[dbo].[SMSLexL2](wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)
+	SELECT NULL,'ROLLINGDAILY_V3','zh-TW',5,'wAgentCName',NULL,NULL,NULL,NULL,N'DailyRoll.AgentCName',NULL,NULL,NULL,NULL,NULL,NULL,NULL 
+END
