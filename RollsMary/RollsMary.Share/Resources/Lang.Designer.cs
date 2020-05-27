@@ -39705,7 +39705,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 只顯示卡錢更M.
+        ///   Looks up a localized string similar to 只顯示卡錢凍M.
         /// </summary>
         public static string txtIsShowStoreHoldM {
             get {

@@ -31,7 +31,9 @@ CREATE PROCEDURE [spa].[CalcChipTranInterest]
 		Remark:2020-03-09 fixed存款回贈報表因為有同事拿wLocaiontGrp去拿wLocaionName,每次都call sp出不到，又因為這份報表沒有分Lang，所直接取
 		--2020-03-18 R#100,OP#37247,202003之前是用eChipTran的取wShift的beginning和ending取最低來計算, 202003之後需要改為使用每日最低存款值來計算
 		--2020-04-20 OP#37763,戶口停日息
-
+		--2020-05-04 ZZZC99又說要派息
+		--2020-05-25 OP#38520,凍結存款現金回贈處理,202005之後(包202005),司警凍結存款不產生利息，轉用eChipTranForInt(存卡和司警凍結存款單的時候記錄下running bal)去計算
+				     202004之前的計法（舊的sp）已經backup到test.CalcChipTranInterest_202004
 		GO
 		*/
 	/*
@@ -131,7 +133,6 @@ BEGIN TRY
 	declare @sBeginChipShift int, @sBeginChipDate datetime, @sEndChipShift int, @sEndChipDate datetime, @sIOUOverDueShiftNum int
 	declare @sLastOverDueIOU int, @sLineGrp nvarchar(10),@sLocationGrp varchar(15)
 	DECLARE @sDebitName nvarchar(50) = 'IR_SYSDEBUCTACC'
-	DECLARE @sChipIntNewCalYearMth VARCHAR(6) = '202003' --2020-03-18 R#100,OP#37247,202003之前是用eChipTran的取wShift的beginning和ending取最低來計算, 202003之後需要改為使用每日最低存款值來計算
 	--declare @pGenerateData nvarchar(1) = 'N'
 	
 	set @pViewOnly = Isnull(@pViewOnly, 'N')
@@ -329,7 +330,7 @@ BEGIN TRY
 	('1000018033'),
 	('5200020035'),
 	('2300012402'),
-	('1000059982'),
+	--('1000059982'), --2020-05-04又說要派息
 	('1000010245'),
 	('4000029588'),
 	('1000010283'),
@@ -373,11 +374,6 @@ BEGIN TRY
 	('1600044519'),
 	('1000075614'),
 	('7000038854')
-	-----------------------------------------------------
-	--2020-03-18 R#100,OP#37247,202003之前是用eChipTran的取wShift的beginning和ending取最低來計算, 202003之後需要改為使用每日最低存款值來計算
-	SELECT @sChipIntNewCalYearMth = wValue
-	FROM dbo.mSysTable
-	WHERE wItemCode = 'CHIP_INT_NEW_CAL_YEAR_MTH'
 	-----------------------------------------------------
 	DECLARE @sInterestRateXML XML
 	SELECT wCurr AS wCurrCode, wToCurr AS wToCurrCode, wFxRate, 'D' AS wRateType 
@@ -599,32 +595,45 @@ BEGIN TRY
 		
 		--Jay Request If 派息時 不會重新 Gen 一次 record
 		IF (@pConfirmUpdate != 'Y') BEGIN
-		
+			
+			--因為dbo.eChipTranForInt是每日生成前一日的數據，所以需要保證到所有的數據已經生成
+			IF EXISTS(SELECT 1
+				      FROM dbo.eChipTranForIntQueProcs qp
+					  WHERE qp.wDate BETWEEN @sBeginDate AND @sEndDate AND
+						    qp.wStatus <> 'C') OR           
+			   (SELECT COUNT(DISTINCT(qp.wDate))
+				      FROM dbo.eChipTranForIntQueProcs qp
+					  WHERE qp.wDate BETWEEN @sBeginDate AND @sEndDate AND
+						    qp.wAgentCodeIn = '') <> (DATEDIFF(DAY,@sEndDate,@sBeginDate) + 1) --每日一定會gen出一條wAgentCodeIn=''的
+			BEGIN
+				set @pErrCode = 4
+				set @pErrMsg = N'dbo.eChipTranForInt Gen Failed'
+				raiserror (@pErrMsg, 11, 1)
+			END
+
+			--OP#38520,凍結存款現金回贈處理,202005之後(包202005),司警凍結存款不產生利息，轉用eChipTranForInt(存卡和司警凍結存款單的時候記錄下running bal)去計算
 			-- find those Agents already had deposit before this period and the store the BF balance to temp table #taAgent
-			;with 
-				ChipSum as (
-					select wAgentCodeIn,mc.wLocationGrp,ec.wCurrCode, sum((case when wTranType = 'CS' then 1 else -1 end) * wCashChip) as wAmt  
-						from eChipTran ec					
-						INNER JOIN mCompany mc ON mc.wCompNo = ec.wCompNo
-						where wType = 'B' 
-						and wdate < @sBeginDate 
-						--and left(convert(nvarchar, wDate, 112),6) < @pYear+@pMonth 
-						group by wAgentCodeIn,mc.wLocationGrp,ec.wCurrCode
+			;WITH cteChipTranForIntSum AS(
+				SELECT ectfi.wAgentCodeIn, mc.wLocationGrp, ectfi.wCurrCode, SUM(IIF(ectfi.wTranType = 'CS',1,-1) * ectfi.wAmount) AS wAmt  
+				FROM dbo.eChipTranForInt ectfi
+				INNER JOIN dbo.mCompany mc ON mc.wCompNo = ectfi.wCompNo
+				WHERE ectfi.wDate < @sBeginDate
+				GROUP BY ectfi.wAgentCodeIn,mc.wLocationGrp,ectfi.wCurrCode
 			)
-			insert into #taAgent (wAgentCodeIn,wLocationGrp,wCurrCode, wAmtBF)
-			select cs.wAgentCodeIn,cs.wLocationGrp,wCurrCode, wAmt 
-				from ChipSum cs 
-					inner join mAgent a on cs.wAgentCodeIn = a.wAgentCodeIn
-					Left Join #sLineGrpLst g on g.wLineGrp IN (a.wLineGrp)		-- 不用filter ViewGrp
-				where a.wType ='agent' 
+			INSERT INTO #taAgent (wAgentCodeIn,wLocationGrp,wCurrCode, wAmtBF)
+			SELECT cs.wAgentCodeIn,cs.wLocationGrp, cs.wCurrCode, cs.wAmt 
+			FROM cteChipTranForIntSum cs 
+			INNER JOIN dbo.mAgent a ON cs.wAgentCodeIn = a.wAgentCodeIn
+			LEFT JOIN #sLineGrpLst g ON g.wLineGrp IN (a.wLineGrp)		-- 不用filter ViewGrp
+			WHERE a.wType ='AGENT' AND
 					-- OP#6367  I/A 都可以有 "回贈"
-					AND a.wStatus in ('A','I')
-					and a.wStoreNoInt <> 'Y' and cs.wAmt <> 0  
-					and (@sAgentCodeIn = '' Or cs.wAgentCodeIn = @sAgentCodeIn)
-					AND ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
-					AND ISNULL(A.wViewGrp,'') !='JO'
-					AND ISNULL(a.wShareGrp, '') NOT IN ('OJ', 'OIT')
-					AND cs.wAgentCodeIn NOT IN (SELECT wAgentCodeIn FROM #tmpExcludeAgentList) --OP#37763,戶口停日息
+					a.wStatus IN ('A','I') AND
+					a.wStoreNoInt <> 'Y' AND cs.wAmt <> 0 AND
+					(@sAgentCodeIn = '' OR cs.wAgentCodeIn = @sAgentCodeIn) AND
+					((@sInclude=0 AND g.wLineGrp IS NULL) OR (@sInclude=1 AND g.wLineGrp IS NOT NULL)) AND
+					ISNULL(A.wViewGrp,'') !='JO' AND
+					ISNULL(a.wShareGrp, '') NOT IN ('OJ', 'OIT') AND
+					cs.wAgentCodeIn NOT IN (SELECT wAgentCodeIn FROM #tmpExcludeAgentList) --OP#37763,戶口停日息
 
 			INSERT INTO #sChipTran_CurMth
 			(
@@ -635,17 +644,16 @@ BEGIN TRY
 				wAmt,
 				wMinAmtBal
 			)
-			SELECT ect.wAgentCodeIn,
-				   ect.wCurrCode,
-				   mc.wLocationGrp,
-				   ect.wDate,
-				   SUM((CASE WHEN ect.wTranType = 'CS' THEN 1 ELSE -1 END) * ect.wCashChip),
-				   MIN(ect.wLocGrpTotAmt_Cash)
-			FROM dbo.eChipTran ect
-			INNER JOIN dbo.mCompany mc ON mc.wCompNo = ect.wCompNo
-			WHERE ect.wType = 'B' AND
-				  ect.wDate BETWEEN @sBeginDate AND @sEndDate
-			GROUP BY ect.wAgentCodeIn, ect.wCurrCode, mc.wLocationGrp, ect.wDate 
+			SELECT ectfi.wAgentCodeIn,
+					ectfi.wCurrCode,
+					mc.wLocationGrp,
+					ectfi.wDate,
+					SUM(IIF(ectfi.wTranType = 'CS',1,-1) * ectfi.wAmount),
+					MIN(ectfi.wLocGrpTotAmt)
+			FROM dbo.eChipTranForInt ectfi
+			INNER JOIN dbo.mCompany mc ON mc.wCompNo = ectfi.wCompNo
+			WHERE ectfi.wDate BETWEEN @sBeginDate AND @sEndDate
+			GROUP BY ectfi.wAgentCodeIn, ectfi.wCurrCode, mc.wLocationGrp, ectfi.wDate 
 
 			-- find those Agents had deposit in this period but not before and set the BF balance to 0 and store to temp table #taAgent
 			;with ChipTran as (
@@ -776,327 +784,92 @@ BEGIN TRY
 			while (@@FETCH_STATUS = 0) begin
 				
 				--R#100,OP#37247,202003之前是用eChipTran的取wShift的beginning和ending取最低來計算, 202003之後需要改為使用每日最低存款值來計算
-				IF(@pYear + @pMonth < @sChipIntNewCalYearMth)
+				--OP#38520,凍結存款現金回贈處理,202005之後(包202005),司警凍結存款不產生利息，轉用eChipTranForInt(存卡和司警凍結存款單的時候記錄下running bal)去計算
+				--#taAgentOverDue中已經不會有數據，所以不需要處理
+				IF NOT EXISTS (
+					SELECT 1
+					FROM #sChipTran_CurMth sccm
+					WHERE sccm.wCurrCode = @wCurrCode AND
+							sccm.wLocationGrp = @wLocationGrp AND
+							sccm.wAgentCodeIn = @wAgentCodeIn) 
 				BEGIN
-					-- if no trans in the month, just calc the interest based on the last month balance
-					if not exists (
-						select ec.RowId 
-							from eChipTran ec
-							INNER JOIN mCompany mc ON ec.wCompNo = mc.wCompNo
-							where wType = 'B' 
-							and wDate between @sBeginDate and @sEndDate 
-							--and left(convert(nvarchar, wDate, 112),6) = @pYear+@pMonth 
-							and ec.wCurrCode = @wCurrCode
-							AND mc.wLocationGrp = @wLocationGrp
-							and wAgentCodeIn = @wAgentCodeIn ) 
-					begin
-						/*
-							calculate total num of shift in this selection have overdue iou
-							. ChipTran record is one shift behind the IOU record date 
-							. ex	ChipTran (date/shift)	IOU (date)
-									2012/9/1 (1)			2012/9/1
-									2012/9/1 (2)			2012/9/1
-									2012/9/1 (3)			2012/9/2
-									2012/9/2 (1)			2012/9/2
-									2012/9/2 (2)			2012/9/2
-									2012/9/2 (3)			2012/9/3
-						*/
-						set @sBeginChipShift = 1
-						set @sBeginChipDate = @sBeginDate 
-						set @sEndChipShift = 3
-						set @sEndChipDate = @sEndDate 
-						set @sIOUOverDueShiftNum = 0
-						;with 
-							ShiftList as (
-								select 
-									wChipShift = @sBeginChipShift, 
-									wChipDate = @sBeginChipDate,
-									wIOUDate = case when @sBeginChipShift <= 2 then @sBeginChipDate else dateadd(day,1,@sBeginChipDate) end
-								union all
-								select 
-									wChipShift = case when wChipShift <= 2 then wChipShift+1 else 1 end,
-									wChipDate  = case when wChipShift <= 2 then wChipDate else DATEADD(day,1,wChipDate) end,
-									wIOUDate = case when wChipShift = 1 then wChipDate else DATEADD(day,1,wChipDate) end
-									from ShiftList 
-									where wChipDate < @sEndChipDate or (wChipDate = @sEndChipDate and wChipShift < @sEndChipShift)
-							)
-						select @sIOUOverDueShiftNum = count(o.wOverDueDate)
-							from ShiftList s inner join #taAgentOverDue o on s.wIOUDate = o.wOverDueDate 
-							where o.wAgentCodeIn = @wAgentCodeIn 
-		
-						-- calculate the interest
-						set @sIntAmt = (CASE WHEN @wAmtBF <0 THEN 0 ELSE @wAmtBF END) * @wIntRatePerShift * (@sDaysNum * 3 - @sIOUOverDueShiftNum)
-						set @sNormIntAmt = (CASE WHEN @wAmtBF <0 THEN 0 ELSE @wAmtBF END) * @wIntRatePerShift * (@sDaysNum * 3)
-						--print @wAgentCodeIn
-					end
-					else begin
-						set @sLastAmt = @wAmtBF;
-						set @sIntAmt = 0;
-						set @sNormIntAmt = 0;
-
-						-- set the last date & shift to end of last month
-						set @sLastDate = DATEADD(dd, -1, @sBeginDate)
-						set @sLastShift = 3
-
-						-- get ready the recordset for an agent's ChipTran Records
-						declare cuChipTran cursor FORWARD_ONLY for
-							select wDate, wShift, sum((case when wTranType = 'CS' then 1 else -1 end) * wCashChip) as wAmt 
-								from eChipTran ec
-								INNER JOIN mCompany mc ON ec.wCompNo = mc.wCompNo
-								where wType = 'B' 
-									and wDate between @sBeginDate and @sEndDate 
-									--and left(convert(nvarchar, wDate, 112),6) = @pYear+@pMonth 
-									and wAgentCodeIn = @wAgentCodeIn 
-									and ec.wCurrCode =@wCurrCode
-									AND mc.wLocationGrp = @wLocationGrp
-								group by wDate, wShift 
-								order by wDate, wShift 
-
-						-- loop the ChipTran recordSet for an agent to calculate the interest of a month
-						open cuChipTran
-						fetch next from cuChipTran into @wDate, @wShift, @wAmt
-						while (@@FETCH_STATUS = 0) begin
-							/*
-								calculate total num of shift in this selection have overdue iou
-								. ChipTran record is one shift behind the IOU record date 
-								. ex	ChipTran (date/shift)	IOU (date)
-										2012/9/1 (1)			2012/9/1
-										2012/9/1 (2)			2012/9/1
-										2012/9/1 (3)			2012/9/2
-										2012/9/2 (1)			2012/9/2
-										2012/9/2 (2)			2012/9/2
-										2012/9/2 (3)			2012/9/3
-							*/
-							set @sIOUOverDueShiftNum = 0
-							if @sLastShift <= 2 begin
-								set @sBeginChipShift = @sLastShift + 1
-								set @sBeginChipDate = @sLastDate 
-							end
-							else begin
-								set @sBeginChipShift = 1
-								set @sBeginChipDate = dateadd(day, 1, @sLastDate)
-							end
-							set @sEndChipDate = @wDate 
-							set @sEndChipShift = @wShift 
-							;with 
-								ShiftList as (
-									select 
-										wChipShift = @sBeginChipShift, 
-										wChipDate = @sBeginChipDate,
-										wIOUDate = case when @sBeginChipShift <= 2 then @sBeginChipDate else dateadd(day,1,@sBeginChipDate) end
-									union all
-									select 
-										wChipShift = case when wChipShift <= 2 then wChipShift+1 else 1 end,
-										wChipDate  = case when wChipShift <= 2 then wChipDate else DATEADD(day,1,wChipDate) end,
-										wIOUDate = case when wChipShift = 1 then wChipDate else DATEADD(day,1,wChipDate) end
-										from ShiftList 
-										where wChipDate < @sEndChipDate or (wChipDate = @sEndChipDate and wChipShift < @sEndChipShift)
-								)
-							select @sIOUOverDueShiftNum = count(s.wChipShift) 
-								from ShiftList s inner join #taAgentOverDue o on s.wIOUDate = o.wOverDueDate 
-								where o.wAgentCodeIn = @wAgentCodeIn 
-
-							-- Calculate the num of shift eligible to earn interest			
-							set @sShiftNum = DATEDIFF(dd, @sLastDate, @wDate) * 3 + ( cast(@wShift as int) - @sLastShift)
-							set @sNewAmt = @wAmt + @sLastAmt 
-
-							/*
-								if the last shift is positive balance, all shift in the selected period will use the same amount to
-								calculate the interest as we always take the min of (shift begin, shift end) balance
-							*/
-							if @wAmt > 0 begin
-								if @sLastAmt > 0 begin  -- skip negative balance
-									set @sIntAmt += @sLastAmt * (@sShiftNum - @sIOUOverDueShiftNum) * @wIntRatePerShift 
-									set @sNormIntAmt += @sLastAmt * @sShiftNum * @wIntRatePerShift 							
-								end
-							end 
-							else begin
-								if @sShiftNum = 1 begin
-									if @sNewAmt >0 begin	-- skip negative balance
-										if @sIOUOverDueShiftNum = 0  begin
-											set @sIntAmt += @sNewAmt * @wIntRatePerShift 
-										end
-										set @sNormIntAmt += @sNewAmt * @wIntRatePerShift 
-									end
-								end
-								else begin
-									-- check to see if the last shift have OverDue IOU
-									set @sLastOverDueIOU = 0
-									if exists (
-										select o.wAgentCodeIn 
-											from #taAgentOverDue o
-											where o.wAgentCodeIn = @wAgentCodeIn 
-											and (
-												(@wShift <=2 and wOverDueDate = @wDate) or 
-												(@wShift = 3 and wOverDueDate = dateadd(day,1,@wDate))
-												)
-										)
-									begin
-										set @sLastOverDueIOU = 1
-									end
-
-									if @sLastAmt > 0 begin -- skip negative balance
-										set @sIntAmt += @sLastAmt * (@sShiftNum - 1 - @sIOUOverDueShiftNum + @sLastOverDueIOU) * @wIntRatePerShift
-										set @sNormIntAmt += @sLastAmt * (@sShiftNum - 1) * @wIntRatePerShift
-									end
-									if @sNewAmt > 0 begin -- skip if negative balance
-										if @sLastOverDueIOU = 0 begin -- skip if last shift have over due IOU
-											set @sIntAmt += @sNewAmt * @wIntRatePerShift 
-										end
-										set @sNormIntAmt += @sNewAmt * @wIntRatePerShift 
-									end
-								end
-							end
-
-							set @sLastDate = @wDate 
-							set @sLastShift = @wShift 
-							set @sLastAmt = @sNewAmt
-							-- for test ***
-							--select @wAgentCodeIn, @wDate, @wShift, @wAmt as Amt, @sNewAmt as NewAmt, @sIntAmt as IntAmt, @sShiftNum as ShiftNum, 
-							--	@sIOUOverDueShiftNum as OverDueNum, @sIntRatePerShift as ShiftIntRate
-
-							fetch next from cuChipTran into @wDate, @wShift, @wAmt
-						end
-						close cuChipTran
-						deallocate cuChipTran
-
-						-- calculate the interest for the remaining shifts
-
-						set @sShiftNum = DATEDIFF(dd, @sLastDate, @sEndDate) * 3 + (3 - @sLastShift)
-						if @sShiftNum > 0 begin
-
-							-- calculate total num of shift in this selection have overdue iou 
-							if @sLastShift <= 2 begin
-								set @sBeginChipShift = @sLastShift + 1
-								set @sBeginChipDate = @sLastDate 
-							end
-							else begin
-								set @sBeginChipShift = 1
-								set @sBeginChipDate = dateadd(day, 1, @sLastDate)
-							end
-							set @sEndChipShift = 3
-							set @sEndChipDate = @sEndDate 
-							set @sIOUOverDueShiftNum = 0
-							-- for test ***
-							--select @sBeginChipDate as BeginDate, @sBeginChipShift as BeginShift, @sEndChipDate as EndDate, @sEndChipShift as EndShift
-							;with 
-								ShiftList as (
-									select 
-										wChipShift = @sBeginChipShift, 
-										wChipDate = @sBeginChipDate,
-										wIOUDate = case when @sBeginChipShift <= 2 then @sBeginChipDate else dateadd(day,1,@sBeginChipDate) end
-									union all
-									select 
-										wChipShift = case when wChipShift <= 2 then wChipShift+1 else 1 end,
-										wChipDate  = case when wChipShift <= 2 then wChipDate else DATEADD(day,1,wChipDate) end,
-										wIOUDate = case when wChipShift = 1 then wChipDate else DATEADD(day,1,wChipDate) end
-										from ShiftList 
-										where wChipDate < @sEndChipDate or (wChipDate = @sEndChipDate and wChipShift < @sEndChipShift)
-								)
-							--select s.wChipDate, s.wChipShift, s.wIOUDate 
-							select @sIOUOverDueShiftNum = count(o.wOverDueDate)
-								from ShiftList s inner join #taAgentOverDue o on s.wIOUDate = o.wOverDueDate 
-								where o.wAgentCodeIn = @wAgentCodeIn 
-
-							-- calculate the interest
-							set @sIntAmt += (CASE WHEN @sLastAmt <0 THEN 0 ELSE @sLastAmt END) * (@sShiftNum - @sIOUOverDueShiftNum) * @wIntRatePerShift
-							set @sNormIntAmt += (CASE WHEN @sLastAmt <0 THEN 0 ELSE @sLastAmt END) * @sShiftNum * @wIntRatePerShift
-							-- for test ***
-							--select @wAgentCodeIn, @wDate, @wShift, @wAmt as Amt, @sNewAmt as NewAmt, @sIntAmt as IntAmt, @sShiftNum as ShiftNum, 
-							--	@sIOUOverDueShiftNum as OverDueNum, @sIntRatePerShift as ShiftIntRate
-
-						end
-					END
+					SET @sIntAmt = (CASE WHEN @wAmtBF < 0 THEN 0 ELSE @wAmtBF END) * @sDaysNum * @wIntRatePerDay 
+					SET @sNormIntAmt = (CASE WHEN @wAmtBF < 0 THEN 0 ELSE @wAmtBF END) * @sDaysNum * @wIntRatePerDay
                 END
 				ELSE
 				BEGIN
-					--R#100,OP#37247,202003之前是用eChipTran的取wShift的beginning和ending取最低來計算, 202003之後需要改為使用每日最低存款值來計算
-					--#taAgentOverDue中已經不會有數據，所以不需要處理
-					IF NOT EXISTS (
-						SELECT 1
-						FROM #sChipTran_CurMth sccm
-						WHERE sccm.wCurrCode = @wCurrCode AND
-							  sccm.wLocationGrp = @wLocationGrp AND
-							  sccm.wAgentCodeIn = @wAgentCodeIn) 
+					SET @sLastAmt = @wAmtBF;
+					SET @sIntAmt = 0;
+					SET @sNormIntAmt = 0;
+
+					-- set the last date to end of last month
+					SET @sLastDate = DATEADD(dd, -1, @sBeginDate)
+
+					DECLARE cuChipTran CURSOR FORWARD_ONLY FOR
+					SELECT sccm.wDate, sccm.wAmt, sccm.wMinAmtBal
+					FROM #sChipTran_CurMth sccm
+					WHERE sccm.wCurrCode = @wCurrCode AND
+							sccm.wLocationGrp = @wLocationGrp AND
+							sccm.wAgentCodeIn = @wAgentCodeIn
+					ORDER BY sccm.wDate
+
+					-- loop the ChipTran recordSet for an agent to calculate the interest of a month
+					OPEN cuChipTran
+					FETCH NEXT FROM cuChipTran INTO @wDate, @wAmt, @wMinAmtBal
+					WHILE (@@FETCH_STATUS = 0) 
 					BEGIN
-						SET @sIntAmt = (CASE WHEN @wAmtBF < 0 THEN 0 ELSE @wAmtBF END) * @sDaysNum * @wIntRatePerDay 
-						SET @sNormIntAmt = (CASE WHEN @wAmtBF < 0 THEN 0 ELSE @wAmtBF END) * @sDaysNum * @wIntRatePerDay
-                    END
-					ELSE
-					BEGIN
-						SET @sLastAmt = @wAmtBF;
-						SET @sIntAmt = 0;
-						SET @sNormIntAmt = 0;
+						SET @sTmpDaysNum = DATEDIFF(dd, @sLastDate, @wDate)
 
-						-- set the last date to end of last month
-						SET @sLastDate = DATEADD(dd, -1, @sBeginDate)
-
-						DECLARE cuChipTran CURSOR FORWARD_ONLY FOR
-						SELECT sccm.wDate, sccm.wAmt, sccm.wMinAmtBal
-						FROM #sChipTran_CurMth sccm
-						WHERE sccm.wCurrCode = @wCurrCode AND
-							  sccm.wLocationGrp = @wLocationGrp AND
-							  sccm.wAgentCodeIn = @wAgentCodeIn
-						ORDER BY sccm.wDate
-
-						-- loop the ChipTran recordSet for an agent to calculate the interest of a month
-						OPEN cuChipTran
-						FETCH NEXT FROM cuChipTran INTO @wDate, @wAmt, @wMinAmtBal
-						WHILE (@@FETCH_STATUS = 0) 
+						IF @wMinAmtBal > @sLastAmt --開始和當日有動作的最低比較，哪个最低用哪个
 						BEGIN
-							SET @sTmpDaysNum = DATEDIFF(dd, @sLastDate, @wDate)
-
-							IF @wMinAmtBal > @sLastAmt --開始和當日有動作的最低比較，哪个最低用哪个
+							IF @sLastAmt > 0 -- skip negative balance
+							BEGIN  
+								SET @sIntAmt += @sLastAmt * @sTmpDaysNum * @wIntRatePerDay
+								SET @sNormIntAmt += @sLastAmt * @sTmpDaysNum * @wIntRatePerDay 							
+							END
+						END
+						ELSE
+						BEGIN
+							IF @sTmpDaysNum = 1 
+							BEGIN
+								IF @wMinAmtBal > 0 -- skip negative balance
+								BEGIN	
+									SET @sIntAmt += @wMinAmtBal * @wIntRatePerDay 
+									SET @sNormIntAmt += @wMinAmtBal * @wIntRatePerDay
+								END
+							END
+							ELSE 
 							BEGIN
 								IF @sLastAmt > 0 -- skip negative balance
-								BEGIN  
-									SET @sIntAmt += @sLastAmt * @sTmpDaysNum * @wIntRatePerDay
-									SET @sNormIntAmt += @sLastAmt * @sTmpDaysNum * @wIntRatePerDay 							
+								BEGIN 
+									SET @sIntAmt += @sLastAmt * (@sTmpDaysNum - 1) * @wIntRatePerDay
+									SET @sNormIntAmt += @sLastAmt * (@sTmpDaysNum - 1) * @wIntRatePerDay
+								END
+
+								IF @wMinAmtBal > 0 -- skip negative balance
+								BEGIN 
+									SET @sIntAmt += @wMinAmtBal * @wIntRatePerDay 
+									SET @sNormIntAmt += @wMinAmtBal * @wIntRatePerDay 
 								END
 							END
-							ELSE
-							BEGIN
-								IF @sTmpDaysNum = 1 
-								BEGIN
-									IF @wMinAmtBal > 0 -- skip negative balance
-									BEGIN	
-										SET @sIntAmt += @wMinAmtBal * @wIntRatePerDay 
-										SET @sNormIntAmt += @wMinAmtBal * @wIntRatePerDay
-									END
-								END
-								ELSE 
-								BEGIN
-									IF @sLastAmt > 0 -- skip negative balance
-									BEGIN 
-										SET @sIntAmt += @sLastAmt * (@sTmpDaysNum - 1) * @wIntRatePerDay
-										SET @sNormIntAmt += @sLastAmt * (@sTmpDaysNum - 1) * @wIntRatePerDay
-									END
-
-									IF @wMinAmtBal > 0 -- skip negative balance
-									BEGIN 
-										SET @sIntAmt += @wMinAmtBal * @wIntRatePerDay 
-										SET @sNormIntAmt += @wMinAmtBal * @wIntRatePerDay 
-									END
-								END
-							END
+						END
 
 
-							SET @sLastDate = @wDate 
-							SET @sLastAmt = @sLastAmt + @wAmt
+						SET @sLastDate = @wDate 
+						SET @sLastAmt = @sLastAmt + @wAmt
 							
-							FETCH NEXT FROM cuChipTran INTO @wDate, @wAmt, @wMinAmtBal
-						END
-						CLOSE cuChipTran
-						DEALLOCATE cuChipTran
+						FETCH NEXT FROM cuChipTran INTO @wDate, @wAmt, @wMinAmtBal
+					END
+					CLOSE cuChipTran
+					DEALLOCATE cuChipTran
 
-						-- calculate the interest for the remaining days
-						SET @sTmpDaysNum = DATEDIFF(dd, @sLastDate, @sEndDate)
-						IF @sTmpDaysNum > 0 
-						BEGIN
-							-- calculate the interest
-							SET @sIntAmt += (CASE WHEN @sLastAmt < 0 THEN 0 ELSE @sLastAmt END) * @sTmpDaysNum * @wIntRatePerDay
-							SET @sNormIntAmt += (CASE WHEN @sLastAmt < 0 THEN 0 ELSE @sLastAmt END) * @sTmpDaysNum * @wIntRatePerDay
-						END
+					-- calculate the interest for the remaining days
+					SET @sTmpDaysNum = DATEDIFF(dd, @sLastDate, @sEndDate)
+					IF @sTmpDaysNum > 0 
+					BEGIN
+						-- calculate the interest
+						SET @sIntAmt += (CASE WHEN @sLastAmt < 0 THEN 0 ELSE @sLastAmt END) * @sTmpDaysNum * @wIntRatePerDay
+						SET @sNormIntAmt += (CASE WHEN @sLastAmt < 0 THEN 0 ELSE @sLastAmt END) * @sTmpDaysNum * @wIntRatePerDay
 					END
 				END
 
@@ -1595,6 +1368,8 @@ END CATCH
 		DROP TABLE #sCurrRate		
 
 END
+
+
 
 
 

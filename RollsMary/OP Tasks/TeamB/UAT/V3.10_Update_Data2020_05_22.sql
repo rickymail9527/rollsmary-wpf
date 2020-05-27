@@ -7,7 +7,7 @@ BEGIN
 		('ACCTYPE_SPEC_APPROVAL_TYPE', 'HUAGE_APPROVA', 2, N'華哥特批', N'HUAGE_APPROVA 華哥特批  ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
 		('ACCTYPE_SPEC_APPROVAL_TYPE', 'SYS_FIX', 3, N'系統修復', N'SYS_FIX系統修復 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
 		( 'ACCTYPE_SPEC_APPROVAL_TYPE', 'TRY_LEVEL', 4, N'体驗層級', N'TRY_LEVE体驗層級 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
-		('ACCTYPE_SPEC_APPROVAL_DN_TYPE', 'DN_SYS_FIX', 1, N'系統修服', N'DN_SYS_FIX 系統修服 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
+		('ACCTYPE_SPEC_APPROVAL_DN_TYPE', 'DN_SYS_FIX', 1, N'系統修復', N'DN_SYS_FIX 系統修復 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
 		( 'ACCTYPE_SPEC_APPROVAL_DN_TYPE', 'DN_INTERNAL_REQ', 2, N'內部要求', N'DN_INTERNAL_REQ 內部要求 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' )
 END
 
@@ -28,3 +28,21 @@ UPDATE dbo.mParam  SET wParamName ='pSearchType={0}&pDayIssueInterest={1}&pVouch
 UPDATE  dbo.mParam  SET wParamName ='pType={0}&pDayIssueInterest={1}&pVoucherNo={2}&pShowPJHold={3}&pShowStoreHoldM={4}',wParamType ='UC_DEPS_D',wSourceType=NULL,wSource=NULL,wSort=6  WHERE wFunctionCd='RCHIPTRANRPT' AND wLabelName='global_txtSearchType'
 
 
+IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mQueProcsGroup WHERE wGroupCode = 'DAILY_RECAL')
+BEGIN
+	INSERT INTO RollsMary.dbo.mQueProcsGroup
+	(
+		wGroupCode,
+		wProcsType,
+		wStatus,
+		wProcsTypeDesc,
+		wUpdDt
+	)
+	VALUES
+	(   'DAILY_RECAL',           -- wGroupCode - varchar(20)
+		'RECAL_CHIPTRAN_FOR_INT',           -- wProcsType - varchar(50)
+		'A',           -- wStatus - varchar(3)
+		N'每天生成方便存款回贈計算的記錄',          -- wProcsTypeDesc - nvarchar(500)
+		'2020-04-30 00:00:00.0000000' -- wUpdDt - datetime2(7)
+		)
+END
