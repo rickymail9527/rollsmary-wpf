@@ -573,6 +573,9 @@ namespace RollsMary.Core.ViewModel {
                         _data.RollType = "CASH";
                         break;
                     case 5:
+                        _data.TranType = "ADDCAPITAL";
+                        break;
+                    case 6:
                         _data.TranType = "PAYCOMM";
                         break;
                     default:

@@ -21,6 +21,8 @@ namespace RollsMary.Share.Models {
                     case 4:
                         return Lang.txtSMSSCMv3BuyChip;
                     case 5:
+                        return Lang.txtAddCapital;
+                    case 6:
                         return Lang.global_txtShowAgentSummaryCommPay;
                     default:
                         return "";
