@@ -12,9 +12,9 @@ CREATE TABLE [dbo].[mAirport]
 [wUpdBy] [bigint] NOT NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAirport_wStatus] DEFAULT ('A'),
 [wEName] [varchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mAirport] ADD CONSTRAINT [PK_mAirport] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mAirport] ADD CONSTRAINT [PK_mAirport] PRIMARY KEY CLUSTERED  ([RowID])
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'Refer to LookUp.CITY', 'SCHEMA', N'dbo', 'TABLE', N'mAirport', 'COLUMN', N'wCity'
 GO

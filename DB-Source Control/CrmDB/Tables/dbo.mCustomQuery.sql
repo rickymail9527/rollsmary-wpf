@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[mCustomQuery]
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wQueryCategory] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mCustomQuery_wType] DEFAULT ('')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mCustomQuery] ADD CONSTRAINT [PK_mCustomQuery] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mCustomQuery] ADD CONSTRAINT [PK_mCustomQuery] PRIMARY KEY CLUSTERED  ([RowID])
 GO

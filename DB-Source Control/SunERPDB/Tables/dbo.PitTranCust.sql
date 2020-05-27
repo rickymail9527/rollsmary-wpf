@@ -8,8 +8,9 @@ CREATE TABLE [dbo].[PitTranCust]
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranCust_UpdBy] DEFAULT ((1000000000)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranCust_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [NickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_NickName] DEFAULT (''),
-[CustRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_CustRemark] DEFAULT ('')
-) ON [OLTP_DFG]
+[CustRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_CustRemark] DEFAULT (''),
+[IsCust] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranCust_IsCust] DEFAULT ('N')
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -85,9 +86,9 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranCust] ADD CONSTRAINT [PK_PitTranCust] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranCust] ADD CONSTRAINT [PK_PitTranCust] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_PitTranCust_02] ON [dbo].[PitTranCust] ([CustType]) INCLUDE ([PitTranRID], [ReferRID], [RowID], [UpdBy], [UpdDT]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_PitTranCust_02] ON [dbo].[PitTranCust] ([CustType]) INCLUDE ([PitTranRID], [ReferRID], [RowID], [UpdBy], [UpdDT])
 GO
-CREATE UNIQUE NONCLUSTERED INDEX [PitTranCust_idx01] ON [dbo].[PitTranCust] ([PitTranRID], [ReferRID], [CustName], [CustType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE UNIQUE NONCLUSTERED INDEX [PitTranCust_idx01] ON [dbo].[PitTranCust] ([PitTranRID], [ReferRID], [CustName], [CustType])
 GO

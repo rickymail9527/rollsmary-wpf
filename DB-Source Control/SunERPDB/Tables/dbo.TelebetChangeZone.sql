@@ -18,7 +18,7 @@ CREATE TABLE [dbo].[TelebetChangeZone]
 [CapitalMAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_CapitalMAmt] DEFAULT ((0)),
 [CapitalWCAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_WithdrawalCapital] DEFAULT ((0)),
 [Tips] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetChangeZone_Tips] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -92,5 +92,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetChangeZone] ADD CONSTRAINT [PK_TelebetChangeZone] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetChangeZone] ADD CONSTRAINT [PK_TelebetChangeZone] PRIMARY KEY CLUSTERED  ([RowID])
 GO

@@ -36,7 +36,7 @@ CREATE TABLE [dbo].[BlackListTranLog]
 [AuthBy] [bigint] NOT NULL CONSTRAINT [DF_CustBlackListTranLog_AuthBy] DEFAULT ((0)),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_CustBlackListTranLog_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_CustBlackListTranLog_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[BlackListTranLog] ADD CONSTRAINT [PK_CustBlackListTranLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[BlackListTranLog] ADD CONSTRAINT [PK_CustBlackListTranLog] PRIMARY KEY CLUSTERED  ([RowID])
 GO

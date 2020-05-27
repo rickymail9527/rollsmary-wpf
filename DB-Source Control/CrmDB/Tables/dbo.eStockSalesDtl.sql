@@ -13,7 +13,7 @@ CREATE TABLE [dbo].[eStockSalesDtl]
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wLotNo] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eStockSal__wLotN__65D88785] DEFAULT ('')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eStockSalesDtl] ADD CONSTRAINT [PK_eStockSalesDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eStockSalesDtl] ADD CONSTRAINT [PK_eStockSalesDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO

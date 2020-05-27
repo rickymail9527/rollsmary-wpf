@@ -25,7 +25,7 @@ AS
 	SET @pErrCode = 0;
 	SET @pErrMsg = N'';
 
-	SET @pIsReturnRID = 'Y'
+
 
 	DECLARE
 		@sThisTableName  VARCHAR(50)   = 'eRollTran',
@@ -44,7 +44,8 @@ AS
 		@sCurrRate       NUMERIC(12, 6) = 1,
 		@sAgentStaffName NVARCHAR(50) = '',
 		@sPlayType		 VARCHAR(15) = '',
-		@sOPRefNo		 VARCHAR(200) = '';
+		@sOPRefNo		 VARCHAR(200) = '',
+		@sGuid			 VARCHAR(30)
 
 
 	CREATE TABLE #sPitTran
@@ -194,6 +195,8 @@ AS
 				@sThisTableName,
 				@sRollTranRowID OUTPUT;
 
+			SET @sGuid = Rollsmary.dbo.fnGetGuid(@pMainCompNo, 'PIT');
+
 			INSERT INTO Rollsmary.dbo.eRollTran
 			(
 				RowID,
@@ -236,7 +239,8 @@ AS
 				wTelbSessionID,
 				wCustType,
 				wPlayType,
-				wSettleCurrCode
+				wSettleCurrCode,
+				wGuid
 			)
 			SELECT
 				@sRollTranRowID,                                 -- RowID - bigint
@@ -256,7 +260,7 @@ AS
 				0,                                               -- wRolling - numeric
 				0,                                               -- wRollingKey - numeric
 				NULL,                                            -- wCustWinLoss - numeric
-				'O',                                             -- wStatus - char
+				'C',                                             -- wStatus - char
 				NULL,                                            -- wStatus_Place - char
 				NULL,                                            -- wStatus_SMS - char
 				@sPeriodCodeIn,                                  -- wPeriodCodeIn - char
@@ -279,7 +283,8 @@ AS
 				NULL,                                            -- wTelbSessionID - varchar
 				'N',                                             -- wCustType - char
 				@sPlayType,                                      -- wPlayType - varchar
-				ISNULL(@pCurrCode, 'HKD')
+				ISNULL(@pCurrCode, 'HKD'),
+				@sGuid
 			FROM #sPitTran;
 
 			SET @sRollTranNo = CAST(@sRollTranRowID AS VARCHAR(14));
@@ -298,9 +303,9 @@ AS
 			FxRate = @sCurrRate,
 			PlayType = @sPlayType			
 		WHERE
-			RowID = @pPitTranRID;	
-		--OP : 33856 場面分客改為分Section 17/10/2019
+			RowID = @pPitTranRID;
 
+		--OP : 33856 場面分客改為分Section 17/10/2019
 		IF (SELECT COUNT(*) FROM Rollsmary.dbo.eRollTranDtlSection WHERE wTranNo = @sRollTranNo AND wSection = 1) = 0
 		BEGIN
 			DECLARE @sSectionXML XML = ''
@@ -315,7 +320,6 @@ AS
 				FROM #sPitTran
 				FOR XML RAW('Record'), ROOT('DataSet')
 			);
-
 		
 			INSERT INTO #sRowID ( RowID )
 			EXEC RollsMary.spa.SetRollTranDtlSection @pXML = @sSectionXML ,                 -- xml
@@ -324,11 +328,12 @@ AS
 													 @pNonceToken = '' ,            -- varchar(64)
 													 @pErrCode = @pErrCode OUTPUT , -- int
 													 @pErrMsg = @pErrMsg OUTPUT     -- nvarchar(200)
+			IF @pErrCode > 0
+			BEGIN
+				RAISERROR(@pErrMsg, 16, 1);
+			END;
 		END
-		IF @pErrCode > 0
-        BEGIN
-            RAISERROR(@pErrMsg, 16, 1);
-        END;
+
 		
 		INSERT INTO #sResult
 		(

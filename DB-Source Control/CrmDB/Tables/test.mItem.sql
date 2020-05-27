@@ -7,7 +7,7 @@ CREATE TABLE [test].[mItem]
 [wIsSerialItem] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wRowId] [int] NOT NULL IDENTITY(1, 1)
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [test].[mItem] ADD CONSTRAINT [PK_mItem_1] PRIMARY KEY CLUSTERED  ([wRowId]) ON [CRM_DATA]
+ALTER TABLE [test].[mItem] ADD CONSTRAINT [PK_mItem_1] PRIMARY KEY CLUSTERED  ([wRowId])
 GO

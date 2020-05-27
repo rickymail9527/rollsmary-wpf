@@ -2200,4 +2200,14 @@
       <Column Name="wSourceFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentDailyCashOut" Method="GetAgentDailyCashOut">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <Parameter Name="pCashOut" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <ElementType Name="GetAgentDailyCashOutResult">
+      <Column Name="" Member="Column1" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wInAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wOutAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wDailyLimit" Type="System.Decimal" DbType="Decimal(21,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

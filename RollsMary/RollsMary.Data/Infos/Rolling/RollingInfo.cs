@@ -2736,7 +2736,7 @@ namespace RollsMary.Data.Infos.Rolling {
             List<GetPitRequestListResult> _rtnList = null;
             try {
                 using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetPitRequestList(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo).ToList();
+                    _rtnList = _dc.GetPitRequestList(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo, pRt.pSourceType).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2766,7 +2766,14 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.SetPitRequestCageAction(pRt.pCompNo, pRt.pRequestRID, pRt.pResponseRemark, pRt.pAction, pRt.pSettleUUID, pRt.pUpdBy, 0, ref pErrCode, ref pMsg);
+
+                    XElement pFollowUpTogetherRID = null;
+                    if (pRt.pFollowUpTogetherRidXML != null) {
+                        string _pXMLStr = Transform.ToXML<SetPitRequestCageActionResult>(pRt.pFollowUpTogetherRidXML).InnerXml;
+                        pFollowUpTogetherRID = XElement.Parse(_pXMLStr);
+                    }
+
+                    _dc.SetPitRequestCageAction(pRt.pCompNo, pRt.pRequestRID, pFollowUpTogetherRID, pRt.pResponseRemark, pRt.pAction, pRt.pSettleUUID, pRt.pUpdBy, 0, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

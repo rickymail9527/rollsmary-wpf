@@ -11,10 +11,13 @@ CREATE PROCEDURE [spa].[SetProcessMDKPIComm](
 )
 AS
 --DECLARE @pUsrRid BIGINT = 0, --10000000011933,
---        @pYearMth VARCHAR(6) = '202002',
+--        @pYearMth VARCHAR(6) = '202004',
 --        @pTryRun CHAR(1) = 'Y',
 --        @pOutputType VARCHAR(50) = 'KPIMDCOMMISSIONDTLRPT', --KPIMDCOMMISSIONSUMMARYRPT , KPIMDCOMMISSIONDTLRPT,KPIMDCOMMISSIONDTLRPT_OP, KPIMDMARKERDTLRPT, KPIMDMARKERDTLRPT_OP
 --		@pIncludeProgramRolling AS VARCHAR(1) = 'N';
+
+PRINT '0'
+PRINT dbo.fnUTC8Now()
 BEGIN
 
 	SET NOCOUNT ON;
@@ -362,7 +365,9 @@ BEGIN
 		wTeamRID BIGINT,
 		wIsNickName CHAR(1),
 		wIsNationality CHAR(1),
-		wRollAmtHKD NUMERIC(22,4)
+		wRollAmtHKD NUMERIC(22,4),
+		wIsMDCompInfo CHAR(1),
+		wIsMDLoyaltyRating CHAR(1)
 	)
 
 	CREATE TABLE #sTmpAgentRollTran(
@@ -739,34 +744,58 @@ BEGIN
 	--SELECT '#732',* FROM #sAllTeamLeader AS satl;
 
 	--GetMDKPI_AgentFollow
-		INSERT INTO #sTmpAgentFollow
+	DECLARE @pJsonOutput NVARCHAR(MAX);
+	EXEC spq.GetMDKPI_AgentFollow @pUsrRid = @pUsrRid,                       
+								  @pYearMth = @sCurYearMth,               
+								  @pLineGrp = @pLineGrp,                    
+								  @pRole = @pRole,                  
+								  @pIsCurrent = @sIsCurrent,                  
+								  @pTeamList = '',                    
+								  @pJsonOutput = @pJsonOutput OUTPUT; 
+
+	INSERT INTO #sTmpAgentFollow
+	(
+	    wTeamRID,
+	    wGroupID,
+	    wUsrRiD,
+	    wRole,
+	    wLvlAgentCodeIn,
+	    wAgentCodeIn,
+	    wIsFollow,
+	    wKPIDevelopmentRateType,
+		wIncludeCreditRatioTarget,
+		wIsBossSpecial,
+		wIsBossCustomer
+	)
+	SELECT faf.wTeamRID,
+		   faf.wGroupID,
+		   faf.wUsrRiD,
+		   faf.wRole,
+		   faf.wLvlAgentCodeIn,
+		   faf.wAgentCodeIn,
+		   faf.wIsFollow,
+		   faf.wKPIDevelopmentRateType,
+		   faf.wIncludeCreditRatioTarget,
+		   faf.wIsBossSpecial,
+		   faf.wIsBossCustomer
+	--FROM dbo.fnGetMDKPI_AgentFollow(@pUsrRid, @sCurYearMth, @pLineGrp, @pRole, @sIsCurrent, '') as faf
+	FROM
+		OPENJSON(@pJsonOutput)
+		WITH
 		(
-		    wTeamRID,
-		    wGroupID,
-		    wUsrRiD,
-		    wRole,
-		    wLvlAgentCodeIn,
-		    wAgentCodeIn,
-		    wIsFollow,
-		    wKPIDevelopmentRateType,
-			wIncludeCreditRatioTarget,
-			wIsBossSpecial,
-			wIsBossCustomer
-		)
-		SELECT faf.wTeamRID,
-			   faf.wGroupID,
-			   faf.wUsrRiD,
-			   faf.wRole,
-			   faf.wLvlAgentCodeIn,
-			   faf.wAgentCodeIn,
-			   faf.wIsFollow,
-			   faf.wKPIDevelopmentRateType,
-			   faf.wIncludeCreditRatioTarget,
-			   faf.wIsBossSpecial,
-			   faf.wIsBossCustomer
-		FROM dbo.fnGetMDKPI_AgentFollow(@pUsrRid, @sCurYearMth, @pLineGrp, @pRole, @sIsCurrent, '') as faf
-		WHERE faf.wRole = 'MEMBER'
-		;
+			wTeamRID BIGINT '$.wTeamRID',
+			wGroupID NVARCHAR(100) '$.wGroupID',
+			wUsrRiD BIGINT '$.wUsrRiD',
+			wRole VARCHAR(10) '$.wRole',
+			wLvlAgentCodeIn VARCHAR(14) '$.wLvlAgentCodeIn',
+			wAgentCodeIn VARCHAR(14) '$.wAgentCodeIn',
+			wIsFollow VARCHAR(1) '$.wIsFollow', -- 'Y' = Follow Agent    
+			wKPIDevelopmentRateType VARCHAR(10) '$.wKPIDevelopmentRateType',
+			wIncludeCreditRatioTarget VARCHAR(1) '$.wIncludeCreditRatioTarget',
+			wIsBossSpecial VARCHAR(1) '$.wIsBossSpecial',
+			wIsBossCustomer VARCHAR(1) '$.wIsBossCustomer'
+		) AS faf
+	WHERE faf.wRole = 'MEMBER';
 
 		--SELECT '#762',* FROM #sTmpAgentFollow AS staf WHERE staf.wRole = 'MEMBER';
 
@@ -781,6 +810,14 @@ BEGIN
 			FROM cteAgentFollow caf 
 			LEFT JOIN dbo.mAgentBalRollingDay AS mabrd ON mabrd.wAgentCodeIn = caf.wAgentCodeIn
 			GROUP BY caf.wAgentCodeIn
+		), cteAgentMD AS (
+			SELECT caf.wAgentCodeIn, COUNT(amci.RowID) AS wCompCnt, ISNULL(ami.LoyaltyRating, '') AS wLoyaltyRating 
+			FROM cteAgentFollow caf
+			LEFT JOIN SUNERP.dbo.AgentMD AS am ON am.AgentCodeIn = caf.wAgentCodeIn AND am.RecStatus <> 'D'
+			LEFT JOIN sunerp.dbo.AgentMDInfo AS ami ON ami.RefRID = am.RowID
+			LEFT JOIN SUNERP.dbo.AgentMDCompInfo AS amci ON amci.RefRID = am.RowID AND amci.RecStatus = 'A'
+			GROUP BY ISNULL(ami.LoyaltyRating, ''),
+                     caf.wAgentCodeIn
 		)
 		INSERT INTO #sTmpAgentMiss
 		(
@@ -789,7 +826,9 @@ BEGIN
 		    wTeamRID,
 		    wIsNickName,
 		    wIsNationality,
-		    wRollAmtHKD
+		    wRollAmtHKD,
+			wIsMDCompInfo,
+			wIsMDLoyaltyRating
 		)
 		SELECT caf.wAgentCodeIn,
 			   caf.wUsrRiD,
@@ -808,7 +847,9 @@ BEGIN
 					ELSE 'N'
 				END
 			   )                                                               AS wIsNationality,
-				0
+				0,
+				IIF(amd.wCompCnt = 0, 'Y', 'N') AS wIsMDCompInfo,
+				IIF((fgai.wIsCapital = 'Y' OR fgai.wAgentType = 'AGENT') AND amd.wLoyaltyRating = '', 'Y', 'N') AS wIsMDLoyaltyRating
 		FROM cteAgentFollow                                 AS caf
 		INNER JOIN dbo.mAgent                               AS ma
 			ON ma.wAgentCodeIn = caf.wAgentCodeIn
@@ -817,6 +858,8 @@ BEGIN
 			ON mae.wAgentCodeIn = ma.wAgentCodeIn
 		INNER JOIN cteAgentRollDayCount AS ardc
 			ON ardc.wAgentCodeIn = caf.wAgentCodeIn
+		INNER JOIN cteAgentMD           AS amd
+			ON amd.wAgentCodeIn = caf.wAgentCodeIn
 		WHERE (
 				  ISNULL(ma.wNickName, '') = ''
 				  OR
@@ -826,6 +869,25 @@ BEGIN
 					  (
 						  ISNULL(ma.wNationality, '') = 'CHN'
 						  AND ISNULL(mae.wProvinceCode, '') = ''
+					  )
+				  )
+				  OR
+				  (
+					  (
+						  (
+							  fgai.wIsCapital = 'Y'
+							  OR fgai.wAgentType = 'AGENT'
+						  )
+						  AND
+						  (
+							  amd.wCompCnt = 0
+							  OR amd.wLoyaltyRating = ''
+						  )
+					  )
+					  OR
+					  (
+						  fgai.wAgentType = 'GAMBLERS'
+						  AND amd.wCompCnt = 0
 					  )
 				  )
 			  )
@@ -958,12 +1020,60 @@ BEGIN
 
 	SELECT @sHaveHistory = IIF(COUNT(1) > 0, 'Y', 'N') FROM dbo.eMDCommTran AS emct WHERE emct.wYear + emct.wMonth = @pYearMth;
 
-	SET @sHaveHistory = 'N'
+	--SET @sHaveHistory = 'N'
 
 	PRINT @sHaveHistory;
 
+	--RETURN;
 	IF (@sHaveHistory = 'N')
 	BEGIN 
+	-- Perpare Rolling Data
+		BEGIN
+			--SELECT ert.*
+			--INTO #sTmpAllRollTran
+			--FROM #sAgentList AS sal
+			--INNER JOIN dbo.eRollTran AS ert
+			--	ON ert.wAgentCodeIn = sal.wAgentCodeIn
+			--WHERE SUBSTRING(ert.wPeriodCodeIn, 4, 6) <= @pYearMth;
+			CREATE TABLE #sTmpAllRollTranDtl ( [RowID] bigint, [wAgentCodeIn] varchar(14), [wTranNo] varchar(14), [wCurrCode] varchar(3), [wCompNo] int, [wYear] varchar(4), [wMonth] varchar(2), [wYearMth] varchar(6), [wSettleInstantTranNo] varchar(20), [wShift] char(1), [wRolling] decimal(22,4), [wDate] date, [wFxRate] decimal(12,6), [wFxRateChip] decimal(12,6) )
+
+			INSERT INTO #sTmpAllRollTranDtl
+			(
+			    RowID,
+			    wAgentCodeIn,
+			    wTranNo,
+			    wCurrCode,
+			    wCompNo,
+			    wYear,
+			    wMonth,
+			    wYearMth,
+			    wSettleInstantTranNo,
+			    wShift,
+			    wRolling,
+			    wDate,
+			    wFxRate,
+			    wFxRateChip
+			)
+			SELECT ertd.RowID,
+				   ertd.wAgentCodeIn,
+				   ertd.wTranNo,
+				   ertd.wCurrCode,
+				   ertd.wCompNo,
+				   ertd.wYear,
+				   ertd.wMonth,
+				   ertd.wYear + ertd.wMonth AS wYearMth,
+				   ertd.wSettleInstantTranNo,
+				   ertd.wShift,
+				   ertd.wRolling,
+				   ertd.wDate,
+				   ertd.wFxRate,
+				   ertd.wFxRateChip
+			--INTO #sTmpAllRollTranDtl
+			FROM #sAgentList AS sal
+				INNER JOIN dbo.eRollTranDtl AS ertd
+					ON ertd.wAgentCodeIn = sal.wAgentCodeIn
+			WHERE ertd.wYear + ertd.wMonth <= @pYearMth;
+		END
 	-- Calculation Logic
 		INSERT INTO #sTmpMDCommRateTran
 		(
@@ -1011,15 +1121,15 @@ BEGIN
 	            FROM dbo.eRollTran AS ert WITH (NOLOCK)
 	            INNER JOIN #sAgentList AS sal
 	                ON sal.wAgentCodeIn = ert.wAgentCodeIn
-	            INNER JOIN dbo.eRollTranDtl AS ertd WITH (NOLOCK)
-	                ON ertd.wTranNo = ert.wTranNo AND ertd.wShift <> 4
+	            INNER JOIN #sTmpAllRollTranDtl AS ertd WITH (NOLOCK)
+	                ON ertd.wTranNo = ert.wTranNo
 	            INNER JOIN dbo.eRollTranDtlRatio AS ertdr WITH (NOLOCK)
-	                ON ertdr.wReferRID = ertd.RowID
+	                ON ertdr.wReferRID = ertd.RowID AND ertdr.wRollTypeCode <> ''
 	            INNER JOIN dbo.mCompany AS mc
 	                ON mc.wCompNo = ertd.wCompNo
-	            WHERE ertd.wYear + ertd.wMonth = @pYearMth
+	            WHERE /*ertd.wYear + ertd.wMonth*/ ertd.wYearMth = @pYearMth
 	                  --AND ertdr.wRollTypeCode IN ( 'C', 'MI', 'S' )
-	                  AND ISNULL(ertd.wSettleInstantTranNo, '') = ''
+	                  AND ISNULL(ertd.wSettleInstantTranNo, '') = '' AND ertd.wShift <> 4
 					  AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(ert.wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(ert.wProgramCentreRID,0)<>0))  --OP#36774,介面&報表加入Program數Section顯示
 	            GROUP BY IIF(ISNULL(ert.wShowType, '') IN ( '', 'BX', 'E' ), 'A', 'B'),
 	                     IIF(ert.wCustWinLoss >= 0, 'W', 'L'),
@@ -1770,8 +1880,8 @@ BEGIN
 	    	FROM #sTmpIOUTran sti 
 			LEFT JOIN #sTmpMDCommRateTran AS stmcrt ON stmcrt.wUsrRID = sti.wUsrRid
 	    	LEFT JOIN dbo.eMDIOUCommAmt ema ON ema.wRefNo = sti.wRefNo AND ema.wMType = sti.wMType AND ema.wIsCurMthIOU = 'Y'
-	    	LEFT JOIN dbo.eIOUTran ei ON ei.RowID = ema.wRefRID AND ei.wRefNo = ema.wRefNo
-	    	LEFT JOIN dbo.eSpecialIOUTran esi ON esi.RowID = ema.wRefRID AND esi.wRefNo = ema.wRefNo
+	    	LEFT JOIN dbo.eIOUTran ei ON RIGHT(ei.wTranType, 1) = 'O' AND ei.wRefNo = sti.wRefNo
+	    	LEFT JOIN dbo.eSpecialIOUTran esi ON RIGHT(esi.wTranType, 1) = 'O' AND esi.wRefNo = sti.wRefNo
 	    	LEFT JOIN #sCurrRate scr ON sti.wCurrCode = scr.wToCurrCode
 			LEFT JOIN cteUsrTeam cut ON cut.wUsrRiD = sti.wUsrRid
 			LEFT JOIN dbo.mTeam AS mt ON mt.RowId = cut.wTeamRID
@@ -1782,8 +1892,8 @@ BEGIN
 	    	UPDATE sti SET
 	    		sti.wOrgCommAmt = ISNULL(sti2.wOrgCommAmt,0), sti.wAmount = ISNULL(sti2.wAmount,0), sti.wAmountHKD = ISNULL(sti2.wAmountHKD,0), sti.wOpRollAmtHKD = ISNULL(sti2.wOpRollAmtHKD,0)
 	    	FROM #sTmpIOUTran sti 
-	    	LEFT JOIN #sTmpIOUTran sti2 ON sti.wRefNo = sti2.wRefNo AND sti.wMType = sti2.wMType AND sti.wAgentCodeIn = sti2.wAgentCodeIn AND sti.wCurrCode = sti2.wCurrCode AND sti2.wIsCurMthIOU = 'Y'
-	    	WHERE sti.wOrgCommAmt = 0 AND sti.wIsMiss <> 'Y'
+	    	INNER JOIN #sTmpIOUTran sti2 ON sti.wRefNo = sti2.wRefNo AND sti.wMType = sti2.wMType AND sti.wAgentCodeIn = sti2.wAgentCodeIn AND sti.wCurrCode = sti2.wCurrCode AND sti2.wIsCurMthIOU = 'Y'
+	    	WHERE sti.wOrgCommAmt = 0 AND sti.wIsMiss <> 'Y' --AND sti.wAmount = 0
 
 			;WITH cteIOURef AS (
 				SELECT sti.wRefNo, MAX(sti.wLastSettleDate) AS wLastSettleDate, MAX(sti.wAmount) AS wAmount
@@ -1865,7 +1975,7 @@ BEGIN
 	    		SELECT stafl.wAgentCodeIn,
 	    			   MAX(ert.wDate) AS wDate
 	    		FROM #sTmpAgentFollow       AS stafl
-	    		INNER JOIN dbo.eRollTranDtl AS ert WITH (NOLOCK)
+	    		INNER JOIN #sTmpAllRollTranDtl AS ert WITH (NOLOCK)
 	    			ON stafl.wAgentCodeIn = ert.wAgentCodeIn		
 	    		--INNER JOIN dbo.mAgent       AS ma WITH (NOLOCK)
 	    		--	ON ma.wAgentCodeIn = stafl.wLvlAgentCodeIn
@@ -1877,7 +1987,7 @@ BEGIN
 	    		--		   )
 	    		--		   OR ma.wAgentType <> 'GAMBLERS'
 	    		--	   )
-	    		WHERE ert.wYear + ert.wMonth <= @pYearMth
+	    		WHERE /*ert.wYear + ert.wMonth*/ ert.wYearMth <= @pYearMth
 	    		GROUP BY stafl.wAgentCodeIn
 	    	)
 	    	SELECT * INTO #sLastRollDate FROM cteData;
@@ -1890,11 +2000,12 @@ BEGIN
 					   stafl.wKPIDevelopmentRateType,
 					   ert.wCompNo,
 					   ert.wDate,
-					   ert.wYear + ert.wMonth AS wYearMth,
+					   --ert.wYear + ert.wMonth AS wYearMth,
+					   ert.wYearMth AS wYearMth,
 					   'N' AS wIsForeign
 				FROM #sTmpAgentFollow AS stafl
 				INNER JOIN #sLastRollDate AS slrd ON slrd.wAgentCodeIn = stafl.wAgentCodeIn
-				INNER JOIN dbo.eRollTranDtl       AS ert WITH (NOLOCK)
+				INNER JOIN #sTmpAllRollTranDtl       AS ert WITH (NOLOCK)
 					ON slrd.wAgentCodeIn = ert.wAgentCodeIn AND ert.wDate = slrd.wDate
 				--INNER JOIN dbo.mAgent       AS ma
 				--	ON ma.wAgentCodeIn = stafl.wLvlAgentCodeIn
@@ -1908,7 +2019,7 @@ BEGIN
 				--	   )
 				--INNER JOIN dbo.mSettlePeriod AS msp
 				--	ON msp.wPeriodCodeIn = ert.wPeriodCodeIn
-				WHERE ert.wYear + ert.wMonth <= @pYearMth
+				WHERE /*ert.wYear + ert.wMonth*/ert.wYearMth <= @pYearMth
 				UNION
 				SELECT stafl.wUsrRiD                    AS wUsrRiD,
 					   stafl.wLvlAgentCodeIn,
@@ -3000,6 +3111,7 @@ BEGIN
 	END
 	ELSE
 	BEGIN -- Get Existing Record from DB
+		--SELECT 'Existing'
 		CREATE TABLE #sTeamMember
 		(
 			wTeamRID BIGINT,
@@ -3429,6 +3541,9 @@ BEGIN
 		INNER JOIN dbo.mAgentIOU AS mai ON mai.wAgentCodeIn = sal.wAgentCodeIn
 		LEFT JOIN #sCurrRate scr ON mai.wCurrCode = scr.wToCurrCode
 		
+		PRINT '1.1'
+		PRINT dbo.fnUTC8Now();
+
 		;WITH cteIOUTran AS (
 			SELECT stit.wAgentCodeIn, stit.wRefNo, MAX(stit.wLastSettleDate) AS wLastSettleDate, stit.wCurrCode, MAX(stit.wOrgCommAmt) AS wOrgCommAmt, MAX(stit.wIsCurMthSettle) AS wIsCurMthSettle, MAX(stit.wIsCurMthIOU) AS wIsCurMthIOU
 			FROM #sTmpIOUTran AS stit
@@ -3452,6 +3567,9 @@ BEGIN
 		LEFT JOIN dbo.eIOUTran AS eit ON eit.wRefNo = cit.wRefNo AND RIGHT(eit.wTranType, 1) = 'O'
 		LEFT JOIN dbo.eSpecialIOUTran AS esit ON esit.wRefNo = cit.wRefNo AND RIGHT(esit.wTranType, 1) = 'O'
 
+		PRINT '1.2'
+		PRINT dbo.fnUTC8Now();
+
 		;WITH cteUsrTeam AS (
 				SELECT staf.wUsrRiD, MIN(staf.wTeamRID) AS wTeamRID FROM #sTmpAgentFollow AS staf
 				GROUP BY staf.wUsrRiD
@@ -3470,6 +3588,9 @@ BEGIN
 		LEFT JOIN cteUsrTeam cut ON cut.wUsrRiD = stgll.wUsrRiD
 		LEFT JOIN dbo.mTeam AS mt ON mt.RowId = cut.wTeamRID
 		LEFT JOIN #sTmpMCommAdj AS stmca ON stmca.wTeamName = mt.wName;
+
+		PRINT '1.3'
+		PRINT dbo.fnUTC8Now();
 
 		DECLARE @sOutStandingAmtHKD NUMERIC(22,4), @sOutStandingComm NUMERIC(22,4)
 		SELECT @sOutStandingAmtHKD = SUM(saaml.wOutStandingAmtHKD), @sOutStandingComm = SUM(saaml.wOutStandingComm)
@@ -3733,9 +3854,10 @@ BEGIN
 			wDetailRemark, wTeamName, wTeamRid, wSalesUsrRid, wSalesUsrCName, wMissAgentRollHKD
 		)
 		SELECT 'D', 'DataMiss', stam.wUsrRID, stam.wAgentCodeIn, ma.wAgentCode_Display, ma.wCName, ma.wNickName, ma2.wCName, ma2.wNickName, mlu.wTitle,
-			CASE WHEN stam.wIsNickName = 'Y' AND stam.wIsNationality = 'Y' THEN N'暱稱 地區' ELSE 
-				CASE WHEN stam.wIsNickName = 'Y' THEN N'暱稱' ELSE N'地區' END 
-			END
+			--CASE WHEN stam.wIsNickName = 'Y' AND stam.wIsNationality = 'Y' THEN N'暱稱 地區' ELSE 
+			--	CASE WHEN stam.wIsNickName = 'Y' THEN N'暱稱' ELSE N'地區' END 
+			--END
+			TRIM(IIF(stam.wIsNickName = 'Y', N'暱稱 ', '') + IIF(stam.wIsNationality = 'Y', N'地區 ', '') + IIF(stam.wIsMDCompInfo = 'Y', N'業務背景 ', '') + IIF(stam.wIsMDLoyaltyRating = 'Y', N'評級定義 ', ''))
 			,
 			mt.wName, stam.wTeamRID, stam.wUsrRID, mu.wCName, ROUND(stam.wRollAmtHKD/ 10000, 0, 1)
 		FROM #sTmpAgentMiss AS stam 
@@ -3787,6 +3909,9 @@ BEGIN
 		SELECT 'D', 'MRatio', MIN(cis.wStartDate), MAX(cis.wEndDate), SUM(cis.wSettleMarkerAmt) / 10000, SUM(cis.wMarkerAmtHKD -cis.wSettleMarkerAmt) / 10000, SUM(cis.wMarkerAmtHKD) / 10000
 		FROM cteIOUSum cis;
 
+		PRINT '2.1'
+		PRINT dbo.fnUTC8Now()
+
 		;WITH cteIOUSum AS (
 			SELECT eit.wAgentCodeIn,
 			SUM(eit.wAmount * (CASE WHEN eit.wRateType = 'D' THEN (1/scr.wFxRate) ELSE eit.wFxRate END)) AS wMarkerAmtHKD,
@@ -3806,12 +3931,14 @@ BEGIN
 			LEFT JOIN #sCurrRate scr ON eit.wCurrCode = scr.wToCurrCode
 			WHERE eit.wRollSource NOT IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','MTHINT_M','HOLD_STORE','MTHINT')
 			GROUP BY eit.wAgentCodeIn, msp.wYear
-		),
-		cteTotalIOUSum AS (
+		)
+		SELECT * INTO #sIOUSum FROM cteIOUSum;
+
+		;WITH cteTotalIOUSum AS (
 			SELECT cis.wYear,
 				   SUM(cis.wMarkerAmtHKD)    AS wMarkerAmtHKD
 			FROM #sTmpGrpLevelList AS stgll
-			INNER JOIN cteIOUSum AS cis ON cis.wAgentCodeIn = stgll.wAgentCodeIn
+			INNER JOIN #sIOUSum AS cis ON cis.wAgentCodeIn = stgll.wAgentCodeIn
 			GROUP BY cis.wYear
 		)
 		INSERT INTO #sRtn
@@ -3820,29 +3947,37 @@ BEGIN
 		)
 		SELECT 'D', 'IOUSumYear', msp.wYear, ROUND(SUM(saaml.wOutStandingComm), 0, 1), ROUND(SUM(saaml.wOutStandingAmtHKD) / 10000, 0, 1), ROUND(MAX(tis.wMarkerAmtHKD) / 10000, 0, 1)
 		FROM #sAgentAPIMarkerLst AS saaml
-		INNER JOIN dbo.mSettlePeriod AS msp ON saaml.wCheckOutDateTime BETWEEN msp.wStartDateTime AND msp.wEndDateTime AND msp.wCompNo = 95
+		INNER JOIN dbo.mSettlePeriod AS msp ON saaml.wCheckOutDateTime >= msp.wStartDateTime AND saaml.wCheckOutDateTime <= msp.wEndDateTime AND msp.wCompNo = 95
 		LEFT JOIN cteTotalIOUSum AS tis ON tis.wYear = msp.wYear
 		GROUP BY msp.wYear;
 
+		PRINT '2.2'
+		PRINT dbo.fnUTC8Now()
+
 		;WITH cteIOUSum AS (
-			SELECT eit.wAgentCodeIn,
-			SUM(eit.wAmount * (CASE WHEN eit.wRateType = 'D' THEN (1/scr.wFxRate) ELSE eit.wFxRate END)) AS wMarkerAmtHKD
-			FROM #sAgentList AS sal
-			INNER JOIN dbo.eIOUTran AS eit ON sal.wAgentCodeIn = eit.wAgentCodeIn AND RIGHT(eit.wTranType, 1) = 'O'
-			LEFT JOIN dbo.mSettlePeriod AS msp ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) BETWEEN msp.wStartDateTime AND msp.wEndDateTime AND msp.wCompNo = 95
-			LEFT JOIN #sCurrRate scr ON eit.wCurrCode = scr.wToCurrCode
-			WHERE msp.wYear = LEFT(@pYearMth, 4)
-			GROUP BY eit.wAgentCodeIn
-			UNION
-			SELECT eit.wAgentCodeIn,
-			SUM(eit.wAmount * (CASE WHEN eit.wRateType = 'D' THEN (1/scr.wFxRate) ELSE eit.wFxRate END)) AS wMarkerAmtHKD
-			FROM #sAgentList AS sal
-			INNER JOIN dbo.eSpecialIOUTran AS eit ON sal.wAgentCodeIn = eit.wAgentCodeIn AND RIGHT(eit.wTranType, 1) = 'O'
-			LEFT JOIN dbo.mSettlePeriod AS msp ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) BETWEEN msp.wStartDateTime AND msp.wEndDateTime AND msp.wCompNo = 95
-			LEFT JOIN #sCurrRate scr ON eit.wCurrCode = scr.wToCurrCode
-			WHERE eit.wRollSource NOT IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','MTHINT_M','HOLD_STORE','MTHINT')
-			AND msp.wYear = LEFT(@pYearMth, 4)
-			GROUP BY eit.wAgentCodeIn
+			--SELECT eit.wAgentCodeIn,
+			--SUM(eit.wAmount * (CASE WHEN eit.wRateType = 'D' THEN (1/scr.wFxRate) ELSE eit.wFxRate END)) AS wMarkerAmtHKD
+			--FROM #sAgentList AS sal
+			--INNER JOIN dbo.eIOUTran AS eit ON sal.wAgentCodeIn = eit.wAgentCodeIn AND RIGHT(eit.wTranType, 1) = 'O'
+			--LEFT JOIN dbo.mSettlePeriod AS msp ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) BETWEEN msp.wStartDateTime AND msp.wEndDateTime AND msp.wCompNo = 95
+			--LEFT JOIN #sCurrRate scr ON eit.wCurrCode = scr.wToCurrCode
+			--WHERE msp.wYear = LEFT(@pYearMth, 4)
+			--GROUP BY eit.wAgentCodeIn
+			--UNION
+			--SELECT eit.wAgentCodeIn,
+			--SUM(eit.wAmount * (CASE WHEN eit.wRateType = 'D' THEN (1/scr.wFxRate) ELSE eit.wFxRate END)) AS wMarkerAmtHKD
+			--FROM #sAgentList AS sal
+			--INNER JOIN dbo.eSpecialIOUTran AS eit ON sal.wAgentCodeIn = eit.wAgentCodeIn AND RIGHT(eit.wTranType, 1) = 'O'
+			--LEFT JOIN dbo.mSettlePeriod AS msp ON ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) BETWEEN msp.wStartDateTime AND msp.wEndDateTime AND msp.wCompNo = 95
+			--LEFT JOIN #sCurrRate scr ON eit.wCurrCode = scr.wToCurrCode
+			--WHERE eit.wRollSource NOT IN ('CAPITAL','CAPITAL_M','CREDIT','HOLD_COMM','MTHINT_M','HOLD_STORE','MTHINT')
+			--AND msp.wYear = LEFT(@pYearMth, 4)
+			--GROUP BY eit.wAgentCodeIn
+			SELECT sis.wAgentCodeIn,
+                   sis.wMarkerAmtHKD,
+                   sis.wYear 
+			FROM #sIOUSum AS sis
+			WHERE sis.wYear = LEFT(@pYearMth, 4)
 		),
 		cteTotalIOUSum AS (
 			SELECT stgll.wLvlAgentCodeIn,
@@ -3879,6 +4014,10 @@ BEGIN
                  ma.wAgentCode_Display,
                  ma.wCName,
                  ma.wNickName;
+
+		DROP TABLE #sIOUSum;
+		PRINT '2.3'
+		PRINT dbo.fnUTC8Now()
 
 		SELECT tart.wLvlAgentCodeIn,
            SUM(IIF(tart.wCurrCode = 'CNY', tart.wRollCashAmtHKD + tart.wRollIOUAmtHKD, 0))  AS wCNYRollingAmt,
@@ -4027,10 +4166,10 @@ BEGIN
 			wActiveRate
 	    )
 		SELECT cmul.wUsrRiD, mu.wUsrId, mu.wCName,cmul.wUsrRiD, mu.wUsrId, mu.wCName, mt.wName, cmul.wTeamRID, 'MEMBER', erms.wCommRate,
-			IIF(@pOutputType = 'KPIMDCOMMISSIONDTLRPT',stmt.wOrgCashCommAmt,0), IIF(@pOutputType = 'KPIMDCOMMISSIONDTLRPT',stmt.wOrgIOUCommAmt,stmt.wOp_OrgIOUCommAmt),
-			ISNULL(stmrt.wReturnMCommRate,0), IIF(@pOutputType = 'KPIMDCOMMISSIONDTLRPT',stmt.wReturnIOUCommAmt,stmt.wOp_ReturnIOUCommAmt), 
-			stmrtbt.wActiveCommRate, IIF(@pOutputType = 'KPIMDCOMMISSIONDTLRPT',stmt.wFinalCashCommAmt,0), IIF(@pOutputType = 'KPIMDCOMMISSIONDTLRPT',stmt.wFinalIOUCommAmt,stmt.wOp_FinalIOUCommAmt), 
-			IIF(@pOutputType = 'KPIMDCOMMISSIONDTLRPT',ROUND((stmt.wFinalCashCommAmt + stmt.wFinalIOUCommAmt + stmrtbt.wActiveCommAmt) * erms.wCommRate, 4 ,1),ROUND(stmt.wOp_FinalIOUCommAmt * erms.wCommRate, 4 ,1)),
+			IIF(@pOutputType  IN ('KPIMDCOMMISSIONDTLRPT','KPIMDCOMMISSIONSUMMARYRPT'),stmt.wOrgCashCommAmt,0), IIF(@pOutputType  IN ('KPIMDCOMMISSIONDTLRPT','KPIMDCOMMISSIONSUMMARYRPT'),stmt.wOrgIOUCommAmt,stmt.wOp_OrgIOUCommAmt),
+			ISNULL(stmrt.wReturnMCommRate,0), IIF(@pOutputType  IN ('KPIMDCOMMISSIONDTLRPT','KPIMDCOMMISSIONSUMMARYRPT'),stmt.wReturnIOUCommAmt,stmt.wOp_ReturnIOUCommAmt), 
+			stmrtbt.wActiveCommRate, IIF(@pOutputType  IN ('KPIMDCOMMISSIONDTLRPT','KPIMDCOMMISSIONSUMMARYRPT'),stmt.wFinalCashCommAmt,0), IIF(@pOutputType  IN ('KPIMDCOMMISSIONDTLRPT','KPIMDCOMMISSIONSUMMARYRPT'),stmt.wFinalIOUCommAmt,stmt.wOp_FinalIOUCommAmt), 
+			IIF(@pOutputType IN ('KPIMDCOMMISSIONDTLRPT','KPIMDCOMMISSIONSUMMARYRPT'),ROUND((stmt.wFinalCashCommAmt + stmt.wFinalIOUCommAmt + stmrtbt.wActiveCommAmt) * erms.wCommRate, 4 ,1),ROUND(stmt.wOp_FinalIOUCommAmt * erms.wCommRate, 4 ,1)),
 			stmrtbt.wActiveCommAmt, stmrt.wActiveRate
 		FROM cteMemberUsrLst cmul
 		INNER JOIN #sTmpMDCommTran stmt ON stmt.wUsrRID = cmul.wUsrRiD
@@ -4092,9 +4231,24 @@ BEGIN
 	END
 	ELSE IF @pOutputType = 'KPIMDMARKERDTLRPT' OR @pOutputType = 'KPIMDMARKERDTLRPT_OP' BEGIN
 
-		--SELECT * FROM #sTmpIOUTran
+		--SELECT * FROM #sTmpIOUTran WHERE wRefNo = 'FS006875'
 
-		;WITH cteData AS
+		;WITH cteIOURefNo AS (
+			SELECT ci.wRefNo
+			FROM #sTmpIOUTran ci 
+			GROUP BY ci.wRefNo
+		),cteIOUReturnSum AS (
+				SELECT ci.wRefNo, SUM(ISNULL(ei.wAmount,esi.wAmount)) AS wTotSetAmt
+				FROM cteIOURefNo ci
+				LEFT JOIN dbo.eIOUTran ei ON ei.wRefNo = ci.wRefNo AND RIGHT(ei.wTranType, 1) = 'R' AND ei.wCurDateTime <= @sCurMonthEndDateTime
+	    		LEFT JOIN dbo.eSpecialIOUTran esi ON esi.wRefNo = ci.wRefNo AND RIGHT(esi.wTranType, 1) = 'R' AND esi.wCurDateTime <= @sCurMonthEndDateTime
+				GROUP BY ci.wRefNo
+			),cteOrgIOU AS (
+				SELECT ci.wRefNo, MAX(ISNULL(ci.wAmount,0)) - MAX(ISNULL(ei.wTotSetAmt, 0)) AS wOutStandingAmt
+				FROM #sTmpIOUTran ci
+				LEFT JOIN cteIOUReturnSum ei ON ei.wRefNo = ci.wRefNo
+				GROUP BY ci.wRefNo
+			), cteData AS
 			(
 				SELECT stit.wAgentCodeIn,
 					   stit.wUsrRid,
@@ -4113,10 +4267,11 @@ BEGIN
 					   stmcrt.wReturnMCommRate,
 					   stit.wType,
 					   stit.wOpRollAmtHKD,
-					   stit.wIsMiss
+					   stit.wIsMiss,
+					   coi.wOutStandingAmt
 				FROM #sTmpIOUTran AS stit
-				INNER JOIN #sTmpMDCommRateTran AS stmcrt
-					ON stmcrt.wUsrRID = stit.wUsrRid
+				INNER JOIN #sTmpMDCommRateTran AS stmcrt ON stmcrt.wUsrRID = stit.wUsrRid
+				LEFT JOIN cteOrgIOU coi ON coi.wRefNo = stit.wRefNo 
 			),
 			cteTmpResult AS
 			(
@@ -4127,14 +4282,16 @@ BEGIN
 					   msp.wYear + msp.wMonth AS wYearMth,
 					   eit.wRefNo,
 					   CAST(MAX(eit.wAmount * (CASE WHEN eit.wRateType = 'D' THEN (1 / scr.wFxRate) ELSE eit.wFxRate END)) AS NUMERIC(22, 4)) AS wAmountHKD,
-					   CAST(MAX((eit.wAmount - eit.wTotSetAmt) * (CASE WHEN eit.wRateType = 'D' THEN (1 / scr.wFxRate) ELSE eit.wFxRate END)) AS NUMERIC(22, 4)) AS wOutStandingAmtHKD,
+					   --CAST(MAX((eit.wAmount - eit.wTotSetAmt) * (CASE WHEN eit.wRateType = 'D' THEN (1 / scr.wFxRate) ELSE eit.wFxRate END)) AS NUMERIC(22, 4)) AS wOutStandingAmtHKD,
 					   MAX(ISNULL(d.wOrgCommAmt, 0)) AS wOrgCommAmt,
 					   SUM(IIF(d.wIsCurMthIOU = 'N', d.wTotSetAmtHKD, 0)) AS wCurMthSetAmtHKD,
 					   MAX(d.wReturnMCommRate) AS wReturnMCommRate,
 					   MAX(d.wReturnIOUCommAmt) AS wReturnIOUCommAmt,
 					   d.wType,
 					   MAX(d.wOpRollAmtHKD) AS wOpRollAmtHKD,
-					   MAX(d.wIsMiss) AS wIsMiss
+					   MAX(d.wIsMiss) AS wIsMiss,
+					   CAST(MAX(ISNULL(d.wOutStandingAmt,(eit.wAmount - eit.wTotSetAmt)) * (CASE WHEN eit.wRateType = 'D' THEN (1 / scr.wFxRate) ELSE eit.wFxRate END)
+					        						  ) AS NUMERIC(22, 4)) AS wOutStandingAmtHKD
 				FROM cteData AS d
 				INNER JOIN dbo.eIOUTran AS eit
 					ON d.wRefNo = eit.wRefNo
@@ -4160,15 +4317,17 @@ BEGIN
 					   eit.wRefNo,
 					   CAST(MAX(eit.wAmount * (CASE WHEN eit.wRateType = 'D' THEN (1 / scr.wFxRate) ELSE eit.wFxRate END)
 					        						  ) AS NUMERIC(22, 4)) AS wAmountHKD,
-					   CAST(MAX((eit.wAmount - eit.wTotSetAmt) * (CASE WHEN eit.wRateType = 'D' THEN (1 / scr.wFxRate) ELSE eit.wFxRate END)
-					        						  ) AS NUMERIC(22, 4)) AS wOutStandingAmtHKD,
+					   --CAST(MAX((eit.wAmount - eit.wTotSetAmt) * (CASE WHEN eit.wRateType = 'D' THEN (1 / scr.wFxRate) ELSE eit.wFxRate END)
+					   --     						  ) AS NUMERIC(22, 4)) AS wOutStandingAmtHKD,
 					   MAX(ISNULL(d.wOrgCommAmt, 0)) AS wOrgCommAmt,
 					   SUM(IIF(d.wIsCurMthIOU = 'N', d.wTotSetAmtHKD, 0)) AS wCurMthSetAmtHKD,
 					   MAX(d.wReturnMCommRate) AS wReturnMCommRate,
 					   MAX(d.wReturnIOUCommAmt) AS wReturnIOUCommAmt,
 					   d.wType,
 					   MAX(d.wOpRollAmtHKD) AS wOpRollAmtHKD,
-					   MAX(d.wIsMiss) AS wIsMiss
+					   MAX(d.wIsMiss) AS wIsMiss,
+					   CAST(MAX(ISNULL(d.wOutStandingAmt,(eit.wAmount - eit.wTotSetAmt)) * (CASE WHEN eit.wRateType = 'D' THEN (1 / scr.wFxRate) ELSE eit.wFxRate END)
+					        						  ) AS NUMERIC(22, 4)) AS wOutStandingAmtHKD
 				FROM cteData AS d
 				INNER JOIN dbo.eSpecialIOUTran AS eit
 					ON d.wRefNo = eit.wRefNo
@@ -4635,6 +4794,7 @@ BEGIN
 		END CATCH
     END
 
+
 	IF OBJECT_ID('tempdb..#sAgentList') IS NOT NULL
         DROP TABLE #sAgentList;
     IF OBJECT_ID('tempdb..#sTeamRoleCommRate') IS NOT NULL
@@ -4729,9 +4889,27 @@ BEGIN
 		DROP TABLE #sTmpOptCNYRolling;
 	IF OBJECT_ID('tempdb..#sLastRollDate') IS NOT NULL
 		DROP TABLE #sLastRollDate;
+	IF OBJECT_ID('tempdb..#sTmpAllRollTranDtl') IS NOT NULL
+		DROP TABLE #sTmpAllRollTranDtl;
+	IF OBJECT_ID('tempdb..#sTmpAllRollTran') IS NOT NULL
+		DROP TABLE #sTmpAllRollTran;
+	
+	IF OBJECT_ID('tempdb..#tmpAgentListFinal') IS NOT NULL
+		DROP TABLE #tmpAgentListFinal;
+	IF OBJECT_ID('tempdb..#tmpFnAgentList') IS NOT NULL
+		DROP TABLE #tmpFnAgentList;
+	IF OBJECT_ID('tempdb..#tmpFnAllTeamMembers') IS NOT NULL
+		DROP TABLE #tmpFnAllTeamMembers;
+	IF OBJECT_ID('tempdb..#tmpFnAgentFollow') IS NOT NULL
+		DROP TABLE #tmpFnAgentFollow;
+	IF OBJECT_ID('tempdb..#tmpFnTeam') IS NOT NULL
+		DROP TABLE #tmpFnTeam;
+	IF OBJECT_ID('tempdb..#tmpFnAgentLabelIdentity') IS NOT NULL
+		DROP TABLE #tmpFnAgentLabelIdentity;
+	IF OBJECT_ID('tempdb..#tmpfnTeamFilter') IS NOT NULL
+		DROP TABLE #tmpfnTeamFilter;
+
 END
-
-
 
 
 

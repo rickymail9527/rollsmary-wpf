@@ -1782,57 +1782,60 @@ namespace RollsMary.Share {
 
             try {
                 string strConn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + file + "; Extended Properties=\"Excel 12.0;HDR=YES;IMEX=0\"";
-                OleDbConnection conn = new OleDbConnection(strConn);
-                conn.Open();
-                string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
-                OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
+                //OleDbConnection conn = new OleDbConnection(strConn);
+                using (OleDbConnection conn = new OleDbConnection(strConn)) {
 
-                OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
+                    conn.Open();
+                    string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
+                    OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
 
-                Type target = typeof(T);
+                    OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
 
-                var d = from source in target.GetMembers().ToList()
-                        where source.MemberType == MemberTypes.Property
-                        select source;
+                    Type target = typeof(T);
 
-                List<MemberInfo> members = d.Where(memberInfo => d.Select(c => c.Name).ToList().Contains(memberInfo.Name)).ToList();
+                    var d = from source in target.GetMembers().ToList()
+                            where source.MemberType == MemberTypes.Property
+                            select source;
 
-                PropertyInfo propertyInfo;
-                object value;
+                    List<MemberInfo> members = d.Where(memberInfo => d.Select(c => c.Name).ToList().Contains(memberInfo.Name)).ToList();
 
-                var cols = myReader.GetSchemaTable().Rows.OfType<DataRow>().Select(row => row["ColumnName"].ToString()).ToList();
+                    PropertyInfo propertyInfo;
+                    object value;
 
-                while (myReader.Read()) {
-                    var obj = Activator.CreateInstance(target, false);
+                    var cols = myReader.GetSchemaTable().Rows.OfType<DataRow>().Select(row => row["ColumnName"].ToString()).ToList();
 
-                    foreach (var memberInfo in members) {
-                        propertyInfo = typeof(T).GetProperty(memberInfo.Name);
+                    while (myReader.Read()) {
+                        var obj = Activator.CreateInstance(target, false);
 
-                        var attributeArr = propertyInfo.GetCustomAttributes(typeof(DescriptionAttribute), true);
-                        if (attributeArr == null || attributeArr.Length == 0) continue;
+                        foreach (var memberInfo in members) {
+                            propertyInfo = typeof(T).GetProperty(memberInfo.Name);
 
-                        var attribute = attributeArr[0];
-                        var description = (DescriptionAttribute)attribute;
-                        var text = description.Description;
+                            var attributeArr = propertyInfo.GetCustomAttributes(typeof(DescriptionAttribute), true);
+                            if (attributeArr == null || attributeArr.Length == 0) continue;
 
-                        if (string.IsNullOrEmpty(text)) continue;
+                            var attribute = attributeArr[0];
+                            var description = (DescriptionAttribute)attribute;
+                            var text = description.Description;
 
-                        if (!cols.Contains(text)) {
-                            throw new Exception(string.Format("The Column Name \"{0}\" does not match any of the Property's Description", text));
+                            if (string.IsNullOrEmpty(text)) continue;
+
+                            if (!cols.Contains(text)) {
+                                throw new Exception(string.Format("The Column Name \"{0}\" does not match any of the Property's Description", text));
+                            }
+
+                            if (DBNull.Value == myReader[text] || myReader[text] == null) {
+                                propertyInfo.SetValue(obj, null, null);
+                            } else {
+                                value = Convert.ChangeType(myReader[text], propertyInfo.PropertyType);
+                                propertyInfo.SetValue(obj, value, null);
+                            }
                         }
 
-                        if (DBNull.Value == myReader[text] || myReader[text] == null) {
-                            propertyInfo.SetValue(obj, null, null);
-                        } else {
-                            value = Convert.ChangeType(myReader[text], propertyInfo.PropertyType);
-                            propertyInfo.SetValue(obj, value, null);
-                        }
+                        _rtnLst.Add((T)obj);
                     }
 
-                    _rtnLst.Add((T)obj);
+                    conn.Close();
                 }
-
-                conn.Close();
             } catch (Exception) {
                 throw;
             }

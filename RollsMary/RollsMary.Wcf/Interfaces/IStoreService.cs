@@ -270,6 +270,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListInfoByMatchKeyV2")]
         GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentDailyCashOut")]
+        GetAgentDailyCashOutRp GetAgentDailyCashOut(GetAgentDailyCashOutRt pRt);
+
         #region "SUNERP"
 
         [OperationInspectorBehavior]

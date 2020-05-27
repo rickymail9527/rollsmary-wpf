@@ -666,6 +666,20 @@ namespace RollsMary.Store.Service {
             }
             return _rtn;
         }
+
+
+        public GetAgentDailyCashOutRp GetAgentDailyCashOut(GetAgentDailyCashOutRt pRt) {
+            GetAgentDailyCashOutRp _rtn = new GetAgentDailyCashOutRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentDailyCashOut(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region "SUNERP"
         public async Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt) {
             using (var _client = CreateClient()) {

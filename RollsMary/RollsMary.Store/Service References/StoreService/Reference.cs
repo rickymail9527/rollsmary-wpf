@@ -38,6 +38,7 @@ namespace RollsMary.Store.StoreService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.CheckAgentIsCreateQualifiedRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.GetBPlayTranDtl_StoreRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.GetBlackListInfoByMatchKeyV2Rt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.GetAgentDailyCashOutRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.GetAgentProfileHoldChipTranListRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.GetTelebetPropsChipTranListByRowIDRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.GetChipTranRt))]
@@ -1776,6 +1777,45 @@ namespace RollsMary.Store.StoreService {
                 if ((this.pCompNoField.Equals(value) != true)) {
                     this.pCompNoField = value;
                     this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentDailyCashOutRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Store")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentDailyCashOutRt : RollsMary.Store.StoreService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal pCashOutField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal pCashOut {
+            get {
+                return this.pCashOutField;
+            }
+            set {
+                if ((this.pCashOutField.Equals(value) != true)) {
+                    this.pCashOutField = value;
+                    this.RaisePropertyChanged("pCashOut");
                 }
             }
         }
@@ -31177,6 +31217,119 @@ namespace RollsMary.Store.StoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentDailyCashOutRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Store")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentDailyCashOutRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Store.StoreService.GetAgentDailyCashOutResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Store.StoreService.GetAgentDailyCashOutResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentDailyCashOutResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.StoreContext")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentDailyCashOutResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Column1Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wDailyLimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wInAmountHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wOutAmountHKDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Column1 {
+            get {
+                return this.Column1Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Column1Field, value) != true)) {
+                    this.Column1Field = value;
+                    this.RaisePropertyChanged("Column1");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wDailyLimit {
+            get {
+                return this.wDailyLimitField;
+            }
+            set {
+                if ((this.wDailyLimitField.Equals(value) != true)) {
+                    this.wDailyLimitField = value;
+                    this.RaisePropertyChanged("wDailyLimit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wInAmountHKD {
+            get {
+                return this.wInAmountHKDField;
+            }
+            set {
+                if ((this.wInAmountHKDField.Equals(value) != true)) {
+                    this.wInAmountHKDField = value;
+                    this.RaisePropertyChanged("wInAmountHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wOutAmountHKD {
+            get {
+                return this.wOutAmountHKDField;
+            }
+            set {
+                if ((this.wOutAmountHKDField.Equals(value) != true)) {
+                    this.wOutAmountHKDField = value;
+                    this.RaisePropertyChanged("wOutAmountHKD");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentOverdueMarkerSummaryByAgentCodeInRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Store")]
     [System.SerializableAttribute()]
     public partial class GetAgentOverdueMarkerSummaryByAgentCodeInRp : RollsMary.Base.BaseService.BaseListRp {
@@ -32600,6 +32753,12 @@ namespace RollsMary.Store.StoreService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/GetBlackListInfoByMatchKeyV2", ReplyAction="http://tempuri.org/IStoreService/GetBlackListInfoByMatchKeyV2Response")]
         System.Threading.Tasks.Task<RollsMary.Store.StoreService.GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2Async(RollsMary.Store.StoreService.GetBlackListInfoByMatchKeyV2Rt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/GetAgentDailyCashOut", ReplyAction="http://tempuri.org/IStoreService/GetAgentDailyCashOutResponse")]
+        RollsMary.Store.StoreService.GetAgentDailyCashOutRp GetAgentDailyCashOut(RollsMary.Store.StoreService.GetAgentDailyCashOutRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/GetAgentDailyCashOut", ReplyAction="http://tempuri.org/IStoreService/GetAgentDailyCashOutResponse")]
+        System.Threading.Tasks.Task<RollsMary.Store.StoreService.GetAgentDailyCashOutRp> GetAgentDailyCashOutAsync(RollsMary.Store.StoreService.GetAgentDailyCashOutRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/SendOpTeleBetMonitoringSMS", ReplyAction="http://tempuri.org/IStoreService/SendOpTeleBetMonitoringSMSResponse")]
         RollsMary.Store.StoreService.SendOpTeleBetMonitoringSMSRp SendOpTeleBetMonitoringSMS(RollsMary.Store.StoreService.SendOpTeleBetMonitoringSMSRt pRt);
         
@@ -33080,6 +33239,14 @@ namespace RollsMary.Store.StoreService {
         
         public System.Threading.Tasks.Task<RollsMary.Store.StoreService.GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2Async(RollsMary.Store.StoreService.GetBlackListInfoByMatchKeyV2Rt pRt) {
             return base.Channel.GetBlackListInfoByMatchKeyV2Async(pRt);
+        }
+        
+        public RollsMary.Store.StoreService.GetAgentDailyCashOutRp GetAgentDailyCashOut(RollsMary.Store.StoreService.GetAgentDailyCashOutRt pRt) {
+            return base.Channel.GetAgentDailyCashOut(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Store.StoreService.GetAgentDailyCashOutRp> GetAgentDailyCashOutAsync(RollsMary.Store.StoreService.GetAgentDailyCashOutRt pRt) {
+            return base.Channel.GetAgentDailyCashOutAsync(pRt);
         }
         
         public RollsMary.Store.StoreService.SendOpTeleBetMonitoringSMSRp SendOpTeleBetMonitoringSMS(RollsMary.Store.StoreService.SendOpTeleBetMonitoringSMSRt pRt) {

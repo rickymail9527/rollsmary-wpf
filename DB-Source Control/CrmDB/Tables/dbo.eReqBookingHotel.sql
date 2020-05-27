@@ -18,7 +18,7 @@ CREATE TABLE [dbo].[eReqBookingHotel]
 [wCrtDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eReqBookingHotel] ADD CONSTRAINT [PK__eReqBook__FFEE7451AAABD6F6] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eReqBookingHotel] ADD CONSTRAINT [PK__eReqBook__FFEE7451AAABD6F6] PRIMARY KEY CLUSTERED  ([RowID])
 GO

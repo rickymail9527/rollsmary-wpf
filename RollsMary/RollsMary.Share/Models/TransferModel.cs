@@ -162,6 +162,11 @@ namespace RollsMary.Share.Models {
         private char _wCRMSkipIVR = 'N';
         public char wCRMSkipIVR { get { return _wCRMSkipIVR; } set { _wCRMSkipIVR = value; } }
 
+        /// <summary>
+        /// Skip AUTH with CRM Call
+        /// </summary>
+        private char _wCRMSkipAuth = 'N';
+        public char wCRMSkipAuth { get { return _wCRMSkipAuth; } set { _wCRMSkipAuth = value; } }
 
         /// <summary>
         /// RollingCentre AgentCodeIn
@@ -217,6 +222,12 @@ namespace RollsMary.Share.Models {
         /// </summary>
         public char wIsRecalStoreType { get { return _wIsRecalStoreType; } set { _wIsRecalStoreType = value; } }
 
+
+        private char _wIsFreeHandlingFee = 'N';
+        /// <summary>
+        /// 存款手續費
+        /// </summary>
+        public char wIsFreeHandlingFee { get { return _wIsFreeHandlingFee; } set { _wIsFreeHandlingFee = value; } }
 
 
         /// <summary>

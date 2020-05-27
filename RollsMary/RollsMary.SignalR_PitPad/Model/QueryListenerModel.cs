@@ -317,8 +317,13 @@ namespace RollsMary.SignalR_PitPad.Model {
                                             {
                                                 _context.Clients.Group(item.CageCodeIn).pushPitNotification(item);
                                             }
-                                        }
-                                        else {
+                                        } 
+                                        else if (__queryName == QueryName.PitTranRequest_Api.ToString()) {
+                                            List<NotificationPushModel> _modelList = _tbl.DataTableToList<NotificationPushModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CageCodeIn).pushPitNotification(item);
+                                            }
+                                        } else {
                                             //_context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         }
                                     }

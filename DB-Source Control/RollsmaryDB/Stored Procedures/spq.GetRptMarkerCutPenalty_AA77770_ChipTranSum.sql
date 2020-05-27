@@ -166,7 +166,7 @@ BEGIN
 		GROUP BY mab.wAgentCodeIn
 		HAVING SUM(mab.wCapitalAmt + mab.wForeignCapitalAmt) > 0
 	),cteShareAgentLevel AS(
-		SELECT staa.wAgentCodeIn,MIN(mal.wAgentLevel + 1) AS wAgentLevel --股東組的下一層
+		SELECT staa.wAgentCodeIn,MIN(mal.wAgentLevel + 1) AS wAgentLevel --股東組的下一層(看最頂的股東組，User特別要求，說： 因為2線股東睇一次線的CASE 比較多)
 		FROM #sTempAgentAmt staa
 		INNER JOIN dbo.mAgentLevel mal ON mal.wAgentCodeIn = staa.wAgentCodeIn
 		WHERE (mal.wEffectYearMth <= @sYearMth AND (mal.wExpireYearMth = '' OR mal.wExpireYearMth >= @sYearMth)) AND
@@ -197,4 +197,5 @@ BEGIN
 	SELECT *
 	FROM @sRtnResult
 END
+
 GO

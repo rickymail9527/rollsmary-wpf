@@ -55,9 +55,9 @@ AS
 							@pUseArch =  @sUseArcheSettleTran_TryRun OUTPUT;
 
 		;WITH cteAllSettleTran AS (
-			SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo, wStatus FROM RollsMary.dbo.eSettleTran AS est WHERE est.wAgentCodeIn = @sAgentCodeIn
+			SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo, wStatus, wSettleLineGrp FROM RollsMary.dbo.eSettleTran AS est WHERE est.wAgentCodeIn = @sAgentCodeIn
 			UNION ALL
-			SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo, wStatus FROM RollsMary.arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y' AND vst.wAgentCodeIn = @sAgentCodeIn 
+			SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo, wStatus, wSettleLineGrp FROM RollsMary.arch.vwSettleTran AS vst WHERE @sUseArcheSettleTran = 'Y' AND vst.wAgentCodeIn = @sAgentCodeIn 
 		), cteAllSettleTranDtlSum_TryRun AS (
 			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wTranType, wSettleTranNo FROM RollsMary.dbo.eSettleTranDtlSum_TryRun AS estds WITH (nolock) WHERE estds.wAgentCodeIn = @sAgentCodeIn
 			UNION ALL
@@ -69,14 +69,24 @@ AS
 			SELECT RowID, wSettleCurrCode, wComm, wAgentCodeIn, wTranType, wSettleTranNo FROM RollsMary.arch.vwSettleTranDtlSum AS vstds WITH (nolock) WHERE @sUseArcheSettleTran = 'Y' AND vstds.wAgentCodeIn = @sAgentCodeIn
 		),
 		cteAllSettleTran_TryRun AS (
-		     SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo, wStatus FROM RollsMary.dbo.eSettleTran_TryRun AS esttr WHERE esttr.wAgentCodeIn = @sAgentCodeIn
+		     SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo, wStatus, wSettleLineGrp FROM RollsMary.dbo.eSettleTran_TryRun AS esttr WHERE esttr.wAgentCodeIn = @sAgentCodeIn
 		     UNION ALL
-		     SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo, wStatus FROM RollsMary.arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArcheSettleTran_TryRun = 'Y' AND vsttr.wAgentCodeIn = @sAgentCodeIn
+		     SELECT wYearMth, wSettleTranNo, wAgentCodeIn, wCompNo, wStatus, wSettleLineGrp FROM RollsMary.arch.vwSettleTran_TryRun AS vsttr WHERE @sUseArcheSettleTran_TryRun = 'Y' AND vsttr.wAgentCodeIn = @sAgentCodeIn
 	     ),
 		cteComm AS (
+
+		-- 如果月結左, 要display係會抄去TryRun table, get copied records from _TryRun tables
 		SELECT 
-			ml.wTitle AS wCompCName,wYearMth,wSettleCurrCode AS wCurrCode,SUM(wComm) AS wComm 
-			, sdt.wStatus, CASE WHEN sdt.wStatus = 'O' THEN N'未出'  WHEN sdt.wStatus = 'C' THEN N'已出' ELSE N'' END AS StatusTitle
+			ml.wTitle AS wCompCName,
+			sdt.wYearMth,
+			wSettleCurrCode AS wCurrCode,
+			SUM(wComm) AS wComm, 
+			sdt.wStatus, 
+				CASE WHEN sdt.wStatus = 'O' 
+					THEN N'未出'  
+					WHEN sdt.wStatus = 'C' 
+						THEN N'已出' ELSE N'' END 
+			AS StatusTitle
 		FROM 
 			cteAllSettleTranDtlSum_TryRun sds
 		INNER JOIN 
@@ -85,16 +95,59 @@ AS
 			RollsMary.dbo.mCompany mc ON mc.wCompNo = sdt.wCompNo
 		INNER JOIN 
 			RollsMary.dbo.mLookUp ml ON mc.wLocation = ml.wCode AND ml.wType = 'Country'
+		LEFT JOIN
+			cteAllSettleTran cst ON cst.wSettleTranNo = sdt.wSettleTranNo AND cst.wAgentCodeIn = sdt.wAgentCodeIn
 		WHERE 
 			wTranType = 'H_Paid'
-			AND sdt.wStatus <> 'X' --X --> 已取消
+		AND	
+			sdt.wStatus <> 'X' --X --> 已取消
 		AND 
-			wYearMth =  @sYearMth
+			sdt.wYearMth =  @sYearMth
+		AND 
+			cst.wSettleTranNo IS NOT NULL
 		GROUP BY 
-			ml.wTitle,wSettleCurrCode,wYearMth
+			ml.wTitle,wSettleCurrCode,sdt.wYearMth
 			, sdt.wStatus
 		HAVING(SUM(wComm) != 0)
 
+		UNION ALL
+		-----------------------------------------
+		-- 月結期間計算中的佣金, 狀態: <預視>
+		-- added on 06/02/2020
+		SELECT 
+			ml.wTitle AS wCompCName,
+			sdt.wYearMth,
+			wSettleCurrCode AS wCurrCode,
+			SUM(wComm) AS wComm, 
+			sdt.wStatus, 
+			N'預視' AS StatusTitle
+		FROM 
+			cteAllSettleTranDtlSum_TryRun sds
+		INNER JOIN 
+			cteAllSettleTran_TryRun sdt ON sds.wSettleTranNo = sdt.wSettleTranNo  AND sdt.wAgentCodeIn = sds.wAgentCodeIn
+		INNER JOIN 
+			RollsMary.dbo.mCompany mc ON mc.wCompNo = sdt.wCompNo
+		INNER JOIN 
+			RollsMary.dbo.mLookUp ml ON mc.wLocation = ml.wCode AND ml.wType = 'Country'
+		LEFT JOIN
+			cteAllSettleTran cst ON cst.wSettleTranNo = sdt.wSettleTranNo AND cst.wAgentCodeIn = sdt.wAgentCodeIn
+		WHERE 
+			wTranType = 'H_Paid'
+		AND 
+			sdt.wStatus <> 'X' --X --> 已取消
+			
+		AND 
+			sdt.wYearMth =  @sYearMth
+		AND 
+			cst.wSettleTranNo IS NULL -- TryRun 有但eSettleTran 未有的 RECORDS
+		AND
+			sdt.wSettleLineGrp  = ''
+		GROUP BY 
+			ml.wTitle,wSettleCurrCode,sdt.wYearMth
+			, sdt.wStatus
+		HAVING(SUM(wComm) != 0)
+
+		-----------------------------------------
 		UNION ALL
 
 		SELECT

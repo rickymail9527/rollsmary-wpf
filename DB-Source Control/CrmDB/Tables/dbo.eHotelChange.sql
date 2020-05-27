@@ -29,12 +29,12 @@ CREATE TABLE [dbo].[eHotelChange]
 [wAmountChange] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eHotelChange_wAmountChange] DEFAULT ((0)),
 [wBookingRid] [bigint] NOT NULL CONSTRAINT [DF_eHotelChange_wBookingRid] DEFAULT ((0)),
 [wCostChange] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eHotelCha__wCost__2F132DD7] DEFAULT ((0)),
-[wTotalAmount] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eHotelCha__wTota__6F8C0EF1] DEFAULT ((0)),
-[wTotalCost] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eHotelCha__wTota__7080332A] DEFAULT ((0)),
+[wTotalAmount] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[wTotalCost] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
 [wDateChange] [nvarchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eHotelChange] ADD CONSTRAINT [PK_eHotelChange] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eHotelChange] ADD CONSTRAINT [PK_eHotelChange] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eHotelChange_01] ON [dbo].[eHotelChange] ([wRoomBookingRid], [wAction]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eHotelChange_01] ON [dbo].[eHotelChange] ([wRoomBookingRid], [wAction])
 GO

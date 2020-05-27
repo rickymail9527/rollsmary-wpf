@@ -11,7 +11,7 @@ CREATE TABLE [dbo].[mDepartmentTeam]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mDepartmentTeam] ADD CONSTRAINT [PK_mDepartmentTeam] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mDepartmentTeam] ADD CONSTRAINT [PK_mDepartmentTeam] PRIMARY KEY CLUSTERED  ([RowID])
 GO

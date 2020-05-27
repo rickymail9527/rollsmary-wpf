@@ -21,7 +21,7 @@ CREATE TABLE [dbo].[TelebetGameHist]
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL,
 [SwitchZoneCount] [int] NOT NULL CONSTRAINT [DF_TelebetGameHist_SwitchZoneCount] DEFAULT ((1))
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -95,9 +95,9 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetGameHist] ADD CONSTRAINT [PK_TelebetTranGameHist] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetGameHist] ADD CONSTRAINT [PK_TelebetTranGameHist] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_TelebetGameHist01] ON [dbo].[TelebetGameHist] ([CageCodeIn], [TranDateTime]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_TelebetGameHist01] ON [dbo].[TelebetGameHist] ([CageCodeIn], [TranDateTime])
 GO
-CREATE UNIQUE NONCLUSTERED INDEX [UI_TelebetGameHist01] ON [dbo].[TelebetGameHist] ([RecStatus], [ImportRID]) ON [OLTP_DFG]
+CREATE UNIQUE NONCLUSTERED INDEX [UI_TelebetGameHist01] ON [dbo].[TelebetGameHist] ([RecStatus], [ImportRID])
 GO

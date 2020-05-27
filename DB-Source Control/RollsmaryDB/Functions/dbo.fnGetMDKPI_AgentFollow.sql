@@ -43,7 +43,6 @@ AS
 --        @pTeamList VARCHAR(1000) = ''; --Filter Team
 
 BEGIN
-
     --DECLARE @sAgentList TABLE
     --(
     --    wTeamRID                BIGINT,
@@ -583,17 +582,5 @@ BEGIN
 
     RETURN;
 END;
-
-
-
-
-
-
-
-
-
-
-
-
 
 GO

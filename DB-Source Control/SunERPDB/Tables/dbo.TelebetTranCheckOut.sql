@@ -8,7 +8,7 @@ CREATE TABLE [dbo].[TelebetTranCheckOut]
 [WithdrawalCapital] [numeric] (18, 4) NOT NULL,
 [WithdrawalWin] [numeric] (18, 4) NOT NULL,
 [Tips] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetTranCheckOut_Tips] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -92,5 +92,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetTranCheckOut] ADD CONSTRAINT [PK_TelebetTranCheckOut] PRIMARY KEY CLUSTERED  ([CompNo], [CageCodeIn], [AdmissionID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetTranCheckOut] ADD CONSTRAINT [PK_TelebetTranCheckOut] PRIMARY KEY CLUSTERED  ([CompNo], [CageCodeIn], [AdmissionID])
 GO

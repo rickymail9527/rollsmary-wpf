@@ -278,3 +278,4 @@ BEGIN
 		DROP TABLE #sAccountTypeKeepList;
 END
 
+GO

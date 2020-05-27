@@ -13,6 +13,7 @@
         public const string POPUPCENTROIDPERSONCHECK = "POPUPCENTROIDPERSONCHECK";
         public const string POPUPADDRESS = "POPUPADDRESS";
         public const string POPUPNAMECARD = "POPUPNAMECARD";
+        public const string POPUPAGENTACCOUNTTYPECONFIRMPREVIEW = "POPUPAGENTACCOUNTTYPECONFIRMPREVIEW";
 
         public const string IVR = "IVR";
         public const string IVRACTIONVERIFYREQUEST = "IVRACTIONVERIFYREQUEST";
@@ -57,6 +58,7 @@
         public const string POPUPIOUREJECT = "POPUPIOUREJECT";
         public const string POPUPMODIFYBENEFITS = "POPUPMODIFYBENEFITS";
         public const string AGENTLOGCHANGEDTL = "AGENTLOGCHANGEDTL";
+        public const string POPUPAGENTACCTYPEIMPORTPREVIEW = "POPUPAGENTACCTYPEIMPORTPREVIEW";
 
         //Place
         public const string PLACE = "PLACE";
@@ -102,6 +104,7 @@
         public const string GROUPMARKERSET = "GROUPMARKERSET";
         public const string BLACKLISTLST = "BLACKLISTLST";
         public const string BLACKLISTDTL = "BLACKLISTDTL";
+        public const string BLACKLISTIMPORTDTL = "BLACKLISTIMPORTDTL";
         //public const string AGENTROVEDTL = "AGENTROVEDTL";
         //public const string AGENTROVELST = "AGENTROVELST";
         //public const string AGENTROVETRANLST = "AGENTROVETRANLST";
@@ -291,7 +294,8 @@
         public const string INACTIVEAGENTDTL = "INACTIVEAGENTWHITELISTDTL";
         public const string EDITABLELOOKUPITEM = "EDITABLELOOKUPITEM";
 
-
+        public const string SUNERP_PREFERENCESETTING = "SUNERP_PREFERENCESETTING";        
+        public const string SUNERP_PREFERENCECHANGELOG = "SUNERP_PREFERENCECHANGELOG";
         //User Control
         public const string USRDTL = "USRDTL";
 
@@ -1080,6 +1084,7 @@
         public const string UCMDCHARTDINING = "UCMDCHARTDINING";
         public const string UCMDCHARTRETURNMCOMM = "UCMDCHARTRETURNMCOMM";
         public const string UCMDCHARTAPPOINTDINNER = "UCMDCHARTAPPOINTDINNER";
+        public const string SUNERP_MDAGENTTYPEAPPROVE = "SUNERP_MDAGENTTYPEAPPROVE";
 
         //客戶組別分析
         public const string TEAMANALYSIS = "TEAMANALYSIS";
@@ -1139,6 +1144,7 @@
         public const string MDPERIODFOLLOW = "MDPERIODFOLLOW";
         public const string POPUPMDAGENTCOMPINFO = "POPUPMDAGENTCOMPINFO";
         public const string POPUPMDAGENTOTHERINFO = "POPUPMDAGENTOTHERINFO";
+        public const string SUNERP_PREFERENCEPROFILE = "SUNERP_PREFERENCEPROFILE";
 
 
         //VIP

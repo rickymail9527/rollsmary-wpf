@@ -103,7 +103,7 @@ SET NOCOUNT ON
 		appliedBy.wUsrId AS AppliedByUsrID,
 		appliedBy.wCName AS AppliedByName,
 		AppliedDt,
-		NoticeGrp
+		cp.NoticeGrp
 	FROM
 		[dbo].[CreditApplication] cp
 	INNER JOIN

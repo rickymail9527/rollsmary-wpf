@@ -132,7 +132,7 @@ namespace RollsMary.Data.Infos.Report {
                     }
                 }
                 foreach (GetRptCustWinLossResult _r in _lstMain) {
-                    _r.rStatus = _r.rStatus == null ? "" : (_r.rStatus.Equals("C")) ? langDict["txtStatus_C"] : langDict["txtStatus_O"];
+                    _r.rStatus = _r.rStatus == null ? "" : (_r.rStatus.Equals("T")) ? langDict["txtStatus_C"] : langDict["txtStatus_O"];
                 }
 
                 __excel = ExcelFile.Load(_templatePath);

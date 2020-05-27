@@ -1281,6 +1281,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool ConfirmTransfer() {
+            Gen_Remark();
+
             if (CashTransferResultData != null)
                 wRemark = CashTransferResultData.wRemark;
             TransferCentreModel pTCM = new TransferCentreModel();

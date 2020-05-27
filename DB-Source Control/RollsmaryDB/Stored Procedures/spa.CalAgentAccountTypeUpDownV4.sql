@@ -3281,3 +3281,5 @@ BEGIN
 
 END
 GO
+GRANT EXECUTE ON  [spa].[CalAgentAccountTypeUpDownV4] TO [ITUserSU]
+GO

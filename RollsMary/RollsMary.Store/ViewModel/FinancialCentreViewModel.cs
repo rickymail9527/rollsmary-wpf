@@ -19,6 +19,7 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 
@@ -124,7 +125,7 @@ namespace RollsMary.Store.ViewModel {
         private bool __isCheckAgentIsCreateQualified = false;//2018-09-04 OP#20576,會計開戶條件,判斷需不需要再check多一次
         private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
         private string _CheckedCustomer = "";//當前已check黑名單客戶
-
+        private bool _wCRMSkipAuth = false;
 
         //用於記錄Hit中的黑名單
         private List<BlackListMatchModel> __blackListMatchList = new List<BlackListMatchModel>();
@@ -146,6 +147,14 @@ namespace RollsMary.Store.ViewModel {
             }
             GenTransferGuid();
             if (ParamIn != null && ParamIn is FinancialCentreModel) {
+
+                //CRM Capital Hold
+                _wCRMSkipAuth = ((FinancialCentreModel)ParamIn).wCRMSkipAuth;
+                if (((FinancialCentreModel)ParamIn).wIsShowDollar) {
+                    UcAmountVM.IsShowDollar = true;
+                }                
+
+
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
 
                     UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
@@ -634,6 +643,16 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        private ICommand __OnPopupCapital_FreezeSourceCommand;
+        public ICommand OnPopupCapital_FreezeSourceCommand {
+             get {
+                if (__OnPopupCapital_FreezeSourceCommand == null) {
+                    __OnPopupCapital_FreezeSourceCommand = new RelayCommand<object>((param) => OnPopCapital_FreezeSource(param));
+                }
+                return __OnPopupCapital_FreezeSourceCommand;
+            }
+        }
+
         #endregion
 
         #region UserControl
@@ -981,7 +1000,7 @@ namespace RollsMary.Store.ViewModel {
         public UcAmountViewModel UcAmountVM {
             get {
                 if (__UcAmountVM == null) {
-                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true, IsCNameWithCurrCode = true };
+                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true, IsCNameWithCurrCode = true};
                     __UcAmountVM.PropertyChanged += __UcAmountVM_PropertyChanged;
                 }
                 return __UcAmountVM;
@@ -2160,6 +2179,13 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+        private bool __IsFreeHandlingFee = false;
+        public bool IsFreeHandlingFee {
+            get { return __IsFreeHandlingFee; }
+            set {
+                Set(() => IsFreeHandlingFee, ref __IsFreeHandlingFee, value);
+            }
+        }
 
 
 
@@ -3211,6 +3237,25 @@ namespace RollsMary.Store.ViewModel {
 
         private void Save(bool isPrint = false) {
             if (!__SaveImage) {
+
+                //Check CashOut
+                if (FinancialActionType == "CASH") {
+                    StoreRepository _repository = new StoreRepository();
+                    GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn, pCashOut = UcAmountVM.wAmountHKD });
+
+                    if ((_rtn.wRecordCount?? 0) > 0) {
+                        if (_rtn.wLst.FirstOrDefault().wDailyLimit > 0) {
+                            if (!CreatePopup(typeof(View.Popup.PopupMessageConfirmCashOutView), "", new MessageModel() { dialogType = DialogType.Warning
+                                , pMessage = string.Concat(Lang.txtWarningCashOutOverDailyLimit,"\r\n",
+                                string.Format(Lang.txtWarningCashOutOverDailyLimitDtl
+                                , (_rtn.wLst.FirstOrDefault().wOutAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)
+                                , (_rtn.wLst.FirstOrDefault().wInAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT))) })) {
+                                return;
+                            }                            
+                        }
+                    }
+                }
+
                 TransferCentreModel pTCM = new Base.Model.TransferCentreModel();
                 pTCM.pGUID = TransferGuid;
 
@@ -3232,6 +3277,7 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wProgramCentreRID = wProgramCentreRID;
                 pTM.wRequestRID = wRequestRID;
                 pTM.wRequestSkipIVR = RequestDtl != null ? RequestDtl.HaveIVR : 'N';
+                pTM.wCRMSkipAuth = _wCRMSkipAuth ? 'Y':'N'; // CRM 凍結SKIP 二次 OP#36973
                 //是否中了黑名單
                 pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName);
                 pTM.RollingDtl = RollingDtl;
@@ -3241,6 +3287,10 @@ namespace RollsMary.Store.ViewModel {
                 }
                 if (FinancialServiceType == "TRANSFER") {
                     pTM.wIsRecalStoreType = 'Y';
+                }
+
+                if (IsShowUCAmtDepositType) {
+                    pTM.wIsFreeHandlingFee = IsFreeHandlingFee ? 'Y' : 'N';
                 }
 
                 TransferModelExtend TCME = new TransferModelExtend();
@@ -6761,6 +6811,7 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
+
         //--------------------------------------------------------------------------------------------------------------------------------------------
         private void Reset_ChipIIOU() {
             wIOURefNo = null;
@@ -7393,6 +7444,12 @@ namespace RollsMary.Store.ViewModel {
 
 
             return false;
+        }
+        
+
+
+        public async void OnPopCapital_FreezeSource(object record) {
+            CreatePopCapital_FreezeSource(((GetIOUOutstandingByAgentResult)record).wIOURid, ((GetIOUOutstandingByAgentResult)record).wRefNo);
         }
         #endregion
 

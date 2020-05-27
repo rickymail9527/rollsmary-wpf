@@ -17,11 +17,11 @@ CREATE TABLE [dbo].[eUpdateFerryAndHeliCost]
 [wUpdBy] [bigint] NOT NULL,
 [wCurrCode] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wPrice] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eUpdateFerryAndHeliCost_wPrice] DEFAULT ((0)),
-[wRebatePrice] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eUpdateFe__wReba__0C484930] DEFAULT ((0)),
+[wRebatePrice] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
 [wCalculateCostWay] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUpdateFe__wCalc__30709B0D] DEFAULT ('')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eUpdateFerryAndHeliCost] ADD CONSTRAINT [PK_eUpdateFerryAndHeliCost] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eUpdateFerryAndHeliCost] ADD CONSTRAINT [PK_eUpdateFerryAndHeliCost] PRIMARY KEY CLUSTERED  ([RowID])
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'LookUp Table, (refer to FERRY_CLASS)   Helicopter has no wClassCd', 'SCHEMA', N'dbo', 'TABLE', N'eUpdateFerryAndHeliCost', 'COLUMN', N'wClassCd'
 GO

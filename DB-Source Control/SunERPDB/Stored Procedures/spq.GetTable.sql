@@ -18,7 +18,6 @@ CREATE PROCEDURE [spq].[GetTable]
 AS
 BEGIN
 
-
 	DECLARE
 		@sCompNo INT				= @pCompNo,
 		@sCageCodeIn VARCHAR(14)	= @pCageCodeIn,
@@ -28,40 +27,44 @@ BEGIN
 		@sPageSize INT				= @pPageSize,
 		@sPageNum INT				= @pPageNum
 
-	DECLARE @sResult TABLE
-	(
-		RowID BIGINT,
-		wCompNo INT,
-		wCageCodeIn varchar(14),
-		wTableCodeIn varchar(14),
-		wRoomCName nvarchar(50),
-		wRoomEName nvarchar(50),
-		wTableCName nvarchar(30),
-		wTableEName nvarchar(40),
-		wRemark nvarchar(200),
-		wStatus char(1),
-		wUpdBy BIGINT,
-		wUpdDt datetime2(7),
-		wBookingCount INT,
-		wCustomerCount INT,
-		wCompCName nvarchar(30),
-		wCompEName nvarchar(40),
-		wCageCName nvarchar(30),
-		wCompSeq INT,
-		wUpdCName nvarchar(30),
-		wUpdEName nvarchar(40),
-		wUsagedStatus VARCHAR(15),
-		wGameRid BIGINT,
-		wGameCName NVARCHAR(50),
-		wGameName VARCHAR(30),
-		wFollowBy VARCHAR(1000),
-		wFollowByCName NVARCHAR(1000),
-		wCity NVARCHAR(30),
-		wRecordCount INT
-	)
+	--DECLARE @sResult TABLE
+	--(
+	--	RowID BIGINT,
+	--	wCompNo INT,
+	--	wCageCodeIn varchar(14),
+	--	wTableCodeIn varchar(14),
+	--	wRoomCName nvarchar(50),
+	--	wRoomEName nvarchar(50),
+	--	wTableCName nvarchar(30),
+	--	wTableEName nvarchar(40),
+	--	wRemark nvarchar(200),
+	--	wStatus char(1),
+	--	wUpdBy BIGINT,
+	--	wUpdDt datetime2(7),
+	--	wBookingCount INT,
+	--	wCustomerCount INT,
+	--	wCompCName nvarchar(30),
+	--	wCompEName nvarchar(40),
+	--	wCageCName nvarchar(30),
+	--	wCompSeq INT,
+	--	wUpdCName nvarchar(30),
+	--	wUpdEName nvarchar(40),
+	--	wUsagedStatus VARCHAR(15),
+	--	wGameRid BIGINT,
+	--	wGameCName NVARCHAR(50),
+	--	wGameName VARCHAR(30),
+	--	wFollowBy VARCHAR(1000),
+	--	wFollowByCName NVARCHAR(1000),
+	--	wCity NVARCHAR(30),
+	--	wMinAmt NUMERIC(18,4),
+	--	wOccupiedRoom CHAR(1),
+	--	wCurrCode	VARCHAR(3),
+	--	wMinAmtDisplay  VARCHAR(30),
+	--	wRecordCount INT
+	--)
 		
-		--SELECT * FROM @sResult
-		--RETURN;
+	--	SELECT * FROM @sResult
+	--	RETURN;
 
 	CREATE TABLE #sFollowList (
 		TableRID		BIGINT
@@ -170,7 +173,11 @@ BEGIN
 				(SELECT wCode FROM RollsMary.dbo.mLookUp WHERE wSeqNo=t.wGameRid AND  wType = 'GameType' AND wActive = 'Y' ) AS wGameName,
 				ecwlts.wFollowBy,
 				ecwlts.wFollowByCName,
-				c.wCity --OP#16290 [UO API] 貴賓廳返回地區 2018-02-07
+				c.wCity ,--OP#16290 [UO API] 貴賓廳返回地區 2018-02-07
+				t.wMinAmt,
+				t.wOccupiedRoom,
+				t.wCurrCode,
+				ISNULL(t.wCurrCode, '') + ' ' + CASE WHEN t.wMinAmt IS NULL THEN '' ELSE CONVERT(VARCHAR(30),CAST(t.wMinAmt/10000 AS float)) END AS wMinAmtDisplay
 		FROM
 			RollsMary.dbo.mTable t 
 		LEFT JOIN
@@ -226,7 +233,11 @@ BEGIN
            cteView.wGameName,
            cteView.wFollowBy,
            cteView.wFollowByCName,
-           cteView.wCity
+           cteView.wCity,
+		   cteView.wMinAmt,
+		   cteView.wOccupiedRoom,
+		   cteView.wCurrCode,
+		   cteView.wMinAmtDisplay
 	  FROM cteView 
 	  WHERE (ISNULL(@sCompNo, 0) = 0 OR wCompNo = @sCompNo)
 		AND (ISNULL(@sCageCodeIn, '') = '' OR wCageCodeIn = @sCageCodeIn)
@@ -264,6 +275,10 @@ BEGIN
            tResult.wFollowBy,
            tResult.wFollowByCName,
            tResult.wCity,
+		   tResult.wMinAmt,
+		   tResult.wOccupiedRoom,
+		   tResult.wCurrCode,
+		   tResult.wMinAmtDisplay,
 		   wRecordCount
 		FROM tResult,tCount
 		  ORDER BY wStatus DESC ,wTableCName
@@ -281,14 +296,6 @@ BEGIN
 		DROP TABLE #sTableFollowList
 	
 END
-
-
-
-
-
-
-
-
 
 
 GO

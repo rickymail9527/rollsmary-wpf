@@ -17,6 +17,10 @@ BEGIN
 		@sPageSize		    INT = @pPageSize,
 		@sPageNum 		    INT = @pPageNum;
 
+	IF @sPageNum=0
+		SET @sPageNum=1
+	IF @sPageSize=0
+		SET @sPageSize=99999
 	  /*
 	
 		DECLARE @sResult TABLE (
@@ -45,8 +49,8 @@ BEGIN
 	--*/
     CREATE TABLE #sPreferenceCombineName(
 	    RowID BIGINT,
-		CName NVARCHAR(2000),
-		EName VARCHAR(2000)
+		CName NVARCHAR(500),
+		EName VARCHAR(500)
 	)
 
 	;WITH cteCombineName AS (
@@ -88,10 +92,6 @@ BEGIN
 		ps.PreferenceCd,
 		ps.ParentCd,
 		ps.PreferenceLevel,
-	    ps.Dislike,
-		ps.IsTextInput,
-		ps.AcceptMultiple,
-		ps.IsOthers,
 		cnn.CName,
 		cnn.EName,
 		ps.SeqNo,
@@ -100,16 +100,12 @@ BEGIN
 		ps.UpdDT,
 		ps.CrtBy,
 		ps.UpdBy,
+		ps.PreferenceType,
 		ISNULL(mu.wCName,'') AS UpdCName,
-		ISNULL(mu2.wCName,'') AS CrtCName
-		--ISNULL(pd.RowID,0) AS PreferenceDeptRID,
-		--ISNULL(pd.IsView,'') AS IsView,
-		--ISNULL(ml.wCode,'') AS DeptCode
+		ISNULL(mu2.wCName,'') AS CrtCName,
+		ps.IsOption
 	FROM dbo.PreferenceSetting ps
 	INNER JOIN #sPreferenceCombineName cnn ON  ps.RowID = cnn.RowID
-	--left JOIN SUNERP.dbo.PreferenceDept pd ON ps.RowID = pd.PreferenceSettingRID AND pd.RecStatus = 'A'
-	--LEFT JOIN RollsMary.dbo.mLookUp ml ON ml.wCode = pd.DeptCode AND ml.wType = 'PREFERENCE_DEPT'
-	--left JOIN RollsMary.dbo.mDepartment mdt ON mdt.RowID = pd.DeptRID
 	LEFT JOIN RollsMary.dbo.mUsr mu ON ps.UpdBy = mu.RowID
 	LEFT JOIN RollsMary.dbo.mUsr mu2 ON ps.CrtBy = mu2.RowID
 	WHERE
@@ -120,18 +116,37 @@ BEGIN
 	cteResultCount AS (
 	  SELECT Count(DISTINCT(cteResult.RowID)) AS TotalCount
 	  FROM cteResult
-	),ctePreferenceSetting AS 
-	 (SELECT DISTINCT(cteResult.RowID) AS PreferenceSettingRID
-		FROM cteResult,cteResultCount
-		  ORDER BY cteResult.RowID 
-          OFFSET @sPageSize * (@sPageNum - 1) ROWS
-		  FETCH NEXT @sPageSize ROWS ONLY
-	 )
-
-	 SELECT rtn.*,(SELECT TotalCount FROM cteResultCount) AS TotalCount  FROM 
-	 cteResult rtn
-	 INNER JOIN ctePreferenceSetting rtnSetting
-	 ON rtn.RowID = rtnSetting.PreferenceSettingRID
+	),
+	ctePreferenceSceneCount AS (
+	  SELECT COUNT(psd.PreferenceSceneRID) AS PreferenceSceneCount,psd.PreferenceSettingRID 
+	  FROM dbo.PreferenceSceneDtl AS psd 
+	  GROUP BY psd.PreferenceSettingRID
+	)
+	 SELECT 
+	 rtn.RowID,
+	 rtn.PreferenceCd,
+	 rtn.ParentCd,
+	 rtn.PreferenceLevel,
+	 rtn.CName,
+	 rtn.EName,
+	 rtn.SeqNo,
+	 rtn.RecStatus,
+	 rtn.CrtTimestamp,
+	 rtn.UpdDT,
+	 rtn.CrtBy,
+	 rtn.UpdBy,
+	 rtn.PreferenceType,
+	 rtn.UpdCName,
+	 rtn.CrtCName,
+	 rtn.IsOption,
+	 (SELECT TotalCount FROM cteResultCount) AS TotalCount,
+	 ISNULL(pfs.PreferenceSceneCount,0) AS PreferenceSceneCount 
+	 FROM cteResult rtn
+	 left JOIN ctePreferenceSceneCount pfs
+	 ON rtn.RowID = pfs.PreferenceSettingRID
+	 ORDER BY rtn.RowID 
+     OFFSET @sPageSize * (@sPageNum - 1) ROWS
+	 FETCH NEXT @sPageSize ROWS ONLY
 
 	IF OBJECT_ID('tempdb..#sPreferenceCombineName') IS NOT NULL 
 	DROP TABLE #sPreferenceCombineName
