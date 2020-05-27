@@ -369,12 +369,15 @@ BEGIN
 				 PRINT(@pTestMode)
 
 				DECLARE @pImportKey VARCHAR(50) = '',
+						@sImportKeyCount INT = 0,
 						@pTotalImportData INT = 0,
 						@pImportOrgData NVARCHAR(max),
 						@pImportPreData NVARCHAR(MAX),
 						@pImportData NVARCHAR(MAX);
 
+				SELECT @sImportKeyCount = COUNT(*) FROM dbo.AgentAccTypeImport aati WITH(NOLOCK);
 				SELECT @pTotalImportData = COUNT(1) FROM #sResult_spimaat rs;
+				SELECT @pImportKey = CONCAT('AATI', RIGHT('00000'+ CAST(@sImportKeyCount AS VARCHAR(10)),5),'_',FORMAT(@sNow, 'yyyyMMdd_'),RIGHT(CONCAT('000',CAST(RAND()* 10000 AS INT)),4),'_',RIGHT(CONCAT('000',@pTotalImportData),4));
 				SELECT @pImportOrgData = @pJson;
 				SELECT @pImportPreData = (SELECT * FROM #sResult_spimaat rs FOR JSON PATH);
 				SELECT @pImportData = (
