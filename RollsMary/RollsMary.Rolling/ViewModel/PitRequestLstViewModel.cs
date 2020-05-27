@@ -398,9 +398,32 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private int __tabControlSelectedIndex = 0;
+        public int TabControlSelectedIndex {
+            get { return __tabControlSelectedIndex; }
+            set {
+                Set(() => TabControlSelectedIndex, ref __tabControlSelectedIndex, value);
+            }
+        }
+
         public override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Run_Base_Command(CommandLst.SearchCommand);
+
+            TabControlSelectedIndex = 0;
+            if (ParamIn.bFunctionCd == "PITQRCODE") {
+                switch (ParamIn.bType) {
+                    case "START":
+                        TabControlSelectedIndex = 0;
+                        break;
+                    case "NORMAL":
+                        TabControlSelectedIndex = 1;
+                        break;                    
+                    default:
+                        TabControlSelectedIndex = -1;
+                        break;
+                }
+            }
 
             base.Preload();
         }
