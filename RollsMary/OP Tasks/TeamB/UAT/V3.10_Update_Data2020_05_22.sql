@@ -7,7 +7,7 @@ BEGIN
 		('ACCTYPE_SPEC_APPROVAL_TYPE', 'HUAGE_APPROVA', 2, N'華哥特批', N'HUAGE_APPROVA 華哥特批  ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
 		('ACCTYPE_SPEC_APPROVAL_TYPE', 'SYS_FIX', 3, N'系統修復', N'SYS_FIX系統修復 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
 		( 'ACCTYPE_SPEC_APPROVAL_TYPE', 'TRY_LEVEL', 4, N'体驗層級', N'TRY_LEVE体驗層級 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
-		('ACCTYPE_SPEC_APPROVAL_DN_TYPE', 'DN_SYS_FIX', 1, N'系統修服', N'DN_SYS_FIX 系統修服 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
+		('ACCTYPE_SPEC_APPROVAL_DN_TYPE', 'DN_SYS_FIX', 1, N'系統修復', N'DN_SYS_FIX 系統修復 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' ), 
 		( 'ACCTYPE_SPEC_APPROVAL_DN_TYPE', 'DN_INTERNAL_REQ', 2, N'內部要求', N'DN_INTERNAL_REQ 內部要求 ', 'A', 0, N'2020-05-15T16:17:28.1643974', N'', '', 'N', 'Y' )
 END
 
