@@ -36,7 +36,7 @@ BEGIN
     (
         RowID
     )
-    SELECT T.tmp.value('@RowID', 'BIGINT')    AS PokaiAppRID
+    SELECT T.tmp.value('@RowID', 'BIGINT')    AS RowID
     FROM @pFollowUpTogetherRID.nodes('/DataSet/Record') AS T(tmp);
 
     
@@ -67,7 +67,7 @@ BEGIN
                 ptr.CustName,
                 ptr.CustTel,
                 ptr.TranType,
-                'I' AS RecStatus,
+                @pAction AS RecStatus,
                 ptr.RequestRemark,
                 @pResponseRemark AS ResponseRemark,
                 ptr.UUID,
