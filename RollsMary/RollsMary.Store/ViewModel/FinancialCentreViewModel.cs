@@ -3245,7 +3245,7 @@ namespace RollsMary.Store.ViewModel {
                 bool IsWithdraw = false;
 
                 //Check CashOut
-                if (FinancialActionType == "CASH") {
+                if (FinancialActionType == "CASH" && FinancialServiceType == "DEPOSIT") {
                     StoreRepository _repository = new StoreRepository();
                     GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn, pCashOut = UcAmountVM.wAmountHKD });
 
