@@ -214,6 +214,7 @@
     <Compile Include="ViewModel\Popup\PopupCreditControlStoreListViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupDocPreviewViewModel.cs" />
     <Compile Include="ViewModel\SUNERPCefCreditControlV4ViewModel.cs" />
+    <Compile Include="ViewModel\CreditAssetsManagementCefViewModel.cs" />
     <Compile Include="ViewModel\SUNERPCefCreditTeamViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CreditControlDtlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CreditTabItemViewModel.cs" />
@@ -314,6 +315,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupDocPreviewView.xaml.cs">
       <DependentUpon>PopupDocPreviewView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CreditAssetsManagementCefView.xaml.cs">
+      <DependentUpon>CreditAssetsManagementCefView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SUNERPCefCreditTeamView.xaml.cs">
       <DependentUpon>SUNERPCefCreditTeamView.xaml</DependentUpon>
@@ -828,6 +832,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupDocPreviewView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CreditAssetsManagementCefView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

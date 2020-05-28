@@ -34053,4 +34053,7 @@
   <data name="txtQRCODE" xml:space="preserve">
     <value>QRCode</value>
   </data>
+  <data name="typeSUNERP_CREDITASSETSMANAGEMENT_CORE" xml:space="preserve">
+    <value>集團資產項目管理</value>
+  </data>
 </root>

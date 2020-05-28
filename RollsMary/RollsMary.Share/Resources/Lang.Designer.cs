@@ -82797,6 +82797,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 集團資產項目管理.
+        /// </summary>
+        public static string typeSUNERP_CREDITASSETSMANAGEMENT_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_CREDITASSETSMANAGEMENT_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 點餐設定.
         /// </summary>
         public static string typeSUNERP_FoodCategorySetting_Core {
