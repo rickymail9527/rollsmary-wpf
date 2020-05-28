@@ -6,6 +6,7 @@ CREATE PROCEDURE [spa].[SetMonthEndAccTypeSnapshot]
 /*
   Snapshot每月底會自動生成下個月的(每天8:00 RUN)， 後面只要換身份， 或從N01->AXX， GXX，SXX時才會Update
    注： 由spa.SetProcessAgentAccTypeV4調用(IF (EOMONTH(@pDate) = @pDate) AND @pUpdDataAction = 'DAILY_ALL_AGENT'時才調用到這個SP)
+  2020-05-28_17:17:36 Sync 到一熊API  對比所有的Sync, 這部分Code只RUN一次在 2020-05-31
   2020-05-28_11:03:37 月底生成Snapshot時，如果本月的Snapshot跟上月前面一位不同，並且月底時沒有升降級， 則Sync 到一熊API 
   2019-12-31_08:59:52  Skip all trigger
 */
@@ -151,7 +152,25 @@ BEGIN
 			SELECT aats_cur.AgentCodeIn,aats_cur.YearMth,aats_cur.AccountType AS AccountType_Snapshot, aats_lst.YearMth, aats_lst.AccountType AS AccountType_LastSnapshot
 				FROM dbo.AgentAccTypeSnapshot aats_cur
 				INNER JOIN dbo.AgentAccTypeSnapshot AS aats_lst ON aats_lst.AgentCodeIn = aats_cur.AgentCodeIn AND aats_lst.YearMth = @sLastYearMth
-				WHERE aats_cur.YearMth = @sYearMth  AND LEFT(aats_cur.AccountType,1) <> LEFT(aats_lst.AccountType,1);
+				WHERE aats_cur.YearMth = @sYearMth  AND LEFT(aats_cur.AccountType,1) <> LEFT(aats_lst.AccountType,1) AND aats_lst.AccountType <> 'N01' ;
+
+
+		 /****************************************************************************************/
+		 --2020-05-28_17:17:36 這部分Code只RUN一次在 2020-05-31 
+		 BEGIN
+	          --5月底轉月時時，特別Handle，累積的未Sync過去(因爲月底更新Snapshot時未Sync過去)   數據來自 AgentAccType_Mthend_Sync_To_OtherPart_2020_05_27.sql
+	         IF @sYearMth = '202006'
+			 BEGIN
+					INSERT INTO #sSnapshotDiff_sne(AgentCodeIn, YearMth, AccountType_Snapshot, LastYearMth, AccountType_LastSnapshot)
+						 SELECT  AgentCodeIn,@sYearMth, '', '',''
+							FROM SUNERP_Log.dbo.AgentAccTypeLogDtl aatld
+							WHERE aatld.UpdDataAction = 'MonthEnd_Sync_OtherAPI_Data202005' and aatld.CrtTimestamp = '2020-05-28 17:04:11.9318702'
+	
+			 END
+		 END
+		 --END 2020-05-28_17:17:36 這部分Code只RUN一次在 2020-05-31， 
+		/****************************************************************************************/
+
 		--並且月底沒有升降級
 		INSERT INTO #sAgentListSyncOtherParties_sne(AgentCodeIn, YearMth, AccountType_Snapshot, LastYearMth, AccountType_LastSnapshot)
 			SELECT snd.AgentCodeIn, snd.YearMth, snd.AccountType_Snapshot, snd.LastYearMth, snd.AccountType_LastSnapshot
@@ -183,5 +202,7 @@ BEGIN
 		DROP TABLE #sSnapshotDiff_sne
 	IF OBJECT_ID('tempdb..#sAgentListSyncOtherParties_sne') IS NOT NULL
 		DROP TABLE #sAgentListSyncOtherParties_sne;
+	IF OBJECT_ID('tempdb..#sSnapshotList') IS NOT NULL
+		DROP TABLE #sSnapshotList;
 END
 GO
