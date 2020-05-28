@@ -127,6 +127,7 @@ namespace RollsMary.Store.ViewModel {
         private BackgroundWorker _bwForCheckBlackList = new BackgroundWorker();
         private string _CheckedCustomer = "";//當前已check黑名單客戶
         private bool _wCRMSkipAuth = false;
+        private bool _wCRMSkipIVR = false;
 
         //用於記錄Hit中的黑名單
         private List<BlackListMatchModel> __blackListMatchList = new List<BlackListMatchModel>();
@@ -151,6 +152,7 @@ namespace RollsMary.Store.ViewModel {
 
                 //CRM Capital Hold
                 _wCRMSkipAuth = ((FinancialCentreModel)ParamIn).wCRMSkipAuth;
+                _wCRMSkipIVR = ((FinancialCentreModel)ParamIn).wCRMSkipIVR;
                 if (((FinancialCentreModel)ParamIn).wIsShowDollar) {
                     UcAmountVM.IsShowDollar = true;
                 }
@@ -3338,6 +3340,7 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wRequestRID = wRequestRID;
                 pTM.wRequestSkipIVR = RequestDtl != null ? RequestDtl.HaveIVR : 'N';
                 pTM.wCRMSkipAuth = _wCRMSkipAuth ? 'Y' : 'N'; // CRM 凍結SKIP 二次 OP#36973
+                pTM.wCRMSkipIVR = _wCRMSkipIVR ? 'Y' : 'N'; // CRM 凍結SKIP IVR OP#36973
                 //是否中了黑名單
                 pTM.wIsBlackListTran = CheckIsBlackListTran(UcAgentVM.wAgentCodeIn, UcCustomerVM.wCustomerRID, UcCustomerVM.wCustCName);
                 pTM.RollingDtl = RollingDtl;
