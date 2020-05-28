@@ -159,6 +159,7 @@
       <Column Name="ToAgentCodeInDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="SourceType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="IsTransferCentre" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="TransferCentreGUID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
