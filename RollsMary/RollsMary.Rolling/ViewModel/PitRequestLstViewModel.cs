@@ -992,20 +992,25 @@ namespace RollsMary.Rolling.ViewModel {
                 CancelIVR();
 
             } else if (pFunctionCd == "AGENT_SUMMARY" && pRtnType == PopupResultType.Success) {
-                var _list_WorkStart = PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.UUID == AccessToAgentSummaryUUID);
-                var _list_Normal = PitItemLst_Normal.FirstOrDefault().GetPitTicketLst_Normal.Where(q => q.UUID == AccessToAgentSummaryUUID);
-
-                if (_list_WorkStart.Count() > 0) {
-                    foreach (var item in _list_WorkStart) {
-                        item.GetPitRequestLst_WorkStart.Where(q => q.UUID == AccessToAgentSummaryUUID).ToList().ForEach(x => x.IsAccessAgentSummary = true);
+                if (PitItemLst_WorkStart?.Count > 0) {
+                    var _list_WorkStart = PitItemLst_WorkStart.FirstOrDefault().GetPitTicketLst_WorkStart.Where(q => q.UUID == AccessToAgentSummaryUUID);
+                    if (_list_WorkStart.Count() > 0) {
+                        foreach (var item in _list_WorkStart) {
+                            item.GetPitRequestLst_WorkStart.Where(q => q.UUID == AccessToAgentSummaryUUID).ToList().ForEach(x => x.IsAccessAgentSummary = true);
+                        }
                     }
                 }
 
-                if (_list_Normal.Count() > 0) {
-                    foreach (var item in _list_Normal) {
-                        item.GetPitRequestLst_Normal.Where(q => q.UUID == AccessToAgentSummaryUUID).ToList().ForEach(x => x.IsAccessAgentSummary = true);
+                if (PitItemLst_Normal?.Count > 0) {
+                    var _list_Normal = PitItemLst_Normal.FirstOrDefault().GetPitTicketLst_Normal.Where(q => q.UUID == AccessToAgentSummaryUUID);
+                    if (_list_Normal.Count() > 0) {
+                        foreach (var item in _list_Normal) {
+                            item.GetPitRequestLst_Normal.Where(q => q.UUID == AccessToAgentSummaryUUID).ToList().ForEach(x => x.IsAccessAgentSummary = true);
+                        }
                     }
                 }
+
+
             }
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
