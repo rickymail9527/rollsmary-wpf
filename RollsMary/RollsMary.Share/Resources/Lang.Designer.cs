@@ -14758,6 +14758,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 有部份項目未完成，是否確定完成.
+        /// </summary>
+        public static string msgNotAllPitRequestHaveTransferRecord {
+            get {
+                return ResourceManager.GetString("msgNotAllPitRequestHaveTransferRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 餘額不足.
         /// </summary>
         public static string msgNotEnoughBalance {

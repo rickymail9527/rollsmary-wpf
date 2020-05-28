@@ -2183,6 +2183,7 @@
     <Compile Include="RequestModels\Poker\GetPokerCardCodeRt.cs" />
     <Compile Include="RequestModels\Rolling\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Rolling\GetPitRequestListCountRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetPitRequestTransferAllTranRt.cs" />
     <Compile Include="RequestModels\Rolling\GetPokerAgentRollInfoRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerReserveLstRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRollDtl_ByRowIDRt.cs" />

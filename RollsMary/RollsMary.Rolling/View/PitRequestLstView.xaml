@@ -1360,6 +1360,20 @@
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
 
+                                                                                <GridViewColumn Width="80" Header="">
+                                                                                    <GridViewColumn.CellTemplate>
+                                                                                        <DataTemplate>
+                                                                                            <Button
+                                                                                                HorizontalAlignment="Center"
+                                                                                                Command="{Binding Path=DataContext.ShowTransferAllTranCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                                CommandParameter="{Binding}"
+                                                                                                Content="{x:Static lang:Lang.global_txtDetails}"
+                                                                                                Style="{StaticResource ButtonStyle_Global}"
+                                                                                                Visibility="{Binding IsTransferCentre, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                                                                        </DataTemplate>
+                                                                                    </GridViewColumn.CellTemplate>
+                                                                                </GridViewColumn>
+
                                                                                 <GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding TranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestTranTypeLst.Options}}"
