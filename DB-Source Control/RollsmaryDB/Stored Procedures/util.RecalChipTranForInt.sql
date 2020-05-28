@@ -295,7 +295,7 @@ BEGIN
 			IF EXISTS(SELECT 1 
 				      FROM dbo.eChipTranForIntQueProcs qp
 					  WHERE qp.wStatus <> 'C' AND
-					        (qp.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '') AND
+					        qp.wAgentCodeIn = @pAgentCodeIn AND
 							qp.wDate < @pDate)
 			BEGIN
 				SET @pErrCode = 999;
@@ -323,8 +323,8 @@ BEGIN
 			FROM dbo.eChipTran ect WITH(NOLOCK)
 			WHERE ect.wType = 'B' AND
 				  ect.wCashChip <> 0 AND
-			      (ect.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '') AND
-				  (ect.wCurDateTime >= @sFromDateTime) AND
+			      ect.wAgentCodeIn = @pAgentCodeIn AND
+				  ect.wCurDateTime >= @sFromDateTime AND
 				  (ect.wCurDateTime < @sToDateTime OR @sToDateTime IS NULL)
 			  
 			UNION ALL
@@ -335,8 +335,8 @@ BEGIN
 			WHERE ect.wType = 'H' AND
 				  ect.wIsInterest = 'Y' AND
 				  ect.wAmount <> 0 AND 
-				  (ect.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '') AND
-				  (ect.wCurDateTime >= @sFromDateTime) AND
+				  ect.wAgentCodeIn = @pAgentCodeIn AND
+				  ect.wCurDateTime >= @sFromDateTime AND
 				  (ect.wCurDateTime < @sToDateTime OR @sToDateTime IS NULL)
 		)
 		INSERT INTO #sNeedRecal
@@ -380,8 +380,8 @@ BEGIN
 			)
 			SELECT ectfi.wGuid
 			FROM dbo.eChipTranForInt ectfi
-			WHERE (ectfi.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '') AND
-				  (ectfi.wCurDateTime >= @sFromDateTime)
+			WHERE ectfi.wAgentCodeIn = @pAgentCodeIn AND
+				  ectfi.wCurDateTime >= @sFromDateTime
 			GROUP BY ectfi.wGuid
 
 			DELETE ectfi
@@ -399,7 +399,7 @@ BEGIN
 			--還原
 			DELETE ectbfi
 			FROM dbo.eChipTranBalForInt ectbfi
-			WHERE (ectbfi.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+			WHERE ectbfi.wAgentCodeIn = @pAgentCodeIn
 
 			INSERT INTO dbo.eChipTranBalForInt
 			(
@@ -411,7 +411,7 @@ BEGIN
 			)
 			SELECT ectfi.wAgentCodeIn, ectfi.wCompNo, ectfi.wCageCodeIn, ectfi.wCurrCode, SUM(IIF(ectfi.wTranType = 'CS',ectfi.wAmount,ectfi.wAmount * (-1))) AS wTotAmt
 			FROM dbo.eChipTranForInt ectfi
-			WHERE (ectfi.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+			WHERE ectfi.wAgentCodeIn = @pAgentCodeIn
 			GROUP BY ectfi.wAgentCodeIn, ectfi.wCompNo, ectfi.wCageCodeIn, ectfi.wCurrCode
 			--------------------------------------------------------------------------------------------------------------------------------
 
@@ -502,8 +502,8 @@ BEGIN
 			SELECT ect.wAgentCodeIn, ect.wCompNo, ect.wCageCodeIn, ect.wCurrCode, SUM(IIF(ect.wTranType = 'CS',ect.wCashChip,ect.wCashChip * (-1)))
 			FROM dbo.eChipTran ect WITH(NOLOCK)
 			WHERE ect.wType = 'B' AND
-				  (ect.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '') AND
-				  (ect.wCurDateTime < @sFromDateTime)
+				  ect.wAgentCodeIn = @pAgentCodeIn AND
+				  ect.wCurDateTime < @sFromDateTime
 			GROUP BY ect.wAgentCodeIn, ect.wCompNo, ect.wCageCodeIn, ect.wCurrCode
 
 			--@sFromDateTime 之前的司警凍結
@@ -519,8 +519,8 @@ BEGIN
 			FROM dbo.eCapitalTran ect WITH(NOLOCK)
 			WHERE ect.wType = 'H' AND
 				  ect.wIsInterest = 'Y' AND
-				  (ect.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '') AND
-				  (ect.wCurDateTime < @sFromDateTime)
+				  ect.wAgentCodeIn = @pAgentCodeIn AND
+				  ect.wCurDateTime < @sFromDateTime
 			GROUP BY ect.wAgentCodeIn, ect.wCompNo, ect.wCageCodeIn, ect.wCurrCode
 			--------------------------------------------------------------------------------------------------------------------------------
 
