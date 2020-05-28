@@ -2,6 +2,7 @@
 using RollsMary.Base.Model;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using System.Collections.Generic;
 using System.Windows.Media;
 
 namespace RollsMary.Store.ViewModel.Popup {
@@ -108,6 +109,9 @@ namespace RollsMary.Store.ViewModel.Popup {
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pFunctionCd == "FINANCIAL_CENTRE" && pActionType == "CASHOUTLIMIT") {
+                ParamOut = new ModelBase() {
+                    bFunctionCd = ViewModelCode.POPUPMESSAGECONFIRMCASHOUT,
+                    bData = new Dictionary<string, long> { { "AuthRid", base.UpdateAuthRid ?? 0 } } };
                 PopupClose(true);
             }
             base.px_ProcessAction(pFunctionCd, pActionType, pParam);

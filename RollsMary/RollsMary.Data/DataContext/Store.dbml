@@ -2210,4 +2210,13 @@
       <Column Name="wDailyLimit" Type="System.Decimal" DbType="Decimal(21,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSysTable_ByItemCode" Method="GetSysTable_ByItemCode">
+    <Parameter Name="pItemCode" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="GetSysTable_ByItemCodeResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wItemCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

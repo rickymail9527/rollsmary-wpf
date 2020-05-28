@@ -1872,6 +1872,9 @@ namespace RollsMary.Store.ViewModel {
         private long? __wProgramCentreRID;
         public long? wProgramCentreRID { get { return __wProgramCentreRID; } set { Set(() => wProgramCentreRID, ref __wProgramCentreRID, value); } }
 
+        private long? __wCashOutAuthRid;
+        public long? wCashOutAuthRid { get { return __wCashOutAuthRid; }set { Set(() => wCashOutAuthRid, ref __wCashOutAuthRid, value); } }
+
         private ObservableCollection<GetAgentChipsByCageResult> __AgentChipsByCage_Full_Data;
         public ObservableCollection<GetAgentChipsByCageResult> AgentChipsByCage_Full_Data {
             get { return __AgentChipsByCage_Full_Data; }
@@ -3238,6 +3241,16 @@ namespace RollsMary.Store.ViewModel {
             return true;
         }
 
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            if (pRtn != null && pRtn.bFunctionCd == "POPUPMESSAGECONFIRMCASHOUT") {
+                Dictionary<string, long> _user = (Dictionary<string, long>)pRtn.bData;
+                if (_user.ContainsKey("AuthRid")) {
+                    wCashOutAuthRid = _user["AuthRid"];
+                }
+            }
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+        }
+
         private async void Save(bool isPrint = false) {
             if (!__SaveImage) {
                 WithdrawLimitSMSRequest _jsonRequest = new WithdrawLimitSMSRequest();
@@ -3245,7 +3258,7 @@ namespace RollsMary.Store.ViewModel {
                 bool IsWithdraw = false;
 
                 //Check CashOut
-                if (FinancialActionType == "CASH" && FinancialServiceType == "DEPOSIT") {
+                if (FinancialActionType == "CASH" && FinancialServiceType == "WITHDRAWAL") {
                     StoreRepository _repository = new StoreRepository();
                     GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn, pCashOut = UcAmountVM.wAmountHKD });
 
