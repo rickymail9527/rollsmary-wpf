@@ -3268,7 +3268,8 @@ namespace RollsMary.Store.ViewModel {
                 //Check CashOut
                 if (FinancialActionType == "CASH") {
                     StoreRepository _repository = new StoreRepository();
-                    GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn, pCashOut = UcAmountVM.wAmountHKD * ((FinancialServiceType == "WITHDRAWAL") ? 1 : -1) });
+                    GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn
+                        , pCashOut = ((FinancialServiceType == "WITHDRAWAL") ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl * - 1) });
 
                     if ((_rtn.wRecordCount ?? 0) > 0) {
 
@@ -3342,7 +3343,7 @@ namespace RollsMary.Store.ViewModel {
                                 _jsonRequest.pCageCodeIn = UcCompanyVM.wCageCodeIn;
                                 _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;
                                 _jsonRequest.pAuthBy = base.UpdateAuthRid ?? 0;
-                                _jsonRequest.pCashOutAmt = UcAmountVM.wAmountHKD;
+                                _jsonRequest.pCashOutAmt = (FinancialServiceType == "WITHDRAWAL") ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl;
                                 _jsonRequest.pRemark = "";
                                 _jsonRequest.pIsWithdraw = IsWithdraw;
                                 _jsonRequest.pDailyCashOutAmt = _rtn.wLst.FirstOrDefault().wOutAmountHKD;
@@ -5178,10 +5179,10 @@ namespace RollsMary.Store.ViewModel {
                         _jsonRequest.pCageCodeIn = UcCompanyVM.wCageCodeIn;
                         _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;
                         _jsonRequest.pAuthBy = wCashOutAuthRid ?? 0;
-                        _jsonRequest.pCashOutAmt = UcAmountVM.wAmountHKD;
+                        _jsonRequest.pCashOutAmt = (FinancialServiceType == "WITHDRAWAL") ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl;
                         _jsonRequest.pRemark = wSysRemark_Org;
                         _jsonRequest.pIsWithdraw = IsWithdraw;
-                        _jsonRequest.pDailyCashOutAmt = __dailyCashOutAmt + UcAmountVM.wAmountHKD;
+                        _jsonRequest.pDailyCashOutAmt = __dailyCashOutAmt + ((FinancialServiceType == "WITHDRAWAL") ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl * -1);
 
                         pRt = new SendSunERPSMSResultRt();
                         pRt.RowID = 0;
