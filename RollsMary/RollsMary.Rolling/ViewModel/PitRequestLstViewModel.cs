@@ -508,7 +508,7 @@ namespace RollsMary.Rolling.ViewModel {
                     pRecStatus = _pStatus,
                     pReferNo = _spvm.wText2
                 };
-                //LoadRequestCount(_rtCount);
+                LoadRequestCount(_rtCount);
 
                 GetPitRequestListRp _rp = await _repository.GetPitRequestList(_rt);
 
@@ -1366,7 +1366,7 @@ namespace RollsMary.Rolling.ViewModel {
                     RequestDtl = new RequestModel() {
                         TranType = pitReqData.TranType == "RETURN" ? "WITHDRAWAL" : pitReqData.TranType,
                         CashFlow = "CHIPB",
-                        Action = pitReqData.TranType == "RETURN" ? "REPAYMENT" : "",
+                        Action = pitReqData.TranType == "RETURN" ? "REPAYMENT" : "CASH",
                         ToAgentCodeIn = pitReqData.TranType == "TRANSFER" ? pitReqData.ToAgentCodeIn : "",
                         CurrCode = pitReqData.CurrCode,
                         HaveIVR = pitReqData.IsIVR ?? 'N',
@@ -1637,7 +1637,7 @@ namespace RollsMary.Rolling.ViewModel {
                     foreach (var item in _rp.wLst) {
                         _rtnList.Add(item.CastWithPropertyNames<GetTransferAllTranResult>());
                     }
-                    _rtnResult = CreatePopup(typeof(PopupTransferAllTranView), "Pop_TransferAllTran", new ModelBase() { bData = new DataList<GetTransferAllTranResult>(_rtnList), bGuid = _pData.TransferCentreGUID, bType = "CENTRE", bFunctionCd = FunctionCd }, true);
+                    _rtnResult = CreatePopup(typeof(PopupTransferAllTranView), "Pop_TransferAllTran", new ModelBase() { bData = new DataList<GetTransferAllTranResult>(_rtnList.Where(q => q.wIsVoid == 'N')), bGuid = _pData.TransferCentreGUID, bType = "CENTRE", bFunctionCd = FunctionCd }, true);
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);
