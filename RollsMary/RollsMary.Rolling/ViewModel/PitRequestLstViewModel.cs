@@ -1409,7 +1409,7 @@ namespace RollsMary.Rolling.ViewModel {
                              bFunctionCd = FunctionCd,
                              bType = _tranType,
                              bAgentCodeIn = _rp.wLst.FirstOrDefault().AgentCodeIn,
-                             bGuid = _rp.wLst.FirstOrDefault().wBatchGuid,
+                             bGuid = _rp.wLst.Where(q => (!string.IsNullOrEmpty(q.wBatchGuid))).ToList().FirstOrDefault().wBatchGuid,
                              bRefNo = ATARefNo,
                              bData = _rp
 
