@@ -1882,7 +1882,7 @@ namespace RollsMary.Store.ViewModel {
         public long? wProgramCentreRID { get { return __wProgramCentreRID; } set { Set(() => wProgramCentreRID, ref __wProgramCentreRID, value); } }
 
         private long? __wCashOutAuthRid;
-        public long? wCashOutAuthRid { get { return __wCashOutAuthRid; }set { Set(() => wCashOutAuthRid, ref __wCashOutAuthRid, value); } }
+        public long? wCashOutAuthRid { get { return __wCashOutAuthRid; } set { Set(() => wCashOutAuthRid, ref __wCashOutAuthRid, value); } }
 
         private ObservableCollection<GetAgentChipsByCageResult> __AgentChipsByCage_Full_Data;
         public ObservableCollection<GetAgentChipsByCageResult> AgentChipsByCage_Full_Data {
@@ -3299,6 +3299,7 @@ namespace RollsMary.Store.ViewModel {
                                 _jsonRequest.pCashOutAmt = UcAmountVM.wAmountHKD;
                                 _jsonRequest.pRemark = "";
                                 _jsonRequest.pIsWithdraw = IsWithdraw;
+                                _jsonRequest.pDailyCashOutAmt = _rtn.wLst.FirstOrDefault().wOutAmountHKD;
 
                                 pRt = new SendSunERPSMSResultRt();
                                 pRt.RowID = 0;
@@ -7838,6 +7839,7 @@ namespace RollsMary.Store.ViewModel {
             public decimal? pCashOutAmt { get; set; }
             public string pRemark { get; set; }
             public bool pIsWithdraw { get; set; }
+            public decimal pDailyCashOutAmt { get; set; }
         }
     }
 
