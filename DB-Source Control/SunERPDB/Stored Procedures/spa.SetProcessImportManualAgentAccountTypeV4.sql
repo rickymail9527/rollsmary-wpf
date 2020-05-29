@@ -237,7 +237,7 @@ BEGIN
 										  WHEN srs.LevelDate_ExtendMonth > 0 THEN 
 										  		Rollsmary.dbo.fnGetAcctLevelMemberDateTime(IIF(CAST(aat.LevelDate AS DATE) = '2099-12-31',@sNow,aat.LevelDate),null,srs.LevelDate_ExtendMonth,DEFAULT)
 										  ELSE aat.LevelDate END,
-			   srs.MemberData_New = CASE  WHEN srs.AccountType_New IN('S01', 'N01') THEN '2099-12-31 23:59:59.0000000'
+			   srs.MemberData_New = CASE  WHEN srs.AccountType_New IN('S01','S02', 'N01') THEN '2099-12-31 23:59:59.0000000'
 			   							WHEN srs.MemberDate_ExtendMonth = 0 THEN aat.MemberDate 
 										  WHEN srs.MemberDate_ExtendMonth > 0 THEN Rollsmary.dbo.fnGetAcctLevelMemberDateTime(IIF(CAST(aat.MemberDate AS DATE) = '2099-12-31',@sNow,aat.MemberDate),null,srs.MemberDate_ExtendMonth,DEFAULT)
 										  ELSE aat.MemberDate END
@@ -296,21 +296,41 @@ BEGIN
 
 			
 		--Check  ChkIsValidLevelDate
-				UPDATE ds
+		UPDATE ds
 			SET ds.ChkIsValidLevelDate = 'N',
-				ds.ChkErrMsg = CONCAT(N'層級日期， 不能大于會籍日期, 層級日期，延伸',ds.LevelDate_ExtendMonth,N'月, 會籍日期, 延伸',ds.MemberDate_ExtendMonth,N'月;' ,ds.ChkErrMsg)
+				ds.ChkErrMsg = CONCAT(N'層級日期， 不能大于會籍日期',ds.ChkErrMsg)
 			FROM #sResult_spimaat AS ds
-			WHERE   ds.LevelDate_ExtendMonth <> 0 AND ds.MemberDate_ExtendMonth <> 0 AND LevelDate_ExtendMonth > MemberDate_ExtendMonth;
+			WHERE   ds.LevelDate_New > ds.MemberData_New  AND CAST(ds.LevelDate_New AS DATE) <> '2099-12-31'
 
+
+		UPDATE ds
+			SET ds.ChkIsValidLevelDate = 'N',
+				ds.ChkErrMsg = CONCAT(N'級別日期延長不能小于0,',ds.ChkErrMsg)
+			FROM #sResult_spimaat AS ds
+			WHERE  ds.LevelDate_ExtendMonth < 0 ;
 
 		
+		UPDATE ds
+			SET ds.ChkIsValidMemberDate = 'N',
+				ds.ChkErrMsg = CONCAT(N'會籍日期延長不能小于0,',ds.ChkErrMsg)
+			FROM #sResult_spimaat AS ds
+			WHERE  ds.MemberDate_ExtendMonth < 0 ;
+
 		--如果這個戶口, 是 A01, S01, N01, G01 便不能選擇, 因為他們沒有任何級別日期可以延
- 
-
-
-			
+ 			
 		--Check  ChkIsValidLevelDate
+		UPDATE ds
+			SET ds.ChkIsValidLevelDate = 'N',
+				ds.ChkErrMsg = CONCAT(ds.AccountType_New,N'沒有任何級別日期可以延(現時級別日期延伸',ds.LevelDate_ExtendMonth,N'月), ',ds.ChkErrMsg)
+			FROM #sResult_spimaat AS ds
+			WHERE   ds.LevelDate_ExtendMonth <> 0 AND ds.AccountType_New IN('A01', 'S01', 'N01', 'G01');
 
+
+		UPDATE ds
+			SET ds.ChkIsValidLevelDate = 'N',
+				ds.ChkErrMsg = CONCAT(ds.AccountType_New,N'沒有任何會籍日期可以延(現時會籍日期延伸',ds.MemberDate_ExtendMonth,N'月), ',ds.ChkErrMsg)
+			FROM #sResult_spimaat AS ds
+			WHERE   ds.MemberDate_ExtendMonth <> 0 AND ds.AccountType_New IN('S01','S02', 'N01');
 
 		--總ChkIsValid
 		UPDATE ds
