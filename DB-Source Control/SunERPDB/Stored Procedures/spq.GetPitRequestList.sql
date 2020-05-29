@@ -437,8 +437,8 @@ BEGIN
 		UNION ALL
 		
 		SELECT
-			ptrd.PitTranRequestRID,
-			ptrd.RowID,
+			ptrd2.PitTranRequestRID,
+			ptrd2.RowID,
 			'' AS RollTranNo,
 			ptrd.ReferNo AS ReferNo,
 			ISNULL(erc.wRefNo, '') AS ATARefNo,
@@ -450,8 +450,9 @@ BEGIN
 		--AND ercd.wStatus = 'O'
 		INNER JOIN RollsMary.dbo.eRollingCentre erc
 			ON erc.wBatchGuid = ercd.wBatchGuid
+		INNER JOIN #sPitTranRequestDtl ptrd2 ON ptrd.PitTranRequestRID = ptrd2.PitTranRequestRID
 		WHERE ptrd.ReferNo <> '' AND ptrd.RollType = 'CHIPI'
-		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd.ReferNo,erc.wRefNo,ercd.wRefNo
+		GROUP BY ptrd2.RowID,ptrd2.PitTranRequestRID,ptrd.ReferNo,erc.wRefNo,ercd.wRefNo
 		
 		UNION ALL
 		
