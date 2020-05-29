@@ -3347,6 +3347,7 @@ namespace RollsMary.Store.ViewModel {
                                 _jsonRequest.pRemark = "";
                                 _jsonRequest.pIsWithdraw = IsWithdraw;
                                 _jsonRequest.pDailyCashOutAmt = _rtn.wLst.FirstOrDefault().wOutAmountHKD;
+                                _jsonRequest.pFinancialServiceType = FinancialServiceType;
 
                                 pRt = new SendSunERPSMSResultRt();
                                 pRt.RowID = 0;
@@ -7888,6 +7889,7 @@ namespace RollsMary.Store.ViewModel {
             public string pRemark { get; set; }
             public bool pIsWithdraw { get; set; }
             public decimal pDailyCashOutAmt { get; set; }
+            public string pFinancialServiceType { get; set; }
         }
     }
 

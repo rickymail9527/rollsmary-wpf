@@ -422,19 +422,20 @@ namespace RollsMary.Rolling.ViewModel {
         public override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Run_Base_Command(CommandLst.SearchCommand);
-
             TabControlSelectedIndex = 0;
-            if (ParamIn.bFunctionCd == "PITQRCODE") {
-                switch (ParamIn.bType) {
-                    case "START":
-                        TabControlSelectedIndex = 0;
-                        break;
-                    case "NORMAL":
-                        TabControlSelectedIndex = 1;
-                        break;
-                    default:
-                        TabControlSelectedIndex = -1;
-                        break;
+            if (ParamIn != null) {
+                if (ParamIn.bFunctionCd == "PITQRCODE") {
+                    switch (ParamIn.bType) {
+                        case "START":
+                            TabControlSelectedIndex = 0;
+                            break;
+                        case "NORMAL":
+                            TabControlSelectedIndex = 1;
+                            break;
+                        default:
+                            TabControlSelectedIndex = -1;
+                            break;
+                    }
                 }
             }
 
@@ -1409,7 +1410,7 @@ namespace RollsMary.Rolling.ViewModel {
                              bFunctionCd = FunctionCd,
                              bType = _tranType,
                              bAgentCodeIn = _rp.wLst.FirstOrDefault().AgentCodeIn,
-                             bGuid = _rp.wLst.FirstOrDefault().wBatchGuid,
+                             bGuid = _rp.wLst.Where(q => (!string.IsNullOrEmpty(q.wBatchGuid))).ToList().FirstOrDefault().wBatchGuid,
                              bRefNo = ATARefNo,
                              bData = _rp
 
