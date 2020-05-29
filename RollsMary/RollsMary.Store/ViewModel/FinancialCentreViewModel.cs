@@ -211,19 +211,17 @@ namespace RollsMary.Store.ViewModel {
                                 FinancialTranType = RequestDtl.CashFlow;
 
                                 if (RequestDtl.TranType == "TRANSFER") {
-                                    AreaType = "L";
                                     UcAgentVM_Transfer.wAgentCodeIn = RequestDtl.ToAgentCodeIn;
                                     UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                                     UcAmountVM.wCurrCode = RequestDtl.CurrCode;
                                 }
                                 if (RequestDtl.TranType == "DEPOSIT") {
-                                    AreaType = "L";
                                     UcAmount_DepositTypeVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                                     UcAmount_DepositTypeVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                                 }
-                                if (RequestDtl.TranType == "WITHDRAWAL") {
-                                    FinancialActionType = RequestDtl.Action;
-                                }
+                                AreaType = "L";
+                                FinancialActionType = RequestDtl.Action;
+
                             }
                         }
                     }
