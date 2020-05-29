@@ -3330,7 +3330,7 @@ namespace RollsMary.Store.ViewModel {
                                 string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_In, (_rtn.wLst.FirstOrDefault().wInAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)),
                                 "\r\n",
                                 string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_Bal
-                                    , ((((_rtn.wLst.FirstOrDefault().wDailyLimit ?? 0) - ((FinancialServiceType == "WITHDRAWAL") ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl * -1)) / 10000) * -1).ToString(ConstantString.STR_AMT_FORMAT)),
+                                    , ((((_rtn.wLst.FirstOrDefault().wDailyLimit ?? 0) - ((FinancialServiceType == "WITHDRAWAL") ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl)) / 10000) * -1).ToString(ConstantString.STR_AMT_FORMAT)),
                                 "\r\n",
                                 string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_Current
                                     , ((FinancialServiceType == "WITHDRAWAL") ? Lang.txtWithdrawal : Lang.txtDeposit)
