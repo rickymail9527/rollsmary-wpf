@@ -75,6 +75,9 @@ namespace RollsMary.Base.Model {
         private bool _wCRMSkipAuth = false;
         public bool wCRMSkipAuth { get { return _wCRMSkipAuth; } set { _wCRMSkipAuth = value; } }
 
+        private bool _wCRMSkipIVR = false;
+        public bool wCRMSkipIVR { get { return _wCRMSkipIVR; } set { _wCRMSkipIVR = value; } }
+
         private bool _wIsShowDollar = false;
         public bool wIsShowDollar { get { return _wIsShowDollar; } set { _wIsShowDollar = value; } }
 

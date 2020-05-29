@@ -16,3 +16,5 @@ CREATE TABLE [dbo].[OtherContact]
 GO
 ALTER TABLE [dbo].[OtherContact] ADD CONSTRAINT [PK_dbo.OtherContact] PRIMARY KEY CLUSTERED  ([RowID])
 GO
+EXEC sp_addextendedproperty N'MS_Description', N'''A'': Active, ''T'': Terminated', 'SCHEMA', N'dbo', 'TABLE', N'OtherContact', 'COLUMN', N'RecStatus'
+GO

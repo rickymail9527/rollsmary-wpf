@@ -23,11 +23,7 @@ AS
 
 --DECLARE 
 
---@pXML			XML =convert(xml,N'<DataSet><ChipTranDtl wStoreType="" wTtlAmt="0" DtlID="1"/><TransferModelDtl RunData="Y" TranID="1" DtlID="1" wTranSeq="1" RowID="0" wAgentCodeIn="1600031988" 
---wTransferTranType="FROM" wTransferType="CHIP" wType="B" wCompNo="0" wCageCodeIn="" wCounter="" wAmount="91100.0000" wPenalty="0" wCurrCode="HKD" wFxRate="1.000000" wFxRateToHKD="1.000000" 
---wRefNo="" wRemark="" wSysRemark="[提取 (AP) 082組 393 楊XX 金額(萬) 9.11 港幣]&#x0D;&#x0A;[貸款單號 M#H139129 金額(萬) 0.11 港幣，歸還罰息(萬) 0 港幣]&#x0D;&#x0A;[貸款單號 M#H139124 金額(萬) 9 港幣，歸還罰息(萬) 0 
---港幣]"/><IOUTranDtl wReturnType="C" wCreditDay="0" wFxRateHKD="0" wAmountForeign="0" wRateType="D" wHoldStoreRate="0" wMaxIOUHoldAmt="0" wCreditAgentCodeIn="" wSourceCurrCode="" wSourceFxRate="0" wIOUDialRID="0" DtlID="2"/><TransferModelDtl RunData="Y" TranID="1" DtlID="2" wTranSeq="2" RowID="0" wAgentCodeIn="" wTransferTranType="TO" wTransferType="IOU" wType="IOU" wCompNo="0" wCageCodeIn="" wCounter="" wAmount="1100.00" wPenalty="0.0000" wCurrCode="HKD" wFxRate="1.000000" wFxRateToHKD="1.000000" wRefNo="H139129" wRemark="" wSysRemark="[提取 (AP) 082組 393 楊XX 金額(萬) 0.11 港幣]&#x0D;&#x0A;[貸款單號 M#H139129 金額(萬) 0.11 港幣，歸還罰息(萬) 0 港幣]"/><IOUTranDtl wReturnType="C" wCreditDay="0" wFxRateHKD="0" wAmountForeign="0" wRateType="D" wHoldStoreRate="0" wMaxIOUHoldAmt="0" wCreditAgentCodeIn="" wSourceCurrCode="" wSourceFxRate="0" wIOUDialRID="0" DtlID="3"/><TransferModelDtl RunData="Y" TranID="1" DtlID="3" wTranSeq="3" RowID="0" wAgentCodeIn="" wTransferTranType="TO" wTransferType="IOU" wType="IOU" wCompNo="0" wCageCodeIn="" wCounter="" wAmount="90000" wPenalty="0.0000" wCurrCode="HKD" wFxRate="1.000000" 
---wFxRateToHKD="1.000000" wRefNo="H139124" wRemark="" wSysRemark="[提取 (AP) 082組 393 楊XX 金額(萬) 9 港幣]&#x0D;&#x0A;[貸款單號 M#H139124 金額(萬) 9 港幣，歸還罰息(萬) 0 港幣]"/><TransferModel wMainCompNo="95" wMainCageCodeIn="9500000001" wMainCounter="1" wCompNo="95" wCageCodeIn="9500000001" wCounter="1" wUpdBy="1000000124" wDepositor="楊秀成" wCustomerRid="1000065251" wIDNo="" wFuncCd="FINANCIAL_CENTRE" wAgentCodeIn="1600031988" wSearchOverSea="N" wRemark="" wSMSRemark="[提取 (AP) 082組 393 楊XX 金額(萬) 9.11 港幣]&#x0D;&#x0A;[貸款單號 M#H139129 金額(萬) 0.11 港幣，歸還罰息(萬) 0 港幣]&#x0D;&#x0A;[貸款單號 M#H139124 金額(萬) 9 港幣，歸還罰息(萬) 0 港幣]" wCheckGuid="Y" wCanVoid="Y" wRateBase="D" wType="" pSendSMS="True" wWithStore="N" wWinFirst="N" wSelfTransfer="N" wDiffCurrRtnMRate="N" wHardCodeFlow1="N" wSkipSpecialIOU="N" wCRMSkipIVR="N" wRequestRID="0" wRequestSkipIVR="N" wIsBlackListTran="False" wIsRecalStoreType="N"/></DataSet>')
+--@pXML			XML =convert(xml,N'<DataSet><ChipTranDtl wStoreType="" wTtlAmt="0" DtlID="1"/><TransferModelDtl RunData="Y" TranID="1" DtlID="1" wTranSeq="1" RowID="0" wAgentCodeIn="1000048718" wTransferTranType="FROM" wTransferType="CHIP" wType="B" wCompNo="0" wCageCodeIn="" wCounter="" wAmount="100000" wPenalty="0" wCurrCode="HKD" wFxRate="1.000000" wFxRateToHKD="1.000000" wRefNo="" wRemark="" wSysRemark="[提取 (AA) 001組 9811 jacky1 金額(萬) 10 港幣]&#x0D;&#x0A;[新增凍結借貸卡 金額(萬) 10 港幣]&#x0D;&#x0A;[貸款單號 公司U#V000008 金額(萬) 10 港幣]"/><CapitalTranDtl wDayIssueInterest="0" wRate="0" wIOURefNo="V000008" wIOURid="85000000010000" wIOUType="IOU" wMType="IOU" wTtlAmt="0" wIsInterest="N" DtlID="2"/><TransferModelDtl RunData="Y" TranID="1" DtlID="2" wTranSeq="2" RowID="0" wAgentCodeIn="1000048718" wTransferTranType="TO" wTransferType="CAPITAL" wType="F" wCompNo="10" wCageCodeIn="1000000001" wCounter="1" wAmount="100000" wPenalty="0" wCurrCode="HKD" wFxRate="1.000000" wFxRateToHKD="1.000000" wRefNo="" wRemark="" wSysRemark="[提取 (AA) 001組 9811 jacky1 金額(萬) 10 港幣]&#x0D;&#x0A;[新增凍結借貸卡 金額(萬) 10 港幣]&#x0D;&#x0A;[貸款單號 公司U#V000008 金額(萬) 10 港幣]"/><TransferModel wMainCompNo="10" wMainCageCodeIn="1000000001" wMainCounter="1" wCompNo="10" wCageCodeIn="1000000001" wCounter="1" wUpdBy="1000002503" wDepositor="1111" wCustomerRid="10000000010984" wIDNo="" wFuncCd="FINANCIAL_CENTRE" wAgentCodeIn="1000048718" wSearchOverSea="N" wRemark="" wSMSRemark="[提取 (AA) 001組 9811 jacky1 金額(萬) 10 港幣]&#x0D;&#x0A;[新增凍結借貸卡 金額(萬) 10 港幣]&#x0D;&#x0A;[貸款單號 公司U#V000008 金額(萬) 10 港幣]" wCheckGuid="Y" wCanVoid="Y" wRateBase="D" wType="" pSendSMS="True" wWithStore="N" wWinFirst="N" wSelfTransfer="N" wDiffCurrRtnMRate="N" wHardCodeFlow1="N" wSkipSpecialIOU="N" wCRMSkipIVR="N" wCRMSkipAuth="N" wRequestRID="0" wRequestSkipIVR="N" wIsBlackListTran="False" wIsRecalStoreType="N"/></DataSet>')
 
 --,
 --@pTryRun		CHAR(1) = 'Y',
@@ -415,7 +411,8 @@ BEGIN
 		@sProgramCentreRID			BIGINT,					-- ProgramCentre RID
 		@sRequestRID				BIGINT,					-- PitTranRequest RID
 		@sIsSkipSMS					VARCHAR(1) = 'N',		-- 還原交易內容唔出SMS		
-		@sIsRecalStoreType			CHAR(1) = 'N'			-- 轉帳時..如果自己轉自己(跨貨幣) 類型不變, 如果不同戶...現金碼,本票不變, 其他變為現金
+		@sIsRecalStoreType			CHAR(1) = 'N',			-- 轉帳時..如果自己轉自己(跨貨幣) 類型不變, 如果不同戶...現金碼,本票不變, 其他變為現金
+		@sIsFreeHandlingFee			CHAR(1) = 'N'			-- 存款時免手續費
 
     SET @sBeginTranCount = @@trancount;
 
@@ -477,6 +474,7 @@ BEGIN
 		,wRequestRID			BIGINT
 		,wIsSkipSMS				VARCHAR(1)
 		,wIsRecalStoreType		CHAR(1)
+		,wIsFreeHandlingFee		CHAR(1)
     );
 
 	SELECT	@sAgentCodeIn = wAgentCodeIn,
@@ -509,7 +507,8 @@ BEGIN
 			@sProgramCentreRID = ISNULL(wProgramCentreRID,0),
 			@sRequestRID = ISNULL(wRequestRID, 0),
 			@sIsSkipSMS = ISNULL(wIsSkipSMS,'N'),
-			@sIsRecalStoreType = ISNULL(wIsRecalStoreType,'N')
+			@sIsRecalStoreType = ISNULL(wIsRecalStoreType,'N'),
+			@sIsFreeHandlingFee = ISNULL(wIsFreeHandlingFee,'N')
 			
 		FROM #sTransferModel;
 
@@ -7796,7 +7795,7 @@ BEGIN
 		EXEC [spq].[GetTransferCentreFinalCheck] @sFinalLogTableB, @sFinalLogTableO , @sAgentBal_Log, @sFinalLogTableA, @pMainCompNo, @pErrCode OUTPUT, @pErrMsg OUTPUT
 
 		----------------------------------------------------------------------------------------------------------------------------------------
-		
+
 		--------------------------------------------Run Transaction---------------------------------
 		
 		IF (@pTryRun = 'N' AND @pErrCode = 0)
@@ -7854,6 +7853,94 @@ BEGIN
 				WHERE 
 				(SELECT COUNT(*) FROM eTransferCentre WHERE wGuid = @pGUID) = 0        
   
+				------------------------ Insert eTransferCentre Dtl -----------------------------
+
+				BEGIN TRY
+
+					DECLARE @sIsTransfer CHAR(1) = 'N'
+					SELECT @sIsTransfer = CASE WHEN COUNT(DISTINCT wAgentCodeIn) > 1 THEN 'Y' ELSE 'N' END FROM #sTransferModelDtl 
+
+					--SELECT @sIsTransfer AS IsTransfer
+
+					--From
+					;WITH cteFmRecord AS (
+						SELECT tm.TranID, tm.wAgentCodeIn, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate, SUM(tm.wAmount) AS wAmount 
+						FROM #sTransferModelDtl tm WHERE tm.wTransferTranType = 'FROM' 
+						GROUP BY tm.TranID, tm.wAgentCodeIn, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate
+					)
+					--To
+					,cteToRecordSource AS (
+						SELECT tm.TranID, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate, SUM(tm.wAmount) AS wAmount 
+						FROM #sTransferModelDtl tm WHERE tm.wTransferTranType = 'TO'
+						GROUP BY tm.TranID, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate
+					),cteToRecord AS (
+						SELECT rt.* , stccl.wFxRate AS wFxRateToHKD, rt.wAmount * stccl.wFxRate AS wAmountHKD 
+						FROM cteToRecordSource rt
+						INNER JOIN #sTransferCentreCurrList stccl
+						ON rt.wCurrCode = stccl.wCurr
+						AND stccl.wToCurr = 'HKD'
+					)
+
+					INSERT INTO dbo.eTransferCentreDtl
+					(
+					    wGuid,
+					    wCompNo,
+					    wCageCodeIn,
+					    wCurDateTime,
+					    wShiftDate,
+					    wShift,
+					    wPeriodCodeIn,
+						wAgentCodeIn,
+					    wProcessType,
+					    wType,
+					    wSubType,
+					    wRelatType,
+					    wRelatSubType,
+					    wFmCurrCode,
+					    wFmAmount,
+					    wFxRate,
+					    wToCurrCode,
+					    wToAmount,
+					    wFxRateToHKD,
+					    wAmountHKD,
+					    wFreeHandlingFee,
+					    wIsTransfer
+					)
+		
+					SELECT @pGUID,
+						   @pCompNo,
+						   @pCageCodeIn,
+						   dbo.fnUTC8Now() AS wCurDateTime, 
+						   @pMainShiftDate AS wShiftDate,
+						   @pMainShift AS wShift,
+						   sp.wPeriodCodeIn AS wPeriodCodeIn,
+                           fr.wAgentCodeIn,
+                           RIGHT(@pGUID,3) AS wProcessType,
+                           fr.wTransferType AS wType,
+						   fr.wType AS wSubType,
+						   tr.wTransferType AS wRelatType,
+						   tr.wType AS wRelatSubType,
+						   fr.wCurrCode AS wFmCurrCode,
+                           fr.wAmount AS wFmAmount,
+						   fr.wFxRate AS wFxRate,
+                           tr.wCurrCode AS wToCurrCode,
+                           tr.wAmount AS wToAmount,
+						   tr.wFxRateToHKD AS wFxRateToHKD,
+						   tr.wAmountHKD AS wAmountHKD,
+                           @sIsFreeHandlingFee AS wFreeHandlingFee,
+						   @sIsTransfer AS wIsTransfer                           
+					FROM cteFmRecord fr 
+					INNER JOIN cteToRecord tr
+					ON tr.TranID = fr.TranID
+					INNER JOIN mSettlePeriod sp 
+					ON sp.wCompNo = @pCompNo AND sp.wCageCodeIn = @pCageCodeIn AND @pMainShiftDate between sp.wStartDate And sp.wEndDate;
+
+				END TRY
+				BEGIN CATCH
+				END CATCH
+		
+
+
 				/****************************************************************************/    
 				     
 				-- Skip RecalAgentIOU

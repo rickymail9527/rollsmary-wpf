@@ -54,7 +54,7 @@
                 >
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn DisplayMemberBinding="{Binding wBatchNo}" Header="{x:Static lang:Lang.wBatchNo}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wBatchNo}" Header="{x:Static lang:Lang.wBatchNo}" />-->
                         <GridViewColumn DisplayMemberBinding="{Binding AgentCode_Old}" Header="{x:Static lang:Lang.txtAgentCode_Display}" />
                         <GridViewColumn DisplayMemberBinding="{Binding AgentCName}" Header="{x:Static lang:Lang.txtAgentCName}" />
                         <GridViewColumn DisplayMemberBinding="{Binding AccountType_Org}" Header="{x:Static lang:Lang.txtAccountTypeFromOrg}" />

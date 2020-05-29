@@ -22,6 +22,7 @@ namespace RollsMary.Share.Global.OptionLst.Pit {
             _lst.Add(new Option() { Key = "TRANSFER", Title = Lang.txtTransfer });
             _lst.Add(new Option() { Key = "ADDCAPITAL", Title = Lang.txtAddCapital });
             _lst.Add(new Option() { Key = "CHECKIN", Title = Lang.txtCheckIn });
+            _lst.Add(new Option() { Key = "RETURN", Title = Lang.txtRepayment_action });
         }
 
         public static List<Option> Options { get { return _lst; } }

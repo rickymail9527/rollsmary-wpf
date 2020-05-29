@@ -15,7 +15,7 @@ CREATE PROCEDURE [spq].[GetPitTranDeletedList]
 	
 	Example Execution:
 	******************
-	exec [spq].[GetPitTranDeletedList] 18, '1800000001', '' , ''
+	exec [spq].[GetPitTranDeletedList] 10, '1000000001', '' , ''
 
 	*/
     @pCompNo			INT,
@@ -155,7 +155,7 @@ BEGIN
 	)
 	SELECT
     sstr.PitTranRID,
-	ISNULL(sstr.AgentCodeDisplay + cteard.CardCode + CASE WHEN ISNULL(sstr.RollTranSection, 0) <> 0 THEN ' (' + CAST(sstr.RollTranSection AS VARCHAR(3)) + ')' ELSE '' END , N'') AS AgentCodeDisplay,
+	sstr.AgentCodeDisplay +  ISNULL(cteard.CardCode,'') + CASE WHEN ISNULL(sstr.RollTranSection, 0) <> 0 THEN ' (' + CAST(sstr.RollTranSection AS VARCHAR(3)) + ')' ELSE '' END  AS AgentCodeDisplay,
 	sstr.AgentCName,
 	ISNULL(ctan.AuthName, N'') AS AuthName,
 	sstr.RollTranNo, -- added on 24/02/2020
