@@ -48,6 +48,10 @@ BEGIN
 				@sNow                       DATETIME2(7) = dbo.fnUTC8Now(),
 				@sCurYearMth			    VARCHAR(6);
 		
+		DECLARE @sAccTypeTranV2Json 	 NVARCHAR(MAX),--用于取eAgentAccountTypeTranV2交易記錄Json
+				@sAccTypeLogJson 		 NVARCHAR(MAX), --用于取SUNERP.dbo.AgentAccTypeLog的Json
+				@sUpdateHasErrorCount	INT = 0;
+		
 		DECLARE @pTestMode	INT = 0,
 				@pUpdBy BIGINT = 0;
 
@@ -315,7 +319,19 @@ BEGIN
 	END 
 	ELSE	
 	BEGIN
-		PRINT('-----')
+
+		DECLARE @pImportKey 		VARCHAR(50) = '',
+				@sBatchNo 			BIGINT = 0,
+				@sImportKeyCount 	INT = 0,
+				@pTotalImportData 	INT = 0,
+				@pImportOrgData 	NVARCHAR(max),
+				@pImportPreData 	NVARCHAR(MAX),
+				@pImportData 		NVARCHAR(MAX);
+
+		SELECT @sImportKeyCount = COUNT(*) FROM dbo.AgentAccTypeImport aati WITH(NOLOCK);
+		SELECT @pTotalImportData = COUNT(1) FROM #sResult_spimaat rs;
+		SELECT @pImportKey = CONCAT('AATI', RIGHT('00000'+ CAST(@sImportKeyCount AS VARCHAR(10)),5),'_',FORMAT(@sNow, 'yyyyMMdd_'),RIGHT(CONCAT('000',CAST(RAND()* 10000 AS INT)),4),'_',RIGHT(CONCAT('000',@pTotalImportData),4));
+		
 		UPDATE srs
 			SET srs.LevelDate_Org = aat.LevelDate,
 				srs.MemberDate_Org = aat.MemberDate,
@@ -341,8 +357,8 @@ BEGIN
 			SET @sCalJson = ''
 			SELECT @sCalBaseJson = (
 						SELECT pDate = @sNow, TestMode = @pTestMode, UpdDataSource ,
-								UpdDataAction = 'MANUAL_CHG_ACCT_TYPE', UpdDataTableName = 'mAgent', UpdDataTableRid = @sUpdDataTableRid,
-								SysRemark = CONCAT(N'#RF109手動編輯會籍 AgentCodeIn=',  @sUpdDataTableRid),
+								UpdDataAction = 'MANUAL_CHG_ACCT_TYPE', UpdDataTableName = 'AgentAccTypeImport', UpdDataTableRid = 0,
+								SysRemark = CONCAT(N'Import #RF209手動編輯會籍,ImportKey__',  @pImportKey, '__'),
 								ReturnResultSet = 'Y'
 								FROM #sBaseDataSet_spimaat AS sbdss
 								FOR JSON PATH
@@ -368,37 +384,74 @@ BEGIN
 				 PRINT(@sCalJson)
 				 PRINT(@pTestMode)
 
-				DECLARE @pImportKey VARCHAR(50) = '',
-						@sImportKeyCount INT = 0,
-						@pTotalImportData INT = 0,
-						@pImportOrgData NVARCHAR(max),
-						@pImportPreData NVARCHAR(MAX),
-						@pImportData NVARCHAR(MAX);
+			
+				SELECT TOP 1 @sBatchNo = aatl.BatchNo  FROM SUNERP.dbo.AgentAccTypeLog aatl WHERE aatl.SysRemark LIKE '%ImportKey__'+ @pImportKey +'__%';
 
-				SELECT @sImportKeyCount = COUNT(*) FROM dbo.AgentAccTypeImport aati WITH(NOLOCK);
-				SELECT @pTotalImportData = COUNT(1) FROM #sResult_spimaat rs;
-				SELECT @pImportKey = CONCAT('AATI', RIGHT('00000'+ CAST(@sImportKeyCount AS VARCHAR(10)),5),'_',FORMAT(@sNow, 'yyyyMMdd_'),RIGHT(CONCAT('000',CAST(RAND()* 10000 AS INT)),4),'_',RIGHT(CONCAT('000',@pTotalImportData),4));
+				SELECT @sAccTypeTranV2Json = (
+							SELECT eaattv.RowID,eaattv.wAgentCodeIn,eaattv.wAccountTypeTo, eaattv.wMemberDate, eaattv.wLevelDate FROM RollsMary.dbo.eAgentAccountTypeTranV2 AS eaattv WHERE eaattv.wBatchNo = @sBatchNo
+							FOR JSON PATH
+						);	
+						
+				SELECT @sAccTypeLogJson = (
+						SELECT aatl.AgentCodeIn, aatl.HasUpdate,aatl.UpdateHasError, aatl.UpdateErrorRemark
+							FROM sunerp.dbo.AgentAccTypeLog aatl
+							WHERE aatl.BatchNo = @sBatchNo
+							FOR JSON PATH
+					);	
+					
+				SELECT @sUpdateHasErrorCount = COUNT(1)  FROM sunerp.dbo.AgentAccTypeLog aatl WHERE aatl.BatchNo = @sBatchNo AND aatl.UpdateHasError = 'Y';					
+
 				SELECT @pImportOrgData = @pJson;
 				SELECT @pImportPreData = (SELECT * FROM #sResult_spimaat rs FOR JSON PATH);
 				SELECT @pImportData = (
-						SELECT rs.AgentCodeIn, rs.AgentCode_Old, rs.AccountType_Org, rs.AccountType_New, rs.LevelDate_ExtendMonth, rs.MemberDate_ExtendMonth, rs.SpecApprovalTypeTitle, 
+						SELECT rs.AgentCodeIn, aattv.RowID AS RefRid, rs.AgentCode_Old, rs.AccountType_Org, rs.AccountType_New, rs.LevelDate_ExtendMonth, rs.MemberDate_ExtendMonth, rs.SpecApprovalTypeTitle, 
 						rs.Remark, rs.LevelDate_New, rs.MemberData_New, 
 						rs.SpecApprovalType, rs.LevelDate_Org, rs.MemberDate_Org, rs.RuleGroup, rs.GradeUpRank, rs.ChkIsValid, 
 						rs.ChkErrMsg, rs.ChkIsValidAgent, rs.ChkIsValidAccountType, rs.ChkIsValidRemark, rs.ChkIsValidLevelDate, rs.ChkIsValidMemberDate 
 							FROM #sResult_spimaat rs
 							INNER JOIN RollsMary.dbo.eAgentAccountTypeTranV2 aattv ON aattv.wAgentCodeIn = rs.AgentCodeIn
-							WHERE aattv.wUpdDt >= @sNow
+							WHERE aattv.wBatchNo = @sBatchNo
 							FOR JSON PATH
 					);
 
 
 				INSERT INTO dbo.AgentAccTypeImport (CrtTimestamp, UpdBy, ImportKey, BatchNo, TotalImportData, ImportOrgData, ImportPreData, ImportData)
-					VALUES (@sNow, @pUpdBy, @pImportKey, 0, @pTotalImportData, ISNULL(@pImportOrgData,''), ISNULL(@pImportPreData,''), ISNULL(@pImportData,''));	
+					VALUES (@sNow, @pUpdBy, @pImportKey, @sBatchNo, @pTotalImportData, ISNULL(@pImportOrgData,''), ISNULL(@pImportPreData,''), ISNULL(@pImportData,''));	
 					
 			IF @pTestMode = 0
 				COMMIT
 			ELSE
-				ROLLBACK		
+				ROLLBACK
+				
+		
+		--有Error時， 寫入#sResult_spimaat
+		IF @sUpdateHasErrorCount > 0
+		BEGIN
+			CREATE TABLE #sAgentAccTypeLog_spimaat (
+				AgentCodeIn VARCHAR(14),
+				HasUpdate VARCHAR(1),
+				UpdateHasError CHAR(1),
+				UpdateErrorRemark NVARCHAR(500)
+			);
+
+			INSERT INTO #sAgentAccTypeLog_spimaat (AgentCodeIn, HasUpdate, UpdateHasError, UpdateErrorRemark)
+				SELECT AgentCodeIn, HasUpdate, UpdateHasError, UpdateErrorRemark
+					FROM OPENJSON(@sAccTypeLogJson)
+					WITH(
+						AgentCodeIn VARCHAR(14),
+						HasUpdate VARCHAR(1),
+						UpdateHasError CHAR(1),
+						UpdateErrorRemark NVARCHAR(500)
+					);
+
+			UPDATE ds
+					SET ds.ChkIsValid = 'N', 
+						ds.ChkErrMsg = LEFT(aatls.UpdateErrorRemark, 100)
+				FROM #sResult_spimaat ds
+				INNER JOIN #sAgentAccTypeLog_spimaat aatls ON aatls.AgentCodeIn = ds.AgentCodeIn
+				WHERE aatls.UpdateHasError = 'Y' 
+
+		END 		
 
 	END	
 
@@ -418,6 +471,8 @@ BEGIN
 		DROP TABLE #sAgentRuleGroup_spimaat;
 	IF OBJECT_ID('tempdb..#sResult_spimaat') IS NOT NULL
 		DROP TABLE #sResult_spimaat;
+    IF OBJECT_ID('tempdb..#sAgentAccTypeLog_spimaat') IS NOT NULL
+		DROP TABLE #sAgentAccTypeLog_spimaat;
 
 
 END
