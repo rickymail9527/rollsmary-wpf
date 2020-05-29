@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -40839,7 +40839,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 級別延伸日期(月).
+        ///   Looks up a localized string similar to 級別延伸
+        ///日期(月).
         /// </summary>
         public static string txtLevelDateExtMth {
             get {
@@ -44682,7 +44683,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 會籍延伸日期(月).
+        ///   Looks up a localized string similar to 會籍延伸
+        ///日期(月).
         /// </summary>
         public static string txtMemberDateExtMth {
             get {
@@ -78513,7 +78515,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 會籍導入預覽.
+        ///   Looks up a localized string similar to 會籍匯入資料预览.
         /// </summary>
         public static string typePOPUPAGENTACCTYPEIMPORTPREVIEW_Core {
             get {

@@ -33822,7 +33822,7 @@
     <value>退存卡申請管理設定</value>
   </data>
   <data name="typePOPUPAGENTACCTYPEIMPORTPREVIEW_Core" xml:space="preserve">
-    <value>會籍導入預覽</value>
+    <value>會籍匯入資料预览</value>
   </data>
   <data name="txtSpecApproveType_IC" xml:space="preserve">
     <value>內部條件</value>
@@ -33849,7 +33849,7 @@
     <value>特批至層級(新)</value>
   </data>
   <data name="txtLevelDateExtMth" xml:space="preserve">
-    <value>級別延伸日期(月)</value>
+    <value>級別延伸&#x0a;日期(月)</value>
   </data>
   <data name="txtLevelDateOrg" xml:space="preserve">
     <value>級別日期(舊)</value>
@@ -33858,7 +33858,7 @@
     <value>級別日期(新)</value>
   </data>
   <data name="txtMemberDateExtMth" xml:space="preserve">
-    <value>會籍延伸日期(月)</value>
+    <value>會籍延伸&#x0a;日期(月)</value>
   </data>
   <data name="txtMemberDateOrg" xml:space="preserve">
     <value>會籍日期(舊)</value>
