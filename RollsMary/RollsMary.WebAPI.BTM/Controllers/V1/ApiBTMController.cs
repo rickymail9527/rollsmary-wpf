@@ -50,13 +50,21 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
                         _rtn.wMessage = "Missing AgentCodeIn";
                     } else {
                         using (BTMDataContext _dc = new BTMDataContext(__cs_API)) {
-                            var result = _dc.BTM_GetAgentInfoByQR(long.Parse(parameters[4])).ToList();//use agent code to search agent info
-                            if (result != null && result.Count() > 0) {
-                                _rtn.wAgentCodeIn = result[0].wAgentCodeIn;
-                                _rtn.wAgentCodeIn_Auth = result[0].wAgentCodeIn_Auth;
-                                _rtn.wAgentCode = result[0].wAgentCode;
-                                _rtn.wIdentity = result[0].wType;
-                                _rtn.wAgentName = result[0].wCName;
+                            List<BTM_GetAgentInfoByQRResult> _lst = _dc.BTM_GetAgentInfoByQR(long.Parse(parameters[4])).ToList();//use agent code to search agent info
+                            if (_lst != null && _lst.Count() > 0) {
+                                BTM_GetAgentInfoByQRResult _result = new BTM_GetAgentInfoByQRResult();
+                                _result = _lst.FirstOrDefault();
+
+                                _rtn.wAgentCodeIn = _result.wAgentCodeIn;
+                                _rtn.wAgentCodeIn_Auth = _result.wAgentCodeIn_Auth;
+                                _rtn.wAgentCode = _result.wAgentCode;
+                                _rtn.wIdentity = _result.wType;
+                                _rtn.wAgentName = _result.wCName;
+                                _rtn.wAuSunTrip = _result.wAuSunTrip;
+                                _rtn.wAuShopping = _result.wAuShopping;
+                                _rtn.wAuRest = _result.wAuRest;
+                                _rtn.wOutLine = _result.wOutLine;
+                                _rtn.wIVRLocked = _result.wIVRLocked;
                                 _rtn.wCode = 0;
                                 _rtn.wMessage = "Success";
                             } else {
@@ -197,6 +205,13 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
                         } else {
                             _rtn.wOutstandingShoping = _rtn.wOutstandingPoints;
                         }
+
+                        //OP#37124, [新會籍] 手機Apps查數易上QR code 消費
+                        decimal _aentCardLimit = 0;
+                        _aentCardLimit = _dc.BTM_GetAgentCardLimit(pRt.wAgentCodeIn).FirstOrDefault().wAgentCardLimitAmt ?? 0;
+
+                        _rtn.wOutstandingPoints = _rtn.wOutstandingPoints + _aentCardLimit;
+                        _rtn.wOutstandingShoping = _rtn.wOutstandingShoping + _aentCardLimit;
 
                         if (_code == 0) {
                             _rtn.wCode = _code ?? 0;

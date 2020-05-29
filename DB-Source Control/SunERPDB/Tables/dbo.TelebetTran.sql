@@ -22,7 +22,7 @@ CREATE TABLE [dbo].[TelebetTran]
 [UpdDT] [datetime2] NOT NULL,
 [IsSCGunner] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_TelebetTran_IsSCGunner] DEFAULT ('N'),
 [UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_TelebetTran_UUID] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -96,11 +96,11 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetTran] ADD CONSTRAINT [PK_TelebetTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetTran] ADD CONSTRAINT [PK_TelebetTran] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_TelebetTran02] ON [dbo].[TelebetTran] ([AdmissionID]) INCLUDE ([Ratio]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_TelebetTran02] ON [dbo].[TelebetTran] ([AdmissionID]) INCLUDE ([Ratio])
 GO
-CREATE NONCLUSTERED INDEX [PI_TelebetTran01] ON [dbo].[TelebetTran] ([AgentCodeIn], [CustomerRID], [AdmissionID], [CurrCode]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_TelebetTran01] ON [dbo].[TelebetTran] ([AgentCodeIn], [CustomerRID], [AdmissionID], [CurrCode])
 GO
-CREATE NONCLUSTERED INDEX [PI_TelebetTran03] ON [dbo].[TelebetTran] ([SysStage], [UpdDT]) INCLUDE ([CompNo], [UpdBy]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_TelebetTran03] ON [dbo].[TelebetTran] ([SysStage], [UpdDT]) INCLUDE ([CompNo], [UpdBy])
 GO

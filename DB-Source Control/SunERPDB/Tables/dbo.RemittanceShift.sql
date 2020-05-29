@@ -11,7 +11,7 @@ CREATE TABLE [dbo].[RemittanceShift]
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL,
 [AuthBy] [bigint] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[RemittanceShift] ADD CONSTRAINT [PK_RemittanceShift] PRIMARY KEY CLUSTERED  ([CageCodeIn], [RemittanceDate] DESC) ON [OLTP_DFG]
+ALTER TABLE [dbo].[RemittanceShift] ADD CONSTRAINT [PK_RemittanceShift] PRIMARY KEY CLUSTERED  ([CageCodeIn], [RemittanceDate] DESC)
 GO

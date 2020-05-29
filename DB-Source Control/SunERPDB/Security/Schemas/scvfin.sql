@@ -1,5 +1,3 @@
 CREATE SCHEMA [scvfin]
 AUTHORIZATION [dbo]
 GO
-GRANT SELECT ON SCHEMA:: [scvfin] TO [scvfin]
-GO

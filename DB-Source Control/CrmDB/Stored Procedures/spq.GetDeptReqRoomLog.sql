@@ -14,6 +14,7 @@ BEGIN
         wAgentCodeIn, 
         wRemark, 
         wRemarkDt = FORMAT(wRemarkDt, 'yyyy-MM-dd HH:mm:ss'), 
+        wIsHighly,
         wStatus, 
         wCrtBy, 
         wCrtDt, 

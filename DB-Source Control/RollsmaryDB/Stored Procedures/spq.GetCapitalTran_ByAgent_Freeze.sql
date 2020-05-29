@@ -21,7 +21,7 @@ BEGIN
 		FROM dbo.eCapitalTran AS ectfd WITH (nolock)
 		INNER JOIN dbo.mAgentIOU mai  WITH (nolock)
 		ON ectfd.wIOURefNo = mai.wRefNo
-		WHERE ectfd.wStatus = 'O' AND ectfd.wTranType = 'CS'
+		WHERE ectfd.wStatus = 'O' AND ectfd.wTranType = 'CS' AND ectfd.wType = 'F'
 		--UNION ALL
 		--SELECT RowID, wIOURefNo, wIOURid, wIOUType, wCurrCode, wFreezeAmt, wSettleAmt, wIOUAgentCodeIn, wAgentCodeIn, wEndDate 
 		--FROM arch.vwCapitalTranFreezeDtl AS vctfd WITH (nolock) 

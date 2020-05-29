@@ -29,7 +29,7 @@ CREATE TABLE [dbo].[eBookingHotel]
 [wCounterRid] [bigint] NOT NULL CONSTRAINT [DF_eBookingHotel_wCounterRid_1] DEFAULT ((-1)),
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingHotel_wStatus] DEFAULT ('A'),
 [wSource] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBookingH__wSour__211948E4] DEFAULT ('CRM')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingHotel] ADD CONSTRAINT [PK_eBookingHotel] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingHotel] ADD CONSTRAINT [PK_eBookingHotel] PRIMARY KEY CLUSTERED  ([RowID])
 GO

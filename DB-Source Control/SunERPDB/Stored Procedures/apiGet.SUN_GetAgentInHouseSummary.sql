@@ -25,13 +25,14 @@ CREATE PROCEDURE [apiGet].[SUN_GetAgentInHouseSummary]
 )
 AS
 --DECLARE 
---	@pAgentCodeIn	VARCHAR(14) = '4000032376',		
---	@pDate			DATE = '2019-06-11',
---	@pCompNo		INT = 52,
---	@pCageCodeIn	VARCHAR(14) = '5200000001',
+--	@pAgentCodeIn	VARCHAR(14) = '1600035700',		
+--	@pDate			DATE = '2019-03-03',
+--	@pCompNo		INT = 0,
+--	@pCageCodeIn	VARCHAR(14) = '',
 --	@pType          VARCHAR(3)='All' 
 BEGIN
 	SET NOCOUNT ON;
+
 	--FOR DBML
 	
 	--DECLARE @sRtnLst AS TABLE (
@@ -178,55 +179,47 @@ BEGIN
 		                        @pDateTime = @sDateTime, -- varchar(20)
 								@pUseArch = @sUseArchRollTran OUTPUT;	--varchar(1)
 
-	SELECT pt.RowID AS PitTranRID
-	INTO #tmpPit
-	from dbo.PitTran pt  with (nolock)
-    INNER JOIN #subAgentCodeInRolling sub ON pt.AgentCodeIn = sub.wAgentCodeIn
-	WHERE (pt.PitDate = @pDate or (@pDate is null And pt.PitDate between @sStartDate and @sEndDate))
-		  and (pt.CompNo = @pCompNo or @pCompNo =0)
-		  AND (pt.CageCodeIn = @pCageCodeIn OR @pCageCodeIn = '')
-		  AND pt.RecStatus IN ('A','T')
-
-	SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt
-	INTO #tmpPitTranCapital
-	FROM  #tmpPit AS pt
-	INNER JOIN dbo.PitTranCapital  ptc ON ptc.PitTranRID = pt.PitTranRID 
-	AND ptc.RecType = 'Capital' AND ptc.RecStatus = 'A'	
-	GROUP BY ptc.PitTranRID
-
-	SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt 
-	INTO #tmpPitTranLeave  
-	FROM  #tmpPit AS pt
-	INNER JOIN dbo.PitTranCapital  ptc ON ptc.PitTranRID = pt.PitTranRID 
-	AND ptc.RecType = 'Leave' AND ptc.RecStatus = 'A'
-	GROUP BY ptc.PitTranRID
-	
-	--;With cteAllRollTran AS
-	--(
-	--	Select RowID, wAgentCodeIn, wTranNo, wRolling, wShowType, wTelbSessionID, wRefNoOperate from RollsMary.arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
-	--	UNION ALL
-	--	Select RowID, wAgentCodeIn, wTranNo, wRolling, wShowType, wTelbSessionID, wRefNoOperate from RollsMary.dbo.eRollTran WITH (nolock)
-	--),
-	;WITH cteChkContinueByRollTranNo as (
+	;With cteAllRollTran AS
+	(
+		Select RowID, wAgentCodeIn, wTranNo, wRolling, wShowType, wTelbSessionID, wRefNoOperate from RollsMary.arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+		UNION ALL
+		Select RowID, wAgentCodeIn, wTranNo, wRolling, wShowType, wTelbSessionID, wRefNoOperate from RollsMary.dbo.eRollTran WITH (nolock)
+	),
+	cteChkContinueByRollTranNo as (
 		SELECT pt.RollTranNo AS wRollTranNo
 				from dbo.PitTran pt  with (nolock)
-				inner join Rollsmary.dbo.eRollTran rt with (nolock) on rt.wTranNo=pt.RollTranNo 
+				inner join cteAllRollTran rt with (nolock) on rt.wTranNo=pt.RollTranNo 
                 INNER JOIN #subAgentCodeInRolling sub ON rt.wAgentCodeIn = sub.wAgentCodeIn
 				WHERE (pt.PitDate = @pDate or (@pDate is null And pt.PitDate between @sStartDate and @sEndDate))
 					  and (pt.CompNo = @pCompNo or @pCompNo =0)
 					  AND (pt.CageCodeIn = @pCageCodeIn OR @pCageCodeIn = '')
+					  AND pt.RecStatus <>'D'
 				--	   and isnull(cwt.wRelateCustWLTranRID ,'0')<>0
     	GROUP BY pt.RollTranNo
-	)
+	),
+	ctePitTranCapitalAmt AS (
+		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
+		FROM  dbo.PitTranCapital  ptc 
+		WHERE ptc.RecType='Capital'
+		AND ptc.RecStatus ='A'
+		GROUP BY ptc.PitTranRID
+     ),
+		ctePitTranLevelAmt AS (
+		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
+		FROM  dbo.PitTranCapital  ptc 
+		WHERE ptc.RecType='Leave'
+		AND ptc.RecStatus ='A'
+		GROUP BY ptc.PitTranRID
+	 )
 	insert into #sCustWinLossTran (RowID , wWinLoss, wRollTranNo, wRelateCustWLTranRID, wAgentCodeIn, wRolling, wShowType, rt.wTelbSessionID, wRefNoOperate)
 		SELECT pt.RowID AS RowID ,(ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) AS wWinLoss, pt.RollTranNo AS RollTranNo,0 AS  wRelateCustWLTranRID, rt.wAgentCodeIn, rt.wRolling, rt.wShowType, rt.wTelbSessionID, rt.wRefNoOperate 
 					from 
 						dbo.PitTran pt with (nolock)
 					LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-					LEFT JOIN  #tmpPitTranCapital ptc  ON ptc.PitTranRID = pt.RowID
-			        LEFT JOIN  #tmpPitTranLeave ptl ON ptl.PitTranRID = pt.RowID
+					LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
+			        LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
 					inner join 
-						Rollsmary.dbo.eRollTran AS rt with (index(PI_eRollTran01) nolock) on rt.wTranNo=pt.RollTranNo 
+						cteAllRollTran rt with (index(PI_eRollTran01) nolock) on rt.wTranNo=pt.RollTranNo 
 					INNER JOIN 
                     	#subAgentCodeInRolling sub ON rt.wAgentCodeIn = sub.wAgentCodeIn
 					LEFT JOIN
@@ -237,6 +230,7 @@ BEGIN
 						  )
 						  and (pt.CompNo =@pCompNo or @pCompNo =0)
 						  AND (pt.CageCodeIn = @pCageCodeIn OR @pCageCodeIn = '')	
+						  AND pt.RecStatus <>'D'
 
 	;With cteWinLossDtl as (
 		Select 
@@ -251,16 +245,17 @@ BEGIN
 		SELECT  cwld.wRollTranNo as wTranNo, COUNT(*) AS wCustomerCount
 				from dbo.PitTran pt  with (nolock)
 				INNER JOIN cteWinLossDtl cwld ON pt.RowID = cwld.RowID and pt.RollTranNo=cwld.wRollTranNo
+				WHERE pt.RecStatus <>'D'
 				--inner join eRollTran rt with (nolock) on rt.wTranNo=cwt.wRollTranNo 
 		GROUP BY cwld.wRollTranNo
 	
 	),
-	--cteAllRollTran AS
-	--(
-	--	Select RowID, wAgentCodeIn, wTranNo, wRolling, wShowType, wTelbSessionID, wRefNoOperate from RollsMary.arch.vwRollTran WITH (nolock)
-	--	UNION ALL
-	--	Select RowID, wAgentCodeIn, wTranNo, wRolling, wShowType, wTelbSessionID, wRefNoOperate from RollsMary.dbo.eRollTran WITH (nolock)
-	--),
+	cteAllRollTran AS
+	(
+		Select RowID, wAgentCodeIn, wTranNo, wRolling, wShowType, wTelbSessionID, wRefNoOperate from RollsMary.arch.vwRollTran WITH (nolock)
+		UNION ALL
+		Select RowID, wAgentCodeIn, wTranNo, wRolling, wShowType, wTelbSessionID, wRefNoOperate from RollsMary.dbo.eRollTran WITH (nolock)
+	),
 	cteWinLoss AS (
 		SELECT pt.RowID, pt.PitDate AS wDate, pt.CompNo AS wCompNo, pt.CageCodeIn AS wCageCodeIn, pt.CurrCode AS wCurrCode , pt.AgentCodeIn AS wAgentCodeIn,  
 		 ptc.CustName AS wCustName, 
@@ -291,10 +286,11 @@ BEGIN
 			     WHEN ISNULL(rt.wShowType,'') IN ('B','BG','BE') THEN 'B' ELSE '' END AS wType
 			FROM dbo.PitTran pt  with (nolock)	
 			INNER JOIN cteWinLossDtl cwld ON pt.RowID = cwld.RowID
-			LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS') 
+			LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'
 			LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
-			inner join Rollsmary.dbo.eRollTran rt with (nolock) on rt.wTranNo=pt.RollTranNo 
+			inner join cteAllRollTran rt with (nolock) on rt.wTranNo=pt.RollTranNo 
 			INNER JOIN cteRollingCount rc ON rc.wTranNo = pt.RollTranNo
+			WHERE pt.RecStatus <>'D'
 	)
 	INSERT INTO #sRtn (RowID, wCustomer_In,	wCustomer_Out,	wCustomer_Total, 
 						wCompNo,wCompCName, wCageCodeIn, wCageCName,
@@ -564,6 +560,7 @@ UNION ALL
 			#sRtn s ON s.RowID=pt.RowID
 		WHERE 
 			s.RowID>0
+			AND pt.RecStatus <>'D'
 		GROUP BY 
 			pt.RollTranNo 
 	 ), 
@@ -574,6 +571,7 @@ UNION ALL
 		FROM dbo.PitTran pt (NOLOCK) 
         INNER JOIN cteTranNoLst tmp ON pt.RollTranNo = tmp.wRollTranNo
 		WHERE pt.PitDate <=@sLastDate
+		AND pt.RecStatus <>'D'
 	 ), 
 	cteRemarkHist AS (
 		SELECT			 
@@ -583,8 +581,11 @@ UNION ALL
 			 ptc.LeaveAction AS  wAction,
 			 ptc.RecType AS  wRemarkType,
 			 wl.wRollTranNo
-		FROM cteWinLoss wl
-		INNER JOIN dbo.PitTranCapital ptc WITH (NOLOCK)	ON wl.RowID =ptc.PitTranRID
+		FROM 
+		dbo.PitTranCapital ptc WITH (NOLOCK)		
+		INNER JOIN 
+			cteWinLoss wl ON wl.RowID =ptc.PitTranRID 
+		WHERE ptc.RecStatus ='A'
 		--WHERE 
 		--	 ptc.PitDate IS NULL
 	
@@ -659,13 +660,10 @@ UNION ALL
 		DROP TABLE #subAgentCodeInRolling
 	IF OBJECT_ID('tempdb..#sCustWinLossTran') IS NOT NULL
 		DROP TABLE #sCustWinLossTran		
-	IF OBJECT_ID('tempdb..#tmpPit') IS NOT NULL
-		DROP TABLE #tmpPit
-	IF OBJECT_ID('tempdb..#tmpPitTranCapital') IS NOT NULL
-		DROP TABLE #tmpPitTranCapital
-	IF OBJECT_ID('tempdb..#tmpPitTranLeave') IS NOT NULL
-		DROP TABLE #tmpPitTranLeave
+	
+
 END
+
 
 
 

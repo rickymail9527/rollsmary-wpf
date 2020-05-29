@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[mVendor]
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mVendor_wStatus] DEFAULT ('A'),
 [wCrtDt] [datetime2] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mVendor] ADD CONSTRAINT [PK_mVendor] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mVendor] ADD CONSTRAINT [PK_mVendor] PRIMARY KEY CLUSTERED  ([RowID])
 GO

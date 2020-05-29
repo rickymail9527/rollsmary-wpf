@@ -30,3 +30,5 @@ CREATE TABLE [dbo].[eCapitalTranFreezeSource]
 GO
 ALTER TABLE [dbo].[eCapitalTranFreezeSource] ADD CONSTRAINT [PK_eCapitalTranFreezeSource] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
 GO
+CREATE NONCLUSTERED INDEX [PI_eCapitalTranFreezeSource_01] ON [dbo].[eCapitalTranFreezeSource] ([wBatchGuid], [wGuid], [wRefRid], [wRefNo], [wType], [wTranType], [wStatus]) INCLUDE ([wAmount], [wAmount_Org], [wCurrCode], [wCurrCode_Org], [wSourceType], [wTotSetAmt], [wTotSetAmt_Org]) ON [OLTP_DFG]
+GO

@@ -16,7 +16,7 @@ CREATE TABLE [dbo].[AgentFollowMovementDtl]
 [CrtDt] [datetime2] NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDt] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[AgentFollowMovementDtl] ADD CONSTRAINT [PK__AgentFol__FFEE745179A4778F] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentFollowMovementDtl] ADD CONSTRAINT [PK__AgentFol__FFEE745179A4778F] PRIMARY KEY CLUSTERED  ([RowID])
 GO

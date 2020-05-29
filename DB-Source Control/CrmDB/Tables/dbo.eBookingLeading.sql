@@ -25,9 +25,9 @@ CREATE TABLE [dbo].[eBookingLeading]
 [wBookingStatus] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingLeading_wBookingStatus] DEFAULT ('P'),
 [wUseBlackCard] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingLeading_wUseBlackCard] DEFAULT ('N'),
 [wUnqualifiedRid] [bigint] NOT NULL CONSTRAINT [DF_eBookingLeading_wUnqualifiedRid] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingLeading] ADD CONSTRAINT [PK_eBookingLeading] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingLeading] ADD CONSTRAINT [PK_eBookingLeading] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBookingLeading_01] ON [dbo].[eBookingLeading] ([wBookingRid], [wStatus]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBookingLeading_01] ON [dbo].[eBookingLeading] ([wBookingRid], [wStatus])
 GO

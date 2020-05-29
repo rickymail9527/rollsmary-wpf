@@ -18,7 +18,7 @@ CREATE TABLE [dbo].[SMSHoldLog]
 [QueueType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__SMSHoldLog__QueueType] DEFAULT (''),
 [Priority] [int] NOT NULL CONSTRAINT [DF__SMSHoldLog__Priority] DEFAULT ((5)),
 [UpdDT] [datetime2] NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[SMSHoldLog] ADD CONSTRAINT [PK_SMSHoldLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[SMSHoldLog] ADD CONSTRAINT [PK_SMSHoldLog] PRIMARY KEY CLUSTERED  ([RowID])
 GO

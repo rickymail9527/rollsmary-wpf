@@ -20,7 +20,7 @@ CREATE TABLE [dbo].[CreditControlNoticeActionLog]
 [SupervisorStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CreditControlNoticeActionLog_SupervisorStatus] DEFAULT ('P'),
 [PresidentSuggestion] [nvarchar] (1000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CreditControlNoticeActionLog_PresidentSuggestion] DEFAULT (''),
 [UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__CreditCont__UUID__391C8655] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[CreditControlNoticeActionLog] ADD CONSTRAINT [PK_CreditControlNoticeActionLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[CreditControlNoticeActionLog] ADD CONSTRAINT [PK_CreditControlNoticeActionLog] PRIMARY KEY CLUSTERED  ([RowID])
 GO

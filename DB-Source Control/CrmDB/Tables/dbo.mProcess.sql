@@ -8,7 +8,7 @@ CREATE TABLE [dbo].[mProcess]
 [wStatus] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mProcess_wStatus] DEFAULT ('A'),
 [wUpdDt] [datetime2] NOT NULL,
 [wCrtDt] [datetime2] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mProcess] ADD CONSTRAINT [PK_mProcess] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mProcess] ADD CONSTRAINT [PK_mProcess] PRIMARY KEY CLUSTERED  ([RowID])
 GO

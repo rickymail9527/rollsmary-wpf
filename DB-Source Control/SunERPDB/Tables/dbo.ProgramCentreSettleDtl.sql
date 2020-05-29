@@ -20,7 +20,7 @@ CREATE TABLE [dbo].[ProgramCentreSettleDtl]
 [FxRate] [numeric] (12, 6) NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[ProgramCentreSettleDtl] ADD CONSTRAINT [PK_ProgramCentreSettleDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[ProgramCentreSettleDtl] ADD CONSTRAINT [PK_ProgramCentreSettleDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO

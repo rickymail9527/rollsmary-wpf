@@ -41,6 +41,12 @@ BEGIN
 		OverdueAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealRtnAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealPenaltyRtnAmt	NUMERIC(18, 4), -- added on 18/03/2020
+		-- OP# 38519  分期方案管理
+		ReturnType			VARCHAR(15), -- added on 15/05/2020
+		TotalRtnAmt			NUMERIC(18,4),  -- added on 15/05/2020
+		CurrPeriod			INT, -- added on 15/05/2020
+		TotalPeriod			INT, -- added on 15/05/2020
+		--
 		RecStatus			CHAR(1),
 		UpdBy				BIGINT,
 		UpdByCName			NVARCHAR(30),
@@ -78,6 +84,10 @@ BEGIN
     ccs.OverdueAmt,
     ccs.RealRtnAmt,
     ccs.RealPenaltyRtnAmt,
+	ccs.ReturnType, -- added on 15/05/2020
+	ccs.TotalRtnAmt,  -- added on 15/05/2020
+	ccs.CurrPeriod, -- added on 15/05/2020
+	ccs.TotalPeriod, -- added on 15/05/2020
     ccs.RecStatus,
     ccs.UpdBy,
 	ISNULL(mu.wCName, N'') AS UpdByCName,

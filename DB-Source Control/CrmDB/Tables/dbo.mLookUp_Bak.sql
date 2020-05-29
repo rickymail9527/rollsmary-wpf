@@ -14,5 +14,5 @@ CREATE TABLE [dbo].[mLookUp_Bak]
 [wCrtDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [CRM_DATA]
+)
 GO

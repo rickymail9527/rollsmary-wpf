@@ -57,7 +57,10 @@ BEGIN
 	    UpdDT				DATETIME2(7),
 		RecordState			VARCHAR(1)
 	);
-
+	--SELECT
+ --       RowID
+	--FROM @vDataSet_SetCreditControlAsset
+	--RETURN
 	-- insert baseJson and Json into temp tables 
 
 	INSERT INTO @BaseJsonDataTable

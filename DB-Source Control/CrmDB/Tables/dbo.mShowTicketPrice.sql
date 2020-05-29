@@ -11,7 +11,7 @@ CREATE TABLE [dbo].[mShowTicketPrice]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mShowTicketPrice] ADD CONSTRAINT [PK__mShowTic__FFEE745138ACFA11] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mShowTicketPrice] ADD CONSTRAINT [PK__mShowTic__FFEE745138ACFA11] PRIMARY KEY CLUSTERED  ([RowID])
 GO

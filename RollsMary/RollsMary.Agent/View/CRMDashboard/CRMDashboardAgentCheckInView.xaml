@@ -264,7 +264,10 @@
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtEndTime}" DisplayMemberBinding="{Binding wRealEndTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wWinLossHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}" DisplayMemberBinding="{Binding wPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlayTypeLst.Options}}" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtBPlayRefNo2}" DisplayMemberBinding="{Binding wRefNoBPlay}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wRefNoBPlay}" Header="{x:Static lang:Lang.txtBPlayRefNo}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wRefNoATA}" Header="{x:Static lang:Lang.txtATARefNo}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wOperateTranNo}" Header="{x:Static lang:Lang.txtOperateTranNo}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wSecretPlay}" Header="{x:Static lang:Lang.txtIsSecretPlay}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtCustWinLoss}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 </GridView>

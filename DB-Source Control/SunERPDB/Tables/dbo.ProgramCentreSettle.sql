@@ -23,7 +23,7 @@ CREATE TABLE [dbo].[ProgramCentreSettle]
 [NetRewardsAmtHKD] [numeric] (18, 4) NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[ProgramCentreSettle] ADD CONSTRAINT [PK_ProgramCentreSettle] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[ProgramCentreSettle] ADD CONSTRAINT [PK_ProgramCentreSettle] PRIMARY KEY CLUSTERED  ([RowID])
 GO

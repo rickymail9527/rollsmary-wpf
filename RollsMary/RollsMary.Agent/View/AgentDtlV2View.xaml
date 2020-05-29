@@ -2466,6 +2466,18 @@
                                         Margin="20,0,0,0"
                                         VerticalAlignment="Center"
                                         VerticalContentAlignment="Center"
+                                        Content="{x:Static lang:Lang.txtFreeHandlingFee}">
+                                        <CheckBox.IsChecked>
+                                            <Binding
+                                                Converter="{StaticResource CheckBoxValConverter}"
+                                                Mode="TwoWay"
+                                                Path="AgentExtResult.wFreeHandlingFee" />
+                                        </CheckBox.IsChecked>
+                                    </CheckBox>
+                                    <CheckBox
+                                        Margin="20,0,0,0"
+                                        VerticalAlignment="Center"
+                                        VerticalContentAlignment="Center"
                                         Content="{x:Static lang:Lang.txtRollingSMSUnderAgent}">
                                         <CheckBox.IsChecked>
                                             <Binding

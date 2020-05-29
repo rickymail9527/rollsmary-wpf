@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[mCustomQueryTargetGroup]
 [wCrtDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mCustomQueryTargetGroup] ADD CONSTRAINT [PK_mCustomQueryTargetGroup] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mCustomQueryTargetGroup] ADD CONSTRAINT [PK_mCustomQueryTargetGroup] PRIMARY KEY CLUSTERED  ([RowID])
 GO

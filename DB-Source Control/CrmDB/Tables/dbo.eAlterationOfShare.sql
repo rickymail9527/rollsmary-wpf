@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[eAlterationOfShare]
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wHandler] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eAlterationOfShare] ADD CONSTRAINT [PK_eAlterationOfShare] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eAlterationOfShare] ADD CONSTRAINT [PK_eAlterationOfShare] PRIMARY KEY CLUSTERED  ([RowID])
 GO

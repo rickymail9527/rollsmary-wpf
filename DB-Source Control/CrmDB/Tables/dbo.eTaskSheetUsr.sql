@@ -10,5 +10,5 @@ CREATE TABLE [dbo].[eTaskSheetUsr]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO

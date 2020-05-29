@@ -4,7 +4,7 @@ CREATE TABLE [dbo].[AgentProfileSet]
 [EnableAppsSetting] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileSet_EnableAppsSetting] DEFAULT ('Y'),
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -83,5 +83,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[AgentProfileSet] ADD CONSTRAINT [PK_AgentProfileSet] PRIMARY KEY CLUSTERED  ([AgentCodeIn]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentProfileSet] ADD CONSTRAINT [PK_AgentProfileSet] PRIMARY KEY CLUSTERED  ([AgentCodeIn])
 GO

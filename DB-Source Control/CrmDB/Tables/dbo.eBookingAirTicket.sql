@@ -25,11 +25,11 @@ CREATE TABLE [dbo].[eBookingAirTicket]
 [wFlightType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingAirTicket_wFlightType] DEFAULT ((-1)),
 [wBookingStatus] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingAirTicket_wStatus] DEFAULT ('P'),
 [wUnqualifiedRid] [bigint] NOT NULL CONSTRAINT [DF_eBookingAirTicket_wUnqualifiedRid] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingAirTicket] ADD CONSTRAINT [PK_eBookingAirTicket] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingAirTicket] ADD CONSTRAINT [PK_eBookingAirTicket] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBookingAirTicket_01] ON [dbo].[eBookingAirTicket] ([wBookingRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBookingAirTicket_01] ON [dbo].[eBookingAirTicket] ([wBookingRid])
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'Additional expenses for services: e.g. Handling fee for correction of tickets ', 'SCHEMA', N'dbo', 'TABLE', N'eBookingAirTicket', 'COLUMN', N'wAdditionalExp'
 GO

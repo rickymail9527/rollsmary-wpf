@@ -26,7 +26,7 @@ CREATE TABLE [dbo].[AgentProfileCommSetVersionDtl]
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_AgentProfileCommSetVersionDtl_UpdBy] DEFAULT ((0)),
 [OrgUpdDT] [datetime2] NOT NULL CONSTRAINT [DF_AgentProfileCommSetVersionDtl_UpdDT1] DEFAULT ([dbo].[fnUTC8Now]()),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_AgentProfileCommSetVersionDtl_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[AgentProfileCommSetVersionDtl] ADD CONSTRAINT [PK_AgentProfileCommSetVersionDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentProfileCommSetVersionDtl] ADD CONSTRAINT [PK_AgentProfileCommSetVersionDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO

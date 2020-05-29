@@ -12,7 +12,9 @@ CREATE TABLE [dbo].[OtherContact]
 [CrtBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL,
 [UpdBy] [bigint] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[OtherContact] ADD CONSTRAINT [PK_dbo.OtherContact] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[OtherContact] ADD CONSTRAINT [PK_dbo.OtherContact] PRIMARY KEY CLUSTERED  ([RowID])
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'''A'': Active, ''T'': Terminated', 'SCHEMA', N'dbo', 'TABLE', N'OtherContact', 'COLUMN', N'RecStatus'
 GO

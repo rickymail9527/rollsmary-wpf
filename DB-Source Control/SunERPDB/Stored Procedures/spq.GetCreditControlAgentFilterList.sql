@@ -1316,14 +1316,14 @@ BEGIN
 				ccc.AppointmentDate,
 				ccs.SolutionExpDate,
 				ccs.SolutionStatus,
-				cccl.RecStartDate AS LitigateDate,
+				ccl.LitigateStartDate AS LitigateDate,
 				ccca.RecStartDate AS AssetDate
 			FROM #sAgentFilterList_Filter safl
 			INNER JOIN dbo.CreditControlContact ccc
 				ON ccc.AgentCodeIn = safl.AgentCodeIn
-			LEFT JOIN dbo.CreditControlContactDtl cccl -- 訴訟
-				ON ccc.RowID = cccl.ContactRID
-				AND cccl.RecType = 'LITIGATE'
+			LEFT JOIN dbo.CreditControlLitigate AS ccl -- 訴訟 OP#38413
+				ON ccl.AgentCodeIn = safl.AgentCodeIn
+				AND ccl.RecStatus = 'A'
 			LEFT JOIN dbo.CreditControlContactDtl ccca -- 資產
 				ON ccc.RowID = ccca.ContactRID
 				AND ccca.RecType = 'ASSET'
@@ -1365,7 +1365,7 @@ BEGIN
 				AND 
 				(-- 訴訟日期
 					(@sLitigateDateFm IS NULL AND @sLitigateDateTo IS NULL)
-					OR cccl.RecStartDate BETWEEN @sLitigateDateFm AND @sLitigateDateTo)
+					OR ccl.LitigateStartDate BETWEEN @sLitigateDateFm AND @sLitigateDateTo)
 				AND 
 				(-- 資產處置日期
 					(@sAssetDateFm IS NULL AND @sAssetDateTo IS NULL)
@@ -1828,8 +1828,9 @@ BEGIN
 				ON safl.AgentCodeIn = pt.AgentCodeIn
 			INNER JOIN dbo.PitTranCust ptc
 				ON ptc.PitTranRID = pt.RowID
-				AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
-					OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST'))
+				AND ptc.IsCust = 'Y'
+				--AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
+				--	OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST'))
 			WHERE 
 				pt.RecStatus <> 'D'
 				AND ptc.CustName LIKE '%' + @sBorrower + '%'

@@ -11,7 +11,7 @@ CREATE TABLE [dbo].[AgentAccTypeSynLog]
 [QueryStr] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentAccTypeSynLog_QueryStr] DEFAULT (''),
 [PostData] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentAccTypeSynLog_PostData] DEFAULT (''),
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_AgentAccTypeSynLog_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[AgentAccTypeSynLog] ADD CONSTRAINT [PK_AgentAccTypeSynLog] PRIMARY KEY CLUSTERED  ([AgentCodeIn], [ApiName]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentAccTypeSynLog] ADD CONSTRAINT [PK_AgentAccTypeSynLog] PRIMARY KEY CLUSTERED  ([AgentCodeIn], [ApiName])
 GO

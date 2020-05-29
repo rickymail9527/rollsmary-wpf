@@ -10,7 +10,16 @@ CREATE PROCEDURE [spq].[GetCreditControlAgentBoss]
 
 	Remarks: 
 	********
-	
+	update on 07/05/2020 (May):
+	OP# 37907
+	信貸系統顯示人頭戶幕佬資料
+	1. 客人詳細版面顯示 (如多過一個幕佬都照show)
+	2. 老闆開會版面顯示
+	3. SunPeople通報審批版面都要
+
+	MD幕佬 > 幕佬 > 戶主
+
+
 	Example Execution:
 	******************
 	EXEC [spq].[GetCreditControlAgentBoss] '1000010180'
@@ -25,6 +34,8 @@ BEGIN
 	(
 		RowID					BIGINT,
 		AgentCodeIn				VARCHAR(14), -- for calling  spq.GetAgentTree
+		AuthIdentity			VARCHAR(10),  身分-- addded on 07/05/2020
+		AuthIdentityDisplay		NVARCHAR(10),   身分 display-- addded on 07/05/2020
 		BossNameDisplay			NVARCHAR(30), -- 姓名
 		Region					NVARCHAR(100), -- 地區
 		Lang					NVARCHAR(30), -- 語言 -- null
@@ -34,9 +45,13 @@ BEGIN
 	DECLARE 		
 	@sAgentCodeIn VARCHAR(14) = @pAgentCodeIn;
 
-	SELECT TOP (1)
+	SELECT 
 	ma.RowID AS RowID,
 	ma.wAgentCodeIn AS AgentCodeIn,
+	ma.wAuthIdentity AS AuthIdentity, -- addded on 07/05/2020
+	CASE WHEN ma.wAuthIdentity = 'MDBOSS' THEN N'MD幕佬' 
+		 WHEN ma.wAuthIdentity = 'BOSS' THEN N'幕佬'
+	END AS AuthIdentityDisplay, -- addded on 07/05/2020
 	ISNULL(ma.wCName, N'') + CASE WHEN ma.wNickName <> '' THEN ' (' + ma.wNickName + ')' ELSE '' END AS BossNameDisplay,
 	(CASE WHEN (ma.wNationality = 'CHN') THEN ISNULL(cd_Pro.wCName, '') + ISNULL(cd_Pro.wCSuffix, '') + ISNULL(cd_City.wCName, '') + ISNULL(cd_City.wCSuffix, '') + 
 															     ISNULL(cd_Coun.wCName, '') + ISNULL(cd_Coun.wCSuffix, '') + ISNULL(cd_Street.wCName, '') + ISNULL(cd_Street.wCSuffix, '') ELSE ISNULL(country.wCName, '') END) AS Region,
@@ -62,8 +77,11 @@ BEGIN
 		ON ma.wNationality = country.wCountryCode
 	WHERE 
 	ma.wUpLvlAgentCodeIn = @sAgentCodeIn
-	AND ma.wAuthIdentity = 'BOSS'
+	AND ma.wAuthIdentity IN('BOSS', 'MDBOSS') -- addded on 07/05/2020
 	AND ma.wStatus = 'A'
+	ORDER BY 
+	CASE ma.wAuthIdentity WHEN 'MDBOSS' THEN 1 
+	ELSE 2 END, RowID
 
 END
 GO

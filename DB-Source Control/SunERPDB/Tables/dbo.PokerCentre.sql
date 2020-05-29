@@ -28,7 +28,7 @@ CREATE TABLE [dbo].[PokerCentre]
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL,
 [ReqNoCommAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PokerCentre_ReqNoCommRate] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -101,11 +101,11 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[PokerCentre] ADD CONSTRAINT [PK_PokerTranCentre] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PokerCentre] ADD CONSTRAINT [PK_PokerTranCentre] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PokerCentre_idx01] ON [dbo].[PokerCentre] ([PokerAgentRollRID]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PokerCentre_idx01] ON [dbo].[PokerCentre] ([PokerAgentRollRID])
 GO
-CREATE NONCLUSTERED INDEX [PokerCentre_idx02] ON [dbo].[PokerCentre] ([PokerAgentRollRID], [AgentCodeIn], [PokerCentreRID], [RecStatus], [RecType], [TranType]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PokerCentre_idx02] ON [dbo].[PokerCentre] ([PokerAgentRollRID], [AgentCodeIn], [PokerCentreRID], [RecStatus], [RecType], [TranType])
 GO
-CREATE NONCLUSTERED INDEX [PokerCentre_idx03] ON [dbo].[PokerCentre] ([PokerAgentRollRID], [PokerCentreRID], [RecType], [TranType]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PokerCentre_idx03] ON [dbo].[PokerCentre] ([PokerAgentRollRID], [PokerCentreRID], [RecType], [TranType])
 GO
