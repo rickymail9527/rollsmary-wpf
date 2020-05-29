@@ -5123,7 +5123,7 @@ namespace RollsMary.Store.ViewModel {
                         _jsonRequest.pCompNo = UcCompanyVM.wCompNo;
                         _jsonRequest.pCageCodeIn = UcCompanyVM.wCageCodeIn;
                         _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;
-                        _jsonRequest.pAuthBy = base.UpdateAuthRid ?? 0;
+                        _jsonRequest.pAuthBy = wCashOutAuthRid ?? 0;
                         _jsonRequest.pCashOutAmt = UcAmountVM.wAmountHKD;
                         _jsonRequest.pRemark = wSysRemark_Org;
                         _jsonRequest.pIsWithdraw = IsWithdraw;
