@@ -34044,6 +34044,15 @@
   <data name="txtWarningCashOutOverDailyLimitDtl_In" xml:space="preserve">
     <value>本日已存入{0}萬</value>
   </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Bal" xml:space="preserve">
+    <value>本日免通知餘額{0}萬</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Diff" xml:space="preserve">
+    <value>本日提存差額{0}萬</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Current" xml:space="preserve">
+    <value>本次{0}{1}萬</value>
+  </data>
   <data name="action_CASHOUTLIMIT_Type" xml:space="preserve">
     <value>取款日上限</value>
   </data>

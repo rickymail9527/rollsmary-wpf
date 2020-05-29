@@ -68336,6 +68336,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 本日免通知餘額{0}萬.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_Bal {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_Bal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請通知VIP當值電話62218800批核.
         /// </summary>
         public static string txtWarningCashOutOverDailyLimitDtl_Case1 {
@@ -68368,6 +68377,24 @@ namespace RollsMary.Share.Resources {
         public static string txtWarningCashOutOverDailyLimitDtl_Case4 {
             get {
                 return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_Case4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本次{0}{1}萬.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_Current {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_Current", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本日提存差額{0}萬.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_Diff {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_Diff", resourceCulture);
             }
         }
         
