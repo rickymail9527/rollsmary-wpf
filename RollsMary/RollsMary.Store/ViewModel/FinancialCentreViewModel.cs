@@ -3342,10 +3342,13 @@ namespace RollsMary.Store.ViewModel {
                                 _jsonRequest.pCageCodeIn = UcCompanyVM.wCageCodeIn;
                                 _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;
                                 _jsonRequest.pAuthBy = base.UpdateAuthRid ?? 0;
-                                _jsonRequest.pCashOutAmt = UcAmountVM.wAmountHKD;
+                                _jsonRequest.pCashOutAmt = FinancialServiceType == "WITHDRAWAL"? UcAmountVM.wAmountHKD : 
+                                    (UcAmount_DepositTypeVM.wAmountHKD + UcAmount_DepositTypeVM.wAmountHKD_CashChip + UcAmount_DepositTypeVM.wAmountHKD_Cheque + UcAmount_DepositTypeVM.wAmountHKD_Commission +
+                                    UcAmount_DepositTypeVM.wAmountHKD_RemittanceTran + UcAmount_DepositTypeVM.wAmountHKD_Win);
                                 _jsonRequest.pRemark = "";
                                 _jsonRequest.pIsWithdraw = IsWithdraw;
                                 _jsonRequest.pDailyCashOutAmt = _rtn.wLst.FirstOrDefault().wOutAmountHKD;
+                                _jsonRequest.pFinancialServiceType = FinancialServiceType;
 
                                 pRt = new SendSunERPSMSResultRt();
                                 pRt.RowID = 0;
@@ -5181,7 +5184,10 @@ namespace RollsMary.Store.ViewModel {
                         _jsonRequest.pCashOutAmt = UcAmountVM.wAmountHKD;
                         _jsonRequest.pRemark = wSysRemark_Org;
                         _jsonRequest.pIsWithdraw = IsWithdraw;
-                        _jsonRequest.pDailyCashOutAmt = __dailyCashOutAmt + UcAmountVM.wAmountHKD;
+                        _jsonRequest.pCashOutAmt = FinancialServiceType == "WITHDRAWAL" ? UcAmountVM.wAmountHKD :
+                                    (UcAmount_DepositTypeVM.wAmountHKD + UcAmount_DepositTypeVM.wAmountHKD_CashChip + UcAmount_DepositTypeVM.wAmountHKD_Cheque + UcAmount_DepositTypeVM.wAmountHKD_Commission +
+                                    UcAmount_DepositTypeVM.wAmountHKD_RemittanceTran + UcAmount_DepositTypeVM.wAmountHKD_Win);
+                        _jsonRequest.pFinancialServiceType = FinancialServiceType;
 
                         pRt = new SendSunERPSMSResultRt();
                         pRt.RowID = 0;
@@ -7887,6 +7893,7 @@ namespace RollsMary.Store.ViewModel {
             public string pRemark { get; set; }
             public bool pIsWithdraw { get; set; }
             public decimal pDailyCashOutAmt { get; set; }
+            public string pFinancialServiceType { get; set; }
         }
     }
 
