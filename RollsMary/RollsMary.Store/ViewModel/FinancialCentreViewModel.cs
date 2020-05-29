@@ -3263,6 +3263,7 @@ namespace RollsMary.Store.ViewModel {
                 WithdrawLimitSMSRequest _jsonRequest = new WithdrawLimitSMSRequest();
                 SendSunERPSMSResultRt pRt = new SendSunERPSMSResultRt();
                 bool IsWithdraw = false;
+                decimal __dailyCashOutAmt = 0;
 
                 //Check CashOut
                 if (FinancialActionType == "CASH") {
@@ -3284,7 +3285,7 @@ namespace RollsMary.Store.ViewModel {
 
                         if (_rtn.wLst.FirstOrDefault().wDailyLimit > 0) {
                             IsWithdraw = true;
-
+                            __dailyCashOutAmt = _rtn.wLst.FirstOrDefault().wOutAmountHKD;
                             string _DailyLimitWarningMsg = "";
                             string _DailyLimitWarningMsg2 = "";
                             switch (_rtn.wLst.FirstOrDefault().wType) {
@@ -5180,6 +5181,7 @@ namespace RollsMary.Store.ViewModel {
                         _jsonRequest.pCashOutAmt = UcAmountVM.wAmountHKD;
                         _jsonRequest.pRemark = wSysRemark_Org;
                         _jsonRequest.pIsWithdraw = IsWithdraw;
+                        _jsonRequest.pDailyCashOutAmt = __dailyCashOutAmt + UcAmountVM.wAmountHKD;
 
                         pRt = new SendSunERPSMSResultRt();
                         pRt.RowID = 0;

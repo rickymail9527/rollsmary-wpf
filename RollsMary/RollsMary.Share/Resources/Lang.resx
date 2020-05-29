@@ -33977,9 +33977,6 @@
   <data name="txtOldLevelDateOrg" xml:space="preserve">
     <value>級別日期(舊)</value>
   </data>
-  <data name="msgEditAgentTypeErr6" xml:space="preserve">
-    <value>不能夠把S01 降到N01</value>
-  </data>
   <data name="msgEditAgentTypeErr7" xml:space="preserve">
     <value>延伸日期限制, 不能延期</value>
   </data>
