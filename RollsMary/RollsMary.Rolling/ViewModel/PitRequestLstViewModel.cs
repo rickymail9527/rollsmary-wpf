@@ -484,6 +484,7 @@ namespace RollsMary.Rolling.ViewModel {
             IsBusy = true;
             try {
                 string _pStatus = string.Join(",", _spvm.UcList1VM.ItemList.Where(q => q.IsSelected == true).Select(s => s.Key.ToString()).ToArray());
+                AccessToAgentSummaryUUID = "";
 
                 GetPitRequestListRt _rt = new GetPitRequestListRt() {
                     pCompNo = LoginInfo.wCompNo,
@@ -959,9 +960,11 @@ namespace RollsMary.Rolling.ViewModel {
             if (pFunctionCd == "POPUPPITREQUESTREMARK" && pRtnType == PopupResultType.Success) {
                 //LoadData();
                 Run_SearchCommand();
-            } else if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success && pFunctionCd != "IVR" && pFunctionCd != "AGENT_SUMMARY" && pFunctionCd != "AGENT_SUMMARY" && pFunctionCd != "ROLLCENTERDTL" && pFunctionCd != "BPLAY_DTL") {
+            } else if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success && pFunctionCd != "IVR" && pFunctionCd != "AGENT_SUMMARY" && pFunctionCd != "ROLLCENTERDTL" && pFunctionCd != "BPLAY_DTL") {
                 //LoadData();
+                var _tempUUID = AccessToAgentSummaryUUID;
                 Run_SearchCommand();
+                AccessToAgentSummaryUUID = _tempUUID;
             } else if (pFunctionCd == "IVR" && pRtnType == PopupResultType.Success) {
                 //SetPitRequestCageIVRRt _rt = new SetPitRequestCageIVRRt();
                 var _rt = pRtn.bData as GetPitRequestListResult;
@@ -1152,7 +1155,7 @@ namespace RollsMary.Rolling.ViewModel {
                         }
 
                     } else {
-                        if (_pitReqData.IsAccessAgentSummary) {
+                        if (_pitReqData.IsAccessAgentSummary || _pitReqData.UUID == AccessToAgentSummaryUUID) {
                             Check_ActionCodeProcess("UPDATE", new ModelBase() {
                                 bActionType = ActionType.UPDATE,
                                 bData = pData,
@@ -1232,12 +1235,14 @@ namespace RollsMary.Rolling.ViewModel {
                     }
                 } else if (_pData.TranType != "ADDCAPITAL" && _pData.TranType != "CHECKIN") {
                     var _noTransfer = GetPitRequestLst_Normal.Where(q => q.UUID == _pData.UUID && q.TranType != "PAYCOMM" && q.IsTransferCentre == 'N').ToList();
-                    if (_noTransfer?.Count() > 0) {
+                    if (_noTransfer?.Count() > 0 && _pData.TranType != "PAYCOMM") {
                         if (MessageBox.Show(Lang.msgNotAllPitRequestHaveTransferRecord, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
                             return;
                         } else {
                             CallAction_Finish(pData);
                         }
+                    } else {
+                        CallAction_Finish(pData);
                     }
                 } else {
                     CallAction_Finish(pData);
@@ -1359,9 +1364,9 @@ namespace RollsMary.Rolling.ViewModel {
                     bAgentCodeIn = pitReqData.AgentCodeIn,
                     pDisplayType = FinancialDisplayType.REQUEST,
                     RequestDtl = new RequestModel() {
-                        TranType = pitReqData.TranType == "RETURN" ? "DEPOSIT" : pitReqData.TranType,
+                        TranType = pitReqData.TranType == "RETURN" ? "WITHDRAWAL" : pitReqData.TranType,
                         CashFlow = "CHIPB",
-                        Action = "",
+                        Action = pitReqData.TranType == "RETURN" ? "REPAYMENT" : "",
                         ToAgentCodeIn = pitReqData.TranType == "TRANSFER" ? pitReqData.ToAgentCodeIn : "",
                         CurrCode = pitReqData.CurrCode,
                         HaveIVR = pitReqData.IsIVR ?? 'N',
@@ -1621,8 +1626,9 @@ namespace RollsMary.Rolling.ViewModel {
         private async void ShowTransferAllTran(object pData) {
             IsBusy = true;
             try {
+                var _pData = (GetPitRequestListResult)pData;
                 bool _rtnResult = false;
-                GetPitRequestTransferAllTranRt _rt = new GetPitRequestTransferAllTranRt { pPitTranRequestRID = ((GetPitRequestListResult)pData).RowID };
+                GetPitRequestTransferAllTranRt _rt = new GetPitRequestTransferAllTranRt { pPitTranRequestRID = _pData.RowID };
                 GetPitRequestTransferAllTranRp _rp = await _repository.GetPitRequestTransferAllTran(_rt);
 
                 if (_rp.wLst?.Length > 0) {
@@ -1631,7 +1637,7 @@ namespace RollsMary.Rolling.ViewModel {
                     foreach (var item in _rp.wLst) {
                         _rtnList.Add(item.CastWithPropertyNames<GetTransferAllTranResult>());
                     }
-                    _rtnResult = CreatePopup(typeof(PopupTransferAllTranView), "Pop_TransferAllTran", new ModelBase() { bData = new DataList<GetTransferAllTranResult>(_rtnList), bFunctionCd = FunctionCd }, true);
+                    _rtnResult = CreatePopup(typeof(PopupTransferAllTranView), "Pop_TransferAllTran", new ModelBase() { bData = new DataList<GetTransferAllTranResult>(_rtnList), bGuid = _pData.TransferCentreGUID, bType = "CENTRE", bFunctionCd = FunctionCd }, true);
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);

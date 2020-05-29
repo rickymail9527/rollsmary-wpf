@@ -42670,6 +42670,9 @@ namespace RollsMary.Rolling.RollingService {
         private string TranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TransferCentreGUIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UUIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -43483,6 +43486,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.TranTypeField, value) != true)) {
                     this.TranTypeField = value;
                     this.RaisePropertyChanged("TranType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TransferCentreGUID {
+            get {
+                return this.TransferCentreGUIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TransferCentreGUIDField, value) != true)) {
+                    this.TransferCentreGUIDField = value;
+                    this.RaisePropertyChanged("TransferCentreGUID");
                 }
             }
         }

@@ -1180,6 +1180,8 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		
 		private System.Nullable<char> _IsTransferCentre;
 		
+		private string _TransferCentreGUID;
+		
 		public GetPitRequestListResult()
 		{
 		}
@@ -1964,6 +1966,22 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._IsTransferCentre != value))
 				{
 					this._IsTransferCentre = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TransferCentreGUID", DbType="VarChar(30)")]
+		public string TransferCentreGUID
+		{
+			get
+			{
+				return this._TransferCentreGUID;
+			}
+			set
+			{
+				if ((this._TransferCentreGUID != value))
+				{
+					this._TransferCentreGUID = value;
 				}
 			}
 		}

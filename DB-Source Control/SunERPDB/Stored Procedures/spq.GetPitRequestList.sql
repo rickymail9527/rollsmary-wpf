@@ -86,7 +86,8 @@ BEGIN
 		ToAgentCodeIn           VARCHAR(14),
 		ToAgentCodeInDisplay    NVARCHAR(30),
 		SourceType				VARCHAR(15),
-		IsTransferCentre        CHAR(1)
+		IsTransferCentre        CHAR(1),
+		TransferCentreGUID      VARCHAR(30)
 	)
 	select * from @sResult return
 	--*/
@@ -510,7 +511,9 @@ BEGIN
 	),
 	cteIsTransferCentre AS(
 	    SELECT
-		ptrd.PitTranRequestRID
+		ptrd.PitTranRequestRID,
+		COUNT(ptrd.PitTranRequestRID) AS CountGUID,
+		MAX(ptrd2.ReferNo) AS ReferNo
 		FROM #sPitTranRequestDtl ptrd
 		inner JOIN dbo.PitTranRequestDtl ptrd2 ON ptrd.PitTranRequestRID = ptrd2.PitTranRequestRID AND ptrd2.ReferNo <>'' AND ptrd2.RollType = 'TRANSFER'
 		GROUP BY ptrd.PitTranRequestRID
@@ -564,7 +567,8 @@ BEGIN
 		ptrd.ToAgentCodeIn,
 		ptrd.ToAgentCodeInDisplay,
 		ptr.SourceType,
-		CASE WHEN ISNULL(citc.PitTranRequestRID,0)=0 THEN 'N' ELSE 'Y' END AS IsTransferCentre
+		CASE WHEN ISNULL(citc.PitTranRequestRID,0)=0 THEN 'N' ELSE 'Y' END AS IsTransferCentre,
+		CASE WHEN citc.CountGUID=1 THEN citc.ReferNo ELSE '' END AS TransferCentreGUID
 	FROM #sPitTranRequest ptr
 	INNER JOIN #sPitTranRequestDtl ptrd ON ptrd.PitTranRequestRID = ptr.RowID
 	LEFT JOIN cteATARefNo carn ON carn.RollTranNo = ptrd.RollTranNo AND carn.PitTranRequestRID = ptrd.PitTranRequestRID AND ptrd.RowID = carn.RowID

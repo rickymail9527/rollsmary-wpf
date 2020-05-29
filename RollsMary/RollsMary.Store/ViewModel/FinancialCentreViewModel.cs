@@ -20,7 +20,6 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 
@@ -216,6 +215,14 @@ namespace RollsMary.Store.ViewModel {
                                     UcAgentVM_Transfer.wAgentCodeIn = RequestDtl.ToAgentCodeIn;
                                     UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                                     UcAmountVM.wCurrCode = RequestDtl.CurrCode;
+                                }
+                                if (RequestDtl.TranType == "DEPOSIT") {
+                                    AreaType = "L";
+                                    UcAmount_DepositTypeVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                                    UcAmount_DepositTypeVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                                }
+                                if (RequestDtl.TranType == "WITHDRAWAL") {
+                                    FinancialActionType = RequestDtl.Action;
                                 }
                             }
                         }
@@ -7861,6 +7868,6 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
-        
+
     }
 }
