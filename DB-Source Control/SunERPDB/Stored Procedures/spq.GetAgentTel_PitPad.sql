@@ -14,25 +14,24 @@ CREATE PROCEDURE [spq].[GetAgentTel_PitPad]
 	Example Execution:
 	******************
 	-- 1000049462
-	-- EXEC spq.GetAgentTel_PitPad	'1000049462'
+	-- EXEC spq.GetAgentTel_PitPad	'1000010199'
 
 	*/
     @pAgentCodeIn VARCHAR(14)
 AS
 BEGIN
 
-	DECLARE @sAgentCodeIn INT = @pAgentCodeIn
-	
-	SELECT TOP(1)
-		eust.wAgentCodeIn AS AgentCodeIn, 
-		eust.wTel AS Tel ,
-		eust.wDialCode AS DialCode
-	FROM Rollsmary.dbo.eUsrSMSTel eust
-	WHERE 
-		eust.wAgentCodeIn = @sAgentCodeIn
-		AND eust.wSMSGrp = 'TEL_GRP_TEL' 
-		--AND eust.wStatus <> 'T'
-	ORDER BY eust.wSeq
+DECLARE @sAgentCodeIn VARCHAR(14) = @pAgentCodeIn
+
+SELECT TOP(1)
+eust.wAgentCodeIn AS AgentCodeIn, 
+eust.wTel AS Tel ,
+eust.wDialCode AS DialCode
+FROM Rollsmary.dbo.eUsrSMSTel eust
+WHERE eust.wAgentCodeIn = @sAgentCodeIn
+AND eust.wSMSGrp = 'TEL_GRP_TEL' 
+AND eust.wStatus <> 'T'
+ORDER BY eust.wSeq
 
 END
 GO

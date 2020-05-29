@@ -1,6 +1,6 @@
-﻿SET ANSI_NULLS ON
-GO
 SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetRptJ11J12V2]
 (
@@ -674,3 +674,4 @@ IF OBJECT_ID('tempdb..#sOuterCompanyLineGrp') is not null
 
 
 
+GO

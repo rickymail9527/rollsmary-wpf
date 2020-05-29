@@ -917,3 +917,5 @@ public class SUN_GetTransferPreviewRp : WsMsg {
     [JsonProperty("SUN_SetTransferCentre_Preview")]
     public List<RollsMary.WebAPI.SC.DataContext.ApiSCDataContext.SUN_GetTransferPreviewResult> wLst { get; set; }
 }
+
+

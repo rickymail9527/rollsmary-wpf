@@ -7,7 +7,7 @@ CREATE TABLE [dbo].[PitShiftCutReminder]
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_PitShiftCutReminder_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitShiftCutReminder_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitShiftCutReminder_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -82,5 +82,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitShiftCutReminder] ADD CONSTRAINT [PK_PitShiftCutReminder] PRIMARY KEY CLUSTERED  ([CompNo], [CageCodeIn]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitShiftCutReminder] ADD CONSTRAINT [PK_PitShiftCutReminder] PRIMARY KEY CLUSTERED  ([CompNo], [CageCodeIn])
 GO

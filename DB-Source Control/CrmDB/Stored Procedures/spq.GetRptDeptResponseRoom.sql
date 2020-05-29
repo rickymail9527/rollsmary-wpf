@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spq].[GetRptDeptResponseRoom]
     @pXMLDeptReqRoom XML,
     @pLangCd VARCHAR(10) = 'zh-TW'
@@ -114,7 +113,7 @@ BEGIN
     SELECT
         req.RowID,
         req.wRequestNo,
-        req.wCrtDt,
+        rep.wCrtDt,
         wDeptRespRoomRid = rep.RowID,
         rep.wBigBedQty,
         rep.wTwinBedQty,

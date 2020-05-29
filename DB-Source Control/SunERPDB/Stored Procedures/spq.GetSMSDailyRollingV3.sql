@@ -43,6 +43,7 @@ BEGIN
 		--SettleYearMth VARCHAR(6),
 		AgentCodeIn VARCHAR(14),
 		AgentCode NVARCHAR(40),
+		AgentCName NVARCHAR(50),
 		AccountType VARCHAR(10),
 
 		-- 轉碼數
@@ -306,6 +307,7 @@ BEGIN
 	    CurrDate,
 	    AgentCodeIn,
 	    AgentCode,
+		AgentCName,
 	    AccountType,
 	    MonthlyRollAmt_HKD,
 	    MonthlyRollAmt_CNY,
@@ -331,6 +333,7 @@ BEGIN
 		--@sSettleYearMth AS SettleYearMth, --暫時沒用
 		ma.wAgentCodeIn AS AgentCodeIn, 
 		ma.wAgentCode AS AgentCode,
+		ma.wCName AS AgentCName,
 		ma.wAccountType AS AccountType,
 		ISNULL(rs.wMonthlyRollAmt_HKD,0) AS MonthlyRollAmt_HKD,
 		ISNULL(rs.wMonthlyRollAmt_CNY,0) AS MonthlyRollAmt_CNY,

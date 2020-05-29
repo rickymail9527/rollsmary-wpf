@@ -144,6 +144,16 @@ namespace RollsMary.Marker.ViewModel {
         public ICommand AddIOUSplitCommand { get; set; }
         public ICommand DelIOUSplitCommand { get; set; }
 
+        private ICommand __OnPopupCapital_FreezeSourceCommand;
+        public ICommand OnPopupCapital_FreezeSourceCommand {
+            get {
+                if (__OnPopupCapital_FreezeSourceCommand == null) {
+                    __OnPopupCapital_FreezeSourceCommand = new RelayCommand(() => OnPopCapital_FreezeSource());
+                }
+                return __OnPopupCapital_FreezeSourceCommand;
+            }
+        }
+
         public RelayCommand EditCreditDayRateCommand { get; set; }
         public RelayCommand ReturnCommand { get; set; }
         public RelayCommand<AgentCreditModel> AgentCreditPopupCommand { get; set; }
@@ -1496,6 +1506,10 @@ namespace RollsMary.Marker.ViewModel {
             }
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+        }
+
+        public async void OnPopCapital_FreezeSource() {
+            CreatePopCapital_FreezeSource(IOUTranResult.RowID, IOUTranResult.wRefNo);
         }
 
         #endregion public functions

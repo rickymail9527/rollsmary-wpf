@@ -202,7 +202,7 @@ BEGIN
                 )
                 SELECT RowID,
                        RefNo,
-                       PokaiAppRID,
+                       CASE when ISNULL(PokaiAppRID,'') ='' THEN CAST(RowID AS VARCHAR(36)) ELSE PokaiAppRID END  AS  PokaiAppRID,
                        ISNULL(GameType,''),
                        CompetitionRID,
                        CompNo,
@@ -241,7 +241,7 @@ BEGIN
 
                 UPDATE pn
                 SET pn.RefNo = tmp.RefNo,
-                    pn.PokaiAppRID = tmp.PokaiAppRID,
+                    pn.PokaiAppRID =  CASE when ISNULL(tmp.PokaiAppRID,'') ='' THEN pn.PokaiAppRID ELSE tmp.PokaiAppRID END ,
                     pn.GameType = ISNULL(tmp.GameType,''),
                     pn.CompetitionRID = tmp.CompetitionRID,
                     pn.CompNo = tmp.CompNo,

@@ -36,7 +36,7 @@ BEGIN
     @sPlayType AS VARCHAR(10) = @pPlayType,
     @sChipType AS VARCHAR(1) = @pChipType,
 	@sIncludeDownLine CHAR(1) = @pIncludeDownLine,
-	@sPageSize int = CASE WHEN ISNULL(@pPageSize, 0) <= 0 THEN 10 ELSE @pPageSize END,
+	@sPageSize int = CASE WHEN ISNULL(@pPageSize, 0) = 0 THEN 10 WHEN @pPageSize = -1 THEN 999 ELSE @pPageSize END,
 	@sPageNum INT = CASE WHEN ISNULL(@pPageNum , 0) <= 0 THEN 1 ELSE @pPageNum END;
 	
 
@@ -147,8 +147,9 @@ BEGIN
 		   LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ert.wAgentCodeIn
 		   INNER JOIN #sAgentLvl sal ON sal.wAgentCodeIn = ert.wAgentCodeIn 
 		   LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON 
-		   (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT')
-		   OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')		
+		   --(ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT')
+		   --OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')		
+		   ( ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y')
 		   LEFT JOIN dbo.Customer ct ON ptc.ReferRID = ct.RowID AND ptc.CustType = 'CUST'
 		   LEFT JOIN RollsMary.dbo.mAgent AS ma2 ON ptc.ReferRID = ma2.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
 		   WHERE pt.RecStatus <> 'D'

@@ -1886,7 +1886,7 @@ namespace RollsMary.Report.ViewModel {
                         case ParamType.UC_DEPS_D:
                         case ParamType.UC_DEPS_V:
                             if (UcDepSearchVM != null) {
-                                _value = string.Format(_item.wParamName, UcDepSearchVM.wSearchType, UcDepSearchVM.wDayIssueInterest, UcDepSearchVM.wVoucherNo);
+                                _value = string.Format(_item.wParamName, UcDepSearchVM.wSearchType, UcDepSearchVM.wDayIssueInterest, UcDepSearchVM.wVoucherNo, UcDepSearchVM.PJHold, UcDepSearchVM.StoreHoldM);
                             }
                             break;
                         case ParamType.UC_CUST:

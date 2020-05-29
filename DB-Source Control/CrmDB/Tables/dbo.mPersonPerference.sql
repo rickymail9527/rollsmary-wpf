@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[mPersonPerference]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mPersonPerference] ADD CONSTRAINT [PK_mPersonPerference] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mPersonPerference] ADD CONSTRAINT [PK_mPersonPerference] PRIMARY KEY CLUSTERED  ([RowID])
 GO

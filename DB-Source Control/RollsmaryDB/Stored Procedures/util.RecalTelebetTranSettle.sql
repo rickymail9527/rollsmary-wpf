@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [util].[RecalTelebetTranSettle] (
 	@pType VARCHAR(20), -- 'MTHCOMM_SETTLE', 'MTHCOMM_CHECKOUT'
 	@pSessionID BIGINT,	
@@ -10,11 +11,7 @@ CREATE PROCEDURE [util].[RecalTelebetTranSettle] (
 	@pErrCode INT = 0 OUTPUT,
 	@pErrMsg NVARCHAR(200) OUTPUT
 	/*
-	2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
-
-	declare @pErrCode int,@pErrMsg NVARCHAR(200);
-	exec [util].[RecalTelebetTranSettle] 'MTHCOMM_CHECKOUT', 100003054, '202001','Y',@pErrCode output,@pErrMsg output
-	SELECT @pErrCode,@pErrMsg
+	exec [util].[RecalTelebetTranSettle] '', 0, ''
 	*/
 	)
 AS
@@ -225,7 +222,6 @@ BEGIN
 						AND mbps.wCurrCode = @sCurrCode
 						AND mbps.wExpireDate IS NULL
 						AND mbps.wAgentRatio = @sRatio
-						AND mbps.wYearMth = @pYearMth  --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 					GROUP BY mbps.wCompNo
 		
 					--SELECT @sCompNo, @sCurrCode, @sRatio, @sRolling_C, @sCommRate_C,@sRolling_S * @sCommRate_S,@sRolling_I,@sCommRate_I,@sRolling_CI, @sCommRate_CI,@sRolling_MI, @sCommRate_MI
@@ -434,16 +430,6 @@ BEGIN
 							set @sRolling_MI = @sRolling - (@sRolling_C + @sRolling_S + @sRolling_I + @sRolling_CI)
 						end
 					END
-
-					SELECT TOP 1 @sYearMth = msp.wYear + msp.wMonth
-					FROM dbo.eCompShift ecs
-					LEFT JOIN dbo.mSettlePeriod msp
-						ON msp.wCompNo = ecs.wCompNo
-							AND msp.wCageCodeIn = ecs.wCageCodeIn
-							AND ecs.wDate BETWEEN msp.wStartDate AND msp.wEndDate
-					WHERE ecs.wCompNo = @sCompNo
-						AND ecs.wCageCodeIn = @sCageCodeIn
-						AND ecs.wComplete = 0
 	
 					;WITH cteMaxRatio AS (
 						SELECT mbps.wCapitalType,
@@ -468,7 +454,6 @@ BEGIN
 									AND @sRatio <= 50
 									)
 								)
-						    AND mbps.wYearMth = @sYearMth   --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 						GROUP BY mbps.wCompNo,
 							mbps.wCapitalType
 					)
@@ -486,13 +471,22 @@ BEGIN
 						AND mbps.wPlayType = 'TEL'
 						AND mbps.wCurrCode = @sCurrCode
 						AND mbps.wExpireDate IS NULL
-						AND mbps.wYearMth = @sYearMth --2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
 
 					SET @sCommRate_C = ISNULL(@sCommRate_C, 0)
 					SET @sCommRate_S  = ISNULL(@sCommRate_S , 0)
 					SET @sCommRate_I  = ISNULL(@sCommRate_I , 0)
 					SET @sCommRate_CI = ISNULL(@sCommRate_CI, 0)
 					SET @sCommRate_MI = ISNULL(@sCommRate_MI, 0)
+
+					SELECT TOP 1 @sYearMth = msp.wYear + msp.wMonth
+					FROM dbo.eCompShift ecs
+					LEFT JOIN dbo.mSettlePeriod msp
+						ON msp.wCompNo = ecs.wCompNo
+							AND msp.wCageCodeIn = ecs.wCageCodeIn
+							AND ecs.wDate BETWEEN msp.wStartDate AND msp.wEndDate
+					WHERE ecs.wCompNo = @sCompNo
+						AND ecs.wCageCodeIn = @sCageCodeIn
+						AND ecs.wComplete = 0
 		
 					--SELECT @sCompNo, @sCurrCode, @sRatio, @sRolling_C, @sCommRate_C,@sRolling_S * @sCommRate_S,@sRolling_I,@sCommRate_I,@sRolling_CI, @sCommRate_CI,@sRolling_MI, @sCommRate_MI
 

@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[eCashTransferRefund]
 [wCrtDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eCashTransferRefund] ADD CONSTRAINT [PK_eCashTransferRefund] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eCashTransferRefund] ADD CONSTRAINT [PK_eCashTransferRefund] PRIMARY KEY CLUSTERED  ([RowID])
 GO

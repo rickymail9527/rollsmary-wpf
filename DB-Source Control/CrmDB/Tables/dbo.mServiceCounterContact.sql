@@ -12,9 +12,9 @@ CREATE TABLE [dbo].[mServiceCounterContact]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mServiceCounterContact] ADD CONSTRAINT [PK_mServiceCounterContact] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mServiceCounterContact] ADD CONSTRAINT [PK_mServiceCounterContact] PRIMARY KEY CLUSTERED  ([RowID])
 GO
 ALTER TABLE [dbo].[mServiceCounterContact] ADD CONSTRAINT [FK_mServiceCounterContact_mServiceCounter] FOREIGN KEY ([wSeriverCounterRid]) REFERENCES [dbo].[mServiceCounter] ([RowID])
 GO

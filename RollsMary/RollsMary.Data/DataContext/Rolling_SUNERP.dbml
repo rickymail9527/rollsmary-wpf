@@ -1,18 +1,4 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.Data.DataContext.Rolling_SUNERPContext" ContextNamespace="RollsMary.Data.DataContext.Rolling_SUNERPContext" Class="Rolling_SUNERPDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Function Name="spa.SetPitRequestCageAction" Method="SetPitRequestCageAction">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pRequestRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pResponseRemark" Type="System.String" DbType="NVarChar(2000)" />
-    <Parameter Name="pAction" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pSettleUUID" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetPitRequestCageActionResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetPitRequestDtl" Method="GetPitRequestDtl">
     <Parameter Name="pPitTranRequestRID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetPitRequestDtlResult">
@@ -58,6 +44,61 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetPitRequestCageAction" Method="SetPitRequestCageAction">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRequestRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pFollowUpTogetherRID" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pResponseRemark" Type="System.String" DbType="NVarChar(2000)" />
+    <Parameter Name="pAction" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pSettleUUID" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetPitRequestCageActionResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetPitRequestTransferAllTran" Method="GetPitRequestTransferAllTran">
+    <Parameter Name="pPitTranRequestRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetPitRequestTransferAllTranResult">
+      <Column Name="wTransferType" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCounter" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCustName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wPenalty" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wSubType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="wIsInternal" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsVoid" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCanVoid" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRollBackUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRollBackAuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRollBackUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRollBackRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wMainCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMainCompNoCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wShiftDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetPitRequestList" Method="GetPitRequestList">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -66,7 +107,8 @@
     <Parameter Name="pStartDT" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pEndDT" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pRecStatus" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pReferNo" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pReferNo" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pSourceType" Type="System.String" DbType="VarChar(15)" />
     <ElementType Name="GetPitRequestListResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="TicketNumber" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
@@ -88,7 +130,7 @@
       <Column Name="RecStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="TranType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="ReferNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="ReferNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="ATARefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="Amt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="RequestRemark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
@@ -113,6 +155,11 @@
       <Column Name="IVRPwd" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
       <Column Name="CardCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
       <Column Name="BTARefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="ToAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="ToAgentCodeInDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="SourceType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="IsTransferCentre" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="TransferCentreGUID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -61,7 +61,7 @@ CREATE TABLE [dbo].[PokerSettleItemSet]
 [SettleCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [Remark] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[PokerSettleItemSet] ADD CONSTRAINT [PK__eSettleItemSetAll] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PokerSettleItemSet] ADD CONSTRAINT [PK__eSettleItemSetAll] PRIMARY KEY CLUSTERED  ([RowID])
 GO

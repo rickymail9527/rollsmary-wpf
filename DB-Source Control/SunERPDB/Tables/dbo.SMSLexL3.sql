@@ -8,7 +8,7 @@ CREATE TABLE [dbo].[SMSLexL3]
 [wTemplateName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wTemplateDesc] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wValue] [nvarchar] (3000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[SMSLexL3] ADD CONSTRAINT [PK_SMSLexL3] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[SMSLexL3] ADD CONSTRAINT [PK_SMSLexL3] PRIMARY KEY CLUSTERED  ([RowID])
 GO

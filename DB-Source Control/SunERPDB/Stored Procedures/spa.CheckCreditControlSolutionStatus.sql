@@ -99,6 +99,12 @@ BEGIN
 		OverdueAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealRtnAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealPenaltyRtnAmt	NUMERIC(18, 4), -- added on 18/03/2020
+		-- OP# 38519  分期方案管理
+		ReturnType			VARCHAR(15), -- added on 15/05/2020
+		TotalRtnAmt			NUMERIC(18,4),  -- added on 15/05/2020
+		CurrPeriod			INT, -- added on 15/05/2020
+		TotalPeriod			INT, -- added on 15/05/2020
+		--
 		RecStatus			CHAR(1),
 		UpdBy				BIGINT,
 	    UpdDT				DATETIME2(7)	
@@ -143,7 +149,19 @@ BEGIN
     SELECT @pErrCode = 0, @pErrMsg = '';
 	BEGIN TRY
 	    -- Try to make the transaction scope as small as possible to reduce locking
-		
+		INSERT INTO #sCurrRate_IOU
+		(
+			CurrCode,
+			ToCurrCode,
+			FxRate,
+			RateType
+		)	
+		SELECT 
+			wToCurr AS wCurrCode,
+			wCurr AS wToCurrCode,
+			1 / ISNULL(wFxRate,1) AS wFxRate,
+			'D' AS wRateType
+		FROM RollsMary.dbo.fnGetCurrListByDate('HKD','', @pUpdDT)
 
 
 		IF @sBeginTranCount = 0 BEGIN
@@ -170,6 +188,10 @@ BEGIN
 			OverdueAmt,
 			RealRtnAmt,
 			RealPenaltyRtnAmt,
+			ReturnType, -- added on 15/05/2020
+			TotalRtnAmt,  -- added on 15/05/2020
+			CurrPeriod, -- added on 15/05/2020
+			TotalPeriod, -- added on 15/05/2020
 			RecStatus,
 			UpdBy,
 			UpdDT
@@ -191,6 +213,10 @@ BEGIN
 			ccs.OverdueAmt,
 			ccs.RealRtnAmt,
 			ccs.RealPenaltyRtnAmt,
+			ccs.ReturnType, -- added on 15/05/2020
+			ccs.TotalRtnAmt,  -- added on 15/05/2020
+			ccs.CurrPeriod, -- added on 15/05/2020
+			ccs.TotalPeriod, -- added on 15/05/2020
 			ccs.RecStatus,
 			ccs.UpdBy,
 			ccs.UpdDT
@@ -235,8 +261,6 @@ BEGIN
 		LEFT JOIN #sCurrRate_IOU scr 
 			ON eit.wCurrCode = scr.CurrCode
 		WHERE eit.wDate BETWEEN stccs.StartDate AND @sNowDate
-
-		
 
 
 		INSERT INTO #sAllRtnIOU
@@ -295,6 +319,10 @@ BEGIN
 						  OverdueAmt,
 						  ISNULL(RealRtnAmt, 0 ) AS RealRtnAmt,
 						  ISNULL(RealPenaltyRtnAmt, 0 ) AS RealPenaltyRtnAmt,
+						  ReturnType, -- added on 15/05/2020
+						  TotalRtnAmt,  -- added on 15/05/2020
+						  CurrPeriod, -- added on 15/05/2020
+						  TotalPeriod, -- added on 15/05/2020
 						  RecStatus,
 						  @pUpdBy AS UpdBy,
 						  @pUpdDT AS UpdDT,

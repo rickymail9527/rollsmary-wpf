@@ -9,7 +9,8 @@ CREATE  PROCEDURE [spa].[SetProcessBlackList]
 	2019-09-17 17:55:03 Create SP ***h***
 	2020-03-09 OP#37134, 新增員工黑名單
 	2020-03-16 OP#35169,增加RefRID字段
-
+	2020-04-24 OP#35169,增加BatchNo字段
+	2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 */
 	  @pBaseJson NVARCHAR(MAX),--TestMode, NonceToken & LastUpdDT
       @pJson NVARCHAR(MAX) ,    
@@ -43,7 +44,8 @@ CREATE  PROCEDURE [spa].[SetProcessBlackList]
 							"RecStatus":"A",
 							"UpdBy":1000001432,
 							"UpdDT":"2019-09-17T18:03:02.5502252Z",
-							"RefRID": 201
+							"RefRID": 201,
+							"BatchNo":"BLK100005"
 						}]';
 	
 		exec  [spa].[SetProcessBlackList] @pBaseJson, @pJson,10,'N' ,@pErrCode output, @pErrMsg output;
@@ -105,21 +107,21 @@ BEGIN
 	        --從@pJson 取得信息(黑名單信息)
 		CREATE TABLE #sBlackList_SetProcessBlackList ( RowNum BIGINT,
 	       RowID BIGINT, CrtTimestamp DATETIME2(7), BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), 
-		   Nationality VARCHAR(3), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), 
-		   BlackListCompNo INT, ProhibitEndDate DATE, Remark NVARCHAR(200), RecStatus CHAR(1), UpdBy BIGINT, UpdDT DATETIME2(7), RefRID BIGINT, RecordState VARCHAR(1));      
+		   Nationality VARCHAR(3), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), 
+		   BlackListCompNo INT, ProhibitEndDate DATE, Remark NVARCHAR(200), RecStatus CHAR(1), UpdBy BIGINT, UpdDT DATETIME2(7), RefRID BIGINT,BatchNo VARCHAR(14),  RecordState VARCHAR(1));      
 
         --------------------CREATE  TABLE  END---------------------------
         --Insert @pJson
 	    INSERT INTO   #sBlackList_SetProcessBlackList(RowNum , 
-		     RowID , CrtTimestamp, BlackListName, BlackListTransliterate,Nationality, BirthDate, IDTypeName, IDNo, BlackListType,BlackListCompNo, ProhibitEndDate, Remark, RecStatus, UpdBy, UpdDT, RefRID)
+		     RowID , CrtTimestamp, BlackListName, BlackListTransliterate,Nationality, BirthDate, IDTypeName, IDNo, BlackListType,BlackListCompNo, ProhibitEndDate, Remark, RecStatus, UpdBy, UpdDT, RefRID,BatchNo )
 		 SELECT   RowNum = ROW_NUMBER() OVER ( ORDER BY CrtTimestamp ), 
-		     RowID , CrtTimestamp, BlackListName, BlackListTransliterate,Nationality, BirthDate, IDTypeName, IDNo, BlackListType,BlackListCompNo, ProhibitEndDate, Remark, RecStatus, UpdBy, UpdDT, RefRID
+		     RowID , CrtTimestamp, BlackListName, BlackListTransliterate,Nationality, BirthDate, IDTypeName, IDNo, BlackListType,BlackListCompNo, ProhibitEndDate, Remark, RecStatus, UpdBy, UpdDT, RefRID,BatchNo 
         FROM    
 			OPENJSON(@pJson)		
 		WITH (
 		   RowID BIGINT, CrtTimestamp DATETIME2(7), BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), 
-		   Nationality VARCHAR(3), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), 
-		   BlackListCompNo INT, ProhibitEndDate DATE, Remark NVARCHAR(200), RecStatus CHAR(1), UpdBy BIGINT, UpdDT DATETIME2(7), RefRID BIGINT);
+		   Nationality VARCHAR(3), BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), 
+		   BlackListCompNo INT, ProhibitEndDate DATE, Remark NVARCHAR(200), RecStatus CHAR(1), UpdBy BIGINT, UpdDT DATETIME2(7), RefRID BIGINT,BatchNo VARCHAR(14));
 
         BEGIN TRY	
 		  
@@ -175,7 +177,7 @@ BEGIN
 		-- Join黑名單的信息
 	    SELECT @sUpdateJson = (	
 			       SELECT bs.RowNum ,bs.RowID , bs.CrtTimestamp, bs.BlackListName, bs.BlackListTransliterate,bs.Nationality, bs.BirthDate, bs.IDTypeName, bs.IDNo, 
-				          bs.BlackListType,bs.BlackListCompNo, bs.ProhibitEndDate, bs.Remark, bs.RecStatus, bs.UpdBy, bs.UpdDT, bs.RefRID , bs.RecordState 
+				          bs.BlackListType,bs.BlackListCompNo, bs.ProhibitEndDate, bs.Remark, bs.RecStatus, bs.UpdBy, bs.UpdDT, bs.RefRID ,bs.BatchNo,  bs.RecordState 
 				   FROM #sBlackList_SetProcessBlackList  bs FOR JSON PATH);
        --寫入
 		EXEC  [spa].[SetBlackList] @pBaseJson= @pBaseJson, -- nvarchar(max)

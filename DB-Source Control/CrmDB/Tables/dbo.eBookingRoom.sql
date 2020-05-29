@@ -62,17 +62,17 @@ CREATE TABLE [dbo].[eBookingRoom]
 [wIsExtraBed] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBookingR__wIsEx__1646B4B6] DEFAULT ('N'),
 [wVIPCompNo] [int] NOT NULL CONSTRAINT [DF__eBookingR__wVIPC__2A6DA8F4] DEFAULT ((0)),
 [wVIPNo] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBookingR__wVIPN__2B61CD2D] DEFAULT ('')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingRoom] ADD CONSTRAINT [PK_eBookingRoom] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingRoom] ADD CONSTRAINT [PK_eBookingRoom] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBookingRoom_01] ON [dbo].[eBookingRoom] ([wHotelBookingRid], [wStatus]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBookingRoom_01] ON [dbo].[eBookingRoom] ([wHotelBookingRid], [wStatus])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBookingRoom_03] ON [dbo].[eBookingRoom] ([wOrderNo], [wStatus], [wStartDate], [wEndtDate]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBookingRoom_03] ON [dbo].[eBookingRoom] ([wOrderNo], [wStatus], [wStartDate], [wEndtDate])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBookingRoom_02] ON [dbo].[eBookingRoom] ([wRoomNo], [wStatus], [wStartDate], [wEndtDate]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBookingRoom_02] ON [dbo].[eBookingRoom] ([wRoomNo], [wStatus], [wStartDate], [wEndtDate])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBookingRoom_05] ON [dbo].[eBookingRoom] ([wStatus], [wBookingRid]) INCLUDE ([RowID], [wBookingStatus], [wEndtDate], [wStartDate]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBookingRoom_05] ON [dbo].[eBookingRoom] ([wStatus], [wBookingRid]) INCLUDE ([RowID], [wBookingStatus], [wEndtDate], [wStartDate])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBookingRoom_04] ON [dbo].[eBookingRoom] ([wStatus], [wEndtDate], [wBookingStatus]) INCLUDE ([RowID], [wBookingRid], [wStartDate]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBookingRoom_04] ON [dbo].[eBookingRoom] ([wStatus], [wEndtDate], [wBookingStatus]) INCLUDE ([RowID], [wBookingRid], [wStartDate])
 GO

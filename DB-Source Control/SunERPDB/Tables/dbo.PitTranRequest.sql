@@ -4,7 +4,10 @@ CREATE TABLE [dbo].[PitTranRequest]
 [CompNo] [int] NOT NULL,
 [CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [TicketNumber] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[TickType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_TickType] DEFAULT (''),
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequest_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
+[ReferTable] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_ReferTable] DEFAULT (''),
+[ReferRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_ReferRID] DEFAULT ((0)),
 [AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CustType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_CustType] DEFAULT (''),
 [CustReferRID] [bigint] NOT NULL,
@@ -17,26 +20,23 @@ CREATE TABLE [dbo].[PitTranRequest]
 [UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [SettleUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [IsIVR] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_IsIVR] DEFAULT ('N'),
-[SeqNo] [int] NOT NULL,
-[FollowBy] [bigint] NOT NULL,
-[UpdBy] [bigint] NOT NULL,
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequest_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
-[ReferTable] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_ReferTable] DEFAULT (''),
-[ReferRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_ReferRID] DEFAULT ((0)),
-[TickType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_TickType] DEFAULT (''),
 [IVRPwd] [varchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_IVRPwd] DEFAULT (''),
 [ImportRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_importRID] DEFAULT ((0)),
+[SeqNo] [int] NOT NULL,
+[FollowBy] [bigint] NOT NULL,
 [AuthAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_AuthAgentCodeIn] DEFAULT (''),
 [IVRType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_IVRType] DEFAULT (''),
 [TableTranRID] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_TableTranRID] DEFAULT ((0)),
-[AppointmentCode] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_AppointmentCode] DEFAULT ('')
-) ON [OLTP_DFG]
+[AppointmentCode] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_AppointmentCode] DEFAULT (''),
+[SourceType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_SourceType] DEFAULT (''),
+[UpdBy] [bigint] NOT NULL,
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequest_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE TRIGGER [dbo].[trePitTranRequest] ON [dbo].[PitTranRequest]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -102,9 +102,8 @@ BEGIN
         DEALLOCATE curData
 	END
 END
-
 GO
-ALTER TABLE [dbo].[PitTranRequest] ADD CONSTRAINT [PK_PitTranRequest] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranRequest] ADD CONSTRAINT [PK_PitTranRequest] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTranRequest_idx01] ON [dbo].[PitTranRequest] ([TicketNumber], [TranType], [RecStatus], [UUID], [SettleUUID], [AgentCodeIn]) INCLUDE ([FollowBy]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTranRequest_idx01] ON [dbo].[PitTranRequest] ([TicketNumber], [TranType], [RecStatus], [UUID], [SettleUUID], [AgentCodeIn]) INCLUDE ([FollowBy])
 GO

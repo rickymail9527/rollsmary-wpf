@@ -15,6 +15,7 @@ CREATE PROCEDURE [spa].[SetProcessBlackListTranLog]
 	2019-09-16 12:28:14 黑名單加多CustFromDB: PitTranCust  Logic ***h***
 	2019-09-18 17:34:24 當CustFromDB='PitTranCust',CustType為null或不為OWNER/AUTH/BOSS/TELBCUST/CUST/WALKIN時，Cust匹配不上的不會寫入Log ***h***
 	2020-03-31_10:22:22 GetBlackListInfoByMatchKey改爲Json
+	2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 */
 	  @pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT,  爲了方便Debug, TestMode=999會select Input & 額外的信息
       @pJson NVARCHAR(MAX) , 
@@ -153,7 +154,7 @@ BEGIN
 	            @sCustCName NVARCHAR(50) , 
 			    @sCustEName NVARCHAR(50),
 				@sCustIDType NVARCHAR(30),  
-				@sCustIDNo VARCHAR(30), 
+				@sCustIDNo VARCHAR(100), 
 				@sCustBirthDate DATE;
 
 	   DECLARE @sResultJson  NVARCHAR(max) = '';
@@ -197,7 +198,7 @@ BEGIN
 			CompNo INT, LogType VARCHAR(15), AgentCodeIn VARCHAR(14), CustFromDB VARCHAR(15),
 			CustomerRID BIGINT, BlackListRID BIGINT, LogCondition VARCHAR(30),IsMatchName VARCHAR(1), IsMatchIDNo VARCHAR(1), IsMatchBirthDate VARCHAR(1),
 			BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), Nationality VARCHAR(3), 
-			BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), BlackListCompNo INT
+			BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), BlackListCompNo INT
 		);
 
         --------------------CREATE  TABLE  END---------------------------
@@ -284,7 +285,7 @@ BEGIN
 					CompNo INT, LogType VARCHAR(15), AgentCodeIn VARCHAR(14), CustFromDB VARCHAR(15),
 					CustomerRID BIGINT, BlackListRID BIGINT, LogCondition VARCHAR(30),IsMatchName VARCHAR(1), IsMatchIDNo VARCHAR(1), IsMatchBirthDate VARCHAR(1),
 					BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), Nationality VARCHAR(3), 
-					BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), BlackListCompNo INT
+					BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), BlackListCompNo INT
 					);
 			END
 			--取得CUST客人黑名單
@@ -301,7 +302,7 @@ BEGIN
 					CompNo INT, LogType VARCHAR(15), AgentCodeIn VARCHAR(14), CustFromDB VARCHAR(15),
 					CustomerRID BIGINT, BlackListRID BIGINT, LogCondition VARCHAR(30),IsMatchName VARCHAR(1), IsMatchIDNo VARCHAR(1), IsMatchBirthDate VARCHAR(1),
 					BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), Nationality VARCHAR(3), 
-					BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), BlackListCompNo INT
+					BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), BlackListCompNo INT
 					);
 			END
 				

@@ -29,8 +29,10 @@ CREATE TABLE [dbo].[PitTranRequest_Api]
 [Amt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranRequest_Api_Amt] DEFAULT ((0)),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequest_Api_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequest_Api_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
-[IVRType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_Api_IVRType] DEFAULT ('')
-) ON [OLTP_DFG]
+[IVRType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_Api_IVRType] DEFAULT (''),
+[CancelReason] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_Api_CancelReason] DEFAULT (''),
+[LoginAppAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequest_Api_loginAppAgentCodeIn] DEFAULT ('')
+)
 GO
-ALTER TABLE [dbo].[PitTranRequest_Api] ADD CONSTRAINT [PK_PitTranRequest_Api] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranRequest_Api] ADD CONSTRAINT [PK_PitTranRequest_Api] PRIMARY KEY CLUSTERED  ([RowID])
 GO

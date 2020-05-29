@@ -15,5 +15,5 @@ CREATE TABLE [dbo].[PitTranRollImport]
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRollImport_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [TableAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranRollImport_TableAmt] DEFAULT ((0)),
 [TmpTableAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranRollImport_TmpTableAmt] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO

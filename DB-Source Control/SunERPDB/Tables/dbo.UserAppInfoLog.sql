@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[UserAppInfoLog]
 [AppAction] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_UserAppInfoLog_Action] DEFAULT (''),
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_UserAppInfoLog_RecStatus] DEFAULT ('A'),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_UserAppInfoLog_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[UserAppInfoLog] ADD CONSTRAINT [PK_UserAppInfoLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[UserAppInfoLog] ADD CONSTRAINT [PK_UserAppInfoLog] PRIMARY KEY CLUSTERED  ([RowID])
 GO

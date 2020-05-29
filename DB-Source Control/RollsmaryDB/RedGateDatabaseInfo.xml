@@ -6,10 +6,9 @@
   <DefaultUser>dbo</DefaultUser>
   <DefaultFilegroup>PRIMARY</DefaultFilegroup>
   <DatabaseVersion>14</DatabaseVersion>
+  <ServerVersion>14.0</ServerVersion>
   <IsAzure>False</IsAzure>
-  <ScriptFolderType>Default</ScriptFolderType>
   <MaxDataFileSize>10485760</MaxDataFileSize>
-  <ProjectGuid>3622fb6d-f05a-4c3b-800b-60013744934d</ProjectGuid>
   <WriteToFileOptions>
     <Prefixes>
       <None>

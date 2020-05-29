@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[PitTranSeat]
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranSeat_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranSeat_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [OccupiedRoom] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranSeat_] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -89,11 +89,11 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranSeat] ADD CONSTRAINT [PK_PitTranSeat] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranSeat] ADD CONSTRAINT [PK_PitTranSeat] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTranSeat_idx02] ON [dbo].[PitTranSeat] ([FollowBy], [PitTranRID], [RecStatus]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTranSeat_idx02] ON [dbo].[PitTranSeat] ([FollowBy], [PitTranRID], [RecStatus])
 GO
-CREATE NONCLUSTERED INDEX [PitTranSeat_idx01] ON [dbo].[PitTranSeat] ([PitTranRID], [TableRID], [SeatType], [SeatID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTranSeat_idx01] ON [dbo].[PitTranSeat] ([PitTranRID], [TableRID], [SeatType], [SeatID])
 GO
-CREATE NONCLUSTERED INDEX [PitTranSeat_idx03] ON [dbo].[PitTranSeat] ([PitTranRID], [UUID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTranSeat_idx03] ON [dbo].[PitTranSeat] ([PitTranRID], [UUID])
 GO

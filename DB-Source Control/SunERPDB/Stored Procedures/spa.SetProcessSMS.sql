@@ -893,8 +893,17 @@ BEGIN
 								--				@pErrCode		  = @pErrCode OUTPUT,
 								--				@pErrMsg		  = @pErrMsg OUTPUT;
 								--			END
-											IF @sSunPeople_Status = 'A' BEGIN
-												SET @sdSMSProvider = 'SUNPPL'
+											IF @sSunPeople_Status = 'A' BEGIN												
+												-- Check if using Article V2 instead of Sunpeople
+												IF EXISTS (SELECT 1 FROM Rollsmary.dbo.mSysTable AS mst WHERE mst.wItemCode = 'SUNPEOPLE_SMS_VIA_ARTICLE_V2' AND @pType = mst.wValue)
+												BEGIN
+												    SET @sdSMSProvider = 'ARTICLE_V2'
+												END
+												ELSE
+												BEGIN
+												    SET @sdSMSProvider = 'SUNPPL'
+												END
+												
 												SET @sdSendSMS = 'Y';
 												SET @cSMSDtlItem = REPLACE(REPLACE(@cSMSDtlItem, '-', ''), '+', '')
 												EXEC spa.SetSMSDtl
@@ -925,7 +934,16 @@ BEGIN
 												@pErrMsg		  = @pErrMsg OUTPUT;
 											END
 											IF @sSunPeopleID_Status = 'A' BEGIN
-												SET @sdSMSProvider = 'SUNPPL_ID'
+												-- Check if using Article V2 instead of Sunpeople
+												IF EXISTS (SELECT 1 FROM Rollsmary.dbo.mSysTable AS mst WHERE mst.wItemCode = 'SUNPEOPLE_SMS_VIA_ARTICLE_V2' AND @pType = mst.wValue)
+												BEGIN
+												    SET @sdSMSProvider = 'ARTICLE_V2_ID'
+												END
+												ELSE
+												BEGIN
+												    SET @sdSMSProvider = 'SUNPPL_ID'
+												END
+												
 												SET @sdSendSMS = 'Y';
 												SET @cSMSDtlItem = REPLACE(REPLACE(@cSMSDtlItem, '-', ''), '+', '')
 												EXEC spa.SetSMSDtl

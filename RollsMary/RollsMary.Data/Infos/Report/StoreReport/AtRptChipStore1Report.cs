@@ -48,7 +48,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pCustomerRid"] is string) int.TryParse(__valCollect["pCustomerRid"].ToString(), out pCustomerRid);
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
-            if (__valCollect["pIsSysTran"] is string) pIsSysTran = __valCollect["pIsSysTran"].ToString();
+            pIsSysTran = "Y";
 
             var _info = new ReportInfo();
             string _langType = "rChipStore1";
@@ -122,7 +122,7 @@ namespace RollsMary.Data.Infos.Report {
                     _r.wAgentName = "";
                 else
                     _prevAgentName = _r.wAgentName;
-				*/
+                */
                 if (!__isMacauTime) {
                     if (_r.wTranDate != null) {
                         _r.wTranDate = ((DateTime)_r.wTranDate).AddHours(-8).AddHours(__timeZoneDiff);

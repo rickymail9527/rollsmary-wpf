@@ -35,7 +35,7 @@ BEGIN
 		CustType			VARCHAR(10), 
 		CustReferRID		BIGINT, 
 		CustName			NVARCHAR(50), 
-		LocationRID			BIGINT, 
+		LocationName		NVARCHAR(500), -- updated on 16/04/2020
 		RecStatus			CHAR(1), 
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7)
@@ -55,7 +55,7 @@ BEGIN
 	    CustType,
 	    CustReferRID,
 	    CustName,
-	    LocationRID,
+	    LocationName, -- updated on 16/04/2020
 	    RecStatus,
 	    UpdBy,
 	    UpdDT
@@ -69,7 +69,7 @@ BEGIN
 		CustType		= T.tmp.value('@CustType',		'VARCHAR(10)'), 
 		CustReferRID	= T.tmp.value('@CustReferRID',	'BIGINT'), 
 		CustName		= T.tmp.value('@CustName',		'NVARCHAR(50)'), 
-		LocationRID		= T.tmp.value('@LocationRID',	'BIGINT'), 
+		LocationName	= T.tmp.value('@LocationName',	'NVARCHAR(500)'),  -- updated on 16/04/2020
 		RecStatus		= T.tmp.value('@RecStatus',		'CHAR(1)'), 
 		UpdBy			= T.tmp.value('@UpdBy',			'BIGINT'), 
 		UpdDT			= T.tmp.value('@UpdDT',			'DATETIME2(7)')
@@ -105,7 +105,7 @@ BEGIN
 			    CustType,
 			    CustReferRID,
 			    CustName,
-			    LocationRID,
+			    LocationName, -- updated on 16/04/2020
 			    CrtTimestamp,
 			    RecStatus,
 			    UpdBy,
@@ -120,7 +120,7 @@ BEGIN
                 CustType,
                 CustReferRID,
                 CustName,
-                LocationRID,
+                LocationName, -- updated on 16/04/2020
 				dbo.fnUTC8Now(),
                 RecStatus,
                 UpdBy,

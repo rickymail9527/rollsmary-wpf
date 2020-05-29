@@ -2,14 +2,14 @@ CREATE TABLE [dbo].[SMSMessage]
 (
 [RowID] [bigint] NOT NULL,
 [RefRowID] [bigint] NOT NULL,
-[Lang] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__SMSMessage__Lang__04859529] DEFAULT (''),
+[Lang] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL DEFAULT (''),
 [Message] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[Archive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__SMSMessag__Archi__0579B962] DEFAULT ('N')
-) ON [OLTP_DFG]
+[Archive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT ('N')
+)
 GO
-ALTER TABLE [dbo].[SMSMessage] ADD CONSTRAINT [PK_SMSMessage_1] PRIMARY KEY NONCLUSTERED  ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+ALTER TABLE [dbo].[SMSMessage] ADD CONSTRAINT [PK_SMSMessage_1] PRIMARY KEY NONCLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_SMSMessage01] ON [dbo].[SMSMessage] ([RefRowID], [Lang]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PI_SMSMessage01] ON [dbo].[SMSMessage] ([RefRowID], [Lang])
 GO
-CREATE NONCLUSTERED INDEX [PI_SMSMessage02] ON [dbo].[SMSMessage] ([RefRowID], [Lang]) INCLUDE ([Message]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PI_SMSMessage02] ON [dbo].[SMSMessage] ([RefRowID], [Lang]) INCLUDE ([Message])
 GO

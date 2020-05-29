@@ -265,9 +265,9 @@ AS
 			FROM SUNERP.dbo.PitTran AS pt WITH (NOLOCK)		
 			INNER JOIN Rollsmary.dbo.mCompany AS mc ON mc.wCompNo = pt.CompNo
 			INNER JOIN SUNERP.dbo.PitTranCust AS ptc WITH (nolock) 
-				ON ptc.PitTranRID=pt.RowID 
-				AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
-							OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST'))
+				ON ptc.PitTranRID=pt.RowID  AND ptc.IsCust = 'Y'
+				--AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
+				--			OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST'))
 			INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID 
 			LEFT JOIN SUNERP.dbo.PitTranSeat pts ON pts.PitTranRID=pt.RowID AND pts.RecStatus='A' 
 			LEFT JOIN RollsMary.dbo.eRollTran ert

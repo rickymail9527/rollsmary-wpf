@@ -2,22 +2,22 @@ CREATE TABLE [dbo].[PitTranRequestDtl]
 (
 [RowID] [bigint] NOT NULL,
 [PitTranRequestRID] [bigint] NOT NULL,
+[ShowType] [varchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_ShowType] DEFAULT (''),
 [RollTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[ReferNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_ReferNo] DEFAULT (''),
+[RollType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_RollType] DEFAULT (''),
+[ReferNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_ReferNo] DEFAULT (''),
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [Amt] [numeric] (18, 4) NOT NULL,
+[SettleUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_SettleUUID] DEFAULT (''),
+[ToAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_ToAgentCodeIn] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTranRequestDtl_UpdBy] DEFAULT ((0)),
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequestDtl_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
-[RollType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_RollType] DEFAULT (''),
-[ShowType] [varchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_ShowType] DEFAULT (''),
-[SettleUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_SettleUUID] DEFAULT ('')
-) ON [OLTP_DFG]
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRequestDtl_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE TRIGGER [dbo].[trePitTranRequestDtl] ON [dbo].[PitTranRequestDtl]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -83,9 +83,15 @@ BEGIN
         DEALLOCATE curData
 	END
 END
-
 GO
-ALTER TABLE [dbo].[PitTranRequestDtl] ADD CONSTRAINT [PK_PitTranRequestDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranRequestDtl] ADD CONSTRAINT [PK_PitTranRequestDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTranRequestDtl_idx01] ON [dbo].[PitTranRequestDtl] ([PitTranRequestRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTranRequestDtl_idx01] ON [dbo].[PitTranRequestDtl] ([PitTranRequestRID])
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'IOU  -  出M
+HOLD  - 取暫存
+CASH  -  現金
+CHIPB  -  存卡', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRequestDtl', 'COLUMN', N'RollType'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'A - A數 / B - B數', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRequestDtl', 'COLUMN', N'ShowType'
 GO

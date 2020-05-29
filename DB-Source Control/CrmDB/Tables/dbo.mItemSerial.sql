@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[mItemSerial]
 [wUpdDt] [datetime2] NOT NULL,
 [wCrtBy] [bigint] NOT NULL CONSTRAINT [DF_mItemSerial_wCrtBy] DEFAULT ((0)),
 [wUpdBy] [bigint] NOT NULL CONSTRAINT [DF_mItemSerial_wUpdBy] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mItemSerial] ADD CONSTRAINT [PK_mItemSerial] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mItemSerial] ADD CONSTRAINT [PK_mItemSerial] PRIMARY KEY CLUSTERED  ([RowID])
 GO
