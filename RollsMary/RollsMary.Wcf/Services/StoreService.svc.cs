@@ -973,14 +973,16 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetCapitalTran_FreezeSourceRp GetCapitalTran_FreezeSource(GetCapitalTran_FreezeSourceRt pRt) {
-            GetCapitalTran_FreezeSourceRp _rp = new GetCapitalTran_FreezeSourceRp();
+
+
+        public GetAgentDailyCashOutRp GetAgentDailyCashOut(GetAgentDailyCashOutRt pRt) {
+            GetAgentDailyCashOutRp _rp = new GetAgentDailyCashOutRp();
 
             string _msg = String.Empty;
 
             try {
                 StoreInfo _info = new StoreInfo();
-                _rp.wLst = _info.GetCapitalTran_FreezeSource(pRt, ref _msg);
+                _rp.wLst = _info.GetAgentDailyCashOut(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
             } catch (Exception _ex) {
@@ -990,6 +992,8 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+
         #region "SUNERP"
 
         public SendOpTeleBetMonitoringSMSRp SendOpTeleBetMonitoringSMS(SendOpTeleBetMonitoringSMSRt pRt) {
@@ -1090,5 +1094,19 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
         #endregion "SUNERP"
+
+        public SendSunERPSMSResultRp SendSunERPSMSResult(SendSunERPSMSResultRt pRt) {
+            SendSunERPSMSResultRp _rp = new SendSunERPSMSResultRp();
+            string _msg = String.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wResult = _info.SendSunERPSMSResult(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+
+            }
+            return _rp;
+        }
     }
 }

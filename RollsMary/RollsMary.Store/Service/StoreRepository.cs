@@ -667,11 +667,12 @@ namespace RollsMary.Store.Service {
             return _rtn;
         }
 
-        public async Task<GetCapitalTran_FreezeSourceRp> GetCapitalTran_FreezeSourceAsync(GetCapitalTran_FreezeSourceRt pRt) {
-            GetCapitalTran_FreezeSourceRp _rtn = new GetCapitalTran_FreezeSourceRp();
+
+        public GetAgentDailyCashOutRp GetAgentDailyCashOut(GetAgentDailyCashOutRt pRt) {
+            GetAgentDailyCashOutRp _rtn = new GetAgentDailyCashOutRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetCapitalTran_FreezeSourceAsync(pRt);
+                    _rtn = _client.GetAgentDailyCashOut(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }
@@ -746,6 +747,18 @@ namespace RollsMary.Store.Service {
                     throw ex;
                 }
             }
+        }
+
+        public async Task<SendSunERPSMSResultRp> SendSunERPSMSResultAsync(SendSunERPSMSResultRt pRt) {
+            SendSunERPSMSResultRp _rtn = new SendSunERPSMSResultRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SendSunERPSMSResultAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
         }
         #endregion
     }

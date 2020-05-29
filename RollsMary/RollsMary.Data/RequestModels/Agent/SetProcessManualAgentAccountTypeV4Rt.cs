@@ -33,9 +33,9 @@ namespace RollsMary.Data.RequestModels.Agent {
         [DataMember]
         public string AccountType_New { get; set; }
         [DataMember]
-        public DateTime LevelDate_Org { get; set; }
+        public DateTime? LevelDate_Org { get; set; }
         [DataMember]
-        public DateTime MemberDate_Org { get; set; }
+        public DateTime? MemberDate_Org { get; set; }
         [DataMember]
         public string LevelDate_Extend_Type { get; set; }
         [DataMember]

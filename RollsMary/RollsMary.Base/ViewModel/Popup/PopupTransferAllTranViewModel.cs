@@ -46,9 +46,13 @@ namespace RollsMary.Base.ViewModel.Popup {
             __TransferResultAll = (ObservableCollection<GetTransferAllTranResult>)ParamIn.bData;
 
             __RollBackType = ParamIn.bType;
+
             __CanVoid = __TransferResultAll.Where(q => (q.wCanVoid == 'Y' || new string[] { "REMITTANCE", "TELEBET", "CRMTRANSFER" }.Contains(__RollBackType))
             && q.wMainCompNo == LoginInfo.wCompNo && q.wShiftDate == LoginInfo.wInputDate && q.wShift == LoginInfo.wInputShift.First()).Any();
 
+            if (ParamIn.bFunctionCd == "PITREQUESTLST" && string.IsNullOrEmpty(ParamIn.bGuid)) {
+                __CanVoid = false;
+            }
             Set_CommandEnable(CommandLst.DelCommand, __CanVoid);
 
             RaisePropertyChanged("IsReadOnly");

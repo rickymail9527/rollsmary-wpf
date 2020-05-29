@@ -20,6 +20,7 @@
         public const string IVRDIRECTCALL = "IVRDIRECTCALL";
         public const string IVRSTATUS = "IVRSTATUS";
         public const string TRANSFERCENTRE = "TRANSFERCENTRE";
+        public const string POPUPMESSAGECONFIRMCASHOUT = "POPUPMESSAGECONFIRMCASHOUT";
         public const string TRANSFERALLTRAN = "TRANSFERALLTRAN";
         public const string SEARCHPANELCONFIG = "SEARCHPANELCONFIG";
         public const string SUNERP_SEARCHPANELCONFIG = "SUNERP_SEARCHPANELCONFIG";

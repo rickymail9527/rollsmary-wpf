@@ -45,6 +45,7 @@ BEGIN
 		RollType				VARCHAR(20), -- dbo.PitTranRequestDtl
 		CurrCode				VARCHAR(3), -- dbo.PitTranRequestDtl
 		Amt						NUMERIC(18,4), -- dbo.PitTranRequestDtl
+		ToAgentCodeIn			VARCHAR(14), -- dbo.PitTranRequestDtl -- added on 14/05/2020
 		RequestRemark			NVARCHAR(2000),
 		ResponseRemark			NVARCHAR(2000),
 		UUID					VARCHAR(30),
@@ -116,6 +117,8 @@ BEGIN
 		ptrd.RollType,
 		ptrd.CurrCode,
 		ptrd.Amt,
+		ptrd.ToAgentCodeIn, -- added on 14/05/2020
+		ISNULL(ma2.wAgentCode_Display + ' | ' + ma2.wCName + CASE WHEN ISNULL(ma2.wNickName, '') = '' THEN '' ELSE '(' + ma2.wNickName + ')' END, '') AS ToAgentDisplay,
 		ptr.RequestRemark,
         ptr.ResponseRemark,
         ptr.UUID,
@@ -128,6 +131,8 @@ BEGIN
 		ON ptrd.PitTranRequestRID = ptr.RowID
 	INNER JOIN RollsMary.dbo.mAgent ma
 		ON ma.wAgentCodeIn = ptr.AgentCodeIn
+	LEFT JOIN RollsMary.dbo.mAgent ma2
+		ON ma2.wAgentCodeIn = ptrd.ToAgentCodeIn
 	WHERE 
 		ptr.UUID = @sUUID
 		AND ptrd.RollType NOT IN ('BPLAY')

@@ -365,7 +365,9 @@ BEGIN
 		wTeamRID BIGINT,
 		wIsNickName CHAR(1),
 		wIsNationality CHAR(1),
-		wRollAmtHKD NUMERIC(22,4)
+		wRollAmtHKD NUMERIC(22,4),
+		wIsMDCompInfo CHAR(1),
+		wIsMDLoyaltyRating CHAR(1)
 	)
 
 	CREATE TABLE #sTmpAgentRollTran(
@@ -808,6 +810,14 @@ BEGIN
 			FROM cteAgentFollow caf 
 			LEFT JOIN dbo.mAgentBalRollingDay AS mabrd ON mabrd.wAgentCodeIn = caf.wAgentCodeIn
 			GROUP BY caf.wAgentCodeIn
+		), cteAgentMD AS (
+			SELECT caf.wAgentCodeIn, COUNT(amci.RowID) AS wCompCnt, ISNULL(ami.LoyaltyRating, '') AS wLoyaltyRating 
+			FROM cteAgentFollow caf
+			LEFT JOIN SUNERP.dbo.AgentMD AS am ON am.AgentCodeIn = caf.wAgentCodeIn AND am.RecStatus <> 'D'
+			LEFT JOIN sunerp.dbo.AgentMDInfo AS ami ON ami.RefRID = am.RowID
+			LEFT JOIN SUNERP.dbo.AgentMDCompInfo AS amci ON amci.RefRID = am.RowID AND amci.RecStatus = 'A'
+			GROUP BY ISNULL(ami.LoyaltyRating, ''),
+                     caf.wAgentCodeIn
 		)
 		INSERT INTO #sTmpAgentMiss
 		(
@@ -816,7 +826,9 @@ BEGIN
 		    wTeamRID,
 		    wIsNickName,
 		    wIsNationality,
-		    wRollAmtHKD
+		    wRollAmtHKD,
+			wIsMDCompInfo,
+			wIsMDLoyaltyRating
 		)
 		SELECT caf.wAgentCodeIn,
 			   caf.wUsrRiD,
@@ -835,7 +847,9 @@ BEGIN
 					ELSE 'N'
 				END
 			   )                                                               AS wIsNationality,
-				0
+				0,
+				IIF(amd.wCompCnt = 0, 'Y', 'N') AS wIsMDCompInfo,
+				IIF((fgai.wIsCapital = 'Y' OR fgai.wAgentType = 'AGENT') AND amd.wLoyaltyRating = '', 'Y', 'N') AS wIsMDLoyaltyRating
 		FROM cteAgentFollow                                 AS caf
 		INNER JOIN dbo.mAgent                               AS ma
 			ON ma.wAgentCodeIn = caf.wAgentCodeIn
@@ -844,6 +858,8 @@ BEGIN
 			ON mae.wAgentCodeIn = ma.wAgentCodeIn
 		INNER JOIN cteAgentRollDayCount AS ardc
 			ON ardc.wAgentCodeIn = caf.wAgentCodeIn
+		INNER JOIN cteAgentMD           AS amd
+			ON amd.wAgentCodeIn = caf.wAgentCodeIn
 		WHERE (
 				  ISNULL(ma.wNickName, '') = ''
 				  OR
@@ -853,6 +869,25 @@ BEGIN
 					  (
 						  ISNULL(ma.wNationality, '') = 'CHN'
 						  AND ISNULL(mae.wProvinceCode, '') = ''
+					  )
+				  )
+				  OR
+				  (
+					  (
+						  (
+							  fgai.wIsCapital = 'Y'
+							  OR fgai.wAgentType = 'AGENT'
+						  )
+						  AND
+						  (
+							  amd.wCompCnt = 0
+							  OR amd.wLoyaltyRating = ''
+						  )
+					  )
+					  OR
+					  (
+						  fgai.wAgentType = 'GAMBLERS'
+						  AND amd.wCompCnt = 0
 					  )
 				  )
 			  )
@@ -3819,9 +3854,10 @@ BEGIN
 			wDetailRemark, wTeamName, wTeamRid, wSalesUsrRid, wSalesUsrCName, wMissAgentRollHKD
 		)
 		SELECT 'D', 'DataMiss', stam.wUsrRID, stam.wAgentCodeIn, ma.wAgentCode_Display, ma.wCName, ma.wNickName, ma2.wCName, ma2.wNickName, mlu.wTitle,
-			CASE WHEN stam.wIsNickName = 'Y' AND stam.wIsNationality = 'Y' THEN N'暱稱 地區' ELSE 
-				CASE WHEN stam.wIsNickName = 'Y' THEN N'暱稱' ELSE N'地區' END 
-			END
+			--CASE WHEN stam.wIsNickName = 'Y' AND stam.wIsNationality = 'Y' THEN N'暱稱 地區' ELSE 
+			--	CASE WHEN stam.wIsNickName = 'Y' THEN N'暱稱' ELSE N'地區' END 
+			--END
+			TRIM(IIF(stam.wIsNickName = 'Y', N'暱稱 ', '') + IIF(stam.wIsNationality = 'Y', N'地區 ', '') + IIF(stam.wIsMDCompInfo = 'Y', N'業務背景 ', '') + IIF(stam.wIsMDLoyaltyRating = 'Y', N'評級定義 ', ''))
 			,
 			mt.wName, stam.wTeamRID, stam.wUsrRID, mu.wCName, ROUND(stam.wRollAmtHKD/ 10000, 0, 1)
 		FROM #sTmpAgentMiss AS stam 
@@ -4874,9 +4910,6 @@ BEGIN
 		DROP TABLE #tmpfnTeamFilter;
 
 END
-
-SET STATISTICS IO OFF;
-SET STATISTICS TIME OFF;
 
 
 

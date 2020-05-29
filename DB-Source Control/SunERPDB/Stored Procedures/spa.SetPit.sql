@@ -3164,7 +3164,7 @@ BEGIN
 												0 AS RowID,
 												vdsspt.CompNo AS CompNo,
 												'PITTRAN' AS SMSType,
-												vdsspt.RowID AS ReferRID,
+												@sRowID AS ReferRID,
 												@sUUID AS UUID,
 												@sJsonSMSQueRequest AS JsonRequest,
 												'' AS JsonContent,

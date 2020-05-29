@@ -22,10 +22,11 @@
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+
+        <AdornerDecorator>
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+        <!--<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">-->
             <StackPanel Orientation="Horizontal">
-                <!--<AdornerDecorator>
-            <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">-->
                 <StackPanel>
 
                     <StackPanel Margin="0,20,0,0" Orientation="Horizontal">
@@ -62,8 +63,22 @@
                                                 SelectedValue="{Binding Path=LevelDateExtendType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"                           
                                                 IsEnabled="{Binding IsEnabledLevelDateNewYearMth}"
                                                 SelectedValuePath="Key"/>
-                        <StackPanel   Margin="5,2,0,0" Visibility="{Binding VisLevelDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <uc:UcDateView  DataContext="{Binding DataContext.UcDateVM1,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"/>
+                            <StackPanel   Margin="5,2,0,0" Orientation="Horizontal" Visibility="{Binding VisLevelDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ComboBox           x:Name="cbLevelYear"
+                                                Visibility="{Binding VisLevelDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                MinWidth="80"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{Binding YearLstResult}"
+                                                SelectedValue="{Binding LevelYear}"
+                                                SelectedValuePath="Key" />
+                            <ComboBox           x:Name="cbLevelMonth"
+                                                Visibility="{Binding VisLevelDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                MinWidth="40"
+                                                DisplayMemberPath="Title"
+                                                Margin="10,0,0,0"
+                                                ItemsSource="{Binding MonthLstResult}"
+                                                SelectedValue="{Binding LevelMonth}"
+                                                SelectedValuePath="Key" />
                         </StackPanel>
 
                         <TextBlock Margin="20,0,0,0"  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtMemberDateExtend}" />
@@ -74,9 +89,23 @@
                                                 ItemsSource="{Binding MemberDateExtendTypeLst}"
                                                 SelectedValue="{Binding Path=MemberDateExtendType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
                                                 IsEnabled="{Binding IsEnabledMemberDateNewYearMth}"                    
-                                                SelectedValuePath="Key"/>   
-                        <StackPanel  Margin="5,2,0,0" Visibility="{Binding VisMemberDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <uc:UcDateView DataContext="{Binding DataContext.UcDateVM2,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"  />
+                                                SelectedValuePath="Key"/>
+                            <StackPanel  Margin="5,2,0,0" Orientation="Horizontal" Visibility="{Binding VisMemberDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ComboBox       x:Name="cbMemberYear"
+                                                Visibility="{Binding VisMemberDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                DisplayMemberPath="Title"
+                                                MinWidth="80"
+                                                ItemsSource="{Binding YearLstResult}"
+                                                SelectedValue="{Binding MemberYear}"
+                                                SelectedValuePath="Key" />
+                                <ComboBox       x:Name="cbMemberMonth"
+                                                DisplayMemberPath="Title"
+                                                Visibility="{Binding VisMemberDateNewYearMth, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                MinWidth="40"
+                                                Margin="10,0,0,0"
+                                                ItemsSource="{Binding MonthLstResult}"
+                                                SelectedValue="{Binding MemberMonth}"
+                                                SelectedValuePath="Key" />
                         </StackPanel>
                     </StackPanel>
 
@@ -104,8 +133,9 @@
                     </StackPanel>
                 </Border>
             </StackPanel>
-            <!--</StackPanel>-->
-            <!--</AdornerDecorator>-->
+          
         </StackPanel>
+        <!--</StackPanel>-->
+        </AdornerDecorator>
     </DockPanel>
 </local:BaseCore>

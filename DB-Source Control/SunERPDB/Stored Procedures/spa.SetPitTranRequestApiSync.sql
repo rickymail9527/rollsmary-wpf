@@ -90,6 +90,7 @@ BEGIN
 		IVRType				VARCHAR(20), -- added on 12/02/2020
 		TableTranRID		BIGINT, -- added on 12/02/2020
 		AppointmentCode		VARCHAR(14),  -- added on 12/02/2020
+		SourceType			VARCHAR(15),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		-- InsertSeqNo			INT,
@@ -125,6 +126,7 @@ BEGIN
 		IVRType				VARCHAR(20), -- added on 12/02/2020
 		TableTranRID		BIGINT, -- added on 12/02/2020
 		AppointmentCode		VARCHAR(14),  -- added on 12/02/2020
+		SourceType			VARCHAR(15),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		InsertSeqNo			INT,
@@ -139,9 +141,10 @@ BEGIN
 		ShowType			VARCHAR(5),
 		RollTranNo			VARCHAR(14), 
 		RollType			VARCHAR(20),
-		ReferNo				VARCHAR(15), 
+		ReferNo				VARCHAR(30), 
 		CurrCode			VARCHAR(3), 
 		Amt					NUMERIC(18,4), 
+		ToAgentCodeIn		VARCHAR(14),
 		SettleUUID			VARCHAR(30), 
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
@@ -222,6 +225,7 @@ BEGIN
 		IVRType,  -- added on 12/02/2020
 		TableTranRID,  -- added on 12/02/2020
 		AppointmentCode,  -- added on 12/02/2020
+		SourceType,
 	    UpdBy,
 	    UpdDT,
 	    RecordState
@@ -265,6 +269,7 @@ BEGIN
 		END AS IVRType,  -- added on 12/02/2020
 		ptra.TableTranRID AS TableTranRID,  -- added on 12/02/2020
 		ptra.AppointmentCode AS AppointmentCode,  -- added on 12/02/2020
+		'PITPAD' AS SourceType,
 		@pUpdBy AS UpdBy, -- added on 21/02/2020
 		@sNow AS UpdDT,
 		'I' AS RecordState
@@ -346,6 +351,7 @@ BEGIN
 	    IVRType,
 	    TableTranRID,
 	    AppointmentCode,
+		SourceType,
 	    UpdBy,
 	    UpdDT,
 	    InsertSeqNo,
@@ -379,6 +385,7 @@ BEGIN
 		ssptr.IVRType,
 		ssptr.TableTranRID,
 		ssptr.AppointmentCode,
+		ssptr.SourceType,
 		ssptr.UpdBy,
 		ssptr.UpdDT,
 		ROW_NUMBER() OVER (PARTITION BY ssptr.SeqNo ORDER BY ImportRID) AS InsertSeqNo,
@@ -403,6 +410,7 @@ BEGIN
 	    ReferNo,
 	    CurrCode,
 	    Amt,
+		ToAgentCodeIn,
 	    SettleUUID,
 	    UpdBy,
 	    UpdDT,
@@ -421,6 +429,7 @@ BEGIN
 	    '' AS ReferNo,
 	    CurrCode,
 	    Amt,
+		'' AS ToAgentCodeIn,
 	    '' AS SettleUUID,
 	    @pUpdBy AS UpdBy,
 	    @sNow AS UpdDT,
@@ -456,7 +465,22 @@ BEGIN
 			SET @pErrMsg = N'預約記錄已提交/被取消, 所以不能提交';
 			RAISERROR(@pErrMsg, 11, 1);
 		END
-		 
+
+	
+		IF 
+		(
+			SELECT 
+			COUNT(*)
+			FROM dbo.PitTranRequest_Api ptra
+			INNER JOIN #sPitTranRequestApiRID sptrar
+				ON sptrar.RowID = ptra.RowID
+			WHERE ptra.AgentCodeIn = ''
+		) > 0 
+		BEGIN
+			SET @pErrCode = 2;
+			SET @pErrMsg = N'沒有戶口及戶口名不能提交預約記錄';
+			RAISERROR(@pErrMsg, 11, 1);
+		END
 		
 		SET @sLoopStart = 1
 		WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #sSetPitTranRequestInput))
@@ -513,6 +537,7 @@ BEGIN
 				sdsptr.IVRType,
 				sdsptr.TableTranRID,
 				sdsptr.AppointmentCode,
+				sdsptr.SourceType,
 				sdsptr.UpdBy,
 				sdsptr.UpdDT,
 				sdsptr.RecordState
@@ -564,6 +589,7 @@ BEGIN
 				ssptrd.ReferNo,
 				ssptrd.CurrCode,
 				ssptrd.Amt,
+				ssptrd.ToAgentCodeIn,
 				ssptrd.SettleUUID,
 				ssptrd.UpdBy,
 				ssptrd.UpdDT,
@@ -630,6 +656,7 @@ BEGIN
                 ptra.CurrCode,
                 ptra.Amt,
 				ptra.CancelReason, -- added on 08/04/2020 
+				ptra.LoginAppAgentCodeIn,
                 @pUpdBy AS UpdBy,
                 @sNow AS UpdDT,
 				'U' AS RecordState

@@ -2736,7 +2736,7 @@ namespace RollsMary.Data.Infos.Rolling {
             List<GetPitRequestListResult> _rtnList = null;
             try {
                 using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetPitRequestList(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo).ToList();
+                    _rtnList = _dc.GetPitRequestList(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo, pRt.pSourceType).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2752,6 +2752,21 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
                     _rtnList = _dc.GetPitRequestListCount(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPitRequestTransferAllTranResult> GetPitRequestTransferAllTran(GetPitRequestTransferAllTranRt pRt, ref string pMsg) {
+            List<GetPitRequestTransferAllTranResult> _rtnList = null;
+            try {
+                using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetPitRequestTransferAllTran(pRt.pPitTranRequestRID).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

@@ -86,6 +86,8 @@ namespace RollsMary.Core.ViewModel {
         private readonly ISignalRHubService __signalRHubService;
 
         private long qrCodeUpdateUserRid = 0;
+        private string qrCodeRequestFnCode = "";
+        private string requestType = "NORMAL";
 
         #endregion private properties
 
@@ -546,7 +548,7 @@ namespace RollsMary.Core.ViewModel {
                 _data.CompNo = LoginInfo.wCompNo;
                 _data.CageCodeIn = LoginInfo.wCageCodeIn;
                 _data.CustName = _qd.authorName;
-                _data.CurrCode = _qd.currencyCode;
+                _data.CurrCode = _qd.currencyCode ?? "";
                 _data.Amount = _qd.amount ?? 0;
                 _data.AppointmentCode = _qd.serviceNo;
                 _data.UpdBy = qrCodeUpdateUserRid;
@@ -559,24 +561,34 @@ namespace RollsMary.Core.ViewModel {
                         _data.TranType = "CHECKIN";
                         _data.ShowType = "A";
                         _data.RollType = "IOU";
+                        requestType = "START";
                         break;
                     case 2:
                         _data.TranType = "DEPOSIT";
+                        requestType = "NORMAL";
                         break;
                     case 3:
                         _data.TranType = "WITHDRAWAL";
+                        requestType = "NORMAL";
                         break;
                     case 4:
                         //return Lang.txtSMSSCMv3BuyChip;
                         _data.TranType = "CHECKIN";
                         _data.ShowType = "A";
                         _data.RollType = "CASH";
+                        requestType = "NORMAL";
                         break;
                     case 5:
+                        _data.TranType = "ADDCAPITAL";
+                        requestType = "START";
+                        break;
+                    case 6:
                         _data.TranType = "PAYCOMM";
+                        requestType = "NORMAL";
                         break;
                     default:
                         _data.TranType = "";
+                        requestType = "";
                         break;
                 }
 
@@ -587,7 +599,7 @@ namespace RollsMary.Core.ViewModel {
             _rt.pRequestList = _reqList.ToArray();
             _rt.bMainCompNo = LoginInfo.wCompMainNo;
             _rp = __repository.SetPitRequestAction_QRCode(_rt);
-
+            qrCodeRequestFnCode = "PITQRCODE";
             return _rp;
         }
 
@@ -5261,7 +5273,9 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void OnPitCommand() {
-            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.PitRequestLstView", ViewModelCode.PITREQUESTLST, new ModelBase() { });
+            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.PitRequestLstView", ViewModelCode.PITREQUESTLST, new ModelBase() { bFunctionCd = qrCodeRequestFnCode, bType = requestType });
+            requestType = "";
+            qrCodeRequestFnCode = "";
         }
 
         private void OnRemittanceCommand() {

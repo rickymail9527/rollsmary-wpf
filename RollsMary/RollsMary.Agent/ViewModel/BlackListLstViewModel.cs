@@ -104,6 +104,8 @@ namespace RollsMary.Agent.ViewModel {
                     _spvm.UcDateTimePeriodVM.wFmDate = _spvm.UcDateTimePeriodVM.wToDate = null;
                     _spvm.UcDateTimePeriod2VM.IsShowDateShift = _spvm.UcDateTimePeriod2VM.IsShowTime = false;
                     _spvm.UcDateTimePeriod2VM.wFmDate = _spvm.UcDateTimePeriod2VM.wToDate = null;
+                    //狀態Default  有效
+                    _spvm.UcList3VM.SelectedValue = "A";
                     //_spvm.UcCompanyVM.IsShowDropDownComp = true;
                     //_spvm.UcCompanyVM.IsShowCurrCode = _spvm.UcCompanyVM.IsShowLocation = _spvm.UcCompanyVM.IsShowCurrCode = false;
 

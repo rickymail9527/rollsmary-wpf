@@ -286,6 +286,7 @@ BEGIN
 						ptrapi
 					SET 
 						TicketNumber = tmp.TicketNumber,
+						AgentCodeIn = tmp.AgentCodeIn,
 						CustType = tmp.CustType,
 						CustReferRID = tmp.CustReferRID,
 						CustName = tmp.CustName,
@@ -308,7 +309,7 @@ BEGIN
 						CurrCode = tmp.CurrCode,
 						Amt = tmp.Amt,
 						CancelReason = tmp.CancelReason, -- added on 08/04/2020
-						ptrapi.LoginAppAgentCodeIn = tmp.LoginAppAgentCodeIn,
+						ptrapi.LoginAppAgentCodeIn = ISNULL(tmp.LoginAppAgentCodeIn, ptrapi.LoginAppAgentCodeIn),
 						UpdBy = tmp.UpdBy, 
 						UpdDt = @sUpdDt
 					FROM dbo.PitTranRequest_Api ptrapi

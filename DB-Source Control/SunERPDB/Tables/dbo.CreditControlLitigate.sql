@@ -22,3 +22,5 @@ CREATE TABLE [dbo].[CreditControlLitigate]
 GO
 ALTER TABLE [dbo].[CreditControlLitigate] ADD CONSTRAINT [PK_CreditControlLitigate] PRIMARY KEY CLUSTERED  ([RowID])
 GO
+CREATE NONCLUSTERED INDEX [CreditControlLitigate_idx01] ON [dbo].[CreditControlLitigate] ([AgentCodeIn], [LitigateStartDate]) INCLUDE ([CrtTimestamp], [LitigateEndDate], [RecStatus])
+GO

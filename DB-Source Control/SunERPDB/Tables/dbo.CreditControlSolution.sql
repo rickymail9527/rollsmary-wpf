@@ -27,3 +27,5 @@ CREATE TABLE [dbo].[CreditControlSolution]
 GO
 ALTER TABLE [dbo].[CreditControlSolution] ADD CONSTRAINT [PK_CreditControlSolution] PRIMARY KEY CLUSTERED  ([RowID])
 GO
+CREATE NONCLUSTERED INDEX [CreditControlSolution_idx01] ON [dbo].[CreditControlSolution] ([AgentCodeIn]) INCLUDE ([CrtTimestamp], [RecStatus], [RowID])
+GO

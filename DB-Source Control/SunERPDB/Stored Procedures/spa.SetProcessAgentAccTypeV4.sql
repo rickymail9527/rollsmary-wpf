@@ -16,6 +16,7 @@ CREATE PROCEDURE [spa].[SetProcessAgentAccTypeV4]
 	@pPreviewHistJson		NVARCHAR(max) = '' OUTPUT,
 	@pPreviewHistUpdJson	NVARCHAR(max) = '' OUTPUT 
 /*
+2020-05-28_16:00:37 特別延長MemberDate範圍包括所有尊悅G， 尊盈A
 2020-05-20_15:52:32  OP#35292  [新會籍] 手動編輯會籍功能優化  加特批指示 wSpecApprovalType 
 2020-03-13_15:40:34  加上Preview Log
 2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加wCompNo,wCageCodeIn
@@ -401,14 +402,14 @@ BEGIN
 					wRuleGade_Org, wRuleGade_Cal, wRuleGade_New, wComingDegradeDay, wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, 
 					wMoreRollingAmtHKD_ToKeepGade, wNewRuleRid, wYearMth_CheckIn, wRuleCheckType_New, wRuleYearMth_New, wRollingAmtHKD_Month_ExcludeUsed, wIsManual, wIsFmManualChangeAcctType,wIsFmManualChangeData, wIsFmChangeRuleGroup, wIsFmFirstCal,
 					wIsFmManualRecal, wIsFmExpired, wRsIsUp, wRsIsDown, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown, wRollingMaxDate, wUsedRollingStartDt, wUsedRollingEndDt, 
-					wOneGameRolling_RollTranNo, wLevelUsedLastRollTranNo, wSysRemark, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn, wSpecApprovalType)
+					wOneGameRolling_RollTranNo, wLevelUsedLastRollTranNo, wRemark, wSysRemark, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn, wSpecApprovalType)
 				SELECT wRowIndex, wAgentCodeIn,wCalUpKeepJson, wDate, wAgentType, wRuleGroup, wYearMth, wHasUpdate, wIsNeedUpDown, wIsNeedRefreshDate, wRuleCheckType_Cal, wYearMth_Cal, wAccountType_Org, wAccountType_Cal, 
 						wAccountType_New, wRollingAmtHKD_Month, wRollingAmtHKD_OneGame, wRollingDay, wIOUOverDay, wRollingUpAmt_Month_Rule, wRollingUpAmt_OneGame_Rule, wRollingDay_In_Cal, wIOUOverDay_In_Cal, 
 						wMemberDate_Org, wMemberDate_Cal, wMemberDate_New, wLevelDate_Org, wLevelDate_Cal, wLevelDate_New, wAccountTypeGroup_Org, wAccountTypeGroup_AgentType, wAccountTypeGroup_Cal, wAccountTypeGroup_New, 
 						wRuleGade_Org, wRuleGade_Cal, wRuleGade_New, wComingDegradeDay, wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, 
 						wMoreRollingAmtHKD_ToKeepGade, wNewRuleRid, wYearMth_CheckIn, wRuleCheckType_New, wRuleYearMth_New, wRollingAmtHKD_Month_ExcludeUsed, wIsManual, wIsFmManualChangeAcctType,wIsFmManualChangeData, wIsFmChangeRuleGroup, 
 						wIsFmFirstCal, wIsFmManualRecal, wIsFmExpired, wRsIsUp, wRsIsDown, wRsIsExtendMemberDt, wRsIsExtendLevelDt, wRsIsUpdUsedRollingDt, wRsIsThisMonthNearlyDown, wRollingMaxDate, 
-						wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo, wLevelUsedLastRollTranNo,wSysRemark, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn, wSpecApprovalType
+						wUsedRollingStartDt, wUsedRollingEndDt, wOneGameRolling_RollTranNo, wLevelUsedLastRollTranNo,wRemark, wSysRemark, wRecKey, wUpdDataSource, wUpdDataAction, wUpdDataTableName, wUpdDataTableRid, wCompNo, wCageCodeIn, wSpecApprovalType
 					FROM 
 						OPENJSON(@pJson) 
 						WITH (
@@ -479,6 +480,7 @@ BEGIN
 							wUsedRollingEndDt  DATETIME2(7), --升級用到的轉碼 (結束時間) <=
 							wOneGameRolling_RollTranNo VARCHAR(14),--單場轉碼的RollTranNo
 							wLevelUsedLastRollTranNo VARCHAR(14),
+							wRemark   NVARCHAR(500),
 							wSysRemark NVARCHAR(1500), --系統備註, .g.  Fix Data時可以標記
 							wRecKey   VARCHAR(36), --每條Record重新生成, 用於關聯AgentAccType或Log
 							wUpdDataSource  VARCHAR(50), --更新來源
@@ -550,15 +552,16 @@ BEGIN
 			BEGIN TRAN
 		END
 
-	--OP#36926 2020-02-28_19:33:19  MemberDate有延長時間 要特別處理 CheckIn
+	--OP#36926 2020-02-28_19:33:19  MemberDate有延長時間 要特別處理 CheckIn,
+	--2020-05-28_16:00:37 特別延長MemberDate範圍包括所有尊悅G， 尊盈A
 	 UPDATE ds
 			SET ds.wHasUpdate = 'N',
 			 ds.wUpdateHasError = 'Y',
-			 ds.wUpdateErrorRemark = CONCAT(N', #SE101A1 A01/G01 MemberDate有延長時間 要特別處理 不用Update,wMemberDate=', 
+			 ds.wUpdateErrorRemark = CONCAT(N', #SE101A1 A/G MemberDate有延長時間 要特別處理 不用Update,wMemberDate=', 
 			 ds.wMemberDate_New,' ',aat.MemberDate,' /,LevelDate= ', ds.wLevelDate_New ,' ', aat.LevelDate ,'/AccountType= ',ds.wAccountType_New,' ',aat.AccountType)
 		FROM #sDataSet_SetProcessAgentAccTypeV4 AS ds
 		INNER JOIN dbo.AgentAccType AS aat ON ds.wAgentCodeIn = aat.AgentCodeIn
-		WHERE ds.wHasUpdate = 'Y' AND @sIsManual = 'N' AND  aat.AccountType = ds.wAccountType_New AND aat.AccountType IN('A01','G01') AND  aat.MemberDate > ds.wMemberDate_New  
+		WHERE ds.wHasUpdate = 'Y' AND @sIsManual = 'N' AND  aat.AccountType = ds.wAccountType_New AND LEFT(aat.AccountType,1) IN('A','G') AND  aat.MemberDate > ds.wMemberDate_New  
 
 		
     --股東,不是手動計算, S02 LevelDate為2099的,不能改小
@@ -779,7 +782,7 @@ BEGIN
 	  UPDATE ds
 		SET ds.wRecKey = ISNULL(ds.wRecKey,CONVERT(VARCHAR(36), NEWID())),
 			 ds.wSysRemark = CONCAT(@pSysRemark, ' ',ds.wSysRemark),
-			 ds.wRemark = @pRemark
+			 ds.wRemark = IIF(ISNULL(ds.wRemark,'') <> '', ds.wRemark, @pRemark)
 		FROM #sDataSet_SetProcessAgentAccTypeV4 ds
 
 		 -- 2020-01-05_10:24:23 OP#35351 因為離場後更新了會籍日期已新增記錄

@@ -54,6 +54,7 @@ BEGIN
 		INSERT INTO @sTableProperty VALUES('PitTranLog','Remark') 
 		INSERT INTO @sTableProperty VALUES('PitTranLog','SMSRemark') 
 		INSERT INTO @sTableProperty VALUES('PitTranLog','CustNickName')
+		INSERT INTO @sTableProperty VALUES('PitTranLog','CustName')
 		-- INSERT INTO @sTableProperty VALUES('PitTranLog','CapitalAmt')
 		INSERT INTO @sTableProperty VALUES('PitTranLog','ChangeSeatType')
 
@@ -154,7 +155,10 @@ BEGIN
 				ELSE IF @sFieldName = 'SMSRemark' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')  BEGIN								
 					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '15'  
 				END
-				ELSE IF @sFieldName = 'CustNickName' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')  BEGIN								
+				ELSE IF @sFieldName = 'CustName' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')  BEGIN
+					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '16'  
+				END
+				ELSE IF @sFieldName = 'CustNickName' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')  BEGIN
 					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '16'  
 				END
 			END
@@ -166,17 +170,4 @@ BEGIN
 
 	RETURN @sLogType;
 END
-
-
-
-
-
-
-
-
-
-
-
-
-
 GO

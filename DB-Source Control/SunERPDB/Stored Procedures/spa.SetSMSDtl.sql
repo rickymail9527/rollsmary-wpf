@@ -54,7 +54,7 @@ BEGIN
 			@smsid nvarchar(100), @smspw nvarchar(500), @smsFrom nvarchar(500),
 			@dRowId		  bigint, @dSendDateTime datetime2, @dType varchar(50), @dRoomId smallint, @dMessage nvarchar(MAX), @dReferRid bigint, 
 			@dCompNo int,  @dCompCName nvarchar(30), @dActionDt datetime2,
-			@cRegId		  varchar(500), @cAgentCodeIn varchar(14);
+			@cRegId		  varchar(500), @cAgentCodeIn varchar(14), @articleV2SunPeopleUrl varchar(500);
 
 	DECLARE @sSunPeopleSender varchar(50) = ''
 
@@ -85,6 +85,7 @@ BEGIN
 			SELECT TOP 1 @smsProviderUrl = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_PROVIDER_URL';
 			SELECT TOP 1 @smsSunPeopleUrl = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SUNPEOPLE_URL';
 			SELECT TOP 1 @smsSunSMSUrl = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SUNSMS_URL';
+			SELECT TOP 1 @articleV2SunPeopleUrl = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'ARTICLE_V2_SUNPEOPLE_URL';
 
 			SELECT TOP 1 @smsid = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_ID';
 			SELECT TOP 1 @smspw = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_PW';
@@ -409,6 +410,72 @@ BEGIN
 								@pErrMsg = @pErrMsg OUTPUT;
 							--)
 						END
+						ELSE IF @pSMSProvider IN ('ARTICLE_V2', 'ARTICLE_V2_ID') 
+						BEGIN
+							SET @pStatus = 'O';							SET @lJson =
+							(
+								SELECT '007f6c988553e05a49e129099e969a90'                                                        AS token,
+									   IIF(ISNULL(@sSunPeopleSender, '') <> '', @sSunPeopleSender, NULL)                         AS sender,
+									   IIF(@pSMSProvider = 'ARTICLE_V2_ID', ISNULL(@lTel, ''), '')                               AS names,
+									   IIF(@pSMSProvider = 'ARTICLE_V2', ISNULL(@lTel, ''), '')                                  AS group_id,
+									   base.title                                                                                AS title,
+									   base.title_font_color                                                                     AS title_font_color,
+									   base.title_bg_color                                                                       AS title_bg_color,
+									   FORMAT(SYSDATETIMEOFFSET() AT TIME ZONE 'Taipei Standard Time', 'yyyy-MM-dd hh:mm UTC+8') AS time,
+									   (
+										   SELECT article.title              AS title,
+												  article.title_font_color   AS title_font_color,
+												  article.title_bg_color     AS title_bg_color,
+												  article.image_url          AS image_url,
+												  ISNULL(@lSeqNoMessage, '') AS preview,
+												  ISNULL(@lSeqNoMessage, '') AS body
+										   FROM
+											   OPENJSON(@pExtraPostData)
+											   WITH
+											   (
+												   title NVARCHAR(MAX) '$._article.title',
+												   title_font_color NVARCHAR(MAX) '$._article.title_font_color',
+												   title_bg_color NVARCHAR(MAX) '$._article.title_bg_color',
+												   image_url NVARCHAR(MAX) '$._article.image_url'
+											   ) AS article
+										   FOR JSON PATH, INCLUDE_NULL_VALUES
+									   )                                                                                         AS articles
+								FROM
+									OPENJSON(@pExtraPostData)
+									WITH
+									(
+										title NVARCHAR(MAX) '$._base.title',
+										title_font_color NVARCHAR(MAX) '$._base.title_font_color',
+										title_bg_color NVARCHAR(MAX) '$._base.title_bg_color'
+									) AS base
+								FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES
+							);
+							
+							IF (ISNULL(@lJson, '') = '')
+							BEGIN
+								SET @pErrMsg = 'Json is empty. @pExtraPostData must be set correctly when using ARTICLE_V2 API';
+								SET @pErrCode = 999;
+							    RAISERROR(@pErrMsg, 16, 1);
+							END
+
+							EXEC spa.WriteApiLog
+							--(
+								@pCompNo = @pMainCompNo,
+								@pApiName = 'sms_v2article',
+								@pQueryStr = @articleV2SunPeopleUrl,
+								@pPostData = @lJson,
+								@pTranType = 'O',
+								@pSrc = 'MARY',
+								@pResponse = '',
+								@pFailCnt = 0,
+								@pReferRID = @sRowID,
+								@pStatus = 'O',
+								@pActionDt = @dActionDt,
+								@pType = '',
+								@pRtnCode = @pErrCode OUTPUT,
+								@pErrMsg = @pErrMsg OUTPUT;
+							--)
+						END;
 						ELSE IF @pSMSProvider = 'SUNSMS'
 						BEGIN
 							--IF @dType <> 'SMS_ONETIME_PW' BEGIN

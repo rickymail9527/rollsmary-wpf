@@ -31,6 +31,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 //Load when using control
                 if (_UcAgentCodeVM == null) {
                     _UcAgentCodeVM = new UcAgentViewModel(this.FunctionCd);
+                    _UcAgentCodeVM.IsShowAgentRemark = false;
                 }
                 return _UcAgentCodeVM;
             }

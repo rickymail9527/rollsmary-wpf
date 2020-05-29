@@ -22446,7 +22446,7 @@ namespace RollsMary.Agent.AgentService {
         private string LevelDate_New_YearMthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime LevelDate_OrgField;
+        private System.Nullable<System.DateTime> LevelDate_OrgField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MemberDate_Extend_TypeField;
@@ -22455,7 +22455,7 @@ namespace RollsMary.Agent.AgentService {
         private string MemberDate_New_YearMthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime MemberDate_OrgField;
+        private System.Nullable<System.DateTime> MemberDate_OrgField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RemarkField;
@@ -22539,7 +22539,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime LevelDate_Org {
+        public System.Nullable<System.DateTime> LevelDate_Org {
             get {
                 return this.LevelDate_OrgField;
             }
@@ -22578,7 +22578,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime MemberDate_Org {
+        public System.Nullable<System.DateTime> MemberDate_Org {
             get {
                 return this.MemberDate_OrgField;
             }
@@ -27042,7 +27042,7 @@ namespace RollsMary.Agent.AgentService {
         private char wDownloadSunCityAppField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wExcludePokerCommField;
+        private char wExcludePokerCommField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wExpAutoPayField;
@@ -27058,6 +27058,9 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFollowByUsrIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wFreeHandlingFeeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wInternalUseField;
@@ -27187,6 +27190,12 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNationalityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wOtherLineGrpStoreNegativeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wOtherLineGrpStoreNegativeAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wOutsideCreditRemarkField;
@@ -27489,7 +27498,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wExcludePokerComm {
+        public char wExcludePokerComm {
             get {
                 return this.wExcludePokerCommField;
             }
@@ -27562,6 +27571,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wFollowByUsrIDField, value) != true)) {
                     this.wFollowByUsrIDField = value;
                     this.RaisePropertyChanged("wFollowByUsrID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wFreeHandlingFee {
+            get {
+                return this.wFreeHandlingFeeField;
+            }
+            set {
+                if ((this.wFreeHandlingFeeField.Equals(value) != true)) {
+                    this.wFreeHandlingFeeField = value;
+                    this.RaisePropertyChanged("wFreeHandlingFee");
                 }
             }
         }
@@ -28121,6 +28143,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wNationalityField, value) != true)) {
                     this.wNationalityField = value;
                     this.RaisePropertyChanged("wNationality");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wOtherLineGrpStoreNegative {
+            get {
+                return this.wOtherLineGrpStoreNegativeField;
+            }
+            set {
+                if ((this.wOtherLineGrpStoreNegativeField.Equals(value) != true)) {
+                    this.wOtherLineGrpStoreNegativeField = value;
+                    this.RaisePropertyChanged("wOtherLineGrpStoreNegative");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wOtherLineGrpStoreNegativeAmt {
+            get {
+                return this.wOtherLineGrpStoreNegativeAmtField;
+            }
+            set {
+                if ((this.wOtherLineGrpStoreNegativeAmtField.Equals(value) != true)) {
+                    this.wOtherLineGrpStoreNegativeAmtField = value;
+                    this.RaisePropertyChanged("wOtherLineGrpStoreNegativeAmt");
                 }
             }
         }
