@@ -13867,15 +13867,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 不能夠把S01 降到N01.
-        /// </summary>
-        public static string msgEditAgentTypeErr6 {
-            get {
-                return ResourceManager.GetString("msgEditAgentTypeErr6", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 延伸日期限制, 不能延期.
         /// </summary>
         public static string msgEditAgentTypeErr7 {
