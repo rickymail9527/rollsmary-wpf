@@ -524,8 +524,9 @@ namespace RollsMary.Rolling.ViewModel {
                         GetPitRequestLst = _rp.wLst.ToList();
                         this.PitItemLst_Normal = new List<PitListItem>();
                         this.PitItemLst_WorkStart = new List<PitListItem>();
-                        GetPitRequestLst_Normal = _rp.wLst.Where(q => q.TranType == "PAYCOMM" || q.TranType == "DEPOSIT" || q.TranType == "WITHDRAWAL" || q.TranType == "TRANSFER" || q.TranType == "RETURN").ToList();
-                        GetPitRequestLst_WorkStart = _rp.wLst.Where(q => q.TranType == "CHECKIN" || q.TranType == "ADDCAPITAL").ToList();
+
+                        GetPitRequestLst_Normal = GetPitRequestLst.Where(q => q.TranType == "PAYCOMM" || q.TranType == "DEPOSIT" || q.TranType == "WITHDRAWAL" || q.TranType == "TRANSFER" || q.TranType == "RETURN").ToList();
+                        GetPitRequestLst_WorkStart = GetPitRequestLst.Where(q => q.TranType == "CHECKIN" || q.TranType == "ADDCAPITAL").ToList();
 
                         if (GetPitRequestLst_Normal.Count() > 0) {
                             var _ticketQuery_Normal = from item in GetPitRequestLst_Normal
@@ -828,7 +829,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                     if (pParam.bType == "ONPROGRESS") {
                         if (!string.IsNullOrEmpty(_pitReqData.ATARefNo)) {
-                            Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.EDIT, _pitReqData.ATARefNo);
+                            Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.EDIT, _pitReqData.ATARefNo, _pitReqData.TranType);
                         } else if (!string.IsNullOrEmpty(_pitReqData.BTARefNo)) {
                             GetBPlayTranDtlRt _rtBPlay = new GetBPlayTranDtlRt() {
                                 pRowID = null,
@@ -856,7 +857,7 @@ namespace RollsMary.Rolling.ViewModel {
                             switch (_pitReqData.ShowType) {
                                 case "A":
                                     // Call 一條龍
-                                    Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.INSERT, _pitReqData.ATARefNo);
+                                    Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.INSERT, _pitReqData.ATARefNo, _pitReqData.TranType);
                                     break;
                                 case "B":
                                     //Call B數管理
@@ -878,9 +879,9 @@ namespace RollsMary.Rolling.ViewModel {
                     } else if (pParam.bType == "ONAROLLING") {
                         Save_Data(_rt);
                         if (!string.IsNullOrEmpty(_pitReqData.ATARefNo)) {
-                            Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.EDIT, _pitReqData.ATARefNo);
+                            Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.EDIT, _pitReqData.ATARefNo, _pitReqData.TranType);
                         } else {
-                            Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.INSERT, _pitReqData.ATARefNo);
+                            Call_RollingCentre(_pitReqData.RowID ?? 0, ActionType.INSERT, _pitReqData.ATARefNo, _pitReqData.TranType);
                         }
 
                     } else if (pParam.bType == "ONBROLLING") {
@@ -1383,7 +1384,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private async void Call_RollingCentre(long pRowID, ActionType action, string ATARefNo) {
+        private async void Call_RollingCentre(long pRowID, ActionType action, string ATARefNo, string _tranType) {
 
             GetPitRequestDtlRt _rt = new GetPitRequestDtlRt() { pPitTranRequestRID = pRowID };
             GetPitRequestDtlRp _rp = await _repository.GetPitRequestDtl(_rt);
@@ -1397,6 +1398,7 @@ namespace RollsMary.Rolling.ViewModel {
                             bActionType = ActionType.INSERT,
                             bRowID = 0,
                             bFunctionCd = FunctionCd,
+                            bType = _tranType,
                             bAgentCodeIn = _rp.wLst.FirstOrDefault().AgentCodeIn,
                             bData = _rp
                         }, ActionType.INSERT);
@@ -1405,6 +1407,7 @@ namespace RollsMary.Rolling.ViewModel {
                          new ModelBase() {
                              bActionType = ActionType.EDIT,
                              bFunctionCd = FunctionCd,
+                             bType = _tranType,
                              bAgentCodeIn = _rp.wLst.FirstOrDefault().AgentCodeIn,
                              bGuid = _rp.wLst.FirstOrDefault().wBatchGuid,
                              bRefNo = ATARefNo,
