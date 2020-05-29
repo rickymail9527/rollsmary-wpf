@@ -3271,15 +3271,59 @@ namespace RollsMary.Store.ViewModel {
                     GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn, pCashOut = UcAmountVM.wAmountHKD });
 
                     if ((_rtn.wRecordCount ?? 0) > 0) {
+
+                        if ((UcAmountVM.wAmountHKD + _rtn.wLst.FirstOrDefault().wOutAmountHKD) - _rtn.wLst.FirstOrDefault().wInAmountHKD > 5000000) {
+                            ShowDialogMessage(string.Concat(Lang.txtWarningCashOutOverDailyLimit_500,
+                                "\r\n",
+                                string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_Out, (_rtn.wLst.FirstOrDefault().wOutAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)),
+                                "\r\n",
+                                string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_In, (_rtn.wLst.FirstOrDefault().wInAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)))
+                                , DialogType.Warning);                            
+                        }
+
                         if (_rtn.wLst.FirstOrDefault().wDailyLimit > 0) {
                             IsWithdraw = true;
                             __dailyCashOutAmt = _rtn.wLst.FirstOrDefault().wOutAmountHKD;
+                            string _DailyLimitWarningMsg = "";
+                            string _DailyLimitWarningMsg2 = "";
+                            switch (_rtn.wLst.FirstOrDefault().wType) {
+                                case "1":
+                                    _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case1;
+                                    break;
+                                case "2":
+                                    _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case2;
+                                    break;
+                                case "3":
+                                    _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case3;
+                                    break;
+                                case "4":
+                                    _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case4;
+                                    break;
+                                default:
+                                    _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case4;
+                                    break;
+                            }
+
+                            if (_rtn.wLst.FirstOrDefault().wType != "4") {
+                                _DailyLimitWarningMsg2 = string.Concat(
+                                "\r\n",
+                                string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_MD, _rtn.wLst.FirstOrDefault().wMDCName, _rtn.wLst.FirstOrDefault().wMDTel),
+                                "\r\n",
+                                string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_VIP, _rtn.wLst.FirstOrDefault().wVIPCName, _rtn.wLst.FirstOrDefault().wVIPTel));
+                            }
+
                             if (!CreatePopup(typeof(View.Popup.PopupMessageConfirmCashOutView), "", new MessageModel() {
                                 dialogType = DialogType.Warning
-                                , pMessage = string.Concat(Lang.txtWarningCashOutOverDailyLimit, "\r\n",
-                                string.Format(Lang.txtWarningCashOutOverDailyLimitDtl
-                                , (_rtn.wLst.FirstOrDefault().wOutAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)
-                                , (_rtn.wLst.FirstOrDefault().wInAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)))
+                                , pMessage = string.Concat(Lang.txtWarningCashOutOverDailyLimit,
+                                "\r\n",
+                                string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_Out, (_rtn.wLst.FirstOrDefault().wOutAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)),
+                                "\r\n",
+                                string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_In, (_rtn.wLst.FirstOrDefault().wInAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)),
+                                "\r\n",
+                                "\r\n",
+                                _DailyLimitWarningMsg,
+                                _DailyLimitWarningMsg2,
+                                "\r\n")
                             })) {
                                 IsWithdraw = false;
                             }

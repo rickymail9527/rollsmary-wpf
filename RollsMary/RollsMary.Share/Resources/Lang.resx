@@ -34039,10 +34039,13 @@
     <value>免手續費</value>
   </data>
   <data name="txtWarningCashOutOverDailyLimit" xml:space="preserve">
-    <value>大於本日免通知金額, 請致電市場部</value>
+    <value>大於本日免通知金額</value>
   </data>
-  <data name="txtWarningCashOutOverDailyLimitDtl" xml:space="preserve">
-    <value>本日已提取{0}萬,本日已存入{1}萬</value>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Out" xml:space="preserve">
+    <value>本日已提取{0}萬</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_In" xml:space="preserve">
+    <value>本日已存入{0}萬</value>
   </data>
   <data name="action_CASHOUTLIMIT_Type" xml:space="preserve">
     <value>取款日上限</value>
@@ -34055,5 +34058,26 @@
   </data>
   <data name="msgNotAllPitRequestHaveTransferRecord" xml:space="preserve">
     <value>有部份項目未完成，是否確定完成</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Case1" xml:space="preserve">
+    <value>請通知VIP當值電話62218800批核</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Case2" xml:space="preserve">
+    <value>請通知股東的市場部組長</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Case3" xml:space="preserve">
+    <value>請通知市場部跟進人</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Case4" xml:space="preserve">
+    <value>通知市場部出M經理</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_MD" xml:space="preserve">
+    <value>[MD] {0} {1}</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_VIP" xml:space="preserve">
+    <value>[VIP] {0} {1}</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimit_500" xml:space="preserve">
+    <value>本日提取金額大於500萬,需由本人提取</value>
   </data>
 </root>
