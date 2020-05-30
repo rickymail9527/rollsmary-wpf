@@ -153,6 +153,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 var _Task_LastTranLst = Task.Run(() => _info.GetRptMDV4LastTranLst(pAgentCodeIn).ToList());
 
                 var _Task_CreditControlInfo = Task.Run(() => _info.GetRptMDV4CreditControlContact(pAgentCodeIn).ToList());
+                var _Task_CreditControlFreezeAmtInfo = Task.Run(() => _info.GetRptMDV4AgentFreezeAmt(pAgentCodeIn).ToList());
                 var _Task_CreditControlLabel = Task.Run(() => _info.GetRptMDV4CreditControlContactLabel(pAgentCodeIn).ToList());
                 var _Task_CreditControlExtSummary = Task.Run(() => _info.GetRptMDV4CreditControlExtSummary(pAgentCodeIn).ToList());
 
@@ -234,6 +235,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 List<GetRptMDGiftResult> LstGiftDtl = _Task_MDGift.Result;
 
                 List<GetRptMDV4CreditControlContactResult> LstCreditControlInfo = _Task_CreditControlInfo.Result;
+                List<GetRptMDV4AgentFreezeAmtResult> LstCreditControlFreezeAmtInfo = _Task_CreditControlFreezeAmtInfo.Result;
                 List<GetRptMDV4CreditControlContactLabelResult> LstCreditControlLabel = _Task_CreditControlLabel.Result;
                 List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> LstCreditControlExtSummary = _Task_CreditControlExtSummary.Result;
 
@@ -390,7 +392,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     CreditControlExtInfo(_PrintDate, pYear, __excel.Worksheets["IOU_CF_IOU_Ext"], LstCreditControlExtSummary);
                     __excel.Worksheets["IOU_CF_IOU_Ext"].Name = Lang.typeCashType_IOU + " • " + Lang.txtDistributionOfAssets;
                     if (LstCreditControlInfo.Count > 0) {
-                        CreditControlInfo(_PrintDate, pYear, __excel.Worksheets["IOU_CF_IOU"], LstCreditControlInfo, LstCreditControlLabel);
+                        CreditControlInfo(_PrintDate, pYear, __excel.Worksheets["IOU_CF_IOU"], LstCreditControlInfo, LstCreditControlLabel, LstCreditControlFreezeAmtInfo);
                         __excel.Worksheets["IOU_CF_IOU"].Name = Lang.txtMarker;
                     }
                     GenSection4(_PrintDate, DateTime.Now.AddMonths(-2), DateTime.Now.AddMonths(-1), DateTime.Now, __excel.Worksheets["IOU_CF_CashFlow"], LstMDAsset, LstAgentFundFlow1, LstAgentFundFlow2, LstAgentFundFlow3, LstAgentFundFlowTotal);
@@ -14091,7 +14093,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
 
-        private void CreditControlInfo(string pPrintDate, string pYear, ExcelWorksheet _ws, List<GetRptMDV4CreditControlContactResult> LstCreditControlInfo, List<GetRptMDV4CreditControlContactLabelResult> LstCreditControlLabel) {
+        private void CreditControlInfo(string pPrintDate, string pYear, ExcelWorksheet _ws, List<GetRptMDV4CreditControlContactResult> LstCreditControlInfo, List<GetRptMDV4CreditControlContactLabelResult> LstCreditControlLabel, List<GetRptMDV4AgentFreezeAmtResult> LstCreditControlFreezeAmtInfo) {
             int CurrRow = 0;
             int _MainTitle_RowHeight = 1425;
 
@@ -14198,8 +14200,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
 
-            if (LstCreditControlInfo.Count > 0) {
+            if (LstCreditControlInfo.Count > 0 && LstCreditControlFreezeAmtInfo.Count() > 0) {
                 GetRptMDV4CreditControlContactResult _rc = LstCreditControlInfo.FirstOrDefault();
+                GetRptMDV4AgentFreezeAmtResult _rcFreezeAmt = LstCreditControlFreezeAmtInfo.FirstOrDefault();
                 var _daysPass = 0;
                 if ((_rc.wAgent_DayPassed ?? 0) > (_rc.wUpLvlAgent_DayPassed ?? 0)) {
                     _daysPass = (_rc.wAgent_DayPassed ?? 0);
@@ -14212,7 +14215,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtMarker;
                 _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wAmountHKD - (decimal)(_rc.wFreezeAmtHKD ?? 0) - (decimal)(_rc.wUplvAgentSumFreezeAmtHKD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                 _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtClientWithFreeze;
-                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wFreezeAmtHKD ?? 0) + (decimal)(_rc.wUplvAgentSumFreezeAmtHKD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + _daysPass + " " + Lang.txtday;
+                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rcFreezeAmt.wFreezedAmtHKD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wDayPassedUPlvl > _rcFreezeAmt.wDayPassedSelf ? _rcFreezeAmt.wDayPassedUPlvl : _rcFreezeAmt.wDayPassedSelf) + " " + Lang.txtday;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "E", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 10, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -14225,7 +14228,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtTtlExpireOutstanding;
                 _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wOverdueHKD ?? 0) - (decimal)(_rc.wFreezeAmtHKD_OD ?? 0) - (decimal)(_rc.wUplvAgentSumFreezeAmtHKD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                 _ws.Cells["L" + (CurrRow + 1)].Value = "    " + Lang.txtFreezeByClient;
-                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wFreezeAmtHKD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rc.wAgent_DayPassed == null ? 0 : _rc.wAgent_DayPassed) + " " + Lang.txtday;
+                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rcFreezeAmt.wFreezedAmtHKDSelf ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wDayPassedSelf) + " " + Lang.txtday;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "E", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 10, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.Single, ExcelFont.NormalWeight);
@@ -14238,7 +14241,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtPenalty;
                 _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wIOUPenaltyHKD, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                 _ws.Cells["K" + (CurrRow + 1)].Value = "    " + Lang.txtFreezeByLvlAgent;
-                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wUplvAgentSumFreezeAmtHKD, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rc.wAgent_DayPassed == null ? 0 : _rc.wAgent_DayPassed) + " " + Lang.txtday;
+                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rcFreezeAmt.wFreezedAmtHKDUPlvl, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wFreezedAmtHKDUPlvl != 0 ? _rcFreezeAmt.wDayPassedUPlvl : 0) + " " + Lang.txtday;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "E", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 10, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.Single, ExcelFont.NormalWeight);
@@ -14251,7 +14254,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtNumOfDay;
                 _ws.Cells["E" + (CurrRow + 1)].Value = ((int)_rc.wDayPassed).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                 _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtFreezeDownLv;
-                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wLvAgentSumFreezeAmtHKD, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rc.wAgent_DayPassed == null ? 0 : _rc.wAgent_DayPassed) + " " + Lang.txtday; ;
+                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rcFreezeAmt.wFreezedAmtHKDDownlvl, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wDayPassedDownlvl) + " " + Lang.txtday; ;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "E", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 10, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
