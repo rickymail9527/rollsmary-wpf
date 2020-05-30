@@ -401,8 +401,12 @@ BEGIN
 	WHERE 
 		ptrd.RollType NOT IN ('BPLAY','TRANSFER')
 	
-	
-	;WITH cteTmpATARefNo AS (
+	;WITH cteCHIPIR AS (
+	    SELECT DISTINCT(PitTranRequestRID) AS PitTranRequestRID
+		FROM dbo.PitTranRequestdtl
+		WHERE ReferNo <> '' AND RollType = 'CHIPI'
+	),
+    cteTmpATARefNo AS (
 		--SELECT
 		--ptrd.ReferNo,
 		--ISNULL(erc.wRefNo, '') AS ATARefNo
@@ -470,6 +474,7 @@ BEGIN
 		INNER JOIN RollsMary.dbo.eRollingCentre erc
 			ON erc.wBatchGuid = ercd.wBatchGuid
 		WHERE ptrd.ReferNo='' AND ercd.wStatus = 'C'
+		AND ptrd.PitTranRequestRID NOT IN (SELECT PitTranRequestRID FROM cteCHIPIR)
 		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd.ReferNo,erc.wRefNo,ercd.wRefNo,ptrd.RollTranNo
 	),cteBTARefNo AS (
 	    SELECT
