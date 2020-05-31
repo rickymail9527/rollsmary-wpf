@@ -6806,7 +6806,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.global_txtCreditAmtU;
-            _ws.Cells["C" + (CurrRow + 1)].Value = ((LstCreditSummary[0].wCreditCapitalAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " " + (LstCreditSummary[0].wURemark == "PAUSE" ? Lang.wURemarkOptPause : "");
+            _ws.Cells["C" + (CurrRow + 1)].Value = ((LstCreditSummary[0].wCreditCapitalAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " " + (LstCreditSummary[0].wURemark.Contains("PAUSE") ? Lang.wURemarkOptPause : "");
 
             _ws.Cells["F" + (CurrRow + 1)].Value = FormatCreditInfoAmt(LstCreditSummary[0].wTTLOutstanding_CIO_N ?? 0, LstCreditSummary[0].wOutstanding_CIO_N ?? 0);
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatCreditInfoAmt(LstCreditSummary[0].wTTLOutstanding_CIO_OD ?? 0, LstCreditSummary[0].wOutstanding_CIO_OD ?? 0);
@@ -6825,9 +6825,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
              false, "", true, 8, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
             FormatFreeStyle(_ws, "L", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
              false, "", true, 11, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            if (LstCreditSummary[0].wURemark == "PAUSE") {
+            if (LstCreditSummary[0].wURemark.Contains("PAUSE")) {
                 var _startIndex = (((LstCreditSummary[0].wCreditCapitalAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " ").Length;
-                var _length = (((LstCreditSummary[0].wCreditCapitalAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " " + (LstCreditSummary[0].wURemark == "PAUSE" ? Lang.wURemarkOptPause : "")).ToString().Length;
+                var _length = (((LstCreditSummary[0].wCreditCapitalAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " " + (LstCreditSummary[0].wURemark.Contains("PAUSE") ? Lang.wURemarkOptPause : "")).ToString().Length;
                 _ws.Cells["C" + (CurrRow + 1)].GetCharacters(_startIndex - 1, _length - 1).Font.Color = _ValueTextColor_Red;
             }
 
@@ -14268,7 +14268,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtIOUTran_SO + " + " + Lang.RollSourceType_MTHINT;
                 _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCapitalAmt ?? 0) + (decimal)(_rc.wMthInterestAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                 _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtLongTermAmt;
-                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCreditAmt ?? 0) + (decimal)(_rc.wCreditCapitalAmt ?? 0) + (decimal)(_rc.wPokerCreditAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + (_rc.wURemark == "PAUSE" ? "(" + Lang.wURemarkOptPause + ")" : "");
+                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCreditAmt ?? 0) + (decimal)(_rc.wCreditCapitalAmt ?? 0) + (decimal)(_rc.wPokerCreditAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + (_rc.wURemark.Contains("PAUSE") ? "(" + Lang.wURemarkOptPause + ")" : "");
 
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "E", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
