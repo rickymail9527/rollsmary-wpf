@@ -3267,7 +3267,7 @@ namespace RollsMary.Store.ViewModel {
                 decimal __dailyCashInAmt = decimal.Zero;
 
                 //Check CashOut
-                if (FinancialActionType == "CASH") {
+                if (FinancialActionType == "CASH" && wRollingBatchGuid is null && IsFlow == false) {
                     StoreRepository _repository = new StoreRepository();
                     GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn
                         , pCashOut = ((FinancialServiceType == "WITHDRAWAL") ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl * - 1) });
