@@ -108,6 +108,8 @@ namespace RollsMary.Store.Service {
 
         Task<GetProgramCentreAgentRp> GetProgramCentreAgentAsync(GetProgramCentreAgentRt pRt);
 
+        Task<SendSunERPSMSResultRp> SendSunERPSMSResultAsync(SendSunERPSMSResultRt pRt);
+
         #endregion "SUNERP"
     }
 }

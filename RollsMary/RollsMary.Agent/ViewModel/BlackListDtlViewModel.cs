@@ -124,8 +124,8 @@ namespace RollsMary.Agent.ViewModel {
 
         //2020-05-13 OP#38426 FEATURE [黑名單]新增優化   
 
-        private bool _IsCheckIDNo = false;
-        public bool IsCheckIDNo { get { return _IsCheckIDNo; } set { Set(() => IsCheckIDNo, ref _IsCheckIDNo, value); } }
+        //private bool _IsCheckIDNo = false;
+        //public bool IsCheckIDNo { get { return _IsCheckIDNo; } set { Set(() => IsCheckIDNo, ref _IsCheckIDNo, value); } }
 
         private string _BlackListIDNo;
         public string BlackListIDNo {
@@ -171,7 +171,6 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
-            IsCheckIDNo = true;
             BlackListResult.BlackListType = IsCompBlackList;
             BlackListResult.IDNo = BlackListIDNo;
             if (IsCompBlackList != "COMP") {
@@ -212,7 +211,6 @@ namespace RollsMary.Agent.ViewModel {
         #region private Function        
 
         private async void LoadData() {
-            IsCheckIDNo = false;
             IsCompBlackList = "";
             UcCompanyVM.wCompNo = LoginInfo.wCompNo;
             GetBlackList_ByRowIDRp _c = await _repository.GetBlackList_ByRowID((ParamIn == null) ? -1 : ((EditAgentMessage)ParamIn).RowId);
@@ -273,7 +271,7 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private async void CheckBlackListByIDNoInEmployeeBlackList() {
-            if (ParamIn.bActionType == ActionType.INSERT && !IsCheckIDNo && IsCompBlackList == "EMPLOYEE" && !string.IsNullOrEmpty(BlackListIDNo)) {
+            if (ParamIn.bActionType == ActionType.INSERT && IsCompBlackList == "EMPLOYEE" && !string.IsNullOrEmpty(BlackListIDNo)) {
                 var _rp = await _repository.GetBlackListByIDNoInEmployeeBlackList(new GetBlackListByIDNoInEmployeeBlackListRt { pIDNo = BlackListIDNo });
                 if (_rp.msg == "OK") {
                     if (_rp.wLst != null && _rp.wLst.Count() > 0) {

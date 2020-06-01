@@ -22,3 +22,5 @@ CREATE TABLE [dbo].[CreditControlNotice]
 GO
 ALTER TABLE [dbo].[CreditControlNotice] ADD CONSTRAINT [PK_CreditControlNotice] PRIMARY KEY CLUSTERED  ([RowID])
 GO
+CREATE NONCLUSTERED INDEX [CreditControlNotice_idx01] ON [dbo].[CreditControlNotice] ([AgentCodeIn]) INCLUDE ([ApprovalStatus], [CrtTimestamp], [SupervisorStatus])
+GO

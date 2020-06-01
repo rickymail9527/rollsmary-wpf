@@ -34,6 +34,7 @@ CREATE PROCEDURE [spa].[CalcChipTranInterest]
 		--2020-05-04 ZZZC99又說要派息
 		--2020-05-25 OP#38520,凍結存款現金回贈處理,202005之後(包202005),司警凍結存款不產生利息，轉用eChipTranForInt(存卡和司警凍結存款單的時候記錄下running bal)去計算
 				     202004之前的計法（舊的sp）已經backup到test.CalcChipTranInterest_202004
+		--2020-05-29 OP#37763,戶口停日息已经改為update mAgent的 wStoreNoInt
 		GO
 		*/
 	/*
@@ -269,111 +270,6 @@ BEGIN TRY
 		wLocationGrp  VARCHAR (15)
 	)
 
-	--OP#37763,戶口停日息
-	CREATE TABLE #tmpExcludeAgentList(
-		wAgentCodeIn VARCHAR(14)
-	)
-	CREATE INDEX index_all ON #tmpExcludeAgentList(wAgentCodeIn) 
-
-	-----------------------------------------------------
-	INSERT INTO #tmpExcludeAgentList
-	(
-	    wAgentCodeIn
-	)
-	VALUES
-	('4000030255'),
-	('2100043569'),
-	('8500020726'),
-	('5000019027'),
-	('8000000572'),
-	('2800024669'),
-	('1000064274'),
-	('2900020526'),
-	('8500021670'),
-	('2600023371'),
-	('5000035861'),
-	('9000015623'),
-	('2900020306'),
-	('1600041200'),
-	('1000065422'),
-	('2100046726'),
-	('1000065614'),
-	('7000034420'),
-	('1000041691'),
-	('2700022040'),
-	('8500021318'),
-	('1000011228'),
-	('2100048833'),
-	('1600031304'),
-	('4000030057'),
-	('2100041579'),
-	('2900024214'),
-	('4000032200'),
-	('9000033407'),
-	('1000018147'),
-	('1000018197'),
-	('2500032539'),
-	('8500023799'),
-	('2100050953'),
-	('1000061363'),
-	('2100047194'),
-	('2100046774'),
-	('2700023579'),
-	('1000073934'),
-	('8500020735'),
-	('7000036049'),
-	('6100023533'),
-	('2500038299'),
-	('2800028271'),
-	('7000036823'),
-	('9500030760'),
-	('1000018033'),
-	('5200020035'),
-	('2300012402'),
-	--('1000059982'), --2020-05-04又說要派息
-	('1000010245'),
-	('4000029588'),
-	('1000010283'),
-	('1000031423'),
-	('8600020152'),
-	('2900022525'),
-	('6100024164'),
-	('9500029180'),
-	('1600043185'),
-	('1000073707'),
-	('2900024684'),
-	('7000037728'),
-	('9500029316'),
-	('1600042067'),
-	('1000073781'),
-	('1600037292'),
-	('1000059946'),
-	('1600044416'),
-	('1000032029'),
-	('3100020201'),
-	('2900024190'),
-	('2400022102'),
-	('9500026227'),
-	('5400020278'),
-	('1000039375'),
-	('9000030999'),
-	('1000014226'),
-	('2900020162'),
-	('2100041444'),
-	('9500026492'),
-	('2100053256'),
-	('2700024290'),
-	('1000029757'),
-	('9500026043'),
-	('1000010587'),
-	('1000065628'),
-	('6100023925'),
-	('7000031495'),
-	('8500020157'),
-	('9500030050'),
-	('1600044519'),
-	('1000075614'),
-	('7000038854')
 	-----------------------------------------------------
 	DECLARE @sInterestRateXML XML
 	SELECT wCurr AS wCurrCode, wToCurr AS wToCurrCode, wFxRate, 'D' AS wRateType 
@@ -632,8 +528,7 @@ BEGIN TRY
 					(@sAgentCodeIn = '' OR cs.wAgentCodeIn = @sAgentCodeIn) AND
 					((@sInclude=0 AND g.wLineGrp IS NULL) OR (@sInclude=1 AND g.wLineGrp IS NOT NULL)) AND
 					ISNULL(A.wViewGrp,'') !='JO' AND
-					ISNULL(a.wShareGrp, '') NOT IN ('OJ', 'OIT') AND
-					cs.wAgentCodeIn NOT IN (SELECT wAgentCodeIn FROM #tmpExcludeAgentList) --OP#37763,戶口停日息
+					ISNULL(a.wShareGrp, '') NOT IN ('OJ', 'OIT')
 
 			INSERT INTO #sChipTran_CurMth
 			(
@@ -676,7 +571,6 @@ BEGIN TRY
 					And ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
 					AND ISNULL(A.wViewGrp,'') !='JO'
 					AND ISNULL(a.wShareGrp, '') NOT IN ('OJ', 'OIT')
-					AND ct.wAgentCodeIn NOT IN (SELECT wAgentCodeIn FROM #tmpExcludeAgentList) --OP#37763,戶口停日息
 			-- Remove the Agent which have OverDue IOU
 			--Delete #taAgent Where wAgentCodeIn In (Select wAgentCodeIn From #taAgentHaveOverDueIOU)
 		
@@ -1358,8 +1252,6 @@ END CATCH
 		DROP TABLE #sLineGrpLst
 	IF OBJECT_ID('tempdb..#tmpInterestRate') IS NOT NULL
 		DROP TABLE #tmpInterestRate
-	IF OBJECT_ID('tempdb..#tmpExcludeAgentList') IS NOT NULL
-		DROP TABLE #tmpExcludeAgentList
 	IF OBJECT_ID('tempdb..#tmpEChipIntTmp') IS NOT NULL
 		DROP TABLE #tmpEChipIntTmp
 	IF OBJECT_ID('tempdb..#tmpEChipTran') IS NOT NULL

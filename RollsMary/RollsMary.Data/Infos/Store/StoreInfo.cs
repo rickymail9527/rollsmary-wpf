@@ -1303,7 +1303,37 @@ namespace RollsMary.Data.Infos.Store {
             }
         }
 
+        public string SendSunERPSMSResult(SendSunERPSMSResultRt pRt, ref string pMsg) {
 
+
+            string _rtn = string.Empty;
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            int? pErrCode = 0;
+            int? __ApierrorCode = 0;
+            string __ApierrMsg = "";
+
+            try {
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+                    _syncURL = _dc.GetSysTable_ByItemCode("SMS_API_URL").ToList().FirstOrDefault().wValue;
+                    _syncURL += "/ApiSMS/v1/Send";
+                    _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(pRt), "SendSunERPSMSResult", 5000, true, "PostDataToRESTSimple");
+
+                    if (!_res.StartsWith("[Err]")) {
+
+                        _rtn = _res;
+
+                    } else {
+                        pErrCode = 999;
+                        pMsg = _res;
+                    }
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("SendSunERPSMSResult", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         // "SUNERP db"
         #region "SUNERP db"
@@ -1426,6 +1456,7 @@ namespace RollsMary.Data.Infos.Store {
                 throw new Exception(_ex.Message);
             }
         }
+
         #endregion  "SUNERP db"
 
     }

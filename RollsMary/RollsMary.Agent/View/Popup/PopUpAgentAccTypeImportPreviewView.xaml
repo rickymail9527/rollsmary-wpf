@@ -54,13 +54,29 @@
                 >
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn DisplayMemberBinding="{Binding wBatchNo}" Header="{x:Static lang:Lang.wBatchNo}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding AgentCode_Old}" Header="{x:Static lang:Lang.txtAgentCode_Display}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wBatchNo}" Header="{x:Static lang:Lang.wBatchNo}" />-->
+                        <GridViewColumn CellTemplate="{StaticResource Template_SUNERP_AgentCode_Old}" Header="{x:Static lang:Lang.txtAgentCode_Display}" />
                         <GridViewColumn DisplayMemberBinding="{Binding AgentCName}" Header="{x:Static lang:Lang.txtAgentCName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding AccountType_Org}" Header="{x:Static lang:Lang.txtAccountTypeFromOrg}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding AccountType_Org , Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" Header="" />
-                        <GridViewColumn DisplayMemberBinding="{Binding AccountType_New}" Header="{x:Static lang:Lang.txtAccountTypeToNew}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding AccountType_New , Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" Header="" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtAccountTypeFromOrg}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock  Text="{Binding AccountType_Org}"/>
+                                        <TextBlock Margin="2,0,0,0" Text="{Binding AccountType_Org , Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtAccountTypeToNew}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock  Text="{Binding AccountType_New}"/>
+                                        <TextBlock Margin="2,0,0,0" Text="{Binding AccountType_New , Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding LevelDate_ExtendMonth}" Header="{x:Static lang:Lang.txtLevelDateExtMth}" />
                         <GridViewColumn DisplayMemberBinding="{Binding LevelDate_Org, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtLevelDateOrg}" />
                         <GridViewColumn DisplayMemberBinding="{Binding LevelDate_New, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtLevelDateNew}" />

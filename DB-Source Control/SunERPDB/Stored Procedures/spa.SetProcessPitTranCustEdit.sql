@@ -1434,9 +1434,7 @@ BEGIN
 				spt.ContactType
 			FROM dbo.PitTran AS spt
 			WHERE 
-			spt.RowID = @sPitTranRID
-			AND 
-			(spt.AgentType <> @pAgentType OR spt.PitAuthType <> @pPitAuthType)
+				spt.RowID = @sPitTranRID
 			FOR XML RAW('Record'), ROOT('DataSet')	
 		);
 
