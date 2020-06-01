@@ -3275,7 +3275,8 @@ namespace RollsMary.Store.ViewModel {
                     if ((_rtn.wRecordCount ?? 0) > 0) {
 
                         if (FinancialServiceType == "WITHDRAWAL") {
-                            if ((UcAmountVM.wAmountHKD + _rtn.wLst.FirstOrDefault().wOutAmountHKD) - _rtn.wLst.FirstOrDefault().wInAmountHKD > 5000000) {
+                            //取款累計超過500萬彈出要戶主提示 (不數算存入數) OP#38846
+                            if ((UcAmountVM.wAmountHKD + _rtn.wLst.FirstOrDefault().wOutAmountHKD) > 5000000) {
                                 ShowDialogMessage(string.Concat(Lang.txtWarningCashOutOverDailyLimit_500,
                                     "\r\n",
                                     string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_Out, (_rtn.wLst.FirstOrDefault().wOutAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)),
