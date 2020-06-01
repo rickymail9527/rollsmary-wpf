@@ -372,7 +372,9 @@ AS
                                 mab.wCurrCode
                      ),
                 cteData
-                  AS ( SELECT   cwt.RowID ,
+                  AS ( SELECT   
+								DISTINCT
+								cwt.RowID ,
                                 c.wLocation AS wCompLocation ,
                                 c.wLocationGrp AS wCompLocationGrp ,
                                 cwt.wCompNo ,

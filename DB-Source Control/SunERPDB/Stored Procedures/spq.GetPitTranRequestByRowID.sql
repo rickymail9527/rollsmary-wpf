@@ -135,15 +135,10 @@ BEGIN
 		ON ma2.wAgentCodeIn = ptrd.ToAgentCodeIn
 	WHERE 
 		ptr.UUID = @sUUID
-		AND ptrd.RollType NOT IN ('BPLAY')
+		--AND ptrd.RollType NOT IN ('BPLAY', 'TRANSFER')
+		AND ptrd.RollType IN ('', 'IOU', 'CHIPI', 'CASH', 'CHIPB', 'CHIPC', 'CHIPNN')
 	ORDER BY 
 		ptr.SeqNo
 
 END
-
-
-
-
-
-
 GO
