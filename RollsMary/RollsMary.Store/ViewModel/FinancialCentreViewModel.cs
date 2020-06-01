@@ -3290,7 +3290,7 @@ namespace RollsMary.Store.ViewModel {
                             }
                         }
 
-                        if (_rtn.wLst.FirstOrDefault().wDailyLimit > 0) {
+                        if (_rtn.wLst.FirstOrDefault().wDailyLimit >= 0) {
                             IsWithdraw = true;
                             __dailyCashOutAmt = _rtn.wLst.FirstOrDefault().wOutAmountHKD;
                             string _DailyLimitWarningMsg = "";
