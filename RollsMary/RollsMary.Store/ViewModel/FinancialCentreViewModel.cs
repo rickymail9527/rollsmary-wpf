@@ -3263,7 +3263,8 @@ namespace RollsMary.Store.ViewModel {
                 WithdrawLimitSMSRequest _jsonRequest = new WithdrawLimitSMSRequest();
                 SendSunERPSMSResultRt pRt = new SendSunERPSMSResultRt();
                 bool IsWithdraw = false;
-                decimal __dailyCashOutAmt = 0;
+                decimal __dailyCashOutAmt = decimal.Zero;
+                decimal __dailyCashInAmt = decimal.Zero;
 
                 //Check CashOut
                 if (FinancialActionType == "CASH") {
@@ -3293,6 +3294,7 @@ namespace RollsMary.Store.ViewModel {
                         if (_rtn.wLst.FirstOrDefault().wDailyLimit >= 0) {
                             IsWithdraw = true;
                             __dailyCashOutAmt = _rtn.wLst.FirstOrDefault().wOutAmountHKD;
+                            __dailyCashInAmt = _rtn.wLst.FirstOrDefault().wInAmountHKD;
                             string _DailyLimitWarningMsg = "";
                             string _DailyLimitWarningMsg2 = "";
                             switch (_rtn.wLst.FirstOrDefault().wType) {
@@ -3357,9 +3359,10 @@ namespace RollsMary.Store.ViewModel {
                                 _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;
                                 _jsonRequest.pAuthBy = base.UpdateAuthRid ?? 0;
                                 _jsonRequest.pCashOutAmt = (FinancialServiceType == "WITHDRAWAL") ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl;
+                                _jsonRequest.pDailyCashOutAmt = (decimal)10000000 + ((FinancialServiceType == "WITHDRAWAL") ? ((__dailyCashOutAmt * -1) + __dailyCashInAmt) : ((__dailyCashInAmt * -1) + __dailyCashOutAmt));// + ((FinancialServiceType == "WITHDRAWAL") ? (UcAmountVM.wAmountHKD * -1) : (UcAmount_DepositTypeVM.wAmountHKD_Ttl));
                                 _jsonRequest.pRemark = "";
                                 _jsonRequest.pIsWithdraw = IsWithdraw;
-                                _jsonRequest.pDailyCashOutAmt = _rtn.wLst.FirstOrDefault().wOutAmountHKD;
+                                //_jsonRequest.pDailyCashOutAmt = _rtn.wLst.FirstOrDefault().wOutAmountHKD;
                                 _jsonRequest.pFinancialServiceType = FinancialServiceType;
 
                                 pRt = new SendSunERPSMSResultRt();
@@ -5196,7 +5199,9 @@ namespace RollsMary.Store.ViewModel {
                         _jsonRequest.pCashOutAmt = (FinancialServiceType == "WITHDRAWAL") ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl;
                         _jsonRequest.pRemark = wSysRemark_Org;
                         _jsonRequest.pIsWithdraw = IsWithdraw;
-                        _jsonRequest.pDailyCashOutAmt = __dailyCashOutAmt + ((FinancialServiceType == "WITHDRAWAL") ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl * -1);
+                        _jsonRequest.pDailyCashOutAmt = (decimal)10000000 + ((FinancialServiceType == "WITHDRAWAL") ? ((__dailyCashOutAmt * -1) + __dailyCashInAmt) : ((__dailyCashInAmt * -1) + __dailyCashOutAmt));// + ((FinancialServiceType == "WITHDRAWAL") ? (UcAmountVM.wAmountHKD * -1) : (UcAmount_DepositTypeVM.wAmountHKD_Ttl));
+                        _jsonRequest.pFinancialServiceType = FinancialServiceType;
+                        //_jsonRequest.pDailyCashInAmt = __dailyCashInAmt + ((FinancialServiceType != "WITHDRAWAL")? UcAmount_DepositTypeVM.wAmountHKD_Ttl)
 
                         pRt = new SendSunERPSMSResultRt();
                         pRt.RowID = 0;
@@ -7902,6 +7907,7 @@ namespace RollsMary.Store.ViewModel {
             public string pRemark { get; set; }
             public bool pIsWithdraw { get; set; }
             public decimal pDailyCashOutAmt { get; set; }
+            public decimal pDailyCashInAmt { get; set; }
             public string pFinancialServiceType { get; set; }
         }
     }

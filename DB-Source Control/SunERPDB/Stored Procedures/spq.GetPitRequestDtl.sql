@@ -48,7 +48,7 @@ BEGIN
 	--WHERE 
 	--pr.RowID = @pPitTranRequestRID AND 	
  --   pr.TranType IN ('ADDCAPITAL','CHECKIN')
-
+    ;WITH cteRtn AS(
     SELECT pr.AgentCodeIn,
 		pr.TranType, 
 		pr.IsIVR,
@@ -112,7 +112,25 @@ BEGIN
     INNER JOIN RollsMary.dbo.eRollingCentreDtl ercd2 ON prd.ReferNo = ercd2.wRefNo AND ercd2.wType = 'ECHIP_I' AND ercd2.wStatus = 'O' AND prd.ReferNo <>''
 	INNER JOIN dbo.PitTranRequestDtl prd2 ON prd.PitTranRequestRID = prd2.PitTranRequestRID
     WHERE pr.RowID = @pPitTranRequestRID AND pr.TranType IN ('ADDCAPITAL','CHECKIN')
-
+	)
+	SELECT 
+		pr.AgentCodeIn,
+		pr.TranType, 
+		pr.IsIVR,
+		prd.RowID,
+		pr.RowID AS PitTranRequestRID,
+		prd.RollTranNo,
+		prd.RollType,
+		prd.ReferNo,
+		prd.CurrCode,
+		prd.Amt,
+		pr.ReferTable,
+		pr.ReferRID,
+		ISNULL(cteRtn.wBatchGuid,'') AS wBatchGuid
+	FROM dbo.PitTranRequest pr
+	INNER JOIN dbo.PitTranRequestDtl prd ON pr.RowID = prd.PitTranRequestRID
+	LEFT JOIN cteRtn ON cteRtn.RowID = prd.RowID AND cteRtn.PitTranRequestRID = prd.PitTranRequestRID
+	WHERE pr.RowID = @pPitTranRequestRID AND pr.TranType IN ('ADDCAPITAL','CHECKIN')
 END
 
 

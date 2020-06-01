@@ -3788,6 +3788,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrRid, pYearMth, pIncludeProgramRolling);
 			return ((ISingleResult<GetRptMDKPIRollCommResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV4AgentFreezeAmt")]
+		public ISingleResult<GetRptMDV4AgentFreezeAmtResult> GetRptMDV4AgentFreezeAmt([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetRptMDV4AgentFreezeAmtResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptAgentRoveTranResult
@@ -207365,6 +207372,158 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wDetailRemark != value))
 				{
 					this._wDetailRemark = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMDV4AgentFreezeAmtResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private System.Nullable<decimal> _wFreezedAmtHKD;
+		
+		private System.Nullable<decimal> _wFreezedAmtHKDUPlvl;
+		
+		private System.Nullable<decimal> _wFreezedAmtHKDSelf;
+		
+		private System.Nullable<decimal> _wFreezedAmtHKDDownlvl;
+		
+		private System.Nullable<int> _wDayPassedUPlvl;
+		
+		private System.Nullable<int> _wDayPassedSelf;
+		
+		private System.Nullable<int> _wDayPassedDownlvl;
+		
+		public GetRptMDV4AgentFreezeAmtResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezedAmtHKD", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wFreezedAmtHKD
+		{
+			get
+			{
+				return this._wFreezedAmtHKD;
+			}
+			set
+			{
+				if ((this._wFreezedAmtHKD != value))
+				{
+					this._wFreezedAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezedAmtHKDUPlvl", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wFreezedAmtHKDUPlvl
+		{
+			get
+			{
+				return this._wFreezedAmtHKDUPlvl;
+			}
+			set
+			{
+				if ((this._wFreezedAmtHKDUPlvl != value))
+				{
+					this._wFreezedAmtHKDUPlvl = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezedAmtHKDSelf", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wFreezedAmtHKDSelf
+		{
+			get
+			{
+				return this._wFreezedAmtHKDSelf;
+			}
+			set
+			{
+				if ((this._wFreezedAmtHKDSelf != value))
+				{
+					this._wFreezedAmtHKDSelf = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezedAmtHKDDownlvl", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wFreezedAmtHKDDownlvl
+		{
+			get
+			{
+				return this._wFreezedAmtHKDDownlvl;
+			}
+			set
+			{
+				if ((this._wFreezedAmtHKDDownlvl != value))
+				{
+					this._wFreezedAmtHKDDownlvl = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDayPassedUPlvl", DbType="Int")]
+		public System.Nullable<int> wDayPassedUPlvl
+		{
+			get
+			{
+				return this._wDayPassedUPlvl;
+			}
+			set
+			{
+				if ((this._wDayPassedUPlvl != value))
+				{
+					this._wDayPassedUPlvl = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDayPassedSelf", DbType="Int")]
+		public System.Nullable<int> wDayPassedSelf
+		{
+			get
+			{
+				return this._wDayPassedSelf;
+			}
+			set
+			{
+				if ((this._wDayPassedSelf != value))
+				{
+					this._wDayPassedSelf = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDayPassedDownlvl", DbType="Int")]
+		public System.Nullable<int> wDayPassedDownlvl
+		{
+			get
+			{
+				return this._wDayPassedDownlvl;
+			}
+			set
+			{
+				if ((this._wDayPassedDownlvl != value))
+				{
+					this._wDayPassedDownlvl = value;
 				}
 			}
 		}
