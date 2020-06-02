@@ -1001,6 +1001,19 @@ namespace RollsMary.Core.Service {
                 }
             }
         }
+
+        public SetQRCodeRp SetPitRequestAction_QRCode(SetQRCodeRt pRt) {
+            SetQRCodeRp _rtn;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetPitRequestAction_QRCode(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
         #endregion
     }
 }

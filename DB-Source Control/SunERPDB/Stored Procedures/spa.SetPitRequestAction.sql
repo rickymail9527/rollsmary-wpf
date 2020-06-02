@@ -69,6 +69,7 @@ BEGIN
 		IVRType				VARCHAR(20), -- added on 12/02/2020
 		TableTranRID		BIGINT, -- added on 12/02/2020
 		AppointmentCode		VARCHAR(14),  -- added on 12/02/2020
+		SourceType			VARCHAR(15),
 
 		-- Dtl
 		RequestDtlRowID		BIGINT, 
@@ -76,9 +77,10 @@ BEGIN
 		ShowType			VARCHAR(5),
 		RollTranNo			VARCHAR(14), 
 		RollType			VARCHAR(20),
-		ReferNo				VARCHAR(15), 
+		ReferNo				VARCHAR(30), 
 		CurrCode			VARCHAR(3), 
 		Amt					NUMERIC(18,4),
+		ToAgentCodeIn		varchar(14),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7)
     );
@@ -112,6 +114,7 @@ BEGIN
 		IVRType				VARCHAR(20), -- added on 12/02/2020
 		TableTranRID		BIGINT, -- added on 12/02/2020
 		AppointmentCode		VARCHAR(14),  -- added on 12/02/2020
+		SourceType			VARCHAR(15),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		RecordState			VARCHAR(1)
@@ -124,9 +127,10 @@ BEGIN
 		ShowType			VARCHAR(5), 
 		RollTranNo			VARCHAR(14), 
 		RollType			VARCHAR(20),
-		ReferNo				VARCHAR(15), 
+		ReferNo				VARCHAR(30), 
 		CurrCode			VARCHAR(3), 
 		Amt					NUMERIC(18,4),
+		ToAgentCodeIn		varchar(14),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		RecordState			VARCHAR(1)
@@ -167,6 +171,7 @@ BEGIN
 		IVRType,  -- added on 12/02/2020
 		TableTranRID,  -- added on 12/02/2020
 		AppointmentCode,  -- added on 12/02/2020
+		SourceType,
 
 	    RequestDtlRowID,
 	    PitTranRequestRID,
@@ -176,6 +181,7 @@ BEGIN
 	    ReferNo,
 	    CurrCode,
 	    Amt,
+		ToAgentCodeIn,
 		
 	    UpdBy,
 	    UpdDT
@@ -207,6 +213,7 @@ BEGIN
 		IVRType				= T.tmp.value('@IVRType',	'VARCHAR(20)'),   -- added on 12/02/2020
 		TableTranRID		= T.tmp.value('@TableTranRID',		'BIGINT'),  -- added on 12/02/2020
 		AppointmentCode		= T.tmp.value('@AppointmentCode',	'VARCHAR(14)'),  -- added on 12/02/2020
+		SourceType			= T.tmp.value('@SourceType',		'VARCHAR(15)'),
 		 
 
 		RequestDtlRowID		= T.tmp.value('@RequestDtlRowID',	'BIGINT'), 
@@ -214,9 +221,10 @@ BEGIN
 		ShowType			= T.tmp.value('@ShowType',			'VARCHAR(5)'),
 		RollTranNo			= T.tmp.value('@RollTranNo',		'VARCHAR(14)'), 
 		RollType			= T.tmp.value('@RollType',			'VARCHAR(20)'), 
-		ReferNo				= T.tmp.value('@ReferNo',			'VARCHAR(15)'), 
+		ReferNo				= T.tmp.value('@ReferNo',			'VARCHAR(30)'), 
 		CurrCode			= T.tmp.value('@CurrCode',			'VARCHAR(3)'), 
 		Amt					= T.tmp.value('@Amt',				'NUMERIC(18,4)'),
+		ToAgentCodeIn		= T.tmp.value('@ToAgentCodeIn',		'VARCHAR(14)'),
 		UpdBy				= T.tmp.value('@UpdBy',				'BIGINT'), 
 		UpdDT				= T.tmp.value('@UpdDT',				'DATETIME2(7)')
     FROM @pXML.nodes('/DataSet/Record') T (tmp)
@@ -226,12 +234,13 @@ BEGIN
 	SELECT TOP 1 @sAgentCodeIn = AgentCodeIn FROM @vDataSet_SetPitRequest
     
 	-- 加彩 / 入場的存卡分開新1條	
-	UPDATE vdsspr SET vdsspr.SeqNo = vdsspr.SeqNo + 1
-	FROM @vDataSet_SetPitRequest vdsspr
-	WHERE 
-		vdsspr.TranType IN ('CHECKIN', 'ADDCAPITAL')
-		AND vdsspr.RollType = 'CHIPI' -- updated on 28/11/2019
+	--UPDATE vdsspr SET vdsspr.SeqNo = vdsspr.SeqNo + 1
+	--FROM @vDataSet_SetPitRequest vdsspr
+	--WHERE 
+	--	vdsspr.TranType IN ('CHECKIN', 'ADDCAPITAL')
+	--	AND vdsspr.RollType = 'CHIPI' -- updated on 28/11/2019
 
+	
 	-- Set Data to Insert
 	INSERT INTO #sPitRequestDtlList
 	(
@@ -244,6 +253,7 @@ BEGIN
 	    ReferNo,
 	    CurrCode,
 	    Amt,
+		ToAgentCodeIn,
 	    UpdBy,
 	    UpdDT,
 	    RecordState
@@ -258,6 +268,7 @@ BEGIN
 		vdsspr.ReferNo,
 		vdsspr.CurrCode,
 		vdsspr.Amt,
+		vdsspr.ToAgentCodeIn,
 		vdsspr.UpdBy,
 		vdsspr.UpdDT,
 		CASE WHEN vdsspr.RequestDtlRowID = 0 THEN 'I' ELSE 'U' END
@@ -265,6 +276,7 @@ BEGIN
 	WHERE 
 		vdsspr.RequestDtlRowID IS NOT NULL
 	
+
 	INSERT INTO #sPitRequestList
 	(
 	    RowID,
@@ -294,6 +306,7 @@ BEGIN
 		IVRType, -- added on 12/02/2020
 		TableTranRID, -- added on 12/02/2020
 		AppointmentCode, -- added on 12/02/2020
+		SourceType,
 	    UpdBy,
 	    UpdDT,
 	    RecordState
@@ -327,11 +340,15 @@ BEGIN
 		vdsspr.IVRType, -- added on 12/02/2020
 		vdsspr.TableTranRID, -- added on 12/02/2020
 		vdsspr.AppointmentCode, -- added on 12/02/2020
+		ISNULL(vdsspr.SourceType, 'PITPAD'),
 		vdsspr.UpdBy,
 		vdsspr.UpdDT,
 		CASE WHEN vdsspr.RowID = 0 THEN 'I' ELSE 'U' END
 	FROM @vDataSet_SetPitRequest vdsspr
 	INNER JOIN RollsMary.dbo.mAgent ma ON vdsspr.AgentCodeIn = ma.wAgentCodeIn
+
+
+	
 
 	;WITH cteFreezeService AS (
 		SELECT mai.wAgentCodeIn, mai.wType 
@@ -383,6 +400,38 @@ BEGIN
 	BEGIN TRY
 	    -- Try to make the transaction scope as small as possible to reduce locking
 
+		/*
+		OP 38285 PitPad帳房票單功能
+		存 - 貨幣 / 金額 / 備註 / IVR
+		取 - 貨幣 / 金額 / 備註 / IVR
+		轉 - 貨幣 / 金額 / 轉帳戶口 / 備註 / IVR
+		新增 還款 貨幣 / 金額  / IVR
+
+		*/
+		--checking---------------------------------------
+		IF (SELECT COUNT(1) FROM @vDataSet_SetPitRequest AS vdsspr
+		WHERE vdsspr.RequestDtlRowID = 0
+		AND (vdsspr.TranType IN ('DEPOSIT', 'WITHDRAWAL', 'TRANSFER', 'RETURN')  
+		AND (ISNULL(vdsspr.Amt, 0) <= 0 OR ISNULL(vdsspr.CurrCode, '') = ''))
+		) > 0
+		BEGIN
+			SET @pErrCode = 1;
+			SET @pErrMsg = N'貨幣 / 金額 未填入 ';
+			RAISERROR(@pErrMsg, 11, 1);
+		END;
+
+		IF (SELECT COUNT(1) FROM @vDataSet_SetPitRequest AS vdsspr
+		WHERE vdsspr.RequestDtlRowID = 0
+		AND (vdsspr.TranType IN ('TRANSFER')  
+		AND (ISNULL(vdsspr.ToAgentCodeIn, '') = ''))
+		) > 0
+		BEGIN
+			SET @pErrCode = 2;
+			SET @pErrMsg = N' 轉帳戶口 未填入 ';
+			RAISERROR(@pErrMsg, 11, 1);
+		END;
+
+
         IF @sBeginTranCount = 0 BEGIN
 	        BEGIN TRAN
 	    END
@@ -428,6 +477,7 @@ BEGIN
 						sprl.IVRType, -- added on 12/02/2020
 						sprl.TableTranRID, -- added on 12/02/2020
 						sprl.AppointmentCode, -- added on 12/02/2020
+						sprl.SourceType,
 						sprl.UpdBy,
 						sprl.UpdDT,
 						sprl.RecordState 
@@ -469,6 +519,7 @@ BEGIN
                         sprdl.ReferNo,
                         sprdl.CurrCode,
                         sprdl.Amt,
+						sprdl.ToAgentCodeIn,
 						'' AS SettleUUID,
                         sprdl.UpdBy,
                         sprdl.UpdDT,

@@ -27,6 +27,7 @@ BEGIN
 		AHC			- 個人化凍結下線存款
 		PROGRAM		- ProgramCentre RefNo
 		PTRAPI		- Pitpad 預約用, GEN TICKETNum 以A行頭
+		BALCKLIST   - 黑名單匯入批號,GEN TICKETNum 以BLK行頭
 	*/
 
 	DECLARE @sNoOfRecord INT,
@@ -54,7 +55,8 @@ BEGIN
 							WHEN 'FO' THEN 'AUTOGEN_FODDORDER_REFNOLEN'
 							WHEN 'AHC' THEN 'AUTOGEN_AGENTPROFILEHOLDCHIPTRAN_REFNOLEN' 
 							WHEN 'PROGRAM' THEN 'AUTOGEN_PROGRAM_REFNOLEN' 
-							WHEN 'PTRAPI' THEN 'AUTOGEN_PITREQUEST_REFNOLEN' 
+							WHEN 'PTRAPI' THEN 'AUTOGEN_PITREQUEST_REFNOLEN'
+							WHEN 'BALCKLIST' THEN 	'AUTOGEN_BALCKLIST_REFNOLEN' 
 							END,
 		@sTableName = CASE @pType 
 							WHEN 'PTR_A' THEN 'PitTranRequest' 
@@ -65,7 +67,8 @@ BEGIN
 							WHEN 'CREDIT_APP' THEN 'CreditApplication'
 							WHEN 'NSLN' THEN 'NonStandardLossNotice'
 							WHEN 'PROGRAM' THEN 'ProgramCentre' 
-							WHEN 'PTRAPI' THEN 'PitTranRequest_API' 
+							WHEN 'PTRAPI' THEN 'PitTranRequest_API'
+							WHEN 'BALCKLIST' THEN 'BlackListImport'	 
 							END,
 		@sSuffix = CASE @pType 
 							WHEN 'PTR_A' THEN ''
@@ -77,6 +80,7 @@ BEGIN
 							WHEN 'NSLN' THEN ''
 							WHEN 'PROGRAM' THEN '' 
 							WHEN 'PTRAPI' THEN ''
+							WHEN 'BALCKLIST' THEN ''
 							END,
 		@sYear = ''
 				--CASE @pType
@@ -120,6 +124,7 @@ BEGIN
 									WHEN 'NSLN' THEN 'NSL' 
 									WHEN 'PROGRAM' THEN 'P' 
 									WHEN 'PTRAPI' THEN 'A' 
+									WHEN 'BALCKLIST' THEN 'BLK' 
 									END
 
 		-------------------------------------------------------------------------
@@ -270,6 +275,27 @@ BEGIN
 		END
 	END		
 	ELSE IF (@pType = 'PTRAPI')
+	BEGIN
+	     		SET @rtn = @sPrefix + ISNULL(REPLICATE('0', @sRefNoLen - LEN(CONVERT(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + CONVERT(VARCHAR(15), @sSeqNo + @sNoOfRecord) + @sSuffix + @sLocationCode		
+		WHILE (
+				SELECT COUNT(*)
+				FROM dbo.PitTranRequest_Api ptr
+				WHERE 
+					ptr.TicketNumber = @rtn
+					AND ptr.CompNo = @pCompNo
+					AND ptr.CageCodeIn = @pCageCodeIn
+				) != 0
+		BEGIN
+			IF (@sSeqNo + @sNoOfRecord > 999)
+			BEGIN
+				SET @sSeqNo = @sSeqNo + @sNoOfRecord - 999
+			END
+
+			SET @sNoOfRecord = @sNoOfRecord + 1;
+			SET @rtn = @sPrefix + ISNULL(REPLICATE('0', @sRefNoLen - LEN(Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + Convert(VARCHAR(15), @sSeqNo + @sNoOfRecord) + @sSuffix + @sLocationCode
+		END
+	END	
+	ELSE IF (@pType = 'BALCKLIST')
 	BEGIN
 	     		SET @rtn = @sPrefix + ISNULL(REPLICATE('0', @sRefNoLen - LEN(CONVERT(VARCHAR(15), @sSeqNo + @sNoOfRecord))), '') + CONVERT(VARCHAR(15), @sSeqNo + @sNoOfRecord) + @sSuffix + @sLocationCode		
 		WHILE (

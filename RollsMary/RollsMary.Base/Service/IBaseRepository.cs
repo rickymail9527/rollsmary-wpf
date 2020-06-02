@@ -328,6 +328,8 @@ namespace RollsMary.Base.Service {
 
         Task<CallModifyBenefitsRp> CallModifyBenefitsAsync(CallModifyBenefitsRt pRt);
 
+        Task<GetCapitalTran_FreezeSourceRp> GetCapitalTran_FreezeSourceAsync(GetCapitalTran_FreezeSourceRt pRt);
+
         #region "SUNERP"
         Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt);
 

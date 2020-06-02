@@ -167,7 +167,10 @@ BEGIN
 	)
 	SELECT
 		ptrapi.ImportRID,
-		ma.wAgentCode_Display + ' | ' + ma.wCName + CASE WHEN ISNULL(ma.wNickName, '') = '' THEN '' ELSE '(' + ma.wNickName + ')' END AS AgentDisplay,    
+		CASE WHEN ma.wAgentCodeIn IS NOT NULL 
+			THEN ma.wAgentCode_Display + ' | ' + ma.wCName + CASE WHEN ISNULL(ma.wNickName, '') = '' THEN '' ELSE '(' + ma.wNickName + ')' END
+			ELSE N'戶口/戶口名稱不符' 
+		END AS AgentDisplay,    
 		srtdl.TranTypeDisplay,
 		CASE WHEN ptrapi.TableTranRID != 0 THEN 'Y' ELSE 'N' END,
 		ptrapi.AppointmentDT ,
@@ -177,12 +180,12 @@ BEGIN
 	INNER JOIN #sShowDataList ptr
 		ON ptr.UUID = ptrapi.UUID
 		AND ptr.MaxImportRID = ptrapi.ImportRID
-	INNER JOIN RollsMary.dbo.mAgent ma
-		ON ma.wAgentCodeIn = ptrapi.AgentCodeIn
 	INNER JOIN #sRequestTranDisplayList srtdl
 		ON srtdl.UUID = ptr.UUID
 	INNER JOIN #sStatusSort sss
 		ON sss.StatusSort = ptr.StatusSort
+	LEFT JOIN RollsMary.dbo.mAgent ma
+		ON ma.wAgentCodeIn = ptrapi.AgentCodeIn
 	
 
 	SELECT @sQueueCount = COUNT(api.ImportRID)

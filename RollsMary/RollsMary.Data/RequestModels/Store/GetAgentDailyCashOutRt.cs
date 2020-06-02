@@ -4,12 +4,13 @@ using System.Runtime.Serialization;
 namespace RollsMary.Data.RequestModels.Store {
 
     [DataContract]
-    public class GetCapitalTran_FreezeSourceRt : BaseListRt {
-        [DataMember]
-        public long pRowID { get; set; }
+    public class GetAgentDailyCashOutRt : BaseListRt {
 
         [DataMember]
-        public string pRefNo { get; set; }
+        public string pAgentCodeIn { get; set; }
+
+        [DataMember]
+        public decimal pCashOut { get; set; }
 
     }
 }

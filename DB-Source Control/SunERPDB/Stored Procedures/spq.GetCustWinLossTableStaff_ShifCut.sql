@@ -331,6 +331,7 @@ BEGIN
 		        SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
 		        FROM  dbo.PitTranCapital  ptc 
 		        WHERE ptc.RecType='Capital'
+				AND ptc.RecStatus = 'A'
 		        GROUP BY ptc.PitTranRID
 	       ),
 			 ctePitTranSummary AS (
@@ -338,6 +339,7 @@ BEGIN
 		        FROM dbo.PitTran pt WITH (NOLOCK)
 		        LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 		        LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
+				WHERE pt.RecStatus <>'D'
 	        ),	
 				cteWinLoss AS (
 				SELECT pt.RowID ,
@@ -356,7 +358,7 @@ BEGIN
 					pts.IsTableUp AS wIsGambleTableUp,--升紅
 					pts.TableUpAmt AS wGambleTableUpAmt,--升紅數值
 					'' AS wIsShareGame,  --股東自賭
-					c.CustRemark AS wCustRemark,--客人特徵
+					ISNULL(c.CustRemark, '') AS wCustRemark,--客人特徵
 					'' AS wLikeRemark,  --客人喜好		
 					pt.Remark AS wWLRemark,  --備註,ipad新增資料格,需要顯示		
 					ptsms.PotentialSMS AS wPotentialSMS, --是否為潛質客戶（'Y'是）				
@@ -371,11 +373,11 @@ BEGIN
        --   ISNULL(cwdf.wStatus,'O')
 				   'O' AS wIpadStatus
 				FROM dbo.PitTran pt WITH (NOLOCK)
-				INNER JOIN dbo.PitTranCust ptc ON ptc.PitTranRID= pt.RowID
-				INNER JOIN dbo.Customer c ON c .RowID =ptc.ReferRID AND ptc.CustType = 'CUST'
+				INNER JOIN dbo.PitTranCust ptc ON ptc.PitTranRID= pt.RowID AND ptc.IsCust = 'Y'				
 				INNER JOIN PitTranSeat pts ON pts.PitTranRID = pt.RowID
 				INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID
 				INNER JOIN PitTranSMS ptsms ON ptsms.PitTranRID = pt.RowID
+				LEFT JOIN dbo.Customer c ON c .RowID =ptc.ReferRID AND ptc.CustType = 'CUST'
 			--	LEFT JOIN RollsMary.dbo.eCustWinLossDtl cwld WITH (NOLOCK)
 			--		ON (pt.RowID = cwld.wCustWinLossTranRID  )
 		--	LEFT JOIN RollsMary.dbo.eCustWinLossDtl_Draft AS cwdf ON cwdf.wCustWinLossTranRID = pt.RowID
@@ -385,6 +387,7 @@ BEGIN
 					AND (@pCageCodeIn = '' OR pt.CageCodeIn = @pCageCodeIn) 	
 					AND pts.RecStatus = 'A'
 					AND ptsms.RecStatus = 'A'
+					AND pt.RecStatus <>'D'
 			) 
 
 			SELECT DISTINCT 		

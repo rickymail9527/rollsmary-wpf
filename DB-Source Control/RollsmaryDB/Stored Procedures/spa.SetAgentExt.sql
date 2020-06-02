@@ -89,7 +89,7 @@ AS
 			,wAgentType varchar(15), wMDBossAgentCodeIn VARCHAR(14), wMDBossCName NVARCHAR(30), wMDBossNickName NVARCHAR(30), wMDBossSex char(1), wProvinceCode varchar(14), wCityCode varchar(14), wCountyCode varchar(14), wStreetCode varchar(14), wIsCompRelate CHAR(1), wAgentCodeIn_CompRelate VARCHAR(14),
 			wNationality varchar(3), wFollowByUsrID varchar(15), wAuRemark CHAR(1), wAuRemarkValue NVARCHAR(100), wIsSpecialCreateAcct VARCHAR(1), wSpecialCreateDept VARCHAR(15), wSpecialCreateContent VARCHAR(15), wIsSpecialCreateQualified VARCHAR(1),
 			wMDBossBirthDate DATETIME2,wMDBossProvinceCode varchar(14), wMDBossCityCode varchar(14), wMDBossCountyCode varchar(14), wMDBossStreetCode varchar(14),wMDBossNationality varchar(3),
-			wOtherLineGrpStoreNegative CHAR(1), wOtherLineGrpStoreNegativeAmt NUMERIC(18,4)
+			wOtherLineGrpStoreNegative CHAR(1), wOtherLineGrpStoreNegativeAmt NUMERIC(18,4), wFreeHandlingFee CHAR(1)
 	    );
 
 	    -- better don't put everything within try, for example
@@ -206,7 +206,8 @@ AS
 							  wSpecialCreateContent,
 							  wIsSpecialCreateQualified,
 							  wOtherLineGrpStoreNegative,
-							  wOtherLineGrpStoreNegativeAmt
+							  wOtherLineGrpStoreNegativeAmt,
+							  wFreeHandlingFee
 							)
 					SELECT
 	            		-- Can use dbo.fnGetAllFieldNameInTable('mAgentBal','','N','N','N','') to get below string
@@ -291,7 +292,8 @@ AS
 						ISNULL(ds.wSpecialCreateContent,''),
 						ISNULL(ds.wIsSpecialCreateQualified,'I'),
 						ISNULL(ds.wOtherLineGrpStoreNegative,'N'),
-						ISNULL(ds.wOtherLineGrpStoreNegativeAmt,0)
+						ISNULL(ds.wOtherLineGrpStoreNegativeAmt,0),
+						ISNULL(ds.wFreeHandlingFee, 'N')
 					FROM
 						#sDataSet_SetAgentExt ds
 					INNER JOIN dbo.mAgent ma
@@ -477,7 +479,8 @@ AS
 							t.wSpecialCreateContent = ISNULL(tmp.wSpecialCreateContent,''),
 							t.wIsSpecialCreateQualified = ISNULL(tmp.wIsSpecialCreateQualified,'I'),
 							t.wOtherLineGrpStoreNegative = ISNULL(tmp.wOtherLineGrpStoreNegative,'N'),
-							t.wOtherLineGrpStoreNegativeAmt =ISNULL(tmp.wOtherLineGrpStoreNegativeAmt,0)																		
+							t.wOtherLineGrpStoreNegativeAmt =ISNULL(tmp.wOtherLineGrpStoreNegativeAmt,0),	
+							t.wFreeHandlingFee = ISNULL(tmp.wFreeHandlingFee,'N')																	
 						FROM
 							[dbo].[mAgentExt] t
 						INNER JOIN #sDataSet_SetAgentExt tmp

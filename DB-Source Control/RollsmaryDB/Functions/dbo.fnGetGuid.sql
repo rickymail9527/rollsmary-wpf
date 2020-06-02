@@ -56,6 +56,12 @@ Agent Type Import Batch No		'ATI'
 CreditApplication				'CA'
 
 PROGRAM 交易						'PCE'
+SetCashTransferRefundExchange	'CTR'
+
+喜好 PreferenceTran				'PRE'
+
+QRCODE REQUEST					'QRR'
+
 */
 RETURNS varchar(30)
 AS
@@ -76,6 +82,7 @@ BEGIN
 	
 	RETURN @sGuid;
 END
+
 
 
 
