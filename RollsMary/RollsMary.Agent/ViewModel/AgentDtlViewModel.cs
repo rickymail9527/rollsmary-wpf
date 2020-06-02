@@ -3462,10 +3462,12 @@ namespace RollsMary.Agent.ViewModel {
                 RaisePropertyChanged("btnGenWebPWContent");
 
                 UsrSMSTel_ByUser = new DataList<GetUsrSMSTel_ByUserResult>();
+                UsrSMSTel_ByAgentCodeIn = new DataList<GetUsrSMSTel_ByAgentCodeInResult>();
                 UsrSMSTel_ByUser_Display = new List<SMSTelModel>();
-
+                UsrSMSTel_ByAgentCodeIn_Display = new List<UcTelInputModel>();
 
                 UcTelVM.TelData = new ObservableCollection<dynamic>(UsrSMSTel_ByUser_Display);
+                UcTelInputVM.InputDataList = new ObservableCollection<dynamic>(UsrSMSTel_ByAgentCodeIn_Display);
 
                 foreach (SMSTelModel model in UcTelVM.TelData)
                     __TelData.Add(new SMSTelModel {
