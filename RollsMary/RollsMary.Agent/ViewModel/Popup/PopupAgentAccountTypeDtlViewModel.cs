@@ -479,11 +479,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     IswAccountTypeUpLevel = false;
                 }
             } else if (sOld != sNew) {
-                if (sOld == "S" && sNew == "N") {
-                    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr6);
-                } else if (sOld == "N" && (sNew == "A" || sNew == "G" || sNew == "S")) {
+                if (sOld == "N" && (sNew == "A" || sNew == "G" || sNew == "S")) {
                     IswAccountTypeUpLevel = true;
-                } else if ((sOld == "G" || sOld == "A") && sNew == "N") {
+                } else if ((sOld == "G" || sOld == "A" || sOld == "S") && sNew == "N") {
                     IswAccountTypeUpLevel = false;
                 }
             }
@@ -521,7 +519,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
         private void GetLevelDateNewYearMth() {
             string wCurYearMth = DateTime.UtcNow.AddHours(8).ToString("yyyyMM");
-            if (string.Compare(LevelYear + LevelMonth, wCurYearMth) < 0) {
+            if (string.Compare(LevelYearMth, wCurYearMth) < 0) {
                 ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr7);
             } else {
                 //如果只修改了級別日期,  會先顯示他們系統幫他們延伸的日期

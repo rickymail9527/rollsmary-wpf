@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -13863,15 +13863,6 @@ namespace RollsMary.Share.Resources {
         public static string msgEditAgentTypeErr5 {
             get {
                 return ResourceManager.GetString("msgEditAgentTypeErr5", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 不能夠把S01 降到N01.
-        /// </summary>
-        public static string msgEditAgentTypeErr6 {
-            get {
-                return ResourceManager.GetString("msgEditAgentTypeErr6", resourceCulture);
             }
         }
         
@@ -68327,7 +68318,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 大於本日免通知金額, 請致電市場部.
+        ///   Looks up a localized string similar to 大於本日免通知金額.
         /// </summary>
         public static string txtWarningCashOutOverDailyLimit {
             get {
@@ -68336,11 +68327,110 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 本日已提取{0}萬,本日已存入{1}萬.
+        ///   Looks up a localized string similar to 本日提取金額大於500萬,需由本人提取.
         /// </summary>
-        public static string txtWarningCashOutOverDailyLimitDtl {
+        public static string txtWarningCashOutOverDailyLimit_500 {
             get {
-                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl", resourceCulture);
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimit_500", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本日免通知餘額{0}萬.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_Bal {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_Bal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請通知VIP當值電話62218800批核.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_Case1 {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_Case1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請通知股東的市場部組長.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_Case2 {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_Case2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請通知市場部跟進人.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_Case3 {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_Case3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 通知市場部出M經理.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_Case4 {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_Case4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本次{0}{1}萬.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_Current {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_Current", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本日提存差額{0}萬.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_Diff {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_Diff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本日已存入{0}萬.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_In {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_In", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [MD] {0} {1}.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_MD {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_MD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本日已提取{0}萬.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_Out {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_Out", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [VIP] {0} {1}.
+        /// </summary>
+        public static string txtWarningCashOutOverDailyLimitDtl_VIP {
+            get {
+                return ResourceManager.GetString("txtWarningCashOutOverDailyLimitDtl_VIP", resourceCulture);
             }
         }
         

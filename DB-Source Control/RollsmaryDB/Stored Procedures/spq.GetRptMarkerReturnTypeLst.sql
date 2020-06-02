@@ -10,6 +10,7 @@ CREATE PROCEDURE [spq].[GetRptMarkerReturnTypeLst]
 	/*
 	   2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
 	   2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
+	   2020-06-01_15:35:23  OP#38394, OP#38832  原本INNER JOIN mSettlePeriod改爲LEFT JOIN因爲有一些Period不齊全,會拿不出來.
 		exec spq.GetRptMarkerReturnTypeLst '', 'N', '10,40,50,90,27,16,86,19,21,24,29,22,60,70,18,61,15,23,25,26,80,28,85,62,95', '2015-09-14 00:00:00', '2015-11-15 00:00:00', '', '', 'N', '', '', 'Y', '2015-11-15 00:00:00',''
 
 		 declare @sCompNoXML xml
@@ -416,7 +417,7 @@ BEGIN
 			LEFT JOIN #tmpCurrRate currSrc
 				ON currSrc.wCurrCode = 'HKD'
 				AND currSrc.wToCurrCode = iou.wSourceCurrCode
-			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+			LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND iou.wCompNo = mclg.wCompNo 
@@ -515,7 +516,7 @@ BEGIN
 				LEFT JOIN #tmpCurrRate currSrc
 					ON currSrc.wCurrCode = 'HKD'
 					AND currSrc.wToCurrCode = iou.wSourceCurrCode
-				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+				LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND iou.wCompNo = mclg.wCompNo 

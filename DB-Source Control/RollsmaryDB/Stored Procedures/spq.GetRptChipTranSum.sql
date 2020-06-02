@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 /*
 	存碼現況總數表
 */
@@ -21,6 +22,7 @@ CREATE PROCEDURE [spq].[GetRptChipTranSum]
 		2020-05-13 10:06 OP#38288 [Cage] 存碼報表增加篩選選項
 		2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
 		2020-05-20 16:58 OP#38288 Fix 搜尋類型選擇凍結存款單（@pIBType='H'）時增加篩選選項，營運卡也過濾問題
+		2020-06-01_15:35:23 OP#38394, OP#38832 原本INNER JOIN mSettlePeriod改爲LEFT JOIN因爲有一些Period不齊全,會拿不出來.
 	*/
 	@pCompNo				AS INT,
 	@pCageCodeIn			AS VARCHAR(14),
@@ -164,7 +166,7 @@ BEGIN
 				wCurrCode
 			FROM cteAllChipTran ct
 			INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
-			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
@@ -214,7 +216,7 @@ BEGIN
 						'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
 				FROM cteAllChipTran ct
 				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
-			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			    LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
@@ -295,7 +297,7 @@ BEGIN
 						'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
 				FROM cteAllChipTran ct
 				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
-			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			    LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
@@ -411,7 +413,7 @@ BEGIN
 			SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wRefNo, '' AS wIOURefNo, ISNULL(SUM(ct.wAmount),0) AS wSettleTranAmt,wCurrCode
 			FROM cteAllCapitalTran ct
 			INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
-			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
@@ -492,7 +494,7 @@ BEGIN
 				SELECT ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo, ct.wCurrCode, CONVERT(varchar(10),MIN(ct.wCurDateTime),120)  AS wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM cteAllCapitalTran ct
 				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
-			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			    LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
@@ -525,7 +527,7 @@ BEGIN
 					LEFT JOIN mAgent a ON cs.wAgentCodeIn = a.wAgentCodeIn
 					INNER JOIN mCompany c ON c.wCompNo = cs.wCompNo
 					INNER JOIN dbo.mCage mc ON cs.wCageCodeIn = mc.wCageCodeIn
-					INNER JOIN cteAllIOUTran AS EIOU ON EIOU.wRefNo=cs.wIOURefNo AND wTranType IN ('SO', 'IO', 'CIO')
+					INNER JOIN cteAllIOUTran AS EIOU ON EIOU.wRefNo=cs.wIOURefNo AND wTranType IN ('SO', 'IO', 'CIO', 'PO')
 					LEFT JOIN mAgent AS ma  ON EIOU.wAgentCodeIn=ma.wAgentCodeIn
 				WHERE
 					(@pAgentCodeIn ='' OR cs.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))
@@ -609,7 +611,7 @@ BEGIN
 				SELECT ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo, ct.wCurrCode,CONVERT(varchar(10),MIN(ct.wCurDateTime),120)  AS wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM cteAllCapitalTran ct
 				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
-			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			    LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
@@ -640,7 +642,7 @@ BEGIN
 					cs.wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM ChipSum cs
 					LEFT JOIN dbo.mAgent a ON cs.wAgentCodeIn = a.wAgentCodeIn
-					INNER JOIN cteAllIOUTran AS EIOU ON EIOU.wRefNo=cs.wIOURefNo AND wTranType IN ('SO', 'IO', 'CIO')
+					INNER JOIN cteAllIOUTran AS EIOU ON EIOU.wRefNo=cs.wIOURefNo AND wTranType IN ('SO', 'IO', 'CIO', 'PO')
 					INNER JOIN dbo.mCompany c ON c.wCompNo = EIOU.wCompNo
 					INNER JOIN dbo.mCage mc ON mc.wCageCodeIn = EIOU.wCageCodeIn
 					LEFT JOIN dbo.mAgent AS ma  ON EIOU.wAgentCodeIn=ma.wAgentCodeIn
@@ -737,7 +739,7 @@ BEGIN
 				SELECT ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo, ct.wCurrCode, CONVERT(varchar(10),MIN(ct.wCurDateTime),120)  AS wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM cteAllCapitalTran ct
 				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
-			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			    LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
@@ -854,7 +856,7 @@ BEGIN
 				SELECT ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo, ct.wCurrCode,CONVERT(varchar(10),MIN(ct.wCurDateTime),120)  AS wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM cteAllCapitalTran ct
 				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
-			    INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			    LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
@@ -969,7 +971,7 @@ BEGIN
 					'' as wRemark,'' as wRefNo, ct.wIOUType, ct.wIOURefNo ,wCurrCode
 			FROM cteAllCapitalTran ct
 			INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
-			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
@@ -1025,7 +1027,7 @@ BEGIN
 					'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
 			FROM cteAllCapitalTran ct
 			INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
-			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
@@ -1077,7 +1079,7 @@ BEGIN
 					'' AS wRemark,'' AS wRefNo, '' AS wIOURefNo ,wCurrCode
 			FROM cteAllCapitalTran ct
 			INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
-			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+			LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 

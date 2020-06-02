@@ -420,6 +420,12 @@
     <None Include="Service References\StoreService\StoreService12.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\StoreService\StoreService122.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService124.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\StoreService\StoreService13.xsd">
       <SubType>Designer</SubType>
     </None>

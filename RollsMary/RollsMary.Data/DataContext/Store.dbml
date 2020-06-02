@@ -2200,16 +2200,6 @@
       <Column Name="wSourceFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentDailyCashOut" Method="GetAgentDailyCashOut">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
-    <Parameter Name="pCashOut" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <ElementType Name="GetAgentDailyCashOutResult">
-      <Column Name="" Member="Column1" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wInAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wOutAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wDailyLimit" Type="System.Decimal" DbType="Decimal(21,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetSysTable_ByItemCode" Method="GetSysTable_ByItemCode">
     <Parameter Name="pItemCode" Type="System.String" DbType="VarChar(50)" />
     <ElementType Name="GetSysTable_ByItemCodeResult">
@@ -2217,6 +2207,21 @@
       <Column Name="wItemCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="wValue" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentDailyCashOut" Method="GetAgentDailyCashOut">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <Parameter Name="pCashOut" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <ElementType Name="GetAgentDailyCashOutResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wInAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wOutAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wDailyLimit" Type="System.Decimal" DbType="Decimal(21,4)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wMDCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wVIPCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wVIPTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
