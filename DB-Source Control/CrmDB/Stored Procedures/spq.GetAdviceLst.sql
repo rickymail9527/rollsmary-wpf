@@ -7,15 +7,50 @@ CREATE PROCEDURE [spq].[GetAdviceLst]
     @pAdviceStatus VARCHAR(20) ,
     @pType VARCHAR(20) ,
     @pDeptCd VARCHAR(15) ,
+	@pAgentCodeIn VARCHAR(14) ,
     @pFromDate DATE ,
     @pToDate DATE ,
     @pLangCd VARCHAR(30) ,
     @pStatus CHAR(1) ,
     @pPageSize INT = 999 ,
     @pPageNum INT = 1
+
+	/*
+		2020-06-02,OP#38331 [集團意見及需求] filter增加戶口項
+	*/
 AS
     BEGIN
         SET NOCOUNT ON;	
+		/*
+			DECLARE @rtn TABLE (
+				RowID				BIGINT NOT NULL,
+				wRefNo              VARCHAR(30),
+				wAim				NVARCHAR(200) NOT NULL,
+				wDate				DATE NOT NULL,
+				wAgentCodeIn		VARCHAR(14)  NOT NULL, 
+				wAgentCode_Display	NVARCHAR(30),
+				wType               VARCHAR(30)  NOT NULL,
+				wSubType            VARCHAR(30)  NOT NULL,
+				wIsHighPriority     CHAR(1)  NOT NULL,
+				wReceivedBy			BIGINT  NOT NULL,
+				wReceivedDeptCd	    VARCHAR(30)  NOT NULL,   
+				wReceivedByCName	NVARCHAR(30),
+				wLatestFollowUpByCName NVARCHAR(30),
+				wLatestFollowUpBy   BIGINT,
+				wLatestFollowUpDt   DATETIME2(7),
+				wAdviceStatus		VARCHAR(20)  NOT NULL,
+				wContent			NVARCHAR(2000)  NOT NULL,
+				wStatus             CHAR(1)  NOT NULL,
+				wCrtDt              DATETIME2(7)  NOT NULL,
+				wCrtBy              BIGINT  NOT NULL,
+				wLatestCreatedByCName	NVARCHAR(30),
+				wUpdDt              DATETIME2(7)  NOT NULL,
+				wUpdBy              BIGINT  NOT NULL,
+				wUpdByName		    NVARCHAR(30),
+				wRecordCount        INT
+			)
+			SELECT * FROM @rtn r RETURN
+		--*/
 
         SET @pFromDate = ISNULL(@pFromDate, CAST('1900-01-01' AS DATE));        
         SET @pToDate = CASE WHEN @pToDate IS NULL
@@ -79,6 +114,9 @@ AS
                                     )
                                 AND ( @pType = ''
                                       OR a.wType = @pType
+                                    )
+								AND ( @pAgentCodeIn = ''
+                                      OR a.wAgentCodeIn = @pAgentCodeIn
                                     )
                      ),
                 cteCount
