@@ -8,6 +8,8 @@ CREATE PROCEDURE  [spq].[GetAgentSummaryCredit_UpLvl_Dtl_V2] (
 	--EXEC [spq].[GetAgentSummaryCredit_UpLvl_Dtl_V2] '1000010180','Y'
 	/*
 		版面:查數易,唱M POPUP
+		2020-06-01_15:35:23  OP#38394, OP#38832 HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
+		(因爲User只是要求list的位置 不Show， 所以UI上對應的單號， 如果是中eIOUTran 外線團特定的範圍， 則不Show)
 	*/
 
 	@pAgentCodeIn VARCHAR(14),
@@ -137,6 +139,13 @@ BEGIN
 
 	)
 	CREATE INDEX tmpAgentIOU_idx ON #tmpAgentIOU (wAgentCodeIn ASC,wAgentLevel ASC, wMType ASC, wRollSource ASC)
+
+	--OP#38394 外線團
+	SELECT RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth
+	INTO #sCompanyLineGrp
+	FROM dbo.mCompanyLineGrp AS mclg 
+	WHERE mclg.wLineGrp <> '' AND mclg.wHaveCounter = 1 and wLineGrp in('R',N'外OW','F') and wExpireYearMth <> ''
+	ORDER BY wLineGrp DESC,mclg.wExpireYearMth DESC;
 
 	--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	--Cal 凍柴
@@ -477,11 +486,12 @@ BEGIN
 	,iou.wMType
 	,iou.wRollSource
 
+	--2020-06-01_15:35:23  OP#38394, OP#38832 因爲User只是要求list的位置 不Show， 所以UI上對應的單號， 如果是中eIOUTran 外線團特定的範圍， 則不Show
 	;WITH cteAllIOUTran AS (
-		  SELECT RowID, wCurDateTime, wCheckOutDateTime, wRemark, wSysRemark, wRefNo, wCustomerRid, wUpdBy 
+		  SELECT RowID, wCurDateTime, wCheckOutDateTime, wRemark, wSysRemark, wRefNo, wCustomerRid, wUpdBy, wAgentCodeIn, wCompNo, wPeriodCodeIn
 		  FROM dbo.eIOUTran AS eit WITH ( NOLOCK )
 		  UNION ALL
-		  SELECT RowID, wCurDateTime, wCheckOutDateTime, wRemark, wSysRemark, wRefNo, wCustomerRid, wUpdBy  
+		  SELECT RowID, wCurDateTime, wCheckOutDateTime, wRemark, wSysRemark, wRefNo, wCustomerRid, wUpdBy, wAgentCodeIn, wCompNo, wPeriodCodeIn  
 		  FROM arch.vwIOUTran AS vit WITH ( NOLOCK )
 	)
 	SELECT
@@ -562,6 +572,14 @@ BEGIN
 		   AND ml.wType IN ('IOUSITE','F_GAMESITE')
 		LEFT JOIN dbo.eIOUNewCreditDayUpdateHistory eicduh
 		ON agiou.wRefNo = eicduh.wIOURefNo
+		----2020-06-01_15:35:23  OP#38394, OP#38832 因爲User只是要求list的位置 不Show， 所以UI上對應的單號， 如果是中eIOUTran 外線團特定的範圍， 則不Show
+		LEFT JOIN dbo.mAgent AS l_a WITH (NOLOCK)
+					ON iou.wAgentCodeIn = l_a.wAgentCodeIn
+		LEFT JOIN dbo.mSettlePeriod sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+		OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+									WHERE l_a.wLineGrp = mclg.wLineGrp
+										AND iou.wCompNo = mclg.wCompNo 
+										AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg2
 	WHERE
 		( @pType = 'ALL'
 		  OR ( @pType NOT IN ( 'SO', 'IOU' )
@@ -581,6 +599,7 @@ BEGIN
 				 WHEN @pMode = 'OD_L' THEN agiou.wOutStanding_OD_loan
 				 WHEN @pMode = 'N_L' THEN agiou.wOutStanding_N_loan
 			END != 0
+			AND NOT ((ISNULL(l_a.wLineGrp,'') = 'R' OR ISNULL(l_a.wLineGrp,'') = N'OW線' OR ISNULL(l_a.wLineGrp,'') = 'F') AND mclg2.RowID IS NOT NULL)  -- OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 	ORDER BY
 		ISNULL(iou.wCurDateTime, spiou.wCurDateTime) DESC;
 
@@ -598,7 +617,11 @@ BEGIN
 
 	IF object_id('tempdb..#tmpMaxIOUHold') IS NOT NULL
 		DROP TABLE #tmpMaxIOUHold
+	IF OBJECT_ID('tempdb..#sCompanyLineGrp') IS NOT NULL
+		DROP TABLE #sCompanyLineGrp;
+
 END
+
 
 
 GO
