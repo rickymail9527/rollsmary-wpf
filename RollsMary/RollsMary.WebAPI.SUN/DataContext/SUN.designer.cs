@@ -520,10 +520,10 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext {
             return ((ISingleResult<GetDocumentResult>)(result.ReturnValue));
         }
 
-        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "apiGet.SUN_GetTop3RollingByPeriod")]
-        public ISingleResult<SUN_GetTop3RollingByPeriodResult> SUN_GetTop3RollingByPeriod([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Date")] System.Nullable<System.DateTime> pStartGamingDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Date")] System.Nullable<System.DateTime> pEndGamingDate) {
+        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "apiGet.SUN_GetRollingRatingByPeriod")]
+        public ISingleResult<SUN_GetRollingRatingByPeriodResult> SUN_GetRollingRatingByPeriod([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Date")] System.Nullable<System.DateTime> pStartGamingDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Date")] System.Nullable<System.DateTime> pEndGamingDate) {
             IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pStartGamingDate, pEndGamingDate);
-            return ((ISingleResult<SUN_GetTop3RollingByPeriodResult>)(result.ReturnValue));
+            return ((ISingleResult<SUN_GetRollingRatingByPeriodResult>)(result.ReturnValue));
         }
     }
 
@@ -17675,9 +17675,11 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext {
         }
     }
 
-    public partial class SUN_GetTop3RollingByPeriodResult {
+    public partial class SUN_GetRollingRatingByPeriodResult {
 
         private System.Nullable<int> _Rating;
+
+        private string _wAgentCode;
 
         private string _wAgentCodeIn;
 
@@ -17691,7 +17693,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext {
 
         private System.Nullable<System.DateTime> _EndGamingDate;
 
-        public SUN_GetTop3RollingByPeriodResult() {
+        public SUN_GetRollingRatingByPeriodResult() {
         }
 
         [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_Rating", DbType = "Int")]
@@ -17702,6 +17704,18 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext {
             set {
                 if ((this._Rating != value)) {
                     this._Rating = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wAgentCode", DbType = "NVarChar(20) NOT NULL", CanBeNull = false)]
+        public string wAgentCode {
+            get {
+                return this._wAgentCode;
+            }
+            set {
+                if ((this._wAgentCode != value)) {
+                    this._wAgentCode = value;
                 }
             }
         }

@@ -3514,8 +3514,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //     SUN_GetRollingTop3ByPeriod -- API for SunFinance : 每週至尊大獎
         [HttpPost]
-        public GetRollingTop3ByPeriodRp SUN_GetRollingTop3ByPeriod(GetRollingTop3ByPeriodRt _rt) {
-            GetRollingTop3ByPeriodRp _rtn = new GetRollingTop3ByPeriodRp();
+        public GetRollingRatingByPeriodRp SUN_GetRollingRatingByPeriod(GetRollingRatingByPeriodRt _rt) {
+            GetRollingRatingByPeriodRp _rtn = new GetRollingRatingByPeriodRp();
             bool _isValid = true;
             try {
                 //checking parameters
@@ -3524,35 +3524,35 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_isValid) {
 
                         try {
-                            List<SUN_GetTop3RollingByPeriodResult> result = _dc_api.SUN_GetTop3RollingByPeriod(_rt.AgentCodeIn, _rt.StartGamingDate, _rt.EndGamingDate).ToList();
-                            SUN_GetTop3RollingByPeriodResult AgentRollingdtl = result.Where(a => a.Rating == 0).FirstOrDefault();
-                            List<SUN_GetTop3RollingByPeriodResult> Top3AgentRollingdtl = result.Where(a => a.Rating > 0).ToList();
+                            List<SUN_GetRollingRatingByPeriodResult> result = _dc_api.SUN_GetRollingRatingByPeriod(_rt.AgentCodeIn, _rt.StartGamingDate, _rt.EndGamingDate).ToList();
+                            SUN_GetRollingRatingByPeriodResult AgentRollingdtl = result.Where(a => a.Rating == 0).FirstOrDefault();
+                            List<SUN_GetRollingRatingByPeriodResult> Top3AgentRollingdtl = result.Where(a => a.Rating > 0).ToList();
                             AgentRollingDtl userdata = new AgentRollingDtl() {
                                 agentCodeIn = AgentRollingdtl.wAgentCodeIn,
-                                agentCode = AgentRollingdtl.wAgentCode_Display,
+                                agentCode = AgentRollingdtl.wAgentCode,
                                 totalRolling = AgentRollingdtl.RollingHKD,
                                 currCode = AgentRollingdtl.currCode,
                                 startGamingDate = AgentRollingdtl.StartGamingDate?.ToString("yyyy/MM/dd"),
                                 endGamingDate = AgentRollingdtl.EndGamingDate?.ToString("yyyy/MM/dd")
                             };
 
-                            List<AgentRollingRaing> top3RollingAgentInfo = new List<AgentRollingRaing>();
-                            foreach (SUN_GetTop3RollingByPeriodResult topAgentRollingdtl in Top3AgentRollingdtl) {
+                            List<AgentRollingRaing> RollingratingAgentInfo = new List<AgentRollingRaing>();
+                            foreach (SUN_GetRollingRatingByPeriodResult topAgentRollingdtl in Top3AgentRollingdtl) {
 
                                 AgentRollingRaing topRollingdata = new AgentRollingRaing() {
                                     ranking = topAgentRollingdtl.Rating,
                                     agentCodeIn = topAgentRollingdtl.wAgentCodeIn,
-                                    agentCode = topAgentRollingdtl.wAgentCode_Display,
+                                    agentCode = topAgentRollingdtl.wAgentCode,
                                     totalRolling = topAgentRollingdtl.RollingHKD,
                                     currCode = topAgentRollingdtl.currCode,
                                     startGamingDate = topAgentRollingdtl.StartGamingDate?.ToString("yyyy/MM/dd"),
                                     endGamingDate = topAgentRollingdtl.EndGamingDate?.ToString("yyyy/MM/dd")
                                 };
-                                top3RollingAgentInfo.Add(topRollingdata);
+                                RollingratingAgentInfo.Add(topRollingdata);
                             }
                             _rtn.user = userdata;
 
-                            _rtn.leaderboard = top3RollingAgentInfo;
+                            _rtn.leaderboard = RollingratingAgentInfo;
                             _rtn.wSuccess = true;
                             _rtn.wMessage = "";
 

@@ -1764,12 +1764,13 @@
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetTop3RollingByPeriod" Method="SUN_GetTop3RollingByPeriod">
+  <Function Name="apiGet.SUN_GetRollingRatingByPeriod" Method="SUN_GetRollingRatingByPeriod">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pStartGamingDate" Type="System.DateTime" DbType="Date" />
     <Parameter Name="pEndGamingDate" Type="System.DateTime" DbType="Date" />
-    <ElementType Name="SUN_GetTop3RollingByPeriodResult">
+    <ElementType Name="SUN_GetRollingRatingByPeriodResult">
       <Column Name="Rating" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="RollingHKD" Type="System.Int32" DbType="Int" CanBeNull="true" />

@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
 
 namespace RollsMary.WebAPI.SUN.Models.ApiSUN.ResponseModels {
-    public class GetRollingTop3ByPeriodRp : SUNCRMApiResponseBase {
+    public class GetRollingRatingByPeriodRp : SUNCRMApiResponseBase {
         [JsonProperty("user")]
         public AgentRollingDtl user { get; set; }
 

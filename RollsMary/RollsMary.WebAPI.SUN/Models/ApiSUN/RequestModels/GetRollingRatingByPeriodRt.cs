@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 
 
 namespace RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels {
-    public class GetRollingTop3ByPeriodRt {
+    public class GetRollingRatingByPeriodRt {
         [JsonProperty("agentCodeIn")]
         public string AgentCodeIn { get; set; }
         [JsonProperty("startGamingDate")]
