@@ -497,9 +497,9 @@ AS
                        WHERE    (@pDepositor = '' OR mc.wCustCName LIKE '%' + @pDepositor + '%')
 								AND ((@pLineGrp <> '' AND f.wLineGrp = @pLineGrp AND f.wCompNo IS NOT NULL)  OR  -- 2017-4-24 R#30577 加上LineGrp處理 ->加上@pLineGrp <>  '' ，因為登入的@pLineGrp為外線時，如果不加上這一句，會查不到記錄.
 										(@pLineGrp = '' 
-										AND (@pIsIncForeignGrp = 'Y' OR (@pIsIncForeignGrp = 'N' AND f.wLineGrp IS NULL))
-										AND (@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran))
-									)					
+										AND (@pIsIncForeignGrp = 'Y' OR (@pIsIncForeignGrp = 'N' AND f.wLineGrp IS NULL)))
+									)
+								AND (@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran)	--2020-06-02_16:14:36 經作者確認Local 用Live的還原@pIsSysTran，曾修改By Nick(因為外線唔會有IsSysTran ACS\nick.chow 2019-07-16 17:57)		
                      ),
                 cteCnt
                   AS ( SELECT   COUNT(cd.RowID) AS wRecordCount
