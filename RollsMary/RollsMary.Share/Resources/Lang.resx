@@ -34086,4 +34086,7 @@
   <data name="txtWarningCashOutOverDailyLimit_500" xml:space="preserve">
     <value>本日提取金額大於500萬,需由本人提取</value>
   </data>
+  <data name="txtLastUseAt" xml:space="preserve">
+    <value>最後兌換時間:</value>
+  </data>
 </root>

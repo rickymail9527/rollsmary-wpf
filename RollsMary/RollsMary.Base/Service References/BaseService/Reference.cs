@@ -25102,6 +25102,9 @@ namespace RollsMary.Base.BaseService {
         private long idField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> last_used_atField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string user_condition_nameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -25230,6 +25233,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.idField.Equals(value) != true)) {
                     this.idField = value;
                     this.RaisePropertyChanged("id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> last_used_at {
+            get {
+                return this.last_used_atField;
+            }
+            set {
+                if ((this.last_used_atField.Equals(value) != true)) {
+                    this.last_used_atField = value;
+                    this.RaisePropertyChanged("last_used_at");
                 }
             }
         }
