@@ -77,7 +77,7 @@ GO
 			;WITH cteDataSMS AS (
 				SELECT sdssust.wAgentCodeIn, sdssust.wDialCode, sdssust.wTel
 				FROM #sDataSet_SetUsrSMSTel AS sdssust
-				INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = sdssust.wAgentCodeIn AND (ma.wLineGrp NOT IN ('R','Q','V') AND ma.wShareGrp NOT IN ('EA','OJ')) AND (ma.wType = 'AGENT' OR (ma.wType = 'AUTH' AND ISNULL(ma.wAuthIdentity,'') = 'OWNER'))
+				INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = sdssust.wAgentCodeIn AND (ma.wLineGrp NOT IN ('Q','V') AND ma.wShareGrp NOT IN ('EA')) AND (ma.wType = 'AGENT' OR (ma.wType = 'AUTH' AND ISNULL(ma.wAuthIdentity,'') = 'OWNER'))
 				WHERE sdssust.RecordState = 'I' AND sdssust.wSMSGrp LIKE 'SMS_GRP%' AND sdssust.wAgentCodeIn IS NOT NULL
 				GROUP BY sdssust.wAgentCodeIn, sdssust.wDialCode, sdssust.wTel
 			)
@@ -89,7 +89,7 @@ GO
 			;WITH cteDataSMS AS (
 				SELECT sdssust.wAgentCodeIn, sdssust.wDialCode, sdssust.wTel, sdssust.wUpdBy
 				FROM #sDataSet_SetUsrSMSTel AS sdssust
-				INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = sdssust.wAgentCodeIn AND (ma.wLineGrp NOT IN ('R','Q','V') AND ma.wShareGrp NOT IN ('EA','OJ')) AND (ma.wType = 'AGENT' OR (ma.wType = 'AUTH' AND ISNULL(ma.wAuthIdentity,'') = 'OWNER'))
+				INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = sdssust.wAgentCodeIn AND (ma.wLineGrp NOT IN ('Q','V') AND ma.wShareGrp NOT IN ('EA')) AND (ma.wType = 'AGENT' OR (ma.wType = 'AUTH' AND ISNULL(ma.wAuthIdentity,'') = 'OWNER'))
 				LEFT JOIN #sDataSet_SetUsrSMSTel AS sdssust2 ON sdssust.wAgentCodeIn = sdssust2.wAgentCodeIn AND sdssust2.wDialCode = sdssust.wDialCode AND sdssust2.wTel = sdssust.wTel AND sdssust2.wSMSGrp = 'TEL_GRP_APP' AND sdssust2.RecordState IN ('I','U')
 				WHERE sdssust.RecordState = 'I' AND sdssust.wSMSGrp LIKE 'SMS_GRP%' AND sdssust2.wAgentCodeIn IS NULL AND sdssust.wAgentCodeIn IS NOT NULL
 				GROUP BY sdssust.wAgentCodeIn, sdssust.wDialCode, sdssust.wTel, sdssust.wUpdBy
