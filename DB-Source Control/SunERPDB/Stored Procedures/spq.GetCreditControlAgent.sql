@@ -72,14 +72,15 @@ BEGIN
 		@wCapitalAmt				NUMERIC(18, 4), -- added on 03/04/2020
 		@sMainCompNo				INT,
 		@sMthEndYearMth				VARCHAR(6),
-		@sLstSixYearMth				VARCHAR(6),
+		@sLstSixYearMthStart		VARCHAR(6),
+		@sLstSixYearMthEnd			VARCHAR(6),
 		@sCreditDate				DATE;
 	
 
 	SET @sMainCompNo = RollsMary.dbo.fnGetMainCompNo(-1, '');
     SET @sMthEndYearMth = RollsMary.dbo.fnGetNowPeriodYearMonth(@sMainCompNo)
-	SET @sLstSixYearMth = RollsMary.dbo.fnAddYearMth(@sMthEndYearMth, -6);
-	SET @sMthEndYearMth = RollsMary.dbo.fnAddYearMth(@sMthEndYearMth, -1);
+	SET @sLstSixYearMthEnd = RollsMary.dbo.fnAddYearMth(@sMthEndYearMth, -6);
+	SET @sLstSixYearMthStart = RollsMary.dbo.fnAddYearMth(@sMthEndYearMth, -1);
 
 
 	-- temp tables
@@ -281,7 +282,7 @@ BEGIN
 	END
 
 	SELECT 
-		@wComm = @wComm + SUM(ISNULL(estds.wComm, 0) * er.wFxRate)
+		@wComm = ISNULL(@wComm, 0) + SUM(ISNULL(estds.wComm, 0) * er.wFxRate)
 	FROM Rollsmary.dbo.eSettleTranDtlSum estds WITH (nolock)
 	INNER JOIN Rollsmary.dbo.eSettleTran est WITH (nolock)
 		ON est.wAgentCodeIn = estds.wAgentCodeIn
@@ -293,7 +294,7 @@ BEGIN
 		AND est.wStatus = 'O'
 		AND est.wAgentCodeIn = @sAgentCodeIn
 		AND estds.wTranType = 'H_Paid'
-		AND ( est.wYearMth <= @sMthEndYearMth AND est.wYearMth>= @sLstSixYearMth)
+		AND ( est.wYearMth <= @sLstSixYearMthStart AND est.wYearMth>= @sLstSixYearMthEnd)
 	
 
 	-- result set select statement
