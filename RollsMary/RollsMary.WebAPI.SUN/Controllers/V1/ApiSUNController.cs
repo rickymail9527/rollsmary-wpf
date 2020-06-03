@@ -3512,7 +3512,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
 
-        //     SUN_GetRollingTop3ByPeriod -- API for SunFinance : 每週至尊大獎
+        //SUN_GetRollingRatingByPeriod -- API for SunFinance : 每週至尊大獎
         [HttpPost]
         public GetRollingRatingByPeriodRp SUN_GetRollingRatingByPeriod(GetRollingRatingByPeriodRt _rt) {
             GetRollingRatingByPeriodRp _rtn = new GetRollingRatingByPeriodRp();
@@ -3558,7 +3558,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                         } catch (Exception _ex) {
-                            WriteEvtLog("SUN_GetRollingTop3ByPeriod", _ex);
+                            WriteEvtLog("SUN_GetRollingRatingByPeriod", _ex);
                             //throw new Exception(_ex.Message);
                             _rtn.wSuccess = false;
                             _rtn.wMessage = "Exception " + _ex.Message;
@@ -3566,7 +3566,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
             } catch (Exception ex) {
-                WriteEvtLog("SUN_GetRollingTop3ByPeriod", ex);
+                WriteEvtLog("SUN_GetRollingRatingByPeriod", ex);
                 //throw new Exception(ex.Message);
                 _rtn.wSuccess = false;
                 _rtn.wMessage = "Exception " + ex.Message;
