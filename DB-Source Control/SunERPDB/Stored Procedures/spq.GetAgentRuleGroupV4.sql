@@ -102,6 +102,10 @@ OP#35596.P3.  他是什麼線的下線, 不需要理會 "新開戶3日" 的條�
 	INSERT INTO #sRtnList_GetAgentRuleGroupV4(wAgentCodeIn, wRuleGroup, wHasFind)
 		SELECT wAgentCodeIn,NULL,'N' FROM #sParamInList_GetAgentRuleGroupV4
 
+	--先取得外線戶口
+		INSERT INTO  #sOtherLine_GetAgentRuleGroupV4 (wLineGrp)
+			SELECT wLineGrp FROM Rollsmary.[dbo].[fnAgentAccountTypeUpDownV4OtherLine]();
+
 
 	--所有股東
 	INSERT INTO #sAll_ShareAgentList_GetAgentRuleGroupV4(wAgentCodeIn, wAgentLevel)
@@ -145,9 +149,6 @@ OP#35596.P3.  他是什麼線的下線, 不需要理會 "新開戶3日" 的條�
 
 	--N01_OTHER 外線
 	BEGIN				
-		--先取得外線戶口
-		INSERT INTO  #sOtherLine_GetAgentRuleGroupV4 (wLineGrp)
-			SELECT wLineGrp FROM Rollsmary.[dbo].[fnAgentAccountTypeUpDownV4OtherLine]();
  
 		UPDATE r
 			SET r.wHasFind = 'Y',
