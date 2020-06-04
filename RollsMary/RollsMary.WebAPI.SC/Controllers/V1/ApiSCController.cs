@@ -1324,7 +1324,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                                             _usrSMSTelChangeListItem.RowID = 0;
                                             _usrSMSTelChangeListItem.wAgentCodeIn = ".";
-                                            _usrSMSTelChangeListItem.wSMSGrp = "TEL_GRP_TEL";
+                                            _usrSMSTelChangeListItem.wSMSGrp = "TEL_GRP_APP";
                                             _usrSMSTelChangeListItem.wType = "AUTH";
                                             _usrSMSTelChangeListItem.RecordState = "I";
 
@@ -1337,7 +1337,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
                                                     RowID = 0,
                                                     wAgentCodeIn = "",
-                                                    wSMSGrp = "TEL_GRP_TEL",
+                                                    wSMSGrp = "TEL_GRP_APP",
                                                     wType = "AUTH",
                                                     RecordState = "I",
                                                     wDialCode = _byTelCode[i],
