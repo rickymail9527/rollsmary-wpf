@@ -4,7 +4,10 @@ SET ANSI_NULLS ON
 GO
 --exec [spq].[GetChipTranByComp] '1000010180','','',0,'',''
 CREATE PROCEDURE [spq].[GetChipTranByComp]
-  --2020-06-01 OP#38394,HIDE前外團櫃
+  /* 
+  2020-06-01 OP#38394,HIDE前外團櫃
+  2020-06-01_15:35:23 OP#38394  HIDE前外團櫃數報表記錄 所有出總數的, 用回原來LOGIC(如果是細數的... SHOW TRANSACTION 的 才HIDDEN 掉)
+  */
     @pAgentCodeIn VARCHAR(14),
 	@pYearMth VARCHAR(6),
     @pLocationGrp VARCHAR(15) ,
@@ -74,13 +77,6 @@ AS
 		) 
 	FROM dbo.mCurrency mc
 
-	--外線團
-	SELECT RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth
-	INTO #sCompanyLineGrp
-	FROM dbo.mCompanyLineGrp AS mclg 
-	WHERE mclg.wLineGrp <> '' AND mclg.wHaveCounter = 1 and wLineGrp in('R',N'外OW','F') and wExpireYearMth <> ''
-	ORDER BY wLineGrp DESC,mclg.wExpireYearMth DESC
-
     ;WITH cteComp
     AS ( 
 		SELECT   
@@ -107,10 +103,10 @@ AS
         ),
 	cteAllChipTran 
 	AS (
-		SELECT RowID, wCompNo, wCurrCode, wCashChip, wNNChip, wTotSetAmt_Cash, wTotSetAmt_NN, wCageCodeIn, wAgentCodeIn, wTranType, wType, wPeriodCodeIn
+		SELECT RowID, wCompNo, wCurrCode, wCashChip, wNNChip, wTotSetAmt_Cash, wTotSetAmt_NN, wCageCodeIn, wAgentCodeIn, wTranType, wType
 		FROM dbo.eChipTran AS ect WITH (nolock)
 		UNION ALL
-		SELECT RowID, wCompNo, wCurrCode, wCashChip, wNNChip, wTotSetAmt_Cash, wTotSetAmt_NN, wCageCodeIn, wAgentCodeIn, wTranType, wType, wPeriodCodeIn 
+		SELECT RowID, wCompNo, wCurrCode, wCashChip, wNNChip, wTotSetAmt_Cash, wTotSetAmt_NN, wCageCodeIn, wAgentCodeIn, wTranType, wType 
 		FROM arch.vwChipTran AS vct WITH (nolock) 
 	),
 	cteChipTran
@@ -133,11 +129,6 @@ AS
 		LEFT JOIN #sCurrRate mcp
 			ON ct.wCurrCode = mcp.wCurrCode
 		INNER JOIN dbo.mAgent AS a WITH (NOLOCK) ON ct.wAgentCodeIn = a.wAgentCodeIn
-		LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
-		OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
-			WHERE a.wLineGrp = mclg.wLineGrp
-				AND ct.wCompNo = mclg.wCompNo 
-				AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg2
         WHERE    
 			( 
 				@pCurrCode = ''
@@ -148,7 +139,6 @@ AS
                 )
 			AND ct.wTranType = 'CS'
 			AND ct.wType = 'I'	
-			AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wLineGrp,'') = 'F') AND mclg2.RowID IS NOT NULL)  --2020-06-01 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
         )
 	INSERT INTO @rtn (
 		wCompNo,
