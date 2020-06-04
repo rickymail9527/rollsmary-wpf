@@ -1322,29 +1322,32 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             List<GetUsrSMSTel_ByUserModel> _usrSMSTelChangeList = new List<GetUsrSMSTel_ByUserModel>();
                                             GetUsrSMSTel_ByUserModel _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel();
 
-                                            if (!string.IsNullOrWhiteSpace(_saad.pAuthIdentity) && !string.IsNullOrWhiteSpace(_saad.pAuthIdentity)) {
-                                                _usrSMSTelChangeListItem.RowID = 0;
-                                                _usrSMSTelChangeListItem.wAgentCodeIn = ".";
-                                                _usrSMSTelChangeListItem.wSMSGrp = "TEL_GRP_TEL";
-                                                _usrSMSTelChangeListItem.wType = "AUTH";
-                                                _usrSMSTelChangeListItem.RecordState = "I";
+                                            _usrSMSTelChangeListItem.RowID = 0;
+                                            _usrSMSTelChangeListItem.wAgentCodeIn = ".";
+                                            _usrSMSTelChangeListItem.wSMSGrp = "TEL_GRP_TEL";
+                                            _usrSMSTelChangeListItem.wType = "AUTH";
+                                            _usrSMSTelChangeListItem.RecordState = "I";
 
-                                                for (int i = 0; i < _byTel.Length; i++) {
-                                                    _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
-                                                        RowID = 0,
-                                                        wAgentCodeIn = "",
-                                                        wSMSGrp = "TEL_GRP_TEL",
-                                                        wType = "AUTH",
-                                                        RecordState = "I",
-                                                        wDialCode = _byTelCode[i],
-                                                        wTel = _byTel[i],
-                                                        wCountryCode = _getCountryCode.First(item => item.wDialCode == Int32.Parse(_byTelCode[i])).wCountryCode
+                                            for (int i = 0; i < _byTel.Length; i++) {
+                                                //if ((_byTelCode[i] == "852" && _byTel[i].Length != 8) || (_byTelCode[i] == "86" && (_byTel[i].Length != 7 && _byTel[i].Length != 8 && _byTel[i].Length != 11))) {
+                                                //    ShowMessage(DialogType.Error, Lang.msg_IncorrectLengthofTelNo);
+                                                //    return false;
+                                                //}
 
-                                                    };
-                                                    _usrSMSTelChangeList.Add(_usrSMSTelChangeListItem);
-                                                }
+                                                _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
+                                                    RowID = 0,
+                                                    wAgentCodeIn = "",
+                                                    wSMSGrp = "TEL_GRP_TEL",
+                                                    wType = "AUTH",
+                                                    RecordState = "I",
+                                                    wDialCode = _byTelCode[i],
+                                                    wTel = _byTel[i],
+                                                    wCountryCode = _getCountryCode.First(item => item.wDialCode == Int32.Parse(_byTelCode[i])).wCountryCode
 
+                                                };
+                                                _usrSMSTelChangeList.Add(_usrSMSTelChangeListItem);
                                             }
+
 
                                             //Generate AgentDtlResult
                                             GetAgent_ByKeyResult _agentDtlResult = new GetAgent_ByKeyResult();
