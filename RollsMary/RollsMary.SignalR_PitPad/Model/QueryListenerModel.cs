@@ -267,6 +267,13 @@ namespace RollsMary.SignalR_PitPad.Model {
                                             }
                                             //CallPitCustDataListApi(_modelList);
                                             CallPitCustDataRedisApi(_modelList);
+                                        } else if (__queryName == QueryName.PitTranRequest.ToString()) {
+                                            List<NotificationPushModel> _modelList = _tbl.DataTableToList<NotificationPushModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CageCodeIn).pushPitNotification(item);
+                                            }
+                                            //CallPitCustDataListApi(_modelList);
+                                            CallPitCustDataRedisApi(_modelList);
                                         } else if (__queryName == QueryName.PitNotification.ToString()) {
                                             List<PitNotificationCountModel> _modelList = _tbl.DataTableToList<PitNotificationCountModel>().ToList();
                                             foreach (var item in _modelList) {
@@ -302,6 +309,19 @@ namespace RollsMary.SignalR_PitPad.Model {
                                             List<PokerNotificationModel> _modelList = _tbl.DataTableToList<PokerNotificationModel>().ToList();
                                             foreach (var item in _modelList) {
                                                 _context.Clients.Group(item.CompNo.ToString()).pushPokerNotification(item);
+                                            }
+                                        }
+                                        else if (__queryName == QueryName.PitTranFoodOrder.ToString()) {
+                                            List<NotificationPushModel> _modelList = _tbl.DataTableToList<NotificationPushModel>().ToList();
+                                            foreach (var item in _modelList)
+                                            {
+                                                _context.Clients.Group(item.CageCodeIn).pushPitNotification(item);
+                                            }
+                                        } 
+                                        else if (__queryName == QueryName.PitTranRequest_Api.ToString()) {
+                                            List<NotificationPushModel> _modelList = _tbl.DataTableToList<NotificationPushModel>().ToList();
+                                            foreach (var item in _modelList) {
+                                                _context.Clients.Group(item.CageCodeIn).pushPitNotification(item);
                                             }
                                         } else {
                                             //_context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
@@ -405,7 +425,7 @@ namespace RollsMary.SignalR_PitPad.Model {
             string _urlValue = __info.GetSysTableValue_ByItemCode("Pit_Server_URL");
 
             foreach (var item in _modelList) {
-                string _url = _urlValue + "/api/v3/pit/GetPitTranCustDataList";
+                string _url = _urlValue + "/api/v4/pit/GetPitTranCustDataList";
 
 
                 Dictionary<string, string> _dict = new Dictionary<string, string>();
@@ -423,7 +443,7 @@ namespace RollsMary.SignalR_PitPad.Model {
             string _urlValue = __info.GetSysTableValue_ByItemCode("Pit_Server_URL");
 
             foreach (var item in _modelList) {
-                string _url = _urlValue + "/api/v3/pit/ClearCustDataRedis";
+                string _url = _urlValue + "/api/v4/pit/ClearCustDataRedis";
 
 
                 Dictionary<string, string> _dict = new Dictionary<string, string>();

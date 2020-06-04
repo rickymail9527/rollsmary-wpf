@@ -17,9 +17,11 @@ namespace RollsMary.Data.Infos.Report {
 
         public byte[] ExportExcelReport() {
             string pYearMth = "";
+            string pIncludeProgramRolling = "";
 
             //if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+            if (__valCollect["pIncludeProgramRolling"] is string) pIncludeProgramRolling = __valCollect["pIncludeProgramRolling"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\KPIRptAchievementDtl.xlsx";
 
@@ -32,7 +34,7 @@ namespace RollsMary.Data.Infos.Report {
                 var txtStatusNo = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtStatusNo", Lang.txtStatusNo);
                 var statusYesVal = "Y";
                 List<GetRptMDKPIRollCommResult> _Data = new List<GetRptMDKPIRollCommResult>();
-                _Data = _info.GetRptMDKPIRollComm(0, pYearMth);
+                _Data = _info.GetRptMDKPIRollComm(0, pYearMth, pIncludeProgramRolling);
 
                 int _excelSheet = 0;
 
@@ -64,7 +66,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["J" + _rowNumStr].Value = FormatAmount(item.wRollAmtHKD);
                     _ws.Cells["K" + _rowNumStr].Value = item.wRollComm;
                     _ws.Cells["L" + _rowNumStr].Value = item.wIsMiss;
-                    _ws.Cells["M" + _rowNumStr].Value = item.wIsBossCustomer.Equals(statusYesVal, StringComparison.OrdinalIgnoreCase) ? txtStatusYes : txtStatusNo;
+                    _ws.Cells["M" + _rowNumStr].Value = item.wDetailRemark;
+                    _ws.Cells["N" + _rowNumStr].Value = item.wIsBossCustomer.Equals(statusYesVal, StringComparison.OrdinalIgnoreCase) ? txtStatusYes : txtStatusNo;
                     _rowNum++;
                     _rowNumStr = _rowNum.ToString();
                 }

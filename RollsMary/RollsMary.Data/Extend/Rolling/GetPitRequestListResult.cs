@@ -137,6 +137,18 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
             }
         }
 
+        private bool _IsAccessAgentSummary = false;
+        [DataMember]
+        public bool IsAccessAgentSummary {
+            get {
+                _IsAccessAgentSummary = false;
+                return _IsAccessAgentSummary;
+            }
+            set {
+                _IsAccessAgentSummary = value;
+            }
+        }
+
 
         private bool _CanConfirmIVR = true;
         [DataMember]
@@ -147,6 +159,89 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
             }
             set {
                 _CanConfirmIVR = value;
+            }
+        }
+
+        private string _ATARefNoWithCardCode = "";
+        [DataMember]
+        public string ATARefNoWithCardCode {
+            get {
+                if (!string.IsNullOrEmpty(ATARefNo)) {
+                    _ATARefNoWithCardCode = ATARefNo;
+                } else if (!string.IsNullOrEmpty(BTARefNo)) {
+                    _ATARefNoWithCardCode = BTARefNo;
+                } else {
+                    _ATARefNoWithCardCode = "";
+                }
+                return _ATARefNoWithCardCode;
+            }
+            set {
+                _ATARefNoWithCardCode = value;
+            }
+        }
+
+        private string _OperateRemark = "";
+        [DataMember]
+        public string OperateRemark {
+            get {
+                _OperateRemark = Lang.global_txtChipTranTypeI + ": " + ReferNo + "\n"
+                                 + Lang.global_txtRemark + ": " + RequestRemark;
+                return _OperateRemark;
+            }
+            set {
+                _OperateRemark = value;
+            }
+        }
+
+        private string _RollingCard = "";
+        [DataMember]
+        public string RollingCard {
+            get {
+                if (!string.IsNullOrEmpty(CardCode)) {
+                    _RollingCard = AgentCodeInDisplay + CardCode;
+                }
+                return _RollingCard;
+            }
+            set {
+                _RollingCard = value;
+            }
+        }
+
+        private char _IsExistedRefNo = 'N';
+        [DataMember]
+        public char IsExistedRefNo {
+            get {
+                if (!string.IsNullOrEmpty(ATARefNo) || !string.IsNullOrEmpty(BTARefNo)) {
+                    _IsExistedRefNo = 'Y';
+                }
+                return _IsExistedRefNo;
+            }
+            set {
+                _IsExistedRefNo = value;
+            }
+        }
+
+        private char _FollowUpTogether = 'N';
+        [DataMember]
+        public char FollowUpTogether {
+            get {
+                _FollowUpTogether = 'N';
+                return _FollowUpTogether;
+            }
+            set {
+                _FollowUpTogether = value;
+            }
+        }
+
+        private char _IsEnableFollowUpTogether = 'Y';
+        [DataMember]
+        public char IsEnableFollowUpTogether {
+            get {
+                _IsEnableFollowUpTogether = 'Y';
+                return _IsEnableFollowUpTogether;
+            }
+            set {
+                _IsEnableFollowUpTogether = value;
             }
         }
     }

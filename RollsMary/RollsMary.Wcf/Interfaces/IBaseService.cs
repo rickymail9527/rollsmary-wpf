@@ -790,6 +790,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByGuidSUNERP")]
+        GetDocumentByGuidRp GetDocumentByGuidSUNERP(GetDocumentByGuidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMDAgentList_MDD_V2")]
         GetMDAgentList_MDD_V2Rp GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt);
 
@@ -907,6 +912,13 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/CallModifyBenefits")]
         CallModifyBenefitsRp CallModifyBenefits(CallModifyBenefitsRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCapitalTran_FreezeSource")]
+        GetCapitalTran_FreezeSourceRp GetCapitalTran_FreezeSource(GetCapitalTran_FreezeSourceRt pRt);
+
 
         #region "SUNERP"
         [OperationInspectorBehavior]

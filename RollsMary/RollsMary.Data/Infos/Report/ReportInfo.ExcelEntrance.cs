@@ -145,6 +145,33 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 截息現況列表 OP#36775,借貸截息列表
+                //借貸截息現況列表
+                case "RMARKERCUTPENALTYLSTRPT":
+                    _rpt = new ExRptMarkerCutPenaltyLstReport(__valCollect);
+                    break;
+                //營運截息現況列表
+                case "ROPSPECMARKERCUTPENALTYLSTRPT":
+                    _rpt = new ExRptSpecialMarkerCutPenaltyLstReport(__valCollect, "Y");
+                    break;
+                //海外截息現況列表
+                case "RFORSPECMARKERCUTPENALTYLSTRPT":
+                    _rpt = new ExRptSpecialMarkerCutPenaltyLstReport(__valCollect, "F");
+                    break;
+                //綜合截息現況列表
+                case "RCOMMARKERCUTPENALTYLSTRPT":
+                    _rpt = new ExRptComMarkerCutPenaltyLstReport(__valCollect);
+                    break;
+                #endregion
+
+                //2020-01-17 OP#36164,拆息明細現況報表
+                #region 拆息明細現況報表(RSPLITIOUPENALTYSTATUS)
+                // 轉碼系統->罰息現況報表->拆息明細現況報表     
+                case "RSPLITIOUPENALTYSTATUS":
+                    _rpt = new ExRptSplitIOUPenaltyStatus(__valCollect);
+                    break;
+                #endregion
+
                 #region M息現況報表(RIOUPENALTYSTARPT)
                 // M息現況報表 (罰息餘數記錄, 罰息歸還記錄)      --ok
                 case "RIOUPENALTYSTARPT":
@@ -408,6 +435,11 @@ namespace RollsMary.Data.Infos {
                     // _rtnArr = ExportRptGamingCommission(pIsReturnStream);
                     break;
 
+                //2020-04-23 Op#31884,J11及J12博彩佣金報表V2      --ok
+                case "RGAMINGCOMMISRPTV2":
+                    _rpt = new ExRptGamingCommissionReortV2(__valCollect);
+                    // _rtnArr = ExRptGamingCommissionReortV2(pIsReturnStream);
+                    break;
                 #endregion
 
                 #region 戶口留檯時間報表(RCUSTSTAYINFORPT)
@@ -726,6 +758,15 @@ namespace RollsMary.Data.Infos {
                     //  _rtnArr = ExportRptFollower(pIsReturnStream);
                     break;
                 #endregion
+
+                #region 埸面預約功能報表(RIOUPENASETTLERPT)
+                // 埸面預約功能報表
+                case "RPITTRANREQUESTAPIRPT":
+                    _rpt = new ExRptPitTranRequestApi(__valCollect);
+                    //  _rtnArr = ExRptPitContact(pIsReturnStream);
+                    break;
+                #endregion
+
 
                 #region 埸面跟單人報表(RIOUPENASETTLERPT)
                 // 埸面跟單人報表
@@ -1128,7 +1169,11 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAccTypeUpDn(__valCollect);
                     // _rtnArr = ExportRptAccTypeUpDn(pIsReturnStream);
                     break;
-
+                //2019-12-25,OP#35293,尊華會將升級&維持身份報表 
+                case "RACCTYPEWILLUPDNRPT":
+                    _rpt = new ExRptAccTypeWillUpDn(__valCollect);
+                    // _rtnArr = ExportRptAccTypeUpDn(pIsReturnStream);
+                    break;
                 //2019-10-24 OP#34547 查詢-->大額名單報表 ->列印
                 case "RHIGHDEPOSITAGENTLSTRPT":
                     _rpt = new ExRptHighDepositAgent(__valCollect);
@@ -1475,6 +1520,14 @@ namespace RollsMary.Data.Infos {
 
                 #endregion
 
+                #region 會籍導入 Template
+                case "EXAGENTACCOUNTTYPEIMPORTDTL_Template":
+                    _rpt = new ExAgentAccountTypeImportDtl_Template(__valCollect);
+
+                    break;
+
+                #endregion
+
                 #region KPI 業績佣金設置 Template / KPI 職級佣金佔成設定 Template / KPI回M及開發目標設定
                 case "ExKPICommSet_Template": // KPI 業績佣金設置
                 case "ExKPIRoleCommSet_Template": // KPI 職級佣金佔成設定
@@ -1594,6 +1647,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region MD戶口資料完善報表
+                case "MDAGENTDETAILINFO": //MD戶口資料完善報表
+                    _rpt = new ExRptMDAgentDetailInfo(__valCollect);
+                    break;
+                #endregion
+
 
                 #region VIP飯局/約會/應酬報表
                 case "VIPCONTACTTRANRPT":
@@ -1649,8 +1708,18 @@ namespace RollsMary.Data.Infos {
                 case "RCUSTBLACKLISTTRANLOGRPT":
                     _rpt = new ExRptBlackListTranLog(__valCollect);
                     break;
+                //2020-02-19 OP#36299 FEATURE 黑名單管理優化 黑名單報表
+                case "rBlackListReport":
+                    _rpt = new ExRptBlackListReport(__valCollect);
+                    break;
+
+                // 2020-04-26 OP#35169,新增黑名單匯入功能 FEATURE
+                case "EXBLACKLISTIMPORTDTL_Template":
+                    _rpt = new ExBlackListImportDtl_Template(__valCollect);
+
+                    break;
                 #endregion
-				
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

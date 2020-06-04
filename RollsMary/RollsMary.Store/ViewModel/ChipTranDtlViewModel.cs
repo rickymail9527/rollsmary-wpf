@@ -1,8 +1,11 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel.Popup;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.Store.Service;
@@ -495,6 +498,15 @@ namespace RollsMary.Store.ViewModel {
 
                     //if (Type == 'M' || Type == 'H')
                     //    LoadCapitalTranLstData();
+
+                    //2020-04-15，OP#37040,查看紀錄時HIT中黑名單時需要彈出提示 
+                    if (this.Type == "B") {
+                        var checklist = new List<BlackListCheckModel> { new BlackListCheckModel { LogType = "AGENT", AgentCodeIn = ChipTranResult.wAgentCodeIn } };
+                        if (ChipTranResult.wCustomerRid != null && ChipTranResult.wCustomerRid > 0) {
+                            checklist.Add(new BlackListCheckModel { LogType = "CUST", CustFromDB = "RollsMary", CustomerRID = ChipTranResult.wCustomerRid });
+                        }
+                        LoadBlackListInfoByMatchKey(ChipTranResult.wCompNo, checklist.ToArray());
+                    }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
@@ -502,6 +514,47 @@ namespace RollsMary.Store.ViewModel {
                 IsBusy = false;
             }
         }
+
+        private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist) {
+            var _rp = await __repository.GetBlackListInfoByMatchKeyV2(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+            if (_rp.msg == "OK") {
+                List<BlackListItem> _BlackListItem = new List<BlackListItem>();
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    foreach (var item in _rp.wLst) {
+                        string _blackListType = "";
+                        _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
+
+                        byte[] pbyte = null;
+                        if (item.PhotoData != null) {
+                            pbyte = item.PhotoData.Bytes;
+                        }
+                        _BlackListItem.Add(new BlackListItem() {
+                            BlackListName = item.BlackListName,
+                            BlackListType = _blackListType,
+                            BlackListCompName = item.BlackListCompName,
+                            IDNo = item.IDNo,
+                            IDTypeName = item.IDTypeName,
+                            BirthDate = item.BirthDate,
+                            IsMatchBirthDate = item.IsMatchBirthDate,
+                            IsMatchIDNo = item.IsMatchIDNo,
+                            IsMatchName = item.IsMatchName,
+                            Remark = item.Remark,
+                            //Photo = _image,
+                            PhotoByte = pbyte,
+                            PhotoGuid = item.PhotoUUID
+                        });
+                    }
+
+                    Messenger.Default.Send(new BlackLstMessage {
+                        Title = Lang.txtBalckLst,
+                        BlackList = _BlackListItem
+                    });
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+        }
+
 
         private async void Load_ChipIIOURefNo(string pAgentCodeIn, string pCurrCode, string pLocationGrp) {
             GetChipIIOURefNo_ByAgentAllRp _u = await __repository.GetChipIIOURefNo_ByAgentAllAsync(new GetChipIIOURefNo_ByAgentRt() { pAgentCodeIn = pAgentCodeIn, pCurrCode = pCurrCode, pLocationGrp = pLocationGrp });

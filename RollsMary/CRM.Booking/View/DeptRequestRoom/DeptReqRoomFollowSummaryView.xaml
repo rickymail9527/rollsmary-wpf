@@ -26,7 +26,7 @@
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <converter:CalculationConverter x:Key="Multiply" OperatorType="Multiply" />
 
-            <Style x:Key="FollowSummaryItemStyle" TargetType="{x:Type ListBox}">
+            <Style x:Key="FollowSummaryStyle" TargetType="{x:Type ListBox}">
                 <Setter Property="IsTabStop" Value="False" />
                 <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
                 <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
@@ -60,7 +60,7 @@
                                     <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                         <Border Name="Root" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding BorderProxy.CornerRadius}">
                                             <TextBlock VerticalAlignment="Center" TextAlignment="Center" LineHeight="20">
-                                                <TextBlock Text="{Binding FollowStaff}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding FollowStaff}" TextTrimming="CharacterEllipsis" />
                                                 <LineBreak />
                                                 <TextBlock Width="{Binding ElementName=Root, Path=ActualWidth, Converter={StaticResource Multiply}, ConverterParameter='0.4', Mode=OneWay}" Text="{Binding UnCompletedQty}" />
                                                 <TextBlock Text="|" />
@@ -74,58 +74,179 @@
                     </Setter.Value>
                 </Setter>
             </Style>
+
+            <Style x:Key="FollowQueryStyle" TargetType="{x:Type ListBox}">
+                <Setter Property="SelectionMode" Value="Multiple" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+                <Setter Property="ItemsPanel">
+                    <Setter.Value>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="2" VerticalAlignment="Top" VirtualizingPanel.IsVirtualizing="True" />
+                        </ItemsPanelTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type ListBoxItem}">
+                            <Setter Property="Cursor" Value="Hand" />
+                            <Setter Property="IsTabStop" Value="False" />
+                            <Setter Property="Margin" Value="3" />
+                            <Setter Property="Padding" Value="10,12" />
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="Background" Value="#FF3380CE" />
+                            <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                        <TextBlock
+                                            BorderProxy.RadiusX="3"
+                                            BorderProxy.RadiusY="3"
+                                            TextTrimming="CharacterEllipsis"
+                                            Background="{TemplateBinding Background}"
+                                            Padding="{TemplateBinding Padding}">
+                                            <TextBlock
+                                                Text="&#xF00C;"
+                                                Width="18"
+                                                FontSize="18"
+                                                Foreground="#FF00CD00"
+                                                Background="White"
+                                                TextAlignment="Center"
+                                                FontFamily="{IconFontFamily}"
+                                                BorderProxy.RadiusX="10"
+                                                BorderProxy.RadiusY="10"
+                                                Visibility="{Binding IsSelected, Converter={ValueToVisibility VisibleMode=VisibleOrHidden}, ConverterParameter='True'}" />
+                                            <Run Text="{Binding StaffName}" />
+                                        </TextBlock>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
     <AdornerDecorator>
-        <Grid Width="1000" Height="600" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay, IsAsync=True}">
+        <DockPanel Height="600" HorizontalAlignment="Center" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay, IsAsync=True}">
             <i:Interaction.Behaviors>
                 <ei:MouseDragElementBehavior ConstrainToParentBounds="True" />
             </i:Interaction.Behaviors>
-            <Rectangle RadiusX="8" RadiusY="8" Fill="{StaticResource Faded_FF347BCC_FF2CA4DE}">
-                <Rectangle.Effect>
-                    <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
-                </Rectangle.Effect>
-            </Rectangle>
-            <DockPanel BorderProxy.RadiusX="8" BorderProxy.RadiusY="8">
-                <Grid DockPanel.Dock="Top" Height="48">
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        FontWeight="Bold"
-                        Foreground="White"
-                        Text="{x:Static lang:Lang.txtDeptReqRoomFollowSummary}" />
-                    <Button Margin="16,0" HorizontalAlignment="Right" Style="{StaticResource CloseButtonStyle}">
+            <Grid DockPanel.Dock="Right" Width="1000">
+                <Rectangle RadiusX="8" RadiusY="8" Fill="{StaticResource Faded_FF347BCC_FF2CA4DE}">
+                    <Rectangle.Effect>
+                        <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
+                    </Rectangle.Effect>
+                </Rectangle>
+                <DockPanel BorderProxy.RadiusX="8" BorderProxy.RadiusY="8">
+                    <Grid DockPanel.Dock="Top" Height="48" Margin="16,0">
+                        <RadioButton
+                            Name="FollowQueryRadioButton"
+                            Content="+"
+                            Cursor="Hand"
+                            FontSize="32"
+                            Foreground="White"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            BorderProxy.CornerRadius="3"
+                            Style="{StaticResource StandardRadioButtonStyle}"
+                            IsChecked="{Binding IsFollowQueryVisible, Mode=TwoWay}"/>
+                        <TextBlock
+                            FontWeight="Bold"
+                            Foreground="White"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Text="{x:Static lang:Lang.txtDeptReqRoomFollowSummary}" />
+                        <Button HorizontalAlignment="Right" Style="{StaticResource CloseButtonStyle}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptReqRoomFollowSummaryView}}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                    </Grid>
+                    <DockPanel Background="White">
                         <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="Click">
-                                <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptReqRoomFollowSummaryView}}" />
+                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                <crm_util:RoutedEventHandledAction Handled="True" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
-                    </Button>
-                </Grid>
-                <DockPanel Background="White">
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="MouseLeftButtonDown">
-                            <crm_util:RoutedEventHandledAction Handled="True" />
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                    <Button
-                        DockPanel.Dock="Bottom"
-                        Height="45"
-                        Margin="0,4,0,20"
-                        Style="{StaticResource ConfirmButtonStyle}"
-                        Content="{x:Static lang:Lang.txtConfirm}"
-                        Background="{StaticResource Faded_FF2CA4DE_FF347BCC}">
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="Click">
-                                <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptReqRoomFollowSummaryView}}" />
-                            </i:EventTrigger>
-                        </i:Interaction.Triggers>
-                    </Button>
-                    <Rectangle DockPanel.Dock="Bottom" Height="2" Margin="10" Fill="{StaticResource Faded_Blue_FF347BCC}" />
-                    <ListBox Margin="10" Style="{StaticResource FollowSummaryItemStyle}" ItemsSource="{Binding FollowSummaryLst, Mode=OneWay}" />
+                        <Button
+                            DockPanel.Dock="Bottom"
+                            Height="45"
+                            Margin="0,5,0,20"
+                            Content="{x:Static lang:Lang.txtConfirm}"
+                            Style="{StaticResource ConfirmButtonStyle}"
+                            Background="{StaticResource Faded_FF2CA4DE_FF347BCC}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptReqRoomFollowSummaryView}}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Rectangle DockPanel.Dock="Bottom" Height="2" Margin="10" Fill="{StaticResource Faded_Blue_FF347BCC}" />
+                        <ListBox Margin="10" Style="{StaticResource FollowSummaryStyle}" ItemsSource="{Binding FollowSummaryLst, Mode=OneWay}" />
+                    </DockPanel>
                 </DockPanel>
-            </DockPanel>
-        </Grid>
+            </Grid>
+            <Grid Width="320" Visibility="{Binding ElementName=FollowQueryRadioButton, Path=IsChecked, Converter={ValueToVisibility Operator=Equal}, ConverterParameter='True'}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="MouseLeftButtonDown">
+                        <crm_util:RoutedEventHandledAction Handled="True" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <Rectangle RadiusX="8" RadiusY="8" Fill="#FF347BCC">
+                    <Rectangle.Effect>
+                        <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
+                    </Rectangle.Effect>
+                </Rectangle>
+                <DockPanel BorderProxy.RadiusX="8" BorderProxy.RadiusY="8">
+                    <DockPanel DockPanel.Dock="Top" Height="45">
+                        <DockPanel BorderProxy.RadiusX="3" BorderProxy.RadiusY="3" Margin="8" Background="sc#0.5,1,1,1">
+                            <Path
+                                DockPanel.Dock="Right"
+                                Width="18"
+                                Height="18"
+                                Margin="4,0"
+                                Stroke="White"
+                                StrokeThickness="3"
+                                Fill="Transparent"
+                                VerticalAlignment="Center"
+                                Data="M1,6 A6,6 0 1 1 1,7 Z M11,11 L17,17" />
+                            <TextBox Foreground="White" Text="{Binding FollowStaffFilterText, UpdateSourceTrigger=PropertyChanged, Mode=OneWayToSource}">
+                                <TextBox.Style>
+                                    <Style TargetType="{x:Type TextBox}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type TextBox}">
+                                                    <Grid Margin="4,0">
+                                                        <TextBlock x:Name="PART_Watermark" Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Text, Converter={ValueSelector TrueValue={x:Static lang:Lang.txtFilterFollowStaff}, FalseValue=''}, ConverterParameter=''}" Foreground="LightGray" VerticalAlignment="Center" />
+                                                        <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" />
+                                                    </Grid>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </TextBox.Style>
+                            </TextBox>
+                        </DockPanel>
+                    </DockPanel>
+                    <DockPanel Background="White">
+                        <Button
+                            DockPanel.Dock="Bottom"
+                            Height="45"
+                            Margin="0,5,0,20"
+                            Content="{x:Static lang:Lang.global_btnSave}"
+                            Style="{StaticResource ConfirmButtonStyle}"
+                            Background="{StaticResource Faded_FF2CA4DE_FF347BCC}"
+                            Command="{Binding SaveCommand}" />
+                        <Rectangle DockPanel.Dock="Bottom" Height="2" Margin="10" Fill="{StaticResource Faded_Blue_FF347BCC}" />
+                        <ListBox Style="{StaticResource FollowQueryStyle}" ItemsSource="{Binding FollowQueryLst, Mode=OneWay, IsAsync=True}" />
+                    </DockPanel>
+                </DockPanel>
+            </Grid>
+        </DockPanel>
     </AdornerDecorator>
 </UserControl>

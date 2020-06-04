@@ -394,7 +394,9 @@ namespace RollsMary.Settlement.ViewModel {
 
             UseNewSalaryStatement = SysInfo.GetLoginInfoSysParam("Use_New_Statement", "");
 
-            if (!String.IsNullOrWhiteSpace(ParamIn.bAgentCodeIn)) {
+            if (ParamIn.bData is SUNAppQRCodeDtlModel) {
+                _spvm.UcAgentCodeVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+            } else if (!String.IsNullOrWhiteSpace(ParamIn.bAgentCodeIn)) {
                 _spvm.UcAgentCodeVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                 _spvm.wText1 = ParamIn.bData as string;
             }

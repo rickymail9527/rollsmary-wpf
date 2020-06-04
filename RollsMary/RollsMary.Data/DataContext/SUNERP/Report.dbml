@@ -1,5 +1,4 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.Data.DataContext.SUNERP.ReportContext" ContextNamespace="RollsMary.Data.DataContext.SUNERP.ReportContext" Class="ReportDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetRptTelebeWalletTran" Method="GetRptTelebeWalletTran">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
@@ -393,9 +392,30 @@
       <Column Name="Remark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptMDV4AgentProgramRecord" Method="GetRptMDV4AgentProgramRecord">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDV4AgentProgramRecordResult">
+      <Column Name="ProgramName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CapitalType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="ShowType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="HasExpFreeAmt" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="ExpFreeAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RollingMultiple" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollingStandard" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="StartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="EndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ProgramYearMth" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetRptAgentAccTypeGInternalCond" Method="GetRptAgentAccTypeGInternalCond">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pSpecialAccountType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pToYear" Type="System.String" DbType="VarChar(4)" />
+    <Parameter Name="pToMth" Type="System.String" DbType="VarChar(2)" />
     <ElementType Name="GetRptAgentAccTypeGInternalCondResult">
       <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
@@ -405,7 +425,42 @@
       <Column Name="ConditionStr" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="CurMthWinLossAPlay10k" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="CurMthWinLossBPlay10k" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="MDFollowStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="CurMthWinLossFPlay10k" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="MDFollowerGroup" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="MDFollower" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptBlackListByFilter" Method="GetRptBlackListByFilter">
+    <Parameter Name="pBlackListName" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pBlackListTransliterate" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pNationality" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pBeginBirthDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pEndBirthDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pIDTypeName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pIDNo" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pBlackListType" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pProhibitBeginDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pProhibitEndDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="GetRptBlackListByFilterResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="BlackListName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="BlackListTransliterate" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Nationality" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wCountryName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="BirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="IDTypeName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="IDNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="BlackListType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="BlackListCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ProhibitEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

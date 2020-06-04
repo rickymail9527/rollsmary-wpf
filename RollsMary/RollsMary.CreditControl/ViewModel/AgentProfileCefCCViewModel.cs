@@ -1,6 +1,7 @@
 ﻿using CefSharp;
 using RollsMary.CreditControl.Helper;
 using RollsMary.CreditControl.Service;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -20,6 +21,8 @@ namespace RollsMary.CreditControl.ViewModel {
         }
 
         private CreditControlRepository _repository = new CreditControlRepository();
+        private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
+        private string __function_url = "AgentProfileCredit";
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.AGENTPROFILE_CREDITCONTROL;
@@ -31,13 +34,17 @@ namespace RollsMary.CreditControl.ViewModel {
 
         public WindowsFormsHost AgentProfileWindowsFormsHost {
             get {
-                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == "SUNERP_CLIENT_URL" && w.wType == "SYS").FirstOrDefault();
+                if (SysInfo.IsDownTimeMode) {
+                    __sunerp_url_item_code = "SUNERP_CLIENT_DOWNTIME_URL";
+                }
+
+                var sysMode = SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;
                 }
                 //OP#30680 股東下線設定 RollsMary版(信貸): /AgentProfileCredit
-                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "AgentProfileCredit");
+                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
                 _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                 _winFormsBrowser.MenuHandler = new MenuHandler();
                 return new WindowsFormsHost() { Child = _winFormsBrowser };

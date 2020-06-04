@@ -134,6 +134,10 @@
       <Project>{A2D7CEC1-7725-4769-B7CA-BE67EB15552C}</Project>
       <Name>RollsMary.Share</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.Wcf\RollsMary.Wcf.csproj">
+      <Project>{e39a806b-0999-47ff-9cb4-56d13b10a0e5}</Project>
+      <Name>RollsMary.Wcf</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\RollsMary.WebAPI.SUN\RollsMary.WebAPI.SUN.csproj">
       <Project>{55AA93D4-3AA5-4719-92A4-2638DBB5EC50}</Project>
       <Name>RollsMary.WebAPI.SUN</Name>

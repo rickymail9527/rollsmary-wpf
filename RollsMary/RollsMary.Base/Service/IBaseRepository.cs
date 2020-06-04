@@ -304,6 +304,8 @@ namespace RollsMary.Base.Service {
 
         Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt);
 
+        Task<GetDocumentByGuidRp> GetDocumentByGuidSUNERPAsync(GetDocumentByGuidRt pRt);
+
         Task<GetMDAgentList_MDD_V2Rp> GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt);
         Task<GetFollowTeamMember_ByAgentCodeInRp> GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt);
 
@@ -325,6 +327,8 @@ namespace RollsMary.Base.Service {
         GetPreviewPrintOutInfoRp GetPreviewPrintOutInfo(GetPreviewPrintOutInfoRt pRt);
 
         Task<CallModifyBenefitsRp> CallModifyBenefitsAsync(CallModifyBenefitsRt pRt);
+
+        Task<GetCapitalTran_FreezeSourceRp> GetCapitalTran_FreezeSourceAsync(GetCapitalTran_FreezeSourceRt pRt);
 
         #region "SUNERP"
         Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt);

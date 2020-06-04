@@ -66,6 +66,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object _rtnListfin = null;
                     JsonResult<GetHotelRoomPriceLstRp> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
@@ -87,7 +88,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNTrip_GetHotelRoomPriceLstResult), __testresultlist);
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNTrip_GetHotelRoomPriceLstResult), __testresultlist);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
@@ -107,7 +109,66 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                Assert.Fail(msg);
+            }
+        }
+
+        [Test()]
+        public void SearchAvailableHotelRoomTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "SearchAvailableHotelRoom")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SearchAvailableHotelRoom").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    object _rtnListfin = null;
+                    JsonResult<SearchAvailableHotelRoomRp> _rtnList = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
+                            _rtnList = __info.SearchAvailableHotelRoom(JsonConvert.DeserializeObject<SearchAvailableHotelRoomRt>(_t.wInputJson));
+                        }
+
+                        if (_rtnList != null) {
+                            if (_rtnList.Content.wCode == 0) {
+                                _t.wRtnMsg = "OK";
+                                _rtnMsg = "OK";
+                            } else if (_rtnList.Content.wMessage != null) {
+                                _t.wRtnMsg = _rtnList.Content.wMessage;
+                                _rtnMsg = _rtnList.Content.wMessage;
+                                _rtnList = null;
+                            } else {
+                                _t.wRtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Wrong Parameter";
+                                _rtnList = null;
+                            }
+                        }
+
+                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUNTrip_SearchAvailableHotelRoomResult), __testresultlist);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(errMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 Assert.Fail(msg);
             }
         }
@@ -123,6 +184,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object _rtnListfin = null;
                     JsonResult<SetBookingHotelRp> _rtnList = null;
 
                     try {
@@ -168,7 +230,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 Assert.Fail(msg);
             }
         }
@@ -184,6 +246,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
+                    object _rtnListfin = null;
                     JsonResult<SetHotelRequestRp> _rtnList = null;
 
                     try {
@@ -229,7 +292,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true));
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 Assert.Fail(msg);
             }
         }

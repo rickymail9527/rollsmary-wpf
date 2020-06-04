@@ -69,7 +69,7 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             _spvm.UcList1VM.SelectedValue = "A";
-            Run_Base_Command(CommandLst.SearchCommand);
+            //Run_Base_Command(CommandLst.SearchCommand);
 
             base.Preload();
         }
@@ -85,7 +85,12 @@ namespace RollsMary.Agent.ViewModel {
             SearchStr = _spvm.GetSearchStr();
             __PageAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
 
-            return base.Before_SearchCommand();
+            if (!string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCodeIn) || !string.IsNullOrEmpty(_spvm.wText1) || !string.IsNullOrEmpty(_spvm.wText2)) {
+                return base.Before_SearchCommand();
+            } else {
+                ShowMessage(DialogType.Error, Lang.txtMsgPlsInputOneSearchField);
+                return false;
+            }
         }
 
         public override void Run_SearchCommand() {

@@ -4,7 +4,7 @@
   <Import Project="..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.props" Condition="Exists('..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.props')" />
   <Import Project="..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.props" Condition="Exists('..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.props')" />
   <Import Project="..\packages\cef.redist.x86.75.1.14\build\cef.redist.x86.props" Condition="Exists('..\packages\cef.redist.x86.75.1.14\build\cef.redist.x86.props')" />
-  <Import Project="..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props" Condition="Exists('..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props')" />  
+  <Import Project="..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props" Condition="Exists('..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -120,6 +120,7 @@
     <Reference Include="PresentationFramework.Aero" />
     <Reference Include="System" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Runtime.Serialization" />
@@ -150,11 +151,17 @@
     <Compile Include="Design\DesignDataService.cs" />
     <Compile Include="Helper\MaryToReactFunction.cs" />
     <Compile Include="Helper\MenuHandler.cs" />
+    <Compile Include="Model\GetBlackListListResult.cs" />
+    <Compile Include="Model\AgentUpdateInfoViewModel.cs" />
+    <Compile Include="Model\PopupAgentDtlLogModel.cs" />
+    <Compile Include="Model\UcTelInputModel.cs" />
     <Compile Include="Model\AgentAuthAccessModel.cs" />
     <Compile Include="Model\AgentSummaryCreditInfoModel.cs" />
     <Compile Include="Model\CustMemberClubMappingModel.cs" />
     <Compile Include="Model\DataItem.cs" />
     <Compile Include="Model\DataService.cs" />
+    <Compile Include="Model\Extend\GetAgentCardInfo_MDDResult.cs" />
+    <Compile Include="Model\Extend\GetAgentCardInfoResult.cs" />
     <Compile Include="Model\Extend\GetAgentIdentityLstResult.cs" />
     <Compile Include="Model\Extend\GetAgentCommentResult.cs" />
     <Compile Include="Model\Extend\GetAgentExpCreditResult.cs" />
@@ -199,6 +206,7 @@
     <Compile Include="Service\AgentRepository.cs" />
     <Compile Include="Service\IAgentRepository.cs" />
     <Compile Include="ViewModel\BlackListDtlViewModel.cs" />
+    <Compile Include="ViewModel\BlackListImportDtlViewModel.cs" />
     <Compile Include="ViewModel\BlackListLstViewModel.cs" />
     <Compile Include="ViewModel\AgentContactLstViewModel.cs" />
     <Compile Include="ViewModel\AgentDtlViewModel.cs" />
@@ -230,6 +238,9 @@
     <Compile Include="ViewModel\AgentIdentityLstViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentAccountTypeConfirmPreviewViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopUpAgentAccTypeImportPreviewViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentDtlLogChangeViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentAccountTypeDtlViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentSummaryListV2ViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopUpAgent_AgentFollowHistoryViewModel.cs" />
@@ -276,6 +287,9 @@
     <Compile Include="View\BlackListDtlView.xaml.cs">
       <DependentUpon>BlackListDtlView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\BlackListImportDtlView.xaml.cs">
+      <DependentUpon>BlackListImportDtlView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\BlackListLstView.xaml.cs">
       <DependentUpon>BlackListLstView.xaml</DependentUpon>
     </Compile>
@@ -312,6 +326,15 @@
     </Compile>
     <Compile Include="View\AgentSummary_DICJView.xaml.cs">
       <DependentUpon>AgentSummary_DICJView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAgentAccountTypeConfirmPreviewView.xaml.cs">
+      <DependentUpon>PopupAgentAccountTypeConfirmPreviewView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopUpAgentAccTypeImportPreviewView.xaml.cs">
+      <DependentUpon>PopUpAgentAccTypeImportPreviewView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAgentDtlLogChangeView.xaml.cs">
+      <DependentUpon>PopupAgentDtlLogChangeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupAgentAccountTypeDtlView.xaml.cs">
       <DependentUpon>PopupAgentAccountTypeDtlView.xaml</DependentUpon>
@@ -509,6 +532,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\BlackListImportDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\BlackListLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -530,6 +557,18 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\AgentSummary_DICJView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupAgentAccountTypeConfirmPreviewView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopUpAgentAccTypeImportPreviewView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupAgentDtlLogChangeView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -893,10 +932,10 @@
     <None Include="Service References\AgentService\AgentService9.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.CheckAgentIsCategoryInActiveWhiteListRp.datasource">
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.CheckAgentAccAppFormVisibilityRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.DailyAgentAccountTypeUpDownV4Rp.datasource">
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.CheckAgentIsCategoryInActiveWhiteListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GenAccessTokenRp.datasource">
@@ -918,6 +957,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccountTypeTranV2LstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccTypeInfoByAgentCodeInV4Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAnyTranRp.datasource">
@@ -1217,6 +1259,15 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBFExpenseWithCurrCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListByIDNoInEmployeeBlackListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListImportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListInfoByMatchKeyV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1319,6 +1370,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetDLAgentExpCreditRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetDocumentByCategoryTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetDocumentByIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1386,6 +1440,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetLargeSizeImagesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetLookUpItemListByTypesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetMDAgentList_MDDRp.datasource">
@@ -1529,6 +1586,12 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetIOURejectLogRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetProcessImportManualAgentAccountTypeV4Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetProcessManualAgentAccountTypeV4Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetRoveRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1595,7 +1658,7 @@
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
-    </PropertyGroup>    
+    </PropertyGroup>
     <Error Condition="!Exists('..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\cef.redist.x64.75.1.14\build\cef.redist.x64.props'))" />
     <Error Condition="!Exists('..\packages\cef.redist.x86.75.1.14\build\cef.redist.x86.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\cef.redist.x86.75.1.14\build\cef.redist.x86.props'))" />
     <Error Condition="!Exists('..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.props'))" />
@@ -1604,7 +1667,7 @@
     <Error Condition="!Exists('..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.targets'))" />
     <Error Condition="!Exists('..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.props'))" />
     <Error Condition="!Exists('..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.targets'))" />
-  </Target>  
+  </Target>
   <Import Project="..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.targets" Condition="Exists('..\packages\CefSharp.Common.75.1.143\build\CefSharp.Common.targets')" />
   <Import Project="..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.targets" Condition="Exists('..\packages\CefSharp.WinForms.75.1.143\build\CefSharp.WinForms.targets')" />
   <Import Project="..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.targets" Condition="Exists('..\packages\CefSharp.Wpf.75.1.143\build\CefSharp.Wpf.targets')" />

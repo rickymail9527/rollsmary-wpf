@@ -12,7 +12,7 @@ namespace RollsMary.Data.RequestModels.Agent {
     }
     public class ParamJsonModel {
         [DataMember]
-        public DateTime Data { get; set; }
+        public DateTime pDate { get; set; }
         [DataMember]
         public int TestModel { get; set; }
         [DataMember]

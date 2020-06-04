@@ -33,13 +33,13 @@ namespace RollsMary.Data.DataContext.BaseContext {
             get {
                 string _wTitleRefNo = "";
                 if (wIOUType == "IOU") {
-                    _wTitleRefNo = (String.IsNullOrEmpty(wIOUContractNo) == true) ? "" : Lang.txtIOURefNo + " :";
+                    _wTitleRefNo = (String.IsNullOrEmpty(wRefNo) == true) ? "" : Lang.txtIOURefNo + " :";
                 } else if (wIOUType == "CH" && wIsEnablePrintContractNo == "Y") {
-                    _wTitleRefNo = (String.IsNullOrEmpty(wCashIOUContractNo) == true) ? "" : Lang.txtIOURefNo + " :";
+                    _wTitleRefNo = (String.IsNullOrEmpty(wRefNo) == true) ? "" : Lang.txtIOURefNo + " :";
                 }
 
                 if (wSunCityline != "Y") {
-                    _wTitleRefNo = (String.IsNullOrEmpty(wCashIOUContractNo) == true) ? "" : Lang.txtIOURefNo + " :";
+                    _wTitleRefNo = (String.IsNullOrEmpty(wRefNo) == true) ? "" : Lang.txtIOURefNo + " :";
                 }
                 return _wTitleRefNo;
             }

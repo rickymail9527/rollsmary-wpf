@@ -326,4 +326,26 @@ namespace RollsMary.WebAPI.LIMO.Models {
 
     }
 
+    public class LIMO_GetProgramCentreAgentList : WsMsg {
+        public List<LIMO_GetProgramCentreAgent> Data { get; set; }
+
+        public LIMO_GetProgramCentreAgentList() {
+            this.Reset();
+        }
+
+        public override void Reset() {
+            base.Reset();
+        }
+
+        public class LIMO_GetProgramCentreAgent {
+            public long RowID { get; set; }
+            public string RefNo { get; set; }
+            public string ProgramName { get; set; }
+            public char RecStatus { get; set; }
+        }
+
+    }
+
+
+
 }

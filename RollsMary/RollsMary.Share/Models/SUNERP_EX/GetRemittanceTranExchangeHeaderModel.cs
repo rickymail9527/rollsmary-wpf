@@ -65,5 +65,13 @@ namespace RollsMary.Share.Models.SUNERP_EX {
             if (propertyChanged != null)
                 propertyChanged(this, new PropertyChangedEventArgs(propertyName));
         }
+        
+
+        public string FmAgentCodeIn { get; set; }
+
+
+        private bool _CanExchange = false;
+        public bool CanExchange { get { return _CanExchange; } set { _CanExchange = value; } }
+
     }
 }

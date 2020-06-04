@@ -52,6 +52,10 @@
     <Reference Include="Microsoft.Practices.ServiceLocation">
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Runtime.Serialization" />
@@ -109,6 +113,7 @@
     <Compile Include="ViewModel\ChipTranWithdrawViewModel.cs" />
     <Compile Include="ViewModel\FinancialCentreViewModel.cs" />
     <Compile Include="ViewModel\MthInterWorkLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupMessageConfirmCashOutViewModel.cs" />
     <Compile Include="ViewModel\Popup\PrintPreviewCapitalTranBReceiptViewModel.cs" />
     <Compile Include="ViewModel\Popup\PrintPreviewCapitalTranViewModel.cs" />
     <Compile Include="ViewModel\Popup\PrintPreviewChipTranCardViewModel.cs" />
@@ -173,6 +178,9 @@
     <Compile Include="View\MthInterWorkLstView.xaml.cs">
       <DependentUpon>MthInterWorkLstView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\Popup\PopupMessageConfirmCashOutView.xaml.cs">
+      <DependentUpon>PopupMessageConfirmCashOutView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PrintPreviewCapitalTran.xaml.cs">
       <DependentUpon>PrintPreviewCapitalTran.xaml</DependentUpon>
     </Compile>
@@ -231,6 +239,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentChipsByCageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentDailyCashOutRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentHoldAmount_ByCurrCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -240,16 +251,10 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentOverdueMarkerSummaryByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentProfileAppsSettingRp2.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentProfileHoldChipTranListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentProfileOthers_ByAgentCodeInRp2.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetBlackListInfoByMatchKeyRp.datasource">
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetBlackListInfoByMatchKeyV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetBPlayTranDtl_StoreRp.datasource">
@@ -312,9 +317,6 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCreditTranCapitalAmtRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCustBlackInfoByIDNoRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -351,6 +353,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetPrintData_IOUTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetProgramCentreAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetRollTranForGroupMarkerInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -367,6 +372,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SendOpTeleBetMonitoringSMSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SendSunERPSMSResultRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetBaseRp.datasource">
@@ -412,10 +420,13 @@
     <None Include="Service References\StoreService\StoreService12.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\StoreService\StoreService121.xsd">
+    <None Include="Service References\StoreService\StoreService122.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\StoreService\StoreService123.xsd">
+    <None Include="Service References\StoreService\StoreService124.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService13.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService2.xsd">
@@ -540,6 +551,10 @@
     <Page Include="View\MthInterWorkLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupMessageConfirmCashOutView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PrintPreviewCapitalTran.xaml">
       <SubType>Designer</SubType>

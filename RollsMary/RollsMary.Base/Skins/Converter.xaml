@@ -33,6 +33,7 @@
 
     <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
     <converter:RoleFunctionToVisibilityConverter x:Key="RoleFunctionToVisibilityConverter" />
+    <converter:ParamMatchToVisibilityConverter x:Key="ParamMatchToVisibilityConverter" />
     <converter:StatusToColorConverter x:Key="StatusToColorConverter" />
     <converter:ValueToLabelConverter x:Key="ValueToLabelConverter" />
     <converter:Amount10kConvertor x:Key="Amount10kConvertor" />

@@ -17,10 +17,20 @@
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
-        <!--戶口資料->巨额报表交易记录-->
+        <!--戶口->黑名單管理-->
         <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.txtBlackListLst}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
-        <StackPanel DockPanel.Dock="Top">
-            <local:SearchPanelView   DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal">
+                <local:SearchPanelView   DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+                <StackPanel Orientation="Vertical"  Visibility="Collapsed">
+                    <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,0" Height="100" Visibility="{Binding VisFunctionKey}">
+                        <StackPanel Margin="20">
+                            <TextBlock Text="{x:Static lang:Lang.txtAction}" FontSize="18"/>
+                            <Button Command="{Binding BlackListImportCommand}" Content="{x:Static lang:Lang.txtBlackListImportData}" Padding="5" Margin="0,5,0,0" MinWidth="90" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
         </StackPanel>
         <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
@@ -55,9 +65,9 @@
                                                     Header="{x:Static lang:Lang.BlackListTransliterate}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding Nationality,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:NationalityOptionLst.Options}}" 
                                                     Header="{x:Static lang:Lang.Nationality}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding BirthDate, StringFormat='dd/MM/yyyy'}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding BirthDate, StringFormat='yyyy-MM-dd'}" 
                                                     Header="{x:Static lang:Lang.BirthDate}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding RecStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentStatusLst.OptionsAll}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding RecStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ActiveStatusLst.Options}}" 
                                                     Header="{x:Static lang:Lang.RecStatus}" />
                         <GridViewColumn DisplayMemberBinding="{Binding IDTypeName}" 
                                                     Header="{x:Static lang:Lang.IDTypeName}" />
@@ -65,10 +75,16 @@
                                                     Header="{x:Static lang:Lang.IDNo}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding BlackListType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:BlackListTypeOptionLst.Options}}" 
                                                     Header="{x:Static lang:Lang.BlackListType}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding ProhibitEndDate, StringFormat='dd/MM/yyyy'}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" 
+                                                    Header="{x:Static lang:Lang.BlackListCompNo}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding ProhibitEndDateStr}" 
                                                     Header="{x:Static lang:Lang.ProhibitEndDate}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" 
                                                     Header="{x:Static lang:Lang.wUpdByCName}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding Remark}" 
+                                                    Header="{x:Static lang:Lang.Remark}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding UpdDT, StringFormat='yyyy-MM-dd HH:mm'}" 
+                                                    Header="{x:Static lang:Lang.txtUpdt}"/>
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

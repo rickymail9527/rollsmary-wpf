@@ -36,14 +36,18 @@ namespace RollsMary.Place.ViewModel {
 
         public WindowsFormsHost MyWindowsFormsHost {
             get {
-                
-                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == (__sunerp_url_item_code) && w.wType == "SYS").FirstOrDefault();
+                if (SysInfo.IsDownTimeMode) {
+                    __sunerp_url_item_code = "SUNERP_CLIENT_DOWNTIME_URL";
+                }
+
+                string _foreign = !new string[] { "philippines", "vietnam", "cambodia" }.Contains(LoginInfo.wLocation) ? "" : "_FOREIGN";
+                var sysMode = SysInfo.mSysTable.Where(w => w.wItemCode == (__sunerp_url_item_code + _foreign) && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     // ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;
                 }
                 //if (_winFormsBrowser == null) {
-                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "placeV3");
+                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
                 //_winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser("http://localhost:3000/" + __function_url);
                 _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                     _winFormsBrowser.MenuHandler = new MenuHandler();

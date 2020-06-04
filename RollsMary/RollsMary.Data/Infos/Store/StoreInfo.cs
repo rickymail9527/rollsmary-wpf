@@ -112,7 +112,7 @@ namespace RollsMary.Data.Infos.Store {
                 using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
                     _rtnList = _dc.GetCapitalTran_Store(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.pLineGrp, pRt.pType, pRt.pStatus, pRt.pTranType, pRt.pRefNo,
                                                         pRt.pCompNo, pRt.bCageCodeIn, pRt.pCurrCode, pRt.pLocation, pRt.pLocationGrp, pRt.pFmDate, pRt.pToDate,
-                                                        pRt.pShowStoreOutstanding, (short)pRt.pDayIssueInterest, pRt.pIOUTType, pRt.pIOURefNo, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                                                        pRt.pShowStoreOutstanding, (short)pRt.pDayIssueInterest, pRt.pIOUTType, pRt.pIOURefNo, pRt.pDept, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1266,19 +1266,71 @@ namespace RollsMary.Data.Infos.Store {
         }
 
         //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示
-        public List<DataContext.SUNERP.StoreContext.GetBlackListInfoByMatchKeyResult> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.StoreContext.GetBlackListInfoByMatchKeyResult> _rtn = null;
+        public List<DataContext.SUNERP.StoreContext.GetBlackListInfoByMatchKeyV2Result> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.StoreContext.GetBlackListInfoByMatchKeyV2Result> _rtn = null;
 
             try {
                 using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetBlackListInfoByMatchKey(pRt.pCompNo, pRt.pLogType, pRt.pAgentCodeIn, pRt.pCustFromDB, pRt.pCustomerRID, pRt.pCustName, pRt.pCustIDNo, pRt.pCustBirthDate).ToList();
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetBlackListInfoByMatchKeyV2(JsonConvert.SerializeObject(pRt.pCheckLst), pRt.pCompNo, 'Y', ref strOut).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKey", _ex);
+                AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKeyV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+               
+
+        public List<GetAgentDailyCashOutResult> GetAgentDailyCashOut(GetAgentDailyCashOutRt pRt, ref string pMsg) {
+            List<GetAgentDailyCashOutResult> _rtn = null;
+
+            try {
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetAgentDailyCashOut(pRt.pAgentCodeIn, pRt.pCashOut).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentDailyCashOut", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SendSunERPSMSResult(SendSunERPSMSResultRt pRt, ref string pMsg) {
+
+
+            string _rtn = string.Empty;
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            int? pErrCode = 0;
+            int? __ApierrorCode = 0;
+            string __ApierrMsg = "";
+
+            try {
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+                    _syncURL = _dc.GetSysTable_ByItemCode("SMS_API_URL").ToList().FirstOrDefault().wValue;
+                    _syncURL += "/ApiSMS/v1/Send";
+                    _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(pRt), "SendSunERPSMSResult", 5000, true, "PostDataToRESTSimple");
+
+                    if (!_res.StartsWith("[Err]")) {
+
+                        _rtn = _res;
+
+                    } else {
+                        pErrCode = 999;
+                        pMsg = _res;
+                    }
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("SendSunERPSMSResult", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -1322,7 +1374,7 @@ namespace RollsMary.Data.Infos.Store {
             }
 
         }
-        
+
         public void SetTelebetPropsChipTranByRowId(SetTelebetPropsChipTranByRowIdRt pRt, ref int? pErrCode, ref string pMsg) {
             string _apiMsg = string.Empty;
             bool _apiSuccess = false;
@@ -1374,8 +1426,8 @@ namespace RollsMary.Data.Infos.Store {
                 throw new Exception(_ex.Message);
             }
         }
-		        
-		public List<DataContext.SUNERP.StoreContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt, ref string pMsg) {
+
+        public List<DataContext.SUNERP.StoreContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.StoreContext.GetAgentOverdueMarkerSummaryByAgentCodeInResult> _rtnList = null;
             try {
                 using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
@@ -1389,6 +1441,22 @@ namespace RollsMary.Data.Infos.Store {
                 throw new Exception(_ex.Message);
             }
         }
+
+
+        public List<DataContext.SUNERP.StoreContext.GetProgramCentreAgentResult> GetProgramCentreAgent(GetProgramCentreAgentRt pRt, out string pMsg) {
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    pMsg = "OK";
+                    return _dc.GetProgramCentreAgent(pRt.pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetProgramCentreAgent", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         #endregion  "SUNERP db"
 
     }

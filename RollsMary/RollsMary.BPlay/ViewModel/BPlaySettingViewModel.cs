@@ -71,6 +71,7 @@ namespace RollsMary.BPlay.ViewModel {
                     });
                     _spvm.UcCompanyVM.IsBPlayCompany = true;
                     _spvm.UcCompanyVM.IsShowComp = true;
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Date, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pDateIsShowYearMth = true, pDateIsShowDate = false, pDate_YearMthText = Lang.txtYearMth });
                 }
                 return _spvm;
             }
@@ -156,9 +157,9 @@ namespace RollsMary.BPlay.ViewModel {
                 IsBusy = true;
                 bool _IsAllSelectRollModeComp = SysInfo.IsAllSelectRollModeComp(SearchPanelVM.UcCompanyVM.wCompNo);
 
-                HideColumns = _IsAllSelectRollModeComp ? "" : "3,5,6";
+                HideColumns = _IsAllSelectRollModeComp ? "" : "4,6,7";
 
-                GetBPlaySetRp _u = await __repository.GetBPlaySetAsync(new GetBPlaySetRt() { pCompNo = SearchPanelVM.UcCompanyVM.wCompNo });
+                GetBPlaySetRp _u = await __repository.GetBPlaySetAsync(new GetBPlaySetRt() { pCompNo = SearchPanelVM.UcCompanyVM.wCompNo, pYearMth = SearchPanelVM.UcDateVM.wYearMth });
 
                 if (_u.wRecordCount > 0) {
                     BPlaySetData = new DataList<GetBPlaySetResult>(_u.wLst.OrderBy(o => o.wCustType)
@@ -183,11 +184,12 @@ namespace RollsMary.BPlay.ViewModel {
 
         private void Insert_Data() {
 
-            BPlaySetData.Add(new GetBPlaySetResult() {
+            BPlaySetData.Insert(0, new GetBPlaySetResult() {
                 wCompNo = _spvm.UcCompanyVM.wCompNo,
+                wYearMth = _spvm.UcDateVM.wYearMth,
                 wPlayType = "ALL",
                 wCapitalType = "C",
-                wCustType = 'Y',
+                wCustType = 'N',
                 wForeignType = 'N',
                 wForeignCommRate = 0,
                 wUpdDt = DateTime.UtcNow.AddHours(8),

@@ -40,6 +40,15 @@
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Width" Value="160" />
         </Style>
+
+        <Style x:Key="PaymentMethodItemStyle" TargetType="{x:Type ComboBoxItem}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                    <Setter Property="IsEnabled" Value="False" />
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </local:BaseCore.Resources>
     <!--  禁用 Popup Window ScrollViewer Bar（不顯示）  -->
     <i:Interaction.Triggers>
@@ -109,21 +118,33 @@
                             IsEditable="True"
                             IsEnabled="{Binding IsPaymentMethod_DC}"
                             IsTextSearchEnabled="True"
+                            SelectedValuePath="Key" 
                             ItemsSource="{Binding PaymentMethodLst}"
                             SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
-                            SelectedValuePath="Key" />
-                        <TextBlock IsEnabled="{Binding IsReceiptShow}" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wReceiptNo}" />
-                        <TextBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding BookingFerryResult.wReceiptNo}" />
-                        <Button
-                            Margin="5,0,0,0"
-                            Command="{Binding OpenRelatedCashTransferCommand}"
-                            Content="{x:Static lang:Lang.global_btnRelatedCashTransfer}"
-                            Style="{StaticResource ButtonStyle_Default}"
-                            Visibility="{Binding IsVisPaymentMethod_DC}" />
+                            ItemContainerStyle="{StaticResource PaymentMethodItemStyle}"/>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding PaymentMethod, Converter={ValueToVisibility Operator=NotEqual}, ConverterParameter='PR'}">
+                            <TextBlock IsEnabled="{Binding IsReceiptShow}" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wReceiptNo}" />
+                            <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding BookingFerryResult.wReceiptNo}" />
+                            <Button
+                                Margin="5,0,0,0"
+                                Command="{Binding OpenRelatedCashTransferCommand}"
+                                Content="{x:Static lang:Lang.global_btnRelatedCashTransfer}"
+                                Style="{StaticResource ButtonStyle_Default}"
+                                Visibility="{Binding IsVisPaymentMethod_DC}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsProgramIDEnabled}" Visibility="{Binding PaymentMethod, Converter={ValueToVisibility Operator=Equal}, ConverterParameter='PR'}">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wProgramID}" />
+                            <editors:AutoCompleteTextBox
+                                Width="220"
+                                Height="26"
+                                Margin="5,0,0,0"
+                                CharacterCasing="Upper"
+                                DisplayMember="Title"
+                                Text="{Binding ProgramName, Mode=TwoWay}"
+                                ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                Provider="{Binding ProgramLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=Title}}"
+                                SelectedItem="{Binding SelectedProgram, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                        </StackPanel>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisPaymentMethod_GC}">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtGiftReason}" />
@@ -181,7 +202,7 @@
                             Text="{Binding RouteName, Mode=TwoWay}"
                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                             Provider="{Binding RouteLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
-                            SelectedItem="{Binding SelectedRoute, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+                            SelectedItem="{Binding SelectedRoute, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">

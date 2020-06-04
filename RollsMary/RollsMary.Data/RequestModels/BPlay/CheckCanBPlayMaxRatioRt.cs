@@ -38,5 +38,8 @@ namespace RollsMary.Data.RequestModels.BPlay {
 
         [DataMember]
         public decimal Ratio { get; set; }
+
+        [DataMember]
+        public string PeriodCodeIn { get; set; }
     }
 }

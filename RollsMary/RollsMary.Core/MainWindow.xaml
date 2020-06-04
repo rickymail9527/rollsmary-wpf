@@ -95,9 +95,6 @@
 
         <StackPanel x:Name="bgMain" DockPanel.Dock="Top">
             <DockPanel LastChildFill="False">
-                <StackPanel DockPanel.Dock="Left" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
-                    <uc:MenuView DataContext="{Binding MenuList}" />
-                </StackPanel>
                 <StackPanel
                     Margin="0,0,10,0"
                     DockPanel.Dock="Right"
@@ -156,6 +153,9 @@
                             <MouseBinding Command="{Binding ExitCommand}" MouseAction="LeftClick" />
                         </TextBlock.InputBindings>
                     </TextBlock>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Left" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
+                    <uc:MenuView DataContext="{Binding MenuList}" />
                 </StackPanel>
             </DockPanel>
         </StackPanel>
@@ -259,6 +259,54 @@
                             </Border>
                         </StackPanel>
                     </Button>-->
+                    <Button
+                        x:Name="btnCreditApplication"
+                        Width="Auto"
+                        MaxWidth="280"
+                        Margin="0,0,3,0"
+                        Background="{Binding CreditApplicationBtnBackgroundColor}"
+                        Command="{Binding CreditApplicationCommand}"
+                        Foreground="{Binding CreditApplicationBtnForegroundColor}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ConverterParameter=SUNERP_APPROVAL|NOTIFICATION, Converter={StaticResource RoleFunctionToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.UnCompletedApprovedCreditApplicationTitle}" />
+                            <Border
+                                x:Name="brdCreditApplicationCnt"
+                                Margin="3,0,0,0"
+                                Padding="3,0"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                CornerRadius="2">
+                                <TextBlock Text="{Binding CreditApplicationCnt}" />
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                    
+                    <Button
+                        x:Name="btnCashTransferRefund"
+                        Width="Auto"
+                        MaxWidth="280"
+                        Margin="0,0,3,0"
+                        Background="{Binding CashTransferRefundBtnBackgroundColor}"
+                        Command="{Binding CashTransferRefundCommand}"
+                        Foreground="{Binding CashTransferRefundBtnForegroundColor}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ConverterParameter=CASHTRANSFERREFUNDLST, Converter={StaticResource RoleFunctionToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.CashTransferRefundTitle}" />
+                            <Border
+                                x:Name="brdCashTransferRefundCnt"
+                                Margin="3,0,0,0"
+                                Padding="3,0"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                CornerRadius="2">
+                                <TextBlock Text="{Binding CashTransferRefundCnt}" />
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                    
                     <Button
                         x:Name="btnPitV2"
                         Width="Auto"
@@ -451,7 +499,7 @@
                         Style="{StaticResource ButtonStyle_CoreFooter}"
                         Visibility="{Binding ShowPokerTranCentre, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static lang:Lang.typePoker_Core}" />
+                            <TextBlock Text="{x:Static lang:Lang.txtPoker}" />
                             <Border
                                 x:Name="brdPokerTranCentreCnt"
                                 Margin="3,0,0,0"
@@ -568,28 +616,83 @@
                 </Style>
             </StackPanel.Style>
             <ucBase:UcAgentView DataContext="{Binding UcAgentCdVMCardReader}" />
-            <Button
-                Margin="2,0,0,0"
-                Command="{Binding AddNewIOUCommand}"
-                Content="{x:Static lang:Lang.global_fnNewMarker}"
-                Style="{StaticResource ButtonStyle_Default}"
-                Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=MARKERDTL}" />
-            <Button
-                Margin="2,0,0,0"
-                Command="{Binding Call_FinancialCentreCommand}"
-                Content="{x:Static lang:Lang.global_fnWithdrawChipBook}"
-                Style="{StaticResource ButtonStyle_Default}"
-                Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=FINANCIAL_CENTRE}" />
-            <Button
-                Margin="2,0,0,0"
-                Command="{Binding RedirectCounterRolling}"
-                Content="{x:Static lang:Lang.global_txtRollTran}"
-                Style="{StaticResource ButtonStyle_Default}" />
+            <StackPanel Orientation="Horizontal" Visibility="{Binding ShowCardReaderBtn, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Button
+                    Margin="2,0,0,0"
+                    Command="{Binding AddNewIOUCommand}"
+                    Content="{x:Static lang:Lang.global_fnNewMarker}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=MARKERDTL}" />
+                <Button
+                    Margin="2,0,0,0"
+                    Command="{Binding Call_FinancialCentreCommand}"
+                    Content="{x:Static lang:Lang.global_fnWithdrawChipBook}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=FINANCIAL_CENTRE}" />
+                <Button
+                    Margin="2,0,0,0"
+                    Command="{Binding RedirectCounterRolling}"
+                    Content="{x:Static lang:Lang.global_txtRollTran}"
+                    Style="{StaticResource ButtonStyle_Default}" />
+            </StackPanel>
+            <!--  QR CODE  -->
+            <StackPanel Orientation="Horizontal" Visibility="{Binding ShowQRCodeBtn, Converter={StaticResource BoolToVisibilityConverter}}">
+                <StackPanel Visibility="{Binding ShowQRCodeBtnValue, Converter={StaticResource ParamMatchToVisibilityConverter}, ConverterParameter='1'}">
+                    <Button
+                        Margin="2,0,0,0"
+                        Command="{Binding QR_AddNewIOUCommand}"
+                        Content="{x:Static lang:Lang.global_fnNewMarker}"
+                        Style="{StaticResource ButtonStyle_Default}"
+                        Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=MARKERDTL}" />
+                </StackPanel>
+
+
+                <StackPanel Visibility="{Binding ShowQRCodeBtnValue, Converter={StaticResource ParamMatchToVisibilityConverter}, ConverterParameter='2'}">
+                    <Button
+                        Margin="2,0,0,0"
+                        Command="{Binding QR_Call_FinancialCentreCommand}"
+                        Content="{x:Static lang:Lang.txtDeposit}"
+                        Style="{StaticResource ButtonStyle_Default}"
+                        Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=FINANCIAL_CENTRE}" />
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding ShowQRCodeBtnValue, Converter={StaticResource ParamMatchToVisibilityConverter}, ConverterParameter='3'}">
+                    <Button
+                        Margin="2,0,0,0"
+                        Command="{Binding QR_Call_FinancialCentreCommand}"
+                        Content="{x:Static lang:Lang.txtWithdrawal}"
+                        Style="{StaticResource ButtonStyle_Default}"
+                        Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=FINANCIAL_CENTRE}" />
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding ShowQRCodeBtnValue, Converter={StaticResource ParamMatchToVisibilityConverter}, ConverterParameter='4'}">
+                    <Button
+                        Margin="2,0,0,0"
+                        Command="{Binding QR_Call_RollingCentreCommand}"
+                        Content="{x:Static lang:Lang.txtSMSSCMv3BuyChip}"
+                        Style="{StaticResource ButtonStyle_Default}" />
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding ShowQRCodeBtnValue, Converter={StaticResource ParamMatchToVisibilityConverter}, ConverterParameter='5'}" />
+
+                <StackPanel Visibility="{Binding ShowQRCodeBtnValue, Converter={StaticResource ParamMatchToVisibilityConverter}, ConverterParameter='6'}">
+                    <Button
+                        Margin="2,0,0,0"
+                        Command="{Binding QR_Call_SettlementCommand}"
+                        Content="{x:Static lang:Lang.global_txtShowAgentSummaryCommPay}"
+                        Style="{StaticResource ButtonStyle_Default}" />
+                </StackPanel>
+
+            </StackPanel>
             <Button
                 Margin="2,0,0,0"
                 Command="{Binding ClearAgentFromCardReader}"
                 Content="{x:Static lang:Lang.btnClose}"
                 Style="{StaticResource ButtonStyle_Default}" />
+
+            <StackPanel Orientation="Horizontal" Visibility="{Binding ShowQRCodeBtn, Converter={StaticResource BoolToVisibilityConverter}}">
+                <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding QRCodeRemark}" />
+            </StackPanel>
         </StackPanel>
         <!--<StackPanel Height="auto">-->
         <ScrollViewer

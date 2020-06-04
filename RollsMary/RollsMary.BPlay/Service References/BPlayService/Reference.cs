@@ -25,6 +25,9 @@ namespace RollsMary.BPlay.BPlayService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int pCompNoField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pYearMthField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -44,6 +47,19 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((this.pCompNoField.Equals(value) != true)) {
                     this.pCompNoField = value;
                     this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pYearMth {
+            get {
+                return this.pYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pYearMthField, value) != true)) {
+                    this.pYearMthField = value;
+                    this.RaisePropertyChanged("pYearMth");
                 }
             }
         }
@@ -2835,6 +2851,9 @@ namespace RollsMary.BPlay.BPlayService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wUpdDtField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wYearMthField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -3118,6 +3137,19 @@ namespace RollsMary.BPlay.BPlayService {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wYearMth {
+            get {
+                return this.wYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wYearMthField, value) != true)) {
+                    this.wYearMthField = value;
+                    this.RaisePropertyChanged("wYearMth");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -3240,6 +3272,9 @@ namespace RollsMary.BPlay.BPlayService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pIsSecretPlayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pPeriodCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pPlayTypeField;
@@ -3367,6 +3402,19 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((this.pIsSecretPlayField.Equals(value) != true)) {
                     this.pIsSecretPlayField = value;
                     this.RaisePropertyChanged("pIsSecretPlay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pPeriodCodeIn {
+            get {
+                return this.pPeriodCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pPeriodCodeInField, value) != true)) {
+                    this.pPeriodCodeInField = value;
+                    this.RaisePropertyChanged("pPeriodCodeIn");
                 }
             }
         }
@@ -4288,6 +4336,9 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long PitTranRequestRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4711,6 +4762,19 @@ namespace RollsMary.BPlay.BPlayService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long PitTranRequestRID {
+            get {
+                return this.PitTranRequestRIDField;
+            }
+            set {
+                if ((this.PitTranRequestRIDField.Equals(value) != true)) {
+                    this.PitTranRequestRIDField = value;
+                    this.RaisePropertyChanged("PitTranRequestRID");
+                }
             }
         }
         
@@ -7592,6 +7656,9 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Nullable<char> CustTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PeriodCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PlayTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7694,6 +7761,19 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((this.CustTypeField.Equals(value) != true)) {
                     this.CustTypeField = value;
                     this.RaisePropertyChanged("CustType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PeriodCodeIn {
+            get {
+                return this.PeriodCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PeriodCodeInField, value) != true)) {
+                    this.PeriodCodeInField = value;
+                    this.RaisePropertyChanged("PeriodCodeIn");
                 }
             }
         }

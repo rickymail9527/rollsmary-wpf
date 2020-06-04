@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -306,7 +307,7 @@ namespace CRM.Booking.ViewModel {
                         () => _bookingStatusLst = Helper.Utils.GetLookupList("TOUR_GUIDE_STATUS", false),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _travelAgencyLst = this.LoadTravelAgency());
+                        () => _travelAgencyLst = TravelAgencyList.GetTourGuideTravelAgencyLst());
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
@@ -334,10 +335,6 @@ namespace CRM.Booking.ViewModel {
             _list.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
             return _list;
-        }
-
-        private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(true);
         }
 
         private async Task LoadData() {

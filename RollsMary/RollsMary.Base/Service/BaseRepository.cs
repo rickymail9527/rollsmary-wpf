@@ -2268,6 +2268,19 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+
+        public async Task<GetDocumentByGuidRp> GetDocumentByGuidSUNERPAsync(GetDocumentByGuidRt pRt) {
+            GetDocumentByGuidRp _rtn = new GetDocumentByGuidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetDocumentByGuidSUNERPAsync(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetMDAgentList_MDD_V2Rp> GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt) {
             GetMDAgentList_MDD_V2Rp _rp = new GetMDAgentList_MDD_V2Rp();
             using (var _client = CreateClient()) {
@@ -2487,6 +2500,18 @@ namespace RollsMary.Base.Service {
                     _rtn = await _client.CallModifyBenefitsAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCapitalTran_FreezeSourceRp> GetCapitalTran_FreezeSourceAsync(GetCapitalTran_FreezeSourceRt pRt) {
+            GetCapitalTran_FreezeSourceRp _rtn = new GetCapitalTran_FreezeSourceRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCapitalTran_FreezeSourceAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
                 }
             }
             return _rtn;

@@ -1,0 +1,42 @@
+CREATE TABLE [dbo].[BlackListTranLog]
+(
+[RowID] [bigint] NOT NULL,
+[CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
+[CompNo] [int] NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CompNo] DEFAULT ((0)),
+[CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CageCodeIn] DEFAULT (''),
+[AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_AgentCodeIn] DEFAULT (''),
+[LogType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_LogType] DEFAULT (''),
+[CustFromDB] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CustFromDB] DEFAULT (''),
+[CustomerRID] [bigint] NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CustomerRID] DEFAULT ((0)),
+[BlackListRID] [bigint] NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CustBlackListRID] DEFAULT ((0)),
+[BlackListType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_BlackListType] DEFAULT (''),
+[LogTransferType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_LogTranType] DEFAULT (''),
+[LogFinancialTranType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_LogFinancialTranType] DEFAULT (''),
+[LogActionType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_LogActionType] DEFAULT (''),
+[LogTranType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_LogTranType_1] DEFAULT (''),
+[UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_UUID] DEFAULT (''),
+[TranNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_TranNo] DEFAULT (''),
+[LogCondition] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_LogCondition] DEFAULT (''),
+[AgentCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CustCName1_1] DEFAULT (''),
+[AgentEName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CustEName1_1] DEFAULT (''),
+[AgentIDType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CustIDType1_1] DEFAULT (''),
+[AgentIDNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CustIDNo1_1] DEFAULT (''),
+[AgentBirthDate] [date] NULL,
+[CustCName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CustCName] DEFAULT (''),
+[CustEName] [nvarchar] (40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CustEName] DEFAULT (''),
+[CustIDType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_IDType] DEFAULT (''),
+[CustIDNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_IDNo] DEFAULT (''),
+[CustBirthDate] [date] NULL,
+[BlackListName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CustCName1] DEFAULT (''),
+[BlackListTransliterate] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CustEName1] DEFAULT (''),
+[BlackListNationality] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_BlackListTranLog_BlackListNationality] DEFAULT (''),
+[BlackListIDTypeName] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CustIDType1] DEFAULT (''),
+[BlackListIDNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CustBlackListTranLog_CustIDNo1] DEFAULT (''),
+[BlackListBirthDate] [date] NULL,
+[AuthBy] [bigint] NOT NULL CONSTRAINT [DF_CustBlackListTranLog_AuthBy] DEFAULT ((0)),
+[UpdBy] [bigint] NOT NULL CONSTRAINT [DF_CustBlackListTranLog_UpdBy] DEFAULT ((0)),
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_CustBlackListTranLog_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+)
+GO
+ALTER TABLE [dbo].[BlackListTranLog] ADD CONSTRAINT [PK_CustBlackListTranLog] PRIMARY KEY CLUSTERED  ([RowID])
+GO

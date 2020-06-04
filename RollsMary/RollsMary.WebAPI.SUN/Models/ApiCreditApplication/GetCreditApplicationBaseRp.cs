@@ -3,27 +3,22 @@ using Newtonsoft.Json.Converters;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication
-{
-    public abstract class GetCreditApplicationBaseRp
-    {
+namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication {
+    public abstract class GetCreditApplicationBaseRp {
         public long RowID { get; set; }
         public long? CreditTranRID { get; set; }
         public string RefNo { get; set; }
+        public string ApplicationGrp { get; set; }
         public long CreatedBy { get; set; }
         public string CreatedByName { get; set; }
 
         private CreditApplicationStatus _recStatus;
         [JsonProperty("recStatus")]
         [JsonConverter(typeof(StringEnumConverter))]
-        public CreditApplicationStatus RecStatusName
-        {
-            get
-            {
+        public CreditApplicationStatus RecStatusName {
+            get {
                 if (_recStatus == CreditApplicationStatus.UNKNOWN)
                     _recStatus = (CreditApplicationStatus)RecStatus;
                 return _recStatus;
@@ -34,10 +29,8 @@ namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication
 
         private string _creditTypeName;
         [JsonProperty("creditTypeName")]
-        public string CreditTypeName
-        {
-            get
-            {
+        public string CreditTypeName {
+            get {
                 if (_creditTypeName == null)
                     _creditTypeName = CreditTypeLst.Options.Where(opt => opt.Key.Equals(CreditType)).Select(opt => opt.Title).FirstOrDefault();
                 return _creditTypeName;
@@ -61,5 +54,11 @@ namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication
         public string CurrCode { get; set; }
         [JsonProperty("appliedAmt")]
         public decimal AppliedAmt { get; set; }
+        [JsonProperty("appliedBy")]
+        public long? AppliedBy { get; set; }
+        [JsonProperty("appliedByName")]
+        public string AppliedByName { get; set; }
+        [JsonProperty("appliedDt")]
+        public DateTime? AppliedDt { get; set; }
     }
 }

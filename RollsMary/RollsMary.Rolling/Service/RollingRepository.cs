@@ -960,6 +960,18 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public GetBPlayTranDtlRp GetBPlayTranDtl(GetBPlayTranDtlRt pRt) {
+            GetBPlayTranDtlRp _rtn = new GetBPlayTranDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetBPlayTranDtl(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetCounterBalV3_RollingAmtRp> GetCounterBalV3_RollingAmt(GetCounterBalV3_RollingAmtRt pRt) {
             GetCounterBalV3_RollingAmtRp _rtn = new GetCounterBalV3_RollingAmtRp();
             using (var _client = CreateClient()) {
@@ -1264,6 +1276,19 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public async Task<GetPitRequestTransferAllTranRp> GetPitRequestTransferAllTran(GetPitRequestTransferAllTranRt pRt) {
+            GetPitRequestTransferAllTranRp _rtn = new GetPitRequestTransferAllTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetPitRequestTransferAllTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<string> SetPitRequestCageAction(SetPitRequestCageActionRt pRt) {
             string _rtn = string.Empty;
             using (var _client = CreateClient()) {
@@ -1457,6 +1482,19 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public async Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rtn = new GetBlackListInfoByMatchKeyV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBlackListInfoByMatchKeyV2Async(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
         public SetRollingCentreResumeRp SetRollingCentreResume(SetRollingCentreResumeRt pRt) {
             SetRollingCentreResumeRp _rtn = new SetRollingCentreResumeRp();
             using (var _client = CreateClient()) {
@@ -1547,6 +1585,18 @@ namespace RollsMary.Rolling.Service {
                 }
             }
             return _rtn;
+        }
+
+        public async Task<GetProgramCentreAgentRp> GetProgramCentreAgentAsync(GetProgramCentreAgentRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bDelayTime = Params.DelayTimeLong;
+                    return await _client.GetProgramCentreAgentAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
         }
         #endregion
     }

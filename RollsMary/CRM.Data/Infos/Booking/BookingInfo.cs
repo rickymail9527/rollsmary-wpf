@@ -76,6 +76,10 @@ namespace CRM.Data.Infos.Booking {
             return this.DB_Invoke(crmConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
         }
 
+        private int CRM_Get(Func<BookingDataContext, int> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
+            return this.DB_Invoke(crmConnectionString, _dc => pMethod.Invoke(_dc), pRt, ref pMsg, pCallerMemberName);
+        }
+
         private List<TResult> CRMDoc_Set<TResult>(Func<BookingDataContext, ISingleResult<TResult>> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
             return this.DB_Invoke(crmdocConnectionString, _dc => pMethod.Invoke(_dc)?.ToList(), pRt, ref pMsg, pCallerMemberName);
         }
@@ -278,6 +282,18 @@ namespace CRM.Data.Infos.Booking {
                 pRt.pRowId,
                 pRt.pLangCd
             ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetProgramAgentLstResult> GetProgramAgentLst(GetProgramAgentLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetProgramAgentLst(), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetProgramLstResult> GetProgramLst(GetProgramLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetProgramLst(pRt.pAgentCodeIn), pRt, ref pMsg);
 
             return _lst;
         }
@@ -2377,12 +2393,6 @@ namespace CRM.Data.Infos.Booking {
 
             return _lst;
         }
-
-        public List<GetPersonList_BookingResult> GetPersonList(ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetPersonList_Booking(), null, ref pMsg);
-
-            return _lst;
-        }
         #endregion
 
         #region 酒店
@@ -2499,7 +2509,6 @@ namespace CRM.Data.Infos.Booking {
 
             XElement pXMLBooking = this.CastToXML(pRt.pBookingResult, "DataSet", "SetBookingResult");
             XElement pXMLBookingRoom = this.CastToXML(pRt.pRoomBookingResult, "DataSet", "Record");
-            //XElement pXMLAdditionalExpense = this.CastToXML(pRt.pAdditionalExpenses, "DataSet", "AdditionalExpensesResult");
             XElement pXMLPassenger = this.CastToXML(pRt.pPassengerLst, "DataSet", "SetPassengerDetailsResult");
             XElement pXMLPassengerTravelDoc = this.CastToXML(pRt.pPassengerTravelDocLst, "DataSet", "SetPassengerTravelDocResult");
             XElement pXMLHotelCheckIn = this.CastToXML(pRt.pHotelDailyCheckInLst, "DataSet", "GetHotelDailyCheckInRecordByRoombookingIdResult");
@@ -2948,17 +2957,6 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetPassengerDuplicateValuesResult> GetPassengerDuplicateValues(GetPassengerDuplicateValuesRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetPassengerDuplicateValues(
-                pRt.pPassengerRid,
-                pRt.pBookingType,
-                pRt.pColumnName,
-                pRt.pValue
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
         public List<GetPassengerDetailsByAirTicketNoResult> GetPassengerDetailsByAirTicketNo(GetPassengerDetailsByAirTicketNoRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetPassengerDetailsByAirTicketNo(
                 pRt.pStatus,
@@ -3144,19 +3142,6 @@ namespace CRM.Data.Infos.Booking {
         #endregion
 
         #region 部門酒店訂房管理
-        // 酒店 RoomRequestSummary Filter Lst Result
-        public List<GetDeptRoomRequestHotelLstResult> GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomRequestHotelLst(
-                pRt.pDeptCd,
-                pRt.pRegionCd,
-                pRt.pHotelType,
-                pRt.pDate,
-                pRt.pLangCd
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
         public List<GetDeptRoomRequestSummaryLstResult> GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt, ref string pMsg) {
             var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
             var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomRequestSummaryLst(
@@ -3169,13 +3154,54 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
+        public List<GetDeptReqRoomSummaryResult> GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt, ref string pMsg) {
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptReqRoomSummary(
+                XElement.Parse(pRt.pFilterXML)
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptRoomCalendarSummaryResult> GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt, ref string pMsg) {
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomCalendarSummary(
+                 XElement.Parse(pRt.pFilterXML),
+                 pRt.pLangCd
+             ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptRoomWeekCalendarSummaryResult> GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt, ref string pMsg) {
+            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
+            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomWeekCalendarSummary(
+                XElement.Parse(pRt.pFilterXML),
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptRoomRequestHotelLstResult> GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomRequestHotelLst(
+                pRt.pDeptCd,
+                pRt.pRegionCd,
+                pRt.pHotelType,
+                pRt.pDate,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
         public List<SetDeptRequsetRoomResult> SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt, ref int? pErrCode, ref string pMsg) {
             int? _errCode = 0;
             var _msg = string.Empty;
 
             XElement _xml = null;
-            if (pRt.pSetDeptReqRoomModel?.Count > 0)
-                _xml = XElement.Parse(Transform.ToXML(pRt.pSetDeptReqRoomModel).InnerXml);
+            if (pRt.pDeptReqRoom != null)
+                _xml = XElement.Parse(Transform.ToXML(new List<SetDeptRequsetRoomResult> { pRt.pDeptReqRoom }).InnerXml);
 
             var _lst = this.CRM_Set(_dc => _dc.SetDeptRequsetRoom(
                 _xml,
@@ -3234,41 +3260,6 @@ namespace CRM.Data.Infos.Booking {
         public List<GetDeptResponseRoomLstResult> GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetDeptResponseRoomLst(
                 pRt.pDeptReqRoomRid
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetDeptReqRoomSummaryResult> GetDeptReqRoomSummary(GetDeptReqRoomSummaryRt pRt, ref string pMsg) {
-            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
-            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptReqRoomSummary(
-                XElement.Parse(pRt.pFilterXML)
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetDeptRoomCalendarSummaryResult> GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt, ref string pMsg) {
-            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
-            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomCalendarSummary(
-                 XElement.Parse(pRt.pFilterXML),
-                 pRt.pLangCd
-             ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetDeptRoomEventLstResult> GetDeptRoomEventLst(GetDeptRoomEventLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomEventLst(), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetDeptRoomWeekCalendarSummaryResult> GetDeptRoomWeekCalendarSummary(GetDeptRoomWeekCalendarSummaryRt pRt, ref string pMsg) {
-            var _token = new TokenModel { Time = pRt.pTime.TryParse(default(DateTime)), Value = pRt.pFilterXML };
-            var _lst = this.Redis_Get(_token, 30, _dc => _dc.GetDeptRoomWeekCalendarSummary(
-                XElement.Parse(pRt.pFilterXML),
-                pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;
@@ -3372,13 +3363,15 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public GetDeptRoomOptionsResult GetDeptRoomOptions(GetDeptRoomOptionsRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomOptionLst(pRt.pLangCd), pRt, ref pMsg);
+            var pResult = default(XElement);
+
+            this.CRM_Get(_dc => _dc.GetDeptRoomOptionLst(pRt.pLangCd, ref pResult), pRt, ref pMsg);
 
             var _result = default(GetDeptRoomOptionsResult);
 
-            if (_lst?.Count > 0) {
+            if (pResult != null) {
                 var _serializer = new XmlSerializer(typeof(GetDeptRoomOptionsResult));
-                _result = ((GetDeptRoomOptionsResult)_serializer.Deserialize(new StringReader(_lst[0].wValue.ToString())));
+                _result = ((GetDeptRoomOptionsResult)_serializer.Deserialize(new StringReader(pResult.ToString())));
             }
 
             return _result;
@@ -3406,6 +3399,46 @@ namespace CRM.Data.Infos.Booking {
 
             pErrCode = _errCode;
             pMsg = _msg;
+
+            return _lst;
+        }
+
+        public List<GetDeptReqRoomFollowSummaryResult> GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomFollowSummary(
+                pRt.pUserRID,
+                pRt.pDeptCd,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<SetDeptRoomFollowQueryResult> SetDeptRoomFollowQuery(SetDeptRoomFollowQueryRt pRt, ref int? pErrCode, ref string pMsg) {
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetDeptRoomFollowQuery(
+                pRt.pUserRID,
+                pRt.pUpdBy,
+                pRt.pFollowUser?.Length > 0 ? string.Join(",", pRt.pFollowUser) : string.Empty,
+                pRt.bMainCompNo,
+                'Y',
+                0,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref pMsg);
+
+            pErrCode = _errCode;
+            pMsg = _msg;
+
+            return _lst;
+        }
+
+        public List<GetDeptRoomFollowQueryResult> GetDeptRoomFollowQuery(GetDeptRoomFollowQueryRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetDeptRoomFollowQuery(
+                pRt.pUserRID,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
 
             return _lst;
         }
@@ -3736,14 +3769,100 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetDeptReqRoomFollowSummaryResult> GetDeptReqRoomFollowSummary(GetDeptReqRoomFollowSummaryRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetDeptReqRoomFollowSummary(
-                pRt.pDeptCd,
-                pRt.pLangCd
+        //退存卡
+        #region Cash Transfer Refund
+        public List<GetCashTransferRefundLstResult> GetCashTransferRefundLst(GetCashTransferRefundLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetCashTransferRefundLst(
+                pRt.pRefNo,
+                pRt.pInAgentCodeIn,
+                pRt.pOutAgentCodeIn,
+                pRt.pCrtFmDate,
+                pRt.pCrtToDate,
+                pRt.pCashTransferRefNo,
+                pRt.pTransferFmDate,
+                pRt.pTransferToDate,
+                pRt.pStatus,
+                pRt.bPageNum,
+                pRt.bPageSize
             ), pRt, ref pMsg);
 
             return _lst;
         }
+
+        public List<GetCashTransferRefund_RefNoResult> GetCashTransferRefund_RefNo(GetCashTransferRefund_RefNoRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetCashTransferRefund_RefNo(
+                pRt.pRefNo
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<SetCashTransferRefundResult> SetCashTransferRefund(SetCashTransferRefundRt pRt, ref int? pErrCode, ref string pMsg) {
+            XElement _xml = null;
+            if (pRt.pLst?.Count > 0)
+                _xml = XElement.Parse(Transform.ToXML(pRt.pLst).InnerXml);
+
+            long? _cashTransferRid = 0;
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetCashTransferRefund(
+                _xml,
+                pRt.bMainCompNo,
+                'Y',
+                pRt.bNonceToken,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref _msg);
+
+            pMsg = _msg;
+            return _lst;
+        }
+
+        public List<SetCashTransferRefundExchangeResult> SetCashTransferRefundExchange(SetCashTransferRefundExchangeRt pRt, ref int? pErrCode, ref string pMsg) {
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetCashTransferRefundExchange(
+               pRt.pRowID,
+               pRt.bMainCompNo,
+               pRt.bMainCageCodeIn,
+               pRt.pCompNo,
+               pRt.bCageCodeIn,
+               'Y',
+               pRt.bNonceToken,
+               pRt.pUpdBy,
+               ref _errCode,
+                ref _msg
+                ), pRt, ref _msg);
+
+            pMsg = _msg;
+            return _lst;
+        }
+
+        public List<SetProcessCashTransferRefundResult> SetProcessCashTransferRefund(SetProcessCashTransferRefundRt pRt, ref int? pErrCode, ref string pMsg) {
+            XElement _xml = null;
+            if (pRt.pLst?.Count > 0)
+                _xml = XElement.Parse(Transform.ToXML(pRt.pLst).InnerXml);
+
+            long? _cashTransferRid = 0;
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.CRM_Set(_dc => _dc.SetProcessCashTransferRefund(
+                _xml,
+                pRt.bMainCompNo,
+                'Y',
+                pRt.bNonceToken,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref _msg);
+
+            pMsg = _msg;
+            return _lst;
+        }
+        #endregion
+
 
         #region Private XML Method
         private XElement CastToXML<T>(T pResult, string pRootName, string pNodeName) where T : class {

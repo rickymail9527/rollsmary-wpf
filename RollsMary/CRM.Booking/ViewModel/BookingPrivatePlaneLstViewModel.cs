@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -340,17 +341,17 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadSupplier() {
             // 供應商（旅行社）
-            var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(false);
+            var _supplierLst = TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst();
             // 供應商（酒店）
-            var _hRp = CRM.Share.Global.OptionLst.HotelLst.Get('A');
-            _supplierLst.AddRange(_hRp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            var _hRp = HotelLst.Get(' ');
+            _supplierLst.AddRange(_hRp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
             return _supplierLst;
         }
 
         private ObservableCollection<Option> LoadAirport() {
             var _airportLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            _airportLst.AddRange(CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(false));
+            _airportLst.AddRange(CRM.Share.Global.OptionLst.AirportList.GetAirportLst(false));
 
             return _airportLst;
         }
