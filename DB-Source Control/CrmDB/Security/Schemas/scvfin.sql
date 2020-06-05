@@ -1,0 +1,3 @@
+CREATE SCHEMA [scvfin]
+AUTHORIZATION [dbo]
+GO

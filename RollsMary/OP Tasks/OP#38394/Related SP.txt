@@ -1,0 +1,12 @@
+﻿   [spq].[GetRptMarker]
+   [spq].[GetRptMarkerTran]
+   [spq].[GetRptMarkerList]
+   [spq].[GetRptMarkerListTran]
+   [spq].[GetRptMarkerReturnTypeLst]
+
+   [spq].[GetRptSpecialMarker]
+   [spq].[GetRptSpecialMarkerTran]
+   [spq].[GetRptSpecialMarkerLst]
+
+   [spq].[GetRptChipTranSum]
+   [spq].[GetRptChipTranDtl]

@@ -1,0 +1,314 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Store.View.ChipTranCurrExchangeView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{Binding TitleName}" />
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Top">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150" />
+                        <ColumnDefinition Width="630" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.txtAgentCode}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <uc:UcAgentView VerticalAlignment="Center" DataContext="{Binding UcAgentVM}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wDate}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel Width="120" HorizontalAlignment="Left">
+                                <DatePicker
+                                    IsEnabled="False"
+                                    SelectedDate="{Binding wDate, Mode=TwoWay}"
+                                    Style="{StaticResource DatePickerStyle}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wComp}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <uc:UcCompanyView HorizontalAlignment="Left" DataContext="{Binding UcCompanyVM}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtCustCName}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <uc:UcCustomerView HorizontalAlignment="Left" DataContext="{Binding UcCustomerVM}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="0"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wToCurrCode}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="1"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <uc:UcAmountView HorizontalAlignment="Left" DataContext="{Binding ToUcAmountVM}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="0"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRemark}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="1"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <TextBox
+                                Margin="0,2"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding wToRemark}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="0"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wInternalRemark}" />
+                                <CheckBox Content="{x:Static lang:Lang.txtNotInclude}" IsChecked="{Binding NotIncludeToSysRemark}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="1"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <TextBox
+                                Margin="0,2"
+                                Style="{StaticResource TextAreaStyle_InternalRemark}"
+                                Text="{Binding wToSysRemark}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="0"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Foreground="Red"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.global_txtExchangeCurrCode}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="1"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{Binding wExchangeFmToStr}" />
+                                <TextBox
+                                    Margin="10,2"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding wExchangeFmToRate}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="8"
+                        Grid.Column="0"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wFromCurrCode}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="8"
+                        Grid.Column="1"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <uc:UcAmountView HorizontalAlignment="Left" DataContext="{Binding FmUcAmountVM}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="9"
+                        Grid.Column="0"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRemark}" />
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="9"
+                        Grid.Column="1"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <TextBox
+                                Margin="0,2"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding wFmRemark}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="0"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wInternalRemark}" />
+                                <CheckBox Content="{x:Static lang:Lang.txtNotInclude}" IsChecked="{Binding NotIncludeFmSysRemark}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="1"
+                        Height="Auto"
+                        Style="{StaticResource BorderStyle_LeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <TextBox
+                                Margin="0,2"
+                                Style="{StaticResource TextAreaStyle_InternalRemark}"
+                                Text="{Binding wFmSysRemark}" />
+                        </Border>
+                    </Border>
+
+                </Grid>
+            </StackPanel>
+
+        </StackPanel>
+
+    </DockPanel>
+</local:BaseCore>

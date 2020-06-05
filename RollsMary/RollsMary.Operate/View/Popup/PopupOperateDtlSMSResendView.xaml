@@ -1,0 +1,106 @@
+﻿<local:BaseCore x:Class="RollsMary.Operate.View.Popup.PopupOperateDtlSMSResendView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"     
+        xmlns:ignore="http://www.galasoft.ch/ignore"
+        mc:Ignorable="d ignore"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <DockPanel DockPanel.Dock="Top"  b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                      b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+            <StackPanel  Orientation="Vertical" Margin="5">
+                <StackPanel>
+                    <Border Style="{StaticResource BorderStyle_Header}" />
+                </StackPanel>
+                <StackPanel Orientation="Vertical">
+                    <!--單號-->
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" >
+                            <Border Style="{StaticResource BorderStyle_Label}" Width="90">
+                                <TextBlock Text="{x:Static lang:Lang.wRefNo}" Style="{StaticResource TextStyle_Data}"/>
+                            </Border>
+                        </Border>
+                        <Border Style="{StaticResource BorderStyle_LeftTop}">
+                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <TextBox Text="{Binding TxtRefNo,Mode=TwoWay}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="False"/>
+                            </Border>
+                        </Border>
+                    </StackPanel>
+                    <!--場次-->
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" >
+                            <Border Style="{StaticResource BorderStyle_Label}" Width="90">
+                                <TextBlock Text="{x:Static lang:Lang.txtGame}" Style="{StaticResource TextStyle_Data}"/>
+                            </Border>
+                        </Border>
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" >
+                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <TextBox Text="{Binding TxtSeqNo,Mode=TwoWay}" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="False" />
+                            </Border>
+                        </Border>
+                    </StackPanel>
+                    <!--局號-->
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}">
+                            <Border Style="{StaticResource BorderStyle_Label}" Width="90">
+                                <TextBlock Text="{x:Static lang:Lang.txtGameSeq}" Style="{StaticResource TextStyle_Data}"/>
+                            </Border>
+                        </Border>
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" >
+                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <b:TextBoxEx Text="{Binding OperateTranDtl.wSectionNo,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"/>
+                            </Border>
+                        </Border>
+                    </StackPanel>
+                    <!--SMS類型-->
+                    <StackPanel Orientation="Horizontal" >
+                        <Border Style="{StaticResource BorderStyle_LeftTop}"  Height="50">
+                            <Border Style="{StaticResource BorderStyle_Label}" Width="90">
+                                <TextBlock Text="{x:Static lang:Lang.txtSMSType}" Style="{StaticResource TextStyle_Data}" />
+                            </Border>
+                        </Border>
+                        <Border Style="{StaticResource BorderStyle_LeftTop}"  Height="50">
+                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <b:ListBoxEx ItemsSource="{Binding SmsTypeList}" IsEnabled="{Binding wIsEnabled}" DisplayMemberPath="Title" 
+                                    SelectedValue="{Binding SelectedItem}" Visibility="{Binding VisSingleSelect}" Width="410" VerticalAlignment="Bottom"/>
+
+                                <!--<b:ListBoxEx  MinWidth="500" Height="auto" HorizontalAlignment="Left" ItemsSource="{Binding SmsTypeList}"   ScrollViewer.HorizontalScrollBarVisibility="Auto"   BorderBrush="#FFFFFF"  Foreground="#FFFFFF"
+		                                 BorderThickness="1" VerticalAlignment="Bottom">
+                                <b:ListBoxEx.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="3" Orientation="Horizontal" >
+                                            <StackPanel Orientation="Horizontal">
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                    <RadioButton Content="{Binding Title}" GroupName="DateSelect" IsChecked="{Binding Key , Converter={StaticResource CheckBoxValConverter}}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </b:ListBoxEx.ItemTemplate>
+                            </b:ListBoxEx>-->
+
+                            </Border>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Left"  Orientation="Horizontal" Margin="200,10,0,20" >
+                    <Button x:Name="btnConfirm" Command="{Binding OpSMSCommand}"  
+                            Content="{x:Static lang:Lang.btnConfirm}" IsEnabled="{Binding IsEnabledConfirm}" Visibility="Collapsed" MinWidth="100" Margin="0,0,5,0" />
+                    <Button x:Name="btnSMSPreview" Command="{Binding OpSMSPreviewCommand}" 
+                        Content="{x:Static lang:Lang.global_btnPreview}" IsEnabled="{Binding IsEnabledOpSMSPreview}" MinWidth="100" Margin="0,0,5,0" />
+
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
+    </DockPanel>
+</local:BaseCore>
