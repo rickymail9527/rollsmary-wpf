@@ -3530,7 +3530,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             AgentRollingDtl userdata = new AgentRollingDtl() {
                                 agentCodeIn = AgentRollingdtl.wAgentCodeIn,
                                 agentCode = AgentRollingdtl.wAgentCode,
-                                totalRolling = AgentRollingdtl.RollingHKD,
+                                totalRolling = Convert.ToInt64(Math.Floor(AgentRollingdtl.RollingHKD ?? 0)),
                                 currCode = AgentRollingdtl.currCode,
                                 startGamingDate = AgentRollingdtl.StartGamingDate?.ToString("yyyy/MM/dd"),
                                 endGamingDate = AgentRollingdtl.EndGamingDate?.ToString("yyyy/MM/dd")
@@ -3543,7 +3543,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                     ranking = topAgentRollingdtl.Rating,
                                     agentCodeIn = topAgentRollingdtl.wAgentCodeIn,
                                     agentCode = topAgentRollingdtl.wAgentCode,
-                                    totalRolling = topAgentRollingdtl.RollingHKD,
+                                    totalRolling = Convert.ToInt64(Math.Floor(topAgentRollingdtl.RollingHKD ?? 0)),
                                     currCode = topAgentRollingdtl.currCode,
                                     startGamingDate = topAgentRollingdtl.StartGamingDate?.ToString("yyyy/MM/dd"),
                                     endGamingDate = topAgentRollingdtl.EndGamingDate?.ToString("yyyy/MM/dd")
