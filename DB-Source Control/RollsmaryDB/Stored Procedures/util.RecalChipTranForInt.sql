@@ -384,35 +384,39 @@ BEGIN
 				  ectfi.wCurDateTime >= @sFromDateTime
 			GROUP BY ectfi.wGuid
 
-			DELETE ectfi
-			FROM dbo.eChipTranForInt ectfi
-			INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectfi.wGuid
+			--存在刪除的記錄，重新Recal
+			IF EXISTS(SELECT 1 FROM #sRecal_Delete_Records)
+			BEGIN
+				DELETE ectfi
+				FROM dbo.eChipTranForInt ectfi
+				INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectfi.wGuid
 
-			DELETE ectcdfi
-			FROM dbo.eChipTranCalDtlForInt ectcdfi
-			INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectcdfi.wGuid
+				DELETE ectcdfi
+				FROM dbo.eChipTranCalDtlForInt ectcdfi
+				INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectcdfi.wGuid
 
-			DELETE ectcfi
-			FROM dbo.eChipTranCalForInt ectcfi
-			INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectcfi.wGuid
+				DELETE ectcfi
+				FROM dbo.eChipTranCalForInt ectcfi
+				INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectcfi.wGuid
 			
-			--還原
-			DELETE ectbfi
-			FROM dbo.eChipTranBalForInt ectbfi
-			WHERE ectbfi.wAgentCodeIn = @pAgentCodeIn
+				--還原
+				DELETE ectbfi
+				FROM dbo.eChipTranBalForInt ectbfi
+				WHERE ectbfi.wAgentCodeIn = @pAgentCodeIn
 
-			INSERT INTO dbo.eChipTranBalForInt
-			(
-			    wAgentCodeIn,
-			    wCompNo,
-			    wCageCodeIn,
-			    wCurrCode,
-			    wTotAmt
-			)
-			SELECT ectfi.wAgentCodeIn, ectfi.wCompNo, ectfi.wCageCodeIn, ectfi.wCurrCode, SUM(IIF(ectfi.wTranType = 'CS',ectfi.wAmount,ectfi.wAmount * (-1))) AS wTotAmt
-			FROM dbo.eChipTranForInt ectfi
-			WHERE ectfi.wAgentCodeIn = @pAgentCodeIn
-			GROUP BY ectfi.wAgentCodeIn, ectfi.wCompNo, ectfi.wCageCodeIn, ectfi.wCurrCode
+				INSERT INTO dbo.eChipTranBalForInt
+				(
+					wAgentCodeIn,
+					wCompNo,
+					wCageCodeIn,
+					wCurrCode,
+					wTotAmt
+				)
+				SELECT ectfi.wAgentCodeIn, ectfi.wCompNo, ectfi.wCageCodeIn, ectfi.wCurrCode, SUM(IIF(ectfi.wTranType = 'CS',ectfi.wAmount,ectfi.wAmount * (-1))) AS wTotAmt
+				FROM dbo.eChipTranForInt ectfi
+				WHERE ectfi.wAgentCodeIn = @pAgentCodeIn
+				GROUP BY ectfi.wAgentCodeIn, ectfi.wCompNo, ectfi.wCageCodeIn, ectfi.wCurrCode
+			END
 			--------------------------------------------------------------------------------------------------------------------------------
 
 			DECLARE @sMinDate DATE
