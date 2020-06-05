@@ -1190,6 +1190,11 @@ namespace RollsMary.Share.Global.Constants {
         Ext5Command,
         CloseCommand,
 
+        ListViewExportCommand,
+        ListViewExportAllCommand,
+
+
+
         /// <summary>
         /// Special command type in Form
         /// </summary>

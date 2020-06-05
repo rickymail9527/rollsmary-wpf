@@ -15,6 +15,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 
+
 namespace RollsMary.Base.ViewModel {
 
     public partial class ViewModelBase : GalaSoft.MvvmLight.ViewModelBase, IDisposable {
@@ -62,6 +63,9 @@ namespace RollsMary.Base.ViewModel {
         private bool _Enable_CloseCommand = true;
 
         #endregion Declare CanExecute Value
+
+        private object _CommandParam;
+
 
         #region RelayCommand
 
@@ -218,6 +222,8 @@ namespace RollsMary.Base.ViewModel {
             }
         }
 
+
+
         #endregion RelayCommand
 
         #region Command
@@ -365,6 +371,23 @@ namespace RollsMary.Base.ViewModel {
             }
         }
 
+        private void Base_ListViewExportCommand(object param) {
+            if (Before_ListViewExportCommand()) {
+                _CommandParam = param;
+                PopUp_Check(Action_CheckingType.ActionCode, SysInfo.CommandTypeLst.GetActionType(CommandLst.ExportCommand), CommandLst.ListViewExportCommand);
+            }
+        }
+
+        private void Base_ListViewExportAllCommand(object param) {
+            if (Before_ListViewExportAllCommand()) {
+                _CommandParam = param;
+                PopUp_Check(Action_CheckingType.ActionCode, SysInfo.CommandTypeLst.GetActionType(CommandLst.ExportCommand), CommandLst.ListViewExportAllCommand);
+            }
+        }
+
+
+
+
         #endregion Command
 
         /*Command for Override
@@ -451,6 +474,15 @@ namespace RollsMary.Base.ViewModel {
             }
             return true;
         }
+
+        public virtual bool Before_ListViewExportCommand() {
+            return true;
+        }
+
+        public virtual bool Before_ListViewExportAllCommand() {
+            return true;
+        }
+
 
         #endregion Override Before Command
 
@@ -543,35 +575,41 @@ namespace RollsMary.Base.ViewModel {
 
         public virtual void Run_ListViewExportCommand(object pListView) {
             try {
-                ListView _listView = pListView as ListView;
-                if (_listView == null) {
-                    ListViewEx _listViewEx = pListView as ListViewEx;
-                    _listView = _listViewEx as ListView;
-                }
+                if (pListView == null && _CommandParam != null) 
+                    pListView = _CommandParam;
 
-                List<object> _listSource = new List<object>();
-                IList _list1 = _listView.ItemsSource as IList;
-                if (_list1 != null) {
-                    foreach (object item in _list1) {
-                        _listSource.Add(item);
+                if (pListView != null) {
+                    ListView _listView = pListView as ListView;
+                    if (_listView == null) {
+                        ListViewEx _listViewEx = pListView as ListViewEx;
+                        _listView = _listViewEx as ListView;
+                    }
+
+                    List<object> _listSource = new List<object>();
+                    IList _list1 = _listView.ItemsSource as IList;
+                    if (_list1 != null) {
+                        foreach (object item in _list1) {
+                            _listSource.Add(item);
+                        }
+                    } else {
+                        //用到 GroupStyle, CollectionViewSource時的處理.
+                        ListCollectionView _listCollect = _listView.ItemsSource as ListCollectionView;
+                        if (_listCollect != null && _listCollect.Count > 0) {
+                            _listSource = _listCollect.Cast<object>().ToList();
+                        }
+                    }
+
+                    if (pListView is ListViewEx || pListView is ListView) {
+                        if (_listSource.Count > 0) {
+                            Share.Helper.Report.ExportToExcel.ExportFromListView<object>(_listView, _listSource);
+                        } else {
+                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        }
                     }
                 } else {
-                    //用到 GroupStyle, CollectionViewSource時的處理.
-                    ListCollectionView _listCollect = _listView.ItemsSource as ListCollectionView;
-                    if (_listCollect != null && _listCollect.Count > 0) {
-                        _listSource = _listCollect.Cast<object>().ToList();
-                    }
-
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
 
-
-                if (pListView is ListViewEx || pListView is ListView) {
-                    if (_listSource.Count > 0) {
-                        Share.Helper.Report.ExportToExcel.ExportFromListView<object>(_listView, _listSource);
-                    } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                    }
-                }
             } catch (Exception _ex) {
 
                 throw;
@@ -580,7 +618,36 @@ namespace RollsMary.Base.ViewModel {
         }
 
         public virtual void Run_ListViewExportAllCommand(object pListView) {
+            try {
+                if (pListView == null && _CommandParam != null) 
+                    pListView = _CommandParam;
 
+                if (pListView != null) {
+                    ListView _listView = pListView as ListView;
+
+                    List<object> _listSource = new List<object>();
+                    IList _list1 = _listView.ItemsSource as IList;
+                    if (_list1 != null) {
+                        foreach (object item in _list1) {
+                            _listSource.Add(item);
+                        }
+                    }
+
+                    if (pListView is ListView) {
+                        if (_listSource.Count > 0) {
+                            Share.Helper.Report.ExportToExcel.ExportFromListView<object>(_listView, _listSource);
+                        } else {
+                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        }
+                    }
+                } else {
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                }
+
+            } catch (Exception _ex) {
+
+                throw;
+            }
         }
 
         public virtual void Run_DataGridViewExportCommand(object pDataGridView) {
@@ -957,6 +1024,14 @@ namespace RollsMary.Base.ViewModel {
                 case CommandLst.CloseCommand:
                     Run_CloseCommand();
                     break;
+
+                case CommandLst.ListViewExportCommand:
+                    Run_ListViewExportCommand(null);
+                    break;
+
+                case CommandLst.ListViewExportAllCommand:
+                    Run_ListViewExportAllCommand(null);
+                    break;
             }
         }
 
@@ -1043,19 +1118,21 @@ namespace RollsMary.Base.ViewModel {
 
         private RelayCommand<object> _ListViewExportCommand;
         public RelayCommand<object> ListViewExportCommand {
-            get {
-                if (_ListViewExportCommand == null) {
-                    _ListViewExportCommand = new RelayCommand<object>((param) => Run_ListViewExportCommand(param));
-                }
-                return _ListViewExportCommand;
-            }
+           get {
+               if (_ListViewExportCommand == null) {
+                   //_ListViewExportCommand = new RelayCommand<object>((param) => Run_ListViewExportCommand(param));
+                   _ListViewExportCommand = new RelayCommand<object>((param) => Base_ListViewExportCommand(param));
+               }
+               return _ListViewExportCommand;
+           }
         }
 
         private RelayCommand<object> _ListViewExportAllCommand;
         public RelayCommand<object> ListViewExportAllCommand {
             get {
                 if (_ListViewExportAllCommand == null) {
-                    _ListViewExportAllCommand = new RelayCommand<object>((param) => Run_ListViewExportAllCommand(param));
+                    //_ListViewExportAllCommand = new RelayCommand<object>((param) => Run_ListViewExportAllCommand(param));
+                    _ListViewExportAllCommand = new RelayCommand<object>((param) => Base_ListViewExportAllCommand(param));
                 }
                 return _ListViewExportAllCommand;
             }

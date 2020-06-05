@@ -21,6 +21,33 @@
         </MenuItem>
     </ContextMenu>
 
+    <ContextMenu x:Key="Template_ContextMenu_All" DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+        <MenuItem Header="{x:Static lang:Lang.global_btnExport}">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Click">
+                    <i:InvokeCommandAction Command="{Binding ListViewExportCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+        </MenuItem>
+        <MenuItem Header="{x:Static lang:Lang.global_btnExportAll}">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Click">
+                    <i:InvokeCommandAction Command="{Binding ListViewExportAllCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+        </MenuItem>
+    </ContextMenu>
+    
+    <ContextMenu x:Key="Template_GridControlContextMenu" DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+        <MenuItem Header="{x:Static lang:Lang.global_btnExport}">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Click">
+                    <i:InvokeCommandAction Command="{Binding GridControlExportCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+        </MenuItem>
+    </ContextMenu>
+
     <Style TargetType="{x:Type b:ListViewEx}">
         <Setter Property="AlternationCount" Value="2" />
         <Setter Property="BorderThickness" Value="0,0,0,0" />
@@ -173,31 +200,7 @@
         <Setter Property="HorizontalContentAlignment" Value="Right" />
     </Style>
 
-    <ContextMenu x:Key="Template_ContextMenu_All" DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-        <MenuItem Header="{x:Static lang:Lang.global_btnExport}">
-            <i:Interaction.Triggers>
-                <i:EventTrigger EventName="Click">
-                    <i:InvokeCommandAction Command="{Binding ListViewExportCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
-                </i:EventTrigger>
-            </i:Interaction.Triggers>
-        </MenuItem>
-        <MenuItem Header="{x:Static lang:Lang.global_btnExportAll}">
-            <i:Interaction.Triggers>
-                <i:EventTrigger EventName="Click">
-                    <i:InvokeCommandAction Command="{Binding ListViewExportAllCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
-                </i:EventTrigger>
-            </i:Interaction.Triggers>
-        </MenuItem>
-    </ContextMenu>
-    <ContextMenu x:Key="Template_GridControlContextMenu" DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-        <MenuItem Header="{x:Static lang:Lang.global_btnExport}">
-            <i:Interaction.Triggers>
-                <i:EventTrigger EventName="Click">
-                    <i:InvokeCommandAction Command="{Binding GridControlExportCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
-                </i:EventTrigger>
-            </i:Interaction.Triggers>
-        </MenuItem>
-    </ContextMenu>
+
 
     <Style x:Key="GridViewColumnHeaderStyle_CRM" TargetType="{x:Type GridViewColumnHeader}">
         <Setter Property="Template">
