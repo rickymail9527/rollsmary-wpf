@@ -24,7 +24,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUN.ResponseModels {
         public string agentCode { get; set; }
 
         [JsonProperty("totalRolling")]
-        public int? totalRolling { get; set; }
+        public long? totalRolling { get; set; }
 
         [JsonProperty("currCode")]
         public string currCode { get; set; }
@@ -49,7 +49,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUN.ResponseModels {
         public string agentCode { get; set; }
 
         [JsonProperty("totalRolling")]
-        public int? totalRolling { get; set; }
+        public long? totalRolling { get; set; }
 
         [JsonProperty("currCode")]
         public string currCode { get; set; }

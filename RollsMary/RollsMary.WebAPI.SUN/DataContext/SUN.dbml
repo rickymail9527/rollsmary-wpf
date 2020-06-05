@@ -1773,7 +1773,7 @@
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="RollingHKD" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RollingHKD" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="currCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
       <Column Name="StartGamingDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="EndGamingDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />

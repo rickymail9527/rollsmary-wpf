@@ -17685,7 +17685,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext {
 
         private string _wAgentCode_Display;
 
-        private System.Nullable<int> _RollingHKD;
+        private System.Nullable<long> _RollingHKD;
 
         private string _currCode;
 
@@ -17744,8 +17744,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_RollingHKD", DbType = "Int")]
-        public System.Nullable<int> RollingHKD {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_RollingHKD", DbType = "BigInt")]
+        public System.Nullable<long> RollingHKD {
             get {
                 return this._RollingHKD;
             }
