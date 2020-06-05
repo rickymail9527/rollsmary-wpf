@@ -14,6 +14,7 @@ CREATE PROCEDURE [spa].[SetAgentAccountTypeTranV4]
 		2020-02-18 OP#36502,[新會籍] 限制線頭的SMS發送,已升級SMS
 		2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加wUpdCompNo,wUpdCageCodeIn
 		2020-05-20_15:44:34 OP#35292  [新會籍] 手動編輯會籍功能優化 加wSpecApprovalType
+		2020-06-04_12:02:16 OJ組的人，進了太陽城， 即不再是外線(wLineGrp = 'O' AND wShareGrp = 'OJ'), 而O是外線， 所以要特別Handle
 
 	*/
 	@pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
@@ -216,7 +217,7 @@ BEGIN
 					   (	--OP#34905,Exclude外團線
 							NOT EXISTS(SELECT 1 
 								       FROM RollsMary.dbo.mAgent ma 
-									   INNER JOIN @sOtherLineGrp solg ON (solg.wLineGrp = ma.wLineGrp OR solg.wLineGrp = ma.wShareGrp)
+									   INNER JOIN @sOtherLineGrp solg ON (solg.wLineGrp = ma.wLineGrp OR solg.wLineGrp = ma.wShareGrp) AND ma.wShareGrp NOT IN('OJ')
 									   WHERE ma.wAgentCodeIn = @sAgentCodeIn OR
 										     ma.wAgentCodeIn IN('5000013343','9500026158') --特別Handle，不是人來的，算外線
 									   )

@@ -203,4 +203,3 @@ BEGIN
 		DROP TABLE #ResultData_UpLvl_Dtl
 
 END
-GO
