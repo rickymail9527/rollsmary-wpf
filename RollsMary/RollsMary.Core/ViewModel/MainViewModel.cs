@@ -592,11 +592,6 @@ namespace RollsMary.Core.ViewModel {
                         break;
                 }
 
-                if (_data.UpdBy == 0) {
-                    _rp.msg = Lang.global_msgEmptyUsr;
-                    return _rp;
-                }
-
                 _reqList.Add(_data);
             }
             qrCodeUpdateUserRid = 0;
