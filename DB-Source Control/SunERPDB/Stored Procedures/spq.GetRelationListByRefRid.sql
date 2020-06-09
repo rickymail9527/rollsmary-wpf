@@ -33,7 +33,8 @@ BEGIN
 	    CName                NVARCHAR(50),
 	    BirthDate            DATE,
 		IDNo                 VARCHAR(50),
-	    MatchContent         NVARCHAR(100),
+	    MatchContent         VARCHAR(100),
+		MatchContent_Display  NVARCHAR(100),
 		CustType             VARCHAR(20),
 		AgentCodeIn          VARCHAR(14),
 		AgentCodeIn_Display  NVARCHAR(30)
@@ -48,7 +49,8 @@ BEGIN
 	    CName                NVARCHAR(50),
 	    BirthDate            DATE,
 		IDNo                 VARCHAR(50),
-	    MatchContent         NVARCHAR(100),
+	    MatchContent         VARCHAR(100),
+		MatchContent_Display  NVARCHAR(100),
 		CustType             VARCHAR(20),
 		AgentCodeIn          VARCHAR(14),
 		AgentCodeIn_Display  NVARCHAR(30)
@@ -96,7 +98,7 @@ BEGIN
 	WHERE rd.RecStatus = 'A'
 	AND rd.RefTable = @sRefTable
 	AND rd.RefRid = @sRefRid
-	AND r.Relation IN ('SELF','NOTSELF') 
+	AND r.Relation IN ('SELF') 
 	GROUP BY rd.RelationRid, rd.RefTable, rd.RefRid
     ),
 	cteRelationListByType AS (
@@ -110,6 +112,20 @@ BEGIN
 	INNER JOIN cteGrpByRelation AS cgbr ON rd.RelationRid = cgbr.RelationRid
 	INNER JOIN dbo.Relation AS r ON rd.RelationRid = r.RowID
 	WHERE rd.RecStatus = 'A'
+	UNION ALL
+    SELECT 
+	    rd2.RowID,
+	    rd2.RelationRid,
+		r2.Relation,
+		rd2.RefTable,
+		rd2.RefRid
+	FROM dbo.Relation AS r2
+	INNER JOIN dbo.RelationDtl AS rd2 ON r2.RowID = rd2.RelationRid
+	WHERE rd2.RecStatus = 'A' 
+	AND r2.PreferenceRefTable = @pRefTable 
+	AND r2.PreferenceRefRid = @pRefRid 
+	AND r2.Relation = 'NOTSELF' 
+	AND r2.RecStatus = 'A'
 	),cteRtn AS (
 	SELECT 
 	crbt.RowID,
@@ -120,7 +136,8 @@ BEGIN
 	CASE WHEN crbt.RefTable = 'Customer' THEN c.CustName ELSE ma.wCName END AS CName,
     CASE WHEN crbt.RefTable = 'Customer' THEN c.BirthDate ELSE ma.wBirthDate END AS BirthDate,
 	CASE WHEN crbt.RefTable = 'Customer' THEN ''ELSE ma.wIDNo END AS IDNo,
-	'' AS MatchContent,       
+	'' AS MatchContent,
+	'' AS MatchContent_Display,       
 	CASE WHEN crbt.RefTable = 'Customer' THEN 'CUST' ELSE 'AUTH' END AS CustType,           
 	CASE WHEN crbt.RefTable = 'Customer' THEN ISNULL(ma2.wAgentCodeIn,'') ELSE ISNULL(ma.wAgentCodeIn,'') END AS AgentCodeIn,        
 	CASE WHEN crbt.RefTable = 'Customer' THEN ISNULL(ma2.wAgentCode_Display,'') ELSE ISNULL(ma.wAgentCode_Display,'') END AS AgentCodeIn_Display
@@ -142,6 +159,7 @@ BEGIN
 	cteRtn.BirthDate,
 	cteRtn.IDNo,
 	cteRtn.MatchContent,
+	cteRtn.MatchContent_Display,
 	cteRtn.CustType,
 	cteRtn.AgentCodeIn,
 	cteRtn.AgentCodeIn_Display
@@ -167,6 +185,7 @@ BEGIN
                     --    END
                     --END AS MatchContent,
 	                '' AS MatchContent,
+					'' AS MatchContent_Display,
 					'AUTH' AS CustType,
 					ISNULL(ma_Relate.wAgentCodeIn,'') AS AgentCodeIn,
 					ISNULL(ma_Relate.wAgentCode_Display,'') AS AgentCodeIn_Display
@@ -188,6 +207,7 @@ BEGIN
 					c.BirthDate AS BirthDate,
 					'' AS IDNo,
 					'' AS MatchContent,
+					'' AS MatchContent_Display,
 					'CUST' AS CustType,
 					ISNULL(ma2.wAgentCodeIn,'') AS AgentCodeIn,
 					ISNULL(ma2.wAgentCode_Display,'') AS AgentCodeIn_Display
@@ -209,6 +229,7 @@ BEGIN
 			csr.BirthDate,
 			csr.IDNo,
 			csr.MatchContent,
+			csr.MatchContent_Display,
 			csr.CustType,
 			csr.AgentCodeIn,
 			csr.AgentCodeIn_Display
@@ -229,6 +250,7 @@ BEGIN
 					c_Relate.BirthDate AS BirthDate,
 					'' AS IDNo,
 					'' AS MatchContent,
+					'' AS MatchContent_Display,
 					'CUST' AS CustType,
 					ISNULL(ma2.wAgentCodeIn,'') AS AgentCodeIn,
 					ISNULL(ma2.wAgentCode_Display,'') AS AgentCodeIn_Display
@@ -250,6 +272,7 @@ BEGIN
 					c.BirthDate AS BirthDate,
 					'' AS IDNo,
 					'' AS MatchContent,
+					'' AS MatchContent_Display,
 					'CUST' AS CustType,
 					ISNULL(ma.wAgentCodeIn,'') AS AgentCodeIn,
 					ISNULL(ma.wAgentCode_Display,'') AS AgentCodeIn_Display
@@ -272,6 +295,7 @@ BEGIN
 			csr.BirthDate,
 			csr.IDNo,
 			csr.MatchContent,
+			csr.MatchContent_Display,
 			csr.CustType,
 			csr.AgentCodeIn,
 			csr.AgentCodeIn_Display
@@ -290,7 +314,14 @@ BEGIN
 			rl.CName,
 			rl.BirthDate,
 			rl.IDNo,
-			rl.MatchContent,
+			CASE WHEN (rl.IDNo = @sIDNo AND rl.BirthDate = @sBirthDate AND ISNULL(@sIDNo,'')<>'' AND ISNULL(@sBirthDate,'')<>'') THEN 'IDNO&BIRTHDATE' 
+				 ELSE CASE WHEN ((rl.IDNo <> @sIDNo OR ISNULL(@sIDNo,'')='') AND rl.BirthDate = @sBirthDate AND ISNULL(@sBirthDate,'')<>'') THEN 'BIRTHDATE' 
+					  ELSE CASE WHEN (rl.IDNo = @sIDNo AND (rl.BirthDate <> @sBirthDate OR ISNULL(@sBirthDate,'')='') AND ISNULL(@sIDNo,'')<>'') THEN 'IDNO' 
+					       ELSE ''
+					  END
+                 END
+            END AS MatchContent,
+			rl.MatchContent_Display,
 			rl.CustType,
 			rl.AgentCodeIn,
 			rl.AgentCodeIn_Display
@@ -305,7 +336,14 @@ BEGIN
 			srl.CName,
 			srl.BirthDate,
 			srl.IDNo,
-			srl.MatchContent,
+			CASE WHEN (srl.IDNo = @sIDNo AND srl.BirthDate = @sBirthDate AND ISNULL(@sIDNo,'')<>'' AND ISNULL(@sBirthDate,'')<>'') THEN 'IDNO&BIRTHDATE' 
+				 ELSE CASE WHEN ((srl.IDNo <> @sIDNo OR ISNULL(@sIDNo,'')='') AND srl.BirthDate = @sBirthDate AND ISNULL(@sBirthDate,'')<>'') THEN 'BIRTHDATE' 
+					  ELSE CASE WHEN (srl.IDNo = @sIDNo AND (srl.BirthDate <> @sBirthDate OR ISNULL(@sBirthDate,'')='') AND ISNULL(@sIDNo,'')<>'') THEN 'IDNO' 
+					       ELSE ''
+					  END
+                 END
+            END AS MatchContent,
+			srl.MatchContent_Display,
 			srl.CustType,
 			srl.AgentCodeIn,
 			srl.AgentCodeIn_Display
@@ -320,17 +358,13 @@ BEGIN
 			rtn.CName,
 			rtn.BirthDate,
 			rtn.IDNo,
-			CASE WHEN (rtn.IDNo = @sIDNo AND rtn.BirthDate = @sBirthDate AND ISNULL(@sIDNo,'')<>'' AND ISNULL(@sBirthDate,'')<>'') THEN 'IDNo/BirthDate' 
-				 ELSE CASE WHEN ((rtn.IDNo <> @sIDNo OR ISNULL(@sIDNo,'')='') AND rtn.BirthDate = @sBirthDate AND ISNULL(@sBirthDate,'')<>'') THEN 'BirthDate' 
-					  ELSE CASE WHEN (rtn.IDNo = @sIDNo AND (rtn.BirthDate <> @sBirthDate OR ISNULL(@sBirthDate,'')='') AND ISNULL(@sIDNo,'')<>'') THEN 'IDNo' 
-					       ELSE ''
-					  END
-                 END
-            END AS MatchContent,
+			rtn.MatchContent,
+		    ISNULL(mlu.wTitle,'') AS MatchContent_Display,
 			CustType,
 			rtn.AgentCodeIn,
 			rtn.AgentCodeIn_Display
 	  FROM cteRelationRtn rtn
+	  LEFT JOIN RollsMary.dbo.mLookUp AS mlu ON rtn.MatchContent = mlu.wCode AND mlu.wActive = 'Y' AND mlu.wType = 'RELATION_MATCH'
 	  WHERE (rtn.Relation = @sRelation OR ISNULL(@sRelation,'') = '')
 	   ORDER BY rtn.RowID 
        OFFSET @sPageSize * (@sPageNum - 1) ROWS
