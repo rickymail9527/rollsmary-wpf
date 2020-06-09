@@ -5289,7 +5289,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.28  Get Check AgentCode is Store Card
+        // 1.50  Get Check AgentCode is Store Card
         [HttpPost]
         public SUN_GetAgent_ExistRp GetAgentStore(string pData) {
             SUN_GetAgent_ExistRp _rtn = new SUN_GetAgent_ExistRp() { IsAgentExist = "N", IsStoreCard = "N" };
