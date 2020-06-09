@@ -5295,6 +5295,40 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
+        // 1.28  Get Check AgentCode is Store Card
+        [HttpPost]
+        public SUN_GetAgent_ExistRp GetAgentStore(string pData) {
+            SUN_GetAgent_ExistRp _rtn = new SUN_GetAgent_ExistRp() { IsAgentExist = "N", IsStoreCard = "N" };
+            bool _isValid = true;
+            try {
+                SUN_GetAgent_ExistRt _rt = JsonConvert.DeserializeObject<SUN_GetAgent_ExistRt>(pData);
+                //checking parameters
+                if (_rt != null) {
+                    if (String.IsNullOrEmpty(_rt.agentcode)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_code; ";
+                        _isValid = false;
+                    }                  
+                }
+                if (_isValid) {
+                    SUN_GetAgent_ExistResult _result = _dc_api.SUN_GetAgent_Exist(_rt.agentcode).FirstOrDefault();
+
+                    _rtn = new SUN_GetAgent_ExistRp() { IsAgentExist = string.IsNullOrEmpty(_result.wAgentCodeIn) ? "N" : "Y", IsStoreCard = (_result.wType == "STORE") ? "Y" : "N"};
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                } 
+
+            } catch (Exception ex) {
+                _rtn.wSuccess = false;
+                _rtn.ThrowException(ex);
+            
+            }
+
+            return _rtn;
+        }
+
+
+
         //10.1  MD Win Loss      MD  殺數報表
         #region 10.1  MD Win Loss      MD  殺數報表
         [HttpPost]
