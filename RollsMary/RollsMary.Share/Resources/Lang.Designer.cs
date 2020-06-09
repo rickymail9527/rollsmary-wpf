@@ -82779,6 +82779,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 現金借貸.
+        /// </summary>
+        public static string typeSUNERP_CASHLOANCONTROL_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_CASHLOANCONTROL_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 信貸管理V4.
         /// </summary>
         public static string typeSUNERP_CEFCREDITCONTRLV4_CORE {

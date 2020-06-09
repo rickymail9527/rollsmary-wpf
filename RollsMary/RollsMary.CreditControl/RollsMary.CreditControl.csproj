@@ -196,6 +196,7 @@
     <Compile Include="ViewModel\CCAgentStoreViewModel.cs" />
     <Compile Include="ViewModel\CCAgentIOUReturnViewModel.cs" />
     <Compile Include="ViewModel\CCAgentCreditViewModel.cs" />
+    <Compile Include="ViewModel\CashLoanControlCefViewModel.cs" />
     <Compile Include="ViewModel\CreditControlV3FollowerManagementViewModel.cs" />
     <Compile Include="ViewModel\CreditControlAppointmentViewModel.cs" />
     <Compile Include="ViewModel\CreditControlAssessViewModel.cs" />
@@ -261,6 +262,9 @@
     </Compile>
     <Compile Include="View\CCAgentCreditView.xaml.cs">
       <DependentUpon>CCAgentCreditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CashLoanControlCefView.xaml.cs">
+      <DependentUpon>CashLoanControlCefView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\CreditControlV3FollowerManagementView.xaml.cs">
       <DependentUpon>CreditControlV3FollowerManagementView.xaml</DependentUpon>
@@ -760,6 +764,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\CCAgentCreditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CashLoanControlCefView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
