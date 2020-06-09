@@ -82374,6 +82374,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 相關戶口.
+        /// </summary>
+        public static string typeSUNERP_PREFERENCERELATION_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PREFERENCERELATION_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 喜好場景.
         /// </summary>
         public static string typeSUNERP_PREFERENCESCENE_CORE {
