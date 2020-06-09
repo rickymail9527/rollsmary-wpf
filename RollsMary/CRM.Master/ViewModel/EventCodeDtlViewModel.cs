@@ -4,332 +4,253 @@ using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
-using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Master.ViewModel {
-    class EventCodeDtlViewModel : ViewModelBase {
-        //Cleanup Action
+    public class EventCodeDtlViewModel : ViewModelBase {
+        #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
             if (__ucUpdatedbyVM != null) {
                 __ucUpdatedbyVM.Cleanup();
             }
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<EventCodeDtlViewModel>(TypeKey);
             /**************************************************************/
         }
-
-        #region Constructor
-        public EventCodeDtlViewModel(IMasterRepository pRepository) {
-            __repository = pRepository;
-            EventCodeResultData = new GetEventCodeResult();
-        }
         #endregion
 
-        #region private properties
+        #region FIELDS
         private IMasterRepository __repository;
-        private GetEventCodeResult __eventCodeResultData;
-        private List<Option> __statusLst;
-        private List<Option> __regionLst;
-        private GetEventCodeResult _oldEventCodeResultData;
-
-        private UcUpdatedbyViewModel __ucUpdatedbyVM;
         #endregion
 
-        #region Public Properties
-
-        public List<Option> StatusLst {
-            get { return this.__statusLst; }
-            set {
-                Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
-        }
-
-        private bool _isActive;
-        public bool IsActive {
-            get { return this._isActive; }
-            set {
-                Set(() => IsActive, ref _isActive, value);
-                RaisePropertyChanged("IsActive");
-            }
-        }
-
-        public List<Option> RegionLst {
-            get { return this.__regionLst; }
-            set {
-                Set(() => RegionLst, ref __regionLst, value);
-                RaisePropertyChanged("RegionLst");
-            }
-        }
-
-        public GetEventCodeResult EventCodeResultData {
-            get { return __eventCodeResultData; }
-            set {
-                Set(() => EventCodeResultData, ref __eventCodeResultData, value);
-                RaisePropertyChanged("EventCodeResultData");
-            }
-        }
-
+        #region PROPERTY
+        private UcUpdatedbyViewModel __ucUpdatedbyVM;
         public UcUpdatedbyViewModel UcUpdatedbyVM {
-            get {
-                if (__ucUpdatedbyVM == null) {
-                    __ucUpdatedbyVM = new UcUpdatedbyViewModel();
-                }
-                return __ucUpdatedbyVM;
-            }
+            get { return __ucUpdatedbyVM ?? (__ucUpdatedbyVM = new UcUpdatedbyViewModel { IsShow = false }); }
+        }
+
+        private GetEventCodeLstResult __oldEventCodeResult = new GetEventCodeLstResult { wStatus = 'A' };
+        private GetEventCodeLstResult __eventCodeResult;
+        public GetEventCodeLstResult EventCodeResult {
+            get { return __eventCodeResult ?? (__eventCodeResult = new GetEventCodeLstResult { wStatus = 'A', wStartDt = DateTime.Now, wEndDt = DateTime.Now }); }
+            set { Set(() => EventCodeResult, ref __eventCodeResult, value); }
+        }
+
+        private ObservableCollection<Option> __regionLst;
+        public ObservableCollection<Option> RegionLst {
+            get { return __regionLst; }
+            set { Set(() => RegionLst, ref __regionLst, value); }
+        }
+
+        private ObservableCollection<Option> __statusLst;
+        public ObservableCollection<Option> StatusLst {
+            get { return __statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
         }
 
         private Option __selectedRegion;
         public Option SelectedRegion {
-            get {
-                return __selectedRegion;
-            }
+            get { return __selectedRegion; }
             set {
                 Set(() => SelectedRegion, ref __selectedRegion, value);
-                if (EventCodeResultData != null) {
-                    EventCodeResultData.wRegion = value != null ? value.Key : string.Empty;
-                }
+                EventCodeResult.wRegion = (value?.Key).IsNull(string.Empty);
             }
         }
-        private string _regionName;
+
+        private string __regionName;
         public string RegionName {
-            get { return this._regionName; }
-            set {
-                Set(() => RegionName, ref _regionName, value);
-            }
+            get { return __regionName; }
+            set { Set(() => RegionName, ref __regionName, value); }
+        }
+
+        private bool __isActive = true;
+        public bool IsActive {
+            get { return __isActive; }
+            set { Set(() => IsActive, ref __isActive, value); }
         }
         #endregion
 
-        #region Public Function
+        #region CONSTRUCTOR
+        public EventCodeDtlViewModel(IMasterRepository pRepository) {
+            __repository = pRepository;
+        }
+        #endregion
+
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.EVENTCODEDTL;
             ModuleTitle = "EVENTCODEDTL";
             TitleName = Lang.typeEVENTCODEDTL_Core;
+
             base.Set_ViewModel();
 
         }
+
         public override void Preload() {
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.SearchCommand, false);
+            Set_CommandEnable(CommandLst.AddCommand, false);
+            Set_CommandEnable(CommandLst.DelCommand, false);
+            Set_CommandEnable(CommandLst.ResetCommand, false);
 
-            _oldEventCodeResultData = new GetEventCodeResult();
-            IsActive = true;
-            LoadDropDownData();
+            this.OnLoaded();
+        }
+
+        private void OnLoaded() {
+            this.LoadDropDownData();
+
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                EventCodeResultData = new GetEventCodeResult();
-                EventCodeResultData = (ParamIn.bData as GetEventCodeResult);
-                // _oldEventCodeResultData= (ParamIn.bData as GetEventCodeResult);
-                _oldEventCodeResultData = (GetEventCodeResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
-                EventCodeResultData.RowID = EventCodeResultData.RowID;
-                EventCodeResultData.wEventCode = EventCodeResultData.wEventCode;
-                EventCodeResultData.wCName = EventCodeResultData.wCName;
-                EventCodeResultData.wEName = EventCodeResultData.wEName;
-                EventCodeResultData.wRegion = EventCodeResultData.wRegion;
-                if (RegionLst != null && RegionLst.Count > 0 && EventCodeResultData.wRegion != null) {
-                    SelectedRegion = RegionLst.Where(obj => obj.Key == EventCodeResultData.wRegion).FirstOrDefault();
-                }
-                EventCodeResultData.wStartDt = EventCodeResultData.wStartDt;
-                EventCodeResultData.wEndDt = EventCodeResultData.wEndDt;
-                EventCodeResultData.wRemark = EventCodeResultData.wRemark;
-                EventCodeResultData.wYear = EventCodeResultData.wYear;
-                EventCodeResultData.wStatus = EventCodeResultData.wStatus;
-                UcUpdatedbyVM.wUpdByCName = EventCodeResultData.wUpdByCName;
-                UcUpdatedbyVM.wUpdDt = EventCodeResultData.wUpdDt;
-                UcUpdatedbyVM.wCreateDate = EventCodeResultData.wCrtDt;
-                UcUpdatedbyVM.wCreatedByCName = EventCodeResultData.wCreatedByCName;
-                UcUpdatedbyVM.IsShow = true;
-                if (EventCodeResultData.wStatus.Equals('T')) {
-                    Set_CommandEnable(CommandLst.ResetCommand, false);
-                    IsActive = false;
-                }
-            } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                EventCodeResultData.wStatus = 'A';
-                UcUpdatedbyVM.IsShow = false;
-                _oldEventCodeResultData.wStatus = 'A';
-                EventCodeResultData.wStartDt = DateTime.Now;
-                EventCodeResultData.wEndDt = DateTime.Now;
+                __oldEventCodeResult = (GetEventCodeLstResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
 
+                if (__oldEventCodeResult != null) {
+                    EventCodeResult.RowID = __oldEventCodeResult.RowID;
+                    EventCodeResult.wEventCode = __oldEventCodeResult.wEventCode;
+                    EventCodeResult.wCName = __oldEventCodeResult.wCName;
+                    EventCodeResult.wEName = __oldEventCodeResult.wEName;
+                    EventCodeResult.wRegion = __oldEventCodeResult.wRegion;
+                    EventCodeResult.wStartDt = __oldEventCodeResult.wStartDt;
+                    EventCodeResult.wEndDt = __oldEventCodeResult.wEndDt;
+                    EventCodeResult.wRemark = __oldEventCodeResult.wRemark;
+                    EventCodeResult.wYear = __oldEventCodeResult.wYear;
+                    EventCodeResult.wStatus = __oldEventCodeResult.wStatus;
+
+                    UcUpdatedbyVM.IsShow = true;
+                    UcUpdatedbyVM.wCreateDate = __oldEventCodeResult.wCrtDt;
+                    UcUpdatedbyVM.wCreatedByCName = __oldEventCodeResult.wCreatedByCName;
+                    UcUpdatedbyVM.wUpdDt = __oldEventCodeResult.wUpdDt;
+                    UcUpdatedbyVM.wUpdByCName = __oldEventCodeResult.wUpdByCName;
+
+                    SelectedRegion = RegionLst?.FirstOrDefault(item => item.Key == __oldEventCodeResult.wRegion);
+
+                    this.IsActive = EventCodeResult.wStatus == 'A';
+
+                    if (!this.IsActive) {
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                    }
+                }
             }
-            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
-               (string.Equals(EventCodeResultData.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
-               string.Equals(EventCodeResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
+
             base.Preload();
         }
 
-
-        #endregion
-
-        #region Private Function
-        private void LoadDropDownData() {
-            StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS").ToList();
-            RegionLst = Helper.Utils.GetLookupList("REGION").ToList();
-        }
-        #endregion
-
-        #region Command
-
-        #region Save command
         public override bool Before_SaveCommand() {
             //地區
-            if (SelectedRegion == null) {
-                if (!string.IsNullOrWhiteSpace(RegionName) && RegionLst != null && RegionLst.Count > 0) {
-                    if (RegionLst.Where(obj => obj.Title == RegionName).ToList().Count == 0) {
-                        RegionName = string.Empty;
-                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRegion)));
-                        return false;
-                    } else {
-                        SelectedRegion = RegionLst.Where(dl => dl.Title == RegionName).FirstOrDefault();
-                    }
-                } else if (!string.IsNullOrWhiteSpace(RegionName) && (RegionLst == null || RegionLst.Count == 0)) {
+            if (SelectedRegion == null && !string.IsNullOrWhiteSpace(RegionName)) {
+                SelectedRegion = RegionLst?.FirstOrDefault(item => item.Title == RegionName);
+                if (SelectedRegion == null) {
                     RegionName = string.Empty;
-                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRegion)));
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, Lang.wRegion));
                     return false;
                 }
             }
-            if (string.IsNullOrEmpty(EventCodeResultData.wEventCode) || EventCodeResultData.wEventCode.Trim() == "") {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wEventCode, " " + Lang.wEventCode)));
-                IsDirty = false;
+
+            if (string.IsNullOrWhiteSpace(EventCodeResult.wEventCode)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wEventCode));
                 return false;
-            } else if (EventCodeResultData.wStatus.Equals('\0')) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wEventCode, " " + Lang.wStatus)));
-                IsDirty = false;
+            } else if (!new[] { 'A', 'T' }.Contains(EventCodeResult.wStatus)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wStatus));
                 return false;
             }
+
             return base.Before_SaveCommand();
         }
 
-        public override void Run_SaveCommand() {
-            try {
-                List<SetEventCodeResult> list = new List<SetEventCodeResult>();
-                list.Add(
-                     new SetEventCodeResult {
-                         RowID = EventCodeResultData.RowID,
-                         wEventCode = EventCodeResultData.wEventCode,
-                         wCName = string.IsNullOrWhiteSpace(EventCodeResultData.wCName) ? string.Empty : EventCodeResultData.wCName,
-                         wEName = string.IsNullOrWhiteSpace(EventCodeResultData.wEName) ? string.Empty : EventCodeResultData.wEName,
-                         wRegion = string.IsNullOrWhiteSpace(EventCodeResultData.wRegion) ? string.Empty : EventCodeResultData.wRegion,
-                         wStartDt = (EventCodeResultData.wStartDt)?.Date,
-                         wEndDt = (EventCodeResultData.wEndDt)?.Date,
-                         wRemark = string.IsNullOrWhiteSpace(EventCodeResultData.wRemark) ? string.Empty : EventCodeResultData.wRemark,
-                         wYear = string.IsNullOrWhiteSpace(EventCodeResultData.wYear) ? string.Empty : EventCodeResultData.wYear,
-                         wStatus = EventCodeResultData.wStatus,
-                         wCrtBy = base.UpdateUserRid ?? 0,
-                         wCrtDt = DateTime.Now,
-                         wUpdBy = base.UpdateUserRid ?? 0,
-                         wUpdDt = DateTime.Now,
-                     });
-                SetEventCodeRt rt = new SetEventCodeRt();
-                SetEventCodeRp rp = new SetEventCodeRp();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
-                rt.bMainCompNo = LoginInfo.wCompMainNo;
-                rp = __repository.SetEventCode(rt, ParamIn.bActionType);
-                if (!rp.msg.Equals("OK") || rp.msg.Contains("50001")) {
-                    string _msg = rp.msg.Replace("(50001)", "");
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wEventCode, ParamIn.bActionType.ToString(), _msg));
-                } else {
-                    CRM.Share.Global.OptionLst.EventCodeLst.ClearEventCodeLst();
-                    ShowMessage(DialogType.Information, string.Format("{0}{1}", Lang.wEventCode, Lang.Msg_SaveSuccess));
-                    Run_CloseCommand();
+        public override async void Run_SaveCommand() {
+            if (!this.IsBusy) {
+                try {
+                    var pUpdBy = base.UpdateUserRid ?? 0;
+                    // 如果沒有經手人，拋出異常
+                    if (pUpdBy <= 0)
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
+
+                    this.IsBusy = true;
+
+                    var _rt = new SetEventCodeRt {
+                        bActionType = ParamIn.bActionType.ToString()[0],
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    _rt.pLst = new[] {
+                        new SetEventCodeResult {
+                             RowID = EventCodeResult.RowID,
+                             wEventCode = EventCodeResult.wEventCode,
+                             wCName = EventCodeResult.wCName.IsNull(string.Empty),
+                             wEName = EventCodeResult.wEName.IsNull(string.Empty),
+                             wRegion = EventCodeResult.wRegion.IsNull(string.Empty),
+                             wStartDt = EventCodeResult.wStartDt?.Date,
+                             wEndDt = EventCodeResult.wEndDt?.Date,
+                             wRemark = EventCodeResult.wRemark.IsNull(string.Empty),
+                             wYear = EventCodeResult.wYear.IsNull(string.Empty),
+                             wStatus = EventCodeResult.wStatus,
+                             wUpdBy = pUpdBy
+                         }
+                    };
+
+                    var _rp = await Task.Run(() => __repository.SetEventCode(_rt, ParamIn.bActionType));
+                    if (_rp.msg == "OK") {
+                        CRM.Share.Global.OptionLst.EventCodeLst.Clearup();
+
+                        ShowMessage(DialogType.Information, string.Format("{0} - {1}", Lang.wEventCode, Lang.Msg_SaveSuccess));
+
+                        Run_CloseCommand();
+
+                    } else {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wEventCode, ParamIn.bActionType.ToString(), _rp.msg));
+                    }
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wEventCode, ParamIn.bActionType.ToString(), e.Message));
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wEventCode, ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
             }
-            base.Run_SaveCommand();
         }
-        #endregion
 
-        #region ResetCommand
-        public override void Run_ResetCommand() {
-            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                EventCodeResultData = new GetEventCodeResult();
-                LoadDropDownData();
-            }
-            base.Run_ResetCommand();
-        }
-        #endregion
-
-        #region CloseCommand
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
                 IsDirty = CompareEventCodeDtl();
             }
+
             bool result = base.Before_CloseCommand();
+
             if (!result) {
                 Run_Base_Command(CommandLst.SaveCommand);
             }
+
             return result;
         }
         #endregion
 
-        #region DeleteCommand
-        public override void Run_DelCommand() {
-            try {
-                GetEventCodeResult result = _oldEventCodeResultData;
-                List<SetEventCodeResult> list = new List<SetEventCodeResult>();
-                list.Add(
-                    new SetEventCodeResult {
-                        RowID = result.RowID,
-                        wEventCode = result.wEventCode,
-                        wCName = result.wCName,
-                        wEName = result.wEName,
-                        wRegion = result.wRegion,
-                        wStartDt = (DateTime)result.wStartDt,
-                        wEndDt = (DateTime)result.wEndDt,
-                        wRemark = result.wRemark,
-                        wYear = result.wYear,
-                        wStatus = 'A',
-                        wCrtBy = result.wCrtBy,
-                        wCrtDt = result.wCrtDt,
-                        wUpdDt = DateTime.Now,
-                        wUpdBy = base.UpdateUserRid ?? 0
-                    });
-                SetEventCodeRt rt = new SetEventCodeRt();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = 'D';
-                rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.SetEventCode(rt, ActionType.DELETE);
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", Lang.wEventCode, ex.Message));
-            }
-            base.Run_DelCommand();
-            base.Run_CloseCommand();
+        #region PRIVATE FUNCTION
+        private void LoadDropDownData() {
+            StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
+            RegionLst = Helper.Utils.GetLookupList("REGION");
         }
-        #endregion
-        #endregion
 
-        #region PrivateMethods
         private bool CompareEventCodeDtl() {
-
-            if (EventCodeResultData.wCName != _oldEventCodeResultData.wCName)
+            if (EventCodeResult.wCName != __oldEventCodeResult.wCName)
                 return true;
-            else if (EventCodeResultData.wEName != _oldEventCodeResultData.wEName)
+            else if (EventCodeResult.wEName != __oldEventCodeResult.wEName)
                 return true;
-            else if (EventCodeResultData.wEndDt != _oldEventCodeResultData.wEndDt)
+            else if (EventCodeResult.wEndDt != __oldEventCodeResult.wEndDt)
                 return true;
-            else if (EventCodeResultData.wEventCode != _oldEventCodeResultData.wEventCode)
+            else if (EventCodeResult.wEventCode != __oldEventCodeResult.wEventCode)
                 return true;
-            else if (EventCodeResultData.wRegion != _oldEventCodeResultData.wRegion)
+            else if (EventCodeResult.wRegion != __oldEventCodeResult.wRegion)
                 return true;
-            else if (EventCodeResultData.wRemark != _oldEventCodeResultData.wRemark)
+            else if (EventCodeResult.wRemark != __oldEventCodeResult.wRemark)
                 return true;
-            else if (EventCodeResultData.wStartDt != _oldEventCodeResultData.wStartDt)
+            else if (EventCodeResult.wStartDt != __oldEventCodeResult.wStartDt)
                 return true;
-            else if (EventCodeResultData.wStatus != _oldEventCodeResultData.wStatus)
+            else if (EventCodeResult.wStatus != __oldEventCodeResult.wStatus)
                 return true;
-            else if (EventCodeResultData.wYear != _oldEventCodeResultData.wYear)
+            else if (EventCodeResult.wYear != __oldEventCodeResult.wYear)
                 return true;
 
             return false;

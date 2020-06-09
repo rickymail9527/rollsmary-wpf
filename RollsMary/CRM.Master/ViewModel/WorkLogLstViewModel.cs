@@ -316,25 +316,24 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private GetWorkLogRp LoadData(int pPageNum, int pPageSize) {
-            var rt = new GetWorkLogRt {
+        private GetWorkLogLstRp LoadData(int pPageNum, int pPageSize) {
+            var rt = new GetWorkLogLstRt {
                 pDeptCd = __deptCdKey,
                 pCounterRidXML = __counterRidXMLKeys.ToArray(),
                 pRelatedAgentCodeIn = __relatedAgentCodeInKey,
                 pFromDate = __fromDateKey,
                 pToDate = __toDateKey,
                 pTaskSheetStatusXML = __taskSheetStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
-                bLangCd = LoginInfo.wUsrSysLang,
                 bPageSize = pPageSize,
                 bPageNum = pPageNum,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetWorkLog(rt);
+            return __repository.GetWorkLogLst(rt);
         }
 
-        private GetTaskSheetLstResult[] LoadDataCallback(GetWorkLogRp _rp) {
+        private GetTaskSheetLstResult[] LoadDataCallback(GetWorkLogLstRp _rp) {
             GetTaskSheetLstResult[] _list = null;
 
             if (_rp.msg == "OK") {

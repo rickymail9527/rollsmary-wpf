@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Master {
     [DataContract]
-    public class GetPreferenceSubtypeRt : BaseListRt {
+    public class GetPreferenceSubTypeRt : BaseListRt {
         [DataMember]
         public Int64 @pwPreferenceTypeId { get; set; }
 

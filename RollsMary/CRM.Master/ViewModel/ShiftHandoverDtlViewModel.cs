@@ -30,7 +30,7 @@ namespace CRM.Master.ViewModel {
         #region Constructor
         public ShiftHandoverDtlViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
-            ShowResultData = new GetShiftHandoverResult();
+            ShowResultData = new GetShiftHandoverLstResult();
         }
         #endregion
 
@@ -44,13 +44,13 @@ namespace CRM.Master.ViewModel {
         private bool _isHiddenCnt;
         private Int32? __sequenceNo;
         private bool __isSelectedItem;
-        private GetShiftHandoverResult __showResultData;
+        private GetShiftHandoverLstResult __showResultData;
         private ObservableCollection<Option> __statusLst;
         private List<Option> __shiftPeriod;
         private ObservableCollection<Option> __departmentLst;
         private ObservableCollection<Option> __serviceCounterLst;
         private UcUpdatedbyViewModel __ucUpdatedbyVM;
-        private GetShiftHandoverResult _oldShiftHandoverResult;
+        private GetShiftHandoverLstResult _oldShiftHandoverResult;
         private bool __isFirstLoad;
         #endregion
 
@@ -131,7 +131,7 @@ namespace CRM.Master.ViewModel {
                 RaisePropertyChanged("ServiceCounterLst");
             }
         }
-        public GetShiftHandoverResult ShowResultData {
+        public GetShiftHandoverLstResult ShowResultData {
             get { return __showResultData; }
             set {
                 if (__showResultData != null)
@@ -223,7 +223,7 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.SaveCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.SearchCommand, false);
-            _oldShiftHandoverResult = new GetShiftHandoverResult();
+            _oldShiftHandoverResult = new GetShiftHandoverLstResult();
             LoadDropDownData();
             ShowResultData.wShiftDt = DateTime.Now.Date;
             ShowResultData.wStatus = (char)Status.Active;
@@ -232,9 +232,9 @@ namespace CRM.Master.ViewModel {
             _oldShiftHandoverResult.wStatus = ShowResultData.wStatus;
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 __isFirstLoad = true;
-                ShowResultData = new GetShiftHandoverResult();
-                GetShiftHandoverResult _shiftHandoverResult = ParamIn.bData as GetShiftHandoverResult;
-                _oldShiftHandoverResult = (GetShiftHandoverResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
+                ShowResultData = new GetShiftHandoverLstResult();
+                GetShiftHandoverLstResult _shiftHandoverResult = ParamIn.bData as GetShiftHandoverLstResult;
+                _oldShiftHandoverResult = (GetShiftHandoverLstResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
                 if (_shiftHandoverResult != null) {
                     if (_shiftHandoverResult.wStatus.Equals((char)Status.Terminate)) {
                         IsActive = false;
@@ -262,7 +262,7 @@ namespace CRM.Master.ViewModel {
                 ShowResultData.wStatus = (char)Status.Active;
                 ShowResultData.wDepartment = LoginInfo.wDept;
                 Department = LoginInfo.wDept;
-                ObservableCollection<GetShiftHandoverResult> record = ParamIn.bData as ObservableCollection<GetShiftHandoverResult>;
+                ObservableCollection<GetShiftHandoverLstResult> record = ParamIn.bData as ObservableCollection<GetShiftHandoverLstResult>;
                 if (record != null && record.Count > 0) {
                     ShowResultData.wSeqNo = record.Max(obj => obj.wSeqNo) + 1;
                     SequenceNo = record.Max(obj => obj.wSeqNo) + 1;
@@ -299,14 +299,14 @@ namespace CRM.Master.ViewModel {
         }
         private void LoadShift(string Dept) {
             List<Option> ShiftList = new List<Option>();
-            GetShiftPeriodByDepartmentRp _u = __repository.GetShiftPeriodByDepartment(new GetShiftPeriodByDepartmentRt { pwDepartment = Dept, bIp = LoginInfo.wCurrentIp });
+            var _u = __repository.GetShiftByDepartment(new GetShiftByDepartmentRt { pDepartment = Dept, bIp = LoginInfo.wCurrentIp });
             ShiftList.Add(new Option { Title = string.Empty, Key = " " });
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+            if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
                 if (__isFirstLoad) {
-                    foreach (GetShiftPeriodByDepartmentResult result in _u.wLst)
+                    foreach (var result in _u.wLst)
                         ShiftList.Add(new Option { Title = result.wName, Key = result.RowID.ToString() });
                 } else {
-                    foreach (GetShiftPeriodByDepartmentResult result in _u.wLst.Where(obj => obj.wStatus == 'A'))
+                    foreach (var result in _u.wLst.Where(obj => obj.wStatus == 'A'))
                         ShiftList.Add(new Option { Title = result.wName, Key = result.RowID.ToString() });
                 }
             }
@@ -390,29 +390,28 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SaveCommand() {
             try {
-                List<SetShiftHandoverDetailsResult> list = new List<SetShiftHandoverDetailsResult>();
-                list.Add(
-                     new SetShiftHandoverDetailsResult {
+                SetShiftHandoverRt rt = new SetShiftHandoverRt();
+                SetShiftHandoverRp rp = new SetShiftHandoverRp();
+                rt.bIp = LoginInfo.wCurrentIp;
+                rt.pLst = new[] {
+                    new SetShiftHandoverResult {
                          RowID = ShowResultData.RowID,
                          wDepartment = Department,
                          wShiftDt = ShowResultData.wShiftDt,
                          wCounterRid = ShowResultData.wCounterRid,
                          wShiftRid = ShowResultData.wShiftRid,
-                         wRemark = String.IsNullOrEmpty(ShowResultData.wRemark) ? " " : ShowResultData.wRemark,
+                         wRemark = ShowResultData.wRemark.IsNull(string.Empty),
                          wSeqNo = (int)SequenceNo,
                          wStatus = ShowResultData.wStatus,
                          wCrtBy = base.UpdateUserRid ?? 0,
                          wCrtDt = DateTime.Now,
                          wUpdBy = base.UpdateUserRid ?? 0,
                          wUpdDt = DateTime.Now,
-                     });
-                SetShiftHandoverDetailsRt rt = new SetShiftHandoverDetailsRt();
-                SetShiftHandoverDetailsRp rp = new SetShiftHandoverDetailsRp();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
+                     }
+                };
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
-                rp = __repository.SetShiftHandoverDetails(rt, ParamIn.bActionType);
+                rp = __repository.SetShiftHandover(rt, ParamIn.bActionType);
 
                 if (!rp.msg.Equals("OK") && rp.msg.Contains("50001")) {
                     string _msg = rp.msg.Replace("(50001)", "");
@@ -432,7 +431,7 @@ namespace CRM.Master.ViewModel {
         #region ResetCommand
         public override void Run_ResetCommand() {
             if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                ShowResultData = new GetShiftHandoverResult();
+                ShowResultData = new GetShiftHandoverLstResult();
                 LoadDropDownData();
                 ShiftPeriod = new List<Option>();
                 ShowResultData.wShiftDt = DateTime.Now.Date;

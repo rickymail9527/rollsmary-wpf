@@ -132,7 +132,7 @@ namespace CRM.Booking.Service {
 
         GetBookingFerryLstRp GetBookingFerryLst(GetBookingFerryLstRt pRt);
 
-        GetTicketPricingRp GetTicketPricing(GetTicketPricingRt pRt);
+        GetTicketPricingLstRp GetTicketPricingLst(GetTicketPricingLstRt pRt);
 
         SetTicketPricingRp SetTicketPricing(SetTicketPricingRt pRt, ActionType pType);
 
@@ -404,6 +404,6 @@ namespace CRM.Booking.Service {
 
         GetAirportListForBookingRp GetAirportList(GetAirportListForBookingRt pRt);
 
-        GetHotelListRp GetHotelList(GetHotelListRt pRt);
+        GetHotelRp GetHotel(GetHotelRt pRt);
     }
 }

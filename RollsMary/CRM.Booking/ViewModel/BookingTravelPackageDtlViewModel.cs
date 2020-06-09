@@ -1097,7 +1097,7 @@ namespace CRM.Booking.ViewModel {
                          () => _travelPackageLst = Utils.GetLookupList(CRMConstant.PackageType),
                          () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
                          () => _travelPackageTypeLst = LoadTravelPackageType(),
-                         () => _travelAgencyLst = TravelAgencyList.GetTravelPkgTravelAgencyLst());
+                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetTravelPkgTravelAgencyLst());
                 });
 
                 CityLst = _cityLst;
@@ -1115,10 +1115,7 @@ namespace CRM.Booking.ViewModel {
             var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty, IsEnabled = true } };
 
             var _rt = new GetTravelPackageTypeLstRt() {
-                pStatus = ' ',
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 

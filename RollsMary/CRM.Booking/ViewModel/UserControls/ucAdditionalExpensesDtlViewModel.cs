@@ -1005,7 +1005,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                         () => _paymentMethodLst = this.LoadPaymentMethod(),
                         () => _expenseTypeLst = this.LoadExpenseType(),
                         () => _giftReasonLst = Helper.Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _travelAgencyList = TravelAgencyList.GetAddExpTravelAgencyLst(),
+                        () => _travelAgencyList = TravelAgencyLst.GetAddExpTravelAgencyLst(),
                         () => _spaLst = this.LoadSpa(),
                         () => _restaurantSettingsLst = this.LoadRestaurantSettings());
                 });

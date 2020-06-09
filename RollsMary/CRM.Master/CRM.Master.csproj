@@ -104,22 +104,6 @@
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Model\Messages\EditTaskSheetTypeMessage.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Provider\HotelRoomSuggestionProvider.cs" />
-    <Compile Include="Provider\CitySuggestionProvider.cs" />
-    <Compile Include="Provider\DepartureSuggestionProvider.cs" />
-    <Compile Include="Provider\HotelCodeSuggestionProvider.cs" />
-    <Compile Include="Provider\PersonTraveIssueAtSuggestionProvider.cs" />
-    <Compile Include="Provider\RouteHeliRegionSuggestionProvider.cs" />
-    <Compile Include="Provider\ServiceCounterSuggestionProvider.cs" />
-    <Compile Include="Provider\TypeRegionSuggestionProvider.cs" />
-    <Compile Include="Provider\RouteFerryRegionSuggestionProvider.cs" />
-    <Compile Include="Provider\ExpenseTypeRegionSuggestionProvider.cs" />
-    <Compile Include="Provider\RollexCompRegionSuggestionProvider.cs" />
-    <Compile Include="Provider\LineGrpSuggestionProvider.cs" />
-    <Compile Include="Provider\EvenCodeRegionSuggestionProvider.cs" />
-    <Compile Include="Provider\SellingCounterSuggestionProvider.cs" />
-    <Compile Include="Provider\NationalitySuggestionProvider.cs" />
-    <Compile Include="Provider\RegionMasterSuggestionProvider.cs" />
     <Compile Include="Service References\MasterService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -144,7 +128,6 @@
     <Compile Include="ViewModel\HotelRoomNameSettingLstViewModel.cs" />
     <Compile Include="ViewModel\HotelSettingDtlViewModel.cs" />
     <Compile Include="ViewModel\HotelSettingLstViewModel.cs" />
-    <Compile Include="ViewModel\PreferenceTypeDtlViewModel.cs" />
     <Compile Include="ViewModel\CasinoCardDtlViewModel.cs" />
     <Compile Include="ViewModel\RelationShipDtlViewModel.cs" />
     <Compile Include="ViewModel\RoomAllotmentNameDtlViewModel.cs" />
@@ -157,13 +140,10 @@
     <Compile Include="ViewModel\RoomSellingPriceAndCostLstViewModel.cs" />
     <Compile Include="ViewModel\RouteHeliDtlViewModel.cs" />
     <Compile Include="ViewModel\RouteHeliLstViewModel.cs" />
-    <Compile Include="ViewModel\RouteTicketDtlViewModel.cs" />
-    <Compile Include="ViewModel\RouteTicketLstViewModel.cs" />
     <Compile Include="ViewModel\PersonTravelDocDtlViewModel.cs" />
     <Compile Include="ViewModel\PersonDtlViewModel.cs" />
     <Compile Include="ViewModel\PersonLstViewModel.cs" />
     <Compile Include="ViewModel\PersonTravelDocLstViewModel.cs" />
-    <Compile Include="ViewModel\DepartmentTeamDtlViewModel.cs" />
     <Compile Include="ViewModel\ExpenseSubtypeDtlViewModel.cs" />
     <Compile Include="ViewModel\ServiceCounterLogBookDtlViewModel.cs" />
     <Compile Include="ViewModel\ServiceCounterLogBookLstViewModel.cs" />
@@ -185,7 +165,6 @@
     <Compile Include="ViewModel\TravelAgencyLstViewModel.cs" />
     <Compile Include="ViewModel\RouteFerryDtlViewModel.cs" />
     <Compile Include="ViewModel\RouteFerryLstViewModel.cs" />
-    <Compile Include="ViewModel\DepartmentTeamLstViewModel.cs" />
     <Compile Include="ViewModel\CRMLookUpLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="ViewModel\ServiceCounterDtlViewModel.cs" />
@@ -250,9 +229,6 @@
     <Compile Include="View\CasinoCardDtlView.xaml.cs">
       <DependentUpon>CasinoCardDtlView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\PreferenceTypeDtlView.xaml.cs">
-      <DependentUpon>PreferenceTypeDtlView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="View\RelationShipDtlView.xaml.cs">
       <DependentUpon>RelationShipDtlView.xaml</DependentUpon>
     </Compile>
@@ -286,12 +262,6 @@
     <Compile Include="View\RouteHeliLstView.xaml.cs">
       <DependentUpon>RouteHeliLstView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\RouteTicketDtlView.xaml.cs">
-      <DependentUpon>RouteTicketDtlView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\RouteTicketLstView.xaml.cs">
-      <DependentUpon>RouteTicketLstView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="View\ExpenseSubtypeDtlView.xaml.cs">
       <DependentUpon>ExpenseSubtypeDtlView.xaml</DependentUpon>
     </Compile>
@@ -306,12 +276,6 @@
     </Compile>
     <Compile Include="View\PersonLstView.xaml.cs">
       <DependentUpon>PersonLstView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\DepartmentTeamLstView.xaml.cs">
-      <DependentUpon>DepartmentTeamLstView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\DepartmentTeamDtlView.xaml.cs">
-      <DependentUpon>DepartmentTeamDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ServiceCounterLogBookDtlView.xaml.cs">
       <DependentUpon>ServiceCounterLogBookDtlView.xaml</DependentUpon>
@@ -457,10 +421,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\PreferenceTypeDtlView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
     <Page Include="View\RelationShipDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -541,27 +501,11 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\RouteTicketDtlView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\RouteTicketLstView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="View\RouteFerryDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\PersonLstView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\DepartmentTeamLstView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\DepartmentTeamDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -680,19 +624,16 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
-    <None Include="Service References\MasterService\CRM.Master.MasterService.ActionAllotHotelRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.ActionAllotmentHotelRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.ActionClientSettingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.ActionRoomAllotRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.ActionRoomAllotmentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.ActionStrCounterRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAgentAuthList_ByAgentCodeInForPassengerRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAirportLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetAirportRp.datasource">
@@ -701,19 +642,19 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetAllotmentHotelDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAllotmentHotelRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAllotmentHotelLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetCmpLineGrpRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetCompanyLineGrpLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetDepartmentTeamRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetCounterLogLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetDocumentByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetEventCodeRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetEventCodeLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetEventLstRp.datasource">
@@ -722,34 +663,31 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetEventRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetExpenseSubtypeRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetExpenseSubtypeLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetExpenseTypeRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetExpenseTypeLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRoomPricingRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRoomRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRoomLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetLookupByLangCdRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRoomPricingLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetLookUpRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetLookupTypeRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetLookUpTypeRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonAuthByAgentCodeInRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonAuthRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonMemberCardRp.datasource">
@@ -764,31 +702,19 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonTravelDocRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonTravelDocLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPreferenceSubtypeRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRestaurantLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPreferenceTypeRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRestaurantSettingByNameRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRestaurantSettingsRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRoomAllotmentRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRoomAllotmentLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetRoomAllotmentServiceCounterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRouteRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRouteTicketRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRouteLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetRptTaskSheetRp.datasource">
@@ -797,31 +723,31 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetServiceCounterContactRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetServiceCounterLogDtRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetServiceCounterLogLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetServiceCounterRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetServiceCounterLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetShiftDetailsRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetShiftByDepartmentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetShiftHandoverRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetShiftHandoverLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetShiftPeriodByDepartmentRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetShiftLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetShowRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetShowLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetShowTicketPriceByShowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetSpaDetailRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetSpaLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTaskSheetTypeForOptionRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetTaskSheetTypeLstRp.datasource">
@@ -830,28 +756,25 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetTaskSheetTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTicketCollectionPointRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTicketCollectionPointLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTravelAgencyRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTravelAgencyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTravelPackageTypeRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTravelPackageTypeLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetVoucherRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetVoucherLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetWorkLogRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetWorkLogLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetAirportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetCounterLogRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.SetDepartmentTeamRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetDocumentRp.datasource">
@@ -887,34 +810,34 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetPersonTravelDocRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.SetRestaurantSettingRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetRestaurantRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetRouteRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.SetRouteTicketRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetServiceCounterContactRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.SetServerCounterLogRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetServiceCounterLogRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetServiceCounterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.SetShiftDetailsRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetShiftHandoverRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.SetShiftHandoverDetailsRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetShiftRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.SetShowDetailsRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetShowRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetShowTicketPriceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.SetSpaDetailRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetSpaRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.SetTaskSheetTypeRp.datasource">

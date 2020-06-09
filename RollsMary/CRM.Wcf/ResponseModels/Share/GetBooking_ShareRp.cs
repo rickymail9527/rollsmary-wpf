@@ -5,9 +5,8 @@ using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Share {
     [DataContract]
-    public class GetBooking_ShareRp : BaseListRp {
+    public class GetBooking_ShareRp : BaseRp {
         [DataMember]
         public List<GetBooking_ShareResult> wLst { get; set; }
     }
-
 }

@@ -1,11 +1,10 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Master {
     [DataContract]
-    public class GetAllotmentHotelDtlRt : BaseListRt {
-
+    public class GetAllotmentHotelDtlRt : BaseRt {
         [DataMember]
-        public long pwAllotmentHotelRid { get; set; }
-        
+        public long pAllotmentHotelRID { get; set; }
     }
 }

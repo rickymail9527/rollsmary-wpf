@@ -3,11 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Master {
-
     [DataContract]
-    public class GetLookUpRp : BaseListRp
-    {
-
+    public class GetLookUpRp : BaseRp {
         [DataMember]
         public List<GetLookUpResult> wLst { get; set; }
     }

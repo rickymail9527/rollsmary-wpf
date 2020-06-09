@@ -6,22 +6,11 @@
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-    xmlns:editors="http://wpfcontrols.com/"
-    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-    xmlns:ignore="http://www.ignore.com"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-    xmlns:providers="clr-namespace:CRM.Master.Provider"
-    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
-    mc:Ignorable="d ignore">
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <local:BaseCore.Resources>
         <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
-        <providers:NationalitySuggestionProvider x:Key="NationalitySuggestionProvider" />
         <convert:CRMStatusConverter x:Key="StatusConverterKey" />
         <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
         <CRMconvert:CRMEventStatusConvert x:Key="EventStatusKey" />
@@ -38,10 +27,7 @@
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <Style
-                    x:Key="TextBoxDerivedStyle"
-                    BasedOn="{StaticResource TextBoxStyle}"
-                    TargetType="TextBox">
+                <Style x:Key="TextBoxDerivedStyle" BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
                     <Setter Property="Width" Value="250" />
                     <Setter Property="Margin" Value="5,0,0,0" />
                 </Style>
@@ -57,10 +43,7 @@
 
             </ResourceDictionary>
         </DockPanel.Resources>
-        <StackPanel
-            Margin="10,0,0,0"
-            DockPanel.Dock="Top"
-            Orientation="Horizontal">
+        <StackPanel Margin="10,0,0,0" DockPanel.Dock="Top" Orientation="Horizontal">
             <DockPanel>
                 <StackPanel>
                     <!--<TextBlock Style="{StaticResource TextStyle_ModuleHeader}">
@@ -105,10 +88,7 @@
                     Style="{StaticResource ButtonStyle_ListView_Edit}" ></Button>-->
                     </TextBlock>
                 </StackPanel>
-                <StackPanel
-                    HorizontalAlignment="Right"
-                    DockPanel.Dock="Right"
-                    Orientation="Horizontal">
+                <StackPanel HorizontalAlignment="Right" DockPanel.Dock="Right" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource TextStyle_Data}">
                         <Run Text="{x:Static lang:Lang.wStatus}" />
                         <Run Text=":" />
@@ -145,18 +125,11 @@
                         <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                     </ResourceDictionary>
                 </DockPanel.Resources>
-                <local:SearchPanelView
-                    d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True,
-                                                     Type=design:SearchPanelViewModel}"
-                    DataContext="{Binding SearchPanelVM}"
-                    DockPanel.Dock="Top" />
+                <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
                 <StackPanel>
                     <StackPanel Orientation="Vertical" />
                     <StackPanel Orientation="Horizontal">
-                        <StackPanel
-                            Margin="5,10,0,10"
-                            Orientation="Horizontal"
-                            Visibility="{Binding IsClientSettingInfo, Converter={StaticResource VisiblityConverter}}">
+                        <StackPanel Margin="5,10,0,10" Orientation="Horizontal" Visibility="{Binding IsClientSettingInfo, Converter={StaticResource VisiblityConverter}}">
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Vertical">
                                 <Grid Margin="5">
                                     <Grid.ColumnDefinitions>
@@ -195,16 +168,8 @@
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal">
-                                                                <Button
-                                                                    Command="{Binding Path=DataContext.editServiceCounterLog, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                    CommandParameter="{Binding}"
-                                                                    IsEnabled="{Binding Path=DataContext.IsShow, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                    Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                                <Button
-                                                                    Command="{Binding Path=DataContext.removeServiceCounterLog, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                                                    CommandParameter="{Binding}"
-                                                                    IsEnabled="{Binding wLogStatus, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}"
-                                                                    Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                                <Button Command="{Binding Path=DataContext.editServiceCounterLog, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" IsEnabled="{Binding Path=DataContext.IsShow, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                                <Button Command="{Binding Path=DataContext.removeServiceCounterLog, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}" CommandParameter="{Binding}" IsEnabled="{Binding wLogStatus, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}" Style="{StaticResource ButtonStyle_ListView_Del}" />
                                                             </StackPanel>
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
@@ -215,10 +180,7 @@
                                                 <GridViewColumn Header="{x:Static lang:Lang.wTitle}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBlock
-                                                                Width="200"
-                                                                Text="{Binding wTitle}"
-                                                                TextWrapping="Wrap" />
+                                                            <TextBlock Width="200" Text="{Binding wTitle}" TextWrapping="Wrap" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -230,10 +192,7 @@
                                                 <GridViewColumn Header="{x:Static lang:Lang.wHighAttentionEvent}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <CheckBox
-                                                                HorizontalAlignment="Center"
-                                                                IsChecked="{Binding wIsImportantEvent, Converter={StaticResource CheckBoxValConverter}}"
-                                                                IsEnabled="False" />
+                                                            <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsImportantEvent, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -243,10 +202,7 @@
                                     </b:ListViewEx>
                                 </Border>
                                 <StackPanel DockPanel.Dock="Bottom">
-                                    <uc:UcPagerView
-                                        x:Name="pvShiftPeriod"
-                                        HorizontalAlignment="Right"
-                                        DataContext="{Binding UcPagerVM}" />
+                                    <uc:UcPagerView x:Name="pvShiftPeriod" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" />
                                 </StackPanel>
                             </StackPanel>
                         </StackPanel>

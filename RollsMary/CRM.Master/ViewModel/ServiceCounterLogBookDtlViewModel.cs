@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -135,7 +136,7 @@ namespace CRM.Master.ViewModel {
         }
 
         private void AddServiceCounterLog(object pRecord) {
-            var log = ParamIn.bData as GetCounterLogSheetResult;
+            var log = ParamIn.bData as GetServiceCounterLogLstResult;
             var result = new GetCounterLogLstResult() {
                 wCompName = log.wCompName,
                 wCompNo = log.wCompNo,
@@ -252,12 +253,12 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                GetCounterLogSheetResult _serviceCounterLogResult = ParamIn.bData as GetCounterLogSheetResult;
+                var _serviceCounterLogResult = ParamIn.bData as GetServiceCounterLogLstResult;
                 ServiceCounter = _serviceCounterLogResult.wCounterName;
                 ServiceCounterNo = _serviceCounterLogResult.wCounterCode;
                 ServiceCounterRid = _serviceCounterLogResult.wCounterRid;
                 ServiceDate = _serviceCounterLogResult.wDate.GetValueOrDefault(DateTime.Now).ToString("yyyy-MM-dd"); //DateTime.Now.ToString("yyyy-MM-dd");//(_personResult.wDate).ToString("yyyy-MM-dd");
-                WStatusName = _serviceCounterLogResult.wStatus;
+                WStatusName = $"{_serviceCounterLogResult.wStatus}";
                 LoadServiceCounterLogData((DateTime)_serviceCounterLogResult.wDate, _serviceCounterLogResult.wCounterRid);
                 this.SearchPanelVM.UcDateVM.wDate = Convert.ToDateTime(ServiceDate);
                 __spvm.wText1 = ServiceCounter;
@@ -269,24 +270,24 @@ namespace CRM.Master.ViewModel {
 
         #region PersonTravelDocInfo
         private async void LoadServiceCounterLogData(DateTime dtime, long? wCounterRid) {
-            GetServiceCounterLogDtRt _rt = new GetServiceCounterLogDtRt() {
-                wCounterRid = wCounterRid ?? 0,
+            var _rt = new GetCounterLogLstRt() {
+                pCounterRID = wCounterRid ?? 0,
                 pDate = dtime,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = _UcPagerVM.PageNum,
                 bPageSize = _UcPagerVM.PageSize,
                 bIp = LoginInfo.wCurrentIp
             };
-            GetServiceCounterLogDtRp _u = await __repository.GetServiceCounterLogDtAsync(_rt, LoginInfo.wUsrSysLang);
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+            var _u = await Task.Run(() => __repository.GetCounterLogLst(_rt));
+            if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
                 ServiceCounterDtData = new ObservableCollection<GetCounterLogLstResult>(_u.wLst);
-                _UcPagerVM.RecordCount = _u.wRecordCount ?? 0;
+                _UcPagerVM.RecordCount = _u.wLst[0].wRecordCount ?? 0;
             } else {
                 ServiceCounterDtData = null;
                 _UcPagerVM.RecordCount = 0;
             }
 
-            if (!_u.msg.Equals("OK") && _u.wRecordCount == null) {
+            if (!_u.msg.Equals("OK") && _u.wLst?.Length == null) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Search ServiceCounterLog", _u.msg));
             }
             // __spvm.wText3 = _u.wRecordCount.ToString() ?? "0";//記錄數随着查出来的記錄數总数改变
@@ -315,7 +316,7 @@ namespace CRM.Master.ViewModel {
                 wCrtBy = LoginInfo.wUserRid ?? 0,
                 wDateTime = Convert.ToDateTime(ServiceDate)
             } };
-            SetServerCounterLogRp _ult = __repository.SetServerCounterLog(_result, ActionType.INSERT);
+            var _ult = __repository.SetServiceCounterLog(_result, ActionType.INSERT);
             if (!_ult.msg.Equals("OK")) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", _ult.msg));
                 return;

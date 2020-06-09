@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
-
     [DataContract]
-    public class GetSMSLangByAgentCodeInRp : BaseListRp {
-
+    public class GetSMSLangByAgentCodeInRp : BaseRp {
         [DataMember]
         public List<GetSMSLangByAgentCodeInResult> wLst { get; set; }
     }

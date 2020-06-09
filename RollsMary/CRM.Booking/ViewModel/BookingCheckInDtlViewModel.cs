@@ -687,7 +687,7 @@ namespace CRM.Booking.ViewModel {
 
 
             if (!string.IsNullOrWhiteSpace(DepartAirport) || !string.IsNullOrWhiteSpace(Destination)) {
-                var _airportLst = CRM.Share.Global.OptionLst.AirportList.GetAirportLst(true);
+                var _airportLst = CRM.Share.Global.OptionLst.AirportLst.Get(true);
                 SelectedDestination = _airportLst?.FirstOrDefault(item => item.Key == BookingCheckInServiceResult.wDestination);
                 SelectedDepartAirport = _airportLst?.FirstOrDefault(item => item.Key == BookingCheckInServiceResult.wDepartAirport);
             }
@@ -1022,9 +1022,9 @@ namespace CRM.Booking.ViewModel {
                         () => this.LoadProgramAgentLst(),
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                         () => _giftReasonLst = Utils.GetLookupList("GIFT_REASON"),
-                        () => _supplierLst = TravelAgencyList.GetCheckInTravelAgencyLst(),
-                        () => _airportLst = AirportList.GetAirportLst(false),
-                        () => _ticketCollectionPointLst = TicketCollectionPointList.GetCheckInTicketCollectionPointLst());
+                        () => _supplierLst = TravelAgencyLst.GetCheckInTravelAgencyLst(),
+                        () => _airportLst = Share.Global.OptionLst.AirportLst.Get(false),
+                        () => _ticketCollectionPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetCheckInTicketCollectionPointLst());
                 });
 
                 PaymentMethodLst = _paymentMethodLst;

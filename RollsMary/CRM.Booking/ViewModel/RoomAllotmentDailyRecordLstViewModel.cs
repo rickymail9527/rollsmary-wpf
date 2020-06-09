@@ -252,13 +252,13 @@ namespace CRM.Booking.ViewModel {
         private List<Option> LoadHotel() {
             var _hotelLst = new List<Option>() { new Option { Title = string.Empty, Key = "" } };
 
-            var _rt = new GetHotelListRt() {
+            var _rt = new GetHotelRt() {
                 pOnlyBaseHotel = 'Y',
                 pBookingRid = 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetHotelList(_rt);
+            var _rp = __repository.GetHotel(_rt);
             _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
             return _hotelLst;

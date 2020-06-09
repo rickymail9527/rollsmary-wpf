@@ -1173,8 +1173,8 @@ namespace CRM.Booking.ViewModel {
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                         () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
                         () => _showList = this.LoadShows(),
-                        () => _travelAgencyList = TravelAgencyList.GetShowTicketTravelAgencyLst(),
-                        () => _ticketCollectionPointList = TicketCollectionPointList.GetShowTicketCollectionPointLst()
+                        () => _travelAgencyList = Share.Global.OptionLst.TravelAgencyLst.GetShowTicketTravelAgencyLst(),
+                        () => _ticketCollectionPointList = Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicketCollectionPointLst()
                     );
                 });
 

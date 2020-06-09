@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace CRM.Share.ViewModel {
@@ -269,7 +270,7 @@ namespace CRM.Share.ViewModel {
                     bPageNum = UcPagerVM.PageNum,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetUnqualifiedLstRp _u = await _repository.GetUnqualifiedLstAsync(_rt);
+                GetUnqualifiedLstRp _u = await Task.Run(() => _repository.GetUnqualifiedLst(_rt));
                 if (_u.msg == "OK") {
                     if (_u != null) {
                         UnqualifiedLstResultData = new ObservableCollection<GetUnqualifiedLstResult>(_u.wLst);

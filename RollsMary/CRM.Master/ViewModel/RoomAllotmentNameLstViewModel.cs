@@ -15,8 +15,10 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Master.ViewModel {
@@ -39,7 +41,7 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        #region PRIVATE FIELDS
+        #region FIELDS
         private IMasterRepository __repository;
         #endregion
 
@@ -71,9 +73,9 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private ObservableCollection<GetRoomAllotment_MasterResult> __roomAllotmentLst;
-        public ObservableCollection<GetRoomAllotment_MasterResult> RoomAllotmentLst {
-            get { return __roomAllotmentLst ?? (__roomAllotmentLst = new ObservableCollection<GetRoomAllotment_MasterResult>()); }
+        private ObservableCollection<GetRoomAllotmentLstResult> __roomAllotmentLst;
+        public ObservableCollection<GetRoomAllotmentLstResult> RoomAllotmentLst {
+            get { return __roomAllotmentLst ?? (__roomAllotmentLst = new ObservableCollection<GetRoomAllotmentLstResult>()); }
             set { Set(() => RoomAllotmentLst, ref __roomAllotmentLst, value); }
         }
 
@@ -85,14 +87,14 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         #region ICOMMAND
-        private ICommand __editRoomAllotmentCommand;
-        public ICommand EditRoomAllotmentCommand {
-            get { return __editRoomAllotmentCommand ?? (__editRoomAllotmentCommand = new RelayCommand<GetRoomAllotment_MasterResult>(EditRoomAllotment)); }
+        private ICommand __editCommand;
+        public ICommand EditCommand {
+            get { return __editCommand ?? (__editCommand = new RelayCommand<GetRoomAllotmentLstResult>(Edit)); }
         }
 
-        private ICommand __removeRoomAllotmentCommand;
-        public ICommand RemoveRoomAllotmentCommand {
-            get { return __removeRoomAllotmentCommand ?? (__removeRoomAllotmentCommand = new RelayCommand<GetRoomAllotment_MasterResult>(RemoveRoomAllotment)); }
+        private ICommand __removeCommand;
+        public ICommand RemoveCommand {
+            get { return __removeCommand ?? (__removeCommand = new RelayCommand<GetRoomAllotmentLstResult>(Remove)); }
         }
         #endregion
 
@@ -113,19 +115,16 @@ namespace CRM.Master.ViewModel {
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
-            Set_CommandEnable(CommandLst.SaveCommand, false);
 
             this.SearchStr = null;
 
             this.OnLoaded();
         }
 
-        private void OnLoaded() {
+        private async void OnLoaded() {
             this.IsBusy = true;
 
-            StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
-
-            this.SearchPanelVM = this.GetSearchPanelVM();
+            await this.LoadSearchPanelData();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -157,7 +156,7 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteRoomAllotment(pParam.bData as GetRoomAllotment_MasterResult);
+            OnDeleteRoomAllotment(pParam.bData as GetRoomAllotmentLstResult);
         }
         #endregion
 
@@ -180,13 +179,32 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        #region ASYNC CALL
+        #region Load Data
+        private async Task LoadSearchPanelData() {
+            try {
+                ObservableCollection<Option> _statusLst = null;
+
+                await Task.Run(() => {
+                    Parallel.Invoke(
+                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS")
+                    );
+                });
+
+                StatusLst = _statusLst;
+
+                this.SearchPanelVM = this.GetSearchPanelVM();
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+        }
+
         private async Task LoadData() {
             try {
                 var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
-                    RoomAllotmentLst = new ObservableCollection<GetRoomAllotment_MasterResult>(list);
+                    RoomAllotmentLst = new ObservableCollection<GetRoomAllotmentLstResult>(list);
                     UcPagerVM.RecordCount = list.First()?.wRecordCount ?? 0;
 
                     SearchPanelVM.ShowShortSearchPanel();
@@ -199,22 +217,22 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private GetRoomAllotmentRp LoadData(int pageNum, int pageSize) {
-            var _rt = new GetRoomAllotmentRt() {
+        private GetRoomAllotmentLstRp LoadData(int pPageNum, int pPageSize) {
+            var _rt = new GetRoomAllotmentLstRt() {
                 pName = SearchPanelVM.wText1,
                 pCode = SearchPanelVM.wText2,
                 pStatus = SearchPanelVM.UcList1VM.Key.IsNull(""),
-                bPageNum = UcPagerVM.PageNum,
-                bPageSize = UcPagerVM.PageSize,
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetRoomAllotment(_rt);
+            return __repository.GetRoomAllotmentLst(_rt);
         }
 
-        private GetRoomAllotment_MasterResult[] LoadDataCallback(GetRoomAllotmentRp _rp) {
-            GetRoomAllotment_MasterResult[] _lst = null;
+        private GetRoomAllotmentLstResult[] LoadDataCallback(GetRoomAllotmentLstRp _rp) {
+            var _lst = default(GetRoomAllotmentLstResult[]);
 
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
@@ -248,8 +266,8 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        #region Function
-        private async void EditRoomAllotment(GetRoomAllotment_MasterResult result) {
+        #region PRIVATE FUNCTION
+        private async void Edit(GetRoomAllotmentLstResult result) {
             var _param = new ModelBase() {
                 bRowID = result.RowID,
                 bData = result,
@@ -263,45 +281,43 @@ namespace CRM.Master.ViewModel {
             this.IsBusy = false;
         }
 
-        private void RemoveRoomAllotment(GetRoomAllotment_MasterResult result) {
+        private void Remove(GetRoomAllotmentLstResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result });
             }
         }
 
-        private async void OnDeleteRoomAllotment(GetRoomAllotment_MasterResult result) {
+        private async void OnDeleteRoomAllotment(GetRoomAllotmentLstResult result) {
             if (!this.IsBusy) {
                 try {
                     // Check經手人，如果沒有，提示經手人錯誤
-                    long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
-                    if (_wUpdBy <= 0)
+                    long pUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                    if (pUpdBy <= 0)
                         throw new ArgumentException(Lang.global_msgMissActionCode);
 
                     this.IsBusy = true;
 
-                    var _rt = new ActionRoomAllotRt {
+                    var _rt = new ActionRoomAllotmentRt {
                         bActionType = 'D',
                         bNonceToken = Guid.NewGuid().ToString(),
                         bMainCompNo = LoginInfo.wCompMainNo,
                         bIp = LoginInfo.wCurrentIp
                     };
-                    _rt.pResult = new ActionRoomAllotSubRt {
-                        pRoomAllotmentResult = new SetRoomAllotmentResult {
-                            RowID = result.RowID,
-                            wCode = result.wCode,
-                            wRemark = result.wRemarks,
-                            wName = result.wName,
-                            wSeqNo = result.wSeqNo,
-                            wStatus = 'T',
-                            wUpdDt = DateTime.Now,
-                            wUpdBy = _wUpdBy
-                        },
-                        pServiceCounterAllotmentResult = new SetServiceCounterAllotmentResult[0]
+                    _rt.pRoomAllotmentResult = new SetRoomAllotmentResult {
+                        RowID = result.RowID,
+                        wCode = result.wCode,
+                        wRemark = result.wRemarks,
+                        wName = result.wName,
+                        wSeqNo = result.wSeqNo,
+                        wStatus = 'T',
+                        wUpdDt = DateTime.Now,
+                        wUpdBy = pUpdBy
                     };
+                    _rt.pServiceCounterAllotmentResult = new SetServiceCounterAllotmentResult[0];
 
                     var _rp = await Task.Run(() => __repository.ActionRoomAllotment(_rt, ActionType.DELETE));
                     if (_rp.msg != "OK") {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Room Allotment", ActionType.DELETE.ToString(), _rp.msg));
+                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Room Allotment Delete", _rp.msg));
                     } else {
                         await this.LoadData();
                     }
@@ -315,7 +331,10 @@ namespace CRM.Master.ViewModel {
 
         public SearchPanelViewModel GetSearchPanelVM() {
             var _spvm = new SearchPanelViewModel(this.FunctionCd) {
-                SearchPanelModel = new List<SearchPanelModel>()
+                ItemList = new DataList<Option>(),
+                SelectedItem = new Option(),
+                SearchPanelModel = new List<SearchPanelModel>(),
+                ItemListConfig = true
             };
 
             _spvm.SearchPanelModel.Add(
@@ -344,7 +363,7 @@ namespace CRM.Master.ViewModel {
                     pSeq = 3,
                     pParentPanel = ParentPanel.NormalPanel,
                     pUcList_ItemList = StatusLst.ToList(),
-                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                    pUcList_SelectionMode = SelectionMode.Single,
                     pUcList_ShowType = UcListShowType.ComboBox
                 });
 

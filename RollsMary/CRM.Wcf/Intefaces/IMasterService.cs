@@ -6,34 +6,21 @@ using System.ServiceModel;
 using System.ServiceModel.Web;
 
 namespace CRM.Wcf.Interfaces {
-    // NOTE: You can use the "Rename" command on the "Refactor" menu to change the interface name "ICRMService" in both code and config file together.
     [ServiceContract]
     public interface IMasterService {
-
-        #region HotelRoomPricing
+        #region Document
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRoomPricingRecord")]
-        GetHotelRoomPricingRp GetHotelRoomPricing(GetHotelRoomPricingRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/SetDocument")]
+        SetDocumentRp SetDocument(SetDocumentRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetHotelRoomPricingRecord")]
-        SetHotelRoomPricingRp SetHotelRoomPricing(SetHotelRoomPricingRt pRt, ActionType type);
-        #endregion              
-
-        #region 服務計數器        
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetLookupByLangCd")]
-        GetLookupByLangCdRp GetLookupByLangCd(GetCounterRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByRowID")]
+        GetDocumentByRowIDRp GetDocumentByRowID(GetDocumentByRowIDRt pRt);
         #endregion
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetLookup")]
-        GetLookUpRp GetLookUp(GetLookUpRt pRt);
-
+        #region mLookUp
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetLookUp")]
@@ -41,63 +28,120 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetLookupType")]
-        GetLookupTypeRp GetLookupType();
-
-        #region ExpenseType     
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetExpenseType")]
-        SetExpenseTypeRp SetExpenseType(SetExpenseTypeRt pRt, ActionType type);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetLookUp")]
+        GetLookUpRp GetLookUp(GetLookUpRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetExpenseType")]
-        GetExpenseTypeRp GetExpenseType(GetExpenseTypeRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetLookUpType")]
+        GetLookUpTypeRp GetLookUpType();
+        #endregion
 
+        #region Hotel、Room、Allotment、Quantity、Price
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetHotel")]
+        SetHotelRp SetHotel(SetHotelRt pRt, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelLst")]
+        GetHotelLstRp GetHotelLst(GetHotelLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetHotelRoom")]
+        SetHotelRoomRp SetHotelRoom(SetHotelRoomRt pRt, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRoomLst")]
+        GetHotelRoomLstRp GetHotelRoomLst(GetHotelRoomLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetHotelRoomPricing")]
+        SetHotelRoomPricingRp SetHotelRoomPricing(SetHotelRoomPricingRt pRt, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRoomPricingLst")]
+        GetHotelRoomPricingLstRp GetHotelRoomPricingLst(GetHotelRoomPricingLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ActionRoomAllotment")]
+        ActionRoomAllotmentRp ActionRoomAllotment(ActionRoomAllotmentRt pRt, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomAllotmentLst")]
+        GetRoomAllotmentLstRp GetRoomAllotmentLst(GetRoomAllotmentLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ActionAllotmentHotel")]
+        ActionAllotmentHotelRp ActionAllotmentHotel(ActionAllotmentHotelRt pRt, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAllotmentHotelLst")]
+        GetAllotmentHotelLstRp GetAllotmentHotelLst(GetAllotmentHotelLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAllotmentHotelDtl")]
+        GetAllotmentHotelDtlRp GetAllotmentHotelDtl(GetAllotmentHotelDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomAllotmentServiceCounter")]
+        GetRoomAllotmentServiceCounterRp GetRoomAllotmentServiceCounter(GetRoomAllotmentServiceCounterRt pRt);
         #endregion
 
         #region Service Counter
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/ActionServiceCounter")]
-        ActionStrCounterRp ActionServiceCounter(ActionStrCounterRt pRt, ActionType type);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounter")]
-        GetServiceCounterRp GetServiceCounter(GetServiceCounterRt pRt, string pwLangCd);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetServiceCounter")]
         SetServiceCounterRp SetServiceCounter(SetServiceCounterRt pRt, ActionType type);
-        #endregion
 
-        #region Service Counter Log
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounterLogLst")]
-        GetServiceCounterLogLstRp GetServiceCounterLogLst(GetServiceCounterLogLstRt pRt, string pwLangCd);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounterLst")]
+        GetServiceCounterLstRp GetServiceCounterLst(GetServiceCounterLstRt pRt);
+
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounterLogDt")]
-        GetServiceCounterLogDtRp GetServiceCounterLogDt(GetServiceCounterLogDtRt pRt, string pwLangCd);
-        #endregion
-
-        #region ServiceCounterContact
+        [WebInvoke(Method = "POST", UriTemplate = "/SetServiceCounterContact")]
+        SetServiceCounterContactRp SetServiceCounterContact(SetServiceCounterContactRt pRt, ActionType type);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounterContact")]
-        GetServiceCounterContactRp GetServiceCounterContact(GetServiceCounterContactRt pRt, string pwLangCd);
+        GetServiceCounterContactRp GetServiceCounterContact(GetServiceCounterContactRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetServiceCounterLog")]
+        SetServiceCounterLogRp SetServiceCounterLog(SetServiceCounterLogRt pRt, ActionType type);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounterLogLst")]
+        GetServiceCounterLogLstRp GetServiceCounterLogLst(GetServiceCounterLogLstRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterLogLst")]
+        GetCounterLogLstRp GetCounterLogLst(GetCounterLogLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCounterLog")]
+        SetCounterLogRp SetCounterLog(SetCounterLogRt pRt, ActionType type);
         #endregion
 
         #region Route
-
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetRoute")]
@@ -105,48 +149,54 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoute")]
-        GetRouteRp GetRoute(GetRouteRt pRt);
-
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRouteLst")]
+        GetRouteLstRp GetRouteLst(GetRouteLstRt pRt);
         #endregion
 
-        #region Department Team
+        #region Expense Type
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetDepartmentTeam")]
-        GetDepartmentTeamRp GetDepartmentTeam(GetDepartmentTeamRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/SetExpenseType")]
+        SetExpenseTypeRp SetExpenseType(SetExpenseTypeRt pRt, ActionType type);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetDepartmentTeam")]
-        SetDepartmentTeamRp SetDepartmentTeam(SetDepartmentTeamRt pRt, ActionType type);
-        #endregion Department Team
+        [WebInvoke(Method = "POST", UriTemplate = "/GetExpenseTypeLst")]
+        GetExpenseTypeLstRp GetExpenseTypeLst(GetExpenseTypeLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetExpenseSubtype")]
+        SetExpenseSubtypeRp SetExpenseSubtype(SetExpenseSubtypeRt pRt, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetExpenseSubtypeLst")]
+        GetExpenseSubtypeLstRp GetExpenseSubtypeLst(GetExpenseSubtypeLstRt pRt);
+        #endregion
 
         #region TravelAgency
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetTravelAgency")]
-        GetTravelAgencyRp GetTravelAgency(GetTravelAgencyRt pRt);
-
-
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTravelAgency")]
         SetTravelAgencyRp SetTravelAgency(SetTravelAgencyRt pRt, ActionType type);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTravelAgencyLst")]
+        GetTravelAgencyLstRp GetTravelAgencyLst(GetTravelAgencyLstRt pRt);
         #endregion
 
         #region TicketCollectionPoint
-
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTicketCollectionPoint")]
         SetTicketCollectionPointRp SetTicketCollectionPoint(SetTicketCollectionPointRt pRt, ActionType type);
+
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetTicketCollectionPoint")]
-        GetTicketCollectionPointRp GetTicketCollectionPoint(GetTicketCollectionPointRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTicketCollectionPointLst")]
+        GetTicketCollectionPointLstRp GetTicketCollectionPointLst(GetTicketCollectionPointLstRt pRt);
         #endregion
 
         #region Person
@@ -158,124 +208,80 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonLst")]
+        GetPersonLstRp GetPersonLst(GetPersonLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetPerson")]
         GetPersonRp GetPerson(GetPersonRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonAuth")]
-        GetPersonAuthRp GetPersonAuth(GetPersonAuthRt pRt);
-        #endregion
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonByAgentCodeIn")]
+        GetPersonByAgentCodeInRp GetPersonByAgentCodeIn(GetPersonByAgentCodeInRt pRt);
 
-        #region PersonTravelDoc     
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonRelationship")]
+        GetPersonRelationshipRp GetPersonRelationship(GetPersonRelationshipRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonPreference")]
+        GetPersonPreferenceRp GetPersonPreference(GetPersonPreferenceRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonMemberCard")]
+        GetPersonMemberCardRp GetPersonMemberCard(GetPersonMemberCardRt pRt);
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetPersonTravelDoc")]
         SetPersonTravelDocRp SetPersonTravelDoc(SetPersonTravelDocRt pRt, ActionType type);
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonTravelDoc")]
-        GetPersonTravelDocRp GetPersonTravelDoc(GetPersonTravelDocRt pRt);
-
-        #endregion
-
-        #region ExpenseSubtype     
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetExpenseSubtype")]
-        SetExpenseSubtypeRp SetExpenseSubtype(SetExpenseSubtypeRt pRt, ActionType type);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetExpenseSubtype")]
-        GetExpenseSubtypeRp GetExpenseSubtype(GetExpenseSubtypeRt pRt);
-        #endregion
-
-        #region RouteTicket
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRouteTicket")]
-        GetRouteTicketRp GetRouteTicket(GetRouteTicketRt pRt);
-
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetRouteTicket")]
-        SetRouteTicketRp SetRouteTicket(SetRouteTicketRt pRt, ActionType type);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonTravelDocLst")]
+        GetPersonTravelDocLstRp GetPersonTravelDocLst(GetPersonTravelDocLstRt pRt);
         #endregion
 
         #region Airport
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAirport")]
-        GetAirportRp GetAirport(GetAirportRt pRt);
-
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetAirport")]
         SetAirportRp SetAirport(SetAirportRt pRt, ActionType type);
 
-        #endregion            
-
-        #region Hotel      
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAirportLst")]
+        GetAirportLstRp GetAirportLst(GetAirportLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetHotelRecord")]
-        SetHotelRp SetHotel(SetHotelRt pRt, ActionType type);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRecord")]
-        GetHotelRp GetHotel(GetHotelRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAirport")]
+        GetAirportRp GetAirport(GetAirportRt pRt);
         #endregion
 
-        #region HotelRoom    
+        #region Client
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetHotelRoomRecord")]
-        SetHotelRoomRp SetHotelRoom(SetHotelRoomRt pRt, ActionType type);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRoomRecord")]
-        GetHotelRoomRp GetHotelRoom(GetHotelRoomRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/ActionClientSetting")]
+        ActionClientSettingRp ActionClientSetting(ActionClientSettingRt pRt, ActionType type);
         #endregion
 
-        #region RoomAllotment      
+        #region Task Sheet  
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/ActionRoomAllotment")]
-        ActionRoomAllotRp ActionRoomAllotment(ActionRoomAllotRt pRt, ActionType type);
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTaskSheetType")]
+        SetTaskSheetTypeRp SetTaskSheetType(SetTaskSheetTypeRt pRt, ActionType type);
 
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomAllotmentRecord")]
-        GetRoomAllotmentRp GetRoomAllotment(GetRoomAllotmentRt pRt);
-        #endregion
-
-        #region RoomAllotmentQuantity
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/ActionAllotmentHotel")]
-        ActionAllotHotelRp ActionAllotmentHotel(ActionAllotmentHotelRt pRt, ActionType type);
-        #endregion
-
-        #region ActionClientSettings
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/ActionClientSettings")]
-        ActionClientSettingRp ActionClientSettings(ActionClientSettingRt pRt, ActionType type);
-        #endregion
-
-        #region  GetTaskSheetTypeLst
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTaskSheetTypeLst")]
         GetTaskSheetTypeLstRp GetTaskSheetTypeLst(GetTaskSheetTypeLstRt pRt);
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTaskSheetType")]
@@ -283,11 +289,60 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetTaskSheetType")]
-        SetTaskSheetTypeRp SetTaskSheetType(SetTaskSheetTypeRt pRt, ActionType type);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTaskSheetTypeForOption")]
+        GetTaskSheetTypeForOptionRp GetTaskSheetTypeForOption(GetTaskSheetTypeForOptionRt pRt);
         #endregion
 
-        #region Show Ticket Setting Action
+        #region Spa
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSpa")]
+        SetSpaRp SetSpa(SetSpaRt pRt, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSpaLst")]
+        GetSpaLstRp GetSpaLst(GetSpaLstRt pRt);
+        #endregion
+
+        #region Shift
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetShift")]
+        SetShiftRp SetShift(SetShiftRt pRt, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetShiftLst")]
+        GetShiftLstRp GetShiftLst(GetShiftLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetShiftHandover")]
+        SetShiftHandoverRp SetShiftHandover(SetShiftHandoverRt pRt, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetShiftHandoverLst")]
+        GetShiftHandoverLstRp GetShiftHandoverLst(GetShiftHandoverLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetShiftByDepartment")]
+        GetShiftByDepartmentRp GetShiftByDepartment(GetShiftByDepartmentRt pRt);
+        #endregion
+
+        #region Show Ticket
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetShow")]
+        SetShowRp SetShow(SetShowRt pRt, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetShowLst")]
+        GetShowLstRp GetShowLst(GetShowLstRt pRt);
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetShowTicketPrice")]
@@ -295,150 +350,39 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetShowDetails")]
-        SetShowDetailsRp SetShowDetails(SetShowDetailsRt pRt, ActionType type);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetShow")]
-        GetShowRp GetShow(GetShowRt pRt);
-
-        #endregion
-
-        #region Spa Settings
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetSpaDetail")]
-        GetSpaDetailRp GetSpaDetail(GetSpaDetailRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetSpaDetail")]
-        SetSpaDetailRp SetSpaDetail(SetSpaDetailRt pRt, ActionType type);
-        #endregion
-
-        #region Shift Details
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetShiftDetails")]
-        SetShiftDetailsRp SetShiftDetails(SetShiftDetailsRt pRt, ActionType type);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetShiftDetails")]
-        GetShiftDetailsRp GetShiftDetails(GetShiftDetailsRt pRt);
-        #endregion
-
-        #region Shift Handover
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetShiftHandover")]
-        GetShiftHandoverRp GetShiftHandover(GetShiftHandoverRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetShiftPeriodByDepartment")]
-        GetShiftPeriodByDepartmentRp GetShiftPeriodByDepartment(GetShiftPeriodByDepartmentRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetSpaDetail")]
-        SetShiftHandoverDetailsRp SetShiftHandoverDetails(SetShiftHandoverDetailsRt pRt, ActionType type);
-        #endregion
-
-        #region Restaurant Setting
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetRestauarntSettingRecord")]
-        SetRestaurantSettingRp SetRestaurantSetting(SetRestaurantSettingRt pRt, ActionType type);
-
-        #endregion
-
-        #region Show Ticket Settings
-
-
-        [OperationInspectorBehavior]
-        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetShowTicketPriceByShowID")]
         GetShowTicketPriceByShowIDRp GetShowTicketPriceByShowID(GetShowTicketPriceByShowIDRt pRt);
-
         #endregion
 
-        #region RoomAllotmentQuantity
+        #region Restaurant
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAllotmentHotel")]
-        GetAllotmentHotelRp GetAllotmentHotel(GetAllotmentHotelRt pRt);
-        #endregion
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRestaurant")]
+        SetRestaurantRp SetRestaurant(SetRestaurantRt pRt, ActionType type);
 
-        #region RoomAllotmentQuantityDtl
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAllotmentHotelDtl")]
-        GetAllotmentHotelDtlRp GetAllotmentHotelDtl(GetAllotmentHotelDtlRt pRt);
-        #endregion
-
-        #region PersonMemberCard     
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonMemberCard")]
-        GetPersonMemberCardRp GetPersonMemberCard(GetPersonMemberCardRt pRt);
-        #endregion
-
-        #region PersonPreference    
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonPreference")]
-        GetPersonPreferenceRp GetPersonPreference(GetPersonPreferenceRt pRt);
-        #endregion
-
-        #region PersonRelationship   
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonRelationship")]
-        GetPersonRelationshipRp GetPersonRelationship(GetPersonRelationshipRt pRt);
-        #endregion
-
-        #region GetPreferenceType     
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPreferenceType")]
-        GetPreferenceTypeRp GetPreferenceType(GetPreferenceTypeRt pRt);
-        #endregion
-
-        #region GetPreferenceSubtype     
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPreferenceSubtype")]
-        GetPreferenceSubtypeRp GetPreferenceSubtype(GetPreferenceSubtypeRt pRt);
-        #endregion
-
-        #region RoomAllotmentServiceCounter
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomAllotmentServiceCounterRecord")]
-        GetRoomAllotmentServiceCounterRp GetRoomAllotmentServiceCounter(GetRoomAllotmentServiceCounterRt pRt);
-
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRestaurantLst")]
+        GetRestaurantLstRp GetRestaurantLst(GetRestaurantLstRt pRt);
         #endregion
 
         #region Event Code
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetEventCode")]
-        GetEventCodeRp GetEventCode(GetEventCodeRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/SetEventCode")]
+        SetEventCodeRp SetEventCode(SetEventCodeRt pRt, ActionType type);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetEventCode")]
-        SetEventCodeRp SetEventCode(SetEventCodeRt pRt, ActionType type);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEventCodeLst")]
+        GetEventCodeLstRp GetEventCodeLst(GetEventCodeLstRt pRt);
         #endregion
 
         #region Work Log
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetWorkLog")]
-        GetWorkLogRp GetWorkLog(GetWorkLogRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetWorkLogLst")]
+        GetWorkLogLstRp GetWorkLogLst(GetWorkLogLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -446,93 +390,41 @@ namespace CRM.Wcf.Interfaces {
         GetRptTaskSheetRp GetRptTaskSheet(GetRptTaskSheetRt pRt);
         #endregion
 
-        #region GetPersonAuthByAgentCodeIn
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPersonAuthByAgentCodeIn")]
-        GetPersonAuthByAgentCodeInRp GetPersonAuthByAgentCodeIn(GetPersonAuthByAgentCodeInRt pRt);
-        #endregion
-
-        #region Counter Log
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetCounterLog")]
-        SetCounterLogRp SetCounterLog(SetCounterLogRt pRt, ActionType type);
-        #endregion
-
-        #region Agent/Auth
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthList_ByAgentCodeInForPassenger")]
-        GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt rt);
-
-        #endregion
-
-        #region Document
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/CRMSetDocument")]
-        SetDocumentRp CRMSetDocument(SetDocumentRt pRt); //ReverseProxy
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetCRMDocumentByRowID")]
-        GetDocumentByRowIDRp GetCRMDocumentByRowID(GetDocumentByRowIDRt pRt);
-        #endregion
-
-        #region Restaurant Setting
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRestaurantSettingByName")]
-        GetRestaurantSettingByNameRp GetRestaurantSettingByName(GetRestaurantSettingByNameRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRestaurantSettings")]
-        GetRestaurantSettingsRp GetRestaurantSettings(GetRestaurantSettingsRt pRt);
-
-        #endregion
-
         #region Voucher
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetVoucher")]
-        GetVoucherRp GetVoucher(GetVoucherRt pRt);
-
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetVoucher")]
         SetVoucherRp SetVoucher(SetVoucherRt pRt, ActionType type);
-        #endregion
 
-        #region RollyMary Company LineGroup
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetCmpyLineGrp")]
-        GetCmpLineGrpRp GetCmpyLineGrp();
-        #endregion
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVoucherLst")]
+        GetVoucherLstRp GetVoucherLst(GetVoucherLstRt pRt);
 
-        #region edit serverCounter status for ecounterLog
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetServerCounterLog")]
-        SetServerCounterLogRp SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCompanyLineGrpLst")]
+        GetCompanyLineGrpLstRp GetCompanyLineGrpLst();
         #endregion
 
         #region TravelPackageType
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetTravelPackageType")]
-        GetTravelPackageTypeRp GetTravelPackageType(GetTravelPackageTypeRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTravelPackageType")]
+        SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType type);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetTravelPackageType")]
-        SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType type);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTravelPackageTypeLst")]
+        GetTravelPackageTypeLstRp GetTravelPackageTypeLst(GetTravelPackageTypeLstRt pRt);
         #endregion
 
         #region Event
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetEvent")]
+        SetEventRp SetEvent(SetEventRt pRt, ActionType type);
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetEventLst")]
@@ -542,11 +434,6 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetEvent")]
         GetEventRp GetEvent(GetEventRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetEvent")]
-        SetEventRp SetEvent(SetEventRt pRt, ActionType type);
         #endregion
     }
 }

@@ -318,7 +318,7 @@ namespace CRM.Booking.ViewModel {
                     Parallel.Invoke(
                         () => _departmentLst = this.LoadDepartment(),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
-                        () => _travelAgencyLst = TravelAgencyList.GetAirTicketTravelAgencyLst(),
+                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetAirTicketTravelAgencyLst(),
                         () => _isTicketCollectedLst = this.LoadIsTicketCollected(),
                         () => _ticketCollectionLst = this.LoadTicketCollectionPoint(),
                         () => _airportLst = this.LoadAirport(),

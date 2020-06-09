@@ -11,39 +11,21 @@
         <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
         <convert:CRMInputDatetimeConverter x:Key="InputDatetimeConverter" />
     </local:BaseCore.Resources>
-    <StackPanel
-        HorizontalAlignment="left"
-        Orientation="Vertical"
-        Visibility="{Binding IsShow, Converter={StaticResource VisiblityConverter}}">
+    <StackPanel HorizontalAlignment="left" Orientation="Vertical" Visibility="{Binding IsShow, Converter={StaticResource VisiblityConverter}}">
         <StackPanel Orientation="Horizontal">
-            <TextBlock
-                Width="160"
-                Style="{StaticResource LabelStyle}"
-                Text="{x:Static lang:Lang.wCreatedBy}" />
-            <TextBlock
-                Width="160"
-                Style="{StaticResource TextStyle_Data}"
-                Text="{Binding wCreatedByCName}" />
+            <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCreatedBy}" />
+            <TextBlock Width="160" Style="{StaticResource TextStyle_Data}" Text="{Binding wCreatedByCName}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal">
-            <TextBlock
-                Width="160"
-                Style="{StaticResource LabelStyle}"
-                Text="{x:Static lang:Lang.wCreateDate}" />
+            <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCreateDate}" />
             <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wCreateDate, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal">
-            <TextBlock
-                Width="160"
-                Style="{StaticResource LabelStyle}"
-                Text="{x:Static lang:Lang.wUpdatedby}" />
+            <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUpdatedby}" />
             <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wUpdByCName}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal">
-            <TextBlock
-                Width="160"
-                Style="{StaticResource LabelStyle}"
-                Text="{x:Static lang:Lang.wUpdDate}" />
+            <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUpdDate}" />
             <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
         </StackPanel>
     </StackPanel>

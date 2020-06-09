@@ -439,7 +439,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 ObservableCollection<Option> _statusLst = null;
                 ObservableCollection<Option> _bedTypeLst = null;
-                GetHotelListRp _hotelRp = null;
+                GetHotelRp _hotelRp = null;
                 GetTravelAgencyListRp _taRp = null;
                 GetAgentAuthList_ByAgentCodeInForPassengerRp _agentRp = null;
 
@@ -467,17 +467,17 @@ namespace CRM.Booking.ViewModel {
             return new ObservableCollection<Option>(CRMStatusOptionLst.Options.Select(result => new Option { Title = result.Title, Key = result.Key.ToString() }));
         }
 
-        private GetHotelListRp LoadHotel() {
-            var _rt = new GetHotelListRt() {
+        private GetHotelRp LoadHotel() {
+            var _rt = new GetHotelRt() {
                 pOnlyBaseHotel = 'N',
                 pBookingRid = TravelAgencyInvoiceResult.wBookingRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetHotelList(_rt);
+            return __repository.GetHotel(_rt);
         }
 
-        private void LoadHotelCallback(GetHotelListRp _rp) {
+        private void LoadHotelCallback(GetHotelRp _rp) {
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 var _hotelLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "-1" } };
                 _hotelLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));

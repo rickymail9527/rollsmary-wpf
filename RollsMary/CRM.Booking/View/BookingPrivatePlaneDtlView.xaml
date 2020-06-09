@@ -69,11 +69,7 @@
     </i:Interaction.Triggers>
 
     <AdornerDecorator>
-        <ScrollViewer
-            Padding="10,10,0,10"
-            HorizontalScrollBarVisibility="Disabled"
-            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+        <ScrollViewer Padding="10,10,0,10" HorizontalScrollBarVisibility="Disabled" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typePRIVATEPLANETICKETBOOKINGLST_Core}" />
                 <DockPanel DockPanel.Dock="Top" Margin="0,10,10,10">
@@ -101,11 +97,7 @@
                             <Run Text="{x:Static lang:Lang.global_txtCopy}" />
                         </TextBlock>
                     </Button>
-                    <TextBlock
-                        Foreground="Red"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource TextStyle_Data}"
-                        Text="{Binding AddionalExpInProgressMsg}" />
+                    <TextBlock Foreground="Red" VerticalAlignment="Center" Style="{StaticResource TextStyle_Data}" Text="{Binding AddionalExpInProgressMsg}" />
                 </DockPanel>
                 <StackPanel DockPanel.Dock="Top" IsEnabled="{Binding IsCounterViewEnable}">
                     <ucShare:UcDebitDateView DataContext="{Binding UcDebitDateVM}" />
@@ -274,11 +266,7 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCustServiceLang}" />
-                        <TextBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding ServiceLangText, Mode=TwoWay}" />
+                        <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding ServiceLangText, Mode=TwoWay}" />
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wConfNoOfPeop}" />
                         <TextBox
                             Width="220"
@@ -425,11 +413,7 @@
                                                 </editors:AutoCompleteTextBox.LoadingContent>
                                             </editors:AutoCompleteTextBox>
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDepartureDateTime}" />
-                                            <TextBox
-                                                Width="220"
-                                                Margin="5,0,0,0"
-                                                Style="{StaticResource TextBoxStyle}"
-                                                Text="{Binding DepartureDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding DepartureDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                                 <i:Interaction.Behaviors>
                                                     <behavior:ClickSelectAllBehavior />
                                                 </i:Interaction.Behaviors>
@@ -457,11 +441,7 @@
                                                 </editors:AutoCompleteTextBox.LoadingContent>
                                             </editors:AutoCompleteTextBox>
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wArrivalDatetime}" />
-                                            <TextBox
-                                                Width="220"
-                                                Margin="5,0,0,0"
-                                                Style="{StaticResource TextBoxStyle}"
-                                                Text="{Binding ArrivalDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding ArrivalDateTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                                 <i:Interaction.Behaviors>
                                                     <behavior:ClickSelectAllBehavior />
                                                 </i:Interaction.Behaviors>
@@ -472,11 +452,7 @@
                                                 <Run Text="{x:Static lang:Lang.wIsReturn}" />
                                                 <Run Text=" " />
                                             </TextBlock>
-                                            <CheckBox
-                                                Name="IsReturn"
-                                                Width="225"
-                                                IsChecked="{Binding PrivatePlaneRoute.wIsReturn, Converter={convert:BoolYNConverter}, Mode=TwoWay}"
-                                                IsEnabled="{Binding IsEnableReturnBtn}">
+                                            <CheckBox Name="IsReturn" Width="225" IsChecked="{Binding PrivatePlaneRoute.wIsReturn, Converter={convert:BoolYNConverter}, Mode=TwoWay}" IsEnabled="{Binding IsEnableReturnBtn}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="Checked">
                                                         <ei:ChangePropertyAction TargetObject="{Binding PrivatePlaneRoute}" PropertyName="wIsDestination" Value="N" />
@@ -532,11 +508,7 @@
                                 <GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Button
-                                                CommandParameter="{Binding}"
-                                                Command="{Binding Path=DataContext.DeletePassengerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                                IsEnabled="{Binding wPassengerBookingStatus, Converter={StaticResource CRMBookingIsDisableStatusConverter}}"
-                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                            <Button CommandParameter="{Binding}" Command="{Binding Path=DataContext.DeletePassengerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}" IsEnabled="{Binding wPassengerBookingStatus, Converter={StaticResource CRMBookingIsDisableStatusConverter}}" Style="{StaticResource ButtonStyle_ListView_Del}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -573,11 +545,7 @@
                                 <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding VoucherGridStatusHandler.DeleteVisibility}" Header="">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Button
-                                                CommandParameter="{Binding}"
-                                                Command="{Binding Path=DataContext.RemoveVoucherCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                                Style="{StaticResource ButtonStyle_ListView_Del}"
-                                                Visibility="{Binding wStatus, Mode=TwoWay, Converter={StaticResource CRMBookingIsDisableStatusConverter}}" />
+                                            <Button CommandParameter="{Binding}" Command="{Binding Path=DataContext.RemoveVoucherCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}" Style="{StaticResource ButtonStyle_ListView_Del}" Visibility="{Binding wStatus, Mode=TwoWay, Converter={StaticResource CRMBookingIsDisableStatusConverter}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>

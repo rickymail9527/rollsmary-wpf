@@ -1,6 +1,5 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
-using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -10,243 +9,192 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace CRM.Master.ViewModel {
     public class SpaSettingsDtlViewModel : ViewModelBase {
-
-        //Cleanup Action
+        #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
             if (__ucUpdatedbyVM != null) {
                 __ucUpdatedbyVM.Cleanup();
             }
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<SpaSettingsDtlViewModel>(TypeKey);
             /**************************************************************/
         }
-
-        #region Constructor
-        public SpaSettingsDtlViewModel() {
-            __repository = new MasterRepository();
-            SpaDetailResultData = new GetSpaDetailResult();
-        }
         #endregion
-        private IMasterRepository __repository;
-        private GetSpaDetailResult _oldGetSpaDetailResult;
 
-        #region Data Binding
-        private String __telephone;
-        public string Telephone {
-            get {
-                return __telephone;
-            }
-            set {
-                string _pattern = @"\+{1}([0-9]{1,3})-[0-9]*$\;?";
-                string _pattern1 = "^[0-9]*$";
-                if (string.IsNullOrEmpty(value) || Regex.IsMatch(value, _pattern) && value.TakeWhile(c => c == '+').Count() == 1) {
-                    Set(() => Telephone, ref __telephone, value);
-                } else if (string.IsNullOrEmpty(value) || Regex.IsMatch(value, _pattern1)) {
-                    CRM.Share.Helper.Utils.SetTelCountryCode(ref value);
-                    Set(() => Telephone, ref __telephone, value);
-                } else {
-                    ShowMessage(DialogType.Warning, Lang.msgErrIncorrectPhoneFormat);
-                    Set(() => Telephone, ref __telephone, "");
-                }
-            }
+        #region FIELD
+        private IMasterRepository __repository;
+        #endregion
+
+        #region PROPERTY
+        private UcUpdatedbyViewModel __ucUpdatedbyVM;
+        public UcUpdatedbyViewModel UcUpdatedbyVM {
+            get { return __ucUpdatedbyVM ?? (__ucUpdatedbyVM = new UcUpdatedbyViewModel { IsShow = false }); }
         }
+
+        private GetSpaLstResult __oldSpaResult = new GetSpaLstResult { wStatus = 'A', wSeqNo = 1 };
+        private GetSpaLstResult __spaResult;
+        public GetSpaLstResult SpaResult {
+            get { return __spaResult ?? (__spaResult = new GetSpaLstResult { wStatus = 'A', wSeqNo = 1, wWorkHours = DateTime.Now.ToString() }); }
+            set { Set(() => SpaResult, ref __spaResult, value); }
+        }
+
         private ObservableCollection<Option> _statusLst;
         public ObservableCollection<Option> StatusLst {
-            get { return this._statusLst; }
-            set {
-                Set(() => StatusLst, ref _statusLst, value);
-            }
+            get { return _statusLst; }
+            set { Set(() => StatusLst, ref _statusLst, value); }
         }
 
         private ObservableCollection<Option> __hotelLst;
         public ObservableCollection<Option> HotelLst {
-            get { return this.__hotelLst; }
-            set {
-                Set(() => HotelLst, ref __hotelLst, value);
-            }
-        }
-
-        private string __createdBy;
-        public string CreatedBy {
-            get { return __createdBy; }
-            set {
-                Set(() => CreatedBy, ref __createdBy, value);
-            }
-        }
-
-        private UcUpdatedbyViewModel __ucUpdatedbyVM;
-        public UcUpdatedbyViewModel UcUpdatedbyVM {
-            get {
-                //Load when using control
-                if (__ucUpdatedbyVM == null) {
-                    __ucUpdatedbyVM = new UcUpdatedbyViewModel();
-                }
-                return __ucUpdatedbyVM;
-            }
-        }
-
-        private Int32? __sequenceNo;
-        public Int32? SequenceNo {
-            get { return __sequenceNo; }
-            set {
-                Set(() => SequenceNo, ref __sequenceNo, value);
-            }
-        }
-
-        private GetSpaDetailResult __SpaDetailResultData;
-        public GetSpaDetailResult SpaDetailResultData {
-            get { return __SpaDetailResultData; }
-            set {
-                Set(() => SpaDetailResultData, ref __SpaDetailResultData, value);
-                RaisePropertyChanged("RouteResultData");
-            }
-        }
-        private bool __isActive;
-        public bool IsActive {
-            get { return __isActive; }
-            set {
-                Set(() => IsActive, ref __isActive, value);
-            }
+            get { return __hotelLst; }
+            set { Set(() => HotelLst, ref __hotelLst, value); }
         }
 
         private string __hotelName;
         public string HotelName {
-            get {
-                return __hotelName;
-            }
-            set {
-                Set(() => HotelName, ref __hotelName, value);
-            }
+            get { return __hotelName; }
+            set { Set(() => HotelName, ref __hotelName, value); }
         }
+
         private Option __selectedHotel;
         public Option SelectedHotel {
-            get { return this.__selectedHotel; }
+            get { return __selectedHotel; }
             set {
                 Set(() => SelectedHotel, ref __selectedHotel, value);
-                if (SpaDetailResultData != null) {
-                    SpaDetailResultData.wHotelRid = value != null ? Convert.ToInt64(value.Key) : 0;
+                SpaResult.wHotelRid = (value?.Key).TryParse<long>();
+            }
+        }
+
+        private string __telephone = string.Empty;
+        public string Telephone {
+            get { return __telephone; }
+            set {
+                string _pattern = @"\+{1}([0-9]{1,3})-[0-9]*$\;?";
+                string _pattern1 = "^[0-9]*$";
+                if (string.IsNullOrWhiteSpace(value) || (Regex.IsMatch(value, _pattern) && value.Count(ch => ch == '+') == 1)) {
+                    Set(() => Telephone, ref __telephone, value);
+                } else if (Regex.IsMatch(value, _pattern1)) {
+                    CRM.Share.Helper.Utils.SetTelCountryCode(ref value);
+                    Set(() => Telephone, ref __telephone, value);
+                } else {
+                    ShowMessage(DialogType.Warning, Lang.msgErrIncorrectPhoneFormat);
+                    Set(() => Telephone, ref __telephone, string.Empty);
                 }
             }
         }
+
+        private int? __sequenceNo = 1;
+        public int? SequenceNo {
+            get { return __sequenceNo; }
+            set { Set(() => SequenceNo, ref __sequenceNo, value); }
+        }
+
+        private bool __isActive = true;
+        public bool IsActive {
+            get { return __isActive; }
+            set { Set(() => IsActive, ref __isActive, value); }
+        }
         #endregion
 
-        #region public function
+        #region CONSTRUCTOR
+        public SpaSettingsDtlViewModel(IMasterRepository pRepository) {
+            __repository = pRepository;
+        }
+        #endregion
+
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.SPADTL;
             ModuleTitle = "SPADTL";
             TitleName = Lang.typeSPA_Core;
+
             base.Set_ViewModel();
         }
 
-        #endregion
-
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
-            LoadHotelList();
-            LoadStatusList();
-            SpaDetailResultData.wStatus = (char)Status.Active;
+            Set_CommandEnable(CommandLst.ResetCommand, false);
 
-            IsActive = true;
-            _oldGetSpaDetailResult = new GetSpaDetailResult();
-            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                GetSpaDetailResult getSpaDetailResult = ParamIn.bData as GetSpaDetailResult;
-                _oldGetSpaDetailResult = ParamIn.bData as GetSpaDetailResult;
-                if (getSpaDetailResult != null) {
-                    SpaDetailResultData.RowID = getSpaDetailResult.RowID;
-                    SpaDetailResultData.wName = getSpaDetailResult.wName;
-                    if (getSpaDetailResult.wPhone.Equals(0)) {
-                        Telephone = "";
-                    }
-                    if (getSpaDetailResult.wStatus.Equals((char)Status.Terminate)) {
-                        IsActive = false;
-                        Set_CommandEnable(CommandLst.ResetCommand, false);
-                    }
-                    SpaDetailResultData.wPhone = getSpaDetailResult.wPhone;
-                    SpaDetailResultData.wHotelRid = getSpaDetailResult.wHotelRid;
-                    if (HotelLst != null && HotelLst.Count > 0 && SpaDetailResultData.wHotelRid > 0) {
-                        SelectedHotel = HotelLst.Where(obj => obj.Key == SpaDetailResultData.wHotelRid.ToString()).FirstOrDefault();
-                    }
-                    SpaDetailResultData.wAddress = getSpaDetailResult.wAddress;
-                    SpaDetailResultData.wWorkHours = getSpaDetailResult.wWorkHours;
-                    SpaDetailResultData.wRemark = getSpaDetailResult.wRemark;
-                    SpaDetailResultData.wSeqNo = getSpaDetailResult.wSeqNo;
-                    SpaDetailResultData.wStatus = getSpaDetailResult.wStatus;
-                    Telephone = getSpaDetailResult.wPhone;
-                    SequenceNo = getSpaDetailResult.wSeqNo;
-                    UcUpdatedbyVM.wUpdByCName = getSpaDetailResult.wUpdByCName;
-                    UcUpdatedbyVM.wUpdDt = getSpaDetailResult.wUpdDt;
-                    UcUpdatedbyVM.wCreateDate = getSpaDetailResult.wCrtDt;
-                    UcUpdatedbyVM.wCreatedByCName = getSpaDetailResult.wCreatedByCName;
-                    UcUpdatedbyVM.IsShow = true;
-                }
-
-            } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                Telephone = "";
-                ObservableCollection<GetRoute_MasterResult> record = ParamIn.bData as ObservableCollection<GetRoute_MasterResult>;
-                if (record != null && record.Count > 0) {
-                    SpaDetailResultData.wSeqNo = record.Max(obj => obj.wSeqNo) + 1;// (from obj in record select obj.wSeqNo).fir
-                    SequenceNo = record.Max(obj => obj.wSeqNo) + 1;
-                } else {
-                    SpaDetailResultData.wSeqNo = 1;
-                    SequenceNo = 1;
-                }
-                UcUpdatedbyVM.IsShow = false;
-
-                _oldGetSpaDetailResult.wPhoneNo = Telephone;
-                _oldGetSpaDetailResult.wSeqNo = SequenceNo.GetValueOrDefault();
-                _oldGetSpaDetailResult.wStatus = SpaDetailResultData.wStatus;
-                SpaDetailResultData.wWorkHours = DateTime.Now.ToString();
-            }
-            CreatedBy = LoginInfo.wUserId;
-            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
-               (string.Equals(SpaDetailResultData.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
-               string.Equals(SpaDetailResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
-            base.Preload();
+            this.OnLoaded();
         }
 
-        #region ResetCommand
-        public override void Run_ResetCommand() {
-            SpaDetailResultData = new GetSpaDetailResult();
-            base.Run_ResetCommand();
+        private async void OnLoaded() {
+            this.IsBusy = true;
+
+            await this.LoadDropDownData();
+
+            if (ParamIn.bActionType == ActionType.INSERT) {
+                var _lst = ParamIn.bData as ObservableCollection<GetSpaLstResult>;
+                SequenceNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
+                SpaResult.wSeqNo = SequenceNo.Value;
+                __oldSpaResult.wSeqNo = SequenceNo.Value;
+            }
+
+            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+                __oldSpaResult = ParamIn.bData as GetSpaLstResult;
+
+                if (__oldSpaResult != null) {
+                    SpaResult.RowID = __oldSpaResult.RowID;
+                    SpaResult.wName = __oldSpaResult.wName;
+                    SpaResult.wPhone = __oldSpaResult.wPhone;
+                    SpaResult.wHotelRid = __oldSpaResult.wHotelRid;
+                    SpaResult.wAddress = __oldSpaResult.wAddress;
+                    SpaResult.wWorkHours = __oldSpaResult.wWorkHours;
+                    SpaResult.wRemark = __oldSpaResult.wRemark;
+                    SpaResult.wSeqNo = __oldSpaResult.wSeqNo;
+                    SpaResult.wStatus = __oldSpaResult.wStatus;
+
+                    UcUpdatedbyVM.IsShow = true;
+                    UcUpdatedbyVM.wCreateDate = __oldSpaResult.wCrtDt;
+                    UcUpdatedbyVM.wCreatedByCName = __oldSpaResult.wCreatedByCName;
+                    UcUpdatedbyVM.wUpdDt = __oldSpaResult.wUpdDt;
+                    UcUpdatedbyVM.wUpdByCName = __oldSpaResult.wUpdByCName;
+
+                    Telephone = __oldSpaResult.wPhone;
+                    SequenceNo = __oldSpaResult.wSeqNo;
+
+                    SelectedHotel = HotelLst?.FirstOrDefault(item => item.Key == SpaResult.wHotelRid?.ToString());
+
+                    this.IsActive = __oldSpaResult.wStatus == 'A';
+
+                    if (!this.IsActive) {
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                    }
+                }
+            }
+
+            this.IsBusy = false;
+
+            base.Preload();
         }
         #endregion
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
             //酒店
-            if (SelectedHotel == null) {
-                if (!string.IsNullOrWhiteSpace(HotelName) && HotelLst != null && HotelLst.Count > 0) {
-                    if (HotelLst.Where(obj => obj.Title == HotelName).ToList().Count == 0) {
-                        HotelName = string.Empty;
-                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotel)));
-                        return false;
-                    } else {
-                        SelectedHotel = HotelLst.Where(dl => dl.Title == HotelName).FirstOrDefault();
-                    }
-                } else if (!string.IsNullOrWhiteSpace(HotelName) && (HotelLst == null || HotelLst.Count == 0)) {
+            if (SelectedHotel == null && !string.IsNullOrWhiteSpace(HotelName)) {
+                SelectedHotel = HotelLst.FirstOrDefault(item => item.Title == HotelName);
+                if (SelectedHotel == null) {
                     HotelName = string.Empty;
                     ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotel)));
                     return false;
                 }
             }
-            if (string.IsNullOrEmpty(SpaDetailResultData.wName) || SpaDetailResultData.wName.Trim() == "0") {
+
+            if (string.IsNullOrWhiteSpace(SpaResult.wName)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wSpa, " " + Lang.wSpaName)));
                 return false;
-            } else if (SpaDetailResultData.wStatus.Equals('\0')) {
+            } else if (!new[] { 'A', 'T' }.Contains(SpaResult.wStatus)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wSpa, " " + Lang.wStatus)));
                 return false;
             }
@@ -254,122 +202,96 @@ namespace CRM.Master.ViewModel {
             return base.Before_SaveCommand();
         }
 
-        public override void Run_SaveCommand() {
-            try {
-                List<GetSpaDetailResult> list = new List<GetSpaDetailResult>();
-                list.Add(
-                     new GetSpaDetailResult {
-                         RowID = SpaDetailResultData.RowID,
-                         wName = SpaDetailResultData.wName,
-                         wPhone = Telephone,
-                         wHotelRid = SpaDetailResultData.wHotelRid,
-                         wAddress = String.IsNullOrEmpty(SpaDetailResultData.wAddress) ? " " : SpaDetailResultData.wAddress,
-                         wWorkHours = String.IsNullOrEmpty(SpaDetailResultData.wWorkHours) ? " " : SpaDetailResultData.wWorkHours,
-                         wRemark = String.IsNullOrEmpty(SpaDetailResultData.wRemark) ? " " : SpaDetailResultData.wRemark,
-                         wSeqNo = (int)SequenceNo,
-                         wStatus = SpaDetailResultData.wStatus,
-                         wCrtBy = base.UpdateUserRid ?? 0,
-                         wCrtDt = DateTime.Now,
-                         wUpdBy = base.UpdateUserRid ?? 0,
-                         wUpdDt = DateTime.Now,
-                     });
-                SetSpaDetailRt rt = new SetSpaDetailRt();
-                SetSpaDetailRp rp = new SetSpaDetailRp();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
-                rt.bMainCompNo = LoginInfo.wCompMainNo;
-                rp = __repository.SetSpaDetail(rt, ParamIn.bActionType);
+        public override async void Run_SaveCommand() {
+            if (!this.IsBusy) {
+                try {
+                    var pUpdBy = base.UpdateUserRid ?? 0;
+                    // 如果沒有經手人，拋出異常
+                    if (pUpdBy <= 0)
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
 
-                if (!rp.msg.Equals("OK")) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Spa Details ", ParamIn.bActionType.ToString(), rp.msg));
-                } else {
-                    ShowMessage(DialogType.Information, string.Format("{0} - {1}", ParamIn.bActionType.ToString(), Lang.global_msgSuccess));
-                    Run_CloseCommand();
+                    this.IsBusy = true;
+
+                    var _rt = new SetSpaRt {
+                        bActionType = ParamIn.bActionType.ToString()[0],
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    _rt.pLst = new[] {
+                        new SetSpaResult {
+                             RowID = SpaResult.RowID,
+                             wName = SpaResult.wName,
+                             wPhone = Telephone,
+                             wHotelRid = SpaResult.wHotelRid,
+                             wAddress = SpaResult.wAddress.IsNull(string.Empty),
+                             wWorkHours = SpaResult.wWorkHours.IsNull(string.Empty),
+                             wRemark = SpaResult.wRemark.IsNull(string.Empty),
+                             wSeqNo = SequenceNo.GetValueOrDefault(),
+                             wStatus = SpaResult.wStatus,
+                             wUpdBy = pUpdBy
+                        }
+                    };
+
+                    var rp = await Task.Run(() => __repository.SetSpa(_rt, ParamIn.bActionType));
+                    if (rp.msg.Equals("OK")) {
+                        ShowMessage(DialogType.Information, string.Format("{0} - {1}", ParamIn.bActionType.ToString(), Lang.global_msgSuccess));
+
+                        Run_CloseCommand();
+                    } else {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Spa", ParamIn.bActionType.ToString(), rp.msg));
+                    }
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Spa", ParamIn.bActionType.ToString(), e.Message));
+                } finally {
+                    IsBusy = false;
                 }
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Spa Detail", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
             }
-            base.Run_SaveCommand();
         }
-        #endregion
 
-        #region CloseCommand
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
                 IsDirty = CompareSpaSetting();
             }
+
             bool result = base.Before_CloseCommand();
+
             if (!result) {
                 Run_Base_Command(CommandLst.SaveCommand);
             }
+
             return result;
         }
         #endregion
 
-        #region DeleteCommand
-        public override void Run_DelCommand() {
+        #region PRIVATE FUNCTION
+        private async Task LoadDropDownData() {
             try {
-                GetSpaDetailResult result = _oldGetSpaDetailResult;
-                List<GetSpaDetailResult> list = new List<GetSpaDetailResult>();
-                list.Add(
-                    new GetSpaDetailResult {
-                        RowID = result.RowID,
-                        wStatus = 'A',
-                        wCrtDt = result.wCrtDt,
-                        wUpdDt = DateTime.Now,
-                        wUpdBy = base.UpdateUserRid ?? 0
-                    });
-                SetSpaDetailRt rt = new SetSpaDetailRt();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = 'D';
-                rt.bMainCompNo = LoginInfo.wCompMainNo;
-                SetSpaDetailRp rp = __repository.SetSpaDetail(rt, ActionType.DELETE);
-                if (rp.msg.Equals("OK")) {
-                    base.Run_DelCommand();
-                    base.Run_CloseCommand();
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Spa Delete", ex.Message));
+                ObservableCollection<Option> _hotelLst = null;
+                ObservableCollection<Option> _statusLst = null;
+
+                await Task.Run(() => {
+                    Parallel.Invoke(
+                        () => _hotelLst = this.LoadHotelLst(),
+                        () => _statusLst = this.LoadStatusLst()
+                    );
+                });
+
+                HotelLst = _hotelLst;
+                StatusLst = _statusLst;
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeSPADTL_Core, ParamIn.bActionType.ToString(), e.Message));
             }
         }
-        #endregion
-        private bool CompareSpaSetting() {
-            if (SpaDetailResultData.wAddress != _oldGetSpaDetailResult.wAddress)
-                return true;
-            else if (SpaDetailResultData.wWorkHours != _oldGetSpaDetailResult.wWorkHours)
-                return true;
-            else if (SpaDetailResultData.wHotelRid != _oldGetSpaDetailResult.wHotelRid)
-                return true;
-            else if (SpaDetailResultData.wName != _oldGetSpaDetailResult.wName)
-                return true;
-            else if (SpaDetailResultData.wRemark != _oldGetSpaDetailResult.wRemark)
-                return true;
-            else if (SpaDetailResultData.wStatus != _oldGetSpaDetailResult.wStatus)
-                return true;
-            else if (Telephone != _oldGetSpaDetailResult.wPhoneNo)
-                return true;
-            else if (SpaDetailResultData.wPhone != _oldGetSpaDetailResult.wPhone)
-                return true;
 
+        private ObservableCollection<Option> LoadStatusLst() {
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(CRMStatusOptionLst.Options.Select(result => new Option { Title = result.Title, Key = result.Key.ToString() }));
 
-            return false;
-        }
-        private void LoadStatusList() {
-            ObservableCollection<Option> statusList = new ObservableCollection<Option>();
-            foreach (Option result in CRMStatusOptionLst.Options)
-                statusList.Add(new Option { Title = result.Title, Key = result.Key.ToString() });
-            StatusLst = statusList;
+            return _lst;
         }
 
-        private void LoadHotelList() {
-            var _hotelLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
-
-            var _rt = new GetHotelRt() {
+        private ObservableCollection<Option> LoadHotelLst() {
+            var _rt = new GetHotelLstRt() {
                 pStatus = ' ',
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
@@ -377,11 +299,32 @@ namespace CRM.Master.ViewModel {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetHotel(_rt);
-            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }).OrderBy(item => item.Title));
+            var _rp = __repository.GetHotelLst(_rt);
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }).OrderBy(item => item.Title));
 
-            HotelLst = _hotelLst;
+            return _lst;
         }
+
+        private bool CompareSpaSetting() {
+            if (SpaResult.wAddress != __oldSpaResult.wAddress)
+                return true;
+            else if (SpaResult.wWorkHours != __oldSpaResult.wWorkHours)
+                return true;
+            else if (SpaResult.wHotelRid.GetValueOrDefault() != __oldSpaResult.wHotelRid.GetValueOrDefault())
+                return true;
+            else if (SpaResult.wName != __oldSpaResult.wName)
+                return true;
+            else if (SpaResult.wRemark != __oldSpaResult.wRemark)
+                return true;
+            else if (SpaResult.wStatus != __oldSpaResult.wStatus)
+                return true;
+            else if (Telephone != __oldSpaResult.wPhoneNo)
+                return true;
+
+            return false;
+        }
+        #endregion
     }
 
 }

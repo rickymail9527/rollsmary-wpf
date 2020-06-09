@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Master {
-
     [DataContract]
-    public class SetHotelRoomPricingRp : BaseListRp {
+    public class SetHotelRoomPricingRp : BaseRp {
         [DataMember]
         public List<SetHotelRoomPricingResult> wLst { get; set; }
     }

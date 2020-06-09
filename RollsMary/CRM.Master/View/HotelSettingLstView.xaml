@@ -3,12 +3,13 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <local:BaseCore.Resources>
+        <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <convert:CRMLookupConverter x:Key="CRMLookupConverter" />
         <convert:CRMStatusConverter x:Key="StatusConverter" />
@@ -21,8 +22,6 @@
             <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM, Mode=OneWay}" />
             <b:ListViewEx
                 b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
-                b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
-                b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
                 ItemsSource="{Binding HotelLst, Mode=OneWay}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible"
@@ -33,18 +32,18 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Command="{Binding Path=DataContext.EditHotelCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                        <Button Command="{Binding Path=DataContext.RemoveHotelCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" IsEnabled="{Binding wStatus, Converter={Comparison}, ConverterParameter='A'}" />
+                                        <Button Command="{Binding Path=Value.EditCommand, Source={StaticResource DataContextProxy}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <Button Command="{Binding Path=Value.RemoveCommand, Source={StaticResource DataContextProxy}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" IsEnabled="{Binding wStatus, Converter={Comparison}, ConverterParameter='A'}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  名稱  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wDisplayName" DisplayMemberBinding="{Binding wDisplayName}" Header="{x:Static lang:Lang.txtQueryDisplayName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wDisplayName}" Header="{x:Static lang:Lang.txtQueryDisplayName}" />
                         <!--  英文名稱  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wHotelEname" DisplayMemberBinding="{Binding wHotelEname}" Header="{x:Static lang:Lang.txtQueryHotelEname}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wHotelEname}" Header="{x:Static lang:Lang.txtQueryHotelEname}" />
                         <!--  地點  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wLocation" DisplayMemberBinding="{Binding wLocation, Converter={StaticResource CRMLookupConverter}, ConverterParameter='REGION'}" Header="{x:Static lang:Lang.txtQueryLocation}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wLocation, Converter={StaticResource CRMLookupConverter}, ConverterParameter='REGION'}" Header="{x:Static lang:Lang.txtQueryLocation}" />
                         <!--  本館酒店  -->
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsBase}">
                             <GridViewColumn.CellTemplate>
@@ -54,15 +53,15 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  酒店編碼  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wHotelCode" DisplayMemberBinding="{Binding wHotelCode}" Header="{x:Static lang:Lang.txtQueryHotelCode}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wHotelCode}" Header="{x:Static lang:Lang.txtQueryHotelCode}" />
                         <!--  貨幣  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wCurrCode" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource CRMLookupConverter}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.txtQueryCurrCode}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource CRMLookupConverter}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.txtQueryCurrCode}" />
                         <!--  狀態  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wStatus" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverter}}" Header="{x:Static lang:Lang.txtQueryStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverter}}" Header="{x:Static lang:Lang.txtQueryStatus}" />
                         <!--  排序  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wSeqNo" DisplayMemberBinding="{Binding wSeqNo}" Header="{x:Static lang:Lang.txtQuerySeqNo}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wSeqNo}" Header="{x:Static lang:Lang.txtQuerySeqNo}" />
                         <!--  備註  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wRemark" Header="{x:Static lang:Lang.txtQueryRemark}">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Width="300" Text="{Binding wRemark}" TextWrapping="Wrap" />
@@ -70,7 +69,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  SMS備註  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wSMSRemark" Header="{x:Static lang:Lang.txtQuerySMSRemark}">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQuerySMSRemark}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Width="300" Text="{Binding wSMSRemark}" TextWrapping="Wrap" />
@@ -78,7 +77,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  Suntrip使用  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wIsSunTrip" Header="{x:Static lang:Lang.txtQueryIsSunTrip}">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsSunTrip}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <CheckBox IsEnabled="False" IsChecked="{Binding wIsSunTrip, Converter={Comparison}, ConverterParameter='Y'}" />
@@ -86,11 +85,11 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  建立日期  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wCrtDt" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryCrtDt}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryCrtDt}" />
                         <!--  經手人  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wUpdByCName" DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                         <!--  經手日期  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wUpdDt" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

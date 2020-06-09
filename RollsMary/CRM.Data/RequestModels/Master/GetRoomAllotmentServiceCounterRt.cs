@@ -5,6 +5,6 @@ namespace CRM.Data.RequestModels.Master {
     public class GetRoomAllotmentServiceCounterRt : BaseListRt {
 
         [DataMember]
-        public long pRoomAllotmentNameRid { get; set; }
+        public long pAllotmentGroupRID { get; set; }
     }
 }

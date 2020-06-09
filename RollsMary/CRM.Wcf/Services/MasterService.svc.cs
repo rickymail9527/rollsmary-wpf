@@ -10,1343 +10,826 @@ using System.Linq;
 using System.ServiceModel;
 
 namespace CRM.Wcf.Services {
-    // NOTE: You can use the "Rename" command on the "Refactor" menu to change the class name "CRMService" in code, svc and config file together.
-    // NOTE: In order to launch WCF Test Client for testing this service, please select CRMService.svc or CRMService.svc.cs at the Solution Explorer and start debugging.
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
     public class MasterService : IMasterService {
-
-        #region HotelRoomPricing
-        public GetHotelRoomPricingRp GetHotelRoomPricing(GetHotelRoomPricingRt pRt) {
-            GetHotelRoomPricingRp _rp = new GetHotelRoomPricingRp();
-
-            string _msg = String.Empty;
+        private TResult Invoke<TResult>(Func<MasterInfo, TResult> pMethod, ref string pMsg) {
+            var _result = default(TResult);
 
             try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetHotelRoomPricing(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                var _info = new MasterInfo();
 
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
+                _result = pMethod.Invoke(_info);
+
+                pMsg = string.IsNullOrWhiteSpace(pMsg) ? "OK" : pMsg;
+            } catch (Exception e) {
+                _result = default(TResult);
+
+                pMsg = $"{e.Message}{pMsg}";
             }
+
+            return _result;
+        }
+
+        private TResult Report_Invoke<TResult>(Func<ReportInfo, TResult> pMethod, ref string pMsg) {
+            var _result = default(TResult);
+
+            try {
+                var _info = new ReportInfo();
+
+                _result = pMethod.Invoke(_info);
+
+                pMsg = string.IsNullOrWhiteSpace(pMsg) ? "OK" : pMsg;
+            } catch (Exception e) {
+                _result = default(TResult);
+
+                pMsg = $"{e.Message}{pMsg}";
+            }
+
+            return _result;
+        }
+
+        #region Document
+        public SetDocumentRp SetDocument(SetDocumentRt pRt) {
+            var _rp = new SetDocumentRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetDocument(pRt, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
 
             return _rp;
         }
 
-        public SetHotelRoomPricingRp SetHotelRoomPricing(SetHotelRoomPricingRt pRt, ActionType type) {
-            SetHotelRoomPricingRp _rp = new SetHotelRoomPricingRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetHotelRoomPricing(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        public GetDocumentByRowIDRp GetDocumentByRowID(GetDocumentByRowIDRt pRt) {
+            var _rp = new GetDocumentByRowIDRp();
+            var _msg = string.Empty;
 
-            return _rp;
-        }
-
-        #endregion
-
-        #region 消費券記錄管理
-
-        #region 消費券記錄管理
-        public GetLookupByLangCdRp GetLookupByLangCd(GetCounterRt pRt) {
-            GetLookupByLangCdRp _rp = new GetLookupByLangCdRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetLookupByLangCd(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetDocumentByRowID(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
         #endregion
+
+        #region mLookUp
+        public SetLookUpRp SetLookUp(SetLookUpRt pRt, ActionType pType) {
+            var _rp = new SetLookUpRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetLookUp(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
 
         public GetLookUpRp GetLookUp(GetLookUpRt pRt) {
-            GetLookUpRp _rp = new GetLookUpRp();
+            var _rp = new GetLookUpRp();
+            var _msg = string.Empty;
 
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetLookUp(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetLookUp(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
 
-        public SetLookUpRp SetLookUp(SetLookUpRt pRt, ActionType type) {
-            SetLookUpRp _rp = new SetLookUpRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetLookUp(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        public GetLookUpTypeRp GetLookUpType() {
+            var _rp = new GetLookUpTypeRp();
+            var _msg = string.Empty;
 
-            return _rp;
-        }
-
-        public GetLookupTypeRp GetLookupType() {
-            GetLookupTypeRp _rp = new GetLookupTypeRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetLookupType(ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetLookUpType(ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
         #endregion
 
-        #region ExpenseType
+        #region Hotel、Room、Allotment、Quantity、Price
+        public SetHotelRp SetHotel(SetHotelRt pRt, ActionType pType) {
+            var _rp = new SetHotelRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
 
-        public SetExpenseTypeRp SetExpenseType(SetExpenseTypeRt pRt, ActionType type) {
-            SetExpenseTypeRp _rp = new SetExpenseTypeRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetExpenseType(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.SetHotel(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
 
             return _rp;
         }
 
-        public GetExpenseTypeRp GetExpenseType(GetExpenseTypeRt pRt) {
-            GetExpenseTypeRp _rp = new GetExpenseTypeRp();
-            string _msg = String.Empty;
+        public GetHotelLstRp GetHotelLst(GetHotelLstRt pRt) {
+            var _rp = new GetHotelLstRp();
+            var _msg = string.Empty;
 
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetExpenseType(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetHotelLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
 
+        public SetHotelRoomRp SetHotelRoom(SetHotelRoomRt pRt, ActionType pType) {
+            var _rp = new SetHotelRoomRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetHotelRoom(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetHotelRoomLstRp GetHotelRoomLst(GetHotelRoomLstRt pRt) {
+            var _rp = new GetHotelRoomLstRp();
+            string _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetHotelRoomLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public SetHotelRoomPricingRp SetHotelRoomPricing(SetHotelRoomPricingRt pRt, ActionType pType) {
+            var _rp = new SetHotelRoomPricingRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetHotelRoomPricing(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetHotelRoomPricingLstRp GetHotelRoomPricingLst(GetHotelRoomPricingLstRt pRt) {
+            var _rp = new GetHotelRoomPricingLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetHotelRoomPricingLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public ActionRoomAllotmentRp ActionRoomAllotment(ActionRoomAllotmentRt pRt, ActionType pType) {
+            var _rp = new ActionRoomAllotmentRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+            long? pRoomAllotmentRID = 0;
+
+            _rp.wLst = this.Invoke(_info => _info.ActionRoomAllotment(pRt, pType, ref pRoomAllotmentRID, ref _errCode, ref _msg), ref _msg);
+            _rp.wRoomAllotmentRID = pRoomAllotmentRID;
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetRoomAllotmentLstRp GetRoomAllotmentLst(GetRoomAllotmentLstRt pRt) {
+            var _rp = new GetRoomAllotmentLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetRoomAllotmentLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public ActionAllotmentHotelRp ActionAllotmentHotel(ActionAllotmentHotelRt pRt, ActionType pType) {
+            var _rp = new ActionAllotmentHotelRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+            long? pAllotmentHotelRID = pRt.pAllotmentHotelResult?.RowID;
+
+            _rp.wLst = this.Invoke(_info => _info.ActionAllotmentHotel(pRt, pType, ref pAllotmentHotelRID, ref _errCode, ref _msg), ref _msg);
+            _rp.wAllotmentHotelRid = pAllotmentHotelRID.GetValueOrDefault(0);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetAllotmentHotelLstRp GetAllotmentHotelLst(GetAllotmentHotelLstRt pRt) {
+            var _rp = new GetAllotmentHotelLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetAllotmentHotelLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetAllotmentHotelDtlRp GetAllotmentHotelDtl(GetAllotmentHotelDtlRt pRt) {
+            var _rp = new GetAllotmentHotelDtlRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetAllotmentHotelDtl(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetRoomAllotmentServiceCounterRp GetRoomAllotmentServiceCounter(GetRoomAllotmentServiceCounterRt pRt) {
+            var _rp = new GetRoomAllotmentServiceCounterRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetRoomAllotmentServiceCounter(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
         #endregion
 
         #region Service Counter
-        public ActionStrCounterRp ActionServiceCounter(ActionStrCounterRt pRt, ActionType type) {
-            ActionStrCounterRp _rp = new ActionStrCounterRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                long? wServiceCounterRid = 0;
-                _rp.wLst = _info.ActionServiceCounter(pRt, type, ref wServiceCounterRid, ref _ErrCode, ref _msg);
-                _rp.wServiceCounterRowID = wServiceCounterRid.HasValue ? wServiceCounterRid.Value : 0; ;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
-            return _rp;
-        }
+        public SetServiceCounterRp SetServiceCounter(SetServiceCounterRt pRt, ActionType pType) {
+            var _rp = new SetServiceCounterRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
 
-        public GetServiceCounterRp GetServiceCounter(GetServiceCounterRt pRt, string pwLangCd) {
-            GetServiceCounterRp _rp = new GetServiceCounterRp();
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetServiceCounter(pRt, pwLangCd, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.SetServiceCounter(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
 
             return _rp;
         }
 
-        public SetServiceCounterRp SetServiceCounter(SetServiceCounterRt pRt, ActionType type) {
-            SetServiceCounterRp _rp = new SetServiceCounterRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetServiceCounter(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        public GetServiceCounterLstRp GetServiceCounterLst(GetServiceCounterLstRt pRt) {
+            var _rp = new GetServiceCounterLstRp();
+            var _msg = string.Empty;
 
-            return _rp;
-        }
-        #endregion
-
-        #region Service Counter Log
-        public GetServiceCounterLogLstRp GetServiceCounterLogLst(GetServiceCounterLogLstRt pRt, string pwLangCd) {
-            GetServiceCounterLogLstRp _rp = new GetServiceCounterLogLstRp();
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetCounterLogSheet(pRt, pwLangCd, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        public GetServiceCounterLogDtRp GetServiceCounterLogDt(GetServiceCounterLogDtRt pRt, string pwLangCd) {
-            GetServiceCounterLogDtRp _rp = new GetServiceCounterLogDtRp();
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetCounterLogLst(pRt, pwLangCd, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region ServiceCounterContact
-        public GetServiceCounterContactRp GetServiceCounterContact(GetServiceCounterContactRt pRt, string pwLangCd) {
-            GetServiceCounterContactRp _rp = new GetServiceCounterContactRp();
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetServiceCounterContact(pRt, pwLangCd, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetServiceCounterLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
 
+        public SetServiceCounterContactRp SetServiceCounterContact(SetServiceCounterContactRt pRt, ActionType pType) {
+            var _rp = new SetServiceCounterContactRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
 
+            _rp.wLst = this.Invoke(_info => _info.SetServiceCounterContact(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetServiceCounterContactRp GetServiceCounterContact(GetServiceCounterContactRt pRt) {
+            var _rp = new GetServiceCounterContactRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetServiceCounterContact(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public SetServiceCounterLogRp SetServiceCounterLog(SetServiceCounterLogRt pRt, ActionType pType) {
+            var _rp = new SetServiceCounterLogRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetServiceCounterLog(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetServiceCounterLogLstRp GetServiceCounterLogLst(GetServiceCounterLogLstRt pRt) {
+            var _rp = new GetServiceCounterLogLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetServiceCounterLogLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetCounterLogLstRp GetCounterLogLst(GetCounterLogLstRt pRt) {
+            var _rp = new GetCounterLogLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetCounterLogLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public SetCounterLogRp SetCounterLog(SetCounterLogRt pRt, ActionType pType) {
+            var _rp = new SetCounterLogRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetCounterLog(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
         #endregion
 
         #region Route
+        public SetRouteRp SetRoute(SetRouteRt pRt, ActionType pType) {
+            var _rp = new SetRouteRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
 
-        public SetRouteRp SetRoute(SetRouteRt pRt, ActionType type) {
-            SetRouteRp _rp = new SetRouteRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetRoute(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.SetRoute(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
 
             return _rp;
         }
 
-        public GetRouteRp GetRoute(GetRouteRt pRt) {
-            GetRouteRp _rp = new GetRouteRp();
-            string _msg = String.Empty;
+        public GetRouteLstRp GetRouteLst(GetRouteLstRt pRt) {
+            var _rp = new GetRouteLstRp();
+            var _msg = string.Empty;
 
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetRoute(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetRouteLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
         #endregion
 
-        #region Department Team
-        public GetDepartmentTeamRp GetDepartmentTeam(GetDepartmentTeamRt pRt) {
-            GetDepartmentTeamRp _rp = new GetDepartmentTeamRp();
-            string _msg = String.Empty;
+        #region Expense Type
+        public SetExpenseTypeRp SetExpenseType(SetExpenseTypeRt pRt, ActionType pType) {
+            var _rp = new SetExpenseTypeRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
 
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetDepartmentTeam(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.SetExpenseType(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
 
             return _rp;
         }
 
-        public SetDepartmentTeamRp SetDepartmentTeam(SetDepartmentTeamRt pRt, ActionType type) {
-            SetDepartmentTeamRp _rp = new SetDepartmentTeamRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetDepartmentTeam(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        public GetExpenseTypeLstRp GetExpenseTypeLst(GetExpenseTypeLstRt pRt) {
+            var _rp = new GetExpenseTypeLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetExpenseTypeLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
-        #endregion Department Team
+
+        public SetExpenseSubtypeRp SetExpenseSubtype(SetExpenseSubtypeRt pRt, ActionType pType) {
+            var _rp = new SetExpenseSubtypeRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetExpenseSubtype(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetExpenseSubtypeLstRp GetExpenseSubtypeLst(GetExpenseSubtypeLstRt pRt) {
+            var _rp = new GetExpenseSubtypeLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetExpenseSubtypeLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+        #endregion
 
         #region TravelAgency
-        public GetTravelAgencyRp GetTravelAgency(GetTravelAgencyRt pRt) {
-            GetTravelAgencyRp _rp = new GetTravelAgencyRp();
-            string _msg = String.Empty;
+        public SetTravelAgencyRp SetTravelAgency(SetTravelAgencyRt pRt, ActionType pType) {
+            var _rp = new SetTravelAgencyRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
 
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetTravelAgency(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.SetTravelAgency(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
 
             return _rp;
         }
 
-        public SetTravelAgencyRp SetTravelAgency(SetTravelAgencyRt pRt, ActionType type) {
-            SetTravelAgencyRp _rp = new SetTravelAgencyRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetTravelAgency(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        public GetTravelAgencyLstRp GetTravelAgencyLst(GetTravelAgencyLstRt pRt) {
+            var _rp = new GetTravelAgencyLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetTravelAgencyLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
-
         #endregion
 
         #region TicketCollectionPoint
+        public SetTicketCollectionPointRp SetTicketCollectionPoint(SetTicketCollectionPointRt pRt, ActionType pType) {
+            var _rp = new SetTicketCollectionPointRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
 
-        public SetTicketCollectionPointRp SetTicketCollectionPoint(SetTicketCollectionPointRt pRt, ActionType type) {
-            SetTicketCollectionPointRp _rp = new SetTicketCollectionPointRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetTicketCollectionPoint(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.SetTicketCollectionPoint(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
 
             return _rp;
         }
 
-        public GetTicketCollectionPointRp GetTicketCollectionPoint(GetTicketCollectionPointRt pRt) {
-            GetTicketCollectionPointRp _rp = new GetTicketCollectionPointRp();
-            string _msg = String.Empty;
+        public GetTicketCollectionPointLstRp GetTicketCollectionPointLst(GetTicketCollectionPointLstRt pRt) {
+            var _rp = new GetTicketCollectionPointLstRp();
+            var _msg = string.Empty;
 
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetTicketCollectionPoint(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            _rp.wLst = this.Invoke(_info => _info.GetTicketCollectionPointLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
             return _rp;
         }
-
         #endregion
 
         #region Person
-        public SetPersonRp SetPerson(SetPersonRt pRt, ActionType type) {
-            SetPersonRp _rp = new SetPersonRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetPerson(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        public SetPersonRp SetPerson(SetPersonRt pRt, ActionType pType) {
+            var _rp = new SetPersonRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetPerson(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetPersonLstRp GetPersonLst(GetPersonLstRt pRt) {
+            var _rp = new GetPersonLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetPersonLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
 
         public GetPersonRp GetPerson(GetPersonRt pRt) {
-            GetPersonRp _rp = new GetPersonRp();
-            string _msg = String.Empty;
+            var _rp = new GetPersonRp();
+            var _msg = string.Empty;
 
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetPerson(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetPerson(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
 
-        public GetPersonAuthRp GetPersonAuth(GetPersonAuthRt pRt) {
-            GetPersonAuthRp response = new GetPersonAuthRp();
-            string msg = string.Empty;
-            try {
-                MasterInfo info = new MasterInfo();
-                response.wLst = info.GetPersonAuth(pRt, out msg);
-                response.wRecordCount = response.wLst?.Count;
-                response.msg = msg;
-            } catch (Exception e) {
-                response.msg = $"{e.Message}{msg}";
-                response.wLst = null;
-                response.wRecordCount = null;
-            }
+        public GetPersonByAgentCodeInRp GetPersonByAgentCodeIn(GetPersonByAgentCodeInRt pRt) {
+            var _rp = new GetPersonByAgentCodeInRp();
+            var _msg = string.Empty;
 
-            return response;
-        }
-        #endregion
-
-        #region PersonTravelDoc
-
-        public SetPersonTravelDocRp SetPersonTravelDoc(SetPersonTravelDocRt pRt, ActionType type) {
-            SetPersonTravelDocRp _rp = new SetPersonTravelDocRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetPersonTravelDoc(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        public GetPersonTravelDocRp GetPersonTravelDoc(GetPersonTravelDocRt pRt) {
-            GetPersonTravelDocRp _rp = new GetPersonTravelDocRp();
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetPersonTravelDoc(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region ExpenseSubtype
-        public SetExpenseSubtypeRp SetExpenseSubtype(SetExpenseSubtypeRt pRt, ActionType type) {
-            SetExpenseSubtypeRp _rp = new SetExpenseSubtypeRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetExpenseSubtype(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetPersonByAgentCodeIn(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
 
-        public GetExpenseSubtypeRp GetExpenseSubtype(GetExpenseSubtypeRt pRt) {
-            GetExpenseSubtypeRp _rp = new GetExpenseSubtypeRp();
-            string _msg = String.Empty;
+        public SetPersonTravelDocRp SetPersonTravelDoc(SetPersonTravelDocRt pRt, ActionType pType) {
+            var _rp = new SetPersonTravelDocRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
 
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetExpenseSubtype(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.SetPersonTravelDoc(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
 
             return _rp;
         }
-        #endregion
 
-        #region RouteTicket
-        public GetRouteTicketRp GetRouteTicket(GetRouteTicketRt pRt) {
-            GetRouteTicketRp _rp = new GetRouteTicketRp();
-            string _msg = String.Empty;
+        public GetPersonTravelDocLstRp GetPersonTravelDocLst(GetPersonTravelDocLstRt pRt) {
+            var _rp = new GetPersonTravelDocLstRp();
+            var _msg = string.Empty;
 
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetRouteTicket(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetPersonTravelDocLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
-        public SetRouteTicketRp SetRouteTicket(SetRouteTicketRt pRt, ActionType type) {
-            SetRouteTicketRp _rp = new SetRouteTicketRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetRouteTicket(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+
+        public GetPersonRelationshipRp GetPersonRelationship(GetPersonRelationshipRt pRt) {
+            var _rp = new GetPersonRelationshipRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetPersonRelationship(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetPersonPreferenceRp GetPersonPreference(GetPersonPreferenceRt pRt) {
+            var _rp = new GetPersonPreferenceRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetPersonPreference(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetPersonMemberCardRp GetPersonMemberCard(GetPersonMemberCardRt pRt) {
+            var _rp = new GetPersonMemberCardRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetPersonMemberCard(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
         #endregion
 
         #region Airport
+        public SetAirportRp SetAirport(SetAirportRt pRt, ActionType pType) {
+            var _rp = new SetAirportRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetAirport(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetAirportLstRp GetAirportLst(GetAirportLstRt pRt) {
+            var _rp = new GetAirportLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetAirportLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
         public GetAirportRp GetAirport(GetAirportRt pRt) {
-            GetAirportRp _rp = new GetAirportRp();
-            string _msg = String.Empty;
+            var _rp = new GetAirportRp();
+            var _msg = string.Empty;
 
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetAirport(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public SetAirportRp SetAirport(SetAirportRt pRt, ActionType type) {
-            SetAirportRp _rp = new SetAirportRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetAirport(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region Hotel
-        public SetHotelRp SetHotel(SetHotelRt pRt, ActionType type) {
-            SetHotelRp _rp = new SetHotelRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetHotel(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public GetHotelRp GetHotel(GetHotelRt pRt) {
-            GetHotelRp _rp = new GetHotelRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetHotel(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-        #region HotelRoom
-        public GetHotelRoomRp GetHotelRoom(GetHotelRoomRt pRt) {
-            GetHotelRoomRp _rp = new GetHotelRoomRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetHotelRoom(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        #endregion
-
-        #region HotelRoom
-        public SetHotelRoomRp SetHotelRoom(SetHotelRoomRt pRt, ActionType type) {
-            SetHotelRoomRp _rp = new SetHotelRoomRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetHotelRoom(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        #endregion
-
-        #region RoomAllotment
-        public ActionRoomAllotRp ActionRoomAllotment(ActionRoomAllotRt pRt, ActionType type) {
-            ActionRoomAllotRp _rp = new ActionRoomAllotRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            long? _RoomAllotmentNameRid = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.ActionRoomAllotment(pRt, type, ref _RoomAllotmentNameRid, ref _ErrCode, ref _msg);
-                _rp.pRoomAllotmentNameRid = _RoomAllotmentNameRid;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
-            return _rp;
-        }
-
-        public GetRoomAllotmentRp GetRoomAllotment(GetRoomAllotmentRt pRt) {
-            GetRoomAllotmentRp _rp = new GetRoomAllotmentRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetRoomAllotment(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        #endregion
-
-        #region RoomAllotmentQuantity
-        public ActionAllotHotelRp ActionAllotmentHotel(ActionAllotmentHotelRt pRt, ActionType type) {
-            ActionAllotHotelRp _rp = new ActionAllotHotelRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                long? pAllotmentHotelRid = 0;
-                if (pRt.pResult != null && pRt.pResult.pAllotmentHotelResult != null) {
-                    pAllotmentHotelRid = pRt.pResult.pAllotmentHotelResult.RowID;
-                }
-                _rp.wLst = _info.ActionAllotmentHotel(pRt, type, ref _ErrCode, ref _msg, ref pAllotmentHotelRid);
-                _rp.wAllotmentHotelRid = pAllotmentHotelRid.HasValue ? pAllotmentHotelRid.Value : 0;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
-            return _rp;
-        }
-        #endregion
-
-        #region RoomAllotmentQuantity
-        public GetAllotmentHotelRp GetAllotmentHotel(GetAllotmentHotelRt pRt) {
-            GetAllotmentHotelRp _rp = new GetAllotmentHotelRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetAllotmentHotel(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region RoomAllotmentQuantityDtl
-        public GetAllotmentHotelDtlRp GetAllotmentHotelDtl(GetAllotmentHotelDtlRt pRt) {
-            GetAllotmentHotelDtlRp _rp = new GetAllotmentHotelDtlRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetAllotmentHotelDtl(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetAirport(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
         #endregion
 
         #region ActionClientSettings
-        public ActionClientSettingRp ActionClientSettings(ActionClientSettingRt pRt, ActionType type) {
-            ActionClientSettingRp _rp = new ActionClientSettingRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                long? personId = 0;
-                _rp.wLst = _info.ActionClientSettings(pRt, type, pRt.pResult.pClientInfoResult.RowID, ref personId, ref _ErrCode, ref _msg);
-                _rp.wPersonRowID = personId.HasValue ? personId.Value : 0; ;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
+        public ActionClientSettingRp ActionClientSetting(ActionClientSettingRt pRt, ActionType pType) {
+            var _rp = new ActionClientSettingRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+            long? pPersonRID = pRt.pClientInfoResult?.RowID;
+
+            _rp.wLst = this.Invoke(_info => _info.ActionClientSettings(pRt, pType, pPersonRID, ref pPersonRID, ref _errCode, ref _msg), ref _msg);
+            _rp.wPersonRowID = pPersonRID.GetValueOrDefault();
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
             return _rp;
         }
         #endregion
 
         #region TaskSheetType
+        public SetTaskSheetTypeRp SetTaskSheetType(SetTaskSheetTypeRt pRt, ActionType pType) {
+            var _rp = new SetTaskSheetTypeRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetTaskSheetType(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
         public GetTaskSheetTypeLstRp GetTaskSheetTypeLst(GetTaskSheetTypeLstRt pRt) {
-            GetTaskSheetTypeLstRp _rp = new GetTaskSheetTypeLstRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetTaskSheetTypeLst(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
+            var _rp = new GetTaskSheetTypeLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetTaskSheetTypeLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
             return _rp;
         }
+
         public GetTaskSheetTypeRp GetTaskSheetType(GetTaskSheetTypeRt pRt) {
-            GetTaskSheetTypeRp _rp = new GetTaskSheetTypeRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetTaskSheetType(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
-            return _rp;
-        }
+            var _rp = new GetTaskSheetTypeRp();
+            var _msg = string.Empty;
 
-        public SetTaskSheetTypeRp SetTaskSheetType(SetTaskSheetTypeRt pRt, ActionType type) {
-            SetTaskSheetTypeRp _rp = new SetTaskSheetTypeRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.WLst = _info.SetTaskSheetType(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.WLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.WLst = null;
-            }
-            return _rp;
-        }
-        #endregion
-        #region Show Ticket Setting
-
-        public SetShowTicketPriceRp SetShowTicketPrice(SetShowTicketPriceRt pRt, ActionType type) {
-            SetShowTicketPriceRp _rp = new SetShowTicketPriceRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetShowTicketPrice(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-
-        public SetShowDetailsRp SetShowDetails(SetShowDetailsRt pRt, ActionType type) {
-            SetShowDetailsRp _rp = new SetShowDetailsRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            long? showId = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetShowDetails(pRt, type, ref _ErrCode, ref _msg, ref showId);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                if (_msg.Equals("OK")) {
-                    _rp.pShowId = showId == null ? 0 : (long)showId;
-                }
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetTaskSheetType(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
 
-        public GetShowRp GetShow(GetShowRt pRt) {
-            GetShowRp _rp = new GetShowRp();
-            string _msg = String.Empty;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetShow(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
+        public GetTaskSheetTypeForOptionRp GetTaskSheetTypeForOption(GetTaskSheetTypeForOptionRt pRt) {
+            var _rp = new GetTaskSheetTypeForOptionRp();
+            var _msg = string.Empty;
 
-        #endregion
-
-        #region Spa Settings
-
-        public GetSpaDetailRp GetSpaDetail(GetSpaDetailRt pRt) {
-            GetSpaDetailRp _rp = new GetSpaDetailRp();
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.WLst = _info.GetSpaDetail(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.WLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.WLst = null;
-            }
-
-            return _rp;
-        }
-        public SetSpaDetailRp SetSpaDetail(SetSpaDetailRt pRt, ActionType type) {
-            SetSpaDetailRp _rp = new SetSpaDetailRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.WLst = _info.SetSpaDetail(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.WLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.WLst = null;
-            }
-            return _rp;
-        }
-
-        #endregion
-
-        #region Shift Details
-        public SetShiftDetailsRp SetShiftDetails(SetShiftDetailsRt pRt, ActionType type) {
-            SetShiftDetailsRp _rp = new SetShiftDetailsRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.WLst = _info.SetShiftDetails(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.WLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.WLst = null;
-            }
-            return _rp;
-        }
-        public GetShiftDetailsRp GetShiftDetails(GetShiftDetailsRt pRt) {
-            GetShiftDetailsRp _rp = new GetShiftDetailsRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetShiftDetails(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetTaskSheetTypeForOption(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
         #endregion
 
-        #region Shift Handover
-        public GetShiftHandoverRp GetShiftHandover(GetShiftHandoverRt pRt) {
-            GetShiftHandoverRp _rp = new GetShiftHandoverRp();
-            string _msg = String.Empty;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetShiftHandover(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-        public GetShiftPeriodByDepartmentRp GetShiftPeriodByDepartment(GetShiftPeriodByDepartmentRt pRt) {
-            GetShiftPeriodByDepartmentRp _rp = new GetShiftPeriodByDepartmentRp();
-            string _msg = String.Empty;
+        #region Spa
+        public SetSpaRp SetSpa(SetSpaRt pRt, ActionType pType) {
+            var _rp = new SetSpaRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
 
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetShiftPeriodByDepartment(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.SetSpa(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
 
             return _rp;
         }
-        public SetShiftHandoverDetailsRp SetShiftHandoverDetails(SetShiftHandoverDetailsRt pRt, ActionType type) {
-            SetShiftHandoverDetailsRp _rp = new SetShiftHandoverDetailsRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.WLst = _info.SetShiftHandoverDetails(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.WLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.WLst = null;
-            }
+
+        public GetSpaLstRp GetSpaLst(GetSpaLstRt pRt) {
+            var _rp = new GetSpaLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetSpaLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
             return _rp;
         }
         #endregion
 
-        #region Restaurant Setting
+        #region Shift
+        public SetShiftRp SetShift(SetShiftRt pRt, ActionType pType) {
+            var _rp = new SetShiftRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
 
-        public SetRestaurantSettingRp SetRestaurantSetting(SetRestaurantSettingRt pRt, ActionType pType) {
-            SetRestaurantSettingRp _rp = new SetRestaurantSettingRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.rLst = _info.SetRestaurantSetting(pRt, pType, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.rLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.rLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.SetShift(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
             return _rp;
         }
 
+        public GetShiftLstRp GetShiftLst(GetShiftLstRt pRt) {
+            var _rp = new GetShiftLstRp();
+            var _msg = string.Empty;
 
+            _rp.wLst = this.Invoke(_info => _info.GetShiftLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetShiftByDepartmentRp GetShiftByDepartment(GetShiftByDepartmentRt pRt) {
+            var _rp = new GetShiftByDepartmentRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetShiftByDepartment(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public SetShiftHandoverRp SetShiftHandover(SetShiftHandoverRt pRt, ActionType pType) {
+            var _rp = new SetShiftHandoverRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetShiftHandover(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetShiftHandoverLstRp GetShiftHandoverLst(GetShiftHandoverLstRt pRt) {
+            var _rp = new GetShiftHandoverLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetShiftHandoverLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
         #endregion
 
-        #region Show Ticket settings
+        #region Show Ticket
+        public SetShowRp SetShow(SetShowRt pRt, ActionType pType) {
+            var _rp = new SetShowRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
 
-        //public GetShowRp GetShow(GetShowRt pRt) {
-        //    GetShowRp _rp = new GetShowRp();
-        //    string _msg = String.Empty;
-        //    try {
-        //        MasterInfo _info = new MasterInfo();
-        //        _rp.wLst = _info.GetShow(pRt, ref _msg).ToList();
-        //        _rp.wRecordCount = _rp.wLst.Count;
-        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-        //    } catch (Exception _ex) {
-        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-        //        _rp.wLst = null;
-        //    }
-        //    return _rp;
-        //}
+            _rp.wLst = this.Invoke(_info => _info.SetShow(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetShowLstRp GetShowLst(GetShowLstRt pRt) {
+            var _rp = new GetShowLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetShowLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public SetShowTicketPriceRp SetShowTicketPrice(SetShowTicketPriceRt pRt, ActionType pType) {
+            var _rp = new SetShowTicketPriceRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetShowTicketPrice(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
 
         public GetShowTicketPriceByShowIDRp GetShowTicketPriceByShowID(GetShowTicketPriceByShowIDRt pRt) {
-            GetShowTicketPriceByShowIDRp _rp = new GetShowTicketPriceByShowIDRp();
-            string _msg = String.Empty;
+            var _rp = new GetShowTicketPriceByShowIDRp();
+            var _msg = string.Empty;
 
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetShowTicketPriceByShowID(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-
-        #endregion
-
-        #region PersonMemberCard 
-        public GetPersonMemberCardRp GetPersonMemberCard(GetPersonMemberCardRt pRt) {
-            GetPersonMemberCardRp _rp = new GetPersonMemberCardRp();
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetPersonMemberCard(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetShowTicketPriceByShowID(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
         #endregion
 
-        #region PersonPreference  
-        public GetPersonPreferenceRp GetPersonPreference(GetPersonPreferenceRt pRt) {
-            GetPersonPreferenceRp _rp = new GetPersonPreferenceRp();
-            string _msg = String.Empty;
+        #region Restaurant
+        public SetRestaurantRp SetRestaurant(SetRestaurantRt pRt, ActionType pType) {
+            var _rp = new SetRestaurantRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
 
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetPersonPreference(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region PersonRelationship     
-        public GetPersonRelationshipRp GetPersonRelationship(GetPersonRelationshipRt pRt) {
-            GetPersonRelationshipRp _rp = new GetPersonRelationshipRp();
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetPersonRelationship(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.rLst = this.Invoke(_info => _info.SetRestaurant(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
 
             return _rp;
         }
 
-        #endregion
+        public GetRestaurantLstRp GetRestaurantLst(GetRestaurantLstRt pRt) {
+            var _rp = new GetRestaurantLstRp();
+            var _msg = string.Empty;
 
-        #region  PreferanceType
-        public GetPreferenceTypeRp GetPreferenceType(GetPreferenceTypeRt pRt) {
-            GetPreferenceTypeRp _rp = new GetPreferenceTypeRp();
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetPreferenceType(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region PreferanceSubType
-        public GetPreferenceSubtypeRp GetPreferenceSubtype(GetPreferenceSubtypeRt pRt) {
-            GetPreferenceSubtypeRp _rp = new GetPreferenceSubtypeRp();
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetPreferenceSubtype(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region RoomAllotmentServiceCounter
-        public GetRoomAllotmentServiceCounterRp GetRoomAllotmentServiceCounter(GetRoomAllotmentServiceCounterRt pRt) {
-            GetRoomAllotmentServiceCounterRp _rp = new GetRoomAllotmentServiceCounterRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetRoomAllotmentServiceCounter(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.GetRestaurantLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
         #endregion
 
         #region Event Code
-        public GetEventCodeRp GetEventCode(GetEventCodeRt pRt) {
-            GetEventCodeRp _rp = new GetEventCodeRp();
-            string _msg = String.Empty;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetEventCode(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        public SetEventCodeRp SetEventCode(SetEventCodeRt pRt, ActionType pType) {
+            var _rp = new SetEventCodeRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetEventCode(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
             return _rp;
         }
-        public SetEventCodeRp SetEventCode(SetEventCodeRt pRt, ActionType type) {
-            SetEventCodeRp _rp = new SetEventCodeRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.WLst = _info.SetEventCode(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.WLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.WLst = null;
-            }
+
+        public GetEventCodeLstRp GetEventCodeLst(GetEventCodeLstRt pRt) {
+            var _rp = new GetEventCodeLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetEventCodeLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
             return _rp;
         }
         #endregion
 
         #region Work Log
-        public GetWorkLogRp GetWorkLog(GetWorkLogRt pRt) {
-            GetWorkLogRp response = new GetWorkLogRp();
-            string msg = string.Empty;
-            try {
+        public GetWorkLogLstRp GetWorkLogLst(GetWorkLogLstRt pRt) {
+            var _rp = new GetWorkLogLstRp();
+            var _msg = string.Empty;
 
-                MasterInfo info = new MasterInfo();
-                response.wLst = info.GetTaskSheetLst(pRt, out msg);
-                response.wRecordCount = response.wLst?.Count;
-                response.msg = msg;
+            _rp.wLst = this.Invoke(_info => _info.GetTaskSheetLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
-            } catch (Exception e) {
-                response.msg = $"{e.Message}{msg}";
-                response.wLst = null;
-                response.wRecordCount = null;
-            }
-
-            return response;
+            return _rp;
         }
 
         public GetRptTaskSheetRp GetRptTaskSheet(GetRptTaskSheetRt pRt) {
             var _rp = new GetRptTaskSheetRp();
             var _msg = string.Empty;
 
-            try {
-                var _filterLst = new Dictionary<string, string> {
+            var _filterLst = new Dictionary<string, string> {
                     { "pAgentCodeIn", pRt.pAgentCodeIn },
                     { "pDeptCd", pRt.pDeptCd },
                     { "pCounterRid", pRt.pCounterRid},
@@ -1355,311 +838,103 @@ namespace CRM.Wcf.Services {
                     { "pTaskSheetStatus", pRt.pTaskSheetStatus}
                 };
 
-                var pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>";
+            var pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>";
 
-                var _info = new ReportInfo();
-                _rp.wData = _info.GetTaskSheetReport(pXMLFilter, pRt.pLangCd, ref _msg);
-                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
-            } catch (Exception e) {
-                _rp.msg = $"{e.Message}{_msg}";
-                _rp.wData = null;
-            }
+            _rp.wData = this.Report_Invoke(_info => _info.GetTaskSheetReport(pXMLFilter, pRt.pLangCd, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
             return _rp;
         }
-        #endregion
-
-        #region GetPersonAuthByAgentCodeIn
-        public GetPersonAuthByAgentCodeInRp GetPersonAuthByAgentCodeIn(GetPersonAuthByAgentCodeInRt pRt) {
-            GetPersonAuthByAgentCodeInRp _rp = new GetPersonAuthByAgentCodeInRp();
-            string _msg = String.Empty;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetPersonAuthByAgentCodeIn(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-        #endregion
-
-        #region Counter Log
-        public SetCounterLogRp SetCounterLog(SetCounterLogRt pRt, ActionType type) {
-            SetCounterLogRp response = new SetCounterLogRp();
-            string msg = String.Empty;
-            int? errorCode = 0;
-            try {
-                MasterInfo info = new MasterInfo();
-                response.wLst = info.SetCounterLog(pRt, type, ref errorCode, ref msg);
-                response.wRecordCount = response.wLst.Count;
-                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
-                response.ErrCode = errorCode;
-                response.msg = msg;
-            } catch (Exception e) {
-                response.msg = (e.Message ?? "") + (msg ?? "");
-                response.wLst = null;
-            }
-
-            return response;
-        }
-        #endregion
-
-        #region Agent/Auth
-        public GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt rt) {
-            GetAgentAuthList_ByAgentCodeInForPassengerRp _rp = new GetAgentAuthList_ByAgentCodeInForPassengerRp();
-
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetAgentAuthList_ByAgentCodeInForPassenger(rt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-
-        #endregion
-
-        #region Document
-        public SetDocumentRp CRMSetDocument(SetDocumentRt pRt) {
-            SetDocumentRp _rp = new SetDocumentRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.CRMSetDocument(pRt, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public GetDocumentByRowIDRp GetCRMDocumentByRowID(GetDocumentByRowIDRt pRt) {
-            GetDocumentByRowIDRp _rp = new GetDocumentByRowIDRp();
-            string _msg = String.Empty;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetCRMDocumentByRowID(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        #endregion
-
-        #region Restaurant Settings
-
-        public GetRestaurantSettingByNameRp GetRestaurantSettingByName(GetRestaurantSettingByNameRt pRt) {
-            GetRestaurantSettingByNameRp _rp = new GetRestaurantSettingByNameRp();
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetRestaurantSettingByName(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-
-
-        public GetRestaurantSettingsRp GetRestaurantSettings(GetRestaurantSettingsRt pRt) {
-            GetRestaurantSettingsRp _rp = new GetRestaurantSettingsRp();
-            string _msg = String.Empty;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetRestaurantSettings(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-
         #endregion
 
         #region Voucher
-        public GetVoucherRp GetVoucher(GetVoucherRt pRt) {
-            GetVoucherRp _rp = new GetVoucherRp();
-            string _msg = String.Empty;
+        public SetVoucherRp SetVoucher(SetVoucherRt pRt, ActionType pType) {
+            var _rp = new SetVoucherRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
 
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetVoucher(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-
-        }
-
-        public SetVoucherRp SetVoucher(SetVoucherRt pRt, ActionType type) {
-            SetVoucherRp _rp = new SetVoucherRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetVoucher(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            _rp.wLst = this.Invoke(_info => _info.SetVoucher(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
 
             return _rp;
         }
 
-        #endregion
+        public GetVoucherLstRp GetVoucherLst(GetVoucherLstRt pRt) {
+            var _rp = new GetVoucherLstRp();
+            var _msg = string.Empty;
 
-        #region RollysMary Company Line Group
-        public GetCmpLineGrpRp GetCmpyLineGrp() {
-            GetCmpLineGrpRp _rp = new GetCmpLineGrpRp();
-            string _msg = String.Empty;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetCmpyLineGrp(ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            _rp.wLst = this.Invoke(_info => _info.GetVoucherLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
 
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
             return _rp;
+
         }
-        #endregion
 
-        #region edit serverCounter status for ecounterLog
-        public SetServerCounterLogRp SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type) {
-            SetServerCounterLogRp response = new SetServerCounterLogRp();
-            string msg = String.Empty;
-            int? errorCode = 0;
-            try {
-                MasterInfo info = new MasterInfo();
-                response.wLst = info.SetServerCounterLog(pRt, type, ref errorCode, ref msg).ToList();
-                response.wRecordCount = response.wLst.Count;
-                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
-                response.ErrCode = errorCode;
-                response.msg = msg;
-            } catch (Exception e) {
-                response.msg = (e.Message ?? "") + (msg ?? "");
-                response.wLst = null;
-            }
+        public GetCompanyLineGrpLstRp GetCompanyLineGrpLst() {
+            var _rp = new GetCompanyLineGrpLstRp();
+            var _msg = string.Empty;
 
-            return response;
+            _rp.wLst = this.Invoke(_info => _info.GetCompanyLineGrpLst(ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
         }
         #endregion
 
         #region TravelPackageType
-        public GetTravelPackageTypeRp GetTravelPackageType(GetTravelPackageTypeRt pRt) {
-            GetTravelPackageTypeRp _rp = new GetTravelPackageTypeRp();
-            string _msg = String.Empty;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetTravelPackageType(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        public SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType pType) {
+            var _rp = new SetTravelPackageTypeRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetTravelPackageType(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
             return _rp;
         }
 
-        public SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType type) {
-            SetTravelPackageTypeRp _rp = new SetTravelPackageTypeRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.WLst = _info.SetTravelPackageType(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.WLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.WLst = null;
-            }
+        public GetTravelPackageTypeLstRp GetTravelPackageTypeLst(GetTravelPackageTypeLstRt pRt) {
+            var _rp = new GetTravelPackageTypeLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetTravelPackageTypeLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
             return _rp;
         }
         #endregion
 
         #region Event
+        public SetEventRp SetEvent(SetEventRt pRt, ActionType pType) {
+            var _rp = new SetEventRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.SetEvent(pRt, pType, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
         public GetEventLstRp GetEventLst(GetEventLstRt pRt) {
-            GetEventLstRp _rp = new GetEventLstRp();
-            string _msg = String.Empty;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetEventLst(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+            var _rp = new GetEventLstRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetEventLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
             return _rp;
         }
         public GetEventRp GetEvent(GetEventRt pRt) {
-            GetEventRp _rp = new GetEventRp();
-            string _msg = String.Empty;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetEvent(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-        public SetEventRp SetEvent(SetEventRt pRt, ActionType type) {
-            SetEventRp _rp = new SetEventRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.WLst = _info.SetEvent(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.WLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.WLst = null;
-            }
+            var _rp = new GetEventRp();
+            var _msg = string.Empty;
+
+            _rp.wLst = this.Invoke(_info => _info.GetEvent(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
             return _rp;
         }
         #endregion

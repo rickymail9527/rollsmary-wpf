@@ -311,7 +311,7 @@ namespace CRM.Booking.ViewModel {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _travelAgencyLst = TravelAgencyList.GetTravelPkgTravelAgencyLst(),
+                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetTravelPkgTravelAgencyLst(),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _cityLst = Helper.Utils.GetLookupList(CRMConstant.City),
                         () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE"),

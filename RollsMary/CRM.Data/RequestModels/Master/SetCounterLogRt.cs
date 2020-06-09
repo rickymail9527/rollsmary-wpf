@@ -1,11 +1,11 @@
 ﻿using CRM.Data.DataContext.MasterDataContext;
+using RollsMary.Share.Models;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Master {
     [DataContract]
-    public class SetCounterLogRt : BaseListRt {
-
+    public class SetCounterLogRt : BaseRt {
         [DataMember]
         public List<GetCounterLogResult> pLst { get; set; }
     }

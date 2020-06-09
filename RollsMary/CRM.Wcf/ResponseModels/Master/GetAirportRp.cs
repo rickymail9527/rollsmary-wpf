@@ -3,12 +3,9 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Master {
-
     [DataContract]
-    public class GetAirportRp : BaseListRp
-    {
-
+    public class GetAirportRp : BaseRp {
         [DataMember]
-        public List<GetAirportResult> wLst { get; set; }
+        public List<GetAirportForMasterResult> wLst { get; set; }
     }
 }

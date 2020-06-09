@@ -277,7 +277,7 @@ namespace CRM.Share.ViewModel.Popup {
                 __Guid = ParamIn.bGuid ?? "";
 
                 GetSMSHistory_ShareRp _smsHistory = __repository.GetSMSHistory(new GetSMSHistory_ShareRt() { pReferRowID = __SmsRefKey, pSMSType = __SmsTemplateMainTypeKey, bIp = LoginInfo.wCurrentIp });
-                if (_smsHistory != null && _smsHistory.wRecordCount > 0) {
+                if (_smsHistory != null && _smsHistory.wLst?.Length > 0) {
                     GetSMSHistoryResult[] _lst = _smsHistory.wLst;
                     SMSHistoryData = new ObservableCollection<GetSMSHistoryResult>(_lst.OrderByDescending(q => q.wSendDateTime));
                 }
@@ -286,7 +286,7 @@ namespace CRM.Share.ViewModel.Popup {
                     GetSMSAdditionalExpensesBookingRp _smsAdditionalExpenses = __repository.GetSMSAdditionalExpensesBooking(new GetSMSAdditionalExpensesBookingRt() {
                         pBookingRid = ParamIn.bRowID,
                         pGuid = null,
-                        bLangCd = "zh-tw",
+                        pLangCd = "zh-tw",
                         bIp = LoginInfo.wCurrentIp
                     });
                     if (_smsAdditionalExpenses != null && _smsAdditionalExpenses.wLst.Count() > 0) {
@@ -297,7 +297,7 @@ namespace CRM.Share.ViewModel.Popup {
                 // Default Language
                 if (ParamIn.bRefNo == "SMS_CRM_PURCHASE_REMINDER" && !string.IsNullOrEmpty(ParamIn.bAgentCodeIn)) {
                     var _rp = __repository.GetSMSLangByAgentCodeIn(new GetSMSLangByAgentCodeInRt() { pAgentCodeIn = ParamIn.bAgentCodeIn });
-                    if (_rp?.wRecordCount > 0)
+                    if (_rp?.wLst?.Length > 0)
                         __SmsLang = _rp.wLst.FirstOrDefault().wLangCd;
                     if (__SmsLang == "jp-JP" || __SmsLang == "th-TH")
                         __SmsLang = "en-US";
@@ -459,7 +459,7 @@ namespace CRM.Share.ViewModel.Popup {
                     // Show Warning By Flag 
                     //----------------------------------------------------------------------------------
                     GetAgentSMSPreferenceRp _rp = __repository.GetAgentSMSPreference(new GetAgentSMSPreferenceRt() { pAgentCodeIn = __agentCodeIn, pSmsType = SelectedTemplateType, bIp = LoginInfo.wCurrentIp });
-                    if (_rp != null && _rp.wRecordCount > 0) {
+                    if (_rp != null && _rp.wLst?.Length > 0) {
                         if (_rp.wLst != null && _rp.wLst.FirstOrDefault().wIsIgnore == 'Y') {
                             IsVisWarningMsg = Visibility.Visible;
                         } else {
@@ -653,7 +653,7 @@ namespace CRM.Share.ViewModel.Popup {
 
                 // 添加發送到 sunpeople 的功能 navin --2018-01-05
                 GetSMSSendToSunPeopleRp _rp = __repository.GetSMSSendToSunPeople(new GetSMSSendToSunPeopleRt() { pReqAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
-                if (_rp != null && _rp.wRecordCount > 0) {
+                if (_rp != null && _rp.wLst?.Length > 0) {
                     string _names = string.Join(",", _rp.wLst.Select(p => p.wADAccount));
                     _eSMSTelDtlLst.Clear();
                     __eSMSLst.Clear();
@@ -925,7 +925,7 @@ namespace CRM.Share.ViewModel.Popup {
                 ObservableCollection<Option> optLst = new ObservableCollection<Option>();
                 ObservableCollection<Option> optLstOrderBy = new ObservableCollection<Option>();
                 GetSMSTemplateByPrefix_ShareRp _smsTemplate = __repository.GetSMSTemplateByPrefix(new GetSMSTemplateByPrefix_ShareRt() { pTemplateTypePrefix = pTemplateType, bIp = LoginInfo.wCurrentIp });
-                if (_smsTemplate != null && _smsTemplate.wRecordCount > 0) {
+                if (_smsTemplate != null && _smsTemplate.wLst?.Length > 0) {
                     GetSMSTemplateByPrefixResult[] _lst = _smsTemplate.wLst;
                     SMSTemplateByPrefixData = new ObservableCollection<GetSMSTemplateByPrefixResult>(_lst);
                     var _grpLst = __SMSTemplateByPrefixData.GroupBy(x => new { x.wTemplateType })

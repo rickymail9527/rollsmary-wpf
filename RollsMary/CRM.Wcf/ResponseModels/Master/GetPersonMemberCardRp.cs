@@ -4,9 +4,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Master {
     [DataContract]
-    public class GetPersonMemberCardRp : BaseListRp
-    {
-
+    public class GetPersonMemberCardRp : BaseRp {
         [DataMember]
         public List<GetPersonMemberCardResult> wLst { get; set; }
     }

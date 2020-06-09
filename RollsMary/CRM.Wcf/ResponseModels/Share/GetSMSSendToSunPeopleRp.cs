@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
-    public class GetSMSSendToSunPeopleRp : BaseListRp {
-
+    [DataContract]
+    public class GetSMSSendToSunPeopleRp : BaseRp {
         [DataMember]
         public List<GetSMSSendToSunPeopleResult> wLst { get; set; }
     }

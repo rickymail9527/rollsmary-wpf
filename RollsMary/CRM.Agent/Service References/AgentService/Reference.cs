@@ -1953,9 +1953,38 @@ namespace CRM.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BaseListRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Agent.AgentService.GetDownlineSettingsRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Agent.AgentService.GetAccountAnalysisRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Agent.AgentService.GetAccountAnalysisAgentInfoRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Agent.AgentService.GetAccountAnalysisAgentRollingRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Agent.AgentService.GetUsers_ByDeptRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Agent.AgentService.GetAgentAuthList_ByAgentCodeInForPassengerRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Agent.AgentService.GetAlterationOfShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Agent.AgentService.SetAlterationOfShareRp))]
+    public partial class BaseListRp : CRM.Share.ShareService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wRecordCountField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wRecordCount {
+            get {
+                return this.wRecordCountField;
+            }
+            set {
+                this.wRecordCountField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetDownlineSettingsRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
     [System.SerializableAttribute()]
-    public partial class GetDownlineSettingsRp : CRM.Share.ShareService.BaseListRp {
+    public partial class GetDownlineSettingsRp : CRM.Agent.AgentService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Agent.AgentService.GetDownlineSettingsResult[] wLstField;
@@ -1966,7 +1995,194 @@ namespace CRM.Agent.AgentService {
                 return this.wLstField;
             }
             set {
-                this.wLstField = value;
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountAnalysisRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetAccountAnalysisRp : CRM.Agent.AgentService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Agent.AgentService.GetAccountAnalysisResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Agent.AgentService.GetAccountAnalysisResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountAnalysisAgentInfoRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetAccountAnalysisAgentInfoRp : CRM.Agent.AgentService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Agent.AgentService.GetAccountAnalysisAgentInfoResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Agent.AgentService.GetAccountAnalysisAgentInfoResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountAnalysisAgentRollingRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetAccountAnalysisAgentRollingRp : CRM.Agent.AgentService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Agent.AgentService.GetAccountAnalysisAgentRollingResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Agent.AgentService.GetAccountAnalysisAgentRollingResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountRelationshipAnalysisLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetAccountRelationshipAnalysisLstRp : CRM.Agent.AgentService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsers_ByDeptRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetUsers_ByDeptRp : CRM.Agent.AgentService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Agent.AgentService.GetUsers_ByDept_AgentResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Agent.AgentService.GetUsers_ByDept_AgentResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_ByAgentCodeInForPassengerRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentAuthList_ByAgentCodeInForPassengerRp : CRM.Agent.AgentService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Agent.AgentService.GetAgentAuthList_ByAgentCodeInForPassenger_AgentResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Agent.AgentService.GetAgentAuthList_ByAgentCodeInForPassenger_AgentResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAlterationOfShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetAlterationOfShareRp : CRM.Agent.AgentService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Agent.AgentService.GetAlterationOfShareResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Agent.AgentService.GetAlterationOfShareResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetAlterationOfShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class SetAlterationOfShareRp : CRM.Agent.AgentService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Agent.AgentService.SetAlterationOfShareResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Agent.AgentService.SetAlterationOfShareResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
             }
         }
     }
@@ -2386,26 +2602,6 @@ namespace CRM.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountAnalysisRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class GetAccountAnalysisRp : CRM.Share.ShareService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Agent.AgentService.GetAccountAnalysisResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Agent.AgentService.GetAccountAnalysisResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountAnalysisResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.AgentDataContext")]
     [System.SerializableAttribute()]
     public partial class GetAccountAnalysisResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -2787,26 +2983,6 @@ namespace CRM.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountAnalysisAgentInfoRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class GetAccountAnalysisAgentInfoRp : CRM.Share.ShareService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Agent.AgentService.GetAccountAnalysisAgentInfoResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Agent.AgentService.GetAccountAnalysisAgentInfoResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountAnalysisAgentInfoResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.AgentDataContext")]
     [System.SerializableAttribute()]
     public partial class GetAccountAnalysisAgentInfoResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -3044,26 +3220,6 @@ namespace CRM.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountAnalysisAgentRollingRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class GetAccountAnalysisAgentRollingRp : CRM.Share.ShareService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Agent.AgentService.GetAccountAnalysisAgentRollingResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Agent.AgentService.GetAccountAnalysisAgentRollingResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountAnalysisAgentRollingResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.AgentDataContext")]
     [System.SerializableAttribute()]
     public partial class GetAccountAnalysisAgentRollingResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -3199,26 +3355,6 @@ namespace CRM.Agent.AgentService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountRelationshipAnalysisLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class GetAccountRelationshipAnalysisLstRp : CRM.Share.ShareService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Agent.AgentService.GetAccountRelationshipAnalysisLstResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
             }
         }
     }
@@ -3478,26 +3614,6 @@ namespace CRM.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsers_ByDeptRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class GetUsers_ByDeptRp : CRM.Share.ShareService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Agent.AgentService.GetUsers_ByDept_AgentResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Agent.AgentService.GetUsers_ByDept_AgentResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetUsers_ByDept_AgentResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.AgentDataContext")]
     [System.SerializableAttribute()]
     public partial class GetUsers_ByDept_AgentResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -3601,26 +3717,6 @@ namespace CRM.Agent.AgentService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_ByAgentCodeInForPassengerRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class GetAgentAuthList_ByAgentCodeInForPassengerRp : CRM.Share.ShareService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Agent.AgentService.GetAgentAuthList_ByAgentCodeInForPassenger_AgentResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Agent.AgentService.GetAgentAuthList_ByAgentCodeInForPassenger_AgentResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
             }
         }
     }
@@ -3746,26 +3842,6 @@ namespace CRM.Agent.AgentService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAlterationOfShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class GetAlterationOfShareRp : CRM.Share.ShareService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Agent.AgentService.GetAlterationOfShareResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Agent.AgentService.GetAlterationOfShareResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
             }
         }
     }
@@ -4115,26 +4191,6 @@ namespace CRM.Agent.AgentService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetAlterationOfShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class SetAlterationOfShareRp : CRM.Share.ShareService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Agent.AgentService.SetAlterationOfShareResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Agent.AgentService.SetAlterationOfShareResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
             }
         }
     }

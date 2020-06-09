@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Master {
-
     [DataContract]
-    public class SetTicketCollectionPointRp : BaseListRp {
-
+    public class SetTicketCollectionPointRp : BaseRp {
         [DataMember]
         public List<SetTicketCollectionPointResult> wLst { get; set; }
     }

@@ -252,7 +252,7 @@ namespace CRM.Share.ViewModel.Popup {
 
                 var rt = new SetDocument_ShareRt() {
                     bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT && !isNewFile ? 'U' : 'D',
-                    pDocumentModel = agentDocLst,
+                    pDocument = agentDocLst,
                     pByteFile = wByteFile,
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bIp = LoginInfo.wCurrentIp
@@ -262,7 +262,7 @@ namespace CRM.Share.ViewModel.Popup {
                 if (PageActionType == ActionType.EDIT && isNewFile) {
                     rt = new SetDocument_ShareRt() {
                         bActionType = 'I',
-                        pDocumentModel = agentDocLst,
+                        pDocument = agentDocLst,
                         pByteFile = wByteFile,
                         bMainCompNo = LoginInfo.wCompMainNo,
                         bIp = LoginInfo.wCurrentIp

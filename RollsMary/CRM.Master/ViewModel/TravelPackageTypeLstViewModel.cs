@@ -7,296 +7,342 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
 namespace CRM.Master.ViewModel {
-    class TravelPackageTypeLstViewModel : ViewModelBase {
-        //Cleanup Action
+    public class TravelPackageTypeLstViewModel : ViewModelBase {
+        #region CLEANUP
         public override void Cleanup() {
-            if (__UcPagerVM != null) {
-                __UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
-                __UcPagerVM.Cleanup();
+            if (__ucPagerVM != null) {
+                __ucPagerVM.PropertyChanged -= UcPagerVM_PropertyChanged;
+                __ucPagerVM.Cleanup();
             }
-            __spvm.Cleanup();
+
+            if (__searchPanelVM != null) {
+                __searchPanelVM.Cleanup();
+            }
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<TravelPackageTypeLstViewModel>(TypeKey);
             /**************************************************************/
         }
+        #endregion
 
-        #region constructor
+        #region FIELDS
+        private IMasterRepository __repository;
+
+        private char? __status;
+        #endregion
+
+        #region PROPERTY
+        private SearchPanelViewModel __searchPanelVM;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (__searchPanelVM == null) {
+                    __searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
+                        SearchPanelModel = new List<SearchPanelModel>()
+                    };
+                    __searchPanelVM.ShowShortSearchPanel();
+                }
+
+                return __searchPanelVM;
+            }
+            private set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
+        }
+
+        private UcPagerViewModel __ucPagerVM;
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (__ucPagerVM == null) {
+                    __ucPagerVM = new UcPagerViewModel() { PageSize = 100, PageNum = 1 };
+                    __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
+                }
+
+                return __ucPagerVM;
+            }
+        }
+
+        private ObservableCollection<GetTravelPackageTypeLstResult> __travelPackageTypeLst;
+        public ObservableCollection<GetTravelPackageTypeLstResult> TravelPackageTypeLst {
+            get { return __travelPackageTypeLst; }
+            set { Set(() => TravelPackageTypeLst, ref __travelPackageTypeLst, value); }
+        }
+
+        private ObservableCollection<Option> __statusLst;
+        public ObservableCollection<Option> StatusLst {
+            get { return __statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
+        }
+        #endregion
+
+        #region ICOMMAND
+        private ICommand __editCommand;
+        public ICommand EditCommand {
+            get { return __editCommand ?? (__editCommand = new RelayCommand<GetTravelPackageTypeLstResult>(Edit)); }
+        }
+
+        private ICommand __removeCommand;
+        public ICommand RemoveCommand {
+            get { return __removeCommand ?? (__removeCommand = new RelayCommand<GetTravelPackageTypeLstResult>(Remove)); }
+        }
+        #endregion
+
+        #region CONSTRUCTOR
         public TravelPackageTypeLstViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
         }
         #endregion
 
-        #region private properties
-        private char? __statusKey;
-        private ICommand __remove;
-        private ICommand _edit;
-        private IMasterRepository __repository;
-        private ObservableCollection<GetTravelPackageTypeResult> __travelPackageTypeResultData;
-        private ObservableCollection<Option> __statusLst;
-        private SearchPanelViewModel __spvm;
-        private UcPagerViewModel __UcPagerVM;
-        #endregion private properties
-
-        #region Public properties
-        public UcPagerViewModel UcPagerVM {
-            get {
-                if (__UcPagerVM == null) {
-                    __UcPagerVM = new UcPagerViewModel();
-                    __UcPagerVM.PageNum = 1;
-                    __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
-                }
-                return __UcPagerVM;
-            }
-        }
-        public ObservableCollection<Option> StatusLst {
-            get { return this.__statusLst; }
-            set {
-                Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
-        }
-        public ICommand edit {
-            get {
-                if (_edit == null) {
-                    _edit = new RelayCommand<object>((param) => Edit(param));
-                }
-                return _edit;
-            }
-        }
-        public ICommand remove {
-            get {
-                if (__remove == null)
-                    __remove = new RelayCommand<object>((param) => Remove(param));
-                return __remove;
-            }
-        }
-        public ObservableCollection<GetTravelPackageTypeResult> TravelPackageTypeResultData {
-            get { return __travelPackageTypeResultData; }
-            set { Set(() => TravelPackageTypeResultData, ref __travelPackageTypeResultData, value); }
-        }
-        #endregion
-
-        #region public function
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.TRAVELPACKAGETYPELST;
             ModuleTitle = "TRAVELPACKAGETYPELST";
             TitleName = Lang.typeTRAVELPACKAGETYPELST_Core;
+
             base.Set_ViewModel();
 
         }
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
-            //LoadTravelPackageTypeData();
+            this.SearchStr = null;
+
+            this.OnLoaded();
+        }
+
+        private async void OnLoaded() {
+            this.IsBusy = true;
+
+            await this.LoadSearchPanelData();
+            this.SearchPanelVM.ShowShortSearchPanel();
+
+            this.IsBusy = false;
+
             Run_Base_Command(CommandLst.SearchCommand);
-            base.Preload();
-        }
-        #endregion
-
-        #region private Function
-        private void LoadStatus() {
-            IsBusy = true;
-            try {
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS", false);
-                StatusLst.Insert(0, new Option() { Title = string.Empty, Key = " " });
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
         }
 
-        private async void LoadTravelPackageTypeData() {
-            IsBusy = true;
-            try {
-                GetTravelPackageTypeRt _rt = new GetTravelPackageTypeRt() {
-                    pStatus = __statusKey,
-                    bPageNum = __UcPagerVM.PageNum,
-                    bPageSize = __UcPagerVM.PageSize,
-                    pLangcd = LoginInfo.wUsrSysLang,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetTravelPackageTypeRp _u = await __repository.GetTravelPackageTypeAsync(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetTravelPackageTypeResult[] _lst = _u.wLst;
-                        string _sort = __UcPagerVM.SortParam ?? "";
-                        if (!string.IsNullOrEmpty(_sort)) {
-                            if (_sort.IndexOf("|wUpdDtFrom_DESC|") == 0) {
-                                _lst = _lst.OrderByDescending(s => s.wUpdDt).ToArray();
-                            }
-                        }
-                        TravelPackageTypeResultData = new ObservableCollection<GetTravelPackageTypeResult>(_lst);
-                        __UcPagerVM.RecordCount = TravelPackageTypeResultData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        if (__spvm != null) {
-                            __spvm.ShowShortSearchPanel();
-                        }
-                    } else {
-                        __UcPagerVM.RecordCount = 0;
-                        if (TravelPackageTypeResultData != null)
-                            TravelPackageTypeResultData.Clear();
-                        __UcPagerVM.RecordCount = 0;
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
+        public override void Run_AddCommand() {
+            var _param = new ModelBase() {
+                bData = TravelPackageTypeLst,
+                bActionType = ActionType.INSERT,
+                bFunctionCd = ViewModelCode.TRAVELPACKAGETYPEDTL
+            };
+            CreatePopup(typeof(TravelPackageTypeDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        private void GetFilterResult(bool pIsInit) {
-            __statusKey = null;
-            if (!pIsInit) {
-                __statusKey = char.Parse(__spvm.UcList2VM.Key);
+        public override void Run_ResetCommand() {
+            SearchPanelVM.Reset();
 
-            }
+            Run_Base_Command(CommandLst.SearchCommand);
         }
-        #endregion
 
-        #region Commands
-
-        #region search
         public override void Run_SearchCommand() {
             GetFilterResult(false);
-            SearchStr_Org = __spvm.GetSearchStr();
-            __UcPagerVM.PageNum = 1;
-            base.Run_SearchCommand();
-        }
-        #endregion
+            SearchStr = SearchPanelVM.GetSearchStr();
 
-        #region Add
-        public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() { bData = TravelPackageTypeResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.TRAVELPACKAGETYPEDTL };
-            CreatePopup(typeof(TravelPackageTypeDtlView), "", _param, true, ActionType.UPDATE);
-            Run_Base_Command(CommandLst.SearchCommand);
-        }
-        #endregion
-
-        #region Edit 
-        private void Edit(object pRecord) {
-            GetTravelPackageTypeResult _result = pRecord as GetTravelPackageTypeResult;
-            ModelBase _param = new ModelBase() { bRowID = _result.RowID, bData = _result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TRAVELPACKAGETYPEDTL };
-            CreatePopup(typeof(TravelPackageTypeDtlView), "", _param, true, ActionType.UPDATE);
-            LoadTravelPackageTypeData();
-        }
-        #endregion
-
-        #region Remove Command
-        private void Remove(object pRecord) {
-            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
-            }
-        }
-        #endregion
-
-        private void OnDeleteData(GetTravelPackageTypeResult pRecord) {
-            IsBusy = true;
-            try {
-                GetTravelPackageTypeResult result = pRecord;
-                List<SetTravelPackageTypeResult> list = new List<SetTravelPackageTypeResult>();
-                list.Add(
-                    new SetTravelPackageTypeResult {
-                        RowID = result.RowID,
-                        wCode = result.wCode,
-                        wName = result.wName,
-                        wValidDate = result.wValidDate,
-                        wStatus = 'A',
-                        wCrtBy = result.wCrtBy,
-                        wCrtDt = result.wCrtDt,
-                        wUpdDt = DateTime.Now,
-                        wUpdBy = base.UpdateUserRid ?? 0
-                    });
-                SetTravelPackageTypeRt rt = new SetTravelPackageTypeRt();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = 'D';
-                rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.SetTravelPackageType(rt, ActionType.DELETE);
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", Lang.wEventCode, ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-
-            LoadTravelPackageTypeData();
+            UcPagerVM.PageNum = 1;
         }
 
-        #region ProcessAction
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as GetTravelPackageTypeResult);
+            OnDeleteTravelPackageType(pParam.bData as GetTravelPackageTypeLstResult);
         }
         #endregion
 
-        #region ResetCommand
-        public override void Run_ResetCommand() {
-            __spvm?.Reset();
-
-            Run_Base_Command(CommandLst.SearchCommand);
-            base.Run_ResetCommand();
-        }
-        #endregion
-
-        #endregion
-
-        #region UC      
-        public SearchPanelViewModel SearchPanelVM {
-            get {
-                if (__spvm == null) {
-                    __spvm = new SearchPanelViewModel(this.FunctionCd);
-                    __spvm.SearchPanelModel = new List<SearchPanelModel>();
-
-                    LoadStatus();
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pControl = SearchControl.UcList2,
-                            pUcList_ItemListName = Lang.wStatus,
-                            pVisibility = true,
-                            pSeq = 5,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pUcList_ItemList = StatusLst.ToList(),
-                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                            pUcList_ShowType = UcListShowType.ComboBox
-                        });
-                }
-                return __spvm;
-            }
-        }
-        #endregion
-
-        #region UcPagerVM
-        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        #region PROPERTY CHANGED EVENT
+        private async void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+                    if (SearchStr != SearchPanelVM.GetSearchStr()) {
                         Run_Base_Command(CommandLst.SearchCommand);
                     } else {
-                        LoadTravelPackageTypeData();
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
                     }
-
                     break;
             }
         }
+        #endregion
 
+        #region Load Data
+        private async Task LoadSearchPanelData() {
+            try {
+                ObservableCollection<Option> _statusLst = null;
+
+                await Task.Run(() => {
+                    Parallel.Invoke(
+                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS", true));
+                });
+
+                this.StatusLst = _statusLst;
+
+                this.SearchPanelVM = this.GetSearchPanelVM();
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+        }
+
+        private async Task LoadData() {
+            try {
+                var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageSize, UcPagerVM.PageNum));
+                var list = this.LoadDataCallback(_rp);
+                if (list?.Length > 0) {
+                    TravelPackageTypeLst = new ObservableCollection<GetTravelPackageTypeLstResult>(list);
+                    UcPagerVM.RecordCount = list.First()?.wRecordCount ?? 0;
+
+                    SearchPanelVM.ShowShortSearchPanel();
+                } else {
+                    TravelPackageTypeLst?.Clear();
+                    UcPagerVM.RecordCount = 0;
+                }
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+        }
+
+        private GetTravelPackageTypeLstRp LoadData(int pPageSize, int pPageNum) {
+            var _rt = new GetTravelPackageTypeLstRt() {
+                pStatus = __status,
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return __repository.GetTravelPackageTypeLst(_rt);
+        }
+
+        private GetTravelPackageTypeLstResult[] LoadDataCallback(GetTravelPackageTypeLstRp _rp) {
+            var _lst = default(GetTravelPackageTypeLstResult[]);
+
+            if (_rp?.msg == "OK") {
+                if (_rp.wLst?.Length > 0) {
+                    _lst = _rp.wLst;
+
+                    string _sort = UcPagerVM.SortParam ?? string.Empty;
+                    if (!string.IsNullOrEmpty(_sort)) {
+                        if (_sort.IndexOf("|wUpdDtFrom_DESC|") == 0) {
+                            _lst = _lst.OrderByDescending(s => s.wUpdDt).ToArray();
+                        }
+                    }
+                } else {
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                }
+            } else {
+                if (_rp != null)
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+
+            return _lst;
+        }
+        #endregion
+
+        #region PRIVATE FUNCTION
+        private async void Edit(GetTravelPackageTypeLstResult result) {
+            var _param = new ModelBase() {
+                bRowID = result.RowID,
+                bData = result,
+                bActionType = ActionType.UPDATE,
+                bFunctionCd = ViewModelCode.TRAVELPACKAGETYPEDTL
+            };
+            CreatePopup(typeof(TravelPackageTypeDtlView), string.Empty, _param, true, ActionType.UPDATE);
+
+            this.IsBusy = true;
+            await this.LoadData();
+            this.IsBusy = false;
+        }
+
+        private void Remove(GetTravelPackageTypeLstResult result) {
+            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result });
+            }
+        }
+
+        private async void OnDeleteTravelPackageType(GetTravelPackageTypeLstResult result) {
+            try {
+                // Check經手人，如果沒有，提示經手人錯誤
+                long pUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                if (pUpdBy <= 0) {
+                    throw new ArgumentException(Lang.global_msgMissActionCode);
+                } else {
+                    this.IsBusy = true;
+
+                    var _rt = new SetTravelPackageTypeRt {
+                        bActionType = 'D',
+                        bNonceToken = Guid.NewGuid().ToString(),
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    _rt.pLst = new[] {
+                        new SetTravelPackageTypeResult {
+                            RowID = result.RowID,
+                            wStatus = 'T',
+                            wUpdDt = DateTime.Now,
+                            wUpdBy = pUpdBy
+                        }
+                    };
+
+                    var _rp = await Task.Run(() => __repository.SetTravelPackageType(_rt, ActionType.DELETE));
+                    if (_rp.msg == "OK") {
+                        await this.LoadData();
+                    } else {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wTravelPackageType, ActionType.DELETE.ToString(), _rp.msg));
+                    }
+                }
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", Lang.wTravelPackageType, e.Message));
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void GetFilterResult(bool pIsInit) {
+            __status = null;
+
+            if (!pIsInit) {
+                __status = __searchPanelVM.UcList2VM.Key.IsNull(" ")[0];
+            }
+        }
+
+        private SearchPanelViewModel GetSearchPanelVM() {
+            var _spvm = new SearchPanelViewModel(this.FunctionCd) {
+                ItemList = new DataList<Option>(),
+                SelectedItem = new Option(),
+                SearchPanelModel = new List<SearchPanelModel>(),
+                ItemListConfig = true
+            };
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.UcList2,
+                    pUcList_ItemListName = Lang.wStatus,
+                    pVisibility = true,
+                    pSeq = 5,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = StatusLst.ToList(),
+                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                    pUcList_ShowType = UcListShowType.ComboBox
+                });
+
+            return _spvm;
+        }
         #endregion
     }
 }

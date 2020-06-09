@@ -611,7 +611,7 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _travelAgencyLst = TravelAgencyList.GetHotelTravelAgencyLst(),
+                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetHotelTravelAgencyLst(),
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE_HOTEL"),
                         () => _regionLst = Utils.GetLookupList("REGION"),
                         () => _bedTypeLst = Utils.GetLookupList("BED_TYPE"));

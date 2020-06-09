@@ -76,10 +76,7 @@
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
-                        <TextBlock
-                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                            TextAlignment="Center">
+                        <TextBlock HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" TextAlignment="Center">
                             <Run Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
                             <LineBreak />
                             <Run Text="{Binding DataContext, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:ChineseCalendarFormat FormatType=Day}}" />
@@ -170,11 +167,7 @@
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
-                        <TextBlock
-                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                            Text="{Binding DataContext, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:ChineseCalendarFormat FormatType=Month}}"
-                            TextAlignment="Center" />
+                        <TextBlock HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Text="{Binding DataContext, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:ChineseCalendarFormat FormatType=Month}}" TextAlignment="Center" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -211,21 +204,14 @@
                                 TextAlignment="Center" />
                         </DataTemplate>
                     </ControlTemplate.Resources>
-                    <Border
-                        x:Name="PART_Root"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}">
+                    <Border x:Name="PART_Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="*" />
                             </Grid.RowDefinitions>
                             <!--  Header  -->
-                            <DockPanel
-                                Grid.Row="0"
-                                Margin="0,4"
-                                HorizontalAlignment="Center">
+                            <DockPanel Grid.Row="0" Margin="0,4" HorizontalAlignment="Center">
                                 <DockPanel.Resources>
                                     <Style TargetType="{x:Type Button}">
                                         <Setter Property="Background" Value="Transparent" />
@@ -241,25 +227,13 @@
                                         </Setter>
                                     </Style>
                                 </DockPanel.Resources>
-                                <Button
-                                    x:Name="PART_PreviousButton"
-                                    DockPanel.Dock="Left"
-                                    FocusVisualStyle="{x:Null}"
-                                    Focusable="False">
+                                <Button x:Name="PART_PreviousButton" DockPanel.Dock="Left" FocusVisualStyle="{x:Null}" Focusable="False">
                                     <Path Data="M0,6 L10,0 10,12 Z" Fill="LightGray" />
                                 </Button>
-                                <Button
-                                    x:Name="PART_NextButton"
-                                    DockPanel.Dock="Right"
-                                    FocusVisualStyle="{x:Null}"
-                                    Focusable="False">
+                                <Button x:Name="PART_NextButton" DockPanel.Dock="Right" FocusVisualStyle="{x:Null}" Focusable="False">
                                     <Path Data="M0,0 V12 L10,6 Z" Fill="LightGray" />
                                 </Button>
-                                <Button
-                                    x:Name="PART_HeaderButton"
-                                    FocusVisualStyle="{x:Null}"
-                                    Focusable="False"
-                                    FontWeight="Bold" />
+                                <Button x:Name="PART_HeaderButton" FocusVisualStyle="{x:Null}" Focusable="False" FontWeight="Bold" />
                             </DockPanel>
                             <!--  PART_MonthView  -->
                             <Grid x:Name="PART_MonthView" Grid.Row="1">
@@ -283,10 +257,7 @@
                                 </Grid.RowDefinitions>
                             </Grid>
                             <!--  PART_YearView  -->
-                            <Grid
-                                x:Name="PART_YearView"
-                                Grid.Row="1"
-                                Visibility="Hidden">
+                            <Grid x:Name="PART_YearView" Grid.Row="1" Visibility="Hidden">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
@@ -448,25 +419,14 @@
                                 <DatePickerTextBox.Template>
                                     <ControlTemplate TargetType="{x:Type DatePickerTextBox}">
                                         <Grid>
-                                            <ContentControl
-                                                x:Name="PART_Watermark"
-                                                Focusable="False"
-                                                Opacity="0" />
+                                            <ContentControl x:Name="PART_Watermark" Focusable="False" Opacity="0" />
                                             <ScrollViewer x:Name="PART_ContentHost" />
                                         </Grid>
                                     </ControlTemplate>
                                 </DatePickerTextBox.Template>
                             </DatePickerTextBox>
-                            <TextBox
-                                x:Name="PART_SolarTextBox"
-                                Foreground="{TemplateBinding Foreground}"
-                                IsReadOnly="True"
-                                Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:yyyy-MM-dd}}" />
-                            <TextBox
-                                x:Name="PART_LunarTextBox"
-                                Foreground="{TemplateBinding Foreground}"
-                                IsReadOnly="True"
-                                Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:ChineseCalendarFormat FormatType=YearMonthDay}}" />
+                            <TextBox x:Name="PART_SolarTextBox" Foreground="{TemplateBinding Foreground}" IsReadOnly="True" Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:yyyy-MM-dd}}" />
+                            <TextBox x:Name="PART_LunarTextBox" Foreground="{TemplateBinding Foreground}" IsReadOnly="True" Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:ChineseCalendarFormat FormatType=YearMonthDay}}" />
                             <ToggleButton
                                 x:Name="PART_Button"
                                 Grid.Column="1"
@@ -587,20 +547,11 @@
                                     </Grid.ColumnDefinitions>
                                     <TextBox x:Name="PART_SolarTextBox" crm_util:TextBoxProxy.BindEnterKey="True">
                                         <MultiBinding Converter="{converter:DateTimeFormat}">
-                                            <Binding
-                                                Mode="TwoWay"
-                                                Path="SelectedDate"
-                                                RelativeSource="{RelativeSource TemplatedParent}" />
-                                            <Binding
-                                                Mode="OneTime"
-                                                Path="(skin:CalendarSkin.StringFormat)"
-                                                RelativeSource="{RelativeSource TemplatedParent}" />
+                                            <Binding Mode="TwoWay" Path="SelectedDate" RelativeSource="{RelativeSource TemplatedParent}" />
+                                            <Binding Mode="OneTime" Path="(skin:CalendarSkin.StringFormat)" RelativeSource="{RelativeSource TemplatedParent}" />
                                         </MultiBinding>
                                     </TextBox>
-                                    <TextBox
-                                        x:Name="PART_LunarTextBox"
-                                        crm_util:TextBoxProxy.BindEnterKey="True"
-                                        Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:ChineseCalendarFormat FormatType=YearMonth}}" />
+                                    <TextBox x:Name="PART_LunarTextBox" crm_util:TextBoxProxy.BindEnterKey="True" Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:ChineseCalendarFormat FormatType=YearMonth}}" />
                                     <ToggleButton
                                         x:Name="PART_Button"
                                         Grid.Column="1"
@@ -715,10 +666,7 @@
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBox
-                                        x:Name="PART_TextBox"
-                                        crm_util:TextBoxProxy.BindEnterKey="True"
-                                        Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:DateTimeFormat StringFormat='yyyy'}}" />
+                                    <TextBox x:Name="PART_TextBox" crm_util:TextBoxProxy.BindEnterKey="True" Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:DateTimeFormat StringFormat='yyyy'}}" />
                                     <ToggleButton
                                         x:Name="PART_Button"
                                         Grid.Column="1"

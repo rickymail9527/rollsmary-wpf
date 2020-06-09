@@ -5,7 +5,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Master {
     [DataContract]
-    public class GetWorkLogRt : BaseListRt {
+    public class GetWorkLogLstRt : BaseListRt {
         [DataMember]
         public string pDeptCd { get; set; }
 
@@ -23,8 +23,5 @@ namespace CRM.Data.RequestModels.Master {
 
         [DataMember]
         public List<MultipleSelection<string>> pTaskSheetStatusXML { get; set; }
-
-        [DataMember]
-        public string pSort { get; set; }
     }
 }

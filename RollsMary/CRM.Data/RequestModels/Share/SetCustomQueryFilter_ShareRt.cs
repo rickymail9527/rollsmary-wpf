@@ -1,10 +1,11 @@
 ﻿using CRM.Data.DataContext.ShareContext;
+using RollsMary.Share.Models;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Share {
     [DataContract]
-    public class SetCustomQueryFilter_ShareRt : BaseListRt {
+    public class SetCustomQueryFilter_ShareRt : BaseRt {
         [DataMember]
         public List<GetCustomQueryFilterResult> pLst { get; set; }
     }

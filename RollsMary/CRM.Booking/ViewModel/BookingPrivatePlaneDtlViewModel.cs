@@ -1173,7 +1173,7 @@ namespace CRM.Booking.ViewModel {
                         () => _flightTypeLst = Utils.GetLookupList("AIR_TICKET_TYPE"),
                         () => _cityLst = Utils.GetLookupList("CITY"),
                         () => _hotelLst = this.LoadHotel(),
-                        () => _travelAgencyLst = TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(),
+                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetPrivatePlaneTicTravelAgencyLst(),
                         () => _airportLst = this.LoadAirport());
 
                 });
@@ -1194,16 +1194,16 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadHotel() {
-            var _rp = Share.Global.OptionLst.HotelLst.Get('A');
+            var _rp = Share.Global.OptionLst.HotelLst.Get(true);
 
             var _hotelLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
-            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Title));
+            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }).OrderBy(item => item.Title));
 
             return _hotelLst;
         }
 
         private ObservableCollection<Option> LoadAirport() {
-            return CRM.Share.Global.OptionLst.AirportList.GetAirportLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.AirportLst.Get(false);
         }
 
         private ObservableCollection<Option> LoadYN() {
@@ -1514,7 +1514,7 @@ namespace CRM.Booking.ViewModel {
 
         private void SetPrivatePlaneRoute(GetPrivatePlaneRouteDtlLstResult[] list) {
             var _lst = new List<PrivatePlaneRouteModel>();
-            var _airportLst = CRM.Share.Global.OptionLst.AirportList.GetAirportLst(true);
+            var _airportLst = CRM.Share.Global.OptionLst.AirportLst.Get(true);
 
             foreach (var item in list) {
                 var _route = new PrivatePlaneRouteModel();

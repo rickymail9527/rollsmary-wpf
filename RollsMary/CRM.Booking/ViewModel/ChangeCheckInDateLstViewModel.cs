@@ -227,7 +227,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetHotel_ShareRp LoadHotelData() {
-            return CRM.Share.Global.OptionLst.HotelLst.Get('A');
+            return CRM.Share.Global.OptionLst.HotelLst.Get(false);
         }
 
         private ObservableCollection<Option> LoadHotelDataCallback(GetHotel_ShareRp _rp) {

@@ -3,13 +3,12 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Master {
-
     [DataContract]
     public class ActionClientSettingRp : BaseRp {
         [DataMember]
-        public List<ActionClientSettingsResult> wLst { get; set; }
+        public long wPersonRowID { get; set; }
 
         [DataMember]
-        public long wPersonRowID { get; set; }
+        public List<ActionClientSettingsResult> wLst { get; set; }
     }
 }

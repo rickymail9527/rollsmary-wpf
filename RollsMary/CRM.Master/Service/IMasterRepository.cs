@@ -1,271 +1,146 @@
 ﻿using CRM.Master.MasterService;
 using RollsMary.Share.Global.Constants;
-using System.Threading.Tasks;
 
 namespace CRM.Master.Service {
     public interface IMasterRepository {
-
-        #region      
-        GetLookupByLangCdRp GetLookupByLangCd(GetCounterRt GetCounterRt);
+        #region Document
+        SetDocumentRp SetDocument(SetDocumentRt pRt);
+        GetDocumentByRowIDRp GetDocumentByRowID(GetDocumentByRowIDRt pRt);
         #endregion
 
-        Task<GetLookUpRp> GetLookUpAsync(GetLookUpRt GetLookUpRt);
+        #region mLookUp
         SetLookUpRp SetLookUp(SetLookUpRt pRt, ActionType pType);
-        GetLookupTypeRp GetLookupType();
+        GetLookUpRp GetLookUp(GetLookUpRt pRt);
+        GetLookUpTypeRp GetLookUpType();
+        #endregion
+
+        #region Hotel、Room、Allotment、Quantity、Price
+        SetHotelRp SetHotel(SetHotelRt pRt, ActionType pType);
+        GetHotelLstRp GetHotelLst(GetHotelLstRt pRt);
+        SetHotelRoomRp SetHotelRoom(SetHotelRoomRt pRt, ActionType pType);
+        GetHotelRoomLstRp GetHotelRoomLst(GetHotelRoomLstRt pRt);
+        SetHotelRoomPricingRp SetHotelRoomPricing(SetHotelRoomPricingRt pRt, ActionType pType);
+        GetHotelRoomPricingLstRp GetHotelRoomPricingLst(GetHotelRoomPricingLstRt pRt);
+        ActionRoomAllotmentRp ActionRoomAllotment(ActionRoomAllotmentRt pRt, ActionType pType);
+        GetRoomAllotmentLstRp GetRoomAllotmentLst(GetRoomAllotmentLstRt pRt);
+        ActionAllotmentHotelRp ActionAllotmentHotel(ActionAllotmentHotelRt pRt, ActionType pType);
+        GetAllotmentHotelLstRp GetAllotmentHotelLst(GetAllotmentHotelLstRt pRt);
+        GetAllotmentHotelDtlRp GetAllotmentHotelDtl(GetAllotmentHotelDtlRt pRt);
+        GetRoomAllotmentServiceCounterRp GetRoomAllotmentServiceCounter(GetRoomAllotmentServiceCounterRt pRt);
+        #endregion
 
         #region Service Counter
-        ActionStrCounterRp ActionServiceCounter(ActionStrCounterRt pRt, ActionType pType);
-        Task<GetServiceCounterRp> GetServiceCounterAsync(GetServiceCounterRt GetServiceCounterRt);
-        GetServiceCounterRp GetServiceCounter(GetServiceCounterRt GetServiceCounterRt);
-        SetServiceCounterRp SetServiceCounter(SetServiceCounterRt SetServiceCounterRt, ActionType type);
-        #endregion
-
-        #region Service Counter Log
-        Task<GetServiceCounterLogLstRp> GetServiceCounterLogLstAsync(GetServiceCounterLogLstRt GetPersonRt, string wUsrSysLang);
-        Task<GetServiceCounterLogDtRp> GetServiceCounterLogDtAsync(GetServiceCounterLogDtRt GetPersonRt, string wUsrSysLang);
-        #endregion
-
-        #region ServiceCounterContact
-
-        Task<GetServiceCounterContactRp> GetServiceCounterContactAsync(GetServiceCounterContactRt GetServiceCounterContactRt);
-        GetServiceCounterContactRp GetServiceCounterContact(GetServiceCounterContactRt GetServiceCounterContactRt);
-
+        SetServiceCounterRp SetServiceCounter(SetServiceCounterRt pRt, ActionType pType);
+        GetServiceCounterLstRp GetServiceCounterLst(GetServiceCounterLstRt pRt);
+        SetServiceCounterContactRp SetServiceCounterContact(SetServiceCounterContactRt pRt, ActionType pType);
+        GetServiceCounterContactRp GetServiceCounterContact(GetServiceCounterContactRt pRt);
+        SetServiceCounterLogRp SetServiceCounterLog(SetServiceCounterLogRt pRt, ActionType pType);
+        GetServiceCounterLogLstRp GetServiceCounterLogLst(GetServiceCounterLogLstRt pRt);
+        GetCounterLogLstRp GetCounterLogLst(GetCounterLogLstRt pRt);
+        SetCounterLogRp SetCounterLog(SetCounterLogRt pRt, ActionType pType);
         #endregion
 
         #region Route       
-        SetRouteRp SetRoute(SetRouteRt SetVoucherRt, ActionType type);
-        Task<GetRouteRp> GetRouteAsync(GetRouteRt GetVoucherRt);
-        GetRouteRp GetRoute(GetRouteRt GetVoucherRt);
+        SetRouteRp SetRoute(SetRouteRt pRt, ActionType pType);
+        GetRouteLstRp GetRouteLst(GetRouteLstRt pRt);
         #endregion
 
-        SetExpenseTypeRp SetExpenseType(SetExpenseTypeRt SetVoucherRt, ActionType type);
-
-        #region Department Team
-        Task<GetDepartmentTeamRp> GetDepartmentTeamAsync(GetDepartmentTeamRt GetVoucherRt);
-        SetDepartmentTeamRp SetDepartmentTeam(SetDepartmentTeamRt pRt, ActionType pType);
-        #endregion Department Team
+        #region Expense Type
+        SetExpenseTypeRp SetExpenseType(SetExpenseTypeRt pRt, ActionType pType);
+        GetExpenseTypeLstRp GetExpenseTypeLst(GetExpenseTypeLstRt pRt);
+        SetExpenseSubtypeRp SetExpenseSubtype(SetExpenseSubtypeRt pRt, ActionType pType);
+        GetExpenseSubtypeLstRp GetExpenseSubtypeLst(GetExpenseSubtypeLstRt pRt);
+        #endregion
 
         #region TravelAgency
-        Task<GetTravelAgencyRp> GetTravelAgencyAsync(GetTravelAgencyRt GetVoucherRt);
-        SetTravelAgencyRp SetTravelAgency(SetTravelAgencyRt SetVoucherRt, ActionType type);
+        SetTravelAgencyRp SetTravelAgency(SetTravelAgencyRt pRt, ActionType pType);
+        GetTravelAgencyLstRp GetTravelAgencyLst(GetTravelAgencyLstRt pRt);
         #endregion
 
         #region TicketCollectionPoint        
-        SetTicketCollectionPointRp SetTicketCollectionPoint(SetTicketCollectionPointRt SetTicketCollectionPointRt, ActionType type);
-
-        Task<GetTicketCollectionPointRp> GetTicketCollectionPointAsync(GetTicketCollectionPointRt GetTicketCollectionPointRt);
-        GetTicketCollectionPointRp GetTicketCollectionPoint(GetTicketCollectionPointRt GetTicketCollectionPointRt);
+        SetTicketCollectionPointRp SetTicketCollectionPoint(SetTicketCollectionPointRt pRt, ActionType pType);
+        GetTicketCollectionPointLstRp GetTicketCollectionPointLst(GetTicketCollectionPointLstRt pRt);
         #endregion
 
         #region Person      
-        SetPersonRp SetPerson(SetPersonRt SetVoucherRt, ActionType type);
-
-        GetPersonRp GetPerson(GetPersonRt GetPersonRt);
-
-        GetPersonAuthRp GetPersonAuth(GetPersonAuthRt getPersonRt);
-        #endregion
-
-        #region PersonTravelDoc      
-        SetPersonTravelDocRp SetPersonTravelDoc(SetPersonTravelDocRt SetVoucherRt, ActionType type);
-        #endregion
-
-        #region RouteTicket
-        Task<GetRouteTicketRp> GetRouteTicketAsync(GetRouteTicketRt GetRouteTicketRt);
-        GetRouteTicketRp GetRouteTicket(GetRouteTicketRt GetRouteTicketRt);
-        SetRouteTicketRp SetRouteTicket(SetRouteTicketRt SetVoucherRt, ActionType type);
-        #endregion
-
-        #region ExpenseSubtype       
-        SetExpenseSubtypeRp SetExpenseSubtype(SetExpenseSubtypeRt SetExpenseSubtypeRt, ActionType type);
-        Task<GetExpenseTypeRp> GetExpenseTypeAsync(GetExpenseTypeRt GetVoucherRt);
-        GetExpenseTypeRp GetExpenseType(GetExpenseTypeRt GetExpenseTypeRt);
-
-        Task<GetExpenseSubtypeRp> GetExpenseSubtypeAsync(GetExpenseSubtypeRt GetExpenseSubtypeRt);
-        GetExpenseSubtypeRp GetExpenseSubtype(GetExpenseSubtypeRt GetExpenseSubtypeRt);
+        SetPersonRp SetPerson(SetPersonRt pRt, ActionType pType);
+        GetPersonLstRp GetPersonLst(GetPersonLstRt pRt);
+        GetPersonRp GetPerson(GetPersonRt pRt);
+        GetPersonByAgentCodeInRp GetPersonByAgentCodeIn(GetPersonByAgentCodeInRt pRt);
+        GetPersonRelationshipRp GetPersonRelationship(GetPersonRelationshipRt pRt);
+        GetPersonPreferenceRp GetPersonPreference(GetPersonPreferenceRt pRt);
+        GetPersonMemberCardRp GetPersonMemberCard(GetPersonMemberCardRt pRt);
+        SetPersonTravelDocRp SetPersonTravelDoc(SetPersonTravelDocRt pRt, ActionType pType);
+        GetPersonTravelDocLstRp GetPersonTravelDocLst(GetPersonTravelDocLstRt pRt);
         #endregion
 
         #region Airport
-        Task<GetAirportRp> GetAirportAsync(GetAirportRt GetAirportRt);
-        SetAirportRp SetAirport(SetAirportRt SetAirportRt, ActionType type);
-        #endregion    
-
-        #region Hotel        
-        SetHotelRp SetHotel(SetHotelRt SetHotelRt, ActionType type);
+        SetAirportRp SetAirport(SetAirportRt pRt, ActionType pType);
+        GetAirportLstRp GetAirportLst(GetAirportLstRt pRt);
+        GetAirportRp GetAirport(GetAirportRt pRt);
         #endregion
 
-        #region HotelRoom    
-        SetHotelRoomRp SetHotelRoom(SetHotelRoomRt SetHotelRoomRt, ActionType type);
-
-        Task<GetHotelRoomRp> GetHotelRoomAsync(GetHotelRoomRt GetHotelRoomRt);
-        GetHotelRoomRp GetHotelRoom(GetHotelRoomRt GetHotelRoomRt);
-
-        GetHotelRp GetHotel(GetHotelRt GetHotelRt);
-
-        #endregion
-
-        #region RoomAllotment      
-        ActionRoomAllotRp ActionRoomAllotment(ActionRoomAllotRt ActionRoomAllotRt, ActionType type);
-        GetRoomAllotmentRp GetRoomAllotment(GetRoomAllotmentRt GetRoomAllotmentRt);
-        #endregion
-
-        #region RoomAllotmentQuantity       
-        ActionAllotHotelRp ActionAllotmentHotel(ActionAllotmentHotelRt ActionAllotmentHotelRt, ActionType type);
-        #endregion
-
-        #region HotelRoomPricing
-        Task<GetHotelRoomPricingRp> GetHotelRoomPricingAsync(GetHotelRoomPricingRt GetHotelRoomPricingRt);
-        GetHotelRoomPricingRp GetHotelRoomPricing(GetHotelRoomPricingRt GetHotelRoomPricingRt);
-        SetHotelRoomPricingRp SetHotelRoomPricing(SetHotelRoomPricingRt pRt, ActionType pType);
-        #endregion
-
-        #region ActionClientSettings
-        ActionClientSettingRp ActionClientSettings(ActionClientSettingRt pRt, ActionType type);
+        #region Client
+        ActionClientSettingRp ActionClientSetting(ActionClientSettingRt pRt, ActionType pType);
         #endregion
 
         #region TaskSheetType
-        GetTaskSheetTypeLstRp GetTaskSheetTypeLst(GetTaskSheetTypeLstRt pRt);
-        Task<GetTaskSheetTypeLstRp> GetTaskSheetTypeLstAsync(GetTaskSheetTypeLstRt pRt);
-        GetTaskSheetTypeRp GetTaskSheetType(GetTaskSheetTypeRt pRt);
-        Task<GetTaskSheetTypeRp> GetTaskSheetTypeAsync(GetTaskSheetTypeRt pRt);
         SetTaskSheetTypeRp SetTaskSheetType(SetTaskSheetTypeRt pRt, ActionType pType);
-        Task<SetTaskSheetTypeRp> SetTaskSheetTypeAsync(SetTaskSheetTypeRt pRt, ActionType pType);
+        GetTaskSheetTypeLstRp GetTaskSheetTypeLst(GetTaskSheetTypeLstRt pRt);
+        GetTaskSheetTypeRp GetTaskSheetType(GetTaskSheetTypeRt pRt);
+        GetTaskSheetTypeForOptionRp GetTaskSheetTypeForOption(GetTaskSheetTypeForOptionRt pRt);
         #endregion
 
-
-        #region Spa Settings
-        Task<GetSpaDetailRp> GetSpaDetailAsync(GetSpaDetailRt GetSpaDetailRt);
-        GetSpaDetailRp GetSpaDetail(GetSpaDetailRt GetSpaDetailRt);
-        SetSpaDetailRp SetSpaDetail(SetSpaDetailRt pRt, ActionType pType);
+        #region Spa
+        SetSpaRp SetSpa(SetSpaRt pRt, ActionType pType);
+        GetSpaLstRp GetSpaLst(GetSpaLstRt pRt);
         #endregion
 
-        #region Shift Details
-        SetShiftDetailsRp SetShiftDetails(SetShiftDetailsRt pRt, ActionType pType);
-        Task<GetShiftDetailsRp> GetShiftDetailsAsync(GetShiftDetailsRt GetShiftDetailsRt);
+        #region Shift
+        SetShiftRp SetShift(SetShiftRt pRt, ActionType pType);
+        GetShiftLstRp GetShiftLst(GetShiftLstRt pRt);
+        GetShiftByDepartmentRp GetShiftByDepartment(GetShiftByDepartmentRt pRt);
+        SetShiftHandoverRp SetShiftHandover(SetShiftHandoverRt pRt, ActionType pType);
+        GetShiftHandoverLstRp GetShiftHandoverLst(GetShiftHandoverLstRt pRt);
         #endregion
 
         #region Show Ticket
-        SetShowDetailsRp SetShowDetails(SetShowDetailsRt pRt, ActionType pType);
+        SetShowRp SetShow(SetShowRt pRt, ActionType pType);
+        GetShowLstRp GetShowLst(GetShowLstRt pRt);
         SetShowTicketPriceRp SetShowTicketPrice(SetShowTicketPriceRt pRt, ActionType pType);
+        GetShowTicketPriceByShowIDRp GetShowTicketPriceByShowID(GetShowTicketPriceByShowIDRt pRt);
+        #endregion  
 
-        Task<GetShowTicketPriceByShowIDRp> GetShowTicketPriceByShowIDAsync(GetShowTicketPriceByShowIDRt GetShowTicketPriceByShowIDRt);
-
-        Task<GetShowRp> GetShowAsync(GetShowRt GetTicketRt);
-        #endregion
-
-        #region Shift Handover
-        Task<GetShiftHandoverRp> GetShiftHandoverAsync(GetShiftHandoverRt GetShiftHandoverRt);
-        GetShiftHandoverRp GetShiftHandover(GetShiftHandoverRt GetShiftHandoverRt);
-        SetShiftHandoverDetailsRp SetShiftHandoverDetails(SetShiftHandoverDetailsRt pRt, ActionType pType);
-        Task<GetShiftPeriodByDepartmentRp> GetShiftPeriodByDepartmentAsync(GetShiftPeriodByDepartmentRt GetShiftPeriodByDepartmentRt);
-        GetShiftPeriodByDepartmentRp GetShiftPeriodByDepartment(GetShiftPeriodByDepartmentRt GetShiftPeriodByDepartmentRt);
-        #endregion    
-
-        #region Restaurant Settings
-        SetRestaurantSettingRp SetRestaurantSetting(SetRestaurantSettingRt pRt, ActionType pType);
-        #endregion
-
-        #region PersonRelationship
-        Task<GetPersonRelationshipRp> GetPersonRelationshipAsync(GetPersonRelationshipRt GetPersonRelationshipRt);
-        GetPersonRelationshipRp GetPersonRelationship(GetPersonRelationshipRt GetPersonRelationshipRt);
-
-        Task<GetPersonAuthByAgentCodeInRp> GetPersonAuthByAgentCodeInAsync(GetPersonAuthByAgentCodeInRt GetPersonAuthByAgentCodeInRt);
-        #endregion
-
-        #region PersonPreference
-        Task<GetPersonPreferenceRp> GetPersonPreferenceAsync(GetPersonPreferenceRt GetPersonPreferenceRt);
-        GetPersonPreferenceRp GetPersonPreference(GetPersonPreferenceRt GetPersonPreferenceRt);
-        #endregion
-
-        #region PersonMemberCard
-        Task<GetPersonMemberCardRp> GetPersonMemberCardAsync(GetPersonMemberCardRt GetPersonMemberCardRt);
-        GetPersonMemberCardRp GetPersonMemberCard(GetPersonMemberCardRt GetPersonMemberCardRt);
-        #endregion
-
-        #region PreferenceType
-        Task<GetPreferenceTypeRp> GetPreferenceTypeAsync(GetPreferenceTypeRt GetPreferenceTypeRt);
-        GetPreferenceTypeRp GetPreferenceType(GetPreferenceTypeRt GetPreferenceTypeRt);
-        #endregion
-
-        #region PreferanceSubType
-        Task<GetPreferenceSubtypeRp> GetPreferenceSubtypeAsync(GetPreferenceSubtypeRt GetPreferenceSubtypeRt);
-        GetPreferenceSubtypeRp GetPreferenceSubtype(GetPreferenceSubtypeRt GetPreferenceSubtypeRt);
-        #endregion
-
-        #region RoomAllotmentServiceCounter
-        GetRoomAllotmentServiceCounterRp GetRoomAllotmentServiceCounter(GetRoomAllotmentServiceCounterRt GetRoomAllotmentServiceCounterRt);
-        #endregion 
-
-        #region RoomAllotmentQuantity
-        GetAllotmentHotelRp GetAllotmentHotel(GetAllotmentHotelRt GetAllotmentHotelRt);
-        #endregion
-
-        #region RoomAllotmentQuantityDtl
-        Task<GetAllotmentHotelDtlRp> GetAllotmentHotelDtlAsync(GetAllotmentHotelDtlRt GetAllotmentHotelDtlRt);
-        GetAllotmentHotelDtlRp GetAllotmentHotelDtl(GetAllotmentHotelDtlRt GetAllotmentHotelDtlRt);
+        #region Restaurant
+        SetRestaurantRp SetRestaurant(SetRestaurantRt pRt, ActionType pType);
+        GetRestaurantLstRp GetRestaurantLst(GetRestaurantLstRt pRt);
         #endregion
 
         #region Event Code
-        Task<GetEventCodeRp> GetEventCodeAsync(GetEventCodeRt GetSpaDetailRt);
-        GetEventCodeRp GetEventCode(GetEventCodeRt GetSpaDetailRt);
         SetEventCodeRp SetEventCode(SetEventCodeRt pRt, ActionType pType);
+        GetEventCodeLstRp GetEventCodeLst(GetEventCodeLstRt pRt);
         #endregion
 
         #region Work Log
-        GetWorkLogRp GetWorkLog(GetWorkLogRt pRt);
-
+        GetWorkLogLstRp GetWorkLogLst(GetWorkLogLstRt pRt);
         GetRptTaskSheetRp GetRptTaskSheet(GetRptTaskSheetRt pRt);
         #endregion
 
-        #region Counter Log
-        SetCounterLogRp SetCounterLog(SetCounterLogRt setCounterLogRt, ActionType actionType);
-        Task<SetCounterLogRp> SetCounterLogAsync(SetCounterLogRt setCounterLogRt, ActionType actionType);
-        #endregion
-
-        #region Get Agent/Auth List        
-        GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt);
-        Task<GetAgentAuthList_ByAgentCodeInForPassengerRp> GetAgentAuthList_ByAgentCodeInForPassengerAsync(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt);
-        #endregion
-
-        #region PersonTravelDoc
-        Task<GetPersonTravelDocRp> GetPersonTravelDocAsync(GetPersonTravelDocRt GetPersonTravelDocRt);
-        #endregion
-
-        #region Document
-        SetDocumentRp SetDocument(SetDocumentRt pSetDocumentRt);
-        Task<SetDocumentRp> SetDocumentAsync(SetDocumentRt pSetDocumentRt);
-        GetDocumentByRowIDRp GetDocumentByRowID(GetDocumentByRowIDRt pGetDocumentByRowIDRt);
-        #endregion
-
-        #region Restaurant Setting
-        GetRestaurantSettingByNameRp GetRestaurantSettingByName(GetRestaurantSettingByNameRt pGetRestaurantSettingByNameRt);
-
-        GetRestaurantSettingsRp GetRestaurantSetting(GetRestaurantSettingsRt pGetRestaurantSettingsRt);
-
-        Task<GetRestaurantSettingsRp> GetRestaurantSettingAsync(GetRestaurantSettingsRt pGetRestaurantSettingsRt);
-        #endregion
-
         #region Voucher
-        Task<GetVoucherRp> GetVoucherAsync(GetVoucherRt GetVoucherRt);
-        SetVoucherRp SetVoucher(SetVoucherRt SetVoucherRt, ActionType type);
-        #endregion
-
-        #region Company Line Grp
-        GetCmpLineGrpRp GetCmpLineGrp();
-        #endregion
-
-        #region edit serverCounter status for ecounterLog
-        SetServerCounterLogRp SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type);
+        SetVoucherRp SetVoucher(SetVoucherRt pRt, ActionType pType);
+        GetVoucherLstRp GetVoucherLst(GetVoucherLstRt pRt);
+        GetCompanyLineGrpLstRp GetCompanyLineGrpLst();
         #endregion
 
         #region TravelPackageType
-        Task<GetTravelPackageTypeRp> GetTravelPackageTypeAsync(GetTravelPackageTypeRt GetSpaDetailRt);
-        GetTravelPackageTypeRp GetTravelPackageType(GetTravelPackageTypeRt GetSpaDetailRt);
         SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType pType);
+        GetTravelPackageTypeLstRp GetTravelPackageTypeLst(GetTravelPackageTypeLstRt pRt);
         #endregion
+
         #region Event
+        SetEventRp SetEvent(SetEventRt pRt, ActionType pType);
         GetEventLstRp GetEventLst(GetEventLstRt pRt);
         GetEventRp GetEvent(GetEventRt pRt);
-        SetEventRp SetEvent(SetEventRt pRt, ActionType pType);
         #endregion
     }
 }

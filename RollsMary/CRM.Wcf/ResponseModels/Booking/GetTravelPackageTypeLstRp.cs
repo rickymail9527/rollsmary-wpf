@@ -4,11 +4,9 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
-
     [DataContract]
     public class GetTravelPackageTypeLstRp : BaseRp {
-
         [DataMember]
-        public List<GetTravelPackageTypeLstResult> wLst { get; set; }
+        public List<GetTravelPackageTypeForBookingResult> wLst { get; set; }
     }
 }

@@ -1,522 +1,400 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
-using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Master.ViewModel {
-    /// <summary>
-    /// CRM > 基本管理 > 證件簽發地管理
-    /// </summary>
     public class TravelAgencyDtlViewModel : ViewModelBase {
-
-        //Cleanup Action
+        #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
             if (__ucUpdatedbyVM != null) {
                 __ucUpdatedbyVM.Cleanup();
             }
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<TravelAgencyDtlViewModel>(TypeKey);
             /**************************************************************/
         }
+        #endregion
 
-        #region private properties
-        private IMasterRepository _repository;
-        private GetTravelAgencyResult _oldTravelAgencyResult;
-        #endregion private properties
+        #region FIELDS
+        private IMasterRepository __repository;
+        #endregion
 
-        private ObservableCollection<Option> _statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return this._statusLst; }
-            set {
-                Set(() => StatusLst, ref _statusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
-        }
-        private bool _isHotel;
-        public bool IsHotel {
-            get { return this._isHotel; }
-            set {
-                this._isHotel = value;
-                RaisePropertyChanged("IsHotel");
-            }
-        }
-
-        private bool _isTourGuide;
-        public bool IsTourGuide {
-            get { return this._isTourGuide; }
-            set {
-                this._isTourGuide = value;
-                RaisePropertyChanged("IsTourGuide");
-            }
-        }
-
-        private bool _isLeading;
-        public bool IsLeading {
-            get { return this._isLeading; }
-            set {
-                this._isLeading = value;
-                RaisePropertyChanged("IsLeading");
-            }
-        }
-
-        private bool _isPickup;
-        public bool IsPickup {
-            get { return this._isPickup; }
-            set {
-                this._isPickup = value;
-                RaisePropertyChanged("IsPickup");
-            }
-        }
-
-        private bool _isShip;
-        public bool IsShip {
-            get { return this._isShip; }
-            set {
-                this._isShip = value;
-                RaisePropertyChanged("IsShip");
-            }
-        }
-
-        private bool _isHelicopter;
-        public bool IsHelicopter {
-            get { return this._isHelicopter; }
-            set {
-                this._isHelicopter = value;
-                RaisePropertyChanged("IsHelicopter");
-            }
-        }
-
-        private bool _isPrivatePlane;
-        public bool IsPrivatePlane {
-            get { return this._isPrivatePlane; }
-            set {
-                this._isPrivatePlane = value;
-                RaisePropertyChanged("IsPrivatePlane");
-            }
-        }
-
-        private bool _isRestaurant;
-        public bool IsRestaurant {
-            get { return this._isRestaurant; }
-            set {
-                this._isRestaurant = value;
-                RaisePropertyChanged("IsRestaurant");
-            }
-        }
-
-        private bool _isCheckIn;
-        public bool IsCheckIn {
-            get { return this._isCheckIn; }
-            set {
-                this._isCheckIn = value;
-                RaisePropertyChanged("IsCheckIn");
-            }
-        }
-
-        private bool _isVisa;
-        public bool IsVisa {
-            get { return this._isVisa; }
-            set {
-                this._isVisa = value;
-                RaisePropertyChanged("IsVisa");
-            }
-        }
-
-        private bool _isTravelPac;
-        public bool IsTravelPac {
-            get { return this._isTravelPac; }
-            set {
-                this._isTravelPac = value;
-                RaisePropertyChanged("IsTravelPac");
-            }
-        }
-
-        private bool _isOtherExp;
-        public bool IsOtherExp {
-            get { return this._isOtherExp; }
-            set {
-                this._isOtherExp = value;
-                RaisePropertyChanged("IsOtherExp");
-            }
-        }
-
+        #region PROPERTY
         private UcUpdatedbyViewModel __ucUpdatedbyVM;
         public UcUpdatedbyViewModel UcUpdatedbyVM {
-            get {
-                //Load when using control
-                if (__ucUpdatedbyVM == null) {
-                    __ucUpdatedbyVM = new UcUpdatedbyViewModel();
-                }
-                return __ucUpdatedbyVM;
-            }
+            get { return __ucUpdatedbyVM ?? (__ucUpdatedbyVM = new UcUpdatedbyViewModel { IsShow = false }); }
         }
 
-        private bool _isShowTic;
-        public bool IsShowTic {
-            get { return this._isShowTic; }
-            set {
-                this._isShowTic = value;
-                RaisePropertyChanged("IsShowTic");
-            }
+        private GetTravelAgencyLstResult __oldTravelAgencyResult = new GetTravelAgencyLstResult { wStatus = 'A', wSeqNo = 1 };
+        private GetTravelAgencyLstResult __travelAgencyResult;
+        public GetTravelAgencyLstResult TravelAgencyResult {
+            get { return __travelAgencyResult ?? (__travelAgencyResult = new GetTravelAgencyLstResult { wStatus = 'A', wSeqNo = 1 }); }
+            set { Set(() => TravelAgencyResult, ref __travelAgencyResult, value); }
         }
 
-        private Int32? __sequenceNo;
-        public Int32? SequenceNo {
+        private ObservableCollection<Option> __statusLst;
+        public ObservableCollection<Option> StatusLst {
+            get { return __statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
+        }
+
+        private bool __isHotel;
+        public bool IsHotel {
+            get { return __isHotel; }
+            set { Set(() => IsHotel, ref __isHotel, value); }
+        }
+
+        private bool __isAir;
+        public bool IsAir {
+            get { return __isAir; }
+            set { Set(() => IsAir, ref __isAir, value); }
+        }
+
+        private bool __isShow;
+        public bool IsShow {
+            get { return __isShow; }
+            set { Set(() => IsShow, ref __isShow, value); }
+        }
+
+        private bool __isTourGuide;
+        public bool IsTourGuide {
+            get { return __isTourGuide; }
+            set { Set(() => IsTourGuide, ref __isTourGuide, value); }
+        }
+
+        private bool __isLeading;
+        public bool IsLeading {
+            get { return __isLeading; }
+            set { Set(() => IsLeading, ref __isLeading, value); }
+        }
+
+        private bool __isPickup;
+        public bool IsPickup {
+            get { return __isPickup; }
+            set { Set(() => IsPickup, ref __isPickup, value); }
+        }
+
+        private bool __isShip;
+        public bool IsShip {
+            get { return __isShip; }
+            set { Set(() => IsShip, ref __isShip, value); }
+        }
+
+        private bool __isHeli;
+        public bool IsHeli {
+            get { return __isHeli; }
+            set { Set(() => IsHeli, ref __isHeli, value); }
+        }
+
+        private bool __isPrivatePlane;
+        public bool IsPrivatePlane {
+            get { return __isPrivatePlane; }
+            set { Set(() => IsPrivatePlane, ref __isPrivatePlane, value); }
+        }
+
+        private bool __isRestaurant;
+        public bool IsRestaurant {
+            get { return __isRestaurant; }
+            set { Set(() => IsRestaurant, ref __isRestaurant, value); }
+        }
+
+        private bool __isCheckIn;
+        public bool IsCheckIn {
+            get { return __isCheckIn; }
+            set { Set(() => IsCheckIn, ref __isCheckIn, value); }
+        }
+
+        private bool __isVisa;
+        public bool IsVisa {
+            get { return __isVisa; }
+            set { Set(() => IsVisa, ref __isVisa, value); }
+        }
+
+        private bool __isTravelPkg;
+        public bool IsTravelPkg {
+            get { return __isTravelPkg; }
+            set { Set(() => IsTravelPkg, ref __isTravelPkg, value); }
+        }
+
+        private bool __isOtherExp;
+        public bool IsOtherExp {
+            get { return __isOtherExp; }
+            set { Set(() => IsOtherExp, ref __isOtherExp, value); }
+        }
+
+        private int? __sequenceNo = 1;
+        public int? SequenceNo {
             get { return __sequenceNo; }
-            set {
-                Set(() => SequenceNo, ref __sequenceNo, value);
-                RaisePropertyChanged("SequenceNo");
-            }
-        }
-        private bool _isAirTic;
-        public bool IsAirTic {
-            get { return this._isAirTic; }
-            set {
-                this._isAirTic = value;
-                RaisePropertyChanged("IsAirTic");
-            }
+            set { Set(() => SequenceNo, ref __sequenceNo, value); }
         }
 
-        private bool __isActive;
+        private bool __isActive = true;
         public bool IsActive {
             get { return __isActive; }
-            set {
-                Set(() => IsActive, ref __isActive, value);
-                RaisePropertyChanged("IsActive");
-            }
+            set { Set(() => IsActive, ref __isActive, value); }
         }
+        #endregion
 
-        private GetTravelAgencyResult __TravelAgencyResultData;
-        public GetTravelAgencyResult TravelAgencyResultData {
-            get { return __TravelAgencyResultData; }
-            set {
-                Set(() => TravelAgencyResultData, ref __TravelAgencyResultData, value);
-                RaisePropertyChanged("TravelAgencyResultData");
-            }
-        }
-
+        #region CONSTRUCTOR
         public TravelAgencyDtlViewModel(IMasterRepository pRepository) {
-            _repository = pRepository;
+            __repository = pRepository;
         }
+        #endregion
 
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.CRMTRAVELAGENCYDTL;
             ModuleTitle = "CRMTRAVELAGENCYDTL";
             TitleName = Lang.typeCRMTRAVELAGENCYDTL_Core;
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
-            _oldTravelAgencyResult = new GetTravelAgencyResult();
-            TravelAgencyResultData = new GetTravelAgencyResult();
-            IsActive = true;
-            TravelAgencyResultData.wStatus = (char)Status.Active;
-            _oldTravelAgencyResult.wStatus = TravelAgencyResultData.wStatus;
-            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                GetTravelAgencyResult _travelAgencyResult = ParamIn.bData as GetTravelAgencyResult;
-                _oldTravelAgencyResult = ParamIn.bData as GetTravelAgencyResult;
-                if (_travelAgencyResult != null) {
-                    if (_travelAgencyResult.wStatus.Equals((char)Status.Terminate)) {
-                        IsActive = false;
-                        Set_CommandEnable(CommandLst.ResetCommand, false);
-                    }
-                    TravelAgencyResultData.RowID = _travelAgencyResult.RowID;
-                    TravelAgencyResultData.wCode = _travelAgencyResult.wCode;
-                    TravelAgencyResultData.wName = _travelAgencyResult.wName;
-                    IsHotel = _travelAgencyResult.wIsHotel.Equals('Y');
-                    IsAirTic = _travelAgencyResult.wIsAirTic.Equals('Y');
-                    IsShowTic = _travelAgencyResult.wIsShowTic.Equals('Y');
-                    IsTourGuide = _travelAgencyResult.wIsTourGuide.Equals('Y');
-                    IsLeading = _travelAgencyResult.wIsLeading.Equals('Y');
-                    IsPickup = _travelAgencyResult.wIsPickup.Equals('Y');
-                    IsShip = _travelAgencyResult.wIsShip.Equals('Y');
-                    IsHelicopter = _travelAgencyResult.wIsHelicopter.Equals('Y');
-                    IsPrivatePlane = _travelAgencyResult.wIsPrivatePlane.Equals('Y');
-                    IsRestaurant = _travelAgencyResult.wIsRestaurant.Equals('Y');
-                    IsCheckIn = _travelAgencyResult.wIsCheckIn.Equals('Y');
-                    IsVisa = _travelAgencyResult.wIsVisa.Equals('Y');
-                    IsTravelPac = _travelAgencyResult.wIsTravelPac.Equals('Y');
-                    IsOtherExp = _travelAgencyResult.wIsOtherExp.Equals('Y');
-                    TravelAgencyResultData.wStatus = _travelAgencyResult.wStatus;
-                    TravelAgencyResultData.wSeqNo = _travelAgencyResult.wSeqNo;
-                    SequenceNo = _travelAgencyResult.wSeqNo;
-                    UcUpdatedbyVM.wUpdByCName = _travelAgencyResult.wUpdByCName;
-                    UcUpdatedbyVM.wUpdDt = _travelAgencyResult.wUpdDt;
-                    UcUpdatedbyVM.wCreateDate = _travelAgencyResult.wCrtDt;
-                    UcUpdatedbyVM.wCreatedByCName = _travelAgencyResult.wCreatedByCName;
+            Set_CommandEnable(CommandLst.ResetCommand, false);
+
+            this.OnLoaded();
+        }
+
+        private void OnLoaded() {
+            this.LoadDropDownData();
+
+            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                var _lst = ParamIn.bData as ObservableCollection<GetTravelAgencyLstResult>;
+                SequenceNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
+                TravelAgencyResult.wSeqNo = SequenceNo.Value;
+                __oldTravelAgencyResult.wSeqNo = SequenceNo.Value;
+
+                __oldTravelAgencyResult.wIsHotel = 'N';
+                __oldTravelAgencyResult.wIsAirTic = 'N';
+                __oldTravelAgencyResult.wIsLeading = 'N';
+                __oldTravelAgencyResult.wIsPickup = 'N';
+                __oldTravelAgencyResult.wIsShowTic = 'N';
+                __oldTravelAgencyResult.wIsTourGuide = 'N';
+                __oldTravelAgencyResult.wIsShip = 'N';
+                __oldTravelAgencyResult.wIsHelicopter = 'N';
+                __oldTravelAgencyResult.wIsPrivatePlane = 'N';
+                __oldTravelAgencyResult.wIsRestaurant = 'N';
+                __oldTravelAgencyResult.wIsCheckIn = 'N';
+                __oldTravelAgencyResult.wIsVisa = 'N';
+                __oldTravelAgencyResult.wIsTravelPac = 'N';
+                __oldTravelAgencyResult.wIsOtherExp = 'N';
+
+            } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+                __oldTravelAgencyResult = ParamIn.bData as GetTravelAgencyLstResult;
+
+                if (__oldTravelAgencyResult != null) {
+                    TravelAgencyResult.RowID = __oldTravelAgencyResult.RowID;
+                    TravelAgencyResult.wCode = __oldTravelAgencyResult.wCode;
+                    TravelAgencyResult.wName = __oldTravelAgencyResult.wName;
+                    TravelAgencyResult.wStatus = __oldTravelAgencyResult.wStatus;
+                    TravelAgencyResult.wSeqNo = __oldTravelAgencyResult.wSeqNo;
+
+                    IsHotel = __oldTravelAgencyResult.wIsHotel == 'Y';
+                    IsAir = __oldTravelAgencyResult.wIsAirTic == 'Y';
+                    IsShow = __oldTravelAgencyResult.wIsShowTic == 'Y';
+                    IsTourGuide = __oldTravelAgencyResult.wIsTourGuide == 'Y';
+                    IsLeading = __oldTravelAgencyResult.wIsLeading == 'Y';
+                    IsPickup = __oldTravelAgencyResult.wIsPickup == 'Y';
+                    IsShip = __oldTravelAgencyResult.wIsShip == 'Y';
+                    IsHeli = __oldTravelAgencyResult.wIsHelicopter == 'Y';
+                    IsPrivatePlane = __oldTravelAgencyResult.wIsPrivatePlane == 'Y';
+                    IsRestaurant = __oldTravelAgencyResult.wIsRestaurant == 'Y';
+                    IsCheckIn = __oldTravelAgencyResult.wIsCheckIn == 'Y';
+                    IsVisa = __oldTravelAgencyResult.wIsVisa == 'Y';
+                    IsTravelPkg = __oldTravelAgencyResult.wIsTravelPac == 'Y';
+                    IsOtherExp = __oldTravelAgencyResult.wIsOtherExp == 'Y';
+
                     UcUpdatedbyVM.IsShow = true;
-                }
+                    UcUpdatedbyVM.wCreateDate = __oldTravelAgencyResult.wCrtDt;
+                    UcUpdatedbyVM.wCreatedByCName = __oldTravelAgencyResult.wCreatedByCName;
+                    UcUpdatedbyVM.wUpdDt = __oldTravelAgencyResult.wUpdDt;
+                    UcUpdatedbyVM.wUpdByCName = __oldTravelAgencyResult.wUpdByCName;
 
-            } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                ObservableCollection<GetTravelAgencyResult> record = ParamIn.bData as ObservableCollection<GetTravelAgencyResult>;
-                if (record != null && record.Count > 0) {
-                    TravelAgencyResultData.wSeqNo = record.Max(obj => obj.wSeqNo) + 1;// (from obj in record select obj.wSeqNo).fir
-                    SequenceNo = record.Max(obj => obj.wSeqNo) + 1;
-                    _oldTravelAgencyResult.wSeqNo = TravelAgencyResultData.wSeqNo;
-                } else {
-                    TravelAgencyResultData.wSeqNo = 1;
-                    SequenceNo = 1;
-                    _oldTravelAgencyResult.wSeqNo = 1;
+                    SequenceNo = __oldTravelAgencyResult.wSeqNo;
+
+                    this.IsActive = __oldTravelAgencyResult.wStatus == 'A';
+
+                    if (!this.IsActive) {
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                    }
                 }
-                UcUpdatedbyVM.IsShow = false;
-                _oldTravelAgencyResult.wIsAirTic = 'N';
-                _oldTravelAgencyResult.wIsHotel = 'N';
-                _oldTravelAgencyResult.wIsLeading = 'N';
-                _oldTravelAgencyResult.wIsPickup = 'N';
-                _oldTravelAgencyResult.wIsShowTic = 'N';
-                _oldTravelAgencyResult.wIsTourGuide = 'N';
-                _oldTravelAgencyResult.wIsShip = 'N';
-                _oldTravelAgencyResult.wIsHelicopter = 'N';
-                _oldTravelAgencyResult.wIsPrivatePlane = 'N';
-                _oldTravelAgencyResult.wIsRestaurant = 'N';
-                _oldTravelAgencyResult.wIsCheckIn = 'N';
-                _oldTravelAgencyResult.wIsVisa = 'N';
-                _oldTravelAgencyResult.wIsTravelPac = 'N';
-                _oldTravelAgencyResult.wIsOtherExp = 'N';
             }
-
-            LoadData();
-            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
-               (string.Equals(TravelAgencyResultData.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
-               string.Equals(TravelAgencyResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
 
             base.Preload();
         }
 
-        #region Command
-
-        #region ResetCommand
-        public override void Run_ResetCommand() {
-            TravelAgencyResultData = new GetTravelAgencyResult();
-            base.Run_ResetCommand();
-        }
-        #endregion
-
-        #region SaveCommand
         public override bool Before_SaveCommand() {
-            if (string.IsNullOrEmpty(TravelAgencyResultData.wCode) || TravelAgencyResultData.wCode.Trim() == "") {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTravelAgency, " " + Lang.wCode)));
+            if (string.IsNullOrWhiteSpace(TravelAgencyResult.wCode)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wCode));
                 return false;
-            } else if (string.IsNullOrEmpty(TravelAgencyResultData.wName) || TravelAgencyResultData.wName.Trim() == "") {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTravelAgency, " " + Lang.wName)));
+            } else if (string.IsNullOrWhiteSpace(TravelAgencyResult.wName)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wName));
                 return false;
-            } else if (SequenceNo == null || SequenceNo.Equals(0)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTravelAgency, " " + Lang.wSeqNo)));
+            } else if (SequenceNo.GetValueOrDefault() == 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wSeqNo));
                 return false;
-            } else if (string.IsNullOrEmpty(TravelAgencyResultData.wSeqNo.ToString())) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTravelAgency, " " + Lang.wSeqNo)));
-                return false;
-            } else if (TravelAgencyResultData.wStatus == '\0') {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketCollectionPoint, " " + Lang.wStatus)));
+            } else if (!new[] { 'A', 'T' }.Contains(TravelAgencyResult.wStatus)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wStatus));
                 return false;
             }
+
             return base.Before_SaveCommand();
         }
 
-        public override void Run_SaveCommand() {
-            try {
-                List<SetTravelAgencyResult> list = new List<SetTravelAgencyResult>();
-                list.Add(
-                     new SetTravelAgencyResult {
-                         RowID = TravelAgencyResultData.RowID,
-                         wCode = TravelAgencyResultData.wCode,
-                         wName = TravelAgencyResultData.wName,
-                         wIsHotel = (IsHotel) ? 'Y' : 'N',
-                         wIsAirTic = (IsAirTic) ? 'Y' : 'N',
-                         wIsShowTic = (IsShowTic) ? 'Y' : 'N',
-                         wIsTourGuide = (IsTourGuide) ? 'Y' : 'N',
-                         wIsLeading = (IsLeading) ? 'Y' : 'N',
-                         wIsPickup = (IsPickup) ? 'Y' : 'N',
-                         wSeqNo = (int)SequenceNo,
-                         wStatus = TravelAgencyResultData.wStatus,
-                         wUpdBy = base.UpdateUserRid ?? 0,
-                         wUpdDt = DateTime.Now,
-                         wIsShip = (IsShip) ? 'Y' : 'N',
-                         wIsHelicopter = (IsHelicopter) ? 'Y' : 'N',
-                         wIsPrivatePlane = (IsPrivatePlane) ? 'Y' : 'N',
-                         wIsRestaurant = (IsRestaurant) ? 'Y' : 'N',
-                         wIsCheckIn = (IsCheckIn) ? 'Y' : 'N',
-                         wIsVisa = (IsVisa) ? 'Y' : 'N',
-                         wIsTravelPac = (IsTravelPac) ? 'Y' : 'N',
-                         wIsOtherExp = (IsOtherExp) ? 'Y' : 'N',
-                     });
+        public override async void Run_SaveCommand() {
+            if (!this.IsBusy) {
+                try {
+                    var pUpdBy = base.UpdateUserRid ?? 0;
+                    // 如果沒有經手人，拋出異常
+                    if (pUpdBy <= 0)
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
 
-                SetTravelAgencyRt rt = new SetTravelAgencyRt();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
-                rt.bMainCompNo = LoginInfo.wCompMainNo;
-                var _rp = _repository.SetTravelAgency(rt, ParamIn.bActionType);
-                if (_rp?.msg == "OK") {
-                    //有更新就要清空之前的数据 重新Load
-                    CRM.Share.Global.OptionLst.TravelAgencyList.Cleanup();
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    Run_CloseCommand();
-                } else {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Agency", ParamIn.bActionType.ToString(), _rp?.msg));
+                    this.IsBusy = true;
+
+                    var _rt = new SetTravelAgencyRt {
+                        bActionType = ParamIn.bActionType.ToString()[0],
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    _rt.pLst = new[] {
+                        new SetTravelAgencyResult {
+                             RowID = TravelAgencyResult.RowID,
+                             wCode = TravelAgencyResult.wCode,
+                             wName = TravelAgencyResult.wName,
+                             wIsHotel = IsHotel ? 'Y' : 'N',
+                             wIsAirTic = IsAir ? 'Y' : 'N',
+                             wIsShowTic = IsShow ? 'Y' : 'N',
+                             wIsTourGuide = IsTourGuide ? 'Y' : 'N',
+                             wIsLeading = IsLeading ? 'Y' : 'N',
+                             wIsPickup = IsPickup ? 'Y' : 'N',
+                             wIsShip = IsShip ? 'Y' : 'N',
+                             wIsHelicopter = IsHeli ? 'Y' : 'N',
+                             wIsPrivatePlane = IsPrivatePlane ? 'Y' : 'N',
+                             wIsRestaurant = IsRestaurant ? 'Y' : 'N',
+                             wIsCheckIn = IsCheckIn ? 'Y' : 'N',
+                             wIsVisa = IsVisa ? 'Y' : 'N',
+                             wIsTravelPac = IsTravelPkg ? 'Y' : 'N',
+                             wIsOtherExp = IsOtherExp ? 'Y' : 'N',
+                             wSeqNo = SequenceNo.Value,
+                             wStatus = TravelAgencyResult.wStatus,
+                             wUpdBy = pUpdBy,
+                        }
+                    };
+
+                    var _rp = await Task.Run(() => __repository.SetTravelAgency(_rt, ParamIn.bActionType));
+                    if (_rp.msg == "OK") {
+                        //有更新就要清空之前的数据 重新Load
+                        CRM.Share.Global.OptionLst.TravelAgencyLst.Cleanup();
+
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+
+                        Run_CloseCommand();
+                    } else {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Agency", ParamIn.bActionType.ToString(), _rp.msg));
+                    }
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Agency", ParamIn.bActionType.ToString(), e.Message));
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Agency", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
             }
-            base.Run_SaveCommand();
         }
-        #endregion
 
-        #region CloseCommand
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
                 IsDirty = CompareTravelAgencyDtl();
             }
+
             bool result = base.Before_CloseCommand();
+
             if (!result) {
                 Run_Base_Command(CommandLst.SaveCommand);
             }
+
             return result;
         }
         #endregion
 
-        #region DeleteCommand
-        public override void Run_DelCommand() {
-            try {
-                GetTravelAgencyResult result = _oldTravelAgencyResult;
-                List<SetTravelAgencyResult> list = new List<SetTravelAgencyResult>();
-                list.Add(
-                        new SetTravelAgencyResult {
-                            RowID = result.RowID,
-                            wCode = result.wCode,
-                            wName = result.wName,
-                            wIsHotel = result.wIsHotel,
-                            wIsAirTic = result.wIsAirTic,
-                            wIsShowTic = result.wIsShowTic,
-                            wIsTourGuide = result.wIsTourGuide,
-                            wIsLeading = result.wIsLeading,
-                            wIsPickup = result.wIsPickup,
-                            wSeqNo = result.wSeqNo,
-                            wStatus = result.wStatus,
-                            wUpdBy = base.UpdateUserRid ?? 0,
-                            wUpdDt = DateTime.Now,
-                            wIsShip = result.wIsShip,
-                            wIsHelicopter = result.wIsHelicopter,
-                            wIsPrivatePlane = result.wIsPrivatePlane,
-                            wIsRestaurant = result.wIsRestaurant,
-                            wIsCheckIn = result.wIsCheckIn,
-                            wIsVisa = result.wIsVisa,
-                            wIsTravelPac = result.wIsTravelPac,
-                            wIsOtherExp = result.wIsOtherExp
-                        });
-                SetTravelAgencyRt rt = new SetTravelAgencyRt();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = 'D';
-                SetTravelAgencyRp _rp = _repository.SetTravelAgency(rt, ActionType.DELETE);
-                if (!_rp.msg.Equals("OK")) {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-                } else {
-                    base.Run_DelCommand();
-                    base.Run_CloseCommand();
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Delete", ex.Message));
-            }
+        #region PRIVATE FUNCTION
+        private void LoadDropDownData() {
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(CRMStatusOptionLst.Options.Select(item => new Option { Title = item.Title, Key = item.Key }));
+
+            StatusLst = _lst;
         }
-        #endregion
-        #endregion
+
         private bool CompareTravelAgencyDtl() {
-            char wIsHotel = IsHotel == true ? 'Y' : 'N';
-            char wIsAirTic = IsAirTic == true ? 'Y' : 'N';
-            char wIsLeading = IsLeading == true ? 'Y' : 'N';
-            char wIsPickup = IsPickup == true ? 'Y' : 'N';
-            char wIsShowTic = IsShowTic == true ? 'Y' : 'N';
-            char wIsTourGuide = IsTourGuide == true ? 'Y' : 'N';
-            char wIsShip = IsShip == true ? 'Y' : 'N';
-            char wIsHelicopter = IsHelicopter == true ? 'Y' : 'N';
-            char wIsPrivatePlane = IsPrivatePlane == true ? 'Y' : 'N';
-            char wIsRestaurant = IsRestaurant == true ? 'Y' : 'N';
-            char wIsCheckIn = IsCheckIn == true ? 'Y' : 'N';
-            char wIsVisa = IsVisa == true ? 'Y' : 'N';
-            char wIsTravelPac = IsTravelPac == true ? 'Y' : 'N';
-            char wIsOtherExp = IsOtherExp == true ? 'Y' : 'N';
+            char wIsHotel = IsHotel ? 'Y' : 'N';
+            char wIsAirTic = IsAir ? 'Y' : 'N';
+            char wIsLeading = IsLeading ? 'Y' : 'N';
+            char wIsPickup = IsPickup ? 'Y' : 'N';
+            char wIsShowTic = IsShow ? 'Y' : 'N';
+            char wIsTourGuide = IsTourGuide ? 'Y' : 'N';
+            char wIsShip = IsShip ? 'Y' : 'N';
+            char wIsHelicopter = IsHeli ? 'Y' : 'N';
+            char wIsPrivatePlane = IsPrivatePlane ? 'Y' : 'N';
+            char wIsRestaurant = IsRestaurant ? 'Y' : 'N';
+            char wIsCheckIn = IsCheckIn ? 'Y' : 'N';
+            char wIsVisa = IsVisa ? 'Y' : 'N';
+            char wIsTravelPac = IsTravelPkg ? 'Y' : 'N';
+            char wIsOtherExp = IsOtherExp ? 'Y' : 'N';
 
-            if (TravelAgencyResultData.wCode != _oldTravelAgencyResult.wCode)
+            if (TravelAgencyResult.wCode != __oldTravelAgencyResult.wCode)
                 return true;
-            else if (wIsAirTic != _oldTravelAgencyResult.wIsAirTic)
+            else if (wIsAirTic != __oldTravelAgencyResult.wIsAirTic)
                 return true;
-            else if (wIsHotel != _oldTravelAgencyResult.wIsHotel)
+            else if (wIsHotel != __oldTravelAgencyResult.wIsHotel)
                 return true;
-            else if (wIsLeading != _oldTravelAgencyResult.wIsLeading)
+            else if (wIsLeading != __oldTravelAgencyResult.wIsLeading)
                 return true;
-            else if (wIsPickup != _oldTravelAgencyResult.wIsPickup)
+            else if (wIsPickup != __oldTravelAgencyResult.wIsPickup)
                 return true;
-            else if (wIsShowTic != _oldTravelAgencyResult.wIsShowTic)
+            else if (wIsShowTic != __oldTravelAgencyResult.wIsShowTic)
                 return true;
-            else if (wIsTourGuide != _oldTravelAgencyResult.wIsTourGuide)
+            else if (wIsTourGuide != __oldTravelAgencyResult.wIsTourGuide)
                 return true;
-            else if (wIsShip != _oldTravelAgencyResult.wIsShip)
+            else if (wIsShip != __oldTravelAgencyResult.wIsShip)
                 return true;
-            else if (wIsHelicopter != _oldTravelAgencyResult.wIsHelicopter)
+            else if (wIsHelicopter != __oldTravelAgencyResult.wIsHelicopter)
                 return true;
-
-            else if (wIsPrivatePlane != _oldTravelAgencyResult.wIsPrivatePlane)
+            else if (wIsPrivatePlane != __oldTravelAgencyResult.wIsPrivatePlane)
                 return true;
-
-            else if (wIsRestaurant != _oldTravelAgencyResult.wIsRestaurant)
+            else if (wIsRestaurant != __oldTravelAgencyResult.wIsRestaurant)
                 return true;
-            else if (wIsCheckIn != _oldTravelAgencyResult.wIsCheckIn)
+            else if (wIsCheckIn != __oldTravelAgencyResult.wIsCheckIn)
                 return true;
-            else if (wIsVisa != _oldTravelAgencyResult.wIsVisa)
+            else if (wIsVisa != __oldTravelAgencyResult.wIsVisa)
                 return true;
-            else if (wIsTravelPac != _oldTravelAgencyResult.wIsTravelPac)
+            else if (wIsTravelPac != __oldTravelAgencyResult.wIsTravelPac)
                 return true;
-            else if (wIsOtherExp != _oldTravelAgencyResult.wIsOtherExp)
+            else if (wIsOtherExp != __oldTravelAgencyResult.wIsOtherExp)
                 return true;
-            else if (TravelAgencyResultData.wName != _oldTravelAgencyResult.wName)
+            else if (TravelAgencyResult.wName != __oldTravelAgencyResult.wName)
                 return true;
-            else if (SequenceNo != _oldTravelAgencyResult.wSeqNo)
+            else if (SequenceNo != __oldTravelAgencyResult.wSeqNo)
                 return true;
-            else if (TravelAgencyResultData.wStatus != _oldTravelAgencyResult.wStatus)
+            else if (TravelAgencyResult.wStatus != __oldTravelAgencyResult.wStatus)
                 return true;
 
             return false;
         }
-        char CurrentLineGrp {
-            get { return Convert.ToChar(string.IsNullOrEmpty(LoginInfo.wLineGrp) ? " " : LoginInfo.wLineGrp); }
-        }
-
-        private void LoadData() {
-            IsBusy = true;
-            try {
-
-                ObservableCollection<Option> statusList = new ObservableCollection<Option>();
-                foreach (Option result in CRMStatusOptionLst.Options)
-                    statusList.Add(new Option { Title = result.Title, Key = result.Key.ToString() });
-                StatusLst = statusList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
-
+        #endregion
     }
-
 }

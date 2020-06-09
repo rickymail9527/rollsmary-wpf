@@ -75,8 +75,8 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private ObservableCollection<GetPersonAuth_MasterResult> __PersonData;
-        public ObservableCollection<GetPersonAuth_MasterResult> PersonData {
+        private ObservableCollection<GetPersonLstResult> __PersonData;
+        public ObservableCollection<GetPersonLstResult> PersonData {
             get { return __PersonData; }
             set { this.SetValue(ref __PersonData, value); }
         }
@@ -185,7 +185,7 @@ namespace CRM.Master.ViewModel {
             SearchPanelVM?.Reset();
 
             #region Custom Query
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetPersonAuth_MasterResult));
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetPersonLstResult));
 
             SortedCustomQueryColumn = CustomQueryData.SortedColumn;
             SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
@@ -218,7 +218,7 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as GetPersonAuth_MasterResult);
+            OnDeleteData(pParam.bData as GetPersonLstResult);
         }
         #endregion
 
@@ -278,7 +278,7 @@ namespace CRM.Master.ViewModel {
                 var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
-                    PersonData = new ObservableCollection<GetPersonAuth_MasterResult>(list);
+                    PersonData = new ObservableCollection<GetPersonLstResult>(list);
                     UcPagerVM.RecordCount = PersonData.FirstOrDefault()?.wRecordCount ?? 0;
 
                     SearchPanelVM.ShowShortSearchPanel();
@@ -291,8 +291,8 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private GetPersonAuthRp LoadData(int pPageNum, int pPageSize) {
-            var rt = new GetPersonAuthRt() {
+        private GetPersonLstRp LoadData(int pPageNum, int pPageSize) {
+            var rt = new GetPersonLstRt() {
                 pAgentCodeIn = __agentCodeInKey,
                 pCName = __cNameKey,
                 pEName = __eNameKey,
@@ -300,18 +300,17 @@ namespace CRM.Master.ViewModel {
                 pIDNo = __idNoKey,
                 pRole = __roleKey,
                 pStatus = __statusKey,
-                pSort = SortedCustomQueryColumn,
                 bPageSize = pPageSize,
                 bPageNum = pPageNum,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return _repository.GetPersonAuth(rt);
+            return _repository.GetPersonLst(rt);
         }
 
-        private GetPersonAuth_MasterResult[] LoadDataCallback(GetPersonAuthRp _rp) {
-            GetPersonAuth_MasterResult[] _list = null;
+        private GetPersonLstResult[] LoadDataCallback(GetPersonLstRp _rp) {
+            GetPersonLstResult[] _list = null;
 
             if (_rp.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
@@ -356,10 +355,9 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-
         #region PRIVATE FUNCTIONS
         private async void EditPerson(object pRecord) {
-            var result = pRecord as GetPersonAuth_MasterResult;
+            var result = pRecord as GetPersonLstResult;
             ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.PERSONDTL };
 
             if (IsClientSettingInfo)
@@ -378,7 +376,7 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private async void OnDeleteData(GetPersonAuth_MasterResult result) {
+        private async void OnDeleteData(GetPersonLstResult result) {
             try {
                 this.IsBusy = true;
 
@@ -534,7 +532,7 @@ namespace CRM.Master.ViewModel {
             CustomQueryData.VisibleColumn = new Option();
             CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList3VMItemPropertyChanged;
             CustomQueryData.VisibleColumn.PropertyChanged += OnUcList3VMItemPropertyChanged;
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetPersonAuth_MasterResult));
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetPersonLstResult));
 
             //Avoid repeating property change after StartLoadingCustomQueryView
             SearchPanelVM.PropertyChanged -= SPVM_PropertyChanged;
@@ -573,7 +571,7 @@ namespace CRM.Master.ViewModel {
         /// <param name="e"></param>
         private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
-                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetPersonAuth_MasterResult), "", 0, (sender as Option).Key);
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetPersonLstResult), "", 0, (sender as Option).Key);
                 if ((sender as Option).Key != "")
                     AddPropertyChangedForColumnCheckBox();
 

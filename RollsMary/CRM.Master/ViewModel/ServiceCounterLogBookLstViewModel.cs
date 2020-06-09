@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace CRM.Master.ViewModel {
@@ -39,7 +40,7 @@ namespace CRM.Master.ViewModel {
         private IMasterRepository __repository;
         private SearchPanelViewModel __spvm;
         private UcPagerViewModel _UcPagerVM;
-        private ObservableCollection<GetCounterLogSheetResult> __serviceCounterLogData;
+        private ObservableCollection<GetServiceCounterLogLstResult> __serviceCounterLogData;
         private ICommand __editServcieCounterLog;
         #endregion private properties
 
@@ -73,7 +74,7 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        public ObservableCollection<GetCounterLogSheetResult> ServiceCounterLogData {
+        public ObservableCollection<GetServiceCounterLogLstResult> ServiceCounterLogData {
             get { return __serviceCounterLogData; }
             set { Set(() => ServiceCounterLogData, ref __serviceCounterLogData, value); }
         }
@@ -131,7 +132,7 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
         private void EditServiceCounterLog(object pRecord) {
-            GetCounterLogSheetResult _result = pRecord as GetCounterLogSheetResult;
+            GetServiceCounterLogLstResult _result = pRecord as GetServiceCounterLogLstResult;
             ModelBase _param = new ModelBase() { bData = _result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.DIARYLST_COUNTER };
             CreatePopup(typeof(ServiceCounterLogBookDtlView), "", _param, true, ActionType.UPDATE);
             LoadServiceCountData();
@@ -164,10 +165,10 @@ namespace CRM.Master.ViewModel {
                     bPageSize = _UcPagerVM.PageSize,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetServiceCounterLogLstRp _u = await __repository.GetServiceCounterLogLstAsync(_rt, LoginInfo.wUsrSysLang);
+                GetServiceCounterLogLstRp _u = await Task.Run(() => __repository.GetServiceCounterLogLst(_rt));
                 if (_u.msg == "OK") {
                     if (_u.wLst?.Any() == true) {
-                        ServiceCounterLogData = new ObservableCollection<GetCounterLogSheetResult>(_u.wLst);
+                        ServiceCounterLogData = new ObservableCollection<GetServiceCounterLogLstResult>(_u.wLst);
                         _UcPagerVM.RecordCount = _u.wLst.First().wRecordCount ?? 0;
                         SetDICJ();
                         __spvm?.ShowShortSearchPanel();
@@ -191,9 +192,9 @@ namespace CRM.Master.ViewModel {
 
         private void SetDICJ() {
             if (LoginInfo.wIsDICJ) {
-                ServiceCounterLogData = new ObservableCollection<GetCounterLogSheetResult>(from data in ServiceCounterLogData
-                                                                                           join uc in SysInfo.UcCompany on data.wCompNo equals uc.wCompNo
-                                                                                           select data);
+                ServiceCounterLogData = new ObservableCollection<GetServiceCounterLogLstResult>(from data in ServiceCounterLogData
+                                                                                                join uc in SysInfo.UcCompany on data.wCompNo equals uc.wCompNo
+                                                                                                select data);
                 _UcPagerVM.RecordCount = ServiceCounterLogData.Count();
             }
         }

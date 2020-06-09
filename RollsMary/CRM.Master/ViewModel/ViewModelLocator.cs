@@ -33,8 +33,6 @@ namespace CRM.Master.ViewModel {
                 SimpleIoc.Default.Register<RouteFerryDtlViewModel>();
                 SimpleIoc.Default.Register<RouteHeliLstViewModel>();
                 SimpleIoc.Default.Register<RouteHeliDtlViewModel>();
-                SimpleIoc.Default.Register<DepartmentTeamLstViewModel>();
-                SimpleIoc.Default.Register<DepartmentTeamDtlViewModel>();
                 SimpleIoc.Default.Register<TravelAgencyLstViewModel>();
                 SimpleIoc.Default.Register<TravelAgencyDtlViewModel>();
                 SimpleIoc.Default.Register<TicketCollectionPointLstViewModel>();
@@ -43,13 +41,10 @@ namespace CRM.Master.ViewModel {
                 SimpleIoc.Default.Register<PersonDtlViewModel>();
                 SimpleIoc.Default.Register<PersonTravelDocLstViewModel>();
                 SimpleIoc.Default.Register<PersonTravelDocDtlViewModel>();
-                SimpleIoc.Default.Register<RouteTicketLstViewModel>();
-                SimpleIoc.Default.Register<RouteTicketDtlViewModel>();
                 SimpleIoc.Default.Register<AirportLstViewModel>();
                 SimpleIoc.Default.Register<AirportDtlViewModel>();
                 SimpleIoc.Default.Register<RelationShipDtlViewModel>();
                 SimpleIoc.Default.Register<CasinoCardDtlViewModel>();
-                SimpleIoc.Default.Register<PreferenceTypeDtlViewModel>();
                 SimpleIoc.Default.Register<HotelSettingLstViewModel>();
                 SimpleIoc.Default.Register<HotelSettingDtlViewModel>();
                 SimpleIoc.Default.Register<HotelRoomNameSettingLstViewModel>();
@@ -103,8 +98,6 @@ namespace CRM.Master.ViewModel {
                 SimpleIoc.Default.Register<RouteFerryDtlViewModel>();
                 SimpleIoc.Default.Register<RouteHeliLstViewModel>();
                 SimpleIoc.Default.Register<RouteHeliDtlViewModel>();
-                SimpleIoc.Default.Register<DepartmentTeamLstViewModel>();
-                SimpleIoc.Default.Register<DepartmentTeamDtlViewModel>();
                 SimpleIoc.Default.Register<TravelAgencyLstViewModel>();
                 SimpleIoc.Default.Register<TravelAgencyDtlViewModel>();
                 SimpleIoc.Default.Register<TicketCollectionPointLstViewModel>();
@@ -113,13 +106,10 @@ namespace CRM.Master.ViewModel {
                 SimpleIoc.Default.Register<PersonDtlViewModel>();
                 SimpleIoc.Default.Register<PersonTravelDocLstViewModel>();
                 SimpleIoc.Default.Register<PersonTravelDocDtlViewModel>();
-                SimpleIoc.Default.Register<RouteTicketLstViewModel>();
-                SimpleIoc.Default.Register<RouteTicketDtlViewModel>();
                 SimpleIoc.Default.Register<AirportLstViewModel>();
                 SimpleIoc.Default.Register<AirportDtlViewModel>();
                 SimpleIoc.Default.Register<RelationShipDtlViewModel>();
                 SimpleIoc.Default.Register<CasinoCardDtlViewModel>();
-                SimpleIoc.Default.Register<PreferenceTypeDtlViewModel>();
                 SimpleIoc.Default.Register<HotelSettingLstViewModel>();
                 SimpleIoc.Default.Register<HotelSettingDtlViewModel>();
                 SimpleIoc.Default.Register<HotelRoomNameSettingLstViewModel>();
@@ -280,20 +270,6 @@ namespace CRM.Master.ViewModel {
             return _vm;
         }
 
-        internal static DepartmentTeamLstViewModel DepartmentTeamLstViewMain(string pKey) {
-            string _key = Func.Get_RealKey<DepartmentTeamLstViewModel>(pKey);
-            DepartmentTeamLstViewModel _vm = ServiceLocator.Current.GetInstance<DepartmentTeamLstViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-
-        internal static DepartmentTeamDtlViewModel DepartmentTeamDtlViewMain(string pKey) {
-            string _key = Func.Get_RealKey<DepartmentTeamDtlViewModel>(pKey);
-            DepartmentTeamDtlViewModel _vm = ServiceLocator.Current.GetInstance<DepartmentTeamDtlViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-
         internal static TravelAgencyLstViewModel TravelAgencyLstViewMain(string pKey) {
             string _key = Func.Get_RealKey<TravelAgencyLstViewModel>(pKey);
             TravelAgencyLstViewModel _vm = ServiceLocator.Current.GetInstance<TravelAgencyLstViewModel>(_key);
@@ -346,20 +322,6 @@ namespace CRM.Master.ViewModel {
         internal static PersonTravelDocDtlViewModel PersonTravelDocDtlViewMain(string pKey) {
             string _key = Func.Get_RealKey<PersonTravelDocDtlViewModel>(pKey);
             PersonTravelDocDtlViewModel _vm = ServiceLocator.Current.GetInstance<PersonTravelDocDtlViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-
-        internal static RouteTicketLstViewModel RouteTicketLstViewMain(string pKey) {
-            string _key = Func.Get_RealKey<RouteTicketLstViewModel>(pKey);
-            RouteTicketLstViewModel _vm = ServiceLocator.Current.GetInstance<RouteTicketLstViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-
-        internal static RouteTicketDtlViewModel RouteTicketDtlViewMain(string pKey) {
-            string _key = Func.Get_RealKey<RouteTicketDtlViewModel>(pKey);
-            RouteTicketDtlViewModel _vm = ServiceLocator.Current.GetInstance<RouteTicketDtlViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -448,15 +410,6 @@ namespace CRM.Master.ViewModel {
         internal static ShowTicketPriceDtlViewModel ShowTicketPriceDtlViewModelMain(string pKey) {
             string _key = Func.Get_RealKey<ShowTicketPriceDtlViewModel>(pKey);
             ShowTicketPriceDtlViewModel _vm = ServiceLocator.Current.GetInstance<ShowTicketPriceDtlViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-        #endregion
-
-        #region  PreferenceType
-        internal static PreferenceTypeDtlViewModel PreferenceTypeDtlViewMain(string pKey) {
-            string _key = Func.Get_RealKey<PreferenceTypeDtlViewModel>(pKey);
-            PreferenceTypeDtlViewModel _vm = ServiceLocator.Current.GetInstance<PreferenceTypeDtlViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -712,8 +665,6 @@ namespace CRM.Master.ViewModel {
             SimpleIoc.Default.Unregister<ExpenseSubTypeLstViewModel>();
             SimpleIoc.Default.Unregister<RouteFerryLstViewModel>();
             SimpleIoc.Default.Unregister<RouteFerryDtlViewModel>();
-            SimpleIoc.Default.Unregister<DepartmentTeamLstViewModel>();
-            SimpleIoc.Default.Unregister<DepartmentTeamDtlViewModel>();
             SimpleIoc.Default.Unregister<TravelAgencyLstViewModel>();
             SimpleIoc.Default.Unregister<TravelAgencyDtlViewModel>();
             SimpleIoc.Default.Unregister<TicketCollectionPointLstViewModel>();
@@ -722,15 +673,12 @@ namespace CRM.Master.ViewModel {
             SimpleIoc.Default.Unregister<PersonDtlViewModel>();
             SimpleIoc.Default.Unregister<PersonTravelDocLstViewModel>();
             SimpleIoc.Default.Unregister<PersonTravelDocDtlViewModel>();
-            SimpleIoc.Default.Unregister<RouteTicketLstViewModel>();
-            SimpleIoc.Default.Unregister<RouteTicketDtlViewModel>();
             SimpleIoc.Default.Unregister<RouteHeliLstViewModel>();
             SimpleIoc.Default.Unregister<RouteHeliDtlViewModel>();
             SimpleIoc.Default.Unregister<AirportLstViewModel>();
             SimpleIoc.Default.Unregister<AirportDtlViewModel>();
             SimpleIoc.Default.Unregister<RelationShipDtlViewModel>();
             SimpleIoc.Default.Unregister<CasinoCardDtlViewModel>();
-            SimpleIoc.Default.Unregister<PreferenceTypeDtlViewModel>();
             SimpleIoc.Default.Unregister<HotelSettingLstViewModel>();
             SimpleIoc.Default.Unregister<HotelSettingDtlViewModel>();
             SimpleIoc.Default.Unregister<HotelRoomNameSettingLstViewModel>();

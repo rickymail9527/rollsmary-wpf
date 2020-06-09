@@ -341,13 +341,13 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> LoadHotel() {
             var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
 
-            var _rt = new GetHotelListRt() {
+            var _rt = new GetHotelRt() {
                 pOnlyBaseHotel = 'Y',
                 pBookingRid = 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetHotelList(_rt);
+            var _rp = __repository.GetHotel(_rt);
             _lst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
             return _lst;

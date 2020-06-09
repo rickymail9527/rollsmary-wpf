@@ -791,12 +791,12 @@ namespace CRM.Booking.ViewModel {
         private DataList<Option> LoadHotelRequest() {
             var _hotelLst = new DataList<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
 
-            var _rt = new GetHotelListRt {
+            var _rt = new GetHotelRt {
                 pOnlyBaseHotel = 'Y',
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetHotelList(_rt);
+            var _rp = __repository.GetHotel(_rt);
             _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, IsEnabled = item.wStatus == 'A' }));
 
             return _hotelLst;

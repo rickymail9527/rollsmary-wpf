@@ -1,7 +1,8 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Share {
-    public class CRM_GetUsrSMSTel_ForManageRt : BaseListRt {
+    public class CRM_GetUsrSMSTel_ForManageRt : BaseRt {
         [DataMember]
         public string pUserLineGrp { get; set; }
 

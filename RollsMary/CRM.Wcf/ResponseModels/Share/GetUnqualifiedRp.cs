@@ -5,6 +5,6 @@ namespace CRM.Wcf.ResponseModels.Share {
     [DataContract]
     public class GetUnqualifiedRp : BaseRp {
         [DataMember]
-        public GetUnqualifiedResult result { get; set; }
+        public GetUnqualifiedResult wResult { get; set; }
     }
 }

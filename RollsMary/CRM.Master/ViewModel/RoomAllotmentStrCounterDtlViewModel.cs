@@ -29,14 +29,14 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         #region PROPERTY
-        private ObservableCollection<GetServiceCounterResult> __selectedStrCounterLst;
-        public ObservableCollection<GetServiceCounterResult> SelectedStrCounterLst {
+        private ObservableCollection<GetServiceCounterLstResult> __selectedStrCounterLst;
+        public ObservableCollection<GetServiceCounterLstResult> SelectedStrCounterLst {
             get { return __selectedStrCounterLst; }
             set { Set(() => SelectedStrCounterLst, ref __selectedStrCounterLst, value); }
         }
 
-        private ObservableCollection<GetServiceCounterResult> __strCounterLst;
-        public ObservableCollection<GetServiceCounterResult> StrCounterLst {
+        private ObservableCollection<GetServiceCounterLstResult> __strCounterLst;
+        public ObservableCollection<GetServiceCounterLstResult> StrCounterLst {
             get { return __strCounterLst; }
             set { Set(() => StrCounterLst, ref __strCounterLst, value); }
         }
@@ -59,8 +59,8 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Preload() {
-            StrCounterLst = new ObservableCollection<GetServiceCounterResult>();
-            SelectedStrCounterLst = new ObservableCollection<GetServiceCounterResult>();
+            StrCounterLst = new ObservableCollection<GetServiceCounterLstResult>();
+            SelectedStrCounterLst = new ObservableCollection<GetServiceCounterLstResult>();
 
             OnLoaded();
         }
@@ -69,14 +69,14 @@ namespace CRM.Master.ViewModel {
             IsBusy = true;
 
             try {
-                var _rt = new GetServiceCounterRt() {
+                var _rt = new GetServiceCounterLstRt() {
                     pStatus = 'A',
                     bPageNum = 1,
                     bPageSize = int.MaxValue,
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                var _rp = await Task.Run(() => __repository.GetServiceCounter(_rt));
+                var _rp = await Task.Run(() => __repository.GetServiceCounterLst(_rt));
                 if (_rp?.msg == "OK") {
                     var _existCounter = ParamIn.bData as ObservableCollection<SetServiceCounterAllotmentResult>;
 
@@ -93,10 +93,10 @@ namespace CRM.Master.ViewModel {
         #region COMMAND
         private ICommand __selectedCommand;
         public ICommand SelectedCommand {
-            get { return __selectedCommand ?? (__selectedCommand = new RelayCommand<GetServiceCounterResult>(SelectedData)); }
+            get { return __selectedCommand ?? (__selectedCommand = new RelayCommand<GetServiceCounterLstResult>(SelectedData)); }
         }
 
-        private void SelectedData(GetServiceCounterResult result) {
+        private void SelectedData(GetServiceCounterLstResult result) {
             if (SelectedStrCounterLst.Contains(result) == false) {
                 SelectedStrCounterLst.Add(result);
             } else if (SelectedStrCounterLst.Contains(result) == true) {

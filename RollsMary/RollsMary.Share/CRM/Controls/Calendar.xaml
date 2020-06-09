@@ -57,10 +57,7 @@
                                 </Setter>
                             </Style>
 
-                            <Style
-                                x:Key="CalendarSwitchButtonStyle"
-                                BasedOn="{StaticResource StandardButtonStyle}"
-                                TargetType="{x:Type Button}">
+                            <Style x:Key="CalendarSwitchButtonStyle" BasedOn="{StaticResource StandardButtonStyle}" TargetType="{x:Type Button}">
                                 <Setter Property="Width" Value="24" />
                                 <Setter Property="Height" Value="24" />
                                 <Setter Property="Foreground" Value="White" />
@@ -70,10 +67,7 @@
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="{x:Type Button}">
-                                            <Border
-                                                Padding="{TemplateBinding Padding}"
-                                                Background="{TemplateBinding Background}"
-                                                CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}">
+                                            <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}">
                                                 <Path Fill="{TemplateBinding Foreground}" Style="{StaticResource TrianglePath_12_10}" />
                                             </Border>
                                         </ControlTemplate>
@@ -95,10 +89,7 @@
                         </DockPanel.Resources>
 
                         <!--  Header  -->
-                        <Border
-                            Height="50"
-                            Background="#FFB6C7DA"
-                            DockPanel.Dock="Top">
+                        <Border Height="50" Background="#FFB6C7DA" DockPanel.Dock="Top">
                             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                                 <Button x:Name="PART_LastMonthButton" Style="{StaticResource CalendarSwitchButtonStyle}">
                                     <Button.LayoutTransform>
@@ -114,11 +105,7 @@
                                             <Setter Property="Foreground" Value="#FF3A3F4B" />
                                             <Setter Property="Content">
                                                 <Setter.Value>
-                                                    <TextBlock
-                                                        Width="128"
-                                                        Padding="16,0"
-                                                        VerticalAlignment="Center"
-                                                        TextAlignment="Center">
+                                                    <TextBlock Width="128" Padding="16,0" VerticalAlignment="Center" TextAlignment="Center">
                                                         <Run Text="{Binding SelectedYearMonth.Year, Mode=OneWay}" />
                                                         <Run Text="年" />
                                                         <Run Text="{Binding SelectedYearMonth.Month, Mode=OneWay}" />
@@ -133,11 +120,7 @@
                                                 <DataTrigger Binding="{Binding CalendarMode}" Value="1">
                                                     <Setter Property="Content">
                                                         <Setter.Value>
-                                                            <TextBlock
-                                                                Width="128"
-                                                                Padding="16,0"
-                                                                VerticalAlignment="Center"
-                                                                TextAlignment="Center">
+                                                            <TextBlock Width="128" Padding="16,0" VerticalAlignment="Center" TextAlignment="Center">
                                                                 <Run Text="{Binding SelectedYearMonth.Year, Mode=OneWay}" />
                                                                 <Run Text="年" />
                                                             </TextBlock>
@@ -147,11 +130,7 @@
                                                 <DataTrigger Binding="{Binding CalendarMode}" Value="2">
                                                     <Setter Property="Content">
                                                         <Setter.Value>
-                                                            <TextBlock
-                                                                Width="128"
-                                                                Padding="16,0"
-                                                                VerticalAlignment="Center"
-                                                                TextAlignment="Center">
+                                                            <TextBlock Width="128" Padding="16,0" VerticalAlignment="Center" TextAlignment="Center">
                                                                 <Run Text="{Binding YearOrMonths[0], Mode=OneWay}" />
                                                                 <Run Text=" - " />
                                                                 <Run Text="{Binding YearOrMonths[11], Mode=OneWay}" />
@@ -173,18 +152,12 @@
 
                         <Grid Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CalendarVisibility, Mode=TwoWay}">
                             <!--  日  -->
-                            <ListBox
-                                x:Name="PART_Days"
-                                ItemsSource="{Binding Source={StaticResource Items}, Mode=OneWay}">
+                            <ListBox x:Name="PART_Days" ItemsSource="{Binding Source={StaticResource Items}, Mode=OneWay}">
                                 <ListBox.GroupStyle>
                                     <GroupStyle>
                                         <GroupStyle.Panel>
                                             <ItemsPanelTemplate>
-                                                <UniformGrid
-                                                    Columns="7"
-                                                    Rows="1"
-                                                    VirtualizingPanel.IsVirtualizing="True"
-                                                    VirtualizingPanel.IsVirtualizingWhenGrouping="True" />
+                                                <UniformGrid Columns="7" Rows="1" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.IsVirtualizingWhenGrouping="True" />
                                             </ItemsPanelTemplate>
                                         </GroupStyle.Panel>
                                     </GroupStyle>
@@ -269,11 +242,7 @@
                                                                 </TextBlock.Style>
                                                             </TextBlock>
                                                         </Border>
-                                                        <Rectangle
-                                                            x:Name="PART_Border"
-                                                            Width="1"
-                                                            DockPanel.Dock="Right"
-                                                            Fill="{TemplateBinding BorderBrush}" />
+                                                        <Rectangle x:Name="PART_Border" Width="1" DockPanel.Dock="Right" Fill="{TemplateBinding BorderBrush}" />
                                                         <ItemsPresenter />
                                                     </DockPanel>
                                                     <ControlTemplate.Triggers>
@@ -292,25 +261,15 @@
                                         <Setter Property="Template">
                                             <Setter.Value>
                                                 <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                                    <Border
-                                                        Background="{TemplateBinding Background}"
-                                                        BorderBrush="{TemplateBinding BorderBrush}"
-                                                        BorderThickness="{TemplateBinding BorderThickness}">
-                                                        <StackPanel
-                                                            Margin="10,5"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalAlignment="Center">
+                                                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                                        <StackPanel Margin="10,5" HorizontalAlignment="Center" VerticalAlignment="Center">
                                                             <Border
                                                                 x:Name="CalendarDayBackground"
                                                                 Width="32"
                                                                 Height="32"
                                                                 CornerRadius="16"
                                                                 DockPanel.Dock="Left">
-                                                                <TextBlock
-                                                                    x:Name="CalendarDayText"
-                                                                    HorizontalAlignment="Center"
-                                                                    VerticalAlignment="Center"
-                                                                    Text="{Binding Date.Day}" />
+                                                                <TextBlock x:Name="CalendarDayText" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Date.Day}" />
                                                             </Border>
                                                             <TextBlock Padding="0,2" Text="{Binding ChineseDate}" />
                                                         </StackPanel>
@@ -336,10 +295,7 @@
                             </ListBox>
 
                             <!--  年、月  -->
-                            <ListBox
-                                x:Name="PART_YearOrMonths"
-                                ItemsSource="{Binding YearOrMonths}"
-                                SelectedIndex="{Binding SelectedYearOrMonthIndex, Mode=TwoWay}">
+                            <ListBox x:Name="PART_YearOrMonths" ItemsSource="{Binding YearOrMonths}" SelectedIndex="{Binding SelectedYearOrMonthIndex, Mode=TwoWay}">
                                 <ListBox.Resources>
                                     <Style TargetType="{x:Type ListBox}">
                                         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -353,11 +309,7 @@
                                         <Setter Property="Template">
                                             <Setter.Value>
                                                 <ControlTemplate TargetType="{x:Type ListBox}">
-                                                    <Border
-                                                        Background="{TemplateBinding Background}"
-                                                        BorderBrush="{TemplateBinding BorderBrush}"
-                                                        BorderThickness="{TemplateBinding BorderThickness}"
-                                                        ClipToBounds="True">
+                                                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" ClipToBounds="True">
                                                         <ItemsPresenter />
                                                     </Border>
                                                 </ControlTemplate>
@@ -366,11 +318,7 @@
                                         <Setter Property="ItemsPanel">
                                             <Setter.Value>
                                                 <ItemsPanelTemplate>
-                                                    <UniformGrid
-                                                        Columns="4"
-                                                        Rows="3"
-                                                        VirtualizingPanel.IsVirtualizing="True"
-                                                        VirtualizingPanel.IsVirtualizingWhenGrouping="True" />
+                                                    <UniformGrid Columns="4" Rows="3" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.IsVirtualizingWhenGrouping="True" />
                                                 </ItemsPanelTemplate>
                                             </Setter.Value>
                                         </Setter>
@@ -416,11 +364,7 @@
                                                                     <Setter Property="Template">
                                                                         <Setter.Value>
                                                                             <ControlTemplate TargetType="{x:Type Button}">
-                                                                                <Border
-                                                                                    Background="{TemplateBinding Background}"
-                                                                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                                                                    BorderThickness="{TemplateBinding BorderThickness}"
-                                                                                    CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}">
+                                                                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}">
                                                                                     <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                                                                                 </Border>
                                                                             </ControlTemplate>

@@ -2,10 +2,9 @@
 
 namespace CRM.Data.RequestModels.Master {
     [DataContract]
-    public class GetPreferenceTypeRt : BaseListRt
-    {
+    public class GetPreferenceTypeRt : BaseListRt {
         [DataMember]
-        public string @pwStatus { get; set; }
+        public string pStatus { get; set; }
     }
 
 }

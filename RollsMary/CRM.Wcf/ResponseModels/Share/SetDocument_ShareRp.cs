@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
-
     [DataContract]
-    public class SetDocument_ShareRp : BaseListRp {
-
+    public class SetDocument_ShareRp : BaseRp {
         [DataMember]
         public List<SetDocumentResult> wLst { get; set; }
     }

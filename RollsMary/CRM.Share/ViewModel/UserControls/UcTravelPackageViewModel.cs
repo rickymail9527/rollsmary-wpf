@@ -136,7 +136,7 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         private ObservableCollection<Option> LoadEventCode() {
-            return CRM.Share.Global.OptionLst.EventCodeLst.GetEvenCodeLst(isIncludeTerminate: true);
+            return CRM.Share.Global.OptionLst.EventCodeLst.Get(includeTerminate: true);
         }
     }
 }

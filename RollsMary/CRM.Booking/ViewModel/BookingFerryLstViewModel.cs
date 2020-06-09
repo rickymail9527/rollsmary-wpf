@@ -341,7 +341,7 @@ namespace CRM.Booking.ViewModel {
                         () => _routeLst = this.LoadRoute(),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _ticketCollectionCdLst = this.LoadTicketCollectionCd(),
-                        () => _travelAgencyLst = TravelAgencyList.GetFerryTicketTravelAgencyLst(),
+                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetFerryTicketTravelAgencyLst(),
                         () => _ticketTypeLst = Helper.Utils.GetLookupList(CRMConstant.FerryTicketType, false),
                         () => _classCdLst = Helper.Utils.GetLookupList(CRMConstant.FerryClass, true),
                         () => _bookingStatusLst = Helper.Utils.GetLookupList("FERRY_STATUS", false),

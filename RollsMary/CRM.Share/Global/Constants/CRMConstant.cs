@@ -1,9 +1,5 @@
 ﻿namespace CRM.Share.Global.Constants {
-
     public static class CRMConstant {
-
-        #region mLookup
-
         public const string TravelPackageStatus = "TRAVEL_PACKAGE_STATUS";
         public const string Currency = "CURRENCY";
         public const string PaymentType = "PAYMENT_TYPE";
@@ -21,6 +17,5 @@
         public const string GiftReason = "GIFT_REASON";
         public const string StockSalesType = "INVENTORY_SALESTYPE";
         public const string FerryURLType = "FERRY_URL_TYPE";
-        #endregion mLookup
     }
 }

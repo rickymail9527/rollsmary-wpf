@@ -311,8 +311,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetTicketPricing")]
-        GetTicketPricingRp GetTicketPricing(GetTicketPricingRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTicketPricingLst")]
+        GetTicketPricingLstRp GetTicketPricingLst(GetTicketPricingLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -958,7 +958,7 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelList")]
-        GetHotelListRp GetHotelList(GetHotelListRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotel")]
+        GetHotelRp GetHotel(GetHotelRt pRt);
     }
 }

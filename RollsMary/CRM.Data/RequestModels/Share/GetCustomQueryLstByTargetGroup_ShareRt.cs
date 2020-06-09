@@ -1,8 +1,9 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Share {
     [DataContract]
-    public class GetCustomQueryLstByTargetGroup_ShareRt : BaseListRt {
+    public class GetCustomQueryLstByTargetGroup_ShareRt : BaseRt {
         [DataMember]
         public string pQueryCategory { get; set; }
 

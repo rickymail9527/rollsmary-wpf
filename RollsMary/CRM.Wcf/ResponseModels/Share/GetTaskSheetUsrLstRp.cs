@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
-    public class GetTaskSheetUsrLstRp : BaseListRp {
+    [DataContract]
+    public class GetTaskSheetUsrLstRp : BaseRp {
         [DataMember]
         public List<GetTaskSheetUsrLstResult> wLst { get; set; }
     }

@@ -45,6 +45,7 @@
                 <Setter Property="Foreground" Value="{Binding Color}" />
                 <Style.Triggers>
                     <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                        <Setter Property="IsEnabled" Value="False" />
                         <Setter Property="Visibility" Value="Collapsed" />
                     </DataTrigger>
                 </Style.Triggers>

@@ -198,7 +198,7 @@ namespace CRM.Booking.ViewModel {
         private async Task LoadSearchPanelData() {
             try {
                 ObservableCollection<Option> _statusLst = null;
-                GetHotelListRp _hotelRp = null;
+                GetHotelRp _hotelRp = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
@@ -215,17 +215,17 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetHotelListRp LoadHotelData() {
-            var _rt = new GetHotelListRt() {
+        private GetHotelRp LoadHotelData() {
+            var _rt = new GetHotelRt() {
                 pOnlyBaseHotel = 'Y',
                 pBookingRid = 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetHotelList(_rt);
+            return __repository.GetHotel(_rt);
         }
 
-        private void LoadHotelDataCallback(GetHotelListRp _rp) {
+        private void LoadHotelDataCallback(GetHotelRp _rp) {
             var _hotelLst = new List<Option> { new Option { Title = string.Empty, Key = "" } };
             _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 

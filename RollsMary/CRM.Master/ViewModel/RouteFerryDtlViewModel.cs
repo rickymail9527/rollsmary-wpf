@@ -27,21 +27,21 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        #region PRIVATE FIELDS
+        #region FIELDS
         private IMasterRepository __repository;
         #endregion
 
         #region PROPERTY
-        private GetRoute_MasterResult __oldRouteResult = new GetRoute_MasterResult();
-        private GetRoute_MasterResult __routeResult = new GetRoute_MasterResult { wStatus = 'A' };
-        public GetRoute_MasterResult RouteResult {
-            get { return __routeResult; }
-            set { Set(() => RouteResult, ref __routeResult, value); }
-        }
-
         private UcUpdatedbyViewModel __ucUpdatedbyVM;
         public UcUpdatedbyViewModel UcUpdatedbyVM {
-            get { return __ucUpdatedbyVM ?? (__ucUpdatedbyVM = new UcUpdatedbyViewModel()); }
+            get { return __ucUpdatedbyVM ?? (__ucUpdatedbyVM = new UcUpdatedbyViewModel { IsShow = false }); }
+        }
+
+        private GetRouteLstResult __oldRouteResult = new GetRouteLstResult { wStatus = 'A', wSeqNo = 1, wIsTwoWay = 'N' };
+        private GetRouteLstResult __routeResult;
+        public GetRouteLstResult RouteResult {
+            get { return __routeResult ?? (__routeResult = new GetRouteLstResult { wStatus = 'A', wSeqNo = 1, wIsTwoWay = 'N' }); }
+            set { Set(() => RouteResult, ref __routeResult, value); }
         }
 
         private ObservableCollection<Option> __routeLst;
@@ -61,9 +61,7 @@ namespace CRM.Master.ViewModel {
             get { return __selectedRouteFrom; }
             set {
                 Set(() => SelectedRouteFrom, ref __selectedRouteFrom, value);
-                if (RouteResult != null) {
-                    RouteResult.wRouteFrom = (value?.Key).IsNull(string.Empty);
-                }
+                RouteResult.wRouteFrom = (value?.Key).IsNull(string.Empty);
             }
         }
         private Option __selectedRouteTo;
@@ -71,9 +69,7 @@ namespace CRM.Master.ViewModel {
             get { return __selectedRouteTo; }
             set {
                 Set(() => SelectedRouteTo, ref __selectedRouteTo, value);
-                if (RouteResult != null) {
-                    RouteResult.wRouteTo = (value?.Key).IsNull(string.Empty);
-                }
+                RouteResult.wRouteTo = (value?.Key).IsNull(string.Empty);
             }
         }
 
@@ -85,17 +81,17 @@ namespace CRM.Master.ViewModel {
 
         private string __routeToName;
         public string RouteToName {
-            get { return this.__routeToName; }
+            get { return __routeToName; }
             set { Set(() => RouteToName, ref __routeToName, value); }
         }
 
         private bool __isTwoWay;
         public bool IsTwoWay {
-            get { return this.__isTwoWay; }
+            get { return __isTwoWay; }
             set { Set(() => IsTwoWay, ref __isTwoWay, value); }
         }
 
-        private int? __sequenceNo;
+        private int? __sequenceNo = 1;
         public int? SequenceNo {
             get { return __sequenceNo; }
             set { Set(() => SequenceNo, ref __sequenceNo, value); }
@@ -125,9 +121,9 @@ namespace CRM.Master.ViewModel {
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
-            Set_CommandEnable(CommandLst.ResetCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
+            Set_CommandEnable(CommandLst.ResetCommand, false);
 
             this.OnLoaded();
         }
@@ -135,39 +131,40 @@ namespace CRM.Master.ViewModel {
         private void OnLoaded() {
             this.LoadDropDownData();
 
-            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                var _routeResult = __oldRouteResult = ParamIn.bData as GetRoute_MasterResult;
+            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                var _lst = ParamIn.bData as ObservableCollection<GetRouteLstResult>;
+                SequenceNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
+                RouteResult.wSeqNo = SequenceNo.Value;
+                __oldRouteResult.wSeqNo = SequenceNo.Value;
 
-                if (_routeResult != null) {
-                    IsActive = _routeResult.wStatus == 'T';
-                    IsTwoWay = _routeResult.wIsTwoWay == 'Y';
-                    SequenceNo = _routeResult.wSeqNo;
-                    RouteResult.RowID = _routeResult.RowID;
-                    RouteResult.wRouteFrom = _routeResult.wRouteFromCode;
-                    RouteResult.wRouteTo = _routeResult.wRouteToCode;
-                    RouteResult.wSeqNo = _routeResult.wSeqNo;
-                    RouteResult.wStatus = _routeResult.wStatus;
+            } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+                __oldRouteResult = ParamIn.bData as GetRouteLstResult;
 
-                    UcUpdatedbyVM.wUpdByCName = _routeResult.wUpdByCName;
-                    UcUpdatedbyVM.wUpdDt = _routeResult.wUpdDt;
-                    UcUpdatedbyVM.wCreateDate = _routeResult.wCrtDt;
-                    UcUpdatedbyVM.wCreatedByCName = _routeResult.wCreatedByCName;
+                if (__oldRouteResult != null) {
+                    RouteResult.RowID = __oldRouteResult.RowID;
+                    RouteResult.wRouteFrom = __oldRouteResult.wRouteFromCode;
+                    RouteResult.wRouteTo = __oldRouteResult.wRouteToCode;
+                    RouteResult.wSeqNo = __oldRouteResult.wSeqNo;
+                    RouteResult.wStatus = __oldRouteResult.wStatus;
+
                     UcUpdatedbyVM.IsShow = true;
+                    UcUpdatedbyVM.wCreateDate = __oldRouteResult.wCrtDt;
+                    UcUpdatedbyVM.wCreatedByCName = __oldRouteResult.wCreatedByCName;
+                    UcUpdatedbyVM.wUpdDt = __oldRouteResult.wUpdDt;
+                    UcUpdatedbyVM.wUpdByCName = __oldRouteResult.wUpdByCName;
+
+                    SequenceNo = __oldRouteResult.wSeqNo;
+                    IsTwoWay = __oldRouteResult.wIsTwoWay == 'Y';
 
                     SelectedRouteFrom = RouteLst.FirstOrDefault(item => item.Key == RouteResult.wRouteFrom);
                     SelectedRouteTo = RouteLst.FirstOrDefault(item => item.Key == RouteResult.wRouteTo);
+
+                    this.IsActive = __oldRouteResult.wStatus == 'A';
+
+                    if (!this.IsActive) {
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                    }
                 }
-            } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                var _lst = ParamIn.bData as ObservableCollection<GetRoute_MasterResult>;
-
-                SequenceNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
-                RouteResult.wSeqNo = SequenceNo.GetValueOrDefault(1);
-
-                __oldRouteResult.wSeqNo = SequenceNo.GetValueOrDefault();
-                __oldRouteResult.wStatus = RouteResult.wStatus;
-                __oldRouteResult.wIsTwoWay = 'N';
-
-                UcUpdatedbyVM.IsShow = false;
             }
 
             base.Preload();
@@ -175,47 +172,38 @@ namespace CRM.Master.ViewModel {
 
         public override bool Before_SaveCommand() {
             //出發地
-            if (SelectedRouteFrom == null) {
-                if (!string.IsNullOrWhiteSpace(RouteFromName)) {
-                    SelectedRouteFrom = RouteLst?.FirstOrDefault(item => item.Title == RouteFromName);
-
-                    if (SelectedRouteFrom == null) {
-                        RouteFromName = string.Empty;
-                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, Lang.wRouteFrom));
-                        return false;
-                    }
+            if (SelectedRouteFrom == null && !string.IsNullOrWhiteSpace(RouteFromName)) {
+                SelectedRouteFrom = RouteLst?.FirstOrDefault(item => item.Title == RouteFromName);
+                if (SelectedRouteFrom == null) {
+                    RouteFromName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, Lang.wRouteFrom));
+                    return false;
                 }
             }
 
             //目的地
-            if (SelectedRouteTo == null) {
-                if (!string.IsNullOrWhiteSpace(RouteToName)) {
-                    SelectedRouteTo = RouteLst?.FirstOrDefault(item => item.Title == RouteToName);
-
-                    if (SelectedRouteTo == null) {
-                        RouteToName = string.Empty;
-                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRouteTo)));
-                        return false;
-                    }
+            if (SelectedRouteTo == null && !string.IsNullOrWhiteSpace(RouteToName)) {
+                SelectedRouteTo = RouteLst?.FirstOrDefault(item => item.Title == RouteToName);
+                if (SelectedRouteTo == null) {
+                    RouteToName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRouteTo)));
+                    return false;
                 }
             }
 
-            if (string.IsNullOrEmpty(RouteResult.wRouteFrom) || RouteResult.wRouteFrom.Trim() == "0") {
+            if (RouteResult.wRouteFrom.IsNull("0") == "0") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoute, " " + Lang.wRouteFrom)));
                 return false;
-            } else if (string.IsNullOrEmpty(RouteResult.wRouteTo) || RouteResult.wRouteTo.Trim() == "0") {
+            } else if (RouteResult.wRouteTo.IsNull("0") == "0") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoute, " " + Lang.wRouteTo)));
                 return false;
-            } else if (SequenceNo == null || SequenceNo.Equals(0)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoute, " " + Lang.wSeqNo)));
-                return false;
-            } else if (string.IsNullOrEmpty(RouteResult.wSeqNo.ToString())) {
+            } else if (SequenceNo.GetValueOrDefault() == 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoute, " " + Lang.wSeqNo)));
                 return false;
             } else if (RouteResult.wRouteFrom.Trim() == RouteResult.wRouteTo.Trim()) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgFieldACannotMatchFieldB, string.Concat(Lang.wRouteInvalid, "{RouteFrom}"), string.Concat("{RouteTo}")));
                 return false;
-            } else if (RouteResult.wStatus == null || RouteResult.wStatus == '\0') {
+            } else if (!new[] { 'A', 'T' }.Contains(RouteResult.wStatus.GetValueOrDefault())) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoute, " " + Lang.wStatus)));
                 return false;
             }
@@ -242,26 +230,26 @@ namespace CRM.Master.ViewModel {
                         new SetRouteResult {
                             wVehicle = "FERRY",
                             RowID = RouteResult.RowID,
-                             wRouteFrom = RouteResult.wRouteFrom,
-                             wRouteTo = RouteResult.wRouteTo,
-                             wIsTwoWay = IsTwoWay ? 'Y' : 'N',
-                             wSeqNo = SequenceNo.GetValueOrDefault(1),
-                             wStatus = RouteResult.wStatus,
-                             wUpdBy = pUpdBy,
-                             wUpdDt = DateTime.Now,
+                            wRouteFrom = RouteResult.wRouteFrom,
+                            wRouteTo = RouteResult.wRouteTo,
+                            wIsTwoWay = IsTwoWay ? 'Y' : 'N',
+                            wSeqNo = SequenceNo.GetValueOrDefault(1),
+                            wStatus = RouteResult.wStatus,
+                            wUpdBy = pUpdBy,
+                            wUpdDt = DateTime.Now,
                          }
                     };
 
                     var _rp = await Task.Run(() => __repository.SetRoute(_rt, ParamIn.bActionType));
                     if (_rp.msg == "OK") {
-                        CRM.Share.Global.OptionLst.RouteLst.ClearRouteLst(); //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
+                        CRM.Share.Global.OptionLst.RouteLst.Cleanup(); //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
 
                         Run_CloseCommand();
                     } else {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Ferry Route Setting", ParamIn.bActionType.ToString(), _rp.msg));
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Ferry Route", ParamIn.bActionType.ToString(), _rp.msg));
                     }
                 } catch (Exception e) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Ferry Route Setting", ParamIn.bActionType.ToString(), e.Message));
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Ferry Route", ParamIn.bActionType.ToString(), e.Message));
                 } finally {
                     IsBusy = false;
                 }
@@ -272,7 +260,7 @@ namespace CRM.Master.ViewModel {
 
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
-                IsDirty = CompareRouteSetting();
+                IsDirty = CompareRouteFerryDtl();
             }
 
             bool result = base.Before_CloseCommand();
@@ -283,46 +271,6 @@ namespace CRM.Master.ViewModel {
 
             return result;
         }
-
-        public override async void Run_DelCommand() {
-            if (!this.IsBusy && __oldRouteResult != null) {
-                try {
-                    var pUpdBy = base.UpdateUserRid ?? 0;
-                    // 如果沒有經手人，拋出異常
-                    if (pUpdBy <= 0)
-                        throw new ArgumentException(Lang.global_msgMissActionCode);
-
-                    this.IsBusy = true;
-
-                    var _rt = new SetRouteRt {
-                        bActionType = 'D',
-                        bMainCompNo = LoginInfo.wCompMainNo,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    _rt.pLst = new[] {
-                        new SetRouteResult {
-                            RowID = __oldRouteResult.RowID,
-                            wStatus = 'A',
-                            wUpdBy = pUpdBy
-                        }
-                    };
-
-                    var _rp = await Task.Run(() => __repository.SetRoute(_rt, ActionType.DELETE));
-                    if (_rp.msg == "OK") {
-                        CRM.Share.Global.OptionLst.RouteLst.ClearRouteLst(); //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
-
-                        base.Run_DelCommand();
-                        base.Run_CloseCommand();
-                    } else {
-                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Ferry Route Setting Delete", _rp.msg));
-                    }
-                } catch (Exception e) {
-                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Ferry Route Setting Delete", e.Message));
-                } finally {
-                    this.IsBusy = false;
-                }
-            }
-        }
         #endregion
 
         private void LoadDropDownData() {
@@ -330,19 +278,15 @@ namespace CRM.Master.ViewModel {
             StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
         }
 
-        private bool CompareRouteSetting() {
+        private bool CompareRouteFerryDtl() {
             if (RouteResult.wRouteFrom != __oldRouteResult.wRouteFromCode)
                 return true;
-
             if (RouteResult.wRouteTo != __oldRouteResult.wRouteToCode)
                 return true;
-
             if (SequenceNo != __oldRouteResult.wSeqNo)
                 return true;
-
             if (RouteResult.wStatus != __oldRouteResult.wStatus)
                 return true;
-
             if (__oldRouteResult.wIsTwoWay != (IsTwoWay == true ? 'Y' : 'N'))
                 return true;
 

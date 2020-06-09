@@ -307,7 +307,7 @@ namespace CRM.Booking.ViewModel {
                         () => _bookingStatusLst = Helper.Utils.GetLookupList("TOUR_GUIDE_STATUS", false),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _travelAgencyLst = TravelAgencyList.GetTourGuideTravelAgencyLst());
+                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetTourGuideTravelAgencyLst());
                 });
 
                 ServiceCounterLst = _serviceCounterLst;

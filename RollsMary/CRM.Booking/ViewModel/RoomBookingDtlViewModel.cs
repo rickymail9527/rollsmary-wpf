@@ -1364,7 +1364,7 @@ namespace CRM.Booking.ViewModel {
                         // () => HotelRoomLst.Get(),
                         () => this.LoadProgramAgentLst(),
                         () => _companyLst = this.LoadCompany(),
-                        () => _travelAgencyLst = TravelAgencyList.GetHotelTravelAgencyLst(),
+                        () => _travelAgencyLst = TravelAgencyLst.GetHotelTravelAgencyLst(),
                         () => _bedTypeLst = Utils.GetLookupList("BED_TYPE"),
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE_HOTEL"),
                         () => _keyCollectionMethodLst = Utils.GetLookupList("GET_KEY_METHOD", false),
@@ -1389,17 +1389,17 @@ namespace CRM.Booking.ViewModel {
         }
 
         // 加載酒店訂單指定地區的酒店選項
-        private GetHotelListRp LoadHotelData(bool pDisplayAgencyHotel, long pHotelBookingRid) {
-            var _rt = new GetHotelListRt() {
+        private GetHotelRp LoadHotelData(bool pDisplayAgencyHotel, long pHotelBookingRid) {
+            var _rt = new GetHotelRt() {
                 pBookingRid = pHotelBookingRid,
                 pOnlyBaseHotel = !pDisplayAgencyHotel ? 'Y' : 'N',
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pHotelBookingRid <= 0 ? null : __repository.GetHotelList(_rt);
+            return pHotelBookingRid <= 0 ? null : __repository.GetHotel(_rt);
         }
 
-        private void LoadHotelDataCallback(GetHotelListRp _rp) {
+        private void LoadHotelDataCallback(GetHotelRp _rp) {
             if (_rp?.wLst?.Length > 0) {
                 var _hotelLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
                 _hotelLst.AddRange(_rp.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
@@ -1562,7 +1562,7 @@ namespace CRM.Booking.ViewModel {
         /// <returns></returns>
         private async Task<bool> LoadBookingRelatedData(long pHotelBookingRid, long pRoomBookingRid, long pBookingRoomRid, bool pDisplayAgencyHotel) {
             GetBookingRp _bookingRp = null;
-            GetHotelListRp _hotelRp = null;
+            GetHotelRp _hotelRp = null;
             GetPassengerByBookingRidRp _passengerRp = null;
             GetPassengerTravelDocsRp _travelDocRp = null;
             GetRoomExpensesByRoomBookingIdRp _addExpRp = null;

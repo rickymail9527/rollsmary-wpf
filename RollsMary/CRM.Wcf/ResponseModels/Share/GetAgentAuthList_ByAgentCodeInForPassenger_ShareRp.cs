@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
     [DataContract]
-    public class GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp : BaseListRp {
+    public class GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp : BaseRp {
         [DataMember]
         public List<GetAgentAuthList_ByAgentCodeInForPassenger_ShareResult> wLst { get; set; }
     }

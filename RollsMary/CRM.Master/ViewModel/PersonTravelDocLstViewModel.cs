@@ -7,12 +7,14 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -129,7 +131,7 @@ namespace CRM.Master.ViewModel {
             }
         }
         private void EditPersonTravelDoc(object pRecord) {
-            GetPersonTravelDoc_MasterResult result = pRecord as GetPersonTravelDoc_MasterResult;
+            GetPersonTravelDocLstResult result = pRecord as GetPersonTravelDocLstResult;
 
             ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.PERSONTRAVELDOCDTL };
 
@@ -155,10 +157,10 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        private void OnDeleteData(GetPersonTravelDoc_MasterResult pRecord) {
+        private void OnDeleteData(GetPersonTravelDocLstResult pRecord) {
             IsBusy = true;
             try {
-                GetPersonTravelDoc_MasterResult result = pRecord;
+                GetPersonTravelDocLstResult result = pRecord;
                 List<SetPersonTravelDocResult> list = new List<SetPersonTravelDocResult>();
                 list.Add(
                     new SetPersonTravelDocResult {
@@ -183,7 +185,7 @@ namespace CRM.Master.ViewModel {
 
         #region ProcessAction
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as GetPersonTravelDoc_MasterResult);
+            OnDeleteData(pParam.bData as GetPersonTravelDocLstResult);
         }
         #endregion
 
@@ -227,8 +229,8 @@ namespace CRM.Master.ViewModel {
         }
 
         #region Data Binding
-        private ObservableCollection<GetPersonTravelDoc_MasterResult> __PersonTravelDocData;
-        public ObservableCollection<GetPersonTravelDoc_MasterResult> PersonTravelDocData {
+        private ObservableCollection<GetPersonTravelDocLstResult> __PersonTravelDocData;
+        public ObservableCollection<GetPersonTravelDocLstResult> PersonTravelDocData {
             get { return __PersonTravelDocData; }
             set { Set(() => PersonTravelDocData, ref __PersonTravelDocData, value); }
         }
@@ -253,20 +255,20 @@ namespace CRM.Master.ViewModel {
             IsBusy = true;
             try {
 
-                GetPersonTravelDocRt _rt = new GetPersonTravelDocRt() {
-                    pCName = string.IsNullOrEmpty(__key1) || __key1 == "0" ? "" : __key1,
+                var _rt = new GetPersonTravelDocLstRt() {
+                    pPersonRID = __key1.TryParse<long>(0),
                     pIDType = string.IsNullOrEmpty(__key2) || __key2 == "0" ? "" : __key2,
                     pIDNo = string.IsNullOrEmpty(__txt1) ? "" : __txt1,
                     pStatus = string.IsNullOrWhiteSpace(__statusKey3) ? ' ' : __statusKey3.ToCharArray()[0],
-                    pwLangCd = LoginInfo.wUsrSysLang,
+                    bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = _UcPagerVM.PageNum,
                     bPageSize = _UcPagerVM.PageSize,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetPersonTravelDocRp _u = await _repository.GetPersonTravelDocAsync(_rt);
+                var _u = await Task.Run(() => _repository.GetPersonTravelDocLst(_rt));
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetPersonTravelDoc_MasterResult[] _lst = _u.wLst;
+                    if (_u.wLst?.Length > 0) {
+                        GetPersonTravelDocLstResult[] _lst = _u.wLst;
                         string _sort = _UcPagerVM.SortParam ?? "";
                         if (!string.IsNullOrEmpty(_sort)) {
                             if (_sort.IndexOf("|wCName_DESC|") == 0) {//wCName
@@ -303,7 +305,7 @@ namespace CRM.Master.ViewModel {
                                 _lst = _lst.OrderBy(s => s.wUpdByCName).ToArray();
                             }
                         }
-                        PersonTravelDocData = new ObservableCollection<GetPersonTravelDoc_MasterResult>(_lst);
+                        PersonTravelDocData = new ObservableCollection<GetPersonTravelDocLstResult>(_lst);
                         _UcPagerVM.RecordCount = PersonTravelDocData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                         if (__spvm != null) {
                             __spvm.ShowShortSearchPanel();
@@ -357,7 +359,7 @@ namespace CRM.Master.ViewModel {
 
             GetPersonRp personLst = _repository.GetPerson(temp);
             personTravePersons.Add(new Option { Title = string.Empty, Key = " " });
-            if (personLst.msg.Equals("OK") && personLst.wRecordCount > 0) {
+            if (personLst.msg.Equals("OK") && personLst.wLst?.Length > 0) {
                 foreach (GetPerson_MasterResult result in personLst.wLst)
                     personTravePersons.Add(new Option { Title = result.wCName, Key = result.RowID.ToString() });
             }

@@ -1,21 +1,13 @@
-﻿using System;
+﻿using RollsMary.Share.Models;
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Master {
     [DataContract]
-    public class GetPersonPreferenceRt : BaseListRt
-    {
+    public class GetPersonPreferenceRt : BaseRt {
         [DataMember]
-        public string @pwStatus { get; set; }
+        public long pPersonId { get; set; }
 
         [DataMember]
-        public string @pwPerferenceSubType { get; set; }
-
-        [DataMember]
-        public string @pwPerferenceType { get; set; }
-
-        [DataMember]
-        public Int64 @pwPersonId { get; set; }
+        public string pLangCd { get; set; }
     }
-
 }

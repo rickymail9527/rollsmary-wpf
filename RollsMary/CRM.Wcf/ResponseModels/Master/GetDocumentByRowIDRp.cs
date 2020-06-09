@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Master {
-
     [DataContract]
-    public class GetDocumentByRowIDRp : BaseListRp {
-
+    public class GetDocumentByRowIDRp : BaseRp {
         [DataMember]
         public List<GetDocumentByRowID_MasterResult> wLst { get; set; }
     }

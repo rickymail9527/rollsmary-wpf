@@ -15,6 +15,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -47,7 +48,7 @@ namespace CRM.Master.ViewModel {
         private List<MultipleSelection<long>> __counterRidXMLKeys;
         private List<MultipleSelection<string>> __statusXMLKeys;
         private long? __shiftRidKey = 0;
-        private ObservableCollection<GetShiftHandoverResult> __shiftHandoverResultData;
+        private ObservableCollection<GetShiftHandoverLstResult> __shiftHandoverResultData;
         private ObservableCollection<Option> __statusLst;
         private SearchPanelViewModel __spvm;
         private string __departmentKey = string.Empty;
@@ -113,7 +114,7 @@ namespace CRM.Master.ViewModel {
                 return __removeShiftHandover;
             }
         }
-        public ObservableCollection<GetShiftHandoverResult> ShiftHandoverResultData {
+        public ObservableCollection<GetShiftHandoverLstResult> ShiftHandoverResultData {
             get { return __shiftHandoverResultData; }
             set { Set(() => ShiftHandoverResultData, ref __shiftHandoverResultData, value); }
         }
@@ -184,7 +185,7 @@ namespace CRM.Master.ViewModel {
             CustomQueryData.VisibleColumn = new Option();
             CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList5VMItemPropertyChanged;
             CustomQueryData.VisibleColumn.PropertyChanged += OnUcList5VMItemPropertyChanged;
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetShiftHandoverResult));
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetShiftHandoverLstResult));
 
             //Avoid repeating property change after StartLoadingCustomQueryView
             __spvm.PropertyChanged -= SPVM_PropertyChanged;
@@ -221,30 +222,29 @@ namespace CRM.Master.ViewModel {
         private async void LoadShiftHandoverData() {
             IsBusy = true;
             try {
-                GetShiftHandoverRt _rt = new GetShiftHandoverRt() {
+                var _rt = new GetShiftHandoverLstRt() {
                     pFromShiftDt = __fromShiftDtKey,
                     pToShiftDt = __toShiftDtKey,
                     pDepartment = __departmentKey,
                     pShiftRid = __shiftRidKey,
                     pCounterRidXML = __counterRidXMLKeys.ToArray(),
                     pStatusXML = __statusXMLKeys.ToArray(),
-                    pSort = SortedCustomQueryColumn,
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
                     bLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetShiftHandoverRp _u = await __repository.GetShiftHandoverAsync(_rt);
+                var _u = await Task.Run(() => __repository.GetShiftHandoverLst(_rt));
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetShiftHandoverResult[] _lst = _u.wLst;
+                    if (_u.wLst?.Length > 0) {
+                        GetShiftHandoverLstResult[] _lst = _u.wLst;
                         string _sort = __UcPagerVM.SortParam ?? "";
                         if (!string.IsNullOrEmpty(_sort)) {
                             if (_sort.IndexOf("|wUpdDtFrom_DESC|") == 0) {//wRouteFrom
                                 _lst = _lst.OrderByDescending(s => s.wUpdDt).ToArray();
                             }
                         }
-                        ShiftHandoverResultData = new ObservableCollection<GetShiftHandoverResult>(_lst);
+                        ShiftHandoverResultData = new ObservableCollection<GetShiftHandoverLstResult>(_lst);
                         __UcPagerVM.RecordCount = ShiftHandoverResultData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                         if (__spvm != null) {
                             __spvm.ShowShortSearchPanel();
@@ -297,10 +297,10 @@ namespace CRM.Master.ViewModel {
                 DataList<Option> _shiftLst = new DataList<Option>();
                 _shiftLst.Add(new Option { Title = string.Empty, Key = "0" });
                 if (!string.IsNullOrEmpty(__departmentKey)) {
-                    GetShiftPeriodByDepartmentRp _u = __repository.GetShiftPeriodByDepartment(new GetShiftPeriodByDepartmentRt { pwDepartment = __departmentKey, bIp = LoginInfo.wCurrentIp });
+                    var _u = __repository.GetShiftByDepartment(new GetShiftByDepartmentRt { pDepartment = __departmentKey, bIp = LoginInfo.wCurrentIp });
 
-                    if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                        foreach (GetShiftPeriodByDepartmentResult _result in _u.wLst)
+                    if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
+                        foreach (var _result in _u.wLst)
                             _shiftLst.Add(new Option { Title = _result.wName, Key = _result.RowID.ToString() });
                     }
                 }
@@ -360,7 +360,7 @@ namespace CRM.Master.ViewModel {
         /// <param name="e"></param>
         private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
-                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetShiftHandoverResult), "", 0, (sender as Option).Key);
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetShiftHandoverLstResult), "", 0, (sender as Option).Key);
                 if ((sender as Option).Key != "")
                     AddPropertyChangedForColumnCheckBox();
 
@@ -432,7 +432,7 @@ namespace CRM.Master.ViewModel {
 
         #region EditShiftHandover
         private void EditShiftHandover(object pRecord) {
-            GetShiftHandoverResult _result = pRecord as GetShiftHandoverResult;
+            GetShiftHandoverLstResult _result = pRecord as GetShiftHandoverLstResult;
             ModelBase _param = new ModelBase() { bRowID = _result.RowID, bData = _result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.SHIFTHANDOVERDTL };
             CreatePopup(typeof(ShiftHandoverDtlView), "", _param, true, ActionType.UPDATE);
             LoadShiftHandoverData();
@@ -447,13 +447,13 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        private void OnDeleteData(GetShiftHandoverResult pRecord) {
+        private void OnDeleteData(GetShiftHandoverLstResult result) {
             IsBusy = true;
             try {
-                GetShiftHandoverResult result = pRecord;
-                List<SetShiftHandoverDetailsResult> list = new List<SetShiftHandoverDetailsResult>();
-                list.Add(
-                    new SetShiftHandoverDetailsResult {
+                var rt = new SetShiftHandoverRt();
+                rt.bIp = LoginInfo.wCurrentIp;
+                rt.pLst = new[] {
+                    new SetShiftHandoverResult {
                         RowID = result.RowID,
                         wCounterRid = result.wCounterRid,
                         wShiftRid = result.wShiftRid,
@@ -465,13 +465,11 @@ namespace CRM.Master.ViewModel {
                         wCrtDt = result.wCrtDt,
                         wUpdDt = DateTime.Now,
                         wUpdBy = base.UpdateUserRid ?? 0
-                    });
-                SetShiftHandoverDetailsRt rt = new SetShiftHandoverDetailsRt();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
+                    }
+                };
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.SetShiftHandoverDetails(rt, ActionType.DELETE);
+                __repository.SetShiftHandover(rt, ActionType.DELETE);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Show Delete", ex.Message));
             } finally {
@@ -484,7 +482,7 @@ namespace CRM.Master.ViewModel {
 
         #region ProcessAction
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as GetShiftHandoverResult);
+            OnDeleteData(pParam.bData as GetShiftHandoverLstResult);
         }
         #endregion
 
@@ -495,7 +493,7 @@ namespace CRM.Master.ViewModel {
                 __spvm.Reset();
             }
             #region Custom Query
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetShiftHandoverResult));
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetShiftHandoverLstResult));
 
             SortedCustomQueryColumn = CustomQueryData.SortedColumn;
             SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;

@@ -229,7 +229,7 @@ namespace CRM.Master.ViewModel {
                 ObservableCollection<Option> preferenceTypeLst = new ObservableCollection<Option>();
                 GetPreferenceTypeRp getPreferenceTypeRp = _repository.GetPreferenceType(new GetPreferenceTypeRt { bLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", bIp = LoginInfo.wCurrentIp });
                 preferenceTypeLst.Add(new Option { Title = string.Empty, Key = "" });
-                if (getPreferenceTypeRp.msg.Equals("OK") && getPreferenceTypeRp.wRecordCount > 0) {
+                if (getPreferenceTypeRp.msg.Equals("OK") && getPreferenceTypeRp.wLst?.Length > 0) {
                     foreach (GetPreferenceTypeResult result in getPreferenceTypeRp.wLst)
                         preferenceTypeLst.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
                 }
@@ -250,9 +250,9 @@ namespace CRM.Master.ViewModel {
                 //Load Preference types
                 if (!string.IsNullOrEmpty(preferenceTypeId)) {
                     ObservableCollection<Option> preferenceSubTypeLst = new ObservableCollection<Option>();
-                    GetPreferenceSubtypeRp getPreferenceSubtypeRp = _repository.GetPreferenceSubtype(new GetPreferenceSubtypeRt { pwPreferenceTypeId = Convert.ToInt64(preferenceTypeId), bLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", bIp = LoginInfo.wCurrentIp });
+                    var getPreferenceSubtypeRp = _repository.GetPreferenceSubtype(new GetPreferenceSubTypeRt { pwPreferenceTypeId = Convert.ToInt64(preferenceTypeId), bLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", bIp = LoginInfo.wCurrentIp });
                     preferenceSubTypeLst.Add(new Option { Title = string.Empty, Key = "" });
-                    if (getPreferenceSubtypeRp.msg.Equals("OK") && getPreferenceSubtypeRp.wRecordCount > 0) {
+                    if (getPreferenceSubtypeRp.msg.Equals("OK") && getPreferenceSubtypeRp.wLst?.Length > 0) {
                         foreach (GetPreferenceSubtypeResult result in getPreferenceSubtypeRp.wLst)
                             preferenceSubTypeLst.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
                     }

@@ -3,11 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Master {
-
     [DataContract]
-    public class SetRouteRp : BaseListRp
-    {
-
+    public class SetRouteRp : BaseRp {
         [DataMember]
         public List<SetRouteResult> wLst { get; set; }
     }

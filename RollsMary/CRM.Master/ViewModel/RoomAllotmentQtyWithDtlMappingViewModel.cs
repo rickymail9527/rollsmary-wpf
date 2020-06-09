@@ -13,14 +13,16 @@ using System.Threading.Tasks;
 
 namespace CRM.Master.ViewModel {
     public class RoomAllotmentQtyWithDtlMappingViewModel : ViewModelBase {
+        #region CLEANUP
         public override void Cleanup() {
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<RoomAllotmentQtyWithDtlMappingViewModel>(TypeKey);
             /**************************************************************/
         }
+        #endregion
 
-        #region PRIVATE FIELDS
+        #region FIELDS
         private IMasterRepository __repository;
         #endregion
 
@@ -58,6 +60,7 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.SearchCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
+            Set_CommandEnable(CommandLst.ResetCommand, false);
 
             this.OnLoaded();
         }
@@ -74,11 +77,6 @@ namespace CRM.Master.ViewModel {
             base.Preload();
         }
 
-        public override void Run_ResetCommand() {
-            RoomAllotmentQtyResult = new GetAllotmentHotelDtlResult();
-            base.Run_ResetCommand();
-        }
-
         public override bool Before_SaveCommand() {
             if (RoomAllotmentQtyResult.wAllotmentGroupRid == 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantityDtl, " " + Lang.txtRoomAllotmentName)));
@@ -93,8 +91,9 @@ namespace CRM.Master.ViewModel {
             try {
                 RoomAllotmentQtyResult.wRoomAllotmentName = RoomAllotNameLst.FirstOrDefault(item => item.Key == RoomAllotmentQtyResult.wAllotmentGroupRid.ToString()).Title;
                 RoomAllotmentQtyResult.wCrtDt = DateTime.Now;
-                RoomAllotmentQtyResult.wUpdBy = base.UpdateUserRid ?? 0;
                 RoomAllotmentQtyResult.wCrtBy = base.UpdateUserRid ?? 0;
+                RoomAllotmentQtyResult.wUpdDt = DateTime.Now;
+                RoomAllotmentQtyResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ParamIn.bData = RoomAllotmentQtyResult;
                 ParamOut = ParamIn;
                 Run_CloseCommand(true);
@@ -111,7 +110,9 @@ namespace CRM.Master.ViewModel {
             if (!IsDirty) {
                 IsDirty = CompareRoomAllotmentQty();
             }
+
             bool result = base.Before_CloseCommand();
+
             if (!result) {
                 Run_Base_Command(CommandLst.SaveCommand);
             }
@@ -120,18 +121,17 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         private async void LoadRoomAllotmentNameLst() {
-            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
-
-            var _rt = new GetRoomAllotmentRt() {
+            var _rt = new GetRoomAllotmentLstRt() {
                 pStatus = "A",
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Run(() => __repository.GetRoomAllotment(_rt));
+            var _rp = await Task.Run(() => __repository.GetRoomAllotmentLst(_rt));
 
             var _oldLst = ParamIn.bData as ObservableCollection<GetAllotmentHotelDtlResult>;
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
             _lst.AddRange(_rp?.wLst?.Where(item => _oldLst == null || _oldLst.Count(x => x.wAllotmentGroupRid == item.RowID) == 0).Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
             RoomAllotNameLst = _lst;

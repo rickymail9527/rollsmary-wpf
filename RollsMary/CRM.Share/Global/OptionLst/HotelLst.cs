@@ -9,57 +9,42 @@ using System.Runtime.CompilerServices;
 
 namespace CRM.Share.Global.OptionLst {
     public static class HotelLst {
-        private static GetHotel_ShareResult[] __hotelLst;
-        private static GetHotel_ShareRp __hotelRp;
+        private static GetHotel_ShareRp __rp;
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static void Clear() {
-            __hotelLst = null;
-            __hotelRp = null;
+        public static void Cleanup() {
+            __rp = null;
+        }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static GetHotel_ShareRp Get(bool includeTerminate) {
+            if (__rp == null) {
+                var _rt = new GetHotel_ShareRt() {
+                    pStatus = ' ',
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _rp = new ShareRepository().GetHotel(_rt);
+
+                __rp = _rp?.msg == "OK" && _rp.wLst?.Length > 0 ? _rp : null;
+            }
+
+            return new GetHotel_ShareRp { msg = __rp?.msg, wLst = __rp?.wLst?.Where(item => includeTerminate || item.wStatus == 'A').ToArray() };
         }
 
         // 線程同步，防止同時多次Call WCF
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetHotelLst(string wRegionCode = "ALL") {
-            if (__hotelLst?.Any() != true) {
-                var _rp = Get('A');
-                if (_rp?.msg == "OK" && _rp.wLst.Length > 0) {
-                    __hotelLst = _rp.wLst;
-                } else {
-                    __hotelLst = null;
-                }
-            }
+        public static ObservableCollection<Option> GetHotelLst(bool includeTerminate, string regionCd) {
+            var _rp = Get(true);
 
-            var _hotelList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetHotel_ShareResult[] _lst = null;
+            var _lst = _rp?.msg == "OK" ? _rp.wLst : null;
 
-            if (__hotelLst?.Any() == true) {
-                if (wRegionCode != "ALL") {
-                    _lst = __hotelLst.Where(item => item.wRegion == wRegionCode)?.ToArray();
-                } else {
-                    _lst = __hotelLst;
-                }
-                _hotelList.AddRange(__hotelLst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode, wDescr = result.wRegion }));
-            }
-            return _hotelList;
-        }
+            _lst = _lst?.Where(item => includeTerminate || item.wStatus == 'A').Where(item => regionCd == "ALL" || item.wRegion == regionCd).ToArray();
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static GetHotel_ShareRp Get(char pStatus) {
-            if (__hotelRp == null) {
-                try {
-                    var _rt = new GetHotel_ShareRt() {
-                        pStatus = pStatus,
-                        pLangCd = LoginInfo.wUsrSysLang,
-                        bIp = LoginInfo.wCurrentIp
-                    };
+            var _hotelLst = new ObservableCollection<Option> { };
+            _hotelLst.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode, wDescr = result.wRegion }));
 
-                    var _repository = new ShareRepository();
-                    __hotelRp = _repository.GetHotel(_rt);
-                } catch { }
-            }
-
-            return __hotelRp;
+            return _hotelLst;
         }
     }
 }

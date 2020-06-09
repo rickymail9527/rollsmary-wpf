@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
     [DataContract]
-    public class GetDeptFollowUser_ShareRp : BaseListRp {
+    public class GetDeptFollowUser_ShareRp : BaseRp {
         [DataMember]
         public List<GetDeptFollowUserResult> wLst { get; set; }
     }

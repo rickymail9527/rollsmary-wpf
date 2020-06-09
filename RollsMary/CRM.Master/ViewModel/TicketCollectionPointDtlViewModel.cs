@@ -1,375 +1,293 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
-using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Master.ViewModel {
-    /// <summary>
-    /// CRM > 基本管理 > 證件簽發地管理
-    /// </summary>
     public class TicketCollectionPointDtlViewModel : ViewModelBase {
-
-        //Cleanup Action
+        #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
             if (__ucUpdatedbyVM != null) {
                 __ucUpdatedbyVM.Cleanup();
             }
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<TicketCollectionPointDtlViewModel>(TypeKey);
             /**************************************************************/
         }
+        #endregion
 
-        #region private properties
+        #region FIELD
         private IMasterRepository __repository;
-        private GetTicketCollectionPoint_MasterResult _oldTicketCollectionPointResult;
-        #endregion private properties
+        #endregion
+
+        #region PROPERTY
+        private UcUpdatedbyViewModel __ucUpdatedbyVM;
+        public UcUpdatedbyViewModel UcUpdatedbyVM {
+            get { return __ucUpdatedbyVM ?? (__ucUpdatedbyVM = new UcUpdatedbyViewModel { IsShow = false }); }
+        }
+
+        private GetTicketCollectionPointLstResult __oldTicketCollectionPointResult = new GetTicketCollectionPointLstResult { wStatus = 'A', wSeqNo = 1 };
+        private GetTicketCollectionPointLstResult __ticketCollectionPointResult;
+        public GetTicketCollectionPointLstResult TicketCollectionPointResult {
+            get { return __ticketCollectionPointResult ?? (__ticketCollectionPointResult = new GetTicketCollectionPointLstResult { wStatus = 'A', wSeqNo = 1 }); }
+            set { Set(() => TicketCollectionPointResult, ref __ticketCollectionPointResult, value); }
+        }
 
         private ObservableCollection<Option> __statusLst;
         public ObservableCollection<Option> StatusLst {
-            get { return this.__statusLst; }
-            set {
-                Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
+            get { return __statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
         }
+
         private bool __hasShowTic;
         public bool HasShowTic {
-            get { return this.__hasShowTic; }
-            set {
-                this.__hasShowTic = value;
-                RaisePropertyChanged("HasShowTic");
-            }
+            get { return __hasShowTic; }
+            set { Set(() => HasShowTic, ref __hasShowTic, value); }
         }
 
         private bool __hasVisa;
         public bool HasVisa {
-            get { return this.__hasVisa; }
-            set {
-                this.__hasVisa = value;
-                RaisePropertyChanged("HasVisa");
-            }
+            get { return __hasVisa; }
+            set { Set(() => HasVisa, ref __hasVisa, value); }
         }
-
-        private UcUpdatedbyViewModel __ucUpdatedbyVM;
-        public UcUpdatedbyViewModel UcUpdatedbyVM {
-            get {
-                //Load when using control
-                if (__ucUpdatedbyVM == null) {
-                    __ucUpdatedbyVM = new UcUpdatedbyViewModel();
-                }
-                return __ucUpdatedbyVM;
-            }
-        }
-
 
         private bool __hasFerryTic;
         public bool HasFerryTic {
-            get { return this.__hasFerryTic; }
-            set {
-                this.__hasFerryTic = value;
-                RaisePropertyChanged("HasFerryTic");
-            }
+            get { return __hasFerryTic; }
+            set { Set(() => HasFerryTic, ref __hasFerryTic, value); }
         }
 
         private bool __hasAirTic;
         public bool HasAirTic {
-            get { return this.__hasAirTic; }
-            set {
-                this.__hasAirTic = value;
-                RaisePropertyChanged("HasAirTic");
-            }
+            get { return __hasAirTic; }
+            set { Set(() => HasAirTic, ref __hasAirTic, value); }
         }
 
-        private Int32? __sequenceNo;
-        public Int32? SequenceNo {
-            get { return __sequenceNo; }
-            set {
-                Set(() => SequenceNo, ref __sequenceNo, value);
-                RaisePropertyChanged("SequenceNo");
-            }
-        }
         private bool __hasCheckInService;
         public bool HasCheckInService {
-            get { return this.__hasCheckInService; }
-            set {
-                this.__hasCheckInService = value;
-                RaisePropertyChanged("HasCheckInService");
-            }
+            get { return __hasCheckInService; }
+            set { Set(() => HasCheckInService, ref __hasCheckInService, value); }
         }
 
-        private GetTicketCollectionPoint_MasterResult __TicketCollectionPointResultData;
-        public GetTicketCollectionPoint_MasterResult TicketCollectionPointResultData {
-            get { return __TicketCollectionPointResultData; }
-            set {
-                Set(() => TicketCollectionPointResultData, ref __TicketCollectionPointResultData, value);
-                RaisePropertyChanged("TicketCollectionPointResultData");
-            }
+        private int? __sequenceNo = 1;
+        public int? SequenceNo {
+            get { return __sequenceNo; }
+            set { Set(() => SequenceNo, ref __sequenceNo, value); }
         }
 
-        private bool __isActive;
+        private bool __isActive = true;
         public bool IsActive {
             get { return __isActive; }
-            set {
-                Set(() => IsActive, ref __isActive, value);
-                RaisePropertyChanged("IsActive");
-            }
+            set { Set(() => IsActive, ref __isActive, value); }
         }
+        #endregion
 
+        #region CONSTRUCTOR
         public TicketCollectionPointDtlViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
         }
+        #endregion
 
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.CRMTICKETCOLLECTIONPOINTDTL;
             ModuleTitle = "CRMTICKETCOLLECTIONPOINTDTL";
             TitleName = Lang.typeCRMTICKETCOLLECTIONPOINTDTL_Core;
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
+            Set_CommandEnable(CommandLst.ResetCommand, false);
 
-            _oldTicketCollectionPointResult = new GetTicketCollectionPoint_MasterResult();
-            TicketCollectionPointResultData = new GetTicketCollectionPoint_MasterResult();
-            TicketCollectionPointResultData.wStatus = (char)Status.Active;
-            _oldTicketCollectionPointResult.wStatus = TicketCollectionPointResultData.wStatus;
-            IsActive = true;
-            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                GetTicketCollectionPoint_MasterResult _ticketCollectionPointResult = ParamIn.bData as GetTicketCollectionPoint_MasterResult;
-                _oldTicketCollectionPointResult = ParamIn.bData as GetTicketCollectionPoint_MasterResult;
-                if (_ticketCollectionPointResult != null) {
-                    if (_ticketCollectionPointResult.wStatus.Equals((char)Status.Terminate)) {
-                        IsActive = false;
-                        Set_CommandEnable(CommandLst.ResetCommand, false);
-                    }
-                    TicketCollectionPointResultData.RowID = _ticketCollectionPointResult.RowID;
-                    TicketCollectionPointResultData.wCode = _ticketCollectionPointResult.wCode;
-                    TicketCollectionPointResultData.wName = _ticketCollectionPointResult.wName;
-                    HasFerryTic = _ticketCollectionPointResult.wHasFerryTic.Equals('Y');
-                    HasAirTic = _ticketCollectionPointResult.wHasAirTic.Equals('Y');
-                    HasCheckInService = _ticketCollectionPointResult.wHasCheckInService.Equals('Y');
-                    HasShowTic = _ticketCollectionPointResult.wHasShowTic.Equals('Y');
-                    HasVisa = _ticketCollectionPointResult.wHasVisa.Equals('Y');
-                    TicketCollectionPointResultData.wStatus = _ticketCollectionPointResult.wStatus;
-                    TicketCollectionPointResultData.wAddress = _ticketCollectionPointResult.wAddress;
-                    //TicketCollectionPointResultData.wSeqNo = _ticketCollectionPointResult.wSeqNo;
-                    SequenceNo = _ticketCollectionPointResult.wSeqNo;
-                    UcUpdatedbyVM.wUpdByCName = _ticketCollectionPointResult.wUpdByCName;
-                    UcUpdatedbyVM.wUpdDt = _ticketCollectionPointResult.wUpdDt;
-                    UcUpdatedbyVM.wCreateDate = _ticketCollectionPointResult.wCrtDt;
-                    UcUpdatedbyVM.wCreatedByCName = _ticketCollectionPointResult.wCreatedByCName;
+            this.OnLoaded();
+        }
+
+        private void OnLoaded() {
+            this.LoadDropDownData();
+
+            if (ParamIn.bActionType == ActionType.INSERT) {
+                var _lst = ParamIn.bData as ObservableCollection<GetTicketCollectionPointLstResult>;
+                SequenceNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
+                TicketCollectionPointResult.wSeqNo = SequenceNo.Value;
+                __oldTicketCollectionPointResult.wSeqNo = SequenceNo.Value;
+
+                __oldTicketCollectionPointResult.wHasAirTic = 'N';
+                __oldTicketCollectionPointResult.wHasCheckInService = 'N';
+                __oldTicketCollectionPointResult.wHasFerryTic = 'N';
+                __oldTicketCollectionPointResult.wHasShowTic = 'N';
+                __oldTicketCollectionPointResult.wHasVisa = 'N';
+
+            } else if (ParamIn.bActionType == ActionType.UPDATE) {
+                __oldTicketCollectionPointResult = ParamIn.bData as GetTicketCollectionPointLstResult;
+
+                if (__oldTicketCollectionPointResult != null) {
+                    TicketCollectionPointResult.RowID = __oldTicketCollectionPointResult.RowID;
+                    TicketCollectionPointResult.wCode = __oldTicketCollectionPointResult.wCode;
+                    TicketCollectionPointResult.wName = __oldTicketCollectionPointResult.wName;
+                    TicketCollectionPointResult.wStatus = __oldTicketCollectionPointResult.wStatus;
+                    TicketCollectionPointResult.wAddress = __oldTicketCollectionPointResult.wAddress;
+                    TicketCollectionPointResult.wSeqNo = __oldTicketCollectionPointResult.wSeqNo;
+
                     UcUpdatedbyVM.IsShow = true;
+                    UcUpdatedbyVM.wCreateDate = __oldTicketCollectionPointResult.wCrtDt;
+                    UcUpdatedbyVM.wCreatedByCName = __oldTicketCollectionPointResult.wCreatedByCName;
+                    UcUpdatedbyVM.wUpdDt = __oldTicketCollectionPointResult.wUpdDt;
+                    UcUpdatedbyVM.wUpdByCName = __oldTicketCollectionPointResult.wUpdByCName;
+
+                    HasFerryTic = __oldTicketCollectionPointResult.wHasFerryTic == 'Y';
+                    HasAirTic = __oldTicketCollectionPointResult.wHasAirTic == 'Y';
+                    HasCheckInService = __oldTicketCollectionPointResult.wHasCheckInService == 'Y';
+                    HasShowTic = __oldTicketCollectionPointResult.wHasShowTic == 'Y';
+                    HasVisa = __oldTicketCollectionPointResult.wHasVisa == 'Y';
+
+                    SequenceNo = __oldTicketCollectionPointResult.wSeqNo;
+
+                    IsActive = __oldTicketCollectionPointResult.wStatus == 'A';
+
+                    if (!this.IsActive) {
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                    }
                 }
-            } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                ObservableCollection<GetTicketCollectionPoint_MasterResult> record = ParamIn.bData as ObservableCollection<GetTicketCollectionPoint_MasterResult>;
-                if (record != null && record.Count > 0) {
-                    TicketCollectionPointResultData.wSeqNo = record.Max(obj => obj.wSeqNo) + 1;// (from obj in record select obj.wSeqNo).fir
-                    SequenceNo = record.Max(obj => obj.wSeqNo) + 1;
-                    _oldTicketCollectionPointResult.wSeqNo = TicketCollectionPointResultData.wSeqNo;
-                } else {
-                    TicketCollectionPointResultData.wSeqNo = 1;
-                    SequenceNo = 1;
-                    _oldTicketCollectionPointResult.wSeqNo = 1;
-                }
-                UcUpdatedbyVM.IsShow = false;
-                _oldTicketCollectionPointResult.wHasAirTic = 'N';
-                _oldTicketCollectionPointResult.wHasCheckInService = 'N';
-                _oldTicketCollectionPointResult.wHasFerryTic = 'N';
-                _oldTicketCollectionPointResult.wHasShowTic = 'N';
-                _oldTicketCollectionPointResult.wHasVisa = 'N';
             }
 
-            LoadData();
-            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
-               (string.Equals(TicketCollectionPointResultData.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
-               string.Equals(TicketCollectionPointResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
             base.Preload();
         }
 
-        #region Command
-
-        #region ResetCommand
-        public override void Run_ResetCommand() {
-            TicketCollectionPointResultData = new GetTicketCollectionPoint_MasterResult();
-            base.Run_ResetCommand();
-        }
-        #endregion
-
-        #region SaveCommand
         public override bool Before_SaveCommand() {
-            if (string.IsNullOrEmpty(TicketCollectionPointResultData.wCode) || TicketCollectionPointResultData.wCode.Trim() == "") {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketCollectionPoint, " " + Lang.wCode)));
+            if (string.IsNullOrWhiteSpace(TicketCollectionPointResult.wCode)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wCode));
                 return false;
-            } else if (string.IsNullOrEmpty(TicketCollectionPointResultData.wName) || TicketCollectionPointResultData.wName.Trim() == "") {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketCollectionPoint, " " + Lang.wName)));
+            } else if (string.IsNullOrWhiteSpace(TicketCollectionPointResult.wName)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wName));
                 return false;
-            } else if (SequenceNo == null || SequenceNo.Equals(0)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketCollectionPoint, " " + Lang.wSeqNo)));
+            } else if (SequenceNo.GetValueOrDefault(0) == 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wSeqNo));
                 return false;
-            } /*else if (string.IsNullOrEmpty(TicketCollectionPointResultData.wSeqNo.ToString())) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketCollectionPoint, " " + Lang.wSeqNo)));
-                return false;
-            }*/ else if (TicketCollectionPointResultData.wStatus == '\0') {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketCollectionPoint, " " + Lang.wStatus)));
+            } else if (!new[] { 'A', 'T' }.Contains(TicketCollectionPointResult.wStatus)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wStatus));
                 return false;
             }
+
             return base.Before_SaveCommand();
         }
 
-        public override void Run_SaveCommand() {
-            try {
-                List<SetTicketCollectionPointResult> list = new List<SetTicketCollectionPointResult>();
-                list.Add(
-                     new SetTicketCollectionPointResult {
-                         RowID = TicketCollectionPointResultData.RowID,
-                         wCode = TicketCollectionPointResultData.wCode,
-                         wName = TicketCollectionPointResultData.wName,
-                         wIsFerryTic = (HasFerryTic) ? 'Y' : 'N',
-                         wIsAirTic = (HasAirTic) ? 'Y' : 'N',
-                         wIsCheckInService = (HasCheckInService) ? 'Y' : 'N',
-                         wIsShowTic = (HasShowTic) ? 'Y' : 'N',
-                         wIsVisa = (HasVisa) ? 'Y' : 'N',
-                         wSeqNo = (int)SequenceNo,
-                         wStatus = TicketCollectionPointResultData.wStatus,
-                         wUpdBy = base.UpdateUserRid ?? 0,
-                         wUpdDt = DateTime.Now,
-                         wAddress = TicketCollectionPointResultData.wAddress
-                     });
+        public override async void Run_SaveCommand() {
+            if (!this.IsBusy) {
+                try {
+                    var pUpdBy = base.UpdateUserRid ?? 0;
+                    // 如果沒有經手人，拋出異常
+                    if (pUpdBy <= 0)
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
 
-                SetTicketCollectionPointRt rt = new SetTicketCollectionPointRt();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
-                rt.bMainCompNo = LoginInfo.wCompMainNo;
-                var _rp = __repository.SetTicketCollectionPoint(rt, ParamIn.bActionType);
+                    this.IsBusy = true;
 
-                if (_rp?.msg == "OK") {
-                    CRM.Share.Global.OptionLst.TicketCollectionPointList.Cleanup();//取票地点有更新，则清空重新Load 取票地点
-                    ShowMessage(DialogType.Information, string.Format("{0} - {1}", ParamIn.bActionType.ToString(), Lang.global_msgSuccess));
-                    Run_CloseCommand();
-                } else {
-                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", ParamIn.bActionType.ToString(), _rp?.msg));
+                    var _rt = new SetTicketCollectionPointRt {
+                        bActionType = ParamIn.bActionType.ToString()[0],
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    _rt.pLst = new[] {
+                        new SetTicketCollectionPointResult {
+                            RowID = TicketCollectionPointResult.RowID,
+                            wCode = TicketCollectionPointResult.wCode,
+                            wName = TicketCollectionPointResult.wName,
+                            wAddress = TicketCollectionPointResult.wAddress,
+                            wIsFerryTic = HasFerryTic ? 'Y' : 'N',
+                            wIsAirTic = HasAirTic ? 'Y' : 'N',
+                            wIsCheckInService = HasCheckInService ? 'Y' : 'N',
+                            wIsShowTic = HasShowTic ? 'Y' : 'N',
+                            wIsVisa = HasVisa ? 'Y' : 'N',
+                            wSeqNo = SequenceNo.Value,
+                            wStatus = TicketCollectionPointResult.wStatus,
+                            wUpdBy = pUpdBy,
+                        }
+                    };
+
+                    var _rp = await Task.Run(() => __repository.SetTicketCollectionPoint(_rt, ParamIn.bActionType));
+                    if (_rp.msg == "OK") {
+                        CRM.Share.Global.OptionLst.TicketCollectionPointLst.Cleanup();//取票地点有更新，则清空重新Load 取票地点
+
+                        ShowMessage(DialogType.Information, string.Format("{0} - {1}", ParamIn.bActionType.ToString(), Lang.global_msgSuccess));
+
+                        Run_CloseCommand();
+                    } else {
+                        ShowMessage(DialogType.Error, string.Format("{0} - {1}", ParamIn.bActionType.ToString(), _rp?.msg));
+                    }
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wTicketCollectionPoint, ParamIn.bActionType.ToString(), e.Message));
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Agency", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
             }
-            base.Run_SaveCommand();
         }
-        #endregion
 
-        #region CloseCommand
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
                 IsDirty = CompareTicketCollectionPointDtl();
             }
+
             bool result = base.Before_CloseCommand();
+
             if (!result) {
                 Run_Base_Command(CommandLst.SaveCommand);
             }
+
             return result;
         }
         #endregion
 
-        #region DeleteCommand
-        public override void Run_DelCommand() {
-            try {
-                GetTicketCollectionPoint_MasterResult result = _oldTicketCollectionPointResult;
-                List<SetTicketCollectionPointResult> list = new List<SetTicketCollectionPointResult>();
-                list.Add(
-                    new SetTicketCollectionPointResult {
-                        RowID = result.RowID,
-                        wStatus = 'A',
-                        wIsFerryTic = 'Y',
-                        wIsAirTic = 'Y',
-                        wIsCheckInService = 'Y',
-                        wIsShowTic = 'Y',
-                        wIsVisa = 'Y',
-                        wUpdBy = base.UpdateUserRid ?? 0,
-                    });
-                SetTicketCollectionPointRt rt = new SetTicketCollectionPointRt();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = 'D';
-                SetTicketCollectionPointRp _rp = __repository.SetTicketCollectionPoint(rt, ActionType.DELETE);
-                if (_rp.msg.Equals("OK")) {
-                    base.Run_DelCommand();
-                    base.Run_CloseCommand();
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Delete", ex.Message));
-            }
+        #region PRIVATE FUNCTION
+        private void LoadDropDownData() {
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(CRMStatusOptionLst.Options.Select(item => new Option { Title = item.Title, Key = item.Key }));
 
+            StatusLst = _lst;
         }
-        #endregion
-        #endregion
 
         private bool CompareTicketCollectionPointDtl() {
-            char wHasAirTic = HasAirTic == true ? 'Y' : 'N';
-            char wHasFerryTic = HasFerryTic == true ? 'Y' : 'N';
-            char wHasShowTic = HasShowTic == true ? 'Y' : 'N';
-            char wHasVisa = HasVisa == true ? 'Y' : 'N';
-            char wHasCheckInService = HasCheckInService == true ? 'Y' : 'N';
+            char wHasAirTic = HasAirTic ? 'Y' : 'N';
+            char wHasFerryTic = HasFerryTic ? 'Y' : 'N';
+            char wHasShowTic = HasShowTic ? 'Y' : 'N';
+            char wHasVisa = HasVisa ? 'Y' : 'N';
+            char wHasCheckInService = HasCheckInService ? 'Y' : 'N';
 
-            if (TicketCollectionPointResultData.wCode != _oldTicketCollectionPointResult.wCode)
+            if (TicketCollectionPointResult.wCode != __oldTicketCollectionPointResult.wCode)
                 return true;
-            if (wHasAirTic != _oldTicketCollectionPointResult.wHasAirTic)
+            if (wHasAirTic != __oldTicketCollectionPointResult.wHasAirTic)
                 return true;
-            if (wHasFerryTic != _oldTicketCollectionPointResult.wHasFerryTic)
+            if (wHasFerryTic != __oldTicketCollectionPointResult.wHasFerryTic)
                 return true;
-            if (wHasShowTic != _oldTicketCollectionPointResult.wHasShowTic)
+            if (wHasShowTic != __oldTicketCollectionPointResult.wHasShowTic)
                 return true;
-            if (wHasVisa != _oldTicketCollectionPointResult.wHasVisa)
+            if (wHasVisa != __oldTicketCollectionPointResult.wHasVisa)
                 return true;
-            if (TicketCollectionPointResultData.wName != _oldTicketCollectionPointResult.wName)
+            if (TicketCollectionPointResult.wName != __oldTicketCollectionPointResult.wName)
                 return true;
-            if (SequenceNo != _oldTicketCollectionPointResult.wSeqNo)
+            if (SequenceNo != __oldTicketCollectionPointResult.wSeqNo)
                 return true;
-            if (TicketCollectionPointResultData.wStatus != _oldTicketCollectionPointResult.wStatus)
+            if (TicketCollectionPointResult.wStatus != __oldTicketCollectionPointResult.wStatus)
                 return true;
-            if (wHasCheckInService != _oldTicketCollectionPointResult.wHasCheckInService)
+            if (wHasCheckInService != __oldTicketCollectionPointResult.wHasCheckInService)
                 return true;
-
 
             return false;
         }
-        char CurrentLineGrp {
-            get { return Convert.ToChar(string.IsNullOrEmpty(LoginInfo.wLineGrp) ? " " : LoginInfo.wLineGrp); }
-        }
-
-        private void LoadData() {
-            IsBusy = true;
-            try {
-
-                ObservableCollection<Option> statusList = new ObservableCollection<Option>();
-                foreach (Option result in CRMStatusOptionLst.Options)
-                    statusList.Add(new Option { Title = result.Title, Key = result.Key.ToString() });
-                StatusLst = statusList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
-
+        #endregion
     }
-
 }

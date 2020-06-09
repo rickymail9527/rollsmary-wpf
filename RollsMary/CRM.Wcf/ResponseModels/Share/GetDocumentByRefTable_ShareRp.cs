@@ -4,8 +4,8 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
     [DataContract]
-    public class GetDocumentByRefTable_ShareRp : BaseListRp {
+    public class GetDocumentByRefTable_ShareRp : BaseRp {
         [DataMember]
-        public List<GetDocumentByRefTable_ShareResult> pLst { get; set; }
+        public List<GetDocumentByRefTable_ShareResult> wLst { get; set; }
     }
 }

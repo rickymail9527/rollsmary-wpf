@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
-
     [DataContract]
-    public class GetAgentAuthList_AgentCode_ShareRp : BaseListRp {
-
+    public class GetAgentAuthList_AgentCode_ShareRp : BaseRp {
         [DataMember]
         public List<GetAgentAuthList_ByAgentCodeInResult> wLst { get; set; }
     }

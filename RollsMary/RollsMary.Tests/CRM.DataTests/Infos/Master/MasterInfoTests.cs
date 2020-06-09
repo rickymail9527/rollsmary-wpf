@@ -51,50 +51,6 @@ namespace CRM.Data.Infos.Master.Tests {
         }
 
         [Test()]
-        public void GetLookupByLangCdTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetLookupByLangCd")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetLookupByLangCd").ToList();
-                DateTime dtStart = DateTime.Now;
-                int iTestCaseSeqNo = 1;
-                string TestResult = "";
-                string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl) {
-                    string _rtnMsg = "";
-                    Stopwatch _sw = Stopwatch.StartNew();
-                    List<GetLookupByLangCdResult> _rtnList = null;
-                    try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetLookupByLangCd(JsonConvert.DeserializeObject<GetCounterRt>(_t.wInputJson), ref _rtnMsg);
-
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetLookupByLangCdResult), __testresultlist);
-
-                        if (_testResultDtlModel.wTestResult == "Fail") {
-                            TestResult = "Fail";
-                            rtnMsg = _testResultDtlModel.wTestResultMessage;
-                        }
-                    } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
-                        TestResult = "Fail";
-                        rtnMsg = _testResultDtlModel.wTestResultMessage;
-                    }
-                    iTestCaseSeqNo++;
-                }
-
-                if (TestResult == "Fail") {
-                    Assert.Fail(rtnMsg);
-                } else {
-                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-                }
-
-            } else {
-                Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
-                Assert.Fail(msg);
-            }
-        }
-
-        [Test()]
         public void GetLookUpTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetLookUp")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetLookUp").ToList();
@@ -216,12 +172,12 @@ namespace CRM.Data.Infos.Master.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    List<GetLookupTypeResult> _rtnList = null;
+                    List<GetLookUpTypeResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetLookupType(ref _rtnMsg);
+                            _rtnList = __info.GetLookUpType(ref _rtnMsg);
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetLookupTypeResult), __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetLookUpTypeResult), __testresultlist);
 
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -331,7 +287,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
                             GetServiceCounterRt _rt = JsonConvert.DeserializeObject<GetServiceCounterRt>(_t.wInputJson);
-                            _rtnList = __info.GetServiceCounter(_rt, _rt.bLangCd, ref _rtnMsg);
+                            _rtnList = __info.GetServiceCounter(_rt, ref _rtnMsg);
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetServiceCounterResult), __testresultlist);
@@ -512,102 +468,6 @@ namespace CRM.Data.Infos.Master.Tests {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetRoute(JsonConvert.DeserializeObject<SetRouteRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
-                                _t.wRtnErrCode = _rtnErrCode;
-                                _t.wRtnMsg = _rtnMsg;
-                            }
-                        }
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
-                        //__testresultlist.Add(_testResultDtlModel);
-                        if (_testResultDtlModel.wTestResult == "Fail") {
-                            TestResult = "Fail";
-                            rtnMsg = _testResultDtlModel.wTestResultMessage;
-                        }
-                    } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
-
-                        if (_testResultDtlModel.wTestResult == "Fail") {
-                            TestResult = "Fail";
-                            rtnMsg = _testResultDtlModel.wTestResultMessage;
-                        }
-                    }
-                    iTestCaseSeqNo++;
-                }
-                if (TestResult == "Fail") {
-                    Assert.Fail(rtnMsg);
-                } else {
-                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-                }
-            } else {
-                Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
-                Assert.Fail(msg);
-            }
-        }
-
-        [Test()]
-        public void GetDepartmentTeamTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetDepartmentTeam")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetDepartmentTeam").ToList();
-                DateTime dtStart = DateTime.Now;
-                int iTestCaseSeqNo = 1;
-                string TestResult = "";
-                string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl) {
-                    string _rtnMsg = "";
-                    Stopwatch _sw = Stopwatch.StartNew();
-                    List<GetDepartmentTeamResult> _rtnList = null;
-                    try {
-                        if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetDepartmentTeam(JsonConvert.DeserializeObject<GetDepartmentTeamRt>(_t.wInputJson), ref _rtnMsg);
-
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetDepartmentTeamResult), __testresultlist);
-
-                        if (_testResultDtlModel.wTestResult == "Fail") {
-                            TestResult = "Fail";
-                            rtnMsg = _testResultDtlModel.wTestResultMessage;
-                        }
-                    } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
-                        TestResult = "Fail";
-                        rtnMsg = _testResultDtlModel.wTestResultMessage;
-                    }
-                    iTestCaseSeqNo++;
-                }
-
-                if (TestResult == "Fail") {
-                    Assert.Fail(rtnMsg);
-                } else {
-                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-                }
-
-            } else {
-                Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
-                Assert.Fail(msg);
-            }
-        }
-
-        [Test()]
-        public void SetDepartmentTeamTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "SetDepartmentTeam")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetDepartmentTeam").ToList();
-                DateTime dtStart = DateTime.Now;
-                int iTestCaseSeqNo = 1;
-                string TestResult = "";
-                string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl) {
-                    string _rtnMsg = "";
-                    int? _rtnErrCode = null;
-                    Stopwatch _sw = Stopwatch.StartNew();
-                    List<SetDepartmentTeamResult> _rtnList = null;
-                    int? _errCode = -1;
-
-                    try {
-                        if (Func.IsSetUnitTestCase(_t.wType)) {
-                            using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetDepartmentTeam(JsonConvert.DeserializeObject<SetDepartmentTeamRt>(_t.wInputJson), ActionType.INSERT, ref _errCode, ref _rtnMsg);
                                 _t.wRtnErrCode = _rtnErrCode;
                                 _t.wRtnMsg = _rtnMsg;
                             }
@@ -969,7 +829,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     int? _errCode = -1;
 
                     ActionType actiontype;
-                    switch (JsonConvert.DeserializeObject<SetExpenseSubtypeRt>(_t.wInputJson).bActionType) {
+                    switch (JsonConvert.DeserializeObject<SetExpenseSubTypeRt>(_t.wInputJson).bActionType) {
                         case 'I':
                             actiontype = ActionType.INSERT;
                             break;
@@ -986,7 +846,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetExpenseSubtype(JsonConvert.DeserializeObject<SetExpenseSubtypeRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                                _rtnList = __info.SetExpenseSubType(JsonConvert.DeserializeObject<SetExpenseSubTypeRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                                 _t.wRtnErrCode = _rtnErrCode;
                                 _t.wRtnMsg = _rtnMsg;
                             }
@@ -1392,7 +1252,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     long? showId = 0;
 
                     ActionType actiontype;
-                    switch (JsonConvert.DeserializeObject<SetShowDetailsRt>(_t.wInputJson).bActionType) {
+                    switch (JsonConvert.DeserializeObject<SetShowRt>(_t.wInputJson).bActionType) {
                         case 'I':
                             actiontype = ActionType.INSERT;
                             break;
@@ -1409,7 +1269,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetShowDetails(JsonConvert.DeserializeObject<SetShowDetailsRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg, ref showId);
+                                _rtnList = __info.SetShow(JsonConvert.DeserializeObject<SetShowRt>(_t.wInputJson), actiontype, ref showId, ref _errCode, ref _rtnMsg);
                                 _t.wRtnErrCode = _rtnErrCode;
                                 _t.wRtnMsg = _rtnMsg;
                             }
@@ -1524,7 +1384,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     List<GetSpaDetailResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetSpaDetail(JsonConvert.DeserializeObject<GetSpaDetailRt>(_t.wInputJson), ref _rtnMsg);
+                            _rtnList = __info.GetSpa(JsonConvert.DeserializeObject<GetSpaRt>(_t.wInputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetSpaDetailResult), __testresultlist);
 
@@ -1570,7 +1430,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     int? _errCode = -1;
 
                     ActionType actiontype;
-                    switch (JsonConvert.DeserializeObject<SetSpaDetailRt>(_t.wInputJson).bActionType) {
+                    switch (JsonConvert.DeserializeObject<SetSpaRt>(_t.wInputJson).bActionType) {
                         case 'I':
                             actiontype = ActionType.INSERT;
                             break;
@@ -1587,7 +1447,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetSpaDetail(JsonConvert.DeserializeObject<SetSpaDetailRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                                _rtnList = __info.SetSpa(JsonConvert.DeserializeObject<SetSpaRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                                 _t.wRtnErrCode = _rtnErrCode;
                                 _t.wRtnMsg = _rtnMsg;
                             }
@@ -1635,7 +1495,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     List<GetShiftDetails_MasterResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetShiftDetails(JsonConvert.DeserializeObject<GetShiftDetailsRt>(_t.wInputJson), ref _rtnMsg);
+                            _rtnList = __info.GetShift(JsonConvert.DeserializeObject<GetShiftRt>(_t.wInputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetShiftDetails_MasterResult), __testresultlist);
 
@@ -1681,7 +1541,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     int? _errCode = -1;
 
                     ActionType actiontype;
-                    switch (JsonConvert.DeserializeObject<SetShiftDetailsRt>(_t.wInputJson).bActionType) {
+                    switch (JsonConvert.DeserializeObject<SetShiftRt>(_t.wInputJson).bActionType) {
                         case 'I':
                             actiontype = ActionType.INSERT;
                             break;
@@ -1698,7 +1558,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetShiftDetails(JsonConvert.DeserializeObject<SetShiftDetailsRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                                _rtnList = __info.SetShift(JsonConvert.DeserializeObject<SetShiftRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                                 _t.wRtnErrCode = _rtnErrCode;
                                 _t.wRtnMsg = _rtnMsg;
                             }
@@ -1991,7 +1851,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     int? _errCode = -1;
 
                     ActionType actiontype;
-                    switch (JsonConvert.DeserializeObject<SetShiftHandoverDetailsRt>(_t.wInputJson).bActionType) {
+                    switch (JsonConvert.DeserializeObject<SetShiftHandoverRt>(_t.wInputJson).bActionType) {
                         case 'I':
                             actiontype = ActionType.INSERT;
                             break;
@@ -2008,7 +1868,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetShiftHandoverDetails(JsonConvert.DeserializeObject<SetShiftHandoverDetailsRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                                _rtnList = __info.SetShiftHandover(JsonConvert.DeserializeObject<SetShiftHandoverRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                                 _t.wRtnErrCode = _rtnErrCode;
                                 _t.wRtnMsg = _rtnMsg;
                             }
@@ -2058,7 +1918,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     int? _errCode = -1;
 
                     ActionType actiontype;
-                    switch (JsonConvert.DeserializeObject<SetRestaurantSettingRt>(_t.wInputJson).bActionType) {
+                    switch (JsonConvert.DeserializeObject<SetRestaurantRt>(_t.wInputJson).bActionType) {
                         case 'I':
                             actiontype = ActionType.INSERT;
                             break;
@@ -2075,7 +1935,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetRestaurantSetting(JsonConvert.DeserializeObject<SetRestaurantSettingRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                                _rtnList = __info.SetRestaurant(JsonConvert.DeserializeObject<SetRestaurantRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                                 _t.wRtnErrCode = _rtnErrCode;
                                 _t.wRtnMsg = _rtnMsg;
                             }
@@ -2771,7 +2631,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     List<GetPreferenceSubtypeResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetPreferenceSubtype(JsonConvert.DeserializeObject<GetPreferenceSubtypeRt>(_t.wInputJson), ref _rtnMsg);
+                            _rtnList = __info.GetPreferenceSubType(JsonConvert.DeserializeObject<GetPreferenceSubTypeRt>(_t.wInputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetPreferenceSubtypeResult), __testresultlist);
 
@@ -2970,7 +2830,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     List<GetTaskSheetLstResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetTaskSheetLst(JsonConvert.DeserializeObject<GetWorkLogRt>(_t.wInputJson), out _rtnMsg);
+                            _rtnList = __info.GetTaskSheetLst(JsonConvert.DeserializeObject<GetWorkLogLstRt>(_t.wInputJson), ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetTaskSheetLstResult), __testresultlist);
 
@@ -3104,7 +2964,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     List<GetCounterLogLstResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
-                            GetServiceCounterLogDtRt _rt = JsonConvert.DeserializeObject<GetServiceCounterLogDtRt>(_t.wInputJson);
+                            GetServiceCounterLogRt _rt = JsonConvert.DeserializeObject<GetServiceCounterLogRt>(_t.wInputJson);
                             _rtnList = __info.GetCounterLogLst(_rt, _rt.bLangCd, ref _rtnMsg);
                         }
 
@@ -3192,7 +3052,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     List<GetCompanyLineGrp_MasterResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetCmpyLineGrp(ref _rtnMsg);
+                            _rtnList = __info.GetCompanyLineGrp(ref _rtnMsg);
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetCompanyLineGrp_MasterResult>();
@@ -3235,7 +3095,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     List<GetDocumentByRowID_MasterResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetCRMDocumentByRowID(JsonConvert.DeserializeObject<GetDocumentByRowIDRt>(_t.wInputJson), ref _rtnMsg);
+                            _rtnList = __info.GetDocumentByRowID(JsonConvert.DeserializeObject<GetDocumentByRowIDRt>(_t.wInputJson), ref _rtnMsg);
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetDocumentByRowID_MasterResult>();
@@ -3408,7 +3268,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     List<GetExpenseSubtype_MasterResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetExpenseSubtype(JsonConvert.DeserializeObject<GetExpenseSubtypeRt>(_t.wInputJson), ref _rtnMsg);
+                            _rtnList = __info.GetExpenseSubType(JsonConvert.DeserializeObject<GetExpenseSubTypeRt>(_t.wInputJson), ref _rtnMsg);
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetExpenseSubtype_MasterResult>();
@@ -3623,7 +3483,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     List<GetPersonAuth_MasterResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetPersonAuth(JsonConvert.DeserializeObject<GetPersonAuthRt>(_t.wInputJson), out _rtnMsg);
+                            _rtnList = __info.GetPersonAuth(JsonConvert.DeserializeObject<GetPersonAuthRt>(_t.wInputJson), ref _rtnMsg);
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetPersonAuth_MasterResult>();
@@ -3739,49 +3599,6 @@ namespace CRM.Data.Infos.Master.Tests {
         }
 
         [Test]
-        public void GetRestaurantSettingByNameTest() {
-            if (__testCaseList.Any(x => x.wFunctionName == "GetRestaurantSettingByName")) {
-                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRestaurantSettingByName").ToList();
-                DateTime dtStart = DateTime.Now;
-                int iTestCaseSeqNo = 1;
-                string TestResult = "";
-                string rtnMsg = "";
-                foreach (TestCaseModel _t in _tcl) {
-                    string _rtnMsg = "";
-                    Stopwatch _sw = Stopwatch.StartNew();
-                    List<GetRestaurantSettingByName_MasterResult> _rtnList = null;
-                    try {
-                        if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetRestaurantSettingByName(JsonConvert.DeserializeObject<GetRestaurantSettingByNameRt>(_t.wInputJson), ref _rtnMsg);
-
-                            if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
-                                _rtnList = new List<GetRestaurantSettingByName_MasterResult>();
-                        }
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRestaurantSettingByName_MasterResult), __testresultlist);
-
-                    } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
-                        TestResult = "Fail";
-                        rtnMsg = _testResultDtlModel.wTestResultMessage;
-                    }
-                    iTestCaseSeqNo++;
-                }
-
-                if (TestResult == "Fail") {
-                    Assert.Fail(rtnMsg);
-                } else {
-                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-                }
-
-            } else {
-                Stopwatch _sw = Stopwatch.StartNew();
-                string msg = "No insert record into qa.mUnitTest table for testing.";
-                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
-                Assert.Fail(msg);
-            }
-        }
-
-        [Test]
         public void GetRestaurantSettingsTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetRestaurantSettings")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRestaurantSettings").ToList();
@@ -3795,7 +3612,7 @@ namespace CRM.Data.Infos.Master.Tests {
                     List<GetRestaurantSettings_MasterResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = __info.GetRestaurantSettings(JsonConvert.DeserializeObject<GetRestaurantSettingsRt>(_t.wInputJson), ref _rtnMsg);
+                            _rtnList = __info.GetRestaurant(JsonConvert.DeserializeObject<GetRestaurantRt>(_t.wInputJson), ref _rtnMsg);
 
                             if (_rtnList == null && _rtnMsg.ToUpper() == "OK")
                                 _rtnList = new List<GetRestaurantSettings_MasterResult>();

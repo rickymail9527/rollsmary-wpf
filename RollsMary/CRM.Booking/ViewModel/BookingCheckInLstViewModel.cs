@@ -307,7 +307,7 @@ namespace CRM.Booking.ViewModel {
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _supplierLst = TravelAgencyList.GetCheckInTravelAgencyLst(),
+                        () => _supplierLst = TravelAgencyLst.GetCheckInTravelAgencyLst(),
                         () => _vipRoomLst = this.LoadVIPRoom(),
                         () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
                         () => _bookingStatusLst = Helper.Utils.GetLookupList("BOARDING_SERVICE_BOOKING_STATUS", false, true));

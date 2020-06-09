@@ -32,7 +32,7 @@ namespace CRM.Master.ViewModel {
             }
 
             if (__searchPanelVM != null) {
-                SearchPanelVM.Cleanup();
+                __searchPanelVM.Cleanup();
             }
 
             base.Cleanup();
@@ -48,11 +48,11 @@ namespace CRM.Master.ViewModel {
         // 刷新操作是否已執行
         private bool __isResetSearchDone = false;
 
-        private char? __statusKey;
-        private string __codeKey;
-        private string __hotelENameKey;
-        private string __hotelNameKey;
-        private string __nameKey;
+        private char? __status;
+        private string __code;
+        private string __name;
+        private string __hotelEName;
+        private string __hotelName;
         #endregion
 
         #region PROPERTY
@@ -75,7 +75,7 @@ namespace CRM.Master.ViewModel {
         public UcPagerViewModel UcPagerVM {
             get {
                 if (__ucPagerVM == null) {
-                    __ucPagerVM = new UcPagerViewModel { PageNum = 1, PageSize = 100 };
+                    __ucPagerVM = new UcPagerViewModel { PageSize = 100, PageNum = 1 };
                     __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
 
@@ -83,16 +83,10 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private ObservableCollection<GetHotelRoom_MasterResult> __hotelRoomLst;
-        public ObservableCollection<GetHotelRoom_MasterResult> HotelRoomLst {
-            get { return __hotelRoomLst ?? (__hotelRoomLst = new ObservableCollection<GetHotelRoom_MasterResult>()); }
+        private ObservableCollection<GetHotelRoomLstResult> __hotelRoomLst;
+        public ObservableCollection<GetHotelRoomLstResult> HotelRoomLst {
+            get { return __hotelRoomLst ?? (__hotelRoomLst = new ObservableCollection<GetHotelRoomLstResult>()); }
             set { Set(() => HotelRoomLst, ref __hotelRoomLst, value); }
-        }
-
-        private ObservableCollection<Option> __hotelLst;
-        public ObservableCollection<Option> HotelLst {
-            get { return __hotelLst; }
-            set { Set(() => HotelLst, ref __hotelLst, value); }
         }
 
         private ObservableCollection<Option> __statusLst;
@@ -102,15 +96,15 @@ namespace CRM.Master.ViewModel {
         }
 
         #region Custom Query
+        private CustomQueryView __customQueryData;
+        public CustomQueryView CustomQueryData {
+            get { return __customQueryData ?? (__customQueryData = new CustomQueryView()); }
+        }
+
         private string __sortedCustomQueryColumn;
         public string SortedCustomQueryColumn {
             get { return __sortedCustomQueryColumn; }
             set { Set(() => SortedCustomQueryColumn, ref __sortedCustomQueryColumn, value); }
-        }
-
-        private CustomQueryView __customQueryData;
-        public CustomQueryView CustomQueryData {
-            get { return __customQueryData ?? (__customQueryData = new CustomQueryView()); }
         }
 
         private Option __visibleCustomQueryColumn;
@@ -134,14 +128,14 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         #region ICOMMAND
-        private ICommand __editHotelRoomCommand;
-        public ICommand EditHotelRoomCommand {
-            get { return __editHotelRoomCommand ?? (__editHotelRoomCommand = new RelayCommand<GetHotelRoom_MasterResult>(EditHotelRoom)); }
+        private ICommand __editCommand;
+        public ICommand EditCommand {
+            get { return __editCommand ?? (__editCommand = new RelayCommand<GetHotelRoomLstResult>(Edit)); }
         }
 
-        private ICommand __removeHotelRoomCommand;
-        public ICommand RemoveHotelRoomCommand {
-            get { return __removeHotelRoomCommand ?? (__removeHotelRoomCommand = new RelayCommand<GetHotelRoom_MasterResult>(RemoveHotelRoom)); }
+        private ICommand __removeCommand;
+        public ICommand RemoveCommand {
+            get { return __removeCommand ?? (__removeCommand = new RelayCommand<GetHotelRoomLstResult>(Remove)); }
         }
         #endregion
 
@@ -162,7 +156,6 @@ namespace CRM.Master.ViewModel {
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
-            Set_CommandEnable(CommandLst.SaveCommand, false);
 
             this.SearchStr = null;
 
@@ -182,7 +175,11 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() { bData = HotelRoomLst, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.HOTELROOMNAMESETTINGDTL };
+            var _param = new ModelBase {
+                bData = HotelRoomLst,
+                bActionType = ActionType.INSERT,
+                bFunctionCd = ViewModelCode.HOTELROOMNAMESETTINGDTL
+            };
             CreatePopup(typeof(HotelRoomNameSettingDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
             Run_Base_Command(CommandLst.SearchCommand);
@@ -208,7 +205,7 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteHotelRoom(pParam.bData as GetHotelRoom_MasterResult);
+            OnDeleteHotelRoom(pParam.bData as GetHotelRoomLstResult);
         }
         #endregion
 
@@ -234,18 +231,15 @@ namespace CRM.Master.ViewModel {
         #region ASYNC CALLS
         private async Task LoadSearchPanelData() {
             try {
-                ObservableCollection<Option> _hotelLst = null;
                 ObservableCollection<Option> _statusLst = null;
 
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
-                        () => _hotelLst = this.LoadHotel(),
-                        () => _statusLst = this.LoadStatus());
+                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"));
                 });
 
                 StatusLst = _statusLst;
-                HotelLst = _hotelLst;
 
                 this.SearchPanelVM = this.GetSearchPanelVM();
             } catch (Exception e) {
@@ -253,36 +247,12 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private ObservableCollection<Option> LoadHotel() {
-            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-
-            var _rt = new GetHotelRt {
-                pStatus = 'A',
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bIp = LoginInfo.wCurrentIp,
-                bLangCd = LoginInfo.wUsrSysLang,
-            };
-
-            var _rp = __repository.GetHotel(_rt);
-            _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Title));
-
-            return _lst;
-        }
-
-        private ObservableCollection<Option> LoadStatus() {
-            var _lst = Helper.Utils.GetLookupList("COMMON_STATUS", false);
-            _lst.Insert(0, new Option() { Title = string.Empty, Key = " " });
-
-            return _lst;
-        }
-
         private async Task LoadData() {
             try {
                 var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
-                    HotelRoomLst = new ObservableCollection<GetHotelRoom_MasterResult>(list);
+                    HotelRoomLst = new ObservableCollection<GetHotelRoomLstResult>(list);
                     UcPagerVM.RecordCount = list.First()?.wRecordCount ?? 0;
 
                     SearchPanelVM.ShowShortSearchPanel();
@@ -295,25 +265,24 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private GetHotelRoomRp LoadData(int pageNum, int pageSize) {
-            var _rt = new GetHotelRoomRt() {
-                pHotelName = __hotelNameKey,
-                pHotelEName = __hotelENameKey,
-                pCode = __codeKey,
-                pName = __nameKey,
-                pStatus = __statusKey,
-                pSort = SortedCustomQueryColumn,
-                bPageNum = UcPagerVM.PageNum,
-                bPageSize = UcPagerVM.PageSize,
+        private GetHotelRoomLstRp LoadData(int pPageNum, int pPageSize) {
+            var _rt = new GetHotelRoomLstRt() {
+                pHotelName = __hotelName,
+                pRoomEName = __hotelEName,
+                pCode = __code,
+                pName = __name,
+                pStatus = __status,
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetHotelRoom(_rt);
+            return __repository.GetHotelRoomLst(_rt);
         }
 
-        private GetHotelRoom_MasterResult[] LoadDataCallback(GetHotelRoomRp rp) {
-            GetHotelRoom_MasterResult[] _lst = null;
+        private GetHotelRoomLstResult[] LoadDataCallback(GetHotelRoomLstRp rp) {
+            var _lst = default(GetHotelRoomLstResult[]);
 
             if (rp?.msg == "OK") {
                 if (rp.wLst?.Length > 0) {
@@ -364,8 +333,8 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         #region Function
-        private async void EditHotelRoom(GetHotelRoom_MasterResult result) {
-            ModelBase _param = new ModelBase() {
+        private async void Edit(GetHotelRoomLstResult result) {
+            var _param = new ModelBase() {
                 bRowID = result.RowID,
                 bData = result,
                 bActionType = ActionType.UPDATE,
@@ -378,47 +347,46 @@ namespace CRM.Master.ViewModel {
             this.IsBusy = false;
         }
 
-        private void RemoveHotelRoom(GetHotelRoom_MasterResult result) {
+        private void Remove(GetHotelRoomLstResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result });
             }
         }
 
-        private async void OnDeleteHotelRoom(GetHotelRoom_MasterResult result) {
+        private async void OnDeleteHotelRoom(GetHotelRoomLstResult result) {
             try {
                 // Check經手人，如果沒有，提示經手人錯誤
-                long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
-                if (_wUpdBy <= 0) {
+                long pUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                if (pUpdBy <= 0)
                     throw new ArgumentException(Lang.global_msgMissActionCode);
-                } else {
-                    this.IsBusy = true;
 
-                    var _rt = new SetHotelRoomRt {
-                        bActionType = 'D',
-                        bNonceToken = Guid.NewGuid().ToString(),
-                        bMainCompNo = LoginInfo.wCompMainNo,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    _rt.pLst = new[] {
-                        new SetHotelRoomResult {
-                            RowID = result.RowID,
-                            wUpdBy = _wUpdBy,
-                            wStatus = 'T',
-                            wCanExtBedType = result.wCanExtBedType,
-                            wIsSunTrip = result.wIsSunTrip,
-                            wIsMinibarFree = result.wIsMinibarFree,
-                            wIsMinibarLock = result.wIsMinibarLock,
-                            wIsSmoking = result.wIsSmoking,
-                            wIsNoSmoking  = result.wIsNoSmoking
-                        }
-                    };
+                this.IsBusy = true;
 
-                    var _rp = await Task.Run(() => __repository.SetHotelRoom(_rt, ActionType.DELETE));
-                    if (_rp.msg != "OK") {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel Room Delete", ParamIn.bActionType.ToString(), _rp.msg));
-                    } else {
-                        await this.LoadData();
+                var _rt = new SetHotelRoomRt {
+                    bActionType = 'D',
+                    bNonceToken = Guid.NewGuid().ToString(),
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                _rt.pLst = new[] {
+                    new SetHotelRoomResult {
+                        RowID = result.RowID,
+                        wUpdBy = pUpdBy,
+                        wStatus = 'T',
+                        wCanExtBedType = result.wCanExtBedType,
+                        wIsSunTrip = result.wIsSunTrip,
+                        wIsMinibarFree = result.wIsMinibarFree,
+                        wIsMinibarLock = result.wIsMinibarLock,
+                        wIsSmoking = result.wIsSmoking,
+                        wIsNoSmoking  = result.wIsNoSmoking
                     }
+                };
+
+                var _rp = await Task.Run(() => __repository.SetHotelRoom(_rt, ActionType.DELETE));
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel Room Delete", ParamIn.bActionType.ToString(), _rp.msg));
+                } else {
+                    await this.LoadData();
                 }
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Room Delete", e.Message));
@@ -428,18 +396,18 @@ namespace CRM.Master.ViewModel {
         }
 
         private void GetFilterResult(bool pIsInit) {
-            __hotelNameKey = null;
-            __hotelENameKey = null;
-            __codeKey = null;
-            __nameKey = null;
-            __statusKey = null;
+            __hotelName = null;
+            __hotelEName = null;
+            __code = null;
+            __name = null;
+            __status = null;
 
             if (!pIsInit) {
-                __hotelNameKey = SearchPanelVM.wText1;
-                __hotelENameKey = SearchPanelVM.wText2;
-                __codeKey = SearchPanelVM.wText3;
-                __nameKey = SearchPanelVM.wText4;
-                __statusKey = SearchPanelVM.UcList2VM?.Key?[0];
+                __hotelName = SearchPanelVM.wText1;
+                __hotelEName = SearchPanelVM.wText2;
+                __code = SearchPanelVM.wText3;
+                __name = SearchPanelVM.wText4;
+                __status = SearchPanelVM.UcList2VM?.Key.IsNull(" ")[0];
             }
         }
 
@@ -528,7 +496,7 @@ namespace CRM.Master.ViewModel {
             CustomQueryData.VisibleColumn = new Option();
             CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList3VMItemPropertyChanged;
             CustomQueryData.VisibleColumn.PropertyChanged += OnUcList3VMItemPropertyChanged;
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetHotelRoom_MasterResult));
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetHotelRoomLstResult));
 
             //Avoid repeating property change after StartLoadingCustomQueryView
             SearchPanelVM.PropertyChanged -= SPVM_PropertyChanged;
@@ -545,7 +513,7 @@ namespace CRM.Master.ViewModel {
         }
 
         private void ResetCustomQuery() {
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetHotelRoom_MasterResult));
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetHotelRoomLstResult));
 
             SortedCustomQueryColumn = CustomQueryData.SortedColumn;
             SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
@@ -574,7 +542,7 @@ namespace CRM.Master.ViewModel {
         /// <param name="e"></param>
         private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
-                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetHotelRoom_MasterResult), "", 0, (sender as Option).Key);
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetHotelRoomLstResult), "", 0, (sender as Option).Key);
                 if ((sender as Option).Key != "")
                     AddPropertyChangedForColumnCheckBox();
 

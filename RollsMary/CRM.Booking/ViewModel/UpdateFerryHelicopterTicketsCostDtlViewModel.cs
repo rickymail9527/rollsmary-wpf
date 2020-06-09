@@ -1,34 +1,23 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
-using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
-using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace CRM.Booking.ViewModel {
-    /// <summary>
-    /// 
-    /// </summary>
     public class UpdateFerryHelicopterTicketsCostDtlViewModel : ViewModelBase {
-
-        //Cleanup Action
+        #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
-            if (_UcDateVM != null) {
-                _UcDateVM.PropertyChanged -= _UcDateVM_PropertyChanged;
-                _UcDateVM.Cleanup();
-            }
             if (__ucUpdatedbyVM != null) {
-                __ucUpdatedbyVM.PropertyChanged -= __ucUpdatedbyVM_PropertyChanged;
                 __ucUpdatedbyVM.Cleanup();
             }
 
@@ -37,85 +26,74 @@ namespace CRM.Booking.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UpdateFerryHelicopterTicketsCostDtlViewModel>(TypeKey);
             /**************************************************************/
         }
-        #region private properties
+        #endregion
+
+        #region FIELDS
         private IBookingRepository __repository;
-        private GetUpdateFerryHelicopterTicketsCostResult _oldUpdateFerryHelicopterTicketsCostResultData;
-        #endregion private properties
+        #endregion
 
-
-
+        #region PROPERTY
         private UcUpdatedbyViewModel __ucUpdatedbyVM;
         public UcUpdatedbyViewModel UcUpdatedbyVM {
-            get {
-                //Load when using control
-                if (__ucUpdatedbyVM == null) {
-                    __ucUpdatedbyVM = new UcUpdatedbyViewModel();
-                    __ucUpdatedbyVM.PropertyChanged += __ucUpdatedbyVM_PropertyChanged;
-                }
-                return __ucUpdatedbyVM;
-            }
+            get { return __ucUpdatedbyVM ?? (__ucUpdatedbyVM = new UcUpdatedbyViewModel { IsShow = false }); }
         }
 
-        private void __ucUpdatedbyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            RaisePropertyChanged("UcUpdatedbyViewModel" + "_" + e.PropertyName);
-        }
-
-        public string _wCurrCode;
-        public string wCurrCode {
-            get {
-                return this._wCurrCode;
-            }
-            set {
-                Set(() => wCurrCode, ref _wCurrCode, value);
-
-            }
-        }
-        private ObservableCollection<Option> __ferryClassLst;
-        public ObservableCollection<Option> FerryClassLst {
-            get { return this.__ferryClassLst; }
-            set {
-                Set(() => FerryClassLst, ref __ferryClassLst, value);
-            }
-        }
-
-        private ObservableCollection<Option> __routeLst;
-        public ObservableCollection<Option> RouteLst {
-            get { return this.__routeLst; }
-            set {
-                Set(() => RouteLst, ref __routeLst, value);
-            }
+        private GetUpdateFerryHelicopterTicketsCostResult __oldTicketPriceCostResult = new GetUpdateFerryHelicopterTicketsCostResult { wStatus = 'A' };
+        private GetUpdateFerryHelicopterTicketsCostResult __ticketPriceCostResult;
+        public GetUpdateFerryHelicopterTicketsCostResult TicketPriceCostResult {
+            get { return __ticketPriceCostResult ?? (__ticketPriceCostResult = new GetUpdateFerryHelicopterTicketsCostResult { wStatus = 'A' }); }
+            set { Set(() => TicketPriceCostResult, ref __ticketPriceCostResult, value); }
         }
 
         private ObservableCollection<Option> __ticketTypeLst;
         public ObservableCollection<Option> TicketTypeLst {
-            get { return this.__ticketTypeLst; }
-            set {
-                Set(() => TicketTypeLst, ref __ticketTypeLst, value);
-            }
+            get { return __ticketTypeLst; }
+            set { Set(() => TicketTypeLst, ref __ticketTypeLst, value); }
+        }
+
+        private ObservableCollection<Option> __ferryClassLst;
+        public ObservableCollection<Option> FerryClassLst {
+            get { return __ferryClassLst; }
+            set { Set(() => FerryClassLst, ref __ferryClassLst, value); }
+        }
+
+        private ObservableCollection<Option> __routeLst;
+        public ObservableCollection<Option> RouteLst {
+            get { return __routeLst; }
+            set { Set(() => RouteLst, ref __routeLst, value); }
         }
 
         private ObservableCollection<Option> __currencyLst;
         public ObservableCollection<Option> CurrencyLst {
-            get { return this.__currencyLst; }
-            set {
-                Set(() => CurrencyLst, ref __currencyLst, value);
-            }
+            get { return __currencyLst; }
+            set { Set(() => CurrencyLst, ref __currencyLst, value); }
         }
 
         private ObservableCollection<Option> __ferryCostWayLst;
         public ObservableCollection<Option> FerryCostWayLst {
-            get { return this.__ferryCostWayLst; }
+            get { return __ferryCostWayLst; }
+            set { Set(() => FerryCostWayLst, ref __ferryCostWayLst, value); }
+        }
+
+        private ObservableCollection<Option> __statusLst;
+        public ObservableCollection<Option> StatusLst {
+            get { return __statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
+        }
+
+        private Option __selectedTicketType;
+        public Option SelectedTicketType {
+            get { return __selectedTicketType; }
             set {
-                Set(() => FerryCostWayLst, ref __ferryCostWayLst, value);
+                Set(() => SelectedTicketType, ref __selectedTicketType, value);
+                TicketType = (value?.Key).IsNull(string.Empty);
             }
         }
 
         private string __ticketType;
         public string TicketType {
-            get { return this.__ticketType; }
-            set {
-                Set(() => TicketType, ref __ticketType, value);
-            }
+            get { return __ticketType; }
+            set { Set(() => TicketType, ref __ticketType, value); }
         }
 
         private string __costWay;
@@ -124,7 +102,7 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => CostWay, ref __costWay, value);
                 if (IsFerry) {
-                    switch (CostWay) {
+                    switch (value) {
                         case "FT":
                             IsShow = true;
                             IsStartEndDate = true;
@@ -228,374 +206,260 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private bool __isFerry = false;
-        public bool IsFerry {
-            get { return this.__isFerry; }
-            set {
-                Set(() => IsFerry, ref __isFerry, value);
-            }
+        private string __wCurrCode;
+        public string wCurrCode {
+            get { return __wCurrCode; }
+            set { Set(() => wCurrCode, ref __wCurrCode, value); }
         }
 
-        private bool __isStartEndDate = false;
+        private bool __isStartEndDate;
         public bool IsStartEndDate {
-            get { return this.__isStartEndDate; }
-            set {
-                Set(() => IsStartEndDate, ref __isStartEndDate, value);
-            }
+            get { return __isStartEndDate; }
+            set { Set(() => IsStartEndDate, ref __isStartEndDate, value); }
         }
 
-        private bool __isType5 = false;
-        public bool IsType5 {
-            get { return this.__isType5; }
-            set {
-                Set(() => IsType5, ref __isType5, value);
-            }
-        }
-
-        private bool __isTypeCT = false;
-        public bool IsTypeCT {
-            get { return this.__isTypeCT; }
-            set {
-                Set(() => IsTypeCT, ref __isTypeCT, value);
-            }
-        }
-
-        private bool _IsShow;
-        public bool IsShow {
-            get { return this._IsShow; }
-            set {
-                Set(() => IsShow, ref _IsShow, value);
-            }
-        }
-
-        public bool __isShowMsg;
-        public bool IsShowMsg {
-            get { return this.__isShowMsg; }
-            set {
-                Set(() => IsShowMsg, ref __isShowMsg, value);
-            }
-        }
-
-        private DateTime? _wStartDate;
+        private DateTime? __wStartDate;
         public DateTime? wStartDate {
-            get { return this._wStartDate; }
-            set {
-                Set(() => wStartDate, ref _wStartDate, value);
-            }
+            get { return __wStartDate; }
+            set { Set(() => wStartDate, ref __wStartDate, value); }
         }
 
-        private DateTime? _wEndDate;
+        private DateTime? __wEndDate;
         public DateTime? wEndDate {
-            get {
-                if (this._wEndDate == System.Data.SqlTypes.SqlDateTime.MaxValue.Value.Date) {
-                    return null;
-                }
-                return this._wEndDate;
-            }
-            set {
-                Set(() => wEndDate, ref _wEndDate, value);
-            }
+            get { return __wEndDate == DateTime.MinValue ? null : __wEndDate; }
+            set { Set(() => wEndDate, ref __wEndDate, value); }
         }
 
         private string __requiredMark;
         public string RequiredMark {
-            get { return this.__requiredMark; }
-            set {
-                Set(() => RequiredMark, ref __requiredMark, value);
-            }
+            get { return __requiredMark; }
+            set { Set(() => RequiredMark, ref __requiredMark, value); }
         }
 
         private decimal __wSellPrice;
         public decimal wSellPrice {
-            get { return this.__wSellPrice; }
-            set {
-                Set(() => wSellPrice, ref __wSellPrice, value);
-            }
+            get { return __wSellPrice; }
+            set { Set(() => wSellPrice, ref __wSellPrice, value); }
         }
 
         private decimal __wRebatePrice;
         public decimal wRebatePrice {
-            get { return this.__wRebatePrice; }
-            set {
-                Set(() => wRebatePrice, ref __wRebatePrice, value);
-            }
+            get { return __wRebatePrice; }
+            set { Set(() => wRebatePrice, ref __wRebatePrice, value); }
         }
 
         private decimal __wSellAmt;
         public decimal wSellAmt {
-            get { return this.__wSellAmt; }
-            set {
-                Set(() => wSellAmt, ref __wSellAmt, value);
-            }
+            get { return __wSellAmt; }
+            set { Set(() => wSellAmt, ref __wSellAmt, value); }
         }
 
         private decimal __wTax;
         public decimal wTax {
-            get { return this.__wTax; }
-            set {
-                Set(() => wTax, ref __wTax, value);
-                //CalculateCost();
-            }
+            get { return __wTax; }
+            set { Set(() => wTax, ref __wTax, value); }
         }
 
         private decimal __wRate;
         public decimal wRate {
-            get { return this.__wRate; }
-            set {
-                Set(() => wRate, ref __wRate, value);
-                //CalculateCost();
-            }
+            get { return __wRate; }
+            set { Set(() => wRate, ref __wRate, value); }
         }
 
-        private UcDateViewModel _UcDateVM;
-        public UcDateViewModel UcDateVM {
-            get {
-                //Load when using control
-                if (_UcDateVM == null) {
-                    _UcDateVM = new UcDateViewModel();
-                    _UcDateVM.PropertyChanged += _UcDateVM_PropertyChanged;
-                    _UcDateVM.IsShowYear = false;
-                    _UcDateVM.IsShowYearMth = false;
-                    _UcDateVM.IsShowDateText = false;
-                    _UcDateVM.IsShowDate = true;
-                    _UcDateVM.IsShowTime = true;
-                    _UcDateVM.wDate = DateTime.Now;
-                    _UcDateVM.wTime = DateTime.Now;
-                }
-                return _UcDateVM;
-            }
-            set {
-                Set(() => UcDateVM, ref _UcDateVM, value);
-            }
-        }
-
-        private void _UcDateVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            RaisePropertyChanged("UcDateViewModel" + "_" + e.PropertyName);
-        }
-
-        private string __createdBy;
-        public string CreatedBy {
-            get { return this.__createdBy; }
-            set {
-                Set(() => CreatedBy, ref __createdBy, value);
-                RaisePropertyChanged("CreatedBy");
-            }
-        }
         private string __ticketTypeName;
         public string TicketTypeName {
-            get { return this.__ticketTypeName; }
-            set {
-                Set(() => TicketTypeName, ref __ticketTypeName, value);
-            }
-        }
-        private bool __isActive;
-        public bool IsActive {
-            get { return __isActive; }
-            set {
-                Set(() => IsActive, ref __isActive, value);
-            }
+            get { return __ticketTypeName; }
+            set { Set(() => TicketTypeName, ref __ticketTypeName, value); }
         }
 
-        private ObservableCollection<Option> __statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return this.__statusLst; }
-            set {
-                Set(() => StatusLst, ref __statusLst, value);
-            }
+        private bool __isType1;
+        public bool IsType1 {
+            get { return __isType1; }
+            set { Set(() => IsType1, ref __isType1, value); }
+        }
+
+        private bool __isType5;
+        public bool IsType5 {
+            get { return __isType5; }
+            set { Set(() => IsType5, ref __isType5, value); }
         }
 
         private bool __isType3AND4;
         public bool IsType3AND4 {
-            get { return this.__isType3AND4; }
-            set {
-                Set(() => IsType3AND4, ref __isType3AND4, value);
-            }
+            get { return __isType3AND4; }
+            set { Set(() => IsType3AND4, ref __isType3AND4, value); }
         }
-        private bool __isType1;
-        public bool IsType1 {
-            get { return this.__isType1; }
-            set {
-                Set(() => IsType1, ref __isType1, value);
-            }
+
+        private bool __isTypeCT;
+        public bool IsTypeCT {
+            get { return __isTypeCT; }
+            set { Set(() => IsTypeCT, ref __isTypeCT, value); }
         }
 
         private bool __isShowRoute;
         public bool IsShowRoute {
-            get { return this.__isShowRoute; }
-            set {
-                Set(() => IsShowRoute, ref __isShowRoute, value);
-            }
+            get { return __isShowRoute; }
+            set { Set(() => IsShowRoute, ref __isShowRoute, value); }
         }
 
-        private Option __selectedTicketType;
-        public Option SelectedTicketType {
-            get { return this.__selectedTicketType; }
-            set {
-                Set(() => SelectedTicketType, ref __selectedTicketType, value);
-                TicketType = value != null ? value.Key : string.Empty;
-            }
+        private bool __isShow;
+        public bool IsShow {
+            get { return __isShow; }
+            set { Set(() => IsShow, ref __isShow, value); }
         }
 
-        private GetUpdateFerryHelicopterTicketsCostResult __UpdateFerryHelicopterTicketsCostResultData;
-        public GetUpdateFerryHelicopterTicketsCostResult UpdateFerryHelicopterTicketsCostResultData {
-            get { return __UpdateFerryHelicopterTicketsCostResultData; }
-            set {
-                Set(() => UpdateFerryHelicopterTicketsCostResultData, ref __UpdateFerryHelicopterTicketsCostResultData, value);
-            }
+        private bool __isShowMsg;
+        public bool IsShowMsg {
+            get { return __isShowMsg; }
+            set { Set(() => IsShowMsg, ref __isShowMsg, value); }
         }
 
+        private bool __isFerry;
+        public bool IsFerry {
+            get { return __isFerry; }
+            set { Set(() => IsFerry, ref __isFerry, value); }
+        }
+
+        private bool __isActive = true;
+        public bool IsActive {
+            get { return __isActive; }
+            set { Set(() => IsActive, ref __isActive, value); }
+        }
+        #endregion
+
+        #region CONSTRUCTOR
         public UpdateFerryHelicopterTicketsCostDtlViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
         }
+        #endregion
 
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.UPDATETICKETCOSTSDTL;
             ModuleTitle = "UPDATETICKETCOSTSDTL";
             TitleName = Lang.typeUPDATETICKETSCOSTDTL_Core;
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
-            if (ParamIn != null && ParamIn.bFunctionCd == ViewModelCode.UPDATEHELITICKETCOSTS) {
-                SetDataForHeli();
+            Set_CommandEnable(CommandLst.SearchCommand, false);
+            Set_CommandEnable(CommandLst.AddCommand, false);
+            Set_CommandEnable(CommandLst.DelCommand, false);
+            Set_CommandEnable(CommandLst.ResetCommand, false);
+
+            this.OnLoaded();
+        }
+
+        private async void OnLoaded() {
+            this.IsBusy = true;
+
+            if (ParamIn?.bFunctionCd == ViewModelCode.UPDATEHELITICKETCOSTS) {
+                IsFerry = false;
+                RequiredMark = "";
+                FunctionCd = ViewModelCode.UPDATEHELITICKETCOSTSDTL;
+                ModuleTitle = "UPDATEHELITICKETCOSTSDTL";
             } else {
-                SetDataForFerry();
+                IsFerry = true;
+                RequiredMark = "*";
+                FunctionCd = ViewModelCode.UPDATETICKETCOSTSDTL;
+                ModuleTitle = "UPDATETICKETCOSTSDTL";
             }
 
-            _oldUpdateFerryHelicopterTicketsCostResultData = new GetUpdateFerryHelicopterTicketsCostResult();
-            CreatedBy = LoginInfo.wUserId;
-            wCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault(); ;
-            if (wCurrCode == null) {
-                wCurrCode = "HKD";
-            }
-            _oldUpdateFerryHelicopterTicketsCostResultData.wCurrCode = wCurrCode;
+            await this.LoadDropDownData();
 
-            List<Task> _taskList = new List<Task>();
-            _taskList.Add(Task.Factory.StartNew(() => LoadData()));
+            if (ParamIn.bActionType == ActionType.INSERT) {
+                wCurrCode = SysInfo.mServiceCounter.FirstOrDefault(item => item.RowID == LoginInfo.wServiceCounterRid)?.wCurrCode;
+                wCurrCode = wCurrCode.IsNull("HKD");
+                __oldTicketPriceCostResult.wCurrCode = wCurrCode;
 
-            IsActive = true;
-            UpdateFerryHelicopterTicketsCostResultData = new GetUpdateFerryHelicopterTicketsCostResult();
-            UpdateFerryHelicopterTicketsCostResultData.wStatus = (char)Status.Active;
-            _oldUpdateFerryHelicopterTicketsCostResultData.wStatus = UpdateFerryHelicopterTicketsCostResultData.wStatus;
-            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                GetUpdateFerryHelicopterTicketsCostResult _paramInData = (ParamIn.bData as GetUpdateFerryHelicopterTicketsCostResult);
-                _oldUpdateFerryHelicopterTicketsCostResultData = (GetUpdateFerryHelicopterTicketsCostResult)RollsMary.Share.Utils.CloneObject(_paramInData);
+            } else if (ParamIn.bActionType == ActionType.UPDATE) {
+                __oldTicketPriceCostResult = (GetUpdateFerryHelicopterTicketsCostResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
 
-                UpdateFerryHelicopterTicketsCostResultData.RowID = _paramInData.RowID;
-                wStartDate = _paramInData.wStartDate;
-                wEndDate = _paramInData.wEndDate;
-                TicketType = _paramInData.wTicType;
-                if (TicketTypeLst != null && TicketTypeLst.Count > 0 && TicketType != null) {
-                    SelectedTicketType = TicketTypeLst.Where(obj => obj.Key == TicketType).FirstOrDefault();
+                if (__oldTicketPriceCostResult != null) {
+                    TicketPriceCostResult.RowID = __oldTicketPriceCostResult.RowID;
+                    TicketPriceCostResult.wRouteID = __oldTicketPriceCostResult.wRouteID;
+                    TicketPriceCostResult.wVehicleType = __oldTicketPriceCostResult.wVehicleType;
+                    TicketPriceCostResult.wFerryClass = __oldTicketPriceCostResult.wFerryClass;
+                    TicketPriceCostResult.wStatus = __oldTicketPriceCostResult.wStatus;
+
+                    wStartDate = __oldTicketPriceCostResult.wStartDate;
+                    wEndDate = __oldTicketPriceCostResult.wEndDate;
+                    TicketType = __oldTicketPriceCostResult.wTicType;
+                    CostWay = __oldTicketPriceCostResult.wCalculateCostWay;
+                    wSellAmt = __oldTicketPriceCostResult.wSellingAmt;
+                    wRate = __oldTicketPriceCostResult.wRate;
+                    wTax = __oldTicketPriceCostResult.wTax;
+                    wSellPrice = __oldTicketPriceCostResult.wPrice;
+                    wRebatePrice = __oldTicketPriceCostResult.wRebatePrice;
+                    wCurrCode = __oldTicketPriceCostResult.wCurrCode;
+
+                    UcUpdatedbyVM.IsShow = true;
+                    UcUpdatedbyVM.wCreateDate = __oldTicketPriceCostResult.wCrtDt;
+                    UcUpdatedbyVM.wCreatedByCName = __oldTicketPriceCostResult.wCreatedByCName;
+                    UcUpdatedbyVM.wUpdDt = __oldTicketPriceCostResult.wUpdDt;
+                    UcUpdatedbyVM.wUpdByCName = __oldTicketPriceCostResult.wUpdByCName;
+
+                    this.IsActive = __oldTicketPriceCostResult.wStatus == 'A';
+
+                    if (!IsActive) {
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                    }
                 }
-                UpdateFerryHelicopterTicketsCostResultData.wRouteID = _paramInData.wRouteID;
-                UpdateFerryHelicopterTicketsCostResultData.wVehicleType = _paramInData.wVehicleType;
-                UpdateFerryHelicopterTicketsCostResultData.wFerryClass = _paramInData.wFerryClass;
-                CostWay = _paramInData.wCalculateCostWay;
-                wSellAmt = _paramInData.wSellingAmt;
-                wRate = _paramInData.wRate;
-                wTax = _paramInData.wTax;
-                wSellPrice = _paramInData.wPrice;
-                wRebatePrice = _paramInData.wRebatePrice;
-                wCurrCode = _paramInData.wCurrCode;
-                UcUpdatedbyVM.wUpdByCName = _paramInData.wUpdByCName;
-                UcUpdatedbyVM.wUpdDt = _paramInData.wUpdDt;
-                UcUpdatedbyVM.wCreateDate = _paramInData.wCrtDt;
-                UcUpdatedbyVM.wCreatedByCName = _paramInData.wCreatedByCName;
-
-                UpdateFerryHelicopterTicketsCostResultData.wStatus = _paramInData.wStatus;
-                if (UpdateFerryHelicopterTicketsCostResultData.wStatus.Equals((char)Status.Terminate)) {
-                    IsActive = false;
-                    Set_CommandEnable(CommandLst.ResetCommand, false);
-                }
-                UcUpdatedbyVM.IsShow = true;
-
-            } else {
-                TicketType = "";
-                wCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault(); ;
-                if (wCurrCode == null) {
-                    wCurrCode = "HKD";
-                }
-                //wCurrCode = "HKD";
-                _oldUpdateFerryHelicopterTicketsCostResultData.wCurrCode = wCurrCode;
             }
 
-            Task.WaitAll(_taskList.ToArray());
-            IsInitState = false;
+            SelectedTicketType = TicketTypeLst?.FirstOrDefault(item => item.Key == TicketType);
+
+            this.IsInitState = false;
+            this.IsBusy = false;
+
             base.Preload();
         }
 
-        #region Command
-
-        #region ResetCommand
-        public override void Run_ResetCommand() {
-            UpdateFerryHelicopterTicketsCostResultData = new GetUpdateFerryHelicopterTicketsCostResult();
-            base.Run_ResetCommand();
-        }
-
-        public override void Run_CloseCommand() {
-            base.Run_CloseCommand();
-        }
-
-        #endregion
-
-        #region SaveCommand
         public override bool Before_SaveCommand() {
             //船票種類
-            if (SelectedTicketType == null) {
-                if (!string.IsNullOrWhiteSpace(TicketTypeName) && TicketTypeLst != null && TicketTypeLst.Count > 0) {
-                    if (TicketTypeLst.Where(obj => obj.Title == TicketTypeName).ToList().Count == 0) {
-                        TicketTypeName = string.Empty;
-                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wFerryTicketType)));
-                        return false;
-                    } else {
-                        SelectedTicketType = TicketTypeLst.Where(dl => dl.Title == TicketTypeName).FirstOrDefault();
-                    }
-                } else if (!string.IsNullOrWhiteSpace(TicketTypeName) && (TicketTypeLst == null || TicketTypeLst.Count == 0)) {
+            if (SelectedTicketType == null && !string.IsNullOrWhiteSpace(TicketTypeName)) {
+                SelectedTicketType = TicketTypeLst?.FirstOrDefault(item => item.Title == TicketTypeName);
+                if (SelectedTicketType == null) {
                     TicketTypeName = string.Empty;
-                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wFerryTicketType)));
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, Lang.wFerryTicketType));
                     return false;
                 }
             }
+
             if (IsFerry) {
                 if (SelectedTicketType == null) {
-                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wFerryTicketType)));
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, Lang.wFerryTicketType));
                     return false;
                 } else if (wStartDate == null && IsStartEndDate && !IsShowMsg) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wStartDate)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wStartDate));
                     return false;
                 } else if (wEndDate == null && IsStartEndDate && !IsShowMsg) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wEndDate)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wEndDate));
                     return false;
                 } else if (wEndDate != null && wStartDate > wEndDate && IsStartEndDate && !IsShowMsg) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInvalidInputData, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wEndDate)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInvalidInputData, Lang.wEndDate));
                     return false;
-                }
-                //else if (!IsType3AND4 && wRate <= 0 && IsShow && !IsShowMsg) {
-                //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wRate)));
-                //    return false;
-                //}
-                else if (!IsType3AND4 && wTax < 0 && IsShow && !IsShowMsg) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wTax)));
+                } else if (!IsType3AND4 && wTax < 0 && IsShow && !IsShowMsg) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wTax));
                     return false;
-                } else if (UpdateFerryHelicopterTicketsCostResultData.wRouteID <= 0 && IsShowRoute && !IsShowMsg) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wRoute)));
+                } else if (TicketPriceCostResult.wRouteID <= 0 && IsShowRoute && !IsShowMsg) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wRoute));
                     return false;
                 } else if (IsType3AND4 && wSellAmt <= 0 && !IsShowMsg) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wCost)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wCost));
                     return false;
-                } else if ((string.IsNullOrEmpty(UpdateFerryHelicopterTicketsCostResultData.wFerryClass) || UpdateFerryHelicopterTicketsCostResultData.wFerryClass.Trim() == "") && !IsType5 && !IsShowMsg && !IsTypeCT) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wTravalClass)));
+                } else if (string.IsNullOrWhiteSpace(TicketPriceCostResult.wFerryClass) && !IsType5 && !IsShowMsg && !IsTypeCT) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wTravalClass));
                     return false;
-                } else if (string.IsNullOrEmpty(wCurrCode) || wCurrCode.Trim() == "" && !IsShowMsg) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wCurrCode)));
+                } else if (string.IsNullOrWhiteSpace(wCurrCode) && !IsShowMsg) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wCurrCode));
                     return false;
                 } else if (CostWay == "DP" && wSellPrice < 1 && IsType5 && !IsShowMsg) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wPrice)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wPrice));
                     return false;
                 } else if (IsTypeCT && wRebatePrice < 0) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wRebatePrice)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wRebatePrice));
                     return false;
                 } else if (CostWay == "NF" && IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.wMsgNoCal, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " ")));
@@ -603,200 +467,192 @@ namespace CRM.Booking.ViewModel {
                 }
             } else {
                 if (wStartDate == null) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wStartDate)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wStartDate));
                     return false;
                 } else if (wEndDate == null) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wEndDate)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wEndDate));
                     return false;
                 } else if (wEndDate != null && wStartDate > wEndDate) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInvalidInputData, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wEndDate)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInvalidInputData, Lang.wEndDate));
                     return false;
-                } else if (UpdateFerryHelicopterTicketsCostResultData.wRouteID <= 0) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wRoute)));
+                } else if (TicketPriceCostResult.wRouteID <= 0) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wRoute));
                     return false;
                 } else if (wSellAmt <= 0) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wSellingPrice)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wSellingPrice));
                     return false;
-                } else if (string.IsNullOrEmpty(wCurrCode) || wCurrCode.Trim() == "") {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wCurrCode)));
+                } else if (string.IsNullOrWhiteSpace(wCurrCode)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wCurrCode));
                     return false;
                 }
             }
+
             return base.Before_SaveCommand();
         }
 
-        public override void Run_SaveCommand() {
-            try {
-                //Check if wEndDate is null then set value to min (In database this field is not null)
-                List<SetUpdateFerryHelicopterTicketsCostResult> list = new List<SetUpdateFerryHelicopterTicketsCostResult>();
-                if (IsFerry) {
-                    list.Add(
-                            new SetUpdateFerryHelicopterTicketsCostResult {
-                                RowID = UpdateFerryHelicopterTicketsCostResultData.RowID,
-                                wRouteID = UpdateFerryHelicopterTicketsCostResultData.wRouteID,
-                                wVehicleType = "FERRY",
-                                wStartDate = (DateTime)wStartDate,
-                                wEndDate = wEndDate == null ? System.Data.SqlTypes.SqlDateTime.MaxValue.Value : (DateTime)wEndDate,
-                                wTicketType = TicketType,
-                                wClassCd = string.IsNullOrEmpty(UpdateFerryHelicopterTicketsCostResultData.wFerryClass) ? string.Empty : UpdateFerryHelicopterTicketsCostResultData.wFerryClass,
-                                wSellingAmt = IsType3AND4 ? wSellAmt : 0,
-                                wTax = wTax,
-                                wRate = wRate,
-                                wPrice = wSellPrice,
-                                wRebatePrice = wRebatePrice,
-                                wStatus = UpdateFerryHelicopterTicketsCostResultData.wStatus,
-                                wCurrCode = wCurrCode,
-                                //wUpdBy = (long)LoginInfo.wUserRid,
-                                wUpdBy = base.UpdateUserRid ?? 0,
-                                wUpdDt = DateTime.Now,
-                                wCalculateCostWay = CostWay
-                            });
-                } else {
-                    list.Add(
-                            new SetUpdateFerryHelicopterTicketsCostResult {
-                                RowID = UpdateFerryHelicopterTicketsCostResultData.RowID,
-                                wRouteID = UpdateFerryHelicopterTicketsCostResultData.wRouteID,
-                                wVehicleType = "HELI",
-                                wStartDate = (DateTime)wStartDate,
-                                wEndDate = wEndDate == null ? System.Data.SqlTypes.SqlDateTime.MaxValue.Value : (DateTime)wEndDate,
-                                wTicketType = string.Empty,
-                                wClassCd = string.Empty,
-                                wSellingAmt = wSellAmt,
-                                wTax = 0,
-                                wRate = 0,
-                                wStatus = UpdateFerryHelicopterTicketsCostResultData.wStatus,
-                                wCurrCode = wCurrCode,
-                                //wUpdBy = (long)LoginInfo.wUserRid,
-                                wUpdBy = base.UpdateUserRid ?? 0,
-                                wUpdDt = DateTime.Now
-                            });
-                }
+        public override async void Run_SaveCommand() {
+            if (!this.IsBusy) {
+                try {
+                    var pUpdBy = base.UpdateUserRid ?? 0;
+                    // 如果沒有經手人，拋出異常
+                    if (pUpdBy <= 0)
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
 
-                SetUpdateFerryHelicopterTicketsCostRt rt = new SetUpdateFerryHelicopterTicketsCostRt();
-                rt.pLst = list.ToArray();
-                rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
-                rt.bMainCompNo = LoginInfo.wCompMainNo;
-                rt.bIp = LoginInfo.wCurrentIp;
-                SetUpdateFerryHelicopterTicketsCostRp _rp = __repository.SetUpdateFerryHelicopterTicketsCost(rt, ParamIn.bActionType);
-                if (!_rp.msg.Equals("OK")) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Update Ticket Cost Details", ParamIn.bActionType.ToString(), _rp.msg));
-                } else {
-                    Run_CloseCommand();
+                    this.IsBusy = true;
+
+                    var _rt = new SetUpdateFerryHelicopterTicketsCostRt {
+                        bActionType = ParamIn.bActionType.ToString()[0],
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    _rt.pLst = IsFerry ? new[] {
+                        new SetUpdateFerryHelicopterTicketsCostResult {
+                            RowID = TicketPriceCostResult.RowID,
+                            wRouteID = TicketPriceCostResult.wRouteID,
+                            wVehicleType = "FERRY",
+                            wStartDate = wStartDate ?? DateTime.MinValue.Date,
+                            wEndDate = wEndDate ?? DateTime.MaxValue.Date,
+                            wTicketType = TicketType,
+                            wClassCd = TicketPriceCostResult.wFerryClass.IsNull(string.Empty),
+                            wSellingAmt = IsType3AND4 ? wSellAmt : 0,
+                            wTax = wTax,
+                            wRate = wRate,
+                            wPrice = wSellPrice,
+                            wRebatePrice = wRebatePrice,
+                            wStatus = TicketPriceCostResult.wStatus,
+                            wCalculateCostWay = CostWay,
+                            wCurrCode = wCurrCode,
+                            wUpdBy = pUpdBy,
+                            wUpdDt = DateTime.Now,
+                        }
+                    } : new[] {
+                        new SetUpdateFerryHelicopterTicketsCostResult {
+                            RowID = TicketPriceCostResult.RowID,
+                            wRouteID = TicketPriceCostResult.wRouteID,
+                            wVehicleType = "HELI",
+                            wStartDate = wStartDate ?? DateTime.MinValue.Date,
+                            wEndDate = wEndDate ?? DateTime.MaxValue.Date,
+                            wTicketType = string.Empty,
+                            wClassCd = string.Empty,
+                            wSellingAmt = wSellAmt,
+                            wTax = 0,
+                            wRate = 0,
+                            wStatus = TicketPriceCostResult.wStatus,
+                            wCurrCode = wCurrCode,
+                            wUpdBy = pUpdBy,
+                            wUpdDt = DateTime.Now
+                        }
+                    };
+
+                    var _rp = await Task.Run(() => __repository.SetUpdateFerryHelicopterTicketsCost(_rt, ParamIn.bActionType));
+                    if (_rp.msg != "OK") {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Update Ticket Cost", ParamIn.bActionType.ToString(), _rp.msg));
+                    } else {
+                        Run_CloseCommand();
+                    }
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Update Ticket Cost", ParamIn.bActionType.ToString(), e.Message));
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Update Ticket Cost Details", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
             }
-            base.Run_SaveCommand();
         }
-        #endregion
 
-        #region CloseCommand
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
-                IsDirty = CompareUpateFerryHeliDtl();
+                IsDirty = CompareTicketPriceCostDtl();
             }
+
             bool result = base.Before_CloseCommand();
+
             if (!result) {
                 Run_Base_Command(CommandLst.SaveCommand);
             }
+
             return result;
         }
         #endregion
 
-        #endregion
-        private bool CompareUpateFerryHeliDtl() {
-            if (wCurrCode != _oldUpdateFerryHelicopterTicketsCostResultData.wCurrCode)
-                return true;
-            else if (wEndDate != null && wEndDate != _oldUpdateFerryHelicopterTicketsCostResultData.wEndDate)
-                return true;
-            else if (UpdateFerryHelicopterTicketsCostResultData.wFerryClass != _oldUpdateFerryHelicopterTicketsCostResultData.wFerryClass)
-                return true;
-            else if (wSellPrice != _oldUpdateFerryHelicopterTicketsCostResultData.wPrice)
-                return true;
-            else if (wRate != _oldUpdateFerryHelicopterTicketsCostResultData.wRate)
-                return true;
-            else if (UpdateFerryHelicopterTicketsCostResultData.wRouteID != _oldUpdateFerryHelicopterTicketsCostResultData.wRouteID)
-                return true;
-            else if (wSellAmt != _oldUpdateFerryHelicopterTicketsCostResultData.wSellingAmt)
-                return true;
-            else if (wStartDate != null && wStartDate != _oldUpdateFerryHelicopterTicketsCostResultData.wStartDate)
-                return true;
-            else if (UpdateFerryHelicopterTicketsCostResultData.wStatus != _oldUpdateFerryHelicopterTicketsCostResultData.wStatus)
-                return true;
-            else if (wTax != _oldUpdateFerryHelicopterTicketsCostResultData.wTax)
-                return true;
-            else if (!string.IsNullOrEmpty(TicketType) && TicketType != _oldUpdateFerryHelicopterTicketsCostResultData.wTicType)
-                return true;
-            else if (UpdateFerryHelicopterTicketsCostResultData.wVehicleType != _oldUpdateFerryHelicopterTicketsCostResultData.wVehicleType)
-                return true;
+        #region PRIVATE FUNCTION
+        private async Task LoadDropDownData() {
+            try {
+                ObservableCollection<Option> _routeLst = null;
+                ObservableCollection<Option> _ticketTypeLst = null;
+                ObservableCollection<Option> _ferryClassLst = null;
+                ObservableCollection<Option> _ferryCostWayLst = null;
+                ObservableCollection<Option> _currencyLst = null;
+                ObservableCollection<Option> _statusLst = null;
 
+                await Task.Run(() => {
+                    Parallel.Invoke(
+                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+                        () => _routeLst = this.LoadRouteLst(),
+                        () => _ticketTypeLst = IsFerry ? Helper.Utils.GetLookupList("FERRY_TICKET_TYPE") : null,
+                        () => _ferryClassLst = IsFerry ? Helper.Utils.GetLookupList("FERRY_CLASS") : null,
+                        () => _ferryCostWayLst = IsFerry ? Helper.Utils.GetLookupList("SHIP_TICKET_COSTING", true, false) : null,
+                        () => _currencyLst = Helper.Utils.GetLookupList("CURRENCY", false),
+                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"));
+                });
+
+                RouteLst = _routeLst;
+                TicketTypeLst = _ticketTypeLst;
+                FerryClassLst = _ferryClassLst;
+                FerryCostWayLst = _ferryCostWayLst;
+                CurrencyLst = _currencyLst;
+                StatusLst = _statusLst;
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+        }
+
+        private ObservableCollection<Option> LoadRouteLst() {
+            var _rt = new GetRouteRt {
+                pStatus = "",
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+            var _rp = __repository.GetRoute(_rt);
+
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            if (IsFerry) {
+                _lst.AddRange(_rp.wLst?.Where(item => string.Compare(item.wVehicle, "ferry", true) == 0).Select(item => new Option { Title = item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteTo, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+            } else {
+                _lst.AddRange(_rp.wLst?.Where(item => string.Compare(item.wVehicle, "heli", true) == 0).Select(item => new Option { Title = item.wRouteFrom + " to " + item.wRouteTo, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+            }
+
+            return _lst;
+        }
+
+        private bool CompareTicketPriceCostDtl() {
+            if (wCurrCode != __oldTicketPriceCostResult.wCurrCode)
+                return true;
+            else if (wEndDate != __oldTicketPriceCostResult.wEndDate)
+                return true;
+            else if (TicketPriceCostResult.wFerryClass != __oldTicketPriceCostResult.wFerryClass)
+                return true;
+            else if (wSellPrice != __oldTicketPriceCostResult.wPrice)
+                return true;
+            else if (wRate != __oldTicketPriceCostResult.wRate)
+                return true;
+            else if (TicketPriceCostResult.wRouteID != __oldTicketPriceCostResult.wRouteID)
+                return true;
+            else if (wSellAmt != __oldTicketPriceCostResult.wSellingAmt)
+                return true;
+            else if (wStartDate != __oldTicketPriceCostResult.wStartDate)
+                return true;
+            else if (TicketPriceCostResult.wStatus != __oldTicketPriceCostResult.wStatus)
+                return true;
+            else if (wTax != __oldTicketPriceCostResult.wTax)
+                return true;
+            else if (TicketType != __oldTicketPriceCostResult.wTicType)
+                return true;
+            else if (TicketPriceCostResult.wVehicleType != __oldTicketPriceCostResult.wVehicleType)
+                return true;
 
             return false;
         }
-        char CurrentLineGrp {
-            get { return Convert.ToChar(string.IsNullOrEmpty(LoginInfo.wLineGrp) ? " " : LoginInfo.wLineGrp); }
-        }
-
-        private void SetDataForFerry() {
-            FunctionCd = ViewModelCode.UPDATETICKETCOSTSDTL;
-            ModuleTitle = "UPDATETICKETCOSTSDTL";
-            IsFerry = true;
-            RequiredMark = "*";
-        }
-
-        private void SetDataForHeli() {
-            FunctionCd = ViewModelCode.UPDATEHELITICKETCOSTSDTL;
-            ModuleTitle = "UPDATEHELITICKETCOSTSDTL";
-            IsFerry = false;
-            RequiredMark = "";
-        }
-
-        //private void CalculateCost() {
-        //    wSellAmt = wRate > 0 ? (wSellAmt > 0 | wRate > 0 ? (wSellAmt + wTax) * wRate : 0) : 0;
-        //}
-
-        private void LoadData() {
-            IsBusy = true;
-            try {
-                if (IsFerry) {
-                    TicketTypeLst = Helper.Utils.GetLookupList("FERRY_TICKET_TYPE");
-                    FerryClassLst = Helper.Utils.GetLookupList("FERRY_CLASS");
-                    FerryCostWayLst = Helper.Utils.GetLookupList("SHIP_TICKET_COSTING", true, false);
-                }
-
-                CurrencyLst = Helper.Utils.GetLookupList("CURRENCY", false);
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
-
-                LoadRouteData();
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private void LoadRouteData() {
-            ObservableCollection<Option> routeList = new ObservableCollection<Option>();
-            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, bLangCd = LoginInfo.wUsrSysLang, pStatus = "A", bIp = LoginInfo.wCurrentIp });
-            routeList.Add(new Option { Title = string.Empty, Key = " " });
-            if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
-                foreach (var result in _u.wLst) {
-                    if (IsFerry && result.wVehicle.ToLower().Equals("ferry")) {
-
-                        if (result.wIsTwoWay == 'Y')
-                            routeList.Add(new Option { Title = result.wRouteFrom + "<->" + result.wRouteTo, Key = result.RowID.ToString() });
-                        else
-                            routeList.Add(new Option { Title = result.wRouteFrom + "->" + result.wRouteTo, Key = result.RowID.ToString() });
-
-                    } else if (!IsFerry && result.wVehicle.ToLower().Equals("heli")) {
-                        routeList.Add(new Option { Title = result.wRouteFrom + " to " + result.wRouteTo, Key = result.RowID.ToString() });
-                    }
-                }
-            }
-            RouteLst = routeList;
-        }
-
+        #endregion
     }
 }

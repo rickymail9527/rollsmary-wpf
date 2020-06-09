@@ -1188,8 +1188,8 @@ namespace CRM.Booking.ViewModel {
                         () => _travelClassLst = Utils.GetLookupList("AIR_CLASS"),
                         () => _airLineList = Utils.GetLookupList("AIRLINES"),
                         () => _airportLst = LoadAirport(),
-                        () => _travelAgencyList = TravelAgencyList.GetAirTicketTravelAgencyLst(),
-                        () => _ticketCollectionPointLst = TicketCollectionPointList.GetAirTicketCollectionPointLst());
+                        () => _travelAgencyList = Share.Global.OptionLst.TravelAgencyLst.GetAirTicketTravelAgencyLst(),
+                        () => _ticketCollectionPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAirTicketCollectionPointLst());
                 });
 
                 TicketChangeOptionLst = _ticketChangeOptionLst;
@@ -2419,7 +2419,7 @@ namespace CRM.Booking.ViewModel {
             var _rtnLst = new ObservableCollection<UcAirTicketRouteModel>();
 
             if (routeLst?.Any() == true) {
-                var _result = Share.Global.OptionLst.AirportList.GetAirportLst(true);
+                var _result = Share.Global.OptionLst.AirportLst.Get(true);
 
                 foreach (var item in routeLst.OrderBy(item => item.wLine)) {
                     var _route = new UcAirTicketRouteModel();

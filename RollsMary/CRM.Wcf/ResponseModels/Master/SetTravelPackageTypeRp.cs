@@ -4,9 +4,8 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Master {
     [DataContract]
-    public class SetTravelPackageTypeRp : BaseListRp {
-
+    public class SetTravelPackageTypeRp : BaseRp {
         [DataMember]
-        public List<SetTravelPackageTypeResult> WLst { get; set; }
+        public List<SetTravelPackageTypeResult> wLst { get; set; }
     }
 }

@@ -35,7 +35,7 @@ namespace CRM.DataTests.StepDefinitions {
 
         [Given(@"load hotel room data and select hotel and room")]
         public void GivenLoadHotelRoomDataAndSelectHotelAndRoom() {
-            GetHotelRoomRt _rt = new GetHotelRoomRt() {
+            GetHotelRoomLstRt _rt = new GetHotelRoomLstRt() {
                 pStatus = 'A',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
@@ -71,7 +71,7 @@ namespace CRM.DataTests.StepDefinitions {
         [Given(@"load AllotmentGroup data and select AllotmentGroup")]
         public void GivenLoadAllotmentGroupDataAndSelectAllotmentGroup() {
             string _msg = "";
-            GetRoomAllotmentRt _rt = new GetRoomAllotmentRt() {
+            GetRoomAllotmentLstRt _rt = new GetRoomAllotmentLstRt() {
                 pStatus = "A",
                 bPageNum = 1,
                 bPageSize = 999,
@@ -140,9 +140,9 @@ namespace CRM.DataTests.StepDefinitions {
 
         [Then(@"GetAllotmentHotel should get data")]
         public void ThenGetAllotmentHotelShouldGetData() {
-            GetAllotmentHotelRt _rt = new GetAllotmentHotelRt() {
-                pHotelRid = __hotelRid,
-                pRoomRid = __roomRid,
+            GetAllotmentHotelLstRt _rt = new GetAllotmentHotelLstRt() {
+                pHotelRID = __hotelRid,
+                pRoomRID = __roomRid,
                 //pAllotmentGroupRid = __allotmentHotelGroupRid,
                 pIsSpecialDate = actionResult.pAllotmentHotelResult.wIsSpecialDate,
                 pStartDate = actionResult.pAllotmentHotelResult.wStartDate,
@@ -151,7 +151,7 @@ namespace CRM.DataTests.StepDefinitions {
                 bPageNum = 1
             };
             string _msg = "";
-            var _list = __info.GetAllotmentHotel(_rt, ref _msg);
+            var _list = __info.GetAllotmentHotelLst(_rt, ref _msg);
             Assert.IsNotNull(_list);
             var _lst = _list.Where(x => x.wSeqNo == actionResult.pAllotmentHotelResult.wSeqNo);
             Assert.IsTrue(_lst.Count() == 2, String.Format("GetAllotmentHotel: record count({0}) is not correct", _lst.Count()));
@@ -179,9 +179,9 @@ namespace CRM.DataTests.StepDefinitions {
 
         [Then(@"GetAllotmentHotel should query nothing")]
         public void ThenGetAllotmentHotelShouldQueryNothing() {
-            GetAllotmentHotelRt _rt = new GetAllotmentHotelRt() {
-                pHotelRid = __hotelRid,
-                pRoomRid = __roomRid,
+            GetAllotmentHotelLstRt _rt = new GetAllotmentHotelLstRt() {
+                pHotelRID = __hotelRid,
+                pRoomRID = __roomRid,
                 //pAllotmentGroupRid = __allotmentHotelGroupRid,
                 pIsSpecialDate = actionResult.pAllotmentHotelResult.wIsSpecialDate,
                 pStartDate = actionResult.pAllotmentHotelResult.wStartDate,
@@ -190,7 +190,7 @@ namespace CRM.DataTests.StepDefinitions {
                 bPageNum = 1
             };
             string _msg = "";
-            var _list = __info.GetAllotmentHotel(_rt, ref _msg);
+            var _list = __info.GetAllotmentHotelLst(_rt, ref _msg);
             Assert.IsNotNull(_list);
             var _count = _list.Count(x => x.wSeqNo == actionResult.pAllotmentHotelResult.wSeqNo);
             Assert.IsTrue(__isDelete ? _count == 0 : _count == 2, String.Format("GetAllotmentHotel: record count{0} is not correct", _count));

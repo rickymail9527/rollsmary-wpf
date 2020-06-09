@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
-
     [DataContract]
-    public class GetSMSTemplateByPrefix_ShareRp : BaseListRp {
-
+    public class GetSMSTemplateByPrefix_ShareRp : BaseRp {
         [DataMember]
         public List<GetSMSTemplateByPrefixResult> wLst { get; set; }
     }

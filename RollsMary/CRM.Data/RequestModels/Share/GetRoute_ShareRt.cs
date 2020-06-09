@@ -2,23 +2,20 @@
 
 namespace CRM.Data.RequestModels.Share {
     [DataContract]
-    public class GetRoute_ShareRt : BaseListRt
-    {
+    public class GetRoute_ShareRt : BaseListRt {
         [DataMember]
-        public string pwRouteFrom { get; set; }
+        public string pRouteFrom { get; set; }
 
         [DataMember]
-        public string pwRouteTo { get; set; }
+        public string pRouteTo { get; set; }
 
         [DataMember]
-        public string pwVehicle { get; set; }
+        public string pVehicle { get; set; }
 
         [DataMember]
-        public string pwLangCd { get; set; }
+        public string pLangCd { get; set; }
 
         [DataMember]
-        public string pwStatus { get; set; }
-
+        public string pStatus { get; set; }
     }
-
 }

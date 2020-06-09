@@ -10,16 +10,12 @@
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:providers="clr-namespace:CRM.Master.Provider"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
     <local:BaseCore.Resources>
         <Color x:Key="LowlightColor">#FF4D4D4D</Color>
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-        <SolidColorBrush
-            x:Key="LowlightBrush"
-            Options:Freeze="True"
-            Color="{StaticResource LowlightColor}" />
+        <SolidColorBrush x:Key="LowlightBrush" Options:Freeze="True" Color="{StaticResource LowlightColor}" />
         <Style x:Key="LabelStyle" TargetType="{x:Type TextBlock}">
             <Setter Property="FontSize" Value="16" />
             <Setter Property="TextAlignment" Value="Right" />
@@ -36,8 +32,6 @@
                 <ResourceDictionary.MergedDictionaries>
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
                 </ResourceDictionary.MergedDictionaries>
-                <providers:DepartureSuggestionProvider x:Key="DepartureSuggestionProvider" />
-                <providers:ServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -47,10 +41,7 @@
             </ResourceDictionary>
         </DockPanel.Resources>
         <DockPanel DockPanel.Dock="Top">
-            <TextBlock
-                Margin="5,0,0,0"
-                Style="{StaticResource TextStyle_ModuleHeader}"
-                Text="{x:Static lang:Lang.wShiftHandover}" />
+            <TextBlock Margin="5,0,0,0" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.wShiftHandover}" />
         </DockPanel>
         <StackPanel DockPanel.Dock="Top" />
         <AdornerDecorator>
@@ -64,32 +55,19 @@
                     </ResourceDictionary>
                 </DockPanel.Resources>
                 <StackPanel Orientation="Vertical">
-                    <StackPanel
-                        Margin="0"
-                        IsEnabled="{Binding IsActive}"
-                        Orientation="Horizontal">
-                        <TextBlock
-                            Width="170"
-                            Style="{StaticResource LabelStyle}"
-                            TextAlignment="Right">
+                    <StackPanel Margin="0" IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                        <TextBlock Width="170" Style="{StaticResource LabelStyle}" TextAlignment="Right">
                             <Run Text="{x:Static lang:Lang.wShiftDate}" />
                             <Run Foreground="Red" Text="*" />
                         </TextBlock>
-                        <TextBox
-                            Width="220"
-                            Margin="5,0,0,0"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding ShowResultData.wShiftDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                        <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding ShowResultData.wShiftDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                             <i:Interaction.Behaviors>
                                 <basebehav:ClickSelectAllBehavior />
                             </i:Interaction.Behaviors>
                         </TextBox>
                     </StackPanel>
                     <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
-                        <TextBlock
-                            Width="170"
-                            Style="{StaticResource LabelStyle}"
-                            TextAlignment="Right">
+                        <TextBlock Width="170" Style="{StaticResource LabelStyle}" TextAlignment="Right">
                             <Run Text="{x:Static lang:Lang.wDepartment}" />
                             <Run Foreground="Red" Text="*" />
                         </TextBlock>
@@ -103,23 +81,15 @@
                             DisplayMember="Title"
                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                             MaxLength="50"
-                            Provider="{StaticResource ResourceKey=DepartureSuggestionProvider}"
                             Text="{Binding DepartureName, Mode=TwoWay}"
                             Watermark="">
                             <editors:AutoCompleteTextBox.SelectedItem>
-                                <Binding
-                                    Mode="TwoWay"
-                                    Path="SelectedDeparture"
-                                    UpdateSourceTrigger="PropertyChanged"
-                                    ValidatesOnDataErrors="True" />
+                                <Binding Mode="TwoWay" Path="SelectedDeparture" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                             </editors:AutoCompleteTextBox.SelectedItem>
                         </editors:AutoCompleteTextBox>
                     </StackPanel>
                     <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
-                        <TextBlock
-                            Width="170"
-                            Style="{StaticResource LabelStyle}"
-                            TextAlignment="Right">
+                        <TextBlock Width="170" Style="{StaticResource LabelStyle}" TextAlignment="Right">
                             <Run Text="{x:Static lang:Lang.wShiftPeriod}" />
                             <Run Foreground="Red" Text="*" />
                         </TextBlock>
@@ -132,10 +102,7 @@
                             SelectedValuePath="Key" />
                     </StackPanel>
                     <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
-                        <TextBlock
-                            Width="170"
-                            Style="{StaticResource LabelStyle}"
-                            TextAlignment="Right">
+                        <TextBlock Width="170" Style="{StaticResource LabelStyle}" TextAlignment="Right">
                             <Run Text="{x:Static lang:Lang.wServiceCounter}" />
                             <Run Foreground="Red" Text="*" />
                         </TextBlock>
@@ -149,23 +116,16 @@
                             DisplayMember="Title"
                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                             MaxLength="50"
-                            Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
+                            Provider="{Binding ServiceCounterLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=Title}}"
                             Text="{Binding ServiceCounterName, Mode=TwoWay}"
                             Watermark="">
                             <editors:AutoCompleteTextBox.SelectedItem>
-                                <Binding
-                                    Mode="TwoWay"
-                                    Path="SelectedServiceCounter"
-                                    UpdateSourceTrigger="PropertyChanged"
-                                    ValidatesOnDataErrors="True" />
+                                <Binding Mode="TwoWay" Path="SelectedServiceCounter" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                             </editors:AutoCompleteTextBox.SelectedItem>
                         </editors:AutoCompleteTextBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock
-                            Width="170"
-                            Style="{StaticResource LabelStyle}"
-                            TextAlignment="Right">
+                        <TextBlock Width="170" Style="{StaticResource LabelStyle}" TextAlignment="Right">
                             <Run Text="{x:Static lang:Lang.wRemark}" />
                             <Run Text=" " />
                         </TextBlock>
@@ -178,10 +138,7 @@
                             TextWrapping="Wrap" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock
-                            Width="170"
-                            Style="{StaticResource LabelStyle}"
-                            TextAlignment="Right">
+                        <TextBlock Width="170" Style="{StaticResource LabelStyle}" TextAlignment="Right">
                             <Run Text="{x:Static lang:Lang.wStatus}" />
                             <Run Foreground="Red" Text="*" />
                         </TextBlock>

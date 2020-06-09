@@ -268,8 +268,8 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetBookingFerryLst(pRt));
         }
 
-        public GetTicketPricingRp GetTicketPricing(GetTicketPricingRt pRt) {
-            return this.Invoke(_client => _client.GetTicketPricing(pRt));
+        public GetTicketPricingLstRp GetTicketPricingLst(GetTicketPricingLstRt pRt) {
+            return this.Invoke(_client => _client.GetTicketPricingLst(pRt));
         }
 
         public SetTicketPricingRp SetTicketPricing(SetTicketPricingRt pRt, ActionType pType) {
@@ -783,8 +783,8 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetAirportListForBooking(pRt));
         }
 
-        public GetHotelListRp GetHotelList(GetHotelListRt pRt) {
-            return this.Invoke(_client => _client.GetHotelList(pRt));
+        public GetHotelRp GetHotel(GetHotelRt pRt) {
+            return this.Invoke(_client => _client.GetHotel(pRt));
         }
     }
 }

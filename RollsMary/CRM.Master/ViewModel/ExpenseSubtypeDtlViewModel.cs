@@ -1,119 +1,94 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
-using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace CRM.Master.ViewModel {
-    /// <summary>
-    /// CRM > 基本管理 > 證件簽發地管理
-    /// </summary>
     public class ExpenseSubtypeDtlViewModel : ViewModelBase {
-        //Cleanup Action
+        #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
             if (__ucUpdatedbyVM != null) {
                 __ucUpdatedbyVM.Cleanup();
             }
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ExpenseSubtypeDtlViewModel>(TypeKey);
             /**************************************************************/
         }
-        #region private properties
-        private IMasterRepository _repository;
-        private GetExpenseSubtype_MasterResult _oldExpenseSubtypeResult;
-        #endregion private properties
+        #endregion
 
+        #region FIELDS
+        private IMasterRepository __repository;
+        #endregion
 
-        private ObservableCollection<GetExpenseType_MasterResult> __expenseTypeResultData;
-        public ObservableCollection<GetExpenseType_MasterResult> ExpenseTypeResultData {
-            get { return __expenseTypeResultData; }
-            set { Set(() => ExpenseTypeResultData, ref __expenseTypeResultData, value); }
-        }
-
-        private ObservableCollection<Option> _expenseCategoryLst;
-        public ObservableCollection<Option> ExpenseCategoryLst {
-            get { return this._expenseCategoryLst; }
-            set {
-                Set(() => ExpenseCategoryLst, ref _expenseCategoryLst, value);
-            }
-        }
-
-        private ObservableCollection<Option> _expenseTypeLst;
-        public ObservableCollection<Option> ExpenseTypeLst {
-            get { return this._expenseTypeLst; }
-            set {
-                Set(() => ExpenseTypeLst, ref _expenseTypeLst, value);
-            }
-        }
-
+        #region PROPERTY
         private UcUpdatedbyViewModel __ucUpdatedbyVM;
         public UcUpdatedbyViewModel UcUpdatedbyVM {
-            get {
-                //Load when using control
-                if (__ucUpdatedbyVM == null) {
-                    __ucUpdatedbyVM = new UcUpdatedbyViewModel();
-                }
-                return __ucUpdatedbyVM;
-            }
+            get { return __ucUpdatedbyVM ?? (__ucUpdatedbyVM = new UcUpdatedbyViewModel { IsShow = false }); }
         }
 
-
-        private Int32? __sequenceNo;
-        public Int32? SequenceNo {
-            get { return __sequenceNo; }
-            set {
-                Set(() => SequenceNo, ref __sequenceNo, value);
-            }
+        private GetExpenseSubtypeLstResult __oldExpenseSubtypeResult = new GetExpenseSubtypeLstResult { wStatus = 'A', wSeqNo = 1 };
+        private GetExpenseSubtypeLstResult __expenseSubtypeResult;
+        public GetExpenseSubtypeLstResult ExpenseSubtypeResult {
+            get { return __expenseSubtypeResult ?? (__expenseSubtypeResult = new GetExpenseSubtypeLstResult { wStatus = 'A', wSeqNo = 1 }); }
+            set { Set(() => ExpenseSubtypeResult, ref __expenseSubtypeResult, value); }
         }
-        private ObservableCollection<Option> _giftTypeLst;
+
+        private ObservableCollection<Option> __expenseTypeLst;
+        public ObservableCollection<Option> ExpenseTypeLst {
+            get { return __expenseTypeLst; }
+            set { Set(() => ExpenseTypeLst, ref __expenseTypeLst, value); }
+        }
+
+        private ObservableCollection<Option> __expenseCategoryLst;
+        public ObservableCollection<Option> ExpenseCategoryLst {
+            get { return __expenseCategoryLst; }
+            set { Set(() => ExpenseCategoryLst, ref __expenseCategoryLst, value); }
+        }
+
+        private ObservableCollection<Option> __giftTypeLst;
         public ObservableCollection<Option> GiftTypeLst {
-            get { return this._giftTypeLst; }
-            set {
-                Set(() => GiftTypeLst, ref _giftTypeLst, value);
-            }
+            get { return __giftTypeLst; }
+            set { Set(() => GiftTypeLst, ref __giftTypeLst, value); }
         }
-        private ObservableCollection<Option> _giftSubtypeLst;
+
+        private ObservableCollection<Option> __giftSubtypeLst;
         public ObservableCollection<Option> GiftSubtypeLst {
-            get { return this._giftSubtypeLst; }
-            set {
-                Set(() => GiftSubtypeLst, ref _giftSubtypeLst, value);
-            }
+            get { return __giftSubtypeLst; }
+            set { Set(() => GiftSubtypeLst, ref __giftSubtypeLst, value); }
         }
 
-        private ObservableCollection<Option> _statusLst;
+        private ObservableCollection<Option> __statusLst;
         public ObservableCollection<Option> StatusLst {
-            get { return this._statusLst; }
+            get { return __statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
+        }
+
+        private Option __selectedExpenseType;
+        public Option SelectedExpenseType {
+            get { return __selectedExpenseType; }
             set {
-                Set(() => StatusLst, ref _statusLst, value);
+                Set(() => SelectedExpenseType, ref __selectedExpenseType, value);
+                ExpenseSubtypeResult.wExpenseTypeId = (value?.Key).TryParse<long>();
             }
         }
 
-        private GetExpenseSubtype_MasterResult _ExpenseSubtypeResultData;
-        public GetExpenseSubtype_MasterResult ExpenseSubtypeResultData {
-            get { return _ExpenseSubtypeResultData; }
-            set {
-                Set(() => ExpenseSubtypeResultData, ref _ExpenseSubtypeResultData, value);
-            }
-        }
-
-        private bool __isActive;
-        public bool IsActive {
-            get { return __isActive; }
-            set {
-                Set(() => IsActive, ref __isActive, value);
-            }
+        private string __expenseTypeName;
+        public string ExpenseTypeName {
+            get { return __expenseTypeName; }
+            set { Set(() => ExpenseTypeName, ref __expenseTypeName, value); }
         }
 
         private string __giftTypeCode;
@@ -121,172 +96,124 @@ namespace CRM.Master.ViewModel {
             get { return __giftTypeCode; }
             set {
                 Set(() => GiftTypeCode, ref __giftTypeCode, value);
-                if (!string.IsNullOrEmpty(value))
-                    LoadGiftSubType();
-
-            }
-        }
-        private string __expenseTypeName;
-        public string ExpenseTypeName {
-            get { return __expenseTypeName; }
-            set {
-                Set(() => ExpenseTypeName, ref __expenseTypeName, value);
+                LoadGiftSubType(value);
             }
         }
 
-        private Option __selectedExpenseType;
-        public Option SelectedExpenseType {
-            get {
-                return __selectedExpenseType;
-            }
-            set {
-                Set(() => SelectedExpenseType, ref __selectedExpenseType, value);
-                if (ExpenseSubtypeResultData != null) {
-                    ExpenseSubtypeResultData.wExpenseTypeId = value != null ? Convert.ToInt64(value.Key) : 0;
-                }
-            }
+        private int? __sequenceNo = 1;
+        public int? SequenceNo {
+            get { return __sequenceNo; }
+            set { Set(() => SequenceNo, ref __sequenceNo, value); }
         }
+
+        private bool __isActive = true;
+        public bool IsActive {
+            get { return __isActive; }
+            set { Set(() => IsActive, ref __isActive, value); }
+        }
+        #endregion
+
+        #region CONSTRUCTOR
         public ExpenseSubtypeDtlViewModel(IMasterRepository pRepository) {
-            _repository = pRepository;
+            __repository = pRepository;
         }
+        #endregion
 
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.EXPENSESUBTYPEDTL;
             ModuleTitle = "EXPENSESUBTYPEDTL";
             TitleName = Lang.typeEXPENSESUBTYPEDTL_Core;
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
+            Set_CommandEnable(CommandLst.ResetCommand, false);
 
-            List<Task> _taskList = new List<Task>();
-            _taskList.Add(Task.Factory.StartNew(() => LoadExpenseTypeData()));
-            _taskList.Add(Task.Factory.StartNew(() => LoadData()));
-            Task.WaitAll(_taskList.ToArray());
-            ExpenseSubtypeResultData = new GetExpenseSubtype_MasterResult();
-            _oldExpenseSubtypeResult = new GetExpenseSubtype_MasterResult();
-            ExpenseSubtypeResultData.wStatus = (char)Status.Active;
-            IsActive = true;
-            GetExpenseSubtype_MasterResult _expenseSubtypeResult = ParamIn.bData as GetExpenseSubtype_MasterResult;
+            this.OnLoaded();
+        }
 
-            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                _oldExpenseSubtypeResult = ParamIn.bData as GetExpenseSubtype_MasterResult;
-                if (_expenseSubtypeResult != null) {
-                    if (_expenseSubtypeResult.wStatus.Equals((char)Status.Terminate)) {
-                        IsActive = false;
-                        Set_CommandEnable(CommandLst.ResetCommand, false);
-                    }
-                    ExpenseSubtypeResultData.RowID = _expenseSubtypeResult.RowID;
-                    ExpenseSubtypeResultData.wCode = _expenseSubtypeResult.wCode;
-                    ExpenseSubtypeResultData.wName = _expenseSubtypeResult.wName;
-                    ExpenseSubtypeResultData.wExpenseTypeId = _expenseSubtypeResult.wExpenseTypeId;
-                    if (ExpenseTypeLst != null && ExpenseTypeLst.Count > 0 && ExpenseSubtypeResultData.wExpenseTypeId > 0) {
-                        SelectedExpenseType = ExpenseTypeLst.Where(obj => obj.Key == ExpenseSubtypeResultData.wExpenseTypeId.ToString()).FirstOrDefault();
-                    }
-                    ExpenseSubtypeResultData.wExpCat = _expenseSubtypeResult.wExpCat;
-                    GiftTypeCode = ExpenseSubtypeResultData.wGiftType = _expenseSubtypeResult.wGiftType;
-                    ExpenseSubtypeResultData.wGiftSubtype = _expenseSubtypeResult.wGiftSubtype;
-                    ExpenseSubtypeResultData.wStatus = _expenseSubtypeResult.wStatus;
-                    ExpenseSubtypeResultData.wSeqNo = _expenseSubtypeResult.wSeqNo;
-                    SequenceNo = _expenseSubtypeResult.wSeqNo;
-                    UcUpdatedbyVM.wUpdByCName = _expenseSubtypeResult.wUpdByCName;
-                    UcUpdatedbyVM.wUpdDt = _expenseSubtypeResult.wUpdDt;
-                    UcUpdatedbyVM.wCreateDate = _expenseSubtypeResult.wCrtDt;
-                    UcUpdatedbyVM.wCreatedByCName = _expenseSubtypeResult.wCreatedByCName;
+        private async void OnLoaded() {
+            await this.LoadDropDownData();
+
+            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                var _lst = ParamIn.bData as ObservableCollection<GetExpenseSubtypeLstResult>;
+                SequenceNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
+                ExpenseSubtypeResult.wSeqNo = SequenceNo.Value;
+                __oldExpenseSubtypeResult.wSeqNo = SequenceNo.Value;
+            } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+                __oldExpenseSubtypeResult = ParamIn.bData as GetExpenseSubtypeLstResult;
+
+                if (__oldExpenseSubtypeResult != null) {
+                    ExpenseSubtypeResult.RowID = __oldExpenseSubtypeResult.RowID;
+                    ExpenseSubtypeResult.wCode = __oldExpenseSubtypeResult.wCode;
+                    ExpenseSubtypeResult.wName = __oldExpenseSubtypeResult.wName;
+                    ExpenseSubtypeResult.wExpenseTypeId = __oldExpenseSubtypeResult.wExpenseTypeId;
+                    ExpenseSubtypeResult.wExpCat = __oldExpenseSubtypeResult.wExpCat;
+                    ExpenseSubtypeResult.wGiftType = __oldExpenseSubtypeResult.wGiftType;
+                    ExpenseSubtypeResult.wGiftSubtype = __oldExpenseSubtypeResult.wGiftSubtype;
+                    ExpenseSubtypeResult.wStatus = __oldExpenseSubtypeResult.wStatus;
+                    ExpenseSubtypeResult.wSeqNo = __oldExpenseSubtypeResult.wSeqNo;
 
                     UcUpdatedbyVM.IsShow = true;
-                }
+                    UcUpdatedbyVM.wUpdDt = __oldExpenseSubtypeResult.wUpdDt;
+                    UcUpdatedbyVM.wUpdByCName = __oldExpenseSubtypeResult.wUpdByCName;
+                    UcUpdatedbyVM.wCreateDate = __oldExpenseSubtypeResult.wCrtDt;
+                    UcUpdatedbyVM.wCreatedByCName = __oldExpenseSubtypeResult.wCreatedByCName;
 
-            } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                ObservableCollection<GetExpenseSubtype_MasterResult> record = ParamIn.bData as ObservableCollection<GetExpenseSubtype_MasterResult>;
-                if (record != null && record.Count > 0) {
-                    ExpenseSubtypeResultData.wSeqNo = record.Max(obj => obj.wSeqNo) + 1;
-                    SequenceNo = record.Max(obj => obj.wSeqNo) + 1;
-                    _oldExpenseSubtypeResult.wSeqNo = SequenceNo.GetValueOrDefault();
+                    GiftTypeCode = __oldExpenseSubtypeResult.wGiftType;
+                    SequenceNo = __oldExpenseSubtypeResult.wSeqNo;
 
-                } else {
-                    if (_expenseSubtypeResult != null) {
-                        ExpenseSubtypeResultData.wExpenseTypeId = _expenseSubtypeResult.wExpenseTypeId;
-                        if (ExpenseTypeLst != null && ExpenseTypeLst.Count > 0 && ExpenseSubtypeResultData.wExpenseTypeId > 0) {
-                            SelectedExpenseType = ExpenseTypeLst.Where(obj => obj.Key == ExpenseSubtypeResultData.wExpenseTypeId.ToString()).FirstOrDefault();
-                        }
-                        _oldExpenseSubtypeResult.wExpenseTypeId = ExpenseSubtypeResultData.wExpenseTypeId;
+                    SelectedExpenseType = ExpenseTypeLst?.FirstOrDefault(item => item.Key == ExpenseSubtypeResult.wExpenseTypeId.ToString());
+
+                    this.IsActive = __oldExpenseSubtypeResult.wStatus == 'A';
+
+                    if (!this.IsActive) {
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
                     }
-                    ExpenseSubtypeResultData.wSeqNo = 1;
-                    SequenceNo = 1;
-                    _oldExpenseSubtypeResult.wSeqNo = SequenceNo.GetValueOrDefault();
                 }
-                UcUpdatedbyVM.IsShow = false;
-
-
-                _oldExpenseSubtypeResult.wStatus = ExpenseSubtypeResultData.wStatus;
             }
-
-            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
-               (string.Equals(ExpenseSubtypeResultData.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
-               string.Equals(ExpenseSubtypeResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
 
             base.Preload();
         }
 
-        #region Command
-
-        #region ResetCommand
-        public override void Run_ResetCommand() {
-            ExpenseSubtypeResultData = new GetExpenseSubtype_MasterResult();
-            base.Run_ResetCommand();
-        }
-        #endregion
-
-        #region SaveCommand
         public override bool Before_SaveCommand() {
             //消費類型
-            if (SelectedExpenseType == null) {
-                if (!string.IsNullOrWhiteSpace(ExpenseTypeName) && ExpenseTypeLst != null && ExpenseTypeLst.Count > 0) {
-                    if (ExpenseTypeLst.Where(obj => obj.Title == ExpenseTypeName).ToList().Count == 0) {
-                        ExpenseTypeName = string.Empty;
-                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wExpenseType)));
-                        return false;
-                    } else {
-                        SelectedExpenseType = ExpenseTypeLst.Where(dl => dl.Title == ExpenseTypeName).FirstOrDefault();
-                    }
-                } else if (!string.IsNullOrWhiteSpace(ExpenseTypeName) && (ExpenseTypeLst == null || ExpenseTypeLst.Count == 0)) {
+            if (SelectedExpenseType == null && !string.IsNullOrWhiteSpace(ExpenseTypeName)) {
+                SelectedExpenseType = ExpenseTypeLst?.FirstOrDefault(item => item.Title == ExpenseTypeName);
+                if (SelectedExpenseType == null) {
                     ExpenseTypeName = string.Empty;
                     ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wExpenseType)));
                     return false;
                 }
             }
-            if (string.IsNullOrEmpty(ExpenseSubtypeResultData.wCode) || ExpenseSubtypeResultData.wCode.Trim() == "") {
+
+            if (string.IsNullOrEmpty(ExpenseSubtypeResult.wCode)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wExpenseSubtype, " " + Lang.wCode)));
                 return false;
-            } else if (string.IsNullOrEmpty(ExpenseSubtypeResultData.wName) || ExpenseSubtypeResultData.wName.Trim() == "") {
+            } else if (string.IsNullOrWhiteSpace(ExpenseSubtypeResult.wName)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wExpenseSubtype, " " + Lang.wName)));
                 return false;
-            } else if (ExpenseSubtypeResultData.wExpenseTypeId <= 0) {
+            } else if (ExpenseSubtypeResult.wExpenseTypeId <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wExpenseSubtype, " " + Lang.msgExpenseTypeError)));
                 return false;
-            } else if (string.IsNullOrEmpty(ExpenseSubtypeResultData.wExpCat) || ExpenseSubtypeResultData.wExpCat.Trim() == "") {
+            } else if (string.IsNullOrWhiteSpace(ExpenseSubtypeResult.wExpCat)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wExpenseSubtype, " " + Lang.wExpenseCategory)));
                 return false;
-            } else if (string.IsNullOrEmpty(GiftTypeCode) || GiftTypeCode.Trim() == "") {
+            } else if (string.IsNullOrWhiteSpace(GiftTypeCode)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wExpenseSubtype, " " + Lang.wGiftType)));
                 return false;
-            } else if (string.IsNullOrEmpty(ExpenseSubtypeResultData.wGiftSubtype) || ExpenseSubtypeResultData.wGiftSubtype.Trim() == "") {
+            } else if (string.IsNullOrWhiteSpace(ExpenseSubtypeResult.wGiftSubtype)) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wExpenseSubtype, " " + Lang.msgGiftSubtypeError)));
                 return false;
-            } else if (ExpenseSubtypeResultData.wStatus == '\0') {
+            } else if (!new[] { 'A', 'T' }.Contains(ExpenseSubtypeResult.wStatus)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wExpenseSubtype, " " + Lang.wStatus)));
                 return false;
-            } else if (SequenceNo == null || SequenceNo.Equals(0)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wExpenseSubtype, " " + Lang.wSeqNo)));
-                return false;
-            } else if (string.IsNullOrEmpty(ExpenseSubtypeResultData.wSeqNo.ToString())) {
+            } else if (SequenceNo.GetValueOrDefault() == 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wExpenseSubtype, " " + Lang.wSeqNo)));
                 return false;
             }
@@ -295,157 +222,135 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_SaveCommand() {
-            try {
-                ExpenseSubtypeResultData.wGiftType = GiftTypeCode;
-                List<SetExpenseSubtypeResult> list = new List<SetExpenseSubtypeResult>();
-                list.Add(
-                     new SetExpenseSubtypeResult {
-                         RowId = ExpenseSubtypeResultData.RowID,
-                         wCode = ExpenseSubtypeResultData.wCode,
-                         wName = ExpenseSubtypeResultData.wName,
-                         wExpenseTypeId = ExpenseSubtypeResultData.wExpenseTypeId,
-                         wExpCat = ExpenseSubtypeResultData.wExpCat,
-                         wGiftType = ExpenseSubtypeResultData.wGiftType,
-                         wGiftSubtype = ExpenseSubtypeResultData.wGiftSubtype,
-                         wStatus = ExpenseSubtypeResultData.wStatus,
-                         //wSeqNo = ExpenseSubtypeResultData.wSeqNo,
-                         wSeqNo = (int)SequenceNo,
-                         wUpdBy = base.UpdateUserRid ?? 0,
-                         wUpdDt = DateTime.Now,
-                     });
+            if (!this.IsBusy) {
+                try {
+                    var pUpdBy = base.UpdateUserRid ?? 0;
+                    // 如果沒有經手人，拋出異常
+                    if (pUpdBy <= 0)
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
 
-                SetExpenseSubtypeRt rt = new SetExpenseSubtypeRt();
-                SetExpenseSubtypeRp _rp = new SetExpenseSubtypeRp();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
-                rt.bMainCompNo = LoginInfo.wCompMainNo;
-                _rp = _repository.SetExpenseSubtype(rt, ParamIn.bActionType);
-                if (!_rp.msg.Equals("OK")) {
-                    string _msg = _rp.msg.Replace("(50001)", "");
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Expense Type Details ", ParamIn.bActionType.ToString(), _msg));
+                    this.IsBusy = true;
 
-                } else {
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    Run_CloseCommand();
+                    var _rt = new SetExpenseSubtypeRt {
+                        bActionType = ParamIn.bActionType.ToString()[0],
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    _rt.pLst = new[] {
+                        new SetExpenseSubtypeResult {
+                             RowID = ExpenseSubtypeResult.RowID,
+                             wCode = ExpenseSubtypeResult.wCode,
+                             wName = ExpenseSubtypeResult.wName,
+                             wExpenseTypeId = ExpenseSubtypeResult.wExpenseTypeId,
+                             wExpCat = ExpenseSubtypeResult.wExpCat,
+                             wGiftType = GiftTypeCode,
+                             wGiftSubtype = ExpenseSubtypeResult.wGiftSubtype,
+                             wStatus = ExpenseSubtypeResult.wStatus,
+                             wSeqNo = SequenceNo.Value,
+                             wUpdBy = pUpdBy,
+                         }
+                    };
+
+                    var _rp = __repository.SetExpenseSubtype(_rt, ParamIn.bActionType);
+                    if (_rp.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+
+                        Run_CloseCommand();
+                    } else {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "ExpenseSubtype", ParamIn.bActionType.ToString(), _rp.msg));
+                    }
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "ExpenseSubtype", ParamIn.bActionType.ToString(), e.Message));
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "ExpenseSubtype", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
             }
-            base.Run_SaveCommand();
         }
-        #endregion
 
-        #region CloseCommand
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
                 IsDirty = CompareExpenseSubTypeDtl();
             }
+
             bool result = base.Before_CloseCommand();
+
             if (!result) {
                 Run_Base_Command(CommandLst.SaveCommand);
             }
+
             return result;
         }
         #endregion
 
-        #region DeleteComman
-        public override void Run_DelCommand() {
+        #region PRIVATE FUNCTION
+        private async Task LoadDropDownData() {
             try {
-                GetExpenseSubtype_MasterResult result = _oldExpenseSubtypeResult;
-                List<SetExpenseSubtypeResult> list = new List<SetExpenseSubtypeResult>();
-                list.Add(
-                    new SetExpenseSubtypeResult {
-                        RowId = result.RowID,
-                        wUpdBy = result.wUpdBy,
-                        wStatus = 'A'
-                    });
-                SetExpenseSubtypeRt rt = new SetExpenseSubtypeRt();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = 'D';
-                _repository.SetExpenseSubtype(rt, ActionType.DELETE);
-                if (_repository.SetExpenseSubtype(rt, ActionType.DELETE).msg.Equals("OK")) {
-                    base.Run_DelCommand();
-                    base.Run_CloseCommand();
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Contact Delete", ex.Message));
-            }
+                ObservableCollection<Option> _expenseTypeLst = null;
+                ObservableCollection<Option> _giftTypeLst = null;
+                ObservableCollection<Option> _expenseCategoryLst = null;
+                ObservableCollection<Option> _statusLst = null;
 
+                await Task.Run(() => {
+                    Parallel.Invoke(
+                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+                        () => _expenseTypeLst = this.LoadExpenseTypeLst(),
+                        () => _giftTypeLst = Helper.Utils.GetLookupList("GIFT_TYPE"),
+                        () => _expenseCategoryLst = Helper.Utils.GetLookupList("EXPENSE_CATEGORY"),
+                        () => _statusLst = new ObservableCollection<Option>(CRMStatusOptionLst.Options.Select(item => new Option { Title = item.Title, Key = item.Key })));
+                });
+
+                this.ExpenseTypeLst = _expenseTypeLst;
+                this.GiftTypeLst = _giftTypeLst;
+                this.ExpenseCategoryLst = _expenseCategoryLst;
+                this.StatusLst = _statusLst;
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
         }
-        #endregion
-        #endregion
+
+        private ObservableCollection<Option> LoadExpenseTypeLst() {
+            var _rt = new GetExpenseTypeLstRt {
+                pExpenseCategory = "",
+                pCode = "",
+                pName = "",
+                pStatus = ' ',
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _rp = __repository.GetExpenseTypeLst(_rt);
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(_rp.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+
+            return _lst;
+        }
+
+        private void LoadGiftSubType(string pGiftType) {
+            GiftSubtypeLst = Helper.Utils.GetLookupList("GIFT_SUB_TYPE", true, pGiftType);
+        }
+
         private bool CompareExpenseSubTypeDtl() {
-            if (ExpenseSubtypeResultData.wCode != _oldExpenseSubtypeResult.wCode)
+            if (ExpenseSubtypeResult.wCode != __oldExpenseSubtypeResult.wCode)
                 return true;
-            if (ExpenseSubtypeResultData.wExpCat != _oldExpenseSubtypeResult.wExpCat)
+            if (ExpenseSubtypeResult.wExpCat != __oldExpenseSubtypeResult.wExpCat)
                 return true;
-            if (ExpenseSubtypeResultData.wExpenseTypeId != _oldExpenseSubtypeResult.wExpenseTypeId)
+            if (ExpenseSubtypeResult.wExpenseTypeId != __oldExpenseSubtypeResult.wExpenseTypeId)
                 return true;
-            if (ExpenseSubtypeResultData.wGiftSubtype != _oldExpenseSubtypeResult.wGiftSubtype)
+            if (ExpenseSubtypeResult.wGiftSubtype != __oldExpenseSubtypeResult.wGiftSubtype)
                 return true;
-            if (GiftTypeCode != _oldExpenseSubtypeResult.wGiftType)
+            if (GiftTypeCode != __oldExpenseSubtypeResult.wGiftType)
                 return true;
-            if (ExpenseSubtypeResultData.wName != _oldExpenseSubtypeResult.wName)
+            if (ExpenseSubtypeResult.wName != __oldExpenseSubtypeResult.wName)
                 return true;
-            if (SequenceNo != _oldExpenseSubtypeResult.wSeqNo)
+            if (SequenceNo != __oldExpenseSubtypeResult.wSeqNo)
                 return true;
-            if (ExpenseSubtypeResultData.wStatus != _oldExpenseSubtypeResult.wStatus)
+            if (ExpenseSubtypeResult.wStatus != __oldExpenseSubtypeResult.wStatus)
                 return true;
 
             return false;
         }
-
-        char CurrentLineGrp {
-            get { return Convert.ToChar(string.IsNullOrEmpty(LoginInfo.wLineGrp) ? " " : LoginInfo.wLineGrp); }
-        }
-        private void LoadExpenseTypeData() {
-            IsBusy = true;
-            try {
-                GetExpenseTypeRp _u = _repository.GetExpenseType(new GetExpenseTypeRt { bPageSize = int.MaxValue, pwExpenseCategory = "", pwCode = "", pwName = "", pwStatus = ' ', bIp = LoginInfo.wCurrentIp });
-                if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                    ExpenseTypeResultData = new ObservableCollection<GetExpenseType_MasterResult>(_u.wLst.OrderBy(q => q.wCode));
-                    ObservableCollection<Option> expenseTypeLst = new ObservableCollection<Option>();
-                    foreach (GetExpenseType_MasterResult result in ExpenseTypeResultData.ToList())
-                        expenseTypeLst.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
-                    ExpenseTypeLst = expenseTypeLst;
-                } else {
-                    ExpenseTypeResultData = new ObservableCollection<GetExpenseType_MasterResult>();
-                    ShowMessage(DialogType.Information, string.Format("{1} - {0}", Lang.wExpenseSubtype, Lang.global_msgNoRecord));
-                }
-
-            } catch (Exception ex) {
-
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private void LoadData() {
-            IsBusy = true;
-            try {
-                ExpenseCategoryLst = Helper.Utils.GetLookupList("EXPENSE_CATEGORY");
-                GiftTypeLst = Helper.Utils.GetLookupList("GIFT_TYPE", true);
-
-                ObservableCollection<Option> statusList = new ObservableCollection<Option>();
-                foreach (Option result in CRMStatusOptionLst.Options)
-                    statusList.Add(new Option { Title = result.Title, Key = result.Key.ToString() });
-                StatusLst = statusList;
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private void LoadGiftSubType() {
-            GiftSubtypeLst = Helper.Utils.GetLookupList("GIFT_SUB_TYPE", true, GiftTypeCode);
-        }
-
+        #endregion
     }
 }

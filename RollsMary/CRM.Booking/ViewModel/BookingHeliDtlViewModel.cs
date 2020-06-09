@@ -1071,8 +1071,9 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadRoute() {
-            return CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst(false);
+            return CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst(true);
         }
+
         private void LoadProgramAgentLst() {
             var _rt = new GetProgramAgentLstRt { bIp = LoginInfo.wCurrentIp };
             var _rp = this.__repository.GetProgramAgentLst(_rt);
@@ -2569,7 +2570,7 @@ namespace CRM.Booking.ViewModel {
             UcDebitDateVM.UcUpdatedbyVM.wCreatedByCName = BookingHeliResult.wCreatedByCName;
 
             //即使被T掉的数据也能显示出来
-            SelectedRoute = CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst(true)?.FirstOrDefault(item => item.Key == BookingHeliResult.wRouteRid.ToString());
+            SelectedRoute = RouteLst.FirstOrDefault(item => item.Key == BookingHeliResult.wRouteRid.ToString());
         }
 
         private void UpdateBookingDataByCopy(SetBookingResult pBookingResult) {

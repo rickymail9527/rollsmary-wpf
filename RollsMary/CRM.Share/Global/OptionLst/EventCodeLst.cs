@@ -9,72 +9,49 @@ using System.Runtime.CompilerServices;
 
 namespace CRM.Share.Global.OptionLst {
     public static class EventCodeLst {
-        private static GetEventCodeListResult[] __eventCodeLst = null;
-        private static GetEventCodeList_ShareRp __eventCodeRp = null;
+        private static GetEventCodeLstRp __rp = null;
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static void ClearEventCodeLst() {
-            __eventCodeLst = null;
+        public static void Clearup() {
+            __rp = null;
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static GetEventCodeListResult[] GetEvenCodeLstResult(bool isIncludeTerminate = false) {
-            if (__eventCodeLst?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst.Length > 0) {
-                    __eventCodeLst = _rp.wLst;
-                } else {
-                    __eventCodeLst = null;
-                }
+        public static GetEventCodeLstRp Get() {
+            if (__rp == null) {
+                var _rt = new GetEventCodeLstRt() {
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _rp = new ShareRepository().GetEventCodeLst(_rt);
+
+                __rp = _rp?.msg == "OK" && _rp.wLst?.Length > 0 ? _rp : null;
             }
 
-            GetEventCodeListResult[] _eventCodeLst = null;
-
-            if (!isIncludeTerminate) {
-                _eventCodeLst = __eventCodeLst.Where(item => item.wStatus == 'A')?.ToArray();
-            } else {
-                _eventCodeLst = __eventCodeLst;
-            }
-
-            return __eventCodeLst;
+            return __rp;
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetEvenCodeLst(bool isIncludeTerminate = false) {
-            if (__eventCodeLst?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst.Length > 0) {
-                    __eventCodeLst = _rp.wLst;
-                } else {
-                    __eventCodeLst = null;
-                }
-            }
+        public static ObservableCollection<Option> Get(bool includeTerminate) {
+            var _rp = Get();
 
-            var _eventCodeLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " " } };
-            GetEventCodeListResult[] _lst = null;
+            var _lst = _rp?.msg == "OK" ? _rp.wLst : null;
 
-            if (!isIncludeTerminate) {
-                _lst = __eventCodeLst?.Where(item => item.wStatus == 'A')?.ToArray();
-            } else {
-                _lst = __eventCodeLst;
-            }
-            _eventCodeLst.AddRange(__eventCodeLst?.Select(result => new Option { Title = result.wEventCode + " - " + result.Name, Key = result.RowID.ToString() }));
+            _lst = _lst?.Where(item => includeTerminate || item.wStatus == 'A').ToArray();
+
+            var _eventCodeLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _eventCodeLst.AddRange(_lst?.Select(item => new Option { Title = item.wEventCode + " - " + item.Name, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
             return _eventCodeLst;
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static GetEventCodeList_ShareRp Get() {
-            if (__eventCodeRp == null) {
-                var _rt = new GetEventCodeList_ShareRt() {
-                    pStatus = null,
-                    pLangCd = LoginInfo.wUsrSysLang,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                var _repository = new ShareRepository();
-                __eventCodeRp = _repository.GetEventCodeList(_rt);
-            }
-            return __eventCodeRp;
+        public static GetEventCodeLstForShareResult[] GetEvenCodeLst(bool includeTerminate) {
+            var _rp = Get();
+
+            var _lst = _rp?.msg == "OK" ? _rp.wLst : null;
+
+            return _lst?.Where(item => includeTerminate || item.wStatus == 'A').ToArray();
         }
     }
 }

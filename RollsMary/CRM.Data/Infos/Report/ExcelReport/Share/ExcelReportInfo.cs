@@ -432,7 +432,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
                 var pAgentCodeIn = _xmlFilter.Attribute("pAgentCodeIn").Value;
                 var pDeptCd = _xmlFilter.Attribute("pDeptCd").Value;
-                var pCounterRid = _xmlFilter.Attribute("pCounterRid").Value;
+                var pCounterRID = _xmlFilter.Attribute("pCounterRid").Value;
                 var pFromDate = _xmlFilter.Attribute("pFromDate").Value;
                 var pToDate = _xmlFilter.Attribute("pToDate").Value;
                 var pTaskSheetStatus = _xmlFilter.Attribute("pTaskSheetStatus").Value;
@@ -441,7 +441,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     _lst = dc.GetRptTaskSheet(
                         pAgentCodeIn,
                         pDeptCd,
-                        pCounterRid,
+                        pCounterRID,
                         pFromDate.TryParse(default(DateTime?)),
                         pToDate.TryParse(default(DateTime?)),
                         pTaskSheetStatus,

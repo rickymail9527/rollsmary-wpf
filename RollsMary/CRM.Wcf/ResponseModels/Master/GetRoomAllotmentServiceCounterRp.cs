@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Master {
-
     [DataContract]
-    public class GetRoomAllotmentServiceCounterRp : BaseListRp {
-
+    public class GetRoomAllotmentServiceCounterRp : BaseRp {
         [DataMember]
         public List<GetRoomAllotmentServiceCounterResult> wLst { get; set; }
     }

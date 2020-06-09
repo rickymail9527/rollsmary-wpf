@@ -169,7 +169,7 @@ namespace CRM.Share.ViewModel.UserControls {
 
                 var rt = new SetDocument_ShareRt() {
                     bActionType = 'D',
-                    pDocumentModel = agentDocLst,
+                    pDocument = agentDocLst,
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bIp = LoginInfo.wCurrentIp
                 };
@@ -252,8 +252,8 @@ namespace CRM.Share.ViewModel.UserControls {
                     var _rp = await Task.Factory.StartNew(() => __repository.GetDocumentByRefTable(_rt));
                     if (_rp.msg == "OK") {
                         DocumentLstResultData?.Clear();
-                        if (_rp.pLst?.Length > 0)
-                            DocumentLstResultData = new ObservableCollection<GetDocumentByRefTable_ShareResult>(_rp.pLst);
+                        if (_rp.wLst?.Length > 0)
+                            DocumentLstResultData = new ObservableCollection<GetDocumentByRefTable_ShareResult>(_rp.wLst);
                     }
                 } catch (Exception e) {
                     ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);

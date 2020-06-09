@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
     [DataContract]
-    public class GetBookingRelatedExpTranLstRp : BaseListRp {
+    public class GetBookingRelatedExpTranLstRp : BaseRp {
         [DataMember]
         public List<GetBookingRelatedExpTranLstResult> wLst { get; set; }
     }

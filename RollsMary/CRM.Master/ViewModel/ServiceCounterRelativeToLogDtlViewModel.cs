@@ -15,6 +15,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Master.ViewModel {
     class ServiceCounterRelativeToLogDtlViewModel : ViewModelBase {
@@ -38,7 +39,7 @@ namespace CRM.Master.ViewModel {
 
         #region private properties
         private IMasterRepository __repository;
-        private List<GetPersonAuthByAgentCodeInResult> _personRelationShipsPersons;
+        private List<GetPersonByAgentCodeInResult> _personRelationShipsPersons;
         #endregion private properties
         #region Constructor
         public ServiceCounterRelativeToLogDtlViewModel(IMasterRepository pRepository) {
@@ -82,8 +83,8 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private List<GetPersonAuthByAgentCodeInResult> _relatedClientNameList;
-        public List<GetPersonAuthByAgentCodeInResult> RelatedClientNameList {
+        private List<GetPersonByAgentCodeInResult> _relatedClientNameList;
+        public List<GetPersonByAgentCodeInResult> RelatedClientNameList {
             get { return this._relatedClientNameList; }
             set {
                 Set(() => RelatedClientNameList, ref _relatedClientNameList, value);
@@ -100,8 +101,8 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private GetPersonAuthByAgentCodeInResult __selectedRelatedClient;
-        public GetPersonAuthByAgentCodeInResult SelectedRelatedClient {
+        private GetPersonByAgentCodeInResult __selectedRelatedClient;
+        public GetPersonByAgentCodeInResult SelectedRelatedClient {
             get { return this.__selectedRelatedClient; }
             set {
                 Set(() => SelectedRelatedClient, ref __selectedRelatedClient, value);
@@ -138,8 +139,8 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private ObservableCollection<GetPersonAuthByAgentCodeInResult> __PersonRelationshipByAgentCodeInLstData;
-        public ObservableCollection<GetPersonAuthByAgentCodeInResult> PersonRelationshipByAgentCodeInLstData {
+        private ObservableCollection<GetPersonByAgentCodeInResult> __PersonRelationshipByAgentCodeInLstData;
+        public ObservableCollection<GetPersonByAgentCodeInResult> PersonRelationshipByAgentCodeInLstData {
             get { return __PersonRelationshipByAgentCodeInLstData; }
             set { Set(() => PersonRelationshipByAgentCodeInLstData, ref __PersonRelationshipByAgentCodeInLstData, value); }
         }
@@ -353,7 +354,7 @@ namespace CRM.Master.ViewModel {
                     wIsImportant = ServiceCounterLogData.wIsImportantEvent,
                     wIsProcessed =ServiceCounterLogData.wEventStatus,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wCounterRid = ServiceCounterLogData.wCounterRid ?? 0
+                    wCounterRid = ServiceCounterLogData.wCounterRid
                 }},
                     bActionType = 'U',
                     bMainCompNo = LoginInfo.wCompMainNo
@@ -385,7 +386,7 @@ namespace CRM.Master.ViewModel {
                     wCrtBy = base.UpdateUserRid ?? 0,
                     wUpdBy = base.UpdateUserRid ?? 0,
                     wCrtDt=Convert.ToDateTime(ServiceDate),
-                    wCounterRid = ServiceCounterLogData.wCounterRid ?? 0
+                    wCounterRid = ServiceCounterLogData.wCounterRid
                 }},
                     bActionType = 'I',
                     bMainCompNo = LoginInfo.wCompMainNo
@@ -399,20 +400,17 @@ namespace CRM.Master.ViewModel {
         }
 
         private async void SearchAgentCode(string wAgentCodeIn) {
-            GetPersonAuthByAgentCodeInRt _rt = new GetPersonAuthByAgentCodeInRt() {
-                pAgentCodeIn = wAgentCodeIn.ToString(),
-                pCName = "",
-                bPageSize = 999,
-                bPageNum = 1,
+            var _rt = new GetPersonByAgentCodeInRt() {
+                pAgentCodeIn = wAgentCodeIn,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            GetPersonAuthByAgentCodeInRp _u = await __repository.GetPersonAuthByAgentCodeInAsync(_rt);
-            _personRelationShipsPersons = new List<GetPersonAuthByAgentCodeInResult>();
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                PersonRelationshipByAgentCodeInLstData = new ObservableCollection<GetPersonAuthByAgentCodeInResult>(_u.wLst);
-                foreach (GetPersonAuthByAgentCodeInResult result in _u.wLst) {
-                    _personRelationShipsPersons.Add(new GetPersonAuthByAgentCodeInResult { wSeqNo = result.wSeqNo, RowID = result.RowID, wRefRID = result.wRefRID, wCName = result.wCName });
+            var _u = await Task.Run(() => __repository.GetPersonByAgentCodeIn(_rt));
+            _personRelationShipsPersons = new List<GetPersonByAgentCodeInResult>();
+            if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
+                PersonRelationshipByAgentCodeInLstData = new ObservableCollection<GetPersonByAgentCodeInResult>(_u.wLst);
+                foreach (GetPersonByAgentCodeInResult result in _u.wLst) {
+                    _personRelationShipsPersons.Add(new GetPersonByAgentCodeInResult { wSeqNo = result.wSeqNo, RowID = result.RowID, wRefRID = result.wRefRID, wCName = result.wCName });
                 }
             }
             RelatedClientNameList = _personRelationShipsPersons;

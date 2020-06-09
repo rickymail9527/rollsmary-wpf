@@ -681,7 +681,7 @@ namespace CRM.Booking.ViewModel {
 
 
             if (!string.IsNullOrWhiteSpace(BookingPickUpResult.wDestination) || !string.IsNullOrWhiteSpace(BookingPickUpResult.wDepartAirport)) {
-                var _airportLst = CRM.Share.Global.OptionLst.AirportList.GetAirportLst(true);
+                var _airportLst = CRM.Share.Global.OptionLst.AirportLst.Get(true);
                 SelectedDestination = _airportLst?.FirstOrDefault(x => x.Key == BookingPickUpResult.wDestination);
                 SelectedDepartAirport = _airportLst?.FirstOrDefault(x => x.Key == BookingPickUpResult.wDepartAirport);
             }
@@ -1006,8 +1006,8 @@ namespace CRM.Booking.ViewModel {
                          () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                          () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
                          () => _pickUpLst = new ObservableCollection<Option>(CRMPickupDropOffLst.Options),
-                         () => _airportLst = AirportList.GetAirportLst(false),
-                         () => _supplierLst = TravelAgencyList.GetPickupTravelAgencyLst());
+                         () => _airportLst = Share.Global.OptionLst.AirportLst.Get(false),
+                         () => _supplierLst = TravelAgencyLst.GetPickupTravelAgencyLst());
                 });
 
                 PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR"));

@@ -41,15 +41,15 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        #region PRIVATE VARIABLES
+        #region FIELDS
         private IMasterRepository __repository;
 
         // 刷新操作是否已執行
         private bool __isResetSearchDone = false;
 
-        private string __routeFromKey;
-        private string __routeToKey;
-        private string __statusKey;
+        private string __status;
+        private string __routeFrom;
+        private string __routeTo;
         #endregion
 
         #region PROPERTY
@@ -72,7 +72,7 @@ namespace CRM.Master.ViewModel {
         public UcPagerViewModel UcPagerVM {
             get {
                 if (__ucPagerVM == null) {
-                    __ucPagerVM = new UcPagerViewModel { PageNum = 1, PageSize = 100 };
+                    __ucPagerVM = new UcPagerViewModel() { PageSize = 100, PageNum = 1 };
                     __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
 
@@ -80,16 +80,16 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private ObservableCollection<GetRoute_MasterResult> __ferryRouteLst;
-        public ObservableCollection<GetRoute_MasterResult> FerryRouteLst {
+        private ObservableCollection<GetRouteLstResult> __ferryRouteLst;
+        public ObservableCollection<GetRouteLstResult> FerryRouteLst {
             get { return __ferryRouteLst; }
             set { Set(() => FerryRouteLst, ref __ferryRouteLst, value); }
         }
 
-        private ObservableCollection<Option> _routeLst;
+        private ObservableCollection<Option> __routeLst;
         public ObservableCollection<Option> RouteLst {
-            get { return _routeLst; }
-            set { Set(() => RouteLst, ref _routeLst, value); }
+            get { return __routeLst; }
+            set { Set(() => RouteLst, ref __routeLst, value); }
         }
 
         private ObservableCollection<Option> __statusLst;
@@ -99,15 +99,15 @@ namespace CRM.Master.ViewModel {
         }
 
         #region Custom Query
+        private CustomQueryView __customQueryData;
+        public CustomQueryView CustomQueryData {
+            get { return __customQueryData ?? (__customQueryData = new CustomQueryView()); }
+        }
+
         private bool __sortedCustomQueryColumnAcsc;
         public bool SortedCustomQueryColumnAcsc {
             get { return __sortedCustomQueryColumnAcsc; }
             set { Set(() => SortedCustomQueryColumnAcsc, ref __sortedCustomQueryColumnAcsc, value); }
-        }
-
-        private CustomQueryView __customQueryData;
-        public CustomQueryView CustomQueryData {
-            get { return __customQueryData ?? (__customQueryData = new CustomQueryView()); }
         }
 
         private Option __visibleCustomQueryColumn;
@@ -131,14 +131,14 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         #region ICOMMAND
-        private ICommand __editRouteCommand;
-        public ICommand EditRouteCommand {
-            get { return __editRouteCommand ?? (__editRouteCommand = new RelayCommand<GetRoute_MasterResult>(EditRoute)); }
+        private ICommand __editCommand;
+        public ICommand EditCommand {
+            get { return __editCommand ?? (__editCommand = new RelayCommand<GetRouteLstResult>(Edit)); }
         }
 
-        private ICommand __removeRouteCommand;
-        public ICommand RemoveRouteCommand {
-            get { return __removeRouteCommand ?? (__removeRouteCommand = new RelayCommand<GetRoute_MasterResult>(RemoveRoute)); }
+        private ICommand __removeCommand;
+        public ICommand RemoveCommand {
+            get { return __removeCommand ?? (__removeCommand = new RelayCommand<GetRouteLstResult>(Remove)); }
         }
         #endregion
 
@@ -159,7 +159,6 @@ namespace CRM.Master.ViewModel {
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
-            Set_CommandEnable(CommandLst.SaveCommand, false);
 
             this.SearchStr = null;
 
@@ -179,12 +178,11 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() {
+            var _param = new ModelBase() {
                 bData = FerryRouteLst,
                 bActionType = ActionType.INSERT,
                 bFunctionCd = ViewModelCode.ROUTEFERRYDTL
             };
-
             CreatePopup(typeof(RouteFerryDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
             Run_Base_Command(CommandLst.SearchCommand);
@@ -210,12 +208,12 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteRoute(pParam.bData as GetRoute_MasterResult);
+            OnDeleteFerryRoute(pParam.bData as GetRouteLstResult);
         }
         #endregion
 
         #region PROPERTY CHANGE EVENTS
-        private async void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private async void UcPagerVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
@@ -243,8 +241,7 @@ namespace CRM.Master.ViewModel {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _routeLst = Helper.Utils.GetLookupList("FERRY_ROUTE_LOCATION"),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS")
-                        );
+                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"));
                 });
 
                 RouteLst = _routeLst;
@@ -261,7 +258,7 @@ namespace CRM.Master.ViewModel {
                 var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
-                    FerryRouteLst = new ObservableCollection<GetRoute_MasterResult>(list);
+                    FerryRouteLst = new ObservableCollection<GetRouteLstResult>(list);
                     UcPagerVM.RecordCount = list.First()?.wRecordCount ?? 0;
 
                     SearchPanelVM.ShowShortSearchPanel();
@@ -274,24 +271,23 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private GetRouteRp LoadData(int pageNum, int pageSize) {
-            var _rt = new GetRouteRt() {
-                pwVehicle = "FERRY",
-                pwRouteFrom = __routeFromKey,
-                pwRouteTo = __routeToKey,
-                pwStatus = __statusKey,
-                pSort = SortedCustomQueryColumn,
-                bPageNum = pageNum,
-                bPageSize = pageSize,
-                pwLangCd = LoginInfo.wUsrSysLang,
+        private GetRouteLstRp LoadData(int pPageNum, int pPageSize) {
+            var _rt = new GetRouteLstRt() {
+                pVehicle = "FERRY",
+                pRouteFrom = __routeFrom,
+                pRouteTo = __routeTo,
+                pStatus = __status,
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetRoute(_rt);
+            return __repository.GetRouteLst(_rt);
         }
 
-        private GetRoute_MasterResult[] LoadDataCallback(GetRouteRp _rp) {
-            GetRoute_MasterResult[] _lst = null;
+        private GetRouteLstResult[] LoadDataCallback(GetRouteLstRp _rp) {
+            var _lst = default(GetRouteLstResult[]);
 
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
@@ -337,9 +333,9 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        #region Function
-        private async void EditRoute(GetRoute_MasterResult result) {
-            ModelBase _param = new ModelBase() {
+        #region PRIVATE FUNCTION
+        private async void Edit(GetRouteLstResult result) {
+            var _param = new ModelBase() {
                 bRowID = result.RowID,
                 bData = result,
                 bActionType = ActionType.UPDATE,
@@ -353,60 +349,59 @@ namespace CRM.Master.ViewModel {
             this.IsBusy = false;
         }
 
-        private void RemoveRoute(GetRoute_MasterResult result) {
+        private void Remove(GetRouteLstResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result });
             }
         }
 
-        private async void OnDeleteRoute(GetRoute_MasterResult result) {
+        private async void OnDeleteFerryRoute(GetRouteLstResult result) {
             try {
                 // Check經手人，如果沒有，提示經手人錯誤
-                long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
-                if (_wUpdBy <= 0) {
+                long pUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                if (pUpdBy <= 0)
                     throw new ArgumentException(Lang.global_msgMissActionCode);
-                } else {
-                    this.IsBusy = true;
 
-                    var _rt = new SetRouteRt {
-                        bActionType = 'D',
-                        bMainCompNo = LoginInfo.wCompMainNo,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    _rt.pLst = new[] {
-                        new SetRouteResult {
-                            RowID = result.RowID,
-                            wStatus = 'A',
-                            wIsTwoWay = 'Y',
-                            wUpdBy = _wUpdBy
-                        }
-                    };
+                this.IsBusy = true;
 
-                    var _rp = await Task.Run(() => __repository.SetRoute(_rt, ActionType.DELETE));
-                    if (_rp.msg != "OK") {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Route Details ", "DELETE", _rp.msg));
-                    } else {
-                        CRM.Share.Global.OptionLst.RouteLst.ClearRouteLst(); //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
-
-                        await this.LoadData();
+                var _rt = new SetRouteRt {
+                    bActionType = 'D',
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                _rt.pLst = new[] {
+                    new SetRouteResult {
+                        RowID = result.RowID,
+                        wIsTwoWay = result.wIsTwoWay,
+                        wStatus = 'T',
+                        wUpdBy = pUpdBy
                     }
+                };
+
+                var _rp = await Task.Run(() => __repository.SetRoute(_rt, ActionType.DELETE));
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Ferry Route DELETE", _rp.msg));
+                } else {
+                    CRM.Share.Global.OptionLst.RouteLst.Cleanup(); //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
+
+                    await this.LoadData();
                 }
             } catch (Exception e) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Route Delete", e.Message));
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Ferry Route DELETE", e.Message));
             } finally {
                 IsBusy = false;
             }
         }
 
         private void GetFilterResult(bool pIsInit) {
-            __routeFromKey = null;
-            __routeToKey = null;
-            __statusKey = null;
+            __routeFrom = null;
+            __routeTo = null;
+            __status = null;
 
             if (!pIsInit) {
-                __routeFromKey = SearchPanelVM.UcList1VM.Key;
-                __routeToKey = SearchPanelVM.UcList2VM.Key;
-                __statusKey = SearchPanelVM.UcList3VM.Key;
+                __routeFrom = SearchPanelVM.UcList1VM.Key;
+                __routeTo = SearchPanelVM.UcList2VM.Key;
+                __status = SearchPanelVM.UcList3VM.Key;
             }
         }
 
@@ -481,7 +476,7 @@ namespace CRM.Master.ViewModel {
             CustomQueryData.VisibleColumn = new Option();
             CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList4VMItemPropertyChanged;
             CustomQueryData.VisibleColumn.PropertyChanged += OnUcList4VMItemPropertyChanged;
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetRoute_MasterResult));
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetRouteLstResult));
 
             //Avoid repeating property change after StartLoadingCustomQueryView
             SearchPanelVM.PropertyChanged -= SPVM_PropertyChanged;
@@ -498,7 +493,7 @@ namespace CRM.Master.ViewModel {
         }
 
         private void ResetCustomQuery() {
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetRoute_MasterResult));
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetRouteLstResult));
 
             SortedCustomQueryColumn = CustomQueryData.SortedColumn;
             SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
@@ -530,7 +525,7 @@ namespace CRM.Master.ViewModel {
         /// <param name="e"></param>
         private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
-                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetRoute_MasterResult), "", 0, (sender as Option).Key);
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetRouteLstResult), "", 0, (sender as Option).Key);
                 if ((sender as Option).Key != "")
                     AddPropertyChangedForColumnCheckBox();
 
@@ -571,8 +566,8 @@ namespace CRM.Master.ViewModel {
             try {
                 VisibleCustomColumn = null;
                 VisibleCustomColumn = sender as Option;
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
         }
         #endregion

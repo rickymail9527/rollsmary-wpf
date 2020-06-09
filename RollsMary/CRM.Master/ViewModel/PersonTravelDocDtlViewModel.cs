@@ -43,7 +43,7 @@ namespace CRM.Master.ViewModel {
 
         #region private properties
         private IMasterRepository _repository;
-        private GetPersonTravelDoc_MasterResult _oldPersonTravelDocResult;
+        private GetPersonTravelDocLstResult _oldPersonTravelDocResult;
         #endregion private properties
 
         private DateTime? _wExpiryDate;
@@ -102,8 +102,8 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private GetPersonTravelDoc_MasterResult _PersonTravelResultData;
-        public GetPersonTravelDoc_MasterResult PersonTravelResultData {
+        private GetPersonTravelDocLstResult _PersonTravelResultData;
+        public GetPersonTravelDocLstResult PersonTravelResultData {
             get { return _PersonTravelResultData; }
             set {
                 Set(() => PersonTravelResultData, ref _PersonTravelResultData, value);
@@ -182,11 +182,11 @@ namespace CRM.Master.ViewModel {
             }
 
             IsActive = true;
-            _oldPersonTravelDocResult = new GetPersonTravelDoc_MasterResult();
-            PersonTravelResultData = new GetPersonTravelDoc_MasterResult();
+            _oldPersonTravelDocResult = new GetPersonTravelDocLstResult();
+            PersonTravelResultData = new GetPersonTravelDocLstResult();
             PersonTravelResultData.wStatus = (char)Status.Active;
             _oldPersonTravelDocResult.wStatus = (char)Status.Active;
-            GetPersonTravelDoc_MasterResult _personTravelDocResult = ParamIn.bData as GetPersonTravelDoc_MasterResult;
+            GetPersonTravelDocLstResult _personTravelDocResult = ParamIn.bData as GetPersonTravelDocLstResult;
             if (_personTravelDocResult != null) {
                 PersonTravelResultData.wCName = _personTravelDocResult.wCName;
                 PersonTravelResultData.wEName = _personTravelDocResult.wEName;
@@ -217,7 +217,7 @@ namespace CRM.Master.ViewModel {
                     PersonTravelResultData.wRefRID = _personTravelDocResult.wRefRID;
                     PersonTravelResultData.wAgentCodeIn = _personTravelDocResult.wAgentCodeIn;
 
-                    GetPersonTravelDoc_MasterResult temp = new GetPersonTravelDoc_MasterResult();
+                    GetPersonTravelDocLstResult temp = new GetPersonTravelDocLstResult();
                     RollsMary.Share.Utils.CopyClassProperties(PersonTravelResultData, ref temp);
                     _oldPersonTravelDocResult = temp;
                     if (SelectedImageList.Count <= 0) {
@@ -247,7 +247,7 @@ namespace CRM.Master.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            PersonTravelResultData = new GetPersonTravelDoc_MasterResult();
+            PersonTravelResultData = new GetPersonTravelDocLstResult();
             base.Run_ResetCommand();
         }
         #endregion
@@ -626,7 +626,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0,
                         wUpdDt = DateTime.Now,
                     });
-                    rt.pDocumentModel = GetDocumentResultList.ToArray();
+                    rt.pDocumentLst = GetDocumentResultList.ToArray();
                     rt.bUsrId = LoginInfo.wUserId;
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
                     rt.bActionType = 'D';
@@ -727,7 +727,7 @@ namespace CRM.Master.ViewModel {
             };
             GetDocumentByRowIDRp _u = _repository.GetDocumentByRowID(_rt);
             if (_u.msg == "OK") {
-                if (_u.wRecordCount > 0) {
+                if (_u.wLst?.Length > 0) {
                     try {
                         GetDocumentByRowID_MasterResult[] _lst = _u.wLst;
                         foreach (var pLst in _lst) {
@@ -807,7 +807,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0,
                         wUpdDt = DateTime.Now,
                     });
-                    rt.pDocumentModel = GetDocumentResultList.ToArray();
+                    rt.pDocumentLst = GetDocumentResultList.ToArray();
                     rt.bUsrId = LoginInfo.wUserId;
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
                     rt.bActionType = 'D';

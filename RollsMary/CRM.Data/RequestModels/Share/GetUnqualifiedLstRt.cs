@@ -6,12 +6,16 @@ namespace CRM.Data.RequestModels.Share {
     public class GetUnqualifiedLstRt : BaseListRt {
         [DataMember]
         public string pDeptCd { get; set; }
+
         [DataMember]
         public string pUnqualifiedType { get; set; }
+
         [DataMember]
         public string pReason { get; set; }
+
         [DataMember]
         public DateTime? pFromDate { get; set; }
+
         [DataMember]
         public DateTime? pToDate { get; set; }
 
@@ -20,7 +24,5 @@ namespace CRM.Data.RequestModels.Share {
 
         [DataMember]
         public string pUnqualifiedStatus { get; set; }
-
-
     }
 }

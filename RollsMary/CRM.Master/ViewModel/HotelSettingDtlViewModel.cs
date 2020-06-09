@@ -30,20 +30,20 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        #region PRIVATE FIELDS
+        #region FIELDS
         private IMasterRepository __repository;
         #endregion
 
         #region PROPERTY
         private UcUpdatedbyViewModel __ucUpdatedByVM;
         public UcUpdatedbyViewModel UcUpdatedbyVM {
-            get { return __ucUpdatedByVM ?? (__ucUpdatedByVM = new UcUpdatedbyViewModel()); }
+            get { return __ucUpdatedByVM ?? (__ucUpdatedByVM = new UcUpdatedbyViewModel { IsShow = false }); }
         }
 
-        private GetHotel_MasterResult __oldHotelResult = new GetHotel_MasterResult();
-        private GetHotel_MasterResult __hotelResult;
-        public GetHotel_MasterResult HotelResult {
-            get { return __hotelResult ?? (__hotelResult = new GetHotel_MasterResult { wStatus = 'A' }); }
+        private GetHotelLstResult __oldHotelResult = new GetHotelLstResult { wStatus = 'A' };
+        private GetHotelLstResult __hotelResult;
+        public GetHotelLstResult HotelResult {
+            get { return __hotelResult ?? (__hotelResult = new GetHotelLstResult { wStatus = 'A' }); }
             set { Set(() => HotelResult, ref __hotelResult, value); }
         }
 
@@ -102,12 +102,6 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private int? __sequenceNo;
-        public int? SequenceNo {
-            get { return __sequenceNo; }
-            set { Set(() => SequenceNo, ref __sequenceNo, value); }
-        }
-
         private Option __selectedRegion;
         public Option SelectedRegion {
             get { return __selectedRegion; }
@@ -115,12 +109,6 @@ namespace CRM.Master.ViewModel {
                 Set(() => SelectedRegion, ref __selectedRegion, value);
                 HotelResult.wLocation = (value?.Key).IsNull(string.Empty);
             }
-        }
-
-        private bool __isAllotment = true;
-        public bool IsAllotment {
-            get { return __isAllotment; }
-            set { Set(() => IsAllotment, ref __isAllotment, value); }
         }
 
         private bool __isGetKey_RoomService;
@@ -133,6 +121,24 @@ namespace CRM.Master.ViewModel {
         public bool IsGetKey_HotelDesktop {
             get { return __isGetKey_HotelDesktop; }
             set { Set(() => IsGetKey_HotelDesktop, ref __isGetKey_HotelDesktop, value); }
+        }
+
+        private bool __isAllotment = true;
+        public bool IsAllotment {
+            get { return __isAllotment; }
+            set { Set(() => IsAllotment, ref __isAllotment, value); }
+        }
+
+        private int? __sequenceNo;
+        public int? SequenceNo {
+            get { return __sequenceNo; }
+            set { Set(() => SequenceNo, ref __sequenceNo, value); }
+        }
+
+        private bool __isActive = true;
+        public bool IsActive {
+            get { return __isActive; }
+            set { Set(() => IsActive, ref __isActive, value); }
         }
         #endregion
 
@@ -170,11 +176,11 @@ namespace CRM.Master.ViewModel {
         private void OnLoaded() {
             this.LoadDropDownData();
 
-            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                var _lst = ParamIn.bData as ObservableCollection<GetHotel_MasterResult>;
-
+            if (ParamIn.bActionType == ActionType.INSERT) {
+                var _lst = ParamIn.bData as ObservableCollection<GetHotelLstResult>;
                 SequenceNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
-                HotelResult.wSeqNo = SequenceNo.GetValueOrDefault(1);
+
+                HotelResult.wSeqNo = SequenceNo.Value;
                 HotelResult.wCurrCode = "HKD";
                 HotelResult.wIsSunTrip = 'N';
                 HotelResult.wGetKeyMethod = "1";
@@ -183,94 +189,91 @@ namespace CRM.Master.ViewModel {
                 __oldHotelResult.wCurrCode = HotelResult.wCurrCode;
                 __oldHotelResult.wStatus = HotelResult.wStatus;
                 __oldHotelResult.wSeqNo = HotelResult.wSeqNo;
-                __oldHotelResult.wIsSunTrip = 'N';
-                __oldHotelResult.wIsBase = '1';
-                __oldHotelResult.wGetKeyMethod = "1";
-                __oldHotelResult.wHasWIFI = 'Y';
+                __oldHotelResult.wIsSunTrip = HotelResult.wIsSunTrip;
+                __oldHotelResult.wGetKeyMethod = HotelResult.wGetKeyMethod;
+                __oldHotelResult.wHasWIFI = HotelResult.wHasWIFI;
+            } else if (ParamIn.bActionType == ActionType.UPDATE) {
+                __oldHotelResult = ParamIn.bData as GetHotelLstResult;
 
-                UcUpdatedbyVM.IsShow = false;
-            } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                var _hotelResult = __oldHotelResult = ParamIn.bData as GetHotel_MasterResult;
-
-                if (_hotelResult != null) {
-                    SequenceNo = _hotelResult.wSeqNo;
-                    IsAllotment = _hotelResult.wIsBase == '1';
-                    IsGetKey_RoomService = _hotelResult.wGetKeyMethod == "1" || _hotelResult.wGetKeyMethod == "3";
-                    IsGetKey_HotelDesktop = _hotelResult.wGetKeyMethod == "2" || _hotelResult.wGetKeyMethod == "3";
-
-                    HotelResult.RowID = _hotelResult.RowID;
-                    HotelResult.wHotelCode = _hotelResult.wHotelCode;
-                    HotelResult.wName = _hotelResult.wName;
-                    HotelResult.wHotelEname = _hotelResult.wHotelEname;
-                    HotelResult.wJname = _hotelResult.wJname;
-                    HotelResult.wThname = _hotelResult.wThname;
-                    HotelResult.wKname = _hotelResult.wKname;
-                    HotelResult.wStatus = _hotelResult.wStatus;
-                    HotelResult.wLocation = _hotelResult.wLocation;
-                    HotelResult.wDistrictCd = _hotelResult.wDistrictCd;
-                    HotelResult.wIsBase = _hotelResult.wIsBase;
-                    HotelResult.wCurrCode = _hotelResult.wCurrCode;
-                    HotelResult.wAddress = _hotelResult.wAddress;
-                    HotelResult.wRemark = _hotelResult.wRemark;
-                    HotelResult.wSMSRemark = _hotelResult.wSMSRemark;
-                    HotelResult.wSeqNo = _hotelResult.wSeqNo;
-                    HotelResult.wGetKeyMethod = _hotelResult.wGetKeyMethod;
-                    HotelResult.wIsSunTrip = _hotelResult.wIsSunTrip;
-                    HotelResult.wDebitServiceCounter = _hotelResult.wDebitServiceCounter;
-                    HotelResult.wHasWIFI = _hotelResult.wHasWIFI;
-                    HotelResult.wNeedEntrancePaper = _hotelResult.wNeedEntrancePaper;
-                    HotelResult.wEntrancePaperTips = _hotelResult.wEntrancePaperTips;
-                    HotelResult.wRoomServiceDesc = _hotelResult.wRoomServiceDesc;
-                    HotelResult.wHotelDesktopDesc = _hotelResult.wHotelDesktopDesc;
-                    HotelResult.wNeedPassengerName = _hotelResult.wNeedPassengerName;
-                    HotelResult.wNeedPassengerID = _hotelResult.wNeedPassengerID;
-                    HotelResult.wNeedPassengerBirthday = _hotelResult.wNeedPassengerBirthday;
-                    HotelResult.wNeedUploadID = _hotelResult.wNeedUploadID;
-                    HotelResult.wUploadIDType = _hotelResult.wUploadIDType;
-                    HotelResult.wRoomQtyOfPerID = _hotelResult.wRoomQtyOfPerID;
+                if (__oldHotelResult != null) {
+                    HotelResult.RowID = __oldHotelResult.RowID;
+                    HotelResult.wHotelCode = __oldHotelResult.wHotelCode;
+                    HotelResult.wName = __oldHotelResult.wName;
+                    HotelResult.wHotelEname = __oldHotelResult.wHotelEname;
+                    HotelResult.wJname = __oldHotelResult.wJname;
+                    HotelResult.wThname = __oldHotelResult.wThname;
+                    HotelResult.wKname = __oldHotelResult.wKname;
+                    HotelResult.wStatus = __oldHotelResult.wStatus;
+                    HotelResult.wLocation = __oldHotelResult.wLocation;
+                    HotelResult.wDistrictCd = __oldHotelResult.wDistrictCd;
+                    HotelResult.wIsBase = __oldHotelResult.wIsBase;
+                    HotelResult.wCurrCode = __oldHotelResult.wCurrCode;
+                    HotelResult.wAddress = __oldHotelResult.wAddress;
+                    HotelResult.wRemark = __oldHotelResult.wRemark;
+                    HotelResult.wSMSRemark = __oldHotelResult.wSMSRemark;
+                    HotelResult.wSeqNo = __oldHotelResult.wSeqNo;
+                    HotelResult.wGetKeyMethod = __oldHotelResult.wGetKeyMethod;
+                    HotelResult.wIsSunTrip = __oldHotelResult.wIsSunTrip;
+                    HotelResult.wDebitServiceCounter = __oldHotelResult.wDebitServiceCounter;
+                    HotelResult.wHasWIFI = __oldHotelResult.wHasWIFI;
+                    HotelResult.wNeedEntrancePaper = __oldHotelResult.wNeedEntrancePaper;
+                    HotelResult.wEntrancePaperTips = __oldHotelResult.wEntrancePaperTips;
+                    HotelResult.wRoomServiceDesc = __oldHotelResult.wRoomServiceDesc;
+                    HotelResult.wHotelDesktopDesc = __oldHotelResult.wHotelDesktopDesc;
+                    HotelResult.wNeedPassengerName = __oldHotelResult.wNeedPassengerName;
+                    HotelResult.wNeedPassengerID = __oldHotelResult.wNeedPassengerID;
+                    HotelResult.wNeedPassengerBirthday = __oldHotelResult.wNeedPassengerBirthday;
+                    HotelResult.wNeedUploadID = __oldHotelResult.wNeedUploadID;
+                    HotelResult.wUploadIDType = __oldHotelResult.wUploadIDType;
+                    HotelResult.wRoomQtyOfPerID = __oldHotelResult.wRoomQtyOfPerID;
 
                     UcUpdatedbyVM.IsShow = true;
-                    UcUpdatedbyVM.wUpdByCName = _hotelResult.wUpdByCName;
-                    UcUpdatedbyVM.wUpdDt = _hotelResult.wUpdDt;
-                    UcUpdatedbyVM.wCreateDate = _hotelResult.wCrtDt;
-                    UcUpdatedbyVM.wCreatedByCName = _hotelResult.wCreatedByCName;
+                    UcUpdatedbyVM.wCreateDate = __oldHotelResult.wCrtDt;
+                    UcUpdatedbyVM.wCreatedByCName = __oldHotelResult.wCreatedByCName;
+                    UcUpdatedbyVM.wUpdDt = __oldHotelResult.wUpdDt;
+                    UcUpdatedbyVM.wUpdByCName = __oldHotelResult.wUpdByCName;
+
+                    SequenceNo = __oldHotelResult.wSeqNo;
+                    IsAllotment = __oldHotelResult.wIsBase == '1';
+                    IsGetKey_RoomService = __oldHotelResult.wGetKeyMethod == "1" || __oldHotelResult.wGetKeyMethod == "3";
+                    IsGetKey_HotelDesktop = __oldHotelResult.wGetKeyMethod == "2" || __oldHotelResult.wGetKeyMethod == "3";
+
+                    this.IsActive = __oldHotelResult.wStatus == 'A';
+
+                    if (!this.IsActive) {
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                    }
                 }
             }
 
-            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
-                _lst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "DISTRICT" && item.wStatus == 'A' && item.wParentCode == HotelResult.wLocation).Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode }));
+            if (ParamIn.bActionType == ActionType.UPDATE) {
+                var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+                _lst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "DISTRICT" && item.wParentCode == HotelResult.wLocation).Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode, IsEnabled = item.wStatus == 'A' }));
 
                 DistrictLst = _lst;
             }
 
-            if (RegionLst?.Count > 0 && !string.IsNullOrWhiteSpace(HotelResult.wLocation))
-                SelectedRegion = RegionLst.FirstOrDefault(item => item.Key == HotelResult.wLocation);
-
-            if (ServiceCounterLst?.Count > 0 && HotelResult.wDebitServiceCounter > 0)
-                SelectedDebitCounter = ServiceCounterLst.FirstOrDefault(item => item.Key == HotelResult.wDebitServiceCounter.ToString());
+            SelectedRegion = RegionLst?.FirstOrDefault(item => item.Key == HotelResult.wLocation);
+            SelectedDebitCounter = ServiceCounterLst?.FirstOrDefault(item => item.Key == HotelResult.wDebitServiceCounter.ToString());
 
             base.Preload();
         }
 
         public override bool Before_SaveCommand() {
             if (string.IsNullOrWhiteSpace(HotelResult.wHotelCode)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotel, " " + Lang.wCode)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wCode));
                 return false;
             } else if (string.IsNullOrWhiteSpace(HotelResult.wName)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotel, " " + Lang.wName)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wName));
                 return false;
             } else if (string.IsNullOrWhiteSpace(HotelResult.wLocation)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotel, " " + Lang.msgLocationError)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wLocation));
                 return false;
             } else if (string.IsNullOrWhiteSpace(HotelResult.wCurrCode)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotel, " " + Lang.msgCurrencyError)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wCurrCode));
                 return false;
-            } else if (SequenceNo == null) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAirport, " " + Lang.wSeqNo)));
-                return false;
-            } else if (string.IsNullOrEmpty(HotelResult.wSeqNo.ToString())) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAirport, " " + Lang.wSeqNo)));
+            } else if (SequenceNo.GetValueOrDefault() == 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wSeqNo));
                 return false;
             } else if (!Regex.IsMatch(HotelResult.wHotelCode, @"^[A-Za-z_0-9-]+$")) {
                 ShowMessage(DialogType.Caution, Lang.msgHotelCodeFormat);
@@ -310,7 +313,7 @@ namespace CRM.Master.ViewModel {
                             wJname = HotelResult.wJname.IsNull(string.Empty),
                             wThname = HotelResult.wThname.IsNull(string.Empty),
                             wKname = HotelResult.wKname.IsNull(string.Empty),
-                            wRegion = HotelResult.wLocation,
+                            wRegion = HotelResult.wLocation.IsNull(string.Empty),
                             wDistrictCd = HotelResult.wDistrictCd.IsNull(string.Empty),
                             wCurrCode = HotelResult.wCurrCode,
                             wIsBase = IsAllotment ? '1' : '0',
@@ -333,8 +336,6 @@ namespace CRM.Master.ViewModel {
                             wUploadIDType = HotelResult.wUploadIDType.IsNull(string.Empty),
                             wRoomQtyOfPerID = HotelResult.wRoomQtyOfPerID,
                             wStatus = HotelResult.wStatus == 'T' ? 'T' : 'A',
-                            wCrtBy = pUpdBy,
-                            wCrtDt = DateTime.Now,
                             wUpdBy = pUpdBy,
                             wUpdDt = DateTime.Now,
                         }
@@ -342,7 +343,7 @@ namespace CRM.Master.ViewModel {
 
                     var _rp = await Task.Run(() => __repository.SetHotel(_rt, ParamIn.bActionType));
                     if (_rp.msg == "OK") {
-                        CRM.Share.Global.OptionLst.HotelLst.Clear(); //酒店設定有更改就要清空HotelLst,以便從新Load數據
+                        CRM.Share.Global.OptionLst.HotelLst.Cleanup(); //酒店設定有更改就要清空HotelLst,以便從新Load數據
 
                         Run_CloseCommand();
                     } else {
@@ -360,7 +361,7 @@ namespace CRM.Master.ViewModel {
 
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
-                IsDirty = CompareHotelSetting();
+                IsDirty = CompareHotelDtl();
             }
 
             bool result = base.Before_CloseCommand();
@@ -370,47 +371,6 @@ namespace CRM.Master.ViewModel {
             }
 
             return result;
-        }
-
-        public override async void Run_DelCommand() {
-            if (!this.IsBusy && __oldHotelResult != null) {
-                try {
-                    var pUpdBy = base.UpdateUserRid ?? 0;
-                    // 如果沒有經手人，拋出異常
-                    if (pUpdBy <= 0)
-                        throw new ArgumentException(Lang.global_msgMissActionCode);
-
-                    this.IsBusy = true;
-
-                    var _rt = new SetHotelRt {
-                        bActionType = 'D',
-                        bMainCompNo = LoginInfo.wCompMainNo,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    _rt.pLst = new[] {
-                        new SetHotelResult {
-                            RowID = __oldHotelResult.RowID,
-                            wUpdBy = pUpdBy,
-                            wStatus = 'T',
-                            wIsBase = '0',
-                        }
-                    };
-
-                    var _rp = await Task.Run(() => __repository.SetHotel(_rt, ActionType.DELETE));
-                    if (_rp.msg == "OK") {
-                        CRM.Share.Global.OptionLst.HotelLst.Clear(); //酒店設定有更改就要清空HotelLst,以便從新Load數據
-
-                        base.Run_DelCommand();
-                        base.Run_CloseCommand();
-                    } else {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel ", ParamIn.bActionType.ToString(), _rp.msg));
-                    }
-                } catch (Exception e) {
-                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Delete", e.Message));
-                } finally {
-                    this.IsBusy = false;
-                }
-            }
         }
         #endregion
 
@@ -425,21 +385,21 @@ namespace CRM.Master.ViewModel {
             DistrictLst?.Clear();
 
             if (!string.IsNullOrWhiteSpace(pRegion)) {
-                var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
-                _lst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "DISTRICT" && item.wStatus == 'A' && item.wParentCode == pRegion).Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode }));
+                var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+                _lst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "DISTRICT" && item.wParentCode == HotelResult.wLocation).Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode, IsEnabled = item.wStatus == 'A' }));
 
                 DistrictLst = _lst;
             }
         }
 
         private ObservableCollection<Option> LoadServiceCounter() {
-            var _list = new ObservableCollection<Option>();
-            _list.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
-            return _list;
+            return _lst;
         }
 
-        private bool CompareHotelSetting() {
+        private bool CompareHotelDtl() {
             if (HotelResult.wAddress != __oldHotelResult.wAddress)
                 return true;
             else if (HotelResult.wHotelCode != __oldHotelResult.wHotelCode)

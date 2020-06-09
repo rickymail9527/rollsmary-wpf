@@ -1,5 +1,4 @@
 ﻿namespace CRM.Share.Global.Constants {
-
     public enum FlightType {
         None = 0,
         Domestic = 1,

@@ -9,6 +9,7 @@
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <local:BaseCore.Resources>
+        <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <convert:CRMLookupConverter x:Key="CRMLookupConverter" />
     </local:BaseCore.Resources>
@@ -20,8 +21,6 @@
             <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM, Mode=OneWay}" />
             <b:ListViewEx
                 b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
-                b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
-                b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
                 ItemsSource="{Binding HotelRoomPriceLst, Mode=OneWay}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible"
@@ -32,16 +31,16 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Command="{Binding Path=DataContext.EditHotelRoomPriceCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                        <Button Command="{Binding Path=DataContext.RemoveHotelRoomPriceCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" IsEnabled="{Binding wStatus, Converter={Comparison}, ConverterParameter='A'}" Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                        <Button Command="{Binding Path=Value.EditCommand, Source={StaticResource DataContextProxy}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <Button Command="{Binding Path=Value.RemoveCommand, Source={StaticResource DataContextProxy}}" CommandParameter="{Binding}" IsEnabled="{Binding wStatus, Converter={Comparison}, ConverterParameter='A'}" Style="{StaticResource ButtonStyle_ListView_Del}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  酒店名稱  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wHotelName" DisplayMemberBinding="{Binding wHotelName}" Header="{x:Static lang:Lang.txtQueryHotelName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wHotelName}" Header="{x:Static lang:Lang.txtQueryHotelName}" />
                         <!--  房間類型  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wHotelRoomName" DisplayMemberBinding="{Binding wHotelRoomName}" Header="{x:Static lang:Lang.txtQueryHotelRoomName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wHotelRoomName}" Header="{x:Static lang:Lang.txtQueryHotelRoomName}" />
                         <!--  特別日子  -->
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsSpecialDate}">
                             <GridViewColumn.CellTemplate>
@@ -51,19 +50,19 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  貨幣  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wCurrCode" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource CRMLookupConverter}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.txtQueryCurrCode}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource CRMLookupConverter}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.txtQueryCurrCode}" />
                         <!--  開始日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wStartDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryStartDt}" />
                         <!--  結束日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wEndDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryEndDt}" />
                         <!--  狀態  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wStatus" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='COMMON_STATUS'}" Header="{x:Static lang:Lang.txtQueryStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='COMMON_STATUS'}" Header="{x:Static lang:Lang.txtQueryStatus}" />
                         <!--  建立日期  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wCrtDt" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryCrtDt}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryCrtDt}" />
                         <!--  經手人  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wUpdByCName" DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                         <!--  經手日期  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wUpdDt" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

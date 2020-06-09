@@ -5,21 +5,22 @@ using System.Runtime.CompilerServices;
 
 namespace CRM.Share.Global.OptionLst {
     public static class ServiceCounterLst {
-        private static GetServiceCounterResult[] __serviceCounterLst;
+        private static GetServiceCounterResult[] _lst;
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static void ClearServiceCounterLst() {
-            __serviceCounterLst = null;
+        public static void Cleanup() {
+            _lst = null;
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static GetServiceCounterResult[] GetServiceCounterLst() {
-            if (__serviceCounterLst?.Any() != true) {
-                var _repository = new ShareRepository();
-                var _rp = _repository.GetServiceCounterAllList();
-                __serviceCounterLst = _rp?.wLst;
+            if (_lst?.Any() != true) {
+                var _rp = new ShareRepository().GetServiceCounterLst();
+
+                _lst = _rp?.msg == "OK" ? _rp.wLst : null;
             }
-            return __serviceCounterLst;
+
+            return _lst;
         }
     }
 }

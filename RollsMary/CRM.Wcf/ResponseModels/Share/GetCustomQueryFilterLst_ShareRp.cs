@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
     [DataContract]
-    public class GetCustomQueryFilterLst_ShareRp : BaseListRp {
+    public class GetCustomQueryFilterLst_ShareRp : BaseRp {
         [DataMember]
         public List<GetCustomQueryFilterLstResult> wLst { get; set; }
     }

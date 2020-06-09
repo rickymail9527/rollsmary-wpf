@@ -369,7 +369,7 @@ namespace CRM.Share.Helper {
                 GetCustomQueryFilterLst_ShareRp _u = __repository.GetCustomQueryFilterLst(_rt);
 
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetCustomQueryFilterLstResult[] _lst = _u.wLst;
                         CustomQueryFilterLstData = new DataList<GetCustomQueryFilterLstResult>(_lst);
                     } else if (CustomQueryFilterLstData != null)
@@ -392,7 +392,7 @@ namespace CRM.Share.Helper {
                 GetCustomQueryLstByTargetGroup_ShareRp _u = __repository.GetCustomQueryLstByTargetGroup(_rt);
 
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetCustomQueryLstByTargetGroupResult[] _lst = _u.wLst;
                         CustomQueryLstByTargetGroupData = new DataList<GetCustomQueryLstByTargetGroupResult>(_lst);
                     } else if (CustomQueryLstByTargetGroupData != null) {

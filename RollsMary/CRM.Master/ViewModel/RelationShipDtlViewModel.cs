@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Master.ViewModel {
 
@@ -62,8 +63,8 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private ObservableCollection<GetPersonAuthByAgentCodeInResult> __PersonRelationshipByAgentCodeInLstData;
-        public ObservableCollection<GetPersonAuthByAgentCodeInResult> PersonRelationshipByAgentCodeInLstData {
+        private ObservableCollection<GetPersonByAgentCodeInResult> __PersonRelationshipByAgentCodeInLstData;
+        public ObservableCollection<GetPersonByAgentCodeInResult> PersonRelationshipByAgentCodeInLstData {
             get { return __PersonRelationshipByAgentCodeInLstData; }
             set { Set(() => PersonRelationshipByAgentCodeInLstData, ref __PersonRelationshipByAgentCodeInLstData, value); }
         }
@@ -77,9 +78,9 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private List<GetPersonAuthByAgentCodeInResult> _personRelationShipsPersons;
-        private List<GetPersonAuthByAgentCodeInResult> _relatedClientNameList;
-        public List<GetPersonAuthByAgentCodeInResult> RelatedClientNameList {
+        private List<GetPersonByAgentCodeInResult> _personRelationShipsPersons;
+        private List<GetPersonByAgentCodeInResult> _relatedClientNameList;
+        public List<GetPersonByAgentCodeInResult> RelatedClientNameList {
             get { return this._relatedClientNameList; }
             set {
                 Set(() => RelatedClientNameList, ref _relatedClientNameList, value);
@@ -104,8 +105,8 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private GetPersonAuthByAgentCodeInResult __selectedRelatedClient;
-        public GetPersonAuthByAgentCodeInResult SelectedRelatedClient {
+        private GetPersonByAgentCodeInResult __selectedRelatedClient;
+        public GetPersonByAgentCodeInResult SelectedRelatedClient {
             get { return this.__selectedRelatedClient; }
             set {
                 Set(() => SelectedRelatedClient, ref __selectedRelatedClient, value);
@@ -276,20 +277,17 @@ namespace CRM.Master.ViewModel {
 
         private async void LoadPersonAuthByAgentCodeIn() {
             if (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
-                GetPersonAuthByAgentCodeInRt _rt = new GetPersonAuthByAgentCodeInRt() {
+                var _rt = new GetPersonByAgentCodeInRt() {
                     pAgentCodeIn = __UcAgentVM.wAgentCodeIn,
-                    pCName = "",
-                    bPageSize = 999,
-                    bPageNum = 1,
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                GetPersonAuthByAgentCodeInRp _u = await _repository.GetPersonAuthByAgentCodeInAsync(_rt);
-                _personRelationShipsPersons = new List<GetPersonAuthByAgentCodeInResult>();
-                if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                    PersonRelationshipByAgentCodeInLstData = new ObservableCollection<GetPersonAuthByAgentCodeInResult>(_u.wLst);
-                    foreach (GetPersonAuthByAgentCodeInResult result in _u.wLst) {
-                        _personRelationShipsPersons.Add(new GetPersonAuthByAgentCodeInResult { wSeqNo = result.wSeqNo, RowID = result.RowID, wRefRID = result.wRefRID, wCName = result.wCName });
+                var _u = await Task.Run(() => _repository.GetPersonByAgentCodeIn(_rt));
+                _personRelationShipsPersons = new List<GetPersonByAgentCodeInResult>();
+                if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
+                    PersonRelationshipByAgentCodeInLstData = new ObservableCollection<GetPersonByAgentCodeInResult>(_u.wLst);
+                    foreach (GetPersonByAgentCodeInResult result in _u.wLst) {
+                        _personRelationShipsPersons.Add(new GetPersonByAgentCodeInResult { wSeqNo = result.wSeqNo, RowID = result.RowID, wRefRID = result.wRefRID, wCName = result.wCName });
                     }
                     _personRelationShipsPersons.Remove(_personRelationShipsPersons.Where(p => p.RowID == PersonRelationshipResultData.wPersonRid).FirstOrDefault());
                 }

@@ -45,7 +45,7 @@ namespace CRM.Master.ViewModel {
         private IMasterRepository __repository;
         string _pattern = @"\+{1}([0-9]{1,3})-[0-9]*$\;?";
         string _pattern1 = "^[0-9]*$";
-        private GetPersonAuth_MasterResult _oldPersonResult;
+        private GetPersonLstResult _oldPersonResult;
         private ObservableCollection<ImageExtension> ImageList = new ObservableCollection<ImageExtension>();
         #endregion private properties
 
@@ -130,16 +130,16 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private GetPersonAuth_MasterResult _PersonResultData;
-        public GetPersonAuth_MasterResult PersonResultData {
+        private GetPersonLstResult _PersonResultData;
+        public GetPersonLstResult PersonResultData {
             get { return _PersonResultData; }
             set {
                 Set(() => PersonResultData, ref _PersonResultData, value);
             }
         }
 
-        private ObservableCollection<GetPersonTravelDoc_MasterResult> __PersonTravelDocLstData;
-        public ObservableCollection<GetPersonTravelDoc_MasterResult> PersonTravelDocLstData {
+        private ObservableCollection<GetPersonTravelDocLstResult> __PersonTravelDocLstData;
+        public ObservableCollection<GetPersonTravelDocLstResult> PersonTravelDocLstData {
             get { return __PersonTravelDocLstData; }
             set { Set(() => PersonTravelDocLstData, ref __PersonTravelDocLstData, value); }
         }
@@ -320,16 +320,16 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
             IsClientSettingInfo = true;
-            PersonResultData = new GetPersonAuth_MasterResult();
+            PersonResultData = new GetPersonLstResult();
             IsActive = true;
             this.IsAgentEnabled = true;
             LoadData();
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                //GetPersonAuth_MasterResult _personResult = (GetPersonAuth_MasterResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData as GetPersonAuth_MasterResult);
-                GetPersonAuth_MasterResult data = new GetPersonAuth_MasterResult();
+                //GetPersonLstResult _personResult = (GetPersonLstResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData as GetPersonLstResult);
+                GetPersonLstResult data = new GetPersonLstResult();
                 if (ParamIn.bData != null)
                     RollsMary.Share.Utils.CopyClassProperties(ParamIn.bData, ref data);
-                GetPersonAuth_MasterResult _personResult = (GetPersonAuth_MasterResult)RollsMary.Share.Utils.CloneObject(data);
+                GetPersonLstResult _personResult = (GetPersonLstResult)RollsMary.Share.Utils.CloneObject(data);
                 if (_personResult != null) {
                     if (_personResult.wStatus.Equals((char)Status.Terminate)) {
                         IsActive = false;
@@ -379,12 +379,9 @@ namespace CRM.Master.ViewModel {
                     UcUpdatedbyVM.IsShow = true;
                 }
                 if (!string.IsNullOrEmpty(PersonResultData.wAgentCodeIn)) {
-                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = PersonResultData.wAgentCodeIn, pwType = "", pwStatus = ' ', bIp = LoginInfo.wCurrentIp });
-                    if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                        UcAgentVM.IncludeTerminate = "Y";
-                        UcAgentVM.wAgentCodeIn = objDetails.wLst[0].wAgentCodeIn;
-                        UcAgentVM.IncludeTerminate = string.Empty;
-                    }
+                    UcAgentVM.IncludeTerminate = "Y";
+                    UcAgentVM.wAgentCodeIn = PersonResultData.wAgentCodeIn;
+                    UcAgentVM.IncludeTerminate = string.Empty;
                 }
                 LoadPersonTravelDocData(PersonResultData.RowID);
                 LoadPersonMemberCardInfoSetting(PersonResultData.RowID);
@@ -392,7 +389,7 @@ namespace CRM.Master.ViewModel {
                 LoadPersonRelationshipInfoSetting(PersonResultData.RowID);
                 KeepOldValues();
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                PersonTravelDocLstData = new ObservableCollection<GetPersonTravelDoc_MasterResult>();
+                PersonTravelDocLstData = new ObservableCollection<GetPersonTravelDocLstResult>();
                 CasinoCardLstData = new ObservableCollection<GetPersonMemberCardResult>();
                 PersonPersonPreferenceLstData = new ObservableCollection<GetPersonPreferenceResult>();
                 PersonRelationshipLstData = new ObservableCollection<GetPersonRelationshipResult>();
@@ -405,10 +402,7 @@ namespace CRM.Master.ViewModel {
                 }
 
                 if (!string.IsNullOrEmpty(PersonResultData.wAgentCodeIn)) {
-                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = PersonResultData.wAgentCodeIn, pwType = "", pwStatus = 'A', bIp = LoginInfo.wCurrentIp });
-                    if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                        UcAgentVM.wAgentCodeIn = objDetails.wLst[0].wAgentCodeIn;
-                    }
+                    UcAgentVM.wAgentCodeIn = PersonResultData.wAgentCodeIn;
                 }
                 PersonResultData.wRole = "CLNT";
                 PersonResultData.wStatus = 'A';
@@ -425,7 +419,7 @@ namespace CRM.Master.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            PersonResultData = new GetPersonAuth_MasterResult();
+            PersonResultData = new GetPersonLstResult();
             base.Run_ResetCommand();
         }
         #endregion
@@ -522,33 +516,31 @@ namespace CRM.Master.ViewModel {
                     if (PersonResultData == null)
                         return;
 
-                    ActionClientSettingSubRt ActionClientSetting = new ActionClientSettingSubRt();
-                    ActionClientSetting.pClientInfoResult = SetClienInfo();
-
-                    SetClienTravelDocInfoSetting();
-                    ActionClientSetting.pClientTravelDocInfoResult = ClientTravelDocData.ToArray();
-
-                    SetPersonMemberCardInfoSetting();
-                    ActionClientSetting.pPersonMemberCardResult = CasinoCardData.ToArray();
-
-                    SetPersonPreferenceInfoSetting();
-                    ActionClientSetting.pPersonPreferenceResult = PersonPreferenceResultData.ToArray();
-
-                    SetPersonRelationshipInfoSetting();
-                    ActionClientSetting.pPersonRelationshipResult = PersonRelationshipData.ToArray();
-
                     ActionClientSettingRt _rt = new ActionClientSettingRt();
                     _rt.bIp = LoginInfo.wCurrentIp;
-                    _rt.pResult = ActionClientSetting;
                     _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                     _rt.bMainCompNo = LoginInfo.wCompMainNo;
 
-                    ActionClientSettingRp _rp = __repository.ActionClientSettings(_rt, ParamIn.bActionType);
+                    _rt.pClientInfoResult = SetClienInfo();
+
+                    SetClienTravelDocInfoSetting();
+                    _rt.pClientTravelDocInfoResult = ClientTravelDocData.ToArray();
+
+                    SetPersonMemberCardInfoSetting();
+                    _rt.pPersonMemberCardResult = CasinoCardData.ToArray();
+
+                    SetPersonPreferenceInfoSetting();
+                    _rt.pPersonPreferenceResult = PersonPreferenceResultData.ToArray();
+
+                    SetPersonRelationshipInfoSetting();
+                    _rt.pPersonRelationshipResult = PersonRelationshipData.ToArray();
+
+                    ActionClientSettingRp _rp = __repository.ActionClientSetting(_rt, ParamIn.bActionType);
                     if (!_rp.msg.Equals("OK")) {
                         ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "ActionClientSettings Details", ParamIn.bActionType.ToString(), _rp.msg));
                     } else {
                         if (_rp.wPersonRowID > 0) {//For Insert case need to update the bookingid values, while updating it is not required
-                            ActionClientSetting.pClientInfoResult.RowID = _rp.wPersonRowID;
+                            _rt.pClientInfoResult.RowID = _rp.wPersonRowID;
                             PersonResultData.RowID = _rp.wPersonRowID;
                         }
                         LoadPersonTravelDocData(PersonResultData.RowID, true);
@@ -584,7 +576,7 @@ namespace CRM.Master.ViewModel {
         #region DeleteCommand
         public override void Run_DelCommand() {
             try {
-                GetPersonAuth_MasterResult result = _oldPersonResult;
+                GetPersonLstResult result = _oldPersonResult;
                 List<SetPersonResult> list = new List<SetPersonResult>();
                 list.Add(
                     new SetPersonResult {
@@ -822,7 +814,7 @@ namespace CRM.Master.ViewModel {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 case "PERSONTRAVELDOCDTL":
-                    OnDeletePersonTravelDocData(pParam.bData as GetPersonTravelDoc_MasterResult);
+                    OnDeletePersonTravelDocData(pParam.bData as GetPersonTravelDocLstResult);
                     break;
                 case "CASINOCARDLST":
                     OnDeleteCasinoCardData(pParam.bData as GetPersonMemberCardResult);
@@ -830,109 +822,6 @@ namespace CRM.Master.ViewModel {
                 case "RELATIONSHIPDTL":
                     OnDeletePersonRelationshipData(pParam.bData as GetPersonRelationshipResult);
                     break;
-                case "PREFERENCETYPEDTL":
-                    OnDeletePersonPreferenceData(pParam.bData as GetPersonPreferenceResult);
-                    break;
-            }
-        }
-        #endregion
-
-        #endregion
-
-        #region PersonPreference
-        #region AddCoomand
-        private ICommand _addPersonPreference;
-        public ICommand AddPersonPreference {
-            get {
-                if (_addPersonPreference == null) {
-                    _addPersonPreference = new RelayCommand<object>((param) => AddPersonPreferenceData(param));
-                }
-                return _addPersonPreference;
-            }
-        }
-
-        private void AddPersonPreferenceData(object pRecord) {
-            //要先存儲客戶資料在填寫grid的資料，否則會造成重複客戶
-            //PersonResultData.RowID = await this.AddPersonAsync(this.PersonResultData);
-
-            if (PersonResultData.RowID > 0) {
-                if (!ValidationPerson()) {
-                    return;
-                }
-
-                GetPersonPreferenceResult result = new GetPersonPreferenceResult();
-                if (IsClientSettingInfo && PersonResultData != null) {
-                    result.wPersonCName = PersonResultData.wCName;
-                    result.wPersonRid = PersonResultData.RowID;
-                }
-
-                ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.PREFERENCETYPEDTL };
-                bool isNew = CreatePopup(typeof(PreferenceTypeDtlView), "", _param, true, ActionType.INSERT);
-                if (isNew)
-                    IsDirty = true;
-                base.Run_AddCommand();
-            } else {
-                ShowMessage(DialogType.Information, Lang.msg_saveClientDetailsFirst);
-                return;
-            }
-        }
-        #endregion
-
-
-        #region editCommand
-        private ICommand _editPersonPreference;
-        public ICommand editPersonPreference {
-            get {
-                if (_editPersonPreference == null) {
-                    _editPersonPreference = new RelayCommand<object>((param) => EditPersonPreference(param));
-                }
-                return _editPersonPreference;
-            }
-        }
-        private void EditPersonPreference(object pRecord) {
-            if (!ValidationPerson()) {
-                return;
-            }
-            GetPersonPreferenceResult result = pRecord as GetPersonPreferenceResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.PREFERENCETYPEDTL };
-
-            if (IsClientSettingInfo && PersonResultData != null) {
-                result.wPersonCName = PersonResultData.wCName;
-                _param.bPageActionType = "ClientSettingPageGridList";
-            }
-
-            bool isNew = CreatePopup(typeof(PreferenceTypeDtlView), "", _param, true, ActionType.UPDATE);
-            if (isNew)
-                IsDirty = true;
-        }
-        #endregion
-
-        #region removeCommand
-        private ICommand _removePersonPreference;
-        public ICommand removePersonPreference {
-            get {
-                if (_removePersonPreference == null)
-                    _removePersonPreference = new RelayCommand<object>((param) => RemovePersonPreference(param));
-                return _removePersonPreference;
-            }
-        }
-
-        private void RemovePersonPreference(object pRecord) {
-            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "PREFERENCETYPEDTL");
-            }
-        }
-
-        private void OnDeletePersonPreferenceData(GetPersonPreferenceResult pRecord) {
-            IsBusy = true;
-            try {
-                GetPersonPreferenceResult result = pRecord;
-                PersonPersonPreferenceLstData.Remove(result);
-                IsDirty = true;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "PersonPreference Delete", ex.Message));
-            } finally {
-                IsBusy = false;
             }
         }
         #endregion
@@ -962,7 +851,7 @@ namespace CRM.Master.ViewModel {
                     return;
                 }
 
-                GetPersonTravelDoc_MasterResult result = new GetPersonTravelDoc_MasterResult();
+                GetPersonTravelDocLstResult result = new GetPersonTravelDocLstResult();
                 if (PersonResultData != null) {
                     result.wCName = PersonResultData.wCName;
                     result.wEName = PersonResultData.wEName;
@@ -1011,7 +900,7 @@ namespace CRM.Master.ViewModel {
             if (!ValidationPerson()) {
                 return;
             }
-            GetPersonTravelDoc_MasterResult result = pRecord as GetPersonTravelDoc_MasterResult;
+            GetPersonTravelDocLstResult result = pRecord as GetPersonTravelDocLstResult;
             ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.PERSONTRAVELDOCDTL };
 
             if (IsClientSettingInfo && PersonResultData != null) {
@@ -1053,10 +942,10 @@ namespace CRM.Master.ViewModel {
             //LoadPersonTravelDocData();
         }
 
-        private void OnDeletePersonTravelDocData(GetPersonTravelDoc_MasterResult pRecord) {
+        private void OnDeletePersonTravelDocData(GetPersonTravelDocLstResult pRecord) {
             IsBusy = true;
             try {
-                GetPersonTravelDoc_MasterResult result = pRecord;
+                GetPersonTravelDocLstResult result = pRecord;
                 PersonTravelDocLstData.Remove(result);
                 result.wStatus = 'T';
                 PersonTravelDocLstData.Add(result);
@@ -1073,9 +962,9 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         private void KeepOldValues() {
-            _oldPersonResult = (GetPersonAuth_MasterResult)RollsMary.Share.Utils.CloneObject(PersonResultData);
+            _oldPersonResult = (GetPersonLstResult)RollsMary.Share.Utils.CloneObject(PersonResultData);
             if (_oldPersonResult == null)
-                _oldPersonResult = new GetPersonAuth_MasterResult();
+                _oldPersonResult = new GetPersonLstResult();
             _oldPersonResult.wNationality = SelectedNationality == null ? string.Empty : SelectedNationality.Key;
             _oldPersonResult.wProvince = PersonResultData.wProvince;
             _oldPersonResult.wAddress = PersonResultData.wAddress;
@@ -1210,7 +1099,7 @@ namespace CRM.Master.ViewModel {
         private SetClientInfoResult SetClienInfo() {
 
             if (PersonResultData == null)
-                PersonResultData = new GetPersonAuth_MasterResult();
+                PersonResultData = new GetPersonLstResult();
 
             SetClientInfoResult result = new SetClientInfoResult {
                 RowID = PersonResultData.RowID,
@@ -1258,11 +1147,11 @@ namespace CRM.Master.ViewModel {
         private void AddPersonTravelLstData(ModelBase pRtn) {
 
             if (PersonTravelDocLstData == null)
-                PersonTravelDocLstData = new ObservableCollection<GetPersonTravelDoc_MasterResult>();
+                PersonTravelDocLstData = new ObservableCollection<GetPersonTravelDocLstResult>();
 
             if (PersonTravelDocLstData != null)
                 if (pRtn.bActionType == ActionType.INSERT) {
-                    GetPersonTravelDoc_MasterResult _personTravelDocResult = pRtn.bData as GetPersonTravelDoc_MasterResult;
+                    GetPersonTravelDocLstResult _personTravelDocResult = pRtn.bData as GetPersonTravelDocLstResult;
                     _personTravelDocResult.wCreatedByCName = LoginInfo.wUserId;
                     _personTravelDocResult.wUpdByCName = LoginInfo.wUserId;
                     _personTravelDocResult.wCrtDt = RollsMary.Share.Utils.Now;
@@ -1272,7 +1161,7 @@ namespace CRM.Master.ViewModel {
                     PersonTravelDocLstData.Add(_personTravelDocResult);
                     IsDirty = true;
                 } else if (pRtn.bActionType == ActionType.UPDATE) {
-                    GetPersonTravelDoc_MasterResult _temp = pRtn.bData as GetPersonTravelDoc_MasterResult;
+                    GetPersonTravelDocLstResult _temp = pRtn.bData as GetPersonTravelDocLstResult;
                     var q = PersonTravelDocLstData.ToList().IndexOf(PersonTravelDocLstData.Where(obj => obj.RowID == _temp.RowID).FirstOrDefault());
                     if (q > -1) {
                         PersonTravelDocLstData.RemoveAt(q);
@@ -1287,7 +1176,7 @@ namespace CRM.Master.ViewModel {
 
             SetClientTravelDocInfoResult rt;
             if (PersonTravelDocLstData != null && PersonTravelDocLstData.Count > 0) {
-                foreach (GetPersonTravelDoc_MasterResult item in PersonTravelDocLstData) {
+                foreach (GetPersonTravelDocLstResult item in PersonTravelDocLstData) {
                     rt = new SetClientTravelDocInfoResult();
                     rt.RowID = item.RowID;
                     rt.wPersonRID = item.wPersonRID;
@@ -1312,20 +1201,20 @@ namespace CRM.Master.ViewModel {
         }
 
         private async void LoadPersonTravelDocData(Int64 personId, bool flag = false) {
-            GetPersonTravelDocRt _rt = new GetPersonTravelDocRt() {
-                pCName = personId.ToString(),
+            var _rt = new GetPersonTravelDocLstRt() {
+                pPersonRID = personId,
                 pIDType = string.Empty,
                 pIDNo = string.Empty,
                 pStatus = ' ',
-                pwLangCd = LoginInfo.wUsrSysLang,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bPageSize = 999,
                 bPageNum = 1,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            GetPersonTravelDocRp _u = await __repository.GetPersonTravelDocAsync(_rt);
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                PersonTravelDocLstData = new ObservableCollection<GetPersonTravelDoc_MasterResult>(_u.wLst);
+            var _u = await Task.Run(() => __repository.GetPersonTravelDocLst(_rt));
+            if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
+                PersonTravelDocLstData = new ObservableCollection<GetPersonTravelDocLstResult>(_u.wLst);
                 if (flag) {
                     SetAndSaveDocumentDataInformation();//點擊save時 才執行
                     ImageList.Clear();
@@ -1382,16 +1271,13 @@ namespace CRM.Master.ViewModel {
 
         private void LoadPersonMemberCardInfoSetting(Int64 personId) {
             GetPersonMemberCardRt _rt = new GetPersonMemberCardRt() {
-                pwStatus = Convert.ToChar(" "),
-                pwPersonId = personId,
-                bPageSize = 999,
-                bPageNum = 1,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pPersonId = personId,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
             GetPersonMemberCardRp _u = __repository.GetPersonMemberCard(_rt);
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+            if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
                 CasinoCardLstData = new ObservableCollection<GetPersonMemberCardResult>(_u.wLst);
             }
         }
@@ -1446,15 +1332,13 @@ namespace CRM.Master.ViewModel {
 
         private void LoadPersonPreferenceInfoSetting(Int64 personId) {
             GetPersonPreferenceRt _rt = new GetPersonPreferenceRt() {
-                pwPersonId = personId,
-                bPageSize = 999,
-                bPageNum = 1,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pPersonId = personId,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
             GetPersonPreferenceRp _u = __repository.GetPersonPreference(_rt);
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+            if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
                 PersonPersonPreferenceLstData = new ObservableCollection<GetPersonPreferenceResult>(_u.wLst);
             }
         }
@@ -1515,15 +1399,13 @@ namespace CRM.Master.ViewModel {
 
         private void LoadPersonRelationshipInfoSetting(Int64 personId) {
             GetPersonRelationshipRt _rt = new GetPersonRelationshipRt() {
-                pwPersonId = personId,
-                bPageSize = 999,
-                bPageNum = 1,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pPersonId = personId,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
             GetPersonRelationshipRp _u = __repository.GetPersonRelationship(_rt);
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+            if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
                 PersonRelationshipLstData = new ObservableCollection<GetPersonRelationshipResult>(_u.wLst);
             }
         }
@@ -1553,7 +1435,7 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private void SaveImageData(ref long? pRefId, GetPersonTravelDoc_MasterResult getPersonTravelDocResult) {
+        private void SaveImageData(ref long? pRefId, GetPersonTravelDocLstResult getPersonTravelDocResult) {
             try {
                 if (ImageList != null && ImageList.Count() > 0)
                     foreach (var tempImage in ImageList) {
@@ -1582,7 +1464,7 @@ namespace CRM.Master.ViewModel {
                                      });
                             MasterService.SetDocumentRt rt = new MasterService.SetDocumentRt();
                             rt.pByteFile = tempImage.wFileData.ToArray();
-                            rt.pDocumentModel = list.ToArray();
+                            rt.pDocumentLst = list.ToArray();
                             rt.bUsrId = LoginInfo.wUserId;
                             rt.bMainCompNo = LoginInfo.wCompMainNo;
                             rt.bActionType = 'I';
@@ -1623,7 +1505,7 @@ namespace CRM.Master.ViewModel {
 
 
         //if rowid is -1 which means that the client comes from mAgent data table, try to add a new data into mPerson data table
-        private Task<long> AddPersonAsync(GetPersonAuth_MasterResult personInfo) {
+        private Task<long> AddPersonAsync(GetPersonLstResult personInfo) {
             return Task.Factory.StartNew<long>(() => {
                 if (personInfo != null && personInfo.RowID <= 0) {
                     List<SetPersonResult> list = new List<SetPersonResult> {

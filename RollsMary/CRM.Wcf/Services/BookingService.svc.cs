@@ -660,11 +660,11 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetTicketPricingRp GetTicketPricing(GetTicketPricingRt pRt) {
-            var _rp = new GetTicketPricingRp();
+        public GetTicketPricingLstRp GetTicketPricingLst(GetTicketPricingLstRt pRt) {
+            var _rp = new GetTicketPricingLstRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetTicketPricing(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetTicketPricingLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
@@ -2117,11 +2117,11 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetHotelListRp GetHotelList(GetHotelListRt pRt) {
-            var _rp = new GetHotelListRp();
+        public GetHotelRp GetHotel(GetHotelRt pRt) {
+            var _rp = new GetHotelRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetHotelList(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetHotel(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;

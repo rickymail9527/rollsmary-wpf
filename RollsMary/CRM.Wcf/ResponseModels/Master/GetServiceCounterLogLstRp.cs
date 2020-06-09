@@ -4,8 +4,8 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Master {
     [DataContract]
-    public class GetServiceCounterLogLstRp : BaseListRp {
+    public class GetServiceCounterLogLstRp : BaseRp {
         [DataMember]
-        public List<GetCounterLogSheetResult> wLst { get; set; }
+        public List<GetServiceCounterLogLstResult> wLst { get; set; }
     }
 }

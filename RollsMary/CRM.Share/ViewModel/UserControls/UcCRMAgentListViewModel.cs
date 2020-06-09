@@ -177,7 +177,7 @@ namespace CRM.Share.ViewModel.UserControls {
             lst.ForEach(e => AgentList.Add(e));
         }
 
-        public string ToString() {
+        public override string ToString() {
             string _str = string.Empty;
             return _str;
         }

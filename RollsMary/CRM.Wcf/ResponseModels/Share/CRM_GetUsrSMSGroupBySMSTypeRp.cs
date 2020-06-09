@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
-
     [DataContract]
-    public class CRM_GetUsrSMSGroupBySMSTypeRp : BaseListRp {
-
+    public class CRM_GetUsrSMSGroupBySMSTypeRp : BaseRp {
         [DataMember]
         public List<CRM_GetUsrSMSGroupBySMSTypeResult> wLst { get; set; }
     }

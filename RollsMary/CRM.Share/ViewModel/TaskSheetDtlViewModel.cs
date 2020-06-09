@@ -330,7 +330,6 @@ namespace CRM.Share.ViewModel {
         private async Task<TaskSheetRelatedModel> LoadRelatedBooking(long pBookingRid) {
             var _rt = new GetBooking_ShareRt {
                 pBookingRid = pBookingRid,
-                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -373,7 +372,6 @@ namespace CRM.Share.ViewModel {
         private async Task<TaskSheetRelatedModel> LoadRelatedBookingRoom(long pBookingRoomRid) {
             var _rt = new GetRoomBookingRefNoForShareRt() {
                 pBookingRoomRid = pBookingRoomRid,
-                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -890,7 +888,7 @@ namespace CRM.Share.ViewModel {
         private GetTaskSheetUsrLstRp LoadFollowStaff(long pTaskSheetRid) {
             var _rt = new GetTaskSheetUsrLstRt() {
                 pTaskSheetRid = pTaskSheetRid,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -1181,7 +1179,7 @@ namespace CRM.Share.ViewModel {
                 var result = pRecord as GetTaskSheetUsrLstResult;
 
                 var _rt = new SetTaskSheetUsr_ShareRt() {
-                    pData = new[] { new GetTaskSheetUsrLstResult { RowID = result.RowID, wStatus = result.wStatus } },
+                    pLst = new[] { new GetTaskSheetUsrLstResult { RowID = result.RowID, wStatus = result.wStatus } },
                     bActionType = 'D',
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bIp = LoginInfo.wCurrentIp,

@@ -32,27 +32,27 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        #region PRIVATE FIELDS
+        #region FIELDS
         private IMasterRepository __repository;
         #endregion
 
         #region PROPERTY
         private UcUpdatedbyViewModel __ucUpdatedByVM;
         public UcUpdatedbyViewModel UcUpdatedByVM {
-            get { return __ucUpdatedByVM ?? (__ucUpdatedByVM = new UcUpdatedbyViewModel()); }
+            get { return __ucUpdatedByVM ?? (__ucUpdatedByVM = new UcUpdatedbyViewModel { IsShow = false }); }
         }
 
-        private GetRoomAllotment_MasterResult __oldRoomAllotmentResult = new GetRoomAllotment_MasterResult();
-        private GetRoomAllotment_MasterResult __roomAllotmentResult;
-        public GetRoomAllotment_MasterResult RoomAllotmentResult {
-            get { return __roomAllotmentResult ?? (__roomAllotmentResult = new GetRoomAllotment_MasterResult { wStatus = 'A', wCrtDt = DateTime.Now }); }
+        private GetRoomAllotmentLstResult __oldRoomAllotmentResult = new GetRoomAllotmentLstResult { wStatus = 'A' };
+        private GetRoomAllotmentLstResult __roomAllotmentResult;
+        public GetRoomAllotmentLstResult RoomAllotmentResult {
+            get { return __roomAllotmentResult ?? (__roomAllotmentResult = new GetRoomAllotmentLstResult { wStatus = 'A' }); }
             set { Set(() => RoomAllotmentResult, ref __roomAllotmentResult, value); }
         }
 
-        private ObservableCollection<SetServiceCounterAllotmentResult> __roomAllotmentServiceCounterLst;
-        public ObservableCollection<SetServiceCounterAllotmentResult> RoomAllotmentServiceCounterLst {
-            get { return __roomAllotmentServiceCounterLst ?? (__roomAllotmentServiceCounterLst = new ObservableCollection<SetServiceCounterAllotmentResult>()); }
-            set { Set(() => RoomAllotmentServiceCounterLst, ref __roomAllotmentServiceCounterLst, value); }
+        private ObservableCollection<SetServiceCounterAllotmentResult> __serviceCounterLst;
+        public ObservableCollection<SetServiceCounterAllotmentResult> ServiceCounterLst {
+            get { return __serviceCounterLst ?? (__serviceCounterLst = new ObservableCollection<SetServiceCounterAllotmentResult>()); }
+            set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
         }
 
         private ObservableCollection<Option> __statusLst;
@@ -66,28 +66,28 @@ namespace CRM.Master.ViewModel {
             get { return __departmentLst ?? (__departmentLst = Helper.OptionLst.RoomAllotmentNameDeptLst.Get()); }
         }
 
-        private bool __isActive = true;
-        public bool IsActive {
-            get { return __isActive; }
-            set { Set(() => IsActive, ref __isActive, value); }
-        }
-
         private int? __sequenceNo;
         public int? SequenceNo {
             get { return __sequenceNo; }
             set { Set(() => SequenceNo, ref __sequenceNo, value); }
         }
+
+        private bool __isActive = true;
+        public bool IsActive {
+            get { return __isActive; }
+            set { Set(() => IsActive, ref __isActive, value); }
+        }
         #endregion
 
         #region ICOMMAND
-        private ICommand __addRoomAllotmentServiceCounterCommand;
-        public ICommand AddRoomAllotmentServiceCounterCommand {
-            get { return __addRoomAllotmentServiceCounterCommand ?? (__addRoomAllotmentServiceCounterCommand = new RelayCommand(AddRoomAllotmentServiceCounter)); }
+        private ICommand __addServiceCounterCommand;
+        public ICommand AddServiceCounterCommand {
+            get { return __addServiceCounterCommand ?? (__addServiceCounterCommand = new RelayCommand(AddServiceCounter)); }
         }
 
-        private ICommand __removeRoomAllotmentServiceCounterCommand;
-        public ICommand RemoveRoomAllotmentServiceCounterCommand {
-            get { return __removeRoomAllotmentServiceCounterCommand ?? (__removeRoomAllotmentServiceCounterCommand = new RelayCommand<object>(RemoveRoomAllotmentServiceCounter)); }
+        private ICommand __removeServiceCounterCommand;
+        public ICommand RemoveServiceCounterCommand {
+            get { return __removeServiceCounterCommand ?? (__removeServiceCounterCommand = new RelayCommand<SetServiceCounterAllotmentResult>(RemoveServiceCounter)); }
         }
         #endregion
 
@@ -119,55 +119,59 @@ namespace CRM.Master.ViewModel {
             StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
 
             if (ParamIn.bActionType == ActionType.INSERT) {
-                var _lst = ParamIn.bData as ObservableCollection<GetRoomAllotment_MasterResult>;
+                var _lst = ParamIn.bData as ObservableCollection<GetRoomAllotmentLstResult>;
                 SequenceNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
-
+                RoomAllotmentResult.wSeqNo = SequenceNo.GetValueOrDefault();
                 __oldRoomAllotmentResult.wSeqNo = SequenceNo.GetValueOrDefault();
-                __oldRoomAllotmentResult.wStatus = RoomAllotmentResult.wStatus;
-            }
 
-            if (ParamIn.bActionType == ActionType.UPDATE) {
-                __oldRoomAllotmentResult = ParamIn.bData as GetRoomAllotment_MasterResult;
+            } else if (ParamIn.bActionType == ActionType.UPDATE) {
+                __oldRoomAllotmentResult = ParamIn.bData as GetRoomAllotmentLstResult;
 
                 if (__oldRoomAllotmentResult != null) {
-                    IsActive = __oldRoomAllotmentResult.wStatus == 'A';
                     RoomAllotmentResult.RowID = __oldRoomAllotmentResult.RowID;
                     RoomAllotmentResult.wName = __oldRoomAllotmentResult.wName;
                     RoomAllotmentResult.wCode = __oldRoomAllotmentResult.wCode;
                     RoomAllotmentResult.wRemarks = __oldRoomAllotmentResult.wRemarks;
-                    SequenceNo = __oldRoomAllotmentResult.wSeqNo;
                     RoomAllotmentResult.wStatus = __oldRoomAllotmentResult.wStatus;
                     RoomAllotmentResult.wDept = __oldRoomAllotmentResult.wDept;
 
-                    UcUpdatedByVM.wUpdByCName = __oldRoomAllotmentResult.wUpdByCName;
-                    UcUpdatedByVM.wUpdDt = __oldRoomAllotmentResult.wUpdDt;
+                    UcUpdatedByVM.IsShow = true;
                     UcUpdatedByVM.wCreateDate = __oldRoomAllotmentResult.wCrtDt;
                     UcUpdatedByVM.wCreatedByCName = __oldRoomAllotmentResult.wCreatedByCName;
-                    UcUpdatedByVM.IsShow = true;
+                    UcUpdatedByVM.wUpdDt = __oldRoomAllotmentResult.wUpdDt;
+                    UcUpdatedByVM.wUpdByCName = __oldRoomAllotmentResult.wUpdByCName;
+
+                    SequenceNo = __oldRoomAllotmentResult.wSeqNo;
 
                     LoadServiceCounter(__oldRoomAllotmentResult.RowID);
+
+                    this.IsActive = __oldRoomAllotmentResult.wStatus == 'A';
+
+
+                    if (!this.IsActive) {
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                    }
                 }
             }
         }
 
-        private async void LoadServiceCounter(long pRoomAllotmentNameRID) {
+        private async void LoadServiceCounter(long pAllotmentGroupRID) {
             try {
-                RoomAllotmentServiceCounterLst = new ObservableCollection<SetServiceCounterAllotmentResult>();
-
                 var _rt = new GetRoomAllotmentServiceCounterRt {
-                    pRoomAllotmentNameRid = pRoomAllotmentNameRID,
+                    pAllotmentGroupRID = pAllotmentGroupRID,
                     bIp = LoginInfo.wCurrentIp
                 };
 
                 var _rp = await Task.Run(() => __repository.GetRoomAllotmentServiceCounter(_rt));
 
-                RoomAllotmentServiceCounterLst.AddRange(_rp?.wLst?.Select(item => new SetServiceCounterAllotmentResult {
+                ServiceCounterLst = new ObservableCollection<SetServiceCounterAllotmentResult>();
+                ServiceCounterLst.AddRange(_rp?.wLst?.Select(item => new SetServiceCounterAllotmentResult {
                     RowID = item.RowID,
                     wCode = item.wCode,
                     wCounterRid = item.wCounterRid,
                     wName = item.wName,
                     wSmsRoomID = item.wSmsRoomID ?? 0,
-                    wRollexCompNo = item.wRollexCompNo ?? 0,
+                    wRollexCompNo = item.wRollexCompNo,
                     wRegion = item.wRegion,
                     wDefaultHotelCode = item.wDefaultHotelCode,
                     wCurrCode = item.wCurrCode,
@@ -190,7 +194,7 @@ namespace CRM.Master.ViewModel {
             } else if (string.IsNullOrWhiteSpace(RoomAllotmentResult.wCode)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotment, " " + Lang.wCode)));
                 return false;
-            } else if (!SequenceNo.HasValue) {
+            } else if (SequenceNo.GetValueOrDefault() <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotment, " " + Lang.wSeqNo)));
                 return false;
             }
@@ -208,33 +212,36 @@ namespace CRM.Master.ViewModel {
 
                     this.IsBusy = true;
 
-                    var _rt = new ActionRoomAllotRt {
+                    var _rt = new ActionRoomAllotmentRt {
                         bActionType = ParamIn.bActionType.ToString()[0],
                         bMainCompNo = LoginInfo.wCompMainNo,
                         bIp = LoginInfo.wCurrentIp
                     };
-                    _rt.pResult = new ActionRoomAllotSubRt {
-                        pRoomAllotmentResult = new SetRoomAllotmentResult() {
-                            RowID = RoomAllotmentResult.RowID,
-                            wCode = RoomAllotmentResult.wCode,
-                            wRemark = RoomAllotmentResult.wRemarks.IsNull(""),
-                            wName = RoomAllotmentResult.wName,
-                            wSeqNo = SequenceNo ?? 1,
-                            wDept = RoomAllotmentResult.wDept,
-                            wStatus = RoomAllotmentResult.wStatus,
-                            wCrtDt = DateTime.Now,
-                            wCrtBy = pUpdBy,
-                            wUpdBy = pUpdBy,
-                            wUpdDt = DateTime.Now
-                        },
-                        pServiceCounterAllotmentResult = RoomAllotmentServiceCounterLst.ToArray()
+                    _rt.pRoomAllotmentResult = new SetRoomAllotmentResult() {
+                        RowID = RoomAllotmentResult.RowID,
+                        wCode = RoomAllotmentResult.wCode,
+                        wRemark = RoomAllotmentResult.wRemarks.IsNull(string.Empty),
+                        wName = RoomAllotmentResult.wName,
+                        wSeqNo = SequenceNo ?? 1,
+                        wDept = RoomAllotmentResult.wDept,
+                        wStatus = RoomAllotmentResult.wStatus,
+                        wCrtBy = pUpdBy,
+                        wCrtDt = DateTime.Now,
+                        wUpdBy = pUpdBy,
+                        wUpdDt = DateTime.Now
                     };
+                    _rt.pServiceCounterAllotmentResult = ServiceCounterLst.Foreach(item => {
+                        item.wCrtBy = pUpdBy;
+                        item.wCrtDt = DateTime.Now;
+                        item.wUpdBy = pUpdBy;
+                        item.wUpdDt = DateTime.Now;
+                    }).ToArray();
 
                     var _rp = await Task.Run(() => __repository.ActionRoomAllotment(_rt, ParamIn.bActionType));
                     if (_rp?.msg == "OK") {
                         ParamIn.bActionType = ActionType.UPDATE;
 
-                        RoomAllotmentResult.RowID = _rp.pRoomAllotmentNameRid ?? 0;
+                        RoomAllotmentResult.RowID = _rp.wRoomAllotmentRID ?? 0;
 
                         __oldRoomAllotmentResult.RowID = RoomAllotmentResult.RowID;
                         __oldRoomAllotmentResult.wCode = RoomAllotmentResult.wCode;
@@ -261,22 +268,25 @@ namespace CRM.Master.ViewModel {
 
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
-                IsDirty = CompareRoomAllotment();
+                IsDirty = CompareRoomAllotmentDtl();
             }
+
             bool result = base.Before_CloseCommand();
+
             if (!result) {
                 Run_Base_Command(CommandLst.SaveCommand);
             }
+
             return result;
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pRtn != null) {
                 if (string.Equals(pFunctionCd, "ROOMALLOTMENTSERVICECOUNTERDTL")) {
-                    if (RoomAllotmentServiceCounterLst == null)
-                        RoomAllotmentServiceCounterLst = new ObservableCollection<SetServiceCounterAllotmentResult>();
+                    if (ServiceCounterLst == null)
+                        ServiceCounterLst = new ObservableCollection<SetServiceCounterAllotmentResult>();
 
-                    RoomAllotmentServiceCounterLst.AddRange(pRtn?.bData as List<SetServiceCounterAllotmentResult>);
+                    ServiceCounterLst.AddRange(pRtn?.bData as List<SetServiceCounterAllotmentResult>);
                 }
             }
 
@@ -288,12 +298,12 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        private void AddRoomAllotmentServiceCounter() {
+        private void AddServiceCounter() {
             if (RoomAllotmentResult.RowID <= 0) {
                 ShowMessage(DialogType.Information, Lang.msg_saveRoomAllotmentFirst);
             } else {
                 var _param = new ModelBase() {
-                    bData = RoomAllotmentServiceCounterLst,
+                    bData = ServiceCounterLst,
                     bActionType = ActionType.INSERT,
                     bFunctionCd = ViewModelCode.SERVICECOUNTERCONTACTDTL
                 };
@@ -304,19 +314,19 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private void RemoveRoomAllotmentServiceCounter(object pRecord) {
+        private void RemoveServiceCounter(SetServiceCounterAllotmentResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "ROOMALLOTMENTNAMEDTL");
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "ROOMALLOTMENTNAMEDTL");
             }
         }
 
         private void OnRemoveRoomAllotmentServiceCounter(SetServiceCounterAllotmentResult result) {
-            RoomAllotmentServiceCounterLst.Remove(result);
+            ServiceCounterLst.Remove(result);
 
             IsDirty = true;
         }
 
-        private bool CompareRoomAllotment() {
+        private bool CompareRoomAllotmentDtl() {
             if (__oldRoomAllotmentResult.wCode != RoomAllotmentResult.wCode)
                 return true;
             else if (__oldRoomAllotmentResult.wName != RoomAllotmentResult.wName)

@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
-
     [DataContract]
-    public class GetHotel_ShareRp : BaseListRp {
-
+    public class GetHotel_ShareRp : BaseRp {
         [DataMember]
         public List<GetHotel_ShareResult> wLst { get; set; }
     }

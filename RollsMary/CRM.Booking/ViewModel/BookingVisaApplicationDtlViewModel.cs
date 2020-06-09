@@ -961,8 +961,8 @@ namespace CRM.Booking.ViewModel {
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                         () => _placeOfIssueLst = Utils.GetLookupList("ID_ISSUE_PLACE"),
                         () => _giftReasonLst = Utils.GetLookupList("GIFT_REASON"),
-                        () => _supplierLst = TravelAgencyList.GetVisaTravelAgencyLst(),
-                        () => _collectionPointList = TicketCollectionPointList.GetVisaTicketCollectionPointLst());
+                        () => _supplierLst = TravelAgencyLst.GetVisaTravelAgencyLst(),
+                        () => _collectionPointList = TicketCollectionPointLst.GetVisaTicketCollectionPointLst());
                 });
 
                 PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR"));

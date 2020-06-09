@@ -14,277 +14,205 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Master.ViewModel {
     public class SpaSettingsLstViewModel : ViewModelBase {
-        //Cleanup Action
+        #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm
-            if (UcPagerVM != null) {
-                UcPagerVM.PropertyChanged -= UcPagerVM_PropertyChanged;
-                UcPagerVM.Cleanup();
+            if (__ucPagerVM != null) {
+                __ucPagerVM.PropertyChanged -= UcPagerVM_PropertyChanged;
+                __ucPagerVM.Cleanup();
             }
-            __spvm.Cleanup();
+
+            if (__searchPanelVM != null) {
+                __searchPanelVM.Cleanup();
+            }
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<SpaSettingsLstViewModel>(TypeKey);
             /**************************************************************/
         }
+        #endregion
 
-        #region private properties
+        #region FIELDS
         private IMasterRepository __repository;
-        GetSpaDetailResult _result;
-        private string __nameKey;
-        private List<MultipleSelection<long>> __hotelRidXMLKeys;
-        private char? __statusKey;
-        #endregion private properties
 
-        #region Constructor
-        public SpaSettingsLstViewModel(IMasterRepository pRepository) {
-            __repository = pRepository;
-            GetSpaDetailResult _result = new GetSpaDetailResult();
-            SpaDetailData = new ObservableCollection<GetSpaDetailResult>();
-        }
+        private string __name;
+        private char? __status;
+        private List<MultipleSelection<long>> __hotelRidXML;
         #endregion
 
-        #region Command
-
-        #region SearchCommand
-        public override bool Before_SearchCommand() {
-            //SearchStr = __spvm.GetSearchStr();
-            return base.Before_SearchCommand();
-        }
-
-        public override void Run_SearchCommand() {
-            SearchStr = __spvm.GetSearchStr();
-
-            GetFilterResult(false);
-            SearchStr_Org = __spvm.GetSearchStr();
-            _UcPagerVM.PageNum = 1;
-            //LoadSpaDatailData(); This command is run inside __UcPagerVM Property Changed.
-            base.Run_SearchCommand();
-        }
-        #endregion
-
-        #region ResetCommand
-        public override void Run_ResetCommand() {
-            __spvm?.Reset();
-
-            Run_Base_Command(CommandLst.SearchCommand);
-            base.Run_ResetCommand();
-        }
-        #endregion
-
-
-        public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() { bData = SpaDetailData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.SPADTL };
-            CreatePopup(typeof(SpaSettingsDtlView), "", _param, true, ActionType.UPDATE);
-            Run_Base_Command(CommandLst.SearchCommand);
-        }
-
-        #region EditSpaCommand
-        private ICommand _editSpa;
-        public ICommand editSpa {
+        #region PROPERTY
+        private SearchPanelViewModel __searchPanelVM;
+        public SearchPanelViewModel SearchPanelVM {
             get {
-                if (_editSpa == null) {
-                    _editSpa = new RelayCommand<object>((param) => EditSpa(param));
+                if (__searchPanelVM == null) {
+                    __searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
+                        SearchPanelModel = new List<SearchPanelModel>()
+                    };
+                    __searchPanelVM.ShowShortSearchPanel();
                 }
-                return _editSpa;
+
+                return __searchPanelVM;
             }
+            private set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
         }
-        private void EditSpa(object pRecord) {
-            _result = pRecord as GetSpaDetailResult;
-            ModelBase _param = new ModelBase() { bRowID = _result.RowID, bData = _result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.SPADTL };
-            CreatePopup(typeof(SpaSettingsDtlView), "", _param, true, ActionType.UPDATE);
-            LoadSpaDatailData();
-        }
-        #endregion
 
-        #region RemoveHotelCommand
-
-        private ICommand __removeSpa;
-        public ICommand removeSpa {
+        private UcPagerViewModel __ucPagerVM;
+        public UcPagerViewModel UcPagerVM {
             get {
-                if (__removeSpa == null)
-                    __removeSpa = new RelayCommand<object>((param) => RemoveSpa(param));
-                return __removeSpa;
-            }
-        }
-
-        private void RemoveSpa(object pRecord) {
-            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
-            }
-        }
-        #endregion
-
-        private void OnDeleteData(GetSpaDetailResult pRecord) {
-            IsBusy = true;
-            try {
-                GetSpaDetailResult result = pRecord;
-                List<GetSpaDetailResult> list = new List<GetSpaDetailResult>();
-                list.Add(
-                    new GetSpaDetailResult {
-                        RowID = result.RowID,
-                        wStatus = 'A',
-                        wCrtDt = result.wCrtDt,
-                        wUpdDt = DateTime.Now,
-                        wUpdBy = base.UpdateUserRid ?? 0
-                    });
-                SetSpaDetailRt rt = new SetSpaDetailRt();
-                rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = 'D';
-                rt.bMainCompNo = LoginInfo.wCompMainNo;
-                var _rp = __repository.SetSpaDetail(rt, ActionType.DELETE);
-                if (_rp.msg != "OK") {
-                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Spa Delete ", _rp.msg));
+                if (__ucPagerVM == null) {
+                    __ucPagerVM = new UcPagerViewModel() { PageSize = 100, PageNum = 1 };
+                    __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Spa Delete", ex.Message));
-            } finally {
-                IsBusy = false;
+
+                return __ucPagerVM;
             }
-
-            LoadSpaDatailData();
         }
 
-
-        #region ProcessAction
-        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as GetSpaDetailResult);
-        }
-        #endregion
-
-        #endregion
-
-        #region Data Binding
-        private bool __isReturnBusy = false;
-        public bool IsReturnBusy {
-            get { return __isReturnBusy; }
-            set { Set(() => IsReturnBusy, ref __isReturnBusy, value); }
+        private ObservableCollection<GetSpaLstResult> __spaLst;
+        public ObservableCollection<GetSpaLstResult> SpaLst {
+            get { return __spaLst; }
+            set { Set(() => SpaLst, ref __spaLst, value); }
         }
 
-        private ObservableCollection<GetSpaDetailResult> __SpaDetailData;
-        public ObservableCollection<GetSpaDetailResult> SpaDetailData {
-            get { return __SpaDetailData; }
-            set { Set(() => SpaDetailData, ref __SpaDetailData, value); }
+        private ObservableCollection<Option> __hotelLst;
+        public ObservableCollection<Option> HotelLst {
+            get { return __hotelLst; }
+            set { Set(() => HotelLst, ref __hotelLst, value); }
         }
 
         private ObservableCollection<Option> __statusLst;
         public ObservableCollection<Option> StatusLst {
-            get { return this.__statusLst; }
-            set {
-                Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
-        }
-
-        public bool IsChinese {
-            get { return SysInfo.LANGUAGE.Equals("CHN_T"); }
-        }
-
-        private DataList<Option> __hotelLst;
-        public DataList<Option> HotelLst {
-            get { return __hotelLst; }
-            set {
-                Set(() => HotelLst, ref __hotelLst, value);
-            }
+            get { return __statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
         }
         #endregion
 
-        #region Function
+        #region ICOMMAND
+        private ICommand __editCommand;
+        public ICommand EditCommand {
+            get { return __editCommand ?? (__editCommand = new RelayCommand<GetSpaLstResult>(Edit)); }
+        }
+
+        private ICommand __removeCommand;
+        public ICommand RemoveCommand {
+            get { return __removeCommand ?? (__removeCommand = new RelayCommand<GetSpaLstResult>(Remove)); }
+        }
+        #endregion
+
+        #region CONSTRUCTOR
+        public SpaSettingsLstViewModel(IMasterRepository pRepository) {
+            __repository = pRepository;
+        }
+        #endregion
+
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.SPALST;
             ModuleTitle = "SPALST";
             TitleName = Lang.typeSPALST_Core;
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
-            //Set_CommandEnable(CommandLst.SearchCommand, true);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
-            //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
 
-            GetFilterResult(true);
-            //LoadSpaDatailData();
+            this.SearchStr = null;
+
+            this.OnLoaded();
+        }
+
+        private async void OnLoaded() {
+            this.IsBusy = true;
+
+            await this.LoadSearchPanelData();
+            this.SearchPanelVM.ShowShortSearchPanel();
+
+            this.IsBusy = false;
+
             Run_Base_Command(CommandLst.SearchCommand);
-            base.Preload();
         }
 
-        private async void LoadSpaDatailData() {
-            IsBusy = true;
-            try {
-                GetSpaDetailRt _rt = new GetSpaDetailRt() {
-                    pName = __nameKey,
-                    pHotelRidXML = __hotelRidXMLKeys.ToArray(),
-                    pwStatus = __statusKey,
-                    pwLangcd = LoginInfo.wUsrSysLang,
-                    bPageNum = UcPagerVM.PageNum,
-                    bPageSize = UcPagerVM.PageSize,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetSpaDetailRp _u = await __repository.GetSpaDetailAsync(_rt);
+        public override void Run_AddCommand() {
+            var _param = new ModelBase() {
+                bData = SpaLst,
+                bActionType = ActionType.INSERT,
+                bFunctionCd = ViewModelCode.SPADTL
+            };
+            CreatePopup(typeof(SpaSettingsDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetSpaDetailResult[] _lst = _u.WLst;
-                        string _sort = _UcPagerVM.SortParam ?? "";
-                        if (!string.IsNullOrEmpty(_sort)) {
-                            if (_sort.IndexOf("|wName|") == 0) {
-                                _lst = _lst.OrderBy(s => s.wName).ToArray();
-                            } else if (_sort.IndexOf("|wStatus|") == 0) {
-                                _lst = _lst.OrderBy(s => s.wStatus).ToArray();
-                            } else if (_sort.IndexOf("|wUpdDt|") == 0) {
-                                _lst = _lst.OrderBy(s => s.wUpdDt).ToArray();
-                            }
-                        }
-                        if (__spvm != null) {
-                            __spvm.ShowShortSearchPanel();
-                        }
-                        SpaDetailData = new ObservableCollection<GetSpaDetailResult>(_lst);
-                        UcPagerVM.RecordCount = SpaDetailData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+            Run_Base_Command(CommandLst.SearchCommand);
+        }
+
+        public override void Run_ResetCommand() {
+            SearchPanelVM.Reset();
+
+            Run_Base_Command(CommandLst.SearchCommand);
+        }
+
+        public override void Run_SearchCommand() {
+            GetFilterResult(false);
+            SearchStr = SearchPanelVM.GetSearchStr();
+
+            UcPagerVM.PageNum = 1;
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            OnDeleteSpa(pParam.bData as GetSpaLstResult);
+        }
+        #endregion
+
+        #region PROPERTY CHANGED EVENT
+        private async void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+                    if (SearchStr != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
                     } else {
-                        UcPagerVM.RecordCount = 0;
-                        if (SpaDetailData != null)
-                            SpaDetailData.Clear();
-
-                        UcPagerVM.RecordCount = 0;
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
                     }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-                }
-
-            } catch (Exception ex) {
-
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
+                    break;
             }
-
         }
+        #endregion
 
-        private void LoadStatus() {
-            IsBusy = true;
+        #region Load Data
+        private async Task LoadSearchPanelData() {
             try {
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS", false);
-                StatusLst.Insert(0, new Option() { Title = string.Empty, Key = " " });
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
+                ObservableCollection<Option> _hotelLst = null;
+                ObservableCollection<Option> _statusLst = null;
+
+                await Task.Run(() => {
+                    Parallel.Invoke(
+                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+                        () => _hotelLst = this.LoadHotel(),
+                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"));
+                });
+
+                this.HotelLst = _hotelLst;
+                this.StatusLst = _statusLst;
+
+                this.SearchPanelVM = this.GetSearchPanelVM();
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
         }
 
-        private void LoadHotel() {
-            var _hotelLst = new DataList<Option>();
-
-            var _rt = new GetHotelRt {
+        private ObservableCollection<Option> LoadHotel() {
+            var _rt = new GetHotelLstRt {
                 pStatus = 'A',
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
@@ -292,107 +220,187 @@ namespace CRM.Master.ViewModel {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetHotel(_rt);
-            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Title));
+            var _rp = __repository.GetHotelLst(_rt);
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Title));
 
-            HotelLst = _hotelLst;
+            return _lst;
+        }
+
+        private async Task LoadData() {
+            try {
+                var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageSize, UcPagerVM.PageNum));
+                var list = this.LoadDataCallback(_rp);
+                if (list?.Length > 0) {
+                    SpaLst = new ObservableCollection<GetSpaLstResult>(list);
+                    UcPagerVM.RecordCount = list.First()?.wRecordCount ?? 0;
+
+                    SearchPanelVM.ShowShortSearchPanel();
+                } else {
+                    SpaLst?.Clear();
+                    UcPagerVM.RecordCount = 0;
+                }
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+        }
+
+        private GetSpaLstRp LoadData(int pPageSize, int pPageNum) {
+            var _rt = new GetSpaLstRt() {
+                pName = __name,
+                pStatus = __status,
+                pHotelRidXML = __hotelRidXML?.ToArray(),
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return __repository.GetSpaLst(_rt);
+        }
+
+        private GetSpaLstResult[] LoadDataCallback(GetSpaLstRp _rp) {
+            var _lst = default(GetSpaLstResult[]);
+
+            if (_rp?.msg == "OK") {
+                if (_rp.wLst?.Length > 0) {
+                    _lst = _rp.wLst;
+
+                    string _sort = UcPagerVM.SortParam ?? string.Empty;
+                    if (!string.IsNullOrEmpty(_sort)) {
+                        if (_sort.IndexOf("|wName|") == 0) {
+                            _lst = _lst.OrderBy(s => s.wName).ToArray();
+                        } else if (_sort.IndexOf("|wStatus|") == 0) {
+                            _lst = _lst.OrderBy(s => s.wStatus).ToArray();
+                        } else if (_sort.IndexOf("|wUpdDt|") == 0) {
+                            _lst = _lst.OrderBy(s => s.wUpdDt).ToArray();
+                        }
+                    }
+                } else {
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                }
+            } else {
+                if (_rp != null)
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+
+            return _lst;
+        }
+        #endregion
+
+        #region PRIVATE FUNCTION
+        private async void Edit(GetSpaLstResult result) {
+            var _param = new ModelBase() {
+                bRowID = result.RowID,
+                bData = result,
+                bActionType = ActionType.UPDATE,
+                bFunctionCd = ViewModelCode.SPADTL
+            };
+            CreatePopup(typeof(SpaSettingsDtlView), string.Empty, _param, true, ActionType.UPDATE);
+
+            this.IsBusy = true;
+            await this.LoadData();
+            this.IsBusy = false;
+        }
+
+        private void Remove(GetSpaLstResult result) {
+            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result });
+            }
+        }
+
+        private async void OnDeleteSpa(GetSpaLstResult result) {
+            try {
+                // Check經手人，如果沒有，提示經手人錯誤
+                long pUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                if (pUpdBy <= 0)
+                    throw new ArgumentException(Lang.global_msgMissActionCode);
+
+                this.IsBusy = true;
+
+                var _rt = new SetSpaRt {
+                    bActionType = 'D',
+                    bNonceToken = Guid.NewGuid().ToString(),
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                _rt.pLst = new[] {
+                    new SetSpaResult {
+                        RowID = result.RowID,
+                        wStatus = 'T',
+                        wUpdBy = pUpdBy,
+                        wUpdDt = DateTime.Now
+                    }
+                };
+
+                var _rp = await Task.Run(() => __repository.SetSpa(_rt, ActionType.DELETE));
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Spa Delete ", _rp.msg));
+                } else {
+                    await this.LoadData();
+                }
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Spa Delete", e.Message));
+            } finally {
+                IsBusy = false;
+            }
         }
 
         private void GetFilterResult(bool pIsInit) {
-            __nameKey = null;
-            __hotelRidXMLKeys = new List<MultipleSelection<long>>();
-            __statusKey = null;
+            __name = null;
+            __status = null;
+            __hotelRidXML = new List<MultipleSelection<long>>();
 
             if (!pIsInit) {
-                __nameKey = __spvm.wText1;
-                __statusKey = char.Parse(__spvm.UcList2VM.Key);
+                __name = __searchPanelVM.wText1;
+                __status = __searchPanelVM.UcList2VM.Key.IsNull(" ")[0];
 
-                __spvm.UcList1VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __hotelRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
-            }
-        }
-        #endregion
-
-        #region UC
-
-        //Search Panel Binding
-        private SearchPanelViewModel __spvm;
-        public SearchPanelViewModel SearchPanelVM {
-            get {
-                if (__spvm == null) {
-                    __spvm = new SearchPanelViewModel(this.FunctionCd);
-                    __spvm.SearchPanelModel = new List<SearchPanelModel>();
-
-                    LoadHotel();
-                    LoadStatus();
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pControl = SearchControl.Text1,
-                            pSeq = 1,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pText_Text = Lang.wSpaName
-                        });
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pControl = SearchControl.UcList1,
-                            pSeq = 2,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pUcList_ItemList = HotelLst.ToList(),
-                            pUcList_ItemListName = Lang.wHotel,
-                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
-                            pUcList_ShowType = UcListShowType.ListBox
-                        });
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pControl = SearchControl.UcList2,
-                            pSeq = 3,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pUcList_ItemListName = Lang.wStatus,
-                            pUcList_ItemList = StatusLst.ToList(),
-                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                            pUcList_ShowType = UcListShowType.ComboBox
-                        });
-                }
-
-                return __spvm;
+                __hotelRidXML = SearchPanelVM.UcList1VM.ItemList.Where(item => item.IsSelected).Select(item => new MultipleSelection<long>() { SelectionItem = item.Key.TryParse<long>() }).ToList();
             }
         }
 
+        private SearchPanelViewModel GetSearchPanelVM() {
+            var _spvm = new SearchPanelViewModel(this.FunctionCd) {
+                ItemList = new DataList<Option>(),
+                SelectedItem = new Option(),
+                SearchPanelModel = new List<SearchPanelModel>(),
+                ItemListConfig = true
+            };
 
-        #endregion
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.Text1,
+                    pSeq = 1,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pText_Text = Lang.wSpaName
+                });
 
-        #region UcPagerVM
-        private UcPagerViewModel _UcPagerVM;
-        public UcPagerViewModel UcPagerVM {
-            get {
-                if (_UcPagerVM == null) {
-                    _UcPagerVM = new UcPagerViewModel();
-                    // _UcPagerVM.PageSize = 999;
-                    _UcPagerVM.PageNum = 1;
-                    _UcPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
-                }
-                return _UcPagerVM;
-            }
-        }
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.UcList1,
+                    pSeq = 2,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = HotelLst.ToList(),
+                    pUcList_ItemListName = Lang.wHotel,
+                    pUcList_SelectionMode = SelectionMode.Multiple,
+                    pUcList_ShowType = UcListShowType.ListBox
+                });
 
-        void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "PageNum":
-                case "PageSize":
-                case "SortParam":
-                    if (SearchStr_Org != __spvm.GetSearchStr()) {
-                        Run_Base_Command(CommandLst.SearchCommand);
-                    } else {
-                        LoadSpaDatailData();
-                    }
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.UcList2,
+                    pSeq = 3,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemListName = Lang.wStatus,
+                    pUcList_ItemList = StatusLst.ToList(),
+                    pUcList_SelectionMode = SelectionMode.Single,
+                    pUcList_ShowType = UcListShowType.ComboBox
+                });
 
-                    break;
-            }
+            return _spvm;
         }
         #endregion
     }

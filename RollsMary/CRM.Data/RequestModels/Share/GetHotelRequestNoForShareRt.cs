@@ -6,6 +6,7 @@ namespace CRM.Data.RequestModels.Share {
     public class GetHotelRequestNoForShareRt : BaseRt {
         [DataMember]
         public long pHotelRequestRid { get; set; }
+
         [DataMember]
         public long pHotelRequestDtlRid { get; set; }
     }

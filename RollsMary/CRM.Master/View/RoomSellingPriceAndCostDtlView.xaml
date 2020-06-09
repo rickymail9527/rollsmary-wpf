@@ -4,10 +4,10 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:editors="http://wpfcontrols.com/"
-    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -54,18 +54,15 @@
 
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <DockPanel Margin="10">
+            <DockPanel Margin="10" IsEnabled="{Binding IsActive}">
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeHOTELROOMPRICEDTL_Core}" />
-                <DockPanel DockPanel.Dock="Top" Margin="0,5,0,0" LastChildFill="False">
-                    <TextBlock DockPanel.Dock="Right" Style="{StaticResource LabelStyle}">
-                        <Run Text="{x:Static lang:Lang.wStatus}" />
-                        <Run Text="{Binding HotelRoomPricingResult.wStatus, Converter={StaticResource StatusConverter}}" />
-                    </TextBlock>
-                    <!--<TextBlock Width="Auto" FontWeight="Bold" Style="{StaticResource LabelStyle}" Text="{Binding TitleName, Mode=OneWay}" />-->
-                </DockPanel>
-                <DockPanel DockPanel.Dock="Top" IsEnabled="{Binding IsActive}">
+                <TextBlock DockPanel.Dock="Top" Margin="0,5,0,0" HorizontalAlignment="Right" Style="{StaticResource LabelStyle}">
+                    <Run Text="{x:Static lang:Lang.wStatus}" />
+                    <Run Text="{Binding HotelRoomPricingResult.wStatus, Converter={StaticResource StatusConverter}}" />
+                </TextBlock>
+                <DockPanel DockPanel.Dock="Top">
                     <StackPanel>
-                        <StackPanel Orientation="Horizontal">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+                        <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}">
                                 <Run Text="{x:Static lang:Lang.txtHotelName}" />
                                 <Run Foreground="Red" Text="*" />
@@ -73,13 +70,11 @@
                             <editors:AutoCompleteTextBox
                                 Width="220"
                                 Height="26"
-                                CharacterCasing="Upper"
                                 DisplayMember="Title"
                                 IsEnabled="{Binding IsEditEnable}"
+                                Text="{Binding HotelName, Mode=TwoWay}"
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                 Provider="{Binding HotelLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=KeyOrTitle}}"
-                                Text="{Binding HotelName, Mode=TwoWay}"
-                                Watermark=""
                                 SelectedItem="{Binding SelectedHotel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
@@ -93,10 +88,9 @@
                                 CharacterCasing="Upper"
                                 DisplayMember="Title"
                                 IsEnabled="{Binding IsEnableRoom}"
+                                Text="{Binding RoomName, Mode=TwoWay}"
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                 Provider="{Binding RoomLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=KeyOrTitle}}"
-                                Text="{Binding RoomName, Mode=TwoWay}"
-                                Watermark=""
                                 SelectedItem="{Binding SelectedHotelRoom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
@@ -133,7 +127,6 @@
                             <ComboBox
                                 Width="220"
                                 DisplayMemberPath="Title"
-                                IsEditable="True"
                                 IsTextSearchEnabled="True"
                                 SelectedValuePath="Key"
                                 SelectedValue="{Binding HotelRoomPricingResult.wCurrCode, Mode=TwoWay}"
@@ -152,25 +145,15 @@
                                 ItemsSource="{Binding StatusLst, Mode=OneWay}" />
                         </StackPanel>
                     </StackPanel>
-                    <DockPanel Margin="10,0,0,0">
-                        <TextBlock
-                            DockPanel.Dock="Top"
-                            Padding="0,3"
-                            FontWeight="Bold"
-                            Style="{StaticResource TextStyle_Data}"
-                            Text="{x:Static lang:Lang.wCreateDate}" />
-                        <Rectangle DockPanel.Dock="Top" Fill="Black" Height="2" />
+                    <StackPanel Margin="20,0,0,0">
+                        <TextBlock DockPanel.Dock="Top" FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wCreateDate}" />
+                        <Rectangle DockPanel.Dock="Top" Margin="0,5" Fill="Black" Height="1" />
                         <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedByVM, Mode=OneWay}" />
-                    </DockPanel>
+                    </StackPanel>
                 </DockPanel>
-                <TextBlock
-                    DockPanel.Dock="Top"
-                    FontWeight="Bold"
-                    Padding="0,5"
-                    Style="{StaticResource TextStyle_Data}"
-                    Text="{x:Static lang:Lang.wPrice}" />
-                <Rectangle DockPanel.Dock="Top" Fill="Black" Height="2" />
-                <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                <TextBlock DockPanel.Dock="Top" FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wPrice}" />
+                <Rectangle DockPanel.Dock="Top" Fill="Black" Margin="0,5" Height="2" />
+                <StackPanel Orientation="Horizontal">
                     <StackPanel>
                         <TextBlock HorizontalAlignment="Left" TextAlignment="Right" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSellingPrice}" />
                         <StackPanel Orientation="Horizontal">

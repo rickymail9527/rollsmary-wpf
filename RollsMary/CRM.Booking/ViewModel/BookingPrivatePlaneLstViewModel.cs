@@ -341,9 +341,9 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadSupplier() {
             // 供應商（旅行社）
-            var _supplierLst = TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst();
+            var _supplierLst = TravelAgencyLst.GetPrivatePlaneTicTravelAgencyLst();
             // 供應商（酒店）
-            var _hRp = HotelLst.Get(' ');
+            var _hRp = HotelLst.Get(false);
             _supplierLst.AddRange(_hRp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
             return _supplierLst;
@@ -351,7 +351,7 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadAirport() {
             var _airportLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            _airportLst.AddRange(CRM.Share.Global.OptionLst.AirportList.GetAirportLst(false));
+            _airportLst.AddRange(CRM.Share.Global.OptionLst.AirportLst.Get(false));
 
             return _airportLst;
         }

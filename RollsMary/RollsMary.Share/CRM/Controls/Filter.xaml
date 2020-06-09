@@ -41,10 +41,7 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type Control}">
-                            <TextBox
-                                Background="{TemplateBinding Background}"
-                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
-                                Text="{Binding Text, Mode=TwoWay}" />
+                            <TextBox Background="{TemplateBinding Background}" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" Text="{Binding Text, Mode=TwoWay}" />
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
@@ -72,10 +69,7 @@
                                                 </ei:ConditionalExpression>
                                             </ei:ConditionBehavior>
                                         </i:Interaction.Behaviors>
-                                        <i:CallMethodAction
-                                            MethodName="SelectedItemChanged"
-                                            Parameter="{Binding ElementName=ItemsLst, Path=Text}"
-                                            TargetObject="{Binding}" />
+                                        <i:CallMethodAction MethodName="SelectedItemChanged" Parameter="{Binding ElementName=ItemsLst, Path=Text}" TargetObject="{Binding}" />
                                     </i:EventTrigger>
                                 </i:Interaction.Triggers>
                             </editors:AutoCompleteTextBox>
@@ -121,11 +115,7 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type Control}">
-                            <Border
-                                x:Name="PART_Border"
-                                Background="White"
-                                BorderThickness="1"
-                                CornerRadius="3">
+                            <Border x:Name="PART_Border" Background="White" BorderThickness="1" CornerRadius="3">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
@@ -214,10 +204,7 @@
                                         <Setter.Value>
                                             <ControlTemplate TargetType="{x:Type Button}">
                                                 <Border Background="{TemplateBinding Background}">
-                                                    <Rectangle
-                                                        Width="16"
-                                                        Height="3"
-                                                        Fill="#FFD74153" />
+                                                    <Rectangle Width="16" Height="3" Fill="#FFD74153" />
                                                 </Border>
                                             </ControlTemplate>
                                         </Setter.Value>
@@ -244,10 +231,7 @@
                             Foreground="#FF347BCC"
                             Text="{Binding Title, Mode=OneWay, StringFormat={}{0}：}"
                             TextAlignment="Right" />
-                        <Control
-                            Height="32"
-                            IsEnabled="{Binding IsEnabled}"
-                            Style="{StaticResource FilterControlStyle}" />
+                        <Control Height="32" IsEnabled="{Binding IsEnabled}" Style="{StaticResource FilterControlStyle}" />
                     </DockPanel>
                 </ControlTemplate>
             </Setter.Value>
@@ -265,11 +249,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListBox}">
-                    <Border
-                        Padding="{TemplateBinding Padding}"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}">
+                    <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                         <ItemsPresenter Margin="{TemplateBinding Padding}" />
                     </Border>
                 </ControlTemplate>

@@ -1487,17 +1487,16 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetTicketPricingResult> GetTicketPricing(GetTicketPricingRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetTicketPricing(
+        public List<GetTicketPricingLstResult> GetTicketPricingLst(GetTicketPricingLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetTicketPricingLst(
                 pRt.pStartDate,
                 pRt.pEndDate,
                 pRt.pIsSpecialPeriod,
-                pRt.pRouteId,
+                pRt.pRouteRID,
                 pRt.pTicketType,
                 pRt.pClassCd,
                 pRt.pVehicleType,
                 pRt.pStatus,
-                pRt.bSort,
                 pRt.bPageSize,
                 pRt.bPageNum,
                 pRt.bLangCd
@@ -2032,12 +2031,9 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetTravelPackageTypeLstResult> GetTravelPackageTypeLst(GetTravelPackageTypeLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetTravelPackageTypeLst(
-                pRt.pStatus,
-                pRt.bLangCd,
-                pRt.bPageSize,
-                pRt.bPageNum
+        public List<GetTravelPackageTypeForBookingResult> GetTravelPackageTypeLst(GetTravelPackageTypeLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetTravelPackageTypeForBooking(
+                pRt.pLangCd
             ), pRt, ref pMsg);
 
             return _lst;
@@ -3760,8 +3756,8 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetHotelListResult> GetHotelList(GetHotelListRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetHotelList(
+        public List<GetHotel_BookingResult> GetHotel(GetHotelRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetHotel_Booking(
                 pRt.pOnlyBaseHotel,
                 pRt.pBookingRid
             ), pRt, ref pMsg);

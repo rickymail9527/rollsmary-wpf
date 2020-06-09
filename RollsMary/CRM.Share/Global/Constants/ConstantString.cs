@@ -1,5 +1,4 @@
 ﻿namespace CRM.Share.Global.Constants {
-
     public static partial class ConstantString {
         public const string SPA = "017";
         public const string MEALINVOICE = "001";

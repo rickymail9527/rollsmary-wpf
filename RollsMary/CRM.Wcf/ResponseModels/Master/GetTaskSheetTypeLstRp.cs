@@ -5,7 +5,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Master {
     [DataContract]
-    public class GetTaskSheetTypeLstRp : BaseListRp {
+    public class GetTaskSheetTypeLstRp : BaseRp {
         [DataMember]
         public List<GetTaskSheetTypeLstResult> wLst { get; set; }
     }

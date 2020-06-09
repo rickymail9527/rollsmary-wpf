@@ -1,12 +1,15 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Master {
     [DataContract]
-    public class GetServiceCounterContactRt : BaseListRt
-    {
+    public class GetServiceCounterContactRt : BaseRt {
         [DataMember]
-        public long wSeriverCounterRid { get; set; }
-        
+        public long pSeriverCounterRID { get; set; }
+
+        [DataMember]
+        public string pLangCd { get; set; }
+
     }
 
 }

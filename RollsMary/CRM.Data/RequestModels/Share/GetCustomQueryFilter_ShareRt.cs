@@ -1,9 +1,10 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Share {
     [DataContract]
-    public class GetCustomQueryFilter_ShareRt {
+    public class GetCustomQueryFilter_ShareRt : BaseRt {
         [DataMember]
-        public long pRowID { get; set; } = 0;
+        public long pRowID { get; set; }
     }
 }

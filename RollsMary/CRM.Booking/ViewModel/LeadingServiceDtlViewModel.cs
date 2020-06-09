@@ -918,7 +918,7 @@ namespace CRM.Booking.ViewModel {
                         () => _languageLst = Utils.GetLookupList("SPEAK_LANG"),
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                         () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _supplierLst = TravelAgencyList.GetLeadingTravelAgencyLst());
+                        () => _supplierLst = TravelAgencyLst.GetLeadingTravelAgencyLst());
                 });
 
                 RegionLst = _regionLst;

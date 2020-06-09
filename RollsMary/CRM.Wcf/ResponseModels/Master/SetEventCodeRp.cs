@@ -4,10 +4,8 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Master {
     [DataContract]
-    public class SetEventCodeRp : BaseListRp
-    {
-
+    public class SetEventCodeRp : BaseRp {
         [DataMember]
-        public List<SetEventCodeResult> WLst { get; set; }
+        public List<SetEventCodeResult> wLst { get; set; }
     }
 }

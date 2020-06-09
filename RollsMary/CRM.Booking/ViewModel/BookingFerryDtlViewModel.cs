@@ -984,7 +984,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             //即使被T掉的数据也能显示出来
-            SelectedRoute = Share.Global.OptionLst.RouteLst.GetFerryRoute(BookingFerryResult.wRouteRid);
+            SelectedRoute = RouteLst?.FirstOrDefault(item => item.Key == BookingFerryResult.wRouteRid.ToString());
 
             KeepOldBookingResult();
             KeepOldBookingFerryResult();
@@ -1369,9 +1369,9 @@ namespace CRM.Booking.ViewModel {
                         () => _travelClassLst = Utils.GetLookupList(CRMConstant.FerryClass),
                         () => _paymentMethodLst = Utils.GetLookupList(CRMConstant.PaymentType),
                         () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _routeLst = Share.Global.OptionLst.RouteLst.GetFerryRouteLst(),
-                        () => _travelAgencyLst = TravelAgencyList.GetFerryTicketTravelAgencyLst(),
-                        () => _ticketCollectionPointLst = TicketCollectionPointList.GetFerryTicketCollectionPointLst(),
+                        () => _routeLst = Share.Global.OptionLst.RouteLst.GetFerryRouteLst(true),
+                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetFerryTicketTravelAgencyLst(),
+                        () => _ticketCollectionPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetFerryTicketCollectionPointLst(),
                         () => _ferryURLTypeLst = Utils.GetLookupList(CRMConstant.FerryURLType));
                 });
 
@@ -1938,19 +1938,19 @@ namespace CRM.Booking.ViewModel {
                     this.IsBusy = true;
 
                     if (__update && (BookingFerryResult != null && (BookingFerryResult.wBookingStatus == "P" || BookingFerryResult.wBookingStatus == null))) {
-                        var _rt = new GetTicketPricingRt() {
+                        var _rt = new GetTicketPricingLstRt() {
                             pStatus = 'A',
                             pVehicleType = "FERRY",
                             pTicketType = this.TicketType,
-                            pRouteId = this.RouteRID,
+                            pRouteRID = this.RouteRID,
                             pClassCd = this.FerryClassCd,
                             bPageNum = 1,
                             bPageSize = int.MaxValue,
                             bLangCd = LoginInfo.wUsrSysLang,
                             bIp = LoginInfo.wCurrentIp
                         };
-                        var _rp = await Task.Run(() => __repository.GetTicketPricing(_rt));
-                        GetTicketPricingResult result = null;
+                        var _rp = await Task.Run(() => __repository.GetTicketPricingLst(_rt));
+                        GetTicketPricingLstResult result = null;
                         if (BookingFerryResult.wDepartDt != null) {
                             //Check any special period record is exist for in provided date time range
                             result = _rp.wLst.FirstOrDefault(obj => ((DateTime)BookingFerryResult.wDepartDt.Value).Date >= obj.wStartDt && ((DateTime)BookingFerryResult.wDepartDt).Date <= obj.wEndDt && obj.wIsSpecialPeriod == 'Y');

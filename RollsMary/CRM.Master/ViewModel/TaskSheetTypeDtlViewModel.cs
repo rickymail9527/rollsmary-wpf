@@ -3,19 +3,22 @@ using CRM.Master.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Master.ViewModel {
     public class TaskSheetTypeDtlViewModel : ViewModelBase {
+        #region CLEANUP
         public override void Cleanup() {
-            if (_TaskSheetTypeResult != null) {
-                _TaskSheetTypeResult.PropertyChanged -= _TaskSheetTypeResult_PropertyChanged;
-                _TaskSheetTypeResult = null;
+            if (__taskSheetTypeResult != null) {
+                __taskSheetTypeResult.PropertyChanged -= TaskSheetTypeResult_PropertyChanged;
+                __taskSheetTypeResult = null;
             }
 
             base.Cleanup();
@@ -23,314 +26,237 @@ namespace CRM.Master.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<TaskSheetTypeDtlViewModel>(TypeKey);
             /**************************************************************/
         }
-        #region private properties
-        private IMasterRepository _repository;
-        GetTaskSheetTypeLstResult _oldTaskSheetTypeLstResult;
-        #endregion private properties
-
-        #region Constructor
-        public TaskSheetTypeDtlViewModel(IMasterRepository pRepository) {
-            _repository = pRepository;
-        }
         #endregion
+
+        #region FIELD
+        private IMasterRepository __repository;
+        #endregion
+
+        #region PROPERTY
+        private GetTaskSheetTypeLstResult __oldTaskSheetTypeResult = new GetTaskSheetTypeLstResult { wStatus = 'A', wDepartmentCode = LoginInfo.wDept };
+        private GetTaskSheetTypeResult __taskSheetTypeResult;
+        public GetTaskSheetTypeResult TaskSheetTypeResult {
+            get {
+                if (__taskSheetTypeResult == null) {
+                    __taskSheetTypeResult = new GetTaskSheetTypeResult { wStatus = 'A', wDepartmentCode = LoginInfo.wDept };
+                    __taskSheetTypeResult.PropertyChanged += TaskSheetTypeResult_PropertyChanged;
+                }
+
+                return __taskSheetTypeResult;
+            }
+            set {
+                if (Set(() => TaskSheetTypeResult, ref __taskSheetTypeResult, value) && value != null) {
+                    __taskSheetTypeResult.PropertyChanged -= TaskSheetTypeResult_PropertyChanged;
+                    __taskSheetTypeResult.PropertyChanged += TaskSheetTypeResult_PropertyChanged;
+                }
+            }
+        }
+
+        private GetTaskSheetTypeForOption_MasterResult[] __deptParentCodeLst;
         private ObservableCollection<Option> __parentCodeLst;
         public ObservableCollection<Option> ParentCodeLst {
-            get { return this.__parentCodeLst; }
-            set {
-                Set(() => ParentCodeLst, ref __parentCodeLst, value);
-            }
+            get { return __parentCodeLst; }
+            set { Set(() => ParentCodeLst, ref __parentCodeLst, value); }
         }
 
-        private ObservableCollection<Option> _codeLst;
-        public ObservableCollection<Option> CodeLst {
-            get { return this._codeLst; }
-            set {
-                Set(() => CodeLst, ref _codeLst, value);
-            }
+        private bool __isEnabled = true;
+        public bool IsEnabled {
+            get { return __isEnabled; }
+            set { Set(() => IsEnabled, ref __isEnabled, value); }
         }
 
-        private string _wDepartmentCode = "";
-        private string _wParentCode = "";
-        private string _wCode = "";
-        private string _wStatus = "";
-
-        public string wDepartmentCode {
-            get {
-                return _wDepartmentCode;
-            }
-            set {
-                _wDepartmentCode = value;
-            }
-        }
-        public string wParentCode {
-            get {
-                return _wParentCode;
-            }
-            set {
-                _wParentCode = value;
-            }
-        }
-        public string wCode {
-            get {
-                return _wCode;
-            }
-            set {
-                _wCode = value;
-            }
-        }
-        public string wStatus {
-            get {
-                return _wStatus;
-            }
-            set {
-                _wStatus = value;
-            }
-        }
-
-        private bool _wIsEnabled;
-        public bool wIsEnabled {
-            get { return _wIsEnabled; }
-            set { this.Set(() => wIsEnabled, ref _wIsEnabled, value); }
-        }
         private bool __isActive = true;
         public bool IsActive {
-            get { return this.__isActive; }
-            set {
-                Set(() => IsActive, ref __isActive, value);
-            }
+            get { return __isActive; }
+            set { Set(() => IsActive, ref __isActive, value); }
         }
+        #endregion
+
+        #region CONSTRUCTOR
+        public TaskSheetTypeDtlViewModel(IMasterRepository pRepository) {
+            __repository = pRepository;
+        }
+        #endregion
+
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.CRM_TASKSHEETTYPEDTL;
-            SetDtlTitleName(Lang.typeCRM_TASKSHEETTYPEDTL_Core);
-            //@@ ModuleTitle = this.TitleName;
+            ModuleTitle = "TASKSHEETTYPEDTL";
+            TitleName = Lang.typeCRM_TASKSHEETTYPEDTL_Core;
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
+            Set_CommandEnable(CommandLst.SearchCommand, false);
+            Set_CommandEnable(CommandLst.AddCommand, false);
+            Set_CommandEnable(CommandLst.DelCommand, false);
+            Set_CommandEnable(CommandLst.ResetCommand, false);
 
-            _oldTaskSheetTypeLstResult = new GetTaskSheetTypeLstResult();
-            LoadData();
-            //LoadParentCode();
-
-            base.Preload();
+            this.OnLoaded();
         }
 
+        private async void OnLoaded() {
+            await this.LoadDropDownData();
 
-        private void LoadParentCode(string pDept) {
-            IsBusy = true;
-            try {
-                ObservableCollection<Option> _taskSheetTypeLst = new ObservableCollection<Option>();
-                GetTaskSheetTypeLstRt _rt = new GetTaskSheetTypeLstRt() {
-                    pDepartmentCode = pDept,
-                    pParentCode = "",
-                    pStatus = ' ',
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bPageNum = 1,
-                    bPageSize = 999,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetTaskSheetTypeLstRp _u = _repository.GetTaskSheetTypeLst(_rt);
-                ObservableCollection<Option> _taskSheetTypeList = new ObservableCollection<Option>();
-                _taskSheetTypeList.Add(new Option { Title = string.Empty, Key = "" });
-                if (_u != null && _u.wRecordCount > 0) {
-                    //排除与副类型相同的类型（一个类型不能同时是母类型和副类型）
-                    foreach (GetTaskSheetTypeLstResult result in _u.wLst.Where(item => item.wCode != TaskSheetTypeResult.wCode))
-                        _taskSheetTypeList.Add(new Option { Title = result.wTitle, Key = result.wCode });
+            this.IsEnabled = ParamIn.bActionType == ActionType.INSERT;
+
+            if (ParamIn.bActionType == ActionType.UPDATE) {
+                __oldTaskSheetTypeResult = ParamIn.bData as GetTaskSheetTypeLstResult;
+
+                if (__oldTaskSheetTypeResult != null) {
+                    await this.LoadData(__oldTaskSheetTypeResult.wDepartmentCode, __oldTaskSheetTypeResult.wCode);
+
+                    this.IsActive = TaskSheetTypeResult.wStatus == 'A';
+
+                    if (!this.IsActive) {
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                    }
                 }
-                ParentCodeLst = _taskSheetTypeList;
-                //LoadCode();
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
-        }
-        //private void LoadCode() {
-        //    IsBusy = true;
-        //    try {
-        //        ObservableCollection<Option> _taskSheetTypeLst = new ObservableCollection<Option>();
-        //        GetTaskSheetTypeLstRt _rt = new GetTaskSheetTypeLstRt() {
-        //            pDepartmentCode = "",
-        //            pParentCode = wParentCode,
-        //            pStatus = ' ',
-        //            bLangCd = LoginInfo.wUsrSysLang,
-        //            bPageNum = 1,
-        //            bPageSize = 999
-        //        };
-        //        GetTaskSheetTypeLstRp _u = _repository.GetTaskSheetTypeLst(_rt);
-        //        ObservableCollection<Option> _taskSheetTypeList = new ObservableCollection<Option>();
-        //        _taskSheetTypeList.Add(new Option { Title = string.Empty, Key = "" });
-        //        if (_u != null && _u.wRecordCount > 0) {
-        //            foreach (GetTaskSheetTypeLstResult result in _u.wLst)
-        //                _taskSheetTypeList.Add(new Option { Title = result.wTitle, Key = result.wCode });
-        //        }
-        //        CodeLst = _taskSheetTypeList;
-        //    } catch (Exception ex) {
-        //        ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-        //    } finally {
-        //        IsBusy = false;
-        //    }
-        //}
-        private GetTaskSheetTypeResult _TaskSheetTypeResult = new GetTaskSheetTypeResult();
-        public GetTaskSheetTypeResult TaskSheetTypeResult {
-            get {
 
-                return _TaskSheetTypeResult;
-
-
-            }
-            set {
-                Set(() => TaskSheetTypeResult, ref _TaskSheetTypeResult, value);
-            }
+            this.LoadParentCode(TaskSheetTypeResult.wDepartmentCode);
         }
 
-        private void _TaskSheetTypeResult_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+        public override bool Before_SaveCommand() {
+            if (string.IsNullOrWhiteSpace(TaskSheetTypeResult.wDepartmentCode)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wDepartment));
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(TaskSheetTypeResult.wCode)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wCode));
+                return false;
+            }
+
+            if (ParamIn.bActionType == ActionType.UPDATE && !string.IsNullOrWhiteSpace(TaskSheetTypeResult.wParentCode)) {
+                if (__deptParentCodeLst?.Count(item => item.wDepartmentCode == __oldTaskSheetTypeResult.wDepartmentCode && item.wParentCode == __oldTaskSheetTypeResult.wCode) > 0) {
+                    ShowMessage(DialogType.Caution, Lang.global_msgItemExist);
+                    return false;
+                }
+            }
+
+            return base.Before_SaveCommand();
+        }
+
+        public override async void Run_SaveCommand() {
+            if (!this.IsBusy) {
+                try {
+                    var pUpdBy = base.UpdateUserRid ?? 0;
+                    // 如果沒有經手人，拋出異常
+                    if (pUpdBy <= 0)
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
+
+                    this.IsBusy = true;
+
+                    var _rt = new SetTaskSheetTypeRt {
+                        bActionType = ParamIn.bActionType.ToString()[0],
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    _rt.pLst = new[] {
+                         new SetTaskSheetTypeResult {
+                            wDepartmentCode = TaskSheetTypeResult.wDepartmentCode,
+                            wCode = TaskSheetTypeResult.wCode,
+                            wParentCode = TaskSheetTypeResult.wParentCode,
+                            wTitle = TaskSheetTypeResult.wTitle,
+                            wStatus = TaskSheetTypeResult.wStatus,
+                            wUpdBy = pUpdBy
+                        }
+                    };
+
+                    var _rtn = await Task.Run(() => __repository.SetTaskSheetType(_rt, ParamIn.bActionType));
+                    if (_rtn.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+
+                        Run_CloseCommand();
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                    }
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, e.Message);
+                } finally {
+                    IsBusy = false;
+                }
+            }
+        }
+
+        public override bool Before_CloseCommand() {
+            if (!IsDirty) {
+                IsDirty = CompareTaskSheetTypeDtl();
+            }
+
+            bool result = base.Before_CloseCommand();
+
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+
+            return result;
+        }
+        #endregion
+
+        #region PROPERTY CHANGED
+        private void TaskSheetTypeResult_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wDepartmentCode":
-                    LoadParentCode(_TaskSheetTypeResult.wDepartmentCode);
+                    this.LoadParentCode(TaskSheetTypeResult.wDepartmentCode);
                     break;
                 default:
                     break;
             }
         }
+        #endregion
 
-        //Command Function
-        public override bool Before_SaveCommand() {
-            if (string.IsNullOrEmpty(TaskSheetTypeResult.wCode) || string.IsNullOrEmpty(TaskSheetTypeResult.wDepartmentCode)) {
-                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
-                return false;
-            }
+        #region PRIVATE FUNCTION
+        private async Task LoadDropDownData() {
+            var _rt = new GetTaskSheetTypeForOptionRt() {
+                pLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
 
-            if (ParamIn.bActionType == ActionType.UPDATE) {
-                if (!string.IsNullOrWhiteSpace(TaskSheetTypeResult.wParentCode)) {
-                    GetTaskSheetTypeLstRt _rt = new GetTaskSheetTypeLstRt() {
-                        pDepartmentCode = _oldTaskSheetTypeLstResult.wDepartmentCode,
-                        pParentCode = _oldTaskSheetTypeLstResult.wCode,
-                        pStatus = ' ',
-                        bLangCd = LoginInfo.wUsrSysLang,
-                        bPageNum = 1,
-                        bPageSize = 999,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    GetTaskSheetTypeLstRp _u = _repository.GetTaskSheetTypeLst(_rt);
-                    if (_u != null && _u.wRecordCount > 0) {
-                        ShowMessage(DialogType.Caution, Lang.global_msgItemExist);
-                        return false;
-                    }
-                }
-            }
-            if (string.IsNullOrWhiteSpace(TaskSheetTypeResult.wParentCode)) {
-                TaskSheetTypeResult.wParentCode = "";
-            }
-            if (TaskSheetTypeResult.wStatus == default(char)) {
-                TaskSheetTypeResult.wStatus = 'A';
-            }
-            return base.Before_SaveCommand();
+            var _rp = await Task.Run(() => __repository.GetTaskSheetTypeForOption(_rt));
+            __deptParentCodeLst = _rp?.wLst;
         }
 
-        public override void Run_SaveCommand() {
-            SaveData();
-            base.Run_SaveCommand();
+        private async Task LoadData(string pDepartmentCode, string pCode) {
+            var _rt = new GetTaskSheetTypeRt {
+                pDepartmentCode = pDepartmentCode,
+                pCode = pCode,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _rp = await Task.Run(() => __repository.GetTaskSheetType(_rt));
+            if (_rp?.msg == "OK") {
+                TaskSheetTypeResult = _rp.wLst.FirstOrDefault();
+            } else {
+                if (_rp != null)
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
         }
 
+        private void LoadParentCode(string pDept) {
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            //排除与副类型相同的类型（一个类型不能同时是父类型和副类型）
+            _lst.AddRange(__deptParentCodeLst.Where(item => item.wDepartmentCode == pDept && string.IsNullOrWhiteSpace(item.wParentCode) && item.wCode != TaskSheetTypeResult.wCode).Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode, IsEnabled = item.wStatus == 'A' }));
 
-        public override bool Before_CloseCommand() {
-            if (!IsDirty) {
-                IsDirty = CompareTaskSheetTypeData();
-            }
-            bool result = base.Before_CloseCommand();
-            if (!result) {
-                Run_Base_Command(CommandLst.SaveCommand);
-            }
-            return result;
+            ParentCodeLst = _lst;
         }
 
-        #region Function
-        private bool CompareTaskSheetTypeData() {
-            if (TaskSheetTypeResult.wCode != _oldTaskSheetTypeLstResult.wCode)
+        private bool CompareTaskSheetTypeDtl() {
+            if (TaskSheetTypeResult.wCode != __oldTaskSheetTypeResult.wCode)
                 return true;
-            else if (TaskSheetTypeResult.wDepartmentCode != _oldTaskSheetTypeLstResult.wDepartmentCode)
+            else if (TaskSheetTypeResult.wDepartmentCode != __oldTaskSheetTypeResult.wDepartmentCode)
                 return true;
-            if (TaskSheetTypeResult.wStatus != _oldTaskSheetTypeLstResult.wStatus)
+            if (TaskSheetTypeResult.wStatus != __oldTaskSheetTypeResult.wStatus)
                 return true;
-            if (TaskSheetTypeResult.wTitle != _oldTaskSheetTypeLstResult.wTitle)
+            if (TaskSheetTypeResult.wTitle != __oldTaskSheetTypeResult.wTitle)
                 return true;
-            if (TaskSheetTypeResult.wParentCode != _oldTaskSheetTypeLstResult.wParentCode)
+            if (TaskSheetTypeResult.wParentCode != __oldTaskSheetTypeResult.wParentCode)
                 return true;
 
             return false;
         }
-        private void LoadData() {
-            this.wIsEnabled = ParamIn.bActionType != ActionType.UPDATE;
-
-            GetTaskSheetTypeRt rt = new GetTaskSheetTypeRt() { bIp = LoginInfo.wCurrentIp };
-            if (ParamIn.bActionType == ActionType.UPDATE) {
-                GetTaskSheetTypeLstResult _taskSheetTypeLstResult = ParamIn.bData as GetTaskSheetTypeLstResult;
-                _oldTaskSheetTypeLstResult = ParamIn.bData as GetTaskSheetTypeLstResult;
-
-                if (_taskSheetTypeLstResult != null) {
-                    GetTaskSheetTypeRt _rt = new GetTaskSheetTypeRt {
-                        pDepartmentCode = _taskSheetTypeLstResult.wDepartmentCode,
-                        pCode = _taskSheetTypeLstResult.wCode,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    GetTaskSheetTypeRp _u = _repository.GetTaskSheetType(_rt);
-                    if (_u.msg == "OK") {
-                        TaskSheetTypeResult = _u.wLst.Count() == 1 ? _u.wLst[0] : new GetTaskSheetTypeResult();
-                        if (TaskSheetTypeResult.wStatus == 'T') {
-                            IsActive = false;
-                        }
-                    } else {
-                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-                    }
-                }
-
-            } else {
-
-                TaskSheetTypeResult = new GetTaskSheetTypeResult();
-                TaskSheetTypeResult.wCrtDt = DateTime.UtcNow.AddHours(8);
-                TaskSheetTypeResult.wDepartmentCode = LoginInfo.wDept;
-                TaskSheetTypeResult.wStatus = 'A';
-
-                _oldTaskSheetTypeLstResult.wDepartmentCode = LoginInfo.wDept;
-                _oldTaskSheetTypeLstResult.wStatus = TaskSheetTypeResult.wStatus;
-            }
-            _TaskSheetTypeResult.PropertyChanged += _TaskSheetTypeResult_PropertyChanged;
-            LoadParentCode(TaskSheetTypeResult.wDepartmentCode);
-        }
-
-        private async void SaveData() {
-
-            if (ParamIn.bActionType == ActionType.INSERT) {
-                TaskSheetTypeResult.wCrtDt = RollsMary.Share.Utils.Now;
-                TaskSheetTypeResult.wUpdBy = base.UpdateUserRid ?? 0;
-            }
-            TaskSheetTypeResult.wUpdBy = base.UpdateUserRid ?? 0;
-            TaskSheetTypeResult.wUpdDt = DateTime.UtcNow.AddHours(8);
-
-            SetTaskSheetTypeResult _setTaskSheetTypeResult = new SetTaskSheetTypeResult {
-                wDepartmentCode = TaskSheetTypeResult.wDepartmentCode,
-                wCode = TaskSheetTypeResult.wCode,
-                wParentCode = TaskSheetTypeResult.wParentCode,
-                wTitle = TaskSheetTypeResult.wTitle,
-                wCrtDt = TaskSheetTypeResult.wCrtDt,
-                wCrtBy = TaskSheetTypeResult.wCrtBy,
-                wUpdBy = base.UpdateUserRid ?? 0,
-                wUpdDt = DateTime.UtcNow.AddHours(8),
-                wStatus = TaskSheetTypeResult.wStatus
-            };
-
-            SetTaskSheetTypeRp _rtn = await _repository.SetTaskSheetTypeAsync(new SetTaskSheetTypeRt { bIp = LoginInfo.wCurrentIp, pLst = new SetTaskSheetTypeResult[] { _setTaskSheetTypeResult } }, ParamIn.bActionType);
-            if (_rtn.msg == "OK") {
-                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                base.Run_CloseCommand();
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
-            }
-        }
-
         #endregion
-
     }
 }

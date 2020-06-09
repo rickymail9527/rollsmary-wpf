@@ -637,7 +637,7 @@ namespace CRM.Booking.ViewModel {
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => _diningAreaLst = Utils.GetLookupList("DINING_AREA", false),
-                        () => _travelAgencyList = TravelAgencyList.GetRestaurantTravelAgencyLst(),
+                        () => _travelAgencyList = Share.Global.OptionLst.TravelAgencyLst.GetRestaurantTravelAgencyLst(),
                         () => _restaurantLst = LoadRestaurant(),
                         () => _currencyLst = Utils.GetLookupList("CURRENCY"));
                 });

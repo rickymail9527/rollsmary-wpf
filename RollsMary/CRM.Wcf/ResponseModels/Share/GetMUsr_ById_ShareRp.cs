@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Share {
     [DataContract]
-    public class GetMUsr_ById_ShareRp : BaseListRp {
+    public class GetMUsr_ById_ShareRp : BaseRp {
         [DataMember]
         public List<GetMUsr_ById_ShareResult> wLst { get; set; }
     }

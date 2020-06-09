@@ -313,7 +313,7 @@ namespace CRM.Booking.ViewModel {
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _travelAgencyLst = TravelAgencyList.GetPickupTravelAgencyLst(),
+                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetPickupTravelAgencyLst(),
                         () => _serviceTypeLst = new ObservableCollection<Option>(CRMPickupDropOffLst.Options),
                         () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
                         () => _bookingStatusLst = Helper.Utils.GetLookupList("PICK_UP_SERVICE_STATUS", false),

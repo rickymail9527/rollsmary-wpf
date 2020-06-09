@@ -2,16 +2,15 @@
 
 namespace CRM.Data.RequestModels.Master {
     [DataContract]
-    public class GetLookUpRt : BaseListRt
-    {
+    public class GetLookUpRt : BaseListRt {
         [DataMember]
-        public string pwType { get; set; }
+        public string pType { get; set; }
 
         [DataMember]
-        public string pwCode { get; set; }
+        public string pCode { get; set; }
 
         [DataMember]
-        public string pwTitle { get; set; }
+        public string pTitle { get; set; }
 
         [DataMember]
         public char pStatus { get; set; }
