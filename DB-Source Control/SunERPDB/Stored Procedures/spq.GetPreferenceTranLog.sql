@@ -5,7 +5,7 @@ GO
 
 CREATE PROCEDURE [spq].[GetPreferenceTranLog]
 (		
-    		   @pSysPage  VARCHAR(50)='',
+                @pSysPage  VARCHAR(50)='',
 				@pKeyWord NVARCHAR(50)=N'',	
 				@pStartDT DATETIME2(7),
 				@pEndDT DATETIME2(7)
@@ -15,13 +15,13 @@ AS
     BEGIN	  
 	
 
-CREATE TABLE #sPreferenceCombineName(
-			RowID BIGINT,
-			PreferenceCd VARCHAR(50),
-			HeaderPreferenceCName NVARCHAR(100),
-			CName NVARCHAR(2000),
-			EName VARCHAR(2000)
-		)
+			CREATE TABLE #sPreferenceCombineName(
+						RowID BIGINT,
+						PreferenceCd VARCHAR(50),
+						HeaderPreferenceCName NVARCHAR(100),
+						CName NVARCHAR(2000),
+						EName VARCHAR(2000)
+			)
 
 			;WITH cteCombineName AS (	   
 			SELECT ps.RowID ,ps.PreferenceCd,ps.CName AS HeaderPreferenceCName,ps.EName AS EName,ps.CName AS CName FROM dbo.PreferenceSetting ps
@@ -58,7 +58,9 @@ CREATE TABLE #sPreferenceCombineName(
 		ccn.EName
 		FROM cteCombineName ccn
 
-		
+			
+
+
 
 ;WITH ctePreferenceSceneDtl AS(
 		SELECT psd.RowID,
@@ -77,17 +79,18 @@ CREATE TABLE #sPreferenceCombineName(
 			   psd.UpdDT,
 			   psd.CrtBy,
 			   psd.CrtTimestamp,
-			   ps.SysPage
+			   ps.SysPage,
+			   PS.DeptCode
 		FROM dbo.PreferenceSceneDtl psd
 		INNER JOIN dbo.PreferenceScene ps ON ps.RowID=psd.PreferenceSceneRID
 	),
 	ctePreferenceTranGUIDGroup AS (		
-		SELECT RecGuid,SysPage,UpdBy,UpdDT,RefTable,RefRid 
+		SELECT UUID,SysPage,DeptCode,UpdBy,UpdDT,RefTable,RefRid 
 		FROM PreferenceTran 
-		GROUP BY RecGuid,SysPage,UpdBy,UpdDT,RefTable,RefRid	
+		GROUP BY UUID,SysPage,DeptCode,UpdBy,UpdDT,RefTable,RefRid	
 	),cteLastestGUIDePreferenceSetting AS (
-	SELECT  ROW_NUMBER() OVER (PARTITION BY pt.RecGuid,pt.SysPage,psd.PreferenceSettingRID ORDER BY psd.UpdDT DESC) AS RowNum,		
-			pt.RecGuid,
+	SELECT  ROW_NUMBER() OVER (PARTITION BY pt.UUID,pt.SysPage,psd.PreferenceSettingRID ORDER BY psd.UpdDT DESC) AS RowNum,		
+			pt.UUID,
 			psd.PreferenceSettingRID,
 			psd.RowID AS PreferenceSceneDtlRID,	
 			psd.PreferenceSceneRID,
@@ -100,37 +103,66 @@ CREATE TABLE #sPreferenceCombineName(
 			pt.RefTable,
 			pt.RefRid
 	FROM ctePreferenceTranGUIDGroup pt
-	LEFT JOIN ctePreferenceSceneDtl psd ON  pt.SysPage=psd.SysPage AND pt.UpdDT> psd.UpdDT 
-),cteResult AS(
+	LEFT JOIN ctePreferenceSceneDtl psd ON  pt.SysPage=psd.SysPage AND pt.UpdDT> psd.UpdDT AND pt.DeptCode=psd.DeptCode
+	WHERE pt.SysPage!=''
+), ctePreferenceeOrderResult AS(
+		SELECT ROW_NUMBER()OVER(PARTITION BY  pt.RefRid,pt.RefTable,parent.RowID  ORDER BY pt.UpdDT asc) RowNum,UUID,RefRid,RefTable,parent.RowID AS parentSettingRID,pt.UpdDT FROM dbo.PreferenceTran pt
+		LEFT JOIN dbo.PreferenceSetting PS ON PS.RowID=pt.PreferenceRID
+		LEFT JOIN  dbo.PreferenceSetting parent ON PS.ParentCd=parent.PreferenceCd
+		WHERE parent.RowID IS NOT NULL
+	),cteGrpPreferenceOrderResult AS (
+	SELECT  ROW_NUMBER()OVER(PARTITION BY  cte.RefRid,cte.RefTable  ORDER BY cte.UpdDT desc) RowNum,
+                                                                                                             cte.UUID,
+                                                                                                             cte.RefRid,
+                                                                                                             cte.RefTable,
+                                                                                                             cte.parentSettingRID,
+                                                                                                             cte.UpdDT
+																											 FROM ctePreferenceeOrderResult cte WHERE cte.RowNum=1 	
+    ),ctePreferenceTran AS (
+		 SELECT 
+                cte.UUID,
+                cte.RefRid,
+                cte.RefTable,
+                cte.parentSettingRID,
+                cte.UpdDT FROM cteGrpPreferenceOrderResult  cte
+		UNION ALL
+       SELECT 
+                cte.UUID,
+                cte2.RefRid,
+                cte2.RefTable,
+                cte2.parentSettingRID,
+                cte.UpdDT FROM cteGrpPreferenceOrderResult  cte
+				INNER JOIN cteGrpPreferenceOrderResult cte2 ON cte.RefRid=cte2.RefRid AND cte.RefTable=cte2.RefTable AND cte2.RowNum>cte.RowNum
+       )
+	,cteResult AS(
 	SELECT 
 		0 AS PreferenceTranRID,
-	   cte.RecGuid,
+	   cte.UUID,
 	   CASE WHEN  cte.RefTable='mAgent' THEN  ma.wAgentCode ELSE mcustra.wAgentCode END AgentCode ,
 	   CASE WHEN  cte.RefTable='mAgent' THEN  ma.wAgentCodeIn ELSE mcustra.wAgentCodeIn END AgentCodeIn ,
 	   CASE WHEN  cte.RefTable='mAgent' THEN  ma.wAgentCode_Old ELSE mcustra.wAgentCode_Old END AgentCode_Old ,			
 	   CASE WHEN  cte.RefTable='mAgent' THEN  ma.wCName ELSE cust.CustName END CName ,
 	   CASE WHEN  cte.RefTable='mAgent' THEN ISNULL(ma.wAuthIdentity,'') ELSE ISNULL(mcustra.wAuthIdentity,'') END AuthIdentity ,
 	   cte.UpdBy,
-	   ISNULL(mu.wName,'') AS UpdByName	,
+	   '' AS UpdByName	,
 		cte.UpdDT,	
         pcn.PreferenceCd,
    		pcn.CName AS  PreferenceEditPath,
 	   	'' IsLike,
 		'' IsOther,
 		cte.SysPage,
-		pt.Remark
+		'' AS Remark
 	FROM cteLastestGUIDePreferenceSetting cte
-	left JOIN dbo.PreferenceTran PT ON PT.RecGuid=CTE.RecGuid AND pt.PreferenceRID=cte.PreferenceSettingRID	
+	left JOIN ctePreferenceTran pt ON PT.UUID=CTE.UUID AND pt.parentSettingRID=cte.PreferenceSettingRID	
 	LEFT JOIN RollsMary.dbo.mAgent ma ON ma.RowID=CTE.RefRid  AND cte.RefTable='mAgent'
 	LEFT JOIN SUNERP.dbo.Customer cust ON cust.RowID=CTE.RefRid AND cte.RefTable='Customer'
 	LEFT JOIN  dbo.CustomerRelate mcr ON mcr.CustomerRID=cust.RowID
 	LEFT JOIN RollsMary.dbo.mAgent mcustra ON mcustra.wAgentCodeIn=mcr.AgentCodeIn
-	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID=pt.UpdBy
 	INNER JOIN #sPreferenceCombineName pcn ON pcn.RowID=cte.PreferenceSettingRID
-	WHERE cte.RowNum=1  AND PT.RowID IS NULL   AND cte.IsMust ='Y'
+	WHERE cte.RowNum=1  AND PT.UUID IS NULL   AND cte.IsMust ='Y'
 UNION ALL
 SELECT pt.RowID AS PreferenceTranRID,
-		pt.RecGuid,
+		pt.UUID,
  		CASE WHEN  pt.RefTable='mAgent' THEN  ma.wAgentCode ELSE mcustra.wAgentCode END AgentCode ,
 	    CASE WHEN  pt.RefTable='mAgent' THEN  ma.wAgentCodeIn ELSE mcustra.wAgentCodeIn END AgentCodeIn ,
 	    CASE WHEN  pt.RefTable='mAgent' THEN  ma.wAgentCode_Old ELSE mcustra.wAgentCode_Old END AgentCode_Old ,			
@@ -154,31 +186,41 @@ LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID=pt.UpdBy
 INNER JOIN #sPreferenceCombineName pcn ON pcn.RowID=pt.PreferenceRID
 INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=pt.PreferenceRID
 LEFT JOIN #sPreferenceCombineName pcn2 ON pcn2.PreferenceCd=ps.ParentCd
+),cteGuidUpdatedBy AS(
+	SELECT DISTINCT UUID,
+		ISNULL(pt.UpdBy,0) AS UpdBy ,
+		ISNULL(mu.wName,'') AS UpdByName,
+		pt.UpdDT	 FROM dbo.PreferenceTran pt
+	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID=pt.UpdBy
 )
 SELECT cte.PreferenceTranRID,
-       cte.RecGuid,
+	   ROW_NUMBER()OVER (PARTITION BY cte.UUID ORDER BY cte.PreferenceTranRID DESC) SeqNo,       
+       cte.UUID RecGuid,
        ISNULL(cte.AgentCode,'') AgentCode,
        ISNULL(cte.AgentCodeIn,'') AgentCodeIn,
        ISNULL( cte.AgentCode_Old,'') AgentCode_Old,
        ISNULL( cte.CName,'') CName,
        cte.AuthIdentity,
-       cte.UpdBy,
-       cte.UpdByName,
-       cte.UpdDT,
+       ISNULL(ctegub.UpdBy,0) AS UpdBy,
+       ISNULL(ctegub.UpdByName,'') AS UpdByName,
+       ISNULL(ctegub.UpdDT,'') UpdDT ,
        cte.PreferenceCd,
        CASE WHEN cte.PreferenceTranRID=0 THEN N'必填選項 : '+  ISNULL(cte.PreferenceEditPath,'') ELSE ISNULL(cte.PreferenceEditPath,'') end PreferenceEditPath,
        cte.IsLike,
+	   CASE WHEN cte.IsLike='' THEN '' else  CASE WHEN cte.IsLike='Y'  THEN 'N' ELSE 'Y' END  END  DisLike,
        cte.IsOther,
 	   cte.SysPage,
 	   ISNULL(lui.Title,'') AS SysPageName,
 	   ISNULL(cte.Remark,'') Remark
 	   FROM cteResult  cte  
+	   LEFT JOIN cteGuidUpdatedBy ctegub ON ctegub.UUID=cte.UUID AND cte.UUID!=''
 	   LEFT JOIN dbo.LookUpItem lui ON lui.RecCode=cte.SysPage AND lui.RecType='Preference_SysPage'
 	   WHERE  (cte.UpdDT>=@pStartDT OR ISNULL(@pStartDT,'')='') AND 
 			   (cte.UpdDT<=@pEndDT OR ISNULL(@pEndDT,'')='') AND 
 			  ( cte.PreferenceEditPath LIKE '%'+@pKeyWord+'%') AND 
-			  ( cte.SysPage=@pSysPage OR ISNULL(@pSysPage,'')='')
-	   ORDER BY cte.UpdDT DESC
+			  ( cte.SysPage=@pSysPage OR ISNULL(@pSysPage,'')='') AND
+              cte.UUID!=''
+	   ORDER BY cte.UpdDT DESC ,cte.PreferenceTranRID desc
 
 
 	IF OBJECT_ID('tempdb..#sPreferenceCombineName') IS NOT NULL 

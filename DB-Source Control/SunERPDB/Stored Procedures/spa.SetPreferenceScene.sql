@@ -177,7 +177,7 @@ BEGIN
 
 				END
 				ELSE IF (SELECT RecordState FROM #DataSet_SetPreferenceScene where RowNum = @sLoopStart) = 'D' BEGIN
-					SET @pErrCode = 1;
+				
 
 						UPDATE 
 						ps

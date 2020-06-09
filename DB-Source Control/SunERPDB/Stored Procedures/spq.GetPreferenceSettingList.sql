@@ -4,8 +4,8 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetPreferenceSettingList]
 (
-	@pName		    NVARCHAR(100),
-	--@pRecStatus     CHAR(1) = 'N', -- N - All 
+	 @pName		    NVARCHAR(100)='',
+	@pPreferenceType VARCHAR(20) = 'CUSTOM', -- N - All 
 	@pPageSize		INT = 999,
 	@pPageNum		INT = 1
 
@@ -21,8 +21,7 @@ BEGIN
 		SET @sPageNum=1
 	IF @sPageSize=0
 		SET @sPageSize=99999
-	  /*
-	
+	  /*	
 		DECLARE @sResult TABLE (
 			RowID                BIGINT, 
 			PreferenceCd         VARCHAR(50), 
@@ -86,7 +85,15 @@ BEGIN
 	FROM cteCombineName ccn
 
 
-  ;With cteResult AS (
+  ;WITH ctePreferenceTypeTree AS (
+		SELECT 1 AS level, ps.RowID AS PreferenceSettingRID,ps.PreferenceCd,ps.ParentCd,ps.PreferenceType  FROM dbo.PreferenceSetting ps 	
+						WHERE ps.PreferenceLevel=1 -- AND ps.RowID=4
+						UNION ALL 
+						SELECT s.level+1,a.RowID AS PreferenceSettingRID,a.PreferenceCd,a.ParentCd,CASE WHEN s.PreferenceType!='CUSTOM' THEN s.PreferenceType ELSE a.PreferenceType END AS PreferenceType
+						FROM PreferenceSetting a
+						INNER JOIN ctePreferenceTypeTree s ON a.ParentCd = s.PreferenceCd 	
+	
+	), cteResult AS (
 	SELECT 
 		ps.RowID,
 		ps.PreferenceCd,
@@ -106,11 +113,13 @@ BEGIN
 		ps.IsOption
 	FROM dbo.PreferenceSetting ps
 	INNER JOIN #sPreferenceCombineName cnn ON  ps.RowID = cnn.RowID
+	INNER JOIN ctePreferenceTypeTree cteptt ON cteptt.PreferenceSettingRID=ps.RowID  
 	LEFT JOIN RollsMary.dbo.mUsr mu ON ps.UpdBy = mu.RowID
 	LEFT JOIN RollsMary.dbo.mUsr mu2 ON ps.CrtBy = mu2.RowID
 	WHERE
      (@sName = '' OR (@sName<>'' AND cnn.CName LIKE +'%' + @sName+'%'))
     AND 
+	 (cteptt.PreferenceType=@pPreferenceType OR ISNULL(@pPreferenceType,'')='') and
 	ps.RecStatus = 'A'
     ),
 	cteResultCount AS (
@@ -143,7 +152,7 @@ BEGIN
 	 ISNULL(pfs.PreferenceSceneCount,0) AS PreferenceSceneCount 
 	 FROM cteResult rtn
 	 left JOIN ctePreferenceSceneCount pfs
-	 ON rtn.RowID = pfs.PreferenceSettingRID
+	 ON rtn.RowID = pfs.PreferenceSettingRID	 
 	 ORDER BY rtn.RowID 
      OFFSET @sPageSize * (@sPageNum - 1) ROWS
 	 FETCH NEXT @sPageSize ROWS ONLY

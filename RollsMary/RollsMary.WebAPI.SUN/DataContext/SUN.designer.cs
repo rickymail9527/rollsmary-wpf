@@ -615,6 +615,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCode);
 			return ((ISingleResult<SUN_GetAgent_ExistResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetRollingRatingByPeriod")]
+		public ISingleResult<SUN_GetRollingRatingByPeriodResult> SUN_GetRollingRatingByPeriod([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pStartGamingDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pEndGamingDate)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pStartGamingDate, pEndGamingDate);
+			return ((ISingleResult<SUN_GetRollingRatingByPeriodResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUN_GetAgentActiveRankResult
@@ -22724,6 +22731,158 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 				if ((this._wType != value))
 				{
 					this._wType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetRollingRatingByPeriodResult
+	{
+		
+		private System.Nullable<int> _Rating;
+		
+		private string _wAgentCode;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Display;
+		
+		private System.Nullable<decimal> _RollingHKD;
+		
+		private string _currCode;
+		
+		private System.Nullable<System.DateTime> _StartGamingDate;
+		
+		private System.Nullable<System.DateTime> _EndGamingDate;
+		
+		public SUN_GetRollingRatingByPeriodResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Rating", DbType="Int")]
+		public System.Nullable<int> Rating
+		{
+			get
+			{
+				return this._Rating;
+			}
+			set
+			{
+				if ((this._Rating != value))
+				{
+					this._Rating = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingHKD", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> RollingHKD
+		{
+			get
+			{
+				return this._RollingHKD;
+			}
+			set
+			{
+				if ((this._RollingHKD != value))
+				{
+					this._RollingHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_currCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string currCode
+		{
+			get
+			{
+				return this._currCode;
+			}
+			set
+			{
+				if ((this._currCode != value))
+				{
+					this._currCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StartGamingDate", DbType="Date")]
+		public System.Nullable<System.DateTime> StartGamingDate
+		{
+			get
+			{
+				return this._StartGamingDate;
+			}
+			set
+			{
+				if ((this._StartGamingDate != value))
+				{
+					this._StartGamingDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EndGamingDate", DbType="Date")]
+		public System.Nullable<System.DateTime> EndGamingDate
+		{
+			get
+			{
+				return this._EndGamingDate;
+			}
+			set
+			{
+				if ((this._EndGamingDate != value))
+				{
+					this._EndGamingDate = value;
 				}
 			}
 		}
