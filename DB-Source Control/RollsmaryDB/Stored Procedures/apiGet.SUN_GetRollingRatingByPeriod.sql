@@ -1,4 +1,5 @@
 SET QUOTED_IDENTIFIER ON
+GO
 SET ANSI_NULLS ON
 GO
 /****** Script for SelectTopNRows command from SSMS  ******/
@@ -49,63 +50,35 @@ BEGIN
 		SELECT ma.wAgentCodeIn,
 			   mae.wStopM,
 			   ma.wIsDirectCreditAcc,
-			   mae.wCreditBlackList,
-			   CASE WHEN SUM((ab.wCapitalAmt + ab.wForeignCapitalAmt) * ISNULL(cp.wFxRate, 1))>0 THEN 'Y'ELSE 'N'END IsShare
+			   mae.wCreditBlackList
 		FROM RollsMary.dbo.mAgent ma
 		LEFT JOIN RollsMary.dbo.mAgentExt mae ON mae.wAgentCodeIn = ma.wAgentCodeIn
-		LEFT JOIN RollsMary.dbo.mAgentBal ab ON ab.wAgentCodeIn=ma.wAgentCodeIn
-	    LEFT JOIN RollsMary.dbo.fnGetCurrList('', 'HKD', '', '', '') AS cp ON ab.wCurrCode = cp.wCurr
 		GROUP BY ma.wAgentCodeIn,
 			   mae.wStopM,
 			   ma.wIsDirectCreditAcc,
 			   mae.wCreditBlackList
-	 ) ,cteInputAgentGroup AS (
+	 ),cteInputAgentGroup AS (
 			SELECT wAccountType FROM RollsMary.dbo.mAgent ma
-			WHERE ma.wAgentCodeIn=@pAgentCodeIn
+			WHERE ma.wAgentCodeIn=@pAgentCodeIn 
 	
-	), cteGroupA AS (
-		SELECT wAgentCodeIn,ma.wStatus FROM RollsMary.dbo.mAgent ma ,cteInputAgentGroup cteiag
-		WHERE
-		ma.wAccountType IN ('S02','S01','A04','A03','A02','A01'	)	AND
-        cteiag.wAccountType IN ('S02','S01','A04','A03','A02','A01'	) AND
-		ma.wLineGrp NOT IN ('V','Q')
-	),cteGroupAFilter AS(
+	), cteAgentGroup AS (
+		SELECT wAgentCodeIn, IIF(LEFT(cteiag.wAccountType, 1) IN ('S','A'), 'A',  IIF(LEFT(cteiag.wAccountType, 1) IN ('G'), 'B', 'C')) AgentGroup
+		FROM cteInputAgentGroup cteiag
+		INNER JOIN RollsMary.dbo.mAgent ma ON IIF(LEFT(ma.wAccountType, 1) IN ('S','A'), 'A',  IIF(LEFT(ma.wAccountType, 1) IN ('G'), 'B', 'C'))=  IIF(LEFT(cteiag.wAccountType, 1) IN ('S','A'), 'A',  IIF(LEFT(cteiag.wAccountType, 1) IN ('G'), 'B', 'C'))  AND ma.wLineGrp NOT IN ('V','Q')
+	
+	),cteAgentGroupFilter AS(
 		SELECT ctega.wAgentCodeIn,
-			   ctega.wStatus FROM cteGroupA ctega
-		 left join  cteAgentLabel cteal ON cteal.wAgentCodeIn=ctega.wAgentCodeIn
-		 WHERE cteal.wStopM <>'Y' AND cteal.wCreditBlackList <>'Y'
-
-	),
-	cteGroupB AS (
-		SELECT wAgentCodeIn,ma.wStatus FROM RollsMary.dbo.mAgent ma ,cteInputAgentGroup cteiag
-		WHERE
-		ma.wAccountType IN ('G06','G05','G04','G03','G02','G01'	)	AND
-        cteiag.wAccountType IN ('G06','G05','G04','G03','G02','G01'	) AND
-		ma.wLineGrp NOT IN ('V','Q')
-	),cteGroupBFilter AS(
-		SELECT ctegb.wAgentCodeIn,
-				    ctegb.wStatus FROM cteGroupB ctegb
-		 left join  cteAgentLabel cteal ON cteal.wAgentCodeIn=ctegb.wAgentCodeIn
-		 WHERE cteal.wStopM <>'Y' AND cteal.wCreditBlackList <>'Y'
-
-	),cteGroupATop3Rating AS (
+			   ctega.AgentGroup
+			   FROM cteAgentGroup ctega
+		 INNER join  cteAgentLabel cteal ON cteal.wAgentCodeIn=ctega.wAgentCodeIn AND cteal.wStopM <>'Y' AND cteal.wCreditBlackList <>'Y'
+		 WHERE ctega.AgentGroup IN('A','B')
+	),cteAgentGroupTop3Rating AS (
 		SELECT TOP 3 ROW_NUMBER() OVER (ORDER BY SUM(mabrd.wRollingAPlayHKD) DESC) Rating, mabrd.wAgentCodeIn ,SUM(mabrd.wRollingAPlayHKD) RollingHKD FROM RollsMary.dbo.mAgentBalRollingDay mabrd
-		INNER JOIN cteGroupAFilter cteA ON cteA.wAgentCodeIn = mabrd.wAgentCodeIn
+		INNER JOIN cteAgentGroupFilter cteA ON cteA.wAgentCodeIn = mabrd.wAgentCodeIn
 		INNER JOIN RollsMary.dbo.mCompany mc ON mc.wCompNo=mabrd.wCompNo AND  mc.wLocation='macau'
 		WHERE mabrd.wDate>=@pStartGamingDate AND mabrd.wDate<=@pEndGamingDate
 		GROUP BY mabrd.wAgentCodeIn	
 		ORDER BY SUM( mabrd.wRollingAPlayHKD) DESC
-	),cteGroupBTop3Rating AS (
-		SELECT TOP 3 ROW_NUMBER() OVER (ORDER BY SUM(mabrd.wRollingAPlayHKD) DESC) Rating, mabrd.wAgentCodeIn ,SUM(mabrd.wRollingAPlayHKD) RollingHKD FROM RollsMary.dbo.mAgentBalRollingDay mabrd
-		INNER JOIN cteGroupBFilter cteA ON cteA.wAgentCodeIn = mabrd.wAgentCodeIn
-		INNER JOIN RollsMary.dbo.mCompany mc ON mc.wCompNo=mabrd.wCompNo AND  mc.wLocation='macau'
-		WHERE mabrd.wDate>=@pStartGamingDate AND mabrd.wDate<=@pEndGamingDate
-		GROUP BY mabrd.wAgentCodeIn	
-		ORDER BY SUM( mabrd.wRollingAPlayHKD) DESC
-	),cteTop3Rating AS (
-		SELECT * FROM cteGroupATop3Rating
-		UNION 
-		SELECT * FROM cteGroupBTop3Rating
 	),cteResult AS(
 	SELECT CAST(ctetop3.Rating AS INT) Rating,
            ctetop3.wAgentCodeIn,
@@ -115,7 +88,7 @@ BEGIN
 		   'HKD' AS currCode,
 		   @pStartGamingDate AS StartGamingDate,
 		   @pEndGamingDate AS  EndGamingDate
-		   FROM cteTop3Rating ctetop3
+		   FROM cteAgentGroupTop3Rating ctetop3
 		   INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn=ctetop3.wAgentCodeIn
 	 UNION ALL
      SELECT 0 AS Rating, 
@@ -135,10 +108,11 @@ BEGIN
 			cteResult.wAgentCode,
             cteResult.wAgentCodeIn,
             cteResult.wAgentCode_Display,
-            CAST(cteResult.RollingHKD AS int) RollingHKD,
+            CAST(cteResult.RollingHKD  AS NUMERIC(22,4)) RollingHKD,
             cteResult.currCode,
             cteResult.StartGamingDate,
             cteResult.EndGamingDate FROM cteResult
+	  ORDER BY cteResult.Rating ASC
 
 
 
