@@ -1,7 +1,9 @@
-SET QUOTED_IDENTIFIER ON
-GO
 SET ANSI_NULLS ON
 GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
 
 CREATE PROCEDURE [spa].[SetPreferenceTran]
 
@@ -207,13 +209,13 @@ BEGIN
 
 
 				END
-				ELSE IF (SELECT RecordState FROM #DataSet_SetPreferenceTran where RowNum = @sLoopStart) = 'U' BEGIN
+				ELSE IF (SELECT RecordState FROM #DataSet_SetPreferenceTran WHERE RowNum = @sLoopStart) = 'U' BEGIN
 					SET @pErrCode = 1;
 					RAISERROR ('Update operation is not allowed', 16, 1);
 			
 
 				END
-				ELSE IF (SELECT RecordState FROM #DataSet_SetPreferenceTran where RowNum = @sLoopStart) = 'D' BEGIN
+				ELSE IF (SELECT RecordState FROM #DataSet_SetPreferenceTran WHERE RowNum = @sLoopStart) = 'D' BEGIN
 				--	SET @pErrCode = 1;
 
 						UPDATE 
@@ -228,7 +230,7 @@ BEGIN
 
 				END
 
-				Set @sLoopStart = @sLoopStart + 1
+				SET @sLoopStart = @sLoopStart + 1
 				
 			
 			END
@@ -297,21 +299,5 @@ BEGIN
         DROP TABLE #DataSet_SetPreferenceTran;
 END
 GO
-   PRINT @pErrMsg;
-            -- Write Log
-            EXEC spa.WriteErrorLog  @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName,  @sErrorMessage,  @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
 
 
-        END;
-        ELSE
-            THROW;
-    END CATCH;
-	
-		
-	IF OBJECT_ID('tempdb..#baseInputDatatable') IS NOT NULL
-        DROP TABLE #baseInputDatatable;
-
-	IF OBJECT_ID('tempdb..#DataSet_SetPreferenceTran') IS NOT NULL
-        DROP TABLE #DataSet_SetPreferenceTran;
-END
-GO
