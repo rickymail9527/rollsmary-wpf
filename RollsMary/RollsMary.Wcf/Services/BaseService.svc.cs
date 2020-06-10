@@ -3393,6 +3393,23 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetAgentBenefitsLstRp GetAgentBenefitsLst(GetAgentBenefitsLstRt pRt) {
+            GetAgentBenefitsLstRp _rp = new GetAgentBenefitsLstRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentBenefitsLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         #endregion  "SUNERP"
     }
 }

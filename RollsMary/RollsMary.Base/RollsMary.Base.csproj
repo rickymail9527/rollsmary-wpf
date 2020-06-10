@@ -201,7 +201,7 @@
     <Compile Include="Model\CRMBarScheduleLst.cs" />
     <Compile Include="Model\CRMBarScheduleTableLst.cs" />
     <Compile Include="Model\CRMUploadFileModel.cs" />
-    <Compile Include="Model\Extend\BenefitToList_Data.cs" />
+    <Compile Include="Model\Extend\GetAgentBenefitsLstResult.cs" />
     <Compile Include="Model\Extend\SetTransferCentreResult.cs" />
     <Compile Include="Model\Extend\GetAgentLabelResult.cs" />
     <Compile Include="Model\Extend\GetAgentRemarkHisForAgentSummayResult.cs" />
@@ -2057,6 +2057,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentAuth_UserControlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentBenefitsLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentByAgentCodeRp.datasource">

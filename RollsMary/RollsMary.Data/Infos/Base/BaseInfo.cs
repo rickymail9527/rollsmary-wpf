@@ -3671,6 +3671,22 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<DataContext.SUNERP.BaseContext.GetAgentBenefitsLstResult> GetAgentBenefitsLst(GetAgentBenefitsLstRt pRt, ref string pMsg) {
+
+            List<DataContext.SUNERP.BaseContext.GetAgentBenefitsLstResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _rtnList = _dc.GetAgentBenefitsLst(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentBenefitsLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 
 }
