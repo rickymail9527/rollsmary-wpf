@@ -14706,6 +14706,9 @@ namespace RollsMary.Rolling.RollingService {
         private bool IsAccessAgentSummaryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> IsRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14754,6 +14757,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.IsAccessAgentSummaryField.Equals(value) != true)) {
                     this.IsAccessAgentSummaryField = value;
                     this.RaisePropertyChanged("IsAccessAgentSummary");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> IsRemark {
+            get {
+                return this.IsRemarkField;
+            }
+            set {
+                if ((this.IsRemarkField.Equals(value) != true)) {
+                    this.IsRemarkField = value;
+                    this.RaisePropertyChanged("IsRemark");
                 }
             }
         }

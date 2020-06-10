@@ -44,21 +44,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spa.SetPitRequestCageAction" Method="SetPitRequestCageAction">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pRequestRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pFollowUpTogetherRID" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pResponseRemark" Type="System.String" DbType="NVarChar(2000)" />
-    <Parameter Name="pAction" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pSettleUUID" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetPitRequestCageActionResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetPitRequestTransferAllTran" Method="GetPitRequestTransferAllTran">
     <Parameter Name="pPitTranRequestRID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetPitRequestTransferAllTranResult">
@@ -160,6 +145,22 @@
       <Column Name="SourceType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="IsTransferCentre" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="TransferCentreGUID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetPitRequestCageAction" Method="SetPitRequestCageAction">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRequestRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pFollowUpTogetherRID" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pResponseRemark" Type="System.String" DbType="NVarChar(2000)" />
+    <Parameter Name="pAction" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pSettleUUID" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pIsRemark" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetPitRequestCageActionResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

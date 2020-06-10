@@ -1086,6 +1086,7 @@ namespace RollsMary.Rolling.ViewModel {
                 _rt.pSettleUUID = _requestData.SettleUUID;
                 _rt.pTel = _requestData.CustTel;
                 _rt.pRecStatus = _requestData.RecStatus.ToString();
+                _rt.IsRemark = 'Y';
                 if (_rt.pRecStatus == "W") {
                     _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
                 } else {
@@ -1362,6 +1363,8 @@ namespace RollsMary.Rolling.ViewModel {
         private void Call_FinancialCentre(GetPitRequestListResult pitReqData) {
 
             if (!string.IsNullOrEmpty(pitReqData.AgentCodeIn)) {
+
+
                 CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
                     bAgentCodeIn = pitReqData.AgentCodeIn,
                     pDisplayType = FinancialDisplayType.REQUEST,
