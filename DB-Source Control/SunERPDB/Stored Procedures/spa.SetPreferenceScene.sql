@@ -179,7 +179,7 @@ BEGIN
 				ELSE IF (SELECT RecordState FROM #DataSet_SetPreferenceScene where RowNum = @sLoopStart) = 'D' BEGIN
 				
 
-						UPDATE 
+					UPDATE 
 						ps
 					SET 
                        RecStatus='T' ,

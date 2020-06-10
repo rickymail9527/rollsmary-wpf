@@ -249,7 +249,7 @@ BEGIN
 
 		IF (SELECT COUNT(1) FROM dbo.PreferenceScene ps 
 			INNER JOIN #sDataSet_SetPreferenceScene sdssps ON sdssps.DeptCode=ps.DeptCode AND sdssps.SysPage =ps.SysPage AND ps.RecStatus='A' WHERE RowNum=@sLoopCount ) >0 BEGIN
-			RAISERROR ('Preference Scene  is already exist', 16, 1);
+			RAISERROR ('Preference Scene is already exist', 16, 1);
 		END
         
 				 SET @sJson = ''

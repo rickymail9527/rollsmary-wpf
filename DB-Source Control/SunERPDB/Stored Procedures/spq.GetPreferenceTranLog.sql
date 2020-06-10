@@ -25,22 +25,22 @@ AS
 
 			;WITH cteCombineName AS (	   
 			SELECT ps.RowID ,ps.PreferenceCd,ps.CName AS HeaderPreferenceCName,ps.EName AS EName,ps.CName AS CName FROM dbo.PreferenceSetting ps
-			WHERE ps.PreferenceLevel = 1
+			WHERE ps.PreferenceLevel = 1 AND ps.RecStatus='A' 
 			UNION ALL
 			SELECT ps.RowID, ps.PreferenceCd,ps2.CName AS HeaderPreferenceCName,(ps2.EName+' > '+ps.EName) AS EName,(ps2.CName+' > '+ps.CName) AS CName FROM dbo.PreferenceSetting ps
-			INNER JOIN dbo.PreferenceSetting ps2 ON ps.ParentCd = ps2.PreferenceCd 
-			WHERE ps.PreferenceLevel = 2
+			INNER JOIN dbo.PreferenceSetting ps2 ON ps.ParentCd = ps2.PreferenceCd AND ps2.RecStatus='A'
+			WHERE ps.PreferenceLevel = 2 AND ps.RecStatus='A'
 			UNION ALL
 			SELECT ps.RowID, ps.PreferenceCd,ps3.CName AS HeaderPreferenceCName,(ps3.EName+' > '+ps2.EName+' > '+ps.EName) AS EName,(ps3.CName+' > '+ps2.CName+' > '+ps.CName) AS CName  FROM dbo.PreferenceSetting ps
-			INNER JOIN dbo.PreferenceSetting ps2 ON ps.ParentCd = ps2.PreferenceCd 
-			INNER JOIN dbo.PreferenceSetting ps3 ON ps2.ParentCd = ps3.PreferenceCd
-			WHERE ps.PreferenceLevel = 3
+			INNER JOIN dbo.PreferenceSetting ps2 ON ps.ParentCd = ps2.PreferenceCd  AND ps2.RecStatus='A'
+			INNER JOIN dbo.PreferenceSetting ps3 ON ps2.ParentCd = ps3.PreferenceCd AND ps3.RecStatus='A'
+			WHERE ps.PreferenceLevel = 3 AND ps.RecStatus='A'
 			UNION ALL 
 			SELECT ps.RowID, ps.PreferenceCd,ps4.CName AS HeaderPreferenceCName,(ps4.EName+' > '+ps3.EName+' > '+ps2.EName+' > '+ps.EName) AS EName,(ps4.CName+' > '+ps3.CName+' > '+ps2.CName+' > '+ps.CName) AS CName  FROM dbo.PreferenceSetting ps
-			INNER JOIN dbo.PreferenceSetting ps2 ON ps.ParentCd = ps2.PreferenceCd 
-			INNER JOIN dbo.PreferenceSetting ps3 ON ps2.ParentCd = ps3.PreferenceCd
-			INNER JOIN dbo.PreferenceSetting ps4 ON ps3.ParentCd = ps4.PreferenceCd
-			WHERE ps.PreferenceLevel = 4 
+			INNER JOIN dbo.PreferenceSetting ps2 ON ps.ParentCd = ps2.PreferenceCd  AND ps2.RecStatus='A'
+			INNER JOIN dbo.PreferenceSetting ps3 ON ps2.ParentCd = ps3.PreferenceCd AND ps3.RecStatus='A'
+			INNER JOIN dbo.PreferenceSetting ps4 ON ps3.ParentCd = ps4.PreferenceCd AND ps4.RecStatus='A'
+			WHERE ps.PreferenceLevel = 4 AND ps.RecStatus='A'
 		)
 		INSERT INTO #sPreferenceCombineName
 		(
@@ -87,6 +87,7 @@ AS
 	ctePreferenceTranGUIDGroup AS (		
 		SELECT UUID,SysPage,DeptCode,UpdBy,UpdDT,RefTable,RefRid 
 		FROM PreferenceTran 
+		WHERE PreferenceType='CUSTOM'
 		GROUP BY UUID,SysPage,DeptCode,UpdBy,UpdDT,RefTable,RefRid	
 	),cteLastestGUIDePreferenceSetting AS (
 	SELECT  ROW_NUMBER() OVER (PARTITION BY pt.UUID,pt.SysPage,psd.PreferenceSettingRID ORDER BY psd.UpdDT DESC) AS RowNum,		
@@ -106,11 +107,12 @@ AS
 	LEFT JOIN ctePreferenceSceneDtl psd ON  pt.SysPage=psd.SysPage AND pt.UpdDT> psd.UpdDT AND pt.DeptCode=psd.DeptCode
 	WHERE pt.SysPage!=''
 ), ctePreferenceeOrderResult AS(
-		SELECT ROW_NUMBER()OVER(PARTITION BY  pt.RefRid,pt.RefTable,parent.RowID  ORDER BY pt.UpdDT asc) RowNum,UUID,RefRid,RefTable,parent.RowID AS parentSettingRID,pt.UpdDT FROM dbo.PreferenceTran pt
+		SELECT ROW_NUMBER()OVER(PARTITION BY  pt.RefRid,pt.RefTable,parent.RowID  ORDER BY pt.UpdDT asc) RowNum,UUID,RefRid,RefTable,parent.RowID AS parentSettingRID,pt.UpdDT
+		FROM dbo.PreferenceTran pt
 		LEFT JOIN dbo.PreferenceSetting PS ON PS.RowID=pt.PreferenceRID
 		LEFT JOIN  dbo.PreferenceSetting parent ON PS.ParentCd=parent.PreferenceCd
-		WHERE parent.RowID IS NOT NULL
-	),cteGrpPreferenceOrderResult AS (
+		WHERE parent.RowID IS NOT NULL AND pt.PreferenceType='CUSTOM'
+),cteGrpPreferenceOrderResult AS (
 	SELECT  ROW_NUMBER()OVER(PARTITION BY  cte.RefRid,cte.RefTable  ORDER BY cte.UpdDT desc) RowNum,
                                                                                                              cte.UUID,
                                                                                                              cte.RefRid,
