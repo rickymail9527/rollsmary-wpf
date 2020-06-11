@@ -1,9 +1,7 @@
-SET ANSI_NULLS ON
-GO
-
 SET QUOTED_IDENTIFIER ON
 GO
-
+SET ANSI_NULLS ON
+GO
 CREATE PROCEDURE [spa].[SetProcessPreferenceTran]
 
 (
@@ -182,7 +180,7 @@ BEGIN
 				   'D'RecordState
 			FROM @vDataSet_SetPreferenceTran spt
 			INNER JOIN dbo.PreferenceTran pt  ON pt.RefRid=spt.RefRid AND pt.RefTable=spt.RefTable AND pt.PreferenceRID=spt.PreferenceRID  AND (pt.RecValue=spt.PreferenceName OR ISNULL(spt.IsOther,'N')='N') AND pt.RecStatus='A'
-			WHERE (spt.IsLike !=pt.IsLike OR 
+			WHERE (spt.IsLike !=pt.IsLike or 
 			spt.IsOther!=pt.IsOther OR
 			(spt.preferenceName!=pt.RecValue AND spt.IsOther='Y') OR
 		--	spt.RecValueNum!=spt.RecValueNum OR
@@ -200,14 +198,14 @@ BEGIN
 				   pt.RecValueNum,
 				   spt.Remark,
 				   pt.RecStatus,
-				   pt.SysPage,
+				   spt.SysPage,
 				   pt.UpdBy,
 				   pt.UpdDT,
-				   pt.DeptCode,
+				   spt.DeptCode,
 				   'I'RecordState
 			FROM @vDataSet_SetPreferenceTran spt
 			INNER JOIN dbo.PreferenceTran pt  ON pt.RefTable=spt.RefTable AND pt.RefRid=spt.RefRid AND pt.PreferenceRID=spt.PreferenceRID AND pt.PreferenceType=spt.PreferenceType  AND pt.RecStatus='A'
-			WHERE (spt.IsLike !=pt.IsLike OR 
+			WHERE (spt.IsLike !=pt.IsLike or 
 			spt.IsOther!=pt.IsOther OR
 			(spt.preferenceName!=pt.RecValue AND spt.IsOther='Y') OR
 		--	spt.RecValueNum!=spt.RecValueNum OR
@@ -231,7 +229,7 @@ BEGIN
 				   spt.DeptCode,
 				   'I'RecordState
 			FROM @vDataSet_SetPreferenceTran spt
-			LEFT JOIN dbo.PreferenceTran pt  ON pt.RefTable=spt.RefTable AND pt.RefRid=spt.RefRid AND pt.PreferenceRID=spt.PreferenceRID AND pt.PreferenceType=spt.PreferenceType AND pt.RecStatus='A'
+			left JOIN dbo.PreferenceTran pt  ON pt.RefTable=spt.RefTable AND pt.RefRid=spt.RefRid AND pt.PreferenceRID=spt.PreferenceRID AND pt.PreferenceType=spt.PreferenceType AND pt.RecStatus='A'
 			INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=spt.PreferenceRID
 			WHERE 	pt.RowID IS NULL  AND spt.IsLike!=''
 			)
@@ -474,5 +472,3 @@ BEGIN
 
 END
 GO
-
-

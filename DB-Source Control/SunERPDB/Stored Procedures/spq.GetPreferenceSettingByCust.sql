@@ -194,7 +194,7 @@ BEGIN
 							WHERE cte.IsExist='Y' AND pse.SysPage=@pSysPage AND  pse.DeptCode=@pDeptCode
 							)
 					,cteDisplayLst AS (
-						SELECT   
+						SELECT   DISTINCT
 								   cte.PreferenceSettingRID,
 								   cte.PreferenceCd,
 								   cte.ParentCd,
