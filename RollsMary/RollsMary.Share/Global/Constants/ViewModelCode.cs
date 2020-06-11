@@ -81,6 +81,7 @@
         public const string PLACEV2MEETUP = "PLACEV2MEETUP";
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
         public const string SUNERP_PIT = "SUNERP_PIT";
+        public const string SUNERP_PITINFOMANAGEMENT = "SUNERP_PITINFOMANAGEMENT";
         public const string CEFPITREGISTER = "CefPitRegister";
         public const string CEFTABLEFOLLOWMANAGEMENT = "CefTableFollowManagement";
         public const string CEFPITSUPPORT = "CEFPITSUPPORT";

@@ -34092,4 +34092,7 @@
   <data name="typeSUNERP_CASHLOANCONTROL_CORE" xml:space="preserve">
     <value>現金借貸</value>
   </data>
+  <data name="typeSUNERP_PITINFOMANAGEMENT_CORE" xml:space="preserve">
+    <value>資訊管理</value>
+  </data>
 </root>
