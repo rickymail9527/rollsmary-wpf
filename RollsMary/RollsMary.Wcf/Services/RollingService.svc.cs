@@ -1608,6 +1608,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetPitRequestTransferAllTranRp GetPitRequestTransferAllTran(GetPitRequestTransferAllTranRt pRt) {
+            GetPitRequestTransferAllTranRp _rp = new GetPitRequestTransferAllTranRp();
+            string _msg = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetPitRequestTransferAllTran(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetRollingCentreExchangeLogRp GetRollingCentreExchangeLog(GetRollingCentreExchangeLogRt pRt) {
             GetRollingCentreExchangeLogRp _rp = new GetRollingCentreExchangeLogRp();
             string _msg = String.Empty;

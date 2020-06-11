@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 /*
 	借貸提存表(營運/海外)
 */
@@ -11,6 +12,7 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarkerTran]
 		版面: 借貸提存表(營運/海外)
 		2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
 		2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
+		2020-06-01_15:35:23  OP#38394, OP#38832  原本INNER JOIN mSettlePeriod改爲LEFT JOIN因爲有一些Period不齊全,會拿不出來.
 		declare @sCompNoXML xml
 		set @sCompNoXML=convert(xml,N'<DataSet><Record wCompNo="10"/><Record wCompNo="10"/><Record wCompNo="62"/><Record wCompNo="18"/><Record wCompNo="61"/><Record wCompNo="70"/></DataSet>')
 		declare @sCageXML xml
@@ -293,7 +295,7 @@ BEGIN
 			Left Join @exAgentList at on at.rAgentCodeIn = iou.wAgentCodeIn
 			--LEFT JOIN @sCageList scl ON scl.wCageCodeIn = iou.wCageCodeIn
 			INNER JOIN @sCageList scl ON scl.wCageCodeIn = iou.wCageCodeIn
-			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+			LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND iou.wCompNo = mclg.wCompNo 
@@ -338,7 +340,7 @@ BEGIN
 				inner join mAgent ag2 on ag2.wAgentCodeIn = v.wLvlAgentCodeIn and ag2.wType = 'Agent'
 				inner join @taCompList c on c.wCompNo = IOU.wCompNo
 				inner join @sCageList ca on ca.wCageCodeIn = iou.wCageCodeIn
-				INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+				LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 				OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND iou.wCompNo = mclg.wCompNo 

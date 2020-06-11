@@ -31265,7 +31265,7 @@ namespace RollsMary.Store.StoreService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string Column1Field;
+        private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wDailyLimitField;
@@ -31274,7 +31274,22 @@ namespace RollsMary.Store.StoreService {
         private decimal wInAmountHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOutAmountHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wVIPCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wVIPTelField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -31287,14 +31302,14 @@ namespace RollsMary.Store.StoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Column1 {
+        public string wAgentCodeIn {
             get {
-                return this.Column1Field;
+                return this.wAgentCodeInField;
             }
             set {
-                if ((object.ReferenceEquals(this.Column1Field, value) != true)) {
-                    this.Column1Field = value;
-                    this.RaisePropertyChanged("Column1");
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
                 }
             }
         }
@@ -31326,6 +31341,32 @@ namespace RollsMary.Store.StoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDCName {
+            get {
+                return this.wMDCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDCNameField, value) != true)) {
+                    this.wMDCNameField = value;
+                    this.RaisePropertyChanged("wMDCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDTel {
+            get {
+                return this.wMDTelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDTelField, value) != true)) {
+                    this.wMDTelField = value;
+                    this.RaisePropertyChanged("wMDTel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wOutAmountHKD {
             get {
                 return this.wOutAmountHKDField;
@@ -31334,6 +31375,45 @@ namespace RollsMary.Store.StoreService {
                 if ((this.wOutAmountHKDField.Equals(value) != true)) {
                     this.wOutAmountHKDField = value;
                     this.RaisePropertyChanged("wOutAmountHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wType {
+            get {
+                return this.wTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTypeField, value) != true)) {
+                    this.wTypeField = value;
+                    this.RaisePropertyChanged("wType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wVIPCName {
+            get {
+                return this.wVIPCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wVIPCNameField, value) != true)) {
+                    this.wVIPCNameField = value;
+                    this.RaisePropertyChanged("wVIPCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wVIPTel {
+            get {
+                return this.wVIPTelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wVIPTelField, value) != true)) {
+                    this.wVIPTelField = value;
+                    this.RaisePropertyChanged("wVIPTel");
                 }
             }
         }

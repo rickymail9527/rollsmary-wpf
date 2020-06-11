@@ -15,7 +15,7 @@ CREATE PROCEDURE [spq].[GetPitRequestList]
 	@pStartDT			DATETIME2(7),
 	@pEndDT				DATETIME2(7),
 	@pRecStatus			VARCHAR(20),  -- 可接受多於一個recstatus
-	@pReferNo			VARCHAR(15),
+	@pReferNo			VARCHAR(30),
 	@pSourceType		VARCHAR(15)
 AS
 BEGIN
@@ -32,11 +32,11 @@ BEGIN
 	@sStartDT			DATETIME2(7) = @pStartDT,
 	@sEndDT				DATETIME2(7) = @pEndDT,
 	@sRecStatus			VARCHAR(20) = @pRecStatus,  -- 可接受多於一個recstatus
-	@sReferNo			VARCHAR(15) = @pReferNo,
+	@sReferNo			VARCHAR(30) = @pReferNo,
 	@sSourceType		VARCHAR(15) = @pSourceType
 
-	/*
-	DECLARE @sResult TABLE
+	
+	/*DECLARE @sResult TABLE
 	(
 		RowID					BIGINT,	
 		TicketNumber			VARCHAR(10),
@@ -58,7 +58,7 @@ BEGIN
 		RecStatus				CHAR(1),
 		TranType				VARCHAR(20),
 		CurrCode				VARCHAR(3),
-		ReferNo					VARCHAR(15),
+		ReferNo					VARCHAR(30),
 		ATARefNo				VARCHAR(30), -- added on 28//11/2019
 		Amt						NUMERIC(18,4),
 		RequestRemark			NVARCHAR(2000),
@@ -85,7 +85,9 @@ BEGIN
 		BTARefNo				VARCHAR(30),
 		ToAgentCodeIn           VARCHAR(14),
 		ToAgentCodeInDisplay    NVARCHAR(30),
-		SourceType				VARCHAR(15)
+		SourceType				VARCHAR(15),
+		IsTransferCentre        CHAR(1),
+		TransferCentreGUID      VARCHAR(30)
 	)
 	select * from @sResult return
 	--*/
@@ -138,7 +140,7 @@ BEGIN
 		PitTranRequestRID BIGINT,
 		RollTranNo VARCHAR(14),
 		RollType VARCHAR(20),
-		ReferNo VARCHAR(15),
+		ReferNo VARCHAR(30),
 		CurrCode VARCHAR(3),
 		Amt NUMERIC(18,4),
 		SettleUUID VARCHAR(30),
@@ -204,7 +206,7 @@ BEGIN
 		AND ((@sEndDT IS NULL AND @sStartDT IS NULL) 
 			OR (ptr.UpdDT BETWEEN @sStartDT AND @sEndDT ))
 		AND (@sReferNo = '' OR ptrd.ReferNo = @sReferNo)
-		AND ptrd.RollType NOT IN ('BPLAY')
+		AND ptrd.RollType NOT IN ('BPLAY','TRANSFER')
 		AND (@sSourceType = '' OR @sSourceType = ptr.SourceType)
 	GROUP BY 
 		ptr.CompNo,
@@ -397,10 +399,14 @@ BEGIN
 	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = ptrd.UpdBy
 	LEFT JOIN RollsMary.dbo.mAgent AS ma ON ma.wAgentCodeIn = ptrd.ToAgentCodeIn
 	WHERE 
-		ptrd.RollType NOT IN ('BPLAY')
+		ptrd.RollType NOT IN ('BPLAY','TRANSFER')
 	
-	
-	;WITH cteTmpATARefNo AS (
+	;WITH cteCHIPIR AS (
+	    SELECT DISTINCT(PitTranRequestRID) AS PitTranRequestRID
+		FROM dbo.PitTranRequestdtl
+		WHERE ReferNo <> '' AND RollType = 'CHIPI'
+	),
+    cteTmpATARefNo AS (
 		--SELECT
 		--ptrd.ReferNo,
 		--ISNULL(erc.wRefNo, '') AS ATARefNo
@@ -435,8 +441,8 @@ BEGIN
 		UNION ALL
 		
 		SELECT
-			ptrd.PitTranRequestRID,
-			ptrd.RowID,
+			ptrd2.PitTranRequestRID,
+			ptrd2.RowID,
 			'' AS RollTranNo,
 			ptrd.ReferNo AS ReferNo,
 			ISNULL(erc.wRefNo, '') AS ATARefNo,
@@ -448,8 +454,9 @@ BEGIN
 		--AND ercd.wStatus = 'O'
 		INNER JOIN RollsMary.dbo.eRollingCentre erc
 			ON erc.wBatchGuid = ercd.wBatchGuid
+		INNER JOIN #sPitTranRequestDtl ptrd2 ON ptrd.PitTranRequestRID = ptrd2.PitTranRequestRID
 		WHERE ptrd.ReferNo <> '' AND ptrd.RollType = 'CHIPI'
-		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd.ReferNo,erc.wRefNo,ercd.wRefNo
+		GROUP BY ptrd2.RowID,ptrd2.PitTranRequestRID,ptrd.ReferNo,erc.wRefNo,ercd.wRefNo
 		
 		UNION ALL
 		
@@ -467,6 +474,7 @@ BEGIN
 		INNER JOIN RollsMary.dbo.eRollingCentre erc
 			ON erc.wBatchGuid = ercd.wBatchGuid
 		WHERE ptrd.ReferNo='' AND ercd.wStatus = 'C'
+		AND ptrd.PitTranRequestRID NOT IN (SELECT PitTranRequestRID FROM cteCHIPIR)
 		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd.ReferNo,erc.wRefNo,ercd.wRefNo,ptrd.RollTranNo
 	),cteBTARefNo AS (
 	    SELECT
@@ -506,6 +514,15 @@ BEGIN
             c.ATARefNo,
             c.RollingCenterDtlRefNo
 		FROM cteTmpATARefNo c
+	),
+	cteIsTransferCentre AS(
+	    SELECT
+		ptrd.PitTranRequestRID,
+		COUNT(ptrd.PitTranRequestRID) AS CountGUID,
+		MAX(ptrd2.ReferNo) AS ReferNo
+		FROM #sPitTranRequestDtl ptrd
+		inner JOIN dbo.PitTranRequestDtl ptrd2 ON ptrd.PitTranRequestRID = ptrd2.PitTranRequestRID AND ptrd2.ReferNo <>'' AND ptrd2.RollType = 'TRANSFER'
+		GROUP BY ptrd.PitTranRequestRID
 	)
 	SELECT 
 		ptr.RowID,
@@ -555,12 +572,15 @@ BEGIN
 		ISNULL(cbrn.BTARefNo, '') AS BTARefNo,
 		ptrd.ToAgentCodeIn,
 		ptrd.ToAgentCodeInDisplay,
-		ptr.SourceType
+		ptr.SourceType,
+		CASE WHEN ISNULL(citc.PitTranRequestRID,0)=0 THEN 'N' ELSE 'Y' END AS IsTransferCentre,
+		CASE WHEN citc.CountGUID=1 THEN citc.ReferNo ELSE '' END AS TransferCentreGUID
 	FROM #sPitTranRequest ptr
 	INNER JOIN #sPitTranRequestDtl ptrd ON ptrd.PitTranRequestRID = ptr.RowID
 	LEFT JOIN cteATARefNo carn ON carn.RollTranNo = ptrd.RollTranNo AND carn.PitTranRequestRID = ptrd.PitTranRequestRID AND ptrd.RowID = carn.RowID
 	LEFT JOIN Rollsmary.dbo.eRollTran ert ON ert.wTranNo = carn.RollingCenterDtlRefNo
 	LEFT JOIN cteBTARefNo cbrn ON cbrn.RollTranNo = ptrd.RollTranNo AND cbrn.PitTranRequestRID = ptrd.PitTranRequestRID AND ptrd.RowID = cbrn.RowID
+	LEFT JOIN cteIsTransferCentre citc ON citc.PitTranRequestRID = ptrd.PitTranRequestRID
 	ORDER BY case when (ptr.TickType = 'B') then 1 else 2 END,  ptr.TicketNumber,ptr.SeqNo 
 
 

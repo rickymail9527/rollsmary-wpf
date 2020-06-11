@@ -77,7 +77,7 @@ BEGIN
 		ShowType			VARCHAR(5),
 		RollTranNo			VARCHAR(14), 
 		RollType			VARCHAR(20),
-		ReferNo				VARCHAR(15), 
+		ReferNo				VARCHAR(30), 
 		CurrCode			VARCHAR(3), 
 		Amt					NUMERIC(18,4),
 		ToAgentCodeIn		varchar(14),
@@ -127,7 +127,7 @@ BEGIN
 		ShowType			VARCHAR(5), 
 		RollTranNo			VARCHAR(14), 
 		RollType			VARCHAR(20),
-		ReferNo				VARCHAR(15), 
+		ReferNo				VARCHAR(30), 
 		CurrCode			VARCHAR(3), 
 		Amt					NUMERIC(18,4),
 		ToAgentCodeIn		varchar(14),
@@ -221,7 +221,7 @@ BEGIN
 		ShowType			= T.tmp.value('@ShowType',			'VARCHAR(5)'),
 		RollTranNo			= T.tmp.value('@RollTranNo',		'VARCHAR(14)'), 
 		RollType			= T.tmp.value('@RollType',			'VARCHAR(20)'), 
-		ReferNo				= T.tmp.value('@ReferNo',			'VARCHAR(15)'), 
+		ReferNo				= T.tmp.value('@ReferNo',			'VARCHAR(30)'), 
 		CurrCode			= T.tmp.value('@CurrCode',			'VARCHAR(3)'), 
 		Amt					= T.tmp.value('@Amt',				'NUMERIC(18,4)'),
 		ToAgentCodeIn		= T.tmp.value('@ToAgentCodeIn',		'VARCHAR(14)'),
@@ -234,11 +234,11 @@ BEGIN
 	SELECT TOP 1 @sAgentCodeIn = AgentCodeIn FROM @vDataSet_SetPitRequest
     
 	-- 加彩 / 入場的存卡分開新1條	
-	UPDATE vdsspr SET vdsspr.SeqNo = vdsspr.SeqNo + 1
-	FROM @vDataSet_SetPitRequest vdsspr
-	WHERE 
-		vdsspr.TranType IN ('CHECKIN', 'ADDCAPITAL')
-		AND vdsspr.RollType = 'CHIPI' -- updated on 28/11/2019
+	--UPDATE vdsspr SET vdsspr.SeqNo = vdsspr.SeqNo + 1
+	--FROM @vDataSet_SetPitRequest vdsspr
+	--WHERE 
+	--	vdsspr.TranType IN ('CHECKIN', 'ADDCAPITAL')
+	--	AND vdsspr.RollType = 'CHIPI' -- updated on 28/11/2019
 
 	
 	-- Set Data to Insert

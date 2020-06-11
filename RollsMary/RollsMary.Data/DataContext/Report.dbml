@@ -15338,4 +15338,17 @@
       <Column Name="wDetailRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptMDV4AgentFreezeAmt" Method="GetRptMDV4AgentFreezeAmt">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDV4AgentFreezeAmtResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wFreezedAmtHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wFreezedAmtHKDUPlvl" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wFreezedAmtHKDSelf" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wFreezedAmtHKDDownlvl" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wDayPassedUPlvl" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDayPassedSelf" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDayPassedDownlvl" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
