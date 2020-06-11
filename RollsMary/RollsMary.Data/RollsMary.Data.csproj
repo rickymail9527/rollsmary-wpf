@@ -1963,6 +1963,8 @@
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentAccAppFormVisibilityRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListByIDNoInEmployeeBlackListRt.cs" />
+    <Compile Include="RequestModels\Agent\GetBlackListImportDtlRt.cs" />
+    <Compile Include="RequestModels\Agent\GetBlackListImportLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListImportRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetDocumentByCategoryTypeRt.cs" />

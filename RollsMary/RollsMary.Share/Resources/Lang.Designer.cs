@@ -71171,11 +71171,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 黑名單匯入.
+        ///   Looks up a localized string similar to 黑名單匯入詳情.
         /// </summary>
         public static string typeBLACKLISTIMPORTDTL_Core {
             get {
                 return ResourceManager.GetString("typeBLACKLISTIMPORTDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 黑名單匯入管理.
+        /// </summary>
+        public static string typeBLACKLISTIMPORTLST_Core {
+            get {
+                return ResourceManager.GetString("typeBLACKLISTIMPORTLST_Core", resourceCulture);
             }
         }
         

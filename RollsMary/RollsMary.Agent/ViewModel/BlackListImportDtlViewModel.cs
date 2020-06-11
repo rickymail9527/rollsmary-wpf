@@ -5,9 +5,11 @@ using RollsMary.Agent.Service;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -15,6 +17,7 @@ using System.Collections.ObjectModel;
 using System.Data;
 using System.Data.OleDb;
 using System.Linq;
+using System.Windows;
 using System.Windows.Forms;
 using System.Windows.Input;
 
@@ -27,8 +30,12 @@ namespace RollsMary.Agent.ViewModel {
                 _UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
                 _UcPagerVM.Cleanup();
             }
-
+            if (_UcPagerVM1 != null) {
+                _UcPagerVM1.PropertyChanged -= _UcPagerVM1_PropertyChanged;
+                _UcPagerVM1.Cleanup();
+            }
             if (_spvm != null) {
+                _spvm.PropertyChanged -= _spvm_PropertyChanged;
                 _spvm.Cleanup();
             }
             base.Cleanup();
@@ -82,10 +89,9 @@ namespace RollsMary.Agent.ViewModel {
                 if (_spvm == null) {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.txtBatchNo });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.global_txtBlackListName });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.global_txtIDNo });
-
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.global_txtBlackListName });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.global_txtIDNo });
+                    _spvm.PropertyChanged += _spvm_PropertyChanged;
                 }
                 return _spvm;
             }
@@ -105,14 +111,131 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private ObservableCollection<GetBlackListImportResult> _GetBlackListImport;
-        public ObservableCollection<GetBlackListImportResult> GetBlackListImport {
+        private UcPagerViewModel _UcPagerVM1;
+
+        public UcPagerViewModel UcPagerVM1 {
             get {
-                return _GetBlackListImport;
+                if (_UcPagerVM1 == null) {
+                    _UcPagerVM1 = new UcPagerViewModel();
+                    _UcPagerVM1.PropertyChanged += _UcPagerVM1_PropertyChanged;
+                }
+                return _UcPagerVM1;
+            }
+        }
+
+        private ObservableCollection<GetBlackListImportDtlResult> _GetBlackListImportDtl;
+
+        public ObservableCollection<GetBlackListImportDtlResult> GetBlackListImportDtl {
+            get {
+                return _GetBlackListImportDtl;
             }
             set {
-                Set(() => GetBlackListImport, ref _GetBlackListImport, value);
+                Set(() => GetBlackListImportDtl, ref _GetBlackListImportDtl, value);
             }
+        }
+
+        private DataList<GetBlackListImportDtlResult> _GetBlackListImportDtlLst_ALL;
+        public DataList<GetBlackListImportDtlResult> GetBlackListImportDtlLst_ALL {
+            get {
+                return _GetBlackListImportDtlLst_ALL;
+            }
+            set {
+                Set(() => GetBlackListImportDtlLst_ALL, ref _GetBlackListImportDtlLst_ALL, value);
+                if (_GetBlackListImportDtlLst_ALL != null && _GetBlackListImportDtlLst_ALL.Count > 0) {
+                    GetBlackListImportDatalLst_ALL = new DataList<GetBlackListImportDtlResult>(_GetBlackListImportDtlLst_ALL.Where(s => s.ImportType == "IMPORT").ToList());
+                    GetBlackListClearDatalLst_ALL = new DataList<GetBlackListImportDtlResult>(_GetBlackListImportDtlLst_ALL.Where(s => s.ImportType == "CLEAR").ToList());
+                    GetBlackListImportDataPageList = GetBlackListImportDatalLst_ALL;
+                    GetBlackListClearDataPageList = GetBlackListClearDatalLst_ALL;
+                }
+            }
+        }
+
+        private DataList<GetBlackListImportDtlResult> _GetBlackListImportDataLst_ALL;
+        public DataList<GetBlackListImportDtlResult> GetBlackListImportDatalLst_ALL {
+            get {
+                return _GetBlackListImportDataLst_ALL;
+            }
+            set {
+                Set(() => GetBlackListImportDatalLst_ALL, ref _GetBlackListImportDataLst_ALL, value);
+            }
+        }
+        private DataList<GetBlackListImportDtlResult> _GetBlackListClearDataLst_ALL;
+        public DataList<GetBlackListImportDtlResult> GetBlackListClearDatalLst_ALL {
+            get {
+                return _GetBlackListClearDataLst_ALL;
+            }
+            set {
+                Set(() => GetBlackListClearDatalLst_ALL, ref _GetBlackListClearDataLst_ALL, value);
+            }
+        }
+
+        private DataList<GetBlackListImportDtlResult> _GetBlackListImportDataPagList;
+
+        public DataList<GetBlackListImportDtlResult> GetBlackListImportDataPageList {
+            get {
+                return _GetBlackListImportDataPagList;
+            }
+            set {
+                Set(() => GetBlackListImportDataPageList, ref _GetBlackListImportDataPagList, value);
+            }
+        }
+
+        private DataList<GetBlackListImportDtlResult> _GetBlackListClearDataPageList;
+
+        public DataList<GetBlackListImportDtlResult> GetBlackListClearDataPageList {
+            get {
+                return _GetBlackListClearDataPageList;
+            }
+            set {
+                Set(() => GetBlackListClearDataPageList, ref _GetBlackListClearDataPageList, value);
+            }
+        }
+
+        private DataList<GetBlackListImportDtlResult> _GetBlackListImportDataPagePvList;
+
+        public DataList<GetBlackListImportDtlResult> GetBlackListImportDataPagePvList {
+            get {
+                return _GetBlackListImportDataPagePvList;
+            }
+            set {
+                Set(() => GetBlackListImportDataPagePvList, ref _GetBlackListImportDataPagePvList, value);
+            }
+        }
+
+        private DataList<GetBlackListImportDtlResult> _GetBlackListClearDataPagePvList;
+
+        public DataList<GetBlackListImportDtlResult> GetBlackListClearDataPagePvList {
+            get {
+                return _GetBlackListClearDataPagePvList;
+            }
+            set {
+                Set(() => GetBlackListClearDataPagePvList, ref _GetBlackListClearDataPagePvList, value);
+            }
+        }
+        private string _CurrBatchNo;
+        public string CurrBatchNo {
+            get { return _CurrBatchNo; }
+            set { Set(() => CurrBatchNo, ref _CurrBatchNo, value); }
+        }
+
+        private Visibility _VisFunctionKey;
+        public Visibility VisFunctionKey {
+            get { return _VisFunctionKey; }
+            set { Set(() => VisFunctionKey, ref _VisFunctionKey, value); }
+        }
+
+
+        private string _BlackListTotalImportData = "";
+        public string BlackListTotalImportData {
+            get { return _BlackListTotalImportData; }
+            set { Set(() => BlackListTotalImportData, ref _BlackListTotalImportData, value); }
+        }
+
+
+        private string _BlackListTotalClearData = "";
+        public string BlackListTotalClearData {
+            get { return _BlackListTotalClearData; }
+            set { Set(() => BlackListTotalClearData, ref _BlackListTotalClearData, value); }
         }
 
         #endregion "getters and setters"
@@ -120,79 +243,152 @@ namespace RollsMary.Agent.ViewModel {
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.BLACKLISTIMPORTDTL;
-
+            ModuleTitle = Lang.typeBLACKLISTIMPORTDTL_Core;
+            TitleName = Lang.typeBLACKLISTIMPORTDTL_Core;
             base.Set_ViewModel();
         }
 
         public override void Preload() {
-            Run_Base_Command(CommandLst.SearchCommand);
-            base.Preload();
+            if (ParamIn != null) {
+                if (ParamIn.bActionType == ActionType.EDIT) {
+                    GetBlackListImportListResult _rts = new GetBlackListImportListResult();
+                    _rts = (GetBlackListImportListResult)ParamIn.bData;
+                    CurrBatchNo = _rts.BatchNo;
 
+                    this.Set_CommandEnable(CommandLst.SaveCommand, false);
+                    VisFunctionKey = Visibility.Collapsed;
+                    LoadBlackListImportDtl();
+                }
+            } else {
+                this.Set_CommandEnable(CommandLst.SaveCommand, true);
+            }
+            base.Preload();
         }
-        public override void Run_ResetCommand() {
-            if (_spvm != null) {
-                _spvm.Reset();
+
+
+        public override void Run_SaveCommand() {
+            SaveBlackListImport();
+            base.Run_SaveCommand();
+        }
+
+        private void _spvm_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wText1":
+                case "wText2":
+                    FilterPageList();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        private async void SaveBlackListImport() {
+
+            if (GetBlackListImportDatalLst_ALL == null || GetBlackListImportDatalLst_ALL.Count <= 0) {
+                return;
             }
 
-            Run_Base_Command(CommandLst.SearchCommand);
-            base.Run_ResetCommand();
+            try {
+                List<BlackListImportDataModel> _List = new List<BlackListImportDataModel>();
+                GetBlackListImportDatalLst_ALL.ToList().ForEach(q => _List.Add(q.CastWithPropertyNames<BlackListImportDataModel>()));
+                SetBlackListImportRt _rt = new SetBlackListImportRt() { pIsPreview = false, pUpdBy = base.UpdateUserRid ?? 0, bMainCompNo = LoginInfo.wCompNo, pBlackListImportData = _List.ToArray() };
+                SetBlackListImportRp _rp = await _repository.SetBlackListImport(_rt);
+                if (_rp.msg == "OK") {
+                    ShowMessage(DialogType.Confirm, Lang.Msg_SaveSuccess);
+                    this.Set_CommandEnable(CommandLst.SaveCommand, false);
+                    VisFunctionKey = Visibility.Collapsed;
+                    if (_rp.wLst.Count() > 0) {
+                        CurrBatchNo = _rp.wLst.FirstOrDefault().BatchNo;
+                    }
+                    LoadBlackListImportDtl();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                }
+            } catch (Exception _ex) {
+
+                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+            }
         }
 
-        public override bool Before_SearchCommand() {
-            SearchStr = _spvm.GetSearchStr();
-            //__PageAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
-
-            return base.Before_SearchCommand();
-        }
-
-        public override void Run_SearchCommand() {
-            SearchStr_Org = _spvm.GetSearchStr();
-            LoadData();
-
-            base.Run_SearchCommand();
-        }
-
-        private async void LoadData() {
+        private async void LoadBlackListImportDtl() {
             try {
                 IsBusy = true;
-                GetBlackListImportRt pRt = new GetBlackListImportRt();
-                pRt.pBatchNo = _spvm.wText1;
-                pRt.pBlackListName = _spvm.wText2;
-                pRt.pIDNo = _spvm.wText3;
-                pRt.bPageNum = UcPagerVM.PageNum;
-                pRt.bPageSize = UcPagerVM.PageSize;
-                GetBlackListImportRp _rp = new GetBlackListImportRp();
-                _rp = await _repository.GetBlackListImport(pRt);
+                GetBlackListImportDtlRt pRt = new GetBlackListImportDtlRt();
+                pRt.pBatchNo = CurrBatchNo;
+                pRt.pBlackListName = _spvm.wText1;
+                pRt.pIDNo = _spvm.wText2;
+                pRt.bPageNum = 1;
+                pRt.bPageSize = 999999;
+                GetBlackListImportDtlRp _rp = await _repository.GetBlackListImportDtl(pRt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-                        GetBlackListImport = new ObservableCollection<GetBlackListImportResult>(_rp.wLst);
-                        _UcPagerVM.RecordCount = GetBlackListImport.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        if (_spvm != null) {
-                            _spvm.ShowShortSearchPanel();
-                        }
+                        GetBlackListImportDtlLst_ALL = new DataList<GetBlackListImportDtlResult>(_rp.wLst);
+                        BlackListTotalImportData = Lang.txtTotalImportData + _rp.wLst.FirstOrDefault().TotalImportData;
+                        BlackListTotalClearData = Lang.txtTotalClearData + _rp.wLst.FirstOrDefault().TotalClearData;
                     } else {
-                        _UcPagerVM.RecordCount = 0;
-                        if (GetBlackListImport != null) {
-                            GetBlackListImport.Clear();
+                        if (GetBlackListImportDtlLst_ALL != null) {
+                            GetBlackListImportDtlLst_ALL.Clear();
+
+                            BlackListTotalImportData = Lang.txtTotalImportData + 0;
+                            BlackListTotalClearData = Lang.txtTotalClearData + 0;
                         }
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
+                    //GetBlackListImportDataPageList = GetBlackListImportDatalLst_ALL;
+                    //GetBlackListClearDataPageList = GetBlackListImportDatalLst_ALL;
+
+                    ResetIndexOfPageList(GetBlackListImportDataPageList, UcPagerVM, true);
+                    ResetIndexOfPageList(GetBlackListClearDataPageList, UcPagerVM1, true);
+                    LoadPagerFilterAndSetPageNum(GetBlackListImportDataPageList, UcPagerVM, true);
+                    LoadPagerFilterAndSetPageNum(GetBlackListClearDataPageList, UcPagerVM1, true);
+
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
                 }
 
-            } catch (Exception ex) {
-                throw ex;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
             } finally {
                 IsBusy = false;
+            }
+
+        }
+
+        private void LoadPagerFilterAndSetPageNum(DataList<GetBlackListImportDtlResult> pList, UcPagerViewModel UcPager, bool pIsNeedResetPageNum = false) {
+            UcPager.RecordCount = (pList == null) ? 0 : pList.Count();
+            if (pIsNeedResetPageNum == true) {
+                UcPager.PageNum = 1;
+            }
+
+            LoadPagerFilter(UcPager);
+        }
+
+        private void ResetIndexOfPageList(DataList<GetBlackListImportDtlResult> pList, UcPagerViewModel UcPager, bool pIsNeedResetPageNum = false) {
+            int _index = 0;
+            if (pList != null && pList.Count > 0) {
+                foreach (GetBlackListImportDtlResult item in pList) {
+                    item.wIndex_z = _index;
+                    _index = _index + 1;
+                }
+            }
+
+            LoadPagerFilterAndSetPageNum(pList, UcPager, pIsNeedResetPageNum);
+
+        }
+        private void LoadPagerFilter(UcPagerViewModel UcPager) {
+            int _startIndex = (UcPager.PageNum - 1) * UcPager.PageSize;
+            int _endIndex = (UcPager.PageNum) * UcPager.PageSize - 1;
+            if (UcPager == UcPagerVM) {
+                GetBlackListImportDataPagePvList = new DataList<GetBlackListImportDtlResult>(GetBlackListImportDataPageList.Where(s => s.wIndex_z >= _startIndex && s.wIndex_z <= _endIndex));
+            } else {
+                GetBlackListClearDataPagePvList = new DataList<GetBlackListImportDtlResult>(GetBlackListClearDataPageList.Where(s => s.wIndex_z >= _startIndex && s.wIndex_z <= _endIndex));
             }
         }
 
         private void OnImportCommand() {
+            bool IsVaild = true;
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
             openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
-            DialogResult result = openFileDialog1.ShowDialog(); // Show the dialog.
-            bool IsVaild = true;
+            DialogResult result = openFileDialog1.ShowDialog();
             if (result == DialogResult.OK) {
                 string file = openFileDialog1.FileName;
                 try {
@@ -202,24 +398,25 @@ namespace RollsMary.Agent.ViewModel {
                     conn.Open();
                     string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
                     OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
-
                     OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
 
                     List<BlackListImportDataModel> ImportLst = new List<BlackListImportDataModel>();
                     int _ExcelRow = 1;
                     while (myReader.Read()) {
-
                         BlackListImportDataModel data = new BlackListImportDataModel();
-                        data.BlackListName = (string)myReader["黑名單名稱"].ToString();
-                        data.BlackListTransliterate = (string)myReader["譯音"].ToString();
-                        data.Nationality = string.IsNullOrEmpty((string)myReader["國家"].ToString()) ? "" : Share.Global.OptionLst.NationalityOptionLst.Options.Where(x => x.Title == (string)myReader["國家"].ToString()).Select(x => x.Key).FirstOrDefault();
-                        data.IDTypeName = (string)myReader["證件類別"].ToString();
-                        data.IDNo = (string)myReader["證件號碼"].ToString();
-                        data.BlackListType = string.IsNullOrEmpty((string)myReader["黑名單類型"].ToString()) ? "" : (string)Share.Global.OptionLst.BlackListTypeOptionLst.Options.Where(x => x.Title == (string)myReader["黑名單類型"].ToString()).Select(x => x.Key).FirstOrDefault();
+                        data.BlackListType = string.IsNullOrEmpty((string)myReader["黑名單來源"].ToString()) ? "" : (string)Share.Global.OptionLst.BlackListTypeOptionLst.Options.Where(x => x.Title == (string)myReader["黑名單來源"].ToString()).Select(x => x.Key).FirstOrDefault();
                         data.BlackListCompNo = string.IsNullOrEmpty((string)myReader["場館"].ToString()) ? 0 : int.Parse(Share.Global.OptionLst.CompanyLst.OptionsAll.Where(x => x.Title == (string)myReader["場館"].ToString()).Select(x => x.Key).FirstOrDefault());
+                        data.BlackListName = (string)myReader["名單(名稱)"].ToString();
+                        data.BlackListTransliterate = (string)myReader["譯音"].ToString();
+                        if (string.IsNullOrEmpty((string)myReader["出生日期"].ToString())) {
+                            data.BirthDate = null;
+                        } else {
+                            data.BirthDate = DateTime.Parse((string)myReader["出生日期"].ToString());
+                        }
+                        data.IDTypeName = (string)myReader["證件類別"].ToString();
+                        data.IDNo = (string)myReader["編號"].ToString();
                         data.ProhibitEndDate = DateTime.Parse(string.IsNullOrEmpty((string)myReader["禁止期限"].ToString()) ? ConstantString.STR_VALID_DATE_PERMANENT : (string)myReader["禁止期限"].ToString());
                         data.Remark = (string)myReader["備註"].ToString();
-                        data.UpdBy = LoginInfo.wUserRid ?? 0;
 
                         IsVaild = CheckBlackListImportData(data);
 
@@ -243,26 +440,70 @@ namespace RollsMary.Agent.ViewModel {
                     IsBusy = false;
                 }
             }
+
         }
+
 
         private bool CheckBlackListImportData(BlackListImportDataModel ImportData) {
             if ((String.IsNullOrEmpty(ImportData.BlackListName) && String.IsNullOrEmpty(ImportData.BlackListTransliterate) && String.IsNullOrEmpty(ImportData.IDNo))) {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoBlackListNameOrTransliterateOrIDNo);
                 return false;
             } else if (String.IsNullOrEmpty(ImportData.BlackListType)) {
-
                 ShowMessage(DialogType.Error, Lang.global_msgInfoBlackListType);
                 return false;
             } else {
                 return true;
             }
         }
+
         private async void Import(List<BlackListImportDataModel> pList) {
-            List<GetBlackListImportResult> _dtlRst = new List<GetBlackListImportResult>();
+            List<SetProcessBlackListImportResult> _SetBlackListImportLst = new List<SetProcessBlackListImportResult>();
+            List<GetBlackListImportDtlResult> _dtlRst = new List<GetBlackListImportDtlResult>();
             try {
-                SetBaseRp _rp = await _repository.SetBlackListImport(pList);
+                SetBlackListImportRt _rt = new SetBlackListImportRt() { pIsPreview = true, pUpdBy = base.UpdateUserRid ?? 0, bMainCompNo = LoginInfo.wCompNo, pBlackListImportData = pList.ToArray() };
+                SetBlackListImportRp _rp = await _repository.SetBlackListImport(_rt);
                 if (_rp.msg == "OK") {
-                    LoadData();
+                    if (_rp.wRecordCount > 0) {
+                        _SetBlackListImportLst = _rp.wLst.ToList();
+
+                        foreach (var item in _rp.wLst) {
+                            _dtlRst.Add(new GetBlackListImportDtlResult() {
+                                RowID = item.RowID,
+                                CrtTimestamp = item.CrtTimestamp,
+                                UpdByCName = item.UpdByCName,
+                                BatchNo = item.BatchNo,
+                                TotalImportData = item.TotalImportData ?? 0,
+                                TotalClearData = item.TotalClearData ?? 0,
+                                BlackListType = item.BlackListType,
+                                CompCName = item.CompCName,
+                                BlackListName = item.BlackListName,
+                                BlackListTransliterate = item.BlackListTransliterate,
+                                BirthDate = item.BirthDate,
+                                IDTypeName = item.IDTypeName,
+                                IDNo = item.IDNo,
+                                ProhibitEndDate = item.ProhibitEndDate,
+                                Remark = item.Remark,
+                                ImportType = item.ImportType
+
+                            });
+                        }
+
+                        this.GetBlackListImportDtlLst_ALL = new DataList<GetBlackListImportDtlResult>(_dtlRst);
+
+                        //this.GetBlackListImportDtlPageList = new DataList<GetBlackListImportDtlResult>(_dtlRst);
+
+                        BlackListTotalImportData = Lang.txtTotalImportData + _dtlRst.FirstOrDefault().TotalImportData;
+                        BlackListTotalClearData = Lang.txtTotalClearData + _dtlRst.FirstOrDefault().TotalClearData;
+
+                        GetBlackListImportDataPageList = GetBlackListImportDatalLst_ALL;
+                        GetBlackListClearDataPageList = GetBlackListClearDatalLst_ALL;
+
+                        ResetIndexOfPageList(GetBlackListImportDataPageList, UcPagerVM, true);
+                        ResetIndexOfPageList(GetBlackListClearDataPageList, UcPagerVM1, true);
+                        LoadPagerFilterAndSetPageNum(GetBlackListImportDataPageList, UcPagerVM, true);
+                        LoadPagerFilterAndSetPageNum(GetBlackListClearDataPageList, UcPagerVM1, true);
+
+                    }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
                 }
@@ -280,14 +521,6 @@ namespace RollsMary.Agent.ViewModel {
             strExtend = string.Format("pReport={0}", "EXBLACKLISTIMPORTDTL_Template");
 
             Call_ExcelExport(strExtend, base.FunctionCd);
-        }
-
-        private void OnClearFilter() {
-            _spvm.wText1 = null;
-            _spvm.wText2 = null;
-            _spvm.wText3 = null;
-
-            LoadData();
         }
 
         private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
@@ -316,18 +549,44 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private void OnClearFilter() {
+            _spvm.wText1 = "";
+            _spvm.wText2 = "";
+            FilterPageList();
+        }
+
+        private void FilterPageList() {
+            try {
+                if (this.GetBlackListImportDatalLst_ALL != null || GetBlackListImportDatalLst_ALL.Count > 0) {
+                    var _filterLst = this.GetBlackListImportDatalLst_ALL.Where(x => (x.BlackListName == _spvm.wText1 || _spvm.wText1 == "")
+                                                                                            && (x.IDNo == _spvm.wText2 || _spvm.wText2 == "")
+                                                                                            );
+                    GetBlackListImportDataPageList = new DataList<GetBlackListImportDtlResult>(_filterLst);
+                    ResetIndexOfPageList(GetBlackListImportDataPageList, UcPagerVM, true);
+                    LoadPagerFilterAndSetPageNum(GetBlackListImportDataPageList, UcPagerVM, true);
+                }
+            } catch (Exception ex) {
+                throw ex;
+            }
+        }
+
         private void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    if (SearchStr_Org != _spvm.GetSearchStr()) {
-                        Run_Base_Command(CommandLst.SearchCommand);
-                    } else {
-                        LoadData();
-                    }
+                    LoadPagerFilter(UcPagerVM);
                     break;
             }
         }
+        private void _UcPagerVM1_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                    LoadPagerFilter(UcPagerVM1);
+                    break;
+            }
+        }
+
 
     }
 

@@ -33909,7 +33909,7 @@
     <value>匯入總數</value>
   </data>
   <data name="typeBLACKLISTIMPORTDTL_Core" xml:space="preserve">
-    <value>黑名單匯入</value>
+    <value>黑名單匯入詳情</value>
   </data>
   <data name="txtIsShowPJHOLD" xml:space="preserve">
     <value>只顯示司警凍結</value>
@@ -34085,5 +34085,8 @@
   </data>
   <data name="txtWarningCashOutOverDailyLimit_500" xml:space="preserve">
     <value>本日提取金額大於500萬,需由本人提取</value>
+  </data>
+  <data name="typeBLACKLISTIMPORTLST_Core" xml:space="preserve">
+    <value>黑名單匯入管理</value>
   </data>
 </root>
