@@ -87,7 +87,9 @@ BEGIN
 		ToAgentCodeInDisplay    NVARCHAR(30),
 		SourceType				VARCHAR(15),
 		IsTransferCentre        CHAR(1),
-		TransferCentreGUID      VARCHAR(30)
+		TransferCentreGUID      VARCHAR(30),
+		ToAgentCode             NVARCHAR(20),
+		ToAgentCName            NVARCHAR(50)
 	)
 	select * from @sResult return
 	--*/
@@ -148,7 +150,9 @@ BEGIN
 		UpdBy BIGINT,
 		UpdByStaffName NVARCHAR(30),
 		ToAgentCodeIn  VARCHAR(14),
-		ToAgentCodeInDisplay  NVARCHAR(30)
+		ToAgentCodeInDisplay  NVARCHAR(30),
+	    ToAgentCode  NVARCHAR(20),
+		ToAgentCName  NVARCHAR(50)
 	)
 
 	CREATE TABLE #sStatusSort
@@ -378,7 +382,9 @@ BEGIN
 		UpdBy,
 		UpdByStaffName,
 		ToAgentCodeIn,
-		ToAgentCodeInDisplay
+		ToAgentCodeInDisplay,
+		ToAgentCode,
+		ToAgentCName
 	)
 	SELECT 
 	    ptrd.RowID,
@@ -393,7 +399,9 @@ BEGIN
 		ptrd.UpdBy,
 		mu.wCName,
 		ptrd.ToAgentCodeIn,
-		ISNULL(ma.wAgentCode_Display,'') AS ToAgentCodeInDisplay
+		ISNULL(ma.wAgentCode_Display,'') AS ToAgentCodeInDisplay,
+		ISNULL(ma.wAgentCode,'') AS ToAgentCode,
+		ISNULL(ma.wCName,'') AS ToAgentCName
 	FROM SUNERP.dbo.PitTranRequestDtl ptrd
 	INNER JOIN #sPitTranRequest ptr ON ptr.RowID = ptrd.PitTranRequestRID
 	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = ptrd.UpdBy
@@ -574,7 +582,9 @@ BEGIN
 		ptrd.ToAgentCodeInDisplay,
 		ptr.SourceType,
 		CASE WHEN ISNULL(citc.PitTranRequestRID,0)=0 THEN 'N' ELSE 'Y' END AS IsTransferCentre,
-		CASE WHEN citc.CountGUID=1 THEN citc.ReferNo ELSE '' END AS TransferCentreGUID
+		CASE WHEN citc.CountGUID=1 THEN citc.ReferNo ELSE '' END AS TransferCentreGUID,
+		ptrd.ToAgentCode,
+		ptrd.ToAgentCName
 	FROM #sPitTranRequest ptr
 	INNER JOIN #sPitTranRequestDtl ptrd ON ptrd.PitTranRequestRID = ptr.RowID
 	LEFT JOIN cteATARefNo carn ON carn.RollTranNo = ptrd.RollTranNo AND carn.PitTranRequestRID = ptrd.PitTranRequestRID AND ptrd.RowID = carn.RowID
