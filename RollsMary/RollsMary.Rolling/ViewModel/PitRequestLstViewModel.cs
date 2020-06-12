@@ -1363,19 +1363,29 @@ namespace RollsMary.Rolling.ViewModel {
         private void Call_FinancialCentre(GetPitRequestListResult pitReqData) {
 
             if (!string.IsNullOrEmpty(pitReqData.AgentCodeIn)) {
+                RequestModel _requestDtl = new RequestModel() {
+                    TranType = pitReqData.TranType == "RETURN" ? "WITHDRAWAL" : pitReqData.TranType,
+                    CashFlow = "CHIPB",
+                    Action = pitReqData.TranType == "RETURN" ? "REPAYMENT" : "CASH",
+                    ToAgentCodeIn = pitReqData.TranType == "TRANSFER" ? pitReqData.ToAgentCodeIn : "",
+                    CurrCode = pitReqData.CurrCode,
+                    HaveIVR = pitReqData.IsIVR ?? 'N',
+                };
+                if (pitReqData.TranType == "TRANSFER") {
+                    var _transferList = new List<TransferTypeModel>();
+                    var _otherTranfer = GetPitRequestLst_Normal.Where(q => q.UUID == pitReqData.UUID && q.TranType == "TRANSFER" && q.RowID != pitReqData.RowID).ToList();
 
-
+                    if (_otherTranfer.Count() > 0) {
+                        foreach (var item in _otherTranfer) {
+                            _transferList.Add(new TransferTypeModel { Amt = item.Amt ?? 0, ToAgentCodeIn = item.ToAgentCodeIn, ToAgentCodeInDisplay = item.ToAgentCodeInDisplay, ToAgentCode = item.ToAgentCode, ToAgentCName = item.ToAgentCName, CurrCode = item.CurrCode });
+                        }
+                        _requestDtl.TransferList = _transferList;
+                    }
+                }
                 CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
                     bAgentCodeIn = pitReqData.AgentCodeIn,
                     pDisplayType = FinancialDisplayType.REQUEST,
-                    RequestDtl = new RequestModel() {
-                        TranType = pitReqData.TranType == "RETURN" ? "WITHDRAWAL" : pitReqData.TranType,
-                        CashFlow = "CHIPB",
-                        Action = pitReqData.TranType == "RETURN" ? "REPAYMENT" : "CASH",
-                        ToAgentCodeIn = pitReqData.TranType == "TRANSFER" ? pitReqData.ToAgentCodeIn : "",
-                        CurrCode = pitReqData.CurrCode,
-                        HaveIVR = pitReqData.IsIVR ?? 'N',
-                    },
+                    RequestDtl = _requestDtl,
                     wCurrCode = pitReqData.CurrCode,
                     RequestRID = pitReqData.RowID ?? 0,
                     bFunctionCd = FunctionCd,
