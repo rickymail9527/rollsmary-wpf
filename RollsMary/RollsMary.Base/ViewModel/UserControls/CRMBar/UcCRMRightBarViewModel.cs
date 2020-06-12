@@ -266,7 +266,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             UcCRMRightBarAgentPerformanceViewModel.IsShowTab = false;
             UcCRMBarAgentCreditCommisionViewModel.IsShowTab = false;
             UcCRMBarAgentScheduleV2ViewModel.IsShowTab = false;
-            UcCRMBarAgentBenefitToListViewModel.IsShowTab = false;
+            UcCRMBarAgentBenefitToListViewModel.IsShowTab = (LoginInfo.wDept == "CS" || LoginInfo.wDept == "ROOM") ? true : false;
             UcCRMBarAgentConsumptionViewModel.IsShowTab = false;
 
             UcCRMBarAgentLastActivityViewModel.UpdateAuthorized(pAuthorized);
