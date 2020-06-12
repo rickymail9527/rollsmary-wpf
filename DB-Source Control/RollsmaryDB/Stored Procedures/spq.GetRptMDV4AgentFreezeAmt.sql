@@ -66,6 +66,7 @@ BEGIN
 	FROM dbo.eCreditTran AS ect
 	WHERE ect.wAgentCodeIn = @pAgentCodeIn
 	AND ect.wStatus = 'O'
+	AND ect.wURemark LIKE '%PAUSE%'
 
 	CREATE TABLE #tmpAgentLvl(
 		wAgentCodeIn VARCHAR(14)

@@ -15349,6 +15349,8 @@
       <Column Name="wDayPassedUPlvl" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wDayPassedSelf" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wDayPassedDownlvl" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wURemark" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wURemark_CreateDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
