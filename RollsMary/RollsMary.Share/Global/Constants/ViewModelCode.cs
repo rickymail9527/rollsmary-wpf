@@ -297,7 +297,7 @@
         public const string INACTIVEAGENTDTL = "INACTIVEAGENTWHITELISTDTL";
         public const string EDITABLELOOKUPITEM = "EDITABLELOOKUPITEM";
 
-        public const string SUNERP_PREFERENCESETTING = "SUNERP_PREFERENCESETTING";        
+        public const string SUNERP_PREFERENCESETTING = "SUNERP_PREFERENCESETTING";
         public const string SUNERP_PREFERENCECHANGELOG = "SUNERP_PREFERENCECHANGELOG";
         //User Control
         public const string USRDTL = "USRDTL";
@@ -540,6 +540,7 @@
         public const string IOUWARNLST = "IOUWARNLST";
         public const string IOUWARNLST_Y = "IOUWARNLST_Y";
         public const string IOUWARNLST_F = "IOUWARNLST_F";
+        public const string IOUWARNLST_CH = "IOUWARNLST_CH";
         public const string ROLLINGDAILY = "ROLLINGDAILY";
         public const string MDSHIFTUSERLST = "MDSHIFTUSERLST";
         public const string CUSTOMERTELBLST = "CUSTOMERTELBLST";

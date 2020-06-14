@@ -76121,6 +76121,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 借貸提示(個人).
+        /// </summary>
+        public static string typeIOUWARNLST_CH_Core {
+            get {
+                return ResourceManager.GetString("typeIOUWARNLST_CH_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 借貸提示.
         /// </summary>
         public static string typeIOUWARNLST_Core {

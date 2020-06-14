@@ -14125,6 +14125,9 @@
   <data name="typeIOUWARNLST_Y_Core" xml:space="preserve">
     <value>借貸提示(營運)</value>
   </data>
+  <data name="typeIOUWARNLST_CH_Core" xml:space="preserve">
+    <value>借貸提示(個人)</value>
+  </data>
   <data name="typeIOU_IOENQUIRY_Core" xml:space="preserve">
     <value>借貸出入數查詢</value>
   </data>

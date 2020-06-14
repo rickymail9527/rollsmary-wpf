@@ -190,6 +190,15 @@ namespace RollsMary.Others.ViewModel {
                     this.TitleName = Lang.txtIOUWarnLst + "(" + Lang.global_txtForeign + ")";
                     __IOUType = "F";
                     break;
+                case "IOUWARNLST_CH":
+                    FunctionCd = ViewModelCode.IOUWARNLST_CH;
+                    TitleName = Lang.txtIOUWarnLst + "(" + Lang.txtCashLoan + ")";
+                    this.TitleName = Lang.txtIOUWarnLst + "(" + Lang.txtCashLoan + ")";
+                    __IOUType = "CH";
+                    _spvm.UcList1VM.ItemList.Where(w => w.Key == "Y" || w.Key == "D").Foreach(f => f.IsEnabled = false);
+                    _spvm.UcList2VM.ItemList.Where(w => w.Key == "N").Foreach(f => f.IsEnabled = false);
+                    _spvm.UcList2VM.SelectedItem = _spvm.UcList2VM.ItemList.Where(e => e.Key == "Y").FirstOrDefault();
+                    break;
             }
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.SMSCommand, false);
