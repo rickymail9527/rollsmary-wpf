@@ -195,8 +195,10 @@ namespace RollsMary.Others.ViewModel {
                     TitleName = Lang.txtIOUWarnLst + "(" + Lang.txtCashLoan + ")";
                     this.TitleName = Lang.txtIOUWarnLst + "(" + Lang.txtCashLoan + ")";
                     __IOUType = "CH";
-                    _spvm.UcList1VM.ItemList.Where(w => w.Key == "Y" || w.Key == "D").Foreach(f => f.IsEnabled = false);
-                    _spvm.UcList2VM.ItemList.Where(w => w.Key == "N").Foreach(f => f.IsEnabled = false);
+                    _spvm.UcList1VM.ItemList = _spvm.UcList1VM.ItemList.Where(w => w.Key != "Y" && w.Key != "D").ToList();
+                    _spvm.UcList2VM.ItemList = _spvm.UcList2VM.ItemList.Where(w => w.Key != "N").ToList();
+                    //_spvm.UcList1VM.ItemList.Where(w => w.Key == "Y" || w.Key == "D").Foreach(f => f.IsEnabled = false);
+                    //_spvm.UcList2VM.ItemList.Where(w => w.Key == "N").Foreach(f => f.IsEnabled = false);
                     _spvm.UcList2VM.SelectedItem = _spvm.UcList2VM.ItemList.Where(e => e.Key == "Y").FirstOrDefault();
                     break;
             }

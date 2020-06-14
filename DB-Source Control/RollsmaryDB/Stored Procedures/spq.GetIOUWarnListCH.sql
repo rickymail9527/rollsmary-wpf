@@ -13,8 +13,8 @@ CREATE PROCEDURE [spq].[GetIOUWarnListCH]
 
 	@pAgentCodeIn	    AS			VARCHAR(14) = NULL,	
 	@pTranType			AS			VARCHAR(10) = NULL, -- 搜尋類型 (O = 顯示未歸還)
-	@pShowSubLevel      AS			VARCHAR(1) = NULL,  -- N = 單一 / Y = 包括下線 / D = 直接授信(包括下線) /
-	@pShowOverDue	    AS			VARCHAR(1),		 -- Y = 只顯示過期M / N= 只顯示未過期M / I = 只有利息	
+	@pShowSubLevel      AS			VARCHAR(1) = NULL,  -- N = 單一 
+	@pShowOverDue	    AS			VARCHAR(1),		 -- Y = 只顯示過期M / I = 只有利息	
 	@pDate				AS			DATETIME = NULL,
 	@pShowLevel			AS VARCHAR(2),					 -- 層 : 0 = 全部, 3 = 股東  (vwLevelSet)
 	@pShowLineGrp		AS  NVARCHAR(10),				 -- 只顯示 one line Group (A-Z)	
