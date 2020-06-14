@@ -1,5 +1,6 @@
 ﻿
 using GalaSoft.MvvmLight.Command;
+using GemBox.Spreadsheet;
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Service;
 using RollsMary.Base.Model;
@@ -15,8 +16,8 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data;
-using System.Data.OleDb;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Forms;
 using System.Windows.Input;
@@ -384,7 +385,7 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private void OnImportCommand() {
+        private async void OnImportCommand() {
             bool IsVaild = true;
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
             openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
@@ -393,45 +394,42 @@ namespace RollsMary.Agent.ViewModel {
                 string file = openFileDialog1.FileName;
                 try {
                     IsBusy = true;
-                    string strConn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + file + "; Extended Properties=\"Excel 12.0;HDR=YES;IMEX=0\"";
-                    OleDbConnection conn = new OleDbConnection(strConn);
-                    conn.Open();
-                    string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
-                    OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
-                    OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
+                    List<BlackListImportDataModel> lst = await Task.Run(() => {
+                        List<BlackListImportDataModel> impLst = new List<BlackListImportDataModel>();
+                        SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT");
+                        var __excel = ExcelFile.Load(file);
+                        ExcelWorksheet _ws = __excel.Worksheets[0];
+                        for (int i = 2; i < 99999; i++) {
+                            if (_ws.Cells["A" + i.ToString()].Value == null && _ws.Cells["C" + i.ToString()].Value == null && _ws.Cells["D" + i.ToString()].Value == null && _ws.Cells["G" + i.ToString()].Value == null) {
+                                break;
+                            }
+                            BlackListImportDataModel item = new BlackListImportDataModel();
+                            item.BlackListType = _ws.Cells["A" + i.ToString()].Value == null ? "" : (string)Share.Global.OptionLst.BlackListTypeOptionLst.Options.Where(x => x.Title == _ws.Cells["A" + i.ToString()].Value.ToString()).Select(x => x.Key).FirstOrDefault();
+                            item.BlackListCompNo = _ws.Cells["B" + i.ToString()].Value == null ? 0 : int.Parse(Share.Global.OptionLst.CompanyLst.OptionsAll.Where(x => x.Title == _ws.Cells["B" + i.ToString()].Value.ToString()).Select(x => x.Key).FirstOrDefault());
+                            item.BlackListName = _ws.Cells["C" + i.ToString()].Value == null ? "" : _ws.Cells["C" + i.ToString()].Value.ToString();
+                            item.BlackListTransliterate = _ws.Cells["D" + i.ToString()].Value == null ? "" : _ws.Cells["D" + i.ToString()].Value.ToString();
+                            if (_ws.Cells["E" + i.ToString()].Value == null) {
+                                item.BirthDate = null;
+                            } else {
+                                item.BirthDate = DateTime.Parse(_ws.Cells["E" + i.ToString()].Value.ToString());
+                            }
+                            item.IDTypeName = _ws.Cells["F" + i.ToString()].Value == null ? "" : _ws.Cells["F" + i.ToString()].Value.ToString();
+                            item.IDNo = _ws.Cells["G" + i.ToString()].Value == null ? "" : _ws.Cells["G" + i.ToString()].Value.ToString();
+                            item.ProhibitEndDate = DateTime.Parse(_ws.Cells["H" + i.ToString()].Value == null ? ConstantString.STR_VALID_DATE_PERMANENT : _ws.Cells["H" + i.ToString()].Value.ToString());
+                            item.Remark = _ws.Cells["I" + i.ToString()].Value == null ? "" : _ws.Cells["I" + i.ToString()].Value.ToString();
 
-                    List<BlackListImportDataModel> ImportLst = new List<BlackListImportDataModel>();
-                    int _ExcelRow = 1;
-                    while (myReader.Read()) {
-                        BlackListImportDataModel data = new BlackListImportDataModel();
-                        data.BlackListType = string.IsNullOrEmpty((string)myReader["黑名單來源"].ToString()) ? "" : (string)Share.Global.OptionLst.BlackListTypeOptionLst.Options.Where(x => x.Title == (string)myReader["黑名單來源"].ToString()).Select(x => x.Key).FirstOrDefault();
-                        data.BlackListCompNo = string.IsNullOrEmpty((string)myReader["場館"].ToString()) ? 0 : int.Parse(Share.Global.OptionLst.CompanyLst.OptionsAll.Where(x => x.Title == (string)myReader["場館"].ToString()).Select(x => x.Key).FirstOrDefault());
-                        data.BlackListName = (string)myReader["名單(名稱)"].ToString();
-                        data.BlackListTransliterate = (string)myReader["譯音"].ToString();
-                        if (string.IsNullOrEmpty((string)myReader["出生日期"].ToString())) {
-                            data.BirthDate = null;
-                        } else {
-                            data.BirthDate = DateTime.Parse((string)myReader["出生日期"].ToString());
+                            IsVaild = CheckBlackListImportData(item);
+                            if (!IsVaild) {
+                                break;
+                            }
+                            impLst.Add(item);
                         }
-                        data.IDTypeName = (string)myReader["證件類別"].ToString();
-                        data.IDNo = (string)myReader["編號"].ToString();
-                        data.ProhibitEndDate = DateTime.Parse(string.IsNullOrEmpty((string)myReader["禁止期限"].ToString()) ? ConstantString.STR_VALID_DATE_PERMANENT : (string)myReader["禁止期限"].ToString());
-                        data.Remark = (string)myReader["備註"].ToString();
+                        return impLst;
+                    });
 
-                        IsVaild = CheckBlackListImportData(data);
-
-                        if (!IsVaild) {
-                            break;
-                        }
-
-                        ImportLst.Add(data);
-                        _ExcelRow++;
-                    }
-
-                    conn.Close();
 
                     if (IsVaild) {
-                        Import(ImportLst);
+                        Import(lst);
                     }
 
                 } catch (Exception ex) {
@@ -445,10 +443,10 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private bool CheckBlackListImportData(BlackListImportDataModel ImportData) {
-            if ((String.IsNullOrEmpty(ImportData.BlackListName) && String.IsNullOrEmpty(ImportData.BlackListTransliterate) && String.IsNullOrEmpty(ImportData.IDNo))) {
+            if (ImportData.BlackListName == "" && ImportData.BlackListTransliterate == "" && ImportData.IDNo == "") {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoBlackListNameOrTransliterateOrIDNo);
                 return false;
-            } else if (String.IsNullOrEmpty(ImportData.BlackListType)) {
+            } else if (ImportData.BlackListType == "") {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoBlackListType);
                 return false;
             } else {

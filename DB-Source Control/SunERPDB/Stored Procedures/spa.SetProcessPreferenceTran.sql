@@ -1,7 +1,9 @@
-SET QUOTED_IDENTIFIER ON
-GO
 SET ANSI_NULLS ON
 GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
 CREATE PROCEDURE [spa].[SetProcessPreferenceTran]
 
 (
@@ -26,10 +28,9 @@ BEGIN
 		@sNow						DATETIME2 = dbo.fnUTC8Now(),
 		@sTestMode		INT = 0,	
 	    @sNonceToken VARCHAR(64),
-		@sBatchGuid VARCHAR(36)=NEWID(),
+		@sBatchGuid VARCHAR(30)= RollsMary.dbo.fnGetGuid(@pMainCompNo,'PRE'),
 		@sLoopCount INT=1; 
 		
-
 	-- DECLARE @sReturnRowID TABLE (
 	 --   	RowID		BIGINT
 	  --  )
@@ -57,7 +58,8 @@ BEGIN
 		[RecStatus] [char] (1) ,
 		[SysPage] [varchar] (50),
 		[UpdBy] [bigint] ,
-		[UpdDT] [datetime2] 
+		[UpdDT] [DATETIME2],
+		DeptCode VARCHAR(20)
     );
 
 		
@@ -77,7 +79,7 @@ BEGIN
 		[SysPage] [varchar] (50),
 		[UpdBy] [bigint] ,
 		[UpdDT] [datetime2] ,
-		
+		DeptCode VARCHAR(20),		
 		RecordState VARCHAR(1)
     );
 
@@ -125,7 +127,8 @@ BEGIN
 		    RecStatus,
 		    SysPage,
 		    UpdBy,
-		    UpdDT
+		    UpdDT,
+			DeptCode
 		)	
 		SELECT RowID,
                RefTable,
@@ -139,7 +142,8 @@ BEGIN
                RecStatus,
                SysPage,
                UpdBy,
-               UpdDT
+               UpdDT,
+			   ISNULL(DeptCode,'') DeptCode
 		FROM OPENJSON(@pJSON)
 			WITH
 			(		
@@ -155,11 +159,10 @@ BEGIN
 			[RecStatus] [char] (1)  '$.RecStatus',
 			[SysPage] [varchar] (50)'$.SysPage',
 			[UpdBy] [bigint] '$.UpdBy',
-			[UpdDT] [datetime2] '$.UpdDT'
+			[UpdDT] [datetime2] '$.UpdDT',
+			DeptCode Varchar(20) '$.DeptCode'
 			);
-		
-
-		
+				
 			WITH cteResult AS (
 			SELECT pt.RowID,
 				   pt.RefTable,
@@ -174,11 +177,12 @@ BEGIN
 				   pt.RecStatus,
 				   pt.SysPage,
 				   pt.UpdBy,
-				   pt.UpdDT,
+				   pt.UpdDT,	
+				   pt.DeptCode,
 				   'D'RecordState
 			FROM @vDataSet_SetPreferenceTran spt
 			INNER JOIN dbo.PreferenceTran pt  ON pt.RefRid=spt.RefRid AND pt.RefTable=spt.RefTable AND pt.PreferenceRID=spt.PreferenceRID  AND (pt.RecValue=spt.PreferenceName OR ISNULL(spt.IsOther,'N')='N') AND pt.RecStatus='A'
-			WHERE (spt.IsLike !=pt.IsLike or 
+			WHERE (spt.IsLike !=pt.IsLike OR 
 			spt.IsOther!=pt.IsOther OR
 			(spt.preferenceName!=pt.RecValue AND spt.IsOther='Y') OR
 		--	spt.RecValueNum!=spt.RecValueNum OR
@@ -199,10 +203,11 @@ BEGIN
 				   pt.SysPage,
 				   pt.UpdBy,
 				   pt.UpdDT,
+				   pt.DeptCode,
 				   'I'RecordState
 			FROM @vDataSet_SetPreferenceTran spt
-			INNER JOIN dbo.PreferenceTran pt   ON pt.RowID=spt.RowID
-			WHERE (spt.IsLike !=pt.IsLike or 
+			INNER JOIN dbo.PreferenceTran pt  ON pt.RefTable=spt.RefTable AND pt.RefRid=spt.RefRid AND pt.PreferenceRID=spt.PreferenceRID AND pt.PreferenceType=spt.PreferenceType  AND pt.RecStatus='A'
+			WHERE (spt.IsLike !=pt.IsLike OR 
 			spt.IsOther!=pt.IsOther OR
 			(spt.preferenceName!=pt.RecValue AND spt.IsOther='Y') OR
 		--	spt.RecValueNum!=spt.RecValueNum OR
@@ -223,11 +228,12 @@ BEGIN
 				   spt.SysPage,
 				   spt.UpdBy,
 				   spt.UpdDT,
+				   spt.DeptCode,
 				   'I'RecordState
 			FROM @vDataSet_SetPreferenceTran spt
-			left JOIN dbo.PreferenceTran pt  ON pt.RefTable=spt.RefTable AND pt.RefRid=spt.RefRid AND pt.PreferenceRID=spt.PreferenceRID AND pt.PreferenceType=spt.PreferenceType
+			LEFT JOIN dbo.PreferenceTran pt  ON pt.RefTable=spt.RefTable AND pt.RefRid=spt.RefRid AND pt.PreferenceRID=spt.PreferenceRID AND pt.PreferenceType=spt.PreferenceType AND pt.RecStatus='A'
 			INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=spt.PreferenceRID
-			WHERE 	pt.RowID IS NULL AND spt.RowID=0  AND spt.IsLike!=''
+			WHERE 	pt.RowID IS NULL  AND spt.IsLike!=''
 			)
 			INSERT INTO @sDataSet_SetPreferenceTran
 			(
@@ -245,6 +251,7 @@ BEGIN
 			    SysPage,
 			    UpdBy,
 			    UpdDT,
+				DeptCode,
 			    RecordState
 			)	
 			SELECT cteResult.RowID,
@@ -261,6 +268,7 @@ BEGIN
                    cteResult.SysPage,
                    cteResult.UpdBy,
                    cteResult.UpdDT,
+				   cteResult.DeptCode,
                    cteResult.RecordState FROM cteResult
 
 
@@ -305,9 +313,10 @@ BEGIN
 							 Remark,
 							 RecStatus,
 							 SysPage,
-							 ISNULL(UpdDT,@sNow) as UpdDT,
+							 @sNow as UpdDT,
 							 UpdBy,
-							 @sBatchGuid AS RecGuid,
+							 @sBatchGuid AS UUID,
+							 DeptCode,
 							 RecordState                		
 							  FROM @sDataSet_SetPreferenceTran 
 							  WHERE RowNum=@sLoopCount
@@ -381,7 +390,8 @@ BEGIN
 					 SysPage,
 					 ISNULL(UpdDT,@sNow) as UpdDT,
 					 UpdBy,
-					 '' AS RecGuid,
+					 '' AS UUID,
+					 DeptCode,
 					 RecordState                		
 					  FROM @sDataSet_SetPreferenceTran 
 					  WHERE RowNum=@sLoopCount
@@ -464,3 +474,5 @@ BEGIN
 
 END
 GO
+
+

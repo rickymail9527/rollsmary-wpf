@@ -6,6 +6,7 @@ CREATE PROCEDURE [spq].[GetAgentSummary_ChipTran_Dtl]
 /*
 	版面：查數易-->集團概況-->存卡popup
 	2020-06-01_15:35:23  OP#38394, OP#38832 HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷 
+	2020-06-03_15:11:35 Fix bug &特別Handle 植志楊 2020-04-30 14:03:51.5782034的ChipTran(RowID=25000002133238)
 
 	exec [spq].[GetAgentSummary_ChipTran_Dtl] '1000010180',null,'','',null,0,'','HKD',null,null,'B',null,null,'N',null,1,20, 'Y'
 */
@@ -308,8 +309,8 @@ BEGIN
 							WHERE a.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
 								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg2
-		WHERE　@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran
-			AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wLineGrp,'') = 'F') AND mclg2.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
+		WHERE　(@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran)     --	2020-06-03_15:11:35 Fix bug &特別Handle 植志楊 2020-04-30 14:03:51.5782034的ChipTran(RowID=25000002133238)
+			AND NOT (ct.RowID = 25000002133238 OR (ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wLineGrp,'') = 'F') AND mclg2.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 		),
 	cteData AS (
 		SELECT cd.RowID,

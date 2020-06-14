@@ -10,6 +10,7 @@ CREATE PROCEDURE [spq].[GetAgentRuleGroupV4]
 	@pRtnResult CHAR(1) = 'Y',
 	@pResultJson NVARCHAR(max)  = '' OUTPUT
 /*
+	2020-06-04_12:02:16 OJ組的人，進了太陽城， 即不再是外線(wLineGrp = 'O' AND wShareGrp = 'OJ'), 而O是外線， 所以要特別Handle
  	2020-02-05_11:48:56 OP#36675 會籍計算eRollTran, mAgentBalRollingDay, mAgentBalRollingMonth, Exclude Program Rolling(Rolling/本金/輸嬴數)
 	2020-01-17_12:02:06 OP#35596.P3.  他是什麼線的下線, 不需要理會 "新開戶3日" 的條件, 直接把他們的會籍更新為 "尊悅 / 尊盈" 
 	2019-12-16_10:15:31 Order by 
@@ -101,6 +102,10 @@ OP#35596.P3.  他是什麼線的下線, 不需要理會 "新開戶3日" 的條�
 	INSERT INTO #sRtnList_GetAgentRuleGroupV4(wAgentCodeIn, wRuleGroup, wHasFind)
 		SELECT wAgentCodeIn,NULL,'N' FROM #sParamInList_GetAgentRuleGroupV4
 
+	--先取得外線戶口
+		INSERT INTO  #sOtherLine_GetAgentRuleGroupV4 (wLineGrp)
+			SELECT wLineGrp FROM Rollsmary.[dbo].[fnAgentAccountTypeUpDownV4OtherLine]();
+
 
 	--所有股東
 	INSERT INTO #sAll_ShareAgentList_GetAgentRuleGroupV4(wAgentCodeIn, wAgentLevel)
@@ -109,7 +114,8 @@ OP#35596.P3.  他是什麼線的下線, 不需要理會 "新開戶3日" 的條�
 			FROM Rollsmary.dbo.mAgentBal mab WITH(NOLOCK)
 			INNER JOIN Rollsmary.dbo.mAgent ma WITH(NOLOCK)
 				ON ma.wAgentCodeIn = mab.wAgentCodeIn
-				LEFT JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) 
+				--2020-06-04_12:02:16 OJ組的人，進了太陽城， 即不再是外線(wLineGrp = 'O' AND wShareGrp = 'OJ'), 而O是外線， 所以要特別Handle
+				LEFT JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) AND ma.wShareGrp NOT IN('OJ')
 			WHERE (ISNULL(mab.wCapitalAmt, 0) + ISNULL(mab.wForeignCapitalAmt, 0)) > 0
 				AND ma.wStatus IN ('A', 'I')
 				AND sol.wLineGrp IS NULL
@@ -143,9 +149,6 @@ OP#35596.P3.  他是什麼線的下線, 不需要理會 "新開戶3日" 的條�
 
 	--N01_OTHER 外線
 	BEGIN				
-		--先取得外線戶口
-		INSERT INTO  #sOtherLine_GetAgentRuleGroupV4 (wLineGrp)
-			SELECT wLineGrp FROM Rollsmary.[dbo].[fnAgentAccountTypeUpDownV4OtherLine]();
  
 		UPDATE r
 			SET r.wHasFind = 'Y',
@@ -153,7 +156,7 @@ OP#35596.P3.  他是什麼線的下線, 不需要理會 "新開戶3日" 的條�
 				r.wRuleGroupDesc = N'#CC101A N01_OTHER 外線'			
 				FROM  #sRtnList_GetAgentRuleGroupV4 r
 				INNER JOIN Rollsmary.dbo.mAgent AS ma ON ma.wAgentCodeIn = r.wAgentCodeIn
-				INNER JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) -- 股東 & Agent也要Filter外線
+				INNER JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) AND ma.wShareGrp NOT IN('OJ') -- 股東 & Agent也要Filter外線
 				WHERE ma.wType = 'AGENT' AND  ma.wStatus IN ('A', 'I');	
 
 		--特別指定的外線
@@ -288,7 +291,7 @@ OP#35596.P3.  他是什麼線的下線, 不需要理會 "新開戶3日" 的條�
 					SELECT ma.wAgentCodeIn, --第3層代理
 					      wSysRemark = CONCAT(N'#CA101B 上層代理來自:wAgentCodeIn=',ma.wAgentCodeIn, ' Level=',ma.wAgentLevel)
 						FROM Rollsmary.dbo.mAgent ma
-						LEFT JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) 
+						LEFT JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp)  AND ma.wShareGrp NOT IN('OJ') 
 						WHERE 
 							ma.wAgentType = 'AGENT'
 							AND ma.wType = 'AGENT'
@@ -340,7 +343,7 @@ OP#35596.P3.  他是什麼線的下線, 不需要理會 "新開戶3日" 的條�
 					SELECT ma.wAgentCodeIn 
 					FROM Rollsmary.dbo.mAgent ma
 					LEFT JOIN #sAll_ShareAgentList_GetAgentRuleGroupV4 sasl ON sasl.wAgentCodeIn = ma.wAgentCodeIn
-					LEFT JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) 
+					LEFT JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) AND ma.wShareGrp NOT IN('OJ') 
 					WHERE 
 						ma.wAgentType = 'GAMBLERS'
 						AND ma.wType = 'AGENT'
@@ -415,7 +418,7 @@ OP#35596.P3.  他是什麼線的下線, 不需要理會 "新開戶3日" 的條�
 				;WITH ctetmpAgentList AS (			
 					SELECT ma.wAgentCodeIn 
 					FROM Rollsmary.dbo.mAgent ma
-					INNER JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) 		
+					INNER JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) AND ma.wShareGrp NOT IN('OJ') 		
 					WHERE 
 						 ma.wType = 'AGENT'
 						AND ma.wAgentLevel = 3
