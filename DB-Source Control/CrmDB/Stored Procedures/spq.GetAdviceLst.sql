@@ -17,6 +17,7 @@ CREATE PROCEDURE [spq].[GetAdviceLst]
 
 	/*
 		2020-06-02,OP#38331 [集團意見及需求] filter增加戶口項
+		2020-06-14_15:14:52  不填寫Agent時， 要可以查出來
 	*/
 AS
     BEGIN
@@ -57,6 +58,8 @@ AS
                             THEN CAST('2099-12-31' AS DATE)
                             ELSE CAST(DATEADD(dd, 1, @pToDate) AS DATE)
                        END;
+		--不填寫Agent時， 要可以查出來
+		SET @pAgentCodeIn = ISNULL(@pAgentCodeIn,'')
 
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
