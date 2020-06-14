@@ -274,7 +274,11 @@ namespace RollsMary.Others.ViewModel {
 
         private void InitControl() {
             _spvm.UcList1VM.SelectedItem = _spvm.UcList1VM.ItemList.Where(e => e.Key == "N").FirstOrDefault();
-            _spvm.UcList2VM.SelectedItem = _spvm.UcList2VM.ItemList.Where(e => e.Key == "N").FirstOrDefault();
+            if (ParamIn != null && ParamIn.bFunctionCd == "IOUWARNLST_CH") {
+                _spvm.UcList2VM.SelectedItem = _spvm.UcList2VM.ItemList.Where(e => e.Key == "Y").FirstOrDefault();
+            } else {
+                _spvm.UcList2VM.SelectedItem = _spvm.UcList2VM.ItemList.Where(e => e.Key == "N").FirstOrDefault();
+            }
             _spvm.UcDateVM.wDate = DateTime.UtcNow.AddHours(8).AddDays(-1).Date;
         }
 
