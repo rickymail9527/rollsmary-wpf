@@ -890,6 +890,10 @@ namespace RollsMary.Base.ViewModel {
             TransferGuid = string.Concat(DateTime.UtcNow.AddHours(8).ToString("yyyyMMddHHmmssfff"), "_", LoginInfo.wCompMainNo.ToString().PadRight(4, '0'), "_", "STC");
         }
 
+        public void GenTransferGuid(String pTransferType) {
+            TransferGuid = string.Concat(DateTime.UtcNow.AddHours(8).ToString("yyyyMMddHHmmssfff"), "_", LoginInfo.wCompMainNo.ToString().PadRight(4, '0'), "_", pTransferType);
+        }
+
         /// <summary>
         ///
         /// </summary>
@@ -1070,6 +1074,17 @@ namespace RollsMary.Base.ViewModel {
             }
 
             return CheckAgentIVRResult;
+        }
+
+        #endregion
+
+        #region BPlay
+
+        public async Task<GetBPlayTranDtl_BaseRp> GetBPlayTranDtl_Base(string pRefNo) {
+            GetBPlayTranDtl_BaseRp _rtn = new GetBPlayTranDtl_BaseRp();
+            _rtn = await _repository.GetBPlayTranDtl_BaseAsync(new GetBPlayTranDtl_BaseRt() { pBPlayTranRefNo = pRefNo});
+      
+            return _rtn;
         }
 
         #endregion

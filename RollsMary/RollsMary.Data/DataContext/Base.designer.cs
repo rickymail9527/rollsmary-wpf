@@ -1247,6 +1247,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pRefNo);
 			return ((ISingleResult<GetCapitalTran_FreezeSourceResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBPlayTranDtl_Base")]
+		public ISingleResult<GetBPlayTranDtl_BaseResult> GetBPlayTranDtl_Base([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pBPlayTranRefNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBPlayTranRefNo);
+			return ((ISingleResult<GetBPlayTranDtl_BaseResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentByAgentCodeResult
@@ -61452,6 +61459,140 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wSysRemark != value))
 				{
 					this._wSysRemark = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetBPlayTranDtl_BaseResult
+	{
+		
+		private long _RowID;
+		
+		private long _wBPlayTranRID;
+		
+		private string _wRefNo;
+		
+		private string _wCapitalType;
+		
+		private System.Nullable<char> _wCapLimit;
+		
+		private string _wRollSource;
+		
+		private char _wRateType;
+		
+		public GetBPlayTranDtl_BaseResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBPlayTranRID", DbType="BigInt NOT NULL")]
+		public long wBPlayTranRID
+		{
+			get
+			{
+				return this._wBPlayTranRID;
+			}
+			set
+			{
+				if ((this._wBPlayTranRID != value))
+				{
+					this._wBPlayTranRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(20)")]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalType", DbType="VarChar(15)")]
+		public string wCapitalType
+		{
+			get
+			{
+				return this._wCapitalType;
+			}
+			set
+			{
+				if ((this._wCapitalType != value))
+				{
+					this._wCapitalType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapLimit", DbType="Char(1)")]
+		public System.Nullable<char> wCapLimit
+		{
+			get
+			{
+				return this._wCapLimit;
+			}
+			set
+			{
+				if ((this._wCapLimit != value))
+				{
+					this._wCapLimit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollSource", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wRollSource
+		{
+			get
+			{
+				return this._wRollSource;
+			}
+			set
+			{
+				if ((this._wRollSource != value))
+				{
+					this._wRollSource = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRateType", DbType="Char(1) NOT NULL")]
+		public char wRateType
+		{
+			get
+			{
+				return this._wRateType;
+			}
+			set
+			{
+				if ((this._wRateType != value))
+				{
+					this._wRateType = value;
 				}
 			}
 		}

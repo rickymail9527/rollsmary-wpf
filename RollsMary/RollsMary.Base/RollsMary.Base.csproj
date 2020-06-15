@@ -2244,6 +2244,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetBFPointSummary_ByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetBPlayTranDtl_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetCalendarInfoByDateRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
