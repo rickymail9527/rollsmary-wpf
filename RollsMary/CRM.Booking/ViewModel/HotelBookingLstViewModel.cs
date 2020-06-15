@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -259,8 +260,8 @@ namespace CRM.Booking.ViewModel {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _serviceCounterLst = this.LoadServiceCounter(),
-                        () => _regionLst = Helper.Utils.GetLookupList("REGION", true, true),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("HOTEL_BOOKING_STATUS"));
+                        () => _regionLst = LookupLst.Get("REGION", true, "", true),
+                        () => _bookingStatusLst = LookupLst.Get("HOTEL_BOOKING_STATUS"));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;

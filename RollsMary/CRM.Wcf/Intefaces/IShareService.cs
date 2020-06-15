@@ -11,29 +11,29 @@ namespace CRM.Wcf.Interfaces {
         #region Route
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoute")]
-        GetRoute_ShareRp GetRoute(GetRoute_ShareRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRouteLst")]
+        GetRouteLstRp GetRouteLst(GetRouteLstRt pRt);
         #endregion
 
         #region TicketCollectionPoint
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTicketCollectionPoint")]
-        GetTicketCollectionPoint_ShareRp GetTicketCollectionPoint(GetTicketCollectionPoint_ShareRt pRt);
+        GetTicketCollectionPointRp GetTicketCollectionPoint(GetTicketCollectionPointRt pRt);
         #endregion
 
         #region Voucher
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetVoucher")]
-        GetVoucher_ShareRp GetVoucher(GetVoucher_ShareRt pRt);
+        GetVoucherRp GetVoucher(GetVoucherRt pRt);
         #endregion
 
         #region User
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMUsr_ById")]
-        GetMUsr_ById_ShareRp GetMUsr_ById(GetMUsr_ById_ShareRt rt);
+        GetMUsr_ByIdRp GetMUsr_ById(GetMUsr_ByIdRt rt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -43,63 +43,63 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetUsers_ByDept")]
-        GetUsers_ByDept_ShareRp GetUsers_ByDept(GetUsers_ByDept_ShareRt pRt);
+        GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetDeptFollowUser")]
-        GetDeptFollowUser_ShareRp GetDeptFollowUser(GetDeptFollowUser_ShareRt pRt);
+        GetDeptFollowUserRp GetDeptFollowUser(GetDeptFollowUserRt pRt);
         #endregion
 
         #region Get Agent/Auth List
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthList_AgentCode")]
-        GetAgentAuthList_AgentCode_ShareRp GetAgentAuthList_AgentCode(GetAgentAuthList_AgentCode_ShareRt pRt);
+        GetAgentAuthList_AgentCodeRp GetAgentAuthList_AgentCode(GetAgentAuthList_AgentCodeRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthListDtl_ByAgentCodeIn")]
-        GetAgentAuthListDtl_ByAgentCodeIn_ShareRp GetAgentAuthListDtl_ByAgentCodeIn(GetAgentAuthListDtl_ByAgentCodeIn_ShareRt pRt);
+        GetAgentAuthListDtl_ByAgentCodeInRp GetAgentAuthListDtl_ByAgentCodeIn(GetAgentAuthListDtl_ByAgentCodeInRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthList_ByCName")]
-        GetAgentAuthList_ByCName_ShareRp GetAgentAuthList_ByCName(GetAgentAuthList_ByCName_ShareRt pRt);
+        GetAgentAuthList_ByCNameRp GetAgentAuthList_ByCName(GetAgentAuthList_ByCNameRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthList_ByAgentCodeInForPassenger")]
-        GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt rt);
+        GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt rt);
         #endregion
 
         #region Hotel
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotel")]
-        GetHotel_ShareRp GetHotel(GetHotel_ShareRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelLst")]
+        GetHotelLstRp GetHotelLst(GetHotelLstRt pRt);
         #endregion
 
         #region Task Sheet
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTaskSheet")]
-        SetTaskSheet_ShareRp SetTaskSheet(SetTaskSheet_ShareRt pRt, ActionType type);
+        SetTaskSheetRp SetTaskSheet(SetTaskSheetRt pRt, ActionType type);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTaskSheet")]
-        GetTaskSheet_ShareRp GetTaskSheet(GetTaskSheet_ShareRt rt);
+        GetTaskSheetRp GetTaskSheet(GetTaskSheetRt rt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTaskSheetLst_Base")]
-        GetTaskSheetLst_Base_ShareRp GetTaskSheetLst_Base(GetTaskSheetLst_Base_ShareRt pRt);
+        GetTaskSheetLst_BaseRp GetTaskSheetLst_Base(GetTaskSheetLst_BaseRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTaskSheetUsr")]
-        GetTaskSheetUsr_ShareRp SetTaskSheetUsr(SetTaskSheetUsr_ShareRt pRt, ActionType type);
+        GetTaskSheetUsrRp SetTaskSheetUsr(SetTaskSheetUsrRt pRt, ActionType type);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -109,21 +109,21 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTaskSheetTypeLst")]
-        GetTaskSheetTypeLst_ShareRp GetTaskSheetTypeLst(GetTaskSheetTypeLst_ShareRt pRt);
+        GetTaskSheetTypeLstRp GetTaskSheetTypeLst(GetTaskSheetTypeLstRt pRt);
         #endregion
 
         #region Travel Package
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTravelPackageList")]
-        GetTravelPackageList_ShareRp GetTravelPackageList(GetTravelPackageList_ShareRt pRt);
+        GetTravelPackageListRp GetTravelPackageList(GetTravelPackageListRt pRt);
         #endregion
 
         #region SMS 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetSMSHistory")]
-        GetSMSHistory_ShareRp GetSMSHistory(GetSMSHistory_ShareRt pRt);
+        GetSMSHistoryRp GetSMSHistory(GetSMSHistoryRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -138,7 +138,7 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetSMSTemplateByPrefix")]
-        GetSMSTemplateByPrefix_ShareRp GetSMSTemplateByPrefix(GetSMSTemplateByPrefix_ShareRt pRt);
+        GetSMSTemplateByPrefixRp GetSMSTemplateByPrefix(GetSMSTemplateByPrefixRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -187,12 +187,12 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetDocument")]
-        SetDocument_ShareRp SetDocument(SetDocument_ShareRt pRt);
+        SetDocumentRp SetDocument(SetDocumentRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByRefTable")]
-        GetDocumentByRefTable_ShareRp GetDocumentByRefTable(GetDocumentByRefTable_ShareRt pRt);
+        GetDocumentByRefTableRp GetDocumentByRefTable(GetDocumentByRefTableRt pRt);
         #endregion
 
         #region Unqualified
@@ -268,27 +268,27 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBooking")]
-        GetBooking_ShareRp GetBooking(GetBooking_ShareRt pRt);
+        GetBookingRp GetBooking(GetBookingRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingRefNoForShare")]
-        GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingRefNo")]
+        GetRoomBookingRefNoRp GetRoomBookingRefNo(GetRoomBookingRefNoRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRequestNoForShare")]
-        GetHotelRequestNoForShareRp GetHotelRequestNoForShare(GetHotelRequestNoForShareRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRequestNo")]
+        GetHotelRequestNoRp GetHotelRequestNo(GetHotelRequestNoRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPurchaseLotNoForShare")]
-        GetPurchaseLotNoForShareRp GetPurchaseLotNoForShare(GetPurchaseLotNoForShareRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPurchaseLotNo")]
+        GetPurchaseLotNoRp GetPurchaseLotNo(GetPurchaseLotNoRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetStockSalesRefNoForShare")]
-        GetStockSalesRefNoForShareRp GetStockSalesRefNoForShare(GetStockSalesRefNoForShareRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetStockSalesRefNo")]
+        GetStockSalesRefNoRp GetStockSalesRefNo(GetStockSalesRefNoRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -300,33 +300,33 @@ namespace CRM.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAirportLst")]
-        GetAirportLstForShareRp GetAirportLst(GetAirportLstForShareRt pRt);
+        GetAirportLstRp GetAirportLst(GetAirportLstRt pRt);
         #endregion
 
         #region TravelAgency
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetTravelAgencyList")]
-        GetTravelAgencyList_ShareRp GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTravelAgencyLst")]
+        GetTravelAgencyLstRp GetTravelAgencyLst(GetTravelAgencyLstRt pRt);
         #endregion
 
         #region Complaint
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetComplaintForShare")]
-        GetComplaintForShareRp GetComplaintForShare(GetComplaintForShareRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetComplaint")]
+        GetComplaintRp GetComplaint(GetComplaintRt pRt);
         #endregion
 
         #region ServiceCounter
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounterLst")]
-        GetServiceCounter_ShareRp GetServiceCounterLst();
+        GetServiceCounterRp GetServiceCounterLst();
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounterDeptTel")]
-        GetServiceCounterDeptTel_ShareRp GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt);
+        GetServiceCounterDeptTelRp GetServiceCounterDeptTel(GetServiceCounterDeptTelRt pRt);
         #endregion
 
         #region 戶口跟進人

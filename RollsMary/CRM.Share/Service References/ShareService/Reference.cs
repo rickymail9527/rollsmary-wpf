@@ -15,14 +15,90 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRouteLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetRouteLstRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pVehicleField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLangCd {
+            get {
+                return this.pLangCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLangCdField, value) != true)) {
+                    this.pLangCdField = value;
+                    this.RaisePropertyChanged("pLangCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pVehicle {
+            get {
+                return this.pVehicleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pVehicleField, value) != true)) {
+                    this.pVehicleField = value;
+                    this.RaisePropertyChanged("pVehicle");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseListRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetVoucher_ShareRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDocumentByRefTable_ShareRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetVoucherRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetLst_BaseRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetTypeLstRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDocumentByRefTableRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetUnqualifiedLstRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoute_ShareRt))]
     public partial class BaseListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -114,9 +190,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetVoucher_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetVoucherRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetVoucher_ShareRt : CRM.Share.ShareService.BaseListRt {
+    public partial class GetVoucherRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pCorpordateRIDField;
@@ -233,9 +309,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetLst_Base_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetLst_BaseRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetTaskSheetLst_Base_ShareRt : CRM.Share.ShareService.BaseListRt {
+    public partial class GetTaskSheetLst_BaseRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRelateAgentCodeInField;
@@ -304,9 +380,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetTypeLst_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetTypeLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetTaskSheetTypeLst_ShareRt : CRM.Share.ShareService.BaseListRt {
+    public partial class GetTaskSheetTypeLstRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pDepartmentCodeField;
@@ -375,9 +451,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetDocumentByRefTable_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDocumentByRefTableRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetDocumentByRefTable_ShareRt : CRM.Share.ShareService.BaseListRt {
+    public partial class GetDocumentByRefTableRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pRefRIDField;
@@ -549,96 +625,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoute_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTicketCollectionPointRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetRoute_ShareRt : CRM.Share.ShareService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pLangCdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRouteFromField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRouteToField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pVehicleField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pLangCd {
-            get {
-                return this.pLangCdField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pLangCdField, value) != true)) {
-                    this.pLangCdField = value;
-                    this.RaisePropertyChanged("pLangCd");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRouteFrom {
-            get {
-                return this.pRouteFromField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pRouteFromField, value) != true)) {
-                    this.pRouteFromField = value;
-                    this.RaisePropertyChanged("pRouteFrom");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRouteTo {
-            get {
-                return this.pRouteToField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pRouteToField, value) != true)) {
-                    this.pRouteToField = value;
-                    this.RaisePropertyChanged("pRouteTo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pStatus {
-            get {
-                return this.pStatusField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
-                    this.pStatusField = value;
-                    this.RaisePropertyChanged("pStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pVehicle {
-            get {
-                return this.pVehicleField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pVehicleField, value) != true)) {
-                    this.pVehicleField = value;
-                    this.RaisePropertyChanged("pVehicle");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTicketCollectionPoint_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
-    [System.SerializableAttribute()]
-    public partial class GetTicketCollectionPoint_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetTicketCollectionPointRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -665,9 +654,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetMUsr_ById_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMUsr_ByIdRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetMUsr_ById_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetMUsr_ByIdRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -787,9 +776,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsers_ByDept_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsers_ByDeptRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetUsers_ByDept_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetUsers_ByDeptRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -864,9 +853,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptFollowUser_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptFollowUserRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetDeptFollowUser_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetDeptFollowUserRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -909,9 +898,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_AgentCode_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_AgentCodeRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetAgentAuthList_AgentCode_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetAgentAuthList_AgentCodeRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -970,9 +959,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthListDtl_ByAgentCodeIn_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthListDtl_ByAgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetAgentAuthListDtl_ByAgentCodeIn_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetAgentAuthListDtl_ByAgentCodeInRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -1031,9 +1020,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_ByCName_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_ByCNameRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetAgentAuthList_ByCName_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetAgentAuthList_ByCNameRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -1108,9 +1097,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_ByAgentCodeInForPassengerRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetAgentAuthList_ByAgentCodeInForPassengerRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -1201,9 +1190,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetHotel_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetHotelLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetHotel_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetHotelLstRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -1262,9 +1251,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetTaskSheet_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetTaskSheetRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class SetTaskSheet_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class SetTaskSheetRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -1704,9 +1693,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheet_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetTaskSheet_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetTaskSheetRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -1749,9 +1738,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetTaskSheetUsr_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetTaskSheetUsrRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class SetTaskSheetUsr_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class SetTaskSheetUsrRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -2092,9 +2081,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTravelPackageList_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTravelPackageListRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetTravelPackageList_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetTravelPackageListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -2137,9 +2126,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSHistory_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSHistoryRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetSMSHistory_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetSMSHistoryRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -2320,9 +2309,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSTemplateByPrefix_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSTemplateByPrefixRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetSMSTemplateByPrefix_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetSMSTemplateByPrefixRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -2837,9 +2826,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetDocument_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetDocumentRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class SetDocument_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class SetDocumentRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -4783,9 +4772,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetBooking_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBookingRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetBooking_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetBookingRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -4828,9 +4817,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingRefNoForShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingRefNoRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetRoomBookingRefNoForShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetRoomBookingRefNoRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -4889,9 +4878,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetHotelRequestNoForShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetHotelRequestNoRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetHotelRequestNoForShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetHotelRequestNoRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -4950,9 +4939,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPurchaseLotNoForShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPurchaseLotNoRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetPurchaseLotNoForShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetPurchaseLotNoRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -4995,9 +4984,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesRefNoForShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesRefNoRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetStockSalesRefNoForShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetStockSalesRefNoRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -5133,9 +5122,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAirportLstForShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAirportLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetAirportLstForShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetAirportLstRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -5162,12 +5151,15 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTravelAgencyList_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTravelAgencyLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetTravelAgencyList_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetTravelAgencyLstRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLangCdField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -5176,6 +5168,19 @@ namespace CRM.Share.ShareService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLangCd {
+            get {
+                return this.pLangCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLangCdField, value) != true)) {
+                    this.pLangCdField = value;
+                    this.RaisePropertyChanged("pLangCd");
+                }
             }
         }
         
@@ -5191,9 +5196,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetComplaintForShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetComplaintRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetComplaintForShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetComplaintRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -5236,9 +5241,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetServiceCounterDeptTel_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetServiceCounterDeptTelRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetServiceCounterDeptTel_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetServiceCounterDeptTelRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -5360,28 +5365,28 @@ namespace CRM.Share.ShareService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTicketCollectionPoint_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetVoucher_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetMUsr_ById_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTicketCollectionPointRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetVoucherRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetMUsr_ByIdRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetUserByRowIdRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetUsers_ByDept_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDeptFollowUser_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentAuthList_AgentCode_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentAuthList_ByCName_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetHotel_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetTaskSheet_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheet_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetUsr_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetUsers_ByDeptRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDeptFollowUserRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentAuthList_AgentCodeRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeInRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentAuthList_ByCNameRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassengerRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetHotelLstRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetTaskSheetRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetLst_BaseRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetUsrRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetUsrLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTravelPackageList_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSHistory_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetTypeLstRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTravelPackageListRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSHistoryRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSAdditionalExpensesBookingRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSLangByAgentCodeInRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSTemplateByPrefixRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentSMSPreferenceRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSSendToSunPeopleRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSSendToSunPeopleForInventoryRp))]
@@ -5389,8 +5394,8 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.CRM_GetUsrSMSGroupBySMSTypeRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentAuthTelByCodeInRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetEventCodeLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetDocument_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDocumentByRefTable_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetDocumentRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDocumentByRefTableRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetUnqualifiedRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetUnqualifiedRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetUnqualifiedLstRp))]
@@ -5404,19 +5409,19 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCustomQueryFilter_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCustomQueryFilterLst_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCustomQueryLstByTargetGroup_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingRefNoForShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetHotelRequestNoForShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetPurchaseLotNoForShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetStockSalesRefNoForShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingRefNoRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetHotelRequestNoRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetPurchaseLotNoRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetStockSalesRefNoRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBookingRelatedExpTranLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAirportLstForShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTravelAgencyList_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetComplaintForShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetServiceCounter_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetServiceCounterDeptTel_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAirportLstRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTravelAgencyLstRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetComplaintRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetServiceCounterRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetServiceCounterDeptTelRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentFollowLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBooking_ShareRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoute_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBookingRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRouteLstRp))]
     public partial class BaseRp : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -5492,9 +5497,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTicketCollectionPoint_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTicketCollectionPointRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetTicketCollectionPoint_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetTicketCollectionPointRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetTicketCollectionPoint_ShareResult[] wLstField;
@@ -5515,9 +5520,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetVoucher_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetVoucherRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetVoucher_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetVoucherRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetVoucherResult[] wLstField;
@@ -5538,9 +5543,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetMUsr_ById_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMUsr_ByIdRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetMUsr_ById_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetMUsr_ByIdRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetMUsr_ById_ShareResult[] wLstField;
@@ -5584,9 +5589,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsers_ByDept_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsers_ByDeptRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetUsers_ByDept_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetUsers_ByDeptRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetUsers_ByDeptResult[] wLstField;
@@ -5607,9 +5612,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptFollowUser_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptFollowUserRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetDeptFollowUser_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetDeptFollowUserRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetDeptFollowUserResult[] wLstField;
@@ -5630,9 +5635,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_AgentCode_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_AgentCodeRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetAgentAuthList_AgentCode_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetAgentAuthList_AgentCodeRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInResult[] wLstField;
@@ -5653,9 +5658,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthListDtl_ByAgentCodeIn_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthListDtl_ByAgentCodeInRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetAgentAuthListDtl_ByAgentCodeIn_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetAgentAuthListDtl_ByAgentCodeInRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeInResult[] wLstField;
@@ -5676,9 +5681,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_ByCName_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_ByCNameRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetAgentAuthList_ByCName_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetAgentAuthList_ByCNameRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetAgentAuthList_ByCNameResult[] wLstField;
@@ -5699,9 +5704,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthList_ByAgentCodeInForPassengerRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetAgentAuthList_ByAgentCodeInForPassengerRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassenger_ShareResult[] wLstField;
@@ -5722,15 +5727,15 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetHotel_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetHotelLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetHotel_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetHotelLstRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Share.ShareService.GetHotel_ShareResult[] wLstField;
+        private CRM.Share.ShareService.GetHotelLst_ShareResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Share.ShareService.GetHotel_ShareResult[] wLst {
+        public CRM.Share.ShareService.GetHotelLst_ShareResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -5745,9 +5750,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetTaskSheet_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetTaskSheetRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class SetTaskSheet_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class SetTaskSheetRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.SetTaskSheetResult[] wLstField;
@@ -5768,9 +5773,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheet_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetTaskSheet_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetTaskSheetRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetTaskSheetResult wLstField;
@@ -5791,9 +5796,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetLst_Base_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetLst_BaseRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetTaskSheetLst_Base_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetTaskSheetLst_BaseRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetTaskSheetLst_BaseResult[] wLstField;
@@ -5814,9 +5819,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetUsr_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetUsrRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetTaskSheetUsr_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetTaskSheetUsrRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.SetTaskSheetUsrResult[] wLstField;
@@ -5860,9 +5865,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetTypeLst_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetTypeLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetTaskSheetTypeLst_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetTaskSheetTypeLstRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetTaskSheetTypeLst_ShareResult[] wLstField;
@@ -5883,9 +5888,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTravelPackageList_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTravelPackageListRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetTravelPackageList_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetTravelPackageListRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetTravelPackageListResult[] wLstField;
@@ -5906,9 +5911,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSHistory_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSHistoryRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetSMSHistory_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetSMSHistoryRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetSMSHistoryResult[] wLstField;
@@ -5975,9 +5980,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSTemplateByPrefix_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSTemplateByPrefixRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetSMSTemplateByPrefix_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetSMSTemplateByPrefixRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetSMSTemplateByPrefixResult[] wLstField;
@@ -6159,9 +6164,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetDocument_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetDocumentRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class SetDocument_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class SetDocumentRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.SetDocumentResult[] wLstField;
@@ -6182,9 +6187,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetDocumentByRefTable_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDocumentByRefTableRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetDocumentByRefTable_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetDocumentByRefTableRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetDocumentByRefTable_ShareResult[] wLstField;
@@ -6504,9 +6509,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingRefNoForShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingRefNoRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetRoomBookingRefNoForShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetRoomBookingRefNoRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetRoomBookingRefNoForShareResult[] wLstField;
@@ -6527,9 +6532,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetHotelRequestNoForShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetHotelRequestNoRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetHotelRequestNoForShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetHotelRequestNoRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetHotelRequestNoForShareResult[] wLstField;
@@ -6550,9 +6555,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetPurchaseLotNoForShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetPurchaseLotNoRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetPurchaseLotNoForShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetPurchaseLotNoRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetPurchaseLotNoForShareResult[] wLstField;
@@ -6573,9 +6578,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesRefNoForShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesRefNoRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetStockSalesRefNoForShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetStockSalesRefNoRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetStockSalesRefNoForShareResult[] wLstField;
@@ -6619,9 +6624,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAirportLstForShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAirportLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetAirportLstForShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetAirportLstRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetAirportLstForShareResult[] wLstField;
@@ -6642,15 +6647,15 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTravelAgencyList_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTravelAgencyLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetTravelAgencyList_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetTravelAgencyLstRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Share.ShareService.GetTravelAgencyList_ShareResult[] wLstField;
+        private CRM.Share.ShareService.GetTravelAgencyLst_ShareResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Share.ShareService.GetTravelAgencyList_ShareResult[] wLst {
+        public CRM.Share.ShareService.GetTravelAgencyLst_ShareResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -6665,9 +6670,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetComplaintForShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetComplaintRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetComplaintForShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetComplaintRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetComplaintForShareResult[] wLstField;
@@ -6688,9 +6693,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetServiceCounter_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetServiceCounterRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetServiceCounter_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetServiceCounterRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetServiceCounterResult[] wLstField;
@@ -6711,9 +6716,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetServiceCounterDeptTel_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetServiceCounterDeptTelRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetServiceCounterDeptTel_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetServiceCounterDeptTelRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetServiceCounterDeptTelResult[] wLstField;
@@ -6757,9 +6762,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetBooking_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBookingRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetBooking_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetBookingRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private CRM.Share.ShareService.GetBooking_ShareResult[] wLstField;
@@ -6780,15 +6785,15 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoute_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRouteLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetRoute_ShareRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetRouteLstRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Share.ShareService.GetRoute_ShareResult[] wLstField;
+        private CRM.Share.ShareService.GetRouteLst_ShareResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Share.ShareService.GetRoute_ShareResult[] wLst {
+        public CRM.Share.ShareService.GetRouteLst_ShareResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -6803,9 +6808,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoute_ShareResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRouteLst_ShareResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
     [System.SerializableAttribute()]
-    public partial class GetRoute_ShareResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetRouteLst_ShareResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -6814,19 +6819,7 @@ namespace CRM.Share.ShareService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCreatedByCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wCrtByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCrtDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsTwoWayField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRouteFromField;
@@ -6848,15 +6841,6 @@ namespace CRM.Share.ShareService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wUpdByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wUpdByCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wUpdDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wVehicleField;
@@ -6885,45 +6869,6 @@ namespace CRM.Share.ShareService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCreatedByCName {
-            get {
-                return this.wCreatedByCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCreatedByCNameField, value) != true)) {
-                    this.wCreatedByCNameField = value;
-                    this.RaisePropertyChanged("wCreatedByCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wCrtBy {
-            get {
-                return this.wCrtByField;
-            }
-            set {
-                if ((this.wCrtByField.Equals(value) != true)) {
-                    this.wCrtByField = value;
-                    this.RaisePropertyChanged("wCrtBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCrtDt {
-            get {
-                return this.wCrtDtField;
-            }
-            set {
-                if ((this.wCrtDtField.Equals(value) != true)) {
-                    this.wCrtDtField = value;
-                    this.RaisePropertyChanged("wCrtDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsTwoWay {
             get {
                 return this.wIsTwoWayField;
@@ -6932,19 +6877,6 @@ namespace CRM.Share.ShareService {
                 if ((this.wIsTwoWayField.Equals(value) != true)) {
                     this.wIsTwoWayField = value;
                     this.RaisePropertyChanged("wIsTwoWay");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wRecordCount {
-            get {
-                return this.wRecordCountField;
-            }
-            set {
-                if ((this.wRecordCountField.Equals(value) != true)) {
-                    this.wRecordCountField = value;
-                    this.RaisePropertyChanged("wRecordCount");
                 }
             }
         }
@@ -7036,45 +6968,6 @@ namespace CRM.Share.ShareService {
                 if ((this.wStatusField.Equals(value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wUpdBy {
-            get {
-                return this.wUpdByField;
-            }
-            set {
-                if ((this.wUpdByField.Equals(value) != true)) {
-                    this.wUpdByField = value;
-                    this.RaisePropertyChanged("wUpdBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wUpdByCName {
-            get {
-                return this.wUpdByCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wUpdByCNameField, value) != true)) {
-                    this.wUpdByCNameField = value;
-                    this.RaisePropertyChanged("wUpdByCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wUpdDt {
-            get {
-                return this.wUpdDtField;
-            }
-            set {
-                if ((this.wUpdDtField.Equals(value) != true)) {
-                    this.wUpdDtField = value;
-                    this.RaisePropertyChanged("wUpdDt");
                 }
             }
         }
@@ -8581,9 +8474,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetHotel_ShareResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetHotelLst_ShareResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
     [System.SerializableAttribute()]
-    public partial class GetHotel_ShareResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetHotelLst_ShareResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -14956,9 +14849,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTravelAgencyList_ShareResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTravelAgencyLst_ShareResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
     [System.SerializableAttribute()]
-    public partial class GetTravelAgencyList_ShareResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetTravelAgencyLst_ShareResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -17020,29 +16913,29 @@ namespace CRM.Share.ShareService {
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="ShareService.IShareService")]
     public interface IShareService {
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoute", ReplyAction="http://tempuri.org/IShareService/GetRouteResponse")]
-        CRM.Share.ShareService.GetRoute_ShareRp GetRoute(CRM.Share.ShareService.GetRoute_ShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRouteLst", ReplyAction="http://tempuri.org/IShareService/GetRouteLstResponse")]
+        CRM.Share.ShareService.GetRouteLstRp GetRouteLst(CRM.Share.ShareService.GetRouteLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoute", ReplyAction="http://tempuri.org/IShareService/GetRouteResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoute_ShareRp> GetRouteAsync(CRM.Share.ShareService.GetRoute_ShareRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTicketCollectionPoint", ReplyAction="http://tempuri.org/IShareService/GetTicketCollectionPointResponse")]
-        CRM.Share.ShareService.GetTicketCollectionPoint_ShareRp GetTicketCollectionPoint(CRM.Share.ShareService.GetTicketCollectionPoint_ShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRouteLst", ReplyAction="http://tempuri.org/IShareService/GetRouteLstResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetRouteLstRp> GetRouteLstAsync(CRM.Share.ShareService.GetRouteLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTicketCollectionPoint", ReplyAction="http://tempuri.org/IShareService/GetTicketCollectionPointResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTicketCollectionPoint_ShareRp> GetTicketCollectionPointAsync(CRM.Share.ShareService.GetTicketCollectionPoint_ShareRt pRt);
+        CRM.Share.ShareService.GetTicketCollectionPointRp GetTicketCollectionPoint(CRM.Share.ShareService.GetTicketCollectionPointRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTicketCollectionPoint", ReplyAction="http://tempuri.org/IShareService/GetTicketCollectionPointResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTicketCollectionPointRp> GetTicketCollectionPointAsync(CRM.Share.ShareService.GetTicketCollectionPointRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetVoucher", ReplyAction="http://tempuri.org/IShareService/GetVoucherResponse")]
-        CRM.Share.ShareService.GetVoucher_ShareRp GetVoucher(CRM.Share.ShareService.GetVoucher_ShareRt pRt);
+        CRM.Share.ShareService.GetVoucherRp GetVoucher(CRM.Share.ShareService.GetVoucherRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetVoucher", ReplyAction="http://tempuri.org/IShareService/GetVoucherResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetVoucher_ShareRp> GetVoucherAsync(CRM.Share.ShareService.GetVoucher_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetVoucherRp> GetVoucherAsync(CRM.Share.ShareService.GetVoucherRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetMUsr_ById", ReplyAction="http://tempuri.org/IShareService/GetMUsr_ByIdResponse")]
-        CRM.Share.ShareService.GetMUsr_ById_ShareRp GetMUsr_ById(CRM.Share.ShareService.GetMUsr_ById_ShareRt rt);
+        CRM.Share.ShareService.GetMUsr_ByIdRp GetMUsr_ById(CRM.Share.ShareService.GetMUsr_ByIdRt rt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetMUsr_ById", ReplyAction="http://tempuri.org/IShareService/GetMUsr_ByIdResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetMUsr_ById_ShareRp> GetMUsr_ByIdAsync(CRM.Share.ShareService.GetMUsr_ById_ShareRt rt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetMUsr_ByIdRp> GetMUsr_ByIdAsync(CRM.Share.ShareService.GetMUsr_ByIdRt rt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetUserByRowId", ReplyAction="http://tempuri.org/IShareService/GetUserByRowIdResponse")]
         CRM.Share.ShareService.GetUserByRowIdRp GetUserByRowId(CRM.Share.ShareService.GetUserByRowIdRt pRt);
@@ -17051,72 +16944,72 @@ namespace CRM.Share.ShareService {
         System.Threading.Tasks.Task<CRM.Share.ShareService.GetUserByRowIdRp> GetUserByRowIdAsync(CRM.Share.ShareService.GetUserByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetUsers_ByDept", ReplyAction="http://tempuri.org/IShareService/GetUsers_ByDeptResponse")]
-        CRM.Share.ShareService.GetUsers_ByDept_ShareRp GetUsers_ByDept(CRM.Share.ShareService.GetUsers_ByDept_ShareRt pRt);
+        CRM.Share.ShareService.GetUsers_ByDeptRp GetUsers_ByDept(CRM.Share.ShareService.GetUsers_ByDeptRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetUsers_ByDept", ReplyAction="http://tempuri.org/IShareService/GetUsers_ByDeptResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetUsers_ByDept_ShareRp> GetUsers_ByDeptAsync(CRM.Share.ShareService.GetUsers_ByDept_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetUsers_ByDeptRp> GetUsers_ByDeptAsync(CRM.Share.ShareService.GetUsers_ByDeptRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetDeptFollowUser", ReplyAction="http://tempuri.org/IShareService/GetDeptFollowUserResponse")]
-        CRM.Share.ShareService.GetDeptFollowUser_ShareRp GetDeptFollowUser(CRM.Share.ShareService.GetDeptFollowUser_ShareRt pRt);
+        CRM.Share.ShareService.GetDeptFollowUserRp GetDeptFollowUser(CRM.Share.ShareService.GetDeptFollowUserRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetDeptFollowUser", ReplyAction="http://tempuri.org/IShareService/GetDeptFollowUserResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetDeptFollowUser_ShareRp> GetDeptFollowUserAsync(CRM.Share.ShareService.GetDeptFollowUser_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetDeptFollowUserRp> GetDeptFollowUserAsync(CRM.Share.ShareService.GetDeptFollowUserRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentAuthList_AgentCode", ReplyAction="http://tempuri.org/IShareService/GetAgentAuthList_AgentCodeResponse")]
-        CRM.Share.ShareService.GetAgentAuthList_AgentCode_ShareRp GetAgentAuthList_AgentCode(CRM.Share.ShareService.GetAgentAuthList_AgentCode_ShareRt pRt);
+        CRM.Share.ShareService.GetAgentAuthList_AgentCodeRp GetAgentAuthList_AgentCode(CRM.Share.ShareService.GetAgentAuthList_AgentCodeRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentAuthList_AgentCode", ReplyAction="http://tempuri.org/IShareService/GetAgentAuthList_AgentCodeResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthList_AgentCode_ShareRp> GetAgentAuthList_AgentCodeAsync(CRM.Share.ShareService.GetAgentAuthList_AgentCode_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthList_AgentCodeRp> GetAgentAuthList_AgentCodeAsync(CRM.Share.ShareService.GetAgentAuthList_AgentCodeRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentAuthListDtl_ByAgentCodeIn", ReplyAction="http://tempuri.org/IShareService/GetAgentAuthListDtl_ByAgentCodeInResponse")]
-        CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRp GetAgentAuthListDtl_ByAgentCodeIn(CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRt pRt);
+        CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeInRp GetAgentAuthListDtl_ByAgentCodeIn(CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeInRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentAuthListDtl_ByAgentCodeIn", ReplyAction="http://tempuri.org/IShareService/GetAgentAuthListDtl_ByAgentCodeInResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRp> GetAgentAuthListDtl_ByAgentCodeInAsync(CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeInRp> GetAgentAuthListDtl_ByAgentCodeInAsync(CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeInRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentAuthList_ByCName", ReplyAction="http://tempuri.org/IShareService/GetAgentAuthList_ByCNameResponse")]
-        CRM.Share.ShareService.GetAgentAuthList_ByCName_ShareRp GetAgentAuthList_ByCName(CRM.Share.ShareService.GetAgentAuthList_ByCName_ShareRt pRt);
+        CRM.Share.ShareService.GetAgentAuthList_ByCNameRp GetAgentAuthList_ByCName(CRM.Share.ShareService.GetAgentAuthList_ByCNameRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentAuthList_ByCName", ReplyAction="http://tempuri.org/IShareService/GetAgentAuthList_ByCNameResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthList_ByCName_ShareRp> GetAgentAuthList_ByCNameAsync(CRM.Share.ShareService.GetAgentAuthList_ByCName_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthList_ByCNameRp> GetAgentAuthList_ByCNameAsync(CRM.Share.ShareService.GetAgentAuthList_ByCNameRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentAuthList_ByAgentCodeInForPassenger", ReplyAction="http://tempuri.org/IShareService/GetAgentAuthList_ByAgentCodeInForPassengerRespon" +
             "se")]
-        CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp GetAgentAuthList_ByAgentCodeInForPassenger(CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt rt);
+        CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassengerRt rt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentAuthList_ByAgentCodeInForPassenger", ReplyAction="http://tempuri.org/IShareService/GetAgentAuthList_ByAgentCodeInForPassengerRespon" +
             "se")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp> GetAgentAuthList_ByAgentCodeInForPassengerAsync(CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt rt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassengerRp> GetAgentAuthList_ByAgentCodeInForPassengerAsync(CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassengerRt rt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetHotel", ReplyAction="http://tempuri.org/IShareService/GetHotelResponse")]
-        CRM.Share.ShareService.GetHotel_ShareRp GetHotel(CRM.Share.ShareService.GetHotel_ShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetHotelLst", ReplyAction="http://tempuri.org/IShareService/GetHotelLstResponse")]
+        CRM.Share.ShareService.GetHotelLstRp GetHotelLst(CRM.Share.ShareService.GetHotelLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetHotel", ReplyAction="http://tempuri.org/IShareService/GetHotelResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetHotel_ShareRp> GetHotelAsync(CRM.Share.ShareService.GetHotel_ShareRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/SetTaskSheet", ReplyAction="http://tempuri.org/IShareService/SetTaskSheetResponse")]
-        CRM.Share.ShareService.SetTaskSheet_ShareRp SetTaskSheet(CRM.Share.ShareService.SetTaskSheet_ShareRt pRt, RollsMary.Share.Global.Constants.ActionType type);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetHotelLst", ReplyAction="http://tempuri.org/IShareService/GetHotelLstResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetHotelLstRp> GetHotelLstAsync(CRM.Share.ShareService.GetHotelLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/SetTaskSheet", ReplyAction="http://tempuri.org/IShareService/SetTaskSheetResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.SetTaskSheet_ShareRp> SetTaskSheetAsync(CRM.Share.ShareService.SetTaskSheet_ShareRt pRt, RollsMary.Share.Global.Constants.ActionType type);
+        CRM.Share.ShareService.SetTaskSheetRp SetTaskSheet(CRM.Share.ShareService.SetTaskSheetRt pRt, RollsMary.Share.Global.Constants.ActionType type);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/SetTaskSheet", ReplyAction="http://tempuri.org/IShareService/SetTaskSheetResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.SetTaskSheetRp> SetTaskSheetAsync(CRM.Share.ShareService.SetTaskSheetRt pRt, RollsMary.Share.Global.Constants.ActionType type);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTaskSheet", ReplyAction="http://tempuri.org/IShareService/GetTaskSheetResponse")]
-        CRM.Share.ShareService.GetTaskSheet_ShareRp GetTaskSheet(CRM.Share.ShareService.GetTaskSheet_ShareRt rt);
+        CRM.Share.ShareService.GetTaskSheetRp GetTaskSheet(CRM.Share.ShareService.GetTaskSheetRt rt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTaskSheet", ReplyAction="http://tempuri.org/IShareService/GetTaskSheetResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheet_ShareRp> GetTaskSheetAsync(CRM.Share.ShareService.GetTaskSheet_ShareRt rt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetRp> GetTaskSheetAsync(CRM.Share.ShareService.GetTaskSheetRt rt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTaskSheetLst_Base", ReplyAction="http://tempuri.org/IShareService/GetTaskSheetLst_BaseResponse")]
-        CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRp GetTaskSheetLst_Base(CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRt pRt);
+        CRM.Share.ShareService.GetTaskSheetLst_BaseRp GetTaskSheetLst_Base(CRM.Share.ShareService.GetTaskSheetLst_BaseRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTaskSheetLst_Base", ReplyAction="http://tempuri.org/IShareService/GetTaskSheetLst_BaseResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRp> GetTaskSheetLst_BaseAsync(CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetLst_BaseRp> GetTaskSheetLst_BaseAsync(CRM.Share.ShareService.GetTaskSheetLst_BaseRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/SetTaskSheetUsr", ReplyAction="http://tempuri.org/IShareService/SetTaskSheetUsrResponse")]
-        CRM.Share.ShareService.GetTaskSheetUsr_ShareRp SetTaskSheetUsr(CRM.Share.ShareService.SetTaskSheetUsr_ShareRt pRt, RollsMary.Share.Global.Constants.ActionType type);
+        CRM.Share.ShareService.GetTaskSheetUsrRp SetTaskSheetUsr(CRM.Share.ShareService.SetTaskSheetUsrRt pRt, RollsMary.Share.Global.Constants.ActionType type);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/SetTaskSheetUsr", ReplyAction="http://tempuri.org/IShareService/SetTaskSheetUsrResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetUsr_ShareRp> SetTaskSheetUsrAsync(CRM.Share.ShareService.SetTaskSheetUsr_ShareRt pRt, RollsMary.Share.Global.Constants.ActionType type);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetUsrRp> SetTaskSheetUsrAsync(CRM.Share.ShareService.SetTaskSheetUsrRt pRt, RollsMary.Share.Global.Constants.ActionType type);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTaskSheetUsrLst", ReplyAction="http://tempuri.org/IShareService/GetTaskSheetUsrLstResponse")]
         CRM.Share.ShareService.GetTaskSheetUsrLstRp GetTaskSheetUsrLst(CRM.Share.ShareService.GetTaskSheetUsrLstRt pRt);
@@ -17125,22 +17018,22 @@ namespace CRM.Share.ShareService {
         System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetUsrLstRp> GetTaskSheetUsrLstAsync(CRM.Share.ShareService.GetTaskSheetUsrLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTaskSheetTypeLst", ReplyAction="http://tempuri.org/IShareService/GetTaskSheetTypeLstResponse")]
-        CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRp GetTaskSheetTypeLst(CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRt pRt);
+        CRM.Share.ShareService.GetTaskSheetTypeLstRp GetTaskSheetTypeLst(CRM.Share.ShareService.GetTaskSheetTypeLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTaskSheetTypeLst", ReplyAction="http://tempuri.org/IShareService/GetTaskSheetTypeLstResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRp> GetTaskSheetTypeLstAsync(CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetTypeLstRp> GetTaskSheetTypeLstAsync(CRM.Share.ShareService.GetTaskSheetTypeLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTravelPackageList", ReplyAction="http://tempuri.org/IShareService/GetTravelPackageListResponse")]
-        CRM.Share.ShareService.GetTravelPackageList_ShareRp GetTravelPackageList(CRM.Share.ShareService.GetTravelPackageList_ShareRt pRt);
+        CRM.Share.ShareService.GetTravelPackageListRp GetTravelPackageList(CRM.Share.ShareService.GetTravelPackageListRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTravelPackageList", ReplyAction="http://tempuri.org/IShareService/GetTravelPackageListResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTravelPackageList_ShareRp> GetTravelPackageListAsync(CRM.Share.ShareService.GetTravelPackageList_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTravelPackageListRp> GetTravelPackageListAsync(CRM.Share.ShareService.GetTravelPackageListRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetSMSHistory", ReplyAction="http://tempuri.org/IShareService/GetSMSHistoryResponse")]
-        CRM.Share.ShareService.GetSMSHistory_ShareRp GetSMSHistory(CRM.Share.ShareService.GetSMSHistory_ShareRt pRt);
+        CRM.Share.ShareService.GetSMSHistoryRp GetSMSHistory(CRM.Share.ShareService.GetSMSHistoryRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetSMSHistory", ReplyAction="http://tempuri.org/IShareService/GetSMSHistoryResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSHistory_ShareRp> GetSMSHistoryAsync(CRM.Share.ShareService.GetSMSHistory_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSHistoryRp> GetSMSHistoryAsync(CRM.Share.ShareService.GetSMSHistoryRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetSMSAdditionalExpensesBooking", ReplyAction="http://tempuri.org/IShareService/GetSMSAdditionalExpensesBookingResponse")]
         CRM.Share.ShareService.GetSMSAdditionalExpensesBookingRp GetSMSAdditionalExpensesBooking(CRM.Share.ShareService.GetSMSAdditionalExpensesBookingRt pRt);
@@ -17155,10 +17048,10 @@ namespace CRM.Share.ShareService {
         System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSLangByAgentCodeInRp> GetSMSLangByAgentCodeInAsync(CRM.Share.ShareService.GetSMSLangByAgentCodeInRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetSMSTemplateByPrefix", ReplyAction="http://tempuri.org/IShareService/GetSMSTemplateByPrefixResponse")]
-        CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp GetSMSTemplateByPrefix(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRt pRt);
+        CRM.Share.ShareService.GetSMSTemplateByPrefixRp GetSMSTemplateByPrefix(CRM.Share.ShareService.GetSMSTemplateByPrefixRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetSMSTemplateByPrefix", ReplyAction="http://tempuri.org/IShareService/GetSMSTemplateByPrefixResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp> GetSMSTemplateByPrefixAsync(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSTemplateByPrefixRp> GetSMSTemplateByPrefixAsync(CRM.Share.ShareService.GetSMSTemplateByPrefixRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentSMSPreference", ReplyAction="http://tempuri.org/IShareService/GetAgentSMSPreferenceResponse")]
         CRM.Share.ShareService.GetAgentSMSPreferenceRp GetAgentSMSPreference(CRM.Share.ShareService.GetAgentSMSPreferenceRt pRt);
@@ -17209,16 +17102,16 @@ namespace CRM.Share.ShareService {
         System.Threading.Tasks.Task<CRM.Share.ShareService.GetEventCodeLstRp> GetEventCodeLstAsync(CRM.Share.ShareService.GetEventCodeLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/SetDocument", ReplyAction="http://tempuri.org/IShareService/SetDocumentResponse")]
-        CRM.Share.ShareService.SetDocument_ShareRp SetDocument(CRM.Share.ShareService.SetDocument_ShareRt pRt);
+        CRM.Share.ShareService.SetDocumentRp SetDocument(CRM.Share.ShareService.SetDocumentRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/SetDocument", ReplyAction="http://tempuri.org/IShareService/SetDocumentResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.SetDocument_ShareRp> SetDocumentAsync(CRM.Share.ShareService.SetDocument_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.SetDocumentRp> SetDocumentAsync(CRM.Share.ShareService.SetDocumentRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetDocumentByRefTable", ReplyAction="http://tempuri.org/IShareService/GetDocumentByRefTableResponse")]
-        CRM.Share.ShareService.GetDocumentByRefTable_ShareRp GetDocumentByRefTable(CRM.Share.ShareService.GetDocumentByRefTable_ShareRt pRt);
+        CRM.Share.ShareService.GetDocumentByRefTableRp GetDocumentByRefTable(CRM.Share.ShareService.GetDocumentByRefTableRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetDocumentByRefTable", ReplyAction="http://tempuri.org/IShareService/GetDocumentByRefTableResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetDocumentByRefTable_ShareRp> GetDocumentByRefTableAsync(CRM.Share.ShareService.GetDocumentByRefTable_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetDocumentByRefTableRp> GetDocumentByRefTableAsync(CRM.Share.ShareService.GetDocumentByRefTableRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/SetUnqualified", ReplyAction="http://tempuri.org/IShareService/SetUnqualifiedResponse")]
         CRM.Share.ShareService.SetUnqualifiedRp SetUnqualified(CRM.Share.ShareService.SetUnqualifiedRt pRt);
@@ -17299,34 +17192,34 @@ namespace CRM.Share.ShareService {
         System.Threading.Tasks.Task<CRM.Share.ShareService.GetCustomQueryLstByTargetGroup_ShareRp> GetCustomQueryLstByTargetGroupAsync(CRM.Share.ShareService.GetCustomQueryLstByTargetGroup_ShareRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetBooking", ReplyAction="http://tempuri.org/IShareService/GetBookingResponse")]
-        CRM.Share.ShareService.GetBooking_ShareRp GetBooking(CRM.Share.ShareService.GetBooking_ShareRt pRt);
+        CRM.Share.ShareService.GetBookingRp GetBooking(CRM.Share.ShareService.GetBookingRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetBooking", ReplyAction="http://tempuri.org/IShareService/GetBookingResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetBooking_ShareRp> GetBookingAsync(CRM.Share.ShareService.GetBooking_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetBookingRp> GetBookingAsync(CRM.Share.ShareService.GetBookingRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoomBookingRefNoForShare", ReplyAction="http://tempuri.org/IShareService/GetRoomBookingRefNoForShareResponse")]
-        CRM.Share.ShareService.GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(CRM.Share.ShareService.GetRoomBookingRefNoForShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoomBookingRefNo", ReplyAction="http://tempuri.org/IShareService/GetRoomBookingRefNoResponse")]
+        CRM.Share.ShareService.GetRoomBookingRefNoRp GetRoomBookingRefNo(CRM.Share.ShareService.GetRoomBookingRefNoRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoomBookingRefNoForShare", ReplyAction="http://tempuri.org/IShareService/GetRoomBookingRefNoForShareResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoomBookingRefNoForShareRp> GetRoomBookingRefNoForShareAsync(CRM.Share.ShareService.GetRoomBookingRefNoForShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoomBookingRefNo", ReplyAction="http://tempuri.org/IShareService/GetRoomBookingRefNoResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoomBookingRefNoRp> GetRoomBookingRefNoAsync(CRM.Share.ShareService.GetRoomBookingRefNoRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetHotelRequestNoForShare", ReplyAction="http://tempuri.org/IShareService/GetHotelRequestNoForShareResponse")]
-        CRM.Share.ShareService.GetHotelRequestNoForShareRp GetHotelRequestNoForShare(CRM.Share.ShareService.GetHotelRequestNoForShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetHotelRequestNo", ReplyAction="http://tempuri.org/IShareService/GetHotelRequestNoResponse")]
+        CRM.Share.ShareService.GetHotelRequestNoRp GetHotelRequestNo(CRM.Share.ShareService.GetHotelRequestNoRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetHotelRequestNoForShare", ReplyAction="http://tempuri.org/IShareService/GetHotelRequestNoForShareResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetHotelRequestNoForShareRp> GetHotelRequestNoForShareAsync(CRM.Share.ShareService.GetHotelRequestNoForShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetHotelRequestNo", ReplyAction="http://tempuri.org/IShareService/GetHotelRequestNoResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetHotelRequestNoRp> GetHotelRequestNoAsync(CRM.Share.ShareService.GetHotelRequestNoRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetPurchaseLotNoForShare", ReplyAction="http://tempuri.org/IShareService/GetPurchaseLotNoForShareResponse")]
-        CRM.Share.ShareService.GetPurchaseLotNoForShareRp GetPurchaseLotNoForShare(CRM.Share.ShareService.GetPurchaseLotNoForShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetPurchaseLotNo", ReplyAction="http://tempuri.org/IShareService/GetPurchaseLotNoResponse")]
+        CRM.Share.ShareService.GetPurchaseLotNoRp GetPurchaseLotNo(CRM.Share.ShareService.GetPurchaseLotNoRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetPurchaseLotNoForShare", ReplyAction="http://tempuri.org/IShareService/GetPurchaseLotNoForShareResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetPurchaseLotNoForShareRp> GetPurchaseLotNoForShareAsync(CRM.Share.ShareService.GetPurchaseLotNoForShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetPurchaseLotNo", ReplyAction="http://tempuri.org/IShareService/GetPurchaseLotNoResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetPurchaseLotNoRp> GetPurchaseLotNoAsync(CRM.Share.ShareService.GetPurchaseLotNoRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetStockSalesRefNoForShare", ReplyAction="http://tempuri.org/IShareService/GetStockSalesRefNoForShareResponse")]
-        CRM.Share.ShareService.GetStockSalesRefNoForShareRp GetStockSalesRefNoForShare(CRM.Share.ShareService.GetStockSalesRefNoForShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetStockSalesRefNo", ReplyAction="http://tempuri.org/IShareService/GetStockSalesRefNoResponse")]
+        CRM.Share.ShareService.GetStockSalesRefNoRp GetStockSalesRefNo(CRM.Share.ShareService.GetStockSalesRefNoRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetStockSalesRefNoForShare", ReplyAction="http://tempuri.org/IShareService/GetStockSalesRefNoForShareResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetStockSalesRefNoForShareRp> GetStockSalesRefNoForShareAsync(CRM.Share.ShareService.GetStockSalesRefNoForShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetStockSalesRefNo", ReplyAction="http://tempuri.org/IShareService/GetStockSalesRefNoResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetStockSalesRefNoRp> GetStockSalesRefNoAsync(CRM.Share.ShareService.GetStockSalesRefNoRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetBookingRelatedExpTranLst", ReplyAction="http://tempuri.org/IShareService/GetBookingRelatedExpTranLstResponse")]
         CRM.Share.ShareService.GetBookingRelatedExpTranLstRp GetBookingRelatedExpTranLst(CRM.Share.ShareService.GetBookingRelatedExpTranLstRt pRt);
@@ -17335,34 +17228,34 @@ namespace CRM.Share.ShareService {
         System.Threading.Tasks.Task<CRM.Share.ShareService.GetBookingRelatedExpTranLstRp> GetBookingRelatedExpTranLstAsync(CRM.Share.ShareService.GetBookingRelatedExpTranLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAirportLst", ReplyAction="http://tempuri.org/IShareService/GetAirportLstResponse")]
-        CRM.Share.ShareService.GetAirportLstForShareRp GetAirportLst(CRM.Share.ShareService.GetAirportLstForShareRt pRt);
+        CRM.Share.ShareService.GetAirportLstRp GetAirportLst(CRM.Share.ShareService.GetAirportLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAirportLst", ReplyAction="http://tempuri.org/IShareService/GetAirportLstResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetAirportLstForShareRp> GetAirportLstAsync(CRM.Share.ShareService.GetAirportLstForShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetAirportLstRp> GetAirportLstAsync(CRM.Share.ShareService.GetAirportLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTravelAgencyList", ReplyAction="http://tempuri.org/IShareService/GetTravelAgencyListResponse")]
-        CRM.Share.ShareService.GetTravelAgencyList_ShareRp GetTravelAgencyList(CRM.Share.ShareService.GetTravelAgencyList_ShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTravelAgencyLst", ReplyAction="http://tempuri.org/IShareService/GetTravelAgencyLstResponse")]
+        CRM.Share.ShareService.GetTravelAgencyLstRp GetTravelAgencyLst(CRM.Share.ShareService.GetTravelAgencyLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTravelAgencyList", ReplyAction="http://tempuri.org/IShareService/GetTravelAgencyListResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTravelAgencyList_ShareRp> GetTravelAgencyListAsync(CRM.Share.ShareService.GetTravelAgencyList_ShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTravelAgencyLst", ReplyAction="http://tempuri.org/IShareService/GetTravelAgencyLstResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTravelAgencyLstRp> GetTravelAgencyLstAsync(CRM.Share.ShareService.GetTravelAgencyLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetComplaintForShare", ReplyAction="http://tempuri.org/IShareService/GetComplaintForShareResponse")]
-        CRM.Share.ShareService.GetComplaintForShareRp GetComplaintForShare(CRM.Share.ShareService.GetComplaintForShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetComplaint", ReplyAction="http://tempuri.org/IShareService/GetComplaintResponse")]
+        CRM.Share.ShareService.GetComplaintRp GetComplaint(CRM.Share.ShareService.GetComplaintRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetComplaintForShare", ReplyAction="http://tempuri.org/IShareService/GetComplaintForShareResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetComplaintForShareRp> GetComplaintForShareAsync(CRM.Share.ShareService.GetComplaintForShareRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetServiceCounterLst", ReplyAction="http://tempuri.org/IShareService/GetServiceCounterLstResponse")]
-        CRM.Share.ShareService.GetServiceCounter_ShareRp GetServiceCounterLst();
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetComplaint", ReplyAction="http://tempuri.org/IShareService/GetComplaintResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetComplaintRp> GetComplaintAsync(CRM.Share.ShareService.GetComplaintRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetServiceCounterLst", ReplyAction="http://tempuri.org/IShareService/GetServiceCounterLstResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetServiceCounter_ShareRp> GetServiceCounterLstAsync();
+        CRM.Share.ShareService.GetServiceCounterRp GetServiceCounterLst();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetServiceCounterLst", ReplyAction="http://tempuri.org/IShareService/GetServiceCounterLstResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetServiceCounterRp> GetServiceCounterLstAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetServiceCounterDeptTel", ReplyAction="http://tempuri.org/IShareService/GetServiceCounterDeptTelResponse")]
-        CRM.Share.ShareService.GetServiceCounterDeptTel_ShareRp GetServiceCounterDeptTel(CRM.Share.ShareService.GetServiceCounterDeptTel_ShareRt pRt);
+        CRM.Share.ShareService.GetServiceCounterDeptTelRp GetServiceCounterDeptTel(CRM.Share.ShareService.GetServiceCounterDeptTelRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetServiceCounterDeptTel", ReplyAction="http://tempuri.org/IShareService/GetServiceCounterDeptTelResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetServiceCounterDeptTel_ShareRp> GetServiceCounterDeptTelAsync(CRM.Share.ShareService.GetServiceCounterDeptTel_ShareRt pRt);
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetServiceCounterDeptTelRp> GetServiceCounterDeptTelAsync(CRM.Share.ShareService.GetServiceCounterDeptTelRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentFollowLst", ReplyAction="http://tempuri.org/IShareService/GetAgentFollowLstResponse")]
         CRM.Share.ShareService.GetAgentFollowLstRp GetAgentFollowLst(CRM.Share.ShareService.GetAgentFollowLstRt pRt);
@@ -17398,35 +17291,35 @@ namespace CRM.Share.ShareService {
                 base(binding, remoteAddress) {
         }
         
-        public CRM.Share.ShareService.GetRoute_ShareRp GetRoute(CRM.Share.ShareService.GetRoute_ShareRt pRt) {
-            return base.Channel.GetRoute(pRt);
+        public CRM.Share.ShareService.GetRouteLstRp GetRouteLst(CRM.Share.ShareService.GetRouteLstRt pRt) {
+            return base.Channel.GetRouteLst(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoute_ShareRp> GetRouteAsync(CRM.Share.ShareService.GetRoute_ShareRt pRt) {
-            return base.Channel.GetRouteAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetRouteLstRp> GetRouteLstAsync(CRM.Share.ShareService.GetRouteLstRt pRt) {
+            return base.Channel.GetRouteLstAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetTicketCollectionPoint_ShareRp GetTicketCollectionPoint(CRM.Share.ShareService.GetTicketCollectionPoint_ShareRt pRt) {
+        public CRM.Share.ShareService.GetTicketCollectionPointRp GetTicketCollectionPoint(CRM.Share.ShareService.GetTicketCollectionPointRt pRt) {
             return base.Channel.GetTicketCollectionPoint(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTicketCollectionPoint_ShareRp> GetTicketCollectionPointAsync(CRM.Share.ShareService.GetTicketCollectionPoint_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTicketCollectionPointRp> GetTicketCollectionPointAsync(CRM.Share.ShareService.GetTicketCollectionPointRt pRt) {
             return base.Channel.GetTicketCollectionPointAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetVoucher_ShareRp GetVoucher(CRM.Share.ShareService.GetVoucher_ShareRt pRt) {
+        public CRM.Share.ShareService.GetVoucherRp GetVoucher(CRM.Share.ShareService.GetVoucherRt pRt) {
             return base.Channel.GetVoucher(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetVoucher_ShareRp> GetVoucherAsync(CRM.Share.ShareService.GetVoucher_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetVoucherRp> GetVoucherAsync(CRM.Share.ShareService.GetVoucherRt pRt) {
             return base.Channel.GetVoucherAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetMUsr_ById_ShareRp GetMUsr_ById(CRM.Share.ShareService.GetMUsr_ById_ShareRt rt) {
+        public CRM.Share.ShareService.GetMUsr_ByIdRp GetMUsr_ById(CRM.Share.ShareService.GetMUsr_ByIdRt rt) {
             return base.Channel.GetMUsr_ById(rt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetMUsr_ById_ShareRp> GetMUsr_ByIdAsync(CRM.Share.ShareService.GetMUsr_ById_ShareRt rt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetMUsr_ByIdRp> GetMUsr_ByIdAsync(CRM.Share.ShareService.GetMUsr_ByIdRt rt) {
             return base.Channel.GetMUsr_ByIdAsync(rt);
         }
         
@@ -17438,91 +17331,91 @@ namespace CRM.Share.ShareService {
             return base.Channel.GetUserByRowIdAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetUsers_ByDept_ShareRp GetUsers_ByDept(CRM.Share.ShareService.GetUsers_ByDept_ShareRt pRt) {
+        public CRM.Share.ShareService.GetUsers_ByDeptRp GetUsers_ByDept(CRM.Share.ShareService.GetUsers_ByDeptRt pRt) {
             return base.Channel.GetUsers_ByDept(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetUsers_ByDept_ShareRp> GetUsers_ByDeptAsync(CRM.Share.ShareService.GetUsers_ByDept_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetUsers_ByDeptRp> GetUsers_ByDeptAsync(CRM.Share.ShareService.GetUsers_ByDeptRt pRt) {
             return base.Channel.GetUsers_ByDeptAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetDeptFollowUser_ShareRp GetDeptFollowUser(CRM.Share.ShareService.GetDeptFollowUser_ShareRt pRt) {
+        public CRM.Share.ShareService.GetDeptFollowUserRp GetDeptFollowUser(CRM.Share.ShareService.GetDeptFollowUserRt pRt) {
             return base.Channel.GetDeptFollowUser(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetDeptFollowUser_ShareRp> GetDeptFollowUserAsync(CRM.Share.ShareService.GetDeptFollowUser_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetDeptFollowUserRp> GetDeptFollowUserAsync(CRM.Share.ShareService.GetDeptFollowUserRt pRt) {
             return base.Channel.GetDeptFollowUserAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetAgentAuthList_AgentCode_ShareRp GetAgentAuthList_AgentCode(CRM.Share.ShareService.GetAgentAuthList_AgentCode_ShareRt pRt) {
+        public CRM.Share.ShareService.GetAgentAuthList_AgentCodeRp GetAgentAuthList_AgentCode(CRM.Share.ShareService.GetAgentAuthList_AgentCodeRt pRt) {
             return base.Channel.GetAgentAuthList_AgentCode(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthList_AgentCode_ShareRp> GetAgentAuthList_AgentCodeAsync(CRM.Share.ShareService.GetAgentAuthList_AgentCode_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthList_AgentCodeRp> GetAgentAuthList_AgentCodeAsync(CRM.Share.ShareService.GetAgentAuthList_AgentCodeRt pRt) {
             return base.Channel.GetAgentAuthList_AgentCodeAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRp GetAgentAuthListDtl_ByAgentCodeIn(CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRt pRt) {
+        public CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeInRp GetAgentAuthListDtl_ByAgentCodeIn(CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeInRt pRt) {
             return base.Channel.GetAgentAuthListDtl_ByAgentCodeIn(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRp> GetAgentAuthListDtl_ByAgentCodeInAsync(CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeInRp> GetAgentAuthListDtl_ByAgentCodeInAsync(CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeInRt pRt) {
             return base.Channel.GetAgentAuthListDtl_ByAgentCodeInAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetAgentAuthList_ByCName_ShareRp GetAgentAuthList_ByCName(CRM.Share.ShareService.GetAgentAuthList_ByCName_ShareRt pRt) {
+        public CRM.Share.ShareService.GetAgentAuthList_ByCNameRp GetAgentAuthList_ByCName(CRM.Share.ShareService.GetAgentAuthList_ByCNameRt pRt) {
             return base.Channel.GetAgentAuthList_ByCName(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthList_ByCName_ShareRp> GetAgentAuthList_ByCNameAsync(CRM.Share.ShareService.GetAgentAuthList_ByCName_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthList_ByCNameRp> GetAgentAuthList_ByCNameAsync(CRM.Share.ShareService.GetAgentAuthList_ByCNameRt pRt) {
             return base.Channel.GetAgentAuthList_ByCNameAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp GetAgentAuthList_ByAgentCodeInForPassenger(CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt rt) {
+        public CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassengerRt rt) {
             return base.Channel.GetAgentAuthList_ByAgentCodeInForPassenger(rt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp> GetAgentAuthList_ByAgentCodeInForPassengerAsync(CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt rt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassengerRp> GetAgentAuthList_ByAgentCodeInForPassengerAsync(CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassengerRt rt) {
             return base.Channel.GetAgentAuthList_ByAgentCodeInForPassengerAsync(rt);
         }
         
-        public CRM.Share.ShareService.GetHotel_ShareRp GetHotel(CRM.Share.ShareService.GetHotel_ShareRt pRt) {
-            return base.Channel.GetHotel(pRt);
+        public CRM.Share.ShareService.GetHotelLstRp GetHotelLst(CRM.Share.ShareService.GetHotelLstRt pRt) {
+            return base.Channel.GetHotelLst(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetHotel_ShareRp> GetHotelAsync(CRM.Share.ShareService.GetHotel_ShareRt pRt) {
-            return base.Channel.GetHotelAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetHotelLstRp> GetHotelLstAsync(CRM.Share.ShareService.GetHotelLstRt pRt) {
+            return base.Channel.GetHotelLstAsync(pRt);
         }
         
-        public CRM.Share.ShareService.SetTaskSheet_ShareRp SetTaskSheet(CRM.Share.ShareService.SetTaskSheet_ShareRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
+        public CRM.Share.ShareService.SetTaskSheetRp SetTaskSheet(CRM.Share.ShareService.SetTaskSheetRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
             return base.Channel.SetTaskSheet(pRt, type);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.SetTaskSheet_ShareRp> SetTaskSheetAsync(CRM.Share.ShareService.SetTaskSheet_ShareRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.SetTaskSheetRp> SetTaskSheetAsync(CRM.Share.ShareService.SetTaskSheetRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
             return base.Channel.SetTaskSheetAsync(pRt, type);
         }
         
-        public CRM.Share.ShareService.GetTaskSheet_ShareRp GetTaskSheet(CRM.Share.ShareService.GetTaskSheet_ShareRt rt) {
+        public CRM.Share.ShareService.GetTaskSheetRp GetTaskSheet(CRM.Share.ShareService.GetTaskSheetRt rt) {
             return base.Channel.GetTaskSheet(rt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheet_ShareRp> GetTaskSheetAsync(CRM.Share.ShareService.GetTaskSheet_ShareRt rt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetRp> GetTaskSheetAsync(CRM.Share.ShareService.GetTaskSheetRt rt) {
             return base.Channel.GetTaskSheetAsync(rt);
         }
         
-        public CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRp GetTaskSheetLst_Base(CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRt pRt) {
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRp GetTaskSheetLst_Base(CRM.Share.ShareService.GetTaskSheetLst_BaseRt pRt) {
             return base.Channel.GetTaskSheetLst_Base(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRp> GetTaskSheetLst_BaseAsync(CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetLst_BaseRp> GetTaskSheetLst_BaseAsync(CRM.Share.ShareService.GetTaskSheetLst_BaseRt pRt) {
             return base.Channel.GetTaskSheetLst_BaseAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetTaskSheetUsr_ShareRp SetTaskSheetUsr(CRM.Share.ShareService.SetTaskSheetUsr_ShareRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
+        public CRM.Share.ShareService.GetTaskSheetUsrRp SetTaskSheetUsr(CRM.Share.ShareService.SetTaskSheetUsrRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
             return base.Channel.SetTaskSheetUsr(pRt, type);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetUsr_ShareRp> SetTaskSheetUsrAsync(CRM.Share.ShareService.SetTaskSheetUsr_ShareRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetUsrRp> SetTaskSheetUsrAsync(CRM.Share.ShareService.SetTaskSheetUsrRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
             return base.Channel.SetTaskSheetUsrAsync(pRt, type);
         }
         
@@ -17534,27 +17427,27 @@ namespace CRM.Share.ShareService {
             return base.Channel.GetTaskSheetUsrLstAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRp GetTaskSheetTypeLst(CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRt pRt) {
+        public CRM.Share.ShareService.GetTaskSheetTypeLstRp GetTaskSheetTypeLst(CRM.Share.ShareService.GetTaskSheetTypeLstRt pRt) {
             return base.Channel.GetTaskSheetTypeLst(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRp> GetTaskSheetTypeLstAsync(CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetTypeLstRp> GetTaskSheetTypeLstAsync(CRM.Share.ShareService.GetTaskSheetTypeLstRt pRt) {
             return base.Channel.GetTaskSheetTypeLstAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetTravelPackageList_ShareRp GetTravelPackageList(CRM.Share.ShareService.GetTravelPackageList_ShareRt pRt) {
+        public CRM.Share.ShareService.GetTravelPackageListRp GetTravelPackageList(CRM.Share.ShareService.GetTravelPackageListRt pRt) {
             return base.Channel.GetTravelPackageList(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTravelPackageList_ShareRp> GetTravelPackageListAsync(CRM.Share.ShareService.GetTravelPackageList_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTravelPackageListRp> GetTravelPackageListAsync(CRM.Share.ShareService.GetTravelPackageListRt pRt) {
             return base.Channel.GetTravelPackageListAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetSMSHistory_ShareRp GetSMSHistory(CRM.Share.ShareService.GetSMSHistory_ShareRt pRt) {
+        public CRM.Share.ShareService.GetSMSHistoryRp GetSMSHistory(CRM.Share.ShareService.GetSMSHistoryRt pRt) {
             return base.Channel.GetSMSHistory(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSHistory_ShareRp> GetSMSHistoryAsync(CRM.Share.ShareService.GetSMSHistory_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSHistoryRp> GetSMSHistoryAsync(CRM.Share.ShareService.GetSMSHistoryRt pRt) {
             return base.Channel.GetSMSHistoryAsync(pRt);
         }
         
@@ -17574,11 +17467,11 @@ namespace CRM.Share.ShareService {
             return base.Channel.GetSMSLangByAgentCodeInAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp GetSMSTemplateByPrefix(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRt pRt) {
+        public CRM.Share.ShareService.GetSMSTemplateByPrefixRp GetSMSTemplateByPrefix(CRM.Share.ShareService.GetSMSTemplateByPrefixRt pRt) {
             return base.Channel.GetSMSTemplateByPrefix(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp> GetSMSTemplateByPrefixAsync(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSTemplateByPrefixRp> GetSMSTemplateByPrefixAsync(CRM.Share.ShareService.GetSMSTemplateByPrefixRt pRt) {
             return base.Channel.GetSMSTemplateByPrefixAsync(pRt);
         }
         
@@ -17646,19 +17539,19 @@ namespace CRM.Share.ShareService {
             return base.Channel.GetEventCodeLstAsync(pRt);
         }
         
-        public CRM.Share.ShareService.SetDocument_ShareRp SetDocument(CRM.Share.ShareService.SetDocument_ShareRt pRt) {
+        public CRM.Share.ShareService.SetDocumentRp SetDocument(CRM.Share.ShareService.SetDocumentRt pRt) {
             return base.Channel.SetDocument(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.SetDocument_ShareRp> SetDocumentAsync(CRM.Share.ShareService.SetDocument_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.SetDocumentRp> SetDocumentAsync(CRM.Share.ShareService.SetDocumentRt pRt) {
             return base.Channel.SetDocumentAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetDocumentByRefTable_ShareRp GetDocumentByRefTable(CRM.Share.ShareService.GetDocumentByRefTable_ShareRt pRt) {
+        public CRM.Share.ShareService.GetDocumentByRefTableRp GetDocumentByRefTable(CRM.Share.ShareService.GetDocumentByRefTableRt pRt) {
             return base.Channel.GetDocumentByRefTable(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetDocumentByRefTable_ShareRp> GetDocumentByRefTableAsync(CRM.Share.ShareService.GetDocumentByRefTable_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetDocumentByRefTableRp> GetDocumentByRefTableAsync(CRM.Share.ShareService.GetDocumentByRefTableRt pRt) {
             return base.Channel.GetDocumentByRefTableAsync(pRt);
         }
         
@@ -17766,44 +17659,44 @@ namespace CRM.Share.ShareService {
             return base.Channel.GetCustomQueryLstByTargetGroupAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetBooking_ShareRp GetBooking(CRM.Share.ShareService.GetBooking_ShareRt pRt) {
+        public CRM.Share.ShareService.GetBookingRp GetBooking(CRM.Share.ShareService.GetBookingRt pRt) {
             return base.Channel.GetBooking(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetBooking_ShareRp> GetBookingAsync(CRM.Share.ShareService.GetBooking_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetBookingRp> GetBookingAsync(CRM.Share.ShareService.GetBookingRt pRt) {
             return base.Channel.GetBookingAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(CRM.Share.ShareService.GetRoomBookingRefNoForShareRt pRt) {
-            return base.Channel.GetRoomBookingRefNoForShare(pRt);
+        public CRM.Share.ShareService.GetRoomBookingRefNoRp GetRoomBookingRefNo(CRM.Share.ShareService.GetRoomBookingRefNoRt pRt) {
+            return base.Channel.GetRoomBookingRefNo(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoomBookingRefNoForShareRp> GetRoomBookingRefNoForShareAsync(CRM.Share.ShareService.GetRoomBookingRefNoForShareRt pRt) {
-            return base.Channel.GetRoomBookingRefNoForShareAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoomBookingRefNoRp> GetRoomBookingRefNoAsync(CRM.Share.ShareService.GetRoomBookingRefNoRt pRt) {
+            return base.Channel.GetRoomBookingRefNoAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetHotelRequestNoForShareRp GetHotelRequestNoForShare(CRM.Share.ShareService.GetHotelRequestNoForShareRt pRt) {
-            return base.Channel.GetHotelRequestNoForShare(pRt);
+        public CRM.Share.ShareService.GetHotelRequestNoRp GetHotelRequestNo(CRM.Share.ShareService.GetHotelRequestNoRt pRt) {
+            return base.Channel.GetHotelRequestNo(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetHotelRequestNoForShareRp> GetHotelRequestNoForShareAsync(CRM.Share.ShareService.GetHotelRequestNoForShareRt pRt) {
-            return base.Channel.GetHotelRequestNoForShareAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetHotelRequestNoRp> GetHotelRequestNoAsync(CRM.Share.ShareService.GetHotelRequestNoRt pRt) {
+            return base.Channel.GetHotelRequestNoAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetPurchaseLotNoForShareRp GetPurchaseLotNoForShare(CRM.Share.ShareService.GetPurchaseLotNoForShareRt pRt) {
-            return base.Channel.GetPurchaseLotNoForShare(pRt);
+        public CRM.Share.ShareService.GetPurchaseLotNoRp GetPurchaseLotNo(CRM.Share.ShareService.GetPurchaseLotNoRt pRt) {
+            return base.Channel.GetPurchaseLotNo(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetPurchaseLotNoForShareRp> GetPurchaseLotNoForShareAsync(CRM.Share.ShareService.GetPurchaseLotNoForShareRt pRt) {
-            return base.Channel.GetPurchaseLotNoForShareAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetPurchaseLotNoRp> GetPurchaseLotNoAsync(CRM.Share.ShareService.GetPurchaseLotNoRt pRt) {
+            return base.Channel.GetPurchaseLotNoAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetStockSalesRefNoForShareRp GetStockSalesRefNoForShare(CRM.Share.ShareService.GetStockSalesRefNoForShareRt pRt) {
-            return base.Channel.GetStockSalesRefNoForShare(pRt);
+        public CRM.Share.ShareService.GetStockSalesRefNoRp GetStockSalesRefNo(CRM.Share.ShareService.GetStockSalesRefNoRt pRt) {
+            return base.Channel.GetStockSalesRefNo(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetStockSalesRefNoForShareRp> GetStockSalesRefNoForShareAsync(CRM.Share.ShareService.GetStockSalesRefNoForShareRt pRt) {
-            return base.Channel.GetStockSalesRefNoForShareAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetStockSalesRefNoRp> GetStockSalesRefNoAsync(CRM.Share.ShareService.GetStockSalesRefNoRt pRt) {
+            return base.Channel.GetStockSalesRefNoAsync(pRt);
         }
         
         public CRM.Share.ShareService.GetBookingRelatedExpTranLstRp GetBookingRelatedExpTranLst(CRM.Share.ShareService.GetBookingRelatedExpTranLstRt pRt) {
@@ -17814,43 +17707,43 @@ namespace CRM.Share.ShareService {
             return base.Channel.GetBookingRelatedExpTranLstAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetAirportLstForShareRp GetAirportLst(CRM.Share.ShareService.GetAirportLstForShareRt pRt) {
+        public CRM.Share.ShareService.GetAirportLstRp GetAirportLst(CRM.Share.ShareService.GetAirportLstRt pRt) {
             return base.Channel.GetAirportLst(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetAirportLstForShareRp> GetAirportLstAsync(CRM.Share.ShareService.GetAirportLstForShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetAirportLstRp> GetAirportLstAsync(CRM.Share.ShareService.GetAirportLstRt pRt) {
             return base.Channel.GetAirportLstAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetTravelAgencyList_ShareRp GetTravelAgencyList(CRM.Share.ShareService.GetTravelAgencyList_ShareRt pRt) {
-            return base.Channel.GetTravelAgencyList(pRt);
+        public CRM.Share.ShareService.GetTravelAgencyLstRp GetTravelAgencyLst(CRM.Share.ShareService.GetTravelAgencyLstRt pRt) {
+            return base.Channel.GetTravelAgencyLst(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTravelAgencyList_ShareRp> GetTravelAgencyListAsync(CRM.Share.ShareService.GetTravelAgencyList_ShareRt pRt) {
-            return base.Channel.GetTravelAgencyListAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTravelAgencyLstRp> GetTravelAgencyLstAsync(CRM.Share.ShareService.GetTravelAgencyLstRt pRt) {
+            return base.Channel.GetTravelAgencyLstAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetComplaintForShareRp GetComplaintForShare(CRM.Share.ShareService.GetComplaintForShareRt pRt) {
-            return base.Channel.GetComplaintForShare(pRt);
+        public CRM.Share.ShareService.GetComplaintRp GetComplaint(CRM.Share.ShareService.GetComplaintRt pRt) {
+            return base.Channel.GetComplaint(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetComplaintForShareRp> GetComplaintForShareAsync(CRM.Share.ShareService.GetComplaintForShareRt pRt) {
-            return base.Channel.GetComplaintForShareAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetComplaintRp> GetComplaintAsync(CRM.Share.ShareService.GetComplaintRt pRt) {
+            return base.Channel.GetComplaintAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetServiceCounter_ShareRp GetServiceCounterLst() {
+        public CRM.Share.ShareService.GetServiceCounterRp GetServiceCounterLst() {
             return base.Channel.GetServiceCounterLst();
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetServiceCounter_ShareRp> GetServiceCounterLstAsync() {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetServiceCounterRp> GetServiceCounterLstAsync() {
             return base.Channel.GetServiceCounterLstAsync();
         }
         
-        public CRM.Share.ShareService.GetServiceCounterDeptTel_ShareRp GetServiceCounterDeptTel(CRM.Share.ShareService.GetServiceCounterDeptTel_ShareRt pRt) {
+        public CRM.Share.ShareService.GetServiceCounterDeptTelRp GetServiceCounterDeptTel(CRM.Share.ShareService.GetServiceCounterDeptTelRt pRt) {
             return base.Channel.GetServiceCounterDeptTel(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetServiceCounterDeptTel_ShareRp> GetServiceCounterDeptTelAsync(CRM.Share.ShareService.GetServiceCounterDeptTel_ShareRt pRt) {
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetServiceCounterDeptTelRp> GetServiceCounterDeptTelAsync(CRM.Share.ShareService.GetServiceCounterDeptTelRt pRt) {
             return base.Channel.GetServiceCounterDeptTelAsync(pRt);
         }
         

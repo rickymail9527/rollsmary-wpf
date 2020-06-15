@@ -2,6 +2,7 @@
 using CRM.Master.Service;
 using CRM.Master.View;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -271,8 +272,8 @@ namespace CRM.Master.ViewModel {
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _hotelLst = this.LoadHotelLst(),
                         () => _roomLst = this.LoadRoomLst(),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"),
-                        () => _currCodeLst = Helper.Utils.GetLookupList(CRMConstant.Currency),
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"),
+                        () => _currCodeLst = LookupLst.Get(CRMConstant.Currency),
                         () => _isSpecialDateLst = this.LoadIsSpecialDate());
                 });
 

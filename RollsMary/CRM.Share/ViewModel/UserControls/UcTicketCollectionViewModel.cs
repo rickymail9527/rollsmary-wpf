@@ -1,7 +1,5 @@
 ﻿//using CRM.Share.ShareService;
-using CRM.Share.ShareService;
 using RollsMary.Base.ViewModel;
-using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
@@ -10,8 +8,6 @@ using System.Collections.ObjectModel;
 namespace CRM.Share.ViewModel.UserControls {
 
     public class UcTicketCollectionViewModel : ViewModelBase {
-        private GetTicketCollectionPoint_ShareRt d = new GetTicketCollectionPoint_ShareRt() { bIp = LoginInfo.wCurrentIp };
-
         public override void Cleanup() {
             base.Cleanup();
             /***************** 一定要加 ************************************/
@@ -35,18 +31,6 @@ namespace CRM.Share.ViewModel.UserControls {
                 Set(() => TicketCollectionPointLst, ref _ticketCollectionPointLst, value);
             }
         }
-
-        //private async void LoadTicketCollectionPoint()
-        //{
-        //    ObservableCollection<Option> ticketCollectionPointList = new ObservableCollection<Option>();
-        //    GetTicketCollectionPoint_ShareRp _u = await __shareRepository.GetTicketCollectionPointAsync(new GetTicketCollectionPoint_ShareRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
-        //    ticketCollectionPointList.Add(new Option { Title = string.Empty, Key = " " });
-        //    if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-        //        foreach (GetTicketCollectionPointResult result in _u.wLst)
-        //            ticketCollectionPointList.Add(new Option { Title = result.wName, Key = result.wCode.ToString() });
-        //    }
-        //    TicketCollectionPointLst = ticketCollectionPointList;
-        //}
 
         #region "getters and setters"
 

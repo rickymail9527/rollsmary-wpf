@@ -47,8 +47,8 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetTicketCollectionPoint(pRt));
         }
 
-        public GetRouteRp GetRoute(GetRouteRt pRt) {
-            return this.Invoke(_client => _client.GetRoute(pRt));
+        public GetRouteLstRp GetRouteLst(GetRouteLstRt pRt) {
+            return this.Invoke(_client => _client.GetRouteLst(pRt));
         }
 
         public GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt) {
@@ -96,8 +96,8 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetExpenseSubtype(pRt));
         }
 
-        public GetSpaListRp GetSpaList(GetSpaListRt pRt) {
-            return this.Invoke(_client => _client.GetSpaList(pRt));
+        public GetSpaLstRp GetSpaLst(GetSpaLstRt pRt) {
+            return this.Invoke(_client => _client.GetSpaLst(pRt));
         }
         #endregion
 
@@ -122,8 +122,8 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetShowTicketPriceByBookingShowId(pRt));
         }
 
-        public GetShowRp GetShow(GetShowRt pRt) {
-            return this.Invoke(_client => _client.GetShow(pRt));
+        public GetShowLstRp GetShowLst(GetShowLstRt pRt) {
+            return this.Invoke(_client => _client.GetShowLst(pRt));
         }
         #endregion
 
@@ -775,16 +775,16 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.SetTravelAgencyInvoice(pRt, pType));
         }
 
-        public GetTravelAgencyListRp GetTravelAgencyList(GetTravelAgencyListRt pRt) {
-            return this.Invoke(_client => _client.GetTravelAgencyList(pRt));
+        public GetTravelAgencyLstRp GetTravelAgencyLst(GetTravelAgencyLstRt pRt) {
+            return this.Invoke(_client => _client.GetTravelAgencyLst(pRt));
         }
 
         public GetAirportListForBookingRp GetAirportList(GetAirportListForBookingRt pRt) {
             return this.Invoke(_client => _client.GetAirportListForBooking(pRt));
         }
 
-        public GetHotelRp GetHotel(GetHotelRt pRt) {
-            return this.Invoke(_client => _client.GetHotel(pRt));
+        public GetHotelLstRp GetHotelLst(GetHotelLstRt pRt) {
+            return this.Invoke(_client => _client.GetHotelLst(pRt));
         }
     }
 }

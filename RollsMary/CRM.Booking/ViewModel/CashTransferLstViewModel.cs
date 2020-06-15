@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
@@ -438,7 +439,7 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadStatus() {
             try {
-                DataList<Option> _statusLst = new DataList<Option>(Helper.Utils.GetLookupList("CASH_TRANSFER_STATUS"));
+                DataList<Option> _statusLst = new DataList<Option>(LookupLst.Get("CASH_TRANSFER_STATUS"));
                 StatusLst = _statusLst;
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);

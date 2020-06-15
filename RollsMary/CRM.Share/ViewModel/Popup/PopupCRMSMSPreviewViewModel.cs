@@ -276,7 +276,7 @@ namespace CRM.Share.ViewModel.Popup {
                 __ReferRid = __SmsRefKey;
                 __Guid = ParamIn.bGuid ?? "";
 
-                GetSMSHistory_ShareRp _smsHistory = __repository.GetSMSHistory(new GetSMSHistory_ShareRt() { pReferRowID = __SmsRefKey, pSMSType = __SmsTemplateMainTypeKey, bIp = LoginInfo.wCurrentIp });
+                var _smsHistory = __repository.GetSMSHistory(new GetSMSHistoryRt() { pReferRowID = __SmsRefKey, pSMSType = __SmsTemplateMainTypeKey, bIp = LoginInfo.wCurrentIp });
                 if (_smsHistory != null && _smsHistory.wLst?.Length > 0) {
                     GetSMSHistoryResult[] _lst = _smsHistory.wLst;
                     SMSHistoryData = new ObservableCollection<GetSMSHistoryResult>(_lst.OrderByDescending(q => q.wSendDateTime));
@@ -301,7 +301,7 @@ namespace CRM.Share.ViewModel.Popup {
                         __SmsLang = _rp.wLst.FirstOrDefault().wLangCd;
                     if (__SmsLang == "jp-JP" || __SmsLang == "th-TH")
                         __SmsLang = "en-US";
-                    var _telRp = __repository.GetServiceCounterDeptTel(new GetServiceCounterDeptTel_ShareRt() { pRowID = LoginInfo.wServiceCounterRid, pDeptCd = "MEMBER" });
+                    var _telRp = __repository.GetServiceCounterDeptTel(new GetServiceCounterDeptTelRt() { pRowID = LoginInfo.wServiceCounterRid, pDeptCd = "MEMBER" });
                     if (_telRp.wLst.Count() > 0)
                         __ReferData = _telRp.wLst.FirstOrDefault().wServiceCounterTel;
 
@@ -924,7 +924,7 @@ namespace CRM.Share.ViewModel.Popup {
             try {
                 ObservableCollection<Option> optLst = new ObservableCollection<Option>();
                 ObservableCollection<Option> optLstOrderBy = new ObservableCollection<Option>();
-                GetSMSTemplateByPrefix_ShareRp _smsTemplate = __repository.GetSMSTemplateByPrefix(new GetSMSTemplateByPrefix_ShareRt() { pTemplateTypePrefix = pTemplateType, bIp = LoginInfo.wCurrentIp });
+                var _smsTemplate = __repository.GetSMSTemplateByPrefix(new GetSMSTemplateByPrefixRt() { pTemplateTypePrefix = pTemplateType, bIp = LoginInfo.wCurrentIp });
                 if (_smsTemplate != null && _smsTemplate.wLst?.Length > 0) {
                     GetSMSTemplateByPrefixResult[] _lst = _smsTemplate.wLst;
                     SMSTemplateByPrefixData = new ObservableCollection<GetSMSTemplateByPrefixResult>(_lst);

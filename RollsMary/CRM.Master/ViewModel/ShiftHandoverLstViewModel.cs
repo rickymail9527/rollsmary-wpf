@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -211,7 +212,7 @@ namespace CRM.Master.ViewModel {
         private void LoadStatus() {
             IsBusy = true;
             try {
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS", false);
+                StatusLst = LookupLst.Get("COMMON_STATUS", false);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {

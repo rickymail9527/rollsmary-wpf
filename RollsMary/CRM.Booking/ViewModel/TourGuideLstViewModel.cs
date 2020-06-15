@@ -302,9 +302,9 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
-                        () => _regionLst = Helper.Utils.GetLookupList("REGION", true, true),
-                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("TOUR_GUIDE_STATUS", false),
+                        () => _regionLst = LookupLst.Get("REGION", true, "", true),
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE", true),
+                        () => _bookingStatusLst = LookupLst.Get("TOUR_GUIDE_STATUS", false),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _departmentLst = this.LoadDepartment(),
                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetTourGuideTravelAgencyLst());

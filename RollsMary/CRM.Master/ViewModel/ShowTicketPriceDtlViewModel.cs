@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -65,7 +66,7 @@ namespace CRM.Master.ViewModel {
         }
 
         private void OnLoaded() {
-            CurrencyLst = Helper.Utils.GetLookupList("CURRENCY");
+            CurrencyLst = LookupLst.Get("CURRENCY");
 
             __oldShowTicketPriceResult = (GetShowTicketPriceByShowIDResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
             if (__oldShowTicketPriceResult != null) {

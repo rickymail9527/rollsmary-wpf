@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
@@ -207,7 +208,7 @@ namespace CRM.Booking.ViewModel {
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS", false),
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS", false),
                         () => _serviceCountList = this.LoadServerCounter());
                 });
 

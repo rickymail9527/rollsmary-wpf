@@ -2,6 +2,7 @@
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -274,8 +275,8 @@ namespace CRM.Booking.ViewModel {
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _routeLst = this.LoadRouteLst(),
                         () => _counterLst = this.LoadCounterLst(),
-                        () => _statusLst = Helper.Utils.GetLookupList("FERRY_TICKET_STATUS"),
-                        () => _ticketTypeLst = Helper.Utils.GetLookupList(CRMConstant.FerryTicketType));
+                        () => _statusLst = LookupLst.Get("FERRY_TICKET_STATUS"),
+                        () => _ticketTypeLst = LookupLst.Get(CRMConstant.FerryTicketType));
                 });
 
                 this.RouteLst = _routeLst;
@@ -290,15 +291,13 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadRouteLst() {
-            var _rt = new GetRouteRt {
+            var _rt = new GetRouteLstRt {
                 pStatus = "A",
                 pVehicle = "FERRY",
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            var _rp = __repository.GetRoute(_rt);
+            var _rp = __repository.GetRouteLst(_rt);
 
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
             _lst.AddRange(_rp.wLst?.Select(item => new Option { Title = item.wRouteFromCode + " - " + item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteToCode + " - " + item.wRouteTo, Key = item.RowID.ToString() }));

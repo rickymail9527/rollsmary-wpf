@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
@@ -375,9 +376,9 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         private void LoadDropDownData() {
-            RegionLst = Helper.Utils.GetLookupList("REGION");
-            CurrencyLst = Helper.Utils.GetLookupList("CURRENCY");
-            StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
+            RegionLst = LookupLst.Get("REGION");
+            CurrencyLst = LookupLst.Get("CURRENCY");
+            StatusLst = LookupLst.Get("COMMON_STATUS");
             ServiceCounterLst = this.LoadServiceCounter();
         }
 

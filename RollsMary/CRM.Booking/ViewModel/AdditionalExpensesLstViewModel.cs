@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -285,7 +286,7 @@ namespace CRM.Booking.ViewModel {
                         () => _expenseTypeLst = this.LoadExpenseType(),
                         () => _expenseSubTypeLst = this.LoadExpenseSubType(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("ADDITIONAL_EXPENSES_STATUS", false));
+                        () => _bookingStatusLst = LookupLst.Get("ADDITIONAL_EXPENSES_STATUS", false));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
@@ -311,11 +312,7 @@ namespace CRM.Booking.ViewModel {
             var _expenseTypeLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
 
             var _rt = new GetExpenseTypeRt() {
-                pName = null,
-                pCode = null,
-                bPageSize = int.MaxValue,
-                pExpenseCategory = null,
-                pStatus = " ",
+                pStatus = 'A',
                 bIp = LoginInfo.wCurrentIp
             };
             var _rp = __repository.GetExpenseType(_rt);
@@ -325,20 +322,21 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadExpenseSubType() {
-            var _expenseSubTypeLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
 
             if (__expenseTypeKey > 0) {
                 var _rt = new GetExpenseSubtypeRt() {
                     pExpenseTypeId = __expenseTypeKey.Value,
-                    bPageSize = int.MaxValue,
+                    pStatus = 'A',
+                    pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
 
                 var _rp = __repository.GetExpenseSubtype(_rt);
-                _expenseSubTypeLst.AddRange(_rp?.wLst?.OrderBy(item => item.wCode).Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+                _lst.AddRange(_rp?.wLst?.OrderBy(item => item.wCode).Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
             }
 
-            return _expenseSubTypeLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadServiceCounter() {

@@ -7,9 +7,7 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
-using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
 using CRM.Share.ViewModel.UserControls;
@@ -230,13 +228,13 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
+        private CRM.Share.ShareService.GetDocumentByRefTableRt __getDocumentByRefTableRt;
+        public CRM.Share.ShareService.GetDocumentByRefTableRt GetDocumentByRefTableRt {
             get { return __getDocumentByRefTableRt ?? (__getDocumentByRefTableRt = UcDocumentLstVM.GetDocumentByRefTableRt); }
         }
 
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
@@ -1074,7 +1072,7 @@ namespace CRM.Booking.ViewModel {
                 return;
             }
             if (this.BookingFerryResult?.wBookingRid > 0) {
-                var _result = new GetUnqualifiedResult {
+                var _result = new Share.ShareService.GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
                     wBookingRid = this.BookingFerryResult.wBookingRid,
                     wBookingType = "eBooking"
@@ -1097,7 +1095,7 @@ namespace CRM.Booking.ViewModel {
 
                     this.UpdatePassengerStatus(BookingFerryResult.wBookingStatus);
 
-                    _result = _param.bData as GetUnqualifiedResult;
+                    _result = _param.bData as Share.ShareService.GetUnqualifiedResult;
                     if (_result?.wUpdBy > 0) {
                         // Update this.BookingResult
                         this.SetBookingResult();
@@ -1364,15 +1362,15 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _currencyLst = Utils.GetLookupList(CRMConstant.Currency),
-                        () => _ticketTypeLst = Utils.GetLookupList(CRMConstant.FerryTicketType),
-                        () => _travelClassLst = Utils.GetLookupList(CRMConstant.FerryClass),
-                        () => _paymentMethodLst = Utils.GetLookupList(CRMConstant.PaymentType),
-                        () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _routeLst = Share.Global.OptionLst.RouteLst.GetFerryRouteLst(true),
-                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetFerryTicketTravelAgencyLst(),
-                        () => _ticketCollectionPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetFerryTicketCollectionPointLst(),
-                        () => _ferryURLTypeLst = Utils.GetLookupList(CRMConstant.FerryURLType));
+                        () => _currencyLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.Currency),
+                        () => _ticketTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.FerryTicketType),
+                        () => _travelClassLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.FerryClass),
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.PaymentType),
+                        () => _giftReasonLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.GiftReason),
+                        () => _routeLst = CRM.Share.Global.OptionLst.RouteLst.GetFerryRouteLst(true),
+                        () => _travelAgencyLst = CRM.Share.Global.OptionLst.TravelAgencyLst.GetFerryTicketTravelAgencyLst(),
+                        () => _ticketCollectionPointLst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetFerryTicketCollectionPointLst(),
+                        () => _ferryURLTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.FerryURLType));
                 });
 
                 CurrencyLst = _currencyLst;
@@ -2410,7 +2408,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void AddVoucherLstData(ModelBase pRtn) {
-            var _lst = pRtn.bData as List<GetVoucherResult>;
+            var _lst = pRtn.bData as List<Share.ShareService.GetVoucherResult>;
 
             if (_lst?.Count > 0) {
                 foreach (var item in _lst) {

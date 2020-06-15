@@ -1,10 +1,8 @@
 ﻿using CRM.Booking.BookingReceipt;
 using CRM.Booking.BookingService;
-using CRM.Booking.Helper;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.OptionLst;
-using CRM.Share.ShareService;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Share.Global;
@@ -112,8 +110,8 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => TravelAgencyInvoiceLst, ref __travelAgencyInvoiceLst, value); }
         }
 
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
@@ -612,9 +610,9 @@ namespace CRM.Booking.ViewModel {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetHotelTravelAgencyLst(),
-                        () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE_HOTEL"),
-                        () => _regionLst = Utils.GetLookupList("REGION"),
-                        () => _bedTypeLst = Utils.GetLookupList("BED_TYPE"));
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE_HOTEL"),
+                        () => _regionLst = LookupLst.Get("REGION"),
+                        () => _bedTypeLst = LookupLst.Get("BED_TYPE"));
 
                 });
 

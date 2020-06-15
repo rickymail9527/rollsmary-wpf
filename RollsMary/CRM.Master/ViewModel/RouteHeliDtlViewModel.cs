@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -276,7 +277,7 @@ namespace CRM.Master.ViewModel {
 
         #region PRIVATE FUNCTION
         private void LoadDropDownData() {
-            RouteLst = Helper.Utils.GetLookupList("HELICOPTER_ROUTE_LOCATION");
+            RouteLst = LookupLst.Get("HELICOPTER_ROUTE_LOCATION");
             StatusLst = new ObservableCollection<Option>(CRMStatusOptionLst.Options.Select(item => new Option { Title = item.Title, Key = item.Key }));
         }
 

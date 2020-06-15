@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -274,8 +275,8 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         private void LoadDropDownData() {
-            RouteLst = Helper.Utils.GetLookupList("FERRY_ROUTE_LOCATION");
-            StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
+            RouteLst = LookupLst.Get("FERRY_ROUTE_LOCATION");
+            StatusLst = LookupLst.Get("COMMON_STATUS");
         }
 
         private bool CompareRouteFerryDtl() {

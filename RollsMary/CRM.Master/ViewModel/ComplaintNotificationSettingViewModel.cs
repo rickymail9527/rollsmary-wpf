@@ -1,7 +1,6 @@
 ﻿using CefSharp;
 using CefSharp.WinForms;
-using CRM.Booking.Helper;
-using CRM.Master.Helper;
+using CRM.Master.Helper.React;
 using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;

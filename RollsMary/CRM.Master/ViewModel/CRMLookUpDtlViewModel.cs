@@ -33,10 +33,10 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         #region PROPERTY
-        private GetLookUpResult __oldLookUpResult = new GetLookUpResult { wStatus = 'A', wCanEdit = 'N', wCanSelect = 'N' };
-        private GetLookUpResult __lookUpResult;
-        public GetLookUpResult LookUpResult {
-            get { return __lookUpResult ?? (__lookUpResult = new GetLookUpResult { wStatus = 'A', wCanEdit = 'N', wCanSelect = 'N' }); }
+        private GetLookUpLstResult __oldLookUpResult = new GetLookUpLstResult { wStatus = 'A', wCanEdit = 'N', wCanSelect = 'N' };
+        private GetLookUpLstResult __lookUpResult;
+        public GetLookUpLstResult LookUpResult {
+            get { return __lookUpResult ?? (__lookUpResult = new GetLookUpLstResult { wStatus = 'A', wCanEdit = 'N', wCanSelect = 'N' }); }
             set { Set(() => LookUpResult, ref __lookUpResult, value); }
         }
 
@@ -139,12 +139,12 @@ namespace CRM.Master.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                var _lst = ParamIn.bData as ObservableCollection<GetLookUpResult>;
+                var _lst = ParamIn.bData as ObservableCollection<GetLookUpLstResult>;
                 SequenceNo = _lst?.Count > 0 ? _lst.Max(item => item.wSeqNo) + 1 : 1;
                 LookUpResult.wSeqNo = (short)(SequenceNo.Value);
                 __oldLookUpResult.wSeqNo = (short)(SequenceNo.Value);
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                __oldLookUpResult = (GetLookUpResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
+                __oldLookUpResult = (GetLookUpLstResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
 
                 LookUpResult.wLangCd = string.Equals(__oldLookUpResult.wLangCd, "zh-TW", StringComparison.OrdinalIgnoreCase) ? "zh-TW" : "en-GB";
                 LookUpResult.wType = __oldLookUpResult.wType;
@@ -303,7 +303,8 @@ namespace CRM.Master.ViewModel {
         }
 
         private ObservableCollection<Option> GetTypeLst() {
-            var _rp = __repository.GetLookUpType();
+            var _rt = new GetLookUpTypeRt { pStatus = ' ' };
+            var _rp = __repository.GetLookUpType(_rt);
 
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
             _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wType, Key = item.wType.ToString() }));

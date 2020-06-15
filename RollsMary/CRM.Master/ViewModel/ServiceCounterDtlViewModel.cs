@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
@@ -392,8 +393,8 @@ namespace CRM.Master.ViewModel {
         private async Task LoadDropDownData() {
             HotelLst = await Task.Run(() => this.LoadHotelLst(string.Empty));
 
-            RegionLst.AddRange(Helper.Utils.GetLookupList("REGION").OrderBy(item => item.Title));
-            CurrencyLst.AddRange(Helper.Utils.GetLookupList("CURRENCY", false));
+            RegionLst.AddRange(LookupLst.Get("REGION").OrderBy(item => item.Title));
+            CurrencyLst.AddRange(LookupLst.Get("CURRENCY", false));
 
             RollexCompNoLst.Add(new Option { Title = string.Empty, Key = "0" });
             RollexCompNoLst.AddRange(SysInfo.UcCompany?.Select(item => new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? item.wEName : item.wCName, Key = item.wCompNo.ToString() }));

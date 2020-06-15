@@ -9,7 +9,6 @@ using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
 using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
-using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
@@ -214,13 +213,13 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => BookingTourResult, ref __bookingTourResult, value); }
         }
 
-        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
+        private CRM.Share.ShareService.GetDocumentByRefTableRt __getDocumentByRefTableRt;
+        public CRM.Share.ShareService.GetDocumentByRefTableRt GetDocumentByRefTableRt {
             get { return __getDocumentByRefTableRt ?? (__getDocumentByRefTableRt = UcDocumentLstVM.GetDocumentByRefTableRt); }
         }
 
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
@@ -753,7 +752,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (this.BookingResult.RowID > 0) {
-                var _result = new GetUnqualifiedResult {
+                var _result = new CRM.Share.ShareService.GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
                     wBookingRid = this.BookingResult.RowID,
                     wBookingType = "eBooking"
@@ -776,7 +775,7 @@ namespace CRM.Booking.ViewModel {
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
                     UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
 
-                    _result = _param.bData as GetUnqualifiedResult;
+                    _result = _param.bData as CRM.Share.ShareService.GetUnqualifiedResult;
                     if (_result?.wUpdBy > 0) {
                         // Update this.BookingResult
                         this.SetBookingResult();
@@ -976,10 +975,10 @@ namespace CRM.Booking.ViewModel {
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _regionLst = Utils.GetLookupList("REGION"),
-                        () => _languageLst = Utils.GetLookupList("SPEAK_LANG"),
-                        () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
-                        () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
+                        () => _regionLst = LookupLst.Get("REGION"),
+                        () => _languageLst = LookupLst.Get("SPEAK_LANG"),
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE"),
+                        () => _giftReasonLst = LookupLst.Get(CRMConstant.GiftReason),
                         () => _travelAgencyLst = TravelAgencyLst.GetTourGuideTravelAgencyLst());
                 });
 
@@ -1983,7 +1982,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void AddVoucherLst(ModelBase pRtn) {
-            var _lst = pRtn.bData as List<GetVoucherResult>;
+            var _lst = pRtn.bData as List<CRM.Share.ShareService.GetVoucherResult>;
 
             if (_lst?.Count > 0) {
                 foreach (var item in _lst) {

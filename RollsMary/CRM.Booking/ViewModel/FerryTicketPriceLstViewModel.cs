@@ -2,6 +2,7 @@
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -347,9 +348,9 @@ namespace CRM.Booking.ViewModel {
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _isSpecialPeriodLst = this.LoadIsSpecialPeriod(),
                         () => _routeLst = this.LoadRouteLst(),
-                        () => _classCdLst = Helper.Utils.GetLookupList(CRMConstant.FerryClass),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"),
-                        () => _ticketTypeLst = Helper.Utils.GetLookupList(CRMConstant.FerryTicketType).Where(item => item.Key != "CO").ToList());
+                        () => _classCdLst = LookupLst.Get(CRMConstant.FerryClass),
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"),
+                        () => _ticketTypeLst = LookupLst.Get(CRMConstant.FerryTicketType).Where(item => item.Key != "CO").ToList());
                 });
 
                 IsSpecialPeriodLst = _isSpecialPeriodLst;
@@ -374,15 +375,13 @@ namespace CRM.Booking.ViewModel {
         }
 
         private Tuple<ObservableCollection<Option>, ObservableCollection<Option>> LoadRouteLst() {
-            var _rt = new GetRouteRt {
+            var _rt = new GetRouteLstRt {
                 pStatus = "A",
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetRoute(_rt);
+            var _rp = __repository.GetRouteLst(_rt);
 
             var _heliRouteLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
             _heliRouteLst.AddRange(_rp.wLst?.Where(item => item.wVehicle == "HELI").Select(item => new Option { Title = item.wRouteFromCode + "->" + item.wRouteToCode + ", " + item.wRouteFrom + " -> " + item.wRouteTo, Key = item.RowID.ToString() }));

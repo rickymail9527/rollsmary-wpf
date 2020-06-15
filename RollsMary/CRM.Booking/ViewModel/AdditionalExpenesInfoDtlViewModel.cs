@@ -7,8 +7,8 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
-using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -432,7 +432,7 @@ namespace CRM.Booking.ViewModel {
                 return;
             }
             if (this.BookingResult?.RowID > 0) {
-                var _result = new GetUnqualifiedResult {
+                var _result = new CRM.Share.ShareService.GetUnqualifiedResult {
                     wAgentCodeIn = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn,
                     wBookingRid = BookingResult.RowID,
                     wBookingType = "eBooking"
@@ -452,7 +452,7 @@ namespace CRM.Booking.ViewModel {
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.IsOtherReasonVisible = false;
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.IsCancelVisible = false;
 
-                    _result = _param.bData as GetUnqualifiedResult;
+                    _result = _param.bData as CRM.Share.ShareService.GetUnqualifiedResult;
                     if (_result?.wUpdBy > 0) {
                         // Save RF Result
                         var hasError = await this.SaveBookingResult(_result.wUpdBy);
@@ -1310,8 +1310,8 @@ namespace CRM.Booking.ViewModel {
                 case BookingType.AIRTICKET:
                     var airTicket = await Task.Factory.StartNew(() => this.LoadAirTicket(AdditionalExpenseResult.wBookingRid));
                     if (airTicket != null) {
-                        _passenger.BookingFlightTypeName = Utils.GetLookupList("AIR_TICKET_TYPE").FirstOrDefault(x => x.Key == airTicket.wFlightType)?.Title;
-                        _passenger.Currency = Utils.GetLookupList("CURRENCY", false).FirstOrDefault(x => x.Key == airTicket.wCurrCode)?.Title;
+                        _passenger.BookingFlightTypeName = LookupLst.Get("AIR_TICKET_TYPE").FirstOrDefault(x => x.Key == airTicket.wFlightType)?.Title;
+                        _passenger.Currency = LookupLst.Get("CURRENCY", false).FirstOrDefault(x => x.Key == airTicket.wCurrCode)?.Title;
                     }
 
                     break;

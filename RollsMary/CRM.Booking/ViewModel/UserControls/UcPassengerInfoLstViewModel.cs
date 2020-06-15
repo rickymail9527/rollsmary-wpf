@@ -2,6 +2,7 @@
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Booking.View.UserControls;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -261,9 +262,9 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadStatus() {
             if (ParamIn?.bFunctionCd == ViewModelCode.VISAAPPLICATIONPASSENGERLIST) {
-                return Helper.Utils.GetLookupList("VISA_PASSENGER_STATUS");
+                return LookupLst.Get("VISA_PASSENGER_STATUS");
             } else {
-                return Helper.Utils.GetLookupList("HELICOPTER_TICKET_STATUS");
+                return LookupLst.Get("HELICOPTER_TICKET_STATUS");
             }
         }
 

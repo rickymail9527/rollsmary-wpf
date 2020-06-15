@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -424,7 +425,7 @@ namespace CRM.Master.ViewModel {
                         () => _hotelLst = this.LoadHotelLst(),
                         () => _roomLst = this.LoadRoomLst(),
                         () => _currencyLst = this.LoadCurrencyLst(),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"));
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"));
                 });
 
                 HotelLst = _hotelLst;
@@ -438,7 +439,7 @@ namespace CRM.Master.ViewModel {
 
         private ObservableCollection<Option> LoadCurrencyLst() {
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            _lst.AddRange(Helper.Utils.GetLookupList("CURRENCY", false));
+            _lst.AddRange(LookupLst.Get("CURRENCY", false));
 
             return _lst;
         }

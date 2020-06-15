@@ -2,6 +2,7 @@
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -632,19 +633,19 @@ namespace CRM.Booking.ViewModel {
         }
 
         private DataList<Option> LoadFlightType() {
-            return new DataList<Option>(Helper.Utils.GetLookupList(CRMConstant.AirTicketType));
+            return new DataList<Option>(LookupLst.Get(CRMConstant.AirTicketType));
         }
 
         private DataList<Option> LoadIDType() {
-            return new DataList<Option>(Helper.Utils.GetLookupList("ID_TYPE"));
+            return new DataList<Option>(LookupLst.Get("ID_TYPE"));
         }
 
         private DataList<Option> LoadClassCd() {
-            return new DataList<Option>(Helper.Utils.GetLookupList("AIR_CLASS"));
+            return new DataList<Option>(LookupLst.Get("AIR_CLASS"));
         }
 
         private ObservableCollection<Option> LoadStatus() {
-            return Helper.Utils.GetLookupList("PASSENGER_STATUS", false);
+            return LookupLst.Get("PASSENGER_STATUS", false);
         }
 
         private DataList<Option> LoadIsCompAcc() {
@@ -732,7 +733,7 @@ namespace CRM.Booking.ViewModel {
 
             if (rp.msg == "OK") {
                 if (rp.wLst?.Length > 0) {
-                    var _cityLst = Helper.Utils.GetLookupList("CITY", true, false);
+                    var _cityLst = LookupLst.Get("CITY", true, "", false);
                     list = rp.wLst;
                     list.Foreach(x => {
                         x.wDepartureAirportAndCity = x.wDepartureAirport + _cityLst.FirstOrDefault(item => item.Key == x.wDepartAirportCityCd)?.Title;

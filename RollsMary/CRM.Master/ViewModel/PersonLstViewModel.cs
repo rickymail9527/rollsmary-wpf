@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -263,11 +264,11 @@ namespace CRM.Master.ViewModel {
         }
 
         private ObservableCollection<Option> LoadPersonRole() {
-            return Helper.Utils.GetLookupList("PERSON_ROLE");
+            return LookupLst.Get("PERSON_ROLE");
         }
 
         private ObservableCollection<Option> LoadStatus() {
-            var _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS", false);
+            var _statusLst = LookupLst.Get("COMMON_STATUS", false);
             _statusLst.Insert(0, new Option { Title = string.Empty, Key = " " });
 
             return _statusLst;

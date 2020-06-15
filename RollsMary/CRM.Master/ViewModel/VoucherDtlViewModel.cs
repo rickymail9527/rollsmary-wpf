@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -402,9 +403,9 @@ namespace CRM.Master.ViewModel {
                     Parallel.Invoke(
                         () => _counterLst = this.LoadCounterLst(),
                         () => _compLineGrpLst = this.LoadCompanyLineGrp(),
-                        () => _currencyLst = Helper.Utils.GetLookupList("CURRENCY", false),
-                        () => _voucherTypeLst = Helper.Utils.GetLookupList("VOUCHER_TYPE", false),
-                        () => _voucherStatusLst = Helper.Utils.GetLookupList("VOUCHER_STATUS", false));
+                        () => _currencyLst = LookupLst.Get("CURRENCY", false),
+                        () => _voucherTypeLst = LookupLst.Get("VOUCHER_TYPE", false),
+                        () => _voucherStatusLst = LookupLst.Get("VOUCHER_STATUS", false));
                 });
 
                 this.CounterLst = _counterLst;

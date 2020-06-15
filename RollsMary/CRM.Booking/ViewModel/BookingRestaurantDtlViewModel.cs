@@ -4,7 +4,6 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
-using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
 using CRM.Share.ViewModel.UserControls;
@@ -197,8 +196,8 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => IsCounterViewEnable, ref __isCounterViewEnable, value); }
         }
 
-        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
+        private CRM.Share.ShareService.GetDocumentByRefTableRt __getDocumentByRefTableRt;
+        public CRM.Share.ShareService.GetDocumentByRefTableRt GetDocumentByRefTableRt {
             get { return __getDocumentByRefTableRt ?? (__getDocumentByRefTableRt = UcDocumentLstVM.GetDocumentByRefTableRt); }
         }
 
@@ -208,8 +207,8 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => RestaurantSettingResult, ref __restaurantSettingResult, value); }
         }
 
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
@@ -546,7 +545,7 @@ namespace CRM.Booking.ViewModel {
 
         public async override void Run_UnqualifiedCommand() {
             if (this.BookingResult?.RowID > 0) {
-                var result = new GetUnqualifiedResult {
+                var result = new CRM.Share.ShareService.GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
                     wBookingRid = this.BookingResult.RowID,
                     wBookingType = "eBooking"
@@ -566,7 +565,7 @@ namespace CRM.Booking.ViewModel {
                     UcDebitDateVM.IsOtherReasonVisible = false;
                     UcDebitDateVM.IsCancelVisible = false;
 
-                    result = _param.bData as GetUnqualifiedResult;
+                    result = _param.bData as CRM.Share.ShareService.GetUnqualifiedResult;
                     if (result?.wUpdBy > 0) {
                         // Save Result
                         var hasError = await this.SaveBookingResult(result.wUpdBy);
@@ -636,10 +635,10 @@ namespace CRM.Booking.ViewModel {
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
-                        () => _diningAreaLst = Utils.GetLookupList("DINING_AREA", false),
+                        () => _diningAreaLst = LookupLst.Get("DINING_AREA", false),
                         () => _travelAgencyList = Share.Global.OptionLst.TravelAgencyLst.GetRestaurantTravelAgencyLst(),
                         () => _restaurantLst = LoadRestaurant(),
-                        () => _currencyLst = Utils.GetLookupList("CURRENCY"));
+                        () => _currencyLst = LookupLst.Get("CURRENCY"));
                 });
 
                 DiningAreaLst = _diningAreaLst;
@@ -652,20 +651,17 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadRestaurant() {
-            var _restaurantLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " " } };
+            var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " " } };
 
             var _rt = new GetRestaurantSettingsRt() {
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                pStatus = string.Empty,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
             var _rp = __repository.GetRestaurantSettings(_rt);
-            _restaurantLst.AddRange(_rp.wLst?.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == "A" }));
+            _lst.AddRange(_rp.wLst?.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == "A" }));
 
-            return _restaurantLst;
+            return _lst;
         }
         #endregion
 

@@ -1,7 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.ShareService;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -203,7 +203,7 @@ namespace CRM.Booking.ViewModel {
         #region Load Data
         private async Task LoadSearchPanelData() {
             try {
-                GetHotel_ShareRp _hotelRp = null;
+                CRM.Share.ShareService.GetHotelLstRp _hotelRp = null;
                 ObservableCollection<Option> _paymentMethodLst = null;
                 ObservableCollection<Option> _actionLst = null;
 
@@ -211,8 +211,8 @@ namespace CRM.Booking.ViewModel {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _hotelRp = this.LoadHotelData(),
-                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE_HOTEL", true, true),
-                        () => _actionLst = Helper.Utils.GetLookupList("HOTEL_BOOKING_ACTION", true, false)
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE_HOTEL", true, "", true),
+                        () => _actionLst = LookupLst.Get("HOTEL_BOOKING_ACTION", true, "", false)
                     );
                 });
 
@@ -226,11 +226,11 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetHotel_ShareRp LoadHotelData() {
+        private CRM.Share.ShareService.GetHotelLstRp LoadHotelData() {
             return CRM.Share.Global.OptionLst.HotelLst.Get(false);
         }
 
-        private ObservableCollection<Option> LoadHotelDataCallback(GetHotel_ShareRp _rp) {
+        private ObservableCollection<Option> LoadHotelDataCallback(CRM.Share.ShareService.GetHotelLstRp _rp) {
             var _lst = new ObservableCollection<Option> { new Option { Key = "0", Title = string.Empty } };
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 _lst.AddRange(_rp.wLst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString(), wDescr = result.wRegion }));

@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
@@ -421,7 +422,7 @@ namespace CRM.Master.ViewModel {
 
                 await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"),
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"),
                         () => _departmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDeptWithCode),
                         () => _hotelLst = this.LoadHotelLst(),
                         () => this.LoadRoom(0));

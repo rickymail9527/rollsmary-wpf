@@ -28,13 +28,13 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetLookUp")]
-        GetLookUpRp GetLookUp(GetLookUpRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetLookUpLst")]
+        GetLookUpLstRp GetLookUpLst(GetLookUpLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetLookUpType")]
-        GetLookUpTypeRp GetLookUpType();
+        GetLookUpTypeRp GetLookUpType(GetLookUpTypeRt pRt);
         #endregion
 
         #region Hotel、Room、Allotment、Quantity、Price
@@ -257,11 +257,6 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAirportLst")]
         GetAirportLstRp GetAirportLst(GetAirportLstRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAirport")]
-        GetAirportRp GetAirport(GetAirportRt pRt);
         #endregion
 
         #region Client

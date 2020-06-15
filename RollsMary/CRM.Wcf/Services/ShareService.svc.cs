@@ -28,11 +28,11 @@ namespace CRM.Wcf.Services {
         }
 
         #region Route
-        public GetRoute_ShareRp GetRoute(GetRoute_ShareRt pRt) {
-            var _rp = new GetRoute_ShareRp();
+        public GetRouteLstRp GetRouteLst(GetRouteLstRt pRt) {
+            var _rp = new GetRouteLstRp();
             string _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetRoute(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetRouteLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
@@ -40,8 +40,8 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region TicketCollectionPoint
-        public GetTicketCollectionPoint_ShareRp GetTicketCollectionPoint(GetTicketCollectionPoint_ShareRt pRt) {
-            var _rp = new GetTicketCollectionPoint_ShareRp();
+        public GetTicketCollectionPointRp GetTicketCollectionPoint(GetTicketCollectionPointRt pRt) {
+            var _rp = new GetTicketCollectionPointRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetTicketCollectionPoint(pRt, ref _msg), ref _msg);
@@ -52,8 +52,8 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region Voucher
-        public GetVoucher_ShareRp GetVoucher(GetVoucher_ShareRt pRt) {
-            var _rp = new GetVoucher_ShareRp();
+        public GetVoucherRp GetVoucher(GetVoucherRt pRt) {
+            var _rp = new GetVoucherRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetVoucher(pRt, ref _msg), ref _msg);
@@ -64,8 +64,8 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region User
-        public GetMUsr_ById_ShareRp GetMUsr_ById(GetMUsr_ById_ShareRt pRt) {
-            var _rp = new GetMUsr_ById_ShareRp();
+        public GetMUsr_ByIdRp GetMUsr_ById(GetMUsr_ByIdRt pRt) {
+            var _rp = new GetMUsr_ByIdRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetMUsr_ById(pRt, ref _msg), ref _msg);
@@ -84,8 +84,8 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetUsers_ByDept_ShareRp GetUsers_ByDept(GetUsers_ByDept_ShareRt pRt) {
-            var _rp = new GetUsers_ByDept_ShareRp();
+        public GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt) {
+            var _rp = new GetUsers_ByDeptRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetUsers_ByDept(pRt, ref _msg), ref _msg);
@@ -94,8 +94,8 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetDeptFollowUser_ShareRp GetDeptFollowUser(GetDeptFollowUser_ShareRt pRt) {
-            var _rp = new GetDeptFollowUser_ShareRp();
+        public GetDeptFollowUserRp GetDeptFollowUser(GetDeptFollowUserRt pRt) {
+            var _rp = new GetDeptFollowUserRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetDeptFollowUser(pRt, ref _msg), ref _msg);
@@ -106,8 +106,8 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region Get Agent/Auth List
-        public GetAgentAuthList_AgentCode_ShareRp GetAgentAuthList_AgentCode(GetAgentAuthList_AgentCode_ShareRt pRt) {
-            var _rp = new GetAgentAuthList_AgentCode_ShareRp();
+        public GetAgentAuthList_AgentCodeRp GetAgentAuthList_AgentCode(GetAgentAuthList_AgentCodeRt pRt) {
+            var _rp = new GetAgentAuthList_AgentCodeRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetAgentAuthList_ByAgentCode(pRt, ref _msg), ref _msg);
@@ -116,8 +116,8 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentAuthListDtl_ByAgentCodeIn_ShareRp GetAgentAuthListDtl_ByAgentCodeIn(GetAgentAuthListDtl_ByAgentCodeIn_ShareRt pRt) {
-            var _rp = new GetAgentAuthListDtl_ByAgentCodeIn_ShareRp();
+        public GetAgentAuthListDtl_ByAgentCodeInRp GetAgentAuthListDtl_ByAgentCodeIn(GetAgentAuthListDtl_ByAgentCodeInRt pRt) {
+            var _rp = new GetAgentAuthListDtl_ByAgentCodeInRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetAgentAuthListDtl_ByAgentCodeIn(pRt, ref _msg), ref _msg);
@@ -126,8 +126,8 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentAuthList_ByCName_ShareRp GetAgentAuthList_ByCName(GetAgentAuthList_ByCName_ShareRt pRt) {
-            var _rp = new GetAgentAuthList_ByCName_ShareRp();
+        public GetAgentAuthList_ByCNameRp GetAgentAuthList_ByCName(GetAgentAuthList_ByCNameRt pRt) {
+            var _rp = new GetAgentAuthList_ByCNameRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetAgentAuthList_ByCName(pRt, ref _msg), ref _msg);
@@ -136,8 +136,8 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt pRt) {
-            var _rp = new GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp();
+        public GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt) {
+            var _rp = new GetAgentAuthList_ByAgentCodeInForPassengerRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetAgentAuthList_ByAgentCodeInForPassenger(pRt, ref _msg), ref _msg);
@@ -148,11 +148,11 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region Hotel
-        public GetHotel_ShareRp GetHotel(GetHotel_ShareRt pRt) {
-            var _rp = new GetHotel_ShareRp();
+        public GetHotelLstRp GetHotelLst(GetHotelLstRt pRt) {
+            var _rp = new GetHotelLstRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetHotel(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetHotelLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
@@ -160,8 +160,8 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region Task Sheet
-        public SetTaskSheet_ShareRp SetTaskSheet(SetTaskSheet_ShareRt pRt, ActionType type) {
-            var _rp = new SetTaskSheet_ShareRp();
+        public SetTaskSheetRp SetTaskSheet(SetTaskSheetRt pRt, ActionType type) {
+            var _rp = new SetTaskSheetRp();
             int? _errCode = 0;
             var _msg = string.Empty;
 
@@ -172,8 +172,8 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetTaskSheet_ShareRp GetTaskSheet(GetTaskSheet_ShareRt pRt) {
-            var _rp = new GetTaskSheet_ShareRp();
+        public GetTaskSheetRp GetTaskSheet(GetTaskSheetRt pRt) {
+            var _rp = new GetTaskSheetRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetTaskSheet(pRt, ref _msg), ref _msg);
@@ -182,8 +182,8 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetTaskSheetLst_Base_ShareRp GetTaskSheetLst_Base(GetTaskSheetLst_Base_ShareRt pRt) {
-            var _rp = new GetTaskSheetLst_Base_ShareRp();
+        public GetTaskSheetLst_BaseRp GetTaskSheetLst_Base(GetTaskSheetLst_BaseRt pRt) {
+            var _rp = new GetTaskSheetLst_BaseRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetTaskSheetLst_Base(pRt, ref _msg), ref _msg);
@@ -192,8 +192,8 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetTaskSheetUsr_ShareRp SetTaskSheetUsr(SetTaskSheetUsr_ShareRt pRt, ActionType type) {
-            var _rp = new GetTaskSheetUsr_ShareRp();
+        public GetTaskSheetUsrRp SetTaskSheetUsr(SetTaskSheetUsrRt pRt, ActionType type) {
+            var _rp = new GetTaskSheetUsrRp();
             int? _errCode = 0;
             var _msg = string.Empty;
 
@@ -216,8 +216,8 @@ namespace CRM.Wcf.Services {
         }
 
 
-        public GetTaskSheetTypeLst_ShareRp GetTaskSheetTypeLst(GetTaskSheetTypeLst_ShareRt pRt) {
-            var _rp = new GetTaskSheetTypeLst_ShareRp();
+        public GetTaskSheetTypeLstRp GetTaskSheetTypeLst(GetTaskSheetTypeLstRt pRt) {
+            var _rp = new GetTaskSheetTypeLstRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetTaskSheetTypeLst(pRt, ref _msg), ref _msg);
@@ -228,8 +228,8 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region Travel Package
-        public GetTravelPackageList_ShareRp GetTravelPackageList(GetTravelPackageList_ShareRt pRt) {
-            var _rp = new GetTravelPackageList_ShareRp();
+        public GetTravelPackageListRp GetTravelPackageList(GetTravelPackageListRt pRt) {
+            var _rp = new GetTravelPackageListRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetTravelPackageList(pRt, ref _msg), ref _msg);
@@ -240,8 +240,8 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region SMS
-        public GetSMSHistory_ShareRp GetSMSHistory(GetSMSHistory_ShareRt pRt) {
-            var _rp = new GetSMSHistory_ShareRp();
+        public GetSMSHistoryRp GetSMSHistory(GetSMSHistoryRt pRt) {
+            var _rp = new GetSMSHistoryRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetSMSHistory(pRt, ref _msg), ref _msg);
@@ -270,8 +270,8 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetSMSTemplateByPrefix_ShareRp GetSMSTemplateByPrefix(GetSMSTemplateByPrefix_ShareRt pRt) {
-            var _rp = new GetSMSTemplateByPrefix_ShareRp();
+        public GetSMSTemplateByPrefixRp GetSMSTemplateByPrefix(GetSMSTemplateByPrefixRt pRt) {
+            var _rp = new GetSMSTemplateByPrefixRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetSMSTemplateByPrefix(pRt, ref _msg), ref _msg);
@@ -363,8 +363,8 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region Document
-        public SetDocument_ShareRp SetDocument(SetDocument_ShareRt pRt) {
-            var _rp = new SetDocument_ShareRp();
+        public SetDocumentRp SetDocument(SetDocumentRt pRt) {
+            var _rp = new SetDocumentRp();
             int? _errCode = 0;
             var _msg = string.Empty;
 
@@ -375,8 +375,8 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetDocumentByRefTable_ShareRp GetDocumentByRefTable(GetDocumentByRefTable_ShareRt pRt) {
-            var _rp = new GetDocumentByRefTable_ShareRp();
+        public GetDocumentByRefTableRp GetDocumentByRefTable(GetDocumentByRefTableRt pRt) {
+            var _rp = new GetDocumentByRefTableRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetDocumentByRefTable(pRt, ref _msg), ref _msg);
@@ -529,8 +529,8 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region Booking
-        public GetBooking_ShareRp GetBooking(GetBooking_ShareRt pRt) {
-            var _rp = new GetBooking_ShareRp();
+        public GetBookingRp GetBooking(GetBookingRt pRt) {
+            var _rp = new GetBookingRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetBooking(pRt, ref _msg), ref _msg);
@@ -539,41 +539,41 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt) {
-            var _rp = new GetRoomBookingRefNoForShareRp();
+        public GetRoomBookingRefNoRp GetRoomBookingRefNo(GetRoomBookingRefNoRt pRt) {
+            var _rp = new GetRoomBookingRefNoRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetRoomBookingRefNoForShare(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetRoomBookingRefNo(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
         }
 
-        public GetHotelRequestNoForShareRp GetHotelRequestNoForShare(GetHotelRequestNoForShareRt pRt) {
-            var _rp = new GetHotelRequestNoForShareRp();
+        public GetHotelRequestNoRp GetHotelRequestNo(GetHotelRequestNoRt pRt) {
+            var _rp = new GetHotelRequestNoRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetHotelRequestNoForShare(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetHotelRequestNo(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
         }
 
-        public GetPurchaseLotNoForShareRp GetPurchaseLotNoForShare(GetPurchaseLotNoForShareRt pRt) {
-            var _rp = new GetPurchaseLotNoForShareRp();
+        public GetPurchaseLotNoRp GetPurchaseLotNo(GetPurchaseLotNoRt pRt) {
+            var _rp = new GetPurchaseLotNoRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetPurchaseLotNoForShare(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetPurchaseLotNo(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
         }
 
-        public GetStockSalesRefNoForShareRp GetStockSalesRefNoForShare(GetStockSalesRefNoForShareRt pRt) {
-            var _rp = new GetStockSalesRefNoForShareRp();
+        public GetStockSalesRefNoRp GetStockSalesRefNo(GetStockSalesRefNoRt pRt) {
+            var _rp = new GetStockSalesRefNoRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetStockSalesRefNoForShare(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetStockSalesRefNo(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
@@ -591,11 +591,11 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region Airport
-        public GetAirportLstForShareRp GetAirportLst(GetAirportLstForShareRt pRt) {
-            var _rp = new GetAirportLstForShareRp();
+        public GetAirportLstRp GetAirportLst(GetAirportLstRt pRt) {
+            var _rp = new GetAirportLstRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetAirportLstForShare(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetAirportLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
@@ -603,11 +603,11 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region TravelAgency
-        public GetTravelAgencyList_ShareRp GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt) {
-            var _rp = new GetTravelAgencyList_ShareRp();
+        public GetTravelAgencyLstRp GetTravelAgencyLst(GetTravelAgencyLstRt pRt) {
+            var _rp = new GetTravelAgencyLstRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetTravelAgencyList(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetTravelAgencyLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
@@ -615,11 +615,11 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region Complaint
-        public GetComplaintForShareRp GetComplaintForShare(GetComplaintForShareRt pRt) {
-            var _rp = new GetComplaintForShareRp();
+        public GetComplaintRp GetComplaint(GetComplaintRt pRt) {
+            var _rp = new GetComplaintRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetComplaintForShare(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetComplaint(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
@@ -627,8 +627,8 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region GetServiceCounter
-        public GetServiceCounter_ShareRp GetServiceCounterLst() {
-            var _rp = new GetServiceCounter_ShareRp();
+        public GetServiceCounterRp GetServiceCounterLst() {
+            var _rp = new GetServiceCounterRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetServiceCounter(ref _msg), ref _msg);
@@ -637,8 +637,8 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetServiceCounterDeptTel_ShareRp GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt) {
-            var _rp = new GetServiceCounterDeptTel_ShareRp();
+        public GetServiceCounterDeptTelRp GetServiceCounterDeptTel(GetServiceCounterDeptTelRt pRt) {
+            var _rp = new GetServiceCounterDeptTelRp();
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetServiceCounterDeptTel(pRt, ref _msg), ref _msg);

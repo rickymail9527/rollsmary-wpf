@@ -125,7 +125,7 @@ namespace CRM.Share.ViewModel.UserControls {
 
         private List<Option> LoadTravelPackageLst() {
             List<Option> _travelPackageLst = new List<Option>();
-            var _rt = new GetTravelPackageList_ShareRt() { pStatus = 'P', bIp = LoginInfo.wCurrentIp };
+            var _rt = new GetTravelPackageListRt() { pStatus = 'P', bIp = LoginInfo.wCurrentIp };
             var _rp = __repository.GetTravelPackageList(_rt);
             if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
                 _travelPackageLst.Add(new Option { Title = string.Empty, Key = " " });

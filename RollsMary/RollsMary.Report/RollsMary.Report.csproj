@@ -349,22 +349,22 @@
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetExcelReportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetExpenseType_ReportRp.datasource">
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetExpenseTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetFilterParamLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetHotel_ReportRp.datasource">
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetHotelLst_ReportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetRoute_ReportRp.datasource">
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetRouteLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetServiceCounter_ReportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetTravelAgencyList_ReportRp.datasource">
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetTravelAgencyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ReportService\ReportService.wsdl" />

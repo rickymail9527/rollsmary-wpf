@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View;
 using GalaSoft.MvvmLight.Command;
@@ -791,19 +792,19 @@ namespace CRM.Booking.ViewModel {
         private DataList<Option> LoadHotelRequest() {
             var _hotelLst = new DataList<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
 
-            var _rt = new GetHotelRt {
+            var _rt = new GetHotelLstRt {
                 pOnlyBaseHotel = 'Y',
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetHotel(_rt);
-            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, IsEnabled = item.wStatus == 'A' }));
+            var _rp = __repository.GetHotelLst(_rt);
+            _hotelLst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, IsEnabled = item.wStatus == 'A' }));
 
             return _hotelLst;
         }
 
         private DataList<Option> LoadRegion() {
-            return new DataList<Option>(Helper.Utils.GetLookupList("REGION", true, true));
+            return new DataList<Option>(LookupLst.Get("REGION", true, "", true));
         }
 
         private DataList<Option> LoadReqCounter() {
@@ -818,11 +819,11 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadStatus() {
-            return Helper.Utils.GetLookupList("HOTEL_BOOKING_STATUS", false);
+            return LookupLst.Get("HOTEL_BOOKING_STATUS", false);
         }
 
         private ObservableCollection<Option> LoadTaskType() {
-            return Helper.Utils.GetLookupList("HOTEL_REQUEST_TASK_TYPE");
+            return LookupLst.Get("HOTEL_REQUEST_TASK_TYPE");
         }
 
         private DataList<Option> LoadYesOrNo() {

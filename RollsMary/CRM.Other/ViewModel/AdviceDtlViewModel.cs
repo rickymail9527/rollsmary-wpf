@@ -31,7 +31,7 @@ namespace CRM.Other.ViewModel {
         }
         #region private properties
         private IOtherRepository _repository;
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
+        private GetTaskSheetLst_BaseRt __taskSheetLstRt;
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
         #endregion private properties
         public AdviceDtlViewModel(IOtherRepository pRepository) {
@@ -241,7 +241,7 @@ namespace CRM.Other.ViewModel {
             }
         }
 
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        public GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstViewModel.TaskSheetLstRt); }
         }
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {

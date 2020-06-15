@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -205,7 +206,7 @@ namespace CRM.Master.ViewModel {
         #region PRIVATE FUNCTION
         private void LoadDropDownData() {
             DepartmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
-            ContactTypeLst.AddRange(Helper.Utils.GetLookupList("CONTACT_TYPE"));
+            ContactTypeLst.AddRange(LookupLst.Get("CONTACT_TYPE"));
         }
 
         private bool CompareSeviceCounterContactDtl() {

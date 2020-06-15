@@ -313,10 +313,10 @@ namespace CRM.Booking.ViewModel {
                         () => _departmentLst = this.LoadDepartment(),
                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetTravelPkgTravelAgencyLst(),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
-                        () => _cityLst = Helper.Utils.GetLookupList(CRMConstant.City),
-                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE"),
-                        () => _travelPkgTypeLst = Helper.Utils.GetLookupList(CRMConstant.PackageType),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList(CRMConstant.TravelPackageStatus, false));
+                        () => _cityLst = LookupLst.Get(CRMConstant.City),
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE"),
+                        () => _travelPkgTypeLst = LookupLst.Get(CRMConstant.PackageType),
+                        () => _bookingStatusLst = LookupLst.Get(CRMConstant.TravelPackageStatus, false));
                 });
 
                 DepartmentLst = _departmentLst;

@@ -322,9 +322,9 @@ namespace CRM.Booking.ViewModel {
                         () => _isTicketCollectedLst = this.LoadIsTicketCollected(),
                         () => _ticketCollectionLst = this.LoadTicketCollectionPoint(),
                         () => _airportLst = this.LoadAirport(),
-                        () => _flightTypeLst = Helper.Utils.GetLookupList(CRMConstant.AirTicketType),
-                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("AIR_TICKET_BOOKING_STATUS", false));
+                        () => _flightTypeLst = LookupLst.Get(CRMConstant.AirTicketType),
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE", true),
+                        () => _bookingStatusLst = LookupLst.Get("AIR_TICKET_BOOKING_STATUS", false));
                 });
 
                 DepartmentLst = _departmentLst;
@@ -366,9 +366,9 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadTicketCollectionPoint() {
             var _rt = new GetTicketCollectionPointRt() {
-                pBookingType = "AIRTICKET",
                 pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
+                pBookingType = "AIRTICKET",
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
             var _rp = __repository.GetTicketCollectionPoint(_rt);
@@ -456,7 +456,7 @@ namespace CRM.Booking.ViewModel {
 
             if (rp.msg == "OK") {
                 if (rp.wLst?.Length > 0) {
-                    var _cityLst = Helper.Utils.GetLookupList("CITY", true, false);
+                    var _cityLst = LookupLst.Get("CITY", true, "", false);
                     list = rp.wLst;
                     list.Foreach(x => {
                         x.wFirstDepartureAirportAndCity = x.wFirstDepartureAirport + _cityLst.FirstOrDefault(m => m.Key == x.wFirstDepartAirportCityCd)?.Title;

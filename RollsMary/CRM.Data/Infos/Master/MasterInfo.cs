@@ -3,7 +3,6 @@ using CRM.Data.Helpers;
 using CRM.Data.RequestModels.Master;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
@@ -106,13 +105,13 @@ namespace CRM.Data.Infos.Master {
             ), pRt, ref _msg);
 
             pErrCode = _errCode;
-            pMsg = _msg.IsNull(pMsg);
+            pMsg = _msg;
 
             return _result;
         }
 
-        public List<GetLookUpResult> GetLookUp(GetLookUpRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetLookUp(
+        public List<GetLookUpLstResult> GetLookUpLst(GetLookUpLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetLookUpLst(
                 pRt.pType,
                 pRt.pCode,
                 pRt.pTitle,
@@ -125,8 +124,8 @@ namespace CRM.Data.Infos.Master {
             return _lst;
         }
 
-        public List<GetLookUpTypeResult> GetLookUpType(ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetLookUpType(), null, ref pMsg);
+        public List<GetLookUpTypeResult> GetLookUpType(GetLookUpTypeRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetLookUpType(pRt.pStatus), null, ref pMsg);
 
             return _lst;
         }
@@ -813,12 +812,6 @@ namespace CRM.Data.Infos.Master {
                 pRt.bPageSize,
                 pRt.bPageNum
             ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetAirportForMasterResult> GetAirport(GetAirportRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetAirportForMaster(), pRt, ref pMsg);
 
             return _lst;
         }

@@ -7,8 +7,8 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
-using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
 using CRM.Share.ViewModel.UserControls;
@@ -206,13 +206,13 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => VoucherLst, ref __voucherLst, value); }
         }
 
-        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
+        private CRM.Share.ShareService.GetDocumentByRefTableRt __getDocumentByRefTableRt;
+        public CRM.Share.ShareService.GetDocumentByRefTableRt GetDocumentByRefTableRt {
             get { return __getDocumentByRefTableRt ?? (__getDocumentByRefTableRt = UcDocumentLstVM.GetDocumentByRefTableRt); }
         }
 
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
@@ -773,7 +773,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (this.BookingResult.RowID > 0) {
-                var _result = new GetUnqualifiedResult() {
+                var _result = new CRM.Share.ShareService.GetUnqualifiedResult() {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
                     wBookingRid = this.BookingResult.RowID,
                     wBookingType = "eBooking"
@@ -796,7 +796,7 @@ namespace CRM.Booking.ViewModel {
 
                     UpdatePassengerStatus(BookingHeliResult.wBookingStatus);
 
-                    _result = _param.bData as GetUnqualifiedResult;
+                    _result = _param.bData as CRM.Share.ShareService.GetUnqualifiedResult;
                     if (_result?.wUpdBy > 0) {
                         // Save Result
                         var hasError = await this.SaveBookingResult(_result.wUpdBy);
@@ -1053,11 +1053,11 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
-                        () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _supplierLst = Utils.GetLookupList("HELICOPTER_BOOKING_LOCATION"),
-                        () => _locationLst = Utils.GetLookupList("HELICOPTER_BOOKING_LOCATION"),
-                        () => _routeLst = this.LoadRoute());
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE"),
+                        () => _giftReasonLst = LookupLst.Get(CRMConstant.GiftReason),
+                        () => _supplierLst = LookupLst.Get("HELICOPTER_BOOKING_LOCATION"),
+                        () => _locationLst = LookupLst.Get("HELICOPTER_BOOKING_LOCATION"),
+                        () => _routeLst = CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst(true));
                 });
 
                 PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR"));
@@ -1068,10 +1068,6 @@ namespace CRM.Booking.ViewModel {
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
-        }
-
-        private ObservableCollection<Option> LoadRoute() {
-            return CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst(true);
         }
 
         private void LoadProgramAgentLst() {
@@ -2372,7 +2368,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void AddVoucherLst(ModelBase pRtn) {
-            var _lst = pRtn.bData as List<GetVoucherResult>;
+            var _lst = pRtn.bData as List<CRM.Share.ShareService.GetVoucherResult>;
 
             if (_lst?.Count > 0) {
                 foreach (var item in _lst) {

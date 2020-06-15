@@ -11,7 +11,7 @@ namespace CRM.Booking.Service {
 
         GetTicketCollectionPointRp GetTicketCollectionPoint(GetTicketCollectionPointRt pRt);
 
-        GetRouteRp GetRoute(GetRouteRt pRt);
+        GetRouteLstRp GetRouteLst(GetRouteLstRt pRt);
 
         GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt);
 
@@ -36,7 +36,7 @@ namespace CRM.Booking.Service {
 
         GetExpenseSubtypeRp GetExpenseSubtype(GetExpenseSubtypeRt pRt);
 
-        GetSpaListRp GetSpaList(GetSpaListRt pRt);
+        GetSpaLstRp GetSpaLst(GetSpaLstRt pRt);
         #endregion
 
         #region 門票
@@ -50,7 +50,7 @@ namespace CRM.Booking.Service {
 
         GetShowTicketPriceByBookingShowIdRp GetShowTicketPriceByBookingShowID(GetShowTicketPriceByBookingShowIdRt pRt);
 
-        GetShowRp GetShow(GetShowRt pRt);
+        GetShowLstRp GetShowLst(GetShowLstRt pRt);
         #endregion
 
         #region 警察開路
@@ -400,10 +400,10 @@ namespace CRM.Booking.Service {
 
         SetTravelAgencyInvoiceRp SetTravelAgencyInvoice(SetTravelAgencyInvoiceRt pRt, ActionType pType);
 
-        GetTravelAgencyListRp GetTravelAgencyList(GetTravelAgencyListRt pRt);
+        GetTravelAgencyLstRp GetTravelAgencyLst(GetTravelAgencyLstRt pRt);
 
         GetAirportListForBookingRp GetAirportList(GetAirportListForBookingRt pRt);
 
-        GetHotelRp GetHotel(GetHotelRt pRt);
+        GetHotelLstRp GetHotelLst(GetHotelLstRt pRt);
     }
 }

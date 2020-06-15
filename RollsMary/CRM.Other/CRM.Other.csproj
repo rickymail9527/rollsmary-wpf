@@ -86,7 +86,6 @@
     <Compile Include="Helper\MaryToReactFunction.cs" />
     <Compile Include="Helper\MenuHandler.cs" />
     <Compile Include="Helper\SerializeLoginInfo.cs" />
-    <Compile Include="Helper\Utils.cs" />
     <Compile Include="Model\Extend\GetComplaintLstResult.cs" />
     <Compile Include="Model\Extend\GetAdviceLstResult.cs" />
     <Compile Include="Model\Extend\GetPointsTradingHistoryLstResult.cs" />

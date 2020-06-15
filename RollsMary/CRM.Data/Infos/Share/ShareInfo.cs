@@ -59,14 +59,10 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region Route
-        public List<GetRoute_ShareResult> GetRoute(GetRoute_ShareRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetRoute_Share(
-                pRt.pRouteFrom,
-                pRt.pRouteTo,
+        public List<GetRouteLst_ShareResult> GetRouteLst(GetRouteLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetRouteLst_Share(
                 pRt.pVehicle,
                 pRt.pStatus,
-                pRt.bPageSize,
-                pRt.bPageNum,
                 pRt.pLangCd
             ), pRt, ref pMsg);
 
@@ -75,7 +71,7 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region TicketCollectionPoint
-        public List<GetTicketCollectionPoint_ShareResult> GetTicketCollectionPoint(GetTicketCollectionPoint_ShareRt pRt, ref string pMsg) {
+        public List<GetTicketCollectionPoint_ShareResult> GetTicketCollectionPoint(GetTicketCollectionPointRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetTicketCollectionPoint_Share(), pRt, ref pMsg);
 
             return _lst;
@@ -83,7 +79,7 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region Voucher
-        public List<GetVoucherResult> GetVoucher(GetVoucher_ShareRt pRt, ref string pMsg) {
+        public List<GetVoucherResult> GetVoucher(GetVoucherRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetVoucher(
                 pRt.pCounterRID,
                 pRt.pCorpordateRID,
@@ -102,7 +98,7 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region User
-        public List<GetMUsr_ById_ShareResult> GetMUsr_ById(GetMUsr_ById_ShareRt pRt, ref string pMsg) {
+        public List<GetMUsr_ById_ShareResult> GetMUsr_ById(GetMUsr_ByIdRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetMUsr_ById_Share(
                 pRt.pRowId,
                 pRt.pLangCd
@@ -120,7 +116,7 @@ namespace CRM.Data.Infos.Share {
             return _lst;
         }
 
-        public List<GetUsers_ByDeptResult> GetUsers_ByDept(GetUsers_ByDept_ShareRt pRt, ref string pMsg) {
+        public List<GetUsers_ByDeptResult> GetUsers_ByDept(GetUsers_ByDeptRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetUsers_ByDept(
                 pRt.pDept,
                 pRt.pStatus,
@@ -130,7 +126,7 @@ namespace CRM.Data.Infos.Share {
             return _lst;
         }
 
-        public List<GetDeptFollowUserResult> GetDeptFollowUser(GetDeptFollowUser_ShareRt pRt, ref string pMsg) {
+        public List<GetDeptFollowUserResult> GetDeptFollowUser(GetDeptFollowUserRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetDeptFollowUser(pRt.pAgentCodeIn), pRt, ref pMsg);
 
             return _lst;
@@ -138,7 +134,7 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region Get Agent/Auth List
-        public List<GetAgentAuthList_ByAgentCodeInResult> GetAgentAuthList_ByAgentCode(GetAgentAuthList_AgentCode_ShareRt pRt, ref string pMsg) {
+        public List<GetAgentAuthList_ByAgentCodeInResult> GetAgentAuthList_ByAgentCode(GetAgentAuthList_AgentCodeRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetAgentAuthList_ByAgentCodeIn(
                 pRt.pAgentCode,
                 pRt.pLangCd
@@ -147,7 +143,7 @@ namespace CRM.Data.Infos.Share {
             return _lst;
         }
 
-        public List<GetAgentAuthListDtl_ByAgentCodeInResult> GetAgentAuthListDtl_ByAgentCodeIn(GetAgentAuthListDtl_ByAgentCodeIn_ShareRt pRt, ref string pMsg) {
+        public List<GetAgentAuthListDtl_ByAgentCodeInResult> GetAgentAuthListDtl_ByAgentCodeIn(GetAgentAuthListDtl_ByAgentCodeInRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetAgentAuthListDtl_ByAgentCodeIn(
                 pRt.pAgentCodeIn,
                 pRt.pLangCd
@@ -156,7 +152,7 @@ namespace CRM.Data.Infos.Share {
             return _lst;
         }
 
-        public List<GetAgentAuthList_ByCNameResult> GetAgentAuthList_ByCName(GetAgentAuthList_ByCName_ShareRt pRt, ref string pMsg) {
+        public List<GetAgentAuthList_ByCNameResult> GetAgentAuthList_ByCName(GetAgentAuthList_ByCNameRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetAgentAuthList_ByCName(
                 pRt.pCName,
                 pRt.pType,
@@ -166,7 +162,7 @@ namespace CRM.Data.Infos.Share {
             return _lst;
         }
 
-        public List<GetAgentAuthList_ByAgentCodeInForPassenger_ShareResult> GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt pRt, ref string pMsg) {
+        public List<GetAgentAuthList_ByAgentCodeInForPassenger_ShareResult> GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetAgentAuthList_ByAgentCodeInForPassenger_Share(
                 pRt.pAgentCodeIn,
                 pRt.pType,
@@ -179,15 +175,15 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region Hotel
-        public List<GetHotel_ShareResult> GetHotel(GetHotel_ShareRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetHotel_Share(pRt.pStatus, pRt.pLangCd), pRt, ref pMsg);
+        public List<GetHotelLst_ShareResult> GetHotelLst(GetHotelLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetHotelLst_Share(pRt.pStatus, pRt.pLangCd), pRt, ref pMsg);
 
             return _lst;
         }
         #endregion
 
         #region Task Sheet
-        public List<SetTaskSheetResult> SetTaskSheet(SetTaskSheet_ShareRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
+        public List<SetTaskSheetResult> SetTaskSheet(SetTaskSheetRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
             var pXML = XElement.Parse(Transform.ToXML(pRt.pData).InnerXml);
 
             var _errCode = default(int?);
@@ -209,13 +205,13 @@ namespace CRM.Data.Infos.Share {
             return _result;
         }
 
-        public GetTaskSheetResult GetTaskSheet(GetTaskSheet_ShareRt pRt, ref string pMsg) {
+        public GetTaskSheetResult GetTaskSheet(GetTaskSheetRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetTaskSheet(pRt.pRowID), pRt, ref pMsg);
 
             return _lst?.FirstOrDefault();
         }
 
-        public List<GetTaskSheetLst_BaseResult> GetTaskSheetLst_Base(GetTaskSheetLst_Base_ShareRt pRt, ref string pMsg) {
+        public List<GetTaskSheetLst_BaseResult> GetTaskSheetLst_Base(GetTaskSheetLst_BaseRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetTaskSheetLst_Base(
                 pRt.bMainCompNo,
                 pRt.pRelatedType,
@@ -229,7 +225,7 @@ namespace CRM.Data.Infos.Share {
             return _lst;
         }
 
-        public List<SetTaskSheetUsrResult> SetTaskSheetUsr(SetTaskSheetUsr_ShareRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
+        public List<SetTaskSheetUsrResult> SetTaskSheetUsr(SetTaskSheetUsrRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
             var pXML = XElement.Parse(Transform.ToXML(pRt.pLst).InnerXml);
 
             var _errCode = default(int?);
@@ -255,7 +251,7 @@ namespace CRM.Data.Infos.Share {
             return _lst;
         }
 
-        public List<GetTaskSheetTypeLst_ShareResult> GetTaskSheetTypeLst(GetTaskSheetTypeLst_ShareRt pRt, ref string pMsg) {
+        public List<GetTaskSheetTypeLst_ShareResult> GetTaskSheetTypeLst(GetTaskSheetTypeLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetTaskSheetTypeLst_Share(
                 pRt.pDepartmentCode,
                 pRt.pParentCode,
@@ -270,7 +266,7 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region Travel Package
-        public List<GetTravelPackageListResult> GetTravelPackageList(GetTravelPackageList_ShareRt pRt, ref string pMsg) {
+        public List<GetTravelPackageListResult> GetTravelPackageList(GetTravelPackageListRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetTravelPackageList(pRt.pStatus), pRt, ref pMsg);
 
             return _lst;
@@ -278,7 +274,7 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region SMS 
-        public List<GetSMSHistoryResult> GetSMSHistory(GetSMSHistory_ShareRt pRt, ref string pMsg) {
+        public List<GetSMSHistoryResult> GetSMSHistory(GetSMSHistoryRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetSMSHistory(pRt.pReferRowID, pRt.pSMSType), pRt, ref pMsg);
 
             return _lst;
@@ -300,7 +296,7 @@ namespace CRM.Data.Infos.Share {
             return _lst;
         }
 
-        public List<GetSMSTemplateByPrefixResult> GetSMSTemplateByPrefix(GetSMSTemplateByPrefix_ShareRt pRt, ref string pMsg) {
+        public List<GetSMSTemplateByPrefixResult> GetSMSTemplateByPrefix(GetSMSTemplateByPrefixRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetSMSTemplateByPrefix(pRt.pTemplateTypePrefix), pRt, ref pMsg);
 
             return _lst;
@@ -365,7 +361,7 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region Document
-        public List<SetDocumentResult> SetDocument(SetDocument_ShareRt pRt, ref int? pErrCode, ref string pMsg) {
+        public List<SetDocumentResult> SetDocument(SetDocumentRt pRt, ref int? pErrCode, ref string pMsg) {
             var pXML = XElement.Parse(Transform.ToXML(pRt.pDocument).InnerXml);
 
             var _errCode = default(int?);
@@ -387,7 +383,7 @@ namespace CRM.Data.Infos.Share {
             return _result;
         }
 
-        public List<GetDocumentByRefTable_ShareResult> GetDocumentByRefTable(GetDocumentByRefTable_ShareRt pRt, ref string pMsg) {
+        public List<GetDocumentByRefTable_ShareResult> GetDocumentByRefTable(GetDocumentByRefTableRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetDocumentByRefTable_Share(
                 pRt.pRefRID,
                 pRt.pRefTable,
@@ -579,31 +575,31 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region Booking
-        public List<GetBooking_ShareResult> GetBooking(GetBooking_ShareRt pRt, ref string pMsg) {
+        public List<GetBooking_ShareResult> GetBooking(GetBookingRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetBooking_Share(pRt.pBookingRid), pRt, ref pMsg);
 
             return _lst;
         }
 
-        public List<GetRoomBookingRefNoForShareResult> GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt, ref string pMsg) {
+        public List<GetRoomBookingRefNoForShareResult> GetRoomBookingRefNo(GetRoomBookingRefNoRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetRoomBookingRefNoForShare(pRt.pBookingRid, pRt.pBookingRoomRid), pRt, ref pMsg);
 
             return _lst;
         }
 
-        public List<GetHotelRequestNoForShareResult> GetHotelRequestNoForShare(GetHotelRequestNoForShareRt pRt, ref string pMsg) {
+        public List<GetHotelRequestNoForShareResult> GetHotelRequestNo(GetHotelRequestNoRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetHotelRequestNoForShare(pRt.pHotelRequestRid, pRt.pHotelRequestDtlRid), pRt, ref pMsg);
 
             return _lst;
         }
 
-        public List<GetPurchaseLotNoForShareResult> GetPurchaseLotNoForShare(GetPurchaseLotNoForShareRt pRt, ref string pMsg) {
+        public List<GetPurchaseLotNoForShareResult> GetPurchaseLotNo(GetPurchaseLotNoRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetPurchaseLotNoForShare(pRt.pPurchaseRid), pRt, ref pMsg);
 
             return _lst;
         }
 
-        public List<GetStockSalesRefNoForShareResult> GetStockSalesRefNoForShare(GetStockSalesRefNoForShareRt pRt, ref string pMsg) {
+        public List<GetStockSalesRefNoForShareResult> GetStockSalesRefNo(GetStockSalesRefNoRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetStockSalesRefNoForShare(pRt.pStockSalesRid), pRt, ref pMsg);
 
             return _lst;
@@ -617,23 +613,23 @@ namespace CRM.Data.Infos.Share {
         #endregion
 
         #region Airport
-        public List<GetAirportLstForShareResult> GetAirportLstForShare(GetAirportLstForShareRt pRt, ref string pMsg) {
+        public List<GetAirportLstForShareResult> GetAirportLst(GetAirportLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetAirportLstForShare(), pRt, ref pMsg);
 
             return _lst;
         }
         #endregion
 
-        #region GetTravelAgencyList
-        public List<GetTravelAgencyList_ShareResult> GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetTravelAgencyList_Share(), pRt, ref pMsg);
+        #region GetTravelAgencyLst
+        public List<GetTravelAgencyLst_ShareResult> GetTravelAgencyLst(GetTravelAgencyLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Get(_dc => _dc.GetTravelAgencyLst_Share(), pRt, ref pMsg);
 
             return _lst;
         }
         #endregion
 
         #region Complaint
-        public List<GetComplaintForShareResult> GetComplaintForShare(GetComplaintForShareRt pRt, ref string pMsg) {
+        public List<GetComplaintForShareResult> GetComplaint(GetComplaintRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetComplaintForShare(pRt.pComplaintRid), pRt, ref pMsg);
 
             return _lst;
@@ -647,7 +643,7 @@ namespace CRM.Data.Infos.Share {
             return _lst;
         }
 
-        public List<GetServiceCounterDeptTelResult> GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt, ref string pMsg) {
+        public List<GetServiceCounterDeptTelResult> GetServiceCounterDeptTel(GetServiceCounterDeptTelRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetServiceCounterDeptTel(pRt.pRowID, pRt.pDeptCd), pRt, ref pMsg);
 
             return _lst;

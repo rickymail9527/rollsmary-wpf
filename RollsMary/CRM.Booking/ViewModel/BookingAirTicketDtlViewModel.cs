@@ -10,7 +10,6 @@ using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
 using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
-using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
 using CRM.Share.ViewModel.UserControls;
@@ -287,13 +286,13 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => TicketCollectionResult, ref __ticketCollectionResult, value); }
         }
 
-        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
+        private CRM.Share.ShareService.GetDocumentByRefTableRt __getDocumentByRefTableRt;
+        public CRM.Share.ShareService.GetDocumentByRefTableRt GetDocumentByRefTableRt {
             get { return __getDocumentByRefTableRt ?? (__getDocumentByRefTableRt = UcDocumentLstVM.GetDocumentByRefTableRt); }
         }
 
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
@@ -908,7 +907,7 @@ namespace CRM.Booking.ViewModel {
                 return;
             }
             if (this.BookingAirTicketResult?.wBookingRid > 0) {
-                var _result = new GetUnqualifiedResult {
+                var _result = new CRM.Share.ShareService.GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
                     wBookingRid = this.BookingAirTicketResult.wBookingRid,
                     wBookingType = "eBooking"
@@ -933,7 +932,7 @@ namespace CRM.Booking.ViewModel {
                     UpdatePassengerStatus(BookingAirTicketResult.wBookingStatus);
                     CalculateTotalAmount();
 
-                    _result = _param.bData as GetUnqualifiedResult;
+                    _result = _param.bData as CRM.Share.ShareService.GetUnqualifiedResult;
                     if (_result?.wUpdBy > 0) {
                         // Save UQ Result
                         var hasError = await this.SaveBookingResult(_result.wUpdBy);
@@ -1178,15 +1177,15 @@ namespace CRM.Booking.ViewModel {
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _ticketChangeOptionLst = Utils.GetLookupList("AIR_TICKET_CHANGE_OPTION", false),
-                        () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE", false),
-                        () => _currencyLst = Utils.GetLookupList("CURRENCY", false),
-                        () => _statusLst = Utils.GetLookupList("AIR_TICKET_BOOKING_STATUS", false, false),
-                        () => _refundLst = Utils.GetLookupList("AIR_REFUND_OPTION"),
-                        () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _bookingFlightTypeLst = Utils.GetLookupList(CRMConstant.AirTicketType),
-                        () => _travelClassLst = Utils.GetLookupList("AIR_CLASS"),
-                        () => _airLineList = Utils.GetLookupList("AIRLINES"),
+                        () => _ticketChangeOptionLst = LookupLst.Get("AIR_TICKET_CHANGE_OPTION", false),
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE", false),
+                        () => _currencyLst = LookupLst.Get("CURRENCY", false),
+                        () => _statusLst = LookupLst.Get("AIR_TICKET_BOOKING_STATUS", false, "", false),
+                        () => _refundLst = LookupLst.Get("AIR_REFUND_OPTION"),
+                        () => _giftReasonLst = LookupLst.Get(CRMConstant.GiftReason),
+                        () => _bookingFlightTypeLst = LookupLst.Get(CRMConstant.AirTicketType),
+                        () => _travelClassLst = LookupLst.Get("AIR_CLASS"),
+                        () => _airLineList = LookupLst.Get("AIRLINES"),
                         () => _airportLst = LoadAirport(),
                         () => _travelAgencyList = Share.Global.OptionLst.TravelAgencyLst.GetAirTicketTravelAgencyLst(),
                         () => _ticketCollectionPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAirTicketCollectionPointLst());
@@ -2243,7 +2242,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void AddVoucherLstData(ModelBase pRtn) {
-            var _voucherLst = pRtn.bData as List<GetVoucherResult>;
+            var _voucherLst = pRtn.bData as List<CRM.Share.ShareService.GetVoucherResult>;
 
             if (_voucherLst?.Count > 0) {
                 foreach (var item in _voucherLst) {

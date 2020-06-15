@@ -17,14 +17,14 @@ namespace RollsMary.Report.Helpers.CRMRptOptionLst {
                 //travel
                 {
                     var repository = new CRMReportRepository();
-                    var response = repository.GetTravelAgencyList();
+                    var response = repository.GetTravelAgencyLst();
                     if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                         Options.Add(
                             new NestOption {
                                 Key = "TA",
                                 Title = "TA - Travel Agency",
                                 ComboBoxOptions = new List<Option> { new Option { Key = " ", Title = string.Empty } }.Union(
-                                    response.wLst.Where(item => item.wIsAirTic == 'Y').OrderBy(item => item.wName)
+                                    response.wLst.Where(item => item.wStatus == 'A' && item.wIsPrivatePlane == 'Y').OrderBy(item => item.wName)
                                                  .Select(item => new Option { Title = $"{item.wCode} - {item.wName}", Key = $"{item.RowID}" })).ToList()
                             });
                     }
@@ -32,14 +32,14 @@ namespace RollsMary.Report.Helpers.CRMRptOptionLst {
 
                 //hotel
                 {
-                    var request = new GetHotel_ReportRt() {
+                    var request = new GetHotelLst_ReportRt() {
                         pLangCd = LoginInfo.wUsrSysLang,
                         bIp = LoginInfo.wCurrentIp
                     };
                     var repository = new CRMReportRepository();
-                    var response = repository.GetHotel(request);
+                    var response = repository.GetHotelLst(request);
 
-                    if (response.msg.Equals("OK") && response.wRecordCount > 0) {
+                    if (response.msg.Equals("OK") && response.wLst?.Length > 0) {
                         Options.Add(
                             new NestOption {
                                 Key = "HO",

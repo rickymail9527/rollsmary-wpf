@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -212,7 +213,7 @@ namespace CRM.Booking.ViewModel {
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500),
-                        () => _statusLst = Helper.Utils.GetLookupList("PASSENGER_STATUS"));
+                        () => _statusLst = LookupLst.Get("PASSENGER_STATUS"));
                 });
 
                 StatusLst = new ObservableCollection<Option>();

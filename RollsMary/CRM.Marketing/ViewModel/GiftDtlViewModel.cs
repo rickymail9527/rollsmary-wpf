@@ -1,7 +1,7 @@
 ﻿using CRM.Marketing.MarketingService;
 using CRM.Marketing.Service;
 using CRM.Share.Global.Constants;
-using CRM.Share.ShareService;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -55,7 +55,7 @@ namespace CRM.Marketing.ViewModel {
         //#endregion private properties
 
         private GetGiftResult __giftResultData;
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
 
         #endregion
@@ -485,7 +485,7 @@ namespace CRM.Marketing.ViewModel {
             }
         }
 
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstViewModel.TaskSheetLstRt); }
         }
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
@@ -801,7 +801,7 @@ namespace CRM.Marketing.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
-            GiftReasonLst = Share.Helper.Utils.GetLookupList(CRMConstant.GiftReason);
+            GiftReasonLst = LookupLst.Get(CRMConstant.GiftReason);
 
             IsVisAddMode = IsVisRefBookingInfo = IsVisRefInventoryInfo = Visibility.Collapsed;
             IsEnableMode = true;

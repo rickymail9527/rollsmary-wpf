@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -244,13 +245,13 @@ namespace CRM.Master.ViewModel {
 
         #region PRIVATE FUNCTION
         private void LoadDropDownData() {
-            ExpenseCategoryLst = Helper.Utils.GetLookupList("EXPENSE_CATEGORY");
-            GiftTypeLst = Helper.Utils.GetLookupList("GIFT_TYPE");
+            ExpenseCategoryLst = LookupLst.Get("EXPENSE_CATEGORY");
+            GiftTypeLst = LookupLst.Get("GIFT_TYPE");
             StatusLst = new ObservableCollection<Option>(CRMStatusOptionLst.Options.Select(item => new Option { Title = item.Title, Key = item.Key }));
         }
 
         private void LoadGiftSubType(string pGiftType) {
-            GiftSubtypeLst = Helper.Utils.GetLookupList("GIFT_SUB_TYPE", true, pGiftType);
+            GiftSubtypeLst = LookupLst.Get("GIFT_SUB_TYPE", true, pGiftType);
         }
 
         private bool CompareExpenseTypeDtl() {

@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -231,7 +232,7 @@ namespace CRM.Booking.ViewModel {
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS").ToList(),
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS").ToList(),
                         () => _hotelLst = LoadHotel(),
                         () => _roomLst = LoadRoom());
                 });
@@ -252,14 +253,14 @@ namespace CRM.Booking.ViewModel {
         private List<Option> LoadHotel() {
             var _hotelLst = new List<Option>() { new Option { Title = string.Empty, Key = "" } };
 
-            var _rt = new GetHotelRt() {
+            var _rt = new GetHotelLstRt() {
                 pOnlyBaseHotel = 'Y',
                 pBookingRid = 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetHotel(_rt);
-            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+            var _rp = __repository.GetHotelLst(_rt);
+            _hotelLst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
             return _hotelLst;
         }
@@ -267,7 +268,7 @@ namespace CRM.Booking.ViewModel {
         private List<GetHotelRoom_BookingResult> LoadRoom() {
             var _roomLst = new List<Option>();
             var _rt = new GetHotelRoomRt() {
-                pStatus = ' ',
+                pStatus = 'A',
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };

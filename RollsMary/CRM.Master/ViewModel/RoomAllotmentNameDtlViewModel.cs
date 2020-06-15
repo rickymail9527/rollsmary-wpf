@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
@@ -63,7 +64,7 @@ namespace CRM.Master.ViewModel {
 
         private ObservableCollection<Option> __departmentLst;
         public ObservableCollection<Option> DepartmentLst {
-            get { return __departmentLst ?? (__departmentLst = Helper.OptionLst.RoomAllotmentNameDeptLst.Get()); }
+            get { return __departmentLst ?? (__departmentLst = RoomAllotmentNameDeptLst.Get()); }
         }
 
         private int? __sequenceNo;
@@ -116,7 +117,7 @@ namespace CRM.Master.ViewModel {
         }
 
         private void OnLoaded() {
-            StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
+            StatusLst = LookupLst.Get("COMMON_STATUS");
 
             if (ParamIn.bActionType == ActionType.INSERT) {
                 var _lst = ParamIn.bData as ObservableCollection<GetRoomAllotmentLstResult>;

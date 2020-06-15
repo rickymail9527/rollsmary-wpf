@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -278,7 +279,7 @@ namespace CRM.Booking.ViewModel {
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _departmentLst = this.LoadDepartment(),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("RESTAURANT_BOOKING_STATUS", false));
+                        () => _bookingStatusLst = LookupLst.Get("RESTAURANT_BOOKING_STATUS", false));
                 });
 
                 DepartmentLst = _departmentLst;

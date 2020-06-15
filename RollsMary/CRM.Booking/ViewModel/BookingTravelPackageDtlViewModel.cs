@@ -9,7 +9,6 @@ using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
 using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
-using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
@@ -287,13 +286,13 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => VoucherLst, ref __voucherLst, value); }
         }
 
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
-        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
+        private CRM.Share.ShareService.GetDocumentByRefTableRt __getDocumentByRefTableRt;
+        public CRM.Share.ShareService.GetDocumentByRefTableRt GetDocumentByRefTableRt {
             get { return __getDocumentByRefTableRt ?? (__getDocumentByRefTableRt = UcDocumentLstVM.GetDocumentByRefTableRt); }
         }
 
@@ -823,7 +822,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (this.BookingResult?.RowID > 0) {
-                var result = new GetUnqualifiedResult {
+                var result = new CRM.Share.ShareService.GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
                     wBookingRid = this.BookingResult.RowID,
                     wBookingType = "eBooking"
@@ -849,7 +848,7 @@ namespace CRM.Booking.ViewModel {
                     UcDebitDateVM.IsCancelVisible = false;
                     UpdatePassengerStatus(BookingTravelPkgResult.wBookingStatus);
 
-                    result = _param.bData as GetUnqualifiedResult;
+                    result = _param.bData as CRM.Share.ShareService.GetUnqualifiedResult;
                     if (result?.wUpdBy > 0) {
                         // Save Result
                         var hasError = await this.SaveBookingResult(result.wUpdBy);
@@ -1092,10 +1091,10 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                          () => this.LoadProgramAgentLst(),
-                         () => _paymentMethodLst = Utils.GetLookupList(CRMConstant.PaymentType),
-                         () => _cityLst = Utils.GetLookupList(CRMConstant.City),
-                         () => _travelPackageLst = Utils.GetLookupList(CRMConstant.PackageType),
-                         () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
+                         () => _paymentMethodLst = LookupLst.Get(CRMConstant.PaymentType),
+                         () => _cityLst = LookupLst.Get(CRMConstant.City),
+                         () => _travelPackageLst = LookupLst.Get(CRMConstant.PackageType),
+                         () => _giftReasonLst = LookupLst.Get(CRMConstant.GiftReason),
                          () => _travelPackageTypeLst = LoadTravelPackageType(),
                          () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetTravelPkgTravelAgencyLst());
                 });
@@ -3357,7 +3356,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void AddVoucherLstData(ModelBase pRtn) {
-            var _voucherLst = pRtn.bData as List<GetVoucherResult>;
+            var _voucherLst = pRtn.bData as List<CRM.Share.ShareService.GetVoucherResult>;
 
             if (_voucherLst?.Count > 0) {
                 foreach (var item in _voucherLst) {

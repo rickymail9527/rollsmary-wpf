@@ -3,6 +3,7 @@ using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel.UserControls;
@@ -1299,7 +1300,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     Parallel.Invoke(
                         () => _passengerStatuslst = CRMCommonStatusOptLst.OptionsAll,
                         () => _commonStatusLst = SysInfo.mCRMDBLookup.Where(item => item.wType == "COMMON_STATUS").Select(item => new Option { Key = item.wCode, Title = item.wTitle }).ToList(),
-                        () => _airLineLst = Helper.Utils.GetLookupList("AIRLINES").ToList());
+                        () => _airLineLst = LookupLst.Get("AIRLINES").ToList());
                 });
 
                 this.__commonStatusLst = _commonStatusLst;
@@ -1395,18 +1396,17 @@ namespace CRM.Booking.ViewModel.UserControls {
         private ObservableCollection<Option> LoadHeliRouteLst() {
             var _routeLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
 
-            var _rt = new GetRouteRt {
-                pStatus = "A",
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+            var _rt = new GetRouteLstRt {
+                pStatus = "",
+                pVehicle = "HELI",
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            var _rp = __repository.GetRoute(_rt);
+            var _rp = __repository.GetRouteLst(_rt);
 
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 _routeLst.AddRange(_rp.wLst.Where(item => string.Compare(item.wVehicle, "heli", true) == 0)
-                                           .Select(item => new Option { Title = item.wRouteFrom + " to " + item.wRouteTo, Key = item.RowID.ToString() }));
+                                           .Select(item => new Option { Title = item.wRouteFrom + " to " + item.wRouteTo, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
             }
 
             return _routeLst;

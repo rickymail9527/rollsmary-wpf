@@ -338,14 +338,14 @@ namespace CRM.Booking.ViewModel {
                         () => _waivedLst = this.LoadWaived(),
                         () => _isTicketCollectedLst = this.LoadIsTicketCollected(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _routeLst = this.LoadRoute(),
+                        () => _routeLst = CRM.Share.Global.OptionLst.RouteLst.GetFerryRouteLst(false),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _ticketCollectionCdLst = this.LoadTicketCollectionCd(),
                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetFerryTicketTravelAgencyLst(),
-                        () => _ticketTypeLst = Helper.Utils.GetLookupList(CRMConstant.FerryTicketType, false),
-                        () => _classCdLst = Helper.Utils.GetLookupList(CRMConstant.FerryClass, true),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("FERRY_STATUS", false),
-                        () => _urlTypeLst = Utils.GetLookupList(CRMConstant.FerryURLType));
+                        () => _ticketTypeLst = LookupLst.Get(CRMConstant.FerryTicketType, false),
+                        () => _classCdLst = LookupLst.Get(CRMConstant.FerryClass, true),
+                        () => _bookingStatusLst = LookupLst.Get("FERRY_STATUS", false),
+                        () => _urlTypeLst = LookupLst.Get(CRMConstant.FerryURLType));
                 });
 
                 WaivedLst = _waivedLst;
@@ -389,24 +389,6 @@ namespace CRM.Booking.ViewModel {
             return _list;
         }
 
-        private ObservableCollection<Option> LoadRoute() {
-            var _rt = new GetRouteRt {
-                pStatus = "A",
-                pVehicle = "FERRY",
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _rp = __repository.GetRoute(_rt);
-
-            var _list = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            _list.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wRouteFromCode + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteToCode + ", " + item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteTo, Key = item.RowID.ToString() }));
-
-            return _list;
-        }
-
         private ObservableCollection<Option> LoadServiceCounter() {
             var _list = new ObservableCollection<Option>();
             _list.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
@@ -418,9 +400,7 @@ namespace CRM.Booking.ViewModel {
             var _rt = new GetTicketCollectionPointRt() {
                 pStatus = 'A',
                 pBookingType = "FERRY",
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 

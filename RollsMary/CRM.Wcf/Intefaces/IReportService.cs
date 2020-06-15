@@ -10,23 +10,23 @@ namespace CRM.Wcf.Interfaces {
     public interface IReportService {
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetTravelAgencyList")]
-        GetTravelAgencyList_ReportRp GetTravelAgencyList(GetTravelAgencyList_ReportRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTravelAgencyLst")]
+        GetTravelAgencyLstRp GetTravelAgencyLst(GetTravelAgencyLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetExpenseType")]
-        GetExpenseType_ReportRp GetExpenseType(GetExpenseType_ReportRt pRt);
+        GetExpenseTypeRp GetExpenseType(GetExpenseTypeRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRecord")]
-        GetHotel_ReportRp GetHotel(GetHotel_ReportRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelLst")]
+        GetHotelLst_ReportRp GetHotelLst(GetHotelLst_ReportRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoute")]
-        GetRoute_ReportRp GetRoute(GetRoute_ReportRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRouteLst")]
+        GetRouteLstRp GetRouteLst(GetRouteLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

@@ -100,7 +100,10 @@
     <Compile Include="Global\Constants\CRMConstant.cs" />
     <Compile Include="Global\Constants\CRMEnum.cs" />
     <Compile Include="Global\OptionLst\AirportLst.cs" />
+    <Compile Include="Global\OptionLst\BedTypeLst.cs" />
     <Compile Include="Global\OptionLst\EventCodeLst.cs" />
+    <Compile Include="Global\OptionLst\LookupLst.cs" />
+    <Compile Include="Global\OptionLst\RoomAllotmentNameDeptLst.cs" />
     <Compile Include="Global\OptionLst\UserLst.cs" />
     <Compile Include="Global\OptionLst\HotelLst.cs" />
     <Compile Include="Global\OptionLst\PromotionSMSAgentTabButtonLst.cs" />
@@ -231,16 +234,16 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.CRM_GetUsrSMSTel_ForManageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthList_AgentCode_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthList_AgentCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthList_ByAgentCodeInForPassengerRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthList_ByCName_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthList_ByCNameRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthTelByCodeInRp.datasource">
@@ -252,16 +255,16 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentSMSPreferenceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAirportLstForShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetAirportLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetBookingRelatedExpTranLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetBooking_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetBookingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetComplaintForShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetComplaintRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetCustomQueryColumnLst_ShareRp.datasource">
@@ -285,43 +288,43 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetCustomQuery_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetDeptFollowUser_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetDeptFollowUserRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetDocumentByRefTable_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetDocumentByRefTableRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetEventCodeLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRequestNoForShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotel_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRequestNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetMUsr_ById_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetMUsr_ByIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPurchaseLotNoForShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPurchaseLotNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoomBookingRefNoForShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoomBookingRefNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoute_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRouteLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetServiceCounterDeptTel_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetServiceCounterDeptTelRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetServiceCounter_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetServiceCounterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSAdditionalExpensesBookingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSHistory_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSHistoryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSLangByAgentCodeInRp.datasource">
@@ -333,34 +336,34 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSSendToSunPeopleRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSTemplateByPrefixRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetStockSalesRefNoForShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetStockSalesRefNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetLst_BaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetTypeLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetUsrLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetUsr_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetUsrRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheet_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTicketCollectionPointRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTicketCollectionPoint_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTravelAgencyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTravelAgencyList_ShareRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTravelPackageList_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTravelPackageListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetUnqualifiedLstRp.datasource">
@@ -372,10 +375,10 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetUserByRowIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetUsers_ByDept_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetUsers_ByDeptRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetVoucher_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetVoucherRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.SetCustomQueryColumn_ShareRp.datasource">
@@ -387,10 +390,10 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.SetCustomQuery_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.SetDocument_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.SetDocumentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.SetTaskSheet_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.SetTaskSheetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.SetUnqualifiedRp.datasource">

@@ -2,6 +2,7 @@
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.ViewModel;
@@ -840,8 +841,8 @@ namespace CRM.Booking.ViewModel {
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
-                        () => _regionLst = Helper.Utils.GetLookupList("REGION").ToList(),
-                        () => _bedTypeLst = Helper.Utils.GetLookupList("BED_TYPE").ToList());
+                        () => _regionLst = LookupLst.Get("REGION").ToList(),
+                        () => _bedTypeLst = LookupLst.Get("BED_TYPE").ToList());
                 });
 
                 this.RegionLst = _regionLst;

@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -14,7 +15,7 @@ namespace CRM.Master.ViewModel {
     /// CRM > 基本管理 > 證件簽發地管理
     /// </summary>
     public class CasinoCardDtlViewModel : ViewModelBase {
-        public override void Cleanup() {           
+        public override void Cleanup() {
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<CasinoCardDtlViewModel>(TypeKey);
@@ -173,7 +174,7 @@ namespace CRM.Master.ViewModel {
             IsBusy = true;
             try {
 
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
+                StatusLst = LookupLst.Get("COMMON_STATUS");
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);

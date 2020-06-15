@@ -7,7 +7,6 @@ using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
-using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
 using CRM.Share.ViewModel.UserControls;
@@ -226,13 +225,13 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => HotelChangeLst, ref __hotelChangeLst, value); }
         }
 
-        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
+        private CRM.Share.ShareService.GetDocumentByRefTableRt __getDocumentByRefTableRt;
+        public CRM.Share.ShareService.GetDocumentByRefTableRt GetDocumentByRefTableRt {
             get { return __getDocumentByRefTableRt ?? (__getDocumentByRefTableRt = UcDocumentLstVM.GetDocumentByRefTableRt); }
         }
 
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
@@ -1021,7 +1020,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (this.BookingRoomResult.RowID > 0) {
-                var _result = new GetUnqualifiedResult {
+                var _result = new CRM.Share.ShareService.GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
                     wBookingRid = this.BookingRoomResult.RowID,
                     wBookingType = "eBookingRoom"
@@ -1041,7 +1040,7 @@ namespace CRM.Booking.ViewModel {
                     UcDebitDateVM.IsOtherReasonVisible = false;
                     UcDebitDateVM.IsCancelVisible = false;
 
-                    _result = _param.bData as GetUnqualifiedResult;
+                    _result = _param.bData as CRM.Share.ShareService.GetUnqualifiedResult;
                     if (_result?.wUpdBy > 0) {
                         // Update this.BookingResult
                         this.SetBookingRoomResult();
@@ -1168,7 +1167,7 @@ namespace CRM.Booking.ViewModel {
                 this.LoadUserInfo();
 
                 // 服務部取鑰匙備註
-                var _taskSheet = new GetTaskSheetResult {
+                var _taskSheet = new CRM.Share.ShareService.GetTaskSheetResult {
                     wRelatedRid = BookingRoomResult.RowID,
                     wRelatedType = "eBookingRoom",
                     wTaskType = "002",
@@ -1197,7 +1196,7 @@ namespace CRM.Booking.ViewModel {
                     BookingRoomResult.wBookingStatus = BookingRoomResult.wBookingStatus == "CI" ? "CI" : "C";
 
                     // Save Result（保存服務部取鑰匙狀態）
-                    this.SaveBookingResult((_param.bData as GetTaskSheetResult)?.wUpdBy ?? 0, true);
+                    this.SaveBookingResult((_param.bData as CRM.Share.ShareService.GetTaskSheetResult)?.wUpdBy ?? 0, true);
                 }
             }
 
@@ -1221,7 +1220,7 @@ namespace CRM.Booking.ViewModel {
                 this.LoadUserInfo();
 
                 // 客人取鑰匙備註
-                var _taskSheet = new GetTaskSheetResult {
+                var _taskSheet = new CRM.Share.ShareService.GetTaskSheetResult {
                     wRelatedRid = BookingRoomResult.RowID,
                     wRelatedType = "eBookingRoom",
                     wTaskType = "002",
@@ -1251,7 +1250,7 @@ namespace CRM.Booking.ViewModel {
                     BookingRoomResult.wBookingStatus = BookingRoomResult.wHasStaffGetKey == 'Y' ? "CI" : "C";
 
                     // Save Result（保存客人取鑰匙狀態）
-                    this.SaveBookingResult((_param.bData as GetTaskSheetResult)?.wUpdBy ?? 0, false);
+                    this.SaveBookingResult((_param.bData as CRM.Share.ShareService.GetTaskSheetResult)?.wUpdBy ?? 0, false);
                 }
             }
             return _flag;
@@ -1365,11 +1364,11 @@ namespace CRM.Booking.ViewModel {
                         () => this.LoadProgramAgentLst(),
                         () => _companyLst = this.LoadCompany(),
                         () => _travelAgencyLst = TravelAgencyLst.GetHotelTravelAgencyLst(),
-                        () => _bedTypeLst = Utils.GetLookupList("BED_TYPE"),
-                        () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE_HOTEL"),
-                        () => _keyCollectionMethodLst = Utils.GetLookupList("GET_KEY_METHOD", false),
-                        () => _roomExpenseStateLst = Utils.GetLookupList("ROOM_EXPENSE_STATE", true, false),
-                        () => _giftReasonLst = Utils.GetLookupList(Share.Global.Constants.CRMConstant.GiftReason));
+                        () => _bedTypeLst = LookupLst.Get("BED_TYPE"),
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE_HOTEL"),
+                        () => _keyCollectionMethodLst = LookupLst.Get("GET_KEY_METHOD", false),
+                        () => _roomExpenseStateLst = LookupLst.Get("ROOM_EXPENSE_STATE", true, "", false),
+                        () => _giftReasonLst = LookupLst.Get(Share.Global.Constants.CRMConstant.GiftReason));
 
                 });
 
@@ -1389,17 +1388,17 @@ namespace CRM.Booking.ViewModel {
         }
 
         // 加載酒店訂單指定地區的酒店選項
-        private GetHotelRp LoadHotelData(bool pDisplayAgencyHotel, long pHotelBookingRid) {
-            var _rt = new GetHotelRt() {
+        private GetHotelLstRp LoadHotelData(bool pDisplayAgencyHotel, long pHotelBookingRid) {
+            var _rt = new GetHotelLstRt() {
                 pBookingRid = pHotelBookingRid,
                 pOnlyBaseHotel = !pDisplayAgencyHotel ? 'Y' : 'N',
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pHotelBookingRid <= 0 ? null : __repository.GetHotel(_rt);
+            return pHotelBookingRid <= 0 ? null : __repository.GetHotelLst(_rt);
         }
 
-        private void LoadHotelDataCallback(GetHotelRp _rp) {
+        private void LoadHotelDataCallback(GetHotelLstRp _rp) {
             if (_rp?.wLst?.Length > 0) {
                 var _hotelLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
                 _hotelLst.AddRange(_rp.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
@@ -1562,7 +1561,7 @@ namespace CRM.Booking.ViewModel {
         /// <returns></returns>
         private async Task<bool> LoadBookingRelatedData(long pHotelBookingRid, long pRoomBookingRid, long pBookingRoomRid, bool pDisplayAgencyHotel) {
             GetBookingRp _bookingRp = null;
-            GetHotelRp _hotelRp = null;
+            GetHotelLstRp _hotelRp = null;
             GetPassengerByBookingRidRp _passengerRp = null;
             GetPassengerTravelDocsRp _travelDocRp = null;
             GetRoomExpensesByRoomBookingIdRp _addExpRp = null;
@@ -1880,12 +1879,7 @@ namespace CRM.Booking.ViewModel {
         /// <returns></returns>
         private async Task LoadServiceCounterData() {
             var _rt = new GetServiceCounterRt() {
-                pDefaultHotelCode = "",
-                pRegion = "",
-                pName = "",
-                pStatus = ' ',
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 

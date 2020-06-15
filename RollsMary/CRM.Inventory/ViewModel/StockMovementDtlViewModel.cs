@@ -3,6 +3,7 @@ using CRM.Inventory.Provider;
 using CRM.Inventory.Service;
 using CRM.Inventory.View;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -1364,7 +1365,7 @@ namespace CRM.Inventory.ViewModel {
                         () => _movementStatusLst = this.LoadMovementStatus(),
                         () => _statusLst = this.LoadStatus(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _salesTypeLst = Share.Helper.Utils.GetLookupList(CRMConstant.StockSalesType, false, "", false),
+                        () => _salesTypeLst = LookupLst.Get(CRMConstant.StockSalesType, false, "", false),
                         () => this.ItemCategoryProvider.LoadData(),
                         () => this.ServiceCounterProvider.LoadData());
                 });

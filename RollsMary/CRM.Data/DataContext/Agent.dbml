@@ -158,20 +158,6 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentAuthList_ByAgentCodeInForPassenger_Agent" Method="GetAgentAuthList_ByAgentCodeInForPassenger_Agent">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(150)" />
-    <Parameter Name="pwType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pwStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pwLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetAgentAuthList_ByAgentCodeInForPassenger_AgentResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="ChName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetUsers_ByDept_Agent" Method="GetUsers_ByDept_Agent">
     <Parameter Name="pDept" Type="System.String" DbType="VarChar(15)" />
     <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
@@ -307,6 +293,20 @@
       <Column Name="wUplineSettingsType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
       <Column Name="wIsContactInBarrierLanRegion" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
       <Column Name="wIsNotContactInWorld" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentAuthList_ByAgentCodeInForPassenger_Agent" Method="GetAgentAuthList_ByAgentCodeInForPassenger_Agent">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(150)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetAgentAuthList_ByAgentCodeInForPassenger_AgentResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ChName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

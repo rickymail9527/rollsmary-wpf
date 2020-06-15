@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -297,9 +298,9 @@ namespace CRM.Booking.ViewModel {
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _heliRouteLst = this.LoadHeliRoute(),
-                        () => _supplierLst = Helper.Utils.GetLookupList("HELICOPTER_BOOKING_LOCATION"),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("HELICOPTER_BOOKING_STATUS", false));
+                        () => _heliRouteLst = RouteLst.GetHeliRouteLst(false),
+                        () => _supplierLst = LookupLst.Get("HELICOPTER_BOOKING_LOCATION"),
+                        () => _bookingStatusLst = LookupLst.Get("HELICOPTER_BOOKING_STATUS", false));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
@@ -327,10 +328,6 @@ namespace CRM.Booking.ViewModel {
             _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key.ToString() }));
 
             return _departmentLst;
-        }
-
-        private ObservableCollection<Option> LoadHeliRoute() {
-            return CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst(false);
         }
 
         private async Task LoadData() {
@@ -390,7 +387,7 @@ namespace CRM.Booking.ViewModel {
                 if (_rp.wLst?.Length > 0) {
                     list = _rp.wLst;
 
-                    var _routeLst = Helper.Utils.GetLookupList("HELICOPTER_ROUTE_LOCATION", true, false);
+                    var _routeLst = LookupLst.Get("HELICOPTER_ROUTE_LOCATION", true, "", false);
                     list.Foreach(item => item.wRouteFromAndTo = $"{_routeLst.FirstOrDefault(route => route.Key == item.wRouteFrom)?.Title} -> {_routeLst.FirstOrDefault(route => route.Key == item.wRouteTo)?.Title}");
 
                     string _sort = UcPagerVM.SortParam.IsNull(string.Empty);

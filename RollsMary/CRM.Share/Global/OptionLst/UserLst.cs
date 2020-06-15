@@ -21,7 +21,7 @@ namespace CRM.Share.Global.OptionLst {
             pDeptCd = pDeptCd.IsNull(string.Empty);
 
             if (!__staffLst.Keys.Contains(pDeptCd)) {
-                var _rt = new GetUsers_ByDept_ShareRt {
+                var _rt = new GetUsers_ByDeptRt {
                     pDept = pDeptCd,
                     pStatus = string.Empty,
                     pLangCd = pLangCd,
@@ -48,6 +48,7 @@ namespace CRM.Share.Global.OptionLst {
             return (__staffLst.FirstOrDefault(item => item.Key == pDeptCd).Value ?? new List<GetUsers_ByDeptResult>()).Where(item => string.IsNullOrWhiteSpace(pStatus) || item.wStatus == pStatus).ToList();
         }
 
+        // 線程同步，防止同時多次Call WCF
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static GetUserByRowIdResult GetUserByRowId(long pUserRid) {
             GetUserByRowIdResult _user = null;

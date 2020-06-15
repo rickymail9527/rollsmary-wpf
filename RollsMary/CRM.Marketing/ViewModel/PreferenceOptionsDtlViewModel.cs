@@ -1,6 +1,5 @@
 ﻿using CRM.Marketing.MarketingService;
 using CRM.Marketing.Service;
-using CRM.Share.ShareService;
 using CRM.Share.ViewModel.UserControls;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share;
@@ -32,7 +31,7 @@ namespace CRM.Marketing.ViewModel {
         private DataList<Option> __parentCdLstData;
         private DataList<Option> __statusLst;
         private GetPreferenceOptionsResult __preferenceOptionsData;
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
         private IMarketingRepository __repository;
         private string __wParentCd;
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
@@ -88,7 +87,7 @@ namespace CRM.Marketing.ViewModel {
             }
         }
 
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstViewModel.TaskSheetLstRt); }
         }
 

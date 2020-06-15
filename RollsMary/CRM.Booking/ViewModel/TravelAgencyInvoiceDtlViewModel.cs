@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
@@ -439,14 +440,14 @@ namespace CRM.Booking.ViewModel {
             try {
                 ObservableCollection<Option> _statusLst = null;
                 ObservableCollection<Option> _bedTypeLst = null;
-                GetHotelRp _hotelRp = null;
-                GetTravelAgencyListRp _taRp = null;
+                GetHotelLstRp _hotelRp = null;
+                GetTravelAgencyLstRp _taRp = null;
                 GetAgentAuthList_ByAgentCodeInForPassengerRp _agentRp = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => _statusLst = this.LoadStatus(),
-                        () => _bedTypeLst = Helper.Utils.GetLookupList("BED_TYPE"),
+                        () => _bedTypeLst = LookupLst.Get("BED_TYPE"),
                         () => _hotelRp = this.LoadHotel(),
                         () => _taRp = this.LoadTravelAgency(),
                         () => _agentRp = this.LoadAccountLst(pAgentCodeIn)
@@ -467,17 +468,17 @@ namespace CRM.Booking.ViewModel {
             return new ObservableCollection<Option>(CRMStatusOptionLst.Options.Select(result => new Option { Title = result.Title, Key = result.Key.ToString() }));
         }
 
-        private GetHotelRp LoadHotel() {
-            var _rt = new GetHotelRt() {
+        private GetHotelLstRp LoadHotel() {
+            var _rt = new GetHotelLstRt() {
                 pOnlyBaseHotel = 'N',
                 pBookingRid = TravelAgencyInvoiceResult.wBookingRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetHotel(_rt);
+            return __repository.GetHotelLst(_rt);
         }
 
-        private void LoadHotelCallback(GetHotelRp _rp) {
+        private void LoadHotelCallback(GetHotelLstRp _rp) {
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 var _hotelLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "-1" } };
                 _hotelLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
@@ -488,20 +489,19 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetTravelAgencyListRp LoadTravelAgency() {
-            var _rt = new GetTravelAgencyListRt() {
-                pStatus = 'A',
+        private GetTravelAgencyLstRp LoadTravelAgency() {
+            var _rt = new GetTravelAgencyLstRt() {
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetTravelAgencyList(_rt);
+            return __repository.GetTravelAgencyLst(_rt);
         }
 
-        private void LoadTravelAgencyCallback(GetTravelAgencyListRp _rp) {
+        private void LoadTravelAgencyCallback(GetTravelAgencyLstRp _rp) {
             var taLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "-1" } };
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                taLst.AddRange(_rp.wLst.Where(item => item.wIsHotel == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+                taLst.AddRange(_rp.wLst.Where(item => item.wIsHotel == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
             }
 
             TravelAgencyLst = taLst;

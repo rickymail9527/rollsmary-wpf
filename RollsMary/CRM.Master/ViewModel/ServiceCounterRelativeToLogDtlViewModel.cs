@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Service;
@@ -315,7 +316,7 @@ namespace CRM.Master.ViewModel {
             IsBusy = true;
             try {
 
-                WLookUpTitle = Helper.Utils.GetLookupList("SERVICE_COUNTER_LOG");
+                WLookUpTitle = LookupLst.Get("SERVICE_COUNTER_LOG");
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {

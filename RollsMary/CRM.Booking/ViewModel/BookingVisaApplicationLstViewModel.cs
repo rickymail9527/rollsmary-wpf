@@ -324,9 +324,9 @@ namespace CRM.Booking.ViewModel {
                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetVisaTravelAgencyLst(),
                         () => _ticketCollectionCdLst = this.LoadTicketCollectionCd(),
                         () => _isTicketCollectedLst = this.LoadIsTicketCollected(),
-                        () => _placeOfIssueLst = Helper.Utils.GetLookupList("ID_ISSUE_PLACE", true),
-                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("VISA_APPLICATION_STATUS", false));
+                        () => _placeOfIssueLst = LookupLst.Get("ID_ISSUE_PLACE", true),
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE", true),
+                        () => _bookingStatusLst = LookupLst.Get("VISA_APPLICATION_STATUS", false));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
@@ -367,9 +367,9 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadTicketCollectionCd() {
             var _rt = new GetTicketCollectionPointRt() {
-                pBookingType = "VISA",
                 pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
+                pBookingType = "VISA",
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
             var _rp = __repository.GetTicketCollectionPoint(_rt);

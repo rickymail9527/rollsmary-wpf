@@ -2,8 +2,6 @@
 using CRM.Share.Model;
 using CRM.Share.ViewModel.UserControls;
 using Newtonsoft.Json;
-using RollsMary.Share.Global;
-using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -11,9 +9,7 @@ using System.Linq;
 using System.Threading;
 
 namespace CRM.Booking.Helper {
-
     public static class Utils {
-
         public static List<string> GeTempUsedVoucherNo(ObservableCollection<SeteVoucherResult> VoucherLstData, UcAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM) {
             List<string> _usedVoucherNo = new List<string>();
             if (VoucherLstData != null && VoucherLstData.Count > 0) {
@@ -31,22 +27,6 @@ namespace CRM.Booking.Helper {
                 }
             }
             return _usedVoucherNo;
-        }
-
-        public static ObservableCollection<Option> GetLookupList(string pType, bool pEmptyOption = true, bool pIsShowCodeTitle = true) {
-            ObservableCollection<Option> lookupList = new ObservableCollection<Option>();
-            if (pEmptyOption) {
-                lookupList.Add(new Option { Title = string.Empty, Key = string.Empty });
-            }
-            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(x => x.wType == pType && x.wStatus == 'A').ToList()) {
-                    if (pIsShowCodeTitle)
-                        lookupList.Add(new Option { Title = result.wCode.Trim() + " - " + result.wTitle.Trim(), Key = result.wCode, IsEnabled = result.wCanSelect == 'Y' });
-                    else
-                        lookupList.Add(new Option { Title = result.wTitle.Trim(), Key = result.wCode, IsEnabled = result.wCanSelect == 'Y' });
-                }
-            }
-            return lookupList;
         }
 
         public static string GetPassengerRefNo(string pBookingRefNo, int? pPassengerSeqNo) {

@@ -8,7 +8,6 @@ using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
-using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
 using CRM.Share.ViewModel.UserControls;
@@ -191,13 +190,13 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => PassengerLst, ref __passengerLst, value); }
         }
 
-        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
+        private CRM.Share.ShareService.GetDocumentByRefTableRt __getDocumentByRefTableRt;
+        public CRM.Share.ShareService.GetDocumentByRefTableRt GetDocumentByRefTableRt {
             get { return __getDocumentByRefTableRt ?? (__getDocumentByRefTableRt = UcDocumentLstVM.GetDocumentByRefTableRt); }
         }
 
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
@@ -783,7 +782,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (this.BookingResult.RowID > 0) {
-                var _result = new GetUnqualifiedResult {
+                var _result = new CRM.Share.ShareService.GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
                     wBookingRid = BookingResult.RowID,
                     wBookingType = "eBooking"
@@ -809,7 +808,7 @@ namespace CRM.Booking.ViewModel {
 
                     Quantity = PassengerLst.Count(item => item.wStatus == "A" && item.wPassengerBookingStatus != "DL");
 
-                    _result = _param.bData as GetUnqualifiedResult;
+                    _result = _param.bData as CRM.Share.ShareService.GetUnqualifiedResult;
                     if (_result?.wUpdBy > 0) {
                         // Save Result
                         var hasError = await this.SaveBookingResult(_result.wUpdBy);
@@ -1020,8 +1019,8 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
-                        () => _giftReasonLst = Utils.GetLookupList("GIFT_REASON"),
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE"),
+                        () => _giftReasonLst = LookupLst.Get("GIFT_REASON"),
                         () => _supplierLst = TravelAgencyLst.GetCheckInTravelAgencyLst(),
                         () => _airportLst = Share.Global.OptionLst.AirportLst.Get(false),
                         () => _ticketCollectionPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetCheckInTicketCollectionPointLst());

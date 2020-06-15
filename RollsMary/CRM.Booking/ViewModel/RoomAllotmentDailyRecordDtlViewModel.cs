@@ -1,5 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -170,7 +171,7 @@ namespace CRM.Booking.ViewModel {
         private void LoadStatus() {
             IsBusy = true;
             try {
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
+                StatusLst = LookupLst.Get("COMMON_STATUS");
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {

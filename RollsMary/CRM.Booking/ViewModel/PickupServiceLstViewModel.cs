@@ -315,9 +315,9 @@ namespace CRM.Booking.ViewModel {
                         () => _departmentLst = this.LoadDepartment(),
                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetPickupTravelAgencyLst(),
                         () => _serviceTypeLst = new ObservableCollection<Option>(CRMPickupDropOffLst.Options),
-                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("PICK_UP_SERVICE_STATUS", false),
-                        () => _cityLst = Helper.Utils.GetLookupList("CITY", true, false));
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE", true),
+                        () => _bookingStatusLst = LookupLst.Get("PICK_UP_SERVICE_STATUS", false),
+                        () => _cityLst = LookupLst.Get("CITY", true, "", false));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;

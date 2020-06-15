@@ -2,6 +2,7 @@
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -218,9 +219,9 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"),
-                        () => _classCdLst = Helper.Utils.GetLookupList(CRMConstant.FerryClass),
-                        () => _ticketTypeLst = Helper.Utils.GetLookupList("FERRY_TICKET_TYPE"));
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"),
+                        () => _classCdLst = LookupLst.Get(CRMConstant.FerryClass),
+                        () => _ticketTypeLst = LookupLst.Get("FERRY_TICKET_TYPE"));
                 });
 
                 StatusLst = _statusLst;

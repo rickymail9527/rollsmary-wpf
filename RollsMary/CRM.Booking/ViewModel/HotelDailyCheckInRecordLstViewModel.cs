@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -318,9 +319,9 @@ namespace CRM.Booking.ViewModel {
                         () => _hotelLst = LoadHotel(),
                         () => _roomLst = LoadHotelRoom(),
                         () => _serviceCounterLst = LoadServiceCounter(),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS", true),
-                        () => _hotelRegionLst = Helper.Utils.GetLookupList("REGION", true, true),
-                        () => _debitCounterRegionLst = Helper.Utils.GetLookupList("REGION", false));
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS", true),
+                        () => _hotelRegionLst = LookupLst.Get("REGION", true, "", true),
+                        () => _debitCounterRegionLst = LookupLst.Get("REGION", false));
                 });
 
                 this.YNLst = _YNLst;
@@ -341,13 +342,13 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> LoadHotel() {
             var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
 
-            var _rt = new GetHotelRt() {
+            var _rt = new GetHotelLstRt() {
                 pOnlyBaseHotel = 'Y',
                 pBookingRid = 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetHotel(_rt);
+            var _rp = __repository.GetHotelLst(_rt);
             _lst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
             return _lst;
@@ -355,7 +356,7 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<GetHotelRoom_BookingResult> LoadHotelRoom() {
             var request = new GetHotelRoomRt() {
-                pStatus = ' ',
+                pStatus = 'A',
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };

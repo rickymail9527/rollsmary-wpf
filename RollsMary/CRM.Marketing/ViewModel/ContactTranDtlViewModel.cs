@@ -1,7 +1,6 @@
 ﻿using CRM.Marketing.MarketingService;
 using CRM.Marketing.Service;
 using CRM.Marketing.View;
-using CRM.Share.ShareService;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using Microsoft.Win32;
@@ -47,7 +46,7 @@ namespace CRM.Marketing.ViewModel {
 
         private ObservableCollection<Option> __statusLst;
         private GetContactTranResult __contactTranResultData;
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
         private string _oldApproverName;
         private long _oldApproverID;
@@ -232,7 +231,7 @@ namespace CRM.Marketing.ViewModel {
         }
 
 
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstViewModel.TaskSheetLstRt); }
         }
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {

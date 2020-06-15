@@ -9,25 +9,23 @@ using System.Runtime.CompilerServices;
 
 namespace CRM.Share.Global.OptionLst {
     public static class RouteLst {
-        private static GetRoute_ShareRp __rp = null;
+        private static GetRouteLstRp __rp = null;
 
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static void Cleanup() {
             __rp = null;
         }
 
+        // 線程同步，防止同時多次Call WCF
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static GetRoute_ShareRp Get() {
+        public static GetRouteLstRp Get() {
             if (__rp == null) {
-                var _rt = new GetRoute_ShareRt {
-                    bPageSize = int.MaxValue,
+                var _rt = new GetRouteLstRt {
                     pLangCd = LoginInfo.wUsrSysLang,
-                    pStatus = null,
-                    pVehicle = null,
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                var _rp = new ShareRepository().GetRoute(_rt);
+                var _rp = new ShareRepository().GetRouteLst(_rt);
 
                 __rp = _rp?.msg == "OK" && _rp.wLst?.Length > 0 ? _rp : null;
             }
@@ -40,9 +38,9 @@ namespace CRM.Share.Global.OptionLst {
 
             var _lst = _rp?.msg == "OK" ? _rp.wLst : null;
 
-            _lst = _lst.Where(item => string.Compare(item.wVehicle, "FERRY", true) == 0).Where(item => includeTerminate || item.wStatus == 'A').ToArray();
+            _lst = _lst?.Where(item => item.wVehicle?.ToUpper() == "FERRY").Where(item => includeTerminate || item.wStatus == 'A').ToArray();
 
-            var _roueLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
+            var _roueLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
             _roueLst.AddRange(_lst?.OrderBy(item => item.wRouteFromCode).ThenBy(item => item.wRouteTo)
                     .Select(item => new Option { Title = item.wRouteFromCode + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteToCode + ", " + item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteTo, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
@@ -54,9 +52,9 @@ namespace CRM.Share.Global.OptionLst {
 
             var _lst = _rp?.msg == "OK" ? _rp.wLst : null;
 
-            _lst = _lst.Where(item => string.Compare(item.wVehicle, "HELI", true) == 0).Where(item => includeTerminate || item.wStatus == 'A').ToArray();
+            _lst = _lst?.Where(item => item.wVehicle?.ToUpper() == "HELI").Where(item => includeTerminate || item.wStatus == 'A').ToArray();
 
-            var _roueLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " " } };
+            var _roueLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
             _roueLst.AddRange(_lst?.OrderBy(item => item.wRouteFromCode).ThenBy(item => item.wRouteTo)
                         .Select(item => new Option { Title = item.wRouteFromCode + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteToCode + ", " + item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteTo, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 

@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
@@ -267,7 +268,7 @@ namespace CRM.Master.ViewModel {
         private void LoadRelationShipData() {
             IsBusy = true;
             try {
-                RelationShips = Helper.Utils.GetLookupList("RELATIONSHIP");
+                RelationShips = LookupLst.Get("RELATIONSHIP");
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {

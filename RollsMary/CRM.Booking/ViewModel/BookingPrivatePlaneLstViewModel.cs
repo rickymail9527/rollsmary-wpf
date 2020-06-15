@@ -308,8 +308,8 @@ namespace CRM.Booking.ViewModel {
                         () => _departmentLst = this.LoadDepartment(),
                         () => _supplierLst = this.LoadSupplier(),
                         () => _airportLst = this.LoadAirport(),
-                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("PRIVATE_PLANE_BOOKING_STATUS", false));
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE", true),
+                        () => _bookingStatusLst = LookupLst.Get("PRIVATE_PLANE_BOOKING_STATUS", false));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
@@ -413,7 +413,7 @@ namespace CRM.Booking.ViewModel {
                 if (_rp.wLst?.Length > 0) {
                     list = _rp.wLst;
 
-                    var _cityLst = Helper.Utils.GetLookupList("CITY", true, false);
+                    var _cityLst = LookupLst.Get("CITY", true, "", false);
                     list.Foreach(item => {
                         item.wDepartureAirportAndCity = item.wDepartureAirport + _cityLst.FirstOrDefault(x => x.Key == item.wDepartAirportCityCd)?.Title;
                         item.wArrivalAirportAndCity = item.wArrivalAirport + _cityLst.FirstOrDefault(x => x.Key == item.wArrivalAirportCityCd)?.Title;

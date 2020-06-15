@@ -162,14 +162,14 @@ namespace CRM.Share.ViewModel.Popup {
                     TaskSheetResultData.wDeptCd = LoginInfo.wDept;
                 }
 
-                SetTaskSheet_ShareRt _rt = new SetTaskSheet_ShareRt();
+                var _rt = new SetTaskSheetRt();
                 _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 GetTaskSheetResult[] _lst = new GetTaskSheetResult[1];
 
                 _lst[0] = TaskSheetResultData;
                 _rt.pData = _lst;
-                SetTaskSheet_ShareRp _rp = __repository.SetTaskSheet(_rt, ParamIn.bActionType);
+                var _rp = __repository.SetTaskSheet(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Task Sheet Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;

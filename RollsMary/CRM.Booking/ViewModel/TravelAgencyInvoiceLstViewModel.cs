@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -198,11 +199,11 @@ namespace CRM.Booking.ViewModel {
         private async Task LoadSearchPanelData() {
             try {
                 ObservableCollection<Option> _statusLst = null;
-                GetHotelRp _hotelRp = null;
+                GetHotelLstRp _hotelRp = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"),
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"),
                         () => _hotelRp = LoadHotelData());
                 });
 
@@ -215,19 +216,19 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetHotelRp LoadHotelData() {
-            var _rt = new GetHotelRt() {
+        private GetHotelLstRp LoadHotelData() {
+            var _rt = new GetHotelLstRt() {
                 pOnlyBaseHotel = 'Y',
                 pBookingRid = 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetHotel(_rt);
+            return __repository.GetHotelLst(_rt);
         }
 
-        private void LoadHotelDataCallback(GetHotelRp _rp) {
+        private void LoadHotelDataCallback(GetHotelLstRp _rp) {
             var _hotelLst = new List<Option> { new Option { Title = string.Empty, Key = "" } };
-            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+            _hotelLst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
             HotelLst = new ObservableCollection<Option>(_hotelLst);
         }

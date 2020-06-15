@@ -20,18 +20,18 @@ namespace RollsMary.Report.Service {
             return _client;
         }
 
-        public GetTravelAgencyList_ReportRp GetTravelAgencyList() {
-            var response = new GetTravelAgencyList_ReportRp();
+        public GetTravelAgencyLstRp GetTravelAgencyLst() {
+            var response = new GetTravelAgencyLstRp();
             using (var client = CreateClient()) {
-                var request = new GetTravelAgencyList_ReportRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang };
-                response = client.GetTravelAgencyList(request);
+                var request = new GetTravelAgencyLstRt() { pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp };
+                response = client.GetTravelAgencyLst(request);
             }
 
             return response;
         }
 
-        public GetExpenseType_ReportRp GetExpenseType(GetExpenseType_ReportRt pRt) {
-            var response = new GetExpenseType_ReportRp();
+        public GetExpenseTypeRp GetExpenseType(GetExpenseTypeRt pRt) {
+            var response = new GetExpenseTypeRp();
             using (var client = CreateClient()) {
                 response = client.GetExpenseType(pRt);
             }
@@ -39,19 +39,19 @@ namespace RollsMary.Report.Service {
             return response;
         }
 
-        public GetHotel_ReportRp GetHotel(GetHotel_ReportRt pRt) {
-            var response = new GetHotel_ReportRp();
+        public GetHotelLst_ReportRp GetHotelLst(GetHotelLst_ReportRt pRt) {
+            var response = new GetHotelLst_ReportRp();
             using (var client = CreateClient()) {
-                response = client.GetHotel(pRt);
+                response = client.GetHotelLst(pRt);
             }
 
             return response;
         }
 
-        public GetRoute_ReportRp GetRoute(GetRoute_ReportRt pRt) {
-            var response = new GetRoute_ReportRp();
+        public GetRouteLstRp GetRouteLst(GetRouteLstRt pRt) {
+            var response = new GetRouteLstRp();
             using (var client = CreateClient()) {
-                response = client.GetRoute(pRt);
+                response = client.GetRouteLst(pRt);
             }
 
             return response;

@@ -9,13 +9,13 @@ namespace RollsMary.Report.Helpers.CRMRptOptionLst {
         public ShowTicketSupplierLst() {
             if (Options == null) {
                 var repository = new CRMReportRepository();
-                var response = repository.GetTravelAgencyList();
+                var response = repository.GetTravelAgencyLst();
                 if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                     Options = new List<Option> {
                         new Option { Title = string.Empty, Key = " " }
                     };
                     Options.AddRange(
-                        response.wLst.Where(obj => obj.wIsShowTic == 'Y')
+                        response.wLst.Where(item => item.wStatus == 'A' && item.wIsShowTic == 'Y')
                                 .Select(result => new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() })
                     );
                 }

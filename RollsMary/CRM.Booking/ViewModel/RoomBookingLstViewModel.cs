@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -320,8 +321,8 @@ namespace CRM.Booking.ViewModel {
                         () => _roomLst = LoadRoom(),
                         () => _hintsLst = LoadHints(),
                         () => _getKeyLst = LoadGetKey(),
-                        () => _keyMethodLst = Helper.Utils.GetLookupList("GET_KEY_METHOD", true),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("ROOM_BOOKING_STATUS", false));
+                        () => _keyMethodLst = LookupLst.Get("GET_KEY_METHOD", true),
+                        () => _bookingStatusLst = LookupLst.Get("ROOM_BOOKING_STATUS", false));
                 });
 
                 this.ServiceCounterLst = _serviceCounterLst;
@@ -370,14 +371,14 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> LoadHotel() {
             var _hotelLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
 
-            var _rt = new GetHotelRt {
+            var _rt = new GetHotelLstRt {
                 pOnlyBaseHotel = 'Y',
                 pBookingRid = 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetHotel(_rt);
-            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+            var _rp = __repository.GetHotelLst(_rt);
+            _hotelLst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
             return _hotelLst;
         }

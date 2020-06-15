@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -298,7 +299,7 @@ namespace CRM.Booking.ViewModel {
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("PERFORMANCE_TICKET_STATUS", false),
+                        () => _bookingStatusLst = LookupLst.Get("PERFORMANCE_TICKET_STATUS", false),
                         () => _departmentLst = this.LoadDepartment(),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _ticketLst = this.LoadTicket(),
@@ -336,16 +337,13 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> LoadShowLst() {
             var _showList = new ObservableCollection<Option>();
 
-            var _rt = new GetShowRt() {
-                pName = "",
-                pStatus = "",
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+            var _rt = new GetShowLstRt() {
+                pStatus = "A",
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetShow(_rt);
+            var _rp = __repository.GetShowLst(_rt);
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 _showList.Add(new Option { Title = string.Empty, Key = "0" });
                 _showList.AddRange(_rp.wLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }));
@@ -366,7 +364,7 @@ namespace CRM.Booking.ViewModel {
             var _rt = new GetTicketCollectionPointRt() {
                 pStatus = 'A',
                 pBookingType = "SHOWTICKET",
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 

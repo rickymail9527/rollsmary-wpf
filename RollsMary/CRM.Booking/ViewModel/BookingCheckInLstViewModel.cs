@@ -309,8 +309,8 @@ namespace CRM.Booking.ViewModel {
                         () => _departmentLst = this.LoadDepartment(),
                         () => _supplierLst = TravelAgencyLst.GetCheckInTravelAgencyLst(),
                         () => _vipRoomLst = this.LoadVIPRoom(),
-                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("BOARDING_SERVICE_BOOKING_STATUS", false, true));
+                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE", true),
+                        () => _bookingStatusLst = LookupLst.Get("BOARDING_SERVICE_BOOKING_STATUS", false, "", true));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;

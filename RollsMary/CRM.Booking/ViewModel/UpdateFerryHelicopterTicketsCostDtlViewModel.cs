@@ -1,5 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -587,11 +588,11 @@ namespace CRM.Booking.ViewModel {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _routeLst = this.LoadRouteLst(),
-                        () => _ticketTypeLst = IsFerry ? Helper.Utils.GetLookupList("FERRY_TICKET_TYPE") : null,
-                        () => _ferryClassLst = IsFerry ? Helper.Utils.GetLookupList("FERRY_CLASS") : null,
-                        () => _ferryCostWayLst = IsFerry ? Helper.Utils.GetLookupList("SHIP_TICKET_COSTING", true, false) : null,
-                        () => _currencyLst = Helper.Utils.GetLookupList("CURRENCY", false),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"));
+                        () => _ticketTypeLst = IsFerry ? LookupLst.Get("FERRY_TICKET_TYPE") : null,
+                        () => _ferryClassLst = IsFerry ? LookupLst.Get("FERRY_CLASS") : null,
+                        () => _ferryCostWayLst = IsFerry ? LookupLst.Get("SHIP_TICKET_COSTING", true, "", false) : null,
+                        () => _currencyLst = LookupLst.Get("CURRENCY", false),
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"));
                 });
 
                 RouteLst = _routeLst;
@@ -606,14 +607,11 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadRouteLst() {
-            var _rt = new GetRouteRt {
-                pStatus = "",
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+            var _rt = new GetRouteLstRt {
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            var _rp = __repository.GetRoute(_rt);
+            var _rp = __repository.GetRouteLst(_rt);
 
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
             if (IsFerry) {

@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.Model;
 using CRM.Share.View;
@@ -271,7 +272,7 @@ namespace CRM.Master.ViewModel {
                         () => Thread.Sleep(500),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _taskSheetStatulsLst = Helper.Utils.GetLookupList("TASKSHEET_STATUS", false));
+                        () => _taskSheetStatulsLst = LookupLst.Get("TASKSHEET_STATUS", false));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;

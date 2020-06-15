@@ -1,6 +1,7 @@
 ﻿using CRM.Inventory.InventoryService;
 using CRM.Inventory.Service;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.View;
 using CRM.Share.ViewModel.UserControls;
@@ -152,8 +153,8 @@ namespace CRM.Inventory.ViewModel {
             get { return __ucTaskSheetLstVM ?? (__ucTaskSheetLstVM = new UcTaskSheetLstViewModel()); }
         }
 
-        private Share.ShareService.GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public Share.ShareService.GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
@@ -1494,10 +1495,10 @@ namespace CRM.Inventory.ViewModel {
 
                 await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _currencyLst = Share.Helper.Utils.GetLookupList("CURRENCY", false, "", false),
-                        () => _cancelReasonLst = Share.Helper.Utils.GetLookupList("CANCEL_REASON", false, "", false),
-                        () => _giftReasonLst = Share.Helper.Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _salesTypeLst = Share.Helper.Utils.GetLookupList(CRMConstant.StockSalesType, false, "", false),
+                        () => _currencyLst = LookupLst.Get("CURRENCY", false, "", false),
+                        () => _cancelReasonLst = LookupLst.Get("CANCEL_REASON", false, "", false),
+                        () => _giftReasonLst = LookupLst.Get(CRMConstant.GiftReason),
+                        () => _salesTypeLst = LookupLst.Get(CRMConstant.StockSalesType, false, "", false),
                         () => _departmentLst = this.LoadDepartment(),
                         () => _paymentMethodLst = this.LoadPaymentMethod(),
                         () => _categoryLst = this.LoadCategory(),
