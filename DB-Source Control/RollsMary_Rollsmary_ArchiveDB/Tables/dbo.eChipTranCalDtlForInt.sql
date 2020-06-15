@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[eChipTranCalDtlForInt]
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wPriority] [int] NOT NULL,
 [wSeqNo] [int] NOT NULL
-)
+) ON [PRIMARY]
 GO
-ALTER TABLE [dbo].[eChipTranCalDtlForInt] ADD CONSTRAINT [PK_eChipTranCalDtlForInt] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[eChipTranCalDtlForInt] ADD CONSTRAINT [PK_eChipTranCalDtlForInt] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO
