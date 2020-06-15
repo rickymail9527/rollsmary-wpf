@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[Questionnaire]
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_Questionnaire_RecStatus] DEFAULT ('A'),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_Questionnaire_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_Questionnaire_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[Questionnaire] ADD CONSTRAINT [PK_Questionnaire] PRIMARY KEY CLUSTERED  ([QuestionCode], [QuestionVersion]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[Questionnaire] ADD CONSTRAINT [PK_Questionnaire] PRIMARY KEY CLUSTERED  ([QuestionCode], [QuestionVersion])
 GO

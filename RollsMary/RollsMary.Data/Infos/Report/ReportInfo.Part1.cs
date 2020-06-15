@@ -1185,11 +1185,11 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-        public List<GetRptChipTranDtlResult> GetRptChipTranDtl(int pCompNo, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pIBType, string pLineGrp, string pRefNo, string pIsInternal, string pLocation, int pCustomerRid, string pIsSysTran, string pIncludeInactiveAccount = "Y", string pLangCode = "zh-TW") {
+        public List<GetRptChipTranDtlResult> GetRptChipTranDtl(int pCompNo, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pIBType, string pLineGrp, string pRefNo, string pIsInternal, string pLocation, int pCustomerRid, string pIsSysTran, string pIncludeInactiveAccount = "Y", string pLangCode = "zh-TW", string pShowPJHold = "N", string pShowStoreHoldM = "N") {
             try {
                 List<GetRptChipTranDtlResult> _rslt = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
-                    _rslt = _spDbCtx.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFromDate, pToDate, pIBType, pLineGrp, pRefNo, pIsInternal, pLocation, pCustomerRid, pLangCode, pIsSysTran, pIncludeInactiveAccount).ToList();
+                    _rslt = _spDbCtx.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFromDate, pToDate, pIBType, pLineGrp, pRefNo, pIsInternal, pLocation, pCustomerRid, pLangCode, pIsSysTran, pIncludeInactiveAccount, pShowPJHold, pShowStoreHoldM).ToList();
                 }
                 return _rslt;
             } catch (Exception _ex) {
@@ -1452,6 +1452,35 @@ namespace RollsMary.Data.Infos {
                 return _return;
             } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
+            }
+        }
+        //GetRptCusWinLossResult
+        public List<GetRptCustWinLossResult> GetWinLoss(string pLocation, string pLocationGrp, int pCompNo, string pCageCodeIn, string pAgentCode, DateTime? pFDate, DateTime? pTDate, decimal? pAmt, string pLineGrp, string pIncludeOthLineGrp, string pIncludeInactiveAccount = "Y")
+        {
+            try
+            {
+                List<GetRptCustWinLossResult> _return = null;
+                using (Report_SUNERPDataContext _spDbSUNERPCtx = new Report_SUNERPDataContext(SUNERPconnectionString_rpt))
+                {
+                    _return = _spDbSUNERPCtx.GetRptCustWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp, pIncludeInactiveAccount).ToList();
+                }
+                return _return;
+            }
+            catch (Exception _ex)
+            {
+                throw new Exception(_ex.Message);
+            }
+        }
+        //
+        public List<GetRptPitTranRequestApiResult> GetRptPitTranRequestApi(DateTime? pFromDate, DateTime? pToDate, string pTranType, int pCompNo, string pCageCodeIn, string pAgentCodeIn) {
+            try {
+                List<GetRptPitTranRequestApiResult> _return = null;
+                using (Report_SUNERPDataContext _spDbSUNERPCtx = new Report_SUNERPDataContext(SUNERPconnectionString_rpt)) {
+                    _return = _spDbSUNERPCtx.GetRptPitTranRequestApi(pFromDate, pToDate, pTranType, pCompNo, pCageCodeIn, pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+            throw new Exception(_ex.Message);
             }
         }
     }

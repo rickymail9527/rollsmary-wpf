@@ -49,8 +49,8 @@ namespace UpdateRollsClientWpf {
                     //if (currentPath != parentPath)
                     StartAndClose();
                 }
-            } catch {
-                UpdateLogText.Text += Lang.global_txtUpdateRollsClient + Lang.msgErrFail + "\r\n";
+            } catch (Exception e){
+                UpdateLogText.Text += Lang.global_txtUpdateRollsClient + Lang.msgErrFail + "\r\n" + e.Message + "\r\n";
             }
         }
 
@@ -225,6 +225,7 @@ namespace UpdateRollsClientWpf {
 
         public async void CheckUpdate(string updateFolder, bool isUpdateMary = false) {
             try {
+                //UpdateLogText.Text += "start";
                 Dictionary<string, DateTime> fileDateTimeDict = new Dictionary<string, DateTime>();
                 string checkingFolderPath = __parentPath + "\\";// + "\\" + updateFolder + "\\";
                                                                 //MessageBox.Show("UT" + checkingFolderPath);
@@ -259,6 +260,7 @@ namespace UpdateRollsClientWpf {
                     UpdateLogText.Text += Lang.txtCheckingUpdate + " \r\n";
                     rp = await __repository.CheckUpdateAppFileAsync(new CheckUpdateAppFileRt() { wFileInfoDict = fileDateTimeDict, wFolderName = updateFolder }, _endPoint);
                     _Log.Fatal("Response check update " + updateFolder + " Rtn : " + rp.msg + " " + DateTime.Now);
+                    //UpdateLogText.Text += rp.msg + "\r\n";
 
                     if (rp != null && rp.wLst != null && rp.wLst.Count > 0) {
                         //if (isUpdateMary) {

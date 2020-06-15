@@ -4,7 +4,7 @@
     Microsoft ResX Schema 
     
     Version 2.0
-    
+ 
     The primary goals of this format is to allow a simple XML format 
     that is mostly human readable. The generation and parsing of the 
     various data types are done through the TypeConverter classes 
@@ -10625,7 +10625,7 @@
     <value>(全部)</value>
   </data>
   <data name="txtSearchDeposit" xml:space="preserve">
-    <value>搜尋存單</value>
+    <value>存單</value>
   </data>
   <data name="txtSearchItem" xml:space="preserve">
     <value>產品搜尋</value>
@@ -10634,7 +10634,7 @@
     <value>尋找字眼</value>
   </data>
   <data name="txtSearchMarker" xml:space="preserve">
-    <value>搜尋借貸</value>
+    <value>借貸</value>
   </data>
   <data name="txtSearchPanelFilter" xml:space="preserve">
     <value>過濾器設定</value>
@@ -25898,7 +25898,7 @@
     <value>貴賓服務部</value>
   </data>
   <data name="action_SERVICEREMARK_type" xml:space="preserve">
-    <value>服務備註</value>
+    <value>客服備註</value>
   </data>
   <data name="typeDEPTREQUESTROOM_LOG_Core" xml:space="preserve">
     <value>訂房備註</value>
@@ -27467,7 +27467,7 @@
     <value>部份跟進人沒有SunPeople賬號，是否繼續發送SMS？</value>
   </data>
   <data name="txtSearchCRMBookingNo" xml:space="preserve">
-    <value>搜尋預訂單號</value>
+    <value>預訂單號</value>
   </data>
   <data name="typeSEARCHBOOKING_Core" xml:space="preserve">
     <value>預訂單號搜尋</value>
@@ -29078,8 +29078,11 @@
   <data name="txtMsgMoreThanICRAmount" xml:space="preserve">
     <value>總數不能大於存單金額</value>
   </data>
+  <data name="txtBPlayRefNo" xml:space="preserve">
+    <value>B數編號</value>
+  </data>
   <data name="txtATARefNo" xml:space="preserve">
-    <value>ATA單號</value>
+    <value>ATA編號</value>
   </data>
   <data name="txtLastModifiedDateTime" xml:space="preserve">
     <value>最後修改時間</value>
@@ -29595,7 +29598,10 @@
     <value>網絡來電戶口</value>
   </data>
   <data name="SMS_STORE_CRM_CASHTRANSFER" xml:space="preserve">
-    <value>存卡轉帳</value>
+    <value>存卡轉帳 - 扣存卡</value>
+  </data>
+  <data name="SMS_STORE_CRM_CASHTRANSFER_REFUND" xml:space="preserve">
+    <value>存卡轉帳 - 退存卡</value>
   </data>
   <data name="SMS_CRM_PURCHASE_REMINDER" xml:space="preserve">
     <value>客人購物提示</value>
@@ -31623,7 +31629,7 @@
     <value>卡錢+出M的金額與出碼金額不一致</value>
   </data>
   <data name="txtReqBooking" xml:space="preserve">
-    <value>訂務需求</value>
+    <value>訂務</value>
   </data>
   <data name="typeREQBOOKING_Core" xml:space="preserve">
     <value>訂務需求管理</value>
@@ -33266,6 +33272,18 @@
   <data name="txtHoldService" xml:space="preserve">
     <value>凍結服務</value>
   </data>
+  <data name="typeRACCTYPEWILLUPDNRPT_Report" xml:space="preserve">
+    <value>尊華會將升級&amp;維持身份報表</value>
+  </data>
+  <data name="txtAccTypeWillUp" xml:space="preserve">
+    <value>將升級</value>
+  </data>
+  <data name="txtAccTypeWillDn" xml:space="preserve">
+    <value>將下降</value>
+  </data>
+  <data name="txtAccTypeWillUpDn" xml:space="preserve">
+    <value>將升級&amp;將下降</value>
+  </data>
   <data name="txtDeptReqRoomFollowSummary" xml:space="preserve">
     <value>分配率</value>
   </data>
@@ -33379,6 +33397,33 @@
   </data>
   <data name="msgProgramIDError" xml:space="preserve">
     <value>Program ID輸入不正確，請重新填寫</value>
+  </data>
+  <data name="action_SHOWMEMBERIDNO_type" xml:space="preserve">
+    <value>顯示會員卡證件號碼</value>
+  </data>
+  <data name="action_SHOWMEMBERTELNO_type" xml:space="preserve">
+    <value>顯示會員卡電話號碼</value>
+  </data>
+  <data name="action_SHOWIDNO_type" xml:space="preserve">
+    <value>顯示證件號碼</value>
+  </data>
+  <data name="action_SHOWTELNO_type" xml:space="preserve">
+    <value>顯示電話號碼</value>
+  </data>
+  <data name="action_SHOWHOLDERCNAME_type" xml:space="preserve">
+    <value>顯示持卡人姓名</value>
+  </data>
+  <data name="action_SHOWBIRTHDATE_type" xml:space="preserve">
+    <value>顯示生日日期</value>
+  </data>
+  <data name="action_SHOWCOUNTRYCODE_type" xml:space="preserve">
+    <value>顯示國家碼</value>
+  </data>
+  <data name="action_SHOWCARDCODE_type" xml:space="preserve">
+    <value>顯示卡號</value>
+  </data>
+  <data name="typeSUNERP_REMITTANCE_LOOKUP_Core" xml:space="preserve">
+    <value>匯款戶口管理</value>
   </data>
   <data name="txtAA77770FreezeAmt" xml:space="preserve">
     <value>AA77770凍結</value>
@@ -33511,7 +33556,7 @@
   </data>
   <data name="wAgentAccountType" xml:space="preserve">
     <value>身份</value>
-  </data> 
+  </data>
   <data name="txtFilterFollowStaff" xml:space="preserve">
     <value>篩選...</value>
   </data>
@@ -33523,12 +33568,6 @@
   </data>
   <data name="typeMDAGENTDETAILINFO_Report" xml:space="preserve">
     <value>MD戶口資料完善報表</value>
-  </data>
-  <data name="btnDisplayTel" xml:space="preserve">
-    <value>顯示電話</value>
-  </data>
-  <data name="action_SEARCH_TEL_type" xml:space="preserve">
-    <value>顯示電話</value>
   </data>
   <data name="msg_ToProgramExchange" xml:space="preserve">
     <value>此戶口有參加Program, 是否跳轉到單場單次管理進行交易?</value>
@@ -33544,6 +33583,15 @@
   </data>
   <data name="txtProgramExpFreeAmt" xml:space="preserve">
     <value>特批金額</value>
+  </data>
+  <data name="txtIsInternalRemark" xml:space="preserve">
+    <value>顯示內部備註</value>
+  </data>
+  <data name="txtSysRemark" xml:space="preserve">
+    <value>內部備註</value>
+  </data>
+  <data name="txtOnlyGreaterThanMaxComm" xml:space="preserve">
+    <value>佣金比率大於1.25%</value>
   </data>
   <data name="txtRemittanceFmAgentCode" xml:space="preserve">
     <value>取款戶口號碼</value>
@@ -33575,22 +33623,42 @@
   <data name="txtNoCreateAcc" xml:space="preserve">
     <value>不能開戶</value>
   </data>
-
   <data name="msg_IncorrectLengthofTelNo" xml:space="preserve">
     <value>電話長度錯誤，請重新輸入</value>
   </data>
   <data name="POKER_msgMissingData" xml:space="preserve">
     <value>資料不齊全，請重新輸入</value>
   </data>
+  <data name="typeSUNERP_PREFERENCESETTING_CORE" xml:space="preserve">
+    <value>喜好設定</value>
+  </data>
+  <data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
+    <value>喜好調查表V2</value>
+  </data>
+	<data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
+    <value>相關戶口</value>
+  </data>
+	<data name="typeSUNERP_PREFERENCESCENE_CORE" xml:space="preserve">
+    <value>喜好場景</value>
+  </data>
+  <data name="typeSUNERP_PREFERENCESCENEDTL_CORE" xml:space="preserve">
+    <value>喜好場景設定</value>
+  </data>
+  <data name="typeSUNERP_PREFERENCECHANGELOG_CORE" xml:space="preserve">
+    <value>喜好更改內容</value>
+  </data>
+  <data name="typeSUNERP_MDAGENTTYPEAPPROVE_CORE" xml:space="preserve">
+    <value>戶口AP判斷</value>
+  </data>
   <data name="txtDeptRoomServiceRemark" xml:space="preserve">
-    <value>服務備註：</value>
+    <value>客服備註：</value>
   </data>
   <data name="action_BLACKLIST_type" xml:space="preserve">
     <value>黑名單</value>
   </data>
-	<data name="wPitTel" xml:space="preserve">
+  <data name="wPitTel" xml:space="preserve">
     <value>場面座枱</value>
-  </data>  
+  </data>
   <data name="global_msgInfoBlackListProhibitEndDate" xml:space="preserve">
     <value>必須輸入禁止期限</value>
   </data>
@@ -33629,5 +33697,399 @@
   </data>
   <data name="typeHOTELROOMPRICERPT_CRMReport" xml:space="preserve">
     <value>房價報表</value>
+  </data>
+  <data name="txtBalckLst" xml:space="preserve">
+    <value>黑名單列表</value>
+  </data>
+  <data name="txtCusHitBalckLst" xml:space="preserve">
+    <value>相關客人:{0}吻合{1}</value>
+  </data>
+  <data name="txtBalckLstID" xml:space="preserve">
+    <value>黑名單ID</value>
+  </data>
+  <data name="txtBalckLstBirthDate" xml:space="preserve">
+    <value>生日日期</value>
+  </data>
+  <data name="txtHitBirthDate" xml:space="preserve">
+    <value>生日日期吻合</value>
+  </data>
+  <data name="txtHitIDNo" xml:space="preserve">
+    <value>證件號碼吻合</value>
+  </data>
+  <data name="txtHitName" xml:space="preserve">
+    <value>姓名吻合</value>
+  </data>
+  <data name="typeSUNERP_FoodCategorySetting_Core" xml:space="preserve">
+    <value>點餐設定</value>
+  </data>
+  <data name="UnCompletedApprovedCreditApplicationTitle" xml:space="preserve">
+    <value>批額</value>
+  </data>
+  <data name="txtCreditApplicationAppliedAmtTitle" xml:space="preserve">
+    <value>金額(萬)</value>
+  </data>
+  <data name="txtCreditApplicationRefNoTitle" xml:space="preserve">
+    <value>申請單號</value>
+  </data>
+  <data name="txtLongTermCreditApplicationTitle" xml:space="preserve">
+    <value>長期批額申請列表</value>
+  </data>
+  <data name="txtTempCreditApplicationTitle" xml:space="preserve">
+    <value>臨時批額申請列表</value>
+  </data>
+  <data name="txtCreditApplicationTempExpiryDateNullMsg" xml:space="preserve">
+    <value>結束日期沒有存值。</value>
+  </data>
+  <data name="action_NOTIFICATION_type" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="typeSUNERP_APPROVAL_CAGEPROCESS_Core" xml:space="preserve">
+    <value>賬房處理</value>
+  </data>
+  <data name="action_CAGEPROCESS_type" xml:space="preserve">
+    <value>賬房處理</value>
+  </data>
+  <data name="txtQRCode_Apps_WrongInput" xml:space="preserve">
+    <value>戶口內容不相符</value>
+  </data>
+  <data name="txtQRCode_Apps_CName" xml:space="preserve">
+    <value>戶主名</value>
+  </data>
+  <data name="txtQRCode_Submit" xml:space="preserve">
+    <value>繼續操作 - 跳到票單管理</value>
+  </data>
+  <data name="txtQRCode_Cancel" xml:space="preserve">
+    <value>取消操作</value>
+  </data>
+  <data name="typeRGAMINGCOMMISRPTV2_Report" xml:space="preserve">
+    <value>博彩合作人佣金月結報告V2</value>
+  </data>
+  <data name="txtPJ_HOLD" xml:space="preserve">
+    <value>司警凍結</value>
+  </data>
+  <data name="txtStore_HOLD" xml:space="preserve">
+    <value>卡錢凍結</value>
+  </data>
+  <data name="txtPJ_HOLDWarning" xml:space="preserve">
+    <value>注意:司警凍結不能生成利息</value>
+  </data>
+  <data name="txtLimoAuth" xml:space="preserve">
+    <value>車務授權</value>
+  </data>
+  <data name="typeMEMBERCARD_Core" xml:space="preserve">
+    <value>會員卡</value>
+  </data>
+  <data name="action_CAGECANCEL_type" xml:space="preserve">
+    <value>賬房取消</value>
+  </data>
+  <data name="txtCRMTransferRefundStatus_P" xml:space="preserve">
+    <value>待處理</value>
+  </data>
+  <data name="txtCRMTransferRefundStatus_A" xml:space="preserve">
+    <value>處理中</value>
+  </data>
+  <data name="txtCRMTransferRefundStatus_C" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="txtCRMTransferRefundStatus_D" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="txtCRMTransferRefundType_USRFAIL" xml:space="preserve">
+    <value>員工出錯</value>
+  </data>
+  <data name="txtCRMTransferRefundType_REFUND" xml:space="preserve">
+    <value>客人寄賣/取消</value>
+  </data>
+  <data name="txtCRMTransferRefundType_CHANGE" xml:space="preserve">
+    <value>付款方式更改</value>
+  </data>
+  <data name="typeCASHTRANSFERREFUNDLST_Core" xml:space="preserve">
+    <value>退存卡申請管理</value>
+  </data>
+  <data name="txtCashTransferRefundTitle" xml:space="preserve">
+    <value>退存卡紀錄</value>
+  </data>
+  <data name="action_CANCEL_type" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="action_CONFIRM_type" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="action_PROCESS_type" xml:space="preserve">
+    <value>進行處理</value>
+  </data>
+  <data name="txtCashTransferDebitDt" xml:space="preserve">
+    <value>扣存卡日期</value>
+  </data>
+  <data name="CashTransferRefundTitle" xml:space="preserve">
+    <value>退存卡</value>
+  </data>
+  <data name="typeCASHTRANSFERREFUNDLST_SETTING_Core" xml:space="preserve">
+    <value>退存卡申請管理設定</value>
+  </data>
+  <data name="typePOPUPAGENTACCTYPEIMPORTPREVIEW_Core" xml:space="preserve">
+    <value>會籍匯入資料预览</value>
+  </data>
+  <data name="txtSpecApproveType_IC" xml:space="preserve">
+    <value>內部條件</value>
+  </data>
+  <data name="txtSpecApproveType_HA" xml:space="preserve">
+    <value>華哥特批</value>
+  </data>
+  <data name="txtSpecApproveType_SF" xml:space="preserve">
+    <value>系統修復</value>
+  </data>
+  <data name="txtSpecApproveType_TL" xml:space="preserve">
+    <value>體驗層級</value>
+  </data>
+  <data name="txtSpecApproveType_DSF" xml:space="preserve">
+    <value>系統修復(降級)</value>
+  </data>
+  <data name="txtSpecApproveType_DIR" xml:space="preserve">
+    <value>內部要求(降級)</value>
+  </data>
+  <data name="txtAccountTypeFromOrg" xml:space="preserve">
+    <value>由層級(舊)</value>
+  </data>
+  <data name="txtAccountTypeToNew" xml:space="preserve">
+    <value>特批至層級(新)</value>
+  </data>
+  <data name="txtLevelDateExtMth" xml:space="preserve">
+    <value>級別延伸&#x0a;日期(月)</value>
+  </data>
+  <data name="txtLevelDateOrg" xml:space="preserve">
+    <value>級別日期(舊)</value>
+  </data>
+  <data name="txtLevelDateNew" xml:space="preserve">
+    <value>級別日期(新)</value>
+  </data>
+  <data name="txtMemberDateExtMth" xml:space="preserve">
+    <value>會籍延伸&#x0a;日期(月)</value>
+  </data>
+  <data name="txtMemberDateOrg" xml:space="preserve">
+    <value>會籍日期(舊)</value>
+  </data>
+  <data name="txtMemberDateNew" xml:space="preserve">
+    <value>會籍日期(新)</value>
+  </data>
+  <data name="txtSpecApprovalTypeMf" xml:space="preserve">
+    <value>特批標示(必填)</value>
+  </data>
+  <data name="txtRemarkMustFill" xml:space="preserve">
+    <value>備註(必填)</value>
+  </data>
+  <data name="txtErrMsg" xml:space="preserve">
+    <value>錯誤信息</value>
+  </data>
+  <data name="txtAgentValid" xml:space="preserve">
+    <value>戶口有效</value>
+  </data>
+  <data name="txtLevelValid" xml:space="preserve">
+    <value>級別有效</value>
+  </data>
+  <data name="txtRemarkValid" xml:space="preserve">
+    <value>備註有效</value>
+  </data>
+  <data name="txtLevelDateValid" xml:space="preserve">
+    <value>級別日期有效</value>
+  </data>
+  <data name="txtMemberDateValid" xml:space="preserve">
+    <value>會籍日期有效</value>
+  </data>
+  <data name="txtDataErrorCheck" xml:space="preserve">
+    <value>有不可上載數據，請檢查</value>
+  </data>
+  <data name="txtQRCode_Apps_Input_CName" xml:space="preserve">
+    <value>客人輸入姓名</value>
+  </data>
+  <data name="txtQRCode_Apps_Sys_CName" xml:space="preserve">
+    <value>系統姓名</value>
+  </data>
+  <data name="txtBlackListImportData" xml:space="preserve">
+    <value>黑名單匯入</value>
+  </data>
+  <data name="txtTotalClearData" xml:space="preserve">
+    <value>匯入時清除總數</value>
+  </data>
+  <data name="txtTotalImportData" xml:space="preserve">
+    <value>匯入總數</value>
+  </data>
+  <data name="typeBLACKLISTIMPORTDTL_Core" xml:space="preserve">
+    <value>黑名單匯入</value>
+  </data>
+  <data name="txtIsShowPJHOLD" xml:space="preserve">
+    <value>只顯示司警凍結</value>
+  </data>
+  <data name="txtIsShowStoreHoldM" xml:space="preserve">
+    <value>只顯示卡錢凍M</value>
+  </data>
+  <data name="txtSearchAgent" xml:space="preserve">
+    <value>戶口</value>
+  </data>
+  <data name="txtPoker" xml:space="preserve">
+    <value>撲克</value>
+  </data>
+  <data name="global_msgInfoBlackListIDNoInEmployeeBlackList" xml:space="preserve">
+    <value>該證件號碼已在員工黑名單上</value>
+  </data>
+  <data name="txtATARefNo" xml:space="preserve">
+    <value>ATA編號</value>
+  </data>
+  <data name="txtOperateTranNo" xml:space="preserve">
+    <value>Y數編號</value>
+  </data>
+  <data name="txtIsSecretPlay" xml:space="preserve">
+    <value>被偷食</value>
+  </data>
+  <data name="txtOccupiedRoom" xml:space="preserve">
+    <value>包房</value>
+  </data>
+  <data name="txtMinAmt" xml:space="preserve">
+    <value>最低金額</value>
+  </data>
+  <data name="typeRPITTRANREQUESTAPIRPT_Report" xml:space="preserve">
+    <value>場面預約功能報表</value>
+  </data>
+  <data name="txtTranType" xml:space="preserve">
+    <value>操作類型</value>
+  </data>
+  <data name="txtMarkerCheckIn" xml:space="preserve">
+    <value>簽碼</value>
+  </data>
+  <data name="txtMinAmt_tenk" xml:space="preserve">
+    <value>最低金額(萬)</value>
+  </data>
+  <data name="txtDateExtendBySelectMonth" xml:space="preserve">
+    <value>自定月份</value>
+  </data>
+  <data name="txtSpecApprovalType" xml:space="preserve">
+    <value>特批標示</value>
+  </data>
+  <data name="txtLevelDateExtend" xml:space="preserve">
+    <value>級別延伸時間(月)</value>
+  </data>
+  <data name="txtMemberDateExtend" xml:space="preserve">
+    <value>會籍延伸時間(月)</value>
+  </data>
+  <data name="txtAccountTypeOrg" xml:space="preserve">
+    <value>會員級別(舊)</value>
+  </data>
+  <data name="txtDateExtendByAgentType" xml:space="preserve">
+    <value>按身份條件</value>
+  </data>
+  <data name="txtMemberDateOrg" xml:space="preserve">
+    <value>會籍日期(舊)</value>
+  </data>
+  <data name="txtOldLevelDateOrg" xml:space="preserve">
+    <value>級別日期(舊)</value>
+  </data>
+  <data name="msgEditAgentTypeErr7" xml:space="preserve">
+    <value>延伸日期限制, 不能延期</value>
+  </data>
+
+  <data name="txtQRCode_Apps" xml:space="preserve">
+    <value>戶口即時服務</value>
+  </data>
+  <data name="typePOPROLLINGFUNDPROCESSING_Core" xml:space="preserve">
+    <value>資金處理</value>
+  </data>
+  <data name="action_QRCODE_type" xml:space="preserve">
+    <value>QRCODE</value>
+  </data>
+  <data name="txtAccountTypeNew" xml:space="preserve">
+    <value>會員級別(新)</value>
+  </data>
+  <data name="typePOPUPAGENTACCOUNTTYPECONFIRMPREVIEW_Core" xml:space="preserve">
+    <value>手動編輯會籍確認</value>
+  </data>
+  <data name="txtAmtExculdeFreezeAmt" xml:space="preserve">
+    <value>數據已扣除凍結</value>
+  </data>
+  <data name="txtFreezeOwnWithDownLine" xml:space="preserve">
+    <value>凍結 本戶連下線(本戶)</value>
+  </data>
+  <data name="txtMarker_MaxCreditDay_Overdue" xml:space="preserve">
+    <value>借貸, 過期及天數已扣 *凍結本戶</value>
+  </data>
+  <data name="txtClientSituation" xml:space="preserve">
+    <value>本戶概況</value>
+  </data>
+  <data name="txtClientWithFreeze" xml:space="preserve">
+    <value>凍結本戶</value>
+  </data>
+  <data name="txtFreezeByClient" xml:space="preserve">
+    <value>*本戶凍結</value>
+  </data>
+  <data name="txtFreezeByLvlAgent" xml:space="preserve">
+    <value>*被上線凍結</value>
+  </data>
+  <data name="txtFreezeDownLv" xml:space="preserve">
+    <value>本戶凍結下線</value>
+  </data>
+  <data name="txtLongTermAmt" xml:space="preserve">
+    <value>長期額</value>
+  </data>
+  <data name="txtCredit_U_PokerAmt" xml:space="preserve">
+    <value>長期額</value>
+  </data>
+  <data name="txtCreditCapitalAmt" xml:space="preserve">
+    <value>公U額</value>
+  </data>
+  <data name="msgPlsChooseFollowUpTogetherAgent" xml:space="preserve">
+    <value>請選擇共同跟進戶口</value>
+  </data>
+  <data name="txtFreeHandlingFee" xml:space="preserve">
+    <value>免手續費</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimit" xml:space="preserve">
+    <value>大於本日免通知金額</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Out" xml:space="preserve">
+    <value>本日已提取{0}萬</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_In" xml:space="preserve">
+    <value>本日已存入{0}萬</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Bal" xml:space="preserve">
+    <value>本日免通知餘額{0}萬</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Diff" xml:space="preserve">
+    <value>本日提存差額{0}萬</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Current" xml:space="preserve">
+    <value>本次{0}{1}萬</value>
+  </data>
+  <data name="action_CASHOUTLIMIT_Type" xml:space="preserve">
+    <value>取款日上限</value>
+  </data>
+  <data name="txtPITPAD" xml:space="preserve">
+    <value>PitPad</value>
+  </data>
+  <data name="txtQRCODE" xml:space="preserve">
+    <value>QRCode</value>
+  </data>
+  <data name="msgNotAllPitRequestHaveTransferRecord" xml:space="preserve">
+    <value>有部份項目未完成，是否確定完成</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Case1" xml:space="preserve">
+    <value>請通知VIP當值電話62218800批核</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Case2" xml:space="preserve">
+    <value>請通知股東的市場部組長</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Case3" xml:space="preserve">
+    <value>請通知市場部跟進人</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_Case4" xml:space="preserve">
+    <value>通知市場部出M經理</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_MD" xml:space="preserve">
+    <value>[MD] {0} {1}</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimitDtl_VIP" xml:space="preserve">
+    <value>[VIP] {0} {1}</value>
+  </data>
+  <data name="txtWarningCashOutOverDailyLimit_500" xml:space="preserve">
+    <value>本日提取金額大於500萬,需由本人提取</value>
   </data>
 </root>

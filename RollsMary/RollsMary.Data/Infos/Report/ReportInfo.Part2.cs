@@ -2507,7 +2507,7 @@ namespace RollsMary.Data.Infos {
             List<GetRptMDV4CreditSummaryResult> _rtnList = new List<GetRptMDV4CreditSummaryResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRptMDV4CreditSummary(pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetRptMDV4CreditSummary(pAgentCodeIn, "Y").ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptMDV4CreditSummary", _ex);
@@ -2582,6 +2582,20 @@ namespace RollsMary.Data.Infos {
                 return _return;
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptMDV4CreditControlContact", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //還款方案 凍M
+        public List<GetRptMDV4AgentFreezeAmtResult> GetRptMDV4AgentFreezeAmt(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4AgentFreezeAmtResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4AgentFreezeAmt(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4AgentFreezeAmt", _ex);
                 throw new Exception(_ex.Message);
             }
         }

@@ -33,7 +33,7 @@ CREATE TABLE [dbo].[eStockSales]
 [wIsBorrowGoods] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eStockSal__wIsBo__2C15FA44] DEFAULT ('N'),
 [wRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wPickupDt] [datetime2] NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eStockSales] ADD CONSTRAINT [PK_eStockSales] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eStockSales] ADD CONSTRAINT [PK_eStockSales] PRIMARY KEY CLUSTERED  ([RowID])
 GO

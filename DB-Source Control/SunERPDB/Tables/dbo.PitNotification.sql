@@ -14,7 +14,7 @@ CREATE TABLE [dbo].[PitNotification]
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitNotification_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [ContentMsg] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitNotification_Content] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -89,7 +89,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitNotification] ADD CONSTRAINT [PK_PitNotification] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitNotification] ADD CONSTRAINT [PK_PitNotification] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitNotification_idx01] ON [dbo].[PitNotification] ([ReferRID], [CompNo], [CageCodeIn], [PitDate], [TableRID], [FollowBy]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitNotification_idx01] ON [dbo].[PitNotification] ([ReferRID], [CompNo], [CageCodeIn], [PitDate], [TableRID], [FollowBy])
 GO

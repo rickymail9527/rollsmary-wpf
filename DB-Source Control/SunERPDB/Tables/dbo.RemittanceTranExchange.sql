@@ -14,7 +14,7 @@ CREATE TABLE [dbo].[RemittanceTranExchange]
 [RemittanceRecStatus] [int] NOT NULL,
 [CancelRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_RemittanceTranExchange_CancelRemark] DEFAULT (''),
 [ReservedBy] [bigint] NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[RemittanceTranExchange] ADD CONSTRAINT [PK_RemittanceTranExchange] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[RemittanceTranExchange] ADD CONSTRAINT [PK_RemittanceTranExchange] PRIMARY KEY CLUSTERED  ([RowID])
 GO

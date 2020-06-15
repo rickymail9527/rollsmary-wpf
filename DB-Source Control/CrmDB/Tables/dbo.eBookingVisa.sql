@@ -24,9 +24,9 @@ CREATE TABLE [dbo].[eBookingVisa]
 [wBookingStatus] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingVisa_wStatus] DEFAULT ('P'),
 [wUseBlackCard] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingVisa_wUseBlackCard] DEFAULT ('N'),
 [wUnqualifiedRid] [bigint] NOT NULL CONSTRAINT [DF_eBookingVisa_wUnqualifiedRid] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingVisa] ADD CONSTRAINT [PK_eBookingVisa] PRIMARY KEY CLUSTERED  ([RowId]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingVisa] ADD CONSTRAINT [PK_eBookingVisa] PRIMARY KEY CLUSTERED  ([RowId])
 GO
 ALTER TABLE [dbo].[eBookingVisa] ADD CONSTRAINT [FK_eBookingVisa_eBooking] FOREIGN KEY ([wBookingRid]) REFERENCES [dbo].[eBooking] ([RowID])
 GO

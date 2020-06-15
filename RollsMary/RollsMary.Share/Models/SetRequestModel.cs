@@ -16,6 +16,7 @@ namespace RollsMary.Share.Models {
 
 
         public List<TG_SetExpTransfer> TG_SetExpTransfer_Data { get; set; }
+        public List<SUN_SetTransferCentre_Preview> SUN_SetTransferCentre_Preview { get; set; }
         public List<SUN_SetTransferCentre_Data> SUN_SetTransferCentre_Data { get; set; }
         public List<SUN_SetIVR_Data> SUN_SetIVR_Data { get; set; }
         public List<SUN_APPIVR_Data> SUN_APPIVR_Data { get; set; }
@@ -100,6 +101,7 @@ namespace RollsMary.Share.Models {
 
         public SetRequest() {
             TG_SetExpTransfer_Data = new List<TG_SetExpTransfer>();
+            SUN_SetTransferCentre_Preview = new List<SUN_SetTransferCentre_Preview>();
             SUN_SetTransferCentre_Data = new List<SUN_SetTransferCentre_Data>();
             SUN_SetIVR_Data = new List<SUN_SetIVR_Data>();
             SUN_APPIVR_Data = new List<SUN_APPIVR_Data>();
@@ -135,6 +137,13 @@ namespace RollsMary.Share.Models {
         public string wCompNo { get; set; }
         public string wDesc { get; set; }
         public string wGUID { get; set; }
+    }
+
+    public class SUN_SetTransferCentre_Preview {
+        public string wAgentCodeIn { get; set; }
+        public string wLocation { get; set; }
+        public string wCurrCode { get; set; }
+        public decimal wAmount { get; set; }
     }
 
     public class SUN_SetTransferCentre_Data {
@@ -254,6 +263,7 @@ namespace RollsMary.Share.Models {
     public class SetAgentAuth_Data {
         public string pAgentCodeIn { get; set; }
         public string pName { get; set; }
+        public string pNickName { get; set; }        
         public string pAgentType { get; set; }
         public string pAuthIdentity { get; set; }
         public string pTelCode { get; set; }
@@ -451,6 +461,7 @@ namespace RollsMary.Share.Models {
         public string wOutputType { get; set; }
         public char wStatus { get; set; }
         public string RecordState { get; set; }
+        public long wUpdBy { get; set; }
     }
 
     public class GetUsrSMSTel_ByUserModel {
@@ -473,5 +484,10 @@ namespace RollsMary.Share.Models {
         public string TestMode { get; set; }
         public string NonceToken { get; set; }
         public string LastUpdDT { get; set; }
+        public string UpdDataSource { get; set; }
+        public string UpdDataAction { get; set; }
+        public string SysRemark { get; set; }
+        public long UpdBy { get; set; }
+        public string ReturnResultSet { get; set; }
     }
 }

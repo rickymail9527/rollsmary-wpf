@@ -22,11 +22,11 @@ CREATE TABLE [dbo].[mPerson]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mPerson] ADD CONSTRAINT [PK_mPerson] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mPerson] ADD CONSTRAINT [PK_mPerson] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_mPerson_01] ON [dbo].[mPerson] ([wAgentCodeIn], [wStatus]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_mPerson_01] ON [dbo].[mPerson] ([wAgentCodeIn], [wStatus])
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'[F]Rollsmary.dbo.mAgent.wAgentCodeIn', 'SCHEMA', N'dbo', 'TABLE', N'mPerson', 'COLUMN', N'wAgentCodeIn'
 GO

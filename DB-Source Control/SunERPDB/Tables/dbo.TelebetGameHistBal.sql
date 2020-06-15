@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[TelebetGameHistBal]
 [BetAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetGameHistBal_BetAmt_1] DEFAULT ((0)),
 [WinlossAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetGameHistBal_WinlossAmt] DEFAULT ((0)),
 [Tips] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_TelebetGameHistBal_Tips] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -87,5 +87,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetGameHistBal] ADD CONSTRAINT [PK_TelebetGameHistBal] PRIMARY KEY CLUSTERED  ([AdmissionID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetGameHistBal] ADD CONSTRAINT [PK_TelebetGameHistBal] PRIMARY KEY CLUSTERED  ([AdmissionID])
 GO

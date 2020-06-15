@@ -32,7 +32,7 @@ CREATE TABLE [dbo].[AgentAccType]
 [UpdRecKey] [varchar] (36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentAccType_UpdRecKey] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_AgentAccType_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_AgentAccType_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -105,5 +105,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[AgentAccType] ADD CONSTRAINT [PK_AgentAccType] PRIMARY KEY CLUSTERED  ([AgentCodeIn]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentAccType] ADD CONSTRAINT [PK_AgentAccType] PRIMARY KEY CLUSTERED  ([AgentCodeIn])
 GO

@@ -20,13 +20,15 @@ CREATE PROCEDURE [spa].[SetCreditControlSolutionUpdate]
 	******************
 	DECLARE @pErrCode INT,
 			@pErrMsg NVARCHAR(200)
-	EXEC [spa].[SetCreditControlSolutionUpdate] @pTestMode = 0,               -- int
+	EXEC [spa].[SetCreditControlSolutionUpdate] @pMainCompNo = 10,             -- int
+			                                    @pTestMode = 0,               -- int
 			                                    @pNonceToken = '',            -- varchar(64)
 			                                    @pErrCode = @pErrCode OUTPUT, -- int
 			                                    @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 			
 
 	*/
+	@pMainCompNo	INT,
 	@pTestMode		INT,
 	@pNonceToken	VARCHAR(64),
     @pErrCode		INT = 0 OUTPUT,
@@ -54,13 +56,12 @@ BEGIN
 
 	-- 0.1 Declare Variables
 	DECLARE
-		@sBeginTranCount		INT = 0,
-		@sNowDate				DATE = CAST(dbo.fnUTC8Now() AS DATE),
-		@sBaseJson				NVARCHAR(MAX) = N'{"TestMode":0,"NonceToken":""}',
-		@sUpdBy					BIGINT = 1000000000,
-		@sUpdDT					DATETIME2(7) = dbo.fnUTC8Now(),
-		@sJson					NVARCHAR(MAX),
-		@sMainCompNo			INT = 95
+	@sBeginTranCount		INT = 0,
+	@sNowDate				DATE = CAST(dbo.fnUTC8Now() AS DATE),
+	@sBaseJson				NVARCHAR(MAX) = N'{"TestMode":0,"NonceToken":""}',
+	@sUpdBy					BIGINT = 1000000000,
+	@sUpdDT					DATETIME2(7) = dbo.fnUTC8Now(),
+	@sJson					NVARCHAR(MAX)
 
 
 	-- 	0.2 Declare Tables
@@ -82,6 +83,12 @@ BEGIN
 		OverdueAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealRtnAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealPenaltyRtnAmt	NUMERIC(18, 4), -- added on 18/03/2020
+		-- OP# 38519  分期方案管理
+		ReturnType			VARCHAR(15), -- added on 15/05/2020
+		TotalRtnAmt			NUMERIC(18,4),  -- added on 15/05/2020
+		CurrPeriod			INT, -- added on 15/05/2020
+		TotalPeriod			INT, -- added on 15/05/2020
+		--
 		RecStatus			CHAR(1),
 		UpdBy				BIGINT,
 	    UpdDT				DATETIME2(7)	
@@ -116,6 +123,10 @@ BEGIN
 			OverdueAmt,
 			RealRtnAmt,
 			RealPenaltyRtnAmt,
+			ReturnType, -- added on 15/05/2020
+			TotalRtnAmt,  -- added on 15/05/2020
+			CurrPeriod, -- added on 15/05/2020
+			TotalPeriod, -- added on 15/05/2020
 			RecStatus,
 			UpdBy,
 			UpdDT
@@ -137,6 +148,10 @@ BEGIN
 			ccs.OverdueAmt,
 			ccs.RealRtnAmt,
 			ccs.RealPenaltyRtnAmt,
+			ccs.ReturnType, -- added on 15/05/2020
+			ccs.TotalRtnAmt,  -- added on 15/05/2020
+			ccs.CurrPeriod, -- added on 15/05/2020
+			ccs.TotalPeriod, -- added on 15/05/2020
 			ccs.RecStatus,
 			ccs.UpdBy,
 			ccs.UpdDT
@@ -169,34 +184,40 @@ BEGIN
 		-- 1.3 Call SetCreditControlSolution
 			SET @sJson = ''
 					SELECT @sJson =
-					( SELECT  RowID,
-							  CompNo,
-							  CageCodeIn,
-							  CrtTimestamp,
-							  AgentCodeIn,
-							  StartDate,
-							  EndDate,
-							  Solution,
-							  Postpone,
-							  SolutionExpDate,
-							  SolutionStatus,
-							  TargetRtnAmt,
-							  TargetPenaltyRtnAmt,
-							  OverdueAmt,
-							  ISNULL(RealRtnAmt, 0 ) AS RealRtnAmt,
-							  ISNULL(RealPenaltyRtnAmt, 0 ) AS RealPenaltyRtnAmt,
-							  RecStatus,
-							  @sUpdBy AS UpdBy,
+					( SELECT  stccs.RowID,
+							  stccs.CompNo,
+							  stccs.CageCodeIn,
+							  stccs.CrtTimestamp,
+							  stccs.AgentCodeIn,
+							  stccs.StartDate,
+							  stccs.EndDate,
+							  stccs.Solution,
+							  stccs.Postpone,
+							  stccs.SolutionExpDate,
+							  stccs.SolutionStatus,
+							  stccs.TargetRtnAmt,
+							  stccs.TargetPenaltyRtnAmt,
+							  stccs.OverdueAmt,
+							  ISNULL(stccs.RealRtnAmt, 0 ) AS RealRtnAmt,
+							  ISNULL(stccs.RealPenaltyRtnAmt, 0 ) AS RealPenaltyRtnAmt,
+							  stccs.ReturnType, -- added on 15/05/2020
+							  stccs.TotalRtnAmt,  -- added on 15/05/2020
+							  stccs.CurrPeriod, -- added on 15/05/2020
+							  stccs.TotalPeriod, -- added on 15/05/2020
+							  stccs.RecStatus,
+							  ccs.UpdBy,
 							  @sUpdDT AS UpdDT,
 							  'U' AS RecordState		
-							  FROM #sTmpCreditControlSolution
+							  FROM #sTmpCreditControlSolution stccs
+							  INNER JOIN dbo.CreditControlSolution ccs
+								ON ccs.RowID = stccs.RowID
 							  FOR JSON PATH, INCLUDE_NULL_VALUES)
 
 		
 
 			EXEC spa.SetCreditControlSolution @pBaseJson = @sBaseJson,             -- nvarchar(max)
 											@pJson = @sJson,                 -- nvarchar(max)
-											@pMainCompNo = @sMainCompNo,             -- int
+											@pMainCompNo = @pMainCompNo,             -- int
 											@pIsReturnRID = 'N',           -- char(1)
 											@pErrCode = @pErrCode OUTPUT, -- int
 											@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
@@ -223,7 +244,7 @@ BEGIN
 					 ccc.Remark ,
 					 ccc.NextFollowDate ,
 					 ccc.RecStatus ,
-					 @sUpdBy AS UpdBy ,
+					 ccc.UpdBy ,
 					 @sUpdDT AS UpdDT ,
 					 ccc.AppointmentStatus ,
 					 ccc.AppointmentContactDate ,
@@ -253,7 +274,7 @@ BEGIN
 		
 			EXEC spa.SetCreditControlContact @pBaseJson = @sBaseJson ,             -- nvarchar(max)
 												@pJson = @sJson ,                 -- nvarchar(max)
-												@pMainCompNo = @sMainCompNo ,             -- int
+												@pMainCompNo = @pMainCompNo ,             -- int
 												@pIsReturnRID = 'N' ,           -- char(1)
 												@pErrCode = @pErrCode OUTPUT , -- int
 												@pErrMsg = @pErrMsg OUTPUT     -- nvarchar(200)
@@ -299,7 +320,7 @@ BEGIN
             ROLLBACK;
 			        
         -- Write Log
-  		EXEC spa.WriteErrorLog @sMainCompNo, @sMainCompNo, 'DB', 'ERROR', @sProcedureName, @sErrorMessage, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @sErrorMessage, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
 		END
 		ELSE
 				THROW

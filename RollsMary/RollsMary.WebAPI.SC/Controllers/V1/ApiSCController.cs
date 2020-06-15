@@ -1,5 +1,20 @@
-﻿using AcsFabric.Data.Helper;
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Drawing;
+using System.Drawing.Printing;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Web.Http;
+using System.Web.Http.Cors;
+using System.Web.Http.Results;
+using System.Xml.Linq;
+using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
+using QRCoder;
 using RollsMary.Data.Infos.IVR;
 using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.RequestModels.SMS;
@@ -17,18 +32,6 @@ using RollsMary.WebAPI.SC.DataContext.Rollsmary_SyncDataContext;
 using RollsMary.WebAPI.SC.Models;
 using RollsMary.WebAPI.SC.Models.RequestModel;
 using RollsMary.WebAPI.SC.Service;
-using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using System.Web.Http;
-using System.Web.Http.Cors;
-using System.Web.Http.Results;
-using System.Xml.Linq;
 
 namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
@@ -359,21 +362,23 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     } else if (_rp.sys_function == "SET_AGENT_AUTH") {
                         SetAgentAuth_Data _saad = new SetAgentAuth_Data();
                         _saad = _rp.SetAgentAuth_Data.FirstOrDefault();
-                        if (string.IsNullOrEmpty(_saad.pAuthIdentity)) {
-                            _rtn.wMsgNo = 999;
-                            _rtn.wSuccess = false;
-                            _rtn.wMsg += "AuthIdentity cannot be null.";
-                            _isValid = false;
-                        } else if (_saad.Lst == null) {
+                        //if (string.IsNullOrEmpty(_saad.pAuthIdentity)) {
+                        //    _rtn.wMsgNo = 999;
+                        //    _rtn.wSuccess = false;
+                        //    _rtn.wMsg += "AuthIdentity cannot be null.";
+                        //    _isValid = false;
+                        //} else 
+                        if (_saad.Lst == null) {
                             _rtn.wMsgNo = 999;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "AgentAuthAceessRight List cannot be null.";
                             _isValid = false;
                         } else if (_saad.pSex == '\0') {
-                            _rtn.wMsgNo = 999;
-                            _rtn.wSuccess = false;
-                            _rtn.wMsg += "Sex cannot be null.";
-                            _isValid = false;
+                            _saad.pSex = char.MinValue;
+                            //_rtn.wMsgNo = 999;
+                            //_rtn.wSuccess = false;
+                            //_rtn.wMsg += "Sex cannot be null.";
+                            //_isValid = false;
                         }
                     } else if (_rp.sys_function == "SYNC_EXPENSE_V2") {
                         if (_rp.SunTrip_SyncExpense_Data.Any(d => !string.IsNullOrEmpty(d.currCode) && !Enum.GetNames(typeof(EXP_CURRCODE)).Contains(d.currCode))) {
@@ -391,7 +396,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
 
                     //Add verify_digits
-                    if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET" , "RESERVATION_IVR" }.Contains(_rp.sys_function)) ||
+                    if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET", "RESERVATION_IVR" }.Contains(_rp.sys_function)) ||
                             (_rp.sys_source == "SUNTRIP" && new string[] { "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function)) ||
                             (_rp.sys_source == "BTM" && new string[] { "QR_EXPENSE" }.Contains(_rp.sys_function))) {
                         if (_ivr != null) {
@@ -1050,7 +1055,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 }
                                 break;
                             case "SUN":
-                                CaseSUN:
+                            CaseSUN:
                                 switch (_requestData.sys_function) {
                                     case "SETTRANSFERCENTRE":
                                         #region SETTRANSFERCENTRE
@@ -1085,8 +1090,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                     wAgentCodeIn = Subitem.wAgentCodeIn,
                                                     wCName = Subitem.wCName,
                                                     wAmount = Subitem.wAmount,
-                                                    wCurrCode = Subitem.wCurrCode,
-                                                    wLocation = Subitem.wLocation
+                                                    wCurrCode = Subitem.wCurrCode
                                                 });
 
                                             }
@@ -1307,8 +1311,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 _sMSGroupTypeLst.Add(new Option() { Key = item.wCode, Title = item.wTitle });
                                             }
                                             foreach (var item in _sMSGroupTypeLst) {
-                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "SMS_UO", wStatus = 'A', RecordState = "I" });
-                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A', RecordState = "I" });
+                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "SMS_UO", wStatus = 'A', RecordState = "I", wUpdBy = 1000000000 });
+                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A', RecordState = "I", wUpdBy = 1000000000 });
                                             }
 
                                             //Generate CountryCode List
@@ -1318,29 +1322,32 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             List<GetUsrSMSTel_ByUserModel> _usrSMSTelChangeList = new List<GetUsrSMSTel_ByUserModel>();
                                             GetUsrSMSTel_ByUserModel _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel();
 
-                                            if (!string.IsNullOrWhiteSpace(_saad.pAuthIdentity) && !string.IsNullOrWhiteSpace(_saad.pAuthIdentity)) {
-                                                _usrSMSTelChangeListItem.RowID = 0;
-                                                _usrSMSTelChangeListItem.wAgentCodeIn = ".";
-                                                _usrSMSTelChangeListItem.wSMSGrp = "TEL_GRP_TEL";
-                                                _usrSMSTelChangeListItem.wType = "AUTH";
-                                                _usrSMSTelChangeListItem.RecordState = "I";
+                                            _usrSMSTelChangeListItem.RowID = 0;
+                                            _usrSMSTelChangeListItem.wAgentCodeIn = ".";
+                                            _usrSMSTelChangeListItem.wSMSGrp = "TEL_GRP_APP";
+                                            _usrSMSTelChangeListItem.wType = "AUTH";
+                                            _usrSMSTelChangeListItem.RecordState = "I";
 
-                                                for (int i = 0; i < _byTel.Length; i++) {
-                                                    _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
-                                                        RowID = 0,
-                                                        wAgentCodeIn = "",
-                                                        wSMSGrp = "TEL_GRP_TEL",
-                                                        wType = "AUTH",
-                                                        RecordState = "I",
-                                                        wDialCode = _byTelCode[i],
-                                                        wTel = _byTel[i],
-                                                        wCountryCode = _getCountryCode.First(item => item.wDialCode == Int32.Parse(_byTelCode[i])).wCountryCode
+                                            for (int i = 0; i < _byTel.Length; i++) {
+                                                //if ((_byTelCode[i] == "852" && _byTel[i].Length != 8) || (_byTelCode[i] == "86" && (_byTel[i].Length != 7 && _byTel[i].Length != 8 && _byTel[i].Length != 11))) {
+                                                //    ShowMessage(DialogType.Error, Lang.msg_IncorrectLengthofTelNo);
+                                                //    return false;
+                                                //}
 
-                                                    };
-                                                    _usrSMSTelChangeList.Add(_usrSMSTelChangeListItem);
-                                                }
+                                                _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
+                                                    RowID = 0,
+                                                    wAgentCodeIn = "",
+                                                    wSMSGrp = "TEL_GRP_APP",
+                                                    wType = "AUTH",
+                                                    RecordState = "I",
+                                                    wDialCode = _byTelCode[i],
+                                                    wTel = _byTel[i],
+                                                    wCountryCode = _getCountryCode.First(item => item.wDialCode == Int32.Parse(_byTelCode[i])).wCountryCode
 
+                                                };
+                                                _usrSMSTelChangeList.Add(_usrSMSTelChangeListItem);
                                             }
+
 
                                             //Generate AgentDtlResult
                                             GetAgent_ByKeyResult _agentDtlResult = new GetAgent_ByKeyResult();
@@ -1355,8 +1362,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wStatus = 'A',
                                                 wType = _saad.pAgentType,
                                                 wCompNo = 95,
-                                                wSex = _saad.pSex,
-                                                wLang1 = _saad.pLang,
+                                                wSex = ' ',
+                                                wLang1 = "CN",
                                                 wLang2 = "EN",
                                                 wCageCodeIn = "9500000001",
                                                 wGroupNo = UpLvAgent.wGroupNo,
@@ -1394,13 +1401,14 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wTelebetCurrCode = "CNY",
                                                 wTelbCashType = "CREDIT",
                                                 wCName = _saad.pName,
+                                                wNickName = _saad.pNickName,
                                                 wAuthIdentity = "APPSAUTH",
                                                 wAgentType = _saad.pAgentType,
-                                                wIDType = _saad.pIdCardType,
-                                                wIDNo = _saad.pIdCardNo,
+                                                wIDType = "",
+                                                wIDNo = "",
                                                 wUpdBy = 1000000000,
                                                 wSync_IMMEDIATE = "Y",
-                                                wPassptExpiry = _saad.pIdExpireDate
+                                                wPassptExpiry = null//_saad.pIdExpireDate
                                             };
                                             _agentDtlResult.wType = "AUTH";
                                             _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
@@ -3843,6 +3851,151 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 _rp.wMsg = _ex.Message;
             }
             return _rp;
+        }
+
+        /// <summary>
+        /// 2.12 SUN_GetAllowTransferLocation    
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SUN_GetAllowTransferLocationRp SUN_GetAllowTransferLocation(SUN_GetAllowTransferLocationRt pRt) {
+            string _rtnMsg = string.Empty;
+            SUN_GetAllowTransferLocationRp _rtn = new SUN_GetAllowTransferLocationRp();
+            try {
+                List<SUN_GetAllowTransferLocationResult> _rs = _webApiInfo.SUN_GetAllowTransferLocation(pRt.wAgentCodeIn, pRt.wCurrCode, ref _rtnMsg);
+                _rtn.wMsg = _rtnMsg;
+                if (_rtnMsg != "OK") {
+                    _rtn.wMsgNo = 999;
+                } else {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsgNo = 0;
+                    _rtn.wLst = _rs;
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        /// <summary>
+        /// 2.11 SUN_GetTransferPreview
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SUN_GetTransferPreviewRp SUN_GetTransferPreview(SetRequest pRt) {
+            string _rtnMsg = string.Empty;
+            int? _rtnCode = 0;
+            SUN_GetTransferPreviewRp _rtn = new SUN_GetTransferPreviewRp();
+            try {
+
+                string _SunAppsUpdateBy;
+                _SunAppsUpdateBy = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "SUNAPP_USER_RID" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
+
+                if (string.IsNullOrEmpty(_SunAppsUpdateBy)) {
+                    _SunAppsUpdateBy = "100000001";
+                }
+
+
+                List<SUNAppTransferModel> _fromData = new List<SUNAppTransferModel>();
+                List<SUNAppTransferModel> _toData = new List<SUNAppTransferModel>();
+
+                foreach (var item in pRt.SUN_SetTransferCentre_Data) {
+
+
+                    _fromData.Add(new SUNAppTransferModel() {
+                        wAgentCodeIn = item.wAgentCodeIn,
+                        wAgentCodeIn_Auth = item.wAgentCodeIn_auth,
+                        wCName = item.wCName,
+                        wCName_Auth = string.IsNullOrEmpty(item.wCName_auth) ? item.wCName : item.wCName_auth,
+                        wAmount = item.wAmount,
+                        wCurrCode = item.wCurrCode,
+                        wUpdBy = long.Parse(_SunAppsUpdateBy),
+                        wAuthby = long.Parse(_SunAppsUpdateBy),
+                    });
+
+                    foreach (var Subitem in item.Sub_Data) {
+
+                        _toData.Add(new SUNAppTransferModel() {
+                            wAgentCodeIn = Subitem.wAgentCodeIn,
+                            wCName = Subitem.wCName,
+                            wAmount = Subitem.wAmount,
+                            wCurrCode = Subitem.wCurrCode,
+                            wLocation = Subitem.wLocation
+                        });
+
+                    }
+                }
+
+
+                List<SUN_GetTransferPreviewResult> _rs = _webApiInfo.SUN_GetTransferPreview(new SUN_SetTransferCentreRt() {
+                    pLicense_Key = pRt.license_key,
+                    pTransferModel_FM = _fromData,
+                    pTransferModel_TO = _toData
+                }, ref _rtnCode, ref _rtnMsg);
+
+                _rtn.wMsg = _rtnMsg;
+                if (_rtnCode == 0) {
+                    _rtn.wSuccess = true;
+                    _rtn.wLst = _rs;
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        [HttpPost]
+        public WsMsg SC_PrintQRCode_Pit(SC_PrintQRCode_PitRt pRt) {
+            WsMsg _rtn = new WsMsg() { wSuccess = true };
+
+            try {
+
+                SC_GetDeviceListRt _rt = new SC_GetDeviceListRt() { pCageCodeIn = pRt.pCageCodeIn, pUsageType = "PITQR", pStatus = 'A' };
+                List<SC_GetDeviceListResult> _device_lst = _webApiInfo.SC_GetDeviceList(_rt);
+
+                if (_device_lst.Count() > 0) {
+
+                    QRCode _qrCode = Utils.StringToQRCode(pRt.pQRStr);
+                    string PrintText = "";
+
+                    PrintDocument p = new PrintDocument();
+
+                    PrinterSettings printer = new PrinterSettings();
+                    printer.PrinterName = _device_lst.FirstOrDefault().wDeviceID;
+
+                    p.PrintPage += delegate (object sender1, PrintPageEventArgs e1) {
+                        var sizeF = e1.Graphics.MeasureString(PrintText, new Font("Noto Sans S Chinese Light", 7));
+
+                        e1.Graphics.DrawString(PrintText, new Font("Noto Sans S Chinese Light", 7), new SolidBrush(System.Drawing.Color.Black), new RectangleF(0, 0, p.DefaultPageSettings.PrintableArea.Width, p.DefaultPageSettings.PrintableArea.Height));
+                        var bitmapImg = _qrCode.GetGraphic(3);
+                        e1.Graphics.DrawImage(bitmapImg, new PointF(0, sizeF.IsEmpty ? 0 : sizeF.Height));
+                    };
+
+
+                    if (printer.IsValid) {
+                        p.PrinterSettings = printer;
+                        p.Print();
+
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg = "Cannot connect to Printer";
+                    }
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg = "Printer not set";
+                }
+
+            } catch (Exception ex) {
+                _rtn.wSuccess = false;
+                _rtn.wMsg = ex.Message;
+            }
+
+            return _rtn;
+
         }
     }
 }

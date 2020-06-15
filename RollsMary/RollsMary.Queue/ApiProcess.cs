@@ -140,11 +140,11 @@ namespace RollsMary.Queue {
             "MDMONITORLSTSMS","OP_TELEBET_MONITORING_SMS", "BDREMINDERFOLLOWSMS","AGENTSPECIALCREATESMS", "AGENTSPECIALCREATEREMINDSMS","SCMV3_OP_TELEBET_MONITORING_SMS","SCMV3_START_TELEBETTING_SMS","SCMV3_TELB_NEWCUSTOMER_SMS","SCMV3_TELB_RESENDPW_SMS","SCMV3_TELB_RESETPW_SMS",
             "SCMV3_TELB_AGENT_WEBPW_SMS","SCMV3_TELB_EXIT_SMS","SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS","SCMV3_TELB_WALLET_CUST_FUND_OUT_SMS","SCMV3_TELB_FUND_IN_FROM_EASYBET_SMS","SCMV3_TELEBET_EXCHANGE","SCMV3_TELB_AGENT_DAILY_SUM_SMS","SCMV3_EASYBET_AGENT_DAILY_SMS","SCMV3_TELB_DATA_MONITORING_SMS","SCMV3_EASYBET_SUNPEOPLE_DAILY_SMS",
             "SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS","SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS","SCMV3_TELEBET_CHANGE_ZONE_SMS","ZONEDAYCUTOFF","SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS","OPERATERMSMS","AGENTPROFILECREDITSET_SMS","POKER_ACTIONSHIFTCUT_PROCESS","SCMV3_TELB_AGENT_RESET_WEBPW_SMS","AGENTPROFILECONDITIONSET_MARKERRETURNDAY_SMS",
-            "SMSIOUFOROVEROUTSTANDINGHALF","AGENTACCOUNTTYPE_G_SMS", "SMSPITTRAN_10MLOSS"};
+            "SMSIOUFOROVEROUTSTANDINGHALF","AGENTACCOUNTTYPE_G_SMS", "SMSPITTRAN_10MLOSS","CHECK_IF_NEED_CHECKIN_REMIND_COMP","RECAL_CHIPTRAN_FOR_INT"};
 
             //因為有些類似call api的需要多次Retry,就需要加到_retryProcsType裡面
             //注意：如果是call多次sp,不建議retry,因為暫時沒做RollBack處理
-            string[] _retryProcsType = { "ZONEDAYCUTOFF" };//重試ProcsType
+            string[] _retryProcsType = { "ZONEDAYCUTOFF","RECAL_CHIPTRAN_FOR_INT" };//重試ProcsType
             int _retryCount = 5;//重試次數
             int _retryIndex = 1;
             int _delayTime = 5000;//重試間隔,單位是毫秒
@@ -1698,7 +1698,32 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }
                         break;
+                    case "CHECK_IF_NEED_CHECKIN_REMIND_COMP":
+                        try {
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+                            pAgentCodeIn = string.Empty;
+                            string _pRollTranNo = string.Empty;
+                            foreach (string spParam in spParamLst) {
+                                if (spParam.StartsWith("@pAgentCodeIn")) {
+                                    pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                                } else if (spParam.StartsWith("@pRollTranNo")) {
+                                    _pRollTranNo = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                                }
+                            }
+                            int? _errCode = 0;
+                            string _errMsg = string.Empty;
+                            __info.CheckIfNeedCheckInRemindComp(pAgentCodeIn, _pRollTranNo, ref _errCode, ref _errMsg);
+                            if (_errCode != 0) {
+                                throw new Exception(string.Format("{0}: {1}", _errCode, _errMsg));
+                            }
+                            __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
 
+  
                     case "SMSPITTRAN_10MLOSS":
                         try {
                             pData.wSpParam = pData.wSpParam.Replace(" ", "");
@@ -1731,11 +1756,12 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }
                         break;
-                }
+                  }
             } else {
                 bool _isSuccess = false;
                 bool _isNeedUpdateQueProcs = true;//默認需要update eQueProcs
                 Exception _errorException = null;
+
                 while (_retryIndex <= _retryCount && _isSuccess == false) {
                     if (_retryIndex > 1) {
                         Thread.Sleep(_delayTime);
@@ -1765,6 +1791,15 @@ namespace RollsMary.Queue {
                                 }
 
                                 ProcessZoneDayCutOff(pZoneCd, pSettleMonth, pSettleDay, pCageStartTime);
+                                _isSuccess = true;
+                            } catch (Exception _ex) {
+                                _errorException = _ex;
+                            }
+                            break;
+                        case "RECAL_CHIPTRAN_FOR_INT"://OP#38520,凍結存款現金回贈處理
+                            _isNeedUpdateQueProcs = false; //這個不需要update QueProcs，因為ProcessQueProcs這個Function裡面已經有處理了
+                            try {
+                                ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
                                 _isSuccess = true;
                             } catch (Exception _ex) {
                                 _errorException = _ex;

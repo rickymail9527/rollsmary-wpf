@@ -4,7 +4,10 @@ SET ANSI_NULLS ON
 GO
 /****1- eOPTranDtlSection ****/
 CREATE PROCEDURE [apiSet].[OP_SetExt_EOPTranDtlSection]
-(
+(    
+	/*
+	  2019-11-18_11:36:32 OP#35207 opt.eOPTranDtlSection 加上wGameSite 的column
+	*/
 	@pXML		    XML,
 	@pMainCompNo	INT,
 	@pErrCode		INT = 0 OUTPUT,
@@ -44,7 +47,7 @@ BEGIN
 					wStatusPlace VARCHAR(5),wStatusOperate varchar(5),wCapital numeric(18, 4),wCapitalCurrCode varchar(3),
 	                wCapitalFxRate numeric(12, 6),wCapitalFxRateDiv numeric(12, 6),wCustAmount numeric(18, 4),wCustCurrCode varchar(3),
 					wCustFxRate numeric(12, 6),wCustFxRateDiv numeric(12, 6),wAmount NUMERIC(18,4),wRolling numeric(18, 4),
-					wWinLoss numeric(18, 4),wImportRid bigint,wSettleCurrCode varchar(3),wSettleAmount numeric(18, 4)
+					wWinLoss numeric(18, 4),wImportRid bigint,wSettleCurrCode varchar(3),wSettleAmount numeric(18, 4),wGameSite varchar(30)
 	)
 
 	-- better don't put everything within try, for example
@@ -69,7 +72,7 @@ BEGIN
 				wStatusOperate = tmp.wStatusOperate,wCapital = tmp.wCapital,wCapitalCurrCode = tmp.wCapitalCurrCode,wCapitalFxRate = tmp.wCapitalFxRate,
 	            wCapitalFxRateDiv = tmp.wCapitalFxRateDiv,wCustAmount = tmp.wCustAmount,wCustCurrCode = tmp.wCustCurrCode,wCustFxRate = tmp.wCustFxRate,
 				wCustFxRateDiv = tmp.wCustFxRateDiv,wAmount=tmp.wAmount,wRolling = tmp.wRolling,wWinLoss = tmp.wWinLoss,wImportRid = tmp.wImportRid,
-				wSettleCurrCode = tmp.wSettleCurrCode, wSettleAmount = tmp.wSettleAmount
+				wSettleCurrCode = tmp.wSettleCurrCode, wSettleAmount = tmp.wSettleAmount, wGameSite = tmp.wGameSite
 	    FROM
 	        [opt].[eOPTranDtlSection] otds 
 	    INNER JOIN
@@ -81,14 +84,14 @@ BEGIN
 	            wCageCodeIn,wDate,wShift,wPeriodCodeIn,wAgentCodeIn,
 	            wIntroducer,wRollTranNo,wMutiplyPercentage,wCommType,wStatusPlace,wStatusOperate,wCapital,wCapitalCurrCode,
 	            wCapitalFxRate,wCapitalFxRateDiv,wCustAmount,wCustCurrCode,wCustFxRate,
-	            wCustFxRateDiv,wAmount,wRolling,wWinLoss,wImportRid,wSettleCurrCode,wSettleAmount)
+	            wCustFxRateDiv,wAmount,wRolling,wWinLoss,wImportRid,wSettleCurrCode,wSettleAmount,wGameSite)
 		SELECT
 	        -- Can use dbo.fnGetAllFieldNameInTable('eOPTranDtlSection','','N','N','N','') to get below string
 				ds.wRefNo,ds.wSeqNo,ds.wSectionNo,ds.wCompNo,
 	            ds.wCageCodeIn,ds.wDate,ds.wShift,ds.wPeriodCodeIn,ds.wAgentCodeIn,
 	            ds.wIntroducer,ds.wRollTranNo,ds.wMutiplyPercentage,ds.wCommType,ds.wStatusPlace,ds.wStatusOperate,ds.wCapital,ds.wCapitalCurrCode,
 	            ds.wCapitalFxRate,ds.wCapitalFxRateDiv,ds.wCustAmount,ds.wCustCurrCode,ds.wCustFxRate,
-	            ds.wCustFxRateDiv,ds.wAmount,ds.wRolling,ds.wWinLoss,ds.wImportRid,ds.wSettleCurrCode,ds.wSettleAmount
+	            ds.wCustFxRateDiv,ds.wAmount,ds.wRolling,ds.wWinLoss,ds.wImportRid,ds.wSettleCurrCode,ds.wSettleAmount,ds.wGameSite
 		FROM #sDataSet ds
 		LEFT JOIN [opt].[eOPTranDtlSection] otds ON otds.wImportRid = ds.wImportRid
 		WHERE otds.wImportRid IS NULL

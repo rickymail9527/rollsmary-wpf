@@ -51,9 +51,7 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 										"AppointmentDate": "2019-10-30",
 										"SolutionExpDate": "2019-10-31",              
 										"ResponseStatus": "SHUTDOWN",
-										"LitigateDate": "2019-08-30",
 										"AssetDate": "2019-08-30",
-										"LitigateRemark": "RemarkRemark114",
 										"AssetRemark": "RemarkRemark114",
 										"LabelCode": "DISCONNECT,SOLUTION,HASPLAN,LATE",
 										"HaveSolution":"Y",
@@ -90,7 +88,11 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 										"targetPenaltyRtnAmt": 43490.34,
 										"overdueAmt": 52394.34,
 										"realRtnAmt": 323.34,
-										"realPenaltyRtnAmt": 0
+										"realPenaltyRtnAmt": 0,
+										"ReturnType":"SINGLE",
+										"TotalRtnAmt":100000,
+										"CurrPeriod": 1,
+										"TotalPeriod": 1
     									}',            -- nvarchar(max)
                                         @pUpdBy = 1000000001,                     -- bigint
                                         @pUpdDT = '2020-03-18 08:32:34', -- datetime2(7)
@@ -146,9 +148,7 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 	--									"AppointmentDate": "2019-10-30",
 	--									"SolutionExpDate": "2019-10-31",              
 	--									"ResponseStatus": "SHUTDOWN",
-	--									"LitigateDate": "2019-08-30",
 	--									"AssetDate": "2019-08-30",
-	--									"LitigateRemark": "RemarkRemark114",
 	--									"AssetRemark": "RemarkRemark114",
 	--									"LabelCode": "DISCONNECT,SOLUTION,HASPLAN,LATE",
 	--									"HaveSolution":"Y",
@@ -170,7 +170,11 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 	--									"TargetPenaltyRtnAmt": 20,
 	--									"OverdueAmt": 1000000.0000,
 	--									"RealRtnAmt": 0,
-	--									"RealPenaltyRtnAmt": 0
+	--									"RealPenaltyRtnAmt": 0,
+	--									"ReturnType":"SINGLE",
+	--									"TotalRtnAmt":100000,
+	--									"CurrPeriod": 1,
+	--									"TotalPeriod": 1
 	--									}',            -- nvarchar(max),
 	--@pUpdBy			BIGINT = 1000000001,
 	--@pUpdDT			DATETIME2(7) = '2020-03-18 08:32:34',
@@ -187,6 +191,8 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 	@sRowID					BIGINT = 0, -- the rowid from param
 	@sNewRowID				BIGINT = 0, --the rowid after inserting the CreditControlContact
 	@sNewSolutionRowID      BIGINT = 0,
+	@sNextFollowDate		DATETIME2,
+	@sOriginalNextFollowDate DATETIME2 = NULL,
     @sLoopStart				INT = 1,
 	@sUpdDt					DATETIME2(7) = dbo.fnUTC8Now(),
 	@sTestMode				INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test  -- added on 28/08/2019
@@ -241,9 +247,9 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 		AppointmentDate			DATE, --約見日期
 		SolutionExpDate			DATE, --方案到期日 
 		ResponseStatus			VARCHAR(30), --接聽狀態
-		LitigateDate			DATE, --訴訟日期
+		--LitigateDate			DATE, --訴訟日期
 		AssetDate				DATE, --資產日期
-		LitigateRemark			nvarchar(2000), --訴訟情況
+		--LitigateRemark			nvarchar(2000), --訴訟情況
 		AssetRemark				nvarchar(2000), --資產情況
 		LabelCode				varchar(1000), --標籤
 		HaveSolution			CHAR(1), -- added on 18/03/2020
@@ -287,7 +293,13 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 		TargetPenaltyRtnAmt NUMERIC(18, 4), -- added on 18/03/2020
 		OverdueAmt			NUMERIC(18, 4), -- added on 18/03/2020
 		RealRtnAmt			NUMERIC(18, 4), -- added on 18/03/2020
-		RealPenaltyRtnAmt	NUMERIC(18, 4) -- added on 18/03/2020
+		RealPenaltyRtnAmt	NUMERIC(18, 4), -- added on 18/03/2020
+		-- OP# 38519  分期方案管理
+		ReturnType			VARCHAR(15), -- added on 15/05/2020
+		TotalRtnAmt			NUMERIC(18,4),  -- added on 15/05/2020
+		CurrPeriod			INT, -- added on 15/05/2020
+		TotalPeriod			INT -- added on 15/05/2020
+		--
 		
 	);
 
@@ -449,9 +461,9 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 	  AppointmentDate ,
 	  SolutionExpDate ,
 	  ResponseStatus ,
-	  LitigateDate ,
+	  --LitigateDate ,
 	  AssetDate ,
-	  LitigateRemark ,
+	  --LitigateRemark ,
 	  AssetRemark ,
 	  LabelCode,
 	  HaveSolution ,-- added on 18/03/2020
@@ -477,9 +489,9 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 	  AppointmentDate ,
 	  SolutionExpDate ,
 	  ResponseStatus ,
-	  LitigateDate ,
+	  --LitigateDate ,
 	  AssetDate ,
-	  LitigateRemark ,
+	  --LitigateRemark ,
 	  AssetRemark ,
 	  LabelCode,
 	  HaveSolution ,-- added on 18/03/2020
@@ -504,9 +516,9 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 		AppointmentDate			DATE '$.AppointmentDate',
 		SolutionExpDate			DATE '$.SolutionExpDate',
 		ResponseStatus			VARCHAR(30) '$.ResponseStatus', 
-		LitigateDate			DATE '$.LitigateDate',
+		--LitigateDate			DATE '$.LitigateDate',
 		AssetDate               DATE '$.AssetDate',
-		LitigateRemark			NVARCHAR(2000) '$.LitigateRemark',
+		--LitigateRemark			NVARCHAR(2000) '$.LitigateRemark',
 		AssetRemark             nvarchar(2000) '$.AssetRemark',
 		LabelCode               VARCHAR(1000) '$.LabelCode',
 		HaveSolution            CHAR(1) '$.HaveSolution' ,
@@ -580,7 +592,13 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 		TargetPenaltyRtnAmt, -- added on 18/03/2020
 		OverdueAmt, -- added on 18/03/2020
 		RealRtnAmt, -- added on 18/03/2020
-		RealPenaltyRtnAmt
+		RealPenaltyRtnAmt,
+		-- OP# 38519  分期方案管理
+		ReturnType, -- added on 15/05/2020
+		TotalRtnAmt,  -- added on 15/05/2020
+		CurrPeriod, -- added on 15/05/2020
+		TotalPeriod -- added on 15/05/2020
+		--
 	)
 	SELECT 
 		RowID,
@@ -597,23 +615,31 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 		TargetPenaltyRtnAmt, -- added on 18/03/2020
 		OverdueAmt, -- added on 18/03/2020
 		RealRtnAmt, -- added on 18/03/2020
-		RealPenaltyRtnAmt
+		RealPenaltyRtnAmt,
+		ReturnType, -- added on 15/05/2020
+		TotalRtnAmt,  -- added on 15/05/2020
+		CurrPeriod, -- added on 15/05/2020
+		TotalPeriod -- added on 15/05/2020
 	FROM OPENJSON(@pSolutionJson) WITH (
-		RowID					BIGINT '$.RowID',
-		CompNo					INT '$.CompNo',
-		CageCodeIn				VARCHAR(14) '$.CageCodeIn',
-		AgentCodeIn             VARCHAR(14) '$.AgentCodeIn',
+		RowID					BIGINT			'$.RowID',
+		CompNo					INT				'$.CompNo',
+		CageCodeIn				VARCHAR(14)		'$.CageCodeIn',
+		AgentCodeIn             VARCHAR(14)		'$.AgentCodeIn',
 		StartDate				DATE			'$.StartDate',
 		EndDate					DATE			'$.EndDate',
-		Solution                nvarchar(1000) '$.Solution', 
-		Postpone			INT				'$.Postpone',
-		SolutionExpDate			DATE '$.SolutionExpDate',
-		SolutionStatus			VARCHAR(15) '$.SolutionStatus',
-		TargetRtnAmt		NUMERIC(18,4)	'$.TargetRtnAmt',
-		TargetPenaltyRtnAmt	NUMERIC(18,4)	'$.TargetPenaltyRtnAmt',
-		OverdueAmt			NUMERIC(18,4)	'$.OverdueAmt',
-		RealRtnAmt			NUMERIC(18,4)	'$.RealRtnAmt',
-		RealPenaltyRtnAmt	NUMERIC(18,4)	'$.RealPenaltyRtnAmt'
+		Solution                nvarchar(1000)	'$.Solution', 
+		Postpone				INT				'$.Postpone',
+		SolutionExpDate			DATE			'$.SolutionExpDate',
+		SolutionStatus			VARCHAR(15)		'$.SolutionStatus',
+		TargetRtnAmt			NUMERIC(18,4)	'$.TargetRtnAmt',
+		TargetPenaltyRtnAmt		NUMERIC(18,4)	'$.TargetPenaltyRtnAmt',
+		OverdueAmt				NUMERIC(18,4)	'$.OverdueAmt',
+		RealRtnAmt				NUMERIC(18,4)	'$.RealRtnAmt',
+		RealPenaltyRtnAmt		NUMERIC(18,4)	'$.RealPenaltyRtnAmt',
+		ReturnType				VARCHAR(15)		'$.ReturnType', -- added on 15/05/2020
+		TotalRtnAmt				NUMERIC(18,4)	'$.TotalRtnAmt',  -- added on 15/05/2020
+		CurrPeriod				INT				'$.CurrPeriod', -- added on 15/05/2020
+		TotalPeriod				INT				'$.TotalPeriod' -- added on 15/05/2020
 	)
 
 
@@ -633,11 +659,13 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 			@sRowID = RowID,
 			@sIsNotice = IsNotice,
 			@sCompNo = CompNo,
-			@sCageCodeIn = CageCodeIn
+			@sCageCodeIn = CageCodeIn,
+			@sNextFollowDate = NextFollowDate
 		FROM @vDataSet_SetCreditControlContact
 
 		SELECT 
-		@sOldSolutionRID = ISNULL(ccc.SolutionRID, 0 )
+		@sOldSolutionRID = ISNULL(ccc.SolutionRID, 0),
+		@sOriginalNextFollowDate = ccc.NextFollowDate
 		FROM dbo.CreditControlContact ccc 
 		WHERE ccc.AgentCodeIn = @sAgentCodeIn AND ccc.RecStatus = 'A'
 
@@ -746,6 +774,14 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 						vdsccs.RealRtnAmt <> ccs.RealRtnAmt
 						OR
 						vdsccs.RealPenaltyRtnAmt <> ccs.RealPenaltyRtnAmt
+						OR
+						vdsccs.ReturnType <> ccs.ReturnType -- added on 15/05/2020
+						OR
+						vdsccs.TotalRtnAmt  <> ccs.TotalRtnAmt -- added on 15/05/2020
+						OR
+						vdsccs.CurrPeriod <> ccs.CurrPeriod -- added on 15/05/2020
+						OR
+						vdsccs.TotalPeriod <> ccs.TotalPeriod -- added on 15/05/2020
 					)
 				) > 0 BEGIN
 					SET @pErrCode = 8;
@@ -1171,25 +1207,6 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 			--1.5 CreditControlContactDtl------------------------------------------------------------------------------------------------------------
 			
 
-                  
-			INSERT INTO #sCreditControlContactDtl ( RowID ,
-			                                           ContactRID ,
-			                                           RecType ,
-			                                           RecDate ,
-			                                           RecStartDate ,
-			                                           RecRemark ,
-			                                           UpdBy ,
-			                                           RecordState )
-			SELECT 0 ,
-                   @sNewRowID ,
-                   'LITIGATE' ,
-                   @sNow ,
-                   LitigateDate ,
-                   LitigateRemark ,
-                   @sUpdBy ,
-                   'I' FROM @vDataSet_SetCreditControlContact
-				   WHERE LitigateDate != '0001-01-01' 
-
 			INSERT INTO #sCreditControlContactDtl ( RowID ,
 			                                           ContactRID ,
 			                                           RecType ,
@@ -1498,84 +1515,70 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 			
 			--1.8 SetSMSQueProcs------------------------------------------------------------------------------------------------------
 			IF @sIsNotice = 'Y' BEGIN
-			SET @sJsonSMSQueRequest =
-			(
-				SELECT 'CREDIT_CONTROL_CONTACT_RESPONSE' AS pSMSType,
-					   ccc.AgentCodeIn                   AS pAgentCodeIn,
-					   ccc.RowID                         AS pRowID,
-					   NULL                              AS pUUID,
-					   NULL                              AS pRefNoBPlay,
-					   NULL                              AS pCageCName,
-					   NULL                              AS pCageEName,
-					   @pMainCompNo                      AS pCompNo,
-					   @sCageCodeIn                      AS pCageCodeIn,
-					   ccc.UpdBy                         AS pUpdBy
-				FROM dbo.CreditControlContact AS ccc
-				WHERE ccc.RowID = @sNewRowID
-				FOR JSON AUTO, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES
-			);
+				SET @sJsonSMSQueRequest =
+				(
+					SELECT 'CREDIT_CONTROL_CONTACT_RESPONSE' AS pSMSType,
+						   ccc.AgentCodeIn                   AS pAgentCodeIn,
+						   ccc.RowID                         AS pRowID,
+						   NULL                              AS pUUID,
+						   NULL                              AS pRefNoBPlay,
+						   NULL                              AS pCageCName,
+						   NULL                              AS pCageEName,
+						   @pMainCompNo                      AS pCompNo,
+						   @sCageCodeIn                      AS pCageCodeIn,
+						   ccc.UpdBy                         AS pUpdBy
+					FROM dbo.CreditControlContact AS ccc
+					WHERE ccc.RowID = @sNewRowID
+					FOR JSON AUTO, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES
+				);
 
-			SET @sXML_SMSQue =
-			(
-				SELECT --TOP 1
-					0                                 AS RowID,
-					@pMainCompNo                      AS CompNo,
-					'CREDIT_CONTROL_CONTACT_RESPONSE' AS SMSType,
-					@sNewRowID                           AS ReferRID,
-					''                                AS UUID,
-					@sJsonSMSQueRequest               AS JsonRequest,
-					''                                AS JsonContent,
-					'O'                               AS RecStatus,
-					@sNow                             AS CrtDT,
-					@sUpdBy                           AS CrtBy,
-					@sNow                             AS UpdDT,
-					@sUpdBy                           AS UpdBy,
-					''                                AS Response,
-					5                                 AS Priority,
-					@sNow                             AS ActionDT
-				FOR XML RAW('Record'), ROOT('DataSet')
-			);
+				SET @sXML_SMSQue =
+				(
+					SELECT --TOP 1
+						0                                 AS RowID,
+						@pMainCompNo                      AS CompNo,
+						'CREDIT_CONTROL_CONTACT_RESPONSE' AS SMSType,
+						@sNewRowID                           AS ReferRID,
+						''                                AS UUID,
+						@sJsonSMSQueRequest               AS JsonRequest,
+						''                                AS JsonContent,
+						'O'                               AS RecStatus,
+						@sNow                             AS CrtDT,
+						@sUpdBy                           AS CrtBy,
+						@sNow                             AS UpdDT,
+						@sUpdBy                           AS UpdBy,
+						''                                AS Response,
+						5                                 AS Priority,
+						@sNow                             AS ActionDT
+					FOR XML RAW('Record'), ROOT('DataSet')
+				);
 
-			EXEC spa.SetSMSQueProcs @pXML = @sXML_SMSQue,
-									@pActionType = 'I',
-									@pMainCompNo = @pMainCompNo,
-									@pTestMode = 0,
-									@pIsReturnRID = 'N',
-									@pNonceToken = '',
-									@pErrCode = @pErrCode OUTPUT,
-									@pErrMsg = @pErrMsg OUTPUT;
-			IF @pErrCode > 0
+				EXEC spa.SetSMSQueProcs @pXML = @sXML_SMSQue,
+										@pActionType = 'I',
+										@pMainCompNo = @pMainCompNo,
+										@pTestMode = 0,
+										@pIsReturnRID = 'N',
+										@pNonceToken = '',
+										@pErrCode = @pErrCode OUTPUT,
+										@pErrMsg = @pErrMsg OUTPUT;
+				IF @pErrCode > 0
 				BEGIN
 					RAISERROR(@pErrMsg, 16, 1);
-				END;			
+				END;
 			END
-		
-		SET @sLatestContactRID = 0
-		;WITH cteContactRIDList AS (		
-			SELECT	
-			 ROW_NUMBER() OVER (PARTITION BY AgentCodeIn ORDER BY CrtTimestamp DESC ) AS RowNum, RowID
-			 RowID ,
-			CrtTimestamp FROM dbo.CreditControlContact 
-			WHERE AgentCodeIn = @sAgentCodeIn
-		)
-		
-		SELECT @sLatestContactRID = ISNULL(RowID, 0) FROM cteContactRIDList WHERE RowNum = 1 
 
-		IF @sRowID != 0 BEGIN
-			IF (@sLatestContactRID != @sNewRowID AND @sLatestContactRID != 0) BEGIN
-				SET @pErrCode = 4;
-				SET @pErrMsg = N'系統偵測到有數據更新, 請重新進入版面';
-				RAISERROR(@pErrMsg, 15, 1);
+			IF (@sNextFollowDate IS NOT NULL AND @sOriginalNextFollowDate IS NULL) OR @sNextFollowDate <> @sOriginalNextFollowDate
+			BEGIN
+				EXEC [spa].[SetCreditControlContactFollowUpInfoSMS] @pRowID = @sNewRowID,
+																	@pTestMode = 0,               -- int
+																	@pErrCode = @pErrCode OUTPUT, -- int
+																	@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+				IF @pErrCode > 0
+				BEGIN
+					RAISERROR(@pErrMsg, 16, 1);
+				END;		
 			END
-		END
-		ELSE
-		BEGIN
-			IF (SELECT COUNT(1) FROM dbo.CreditControlContact WHERE AgentCodeIn = @sAgentCodeIn AND RecStatus = 'A') > 1 BEGIN
-				SET @pErrCode = 5;
-				SET @pErrMsg = N'系統偵測到有數據更新, 請重新進入版面';
-				RAISERROR(@pErrMsg, 16, 1);
-			END
-		END
+		
 
 		SELECT 
 			@sCompNo = ccc.CompNo
@@ -1780,6 +1783,33 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 				IF @pErrCode > 0 BEGIN
 					RAISERROR ('UPDATE SetAgent ERROR', 16, 1);
 				END
+			END
+		END
+
+		SET @sLatestContactRID = 0
+		;WITH cteContactRIDList AS (		
+			SELECT	
+			 ROW_NUMBER() OVER (PARTITION BY AgentCodeIn ORDER BY CrtTimestamp DESC ) AS RowNum, RowID
+			 RowID ,
+			CrtTimestamp FROM dbo.CreditControlContact 
+			WHERE AgentCodeIn = @sAgentCodeIn
+		)
+		
+		SELECT @sLatestContactRID = ISNULL(RowID, 0) FROM cteContactRIDList WHERE RowNum = 1 
+
+		IF @sRowID != 0 BEGIN
+			IF (@sLatestContactRID != @sNewRowID AND @sLatestContactRID != 0) BEGIN
+				SET @pErrCode = 4;
+				SET @pErrMsg = N'系統偵測到有數據更新, 請重新進入版面';
+				RAISERROR(@pErrMsg, 15, 1);
+			END
+		END
+		ELSE
+		BEGIN
+			IF (SELECT COUNT(1) FROM dbo.CreditControlContact WHERE AgentCodeIn = @sAgentCodeIn AND RecStatus = 'A') > 1 BEGIN
+				SET @pErrCode = 5;
+				SET @pErrMsg = N'系統偵測到有數據更新, 請重新進入版面';
+				RAISERROR(@pErrMsg, 16, 1);
 			END
 		END
 

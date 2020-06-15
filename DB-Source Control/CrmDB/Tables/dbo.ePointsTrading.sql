@@ -17,7 +17,7 @@ CREATE TABLE [dbo].[ePointsTrading]
 [wUpdBy] [bigint] NOT NULL,
 [wOutstandAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__ePointsTr__wOuts__79F48ECB] DEFAULT ((0.0000)),
 [wFollowStaffRid] [bigint] NOT NULL CONSTRAINT [DF__ePointsTr__wFoll__7CD0FB76] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[ePointsTrading] ADD CONSTRAINT [PK_ePointsTradingTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[ePointsTrading] ADD CONSTRAINT [PK_ePointsTradingTran] PRIMARY KEY CLUSTERED  ([RowID])
 GO

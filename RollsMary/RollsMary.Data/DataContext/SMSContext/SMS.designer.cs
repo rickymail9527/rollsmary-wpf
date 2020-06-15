@@ -795,6 +795,13 @@ namespace RollsMary.Data.DataContext.SMSContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSmsType, pReferRid, pAgentCodeIn, pDepartment, pIsMainInCharge);
 			return ((ISingleResult<GetSMSAgentFollowTelResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSCRMCashTransferRefundCounter")]
+		public ISingleResult<GetSMSCRMCashTransferRefundCounterResult> GetSMSCRMCashTransferRefundCounter([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pGuid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pGuid);
+			return ((ISingleResult<GetSMSCRMCashTransferRefundCounterResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class CheckGetTelFromCRMResult
@@ -41060,6 +41067,50 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wTeamRID != value))
 				{
 					this._wTeamRID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSCRMCashTransferRefundCounterResult
+	{
+		
+		private string _wTransferSMSName;
+		
+		private string _wTel;
+		
+		public GetSMSCRMCashTransferRefundCounterResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTransferSMSName", DbType="NVarChar(50)")]
+		public string wTransferSMSName
+		{
+			get
+			{
+				return this._wTransferSMSName;
+			}
+			set
+			{
+				if ((this._wTransferSMSName != value))
+				{
+					this._wTransferSMSName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTel", DbType="VarChar(30)")]
+		public string wTel
+		{
+			get
+			{
+				return this._wTel;
+			}
+			set
+			{
+				if ((this._wTel != value))
+				{
+					this._wTel = value;
 				}
 			}
 		}

@@ -92,7 +92,7 @@ BEGIN
 
 			Select @sAgentCodeIn=@pAgentCodeIn
 
-			IF (not exists (SELECT RowID FROM mAgent with (nolock) where wAgentCodeIn=@sAgentCodeIn and wStatus='A' and wType='AGENT'))
+			IF (not exists (SELECT RowID FROM mAgent with (nolock) where wAgentCodeIn=@sAgentCodeIn and wType='AGENT' AND (wStatus = 'A' OR (wStatus IN ('I','A') AND @pProcessType = 'IVR_PARTIAL'))))
 			BEGIN
 				SET @pErrCode = '10017002';
 				SET @pErrMsg = N'Agent Not Found';

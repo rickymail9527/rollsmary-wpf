@@ -899,3 +899,23 @@ public class CustomerData {
     [JsonProperty("identity")]
     public string wIdentity { get; set; }
 }
+
+
+public class SUN_GetAllowTransferLocationRt {
+    [JsonProperty("agentcodein")]
+    public string wAgentCodeIn { get; set; }
+    [JsonProperty("currcode")]
+    public string wCurrCode { get; set; }
+}
+
+public class SUN_GetAllowTransferLocationRp : WsMsg {
+    [JsonProperty("result")]
+    public List<RollsMary.WebAPI.SC.DataContext.ApiSCDataContext.SUN_GetAllowTransferLocationResult> wLst { get; set; }
+}
+
+public class SUN_GetTransferPreviewRp : WsMsg {
+    [JsonProperty("SUN_SetTransferCentre_Preview")]
+    public List<RollsMary.WebAPI.SC.DataContext.ApiSCDataContext.SUN_GetTransferPreviewResult> wLst { get; set; }
+}
+
+

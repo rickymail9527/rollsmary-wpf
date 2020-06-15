@@ -448,13 +448,13 @@ namespace RollsMary.Share.Global {
 
             if (pWrittenLang == "ENG") {
                 if (pAmt >= 10000 || pAmt <= -10000) {
-                    _rtn = " " + (Convert10kToMil(pAmt, pWrittenLang) / 1000).ToString(pNumFormat) + _amtUnit;
+                    _rtn = " " + (Convert10kToMil(pAmt, pWrittenLang) / 1000).ToString(ConstantString.STR_AMT_FORMAT_SMSBillion) + _amtUnit;
                 } else {
                     _rtn = " " + Convert10kToMil(pAmt, pWrittenLang).ToString(pNumFormat) + _amtUnit;
                 }
             } else {
                 if (pAmt >= 10000 || pAmt <= -10000) {
-                    _rtn = ((Convert10kToMil(pAmt, pWrittenLang)) / 10000).ToString(pNumFormat) + _amtUnit;
+                    _rtn = ((Convert10kToMil(pAmt, pWrittenLang)) / 10000).ToString(ConstantString.STR_AMT_FORMAT_SMSBillion) + _amtUnit;
                 } else {
                     _rtn = Convert10kToMil(pAmt, pWrittenLang).ToString(pNumFormat) + _amtUnit;
                 }

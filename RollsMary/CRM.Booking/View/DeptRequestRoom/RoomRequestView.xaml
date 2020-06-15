@@ -969,6 +969,7 @@
                     </Style>
 
                     <Style x:Key="RoomResponseViewStyle" TargetType="{x:Type Control}">
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                         <Setter Property="Background" Value="{StaticResource Faded_Gray_FFF2F2F2}" />
                         <Setter Property="Template">
                             <Setter.Value>
@@ -1181,7 +1182,12 @@
                                         </StackPanel>
 
                                         <!--  派房記錄  -->
-                                        <ListView x:Name="RoomResponseLst" VerticalAlignment="Top" skin:ListViewSkin.RaiseMouseWheelEvent="{Binding Source={StaticResource PopupProxy}, Path=Value, Converter={StaticResource Equal}, ConverterParameter='False'}" ItemsSource="{Binding RoomResponseLst, Mode=OneWay, IsAsync=True}">
+                                        <ListView
+                                            x:Name="RoomResponseLst"
+                                            VerticalAlignment="Top"
+                                            FocusVisualStyle="{x:Null}"
+                                            skin:ListViewSkin.RaiseMouseWheelEvent="{Binding Source={StaticResource PopupProxy}, Path=Value, Converter={StaticResource Equal}, ConverterParameter='False'}"
+                                            ItemsSource="{Binding RoomResponseLst, Mode=OneWay, IsAsync=True}">
                                             <ListView.Resources>
                                                 <BindingProxy x:Key="ReqDataContextProxy" Value="{Binding RelativeSource={RelativeSource AncestorType=ListViewItem}, Path=DataContext}" />
                                                 <BindingProxy x:Key="RespDataContextProxy" Value="{Binding}" />
@@ -3134,9 +3140,9 @@
                                                     <TextBlock MaxWidth="200" TextWrapping="Wrap">
                                                         <TextBlock.Style>
                                                             <Style TargetType="{x:Type TextBlock}">
-                                                                <Setter Property="Text" Value="{Binding FollowedStaffDeskTel, Mode=OneWay}" />
+                                                                <Setter Property="Text" Value="{Binding FollowedStaffTel, Mode=OneWay}" />
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding FollowedStaffDeskTel, Converter={StaticResource IsNullOrWhiteSpace}}" Value="True">
+                                                                    <DataTrigger Binding="{Binding FollowedStaffTel, Converter={StaticResource IsNullOrWhiteSpace}}" Value="True">
                                                                         <Setter Property="Text">
                                                                             <Setter.Value>
                                                                                 <MultiBinding StringFormat="{}{0}{1}">
@@ -3238,9 +3244,9 @@
                                                     <TextBlock MaxWidth="200" TextWrapping="Wrap">
                                                         <TextBlock.Style>
                                                             <Style TargetType="{x:Type TextBlock}">
-                                                                <Setter Property="Text" Value="{Binding ApplyStaffDeskTel, Mode=OneWay}" />
+                                                                <Setter Property="Text" Value="{Binding ApplyStaffTel, Mode=OneWay}" />
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding ApplyStaffDeskTel, Converter={StaticResource IsNullOrWhiteSpace}}" Value="True">
+                                                                    <DataTrigger Binding="{Binding ApplyStaffTel, Converter={StaticResource IsNullOrWhiteSpace}}" Value="True">
                                                                         <Setter Property="Text">
                                                                             <Setter.Value>
                                                                                 <MultiBinding StringFormat="{}{0}{1}">

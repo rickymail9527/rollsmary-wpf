@@ -86,10 +86,10 @@ BEGIN
 			@sLastUpdateAccountTypeToDateTime DATETIME2(7),
 			@sMainCompNo INT = 95
 
-	CREATE TABLE #sMDAgentLst (
-		wAgentCodeIn VARCHAR(14),
-		wUpdDt	  DATETIME2(7)
-	);
+	--CREATE TABLE #sMDAgentLst (
+	--	wAgentCodeIn VARCHAR(14),
+	--	wUpdDt	  DATETIME2(7)
+	--);
 
 	   --用於算欠M, 查沒有壞賬的戶口List
 	CREATE TABLE #sNonBadDebtLst(
@@ -202,7 +202,7 @@ BEGIN
 			AND (((a.wAgentCode = @pAgentCode
 					OR a.wAgentCode_Old = @pAgentCode
 					OR a.wAgentCode_Src = @pAgentCode) 				
-					--AND a.wType = 'AGENT' -- OP#30539
+					AND a.wType IN ('AGENT','AUTH') -- OP#30539
 					)
 				  OR ISNULL(@pAgentCode, '') = ''
 				)		
@@ -213,7 +213,7 @@ BEGIN
 	INTO #sUsrSMSTel
 	FROM #sAgentList a
 	INNER JOIN dbo.eUsrSMSTel AS eust ON eust.wAgentCodeIn = a.wAgentCodeIn
-	WHERE eust.wSMSGrp = 'TEL_GRP_TEL'
+	WHERE eust.wSMSGrp = 'TEL_GRP_TEL' AND eust.wStatus <> 'T'
 
 	-- Get Relate Tel Info
 	--;WITH cteTel AS (
@@ -334,8 +334,8 @@ BEGIN
 	 SELECT dla.wLvlAgentCodeIn AS wAgentCodeIn
 		 FROM dbo.mAgentIOU iou
 		 INNER JOIN #sMarkerDownLineAgent dla ON iou.wAgentCodeIn = dla.wAgentCodeIn
-		 WHERE (iou.wOutstanding - iou.wFreezeAmt > 0) AND iou.wOverdue = 'Y' 
-				AND iou.wMType <> 'CH' --OP#36540.P3. arrears_100_days 扣除個人借貸(參考[spq].[GetAgentCreditLabel])
+		 WHERE (iou.wOutstanding - iou.wFreezeAmt > 0) AND iou.wOverdue = 'Y'
+		 	AND iou.wMType <> 'CH' --OP#36540.P3. arrears_100_days 扣除個人借貸(參考[spq].[GetAgentCreditLabel])
 		 GROUP BY dla.wLvlAgentCodeIn
 		 HAVING MAX(DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), @sCurDateTime) - ISNULL(iou.wCreditDay, 0) + 1) >= 100
 	 UNION ALL 

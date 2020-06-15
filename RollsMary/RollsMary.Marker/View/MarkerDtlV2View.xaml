@@ -1496,7 +1496,11 @@
                                 FontWeight="Bold"
                                 Style="{StaticResource LabelStyle}"
                                 Text="{x:Static lang:Lang.txtCapitalTranF}"
-                                TextAlignment="Center" />
+                                TextAlignment="Center">
+                                <TextBlock.InputBindings>
+                                    <MouseBinding Command="{Binding Path=OnPopupCapital_FreezeSourceCommand}" MouseAction="LeftClick" />
+                                </TextBlock.InputBindings>
+                            </TextBlock>
                             <TextBlock
                                 x:Name="tbFreezeAmount"
                                 Margin="3,0"
@@ -1504,7 +1508,12 @@
                                 FontWeight="Bold"
                                 Style="{StaticResource LabelStyle}"
                                 Text="{Binding wRemainFreezeAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}"
-                                TextAlignment="Center" />
+                                TextAlignment="Center">
+                                <TextBlock.InputBindings>
+                                    <MouseBinding Command="{Binding Path=OnPopupCapital_FreezeSourceCommand}" MouseAction="LeftClick" />
+                                </TextBlock.InputBindings>
+                            </TextBlock>
+
                         </StackPanel>
                     </Border>
                 </StackPanel>

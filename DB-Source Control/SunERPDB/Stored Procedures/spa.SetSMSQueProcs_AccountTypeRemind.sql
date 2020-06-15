@@ -9,6 +9,8 @@ CREATE PROCEDURE [spa].[SetSMSQueProcs_AccountTypeRemind] (
 		2019-11-28 OP#34846,OP#32175, 表dbo.eAgentAccountTypeTranV2加了wRecStatus字段,加上过滤wRecStatus = 'A'
 		2020-02-06 OP#36675,program 會籍計算級別方式,玩program 既都唔計會籍級別 
 		2020-02-10 OP#36096 [新會籍] 澳洲場館的負轉碼數不計算在會籍
+		2020-02-18 OP#36502,[新會籍] 限制線頭的SMS發送,尊華會新提醒SMS
+		2020-06-04_12:02:16 OJ組的人，進了太陽城， 即不再是外線(wLineGrp = 'O' AND wShareGrp = 'OJ'), 而O是外線， 所以要特別Handle
 
 		DECLARE @sErrCode INT, 
 			    @sErrMsg NVARCHAR(200);
@@ -126,7 +128,7 @@ BEGIN
 			SELECT caattv.wAgentCodeIn,caattv.RowID,caattv.wAccountTypeTo,caattv.wUpdDt
 			FROM cteAgentAccountTypeTranV2 caattv
 			INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = caattv.wAgentCodeIn
-			LEFT JOIN @sOtherLineGrp solg ON (solg.wLineGrp = ma.wLineGrp OR solg.wLineGrp = ma.wShareGrp)
+			LEFT JOIN @sOtherLineGrp solg ON (solg.wLineGrp = ma.wLineGrp OR solg.wLineGrp = ma.wShareGrp) AND ma.wShareGrp NOT IN('OJ')
 			WHERE caattv.wRowNum = 1 AND
 				  (
 					(LEFT(caattv.wAccountTypeFm,1) = LEFT(caattv.wAccountTypeTo,1) AND caattv.wAccountTypeFm < caattv.wAccountTypeTo) OR
@@ -138,6 +140,7 @@ BEGIN
 				  ma.wStatus IN ('A','I') AND--特別Handle，不是人來的，算外線
 				  caattv.wUpdDt BETWEEN @sStartDateTime_LastMonth AND @sEndDateTime_LastMonth AND --最後一次動作是在上個月，並且是升級
 				  (caattv.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+				  AND NOT (PATINDEX('%[^ A-z]%',ma.wAgentCode) = 0 OR ma.wAgentCode LIKE N'%組') --2020-02-18 OP#36502,[新會籍] 限制線頭的SMS發送
 
 			--參考sp:[RollsMary].[util].[RecalAgentBalRollingDay]
 			;WITH cteAllRollTranDtl AS(
@@ -324,6 +327,7 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sAustCompList_Cal') IS NOT NULL
 		DROP TABLE #sAustCompList_Cal	
+
 END
 
 

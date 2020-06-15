@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[HierarchyGroupTeamMember]
 [CrtDT] [datetime2] NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[HierarchyGroupTeamMember] ADD CONSTRAINT [PK__Hierarch__FFEE745197AD41EC] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[HierarchyGroupTeamMember] ADD CONSTRAINT [PK__Hierarch__FFEE745197AD41EC] PRIMARY KEY CLUSTERED  ([RowID])
 GO

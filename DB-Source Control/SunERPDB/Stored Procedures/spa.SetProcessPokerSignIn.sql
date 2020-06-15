@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetProcessPokerSignIn]
-(	@pPokerSessionRID BIGINT,
+(	@pPokerSessionRID NVARCHAR(100),
 	@pPokerAppName VARCHAR(24),
 	@pAgentCodeIn VARCHAR(14),
 	@pPokerNickName NVARCHAR(50),			
@@ -26,6 +26,16 @@ BEGIN
 		@sPokerSessionRID BIGINT,
 		@sIsNewPokerAgent BIT=0 ;
 
+		--SET @pErrMsg =
+		--	@pPokerSessionRID  + ' ' +
+		--	@pPokerAppName + ' '  +
+		--	@pAgentCodeIn + ' '  +
+		--	@pPokerNickName + ' '		 +
+		--	@pIpAddr + ' ' +
+		--	@planguage  + ' '
+
+		--	RETURN
+
 
 		 DECLARE @sReturnRowID TABLE (
 	    		RowID		BIGINT
@@ -46,8 +56,7 @@ BEGIN
 
 
 		DECLARE @vDataSet_SetPokerSession  TABLE
-		(
-			
+		(			
 				RowID BIGINT,
 				AgentCodein VARCHAR(14),
 				AppName VARCHAR(24),
@@ -94,9 +103,18 @@ BEGIN
 	        BEGIN TRAN
 	    END
 
-		 IF (SELECT ps.UserType FROM dbo.PokerSession ps WHERE ps.RowID=@pPokerSessionRID )='guest' BEGIN
+		 IF (SELECT ps.UserType FROM dbo.PokerSession ps WHERE CAST(ps.RowID AS NVARCHAR(100))=@pPokerSessionRID )='guest' BEGIN
 
-		     IF(SELECT COUNT(1) FROM dbo.PokerAgent pa WHERE pa.AgentCodeIn=@pAgentCodeIn)=0 BEGIN
+			IF ( SELECT pa.PokerNickName FROM sunerp.dbo.PokerAgent pa WHERE pa.AgentCodeIn=@pAgentCodeIn  OR ( pa.AgentCodeIn='' AND CAST(pa.RowID AS VARCHAR(14))=@pAgentCodeIn))='' BEGIN
+							SET @sIsNewPokerAgent=1;
+			END
+
+			IF ( SELECT pa.Tel FROM sunerp.dbo.PokerAgent pa WHERE pa.AgentCodeIn=@pAgentCodeIn  OR ( pa.AgentCodeIn='' AND CAST(pa.RowID AS VARCHAR(14))=@pAgentCodeIn))='' BEGIN
+							SET @sIsNewPokerAgent=1;
+			END
+            
+			/*
+		   IF(SELECT COUNT(1) FROM dbo.PokerAgent pa WHERE pa.AgentCodeIn=@pAgentCodeIn OR ( pa.AgentCodeIn='' AND pa.RowID=@pAgentCodeIn))=0 BEGIN
 
 				WITH ctePokerAgent AS(
 					SELECT @pAgentCodeIn AS  AgentCodeIn,
@@ -136,7 +154,7 @@ BEGIN
 						FOR XML RAW('Record'), ROOT('DataSet')
 						)
                 
-               
+                   INSERT INTO @sReturnRowID
 				   EXEC spa.SetPokerAgent @pXML = @sPokerAgent,                 -- xml
 											@pMainCompNo = @pMainCompNo,             -- int
 											@pTestMode = 0,               -- int
@@ -144,9 +162,10 @@ BEGIN
 											@pErrCode = @pErrCode OUTPUT, -- int
 											@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
                
-				SET @sIsNewPokerAgent=1;
-			 END
 
+			 END
+			 
+			*/
 			-- IF ISNULL(@pPokerSessionRID,0)=0 BEGIN
 		        EXEC spa.GetRowID @pMainCompNo,@sThisTableName,@sPokerSessionRID OUTPUT;
        --     END
@@ -199,7 +218,7 @@ BEGIN
 									FOR XML RAW('Record'), ROOT('DataSet')
 									)
 												  
-	 
+	
 			  EXEC spa.SetPokerSession @pXML = @sPokerSession,                 -- xml
 									   @pMainCompNo = @pMainCompNo,             -- int
 									   @pTestMode = 0,               -- int
@@ -216,15 +235,18 @@ BEGIN
 		 --  RETURN;
 		END
 
-		SELECT ps.RowID AS PokerSessionRID,
-               pa.AgentCodeIn ,
+		SELECT CAST(ISNULL(pa.RowID,pa2.RowID) AS BIGINT) AS PokerAgentRID,
+			   CAST(ps.RowID AS NVARCHAR(100)) AS PokerSessionRID,
+               ps.AgentCodeIn ,
                ps.AppName,
-			   pa.PokerNickName,		    
+			   ISNULL(pa.PokerNickName,pa2.PokerNickName) PokerNickName,		    
                ps.UserType,
-			   pa.ProfilePic,         
-			   @sIsNewPokerAgent AS IsNewPokerAgent
+			   ISNULL(pa.ProfilePic,pa2.ProfilePic) ProfilePic,         
+			   @sIsNewPokerAgent AS IsNewPokerAgent,
+			   ISNULL(pa.UserId,pa2.UserId) UserId
 			   FROM dbo.PokerSession ps
-			   INNER JOIN dbo.PokerAgent pa ON pa.AgentCodeIn =ps.AgentCodeIn 
+			   LEFT JOIN dbo.PokerAgent pa ON pa.AgentCodeIn =ps.AgentCodeIn 
+		       LEFT JOIN dbo.PokerAgent pa2 ON pa2.RowID=ps.AgentCodeIn
 			   WHERE ps.RowID=@sPokerSessionRID
         
 
@@ -257,7 +279,13 @@ BEGIN
         IF ISNULL(@pErrCode, 0) = 0 BEGIN
         	SET @pErrCode = 999;
         END
-        SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+        SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);-- + 
+			--@pPokerSessionRID  + ' ' +
+			--@pPokerAppName + ' '  +
+			--@pAgentCodeIn + ' '  +
+			--@pPokerNickName + ' '		 +
+			--@pIpAddr + ' ' +
+			--@planguage  + ' '
 		
         IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
 			-- transaction created within this sp

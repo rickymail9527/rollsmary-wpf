@@ -12,7 +12,7 @@ CREATE TABLE [dbo].[AgentProfileCommSetVersion]
 [UpdUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileCommSetVersion_UpdUUID] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[AgentProfileCommSetVersion] ADD CONSTRAINT [PK_AgentProfileCommSetVersion] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentProfileCommSetVersion] ADD CONSTRAINT [PK_AgentProfileCommSetVersion] PRIMARY KEY CLUSTERED  ([RowID])
 GO

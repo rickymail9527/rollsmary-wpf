@@ -1,6 +1,7 @@
 ﻿using CefSharp;
 using RollsMary.Agent.Helper;
 using RollsMary.Agent.Service;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -18,6 +19,8 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private AgentRepository _repository = new AgentRepository();
+        private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
+        private string __function_url = "Agentprofilev2/mainpage";
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.AGENTPROFILE;
@@ -29,13 +32,17 @@ namespace RollsMary.Agent.ViewModel {
 
         public WindowsFormsHost AgentProfileWindowsFormsHost {
             get {
-                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == "SUNERP_CLIENT_URL" && w.wType == "SYS").FirstOrDefault();
+                if (SysInfo.IsDownTimeMode) {
+                    __sunerp_url_item_code = "SUNERP_CLIENT_DOWNTIME_URL";
+                }
+
+                var sysMode = SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;
                 }
                 //OP#30672 個人化Phase2:  Agentprofilev2/mainpage
-                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "Agentprofilev2/mainpage");
+                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
                 _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                 _winFormsBrowser.MenuHandler = new MenuHandler();
                 return new WindowsFormsHost() { Child = _winFormsBrowser };

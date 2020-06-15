@@ -14,7 +14,9 @@ CREATE TABLE [dbo].[CreditControlAsset]
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_CreditControlAsset_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_CreditControlAsset_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[CreditControlAsset] ADD CONSTRAINT [PK_CreditControlAsset] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[CreditControlAsset] ADD CONSTRAINT [PK_CreditControlAsset] PRIMARY KEY CLUSTERED  ([RowID])
+GO
+CREATE NONCLUSTERED INDEX [CreditControlAsset_idx01] ON [dbo].[CreditControlAsset] ([AgentCodeIn]) INCLUDE ([CrtTimestamp], [RecStatus])
 GO

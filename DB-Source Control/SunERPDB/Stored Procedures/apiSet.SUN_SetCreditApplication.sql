@@ -15,9 +15,11 @@ CREATE PROC [apiSet].[SUN_SetCreditApplication]
 	  @pCACurrCode VARCHAR(20),
 	  @pCAAppliedReason NVARCHAR(MAX),
 	  @pCAExaminedReason NVARCHAR(MAX),
+	  @pCACageRemark NVARCHAR(MAX) = '',
 	  @pActionType CHAR(1), -- I/U/C
 	  @pIsExamined BIT,
 	  @pMainCompNo INT,
+	  @pCreditTranRID BIGINT  = NULL,
 	  @pTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	  --@pNonceToken VARCHAR(64) ,
       @pErrCode INT = 0 OUTPUT ,
@@ -47,6 +49,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			@sCAAppliedReason NVARCHAR(MAX),
 			@sCAExaminedReason NVARCHAR(MAX),
 			@sCAExaminedDt DATETIME2,
+			@sCACageDt DATETIME2,
 			--@sCARowID BIGINT,
 			--@sCACreditTranID BIGINT,
 			--@sCARefNo VARCHAR(30),
@@ -65,7 +68,8 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			@sIsResubmit BIT,
 			@sCreatedBy BIGINT, 
 			@sOneDayInMilli BIGINT = 86400000, 
-			@sUUID					VARCHAR(30);
+			@sUUID					VARCHAR(30),
+			@sDefaultNoticeGrp VARCHAR(10);
 		DECLARE @vTeamMembers TABLE(wADAccount VARCHAR(40) PRIMARY KEY);
 		
         SET @sBeginTranCount = @@trancount;
@@ -147,7 +151,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 	END
 	ELSE
 	BEGIN
-		SELECT @sCreatedBy = CreatedBy, @sCARecStatus = RecStatus, @sCACreditType = CreditType, @sCAEffectiveDate = EffectiveDate, @sCACreditExpiryDate = CreditExpiryDate, @sCAAppliedAmt = AppliedAmt, @sCACurrCode = CurrCode, @sCAAppliedReason = AppliedReason, @sCAExaminedReason = ExaminedReason, @sCAExaminedDt = ExaminedDt FROM [dbo].[CreditApplication] WHERE RowID = @pCARowID
+		SELECT @sCreatedBy = CreatedBy, @sCARecStatus = RecStatus, @sCACreditType = CreditType, @sCAEffectiveDate = EffectiveDate, @sCACreditExpiryDate = CreditExpiryDate, @sCAAppliedAmt = AppliedAmt, @sCACurrCode = CurrCode, @sCAAppliedReason = AppliedReason, @sCAExaminedReason = ExaminedReason, @sCAExaminedDt = ExaminedDt, @sCACageDt = CageDt FROM [dbo].[CreditApplication] WHERE RowID = @pCARowID
 		DECLARE @sIsNonChangableProcessingFieldUpdate BIT
 
 
@@ -162,7 +166,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 		END
 		IF (@pActionType = 'U')
 		BEGIN
-			IF @pCARecStatus = 'W' AND @pCARecStatus <> @sCARecStatus AND (@sCARecStatus <> 'R' OR @sCAExaminedDt IS NULL OR @sCreatedBy <> @pCAExecutedBy OR DATEDIFF_BIG(millisecond, @sCAExaminedDt, @sNow) > @sOneDayInMilli)
+			IF @pCARecStatus = 'W' AND @pCARecStatus <> @sCARecStatus AND ((@sCARecStatus <> 'R' AND @sCARecStatus <> 'T') OR @sCAExaminedDt IS NULL OR @sCreatedBy <> @pCAExecutedBy OR (@sCARecStatus = 'R' AND DATEDIFF_BIG(millisecond, @sCAExaminedDt, @sNow) > @sOneDayInMilli) OR (@sCARecStatus = 'T' AND DATEDIFF_BIG(millisecond, @sCACageDt, @sNow) > @sOneDayInMilli))
 			BEGIN
 				SET @pErrCode = 208;
 				SET @pErrMsg = 'The credit application cannot be resubmitted.';
@@ -190,6 +194,12 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			BEGIN
 				SET @pErrCode = 209;
 				SET @pErrMsg = 'The credit application cannot be edited.';
+				RETURN;
+			END
+			ELSE IF @pCARecStatus IN ('M', 'T') AND @sCARecStatus <> 'A'
+			BEGIN
+				SET @pErrCode = 214;
+				SET @pErrMsg = 'The credit application is not approved.';
 				RETURN;
 			END
 			--ELSE IF (@pIsExamined IS NULL OR @pIsExamined = 0) AND @sCARecStatus = 'R' AND (@pCAExaminedReason IS NULL OR @pCAExaminedReason = '')
@@ -230,6 +240,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 		SET @sCAExaminedReason = @pCAExaminedReason
 	END
 
+	SET @sDefaultNoticeGrp = '=bw56a'
 	IF (@pActionType = 'I' OR @pActionType = 'C' OR (@pActionType = 'U' AND (@pIsExamined = 1 OR @pCARecStatus <> @sCARecStatus)))
 	BEGIN
 		SET @sIsStateUpdate = 1
@@ -288,7 +299,8 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 				AppliedReason,
 				CurDateTime,
 				UpdDt,
-				UpdBy
+				UpdBy,
+				NoticeGrp
 			)
 			VALUES(
 				@sRowID,
@@ -304,7 +316,8 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 				@pCAAppliedReason,
 				@sNow,
 				@sNow,
-				@pCAExecutedBy)	
+				@pCAExecutedBy,
+				@sDefaultNoticeGrp)	
         END
 		ELSE IF @pActionType = 'U'
 		BEGIN
@@ -312,7 +325,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			IF @pIsExamined = 1
 			BEGIN
 				UPDATE [dbo].[CreditApplication] 
-				SET [RecStatus] = @pCARecStatus, ExaminedReason = @sCAExaminedReason, AppliedAmt = ISNULL(@pCAAppliedAmt, AppliedAmt), ExaminedDt = @sNow, ExaminedBy = @pCAExecutedBy, UpdDt = @sNow, UpdBy = @pCAExecutedBy
+				SET [RecStatus] = @pCARecStatus, ExaminedReason = @sCAExaminedReason, AppliedAmt = ISNULL(@pCAAppliedAmt, AppliedAmt), ExaminedDt = @sNow, ExaminedBy = @pCAExecutedBy, UpdDt = @sNow, UpdBy = @pCAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 				WHERE RowID = @pCARowID
 			END
 			ELSE
@@ -320,7 +333,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 				IF @pCARecStatus = 'W' AND @sCARecStatus = 'W'
 				BEGIN
 					UPDATE [dbo].[CreditApplication] 
-					SET [RecStatus] = @pCARecStatus, CreditType = ISNULL(@pCACreditType, CreditType), EffectiveDate = ISNULL(@pCAEffectiveDate, EffectiveDate), CreditExpiryDate = @pCACreditExpiryDate, AppliedAmt = ISNULL(@pCAAppliedAmt, AppliedAmt), CurrCode = ISNULL(@pCACurrCode, CurrCode), AppliedReason = ISNULL(@sCAAppliedReason, AppliedReason), UpdDt = @sNow, UpdBy = @pCAExecutedBy
+					SET [RecStatus] = @pCARecStatus, CreditType = ISNULL(@pCACreditType, CreditType), EffectiveDate = ISNULL(@pCAEffectiveDate, EffectiveDate), CreditExpiryDate = @pCACreditExpiryDate, AppliedAmt = ISNULL(@pCAAppliedAmt, AppliedAmt), CurrCode = ISNULL(@pCACurrCode, CurrCode), AppliedReason = ISNULL(@sCAAppliedReason, AppliedReason), UpdDt = @sNow, UpdBy = @pCAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 					WHERE RowID = @pCARowID
 				END
 				ELSE IF @pCARecStatus = 'P'
@@ -328,20 +341,32 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 					IF @sCARecStatus = 'P'
 					BEGIN
 						UPDATE [dbo].[CreditApplication] 
-						SET AppliedReason = @sCAAppliedReason, UpdDt = @sNow, UpdBy = @pCAExecutedBy, AppliedDt = @sNow, AppliedBy = @pCAExecutedBy
+						SET AppliedReason = @sCAAppliedReason, UpdDt = @sNow, UpdBy = @pCAExecutedBy, AppliedDt = @sNow, AppliedBy = @pCAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 						WHERE RowID = @pCARowID
 					END
 					ELSE IF @sCARecStatus = 'W'
 					BEGIN
 						UPDATE [dbo].[CreditApplication] 
-						SET [RecStatus] = @pCARecStatus, CreditType = ISNULL(@pCACreditType, CreditType), EffectiveDate = ISNULL(@pCAEffectiveDate, EffectiveDate), CreditExpiryDate = @pCACreditExpiryDate, AppliedAmt = ISNULL(@pCAAppliedAmt, AppliedAmt), CurrCode = ISNULL(@pCACurrCode, CurrCode), AppliedReason = ISNULL(@sCAAppliedReason, AppliedReason), UpdDt = @sNow, UpdBy = @pCAExecutedBy, AppliedDt = @sNow, AppliedBy = @pCAExecutedBy
+						SET [RecStatus] = @pCARecStatus, CreditType = ISNULL(@pCACreditType, CreditType), EffectiveDate = ISNULL(@pCAEffectiveDate, EffectiveDate), CreditExpiryDate = @pCACreditExpiryDate, AppliedAmt = ISNULL(@pCAAppliedAmt, AppliedAmt), CurrCode = ISNULL(@pCACurrCode, CurrCode), AppliedReason = ISNULL(@sCAAppliedReason, AppliedReason), UpdDt = @sNow, UpdBy = @pCAExecutedBy, AppliedDt = @sNow, AppliedBy = @pCAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 						WHERE RowID = @pCARowID
 					END
+				END
+				ELSE IF @pCARecStatus = 'M'
+				BEGIN
+					UPDATE [dbo].[CreditApplication] 
+					SET [RecStatus] = @pCARecStatus, UpdDt = @sNow, UpdBy = @pCAExecutedBy, CageDt = @sNow, CageBy = @pCAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp), CreditTranRID = @pCreditTranRID
+					WHERE RowID = @pCARowID
+				END
+				ELSE IF @pCARecStatus = 'T'
+				BEGIN
+					UPDATE [dbo].[CreditApplication] 
+					SET [RecStatus] = @pCARecStatus, UpdDt = @sNow, UpdBy = @pCAExecutedBy, CageRemark = ISNULL(@pCACageRemark, CageRemark), CageDt = @sNow, CageBy = @pCAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
+					WHERE RowID = @pCARowID
 				END
 				ELSE
 				BEGIN
 					UPDATE [dbo].[CreditApplication] 
-					SET [RecStatus] = CASE WHEN @pCARecStatus = 'W' AND RecStatus = 'R' THEN 'W' ELSE RecStatus END, AppliedReason = ISNULL(@sCAAppliedReason, AppliedReason), ExaminedReason = ISNULL(@sCAExaminedReason, ExaminedReason), AppliedAmt = ISNULL(@pCAAppliedAmt, AppliedAmt), UpdDt = @sNow, UpdBy = @pCAExecutedBy
+					SET [RecStatus] = CASE WHEN @pCARecStatus = 'W' AND RecStatus IN ('R', 'T') THEN 'W' ELSE RecStatus END, AppliedReason = ISNULL(@sCAAppliedReason, AppliedReason), ExaminedReason = ISNULL(@sCAExaminedReason, ExaminedReason), AppliedAmt = ISNULL(@pCAAppliedAmt, AppliedAmt), UpdDt = @sNow, UpdBy = @pCAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 					WHERE RowID = @pCARowID
 				END
 			END
@@ -350,7 +375,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 		BEGIN
 			SET @sRowID = @pCARowID
 			UPDATE [dbo].[CreditApplication] 
-				SET [RecStatus] = 'C', [ExaminedReason] = @sCAExaminedReason, UpdDt = @sNow, UpdBy = @pCAExecutedBy
+				SET [RecStatus] = 'C', [ExaminedReason] = @sCAExaminedReason, UpdDt = @sNow, UpdBy = @pCAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 				WHERE RowID = @pCARowID
 		END
 		EXEC [spa].[SetCreditApplicationChange]
@@ -382,7 +407,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			--	  + N'","pRefNoBPlay":null,"pCageCName":null,"pCageEName":null,"pCompNo":' + CAST(@pMainCompNo AS VARCHAR(2)) + N',"pCageCodeIn":"","pUpdBy":' 
 			--	  + CAST(ca.UpdBy AS VARCHAR(14)) + N'}'
 			--	  FROM dbo.CreditApplication ca WHERE ca.RowID = @sRowID
-		IF @sCARecStatus = 'R' AND @pCARecStatus = 'W' AND @pActionType = 'U'
+		IF (@sCARecStatus = 'R' OR @sCARecStatus = 'T') AND @pCARecStatus = 'W' AND @pActionType = 'U'
 		BEGIN
 			SET @sIsResubmit = 1
 		END

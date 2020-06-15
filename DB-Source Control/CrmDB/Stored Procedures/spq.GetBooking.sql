@@ -11,7 +11,7 @@ AS
         SELECT  RowID ,
                 wBookingType ,
                 wRefNo ,
-                wGUID = [GUID]
+                wGUID = [GUID],
                 wReqCounterRid ,
                 wDebitCounterRid ,
                 wReqAgentCodeIn ,

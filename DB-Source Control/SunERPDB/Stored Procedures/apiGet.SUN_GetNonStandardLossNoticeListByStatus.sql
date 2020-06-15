@@ -223,7 +223,7 @@ SET NOCOUNT ON
 		@sPagingResult
 	SELECT tResult.*, RecordCount
 			FROM tResult, tCount
-	ORDER BY tResult.CrtTimestamp, tResult.AgentCName
+	ORDER BY tResult.UpdDT DESC, tResult.AgentCName
 	OFFSET @sStartRow ROWS FETCH NEXT @pPageSize ROWS ONLY
 
 	SELECT

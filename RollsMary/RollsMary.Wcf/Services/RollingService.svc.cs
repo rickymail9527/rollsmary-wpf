@@ -1608,6 +1608,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetPitRequestTransferAllTranRp GetPitRequestTransferAllTran(GetPitRequestTransferAllTranRt pRt) {
+            GetPitRequestTransferAllTranRp _rp = new GetPitRequestTransferAllTranRp();
+            string _msg = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetPitRequestTransferAllTran(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetRollingCentreExchangeLogRp GetRollingCentreExchangeLog(GetRollingCentreExchangeLogRt pRt) {
             GetRollingCentreExchangeLogRp _rp = new GetRollingCentreExchangeLogRp();
             string _msg = String.Empty;
@@ -1835,14 +1852,14 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
-        public GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
-            GetBlackListInfoByMatchKeyRp _rp = new GetBlackListInfoByMatchKeyRp();
+        public GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rp = new GetBlackListInfoByMatchKeyV2Rp();
 
             string _msg = String.Empty;
 
             try {
                 RollingInfo _info = new RollingInfo();
-                _rp.wLst = _info.GetBlackListInfoByMatchKey(pRt, ref _msg);
+                _rp.wLst = _info.GetBlackListInfoByMatchKeyV2(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
@@ -1851,6 +1868,7 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
 
         #region SUNERP
 

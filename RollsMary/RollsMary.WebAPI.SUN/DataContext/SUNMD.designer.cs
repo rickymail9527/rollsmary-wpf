@@ -537,6 +537,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRecStatus);
 			return ((ISingleResult<SUNMD_GetMDAgentTypeApproveListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetMDAgentTeamList")]
+		public ISingleResult<SUNMD_GetMDAgentTeamListResult> SUNMD_GetMDAgentTeamList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pTeamName)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTeamName);
+			return ((ISingleResult<SUNMD_GetMDAgentTeamListResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNMD_GetAgentFollowListResult
@@ -13766,6 +13773,104 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 				if ((this._TotalCount != value))
 				{
 					this._TotalCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_GetMDAgentTeamListResult
+	{
+		
+		private string _TeamName;
+		
+		private char _RecStatus;
+		
+		private string _DeptCName;
+		
+		private string _DeptCode;
+		
+		private string _GroupID;
+		
+		public SUNMD_GetMDAgentTeamListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TeamName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string TeamName
+		{
+			get
+			{
+				return this._TeamName;
+			}
+			set
+			{
+				if ((this._TeamName != value))
+				{
+					this._TeamName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DeptCName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string DeptCName
+		{
+			get
+			{
+				return this._DeptCName;
+			}
+			set
+			{
+				if ((this._DeptCName != value))
+				{
+					this._DeptCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DeptCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string DeptCode
+		{
+			get
+			{
+				return this._DeptCode;
+			}
+			set
+			{
+				if ((this._DeptCode != value))
+				{
+					this._DeptCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GroupID", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string GroupID
+		{
+			get
+			{
+				return this._GroupID;
+			}
+			set
+			{
+				if ((this._GroupID != value))
+				{
+					this._GroupID = value;
 				}
 			}
 		}

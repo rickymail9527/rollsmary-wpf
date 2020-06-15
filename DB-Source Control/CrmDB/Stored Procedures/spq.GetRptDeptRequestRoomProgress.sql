@@ -25,8 +25,12 @@ AS
         --    wRespHotelName      NVARCHAR(100) NOT NULL, -- 落實酒店
         --    wRespRoom           NVARCHAR(100) NOT NULL, -- 落實床類
         --    wRespRoomQty        INT NOT NULL,           -- 落實數量
+        --    wIsExtRoom          CHAR(1) NOT NULL,       -- 是否續房
+        --    wPActionDT          VARCHAR(20) NOT NULL,   -- 需求時間
+        --    wCS_RQActionDT      VARCHAR(20) NOT NULL,   -- 排隊時間
+        --    wCS_RCActionDT      VARCHAR(20) NOT NULL,   -- CS確認時間
+        --    wCS_RUActionDT      VARCHAR(20) NOT NULL,   -- CS更正時間
         --    wCrtDT              VARCHAR(20) NOT NULL,   -- 建立日期
-        --    wConfirmDT          VARCHAR(20) NOT NULL,   -- 回覆日期
         --    wCompleteDT         NVARCHAR(20) NOT NULL,  -- 完成日期
         --    wConfirmInterval    VARCHAR(20) NOT NULL,   -- 回覆需時
         --    wCompleteInterval   VARCHAR(20) NOT NULL,   -- 完成需時
@@ -36,13 +40,35 @@ AS
         --SELECT * FROM @vResult;
         -----------------------------------------------------------
         DECLARE @sNow DATETIME2(7) = dbo.fnUTC8Now();
+        DECLARE @vAccountType TABLE (wAccountType VARCHAR(30) PRIMARY KEY);
+        DECLARE @vXML XML;
 
-        DECLARE @pStartDate DATE,
-                @pEndDate   DATE;
+        DECLARE @pStartDate     DATE,
+                @pEndDate       DATE,
+                @pAgentCodeIn   VARCHAR(14),
+                @pAccountType   VARCHAR(200),
+                @pDeptCode      VARCHAR(20);
 
-        SELECT  @pStartDate = NULLIF(T.tmp.value('@wStartDate', 'VARCHAR(10)'), ''),
-                @pEndDate   = NULLIF(T.tmp.value('@wEndDate',   'VARCHAR(10)'), '')
+        SELECT  @pStartDate     = NULLIF(T.tmp.value('@wStartDate',     'VARCHAR(10)'), ''),
+                @pEndDate       = NULLIF(T.tmp.value('@wEndDate',       'VARCHAR(10)'), ''),
+                @pAgentCodeIn   = NULLIF(T.tmp.value('@wAgentCodeIn',   'VARCHAR(14)'), ''),
+                @pAccountType   = NULLIF(T.tmp.value('@wAccountType',   'VARCHAR(200)'),''),
+                @pDeptCode      = NULLIF(T.tmp.value('@wDeptCode',      'VARCHAR(20)'), '')
         FROM @pXML.nodes('Filter') T(tmp);
+
+        IF @pAccountType IS NOT NULL
+        BEGIN
+            SET @vXML = CONVERT(XML,'<DataSet><Record>' + REPLACE(@pAccountType, ',', '</Record><Record>') + '</Record></DataSet>');
+
+            INSERT INTO @vAccountType ( wAccountType )
+            SELECT tmp.wAccountType
+            FROM (
+                SELECT wAccountType = NULLIF(T.tmp.value('.', 'VARCHAR(30)'), '')
+                FROM @vXML.nodes('DataSet/Record') T(tmp)
+            ) tmp 
+            WHERE tmp.wAccountType IS NOT NULL 
+            GROUP BY tmp.wAccountType;
+        END
 
         SET @pErrCode = 0;
         SET @pErrMsg = '';
@@ -112,10 +138,15 @@ AS
         FROM #vCheckInDate ci
         CROSS JOIN dbo.eDeptReqRoom req WITH(NOLOCK)
         INNER JOIN dbo.eDeptRespRoom resp WITH(NOLOCK) ON resp.wDeptReqRoomRid = req.RowID
+        INNER JOIN RollsMary.dbo.mAgent ma WITH(NOLOCK) ON ma.wAgentCodeIn = req.wAgentCodeIn
+        LEFT JOIN #vAgentAccountType vat ON vat.wCode = ma.wAccountType
+        LEFT JOIN @vAccountType accType ON vat.wCode = accType.wAccountType
         WHERE req.wStatus = 'A'
             AND resp.wStatus = 'A'
-            AND resp.wStartDate <= ci.wDate
-            AND resp.wEndDate > ci.wDate
+            AND resp.wStartDate <= ci.wDate AND ci.wDate < resp.wEndDate
+            AND (@pDeptCode IS NULL OR @pDeptCode = req.wRequestDepartment)
+            AND (@pAgentCodeIn IS NULL OR @pAgentCodeIn = req.wAgentCodeIn)
+            AND (@pAccountType IS NULL OR accType.wAccountType IS NOT NULL)
         GROUP BY req.RowID;
 
         UPDATE tmp
@@ -141,6 +172,74 @@ AS
         
         -- 小單
         --------------------------------------------------------------
+        -- 需求時間
+        --------------------------------------------------------------
+        CREATE TABLE #vDeptRespRoomPAction(
+            wDeptRespRoomRID BIGINT PRIMARY KEY,
+            wUpdDT DATETIME2(7)
+        );
+        INSERT INTO #vDeptRespRoomPAction (
+            wDeptRespRoomRID,
+            wUpdDT
+        )
+        SELECT  action_log.wDeptRespRoomRid,
+                MIN(action_log.wUpdDt)
+        FROM #vDeptReqRoom tmp
+        INNER JOIN dbo.eDeptRespRoomActionLog action_log ON action_log.wDeptReqRoomRid = tmp.RowID AND action_log.wRecStatus = 'A'
+        WHERE action_log.wRepStatus = 'P'
+        GROUP BY action_log.wDeptReqRoomRid, action_log.wDeptRespRoomRid;
+
+        -- 排隊時間
+        --------------------------------------------------------------
+        CREATE TABLE #vDeptRespRoomCS_RQAction(
+            wDeptRespRoomRID BIGINT PRIMARY KEY,
+            wUpdDT DATETIME2(7)
+        );
+        INSERT INTO #vDeptRespRoomCS_RQAction (
+            wDeptRespRoomRID,
+            wUpdDT
+        )
+        SELECT  action_log.wDeptRespRoomRid,
+                MIN(action_log.wUpdDt)
+        FROM #vDeptReqRoom tmp
+        INNER JOIN dbo.eDeptRespRoomActionLog action_log ON action_log.wDeptReqRoomRid = tmp.RowID AND action_log.wRecStatus = 'A'
+        WHERE action_log.wDeptStatus IN ('RQ', 'CS_RQ')
+        GROUP BY action_log.wDeptReqRoomRid, action_log.wDeptRespRoomRid;
+
+        -- CS確認時間
+        --------------------------------------------------------------
+        CREATE TABLE #vDeptRespRoomCS_RCAction(
+            wDeptRespRoomRID BIGINT PRIMARY KEY,
+            wUpdDT DATETIME2(7)
+        );
+        INSERT INTO #vDeptRespRoomCS_RCAction (
+            wDeptRespRoomRID,
+            wUpdDT
+        )
+        SELECT  action_log.wDeptRespRoomRid,
+                MIN(action_log.wUpdDt)
+        FROM #vDeptReqRoom tmp
+        INNER JOIN dbo.eDeptRespRoomActionLog action_log ON action_log.wDeptReqRoomRid = tmp.RowID AND action_log.wRecStatus = 'A'
+        WHERE action_log.wDeptStatus = 'CS_RC'
+        GROUP BY action_log.wDeptReqRoomRid, action_log.wDeptRespRoomRid;
+
+        -- CS更正時間
+        --------------------------------------------------------------
+        CREATE TABLE #vDeptRespRoomCS_RUAction(
+            wDeptRespRoomRID BIGINT PRIMARY KEY,
+            wUpdDT DATETIME2(7)
+        );
+        INSERT INTO #vDeptRespRoomCS_RUAction (
+            wDeptRespRoomRID,
+            wUpdDT
+        )
+        SELECT  action_log.wDeptRespRoomRid,
+                MIN(action_log.wUpdDt)
+        FROM #vDeptReqRoom tmp
+        INNER JOIN dbo.eDeptRespRoomActionLog action_log ON action_log.wDeptReqRoomRid = tmp.RowID AND action_log.wRecStatus = 'A'
+        WHERE action_log.wDeptStatus = 'CS_RU'
+        GROUP BY action_log.wDeptReqRoomRid, action_log.wDeptRespRoomRid;
+
         -- CS第一次確認訂單
         --------------------------------------------------------------
         CREATE TABLE #vDeptRespRoomConfirmAction (
@@ -184,8 +283,12 @@ AS
             wHotelName          NVARCHAR(100), -- 落實酒店
             wRoom               NVARCHAR(100), -- 落實床類
             wRoomQty            INT,           -- 落實數量
+            wIsExtRoom          CHAR(1),       -- 是否續房
+            wPActionDT          VARCHAR(20),   -- 需求時間
+            wCS_RQActionDT      VARCHAR(20),   -- 排隊時間
+            wCS_RCActionDT      VARCHAR(20),   -- CS確認時間
+            wCS_RUActionDT      VARCHAR(20) ,  -- CS更正時間
             wCrtDT              VARCHAR(20),   -- 建立日期
-            wConfirmDT          VARCHAR(20),   -- 回覆日期
             wCompleteDT         NVARCHAR(20),  -- 完成日期
             wConfirmInterval    BIGINT,        -- 回覆需時
             wCompleteInterval   BIGINT,        -- 完成需時
@@ -197,8 +300,12 @@ AS
             wHotelName,
             wRoom,
             wRoomQty,
+            wIsExtRoom,
+            wPActionDT,
+            wCS_RQActionDT,
+            wCS_RCActionDT,
+            wCS_RUActionDT,
             wCrtDT,
-            wConfirmDT,
             wCompleteDT,
             wConfirmInterval,
             wCompleteInterval
@@ -211,16 +318,24 @@ AS
                                           IIF(resp.wSuiteRoom1Qty <= 0, '', CONCAT(N'套房 * ', resp.wSuiteRoom1Qty, CHAR(10))),
                                           IIF(resp.wSuiteRoom2Qty <= 0, '', CONCAT(N'套2 * ', resp.wSuiteRoom2Qty, CHAR(10))),
                                           IIF(resp.wSuiteRoom3Qty <= 0, '', CONCAT(N'套3 * ', resp.wSuiteRoom3Qty, CHAR(10)))
-                                    ),
+                                  ),
                 wReqRoomQty     = resp.wBigBedQty + resp.wTwinBedQty + resp.wSuiteRoom1Qty + resp.wSuiteRoom2Qty + resp.wSuiteRoom3Qty,
+                wIsExtRoom      = IIF(resp.wIsExtRoom = 'Y', 'Y', ''),
+                wPActionDT      = FORMAT(p_action.wUpdDT, 'yyyy-MM-dd HH:mm:ss'),
+                wCS_RQActionDT  = FORMAT(rq_action.wUpdDT, 'yyyy-MM-dd HH:mm:ss'),
+                wCS_RCActionDT  = FORMAT(rc_action.wUpdDT, 'yyyy-MM-dd HH:mm:ss'),
+                wCS_RUActionDT  = FORMAT(ru_action.wUpdDT, 'yyyy-MM-dd HH:mm:ss'),
                 wCrtDT          = FORMAT(resp.wCrtDt, 'yyyy-MM-dd HH:mm:ss'),
-                wConfirmDT      = FORMAT(conf.wUpdDT, 'yyyy-MM-dd HH:mm:ss'),
                 wCompleteDT     = FORMAT(comp.wUpdDT, 'yyyy-MM-dd HH:mm:ss'),
-                wConfirmInterval = IIF(conf.wUpdDT IS NULL, NULL, DATEDIFF_BIG(MINUTE, resp.wCrtDt, conf.wUpdDT)),
+                wConfirmInterval  = IIF(conf.wUpdDT IS NULL, NULL, DATEDIFF_BIG(MINUTE, resp.wCrtDt, conf.wUpdDT)),
                 wCompleteInterval = IIF(comp.wUpdDT IS NULL, NULL, DATEDIFF_BIG(MINUTE, resp.wCrtDt, comp.wUpdDT))
         FROM #vDeptReqRoom tmp
         INNER JOIN dbo.eDeptRespRoom resp WITH(NOLOCK) ON resp.wDeptReqRoomRid = tmp.RowID AND resp.wStatus = 'A'
         INNER JOIN dbo.mHotel h WITH(NOLOCK) ON h.RowID = resp.wHotelRid
+        LEFT JOIN #vDeptRespRoomPAction p_action ON p_action.wDeptRespRoomRID = resp.RowID
+        LEFT JOIN #vDeptRespRoomCS_RQAction rq_action ON rq_action.wDeptRespRoomRID = resp.RowID
+        LEFT JOIN #vDeptRespRoomCS_RCAction rc_action ON rc_action.wDeptRespRoomRID = resp.RowID
+        LEFT JOIN #vDeptRespRoomCS_RUAction ru_action ON ru_action.wDeptRespRoomRID = resp.RowID
         LEFT JOIN #vDeptRespRoomConfirmAction conf ON conf.wDeptRespRoomRID = resp.RowID
         LEFT JOIN #vDeptRespRoomCompleteAction comp ON comp.wDeptRespRoomRID = resp.RowID;
         --------------------------------------------------------------
@@ -329,8 +444,12 @@ AS
                 wRespHotelName      = resp.wHotelName,          -- 落實酒店
                 wRespRoom           = SUBSTRING(resp.wRoom, 1, LEN(resp.wRoom) - 1),-- 落實床類
                 wRespRoomQty        = resp.wRoomQty,            -- 落實數量
+                wIsExtRoom          = resp.wIsExtRoom,          -- 是否續房
+                wPActionDT          = resp.wPActionDT,          -- 需求時間
+                wCS_RQActionDT      = resp.wCS_RQActionDT,      -- 排隊時間
+                wCS_RCActionDT      = resp.wCS_RCActionDT,      -- CS確認時間
+                wCS_RUActionDT      = resp.wCS_RUActionDT,      -- CS更正時間
                 wCrtDT              = resp.wCrtDT,              -- 建立日期
-                wConfirmDT          = ISNULL(resp.wConfirmDT, ''),  -- 回覆日期
                 wCompleteDT         = ISNULL(resp.wCompleteDT, ''), -- 完成日期
                 wConfirmInterval    = IIF(resp.wConfirmInterval IS NULL, '', CONCAT(resp.wConfirmInterval / 60, ':', resp.wConfirmInterval % 60)),      -- 回覆需時
                 wCompleteInterval   = IIF(resp.wCompleteInterval IS NULL, '', CONCAT(resp.wCompleteInterval / 60, ':', resp.wCompleteInterval % 60)),   -- 完成需時
@@ -353,6 +472,18 @@ AS
 
         IF OBJECT_ID('tempdb..#vDeptReqRoom') IS NOT NULL
             DROP TABLE #vDeptReqRoom;
+
+        IF OBJECT_ID('tempdb..#vDeptRespRoomPAction') IS NOT NULL
+            DROP TABLE #vDeptRespRoomPAction;
+
+        IF OBJECT_ID('tempdb..#vDeptRespRoomCS_RQAction') IS NOT NULL
+            DROP TABLE #vDeptRespRoomCS_RQAction;
+
+        IF OBJECT_ID('tempdb..#vDeptRespRoomCS_RCAction') IS NOT NULL
+            DROP TABLE #vDeptRespRoomCS_RCAction;
+
+        IF OBJECT_ID('tempdb..#vDeptRespRoomCS_RUAction') IS NOT NULL
+            DROP TABLE #vDeptRespRoomCS_RUAction;
 
         IF OBJECT_ID('tempdb..#vDeptRespRoomConfirmAction') IS NOT NULL
             DROP TABLE #vDeptRespRoomConfirmAction;

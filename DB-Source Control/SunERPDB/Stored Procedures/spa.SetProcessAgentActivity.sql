@@ -758,8 +758,8 @@ BEGIN
 				;WITH cteContactItem AS (
 					SELECT pc.RowID, STRING_AGG(lui.Title, ' | ') AS ContactItem
 					FROM dbo.PitContact pc
-					INNER JOIN dbo.PitContactDtl AS pcd ON pc.RowID = pcd.PitContactRID AND pcd.ContactValue = 'Y'
-					INNER JOIN dbo.LookUpItem AS lui ON lui.RecType = 'PIT_CONTACT_TYPE' AND lui.RecCode = pcd.ContactCode
+					INNER JOIN dbo.PitContactDtl AS pcd ON pc.RowID = pcd.PitContactRID AND pcd.ContactValue = 'Y' AND pcd.RecType = 'PIT_CONTACT_TYPE'
+					INNER JOIN dbo.LookUpItem AS lui ON lui.RecType = 'PIT_CONTACT_TYPE' AND lui.RecCode = pcd.ItemCode
 					WHERE pc.RowID = @pRefRowID
 					GROUP BY pc.RowID
 				)
@@ -1173,7 +1173,7 @@ BEGIN
 						@GAMING_BACCARAT_Follower = ISNULL(cf.Follower,'')
 					FROM dbo.PitTran AS pt
 					INNER JOIN RollsMary.dbo.mAgent AS ma ON ma.wAgentCodeIn = pt.AgentCodeIn
-					LEFT JOIN dbo.PitTranCust AS ptc ON ptc.PitTranRID = pt.RowID
+					LEFT JOIN dbo.PitTranCust AS ptc ON ptc.PitTranRID = pt.RowID AND ptc.IsCust = 'Y'
 					LEFT JOIN RollsMary.dbo.mLookUp AS mlu ON mlu.wType = 'AGENT_ACCT_TYPE' AND mlu.wCode = ma.wAccountType
 					LEFT JOIN RollsMary.dbo.mUsr AS mu ON mu.RowID = pt.UpdBy
 					LEFT JOIN dbo.PitTranRoll AS ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
