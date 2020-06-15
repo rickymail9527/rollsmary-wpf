@@ -303,11 +303,11 @@ namespace RollsMary.Agent.ViewModel {
                     }
                     LoadBlackListImportDtl();
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
             } catch (Exception _ex) {
 
-                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
             }
         }
 
@@ -343,11 +343,11 @@ namespace RollsMary.Agent.ViewModel {
                     LoadPagerFilterAndSetPageNum(GetBlackListClearDataPageList, UcPagerVM1, true);
 
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
 
             } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
             } finally {
                 IsBusy = false;
             }
@@ -503,11 +503,11 @@ namespace RollsMary.Agent.ViewModel {
 
                     }
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
             } catch (Exception _ex) {
 
-                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
             }
 
 
