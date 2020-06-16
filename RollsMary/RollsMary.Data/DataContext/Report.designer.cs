@@ -3795,6 +3795,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetRptMDV4AgentFreezeAmtResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV5UpLvAgentBossInfo")]
+		public ISingleResult<GetRptMDV5UpLvAgentBossInfoResult> GetRptMDV5UpLvAgentBossInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetRptMDV5UpLvAgentBossInfoResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptAgentRoveTranResult
@@ -207524,6 +207531,194 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wDayPassedDownlvl != value))
 				{
 					this._wDayPassedDownlvl = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMDV5UpLvAgentBossInfoResult
+	{
+		
+		private string _wUpLvlAgentCodeIn;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Old;
+		
+		private string _wCName;
+		
+		private string _wNickName;
+		
+		private char _wSex;
+		
+		private System.Nullable<System.DateTime> _wBirthDate;
+		
+		private System.Nullable<int> _wAge;
+		
+		private string _wProvince;
+		
+		private int _wAgentLevel;
+		
+		public GetRptMDV5UpLvAgentBossInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wUpLvlAgentCodeIn
+		{
+			get
+			{
+				return this._wUpLvlAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wUpLvlAgentCodeIn != value))
+				{
+					this._wUpLvlAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNickName", DbType="NVarChar(40)")]
+		public string wNickName
+		{
+			get
+			{
+				return this._wNickName;
+			}
+			set
+			{
+				if ((this._wNickName != value))
+				{
+					this._wNickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSex", DbType="Char(1) NOT NULL")]
+		public char wSex
+		{
+			get
+			{
+				return this._wSex;
+			}
+			set
+			{
+				if ((this._wSex != value))
+				{
+					this._wSex = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBirthDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wBirthDate
+		{
+			get
+			{
+				return this._wBirthDate;
+			}
+			set
+			{
+				if ((this._wBirthDate != value))
+				{
+					this._wBirthDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAge", DbType="Int")]
+		public System.Nullable<int> wAge
+		{
+			get
+			{
+				return this._wAge;
+			}
+			set
+			{
+				if ((this._wAge != value))
+				{
+					this._wAge = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wProvince", DbType="NVarChar(460) NOT NULL", CanBeNull=false)]
+		public string wProvince
+		{
+			get
+			{
+				return this._wProvince;
+			}
+			set
+			{
+				if ((this._wProvince != value))
+				{
+					this._wProvince = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLevel", DbType="Int NOT NULL")]
+		public int wAgentLevel
+		{
+			get
+			{
+				return this._wAgentLevel;
+			}
+			set
+			{
+				if ((this._wAgentLevel != value))
+				{
+					this._wAgentLevel = value;
 				}
 			}
 		}

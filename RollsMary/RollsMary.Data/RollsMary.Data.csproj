@@ -871,6 +871,7 @@
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentDetailInfo.cs" />
     <Compile Include="Infos\Report\OperateReport\ExRptOperateReport.cs" />
+    <Compile Include="Infos\Report\OtherReport\UpLvAgentBossInfoModel.cs" />
     <Compile Include="Infos\Report\OtherReport\ChartSeriesModel.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentAccTypeGUpDownLevel.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentProfileLog.cs" />

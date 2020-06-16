@@ -33635,10 +33635,10 @@
   <data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
-	<data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
+  <data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
     <value>相關戶口</value>
   </data>
-	<data name="typeSUNERP_PREFERENCESCENE_CORE" xml:space="preserve">
+  <data name="typeSUNERP_PREFERENCESCENE_CORE" xml:space="preserve">
     <value>喜好場景</value>
   </data>
   <data name="typeSUNERP_PREFERENCESCENEDTL_CORE" xml:space="preserve">
@@ -34091,5 +34091,8 @@
   </data>
   <data name="txtWarningCashOutOverDailyLimit_500" xml:space="preserve">
     <value>本日提取金額大於500萬,需由本人提取</value>
+  </data>
+  <data name="wUpLineAgentBossInfo" xml:space="preserve">
+    <value>上線幕後老闆資料</value>
   </data>
 </root>
