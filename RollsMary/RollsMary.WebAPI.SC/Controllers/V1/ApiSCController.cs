@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Configuration;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Drawing.Printing;
 using System.Linq;
 using System.Security.Cryptography;
@@ -2500,6 +2501,53 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         //------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public SC_SetVerifyAllPass SetVerifyAllPass_Ext(SetVerifyAllPassLst_Ext pData) {
+            SC_SetVerifyAllPass _rtn = new SC_SetVerifyAllPass();
+
+            //orther party direct call with sctoken + pin
+            string _sctoken_str = "";
+            try {
+                _sctoken_str = API_Cryptography.Decrypt(__privatekey_SCService, pData.sctoken);
+            } catch (Exception ex) {
+
+                _rtn.wMsgNo = 999;
+                _rtn.wSuccess = false;
+                _rtn.wMsg += ex.Message;
+
+                return _rtn;
+            }
+            
+            var _sctoken_json = JsonConvert.DeserializeObject<dynamic>(_sctoken_str);
+
+            SetVerifyAllPassLst _data = new SetVerifyAllPassLst() {
+                license_key = "42e1b32782cf58bc453499d5177c6c7d"
+                , sys_source = _sctoken_json["ss"]
+                , sys_function = _sctoken_json["sf"]
+                , wRequestID = _sctoken_json["requestId"]
+                , wIVRPassword = pData.wIVRPassword
+            };
+
+            if (_sctoken_json["ss"] != "BTM" && _sctoken_json["sf"] != "QR_EXPENSE") {
+                _rtn.wMsgNo = 999;
+                _rtn.wSuccess = false;
+                _rtn.wMsg += "Type not support";
+
+                return _rtn;
+            }
+
+            try {
+                _rtn = SetVerifyAllPass("", _data);
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        //------------------------------------------------------------------------------------------------------------------------------------------------------------
+
         /// <summary>
         /// 1.3 Set Reset Request ID' OTP
         /// </summary>
@@ -3967,12 +4015,81 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     PrinterSettings printer = new PrinterSettings();
                     printer.PrinterName = _device_lst.FirstOrDefault().wDeviceID;
 
-                    p.PrintPage += delegate (object sender1, PrintPageEventArgs e1) {
-                        var sizeF = e1.Graphics.MeasureString(PrintText, new Font("Noto Sans S Chinese Light", 7));
 
-                        e1.Graphics.DrawString(PrintText, new Font("Noto Sans S Chinese Light", 7), new SolidBrush(System.Drawing.Color.Black), new RectangleF(0, 0, p.DefaultPageSettings.PrintableArea.Width, p.DefaultPageSettings.PrintableArea.Height));
-                        var bitmapImg = _qrCode.GetGraphic(3);
-                        e1.Graphics.DrawImage(bitmapImg, new PointF(0, sizeF.IsEmpty ? 0 : sizeF.Height));
+                    int logo_Header_width = 270;
+                    int logo_Header_height = 99;
+
+                    int logo_width = 24;
+                    int logo_height = 24;
+
+                    Bitmap OrgHeadericons = (Bitmap)new Bitmap(Properties.Resources.SC_logo_L_600x220);
+                    Bitmap Headericons = new Bitmap(OrgHeadericons, new System.Drawing.Size(logo_Header_width, logo_Header_height));
+                    Bitmap Orgicons = (Bitmap)new Bitmap(Properties.Resources.SC_logo_24x24_w);
+                    Bitmap icons = new Bitmap(Orgicons, new System.Drawing.Size(logo_width, logo_height));
+
+                    var bitmapImg = _qrCode.GetGraphic(3);
+
+                    //DEMO
+                    //if (string.IsNullOrEmpty(pRt.pAgentCode)) {
+                    //    pRt.pAgentCode = "AA9999";
+                    //}
+                    //if (string.IsNullOrEmpty(pRt.pAgentCName)) {
+                    //    pRt.pAgentCName = "陳大文";
+                    //}
+
+                    string PrintTextHeader = "戶口交易申請";
+                    PrintText += "\r\n戶口 : " + pRt.pAgentCode + "\r\n";
+                    PrintText += "戶口姓名 : " + pRt.pAgentCName;
+                    float printHeigh = 0;
+                    
+
+                    p.PrintPage += delegate (object sender1, PrintPageEventArgs e1) {
+
+                        float printablearea_width = p.DefaultPageSettings.PrintableArea.Width;
+                        float printablearea_height = p.DefaultPageSettings.PrintableArea.Height;
+
+                        //改為用PRINTER 出HEADER LOGO
+                        e1.Graphics.DrawImage(Headericons, new PointF(((printablearea_width - logo_Header_width) / 2), printHeigh));
+                        e1.Graphics.DrawImage(Headericons, new PointF(0, printHeigh));
+                        printHeigh += logo_Header_height + 10;
+
+
+                        var sizeH = e1.Graphics.MeasureString(PrintTextHeader, new Font("Microsoft JhengHei UI", 14, FontStyle.Bold));
+                        e1.Graphics.DrawString(PrintTextHeader, new Font("Microsoft JhengHei UI", 14, FontStyle.Bold), new SolidBrush(System.Drawing.Color.Black)
+                            //左邊
+                            //, new RectangleF(8, printHeigh, printablearea_width, printablearea_height));
+                            //置中
+                            , new RectangleF(((printablearea_width - sizeH.Width) / 2), printHeigh, printablearea_width, printablearea_height));
+                        printHeigh += (sizeH.IsEmpty ? 0 : sizeH.Height);
+
+                        var sizeF = e1.Graphics.MeasureString(PrintText, new Font("Microsoft JhengHei UI", 10, FontStyle.Bold));
+                        e1.Graphics.DrawString(PrintText, new Font("Microsoft JhengHei UI", 10, FontStyle.Bold), new SolidBrush(System.Drawing.Color.Black)
+                            //左邊
+                            //, new RectangleF(10, printHeigh, printablearea_width, printablearea_height));
+                            //置中
+                            , new RectangleF(((printablearea_width - sizeF.Width) / 2), printHeigh, printablearea_width, printablearea_height));
+                        printHeigh += (sizeF.IsEmpty ? 0 : sizeF.Height);
+
+
+                        //左邊
+                        //e1.Graphics.DrawImage(bitmapImg, new PointF(0, printHeigh));
+                        //e1.Graphics.DrawImage(icons, new PointF((bitmapImg.Width + 8 - logo_width) / 2, ((bitmapImg.Height + 8 - logo_height) / 2) + (int)(printHeigh)));
+
+                        //置中
+                        e1.Graphics.DrawImage(bitmapImg, new PointF(((printablearea_width - 8 - bitmapImg.Width) / 2), printHeigh));
+                        e1.Graphics.DrawImage(icons, new PointF((printablearea_width - logo_width) / 2, ((bitmapImg.Height + 8 - logo_height) / 2) + (int)(printHeigh)));
+
+
+                        //var sizeF = e1.Graphics.MeasureString(PrintText, new Font("Noto Sans S Chinese Light", 7));
+
+                        //e1.Graphics.DrawString(PrintText, new Font("Noto Sans S Chinese Light", 7), new SolidBrush(System.Drawing.Color.Black), new RectangleF(0, 0, p.DefaultPageSettings.PrintableArea.Width, p.DefaultPageSettings.PrintableArea.Height));
+                        ////var bitmapImg = _qrCode.GetGraphic(3, System.Drawing.Color.Black, System.Drawing.Color.White, (Bitmap)new Bitmap(Properties.Resources.SC_logo_24X24_2), 20, 1, true);
+                        ////var bitmapImg = _qrCode.GetGraphic(3);
+
+                        //e1.Graphics.DrawImage(bitmapImg, new PointF(0, sizeF.IsEmpty ? 0 : sizeF.Height));
+                        //e1.Graphics.DrawImage(icons, new System.Drawing.Point((bitmapImg.Width + 7 - 24) / 2, (bitmapImg.Height + 7 - 24) / 2));
+
+                        ////e1.Graphics.DrawImage(bitmapImg, new PointF(0, sizeF.IsEmpty ? 0 : sizeF.Height));
                     };
 
 
@@ -3997,5 +4114,6 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             return _rtn;
 
         }
+
     }
 }
