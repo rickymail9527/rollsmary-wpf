@@ -461,7 +461,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         string _smsResultMsg = "";
                         if (!(_rp.sys_source == "TG" && _rp.sys_function == "SETEXPTRANSFER_V2")
                         && !(_rp.sys_source == "SUN" && new string[] { "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT" ,
-                         "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE","SET_AG_BPLAYRATIO","SET_AG_BPLAYRATIO_COMP","SET_AG_SELF_CONDITIONSET","SET_AG_DOWN_CONDITIONSET","SET_AG_HOLD_CHIP_TRAN","SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET", "RESERVATION_IVR"}.Contains(_rp.sys_function))
+                         "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE","SET_AG_BPLAYRATIO","SET_AG_BPLAYRATIO_COMP","SET_AG_SELF_CONDITIONSET","SET_AG_DOWN_CONDITIONSET","SET_AG_HOLD_CHIP_TRAN","SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET"}.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE_V2" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
                         && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
