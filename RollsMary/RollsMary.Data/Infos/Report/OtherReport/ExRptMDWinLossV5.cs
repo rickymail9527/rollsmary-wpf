@@ -8983,8 +8983,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _ws.Cells["AA" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wAge.ToString();
                         FormatFreeStyle(_ws, "U", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Right, false, "", true, 20, 24, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                         FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 31);
+                        CurrRow += 2;
+                        CurrRow += 30;
 
-                        CurrRow += 3;
                         //}
                     } else {
                         CurrRow++;
