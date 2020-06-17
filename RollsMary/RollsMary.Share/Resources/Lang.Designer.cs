@@ -52572,6 +52572,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 入場(簽碼).
+        /// </summary>
+        public static string txtQRCodeServiceType_1 {
+            get {
+                return ResourceManager.GetString("txtQRCodeServiceType_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 入場(存卡).
+        /// </summary>
+        public static string txtQRCodeServiceType_4 {
+            get {
+                return ResourceManager.GetString("txtQRCodeServiceType_4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 可提供數量.
         /// </summary>
         public static string txtQuantityAssigned {

@@ -34089,4 +34089,10 @@
   <data name="txtWarningCashOutOverDailyLimit_500" xml:space="preserve">
     <value>本日提取金額大於500萬,需由本人提取</value>
   </data>
+  <data name="txtQRCodeServiceType_1" xml:space="preserve">
+    <value>入場(簽碼)</value>
+  </data>
+  <data name="txtQRCodeServiceType_4" xml:space="preserve">
+    <value>入場(存卡)</value>
+  </data>
 </root>

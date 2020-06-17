@@ -575,8 +575,8 @@ namespace RollsMary.Core.ViewModel {
                         //return Lang.txtSMSSCMv3BuyChip;
                         _data.TranType = "CHECKIN";
                         _data.ShowType = "A";
-                        _data.RollType = "CASH";
-                        requestType = "NORMAL";
+                        _data.RollType = "CHIPB";
+                        requestType = "START";
                         break;
                     case 5:
                         _data.TranType = "ADDCAPITAL";
