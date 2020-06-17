@@ -40,7 +40,7 @@ BEGIN
 		LEFT JOIN dbo.mCountryDtl province ON ae.wProvinceCode = province.wCountryDtlCode
 		LEFT JOIN dbo.mCountryDtl city ON ae.wCityCode = city.wCountryDtlCode
 		LEFT JOIN dbo.mCountryDtl county	ON ae.wCountyCode = county.wCountryDtlCode
-		WHERE ma.wAuthIdentity = 'BOSS'AND ma.wType = 'AUTH' AND ma.wStatus = 'A'
+		WHERE ma.wAuthIdentity = 'MDBOSS'AND ma.wType = 'AUTH' AND ma.wStatus = 'A'
 End
 
 
