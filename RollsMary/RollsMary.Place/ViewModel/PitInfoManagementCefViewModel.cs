@@ -29,7 +29,6 @@ namespace RollsMary.Place.ViewModel {
             FunctionCd = ViewModelCode.SUNERP_PITINFOMANAGEMENT;
             ModuleTitle = Lang.typeSUNERP_PITINFOMANAGEMENT_CORE;
             TitleName = Lang.typeSUNERP_PITINFOMANAGEMENT_CORE;
-            //this.PropertyChanged += VMPropertyChanged;
             base.Set_ViewModel();
         }
         
@@ -43,21 +42,18 @@ namespace RollsMary.Place.ViewModel {
                 string _foreign = !new string[] { "philippines", "vietnam", "cambodia" }.Contains(LoginInfo.wLocation) ? "" : "_FOREIGN";
                 var sysMode = SysInfo.mSysTable.Where(w => w.wItemCode == (__sunerp_url_item_code + _foreign) && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
-                    // ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;
                 }
-                //if (_winFormsBrowser == null) {
-                //_winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
-                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser("http://localhost:3000/" + __function_url);
+                _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
+                //_winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser("http://localhost:3000/" + __function_url);
                 _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
-                    _winFormsBrowser.MenuHandler = new MenuHandler();
-                    _winFormsBrowser.DownloadHandler = new DownloadHandler();
-                    _winFormsBrowser.FrameLoadEnd += (sender, args) => {
-                        if (args.Frame.IsMain) {
-                            _winFormsBrowser.ExecuteScriptAsync($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
-                        }
-                    };
-                //}
+                _winFormsBrowser.MenuHandler = new MenuHandler();
+                _winFormsBrowser.DownloadHandler = new DownloadHandler();
+                _winFormsBrowser.FrameLoadEnd += (sender, args) => {
+                    if (args.Frame.IsMain) {
+                        _winFormsBrowser.ExecuteScriptAsync($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
+                    }
+                };
 
                 return new WindowsFormsHost() { Child = _winFormsBrowser };
             }
@@ -72,11 +68,6 @@ namespace RollsMary.Place.ViewModel {
         }
 
         public override void Preload() {
-            //string _itemCode = "Pit_CLIENT_URL";
-            //string _foreign = !new string[] { "philippines", "vietnam", "cambodia" }.Contains(LoginInfo.wLocation) ? "" : "_FOREIGN";
-            //var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == ("Pit_CLIENT_URL" + _foreign) && w.wType == "SYS").FirstOrDefault();
-            //WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "pitinfomanagement");
-            //WinFormsBrowser.Load("http://localhost:3000/pitinfomanagement");
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             RegisterMessage();
@@ -94,18 +85,18 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private void RegisterMessage() {
-            Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
+            //Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
 
-            Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
+            //Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
 
             Console.WriteLine(string.Concat("Reg===================================================================================================================", TypeKey));
         }
 
-        private void OnUpdateCountMessage(UpdateCountMessage pMsg) {
-            if (pMsg.Type == SignalRCode.CounterRolling) {
-                ExecuteReactFunction("app2maryBridge.refresh()");
-            }
-        }
+        //private void OnUpdateCountMessage(UpdateCountMessage pMsg) {
+        //    if (pMsg.Type == SignalRCode.CounterRolling) {
+        //        ExecuteReactFunction("app2maryBridge.refresh()");
+        //    }
+        //}
 
 
         public override void Run_SaveCommand() {
