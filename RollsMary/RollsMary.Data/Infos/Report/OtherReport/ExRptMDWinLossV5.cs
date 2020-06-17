@@ -8894,98 +8894,98 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     var _lstUpLvAgentBossInfo = LstUpLvAgentBossInfo.Where(q => q.wUpLvlAgentCodeIn == LstUpLvAgentInfo[i].wAgentCodeIn).ToList();
                     var _upLvAgentBossPhotoList = UpLvAgentBossPhoto.Where(x => x.wUpLvlAgentCodeIn == LstUpLvAgentInfo[i].wAgentCodeIn).ToList();
                     if (_lstUpLvAgentBossInfo?.Count > 0) {
-                        for (int j = 0; j < _lstUpLvAgentBossInfo.Count; j++) {
+                        //for (int j = 0; j < _lstUpLvAgentBossInfo.Count; j++) {
 
-                            if (currentRowHeight + 7875 > pageMaxRowHeight) {
+                        if (currentRowHeight + 7875 > pageMaxRowHeight) {
 
-                                _ws.HorizontalPageBreaks.Add(CurrRow);
-                                currentRowHeight = 1575 + 7875;
+                            _ws.HorizontalPageBreaks.Add(CurrRow);
+                            currentRowHeight = 1575 + 7875;
 
-                            } else {
-                                currentRowHeight += 7875;
-                            }
-
-                            var _imageUpLevelAgentBoss = new BitmapImage();
-
-                            double imageAgentBossSizeRate = 0;
-                            double imageAgentBossResizeWidth = 0;
-                            double imageAgentBossResizeHeight = 0;
-
-
-                            int agentPhotoBossSectionWidth = 480;
-
-
-                            if (_upLvAgentBossPhotoList.Where(x => x.wAgentCodeIn == _lstUpLvAgentBossInfo[j].wAgentCodeIn).Select(x => x.wPhoto).FirstOrDefault() != null) {
-                                _imageUpLevelAgentBoss.BeginInit();
-                                _imageUpLevelAgentBoss.StreamSource = _upLvAgentBossPhotoList.Where(x => x.wAgentCodeIn == _lstUpLvAgentBossInfo[j].wAgentCodeIn).Select(x => x.wPhoto).FirstOrDefault();
-                                _imageUpLevelAgentBoss.EndInit();
-
-                                if (_imageUpLevelAgentBoss.Width > _imageUpLevelAgentBoss.Height)
-                                    imageAgentBossSizeRate = __agentPhotoMaxWidth / _imageUpLevelAgentBoss.Width;
-                                else
-                                    imageAgentBossSizeRate = __agentPhotoMaxHeight / _imageUpLevelAgentBoss.Height;
-
-                                imageAgentBossResizeWidth = _imageUpLevelAgentBoss.Width * imageAgentBossSizeRate;
-                                imageAgentBossResizeHeight = _imageUpLevelAgentBoss.Height * imageAgentBossSizeRate;
-
-
-                            }
-
-                            double ImageBossWidth = 0;
-                            double ImageBossHeight = 0;
-
-
-
-
-                            _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
-
-                            FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
-                            550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
-
-                            CurrRow += 2;
-
-                            if (_upLvAgentBossPhotoList.Where(x => x.wAgentCodeIn == _lstUpLvAgentBossInfo[j].wAgentCodeIn).Select(x => x.wPhoto).FirstOrDefault() != null) {
-                                MemoryStream _imageMemBoss = CropImage(_imageUpLevelAgentBoss, imageAgentBossResizeHeight, imageAgentBossResizeWidth, ref ImageBossHeight, ref ImageBossWidth);
-
-                                _ws.Pictures.Add(_imageMemBoss, ExcelPictureFormat.Jpeg, new AnchorCell(_ws.Columns["AH"], _ws.Rows[CurrRow], (agentPhotoSectionWidth - ImageBossWidth) / 2, 0, LengthUnit.Pixel), ImageBossWidth, ImageBossHeight, LengthUnit.Pixel);
-
-                            }
-
-
-                            string _upLvAgentBossNickName = string.IsNullOrEmpty(_lstUpLvAgentBossInfo[j].wNickName) ? "" : " (" + _lstUpLvAgentBossInfo[j].wNickName + ")";
-
-                            _ws.Cells["B" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[j].wAgentCode_Old + " " + _lstUpLvAgentBossInfo[j].wCName.ToString() + _upLvAgentNickName;
-                            FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Left,
-                            false, "", true, 1, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-
-
-                            CurrRow += 2;
-                            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtRegionTitle + Environment.NewLine + "(" + Lang.txtNationText + "/" + Lang.txtProvince_County_City + ")";
-                            _ws.Cells["J" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[j].wProvince;
-                            FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                            FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 17, true);
-                            _ws.Cells["B" + (CurrRow + 1)].Style.WrapText = true;
-
-
-                            _ws.Cells["U" + (CurrRow + 1)].Value = Lang.wGender;
-                            _ws.Cells["AA" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[j].wSex == 'M' ? Lang.txtSexOptM : Lang.txtSexOptF;
-                            FormatFreeStyle(_ws, "U", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Right, false, "", true, 20, 24, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                            FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 31);
-
-                            CurrRow += 2;
-
-                            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.global_txtBirthDay;
-                            _ws.Cells["J" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[j].wBirthDate == null ? "" : _lstUpLvAgentBossInfo[j].wBirthDate.GetValueOrDefault().ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
-                            FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                            FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 17);
-
-                            _ws.Cells["U" + (CurrRow + 1)].Value = Lang.txtAge;
-                            _ws.Cells["AA" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[j].wAge.ToString();
-                            FormatFreeStyle(_ws, "U", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Right, false, "", true, 20, 24, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                            FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 31);
-
-                            CurrRow += 3;
+                        } else {
+                            currentRowHeight += 7875;
                         }
+
+                        var _imageUpLevelAgentBoss = new BitmapImage();
+
+                        double imageAgentBossSizeRate = 0;
+                        double imageAgentBossResizeWidth = 0;
+                        double imageAgentBossResizeHeight = 0;
+
+
+                        int agentPhotoBossSectionWidth = 480;
+
+
+                        if (_upLvAgentBossPhotoList.Where(x => x.wAgentCodeIn == _lstUpLvAgentBossInfo[0].wAgentCodeIn).Select(x => x.wPhoto).FirstOrDefault() != null) {
+                            _imageUpLevelAgentBoss.BeginInit();
+                            _imageUpLevelAgentBoss.StreamSource = _upLvAgentBossPhotoList.Where(x => x.wAgentCodeIn == _lstUpLvAgentBossInfo[0].wAgentCodeIn).Select(x => x.wPhoto).FirstOrDefault();
+                            _imageUpLevelAgentBoss.EndInit();
+
+                            if (_imageUpLevelAgentBoss.Width > _imageUpLevelAgentBoss.Height)
+                                imageAgentBossSizeRate = __agentPhotoMaxWidth / _imageUpLevelAgentBoss.Width;
+                            else
+                                imageAgentBossSizeRate = __agentPhotoMaxHeight / _imageUpLevelAgentBoss.Height;
+
+                            imageAgentBossResizeWidth = _imageUpLevelAgentBoss.Width * imageAgentBossSizeRate;
+                            imageAgentBossResizeHeight = _imageUpLevelAgentBoss.Height * imageAgentBossSizeRate;
+
+
+                        }
+
+                        double ImageBossWidth = 0;
+                        double ImageBossHeight = 0;
+
+
+
+
+                        _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
+
+                        FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
+                        550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+
+                        CurrRow += 2;
+
+                        if (_upLvAgentBossPhotoList.Where(x => x.wAgentCodeIn == _lstUpLvAgentBossInfo[0].wAgentCodeIn).Select(x => x.wPhoto).FirstOrDefault() != null) {
+                            MemoryStream _imageMemBoss = CropImage(_imageUpLevelAgentBoss, imageAgentBossResizeHeight, imageAgentBossResizeWidth, ref ImageBossHeight, ref ImageBossWidth);
+
+                            _ws.Pictures.Add(_imageMemBoss, ExcelPictureFormat.Jpeg, new AnchorCell(_ws.Columns["AH"], _ws.Rows[CurrRow], (agentPhotoSectionWidth - ImageBossWidth) / 2, 0, LengthUnit.Pixel), ImageBossWidth, ImageBossHeight, LengthUnit.Pixel);
+
+                        }
+
+
+                        string _upLvAgentBossNickName = string.IsNullOrEmpty(_lstUpLvAgentBossInfo[0].wNickName) ? "" : " (" + _lstUpLvAgentBossInfo[0].wNickName + ")";
+
+                        _ws.Cells["B" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wCName.ToString() + _upLvAgentBossNickName;
+                        FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Left,
+                        false, "", true, 1, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+
+
+                        CurrRow += 2;
+                        _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtRegionTitle + Environment.NewLine + "(" + Lang.txtNationText + "/" + Lang.txtProvince_County_City + ")";
+                        _ws.Cells["J" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wProvince;
+                        FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                        FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 17, true);
+                        _ws.Cells["B" + (CurrRow + 1)].Style.WrapText = true;
+
+
+                        _ws.Cells["U" + (CurrRow + 1)].Value = Lang.wGender;
+                        _ws.Cells["AA" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wSex == 'M' ? Lang.txtSexOptM : Lang.txtSexOptF;
+                        FormatFreeStyle(_ws, "U", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Right, false, "", true, 20, 24, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                        FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 31);
+
+                        CurrRow += 2;
+
+                        _ws.Cells["B" + (CurrRow + 1)].Value = Lang.global_txtBirthDay;
+                        _ws.Cells["J" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wBirthDate == null ? "" : _lstUpLvAgentBossInfo[0].wBirthDate.GetValueOrDefault().ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+                        FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                        FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 17);
+
+                        _ws.Cells["U" + (CurrRow + 1)].Value = Lang.txtAge;
+                        _ws.Cells["AA" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wAge.ToString();
+                        FormatFreeStyle(_ws, "U", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Right, false, "", true, 20, 24, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                        FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 31);
+
+                        CurrRow += 3;
+                        //}
                     } else {
                         CurrRow++;
                         _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
