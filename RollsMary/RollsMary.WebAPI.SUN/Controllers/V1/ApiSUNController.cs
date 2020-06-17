@@ -69,6 +69,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
 
+
+
         // 1.1   Get Agent Summary (戶口概況)
         [HttpPost]
         public JsonResult<AgentSummaryLst> GetAgentSummary(string pData) {
@@ -4594,53 +4596,41 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //12.7   GetCreditControlNoticeAndApproverLst_ByRowID
         [HttpPost]
-        public GetCreditControlNoticeAndApproverLst_ByRowIDRp GetCreditControlNoticeAndApproverLst_ByRowID(GetCreditControlNoticeAndApproverLst_ByRowIDRt _rt)
-        {
+        public GetCreditControlNoticeAndApproverLst_ByRowIDRp GetCreditControlNoticeAndApproverLst_ByRowID(GetCreditControlNoticeAndApproverLst_ByRowIDRt _rt) {
             GetCreditControlNoticeAndApproverLst_ByRowIDRp _rtn = new GetCreditControlNoticeAndApproverLst_ByRowIDRp();
             bool _isValid = true;
-            try
-            {
+            try {
 
 
                 //checking parameters
-                if (_rt != null)
-                {
-                    if (_rt.RowID == 0)
-                    {
+                if (_rt != null) {
+                    if (_rt.RowID == 0) {
                         _isValid = false;
                     }
 
 
-                    if (_isValid)
-                    {
+                    if (_isValid) {
 
 
-                        try
-                        {
+                        try {
                             _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditControlNoticeAndApproverLst_ByRowID(_rt.RowID, _rt.UsrRID).ToList();
                             _rtn.wCode = 1;
                             _rtn.wSuccess = true;
                             _rtn.wMessage = "Success";
 
-                        }
-                        catch (Exception _ex)
-                        {
+                        } catch (Exception _ex) {
                             WriteEvtLog("SUN_GetCreditControlNoticeAndApproverLst_ByRowID", _ex);
                             //throw new Exception(_ex.Message);
                             _rtn.wSuccess = false;
                             _rtn.wMessage = "Exception " + _ex.Message;
                         }
 
-                    }
-                    else
-                    {
+                    } else {
                         _rtn.wSuccess = false;
                         _rtn.wMessage = "User not find";
                     }
                 }
-            }
-            catch (Exception ex)
-            {
+            } catch (Exception ex) {
                 WriteEvtLog("SUN_GetCreditControlNoticeAndApproverLst_ByRowID", ex);
                 //throw new Exception(ex.Message);
                 _rtn.wSuccess = false;
@@ -4655,51 +4645,39 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //12.8   GetCreditControlContactPastSolution  歷史方案
 
         [HttpPost]
-        public GetCreditControlContactPastSolutionRp GetCreditControlContactPastSolution(GetCreditControlContactPastSolutionRt _rt)
-        {
+        public GetCreditControlContactPastSolutionRp GetCreditControlContactPastSolution(GetCreditControlContactPastSolutionRt _rt) {
             GetCreditControlContactPastSolutionRp _rtn = new GetCreditControlContactPastSolutionRp();
             bool _isValid = true;
-            try
-            {
+            try {
 
                 //checking parameters
-                if (_rt != null)
-                {
-                    if (_rt.AgentCodeIn == "")
-                    {
+                if (_rt != null) {
+                    if (_rt.AgentCodeIn == "") {
                         _isValid = false;
                     }
 
 
-                    if (_isValid)
-                    {
-                        try
-                        {
-                                                    
+                    if (_isValid) {
+                        try {
+
                             _rtn.result = _dc_api_sun_sunerp.GetCreditControlContactPastSolution(_rt.AgentCodeIn, _rt.IsShowAll).ToList();
                             _rtn.wCode = 1;
                             _rtn.wSuccess = true;
                             _rtn.wMessage = "Success";
 
-                        }
-                        catch (Exception _ex)
-                        {
+                        } catch (Exception _ex) {
                             WriteEvtLog("GetCreditControlContactPastSolution", _ex);
                             //throw new Exception(_ex.Message);
                             _rtn.wSuccess = false;
-                            _rtn.wMessage = "Exception " + _ex.Message ;
+                            _rtn.wMessage = "Exception " + _ex.Message;
                         }
 
-                    }
-                    else
-                    {
+                    } else {
                         _rtn.wSuccess = false;
                         _rtn.wMessage = "Agent not find";
                     }
                 }
-            }
-            catch (Exception ex)
-            {
+            } catch (Exception ex) {
                 WriteEvtLog("GetCreditControlContactPastSolution", ex);
                 //throw new Exception(ex.Message);
                 _rtn.wSuccess = false;
@@ -4713,51 +4691,39 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //12.9   GetCreditControlNoticeDocument_ByRowID  審批版面加幕佬/戶主相
 
         [HttpPost]
-        public GetCreditControlNoticeDocument_ByRowIDRp GetCreditControlNoticeDocument_ByRowID(GetCreditControlNoticeDocument_ByRowIDRt _rt)
-        {
+        public GetCreditControlNoticeDocument_ByRowIDRp GetCreditControlNoticeDocument_ByRowID(GetCreditControlNoticeDocument_ByRowIDRt _rt) {
             GetCreditControlNoticeDocument_ByRowIDRp _rtn = new GetCreditControlNoticeDocument_ByRowIDRp();
             bool _isValid = true;
-            try
-            {
+            try {
 
                 //checking parameters
-                if (_rt != null)
-                {
-                    if (_rt.RowID == 0)
-                    {
+                if (_rt != null) {
+                    if (_rt.RowID == 0) {
                         _isValid = false;
                     }
 
 
-                    if (_isValid)
-                    {
-                        try
-                        {
+                    if (_isValid) {
+                        try {
 
                             _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditControlNoticeDocument_ByRowID(_rt.RowID).ToList();
                             _rtn.wCode = 1;
                             _rtn.wSuccess = true;
                             _rtn.wMessage = "Success";
 
-                        }
-                        catch (Exception _ex)
-                        {
+                        } catch (Exception _ex) {
                             WriteEvtLog("GetCreditControlNoticeDocument_ByRowID", _ex);
                             //throw new Exception(_ex.Message);
                             _rtn.wSuccess = false;
                             _rtn.wMessage = "Exception " + _ex.Message;
                         }
 
-                    }
-                    else
-                    {
+                    } else {
                         _rtn.wSuccess = false;
                         _rtn.wMessage = "RowID not find";
                     }
                 }
-            }
-            catch (Exception ex)
-            {
+            } catch (Exception ex) {
                 WriteEvtLog("GetCreditControlNoticeDocument_ByRowID", ex);
                 //throw new Exception(ex.Message);
                 _rtn.wSuccess = false;
@@ -4825,29 +4791,22 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //14.1   信貸跟進監控  GetCreditFollowSnapshot -- 欠款概況
         [HttpPost]
-        public GetCreditFollowSnapshotRp GetCreditFollowSnapshot(GetCreditFollowSnapshotRt _rt)
-        {
+        public GetCreditFollowSnapshotRp GetCreditFollowSnapshot(GetCreditFollowSnapshotRt _rt) {
             GetCreditFollowSnapshotRp _rtn = new GetCreditFollowSnapshotRp();
             bool _isValid = true;
-            try
-            {
+            try {
                 //checking parameters
-                if (_rt != null)
-                {
+                if (_rt != null) {
 
-                    if (_isValid)
-                    {
+                    if (_isValid) {
 
-                        try
-                        {
-                            _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditFollowSnapshot(_rt.RecDate, _rt.UsrID, _rt.DashBoard).ToList();                           
+                        try {
+                            _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditFollowSnapshot(_rt.RecDate, _rt.UsrID, _rt.DashBoard).ToList();
                             _rtn.wCode = 1;
                             _rtn.wSuccess = true;
                             _rtn.wMessage = "Success";
 
-                        }
-                        catch (Exception _ex)
-                        {
+                        } catch (Exception _ex) {
                             WriteEvtLog("SUN_GetCreditFollowSnapshot", _ex);
                             //throw new Exception(_ex.Message);
                             _rtn.wSuccess = false;
@@ -4855,9 +4814,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         }
                     }
                 }
-            }
-            catch (Exception ex)
-            {
+            } catch (Exception ex) {
                 WriteEvtLog("SUN_GetCreditFollowSnapshot", ex);
                 //throw new Exception(ex.Message);
                 _rtn.wSuccess = false;
@@ -4869,29 +4826,22 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //14.2   信貸跟進監控  SUN_GetCreditFollowSnapshotAgentList -- Agent欠款概況
         [HttpPost]
-        public GetCreditFollowSnapshotAgentListRp GetCreditFollowSnapshotAgentList(GetCreditFollowSnapshotAgentListRt _rt)
-        {
+        public GetCreditFollowSnapshotAgentListRp GetCreditFollowSnapshotAgentList(GetCreditFollowSnapshotAgentListRt _rt) {
             GetCreditFollowSnapshotAgentListRp _rtn = new GetCreditFollowSnapshotAgentListRp();
             bool _isValid = true;
-            try
-            {
+            try {
                 //checking parameters
-                if (_rt != null)
-                {
+                if (_rt != null) {
 
-                    if (_isValid)
-                    {
+                    if (_isValid) {
 
-                        try
-                        {
+                        try {
                             _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditFollowSnapshotAgentList(_rt.RecDate, _rt.UsrID, +_rt.TeamRID).ToList();
                             _rtn.wCode = 1;
                             _rtn.wSuccess = true;
                             _rtn.wMessage = "Success";
 
-                        }
-                        catch (Exception _ex)
-                        {
+                        } catch (Exception _ex) {
                             WriteEvtLog("SUN_GetCreditFollowSnapshotAgentList", _ex);
                             //throw new Exception(_ex.Message);
                             _rtn.wSuccess = false;
@@ -4899,9 +4849,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         }
                     }
                 }
-            }
-            catch (Exception ex)
-            {
+            } catch (Exception ex) {
                 WriteEvtLog("SUN_GetCreditFollowSnapshotAgentList", ex);
                 //throw new Exception(ex.Message);
                 _rtn.wSuccess = false;
@@ -4913,29 +4861,22 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //14.3   信貸跟進監控  SUN_GetCreditControlFollowReportByAgentCodeIn -- 戶口跟進報告
         [HttpPost]
-        public GetCreditControlFollowReportByAgentCodeInRp GetCreditControlFollowReportByAgentCodeIn(GetCreditControlFollowReportByAgentCodeInRt _rt)
-        {
+        public GetCreditControlFollowReportByAgentCodeInRp GetCreditControlFollowReportByAgentCodeIn(GetCreditControlFollowReportByAgentCodeInRt _rt) {
             GetCreditControlFollowReportByAgentCodeInRp _rtn = new GetCreditControlFollowReportByAgentCodeInRp();
             bool _isValid = true;
-            try
-            {
+            try {
                 //checking parameters
-                if (_rt != null)
-                {
+                if (_rt != null) {
 
-                    if (_isValid)
-                    {
+                    if (_isValid) {
 
-                        try
-                        {
+                        try {
                             _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditControlFollowReportByAgentCodeIn(_rt.AgentCodeIn, _rt.RecDate).ToList();
                             _rtn.wCode = 1;
                             _rtn.wSuccess = true;
                             _rtn.wMessage = "Success";
 
-                        }
-                        catch (Exception _ex)
-                        {
+                        } catch (Exception _ex) {
                             WriteEvtLog("SUN_GetCreditControlFollowReportByAgentCodeIn", _ex);
                             //throw new Exception(_ex.Message);
                             _rtn.wSuccess = false;
@@ -4943,9 +4884,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         }
                     }
                 }
-            }
-            catch (Exception ex)
-            {
+            } catch (Exception ex) {
                 WriteEvtLog("SUN_GetCreditControlFollowReportByAgentCodeIn", ex);
                 //throw new Exception(ex.Message);
                 _rtn.wSuccess = false;
@@ -4957,35 +4896,27 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //14.4   信貸跟進監控  SUN_GetCreditControlDashboard -- 信貸系統Dashboard
         [HttpPost]
-        public GetCreditControlDashboardRp GetCreditControlDashboard()
-        {
+        public GetCreditControlDashboardRp GetCreditControlDashboard() {
             GetCreditControlDashboardRp _rtn = new GetCreditControlDashboardRp();
             bool _isValid = true;
-            try
-            {         
-                    if (_isValid)
-                    {
+            try {
+                if (_isValid) {
 
-                        try
-                        {
-                            _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditControlDashboard().ToList();
-                            _rtn.wCode = 1;
-                            _rtn.wSuccess = true;
-                            _rtn.wMessage = "Success";
+                    try {
+                        _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditControlDashboard().ToList();
+                        _rtn.wCode = 1;
+                        _rtn.wSuccess = true;
+                        _rtn.wMessage = "Success";
 
-                        }
-                        catch (Exception _ex)
-                        {
-                            WriteEvtLog("SUN_GetCreditControlDashboard", _ex);
-                            //throw new Exception(_ex.Message);
-                            _rtn.wSuccess = false;
-                            _rtn.wMessage = "Exception " + _ex.Message;
-                        }
+                    } catch (Exception _ex) {
+                        WriteEvtLog("SUN_GetCreditControlDashboard", _ex);
+                        //throw new Exception(_ex.Message);
+                        _rtn.wSuccess = false;
+                        _rtn.wMessage = "Exception " + _ex.Message;
                     }
-                
-            }
-            catch (Exception ex)
-            {
+                }
+
+            } catch (Exception ex) {
                 WriteEvtLog("SUN_GetCreditControlDashboard", ex);
                 //throw new Exception(ex.Message);
                 _rtn.wSuccess = false;
@@ -6331,5 +6262,34 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #endregion
+
+        [HttpPost]
+        public RequestRtn SetSunAppTelSync([FromBody] SUN_SetSunAppTelSyncRt pRt) {
+            RequestRtn _rtn = new RequestRtn();
+            bool _isValid = true;
+            try {
+                if (String.IsNullOrEmpty(pRt.agent_codein)) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    string _pXMLTelStr = Transform.ToXML<SUN_SetSunAppTelSyncModel>(pRt.lst).InnerXml;
+                    XElement pXML = null;
+                    pXML = XElement.Parse(_pXMLTelStr);
+
+                    List<SUN_SetSunAppTelSyncResult> _resultLst = _dc.SUN_SetSunAppTelSync(pRt.agent_codein, pXML, 0, null, ref __errNo, ref __errMsg).ToList();
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "Success.";
+                }
+            } catch (Exception ex) {
+                _rtn.wMsgNo = 999;
+                _rtn.wSuccess = false;
+                _rtn.wMsg = ex.Message;
+            }
+            return _rtn;
+        }
     }
 }
