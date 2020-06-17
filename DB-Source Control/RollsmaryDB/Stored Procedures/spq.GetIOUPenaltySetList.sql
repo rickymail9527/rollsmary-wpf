@@ -30,6 +30,18 @@ BEGIN
 	SET @pAgentCodeIn_Share = ISNULL(@pAgentCodeIn_Share,'');
 	SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
 	SET @pCompLocationGrp = ISNULL(@pCompLocationGrp, '');
+	
+
+	--Exclude OutLine Agent List---------------------------------------------------
+	DECLARE  @sExcludeOutLineAgent TABLE
+	(
+		wAgentCode_Old NVARCHAR(20)
+	)
+
+	INSERT INTO @sExcludeOutLineAgent(wAgentCode_Old)
+	VALUES	(N'NNA959'),(N'NNB961'),(N'NND979'),(N'NNC986'),(N'NNE991'),(N'NNF992'),(N'NNG995')
+
+	------------------------------------------------------------------------------
 
 	--Get OutLine Group List------------------------------------------------------
 	CREATE TABLE #tmpOutLineGroup
@@ -57,7 +69,7 @@ BEGIN
 				(CASE WHEN s.wAgentCodeIn_Share is null or s.wAgentCodeIn_Share='' THEN null ELSE s.wPenaltyRate_Share END) as wPenaltyRate_Share, 
 				s.wAgentCodeIn, s.wCreditDay, s.wPenaltyRate, s.wType, s.wStatus, s.wRemark, s.wUpdBy, s.wUpdDt,
 				a1.wAgentCode as wShareGroup, a1.wAgentCode_Old as wShareGroup_Old, a2.wAgentCode AS wShare, a2.wCName AS wShareCName, a2.wAgentCode AS wShareEName,
-				a3.wAgentCode AS wAgentCode, a3.wCName AS wAgentCName, a3.wAgentCode AS wAgentEName, a3.wAgentCode_Display AS wAgentCode_Display,
+				a3.wAgentCode AS wAgentCode, a3.wCName AS wAgentCName, a3.wAgentCode AS wAgentEName, a3.wAgentCode_Display AS wAgentCode_Display, a3.wAgentCode_Old,
 				u.wCName AS wUserCName, a1.wLineGrp, a1.wViewGrp, s.wCurrCode, s.wRollSource --2017-05-03  R#31024 加上wViewGrp處理
 			FROM
 				cteAllIOUPenaltySet s
@@ -90,7 +102,7 @@ BEGIN
 			AND 
 				(wRollSource = @pRollSource OR @pRollSource = '')
 			AND 
-				(@pIncludeOutLineGrp = 'Y' OR q.wLineGrp NOT IN (Select wLineGrp from #tmpOutLineGroup))
+				(@pIncludeOutLineGrp = 'Y' OR  (q.wLineGrp NOT IN (Select wLineGrp from #tmpOutLineGroup)  OR q.wAgentCode_Old IN (SELECT wAgentCode_Old FROM @sExcludeOutLineAgent)))
 	),
 	cteCnt
 	AS (
