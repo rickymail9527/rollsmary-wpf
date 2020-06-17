@@ -10087,6 +10087,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         }
 
+        public class UpLvAgentBossInfoModel {
+            public string wUpLvlAgentCodeIn { get; set; }
+            public string wAgentCodeIn { get; set; }
+            public MemoryStream wPhoto { get; set; }
+        }
+
         private void Profile_All_bak(string pPrintDate, string pYear, MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws, List<GetRptMDV4WinLossInfoResult> LstMDInfo,
     List<GetRptMDV4LabelResult> LstAgentLabel, List<GetRptMDAgentRelationResult> LstAgentRelation, List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow, List<GetRptMDV4EAgentMDCompInfoResult> LstProfleAcctCompInfo
     , List<GetRptMDV4GamingProductResult> LstGamingProduct, List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo, List<GetRptMDV4EAgentMDOtherInfoResult> LstProfileHistory) {
