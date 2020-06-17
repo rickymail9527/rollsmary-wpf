@@ -141,6 +141,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 #region Get Data From SP
                 var _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
                 var _Task_UpLvAgentInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentInfo(pAgentCodeIn).ToList());
+                var _Task_UpLvAgentBossInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentBossInfo(pAgentCodeIn).ToList());
                 var _Task_MDAcctCompInfo = Task.Run(() => _info.GetRptMDV5EAgentMDCompInfo(pAgentCodeIn).ToList());
 
                 var _Task_GamingProduct = Task.Run(() => _info.GetRptMDV4GamingProduct(pAgentCodeIn, pShowSubLevel).ToList());
@@ -208,7 +209,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check Start DB");
-                Task.WaitAll(_Task_WLInfo, _Task_UpLvAgentInfo, _Task_Credit, _Task_AgentRelation, _Task_Credit, _Task_ALLMDDtl, /*_Task_MDDtl, _Task_MDDtl2,*/ _Task_MDLabel, _Task_ContactCount, _Task_ContactDtl, _Task_MDGift, _Task_SuggestCompAmt, _Task_MDAsset, _Task_MDLastCheckIn,
+                Task.WaitAll(_Task_WLInfo, _Task_UpLvAgentInfo, _Task_UpLvAgentBossInfo, _Task_Credit, _Task_AgentRelation, _Task_Credit, _Task_ALLMDDtl, /*_Task_MDDtl, _Task_MDDtl2,*/ _Task_MDLabel, _Task_ContactCount, _Task_ContactDtl, _Task_MDGift, _Task_SuggestCompAmt, _Task_MDAsset, _Task_MDLastCheckIn,
                     _Task_MDPoint, _Task_MDCreditHistory, _Task_AgentFundFlow1, _Task_AgentFundFlow2, _Task_AgentFundFlow3, _Task_AgentFundFlowTotal, _Task_AchieveChart, _Task_GetFolder, _Task_GetUsr, _Task_GetTeamFollow,
                     _Task_GetAgentPreferenceAndInterestV2_Master, _Task_GetAgentPreferenceAndInterestV2_Details, _Task_GetRptMDComplaintNAdvice,
                     _Task_GetRptMDV4CreditSummary, _Task_GetRptMDV4CreditHistory, _Task_GetRptMDV4CreditDocLst, _Task_GetRptMDV4AgentProgramRecord);
@@ -217,6 +218,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 List<GetRptMDV5WinLossInfoResult> LstMDInfo = _Task_WLInfo.Result;
                 List<GetRptMDV5UpLvAgentInfoResult> LstUpLvAgentInfo = _Task_UpLvAgentInfo.Result;
+                List<GetRptMDV5UpLvAgentBossInfoResult> LstUpLvAgentBossInfo = _Task_UpLvAgentBossInfo.Result;
                 List<GetRptMDV5EAgentMDCompInfoResult> LstProfileAcctCompInfo = _Task_MDAcctCompInfo.Result;
                 List<GetRptMDV4GamingProductResult> LstGamingProduct = _Task_GamingProduct.Result;
                 List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo = _Task_CountInfo.Result;
@@ -288,6 +290,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
                 Dictionary<string, MemoryStream> UpLvAgentPhoto = new Dictionary<string, MemoryStream>();
+                List<UpLvAgentBossInfoModel> UpLvAgentBossInfo = new List<UpLvAgentBossInfoModel>();
 
                 if (LstUpLvAgentInfo.Count > 0) {
                     for (int i = 0; i < LstUpLvAgentInfo.Count; i++) {
@@ -296,7 +299,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 }
 
+                if (LstUpLvAgentBossInfo.Count > 0) {
+                    for (int i = 0; i < LstUpLvAgentBossInfo.Count; i++) {
+                        UpLvAgentBossInfo.Add(new UpLvAgentBossInfoModel { wUpLvlAgentCodeIn = LstUpLvAgentBossInfo[i].wUpLvlAgentCodeIn, wAgentCodeIn = LstUpLvAgentBossInfo[i].wAgentCodeIn, wPhoto = GetPhoto(Convert.ToInt64(LstUpLvAgentBossInfo[i].wAgentCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1) });
+                    }
 
+                }
                 string _PrintDate = DateTime.Now.ToString(ConstantString.STR_DATEMINUTE);
                 if (LstUsr.Count > 0) _PrintDate = LstUsr.Select(x => x.wCName).FirstOrDefault() + Environment.NewLine + _PrintDate;
                 string _showsub = "";
@@ -314,7 +322,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     // GenSection1(_PrintDate, pUpdBy, pYear, wPhoto, wBossPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstGetAgentPreferenceAndInterestV2);
                     // __excel.Worksheets["Profile"].Name = Lang.global_txtAgentInfo;
 
-                    Profile_All(_PrintDate, pYear, wPhoto, wBossPhoto, UpLvAgentPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo, LstGetRptMDV4CreditSummary);
+                    Profile_All(_PrintDate, pYear, wPhoto, wBossPhoto, UpLvAgentPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo, LstGetRptMDV4CreditSummary, LstUpLvAgentBossInfo, UpLvAgentBossInfo);
                     __excel.Worksheets["Profile"].Name = Lang.global_txtAgentInfo;
 
                     /*  Profile_BasicInfo(_PrintDate, pYear, wPhoto, wBossPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow);
@@ -8188,7 +8196,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         private void Profile_All(string pPrintDate, string pYear, MemoryStream wPhoto, MemoryStream wBossPhoto, Dictionary<string, MemoryStream> UpLvAgentPhoto, ExcelWorksheet _ws, List<GetRptMDV5WinLossInfoResult> LstMDInfo,
     List<GetRptMDV4LabelResult> LstAgentLabel, List<GetRptMDAgentRelationResult> LstAgentRelation, List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow, List<GetRptMDV5EAgentMDCompInfoResult> LstProfleAcctCompInfo
-    , List<GetRptMDV4GamingProductResult> LstGamingProduct, List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo, List<GetRptMDV4EAgentMDOtherInfoResult> LstProfileHistory, List<GetRptMDV5UpLvAgentInfoResult> LstUpLvAgentInfo, List<GetRptMDV4CreditSummaryResult> LstCreditSummary) {
+    , List<GetRptMDV4GamingProductResult> LstGamingProduct, List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo, List<GetRptMDV4EAgentMDOtherInfoResult> LstProfileHistory, List<GetRptMDV5UpLvAgentInfoResult> LstUpLvAgentInfo, List<GetRptMDV4CreditSummaryResult> LstCreditSummary,
+     List<GetRptMDV5UpLvAgentBossInfoResult> LstUpLvAgentBossInfo, List<UpLvAgentBossInfoModel> UpLvAgentBossPhoto
+            ) {
             int CurrRow = 0;
             Color _TitleBackColor = Color.FromArgb(249, 249, 249);
             Color _SubTitleColor = Color.FromArgb(204, 204, 204);
@@ -8879,6 +8889,118 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
                     CurrRow += 2;
+
+                    //UpLvlAgentBossInfo
+                    var _lstUpLvAgentBossInfo = LstUpLvAgentBossInfo.Where(q => q.wUpLvlAgentCodeIn == LstUpLvAgentInfo[i].wAgentCodeIn).ToList();
+                    var _upLvAgentBossPhotoList = UpLvAgentBossPhoto.Where(x => x.wUpLvlAgentCodeIn == LstUpLvAgentInfo[i].wAgentCodeIn).ToList();
+                    if (_lstUpLvAgentBossInfo?.Count > 0) {
+                        //for (int j = 0; j < _lstUpLvAgentBossInfo.Count; j++) {
+
+                        if (currentRowHeight + 7875 > pageMaxRowHeight) {
+
+                            _ws.HorizontalPageBreaks.Add(CurrRow);
+                            currentRowHeight = 1575 + 7875;
+
+                        } else {
+                            currentRowHeight += 7875;
+                        }
+
+                        var _imageUpLevelAgentBoss = new BitmapImage();
+
+                        double imageAgentBossSizeRate = 0;
+                        double imageAgentBossResizeWidth = 0;
+                        double imageAgentBossResizeHeight = 0;
+
+
+                        int agentPhotoBossSectionWidth = 480;
+
+
+                        if (_upLvAgentBossPhotoList.Where(x => x.wAgentCodeIn == _lstUpLvAgentBossInfo[0].wAgentCodeIn).Select(x => x.wPhoto).FirstOrDefault() != null) {
+                            _imageUpLevelAgentBoss.BeginInit();
+                            _imageUpLevelAgentBoss.StreamSource = _upLvAgentBossPhotoList.Where(x => x.wAgentCodeIn == _lstUpLvAgentBossInfo[0].wAgentCodeIn).Select(x => x.wPhoto).FirstOrDefault();
+                            _imageUpLevelAgentBoss.EndInit();
+
+                            if (_imageUpLevelAgentBoss.Width > _imageUpLevelAgentBoss.Height)
+                                imageAgentBossSizeRate = __agentPhotoMaxWidth / _imageUpLevelAgentBoss.Width;
+                            else
+                                imageAgentBossSizeRate = __agentPhotoMaxHeight / _imageUpLevelAgentBoss.Height;
+
+                            imageAgentBossResizeWidth = _imageUpLevelAgentBoss.Width * imageAgentBossSizeRate;
+                            imageAgentBossResizeHeight = _imageUpLevelAgentBoss.Height * imageAgentBossSizeRate;
+
+
+                        }
+
+                        double ImageBossWidth = 0;
+                        double ImageBossHeight = 0;
+
+
+
+
+                        _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
+
+                        FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
+                        550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+
+                        CurrRow += 2;
+
+                        if (_upLvAgentBossPhotoList.Where(x => x.wAgentCodeIn == _lstUpLvAgentBossInfo[0].wAgentCodeIn).Select(x => x.wPhoto).FirstOrDefault() != null) {
+                            MemoryStream _imageMemBoss = CropImage(_imageUpLevelAgentBoss, imageAgentBossResizeHeight, imageAgentBossResizeWidth, ref ImageBossHeight, ref ImageBossWidth);
+
+                            _ws.Pictures.Add(_imageMemBoss, ExcelPictureFormat.Jpeg, new AnchorCell(_ws.Columns["AH"], _ws.Rows[CurrRow], (agentPhotoSectionWidth - ImageBossWidth) / 2, 0, LengthUnit.Pixel), ImageBossWidth, ImageBossHeight, LengthUnit.Pixel);
+
+                        }
+
+
+                        string _upLvAgentBossNickName = string.IsNullOrEmpty(_lstUpLvAgentBossInfo[0].wNickName) ? "" : " (" + _lstUpLvAgentBossInfo[0].wNickName + ")";
+
+                        _ws.Cells["B" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wCName.ToString() + _upLvAgentBossNickName;
+                        FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Left,
+                        false, "", true, 1, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+
+
+                        CurrRow += 2;
+                        _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtRegionTitle + Environment.NewLine + "(" + Lang.txtNationText + "/" + Lang.txtProvince_County_City + ")";
+                        _ws.Cells["J" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wProvince;
+                        FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                        FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 17, true);
+                        _ws.Cells["B" + (CurrRow + 1)].Style.WrapText = true;
+
+
+                        _ws.Cells["U" + (CurrRow + 1)].Value = Lang.wGender;
+                        _ws.Cells["AA" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wSex == 'M' ? Lang.txtSexOptM : Lang.txtSexOptF;
+                        FormatFreeStyle(_ws, "U", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Right, false, "", true, 20, 24, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                        FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 31);
+
+                        CurrRow += 2;
+
+                        _ws.Cells["B" + (CurrRow + 1)].Value = Lang.global_txtBirthDay;
+                        _ws.Cells["J" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wBirthDate == null ? "" : _lstUpLvAgentBossInfo[0].wBirthDate.GetValueOrDefault().ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+                        FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                        FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 17);
+
+                        _ws.Cells["U" + (CurrRow + 1)].Value = Lang.txtAge;
+                        _ws.Cells["AA" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wAge.ToString();
+                        FormatFreeStyle(_ws, "U", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Right, false, "", true, 20, 24, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                        FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 31);
+
+                        CurrRow += 3;
+                        //}
+                    } else {
+                        CurrRow++;
+                        _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
+
+                        FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
+                        550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+
+                        CurrRow += 1;
+                        _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtNoRelativeData;
+                        FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
+                        FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 51, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
+
+                        CurrRow++;
+                    }
+                    //End of UpLvlAgentBossInfo
                 }
 
             } else {
@@ -8928,7 +9050,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             } else {
                 currentRowHeight += 8330;
             }
-
 
             // 博彩產品
             #region 博彩產品
@@ -13374,6 +13495,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             public string wType { get; set; }
             public string wDescription { get; set; }
             public bool wTick { get; set; }
+        }
+
+        public class UpLvAgentBossInfoModel {
+
+            public string wUpLvlAgentCodeIn { get; set; }
+            public string wAgentCodeIn { get; set; }
+            public MemoryStream wPhoto { get; set; }
+
         }
 
         private void CheckInInfo(string pPrintDate, string pYear, ExcelWorksheet _ws, List<GetRptMDV4CheckInInfoResult> LstCheckInInfo, List<GetRptMDV4LastTranLstResult> LstLastTran, List<GetRptMDV5WinLossInfoResult> LstWinLossInfo) {
