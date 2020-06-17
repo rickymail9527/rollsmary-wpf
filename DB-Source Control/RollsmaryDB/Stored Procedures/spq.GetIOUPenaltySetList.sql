@@ -32,16 +32,6 @@ BEGIN
 	SET @pCompLocationGrp = ISNULL(@pCompLocationGrp, '');
 	
 
-	--Exclude OutLine Agent List---------------------------------------------------
-	DECLARE  @sExcludeOutLineAgent TABLE
-	(
-		wAgentCode_Old NVARCHAR(20)
-	)
-
-	INSERT INTO @sExcludeOutLineAgent(wAgentCode_Old)
-	VALUES	(N'NNA959'),(N'NNB961'),(N'NND979'),(N'NNC986'),(N'NNE991'),(N'NNF992'),(N'NNG995')
-
-	------------------------------------------------------------------------------
 
 	--Get OutLine Group List------------------------------------------------------
 	CREATE TABLE #tmpOutLineGroup
@@ -102,7 +92,7 @@ BEGIN
 			AND 
 				(wRollSource = @pRollSource OR @pRollSource = '')
 			AND 
-				(@pIncludeOutLineGrp = 'Y' OR  (q.wLineGrp NOT IN (Select wLineGrp from #tmpOutLineGroup)  OR q.wAgentCode_Old IN (SELECT wAgentCode_Old FROM @sExcludeOutLineAgent)))
+				(@pIncludeOutLineGrp = 'Y' OR  (q.wLineGrp NOT IN (Select wLineGrp from #tmpOutLineGroup)  OR q.wShareGroup IN ('NNA','NNB','NNC','NND','NNE','NNF','NNG')))
 	),
 	cteCnt
 	AS (
