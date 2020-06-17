@@ -2889,13 +2889,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetRptStoreTypeTranLstResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptExpenseBF")]
-		public ISingleResult<GetRptExpenseBFResult> GetRptExpenseBF([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pMonth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSettle, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowCurrent, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeInactiveAccount)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocation, pLocationGrp, pCompNo, pAgentCodeIn, pYear, pMonth, pShowSettle, pShowCurrent, pLineGrp, pIncludeInactiveAccount);
-			return ((ISingleResult<GetRptExpenseBFResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAgentStatus")]
 		public ISingleResult<GetRptAgentStatusResult> GetRptAgentStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeInactiveAccount)
 		{
@@ -3794,6 +3787,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetRptMDV4AgentFreezeAmtResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptExpenseBF")]
+		public ISingleResult<GetRptExpenseBFResult> GetRptExpenseBF([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pMonth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSettle, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowCurrent, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeInactiveAccount)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocation, pLocationGrp, pCompNo, pAgentCodeIn, pYear, pMonth, pShowSettle, pShowCurrent, pLineGrp, pIncludeInactiveAccount);
+			return ((ISingleResult<GetRptExpenseBFResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -41838,7 +41838,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -42160,7 +42160,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -82710,7 +82710,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -87976,7 +87976,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDDoc", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDDoc", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDDoc
 		{
 			get
@@ -87992,7 +87992,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPPDoc", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPPDoc", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPPDoc
 		{
 			get
@@ -88812,7 +88812,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc1", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc1", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wDoc1
 		{
 			get
@@ -88828,7 +88828,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc2", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc2", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wDoc2
 		{
 			get
@@ -96828,7 +96828,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -97182,7 +97182,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -157925,212 +157925,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
-	public partial class GetRptExpenseBFResult
-	{
-		
-		private string _wAgentCode;
-		
-		private string _wAgentName;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wCompName;
-		
-		private string _wCageCName;
-		
-		private System.Nullable<decimal> _wInAmt;
-		
-		private System.Nullable<decimal> _wTotSetAmt;
-		
-		private System.Nullable<decimal> _wBalAmt;
-		
-		private string _wYearMth;
-		
-		private string _wRemark;
-		
-		private string _wCurrCode;
-		
-		public GetRptExpenseBFResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
-		public string wAgentCode
-		{
-			get
-			{
-				return this._wAgentCode;
-			}
-			set
-			{
-				if ((this._wAgentCode != value))
-				{
-					this._wAgentCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentName", DbType="NVarChar(30)")]
-		public string wAgentName
-		{
-			get
-			{
-				return this._wAgentName;
-			}
-			set
-			{
-				if ((this._wAgentName != value))
-				{
-					this._wAgentName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompName", DbType="NVarChar(30)")]
-		public string wCompName
-		{
-			get
-			{
-				return this._wCompName;
-			}
-			set
-			{
-				if ((this._wCompName != value))
-				{
-					this._wCompName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCName", DbType="NVarChar(30)")]
-		public string wCageCName
-		{
-			get
-			{
-				return this._wCageCName;
-			}
-			set
-			{
-				if ((this._wCageCName != value))
-				{
-					this._wCageCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInAmt", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wInAmt
-		{
-			get
-			{
-				return this._wInAmt;
-			}
-			set
-			{
-				if ((this._wInAmt != value))
-				{
-					this._wInAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotSetAmt", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wTotSetAmt
-		{
-			get
-			{
-				return this._wTotSetAmt;
-			}
-			set
-			{
-				if ((this._wTotSetAmt != value))
-				{
-					this._wTotSetAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBalAmt", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wBalAmt
-		{
-			get
-			{
-				return this._wBalAmt;
-			}
-			set
-			{
-				if ((this._wBalAmt != value))
-				{
-					this._wBalAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6)")]
-		public string wYearMth
-		{
-			get
-			{
-				return this._wYearMth;
-			}
-			set
-			{
-				if ((this._wYearMth != value))
-				{
-					this._wYearMth = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(150)")]
-		public string wRemark
-		{
-			get
-			{
-				return this._wRemark;
-			}
-			set
-			{
-				if ((this._wRemark != value))
-				{
-					this._wRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
-		public string wCurrCode
-		{
-			get
-			{
-				return this._wCurrCode;
-			}
-			set
-			{
-				if ((this._wCurrCode != value))
-				{
-					this._wCurrCode = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetRptAgentStatusResult
 	{
 		
@@ -197626,7 +197420,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -207524,6 +207318,230 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wDayPassedDownlvl != value))
 				{
 					this._wDayPassedDownlvl = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptExpenseBFResult
+	{
+		
+		private string _wAgentCode;
+		
+		private string _wAgentName;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wCompName;
+		
+		private string _wCageCName;
+		
+		private System.Nullable<decimal> _wInAmt;
+		
+		private System.Nullable<decimal> _wTotSetAmt;
+		
+		private System.Nullable<decimal> _wBalAmt;
+		
+		private string _wYearMth;
+		
+		private string _wRemark;
+		
+		private string _wCurrCode;
+		
+		private string _wExpGroup;
+		
+		public GetRptExpenseBFResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentName", DbType="NVarChar(30)")]
+		public string wAgentName
+		{
+			get
+			{
+				return this._wAgentName;
+			}
+			set
+			{
+				if ((this._wAgentName != value))
+				{
+					this._wAgentName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompName", DbType="NVarChar(30)")]
+		public string wCompName
+		{
+			get
+			{
+				return this._wCompName;
+			}
+			set
+			{
+				if ((this._wCompName != value))
+				{
+					this._wCompName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCName", DbType="NVarChar(30)")]
+		public string wCageCName
+		{
+			get
+			{
+				return this._wCageCName;
+			}
+			set
+			{
+				if ((this._wCageCName != value))
+				{
+					this._wCageCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wInAmt
+		{
+			get
+			{
+				return this._wInAmt;
+			}
+			set
+			{
+				if ((this._wInAmt != value))
+				{
+					this._wInAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotSetAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotSetAmt
+		{
+			get
+			{
+				return this._wTotSetAmt;
+			}
+			set
+			{
+				if ((this._wTotSetAmt != value))
+				{
+					this._wTotSetAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBalAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wBalAmt
+		{
+			get
+			{
+				return this._wBalAmt;
+			}
+			set
+			{
+				if ((this._wBalAmt != value))
+				{
+					this._wBalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6)")]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(150)")]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpGroup", DbType="VarChar(10)")]
+		public string wExpGroup
+		{
+			get
+			{
+				return this._wExpGroup;
+			}
+			set
+			{
+				if ((this._wExpGroup != value))
+				{
+					this._wExpGroup = value;
 				}
 			}
 		}

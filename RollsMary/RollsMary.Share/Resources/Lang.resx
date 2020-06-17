@@ -34092,4 +34092,7 @@
   <data name="txtLastUseAt" xml:space="preserve">
     <value>最後兌換時間:</value>
   </data>
+  <data name="txtBFCardAmt" xml:space="preserve">
+    <value>前卡欠費</value>
+  </data>
 </root>
