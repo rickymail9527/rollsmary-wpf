@@ -33626,16 +33626,19 @@
   <data name="msg_IncorrectLengthofTelNo" xml:space="preserve">
     <value>電話長度錯誤，請重新輸入</value>
   </data>
+  <data name="POKER_msgMissingData" xml:space="preserve">
+    <value>資料不齊全，請重新輸入</value>
+  </data>
   <data name="typeSUNERP_PREFERENCESETTING_CORE" xml:space="preserve">
     <value>喜好設定</value>
   </data>
   <data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
-	<data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
+  <data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
     <value>相關戶口</value>
   </data>
-	<data name="typeSUNERP_PREFERENCESCENE_CORE" xml:space="preserve">
+  <data name="typeSUNERP_PREFERENCESCENE_CORE" xml:space="preserve">
     <value>喜好場景</value>
   </data>
   <data name="typeSUNERP_PREFERENCESCENEDTL_CORE" xml:space="preserve">
@@ -34094,5 +34097,8 @@
   </data>
   <data name="txtQRCodeServiceType_4" xml:space="preserve">
     <value>入場(存卡)</value>
+  </data>
+  <data name="wUpLineAgentBossInfo" xml:space="preserve">
+    <value>上線幕後老闆資料</value>
   </data>
 </root>

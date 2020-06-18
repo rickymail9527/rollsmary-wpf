@@ -15730,6 +15730,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 資料不齊全，請重新輸入.
+        /// </summary>
+        public static string POKER_msgMissingData {
+            get {
+                return ResourceManager.GetString("POKER_msgMissingData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 新密碼不一致.
         /// </summary>
         public static string POKER_msgNewPasswordNotSame {
@@ -100932,6 +100941,15 @@ namespace RollsMary.Share.Resources {
         public static string wUpLineAgent {
             get {
                 return ResourceManager.GetString("wUpLineAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 上線幕後老闆資料.
+        /// </summary>
+        public static string wUpLineAgentBossInfo {
+            get {
+                return ResourceManager.GetString("wUpLineAgentBossInfo", resourceCulture);
             }
         }
         
