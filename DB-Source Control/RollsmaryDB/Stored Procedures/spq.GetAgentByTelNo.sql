@@ -3,10 +3,53 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetAgentByTelNo] ( @pTel AS VARCHAR(20),
-                                          @pDialCode AS VARCHAR(5) )
+                                          @pDialCode AS VARCHAR(5) 
+
+    --EXEC [spq].[GetAgentByTelNo] '24111112','86'
+	 
+	--2020-06-15 OP#38759 Rollsmary Caller Display 顯示次序&黑卡客人要用紅色標示									  
+)
 AS
 BEGIN
-    SET NOCOUNT ON;		
+    SET NOCOUNT ON;
+	/*		
+	DECLARE @RESULT TABLE(
+		wAgentCodeIn VARCHAR(14) NOT NULL, 
+		wCName NVARCHAR(50), 
+		wAgentCode NVARCHAR(20) NOT NULL, 
+		wAgentCode_Src NVARCHAR(20), 
+		wAgentCode_Old NVARCHAR(20),
+		wAgentCode_Display NVARCHAR(30),
+		wUpLvlAgentCodeIn VARCHAR(14),
+		wType VARCHAR(50),
+		wSeq INT NOT NULL,
+		wIVRPwd VARCHAR(64),
+		wAuthIdentity VARCHAR(10),
+		wAccountType VARCHAR(10)
+	)
+	Select * from @RESULT
+	--*/
+
+	CREATE TABLE  #SeqTableList(
+	wAccountType  VARCHAR(10),
+	wSeq INT 
+	)
+
+	INSERT INTO #SeqTableList(wAccountType,wSeq)
+	VALUES
+	('S02',0) ,
+	('G06',1) ,
+	('A04',2) ,
+	('S01',3) ,
+	('G05',4) ,
+	('A03',5) ,
+	('G04',6) ,
+	('G03',7) ,
+	('G02',8) ,
+	('A02',9) ,
+	('G01',10) ,
+	('A01',11)  ,
+	('N01',12)
 
 	DECLARE @sValue NVARCHAR(300)
 
@@ -48,6 +91,8 @@ BEGIN
 						a.wType,
 						0 AS wSeq, 
 						a.wIVRPwd, 
+						a.wAccountType,
+						IIF(ISNULL(st.wSeq,'')='',13,st.wSeq) AS Seq,
 						(CASE WHEN ISNULL(a.wAuthIdentity, '') = '' THEN 
 								CASE WHEN a.wType = 'AGENT' THEN 'OWNER' ELSE a.wType END
                             ELSE a.wAuthIdentity
@@ -59,6 +104,7 @@ BEGIN
             INTO #sUsrSMSTelList
             FROM cteAllUsrSMSTel ust WITH ( NOLOCK )
                 INNER JOIN dbo.mAgent a ON ust.wAgentCodeIn = a.wAgentCodeIn
+				LEFT JOIN  #SeqTableList st ON st.wAccountType =a.wAccountType
             WHERE a.wStatus = 'A'
                 AND ( a.wType = 'AGENT'
                       OR ( a.wType = 'AUTH'
@@ -79,6 +125,8 @@ BEGIN
 							a.wType,
 							1 AS wSeq, 
 							a.wIVRPwd, 
+							a.wAccountType,
+							IIF(ISNULL(st.wSeq,'')='',13,st.wSeq) AS Seq,
 							(CASE WHEN ISNULL(a.wAuthIdentity, '') = '' THEN 
 									CASE WHEN a.wType = 'AGENT' THEN 'OWNER' ELSE a.wType END
 								ELSE a.wAuthIdentity
@@ -88,6 +136,7 @@ BEGIN
 							a.wSort3
                 FROM #sUsrSMSTelList ust
                     INNER JOIN mAgent a ON ust.wUpLvlAgentCodeIn = a.wAgentCodeIn
+					LEFT JOIN  #SeqTableList st ON st.wAccountType =a.wAccountType
                 WHERE ust.wType = 'AUTH'
                     AND a.wStatus = 'A'
                     AND a.wAgentCodeIn NOT IN ( SELECT wAgentCodeIn
@@ -105,13 +154,17 @@ BEGIN
 			wType,
 			wSeq,
 			wIVRPwd,
-			wAuthIdentity
+			wAuthIdentity,
+			wAccountType
         FROM #sUsrSMSTelList
-        ORDER BY wSeq, wRealSeq;
+        ORDER BY Seq,wSeq, wRealSeq;
 
 spExit:
 	IF OBJECT_ID('tempdb..#sUsrSMSTelList') IS NOT NULL
 		DROP TABLE #sUsrSMSTelList
+	IF OBJECT_ID('tempdb..#SeqTableList') IS NOT NULL
+		DROP TABLE #SeqTableList
+		
 END
  
 GO

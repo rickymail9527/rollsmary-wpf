@@ -2353,7 +2353,7 @@ namespace RollsMary.Core.ViewModel {
                 } else {
                     string _agentListStr = "";
 
-                    _rp.wLst.ToList().ForEach(e => _agentListStr += "\r\n" + e.wAgentCode_Display + "(" + e.wCName + ")");
+                    //_rp.wLst.ToList().ForEach(e => _agentListStr += "\r\n" + e.wAgentCode_Display + "(" + e.wCName + ")");
                     CiscoBarVM.TelExtAgentList = _rp.wLst.ToList();
                     CiscoBarVM.TelExtDisplayStr = "(" + _rp.wLst.Count().ToString() + ")";
                     if (_isSIPNumber) {
