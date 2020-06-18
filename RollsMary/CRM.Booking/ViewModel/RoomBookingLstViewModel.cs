@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -321,8 +320,8 @@ namespace CRM.Booking.ViewModel {
                         () => _roomLst = LoadRoom(),
                         () => _hintsLst = LoadHints(),
                         () => _getKeyLst = LoadGetKey(),
-                        () => _keyMethodLst = LookupLst.Get("GET_KEY_METHOD", true),
-                        () => _bookingStatusLst = LookupLst.Get("ROOM_BOOKING_STATUS", false));
+                        () => _keyMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("GET_KEY_METHOD", true),
+                        () => _bookingStatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("ROOM_BOOKING_STATUS", false));
                 });
 
                 this.ServiceCounterLst = _serviceCounterLst;
@@ -341,36 +340,34 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadServiceCounter() {
-            var _serviceCounterLst = new ObservableCollection<Option>();
-            _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
-            return _serviceCounterLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadDepartment() {
-            var _departmentLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key.ToString() }));
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key.ToString() }));
 
-            return _departmentLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadHints() {
-            var _hintLst = new ObservableCollection<Option>();
-            _hintLst.AddRange(CRMRoomHintsLst.Options);
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(CRMRoomHintsLst.Options);
 
-            return _hintLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadGetKey() {
-            var _getKeyLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } }; // key要轉為char，不能用string.Empty
-            _getKeyLst.AddRange(CRMYesNoOptionLst.Options);
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } }; // key要轉為char，不能用string.Empty
+            _lst.AddRange(CRMYesNoOptionLst.Options);
 
-            return _getKeyLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadHotel() {
-            var _hotelLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-
             var _rt = new GetHotelLstRt {
                 pOnlyBaseHotel = 'Y',
                 pBookingRid = 0,
@@ -378,14 +375,14 @@ namespace CRM.Booking.ViewModel {
             };
 
             var _rp = __repository.GetHotelLst(_rt);
-            _hotelLst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
-            return _hotelLst;
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _lst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadRoom() {
-            var _roomLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-
             var _rt = new GetHotelRoomRt() {
                 pStatus = 'A',
                 pLangCd = LoginInfo.wUsrSysLang,
@@ -393,9 +390,11 @@ namespace CRM.Booking.ViewModel {
             };
 
             var _rp = __repository.GetHotelRoom(_rt);
-            _roomLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() }));
 
-            return _roomLst;
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString() }));
+
+            return _lst;
         }
 
         private async Task LoadData() {
@@ -416,7 +415,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetBookingRoomLstRp LoadData(int pageNum, int pageSize) {
+        private GetBookingRoomLstRp LoadData(int pPageNum, int pPageSize) {
             var _rt = new GetBookingRoomLstRt() {
                 pOrderNo = __orderNoKey,
                 pFromDt = __fromDtKey,
@@ -453,14 +452,15 @@ namespace CRM.Booking.ViewModel {
                 pFromDate = __fromDtKey?.ToString(ConstantString.STR_DATETIME),
                 pToDate = __toDtKey?.ToString(ConstantString.STR_DATETIME),
                 pCheckOutDate = __checkOutDtKey?.ToString(ConstantString.STR_DATETIME),
-                bPageNum = pageNum,
-                bPageSize = pageSize,
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _converter = new RollsMary.Share.Helper.Converters.CRMRoomHintsConverter();
             var _rp = __repository.GetBookingRoomLst(_rt);
+
+            var _converter = new RollsMary.Share.Helper.Converters.CRMRoomHintsConverter();
             _rp?.wLst?.Foreach(item => {
                 item.wHotelRoomCodeAndName = item.wHotelRoomCode + item.wHotelRoomName;
                 item.wHints = string.Join(",",
@@ -480,34 +480,34 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetBookingRoomLstResult[] LoadDataCallback(GetBookingRoomLstRp _rp) {
-            GetBookingRoomLstResult[] list = null;
+            var _lst = default(GetBookingRoomLstResult[]);
 
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
-                    list = _rp.wLst;
+                    _lst = _rp.wLst;
 
                     string _sort = UcPagerVM.SortParam.IsNull(string.Empty);
                     if (!string.IsNullOrEmpty(_sort)) {
                         if (_sort.IndexOf("|wwDayOfStay_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wDayOfStay).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wDayOfStay).ToArray();
                         } else if (_sort.IndexOf("|wDayOfStay|") == 0) {
-                            list = list.OrderBy(s => s.wDayOfStay).ToArray();
+                            _lst = _lst.OrderBy(s => s.wDayOfStay).ToArray();
                         } else if (_sort.IndexOf("|wStartDate_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wStartDate).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wStartDate).ToArray();
                         } else if (_sort.IndexOf("|wStartDate|") == 0) {
-                            list = list.OrderBy(s => s.wStartDate).ToArray();
+                            _lst = _lst.OrderBy(s => s.wStartDate).ToArray();
                         } else if (_sort.IndexOf("|wStatus_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wStatus).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wStatus).ToArray();
                         } else if (_sort.IndexOf("|wStatus|") == 0) {
-                            list = list.OrderBy(s => s.wStatus).ToArray();
+                            _lst = _lst.OrderBy(s => s.wStatus).ToArray();
                         } else if (_sort.IndexOf("|wBedType_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wBedType).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wBedType).ToArray();
                         } else if (_sort.IndexOf("|wBedType|") == 0) {
-                            list = list.OrderBy(s => s.wBedType).ToArray();
+                            _lst = _lst.OrderBy(s => s.wBedType).ToArray();
                         } else if (_sort.IndexOf("|wCrtDt_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wCrtDt).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wCrtDt).ToArray();
                         } else if (_sort.IndexOf("|wCrtDt|") == 0) {
-                            list = list.OrderBy(s => s.wCrtDt).ToArray();
+                            _lst = _lst.OrderBy(s => s.wCrtDt).ToArray();
                         }
                     }
                 } else {
@@ -517,7 +517,7 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Error, _rp.msg);
             }
 
-            return list;
+            return _lst;
         }
         #endregion
 

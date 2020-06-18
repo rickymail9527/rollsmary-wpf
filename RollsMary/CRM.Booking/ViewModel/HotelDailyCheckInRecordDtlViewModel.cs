@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
@@ -160,7 +159,7 @@ namespace CRM.Booking.ViewModel {
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                var _rp = await Task.Factory.StartNew(() => __repository.SetHotelDailyCheckInRecord(_rt, ParamIn.bActionType));
+                var _rp = await Task.Run(() => __repository.SetHotelDailyCheckInRecord(_rt, ParamIn.bActionType));
                 ParamOut = ParamIn;
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
@@ -206,9 +205,9 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _statusLst = null;
                 List<Option> _serviceCountList = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _statusLst = LookupLst.Get("COMMON_STATUS", false),
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("COMMON_STATUS", false),
                         () => _serviceCountList = this.LoadServerCounter());
                 });
 

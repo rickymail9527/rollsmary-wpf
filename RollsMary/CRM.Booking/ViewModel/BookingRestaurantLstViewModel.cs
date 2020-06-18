@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -232,7 +231,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 this.IsBusy = true;
 
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+                var _rp = await Task.Run(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetBookingRestaurantLstResult>(pListView as ListView, list);
@@ -274,12 +273,12 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _serviceCounterLst = null;
                 ObservableCollection<Option> _bookingStatusLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _departmentLst = this.LoadDepartment(),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
-                        () => _bookingStatusLst = LookupLst.Get("RESTAURANT_BOOKING_STATUS", false));
+                        () => _bookingStatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("RESTAURANT_BOOKING_STATUS", false));
                 });
 
                 DepartmentLst = _departmentLst;
@@ -293,24 +292,24 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadDepartment() {
-            var _departmentLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
 
-            return _departmentLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadServiceCounter() {
-            var _serviceCounterLst = new ObservableCollection<Option>();
-            _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
-            return _serviceCounterLst;
+            return _lst;
         }
         #endregion
 
         #region LOADBOOKING
         private async Task LoadData() {
             try {
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
+                var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
                     BookingRestaurantLst = new ObservableCollection<GetBookingRestaurantLstResult>(list);
@@ -409,7 +408,7 @@ namespace CRM.Booking.ViewModel {
                         _rt.pBookingResult = this.SetBookingResult(result, _wUpdBy);
                         _rt.pBookingRestaurantResult = this.SetBookingRestaurantResult(result, _wUpdBy);
 
-                        var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingRestaurant(_rt, result.wBookingRid, ActionType.DELETE));
+                        var _rp = await Task.Run(() => __repository.ActionBookingRestaurant(_rt, result.wBookingRid, ActionType.DELETE));
                         if (_rp.msg != "OK") {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Restaurant Booking", ParamIn.bActionType.ToString(), _rp.msg));
                         } else {

@@ -1,6 +1,5 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -384,8 +383,8 @@ namespace CRM.Booking.ViewModel {
                         () => _statusLst = this.LoadStatusLst(),
                         () => _routeLst = this.LoadRouteLst(),
                         () => _routeTicketTypeLst = this.LoadRouteTicketTypeLst(),
-                        () => _ferryClassLst = LookupLst.Get("FERRY_CLASS"),
-                        () => _currencyLst = LookupLst.Get("CURRENCY", false));
+                        () => _ferryClassLst = CRM.Share.Global.OptionLst.LookupLst.Get("FERRY_CLASS"),
+                        () => _currencyLst = CRM.Share.Global.OptionLst.LookupLst.Get("CURRENCY", false));
                 });
 
                 this.StatusLst = _statusLst;
@@ -406,17 +405,13 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadRouteTicketTypeLst() {
-            var _lst = LookupLst.Get("FERRY_TICKET_TYPE").Where(item => item.Key != "CO" && item.Key != "CT");
+            var _lst = CRM.Share.Global.OptionLst.LookupLst.Get("FERRY_TICKET_TYPE").Where(item => item.Key != "CO" && item.Key != "CT");
 
             return new ObservableCollection<Option>(_lst);
         }
 
         private ObservableCollection<Option> LoadRouteLst() {
-            var _rt = new GetRouteLstRt {
-                pLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-            var _rp = __repository.GetRouteLst(_rt);
+            var _rp = CRM.Share.Global.OptionLst.RouteLst.Get();
 
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
             _lst.AddRange(_rp.wLst?.Where(item => item.wVehicle == VehicleType).Select(item => {

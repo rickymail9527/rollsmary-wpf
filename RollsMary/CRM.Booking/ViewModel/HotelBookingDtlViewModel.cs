@@ -2,7 +2,6 @@
 using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Share.Global;
@@ -610,9 +609,9 @@ namespace CRM.Booking.ViewModel {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetHotelTravelAgencyLst(),
-                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE_HOTEL"),
-                        () => _regionLst = LookupLst.Get("REGION"),
-                        () => _bedTypeLst = LookupLst.Get("BED_TYPE"));
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE_HOTEL"),
+                        () => _regionLst = CRM.Share.Global.OptionLst.LookupLst.Get("REGION"),
+                        () => _bedTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get("BED_TYPE"));
 
                 });
 

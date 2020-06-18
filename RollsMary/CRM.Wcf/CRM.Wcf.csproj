@@ -233,7 +233,6 @@
     <Compile Include="ResponseModels\Booking\GetAdditionalExpenseByBookingRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRoomNoRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRoomPricingDetailsByRoomIdAllotmentIdRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetRouteLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetServiceCounterRp.cs" />
     <Compile Include="ResponseModels\Booking\GetServiceCoutnerListByHotelRp.cs" />
     <Compile Include="ResponseModels\Booking\GetShowLstRp.cs" />
@@ -244,7 +243,6 @@
     <Compile Include="ResponseModels\Booking\GetTicketCollectionByBookingRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetTravelPackageTypeLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetTicketPricingLstRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetTravelAgencyLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetTravelAgencyInvoiceRp.cs" />
     <Compile Include="ResponseModels\Booking\GetUpdateFerryHelicopterTicketsCostRp.cs" />
     <Compile Include="ResponseModels\Booking\GetVisaCollectionRp.cs" />
@@ -499,7 +497,6 @@
     <Compile Include="ResponseModels\Marketing\SetCorpEventAgentRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetCorpEventGuestRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetCorpEventRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetAirportListForBookingRp.cs" />
     <Compile Include="ResponseModels\Master\ActionClientSettingRp.cs" />
     <Compile Include="ResponseModels\Master\GetShiftByDepartmentRp.cs" />
     <Compile Include="ResponseModels\Master\GetPersonRelationshipRp.cs" />

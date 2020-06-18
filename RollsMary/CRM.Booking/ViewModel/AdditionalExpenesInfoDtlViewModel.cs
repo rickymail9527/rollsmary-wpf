@@ -7,7 +7,6 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
@@ -597,7 +596,7 @@ namespace CRM.Booking.ViewModel {
                     GetBookingRp _bookingRp = null;
                     GetAdditionalExpenseByBookingRefRidRp _addExpRp = null;
 
-                    await Task.Factory.StartNew(() => {
+                    await Task.Run(() => {
                         Parallel.Invoke(
                             () => _bookingRp = this.LoadBookingData(pBookingRid),
                             () => _addExpRp = this.LoadAdditionalExpenseData(pBookingRid));
@@ -684,7 +683,7 @@ namespace CRM.Booking.ViewModel {
             GetBookingRoomByBookingRidRp _roomBookingRp = null;
             GetPassengerByBookingRidRp _passengerRp = null;
 
-            await Task.Factory.StartNew(() => {
+            await Task.Run(() => {
                 Parallel.Invoke(
                     () => _voucherRp = this.LoadVoucherData(pBookingRid),
                     () => _passengerRp = this.LoadPassengerLink(AdditionalExpenseResult, ParamIn.bPageActionType?.ToString()),
@@ -899,7 +898,7 @@ namespace CRM.Booking.ViewModel {
                     _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString(ConstantString.STR_DATE);
                     _rt.pBookingResult.wExpDateTime = UcAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime?.ToString(ConstantString.STR_DATETIME);
 
-                    var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, BookingResult.RowID, ParamIn.bActionType));
+                    var _rp = await Task.Run(() => __repository.ActionBookingAdditionalExpenses(_rt, BookingResult.RowID, ParamIn.bActionType));
                     if (_rp.msg != "OK") {
                         ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
                     } else if (_rp.wBookingRid > 0) {
@@ -1141,7 +1140,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.pAdditionalExpenseResult = SetAdditionalExpenseResult(result, _wUpdBy);
                 _rt.pVoucherLst = null;
 
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
+                var _rp = await Task.Run(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ParamIn.bActionType.ToString(), _rp.msg));
                 } else {
@@ -1308,15 +1307,15 @@ namespace CRM.Booking.ViewModel {
             // 獲取機票、直升機航線等信息
             switch (_passenger.BookingType) {
                 case BookingType.AIRTICKET:
-                    var airTicket = await Task.Factory.StartNew(() => this.LoadAirTicket(AdditionalExpenseResult.wBookingRid));
+                    var airTicket = await Task.Run(() => this.LoadAirTicket(AdditionalExpenseResult.wBookingRid));
                     if (airTicket != null) {
-                        _passenger.BookingFlightTypeName = LookupLst.Get("AIR_TICKET_TYPE").FirstOrDefault(x => x.Key == airTicket.wFlightType)?.Title;
-                        _passenger.Currency = LookupLst.Get("CURRENCY", false).FirstOrDefault(x => x.Key == airTicket.wCurrCode)?.Title;
+                        _passenger.BookingFlightTypeName = CRM.Share.Global.OptionLst.LookupLst.Get("AIR_TICKET_TYPE").FirstOrDefault(x => x.Key == airTicket.wFlightType)?.Title;
+                        _passenger.Currency = CRM.Share.Global.OptionLst.LookupLst.Get("CURRENCY", false).FirstOrDefault(x => x.Key == airTicket.wCurrCode)?.Title;
                     }
 
                     break;
                 case BookingType.HELI:
-                    var heliTicket = await Task.Factory.StartNew(() => this.LoadHeliTicket(AdditionalExpenseResult.wBookingRid));
+                    var heliTicket = await Task.Run(() => this.LoadHeliTicket(AdditionalExpenseResult.wBookingRid));
                     if (heliTicket != null) {
                         _passenger.wRouteRid = heliTicket.wRouteRid;
                         _passenger.wTicketPrice = heliTicket.wUnitAmt;
@@ -1564,8 +1563,8 @@ namespace CRM.Booking.ViewModel {
 
                 UcAdditionalExpensesDtlVM.ExpenseTypeId = AdditionalExpenseResult.wExpenseType;
                 UcAdditionalExpensesDtlVM.ExpenseTypeName = AdditionalExpenseResult.wExpenseTypeName;
-                if (UcAdditionalExpensesDtlVM.ExpenseTypeAllLst?.Count > 0 && UcAdditionalExpensesDtlVM.ExpenseTypeId > 0) {
-                    UcAdditionalExpensesDtlVM.ExpenseTypeOption = UcAdditionalExpensesDtlVM.ExpenseTypeAllLst.FirstOrDefault(x => x.Key == UcAdditionalExpensesDtlVM.ExpenseTypeId.ToString());
+                if (UcAdditionalExpensesDtlVM.ExpenseTypeLst?.Count > 0 && UcAdditionalExpensesDtlVM.ExpenseTypeId > 0) {
+                    UcAdditionalExpensesDtlVM.ExpenseTypeOption = UcAdditionalExpensesDtlVM.ExpenseTypeLst.FirstOrDefault(x => x.Key == UcAdditionalExpensesDtlVM.ExpenseTypeId.ToString());
                 }
 
                 UcAdditionalExpensesDtlVM.ExpenseSubTypeId = AdditionalExpenseResult.wExpenseSubtype;

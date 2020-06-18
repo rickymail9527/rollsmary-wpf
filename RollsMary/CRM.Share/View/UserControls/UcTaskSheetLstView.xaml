@@ -16,11 +16,7 @@
     </local:BaseCore.Resources>
 
     <DockPanel>
-        <uc:UcPagerView
-            x:Name="pvContactTran"
-            HorizontalAlignment="Right"
-            DataContext="{Binding UcPagerVM}"
-            DockPanel.Dock="Bottom" />
+        <uc:UcPagerView x:Name="pvContactTran" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" DockPanel.Dock="Bottom" />
         <DockPanel DockPanel.Dock="Top">
             <Button
                 Height="25"
@@ -41,11 +37,7 @@
                 Style="{StaticResource TextStyle_Data}"
                 Text="{x:Static lang:Lang.typeCRM_UCTASKSHEETLST_Core}" />
         </DockPanel>
-        <Rectangle
-            Height="2"
-            Margin="0,4"
-            DockPanel.Dock="Top"
-            Fill="Black" />
+        <Rectangle Height="2" Margin="0,4" DockPanel.Dock="Top" Fill="Black" />
         <b:ListViewEx
             x:Name="lvTaskSheetLst"
             ItemsSource="{Binding TaskSheetLst, Mode=OneWay, IsAsync=True}"
@@ -58,11 +50,7 @@
                     <GridViewColumn Header="">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <Button
-                                    Command="{Binding Path=DataContext.EditTaskSheetCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                    CommandParameter="{Binding}"
-                                    IsEnabled="{Binding IsEnableEditTaskSheetLstBtn}"
-                                    Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                <Button Command="{Binding Path=DataContext.EditTaskSheetCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" IsEnabled="{Binding IsEnableEditTaskSheetLstBtn}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
@@ -91,10 +79,7 @@
                     <GridViewColumn Header="{x:Static lang:Lang.wIsInhouse}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <CheckBox
-                                    HorizontalAlignment="Center"
-                                    IsChecked="{Binding wIsInhouse, Converter={StaticResource CheckBoxValConverter}}"
-                                    IsEnabled="False" />
+                                <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsInhouse, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>

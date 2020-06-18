@@ -6,7 +6,6 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
@@ -686,9 +685,8 @@ namespace CRM.Booking.ViewModel {
 
 
             if (!string.IsNullOrWhiteSpace(DepartAirport) || !string.IsNullOrWhiteSpace(Destination)) {
-                var _airportLst = CRM.Share.Global.OptionLst.AirportLst.Get(true);
-                SelectedDestination = _airportLst?.FirstOrDefault(item => item.Key == BookingCheckInServiceResult.wDestination);
-                SelectedDepartAirport = _airportLst?.FirstOrDefault(item => item.Key == BookingCheckInServiceResult.wDepartAirport);
+                SelectedDestination = AirportLst?.FirstOrDefault(item => item.Key == BookingCheckInServiceResult.wDestination);
+                SelectedDepartAirport = AirportLst?.FirstOrDefault(item => item.Key == BookingCheckInServiceResult.wDepartAirport);
             }
 
             if (BookingCheckInServiceResult.wSupplier > 0) {
@@ -1019,10 +1017,10 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE"),
-                        () => _giftReasonLst = LookupLst.Get("GIFT_REASON"),
-                        () => _supplierLst = TravelAgencyLst.GetCheckInTravelAgencyLst(),
-                        () => _airportLst = Share.Global.OptionLst.AirportLst.Get(false),
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE"),
+                        () => _giftReasonLst = CRM.Share.Global.OptionLst.LookupLst.Get("GIFT_REASON"),
+                        () => _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyLst.GetCheckInTravelAgencyLst(),
+                        () => _airportLst = Share.Global.OptionLst.AirportLst.Get(true),
                         () => _ticketCollectionPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetCheckInTicketCollectionPointLst());
                 });
 

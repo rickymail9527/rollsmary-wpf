@@ -6,7 +6,6 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
@@ -910,14 +909,14 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _giftReasonLst = null;
                 ObservableCollection<Option> _supplierLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _regionLst = LookupLst.Get("REGION"),
-                        () => _languageLst = LookupLst.Get("SPEAK_LANG"),
-                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE"),
-                        () => _giftReasonLst = LookupLst.Get(CRMConstant.GiftReason),
-                        () => _supplierLst = TravelAgencyLst.GetLeadingTravelAgencyLst());
+                        () => _regionLst = CRM.Share.Global.OptionLst.LookupLst.Get("REGION"),
+                        () => _languageLst = CRM.Share.Global.OptionLst.LookupLst.Get("SPEAK_LANG"),
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE"),
+                        () => _giftReasonLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.GiftReason),
+                        () => _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyLst.GetLeadingTravelAgencyLst());
                 });
 
                 RegionLst = _regionLst;
@@ -1170,7 +1169,7 @@ namespace CRM.Booking.ViewModel {
 
                     this.SetDefualtValue(_rt);
 
-                    var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingLeading(_rt, ParamIn.bActionType));
+                    var _rp = await Task.Run(() => __repository.ActionBookingLeading(_rt, ParamIn.bActionType));
 
                     if (_rp.msg != "OK") {
                         ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
@@ -1590,7 +1589,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.pAdditionalExpenseResult = SetAdditionalExpenseResult(result, _wUpdBy);
                 _rt.pVoucherLst = null;
 
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
+                var _rp = await Task.Run(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ParamIn.bActionType.ToString(), _rp.msg));
                 } else {

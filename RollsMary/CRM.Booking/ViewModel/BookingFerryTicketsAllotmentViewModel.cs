@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -197,7 +196,7 @@ namespace CRM.Booking.ViewModel {
                     pPageSize = int.MaxValue,
                     bIp = LoginInfo.wCurrentIp
                 };
-                var _u = await Task.Factory.StartNew(() => __repository.GetBookingFerryTicketsAllotmentLst(_rt));
+                var _u = await Task.Run(() => __repository.GetBookingFerryTicketsAllotmentLst(_rt));
                 if (_u.msg == "OK") {
                     if (_u.wLst?.Length > 0) {
 
@@ -254,17 +253,12 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadRouteData() {
-            var _rt = new GetRouteLstRt {
-                pStatus = "A",
-                pLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-            var _rp = __repository.GetRouteLst(_rt);
+            var _rp = CRM.Share.Global.OptionLst.RouteLst.Get();
 
             DataList<Option> _routeList = new DataList<Option>();
             _routeList.Add(new Option { Title = string.Empty, Key = " " });
             if (_rp.msg.Equals("OK") && _rp.wLst?.Length > 0) {
-                foreach (var result in _rp.wLst.Where(obj => obj.wVehicle.ToLower().Equals("ferry"))) {
+                foreach (var result in _rp.wLst.Where(item => item.wStatus == 'A').Where(item => item.wVehicle.ToLower().Equals("ferry"))) {
                     if (result.wIsTwoWay == 'Y')
                         _routeList.Add(new Option { Title = result.wRouteFromCode + " - " + result.wRouteFrom + "<->" + result.wRouteToCode + " - " + result.wRouteTo, Key = result.RowID.ToString() });
                     else
@@ -342,7 +336,7 @@ namespace CRM.Booking.ViewModel {
 
                     LoadCounterData();
                     LoadRouteData();
-                    TicketTypeLst = new DataList<Option>(LookupLst.Get(CRMConstant.FerryTicketType));
+                    TicketTypeLst = new DataList<Option>(CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.FerryTicketType));
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {

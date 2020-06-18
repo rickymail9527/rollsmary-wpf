@@ -4,7 +4,6 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.View.Popup;
 using CRM.Share.ViewModel.UserControls;
@@ -741,10 +740,10 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => _roomAllotmentRp = this.LoadRoomAllotmentData(),
-                        () => _giftReasonLst = LookupLst.Get(CRMConstant.GiftReason),
-                        () => _keyMethodLst = LookupLst.Get("GET_KEY_METHOD", false),
-                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE_HOTEL", false),
-                        () => _hotelBookingActionLst = LookupLst.Get("HOTEL_BOOKING_ACTION"));
+                        () => _giftReasonLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.GiftReason),
+                        () => _keyMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("GET_KEY_METHOD", false),
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE_HOTEL", false),
+                        () => _hotelBookingActionLst = CRM.Share.Global.OptionLst.LookupLst.Get("HOTEL_BOOKING_ACTION"));
                 });
 
                 GiftReasonLst = _giftReasonLst;
@@ -760,24 +759,23 @@ namespace CRM.Booking.ViewModel {
 
         // 房額類型
         private GetRoomAllotmentRp LoadRoomAllotmentData() {
-            var request = new GetRoomAllotmentRt() {
+            var _rt = new GetRoomAllotmentRt() {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetRoomAllotment(request);
+            return __repository.GetRoomAllotment(_rt);
         }
 
         private void LoadRoomAllotmentDataCallback(GetRoomAllotmentRp _rp) {
-            var roomAllotNameLst = new ObservableCollection<Option>();
+            var _lst = new ObservableCollection<Option>();
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 foreach (var result in _rp.wLst) {
-                    var _option = roomAllotNameLst.FirstOrDefault(item => item.Key == result.RowID.ToString());
-                    if (_option == null)
-                        roomAllotNameLst.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString(), IsEnabled = result.wStatus == 'A' });
+                    if (_lst.FirstOrDefault(item => item.Key == result.RowID.ToString()) == null)
+                        _lst.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString(), IsEnabled = result.wStatus == 'A' });
                 }
             }
 
-            AllotmentRoomLst = roomAllotNameLst;
+            AllotmentRoomLst = _lst;
         }
         #endregion
 

@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -307,10 +306,10 @@ namespace CRM.Booking.ViewModel {
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _supplierLst = TravelAgencyLst.GetCheckInTravelAgencyLst(),
+                        () => _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyLst.GetCheckInTravelAgencyLst(),
                         () => _vipRoomLst = this.LoadVIPRoom(),
-                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE", true),
-                        () => _bookingStatusLst = LookupLst.Get("BOARDING_SERVICE_BOOKING_STATUS", false, "", true));
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE", true),
+                        () => _bookingStatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("BOARDING_SERVICE_BOOKING_STATUS", false, "", true));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
@@ -327,24 +326,24 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadServiceCounter() {
-            var _list = new ObservableCollection<Option>();
-            _list.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
-            return _list;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadDepartment() {
-            var _list = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _list.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
 
-            return _list;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadVIPRoom() {
-            var _vipRoomLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
-            _vipRoomLst.AddRange(CRMYesNoOptionLst.Options);
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
+            _lst.AddRange(CRMYesNoOptionLst.Options);
 
-            return _vipRoomLst;
+            return _lst;
         }
 
         private async Task LoadData() {
@@ -394,11 +393,11 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetBookingCheckInServiceLstResult[] LoadDataCallback(GetBookingCheckInServiceLstRp _rp) {
-            GetBookingCheckInServiceLstResult[] list = null;
+            var _lst = default(GetBookingCheckInServiceLstResult[]);
 
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
-                    list = _rp.wLst;
+                    _lst = _rp.wLst;
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
@@ -407,7 +406,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
 
-            return list;
+            return _lst;
         }
         #endregion
 

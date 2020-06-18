@@ -7,7 +7,6 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.View;
 using CRM.Share.ViewModel.UserControls;
@@ -972,14 +971,14 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _giftReasonLst = null;
                 ObservableCollection<Option> _travelAgencyLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _regionLst = LookupLst.Get("REGION"),
-                        () => _languageLst = LookupLst.Get("SPEAK_LANG"),
-                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE"),
-                        () => _giftReasonLst = LookupLst.Get(CRMConstant.GiftReason),
-                        () => _travelAgencyLst = TravelAgencyLst.GetTourGuideTravelAgencyLst());
+                        () => _regionLst = CRM.Share.Global.OptionLst.LookupLst.Get("REGION"),
+                        () => _languageLst = CRM.Share.Global.OptionLst.LookupLst.Get("SPEAK_LANG"),
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE"),
+                        () => _giftReasonLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.GiftReason),
+                        () => _travelAgencyLst = CRM.Share.Global.OptionLst.TravelAgencyLst.GetTourGuideTravelAgencyLst());
                 });
 
                 RegionLst = _regionLst;

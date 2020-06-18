@@ -2,7 +2,6 @@
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -112,44 +111,44 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => StatusLst, ref __statusLst, value); }
         }
 
-        private DataList<Option> __flightTypeLst;
-        public DataList<Option> FlightTypeLst {
+        private ObservableCollection<Option> __flightTypeLst;
+        public ObservableCollection<Option> FlightTypeLst {
             get { return __flightTypeLst; }
             set { Set(() => FlightTypeLst, ref __flightTypeLst, value); }
         }
 
-        private DataList<Option> __idTypeLst;
-        public DataList<Option> IDTypeLst {
+        private ObservableCollection<Option> __idTypeLst;
+        public ObservableCollection<Option> IDTypeLst {
             get { return __idTypeLst; }
             set { Set(() => IDTypeLst, ref __idTypeLst, value); }
         }
 
-        private DataList<Option> __departureairportLst;
-        public DataList<Option> DepartureAirportLst {
+        private ObservableCollection<Option> __departureairportLst;
+        public ObservableCollection<Option> DepartureAirportLst {
             get { return __departureairportLst; }
             set { Set(() => DepartureAirportLst, ref __departureairportLst, value); }
         }
 
-        private DataList<Option> __arrivalnDepartAirportLst;
-        public DataList<Option> ArrivalnDepartAirportLst {
+        private ObservableCollection<Option> __arrivalnDepartAirportLst;
+        public ObservableCollection<Option> ArrivalnDepartAirportLst {
             get { return __arrivalnDepartAirportLst; }
             set { Set(() => ArrivalnDepartAirportLst, ref __arrivalnDepartAirportLst, value); }
         }
 
-        private DataList<Option> __arrivalAirportLst;
-        public DataList<Option> ArrivalAirportLst {
+        private ObservableCollection<Option> __arrivalAirportLst;
+        public ObservableCollection<Option> ArrivalAirportLst {
             get { return __arrivalAirportLst; }
             set { Set(() => ArrivalAirportLst, ref __arrivalAirportLst, value); }
         }
 
-        private DataList<Option> __classCdLst;
-        public DataList<Option> ClassCdLst {
+        private ObservableCollection<Option> __classCdLst;
+        public ObservableCollection<Option> ClassCdLst {
             get { return __classCdLst; }
             set { Set(() => ClassCdLst, ref __classCdLst, value); }
         }
 
-        private DataList<Option> __IsCompAccLst;
-        public DataList<Option> IsCompAccLst {
+        private ObservableCollection<Option> __IsCompAccLst;
+        public ObservableCollection<Option> IsCompAccLst {
             get { return __IsCompAccLst; }
             set { Set(() => IsCompAccLst, ref __IsCompAccLst, value); }
         }
@@ -259,7 +258,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 this.IsBusy = true;
 
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+                var _rp = await Task.Run(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetAirTicketPassengerLstResult>(pListView as ListView, list);
@@ -584,7 +583,7 @@ namespace CRM.Booking.ViewModel {
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionPassengerDetails(_rt, _result.wBookingRid, ActionType.DELETE));
+                var _rp = await Task.Run(() => __repository.ActionPassengerDetails(_rt, _result.wBookingRid, ActionType.DELETE));
                 if (_rp.msg == "OK")
                     ShowMessage(DialogType.Information, Lang.Msg_DelSuccess);
                 else
@@ -600,21 +599,21 @@ namespace CRM.Booking.ViewModel {
 
         private async Task LoadSearchPanelData() {
             try {
-                DataList<Option> _flightTypeLst = null;
-                DataList<Option> _idTypeLst = null;
-                DataList<Option> _classCdLst = null;
-                DataList<Option> _isCompAccLst = null;
-                DataList<Option> _airportLst = null;
+                ObservableCollection<Option> _flightTypeLst = null;
+                ObservableCollection<Option> _idTypeLst = null;
+                ObservableCollection<Option> _classCdLst = null;
+                ObservableCollection<Option> _isCompAccLst = null;
+                ObservableCollection<Option> _airportLst = null;
                 ObservableCollection<Option> _statusLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _flightTypeLst = this.LoadFlightType(),
-                        () => _idTypeLst = this.LoadIDType(),
-                        () => _classCdLst = this.LoadClassCd(),
-                        () => _isCompAccLst = this.LoadIsCompAcc(),
+                        () => _flightTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.AirTicketType),
+                        () => _idTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get("ID_TYPE"),
+                        () => _classCdLst = CRM.Share.Global.OptionLst.LookupLst.Get("AIR_CLASS"),
+                        () => _isCompAccLst = this.LoadIsCompAccLst(),
                         () => _airportLst = this.LoadAirport(),
-                        () => _statusLst = this.LoadStatus());
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("PASSENGER_STATUS", false));
                 });
 
                 FlightTypeLst = _flightTypeLst;
@@ -632,35 +631,16 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private DataList<Option> LoadFlightType() {
-            return new DataList<Option>(LookupLst.Get(CRMConstant.AirTicketType));
+        private ObservableCollection<Option> LoadIsCompAccLst() {
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
+            _lst.AddRange(CRMYesNoOptionLst.Options.Select(item => new Option { Key = item.Key, Title = item.Title }));
+
+            return _lst;
         }
 
-        private DataList<Option> LoadIDType() {
-            return new DataList<Option>(LookupLst.Get("ID_TYPE"));
-        }
-
-        private DataList<Option> LoadClassCd() {
-            return new DataList<Option>(LookupLst.Get("AIR_CLASS"));
-        }
-
-        private ObservableCollection<Option> LoadStatus() {
-            return LookupLst.Get("PASSENGER_STATUS", false);
-        }
-
-        private DataList<Option> LoadIsCompAcc() {
-            var _isCompAccLst = new DataList<Option> { new Option { Title = string.Empty, Key = " " } };
-            if (CRMYesNoOptionLst.Options?.Count > 0) {
-                foreach (var item in CRMYesNoOptionLst.Options)
-                    _isCompAccLst.Add(item);
-            }
-
-            return _isCompAccLst;
-        }
-
-        private DataList<Option> LoadAirport() {
-            var _rp = __repository.GetAirportList(new GetAirportListForBookingRt() { bIp = LoginInfo.wCurrentIp });
-            var _airportLst = new DataList<Option>() { new Option { Title = string.Empty, Key = "0" } };
+        private ObservableCollection<Option> LoadAirport() {
+            var _rp = CRM.Share.Global.OptionLst.AirportLst.Get();
+            var _airportLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
             if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
                 foreach (var item in _rp.wLst.Where(item => item.wLangCd.ToLower() == LoginInfo.wUsrSysLang.ToLower() && item.wStatus != 'T'))
                     _airportLst.Add(new Option { Title = item.wCode.Trim() + ", " + (LoginInfo.wUsrSysLang.ToLower().Equals("zh-tw") ? item.wCName : item.wEName) + ", " + item.wCity.Trim(), Key = item.RowID.ToString() });
@@ -671,7 +651,7 @@ namespace CRM.Booking.ViewModel {
 
         private async Task LoadData() {
             try {
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
+                var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
                     AirTicketPassengerData = new ObservableCollection<GetAirTicketPassengerLstResult>(list);
@@ -729,13 +709,15 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetAirTicketPassengerLstResult[] LoadDataCallback(GetAirTicketPassengerLstRp rp) {
-            GetAirTicketPassengerLstResult[] list = null;
+            var _lst = default(GetAirTicketPassengerLstResult[]);
 
             if (rp.msg == "OK") {
                 if (rp.wLst?.Length > 0) {
-                    var _cityLst = LookupLst.Get("CITY", true, "", false);
-                    list = rp.wLst;
-                    list.Foreach(x => {
+                    var _cityLst = CRM.Share.Global.OptionLst.LookupLst.Get("CITY", true, "", false);
+
+                    _lst = rp.wLst;
+
+                    _lst.Foreach(x => {
                         x.wDepartureAirportAndCity = x.wDepartureAirport + _cityLst.FirstOrDefault(item => item.Key == x.wDepartAirportCityCd)?.Title;
                         x.wArrivalAirportAndCity = x.wArrivalAirport + _cityLst.FirstOrDefault(item => item.Key == x.wArrivalAirportCityCd)?.Title;
                         x.wFirstDepartureAirportAndCity = x.wFirstDepartureAirport + _cityLst.FirstOrDefault(item => item.Key == x.wFirstDepartAirportCityCd)?.Title;
@@ -746,29 +728,29 @@ namespace CRM.Booking.ViewModel {
                     string _sort = UcPagerVM.SortParam ?? "";
                     if (!string.IsNullOrEmpty(_sort)) {
                         if (_sort.IndexOf("|wCName_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wCName).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wCName).ToArray();
                         } else if (_sort.IndexOf("|wCName|") == 0) {//wCName
-                            list = list.OrderBy(s => s.wCName).ToArray();
+                            _lst = _lst.OrderBy(s => s.wCName).ToArray();
                         } else if (_sort.IndexOf("|wGender_DESC|") == 0) {//wGender
-                            list = list.OrderByDescending(s => s.wGender).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wGender).ToArray();
                         } else if (_sort.IndexOf("|wGender|") == 0) {//wCName
-                            list = list.OrderBy(s => s.wGender).ToArray();
+                            _lst = _lst.OrderBy(s => s.wGender).ToArray();
                         } else if (_sort.IndexOf("|wChangeOrderCount|") == 0) {
-                            list = list.OrderBy(s => s.wChangeOrderCount).ToArray();
+                            _lst = _lst.OrderBy(s => s.wChangeOrderCount).ToArray();
                         } else if (_sort.IndexOf("|wChangeOrderCount_DESC|") == 0) { //wIsWaiting
-                            list = list.OrderByDescending(s => s.wChangeOrderCount).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wChangeOrderCount).ToArray();
                         } else if (_sort.IndexOf("|wPassengerBookingStatus_DESC|") == 0) { //wStatus
-                            list = list.OrderByDescending(s => s.wPassengerBookingStatus).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wPassengerBookingStatus).ToArray();
                         } else if (_sort.IndexOf("|wPassengerBookingStatus|") == 0) {
-                            list = list.OrderBy(s => s.wPassengerBookingStatus).ToArray();
+                            _lst = _lst.OrderBy(s => s.wPassengerBookingStatus).ToArray();
                         } else if (_sort.IndexOf("|wPrice_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wCost).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wCost).ToArray();
                         } else if (_sort.IndexOf("|wPrice|") == 0) {
-                            list = list.OrderBy(s => s.wCost).ToArray();
+                            _lst = _lst.OrderBy(s => s.wCost).ToArray();
                         } else if (_sort.IndexOf("|wCreateDate_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wCrtDt).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wCrtDt).ToArray();
                         } else if (_sort.IndexOf("|wCreateDate|") == 0) {
-                            list = list.OrderBy(s => s.wCrtDt).ToArray();
+                            _lst = _lst.OrderBy(s => s.wCrtDt).ToArray();
                         }
                     }
 
@@ -779,7 +761,7 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + rp.msg);
             }
 
-            return list;
+            return _lst;
         }
 
         private SearchPanelViewModel GetSearchPanelVM() {

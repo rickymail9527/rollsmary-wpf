@@ -2,7 +2,6 @@
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -261,7 +260,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 this.IsBusy = true;
 
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+                var _rp = await Task.Run(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetBookingTravelPackageLstResult>(pListView as ListView, list);
@@ -307,16 +306,16 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _travelPkgTypeLst = null;
                 ObservableCollection<Option> _bookingStatusLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _departmentLst = this.LoadDepartment(),
                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetTravelPkgTravelAgencyLst(),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
-                        () => _cityLst = LookupLst.Get(CRMConstant.City),
-                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE"),
-                        () => _travelPkgTypeLst = LookupLst.Get(CRMConstant.PackageType),
-                        () => _bookingStatusLst = LookupLst.Get(CRMConstant.TravelPackageStatus, false));
+                        () => _cityLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.City),
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE"),
+                        () => _travelPkgTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.PackageType),
+                        () => _bookingStatusLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.TravelPackageStatus, false));
                 });
 
                 DepartmentLst = _departmentLst;
@@ -334,24 +333,24 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadDepartment() {
-            var _departmentLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
 
-            return _departmentLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadServiceCounter() {
-            var _serviceCounterLst = new ObservableCollection<Option>();
-            _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
-            return _serviceCounterLst;
+            return _lst;
         }
         #endregion
 
         #region LOADBOOKING
         private async Task LoadData() {
             try {
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
+                var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
                     BookingTravelPkgLst = new ObservableCollection<GetBookingTravelPackageLstResult>(list);
@@ -506,7 +505,7 @@ namespace CRM.Booking.ViewModel {
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                         _rt.pBookingTravelPkgResult = SetBookingTravelPackageResult(result, _wUpdBy);
 
-                        var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingTravelPackage(_rt, ActionType.DELETE));
+                        var _rp = await Task.Run(() => __repository.ActionBookingTravelPackage(_rt, ActionType.DELETE));
                         if (_rp.msg != "OK") {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Package Booking", ActionType.DELETE.ToString(), _rp.msg));
                         } else {

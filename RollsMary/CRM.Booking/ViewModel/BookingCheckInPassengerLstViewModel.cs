@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
-using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -171,7 +170,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 this.IsBusy = true;
 
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+                var _rp = await Task.Run(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetCheckInPassengerLstResult>(pListView as ListView, list);
@@ -210,10 +209,10 @@ namespace CRM.Booking.ViewModel {
             try {
                 ObservableCollection<Option> _statusLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500),
-                        () => _statusLst = LookupLst.Get("PASSENGER_STATUS"));
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("PASSENGER_STATUS"));
                 });
 
                 StatusLst = new ObservableCollection<Option>();
@@ -227,7 +226,7 @@ namespace CRM.Booking.ViewModel {
 
         private async Task LoadData() {
             try {
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
+                var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
                     CheckInPassengerLst = new ObservableCollection<GetCheckInPassengerLstResult>(list);
@@ -359,7 +358,7 @@ namespace CRM.Booking.ViewModel {
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                var _rp = await Task.Factory.StartNew(() => __repository.SetPassengerDetails(rt, ParamIn.bActionType));
+                var _rp = await Task.Run(() => __repository.SetPassengerDetails(rt, ParamIn.bActionType));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Passenger Info Details", ParamIn.bActionType.ToString(), _rp.msg));
                 } else {

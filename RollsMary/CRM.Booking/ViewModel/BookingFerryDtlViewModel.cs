@@ -1381,7 +1381,7 @@ namespace CRM.Booking.ViewModel {
                 RouteLst = _routeLst;
                 TicketCollectionPointLst = _ticketCollectionPointLst;
                 FerryURLTypeLst = _ferryURLTypeLst;
-                PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR"));
+                PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR" && item.IsEnabled));
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingFerry, ParamIn.bActionType.ToString(), e.Message));
             }

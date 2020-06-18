@@ -1349,7 +1349,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private void SetRoomRequestModel(ref RoomRequestModel<RoomResponseViewModel> roomRequest, GetDeptRequestRoomLstResult result) {
             if (result == null) return;
-            
+
             roomRequest.IsEdit = false;
             roomRequest.RowId = result.RowID;
             roomRequest.GUID = result.wGUID;

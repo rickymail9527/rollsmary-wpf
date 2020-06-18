@@ -47,10 +47,6 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetTicketCollectionPoint(pRt));
         }
 
-        public GetRouteLstRp GetRouteLst(GetRouteLstRt pRt) {
-            return this.Invoke(_client => _client.GetRouteLst(pRt));
-        }
-
         public GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt) {
             return this.Invoke(_client => _client.GetAgentAuthList_ByAgentCodeInForPassenger(pRt));
         }
@@ -773,14 +769,6 @@ namespace CRM.Booking.Service {
 
         public SetTravelAgencyInvoiceRp SetTravelAgencyInvoice(SetTravelAgencyInvoiceRt pRt, ActionType pType) {
             return this.Invoke(_client => _client.SetTravelAgencyInvoice(pRt, pType));
-        }
-
-        public GetTravelAgencyLstRp GetTravelAgencyLst(GetTravelAgencyLstRt pRt) {
-            return this.Invoke(_client => _client.GetTravelAgencyLst(pRt));
-        }
-
-        public GetAirportListForBookingRp GetAirportList(GetAirportListForBookingRt pRt) {
-            return this.Invoke(_client => _client.GetAirportListForBooking(pRt));
         }
 
         public GetHotelLstRp GetHotelLst(GetHotelLstRt pRt) {

@@ -7,7 +7,6 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
@@ -1166,18 +1165,18 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _paymentLst = LookupLst.Get("PAYMENT_TYPE"),
-                        () => _giftReasonLst = LookupLst.Get("GIFT_REASON"),
-                        () => _supplierTypeLst = LookupLst.Get("SUPPLIER", false),
-                        () => _flightTypeLst = LookupLst.Get("AIR_TICKET_TYPE"),
-                        () => _cityLst = LookupLst.Get("CITY"),
+                        () => _paymentLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE"),
+                        () => _giftReasonLst = CRM.Share.Global.OptionLst.LookupLst.Get("GIFT_REASON"),
+                        () => _supplierTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get("SUPPLIER", false),
+                        () => _flightTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get("AIR_TICKET_TYPE"),
+                        () => _cityLst = CRM.Share.Global.OptionLst.LookupLst.Get("CITY"),
                         () => _hotelLst = this.LoadHotel(),
                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetPrivatePlaneTicTravelAgencyLst(),
-                        () => _airportLst = this.LoadAirport());
+                        () => _airportLst = CRM.Share.Global.OptionLst.AirportLst.Get(true));
 
                 });
 
-                PaymentMethodLst = new ObservableCollection<Option>(_paymentLst.Foreach(item => item.IsEnabled = item.Key != "PR")); ;
+                PaymentMethodLst = new ObservableCollection<Option>(_paymentLst.Foreach(item => item.IsEnabled = item.Key != "PR"));
                 GiftReasonLst = _giftReasonLst;
                 SupplierTypeLst = _supplierTypeLst;
                 FlightTypeLst = _flightTypeLst;
@@ -1199,10 +1198,6 @@ namespace CRM.Booking.ViewModel {
             _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }).OrderBy(item => item.Title));
 
             return _hotelLst;
-        }
-
-        private ObservableCollection<Option> LoadAirport() {
-            return CRM.Share.Global.OptionLst.AirportLst.Get(false);
         }
 
         private ObservableCollection<Option> LoadYN() {

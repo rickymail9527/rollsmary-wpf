@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -260,8 +259,8 @@ namespace CRM.Booking.ViewModel {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _serviceCounterLst = this.LoadServiceCounter(),
-                        () => _regionLst = LookupLst.Get("REGION", true, "", true),
-                        () => _bookingStatusLst = LookupLst.Get("HOTEL_BOOKING_STATUS"));
+                        () => _regionLst = CRM.Share.Global.OptionLst.LookupLst.Get("REGION", true, "", true),
+                        () => _bookingStatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("HOTEL_BOOKING_STATUS"));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
@@ -275,10 +274,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadServiceCounter() {
-            var _serviceCounterLst = new ObservableCollection<Option>();
-            _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
-            return _serviceCounterLst;
+            return _lst;
         }
 
         private async Task LoadData() {
@@ -309,27 +308,27 @@ namespace CRM.Booking.ViewModel {
                 pToStartDate = __toStartDateKey,
                 pFromEndDate = __fromEndDateKey,
                 pToEndDate = __toEndDateKey,
-                bSort = SortedCustomQueryColumn,
-                bPageNum = pPageNum,
-                bPageSize = pPageSize,
-                pBookingStatus = SearchPanelVM.UcList3VM.Key?.Trim(),
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp,
                 pFromStartDt = __fromStartDateKey?.ToString(ConstantString.STR_DATETIME),
                 pToStartDt = __toStartDateKey?.ToString(ConstantString.STR_DATETIME),
                 pFromEndDt = __fromEndDateKey?.ToString(ConstantString.STR_DATETIME),
                 pToEndDt = __toEndDateKey?.ToString(ConstantString.STR_DATETIME),
+                pBookingStatus = SearchPanelVM.UcList3VM.Key?.Trim(),
+                bSort = SortedCustomQueryColumn,
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp,
             };
 
             return __repository.GetBookingHotelLst(_rt);
         }
 
         private GetBookingHotelLstResult[] LoadDataCallback(GetBookingHotelLstRp _rp) {
-            GetBookingHotelLstResult[] list = null;
+            var _lst = default(GetBookingHotelLstResult[]);
 
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
-                    list = _rp.wLst;
+                    _lst = _rp.wLst;
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
@@ -338,7 +337,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Error, _rp.msg);
             }
 
-            return list;
+            return _lst;
         }
         #endregion
 

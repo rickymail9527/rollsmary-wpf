@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
 using Microsoft.Win32;
@@ -313,8 +312,8 @@ namespace CRM.Booking.ViewModel {
             try {
                 LoadPerson();
 
-                PersonTraveldType = LookupLst.Get("ID_TYPE");
-                PersonTraveIssueAt = new ObservableCollection<Option>(LookupLst.Get("ID_ISSUE_PLACE", false).OrderBy(i => i.Title));
+                PersonTraveldType = CRM.Share.Global.OptionLst.LookupLst.Get("ID_TYPE");
+                PersonTraveIssueAt = new ObservableCollection<Option>(CRM.Share.Global.OptionLst.LookupLst.Get("ID_ISSUE_PLACE", false).OrderBy(i => i.Title));
                 //PersonTraveIssueAt = temppersonTraveIssueAt;
 
                 ObservableCollection<Option> personTravelStatus = new ObservableCollection<Option>();
@@ -339,7 +338,7 @@ namespace CRM.Booking.ViewModel {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var response = await Task.Factory.StartNew(() => __repository.GetPerson(request));
+            var response = await Task.Run(() => __repository.GetPerson(request));
 
             if (response.msg.Equals("OK") && response.wLst?.Length > 0) {
                 foreach (var item in response.wLst)

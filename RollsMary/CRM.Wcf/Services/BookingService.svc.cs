@@ -92,16 +92,6 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetRouteLstRp GetRouteLst(GetRouteLstRt pRt) {
-            var _rp = new GetRouteLstRp();
-            var _msg = string.Empty;
-
-            _rp.wLst = this.Invoke(_info => _info.GetRouteLst(pRt, ref _msg), ref _msg);
-            _rp.msg = _msg;
-
-            return _rp;
-        }
-
         public GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt) {
             var _rp = new GetAgentAuthList_ByAgentCodeInForPassengerRp();
             var _msg = string.Empty;
@@ -2092,26 +2082,6 @@ namespace CRM.Wcf.Services {
             _rp.wLst = this.Invoke(_info => _info.SetTravelAgencyInvoice(pRt, pType, ref _travelAgencyRid, ref _errCode, ref _msg), ref _msg);
             _rp.wTravelAgencyRid = _travelAgencyRid.GetValueOrDefault(0);
             _rp.ErrCode = _errCode;
-            _rp.msg = _msg;
-
-            return _rp;
-        }
-
-        public GetTravelAgencyLstRp GetTravelAgencyLst(GetTravelAgencyLstRt pRt) {
-            var _rp = new GetTravelAgencyLstRp();
-            var _msg = string.Empty;
-
-            _rp.wLst = this.Invoke(_info => _info.GetTravelAgencyLst(pRt, ref _msg), ref _msg);
-            _rp.msg = _msg;
-
-            return _rp;
-        }
-
-        public GetAirportListForBookingRp GetAirportListForBooking(GetAirportListForBookingRt pRt) {
-            var _rp = new GetAirportListForBookingRp();
-            var _msg = string.Empty;
-
-            _rp.wLst = this.Invoke(_info => _info.GetAirportListForBooking(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;

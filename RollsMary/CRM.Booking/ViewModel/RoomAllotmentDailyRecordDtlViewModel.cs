@@ -1,6 +1,5 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -171,7 +170,7 @@ namespace CRM.Booking.ViewModel {
         private void LoadStatus() {
             IsBusy = true;
             try {
-                StatusLst = LookupLst.Get("COMMON_STATUS");
+                StatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("COMMON_STATUS");
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
@@ -214,7 +213,7 @@ namespace CRM.Booking.ViewModel {
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 rt.bIp = LoginInfo.wCurrentIp;
-                await Task.Factory.StartNew(() => __repository.SetRoomAllotmentDailyRecord(rt, ParamIn.bActionType));
+                await Task.Run(() => __repository.SetRoomAllotmentDailyRecord(rt, ParamIn.bActionType));
                 Run_CloseCommand();
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Set Room Allotment Daily Record ", ParamIn.bActionType.ToString(), ex.Message));

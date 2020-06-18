@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -295,9 +294,9 @@ namespace CRM.Booking.ViewModel {
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetLeadingTravelAgencyLst(),
-                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE", true),
-                        () => _bookingStatusLst = LookupLst.Get("LEADING_SERVICE_STATUS", false)
+                        () => _travelAgencyLst = CRM.Share.Global.OptionLst.TravelAgencyLst.GetLeadingTravelAgencyLst(),
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE", true),
+                        () => _bookingStatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("LEADING_SERVICE_STATUS", false)
                         );
                 });
 
@@ -314,17 +313,17 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadServiceCounter() {
-            var _list = new ObservableCollection<Option>();
-            _list.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
-            return _list;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadDepartment() {
-            var _list = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _list.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
 
-            return _list;
+            return _lst;
         }
 
         private async Task LoadData() {
@@ -345,7 +344,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetBookingLeadingLstRp LoadData(int pageNum, int pageSize) {
+        private GetBookingLeadingLstRp LoadData(int pPageNum, int pPageSize) {
             var _rt = new GetBookingLeadingLstRt() {
                 pRefNo = __refNoKey,
                 pFromDebitDt = __fromDebitDtKey,
@@ -362,8 +361,8 @@ namespace CRM.Booking.ViewModel {
                 pFromDebitDate = __fromDebitDtKey?.ToString(ConstantString.STR_DATETIME),
                 pToDebitDate = __toDebitDtKey?.ToString(ConstantString.STR_DATETIME),
                 bSort = SortedCustomQueryColumn,
-                bPageNum = pageNum,
-                bPageSize = pageSize,
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
@@ -372,58 +371,58 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetBookingLeadingLstResult[] LoadDataCallback(GetBookingLeadingLstRp _rp) {
-            GetBookingLeadingLstResult[] list = null;
+            var _lst = default(GetBookingLeadingLstResult[]);
 
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
-                    list = _rp.wLst;
+                    _lst = _rp.wLst;
 
                     string _sort = UcPagerVM.SortParam ?? string.Empty;
                     if (!string.IsNullOrEmpty(_sort)) {
                         if (_sort.IndexOf("|txtDebitDate_DESC|") == 0) {//wSvCtrCode
-                            list = list.OrderByDescending(s => s.wDebitDt).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wDebitDt).ToArray();
                         } else if (_sort.IndexOf("|txtDebitDate|") == 0) {
-                            list = list.OrderBy(s => s.wDebitDt).ToArray();
+                            _lst = _lst.OrderBy(s => s.wDebitDt).ToArray();
                         } else if (_sort.IndexOf("|wBookingRefNo_DESC|") == 0) {//wIssueLocation
-                            list = list.OrderByDescending(s => s.wRefNo).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wRefNo).ToArray();
                         } else if (_sort.IndexOf("|wBookingRefNo|") == 0) {
-                            list = list.OrderBy(s => s.wRefNo).ToArray();
+                            _lst = _lst.OrderBy(s => s.wRefNo).ToArray();
                         } else if (_sort.IndexOf("|wDebitServiceCounter_DESC|") == 0) { //wTicketNo
-                            list = list.OrderByDescending(s => s.wDebitServiceCounterName).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wDebitServiceCounterName).ToArray();
                         } else if (_sort.IndexOf("|wDebitServiceCounter|") == 0) {
-                            list = list.OrderBy(s => s.wDebitServiceCounterName).ToArray();
+                            _lst = _lst.OrderBy(s => s.wDebitServiceCounterName).ToArray();
                         } else if (_sort.IndexOf("|wDebitAccount_DESC|") == 0) {//wValidDate
-                            list = list.OrderByDescending(s => s.wAgentCode_Display).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wAgentCode_Display).ToArray();
                         } else if (_sort.IndexOf("|wDebitAccount|") == 0) {
-                            list = list.OrderBy(s => s.wAgentCode_Display).ToArray();
+                            _lst = _lst.OrderBy(s => s.wAgentCode_Display).ToArray();
                         } else if (_sort.IndexOf("|wDebitAgent_DESC|") == 0) { //wTicketType
-                            list = list.OrderByDescending(s => s.wDebitClientName).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wDebitClientName).ToArray();
                         } else if (_sort.IndexOf("|wDebitAgent|") == 0) {
-                            list = list.OrderBy(s => s.wDebitClientName).ToArray();
+                            _lst = _lst.OrderBy(s => s.wDebitClientName).ToArray();
                         } else if (_sort.IndexOf("|wCurrency_DESC|") == 0) { //wRoute
-                            list = list.OrderByDescending(s => s.wCurrCode).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wCurrCode).ToArray();
                         } else if (_sort.IndexOf("|wCurrency|") == 0) {
-                            list = list.OrderBy(s => s.wCurrCode).ToArray();
+                            _lst = _lst.OrderBy(s => s.wCurrCode).ToArray();
                         } else if (_sort.IndexOf("|wTotalAmount_DESC|") == 0) { //wFerryClass
-                            list = list.OrderByDescending(s => s.wTotalAmt).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wTotalAmt).ToArray();
                         } else if (_sort.IndexOf("|wTotalAmount|") == 0) {
-                            list = list.OrderBy(s => s.wTotalAmt).ToArray();
+                            _lst = _lst.OrderBy(s => s.wTotalAmt).ToArray();
                         } else if (_sort.IndexOf("|wOrderNo_DESC|") == 0) { //wAmount
-                            list = list.OrderByDescending(s => s.wOrderNo).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wOrderNo).ToArray();
                         } else if (_sort.IndexOf("|wOrderNo|") == 0) {
-                            list = list.OrderBy(s => s.wOrderNo).ToArray();
+                            _lst = _lst.OrderBy(s => s.wOrderNo).ToArray();
                         } else if (_sort.IndexOf("|wRequestedDepartment_DESC|") == 0) { //
-                            list = list.OrderByDescending(s => s.wReqDepartment).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wReqDepartment).ToArray();
                         } else if (_sort.IndexOf("|wRequestedDepartment|") == 0) {
-                            list = list.OrderBy(s => s.wReqDepartment).ToArray();
+                            _lst = _lst.OrderBy(s => s.wReqDepartment).ToArray();
                         } else if (_sort.IndexOf("|wRequestedServiceCounter_DESC|") == 0) { //
-                            list = list.OrderByDescending(s => s.wRequestedServiceCounter).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wRequestedServiceCounter).ToArray();
                         } else if (_sort.IndexOf("|wRequestedServiceCounter|") == 0) {
-                            list = list.OrderBy(s => s.wRequestedServiceCounter).ToArray();
+                            _lst = _lst.OrderBy(s => s.wRequestedServiceCounter).ToArray();
                         } else if (_sort.IndexOf("|wAgencyName_DESC|") == 0) { //
-                            list = list.OrderByDescending(s => s.wAgencyName).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wAgencyName).ToArray();
                         } else if (_sort.IndexOf("|wSupplier|") == 0) {
-                            list = list.OrderBy(s => s.wAgencyName).ToArray();
+                            _lst = _lst.OrderBy(s => s.wAgencyName).ToArray();
                         }
                     }
                 } else {
@@ -434,7 +433,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
 
-            return list;
+            return _lst;
         }
 
         #endregion

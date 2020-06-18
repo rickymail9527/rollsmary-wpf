@@ -31,6 +31,7 @@ namespace CRM.Booking.Helper.OptionLst {
             return __rp;
         }
 
+        // 開始就要顯示部門，所以直接在mLookup中取
         public static ReadOnlyCollection<Option> GetRequestDeptLst() {
             var _lst = new Collection<Option>();
             _lst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "DEPTREQROOM_DEPARMENT" && item.wStatus == 'A' && item.wCanSelect == 'Y').OrderBy(item => item.wSeqNo).Select(item => new Option { Key = item.wCode, Title = item.wTitle }));

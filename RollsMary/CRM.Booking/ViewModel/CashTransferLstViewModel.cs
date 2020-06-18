@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
@@ -251,7 +250,7 @@ namespace CRM.Booking.ViewModel {
                 bPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp
             };
-            var _rp = await Task.Factory.StartNew(() => __repository.GetCashTransferLst(_rt));
+            var _rp = await Task.Run(() => __repository.GetCashTransferLst(_rt));
             if (_rp != null && _rp.wLst?.Length > 0) {
                 ExportToExcel.ExportFromListView<GetCashTransferLstResult>(pListView as ListView, _rp.wLst);
             }
@@ -278,7 +277,7 @@ namespace CRM.Booking.ViewModel {
                     bPageSize = UcPagerVM.PageSize,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetCashTransferLstRp _u = await Task.Factory.StartNew(() => __repository.GetCashTransferLst(_rt));
+                GetCashTransferLstRp _u = await Task.Run(() => __repository.GetCashTransferLst(_rt));
                 CashTransferLstData = new DataList<GetCashTransferLstResult>();
 
                 if (_u.msg == "OK") {
@@ -390,7 +389,7 @@ namespace CRM.Booking.ViewModel {
                         _rt.bNonceToken = __nonceGuid;
                         _rt.bIp = LoginInfo.wCurrentIp;
 
-                        SetCashTransferRp _u = await Task.Factory.StartNew(() => __repository.SetCashTransfer(_rt));
+                        SetCashTransferRp _u = await Task.Run(() => __repository.SetCashTransfer(_rt));
 
                         if (!_u.msg.Equals("OK")) {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Cash Transfer", ParamIn.bActionType.ToString(), _rp.msg));
@@ -439,7 +438,7 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadStatus() {
             try {
-                DataList<Option> _statusLst = new DataList<Option>(LookupLst.Get("CASH_TRANSFER_STATUS"));
+                DataList<Option> _statusLst = new DataList<Option>(CRM.Share.Global.OptionLst.LookupLst.Get("CASH_TRANSFER_STATUS"));
                 StatusLst = _statusLst;
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);

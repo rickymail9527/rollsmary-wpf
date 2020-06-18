@@ -72,7 +72,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                         bIp = LoginInfo.wCurrentIp
                     };
 
-                    var _rp = await Task.Factory.StartNew(() => __repository.GetCashTransferLst_UserControl(_rt));
+                    var _rp = await Task.Run(() => __repository.GetCashTransferLst_UserControl(_rt));
                     if (_rp.msg == "OK") {
                         if (_rp.wLst?.Length > 0) {
                             CashTransferLst_UserControlData = new DataList<GetCashTransferLst_UserControlResult>(_rp.wLst);

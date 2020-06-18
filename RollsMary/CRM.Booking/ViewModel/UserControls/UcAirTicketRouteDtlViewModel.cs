@@ -1,6 +1,5 @@
 using CRM.Booking.Model;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global.Constants;
@@ -203,12 +202,12 @@ namespace CRM.Booking.ViewModel.UserControls {
             ObservableCollection<Option> _airLines = null;
             ObservableCollection<Option> _airClass = null;
 
-            await Task.Factory.StartNew(() => {
+            await Task.Run(() => {
                 Parallel.Invoke(
                     () => _airportLst = CRM.Share.Global.OptionLst.AirportLst.Get(false),
-                    () => _flightType = LookupLst.Get(CRMConstant.FlightType),
-                    () => _airLines = LookupLst.Get("AIRLINES"),
-                    () => _airClass = LookupLst.Get("AIR_CLASS"));
+                    () => _flightType = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.FlightType),
+                    () => _airLines = CRM.Share.Global.OptionLst.LookupLst.Get("AIRLINES"),
+                    () => _airClass = CRM.Share.Global.OptionLst.LookupLst.Get("AIR_CLASS"));
             });
 
             AirportLst = _airportLst;

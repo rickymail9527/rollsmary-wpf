@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -447,11 +446,11 @@ namespace CRM.Booking.ViewModel {
                     Parallel.Invoke(
                         () => _routeLst = this.LoadRouteLst(),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
-                        () => _ticketTypeLst = LookupLst.Get("FERRY_TICKET_TYPE"),
-                        () => _ferryClassLst = LookupLst.Get("FERRY_CLASS"),
-                        () => _currencyLst = LookupLst.Get("CURRENCY"),
-                        () => _statusLst = LookupLst.Get("FERRY_TICKET_STATUS"),
-                        () => _ferryRouteLst = Share.Global.OptionLst.RouteLst.GetFerryRouteLst(true));
+                        () => _ticketTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get("FERRY_TICKET_TYPE"),
+                        () => _ferryClassLst = CRM.Share.Global.OptionLst.LookupLst.Get("FERRY_CLASS"),
+                        () => _currencyLst = CRM.Share.Global.OptionLst.LookupLst.Get("CURRENCY"),
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("FERRY_TICKET_STATUS"),
+                        () => _ferryRouteLst = CRM.Share.Global.OptionLst.RouteLst.GetFerryRouteLst(true));
                 });
 
                 this.RouteLst = _routeLst;
@@ -470,15 +469,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadRouteLst() {
-            var _rt = new GetRouteLstRt {
-                pVehicle = "FERRY",
-                pLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-            var _rp = __repository.GetRouteLst(_rt);
+            var _rp = CRM.Share.Global.OptionLst.RouteLst.Get();
 
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _lst.AddRange(_rp.wLst?.Select(item => new Option { Title = item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteTo, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+            _lst.AddRange(_rp.wLst?.Where(item => item.wVehicle?.ToUpper() == "FERRY").Select(item => new Option { Title = item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteTo, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
             return _lst;
         }

@@ -451,7 +451,6 @@
     <Compile Include="RequestModels\Booking\GetRestaurantSettingByNameRt.cs" />
     <Compile Include="RequestModels\Booking\GetRestaurantSettingsRt.cs" />
     <Compile Include="RequestModels\Booking\GetRoomAllotmentRt.cs" />
-    <Compile Include="RequestModels\Booking\GetRouteLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetServiceCounterRt.cs" />
     <Compile Include="RequestModels\Booking\GetShowLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetTicketCollectionPointRt.cs" />
@@ -690,7 +689,6 @@
     <Compile Include="RequestModels\Master\GetAllotmentHotelDtlRt.cs" />
     <Compile Include="RequestModels\Master\GetAllotmentHotelLstRt.cs" />
     <Compile Include="RequestModels\Share\GetHotelLstRt.cs" />
-    <Compile Include="RequestModels\Booking\GetAirportListForBookingRt.cs" />
     <Compile Include="RequestModels\Master\GetAirportLstRt.cs" />
     <Compile Include="RequestModels\Master\GetShiftHandoverLstRt.cs" />
     <Compile Include="RequestModels\Master\GetShiftByDepartmentRt.cs" />
@@ -698,7 +696,6 @@
     <Compile Include="RequestModels\Master\GetSpaLstRt.cs" />
     <Compile Include="RequestModels\Master\GetTaskSheetTypeRt.cs" />
     <Compile Include="RequestModels\Share\GetTicketCollectionPointRt.cs" />
-    <Compile Include="RequestModels\Booking\GetTravelAgencyLstRt.cs" />
     <Compile Include="RequestModels\Master\GetTravelAgencyLstRt.cs" />
     <Compile Include="RequestModels\Report\GetRouteLstRt.cs" />
     <Compile Include="RequestModels\Master\GetLookUpLstRt.cs" />

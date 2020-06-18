@@ -5,7 +5,6 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
@@ -1363,12 +1362,12 @@ namespace CRM.Booking.ViewModel {
                         // () => HotelRoomLst.Get(),
                         () => this.LoadProgramAgentLst(),
                         () => _companyLst = this.LoadCompany(),
-                        () => _travelAgencyLst = TravelAgencyLst.GetHotelTravelAgencyLst(),
-                        () => _bedTypeLst = LookupLst.Get("BED_TYPE"),
-                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE_HOTEL"),
-                        () => _keyCollectionMethodLst = LookupLst.Get("GET_KEY_METHOD", false),
-                        () => _roomExpenseStateLst = LookupLst.Get("ROOM_EXPENSE_STATE", true, "", false),
-                        () => _giftReasonLst = LookupLst.Get(Share.Global.Constants.CRMConstant.GiftReason));
+                        () => _travelAgencyLst = CRM.Share.Global.OptionLst.TravelAgencyLst.GetHotelTravelAgencyLst(),
+                        () => _bedTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get("BED_TYPE"),
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE_HOTEL"),
+                        () => _keyCollectionMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("GET_KEY_METHOD", false),
+                        () => _roomExpenseStateLst = CRM.Share.Global.OptionLst.LookupLst.Get("ROOM_EXPENSE_STATE", true, "", false),
+                        () => _giftReasonLst = CRM.Share.Global.OptionLst.LookupLst.Get(Share.Global.Constants.CRMConstant.GiftReason));
 
                 });
 
@@ -1430,16 +1429,16 @@ namespace CRM.Booking.ViewModel {
             };
             var _rp = __repository.GetRoomAllotment(_rt);
 
-            var _roomAllotLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
 
             if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
                 foreach (var item in _rp.wLst) {
-                    if (_roomAllotLst.FirstOrDefault(x => x.Key == item.RowID.ToString()) == null)
-                        _roomAllotLst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' });
+                    if (_lst.FirstOrDefault(x => x.Key == item.RowID.ToString()) == null)
+                        _lst.Add(new Option { Title = item.wCode + " - " + item.wName.Trim(), Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' });
                 }
             }
 
-            AllotmentRoomLst = _roomAllotLst;
+            AllotmentRoomLst = _lst;
         }
 
         private void LoadProgramAgentLst() {

@@ -186,10 +186,6 @@ namespace CRM.Marketing.ViewModel {
             }
         }
 
-        private Provider.EventCodeSuggestionProvider __eventCodeSuggestionProvider;
-        public Provider.EventCodeSuggestionProvider EventCodeSuggestionProvider {
-            get { return __eventCodeSuggestionProvider ?? (__eventCodeSuggestionProvider = new Provider.EventCodeSuggestionProvider()); }
-        }
         private string __eventCodeText;
         public string EventCodeText {
             get { return __eventCodeText; }
@@ -807,7 +803,6 @@ namespace CRM.Marketing.ViewModel {
             IsEnableMode = true;
             LoadDepartment();
             LoadGiftType();
-            this.EventCodeSuggestionProvider.LoadData();
             LoadEventCode();
 
             // List<Task> _taskList = new List<Task>();
@@ -1154,7 +1149,7 @@ namespace CRM.Marketing.ViewModel {
             var _rt = new GetEventCodeListRt() { pStatus = string.Empty, pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp };
             var _rp = __repository.GetEventCodeList(_rt);
             if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
-                _eventCodeLst.AddRange(_rp.wLst.Where(item => item.wStatus == 'A').Select(result => new Option { Title = result.wEventCode + " - " + result.Name, Key = result.RowID.ToString() }));
+                _eventCodeLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wEventCode + " - " + item.Name, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
             }
 
             EventCodeLst = _eventCodeLst;

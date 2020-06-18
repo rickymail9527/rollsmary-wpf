@@ -7,7 +7,6 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
@@ -1053,14 +1052,14 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _paymentMethodLst = LookupLst.Get("PAYMENT_TYPE"),
-                        () => _giftReasonLst = LookupLst.Get(CRMConstant.GiftReason),
-                        () => _supplierLst = LookupLst.Get("HELICOPTER_BOOKING_LOCATION"),
-                        () => _locationLst = LookupLst.Get("HELICOPTER_BOOKING_LOCATION"),
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE"),
+                        () => _giftReasonLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.GiftReason),
+                        () => _supplierLst = CRM.Share.Global.OptionLst.LookupLst.Get("HELICOPTER_BOOKING_LOCATION"),
+                        () => _locationLst = CRM.Share.Global.OptionLst.LookupLst.Get("HELICOPTER_BOOKING_LOCATION"),
                         () => _routeLst = CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst(true));
                 });
 
-                PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR"));
+                PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR" && item.IsEnabled));
                 GiftReasonLst = _giftReasonLst;
                 SupplierLst = _supplierLst;
                 SupplierLst = _locationLst;

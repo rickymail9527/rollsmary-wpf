@@ -36,10 +36,7 @@
             </ResourceDictionary>
         </DockPanel.Resources>
 
-        <TextBlock
-            DockPanel.Dock="Top"
-            Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.typeCRM_GIFTDTL_Core}" />
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeCRM_GIFTDTL_Core}" />
 
         <AdornerDecorator>
             <StackPanel IsEnabled="{Binding IsActive}">
@@ -67,31 +64,18 @@
                         Text="{Binding ServiceStrCounterName, Mode=TwoWay}"
                         Watermark="">
                         <editors:AutoCompleteTextBox.SelectedItem>
-                            <Binding
-                                Mode="TwoWay"
-                                Path="SelectedServiceStrCounter"
-                                UpdateSourceTrigger="PropertyChanged"
-                                ValidatesOnDataErrors="True" />
+                            <Binding Mode="TwoWay" Path="SelectedServiceStrCounter" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                         </editors:AutoCompleteTextBox.SelectedItem>
                     </editors:AutoCompleteTextBox>
                 </StackPanel>
                 <!--  戶口  -->
-                <StackPanel
-                    Margin="0,5"
-                    IsEnabled="{Binding IsEnableMode}"
-                    Orientation="Horizontal">
+                <StackPanel Margin="0,5" IsEnabled="{Binding IsEnableMode}" Orientation="Horizontal">
                     <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
                 </StackPanel>
                 <!--  日期  -->
-                <StackPanel
-                    Margin="0,5"
-                    IsEnabled="{Binding IsEnableMode}"
-                    Orientation="Horizontal">
+                <StackPanel Margin="0,5" IsEnabled="{Binding IsEnableMode}" Orientation="Horizontal">
                     <uc:UcDateView DataContext="{Binding UcDateVM}" />
-                    <TextBlock
-                        Margin="90,0,0,0"
-                        Style="{StaticResource LabelStyle}"
-                        Text="{x:Static lang:Lang.wEventCode}" />
+                    <TextBlock Margin="90,0,0,0" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEventCode}" />
                     <editors:AutoCompleteTextBox
                         Width="220"
                         Height="26"
@@ -100,14 +84,10 @@
                         DisplayMember="Title"
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                         MaxLength="50"
-                        Provider="{Binding EventCodeSuggestionProvider, Mode=OneWay, IsAsync=True}"
+                        Provider="{Binding EventCodeLst, Mode=OneWay, Converter={OptionSuggestionProvider}}"
                         Text="{Binding EventCodeText, Mode=TwoWay}">
                         <editors:AutoCompleteTextBox.SelectedItem>
-                            <Binding
-                                Mode="TwoWay"
-                                Path="SelectedEventCode"
-                                UpdateSourceTrigger="PropertyChanged"
-                                ValidatesOnDataErrors="True" />
+                            <Binding Mode="TwoWay" Path="SelectedEventCode" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                         </editors:AutoCompleteTextBox.SelectedItem>
                     </editors:AutoCompleteTextBox>
                 </StackPanel>
@@ -159,19 +139,12 @@
                         Text="{Binding DepartmentName, Mode=TwoWay}"
                         Watermark="{x:Static lang:Lang.txtSelectDepartmentWatermark}">
                         <editors:AutoCompleteTextBox.SelectedItem>
-                            <Binding
-                                Mode="TwoWay"
-                                Path="SelectedDepartment"
-                                UpdateSourceTrigger="PropertyChanged"
-                                ValidatesOnDataErrors="True" />
+                            <Binding Mode="TwoWay" Path="SelectedDepartment" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                         </editors:AutoCompleteTextBox.SelectedItem>
                     </editors:AutoCompleteTextBox>
 
                     <!--  Staff  -->
-                    <TextBlock
-                        Width="50"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource LabelStyle}">
+                    <TextBlock Width="50" VerticalAlignment="Center" Style="{StaticResource LabelStyle}">
                         <Run Text="{x:Static lang:Lang.txtStaff}" />
                     </TextBlock>
                     <ComboBox
@@ -192,10 +165,7 @@
                     </ComboBox>
                 </StackPanel>
                 <!--  類型 & 副類型  -->
-                <StackPanel
-                    Margin="0,5"
-                    IsEnabled="{Binding IsEnableMode}"
-                    Orientation="Horizontal">
+                <StackPanel Margin="0,5" IsEnabled="{Binding IsEnableMode}" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtType}" />
                     <ComboBox
                         DisplayMemberPath="Title"
@@ -203,10 +173,7 @@
                         ItemsSource="{Binding GiftTypeLst}"
                         SelectedValue="{Binding GiftResultData.wType, Mode=TwoWay}"
                         SelectedValuePath="Key" />
-                    <TextBlock
-                        Margin="120,0,0,0"
-                        Style="{StaticResource LabelStyle}"
-                        Text="{x:Static lang:Lang.global_txtSubType}" />
+                    <TextBlock Margin="120,0,0,0" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtSubType}" />
                     <ComboBox
                         DisplayMemberPath="Title"
                         IsEnabled="{Binding IsEnable}"
@@ -215,28 +182,16 @@
                         SelectedValuePath="Key" />
                 </StackPanel>
                 <!--  收禮人  -->
-                <StackPanel
-                    Margin="0,5"
-                    IsEnabled="{Binding IsEnableMode}"
-                    Orientation="Horizontal">
+                <StackPanel Margin="0,5" IsEnabled="{Binding IsEnableMode}" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRecipient}" />
-                    <TextBox
-                        IsEnabled="{Binding IsEnable}"
-                        Style="{StaticResource TextBoxStyle}"
-                        Text="{Binding GiftResultData.wRecipient, Mode=TwoWay}" />
+                    <TextBox IsEnabled="{Binding IsEnable}" Style="{StaticResource TextBoxStyle}" Text="{Binding GiftResultData.wRecipient, Mode=TwoWay}" />
                 </StackPanel>
-                <StackPanel
-                    Margin="0,5"
-                    IsEnabled="{Binding IsEnableMode}"
-                    Orientation="Horizontal">
+                <StackPanel Margin="0,5" IsEnabled="{Binding IsEnableMode}" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCost}" />
                     <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding GiftResultData.wCost, Converter={DigitalValidator}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                 </StackPanel>
                 <!--  貨幣 & 金額  -->
-                <StackPanel
-                    Margin="0,5"
-                    IsEnabled="{Binding IsEnableMode}"
-                    Orientation="Horizontal">
+                <StackPanel Margin="0,5" IsEnabled="{Binding IsEnableMode}" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAmount}" />
                     <ComboBox
                         x:Name="cbCurrCode"
@@ -247,10 +202,7 @@
                         SelectedIndex="0"
                         SelectedValue="{Binding GiftResultData.wCurrCode}"
                         SelectedValuePath="wCurrCode" />
-                    <TextBox
-                        PreviewTextInput="NumberValidationTextBox"
-                        Style="{StaticResource TextBoxStyle}"
-                        Text="{Binding GiftResultData.wAmount, Converter={DigitalValidator}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                    <TextBox PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle}" Text="{Binding GiftResultData.wAmount, Converter={DigitalValidator}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                 </StackPanel>
                 <StackPanel Margin="0,5" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}">
@@ -269,11 +221,7 @@
                     <TextBlock Style="{StaticResource LabelStyle}">
                         <Run Text="{x:Static lang:Lang.wIsReceived}" />
                     </TextBlock>
-                    <CheckBox
-                        Width="220"
-                        Margin="5,0,0,0"
-                        IsChecked="{Binding IsReceived}"
-                        IsEnabled="True" />
+                    <CheckBox Width="220" Margin="5,0,0,0" IsChecked="{Binding IsReceived}" IsEnabled="True" />
                 </StackPanel>
                 <!--  備註  -->
                 <StackPanel Margin="0,5" Orientation="Horizontal">
@@ -289,10 +237,7 @@
                         VerticalScrollBarVisibility="Visible" />
                 </StackPanel>
                 <!--  狀態  -->
-                <StackPanel
-                    Margin="0,5"
-                    IsEnabled="{Binding IsEnableMode}"
-                    Orientation="Horizontal">
+                <StackPanel Margin="0,5" IsEnabled="{Binding IsEnableMode}" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
                     <ComboBox
                         DisplayMemberPath="Title"
@@ -302,10 +247,7 @@
                         SelectedValuePath="Key" />
                 </StackPanel>
                 <!--  相關預訂編號  -->
-                <StackPanel
-                    Margin="0,5"
-                    Orientation="Horizontal"
-                    Visibility="{Binding IsVisRefBookingInfo}">
+                <StackPanel Margin="0,5" Orientation="Horizontal" Visibility="{Binding IsVisRefBookingInfo}">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wBookingRefNo}" />
 
                     <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding GiftResultData.wBookingRefNo}">
@@ -318,10 +260,7 @@
 
                 </StackPanel>
                 <!--  相關庫存  -->
-                <StackPanel
-                    Margin="0,5"
-                    Orientation="Horizontal"
-                    Visibility="{Binding IsVisRefInventoryInfo}">
+                <StackPanel Margin="0,5" Orientation="Horizontal" Visibility="{Binding IsVisRefInventoryInfo}">
                     <!--  Wait for inverntory part to see if any sharing item can use  -->
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInventoryRefNo}" />
                     <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding GiftResultData.wStockSalesRefNo}">
@@ -331,10 +270,7 @@
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                     </TextBlock>
-                    <TextBlock
-                        MinWidth="300"
-                        Style="{StaticResource LabelStyle}"
-                        Visibility="{Binding GiftResultData.wItemCName, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock MinWidth="300" Style="{StaticResource LabelStyle}" Visibility="{Binding GiftResultData.wItemCName, Converter={StaticResource BoolToVisibilityConverter}}">
                         <Run Text="{Binding GiftResultData.wItemCName, Mode=OneWay}" />
                         <Run Text=", " />
                         <Run Text="{Binding GiftResultData.wItemQty, Mode=OneWay}" />

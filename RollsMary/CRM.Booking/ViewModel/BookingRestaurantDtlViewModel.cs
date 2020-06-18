@@ -2,7 +2,6 @@
 using CRM.Booking.Helper;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
@@ -633,12 +632,12 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _restaurantLst = null;
                 ObservableCollection<Option> _currencyLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _diningAreaLst = LookupLst.Get("DINING_AREA", false),
-                        () => _travelAgencyList = Share.Global.OptionLst.TravelAgencyLst.GetRestaurantTravelAgencyLst(),
+                        () => _diningAreaLst = CRM.Share.Global.OptionLst.LookupLst.Get("DINING_AREA", false),
+                        () => _travelAgencyList = CRM.Share.Global.OptionLst.TravelAgencyLst.GetRestaurantTravelAgencyLst(),
                         () => _restaurantLst = LoadRestaurant(),
-                        () => _currencyLst = LookupLst.Get("CURRENCY"));
+                        () => _currencyLst = CRM.Share.Global.OptionLst.LookupLst.Get("CURRENCY"));
                 });
 
                 DiningAreaLst = _diningAreaLst;
@@ -674,7 +673,7 @@ namespace CRM.Booking.ViewModel {
                     GetBookingRp _bookingRp = null;
                     GetBookingRestaurantByBookingRidRp _restaurantRp = null;
 
-                    await Task.Factory.StartNew(() => {
+                    await Task.Run(() => {
                         Parallel.Invoke(
                             () => _bookingRp = LoadBookingData(pBookingRid),
                             () => _restaurantRp = LoadBookingRestaurantData(pBookingRid));
@@ -874,7 +873,7 @@ namespace CRM.Booking.ViewModel {
                 _param.bMsg = "Restaurant";
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                GetAdditionalExpenseByBookingRidRp _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingRestaurantResult.wBookingRid));
+                GetAdditionalExpenseByBookingRidRp _rp = await Task.Run(() => LoadAdditionalExpenseData(BookingRestaurantResult.wBookingRid));
                 this.LoadAdditionalExpenseDataCallback(_rp);
             }
         }
@@ -886,7 +885,7 @@ namespace CRM.Booking.ViewModel {
             _param.bMsg = "Restaurant";
             CreatePopup(typeof(AdditionalExpensesInfoDtlView), string.Empty, _param, true, ActionType.UPDATE, true, false);
 
-            GetAdditionalExpenseByBookingRidRp _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingRestaurantResult.wBookingRid));
+            GetAdditionalExpenseByBookingRidRp _rp = await Task.Run(() => LoadAdditionalExpenseData(BookingRestaurantResult.wBookingRid));
             this.LoadAdditionalExpenseDataCallback(_rp);
         }
 
@@ -913,11 +912,11 @@ namespace CRM.Booking.ViewModel {
                 _rt.pAdditionalExpenseResult = SetAdditionalExpenseResult(result, _wUpdBy);
                 _rt.pVoucherLst = null;
 
-                var _rp0 = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
+                var _rp0 = await Task.Run(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
                 if (string.Compare(_rp0?.msg, "OK", true) != 0) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ActionType.DELETE.ToString(), _rp0.msg));
                 } else {
-                    GetAdditionalExpenseByBookingRidRp _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingRestaurantResult.wBookingRid));
+                    GetAdditionalExpenseByBookingRidRp _rp = await Task.Run(() => LoadAdditionalExpenseData(BookingRestaurantResult.wBookingRid));
                     this.LoadAdditionalExpenseDataCallback(_rp);
                 }
             }
@@ -998,7 +997,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.pBookingRestaurantResult.wBookingDateTime = _rt.pBookingRestaurantResult.wBookingDt.ToString(ConstantString.STR_DATETIME);
                 _rt.pBookingResult.wExpDateTime = _rt.pBookingResult.wExpDt.ToString(ConstantString.STR_DATETIME);
 
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingRestaurant(_rt, BookingRestaurantResult.wBookingRid, ParamIn.bActionType));
+                var _rp = await Task.Run(() => __repository.ActionBookingRestaurant(_rt, BookingRestaurantResult.wBookingRid, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgBookingDetailsCaption, ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
@@ -1185,7 +1184,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.pBookingResult = this.SetBookingResult(result, _wUpdBy);
                 _rt.pBookingRestaurantResult = this.SetBookingRestaurantResult(result, _wUpdBy);
 
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingRestaurant(_rt, result.wBookingRid, ActionType.DELETE));
+                var _rp = await Task.Run(() => __repository.ActionBookingRestaurant(_rt, result.wBookingRid, ActionType.DELETE));
 
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Restaurant Booking Details", ParamIn.bActionType.ToString(), _rp.msg));

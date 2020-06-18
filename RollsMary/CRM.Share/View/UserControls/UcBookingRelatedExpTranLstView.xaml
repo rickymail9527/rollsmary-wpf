@@ -20,11 +20,7 @@
             FontWeight="Bold"
             Style="{StaticResource TextStyle_Data}"
             Text="{x:Static lang:Lang.typeUCBOOKINGRELATEDEXPTRANLST_CORE}" />
-        <Rectangle
-            Height="2"
-            Margin="0,4"
-            DockPanel.Dock="Top"
-            Fill="Black" />
+        <Rectangle Height="2" Margin="0,4" DockPanel.Dock="Top" Fill="Black" />
         <b:ListViewEx
             x:Name="lvBookingRelatedExpTran"
             MaxHeight="400"
@@ -45,20 +41,14 @@
                     <GridViewColumn Header="{x:Static lang:Lang.txtIsDeposit}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <CheckBox
-                                    HorizontalAlignment="Center"
-                                    IsChecked="{Binding wIsDeposit, Converter={StaticResource CheckBoxValConverter}}"
-                                    IsEnabled="False" />
+                                <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsDeposit, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn Header="{x:Static lang:Lang.txtIsDepositDone}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <CheckBox
-                                    HorizontalAlignment="Center"
-                                    IsChecked="{Binding wIsDepositDone, Converter={StaticResource CheckBoxValConverter}}"
-                                    IsEnabled="False" />
+                                <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsDepositDone, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>

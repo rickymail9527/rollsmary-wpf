@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -230,9 +229,9 @@ namespace CRM.Booking.ViewModel {
                 List<Option> _hotelLst = null;
                 List<GetHotelRoom_BookingResult> _roomLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _statusLst = LookupLst.Get("COMMON_STATUS").ToList(),
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("COMMON_STATUS").ToList(),
                         () => _hotelLst = LoadHotel(),
                         () => _roomLst = LoadRoom());
                 });
@@ -314,7 +313,7 @@ namespace CRM.Booking.ViewModel {
             _rt.pToDt = _rt.pToDate?.ToString(ConstantString.STR_DATETIME);
 
             try {
-                var _rp = await Task.Factory.StartNew(() => __repository.GetHotelAllotmentDailyLst(_rt));
+                var _rp = await Task.Run(() => __repository.GetHotelAllotmentDailyLst(_rt));
                 if (_rp.msg == "OK") {
                     if (_rp.wLst?.Length > 0) {
                         var list = _rp.wLst;
@@ -449,7 +448,7 @@ namespace CRM.Booking.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bIp = LoginInfo.wCurrentIp;
-                await Task.Factory.StartNew(() => __repository.SetRoomAllotmentDailyRecord(rt, ActionType.DELETE));
+                await Task.Run(() => __repository.SetRoomAllotmentDailyRecord(rt, ActionType.DELETE));
                 await this.LoadRoomAllotmentDailyRecordData();
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Room Delete", ex.Message));

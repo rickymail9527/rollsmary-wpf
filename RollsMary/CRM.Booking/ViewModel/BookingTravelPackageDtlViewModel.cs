@@ -7,7 +7,6 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.View;
 using CRM.Share.ViewModel.UserControls;
@@ -1091,10 +1090,10 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                          () => this.LoadProgramAgentLst(),
-                         () => _paymentMethodLst = LookupLst.Get(CRMConstant.PaymentType),
-                         () => _cityLst = LookupLst.Get(CRMConstant.City),
-                         () => _travelPackageLst = LookupLst.Get(CRMConstant.PackageType),
-                         () => _giftReasonLst = LookupLst.Get(CRMConstant.GiftReason),
+                         () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.PaymentType),
+                         () => _cityLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.City),
+                         () => _travelPackageLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.PackageType),
+                         () => _giftReasonLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.GiftReason),
                          () => _travelPackageTypeLst = LoadTravelPackageType(),
                          () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetTravelPkgTravelAgencyLst());
                 });

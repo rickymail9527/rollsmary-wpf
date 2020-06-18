@@ -245,16 +245,6 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetRouteLst_BookingResult> GetRouteLst(GetRouteLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetRouteLst_Booking(
-                pRt.pVehicle,
-                pRt.pStatus,
-                pRt.pLangCd
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
         public List<GetAgentAuthList_ByAgentCodeInForPassenger_BookingResult> GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt, ref string pMsg) {
             var _lst = this.CRM_Get(_dc => _dc.GetAgentAuthList_ByAgentCodeInForPassenger_Booking(
                 pRt.pAgentCodeIn,
@@ -3699,22 +3689,6 @@ namespace CRM.Data.Infos.Booking {
             pMsg = _msg;
             pErrCode = _errCode;
             pTravelAgencyRid = _travelAgencyRid;
-
-            return _lst;
-        }
-
-        public List<GetTravelAgencyLst_BookingResult> GetTravelAgencyLst(GetTravelAgencyLstRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetTravelAgencyLst_Booking(), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetAirportListForBookingResult> GetAirportListForBooking(GetAirportListForBookingRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Get(_dc => _dc.GetAirportListForBooking(
-                pRt.pName,
-                pRt.pCode,
-                pRt.pCity
-            ), pRt, ref pMsg);
 
             return _lst;
         }

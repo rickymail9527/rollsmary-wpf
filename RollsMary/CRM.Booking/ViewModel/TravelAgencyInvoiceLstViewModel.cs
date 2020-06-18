@@ -1,13 +1,13 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -160,7 +160,7 @@ namespace CRM.Booking.ViewModel {
         public async override void Run_ListViewExportAllCommand(object pListView) {
             try {
                 this.IsBusy = true;
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+                var _rp = await Task.Run(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetTravelAgencyInvoiceResult>(pListView as ListView, list);
@@ -201,9 +201,9 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _statusLst = null;
                 GetHotelLstRp _hotelRp = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _statusLst = LookupLst.Get("COMMON_STATUS"),
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("COMMON_STATUS"),
                         () => _hotelRp = LoadHotelData());
                 });
 
@@ -227,15 +227,15 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadHotelDataCallback(GetHotelLstRp _rp) {
-            var _hotelLst = new List<Option> { new Option { Title = string.Empty, Key = "" } };
-            _hotelLst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "" } };
+            _lst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
-            HotelLst = new ObservableCollection<Option>(_hotelLst);
+            HotelLst = _lst;
         }
 
         private async Task LoadData() {
             try {
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
+                var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
                     TravelAgencyInvoiceData = new ObservableCollection<GetTravelAgencyInvoiceResult>(_rp.wLst);
@@ -251,7 +251,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetTravelAgencyInvoiceRp LoadData(int pageNum, int pageSize) {
+        private GetTravelAgencyInvoiceRp LoadData(int pPageNum, int pPageSize) {
             var _rt = new GetTravelAgencyInvoiceRt() {
                 pAgentCodeIn = string.IsNullOrEmpty(SearchPanelVM.UcAgentCodeVM.wAgentCodeIn) ? "" : SearchPanelVM.UcAgentCodeVM.wAgentCodeIn,
                 pHotelRid = Convert.ToInt64(string.IsNullOrEmpty(SearchPanelVM.UcList1VM.Key) ? "-1" : SearchPanelVM.UcList1VM.Key),
@@ -261,23 +261,23 @@ namespace CRM.Booking.ViewModel {
                 pEndDateFrom = SearchPanelVM.UcDate2VM.wDate,
                 pHotelBookingRid = -1,
                 pTravelAgencyInvoiceRid = -1,
-                bPageNum = pageNum,
-                bPageSize = pageSize,
+                pStartDate = SearchPanelVM.UcDateVM.wDate?.ToString(ConstantString.STR_DATETIME),
+                pEndDate = SearchPanelVM.UcDate2VM.wDate?.ToString(ConstantString.STR_DATETIME),
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp,
-                pStartDate = SearchPanelVM.UcDateVM.wDate?.ToString(ConstantString.STR_DATETIME),
-                pEndDate = SearchPanelVM.UcDate2VM.wDate?.ToString(ConstantString.STR_DATETIME)
             };
 
             return __repository.GetTravelAgencyInvoice(_rt);
         }
 
         private GetTravelAgencyInvoiceResult[] LoadDataCallback(GetTravelAgencyInvoiceRp _rp) {
-            GetTravelAgencyInvoiceResult[] list = null;
+            var _lst = default(GetTravelAgencyInvoiceResult[]);
 
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
-                    list = _rp.wLst;
+                    _lst = _rp.wLst;
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
@@ -285,7 +285,7 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp?.msg);
             }
 
-            return list;
+            return _lst;
         }
 
         private async void EditTravelAgency(object pRecord) {
@@ -325,7 +325,7 @@ namespace CRM.Booking.ViewModel {
             };
 
             try {
-                var rp = await Task.Factory.StartNew(() => __repository.SetTravelAgencyInvoice(rt, ActionType.DELETE));
+                var rp = await Task.Run(() => __repository.SetTravelAgencyInvoice(rt, ActionType.DELETE));
                 if (rp.msg != "OK")
                     ShowMessage(DialogType.Information, string.Format("{0} {1} - {2}", Lang.typeTRAVELAGENCYINVOICEDTL_Core, ActionType.DELETE, Lang.global_msgOperateSettleDeleted));
             } catch (Exception e) {

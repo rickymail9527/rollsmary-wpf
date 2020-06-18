@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
@@ -346,14 +345,14 @@ namespace CRM.Booking.ViewModel {
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                var _rp = await Task.Factory.StartNew(() => __repository.SetTravelAgencyInvoice(_rt, ParamIn.bActionType));
+                var _rp = await Task.Run(() => __repository.SetTravelAgencyInvoice(_rt, ParamIn.bActionType));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeTRAVELAGENCYINVOICEDTL_Core, ParamIn.bActionType.ToString(), _rp.msg));
                 } else {
                     ParamIn.bActionType = ActionType.UPDATE;
                     Set_ViewModel();
                     TravelAgencyInvoiceResult.RowID = _rp.wTravelAgencyRid;
-                    this.LoadTravelAgencyInvoiceCallback(await Task.Factory.StartNew(() => LoadTravelAgencyInvoice(_rp.wTravelAgencyRid)));
+                    this.LoadTravelAgencyInvoiceCallback(await Task.Run(() => LoadTravelAgencyInvoice(_rp.wTravelAgencyRid)));
 
                     UcUpdatedbyVM.wUpdByCName = TravelAgencyInvoiceResult.wUpdByName;
                     UcUpdatedbyVM.wUpdDt = TravelAgencyInvoiceResult.wUpdDt;
@@ -385,7 +384,7 @@ namespace CRM.Booking.ViewModel {
 
         public async override void Run_PrintCommand() {
             this.IsBusy = true;
-            this.LoadTravelAgencyInvoiceCallback(await Task.Factory.StartNew(() => LoadTravelAgencyInvoice(TravelAgencyInvoiceResult.RowID)));
+            this.LoadTravelAgencyInvoiceCallback(await Task.Run(() => LoadTravelAgencyInvoice(TravelAgencyInvoiceResult.RowID)));
             this.ExportTravelInvoice(TravelAgencyInvoiceResult);
             this.IsBusy = false;
         }
@@ -420,7 +419,7 @@ namespace CRM.Booking.ViewModel {
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                var _rp = await Task.Factory.StartNew(() => __repository.SetTravelAgencyInvoice(rt, ActionType.DELETE));
+                var _rp = await Task.Run(() => __repository.SetTravelAgencyInvoice(rt, ActionType.DELETE));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Information, string.Format("{0} {1} - {2}", Lang.typeTRAVELAGENCYINVOICEDTL_Core, ActionType.DELETE, Lang.global_msgOperateSettleDeleted));
                 } else {
@@ -441,15 +440,15 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _statusLst = null;
                 ObservableCollection<Option> _bedTypeLst = null;
                 GetHotelLstRp _hotelRp = null;
-                GetTravelAgencyLstRp _taRp = null;
+                CRM.Share.ShareService.GetTravelAgencyLstRp _taRp = null;
                 GetAgentAuthList_ByAgentCodeInForPassengerRp _agentRp = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => _statusLst = this.LoadStatus(),
-                        () => _bedTypeLst = LookupLst.Get("BED_TYPE"),
+                        () => _bedTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get("BED_TYPE"),
                         () => _hotelRp = this.LoadHotel(),
-                        () => _taRp = this.LoadTravelAgency(),
+                        () => _taRp = CRM.Share.Global.OptionLst.TravelAgencyLst.Get(),
                         () => _agentRp = this.LoadAccountLst(pAgentCodeIn)
                     );
                 });
@@ -489,22 +488,13 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetTravelAgencyLstRp LoadTravelAgency() {
-            var _rt = new GetTravelAgencyLstRt() {
-                pLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            return __repository.GetTravelAgencyLst(_rt);
-        }
-
-        private void LoadTravelAgencyCallback(GetTravelAgencyLstRp _rp) {
-            var taLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "-1" } };
+        private void LoadTravelAgencyCallback(CRM.Share.ShareService.GetTravelAgencyLstRp _rp) {
+            var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "-1" } };
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                taLst.AddRange(_rp.wLst.Where(item => item.wIsHotel == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+                _lst.AddRange(_rp.wLst.Where(item => item.wIsHotel == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
             }
 
-            TravelAgencyLst = taLst;
+            TravelAgencyLst = _lst;
         }
 
         private GetAgentAuthList_ByAgentCodeInForPassengerRp LoadAccountLst(string pAgentCodeIn) {
@@ -520,27 +510,26 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadAccountLstCallback(GetAgentAuthList_ByAgentCodeInForPassengerRp _rp) {
-            var agentLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " " } };
+            var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = " " } };
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                agentLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wCName, Key = item.wAgentCodeIn }));
+                _lst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wCName, Key = item.wAgentCodeIn }));
             }
 
-            AccountLst = agentLst;
+            AccountLst = _lst;
         }
 
         private GetTravelAgencyInvoiceRp LoadTravelAgencyInvoice(long pTravelAgencyInvoiceRid) {
             var _rt = new GetTravelAgencyInvoiceRt() {
                 pTravelAgencyInvoiceRid = pTravelAgencyInvoiceRid,
                 pStatus = ' ',
-                bLangCd = LoginInfo.wUsrSysLang,
                 pHotelBookingRid = 0,
                 bPageNum = 1,
                 bPageSize = 999,
                 pHotelRid = -1,
                 pTravelAgencyInvoiceRefNo = "",
                 pAgentCodeIn = "",
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
-
             };
 
             return pTravelAgencyInvoiceRid <= 0 ? null : __repository.GetTravelAgencyInvoice(_rt);

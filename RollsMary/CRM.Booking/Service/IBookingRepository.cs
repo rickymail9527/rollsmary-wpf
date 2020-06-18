@@ -11,8 +11,6 @@ namespace CRM.Booking.Service {
 
         GetTicketCollectionPointRp GetTicketCollectionPoint(GetTicketCollectionPointRt pRt);
 
-        GetRouteLstRp GetRouteLst(GetRouteLstRt pRt);
-
         GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt);
 
         GetMUsr_ByIdRp GetMUsr_ById(GetMUsr_ByIdRt pRt);
@@ -399,10 +397,6 @@ namespace CRM.Booking.Service {
         GetTravelAgencyInvoiceRp GetTravelAgencyInvoice(GetTravelAgencyInvoiceRt pRt);
 
         SetTravelAgencyInvoiceRp SetTravelAgencyInvoice(SetTravelAgencyInvoiceRt pRt, ActionType pType);
-
-        GetTravelAgencyLstRp GetTravelAgencyLst(GetTravelAgencyLstRt pRt);
-
-        GetAirportListForBookingRp GetAirportList(GetAirportListForBookingRt pRt);
 
         GetHotelLstRp GetHotelLst(GetHotelLstRt pRt);
     }
