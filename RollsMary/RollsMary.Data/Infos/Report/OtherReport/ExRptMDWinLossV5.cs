@@ -8984,7 +8984,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         FormatFreeStyle(_ws, "U", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Right, false, "", true, 20, 24, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                         FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 31);
 
-                        CurrRow += 3;
+                        CurrRow += 2;
+                        CurrRow += 30;
+                        _ws.HorizontalPageBreaks.Add(CurrRow);
                         //}
                     } else {
                         CurrRow++;
