@@ -226,13 +226,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<ActionBookingAirTicketResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAirportListForBooking")]
-		public ISingleResult<GetAirportListForBookingResult> GetAirportListForBooking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] string pName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCity)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pName, pCode, pCity);
-			return ((ISingleResult<GetAirportListForBookingResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.ActionCheckInService")]
 		public ISingleResult<ActionCheckInServiceResult> ActionCheckInService([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLBooking, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLVoucher, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLTicketCollection, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLCheckInService, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLPassengerDetailsCheckInServices, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLPassengerTravelDocCheckInServices, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pBookingRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pBookingRidOut, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pTicketCollRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pCheckinServiceRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -351,13 +344,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<SetPersonTravelDocResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentAuthList_ByAgentCodeInForPassenger_Booking")]
-		public ISingleResult<GetAgentAuthList_ByAgentCodeInForPassenger_BookingResult> GetAgentAuthList_ByAgentCodeInForPassenger_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(150)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pwStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwLangCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pwType, pwStatus, pwLangCd);
-			return ((ISingleResult<GetAgentAuthList_ByAgentCodeInForPassenger_BookingResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMUsr_ById_Booking")]
 		public ISingleResult<GetMUsr_ById_BookingResult> GetMUsr_ById_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwLangCd)
 		{
@@ -365,53 +351,11 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<GetMUsr_ById_BookingResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRestaurantSettings_Booking")]
-		public ISingleResult<GetRestaurantSettings_BookingResult> GetRestaurantSettings_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pwStatus, pwLangCd, pPageSize, pPageNum);
-			return ((ISingleResult<GetRestaurantSettings_BookingResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTravelAgencyList_Booking")]
-		public ISingleResult<GetTravelAgencyList_BookingResult> GetTravelAgencyList_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pwCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pwName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pwStatus)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pwCode, pwName, pwStatus);
-			return ((ISingleResult<GetTravelAgencyList_BookingResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRoute_Booking")]
-		public ISingleResult<GetRoute_BookingResult> GetRoute_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pwRouteFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pwRouteTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(5)")] string pwVehicle, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pwStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwLangCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pwRouteFrom, pwRouteTo, pwVehicle, pwStatus, pPageSize, pPageNum, pwLangCd);
-			return ((ISingleResult<GetRoute_BookingResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPersonAuth_Booking")]
 		public ISingleResult<GetPersonAuth_BookingResult> GetPersonAuth_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pAgentCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pCName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NChar(10)")] string pRole, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pAgentCode, pCName, pRole, pStatus, pLangCd, pPageNum, pPageSize);
 			return ((ISingleResult<GetPersonAuth_BookingResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetExpenseType_Booking")]
-		public ISingleResult<GetExpenseType_BookingResult> GetExpenseType_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pwExpenseCategory, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pwCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pwName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(2)")] string pwStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pwExpenseCategory, pwCode, pwName, pwStatus, pwLangCd, pPageSize, pPageNum);
-			return ((ISingleResult<GetExpenseType_BookingResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetExpenseSubtype_Booking")]
-		public ISingleResult<GetExpenseSubtype_BookingResult> GetExpenseSubtype_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pwExpenseTypeId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pwCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pwName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pwStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pwExpenseTypeId, pwCode, pwName, pwStatus, pwLangCd, pPageSize, pPageNum);
-			return ((ISingleResult<GetExpenseSubtype_BookingResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetShow_Booking")]
-		public ISingleResult<GetShow_BookingResult> GetShow_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pwName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pwStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwLangCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pwName, pwStatus, pPageSize, pPageNum, pwLangCd);
-			return ((ISingleResult<GetShow_BookingResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetHotelRequest")]
@@ -465,13 +409,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<GetRoomNoResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetServiceCounter_Booking")]
-		public ISingleResult<GetServiceCounter_BookingResult> GetServiceCounter_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pwDefaultHotelCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pwRegion, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pwName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pwStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pwDefaultHotelCode, pwRegion, pwName, pwStatus, pwLangCd, pPageSize, pPageNum);
-			return ((ISingleResult<GetServiceCounter_BookingResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAllotmentTicket")]
 		public ISingleResult<GetAllotmentTicketResult> GetAllotmentTicket([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pwBookingRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pwLangCd)
 		{
@@ -510,13 +447,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<SetCashTransferDtlResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRestaurantSettingByName_Booking")]
-		public ISingleResult<GetRestaurantSettingByName_BookingResult> GetRestaurantSettingByName_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(Name="RestaurantName", DbType="NVarChar(100)")] string restaurantName, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="RowId", DbType="BigInt")] System.Nullable<long> rowId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwLangCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), restaurantName, rowId, pwLangCd);
-			return ((ISingleResult<GetRestaurantSettingByName_BookingResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetTicketPricing")]
 		public ISingleResult<SetTicketPricingResult> SetTicketPricing([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -532,13 +462,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pShowId, pBookingShowId);
 			return ((ISingleResult<GetShowTicketPriceByBookingShowIdResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTicketCollectionPoint_Booking")]
-		public ISingleResult<GetTicketCollectionPoint_BookingResult> GetTicketCollectionPoint_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pwCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pwName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pwStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pwBookingType)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pwCode, pwName, pwStatus, pPageSize, pPageNum, pwLangCd, pwBookingType);
-			return ((ISingleResult<GetTicketCollectionPoint_BookingResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetAllotmentsofFerryRecord")]
@@ -601,13 +524,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBookingRefRid, pLangCd);
 			return ((ISingleResult<GetAdditionalExpenseByBookingRefRidResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSpaList")]
-		public ISingleResult<GetSpaListResult> GetSpaList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pStatus)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pStatus);
-			return ((ISingleResult<GetSpaListResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBookingAirTicketByBookingRid")]
@@ -1995,13 +1911,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<GetDeptRoomActionLogByDeptRespRoomRidResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetHotel_Booking")]
-		public ISingleResult<GetHotel_BookingResult> GetHotel_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pOnlyBaseHotel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pBookingRid)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pOnlyBaseHotel, pBookingRid);
-			return ((ISingleResult<GetHotel_BookingResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTravelPackageTypeForBooking")]
 		public ISingleResult<GetTravelPackageTypeForBookingResult> GetTravelPackageTypeForBooking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
 		{
@@ -2055,6 +1964,83 @@ namespace CRM.Data.DataContext.BookingDataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			return ((ISingleResult<SetProcessCashTransferRefundResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTicketCollectionPoint_Booking")]
+		public ISingleResult<GetTicketCollectionPoint_BookingResult> GetTicketCollectionPoint_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pBookingType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pStatus, pBookingType);
+			return ((ISingleResult<GetTicketCollectionPoint_BookingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentAuthList_ByAgentCodeInForPassenger_Booking")]
+		public ISingleResult<GetAgentAuthList_ByAgentCodeInForPassenger_BookingResult> GetAgentAuthList_ByAgentCodeInForPassenger_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(150)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pType, pStatus, pLangCd);
+			return ((ISingleResult<GetAgentAuthList_ByAgentCodeInForPassenger_BookingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetExpenseType_Booking")]
+		public ISingleResult<GetExpenseType_BookingResult> GetExpenseType_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pStatus, pLangCd);
+			return ((ISingleResult<GetExpenseType_BookingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetExpenseSubtype_Booking")]
+		public ISingleResult<GetExpenseSubtype_BookingResult> GetExpenseSubtype_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pExpenseTypeId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pExpenseTypeId, pStatus, pLangCd);
+			return ((ISingleResult<GetExpenseSubtype_BookingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSpaLst_Booking")]
+		public ISingleResult<GetSpaLst_BookingResult> GetSpaLst_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pStatus)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pStatus);
+			return ((ISingleResult<GetSpaLst_BookingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetShowLst_Booking")]
+		public ISingleResult<GetShowLst_BookingResult> GetShowLst_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pStatus, pLangCd);
+			return ((ISingleResult<GetShowLst_BookingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRestaurantSettings_Booking")]
+		public ISingleResult<GetRestaurantSettings_BookingResult> GetRestaurantSettings_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLangCd);
+			return ((ISingleResult<GetRestaurantSettings_BookingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRestaurantSettingByName_Booking")]
+		public ISingleResult<GetRestaurantSettingByName_BookingResult> GetRestaurantSettingByName_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(Name="RestaurantName", DbType="NVarChar(100)")] string restaurantName, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="RowId", DbType="BigInt")] System.Nullable<long> rowId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), restaurantName, rowId, pLangCd);
+			return ((ISingleResult<GetRestaurantSettingByName_BookingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetServiceCounter_Booking")]
+		public ISingleResult<GetServiceCounter_BookingResult> GetServiceCounter_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLangCd);
+			return ((ISingleResult<GetServiceCounter_BookingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetHotelLst_Booking")]
+		public ISingleResult<GetHotelLst_BookingResult> GetHotelLst_Booking([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pOnlyBaseHotel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pBookingRid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pOnlyBaseHotel, pBookingRid);
+			return ((ISingleResult<GetHotelLst_BookingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTravelAgencyLst_Booking")]
+		public ISingleResult<GetTravelAgencyLst_BookingResult> GetTravelAgencyLst_Booking()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<GetTravelAgencyLst_BookingResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -4198,266 +4184,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 		}
 	}
 	
-	public partial class GetAirportListForBookingResult
-	{
-		
-		private long _RowID;
-		
-		private string _wCName;
-		
-		private string _wEName;
-		
-		private string _wCode;
-		
-		private string _wCityCode;
-		
-		private string _wCity;
-		
-		private string _wLangCd;
-		
-		private string _wRemark;
-		
-		private char _wStatus;
-		
-		private int _wSeqNo;
-		
-		private System.DateTime _wCrtDt;
-		
-		private long _wCrtBy;
-		
-		private System.DateTime _wUpdDt;
-		
-		private long _wUpdBy;
-		
-		public GetAirportListForBookingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEName", DbType="VarChar(200)")]
-		public string wEName
-		{
-			get
-			{
-				return this._wEName;
-			}
-			set
-			{
-				if ((this._wEName != value))
-				{
-					this._wEName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string wCode
-		{
-			get
-			{
-				return this._wCode;
-			}
-			set
-			{
-				if ((this._wCode != value))
-				{
-					this._wCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCityCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wCityCode
-		{
-			get
-			{
-				return this._wCityCode;
-			}
-			set
-			{
-				if ((this._wCityCode != value))
-				{
-					this._wCityCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCity", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wCity
-		{
-			get
-			{
-				return this._wCity;
-			}
-			set
-			{
-				if ((this._wCity != value))
-				{
-					this._wCity = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLangCd", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wLangCd
-		{
-			get
-			{
-				return this._wLangCd;
-			}
-			set
-			{
-				if ((this._wLangCd != value))
-				{
-					this._wLangCd = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
-		public string wRemark
-		{
-			get
-			{
-				return this._wRemark;
-			}
-			set
-			{
-				if ((this._wRemark != value))
-				{
-					this._wRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
-		public int wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCrtDt
-		{
-			get
-			{
-				return this._wCrtDt;
-			}
-			set
-			{
-				if ((this._wCrtDt != value))
-				{
-					this._wCrtDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
-		public long wCrtBy
-		{
-			get
-			{
-				return this._wCrtBy;
-			}
-			set
-			{
-				if ((this._wCrtBy != value))
-				{
-					this._wCrtBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-	}
-	
 	public partial class ActionCheckInServiceResult
 	{
 		
@@ -5122,122 +4848,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 		}
 	}
 	
-	public partial class GetAgentAuthList_ByAgentCodeInForPassenger_BookingResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAgentCode;
-		
-		private string _wCName;
-		
-		private string _ChName;
-		
-		private char _wSex;
-		
-		private string _wTel;
-		
-		public GetAgentAuthList_ByAgentCodeInForPassenger_BookingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
-		public string wAgentCode
-		{
-			get
-			{
-				return this._wAgentCode;
-			}
-			set
-			{
-				if ((this._wAgentCode != value))
-				{
-					this._wAgentCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(40)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChName", DbType="NVarChar(30)")]
-		public string ChName
-		{
-			get
-			{
-				return this._ChName;
-			}
-			set
-			{
-				if ((this._ChName != value))
-				{
-					this._ChName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSex", DbType="Char(1) NOT NULL")]
-		public char wSex
-		{
-			get
-			{
-				return this._wSex;
-			}
-			set
-			{
-				if ((this._wSex != value))
-				{
-					this._wSex = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTel", DbType="NVarChar(150)")]
-		public string wTel
-		{
-			get
-			{
-				return this._wTel;
-			}
-			set
-			{
-				if ((this._wTel != value))
-				{
-					this._wTel = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetMUsr_ById_BookingResult
 	{
 		
@@ -5295,1200 +4905,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetRestaurantSettings_BookingResult
-	{
-		
-		private long _RowID;
-		
-		private string _wName;
-		
-		private string _wLevel;
-		
-		private string _wLevelTitle;
-		
-		private string _wPhone;
-		
-		private System.Nullable<long> _wHotelRid;
-		
-		private string _wWorkHours;
-		
-		private string _wRegionCode;
-		
-		private string _wRegionName;
-		
-		private int _wNoOfSeat;
-		
-		private char _wIsSign;
-		
-		private string _wAddress;
-		
-		private char _wIsBtm;
-		
-		private decimal _wMinCharge;
-		
-		private string _wMenu;
-		
-		private string _wStatus;
-		
-		private int _wSeqNo;
-		
-		private System.DateTime _wCrtDt;
-		
-		private long _wCrtBy;
-		
-		private System.DateTime _wUpdDt;
-		
-		private long _wUpdBy;
-		
-		private string _wCuisine;
-		
-		private string _wAwards;
-		
-		private string _wUpdByCName;
-		
-		private string _wCreatedByCName;
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public GetRestaurantSettings_BookingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string wName
-		{
-			get
-			{
-				return this._wName;
-			}
-			set
-			{
-				if ((this._wName != value))
-				{
-					this._wName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLevel", DbType="VarChar(3)")]
-		public string wLevel
-		{
-			get
-			{
-				return this._wLevel;
-			}
-			set
-			{
-				if ((this._wLevel != value))
-				{
-					this._wLevel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLevelTitle", DbType="NVarChar(50)")]
-		public string wLevelTitle
-		{
-			get
-			{
-				return this._wLevelTitle;
-			}
-			set
-			{
-				if ((this._wLevelTitle != value))
-				{
-					this._wLevelTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhone", DbType="VarChar(50)")]
-		public string wPhone
-		{
-			get
-			{
-				return this._wPhone;
-			}
-			set
-			{
-				if ((this._wPhone != value))
-				{
-					this._wPhone = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHotelRid", DbType="BigInt")]
-		public System.Nullable<long> wHotelRid
-		{
-			get
-			{
-				return this._wHotelRid;
-			}
-			set
-			{
-				if ((this._wHotelRid != value))
-				{
-					this._wHotelRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWorkHours", DbType="NVarChar(400) NOT NULL", CanBeNull=false)]
-		public string wWorkHours
-		{
-			get
-			{
-				return this._wWorkHours;
-			}
-			set
-			{
-				if ((this._wWorkHours != value))
-				{
-					this._wWorkHours = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wRegionCode
-		{
-			get
-			{
-				return this._wRegionCode;
-			}
-			set
-			{
-				if ((this._wRegionCode != value))
-				{
-					this._wRegionCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionName", DbType="NVarChar(50)")]
-		public string wRegionName
-		{
-			get
-			{
-				return this._wRegionName;
-			}
-			set
-			{
-				if ((this._wRegionName != value))
-				{
-					this._wRegionName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNoOfSeat", DbType="Int NOT NULL")]
-		public int wNoOfSeat
-		{
-			get
-			{
-				return this._wNoOfSeat;
-			}
-			set
-			{
-				if ((this._wNoOfSeat != value))
-				{
-					this._wNoOfSeat = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSign", DbType="Char(1) NOT NULL")]
-		public char wIsSign
-		{
-			get
-			{
-				return this._wIsSign;
-			}
-			set
-			{
-				if ((this._wIsSign != value))
-				{
-					this._wIsSign = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAddress", DbType="NVarChar(300) NOT NULL", CanBeNull=false)]
-		public string wAddress
-		{
-			get
-			{
-				return this._wAddress;
-			}
-			set
-			{
-				if ((this._wAddress != value))
-				{
-					this._wAddress = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBtm", DbType="Char(1) NOT NULL")]
-		public char wIsBtm
-		{
-			get
-			{
-				return this._wIsBtm;
-			}
-			set
-			{
-				if ((this._wIsBtm != value))
-				{
-					this._wIsBtm = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMinCharge", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wMinCharge
-		{
-			get
-			{
-				return this._wMinCharge;
-			}
-			set
-			{
-				if ((this._wMinCharge != value))
-				{
-					this._wMinCharge = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMenu", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
-		public string wMenu
-		{
-			get
-			{
-				return this._wMenu;
-			}
-			set
-			{
-				if ((this._wMenu != value))
-				{
-					this._wMenu = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(2) NOT NULL", CanBeNull=false)]
-		public string wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
-		public int wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCrtDt
-		{
-			get
-			{
-				return this._wCrtDt;
-			}
-			set
-			{
-				if ((this._wCrtDt != value))
-				{
-					this._wCrtDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
-		public long wCrtBy
-		{
-			get
-			{
-				return this._wCrtBy;
-			}
-			set
-			{
-				if ((this._wCrtBy != value))
-				{
-					this._wCrtBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCuisine", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wCuisine
-		{
-			get
-			{
-				return this._wCuisine;
-			}
-			set
-			{
-				if ((this._wCuisine != value))
-				{
-					this._wCuisine = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAwards", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string wAwards
-		{
-			get
-			{
-				return this._wAwards;
-			}
-			set
-			{
-				if ((this._wAwards != value))
-				{
-					this._wAwards = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(40)")]
-		public string wUpdByCName
-		{
-			get
-			{
-				return this._wUpdByCName;
-			}
-			set
-			{
-				if ((this._wUpdByCName != value))
-				{
-					this._wUpdByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreatedByCName", DbType="NVarChar(40)")]
-		public string wCreatedByCName
-		{
-			get
-			{
-				return this._wCreatedByCName;
-			}
-			set
-			{
-				if ((this._wCreatedByCName != value))
-				{
-					this._wCreatedByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetTravelAgencyList_BookingResult
-	{
-		
-		private long _RowID;
-		
-		private string _wName;
-		
-		private string _wCode;
-		
-		private char _wIsHotel;
-		
-		private char _wIsAirTic;
-		
-		private char _wIsShowTic;
-		
-		private char _wIsTourGuide;
-		
-		private char _wIsLeading;
-		
-		private char _wIsPickup;
-		
-		private char _wIsShip;
-		
-		private char _wIsHelicopter;
-		
-		private char _wIsPrivatePlane;
-		
-		private char _wIsRestaurant;
-		
-		private char _wIsCheckIn;
-		
-		private char _wIsVisa;
-		
-		private char _wIsTravelPac;
-		
-		private int _wSeqNo;
-		
-		private char _wStatus;
-		
-		private System.DateTime _wCrtDt;
-		
-		private long _wCrtBy;
-		
-		private System.DateTime _wUpdDt;
-		
-		private long _wUpdBy;
-		
-		public GetTravelAgencyList_BookingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string wName
-		{
-			get
-			{
-				return this._wName;
-			}
-			set
-			{
-				if ((this._wName != value))
-				{
-					this._wName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string wCode
-		{
-			get
-			{
-				return this._wCode;
-			}
-			set
-			{
-				if ((this._wCode != value))
-				{
-					this._wCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsHotel", DbType="Char(1) NOT NULL")]
-		public char wIsHotel
-		{
-			get
-			{
-				return this._wIsHotel;
-			}
-			set
-			{
-				if ((this._wIsHotel != value))
-				{
-					this._wIsHotel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAirTic", DbType="Char(1) NOT NULL")]
-		public char wIsAirTic
-		{
-			get
-			{
-				return this._wIsAirTic;
-			}
-			set
-			{
-				if ((this._wIsAirTic != value))
-				{
-					this._wIsAirTic = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsShowTic", DbType="Char(1) NOT NULL")]
-		public char wIsShowTic
-		{
-			get
-			{
-				return this._wIsShowTic;
-			}
-			set
-			{
-				if ((this._wIsShowTic != value))
-				{
-					this._wIsShowTic = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTourGuide", DbType="Char(1) NOT NULL")]
-		public char wIsTourGuide
-		{
-			get
-			{
-				return this._wIsTourGuide;
-			}
-			set
-			{
-				if ((this._wIsTourGuide != value))
-				{
-					this._wIsTourGuide = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsLeading", DbType="Char(1) NOT NULL")]
-		public char wIsLeading
-		{
-			get
-			{
-				return this._wIsLeading;
-			}
-			set
-			{
-				if ((this._wIsLeading != value))
-				{
-					this._wIsLeading = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsPickup", DbType="Char(1) NOT NULL")]
-		public char wIsPickup
-		{
-			get
-			{
-				return this._wIsPickup;
-			}
-			set
-			{
-				if ((this._wIsPickup != value))
-				{
-					this._wIsPickup = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsShip", DbType="Char(1) NOT NULL")]
-		public char wIsShip
-		{
-			get
-			{
-				return this._wIsShip;
-			}
-			set
-			{
-				if ((this._wIsShip != value))
-				{
-					this._wIsShip = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsHelicopter", DbType="Char(1) NOT NULL")]
-		public char wIsHelicopter
-		{
-			get
-			{
-				return this._wIsHelicopter;
-			}
-			set
-			{
-				if ((this._wIsHelicopter != value))
-				{
-					this._wIsHelicopter = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsPrivatePlane", DbType="Char(1) NOT NULL")]
-		public char wIsPrivatePlane
-		{
-			get
-			{
-				return this._wIsPrivatePlane;
-			}
-			set
-			{
-				if ((this._wIsPrivatePlane != value))
-				{
-					this._wIsPrivatePlane = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsRestaurant", DbType="Char(1) NOT NULL")]
-		public char wIsRestaurant
-		{
-			get
-			{
-				return this._wIsRestaurant;
-			}
-			set
-			{
-				if ((this._wIsRestaurant != value))
-				{
-					this._wIsRestaurant = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsCheckIn", DbType="Char(1) NOT NULL")]
-		public char wIsCheckIn
-		{
-			get
-			{
-				return this._wIsCheckIn;
-			}
-			set
-			{
-				if ((this._wIsCheckIn != value))
-				{
-					this._wIsCheckIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsVisa", DbType="Char(1) NOT NULL")]
-		public char wIsVisa
-		{
-			get
-			{
-				return this._wIsVisa;
-			}
-			set
-			{
-				if ((this._wIsVisa != value))
-				{
-					this._wIsVisa = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTravelPac", DbType="Char(1) NOT NULL")]
-		public char wIsTravelPac
-		{
-			get
-			{
-				return this._wIsTravelPac;
-			}
-			set
-			{
-				if ((this._wIsTravelPac != value))
-				{
-					this._wIsTravelPac = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
-		public int wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCrtDt
-		{
-			get
-			{
-				return this._wCrtDt;
-			}
-			set
-			{
-				if ((this._wCrtDt != value))
-				{
-					this._wCrtDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
-		public long wCrtBy
-		{
-			get
-			{
-				return this._wCrtBy;
-			}
-			set
-			{
-				if ((this._wCrtBy != value))
-				{
-					this._wCrtBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetRoute_BookingResult
-	{
-		
-		private long _RowID;
-		
-		private string _wRouteFromCode;
-		
-		private string _wRouteFrom;
-		
-		private string _wRouteToCode;
-		
-		private string _wRouteTitle;
-		
-		private string _wRouteTo;
-		
-		private char _wIsTwoWay;
-		
-		private string _wVehicle;
-		
-		private int _wSeqNo;
-		
-		private System.Nullable<char> _wStatus;
-		
-		private System.DateTime _wCrtDt;
-		
-		private long _wCrtBy;
-		
-		private System.DateTime _wUpdDt;
-		
-		private long _wUpdBy;
-		
-		private string _wUpdByCName;
-		
-		private string _wCreatedByCName;
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public GetRoute_BookingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRouteFromCode", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wRouteFromCode
-		{
-			get
-			{
-				return this._wRouteFromCode;
-			}
-			set
-			{
-				if ((this._wRouteFromCode != value))
-				{
-					this._wRouteFromCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRouteFrom", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wRouteFrom
-		{
-			get
-			{
-				return this._wRouteFrom;
-			}
-			set
-			{
-				if ((this._wRouteFrom != value))
-				{
-					this._wRouteFrom = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRouteToCode", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wRouteToCode
-		{
-			get
-			{
-				return this._wRouteToCode;
-			}
-			set
-			{
-				if ((this._wRouteToCode != value))
-				{
-					this._wRouteToCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRouteTitle", DbType="NVarChar(103) NOT NULL", CanBeNull=false)]
-		public string wRouteTitle
-		{
-			get
-			{
-				return this._wRouteTitle;
-			}
-			set
-			{
-				if ((this._wRouteTitle != value))
-				{
-					this._wRouteTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRouteTo", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wRouteTo
-		{
-			get
-			{
-				return this._wRouteTo;
-			}
-			set
-			{
-				if ((this._wRouteTo != value))
-				{
-					this._wRouteTo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTwoWay", DbType="Char(1) NOT NULL")]
-		public char wIsTwoWay
-		{
-			get
-			{
-				return this._wIsTwoWay;
-			}
-			set
-			{
-				if ((this._wIsTwoWay != value))
-				{
-					this._wIsTwoWay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVehicle", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wVehicle
-		{
-			get
-			{
-				return this._wVehicle;
-			}
-			set
-			{
-				if ((this._wVehicle != value))
-				{
-					this._wVehicle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
-		public int wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1)")]
-		public System.Nullable<char> wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCrtDt
-		{
-			get
-			{
-				return this._wCrtDt;
-			}
-			set
-			{
-				if ((this._wCrtDt != value))
-				{
-					this._wCrtDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
-		public long wCrtBy
-		{
-			get
-			{
-				return this._wCrtBy;
-			}
-			set
-			{
-				if ((this._wCrtBy != value))
-				{
-					this._wCrtBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(40)")]
-		public string wUpdByCName
-		{
-			get
-			{
-				return this._wUpdByCName;
-			}
-			set
-			{
-				if ((this._wUpdByCName != value))
-				{
-					this._wUpdByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreatedByCName", DbType="NVarChar(40)")]
-		public string wCreatedByCName
-		{
-			get
-			{
-				return this._wCreatedByCName;
-			}
-			set
-			{
-				if ((this._wCreatedByCName != value))
-				{
-					this._wCreatedByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
 				}
 			}
 		}
@@ -6971,1128 +5387,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wUpdBy != value))
 				{
 					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(40)")]
-		public string wUpdByCName
-		{
-			get
-			{
-				return this._wUpdByCName;
-			}
-			set
-			{
-				if ((this._wUpdByCName != value))
-				{
-					this._wUpdByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreatedByCName", DbType="NVarChar(40)")]
-		public string wCreatedByCName
-		{
-			get
-			{
-				return this._wCreatedByCName;
-			}
-			set
-			{
-				if ((this._wCreatedByCName != value))
-				{
-					this._wCreatedByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetExpenseType_BookingResult
-	{
-		
-		private long _RowID;
-		
-		private string _wCode;
-		
-		private string _wName;
-		
-		private string _wExpenseCategory;
-		
-		private string _wGiftType;
-		
-		private string _wGiftSubtype;
-		
-		private int _wSeqNo;
-		
-		private char _wStatus;
-		
-		private System.DateTime _wCrtDt;
-		
-		private long _wCrtBy;
-		
-		private System.DateTime _wUpdDt;
-		
-		private long _wUpdBy;
-		
-		private string _wGiftTypeName;
-		
-		private string _wSubGiftTypeName;
-		
-		private string _wExpenseTypeName;
-		
-		private string _wUpdByCName;
-		
-		private string _wCreatedByCName;
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public GetExpenseType_BookingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string wCode
-		{
-			get
-			{
-				return this._wCode;
-			}
-			set
-			{
-				if ((this._wCode != value))
-				{
-					this._wCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wName
-		{
-			get
-			{
-				return this._wName;
-			}
-			set
-			{
-				if ((this._wName != value))
-				{
-					this._wName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpenseCategory", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wExpenseCategory
-		{
-			get
-			{
-				return this._wExpenseCategory;
-			}
-			set
-			{
-				if ((this._wExpenseCategory != value))
-				{
-					this._wExpenseCategory = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wGiftType
-		{
-			get
-			{
-				return this._wGiftType;
-			}
-			set
-			{
-				if ((this._wGiftType != value))
-				{
-					this._wGiftType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftSubtype", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wGiftSubtype
-		{
-			get
-			{
-				return this._wGiftSubtype;
-			}
-			set
-			{
-				if ((this._wGiftSubtype != value))
-				{
-					this._wGiftSubtype = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
-		public int wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCrtDt
-		{
-			get
-			{
-				return this._wCrtDt;
-			}
-			set
-			{
-				if ((this._wCrtDt != value))
-				{
-					this._wCrtDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
-		public long wCrtBy
-		{
-			get
-			{
-				return this._wCrtBy;
-			}
-			set
-			{
-				if ((this._wCrtBy != value))
-				{
-					this._wCrtBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftTypeName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wGiftTypeName
-		{
-			get
-			{
-				return this._wGiftTypeName;
-			}
-			set
-			{
-				if ((this._wGiftTypeName != value))
-				{
-					this._wGiftTypeName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSubGiftTypeName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wSubGiftTypeName
-		{
-			get
-			{
-				return this._wSubGiftTypeName;
-			}
-			set
-			{
-				if ((this._wSubGiftTypeName != value))
-				{
-					this._wSubGiftTypeName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpenseTypeName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wExpenseTypeName
-		{
-			get
-			{
-				return this._wExpenseTypeName;
-			}
-			set
-			{
-				if ((this._wExpenseTypeName != value))
-				{
-					this._wExpenseTypeName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(40)")]
-		public string wUpdByCName
-		{
-			get
-			{
-				return this._wUpdByCName;
-			}
-			set
-			{
-				if ((this._wUpdByCName != value))
-				{
-					this._wUpdByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreatedByCName", DbType="NVarChar(40)")]
-		public string wCreatedByCName
-		{
-			get
-			{
-				return this._wCreatedByCName;
-			}
-			set
-			{
-				if ((this._wCreatedByCName != value))
-				{
-					this._wCreatedByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetExpenseSubtype_BookingResult
-	{
-		
-		private long _RowID;
-		
-		private string _wCode;
-		
-		private string _wName;
-		
-		private long _wExpenseTypeId;
-		
-		private string _wExpenseTypeName;
-		
-		private string _wExpCatCode;
-		
-		private string _wExpCat;
-		
-		private string _wGiftTypeCode;
-		
-		private string _wGiftType;
-		
-		private string _wGiftSubtypeCode;
-		
-		private string _wGiftSubtype;
-		
-		private char _wStatus;
-		
-		private int _wSeqNo;
-		
-		private System.DateTime _wCrtDt;
-		
-		private long _wCrtBy;
-		
-		private System.DateTime _wUpdDt;
-		
-		private long _wUpdBy;
-		
-		private string _wUpdByCName;
-		
-		private string _wCreatedByCName;
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public GetExpenseSubtype_BookingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string wCode
-		{
-			get
-			{
-				return this._wCode;
-			}
-			set
-			{
-				if ((this._wCode != value))
-				{
-					this._wCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wName
-		{
-			get
-			{
-				return this._wName;
-			}
-			set
-			{
-				if ((this._wName != value))
-				{
-					this._wName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpenseTypeId", DbType="BigInt NOT NULL")]
-		public long wExpenseTypeId
-		{
-			get
-			{
-				return this._wExpenseTypeId;
-			}
-			set
-			{
-				if ((this._wExpenseTypeId != value))
-				{
-					this._wExpenseTypeId = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpenseTypeName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wExpenseTypeName
-		{
-			get
-			{
-				return this._wExpenseTypeName;
-			}
-			set
-			{
-				if ((this._wExpenseTypeName != value))
-				{
-					this._wExpenseTypeName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpCatCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wExpCatCode
-		{
-			get
-			{
-				return this._wExpCatCode;
-			}
-			set
-			{
-				if ((this._wExpCatCode != value))
-				{
-					this._wExpCatCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpCat", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wExpCat
-		{
-			get
-			{
-				return this._wExpCat;
-			}
-			set
-			{
-				if ((this._wExpCat != value))
-				{
-					this._wExpCat = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftTypeCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wGiftTypeCode
-		{
-			get
-			{
-				return this._wGiftTypeCode;
-			}
-			set
-			{
-				if ((this._wGiftTypeCode != value))
-				{
-					this._wGiftTypeCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftType", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wGiftType
-		{
-			get
-			{
-				return this._wGiftType;
-			}
-			set
-			{
-				if ((this._wGiftType != value))
-				{
-					this._wGiftType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftSubtypeCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wGiftSubtypeCode
-		{
-			get
-			{
-				return this._wGiftSubtypeCode;
-			}
-			set
-			{
-				if ((this._wGiftSubtypeCode != value))
-				{
-					this._wGiftSubtypeCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftSubtype", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wGiftSubtype
-		{
-			get
-			{
-				return this._wGiftSubtype;
-			}
-			set
-			{
-				if ((this._wGiftSubtype != value))
-				{
-					this._wGiftSubtype = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
-		public int wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCrtDt
-		{
-			get
-			{
-				return this._wCrtDt;
-			}
-			set
-			{
-				if ((this._wCrtDt != value))
-				{
-					this._wCrtDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
-		public long wCrtBy
-		{
-			get
-			{
-				return this._wCrtBy;
-			}
-			set
-			{
-				if ((this._wCrtBy != value))
-				{
-					this._wCrtBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(40)")]
-		public string wUpdByCName
-		{
-			get
-			{
-				return this._wUpdByCName;
-			}
-			set
-			{
-				if ((this._wUpdByCName != value))
-				{
-					this._wUpdByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreatedByCName", DbType="NVarChar(40)")]
-		public string wCreatedByCName
-		{
-			get
-			{
-				return this._wCreatedByCName;
-			}
-			set
-			{
-				if ((this._wCreatedByCName != value))
-				{
-					this._wCreatedByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetShow_BookingResult
-	{
-		
-		private long _RowID;
-		
-		private string _wName;
-		
-		private string _wVenue;
-		
-		private string _wShowCatCode;
-		
-		private System.DateTime _wStartDate;
-		
-		private System.DateTime _wEndDate;
-		
-		private string _wContent;
-		
-		private System.DateTime _wCrtDt;
-		
-		private System.DateTime _wUpdDt;
-		
-		private long _wCrtBy;
-		
-		private long _wUpdBy;
-		
-		private System.DateTime _wPerformanceDt;
-		
-		private int _wSeqNo;
-		
-		private char _wStatus;
-		
-		private char _wIsExtraName;
-		
-		private char _wIsFullDay;
-		
-		private char _wHaveTicket;
-		
-		private string _wTitle;
-		
-		private string _wPerformanceArea;
-		
-		private long _wSupplier;
-		
-		private string _wUpdByCName;
-		
-		private string _wCreatedByCName;
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public GetShow_BookingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wName
-		{
-			get
-			{
-				return this._wName;
-			}
-			set
-			{
-				if ((this._wName != value))
-				{
-					this._wName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVenue", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wVenue
-		{
-			get
-			{
-				return this._wVenue;
-			}
-			set
-			{
-				if ((this._wVenue != value))
-				{
-					this._wVenue = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShowCatCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wShowCatCode
-		{
-			get
-			{
-				return this._wShowCatCode;
-			}
-			set
-			{
-				if ((this._wShowCatCode != value))
-				{
-					this._wShowCatCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStartDate", DbType="Date NOT NULL")]
-		public System.DateTime wStartDate
-		{
-			get
-			{
-				return this._wStartDate;
-			}
-			set
-			{
-				if ((this._wStartDate != value))
-				{
-					this._wStartDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEndDate", DbType="Date NOT NULL")]
-		public System.DateTime wEndDate
-		{
-			get
-			{
-				return this._wEndDate;
-			}
-			set
-			{
-				if ((this._wEndDate != value))
-				{
-					this._wEndDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContent", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
-		public string wContent
-		{
-			get
-			{
-				return this._wContent;
-			}
-			set
-			{
-				if ((this._wContent != value))
-				{
-					this._wContent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCrtDt
-		{
-			get
-			{
-				return this._wCrtDt;
-			}
-			set
-			{
-				if ((this._wCrtDt != value))
-				{
-					this._wCrtDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
-		public long wCrtBy
-		{
-			get
-			{
-				return this._wCrtBy;
-			}
-			set
-			{
-				if ((this._wCrtBy != value))
-				{
-					this._wCrtBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPerformanceDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wPerformanceDt
-		{
-			get
-			{
-				return this._wPerformanceDt;
-			}
-			set
-			{
-				if ((this._wPerformanceDt != value))
-				{
-					this._wPerformanceDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
-		public int wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsExtraName", DbType="Char(1) NOT NULL")]
-		public char wIsExtraName
-		{
-			get
-			{
-				return this._wIsExtraName;
-			}
-			set
-			{
-				if ((this._wIsExtraName != value))
-				{
-					this._wIsExtraName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsFullDay", DbType="Char(1) NOT NULL")]
-		public char wIsFullDay
-		{
-			get
-			{
-				return this._wIsFullDay;
-			}
-			set
-			{
-				if ((this._wIsFullDay != value))
-				{
-					this._wIsFullDay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHaveTicket", DbType="Char(1) NOT NULL")]
-		public char wHaveTicket
-		{
-			get
-			{
-				return this._wHaveTicket;
-			}
-			set
-			{
-				if ((this._wHaveTicket != value))
-				{
-					this._wHaveTicket = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(50)")]
-		public string wTitle
-		{
-			get
-			{
-				return this._wTitle;
-			}
-			set
-			{
-				if ((this._wTitle != value))
-				{
-					this._wTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPerformanceArea", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string wPerformanceArea
-		{
-			get
-			{
-				return this._wPerformanceArea;
-			}
-			set
-			{
-				if ((this._wPerformanceArea != value))
-				{
-					this._wPerformanceArea = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSupplier", DbType="BigInt NOT NULL")]
-		public long wSupplier
-		{
-			get
-			{
-				return this._wSupplier;
-			}
-			set
-			{
-				if ((this._wSupplier != value))
-				{
-					this._wSupplier = value;
 				}
 			}
 		}
@@ -10074,446 +7368,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 		}
 	}
 	
-	public partial class GetServiceCounter_BookingResult
-	{
-		
-		private long _RowID;
-		
-		private string _wCode;
-		
-		private string _wName;
-		
-		private System.Nullable<int> _wSmsRoomID;
-		
-		private int _wRollexCompNo;
-		
-		private string _wRollexCompName;
-		
-		private string _wRegion;
-		
-		private string _RegionTitle;
-		
-		private string _wDefaultHotelCode;
-		
-		private string _wCollectionPointCd;
-		
-		private string _wCurrCode;
-		
-		private string _wRemark;
-		
-		private char _wStatus;
-		
-		private int _wSeqNo;
-		
-		private string _wStoreAgentCodeIn;
-		
-		private string _wStoreAgentCodeIn_Display;
-		
-		private decimal _wHandlingFee;
-		
-		private System.DateTime _wCrtDt;
-		
-		private long _wCrtBy;
-		
-		private System.DateTime _wUpdDt;
-		
-		private long _wUpdBy;
-		
-		private string _wUpdByCName;
-		
-		private string _wCreatedByCName;
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public GetServiceCounter_BookingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wCode
-		{
-			get
-			{
-				return this._wCode;
-			}
-			set
-			{
-				if ((this._wCode != value))
-				{
-					this._wCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
-		public string wName
-		{
-			get
-			{
-				return this._wName;
-			}
-			set
-			{
-				if ((this._wName != value))
-				{
-					this._wName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSmsRoomID", DbType="Int")]
-		public System.Nullable<int> wSmsRoomID
-		{
-			get
-			{
-				return this._wSmsRoomID;
-			}
-			set
-			{
-				if ((this._wSmsRoomID != value))
-				{
-					this._wSmsRoomID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollexCompNo", DbType="Int NOT NULL")]
-		public int wRollexCompNo
-		{
-			get
-			{
-				return this._wRollexCompNo;
-			}
-			set
-			{
-				if ((this._wRollexCompNo != value))
-				{
-					this._wRollexCompNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollexCompName", DbType="NVarChar(30)")]
-		public string wRollexCompName
-		{
-			get
-			{
-				return this._wRollexCompName;
-			}
-			set
-			{
-				if ((this._wRollexCompName != value))
-				{
-					this._wRollexCompName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegion", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string wRegion
-		{
-			get
-			{
-				return this._wRegion;
-			}
-			set
-			{
-				if ((this._wRegion != value))
-				{
-					this._wRegion = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RegionTitle", DbType="NVarChar(50)")]
-		public string RegionTitle
-		{
-			get
-			{
-				return this._RegionTitle;
-			}
-			set
-			{
-				if ((this._RegionTitle != value))
-				{
-					this._RegionTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDefaultHotelCode", DbType="NVarChar(20)")]
-		public string wDefaultHotelCode
-		{
-			get
-			{
-				return this._wDefaultHotelCode;
-			}
-			set
-			{
-				if ((this._wDefaultHotelCode != value))
-				{
-					this._wDefaultHotelCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCollectionPointCd", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wCollectionPointCd
-		{
-			get
-			{
-				return this._wCollectionPointCd;
-			}
-			set
-			{
-				if ((this._wCollectionPointCd != value))
-				{
-					this._wCollectionPointCd = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
-		public string wCurrCode
-		{
-			get
-			{
-				return this._wCurrCode;
-			}
-			set
-			{
-				if ((this._wCurrCode != value))
-				{
-					this._wCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(500)")]
-		public string wRemark
-		{
-			get
-			{
-				return this._wRemark;
-			}
-			set
-			{
-				if ((this._wRemark != value))
-				{
-					this._wRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
-		public int wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wStoreAgentCodeIn
-		{
-			get
-			{
-				return this._wStoreAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wStoreAgentCodeIn != value))
-				{
-					this._wStoreAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreAgentCodeIn_Display", DbType="NVarChar(30)")]
-		public string wStoreAgentCodeIn_Display
-		{
-			get
-			{
-				return this._wStoreAgentCodeIn_Display;
-			}
-			set
-			{
-				if ((this._wStoreAgentCodeIn_Display != value))
-				{
-					this._wStoreAgentCodeIn_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHandlingFee", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wHandlingFee
-		{
-			get
-			{
-				return this._wHandlingFee;
-			}
-			set
-			{
-				if ((this._wHandlingFee != value))
-				{
-					this._wHandlingFee = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCrtDt
-		{
-			get
-			{
-				return this._wCrtDt;
-			}
-			set
-			{
-				if ((this._wCrtDt != value))
-				{
-					this._wCrtDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
-		public long wCrtBy
-		{
-			get
-			{
-				return this._wCrtBy;
-			}
-			set
-			{
-				if ((this._wCrtBy != value))
-				{
-					this._wCrtBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(40)")]
-		public string wUpdByCName
-		{
-			get
-			{
-				return this._wUpdByCName;
-			}
-			set
-			{
-				if ((this._wUpdByCName != value))
-				{
-					this._wUpdByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreatedByCName", DbType="NVarChar(40)")]
-		public string wCreatedByCName
-		{
-			get
-			{
-				return this._wCreatedByCName;
-			}
-			set
-			{
-				if ((this._wCreatedByCName != value))
-				{
-					this._wCreatedByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetAllotmentTicketResult
 	{
 		
@@ -11940,464 +8794,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 		}
 	}
 	
-	public partial class GetRestaurantSettingByName_BookingResult
-	{
-		
-		private long _RowID;
-		
-		private string _wName;
-		
-		private string _wCuisine;
-		
-		private string _wLevel;
-		
-		private string _wGrade;
-		
-		private string _wPhone;
-		
-		private System.Nullable<long> _wHotelRid;
-		
-		private string _wAddress;
-		
-		private string _wWorkHours;
-		
-		private string _wRegion;
-		
-		private int _wNoOfSeat;
-		
-		private char _wIsSign;
-		
-		private char _wIsBtm;
-		
-		private decimal _wMinCharge;
-		
-		private string _wMenu;
-		
-		private string _wStatus;
-		
-		private int _wSeqNo;
-		
-		private System.DateTime _wCrtDt;
-		
-		private System.DateTime _wUpdDt;
-		
-		private long _wUpdBy;
-		
-		private long _wCrtBy;
-		
-		private string _wAwards;
-		
-		private string _wDressRequire;
-		
-		private string _wUpdByName;
-		
-		private string _wCrtByName;
-		
-		public GetRestaurantSettingByName_BookingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string wName
-		{
-			get
-			{
-				return this._wName;
-			}
-			set
-			{
-				if ((this._wName != value))
-				{
-					this._wName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCuisine", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wCuisine
-		{
-			get
-			{
-				return this._wCuisine;
-			}
-			set
-			{
-				if ((this._wCuisine != value))
-				{
-					this._wCuisine = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLevel", DbType="VarChar(3)")]
-		public string wLevel
-		{
-			get
-			{
-				return this._wLevel;
-			}
-			set
-			{
-				if ((this._wLevel != value))
-				{
-					this._wLevel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGrade", DbType="NVarChar(50)")]
-		public string wGrade
-		{
-			get
-			{
-				return this._wGrade;
-			}
-			set
-			{
-				if ((this._wGrade != value))
-				{
-					this._wGrade = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhone", DbType="VarChar(50)")]
-		public string wPhone
-		{
-			get
-			{
-				return this._wPhone;
-			}
-			set
-			{
-				if ((this._wPhone != value))
-				{
-					this._wPhone = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHotelRid", DbType="BigInt")]
-		public System.Nullable<long> wHotelRid
-		{
-			get
-			{
-				return this._wHotelRid;
-			}
-			set
-			{
-				if ((this._wHotelRid != value))
-				{
-					this._wHotelRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAddress", DbType="NVarChar(300) NOT NULL", CanBeNull=false)]
-		public string wAddress
-		{
-			get
-			{
-				return this._wAddress;
-			}
-			set
-			{
-				if ((this._wAddress != value))
-				{
-					this._wAddress = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWorkHours", DbType="NVarChar(400) NOT NULL", CanBeNull=false)]
-		public string wWorkHours
-		{
-			get
-			{
-				return this._wWorkHours;
-			}
-			set
-			{
-				if ((this._wWorkHours != value))
-				{
-					this._wWorkHours = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegion", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wRegion
-		{
-			get
-			{
-				return this._wRegion;
-			}
-			set
-			{
-				if ((this._wRegion != value))
-				{
-					this._wRegion = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNoOfSeat", DbType="Int NOT NULL")]
-		public int wNoOfSeat
-		{
-			get
-			{
-				return this._wNoOfSeat;
-			}
-			set
-			{
-				if ((this._wNoOfSeat != value))
-				{
-					this._wNoOfSeat = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSign", DbType="Char(1) NOT NULL")]
-		public char wIsSign
-		{
-			get
-			{
-				return this._wIsSign;
-			}
-			set
-			{
-				if ((this._wIsSign != value))
-				{
-					this._wIsSign = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBtm", DbType="Char(1) NOT NULL")]
-		public char wIsBtm
-		{
-			get
-			{
-				return this._wIsBtm;
-			}
-			set
-			{
-				if ((this._wIsBtm != value))
-				{
-					this._wIsBtm = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMinCharge", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wMinCharge
-		{
-			get
-			{
-				return this._wMinCharge;
-			}
-			set
-			{
-				if ((this._wMinCharge != value))
-				{
-					this._wMinCharge = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMenu", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
-		public string wMenu
-		{
-			get
-			{
-				return this._wMenu;
-			}
-			set
-			{
-				if ((this._wMenu != value))
-				{
-					this._wMenu = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(2) NOT NULL", CanBeNull=false)]
-		public string wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
-		public int wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCrtDt
-		{
-			get
-			{
-				return this._wCrtDt;
-			}
-			set
-			{
-				if ((this._wCrtDt != value))
-				{
-					this._wCrtDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
-		public long wCrtBy
-		{
-			get
-			{
-				return this._wCrtBy;
-			}
-			set
-			{
-				if ((this._wCrtBy != value))
-				{
-					this._wCrtBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAwards", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string wAwards
-		{
-			get
-			{
-				return this._wAwards;
-			}
-			set
-			{
-				if ((this._wAwards != value))
-				{
-					this._wAwards = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDressRequire", DbType="NVarChar(500)")]
-		public string wDressRequire
-		{
-			get
-			{
-				return this._wDressRequire;
-			}
-			set
-			{
-				if ((this._wDressRequire != value))
-				{
-					this._wDressRequire = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByName", DbType="NVarChar(40)")]
-		public string wUpdByName
-		{
-			get
-			{
-				return this._wUpdByName;
-			}
-			set
-			{
-				if ((this._wUpdByName != value))
-				{
-					this._wUpdByName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtByName", DbType="NVarChar(40)")]
-		public string wCrtByName
-		{
-			get
-			{
-				return this._wCrtByName;
-			}
-			set
-			{
-				if ((this._wCrtByName != value))
-				{
-					this._wCrtByName = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SetTicketPricingResult
 	{
 		
@@ -13075,338 +9471,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wUpdBy != value))
 				{
 					this._wUpdBy = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetTicketCollectionPoint_BookingResult
-	{
-		
-		private long _RowID;
-		
-		private string _wName;
-		
-		private string _wCode;
-		
-		private char _wHasFerryTic;
-		
-		private char _wHasAirTic;
-		
-		private char _wHasCheckInService;
-		
-		private char _wHasShowTic;
-		
-		private char _wHasVisa;
-		
-		private int _wSeqNo;
-		
-		private char _wStatus;
-		
-		private System.DateTime _wCrtDt;
-		
-		private long _wCrtBy;
-		
-		private System.DateTime _wUpdDt;
-		
-		private long _wUpdBy;
-		
-		private string _wAddress;
-		
-		private string _wUpdByCName;
-		
-		private string _wCreatedByCName;
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public GetTicketCollectionPoint_BookingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wName
-		{
-			get
-			{
-				return this._wName;
-			}
-			set
-			{
-				if ((this._wName != value))
-				{
-					this._wName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string wCode
-		{
-			get
-			{
-				return this._wCode;
-			}
-			set
-			{
-				if ((this._wCode != value))
-				{
-					this._wCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasFerryTic", DbType="Char(1) NOT NULL")]
-		public char wHasFerryTic
-		{
-			get
-			{
-				return this._wHasFerryTic;
-			}
-			set
-			{
-				if ((this._wHasFerryTic != value))
-				{
-					this._wHasFerryTic = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasAirTic", DbType="Char(1) NOT NULL")]
-		public char wHasAirTic
-		{
-			get
-			{
-				return this._wHasAirTic;
-			}
-			set
-			{
-				if ((this._wHasAirTic != value))
-				{
-					this._wHasAirTic = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasCheckInService", DbType="Char(1) NOT NULL")]
-		public char wHasCheckInService
-		{
-			get
-			{
-				return this._wHasCheckInService;
-			}
-			set
-			{
-				if ((this._wHasCheckInService != value))
-				{
-					this._wHasCheckInService = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasShowTic", DbType="Char(1) NOT NULL")]
-		public char wHasShowTic
-		{
-			get
-			{
-				return this._wHasShowTic;
-			}
-			set
-			{
-				if ((this._wHasShowTic != value))
-				{
-					this._wHasShowTic = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasVisa", DbType="Char(1) NOT NULL")]
-		public char wHasVisa
-		{
-			get
-			{
-				return this._wHasVisa;
-			}
-			set
-			{
-				if ((this._wHasVisa != value))
-				{
-					this._wHasVisa = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
-		public int wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCrtDt
-		{
-			get
-			{
-				return this._wCrtDt;
-			}
-			set
-			{
-				if ((this._wCrtDt != value))
-				{
-					this._wCrtDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
-		public long wCrtBy
-		{
-			get
-			{
-				return this._wCrtBy;
-			}
-			set
-			{
-				if ((this._wCrtBy != value))
-				{
-					this._wCrtBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAddress", DbType="NVarChar(500)")]
-		public string wAddress
-		{
-			get
-			{
-				return this._wAddress;
-			}
-			set
-			{
-				if ((this._wAddress != value))
-				{
-					this._wAddress = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(40)")]
-		public string wUpdByCName
-		{
-			get
-			{
-				return this._wUpdByCName;
-			}
-			set
-			{
-				if ((this._wUpdByCName != value))
-				{
-					this._wUpdByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreatedByCName", DbType="NVarChar(40)")]
-		public string wCreatedByCName
-		{
-			get
-			{
-				return this._wCreatedByCName;
-			}
-			set
-			{
-				if ((this._wCreatedByCName != value))
-				{
-					this._wCreatedByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
 				}
 			}
 		}
@@ -16423,68 +12487,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wPersonRid != value))
 				{
 					this._wPersonRid = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetSpaListResult
-	{
-		
-		private long _RowID;
-		
-		private string _wName;
-		
-		private char _wStatus;
-		
-		public GetSpaListResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string wName
-		{
-			get
-			{
-				return this._wName;
-			}
-			set
-			{
-				if ((this._wName != value))
-				{
-					this._wName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
 				}
 			}
 		}
@@ -89288,230 +85290,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 		}
 	}
 	
-	public partial class GetHotel_BookingResult
-	{
-		
-		private int _wSeqNo;
-		
-		private long _RowID;
-		
-		private string _wCode;
-		
-		private string _wName;
-		
-		private string _wEname;
-		
-		private string _wJname;
-		
-		private string _wThname;
-		
-		private string _wKname;
-		
-		private string _wRegion;
-		
-		private string _wCurrCode;
-		
-		private char _wIsBase;
-		
-		private char _wStatus;
-		
-		public GetHotel_BookingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
-		public int wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string wCode
-		{
-			get
-			{
-				return this._wCode;
-			}
-			set
-			{
-				if ((this._wCode != value))
-				{
-					this._wCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string wName
-		{
-			get
-			{
-				return this._wName;
-			}
-			set
-			{
-				if ((this._wName != value))
-				{
-					this._wName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEname", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string wEname
-		{
-			get
-			{
-				return this._wEname;
-			}
-			set
-			{
-				if ((this._wEname != value))
-				{
-					this._wEname = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wJname", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string wJname
-		{
-			get
-			{
-				return this._wJname;
-			}
-			set
-			{
-				if ((this._wJname != value))
-				{
-					this._wJname = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wThname", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string wThname
-		{
-			get
-			{
-				return this._wThname;
-			}
-			set
-			{
-				if ((this._wThname != value))
-				{
-					this._wThname = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wKname", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string wKname
-		{
-			get
-			{
-				return this._wKname;
-			}
-			set
-			{
-				if ((this._wKname != value))
-				{
-					this._wKname = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegion", DbType="VarChar(20)")]
-		public string wRegion
-		{
-			get
-			{
-				return this._wRegion;
-			}
-			set
-			{
-				if ((this._wRegion != value))
-				{
-					this._wRegion = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
-		public string wCurrCode
-		{
-			get
-			{
-				return this._wCurrCode;
-			}
-			set
-			{
-				if ((this._wCurrCode != value))
-				{
-					this._wCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBase", DbType="Char(1) NOT NULL")]
-		public char wIsBase
-		{
-			get
-			{
-				return this._wIsBase;
-			}
-			set
-			{
-				if ((this._wIsBase != value))
-				{
-					this._wIsBase = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetTravelPackageTypeForBookingResult
 	{
 		
@@ -91705,6 +87483,2758 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetTicketCollectionPoint_BookingResult
+	{
+		
+		private long _RowID;
+		
+		private string _wName;
+		
+		private string _wCode;
+		
+		private char _wHasFerryTic;
+		
+		private char _wHasAirTic;
+		
+		private char _wHasCheckInService;
+		
+		private char _wHasShowTic;
+		
+		private char _wHasVisa;
+		
+		private int _wSeqNo;
+		
+		private char _wStatus;
+		
+		private string _wAddress;
+		
+		public GetTicketCollectionPoint_BookingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasFerryTic", DbType="Char(1) NOT NULL")]
+		public char wHasFerryTic
+		{
+			get
+			{
+				return this._wHasFerryTic;
+			}
+			set
+			{
+				if ((this._wHasFerryTic != value))
+				{
+					this._wHasFerryTic = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasAirTic", DbType="Char(1) NOT NULL")]
+		public char wHasAirTic
+		{
+			get
+			{
+				return this._wHasAirTic;
+			}
+			set
+			{
+				if ((this._wHasAirTic != value))
+				{
+					this._wHasAirTic = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasCheckInService", DbType="Char(1) NOT NULL")]
+		public char wHasCheckInService
+		{
+			get
+			{
+				return this._wHasCheckInService;
+			}
+			set
+			{
+				if ((this._wHasCheckInService != value))
+				{
+					this._wHasCheckInService = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasShowTic", DbType="Char(1) NOT NULL")]
+		public char wHasShowTic
+		{
+			get
+			{
+				return this._wHasShowTic;
+			}
+			set
+			{
+				if ((this._wHasShowTic != value))
+				{
+					this._wHasShowTic = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasVisa", DbType="Char(1) NOT NULL")]
+		public char wHasVisa
+		{
+			get
+			{
+				return this._wHasVisa;
+			}
+			set
+			{
+				if ((this._wHasVisa != value))
+				{
+					this._wHasVisa = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
+		public int wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAddress", DbType="NVarChar(500)")]
+		public string wAddress
+		{
+			get
+			{
+				return this._wAddress;
+			}
+			set
+			{
+				if ((this._wAddress != value))
+				{
+					this._wAddress = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentAuthList_ByAgentCodeInForPassenger_BookingResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode;
+		
+		private string _wCName;
+		
+		private string _ChName;
+		
+		private char _wSex;
+		
+		private string _wTel;
+		
+		public GetAgentAuthList_ByAgentCodeInForPassenger_BookingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChName", DbType="NVarChar(50)")]
+		public string ChName
+		{
+			get
+			{
+				return this._ChName;
+			}
+			set
+			{
+				if ((this._ChName != value))
+				{
+					this._ChName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSex", DbType="Char(1) NOT NULL")]
+		public char wSex
+		{
+			get
+			{
+				return this._wSex;
+			}
+			set
+			{
+				if ((this._wSex != value))
+				{
+					this._wSex = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTel", DbType="NVarChar(150)")]
+		public string wTel
+		{
+			get
+			{
+				return this._wTel;
+			}
+			set
+			{
+				if ((this._wTel != value))
+				{
+					this._wTel = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetExpenseType_BookingResult
+	{
+		
+		private long _RowID;
+		
+		private string _wCode;
+		
+		private string _wName;
+		
+		private string _wExpenseCategory;
+		
+		private string _wGiftType;
+		
+		private string _wGiftSubtype;
+		
+		private int _wSeqNo;
+		
+		private char _wStatus;
+		
+		private string _wGiftTypeName;
+		
+		private string _wSubGiftTypeName;
+		
+		private string _wExpenseTypeName;
+		
+		public GetExpenseType_BookingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpenseCategory", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wExpenseCategory
+		{
+			get
+			{
+				return this._wExpenseCategory;
+			}
+			set
+			{
+				if ((this._wExpenseCategory != value))
+				{
+					this._wExpenseCategory = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wGiftType
+		{
+			get
+			{
+				return this._wGiftType;
+			}
+			set
+			{
+				if ((this._wGiftType != value))
+				{
+					this._wGiftType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftSubtype", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wGiftSubtype
+		{
+			get
+			{
+				return this._wGiftSubtype;
+			}
+			set
+			{
+				if ((this._wGiftSubtype != value))
+				{
+					this._wGiftSubtype = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
+		public int wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftTypeName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wGiftTypeName
+		{
+			get
+			{
+				return this._wGiftTypeName;
+			}
+			set
+			{
+				if ((this._wGiftTypeName != value))
+				{
+					this._wGiftTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSubGiftTypeName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wSubGiftTypeName
+		{
+			get
+			{
+				return this._wSubGiftTypeName;
+			}
+			set
+			{
+				if ((this._wSubGiftTypeName != value))
+				{
+					this._wSubGiftTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpenseTypeName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wExpenseTypeName
+		{
+			get
+			{
+				return this._wExpenseTypeName;
+			}
+			set
+			{
+				if ((this._wExpenseTypeName != value))
+				{
+					this._wExpenseTypeName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetExpenseSubtype_BookingResult
+	{
+		
+		private long _RowID;
+		
+		private string _wCode;
+		
+		private string _wName;
+		
+		private long _wExpenseTypeId;
+		
+		private string _wExpenseTypeName;
+		
+		private string _wExpCatCode;
+		
+		private string _wExpCat;
+		
+		private string _wGiftTypeCode;
+		
+		private string _wGiftType;
+		
+		private string _wGiftSubtypeCode;
+		
+		private string _wGiftSubtype;
+		
+		private char _wStatus;
+		
+		private int _wSeqNo;
+		
+		public GetExpenseSubtype_BookingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpenseTypeId", DbType="BigInt NOT NULL")]
+		public long wExpenseTypeId
+		{
+			get
+			{
+				return this._wExpenseTypeId;
+			}
+			set
+			{
+				if ((this._wExpenseTypeId != value))
+				{
+					this._wExpenseTypeId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpenseTypeName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wExpenseTypeName
+		{
+			get
+			{
+				return this._wExpenseTypeName;
+			}
+			set
+			{
+				if ((this._wExpenseTypeName != value))
+				{
+					this._wExpenseTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpCatCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wExpCatCode
+		{
+			get
+			{
+				return this._wExpCatCode;
+			}
+			set
+			{
+				if ((this._wExpCatCode != value))
+				{
+					this._wExpCatCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpCat", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wExpCat
+		{
+			get
+			{
+				return this._wExpCat;
+			}
+			set
+			{
+				if ((this._wExpCat != value))
+				{
+					this._wExpCat = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftTypeCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wGiftTypeCode
+		{
+			get
+			{
+				return this._wGiftTypeCode;
+			}
+			set
+			{
+				if ((this._wGiftTypeCode != value))
+				{
+					this._wGiftTypeCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftType", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wGiftType
+		{
+			get
+			{
+				return this._wGiftType;
+			}
+			set
+			{
+				if ((this._wGiftType != value))
+				{
+					this._wGiftType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftSubtypeCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wGiftSubtypeCode
+		{
+			get
+			{
+				return this._wGiftSubtypeCode;
+			}
+			set
+			{
+				if ((this._wGiftSubtypeCode != value))
+				{
+					this._wGiftSubtypeCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftSubtype", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wGiftSubtype
+		{
+			get
+			{
+				return this._wGiftSubtype;
+			}
+			set
+			{
+				if ((this._wGiftSubtype != value))
+				{
+					this._wGiftSubtype = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
+		public int wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSpaLst_BookingResult
+	{
+		
+		private long _RowID;
+		
+		private string _wName;
+		
+		private char _wStatus;
+		
+		public GetSpaLst_BookingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetShowLst_BookingResult
+	{
+		
+		private long _RowID;
+		
+		private string _wName;
+		
+		private string _wVenue;
+		
+		private string _wShowCatCode;
+		
+		private System.DateTime _wStartDate;
+		
+		private System.DateTime _wEndDate;
+		
+		private string _wContent;
+		
+		private System.DateTime _wPerformanceDt;
+		
+		private char _wIsExtraName;
+		
+		private char _wIsFullDay;
+		
+		private char _wHaveTicket;
+		
+		private string _wPerformanceArea;
+		
+		private long _wSupplier;
+		
+		private int _wSeqNo;
+		
+		private char _wStatus;
+		
+		public GetShowLst_BookingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVenue", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wVenue
+		{
+			get
+			{
+				return this._wVenue;
+			}
+			set
+			{
+				if ((this._wVenue != value))
+				{
+					this._wVenue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShowCatCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wShowCatCode
+		{
+			get
+			{
+				return this._wShowCatCode;
+			}
+			set
+			{
+				if ((this._wShowCatCode != value))
+				{
+					this._wShowCatCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStartDate", DbType="Date NOT NULL")]
+		public System.DateTime wStartDate
+		{
+			get
+			{
+				return this._wStartDate;
+			}
+			set
+			{
+				if ((this._wStartDate != value))
+				{
+					this._wStartDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEndDate", DbType="Date NOT NULL")]
+		public System.DateTime wEndDate
+		{
+			get
+			{
+				return this._wEndDate;
+			}
+			set
+			{
+				if ((this._wEndDate != value))
+				{
+					this._wEndDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContent", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string wContent
+		{
+			get
+			{
+				return this._wContent;
+			}
+			set
+			{
+				if ((this._wContent != value))
+				{
+					this._wContent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPerformanceDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wPerformanceDt
+		{
+			get
+			{
+				return this._wPerformanceDt;
+			}
+			set
+			{
+				if ((this._wPerformanceDt != value))
+				{
+					this._wPerformanceDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsExtraName", DbType="Char(1) NOT NULL")]
+		public char wIsExtraName
+		{
+			get
+			{
+				return this._wIsExtraName;
+			}
+			set
+			{
+				if ((this._wIsExtraName != value))
+				{
+					this._wIsExtraName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsFullDay", DbType="Char(1) NOT NULL")]
+		public char wIsFullDay
+		{
+			get
+			{
+				return this._wIsFullDay;
+			}
+			set
+			{
+				if ((this._wIsFullDay != value))
+				{
+					this._wIsFullDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHaveTicket", DbType="Char(1) NOT NULL")]
+		public char wHaveTicket
+		{
+			get
+			{
+				return this._wHaveTicket;
+			}
+			set
+			{
+				if ((this._wHaveTicket != value))
+				{
+					this._wHaveTicket = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPerformanceArea", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wPerformanceArea
+		{
+			get
+			{
+				return this._wPerformanceArea;
+			}
+			set
+			{
+				if ((this._wPerformanceArea != value))
+				{
+					this._wPerformanceArea = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSupplier", DbType="BigInt NOT NULL")]
+		public long wSupplier
+		{
+			get
+			{
+				return this._wSupplier;
+			}
+			set
+			{
+				if ((this._wSupplier != value))
+				{
+					this._wSupplier = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
+		public int wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRestaurantSettings_BookingResult
+	{
+		
+		private long _RowID;
+		
+		private string _wName;
+		
+		private string _wLevel;
+		
+		private string _wLevelTitle;
+		
+		private string _wPhone;
+		
+		private System.Nullable<long> _wHotelRid;
+		
+		private string _wWorkHours;
+		
+		private string _wRegionCode;
+		
+		private string _wRegionName;
+		
+		private int _wNoOfSeat;
+		
+		private char _wIsSign;
+		
+		private string _wAddress;
+		
+		private char _wIsBtm;
+		
+		private decimal _wMinCharge;
+		
+		private string _wMenu;
+		
+		private string _wStatus;
+		
+		private int _wSeqNo;
+		
+		private System.DateTime _wCrtDt;
+		
+		private long _wCrtBy;
+		
+		private System.DateTime _wUpdDt;
+		
+		private long _wUpdBy;
+		
+		private string _wCuisine;
+		
+		private string _wAwards;
+		
+		public GetRestaurantSettings_BookingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLevel", DbType="VarChar(3)")]
+		public string wLevel
+		{
+			get
+			{
+				return this._wLevel;
+			}
+			set
+			{
+				if ((this._wLevel != value))
+				{
+					this._wLevel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLevelTitle", DbType="NVarChar(50)")]
+		public string wLevelTitle
+		{
+			get
+			{
+				return this._wLevelTitle;
+			}
+			set
+			{
+				if ((this._wLevelTitle != value))
+				{
+					this._wLevelTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhone", DbType="VarChar(50)")]
+		public string wPhone
+		{
+			get
+			{
+				return this._wPhone;
+			}
+			set
+			{
+				if ((this._wPhone != value))
+				{
+					this._wPhone = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHotelRid", DbType="BigInt")]
+		public System.Nullable<long> wHotelRid
+		{
+			get
+			{
+				return this._wHotelRid;
+			}
+			set
+			{
+				if ((this._wHotelRid != value))
+				{
+					this._wHotelRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWorkHours", DbType="NVarChar(400) NOT NULL", CanBeNull=false)]
+		public string wWorkHours
+		{
+			get
+			{
+				return this._wWorkHours;
+			}
+			set
+			{
+				if ((this._wWorkHours != value))
+				{
+					this._wWorkHours = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wRegionCode
+		{
+			get
+			{
+				return this._wRegionCode;
+			}
+			set
+			{
+				if ((this._wRegionCode != value))
+				{
+					this._wRegionCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionName", DbType="NVarChar(50)")]
+		public string wRegionName
+		{
+			get
+			{
+				return this._wRegionName;
+			}
+			set
+			{
+				if ((this._wRegionName != value))
+				{
+					this._wRegionName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNoOfSeat", DbType="Int NOT NULL")]
+		public int wNoOfSeat
+		{
+			get
+			{
+				return this._wNoOfSeat;
+			}
+			set
+			{
+				if ((this._wNoOfSeat != value))
+				{
+					this._wNoOfSeat = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSign", DbType="Char(1) NOT NULL")]
+		public char wIsSign
+		{
+			get
+			{
+				return this._wIsSign;
+			}
+			set
+			{
+				if ((this._wIsSign != value))
+				{
+					this._wIsSign = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAddress", DbType="NVarChar(300) NOT NULL", CanBeNull=false)]
+		public string wAddress
+		{
+			get
+			{
+				return this._wAddress;
+			}
+			set
+			{
+				if ((this._wAddress != value))
+				{
+					this._wAddress = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBtm", DbType="Char(1) NOT NULL")]
+		public char wIsBtm
+		{
+			get
+			{
+				return this._wIsBtm;
+			}
+			set
+			{
+				if ((this._wIsBtm != value))
+				{
+					this._wIsBtm = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMinCharge", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wMinCharge
+		{
+			get
+			{
+				return this._wMinCharge;
+			}
+			set
+			{
+				if ((this._wMinCharge != value))
+				{
+					this._wMinCharge = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMenu", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string wMenu
+		{
+			get
+			{
+				return this._wMenu;
+			}
+			set
+			{
+				if ((this._wMenu != value))
+				{
+					this._wMenu = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(2) NOT NULL", CanBeNull=false)]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
+		public int wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCrtDt
+		{
+			get
+			{
+				return this._wCrtDt;
+			}
+			set
+			{
+				if ((this._wCrtDt != value))
+				{
+					this._wCrtDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
+		public long wCrtBy
+		{
+			get
+			{
+				return this._wCrtBy;
+			}
+			set
+			{
+				if ((this._wCrtBy != value))
+				{
+					this._wCrtBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCuisine", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wCuisine
+		{
+			get
+			{
+				return this._wCuisine;
+			}
+			set
+			{
+				if ((this._wCuisine != value))
+				{
+					this._wCuisine = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAwards", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wAwards
+		{
+			get
+			{
+				return this._wAwards;
+			}
+			set
+			{
+				if ((this._wAwards != value))
+				{
+					this._wAwards = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRestaurantSettingByName_BookingResult
+	{
+		
+		private long _RowID;
+		
+		private string _wName;
+		
+		private string _wCuisine;
+		
+		private string _wLevel;
+		
+		private string _wGrade;
+		
+		private string _wPhone;
+		
+		private System.Nullable<long> _wHotelRid;
+		
+		private string _wAddress;
+		
+		private string _wWorkHours;
+		
+		private string _wRegion;
+		
+		private int _wNoOfSeat;
+		
+		private char _wIsSign;
+		
+		private char _wIsBtm;
+		
+		private decimal _wMinCharge;
+		
+		private string _wMenu;
+		
+		private string _wStatus;
+		
+		private string _wAwards;
+		
+		private string _wDressRequire;
+		
+		public GetRestaurantSettingByName_BookingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCuisine", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wCuisine
+		{
+			get
+			{
+				return this._wCuisine;
+			}
+			set
+			{
+				if ((this._wCuisine != value))
+				{
+					this._wCuisine = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLevel", DbType="VarChar(3)")]
+		public string wLevel
+		{
+			get
+			{
+				return this._wLevel;
+			}
+			set
+			{
+				if ((this._wLevel != value))
+				{
+					this._wLevel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGrade", DbType="NVarChar(50)")]
+		public string wGrade
+		{
+			get
+			{
+				return this._wGrade;
+			}
+			set
+			{
+				if ((this._wGrade != value))
+				{
+					this._wGrade = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhone", DbType="VarChar(50)")]
+		public string wPhone
+		{
+			get
+			{
+				return this._wPhone;
+			}
+			set
+			{
+				if ((this._wPhone != value))
+				{
+					this._wPhone = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHotelRid", DbType="BigInt")]
+		public System.Nullable<long> wHotelRid
+		{
+			get
+			{
+				return this._wHotelRid;
+			}
+			set
+			{
+				if ((this._wHotelRid != value))
+				{
+					this._wHotelRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAddress", DbType="NVarChar(300) NOT NULL", CanBeNull=false)]
+		public string wAddress
+		{
+			get
+			{
+				return this._wAddress;
+			}
+			set
+			{
+				if ((this._wAddress != value))
+				{
+					this._wAddress = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWorkHours", DbType="NVarChar(400) NOT NULL", CanBeNull=false)]
+		public string wWorkHours
+		{
+			get
+			{
+				return this._wWorkHours;
+			}
+			set
+			{
+				if ((this._wWorkHours != value))
+				{
+					this._wWorkHours = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegion", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wRegion
+		{
+			get
+			{
+				return this._wRegion;
+			}
+			set
+			{
+				if ((this._wRegion != value))
+				{
+					this._wRegion = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNoOfSeat", DbType="Int NOT NULL")]
+		public int wNoOfSeat
+		{
+			get
+			{
+				return this._wNoOfSeat;
+			}
+			set
+			{
+				if ((this._wNoOfSeat != value))
+				{
+					this._wNoOfSeat = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSign", DbType="Char(1) NOT NULL")]
+		public char wIsSign
+		{
+			get
+			{
+				return this._wIsSign;
+			}
+			set
+			{
+				if ((this._wIsSign != value))
+				{
+					this._wIsSign = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBtm", DbType="Char(1) NOT NULL")]
+		public char wIsBtm
+		{
+			get
+			{
+				return this._wIsBtm;
+			}
+			set
+			{
+				if ((this._wIsBtm != value))
+				{
+					this._wIsBtm = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMinCharge", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wMinCharge
+		{
+			get
+			{
+				return this._wMinCharge;
+			}
+			set
+			{
+				if ((this._wMinCharge != value))
+				{
+					this._wMinCharge = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMenu", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string wMenu
+		{
+			get
+			{
+				return this._wMenu;
+			}
+			set
+			{
+				if ((this._wMenu != value))
+				{
+					this._wMenu = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(2) NOT NULL", CanBeNull=false)]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAwards", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wAwards
+		{
+			get
+			{
+				return this._wAwards;
+			}
+			set
+			{
+				if ((this._wAwards != value))
+				{
+					this._wAwards = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDressRequire", DbType="NVarChar(500)")]
+		public string wDressRequire
+		{
+			get
+			{
+				return this._wDressRequire;
+			}
+			set
+			{
+				if ((this._wDressRequire != value))
+				{
+					this._wDressRequire = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetServiceCounter_BookingResult
+	{
+		
+		private long _RowID;
+		
+		private string _wCode;
+		
+		private string _wName;
+		
+		private System.Nullable<int> _wSmsRoomID;
+		
+		private int _wRollexCompNo;
+		
+		private string _wRollexCompName;
+		
+		private string _wRegion;
+		
+		private string _RegionTitle;
+		
+		private string _wDefaultHotelCode;
+		
+		private string _wCollectionPointCd;
+		
+		private string _wCurrCode;
+		
+		private string _wRemark;
+		
+		private char _wStatus;
+		
+		private int _wSeqNo;
+		
+		private string _wStoreAgentCodeIn;
+		
+		private string _wStoreAgentCodeIn_Display;
+		
+		private decimal _wHandlingFee;
+		
+		public GetServiceCounter_BookingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSmsRoomID", DbType="Int")]
+		public System.Nullable<int> wSmsRoomID
+		{
+			get
+			{
+				return this._wSmsRoomID;
+			}
+			set
+			{
+				if ((this._wSmsRoomID != value))
+				{
+					this._wSmsRoomID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollexCompNo", DbType="Int NOT NULL")]
+		public int wRollexCompNo
+		{
+			get
+			{
+				return this._wRollexCompNo;
+			}
+			set
+			{
+				if ((this._wRollexCompNo != value))
+				{
+					this._wRollexCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollexCompName", DbType="NVarChar(30)")]
+		public string wRollexCompName
+		{
+			get
+			{
+				return this._wRollexCompName;
+			}
+			set
+			{
+				if ((this._wRollexCompName != value))
+				{
+					this._wRollexCompName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegion", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wRegion
+		{
+			get
+			{
+				return this._wRegion;
+			}
+			set
+			{
+				if ((this._wRegion != value))
+				{
+					this._wRegion = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RegionTitle", DbType="NVarChar(50)")]
+		public string RegionTitle
+		{
+			get
+			{
+				return this._RegionTitle;
+			}
+			set
+			{
+				if ((this._RegionTitle != value))
+				{
+					this._RegionTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDefaultHotelCode", DbType="NVarChar(20)")]
+		public string wDefaultHotelCode
+		{
+			get
+			{
+				return this._wDefaultHotelCode;
+			}
+			set
+			{
+				if ((this._wDefaultHotelCode != value))
+				{
+					this._wDefaultHotelCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCollectionPointCd", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCollectionPointCd
+		{
+			get
+			{
+				return this._wCollectionPointCd;
+			}
+			set
+			{
+				if ((this._wCollectionPointCd != value))
+				{
+					this._wCollectionPointCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(500)")]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
+		public int wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wStoreAgentCodeIn
+		{
+			get
+			{
+				return this._wStoreAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wStoreAgentCodeIn != value))
+				{
+					this._wStoreAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreAgentCodeIn_Display", DbType="NVarChar(30)")]
+		public string wStoreAgentCodeIn_Display
+		{
+			get
+			{
+				return this._wStoreAgentCodeIn_Display;
+			}
+			set
+			{
+				if ((this._wStoreAgentCodeIn_Display != value))
+				{
+					this._wStoreAgentCodeIn_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHandlingFee", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wHandlingFee
+		{
+			get
+			{
+				return this._wHandlingFee;
+			}
+			set
+			{
+				if ((this._wHandlingFee != value))
+				{
+					this._wHandlingFee = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetHotelLst_BookingResult
+	{
+		
+		private int _wSeqNo;
+		
+		private long _RowID;
+		
+		private string _wCode;
+		
+		private string _wName;
+		
+		private string _wEname;
+		
+		private string _wJname;
+		
+		private string _wThname;
+		
+		private string _wKname;
+		
+		private string _wRegion;
+		
+		private string _wCurrCode;
+		
+		private char _wIsBase;
+		
+		private char _wStatus;
+		
+		public GetHotelLst_BookingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
+		public int wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEname", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wEname
+		{
+			get
+			{
+				return this._wEname;
+			}
+			set
+			{
+				if ((this._wEname != value))
+				{
+					this._wEname = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wJname", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wJname
+		{
+			get
+			{
+				return this._wJname;
+			}
+			set
+			{
+				if ((this._wJname != value))
+				{
+					this._wJname = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wThname", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wThname
+		{
+			get
+			{
+				return this._wThname;
+			}
+			set
+			{
+				if ((this._wThname != value))
+				{
+					this._wThname = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wKname", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wKname
+		{
+			get
+			{
+				return this._wKname;
+			}
+			set
+			{
+				if ((this._wKname != value))
+				{
+					this._wKname = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegion", DbType="VarChar(20)")]
+		public string wRegion
+		{
+			get
+			{
+				return this._wRegion;
+			}
+			set
+			{
+				if ((this._wRegion != value))
+				{
+					this._wRegion = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBase", DbType="Char(1) NOT NULL")]
+		public char wIsBase
+		{
+			get
+			{
+				return this._wIsBase;
+			}
+			set
+			{
+				if ((this._wIsBase != value))
+				{
+					this._wIsBase = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetTravelAgencyLst_BookingResult
+	{
+		
+		private long _RowID;
+		
+		private string _wCode;
+		
+		private string _wName;
+		
+		private char _wIsHotel;
+		
+		private char _wIsAirTic;
+		
+		private char _wIsShowTic;
+		
+		private char _wIsTourGuide;
+		
+		private char _wIsLeading;
+		
+		private char _wIsPickup;
+		
+		private char _wIsHelicopter;
+		
+		private char _wIsPrivatePlane;
+		
+		private char _wIsRestaurant;
+		
+		private char _wIsCheckIn;
+		
+		private char _wIsVisa;
+		
+		private char _wIsShip;
+		
+		private char _wIsTravelPac;
+		
+		private char _wIsOtherExp;
+		
+		private int _wSeqNo;
+		
+		private char _wStatus;
+		
+		public GetTravelAgencyLst_BookingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsHotel", DbType="Char(1) NOT NULL")]
+		public char wIsHotel
+		{
+			get
+			{
+				return this._wIsHotel;
+			}
+			set
+			{
+				if ((this._wIsHotel != value))
+				{
+					this._wIsHotel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAirTic", DbType="Char(1) NOT NULL")]
+		public char wIsAirTic
+		{
+			get
+			{
+				return this._wIsAirTic;
+			}
+			set
+			{
+				if ((this._wIsAirTic != value))
+				{
+					this._wIsAirTic = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsShowTic", DbType="Char(1) NOT NULL")]
+		public char wIsShowTic
+		{
+			get
+			{
+				return this._wIsShowTic;
+			}
+			set
+			{
+				if ((this._wIsShowTic != value))
+				{
+					this._wIsShowTic = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTourGuide", DbType="Char(1) NOT NULL")]
+		public char wIsTourGuide
+		{
+			get
+			{
+				return this._wIsTourGuide;
+			}
+			set
+			{
+				if ((this._wIsTourGuide != value))
+				{
+					this._wIsTourGuide = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsLeading", DbType="Char(1) NOT NULL")]
+		public char wIsLeading
+		{
+			get
+			{
+				return this._wIsLeading;
+			}
+			set
+			{
+				if ((this._wIsLeading != value))
+				{
+					this._wIsLeading = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsPickup", DbType="Char(1) NOT NULL")]
+		public char wIsPickup
+		{
+			get
+			{
+				return this._wIsPickup;
+			}
+			set
+			{
+				if ((this._wIsPickup != value))
+				{
+					this._wIsPickup = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsHelicopter", DbType="Char(1) NOT NULL")]
+		public char wIsHelicopter
+		{
+			get
+			{
+				return this._wIsHelicopter;
+			}
+			set
+			{
+				if ((this._wIsHelicopter != value))
+				{
+					this._wIsHelicopter = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsPrivatePlane", DbType="Char(1) NOT NULL")]
+		public char wIsPrivatePlane
+		{
+			get
+			{
+				return this._wIsPrivatePlane;
+			}
+			set
+			{
+				if ((this._wIsPrivatePlane != value))
+				{
+					this._wIsPrivatePlane = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsRestaurant", DbType="Char(1) NOT NULL")]
+		public char wIsRestaurant
+		{
+			get
+			{
+				return this._wIsRestaurant;
+			}
+			set
+			{
+				if ((this._wIsRestaurant != value))
+				{
+					this._wIsRestaurant = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsCheckIn", DbType="Char(1) NOT NULL")]
+		public char wIsCheckIn
+		{
+			get
+			{
+				return this._wIsCheckIn;
+			}
+			set
+			{
+				if ((this._wIsCheckIn != value))
+				{
+					this._wIsCheckIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsVisa", DbType="Char(1) NOT NULL")]
+		public char wIsVisa
+		{
+			get
+			{
+				return this._wIsVisa;
+			}
+			set
+			{
+				if ((this._wIsVisa != value))
+				{
+					this._wIsVisa = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsShip", DbType="Char(1) NOT NULL")]
+		public char wIsShip
+		{
+			get
+			{
+				return this._wIsShip;
+			}
+			set
+			{
+				if ((this._wIsShip != value))
+				{
+					this._wIsShip = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTravelPac", DbType="Char(1) NOT NULL")]
+		public char wIsTravelPac
+		{
+			get
+			{
+				return this._wIsTravelPac;
+			}
+			set
+			{
+				if ((this._wIsTravelPac != value))
+				{
+					this._wIsTravelPac = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsOtherExp", DbType="Char(1) NOT NULL")]
+		public char wIsOtherExp
+		{
+			get
+			{
+				return this._wIsOtherExp;
+			}
+			set
+			{
+				if ((this._wIsOtherExp != value))
+				{
+					this._wIsOtherExp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
+		public int wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
 				}
 			}
 		}

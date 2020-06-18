@@ -4,7 +4,6 @@ using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
@@ -212,8 +211,8 @@ namespace CRM.Share.ViewModel {
             }
         }
 
-        private GetVoucher_ShareRp LoadVoucherData(int pPageSize, int pPageNum) {
-            var _rt = new GetVoucher_ShareRt {
+        private GetVoucherRp LoadVoucherData(int pPageSize, int pPageNum) {
+            var _rt = new GetVoucherRt {
                 pCounterRID = SearchPanelVM.UcList1VM.Key.TryParse<long>(),
                 pCorpordateRID = 0,
                 pVoucherRefNo = 0,
@@ -230,7 +229,7 @@ namespace CRM.Share.ViewModel {
             return __repository.GetVoucher(_rt);
         }
 
-        private GetVoucherResult[] LoadVoucherDataCallback(GetVoucher_ShareRp _rp) {
+        private GetVoucherResult[] LoadVoucherDataCallback(GetVoucherRp _rp) {
             GetVoucherResult[] list = null;
 
             if (_rp != null) {

@@ -20,8 +20,8 @@ using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class DeptReqRoomLogViewModel : DeptRoomBase {
-        private string _logSortPropertyName;
-        private ListSortDirection _logSortDirection;
+        private string __logSortPropertyName;
+        private ListSortDirection __logSortDirection;
 
         private BackgroundWorker __bgWorker;
         private List<DeptRoomLogModel> __editDeptRoomLogHistory = new List<DeptRoomLogModel>();
@@ -343,8 +343,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 var propertyName = (string)param.GetType().GetProperty("PropertyName").GetValue(param);
                 var direction = (ListSortDirection)param.GetType().GetProperty("Direction").GetValue(param);
 
-                this._logSortPropertyName = propertyName;
-                this._logSortDirection = direction;
+                this.__logSortPropertyName = propertyName;
+                this.__logSortDirection = direction;
 
                 var _lst = this.SortReqRoomLog(this.DeptRoomLogLst);
                 this.DeptRoomLogLst.Clear();
@@ -355,18 +355,18 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private DeptRoomLogModel[] SortReqRoomLog(IEnumerable<DeptRoomLogModel> lst) {
             var _lst = lst?.OrderByDescending(item => item.IsHighly);
 
-            switch (this._logSortPropertyName) {
+            switch (this.__logSortPropertyName) {
                 case "RemarkDate":
-                    _lst = this._logSortDirection == ListSortDirection.Ascending ? _lst.ThenBy(item => item.RemarkDate).ThenBy(item => item.RemarkTime) : _lst.ThenByDescending(item => item.RemarkDate).ThenByDescending(item => item.RemarkTime);
+                    _lst = this.__logSortDirection == ListSortDirection.Ascending ? _lst.ThenBy(item => item.RemarkDate).ThenBy(item => item.RemarkTime) : _lst.ThenByDescending(item => item.RemarkDate).ThenByDescending(item => item.RemarkTime);
                     break;
                 case "Remark":
-                    _lst = this._logSortDirection == ListSortDirection.Ascending ? _lst.ThenBy(item => item.Remark) : _lst.ThenByDescending(item => item.Remark);
+                    _lst = this.__logSortDirection == ListSortDirection.Ascending ? _lst.ThenBy(item => item.Remark) : _lst.ThenByDescending(item => item.Remark);
                     break;
                 case "UpdBy":
-                    _lst = this._logSortDirection == ListSortDirection.Ascending ? _lst.ThenBy(item => item.UpdBy) : _lst.ThenByDescending(item => item.UpdBy);
+                    _lst = this.__logSortDirection == ListSortDirection.Ascending ? _lst.ThenBy(item => item.UpdBy) : _lst.ThenByDescending(item => item.UpdBy);
                     break;
                 case "UpdDt":
-                    _lst = this._logSortDirection == ListSortDirection.Ascending ? _lst.ThenBy(item => item.UpdDt) : _lst.ThenByDescending(item => item.UpdDt);
+                    _lst = this.__logSortDirection == ListSortDirection.Ascending ? _lst.ThenBy(item => item.UpdDt) : _lst.ThenByDescending(item => item.UpdDt);
                     break;
                 default:
                     _lst = _lst.ThenByDescending(item => item.RemarkDate).ThenByDescending(item => item.RemarkTime);

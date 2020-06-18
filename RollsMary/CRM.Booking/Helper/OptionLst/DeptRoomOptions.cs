@@ -11,32 +11,27 @@ using System.Windows.Media;
 
 namespace CRM.Booking.Helper.OptionLst {
     public static class DeptRoomOptions {
-        private static GetDeptRoomOptionsRp _rp;
+        private static GetDeptRoomOptionsRp __rp;
 
         // 線程同步，防止同時多次Call WCF
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static GetDeptRoomOptionsRp Get(bool pReset = false) {
-            if (_rp == null || pReset) {
-                try {
-                    var _rt = new GetDeptRoomOptionsRt {
-                        pLangCd = LoginInfo.wUsrSysLang,
-                        bIp = LoginInfo.wCurrentIp
-                    };
+            if (__rp == null || pReset) {
 
-                    var _repositoty = new BookingRepository();
-                    _rp = _repositoty.GetDeptRoomOptions(_rt);
-                } catch {
+                var _rt = new GetDeptRoomOptionsRt {
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
 
-                } finally {
-                    if (_rp?.msg != "OK") {
-                        _rp = null;
-                    }
-                }
+                var _rp = new BookingRepository().GetDeptRoomOptions(_rt);
+
+                __rp = _rp?.msg == "OK" ? _rp : null;
             }
 
-            return _rp;
+            return __rp;
         }
 
+        // 開始就要顯示部門，所以直接在mLookup中取
         public static ReadOnlyCollection<Option> GetRequestDeptLst() {
             var _lst = new Collection<Option>();
             _lst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "DEPTREQROOM_DEPARMENT" && item.wStatus == 'A' && item.wCanSelect == 'Y').OrderBy(item => item.wSeqNo).Select(item => new Option { Key = item.wCode, Title = item.wTitle }));
@@ -44,10 +39,10 @@ namespace CRM.Booking.Helper.OptionLst {
             return new ReadOnlyCollection<Option>(_lst);
         }
 
-        public static ReadOnlyCollection<Option> GetRegionLst(bool pIncludeEmptyOption) {
+        public static ReadOnlyCollection<Option> GetRegionLst(bool includeEmptyOption) {
             var _rp = Get();
 
-            var _lst = pIncludeEmptyOption ? new Collection<Option> { new Option { Key = string.Empty, Title = Lang.txtAllRegionTitle } } : new Collection<Option>();
+            var _lst = includeEmptyOption ? new Collection<Option> { new Option { Key = string.Empty, Title = Lang.txtAllRegionTitle } } : new Collection<Option>();
             _lst.AddRange(_rp?.Options?.wRegionLst?.Where(item => item.wStatus == "A").Select(item => new Option { Key = item.wCode, Title = item.wTitle.Trim() }).OrderBy(item => item.Key).ThenBy(item => item.Title));
 
             return new ReadOnlyCollection<Option>(_lst);
@@ -62,30 +57,30 @@ namespace CRM.Booking.Helper.OptionLst {
             return new ReadOnlyCollection<Option>(_lst);
         }
 
-        public static ReadOnlyCollection<Option> GetDeptStatusLst(bool pIncludeEmptyOption) {
+        public static ReadOnlyCollection<Option> GetDeptStatusLst(bool includeEmptyOption) {
             var _rp = Get();
 
             // 因為狀態是有流程的，所以此處全部都設置IsEnabled=false
-            var _lst = pIncludeEmptyOption ? new Collection<Option> { new Option { Key = string.Empty, Title = string.Empty } } : new Collection<Option>();
+            var _lst = includeEmptyOption ? new Collection<Option> { new Option { Key = string.Empty, Title = string.Empty } } : new Collection<Option>();
             _lst.AddRange(_rp?.Options?.wDeptStatusLst?.Where(item => item.wStatus == "A").OrderBy(item => item.wSeqNo).Select(item => new Option { Key = item.wCode, Title = item.wTitle, Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wColor)), IsEnabled = false }));
 
             return new ReadOnlyCollection<Option>(_lst);
         }
 
-        public static ReadOnlyCollection<Option> GetRequestStatusLst(bool pIncludeEmptyOption) {
+        public static ReadOnlyCollection<Option> GetRequestStatusLst(bool includeEmptyOption) {
             var _rp = Get();
 
             // 因為狀態是有流程的，所以此處全部都設置IsEnabled=false
-            var _lst = pIncludeEmptyOption ? new Collection<Option> { new Option { Key = string.Empty, Title = string.Empty } } : new Collection<Option>();
+            var _lst = includeEmptyOption ? new Collection<Option> { new Option { Key = string.Empty, Title = string.Empty } } : new Collection<Option>();
             _lst.AddRange(_rp?.Options?.wRequestStatusLst?.Where(item => item.wStatus == "A").OrderBy(item => item.wSeqNo).Select(item => new Option { Key = item.wCode, Title = item.wTitle, Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wColor)), IsEnabled = false }));
 
             return new ReadOnlyCollection<Option>(_lst);
         }
 
-        public static ReadOnlyCollection<Option> GetHotelLst(string pRegionCd, bool pIncludeEmptyOption, bool pOnlyBaseHotel) {
+        public static ReadOnlyCollection<Option> GetHotelLst(string pRegionCd, bool includeEmptyOption, bool pOnlyBaseHotel) {
             var _rp = Get();
 
-            var _lst = pIncludeEmptyOption ? new Collection<Option> { new Option { Key = "ALL Hotel", KeyID = null, Title = Lang.txtAllHotelRoomTitle, IsEnabled = true } } : new Collection<Option>();
+            var _lst = includeEmptyOption ? new Collection<Option> { new Option { Key = "ALL Hotel", KeyID = null, Title = Lang.txtAllHotelRoomTitle, IsEnabled = true } } : new Collection<Option>();
             _lst.AddRange(_rp?.Options?.wHotelLst?.Where(item => string.IsNullOrWhiteSpace(pRegionCd) || item.wRegion == pRegionCd).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName, IsEnabled = item.wStatus == "A" && (pOnlyBaseHotel == false || item.wIsBase == "1") }).OrderBy(item => item.Key).ThenBy(item => item.Title));
 
             return new ReadOnlyCollection<Option>(_lst);
@@ -136,10 +131,10 @@ namespace CRM.Booking.Helper.OptionLst {
             return new ReadOnlyCollection<Option>(_lst);
         }
 
-        public static ReadOnlyCollection<Option> GetAgentImportantLevelLst(bool pIncludeEmptyOption) {
+        public static ReadOnlyCollection<Option> GetAgentImportantLevelLst(bool includeEmptyOption) {
             var _rp = Get();
 
-            var _lst = pIncludeEmptyOption ? new Collection<Option> { new Option { Key = string.Empty, Title = string.Empty } } : new Collection<Option>();
+            var _lst = includeEmptyOption ? new Collection<Option> { new Option { Key = string.Empty, Title = string.Empty } } : new Collection<Option>();
             _lst.AddRange(_rp?.Options?.wAgentLevelLst?.Select(item => new Option { Key = item.wCode, Title = item.wTitle, Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wBackground)) }));
 
             return new ReadOnlyCollection<Option>(_lst);

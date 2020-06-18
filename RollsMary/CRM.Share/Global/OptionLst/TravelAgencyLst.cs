@@ -10,21 +10,22 @@ using System.Runtime.CompilerServices;
 
 namespace CRM.Share.Global.OptionLst {
     public static class TravelAgencyLst {
-        private static GetTravelAgencyList_ShareRp __rp;
+        private static GetTravelAgencyLstRp __rp;
 
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static void Cleanup() {
             __rp = null;
         }
 
+        // 線程同步，防止同時多次Call WCF
         [MethodImpl(MethodImplOptions.Synchronized)]
-        private static GetTravelAgencyList_ShareRp Get() {
+        public static GetTravelAgencyLstRp Get() {
             if (__rp == null) {
-                var _rt = new GetTravelAgencyList_ShareRt() {
+                var _rt = new GetTravelAgencyLstRt() {
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                var _rp = new ShareRepository().GetTravelAgencyList(_rt);
+                var _rp = new ShareRepository().GetTravelAgencyLst(_rt);
 
                 __rp = _rp?.msg == "OK" && _rp.wLst?.Length > 0 ? _rp : null;
             }
@@ -32,7 +33,7 @@ namespace CRM.Share.Global.OptionLst {
             return __rp;
         }
 
-        private static ObservableCollection<Option> GetTravelAgencyLst(Func<GetTravelAgencyList_ShareResult, bool> predicate) {
+        private static ObservableCollection<Option> GetTravelAgencyLst(Func<GetTravelAgencyLst_ShareResult, bool> predicate) {
             var _rp = Get();
 
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };

@@ -218,9 +218,9 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"),
-                        () => _classCdLst = Helper.Utils.GetLookupList(CRMConstant.FerryClass),
-                        () => _ticketTypeLst = Helper.Utils.GetLookupList("FERRY_TICKET_TYPE"));
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("COMMON_STATUS"),
+                        () => _classCdLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.FerryClass),
+                        () => _ticketTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get("FERRY_TICKET_TYPE"));
                 });
 
                 StatusLst = _statusLst;

@@ -180,7 +180,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     bLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
-                var _u = await Task.Factory.StartNew(() => __repository.GetCashTransferByBooking(_rt));
+                var _u = await Task.Run(() => __repository.GetCashTransferByBooking(_rt));
 
                 if (_u.msg == "OK") {
                     if (_u.wLst?.Length > 0) {
@@ -221,7 +221,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     bLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
-                var _u = await Task.Factory.StartNew(() => __repository.GetCashTransferDtlLst(_rt));
+                var _u = await Task.Run(() => __repository.GetCashTransferDtlLst(_rt));
 
                 if (_u.msg == "OK") {
                     if (_u.wLst?.Length > 0) {
@@ -246,7 +246,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 _rt.bNonceToken = __nonceGuid;
                 _rt.pCashTransferRid = 0; // parameter CashTransferRid should be empty
                 _rt.bIp = LoginInfo.wCurrentIp;
-                SetCashTransferDtlRp _rp = await Task.Factory.StartNew(() => __repository.SetCashTransferDtl(_rt));
+                SetCashTransferDtlRp _rp = await Task.Run(() => __repository.SetCashTransferDtl(_rt));
 
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "UC Related Cash Transfer", ParamIn.bActionType.ToString(), _rp.msg));

@@ -194,12 +194,12 @@ namespace CRM.Data.Infos.Agent {
             return _attribute;
         }
 
-        public List<GetAgentAuthList_ByAgentCodeInForPassenger_AgentResult> GetAgentAuthList_ByAgentCodeInForPassenger_Agent(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt, ref string pMsg) {
+        public List<GetAgentAuthList_ByAgentCodeInForPassenger_AgentResult> GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt, ref string pMsg) {
             List<GetAgentAuthList_ByAgentCodeInForPassenger_AgentResult> _rtnList = null;
             try {
                 using (AgentDataContext _dc = new AgentDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    _rtnList = _dc.GetAgentAuthList_ByAgentCodeInForPassenger_Agent(pRt.pAgentCodeIn, pRt.pwType, pRt.pwStatus, pRt.bLangCd).ToList();
+                    _rtnList = _dc.GetAgentAuthList_ByAgentCodeInForPassenger_Agent(pRt.pAgentCodeIn, pRt.pType, pRt.pStatus, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

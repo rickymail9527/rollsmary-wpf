@@ -2,6 +2,7 @@
 using CRM.Inventory.Service;
 using CRM.Inventory.View;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share;
@@ -488,7 +489,7 @@ namespace CRM.Inventory.ViewModel {
             UcAgentVM.IsPopup = false;
             UcAgentVM.IsShowAgentRemark = false;
 
-            SalesTypeLst = Share.Helper.Utils.GetLookupList(CRMConstant.StockSalesType, false, "", false);
+            SalesTypeLst = LookupLst.Get(CRMConstant.StockSalesType, false, "", false);
             SelectedSalesType = SalesTypeLst.Where(q => q.Key == "NORMAL").FirstOrDefault();
             _CurrentSalesType = SalesTypeLst.Where(q => q.Key == "NORMAL").FirstOrDefault();
             IsEnableSalesType = true;

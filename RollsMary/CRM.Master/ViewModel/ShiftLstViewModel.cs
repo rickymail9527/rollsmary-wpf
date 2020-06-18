@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -186,7 +187,7 @@ namespace CRM.Master.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"));
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"));
                 });
 
                 this.StatusLst = _statusLst;

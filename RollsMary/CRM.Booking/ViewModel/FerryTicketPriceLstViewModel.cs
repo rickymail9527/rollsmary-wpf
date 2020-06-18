@@ -347,9 +347,9 @@ namespace CRM.Booking.ViewModel {
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _isSpecialPeriodLst = this.LoadIsSpecialPeriod(),
                         () => _routeLst = this.LoadRouteLst(),
-                        () => _classCdLst = Helper.Utils.GetLookupList(CRMConstant.FerryClass),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"),
-                        () => _ticketTypeLst = Helper.Utils.GetLookupList(CRMConstant.FerryTicketType).Where(item => item.Key != "CO").ToList());
+                        () => _classCdLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.FerryClass),
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("COMMON_STATUS"),
+                        () => _ticketTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.FerryTicketType).Where(item => item.Key != "CO").ToList());
                 });
 
                 IsSpecialPeriodLst = _isSpecialPeriodLst;
@@ -374,22 +374,14 @@ namespace CRM.Booking.ViewModel {
         }
 
         private Tuple<ObservableCollection<Option>, ObservableCollection<Option>> LoadRouteLst() {
-            var _rt = new GetRouteRt {
-                pStatus = "A",
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            var _rp = __repository.GetRoute(_rt);
+            var _rp = CRM.Share.Global.OptionLst.RouteLst.Get();
 
             var _heliRouteLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            _heliRouteLst.AddRange(_rp.wLst?.Where(item => item.wVehicle == "HELI").Select(item => new Option { Title = item.wRouteFromCode + "->" + item.wRouteToCode + ", " + item.wRouteFrom + " -> " + item.wRouteTo, Key = item.RowID.ToString() }));
+            _heliRouteLst.AddRange(_rp.wLst?.Where(item => item.wStatus == 'A' && item.wVehicle == "HELI").Select(item => new Option { Title = item.wRouteFromCode + "->" + item.wRouteToCode + ", " + item.wRouteFrom + " -> " + item.wRouteTo, Key = item.RowID.ToString() }));
 
 
             var _ferryRouteLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            _ferryRouteLst.AddRange(_rp.wLst?.Where(item => item.wVehicle == "FERRY").Select(item => new Option { Title = item.wRouteFromCode + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteToCode + ", " + item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteTo, Key = item.RowID.ToString() }));
+            _ferryRouteLst.AddRange(_rp.wLst?.Where(item => item.wStatus == 'A' && item.wVehicle == "FERRY").Select(item => new Option { Title = item.wRouteFromCode + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteToCode + ", " + item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteTo, Key = item.RowID.ToString() }));
 
             return new Tuple<ObservableCollection<Option>, ObservableCollection<Option>>(_heliRouteLst, _ferryRouteLst);
         }

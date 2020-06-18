@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -324,9 +323,9 @@ namespace CRM.Booking.ViewModel {
                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetVisaTravelAgencyLst(),
                         () => _ticketCollectionCdLst = this.LoadTicketCollectionCd(),
                         () => _isTicketCollectedLst = this.LoadIsTicketCollected(),
-                        () => _placeOfIssueLst = Helper.Utils.GetLookupList("ID_ISSUE_PLACE", true),
-                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("VISA_APPLICATION_STATUS", false));
+                        () => _placeOfIssueLst = CRM.Share.Global.OptionLst.LookupLst.Get("ID_ISSUE_PLACE", true),
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE", true),
+                        () => _bookingStatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("VISA_APPLICATION_STATUS", false));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
@@ -345,31 +344,31 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadServiceCounter() {
-            var _list = new ObservableCollection<Option>();
-            _list.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
-            return _list;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadDepartment() {
-            var _list = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _list.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
 
-            return _list;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadIsTicketCollected() {
-            var _isTicketCollectedLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = null } };
-            _isTicketCollectedLst.AddRange(CRMYesNoOptionLst.Options);
+            var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = null } };
+            _lst.AddRange(CRMYesNoOptionLst.Options);
 
-            return _isTicketCollectedLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadTicketCollectionCd() {
             var _rt = new GetTicketCollectionPointRt() {
-                pBookingType = "VISA",
                 pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
+                pBookingType = "VISA",
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
             var _rp = __repository.GetTicketCollectionPoint(_rt);
@@ -403,7 +402,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetBookingVisaLstRp LoadData(int pageNum, int pageSize) {
+        private GetBookingVisaLstRp LoadData(int pPageNum, int pPageSize) {
             var request = new GetBookingVisaLstRt() {
                 pRefNo = __refNoKey,
                 pFromDebitDt = __fromDebitDtKey,
@@ -420,13 +419,13 @@ namespace CRM.Booking.ViewModel {
                 pTicketCollectionCdXML = __ticketCollectionCdXMLKeys.ToArray(),
                 pIsTicketCollected = __isTicketCollectedKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                bSort = SortedCustomQueryColumn,
                 pBookingRid = 0,
-                bPageNum = pageNum,
-                bPageSize = pageSize,
                 pFromDebitDate = __fromDebitDtKey?.ToString(ConstantString.STR_DATETIME),
                 pToDebitDate = __toDebitDtKey?.ToString(ConstantString.STR_DATETIME),
                 pApplyDate = __applyDtKey?.ToString(ConstantString.STR_DATETIME),
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
+                bSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp,
             };
@@ -435,11 +434,11 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetBookingVisaLstResult[] LoadDataCallback(GetBookingVisaLstRp _rp) {
-            GetBookingVisaLstResult[] list = null;
+            var _lst = default(GetBookingVisaLstResult[]);
 
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
-                    list = _rp.wLst;
+                    _lst = _rp.wLst;
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
@@ -448,7 +447,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
 
-            return list;
+            return _lst;
         }
         #endregion
 

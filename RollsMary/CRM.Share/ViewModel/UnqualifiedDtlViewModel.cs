@@ -693,7 +693,7 @@ namespace CRM.Share.ViewModel {
         }
 
         private async Task<UnqualifiedRelatedBookingModel> LoadRelatedBooking(long refRowId) {
-            var request = new GetBooking_ShareRt {
+            var request = new GetBookingRt {
                 pBookingRid = refRowId,
                 bIp = LoginInfo.wCurrentIp
             };
@@ -713,11 +713,11 @@ namespace CRM.Share.ViewModel {
         }
 
         private async Task<UnqualifiedRelatedBookingModel> LoadRelatedBookingRoom(long refRowId) {
-            var request = new GetRoomBookingRefNoForShareRt() {
+            var request = new GetRoomBookingRefNoRt() {
                 pBookingRoomRid = refRowId,
                 bIp = LoginInfo.wCurrentIp
             };
-            var response = await Task.Factory.StartNew(() => this.__repository.GetRoomBookingRefNoForShare(request));
+            var response = await Task.Factory.StartNew(() => this.__repository.GetRoomBookingRefNo(request));
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {
@@ -733,12 +733,12 @@ namespace CRM.Share.ViewModel {
         }
 
         private async Task<UnqualifiedRelatedBookingModel> LoadRelatedHotelRequest(long pHotelRequestRid) {
-            var request = new GetHotelRequestNoForShareRt {
+            var request = new GetHotelRequestNoRt {
                 pHotelRequestRid = pHotelRequestRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var response = await Task.Factory.StartNew(() => this.__repository.GetHotelRequestNoForShare(request));
+            var response = await Task.Factory.StartNew(() => this.__repository.GetHotelRequestNo(request));
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {

@@ -1,7 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
@@ -308,8 +307,8 @@ namespace CRM.Booking.ViewModel {
                         () => _departmentLst = this.LoadDepartment(),
                         () => _supplierLst = this.LoadSupplier(),
                         () => _airportLst = this.LoadAirport(),
-                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE", true),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("PRIVATE_PLANE_BOOKING_STATUS", false));
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE", true),
+                        () => _bookingStatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("PRIVATE_PLANE_BOOKING_STATUS", false));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
@@ -326,34 +325,34 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadServiceCounter() {
-            var _serviceCounterLst = new ObservableCollection<Option>();
-            _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
-            return _serviceCounterLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadDepartment() {
-            var _departmentLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key.ToString() }));
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key.ToString() }));
 
-            return _departmentLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadSupplier() {
             // 供應商（旅行社）
-            var _supplierLst = TravelAgencyLst.GetPrivatePlaneTicTravelAgencyLst();
+            var _lst = CRM.Share.Global.OptionLst.TravelAgencyLst.GetPrivatePlaneTicTravelAgencyLst();
             // 供應商（酒店）
-            var _hRp = HotelLst.Get(false);
-            _supplierLst.AddRange(_hRp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+            var _rp = CRM.Share.Global.OptionLst.HotelLst.Get(false);
+            _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
-            return _supplierLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadAirport() {
-            var _airportLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            _airportLst.AddRange(CRM.Share.Global.OptionLst.AirportLst.Get(false));
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _lst.AddRange(CRM.Share.Global.OptionLst.AirportLst.Get(false));
 
-            return _airportLst;
+            return _lst;
         }
 
         private async Task LoadData() {
@@ -391,14 +390,14 @@ namespace CRM.Booking.ViewModel {
                 pArrivalDt = __arrivalDtKey,
                 pOrderNo = __orderNoKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                bSort = SortedCustomQueryColumn,
                 pPaymentMethod = __paymentMethodKey,
-                bPageNum = pPageNum,
-                bPageSize = pPageSize,
                 pFromDebitDate = __fromDebitDtKey?.ToString(ConstantString.STR_DATETIME),
                 pToDebitDate = __toDebitDtKey?.ToString(ConstantString.STR_DATETIME),
                 pTakeOffDate = __takeOffDtKey?.ToString(ConstantString.STR_DATETIME),
                 pArrivalDate = __arrivalDtKey?.ToString(ConstantString.STR_DATETIME),
+                bSort = SortedCustomQueryColumn,
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
@@ -407,14 +406,14 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetBookingPrivatePlaneLstResult[] LoadDataCallback(GetBookingPrivatePlaneLstRp _rp) {
-            GetBookingPrivatePlaneLstResult[] list = null;
+            var _lst = default(GetBookingPrivatePlaneLstResult[]);
 
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
-                    list = _rp.wLst;
+                    _lst = _rp.wLst;
 
-                    var _cityLst = Helper.Utils.GetLookupList("CITY", true, false);
-                    list.Foreach(item => {
+                    var _cityLst = CRM.Share.Global.OptionLst.LookupLst.Get("CITY", true, "", false);
+                    _lst.Foreach(item => {
                         item.wDepartureAirportAndCity = item.wDepartureAirport + _cityLst.FirstOrDefault(x => x.Key == item.wDepartAirportCityCd)?.Title;
                         item.wArrivalAirportAndCity = item.wArrivalAirport + _cityLst.FirstOrDefault(x => x.Key == item.wArrivalAirportCityCd)?.Title;
                     });
@@ -426,7 +425,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Error, _rp.msg);
             }
 
-            return list;
+            return _lst;
         }
         #endregion
 

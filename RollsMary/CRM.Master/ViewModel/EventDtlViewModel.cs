@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -205,7 +206,7 @@ namespace CRM.Master.ViewModel {
 
         #region PRIVATE FUNCTION
         private void LoadDropDownData() {
-            StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
+            StatusLst = LookupLst.Get("COMMON_STATUS");
         }
 
         private async Task<bool> LoadEventData(long pEventRid) {

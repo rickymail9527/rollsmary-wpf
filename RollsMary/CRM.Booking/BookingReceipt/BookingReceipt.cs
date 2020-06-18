@@ -17,7 +17,7 @@ namespace CRM.Booking.BookingReceipt {
             var response = new GetBookingReceiptRp();
             string msg = null;
             if (pRt.IsValid(out msg)) {
-                var result = await Task.Factory.StartNew<byte[]>(() => this.PrintToExcel(pRt, ref msg));
+                var result = await Task.Run<byte[]>(() => this.PrintToExcel(pRt, ref msg));
                 response.Msg = msg;
                 response.Data = result;
             } else {

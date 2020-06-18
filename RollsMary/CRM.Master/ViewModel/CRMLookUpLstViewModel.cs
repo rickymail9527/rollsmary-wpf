@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -78,8 +79,8 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private ObservableCollection<GetLookUpResult> __lookUpLst;
-        public ObservableCollection<GetLookUpResult> LookUpLst {
+        private ObservableCollection<GetLookUpLstResult> __lookUpLst;
+        public ObservableCollection<GetLookUpLstResult> LookUpLst {
             get { return __lookUpLst; }
             set { Set(() => LookUpLst, ref __lookUpLst, value); }
         }
@@ -100,12 +101,12 @@ namespace CRM.Master.ViewModel {
         #region ICOMMAND
         private ICommand __editCommand;
         public ICommand EditCommand {
-            get { return __editCommand ?? (__editCommand = new RelayCommand<GetLookUpResult>(Edit)); }
+            get { return __editCommand ?? (__editCommand = new RelayCommand<GetLookUpLstResult>(Edit)); }
         }
 
         private ICommand __removeCommand;
         public ICommand RemoveCommand {
-            get { return __removeCommand ?? (__removeCommand = new RelayCommand<GetLookUpResult>(Remove)); }
+            get { return __removeCommand ?? (__removeCommand = new RelayCommand<GetLookUpLstResult>(Remove)); }
         }
         #endregion
 
@@ -172,7 +173,7 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteLookUp(pParam.bData as GetLookUpResult);
+            OnDeleteLookUp(pParam.bData as GetLookUpLstResult);
         }
         #endregion
 
@@ -205,7 +206,7 @@ namespace CRM.Master.ViewModel {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _lookupTypeLst = this.GetLookupTypeLst(),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS")
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS")
                     );
                 });
 
@@ -219,7 +220,8 @@ namespace CRM.Master.ViewModel {
         }
 
         private ObservableCollection<Option> GetLookupTypeLst() {
-            var _rp = __repository.GetLookUpType();
+            var _rt = new GetLookUpTypeRt { pStatus = ' ' };
+            var _rp = __repository.GetLookUpType(_rt);
 
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
             _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wType, Key = item.wType }));
@@ -232,7 +234,7 @@ namespace CRM.Master.ViewModel {
                 var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
-                    LookUpLst = new ObservableCollection<GetLookUpResult>(list);
+                    LookUpLst = new ObservableCollection<GetLookUpLstResult>(list);
                     UcPagerVM.RecordCount = list.First()?.wRecordCount ?? 0;
 
                     SearchPanelVM.ShowShortSearchPanel();
@@ -245,8 +247,8 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private GetLookUpRp LoadData(int pPageNum, int pPageSize) {
-            var _rt = new GetLookUpRt() {
+        private GetLookUpLstRp LoadData(int pPageNum, int pPageSize) {
+            var _rt = new GetLookUpLstRt() {
                 pType = __type.IsNull(string.Empty),
                 pCode = __code.IsNull(string.Empty),
                 pTitle = __title.IsNull(string.Empty),
@@ -257,11 +259,11 @@ namespace CRM.Master.ViewModel {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetLookUp(_rt);
+            return __repository.GetLookUpLst(_rt);
         }
 
-        private GetLookUpResult[] LoadDataCallback(GetLookUpRp _rp) {
-            var _lst = default(GetLookUpResult[]);
+        private GetLookUpLstResult[] LoadDataCallback(GetLookUpLstRp _rp) {
+            var _lst = default(GetLookUpLstResult[]);
 
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
@@ -317,7 +319,7 @@ namespace CRM.Master.ViewModel {
         #endregion
 
         #region Function
-        private async void Edit(GetLookUpResult result) {
+        private async void Edit(GetLookUpLstResult result) {
             var _param = new ModelBase() {
                 bData = result,
                 bActionType = ActionType.UPDATE,
@@ -330,13 +332,13 @@ namespace CRM.Master.ViewModel {
             this.IsBusy = false;
         }
 
-        private void Remove(GetLookUpResult result) {
+        private void Remove(GetLookUpLstResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result });
             }
         }
 
-        private async void OnDeleteLookUp(GetLookUpResult result) {
+        private async void OnDeleteLookUp(GetLookUpLstResult result) {
             try {
                 // Check經手人，如果沒有，提示經手人錯誤
                 long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);

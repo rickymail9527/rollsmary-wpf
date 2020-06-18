@@ -206,7 +206,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 this.IsBusy = true;
 
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+                var _rp = await Task.Run(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetPassengerDetailListByType_BookingResult>(pListView as ListView, list);
@@ -245,7 +245,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 ObservableCollection<Option> _statusLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => System.Threading.Thread.Sleep(500),
                         () => _statusLst = this.LoadStatus());
@@ -261,15 +261,15 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadStatus() {
             if (ParamIn?.bFunctionCd == ViewModelCode.VISAAPPLICATIONPASSENGERLIST) {
-                return Helper.Utils.GetLookupList("VISA_PASSENGER_STATUS");
+                return CRM.Share.Global.OptionLst.LookupLst.Get("VISA_PASSENGER_STATUS");
             } else {
-                return Helper.Utils.GetLookupList("HELICOPTER_TICKET_STATUS");
+                return CRM.Share.Global.OptionLst.LookupLst.Get("HELICOPTER_TICKET_STATUS");
             }
         }
 
         private async Task LoadData() {
             try {
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
+                var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
                     PassengerInfoLstResultData = new ObservableCollection<GetPassengerDetailListByType_BookingResult>(list);
@@ -367,7 +367,7 @@ namespace CRM.Booking.ViewModel {
                 rt.pLst = resultList;
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
-                var _rp = await Task.Factory.StartNew(() => __repository.SetPassengerDetails(rt, ParamIn.bActionType));
+                var _rp = await Task.Run(() => __repository.SetPassengerDetails(rt, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Passenger Info Details", ParamIn.bActionType.ToString(), _rp.msg));
                 } else {
@@ -407,7 +407,7 @@ namespace CRM.Booking.ViewModel {
                 _passenger.GetPassengerDetailsResult.wChangeOrderCount = result.wChangeOrderCount;
                 _passenger.GetPassengerDetailsResult.wPersonRid = result.wPersonRid;
 
-                var _rp = await Task.Factory.StartNew(() => __repository.GetBooking(new GetBookingRt() { pBookingRid = result.wBookingRid, bIp = LoginInfo.wCurrentIp }));
+                var _rp = await Task.Run(() => __repository.GetBooking(new GetBookingRt() { pBookingRid = result.wBookingRid, bIp = LoginInfo.wCurrentIp }));
                 if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
                     var bookingResult = _rp.wLst.FirstOrDefault();
                     _passenger.wDebitDt = bookingResult.wDebitDt;
@@ -426,7 +426,7 @@ namespace CRM.Booking.ViewModel {
                         bIp = LoginInfo.wCurrentIp
                     };
 
-                    var _heliRp = await Task.Factory.StartNew(() => __repository.GetBookingHeliByBookingRid(_rt));
+                    var _heliRp = await Task.Run(() => __repository.GetBookingHeliByBookingRid(_rt));
                     if (_heliRp.msg == "OK" && _heliRp.wLst?.Length > 0) {
                         var bookingHeliData = _heliRp.wLst.First();
                         _passenger.GetPassengerDetailsResult.wPassengerBookingStatus = bookingHeliData.wBookingStatus;

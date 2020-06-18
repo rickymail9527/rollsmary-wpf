@@ -10,18 +10,18 @@ using System.Runtime.CompilerServices;
 
 namespace CRM.Share.Global.OptionLst {
     public static class TicketCollectionPointLst {
-        private static GetTicketCollectionPoint_ShareRp __rp;
+        private static GetTicketCollectionPointRp __rp;
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        // 清空緩存，重新Get db數據
         public static void Cleanup() {
             __rp = null;
         }
 
+        // 線程同步，防止同時多次Call WCF
         [MethodImpl(MethodImplOptions.Synchronized)]
-        private static GetTicketCollectionPoint_ShareRp Get() {
+        private static GetTicketCollectionPointRp Get() {
             if (__rp == null) {
-                var _rt = new GetTicketCollectionPoint_ShareRt() {
+                var _rt = new GetTicketCollectionPointRt() {
                     bIp = LoginInfo.wCurrentIp
                 };
 

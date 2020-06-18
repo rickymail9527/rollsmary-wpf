@@ -2,6 +2,7 @@
 using CRM.Master.Service;
 using CRM.Master.View;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
@@ -1018,17 +1019,17 @@ namespace CRM.Master.ViewModel {
         private void LoadData() {
             IsBusy = true;
             try {
-                PersonSpeakLangLst = Helper.Utils.GetLookupList("SPEAK_LANG");
-                PersonTextLangLst = Helper.Utils.GetLookupList("TEXT_LANG", false);
-                PersonRoleLst = Helper.Utils.GetLookupList("PERSON_ROLE", false);
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
+                PersonSpeakLangLst = LookupLst.Get("SPEAK_LANG");
+                PersonTextLangLst = LookupLst.Get("TEXT_LANG", false);
+                PersonRoleLst = LookupLst.Get("PERSON_ROLE", false);
+                StatusLst = LookupLst.Get("COMMON_STATUS");
                 ObservableCollection<Option> personGenderList = new ObservableCollection<Option>();
                 personGenderList.Add(new Option { Title = string.Empty, Key = "" });
                 personGenderList.Add(new Option { Title = "Male", Key = "M" });
                 personGenderList.Add(new Option { Title = "Female", Key = "F" });
                 PersonGenderList = personGenderList;
 
-                PersonNationalityList = new ObservableCollection<Option>(Helper.Utils.GetLookupList("REGION", false).OrderBy(i => i.Title));
+                PersonNationalityList = new ObservableCollection<Option>(LookupLst.Get("REGION", false).OrderBy(i => i.Title));
 
                 ObservableCollection<Option> _personStatusList = new ObservableCollection<Option>();
                 _personStatusList.Add(new Option { Title = string.Empty, Key = "" });

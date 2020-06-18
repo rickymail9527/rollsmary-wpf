@@ -42,7 +42,16 @@
                     <Setter Property="Visibility" Value="Collapsed" />
                 </DataTrigger>
             </Style.Triggers>
-        </Style>        
+        </Style>
+
+        <Style TargetType="{x:Type ComboBoxItem}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                    <Setter Property="IsEnabled" Value="False" />
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </local:BaseCore.Resources>
 
     <DockPanel>
@@ -56,11 +65,7 @@
                 <Run Text="{x:Static lang:Lang.wBookingRefNo}" />
                 <Run Text="{Binding BookingRefNo}" />
             </TextBlock>
-            <Button
-                Margin="10,0"
-                Command="{Binding CopyBookingCommand}"
-                ToolTip="{x:Static lang:Lang.global_txtCopy}"
-                Visibility="{Binding IsShowCopy}">
+            <Button Margin="10,0" Command="{Binding CopyBookingCommand}" ToolTip="{x:Static lang:Lang.global_txtCopy}" Visibility="{Binding IsShowCopy}">
                 <TextBlock Style="{StaticResource FontAwesome}">
                     <Run Text="&#xf055;" />
                     <Run Text="{x:Static lang:Lang.global_txtCopy}" />
@@ -94,11 +99,7 @@
                     SelectedValuePath="Key" />
                 <StackPanel Orientation="Horizontal" Visibility="{Binding PaymentMethod, Converter={ValueToVisibility Operator=NotEqual}, ConverterParameter='PR'}">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wReceiptNo}" />
-                    <TextBox
-                        Width="220"
-                        Margin="5,0,0,0"
-                        Style="{StaticResource TextBoxStyle}"
-                        Text="{Binding ReceiptNo, Mode=TwoWay}" />
+                    <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding ReceiptNo, Mode=TwoWay}" />
                     <Button
                         Margin="5,0,0,0"
                         Command="{Binding OpenRelatedCashTransferCommand}"
@@ -109,15 +110,15 @@
                 <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsProgramIDEnabled}" Visibility="{Binding PaymentMethod, Converter={ValueToVisibility Operator=Equal}, ConverterParameter='PR'}">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wProgramID}" />
                     <editors:AutoCompleteTextBox
-                                Width="220"
-                                Height="26"
-                                Margin="5,0,0,0"
-                                CharacterCasing="Upper"
-                                DisplayMember="Title"
-                                Text="{Binding ProgramName, Mode=TwoWay}"
-                                ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                Provider="{Binding ProgramLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=Title}}"
-                                SelectedItem="{Binding SelectedProgram, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                        Width="220"
+                        Height="26"
+                        Margin="5,0,0,0"
+                        CharacterCasing="Upper"
+                        DisplayMember="Title"
+                        Text="{Binding ProgramName, Mode=TwoWay}"
+                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                        Provider="{Binding ProgramLst, Mode=OneWay, Converter={OptionSuggestionProvider OptionType=Title}}"
+                        SelectedItem="{Binding SelectedProgram, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                 </StackPanel>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
@@ -136,11 +137,7 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOrderNo}" />
-                <TextBox
-                    Width="220"
-                    Margin="5,0,0,0"
-                    Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding OrderNo, Mode=TwoWay}" />
+                <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding OrderNo, Mode=TwoWay}" />
                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSupplier}" />
                 <editors:AutoCompleteTextBox
                     Width="220"
@@ -166,11 +163,7 @@
                     Provider="{Binding ExpenseTypeLst, Mode=OneWay, Converter={StaticResource OptionSuggestionProvider}}"
                     Text="{Binding ExpenseTypeTextName, Mode=TwoWay}">
                     <editors:AutoCompleteTextBox.SelectedItem>
-                        <Binding
-                            Mode="TwoWay"
-                            Path="ExpenseTypeOption"
-                            UpdateSourceTrigger="PropertyChanged"
-                            ValidatesOnDataErrors="True" />
+                        <Binding Mode="TwoWay" Path="ExpenseTypeOption" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                     </editors:AutoCompleteTextBox.SelectedItem>
                 </editors:AutoCompleteTextBox>
                 <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowExpenseTypeSetting, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -196,11 +189,7 @@
                         Text="{Binding SpaName, Mode=TwoWay}"
                         Visibility="{Binding IsExpenseTypeRestaurant, Converter={convert:ValueToVisibilityConverter IsInverse=True}}">
                         <editors:AutoCompleteTextBox.SelectedItem>
-                            <Binding
-                                Mode="TwoWay"
-                                Path="SpaOption"
-                                UpdateSourceTrigger="PropertyChanged"
-                                ValidatesOnDataErrors="True" />
+                            <Binding Mode="TwoWay" Path="SpaOption" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                         </editors:AutoCompleteTextBox.SelectedItem>
                     </editors:AutoCompleteTextBox>
                 </StackPanel>
@@ -227,11 +216,7 @@
                     Style="{StaticResource TextBoxStyle}"
                     Text="{Binding TotalAmoumt, Mode=TwoWay, Converter={DigitalValidator}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCost}" />
-                <TextBox
-                    Width="220"
-                    Margin="5,0,0,0"
-                    Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding Cost, Mode=TwoWay, Converter={DigitalValidator}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                <TextBox Width="220" Margin="5,0,0,0" Style="{StaticResource TextBoxStyle}" Text="{Binding Cost, Mode=TwoWay, Converter={DigitalValidator}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <TextBlock Style="{StaticResource LabelStyle}">
@@ -261,11 +246,7 @@
         </StackPanel>
 
         <!--  Related Booking  -->
-        <StackPanel
-            DockPanel.Dock="Top"
-            Margin="0,10,0,0"
-            IsEnabled="{Binding IsRelatedBookingEnable}"
-            Visibility="{Binding IsRelatedBookingVisible, Converter={StaticResource VisiblityConverter}}">
+        <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0" IsEnabled="{Binding IsRelatedBookingEnable}" Visibility="{Binding IsRelatedBookingVisible, Converter={StaticResource VisiblityConverter}}">
             <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRelatedBooking}" />
             <Rectangle Margin="0,5" Fill="Black" Height="2" />
             <StackPanel Orientation="Horizontal">
@@ -355,11 +336,7 @@
                         <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <Button
-                                        Command="{Binding DataContext.RemoveVoucherCommand, RelativeSource={RelativeSource AncestorType={x:Type b:ListViewEx}}}"
-                                        CommandParameter="{Binding}"
-                                        Style="{StaticResource ButtonStyle_ListView_Del}"
-                                        IsEnabled="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverter}}" />
+                                    <Button Command="{Binding DataContext.RemoveVoucherCommand, RelativeSource={RelativeSource AncestorType={x:Type b:ListViewEx}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" IsEnabled="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverter}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

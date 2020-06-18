@@ -92,16 +92,6 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetRouteRp GetRoute(GetRouteRt pRt) {
-            var _rp = new GetRouteRp();
-            var _msg = string.Empty;
-
-            _rp.wLst = this.Invoke(_info => _info.GetRoute(pRt, ref _msg), ref _msg);
-            _rp.msg = _msg;
-
-            return _rp;
-        }
-
         public GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt) {
             var _rp = new GetAgentAuthList_ByAgentCodeInForPassengerRp();
             var _msg = string.Empty;
@@ -217,11 +207,11 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetSpaListRp GetSpaList(GetSpaListRt pRt) {
-            var _rp = new GetSpaListRp();
+        public GetSpaLstRp GetSpaLst(GetSpaLstRt pRt) {
+            var _rp = new GetSpaLstRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetSpaList(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetSpaLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
@@ -284,11 +274,11 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetShowRp GetShow(GetShowRt pRt) {
-            var _rp = new GetShowRp();
+        public GetShowLstRp GetShowLst(GetShowLstRt pRt) {
+            var _rp = new GetShowLstRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetShow(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetShowLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
@@ -2097,31 +2087,11 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetTravelAgencyListRp GetTravelAgencyList(GetTravelAgencyListRt pRt) {
-            var _rp = new GetTravelAgencyListRp();
+        public GetHotelLstRp GetHotelLst(GetHotelLstRt pRt) {
+            var _rp = new GetHotelLstRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetTravelAgencyList(pRt, ref _msg), ref _msg);
-            _rp.msg = _msg;
-
-            return _rp;
-        }
-
-        public GetAirportListForBookingRp GetAirportListForBooking(GetAirportListForBookingRt pRt) {
-            var _rp = new GetAirportListForBookingRp();
-            var _msg = string.Empty;
-
-            _rp.wLst = this.Invoke(_info => _info.GetAirportListForBooking(pRt, ref _msg), ref _msg);
-            _rp.msg = _msg;
-
-            return _rp;
-        }
-
-        public GetHotelRp GetHotel(GetHotelRt pRt) {
-            var _rp = new GetHotelRp();
-            var _msg = string.Empty;
-
-            _rp.wLst = this.Invoke(_info => _info.GetHotel(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetHotelLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;

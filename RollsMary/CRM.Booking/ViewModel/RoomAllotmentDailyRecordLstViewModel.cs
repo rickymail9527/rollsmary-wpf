@@ -230,9 +230,9 @@ namespace CRM.Booking.ViewModel {
                 List<Option> _hotelLst = null;
                 List<GetHotelRoom_BookingResult> _roomLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS").ToList(),
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("COMMON_STATUS").ToList(),
                         () => _hotelLst = LoadHotel(),
                         () => _roomLst = LoadRoom());
                 });
@@ -253,14 +253,14 @@ namespace CRM.Booking.ViewModel {
         private List<Option> LoadHotel() {
             var _hotelLst = new List<Option>() { new Option { Title = string.Empty, Key = "" } };
 
-            var _rt = new GetHotelRt() {
+            var _rt = new GetHotelLstRt() {
                 pOnlyBaseHotel = 'Y',
                 pBookingRid = 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetHotel(_rt);
-            _hotelLst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+            var _rp = __repository.GetHotelLst(_rt);
+            _hotelLst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
 
             return _hotelLst;
         }
@@ -268,7 +268,7 @@ namespace CRM.Booking.ViewModel {
         private List<GetHotelRoom_BookingResult> LoadRoom() {
             var _roomLst = new List<Option>();
             var _rt = new GetHotelRoomRt() {
-                pStatus = ' ',
+                pStatus = 'A',
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
@@ -314,7 +314,7 @@ namespace CRM.Booking.ViewModel {
             _rt.pToDt = _rt.pToDate?.ToString(ConstantString.STR_DATETIME);
 
             try {
-                var _rp = await Task.Factory.StartNew(() => __repository.GetHotelAllotmentDailyLst(_rt));
+                var _rp = await Task.Run(() => __repository.GetHotelAllotmentDailyLst(_rt));
                 if (_rp.msg == "OK") {
                     if (_rp.wLst?.Length > 0) {
                         var list = _rp.wLst;
@@ -449,7 +449,7 @@ namespace CRM.Booking.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bIp = LoginInfo.wCurrentIp;
-                await Task.Factory.StartNew(() => __repository.SetRoomAllotmentDailyRecord(rt, ActionType.DELETE));
+                await Task.Run(() => __repository.SetRoomAllotmentDailyRecord(rt, ActionType.DELETE));
                 await this.LoadRoomAllotmentDailyRecordData();
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Room Delete", ex.Message));

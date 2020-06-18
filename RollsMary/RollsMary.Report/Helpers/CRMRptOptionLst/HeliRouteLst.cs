@@ -11,8 +11,8 @@ namespace RollsMary.Report.Helpers.CRMRptOptionLst {
         public HeliRouteLst() {
             if (Options == null) {
                 var repository = new CRMReportRepository();
-                var response = repository.GetRoute(new GetRoute_ReportRt { pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A" });
-                if (response.msg.Equals("OK") && response.wRecordCount > 0) {
+                var response = repository.GetRouteLst(new GetRouteLstRt { pStatus = "A", pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
+                if (response.msg.Equals("OK") && response.wLst?.Length > 0) {
                     Options = new List<Option> {
                         new Option { Title = string.Empty, Key = " " }
                     };

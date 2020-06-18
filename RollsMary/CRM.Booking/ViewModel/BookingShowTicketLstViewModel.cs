@@ -251,7 +251,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 this.IsBusy = true;
 
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+                var _rp = await Task.Run(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetBookingShowLstResult>(pListView as ListView, list);
@@ -296,9 +296,9 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _showLst = null;
                 ObservableCollection<Option> _ticketCollectionPointLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("PERFORMANCE_TICKET_STATUS", false),
+                        () => _bookingStatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("PERFORMANCE_TICKET_STATUS", false),
                         () => _departmentLst = this.LoadDepartment(),
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _ticketLst = this.LoadTicket(),
@@ -320,38 +320,35 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadDepartment() {
-            var _departmentLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
 
-            return _departmentLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadServiceCounter() {
-            var _serviceCounterLst = new ObservableCollection<Option>();
-            _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
-            return _serviceCounterLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadShowLst() {
-            var _showList = new ObservableCollection<Option>();
+            var _lst = new ObservableCollection<Option>();
 
-            var _rt = new GetShowRt() {
-                pName = "",
-                pStatus = "",
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+            var _rt = new GetShowLstRt() {
+                pStatus = "A",
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetShow(_rt);
+            var _rp = __repository.GetShowLst(_rt);
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                _showList.Add(new Option { Title = string.Empty, Key = "0" });
-                _showList.AddRange(_rp.wLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }));
+                _lst.Add(new Option { Title = string.Empty, Key = "0" });
+                _lst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }));
             }
 
-            return _showList;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadTicket() {
@@ -366,7 +363,7 @@ namespace CRM.Booking.ViewModel {
             var _rt = new GetTicketCollectionPointRt() {
                 pStatus = 'A',
                 pBookingType = "SHOWTICKET",
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -387,7 +384,7 @@ namespace CRM.Booking.ViewModel {
         #region LOADBOOKING
         private async Task LoadData() {
             try {
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
+                var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
                     BookingShowLst = new ObservableCollection<GetBookingShowLstResult>(list);
@@ -544,7 +541,7 @@ namespace CRM.Booking.ViewModel {
                         _rt.pTicketCollectionResult = null;
                         _rt.pVoucherLst = null;
 
-                        var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingShowTicket(_rt, ActionType.DELETE));
+                        var _rp = await Task.Run(() => __repository.ActionBookingShowTicket(_rt, ActionType.DELETE));
                         if (_rp.msg != "OK") {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Show Booking Details", ActionType.DELETE.ToString(), _rp.msg));
                         } else {

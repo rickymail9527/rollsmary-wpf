@@ -22,16 +22,10 @@
             FontWeight="Bold"
             Style="{StaticResource TextStyle_Data}"
             Text="{x:Static lang:Lang.wTravelPackage}" />
-        <Rectangle
-            Height="2"
-            DockPanel.Dock="Top"
-            Fill="Black" />
+        <Rectangle Height="2" DockPanel.Dock="Top" Fill="Black" />
         <DockPanel>
             <StackPanel Orientation="Horizontal">
-                <TextBlock
-                    Width="160"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.wUseTravelPackage}" />
+                <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUseTravelPackage}" />
                 <CheckBox Margin="0,0,200,0" IsChecked="{Binding IsUseTravelPackage}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Visibility="{Binding IsUseTravelPackage, Converter={StaticResource VisiblityConverter}}">
@@ -47,10 +41,7 @@
                     SelectedValuePath="Key" />
             </StackPanel>
             <StackPanel Orientation="Horizontal">
-                <TextBlock
-                    Width="160"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.wEventCode}" />
+                <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEventCode}" />
                 <editors:AutoCompleteTextBox
                     Width="220"
                     Height="26"
@@ -62,11 +53,7 @@
                     Text="{Binding EventCodeText, Mode=TwoWay}"
                     Watermark="">
                     <editors:AutoCompleteTextBox.SelectedItem>
-                        <Binding
-                            Mode="TwoWay"
-                            Path="SelectedEventCode"
-                            UpdateSourceTrigger="PropertyChanged"
-                            ValidatesOnDataErrors="True" />
+                        <Binding Mode="TwoWay" Path="SelectedEventCode" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                     </editors:AutoCompleteTextBox.SelectedItem>
                 </editors:AutoCompleteTextBox>
             </StackPanel>

@@ -328,7 +328,7 @@ namespace CRM.Share.ViewModel {
         }
 
         private async Task<TaskSheetRelatedModel> LoadRelatedBooking(long pBookingRid) {
-            var _rt = new GetBooking_ShareRt {
+            var _rt = new GetBookingRt {
                 pBookingRid = pBookingRid,
                 bIp = LoginInfo.wCurrentIp
             };
@@ -349,12 +349,12 @@ namespace CRM.Share.ViewModel {
         }
 
         private async Task<TaskSheetRelatedModel> LoadRelatedComplaint(long pComplaintRid) {
-            var _rt = new GetComplaintForShareRt() {
+            var _rt = new GetComplaintRt() {
                 pComplaintRid = pComplaintRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Factory.StartNew(() => __repository.GetComplaintForShare(_rt));
+            var _rp = await Task.Factory.StartNew(() => __repository.GetComplaint(_rt));
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 var item = _rp.wLst.FirstOrDefault();
                 return new TaskSheetRelatedModel {
@@ -370,12 +370,12 @@ namespace CRM.Share.ViewModel {
         }
 
         private async Task<TaskSheetRelatedModel> LoadRelatedBookingRoom(long pBookingRoomRid) {
-            var _rt = new GetRoomBookingRefNoForShareRt() {
+            var _rt = new GetRoomBookingRefNoRt() {
                 pBookingRoomRid = pBookingRoomRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Factory.StartNew(() => __repository.GetRoomBookingRefNoForShare(_rt));
+            var _rp = await Task.Factory.StartNew(() => __repository.GetRoomBookingRefNo(_rt));
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 var item = _rp.wLst.FirstOrDefault();
                 return new TaskSheetRelatedModel {
@@ -391,12 +391,12 @@ namespace CRM.Share.ViewModel {
         }
 
         private async Task<TaskSheetRelatedModel> LoadRelatedHotelRequest(long pHotelRequestDtlRid) {
-            var _rt = new GetHotelRequestNoForShareRt {
+            var _rt = new GetHotelRequestNoRt {
                 pHotelRequestDtlRid = pHotelRequestDtlRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Factory.StartNew(() => __repository.GetHotelRequestNoForShare(_rt));
+            var _rp = await Task.Factory.StartNew(() => __repository.GetHotelRequestNo(_rt));
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 var item = _rp.wLst.FirstOrDefault();
                 return new TaskSheetRelatedModel {
@@ -412,12 +412,12 @@ namespace CRM.Share.ViewModel {
         }
 
         private async Task<TaskSheetRelatedModel> LoadRelatedPurchase(long pPurchaseRid) {
-            var _rt = new GetPurchaseLotNoForShareRt {
+            var _rt = new GetPurchaseLotNoRt {
                 pPurchaseRid = pPurchaseRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Run(() => __repository.GetPurchaseLotNoForShare(_rt));
+            var _rp = await Task.Run(() => __repository.GetPurchaseLotNo(_rt));
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 var item = _rp.wLst.FirstOrDefault();
                 return new TaskSheetRelatedModel {
@@ -433,12 +433,12 @@ namespace CRM.Share.ViewModel {
         }
 
         private async Task<TaskSheetRelatedModel> LoadRelatedStockSales(long pStockSalesRid) {
-            var _rt = new GetStockSalesRefNoForShareRt {
+            var _rt = new GetStockSalesRefNoRt {
                 pStockSalesRid = pStockSalesRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Run(() => __repository.GetStockSalesRefNoForShare(_rt));
+            var _rp = await Task.Run(() => __repository.GetStockSalesRefNo(_rt));
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 var item = _rp.wLst.FirstOrDefault();
                 return new TaskSheetRelatedModel {
@@ -788,7 +788,7 @@ namespace CRM.Share.ViewModel {
         }
 
         private void LoadTaskTypeLst() {
-            var _rt = new GetTaskSheetTypeLst_ShareRt() {
+            var _rt = new GetTaskSheetTypeLstRt() {
                 pDepartmentCode = string.Empty,
                 pParentCode = "L", // 取全部
                 pStatus = ' ',
@@ -807,7 +807,7 @@ namespace CRM.Share.ViewModel {
 
             if (pTaskSheetRid > 0) {
                 try {
-                    GetTaskSheet_ShareRp _taskSheetRp = null;
+                    GetTaskSheetRp _taskSheetRp = null;
                     GetTaskSheetUsrLstRp _staffRp = null;
 
                     await Task.Factory.StartNew(() => {
@@ -836,8 +836,8 @@ namespace CRM.Share.ViewModel {
             return hasError;
         }
 
-        private GetTaskSheet_ShareRp LoadTaskSheet(long pTaskSheetRid) {
-            var _rt = new GetTaskSheet_ShareRt() {
+        private GetTaskSheetRp LoadTaskSheet(long pTaskSheetRid) {
+            var _rt = new GetTaskSheetRt() {
                 pRowID = pTaskSheetRid,
                 bIp = LoginInfo.wCurrentIp
             };
@@ -845,7 +845,7 @@ namespace CRM.Share.ViewModel {
             return pTaskSheetRid <= 0 ? null : __repository.GetTaskSheet(_rt);
         }
 
-        private bool LoadTaskSheetCallback(GetTaskSheet_ShareRp _rp) {
+        private bool LoadTaskSheetCallback(GetTaskSheetRp _rp) {
             bool hasError = true;
 
             if (_rp != null) {
@@ -966,7 +966,7 @@ namespace CRM.Share.ViewModel {
                     TaskSheetResult.wRelateAgentCodeIn = UcAgentVM.wAgentCodeIn ?? string.Empty;
                     TaskSheetResult.wHasDoc = 'N';
 
-                    var _rt = new SetTaskSheet_ShareRt {
+                    var _rt = new SetTaskSheetRt {
                         bIp = LoginInfo.wCurrentIp,
                         bMainCompNo = LoginInfo.wCompMainNo
                     };
@@ -1007,7 +1007,7 @@ namespace CRM.Share.ViewModel {
                     TaskSheetResult.wRelateAgentCodeIn = UcAgentVM.wAgentCodeIn ?? string.Empty;
                     TaskSheetResult.wHasDoc = 'N';
 
-                    var _rt = new SetTaskSheet_ShareRt {
+                    var _rt = new SetTaskSheetRt {
                         pData = new[] { TaskSheetResult },
                         bIp = LoginInfo.wCurrentIp,
                         bMainCompNo = LoginInfo.wCompMainNo
@@ -1178,7 +1178,7 @@ namespace CRM.Share.ViewModel {
             try {
                 var result = pRecord as GetTaskSheetUsrLstResult;
 
-                var _rt = new SetTaskSheetUsr_ShareRt() {
+                var _rt = new SetTaskSheetUsrRt() {
                     pLst = new[] { new GetTaskSheetUsrLstResult { RowID = result.RowID, wStatus = result.wStatus } },
                     bActionType = 'D',
                     bMainCompNo = LoginInfo.wCompMainNo,

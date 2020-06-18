@@ -31,11 +31,6 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoute")]
-        GetRouteRp GetRoute(GetRouteRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthList_ByAgentCodeInForPassenger")]
         GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt);
 
@@ -92,8 +87,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetSpaList")]
-        GetSpaListRp GetSpaList(GetSpaListRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSpaLst")]
+        GetSpaLstRp GetSpaLst(GetSpaLstRt pRt);
 
         #endregion
 
@@ -125,9 +120,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetShow")]
-        GetShowRp GetShow(GetShowRt pRt);
-
+        [WebInvoke(Method = "POST", UriTemplate = "/GetShowLst")]
+        GetShowLstRp GetShowLst(GetShowLstRt pRt);
         #endregion
 
         #region 警察開路
@@ -979,17 +973,7 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetTravelAgencyList")]
-        GetTravelAgencyListRp GetTravelAgencyList(GetTravelAgencyListRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAirportListForBooking")]
-        GetAirportListForBookingRp GetAirportListForBooking(GetAirportListForBookingRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotel")]
-        GetHotelRp GetHotel(GetHotelRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelLst")]
+        GetHotelLstRp GetHotelLst(GetHotelLstRt pRt);
     }
 }

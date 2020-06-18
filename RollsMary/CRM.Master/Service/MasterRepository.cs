@@ -46,12 +46,12 @@ namespace CRM.Master.Service {
             return this.Invoke(_client => _client.SetLookUp(pRt, pType));
         }
 
-        public GetLookUpRp GetLookUp(GetLookUpRt pRt) {
-            return this.Invoke(_client => _client.GetLookUp(pRt));
+        public GetLookUpLstRp GetLookUpLst(GetLookUpLstRt pRt) {
+            return this.Invoke(_client => _client.GetLookUpLst(pRt));
         }
 
-        public GetLookUpTypeRp GetLookUpType() {
-            return this.Invoke(_client => _client.GetLookUpType());
+        public GetLookUpTypeRp GetLookUpType(GetLookUpTypeRt pRt) {
+            return this.Invoke(_client => _client.GetLookUpType(pRt));
         }
         #endregion
 
@@ -232,10 +232,6 @@ namespace CRM.Master.Service {
 
         public GetAirportLstRp GetAirportLst(GetAirportLstRt pRt) {
             return this.Invoke(_client => _client.GetAirportLst(pRt));
-        }
-
-        public GetAirportRp GetAirport(GetAirportRt pRt) {
-            return this.Invoke(_client => _client.GetAirport(pRt));
         }
         #endregion
 

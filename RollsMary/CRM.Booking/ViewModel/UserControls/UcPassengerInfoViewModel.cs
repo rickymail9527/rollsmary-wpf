@@ -555,7 +555,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         private async Task LoadData(UcPassengerInfoModel passengerInfo, UcPassengerInfoModel oldPassengerInfo) {
             if (passengerInfo.ReqAgentCodeIn > 0) {
                 // 戶口改變Call API，此處需要用異步處理
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     if (ParamIn.bActionType == ActionType.UPDATE) {
                         // Update允許加載非"Active"的戶口，否則舊數據（戶口已停用），加載后戶口顯示不出來（IncludeTerminate = "Y"）
                         // 加載完成后，不可以再修改為已停用的戶口（IncludeTerminate = string.Empty）
@@ -594,7 +594,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
                     GetAirTicketRouteLstRp _rp = null;
 
-                    await Task.Factory.StartNew(() => {
+                    await Task.Run(() => {
                         Parallel.Invoke(
                             () => this.LoadAirportLst(),
                             () => _rp = this.LoadAirTicketRouteLst());
@@ -670,7 +670,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     ObservableCollection<Option> _visaTypeLst = null;
                     ObservableCollection<Option> _visaStatusLst = null;
 
-                    await Task.Factory.StartNew(() => {
+                    await Task.Run(() => {
                         Parallel.Invoke(
                             () => _visaTypeLst = this.LoadVisaType(),
                             () => _visaStatusLst = this.LoadVisaStatus());
@@ -963,7 +963,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                var _rp = await Task.Factory.StartNew(() => __repository.SetPassengerDetails(_rt, ParamIn.bActionType));
+                var _rp = await Task.Run(() => __repository.SetPassengerDetails(_rt, ParamIn.bActionType));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Passenger Info Details", ParamIn.bActionType.ToString(), _rp.msg));
                 } else {
@@ -1196,7 +1196,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 }
 
                 _rt.pPassengerTravelDocLst = _ucPassengerInfoModel.SetPassengerTravelDocResult?.ToArray();
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionPassengerDetails(_rt, PassengerInfo.BookingRid, ParamIn.bActionType));
+                var _rp = await Task.Run(() => __repository.ActionPassengerDetails(_rt, PassengerInfo.BookingRid, ParamIn.bActionType));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, $"{Lang.global_msgPassengerInfoDetail} {ParamIn.bActionType.ToString()} - {_rp.msg}");
                 } else {
@@ -1295,11 +1295,11 @@ namespace CRM.Booking.ViewModel.UserControls {
                 List<Option> _passengerStatuslst = null;
                 List<Option> _airLineLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => _passengerStatuslst = CRMCommonStatusOptLst.OptionsAll,
-                        () => _commonStatusLst = SysInfo.mCRMDBLookup.Where(item => item.wType == "COMMON_STATUS").Select(item => new Option { Key = item.wCode, Title = item.wTitle }).ToList(),
-                        () => _airLineLst = Helper.Utils.GetLookupList("AIRLINES").ToList());
+                        () => _commonStatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("COMMON_STATUS", false, "", false).ToList(),
+                        () => _airLineLst = CRM.Share.Global.OptionLst.LookupLst.Get("AIRLINES").ToList());
                 });
 
                 this.__commonStatusLst = _commonStatusLst;
@@ -1313,8 +1313,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         private void LoadAirportLst() {
             __airportLst = new List<Option> { new Option { Title = string.Empty, Key = string.Empty } };
 
-            var _rt = new GetAirportListForBookingRt() { bIp = LoginInfo.wCurrentIp };
-            var _rp = __repository.GetAirportList(_rt);
+            var _rp = CRM.Share.Global.OptionLst.AirportLst.Get();
 
             if (_rp.wLst?.Length > 0) {
                 __airportLst.AddRange(_rp.wLst.Where(item => string.Compare(item.wLangCd, LoginInfo.wUsrSysLang, true) == 0)
@@ -1393,20 +1392,12 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         private ObservableCollection<Option> LoadHeliRouteLst() {
+            var _rp = CRM.Share.Global.OptionLst.RouteLst.Get();
+
             var _routeLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
-
-            var _rt = new GetRouteRt {
-                pStatus = "A",
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-            var _rp = __repository.GetRoute(_rt);
-
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                _routeLst.AddRange(_rp.wLst.Where(item => string.Compare(item.wVehicle, "heli", true) == 0)
-                                           .Select(item => new Option { Title = item.wRouteFrom + " to " + item.wRouteTo, Key = item.RowID.ToString() }));
+                _routeLst.AddRange(_rp.wLst.Where(item => item.wVehicle?.ToUpper() == "HELI")
+                                           .Select(item => new Option { Title = item.wRouteFrom + " to " + item.wRouteTo, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
             }
 
             return _routeLst;
@@ -1436,7 +1427,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return Task.Factory.StartNew(() => pPersonRid <= 0 ? null : __repository.GetCasinoByPerson(_rt));
+            return Task.Run(() => pPersonRid <= 0 ? null : __repository.GetCasinoByPerson(_rt));
         }
 
         private void LoadCasinoLstCallback(GetCasinoByPersonRp _rp) {
@@ -1618,7 +1609,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                         pDepartureDate = wDepartDt,
                         bIp = LoginInfo.wCurrentIp
                     };
-                    var _rp = await Task.Factory.StartNew(() => __repository.GetPriceCostAndHandlingFee(_rt));
+                    var _rp = await Task.Run(() => __repository.GetPriceCostAndHandlingFee(_rt));
                     if (_rp.msg == "OK") {
                         if (_rp.wLst?.Length > 0 && _rp.wLst[0].wAmount >= 0) {
                             if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
@@ -1675,7 +1666,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         private async Task LoadBookingHeli(long pPersonRid) {
-            HeliRouteLst = await Task.Factory.StartNew(() => LoadHeliRouteLst());
+            HeliRouteLst = await Task.Run(() => LoadHeliRouteLst());
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
                 UnitPrice = PassengerInfo.wTicketPrice;

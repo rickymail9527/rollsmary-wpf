@@ -12,6 +12,7 @@ namespace CRM.Share.Global.OptionLst {
             _lst = null;
         }
 
+        // 線程同步，防止同時多次Call WCF
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static GetServiceCounterResult[] GetServiceCounterLst() {
             if (_lst?.Any() != true) {

@@ -1,6 +1,5 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
-using CRM.Share.ShareService;
 using CRM.Share.ViewModel;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
@@ -25,9 +24,9 @@ namespace CRM.Booking.ViewModel {
         #region CLEANUP
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
-            if (_UcStrCounterAndAccountVM != null) {
-                _UcStrCounterAndAccountVM.PropertyChanged -= _UcStrCounterAndAccountVM_PropertyChanged;
-                _UcStrCounterAndAccountVM.Cleanup();
+            if (__ucStrCounterAndAccountVM != null) {
+                __ucStrCounterAndAccountVM.PropertyChanged -= _UcStrCounterAndAccountVM_PropertyChanged;
+                __ucStrCounterAndAccountVM.Cleanup();
             }
             if (__ucUpdatedbyVM != null) {
                 __ucUpdatedbyVM.PropertyChanged -= __ucUpdatedbyVM_PropertyChanged;
@@ -104,17 +103,17 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private UcStrCounterAndAccountViewModel _UcStrCounterAndAccountVM;
+        private UcStrCounterAndAccountViewModel __ucStrCounterAndAccountVM;
         public UcStrCounterAndAccountViewModel UcStrCounterAndAccountVM {
             get {
-                if (_UcStrCounterAndAccountVM == null) {
-                    _UcStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false);
-                    _UcStrCounterAndAccountVM.PropertyChanged += _UcStrCounterAndAccountVM_PropertyChanged;
+                if (__ucStrCounterAndAccountVM == null) {
+                    __ucStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false);
+                    __ucStrCounterAndAccountVM.PropertyChanged += _UcStrCounterAndAccountVM_PropertyChanged;
                 }
 
-                return _UcStrCounterAndAccountVM;
+                return __ucStrCounterAndAccountVM;
             }
-            set { Set(() => UcStrCounterAndAccountVM, ref _UcStrCounterAndAccountVM, value); }
+            set { Set(() => UcStrCounterAndAccountVM, ref __ucStrCounterAndAccountVM, value); }
         }
 
         private UcUpdatedbyViewModel __ucUpdatedbyVM;
@@ -365,14 +364,14 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => AssignRoomTaskSheetLst, ref __assignRoomTaskSheetLst, value); }
         }
 
-        private ObservableCollection<GetHotel_ShareResult> __HotelNameLst;
-        public ObservableCollection<GetHotel_ShareResult> HotelNameLst {
+        private ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult> __HotelNameLst;
+        public ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult> HotelNameLst {
             get { return __HotelNameLst; }
             set { Set(() => HotelNameLst, ref __HotelNameLst, value); }
         }
 
-        private ObservableCollection<GetHotel_ShareResult> __lvData;
-        public ObservableCollection<GetHotel_ShareResult> lvData {
+        private ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult> __lvData;
+        public ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult> lvData {
             get { return __lvData; }
             set { Set(() => lvData, ref __lvData, value); }
         }
@@ -428,8 +427,8 @@ namespace CRM.Booking.ViewModel {
 
                 IsShowHotelPanel = !string.IsNullOrWhiteSpace(Region);
                 if (HotelNameLst == null || HotelNameLst.Count < 1) {
-                    HotelNameLst = new ObservableCollection<GetHotel_ShareResult>();
-                    lvData = new ObservableCollection<GetHotel_ShareResult>();
+                    HotelNameLst = new ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult>();
+                    lvData = new ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult>();
                 }
                 LoadDistrictTabs();
                 if (ParamIn.bActionType.Equals(ActionType.INSERT) && !string.IsNullOrWhiteSpace(Region)) {
@@ -517,7 +516,7 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => LockMessage, ref __lockMessage, value); }
         }
 
-        public static List<GetHotel_ShareResult> HotelNameLstTemp { get; set; }
+        public static List<CRM.Share.ShareService.GetHotelLst_ShareResult> HotelNameLstTemp { get; set; }
         #endregion PROPERTY
 
         #region ICOMMAND
@@ -560,7 +559,7 @@ namespace CRM.Booking.ViewModel {
         #region CONSTRUCTOR
         public HotelBookingRequestDtlViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
-            HotelNameLstTemp = new List<GetHotel_ShareResult>();
+            HotelNameLstTemp = new List<CRM.Share.ShareService.GetHotelLst_ShareResult>();
             ServiceCounterLst = new ObservableCollection<GetServiceCoutnerListByHotelResult>();
         }
         #endregion CONSTRUCTOR
@@ -611,7 +610,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsDebitAgentEnabled = false;
                 UcStrCounterAndAccountVM.IsUpdate = false;
 
-                HotelNameLst = new ObservableCollection<GetHotel_ShareResult>();
+                HotelNameLst = new ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult>();
             } else {
                 UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Collapsed;
                 UcStrCounterAndAccountVM.IsUpdate = true;
@@ -911,7 +910,7 @@ namespace CRM.Booking.ViewModel {
                             };
 
                             if (HotelNameLst.Count > 0) {
-                                GetHotel_ShareResult _hotelResult = HotelNameLst.FirstOrDefault(x => x.wCode == currentSetHotelBookingRequestDtlResult.wHotelCode);
+                                var _hotelResult = HotelNameLst.FirstOrDefault(x => x.wCode == currentSetHotelBookingRequestDtlResult.wHotelCode);
                                 if (_hotelResult != null)
                                     currentSetHotelBookingRequestDtlResult.wPriority = _hotelResult.wPriority;
                             }
@@ -981,7 +980,7 @@ namespace CRM.Booking.ViewModel {
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 rt.bIp = LoginInfo.wCurrentIp;
-                ActionHotelBookingRequestRp _rep = await Task.Factory.StartNew(() => __repository.ActionHotelBookingRequest(rt, ParamIn.bActionType));
+                ActionHotelBookingRequestRp _rep = await Task.Run(() => __repository.ActionHotelBookingRequest(rt, ParamIn.bActionType));
                 if (_rep.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     KeepOldValues();
@@ -1031,16 +1030,16 @@ namespace CRM.Booking.ViewModel {
                 List<Option> _districtLst = null;
                 List<Option> _statusLst = null;
                 //GetPersonListRp _personRp = null;
-                GetHotel_ShareRp _hotelRp = null;
+                CRM.Share.ShareService.GetHotelLstRp _hotelRp = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _regionLst = Helper.Utils.GetLookupList("REGION").ToList(),
-                        () => _bedTypeLst = Helper.Utils.GetLookupList("BED_TYPE").ToList(),
-                        () => _districtLst = Helper.Utils.GetLookupList("DISTRICT", true, false).ToList(),
-                        () => _statusLst = Helper.Utils.GetLookupList("HOTEL_BOOKING_STATUS", false, false).ToList(),
+                        () => _regionLst = CRM.Share.Global.OptionLst.LookupLst.Get("REGION").ToList(),
+                        () => _bedTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get("BED_TYPE").ToList(),
+                        () => _districtLst = CRM.Share.Global.OptionLst.LookupLst.Get("DISTRICT", true, "", false).ToList(),
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("HOTEL_BOOKING_STATUS", false, "", false).ToList(),
                         //() => _personRp = this.LoadPersonData(),
-                        () => _hotelRp = this.LoadHotelData());
+                        () => _hotelRp = CRM.Share.Global.OptionLst.HotelLst.Get(false));
                 });
 
                 this.RegionLst = _regionLst;
@@ -1055,19 +1054,15 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetHotel_ShareRp LoadHotelData() {
-            return CRM.Share.Global.OptionLst.HotelLst.Get(false);
-        }
-
-        private void LoadHotelDataCallback(GetHotel_ShareRp _rp) {
+        private void LoadHotelDataCallback(CRM.Share.ShareService.GetHotelLstRp _rp) {
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                lvData = new ObservableCollection<GetHotel_ShareResult>(_rp.wLst);
+                lvData = new ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult>(_rp.wLst);
             } else {
-                lvData = new ObservableCollection<GetHotel_ShareResult>();
+                lvData = new ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult>();
             }
         }
 
-        private void UpdateHotelSuggestionProvider(GetHotel_ShareResult[] _hotelLst) {
+        private void UpdateHotelSuggestionProvider(CRM.Share.ShareService.GetHotelLst_ShareResult[] _hotelLst) {
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
             if (_hotelLst?.Length > 0)
                 _lst.AddRange(_hotelLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wRegion.ToUpper().Trim() }));
@@ -1093,7 +1088,7 @@ namespace CRM.Booking.ViewModel {
                 GetAssignedRoomTaskSheetLstRp _taskSheetRp = null;
                 GetAssignedHotelBookingDetailsRp _assignedHotelRp = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => _isLocked = CheckIsLockEnabled(pHotelRequestRid),
                         () => _taskSheetRp = LoadAssignRemark(pHotelRequestRid),
@@ -1161,10 +1156,10 @@ namespace CRM.Booking.ViewModel {
 
                 this.LoadAssignedHotelBookingDetailsCallback(_rp);
 
-                var _hotelRp = this.LoadHotelData();
+                var _hotelRp = CRM.Share.Global.OptionLst.HotelLst.Get(false);
                 if (_hotelRp.msg == "OK") {
                     if (_rp.wLst?.Length > 0)
-                        lvData = new ObservableCollection<GetHotel_ShareResult>(_hotelRp.wLst);
+                        lvData = new ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult>(_hotelRp.wLst);
 
                     var _reqt = new GetHotelRequestPriorityHotelsRt() {
                         pHotelRequestRid = HotelRequestResultData.RowID,
@@ -1172,7 +1167,7 @@ namespace CRM.Booking.ViewModel {
                         bIp = LoginInfo.wCurrentIp
                     };
 
-                    var _resp = await Task.Factory.StartNew(() => __repository.GetHotelRequestPriorityHotels(_reqt));
+                    var _resp = await Task.Run(() => __repository.GetHotelRequestPriorityHotels(_reqt));
                     if (_resp.msg == "OK") {
                         if (_rp.wLst?.Length > 0)
                             __hotelRequestPriorityHotelsList = _resp.wLst.ToList();
@@ -1182,7 +1177,7 @@ namespace CRM.Booking.ViewModel {
                         if (!string.IsNullOrWhiteSpace(HotelNameInput))
                             HotelName1 = HotelNameInput.Split(',').Where(item => !string.IsNullOrWhiteSpace(item)).Distinct().ToList();
 
-                        HotelNameLst = new ObservableCollection<GetHotel_ShareResult>();
+                        HotelNameLst = new ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult>();
                         foreach (var hotel in lvData) {
                             foreach (var hotel1 in HotelName1) {
                                 if (hotel.wCode == hotel1) {
@@ -1190,7 +1185,7 @@ namespace CRM.Booking.ViewModel {
                                     if (_hotelPriority != null) {
                                         hotel.wPriority = _hotelPriority.wPriority;
                                     }
-                                    HotelNameLst.Add((GetHotel_ShareResult)RollsMary.Share.Utils.CloneObject(hotel));
+                                    HotelNameLst.Add((CRM.Share.ShareService.GetHotelLst_ShareResult)RollsMary.Share.Utils.CloneObject(hotel));
                                 }
                             }
                         }
@@ -1211,11 +1206,11 @@ namespace CRM.Booking.ViewModel {
             StringBuilder hoteCodesCSV = new StringBuilder();
 
             if (HotelNameLst == null)
-                HotelNameLst = new ObservableCollection<GetHotel_ShareResult>();
+                HotelNameLst = new ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult>();
 
             foreach (var gethotelResult in HotelNameLstTemp) {
                 if (HotelNameLst.Count(item => item.wCode.Equals(gethotelResult.wCode)) == 0) {
-                    HotelNameLst.Add((GetHotel_ShareResult)RollsMary.Share.Utils.CloneObject(gethotelResult));
+                    HotelNameLst.Add((CRM.Share.ShareService.GetHotelLst_ShareResult)RollsMary.Share.Utils.CloneObject(gethotelResult));
                     IsSelectAllHotelsAvailble = true;
                     IsSelectAllHotels = false;
                     IsDeleteHotelsAvailble = true;
@@ -1224,7 +1219,7 @@ namespace CRM.Booking.ViewModel {
                 }
             }
 
-            this.LoadHotelDataCallback(LoadHotelData());
+            this.LoadHotelDataCallback(CRM.Share.Global.OptionLst.HotelLst.Get(false));
             hoteCodesCSV.Clear();
             foreach (var item in HotelNameLst) {
                 hoteCodesCSV.Append(item.wCode + ",");
@@ -1519,7 +1514,7 @@ namespace CRM.Booking.ViewModel {
         private string GetHotelName() {
             string _hotelCodes = string.Empty;
             if (HotelNameLst != null && HotelNameLst.Count > 0) {
-                List<GetHotel_ShareResult> _hotelList = HotelNameLst.ToList();
+                List<CRM.Share.ShareService.GetHotelLst_ShareResult> _hotelList = HotelNameLst.ToList();
                 _hotelList.OrderBy(x => x.wCode).ToList();
                 _hotelCodes = string.Join("|", _hotelList.Select(x => x.wCode).ToArray());
             }
@@ -1645,15 +1640,10 @@ namespace CRM.Booking.ViewModel {
             if (__serviceCounterData == null) {
                 try {
                     GetServiceCounterRt _rt = new GetServiceCounterRt() {
-                        pDefaultHotelCode = "",
-                        pRegion = "",
-                        pName = "",
-                        pStatus = ' ',
-                        bPageNum = 1,
-                        bPageSize = 999,
+                        pLangCd = LoginInfo.wUsrSysLang,
                         bIp = LoginInfo.wCurrentIp
                     };
-                    GetServiceCounterRp _u = __repository.GetServiceCounter(_rt);
+                    var _u = __repository.GetServiceCounter(_rt);
                     if (_u.msg == "OK" && _u.wLst?.Length > 0) {
                         __serviceCounterData = new ObservableCollection<GetServiceCounter_BookingResult>(_u.wLst);
                     }
@@ -1664,9 +1654,9 @@ namespace CRM.Booking.ViewModel {
             string temp = __serviceCounterData.FirstOrDefault(x => x.RowID == LoginInfo.wServiceCounterRid)?.wDefaultHotelCode;
             if (!string.IsNullOrWhiteSpace(temp) && TabItems != null && TabItems[0] != null && TabItems[0].DataList != null) {
                 //TabItems[0].DataList為該地區下全部酒店
-                GetHotel_ShareResult defalutHotel = TabItems[0].DataList.FirstOrDefault(x => x.wCode.Equals(temp));
+                var defalutHotel = TabItems[0].DataList.FirstOrDefault(x => x.wCode.Equals(temp));
                 if (defalutHotel != null) {
-                    HotelNameLst.Add((GetHotel_ShareResult)RollsMary.Share.Utils.CloneObject(defalutHotel));
+                    HotelNameLst.Add((CRM.Share.ShareService.GetHotelLst_ShareResult)RollsMary.Share.Utils.CloneObject(defalutHotel));
                     OkCommand(null);
                     IsDeleteHotelsAvailble = true;
                 }
@@ -1688,11 +1678,11 @@ namespace CRM.Booking.ViewModel {
 
             if (!String.IsNullOrWhiteSpace(Region)) {
                 StartUpTab = 0;
-                this.LoadHotelDataCallback(LoadHotelData());
+                this.LoadHotelDataCallback(CRM.Share.Global.OptionLst.HotelLst.Get(false));
                 TabItems = new ObservableCollection<TabItem>();
 
                 if (!string.IsNullOrWhiteSpace(pHotelName) && lvData.Count > 0) {
-                    lvData = new ObservableCollection<GetHotel_ShareResult>(lvData.Where(dp => (dp.wCode + " - " + dp.wName).IndexOf(pHotelName, StringComparison.OrdinalIgnoreCase) >= 0));
+                    lvData = new ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult>(lvData.Where(dp => (dp.wCode + " - " + dp.wName).IndexOf(pHotelName, StringComparison.OrdinalIgnoreCase) >= 0));
                 }
 
                 tabControl = new TabControl();
@@ -1716,7 +1706,7 @@ namespace CRM.Booking.ViewModel {
                                       where x.wRegion == _currentRegion && x.wIsBase == '1'
                                       select x);
                 }
-                TabItems.Add(new TabItem { IsAllSelected = false, TabHeader = Lang.txtAll, DataList = new ObservableCollection<GetHotel_ShareResult>(matchingRegion) });
+                TabItems.Add(new TabItem { IsAllSelected = false, TabHeader = Lang.txtAll, DataList = new ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult>(matchingRegion) });
                 for (int i = 0; i < _districtCodes.Length; i++) {
                     if (!string.IsNullOrEmpty(_districtCodes[i])) {
                         var matchingResult = (from x in matchingRegion
@@ -1727,7 +1717,7 @@ namespace CRM.Booking.ViewModel {
                                               where x.wRegion == _currentRegion && x.wIsBase == '1'
                                               select x);
                         }
-                        TabItems.Add(new TabItem { IsAllSelected = false, TabHeader = _districtTitles[i], DataList = new ObservableCollection<GetHotel_ShareResult>(matchingResult) });
+                        TabItems.Add(new TabItem { IsAllSelected = false, TabHeader = _districtTitles[i], DataList = new ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult>(matchingResult) });
                     }
                 }
                 tabControl.Items.Add(TabItems);
@@ -1799,7 +1789,7 @@ namespace CRM.Booking.ViewModel {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 try {
                     bool _isDeleteAll = true;
-                    foreach (GetHotel_ShareResult result in HotelNameLst) {
+                    foreach (var result in HotelNameLst) {
                         if (result.wIsAllowedForDelete.HasValue && result.wIsAllowedForDelete.Value && result.wIsSelected == true) {
                             //Check for room assigned, if assigned cannot delete.
                             var hotelRequestDtl = (from x in ServiceCounterLst
@@ -1819,7 +1809,7 @@ namespace CRM.Booking.ViewModel {
 
                     if (_isDeleteAll) {
                         List<string> _hotelCodes = new List<string>();
-                        foreach (GetHotel_ShareResult result in HotelNameLst) {
+                        foreach (var result in HotelNameLst) {
                             if (result.wIsAllowedForDelete.HasValue && result.wIsSelected == true) {
                                 HotelNameLstTemp.RemoveAll(x => x.wCode == result.wCode);
                                 _hotelCodes.Add(result.wCode);
@@ -1839,7 +1829,7 @@ namespace CRM.Booking.ViewModel {
                             }
                         }
                         if (_hotelCodes.Count > 0) {
-                            HotelNameLst = new ObservableCollection<GetHotel_ShareResult>(HotelNameLst.Where(x => !_hotelCodes.Contains(x.wCode)));
+                            HotelNameLst = new ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult>(HotelNameLst.Where(x => !_hotelCodes.Contains(x.wCode)));
                             IsSelectAllHotels = false;
                             IsDeleteHotelsAvailble = false;
                         }
@@ -1857,7 +1847,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void SelectedData(object pRecord) {
-            GetHotel_ShareResult result = (GetHotel_ShareResult)pRecord;
+            var result = (CRM.Share.ShareService.GetHotelLst_ShareResult)pRecord;
             if (HotelNameLstTemp.Contains(result) == false) {
                 HotelNameLstTemp.Add(result);
             } else {
@@ -1867,7 +1857,7 @@ namespace CRM.Booking.ViewModel {
 
         private bool SelectHotel(object pRecord) {
             __checkAllHotelSelect = true;
-            GetHotel_ShareResult __hotelResult = pRecord as GetHotel_ShareResult;
+            var __hotelResult = pRecord as CRM.Share.ShareService.GetHotelLst_ShareResult;
             if (__hotelResult.wIsSelected.HasValue && __hotelResult.wIsSelected.Value) {
                 if (HotelNameLst.Where(x => x.wIsAllowedForDelete == true).Count() == HotelNameLst.Where(x => x.wIsAllowedForDelete == true && x.wIsSelected.HasValue && x.wIsSelected.Value == true).Count())
                     IsSelectAllHotels = true;
@@ -1888,7 +1878,7 @@ namespace CRM.Booking.ViewModel {
     }
 
     public sealed class TabItem {
-        public ObservableCollection<GetHotel_ShareResult> DataList { get; set; }
+        public ObservableCollection<CRM.Share.ShareService.GetHotelLst_ShareResult> DataList { get; set; }
         public string TabHeader { get; set; }
         public string Content { get; set; }
 
@@ -1909,7 +1899,7 @@ namespace CRM.Booking.ViewModel {
                 if (IsAllSelected)
                     HotelBookingRequestDtlViewModel.HotelNameLstTemp = DataList.Foreach(item => item.wIsSelected = true).ToList();
                 else
-                    HotelBookingRequestDtlViewModel.HotelNameLstTemp = new List<GetHotel_ShareResult>();
+                    HotelBookingRequestDtlViewModel.HotelNameLstTemp = new List<CRM.Share.ShareService.GetHotelLst_ShareResult>();
             }
         }
 

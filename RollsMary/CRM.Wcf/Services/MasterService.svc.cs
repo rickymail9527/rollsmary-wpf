@@ -85,21 +85,21 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetLookUpRp GetLookUp(GetLookUpRt pRt) {
-            var _rp = new GetLookUpRp();
+        public GetLookUpLstRp GetLookUpLst(GetLookUpLstRt pRt) {
+            var _rp = new GetLookUpLstRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetLookUp(pRt, ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetLookUpLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
         }
 
-        public GetLookUpTypeRp GetLookUpType() {
+        public GetLookUpTypeRp GetLookUpType(GetLookUpTypeRt pRt) {
             var _rp = new GetLookUpTypeRp();
             var _msg = string.Empty;
 
-            _rp.wLst = this.Invoke(_info => _info.GetLookUpType(ref _msg), ref _msg);
+            _rp.wLst = this.Invoke(_info => _info.GetLookUpType(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;
@@ -564,16 +564,6 @@ namespace CRM.Wcf.Services {
             var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetAirportLst(pRt, ref _msg), ref _msg);
-            _rp.msg = _msg;
-
-            return _rp;
-        }
-
-        public GetAirportRp GetAirport(GetAirportRt pRt) {
-            var _rp = new GetAirportRp();
-            var _msg = string.Empty;
-
-            _rp.wLst = this.Invoke(_info => _info.GetAirport(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;

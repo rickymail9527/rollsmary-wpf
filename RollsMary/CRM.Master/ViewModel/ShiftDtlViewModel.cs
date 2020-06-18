@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -215,7 +216,7 @@ namespace CRM.Master.ViewModel {
 
         #region PRIVATE FUNCTION
         private void LoadDropDownData() {
-            StatusLst.AddRange(Helper.Utils.GetLookupList("COMMON_STATUS", false));
+            StatusLst.AddRange(LookupLst.Get("COMMON_STATUS", false));
             DepartmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
         }
 

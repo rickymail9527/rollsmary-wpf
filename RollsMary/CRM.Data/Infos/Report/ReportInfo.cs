@@ -13,29 +13,29 @@ namespace CRM.Data.Infos.Report {
         private string rollsmaryConnectionString = Properties.Settings.Default.RollsMaryConnectionString;
         private string crmConnectionString = Properties.Settings.Default.CRMConnectionString;
 
-        public List<GetTravelAgencyList_ReportResult> GetTravelAgencyList(GetTravelAgencyList_ReportRt pRt, ref string pMsg) {
-            List<GetTravelAgencyList_ReportResult> list = null;
+        public List<GetTravelAgencyLst_ReportResult> GetTravelAgencyLst(GetTravelAgencyLstRt pRt, ref string pMsg) {
+            List<GetTravelAgencyLst_ReportResult> list = null;
             try {
                 using (var dc = new ReportDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetTravelAgencyList_Report(pRt.pwCode, pRt.pName, pRt.pStatus).ToList();
+                    list = dc.GetTravelAgencyLst_Report().ToList();
                 }
                 pMsg = "OK";
                 return list;
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("ReportInfo.GetTravelAgencyList", e);
+                AcsUtils.WriteEvtLog("ReportInfo.GetTravelAgencyLst", e);
             }
 
             return list;
         }
 
-        public List<GetExpenseType_ReportResult> GetExpenseType(GetExpenseType_ReportRt pRt, ref string pMsg) {
+        public List<GetExpenseType_ReportResult> GetExpenseType(GetExpenseTypeRt pRt, ref string pMsg) {
             List<GetExpenseType_ReportResult> list = null;
             try {
                 using (var dc = new ReportDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetExpenseType_Report(pRt.pwExpenseCategory, pRt.pwCode, pRt.pName, pRt.pStatus, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetExpenseType_Report(pRt.pStatus, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
             } catch (System.Exception _ex) {
@@ -46,34 +46,34 @@ namespace CRM.Data.Infos.Report {
             return list;
         }
 
-        public List<GetHotel_ReportResult> GetHotel(GetHotel_ReportRt pRt, ref string pMsg) {
-            List<GetHotel_ReportResult> list = null;
+        public List<GetHotelLst_ReportResult> GetHotelLst(GetHotelLst_ReportRt pRt, ref string pMsg) {
+            List<GetHotelLst_ReportResult> list = null;
             try {
                 using (var dc = new ReportDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetHotel_Report(pRt.pLangCd).ToList();
+                    list = dc.GetHotelLst_Report(pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
                 return list;
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("ReportInfo.GetHotel", e);
+                AcsUtils.WriteEvtLog("ReportInfo.GetHotelLst", e);
             }
 
             return list;
         }
 
-        public List<GetRoute_ReportResult> GetRoute(GetRoute_ReportRt pRt, ref string pMsg) {
-            List<GetRoute_ReportResult> list = null;
+        public List<GetRouteLst_ReportResult> GetRouteLst(GetRouteLstRt pRt, ref string pMsg) {
+            List<GetRouteLst_ReportResult> list = null;
             try {
                 using (var dc = new ReportDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetRoute_Report(pRt.pwRouteFrom, pRt.pwRouteTo, pRt.pwVehicle, pRt.pwStatus, pRt.bPageSize, pRt.bPageNum, pRt.pwLangCd).ToList();
+                    list = dc.GetRouteLst_Report(pRt.pVehicle, pRt.pStatus, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("ReportInfo.GetRoute", e);
+                AcsUtils.WriteEvtLog("ReportInfo.GetRouteLst", e);
             }
 
             return list;

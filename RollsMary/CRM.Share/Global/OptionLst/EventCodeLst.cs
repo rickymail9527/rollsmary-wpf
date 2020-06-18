@@ -12,10 +12,11 @@ namespace CRM.Share.Global.OptionLst {
         private static GetEventCodeLstRp __rp = null;
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static void Clearup() {
+        public static void Cleanup() {
             __rp = null;
         }
 
+        // 線程同步，防止同時多次Call WCF
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static GetEventCodeLstRp Get() {
             if (__rp == null) {
@@ -32,7 +33,6 @@ namespace CRM.Share.Global.OptionLst {
             return __rp;
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
         public static ObservableCollection<Option> Get(bool includeTerminate) {
             var _rp = Get();
 

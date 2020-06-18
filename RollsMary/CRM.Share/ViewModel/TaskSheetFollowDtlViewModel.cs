@@ -135,7 +135,7 @@ namespace CRM.Share.ViewModel {
         public bool AddTaskSheetUsr() {
             try {
 
-                var result = __repository.SetTaskSheetUsr(new SetTaskSheetUsr_ShareRt() {
+                var result = __repository.SetTaskSheetUsr(new SetTaskSheetUsrRt() {
                     bIp = LoginInfo.wCurrentIp,
                     pLst = new[] { new GetTaskSheetUsrLstResult {
                         wTaskSheetRid=TaskSheetUsrData.wTaskSheetRid,
@@ -165,7 +165,7 @@ namespace CRM.Share.ViewModel {
 
         public bool EditTaskSheetUsr() {
             try {
-                var result = __repository.SetTaskSheetUsr(new SetTaskSheetUsr_ShareRt() {
+                var result = __repository.SetTaskSheetUsr(new SetTaskSheetUsrRt() {
                     bIp = LoginInfo.wCurrentIp,
                     pLst = new[] { new GetTaskSheetUsrLstResult {
                         RowID=TaskSheetUsrData.RowID,

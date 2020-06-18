@@ -9,17 +9,18 @@ using System.Runtime.CompilerServices;
 
 namespace CRM.Share.Global.OptionLst {
     public static class AirportLst {
-        private static GetAirportLstForShareRp __rp;
+        private static GetAirportLstRp __rp;
 
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static void Cleanup() {
             __rp = null;
         }
 
+        // 線程同步，防止同時多次Call WCF
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static GetAirportLstForShareRp Get() {
+        public static GetAirportLstRp Get() {
             if (__rp == null) {
-                var _rt = new GetAirportLstForShareRt {
+                var _rt = new GetAirportLstRt {
                     bIp = LoginInfo.wCurrentIp
                 };
 

@@ -235,7 +235,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 this.IsBusy = true;
 
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+                var _rp = await Task.Run(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetAdditionalExpenseLstResult>(pListView as ListView, list);
@@ -279,13 +279,13 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _departmentLst = null;
                 ObservableCollection<Option> _bookingStatusLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _serviceCounterLst = this.LoadServiceCounter(),
-                        () => _expenseTypeLst = this.LoadExpenseType(),
-                        () => _expenseSubTypeLst = this.LoadExpenseSubType(),
-                        () => _departmentLst = this.LoadDepartment(),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("ADDITIONAL_EXPENSES_STATUS", false));
+                        () => _serviceCounterLst = this.LoadServiceCounterLst(),
+                        () => _expenseTypeLst = this.LoadExpenseTypeLst(),
+                        () => _expenseSubTypeLst = this.LoadExpenseSubTypeLst(),
+                        () => _departmentLst = this.LoadDepartmentLst(),
+                        () => _bookingStatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("ADDITIONAL_EXPENSES_STATUS", false));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
@@ -300,57 +300,56 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private ObservableCollection<Option> LoadDepartment() {
-            var _departmentLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
+        private ObservableCollection<Option> LoadDepartmentLst() {
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
 
-            return _departmentLst;
+            return _lst;
         }
 
-        private ObservableCollection<Option> LoadExpenseType() {
-            var _expenseTypeLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-
+        private ObservableCollection<Option> LoadExpenseTypeLst() {
             var _rt = new GetExpenseTypeRt() {
-                pName = null,
-                pCode = null,
-                bPageSize = int.MaxValue,
-                pExpenseCategory = null,
-                pStatus = " ",
+                pStatus = 'A',
                 bIp = LoginInfo.wCurrentIp
             };
             var _rp = __repository.GetExpenseType(_rt);
-            _expenseTypeLst.AddRange(_rp?.wLst?.OrderBy(item => item.wCode).Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
-            return _expenseTypeLst;
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _lst.AddRange(_rp?.wLst?.OrderBy(item => item.wCode).Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+
+            return _lst;
         }
 
-        private ObservableCollection<Option> LoadExpenseSubType() {
-            var _expenseSubTypeLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-
-            if (__expenseTypeKey > 0) {
-                var _rt = new GetExpenseSubtypeRt() {
-                    pExpenseTypeId = __expenseTypeKey.Value,
-                    bPageSize = int.MaxValue,
-                    bIp = LoginInfo.wCurrentIp
-                };
-
-                var _rp = __repository.GetExpenseSubtype(_rt);
-                _expenseSubTypeLst.AddRange(_rp?.wLst?.OrderBy(item => item.wCode).Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+        private ObservableCollection<Option> LoadExpenseSubTypeLst() {
+            if (__expenseTypeKey <= 0) {
+                return new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
             }
 
-            return _expenseSubTypeLst;
+            var _rt = new GetExpenseSubtypeRt() {
+                pExpenseTypeId = __expenseTypeKey.Value,
+                pStatus = 'A',
+                pLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _rp = __repository.GetExpenseSubtype(_rt);
+
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _lst.AddRange(_rp?.wLst?.OrderBy(item => item.wCode).Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+
+            return _lst;
         }
 
-        private ObservableCollection<Option> LoadServiceCounter() {
-            var _serviceCounterLst = new ObservableCollection<Option>();
-            _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+        private ObservableCollection<Option> LoadServiceCounterLst() {
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
-            return _serviceCounterLst;
+            return _lst;
         }
 
         private async Task LoadData() {
             try {
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
+                var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
                     AdditionalExpenseLst = new ObservableCollection<GetAdditionalExpenseLstResult>(list);
@@ -381,64 +380,64 @@ namespace CRM.Booking.ViewModel {
                 pReqAgentCodeIn = __reqAgentCodeInKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
                 bSort = SortedCustomQueryColumn,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pFromDt = __fromDebitDtKey?.ToString(ConstantString.STR_DATETIME),
+                pToDt = __toDebitDtKey?.ToString(ConstantString.STR_DATETIME),
                 bPageNum = pageNum,
                 bPageSize = pageSize,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp,
-                pFromDt = __fromDebitDtKey?.ToString(ConstantString.STR_DATETIME),
-                pToDt = __toDebitDtKey?.ToString(ConstantString.STR_DATETIME)
             };
 
             return __repository.GetAdditionalExpenseLst(request);
         }
 
         private GetAdditionalExpenseLstResult[] LoadDataCallback(GetAdditionalExpenseLstRp rp) {
-            GetAdditionalExpenseLstResult[] list = null;
+            var _lst = default(GetAdditionalExpenseLstResult[]);
 
             if (rp.msg == "OK") {
                 if (rp.wLst?.Length > 0) {
-                    list = rp.wLst;
+                    _lst = rp.wLst;
 
                     string _sort = UcPagerVM.SortParam ?? "";
                     if (!string.IsNullOrEmpty(_sort)) {
                         if (_sort.IndexOf("wDebitDt_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wDebitDt).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wDebitDt).ToArray();
                         } else if (_sort.IndexOf("|wDebitDt|") == 0) {
-                            list = list.OrderBy(s => s.wDebitDt).ToArray();
+                            _lst = _lst.OrderBy(s => s.wDebitDt).ToArray();
                         } else if (_sort.IndexOf("|wDebitServiceCounter_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wDebitServiceCounter).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wDebitServiceCounter).ToArray();
                         } else if (_sort.IndexOf("|wDebitServiceCounter|") == 0) {
-                            list = list.OrderBy(s => s.wDebitServiceCounter).ToArray();
+                            _lst = _lst.OrderBy(s => s.wDebitServiceCounter).ToArray();
                         } else if (_sort.IndexOf("|wAgentCode_Display_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wAgentCode_Display).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wAgentCode_Display).ToArray();
                         } else if (_sort.IndexOf("|wAgentCode_Display|") == 0) {
-                            list = list.OrderBy(s => s.wAgentCode_Display).ToArray();
+                            _lst = _lst.OrderBy(s => s.wAgentCode_Display).ToArray();
                         } else if (_sort.IndexOf("|wPaymentMethod_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wPaymentMethod).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wPaymentMethod).ToArray();
                         } else if (_sort.IndexOf("|wPaymentMethod|") == 0) {
-                            list = list.OrderBy(s => s.wPaymentMethod).ToArray();
+                            _lst = _lst.OrderBy(s => s.wPaymentMethod).ToArray();
                         } else if (_sort.IndexOf("|wTotalAmt_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wTotalAmt).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wTotalAmt).ToArray();
                         } else if (_sort.IndexOf("|wTotalAmt|") == 0) {
-                            list = list.OrderBy(s => s.wTotalAmt).ToArray();
+                            _lst = _lst.OrderBy(s => s.wTotalAmt).ToArray();
                         } else if (_sort.IndexOf("|wOrderNo_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wOrderNo).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wOrderNo).ToArray();
                         } else if (_sort.IndexOf("|wOrderNo|") == 0) {
-                            list = list.OrderBy(s => s.wOrderNo).ToArray();
+                            _lst = _lst.OrderBy(s => s.wOrderNo).ToArray();
                         } else if (_sort.IndexOf("|wExpenseTypeName_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wExpenseTypeName).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wExpenseTypeName).ToArray();
                         } else if (_sort.IndexOf("|wExpenseTypeName|") == 0) {
-                            list = list.OrderBy(s => s.wExpenseTypeName).ToArray();
+                            _lst = _lst.OrderBy(s => s.wExpenseTypeName).ToArray();
                         } else if (_sort.IndexOf("|wExpenseSubtypeName_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wExpenseSubtypeName).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wExpenseSubtypeName).ToArray();
                         } else if (_sort.IndexOf("|wExpenseSubtypeName|") == 0) {
-                            list = list.OrderBy(s => s.wExpenseSubtypeName).ToArray();
+                            _lst = _lst.OrderBy(s => s.wExpenseSubtypeName).ToArray();
                         } else if (_sort.IndexOf("|wBookingStatus|") == 0) {
-                            list = list.OrderByDescending(s => s.wBookingStatus).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wBookingStatus).ToArray();
                         } else if (_sort.IndexOf("|wBookingStatus|") == 0) {
-                            list = list.OrderBy(s => s.wBookingStatus).ToArray();
+                            _lst = _lst.OrderBy(s => s.wBookingStatus).ToArray();
                         } else if (_sort.IndexOf("|wCurrcode_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wCurrcode).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wCurrcode).ToArray();
                         }
                     }
                 } else {
@@ -448,7 +447,7 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + rp.msg);
             }
 
-            return list;
+            return _lst;
         }
         #endregion
 
@@ -501,7 +500,7 @@ namespace CRM.Booking.ViewModel {
                         _rt.pAdditionalExpenseResult = SetAdditionalExpensesResult(result, _wUpdBy);
                         _rt.pVoucherLst = null;
 
-                        var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
+                        var _rp = await Task.Run(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
                         if (_rp.msg != "OK") {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking Delete", ParamIn.bActionType.ToString(), _rp.msg));
                         } else {
@@ -714,7 +713,7 @@ namespace CRM.Booking.ViewModel {
 
         private async void UcList4VM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             __expenseTypeKey = long.Parse(SearchPanelVM.UcList4VM.Key ?? "0");
-            ExpenseSubTypeLst = await Task.Factory.StartNew(() => LoadExpenseSubType());
+            ExpenseSubTypeLst = await Task.Run(() => LoadExpenseSubTypeLst());
             SearchPanelVM.UcList5VM.ItemList = ExpenseSubTypeLst.ToList();
         }
 

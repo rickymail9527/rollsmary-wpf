@@ -377,9 +377,9 @@ namespace CRM.Master.MasterService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetLookUpRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Master")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetLookUpLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Master")]
     [System.SerializableAttribute()]
-    public partial class GetLookUpRt : CRM.Share.ShareService.BaseListRt {
+    public partial class GetLookUpLstRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pCodeField;
@@ -2655,6 +2655,51 @@ namespace CRM.Master.MasterService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetLookUpTypeRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Master")]
+    [System.SerializableAttribute()]
+    public partial class GetLookUpTypeRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pStatusField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
                 }
             }
         }
@@ -9982,35 +10027,6 @@ namespace CRM.Master.MasterService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAirportRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Master")]
-    [System.SerializableAttribute()]
-    public partial class GetAirportRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ActionClientSettingRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Master")]
     [System.SerializableAttribute()]
     public partial class ActionClientSettingRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -15387,15 +15403,15 @@ namespace CRM.Master.MasterService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetLookUpRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Master")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetLookUpLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Master")]
     [System.SerializableAttribute()]
-    public partial class GetLookUpRp : CRM.Share.ShareService.BaseRp {
+    public partial class GetLookUpLstRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Master.MasterService.GetLookUpResult[] wLstField;
+        private CRM.Master.MasterService.GetLookUpLstResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Master.MasterService.GetLookUpResult[] wLst {
+        public CRM.Master.MasterService.GetLookUpLstResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -15407,9 +15423,9 @@ namespace CRM.Master.MasterService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetLookUpResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.MasterDataContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetLookUpLstResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.MasterDataContext")]
     [System.SerializableAttribute()]
-    public partial class GetLookUpResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetLookUpLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -25594,135 +25610,6 @@ namespace CRM.Master.MasterService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAirportRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Master")]
-    [System.SerializableAttribute()]
-    public partial class GetAirportRp : CRM.Share.ShareService.BaseRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Master.MasterService.GetAirportForMasterResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Master.MasterService.GetAirportForMasterResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAirportForMasterResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.MasterDataContext")]
-    [System.SerializableAttribute()]
-    public partial class GetAirportForMasterResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wENameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wSeqNoField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
-            get {
-                return this.RowIDField;
-            }
-            set {
-                if ((this.RowIDField.Equals(value) != true)) {
-                    this.RowIDField = value;
-                    this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCName {
-            get {
-                return this.wCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
-                    this.wCNameField = value;
-                    this.RaisePropertyChanged("wCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCode {
-            get {
-                return this.wCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCodeField, value) != true)) {
-                    this.wCodeField = value;
-                    this.RaisePropertyChanged("wCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wEName {
-            get {
-                return this.wENameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wENameField, value) != true)) {
-                    this.wENameField = value;
-                    this.RaisePropertyChanged("wEName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wSeqNo {
-            get {
-                return this.wSeqNoField;
-            }
-            set {
-                if ((this.wSeqNoField.Equals(value) != true)) {
-                    this.wSeqNoField = value;
-                    this.RaisePropertyChanged("wSeqNo");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ActionClientSettingRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Master")]
     [System.SerializableAttribute()]
     public partial class ActionClientSettingRp : CRM.Share.ShareService.BaseRp {
@@ -31150,17 +31037,17 @@ namespace CRM.Master.MasterService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/SetLookUp", ReplyAction="http://tempuri.org/IMasterService/SetLookUpResponse")]
         System.Threading.Tasks.Task<CRM.Master.MasterService.SetLookUpRp> SetLookUpAsync(CRM.Master.MasterService.SetLookUpRt pRt, RollsMary.Share.Global.Constants.ActionType type);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetLookUp", ReplyAction="http://tempuri.org/IMasterService/GetLookUpResponse")]
-        CRM.Master.MasterService.GetLookUpRp GetLookUp(CRM.Master.MasterService.GetLookUpRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetLookUpLst", ReplyAction="http://tempuri.org/IMasterService/GetLookUpLstResponse")]
+        CRM.Master.MasterService.GetLookUpLstRp GetLookUpLst(CRM.Master.MasterService.GetLookUpLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetLookUp", ReplyAction="http://tempuri.org/IMasterService/GetLookUpResponse")]
-        System.Threading.Tasks.Task<CRM.Master.MasterService.GetLookUpRp> GetLookUpAsync(CRM.Master.MasterService.GetLookUpRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetLookUpType", ReplyAction="http://tempuri.org/IMasterService/GetLookUpTypeResponse")]
-        CRM.Master.MasterService.GetLookUpTypeRp GetLookUpType();
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetLookUpLst", ReplyAction="http://tempuri.org/IMasterService/GetLookUpLstResponse")]
+        System.Threading.Tasks.Task<CRM.Master.MasterService.GetLookUpLstRp> GetLookUpLstAsync(CRM.Master.MasterService.GetLookUpLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetLookUpType", ReplyAction="http://tempuri.org/IMasterService/GetLookUpTypeResponse")]
-        System.Threading.Tasks.Task<CRM.Master.MasterService.GetLookUpTypeRp> GetLookUpTypeAsync();
+        CRM.Master.MasterService.GetLookUpTypeRp GetLookUpType(CRM.Master.MasterService.GetLookUpTypeRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetLookUpType", ReplyAction="http://tempuri.org/IMasterService/GetLookUpTypeResponse")]
+        System.Threading.Tasks.Task<CRM.Master.MasterService.GetLookUpTypeRp> GetLookUpTypeAsync(CRM.Master.MasterService.GetLookUpTypeRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/SetHotel", ReplyAction="http://tempuri.org/IMasterService/SetHotelResponse")]
         CRM.Master.MasterService.SetHotelRp SetHotel(CRM.Master.MasterService.SetHotelRt pRt, RollsMary.Share.Global.Constants.ActionType type);
@@ -31408,12 +31295,6 @@ namespace CRM.Master.MasterService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetAirportLst", ReplyAction="http://tempuri.org/IMasterService/GetAirportLstResponse")]
         System.Threading.Tasks.Task<CRM.Master.MasterService.GetAirportLstRp> GetAirportLstAsync(CRM.Master.MasterService.GetAirportLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetAirport", ReplyAction="http://tempuri.org/IMasterService/GetAirportResponse")]
-        CRM.Master.MasterService.GetAirportRp GetAirport(CRM.Master.MasterService.GetAirportRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetAirport", ReplyAction="http://tempuri.org/IMasterService/GetAirportResponse")]
-        System.Threading.Tasks.Task<CRM.Master.MasterService.GetAirportRp> GetAirportAsync(CRM.Master.MasterService.GetAirportRt pRt);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/ActionClientSetting", ReplyAction="http://tempuri.org/IMasterService/ActionClientSettingResponse")]
         CRM.Master.MasterService.ActionClientSettingRp ActionClientSetting(CRM.Master.MasterService.ActionClientSettingRt pRt, RollsMary.Share.Global.Constants.ActionType type);
         
@@ -31646,20 +31527,20 @@ namespace CRM.Master.MasterService {
             return base.Channel.SetLookUpAsync(pRt, type);
         }
         
-        public CRM.Master.MasterService.GetLookUpRp GetLookUp(CRM.Master.MasterService.GetLookUpRt pRt) {
-            return base.Channel.GetLookUp(pRt);
+        public CRM.Master.MasterService.GetLookUpLstRp GetLookUpLst(CRM.Master.MasterService.GetLookUpLstRt pRt) {
+            return base.Channel.GetLookUpLst(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Master.MasterService.GetLookUpRp> GetLookUpAsync(CRM.Master.MasterService.GetLookUpRt pRt) {
-            return base.Channel.GetLookUpAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Master.MasterService.GetLookUpLstRp> GetLookUpLstAsync(CRM.Master.MasterService.GetLookUpLstRt pRt) {
+            return base.Channel.GetLookUpLstAsync(pRt);
         }
         
-        public CRM.Master.MasterService.GetLookUpTypeRp GetLookUpType() {
-            return base.Channel.GetLookUpType();
+        public CRM.Master.MasterService.GetLookUpTypeRp GetLookUpType(CRM.Master.MasterService.GetLookUpTypeRt pRt) {
+            return base.Channel.GetLookUpType(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Master.MasterService.GetLookUpTypeRp> GetLookUpTypeAsync() {
-            return base.Channel.GetLookUpTypeAsync();
+        public System.Threading.Tasks.Task<CRM.Master.MasterService.GetLookUpTypeRp> GetLookUpTypeAsync(CRM.Master.MasterService.GetLookUpTypeRt pRt) {
+            return base.Channel.GetLookUpTypeAsync(pRt);
         }
         
         public CRM.Master.MasterService.SetHotelRp SetHotel(CRM.Master.MasterService.SetHotelRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
@@ -31988,14 +31869,6 @@ namespace CRM.Master.MasterService {
         
         public System.Threading.Tasks.Task<CRM.Master.MasterService.GetAirportLstRp> GetAirportLstAsync(CRM.Master.MasterService.GetAirportLstRt pRt) {
             return base.Channel.GetAirportLstAsync(pRt);
-        }
-        
-        public CRM.Master.MasterService.GetAirportRp GetAirport(CRM.Master.MasterService.GetAirportRt pRt) {
-            return base.Channel.GetAirport(pRt);
-        }
-        
-        public System.Threading.Tasks.Task<CRM.Master.MasterService.GetAirportRp> GetAirportAsync(CRM.Master.MasterService.GetAirportRt pRt) {
-            return base.Channel.GetAirportAsync(pRt);
         }
         
         public CRM.Master.MasterService.ActionClientSettingRp ActionClientSetting(CRM.Master.MasterService.ActionClientSettingRt pRt, RollsMary.Share.Global.Constants.ActionType type) {

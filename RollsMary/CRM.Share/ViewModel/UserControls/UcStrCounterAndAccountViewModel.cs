@@ -454,7 +454,7 @@ namespace CRM.Share.ViewModel.UserControls {
                         wAssistantBooker = __selectedAssistantBooker.wCName;
                         wAssistantBookerId = __selectedAssistantBooker.wAgentCodeIn;
                         if (!string.IsNullOrEmpty(wAssistantBookerId)) {
-                            var agentAuthListDtl = __repository.GetAgentAuthListDtl_ByAgentCodeIn(new GetAgentAuthListDtl_ByAgentCodeIn_ShareRt { pAgentCodeIn = wAssistantBookerId, pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
+                            var agentAuthListDtl = __repository.GetAgentAuthListDtl_ByAgentCodeIn(new GetAgentAuthListDtl_ByAgentCodeInRt { pAgentCodeIn = wAssistantBookerId, pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                             if (agentAuthListDtl.msg.Equals("OK") && agentAuthListDtl.wLst?.Length > 0) {
                                 wAssistantBookerPhn = agentAuthListDtl.wLst[0].wTel;
                             }
@@ -730,20 +730,20 @@ namespace CRM.Share.ViewModel.UserControls {
             set { Set(() => IsEnableClientReqDetail, ref __isEnableClientReqDetail, value); }
         }
 
-        private GetAgentAuthList_AgentCode_ShareRp __accountRequestAgentLst;
-        public GetAgentAuthList_AgentCode_ShareRp AccountRequestAgentLst {
+        private GetAgentAuthList_AgentCodeRp __accountRequestAgentLst;
+        public GetAgentAuthList_AgentCodeRp AccountRequestAgentLst {
             get { return __accountRequestAgentLst; }
             set { Set(() => AccountRequestAgentLst, ref __accountRequestAgentLst, value); }
         }
 
-        private GetAgentAuthList_AgentCode_ShareRp __debitAccountRequestLst;
-        public GetAgentAuthList_AgentCode_ShareRp DebitAccountRequestLst {
+        private GetAgentAuthList_AgentCodeRp __debitAccountRequestLst;
+        public GetAgentAuthList_AgentCodeRp DebitAccountRequestLst {
             get { return __debitAccountRequestLst; }
             set { Set(() => DebitAccountRequestLst, ref __debitAccountRequestLst, value); }
         }
 
-        private GetUsers_ByDept_ShareRp __mUsersLists;
-        public GetUsers_ByDept_ShareRp MUsersLists {
+        private GetUsers_ByDeptRp __mUsersLists;
+        public GetUsers_ByDeptRp MUsersLists {
             get { return __mUsersLists; }
             set { Set(() => MUsersLists, ref __mUsersLists, value); }
         }
@@ -1173,7 +1173,7 @@ namespace CRM.Share.ViewModel.UserControls {
 
         private Task<GetAgentAuthList_ByCNameResult> GetAgentAuthByCName(string pCName) {
             return Task.Factory.StartNew(() => {
-                var _rt = new GetAgentAuthList_ByCName_ShareRt() {
+                var _rt = new GetAgentAuthList_ByCNameRt() {
                     pCName = pCName,
                     pType = "Auth",
                     pLangCd = LoginInfo.wUsrSysLang,
@@ -1284,7 +1284,7 @@ namespace CRM.Share.ViewModel.UserControls {
 
         // 此api不能用異步，否則Save后，跟進部門、跟進同事、電話會變成空
         private void LoadDeptStaffFollwed() {
-            var _rt = new GetDeptFollowUser_ShareRt {
+            var _rt = new GetDeptFollowUserRt {
                 pAgentCodeIn = wAccountRequested,
                 bIp = LoginInfo.wCurrentIp
             };
@@ -1329,7 +1329,7 @@ namespace CRM.Share.ViewModel.UserControls {
                     if (UcAgentVM.AgentData?.wAgentCodeIn != null) {
                         wAccountRequested = UcAgentVM.AgentData.wAgentCodeIn;
                         // 此處不能用異步處理，否則如果Get使用戶口比較慢，扣數戶口比較快的時候，使用戶口會把扣數戶口覆蓋掉
-                        AccountRequestAgentLst = __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM.AgentData.wAgentCodeIn, pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
+                        AccountRequestAgentLst = __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCodeRt() { pAgentCode = UcAgentVM.AgentData.wAgentCodeIn, pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                         if (AccountRequestAgentLst.msg == "OK") {
                             //Get the account owner
                             var accountOwner = AccountRequestAgentLst.wLst.FirstOrDefault(item => item.wAuthIdentity == AUTH_IDENTITY.OWNER);
@@ -1452,7 +1452,7 @@ namespace CRM.Share.ViewModel.UserControls {
                         wDebitAccount = UcAgentVM1.AgentData.wAgentCodeIn;
                         wDebitAccountName = UcAgentVM1.AgentData.wCName;
                         // 此處不能用異步處理，否則如果Get使用戶口比較慢，扣數戶口比較快的時候，使用戶口會把扣數戶口覆蓋掉
-                        DebitAccountRequestLst = __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCode_ShareRt() { pAgentCode = UcAgentVM1.AgentData.wAgentCodeIn, pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
+                        DebitAccountRequestLst = __repository.GetAgentAuthList_AgentCode(new GetAgentAuthList_AgentCodeRt() { pAgentCode = UcAgentVM1.AgentData.wAgentCodeIn, pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                         if (DebitAccountRequestLst.msg.Equals("OK") && DebitAccountRequestLst.wLst?.Length > 0) {
                             GetAgentAuthList_ByAgentCodeInResult accountOwner = DebitAccountRequestLst.wLst.Where(obj => obj.wAuthIdentity == AUTH_IDENTITY.OWNER).FirstOrDefault();
                             string accountOwnerName = (accountOwner != null && !string.IsNullOrWhiteSpace(accountOwner.wCName)) ? accountOwner.wCName : string.Empty;
@@ -1560,7 +1560,7 @@ namespace CRM.Share.ViewModel.UserControls {
             await Task.Factory.StartNew(() => UcAgentVM.wAgentCodeIn = pReqAgentCodeIn).ContinueWith(task => UcAgentVM1.wAgentCodeIn = pDebitAgentCodeIn);
             this.IsInitState = _oldIsInitial;
 
-            var _rt = new GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt() {
+            var _rt = new GetAgentAuthList_ByAgentCodeInForPassengerRt() {
                 pAgentCodeIn = _commaSeparatedAgentCodeIn,
                 pType = "",
                 pStatus = 'A',
@@ -1616,7 +1616,7 @@ namespace CRM.Share.ViewModel.UserControls {
             }
 
             if ((!string.IsNullOrEmpty(wStaffRequested)) && (!wStaffRequested.Equals("0"))) {
-                var rt = new GetMUsr_ById_ShareRt() {
+                var rt = new GetMUsr_ByIdRt() {
                     pRowId = Convert.ToInt64(wStaffRequested),
                     pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
@@ -1699,7 +1699,7 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         public async void SetOwner() {
-            var _rt = new GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt() {
+            var _rt = new GetAgentAuthList_ByAgentCodeInForPassengerRt() {
                 pAgentCodeIn = wOwnerCode,
                 pType = "",
                 pStatus = 'A',

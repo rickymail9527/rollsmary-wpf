@@ -126,7 +126,6 @@
     <Compile Include="Provider\RegionSuggestionProvider.cs" />
     <Compile Include="Provider\ContactTranApproverSuggestionProvider.cs" />
     <Compile Include="Provider\DepartmentSuggestionProvider.cs" />
-    <Compile Include="Provider\EventCodeSuggestionProvider.cs" />
     <Compile Include="Provider\AdviceRefNoSuggestionProvider.cs" />
     <Compile Include="Provider\GiftDepartureSuggestionProvider.cs" />
     <Compile Include="Provider\ServiceCounterSuggestionProvider.cs" />

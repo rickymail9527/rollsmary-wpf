@@ -108,7 +108,7 @@ namespace CRM.Wcf.Services {
 
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.GetAgentAuthList_ByAgentCodeInForPassenger_Agent(rt, ref _msg).ToList();
+                _rp.wLst = _info.GetAgentAuthList_ByAgentCodeInForPassenger(rt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 

@@ -10,8 +10,8 @@ namespace CRM.Master.Service {
 
         #region mLookUp
         SetLookUpRp SetLookUp(SetLookUpRt pRt, ActionType pType);
-        GetLookUpRp GetLookUp(GetLookUpRt pRt);
-        GetLookUpTypeRp GetLookUpType();
+        GetLookUpLstRp GetLookUpLst(GetLookUpLstRt pRt);
+        GetLookUpTypeRp GetLookUpType(GetLookUpTypeRt pRt);
         #endregion
 
         #region Hotel、Room、Allotment、Quantity、Price
@@ -77,7 +77,6 @@ namespace CRM.Master.Service {
         #region Airport
         SetAirportRp SetAirport(SetAirportRt pRt, ActionType pType);
         GetAirportLstRp GetAirportLst(GetAirportLstRt pRt);
-        GetAirportRp GetAirport(GetAirportRt pRt);
         #endregion
 
         #region Client

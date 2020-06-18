@@ -50,31 +50,14 @@
                     Text="{Binding DebitStrCounterName, Mode=TwoWay}"
                     Watermark="">
                     <editors:AutoCompleteTextBox.SelectedItem>
-                        <Binding
-                            Mode="TwoWay"
-                            Path="SelectedDebitStrCounter"
-                            UpdateSourceTrigger="PropertyChanged"
-                            ValidatesOnDataErrors="True" />
+                        <Binding Mode="TwoWay" Path="SelectedDebitStrCounter" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                     </editors:AutoCompleteTextBox.SelectedItem>
                 </editors:AutoCompleteTextBox>
                 <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowDepositAmt, Converter={StaticResource VisiblityConverter}}">
-                    <TextBlock
-                        Width="160"
-                        Style="{StaticResource LabelStyle}"
-                        Text="{x:Static lang:Lang.wDepositDebitDt}" />
-                    <TextBox
-                        Width="220"
-                        IsEnabled="{Binding IsEnableDepositAmt}"
-                        Style="{StaticResource TextBoxStyle}"
-                        Text="{Binding wDepositDebitDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
-                    <TextBlock
-                        Width="160"
-                        Style="{StaticResource LabelStyle}"
-                        Text="{x:Static lang:Lang.wDepositAmt}" />
-                    <TextBox
-                        IsEnabled="{Binding IsEnableDepositAmt}"
-                        Style="{StaticResource TextBoxStyle}"
-                        Text="{Binding wDepositAmt, Converter={DigitalValidator}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDepositDebitDt}" />
+                    <TextBox Width="220" IsEnabled="{Binding IsEnableDepositAmt}" Style="{StaticResource TextBoxStyle}" Text="{Binding wDepositDebitDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
+                    <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDepositAmt}" />
+                    <TextBox IsEnabled="{Binding IsEnableDepositAmt}" Style="{StaticResource TextBoxStyle}" Text="{Binding wDepositAmt, Converter={DigitalValidator}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 </StackPanel>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
@@ -94,11 +77,7 @@
                     Text="{Binding RequestedStrCounterName, Mode=TwoWay}"
                     Watermark="">
                     <editors:AutoCompleteTextBox.SelectedItem>
-                        <Binding
-                            Mode="TwoWay"
-                            Path="SelectedRequestedStrCounter"
-                            UpdateSourceTrigger="PropertyChanged"
-                            ValidatesOnDataErrors="True" />
+                        <Binding Mode="TwoWay" Path="SelectedRequestedStrCounter" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                     </editors:AutoCompleteTextBox.SelectedItem>
                 </editors:AutoCompleteTextBox>
             </StackPanel>
@@ -127,18 +106,10 @@
                     Text="{Binding DepartmentName, Mode=TwoWay}"
                     Watermark="{x:Static lang:Lang.txtSelectDepartmentWatermark}">
                     <editors:AutoCompleteTextBox.SelectedItem>
-                        <Binding
-                            Mode="TwoWay"
-                            Path="SelectedDepartment"
-                            UpdateSourceTrigger="PropertyChanged"
-                            ValidatesOnDataErrors="True" />
+                        <Binding Mode="TwoWay" Path="SelectedDepartment" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                     </editors:AutoCompleteTextBox.SelectedItem>
                 </editors:AutoCompleteTextBox>
-                <TextBlock
-                    Width="160"
-                    VerticalAlignment="Center"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.wStaffReqForBooking}" />
+                <TextBlock Width="160" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStaffReqForBooking}" />
                 <editors:AutoCompleteTextBox
                     Width="220"
                     Height="26"
@@ -152,33 +123,15 @@
                     Visibility="{Binding IsUpdate, Converter={StaticResource InverseVisiblityConverter}}"
                     Watermark="">
                     <editors:AutoCompleteTextBox.SelectedItem>
-                        <Binding
-                            Mode="TwoWay"
-                            Path="SelectedStaffReq"
-                            UpdateSourceTrigger="PropertyChanged"
-                            ValidatesOnDataErrors="True" />
+                        <Binding Mode="TwoWay" Path="SelectedStaffReq" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                     </editors:AutoCompleteTextBox.SelectedItem>
                 </editors:AutoCompleteTextBox>
-                <TextBlock
-                    Width="160"
-                    VerticalAlignment="Center"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.txtStaffReqID}" />
-                <TextBox
-                    Width="220"
-                    IsEnabled="False"
-                    Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding StaffReqID, Mode=TwoWay}" />
-                <TextBlock
-                    Style="{StaticResource TextStyle_Data}"
-                    Text="{Binding wStaffRequestedName}"
-                    Visibility="{Binding IsUpdate, Converter={StaticResource VisiblityConverter}}" />
+                <TextBlock Width="160" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtStaffReqID}" />
+                <TextBox Width="220" IsEnabled="False" Style="{StaticResource TextBoxStyle}" Text="{Binding StaffReqID, Mode=TwoWay}" />
+                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wStaffRequestedName}" Visibility="{Binding IsUpdate, Converter={StaticResource VisiblityConverter}}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisibleEBookingFields, Converter={StaticResource VisiblityConverter}}">
-                <TextBlock
-                    Width="160"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.wDeptFollowed}" />
+                <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDeptFollowed}" />
                 <editors:AutoCompleteTextBox
                     Width="220"
                     Height="26"
@@ -190,18 +143,10 @@
                     Text="{Binding FollowUpDeptName, Mode=TwoWay}"
                     Watermark="{x:Static lang:Lang.txtSelectDepartmentWatermark}">
                     <editors:AutoCompleteTextBox.SelectedItem>
-                        <Binding
-                            Mode="TwoWay"
-                            Path="FollowUpDeptCd"
-                            UpdateSourceTrigger="PropertyChanged"
-                            ValidatesOnDataErrors="True" />
+                        <Binding Mode="TwoWay" Path="FollowUpDeptCd" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                     </editors:AutoCompleteTextBox.SelectedItem>
                 </editors:AutoCompleteTextBox>
-                <TextBlock
-                    Width="160"
-                    VerticalAlignment="Center"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.wStaffFollowed}" />
+                <TextBlock Width="160" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStaffFollowed}" />
                 <editors:AutoCompleteTextBox
                     Width="220"
                     Height="26"
@@ -213,30 +158,14 @@
                     Text="{Binding StaffFollName, Mode=TwoWay}"
                     Watermark="">
                     <editors:AutoCompleteTextBox.SelectedItem>
-                        <Binding
-                            Mode="TwoWay"
-                            Path="SelectStaffFoll"
-                            UpdateSourceTrigger="PropertyChanged"
-                            ValidatesOnDataErrors="True" />
+                        <Binding Mode="TwoWay" Path="SelectStaffFoll" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                     </editors:AutoCompleteTextBox.SelectedItem>
                 </editors:AutoCompleteTextBox>
-                <TextBlock
-                    Width="160"
-                    VerticalAlignment="Center"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.wStaffTelephone}" />
-                <TextBox
-                    Width="220"
-                    IsEnabled="{Binding IswStaffTelephoneEnable}"
-                    Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding wStaffTelephone, Mode=TwoWay}" />
+                <TextBlock Width="160" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStaffTelephone}" />
+                <TextBox Width="220" IsEnabled="{Binding IswStaffTelephoneEnable}" Style="{StaticResource TextBoxStyle}" Text="{Binding wStaffTelephone, Mode=TwoWay}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal">
-                <TextBlock
-                    Width="160"
-                    VerticalAlignment="Center"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.wAssistantBooker}" />
+                <TextBlock Width="160" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAssistantBooker}" />
                 <ComboBox
                     x:Name="assistantBooker"
                     Width="220"
@@ -256,29 +185,12 @@
                         </i:EventTrigger>
                     </i:Interaction.Triggers>
                 </ComboBox>
-                <TextBlock
-                    Style="{StaticResource TextStyle_Data}"
-                    Text="{Binding wAssistantBooker, Mode=TwoWay}"
-                    Visibility="{Binding IsUpdate, Converter={StaticResource VisiblityConverter}}" />
-                <TextBlock
-                    Width="160"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.wAssistantBookerPhn}" />
-                <TextBox
-                    Width="220"
-                    IsEnabled="{Binding IsAsstBookerPhoneEnable}"
-                    Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding wAssistantBookerPhn, Mode=TwoWay}" />
+                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wAssistantBooker, Mode=TwoWay}" Visibility="{Binding IsUpdate, Converter={StaticResource VisiblityConverter}}" />
+                <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAssistantBookerPhn}" />
+                <TextBox Width="220" IsEnabled="{Binding IsAsstBookerPhoneEnable}" Style="{StaticResource TextBoxStyle}" Text="{Binding wAssistantBookerPhn, Mode=TwoWay}" />
                 <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisibleEBookingFields, Converter={StaticResource VisiblityConverter}}">
-                    <TextBlock
-                        Width="160"
-                        Style="{StaticResource LabelStyle}"
-                        Text="{x:Static lang:Lang.wAssistantBookerEmail}" />
-                    <TextBox
-                        Width="220"
-                        IsEnabled="{Binding IswAsstBookerEmailEnable}"
-                        Style="{StaticResource TextBoxStyle}"
-                        Text="{Binding wAsstBookerEmail, Mode=TwoWay}" />
+                    <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAssistantBookerEmail}" />
+                    <TextBox Width="220" IsEnabled="{Binding IswAsstBookerEmailEnable}" Style="{StaticResource TextBoxStyle}" Text="{Binding wAsstBookerEmail, Mode=TwoWay}" />
                 </StackPanel>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
@@ -303,27 +215,14 @@
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                     </ComboBox>
-                    <TextBlock
-                        Style="{StaticResource TextStyle_Data}"
-                        Text="{Binding wOwnerName}"
-                        Visibility="{Binding IsUpdate, Converter={StaticResource VisiblityConverter}}" />
+                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wOwnerName}" Visibility="{Binding IsUpdate, Converter={StaticResource VisiblityConverter}}" />
                     <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisibleEBookingFields, Converter={StaticResource VisiblityConverter}}">
-                        <TextBlock
-                            Width="160"
-                            Style="{StaticResource LabelStyle}"
-                            Text="{x:Static lang:Lang.wOwnerAuthorizerTelephone}" />
-                        <TextBox
-                            Width="220"
-                            IsEnabled="{Binding IswOwnerAuthTelephoneEnable}"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding wOwnerAuthTelephone, Mode=TwoWay}" />
+                        <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOwnerAuthorizerTelephone}" />
+                        <TextBox Width="220" IsEnabled="{Binding IswOwnerAuthTelephoneEnable}" Style="{StaticResource TextBoxStyle}" Text="{Binding wOwnerAuthTelephone, Mode=TwoWay}" />
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Visibility="{Binding IsVisibleEventCode, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <TextBlock
-                        Width="160"
-                        Style="{StaticResource LabelStyle}"
-                        Text="{x:Static lang:Lang.wEventCode}" />
+                    <TextBlock Width="160" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEventCode}" />
                     <editors:AutoCompleteTextBox
                         Width="220"
                         Height="26"
@@ -334,11 +233,7 @@
                         Provider="{Binding EventCodeSuggestionProvider, Mode=OneWay, IsAsync=True}"
                         Text="">
                         <editors:AutoCompleteTextBox.SelectedItem>
-                            <Binding
-                                Mode="TwoWay"
-                                Path="SelectedEventCode"
-                                UpdateSourceTrigger="PropertyChanged"
-                                ValidatesOnDataErrors="True" />
+                            <Binding Mode="TwoWay" Path="SelectedEventCode" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                         </editors:AutoCompleteTextBox.SelectedItem>
                     </editors:AutoCompleteTextBox>
                 </StackPanel>
@@ -348,37 +243,21 @@
                     <Run Text="{x:Static lang:Lang.wCoordinator}" />
                     <Run Foreground="Red" Text="*" />
                 </TextBlock>
-                <TextBox
-                    Width="220"
-                    Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding wCoordinator, Mode=TwoWay}" />
+                <TextBox Width="220" Style="{StaticResource TextBoxStyle}" Text="{Binding wCoordinator, Mode=TwoWay}" />
                 <TextBlock Width="160" Style="{StaticResource LabelStyle}">
                     <Run Text="{x:Static lang:Lang.wIsUser}" />
                     <Run Foreground="Red" Text="*" />
                 </TextBlock>
 
-                <TextBlock
-                    MinWidth="10"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.global_txtYes}" />
+                <TextBlock MinWidth="10" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtYes}" />
                 <CheckBox IsChecked="{Binding IsUser, Mode=TwoWay}" />
-                <TextBlock
-                    MinWidth="10"
-                    Style="{StaticResource LabelStyle}"
-                    Text="{x:Static lang:Lang.global_txtNo}" />
+                <TextBlock MinWidth="10" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtNo}" />
                 <CheckBox IsChecked="{Binding IsUser, Mode=TwoWay, Converter={StaticResource InverseBoolConverter}}" />
-                <TextBlock
-                    Width="160"
-                    Margin="120,0,0,0"
-                    Style="{StaticResource LabelStyle}">
+                <TextBlock Width="160" Margin="120,0,0,0" Style="{StaticResource LabelStyle}">
                     <Run Text="{x:Static lang:Lang.wUser}" />
                     <Run Foreground="Red" Text="*" />
                 </TextBlock>
-                <TextBox
-                    Width="220"
-                    IsEnabled="{Binding IsUser, Converter={StaticResource InverseBoolConverter}}"
-                    Style="{StaticResource TextBoxStyle}"
-                    Text="{Binding wUser, Mode=TwoWay}" />
+                <TextBox Width="220" IsEnabled="{Binding IsUser, Converter={StaticResource InverseBoolConverter}}" Style="{StaticResource TextBoxStyle}" Text="{Binding wUser, Mode=TwoWay}" />
             </StackPanel>
         </StackPanel>
     </StackPanel>

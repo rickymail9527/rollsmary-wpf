@@ -8,9 +8,7 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
-using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
 using CRM.Share.ViewModel.UserControls;
@@ -98,7 +96,7 @@ namespace CRM.Booking.ViewModel {
         private GetBookingAirTicketByBookingRidResult __oldBookingAirTicketResult;
         private GetTicketCollectionByBookingRidResult __oldTicketCollectionResult;
 
-        private List<GetAirportListForBookingResult> __airportLst;
+        private List<CRM.Share.ShareService.GetAirportLstForShareResult> __airportLst;
         private ObservableCollection<Option> __airLineLst;
         private ObservableCollection<Option> __airportOptionsLst;
         //Note : __originalSetPassengerTravelDocList is used to revert change in route when edit passenger info data again
@@ -287,13 +285,13 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => TicketCollectionResult, ref __ticketCollectionResult, value); }
         }
 
-        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
+        private CRM.Share.ShareService.GetDocumentByRefTableRt __getDocumentByRefTableRt;
+        public CRM.Share.ShareService.GetDocumentByRefTableRt GetDocumentByRefTableRt {
             get { return __getDocumentByRefTableRt ?? (__getDocumentByRefTableRt = UcDocumentLstVM.GetDocumentByRefTableRt); }
         }
 
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
@@ -908,7 +906,7 @@ namespace CRM.Booking.ViewModel {
                 return;
             }
             if (this.BookingAirTicketResult?.wBookingRid > 0) {
-                var _result = new GetUnqualifiedResult {
+                var _result = new CRM.Share.ShareService.GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
                     wBookingRid = this.BookingAirTicketResult.wBookingRid,
                     wBookingType = "eBooking"
@@ -933,7 +931,7 @@ namespace CRM.Booking.ViewModel {
                     UpdatePassengerStatus(BookingAirTicketResult.wBookingStatus);
                     CalculateTotalAmount();
 
-                    _result = _param.bData as GetUnqualifiedResult;
+                    _result = _param.bData as CRM.Share.ShareService.GetUnqualifiedResult;
                     if (_result?.wUpdBy > 0) {
                         // Save UQ Result
                         var hasError = await this.SaveBookingResult(_result.wUpdBy);
@@ -1173,20 +1171,20 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _travelAgencyList = null;
                 ObservableCollection<Option> _airLineList = null;
                 ObservableCollection<Option> _ticketCollectionPointLst = null;
-                List<GetAirportListForBookingResult> _airportLst = null;
+                List<CRM.Share.ShareService.GetAirportLstForShareResult> _airportLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _ticketChangeOptionLst = Utils.GetLookupList("AIR_TICKET_CHANGE_OPTION", false),
-                        () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE", false),
-                        () => _currencyLst = Utils.GetLookupList("CURRENCY", false),
-                        () => _statusLst = Utils.GetLookupList("AIR_TICKET_BOOKING_STATUS", false, false),
-                        () => _refundLst = Utils.GetLookupList("AIR_REFUND_OPTION"),
-                        () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _bookingFlightTypeLst = Utils.GetLookupList(CRMConstant.AirTicketType),
-                        () => _travelClassLst = Utils.GetLookupList("AIR_CLASS"),
-                        () => _airLineList = Utils.GetLookupList("AIRLINES"),
+                        () => _ticketChangeOptionLst = CRM.Share.Global.OptionLst.LookupLst.Get("AIR_TICKET_CHANGE_OPTION", false),
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE", false),
+                        () => _currencyLst = CRM.Share.Global.OptionLst.LookupLst.Get("CURRENCY", false),
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("AIR_TICKET_BOOKING_STATUS", false, "", false),
+                        () => _refundLst = CRM.Share.Global.OptionLst.LookupLst.Get("AIR_REFUND_OPTION"),
+                        () => _giftReasonLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.GiftReason),
+                        () => _bookingFlightTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.AirTicketType),
+                        () => _travelClassLst = CRM.Share.Global.OptionLst.LookupLst.Get("AIR_CLASS"),
+                        () => _airLineList = CRM.Share.Global.OptionLst.LookupLst.Get("AIRLINES"),
                         () => _airportLst = LoadAirport(),
                         () => _travelAgencyList = Share.Global.OptionLst.TravelAgencyLst.GetAirTicketTravelAgencyLst(),
                         () => _ticketCollectionPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetAirTicketCollectionPointLst());
@@ -1210,16 +1208,13 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private List<GetAirportListForBookingResult> LoadAirport() {
-            var _rt = new GetAirportListForBookingRt() {
-                bIp = LoginInfo.wCurrentIp
-            };
-            var rp = __repository.GetAirportList(_rt);
+        private List<CRM.Share.ShareService.GetAirportLstForShareResult> LoadAirport() {
+            var rp = CRM.Share.Global.OptionLst.AirportLst.Get();
             if (rp?.wLst?.Length > 0) {
                 return rp.wLst.Where(item => item.wLangCd.ToLower() == LoginInfo.wUsrSysLang.ToLower() && item.wStatus == 'A').ToList();
             }
 
-            return new List<GetAirportListForBookingResult>();
+            return new List<CRM.Share.ShareService.GetAirportLstForShareResult>();
         }
 
         private void LoadProgramAgentLst() {
@@ -1250,7 +1245,7 @@ namespace CRM.Booking.ViewModel {
                     GetBookingRp _bookingRp = null;
                     GetBookingAirTicketByBookingRidRp _airTicketRp = null;
 
-                    await Task.Factory.StartNew(() => {
+                    await Task.Run(() => {
                         Parallel.Invoke(
                             () => _bookingRp = LoadBookingData(pBookingRid),
                             () => _airTicketRp = LoadBookingAirTicketData(pBookingRid));
@@ -1342,7 +1337,7 @@ namespace CRM.Booking.ViewModel {
             GetPassengerTravelDocsRp _travelDocRp = null;
             GetAirTicketRouteLstRp _airRouteRp = null;
 
-            await Task.Factory.StartNew(() => {
+            await Task.Run(() => {
                 Parallel.Invoke(
                     () => _ticketCollectionRp = LoadTicketCollectionData(pBookingRid),
                     () => _addExpRp = LoadAdditionalExpenseData(pBookingRid),
@@ -1680,7 +1675,7 @@ namespace CRM.Booking.ViewModel {
                 _param.bMsg = "Air Ticket";
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                this.LoadAdditionalExpenseDataCallback(await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingAirTicketResult.wBookingRid)));
+                this.LoadAdditionalExpenseDataCallback(await Task.Run(() => LoadAdditionalExpenseData(BookingAirTicketResult.wBookingRid)));
             }
         }
 
@@ -1691,7 +1686,7 @@ namespace CRM.Booking.ViewModel {
             _param.bMsg = "Air Ticket";
             CreatePopup(typeof(AdditionalExpensesInfoDtlView), string.Empty, _param, true, ActionType.UPDATE, true, false);
 
-            this.LoadAdditionalExpenseDataCallback(await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingAirTicketResult.wBookingRid)));
+            this.LoadAdditionalExpenseDataCallback(await Task.Run(() => LoadAdditionalExpenseData(BookingAirTicketResult.wBookingRid)));
         }
 
         private void DeleteAdditonalExpense(AdditionalExpensesDetails result) {
@@ -1716,11 +1711,11 @@ namespace CRM.Booking.ViewModel {
                 _rt.pAdditionalExpenseResult = SetAdditionalExpenseResult(result, _wUpdBy);
                 _rt.pVoucherLst = null;
 
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
+                var _rp = await Task.Run(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ParamIn.bActionType.ToString(), _rp.msg));
                 } else {
-                    this.LoadAdditionalExpenseDataCallback(await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingResult.RowID)));
+                    this.LoadAdditionalExpenseDataCallback(await Task.Run(() => LoadAdditionalExpenseData(BookingResult.RowID)));
                 }
             }
         }
@@ -1771,7 +1766,7 @@ namespace CRM.Booking.ViewModel {
 
         private async Task AddPassengerActionAdditionalExpenses(long pExpenseSubType = 0) {
             try {
-                var _rp = await Task.Factory.StartNew(() => this.LoadBookingData(BookingAirTicketResult.wBookingRid));
+                var _rp = await Task.Run(() => this.LoadBookingData(BookingAirTicketResult.wBookingRid));
                 if (string.Compare(_rp?.msg, "OK", true) == 0 && _rp.wLst?.Length > 0) {
                     List<long> _personRid = null;
                     var _bookingResult = _rp.wLst.FirstOrDefault();
@@ -1821,7 +1816,7 @@ namespace CRM.Booking.ViewModel {
                     }
 
                     // 添加完手續費后重新Load一次其他消費（在Send SMS之前就已經Load過整張單，如果此處不重新Load，新加的Record會出不來）
-                    this.LoadAdditionalExpenseDataCallback(await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingAirTicketResult.wBookingRid)));
+                    this.LoadAdditionalExpenseDataCallback(await Task.Run(() => LoadAdditionalExpenseData(BookingAirTicketResult.wBookingRid)));
 
                     if (pExpenseSubType == 10000000010061) __personChangedOrder.Clear();
                     if (pExpenseSubType == 10000000010062) __personRefund.Clear();
@@ -2243,7 +2238,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void AddVoucherLstData(ModelBase pRtn) {
-            var _voucherLst = pRtn.bData as List<GetVoucherResult>;
+            var _voucherLst = pRtn.bData as List<CRM.Share.ShareService.GetVoucherResult>;
 
             if (_voucherLst?.Count > 0) {
                 foreach (var item in _voucherLst) {
@@ -2546,7 +2541,7 @@ namespace CRM.Booking.ViewModel {
                     _rt.pBookingAirTicketResult.wExpiryDate = _rt.pBookingAirTicketResult.wExpiryDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
                     _rt.pBookingResult.wExpDateTime = _rt.pBookingResult.wExpDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME);
 
-                    var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAirTicket(_rt, ParamIn.bActionType));
+                    var _rp = await Task.Run(() => __repository.ActionBookingAirTicket(_rt, ParamIn.bActionType));
                     if (_rp.msg != "OK") {
                         ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingAirTicket, ParamIn.bActionType.ToString(), _rp.msg));
                     } else {
@@ -2924,7 +2919,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.pBookingAirTicketResult = SetBookingAirTicketResult(result, _wUpdBy);
                 _rt.pAirTicketRouteLst = await SetAirTicketRoute(result, _wUpdBy);
 
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAirTicket(_rt, ActionType.DELETE));
+                var _rp = await Task.Run(() => __repository.ActionBookingAirTicket(_rt, ActionType.DELETE));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Air Ticket Delete", _rp.msg));
                 } else {
@@ -2970,7 +2965,7 @@ namespace CRM.Booking.ViewModel {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Factory.StartNew(() => this.LoadAirTicketRouteData(result?.wBookingRid ?? 0));
+            var _rp = await Task.Run(() => this.LoadAirTicketRouteData(result?.wBookingRid ?? 0));
             return _rp?.wLst;
         }
         #endregion
@@ -3301,7 +3296,7 @@ namespace CRM.Booking.ViewModel {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Factory.StartNew(() => pBookingRid <= 0 ? null : __repository.GetAirTicketRouteLst(_rt));
+            var _rp = await Task.Run(() => pBookingRid <= 0 ? null : __repository.GetAirTicketRouteLst(_rt));
             if (_rp?.wLst?.Length > 0) {
                 InitRouteLstByCopy(_rp.wLst.OrderBy(x => x.wLine).Where(x => x.wType == BookingType.AIRTICKET.ToString()));
             } else {

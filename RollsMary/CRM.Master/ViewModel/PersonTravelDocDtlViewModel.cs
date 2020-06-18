@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
@@ -429,8 +430,8 @@ namespace CRM.Master.ViewModel {
 
                 // LoadPerson();
 
-                PersonTraveldType = Helper.Utils.GetLookupList("ID_TYPE");
-                PersonTraveIssueAt = new ObservableCollection<Option>(Helper.Utils.GetLookupList("ID_ISSUE_PLACE", false).OrderBy(i => i.Title));
+                PersonTraveldType = LookupLst.Get("ID_TYPE");
+                PersonTraveIssueAt = new ObservableCollection<Option>(LookupLst.Get("ID_ISSUE_PLACE", false).OrderBy(i => i.Title));
                 //PersonTraveIssueAt = temppersonTraveIssueAt;
 
                 ObservableCollection<Option> personTravelStatus = new ObservableCollection<Option>();

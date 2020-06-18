@@ -199,8 +199,8 @@ namespace CRM.Master.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
-                        () => _cityLst = Helper.Utils.GetLookupList("CITY"),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"));
+                        () => _cityLst = LookupLst.Get("CITY"),
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"));
                 });
 
                 this.CityLst = _cityLst;

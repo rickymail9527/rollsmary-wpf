@@ -318,9 +318,9 @@ namespace CRM.Booking.ViewModel {
                         () => _hotelLst = LoadHotel(),
                         () => _roomLst = LoadHotelRoom(),
                         () => _serviceCounterLst = LoadServiceCounter(),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS", true),
-                        () => _hotelRegionLst = Helper.Utils.GetLookupList("REGION", true, true),
-                        () => _debitCounterRegionLst = Helper.Utils.GetLookupList("REGION", false));
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("COMMON_STATUS", true),
+                        () => _hotelRegionLst = CRM.Share.Global.OptionLst.LookupLst.Get("REGION", true, "", true),
+                        () => _debitCounterRegionLst = CRM.Share.Global.OptionLst.LookupLst.Get("REGION", false));
                 });
 
                 this.YNLst = _YNLst;
@@ -339,28 +339,28 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadHotel() {
-            var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
-
-            var _rt = new GetHotelRt() {
+            var _rt = new GetHotelLstRt() {
                 pOnlyBaseHotel = 'Y',
                 pBookingRid = 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetHotel(_rt);
+            var _rp = __repository.GetHotelLst(_rt);
+
+            var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
             _lst.AddRange(_rp?.wLst?.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
             return _lst;
         }
 
         private ObservableCollection<GetHotelRoom_BookingResult> LoadHotelRoom() {
-            var request = new GetHotelRoomRt() {
-                pStatus = ' ',
+            var _rt = new GetHotelRoomRt() {
+                pStatus = 'A',
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetHotelRoom(request);
+            var _rp = __repository.GetHotelRoom(_rt);
 
             var _lst = new ObservableCollection<GetHotelRoom_BookingResult>();
             _lst.AddRange(_rp?.wLst.Where(item => item.wStatus == 'A'));
@@ -369,10 +369,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadYNLst() {
-            var _YNLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _YNLst.AddRange(CRMYesNoOptionLst.Options);
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(CRMYesNoOptionLst.Options);
 
-            return _YNLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadServiceCounter() {
@@ -449,46 +449,46 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetHotelDailyCheckInRecordResult[] LoadDataCallback(GetHotelDailyCheckInRecordRp _rp) {
-            GetHotelDailyCheckInRecordResult[] list = null;
+            var _lst = default(GetHotelDailyCheckInRecordResult[]);
 
             if (_rp.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
-                    list = _rp.wLst;
+                    _lst = _rp.wLst;
 
                     string _sort = UcPagerVM.SortParam.IsNull(string.Empty);
                     if (!string.IsNullOrEmpty(_sort)) {
                         if (_sort.IndexOf("|wBookingDate_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wBookingDate).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wBookingDate).ToArray();
                         } else if (_sort.IndexOf("|wBookingDate|") == 0) {
-                            list = list.OrderBy(s => s.wBookingDate).ToArray();
+                            _lst = _lst.OrderBy(s => s.wBookingDate).ToArray();
                         } else if (_sort.IndexOf("|wHotelName_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wHotelName).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wHotelName).ToArray();
                         } else if (_sort.IndexOf("|wHotelName|") == 0) {
-                            list = list.OrderBy(s => s.wHotelName).ToArray();
+                            _lst = _lst.OrderBy(s => s.wHotelName).ToArray();
                         } else if (_sort.IndexOf("|wRoomType_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wRoomType).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wRoomType).ToArray();
                         } else if (_sort.IndexOf("|wRoomType|") == 0) {
-                            list = list.OrderBy(s => s.wRoomType).ToArray();
+                            _lst = _lst.OrderBy(s => s.wRoomType).ToArray();
                         } else if (_sort.IndexOf("|wAllotmentType_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wAllotmentType).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wAllotmentType).ToArray();
                         } else if (_sort.IndexOf("|wAllotmentType|") == 0) {
-                            list = list.OrderBy(s => s.wAllotmentType).ToArray();
+                            _lst = _lst.OrderBy(s => s.wAllotmentType).ToArray();
                         } else if (_sort.IndexOf("|wExtent_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wExtent).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wExtent).ToArray();
                         } else if (_sort.IndexOf("|wExtent|") == 0) {
-                            list = list.OrderBy(s => s.wExtent).ToArray();
+                            _lst = _lst.OrderBy(s => s.wExtent).ToArray();
                         } else if (_sort.IndexOf("|wDismiss_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wDismiss).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wDismiss).ToArray();
                         } else if (_sort.IndexOf("|wDismiss|") == 0) {
-                            list = list.OrderBy(s => s.wDismiss).ToArray();
+                            _lst = _lst.OrderBy(s => s.wDismiss).ToArray();
                         } else if (_sort.IndexOf("|wUpdByCName_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wUpdByCName).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wUpdByCName).ToArray();
                         } else if (_sort.IndexOf("|wUpdByCName|") == 0) {
-                            list = list.OrderBy(s => s.wUpdByCName).ToArray();
+                            _lst = _lst.OrderBy(s => s.wUpdByCName).ToArray();
                         } else if (_sort.IndexOf("|wUpdDt_DESC|") == 0) {
-                            list = list.OrderByDescending(s => s.wUpdDt).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wUpdDt).ToArray();
                         } else if (_sort.IndexOf("|wUpdDt|") == 0) {
-                            list = list.OrderBy(s => s.wUpdDt).ToArray();
+                            _lst = _lst.OrderBy(s => s.wUpdDt).ToArray();
                         }
                     }
                 } else {
@@ -498,7 +498,7 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Error, _rp.msg);
             }
 
-            return list;
+            return _lst;
         }
         #endregion
 

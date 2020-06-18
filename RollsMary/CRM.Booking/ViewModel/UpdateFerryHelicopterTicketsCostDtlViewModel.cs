@@ -587,11 +587,11 @@ namespace CRM.Booking.ViewModel {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _routeLst = this.LoadRouteLst(),
-                        () => _ticketTypeLst = IsFerry ? Helper.Utils.GetLookupList("FERRY_TICKET_TYPE") : null,
-                        () => _ferryClassLst = IsFerry ? Helper.Utils.GetLookupList("FERRY_CLASS") : null,
-                        () => _ferryCostWayLst = IsFerry ? Helper.Utils.GetLookupList("SHIP_TICKET_COSTING", true, false) : null,
-                        () => _currencyLst = Helper.Utils.GetLookupList("CURRENCY", false),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"));
+                        () => _ticketTypeLst = IsFerry ? CRM.Share.Global.OptionLst.LookupLst.Get("FERRY_TICKET_TYPE") : null,
+                        () => _ferryClassLst = IsFerry ? CRM.Share.Global.OptionLst.LookupLst.Get("FERRY_CLASS") : null,
+                        () => _ferryCostWayLst = IsFerry ? CRM.Share.Global.OptionLst.LookupLst.Get("SHIP_TICKET_COSTING", true, "", false) : null,
+                        () => _currencyLst = CRM.Share.Global.OptionLst.LookupLst.Get("CURRENCY", false),
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("COMMON_STATUS"));
                 });
 
                 RouteLst = _routeLst;
@@ -606,14 +606,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadRouteLst() {
-            var _rt = new GetRouteRt {
-                pStatus = "",
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-            var _rp = __repository.GetRoute(_rt);
+            var _rp = CRM.Share.Global.OptionLst.RouteLst.Get();
 
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
             if (IsFerry) {

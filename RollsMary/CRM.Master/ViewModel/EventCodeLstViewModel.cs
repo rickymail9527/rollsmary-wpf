@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -199,8 +200,8 @@ namespace CRM.Master.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
-                        () => _regionLst = Helper.Utils.GetLookupList("REGION"),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"));
+                        () => _regionLst = LookupLst.Get("REGION"),
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"));
                 });
 
                 this.RegionLst = _regionLst;
@@ -322,7 +323,7 @@ namespace CRM.Master.ViewModel {
                 if (_rp?.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wEventCode, ActionType.DELETE.ToString(), _rp?.msg));
                 } else {
-                    CRM.Share.Global.OptionLst.EventCodeLst.Clearup();
+                    CRM.Share.Global.OptionLst.EventCodeLst.Cleanup();
 
                     await this.LoadData();
                 }

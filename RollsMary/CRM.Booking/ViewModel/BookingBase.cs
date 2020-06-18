@@ -759,7 +759,7 @@ namespace CRM.Booking.ViewModel {
 
             base.Preload();
 
-            Task.Factory.StartNew(async () => {
+            Task.Run(async () => {
                 await Task.Delay(3000);
                 IsInitState = false;
             });

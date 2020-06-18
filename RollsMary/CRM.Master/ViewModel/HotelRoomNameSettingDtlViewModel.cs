@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -44,38 +45,38 @@ namespace CRM.Master.ViewModel {
             set { Set(() => HotelRoomResult, ref __hotelRoomResult, value); }
         }
 
-        private ReadOnlyObservableCollection<Option> __hotelLst;
-        public ReadOnlyObservableCollection<Option> HotelLst {
+        private ObservableCollection<Option> __hotelLst;
+        public ObservableCollection<Option> HotelLst {
             get { return __hotelLst; }
             set { Set(() => HotelLst, ref __hotelLst, value); }
         }
 
-        private ReadOnlyObservableCollection<Option> __bedTypeLst;
-        public ReadOnlyObservableCollection<Option> BedTypeLst {
+        private ObservableCollection<Option> __bedTypeLst;
+        public ObservableCollection<Option> BedTypeLst {
             get { return __bedTypeLst; }
             set { Set(() => BedTypeLst, ref __bedTypeLst, value); }
         }
 
-        private ReadOnlyObservableCollection<Option> __refundLst;
-        public ReadOnlyObservableCollection<Option> RefundLst {
+        private ObservableCollection<Option> __refundLst;
+        public ObservableCollection<Option> RefundLst {
             get { return __refundLst; }
             set { Set(() => RefundLst, ref __refundLst, value); }
         }
 
-        private ReadOnlyObservableCollection<Option> __YNLst;
-        public ReadOnlyObservableCollection<Option> YNLst {
+        private ObservableCollection<Option> __YNLst;
+        public ObservableCollection<Option> YNLst {
             get { return __YNLst; }
             set { Set(() => YNLst, ref __YNLst, value); }
         }
 
-        private ReadOnlyObservableCollection<Option> __breakfastTypeLst;
-        public ReadOnlyObservableCollection<Option> BreakfastTypeLst {
+        private ObservableCollection<Option> __breakfastTypeLst;
+        public ObservableCollection<Option> BreakfastTypeLst {
             get { return __breakfastTypeLst; }
             set { Set(() => BreakfastTypeLst, ref __breakfastTypeLst, value); }
         }
 
-        private ReadOnlyObservableCollection<Option> __statusLst;
-        public ReadOnlyObservableCollection<Option> StatusLst {
+        private ObservableCollection<Option> __statusLst;
+        public ObservableCollection<Option> StatusLst {
             get { return __statusLst; }
             set { Set(() => StatusLst, ref __statusLst, value); }
         }
@@ -331,19 +332,19 @@ namespace CRM.Master.ViewModel {
 
         private async Task LoadDropDownData() {
             try {
-                ReadOnlyObservableCollection<Option> _hotelLst = null;
-                ReadOnlyObservableCollection<Option> _statusLst = null;
-                ReadOnlyObservableCollection<Option> _bedTypeLst = null;
-                ReadOnlyObservableCollection<Option> _refundLst = null;
-                ReadOnlyObservableCollection<Option> _YNLst = null;
-                ReadOnlyObservableCollection<Option> _breakfastTypeLst = null;
+                ObservableCollection<Option> _hotelLst = null;
+                ObservableCollection<Option> _statusLst = null;
+                ObservableCollection<Option> _bedTypeLst = null;
+                ObservableCollection<Option> _refundLst = null;
+                ObservableCollection<Option> _YNLst = null;
+                ObservableCollection<Option> _breakfastTypeLst = null;
 
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => _hotelLst = this.LoadHotelLst(),
-                        () => _statusLst = new ReadOnlyObservableCollection<Option>(Helper.Utils.GetLookupList("COMMON_STATUS")),
-                        () => _breakfastTypeLst = new ReadOnlyObservableCollection<Option>(Helper.Utils.GetLookupList("BREAKFAST_TYPE", false, "", false)),
-                        () => _bedTypeLst = Helper.OptionLst.BedTypeLst.Get(),
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"),
+                        () => _breakfastTypeLst = LookupLst.Get("BREAKFAST_TYPE", false, "", false),
+                        () => _bedTypeLst = Share.Global.OptionLst.BedTypeLst.Get(),
                         () => _refundLst = this.LoadRefundLst(),
                         () => _YNLst = this.LoadYNLst());
                 });
@@ -359,7 +360,7 @@ namespace CRM.Master.ViewModel {
             }
         }
 
-        private ReadOnlyObservableCollection<Option> LoadHotelLst() {
+        private ObservableCollection<Option> LoadHotelLst() {
             var _rt = new GetHotelLstRt() {
                 pStatus = ' ',
                 bPageNum = 1,
@@ -372,21 +373,21 @@ namespace CRM.Master.ViewModel {
             var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
             _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wHotelCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }).OrderBy(item => item.Title));
 
-            return new ReadOnlyObservableCollection<Option>(_lst);
+            return _lst;
         }
 
-        private ReadOnlyObservableCollection<Option> LoadRefundLst() {
-            return new ReadOnlyObservableCollection<Option>(new ObservableCollection<Option> {
+        private ObservableCollection<Option> LoadRefundLst() {
+            return new ObservableCollection<Option> {
                 new Option { Key = "Y", Title = "Y -" + Lang.txtCan },
                 new Option { Key = "N", Title = "N - " +Lang.txtCannot }
-            });
+            };
         }
 
-        private ReadOnlyObservableCollection<Option> LoadYNLst() {
-            return new ReadOnlyObservableCollection<Option>(new ObservableCollection<Option> {
+        private ObservableCollection<Option> LoadYNLst() {
+            return new ObservableCollection<Option> {
                 new Option { Key = "Y", Title = "Y - " + Lang.global_txtYes },
                 new Option { Key = "N", Title = "N - " + Lang.global_txtNo }
-            });
+            };
         }
 
         private bool CompareHotelRoomDtl() {

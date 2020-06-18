@@ -6,9 +6,7 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
-using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.View.Popup;
 using CRM.Share.ViewModel.UserControls;
@@ -87,7 +85,7 @@ namespace CRM.Booking.ViewModel {
         private GetTicketCollectionByBookingRidResult __oldTicketCollectionResult;
         private ObservableCollection<SeteVoucherResult> __oldVoucherLst;
 
-        private GetShow_BookingResult[] __shows;
+        private GetShowLst_BookingResult[] __shows;
         private ReadOnlyCollection<GetProgramAgentLstResult> __programAgentLst;
         #endregion PRIVATE VARIABLES
 
@@ -376,13 +374,13 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => VoucherLst, ref __voucherLst, value); }
         }
 
-        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
+        private CRM.Share.ShareService.GetDocumentByRefTableRt __getDocumentByRefTableRt;
+        public CRM.Share.ShareService.GetDocumentByRefTableRt GetDocumentByRefTableRt {
             get { return __getDocumentByRefTableRt ?? (__getDocumentByRefTableRt = UcDocumentLstVM.GetDocumentByRefTableRt); }
         }
 
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
@@ -984,7 +982,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (this.BookingResult?.RowID > 0) {
-                var result = new GetUnqualifiedResult {
+                var result = new CRM.Share.ShareService.GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
                     wBookingRid = this.BookingResult.RowID,
                     wBookingType = "eBooking"
@@ -1007,7 +1005,7 @@ namespace CRM.Booking.ViewModel {
                     UcDebitDateVM.IsOtherReasonVisible = false;
                     UcDebitDateVM.IsCancelVisible = false;
 
-                    result = _param.bData as GetUnqualifiedResult;
+                    result = _param.bData as CRM.Share.ShareService.GetUnqualifiedResult;
                     if (result?.wUpdBy > 0) {
                         // Save Result
                         var hasError = await this.SaveBookingResult(result.wUpdBy);
@@ -1163,50 +1161,47 @@ namespace CRM.Booking.ViewModel {
             try {
                 ObservableCollection<Option> _paymentMethodLst = null;
                 ObservableCollection<Option> _giftReasonLst = null;
-                ObservableCollection<Option> _showList = null;
-                ObservableCollection<Option> _travelAgencyList = null;
-                ObservableCollection<Option> _ticketCollectionPointList = null;
+                ObservableCollection<Option> _showLst = null;
+                ObservableCollection<Option> _travelAgencyLst = null;
+                ObservableCollection<Option> _ticketCollectionPointLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
-                        () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _showList = this.LoadShows(),
-                        () => _travelAgencyList = Share.Global.OptionLst.TravelAgencyLst.GetShowTicketTravelAgencyLst(),
-                        () => _ticketCollectionPointList = Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicketCollectionPointLst()
+                        () => _paymentMethodLst = CRM.Share.Global.OptionLst.LookupLst.Get("PAYMENT_TYPE"),
+                        () => _giftReasonLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.GiftReason),
+                        () => _showLst = this.LoadShowLst(),
+                        () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetShowTicketTravelAgencyLst(),
+                        () => _ticketCollectionPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetShowTicketCollectionPointLst()
                     );
                 });
 
                 PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR"));
                 GiftReasonLst = _giftReasonLst;
-                ShowLst = _showList;
-                TravelAgencyLst = _travelAgencyList;
-                TicketCollectionPointLst = _ticketCollectionPointList;
+                ShowLst = _showLst;
+                TravelAgencyLst = _travelAgencyLst;
+                TicketCollectionPointLst = _ticketCollectionPointLst;
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Show Ticket Details", ParamIn.bActionType.ToString(), e.Message));
             }
         }
 
-        private ObservableCollection<Option> LoadShows() {
-            var _showLst = new ObservableCollection<Option>();
+        private ObservableCollection<Option> LoadShowLst() {
+            var _lst = new ObservableCollection<Option>();
 
-            var _rt = new GetShowRt() {
-                pName = "",
-                pStatus = "",
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+            var _rt = new GetShowLstRt() {
+                pStatus = string.Empty,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetShow(_rt);
+            var _rp = __repository.GetShowLst(_rt);
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 this.__shows = _rp.wLst;
-                _showLst.AddRange(_rp.wLst.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }));
+                _lst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
             }
 
-            return _showLst;
+            return _lst;
         }
 
         private void LoadProgramAgentLst() {
@@ -1237,7 +1232,7 @@ namespace CRM.Booking.ViewModel {
                     GetBookingRp _bookingRp = null;
                     GetBookingShowByBookingRidRp _showTicketRp = null;
 
-                    await Task.Factory.StartNew(() => {
+                    await Task.Run(() => {
                         Parallel.Invoke(
                             () => _bookingRp = LoadBookingData(pBookingRid),
                             () => _showTicketRp = LoadBookingShowTicketData(pBookingRid));
@@ -1326,7 +1321,7 @@ namespace CRM.Booking.ViewModel {
             GetTicketCollectionByBookingRidRp _tcpRp = null;
             GetAdditionalExpenseByBookingRidRp _addExpRp = null;
 
-            await Task.Factory.StartNew(() => {
+            await Task.Run(() => {
                 Parallel.Invoke(
                     () => _voucherRp = this.LoadVoucherData(pBookingRid),
                     () => _tcpRp = this.LoadTicketCollectionData(pBookingRid),
@@ -1535,7 +1530,7 @@ namespace CRM.Booking.ViewModel {
                 _param.bMsg = "Show Ticket";
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
 
-                GetAdditionalExpenseByBookingRidRp _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingShowResult.wBookingRid));
+                GetAdditionalExpenseByBookingRidRp _rp = await Task.Run(() => LoadAdditionalExpenseData(BookingShowResult.wBookingRid));
                 this.LoadAdditionalExpenseDataCallback(_rp);
             }
         }
@@ -1547,7 +1542,7 @@ namespace CRM.Booking.ViewModel {
             _param.bMsg = "Show Ticket";
             CreatePopup(typeof(AdditionalExpensesInfoDtlView), string.Empty, _param, true, ActionType.UPDATE, true, false);
 
-            GetAdditionalExpenseByBookingRidRp _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingShowResult.wBookingRid));
+            GetAdditionalExpenseByBookingRidRp _rp = await Task.Run(() => LoadAdditionalExpenseData(BookingShowResult.wBookingRid));
             this.LoadAdditionalExpenseDataCallback(_rp);
         }
 
@@ -1574,11 +1569,11 @@ namespace CRM.Booking.ViewModel {
                 _rt.pAdditionalExpenseResult = SetAdditionalExpenseResult(result, _wUpdBy);
                 _rt.pVoucherLst = null;
 
-                var _rp0 = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
+                var _rp0 = await Task.Run(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
                 if (string.Compare(_rp0?.msg, "OK", true) != 0) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ActionType.DELETE.ToString(), _rp0.msg));
                 } else {
-                    GetAdditionalExpenseByBookingRidRp _rp1 = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingShowResult.wBookingRid));
+                    GetAdditionalExpenseByBookingRidRp _rp1 = await Task.Run(() => LoadAdditionalExpenseData(BookingShowResult.wBookingRid));
                     this.LoadAdditionalExpenseDataCallback(_rp1);
                 }
             }
@@ -1641,7 +1636,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void AddVoucherLstData(ModelBase pRtn) {
-            var _voucherLst = pRtn.bData as List<GetVoucherResult>;
+            var _voucherLst = pRtn.bData as List<CRM.Share.ShareService.GetVoucherResult>;
 
             if (_voucherLst?.Count > 0) {
                 foreach (var item in _voucherLst) {
@@ -1722,7 +1717,7 @@ namespace CRM.Booking.ViewModel {
                 if (_rt.pTicketCollectionResult != null)
                     _rt.pTicketCollectionResult.wCollDateTime = _rt.pTicketCollectionResult.wCollDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
 
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingShowTicket(_rt, ParamIn.bActionType));
+                var _rp = await Task.Run(() => __repository.ActionBookingShowTicket(_rt, ParamIn.bActionType));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
                 } else {
@@ -1977,7 +1972,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.pTicketCollectionResult = null;
                 _rt.pVoucherLst = null;
 
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingShowTicket(_rt, ActionType.DELETE));
+                var _rp = await Task.Run(() => __repository.ActionBookingShowTicket(_rt, ActionType.DELETE));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Show Booking Details", ActionType.DELETE.ToString(), _rp.msg));
                 } else {

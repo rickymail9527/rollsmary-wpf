@@ -34,11 +34,11 @@ namespace CRM.Share.ViewModel.UserControls {
 
         #region PUBLIC PROPERTIES
 
-        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
+        private GetDocumentByRefTableRt __getDocumentByRefTableRt;
+        public GetDocumentByRefTableRt GetDocumentByRefTableRt {
             get {
                 if (__getDocumentByRefTableRt == null) {
-                    __getDocumentByRefTableRt = new GetDocumentByRefTable_ShareRt() { bIp = LoginInfo.wCurrentIp };
+                    __getDocumentByRefTableRt = new GetDocumentByRefTableRt() { bIp = LoginInfo.wCurrentIp };
                     __getDocumentByRefTableRt.PropertyChanged += __getDocumentByRefTable_ShareRt_PropertyChanged;
                 }
                 return __getDocumentByRefTableRt;
@@ -167,7 +167,7 @@ namespace CRM.Share.ViewModel.UserControls {
                     wSysRemark = LoginInfo.wCompNo.ToString()
                 }};
 
-                var rt = new SetDocument_ShareRt() {
+                var rt = new SetDocumentRt() {
                     bActionType = 'D',
                     pDocument = agentDocLst,
                     bMainCompNo = LoginInfo.wCompMainNo,
@@ -240,7 +240,7 @@ namespace CRM.Share.ViewModel.UserControls {
         private async void LoadDocumentData() {
             if (GetDocumentByRefTableRt.pRefRID > 0) {
                 try {
-                    var _rt = new GetDocumentByRefTable_ShareRt() {
+                    var _rt = new GetDocumentByRefTableRt() {
                         pRefRID = GetDocumentByRefTableRt.pRefRID,
                         pRefTable = string.IsNullOrEmpty(GetDocumentByRefTableRt.pRefTable) ? "eBooking" : GetDocumentByRefTableRt.pRefTable,//"eBooking",
                         pType = "",

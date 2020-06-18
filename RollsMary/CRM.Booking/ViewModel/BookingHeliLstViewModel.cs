@@ -297,9 +297,9 @@ namespace CRM.Booking.ViewModel {
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _serviceCounterLst = this.LoadServiceCounter(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _heliRouteLst = this.LoadHeliRoute(),
-                        () => _supplierLst = Helper.Utils.GetLookupList("HELICOPTER_BOOKING_LOCATION"),
-                        () => _bookingStatusLst = Helper.Utils.GetLookupList("HELICOPTER_BOOKING_STATUS", false));
+                        () => _heliRouteLst = CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst(false),
+                        () => _supplierLst = CRM.Share.Global.OptionLst.LookupLst.Get("HELICOPTER_BOOKING_LOCATION"),
+                        () => _bookingStatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("HELICOPTER_BOOKING_STATUS", false));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
@@ -316,21 +316,17 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadServiceCounter() {
-            var _serviceCounterLst = new ObservableCollection<Option>();
-            _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
 
-            return _serviceCounterLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadDepartment() {
-            var _departmentLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key.ToString() }));
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key.ToString() }));
 
-            return _departmentLst;
-        }
-
-        private ObservableCollection<Option> LoadHeliRoute() {
-            return CRM.Share.Global.OptionLst.RouteLst.GetHeliRouteLst(false);
+            return _lst;
         }
 
         private async Task LoadData() {
@@ -384,69 +380,69 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetBookingHeliLstResult[] LoadDataCallback(GetBookingHeliLstRp _rp) {
-            GetBookingHeliLstResult[] list = null;
+            var _lst = default(GetBookingHeliLstResult[]);
 
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
-                    list = _rp.wLst;
+                    _lst = _rp.wLst;
 
-                    var _routeLst = Helper.Utils.GetLookupList("HELICOPTER_ROUTE_LOCATION", true, false);
-                    list.Foreach(item => item.wRouteFromAndTo = $"{_routeLst.FirstOrDefault(route => route.Key == item.wRouteFrom)?.Title} -> {_routeLst.FirstOrDefault(route => route.Key == item.wRouteTo)?.Title}");
+                    var _routeLst = CRM.Share.Global.OptionLst.LookupLst.Get("HELICOPTER_ROUTE_LOCATION", true, "", false);
+                    _lst.Foreach(item => item.wRouteFromAndTo = $"{_routeLst.FirstOrDefault(route => route.Key == item.wRouteFrom)?.Title} -> {_routeLst.FirstOrDefault(route => route.Key == item.wRouteTo)?.Title}");
 
                     string _sort = UcPagerVM.SortParam.IsNull(string.Empty);
                     if (!string.IsNullOrWhiteSpace(_sort)) {
                         if (_sort.IndexOf("|txtDebitDt_DESC|") == 0) {//wDebitDt
-                            list = list.OrderByDescending(s => s.wDebitDt).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wDebitDt).ToArray();
                         } else if (_sort.IndexOf("|txtDebitDt|") == 0) {
-                            list = list.OrderBy(s => s.wDebitDt).ToArray();
+                            _lst = _lst.OrderBy(s => s.wDebitDt).ToArray();
                         } else if (_sort.IndexOf("|wDebitServiceCounter_DESC|") == 0) { //wDebitServiceCounter
-                            list = list.OrderByDescending(s => s.wDebitCounterRid).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wDebitCounterRid).ToArray();
                         } else if (_sort.IndexOf("|wDebitServiceCounter|") == 0) {
-                            list = list.OrderBy(s => s.wDebitCounterRid).ToArray();
+                            _lst = _lst.OrderBy(s => s.wDebitCounterRid).ToArray();
                         } else if (_sort.IndexOf("|wName_DESC|") == 0) {//wName - Ticktet No
-                            list = list.OrderByDescending(s => s.wTicketNo).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wTicketNo).ToArray();
                         } else if (_sort.IndexOf("|wName|") == 0) {//Name - Ticket No
-                            list = list.OrderBy(s => s.wTicketNo).ToArray();
+                            _lst = _lst.OrderBy(s => s.wTicketNo).ToArray();
                         } else if (_sort.IndexOf("|wAgentCodeIn_DESC|") == 0) { //wAgentCodeIn
-                            list = list.OrderByDescending(s => s.wAgentCodeIn).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wAgentCodeIn).ToArray();
                         } else if (_sort.IndexOf("|wAgentCodeIn|") == 0) {
-                            list = list.OrderBy(s => s.wAgentCodeIn).ToArray();
+                            _lst = _lst.OrderBy(s => s.wAgentCodeIn).ToArray();
                         } else if (_sort.IndexOf("|txtPaymentMethod_DESC|") == 0) { //wPaymentMethod
-                            list = list.OrderByDescending(s => s.wPaymentMethod).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wPaymentMethod).ToArray();
                         } else if (_sort.IndexOf("|txtPaymentMethod|") == 0) {
-                            list = list.OrderBy(s => s.wPaymentMethod).ToArray();
+                            _lst = _lst.OrderBy(s => s.wPaymentMethod).ToArray();
                         } else if (_sort.IndexOf("|txtTotalAmt_DESC|") == 0) {//wTotalAmt
-                            list = list.OrderByDescending(s => s.wTotalAmt).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wTotalAmt).ToArray();
                         } else if (_sort.IndexOf("|txtTotalAmt|") == 0) {
-                            list = list.OrderBy(s => s.wTotalAmt).ToArray();
+                            _lst = _lst.OrderBy(s => s.wTotalAmt).ToArray();
                         } else if (_sort.IndexOf("|wOrderNumber_DESC|") == 0) { //wOrderNo
-                            list = list.OrderByDescending(s => s.wOrderNo).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wOrderNo).ToArray();
                         } else if (_sort.IndexOf("|wOrderNumber|") == 0) {
-                            list = list.OrderBy(s => s.wOrderNo).ToArray();
+                            _lst = _lst.OrderBy(s => s.wOrderNo).ToArray();
                         } else if (_sort.IndexOf("|wBookingLocation_DESC|") == 0) { //wBookingLocation
-                            list = list.OrderByDescending(s => s.wBookingLocation).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wBookingLocation).ToArray();
                         } else if (_sort.IndexOf("|wBookingLocation|") == 0) {
-                            list = list.OrderBy(s => s.wBookingLocation).ToArray();
+                            _lst = _lst.OrderBy(s => s.wBookingLocation).ToArray();
                         } else if (_sort.IndexOf("|wRoute_DESC|") == 0) { //wRoute
-                            list = list.OrderByDescending(s => s.wRouteFrom).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wRouteFrom).ToArray();
                         } else if (_sort.IndexOf("|wRoute|") == 0) {
-                            list = list.OrderBy(s => s.wRouteFrom).ToArray();
+                            _lst = _lst.OrderBy(s => s.wRouteFrom).ToArray();
                         } else if (_sort.IndexOf("|txtCRMDepartDt_DESC|") == 0) { //wDepartDt
-                            list = list.OrderByDescending(s => s.wDepartDt).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wDepartDt).ToArray();
                         } else if (_sort.IndexOf("|txtCRMDepartDt|") == 0) {
-                            list = list.OrderBy(s => s.wDepartDt).ToArray();
+                            _lst = _lst.OrderBy(s => s.wDepartDt).ToArray();
                         } else if (_sort.IndexOf("|txtCRMQuantity_DESC|") == 0) { //wQuantity
-                            list = list.OrderByDescending(s => s.wQuantity).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wQuantity).ToArray();
                         } else if (_sort.IndexOf("|txtCRMQuantity|") == 0) {
-                            list = list.OrderBy(s => s.wQuantity).ToArray();
+                            _lst = _lst.OrderBy(s => s.wQuantity).ToArray();
                         } else if (_sort.IndexOf("|txtStatus_DESC|") == 0) { //wStatus
-                            list = list.OrderByDescending(s => s.wQuantity).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wQuantity).ToArray();
                         } else if (_sort.IndexOf("|txtStatus|") == 0) {
-                            list = list.OrderBy(s => s.wQuantity).ToArray();
+                            _lst = _lst.OrderBy(s => s.wQuantity).ToArray();
                         } else if (_sort.IndexOf("|wUpdByCName_DESC|") == 0) { //wUpdBy
-                            list = list.OrderByDescending(s => s.wUpdByCName).ToArray();
+                            _lst = _lst.OrderByDescending(s => s.wUpdByCName).ToArray();
                         } else if (_sort.IndexOf("|wUpdByCName|") == 0) {
-                            list = list.OrderBy(s => s.wUpdByCName).ToArray();
+                            _lst = _lst.OrderBy(s => s.wUpdByCName).ToArray();
                         }
                     }
                 } else {
@@ -457,7 +453,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Error, _rp.msg);
             }
 
-            return list;
+            return _lst;
         }
         #endregion
 

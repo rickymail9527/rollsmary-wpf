@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -316,8 +317,8 @@ namespace CRM.Master.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => _hotelLst = this.LoadHotelLst(),
-                        () => _regionLst = Helper.Utils.GetLookupList("REGION"),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"));
+                        () => _regionLst = LookupLst.Get("REGION"),
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"));
                 });
 
                 HotelLst = _hotelLst;

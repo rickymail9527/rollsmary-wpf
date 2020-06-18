@@ -936,7 +936,7 @@ namespace CRM.Booking.ViewModel {
                     bPageSize = Int32.MaxValue,
                     bIp = LoginInfo.wCurrentIp
                 };
-                var _u = await Task.Factory.StartNew(() => __repository.GetBookingByCashTransfer(_rt));
+                var _u = await Task.Run(() => __repository.GetBookingByCashTransfer(_rt));
 
                 if (_u.msg == "OK") {
                     if (_u.wLst?.Length > 0) {
@@ -994,7 +994,7 @@ namespace CRM.Booking.ViewModel {
                     pRowID = pRowID,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetCashTransferRp _u = await Task.Factory.StartNew(() => __repository.GetCashTransfer(_rt));
+                GetCashTransferRp _u = await Task.Run(() => __repository.GetCashTransfer(_rt));
 
                 if (_u.msg == "OK" && _u.wLst?.Length > 0) {
                     CashTransferResultData = _u.wLst.FirstOrDefault();
@@ -1031,7 +1031,7 @@ namespace CRM.Booking.ViewModel {
                             pCashTranRid = CashTransferResultData.RowID,
                             bIp = LoginInfo.wCurrentIp
                         };
-                        GetCashTransferCageDtlRp _getcageRp = await Task.Factory.StartNew(() => __repository.GetCashTransferCageDtl(_getcageRt));
+                        GetCashTransferCageDtlRp _getcageRp = await Task.Run(() => __repository.GetCashTransferCageDtl(_getcageRt));
                         if (_getcageRp.msg == "OK" && _getcageRp.wLst.Count() > 0) {
                             foreach (var item in _getcageRp.wLst) {
                                 if (AgentChipsByCage_Full_Data?.FirstOrDefault(c => c.wCageCodeIn == item.wCageCodeIn) != null)
@@ -1069,7 +1069,7 @@ namespace CRM.Booking.ViewModel {
                     bPageSize = Int32.MaxValue,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetCashTransferDtlLstRp _u = await Task.Factory.StartNew(() => __repository.GetCashTransferDtlLst(_rt));
+                GetCashTransferDtlLstRp _u = await Task.Run(() => __repository.GetCashTransferDtlLst(_rt));
 
                 if (_u.msg == "OK") {
                     if (_u.wLst?.Length > 0) {
@@ -1144,7 +1144,7 @@ namespace CRM.Booking.ViewModel {
                     _rt.bNonceToken = __nonceGuid;
                     _rt.pTransferModel = __tcm;
                     _rt.bIp = LoginInfo.wCurrentIp;
-                    ActionCashTransferRp _rp = await Task.Factory.StartNew(() => __repository.ActionCashTransfer(_rt));
+                    ActionCashTransferRp _rp = await Task.Run(() => __repository.ActionCashTransfer(_rt));
 
                     if (!_rp.msg.Equals("OK")) {
                         ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Cash Transfer Details", ParamIn.bActionType.ToString(), _rp.msg));
@@ -1211,7 +1211,7 @@ namespace CRM.Booking.ViewModel {
                         _rt.bNonceToken = __nonceGuid;
                         _rt.bIp = LoginInfo.wCurrentIp;
 
-                        SetCashTransferRp _u = await Task.Factory.StartNew(() => __repository.SetCashTransfer(_rt));
+                        SetCashTransferRp _u = await Task.Run(() => __repository.SetCashTransfer(_rt));
 
                         if (!_u.msg.Equals("OK")) {
                             ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Cash Transfer Delete", _rp.msg));

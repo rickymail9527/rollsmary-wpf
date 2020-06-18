@@ -251,7 +251,7 @@ namespace CRM.Master.ViewModel {
 
         #region PRIVATE FUNCTION
         private void LoadDropDownData() {
-            CityLst = Helper.Utils.GetLookupList("CITY");
+            CityLst = LookupLst.Get("CITY");
             StatusLst = new ObservableCollection<Option>(CRMStatusOptionLst.Options.Select(item => new Option { Title = item.Title, Key = item.Key }));
         }
 

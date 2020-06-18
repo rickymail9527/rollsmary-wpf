@@ -1,6 +1,6 @@
 ﻿using CRM.Agent.AgentService;
-using CRM.Agent.Helper;
 using CRM.Agent.Service;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -1330,13 +1330,13 @@ namespace CRM.Agent.ViewModel {
         }
 
         private void LoadDropDown() {
-            DownlineSettingsContactLst = Utils.LoadLookupData("DOWNLINE_SETTINGS_CONTACT");
-            DownlineSettingsGeneralLst = Utils.LoadLookupData("DOWNLINE_SETTINGS_GENERAL");
-            DownlineSettingsExpensesLst = Utils.LoadLookupData("DOWNLINE_SETTINGS_EXPENSES");
-            DownlineSettingsReminderLst = Utils.LoadLookupData("DOWNLINE_SETTINGS_REMINDER");
-            AccountStatusLst = Utils.LoadLookupData("ACCOUNT_STATUS");
-            AccountSubStatusLst = Utils.LoadLookupData("ACCOUNT_SUB_STATUS");
-            DownlineSettingsTypeLst = Utils.LoadLookupData("DOWNLINE_SETTINGS_TYPE");
+            DownlineSettingsContactLst = LookupLst.Get("DOWNLINE_SETTINGS_CONTACT").ToList();
+            DownlineSettingsGeneralLst = LookupLst.Get("DOWNLINE_SETTINGS_GENERAL").ToList();
+            DownlineSettingsExpensesLst = LookupLst.Get("DOWNLINE_SETTINGS_EXPENSES").ToList();
+            DownlineSettingsReminderLst = LookupLst.Get("DOWNLINE_SETTINGS_REMINDER").ToList();
+            AccountStatusLst = LookupLst.Get("ACCOUNT_STATUS").ToList();
+            AccountSubStatusLst = LookupLst.Get("ACCOUNT_SUB_STATUS").ToList();
+            DownlineSettingsTypeLst = LookupLst.Get("DOWNLINE_SETTINGS_TYPE").ToList();
         }
 
         private void LoadDefaultValueForDownliner() {

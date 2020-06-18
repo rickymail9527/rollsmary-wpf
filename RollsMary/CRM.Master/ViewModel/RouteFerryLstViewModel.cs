@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -240,8 +241,8 @@ namespace CRM.Master.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
-                        () => _routeLst = Helper.Utils.GetLookupList("FERRY_ROUTE_LOCATION"),
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"));
+                        () => _routeLst = LookupLst.Get("FERRY_ROUTE_LOCATION"),
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"));
                 });
 
                 RouteLst = _routeLst;

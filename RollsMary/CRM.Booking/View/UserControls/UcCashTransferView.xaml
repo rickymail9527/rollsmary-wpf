@@ -21,16 +21,9 @@
                 DockPanel.Dock="Right"
                 IsEnabled="{Binding IsCashTransferEnable}"
                 Style="{StaticResource GridAddButton}" />
-            <TextBlock
-                FontWeight="Bold"
-                Style="{StaticResource TextStyle_Data}"
-                Text="{x:Static lang:Lang.txtUcCashTransfer}" />
+            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtUcCashTransfer}" />
         </DockPanel>
-        <Rectangle
-            Height="2"
-            Margin="0,4"
-            DockPanel.Dock="Top"
-            Fill="Black" />
+        <Rectangle Height="2" Margin="0,4" DockPanel.Dock="Top" Fill="Black" />
         <b:ListViewEx
             x:Name="lvCashTransfer"
             ItemsSource="{Binding CashTransferLst_UserControlData}"
@@ -43,10 +36,7 @@
                     <GridViewColumn Header="">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <Button
-                                    Command="{Binding Path=DataContext.EditCashTransferCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                    CommandParameter="{Binding}"
-                                    Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                <Button Command="{Binding Path=DataContext.EditCashTransferCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>

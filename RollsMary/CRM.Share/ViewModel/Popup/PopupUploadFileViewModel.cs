@@ -250,7 +250,7 @@ namespace CRM.Share.ViewModel.Popup {
                     }
                 };
 
-                var rt = new SetDocument_ShareRt() {
+                var rt = new SetDocumentRt() {
                     bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT && !isNewFile ? 'U' : 'D',
                     pDocument = agentDocLst,
                     pByteFile = wByteFile,
@@ -260,7 +260,7 @@ namespace CRM.Share.ViewModel.Popup {
 
                 var _rp = await Task.Factory.StartNew(() => __repository.SetDocument(rt));
                 if (PageActionType == ActionType.EDIT && isNewFile) {
-                    rt = new SetDocument_ShareRt() {
+                    rt = new SetDocumentRt() {
                         bActionType = 'I',
                         pDocument = agentDocLst,
                         pByteFile = wByteFile,

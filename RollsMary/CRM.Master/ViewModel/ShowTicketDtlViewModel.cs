@@ -341,9 +341,9 @@ namespace CRM.Master.ViewModel {
 
                 await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _statusLst = Helper.Utils.GetLookupList("COMMON_STATUS"),
-                        () => _regionLst = Helper.Utils.GetLookupList("REGION"),
-                        () => _categoryLst = Helper.Utils.GetLookupList("SHOW_CATEGORY"),
+                        () => _statusLst = LookupLst.Get("COMMON_STATUS"),
+                        () => _regionLst = LookupLst.Get("REGION"),
+                        () => _categoryLst = LookupLst.Get("SHOW_CATEGORY"),
                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyLst.GetShowTicketTravelAgencyLst());
                 });
 

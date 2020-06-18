@@ -1,7 +1,7 @@
 ﻿using CRM.Agent.AgentService;
-using CRM.Agent.Helper;
 using CRM.Agent.Service;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -13,6 +13,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace CRM.Agent.ViewModel {
     public class AlterationOfShareDtlViewModel : ViewModelBase {
@@ -180,7 +181,7 @@ namespace CRM.Agent.ViewModel {
 
                 UcUpdatedbyVM.IsShow = true;
                 if (!string.IsNullOrEmpty(AlterationOfShareResult.wAgentCodeIn)) {
-                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger_Agent(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = AlterationOfShareResult.wAgentCodeIn, pwType = "", pwStatus = ' ', bIp = LoginInfo.wCurrentIp });
+                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger_Agent(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = AlterationOfShareResult.wAgentCodeIn, pType = "", pStatus = ' ', bIp = LoginInfo.wCurrentIp });
                     if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
                         UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = objDetails.wLst[0].wAgentCodeIn;
@@ -287,9 +288,9 @@ namespace CRM.Agent.ViewModel {
         }
 
         private void LoadDropDown() {
-            RegionLst = Utils.LoadLookupData("REGION");
-            CurrencyLst = Utils.LoadLookupData("CURRENCY");
-            ActionLst = Utils.LoadLookupData("CHANGE_SHARE_ACTION");
+            RegionLst = LookupLst.Get("REGION").ToList();
+            CurrencyLst = LookupLst.Get("CURRENCY").ToList();
+            ActionLst = LookupLst.Get("CHANGE_SHARE_ACTION").ToList();
 
             StatusLst = new ObservableCollection<Option>();
             foreach (Option result in CRMStatusOptionLst.Options)

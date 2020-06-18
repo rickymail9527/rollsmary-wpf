@@ -12,12 +12,12 @@ using System.ServiceModel;
 namespace CRM.Wcf.Services {
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
     public class ReportService : IReportService {
-        public GetTravelAgencyList_ReportRp GetTravelAgencyList(GetTravelAgencyList_ReportRt pRt) {
-            GetTravelAgencyList_ReportRp response = new GetTravelAgencyList_ReportRp();
+        public GetTravelAgencyLstRp GetTravelAgencyLst(GetTravelAgencyLstRt pRt) {
+            GetTravelAgencyLstRp response = new GetTravelAgencyLstRp();
             string msg = String.Empty;
             try {
                 var info = new ReportInfo();
-                response.wLst = info.GetTravelAgencyList(pRt, ref msg);
+                response.wLst = info.GetTravelAgencyLst(pRt, ref msg);
                 response.wRecordCount = response.wLst.Count;
                 response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
             } catch (Exception e) {
@@ -27,8 +27,8 @@ namespace CRM.Wcf.Services {
             return response;
         }
 
-        public GetExpenseType_ReportRp GetExpenseType(GetExpenseType_ReportRt pRt) {
-            GetExpenseType_ReportRp reponse = new GetExpenseType_ReportRp();
+        public GetExpenseTypeRp GetExpenseType(GetExpenseTypeRt pRt) {
+            GetExpenseTypeRp reponse = new GetExpenseTypeRp();
             string msg = String.Empty;
 
             try {
@@ -45,14 +45,13 @@ namespace CRM.Wcf.Services {
             return reponse;
         }
 
-        public GetHotel_ReportRp GetHotel(GetHotel_ReportRt pRt) {
-            GetHotel_ReportRp response = new GetHotel_ReportRp();
+        public GetHotelLst_ReportRp GetHotelLst(GetHotelLst_ReportRt pRt) {
+            GetHotelLst_ReportRp response = new GetHotelLst_ReportRp();
             string msg = String.Empty;
 
             try {
                 var info = new ReportInfo();
-                response.wLst = info.GetHotel(pRt, ref msg);
-                response.wRecordCount = response.wLst.Count;
+                response.wLst = info.GetHotelLst(pRt, ref msg);
                 response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
 
             } catch (Exception _ex) {
@@ -63,14 +62,13 @@ namespace CRM.Wcf.Services {
             return response;
         }
 
-        public GetRoute_ReportRp GetRoute(GetRoute_ReportRt pRt) {
-            var response = new GetRoute_ReportRp();
+        public GetRouteLstRp GetRouteLst(GetRouteLstRt pRt) {
+            var response = new GetRouteLstRp();
             string msg = String.Empty;
 
             try {
                 var info = new ReportInfo();
-                response.wLst = info.GetRoute(pRt, ref msg);
-                response.wRecordCount = response.wLst.Count;
+                response.wLst = info.GetRouteLst(pRt, ref msg);
                 response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
 
             } catch (Exception e) {

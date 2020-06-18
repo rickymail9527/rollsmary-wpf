@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -336,8 +337,8 @@ namespace CRM.Master.ViewModel {
         private void LoadData() {
             IsBusy = true;
             try {
-                IdTypeLst = Helper.Utils.GetLookupList("ID_TYPE");
-                StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
+                IdTypeLst = LookupLst.Get("ID_TYPE");
+                StatusLst = LookupLst.Get("COMMON_STATUS");
                 LoadPerson();
                 //ObservableCollection<Option> PersonList = new ObservableCollection<Option>();
                 //PersonLst = PersonList;                              

@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -195,7 +196,7 @@ namespace CRM.Master.ViewModel {
 
                     var _rp = await Task.Run(() => __repository.SetEventCode(_rt, ParamIn.bActionType));
                     if (_rp.msg == "OK") {
-                        CRM.Share.Global.OptionLst.EventCodeLst.Clearup();
+                        CRM.Share.Global.OptionLst.EventCodeLst.Cleanup();
 
                         ShowMessage(DialogType.Information, string.Format("{0} - {1}", Lang.wEventCode, Lang.Msg_SaveSuccess));
 
@@ -229,8 +230,8 @@ namespace CRM.Master.ViewModel {
 
         #region PRIVATE FUNCTION
         private void LoadDropDownData() {
-            StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
-            RegionLst = Helper.Utils.GetLookupList("REGION");
+            StatusLst = LookupLst.Get("COMMON_STATUS");
+            RegionLst = LookupLst.Get("REGION");
         }
 
         private bool CompareEventCodeDtl() {

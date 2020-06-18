@@ -33,25 +33,25 @@ namespace CRM.Share.Service {
         }
 
         #region Route
-        public GetRoute_ShareRp GetRoute(GetRoute_ShareRt pRt) {
-            return this.Invoke(_client => _client.GetRoute(pRt));
+        public GetRouteLstRp GetRouteLst(GetRouteLstRt pRt) {
+            return this.Invoke(_client => _client.GetRouteLst(pRt));
         }
         #endregion
 
         #region TicketCollectionPoint
-        public GetTicketCollectionPoint_ShareRp GetTicketCollectionPoint(GetTicketCollectionPoint_ShareRt pRt) {
+        public GetTicketCollectionPointRp GetTicketCollectionPoint(GetTicketCollectionPointRt pRt) {
             return this.Invoke(_client => _client.GetTicketCollectionPoint(pRt));
         }
         #endregion
 
         #region Voucher
-        public GetVoucher_ShareRp GetVoucher(GetVoucher_ShareRt pRt) {
+        public GetVoucherRp GetVoucher(GetVoucherRt pRt) {
             return this.Invoke(_client => _client.GetVoucher(pRt));
         }
         #endregion
 
         #region User
-        public GetMUsr_ById_ShareRp GetMUsr_ById(GetMUsr_ById_ShareRt pRt) {
+        public GetMUsr_ByIdRp GetMUsr_ById(GetMUsr_ByIdRt pRt) {
             return this.Invoke(_client => _client.GetMUsr_ById(pRt));
         }
 
@@ -59,53 +59,53 @@ namespace CRM.Share.Service {
             return this.Invoke(_client => _client.GetUserByRowId(pRt));
         }
 
-        public GetUsers_ByDept_ShareRp GetUsers_ByDept(GetUsers_ByDept_ShareRt pRt) {
+        public GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt) {
             return this.Invoke(_client => _client.GetUsers_ByDept(pRt));
         }
 
-        public GetDeptFollowUser_ShareRp GetDeptFollowUser(GetDeptFollowUser_ShareRt pRt) {
+        public GetDeptFollowUserRp GetDeptFollowUser(GetDeptFollowUserRt pRt) {
             return this.Invoke(_client => _client.GetDeptFollowUser(pRt));
         }
         #endregion
 
         #region Get Agent/Auth List
-        public GetAgentAuthList_AgentCode_ShareRp GetAgentAuthList_AgentCode(GetAgentAuthList_AgentCode_ShareRt pRt) {
+        public GetAgentAuthList_AgentCodeRp GetAgentAuthList_AgentCode(GetAgentAuthList_AgentCodeRt pRt) {
             return this.Invoke(_client => _client.GetAgentAuthList_AgentCode(pRt));
         }
 
-        public GetAgentAuthListDtl_ByAgentCodeIn_ShareRp GetAgentAuthListDtl_ByAgentCodeIn(GetAgentAuthListDtl_ByAgentCodeIn_ShareRt pRt) {
+        public GetAgentAuthListDtl_ByAgentCodeInRp GetAgentAuthListDtl_ByAgentCodeIn(GetAgentAuthListDtl_ByAgentCodeInRt pRt) {
             return this.Invoke(_client => _client.GetAgentAuthListDtl_ByAgentCodeIn(pRt));
         }
 
-        public GetAgentAuthList_ByCName_ShareRp GetAgentAuthList_ByCName(GetAgentAuthList_ByCName_ShareRt pRt) {
+        public GetAgentAuthList_ByCNameRp GetAgentAuthList_ByCName(GetAgentAuthList_ByCNameRt pRt) {
             return this.Invoke(_client => _client.GetAgentAuthList_ByCName(pRt));
         }
 
-        public GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt pRt) {
+        public GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt) {
             return this.Invoke(_client => _client.GetAgentAuthList_ByAgentCodeInForPassenger(pRt));
         }
         #endregion
 
         #region Hotel
-        public GetHotel_ShareRp GetHotel(GetHotel_ShareRt pRt) {
-            return this.Invoke(_client => _client.GetHotel(pRt));
+        public GetHotelLstRp GetHotelLst(GetHotelLstRt pRt) {
+            return this.Invoke(_client => _client.GetHotelLst(pRt));
         }
         #endregion
 
         #region Task Sheet
-        public SetTaskSheet_ShareRp SetTaskSheet(SetTaskSheet_ShareRt pRt, ActionType pType) {
+        public SetTaskSheetRp SetTaskSheet(SetTaskSheetRt pRt, ActionType pType) {
             return this.Invoke(_client => _client.SetTaskSheet(pRt, pType));
         }
 
-        public GetTaskSheet_ShareRp GetTaskSheet(GetTaskSheet_ShareRt pRt) {
+        public GetTaskSheetRp GetTaskSheet(GetTaskSheetRt pRt) {
             return this.Invoke(_client => _client.GetTaskSheet(pRt));
         }
 
-        public GetTaskSheetLst_Base_ShareRp GetTaskSheetLst_Base(GetTaskSheetLst_Base_ShareRt pRt) {
+        public GetTaskSheetLst_BaseRp GetTaskSheetLst_Base(GetTaskSheetLst_BaseRt pRt) {
             return this.Invoke(_client => _client.GetTaskSheetLst_Base(pRt));
         }
 
-        public GetTaskSheetUsr_ShareRp SetTaskSheetUsr(SetTaskSheetUsr_ShareRt pRt, ActionType pType) {
+        public GetTaskSheetUsrRp SetTaskSheetUsr(SetTaskSheetUsrRt pRt, ActionType pType) {
             return this.Invoke(_client => _client.SetTaskSheetUsr(pRt, pType));
         }
 
@@ -113,19 +113,19 @@ namespace CRM.Share.Service {
             return this.Invoke(_client => _client.GetTaskSheetUsrLst(pRt));
         }
 
-        public GetTaskSheetTypeLst_ShareRp GetTaskSheetTypeLst(GetTaskSheetTypeLst_ShareRt pRt) {
+        public GetTaskSheetTypeLstRp GetTaskSheetTypeLst(GetTaskSheetTypeLstRt pRt) {
             return this.Invoke(_client => _client.GetTaskSheetTypeLst(pRt));
         }
         #endregion
 
         #region Travel Package
-        public GetTravelPackageList_ShareRp GetTravelPackageList(GetTravelPackageList_ShareRt pRt) {
+        public GetTravelPackageListRp GetTravelPackageList(GetTravelPackageListRt pRt) {
             return this.Invoke(_client => _client.GetTravelPackageList(pRt));
         }
         #endregion
 
         #region SMS History
-        public GetSMSHistory_ShareRp GetSMSHistory(GetSMSHistory_ShareRt pRt) {
+        public GetSMSHistoryRp GetSMSHistory(GetSMSHistoryRt pRt) {
             return this.Invoke(_client => _client.GetSMSHistory(pRt));
         }
 
@@ -137,7 +137,7 @@ namespace CRM.Share.Service {
             return this.Invoke(_client => _client.GetSMSLangByAgentCodeIn(pRt));
         }
 
-        public GetSMSTemplateByPrefix_ShareRp GetSMSTemplateByPrefix(GetSMSTemplateByPrefix_ShareRt pRt) {
+        public GetSMSTemplateByPrefixRp GetSMSTemplateByPrefix(GetSMSTemplateByPrefixRt pRt) {
             return this.Invoke(_client => _client.GetSMSTemplateByPrefix(pRt));
         }
 
@@ -177,11 +177,11 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Document
-        public SetDocument_ShareRp SetDocument(SetDocument_ShareRt pRt) {
+        public SetDocumentRp SetDocument(SetDocumentRt pRt) {
             return this.Invoke(_client => _client.SetDocument(pRt));
         }
 
-        public GetDocumentByRefTable_ShareRp GetDocumentByRefTable(GetDocumentByRefTable_ShareRt pRt) {
+        public GetDocumentByRefTableRp GetDocumentByRefTable(GetDocumentByRefTableRt pRt) {
             return this.Invoke(_client => _client.GetDocumentByRefTable(pRt));
         }
         #endregion
@@ -243,24 +243,24 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Booking
-        public GetBooking_ShareRp GetBooking(GetBooking_ShareRt pRt) {
+        public GetBookingRp GetBooking(GetBookingRt pRt) {
             return this.Invoke(_client => _client.GetBooking(pRt));
         }
 
-        public GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt) {
-            return this.Invoke(_client => _client.GetRoomBookingRefNoForShare(pRt));
+        public GetRoomBookingRefNoRp GetRoomBookingRefNo(GetRoomBookingRefNoRt pRt) {
+            return this.Invoke(_client => _client.GetRoomBookingRefNo(pRt));
         }
 
-        public GetHotelRequestNoForShareRp GetHotelRequestNoForShare(GetHotelRequestNoForShareRt pRt) {
-            return this.Invoke(_client => _client.GetHotelRequestNoForShare(pRt));
+        public GetHotelRequestNoRp GetHotelRequestNo(GetHotelRequestNoRt pRt) {
+            return this.Invoke(_client => _client.GetHotelRequestNo(pRt));
         }
 
-        public GetPurchaseLotNoForShareRp GetPurchaseLotNoForShare(GetPurchaseLotNoForShareRt pRt) {
-            return this.Invoke(_client => _client.GetPurchaseLotNoForShare(pRt));
+        public GetPurchaseLotNoRp GetPurchaseLotNo(GetPurchaseLotNoRt pRt) {
+            return this.Invoke(_client => _client.GetPurchaseLotNo(pRt));
         }
 
-        public GetStockSalesRefNoForShareRp GetStockSalesRefNoForShare(GetStockSalesRefNoForShareRt pRt) {
-            return this.Invoke(_client => _client.GetStockSalesRefNoForShare(pRt));
+        public GetStockSalesRefNoRp GetStockSalesRefNo(GetStockSalesRefNoRt pRt) {
+            return this.Invoke(_client => _client.GetStockSalesRefNo(pRt));
         }
 
         public GetBookingRelatedExpTranLstRp GetBookingRelatedExpTranLst(GetBookingRelatedExpTranLstRt pRt) {
@@ -269,29 +269,29 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Airport
-        public GetAirportLstForShareRp GetAirportLst(GetAirportLstForShareRt pRt) {
+        public GetAirportLstRp GetAirportLst(GetAirportLstRt pRt) {
             return this.Invoke(_client => _client.GetAirportLst(pRt));
         }
         #endregion
 
         #region TravelAgency
-        public GetTravelAgencyList_ShareRp GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt) {
-            return this.Invoke(_client => _client.GetTravelAgencyList(pRt));
+        public GetTravelAgencyLstRp GetTravelAgencyLst(GetTravelAgencyLstRt pRt) {
+            return this.Invoke(_client => _client.GetTravelAgencyLst(pRt));
         }
         #endregion
 
         #region Complaint
-        public GetComplaintForShareRp GetComplaintForShare(GetComplaintForShareRt pRt) {
-            return this.Invoke(_client => _client.GetComplaintForShare(pRt));
+        public GetComplaintRp GetComplaint(GetComplaintRt pRt) {
+            return this.Invoke(_client => _client.GetComplaint(pRt));
         }
         #endregion
 
         #region ServiceCounter
-        public GetServiceCounter_ShareRp GetServiceCounterLst() {
+        public GetServiceCounterRp GetServiceCounterLst() {
             return this.Invoke(_client => _client.GetServiceCounterLst());
         }
 
-        public GetServiceCounterDeptTel_ShareRp GetServiceCounterDeptTel(GetServiceCounterDeptTel_ShareRt pRt) {
+        public GetServiceCounterDeptTelRp GetServiceCounterDeptTel(GetServiceCounterDeptTelRt pRt) {
             return this.Invoke(_client => _client.GetServiceCounterDeptTel(pRt));
         }
         #endregion

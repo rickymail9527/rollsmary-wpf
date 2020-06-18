@@ -1,7 +1,7 @@
 ﻿using CRM.Marketing.MarketingService;
 using CRM.Marketing.Service;
 using CRM.Share.Global.Constants;
-using CRM.Share.ShareService;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -55,7 +55,7 @@ namespace CRM.Marketing.ViewModel {
         //#endregion private properties
 
         private GetGiftResult __giftResultData;
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
 
         #endregion
@@ -186,10 +186,6 @@ namespace CRM.Marketing.ViewModel {
             }
         }
 
-        private Provider.EventCodeSuggestionProvider __eventCodeSuggestionProvider;
-        public Provider.EventCodeSuggestionProvider EventCodeSuggestionProvider {
-            get { return __eventCodeSuggestionProvider ?? (__eventCodeSuggestionProvider = new Provider.EventCodeSuggestionProvider()); }
-        }
         private string __eventCodeText;
         public string EventCodeText {
             get { return __eventCodeText; }
@@ -485,7 +481,7 @@ namespace CRM.Marketing.ViewModel {
             }
         }
 
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstViewModel.TaskSheetLstRt); }
         }
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
@@ -801,13 +797,12 @@ namespace CRM.Marketing.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
-            GiftReasonLst = Share.Helper.Utils.GetLookupList(CRMConstant.GiftReason);
+            GiftReasonLst = LookupLst.Get(CRMConstant.GiftReason);
 
             IsVisAddMode = IsVisRefBookingInfo = IsVisRefInventoryInfo = Visibility.Collapsed;
             IsEnableMode = true;
             LoadDepartment();
             LoadGiftType();
-            this.EventCodeSuggestionProvider.LoadData();
             LoadEventCode();
 
             // List<Task> _taskList = new List<Task>();
@@ -1154,7 +1149,7 @@ namespace CRM.Marketing.ViewModel {
             var _rt = new GetEventCodeListRt() { pStatus = string.Empty, pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp };
             var _rp = __repository.GetEventCodeList(_rt);
             if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
-                _eventCodeLst.AddRange(_rp.wLst.Where(item => item.wStatus == 'A').Select(result => new Option { Title = result.wEventCode + " - " + result.Name, Key = result.RowID.ToString() }));
+                _eventCodeLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wEventCode + " - " + item.Name, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
             }
 
             EventCodeLst = _eventCodeLst;

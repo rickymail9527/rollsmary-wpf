@@ -10,10 +10,10 @@ namespace RollsMary.Report.Helpers.CRMRptOptionLst {
                 Options = Utils.GetLookupList("HELICOPTER_BOOKING_LOCATION");
 
                 var repository = new CRMReportRepository();
-                var response = repository.GetTravelAgencyList();
+                var response = repository.GetTravelAgencyLst();
                 if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                     Options.AddRange(
-                        response.wLst.Where(obj => obj.wIsHelicopter == 'Y')
+                        response.wLst.Where(item => item.wStatus == 'A' && item.wIsHelicopter == 'Y')
                                 .Select(result => new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() })
                     );
                 }

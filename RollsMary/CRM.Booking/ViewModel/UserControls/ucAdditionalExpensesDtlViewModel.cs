@@ -2,9 +2,7 @@
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.Constants;
-using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
-using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
@@ -173,13 +171,13 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
         }
 
-        private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-        public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
+        private CRM.Share.ShareService.GetDocumentByRefTableRt __getDocumentByRefTableRt;
+        public CRM.Share.ShareService.GetDocumentByRefTableRt GetDocumentByRefTableRt {
             get { return __getDocumentByRefTableRt ?? (__getDocumentByRefTableRt = UcDocumentLstVM.GetDocumentByRefTableRt); }
         }
 
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
@@ -380,24 +378,10 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => ExpenseSubTypeLst, ref __expenseSubTypeLst, value); }
         }
 
-        private ObservableCollection<Option> __expenseTypeAllLst;
-        public ObservableCollection<Option> ExpenseTypeAllLst {
-            get { return __expenseTypeAllLst; }
-            set { Set(() => ExpenseTypeAllLst, ref __expenseTypeAllLst, value); }
-        }
-
         private ObservableCollection<Option> __expenseTypeLst;
         public ObservableCollection<Option> ExpenseTypeLst {
             get { return __expenseTypeLst; }
             set { Set(() => ExpenseTypeLst, ref __expenseTypeLst, value); }
-        }
-
-        private ObservableCollection<GetSpaListResult> __spaAllLst;
-        public ObservableCollection<GetSpaListResult> SpaAllLst {
-            get { return __spaAllLst; }
-            set {
-                Set(() => SpaAllLst, ref __spaAllLst, value);
-            }
         }
 
         private ObservableCollection<Option> __spaLst;
@@ -468,7 +452,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     if (IsExpenseTypeRestaurant)
                         RestaurantOption = this.RestaurantSettingsLst.FirstOrDefault(item => item.Key == value.ToString());
                     else if (!IsExpenseTypeRestaurant)
-                        SpaOption = SpaAllLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).FirstOrDefault(obj => obj.Key == value.ToString());
+                        SpaOption = SpaLst.FirstOrDefault(item => item.Key == value.ToString());
                 }
             }
         }
@@ -858,7 +842,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         private void AddVoucher(ModelBase pRtn) {
-            var _voucherLst = pRtn.bData as List<GetVoucherResult>;
+            var _voucherLst = pRtn.bData as List<CRM.Share.ShareService.GetVoucherResult>;
 
             if (_voucherLst?.Count > 0) {
                 foreach (var item in _voucherLst) {
@@ -995,26 +979,25 @@ namespace CRM.Booking.ViewModel.UserControls {
                 ObservableCollection<Option> _expenseTypeLst = null;
                 ObservableCollection<Option> _giftReasonLst = null;
                 ObservableCollection<Option> _travelAgencyList = null;
-                ObservableCollection<GetSpaListResult> _spaLst = null;
+                ObservableCollection<Option> _spaLst = null;
                 ObservableCollection<Option> _restaurantSettingsLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _statusLst = this.LoadStatus(),
-                        () => _paymentMethodLst = this.LoadPaymentMethod(),
-                        () => _expenseTypeLst = this.LoadExpenseType(),
-                        () => _giftReasonLst = Helper.Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _travelAgencyList = TravelAgencyLst.GetAddExpTravelAgencyLst(),
-                        () => _spaLst = this.LoadSpa(),
+                        () => _statusLst = this.LoadStatusLst(),
+                        () => _paymentMethodLst = this.LoadPaymentMethodLst(),
+                        () => _expenseTypeLst = this.LoadExpenseTypeLst(),
+                        () => _giftReasonLst = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.GiftReason),
+                        () => _travelAgencyList = CRM.Share.Global.OptionLst.TravelAgencyLst.GetAddExpTravelAgencyLst(),
+                        () => _spaLst = this.LoadSpaLst(),
                         () => _restaurantSettingsLst = this.LoadRestaurantSettings());
                 });
 
                 StatusLst = _statusLst;
                 PaymentMethodLst = _paymentMethodLst;
                 ExpenseTypeLst = _expenseTypeLst;
-                SpaAllLst = _spaLst;
-                SpaLst = new ObservableCollection<Option>(_spaLst.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Key));
+                SpaLst = _spaLst;
                 RestaurantSettingsLst = _restaurantSettingsLst;
                 GiftReasonLst = _giftReasonLst;
                 SupplierLst = _travelAgencyList;
@@ -1027,99 +1010,86 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
         }
 
-        private ObservableCollection<Option> LoadStatus() {
-            var _statusLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            _statusLst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "ADDITIONAL_EXPENSES_STATUS").Select(item => new Option { Title = item.wTitle, Key = item.wCode.ToString() }));
+        private ObservableCollection<Option> LoadStatusLst() {
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _lst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "ADDITIONAL_EXPENSES_STATUS").Select(item => new Option { Title = item.wTitle, Key = item.wCode, IsEnabled = item.wStatus == 'A' }));
 
-            return _statusLst;
+            return _lst;
         }
 
-        private ObservableCollection<Option> LoadPaymentMethod() {
-            var _paymentMethodLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
-            _paymentMethodLst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "PAYMENT_TYPE").Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode.ToString(), IsEnabled = (item.wCode != "PR") }));
-            return _paymentMethodLst;
+        private ObservableCollection<Option> LoadPaymentMethodLst() {
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "PAYMENT_TYPE").Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode, IsEnabled = (item.wCode != "PR" && item.wStatus == 'A') }));
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadCurrency() {
-            var _currencyLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "" } };
-            _currencyLst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "CURRENCY").Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode.ToString() }));
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _lst.AddRange(SysInfo.mCRMDBLookup?.Where(item => item.wType == "CURRENCY").Select(item => new Option { Title = item.wCode + " - " + item.wTitle, Key = item.wCode, IsEnabled = item.wStatus == 'A' }));
 
-            return _currencyLst;
+            return _lst;
         }
 
-        private ObservableCollection<GetSpaListResult> LoadSpa() {
-            var _spaLst = new ObservableCollection<GetSpaListResult>();
-
-            var _rt = new GetSpaListRt() {
+        private ObservableCollection<Option> LoadSpaLst() {
+            var _rt = new GetSpaLstRt() {
                 pStatus = string.Empty,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetSpaList(_rt);
-            _spaLst.AddRange(_rp?.wLst);
+            var _rp = __repository.GetSpaLst(_rt);
 
-            return _spaLst;
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }).OrderBy(item => item.Key));
+
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadRestaurantSettings() {
-            var _restaurantSettingsLst = new ObservableCollection<Option>();
-
             var _rt = new GetRestaurantSettingsRt() {
-                pStatus = "A",
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
             var _rp = __repository.GetRestaurantSettings(_rt);
-            _restaurantSettingsLst.AddRange(_rp?.wLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Key));
 
-            return _restaurantSettingsLst;
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(_rp?.wLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == "A" }).OrderBy(item => item.Key));
+
+            return _lst;
         }
 
-        private ObservableCollection<Option> LoadExpenseType() {
-            var _expenseTypeLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            var _expenseTypeAllLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
+        private ObservableCollection<Option> LoadExpenseTypeLst() {
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
 
             var _rt = new GetExpenseTypeRt() {
-                pName = null,
-                pCode = null,
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                pExpenseCategory = null,
-                pStatus = " ",
+                pStatus = ' ',
                 bIp = LoginInfo.wCurrentIp
             };
 
             var _rp = __repository.GetExpenseType(_rt);
             if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
                 ExpenseTypeResultLst = _rp.wLst.Where(item => item.wStatus == 'A').ToList();
-                _expenseTypeLst.AddRange(_rp.wLst.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, KeyID = item.RowID }).OrderBy(item => item.Key));
-                _expenseTypeAllLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+                _lst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode, KeyID = item.RowID, IsEnabled = item.wStatus == 'A' }).OrderBy(item => item.Key));
             }
 
-            ExpenseTypeAllLst = _expenseTypeAllLst;
-
-            return _expenseTypeLst;
+            return _lst;
         }
 
         private ObservableCollection<Option> LoadExpenseSubType(long expenseTypeRid) {
-            var _expenseSubTypeLst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
+            var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
 
             if (expenseTypeRid > 0) {
                 var _rt = new GetExpenseSubtypeRt() {
                     pExpenseTypeId = expenseTypeRid,
-                    bPageNum = 1,
-                    bPageSize = int.MaxValue,
+                    pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
 
                 var _rp = __repository.GetExpenseSubtype(_rt);
-                _expenseSubTypeLst.AddRange(_rp?.wLst?.Where(item => IsFirstLoad || item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+                _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
             }
 
-            return _expenseSubTypeLst;
+            return _lst;
         }
 
         private void LoadSubExpenseType(long expenseTypeRid) {
@@ -1132,7 +1102,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     case Share.Global.Constants.ConstantString.SPA:
                         IsShowExpenseTypeSetting = true;
                         IsExpenseTypeRestaurant = false;
-                        ExpenseTypeSettingLst.AddRange(SpaLst?.Select(item => new Option { Title = item.Title, Key = item.Key }));
+                        ExpenseTypeSettingLst.AddRange(SpaLst?.Select(item => new Option { Title = item.Title, Key = item.Key, IsEnabled = item.IsEnabled }));
                         break;
 
                     case Share.Global.Constants.ConstantString.CARTERINGINVOICE:

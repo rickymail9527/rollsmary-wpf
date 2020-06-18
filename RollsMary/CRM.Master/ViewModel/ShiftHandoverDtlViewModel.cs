@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -285,7 +286,7 @@ namespace CRM.Master.ViewModel {
 
         #region Private Function
         private void LoadDropDownData() {
-            StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
+            StatusLst = LookupLst.Get("COMMON_STATUS");
             DepartmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
 
             ObservableCollection<Option> ServiceCounterList = new ObservableCollection<Option>();

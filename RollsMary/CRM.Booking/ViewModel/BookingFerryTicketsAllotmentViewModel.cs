@@ -193,10 +193,10 @@ namespace CRM.Booking.ViewModel {
                     pTicketType = pTicketType,
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageNum = 1,
-                    pPageSize = 9999,
+                    pPageSize = int.MaxValue,
                     bIp = LoginInfo.wCurrentIp
                 };
-                var _u = await Task.Factory.StartNew(() => __repository.GetBookingFerryTicketsAllotmentLst(_rt));
+                var _u = await Task.Run(() => __repository.GetBookingFerryTicketsAllotmentLst(_rt));
                 if (_u.msg == "OK") {
                     if (_u.wLst?.Length > 0) {
 
@@ -253,11 +253,12 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadRouteData() {
+            var _rp = CRM.Share.Global.OptionLst.RouteLst.Get();
+
             DataList<Option> _routeList = new DataList<Option>();
-            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, bLangCd = LoginInfo.wUsrSysLang, pStatus = "A", bIp = LoginInfo.wCurrentIp });
             _routeList.Add(new Option { Title = string.Empty, Key = " " });
-            if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
-                foreach (var result in _u.wLst.Where(obj => obj.wVehicle.ToLower().Equals("ferry"))) {
+            if (_rp.msg.Equals("OK") && _rp.wLst?.Length > 0) {
+                foreach (var result in _rp.wLst.Where(item => item.wStatus == 'A').Where(item => item.wVehicle.ToLower().Equals("ferry"))) {
                     if (result.wIsTwoWay == 'Y')
                         _routeList.Add(new Option { Title = result.wRouteFromCode + " - " + result.wRouteFrom + "<->" + result.wRouteToCode + " - " + result.wRouteTo, Key = result.RowID.ToString() });
                     else
@@ -335,7 +336,7 @@ namespace CRM.Booking.ViewModel {
 
                     LoadCounterData();
                     LoadRouteData();
-                    TicketTypeLst = new DataList<Option>(Helper.Utils.GetLookupList(CRMConstant.FerryTicketType));
+                    TicketTypeLst = new DataList<Option>(CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.FerryTicketType));
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {

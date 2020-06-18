@@ -202,12 +202,12 @@ namespace CRM.Booking.ViewModel.UserControls {
             ObservableCollection<Option> _airLines = null;
             ObservableCollection<Option> _airClass = null;
 
-            await Task.Factory.StartNew(() => {
+            await Task.Run(() => {
                 Parallel.Invoke(
                     () => _airportLst = CRM.Share.Global.OptionLst.AirportLst.Get(false),
-                    () => _flightType = Helper.Utils.GetLookupList(CRMConstant.FlightType),
-                    () => _airLines = Helper.Utils.GetLookupList("AIRLINES"),
-                    () => _airClass = Helper.Utils.GetLookupList("AIR_CLASS"));
+                    () => _flightType = CRM.Share.Global.OptionLst.LookupLst.Get(CRMConstant.FlightType),
+                    () => _airLines = CRM.Share.Global.OptionLst.LookupLst.Get("AIRLINES"),
+                    () => _airClass = CRM.Share.Global.OptionLst.LookupLst.Get("AIR_CLASS"));
             });
 
             AirportLst = _airportLst;

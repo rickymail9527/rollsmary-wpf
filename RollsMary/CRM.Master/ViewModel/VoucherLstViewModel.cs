@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Helper;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
@@ -276,8 +277,8 @@ namespace CRM.Master.ViewModel {
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _counterLst = this.LoadCounterLst(),
                         () => _compLineGrpLst = this.LoadCompanyLineGrp(),
-                        () => _statusLst = Helper.Utils.GetLookupList("VOUCHER_STATUS"),
-                        () => _voucherTypeLst = Helper.Utils.GetLookupList("VOUCHER_TYPE"));
+                        () => _statusLst = LookupLst.Get("VOUCHER_STATUS"),
+                        () => _voucherTypeLst = LookupLst.Get("VOUCHER_TYPE"));
                 });
 
                 this.CounterLst = _counterLst;
@@ -293,9 +294,7 @@ namespace CRM.Master.ViewModel {
 
         private ObservableCollection<Option> LoadCounterLst() {
             var _rt = new GetServiceCounterLstRt() {
-                pDefaultHotelCode = "",
-                pName = "",
-                pStatus = ' ',
+                pStatus = 'A',
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp

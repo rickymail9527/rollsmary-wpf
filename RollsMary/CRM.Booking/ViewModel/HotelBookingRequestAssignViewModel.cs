@@ -2,7 +2,6 @@
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.ShareService;
 using CRM.Share.View;
 using CRM.Share.ViewModel;
 using CRM.Share.ViewModel.UserControls;
@@ -734,7 +733,7 @@ namespace CRM.Booking.ViewModel {
                         bIp = LoginInfo.wCurrentIp
                     };
 
-                    var _rp = await Task.Factory.StartNew(() => __repository.SetHotelRequest(rt, ParamIn.bActionType));
+                    var _rp = await Task.Run(() => __repository.SetHotelRequest(rt, ParamIn.bActionType));
                     if (_rp.msg == "OK") {
                         //更新訂單狀態
                         this.Status = hotelRequest.wStatus;
@@ -802,7 +801,7 @@ namespace CRM.Booking.ViewModel {
             if (this.HotelRequestId > 0) {
                 this.IsCancelVisible = false;
 
-                var result = new GetUnqualifiedResult {
+                var result = new CRM.Share.ShareService.GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
                     wBookingRid = this.HotelRequestId,
                     wBookingType = "eHotelRequest"
@@ -826,9 +825,9 @@ namespace CRM.Booking.ViewModel {
             long _hotelBookingNo = (ParamIn.bData as GetHotelBookingRequestResult).wBookingRowID;
             if ((_hotelBookingNo > 0) && (!string.IsNullOrWhiteSpace((ParamIn.bData as GetHotelBookingRequestResult).wRefNo))) {
                 IsLinkVisible = true;
-                this.LoadHotelBookingsByRequestRidCallback(await Task.Factory.StartNew(() => LoadHotelBookingsByRequestRid(HotelRequestId)));
+                this.LoadHotelBookingsByRequestRidCallback(await Task.Run(() => LoadHotelBookingsByRequestRid(HotelRequestId)));
             }
-            this.LoadAssignedRoomBookingDetailsCallback(await Task.Factory.StartNew(() => LoadAssignedRoomBookingDetails(HotelRequestId)));
+            this.LoadAssignedRoomBookingDetailsCallback(await Task.Run(() => LoadAssignedRoomBookingDetails(HotelRequestId)));
         }
         #endregion
 
@@ -838,10 +837,10 @@ namespace CRM.Booking.ViewModel {
                 List<Option> _regionLst = null;
                 List<Option> _bedTypeLst = null;
 
-                await Task.Factory.StartNew(() => {
+                await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _regionLst = Helper.Utils.GetLookupList("REGION").ToList(),
-                        () => _bedTypeLst = Helper.Utils.GetLookupList("BED_TYPE").ToList());
+                        () => _regionLst = CRM.Share.Global.OptionLst.LookupLst.Get("REGION").ToList(),
+                        () => _bedTypeLst = CRM.Share.Global.OptionLst.LookupLst.Get("BED_TYPE").ToList());
                 });
 
                 this.RegionLst = _regionLst;
@@ -857,7 +856,7 @@ namespace CRM.Booking.ViewModel {
             if (pHotelRequestRid > 0) {
                 GetHotelBookingRequestRp _reqRp = null;
 
-                await Task.Factory.StartNew(() => _reqRp = LoadHotelBookingRequest(pHotelRequestRid));
+                await Task.Run(() => _reqRp = LoadHotelBookingRequest(pHotelRequestRid));
 
                 if (!hasError)
                     hasError = this.LoadHotelBookingRequestCallback(_reqRp);
@@ -868,7 +867,7 @@ namespace CRM.Booking.ViewModel {
                     GetHotelBookingsByRequestRidRp _hotelBookingRp = null;
                     GetHotelRequestDtlRp _hoteReqRp = null;
 
-                    await Task.Factory.StartNew(() => {
+                    await Task.Run(() => {
                         Parallel.Invoke(
                             () => _taskSheetRp = LoadAssignRemark(pHotelRequestRid),
                             () => _dtlRp = LoadAssignedRoomBookingDetails(pHotelRequestRid),
@@ -1070,7 +1069,7 @@ namespace CRM.Booking.ViewModel {
                     HotelBookingLink = HotelBookingNo.Trim();
                 }
             }
-            this.LoadAssignedRoomBookingDetailsCallback(await Task.Factory.StartNew(() => LoadAssignedRoomBookingDetails(HotelRequestId)));
+            this.LoadAssignedRoomBookingDetailsCallback(await Task.Run(() => LoadAssignedRoomBookingDetails(HotelRequestId)));
         }
 
         private void OpenRoomBookingPage(object pRecord) {
@@ -1107,12 +1106,12 @@ namespace CRM.Booking.ViewModel {
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                var _rp = await Task.Factory.StartNew(() => __repository.SetHotelRequestDtl(_rt, ActionType.UPDATE));
+                var _rp = await Task.Run(() => __repository.SetHotelRequestDtl(_rt, ActionType.UPDATE));
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
-                    this.LoadAssignedRoomBookingDetailsCallback(await Task.Factory.StartNew(() => LoadAssignedRoomBookingDetails(HotelRequestId)));
+                    this.LoadAssignedRoomBookingDetailsCallback(await Task.Run(() => LoadAssignedRoomBookingDetails(HotelRequestId)));
                 }
-                this.LoadHotelBookingsByRequestRidCallback(await Task.Factory.StartNew(() => LoadHotelBookingsByRequestRid(HotelRequestId)));
+                this.LoadHotelBookingsByRequestRidCallback(await Task.Run(() => LoadHotelBookingsByRequestRid(HotelRequestId)));
                 GetHotelBookingsByRequestRidResult _getHotelBookingsByRequestRidResult = new GetHotelBookingsByRequestRidResult();
                 if (GetHotelBookingsByRequestRidResult != null && GetHotelBookingsByRequestRidResult.Count > 0) {
                     _getHotelBookingsByRequestRidResult = GetHotelBookingsByRequestRidResult.FirstOrDefault(g => g.wCounterRid == LoginInfo.wServiceCounterRid);
@@ -1145,7 +1144,7 @@ namespace CRM.Booking.ViewModel {
 
                     ModelBase _param = new ModelBase() { bRowID = HotelRequestId, bData = result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.HOTELBOOKINGDTL };
                     CreatePopup(typeof(HotelBookingDtlView), "", _param, true, ActionType.INSERT, true, false);
-                    this.LoadAssignedRoomBookingDetailsCallback(await Task.Factory.StartNew(() => LoadAssignedRoomBookingDetails(HotelRequestId)));
+                    this.LoadAssignedRoomBookingDetailsCallback(await Task.Run(() => LoadAssignedRoomBookingDetails(HotelRequestId)));
                 }
             } else {
                 ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
@@ -1412,7 +1411,7 @@ namespace CRM.Booking.ViewModel {
                     pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
-                var _rp = await Task.Factory.StartNew(() => __repository.GetLockServiceCounterForHotelRequest(_rt));
+                var _rp = await Task.Run(() => __repository.GetLockServiceCounterForHotelRequest(_rt));
                 if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                     return (_rp.wLst[0].wLockCounterRid != 0 && _rp.wLst[0].wLockCounterRid != LoginInfo.wServiceCounterRid);
                 }
@@ -1510,8 +1509,8 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Warning, Lang.wHotelRequestLockedWarningForReject + "(" + hotelRequestDtl.wRequestNo + ")");
             } else {
                 if (pRecord?.RowID > 0) {
-                    var lst = new List<GetTaskSheetResult>() {
-                        new GetTaskSheetResult {
+                    var lst = new List<CRM.Share.ShareService.GetTaskSheetResult>() {
+                        new CRM.Share.ShareService.GetTaskSheetResult {
                             wRelatedRid = pRecord.RowID,
                             wRelatedType = "eHotelRequestDtl",
                             wRelateAgentCodeIn = (ParamIn.bData as GetHotelBookingRequestResult)?.wAgentCodeIn ?? "0"
@@ -1580,16 +1579,16 @@ namespace CRM.Booking.ViewModel {
 
                     //拒絕派房后不能再進行拒絕派房操作
                     pRecord.IsEnabledReject = false;
-                    this.LoadAssignedRoomBookingDetailsCallback(await Task.Factory.StartNew(() => LoadAssignedRoomBookingDetails(HotelRequestId)));
-                    this.LoadAssignRemarkCallback(await Task.Factory.StartNew(() => this.LoadAssignRemark((ParamIn.bData as GetHotelBookingRequestResult)?.RowID)));
+                    this.LoadAssignedRoomBookingDetailsCallback(await Task.Run(() => LoadAssignedRoomBookingDetails(HotelRequestId)));
+                    this.LoadAssignRemarkCallback(await Task.Run(() => this.LoadAssignRemark((ParamIn.bData as GetHotelBookingRequestResult)?.RowID)));
                 }
             }
         }
 
         private async void AssignedRoomRemark(GetHotelRequestDtlResult pRecord) {
             if (pRecord?.RowID > 0) {
-                var lst = new List<GetTaskSheetResult>() {
-                    new GetTaskSheetResult {
+                var lst = new List<CRM.Share.ShareService.GetTaskSheetResult>() {
+                    new CRM.Share.ShareService.GetTaskSheetResult {
                         wRelatedRid = pRecord.RowID,
                         wRelatedType = "eHotelRequestDtl",
                         wRelateAgentCodeIn = (ParamIn.bData as GetHotelBookingRequestResult)?.wAgentCodeIn ?? "0"
@@ -1605,14 +1604,14 @@ namespace CRM.Booking.ViewModel {
                 };
 
                 CreatePopup(typeof(TaskSheetDtlView), "", _param, true, ActionType.INSERT);
-                this.LoadAssignRemarkCallback(await Task.Factory.StartNew(() => this.LoadAssignRemark((ParamIn.bData as GetHotelBookingRequestResult)?.RowID)));
+                this.LoadAssignRemarkCallback(await Task.Run(() => this.LoadAssignRemark((ParamIn.bData as GetHotelBookingRequestResult)?.RowID)));
             }
         }
 
         public async void EditAssignRoomRemark(GetAssignedRoomTaskSheetLstResult result) {
             ModelBase _param = new ModelBase() { bData = null, bActionType = ActionType.UPDATE, bPageActionType = "eHotelRequestDtl", bFunctionCd = FunctionCd, bRowID = result.RowID };
             CreatePopup(typeof(TaskSheetDtlView), ViewModelCode.CRM_TASKSHEETDTL, _param, true, ActionType.UPDATE);
-            this.LoadAssignRemarkCallback(await Task.Factory.StartNew(() => this.LoadAssignRemark((ParamIn.bData as GetHotelBookingRequestResult)?.RowID)));
+            this.LoadAssignRemarkCallback(await Task.Run(() => this.LoadAssignRemark((ParamIn.bData as GetHotelBookingRequestResult)?.RowID)));
         }
         #endregion
     }

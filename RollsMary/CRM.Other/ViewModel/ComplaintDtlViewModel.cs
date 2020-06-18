@@ -1,7 +1,7 @@
 ﻿using CRM.Other.OtherService;
 using CRM.Other.Service;
 using CRM.Other.View;
-using CRM.Share.ShareService;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
@@ -99,8 +99,8 @@ namespace CRM.Other.ViewModel {
 
 
         //UC TaskSheetLst
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private CRM.Share.ShareService.GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public CRM.Share.ShareService.GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstViewModel.TaskSheetLstRt); }
         }
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
@@ -680,8 +680,8 @@ namespace CRM.Other.ViewModel {
 
 
             //LoadComplaintUserData();
-            ChannelLst = CRM.Share.Helper.Utils.GetLookupList("COMPLAINT_FROM");
-            TypeLst = CRM.Share.Helper.Utils.GetLookupList("COMPLAINT_CATEGORY");
+            ChannelLst = LookupLst.Get("COMPLAINT_FROM");
+            TypeLst = LookupLst.Get("COMPLAINT_CATEGORY");
             //ReceivedDeptCdLst = ComplainDeptCdLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
             DepartmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDeptWithCode);
             LoadStatus();

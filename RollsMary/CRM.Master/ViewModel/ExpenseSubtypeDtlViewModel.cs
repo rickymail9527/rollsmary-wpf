@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -294,8 +295,8 @@ namespace CRM.Master.ViewModel {
                     Parallel.Invoke(
                         () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
                         () => _expenseTypeLst = this.LoadExpenseTypeLst(),
-                        () => _giftTypeLst = Helper.Utils.GetLookupList("GIFT_TYPE"),
-                        () => _expenseCategoryLst = Helper.Utils.GetLookupList("EXPENSE_CATEGORY"),
+                        () => _giftTypeLst = LookupLst.Get("GIFT_TYPE"),
+                        () => _expenseCategoryLst = LookupLst.Get("EXPENSE_CATEGORY"),
                         () => _statusLst = new ObservableCollection<Option>(CRMStatusOptionLst.Options.Select(item => new Option { Title = item.Title, Key = item.Key })));
                 });
 
@@ -328,7 +329,7 @@ namespace CRM.Master.ViewModel {
         }
 
         private void LoadGiftSubType(string pGiftType) {
-            GiftSubtypeLst = Helper.Utils.GetLookupList("GIFT_SUB_TYPE", true, pGiftType);
+            GiftSubtypeLst = LookupLst.Get("GIFT_SUB_TYPE", true, pGiftType);
         }
 
         private bool CompareExpenseSubTypeDtl() {

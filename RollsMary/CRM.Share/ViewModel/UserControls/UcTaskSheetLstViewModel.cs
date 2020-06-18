@@ -51,11 +51,11 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
-        private GetTaskSheetLst_Base_ShareRt __taskSheetLstRt;
-        public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
+        private GetTaskSheetLst_BaseRt __taskSheetLstRt;
+        public GetTaskSheetLst_BaseRt TaskSheetLstRt {
             get {
                 if (__taskSheetLstRt == null) {
-                    __taskSheetLstRt = new GetTaskSheetLst_Base_ShareRt() { bIp = LoginInfo.wCurrentIp };
+                    __taskSheetLstRt = new GetTaskSheetLst_BaseRt() { bIp = LoginInfo.wCurrentIp };
                     __taskSheetLstRt.PropertyChanged += __taskSheetLstRt_PropertyChanged;
                 }
                 return __taskSheetLstRt;

@@ -33,26 +33,24 @@
             <Setter Property="Width" Value="160" />
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
-        <Style
-            x:Key="LabelStyleOverride"
-            BasedOn="{StaticResource LabelStyle}"
-            TargetType="TextBlock">
+        <Style x:Key="LabelStyleOverride" BasedOn="{StaticResource LabelStyle}" TargetType="TextBlock">
             <Setter Property="TextAlignment" Value="Left" />
         </Style>
-        <Style
-            x:Key="TextBoxDerivedStyle"
-            BasedOn="{StaticResource TextBoxStyle}"
-            TargetType="TextBox">
+        <Style x:Key="TextBoxDerivedStyle" BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
             <Setter Property="Width" Value="220" />
+        </Style>
+        <Style TargetType="{x:Type ComboBoxItem}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEnabled}" Value="True">
+                    <Setter Property="IsEnabled" Value="False" />
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
     </local:BaseCore.Resources>
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <TextBlock
-                DockPanel.Dock="Top"
-                Margin="10,0,0,0"
-                Style="{StaticResource TextStyle_ModuleHeader}"
-                Text="{x:Static lang:Lang.typeTRAVELAGENCYINVOICEDTL_Core}" />
+            <TextBlock DockPanel.Dock="Top" Margin="10,0,0,0" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeTRAVELAGENCYINVOICEDTL_Core}" />
             <StackPanel Orientation="Vertical">
                 <DockPanel Margin="10">
                     <TextBlock DockPanel.Dock="Right" Style="{StaticResource TextStyle_Data}">
@@ -63,10 +61,7 @@
                     <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding TravelAgencyInvoiceResult.wInvoiceNo}" />
                 </DockPanel>
                 <StackPanel Margin="0,10,0,0">
-                    <uc:UcAgentView
-                        Margin="17,0,0,0"
-                        IsEnabled="False"
-                        DataContext="{Binding UcAgentVM}" />
+                    <uc:UcAgentView Margin="17,0,0,0" IsEnabled="False" DataContext="{Binding UcAgentVM}" />
                     <StackPanel Orientation="Horizontal">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
@@ -79,10 +74,7 @@
                                     SelectedValue="{Binding TravelAgencyRid, Mode=TwoWay}"
                                     SelectedValuePath="Key" />
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wBookingRefNo}" />
-                                <TextBlock
-                                    Style="{StaticResource LabelStyleOverride}"
-                                    Visibility="{Binding IsHotelLinkVisible, Converter={StaticResource InverseVisiblityConverter}}"
-                                    Text="{Binding TravelAgencyInvoiceResult.wRefNo, Mode=TwoWay}" />
+                                <TextBlock Style="{StaticResource LabelStyleOverride}" Visibility="{Binding IsHotelLinkVisible, Converter={StaticResource InverseVisiblityConverter}}" Text="{Binding TravelAgencyInvoiceResult.wRefNo, Mode=TwoWay}" />
                                 <TextBlock
                                     Width="220"
                                     Margin="-5,0,0,0"
@@ -97,11 +89,7 @@
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wClientName}" />
-                                <TextBox
-                                    VerticalAlignment="Top"
-                                    IsEnabled="{Binding IsActive}"
-                                    Style="{StaticResource TextBoxDerivedStyle}"
-                                    Text="{Binding TravelAgencyInvoiceResult.wPersonName, Mode=TwoWay}" />
+                                <TextBox VerticalAlignment="Top" IsEnabled="{Binding IsActive}" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding TravelAgencyInvoiceResult.wPersonName, Mode=TwoWay}" />
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wBedType}" />
                                 <ComboBox
                                     Width="220"
@@ -121,13 +109,9 @@
                                     Text="{Binding HotelText, Mode=TwoWay}"
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     Provider="{Binding HotelLst, Mode=OneWay, Converter={OptionSuggestionProvider}}"
-                                    SelectedItem="{Binding SelectedHotel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
+                                    SelectedItem="{Binding SelectedHotel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCheckOutDate}" />
-                                <TextBox
-                                    Width="220"
-                                    IsEnabled="{Binding IsActive}"
-                                    Style="{StaticResource TextBoxStyle}"
-                                    Text="{Binding EndDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                <TextBox Width="220" IsEnabled="{Binding IsActive}" Style="{StaticResource TextBoxStyle}" Text="{Binding EndDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                                     <i:Interaction.Behaviors>
                                         <basebehav:ClickSelectAllBehavior />
                                     </i:Interaction.Behaviors>
@@ -135,27 +119,17 @@
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCheckInDate}" />
-                                <TextBox
-                                    Width="220"
-                                    IsEnabled="{Binding IsActive}"
-                                    Style="{StaticResource TextBoxStyle}"
-                                    Text="{Binding StartDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                <TextBox Width="220" IsEnabled="{Binding IsActive}" Style="{StaticResource TextBoxStyle}" Text="{Binding StartDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                                     <i:Interaction.Behaviors>
                                         <basebehav:ClickSelectAllBehavior />
                                     </i:Interaction.Behaviors>
                                 </TextBox>
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDayOfStay}" />
-                                <TextBox
-                                    IsEnabled="False"
-                                    Style="{StaticResource TextBoxDerivedStyle}"
-                                    Text="{Binding TravelAgencyInvoiceResult.wDayOfStay, Mode=TwoWay}" />
+                                <TextBox IsEnabled="False" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding TravelAgencyInvoiceResult.wDayOfStay, Mode=TwoWay}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNoOfRooms}" />
-                                <TextBox
-                                    IsEnabled="{Binding IsActive}"
-                                    Style="{StaticResource TextBoxDerivedStyle}"
-                                    Text="{Binding NumberOfRoom, Mode=TwoWay}" />
+                                <TextBox IsEnabled="{Binding IsActive}" Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding NumberOfRoom, Mode=TwoWay}" />
                             </StackPanel>
                             <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemarks}" />
@@ -176,14 +150,8 @@
                                 FontWeight="Bold"
                                 Style="{StaticResource TextStyle_Data}"
                                 Text="{x:Static lang:Lang.wCreateDate}" />
-                            <Rectangle
-                                Fill="Black"
-                                Height="2"
-                                DockPanel.Dock="Top" />
-                            <ucShare:UcUpdatedbyView
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Top"
-                                DataContext="{Binding UcUpdatedbyVM}" />
+                            <Rectangle Fill="Black" Height="2" DockPanel.Dock="Top" />
+                            <ucShare:UcUpdatedbyView HorizontalAlignment="Center" VerticalAlignment="Top" DataContext="{Binding UcUpdatedbyVM}" />
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
