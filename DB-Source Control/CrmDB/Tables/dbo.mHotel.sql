@@ -17,10 +17,10 @@ CREATE TABLE [dbo].[mHotel]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wEname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotel__wEname__5D01B3B4] DEFAULT (''),
-[wJname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotel__wJname__5DF5D7ED] DEFAULT (''),
-[wThname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotel__wThname__5EE9FC26] DEFAULT (''),
-[wKname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotel__wKname__5FDE205F] DEFAULT (''),
+[wEname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT (''),
+[wJname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT (''),
+[wThname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT (''),
+[wKname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT (''),
 [wGetKeyMethod] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotel__wGetKeyM__5478F159] DEFAULT ('1'),
 [wHasWIFI] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotel__wHasWIFI__04B21460] DEFAULT ('Y'),
 [wIsSunTrip] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotel__wIsSunTr__6A683278] DEFAULT ('N'),
@@ -35,11 +35,11 @@ CREATE TABLE [dbo].[mHotel]
 [wNeedUploadID] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotel__wNeedUpl__0C533628] DEFAULT ('N'),
 [wUploadIDType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotel__wUploadP__0D475A61] DEFAULT (''),
 [wRoomQtyOfPerID] [int] NOT NULL CONSTRAINT [DF__mHotel__wRoomQty__1B2B6564] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mHotel] ADD CONSTRAINT [PK_mHotel] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mHotel] ADD CONSTRAINT [PK_mHotel] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_mHotel_02] ON [dbo].[mHotel] ([wCode]) INCLUDE ([wName]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_mHotel_02] ON [dbo].[mHotel] ([wCode]) INCLUDE ([wName])
 GO
-CREATE NONCLUSTERED INDEX [PI_mHotel_01] ON [dbo].[mHotel] ([wRegion], [wIsBase], [wStatus]) INCLUDE ([RowID], [wCode], [wCrtBy], [wCurrCode], [wDistrictCd], [wEname], [wJname], [wKname], [wName], [wSeqNo], [wThname], [wUpdBy], [wUpdDt]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_mHotel_01] ON [dbo].[mHotel] ([wRegion], [wIsBase], [wStatus]) INCLUDE ([RowID], [wCode], [wCrtBy], [wCurrCode], [wDistrictCd], [wEname], [wJname], [wKname], [wName], [wSeqNo], [wThname], [wUpdBy], [wUpdDt])
 GO

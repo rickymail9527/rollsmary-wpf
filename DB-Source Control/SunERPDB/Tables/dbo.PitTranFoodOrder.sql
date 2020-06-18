@@ -7,13 +7,13 @@ CREATE TABLE [dbo].[PitTranFoodOrder]
 [CustType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CustReferRID] [bigint] NOT NULL,
 [CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[LocationRID] [bigint] NOT NULL,
 [CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_PitTranFoodOrder_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranFoodOrder_RecStatus] DEFAULT ('P'),
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranFoodOrder_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
-[AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranFoodOrder_AgentCodeIn] DEFAULT ('')
-) ON [OLTP_DFG]
+[AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranFoodOrder_AgentCodeIn] DEFAULT (''),
+[LocationName] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranFoodOrder_LocationName] DEFAULT ('')
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -89,7 +89,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranFoodOrder] ADD CONSTRAINT [PK_PitTranFoodOrder] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
-GO
-CREATE NONCLUSTERED INDEX [PitTranFoodOrder_idx01] ON [dbo].[PitTranFoodOrder] ([OrderTranNo], [CustType], [CustReferRID], [CustName], [LocationRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+ALTER TABLE [dbo].[PitTranFoodOrder] ADD CONSTRAINT [PK_PitTranFoodOrder] PRIMARY KEY CLUSTERED  ([RowID])
 GO

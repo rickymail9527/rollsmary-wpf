@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 
-Create PROCEDURE [spa].[SetProcessPokerUpdatePreferLang]
+CREATE PROCEDURE [spa].[SetProcessPokerUpdatePreferLang]
     (
 		@pAgentCodeIn VARCHAR(14),
 		@pPreferLang VARCHAR(10),
@@ -27,6 +27,7 @@ AS
 		DECLARE @vDataSet_SetPokerAgent  TABLE
 		(
 			RowNum      BIGINT,
+			RowID       BIGINT,
 			[AgentCodeIn] [varchar] (14),
 			[PokerNickName] [nvarchar] (50),
 			[IsActivatePoker] [char] (1),
@@ -55,7 +56,8 @@ AS
 	END;
 	
 	       INSERT INTO   @vDataSet_SetPokerAgent
-	            (	               
+	            (	
+					RowID,
 	                AgentCodeIn,
 	                PokerNickName,
 	                IsActivatePoker,
@@ -73,7 +75,8 @@ AS
 	                UpdDT,
 	                RecordState
 	            )	          
-	          SELECT AgentCodeIn,
+	          SELECT RowID, 
+			         AgentCodeIn,
                      PokerNickName,
                      IsActivatePoker,
                      IsInsurePoker,
@@ -90,9 +93,10 @@ AS
                      @sNow,
 					 'U' AS RecordState
 			  FROM dbo.PokerAgent pa 
-			  WHERE pa.AgentCodeIn=@pAgentCodeIn
+			  WHERE @pAgentCodeIn= CASE WHEN ISNULL(pa.AgentCodeIn,'')='' THEN CAST(pa.RowID AS VARCHAR(14)) ELSE pa.AgentCodeIn END AND ISNULL(@pAgentCodeIn,'')!=''
 
-			SET @sSetPokerAgent=(  SELECT dsspa.AgentCodeIn,
+			SET @sSetPokerAgent=(  SELECT dsspa.RowID,
+										  dsspa.AgentCodeIn,
                                           dsspa.PokerNickName,
                                           dsspa.IsActivatePoker,
                                           dsspa.IsInsurePoker,
@@ -111,8 +115,7 @@ AS
 									FROM @vDataSet_SetPokerAgent AS dsspa
 									FOR XML RAW('Record'), ROOT('DataSet')
 									)
-												  
-	SELECT  @sSetPokerAgent
+									
 	 EXEC spa.SetPokerAgent @pXML = @sSetPokerAgent,                 -- xml
 	                        @pMainCompNo = @pMainCompNo,             -- int
 	                        @pTestMode = 0,               -- int

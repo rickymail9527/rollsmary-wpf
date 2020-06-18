@@ -738,7 +738,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 if (value != null && __DocExt.Contains((value.wDocExt ?? ""))) {
                     var _image = new BitmapImage();
                     try {
-                        using (var _ms = new MemoryStream(value.wFileData.Bytes)) {
+                        using (var _ms = new MemoryStream(value.wFileData.ToArray())) {
                             _image.BeginInit();
                             _image.CacheOption = BitmapCacheOption.OnLoad; // here
                             _image.StreamSource = _ms;
@@ -2227,7 +2227,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         private void DownLoadAgentDoc(object bData) {
             var obj = bData as GetDocumentByRefRidResult;
-            if (obj != null && obj.wFileData != null && obj.wFileData.Bytes.Length > 0) {
+            if (obj != null && obj.wFileData != null && obj.wFileData.ToArray().Length > 0) {
                 var dialog = new SaveFileDialog {
                     FileName = obj.wDocName,
                     DefaultExt = "." + obj.wDocExt,
@@ -2240,14 +2240,14 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         var _imgExtLst = new List<string> { "jpg", "jpeg", "gif", "png" };
 
                         if (_imgExtLst.Contains(obj.wDocExt.ToLower())) {
-                            BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.Bytes);
+                            BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.ToArray());
 
                             _ms = new MemoryStream();
                             JpegBitmapEncoder encoder = new JpegBitmapEncoder();
                             encoder.Frames.Add(BitmapFrame.Create(Utils.AddWatermark(bitmap, LoginInfo.wUserId, null)));
                             encoder.Save(_ms);
                         } else {
-                            _ms = new MemoryStream(obj.wFileData.Bytes);
+                            _ms = new MemoryStream(obj.wFileData.ToArray());
 
                         }
 

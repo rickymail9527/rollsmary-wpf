@@ -17,7 +17,8 @@ CREATE TABLE [dbo].[mBPlaySet]
 [wChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wCurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wConsumeRate] [numeric] (18, 4) NULL,
-[wIsDiffRate] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mBPlaySet_wIsDiffRate] DEFAULT ('N')
+[wIsDiffRate] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mBPlaySet_wIsDiffRate] DEFAULT ('N'),
+[wYearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 ) ON [OLTP_DFG]
 GO
 ALTER TABLE [dbo].[mBPlaySet] ADD CONSTRAINT [PK_mBPlaySet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]

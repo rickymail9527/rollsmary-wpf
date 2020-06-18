@@ -16,27 +16,31 @@ BEGIN
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
 
-	;WITH cteAllCapitalTranFreezeDtl AS (
-		SELECT RowID, wIOURefNo, wIOURid, wIOUType, wCurrCode, wFreezeAmt, wSettleAmt, wIOUAgentCodeIn, wAgentCodeIn, wEndDate 
-		FROM dbo.eCapitalTranFreezeDtl AS ectfd WITH (nolock)
-		UNION ALL
-		SELECT RowID, wIOURefNo, wIOURid, wIOUType, wCurrCode, wFreezeAmt, wSettleAmt, wIOUAgentCodeIn, wAgentCodeIn, wEndDate 
-		FROM arch.vwCapitalTranFreezeDtl AS vctfd WITH (nolock) 
+	;WITH cteAllCapitalTran AS (
+		SELECT ectfd.RowID, ectfd.wRefNo, ectfd.wIOURefNo, ectfd.wIOURid, ectfd.wIOUType, ectfd.wCurrCode, ectfd.wAmount, ectfd.wTotSetAmt, ectfd.wAgentCodeIn, ectfd.wStatus, mai.wAgentCodeIn AS wIOUAgentCodeIn
+		FROM dbo.eCapitalTran AS ectfd WITH (nolock)
+		INNER JOIN dbo.mAgentIOU mai  WITH (nolock)
+		ON ectfd.wIOURefNo = mai.wRefNo
+		WHERE ectfd.wStatus = 'O' AND ectfd.wTranType = 'CS' AND ectfd.wType = 'F'
+		--UNION ALL
+		--SELECT RowID, wIOURefNo, wIOURid, wIOUType, wCurrCode, wFreezeAmt, wSettleAmt, wIOUAgentCodeIn, wAgentCodeIn, wEndDate 
+		--FROM arch.vwCapitalTranFreezeDtl AS vctfd WITH (nolock) 
 	)
 	SELECT 
 		ag.wAgentCodeIn
 		,ag.wAgentCode_Display
 		,ag.wCName
-		,ctd.wIOURefNo AS wRefNo
+		,ctd.wIOURefNo
+		,ctd.wRefNo
 		,ctd.wIOURid
 		,ctd.wIOUType
 		,ctd.wCurrCode
-		,ctd.wFreezeAmt - wSettleAmt AS wAmount
-	FROM cteAllCapitalTranFreezeDtl ctd
+		,ctd.wAmount - wTotSetAmt AS wAmount
+	FROM cteAllCapitalTran ctd
 	INNER JOIN dbo.mAgent ag
 		ON ctd.wIOUAgentCodeIn = ag.wAgentCodeIn
 	WHERE ctd.wAgentCodeIn = @pAgentCodeIn
-		AND ISNULL(wEndDate, '') = ''
 		AND ctd.wCurrCode = @pCurrCode
 END
+
 GO

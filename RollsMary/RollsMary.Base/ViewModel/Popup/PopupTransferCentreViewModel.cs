@@ -54,6 +54,9 @@ namespace RollsMary.Base.ViewModel.Popup {
         private string __IsFlowTransferCentre = "N";
         public string IsFlowTransferCentre { get { return __IsFlowTransferCentre; } set { Set(() => IsFlowTransferCentre, ref __IsFlowTransferCentre, value); } }
 
+        private string __WarningMsg = "";
+        public string WarningMsg { get { return __WarningMsg; } set { Set(() => WarningMsg, ref __WarningMsg, value); } }
+
         private bool _IsShowInternalTran;
         public bool IsShowInternalTran {
             get { return _IsShowInternalTran; }
@@ -723,6 +726,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             //}
 
             Set_FunctionEvent("CRM_SKIP_IVR", ((TransferCentreModel)ParamIn).pTM.wCRMSkipIVR, typeof(string));
+            Set_FunctionEvent("CRM_SKIP_AUTH", ((TransferCentreModel)ParamIn).pTM.wCRMSkipAuth, typeof(string));
             Set_FunctionEvent("Request_Skip_IVR", ((TransferCentreModel)ParamIn).pTM.wRequestSkipIVR, typeof(string));
 
             Set_FunctionEvent("wFuncCd", ((TransferCentreModel)ParamIn).pTM.wFuncCd, typeof(string));
@@ -771,6 +775,15 @@ namespace RollsMary.Base.ViewModel.Popup {
                     //Special handle Telebet Exchange not Try run in TransferCentre
                     IsFlowTransferCentre = "Y";
                 }
+
+                foreach (var item in ((TransferCentreModel)ParamIn).pTM.TransferDtl) {
+                    if (item.CapitalDtl != null) {
+                        if (item.CapitalDtl.wIsInterest == 'Y') {
+                            WarningMsg = Lang.txtPJ_HOLDWarning;
+                        }
+                    }
+                }
+
                 TransferResult = new ObservableCollection<SetTransferCentreResult>(((TransferCentreModel)ParamIn).TransferCentreResult.Where(q => q.wIsInternalTran == 'N').ToList());
                 VisShowInternalTran = ((TransferCentreModel)ParamIn).TransferCentreResult.Where(q => q.wIsInternalTran == 'Y' && q.wTransferTranType != "CHECK").Any() ? Visibility.Visible : Visibility.Collapsed;
                 if (PageActionType == ActionType.PRINT) {

@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[SMSQueProcs]
 [Response] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [Priority] [int] NOT NULL CONSTRAINT [DF__SMSQueProcs__Priority] DEFAULT ((5)),
 [ActionDT] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[SMSQueProcs] ADD CONSTRAINT [PK__SMSQueProcs] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[SMSQueProcs] ADD CONSTRAINT [PK__SMSQueProcs] PRIMARY KEY CLUSTERED  ([RowID])
 GO

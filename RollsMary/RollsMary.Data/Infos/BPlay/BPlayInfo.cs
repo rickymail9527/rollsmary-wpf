@@ -16,7 +16,7 @@ namespace RollsMary.Data.Infos.BPlay {
             List<GetBPlaySetResult> _rtnList = null;
             try {
                 using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
-                    _rtnList = _dc.GetBPlaySet(pRt.pCompNo).ToList();
+                    _rtnList = _dc.GetBPlaySet(pRt.pCompNo, pRt.pYearMth).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -128,18 +128,6 @@ namespace RollsMary.Data.Infos.BPlay {
             List<GetBPlayCommResult> _rtnList = null;
             try {
                 using (BPlayDataContext _dc = new BPlayDataContext()) {
-                    var aa = _dc.GetBPlayComm(pRt.pCompNo,
-                        pRt.bCageCodeIn,
-                        pRt.pCapitalType,
-                        pRt.pCustType,
-                        pRt.pAgentRatio,
-                        pRt.pCurDateTime,
-                        pRt.pChipCode,
-                        pRt.pCurrCode,
-                        pRt.pPlayType,
-                        pRt.pAgentCodeIn,
-                        pRt.pIsSecretPlay
-                        );
                     _rtnList = _dc.GetBPlayComm(pRt.pCompNo,
                         pRt.bCageCodeIn,
                         pRt.pCapitalType,
@@ -150,7 +138,8 @@ namespace RollsMary.Data.Infos.BPlay {
                         pRt.pCurrCode,
                         pRt.pPlayType,
                         pRt.pAgentCodeIn,
-                        pRt.pIsSecretPlay
+                        pRt.pIsSecretPlay,
+                        pRt.pPeriodCodeIn
                         ).ToList();
                 }
                 pMsg = "OK";

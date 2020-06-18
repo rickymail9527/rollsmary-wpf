@@ -13,7 +13,8 @@ CREATE PROCEDURE [spq].[GetRptMDV4CheckInInfo] (
 )
 AS
 
---DECLARE @pAgentCodeIn VARCHAR(14) = '2900025688'
+--DECLARE @pAgentCodeIn VARCHAR(14) = '2100040755'
+
 BEGIN
     SET NOCOUNT ON;
 
@@ -216,6 +217,7 @@ BEGIN
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 		--LEFT JOIN  ctePitTranCapitalAmt ptc ON ptc.PitTranRID = pt.RowID
 		--LEFT JOIN ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
+		WHERE pt.RecStatus <> 'D'
 	),    cteData AS
         (
     SELECT pt.RowID,
@@ -252,12 +254,12 @@ BEGIN
 	ON ptsy.RowID=pt.RowID
 	left JOIN PitTranSMS pts	ON pts.PitTranRID = pt.RowID  AND pts.RecStatus='A'
 	left JOIN PitTranSeat ptst	ON ptst.PitTranRID = pt.RowID AND   ptst.RecStatus = 'A'
-	LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
+	LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ( ptc.PitTranRID=pt.RowID AND ptc.IsCust='Y' ) 
 	left JOIN dbo.Customer c ON c.RowID=ptc.ReferRID AND ptc.CustType = 'CUST'
-    WHERE 1 = 0 
-	),
-		cteCapitalRemark AS (
-			SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML))		
+    WHERE 1 = 0 AND pt.RecStatus <> 'D'
+	--),
+	--	cteCapitalRemark AS (
+	--		SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML))		
 		)
 	  SELECT RowID	,
 			wRollTranNo	,
@@ -289,7 +291,10 @@ BEGIN
 			wEndTime			 
 	  INTO #sTmpCustWinLossTran
 	  FROM cteData cd
-	  LEFT JOIN cteCapitalRemark cteRemark ON cd.RowID=cteRemark.PitTranRID
+	  CROSS APPLY dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT cd.RowID FOR XML PATH('XML')) AS XML)) AS cteRemark
+	  --LEFT JOIN cteCapitalRemark cteRemark ON cd.RowID=cteRemark.PitTranRID;
+
+	  
 	
 
     SELECT TOP 1
@@ -302,6 +307,7 @@ BEGIN
     LEFT JOIN RollsMary.dbo.mCompany AS mc
         ON mc.wCompNo = pt.CompNo
     WHERE pt.AgentCodeIn = @pAgentCodeIn
+	AND pt.RecStatus <>'D'
     ORDER BY ISNULL(pt.CheckInDT, pt.CheckOutDT) DESC;
 
     BEGIN
@@ -328,7 +334,9 @@ BEGIN
                   )  */
               )
               AND et.wType IN ( 'BOOKING', 'WALKIN' )
-              AND etd.wStatus <> 'T';
+              AND etd.wStatus <> 'T'
+			  AND pt.RecStatus <> 'D'
+			  ;
 
 			  
         -- No Booking Trip
@@ -365,6 +373,7 @@ BEGIN
 		--LEFT JOIN  ctePitTranCapitalAmt ptc ON ptc.PitTranRID = pt.RowID
 		--LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
 		WHERE pt.AgentCodeIn = @pAgentCodeIn
+		AND pt.RecStatus <>'D'
 	),    cteData AS
         (
             SELECT pt.RowID,
@@ -400,13 +409,14 @@ BEGIN
 			ON ptsy.RowID=pt.RowID 
 		    left JOIN PitTranSMS pts	ON pts.PitTranRID = pt.RowID AND pts.RecStatus='A'
 			left JOIN PitTranSeat ptst	ON ptst.PitTranRID = pt.RowID AND ptst.RecStatus = 'A'
-			LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
+			LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ( ptc.PitTranRID=pt.RowID AND ptc.IsCust='Y' ) 
 			left JOIN dbo.Customer c ON c.RowID=ptc.ReferRID AND ptc.CustType = 'CUST'
             WHERE ISNULL(@sTripRid, 0) = 0
                   AND pt.RowID = @sLastWinLossTranRid  
-        ),
-		cteCapitalRemark AS (
-			SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML))		
+				  AND pt.RecStatus <> 'D'
+  --      ),
+		--cteCapitalRemark AS (
+		--	SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML))		
 		)
         INSERT INTO #sTmpCustWinLossTran
         SELECT  RowID	,
@@ -438,7 +448,8 @@ BEGIN
 				wDate	,
 				wEndTime			
         FROM cteData AS d
-		LEFT JOIN cteCapitalRemark cteRemark ON cteRemark.PitTranRID=d.RowID
+		CROSS APPLY dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT d.RowID FOR XML PATH('XML')) AS XML)) AS cteRemark
+		--LEFT JOIN cteCapitalRemark cteRemark ON cteRemark.PitTranRID=d.RowID
         WHERE ISNULL(@sTripRid, 0) = 0;
 
 
@@ -493,6 +504,7 @@ BEGIN
 		--LEFT JOIN  ctePitTranCapitalAmt ptc ON ptc.PitTranRID = pt.RowID
 		--LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
 		WHERE pt.AgentCodeIn = @pAgentCodeIn
+		AND pt.RecStatus <>'D' 
 	), cteData AS (
             SELECT pt.RowID,
 				   pt.RollTranNo AS wRollTranNo,
@@ -527,13 +539,15 @@ BEGIN
 			left JOIN ctePitTranSummary ptsy 	ON ptsy.RowID=pt.RowID 
 		    left JOIN PitTranSMS pts	ON pts.PitTranRID = pt.RowID
 			left JOIN PitTranSeat ptst	ON ptst.PitTranRID = pt.RowID
-			LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
+			LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ( ptc.PitTranRID=pt.RowID AND ptc.IsCust='Y' ) 
 			left JOIN dbo.Customer c ON c.RowID=ptc.ReferRID AND ptc.CustType = 'CUST'
             WHERE pt.AgentCodeIn = @sAgentCodeIn AND pts.RecStatus='A' AND ptst.RecStatus = 'A'
-		 )	,cteCapitalRemark AS (
-			SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT cteData.RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
+			AND pt.RecStatus <>'D'
+		 --)	,cteCapitalRemark AS (
+			--SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT cteData.RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
 			)  			
-			  SELECT RowID	,
+			  SELECT DISTINCT
+					 RowID	,
 					 wRollTranNo	,
 				 	 wRealStartTime	,
 					 wRealEndTime	,
@@ -564,9 +578,9 @@ BEGIN
 					 wAgentCodeIn	
 			  INTO  #tmpAgentCustWinLoss
 			  FROM cteData cd
-			  LEFT JOIN cteCapitalRemark cteRemark ON  cd.RowID=cteRemark.PitTranRID
+			  CROSS APPLY dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT cd.RowID FOR XML PATH('XML')) AS XML)) AS cteRemark
+			  --LEFT JOIN cteCapitalRemark cteRemark ON  cd.RowID=cteRemark.PitTranRID
 			  
-
 
 
 
@@ -669,7 +683,7 @@ BEGIN
             INNER JOIN RollsMary.dbo.eTripDtl AS etd
                 ON etd.wTableName = 'PitTran'
                    AND etd.wTableRid = pt.RowID
-		    LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
+		    LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ( ptc.PitTranRID=pt.RowID AND ptc.IsCust='Y' ) 
 			LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 			LEFT JOIN dbo.PitTranSMS ptsms ON ptsms.PitTranRID=pt.RowID AND ptsms.RecStatus='A'
 			LEFT JOIN dbo.PitTranSeat AS pts ON pts.PitTranRID = pt.RowID AND   pts.RecStatus = 'A'
@@ -677,6 +691,7 @@ BEGIN
             --INNER JOIN #sTmpTrip AS stt ON stt.RowID = etd.wTripRid
             WHERE etd.wStatus = 'A'
                   AND etd.wTripRid = @sTripRid
+				  AND pt.RecStatus <>'D'
             UNION
             SELECT stcwlt.RowID,
                    stcwlt.wRollTranNo,
@@ -712,8 +727,8 @@ BEGIN
         --FROM dbo.eCustWinLossTran AS cwt WITH (NOLOCK)
         --INNER JOIN #sTmpCustWinLossTran AS stcwlt ON stcwlt.RowID = cwt.RowID
         --WHERE ISNULL(@sTripRid, 0) = 0
-        ),cteCapitalRemark AS (
-			SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
+   --     ),cteCapitalRemark AS (
+			--SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
 		),
              cteTmpResult AS
         (
@@ -748,7 +763,8 @@ BEGIN
                    cwt.wCustomerRid,
                    cwt.wDate
             FROM cteData AS cwt WITH (NOLOCK)
-			LEFT JOIN cteCapitalRemark cteRemark ON cteRemark.PitTranRID=cwt.RowID
+			CROSS APPLY dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT cwt.RowID FOR XML PATH('XML')) AS XML)) AS cteRemark
+			--LEFT JOIN cteCapitalRemark cteRemark ON cteRemark.PitTranRID=cwt.RowID
         )
         SELECT ctr.*
         INTO #sCustWinLossTran
@@ -845,6 +861,7 @@ BEGIN
 			 SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
 			 FROM  dbo.PitTranCapital  ptc 
 			 WHERE ptc.RecType='Capital'
+			 AND ptc.RecStatus ='A'
 			 GROUP BY ptc.PitTranRID
          ),
 	    ctePitTranLevelAmt AS 
@@ -852,6 +869,7 @@ BEGIN
 			SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
 			FROM  dbo.PitTranCapital  ptc 
 			WHERE ptc.RecType='Leave'
+			AND ptc.RecStatus = 'A'
 			GROUP BY ptc.PitTranRID
         ),
 		ctePitTranWinLoss AS (
@@ -861,6 +879,7 @@ BEGIN
 		INNER JOIN dbo.PitTranCapital AS ptc
 			ON ptc.PitTranRID = pt.RowID
 		WHERE ptc.RecStatus = 'A' AND pt.AgentCodeIn = @pAgentCodeIn
+		AND pt.RecStatus <>'D'
 		GROUP BY ptc.PitTranRID
 	 ),
 		ctePitTranSummary AS
@@ -872,6 +891,7 @@ BEGIN
 			--LEFT JOIN  ctePitTranCapitalAmt ptc ON ptc.PitTranRID = pt.RowID
 			--LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
 			WHERE pt.AgentCodeIn = @pAgentCodeIn
+			AND pt.RecStatus <>'D'
 		), cteAllCustWinLossTran AS
         (
             SELECT pt.RowID,
@@ -881,6 +901,7 @@ BEGIN
                    pt.CurrCode AS wCurrCode
             FROM dbo.PitTran AS pt WITH (NOLOCK)
 			left JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID 
+			WHERE pt.RecStatus <>'D'
          /*   UNION ALL
             SELECT vcwlt.RowID,
                    vcwlt.wRollTranNo,
@@ -1104,6 +1125,7 @@ BEGIN
         FROM dbo.PitTran AS pt WITH (NOLOCK)
         INNER JOIN cteAllRollTran AS r
             ON r.wTranNo = pt.RollTranNo
+		WHERE pt.RecStatus <>'D'
         UNION ALL
         SELECT vcwlt.RowID,
                vcwlt.wRealStartTime,
@@ -1262,16 +1284,4 @@ BEGIN
 	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
 		DROP TABLE #tmpCurrRate
 END;
-
-
-
-
-
-
-
-
-
-
-
-
 GO

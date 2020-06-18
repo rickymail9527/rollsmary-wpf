@@ -64,7 +64,7 @@ BEGIN
 			@pActionDt datetime2(7);
 
 	DECLARE @sSMSGrp varchar(50), @sIsUOSMS char(1), @sIsUOApp char(1), @sIsIntApp char(1), @sIsSunPeople char(1), @sIsSunPeopleID char(1), @sSender VARCHAR(50), @sIsExpiredSMS CHAR(1),
-			@sRefUUID VARCHAR(30)
+			@sRefUUID VARCHAR(30), @sExtraPostData NVARCHAR(4000)
 				  
 	DECLARE @dMsgtbl TABLE(
 		wRowNum	   INT ,
@@ -79,7 +79,8 @@ BEGIN
 	    wShift char(10),wSendGrp varchar(1000),wMessage nvarchar(MAX),wSendDateTime datetime2(7),wType varchar(50),
 	    wLineGrp nvarchar(10),wStatus char(1),wUpdBy bigint,wUpdDt datetime2(7),wRelatedAgentCodeIn varchar(1000),
 	    wRoomId smallint,wIsSentUpLvl char(1),wBatchNo varchar(20),wAgentLevel smallint,wReferRid bigint,
-	    wActionDt datetime2(7), wCRMTel varchar(500), wSendType VARCHAR(10), wSender VARCHAR(50), wIsExpiredSMS CHAR(1), wRefUUID VARCHAR(30)
+	    wActionDt datetime2(7), wCRMTel varchar(500), wSendType VARCHAR(10), wSender VARCHAR(50), wIsExpiredSMS CHAR(1), wRefUUID VARCHAR(30),
+		wExtraPostData NVARCHAR(4000)
 	);
 
 	DECLARE  @dSmsTelDtlTbl  AS TABLE(
@@ -128,15 +129,15 @@ BEGIN
 		);
 
 	INSERT INTO @dSmsTbl(wRowNum, RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, wType, wLineGrp, wStatus, wUpdBy, wUpdDt
-		,wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid, wActionDt, wCRMTel, wSendType, wSender, wIsExpiredSMS, wRefUUID)
+		,wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid, wActionDt, wCRMTel, wSendType, wSender, wIsExpiredSMS, wRefUUID, wExtraPostData)
 		(SELECT ROW_NUMBER() OVER(ORDER BY wCurDateTime), RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, wType, wLineGrp, wStatus
-			,wUpdBy, wUpdDt, wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid, wActionDt, wCRMTel, wSendType, wSender, wIsExpiredSMS, wRefUUID
+			,wUpdBy, wUpdDt, wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid, wActionDt, wCRMTel, wSendType, wSender, wIsExpiredSMS, wRefUUID, wExtraPostData
 			FROM OPENXML (@sDocSmsHandle, 'DataSet/Record', 1)
 			WITH (RowID bigint,wCompNo int,wCageCodeIn varchar(14),wDate date,wCurDateTime datetime2(7),
 				wShift char(1),wSendGrp varchar(1000),wMessage nvarchar(MAX),wSendDateTime datetime2(7),wType varchar(50),
 				wLineGrp nvarchar(10),wStatus char(1),wUpdBy bigint,wUpdDt datetime2(7),wRelatedAgentCodeIn varchar(1000),
 				wRoomId smallint,wIsSentUpLvl char(1),wBatchNo varchar(20),wAgentLevel smallint,wReferRid bigint,
-				wActionDt datetime2(7), wCRMTel varchar(500), wSendType VARCHAR(10), wSender VARCHAR(50), wIsExpiredSMS CHAR(1), wRefUUID VARCHAR(30))
+				wActionDt datetime2(7), wCRMTel varchar(500), wSendType VARCHAR(10), wSender VARCHAR(50), wIsExpiredSMS CHAR(1), wRefUUID VARCHAR(30), wExtraPostData NVARCHAR(4000))
 		);
 
 	INSERT INTO @dSmsTelDtlTbl(wRowNum, wLang, wTelNo, wAgentCodeIn, wSMSGrp, wIsUOSMS, wIsUOApp, wIsIntApp, wIsSunPeople, wIsSunPeopleID)
@@ -168,6 +169,7 @@ BEGIN
 			SELECT @pRowID = RowID, @pMessage = wMessage, @pUpdBy = wUpdBy, @pStatus = wStatus, @pRoomId = wRoomId, @pCompNo = wCompNo, @pType = wType, @pReferRid = wReferRid
 				,@pSendGrp = wSendGrp, @pLineGrp = wLineGrp, @pReAgentCodeIn = wRelatedAgentCodeIn, @pCRMTel = wCRMTel, @pIsSentUpLvl = wIsSentUpLvl, @pAgentLevel = wAgentLevel
 				,@pSendType = wSendType, @pCageCodeIn = wCageCodeIn, @pActionDt = wActionDt, @sSender = wSender, @sIsExpiredSMS = wIsExpiredSMS, @sRefUUID = wRefUUID
+				,@sExtraPostData = wExtraPostData
 				FROM @dSmsTbl WHERE wRowNum = @sRuningIndex;
 
 			--IF EXISTS(SELECT TOP 1 1
@@ -354,6 +356,7 @@ BEGIN
 									@pSMSProvider     = @sdSMSProvider,
 									@pSender		  = @sSender,
 									@pIsExpiredSMS    = @sIsExpiredSMS,
+									@pExtraPostData   = @sExtraPostData,
 	
 									@pMainCompNo	  = @pMainCompNo,
 									@pResend		  = 'N',
@@ -492,6 +495,7 @@ BEGIN
 							@pSMSProvider     = @sdSMSProvider,
 							@pSender		  = @sSender,
 							@pIsExpiredSMS    = @sIsExpiredSMS,
+							@pExtraPostData   = @sExtraPostData,
 								
 							@pMainCompNo	  = @pMainCompNo,
 							@pResend		  = 'N',
@@ -690,6 +694,7 @@ BEGIN
 												@pSMSProvider     = @sdSMSProvider,
 												@pSender		  = @sSender,
 												@pIsExpiredSMS    = @sIsExpiredSMS,
+												@pExtraPostData   = @sExtraPostData,
 	
 												@pMainCompNo	  = @pMainCompNo,
 												@pResend		  = 'N',
@@ -852,6 +857,7 @@ BEGIN
 													@pSMSProvider     = @sdSMSProvider,
 													@pSender		  = @sSender,
 													@pIsExpiredSMS    = @sIsExpiredSMS,
+													@pExtraPostData   = @sExtraPostData,
 	
 													@pMainCompNo	  = @pMainCompNo,
 													@pResend		  = 'N',
@@ -887,8 +893,17 @@ BEGIN
 								--				@pErrCode		  = @pErrCode OUTPUT,
 								--				@pErrMsg		  = @pErrMsg OUTPUT;
 								--			END
-											IF @sSunPeople_Status = 'A' BEGIN
-												SET @sdSMSProvider = 'SUNPPL'
+											IF @sSunPeople_Status = 'A' BEGIN												
+												-- Check if using Article V2 instead of Sunpeople
+												IF EXISTS (SELECT 1 FROM Rollsmary.dbo.mSysTable AS mst WHERE mst.wItemCode = 'SUNPEOPLE_SMS_VIA_ARTICLE_V2' AND @pType = mst.wValue)
+												BEGIN
+												    SET @sdSMSProvider = 'ARTICLE_V2'
+												END
+												ELSE
+												BEGIN
+												    SET @sdSMSProvider = 'SUNPPL'
+												END
+												
 												SET @sdSendSMS = 'Y';
 												SET @cSMSDtlItem = REPLACE(REPLACE(@cSMSDtlItem, '-', ''), '+', '')
 												EXEC spa.SetSMSDtl
@@ -911,6 +926,7 @@ BEGIN
 												@pSMSProvider     = @sdSMSProvider,
 												@pSender		  = @sSender,
 												@pIsExpiredSMS    = @sIsExpiredSMS,
+												@pExtraPostData   = @sExtraPostData,
 	
 												@pMainCompNo	  = @pMainCompNo,
 												@pResend		  = 'N',
@@ -918,7 +934,16 @@ BEGIN
 												@pErrMsg		  = @pErrMsg OUTPUT;
 											END
 											IF @sSunPeopleID_Status = 'A' BEGIN
-												SET @sdSMSProvider = 'SUNPPL_ID'
+												-- Check if using Article V2 instead of Sunpeople
+												IF EXISTS (SELECT 1 FROM Rollsmary.dbo.mSysTable AS mst WHERE mst.wItemCode = 'SUNPEOPLE_SMS_VIA_ARTICLE_V2' AND @pType = mst.wValue)
+												BEGIN
+												    SET @sdSMSProvider = 'ARTICLE_V2_ID'
+												END
+												ELSE
+												BEGIN
+												    SET @sdSMSProvider = 'SUNPPL_ID'
+												END
+												
 												SET @sdSendSMS = 'Y';
 												SET @cSMSDtlItem = REPLACE(REPLACE(@cSMSDtlItem, '-', ''), '+', '')
 												EXEC spa.SetSMSDtl
@@ -941,6 +966,7 @@ BEGIN
 												@pSMSProvider     = @sdSMSProvider,
 												@pSender		  = @sSender,
 												@pIsExpiredSMS    = @sIsExpiredSMS,
+												@pExtraPostData   = @sExtraPostData,
 	
 												@pMainCompNo	  = @pMainCompNo,
 												@pResend		  = 'N',
@@ -1012,6 +1038,7 @@ BEGIN
 								@pSMSProvider     = @sdSMSProvider,
 								@pSender		  = @sSender,
 								@pIsExpiredSMS    = @sIsExpiredSMS,
+								@pExtraPostData   = @sExtraPostData,
 	
 								@pMainCompNo	  = @pMainCompNo,
 								@pResend		  = 'N',

@@ -5,6 +5,8 @@ GO
 CREATE PROCEDURE [spq].[GetIOUTran_ByCage]
 	--MarkerLst 貸款管理/個人貸款管理列表
 	--2020-03-30_18:30:02 Hidden特別Case：最近我們將R, 跟外OW線搬入,太陽城我們搬之前有自己2020-03-26做了一埋平數的TRANSACTION 他們帳房想EXCLUDE 掉,不想看到, 主要是eChipTran eIOUTran
+	--2020-04-30_15:31 Hidden特別Case：最近我們將R, 跟外OW線搬入,太陽城我們搬之前有自己2020-03-26做了一埋平數的TRANSACTION 他們帳房想EXCLUDE 掉,不想看到, 主要是eChipTran eIOUTran
+	--2020-06-01 OP#38394,HIDE前外團櫃,之前用Rowid排除,改為統一方法
 	--OldView: vwIOUTran
 	--OldCode:1.Wcf.Views.cs -> GetVwIOUTranByCage(string CageCodeIn, string TranType)  & 2.Rollex.Views.Marker.MarkerLst.xaml.cs  --> LoadData
 	-- Example: EXEC [GetIOUTran_ByCage] @pCurDateFrom='20150301', @pCompNo = 10, @pCompLocation = 'macau', @pCompLocationGrp='mac01', @pLineGrp = ''
@@ -54,7 +56,14 @@ BEGIN TRY
 	SET @pCageCodeIn = ISNULL(@pCageCodeIn, '');
 	SET @pTranType = ISNULL(@pTranType, '');
 
-	WITH cteAllIOUTran AS (
+	--外線團
+	SELECT RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth
+	INTO #sCompanyLineGrp
+	FROM dbo.mCompanyLineGrp AS mclg 
+	WHERE mclg.wLineGrp <> '' AND mclg.wHaveCounter = 1 and wLineGrp in('R',N'外OW','F') and wExpireYearMth <> ''
+	ORDER BY wLineGrp DESC,mclg.wExpireYearMth DESC
+
+	;WITH cteAllIOUTran AS (
 		  SELECT RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wCounter, wTranType, wIOUType, wAgentCodeIn, wAgentCodeInRoll,
 		  wAgentStaff, wOrgDate, wRefNo, wCurrCode, wFxRate, wAmount, wAmountHKD, wCreditDay, wPenaltyRate, wRemark, wGuarantorCodeIn,
 		  wChqCodeIn, wStatus, wLastSettleDate, wReturnType, wTotSetAmt, wTotSetAmtHKD, wReferRID, wPeriodCodeIn, wUpdBy, wUpdDt,
@@ -219,6 +228,11 @@ BEGIN TRY
 						ON iou.wRefNo = temp_ercd.wRefNo 
 				LEFT JOIN  dbo.eRollingCentre  as table_erc
 						ON table_erc.wBatchGuid = temp_ercd.wBatchGuid
+				LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+								OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+									WHERE a.wLineGrp = mclg.wLineGrp
+										AND iou.wCompNo = mclg.wCompNo 
+										AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg2
 		WHERE (
 				iou.wCurDateTime <= ISNULL(@pCurDateTo, '2099-01-01')
 				)
@@ -283,9 +297,11 @@ BEGIN TRY
 				@pTranType = ''
 				OR iou.wTranType LIKE '%' + @pTranType
 				)
-			--2020-03-30_18:30:02 Hidden特別Case：最近我們將R, 跟外OW線搬入,太陽城我們搬之前有自己2020-03-26做了一埋平數的TRANSACTION 他們帳房想EXCLUDE 掉,不想看到, 主要是eChipTran eIOUTran
-			AND iou.RowID NOT IN(29000000161091,29000000161090,29000000161089,29000000161088,29000000161087,29000000161086,29000000161085,29000000161084,29000000161083,29000000161082,29000000161081,29000000161079,29000000161077,29000000161076,29000000161075,29000000161074,29000000161073,29000000161071,29000000161070,29000000161069,29000000161068,29000000161067,29000000161066,29000000161065,29000000161064,29000000161063,86000000058720,86000000058721,86000000058722,86000000058723,86000000058724,86000000058725,86000000058726,86000000058727,86000000058728,86000000058729,86000000058730,86000000058731,86000000058732,86000000058733,86000000058734)
-			
+			----2020-03-30_18:30:02 Hidden特別Case：最近我們將R, 跟外OW線搬入,太陽城我們搬之前有自己2020-03-26做了一埋平數的TRANSACTION 他們帳房想EXCLUDE 掉,不想看到, 主要是eChipTran eIOUTran
+			--AND iou.RowID NOT IN(29000000161091,29000000161090,29000000161089,29000000161088,29000000161087,29000000161086,29000000161085,29000000161084,29000000161083,29000000161082,29000000161081,29000000161079,29000000161077,29000000161076,29000000161075,29000000161074,29000000161073,29000000161071,29000000161070,29000000161069,29000000161068,29000000161067,29000000161066,29000000161065,29000000161064,29000000161063,86000000058720,86000000058721,86000000058722,86000000058723,86000000058724,86000000058725,86000000058726,86000000058727,86000000058728,86000000058729,86000000058730,86000000058731,86000000058732,86000000058733,86000000058734)
+			----2020-04-30_15:31 Hidden特別Case：最近我們將R, 跟外OW線搬入,太陽城我們搬之前有自己2020-03-26做了一埋平數的TRANSACTION 他們帳房想EXCLUDE 掉,不想看到, 主要是eChipTran eIOUTran
+			--AND NOT(iou.RowID >= 25000000157403 AND iou.RowID <= 25000000157420)
+			AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wLineGrp,'') = 'F') AND mclg2.RowID IS NOT NULL)  --2020-06-01 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 		),
 	cteView
 	AS (
@@ -334,6 +350,6 @@ BEGIN CATCH
 			);
 END CATCH
 
-
-
+IF OBJECT_ID('tempdb..#sCompanyLineGrp') IS NOT NULL
+	DROP TABLE #sCompanyLineGrp;
 GO

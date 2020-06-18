@@ -2,12 +2,12 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 /*
 	場面數修改明細報表
 */
 CREATE PROCEDURE [spq].[GetRptPlaceDtlChange] (
     /*  版面：	場面數修改明細報表
+	2020-04-17, 改返回字段類型
 
     EXEC [spq].[GetRptPlaceDtlChange] @pLocation = '', -- varchar(50)
         @pLocationGrp = '', -- varchar(15)
@@ -48,42 +48,42 @@ BEGIN
 	   ma.wCName AS wAgentCName,
 	   mlu.wTitle AS wAccountType,
 	   pt.RowID AS wOrgCustWLTranRID,
-	   0 AS wCustWinLossTranRID,
+	   convert(bigint,0) AS wCustWinLossTranRID,
 	   0 AS wStep,
 	   '' AS wOperationType,
-	   0 AS wCustomerRid,
+	   convert(bigint,0) AS wCustomerRid,
 	   '' AS wAgentStaffName,
 	   '' AS wTableCodeIn,
 	   '' AS wSeatType,
 	   0 AS wSeatID,
-	   '' AS wOccupiedTable,
+	   null AS wOccupiedTable,
 	   '' AS wCapitalRemark,
 	   '' AS wLeaveRemark,
 	   '' AS wCustRemark,
 	   '' AS wLikeRemark,
 	   '' AS wOperateType,
 	   '' AS wPlayType,
-	   0 AS wFollowBy,
-	   0 AS wPendingFollowBy,
-	   0 AS wTableFollowBy,
-	   0 AS wUpdBy,
-	   '' AS wUpdDt,
+	   convert(bigint,0) AS wFollowBy,
+	   convert(bigint,0) AS wPendingFollowBy,
+	   convert(bigint,0) AS wTableFollowBy,
+	   convert(bigint,0) AS wUpdBy,
+	   null AS wUpdDt,
 	   '' AS wAgentNickName,
-	   '' AS wStatus,
-	   0 AS wWinLoss_IPad,
-	   '' AS wStatus_IPad,
-	   '' AS wEndTime_IPad,
+	   null AS wStatus,
+	   convert(numeric(18,4),0) AS wWinLoss_IPad,
+	   null AS wStatus_IPad,
+	   null AS wEndTime_IPad,
 	   '' AS wRemark_IPad,
 	   '' AS wCapitalRemark_IPad,
 	   '' AS wLeaveRemark_IPad,
-	   0 AS wPlayRatio,
-	   0 as wTopAmt,
+	   convert(numeric(18,4),0) AS wPlayRatio,
+	   convert(numeric(18,4),0) as wTopAmt,
 	   '' AS wRemark,
-	   '' AS wStartTime,
-	   '' AS wEndTime,
+	   null AS wStartTime,
+	   null AS wEndTime,
 	   '' AS wCurrCode,
-	   0 AS wWinLoss,
-	   0 AS wRollingAmt,
+	   convert(numeric(18,4),0) AS wWinLoss,
+	   convert(numeric(18,4),0) AS wRollingAmt,
 	   '' AS wRefNoBPlay,
 	   '' AS wCustName,
 	   mu.wUsrId AS wUpdByUsrId,

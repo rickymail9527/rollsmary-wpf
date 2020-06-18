@@ -13,7 +13,7 @@ CREATE TABLE [dbo].[eCorpEventAgent]
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wCfmGuestAttend] [int] NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eCorpEventAgent] ADD CONSTRAINT [PK_eCorpEventAgent_1] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eCorpEventAgent] ADD CONSTRAINT [PK_eCorpEventAgent_1] PRIMARY KEY CLUSTERED  ([RowID])
 GO

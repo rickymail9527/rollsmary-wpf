@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[mShowCategory]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mShowCategory] ADD CONSTRAINT [PK_mShowCategory] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mShowCategory] ADD CONSTRAINT [PK_mShowCategory] PRIMARY KEY CLUSTERED  ([RowID])
 GO

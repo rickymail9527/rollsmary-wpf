@@ -16,7 +16,7 @@ CREATE TABLE [dbo].[ProgramCentreExchangeLog]
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ProgramCentreExchangeLog_RecStatus] DEFAULT ('A'),
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[ProgramCentreExchangeLog] ADD CONSTRAINT [PK_ProgramCentreExchangeLog] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[ProgramCentreExchangeLog] ADD CONSTRAINT [PK_ProgramCentreExchangeLog] PRIMARY KEY CLUSTERED  ([RowID])
 GO

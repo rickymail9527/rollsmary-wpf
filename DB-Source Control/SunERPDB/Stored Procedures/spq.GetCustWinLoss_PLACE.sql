@@ -7,6 +7,7 @@ GO
 CREATE PROCEDURE [spq].[GetCustWinLoss_PLACE] (
 /*
 	版面：場面app, 場面->新增客人/修改客人
+	2020-04-17 修改for xml格式
 
 	EXEC [spq].[GetCustWinLoss_PLACE] '',NULL, '', 20, 1
 */
@@ -41,7 +42,7 @@ BEGIN
 			wCustName nvarchar(50),
 			wIDNo varchar(50),
 			wIDType varchar(50),
-			wIsCertification char(1),
+			wIsCertification varchar(1),
 			wCapitalAmt decimal(18,4),
 			wCapitalRemark nvarchar(500),
 			wLeaveRemark nvarchar(500),
@@ -51,7 +52,7 @@ BEGIN
 			wEndTime datetime2,
 			wWinLoss decimal(18,4),
 			wWinLossHKD decimal(18,4),
-			wTableCodeIn varchar(30),
+			wTableCodeIn bigint,
 			wRealStartTime datetime2,
 			wCurrCode varchar(15),
 			wFxRate numeric(18,4),
@@ -89,7 +90,7 @@ BEGIN
 			wTableCName nvarchar(30),
 			wRoomCName nvarchar(30),
 			wEliteCodeIn varchar(30),
-			wIsOperateTran char(1),
+			wIsOperateTran varchar(1),
 			wTranNo varchar(30),
 			wOperateTranDtlRID BIGINT,
 			wOpStatusOperate VARCHAR(5),
@@ -109,27 +110,27 @@ BEGIN
 			wRelateCustWLTranRID bigint,
 			wGameCName varchar(30),
 			wGameRid bigint,
-			wIsShareGame char(1),
-			wIsGambleTableUp char(1),
+			wIsShareGame varchar(1),
+			wIsGambleTableUp varchar(1),
 			wGambleTableUpAmt numeric(18,4),
-			wPotentialSMS char(1),
+			wPotentialSMS varchar(1),
 			wSeatType VARCHAR(30),
-			wOccupiedTable char(1),
+			wOccupiedTable varchar(1),
 			wSMSRemark VARCHAR(500),
-			wShowSMSRemark CHAR(1),
+			wShowSMSRemark varchar(1),
 			wIpadRemark VARCHAR(500),
 			wIpadWinLoss numeric(18,4),
-			wIpadStatus char(1),
+			wIpadStatus varchar(1),
 			wIpadEndTime datetime2,
 			wIpadCapitalRemark nVARCHAR(500),
 			wIpadLeaveRemark nVARCHAR(500),
 			wIpadTableAmount numeric,
 			wFollower nVARCHAR(30),
-			wOpenSMSStatus CHAR(1),
+			wOpenSMSStatus varchar(1),
 			wCnt INT,
 			wLastRowID bigint,
-			wLastStatus char(1),
-			wLastPotentialSMS CHAR(1)
+			wLastStatus varchar(1),
+			wLastPotentialSMS varchar(1)
 	)
 
 
@@ -233,13 +234,23 @@ BEGIN
 		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
 		FROM  dbo.PitTranCapital  ptc 
 		WHERE ptc.RecType='Capital'
+		AND ptc.RecStatus = 'A'
+		GROUP BY ptc.PitTranRID
+	),
+	ctePitTranLevelAmt AS (
+		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
+		FROM  dbo.PitTranCapital  ptc 
+		WHERE ptc.RecType='Leave'
+		AND ptc.RecStatus = 'A'
 		GROUP BY ptc.PitTranRID
 	),
 	ctePitTranSummary AS (
-		SELECT pt.RowID, ptr.WinLoss, ptr.Rolling, ptc.CapitalAmt
+		SELECT pt.RowID, (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) AS WinLoss, ptr.Rolling, ptc.CapitalAmt
 		FROM dbo.PitTran pt WITH (NOLOCK)
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 		LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
+		LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
+		WHERE pt.RecStatus <> 'D'
 	),
 	cteAllCustWinLossTran AS (		
 		
@@ -248,14 +259,17 @@ BEGIN
 			 pts.TableRID AS  wTableCodeIn, pt.CheckOutDT AS wRealEndTime,  pt.CheckInDT AS wRealStartTime, pt.CurrCode AS wCurrCode,pt.OperateType AS wOperateType, pt.PlayType AS wPlayType,
 			 pt.RecStatus AS wStatus,pt.UpdBy as wUpdBy,pt.UpdDT as wUpdDt, pt.AgentType AS wAgentType,ptc.ReferRID as wCustomerRid,ptsy.Rolling as wRollingAmt,'' AS wBatchNo,'' AS wRouteSessionID,
 			 pt.RouteUsrID as wRouteUsrID,pt.Remark as wRemark,pt.RowID AS wRelateCustWLTranRID,'' AS wIsShareGame,pts.IsTableUp AS wIsGambleTableUp,pts.TableUpAmt AS wGambleTableUpAmt,
-			 ptsms.PotentialSMS AS wPotentialSMS,OccupiedTable AS wOccupiedTable,pt.SMSRemark AS wSMSRemark,'' AS wShowSMSRemark,pt.MDAgentType AS wMDAgentType,'' as wOpenSMSStatus,ptc.CustType AS CustType,ISNULL(ma.wCName, ISNULL(ct.CustName,ptc.CustName)) AS CustName
+			 ptsms.PotentialSMS AS wPotentialSMS,OccupiedTable AS wOccupiedTable,pt.SMSRemark AS wSMSRemark,'' AS wShowSMSRemark,pt.MDAgentType AS wMDAgentType,'' as wOpenSMSStatus,ptc.CustType AS CustType,
+			 (CASE WHEN ptc.CustType IN ('OWNER','AUTH','BOSS') THEN ma.wCName WHEN ptc.CustType = 'CUST' THEN ct.CustName WHEN ptc.CustType  ='TELBCUST' THEN mcust.wTelbCustomerID ELSE ptc.CustName END) AS CustName
 		FROM dbo.PitTran AS pt WITH (NOLOCK)		
-		LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
+		LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y')
 		INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID 
 		inner JOIN PitTranSeat pts ON pts.PitTranRID=pt.RowID AND pts.RecStatus='A' 
 		left JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID  AND ptc.CustType = 'CUST' 		
 		LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID=ct.RowID  AND ptc.CustType IN ('OWNER','AUTH','BOSS')
+		LEFT JOIN RollsMary.dbo.mCustomer mcust ON ptc.ReferRID = mcust.RowID
 		INNER JOIN dbo.PitTranSMS ptsms ON ptsy.RowID=pt.RowID AND ptsms.RecStatus='A'
+		WHERE pt.RecStatus <> 'D'
 	/*	UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wRollTranNo, wDate, wcteAllCustWinLossDtlCapitalAmt, wCapitalRemark, wLeaveRemark, wLikeRemark,
 		wCustRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealEndTime, wRealStartTime, wCurrCode,
@@ -385,7 +399,7 @@ BEGIN
 			cwdr.wTableAmt_IPad AS wIpadTableAmount,
 			@sFollowStaff AS wFollower,
 			cwt.wOpenSMSStatus,
-			0 AS wLastRowID,
+			convert(bigint,0) AS wLastRowID,
 			'' AS wLastStatus,
 			'' AS wLastPotentialSMS
 		FROM cteWinLossTran AS cwt

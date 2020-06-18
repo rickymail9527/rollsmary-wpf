@@ -39,7 +39,7 @@ AS
                wRepStatusName = '',   -- 要求狀態名稱，係界面Set Value
                wRepStatusColor = '',  -- 要求狀態顏色，係界面Set Value
                wBookingRefNo = ISNULL(eb.wRefNo, ''), -- 預訂編號
-               wUpdDt = FORMAT(resp_log.wUpdDt, 'yyyy-MM-dd HH:mm'),
+               wUpdDt = FORMAT(resp_log.wUpdDt, 'yyyy-MM-dd HH:mm:ss'),
                wUpdBy = CONCAT(upd.wCName, CHAR(10), upd.wName)
         FROM dbo.eDeptRespRoomActionLog resp_log
         INNER JOIN dbo.eDeptRespRoom resp ON resp.RowID = resp_log.wDeptRespRoomRid AND resp.wDeptReqRoomRid = resp_log.wDeptReqRoomRid

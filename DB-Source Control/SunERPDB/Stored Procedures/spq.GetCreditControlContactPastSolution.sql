@@ -115,8 +115,8 @@ BEGIN
 	--INNER JOIN dbo.CreditControlContact ccc
 	--	ON ccc.AgentCodeIn = ccs.AgentCodeIn AND ccs.RowID = ccc.SolutionRID
 	WHERE
-		ccs.RowID <> @slatestSolutionRID
-		AND 
+		--ccs.RowID <> @slatestSolutionRID
+		--AND 
 		ccs.AgentCodeIn = @sAgentCodeIn
 		AND lui.RecType = 'CREDIT_SOLUTION_STATUS' AND lui.RecStatus = 'A'
 

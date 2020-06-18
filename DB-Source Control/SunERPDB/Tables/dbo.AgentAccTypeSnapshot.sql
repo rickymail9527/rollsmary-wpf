@@ -4,7 +4,7 @@ CREATE TABLE [dbo].[AgentAccTypeSnapshot]
 [YearMth] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentAccTypeSnapshot_YearMth] DEFAULT (''),
 [AccountType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentAccTypeSnapshot_AccountType] DEFAULT ('N01'),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_AgentAccTypeSnapshot_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -79,5 +79,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[AgentAccTypeSnapshot] ADD CONSTRAINT [PK_AgentAccTypeSnapshot] PRIMARY KEY CLUSTERED  ([AgentCodeIn], [YearMth]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentAccTypeSnapshot] ADD CONSTRAINT [PK_AgentAccTypeSnapshot] PRIMARY KEY CLUSTERED  ([AgentCodeIn], [YearMth])
 GO

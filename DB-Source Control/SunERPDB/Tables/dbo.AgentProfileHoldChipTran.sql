@@ -21,7 +21,7 @@ CREATE TABLE [dbo].[AgentProfileHoldChipTran]
 [UpdDataAction] [int] NOT NULL CONSTRAINT [DF_AgentProfileHoldChipTran_UpdDataAction] DEFAULT ((1)),
 [UpdUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileHoldChipTran_UpdUUID] DEFAULT (''),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_AgentProfileHoldChipTran_UpdBy] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -100,5 +100,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[AgentProfileHoldChipTran] ADD CONSTRAINT [PK_AgentProfileHoldChipTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentProfileHoldChipTran] ADD CONSTRAINT [PK_AgentProfileHoldChipTran] PRIMARY KEY CLUSTERED  ([RowID])
 GO

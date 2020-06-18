@@ -9,9 +9,9 @@ CREATE TABLE [dbo].[ProgramCommSet]
 [RangeEnd] [int] NOT NULL CONSTRAINT [DF_ProgramCommSet_RangeEnd] DEFAULT ((0)),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_ProgramCommSet_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_ProgramCommSet_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[ProgramCommSet] ADD CONSTRAINT [PK_ProgramCommSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[ProgramCommSet] ADD CONSTRAINT [PK_ProgramCommSet] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [ProgramCommSet_idx01] ON [dbo].[ProgramCommSet] ([ProgramDtlRID]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [ProgramCommSet_idx01] ON [dbo].[ProgramCommSet] ([ProgramDtlRID])
 GO

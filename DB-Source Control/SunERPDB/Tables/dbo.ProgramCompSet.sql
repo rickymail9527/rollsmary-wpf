@@ -7,11 +7,11 @@ CREATE TABLE [dbo].[ProgramCompSet]
 [ProgramDtlRID] [bigint] NOT NULL CONSTRAINT [DF_ProgramCompSet_ProgrmDtlRID] DEFAULT ((0)),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_ProgramCompSet_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_ProgramCompSet_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[ProgramCompSet] ADD CONSTRAINT [PK_ProgramCompSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[ProgramCompSet] ADD CONSTRAINT [PK_ProgramCompSet] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [ProgramCompSet_idx02] ON [dbo].[ProgramCompSet] ([CompNo], [CageCodeIn]) INCLUDE ([RowID]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [ProgramCompSet_idx02] ON [dbo].[ProgramCompSet] ([CompNo], [CageCodeIn]) INCLUDE ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [ProgramCompSet_idx01] ON [dbo].[ProgramCompSet] ([ProgramDtlRID]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [ProgramCompSet_idx01] ON [dbo].[ProgramCompSet] ([ProgramDtlRID])
 GO

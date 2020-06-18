@@ -24,11 +24,11 @@ CREATE TABLE [dbo].[eAirTicketRouteDtl]
 [wIsWaiting] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eAirTicke__wIsWa__0C7D535A] DEFAULT ('N'),
 [wExpiryDt] [datetime2] NULL,
 [wIsDestination] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eAirTicke__wIsDe__4F6A2379] DEFAULT ('N')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eAirTicketRouteDtl] ADD CONSTRAINT [PK_eAirTicketRouteDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eAirTicketRouteDtl] ADD CONSTRAINT [PK_eAirTicketRouteDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eAirTicketRouteDtl_01] ON [dbo].[eAirTicketRouteDtl] ([wType], [wAirline], [wStatus]) INCLUDE ([wArrivalAirportRid], [wArrivalDt], [wDepartureAirportRid], [wTakeOffDt], [wTypeRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eAirTicketRouteDtl_01] ON [dbo].[eAirTicketRouteDtl] ([wType], [wAirline], [wStatus]) INCLUDE ([wArrivalAirportRid], [wArrivalDt], [wDepartureAirportRid], [wTakeOffDt], [wTypeRid])
 GO
-CREATE NONCLUSTERED INDEX [PI_eAirTicketRouteDtl_02] ON [dbo].[eAirTicketRouteDtl] ([wType], [wLine], [wStatus]) INCLUDE ([wTakeOffDt], [wTypeRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eAirTicketRouteDtl_02] ON [dbo].[eAirTicketRouteDtl] ([wType], [wLine], [wStatus]) INCLUDE ([wTakeOffDt], [wTypeRid])
 GO

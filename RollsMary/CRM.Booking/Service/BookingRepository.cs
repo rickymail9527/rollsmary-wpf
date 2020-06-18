@@ -767,6 +767,30 @@ namespace CRM.Booking.Service {
         }
         #endregion Cash Transfer
 
+        #region Cash Transfer Refund
+
+        public GetCashTransferRefundLstRp GetCashTransferRefundLst(GetCashTransferRefundLstRt pRt) {
+            return this.Invoke(_client => _client.GetCashTransferRefundLst(pRt));
+        }
+
+        public GetCashTransferRefund_RefNoRp GetCashTransferRefund_RefNo(GetCashTransferRefund_RefNoRt pRt) {
+            return this.Invoke(_client => _client.GetCashTransferRefund_RefNo(pRt));
+        }
+
+        public SetCashTransferRefundRp SetCashTransferRefund(SetCashTransferRefundRt pRt) {
+            return this.Invoke(_client => _client.SetCashTransferRefund(pRt));
+        }
+
+        public SetCashTransferRefundExchangeRp SetCashTransferRefundExchange(SetCashTransferRefundExchangeRt pRt) {
+            return this.Invoke(_client => _client.SetCashTransferRefundExchange(pRt));
+        }
+
+        public SetProcessCashTransferRefundRp SetProcessCashTransferRefund(SetProcessCashTransferRefundRt pRt) {
+            return this.Invoke(_client => _client.SetProcessCashTransferRefund(pRt));
+        }
+
+        #endregion
+
         public GetTravelAgencyInvoiceRp GetTravelAgencyInvoice(GetTravelAgencyInvoiceRt pRt) {
             return this.Invoke(_client => _client.GetTravelAgencyInvoice(pRt));
         }

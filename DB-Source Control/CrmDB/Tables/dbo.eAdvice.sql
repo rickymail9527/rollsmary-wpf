@@ -19,9 +19,9 @@ CREATE TABLE [dbo].[eAdvice]
 [wRefNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eAdvice_wRefNo] DEFAULT (''),
 [wDealDt] [datetime2] NOT NULL CONSTRAINT [DF__eAdvice__wDealDt__7D260131] DEFAULT (''),
 [wFollowBy] [bigint] NOT NULL CONSTRAINT [DF__eAdvice__wFollow__699409D0] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eAdvice] ADD CONSTRAINT [PK_eAdvice] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eAdvice] ADD CONSTRAINT [PK_eAdvice] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eAdvice_01] ON [dbo].[eAdvice] ([wAgentCodeIn]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eAdvice_01] ON [dbo].[eAdvice] ([wAgentCodeIn])
 GO

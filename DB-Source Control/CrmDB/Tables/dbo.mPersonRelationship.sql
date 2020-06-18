@@ -10,8 +10,8 @@ CREATE TABLE [dbo].[mPersonRelationship]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mPersonRe__wStat__6A9BA5F4] DEFAULT ('A')
-) ON [CRM_DATA]
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT ('A')
+)
 GO
-ALTER TABLE [dbo].[mPersonRelationship] ADD CONSTRAINT [PK_mPersonRelationship] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mPersonRelationship] ADD CONSTRAINT [PK_mPersonRelationship] PRIMARY KEY CLUSTERED  ([RowID])
 GO

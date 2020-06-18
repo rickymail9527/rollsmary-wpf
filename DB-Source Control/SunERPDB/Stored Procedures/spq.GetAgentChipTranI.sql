@@ -19,7 +19,8 @@ CREATE PROCEDURE [spq].[GetAgentChipTranI]
 	*/
 	@pCurrCode		VARCHAR(3),
 	@pAgentCodeIn	VARCHAR(14),
-	@pCompNo		INT
+	@pCompNo		INT,
+	@pRollTranNo	VARCHAR(14)
 )
 	AS
 	BEGIN
@@ -27,20 +28,24 @@ CREATE PROCEDURE [spq].[GetAgentChipTranI]
 	/*
 	DECLARE @sResult TABLE (
 		ATARefNo			VARCHAR(30),
-		wRefNo				VARCHAR(15),
-		wCurrCode			VARCHAR(3),
-		wCashChip			NUMERIC(18,4)
+		RefNo				VARCHAR(15),
+		RefDate				DATE,
+		CurrCode			VARCHAR(3),
+		CashChip			NUMERIC(18,4)
 	)
 	--*/
 
 	DECLARE
-	@sCurrCode		VARCHAR(3) = @pCurrCode,
-	@sAgentCodeIn	VARCHAR(14) = @pAgentCodeIn,
-	@sCompNo		INT = @pCompNo
+		@sCurrCode		VARCHAR(3) = @pCurrCode,
+		@sAgentCodeIn	VARCHAR(14) = @pAgentCodeIn,
+		@sCompNo		INT = @pCompNo,
+		@sRollTranNo	VARCHAR(14) = @pRollTranNo
 
 	SELECT 
+		DISTINCT
 		ISNULL(erc.wRefNo, '') AS ATARefNo,
 		ect.wRefNo AS RefNo,
+		ect.wDate AS RefDate,
 		ect.wCurrCode AS CurrCode,
 		ect.wCashChip AS CashChip
 	FROM RollsMary.dbo.eChipTran ect
@@ -54,6 +59,9 @@ CREATE PROCEDURE [spq].[GetAgentChipTranI]
 	LEFT JOIN RollsMary.dbo.eRollingCentre erc
 		ON erc.wBatchGuid = ercd.wBatchGuid
 		AND erc.wAgentCodeIn = @sAgentCodeIn
+	LEFT JOIN RollsMary.dbo.eRollingCentreDtl ercd2
+		ON ercd2.wBatchGuid = ercd.wBatchGuid
+		AND ercd2.wType = 'ROLLING' 
 	WHERE
 		ect.wType = 'I'
 		AND ect.wStatus = 'O'
@@ -61,8 +69,8 @@ CREATE PROCEDURE [spq].[GetAgentChipTranI]
 		AND ect.wCurrCode = @sCurrCode
 		AND ect.wAgentCodeIn = @sAgentCodeIn
 		AND ect.wCompNo = @sCompNo
-	
-	ORDER BY ect.wCurDateTime DESC
+		AND (@sRollTranNo = '' OR ercd2.wRefNo = @sRollTranNo)
+	ORDER BY ect.wDate DESC
 
 END
 GO

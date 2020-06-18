@@ -913,6 +913,17 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/CallModifyBenefits")]
         CallModifyBenefitsRp CallModifyBenefits(CallModifyBenefitsRt pRt);
 
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCapitalTran_FreezeSource")]
+        GetCapitalTran_FreezeSourceRp GetCapitalTran_FreezeSource(GetCapitalTran_FreezeSourceRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayTranDtl_Base")]
+        GetBPlayTranDtl_BaseRp GetBPlayTranDtl_Base(GetBPlayTranDtl_BaseRt pRt);
+
         #region "SUNERP"
         [OperationInspectorBehavior]
         [OperationContract]

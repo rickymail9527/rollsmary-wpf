@@ -19,8 +19,12 @@ CREATE TABLE [dbo].[CreditApplication]
 [UpdDt] [datetime2] NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [AppliedDt] [datetime2] NULL,
-[AppliedBy] [bigint] NULL
-) ON [OLTP_DFG]
+[AppliedBy] [bigint] NULL,
+[CageRemark] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CageBy] [bigint] NULL,
+[CageDt] [datetime2] NULL,
+[NoticeGrp] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+)
 GO
-ALTER TABLE [dbo].[CreditApplication] ADD CONSTRAINT [PK__CreditAp__FFEE7451F7DA25C4] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[CreditApplication] ADD CONSTRAINT [PK__CreditAp__FFEE7451F7DA25C4] PRIMARY KEY CLUSTERED  ([RowID])
 GO

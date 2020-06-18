@@ -21,8 +21,13 @@ AS
            ps.UpdBy,
            ps.UpdDT,
            ps.VoidBy,
-           ps.VoidDT
+           ps.VoidDT,
+		   ps.UsrRID,
+		   ISNULL(mu.NickName,'') AS UserName,
+		   pa.RowID AS PokerAgentRID
 	  FROM dbo.PokerSession ps
+	  LEFT JOIN dbo.PokerUser mu ON mu.UsrRID=ps.UsrRID
+	  LEFT JOIN dbo.PokerAgent pa ON (CAST(pa.RowID AS VARCHAR(14))=ps.AgentCodeIn AND pa.AgentCodeIn = '') OR (pa.AgentCodeIn <> '' AND pa.AgentCodeIn = ps.AgentCodeIn)
 	  WHERE ps.RowID=@pRowID 
 
 		

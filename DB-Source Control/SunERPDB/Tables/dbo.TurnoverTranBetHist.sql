@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[TurnoverTranBetHist]
 [CrtDt] [datetime2] NOT NULL,
 [UpdDt] [datetime2] NOT NULL,
 [Status] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[TurnoverTranBetHist] ADD CONSTRAINT [PK_TurnoverTranBetHist] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TurnoverTranBetHist] ADD CONSTRAINT [PK_TurnoverTranBetHist] PRIMARY KEY CLUSTERED  ([RowID])
 GO

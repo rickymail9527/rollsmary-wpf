@@ -4,14 +4,17 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetAgentRuleGroupV4]
 (
-/*OP#32175, OP#34846, OP#36675 取得戶口當前的RuleGroup  */
+/*OP#32175, OP#34846, OP#35596, OP#3667 取得戶口當前的RuleGroup  */
 	@pAgentList NVARCHAR(MAX), ----單個Agent 或者 多個Agent Json  
 	@pIsManual	CHAR(1) = 'N', -- --手動的不skip, --最近3日先有轉碼既尊華會, 先skip唔睇(手動的除外)
 	@pRtnResult CHAR(1) = 'Y',
 	@pResultJson NVARCHAR(max)  = '' OUTPUT
 /*
+	2020-06-04_12:02:16 OJ組的人，進了太陽城， 即不再是外線(wLineGrp = 'O' AND wShareGrp = 'OJ'), 而O是外線， 所以要特別Handle
  	2020-02-05_11:48:56 OP#36675 會籍計算eRollTran, mAgentBalRollingDay, mAgentBalRollingMonth, Exclude Program Rolling(Rolling/本金/輸嬴數)
+	2020-01-17_12:02:06 OP#35596.P3.  他是什麼線的下線, 不需要理會 "新開戶3日" 的條件, 直接把他們的會籍更新為 "尊悅 / 尊盈" 
 	2019-12-16_10:15:31 Order by 
+
 */
 )
 AS
@@ -21,6 +24,9 @@ exec sunerp.spq.GetAgentRuleGroupV4 '2100043860','N'
 exec sunerp.spq.GetAgentRuleGroupV4 N'[{"AgentCodeIn":"2100043860"},{"AgentCodeIn":"10000000010002"},{"AgentCodeIn":"10000000010090"}]'
 */
 BEGIN
+/*
+OP#35596.P3.  他是什麼線的下線, 不需要理會 "新開戶3日" 的條件, 直接把他們的會籍更新為 "尊悅 / 尊盈" 
+*/
 	SET @pIsManual = ISNULL(@pIsManual,'N');
 
 	CREATE TABLE #sParamInList_GetAgentRuleGroupV4
@@ -96,6 +102,10 @@ BEGIN
 	INSERT INTO #sRtnList_GetAgentRuleGroupV4(wAgentCodeIn, wRuleGroup, wHasFind)
 		SELECT wAgentCodeIn,NULL,'N' FROM #sParamInList_GetAgentRuleGroupV4
 
+	--先取得外線戶口
+		INSERT INTO  #sOtherLine_GetAgentRuleGroupV4 (wLineGrp)
+			SELECT wLineGrp FROM Rollsmary.[dbo].[fnAgentAccountTypeUpDownV4OtherLine]();
+
 
 	--所有股東
 	INSERT INTO #sAll_ShareAgentList_GetAgentRuleGroupV4(wAgentCodeIn, wAgentLevel)
@@ -104,7 +114,8 @@ BEGIN
 			FROM Rollsmary.dbo.mAgentBal mab WITH(NOLOCK)
 			INNER JOIN Rollsmary.dbo.mAgent ma WITH(NOLOCK)
 				ON ma.wAgentCodeIn = mab.wAgentCodeIn
-				LEFT JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) 
+				--2020-06-04_12:02:16 OJ組的人，進了太陽城， 即不再是外線(wLineGrp = 'O' AND wShareGrp = 'OJ'), 而O是外線， 所以要特別Handle
+				LEFT JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) AND ma.wShareGrp NOT IN('OJ')
 			WHERE (ISNULL(mab.wCapitalAmt, 0) + ISNULL(mab.wForeignCapitalAmt, 0)) > 0
 				AND ma.wStatus IN ('A', 'I')
 				AND sol.wLineGrp IS NULL
@@ -138,9 +149,6 @@ BEGIN
 
 	--N01_OTHER 外線
 	BEGIN				
-		--先取得外線戶口
-		INSERT INTO  #sOtherLine_GetAgentRuleGroupV4 (wLineGrp)
-			SELECT wLineGrp FROM Rollsmary.[dbo].[fnAgentAccountTypeUpDownV4OtherLine]();
  
 		UPDATE r
 			SET r.wHasFind = 'Y',
@@ -148,7 +156,7 @@ BEGIN
 				r.wRuleGroupDesc = N'#CC101A N01_OTHER 外線'			
 				FROM  #sRtnList_GetAgentRuleGroupV4 r
 				INNER JOIN Rollsmary.dbo.mAgent AS ma ON ma.wAgentCodeIn = r.wAgentCodeIn
-				INNER JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) -- 股東 & Agent也要Filter外線
+				INNER JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) AND ma.wShareGrp NOT IN('OJ') -- 股東 & Agent也要Filter外線
 				WHERE ma.wType = 'AGENT' AND  ma.wStatus IN ('A', 'I');	
 
 		--特別指定的外線
@@ -166,27 +174,45 @@ BEGIN
 			IF @pIsManual <> 'Y'
 			BEGIN
 				-- 最近3日先有轉碼既尊華會, 先skip唔睇
-				INSERT INTO #sNewAgentList_GetAgentRuleGroupV4(wAgentCodeIn)
-					SELECT ma.wAgentCodeIn			
-					FROM #sRtnList_GetAgentRuleGroupV4 r
-						INNER JOIN Rollsmary.dbo.mAgent ma ON r.wAgentCodeIn = ma.wAgentCodeIn
-					INNER JOIN Rollsmary.dbo.eRollTran ert WITH (NOLOCK)
-						ON ert.wAgentCodeIn = ma.wAgentCodeIn
-					WHERE 
-						r.wHasFind = 'N'
-						AND ma.wType = 'AGENT'
-						AND ma.wStatus IN('A','I')
-						AND ma.wAccountType = 'N01'		
-						AND ert.wProgramCentreRID IS NULL --OP#36675 Exclude Program Rolling(/本金/輸嬴數)
-					GROUP BY ma.wAgentCodeIn
-					HAVING DATEDIFF(DAY, MIN(ert.wInDateTime), dbo.fnUTC8Now()) < 3;
+				-- OP#35596.P3. 他是什麼線的下線, 不需要理會 "新開戶3日" 的條件, 直接把他們的會籍更新為 "尊悅 / 尊盈" 
 
+				;WITH cteNewRolling AS (
+					SELECT ma.wAgentCodeIn			
+						FROM #sRtnList_GetAgentRuleGroupV4 r
+							INNER JOIN Rollsmary.dbo.mAgent ma ON r.wAgentCodeIn = ma.wAgentCodeIn
+						INNER JOIN Rollsmary.dbo.eRollTran ert WITH (NOLOCK)
+							ON ert.wAgentCodeIn = ma.wAgentCodeIn
+						WHERE 
+							r.wHasFind = 'N'
+							AND ma.wType = 'AGENT'
+							AND ma.wStatus IN('A','I')
+							AND ma.wAccountType = 'N01'		
+							AND ert.wProgramCentreRID IS NULL--OP#36675 Exclude Program Rolling(/本金/輸嬴數)
+						GROUP BY ma.wAgentCodeIn
+						HAVING DATEDIFF(DAY, MIN(ert.wInDateTime), dbo.fnUTC8Now()) < 3
+				)
+				INSERT INTO #sNewAgentList_GetAgentRuleGroupV4(wAgentCodeIn)
+					SELECT cnr.wAgentCodeIn
+						FROM cteNewRolling cnr;
+					
+				--他是什麼線的下線, 不需要理會 "新開戶3日" 的條件, 直接把他們的會籍更新為 "尊悅 / 尊盈" 
+				;WITH cteLvlIsNotN01 AS (
+					--找Level 3上線(即自己不是Level 3 &Level 3的上線不是N01)
+					SELECT nal.wAgentCodeIn, mal.wLvlAgentCodeIn
+						FROM #sNewAgentList_GetAgentRuleGroupV4 nal
+						INNER JOIN Rollsmary.dbo.mAgentLevel AS mal ON mal.wAgentCodeIn = nal.wAgentCodeIn
+						INNER JOIN Rollsmary.dbo.mAgent AS ma ON ma.wAgentCodeIn = nal.wAgentCodeIn
+						INNER JOIN Rollsmary.dbo.mAgent AS lvlMa on lvlMa.wAgentCodeIn = mal.wLvlAgentCodeIn
+						WHERE ma.wAgentLevel <> 3 AND  mal.wAgentLevel = 3 AND  mal.wExpireYearMth = '' AND  ISNULL(lvlMa.wAccountType,'') <> 'N01'
+				)
 				UPDATE r
 					SET   r.wHasFind = 'Y',
 						  r.wRuleGroup = 'N01_NEWROLLING',
 						  r.wRuleGroupDesc = N'#CC101B 非手動計算, 最近3日先有轉碼既尊華會, 先skip唔睇'		
 					 FROM #sRtnList_GetAgentRuleGroupV4 AS r
 					 INNER JOIN #sNewAgentList_GetAgentRuleGroupV4 nal ON r.wAgentCodeIn = nal.wAgentCodeIn
+					 LEFT JOIN  cteLvlIsNotN01 clin ON clin.wAgentCodeIn = nal.wAgentCodeIn
+					 WHERE clin.wAgentCodeIn IS NULL --上線已經判斷了身份, 便不是新開戶
 			END
 		END
 	END
@@ -265,7 +291,7 @@ BEGIN
 					SELECT ma.wAgentCodeIn, --第3層代理
 					      wSysRemark = CONCAT(N'#CA101B 上層代理來自:wAgentCodeIn=',ma.wAgentCodeIn, ' Level=',ma.wAgentLevel)
 						FROM Rollsmary.dbo.mAgent ma
-						LEFT JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) 
+						LEFT JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp)  AND ma.wShareGrp NOT IN('OJ') 
 						WHERE 
 							ma.wAgentType = 'AGENT'
 							AND ma.wType = 'AGENT'
@@ -317,7 +343,7 @@ BEGIN
 					SELECT ma.wAgentCodeIn 
 					FROM Rollsmary.dbo.mAgent ma
 					LEFT JOIN #sAll_ShareAgentList_GetAgentRuleGroupV4 sasl ON sasl.wAgentCodeIn = ma.wAgentCodeIn
-					LEFT JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) 
+					LEFT JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) AND ma.wShareGrp NOT IN('OJ') 
 					WHERE 
 						ma.wAgentType = 'GAMBLERS'
 						AND ma.wType = 'AGENT'
@@ -392,7 +418,7 @@ BEGIN
 				;WITH ctetmpAgentList AS (			
 					SELECT ma.wAgentCodeIn 
 					FROM Rollsmary.dbo.mAgent ma
-					INNER JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) 		
+					INNER JOIN #sOtherLine_GetAgentRuleGroupV4  AS sol ON (ma.wLineGrp  = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) AND ma.wShareGrp NOT IN('OJ') 		
 					WHERE 
 						 ma.wType = 'AGENT'
 						AND ma.wAgentLevel = 3
@@ -479,6 +505,4 @@ BEGIN
 		DROP TABLE #sOtherLineList_GetAgentRuleGroupV4;
 END
 
-GO
-GRANT EXECUTE ON  [spq].[GetAgentRuleGroupV4] TO [ITUserSU]
 GO

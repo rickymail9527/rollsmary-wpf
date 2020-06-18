@@ -5,7 +5,7 @@ GO
 CREATE PROCEDURE [spa].[SetPitFoodOrder]
 	@pXMLOrder			XML,
 	@pXMLOrderDtl		XML,
-	@pActionType	CHAR(1), -- I/U/D
+	@pActionType		CHAR(1), -- I/U/D
     @pMainCompNo		INT,     
 	@pTestMode			INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
     @pErrCode			INT = 0 OUTPUT,
@@ -18,39 +18,56 @@ BEGIN
 	SET NOCOUNT ON;
 	DECLARE
     	@sBeginTranCount		INT = 0,
-		@sXML_FoodOrder				XML,
-		@sXML_FoodOrderDtl				XML,
+		@sXML_FoodOrder			XML,
+		@sXML_FoodOrderDtl		XML,
 		@sOrderNo				VARCHAR(20),
-		@sUpdDT					DATETIME2(7) = dbo.fnUTC8Now()
+		@sUpdDT					DATETIME2(7) = dbo.fnUTC8Now(),
+		@sLoopStart				INT = 1,
+		@sLoopCount				INT = 1,
+		@sCurrSeqNo				INT,
+		@sOrderCompNo			INT
 		
 
 	DECLARE @vDataSet_PitTranFoodOrder TABLE
 	(
-		RowID BIGINT,
-		CompNo INT,
-		CageCodeIn VARCHAR(14),
-		AgentCodeIn	VARCHAR(14),
-		CustType VARCHAR(10),
-		CustReferRID BIGINT,
-		CustName NVARCHAR(50),
-		LocationRID BIGINT,
-		RecStatus CHAR(1),
-		UpdBy BIGINT,
-		UpdDT DATETIME2(7)
+		wRowNum             BIGINT IDENTITY(1, 1) PRIMARY KEY,
+		RowID				BIGINT,
+		CompNo				INT,
+		CageCodeIn			VARCHAR(14),
+		AgentCodeIn			VARCHAR(14),
+		CustType			VARCHAR(10),
+		CustReferRID		BIGINT,
+		CustName			NVARCHAR(50),
+		LocationName		NVARCHAR(500), 
+		RecStatus			CHAR(1),
+		UpdBy				BIGINT,
+		UpdDT				DATETIME2(7),
+		SeqNo				INT,
+		OrderTranNo			VARCHAR(20)
 	);
 
 	DECLARE @vDataSet_PitTranFoodOrderDtl TABLE
 	(
-		RowID BIGINT,
-		PitTranFoodOrderRID BIGINT,
-		OrderItemRID BIGINT,
-		Qty INT,
-		Amt NUMERIC(18, 4),
-		Remark NVARCHAR(50),
-		UpdBy BIGINT,
-		UpdDT DATETIME2(7),
-		RecordState NVARCHAR(1)
+		RowID					BIGINT,
+		PitTranFoodOrderRID		BIGINT,
+		OrderItemRID			BIGINT,
+		Qty						INT,
+		Amt						NUMERIC(18, 4),
+		Remark					NVARCHAR(50),
+		RecStatus				CHAR(1),
+		UpdBy					BIGINT,
+		UpdDT					DATETIME2(7),
+		SeqNo					INT,
+		RecordState				VARCHAR(1)
 	);
+	
+	CREATE TABLE #sRowID (
+		RowID BIGINT
+	)
+
+	CREATE TABLE #sRtnRowID (
+		RowID BIGINT
+	)
 
 	SET @sBeginTranCount = @@trancount;
     SELECT @pErrCode = 0, @pErrMsg = '';
@@ -64,22 +81,27 @@ BEGIN
 		CustType,
 		CustReferRID,
 		CustName,
-		LocationRID,
+		LocationName, -- updated on 16/04/2020
 		RecStatus,
 		UpdBy,
-		UpdDT
+		UpdDT,
+		SeqNo,
+		OrderTranNo
 	)
-	SELECT RowID = T.tmp.value('@RowID', 'BIGINT'),
-			CompNo = T.tmp.value('@CompNo', 'INT'),
-			CageCodeIn = T.tmp.value('@CageCodeIn', 'VARCHAR(14)'),
-			AgentCodeIn = T.tmp.value('@AgentCodeIn', 'VARCHAR(14)'),
-			CustType = T.tmp.value('@CustType', 'VARCHAR(10)'),
-			CustReferRID = T.tmp.value('@CustReferRID', 'BIGINT'),
-			CustName = T.tmp.value('@CustName', 'NVARCHAR(50)'),
-			LocationRID = T.tmp.value('@LocationRID', 'BIGINT'),
-			RecStatus = T.tmp.value('@RecStatus', 'CHAR(1)'),
-			UpdBy = T.tmp.value('@UpdBy', 'BIGINT'),
-			UpdDT = T.tmp.value('@UpdDT', 'DATETIME2(7)')
+	SELECT 
+		RowID			= T.tmp.value('@RowID',			'BIGINT'),
+		CompNo			= T.tmp.value('@CompNo',		'INT'),
+		CageCodeIn		= T.tmp.value('@CageCodeIn',	'VARCHAR(14)'),
+		AgentCodeIn		= T.tmp.value('@AgentCodeIn',	'VARCHAR(14)'),
+		CustType		= T.tmp.value('@CustType',		'VARCHAR(10)'),
+		CustReferRID	= T.tmp.value('@CustReferRID',	'BIGINT'),
+		CustName		= T.tmp.value('@CustName',		'NVARCHAR(50)'),
+		LocationName	= T.tmp.value('@LocationName',	'NVARCHAR(500)'), -- updated on 16/04/2020
+		RecStatus		= T.tmp.value('@RecStatus',		'CHAR(1)'),
+		UpdBy			= T.tmp.value('@UpdBy',			'BIGINT'),
+		UpdDT			= T.tmp.value('@UpdDT',			'DATETIME2(7)'),
+		SeqNo			= T.tmp.value('@SeqNo',			'INT'),
+		OrderTranNo		= T.tmp.value('@OrderTranNo',	'VARCHAR(20)')
 	FROM @pXMLOrder.nodes('/DataSet/Record') T(tmp)
 	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
 
@@ -91,278 +113,137 @@ BEGIN
 		Qty,
 		Amt,
 		Remark,
+		RecStatus,
 		UpdBy,
 		UpdDT,
+		SeqNo,
 		RecordState
 	)
-	SELECT RowID = T.tmp.value('@RowID', 'BIGINT'),
-		   PitTranFoodOrderRID = T.tmp.value('@PitTranFoodOrderRID', 'BIGINT'),
-		   OrderItemRID = T.tmp.value('@OrderItemRID', 'BIGINT'),
-		   Qty = T.tmp.value('@Qty', 'INT'),
-		   Amt = T.tmp.value('@Amt', 'NUMERIC(18, 4)'),
-		   Remark = T.tmp.value('@Remark', 'NVARCHAR(50)'),
-		   UpdBy = T.tmp.value('@UpdBy', 'BIGINT'),
-		   UpdDT = T.tmp.value('@UpdDT', 'DATETIME2(7)'),
-		   RecordState = T.tmp.value('@RecordState', 'NVARCHAR(1)')
+	SELECT 
+		RowID					= T.tmp.value('@RowID',					'BIGINT'),
+		PitTranFoodOrderRID		= T.tmp.value('@PitTranFoodOrderRID',	'BIGINT'),
+		OrderItemRID			= T.tmp.value('@OrderItemRID',			'BIGINT'),
+		Qty						= T.tmp.value('@Qty',					'INT'),
+		Amt						= T.tmp.value('@Amt',					'NUMERIC(18, 4)'),
+		Remark					= T.tmp.value('@Remark',				'NVARCHAR(50)'),
+		RecStatus				= T.tmp.value('@RecStatus',				'CHAR(1)'),
+		UpdBy					= T.tmp.value('@UpdBy',					'BIGINT'),
+		UpdDT					= T.tmp.value('@UpdDT',					'DATETIME2(7)'),
+		SeqNo					= T.tmp.value('@SeqNo',					'INT'),
+		RecordState				= T.tmp.value('@RecordState',			'NVARCHAR(1)')
 	FROM @pXMLOrderDtl.nodes('/DataSet/Record') T(tmp)
 	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
 
-	CREATE TABLE #sPitTranFoodOrder (
-		RowID BIGINT,
-		CompNo INT,
-		CageCodeIn VARCHAR(14),
-		OrderTranNo VARCHAR(20),
-		AgentCodeIn	VARCHAR(14),
-		CustType VARCHAR(10),
-		CustReferRID BIGINT,
-		CustName NVARCHAR(50),
-		LocationRID BIGINT,
-		CrtTimestamp DATETIME2(7),
-		RecStatus CHAR(1),
-		UpdBy BIGINT,
-		UpdDT DATETIME2(7)
-	)
-
-	CREATE TABLE #sPitTranFoodOrderDtl (
-		RowID BIGINT,
-		PitTranFoodOrderRID BIGINT,
-		OrderItemRID BIGINT,
-		Qty INT,
-		Amt NUMERIC(18, 4),
-		Remark NVARCHAR(50),
-		UpdBy BIGINT,
-		UpdDT DATETIME2(7),
-		RecordState CHAR(1)
-	)
-
-	CREATE TABLE #sRowID (
-		RowID BIGINT
-	)
-	
 	BEGIN TRY
 	    -- Try to make the transaction scope as small as possible to reduce locking
+		IF @sBeginTranCount = 0 BEGIN
+			 BEGIN TRAN
+		END
 
-      
-				        
+		SET @sLoopStart = 1
+		SELECT @sLoopCount = COUNT(*) FROM @vDataSet_PitTranFoodOrder vdsptfo
+
+		WHILE (@sLoopStart <= @sLoopCount)
+		BEGIN
 	
 			SET @sOrderNo = ''
-			exec [spa].[GetAutoGenRefNo] 0, '', '', 'FO', @sOrderNo output;
+			SELECT 
+				@sCurrSeqNo = vdsptfo.SeqNo,
+				@sOrderCompNo = vdsptfo.CompNo,
+				@sOrderNo = ISNULL(vdsptfo.OrderTranNo, '')
+			FROM @vDataSet_PitTranFoodOrder vdsptfo
+			WHERE vdsptfo.wRowNum = @sLoopStart
 
-					;WITH ctePitTranFoodOrder AS (
-					SELECT 
-					0 AS RowID,
-				    vsptrfo.CompNo,
-					vsptrfo.CageCodeIn,
-					@sOrderNo AS OrderTranNo,
-					AgentCodeIn,
-				    vsptrfo.CustType,
-					vsptrfo.CustReferRID,
-					vsptrfo.CustName,
-					vsptrfo.LocationRID,
-					dbo.fnUTC8Now() AS CrtTimestamp,
-					vsptrfo.RecStatus,
-				    vsptrfo.UpdBy,
-				    @sUpdDT AS UpdDT,
-					'I' AS RecordState
-					FROM @vDataSet_PitTranFoodOrder vsptrfo
-					WHERE
-					vsptrfo.RowID = 0 AND @pActionType = 'I'
-					UNION ALL            
-					SELECT 
-					vsptrfo.RowID,
-					ptfo.CompNo,
-					ptfo.CageCodeIn,
-					ptfo.OrderTranNo,
-					ptfo.AgentCodeIn,
-				    vsptrfo.CustType,
-					vsptrfo.CustReferRID,
-					vsptrfo.CustName,
-					vsptrfo.LocationRID,
-					ptfo.CrtTimestamp,
-					vsptrfo.RecStatus,
-				    vsptrfo.UpdBy,
-				    @sUpdDT AS UpdDT,
-					'U' AS RecordState
-					FROM @vDataSet_PitTranFoodOrder vsptrfo
-					INNER JOIN dbo.PitTranFoodOrder ptfo
-					ON ptfo.RowID = vsptrfo.RowID
-					WHERE vsptrfo.RowID > 0 AND @pActionType = 'U'
-				)
+			IF (@sOrderNo = '')
+			BEGIN
+				EXEC [spa].[GetAutoGenRefNo] @sOrderCompNo, '', '', 'FO', @sOrderNo output;
+			END
 
-                INSERT  INTO #sPitTranFoodOrder
-                (
-                    RowID,
-                    CompNo,
-                    CageCodeIn,
-                    OrderTranNo,
-					AgentCodeIn,
-                    CustType,
-                    CustReferRID,
-                    CustName,
-                    LocationRID,
-                    CrtTimestamp,
-                    RecStatus,
-                    UpdBy,
-                    UpdDT
-                   
-                )           
-                SELECT  
-					cptfo.RowID,
-                    cptfo.CompNo,
-                    cptfo.CageCodeIn,
-                    cptfo.OrderTranNo,
-					cptfo.AgentCodeIn,
-                    cptfo.CustType,
-                    cptfo.CustReferRID,
-                    cptfo.CustName,
-                    cptfo.LocationRID,
-                    cptfo.CrtTimestamp,
-                    cptfo.RecStatus,
-                    cptfo.UpdBy,
-                    cptfo.UpdDT
-                 
-                FROM ctePitTranFoodOrder cptfo
-
-
-
-				SET @sXML_FoodOrder = ''
-				SELECT @sXML_FoodOrder = (
-					SELECT 
- 					sptfo.RowID,
-                    sptfo.CompNo,
-                    sptfo.CageCodeIn,
-                    sptfo.OrderTranNo,
-					sptfo.AgentCodeIn,
-                    sptfo.CustType,
-                    sptfo.CustReferRID,
-                    sptfo.CustName,
-                    sptfo.LocationRID,
-                    sptfo.CrtTimestamp,
-                    sptfo.RecStatus,
-                    sptfo.UpdBy,
-                    sptfo.UpdDT
-					FROM #sPitTranFoodOrder sptfo
-					FOR XML RAW('Record'),
-						ROOT('DataSet')
-					);	
-
-
-			 IF @sBeginTranCount = 0 BEGIN
-			 BEGIN TRAN
-			 END
-			
-				INSERT INTO #sRowID
-				(
-				    RowID
-				)	
-				EXEC spa.SetPitTranFoodOrder @pXML = @sXML_FoodOrder,                 -- xml
-				                             @pActionType = @pActionType,            -- char(1)
-				                             @pMainCompNo = @pMainCompNo,             -- int
-				                             @pTestMode = @pTestMode,               -- int
-				                             @pIsReturnRID = 'Y',           -- char(1)
-				                             @pNonceToken = '',            -- varchar(64)
-				                             @pErrCode = @pErrCode OUTPUT, -- int
-				                             @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-
-				IF @pErrCode > 0 BEGIN
-					RAISERROR (@pErrMsg, 16, 1);
-				END
-				
-
-				UPDATE vsptrfod 
-				SET PitTranFoodOrderRID = sr.RowID  from @vDataSet_PitTranFoodOrderDtl vsptrfod
-				INNER JOIN #sRowID sr ON 1 = 1
-
-		
-					;WITH ctePitTranFoodOrderDtl AS (
-					SELECT 
-					0 AS RowID,
-					vsptrfod.PitTranFoodOrderRID,
-					vsptrfod.OrderItemRID,
-					vsptrfod.Qty,
-					vsptrfod.Amt,
-					vsptrfod.Remark,
-					vsptrfod.UpdBy,
-					@sUpdDT AS UpdDT,
-					'I' AS RecordState
-					FROM @vDataSet_PitTranFoodOrderDtl vsptrfod
-					INNER JOIN #sRowID sr ON 1 = 1
-					WHERE
-					vsptrfod.RowID = 0 AND vsptrfod.RecordState = 'I'
-					UNION ALL            
-					SELECT 
-					vsptrfod.RowID,
-					ptfod.PitTranFoodOrderRID,
-					vsptrfod.OrderItemRID,
-					vsptrfod.Qty,
-					vsptrfod.Amt,
-					vsptrfod.Remark,
-					vsptrfod.UpdBy,
-				    @sUpdDT AS UpdDT,
-					'U' AS RecordState
-					FROM @vDataSet_PitTranFoodOrderDtl vsptrfod
-					INNER JOIN dbo.PitTranFoodOrderDtl ptfod
-					ON ptfod.RowID = vsptrfod.RowID
-					WHERE vsptrfod.RowID > 0 AND vsptrfod.PitTranFoodOrderRID > 0 AND vsptrfod.RecordState = 'U'
-				)
-
-				INSERT INTO #sPitTranFoodOrderDtl
-				(
-				    RowID,
-				    PitTranFoodOrderRID,
-				    OrderItemRID,
-				    Qty,
-				    Amt,
-				    Remark,
-				    UpdBy,
-				    UpdDT,
-				    RecordState
-				)
+			SET @sXML_FoodOrder = ''
+			SELECT @sXML_FoodOrder = (
 				SELECT 
-					RowID,
-					PitTranFoodOrderRID,
-					OrderItemRID,
-					Qty,
-					Amt,
-					Remark,
-					UpdBy,
-					UpdDT,
-					RecordState
-				FROM ctePitTranFoodOrderDtl
+					vdsptfo.RowID,
+					vdsptfo.CompNo,
+					vdsptfo.CageCodeIn,
+					CASE WHEN ISNULL(vdsptfo.OrderTranNo, '') = '' THEN @sOrderNo ELSE vdsptfo.OrderTranNo END AS OrderTranNo,
+					vdsptfo.AgentCodeIn,
+					vdsptfo.CustType,
+					vdsptfo.CustReferRID,
+					vdsptfo.CustName,
+					vdsptfo.LocationName,
+					dbo.fnUTC8Now() AS CrtTimestamp,
+					vdsptfo.RecStatus,
+					vdsptfo.UpdBy,
+					@sUpdDT AS UpdDT
+				FROM @vDataSet_PitTranFoodOrder vdsptfo
+				WHERE vdsptfo.wRowNum = @sLoopStart
+				FOR XML RAW('Record'), ROOT('DataSet')
+				);
 
-	
-				SET @sXML_FoodOrderDtl = ''
-				SELECT @sXML_FoodOrderDtl = (
-					SELECT 
- 					sptfod.RowID,
-					sptfod.PitTranFoodOrderRID,
-					sptfod.OrderItemRID,
-					sptfod.Qty,
-					sptfod.Amt,
-					sptfod.Remark,
-					sptfod.UpdBy,
-					sptfod.UpdDT,
-					sptfod.RecordState
-					FROM #sPitTranFoodOrderDtl sptfod
-					FOR XML RAW('Record'),
-						ROOT('DataSet')
-					);	
+			TRUNCATE TABLE #sRowID
+			INSERT INTO #sRowID
+			(
+				RowID
+			)	
+			EXEC spa.SetPitTranFoodOrder @pXML = @sXML_FoodOrder,                 -- xml
+				                         @pActionType = @pActionType,            -- char(1)
+				                         @pMainCompNo = @pMainCompNo,             -- int
+				                         @pTestMode = @pTestMode,               -- int
+				                         @pIsReturnRID = 'Y',           -- char(1)
+				                         @pNonceToken = '',            -- varchar(64)
+				                         @pErrCode = @pErrCode OUTPUT, -- int
+				                         @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 
+			IF @pErrCode > 0 BEGIN
+				RAISERROR (@pErrMsg, 16, 1);
+			END
 
-				EXEC spa.SetPitTranFoodOrderDtl @pXML = @sXML_FoodOrderDtl,                 -- xml
-				                                @pMainCompNo = @pMainCompNo,             -- int
-				                                @pTestMode = @pTestMode,               -- int
-				                                @pIsReturnRID = 'N',           -- char(1)
-				                                @pNonceToken = '',            -- varchar(64)
-				                                @pErrCode = @pErrCode OUTPUT, -- int
-				                                @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+			INSERT INTO #sRtnRowID
+			(
+			    RowID
+			)
+			SELECT * FROM #sRowID sri
+
+			UPDATE vdsptfod 
+			SET vdsptfod.PitTranFoodOrderRID = sr.RowID  
+			FROM @vDataSet_PitTranFoodOrderDtl vdsptfod, #sRowID sr
+			WHERE vdsptfod.SeqNo = @sCurrSeqNo
+
+			SET @sXML_FoodOrderDtl = ''
+			SELECT @sXML_FoodOrderDtl = (
+				SELECT 
+					vdsptfod.RowID,
+                    vdsptfod.PitTranFoodOrderRID,
+                    vdsptfod.OrderItemRID,
+                    vdsptfod.Qty,
+                    vdsptfod.Amt,
+                    vdsptfod.Remark,
+					vdsptfod.RecStatus,
+                    vdsptfod.UpdBy,
+                    @sUpdDT AS UpdDT,
+                    vdsptfod.RecordState 
+				FROM @vDataSet_PitTranFoodOrderDtl vdsptfod
+				WHERE vdsptfod.SeqNo = @sCurrSeqNo
+				FOR XML RAW('Record'),	ROOT('DataSet')
+				);
+
+			EXEC spa.SetPitTranFoodOrderDtl @pXML = @sXML_FoodOrderDtl,                 -- xml
+			                                @pMainCompNo = @pMainCompNo,             -- int
+			                                @pTestMode = @pTestMode,               -- int
+			                                @pIsReturnRID = 'N',           -- char(1)
+			                                @pNonceToken = '',            -- varchar(64)
+			                                @pErrCode = @pErrCode OUTPUT, -- int
+			                                @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 			
 
-				IF @pErrCode > 0 BEGIN
-					RAISERROR (@pErrMsg, 16, 1);
-				END
+			IF @pErrCode > 0 BEGIN
+				RAISERROR (@pErrMsg, 16, 1);
+			END
 
+			SET @sLoopStart = @sLoopStart + 1	
+		END
 
+		SELECT srri.RowID FROM #sRtnRowID srri
 
 	    IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
             IF @pTestMode = 1
@@ -370,7 +251,6 @@ BEGIN
             ELSE
                 COMMIT;
         END
-		
     END TRY
     BEGIN CATCH
 		DECLARE 
@@ -397,32 +277,21 @@ BEGIN
         IF @sBeginTranCount = 0 BEGIN
 			IF @xstate <> 0
             ROLLBACK;
-			        
+			   
+		SELECT @sErrorMessage
+
         -- Write Log
   		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @sErrorMessage, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
 		END
 		ELSE
-				THROW
+			THROW
     END CATCH
-
-	IF OBJECT_ID('tempdb..#sPitTranFoodOrder') IS NOT NULL 
-		DROP TABLE #sPitTranFoodOrder
-
-	IF OBJECT_ID('tempdb..#sPitTranFoodOrderDtl') IS NOT NULL 
-		DROP TABLE #sPitTranFoodOrderDtl
 
 	IF OBJECT_ID('tempdb..#sRowID') IS NOT NULL 
 		DROP TABLE #sRowID
 
+	IF OBJECT_ID('tempdb..#sRtnRowID') IS NOT NULL 
+		DROP TABLE #sRtnRowID
+
 END
-
-
-
-
-
-
-
-
-
-
 GO

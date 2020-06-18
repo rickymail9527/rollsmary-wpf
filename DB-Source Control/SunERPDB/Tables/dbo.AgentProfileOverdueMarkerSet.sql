@@ -16,7 +16,7 @@ CREATE TABLE [dbo].[AgentProfileOverdueMarkerSet]
 [UpdDataAction] [int] NOT NULL CONSTRAINT [DF_AgentProfileOverdueMarkerSet_UpdDataAction] DEFAULT ((1)),
 [UpdUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileOverdueMarkerSet_UpdUUID] DEFAULT (''),
 [RecKey] [varchar] (36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_AgentProfileOverdueMarkerSet_RecKey] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -89,5 +89,5 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[AgentProfileOverdueMarkerSet] ADD CONSTRAINT [PK_AgentProfileOverdueMarkerSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentProfileOverdueMarkerSet] ADD CONSTRAINT [PK_AgentProfileOverdueMarkerSet] PRIMARY KEY CLUSTERED  ([RowID])
 GO

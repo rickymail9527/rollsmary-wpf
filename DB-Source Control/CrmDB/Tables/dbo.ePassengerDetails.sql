@@ -42,19 +42,19 @@ CREATE TABLE [dbo].[ePassengerDetails]
 [wOrderNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ePassengerDetails_wOrderNo] DEFAULT (''),
 [wExpiryDt] [datetime2] NOT NULL CONSTRAINT [DF_eHotelChange_wExpiryDt] DEFAULT ('0001-01-01 00:00:00.0000000'),
 [wOtherReason] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ePassengerDetails_wOtherReason] DEFAULT ('')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[ePassengerDetails] ADD CONSTRAINT [PK_ePassengerDetails] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[ePassengerDetails] ADD CONSTRAINT [PK_ePassengerDetails] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_ePassengerDetails06] ON [dbo].[ePassengerDetails] ([wBookingRid]) INCLUDE ([wPassengerBookingStatus], [wPersonRid], [wRouteRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_ePassengerDetails06] ON [dbo].[ePassengerDetails] ([wBookingRid]) INCLUDE ([wPassengerBookingStatus], [wPersonRid], [wRouteRid])
 GO
-CREATE NONCLUSTERED INDEX [PI_ePassengerDetails_02] ON [dbo].[ePassengerDetails] ([wBookingRid], [wStatus]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_ePassengerDetails_02] ON [dbo].[ePassengerDetails] ([wBookingRid], [wStatus])
 GO
-CREATE NONCLUSTERED INDEX [PI_ePassengerDetails_01] ON [dbo].[ePassengerDetails] ([wRoomBookingRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_ePassengerDetails_01] ON [dbo].[ePassengerDetails] ([wRoomBookingRid])
 GO
-CREATE NONCLUSTERED INDEX [PI_ePassengerDetails_03] ON [dbo].[ePassengerDetails] ([wStatus]) INCLUDE ([wBookingRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_ePassengerDetails_03] ON [dbo].[ePassengerDetails] ([wStatus]) INCLUDE ([wBookingRid])
 GO
-CREATE NONCLUSTERED INDEX [PI_ePassengerDetails04] ON [dbo].[ePassengerDetails] ([wStatus], [wPassengerBookingStatus]) INCLUDE ([RowID], [wBookingRid], [wPersonRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_ePassengerDetails04] ON [dbo].[ePassengerDetails] ([wStatus], [wPassengerBookingStatus]) INCLUDE ([RowID], [wBookingRid], [wPersonRid])
 GO
-CREATE NONCLUSTERED INDEX [PI_ePassengerDetails05] ON [dbo].[ePassengerDetails] ([wStatus], [wPassengerBookingStatus]) INCLUDE ([wBookingRid], [wPersonRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_ePassengerDetails05] ON [dbo].[ePassengerDetails] ([wStatus], [wPassengerBookingStatus]) INCLUDE ([wBookingRid], [wPersonRid])
 GO

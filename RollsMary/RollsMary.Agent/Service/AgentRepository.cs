@@ -3260,6 +3260,45 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public async Task<GetBlackListImportRp> GetBlackListImport(GetBlackListImportRt pRt) {
+            GetBlackListImportRp _rtn = new GetBlackListImportRp();
+            using (var _client = CreateClient()) {
+                try {
+                    //pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetBlackListImportAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetBlackListImport(List<BlackListImportDataModel> pBlackListImportData) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetBlackListImportAsync(new SetBlackListImportRt() { pBlackListImportData = pBlackListImportData.ToArray(), bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetBlackListByIDNoInEmployeeBlackListRp> GetBlackListByIDNoInEmployeeBlackList(GetBlackListByIDNoInEmployeeBlackListRt pRt) {
+            GetBlackListByIDNoInEmployeeBlackListRp _rtn = new GetBlackListByIDNoInEmployeeBlackListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBlackListByIDNoInEmployeeBlackListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
         #endregion BlackListLst
 
         #region SUNERP
@@ -3319,6 +3358,29 @@ namespace RollsMary.Agent.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SetProcessAgentAccountTypeAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetProcessManualAgentAccountTypeV4Rp> SetProcessManualAgentAccountTypeV4(SetProcessManualAgentAccountTypeV4Rt pRt) {
+            SetProcessManualAgentAccountTypeV4Rp _rtn = new SetProcessManualAgentAccountTypeV4Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessManualAgentAccountTypeV4Async(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetAgentAccTypeInfoByAgentCodeInV4Rp> GetAgentAccTypeInfoByAgentCodeInV4(GetAgentAccTypeInfoByAgentCodeInV4Rt pRt) {
+            GetAgentAccTypeInfoByAgentCodeInV4Rp _rtn = new GetAgentAccTypeInfoByAgentCodeInV4Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentAccTypeInfoByAgentCodeInV4Async(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }
@@ -3398,11 +3460,23 @@ namespace RollsMary.Agent.Service {
         }
 
 
-        public GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
-            GetBlackListInfoByMatchKeyRp _rtn = new GetBlackListInfoByMatchKeyRp();
+        public GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rtn = new GetBlackListInfoByMatchKeyV2Rp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetBlackListInfoByMatchKey(pRt);
+                    _rtn = _client.GetBlackListInfoByMatchKeyV2(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2Async(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rtn = new GetBlackListInfoByMatchKeyV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBlackListInfoByMatchKeyV2Async(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }
@@ -3433,6 +3507,39 @@ namespace RollsMary.Agent.Service {
             }
 
             return _rtn;
+        }
+
+        public CheckAgentAccAppFormVisibilityRp CheckAgentAccAppFormVisibility(CheckAgentAccAppFormVisibilityRt pRt) {
+            CheckAgentAccAppFormVisibilityRp _rtn = new CheckAgentAccAppFormVisibilityRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.CheckAgentAccAppFormVisibility(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+        public GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.GetLookUpItemListByTypes(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
+
+        public async Task<SetProcessImportManualAgentAccountTypeV4Rp> SetProcessImportManualAgentAccountTypeV4(SetProcessImportManualAgentAccountTypeV4Rt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.SetProcessImportManualAgentAccountTypeV4Async(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
         }
     }
 }

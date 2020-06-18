@@ -47,6 +47,10 @@ BEGIN
 		,wIOURid = iou.wRefRID
 		,wIOUType = iou.wMType
 		,iou.wTranType
+		,iou.wRateType
+		,iou.wFxRate
+		,iou.wSourceCurrCode
+		,iou.wSourceFxRate
 	FROM dbo.mAgentIOU iou
 	INNER JOIN cteFilterAgent fa
 		ON iou.wAgentCodeIn = fa.wAgentCodeIn
@@ -61,4 +65,5 @@ BEGIN
 		AND iou.wCurrCode = @pCurrCode
 		AND wOutstanding > wFreezeAmt
 END
+
 GO

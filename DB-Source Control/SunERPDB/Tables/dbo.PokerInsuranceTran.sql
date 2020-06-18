@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[PokerInsuranceTran]
 [UpdDT] [datetime2] NOT NULL,
 [CrtBy] [bigint] NOT NULL,
 [CrtTimestamp] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[PokerInsuranceTran] ADD CONSTRAINT [PK_PokerInsuranceTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PokerInsuranceTran] ADD CONSTRAINT [PK_PokerInsuranceTran] PRIMARY KEY CLUSTERED  ([RowID])
 GO

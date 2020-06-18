@@ -2,11 +2,12 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE  PROCEDURE [spq].[GetRptBlackListByFilter]
+CREATE PROCEDURE [spq].[GetRptBlackListByFilter]
     (
 	/*
 	 	版面: 戶口-->黑名單管理->匯出報表 
 		2020-02-19 OP#36299 FEATURE 黑名單管理優化
+		2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 	*/
       @pBlackListName NVARCHAR(50),
       @pBlackListTransliterate NVARCHAR(50) ,
@@ -14,7 +15,7 @@ CREATE  PROCEDURE [spq].[GetRptBlackListByFilter]
       @pBeginBirthDate AS DATETIME,
       @pEndBirthDate AS DATETIME,
       @pIDTypeName NVARCHAR(30) ,
-      @pIDNo NVARCHAR(30) ,
+      @pIDNo VARCHAR(100) ,
 	  @pBlackListType NVARCHAR(10),
 	  @pProhibitBeginDate  DATETIME,
 	  @pProhibitEndDate  DATETIME
@@ -26,7 +27,7 @@ CREATE  PROCEDURE [spq].[GetRptBlackListByFilter]
 					@pBeginBirthDate= null, -- datetime
 					@pEndBirthDate=null, -- datetime
 					@pIDTypeName=N'', -- nvarchar(30)
-					@pIDNo=N'', -- nvarchar(30)
+					@pIDNo='', -- varchar(100)
 					@pBlackListType=N'', -- nvarchar(10)
 					@pProhibitBeginDate= null, -- datetime
 					@pProhibitEndDate= null -- datetime

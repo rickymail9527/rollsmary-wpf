@@ -95,7 +95,9 @@ BEGIN
 		@wMType			VARCHAR(10),
 		@wIOURefNo		VARCHAR(15),
 		@wLocationGrp	VARCHAR(15),
-        @wLineGrp		NVARCHAR(10)
+        @wLineGrp		NVARCHAR(10),
+		@wShift			CHAR(1),
+		@wIsInterest	CHAR(1)
 
     select * into #Inserted from Inserted 
 
@@ -109,12 +111,12 @@ BEGIN
 
 	declare cuTemp cursor for
 		select RowID, wCompNo, wCageCodeIn, wCounter, wAgentCodeIn, CASE WHEN wTranType = 'CS' THEN 1 ELSE -1 END * wAmount, wTranType, wType, wCurDateTime ,wLinkRefNo, wDate, wIOURid, wIOUType, wIOURefNo,wCurrCode,wFxRate, CASE WHEN wTranType = 'CS' THEN 1 ELSE -1 END * wAmountHKD
-			, isnull(wLineGrp,'')
+			, isnull(wLineGrp,''), wShift, wIsInterest
 			from #Inserted 
 			order by wCurDateTime 
 	open cuTemp
     fetch from cuTemp into @RowId, @wCompNo, @wCageCodeIn, @wCounter, @wAgentCodeIn, @wAmount, @wTranType, @wType, @wCurDateTime,@wLinkRefNo, @wDate, @wIOURid, @wMType, @wIOURefNo,@wCurrCode,@wFxRate,@wAmountHKD
-    ,@wLineGrp
+    ,@wLineGrp,@wShift,@wIsInterest
 	while @@FETCH_STATUS = 0 begin
     
     	-- UPDATE mAgentBal for the current Balance for each Transaction
@@ -257,14 +259,44 @@ BEGIN
 		UPDATE
 			#Inserted
 		SET
-			wTotSetAmt = @wTotSetAmt,
-			wTotSetAmtHKD = @wTotSetAmt * ISNULL(wFxRate,1),
+			--wTotSetAmt = @wTotSetAmt,
+			--wTotSetAmtHKD = @wTotSetAmt * ISNULL(wFxRate,1),
 			wGrpTotAmt = @wGrpTotAmt,
 			wGrpTotAmtHKD = @wGrpTotAmt * ISNULL(wFxRate,1)
 		WHERE
 			RowID = @RowId
+
+		--OP#37985, 存卡和司警凍結存款單的時候需要記錄running bal，為了計算 存款回贈
+		IF @wType = 'H' AND @wIsInterest = 'Y'
+		BEGIN
+			DECLARE @sForIntXML XML,
+					@sForIntErrCode INT,
+					@sForIntErrMsg NVARCHAR(200)
+
+			SET @sForIntXML = (
+				SELECT @wAgentCodeIn AS wAgentCodeIn,
+					   @wCompNo AS wCompNo,
+					   @wCageCodeIn AS wCageCodeIn,
+					   @wCurDateTime AS wCurDateTime,
+					   @wDate AS wDate,
+					   @wShift AS wShift,
+					   @wTranType AS wTranType,
+					   'eCapitalTran' AS wRefTableName,
+					   @RowID AS wRefRID,
+					   IIF(@wTranType = 'CS',@wAmount,@wAmount * (-1)) AS wRefOrgAmt, 
+					   @wCurrCode AS wRefCurrCode
+				FROM #Inserted ct
+				FOR XML RAW('Record'), ROOT('DataSet')
+			);
+
+			--EXEC spa.SetProcessChipTranForInt @pXML = @sForIntXML,                 -- xml
+			--								  @pMainCompNo = @wCompNo,             -- int
+			--								  @pTestMode = 0,               -- int
+			--								  @pErrCode = @sForIntErrCode OUTPUT, -- int
+			--								  @pErrMsg = @sForIntErrMsg OUTPUT    -- nvarchar(200)
+		END
         
-    	FETCH FROM cuTemp INTO @RowId, @wCompNo, @wCageCodeIn, @wCounter, @wAgentCodeIn, @wAmount, @wTranType, @wType, @wCurDateTime,@wLinkRefNo, @wDate, @wIOURid, @wMType, @wIOURefNo,@wCurrCode,@wFxRate,@wAmountHKD, @wLineGrp
+    	FETCH FROM cuTemp INTO @RowId, @wCompNo, @wCageCodeIn, @wCounter, @wAgentCodeIn, @wAmount, @wTranType, @wType, @wCurDateTime,@wLinkRefNo, @wDate, @wIOURid, @wMType, @wIOURefNo,@wCurrCode,@wFxRate,@wAmountHKD, @wLineGrp, @wShift, @wIsInterest
     END
     
    	CLOSE cuTemp

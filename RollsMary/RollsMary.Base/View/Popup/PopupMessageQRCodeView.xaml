@@ -1,0 +1,103 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.Popup.PopupMessageQRCodeView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    MinWidth="500"
+    Loaded="BaseCore_Loaded"
+    mc:Ignorable="d ignore">
+
+    <Grid>
+        <Border BorderThickness="2">
+            <StackPanel Orientation="Vertical">
+
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <TextBlock
+                        Style="{StaticResource DataTextBlock}"
+                        Text="{x:Static lang:Lang.txtQRCode_Apps}"
+                        Visibility="{Binding VisHeaderMsg, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <TextBlock
+                        Foreground="Red"
+                        Style="{StaticResource DataTextBlock}"
+                        Text="{x:Static lang:Lang.txtQRCode_Apps_WrongInput}"
+                        Visibility="{Binding VisWrongAgentMsg, Converter={StaticResource BoolToVisibilityConverter}}" />
+                </StackPanel>
+
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtAgent}" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text=":" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wAgentCode}" />
+                    <TextBlock
+                        Foreground="Red"
+                        Style="{StaticResource DataTextBlock}"
+                        Text="{Binding wErrMsg}"
+                        Visibility="{Binding VisMissingAgent, Converter={StaticResource BoolToVisibilityConverter}}" />
+                </StackPanel>
+
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.txtQRCode_Apps_Sys_CName}" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text=":" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wSysCName}" />
+                    <StackPanel
+                        Margin="5,5,5,5"
+                        Orientation="Horizontal"
+                        Visibility="{Binding VisWrongAgentName, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="(" />
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.txtQRCode_Apps_Input_CName}" />
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text=":" />
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wCName}" />
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text=")" />
+                        <!--<TextBlock
+                    Foreground="Red"
+                    Style="{StaticResource DataTextBlock}"
+                    Text="{Binding wErrMsg}"
+                    Visibility="{Binding VisWrongAgentName, Converter={StaticResource BoolToVisibilityConverter}}" />-->
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.txtOperator}" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text=":" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wAuthorName}" />
+                </StackPanel>
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtTypeCode}" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text=":" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wServiceTypeName}" />
+                </StackPanel>
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.Amount}" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text=":" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wCurrCode}" />
+                </StackPanel>
+                <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.Remark}" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text=":" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{Binding wRemark}" />
+                </StackPanel>
+
+
+                <DockPanel Margin="5,5,5,5" LastChildFill="False">
+
+                    <StackPanel DockPanel.Dock="Left">
+                        <Button
+                            Background="Red"
+                            Command="{Binding SubmitCommand}"
+                            Content="{x:Static lang:Lang.txtQRCode_Submit}"
+                            Visibility="{Binding VisBtn, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Right">
+                        <Button Command="{Binding CancelCommand}" Content="{x:Static lang:Lang.txtQRCode_Cancel}" />
+                    </StackPanel>
+
+
+                </DockPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</local:BaseCore>

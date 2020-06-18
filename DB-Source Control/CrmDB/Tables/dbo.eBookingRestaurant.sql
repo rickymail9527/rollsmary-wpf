@@ -20,13 +20,13 @@ CREATE TABLE [dbo].[eBookingRestaurant]
 [wAdditionalExp] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eBookingRestaurant_wAdditionalExp] DEFAULT ('0'),
 [wAcceptBTM] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingRestaurant_wAcceptBTM] DEFAULT ('N'),
 [wUnqualifiedRid] [bigint] NOT NULL CONSTRAINT [DF_eBookingRestaurant_wUnqualifiedRid] DEFAULT ((0)),
-[wTravelAgencyRid] [bigint] NOT NULL CONSTRAINT [DF__eBookingR__wTrav__0D3AD6BB] DEFAULT ((-1)),
+[wTravelAgencyRid] [bigint] NOT NULL DEFAULT ((-1)),
 [wCurrCode] [varchar] (6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBookingR__wCurr__234BAA19] DEFAULT ('')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingRestaurant] ADD CONSTRAINT [PK_eRestaurantBooking] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingRestaurant] ADD CONSTRAINT [PK_eRestaurantBooking] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBookingRestaurant_01] ON [dbo].[eBookingRestaurant] ([wBookingRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBookingRestaurant_01] ON [dbo].[eBookingRestaurant] ([wBookingRid])
 GO
 ALTER TABLE [dbo].[eBookingRestaurant] ADD CONSTRAINT [FK_eRestaurantBooking_eBooking] FOREIGN KEY ([wBookingRid]) REFERENCES [dbo].[eBooking] ([RowID])
 GO

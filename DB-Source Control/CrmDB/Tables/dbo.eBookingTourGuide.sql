@@ -26,9 +26,9 @@ CREATE TABLE [dbo].[eBookingTourGuide]
 [wUpdBy] [bigint] NOT NULL,
 [wIsUseBlackCard] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingTour_wIsUseBlackCard] DEFAULT ('N'),
 [wUnqualifiedRid] [bigint] NOT NULL CONSTRAINT [DF_eBookingTourGuide_wUnqualifiedRid] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingTourGuide] ADD CONSTRAINT [PK_eBookingTour1] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingTourGuide] ADD CONSTRAINT [PK_eBookingTour1] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBookingTourGuide_01] ON [dbo].[eBookingTourGuide] ([wBookingRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBookingTourGuide_01] ON [dbo].[eBookingTourGuide] ([wBookingRid])
 GO

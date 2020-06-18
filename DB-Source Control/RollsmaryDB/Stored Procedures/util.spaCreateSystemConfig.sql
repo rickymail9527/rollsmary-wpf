@@ -2,14 +2,16 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [util].[spaCreateSystemConfig] (
 	/*
 		exec [util].[spaCreateSystemConfig] 'GEN_CURR_LIST'
 		exec [util].[spaCreateSystemConfig] 'CHECK_ROLLTRAN_FXRATE'
 		exec [util].[spaCreateSystemConfig] 'GEN_COMP_ACC'
+		exec [util].[spaCreateSystemConfig] 'GEN_SPECAPP_M_ACC'
+		exec [util].[spaCreateSystemConfig] 'GEN_BPLAYSET'  --2020-04-20_14:30:40 OP#35022,OP#38309 GEN B數佣金設定 因現時加了wYearMth按每月設定 每月5號會Gen 下月的
+	2020-04-29_14:45:08 OP#38309   月結自動複製B數佣金設定到下月 系統每月5號自動抄本月所有B數佣金setting新增到下月
 	*/
-	@pType VARCHAR(50) -- 'GEN_CURR_LIST'
+	@pType VARCHAR(50) -- 'GEN_CURR_LIST'				-- 'GEN_SPECAPP_M_ACC'(要在Sp Daily Call 加上新增的類型(自動生成) OP#16359 [好e投] 設定好E投 [特批M戶口]  20180206) 
 	)
 AS
 BEGIN
@@ -31,8 +33,21 @@ BEGIN
 
 		DECLARE @sYearMth VARCHAR(6)
 		DECLARE @sPrevYearMth VARCHAR(6)
-		DECLARE @sCurDate DATE
+		DECLARE @sCurDate DATE,
+				@sNow	DATETIME2(7) = dbo.fnUTC8Now();
 		
+		IF @pType = 'GEN_SPECAPP_M_ACC' OR @pType = 'GEN_COMP_ACC' BEGIN	-- 'GEN_SPECAPP_M_ACC'(要在Sp Daily Call 加上新增的類型(自動生成) OP#16359 [好e投] 設定好E投 [特批M戶口]  20180206) 
+			CREATE TABLE #sDataSet (
+					wRowNum BIGINT,
+					RowID BIGINT,
+					wType VARCHAR(30),
+					wValue NVARCHAR(30),
+					wYearMth VARCHAR(6),
+					wUpdBy BIGINT,
+					wRemark NVARCHAR(200)
+			)
+		END
+
 
 		SET @sCurDate = GETDATE()
 
@@ -278,15 +293,16 @@ BEGIN
 		IF (@pType = 'GEN_COMP_ACC')
 		BEGIN
 			
-			CREATE TABLE #sDataSet (
-				wRowNum BIGINT,
-				RowID BIGINT,
-				wType VARCHAR(30),
-				wValue NVARCHAR(30),
-				wYearMth VARCHAR(6),
-				wUpdBy BIGINT,
-				wRemark NVARCHAR(200)
-			)
+			-- 'GEN_SPECAPP_M_ACC'(要在Sp Daily Call 加上新增的類型(自動生成) OP#16359 [好e投] 設定好E投 [特批M戶口]  20180206) 
+			--CREATE TABLE #sDataSet (
+			--	wRowNum BIGINT,
+			--	RowID BIGINT,
+			--	wType VARCHAR(30),
+			--	wValue NVARCHAR(30),
+			--	wYearMth VARCHAR(6),
+			--	wUpdBy BIGINT,
+			--	wRemark NVARCHAR(200)
+			--)
 
 			SELECT @sYearMth = wYear + wMonth
 			FROM mSettlePeriod
@@ -361,6 +377,147 @@ BEGIN
 			--
 		END
         
+	-- (要在Sp Daily Call 加上新增的類型(自動生成) OP#16359 [好e投] 設定好E投 [特批M戶口]  20180206) 
+		IF (@pType = 'GEN_SPECAPP_M_ACC')
+		BEGIN	
+			SELECT @sYearMth = wYear + wMonth
+			FROM mSettlePeriod
+			WHERE wCompNo = 10
+				AND @sCurDate BETWEEN wStartDate AND wEndDate
+
+			IF (SELECT COUNT(1) FROM dbo.mAgentCategory mac WHERE mac.wType = 'SPECAPP_M_ACC' AND mac.wYearMth = @sYearMth) = 0
+			BEGIN
+				SELECT TOP 1 @sPrevYearMth = mac.wYearMth
+				FROM dbo.mAgentCategory mac
+				WHERE mac.wType = 'SPECAPP_M_ACC'
+					AND mac.wYearMth < @sYearMth
+				ORDER BY mac.wYearMth DESC
+				
+				INSERT INTO #sDataSet
+				        ( wRowNum ,
+				          RowID ,
+				          wType ,
+				          wValue ,
+				          wYearMth ,
+				          wUpdBy ,
+						  wRemark
+				        )
+				SELECT ROW_NUMBER() OVER ( ORDER BY RowID ),
+					   mac.RowID ,
+                       mac.wType ,
+                       mac.wValue ,
+                       @sYearMth ,
+                       1000000000 ,
+					   mac.wRemark
+				FROM dbo.mAgentCategory mac
+				WHERE mac.wYearMth = @sPrevYearMth
+					AND mac.wType = 'SPECAPP_M_ACC'
+
+				-- Set RowID by Sequence
+				UPDATE #sDataSet
+				SET RowID = 0;
+
+				SELECT @sRecCount = COUNT(*)
+				FROM #sDataSet
+
+				WHILE @sRuningIndex <= @sRecCount
+				BEGIN
+					EXEC spa.GetRowId 95, 'mAgentCategory', @sRowID OUTPUT
+
+					UPDATE #sDataSet
+					SET RowID = @sRowID
+					WHERE wRowNum = @sRuningIndex
+
+					SET @sRuningIndex = @sRuningIndex + 1;
+				END
+
+				INSERT INTO [dbo].[mAgentCategory] (
+					[RowID],
+					[wType],
+					[wValue],
+					[wYearMth],
+					[wUpdBy],
+					[wUpdDt],
+					[wRemark]
+					)
+				SELECT [RowID],
+					[wType],
+					[wValue],
+					[wYearMth],
+					[wUpdBy],
+					dbo.fnUTC8Now(),
+					[wRemark]
+				FROM #sDataSet
+
+			END
+			--
+		END
+
+		-- 'GEN_BPLAYSET'  --2020-04-20_14:30:40 GEN B數佣金設定 因現時加了wYearMth按每月設定
+		--2020-04-29_14:45:08 OP#38309   月結自動複製B數佣金設定到下月 系統每月5號自動抄本月所有B數佣金setting新增到下月
+		IF (@pType = 'GEN_BPLAYSET')
+		BEGIN
+			DECLARE @sNextYearMth VARCHAR(6);
+
+			SELECT @sYearMth = wYear + wMonth
+				FROM dbo.mSettlePeriod
+				WHERE wCompNo = 10
+					AND @sCurDate BETWEEN wStartDate AND wEndDate;
+
+			--下一個月
+			SELECT TOP 1 @sNextYearMth = FORMAT(DATEADD(MONTH, 1 , CAST(wYear + '-'+ wMonth + '-01' as DATE)),'yyyyMM')
+				FROM dbo.mSettlePeriod
+				WHERE wCompNo = 10
+					AND @sCurDate BETWEEN wStartDate AND wEndDate;
+
+			IF DATEPART(DAY,@sCurDate) >= 5   --每月5號生成， 如果5號沒有Gen到， 生成RUN時也會GEN
+				AND (SELECT COUNT(1) FROM dbo.mBPlaySet bs WHERE bs.wYearMth = @sNextYearMth) = 0  
+				AND EXISTS(SELECT * FROM dbo.mSettlePeriod msp WHERE msp.wCompNo = 10 AND msp.wYear + msp.wMonth = @sNextYearMth) --Check下一個月mSettlePeriod 存在才Gen
+			BEGIN
+				CREATE TABLE #sBPlaySet(
+					[RowID] [BIGINT] IDENTITY(1,1) NOT NULL,
+					[wCompNo] [INT] NOT NULL,
+					[wYearMth] [VARCHAR](6) NULL,
+					[wCapitalType] [VARCHAR](15) NOT NULL,
+					[wCustType] [CHAR](1) NOT NULL,
+					[wAgentRatio] [NUMERIC](18, 4) NOT NULL,
+					[wShareRatio] [NUMERIC](18, 4) NOT NULL,
+					[wCommRate] [NUMERIC](18, 4) NOT NULL,
+					[wEffectDate] [DATETIME2](7) NOT NULL,
+					[wExpireDate] [DATETIME2](7) NULL,
+					[wUpdBy] [BIGINT] NOT NULL,
+					[wUpdDt] [DATETIME2](7) NOT NULL,
+					[wForeignType] [CHAR](1) NULL,
+					[wForeignCommRate] [NUMERIC](18, 4) NULL,
+					[wPlayType] [VARCHAR](10) NULL,
+					[wChipCode] [VARCHAR](10) NULL,
+					[wCurrCode] [VARCHAR](3) NULL,
+					[wConsumeRate] [NUMERIC](18, 4) NULL,
+					[wIsDiffRate] [CHAR](1) NOT NULL
+				);							
+							
+				INSERT INTO #sBPlaySet (wCompNo, wYearMth, wCapitalType, wCustType, wAgentRatio, wShareRatio, wCommRate, 
+						wEffectDate, wExpireDate, wUpdBy, wUpdDt, wForeignType, wForeignCommRate, wPlayType, 
+						wChipCode, wCurrCode, wConsumeRate, wIsDiffRate)
+					SELECT bs.wCompNo, @sNextYearMth, bs.wCapitalType, bs.wCustType, bs.wAgentRatio, bs.wShareRatio, bs.wCommRate, 
+							bs.wEffectDate, bs.wExpireDate, bs.wUpdBy, bs.wUpdDt, bs.wForeignType, bs.wForeignCommRate, bs.wPlayType, 
+							bs.wChipCode, bs.wCurrCode, bs.wConsumeRate, bs.wIsDiffRate
+						FROM dbo.mBPlaySet bs
+						WHERE bs.wYearMth = @sYearMth AND (bs.wExpireDate IS NULL OR bs.wExpireDate > @sNow);--GEN未過期的
+						
+				INSERT INTO dbo.mBPlaySet(wCompNo, wYearMth, wCapitalType, wCustType, wAgentRatio, wShareRatio, wCommRate, 
+							wEffectDate, wExpireDate, wUpdBy, wUpdDt, wForeignType, wForeignCommRate, 
+							wPlayType, wChipCode, wCurrCode, wConsumeRate, wIsDiffRate)
+					SELECT bs.wCompNo, bs.wYearMth, bs.wCapitalType, bs.wCustType, bs.wAgentRatio, bs.wShareRatio, bs.wCommRate, 
+							bs.wEffectDate, bs.wExpireDate, bs.wUpdBy, @sNow, bs.wForeignType, bs.wForeignCommRate, 
+							bs.wPlayType, bs.wChipCode, bs.wCurrCode, bs.wConsumeRate, bs.wIsDiffRate
+						FROM #sBPlaySet bs;								
+
+			END
+			IF OBJECT_ID('tempdb..#sBPlaySet') IS NOT NULL
+				DROP TABLE #sBPlaySet;
+
+		END
 
 		IF @sBeginTranCount = 0
 			AND @@trancount > 0
@@ -375,9 +532,10 @@ BEGIN
 		IF @@trancount <> 0
 			ROLLBACK TRAN
 
-		SELECT error_message()
+		SELECT ERROR_MESSAGE()
 
 		RETURN - 1
 	END CATCH
 END
+
 GO

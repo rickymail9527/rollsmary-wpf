@@ -242,6 +242,7 @@ BEGIN
 			dbo.PitTran pt WITH (nolock)
 		where 
 			pt.RollTranNo in (Select wTranNo from cteRoll)
+			AND pt.RecStatus <>'D'
 		group by 
 			pt.RollTranNo
 	),cteAllRollTran AS					-- 20180530 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type 
@@ -249,24 +250,42 @@ BEGIN
 		Select wAgentCodeIn, wCompNo, wCageCodeIn, wTranNo, wCurrCode,wInDateTime,wOutDateTime , wShowType, wTelbSessionID from RollsMary.arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
 		UNION ALL
 		Select wAgentCodeIn, wCompNo, wCageCodeIn, wTranNo, wCurrCode,wInDateTime,wOutDateTime , wShowType, wTelbSessionID from RollsMary.dbo.eRollTran WITH (nolock)
-	), cteWinlossR_Cust as
+	), 
+	 ctePitTranCapitalAmt AS (
+		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
+		FROM  dbo.PitTranCapital  ptc 
+		WHERE ptc.RecType='Capital'
+		AND ptc.RecStatus = 'A'
+		GROUP BY ptc.PitTranRID
+    ),
+	 ctePitTranLevelAmt AS (
+		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
+		FROM  dbo.PitTranCapital  ptc 
+		WHERE ptc.RecType='Leave'
+		AND ptc.RecStatus = 'A'
+		GROUP BY ptc.PitTranRID
+	),
+	cteWinlossR_Cust as
 	(
 		Select pt.RollTranNo AS wRollTranNo
 			  ,ptc.ReferRID AS wCustomerRid
 			  ,pt.CheckInDT AS wRealStartTime
 			  ,pt.CheckOutDT AS wRealEndTime
-			  ,ptr.WinLoss AS wWinloss
-			  ,(CASE WHEN ISNULL(ert.wShowType, '') IN ('', 'BX', 'E') THEN ptr.WinLoss ELSE 0 END) AS wWinlossAPaly				  -- 20180530 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
-			  ,(CASE WHEN ISNULL(ert.wShowType, '') IN ('B', 'BG', 'BE') THEN ptr.WinLoss ELSE 0 END)  AS wWinlossBPlay			  -- 20180530 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type		
+			  ,(ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc1.CapitalAmt,0)) AS wWinloss
+			  ,(CASE WHEN ISNULL(ert.wShowType, '') IN ('', 'BX', 'E') THEN (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc1.CapitalAmt,0)) ELSE 0 END) AS wWinlossAPaly				  -- 20180530 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+			  ,(CASE WHEN ISNULL(ert.wShowType, '') IN ('B', 'BG', 'BE') THEN (ISNULL(ptl.LeaveAmt,0)- ISNULL(ptc1.CapitalAmt,0)) ELSE 0 END)  AS wWinlossBPlay			  -- 20180530 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type		
 		from 
 		dbo.PitTran pt with (nolock)
-		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
-		INNER JOIN dbo.PitTranCust ptc ON ptc.PitTranRID=pt.RowID
+		--LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
+		LEFT JOIN  ctePitTranCapitalAmt ptc1  ON ptc1.PitTranRID = pt.RowID
+	    LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
+		LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'
 		inner join 
 			cteWinloss d on d.wRollTranNo=pt.RollTranNo 
 								and d.wRealEndTime=pt .CheckOutDT 
 								and d.wUpdDt = pt.UpdDT 	
 		INNER JOIN RollsMary.dbo.eRollTran AS ert ON pt.RollTranNo = ert.wTranNo	-- 20180530 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type 
+		WHERE pt.RecStatus <>'D'
 	)
 	, cteWinlossR_EasyBet AS(--2018-03-01 OP#16195, [一熊API] 加返回好易投相關的數據 
 		SELECT r.wTranNo AS wRollTranNo, tt.wCustomerRid, NULL AS wRealStartTime, NULL AS wRealEndTime, SUM(ttieb.wWinLoss) AS wWinLoss,
@@ -286,9 +305,11 @@ BEGIN
 		SELECT wreb.wRollTranNo,wreb.wCustomerRid,wreb.wRealStartTime,wreb.wRealEndTime,wreb.wWinLoss,wreb.wWinLossAPlay,wreb.wWinLossBPlay  FROM cteWinlossR_EasyBet wreb
 	)
 	,ctePitTranCustType AS (
-		SELECT pt.RowID,pt.RollTranNo,ptc.CustType,ptc.CustName FROM dbo.PitTran pt INNER JOIN dbo.PitTranCust ptc ON ptc.PitTranRID=pt.RowID
+		SELECT pt.RowID,pt.RollTranNo,ptc.CustType,ptc.CustName FROM dbo.PitTran pt 
+		LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'
+		WHERE pt.RecStatus <>'D'
 	),cte as 
-	 ( SELECT ISNULL(ma.wCName, ISNULL(cust.CustName,ptct.CustName))  AS wCustCName
+	 ( SELECT (CASE WHEN ptct.CustType IN ('OWNER','AUTH','BOSS') THEN ma.wCName WHEN ptct.CustType = 'CUST' THEN cust.CustName WHEN ptct.CustType  ='TELBCUST' THEN mc1.wTelbCustomerID ELSE ptct.CustName END)  AS wCustCName
 			,'TT_COMPANY' as wCompNo_TT
 			,com.wCompNo
 			,com.wCName AS wCompCName
@@ -318,8 +339,9 @@ BEGIN
 		INNER JOIN RollsMary.dbo.mAgent a with (nolock) ON a.wAgentCodeIn = rt.wAgentCodeIn
 		LEFT JOIN cteWinLossR AS winloss ON winloss.wRollTranNo=rt.wTranNo
 		LEFT JOIN ctePitTranCustType ptct ON rt.wTranNo=ptct.RollTranNo 			
-		LEFT JOIN dbo.Customer AS   cust with (nolock) on cust.RowID=winloss.wCustomerRid AND ptct.CustType IN ('OWNER','AUTH','BOSS') 
+		LEFT JOIN dbo.Customer AS   cust with (nolock) on cust.RowID=winloss.wCustomerRid AND ptct.CustType = 'CUST'
 		LEFT JOIN RollsMary.dbo.mAgent AS ma ON winloss.wCustomerRid = ma.RowID AND ptct.CustType IN ('OWNER','AUTH','BOSS')
+		LEFT JOIN RollsMary.dbo.mCustomer mc1 ON  winloss.wCustomerRid = mc1.RowID AND ptct.CustType ='TELBCUST'	
 		INNER JOIN RollsMary.dbo.mCage AS mc (NOLOCK) ON mc.wCageCodeIn = rt.wCageCodeIn	
 		)
 	-- 20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
@@ -454,6 +476,7 @@ BEGIN
 		wCustCName				NVARCHAR(30) not null
 */
 END
+
 
 
 

@@ -3178,9 +3178,9 @@
                                                     <TextBlock MaxWidth="200" TextWrapping="Wrap">
                                                         <TextBlock.Style>
                                                             <Style TargetType="{x:Type TextBlock}">
-                                                                <Setter Property="Text" Value="{Binding FollowedStaffDeskTel, Mode=OneWay}" />
+                                                                <Setter Property="Text" Value="{Binding FollowedStaffTel, Mode=OneWay}" />
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding FollowedStaffDeskTel, Converter={StaticResource IsNullOrWhiteSpace}}" Value="True">
+                                                                    <DataTrigger Binding="{Binding FollowedStaffTel, Converter={StaticResource IsNullOrWhiteSpace}}" Value="True">
                                                                         <Setter Property="Text">
                                                                             <Setter.Value>
                                                                                 <MultiBinding StringFormat="{}{0}{1}">
@@ -3282,9 +3282,9 @@
                                                     <TextBlock MaxWidth="200" TextWrapping="Wrap">
                                                         <TextBlock.Style>
                                                             <Style TargetType="{x:Type TextBlock}">
-                                                                <Setter Property="Text" Value="{Binding ApplyStaffDeskTel, Mode=OneWay}" />
+                                                                <Setter Property="Text" Value="{Binding ApplyStaffTel, Mode=OneWay}" />
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding ApplyStaffDeskTel, Converter={StaticResource IsNullOrWhiteSpace}}" Value="True">
+                                                                    <DataTrigger Binding="{Binding ApplyStaffTel, Converter={StaticResource IsNullOrWhiteSpace}}" Value="True">
                                                                         <Setter Property="Text">
                                                                             <Setter.Value>
                                                                                 <MultiBinding StringFormat="{}{0}{1}">

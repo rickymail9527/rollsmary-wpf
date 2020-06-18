@@ -19,11 +19,11 @@ CREATE TABLE [dbo].[eAllotmentHotelDaily]
 [wUpdBy] [bigint] NOT NULL,
 [wExtraBedPrice] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eAllotmen__wExtB__4ABA7CF5] DEFAULT ((0)),
 [wOnHoldQty] [int] NOT NULL CONSTRAINT [DF__eAllotmen__wOnHo__58147813] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eAllotmentHotelDaily] ADD CONSTRAINT [PK_eRoomAllotmentDailyRecord] PRIMARY KEY CLUSTERED  ([RowId]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eAllotmentHotelDaily] ADD CONSTRAINT [PK_eRoomAllotmentDailyRecord] PRIMARY KEY CLUSTERED  ([RowId])
 GO
-CREATE NONCLUSTERED INDEX [PI_eAllotmentHotelDaily_01] ON [dbo].[eAllotmentHotelDaily] ([wRoomRid], [wAllotmentGroupRid], [wDate]) INCLUDE ([RowId], [wBookedQty], [wExtraQty]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eAllotmentHotelDaily_01] ON [dbo].[eAllotmentHotelDaily] ([wRoomRid], [wAllotmentGroupRid], [wDate]) INCLUDE ([RowId], [wBookedQty], [wExtraQty])
 GO
-CREATE NONCLUSTERED INDEX [IX_eAllotmentHotelDaily_01] ON [dbo].[eAllotmentHotelDaily] ([wStatus]) INCLUDE ([wAllotmentGroupRid], [wDate], [wRoomRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [IX_eAllotmentHotelDaily_01] ON [dbo].[eAllotmentHotelDaily] ([wStatus]) INCLUDE ([wAllotmentGroupRid], [wDate], [wRoomRid])
 GO
