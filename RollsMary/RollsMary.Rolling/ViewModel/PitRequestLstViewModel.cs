@@ -822,6 +822,7 @@ namespace RollsMary.Rolling.ViewModel {
                     _rt.pResponseRemark = _pitReqData.ResponseRemark;
                     _rt.pAction = "I";
                     _rt.pSettleUUID = "";
+                    _rt.IsRemark = 'Y';
                     if (_pitReqData.RecStatus == 'W' || _pitReqData.UpdBy == 0) {
                         _rt.pUpdBy = base.UpdateUserRid ?? 0;
                     } else {
