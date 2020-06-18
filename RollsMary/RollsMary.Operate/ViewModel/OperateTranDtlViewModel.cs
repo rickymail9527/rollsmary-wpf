@@ -567,7 +567,25 @@ namespace RollsMary.Operate.ViewModel {
             }
         }
 
+        private ICommand _BindOperateRefNoCommand;
+        public ICommand BindOperateRefNoCommand {
+            get {
+                if (_BindOperateRefNoCommand == null) {
+                    _BindOperateRefNoCommand = new RelayCommand(OnBindOperateRefNoCommand);
+                }
+                return _BindOperateRefNoCommand;
+            }
+        }
 
+        private ICommand _CleanBindOperateRefNoCommand;
+        public ICommand CleanBindOperateRefNoCommand {
+            get {
+                if (_CleanBindOperateRefNoCommand == null) {
+                    _CleanBindOperateRefNoCommand = new RelayCommand(OnCleanBindOperateRefNoCommand);
+                }
+                return _CleanBindOperateRefNoCommand;
+            }
+        }
         //private ICommand _RefreshCommand;
         //public ICommand RefreshCommand {
         //    get {
@@ -1024,6 +1042,19 @@ namespace RollsMary.Operate.ViewModel {
             get { return _OperateTranSettleDtlByOperateTranRIDLst; }
             set { Set(() => OperateTranSettleDtlByOperateTranRIDLst, ref _OperateTranSettleDtlByOperateTranRIDLst, value); }
         }
+
+        private ObservableCollection<GetOperateTranTirpLstResult> _OperateTranTirpLst_Org;
+        public ObservableCollection<GetOperateTranTirpLstResult> OperateTranTirpLst_Org {
+            get { return _OperateTranTirpLst_Org; }
+            set { Set(() => OperateTranTirpLst_Org, ref _OperateTranTirpLst_Org, value); }
+        }
+
+        private ObservableCollection<GetOperateTranTirpLstResult> _OperateTranTirpLst;
+        public ObservableCollection<GetOperateTranTirpLstResult> OperateTranTirpLst {
+            get { return _OperateTranTirpLst; }
+            set { Set(() => OperateTranTirpLst, ref _OperateTranTirpLst, value); }
+        }
+
 
         private string _TxtAdminPwd;
         public string TxtAdminPwd {
@@ -1665,6 +1696,44 @@ namespace RollsMary.Operate.ViewModel {
                 Set(() => IsBusyCtrlOperateTableHis, ref _IsBusyCtrlOperateTableHis, value);
             }
         }
+
+        private string _InputBindRefNo;
+        public string InputBindRefNo {
+            get {
+
+                return _InputBindRefNo;
+            }
+            set { Set(() => InputBindRefNo, ref _InputBindRefNo, value); }
+        }
+
+        private bool _IsEnabledBindRefNo;
+        public bool IsEnabledBindRefNo {
+            get {
+                return _IsEnabledBindRefNo;
+            }
+            set {
+                Set(() => IsEnabledBindRefNo, ref _IsEnabledBindRefNo, value);
+            }
+        }
+
+        private bool _IsEnabledCleanBindRefNo;
+        public bool IsEnabledCleanBindRefNo {
+            get {
+                return _IsEnabledCleanBindRefNo;
+            }
+            set {
+                Set(() => IsEnabledCleanBindRefNo, ref _IsEnabledCleanBindRefNo, value);
+            }
+        }
+
+        private string _BindingRefNo;
+        public string BindingRefNo {
+            get {
+
+                return _BindingRefNo;
+            }
+            set { Set(() => BindingRefNo, ref _BindingRefNo, value); }
+        }
         #endregion
 
         #region functions
@@ -1880,7 +1949,41 @@ namespace RollsMary.Operate.ViewModel {
 
             LoadOpTranCustHis();
             LoadOperateTableHis(OperateTranDtl.wOperateTranRID);
+            if (!string.IsNullOrWhiteSpace(OperateTranDtl.wRefNo)) {
+                LoadOperateTranTirp(OperateTranDtl.wRefNo, "", null, "");
+            } else if (__origPageActionType == ActionType.INSERT) {
+                IsEnabledBindRefNo = true;
+                IsEnabledCleanBindRefNo = false;
+            }
         }
+
+        private async void LoadOperateTranTirp(string pRefNo, string pOperateRefNo, long? pCustomerRID, string pCustCurrCode) {
+            var rt = new GetOperateTranTirpLstRt() { pRefNo = pRefNo, pOperateRefNo = pOperateRefNo, pCustomerRID = pCustomerRID, pCustCurrCode = pCustCurrCode };
+            var rp = await __repositoryDb.GetOperateTranTirpLst(rt);
+            if (rp.msg != "OK") {
+                ShowMessage(DialogType.Error, rp.msg);
+                return;
+            } else {
+                OperateTranTirpLst = new ObservableCollection<GetOperateTranTirpLstResult>(rp.wLst);
+                if (string.IsNullOrWhiteSpace(pOperateRefNo)) {
+                    OperateTranTirpLst_Org = new ObservableCollection<GetOperateTranTirpLstResult>(rp.wLst); ;
+                } else {
+                    BindingRefNo = InputBindRefNo.ToUpper();
+                    InputBindRefNo = "";
+                }
+            }
+            if (OperateTranDtl.wStatusOperate == "11") {
+                IsEnabledBindRefNo = false;
+                IsEnabledCleanBindRefNo = false;
+            } else if (OperateTranTirpLst == null || OperateTranTirpLst.Count() == 0) {
+                IsEnabledBindRefNo = true;
+                IsEnabledCleanBindRefNo = false;
+            } else {
+                IsEnabledBindRefNo = false;
+                IsEnabledCleanBindRefNo = true;
+            }
+        }
+
         private async void LoadOperateTranDtl(bool pIsPreload = true) {
             try {
                 IsBusy = true;
@@ -2534,6 +2637,12 @@ namespace RollsMary.Operate.ViewModel {
                 pOperateTranIOULst = new GetOperateTranIOULstResult[] { },
                 pOperateTranCustHisLst = OperateTranCustHisLst == null ? null : OperateTranCustHisLst.ToArray()
             };
+
+            if ((OperateTranTirpLst_Org != null && OperateTranTirpLst_Org.Count > 0 && (OperateTranTirpLst == null || OperateTranTirpLst.Count == 0))
+                || !string.IsNullOrWhiteSpace(BindingRefNo)) {
+                rt.pOperateTranTrip = new OperateTranTripModel { wOperateRefNo = BindingRefNo, wStatus = string.IsNullOrWhiteSpace(BindingRefNo) ? "T" : "A", wUpdBy = base.UpdateUserRid ?? 0 };
+            }
+
             IsBusy = true;
             ActionOperateRp _rp = null;
             try {
@@ -3146,6 +3255,31 @@ namespace RollsMary.Operate.ViewModel {
             }
         }
 
+        private void OnBindOperateRefNoCommand() {
+            if (!string.IsNullOrWhiteSpace(InputBindRefNo)) {
+                if (!string.IsNullOrWhiteSpace(OperateTranDtl.wRefNo)) {
+                    LoadOperateTranTirp(OperateTranDtl.wRefNo, InputBindRefNo, null, "");
+                } else {
+                    if (UcCustomerVM.wCustomerRID != null && UcCustomerVM.wCustomerRID > 0 && !string.IsNullOrWhiteSpace(OperateTranDtl.wCustCurrCode)) {
+                        LoadOperateTranTirp("", InputBindRefNo, UcCustomerVM.wCustomerRID, OperateTranDtl.wCustCurrCode);
+                    } else {
+                        ShowMessage(DialogType.Caution, Lang.msgImputCustAndCurr);
+                    }
+                }
+            } else {
+                ShowMessage(DialogType.Caution, Lang.msgImputOperateRefNo);
+            }
+        }
+
+        private void OnCleanBindOperateRefNoCommand() {
+            if (OperateTranTirpLst != null) {
+                OperateTranTirpLst.Clear();
+            }
+            BindingRefNo = "";
+            IsEnabledBindRefNo = true;
+            IsEnabledCleanBindRefNo = false;
+        }
+
         private void SetCompControlVisibility() {
             UcAgentVM.IsShowAgentRemark = false;
             UcAgentIntroducerVM.IsShowAgentRemark = false;
@@ -3401,6 +3535,9 @@ namespace RollsMary.Operate.ViewModel {
                     if (OperateTranDtl.wOpenAmountStr != (__orgOpenAmountStr + ((OperateTranDtl.wCapitalTemp ?? 0) > 0 ? (" + " + Func.GetValueByBase(OperateTranDtl.wCapitalTemp).ToString(ConstantString.STR_AMT_FORMAT)) : string.Empty))) {
                         __isModifyOpenAmountStr = true;
                     }
+                    break;
+                case "wCustCurrCode":
+                    OnCleanBindOperateRefNoCommand();
                     break;
             }
         }
@@ -3809,6 +3946,7 @@ namespace RollsMary.Operate.ViewModel {
 
 
                     }
+                    OnCleanBindOperateRefNoCommand();
                     break;
                 default:
                     break;

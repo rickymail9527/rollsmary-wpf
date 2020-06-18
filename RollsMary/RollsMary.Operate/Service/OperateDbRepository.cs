@@ -1125,6 +1125,19 @@ namespace RollsMary.Operate.Service {
             return _rtn;
         }
 
+        public async Task<GetOperateTranTirpLstRp> GetOperateTranTirpLst(GetOperateTranTirpLstRt pRt) {
+            GetOperateTranTirpLstRp _rp = new GetOperateTranTirpLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetOperateTranTirpLstAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rp;
+        }
+
         #region 調用WS_OP Service
         public async Task<GetRouteListRp> GetRouteList(GetRouteListRt pRt) {
             GetRouteListRp _rtn = new GetRouteListRp();
