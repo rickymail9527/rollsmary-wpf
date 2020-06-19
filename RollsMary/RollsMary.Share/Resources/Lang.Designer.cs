@@ -83015,6 +83015,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 現金借貸.
+        /// </summary>
+        public static string typeSUNERP_CASHLOANCONTROL_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_CASHLOANCONTROL_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 信貸管理V4.
         /// </summary>
         public static string typeSUNERP_CEFCREDITCONTRLV4_CORE {
@@ -83029,6 +83038,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_CEFCREDITTEAM_CORE {
             get {
                 return ResourceManager.GetString("typeSUNERP_CEFCREDITTEAM_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 集團資產項目管理.
+        /// </summary>
+        public static string typeSUNERP_CREDITASSETSMANAGEMENT_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_CREDITASSETSMANAGEMENT_CORE", resourceCulture);
             }
         }
         
@@ -83065,6 +83083,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_PIT_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_PIT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 資訊管理.
+        /// </summary>
+        public static string typeSUNERP_PITINFOMANAGEMENT_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PITINFOMANAGEMENT_CORE", resourceCulture);
             }
         }
         
