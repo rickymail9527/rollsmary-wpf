@@ -28,7 +28,17 @@ namespace RollsMary.WebAPI.SUN.Models.ApiGeneral {
         MD_GAMBLING_TYPE,
         NSLN_REC_TYPE,
         NSLN_REC_STATUS,
-        COMPANY
+        COMPANY,
+        ACCOUNT_APP_MAIN_TYPE,
+        ACCOUNT_APP_SUB_TYPE,
+        CREDIT_APP_LONG_MAIN_TYPE,
+        CREDIT_APP_TEMP_MAIN_TYPE,
+        CREDIT_APP_LONG_SUB_TYPE,
+        PENALTY_APP_MAIN_TYPE,
+        SHARE_APP_MAIN_TYPE,
+        POINT_APP_MAIN_TYPE,
+        POINT_APP_SUB_TYPE,
+        SPECIFIC_COMM_MAIN_TYPE,
     }
     public static class StaticOptions {
         public static readonly Dictionary<OptionListKey, List<Option>> OptionListDict = new Dictionary<OptionListKey, List<Option>>()

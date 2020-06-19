@@ -262,6 +262,8 @@ namespace RollsMary.Share.Global.Constants {
         public const int COUNTY_LEVEL = 3;
 
         public const string OTHER_COMP_OTHERS = "OTHER";
+
+        public const char RECORD_SEPERATOR = '|';
     }
 
     public class PRIVATE_PLANE_STATUS {

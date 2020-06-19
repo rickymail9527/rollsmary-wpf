@@ -1,0 +1,43 @@
+﻿using FluentValidation;
+using RollsMary.Share.Global.Constants;
+using RollsMary.WebAPI.SUN.Models.ApiAccountApplication;
+using RollsMary.WebAPI.SUN.Models.ApiGeneral;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace RollsMary.WebAPI.SUN.Validator.AccountApplication {
+    public class SetAccountApplicationDtlRtValidator : AbstractValidator<SetAccountApplicationDtlRt> {
+        private readonly List<OptionView> mainTypeList, subTypeList;
+        public SetAccountApplicationDtlRtValidator(List<OptionView> pMainTypeList, List<OptionView> pSubTypeList) {
+            mainTypeList = pMainTypeList;
+            subTypeList = pSubTypeList;
+            RuleFor(r => r).Must(CheckRowIDValidForUpdate).WithMessage("For recordStatus: UPDATE/DELETE, the row id has to be inputted with a valid id.");
+            RuleFor(r => r).NotEmpty().Must(CheckTypeValid).WithMessage("The main/sub type is not supported.");
+            RuleFor(r => r.RecordState).Must(CheckRecordStatusKeyValid).WithMessage("The record status is not supported.");
+        }
+
+        private bool CheckRowIDValidForUpdate(SetAccountApplicationDtlRt pRt) {
+            return pRt.RecordState == RecordStatus.INSERT || pRt.RowID > 0;
+        }
+
+        private bool CheckTypeValid(SetAccountApplicationDtlRt pRt) {
+            if (pRt.RecordState == RecordStatus.DELETE)
+                return true;
+            bool isMainTypeFound = false;
+            foreach (var mt in mainTypeList) {
+                if (pRt.MainType != null && pRt.MainType.Equals(mt.Key)) {
+                    isMainTypeFound = true;
+                    break;
+                }
+            }
+            if (!isMainTypeFound || (pRt.RecordState == RecordStatus.INSERT && string.IsNullOrEmpty(pRt.SubType)) || (pRt.SubType != null && !subTypeList.Any(st => st.Key.Equals(pRt.SubType)))) {//null=the original value
+                return false;
+            }
+            return true;
+        }
+
+        private bool CheckRecordStatusKeyValid(RecordStatus pRecordState) {
+            return Share.Global.Constants.General.VALID_RECORD_STATUS_LIST.Any(opt => opt == pRecordState);
+        }
+    }
+}
