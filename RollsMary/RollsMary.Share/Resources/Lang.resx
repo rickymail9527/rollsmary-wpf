@@ -34101,4 +34101,40 @@
   <data name="wUpLineAgentBossInfo" xml:space="preserve">
     <value>上線幕後老闆資料</value>
   </data>
+	<data name="typeRMDV5_PROFILE_Core" xml:space="preserve">
+    <value> 戶口資料</value>
+  </data>
+	<data name="typeRMDV5_PROVIDESERVICE_Core" xml:space="preserve">
+    <value>接觸 + 禮遇</value>
+  </data>
+	<data name="typeRMDV5_CREDIT_Core" xml:space="preserve">
+    <value>批額 + 批額歷史 + 佣金條件</value>
+  </data>
+	<data name="typeRMDV5_ASSETS_Core" xml:space="preserve">
+    <value>借貸 + 資金分佈 (資金流)</value>
+  </data>
+	<data name="typeRMDV5_PERFORMANCE_Core" xml:space="preserve">
+    <value>業績+博彩項目</value>
+  </data>
+	<data name="typeRMDV5_REQUEST_Core" xml:space="preserve">
+    <value>意見/投訴</value>
+  </data>
+	<data name="typeRMDV5_CHECKIN_Core" xml:space="preserve">
+    <value>入場資訊</value>
+  </data>
+	<data name="typeRMDV5_EXPENSES_Core" xml:space="preserve">
+    <value>消費記錄</value>
+  </data>
+	<data name="typeRMDV5_PREFERENCE_Core" xml:space="preserve">
+    <value>活動(海外團 + 節目 ) + 喜好</value>
+  </data>
+	<data name="typeRMDV5_PROGRAMROLLINGRECORD_Core" xml:space="preserve">
+    <value>參加PROGRAM記錄</value>
+  </data>
+	<data name="typeRMDV5_LOYALTYRATING_Core" xml:space="preserve">
+    <value>忠誠度評級</value>
+  </data>
+	<data name="typeRMDV5_CONTRIBUTION_Core" xml:space="preserve">
+    <value>客戶貢獻度</value>
+  </data>
 </root>

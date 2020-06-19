@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -80329,6 +80329,114 @@ namespace RollsMary.Share.Resources {
         public static string typeRMDMANAGEKPIRPT_Report {
             get {
                 return ResourceManager.GetString("typeRMDMANAGEKPIRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 借貸 + 資金分佈 (資金流).
+        /// </summary>
+        public static string typeRMDV5_ASSETS_Core {
+            get {
+                return ResourceManager.GetString("typeRMDV5_ASSETS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 入場資訊.
+        /// </summary>
+        public static string typeRMDV5_CHECKIN_Core {
+            get {
+                return ResourceManager.GetString("typeRMDV5_CHECKIN_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客戶貢獻度.
+        /// </summary>
+        public static string typeRMDV5_CONTRIBUTION_Core {
+            get {
+                return ResourceManager.GetString("typeRMDV5_CONTRIBUTION_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批額 + 批額歷史 + 佣金條件.
+        /// </summary>
+        public static string typeRMDV5_CREDIT_Core {
+            get {
+                return ResourceManager.GetString("typeRMDV5_CREDIT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 消費記錄.
+        /// </summary>
+        public static string typeRMDV5_EXPENSES_Core {
+            get {
+                return ResourceManager.GetString("typeRMDV5_EXPENSES_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 忠誠度評級.
+        /// </summary>
+        public static string typeRMDV5_LOYALTYRATING_Core {
+            get {
+                return ResourceManager.GetString("typeRMDV5_LOYALTYRATING_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 業績+博彩項目.
+        /// </summary>
+        public static string typeRMDV5_PERFORMANCE_Core {
+            get {
+                return ResourceManager.GetString("typeRMDV5_PERFORMANCE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 活動(海外團 + 節目 ) + 喜好.
+        /// </summary>
+        public static string typeRMDV5_PREFERENCE_Core {
+            get {
+                return ResourceManager.GetString("typeRMDV5_PREFERENCE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  戶口資料.
+        /// </summary>
+        public static string typeRMDV5_PROFILE_Core {
+            get {
+                return ResourceManager.GetString("typeRMDV5_PROFILE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 參加PROGRAM記錄.
+        /// </summary>
+        public static string typeRMDV5_PROGRAMROLLINGRECORD_Core {
+            get {
+                return ResourceManager.GetString("typeRMDV5_PROGRAMROLLINGRECORD_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 接觸 + 禮遇.
+        /// </summary>
+        public static string typeRMDV5_PROVIDESERVICE_Core {
+            get {
+                return ResourceManager.GetString("typeRMDV5_PROVIDESERVICE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 意見/投訴.
+        /// </summary>
+        public static string typeRMDV5_REQUEST_Core {
+            get {
+                return ResourceManager.GetString("typeRMDV5_REQUEST_Core", resourceCulture);
             }
         }
         

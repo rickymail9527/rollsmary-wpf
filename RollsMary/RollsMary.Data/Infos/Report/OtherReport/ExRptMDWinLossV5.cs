@@ -110,7 +110,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string pPreferenceFlag = __valCollect["pPreferenceFlag"];
             string pLoyaltyRatingFlag = __valCollect["pLoyaltyRatingFlag"];
             string pProgramRollingRecordFlag = __valCollect["pProgramRollingRecordFlag"];
-            //   string pLoyaltyRatingFlag = "Y";
+            //string pLoyaltyRatingFlag = "Y";
             string pUsrRid = __valCollect["pUsrRid"];
 
             long _tempid = 0;
@@ -139,6 +139,32 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check END Load File1");
 
                 #region Get Data From SP
+                //OP#39113
+                //var _Task_Permission = Task.Run(() => _info.GetActionAuthority_ReportPermission("RMDWINLOSSRPTV5", _usrRid).ToList());
+
+                //OP#39113 Permission
+                bool _IsProfilePermission = false;
+                bool _IsRequestPermission = false;
+                bool _IsPerformancePermission = false;
+                bool _IsCheckInPermission = false;
+                bool _IsCreditPermission = false;
+                bool _IsAssetsPermission = false;
+                bool _IsExpensesPermission = false;
+                bool _IsProvideServicePermission = false;
+                bool _IsPreferencePermission = false;
+                bool _IsLoyaltyRatingPermission = false;
+                bool _IsProgramRollingPermission = false;
+
+                //List<Task> _permissionTaskLst = new List<Task>();
+                //_permissionTaskLst.Add(_Task_Permission);
+
+                //Task[] _permissionTask = _permissionTaskLst.ToArray();
+
+                //Task.WaitAll(_permissionTask);
+
+                List<GetActionAuthority_ReportPermissionResult> LstPermission = _info.GetActionAuthority_ReportPermission("RMDWINLOSSRPTV5", _usrRid).ToList();
+
+                ///*
                 var _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
                 var _Task_UpLvAgentInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentInfo(pAgentCodeIn).ToList());
                 var _Task_UpLvAgentBossInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentBossInfo(pAgentCodeIn).ToList());
@@ -206,6 +232,40 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 //參加Program記錄
                 var _Task_GetRptMDV4AgentProgramRecord = Task.Run(() => _info.GetRptMDV4AgentProgramRecord(pAgentCodeIn).ToList());
+                //*/
+
+                List<Task> _taskLst = new List<Task>();
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROFILE" && pProfileFlag == "Y").Any()) {
+                    //LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo, 
+                    //LstGetRptMDV4CreditSummary, LstUpLvAgentBossInfo, UpLvAgentBossInfo
+                    _IsProfilePermission = true;
+                    //var _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
+                    //_taskLst.Add(_Task_WLInfo);
+                    //var _Task_MDLabel = Task.Run(() => _info.GetRptMDV4Label(pAgentCodeIn).ToList());
+                    //_taskLst.Add(_Task_MDLabel);
+                    //var _Task_AgentRelation = Task.Run(() => _info.GetRptMDAgentRelation(pAgentCodeIn, 'N').ToList());
+                    //_taskLst.Add(_Task_AgentRelation);
+                    //var _Task_GetTeamFollow = Task.Run(() => _info.GetFollowTeamMember_ByAgentCodeIn(pAgentCodeIn, ""));
+                    //_taskLst.Add(_Task_GetTeamFollow);
+                    //var _Task_MDAcctCompInfo = Task.Run(() => _info.GetRptMDV5EAgentMDCompInfo(pAgentCodeIn).ToList());
+                    //_taskLst.Add(_Task_MDAcctCompInfo);
+                    //var _Task_GamingProduct = Task.Run(() => _info.GetRptMDV4GamingProduct(pAgentCodeIn, pShowSubLevel).ToList());
+                    //_taskLst.Add(_Task_GamingProduct);
+                    //var _Task_CountInfo = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintAdviceCnt(pAgentCodeIn).ToList());
+                    //_taskLst.Add(_Task_CountInfo);
+                    //var _Task_ProfileHistory = Task.Run(() => _info.GetRptMDV4EAgentMDOtherInfo(pAgentCodeIn).ToList());
+                    //_taskLst.Add(_Task_ProfileHistory);
+                    //var _Task_UpLvAgentInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentInfo(pAgentCodeIn).ToList());
+                    //_taskLst.Add(_Task_UpLvAgentInfo);
+                    //var _Task_GetRptMDV4CreditSummary = Task.Run(() => _info.GetRptMDV4CreditSummary(pAgentCodeIn));
+                    //_taskLst.Add(_Task_GetRptMDV4CreditSummary);
+                    //var _Task_UpLvAgentBossInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentBossInfo(pAgentCodeIn).ToList());
+                    //_taskLst.Add(_Task_UpLvAgentBossInfo);
+                }
+
+                //Task[] _Task = _taskLst.ToArray();
+
+                //Task.WaitAll(_Task);
 
 
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check Start DB");
@@ -317,7 +377,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
                 // 1. 身份 (Default Mandatory) / 客戶背景資料, Sheet: Profile, Profile_Acct_Comp, Profile_Product, Profile_History
-                if (pProfileFlag == "Y") {
+                if (pProfileFlag == "Y" && _IsProfilePermission) {
 
                     // GenSection1(_PrintDate, pUpdBy, pYear, wPhoto, wBossPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstGetAgentPreferenceAndInterestV2);
                     // __excel.Worksheets["Profile"].Name = Lang.global_txtAgentInfo;
@@ -340,7 +400,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 2. 意見/投訴, Sheet: Complaint, Request
                 /*TODO*/
-                if (pRequestFlag == "Y") {
+                if (pRequestFlag == "Y" && _IsRequestPermission) {
                     GenComplaint_Request(_PrintDate, __excel.Worksheets["Complaint"], LsGetRptMDV4UnFinishedComplaint, LsGetRptMDV4UnFinishedComplaintFollow, GetRptMDV4UnFinishedAdviceLst);
                     __excel.Worksheets["Complaint"].Name = $"{Lang.txtComplain}•{Lang.txtComment} • {Lang.txtRequest}";
 
@@ -355,7 +415,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
                 // 3. 業績+博彩項目, Sheet: Achieve, Chart, Remark: NO CHANGE, add % to Chart only
-                if (pPerformanceFlag == "Y") {
+                if (pPerformanceFlag == "Y" && _IsPerformancePermission) {
 
                     //GenSection5(_PrintDate, pYear, DateTime.Now.AddYears(-1).Year.ToString(), _showsub, _region, __excel.Worksheets[3], LstMDDtl, LstMDDtl2);
                     GenSection5_1(_PrintDate, pShowSubLevel, _region, __excel.Worksheets["Achieve"], AllLstMDDtl);
@@ -378,13 +438,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
                 // 4. 入場資訊, Sheet: Place
-                if (pCheckInFlag == "Y") {
+                if (pCheckInFlag == "Y" && _IsCheckInPermission) {
                     CheckInInfo(_PrintDate, pYear, __excel.Worksheets["Place"], LstCheckInInfo, LstLastTran, LstMDInfo);
                     __excel.Worksheets["Place"].Name = Lang.txtCheckInInfo;
                 }
 
                 // 5. 批額 + 批額歷史 + 佣金條件, Sheet: Credit, Credit_History
-                if (pCreditFlag == "Y") {
+                if (pCreditFlag == "Y" && _IsCreditPermission) {
 
                     //GenSection3(_PrintDate, __excel.Worksheets["Credit"], LstMDInfo, LstMDCreditHistory);
 
@@ -396,7 +456,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
                 // 6. 借貸 + 資金分佈 (資金流), Sheet: IOU_CF_IOU, IOU_CF_CashFlow
-                if (pAssetsFlag == "Y") {
+                if (pAssetsFlag == "Y" && _IsAssetsPermission) {
                     CreditControlExtInfo(_PrintDate, pYear, __excel.Worksheets["IOU_CF_IOU_Ext"], LstCreditControlExtSummary);
                     __excel.Worksheets["IOU_CF_IOU_Ext"].Name = Lang.typeCashType_IOU + " • " + Lang.txtDistributionOfAssets;
                     if (LstCreditControlInfo.Count > 0) {
@@ -409,7 +469,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 7. 消費記錄, Sheet: ExpPoint_Exp, ExpPoint_Point
                 /*TODO*/
-                if (pExpensesFlag == "Y") {
+                if (pExpensesFlag == "Y" && _IsExpensesPermission) {
                     GenExpPoint_Exp(_PrintDate, __excel.Worksheets["ExpPoint_Exp"], GetAgentExpensesLst, GetRptMDV4ExpCatRankLst, GetRptMDV4ExpRecordLst);
                     __excel.Worksheets["ExpPoint_Exp"].Name = Lang.txtExpenseRecord;
 
@@ -419,7 +479,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 8. 接觸 + 禮遇, Sheet: Contect, Gift, Remark: 可禮遇金額已有Coding, 在function GenSection2
                 /*TODO*/
-                if (pProvideServiceFlag == "Y") {
+                if (pProvideServiceFlag == "Y" && _IsProvideServicePermission) {
                     GenContact(_PrintDate, __excel.Worksheets["Contect"], LsGetRptMDV4Contact);
                     __excel.Worksheets["Contect"].Name = Lang.txtContect;
                     GenGift(_PrintDate, __excel.Worksheets["Gift"], LsGetRptMDV4Gift);
@@ -428,7 +488,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 9. 活動(海外團 + 節目 ) + 喜好, Sheet: Act_Int_Activity, Act_Int_Interest_Agent, Act_Int_Interest_Boss, Remark: 喜好已有Coding, 在function GenSection1
                 /*TODO*/
-                if (pPreferenceFlag == "Y") {
+                if (pPreferenceFlag == "Y" && _IsPreferencePermission) {
                     GenActivity(_PrintDate, __excel.Worksheets["Act_Int_Activity"], LsGetRptMDV4CorpEvent, LsGetRptMDV4ForeignTour);
                     __excel.Worksheets["Act_Int_Activity"].Name = Lang.txtAbroad + " • " + Lang.wProgramme;
                     GenActInterestAgent(_PrintDate, __excel.Worksheets["Act_Int_Interest_Agent"], LstGetAgentPreferenceAndInterestV2);
@@ -437,7 +497,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 10. 忠誠度評級, Sheet: LoyaltyRating
                 /*TODO*/
-                if (pLoyaltyRatingFlag == "Y") {
+                if (pLoyaltyRatingFlag == "Y" && _IsLoyaltyRatingPermission) {
                     //  Profile_All(_PrintDate, pYear, wPhoto, wBossPhoto, UpLvAgentPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo);
 
                     GenLoyaltyRating(_PrintDate, pYear, __excel.Worksheets["LoyaltyRating"], LstMDInfo, LstProfileHistory);
@@ -446,7 +506,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 11. 參加PROGRAM記錄, Sheet: ProgramRollingRecord
                 /*TODO*/
-                if (pPerformanceFlag == "Y") {
+                if (pProgramRollingRecordFlag == "Y" && _IsProgramRollingPermission) {
                     //  Profile_All(_PrintDate, pYear, wPhoto, wBossPhoto, UpLvAgentPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo);
 
                     GenAgentProgramRolling(_PrintDate, pYear, __excel.Worksheets["ProgramRollingRecord"], LstGetRptMDV4AgentProgramRecordLst);
@@ -8985,7 +9045,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 31);
                         CurrRow += 2;
                         CurrRow += 30;
-                        _ws.HorizontalPageBreaks.Add(CurrRow);
+                        //_ws.HorizontalPageBreaks.Add(CurrRow);
                         //}
                     } else {
                         CurrRow++;
@@ -9041,15 +9101,15 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             #endregion
 
 
-            if (currentRowHeight + 8330 > pageMaxRowHeight) {
+            if (currentRowHeight + 9330 > pageMaxRowHeight) {
                 /* check Row Height  
                  * Section 博彩產品   8330
                  */
                 _ws.HorizontalPageBreaks.Add(CurrRow);
-                currentRowHeight = 1575 + 8330;
+                currentRowHeight = 1575 + 9330;
 
             } else {
-                currentRowHeight += 8330;
+                currentRowHeight += 9330;
             }
 
             // 博彩產品
