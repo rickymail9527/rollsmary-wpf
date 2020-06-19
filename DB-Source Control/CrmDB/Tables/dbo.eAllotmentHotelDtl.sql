@@ -15,9 +15,9 @@ CREATE TABLE [dbo].[eAllotmentHotelDtl]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eAllotmentHotelDtl] ADD CONSTRAINT [PK_eAllotmentHotelDtl_1] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eAllotmentHotelDtl] ADD CONSTRAINT [PK_eAllotmentHotelDtl_1] PRIMARY KEY CLUSTERED  ([RowID])
 GO
 ALTER TABLE [dbo].[eAllotmentHotelDtl] ADD CONSTRAINT [FK_eAllotmentHotelDtl_eAllotmentHotel] FOREIGN KEY ([wAllotmentHotelRid]) REFERENCES [dbo].[eAllotmentHotel] ([RowID])
 GO

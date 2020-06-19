@@ -13715,6 +13715,59 @@ namespace RollsMary.Base.BaseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCapitalTran_FreezeSourceRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class GetCapitalTran_FreezeSourceRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRefNo {
+            get {
+                return this.pRefNoField;
+            }
+            set {
+                this.pRefNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                this.pRowIDField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBPlayTranDtl_BaseRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class GetBPlayTranDtl_BaseRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pBPlayTranRefNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pBPlayTranRefNo {
+            get {
+                return this.pBPlayTranRefNoField;
+            }
+            set {
+                this.pBPlayTranRefNoField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetDocumentByCategoryDocTypeRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
     [System.SerializableAttribute()]
     public partial class GetDocumentByCategoryDocTypeRt : RollsMary.SMS.SMSService.BaseListRt {
@@ -15884,6 +15937,8 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentAuthTelByAgentCodeInRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetTransferAllTran_PrintRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentCardRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCapitalTran_FreezeSourceRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetBPlayTranDtl_BaseRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByCategoryTypeRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetDocumentRp))]
@@ -17082,6 +17137,8 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentAuthTelByAgentCodeInRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetTransferAllTran_PrintRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentCardRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCapitalTran_FreezeSourceRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetBPlayTranDtl_BaseRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByCategoryTypeRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetDocumentRp))]
@@ -17976,6 +18033,52 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.Base.BaseService.GetAgentCardResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCapitalTran_FreezeSourceRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class GetCapitalTran_FreezeSourceRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Base.BaseService.GetCapitalTran_FreezeSourceResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Base.BaseService.GetCapitalTran_FreezeSourceResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBPlayTranDtl_BaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class GetBPlayTranDtl_BaseRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Base.BaseService.GetBPlayTranDtl_BaseResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Base.BaseService.GetBPlayTranDtl_BaseResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -42533,6 +42636,384 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCapitalTran_FreezeSourceResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.BaseContext")]
+    [System.SerializableAttribute()]
+    public partial class GetCapitalTran_FreezeSourceResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmount_OrgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCompCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wCurDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrCode_OrgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSysRemarkField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
+                    this.wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wAgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmount {
+            get {
+                return this.wAmountField;
+            }
+            set {
+                if ((this.wAmountField.Equals(value) != true)) {
+                    this.wAmountField = value;
+                    this.RaisePropertyChanged("wAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmount_Org {
+            get {
+                return this.wAmount_OrgField;
+            }
+            set {
+                if ((this.wAmount_OrgField.Equals(value) != true)) {
+                    this.wAmount_OrgField = value;
+                    this.RaisePropertyChanged("wAmount_Org");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCName {
+            get {
+                return this.wCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
+                    this.wCNameField = value;
+                    this.RaisePropertyChanged("wCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCompCName {
+            get {
+                return this.wCompCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCompCNameField, value) != true)) {
+                    this.wCompCNameField = value;
+                    this.RaisePropertyChanged("wCompCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wCurDateTime {
+            get {
+                return this.wCurDateTimeField;
+            }
+            set {
+                if ((this.wCurDateTimeField.Equals(value) != true)) {
+                    this.wCurDateTimeField = value;
+                    this.RaisePropertyChanged("wCurDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrCode {
+            get {
+                return this.wCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
+                    this.wCurrCodeField = value;
+                    this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrCode_Org {
+            get {
+                return this.wCurrCode_OrgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrCode_OrgField, value) != true)) {
+                    this.wCurrCode_OrgField = value;
+                    this.RaisePropertyChanged("wCurrCode_Org");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocation {
+            get {
+                return this.wLocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocationField, value) != true)) {
+                    this.wLocationField = value;
+                    this.RaisePropertyChanged("wLocation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSysRemark {
+            get {
+                return this.wSysRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSysRemarkField, value) != true)) {
+                    this.wSysRemarkField = value;
+                    this.RaisePropertyChanged("wSysRemark");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBPlayTranDtl_BaseResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.BaseContext")]
+    [System.SerializableAttribute()]
+    public partial class GetBPlayTranDtl_BaseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wBPlayTranRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wCapLimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCapitalTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wRateTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRollSourceField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wBPlayTranRID {
+            get {
+                return this.wBPlayTranRIDField;
+            }
+            set {
+                if ((this.wBPlayTranRIDField.Equals(value) != true)) {
+                    this.wBPlayTranRIDField = value;
+                    this.RaisePropertyChanged("wBPlayTranRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wCapLimit {
+            get {
+                return this.wCapLimitField;
+            }
+            set {
+                if ((this.wCapLimitField.Equals(value) != true)) {
+                    this.wCapLimitField = value;
+                    this.RaisePropertyChanged("wCapLimit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCapitalType {
+            get {
+                return this.wCapitalTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCapitalTypeField, value) != true)) {
+                    this.wCapitalTypeField = value;
+                    this.RaisePropertyChanged("wCapitalType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wRateType {
+            get {
+                return this.wRateTypeField;
+            }
+            set {
+                if ((this.wRateTypeField.Equals(value) != true)) {
+                    this.wRateTypeField = value;
+                    this.RaisePropertyChanged("wRateType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRollSource {
+            get {
+                return this.wRollSourceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRollSourceField, value) != true)) {
+                    this.wRollSourceField = value;
+                    this.RaisePropertyChanged("wRollSource");
                 }
             }
         }
@@ -73110,6 +73591,18 @@ namespace RollsMary.Base.BaseService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/CallModifyBenefits", ReplyAction="http://tempuri.org/IBaseService/CallModifyBenefitsResponse")]
         System.Threading.Tasks.Task<RollsMary.Base.BaseService.CallModifyBenefitsRp> CallModifyBenefitsAsync(RollsMary.Base.BaseService.CallModifyBenefitsRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetCapitalTran_FreezeSource", ReplyAction="http://tempuri.org/IBaseService/GetCapitalTran_FreezeSourceResponse")]
+        RollsMary.Base.BaseService.GetCapitalTran_FreezeSourceRp GetCapitalTran_FreezeSource(RollsMary.Base.BaseService.GetCapitalTran_FreezeSourceRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetCapitalTran_FreezeSource", ReplyAction="http://tempuri.org/IBaseService/GetCapitalTran_FreezeSourceResponse")]
+        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetCapitalTran_FreezeSourceRp> GetCapitalTran_FreezeSourceAsync(RollsMary.Base.BaseService.GetCapitalTran_FreezeSourceRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetBPlayTranDtl_Base", ReplyAction="http://tempuri.org/IBaseService/GetBPlayTranDtl_BaseResponse")]
+        RollsMary.Base.BaseService.GetBPlayTranDtl_BaseRp GetBPlayTranDtl_Base(RollsMary.Base.BaseService.GetBPlayTranDtl_BaseRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetBPlayTranDtl_Base", ReplyAction="http://tempuri.org/IBaseService/GetBPlayTranDtl_BaseResponse")]
+        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetBPlayTranDtl_BaseRp> GetBPlayTranDtl_BaseAsync(RollsMary.Base.BaseService.GetBPlayTranDtl_BaseRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetDocumentByCategoryDocType", ReplyAction="http://tempuri.org/IBaseService/GetDocumentByCategoryDocTypeResponse")]
         RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRt pRt);
         
@@ -74266,6 +74759,22 @@ namespace RollsMary.Base.BaseService {
         
         public System.Threading.Tasks.Task<RollsMary.Base.BaseService.CallModifyBenefitsRp> CallModifyBenefitsAsync(RollsMary.Base.BaseService.CallModifyBenefitsRt pRt) {
             return base.Channel.CallModifyBenefitsAsync(pRt);
+        }
+        
+        public RollsMary.Base.BaseService.GetCapitalTran_FreezeSourceRp GetCapitalTran_FreezeSource(RollsMary.Base.BaseService.GetCapitalTran_FreezeSourceRt pRt) {
+            return base.Channel.GetCapitalTran_FreezeSource(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetCapitalTran_FreezeSourceRp> GetCapitalTran_FreezeSourceAsync(RollsMary.Base.BaseService.GetCapitalTran_FreezeSourceRt pRt) {
+            return base.Channel.GetCapitalTran_FreezeSourceAsync(pRt);
+        }
+        
+        public RollsMary.Base.BaseService.GetBPlayTranDtl_BaseRp GetBPlayTranDtl_Base(RollsMary.Base.BaseService.GetBPlayTranDtl_BaseRt pRt) {
+            return base.Channel.GetBPlayTranDtl_Base(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetBPlayTranDtl_BaseRp> GetBPlayTranDtl_BaseAsync(RollsMary.Base.BaseService.GetBPlayTranDtl_BaseRt pRt) {
+            return base.Channel.GetBPlayTranDtl_BaseAsync(pRt);
         }
         
         public RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(RollsMary.Base.BaseService.GetDocumentByCategoryDocTypeRt pRt) {

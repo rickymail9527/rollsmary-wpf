@@ -44,12 +44,14 @@ BEGIN
 	    CageCodeIn VARCHAR(14),
 	    PitTranRID BIGINT,
 	    CrtTimestamp DATETIME2(7),
+		PitAuthType varchar(10),
+		ReferRID BIGINT,
+		CustName nvarchar(50),
 	    ContactDetail  NVARCHAR(1000),
 	    RecStatus CHAR(1),
 		CreateBy BIGINT,
 	    UpdBy BIGINT,
 	    UpdDT DATETIME2(7)
-		-- RecordState VARCHAR(1)
 	);
 
 
@@ -65,12 +67,14 @@ BEGIN
 	    CageCodeIn,
 	    PitTranRID,
 	    CrtTimestamp,
+		PitAuthType,
+		ReferRID,
+		CustName,
 	    ContactDetail,
 	    RecStatus,
 	    CreateBy,
 	    UpdBy,
 	    UpdDT
-	    -- RecordState
 	)
 	SELECT
 		RowID			= T.tmp.value('@RowID',					'BIGINT'),
@@ -78,12 +82,14 @@ BEGIN
 	    CageCodeIn		= T.tmp.value('@CageCodeIn',			'VARCHAR(14)'),
 	    PitTranRID		= T.tmp.value('@PitTranRID',			'BIGINT'),
 	    CrtTimestamp	= T.tmp.value('@CrtTimestamp',			'DATETIME2(7)'),
+		PitAuthType		= T.tmp.value('@PitAuthType',			'VARCHAR(10)'),
+		ReferRID		= T.tmp.value('@ReferRID',				'BIGINT'),
+		CustName		= T.tmp.value('@CustName',				'NVARCHAR(50)'),
 	    ContactDetail	= T.tmp.value('@ContactDetail',			'NVARCHAR(1000)'),
 	    RecStatus		= T.tmp.value('@RecStatus',				'CHAR(1)'),
 	    CreateBy		= T.tmp.value('@CreateBy',				'BIGINT'),
 		UpdBy			= T.tmp.value('@UpdBy',					'BIGINT'), 
 		UpdDT			= T.tmp.value('@UpdDT',					'DATETIME2(7)')
-		-- RecordState		= T.tmp.value('@RecordState',			'VARCHAR(1)')
 		FROM @pXML.nodes('/DataSet/Record') T (tmp)
 	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL
 		
@@ -107,25 +113,31 @@ BEGIN
 				SET @sRuningIndex = @sRuningIndex + 1;
 			END    		        
 
-			INSERT INTO dbo.PitContact
-			(
-				RowID,
-				CompNo,
-				CageCodeIn,
-				PitTranRID,
-				CrtTimestamp,
-				ContactDetail,
-				RecStatus,
-				CreateBy,
-				UpdBy,
-				UpdDT
+			INSERT INTO dbo.PitContact 
+			( 
+			RowID ,
+			CompNo ,
+			CageCodeIn ,
+			PitTranRID ,
+			CrtTimestamp ,
+			PitAuthType ,
+			ReferRID ,
+			CustName ,
+			ContactDetail ,
+			RecStatus ,
+			CreateBy ,
+			UpdBy ,
+			UpdDT 
 			)
 			SELECT 
 				vdsspc.RowID,
 				vdsspc.CompNo,
 				vdsspc.CageCodeIn,
 				vdsspc.PitTranRID,
-				vdsspc.CrtTimestamp,
+				@sUpdDt AS CrtTimestamp,
+				vdsspc.PitAuthType,
+				vdsspc.ReferRID,
+				vdsspc.CustName,
 				vdsspc.ContactDetail,
 				vdsspc.RecStatus,
 				vdsspc.CreateBy,
@@ -137,16 +149,13 @@ BEGIN
 			ELSE IF @pActionType = 'U' BEGIN
 				UPDATE pc
 				SET
-				CompNo = tmp.CompNo,
-				CageCodeIn = tmp.CageCodeIn,
-				PitTranRID = tmp.PitTranRID,
-				CrtTimestamp  = tmp.CrtTimestamp,
+				PitAuthType = tmp.PitAuthType,
+				ReferRID = tmp.ReferRID,
+				CustName = tmp.CustName,
 				ContactDetail = tmp.ContactDetail,
 				RecStatus = tmp.RecStatus,
-				CreateBy = tmp.CreateBy,
 				UpdBy = tmp.UpdBy,
-				UpdDT = @sUpdDt
-					
+				UpdDT = @sUpdDt					
 				FROM dbo.PitContact pc
 				INNER JOIN
 				@vDataSet_SetPitContact tmp ON pc.RowID = tmp.RowID

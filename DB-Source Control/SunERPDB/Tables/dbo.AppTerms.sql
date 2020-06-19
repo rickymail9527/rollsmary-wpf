@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[AppTerms]
 [ParentRID] [bigint] NOT NULL CONSTRAINT [DF_AppTerms_ParentRID] DEFAULT ((0)),
 [SeqNo] [int] NOT NULL CONSTRAINT [DF_AppTerms_SeqNo] DEFAULT ((0)),
 [InnerSeqNo] [int] NOT NULL CONSTRAINT [DF_AppTerms_InnerSeqNo] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[AppTerms] ADD CONSTRAINT [PK_AppTerms] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AppTerms] ADD CONSTRAINT [PK_AppTerms] PRIMARY KEY CLUSTERED  ([RowID])
 GO

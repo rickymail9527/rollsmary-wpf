@@ -24,9 +24,7 @@ CREATE TABLE [dbo].[CreditApplication]
 [CageBy] [bigint] NULL,
 [CageDt] [datetime2] NULL,
 [NoticeGrp] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[CreditApplication] ADD CONSTRAINT [PK__CreditAp__FFEE7451D5BF8952] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
-GO
-EXEC sp_addextendedproperty N'MS_Description', N'[W: REVIEWING, P:PENDING, A:APPROVED, R:REJECTED, C:CANCELLED, M:CAGECOMPLETE, T:CAGECANCEL', 'SCHEMA', N'dbo', 'TABLE', N'CreditApplication', 'COLUMN', N'RecStatus'
+ALTER TABLE [dbo].[CreditApplication] ADD CONSTRAINT [PK__CreditAp__FFEE7451F7DA25C4] PRIMARY KEY CLUSTERED  ([RowID])
 GO

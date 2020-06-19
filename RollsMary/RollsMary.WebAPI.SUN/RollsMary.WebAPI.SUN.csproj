@@ -487,6 +487,7 @@
     <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlFollowReportByAgentCodelnRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetCreditFollowSnapshotAgentListRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetCreditFollowSnapshotRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetRollingRatingByPeriodRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetTotalCreditApplicationsRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNotice_ByRowIDRt.cs" />
     <Compile Include="Models\ApiSUN\RequestModels\GetGroupContact_ByAgentCodeInRt.cs" />
@@ -506,6 +507,7 @@
     <Compile Include="Models\ApiSUN\ResponseModels\GetCreditFollowSnapshotRp.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetGroupContact_ByAgentCodeInRp.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetCreditNoticeGroupListRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetRollingRatingByPeriodRp.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\SetCreditControlNoticeRp.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetTotalCreditApplicationsRp.cs" />
     <Compile Include="Models\ApiSUN\ResponseModels\GetAgentInfoByQRRp.cs" />
@@ -520,6 +522,7 @@
     <Compile Include="Models\RequestModels\BaseListRt.cs" />
     <Compile Include="Models\RequestModels\GetAgentQRCodeRt.cs" />
     <Compile Include="Models\RequestModels\GetAgentRelationRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgent_ExistRt.cs" />
     <Compile Include="Models\RequestModels\SUN_GetAgentSpecDiffCommDetailByTypeRt.cs" />
     <Compile Include="Models\RequestModels\SUN_AgentActiveRankRt.cs" />
     <Compile Include="Models\RequestModels\SUN_AgentBFSummaryRt.cs" />

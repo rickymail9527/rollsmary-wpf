@@ -16,7 +16,7 @@ CREATE TABLE [dbo].[mEvent]
 [wBookingEndDate] [date] NULL,
 [wSunCRMStartDate] [date] NULL,
 [wSunCRMEndDate] [date] NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mEvent] ADD CONSTRAINT [PK__mEvent__FFEE7451B7560DB5] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mEvent] ADD CONSTRAINT [PK__mEvent__FFEE7451B7560DB5] PRIMARY KEY CLUSTERED  ([RowID])
 GO

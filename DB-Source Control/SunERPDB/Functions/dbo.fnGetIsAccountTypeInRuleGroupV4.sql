@@ -55,5 +55,3 @@ BEGIN
 END
 
 GO
-GRANT EXECUTE ON  [dbo].[fnGetIsAccountTypeInRuleGroupV4] TO [ITUserSU]
-GO

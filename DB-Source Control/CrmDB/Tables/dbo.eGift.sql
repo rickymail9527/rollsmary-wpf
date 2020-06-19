@@ -29,9 +29,9 @@ CREATE TABLE [dbo].[eGift]
 [wIsReceived] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eGift_wIsReceived] DEFAULT ('N'),
 [wDebitCounterRid] [bigint] NOT NULL,
 [wCost] [numeric] (18, 4) NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eGift] ADD CONSTRAINT [PK_eGift] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eGift] ADD CONSTRAINT [PK_eGift] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eGift_01] ON [dbo].[eGift] ([wReqAgentCodeIn], [wStatus], [wDate]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eGift_01] ON [dbo].[eGift] ([wReqAgentCodeIn], [wStatus], [wDate])
 GO

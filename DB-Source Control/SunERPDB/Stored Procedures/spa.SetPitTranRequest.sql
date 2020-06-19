@@ -52,6 +52,7 @@ BEGIN
 		IVRType				VARCHAR(20), -- added on 12/02/2020
 		TableTranRID		BIGINT, -- added on 12/02/2020
 		AppointmentCode		VARCHAR(14),  -- added on 12/02/2020
+		SourceType			VARCHAR(15),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		RecordState			VARCHAR(1)
@@ -90,6 +91,7 @@ BEGIN
 		IVRType, -- added on 12/02/2020
 		TableTranRID, -- added on 12/02/2020
 		AppointmentCode, -- added on 12/02/2020
+		SourceType,
 	    UpdBy,
 	    UpdDT,
 	    RecordState
@@ -122,6 +124,7 @@ BEGIN
 		IVRType			= T.tmp.value('@IVRType',			'VARCHAR(14)'),  -- added on 12/02/2020
 		TableTranRID	= T.tmp.value('@TableTranRID',		'BIGINT'), -- added on 12/02/2020
 		AppointmentCode	= T.tmp.value('@AppointmentCode',	'VARCHAR(14)'),  -- added on 12/02/2020
+		SourceType		= T.tmp.value('@SourceType',		'VARCHAR(15)'), 
 		UpdBy			= T.tmp.value('@UpdBy',				'BIGINT'), 
 		UpdDT			= T.tmp.value('@UpdDT',				'DATETIME2(7)'),
 		RecordState		= T.tmp.value('@RecordState',		'VARCHAR(1)')
@@ -174,6 +177,7 @@ BEGIN
 						IVRType, -- added on 12/02/2020
 						TableTranRID, -- added on 12/02/2020
 						AppointmentCode, -- added on 12/02/2020
+						SourceType,
 					    UpdBy,
 					    UpdDT
 					)
@@ -206,6 +210,7 @@ BEGIN
 						IVRType, -- added on 12/02/2020
 						TableTranRID, -- added on 12/02/2020
 						AppointmentCode, -- added on 12/02/2020
+						ISNULL(SourceType, 'PITPAD'),
                         UpdBy,
                         @sUpdDt
 					FROM
@@ -228,10 +233,11 @@ BEGIN
 						ResponseRemark = tmp.ResponseRemark,
 						SettleUUID = tmp.SettleUUID,
 						ptr.FollowBy = tmp.FollowBy,
-						AuthAgentCodeIn = tmp.AuthAgentCodeIn, -- added on 12/02/2020
-						IVRType = tmp.IVRType, -- added on 12/02/2020
-						TableTranRID = tmp.TableTranRID, -- added on 12/02/2020
-						AppointmentCode = tmp.AppointmentCode, -- added on 12/02/2020
+						AuthAgentCodeIn = ISNULL(tmp.AuthAgentCodeIn, ptr.AuthAgentCodeIn), -- added on 12/02/2020
+						IVRType = ISNULL(tmp.IVRType, ptr.IVRType), -- added on 12/02/2020
+						TableTranRID = ISNULL(tmp.TableTranRID, ptr.TableTranRID), -- added on 12/02/2020
+						AppointmentCode = ISNULL(tmp.AppointmentCode, ptr.AppointmentCode), -- added on 12/02/2020
+						ptr.SourceType = ISNULL(tmp.SourceType, ptr.SourceType),
 						UpdBy = tmp.UpdBy, 
 						UpdDt = @sUpdDt
 					FROM dbo.PitTranRequest ptr

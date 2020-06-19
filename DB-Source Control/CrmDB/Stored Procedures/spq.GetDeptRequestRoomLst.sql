@@ -19,6 +19,7 @@ BEGIN
     --    wRequestNo                  VARCHAR(30) NOT NULL,
     --    wRequestDepartment          VARCHAR(30) NOT NULL,
     --    wAgentCodeIn                VARCHAR(14) NOT NULL,
+    --    wAgentCode_Old              NVARCHAR(20) NOT NULL,
     --    wAgentCode_Display          NVARCHAR(30) NOT NULL,
     --    wAgentCode_Name             NVARCHAR(50) NOT NULL,
     --    wAgentIdentity              VARCHAR(30) NOT NULL,
@@ -28,6 +29,7 @@ BEGIN
     --    wImportantColor             VARCHAR(8) NOT NULL,
     --    wTotalRollingAmt            NUMERIC(18, 4) NOT NULL,
     --    wTotalBookedRoomQty         INT NOT NULL,
+    --    wBookedHotelLst             NVARCHAR(4000) NOT NULL,
     --    wEventType                  VARCHAR(30) NOT NULL,
     --    wEventRid                   BIGINT NOT NULL,
     --    wHotelRid                   BIGINT NOT NULL,
@@ -45,11 +47,13 @@ BEGIN
     --    wIsCancel                   CHAR(1) NOT NULL,
     --    wFollowedDeptCode           VARCHAR(20) NOT NULL,
     --    wFollowedStaffRid           BIGINT NOT NULL,
+    --    wFollowedStaffDeskTel       VARCHAR(20),
     --    wFollowedStaffTel           VARCHAR(20),
     --    wFollowedStaffTelExt        VARCHAR(10),
     --    wFollowedStaffTelCountryCd  VARCHAR(10),
     --    wApplyDepartment            NVARCHAR(20) NOT NULL,
     --    wApplyStaffRid              BIGINT NOT NULL,
+    --    wApplyStaffDeskTel          VARCHAR(20),
     --    wApplyStaffTel              VARCHAR(20),
     --    wApplyStaffTelExt           VARCHAR(10),
     --    wApplyStaffTelCountryCd     VARCHAR(10),
@@ -74,6 +78,7 @@ BEGIN
     --    wGUID                       UNIQUEIDENTIFIER NOT NULL,
     --    wIsExtRoom                  CHAR(1) NOT NULL,
     --    wIsTestMode                 CHAR(1) NOT NULL,
+    --    wServiceRemark              NVARCHAR(1024) NOT NULL,
     --    wRecordCount                INT NOT NULL
     --);
 
@@ -105,12 +110,18 @@ BEGIN
             @pDeptStatus        VARCHAR(20),
             @pHotelRefNo        VARCHAR(30),
             @pDeptReqRoomRid    BIGINT,
+            @pImportantLevel    INT,
             @pIsNewOnly         CHAR(1),
             @pIsHightlyAgent    CHAR(1),
             @pIsUnFollowed      CHAR(1),
             @pIsUnCompleted     CHAR(1),
-            @pIsUnGetKey        CHAR(1),
-            @pImportantLevel    INT;
+            @pIsPending         CHAR(1),
+            @pIsTUnFollowed     CHAR(1),
+            @pIsTUnCompleted    CHAR(1),
+            @pIsTPending        CHAR(1),
+            @pIsPUnFollowed     CHAR(1),
+            @pIsPUnCompleted    CHAR(1),
+            @pIsPPending        CHAR(1);
 
     SELECT  @pDeptCd            = T.tmp.value('@pDeptCd',             'VARCHAR(30)'),
             @pAgentCodeIn       = T.tmp.value('@pAgentCodeIn',        'NVARCHAR(50)'),
@@ -134,7 +145,13 @@ BEGIN
             @pIsHightlyAgent    = T.tmp.value('@pIsHightlyAgent',     'CHAR(1)'),
             @pIsUnFollowed      = T.tmp.value('@pIsUnFollowed',       'CHAR(1)'),
             @pIsUnCompleted     = T.tmp.value('@pIsUnCompleted',      'CHAR(1)'),
-            @pIsUnGetKey        = T.tmp.value('@pIsUnGetKey',         'CHAR(1)')
+            @pIsPending         = T.tmp.value('@pIsPending',          'CHAR(1)'),
+            @pIsTUnFollowed     = T.tmp.value('@pIsTUnFollowed',      'CHAR(1)'),
+            @pIsTUnCompleted    = T.tmp.value('@pIsTUnCompleted',     'CHAR(1)'),
+            @pIsTPending        = T.tmp.value('@pIsTPending',         'CHAR(1)'),
+            @pIsPUnFollowed     = T.tmp.value('@pIsPUnFollowed',      'CHAR(1)'),
+            @pIsPUnCompleted    = T.tmp.value('@pIsPUnCompleted',     'CHAR(1)'),
+            @pIsPPending        = T.tmp.value('@pIsPPending',         'CHAR(1)')
     FROM @pXMLFilter.nodes('Filter') T(tmp);
 
     SET @pDeptCd            = NULLIF(@pDeptCd, '');
@@ -155,9 +172,15 @@ BEGIN
     SET @pImportantLevel    = NULLIF(@pImportantLevel, 0);
     SET @pIsNewOnly         = IIF(@pIsNewOnly NOT IN ('Y', 'N'), NULL, @pIsNewOnly);
     SET @pIsHightlyAgent    = IIF(@pIsHightlyAgent NOT IN ('Y', 'N'), NULL, @pIsHightlyAgent);
-    SET @pIsUnFollowed      = IIF(@pIsUnFollowed = 'Y', 'Y', NULL);
-    SET @pIsUnCompleted     = IIF(@pIsUnCompleted = 'Y', 'Y', NULL);
-    SET @pIsUnGetKey        = IIF(@pIsUnGetKey = 'Y', 'Y', NULL);
+    SET @pIsUnFollowed      = IIF(@pIsUnFollowed   = 'Y', 'Y', NULL);
+    SET @pIsUnCompleted     = IIF(@pIsUnCompleted  = 'Y', 'Y', NULL);
+    SET @pIsPending         = IIF(@pIsPending      = 'Y', 'Y', NULL);
+    SET @pIsTUnFollowed     = IIF(@pIsTUnFollowed  = 'Y', 'Y', NULL);
+    SET @pIsTUnCompleted    = IIF(@pIsTUnCompleted = 'Y', 'Y', NULL);
+    SET @pIsTPending        = IIF(@pIsTPending     = 'Y', 'Y', NULL);
+    SET @pIsPUnFollowed     = IIF(@pIsPUnFollowed  = 'Y', 'Y', NULL);
+    SET @pIsPUnCompleted    = IIF(@pIsPUnCompleted = 'Y', 'Y', NULL);
+    SET @pIsPPending        = IIF(@pIsPPending     = 'Y', 'Y', NULL);
    
    CREATE TABLE #vDeptReqRoom ( 
         RowID               BIGINT PRIMARY KEY(RowID), 
@@ -166,16 +189,13 @@ BEGIN
         wAgentLevel         VARCHAR(30),
         wImportantLevel     INT DEFAULT(0),
         wImportantColor     VARCHAR(8) DEFAULT(''),
-        wCheckInDate        DATE,
-        wCheckOutDate       DATE,
-        wTotalBookedRoomQty INT DEFAULT(0), 
         wTotalRollingAmt    NUMERIC(18, 4) DEFAULT(0)
     );
 
     -- 2019-05-17：OP#28681，日期、酒店以細單作為搜索，不要大單
     -----------------------------------------------------------------------------
-    INSERT INTO #vDeptReqRoom( RowID, wAgentCodeIn, wAccountType, wCheckInDate, wCheckOutDate )
-    SELECT  req.RowID, req.wAgentCodeIn, ISNULL(ma.wAccountType, ''), req.wStartDate, req.wEndDate
+    INSERT INTO #vDeptReqRoom( RowID, wAgentCodeIn, wAccountType)
+    SELECT  req.RowID, req.wAgentCodeIn, ISNULL(ma.wAccountType, '')
     FROM dbo.eDeptReqRoom req WITH(NOLOCK)
     INNER JOIN RollsMary.dbo.mAgent AS ma WITH(NOLOCK) ON ma.wAgentCodeIn  = req.wAgentCodeIn
     LEFT JOIN dbo.eDeptRespRoom rep WITH(NOLOCK) ON rep.wDeptReqRoomRid = req.RowID AND rep.wStatus = 'A'
@@ -190,7 +210,7 @@ BEGIN
         AND (@pRequestNo IS NULL OR @pRequestNo = req.wRequestNo)
         AND (@pDeptReqRoomRid IS NULL OR @pDeptReqRoomRid = req.RowID)
         AND (@pHotelRefNo IS NULL OR @pHotelRefNo = eb.wRefNo)
-        AND (@pRequestStatus IS NULL OR @pRequestStatus = req.wReqStatus OR @pRequestStatus = rep.wRepStatus)
+        AND (@pRequestStatus IS NULL OR @pRequestStatus = rep.wRepStatus)
         AND (@pRegionCd IS NULL OR @pRegionCd = hr.wRegion)
         AND (@pHotelRid IS NULL OR @pHotelRid = rep.wHotelRid)
         AND (@pHotelRoomRid IS NULL OR @pHotelRoomRid = rep.wRoomRid)
@@ -200,9 +220,15 @@ BEGIN
         AND (@pDeptStatus IS NULL OR @pDeptStatus = rep.wDeptStatus)
         AND (@pIsNewOnly IS NULL OR @pIsNewOnly = req.wIsNewReqRoom)
         AND (@pIsHightlyAgent IS NULL OR (@pIsHightlyAgent = 'N' AND mi.RowID IS NULL) OR (@pIsHightlyAgent = 'Y' AND mi.RowID IS NOT NULL))
-        AND (@pIsUnFollowed IS NULL OR (@pIsUnFollowed = 'Y' AND rep.wDeptStatus = 'RA' AND rep.wRepStatus = 'P' AND req.wStaffFollowedRid <= 0))
-        AND (@pIsUnCompleted IS NULL OR (@pIsUnCompleted = 'Y' AND rep.wRepStatus = 'P' AND req.wStaffFollowedRid > 0))
-        AND (@pIsUnGetKey IS NULL OR (@pIsUnGetKey = 'Y' AND rep.wDeptStatus = 'CS_AH' AND rep.wRepStatus = 'C'))
+        AND (@pIsUnFollowed IS NULL OR (req.wReqStatus = 'P' AND req.wStaffFollowedRid <= 0))
+        AND (@pIsUnCompleted IS NULL OR (req.wReqStatus = 'P' AND req.wStaffFollowedRid > 0))
+        AND (@pIsPending IS NULL OR (req.wReqStatus = 'P' AND rep.wDeptStatus IN ('CS_RU', 'CS_RC', 'CS_ST')))
+        AND (@pIsTUnFollowed IS NULL OR (req.wReqStatus = 'P' AND req.wStaffFollowedRid <= 0 AND LEFT(req.wRequestNo, 1) = 'T'))
+        AND (@pIsTUnCompleted IS NULL OR (req.wReqStatus = 'P' AND req.wStaffFollowedRid > 0 AND LEFT(req.wRequestNo, 1) = 'T'))
+        AND (@pIsTPending IS NULL OR (req.wReqStatus = 'P' AND rep.wDeptStatus IN ('CS_RU', 'CS_RC', 'CS_ST') AND LEFT(req.wRequestNo, 1) = 'T'))
+        AND (@pIsPUnFollowed IS NULL OR (req.wReqStatus = 'P' AND req.wStaffFollowedRid <= 0 AND LEFT(req.wRequestNo, 1) = 'P'))
+        AND (@pIsPUnCompleted IS NULL OR (req.wReqStatus = 'P' AND req.wStaffFollowedRid > 0 AND LEFT(req.wRequestNo, 1) = 'P'))
+        AND (@pIsPPending IS NULL OR (req.wReqStatus = 'P' AND rep.wDeptStatus IN ('CS_RU', 'CS_RC', 'CS_ST') AND LEFT(req.wRequestNo, 1) = 'P'))
         AND (@pDeptReqRoomRid IS NOT NULL
           OR (@pEventType = 'PRIORITY' AND me.RowID = @pEventRid AND mu.wDept = 'HOUSEKEEPER' AND @sNow <= me.wEndDate AND (me.wBookingEndDate IS NULL OR req.wCrtDt < DATEADD(DAY, 1, me.wBookingEndDate))) -- 優先
           OR (@pEventType = 'HOLIDAY' AND me.RowID = @pEventRid AND NOT (mu.wDept = 'HOUSEKEEPER' AND @sNow <= me.wEndDate AND (me.wBookingEndDate IS NULL OR req.wCrtDt < DATEADD(DAY, 1, me.wBookingEndDate)))) -- 節日
@@ -214,136 +240,13 @@ BEGIN
             )
           )
         )
-    GROUP BY req.RowID, req.wAgentCodeIn, ma.wAccountType, req.wStartDate, req.wEndDate
+    GROUP BY req.RowID, req.wAgentCodeIn, ma.wAccountType
     OPTION(RECOMPILE);
     -----------------------------------------------------------------------------
-
-    ----------------------------戶口當天訂房總數量-------------------------------
-    -- Old
-    ---------------------------------------------------------------------------
-    --CREATE TABLE #vAgentBookedRoom (
-    --    wAgentCodeIn VARCHAR(14) PRIMARY KEY,
-    --    wTotalBookedRoomQty INT
-    --);
-
-    --INSERT INTO #vAgentBookedRoom ( wAgentCodeIn )
-    --SELECT wAgentCodeIn FROM #vDeptReqRoom GROUP BY wAgentCodeIn;
-
-    --;WITH tCompletedRoom AS ( -- 訂單已派房總數
-    --    SELECT req.wAgentCodeIn,
-    --           wRoomQty = SUM(resp.wBigBedQty + resp.wTwinBedQty + resp.wSuiteRoom1Qty + resp.wSuiteRoom2Qty + resp.wSuiteRoom3Qty)
-    --    FROM dbo.eDeptRespRoom resp WITH(NOLOCK)
-    --    INNER JOIN dbo.eDeptReqRoom req WITH(NOLOCK) ON req.RowID = resp.wDeptReqRoomRid
-    --    WHERE resp.wStartDate <= @sNow AND @sNow < resp.wEndDate
-    --        AND resp.wStatus = 'A' 
-    --        AND resp.wRepStatus = 'C' 
-    --        AND wDeptStatus NOT IN ('CS_ST', 'CS_MM')
-    --    GROUP BY req.wAgentCodeIn
-    --)
-
-    --UPDATE br
-    --SET wTotalBookedRoomQty = ISNULL(cr.wRoomQty, 0)
-    --FROM #vAgentBookedRoom br
-    --LEFT JOIN tCompletedRoom cr ON cr.wAgentCodeIn = br.wAgentCodeIn
-
-    --UPDATE req
-    --SET wTotalBookedRoomQty = ISNULL(br.wTotalBookedRoomQty, 0)
-    --FROM #vDeptReqRoom req
-    --LEFT JOIN #vAgentBookedRoom br ON br.wAgentCodeIn = req.wAgentCodeIn;
-    ---------------------------------------------------------------------------
-
-    -- old : OP#30768，房數顯示條件更改為該戶口在房間預訂管理內(C-完成 與 CI-已入住)的總數
-    ---------------------------------------------------------------------------
-    --CREATE TABLE #vAgentBookedRoom (
-    --    wAgentCodeIn VARCHAR(14) PRIMARY KEY,
-    --    wTotalBookedRoomQty INT
-    --);
-
-    --INSERT INTO #vAgentBookedRoom ( wAgentCodeIn )
-    --SELECT wAgentCodeIn FROM #vDeptReqRoom GROUP BY wAgentCodeIn;
-
-    --;WITH tCompletedRoom AS ( -- 訂單已派房總數
-    --    SELECT wAgentCodeIn = eb.wReqAgentCodeIn,
-    --           wRoomQty = COUNT(1)
-    --    FROM dbo.eBooking eb WITH(NOLOCK)
-    --    INNER JOIN dbo.eBookingRoom br WITH(NOLOCK) ON br.wBookingRid = eb.RowID
-    --    WHERE br.wStartDate <= @sNow AND @sNow < br.wEndtDate
-    --        AND br.wStatus = 'A' 
-    --        AND br.wBookingStatus IN ('C', 'CI')
-    --    GROUP BY eb.wReqAgentCodeIn
-    --)
-
-    --UPDATE br
-    --SET wTotalBookedRoomQty = ISNULL(cr.wRoomQty, 0)
-    --FROM #vAgentBookedRoom br
-    --LEFT JOIN tCompletedRoom cr ON cr.wAgentCodeIn = br.wAgentCodeIn
-
-    --UPDATE req
-    --SET wTotalBookedRoomQty = ISNULL(br.wTotalBookedRoomQty, 0)
-    --FROM #vDeptReqRoom req
-    --LEFT JOIN #vAgentBookedRoom br ON br.wAgentCodeIn = req.wAgentCodeIn;
-    ---------------------------------------------------------------------------
-
-    -- new : OP#32156，已訂房數顯示更改為檢查入住日期的房間單總數
-    -- 例如：大單入住日期25號檢查25號房間單總數為已訂為5.  另一大單入住日期26號檢查26號房間單總數為已訂為3.
-    ---------------------------------------------------------------------------
-    CREATE TABLE #vAgentBookedRoom (
-        wAgentCodeIn VARCHAR(14),
-        wCheckInDate DATE,
-        wTotalBookedRoomQty INT,
-        PRIMARY KEY (wAgentCodeIn, wCheckInDate)
-    );
-
-    INSERT INTO #vAgentBookedRoom ( 
-        wAgentCodeIn, 
-        wCheckInDate 
-    )
-    SELECT  wAgentCodeIn, 
-            wCheckInDate 
-    FROM #vDeptReqRoom 
-    GROUP BY wAgentCodeIn, wCheckInDate;
-
-    -- 訂單已派房總數
-    SELECT  abr.wAgentCodeIn,
-            abr.wCheckInDate,
-            wRoomQty = COUNT(1)
-    INTO #vCompletedRoom
-    FROM dbo.eBooking eb WITH(NOLOCK)
-    INNER JOIN dbo.eBookingRoom br WITH(NOLOCK) ON br.wBookingRid = eb.RowID
-    INNER JOIN #vAgentBookedRoom abr ON abr.wAgentCodeIn = eb.wReqAgentCodeIn
-    WHERE br.wStatus = 'A' 
-        AND br.wBookingStatus IN ('C', 'CI')
-        AND br.wStartDate <= abr.wCheckInDate AND abr.wCheckInDate < br.wEndtDate
-    GROUP BY abr.wAgentCodeIn, abr.wCheckInDate;
-
-    UPDATE br
-    SET wTotalBookedRoomQty = ISNULL(cr.wRoomQty, 0)
-    FROM #vAgentBookedRoom br
-    LEFT JOIN #vCompletedRoom cr ON cr.wAgentCodeIn = br.wAgentCodeIn AND cr.wCheckInDate = br.wCheckInDate;
-
-    UPDATE req
-    SET wTotalBookedRoomQty = ISNULL(br.wTotalBookedRoomQty, 0)
-    FROM #vDeptReqRoom req
-    LEFT JOIN #vAgentBookedRoom br ON br.wAgentCodeIn = req.wAgentCodeIn AND br.wCheckInDate = req.wCheckInDate;
-    ---------------------------------------------------------------------------
 
     -------------------------------三月轉碼數------------------------------
     DECLARE @vXML XML,
             @vResultXML XML;
-
-    --獲取最近3個月
-    --DECLARE @sPastThreeYearMonth VARCHAR(6); --當前時間往前數第3個月
-    --SET @sPastThreeYearMonth = CONCAT(LEFT(CAST(DATEADD(MONTH, -2,@sNow) AS VARCHAR(10)), 4), SUBSTRING(CAST(DATEADD(MONTH, -2,@sNow) AS VARCHAR(10)), 6, 2));
-    --SET @vXML = (
-    --    SELECT  wAgentCodeIn = @pAgentCodeIn,
-    --            wCompNo      = @sCompNo,
-    --            wYearMonth   = CONCAT(wYear, wMonth)
-    --    FROM RollsMary.dbo.mSettlePeriod
-    --    WHERE wCompNo = 95
-    --        AND (wYear + wMonth) >= @sPastThreeYearMonth
-    --        AND wStartDate <= @sNow
-    --    FOR XML RAW('Record'), ROOT('DataSet')
-    --);
 
     SET @vXML = (
         SELECT  wAgentCodeIn = req.wAgentCodeIn,
@@ -396,108 +299,7 @@ BEGIN
     LEFT JOIN tRollingAndWinLoss rawl ON rawl.wAgentCodeIn = req.wAgentCodeIn;
     -------------------------------三月轉碼數------------------------------
 
-    ---------------------------------星級----------------------------------
-    -- 星級優先級排列
-    DECLARE @vAgentLevelMap TABLE (wType VARCHAR(30), wMapValue INT, wTypeName NVARCHAR(50), PRIMARY KEY(wType, wMapValue));
-    INSERT INTO @vAgentLevelMap (wType, wMapValue, wTypeName) VALUES ('HIGHLY_VALUED', 1, N'高度重視'), ('STAR', 2, N'星級');
-
-    SELECT  ai.wAgentCodeIn, 
-            wAgentLevel = (SELECT TOP(1) wType FROM @vAgentLevelMap WHERE wMapValue = MIN(map.wMapValue))
-    INTO #vAgentLevel
-    FROM RollsMary.dbo.mAgentIdentity ai WITH(NOLOCK)
-    INNER JOIN @vAgentLevelMap map ON map.wType = ai.wType
-    INNER JOIN #vDeptReqRoom r ON r.wAgentCodeIn = ai.wAgentCodeIn
-    WHERE ai.wValue = 'Y'
-    GROUP BY ai.wAgentCodeIn;
-
-    UPDATE r
-    SET wAgentLevel = al.wAgentLevel
-    FROM #vDeptReqRoom r
-    LEFT JOIN #vAgentLevel al ON al.wAgentCodeIn = r.wAgentCodeIn;
-    ---------------------------------星級----------------------------------
-
     ------------------------------戶口重視程度------------------------------
-    -- 2019-10-24: OP#33019，重視程度更新
-    -- Old
-    /*---------------------------------------------------------------------
-    -- 1. 高度重視 或 股東 或 星級 
-    UPDATE req 
-    SET wImportantLevel = 1 
-    FROM #vDeptReqRoom req 
-    WHERE req.wImportantLevel <= 0
-        AND ( req.wAccountType IN ('S01', 'S02', 'A03', 'G03')
-           OR req.wAgentLevel IN ('HIGHLY_VALUED')
-        );
-
-    -- 2.三個月均有轉碼且當日未有房間 或 三個月之中其中一個月轉碼超過一億且當日未有房間 或 三個月之中有兩個月有轉碼未有房間且訂當日房間
-    ;WITH tRollingAndWinLoss AS (
-        SELECT  wAgentCodeIn,
-                wCount = COUNT(1)
-        FROM #vRollingAndWinLoss
-        WHERE wRollingHKD > 0
-        GROUP BY wAgentCodeIn
-    ), tMillionRolling AS (
-        SELECT  wAgentCodeIn,
-                wCount = COUNT(1)
-        FROM #vRollingAndWinLoss
-        WHERE wRollingHKD >= 100000000
-        GROUP BY wAgentCodeIn
-    )
-
-    UPDATE req 
-    SET wImportantLevel = 2 
-    FROM #vDeptReqRoom req
-    LEFT JOIN dbo.eDeptRespRoom resp WITH(NOLOCK) ON resp.wDeptReqRoomRid = req.RowID
-    LEFT JOIN tRollingAndWinLoss rawl ON rawl.wAgentCodeIn = req.wAgentCodeIn
-    LEFT JOIN tMillionRolling mr ON mr.wAgentCodeIn = req.wAgentCodeIn
-    WHERE req.wImportantLevel <= 0
-        AND ( ( rawl.wCount >= 3 AND req.wTotalBookedRoomQty = 0) -- 三個月均有轉碼且當日未有房間
-            OR (mr.wCount >= 1 AND req.wTotalBookedRoomQty = 0) -- 三個月之中其中一個月轉碼超過一億且當日未有房間
-            OR (rawl.wCount >= 2 AND req.wTotalBookedRoomQty = 0 AND resp.wStartDate <= @sNow AND @sNow < resp.wEndDate) -- 三個月之中有兩個月有轉碼未有房間且訂當日房間
-        );
-
-    --  3. 三個月均有轉碼且當日已有房間 或 三個月之中兩個月有轉碼且不是訂當天房間 或 三個月之中只有一個月有轉碼且訂當天房間
-    ;WITH tRollingAndWinLoss AS (
-        SELECT  wAgentCodeIn,
-                wCount = COUNT(1)
-        FROM #vRollingAndWinLoss
-        WHERE wRollingHKD > 0
-        GROUP BY wAgentCodeIn
-    )
-
-    UPDATE req 
-    SET wImportantLevel = 3
-    FROM #vDeptReqRoom req 
-    LEFT JOIN dbo.eDeptRespRoom resp WITH(NOLOCK) ON resp.wDeptReqRoomRid = req.RowID
-    LEFT JOIN tRollingAndWinLoss rawl ON rawl.wAgentCodeIn = req.wAgentCodeIn
-    WHERE req.wImportantLevel <= 0
-        AND (  (rawl.wCount >= 3 AND req.wTotalBookedRoomQty > 0) -- 三個月均有轉碼且當日已有房間
-            OR (rawl.wCount >= 2 AND (@sNow < resp.wStartDate OR @sNow >= resp.wEndDate) ) -- 三個月之中兩個月有轉碼且不是訂當天房間
-            OR (rawl.wCount >= 1 AND resp.wStartDate <= @sNow AND @sNow < resp.wEndDate) -- 三個月之中只有一個月有轉碼且訂當天房間
-        );
-
-    -- 4. 三個月未有轉碼 或 三個月只有一個月有轉碼且不是訂當天房間
-    ;WITH tRollingAndWinLoss AS (
-        SELECT  wAgentCodeIn,
-                wCount = COUNT(1)
-        FROM #vRollingAndWinLoss
-        WHERE wRollingHKD > 0
-        GROUP BY wAgentCodeIn
-    )
-
-    UPDATE req 
-    SET wImportantLevel = 4
-    FROM #vDeptReqRoom req 
-    LEFT JOIN dbo.eDeptRespRoom resp WITH(NOLOCK) ON resp.wDeptReqRoomRid = req.RowID
-    LEFT JOIN tRollingAndWinLoss rawl ON rawl.wAgentCodeIn = req.wAgentCodeIn
-    WHERE req.wImportantLevel <= 0
-        AND (ISNULL(rawl.wCount, 0) = 0 -- 三個月未有轉碼
-            OR (rawl.wCount >= 1 AND (@sNow < resp.wStartDate OR @sNow >= resp.wEndDate)) -- 三個月只有一個月有轉碼且不是訂當天房間
-        );
-    ----------------------------------------------------------------------*/
-
-    -- New
-    ----------------------------------------------------------------------
     EXEC util.CaculateAgentImportantLevel @pRollingXML = @vResultXML, @pResultXML = @vResultXML OUTPUT;
     
     CREATE TABLE #vAgentImportant (
@@ -523,12 +325,33 @@ BEGIN
     INNER JOIN #vAgentImportant ai ON ai.wAgentCodeIn = req.wAgentCodeIn
     ------------------------------戶口重視程度------------------------------
 
+    ---------------------------------星級----------------------------------
+    -- 星級優先級排列
+    DECLARE @vAgentLevelMap TABLE (wType VARCHAR(30), wMapValue INT, wTypeName NVARCHAR(50), PRIMARY KEY(wType, wMapValue));
+    INSERT INTO @vAgentLevelMap (wType, wMapValue, wTypeName) VALUES ('HIGHLY_VALUED', 1, N'高度重視'), ('STAR', 2, N'星級');
+
+    SELECT  ai.wAgentCodeIn, 
+            wAgentLevel = (SELECT TOP(1) wType FROM @vAgentLevelMap WHERE wMapValue = MIN(map.wMapValue))
+    INTO #vAgentLevel
+    FROM RollsMary.dbo.mAgentIdentity ai WITH(NOLOCK)
+    INNER JOIN @vAgentLevelMap map ON map.wType = ai.wType
+    INNER JOIN #vDeptReqRoom r ON r.wAgentCodeIn = ai.wAgentCodeIn
+    WHERE ai.wValue = 'Y'
+    GROUP BY ai.wAgentCodeIn;
+
+    UPDATE r
+    SET wAgentLevel = al.wAgentLevel
+    FROM #vDeptReqRoom r
+    LEFT JOIN #vAgentLevel al ON al.wAgentCodeIn = r.wAgentCodeIn;
+    ---------------------------------星級----------------------------------
+
     ;WITH tResult AS (
         SELECT  req.RowID,
                 req.wRequestNo,
                 req.wRequestDepartment,
                 req.wAgentCodeIn,
                 ma.wAccountType,
+                ma.wAgentCode_Old,
                 ma.wAgentCode_Display,
                 wAgentCode_Name = ma.wCName,
                 wAgentIdentity = CAST(ma.wAccountType AS VARCHAR(30)), -- 2019-06-13: OP#30058
@@ -537,7 +360,8 @@ BEGIN
                 wImportantLevel = ISNULL(vreq.wImportantLevel, 0), -- 重視程度
                 wImportantColor = ISNULL(vreq.wImportantColor, ''),
                 wTotalRollingAmt = ISNULL(vreq.wTotalRollingAmt, 0), -- 三月總轉碼
-                wTotalBookedRoomQty = ISNULL(vreq.wTotalBookedRoomQty, 0), -- 當天總訂房數量
+                wTotalBookedRoomQty = CONVERT(INT, 0), -- 當天總訂房數量
+                wBookedHotelLst = CONVERT(NVARCHAR(4000), ''), -- 已訂酒店數量
                 wEventType = CASE WHEN me.RowID IS NOT NULL AND au.wDept = 'HOUSEKEEPER' AND @sNow <= me.wEndDate AND (me.wBookingEndDate IS NULL OR req.wCrtDt < DATEADD(DAY, 1, me.wBookingEndDate)) THEN 'PRIORITY' -- 優先
                                   WHEN me.RowID IS NOT NULL AND NOT (au.wDept = 'HOUSEKEEPER' AND @sNow <= me.wEndDate AND (me.wBookingEndDate IS NULL OR req.wCrtDt < DATEADD(DAY, 1, me.wBookingEndDate))) THEN 'HOLIDAY' -- 節日
                                   ELSE '' END,
@@ -560,12 +384,14 @@ BEGIN
                 wFollowedDeptCode = req.wDeptFollowedCode,
                 wFollowedStaffRid = req.wStaffFollowedRid,
                 wStaffFollowedName = fu.wCName, -- 排序
+                wFollowedStaffDeskTel = fu.wDeskTel, -- 枱頭電話
                 wFollowedStaffTel = fu.wPrivateTel, -- 電話號
                 wFollowedStaffTelExt = fu.wTelExt, -- 分機號
                 wFollowedStaffTelCountryCd = fu.wPrivateTelCountryCode, -- 區號
                 req.wApplyDepartment,
                 req.wApplyStaffRid,
                 wApplyStaffName = au.wCName, -- 排序
+                wApplyStaffDeskTel = au.wDeskTel, -- 枱頭電話
                 wApplyStaffTel = au.wPrivateTel, -- 電話號
                 wApplyStaffTelExt = au.wTelExt, -- 分機號
                 wApplyStaffTelCountryCd = au.wPrivateTelCountryCode, -- 區號
@@ -590,14 +416,15 @@ BEGIN
                 req.wCrtDt,
                 req.wCrtBy,
                 wCrtByCName = cu.wCName,
-                wCrtByEName = cu.wName,
+                wCrtByEName = IIF(cu.wCName = cu.wName, '', cu.wName),
                 req.wUpdDt,
                 req.wUpdBy,
                 wUpdByCName = cu.wCName,
                 wUpdByEName = cu.wName,
                 req.wIsExtRoom, -- 是否續房
                 req.wIsTestMode, -- 是否模擬
-                req.wGUID -- 修改標識
+                req.wGUID, -- 修改標識
+                req.wServiceRemark -- 服務備註
         FROM #vDeptReqRoom vreq
         INNER JOIN dbo.eDeptReqRoom AS req WITH(NOLOCK) ON req.RowID = vreq.RowID
         LEFT JOIN dbo.mHotel AS h WITH(NOLOCK) ON h.RowID = req.wHotelRid 
@@ -639,6 +466,73 @@ BEGIN
     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
     FETCH NEXT @pPageSize ROWS ONLY
     OPTION (RECOMPILE );
+
+    -- OP#32156，已訂房數顯示更改為檢查入住日期的房間單總數
+    -- 例如：大單入住日期25號檢查25號房間單總數為已訂為5.  另一大單入住日期26號檢查26號房間單總數為已訂為3.
+    ----------------------------戶口當天訂房總數量-------------------------------
+    CREATE TABLE #vAgentBookedRoom (
+        wAgentCodeIn VARCHAR(14),
+        wCheckInDate DATE
+        PRIMARY KEY (wAgentCodeIn, wCheckInDate)
+    );
+
+    INSERT INTO #vAgentBookedRoom ( 
+        wAgentCodeIn, 
+        wCheckInDate 
+    )
+    SELECT  wAgentCodeIn, 
+            wStartDate 
+    FROM #vResult 
+    GROUP BY wAgentCodeIn, wStartDate;
+
+    -- 訂單已派房總數
+    SELECT  abr.wAgentCodeIn,
+            abr.wCheckInDate,
+            br.wHotelRid,
+            wRoomQty = COUNT(1)
+    INTO #vCompletedRoom
+    FROM dbo.eBooking eb WITH(NOLOCK)
+    INNER JOIN dbo.eBookingRoom br WITH(NOLOCK) ON br.wBookingRid = eb.RowID
+    INNER JOIN #vAgentBookedRoom abr ON abr.wAgentCodeIn = eb.wReqAgentCodeIn
+    WHERE br.wStatus = 'A' 
+        AND br.wBookingStatus IN ('C', 'CI')
+        AND br.wStartDate <= abr.wCheckInDate AND abr.wCheckInDate < br.wEndtDate
+    GROUP BY abr.wAgentCodeIn, abr.wCheckInDate, br.wHotelRid;
+
+    ;WITH cteCompletedRoom AS (
+        SELECT  wAgentCodeIn, 
+                wCheckInDate,
+                wTotalBookedRoomQty = SUM(wRoomQty)
+        FROM #vCompletedRoom
+        GROUP BY wAgentCodeIn, wCheckInDate
+    )
+
+    UPDATE r
+    SET wTotalBookedRoomQty = cr.wTotalBookedRoomQty
+    FROM #vResult r
+    INNER JOIN cteCompletedRoom cr ON cr.wAgentCodeIn = r.wAgentCodeIn AND cr.wCheckInDate = r.wStartDate;
+    
+    ;WITH cteBookedHotel AS (
+        SELECT  wAgentCodeIn, 
+                wCheckInDate,
+                wBookedHotelLst = (
+                    SELECT  h.wName,
+                            scr.wRoomQty
+                    FROM #vCompletedRoom scr
+                    INNER JOIN dbo.mHotel h WITH(NOLOCK) ON h.RowID = scr.wHotelRid
+                    WHERE scr.wAgentCodeIn = cr.wAgentCodeIn
+                        AND scr.wCheckInDate = cr.wCheckInDate
+                    FOR XML RAW('Hotel'), ROOT('HotelLst')
+                )
+        FROM #vCompletedRoom cr
+        GROUP BY wAgentCodeIn, wCheckInDate 
+    )
+
+    UPDATE r
+    SET wBookedHotelLst = CONVERT(NVARCHAR(4000), bh.wBookedHotelLst)
+    FROM #vResult r
+    INNER JOIN cteBookedHotel bh ON bh.wAgentCodeIn = r.wAgentCodeIn AND bh.wCheckInDate = r.wStartDate;
+    ----------------------------戶口當天訂房總數量-------------------------------
 
     ---------------------------------訂房數量-----------------------------------
     ;WITH tRequestRoom AS ( -- 需求數量
@@ -696,12 +590,12 @@ BEGIN
     )
 
     UPDATE req
-    SET wRequestRoomQty = ISNULL(rr.wRoomQty, 0), -- 需求數量
-        wUnCompletedRoomQty = ISNULL(ucr.wRoomQty, 0), -- 處理中房間數量
-        wCancelledRoomQty = ISNULL(cr.wRoomQty, 0), -- 客人取消房間數量
+    SET wRequestRoomQty         = ISNULL(rr.wRoomQty, 0), -- 需求數量
+        wUnCompletedRoomQty     = ISNULL(ucr.wRoomQty, 0), -- 處理中房間數量
+        wCancelledRoomQty       = ISNULL(cr.wRoomQty, 0), -- 客人取消房間數量
         wCompletedNotReqRoomQty = ISNULL(cnrr.wRoomQty, 0), -- 非需求酒店房間完成數量
-        wCompletedReqRoomQty = ISNULL(crr.wRoomQty, 0), -- 需求酒店房間完成數量
-        wCompletedRoomQty = ISNULL(cdr.wRoomQty, 0) -- 訂單已派房總數
+        wCompletedReqRoomQty    = ISNULL(crr.wRoomQty, 0), -- 需求酒店房間完成數量
+        wCompletedRoomQty       = ISNULL(cdr.wRoomQty, 0) -- 訂單已派房總數
     FROM #vResult req
     LEFT JOIN tRequestRoom AS rr ON rr.wDeptReqRoomRid = req.RowID
     LEFT JOIN tUnCompletedRoom AS ucr ON ucr.wDeptReqRoomRid = req.RowID

@@ -7,13 +7,13 @@ CREATE TABLE [dbo].[TelebetTranDailySettlement]
 [PitDate] [date] NOT NULL,
 [PitYear] [varchar] (4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [PitMonth] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[Rolling] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__41A3B202] DEFAULT ((0)),
-[RollingC] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__4297D63B] DEFAULT ((0)),
-[RollingS] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__438BFA74] DEFAULT ((0)),
-[RollingI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__44801EAD] DEFAULT ((0)),
-[RollingCI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__457442E6] DEFAULT ((0)),
-[RollingMI] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__TelebetTr__Rolli__4668671F] DEFAULT ((0))
-) ON [OLTP_DFG]
+[Rolling] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[RollingC] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[RollingS] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[RollingI] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[RollingCI] [numeric] (18, 4) NOT NULL DEFAULT ((0)),
+[RollingMI] [numeric] (18, 4) NOT NULL DEFAULT ((0))
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -97,5 +97,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetTranDailySettlement] ADD CONSTRAINT [PK__TelebetT__77DDE4837AA86B07] PRIMARY KEY CLUSTERED  ([AdmissionID], [CageCodeIn], [PitDate]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetTranDailySettlement] ADD PRIMARY KEY CLUSTERED  ([AdmissionID], [CageCodeIn], [PitDate])
 GO

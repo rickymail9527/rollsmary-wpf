@@ -186,6 +186,7 @@ BEGIN
 	    #sDataSet_SUN_SetTransferCentre_Preview
 	FROM OPENXML (@sDocHandle_PreView, 'DataSet/Record', 1)
 	WITH (
+		wAgentCdoeIn VARCHAR(14),
 		wLocation VARCHAR(20),
 		wCurrCode VARCHAR(3),
 		wAmount NUMERIC(18,4)
@@ -309,6 +310,14 @@ BEGIN
 				SET @pErrMsg = N'Over Limit, your limit per day is ' + CONVERT(VARCHAR(20),@sLimit);
 				RAISERROR (@pErrMsg, 16, 1);     
 			END
+
+			IF (SELECT SUM(wAmount) FROM #sDataSet_SUN_SetTransferCentre_FM sdssstcf) <> (SELECT SUM(wAmount) FROM #sDataSet_SUN_SetTransferCentre_TO sdssstct)
+			BEGIN
+				SET @pErrCode = '10005006';
+				SET @pErrMsg = N'轉帳金額不符';
+				RAISERROR (@pErrMsg, 16, 1);     
+			END
+
 			--------------------------------------------------------------------------------------------------
 			--Keep log for run once time.
 
@@ -778,27 +787,6 @@ BEGIN
 
 			END
 
-			--Check Preview
-			SELECT mc.wLocation, td.wCurrCode, SUM(td.wAmount) AS wAmount 
-			INTO #CurrentResult
-			FROM #TransferData td
-			INNER JOIN dbo.mCompany mc
-			ON td.wCompNo = mc.wCompNo
-			GROUP BY mc.wLocation, td.wCurrCode
-
-			IF (SELECT COUNT(*) FROM #CurrentResult cr
-			LEFT JOIN #sDataSet_SUN_SetTransferCentre_Preview pr
-			ON cr.wLocation = pr.wLocation
-			AND pr.wCurrCode = cr.wCurrCode
-			AND pr.wAmount = cr.wAmount
-			WHERE pr.wLocation IS NULL) > 0
-			BEGIN
-				SET @pErrCode = '10005005';
-				SET @pErrMsg = N'轉賬地區結存有變更, 請重新操作';
-				RAISERROR (@pErrMsg, 16, 1);   
-			END 
-
-
 
 			--Loop and find To Comp------------------------------------------------------------------------------------------------
 			BEGIN
@@ -869,6 +857,26 @@ BEGIN
 
 			END
 			
+			--Check Preview
+			SELECT td.wAgentCodeIn, mc.wLocation, td.wCurrCode, SUM(td.wAmount) AS wAmount 
+			INTO #CurrentResult
+			FROM #TransferData_TO td
+			INNER JOIN dbo.mCompany mc
+			ON td.wCompNo = mc.wCompNo
+			GROUP BY td.wAgentCodeIn, mc.wLocation, td.wCurrCode
+
+			IF (SELECT COUNT(*) FROM #CurrentResult cr
+			LEFT JOIN #sDataSet_SUN_SetTransferCentre_Preview pr
+			ON cr.wLocation = pr.wLocation
+			AND pr.wCurrCode = cr.wCurrCode
+			AND pr.wAmount = cr.wAmount
+			WHERE pr.wLocation IS NULL) > 0
+			BEGIN
+				SET @pErrCode = '10005005';
+				SET @pErrMsg = N'轉賬地區結存有變更, 請重新操作';
+				RAISERROR (@pErrMsg, 16, 1);   
+			END 
+
 
 			----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 

@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[PokerCommSet]
 [CrtBy] [bigint] NOT NULL,
 [CrtTimestamp] [datetime2] NOT NULL,
 [DefalultDownLvlCommRate] [numeric] (12, 6) NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[PokerCommSet] ADD CONSTRAINT [PK_PokerCommSet] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PokerCommSet] ADD CONSTRAINT [PK_PokerCommSet] PRIMARY KEY CLUSTERED  ([RowID])
 GO

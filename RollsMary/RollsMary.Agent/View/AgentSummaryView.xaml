@@ -279,11 +279,11 @@
             <DataTemplate x:Key="Template_Test">
                 <Border>
                     <TextBlock
-                                                            Width="Auto"
-                                                            Margin="5,0,0,0"
-                                                            HorizontalAlignment="Stretch"
-                                                            Text="123" />
-                    <!--<TextBlock 
+                        Width="Auto"
+                        Margin="5,0,0,0"
+                        HorizontalAlignment="Stretch"
+                        Text="123" />
+                    <!--<TextBlock
                                                             Margin="25,0,0,0"
                                                             Foreground="{StaticResource Brush_AgentSummary_1_Text}"
                                                             Style="{StaticResource TextStyle_Path}"
@@ -5782,7 +5782,48 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wEndTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.global_txtEndTime}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wWinLossHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlayTypeLst.Options}}" Header="{x:Static lang:Lang.global_txtBettingMethod}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wRefNoBPlay}" Header="{x:Static lang:Lang.global_txtBPlayRefNo2}" />
+                                        <!--<GridViewColumn DisplayMemberBinding="{Binding wRefNoBPlay}" Header="{x:Static lang:Lang.txtBPlayRefNo}" />-->
+
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtBPlayRefNo}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+
+                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wRefNoBPlay}">
+
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPage_BPlayCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <Binding />
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
+                                        <!--<GridViewColumn DisplayMemberBinding="{Binding wRefNoATA}" Header="{x:Static lang:Lang.txtATARefNo}" />-->
+
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtATARefNo}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+
+                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wRefNoATA}">
+
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPage_APlayCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <Binding />
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
+                                        <GridViewColumn DisplayMemberBinding="{Binding wOperateTranNo}" Header="{x:Static lang:Lang.txtOperateTranNo}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wSecretPlay}" Header="{x:Static lang:Lang.txtIsSecretPlay}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrency}" />
                                         <!--<GridViewColumn DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtCustWinLoss}" /> -->
                                         <GridViewColumn Header="{x:Static lang:Lang.wWinLoss}">
@@ -6074,18 +6115,17 @@
                                         <!--<GridViewColumn DisplayMemberBinding="{Binding wIdNo}" Header="{x:Static lang:Lang.global_txtIDNo}" />-->
                                         <!--<GridViewColumn CellTemplate="{StaticResource Template_Test}" Header="{x:Static lang:Lang.global_txtIDNo}" />-->
 
-                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtIDNo}" Width="120">
+                                        <GridViewColumn Width="120" Header="{x:Static lang:Lang.global_txtIDNo}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock 
-                                                            Foreground="{StaticResource Brush_AgentSummary_1_Text}"
-                                                            Style="{StaticResource TextStyle_Path}"
-                                                            Text="{Binding wShowIDNo}"
-                                                            IsEnabled="{Binding IsIDNoEnabled}"
-                                                            HorizontalAlignment="Center"
-                                                        >
+                                                    <TextBlock
+                                                        HorizontalAlignment="Center"
+                                                        Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                        IsEnabled="{Binding IsIDNoEnabled}"
+                                                        Style="{StaticResource TextStyle_Path}"
+                                                        Text="{Binding wShowIDNo}">
                                                         <TextBlock.InputBindings>
-                                                            <MouseBinding Command ="{Binding DataContext.ShowMemberIDTelNoCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
+                                                            <MouseBinding Command="{Binding DataContext.ShowMemberIDTelNoCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
                                                                 <MouseBinding.CommandParameter>
                                                                     <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                         <Binding Source="ShowMemberIDNo" />
@@ -6097,30 +6137,31 @@
                                                         </TextBlock.InputBindings>
                                                     </TextBlock>
                                                     <!--<StackPanel Orientation="Horizontal">
-                                                        --><!--<TextBlock                                                        
+                                                    -->
+                                                    <!--<TextBlock
                                                             Margin="5,0,0,0"
                                                             HorizontalAlignment="Stretch"
                                                             Text="{Binding wIdNo}"
                                                             Visibility="{Binding wIsShowMemberIDNo, Converter={StaticResource BoolToVisibilityConverter}}" />-->
-                                                        <!--Visibility="{Binding wIsShowMemberIDNo, Converter={StaticResource InverseBoolToVisibilityConverter}}"--><!--
-                                                        
+                                                    <!--  Visibility="{Binding wIsShowMemberIDNo, Converter={StaticResource InverseBoolToVisibilityConverter}}"  -->
+                                                    <!--
+
                                                     </StackPanel>-->
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
                                         <!--<GridViewColumn DisplayMemberBinding="{Binding wTelNo}" Header="{x:Static lang:Lang.global_txtTel}" />-->
-                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtTel}" Width="120">
+                                        <GridViewColumn Width="120" Header="{x:Static lang:Lang.global_txtTel}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock
-                                                            Foreground="{StaticResource Brush_AgentSummary_1_Text}"
-                                                            Style="{StaticResource TextStyle_Path}"
-                                                            Text="{Binding wShowTelNo}"
-                                                            IsEnabled="{Binding IsTelNoEnabled}"
-                                                            HorizontalAlignment="Center"
-                                                        >
+                                                        HorizontalAlignment="Center"
+                                                        Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                        IsEnabled="{Binding IsTelNoEnabled}"
+                                                        Style="{StaticResource TextStyle_Path}"
+                                                        Text="{Binding wShowTelNo}">
                                                         <TextBlock.InputBindings>
-                                                            <MouseBinding Command ="{Binding DataContext.ShowMemberIDTelNoCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
+                                                            <MouseBinding Command="{Binding DataContext.ShowMemberIDTelNoCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
                                                                 <MouseBinding.CommandParameter>
                                                                     <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                         <Binding Source="ShowMemberTelNo" />
@@ -6132,12 +6173,14 @@
                                                         </TextBlock.InputBindings>
                                                     </TextBlock>
                                                     <!--<StackPanel Orientation="Horizontal">
-                                                        --><!--<TextBlock                                                            
+                                                    -->
+                                                    <!--<TextBlock
                                                             Margin="5,0,0,0"
                                                             Text="{Binding wTelNo}"
                                                             Visibility="{Binding wIsShowMemberTelNo, Converter={StaticResource BoolToVisibilityConverter}}" />-->
-                                                        <!--Visibility="{Binding wIsShowMemberTelNo, Converter={StaticResource InverseBoolToVisibilityConverter}}"--><!--
-                                                        
+                                                    <!--  Visibility="{Binding wIsShowMemberTelNo, Converter={StaticResource InverseBoolToVisibilityConverter}}"  -->
+                                                    <!--
+
                                                     </StackPanel>-->
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>

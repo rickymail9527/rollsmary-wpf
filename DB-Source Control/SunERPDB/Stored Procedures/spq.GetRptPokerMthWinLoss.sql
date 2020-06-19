@@ -5,6 +5,7 @@ GO
 /**** REPORT > Poker 上下數月結總表 ****/
 CREATE PROCEDURE [spq].[GetRptPokerMthWinLoss]
 	(
+	--2020-04-17, 修改@pYearMth可以傳空默認當前月
 	  @pAgentCodeIn VARCHAR(14)='',
 	  @pShowSubLevel VARCHAR(1),	
 	  @pLocation	   VARCHAR(50) = 'macau',
@@ -18,6 +19,9 @@ AS
 
 		 DECLARE @pFmDate DATETIME2,
 	  			 @pToDate DATETIME2;
+
+		IF ISNULL(@pYearMth,'') = '' 
+		   SET @pYearMth = CONVERT(varchar(6),GETDATE(),112)
 
 		SET @pFmDate=(SELECT DATEADD(month, DATEDIFF(month, 0, CONVERT(DATETIME,@pYearMth+'01')), 0) )
 		SET @pToDate=	( SELECT DATEADD(s,-1,DATEADD(mm, DATEDIFF(m,0,CONVERT(DATETIME,@pYearMth+'01'))+1,0)))
@@ -77,12 +81,14 @@ AS
 			   mc.wCageCodeIn AS CageCodeIn,
 			   mc.wCName AS CageCName,
 			   mcomp.wCompNo AS  CompNo,
-			   mcomp.wCName AS CompName			   			   		
-		 FROM ctePokerAgentRoll ctepar
-		 INNER JOIN dbo.PokerAgentRoll par ON par.RowID=ctepar.PokerAgentRollRID
-		 LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn=par.AgentCodeIn
-		  left JOIN RollsMary.dbo.mcage mc ON mc.wCageCodeIn=par.CageCodeIn	
-		  left JOIN RollsMary.dbo.mCompany mcomp ON mcomp.wCompNo=mc.wCompNo
+			   mcomp.wCName AS CompName,
+			   par.UpdDT
+		FROM ctePokerAgentRoll ctepar
+		INNER JOIN dbo.PokerAgentRoll par ON par.RowID=ctepar.PokerAgentRollRID
+		LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn=par.AgentCodeIn
+		left JOIN RollsMary.dbo.mcage mc ON mc.wCageCodeIn=par.CageCodeIn	
+		left JOIN RollsMary.dbo.mCompany mcomp ON mcomp.wCompNo=mc.wCompNo
+		ORDER BY mc.wCName
 		 
 				
 

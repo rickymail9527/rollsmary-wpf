@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[PokerSettlementTranDtl]
 [CrtTimestamp] [datetime2] NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[PokerSettlementTranDtl] ADD CONSTRAINT [PK_PokerSettlementTranDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PokerSettlementTranDtl] ADD CONSTRAINT [PK_PokerSettlementTranDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO

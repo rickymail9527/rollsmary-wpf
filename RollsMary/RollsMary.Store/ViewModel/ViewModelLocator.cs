@@ -50,6 +50,7 @@ namespace RollsMary.Store.ViewModel {
                 SimpleIoc.Default.Register<GroupMarkerInfoViewModel>();
                 SimpleIoc.Default.Register<ChipTranLst_DICJViewModel>();
                 SimpleIoc.Default.Register<AgentProfileHoldChipTranLstViewModel>();
+                SimpleIoc.Default.Register<PopupMessageConfirmCashOutViewModel>();
             } else {
                 SimpleIoc.Default.Register<Service.IStoreRepository, Service.StoreRepository>();
 
@@ -73,6 +74,7 @@ namespace RollsMary.Store.ViewModel {
                 SimpleIoc.Default.Register<GroupMarkerInfoViewModel>();
                 SimpleIoc.Default.Register<ChipTranLst_DICJViewModel>();
                 SimpleIoc.Default.Register<AgentProfileHoldChipTranLstViewModel>();
+                SimpleIoc.Default.Register<PopupMessageConfirmCashOutViewModel>();
             }
 
         }
@@ -199,6 +201,15 @@ namespace RollsMary.Store.ViewModel {
 
         }
 
+        public static PopupMessageConfirmCashOutViewModel PopupMessageConfirmCashOut(string pKey) {
+            string _key = Func.Get_RealKey<PopupMessageConfirmCashOutViewModel>(pKey);
+            PopupMessageConfirmCashOutViewModel _vm = ServiceLocator.Current.GetInstance<PopupMessageConfirmCashOutViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+
+        }
+
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -224,6 +235,7 @@ namespace RollsMary.Store.ViewModel {
             SimpleIoc.Default.Unregister<GroupMarkerInfoViewModel>();
             SimpleIoc.Default.Unregister<ChipTranLst_DICJViewModel>();
             SimpleIoc.Default.Unregister<AgentProfileHoldChipTranLstViewModel>();
+            SimpleIoc.Default.Unregister<PopupMessageConfirmCashOutViewModel>();
 
         }
     }

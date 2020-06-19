@@ -8,6 +8,7 @@ CREATE PROCEDURE [spq].[GetHighDepositAgentLst]
    說明：2019-11-07,OP#35030,取得大額以上層級的Agent
    2019-11-11_11:45:36 加上返回JsonResult  ***simon***
    2020-01-10 取匯率改為查數易方法，參照[spq].[GetAgentSummary_AmountByCurrCode]
+   2020-06-04_12:02:16 OJ組的人，進了太陽城， 即不再是外線(wLineGrp = 'O' AND wShareGrp = 'OJ'), 而O是外線， 所以要特別Handle
 
   EXEC [spq].[GetHighDepositAgentLst] ''
 
@@ -30,7 +31,16 @@ BEGIN
 		wFxRate numeric(12,6),
 		wFxRateMonth numeric(12,6),
 		wFxRateDefault numeric(12,6)
-	) 
+	);
+
+		--外線Line
+	CREATE TABLE #sOtherLine_hda(
+		wLineGrp	NVARCHAR(10)
+	)
+
+	--先取得外線戶口
+	INSERT INTO  #sOtherLine_hda(wLineGrp)
+		SELECT wLineGrp FROM Rollsmary.[dbo].[fnAgentAccountTypeUpDownV4OtherLine]();
 
 	SELECT @sYearMth = p.wYear + p.wMonth
     FROM (
@@ -65,10 +75,13 @@ BEGIN
    ;WITH cteExcludeAgent AS (
 		SELECT wAgentCodeIn 
 		FROM dbo.mAgent AS ma 
+		LEFT JOIN #sOtherLine_hda sol ON (ma.wLineGrp = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) AND ma.wShareGrp NOT IN('OJ')
 		WHERE ma.wStatus IN ('A','I') 
 		 AND (   ma.wAgentCode LIKE N'%營%' 
 			  OR ma.wAgentCode LIKE N'%舊%'
-			  OR ma.wLineGrp IN (SELECT wLineGrp FROM RollsMary.dbo.fnAgentAccountTypeUpDownV4OtherLine()) 
+			   OR sol.wLineGrp IS NOT NULL
+			 --2020-06-04_14:30:04以下寫法不正確， 更改爲Join #sOtherLine 
+			 --OR ma.wLineGrp IN (SELECT wLineGrp FROM RollsMary.dbo.fnAgentAccountTypeUpDownV4OtherLine()) 
 			  --OR ma.wViewGrp IN (SELECT wLineGrp FROM RollsMary.dbo.fnAgentAccountTypeUpDownV4OtherLine())
 			  OR wAgentCodeIn IN (SELECT wAgentCodeIn FROM mAgentIdentity WHERE wType = 'COMPANY_ACCT' AND wValue = 'Y')
 			) 
@@ -118,5 +131,7 @@ BEGIN
 		DROP TABLE #sHighDepositAgentLst;
     IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL
 		DROP TABLE #sCurrRate;
+	IF OBJECT_ID('tempdb..#sOtherLine_hda') IS NOT NULL
+		DROP TABLE #sOtherLine_hda;
 END
 GO

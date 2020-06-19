@@ -8,6 +8,7 @@ CREATE PROCEDURE [spa].[SetSMSQueProcs_AccountTypeKeep] (
 		Remark: R#63633,OP#34381 會籍部需要發送SMS, 會籍保持身份
 		2019-10-29, [CalAgentAccountTypeUpDownV4] 加字段
 		2020-02-18 OP#36502,[新會籍] 限制線頭的SMS發送,保持身份SMS
+		2020-06-04_12:02:16 OJ組的人，進了太陽城， 即不再是外線(wLineGrp = 'O' AND wShareGrp = 'OJ'), 而O是外線， 所以要特別Handle
 
 		DECLARE @sErrCode INT, 
 			    @sErrMsg NVARCHAR(200);
@@ -138,7 +139,7 @@ BEGIN
 				   upl.wIOUOverDay
 			FROM #sAgentAccountTypeUpDownList upl
 			INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = upl.wAgentCodeIn
-			LEFT JOIN @sOtherLineGrp solg ON (solg.wLineGrp = ma.wLineGrp OR solg.wLineGrp = ma.wShareGrp)
+			LEFT JOIN @sOtherLineGrp solg ON (solg.wLineGrp = ma.wLineGrp OR solg.wLineGrp = ma.wShareGrp) AND ma.wShareGrp NOT IN('OJ')
 			WHERE upl.wAccountType_Org NOT IN('N01','S01') AND --因為這兩個級別是不需要發保持身份的SMS的，sp:[RollsMary].[spq].[GetAgentAccountTypeUpDown]也有Filter了
 				  upl.wAgentCodeIn IS NOT NULL AND
 				  upl.wAgentCodeIn <> '' AND
@@ -278,3 +279,4 @@ BEGIN
 		DROP TABLE #sAccountTypeKeepList;
 END
 
+GO

@@ -16,8 +16,8 @@ CREATE TABLE [dbo].[eUnqualified]
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wBookingRid] [bigint] NOT NULL CONSTRAINT [DF_eUnqualified_wBookingRid] DEFAULT ((-1)),
-[wBookingType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eUnqualif__wBook__719452F4] DEFAULT ('')
-) ON [CRM_DATA]
+[wBookingType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT ('')
+)
 GO
-ALTER TABLE [dbo].[eUnqualified] ADD CONSTRAINT [PK_eUnqualified] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eUnqualified] ADD CONSTRAINT [PK_eUnqualified] PRIMARY KEY CLUSTERED  ([RowID])
 GO

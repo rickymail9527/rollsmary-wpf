@@ -590,6 +590,12 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.SetQNDataRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.SetQRCodeInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.SetQRCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.SetSwitchCompShiftRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

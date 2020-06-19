@@ -18,7 +18,6 @@ AS
         -------------------------------------------------
          --SELECT RowID FROM dbo.eDeptReqRoomLog;
         -------------------------------------------------
-
         DECLARE @sThisTableName     VARCHAR(50) = 'eDeptReqRoomLog' ,
                 @sBeginTranCount	INT = 0 ,
                 @sDocHandle			INT,
@@ -28,24 +27,16 @@ AS
                 @sNow				DATETIME2 = dbo.fnUTC8Now(),
                 @sErrMsg            NVARCHAR(200);
         
-        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
-    
-        SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY wUpdDt ) ,
-                *
+        SELECT  wRowNum     = ROW_NUMBER() OVER ( ORDER BY @sNow ) ,
+                RowID       = T.tmp.value('@RowID',         'BIGINT'),
+                wAgentCodeIn= T.tmp.value('@wAgentCodeIn',  'VARCHAR(14)'),
+                wRemark     = T.tmp.value('@wRemark',       'NVARCHAR(4000)'),
+                wRemarkDt   = T.tmp.value('@wRemarkDt',     'DATETIME2(7)'),
+                wIsHighly   = T.tmp.value('@wIsHighly',     'CHAR(1)'),
+                wStatus     = T.tmp.value('@wStatus',       'CHAR(1)'),
+                wUpdBy      = T.tmp.value('@wUpdBy',        'BIGINT')
         INTO    #sDataSet_SetDeptReqRoomLog
-        FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-		WITH (  RowID BIGINT,
-                wAgentCodeIn VARCHAR(14),
-                wRemark NVARCHAR(4000),
-                wRemarkDt DATETIME2(7),
-                wStatus CHAR(1),
-                wCrtBy BIGINT,
-                wCrtDt DATETIME2(7),
-                wUpdBy BIGINT,
-                wUpdDt DATETIME2(7)
-        );
-
-        EXEC sp_xml_removedocument @sDocHandle;
+        FROM    @pXML.nodes('DataSet/Record') T(tmp);
 
         SET @pErrCode = 0 ;
         SET @pErrMsg = '';
@@ -93,6 +84,7 @@ AS
                     wAgentCodeIn,
                     wRemark,
                     wRemarkDt,
+                    wIsHighly,
                     wStatus,
                     wCrtBy,
                     wCrtDt,
@@ -103,6 +95,7 @@ AS
                        wAgentCodeIn,
                        wRemark,
                        wRemarkDt,
+                       wIsHighly,
                        wStatus, 
                        wUpdBy, 
                        @sNow, 
@@ -117,6 +110,7 @@ AS
                 SET --wAgentCodeIn = tmp.wAgentCodeIn,
                     wRemark     = tmp.wRemark,
                     wRemarkDt   = tmp.wRemarkDt,
+                    wIsHighly   = tmp.wIsHighly,
                     wStatus     = tmp.wStatus,
                     wUpdBy      = tmp.wUpdBy,
                     wUpdDt      = @sNow

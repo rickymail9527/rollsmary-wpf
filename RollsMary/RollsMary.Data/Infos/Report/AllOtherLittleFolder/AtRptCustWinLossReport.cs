@@ -42,7 +42,7 @@ namespace RollsMary.Data.Infos.Report {
 
             foreach (GetRptAgWLByGreatThanAmtResult _r in _lstCustWin)
             {
-                _r.rStatus = Convert.ToChar((_r.rStatus.ToString() == "C") ? Lang.txtOutSite : Lang.txtOnSite);
+                _r.rStatus = Convert.ToChar((_r.rStatus.ToString() == "T") ? Lang.txtOutSite : Lang.txtOnSite);
                 if (!__isMacauTime && _lstCustWin.Count() > 0) {
                     if (_r.rStartTime != null) {
                         _r.rStartTime = ((DateTime)_r.rStartTime).AddHours(-8).AddHours(__timeZoneDiff);

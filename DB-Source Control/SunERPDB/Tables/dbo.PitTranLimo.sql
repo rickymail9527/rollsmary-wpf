@@ -19,7 +19,7 @@ CREATE TABLE [dbo].[PitTranLimo]
 [OrderRID] [bigint] NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranLimo_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -94,7 +94,7 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranLimo] ADD CONSTRAINT [PK_PitTranLimo] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranLimo] ADD CONSTRAINT [PK_PitTranLimo] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTranLimo_idx01] ON [dbo].[PitTranLimo] ([LimoTranNo], [CompNo], [CageCodeIn], [CrtTimestamp], [BookingAgentCodeIn], [CustType], [ReferRID], [CustName], [RequestUsrRID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTranLimo_idx01] ON [dbo].[PitTranLimo] ([LimoTranNo], [CompNo], [CageCodeIn], [CrtTimestamp], [BookingAgentCodeIn], [CustType], [ReferRID], [CustName], [RequestUsrRID])
 GO

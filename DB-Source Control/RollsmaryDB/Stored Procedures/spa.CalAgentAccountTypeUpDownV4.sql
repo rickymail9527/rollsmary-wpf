@@ -2,7 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE  PROCEDURE [spa].[CalAgentAccountTypeUpDownV4] (
 /*
 版面:   OP#32175, OP#34846, OP#35589,OP#35026, OP#36096,OP#36675  用於計算尊華會升降級, FEATURE [新會籍] 尊悅條件更新, 
@@ -51,6 +50,7 @@ AS
 /*
 	版面: 用於計算尊華會升降級  OP#32175, OP#34381,OP#35589
 	FEATURE [新會籍] 尊華會條件優化
+	2020-06-04_15:09:58 sOtherLine temp table不用，因爲在調用的SP已經處理
 	2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館
 	2020-03-02_16:03:29  去掉@pCalVersion=V4 玩家的Code， 因爲2019-12-31日后新的Logic：V4.3已經生效
 	2020-02-17_16:41:44  手動計算玩家算出來的是N01處理 
@@ -437,16 +437,7 @@ BEGIN
 			wAgentCodeIn	VARCHAR(14)
 		)
 
-		--外線Line
-		CREATE TABLE #sOtherLine (
-			wLineGrp	NVARCHAR(10)
-		)
-
-		--外線戶口, 玩家/Agent都不看外線
-		CREATE TABLE #sOtherLineGrpList (		
-			wAgentCodeIn	VARCHAR(14)
-		)
-
+	
 		--OP#35589 COMP_ACC 公司戶口不應該有會籍
 		CREATE TABLE #sCompAccList (
 			wAgentCodeIn	VARCHAR(14)
@@ -1086,11 +1077,6 @@ BEGIN
 		BEGIN
 			SET @pReturnAgentLimitParamIn = 'N';
 		END
-
-		
-		--先取得外線戶口
-		INSERT INTO  #sOtherLine (wLineGrp)
-			SELECT wLineGrp FROM [dbo].[fnAgentAccountTypeUpDownV4OtherLine]()
 
 		--公司戶口(只是需要把那個戶口設定係公司戶口, 不需要整條線.)
 		INSERT INTO #sCompAccList
@@ -3210,10 +3196,6 @@ BEGIN
 		DROP TABLE #sRuleGadeList_All;
 	IF OBJECT_ID('tempdb..#sNewAgentList') IS NOT NULL
 		DROP TABLE #sNewAgentList;
-	IF OBJECT_ID('tempdb..#sOtherLine') IS NOT NULL
-		DROP TABLE #sOtherLine;
-	IF OBJECT_ID('tempdb..#sOtherLineGrpList') IS NOT NULL
-		DROP TABLE #sOtherLineGrpList;
 	IF OBJECT_ID('tempdb..#sAgentCheckInList') IS NOT NULL
 		DROP TABLE #sAgentCheckInList;
 	IF OBJECT_ID('tempdb..#sAgentRollingDayList') IS NOT NULL
@@ -3280,4 +3262,6 @@ BEGIN
 		DROP TABLE #sShareRollingList_LocationType;
 
 END
+GO
+GRANT EXECUTE ON  [spa].[CalAgentAccountTypeUpDownV4] TO [ITUserSU]
 GO

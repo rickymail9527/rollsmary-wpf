@@ -993,7 +993,7 @@ BEGIN
 		FROM #MonthlyInterestWorkList tmi
 		LEFT JOIN dbo.eMonthlyInterest AS emi
 			ON tmi.RowID = emi.wCapitalTranRid
-		WHERE tmi.wAgentCodeIn IN ('1000028298','6100022932')
+		WHERE tmi.wAgentCodeIn IN ('1000028298')
 
 		/*
 			UPDATE tmi

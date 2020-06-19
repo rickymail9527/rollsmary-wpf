@@ -188,7 +188,10 @@
     <Compile Include="ViewModel\KPITeamTargetSettingViewModel.cs" />
     <Compile Include="ViewModel\MDAgentInfoDtlViewModel.cs" />
     <Compile Include="ViewModel\MDAgentInfoViewModel.cs" />
+    <Compile Include="ViewModel\MDAgentTypeApproveViewModel.cs" />
     <Compile Include="ViewModel\MDPeriodFollowViewModel.cs" />
+    <Compile Include="ViewModel\PreferenceChangeLogViewModel.cs" />
+    <Compile Include="ViewModel\PreferenceProfileViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionDtlViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionViewModel.cs" />
     <Compile Include="ViewModel\KPIRoleCommissionSettingViewModel.cs" />
@@ -228,11 +231,20 @@
     <Compile Include="View\MDAgentInfoView.xaml.cs">
       <DependentUpon>MDAgentInfoView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\PreferenceChangeLogView.xaml.cs">
+      <DependentUpon>PreferenceChangeLogView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PreferenceProfileView.xaml.cs">
+      <DependentUpon>PreferenceProfileView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\MDVIPAgentFollowActionDtlView.xaml.cs">
       <DependentUpon>MDVIPAgentFollowActionDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\MDVIPAgentFollowActionView.xaml.cs">
       <DependentUpon>MDVIPAgentFollowActionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDAgentTypeApproveView.xaml.cs">
+      <DependentUpon>MDAgentTypeApproveView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PopUp\PopUpMDAgentInfoDtlCefView.xaml.cs">
       <DependentUpon>PopUpMDAgentInfoDtlCefView.xaml</DependentUpon>
@@ -880,11 +892,23 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\PreferenceChangeLogView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PreferenceProfileView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\MDVIPAgentFollowActionDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\MDVIPAgentFollowActionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MDAgentTypeApproveView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

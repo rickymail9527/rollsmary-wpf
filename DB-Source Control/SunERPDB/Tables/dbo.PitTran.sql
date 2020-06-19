@@ -33,7 +33,7 @@ CREATE TABLE [dbo].[PitTran]
 [RollTranSection] [int] NOT NULL CONSTRAINT [DF_PitTran_RollTranSection] DEFAULT ((0)),
 [IsEnableContact] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsEnableContact] DEFAULT ('N'),
 [ContactType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_ContactType] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -108,17 +108,17 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTran] ADD CONSTRAINT [PK_PitTran] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTran] ADD CONSTRAINT [PK_PitTran] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTran_idx02] ON [dbo].[PitTran] ([AdmissionID]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTran_idx02] ON [dbo].[PitTran] ([AdmissionID])
 GO
-CREATE NONCLUSTERED INDEX [PitTran_idx05] ON [dbo].[PitTran] ([AgentCodeIn]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTran_idx05] ON [dbo].[PitTran] ([AgentCodeIn])
 GO
-CREATE NONCLUSTERED INDEX [PitTran_idx06] ON [dbo].[PitTran] ([CompNo], [CageCodeIn]) INCLUDE ([CheckInDT], [CheckOutDT], [RecStatus], [RowID]) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTran_idx06] ON [dbo].[PitTran] ([CompNo], [CageCodeIn]) INCLUDE ([CheckInDT], [CheckOutDT], [RecStatus], [RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTran_idx01] ON [dbo].[PitTran] ([CompNo], [CageCodeIn], [CheckInDT], [AgentCodeIn]) INCLUDE ([RowID]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTran_idx01] ON [dbo].[PitTran] ([CompNo], [CageCodeIn], [CheckInDT], [AgentCodeIn]) INCLUDE ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTran_idx04] ON [dbo].[PitTran] ([PitDate]) INCLUDE ([CageCodeIn], [CompNo], [RecStatus]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PitTran_idx04] ON [dbo].[PitTran] ([PitDate]) INCLUDE ([CageCodeIn], [CompNo], [RecStatus])
 GO
-CREATE NONCLUSTERED INDEX [PitTran_idx03] ON [dbo].[PitTran] ([RollTranNo]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PitTran_idx03] ON [dbo].[PitTran] ([RollTranNo])
 GO

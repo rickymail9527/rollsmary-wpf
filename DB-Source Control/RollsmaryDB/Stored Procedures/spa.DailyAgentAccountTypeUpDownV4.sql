@@ -14,6 +14,7 @@ CREATE PROCEDURE [spa].[DailyAgentAccountTypeUpDownV4]
 	@pFilterJson  NVARCHAR(MAX)  = '',  -- N'{"ReturnAgentLimitParamIn":"N"}', N'{ "ComingDegradeBeforeDay":"15" }'  --用於查降級前多少天未達到維持層級轉碼。發sms用
 	@pUpdBy BIGINT =0      --0默認系統1000000000
 /*
+	  2020-05-06_15:29:30 加上Gen [spq].[GetRptAccTypeWillUpDn]的Data， 因爲要RUN 很久，所以每天8:00 RUN一次 預先Gen Data
 	  2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加CompNo,CageCodeIn
 	  2019-12-27_15:46:12 OP#35026  加CallUpKeepJson
 	  2019-12-10_15:11:38 OP#32175, OP#34846 用於計算尊華會升降級, FEATURE [新會籍] 尊悅條件更新
@@ -371,6 +372,12 @@ AS BEGIN
 				RAISERROR(@pErrMsg,16,1);
 			END	
 		END
+
+		--2020-05-06_15:29:30 加上Gen [spq].[GetRptAccTypeWillUpDn]的Data， 因爲要RUN 很久，所以每天8:00 RUN一次 預先Gen Data
+		IF ISNULL(@pAgentCodeIn,'') = ''
+		BEGIN
+			EXEC [util].[GenRptAccTypeWillUpDnDataV4] @pDate = NULL
+        END
 
 		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 			--PRINT('--Imm ROLLBACK/COMMIT---')

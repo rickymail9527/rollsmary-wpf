@@ -125,8 +125,12 @@ BEGIN
 		UpdBy   BIGINT,
 		UpdDT   datetime2(7),
 		StartDT   datetime2(7),
-		EndDT   datetime2(7)	,
-		PitStatus CHAR(1)		
+		EndDT   datetime2(7),
+		PitStatus CHAR(1),
+		-- added on 10/02/2020
+		CustNickName NVARCHAR(50),
+		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
+		ChangeSeatType CHAR(1) -- added on 18/02/2020	
 		)
 
 		DECLARE @sNewPitTranLog AS TABLE (
@@ -162,7 +166,10 @@ BEGIN
 		UpdDT   datetime2(7),
 		StartDT   datetime2(7),
 		EndDT   datetime2(7),
-		PitStatus CHAR(1)					
+		PitStatus CHAR(1),
+		CustNickName NVARCHAR(50), -- added on 10/02/2020
+		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
+		ChangeSeatType CHAR(1) -- added on 18/02/2020	
 		)
 
 	INSERT INTO @vDataSet_SetPitTranTemp
@@ -267,7 +274,10 @@ BEGIN
 		    UpdDT,
 		    StartDT,
 		    EndDT,
-			PitStatus
+			PitStatus,
+			CustNickName,
+			CapitalAmt, -- added on 18/02/2020
+			ChangeSeatType -- added on 18/02/2020
 		)
 		EXEC spq.GetPitTranForLog @pPitTranRID = @sPittranRID -- bigint
 		END
@@ -782,7 +792,10 @@ BEGIN
 			    UpdDT,
 			    StartDT,
 			    EndDT,
-			    PitStatus
+			    PitStatus,
+				CustNickName,
+				CapitalAmt, -- added on 18/02/2020
+				ChangeSeatType -- added on 18/02/2020
 			)
 			SELECT RowID,
                    PitTranRID,
@@ -816,7 +829,11 @@ BEGIN
                    UpdDT,
                    StartDT,
                    EndDT,
-                   PitStatus FROM @sOrgPitTranLog
+                   PitStatus,
+				   CustNickName,
+				   CapitalAmt, -- added on 18/02/2020
+				   ChangeSeatType -- added on 18/02/2020
+				   FROM @sOrgPitTranLog
 
 
 
@@ -860,7 +877,10 @@ BEGIN
 									  tempXML.UpdDT,
 									  tempXML.StartDT,
 									  tempXML.EndDT,
-									  tempXML.PitStatus
+									  tempXML.PitStatus,
+									  tempXML.CustNickName,
+									  tempXML.CapitalAmt, -- added on 18/02/2020
+									  tempXML.ChangeSeatType -- added on 18/02/2020
 									  FROM @sOrgPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
 
 			SET @sLogXMLStr = (SELECT tempXML.RowID,
@@ -895,8 +915,11 @@ BEGIN
                                       tempXML.UpdDT,
                                       tempXML.StartDT,
                                       tempXML.EndDT,
-									  tempXML.PitStatus
-									   FROM @sNewPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
+									  tempXML.PitStatus,
+									  tempXML.CustNickName,
+									  tempXML.CapitalAmt, -- added on 18/02/2020
+									  tempXML.ChangeSeatType -- added on 18/02/2020
+									  FROM @sNewPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
 
 
 

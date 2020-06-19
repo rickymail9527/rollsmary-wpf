@@ -257,10 +257,15 @@
                                                                         Style="{StaticResource TextStyle_Path}"
                                                                         Text="{Binding AgentCodeInDisplay}">
                                                                         <TextBlock.InputBindings>
-                                                                            <MouseBinding
-                                                                                Command="{Binding Path=DataContext.Base_PopPageCommand_WorkStart, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                                                                CommandParameter="{Binding}"
-                                                                                MouseAction="LeftClick" />
+                                                                            <MouseBinding Command="{Binding Path=DataContext.Base_PopPageCommand_WorkStart, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                                                <MouseBinding.CommandParameter>
+                                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                        <Binding Source="WorkStart" />
+                                                                                        <Binding Source="" />
+                                                                                        <Binding />
+                                                                                    </MultiBinding>
+                                                                                </MouseBinding.CommandParameter>
+                                                                            </MouseBinding>
                                                                         </TextBlock.InputBindings>
                                                                     </TextBlock>
                                                                 </DataTemplate>
@@ -364,6 +369,7 @@
 
                                                         <DataGridTextColumn Binding="{Binding TicketRecStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestStatusLst.Options}}" Header="{x:Static lang:Lang.txtRecStatus}" />
                                                         <DataGridTextColumn Binding="{Binding FollowByStaffName}" Header="{x:Static lang:Lang.wFollowStaff}" />
+                                                        <DataGridTextColumn Binding="{Binding SourceType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestSourceTypeLst.Options}}" Header="{x:Static lang:Lang.wChannel}" />
                                                     </DataGrid.Columns>
 
                                                     <!--  GetPitRequestLst  -->
@@ -510,52 +516,73 @@
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
-                                                                                <GridViewColumn Width="80" Header="">
+                                                                                <GridViewColumn Width="120" Header="">
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
-                                                                                            <Button
-                                                                                                HorizontalAlignment="Center"
-                                                                                                Command="{Binding Path=DataContext.ActionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                                                                                CommandParameter="{Binding}"
-                                                                                                Content="{Binding StatusStr}">
-                                                                                                <Button.Style>
-                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
-                                                                                                        <Setter Property="Visibility" Value="Visible" />
-                                                                                                        <Style.Triggers>
-                                                                                                            <!-- <DataTrigger Binding="{Binding IsSecretPlay}" Value="Y">
+                                                                                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                                                                                <CheckBox
+                                                                                                    Margin="-15,0,0,0"
+                                                                                                    HorizontalAlignment="Center"
+                                                                                                    VerticalAlignment="Center"
+                                                                                                    IsChecked="{Binding FollowUpTogether, Converter={converter:BoolYNConverter}}"
+                                                                                                    IsEnabled="{Binding IsEnableFollowUpTogether, Converter={converter:BoolYNConverter}}"
+                                                                                                    Style="{StaticResource ChangeCheckMarkColor}"
+                                                                                                    Visibility="{Binding RecStatus, ConverterParameter='W', Converter={converter:ComparisonConverter CompareType=Equals}}">
+                                                                                                    <i:Interaction.Triggers>
+                                                                                                        <i:EventTrigger EventName="Checked">
+                                                                                                            <i:InvokeCommandAction Command="{Binding DataContext.OnDisableDiffAgentCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" />
+                                                                                                        </i:EventTrigger>
+                                                                                                        <i:EventTrigger EventName="Unchecked">
+                                                                                                            <i:InvokeCommandAction Command="{Binding DataContext.OnEnableAllAgentCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" />
+                                                                                                        </i:EventTrigger>
+                                                                                                    </i:Interaction.Triggers>
+                                                                                                </CheckBox>
+                                                                                                <Button
+                                                                                                    Margin="10,0,0,0"
+                                                                                                    HorizontalAlignment="Center"
+                                                                                                    Command="{Binding Path=DataContext.ActionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                                    CommandParameter="{Binding}"
+                                                                                                    Content="{Binding StatusStr}">
+                                                                                                    <Button.Style>
+                                                                                                        <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                                                            <Style.Triggers>
+                                                                                                                <!-- <DataTrigger Binding="{Binding IsSecretPlay}" Value="Y">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>-->
 
-                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="I">
-                                                                                                                <Setter Property="Visibility" Value="Hidden" />
-                                                                                                            </DataTrigger>
-                                                                                                            <DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
-                                                                                                                <Setter Property="Visibility" Value="Visible" />
-                                                                                                            </DataTrigger>
-                                                                                                            <DataTrigger Binding="{Binding IsExistedRefNo}" Value="Y">
-                                                                                                                <Setter Property="Visibility" Value="Visible" />
-                                                                                                            </DataTrigger>
-                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="C">
-                                                                                                                <Setter Property="Visibility" Value="Hidden" />
-                                                                                                            </DataTrigger>
-                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="P">
-                                                                                                                <Setter Property="Visibility" Value="Hidden" />
-                                                                                                            </DataTrigger>
-                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="T">
-                                                                                                                <Setter Property="Visibility" Value="Hidden" />
-                                                                                                            </DataTrigger>
-                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
-                                                                                                                <Setter Property="Visibility" Value="Hidden" />
-                                                                                                            </DataTrigger>
-                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="M">
-                                                                                                                <Setter Property="Visibility" Value="Hidden" />
-                                                                                                            </DataTrigger>
-
-
-                                                                                                        </Style.Triggers>
-                                                                                                    </Style>
-                                                                                                </Button.Style>
-                                                                                            </Button>
+                                                                                                                <DataTrigger Binding="{Binding RecStatus}" Value="I">
+                                                                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
+                                                                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding IsExistedRefNo}" Value="Y">
+                                                                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding RecStatus}" Value="C">
+                                                                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding RecStatus}" Value="P">
+                                                                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding RecStatus}" Value="M">
+                                                                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding IsEnableFollowUpTogether}" Value="N">
+                                                                                                                    <Setter Property="IsEnabled" Value="False" />
+                                                                                                                </DataTrigger>
+                                                                                                            </Style.Triggers>
+                                                                                                        </Style>
+                                                                                                    </Button.Style>
+                                                                                                </Button>
+                                                                                            </StackPanel>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -616,8 +643,17 @@
                                                                                                 Command="{Binding Path=DataContext.ConfirmIVRCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.txtConfirmIVR}"
-                                                                                                Style="{StaticResource ButtonStyle_Global}"
                                                                                                 Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                        <Setter Property="IsEnabled" Value="True" />
+                                                                                                        <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsIVR}" Value="N">
+                                                                                                                <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>
                                                                                                 <!--  <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
@@ -708,7 +744,7 @@
                                                                                                 Text="{Binding ToAgentCodeInDisplay}">
                                                                                                 <TextBlock.InputBindings>
                                                                                                     <MouseBinding
-                                                                                                        Command="{Binding DataContext.Base_PopPageCommand_WorkStart, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
+                                                                                                        Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                                                                                         CommandParameter="{Binding ToAgentCodeIn}"
                                                                                                         MouseAction="LeftClick" />
                                                                                                 </TextBlock.InputBindings>
@@ -973,10 +1009,21 @@
                                                                         Style="{StaticResource TextStyle_Path}"
                                                                         Text="{Binding AgentCodeInDisplay}">
                                                                         <TextBlock.InputBindings>
-                                                                            <MouseBinding
+                                                                            <!--<MouseBinding
                                                                                 Command="{Binding Path=DataContext.Base_PopPageCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                 CommandParameter="{Binding}"
-                                                                                MouseAction="LeftClick" />
+                                                                                MouseAction="LeftClick" />-->
+                                                                            <MouseBinding Command="{Binding Path=DataContext.Base_PopPageCommand_WorkStart, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                                                <MouseBinding.CommandParameter>
+                                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                        <Binding Source="Normal" />
+                                                                                        <Binding Source="" />
+                                                                                        <Binding />
+                                                                                    </MultiBinding>
+                                                                                </MouseBinding.CommandParameter>
+                                                                            </MouseBinding>
+
+
                                                                         </TextBlock.InputBindings>
                                                                     </TextBlock>
                                                                 </DataTemplate>
@@ -1031,7 +1078,17 @@
                                                                 </DataTemplate>
                                                             </DataGridTemplateColumn.CellTemplate>
                                                         </DataGridTemplateColumn>
-
+                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.typeIVR_Core}">
+                                                            <DataGridTemplateColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <CheckBox
+                                                                        HorizontalAlignment="Center"
+                                                                        VerticalAlignment="Center"
+                                                                        IsChecked="{Binding IsIVR, Converter={converter:BoolYNConverter}}"
+                                                                        IsEnabled="False" />
+                                                                </DataTemplate>
+                                                            </DataGridTemplateColumn.CellTemplate>
+                                                        </DataGridTemplateColumn>
                                                         <DataGridTextColumn Binding="{Binding TicketRecStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestStatusLst.Options}}" Header="{x:Static lang:Lang.txtRecStatus}" />
                                                         <DataGridTextColumn Binding="{Binding FollowByStaffName}" Header="{x:Static lang:Lang.wFollowStaff}" />
                                                         <DataGridTemplateColumn Header="{x:Static lang:Lang.txtPriority}">
@@ -1046,6 +1103,7 @@
                                                                 </DataTemplate>
                                                             </DataGridTemplateColumn.CellTemplate>
                                                         </DataGridTemplateColumn>
+                                                        <DataGridTextColumn Binding="{Binding SourceType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestSourceTypeLst.Options}}" Header="{x:Static lang:Lang.wChannel}" />
                                                     </DataGrid.Columns>
 
                                                     <!--  GetPitRequestLst  -->
@@ -1129,7 +1187,65 @@
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.global_txtComplete}"
                                                                                                 Style="{StaticResource ButtonStyle_Global}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}" />
+                                                                                                Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                                                                        </DataTemplate>
+                                                                                    </GridViewColumn.CellTemplate>
+                                                                                </GridViewColumn>
+
+                                                                                <GridViewColumn Width="120" Header="">
+                                                                                    <GridViewColumn.CellTemplate>
+                                                                                        <DataTemplate>
+                                                                                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                                                                                <CheckBox
+                                                                                                    Margin="-15,0,0,0"
+                                                                                                    HorizontalAlignment="Center"
+                                                                                                    VerticalAlignment="Center"
+                                                                                                    IsChecked="{Binding FollowUpTogether, Converter={converter:BoolYNConverter}}"
+                                                                                                    IsEnabled="{Binding IsEnableFollowUpTogether, Converter={converter:BoolYNConverter}}"
+                                                                                                    Style="{StaticResource ChangeCheckMarkColor}"
+                                                                                                    Visibility="{Binding RecStatus, ConverterParameter='W', Converter={converter:ComparisonConverter CompareType=Equals}}">
+                                                                                                    <i:Interaction.Triggers>
+                                                                                                        <i:EventTrigger EventName="Checked">
+                                                                                                            <i:InvokeCommandAction Command="{Binding DataContext.OnDisableDiffAgentCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" />
+                                                                                                        </i:EventTrigger>
+                                                                                                        <i:EventTrigger EventName="Unchecked">
+                                                                                                            <i:InvokeCommandAction Command="{Binding DataContext.OnEnableAllAgentCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" />
+                                                                                                        </i:EventTrigger>
+                                                                                                    </i:Interaction.Triggers>
+                                                                                                </CheckBox>
+                                                                                                <Button
+                                                                                                    Margin="10,0,0,0"
+                                                                                                    HorizontalAlignment="Center"
+                                                                                                    Command="{Binding Path=DataContext.ActionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                                    CommandParameter="{Binding}"
+                                                                                                    Content="{Binding StatusStr}">
+                                                                                                    <Button.Style>
+                                                                                                        <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                                                            <Style.Triggers>
+                                                                                                                <DataTrigger Binding="{Binding RecStatus}" Value="C">
+                                                                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding RecStatus}" Value="P">
+                                                                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding RecStatus}" Value="M">
+                                                                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding IsEnableFollowUpTogether}" Value="N">
+                                                                                                                    <Setter Property="IsEnabled" Value="False" />
+                                                                                                                </DataTrigger>
+                                                                                                            </Style.Triggers>
+                                                                                                        </Style>
+                                                                                                    </Button.Style>
+                                                                                                </Button>
+                                                                                            </StackPanel>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -1156,7 +1272,7 @@
                                                                                                 CommandParameter="{Binding}"
                                                                                                 Content="{x:Static lang:Lang.txtReject}"
                                                                                                 Style="{StaticResource ButtonStyle_Global}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}">
                                                                                                 <!--<Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
@@ -1194,6 +1310,69 @@
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
+                                                                                <GridViewColumn Width="80" Header="">
+                                                                                    <GridViewColumn.CellTemplate>
+                                                                                        <DataTemplate>
+                                                                                            <Button
+                                                                                                HorizontalAlignment="Center"
+                                                                                                Command="{Binding Path=DataContext.ConfirmIVRCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                                CommandParameter="{Binding}"
+                                                                                                Content="{x:Static lang:Lang.txtConfirmIVR}"
+                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                        <Setter Property="IsEnabled" Value="True" />
+                                                                                                        <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsIVR}" Value="N">
+                                                                                                                <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>
+                                                                                            </Button>
+                                                                                        </DataTemplate>
+                                                                                    </GridViewColumn.CellTemplate>
+                                                                                </GridViewColumn>
+                                                                                <GridViewColumn Width="80" Header="">
+                                                                                    <GridViewColumn.CellTemplate>
+                                                                                        <DataTemplate>
+                                                                                            <Button
+                                                                                                HorizontalAlignment="Center"
+                                                                                                Command="{Binding Path=DataContext.RedoIVRCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                                CommandParameter="{Binding}"
+                                                                                                Content="{x:Static lang:Lang.txtRedoIVR}"
+                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                        <Setter Property="IsEnabled" Value="True" />
+                                                                                                        <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="W">
+                                                                                                                <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>
+                                                                                            </Button>
+                                                                                        </DataTemplate>
+                                                                                    </GridViewColumn.CellTemplate>
+                                                                                </GridViewColumn>
+
+                                                                                <GridViewColumn Width="80" Header="">
+                                                                                    <GridViewColumn.CellTemplate>
+                                                                                        <DataTemplate>
+                                                                                            <Button
+                                                                                                HorizontalAlignment="Center"
+                                                                                                Command="{Binding Path=DataContext.ShowTransferAllTranCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                                CommandParameter="{Binding}"
+                                                                                                Content="{x:Static lang:Lang.global_txtDetails}"
+                                                                                                Style="{StaticResource ButtonStyle_Global}"
+                                                                                                Visibility="{Binding IsTransferCentre, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                                                                        </DataTemplate>
+                                                                                    </GridViewColumn.CellTemplate>
+                                                                                </GridViewColumn>
 
                                                                                 <GridViewColumn
                                                                                     Width="auto"
@@ -1203,6 +1382,31 @@
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding RecStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestStatusLst.Options}}"
                                                                                     Header="{x:Static lang:Lang.txtStatus}" />
+                                                                                <GridViewColumn
+                                                                                    Width="auto"
+                                                                                    DisplayMemberBinding="{Binding CurrCode}"
+                                                                                    Header="{x:Static lang:Lang.wCurrCode}" />
+                                                                                <GridViewColumn
+                                                                                    Width="auto"
+                                                                                    DisplayMemberBinding="{Binding Amt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                                    Header="{x:Static lang:Lang.global_txtAmount10k}" />
+                                                                                <GridViewColumn Header="{x:Static lang:Lang.txtTransferAgentCodeIn}">
+                                                                                    <GridViewColumn.CellTemplate>
+                                                                                        <DataTemplate>
+                                                                                            <TextBlock
+                                                                                                Margin="5,0,0,0"
+                                                                                                Style="{StaticResource TextStyle_Path}"
+                                                                                                Text="{Binding ToAgentCodeInDisplay}">
+                                                                                                <TextBlock.InputBindings>
+                                                                                                    <MouseBinding
+                                                                                                        Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
+                                                                                                        CommandParameter="{Binding ToAgentCodeIn}"
+                                                                                                        MouseAction="LeftClick" />
+                                                                                                </TextBlock.InputBindings>
+                                                                                            </TextBlock>
+                                                                                        </DataTemplate>
+                                                                                    </GridViewColumn.CellTemplate>
+                                                                                </GridViewColumn>
                                                                                 <!--<GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding CurrCode}"
@@ -1229,7 +1433,7 @@
                                                                                                 Text="{Binding ToAgentCodeInDisplay}">
                                                                                                 <TextBlock.InputBindings>
                                                                                                     <MouseBinding
-                                                                                                        Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
+                                                                                                        Command="{Binding DataContext.CreatePopup_AgentSummary_Normal, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                                                                                         CommandParameter="{Binding ToAgentCodeIn}"
                                                                                                         MouseAction="LeftClick" />
                                                                                                 </TextBlock.InputBindings>

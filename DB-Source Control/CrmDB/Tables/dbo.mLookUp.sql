@@ -14,11 +14,11 @@ CREATE TABLE [dbo].[mLookUp]
 [wCrtDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mLookUp] ADD CONSTRAINT [PK_mLookUpNew] PRIMARY KEY CLUSTERED  ([wType], [wCode], [wParentCode], [wLangCd]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mLookUp] ADD CONSTRAINT [PK_mLookUpNew] PRIMARY KEY CLUSTERED  ([wType], [wCode], [wParentCode], [wLangCd])
 GO
-CREATE NONCLUSTERED INDEX [PI_mLookUp_01] ON [dbo].[mLookUp] ([wType], [wCode], [wLangCd]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_mLookUp_01] ON [dbo].[mLookUp] ([wType], [wCode], [wLangCd])
 GO
-CREATE NONCLUSTERED INDEX [PI_mLookUp_02] ON [dbo].[mLookUp] ([wType], [wCode], [wParentCode], [wLangCd]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_mLookUp_02] ON [dbo].[mLookUp] ([wType], [wCode], [wParentCode], [wLangCd])
 GO
