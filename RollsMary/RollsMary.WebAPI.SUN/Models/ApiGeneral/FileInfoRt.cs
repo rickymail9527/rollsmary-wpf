@@ -1,14 +1,8 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Share.Global.Constants;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiAgent
-{
-    public class FileInfoRt
-    {
+namespace RollsMary.WebAPI.SUN.Models.ApiGeneral {
+    public class FileInfoRt {
         [JsonProperty("rowID")]
         public long RowID { get; set; }
         [JsonProperty("type")]
@@ -21,5 +15,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgent
         public string File { get; set; }
         [JsonProperty("fileName")]
         public string FileName { get; set; }
+        [JsonIgnore]
+        public string RefTable { get; set; }
+        [JsonIgnore]
+        public long RefRID { get; set; }
     }
 }

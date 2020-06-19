@@ -119,11 +119,20 @@
     <Compile Include="Global\Constants\AgentApplication.cs" />
     <Compile Include="Global\Constants\CashTransferRefundStatus.cs" />
     <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
+    <Compile Include="Global\Constants\AgentMDCompInfoDocumentType.cs" />
+    <Compile Include="Global\Constants\CreditControl.cs" />
+    <Compile Include="Global\Constants\CreditControlAsset.cs" />
+    <Compile Include="Global\Constants\CreditControlStatus.cs" />
+    <Compile Include="Global\Constants\CreditControlDocumentType.cs" />
     <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
+    <Compile Include="Global\Constants\CreditControlAssetStatus.cs" />
     <Compile Include="Global\Constants\CreditNoticeApprovalStatus.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_RecStatus.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_SubType.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_Type.cs" />
+    <Compile Include="Global\Constants\DocumentSizeType.cs" />
+    <Compile Include="Global\Constants\General.cs" />
+    <Compile Include="Global\Constants\RM_Document.cs" />
     <Compile Include="Global\Constants\DocumentStatus.cs" />
     <Compile Include="Global\Constants\AgentApplicationStatus.cs" />
     <Compile Include="CRM\Controls\Calendar.xaml.cs">
@@ -181,7 +190,6 @@
     </Compile>
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
     <Compile Include="Global\Constants\DocumentType.cs" />
-    <Compile Include="Global\Constants\General.cs" />
     <Compile Include="Global\Constants\LookupType.cs" />
     <Compile Include="Global\Constants\IsNew.cs" />
     <Compile Include="Global\Constants\NonStandardLossNotice.cs" />

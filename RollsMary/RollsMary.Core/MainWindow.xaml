@@ -268,7 +268,7 @@
                         Command="{Binding CreditApplicationCommand}"
                         Foreground="{Binding CreditApplicationBtnForegroundColor}"
                         Style="{StaticResource ButtonStyle_CoreFooter}"
-                        Visibility="{Binding ConverterParameter=SUNERP_APPROVAL|NOTIFICATION, Converter={StaticResource RoleFunctionToVisibilityConverter}}">
+                        Visibility="{Binding ShowApproval, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.UnCompletedApprovedCreditApplicationTitle}" />
                             <Border
@@ -282,7 +282,7 @@
                             </Border>
                         </StackPanel>
                     </Button>
-                    
+
                     <Button
                         x:Name="btnCashTransferRefund"
                         Width="Auto"
@@ -306,7 +306,7 @@
                             </Border>
                         </StackPanel>
                     </Button>
-                    
+
                     <Button
                         x:Name="btnPitV2"
                         Width="Auto"

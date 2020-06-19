@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
+namespace RollsMary.WebAPI.SUN.Validator.AgentMD {
     public class SetEAgentMDOtherInfoValidator : AbstractValidator<SetEAgentMDOtherInfo> {
         private List<OptionView> _otherComp, _currCode, _gamblingType;
         private readonly int FROM_YEAR, TO_YEAR;
@@ -68,7 +68,7 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
         }
 
         private bool CheckRecordStatusKeyValid(RecordStatus pRecordStatus) {
-            return pRecordStatus != RecordStatus.UNKNOWN;
+            return Share.Global.Constants.General.VALID_RECORD_STATUS_LIST.Any(opt => opt == pRecordStatus);
         }
 
         private bool CheckGamblingTypeValid(string pGamblingType) {

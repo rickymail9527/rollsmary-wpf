@@ -7,6 +7,7 @@ CREATE PROCEDURE [spa].[SetAgentMDOtherInfo]
 (
 	@pXML		    XML,
 	@pMainCompNo	INT,
+	@pUpdBy			BIGINT,
 	@pNonceToken	VARCHAR(64), 
 	@pErrCode		INT = 0 OUTPUT,
 	@pErrMsg		NVARCHAR(200) OUTPUT,
@@ -165,8 +166,8 @@ BEGIN
 						CreditDate,
 						CreditItem,
 						FollowBy,
-						UpdBy,
-                        UpdDt,
+						@pUpdBy,
+                        @sUpdDt,
                         Remark,
 						CASE GamblingType WHEN '-1' THEN '' ELSE dss.GamblingType END
 					FROM
@@ -202,8 +203,8 @@ BEGIN
 						CreditDate = tmp.CreditDate,
 						CreditItem = tmp.CreditItem,
 						FollowBy = tmp.FollowBy,
-						UpdBy =  tmp.UpdBy,
-                        UpdDt = tmp.UpdDt,
+						UpdBy =  @pUpdBy,
+                        UpdDt = @sUpdDt,
                         Remark = tmp.Remark,
 						GamblingType = CASE tmp.GamblingType WHEN '-1' THEN eami.GamblingType ELSE tmp.GamblingType END
 					FROM
