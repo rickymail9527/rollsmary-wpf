@@ -15730,6 +15730,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 資料不齊全，請重新輸入.
+        /// </summary>
+        public static string POKER_msgMissingData {
+            get {
+                return ResourceManager.GetString("POKER_msgMissingData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 新密碼不一致.
         /// </summary>
         public static string POKER_msgNewPasswordNotSame {
@@ -52572,6 +52581,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 入場(簽碼).
+        /// </summary>
+        public static string txtQRCodeServiceType_1 {
+            get {
+                return ResourceManager.GetString("txtQRCodeServiceType_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 入場(存卡).
+        /// </summary>
+        public static string txtQRCodeServiceType_4 {
+            get {
+                return ResourceManager.GetString("txtQRCodeServiceType_4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 可提供數量.
         /// </summary>
         public static string txtQuantityAssigned {
@@ -82979,6 +83006,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 相關戶口.
+        /// </summary>
+        public static string typeSUNERP_PREFERENCERELATION_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PREFERENCERELATION_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 喜好場景.
         /// </summary>
         public static string typeSUNERP_PREFERENCESCENE_CORE {
@@ -100932,6 +100968,15 @@ namespace RollsMary.Share.Resources {
         public static string wUpLineAgent {
             get {
                 return ResourceManager.GetString("wUpLineAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 上線幕後老闆資料.
+        /// </summary>
+        public static string wUpLineAgentBossInfo {
+            get {
+                return ResourceManager.GetString("wUpLineAgentBossInfo", resourceCulture);
             }
         }
         

@@ -33626,11 +33626,17 @@
   <data name="msg_IncorrectLengthofTelNo" xml:space="preserve">
     <value>電話長度錯誤，請重新輸入</value>
   </data>
+  <data name="POKER_msgMissingData" xml:space="preserve">
+    <value>資料不齊全，請重新輸入</value>
+  </data>
   <data name="typeSUNERP_PREFERENCESETTING_CORE" xml:space="preserve">
     <value>喜好設定</value>
   </data>
   <data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
+  </data>
+  <data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
+    <value>相關戶口</value>
   </data>
   <data name="typeSUNERP_PREFERENCESCENE_CORE" xml:space="preserve">
     <value>喜好場景</value>
@@ -34085,6 +34091,15 @@
   </data>
   <data name="txtWarningCashOutOverDailyLimit_500" xml:space="preserve">
     <value>本日提取金額大於500萬,需由本人提取</value>
+  </data>
+  <data name="txtQRCodeServiceType_1" xml:space="preserve">
+    <value>入場(簽碼)</value>
+  </data>
+  <data name="txtQRCodeServiceType_4" xml:space="preserve">
+    <value>入場(存卡)</value>
+  </data>
+  <data name="wUpLineAgentBossInfo" xml:space="preserve">
+    <value>上線幕後老闆資料</value>
   </data>
   <data name="typeSUNERP_CREDITASSETSMANAGEMENT_CORE" xml:space="preserve">
     <value>集團資產項目管理</value>

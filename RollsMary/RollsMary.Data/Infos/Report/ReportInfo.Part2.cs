@@ -2256,6 +2256,18 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+        public List<GetRptMDV5UpLvAgentBossInfoResult> GetRptMDV5UpLvAgentBossInfo(string pAgentCodeIn) {
+            List<GetRptMDV5UpLvAgentBossInfoResult> _rtnList = new List<GetRptMDV5UpLvAgentBossInfoResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV5UpLvAgentBossInfo(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV5UpLvAgentBossInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
 
         public List<GetRptMDV4WinLossMthDtlResult> GetRptMDV4WinLossMthDtl(string pAgentCodeIn, string pShowSubLevel, string pLocation) {
             try {

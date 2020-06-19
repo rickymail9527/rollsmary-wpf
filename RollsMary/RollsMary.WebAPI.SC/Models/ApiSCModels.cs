@@ -49,6 +49,11 @@ namespace RollsMary.WebAPI.SC.Models {
         public string wNotifyUrl { get; set; }
     }
 
+    public class SetVerifyAllPassLst_Ext {
+        public string sctoken { get; set; }
+        public string wIVRPassword { get; set; }
+    }
+
     public class SC_SetVerifyAllPass : WsMsg {
         public string wStatus { get; set; }
         public string wStatusMsg { get; set; }
