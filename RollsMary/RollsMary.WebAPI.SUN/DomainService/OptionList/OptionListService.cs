@@ -11,6 +11,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.OptionList {
             { OptionListKey.TURNOVER, LookupType.TURNOVER }, {OptionListKey.HASPROOFASSETS, LookupType.HASNOT }, {OptionListKey.DOC_TYPE_AGENTMD, LookupType.DOC_TYPE_AGENTMD },
             { OptionListKey.MDCOMP, LookupType.MDCOMP }, { OptionListKey.MD_GAMBLING_TYPE, LookupType.MD_GAMBLING_TYPE }, { OptionListKey.NSLN_REC_TYPE, LookupType.NSLN_REC_TYPE },
             { OptionListKey.NSLN_REC_STATUS, LookupType.NSLN_REC_STATUS },
+            { OptionListKey.AGENT_APPLICATION_SUB_REC_TYPE, LookupType.AGENT_APPLICATION_SUB_REC_TYPE },
             { OptionListKey.ACCOUNT_APP_MAIN_TYPE, LookupType.ACCOUNT_APP_MAIN_TYPE}, { OptionListKey.ACCOUNT_APP_SUB_TYPE, LookupType.ACCOUNT_APP_SUB_TYPE },
             { OptionListKey.CREDIT_APP_LONG_MAIN_TYPE,LookupType.CREDIT_APP_LONG_MAIN_TYPE}, { OptionListKey.CREDIT_APP_TEMP_MAIN_TYPE, LookupType.CREDIT_APP_TEMP_MAIN_TYPE },
             { OptionListKey.CREDIT_APP_LONG_SUB_TYPE,LookupType.CREDIT_APP_LONG_SUB_TYPE}, { OptionListKey.PENALTY_APP_MAIN_TYPE, LookupType.PENALTY_APP_MAIN_TYPE },
