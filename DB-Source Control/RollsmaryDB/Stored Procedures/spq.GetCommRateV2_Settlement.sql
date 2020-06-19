@@ -899,6 +899,7 @@ BEGIN
 								--	GROUP BY ma.wShareGrp
 								--	)
 								AND ma.wAgentCodeIn NOT IN ( -- Temp Use for 201811 MthEnd
+									'1600042283',
 									'3400020772' --AA1393 特批唔計佣差
 								)
 

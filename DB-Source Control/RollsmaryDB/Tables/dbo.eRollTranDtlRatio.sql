@@ -89,6 +89,8 @@ END
 GO
 ALTER TABLE [dbo].[eRollTranDtlRatio] ADD CONSTRAINT [eRollTranDtlRatio_pk] PRIMARY KEY CLUSTERED  ([RowID]) WITH (DATA_COMPRESSION = PAGE) ON [OLTP_DFG]
 GO
+CREATE NONCLUSTERED INDEX [eRollTranDtlRatio_idx04] ON [dbo].[eRollTranDtlRatio] ([wReferRID]) ON [OLTP_DFG]
+GO
 CREATE UNIQUE NONCLUSTERED INDEX [eRollTranDtlRatio_idx03] ON [dbo].[eRollTranDtlRatio] ([wReferRID], [wRollTypeCode]) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [PI_eRollTranDtlRatio02] ON [dbo].[eRollTranDtlRatio] ([wRollRatio]) INCLUDE ([wReferRID], [wRollTypeCode]) WITH (FILLFACTOR=100) ON [OLTP_IFG]

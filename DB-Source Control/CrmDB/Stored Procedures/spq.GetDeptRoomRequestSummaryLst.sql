@@ -112,7 +112,7 @@ BEGIN
     SET @pPageNum   = IIF(ISNULL(@pPageNum, 0) <= 0, 1, @pPageNum);
     SET @pLangCd    = ISNULL(NULLIF(@pLangCd, ''), 'zh-TW');
 
-    CREATE TABLE #tResult (
+    CREATE TABLE #vResult (
         wHotelRid       BIGINT,
         wHotelCd        VARCHAR(20),
         wHotelName      NVARCHAR(100),
@@ -129,9 +129,9 @@ BEGIN
 
     -- 部門、日期有設置房額的酒店（值為0等於沒設置有房額）
     SELECT hr.wHotelRid
-    INTO #tHasAllotmentHotel
+    INTO #vHasAllotmentHotel
     FROM dbo.mHotelRoom AS hr WITH(NOLOCK)
-    INNER JOIN dbo.mHotel AS h ON h.RowID = hr.wHotelRid AND hr.wStatus = 'A' 
+    INNER JOIN dbo.mHotel AS h ON h.RowID = hr.wHotelRid AND hr.wStatus = 'A' AND h.wStatus = 'A'
     LEFT JOIN dbo.eAllotmentHotelDaily AS ad ON ad.wRoomRid = hr.RowID AND ad.wDate = @pDate AND ad.wStatus = 'A'
     LEFT JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ad.wAllotmentGroupRid AND ag.wDept = @pDeptCd -- AND ag.wStatus = 'A' -- 歷史記錄
     WHERE (ad.RowId IS NULL OR (ad.RowId IS NOT NULL AND ag.RowID IS NOT NULL))
@@ -139,14 +139,13 @@ BEGIN
     HAVING ISNULL(SUM(ad.wAllotmentQty), 0) > 0
     OPTION (RECOMPILE);
 
-    WITH tHotel AS (
-        SELECT
-            wHotelRid = h.RowID,
-            wHotelCd = h.wCode,
-            wHotelName = h.wName,
-            wRegionCd = h.wRegion
+    ;WITH cteHotel AS (
+        SELECT  wHotelRid = h.RowID,
+                wHotelCd = h.wCode,
+                wHotelName = h.wName,
+                wRegionCd = h.wRegion
         FROM dbo.mHotel AS h
-        LEFT JOIN #tHasAllotmentHotel AS ah ON ah.wHotelRid = h.RowID
+        LEFT JOIN #vHasAllotmentHotel AS ah ON ah.wHotelRid = h.RowID
         WHERE h.wStatus = 'A'
             AND (@pRegionCd IS NULL OR @pRegionCd = h.wRegion)
             AND (@pHotelRid IS NULL OR @pHotelRid = h.RowID)
@@ -157,24 +156,23 @@ BEGIN
               OR (@pHotelType = 'EH' AND h.wIsBase <> '1')
             )
     ),
-    tCount AS (
-        SELECT wRecordCount = COUNT(1) FROM tHotel
+    cteCount AS (
+        SELECT wRecordCount = COUNT(1) FROM cteHotel
     )
 
-    SELECT
-        wHotelRid,
-        wHotelCd,
-        wHotelName,
-        wRegionCd,
-        wRecordCount
-    INTO #tHotel
-    FROM tHotel, tCount
+    SELECT  wHotelRid,
+            wHotelCd,
+            wHotelName,
+            wRegionCd,
+            wRecordCount
+    INTO #vHotel
+    FROM cteHotel, cteCount
     ORDER BY wHotelRid
     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 	FETCH NEXT @pPageSize ROWS ONLY
     OPTION (RECOMPILE);
 
-    -- 如果沒有指定酒店，返回【全部酒店】的Record， 此句要放在#tHotel之後（要取記錄總數量）
+    -- 如果沒有指定酒店，返回【全部酒店】的Record， 此句要放在#vHotel之後（要取記錄總數量）
     IF(@pHotelRid IS NULL)
     BEGIN
         DECLARE @sRecordCount   INT;
@@ -184,12 +182,12 @@ BEGIN
         DECLARE @sQueueQty      INT;
 
         -- 酒店總數
-        SELECT TOP(1) @sRecordCount = wRecordCount FROM #tHotel;
+        SELECT TOP(1) @sRecordCount = wRecordCount FROM #vHotel;
 
         -- 所有酒店，所有房額總數
         SELECT @sAllotmentQty = ISNULL(SUM(ad.wAllotmentQty), 0)
         FROM dbo.mHotelRoom AS hr 
-        INNER JOIN dbo.mHotel AS h ON h.RowID = hr.wHotelRid AND hr.wStatus = 'A' 
+        INNER JOIN dbo.mHotel AS h ON h.RowID = hr.wHotelRid AND hr.wStatus = 'A' AND h.wStatus = 'A'
         LEFT JOIN dbo.eAllotmentHotelDaily AS ad ON ad.wRoomRid = hr.RowID AND ad.wDate = @pDate AND ad.wStatus = 'A'
         LEFT JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ad.wAllotmentGroupRid AND ag.wDept = @pDeptCd -- AND ag.wStatus = 'A'
         WHERE (ad.RowId IS NULL OR (ad.RowId IS NOT NULL AND ag.RowID IS NOT NULL))
@@ -207,7 +205,7 @@ BEGIN
         FROM dbo.eDeptRespRoom AS dr WITH(NOLOCK)
         INNER JOIN dbo.eDeptReqRoom AS r WITH(NOLOCK) ON r.RowID = dr.wDeptReqRoomRid
         LEFT JOIN dbo.mHotel AS h ON h.RowID = dr.wHotelRid
-        LEFT JOIN #tHasAllotmentHotel AS ah ON ah.wHotelRid = dr.wHotelRid
+        LEFT JOIN #vHasAllotmentHotel AS ah ON ah.wHotelRid = dr.wHotelRid
         WHERE dr.wStatus = 'A' AND r.wStatus = 'A' AND dr.wRepStatus IN ('P', 'C' ) AND dr.wDeptStatus NOT IN ('RQ', 'CS_RQ')
             AND (dr.wStartDate <= @pDate AND @pDate < dr.wEndDate)
             AND (@pEventRid IS NULL OR @pEventRid = r.wEventRid) -- Filter特別事件，只計算特別事件當天的需求總數
@@ -226,7 +224,7 @@ BEGIN
         FROM dbo.eDeptRespRoom AS dr WITH(NOLOCK)
         INNER JOIN dbo.eDeptReqRoom AS r WITH(NOLOCK) ON r.RowID = dr.wDeptReqRoomRid
         LEFT JOIN dbo.mHotel AS h ON h.RowID = dr.wHotelRid
-        LEFT JOIN #tHasAllotmentHotel AS ah ON ah.wHotelRid = dr.wHotelRid
+        LEFT JOIN #vHasAllotmentHotel AS ah ON ah.wHotelRid = dr.wHotelRid
         WHERE dr.wStatus = 'A' AND r.wStatus = 'A' AND dr.wRepStatus = 'C'
             AND (dr.wStartDate <= @pDate AND @pDate < dr.wEndDate)
             AND (@pEventRid IS NULL OR @pEventRid = r.wEventRid) -- Filter特別事件，只計算特別事件當天的完成總數
@@ -245,7 +243,7 @@ BEGIN
         FROM dbo.eDeptRespRoom AS dr WITH(NOLOCK)
         INNER JOIN dbo.eDeptReqRoom AS r WITH(NOLOCK) ON r.RowID = dr.wDeptReqRoomRid
         LEFT JOIN dbo.mHotel AS h ON h.RowID = dr.wHotelRid
-        LEFT JOIN #tHasAllotmentHotel AS ah ON ah.wHotelRid = dr.wHotelRid
+        LEFT JOIN #vHasAllotmentHotel AS ah ON ah.wHotelRid = dr.wHotelRid
         WHERE dr.wStatus = 'A' AND r.wStatus = 'A' AND dr.wRepStatus = 'P' AND dr.wDeptStatus IN ('RQ', 'CS_RQ')
             AND (dr.wStartDate <= @pDate AND @pDate < dr.wEndDate)
             AND (@pEventRid IS NULL OR @pEventRid = r.wEventRid) -- Filter特別事件，只計算特別事件當天的完成總數
@@ -259,7 +257,7 @@ BEGIN
             )
         OPTION (RECOMPILE);
 
-        INSERT INTO #tResult (
+        INSERT INTO #vResult (
             wHotelRid,
             wHotelCd,
             wHotelName,
@@ -273,45 +271,42 @@ BEGIN
             wQueueQty,
             wRecordCount
        )
-       SELECT
-            wHotelRid     = -1,
-            wHotelCd      = '',
-            wHotelName    = N'全部酒店',
-            wRegionCd     = '',
-            wRoomRid      = -1,
-            wRoomCd       = '',
-            wRoomName     = N'',
-            wAllotmentQty = ISNULL(@sAllotmentQty, 0),
-            wRequestQty   = ISNULL(@sRequestQty,   0),
-            wCompletedQty  = ISNULL(@sCompleteQty,  0),
-            wQueueQty     = ISNULL(@sQueueQty,     0),
-            wRecordCount  = ISNULL(@sRecordCount,  0);
+       SELECT   wHotelRid     = -1,
+                wHotelCd      = '',
+                wHotelName    = N'全部酒店',
+                wRegionCd     = '',
+                wRoomRid      = -1,
+                wRoomCd       = '',
+                wRoomName     = N'',
+                wAllotmentQty = ISNULL(@sAllotmentQty, 0),
+                wRequestQty   = ISNULL(@sRequestQty,   0),
+                wCompletedQty  = ISNULL(@sCompleteQty, 0),
+                wQueueQty     = ISNULL(@sQueueQty,     0),
+                wRecordCount  = ISNULL(@sRecordCount,  0);
     END;
 
     -- 房間總配額數量（區分房型，不區分房名稱）
-    SELECT
-        wHotelRid = hr.wHotelRid,
-        wRoomRid = hr.RowID,
-        wRoomCd = hr.wCode,
-        wRoomName = hr.wName,
-        wAllotmentQty = SUM(IIF((ad.RowId IS NULL OR (ad.RowId IS NOT NULL AND ag.RowID IS NOT NULL)), ISNULL(ad.wAllotmentQty, 0), 0)) -- 如果房間每日房間配置非空，房額類型也不能為空（如果值參@pDeptCd IS NULL， 就會導致每日配置不為空，房額類型為空，此時會取到其他部門的房額）
-    INTO #tAllotmentHotel
+    SELECT  wHotelRid = hr.wHotelRid,
+            wRoomRid = hr.RowID,
+            wRoomCd = hr.wCode,
+            wRoomName = hr.wName,
+            wAllotmentQty = SUM(IIF((ad.RowId IS NULL OR (ad.RowId IS NOT NULL AND ag.RowID IS NOT NULL)), ISNULL(ad.wAllotmentQty, 0), 0)) -- 如果房間每日房間配置非空，房額類型也不能為空（如果值參@pDeptCd IS NULL， 就會導致每日配置不為空，房額類型為空，此時會取到其他部門的房額）
+    INTO #vAllotmentHotel
     FROM dbo.mHotelRoom AS hr
-    INNER JOIN #tHotel AS h ON h.wHotelRid = hr.wHotelRid AND hr.wStatus = 'A'
+    INNER JOIN #vHotel AS h ON h.wHotelRid = hr.wHotelRid AND hr.wStatus = 'A'
     LEFT JOIN dbo.eAllotmentHotelDaily AS ad ON ad.wRoomRid = hr.RowID AND ad.wDate = @pDate AND ad.wStatus = 'A' -- 房間類型不管有沒有停用，都要Select出來，只是房額數量=0
     LEFT JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = ad.wAllotmentGroupRid AND ag.wDept = @pDeptCd --AND ag.wStatus = 'A'
     GROUP BY hr.wHotelRid, hr.RowID, hr.wCode, hr.wName
     OPTION (RECOMPILE);
 
     -- 需求數量
-    SELECT
-        dr.wHotelRid,
-        dr.wRoomRid,
-        wRequestQty = SUM(dr.wBigBedQty + dr.wTwinBedQty + dr.wSuiteRoom1Qty + dr.wSuiteRoom2Qty + dr.wSuiteRoom3Qty)
-    INTO #tRequestHotel
+    SELECT  dr.wHotelRid,
+            dr.wRoomRid,
+            wRequestQty = SUM(dr.wBigBedQty + dr.wTwinBedQty + dr.wSuiteRoom1Qty + dr.wSuiteRoom2Qty + dr.wSuiteRoom3Qty)
+    INTO #vRequestHotel
     FROM dbo.eDeptRespRoom AS dr WITH(NOLOCK)
     INNER JOIN dbo.eDeptReqRoom AS r WITH(NOLOCK) ON r.RowID = dr.wDeptReqRoomRid
-    INNER JOIN #tHotel AS h ON h.wHotelRid = dr.wHotelRid
+    INNER JOIN #vHotel AS h ON h.wHotelRid = dr.wHotelRid
     WHERE dr.wStatus = 'A' AND r.wStatus = 'A' AND dr.wRepStatus IN ('P', 'C')
         AND (dr.wStartDate <= @pDate AND @pDate < dr.wEndDate)
         AND (@pEventRid IS NULL OR @pEventRid = r.wEventRid) -- Filter特別事件，只計算特別事件當天的需求總數
@@ -320,14 +315,13 @@ BEGIN
     OPTION (RECOMPILE);
     
     -- 完成數量
-    SELECT 
-        dr.wHotelRid,
-        dr.wRoomRid,
-        wCompletedQty = SUM(dr.wBigBedQty + dr.wTwinBedQty + dr.wSuiteRoom1Qty + dr.wSuiteRoom2Qty + dr.wSuiteRoom3Qty)
-    INTO #tCompleteHotel
+    SELECT  dr.wHotelRid,
+            dr.wRoomRid,
+            wCompletedQty = SUM(dr.wBigBedQty + dr.wTwinBedQty + dr.wSuiteRoom1Qty + dr.wSuiteRoom2Qty + dr.wSuiteRoom3Qty)
+    INTO #vCompleteHotel
     FROM dbo.eDeptRespRoom AS dr WITH(NOLOCK)
     INNER JOIN dbo.eDeptReqRoom AS r WITH(NOLOCK) ON r.RowID = dr.wDeptReqRoomRid
-    INNER JOIN #tHotel AS h ON h.wHotelRid = dr.wHotelRid
+    INNER JOIN #vHotel AS h ON h.wHotelRid = dr.wHotelRid
     WHERE dr.wStatus = 'A' AND r.wStatus = 'A' AND dr.wRepStatus = 'C'
         AND (dr.wStartDate <= @pDate  AND @pDate < dr.wEndDate)
         AND (@pEventRid IS NULL OR @pEventRid = r.wEventRid) -- Filter特別事件，只計算特別事件當天的完成總數
@@ -336,14 +330,13 @@ BEGIN
     OPTION (RECOMPILE);
 
     -- 排隊數量
-    SELECT 
-        dr.wHotelRid,
-        dr.wRoomRid,
-        wQueueQty = SUM(dr.wBigBedQty + dr.wTwinBedQty + dr.wSuiteRoom1Qty + dr.wSuiteRoom2Qty + dr.wSuiteRoom3Qty)
-    INTO #tQueueHotel
+    SELECT  dr.wHotelRid,
+            dr.wRoomRid,
+            wQueueQty = SUM(dr.wBigBedQty + dr.wTwinBedQty + dr.wSuiteRoom1Qty + dr.wSuiteRoom2Qty + dr.wSuiteRoom3Qty)
+    INTO #vQueueHotel
     FROM dbo.eDeptRespRoom AS dr WITH(NOLOCK)
     INNER JOIN dbo.eDeptReqRoom AS r WITH(NOLOCK) ON r.RowID = dr.wDeptReqRoomRid
-    INNER JOIN #tHotel AS h ON h.wHotelRid = dr.wHotelRid
+    INNER JOIN #vHotel AS h ON h.wHotelRid = dr.wHotelRid
     WHERE dr.wStatus = 'A' AND r.wStatus = 'A' AND dr.wDeptStatus = 'CS_RQ'
         AND (dr.wStartDate <= @pDate  AND @pDate < dr.wEndDate)
         AND (@pEventRid IS NULL OR @pEventRid = r.wEventRid) -- Filter特別事件，只計算特別事件當天的完成總數
@@ -352,7 +345,7 @@ BEGIN
     OPTION (RECOMPILE);
    
    -- 設置有房額的的酒店
-   INSERT INTO #tResult (
+   INSERT INTO #vResult (
         wHotelRid,
         wHotelCd,
         wHotelName,
@@ -366,29 +359,28 @@ BEGIN
         wQueueQty,
         wRecordCount
    )
-    SELECT
-        h.wHotelRid,
-        h.wHotelCd,
-        h.wHotelName,
-        h.wRegionCd,
-        ISNULL(ta.wRoomRid, 0),
-        ISNULL(ta.wRoomCd, ''),
-        ISNULL(ta.wRoomName, ''),
-        ISNULL(ta.wAllotmentQty, 0),
-        ISNULL(rh.wRequestQty, 0),
-        ISNULL(ch.wCompletedQty, 0),
-        ISNULL(qh.wQueueQty, 0),
-        ISNULL(h.wRecordCount, 0)
-    FROM #tHotel AS h
-    LEFT JOIN #tAllotmentHotel AS ta ON ta.wHotelRid = h.wHotelRid
-    LEFT JOIN #tRequestHotel AS rh ON rh.wHotelRid = h.wHotelRid AND rh.wRoomRid = ta.wRoomRid AND rh.wRoomRid > 0
-    LEFT JOIN #tCompleteHotel AS ch ON ch.wHotelRid = h.wHotelRid AND ch.wRoomRid = ta.wRoomRid AND ch.wRoomRid > 0
-    LEFT JOIN #tQueueHotel AS qh ON qh.wHotelRid = h.wHotelRid AND qh.wRoomRid = ta.wRoomRid AND qh.wRoomRid > 0
+    SELECT  h.wHotelRid,
+            h.wHotelCd,
+            h.wHotelName,
+            h.wRegionCd,
+            ISNULL(ta.wRoomRid, 0),
+            ISNULL(ta.wRoomCd, ''),
+            ISNULL(ta.wRoomName, ''),
+            ISNULL(ta.wAllotmentQty, 0),
+            ISNULL(rh.wRequestQty, 0),
+            ISNULL(ch.wCompletedQty, 0),
+            ISNULL(qh.wQueueQty, 0),
+            ISNULL(h.wRecordCount, 0)
+    FROM #vHotel AS h
+    LEFT JOIN #vAllotmentHotel AS ta ON ta.wHotelRid = h.wHotelRid
+    LEFT JOIN #vRequestHotel AS rh ON rh.wHotelRid = h.wHotelRid AND rh.wRoomRid = ta.wRoomRid AND rh.wRoomRid > 0
+    LEFT JOIN #vCompleteHotel AS ch ON ch.wHotelRid = h.wHotelRid AND ch.wRoomRid = ta.wRoomRid AND ch.wRoomRid > 0
+    LEFT JOIN #vQueueHotel AS qh ON qh.wHotelRid = h.wHotelRid AND qh.wRoomRid = ta.wRoomRid AND qh.wRoomRid > 0
     OPTION(RECOMPILE);
 
     -- 需求沒有選擇房間類型，此時數量只加在酒店總數上，不會顯示在房間類型,此時會出現酒店下所有房間類型下的總數和不等於酒店總數
     -- 沒有房間類型的酒店也可以下訂單
-    INSERT INTO #tResult (
+    INSERT INTO #vResult (
         wHotelRid,
         wHotelCd,
         wHotelName,
@@ -402,23 +394,22 @@ BEGIN
         wQueueQty,
         wRecordCount
    )
-    SELECT
-        h.wHotelRid,
-        h.wHotelCd,
-        h.wHotelName,
-        h.wRegionCd,
-        wRoomRid = 0,
-        wRoomCd = '',
-        wRoomName = '',
-        wAllotmentQty = 0,
-        ISNULL(rh.wRequestQty, 0),
-        ISNULL(ch.wCompletedQty, 0),
-        ISNULL(qh.wQueueQty, 0),
-        ISNULL(h.wRecordCount, 0)
-    FROM #tHotel AS h
-    LEFT JOIN #tRequestHotel AS rh ON rh.wHotelRid = h.wHotelRid AND rh.wRoomRid <= 0
-    LEFT JOIN #tCompleteHotel AS ch ON ch.wHotelRid = h.wHotelRid AND ch.wRoomRid <= 0
-    LEFT JOIN #tQueueHotel AS qh ON qh.wHotelRid = h.wHotelRid AND qh.wRoomRid <= 0
+    SELECT  h.wHotelRid,
+            h.wHotelCd,
+            h.wHotelName,
+            h.wRegionCd,
+            wRoomRid = 0,
+            wRoomCd = '',
+            wRoomName = '',
+            wAllotmentQty = 0,
+            ISNULL(rh.wRequestQty, 0),
+            ISNULL(ch.wCompletedQty, 0),
+            ISNULL(qh.wQueueQty, 0),
+            ISNULL(h.wRecordCount, 0)
+    FROM #vHotel AS h
+    LEFT JOIN #vRequestHotel AS rh ON rh.wHotelRid = h.wHotelRid AND rh.wRoomRid <= 0
+    LEFT JOIN #vCompleteHotel AS ch ON ch.wHotelRid = h.wHotelRid AND ch.wRoomRid <= 0
+    LEFT JOIN #vQueueHotel AS qh ON qh.wHotelRid = h.wHotelRid AND qh.wRoomRid <= 0
     WHERE rh.wHotelRid IS NOT NULL OR ch.wHotelRid IS NOT NULl AND qh.wHotelRid IS NOT NULL
     OPTION(RECOMPILE);
 
@@ -437,7 +428,7 @@ BEGIN
                wCompletedQty,
                wQueueQty,
                wRecordCount
-        FROM #tResult
+        FROM #vResult
         FOR XML RAW('Record'), ROOT('DataSet')
     );
 
@@ -479,27 +470,27 @@ BEGIN
     END
     ----------------------------------------------------------
 
-    SELECT * FROM #tResult;
+    SELECT * FROM #vResult;
 
-    IF OBJECT_ID('tempdb..#tHotel') IS NOT NULL
-        DROP TABLE #tHotel;
+    IF OBJECT_ID('tempdb..#vHotel') IS NOT NULL
+        DROP TABLE #vHotel;
 
-    IF OBJECT_ID('tempdb..#tAllotmentHotel') IS NOT NULL
-        DROP TABLE #tAllotmentHotel;
+    IF OBJECT_ID('tempdb..#vAllotmentHotel') IS NOT NULL
+        DROP TABLE #vAllotmentHotel;
 
-    IF OBJECT_ID('tempdb..#tRequestHotel') IS NOT NULL
-        DROP TABLE #tRequestHotel;
+    IF OBJECT_ID('tempdb..#vRequestHotel') IS NOT NULL
+        DROP TABLE #vRequestHotel;
 
-    IF OBJECT_ID('tempdb..#tCompleteHotel') IS NOT NULL
-        DROP TABLE #tCompleteHotel;
+    IF OBJECT_ID('tempdb..#vCompleteHotel') IS NOT NULL
+        DROP TABLE #vCompleteHotel;
 
-    IF OBJECT_ID('tempdb..#tQueueHotel') IS NOT NULL
-        DROP TABLE #tQueueHotel;
+    IF OBJECT_ID('tempdb..#vQueueHotel') IS NOT NULL
+        DROP TABLE #vQueueHotel;
 
-    IF OBJECT_ID('tempdb..#tHasAllotmentHotel') IS NOT NULL
-        DROP TABLE #tHasAllotmentHotel;
+    IF OBJECT_ID('tempdb..#vHasAllotmentHotel') IS NOT NULL
+        DROP TABLE #vHasAllotmentHotel;
 
-    IF OBJECT_ID('tempdb..#tResult') IS NOT NULL
-        DROP TABLE #tResult;
+    IF OBJECT_ID('tempdb..#vResult') IS NOT NULL
+        DROP TABLE #vResult;
 END;
 GO

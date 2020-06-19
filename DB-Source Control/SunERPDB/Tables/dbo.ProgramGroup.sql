@@ -10,9 +10,9 @@ CREATE TABLE [dbo].[ProgramGroup]
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ProgramGroup_RecStatus] DEFAULT ('A'),
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_ProgramGroup_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_ProgramGroup_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[ProgramGroup] ADD CONSTRAINT [PK_ProgramGroup] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[ProgramGroup] ADD CONSTRAINT [PK_ProgramGroup] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [ProgramGroup_idx01] ON [dbo].[ProgramGroup] ([StartDate], [EndDate], [RecStatus]) INCLUDE ([RowID]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [ProgramGroup_idx01] ON [dbo].[ProgramGroup] ([StartDate], [EndDate], [RecStatus]) INCLUDE ([RowID])
 GO

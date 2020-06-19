@@ -12,10 +12,10 @@ CREATE TABLE [dbo].[mHotelRoom]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL,
-[wEname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotelRoo__wEnam__2F05DEDA] DEFAULT (''),
-[wJname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotelRoo__wJnam__2FFA0313] DEFAULT (''),
-[wThname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotelRoo__wThna__30EE274C] DEFAULT (''),
-[wKname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotelRoo__wKnam__31E24B85] DEFAULT (''),
+[wEname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT (''),
+[wJname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT (''),
+[wThname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT (''),
+[wKname] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL DEFAULT (''),
 [wMaxPeopleQty] [int] NOT NULL CONSTRAINT [DF__mHotelRoo__wMinP__6C507AEA] DEFAULT ((1)),
 [wIsMinibarFree] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotelRoo__wIsMi__13F457F0] DEFAULT ('N'),
 [wCanExtBedType] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotelRoo__wCanE__6F2CE795] DEFAULT ('N'),
@@ -36,9 +36,9 @@ w__72095440] DEFAULT (''),
 [wIsSmoking] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotelRoo__wIsSm__15DCA062] DEFAULT ('N'),
 [wIsNoSmoking] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotelRoo__wIsNo__16D0C49B] DEFAULT ('N'),
 [wIsLongRoom] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mHotelRoo__wIsLo__74119843] DEFAULT ('N')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mHotelRoom] ADD CONSTRAINT [PK_mHotelRoom] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mHotelRoom] ADD CONSTRAINT [PK_mHotelRoom] PRIMARY KEY CLUSTERED  ([RowID])
 GO
 ALTER TABLE [dbo].[mHotelRoom] ADD CONSTRAINT [FK_mHotelRoom_mHotel] FOREIGN KEY ([wHotelRid]) REFERENCES [dbo].[mHotel] ([RowID])
 GO

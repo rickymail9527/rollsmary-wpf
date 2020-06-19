@@ -9,9 +9,9 @@ CREATE TABLE [dbo].[eContactTranParticipant]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eContactTranParticipant] ADD CONSTRAINT [PK_eContactTranParticipant] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eContactTranParticipant] ADD CONSTRAINT [PK_eContactTranParticipant] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eContactTranParticipant_01] ON [dbo].[eContactTranParticipant] ([wAgentCodeIn]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eContactTranParticipant_01] ON [dbo].[eContactTranParticipant] ([wAgentCodeIn])
 GO

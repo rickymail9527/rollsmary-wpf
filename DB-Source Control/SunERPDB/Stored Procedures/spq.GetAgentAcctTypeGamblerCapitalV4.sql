@@ -1,6 +1,6 @@
-SET ANSI_NULLS ON
-GO
 SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetAgentAcctTypeGamblerCapitalV4]
  (
@@ -517,3 +517,4 @@ OP#35474.P5.以上場館(會籍場館 + 澳洲), 只要兩個月有即可, 不�
 		DROP TABLE #sCageList_CapitalV4;
 
 END
+GO

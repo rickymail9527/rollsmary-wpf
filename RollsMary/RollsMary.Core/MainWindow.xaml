@@ -499,7 +499,7 @@
                         Style="{StaticResource ButtonStyle_CoreFooter}"
                         Visibility="{Binding ShowPokerTranCentre, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static lang:Lang.typePoker_Core}" />
+                            <TextBlock Text="{x:Static lang:Lang.txtPoker}" />
                             <Border
                                 x:Name="brdPokerTranCentreCnt"
                                 Margin="3,0,0,0"

@@ -32,7 +32,9 @@ CREATE TABLE [dbo].[CreditControlContact]
 [SolutionRID] [bigint] NOT NULL CONSTRAINT [DF_CreditControlContact_SolutionRID] DEFAULT ((0)),
 [HaveSolution] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CreditControlContact_HaveSolution] DEFAULT (' '),
 [PresidentAppointment] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_CreditControlContact_PresidentAppointment] DEFAULT ('N')
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[CreditControlContact] ADD CONSTRAINT [PK__CreditCo__FFEE7451421BF07A] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[CreditControlContact] ADD CONSTRAINT [PK__CreditCo__FFEE7451421BF07A] PRIMARY KEY CLUSTERED  ([RowID])
+GO
+CREATE NONCLUSTERED INDEX [CreditControlContact_idx01] ON [dbo].[CreditControlContact] ([AgentCodeIn]) INCLUDE ([CrtTimestamp], [RecStatus], [SolutionRID])
 GO

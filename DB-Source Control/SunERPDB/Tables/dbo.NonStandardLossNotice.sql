@@ -14,7 +14,7 @@ CREATE TABLE [dbo].[NonStandardLossNotice]
 [UpdDT] [datetime2] NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [SubmittedDT] [datetime2] NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[NonStandardLossNotice] ADD CONSTRAINT [PK__NonStand__FFEE7451AEE3EB10] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[NonStandardLossNotice] ADD CONSTRAINT [PK__NonStand__FFEE7451AEE3EB10] PRIMARY KEY CLUSTERED  ([RowID])
 GO

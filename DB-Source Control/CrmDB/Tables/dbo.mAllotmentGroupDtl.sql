@@ -8,9 +8,9 @@ CREATE TABLE [dbo].[mAllotmentGroupDtl]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mAllotmentGroupDtl] ADD CONSTRAINT [PK_mAllotmentGroupDtl] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mAllotmentGroupDtl] ADD CONSTRAINT [PK_mAllotmentGroupDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO
 ALTER TABLE [dbo].[mAllotmentGroupDtl] ADD CONSTRAINT [FK_mAllotmentGroupDtl_mAllotmentGroup] FOREIGN KEY ([wAllotmentGroupRid]) REFERENCES [dbo].[mAllotmentGroup] ([RowID])
 GO

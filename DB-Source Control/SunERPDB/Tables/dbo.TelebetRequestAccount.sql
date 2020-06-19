@@ -21,7 +21,7 @@ CREATE TABLE [dbo].[TelebetRequestAccount]
 [Remark] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -95,5 +95,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetRequestAccount] ADD CONSTRAINT [PK_TelebetRequestAccount] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetRequestAccount] ADD CONSTRAINT [PK_TelebetRequestAccount] PRIMARY KEY CLUSTERED  ([RowID])
 GO

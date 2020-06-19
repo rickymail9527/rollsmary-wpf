@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[PitTranRoll]
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTranRoll_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [TableAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranRoll_TableAmt] DEFAULT ((0)),
 [TmpTableAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_PitTranRoll_TmpTableAmt] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -89,9 +89,9 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[PitTranRoll] ADD CONSTRAINT [PK_PitTranRoll] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PitTranRoll] ADD CONSTRAINT [PK_PitTranRoll] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PitTranRoll_idx01] ON [dbo].[PitTranRoll] ([PitTranRID], [PitDate], [CrtTimestamp], [RecStatus], [IsShiftSum]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
+CREATE NONCLUSTERED INDEX [PitTranRoll_idx01] ON [dbo].[PitTranRoll] ([PitTranRID], [PitDate], [CrtTimestamp], [RecStatus], [IsShiftSum])
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'是否截更時的數據', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRoll', 'COLUMN', N'IsShiftSum'
 GO

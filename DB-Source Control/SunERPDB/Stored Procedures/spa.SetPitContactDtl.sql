@@ -39,7 +39,8 @@ BEGIN
 		wRowNum             BIGINT IDENTITY(1, 1) PRIMARY KEY,
 		RowID				BIGINT, 
 		PitContactRID		BIGINT,
-		ContactCode			VARCHAR(30),
+		RecType				VARCHAR(30), -- added on 31/03/2020
+		ItemCode			VARCHAR(30),
 		ContactValue		CHAR(1),
 		UpdBy				BIGINT,
 	    UpdDT				DATETIME2(7),
@@ -54,7 +55,8 @@ BEGIN
 	(
 	    RowID,
 	    PitContactRID,
-	    ContactCode,
+		RecType,  -- added on 31/03/2020
+	    ItemCode,
 	    ContactValue,
 	    UpdBy,
 	    UpdDT,
@@ -63,11 +65,12 @@ BEGIN
 	SELECT 
 		RowID				= T.tmp.value('@RowID',				'BIGINT'),
 		PitContactRID		= T.tmp.value('@PitContactRID',		'BIGINT'), 
-		ContactCode			= T.tmp.value('@ContactCode',	'VARCHAR(30)'),
-	    ContactValue		= T.tmp.value('@ContactValue',	'CHAR(1)'),
+		RecType				= T.tmp.value('@RecType',			'VARCHAR(30)'),  -- added on 31/03/2020
+		ItemCode			= T.tmp.value('@ItemCode',			'VARCHAR(30)'),
+	    ContactValue		= T.tmp.value('@ContactValue',		'CHAR(1)'),
 	    UpdBy				= T.tmp.value('@UpdBy',				'BIGINT'),
-	    UpdDT				= T.tmp.value('@UpdDT',			'DATETIME2(7)'),
-	    RecordState			= T.tmp.value('@RecordState',	'VARCHAR(1)')
+	    UpdDT				= T.tmp.value('@UpdDT',				'DATETIME2(7)'),
+	    RecordState			= T.tmp.value('@RecordState',		'VARCHAR(1)')
 
 	FROM @pXML.nodes('/DataSet/Record') T (tmp)
 	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL
@@ -92,7 +95,8 @@ BEGIN
 					(
 					    RowID,
 						PitContactRID,
-						ContactCode,
+						RecType,  -- added on 31/03/2020
+						ItemCode,
 						ContactValue,
 						UpdBy,
 						UpdDT
@@ -100,7 +104,8 @@ BEGIN
 					SELECT
 						@sRowID,
 						PitContactRID,
-						ContactCode,
+						RecType,  -- added on 31/03/2020
+						ItemCode,
 						ContactValue,
 						UpdBy,
 						@sUpdDt
@@ -118,7 +123,8 @@ BEGIN
 					UPDATE 
 						ptr
 					SET
-						ContactCode = tmp.ContactCode,
+						RecType = tmp.RecType,  -- added on 31/03/2020
+						ItemCode = tmp.ItemCode,
 						ContactValue = tmp.ContactValue,
 						UpdBy = tmp.UpdBy, 
 						UpdDt = @sUpdDt

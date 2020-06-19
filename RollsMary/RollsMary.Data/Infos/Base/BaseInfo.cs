@@ -3652,6 +3652,43 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+
+
+        public List<GetCapitalTran_FreezeSourceResult> GetCapitalTran_FreezeSource(GetCapitalTran_FreezeSourceRt pRt, ref string pMsg) {
+            List<GetCapitalTran_FreezeSourceResult> _rtn = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetCapitalTran_FreezeSource(pRt.pRowID, pRt.pRefNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCapitalTran_FreezeSource", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetBPlayTranDtl_BaseResult> GetBPlayTranDtl_Base(GetBPlayTranDtl_BaseRt pRt, ref string pMsg) {
+            List<GetBPlayTranDtl_BaseResult> _rtn = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetBPlayTranDtl_Base(pRt.pBPlayTranRefNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBPlayTranDtl_Base", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 
 }

@@ -150,13 +150,31 @@ BEGIN
 			dbo.PitTran pt with (nolock)
 		where 
 			pt.RollTranNo in (Select wTranNo from cteRoll)
+			AND pt.RecStatus <>'D'
 		group by 
 			pt.RollTranNo
 	),
+	 ctePitTranCapitalAmt AS (
+		SELECT ptc.PitTranRID,SUM(ptc.amt) AS CapitalAmt   
+		FROM  dbo.PitTranCapital  ptc 
+		WHERE ptc.RecType='Capital'
+		AND ptc.RecStatus = 'A'
+		GROUP BY ptc.PitTranRID
+        ),
+	 ctePitTranLevelAmt AS (
+		SELECT ptc.PitTranRID,SUM(ptc.amt) AS LeaveAmt   
+		FROM  dbo.PitTranCapital  ptc 
+		WHERE ptc.RecType='Leave'
+		AND ptc.RecStatus = 'A'
+		GROUP BY ptc.PitTranRID
+        ),
 	  ctePitTranSummary AS (
-		SELECT pt.RowID, ptr.WinLoss, ptr.Rolling
+		SELECT pt.RowID, (ISNULL(ptl.LeaveAmt,0)-ISNULL(ptc.CapitalAmt,0)) AS WinLoss, ptr.Rolling
 		FROM dbo.PitTran pt WITH (NOLOCK)
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
+		LEFT JOIN ctePitTranCapitalAmt ptc ON ptc.PitTranRID = pt.RowID
+		LEFT JOIN ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
+		WHERE pt.RecStatus <>'D'
 	)
 	, cteWinlossR as
 	(
@@ -167,12 +185,14 @@ BEGIN
 			  ,ptsy.WinLoss AS wWinloss			
 		from 
 			dbo.PitTran pt with (nolock)
-			INNER JOIN dbo.PitTranCust ptc ON ptc.PitTranRID=pt.RowID
+			--LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN','TELBCUST') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
+			LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y'
 			INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID 
 		inner join 
 			cteWinloss d on d.wRollTranNo=pt.RollTranNo 
 								and d.wRealEndTime=pt.CheckOutDT
 								and d.wUpdDt =pt.UpdDt
+		WHERE pt.RecStatus <>'D'
 	)
 	, 
 	cte as 
@@ -308,6 +328,7 @@ BEGIN
 		wCustCName				NVARCHAR(30) not null
 */
 END
+
 
 
 GO

@@ -50,13 +50,15 @@ BEGIN
     WHERE
     	doc.wRefRID = @pRefRID
 	AND 
-		(doc.wCategory = @pCategory OR (@pCategory = ''AGENT'' AND doc.wCategory = ''AgentMD''))
+		(doc.wCategory = @pCategory)
 	AND
     	doc.wStatus = @wStatus 
 	AND doc.wType NOT IN (@wType1,@wType2,@wType3,@wType4)
 	AND (doc.wSizeType = @pSizeType OR doc.wGuid = @empty OR doc.wGuid is null)
     ORDER BY
     	doc.wUpdDt DESC'
+
+	--(doc.wCategory = @pCategory OR (@pCategory = ''AGENT'' AND doc.wCategory = ''AgentMD''))
 
 	EXECUTE(@sSql) 
 END

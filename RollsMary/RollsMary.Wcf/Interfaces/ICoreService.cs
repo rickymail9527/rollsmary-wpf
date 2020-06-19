@@ -400,8 +400,13 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCName")]
         GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt);
-		
-		[OperationInspectorBehavior]
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetQRCodeInfo")]
+        SetQRCodeInfoRp SetQRCodeInfo(SetQRCodeInfoRt pRt);
+
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetUpdateEndPoint")]
         GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt);
@@ -411,6 +416,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SUNAPPS_GetQRCodeData")]
         string SUNAPPS_GetQRCodeData(string pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPitRequestAction_QRCode")]
+        SetQRCodeRp SetPitRequestAction_QRCode(SetQRCodeRt pRt);
         #endregion
     }
 }

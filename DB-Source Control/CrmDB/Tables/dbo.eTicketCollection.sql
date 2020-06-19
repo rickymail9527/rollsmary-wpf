@@ -12,9 +12,9 @@ CREATE TABLE [dbo].[eTicketCollection]
 [wCrtDt] [datetime] NOT NULL,
 [wUpdDt] [datetime] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eTicketCollection] ADD CONSTRAINT [PK_eTicketsCollection] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eTicketCollection] ADD CONSTRAINT [PK_eTicketsCollection] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eTicketCollection_01] ON [dbo].[eTicketCollection] ([wBookingRid]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eTicketCollection_01] ON [dbo].[eTicketCollection] ([wBookingRid])
 GO

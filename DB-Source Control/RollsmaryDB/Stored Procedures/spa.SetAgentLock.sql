@@ -75,12 +75,12 @@ BEGIN
 	-- better don't put everything within try, for example
 	-- getting mSysTable value
 	-- getting currency, period, mCompany ...
-	--IF CURRENT_USER IN ('RollsMaryUserReadOnly', 'RollexUserReadOnly') BEGIN
-	--	SELECT RowID
-	--		,wAgentCodeIn
-	--		,wAgentCode_Display
-	--	FROM #sDataSet
-	--END 
+	IF CURRENT_USER IN ('RollsMaryUserReadOnly', 'RollexUserReadOnly') BEGIN
+		SELECT RowID
+			,wAgentCodeIn
+			,wAgentCode_Display
+		FROM #sDataSet
+	END 
 	BEGIN TRY
 		-- Try to make the transaction scope as small as possible to reduce locking
 		IF @sBeginTranCount = 0

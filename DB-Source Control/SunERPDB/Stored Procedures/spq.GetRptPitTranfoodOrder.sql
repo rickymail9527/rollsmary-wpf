@@ -27,10 +27,13 @@ BEGIN
 		Qty					INT,
 		OrderItem			NVARCHAR(30),
 		Amt					NUMERIC(18, 4),
-		LocationName		NVARCHAR(200),
+		LocationName		NVARCHAR(500), -- updated on 16/04/2020
 		OrderUpdDate		DATE,
 		OrderUpdTime		TIMESTAMP,
 	)
+
+	select * from @sResult
+	RETURN;
 	--*/
 
 	CREATE TABLE #sFoodOrder(
@@ -39,8 +42,8 @@ BEGIN
 		OrderTranNo			VARCHAR(20),		
 		Qty					INT,
 		OrderItem			NVARCHAR(30),
-		Amt					NUMERIC(18, 4),
-		LocationRID			BIGINT,
+		Amt					NUMERIC(18, 4), 
+		LocationName		NVARCHAR(500), -- updated on 16/04/2020
 		CustName			NVARCHAR(50),
 		OrderUpdDT			DATETIME2(7)		
 	)
@@ -71,7 +74,7 @@ BEGIN
 	    Qty,
 	    OrderItem,
 	    Amt,
-		LocationRID,
+		LocationName, -- updated on 16/04/2020
 		CustName,
 	    OrderUpdDT
 		
@@ -83,7 +86,7 @@ BEGIN
 	ptfod.Qty,
 	ot.SubCategoryCName,
 	ot.amt,
-	ptfo.LocationRID,
+	ptfo.LocationName, -- updated on 16/04/2020
 	ptfo.CustName,
 	ptfo.UpdDT
 	FROM dbo.PitTranFoodOrderDtl ptfod
@@ -105,11 +108,10 @@ BEGIN
 	so.Qty,
 	so.OrderItem,
 	so.Amt,
-	pl.LocationName,
+	so.LocationName, -- updated on 16/04/2020
 	CONVERT(DATE,so.OrderUpdDT) AS OrderUpdDate,
 	CONVERT(TIME(0),so.OrderUpdDT) AS OrderUpdTime
 	FROM #sFoodOrder so
-	INNER JOIN dbo.PitLocation pl ON pl.RowID = so.LocationRID
 
 
 

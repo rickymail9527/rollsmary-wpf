@@ -85,6 +85,10 @@ namespace RollsMary.Core.ViewModel {
         private Service.ICoreRepository __repository;
         private readonly ISignalRHubService __signalRHubService;
 
+        private long qrCodeUpdateUserRid = 0;
+        private string qrCodeRequestFnCode = "";
+        private string requestType = "NORMAL";
+
         #endregion private properties
 
         //Constructor
@@ -431,52 +435,71 @@ namespace RollsMary.Core.ViewModel {
 
                         QrCodePopUpOnOff = false;
 
-                        Share.Models.SUNAppQRCodeDtlModel _res = JsonConvert.DeserializeObject<Share.Models.SUNAppQRCodeDtlModel>(_agentStr);
+                        Share.Models.SUNAppQRCodeModel _res = JsonConvert.DeserializeObject<Share.Models.SUNAppQRCodeModel>(_agentStr);
+                        Share.Models.SUNAppQRCodeDtlModel _resDtl = _res.services.First();
+                        for (int i = 0; i < _res.services.Count(); i++) {
+                            _res.services[i].seqNo = (i + 1);
+                        }
 
-                        GetAgentCNameRt _rt = new GetAgentCNameRt() { pAgentCName = _res.agentName, pAgentCode = _res.agentCode };
-                        GetAgentCNameRp _u = __repository.GetAgentCName(_rt);
-
+                        SetQRCodeInfoRt _rt = new SetQRCodeInfoRt() { pAgentCName = _resDtl.agentName, pAgentCode = _resDtl.agentCode, pQRCodeStr = _agentStr };
+                        SetQRCodeInfoRp _u = __repository.SetQRCodeInfo(_rt);
+                        SetQRCodeRp _rp = new SetQRCodeRp();
 
                         if (_u.wLst != null) {
-                            _res.agentSysName = _u.wLst.First().wCName;
+                            _resDtl.agentSysName = _u.wLst.First().wCName;
 
                             if (_u.msg == "OK") {
 
-                                ShowCardReaderBtn = false;
-                                ShowQRCodeBtn = true;
-                                SunAppsQRCodeVlaue = _res;
-                                ShowQRCodeBtnValue = _res.serviceType.ToString();
-                                QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
-                                UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
+                                if (ShowDialogMessage_QRCodeV2(_res, _u.msg, "", DialogType.Information)) {
+
+                                    _rp = SetPitRequestActionQRCode(_res.services, _u.wLst.First());
+                                    if (_rp.msg == "OK") {
+                                        OnPitCommand();
+                                    } else {
+                                        ShowMessage(DialogType.Error, _rp.msg);
+                                    }
+
+                                    //ShowCardReaderBtn = false;
+                                    //ShowQRCodeBtn = true;
+                                    //SunAppsQRCodeVlaue = _res;
+                                    //ShowQRCodeBtnValue = _res.serviceType.ToString();
+                                    //QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
+                                    //UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
+                                }
 
                             } else if (_u.msg != "OK" && string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn)) {
 
-                                ShowDialogMessage_QRCode(_res, _u.msg, string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn) ? "MISSING_AGENT" : "WRONG_CNAME", DialogType.Information);
+                                ShowDialogMessage_QRCodeV2(_res, _u.msg, "MISSING_AGENT" ,  DialogType.Information);
 
                             } else {
 
-                                if (ShowDialogMessage_QRCode(_res, _u.msg, "WRONG_CNAME", DialogType.Information)) {
+                                if (ShowDialogMessage_QRCodeV2(_res, _u.msg, "WRONG_CNAME", DialogType.Information)) {
 
-                                    _res.agentName = _res.agentSysName;
+                                    _resDtl.agentName = _resDtl.agentSysName;
 
-                                    ShowCardReaderBtn = false;
-                                    ShowQRCodeBtn = true;
-                                    SunAppsQRCodeVlaue = _res;
-                                    ShowQRCodeBtnValue = _res.serviceType.ToString();
-                                    QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
-                                    UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
+                                    _rp = SetPitRequestActionQRCode(_res.services, _u.wLst.First());
+                                    if (_rp.msg == "OK") {
+                                        OnPitCommand();
+                                    } else {
+                                        ShowMessage(DialogType.Error, _rp.msg);
+                                    }
+
+                                    //ShowCardReaderBtn = false;
+                                    //ShowQRCodeBtn = true;
+                                    //SunAppsQRCodeVlaue = _res;
+                                    //ShowQRCodeBtnValue = _res.serviceType.ToString();
+                                    //QRCodeRemark = string.Concat(Lang.txtOperator, " : ", _res.authorName, " ", Lang.global_txtTypeCode, " : ", _res.serviceTypeName, " ", Lang.Amount, " : ", (_res.amount ?? 0).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, _res.currencyCode, " ", Lang.Remark, " : ", _res.remarks);
+                                    //UpdateAgentDataFromInputDevice(_res.agentCode, _res.agentName, false);
 
                                 }
 
                             }
 
                         } else {
-                            ShowDialogMessage_QRCode(_res, "此戶口不存在", "MISSING_AGENT", DialogType.Information);
-
-                        }
-
+                            ShowDialogMessage_QRCodeV2(_res, "此戶口不存在", "MISSING_AGENT", DialogType.Information);
+                        }                        
                     } catch (Exception _ex) {
-
+                        qrCodeUpdateUserRid = 0;
                         MessageBox.Show(_ex.Message);
                     } finally {
                         QrCodePopUpOnOff = true;
@@ -509,6 +532,75 @@ namespace RollsMary.Core.ViewModel {
             }
 
 
+        }
+
+        private SetQRCodeRp SetPitRequestActionQRCode(SUNAppQRCodeDtlModel[] pServices, SetQRCodeInfoResult pAgent) {
+            SetQRCodeRp _rp = new SetQRCodeRp();
+            SetQRCodeRt _rt = new SetQRCodeRt();
+            SUNAppQRCodeDataModel _data = new SUNAppQRCodeDataModel();
+            List<SUNAppQRCodeDataModel> _reqList = new List<SUNAppQRCodeDataModel>();
+
+            foreach (SUNAppQRCodeDtlModel _qd in pServices) {
+                _data = new SUNAppQRCodeDataModel();
+
+                _data.Seq = _qd.seqNo;
+                _data.AgentCodeIn = pAgent.wAgentCodeIn;
+                _data.CompNo = LoginInfo.wCompNo;
+                _data.CageCodeIn = LoginInfo.wCageCodeIn;
+                _data.CustName = _qd.authorName;
+                _data.CurrCode = _qd.currencyCode ?? "";
+                _data.Amount = _qd.amount ?? 0;
+                _data.AppointmentCode = _qd.serviceNo;
+                _data.UpdBy = qrCodeUpdateUserRid;
+                _data.ShowType = "";
+                _data.RollType = "";
+
+                switch (_qd.serviceType) {
+                    case 1:
+                        //return Lang.global_fnNewMarker;
+                        _data.TranType = "CHECKIN";
+                        _data.ShowType = "A";
+                        _data.RollType = "IOU";
+                        requestType = "START";
+                        break;
+                    case 2:
+                        _data.TranType = "DEPOSIT";
+                        requestType = "NORMAL";
+                        break;
+                    case 3:
+                        _data.TranType = "WITHDRAWAL";
+                        requestType = "NORMAL";
+                        break;
+                    case 4:
+                        //return Lang.txtSMSSCMv3BuyChip;
+                        _data.TranType = "CHECKIN";
+                        _data.ShowType = "A";
+                        _data.RollType = "CHIPB";
+                        requestType = "START";
+                        break;
+                    case 5:
+                        _data.TranType = "ADDCAPITAL";
+                        requestType = "START";
+                        break;
+                    case 6:
+                        _data.TranType = "PAYCOMM";
+                        requestType = "NORMAL";
+                        break;
+                    default:
+                        _data.TranType = "";
+                        requestType = "";
+                        break;
+                }
+
+                _reqList.Add(_data);
+            }
+            qrCodeUpdateUserRid = 0;
+
+            _rt.pRequestList = _reqList.ToArray();
+            _rt.bMainCompNo = LoginInfo.wCompMainNo;
+            _rp = __repository.SetPitRequestAction_QRCode(_rt);
+            qrCodeRequestFnCode = "PITQRCODE";
+            return _rp;
         }
 
         private void SubscribeInputHook(IKeyboardMouseEvents pEvents) {
@@ -1899,6 +1991,10 @@ namespace RollsMary.Core.ViewModel {
                 GetDeviceList();
                 GetPokerTranCentreCount();
                 GetHoldChipTranCount();
+            }
+
+            if (pRtnType == PopupResultType.Success && pRtn.bFunctionCd == "PITQRCODE") {
+                qrCodeUpdateUserRid = pRtn.bRowID;
             }
         }
 
@@ -5177,7 +5273,9 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void OnPitCommand() {
-            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.PitRequestLstView", ViewModelCode.PITREQUESTLST, new ModelBase() { });
+            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.PitRequestLstView", ViewModelCode.PITREQUESTLST, new ModelBase() { bFunctionCd = qrCodeRequestFnCode, bType = requestType });
+            requestType = "";
+            qrCodeRequestFnCode = "";
         }
 
         private void OnRemittanceCommand() {

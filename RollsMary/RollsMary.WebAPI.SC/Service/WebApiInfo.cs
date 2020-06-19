@@ -307,18 +307,42 @@ namespace RollsMary.WebAPI.SC.Service {
                     XElement _pXML_to = null;
                     string _XMLStr_to = Transform.ToXML<SUNAppTransferModel>(pRt.pTransferModel_TO).InnerXml;
                     _pXML_to = XElement.Parse(_XMLStr_to);
+                                       
+
+                    _rtn = _dc.SUN_SetTransferCentre(pRt.pLicense_Key, _pXML_fm, _pXML_to, pRt.pRequestID, ref pErrCode, ref pMsg).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUN_SetTransferCentre", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<SUN_SetTransferCentreV2Result> SUN_SetTransferCentreV2(SUN_SetTransferCentreRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SUN_SetTransferCentreV2Result> _rtn = new List<SUN_SetTransferCentreV2Result>();
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString)) {
+
+                    XElement _pXML_fm = null;
+                    string _XMLStr_fm = Transform.ToXML<SUNAppTransferModel>(pRt.pTransferModel_FM).InnerXml;
+                    _pXML_fm = XElement.Parse(_XMLStr_fm);
+
+
+                    XElement _pXML_to = null;
+                    string _XMLStr_to = Transform.ToXML<SUNAppTransferModel>(pRt.pTransferModel_TO).InnerXml;
+                    _pXML_to = XElement.Parse(_XMLStr_to);
 
                     XElement _pXML_preview = null;
                     string _XMLStr_preview = Transform.ToXML<SUN_SetTransferCentre_Preview>(pRt.pTransferModel_Preview).InnerXml;
                     _pXML_to = XElement.Parse(_XMLStr_to);
 
 
-
-                    _rtn = _dc.SUN_SetTransferCentre(pRt.pLicense_Key, _pXML_fm, _pXML_to, _pXML_preview, pRt.pRequestID, ref pErrCode, ref pMsg).ToList();
+                    _rtn = _dc.SUN_SetTransferCentreV2(pRt.pLicense_Key, _pXML_fm, _pXML_to, _pXML_preview, pRt.pRequestID, ref pErrCode, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SUN_SetTransferCentre", _ex);
+                AcsUtils.WriteEvtLog("SUN_SetTransferCentreV2", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtn;
@@ -1472,6 +1496,22 @@ namespace RollsMary.WebAPI.SC.Service {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SUN_GetAllowTransferLocation", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<SC_GetDeviceListResult> SC_GetDeviceList(SC_GetDeviceListRt pRt) {
+            List<SC_GetDeviceListResult> _rtnList = null;
+            try {
+                using (ApiSCDataContext _dc = new ApiSCDataContext(connectionString)) {
+                                      
+                    _rtnList = _dc.SC_GetDeviceList(pRt.pCageCodeIn, pRt.pUsageType, pRt.pStatus).ToList();
+
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SC_GetDeviceList", _ex);
                 throw new Exception(_ex.Message);
             }
 

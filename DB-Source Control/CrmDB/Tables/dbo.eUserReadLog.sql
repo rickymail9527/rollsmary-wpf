@@ -5,7 +5,7 @@ CREATE TABLE [dbo].[eUserReadLog]
 [wTableRid] [bigint] NOT NULL,
 [wLatestLogRid] [bigint] NULL,
 [wLatestDt] [datetime2] NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eUserReadLog] ADD CONSTRAINT [PK__eUserRea__9177B9AC152875F5] PRIMARY KEY CLUSTERED  ([wADAccount], [wTable], [wTableRid]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eUserReadLog] ADD CONSTRAINT [PK__eUserRea__9177B9AC152875F5] PRIMARY KEY CLUSTERED  ([wADAccount], [wTable], [wTableRid])
 GO

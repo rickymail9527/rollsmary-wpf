@@ -11,7 +11,7 @@ CREATE TABLE [dbo].[eStockAdjustment]
 [wCrtBy] [bigint] NOT NULL,
 [wUpdDt] [datetime2] NOT NULL,
 [wUpdBy] [bigint] NOT NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eStockAdjustment] ADD CONSTRAINT [PK_eStockAdjustment] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eStockAdjustment] ADD CONSTRAINT [PK_eStockAdjustment] PRIMARY KEY CLUSTERED  ([RowID])
 GO

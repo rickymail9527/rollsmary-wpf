@@ -22,10 +22,10 @@ CREATE TABLE [dbo].[eBookingTravelPackage]
 [wUpdBy] [bigint] NOT NULL,
 [wUnqualifiedRid] [bigint] NOT NULL CONSTRAINT [DF_eBookingTravelPackage_wUnqualifiedRid] DEFAULT ((0)),
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingTravelPackage_wStatus] DEFAULT ('A'),
-[wTravelAgencyRid] [bigint] NOT NULL CONSTRAINT [DF__eBookingT__wTrav__3F7150CD] DEFAULT ((-1)),
+[wTravelAgencyRid] [bigint] NOT NULL DEFAULT ((-1)),
 [wOrderNo] [nvarchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wTravelPkgTypeRid] [bigint] NULL
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingTravelPackage] ADD CONSTRAINT [PK_eBookingTravelPackage] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingTravelPackage] ADD CONSTRAINT [PK_eBookingTravelPackage] PRIMARY KEY CLUSTERED  ([RowID])
 GO

@@ -140,6 +140,7 @@
     <Compile Include="Helpers\RptOptionLst\MemberShipCardLst.cs" />
     <Compile Include="Helpers\RptOptionLst\LogTransferTypeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\OperateGameSiteOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\PitTranRequestApiTranTypeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\PokerChipCodeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\PokerCurrCodeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\RemittanceTransTypeLst.cs" />

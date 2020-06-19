@@ -13,7 +13,7 @@ CREATE TABLE [dbo].[PokerNews]
 [UpdDT] [datetime2] NOT NULL,
 [CrtBy] [bigint] NOT NULL,
 [CrtTimestamp] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[PokerNews] ADD CONSTRAINT [PK_PokerNews] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PokerNews] ADD CONSTRAINT [PK_PokerNews] PRIMARY KEY CLUSTERED  ([RowID])
 GO

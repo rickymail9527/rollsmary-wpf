@@ -57,6 +57,11 @@
     <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
       <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
+    <Reference Include="PresentationFramework" />
+    <Reference Include="QRCoder, Version=1.3.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Rollsmary_Live\rollsmary\RollsMary\Libs\QRCoder\QRCoder.dll</HintPath>
+    </Reference>
     <Reference Include="System.Data" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
@@ -98,9 +103,13 @@
       <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.3\lib\net45\System.Web.Http.WebHost.dll</HintPath>
     </Reference>
     <Reference Include="System.Xml.Linq" />
+    <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Global.asax" />
+    <None Include="Resources\SC-logo-24x24_w.jpg" />
+    <None Include="Resources\SC-logo-L-600x220.jpg" />
+    <None Include="Resources\SC-logo-L-v1.jpg" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -153,15 +162,22 @@
     <Compile Include="Models\RequestModel\SC_GetBTMRequestRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetUserListRt.cs" />
     <Compile Include="Models\RequestModel\SC_NotifyExpenseRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetDeviceListRt.cs" />
     <Compile Include="Models\RequestModel\SC_SetComplaintAndFollowRt.cs" />
     <Compile Include="Models\RequestModel\SC_SetGrpAdviceAndReqRt.cs" />
     <Compile Include="Models\RequestModel\SC_SetResetAgentLockRt.cs" />
     <Compile Include="Models\RequestModel\SetDocumentRt.cs" />
     <Compile Include="Models\RequestModel\SetPitTranRequestApi_IVRRt.cs" />
+    <Compile Include="Models\RequestModel\SC_PrintQRCode_PitRt.cs" />
     <Compile Include="Models\RequestModel\SUN_SetTransferCentreRt.cs" />
     <Compile Include="Models\ResponseModel\SC_NotifyExpenseRp.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
@@ -253,6 +269,12 @@
     <None Include="DataContext\CRMApiSC.dbml.layout">
       <DependentUpon>CRMApiSC.dbml</DependentUpon>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

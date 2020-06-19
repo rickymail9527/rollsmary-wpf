@@ -10,6 +10,11 @@ CREATE PROCEDURE [spq].[GetRptChipTranDtl]
 	--exec [spq].[GetRptChipTranDtl] 0, '1000010180', '10/28/2014', '06/3/2016', 'B', '', '', 'N', '', 0, 'zh-TW','N','N'
 	--exec [spq].[GetRptChipTranDtl] 0, '1000048718', '01/01/2017', '04/21/2017', 'G', '', '', 'N', '', 0, 'zh-TW','N','N'
 	--2020-02-18 OP#36496 FEATURE 存碼細數表新增內部備註
+	--2020-05-12 OP#38288 [Cage] 存碼報表增加篩選選項
+	--2020-05-12 14:42 OP#38394,HIDE前外團櫃數報表記錄
+	--2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
+	--2020-05-20 17:03 OP#38288 Fix 搜尋類型選擇凍結存款單（@pIBType='H'）時增加篩選選項，類型類型也過濾問題
+	--2020-06-01_15:35:23  OP#38394, OP#38832 原本INNER JOIN mSettlePeriod改爲LEFT JOIN因爲有一些Period不齊全,會拿不出來.
 	@pCompNo		AS INT,
 	@pAgentCodeIn 	AS VARCHAR(14),
 	@pFDate			AS DATETIME,
@@ -22,12 +27,15 @@ CREATE PROCEDURE [spq].[GetRptChipTranDtl]
 	@pCustomerRID   AS INT = 0,
 	@pLang			AS	VARCHAR(5)='zh-TW',
 	@pIsSysTran		VARCHAR(5) = 'N', ----'Y'/'N', N＝顯示非系統操作　Y＝顯示全部
-	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N'
+	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N',
+	@pShowPJHold		AS VARCHAR(1) = 'N',   --'Y'/'N'   'Y' = 只顯示司警凍結
+	@pShowStoreHoldM	AS VARCHAR(1) = 'N'    --'Y'/'N'   'Y' = 只顯示卡錢更M
 )
 AS
 BEGIN
 	SET NOCOUNT ON
 
+	--2020-05-13_10:09:22 加上UAT &  Live差異，未Sync回Local的部分(Original UAT Updated by ACS\carey.chan 2020-04-06 16:09)
 	--IF ISNULL(@pIsSysTran,'') =''
 	--BEGIN
 		SET @pIsSysTran='Y';
@@ -92,7 +100,8 @@ BEGIN
 
 	
 	-- For dbml
-/*	DECLARE @taChipTran TABLE
+/*	
+	DECLARE @taChipTran TABLE
     (
     	wRowId				BIGINT IDENTITY (1, 1) NOT NULL,
 		wRptType			NVARCHAR(1) NOT NULL,
@@ -152,15 +161,24 @@ BEGIN
     --RETURN;
     ----------------------------------------------------------------------------
 	
+	--外線團
+	SELECT RowID,wCompNo,wLineGrp,wEffectYearMth,wExpireYearMth
+	INTO #sCompanyLineGrp
+	FROM dbo.mCompanyLineGrp AS mclg 
+	WHERE mclg.wLineGrp <> '' AND mclg.wHaveCounter = 1 and wLineGrp in('R',N'外OW','F') and wExpireYearMth <> ''
+	ORDER BY wLineGrp DESC,mclg.wExpireYearMth DESC
+
 	IF (@pIBType = 'I' or @pIBType = 'B') BEGIN
 
 		;WITH cteAllChipTran AS (
 			SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wCashChip, wNNChip, wGrpTotAmt_Cash, wType,
 			wRefNo, wUpdBy, wRemark, wSysRemark, wCustomerRid, wIsInternal, wCurrCode, ect.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			, wPeriodCodeIn
 			FROM dbo.eChipTran AS ect WITH (nolock)
 			UNION ALL
 			SELECT RowID, wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wCashChip, wNNChip, wGrpTotAmt_Cash, wType,
 			wRefNo, wUpdBy, wRemark, wSysRemark, wCustomerRid, wIsInternal, wCurrCode, vct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			, wPeriodCodeIn
 			FROM arch.vwChipTran AS vct WITH (nolock) WHERE @sUseArchChipTran = 'Y'
 		)
 		INSERT INTO 
@@ -181,6 +199,11 @@ BEGIN
 						AND ct.wCompNo = mclg.wCompNo
 						AND ct.wCageCodeIn = mclg.wCageCodeIn
 						AND mclg.wLineGrp != ''
+						LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+						OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE a.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg2
 				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 					--AND a.wType IN ('AGENT','STORE','STOREC')
 					AND	ct.wCurDateTime between @pFDate and @pTDate
@@ -193,17 +216,19 @@ BEGIN
 					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn in (SELECT rAgentCodeIn FROM @exAgentList))
 					AND ct.wIsInternal = (case when @pIsInternal = 'Y' then ct.wIsInternal else @pIsInternal end)
 					AND mclg.RowID IS NULL
-
+					AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wLineGrp,'') = 'F') AND mclg2.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 	END
 	ELSE IF (@pIBType = 'TB') BEGIN
 		;WITH cteAllCustomerChipTran AS
 		(
 			SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCurDateTime, wTranType, wCashChip, wNNChip, wGrpTotAmt_Cash,
 			wType, wRefNo, wUpdBy, wRemark, NULL AS wSysRemark, wCustomerRid, wIsInternal, wCurrCode , ecct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', ecct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ecct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			, wPeriodCodeIn
 			FROM dbo.eCustomerChipTran AS ecct
 			UNION
 			SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCurDateTime, wTranType, wCashChip, wNNChip, wGrpTotAmt_Cash,
 			wType, wRefNo, wUpdBy, wRemark, NULL AS  wSysRemark, wCustomerRid, wIsInternal, wCurrCode, vcct.wStoreType, wIsSysTran = CASE WHEN (CHARINDEX('STC', vcct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vcct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			, wPeriodCodeIn
 			FROM arch.vwCustomerChipTran AS vcct WHERE @sUseArchCustomerChipTran = 'Y'
 		)
 		INSERT INTO 
@@ -217,6 +242,11 @@ BEGIN
 				FROM cteAllCustomerChipTran ct 
 						inner join mAgent a on ct.wAgentCodeIn = a.wAgentCodeIn
 						LEFT JOIN mCustomer mc on ct.wCustomerRid=mc.RowID
+						LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+						OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE a.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 					--AND a.wType IN ('AGENT','STORE','STOREC')
 					AND	ct.wCurDateTime between @pFDate and @pTDate
@@ -229,15 +259,18 @@ BEGIN
 					AND (@pRefNo = '' OR ct.wRefNo = @pRefNo)
 					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn in (SELECT rAgentCodeIn FROM @exAgentList))
 					AND ct.wIsInternal = (case when @pIsInternal = 'Y' then ct.wIsInternal else @pIsInternal end)
+					AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
 	END
     ELSE IF (@pIBType = 'M' OR @pIBType = 'Y' OR @pIBType = 'S' OR @pIBType = 'F' OR @pIBType = 'O' OR @pIBType = 'H' OR @pIBType = 'G' ) BEGIN
 		;WITH cteAllCapitalTran AS (
 			SELECT RowID,wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wGrpTotAmt, wType, wRefNo, wRemark,wSysRemark, 
-			wIOURefNo, wUpdBy, wCurrCode , wCustomerRid, wIsInternal, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			wIOURefNo, wUpdBy, wCurrCode , wCustomerRid, wIsInternal, wIsSysTran = CASE WHEN (CHARINDEX('STC', ect.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', ect.wGuid) > 0) THEN 'N' ELSE 'Y' END,wMIType
+		    , wPeriodCodeIn
 			FROM dbo.eCapitalTran AS ect WITH (nolock)
 			UNION ALL
 			SELECT RowID,wCompNo, wCageCodeIn, wAgentCodeIn, wCurDateTime, wTranType, wAmount, wGrpTotAmt, wType, wRefNo, wRemark,wSysRemark, 
-			wIOURefNo, wUpdBy, wCurrCode , wCustomerRid, wIsInternal, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END
+			wIOURefNo, wUpdBy, wCurrCode , wCustomerRid, wIsInternal, wIsSysTran = CASE WHEN (CHARINDEX('STC', vct.wGuid) > 0) THEN 'N' WHEN (CHARINDEX('CTC', vct.wGuid) > 0) THEN 'N' ELSE 'Y' END,wMIType
+			, wPeriodCodeIn
 			FROM arch.vwCapitalTran AS vct WITH (nolock) WHERE @sUseArchCapitalTran = 'Y'
 		)
 		INSERT INTO 
@@ -252,6 +285,11 @@ BEGIN
 				FROM cteAllCapitalTran ct 
 						INNER JOIN mAgent a ON ct.wAgentCodeIn = a.wAgentCodeIn
 						LEFT JOIN mCustomer mc ON ct.wCustomerRid=mc.RowID
+						LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+						OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
+							WHERE a.wLineGrp = mclg.wLineGrp
+								AND ct.wCompNo = mclg.wCompNo 
+								AND sp.wYear + sp.wMonth BETWEEN mclg.wEffectYearMth AND mclg.wExpireYearMth) AS mclg
 				WHERE (@pCompNo = 0 OR ct.wCompNo = @pCompNo)
 					--AND a.wType IN ('AGENT','STORE','STOREC')
 					AND	ct.wCurDateTime BETWEEN @pFDate AND @pTDate
@@ -264,6 +302,15 @@ BEGIN
 					AND NOT (@pLineGrp = '' AND ct.wAgentCodeIn IN (SELECT rAgentCodeIn FROM @exAgentList))
 					AND ct.wIsInternal = (CASE WHEN @pIsInternal = 'Y' THEN ct.wIsInternal ELSE @pIsInternal END)
 					AND (@pIsSysTran = 'Y' OR @pIsSysTran = ct.wIsSysTran)
+					AND NOT ((ISNULL(a.wLineGrp,'') = 'R' OR ISNULL(a.wLineGrp,'') = N'OW線' OR ISNULL(a.wLineGrp,'') = 'F') AND mclg.RowID IS NOT NULL)  --2020-05-18 OP#38394, Hide R線,外OW線&F線前外團櫃數記錄
+					AND (
+					     @pIBType <> 'H' OR --2020-05-20 17:03 OP#38288 Fix 搜尋類型選擇凍結存款單（@pIBType='H'）時增加篩選選項，類型類型也過濾問題
+						(@pShowPJHold = 'Y' AND ct.wMIType ='PJ_HOLD' )
+						OR
+						(@pShowStoreHoldM = 'Y' AND ct.wMIType ='STORE_HOLD')
+						OR
+						( @pShowPJHold='N' AND @pShowStoreHoldM = 'N' )
+					)
     END
 	/* -- 計算前額, 每個交易既結餘, 已無需要
 	if @pRefNo = '' begin
@@ -358,9 +405,10 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sAgentCodeIn') IS NOT NULL
 		DROP TABLE #sAgentCodeIn
 	IF OBJECT_ID('tempdb..#sCompanyList') IS NOT NULL
-		DROP TABLE #sCompanyList	  
+		DROP TABLE #sCompanyList	
+	IF OBJECT_ID('tempdb..#sCompanyLineGrp') IS NOT NULL
+	    DROP TABLE #sCompanyLineGrp;
 END
-
 
 
 

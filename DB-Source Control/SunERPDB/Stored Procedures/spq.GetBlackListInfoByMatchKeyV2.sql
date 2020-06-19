@@ -2,12 +2,13 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE  PROCEDURE [spq].[GetBlackListInfoByMatchKeyV2](
+CREATE PROCEDURE [spq].[GetBlackListInfoByMatchKeyV2](
 /*
   版面: 綜合理財/ 綜合借貸/查數易/存卡 時選戶口或查看單據,Check黑名單
   OP#37040: [Cage] 黑名單提示優化  
   條件: 1.姓名+證件號碼+出生日期 : NAME_IDNO_BIRTHDATE   2.證件號碼 IDNO  3.姓名+證件號碼 NAME_IDNO  4.姓名+出生日期: NAME_BIRTHDATE  5.姓名 NAME	
   開戶時條件：1.姓名+證件號碼 2.姓名+出生日期
+  2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 
    參數說明:
    LogType VARCHAR(15),--AGENT/CUST/CREATE_ACCOUNT/AGENT_SUMMARY,  AGENT:後面的Param只需要傳AgentCodeIn, CUST:後面的參數不用傳AgentCodeIn,CREATE_ACCOUNT:開戶, AGENT_SUMMARY:查數易只傳AgentCodeIn，要check所有相關客人
@@ -48,7 +49,7 @@ BEGIN
 		IsMatchIDNo VARCHAR(1),
 		IsMatchBirthDate VARCHAR(1),
 		BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), Nationality VARCHAR(3), 
-		BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), BlackListCompNo INT, BlackListCompName NVARCHAR(30)
+		BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), BlackListCompNo INT, BlackListCompName NVARCHAR(30)
 		,PhotoData VARBINARY(MAX),PhotoUUID VARCHAR(30),ProhibitEndDate DATE,CheckName NVARCHAR(30),
 		Remark NVARCHAR(200)
 	);
@@ -60,7 +61,7 @@ BEGIN
     INTO    #sDataSet_InputCheckLst
     FROM    
 		OPENJSON(@pJson)		
-	WITH (LogType VARCHAR(15),AgentCodeIn VARCHAR(14),CustFromDB VARCHAR(15),CustomerRID BIGINT,CustName NVARCHAR(30),CustIDNo VARCHAR(30),CustBirthDate DATE);   
+	WITH (LogType VARCHAR(15),AgentCodeIn VARCHAR(14),CustFromDB VARCHAR(15),CustomerRID BIGINT,CustName NVARCHAR(30),CustIDNo VARCHAR(100),CustBirthDate DATE);   
 
 	CREATE TABLE #sRtnTable (
 		CompNo INT,
@@ -74,14 +75,14 @@ BEGIN
 		IsMatchIDNo VARCHAR(1),
 		IsMatchBirthDate VARCHAR(1),
 		BlackListName NVARCHAR(50), BlackListTransliterate NVARCHAR(50), Nationality VARCHAR(3), 
-		BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(30), BlackListType VARCHAR(10), BlackListCompNo INT, BlackListCompName NVARCHAR(30)
+		BirthDate DATE, IDTypeName NVARCHAR(30), IDNo VARCHAR(100), BlackListType VARCHAR(10), BlackListCompNo INT, BlackListCompName NVARCHAR(30)
 		,PhotoData VARBINARY(MAX),PhotoUUID VARCHAR(30),ProhibitEndDate DATE,CheckName NVARCHAR(30),Remark NVARCHAR(200)
 	);
 
 	DECLARE @sName  NVARCHAR(30),--AGENT/CUST  Name
 			@sBirthDate  DATE,-- BirthDate
 			@sIDType VARCHAR(10),
-			@sIDNo VARCHAR(30),
+			@sIDNo VARCHAR(100),
 			@sLogType VARCHAR(15),
 			@sAgentCodeIn VARCHAR(14),
 			@sCustomerRID BIGINT,
@@ -91,7 +92,7 @@ BEGIN
 
 	CREATE TABLE #sIDNoList(
 	  IDType VARCHAR(10),
-	  IDNo VARCHAR(30) --IDNo List
+	  IDNo VARCHAR(100) --IDNo List
 	);
 
 	SELECT @sInputCount = COUNT(*) FROM #sDataSet_InputCheckLst
@@ -292,4 +293,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sDataSet_InputCheckLst') IS NOT NULL
         DROP TABLE #sDataSet_InputCheckLst;
 END
+
+GO
 

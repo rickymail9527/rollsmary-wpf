@@ -17,6 +17,13 @@ CREATE PROCEDURE [spq].[GetRptChipTranSum]
 		exec [spq].[GetRptChipTranSum] 10, '1000000001', '', '12/12/2013', 'M', '', '', 'N', 'N', 'N', 0, 'macau', 'mac01', 'N', 'N'
 		exec [spq].[GetRptChipTranSum] 10, '1000000001', '', '2014-01-13', 'F', '', '', 'N', 'Y', 'N', 0, 'macau', 'mac01', 'N', 'N'
 		exec [spq].[GetRptChipTranSum] 0, '', '1000010180', '09/01/2014', 'B', '', '', 'N', 'N', 'N', 0, 'macau', 'mac01', 'N', 'N'
+
+		2020-05-13 10:00 OP#38394,HIDE前外團櫃數報表記錄
+		2020-05-13 10:06 OP#38288 [Cage] 存碼報表增加篩選選項
+		2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
+		2020-05-20 16:58 OP#38288 Fix 搜尋類型選擇凍結存款單（@pIBType='H'）時增加篩選選項，營運卡也過濾問題
+		2020-06-01_15:35:23 OP#38394, OP#38832 原本INNER JOIN mSettlePeriod改爲LEFT JOIN因爲有一些Period不齊全,會拿不出來.
+		2020-06-01_15:35:23 OP#38394  HIDE前外團櫃數報表記錄 所有出總數的, 用回原來LOGIC(如果是細數的... SHOW TRANSACTION 的 才HIDDEN 掉)
 	*/
 	@pCompNo				AS INT,
 	@pCageCodeIn			AS VARCHAR(14),
@@ -32,7 +39,9 @@ CREATE PROCEDURE [spq].[GetRptChipTranSum]
 	@pLoacation				AS VARCHAR(50)='macau',
 	@pLoacationGrp			AS VARCHAR(15)='mac01',
 	@pIsShowComp_F			AS CHAR(1) = 'Y', -- Special for 凍M存卡報表 顯示場館+流水帳 / 不顯示場館及流水帳
-	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N'
+	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N',
+	@pShowPJHold		AS VARCHAR(1) = 'N',   --'Y'/'N'   'Y' = 只顯示司警凍結
+	@pShowStoreHoldM	AS VARCHAR(1) = 'N'    --'Y'/'N'   'Y' = 只顯示卡錢更M
 )
 AS
 BEGIN
@@ -98,6 +107,7 @@ BEGIN
 		END
     END
 
+
 	--;WITH cteAllCapitalTran AS (
 	--	SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
 	--	wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
@@ -150,6 +160,7 @@ BEGIN
 				CAST(0  AS DECIMAL)  AS wRate, GETDATE() AS wSaveDate, CAST (0 AS SMALLINT) AS wDayIssueInterest, '' AS wRemark, '' AS wRefNo, '' AS wIOURefNo,
 				wCurrCode
 			FROM cteAllChipTran ct
+			INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 			WHERE (@pCompNo = 0 OR ct.wCompNo = @pCompNo)
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
@@ -182,7 +193,7 @@ BEGIN
 		BEGIN
 
 			WITH cteAllChipTran AS (
-				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
+				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode  
 				  FROM dbo.eChipTran AS ect WITH (nolock)
 				  UNION ALL
 				  SELECT RowID, wCompNo, wCageCodeIn, wCurDateTime, wType, wAgentCodeIn, wTranType, wCashChip, wNNChip, wCurrCode 
@@ -193,6 +204,7 @@ BEGIN
 						isnull(ct.wCashChip + ct.wNNChip, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate,getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
 						'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
 				FROM cteAllChipTran ct
+				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 					AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 					AND	ct.wCurDateTime <= @pTDate
@@ -267,6 +279,7 @@ BEGIN
 						isnull(ct.wCashChip + ct.wNNChip, 0))/@sAmtUnit as wTranAmt,CAST(0  as Decimal)  as wRate,getdate() as wSaveDate,cast (0 as smallint) as wDayIssueInterest,
 						'' as wRemark,'' as wRefNo, '' as wIOURefNo ,wCurrCode
 				FROM cteAllChipTran ct
+				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 				WHERE (@pCompNo = 0 or ct.wCompNo = @pCompNo)
 					AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 					AND	ct.wCurDateTime <= @pTDate
@@ -376,6 +389,7 @@ BEGIN
 	     ), ChipSettle AS (
 			SELECT ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wRefNo, '' AS wIOURefNo, ISNULL(SUM(ct.wAmount),0) AS wSettleTranAmt,wCurrCode
 			FROM cteAllCapitalTran ct
+			INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 			WHERE (@pCompNo = 0 OR ct.wCompNo = @pCompNo)				
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
@@ -450,6 +464,7 @@ BEGIN
 			ChipSumCS AS (
 				SELECT ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo, ct.wCurrCode, CONVERT(varchar(10),MIN(ct.wCurDateTime),120)  AS wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM cteAllCapitalTran ct
+				INNER JOIN mAgent ag ON ct.wAgentCodeIn = ag.wAgentCodeIn
 				WHERE 
 					ct.wCurDateTime <= @pTDate
 					AND	ct.wType = 'F'
@@ -477,7 +492,7 @@ BEGIN
 					LEFT JOIN mAgent a ON cs.wAgentCodeIn = a.wAgentCodeIn
 					INNER JOIN mCompany c ON c.wCompNo = cs.wCompNo
 					INNER JOIN dbo.mCage mc ON cs.wCageCodeIn = mc.wCageCodeIn
-					INNER JOIN cteAllIOUTran AS EIOU ON EIOU.wRefNo=cs.wIOURefNo AND wTranType IN ('SO', 'IO', 'CIO')
+					INNER JOIN cteAllIOUTran AS EIOU ON EIOU.wRefNo=cs.wIOURefNo AND wTranType IN ('SO', 'IO', 'CIO', 'PO')
 					LEFT JOIN mAgent AS ma  ON EIOU.wAgentCodeIn=ma.wAgentCodeIn
 				WHERE
 					(@pAgentCodeIn ='' OR cs.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sAgentCodeIn))
@@ -585,7 +600,7 @@ BEGIN
 					cs.wCurDateTime			--20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
 				FROM ChipSum cs
 					LEFT JOIN dbo.mAgent a ON cs.wAgentCodeIn = a.wAgentCodeIn
-					INNER JOIN cteAllIOUTran AS EIOU ON EIOU.wRefNo=cs.wIOURefNo AND wTranType IN ('SO', 'IO', 'CIO')
+					INNER JOIN cteAllIOUTran AS EIOU ON EIOU.wRefNo=cs.wIOURefNo AND wTranType IN ('SO', 'IO', 'CIO', 'PO')
 					INNER JOIN dbo.mCompany c ON c.wCompNo = EIOU.wCompNo
 					INNER JOIN dbo.mCage mc ON mc.wCageCodeIn = EIOU.wCageCodeIn
 					LEFT JOIN dbo.mAgent AS ma  ON EIOU.wAgentCodeIn=ma.wAgentCodeIn
@@ -887,11 +902,11 @@ BEGIN
 		----- 營運卡卡 O,
 			with cteAllCapitalTran AS (
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wMIType
 			     FROM dbo.eCapitalTran AS ect WITH (nolock)
 			     UNION ALL
 			     SELECT RowID, wCurDateTime, wType, wCompNo, wCageCodeIn, wAgentCodeIn, wRefNo, wTranType, wDayIssueInterest, wCurrCode,
-			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType
+			     wAmount, wRate, wIOURefNo, wRemark, wDate, wIOUType, wMIType
 			     FROM arch.vwCapitalTran AS vct WITH (nolock)
 			), ChipSum as (
 			select ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn,
@@ -903,6 +918,14 @@ BEGIN
 				AND (@pCageCodeIn = '' OR ct.wCageCodeIn = @pCageCodeIn)
 				AND	ct.wCurDateTime <= @pTDate
 				AND	ct.wType = @pIBType
+			    AND (
+						@pIBType <> 'H' OR     --2020-05-20 16:58 OP#38288 Fix 搜尋類型選擇凍結存款單（@pIBType='H'）時增加篩選選項，營運卡也過濾問題
+						(@pShowPJHold = 'Y' AND ct.wMIType = 'PJ_HOLD' )
+						OR
+						(@pShowStoreHoldM = 'Y' AND ct.wMIType = 'STORE_HOLD')
+						OR
+						( @pShowPJHold = 'N' AND @pShowStoreHoldM = 'N' )
+					)
 			GROUP BY ct.wCompNo, ct.wCageCodeIn, ct.wAgentCodeIn, ct.wIOUType, ct.wIOURefNo,wCurrCode
 			)
 			SELECT cs.wCompNo, cs.wCageCodeIn, cs.wAgentCodeIn, @pIBType as wType, cs.wTranAmt,
@@ -1028,6 +1051,9 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sAllChipTran') IS NOT NULL
 		DROP TABLE #sAllChipTran;
+
+	IF OBJECT_ID('tempdb..#sCompanyLineGrp') IS NOT NULL
+	    DROP TABLE #sCompanyLineGrp;
 END
 
 

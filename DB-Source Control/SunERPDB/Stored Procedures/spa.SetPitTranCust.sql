@@ -33,6 +33,7 @@ BEGIN
 		CustRemark			NVARCHAR(500),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
+		IsCust				CHAR(1),
 		RecordState			VARCHAR(1)
     );
 
@@ -51,6 +52,7 @@ BEGIN
 		CustRemark,
 	    UpdBy,
 	    UpdDT,
+		IsCust,
 	    RecordState
 	)
 	SELECT
@@ -63,11 +65,12 @@ BEGIN
 		CustRemark		= T.tmp.value('@CustRemark',	'NVARCHAR(500)'), 
 		UpdBy			= T.tmp.value('@UpdBy',			'BIGINT'), 
 		UpdDT			= T.tmp.value('@UpdDT',			'DATETIME2(7)'),
+		IsCust			= T.tmp.value('@IsCust',		'CHAR(1)'), 
 		RecordState		= T.tmp.value('@RecordState',	'VARCHAR(1)')
     FROM @pXML.nodes('/DataSet/Record') T (tmp)
 	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL
     
-	
+
 	BEGIN TRY
 	    -- Try to make the transaction scope as small as possible to reduce locking
 
@@ -92,6 +95,7 @@ BEGIN
 					    CustName,
 						NickName,
 						CustRemark,
+						IsCust,
 					    UpdBy,
 					    UpdDT
 					)
@@ -103,6 +107,7 @@ BEGIN
                         CustName,
 						NickName,
 						CustRemark,
+						IsCust,
                         UpdBy,
                         @sUpdDt
 					FROM
@@ -123,6 +128,7 @@ BEGIN
 						CustName = tmp.CustName,
 						NickName = tmp.NickName,
 						CustRemark	= tmp.CustRemark,
+						IsCust = tmp.IsCust,
 						UpdBy = tmp.UpdBy, 
 						UpdDt = @sUpdDt
 					FROM dbo.PitTranCust ptc

@@ -30,9 +30,9 @@ CREATE TABLE [dbo].[eBookingFerry]
 [wTravelAgencyRid] [bigint] NOT NULL CONSTRAINT [DF__eBookingF__wTrav__70603799] DEFAULT ((0)),
 [wURLType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBookingF__wURLT__01EAB64E] DEFAULT (''),
 [wURLAddress] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__eBookingF__wURLA__02DEDA87] DEFAULT ('')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingFerry] ADD CONSTRAINT [PK_eBookingFerry] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingFerry] ADD CONSTRAINT [PK_eBookingFerry] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PI_eBookingFerry_01] ON [dbo].[eBookingFerry] ([wBookingRid], [wDepartDt]) INCLUDE ([RowID], [wBookingStatus], [wClassCd], [wCost], [wCrtBy], [wCrtDt], [wCurrCode], [wExpAmt], [wOrderNo], [wPaymentMethod], [wQuantity], [wReceiptNo], [wRemark], [wRouteRid], [wSeqNo], [wStatus], [wTicketId], [wTicketType], [wTotalAmt], [wTravelAgencyRid], [wUnitAmt], [wUnqualifiedRid], [wUpdBy], [wUpdDt], [wUseBlackCard], [wWaived]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [PI_eBookingFerry_01] ON [dbo].[eBookingFerry] ([wBookingRid], [wDepartDt]) INCLUDE ([RowID], [wBookingStatus], [wClassCd], [wCost], [wCrtBy], [wCrtDt], [wCurrCode], [wExpAmt], [wOrderNo], [wPaymentMethod], [wQuantity], [wReceiptNo], [wRemark], [wRouteRid], [wSeqNo], [wStatus], [wTicketId], [wTicketType], [wTotalAmt], [wTravelAgencyRid], [wUnitAmt], [wUnqualifiedRid], [wUpdBy], [wUpdDt], [wUseBlackCard], [wWaived])
 GO
