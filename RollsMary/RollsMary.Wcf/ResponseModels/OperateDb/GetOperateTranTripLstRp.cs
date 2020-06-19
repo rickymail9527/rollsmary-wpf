@@ -4,10 +4,10 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Wcf.ResponseModels.OperateDb {
     [DataContract]
-    public class GetOperateTranTirpLstRp : BaseListRp {
+    public class GetOperateTranTripLstRp : BaseListRp {
 
         [DataMember]
-        public List<GetOperateTranTirpLstResult> wLst { get; set; }
+        public List<GetOperateTranTripLstResult> wLst { get; set; }
 
     }
 }

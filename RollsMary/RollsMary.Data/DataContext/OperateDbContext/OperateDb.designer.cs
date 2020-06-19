@@ -759,14 +759,6 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			return ((ISingleResult<OPDB_GetOPTranDtlSection_ByRefNoResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOperateTranTirpLst")]
-		public ISingleResult<GetOperateTranTirpLstResult> GetOperateTranTirpLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pOperateRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCustCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pOperateRefNo, pCustomerRID, pCustCurrCode, pErrMsg);
-			pErrMsg = ((string)(result.GetParameterValue(4)));
-			return ((ISingleResult<GetOperateTranTirpLstResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.eOperateTranInsertUpdate")]
 		public ISingleResult<eOperateTranInsertUpdateResult> eOperateTranInsertUpdate(
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(255)")] string pSessionInfo, 
@@ -794,6 +786,14 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			pTranDtRid = ((System.Nullable<long>)(result.GetParameterValue(16)));
 			pMsg = ((string)(result.GetParameterValue(17)));
 			return ((ISingleResult<eOperateTranInsertUpdateResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOperateTranTripLst")]
+		public ISingleResult<GetOperateTranTripLstResult> GetOperateTranTripLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pOperateRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCustCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pOperateRefNo, pCustomerRID, pCustCurrCode, pErrMsg);
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<GetOperateTranTripLstResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -21605,7 +21605,33 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 		}
 	}
 	
-	public partial class GetOperateTranTirpLstResult
+	public partial class eOperateTranInsertUpdateResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public eOperateTranInsertUpdateResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetOperateTranTripLstResult
 	{
 		
 		private System.Nullable<long> _RowID;
@@ -21628,7 +21654,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 		
 		private System.Nullable<System.DateTime> _wUpdDt;
 		
-		public GetOperateTranTirpLstResult()
+		public GetOperateTranTripLstResult()
 		{
 		}
 		
@@ -21788,32 +21814,6 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
-				}
-			}
-		}
-	}
-	
-	public partial class eOperateTranInsertUpdateResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public eOperateTranInsertUpdateResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
 				}
 			}
 		}

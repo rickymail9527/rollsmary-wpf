@@ -4323,13 +4323,13 @@ namespace RollsMary.Data.Infos.OperateDb {
             }
         }
 
-        public List<GetOperateTranTirpLstResult> GetOperateTranTirpLst(GetOperateTranTirpLstRt pRt, ref string pMsg) {
-            List<GetOperateTranTirpLstResult> _rtn = null;
+        public List<GetOperateTranTripLstResult> GetOperateTranTripLst(GetOperateTranTripLstRt pRt, ref string pMsg) {
+            List<GetOperateTranTripLstResult> _rtn = null;
             int? pErrCode = 0;
             try {
                 using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetOperateTranTirpLst(pRt.pRefNo, pRt.pOperateRefNo, pRt.pCustomerRID, pRt.pCustCurrCode, ref pMsg).ToList();
+                    _rtn = _dc.GetOperateTranTripLst(pRt.pRefNo, pRt.pOperateRefNo, pRt.pCustomerRID, pRt.pCustCurrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

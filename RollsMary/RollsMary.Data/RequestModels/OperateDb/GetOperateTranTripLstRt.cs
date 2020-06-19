@@ -2,7 +2,7 @@
 
 namespace RollsMary.Data.RequestModels.OperateDb {
     [DataContract]
-    public class GetOperateTranTirpLstRt : BaseListRt {
+    public class GetOperateTranTripLstRt : BaseListRt {
 
         [DataMember]
         public string pRefNo { get; set; }

@@ -1043,14 +1043,14 @@ namespace RollsMary.Operate.ViewModel {
             set { Set(() => OperateTranSettleDtlByOperateTranRIDLst, ref _OperateTranSettleDtlByOperateTranRIDLst, value); }
         }
 
-        private ObservableCollection<GetOperateTranTirpLstResult> _OperateTranTirpLst_Org;
-        public ObservableCollection<GetOperateTranTirpLstResult> OperateTranTirpLst_Org {
+        private ObservableCollection<GetOperateTranTripLstResult> _OperateTranTirpLst_Org;
+        public ObservableCollection<GetOperateTranTripLstResult> OperateTranTirpLst_Org {
             get { return _OperateTranTirpLst_Org; }
             set { Set(() => OperateTranTirpLst_Org, ref _OperateTranTirpLst_Org, value); }
         }
 
-        private ObservableCollection<GetOperateTranTirpLstResult> _OperateTranTirpLst;
-        public ObservableCollection<GetOperateTranTirpLstResult> OperateTranTirpLst {
+        private ObservableCollection<GetOperateTranTripLstResult> _OperateTranTirpLst;
+        public ObservableCollection<GetOperateTranTripLstResult> OperateTranTirpLst {
             get { return _OperateTranTirpLst; }
             set { Set(() => OperateTranTirpLst, ref _OperateTranTirpLst, value); }
         }
@@ -1958,15 +1958,15 @@ namespace RollsMary.Operate.ViewModel {
         }
 
         private async void LoadOperateTranTirp(string pRefNo, string pOperateRefNo, long? pCustomerRID, string pCustCurrCode) {
-            var rt = new GetOperateTranTirpLstRt() { pRefNo = pRefNo, pOperateRefNo = pOperateRefNo, pCustomerRID = pCustomerRID, pCustCurrCode = pCustCurrCode };
+            var rt = new GetOperateTranTripLstRt() { pRefNo = pRefNo, pOperateRefNo = pOperateRefNo, pCustomerRID = pCustomerRID, pCustCurrCode = pCustCurrCode };
             var rp = await __repositoryDb.GetOperateTranTirpLst(rt);
             if (rp.msg != "OK") {
                 ShowMessage(DialogType.Error, rp.msg);
                 return;
             } else {
-                OperateTranTirpLst = new ObservableCollection<GetOperateTranTirpLstResult>(rp.wLst);
+                OperateTranTirpLst = new ObservableCollection<GetOperateTranTripLstResult>(rp.wLst);
                 if (string.IsNullOrWhiteSpace(pOperateRefNo)) {
-                    OperateTranTirpLst_Org = new ObservableCollection<GetOperateTranTirpLstResult>(rp.wLst); ;
+                    OperateTranTirpLst_Org = new ObservableCollection<GetOperateTranTripLstResult>(rp.wLst); ;
                 } else {
                     BindingRefNo = InputBindRefNo.ToUpper();
                     InputBindRefNo = "";

@@ -403,8 +403,8 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetOperateTranTirpLst")]
-        GetOperateTranTirpLstRp GetOperateTranTirpLst(GetOperateTranTirpLstRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOperateTranTripLst")]
+        GetOperateTranTripLstRp GetOperateTranTripLst(GetOperateTranTripLstRt pRt);
 
     }
 }

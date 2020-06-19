@@ -1125,11 +1125,11 @@ namespace RollsMary.Operate.Service {
             return _rtn;
         }
 
-        public async Task<GetOperateTranTirpLstRp> GetOperateTranTirpLst(GetOperateTranTirpLstRt pRt) {
-            GetOperateTranTirpLstRp _rp = new GetOperateTranTirpLstRp();
+        public async Task<GetOperateTranTripLstRp> GetOperateTranTirpLst(GetOperateTranTripLstRt pRt) {
+            GetOperateTranTripLstRp _rp = new GetOperateTranTripLstRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rp = await _client.GetOperateTranTirpLstAsync(pRt);
+                    _rp = await _client.GetOperateTranTripLstAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

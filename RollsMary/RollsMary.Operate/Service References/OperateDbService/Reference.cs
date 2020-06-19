@@ -58,7 +58,7 @@ namespace RollsMary.Operate.OperateDbService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Operate.OperateDbService.GetCustomerMappingByCustRIDRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Operate.OperateDbService.GetCustomerMappingLstRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Operate.OperateDbService.GetOperateTableHisListRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Operate.OperateDbService.GetOperateTranTirpLstRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Operate.OperateDbService.GetOperateTranTripLstRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Operate.OperateDbService.GetEnquiryTranLogRt))]
     public partial class BaseListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -2886,9 +2886,9 @@ namespace RollsMary.Operate.OperateDbService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetOperateTranTirpLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.OperateDb")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetOperateTranTripLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.OperateDb")]
     [System.SerializableAttribute()]
-    public partial class GetOperateTranTirpLstRt : RollsMary.Operate.OperateDbService.BaseListRt {
+    public partial class GetOperateTranTripLstRt : RollsMary.Operate.OperateDbService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pCustCurrCodeField;
@@ -27114,15 +27114,15 @@ namespace RollsMary.Operate.OperateDbService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetOperateTranTirpLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.OperateDb")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetOperateTranTripLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.OperateDb")]
     [System.SerializableAttribute()]
-    public partial class GetOperateTranTirpLstRp : RollsMary.Base.BaseService.BaseListRp {
+    public partial class GetOperateTranTripLstRp : RollsMary.Base.BaseService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Operate.OperateDbService.GetOperateTranTirpLstResult[] wLstField;
+        private RollsMary.Operate.OperateDbService.GetOperateTranTripLstResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Operate.OperateDbService.GetOperateTranTirpLstResult[] wLst {
+        public RollsMary.Operate.OperateDbService.GetOperateTranTripLstResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -27134,10 +27134,10 @@ namespace RollsMary.Operate.OperateDbService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetOperateTranTirpLstResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.OperateDbConte" +
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetOperateTranTripLstResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.OperateDbConte" +
         "xt")]
     [System.SerializableAttribute()]
-    public partial class GetOperateTranTirpLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetOperateTranTripLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -28537,11 +28537,11 @@ namespace RollsMary.Operate.OperateDbService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/SetOperateTableHis", ReplyAction="http://tempuri.org/IOperateDbService/SetOperateTableHisResponse")]
         System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.OnlyMsgRp> SetOperateTableHisAsync(RollsMary.Operate.OperateDbService.SetOperateTableHisRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/GetOperateTranTirpLst", ReplyAction="http://tempuri.org/IOperateDbService/GetOperateTranTirpLstResponse")]
-        RollsMary.Operate.OperateDbService.GetOperateTranTirpLstRp GetOperateTranTirpLst(RollsMary.Operate.OperateDbService.GetOperateTranTirpLstRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/GetOperateTranTripLst", ReplyAction="http://tempuri.org/IOperateDbService/GetOperateTranTripLstResponse")]
+        RollsMary.Operate.OperateDbService.GetOperateTranTripLstRp GetOperateTranTripLst(RollsMary.Operate.OperateDbService.GetOperateTranTripLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/GetOperateTranTirpLst", ReplyAction="http://tempuri.org/IOperateDbService/GetOperateTranTirpLstResponse")]
-        System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetOperateTranTirpLstRp> GetOperateTranTirpLstAsync(RollsMary.Operate.OperateDbService.GetOperateTranTirpLstRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/GetOperateTranTripLst", ReplyAction="http://tempuri.org/IOperateDbService/GetOperateTranTripLstResponse")]
+        System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetOperateTranTripLstRp> GetOperateTranTripLstAsync(RollsMary.Operate.OperateDbService.GetOperateTranTripLstRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -29203,12 +29203,12 @@ namespace RollsMary.Operate.OperateDbService {
             return base.Channel.SetOperateTableHisAsync(pRt);
         }
         
-        public RollsMary.Operate.OperateDbService.GetOperateTranTirpLstRp GetOperateTranTirpLst(RollsMary.Operate.OperateDbService.GetOperateTranTirpLstRt pRt) {
-            return base.Channel.GetOperateTranTirpLst(pRt);
+        public RollsMary.Operate.OperateDbService.GetOperateTranTripLstRp GetOperateTranTripLst(RollsMary.Operate.OperateDbService.GetOperateTranTripLstRt pRt) {
+            return base.Channel.GetOperateTranTripLst(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetOperateTranTirpLstRp> GetOperateTranTirpLstAsync(RollsMary.Operate.OperateDbService.GetOperateTranTirpLstRt pRt) {
-            return base.Channel.GetOperateTranTirpLstAsync(pRt);
+        public System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetOperateTranTripLstRp> GetOperateTranTripLstAsync(RollsMary.Operate.OperateDbService.GetOperateTranTripLstRt pRt) {
+            return base.Channel.GetOperateTranTripLstAsync(pRt);
         }
     }
 }

@@ -111,6 +111,6 @@ namespace RollsMary.Operate.Service {
 
         Task<GetCustomerMappingLstRp> GetCustomerMappingLst(GetCustomerMappingLstRt pRt);
         Task<OnlyMsgRp> SetCustomerMapping(SetCustomerMappingRt pRt);
-        Task<GetOperateTranTirpLstRp> GetOperateTranTirpLst(GetOperateTranTirpLstRt pRt);
+        Task<GetOperateTranTripLstRp> GetOperateTranTirpLst(GetOperateTranTripLstRt pRt);
     }
 }
