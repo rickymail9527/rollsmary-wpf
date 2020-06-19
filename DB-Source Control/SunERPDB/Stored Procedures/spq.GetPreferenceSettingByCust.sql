@@ -59,7 +59,7 @@ BEGIN
 		FROM cteCombineName ccn
 
 			   
-	IF @pPrefereneceSettingRID!=0 BEGIN
+	IF @pPrefereneceSettingRID!=0 OR @pSysPage<>'' BEGIN
 
 		
 		;WITH ctPreferenceSceneSettingTree AS
@@ -72,7 +72,7 @@ BEGIN
 												CASE WHEN ISNULL(psd.RowID,0)!=0 OR ISNULL(pse.SysPage,'')=@pSysPage  THEN 'Y' ELSE  'N' END AS IsExist ,
 												CASE WHEN ISNULL(psd.RowID,0)!=0 OR ISNULL(pse.SysPage,'')=@pSysPage  THEN  psd.IsReadOnly ELSE  'N' END AS IsReadOnly 
 										FROM dbo.PreferenceSetting ps
-										LEFT JOIN dbo.PreferenceSceneDtl psd ON psd.PreferenceSettingRID=ps.RowID AND psd.RecStatus='A'  AND @pSysPage<>'' AND ISNULL(@pPrefereneceSettingRID,0)<>0
+										LEFT JOIN dbo.PreferenceSceneDtl psd ON psd.PreferenceSettingRID=ps.RowID AND psd.RecStatus='A'  AND @pSysPage<>'' --AND ISNULL(@pPrefereneceSettingRID,0)<>0
 										LEFT JOIN dbo.PreferenceScene pse ON pse.RowID=psd.PreferenceSceneRID AND pse.RecStatus='A' AND (ISNULL(pse.DeptCode,'')=@pDeptCode AND ISNULL(pse.SysPage,'')=@pSysPage)
 									WHERE  ps.RecStatus='A'  AND
 												(pse.RowID IS NOT NULL OR  ISNULL(pse.SysPage,'')=@pSysPage) 							
@@ -135,7 +135,7 @@ BEGIN
 											   cte.IsExist ,
 											   cte.IsReadOnly
 										FROM cteDistinctPreferenceSceneSettingTree cte
-										WHERE CTE.PreferenceSettingRID =@pPrefereneceSettingRID
+										WHERE CTE.PreferenceSettingRID =@pPrefereneceSettingRID OR ISNULL(@pPrefereneceSettingRID,0)=0
 										UNION ALL 
 										SELECT 
 											   a.RowID AS PreferenceSettingRID,
@@ -289,11 +289,11 @@ BEGIN
 		   INNER JOIN ctenPreferenceIsOptioTree cteTree ON cteTree.PreferenceSettingRID = cte.PreferenceSettingRID
 		   LEFT JOIN cteGroupByIsMust ctegbim ON cte.ParentSettingRID=ctegbim.ParentSettingRID
 		    WHERE CTE.PreferenceType='CUSTOM'
-		   ORDER BY cte.PreferenceLevel ,cte.PreferenceSettingRID ASC	 
+		   ORDER BY ISNULL(ctegbim.IsMust,'N') DESC, cte.PreferenceLevel ,cte.PreferenceSettingRID ASC	 
 
-		END
+	END
 		
-	 IF @pPrefereneceSettingRID=0 BEGIN
+	 IF @pPrefereneceSettingRID=0 AND @pSysPage='' BEGIN
 								
 	 ;WITH ctPreferenceSettingTree AS
 	(
@@ -447,7 +447,7 @@ BEGIN
 		   INNER JOIN ctenPreferenceIsOptioTree cteTree ON cteTree.PreferenceSettingRID = cte.PreferenceSettingRID
 		   LEFT JOIN cteGroupByIsMust ctegbim ON cte.ParentSettingRID=ctegbim.ParentSettingRID
 		   WHERE CTE.PreferenceType='CUSTOM'
-		   ORDER BY cte.PreferenceLevel ,cte.PreferenceSettingRID ASC
+		   ORDER BY ISNULL(ctegbim.IsMust,'N') DESC, cte.PreferenceLevel ,cte.PreferenceSettingRID ASC
 
 		END
         
