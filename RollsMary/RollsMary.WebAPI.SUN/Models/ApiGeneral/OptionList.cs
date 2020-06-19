@@ -29,6 +29,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiGeneral {
         NSLN_REC_TYPE,
         NSLN_REC_STATUS,
         COMPANY,
+        AGENT_APPLICATION_SUB_REC_TYPE,
         ACCOUNT_APP_MAIN_TYPE,
         ACCOUNT_APP_SUB_TYPE,
         CREDIT_APP_LONG_MAIN_TYPE,
