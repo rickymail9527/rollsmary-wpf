@@ -14,7 +14,7 @@ namespace RollsMary.Data.RequestModels.Marker {
         public string pCreditType { get; set; }
 
         [DataMember]
-        public List<CreditApplicationStatus> pRecStatusKeys { get; set; }
+        public List<AgentApplicationStatus> pRecStatusKeys { get; set; }
 
         [DataMember]
         public bool pIsCompleted { get; set; }

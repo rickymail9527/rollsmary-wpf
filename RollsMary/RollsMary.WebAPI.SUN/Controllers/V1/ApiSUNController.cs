@@ -4421,7 +4421,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 //checking parameters
                 if (_rt != null) {
-                    if (String.IsNullOrEmpty(_rt.ApproveStatusKeys) || !Enum.IsDefined(typeof(CreditApplicationStatus), _rt.ApproveStatusKeys)) {
+                    if (String.IsNullOrEmpty(_rt.ApproveStatusKeys) || !Enum.IsDefined(typeof(AgentApplicationStatus), _rt.ApproveStatusKeys)) {
                         _isValid = false;
                         _rtn.wSuccess = false;
                         _rtn.wMessage = "Status not find";

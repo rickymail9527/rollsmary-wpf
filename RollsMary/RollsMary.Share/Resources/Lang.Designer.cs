@@ -1177,6 +1177,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示其他聯絡人電話.
+        /// </summary>
+        public static string action_SHOWCONTACTTEL_type {
+            get {
+                return ResourceManager.GetString("action_SHOWCONTACTTEL_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示國家碼.
         /// </summary>
         public static string action_SHOWCOUNTRYCODE_type {

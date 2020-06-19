@@ -33986,7 +33986,7 @@
   <data name="msgEditAgentTypeErr7" xml:space="preserve">
     <value>延伸日期限制, 不能延期</value>
   </data>
-
+    <value>顯示其他聯絡人電話</value>
   <data name="txtQRCode_Apps" xml:space="preserve">
     <value>戶口即時服務</value>
   </data>
@@ -34100,6 +34100,9 @@
   </data>
   <data name="wUpLineAgentBossInfo" xml:space="preserve">
     <value>上線幕後老闆資料</value>
+  </data>
+  <data name="action_SHOWCONTACTTEL_type" xml:space="preserve">
+    <value>顯示其他聯絡人電話</value>
   </data>
   <data name="typeSUNERP_CREDITASSETSMANAGEMENT_CORE" xml:space="preserve">
     <value>集團資產項目管理</value>
