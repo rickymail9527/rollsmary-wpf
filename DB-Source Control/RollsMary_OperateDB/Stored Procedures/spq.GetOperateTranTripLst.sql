@@ -7,8 +7,8 @@ CREATE PROCEDURE [spq].[GetOperateTranTripLst](
 	版面:運營管理記錄-搜索關聯營運單號
 	OP#38809, 營運記錄 - 加入關聯單號
 
-	exec [spq].[GetOperateTranTirpLst] 'YTA100350','YTA100349',null, null,''
-	exec [spq].[GetOperateTranTirpLst] 'YTA100350','',null, null,''
+	exec [spq].[GetOperateTranTripLst] 'YTA100350','YTA100349',null, null,''
+	exec [spq].[GetOperateTranTripLst] 'YTA100350','',null, null,''
 	*/
 	
 	@pRefNo VARCHAR(20),         --營運單號，關聯時如果傳單號會忽略@pCustomerRID & @pCustCurrCode， 無單號需要傳@pCustomerRID & @pCustCurrCode；查詢時只需要傳@pRefNo
@@ -59,24 +59,37 @@ BEGIN
 			RETURN;
 		END
 
-		IF NOT EXISTS(SELECT 1 FROM [dbo].[eOperateTran] WHERE wRefNo = @pOperateRefNo) BEGIN
+		;WITH cteCurOperateTran AS (
+			SELECT ot.wRefNo,(CASE WHEN otds.wSectionNo <> otd.wLastSectionNo THEN '2' ELSE otd.wStatusPlace END) AS wStatusPlace,
+				   (CASE WHEN otds.wSectionNo <> otd.wLastSectionNo THEN (CASE WHEN otd.wStatusOperate = '11' THEN '11' ELSE '10' END) ELSE otd.wStatusOperate END) AS wStatusOperate,
+					ot.wCustomerRID,otd.wCustCurrCode,ot.wUpdDt
+			FROM [dbo].[eOperateTran] ot 
+			INNER JOIN [dbo].[eOperateTranDtl] otd ON ot.RowID = otd.wOperateTranRID
+			LEFT JOIN dbo.eOperateTranDtlSection otds ON otds.wOperateTranDtlRID = otd.RowID
+			WHERE ot.wRefNo = @pOperateRefNo
+		)
+		SELECT ot.wRefNo,ot.wStatusOperate,ot.wStatusPlace,ot.wCustomerRID, ot.wCustCurrCode, ot.wUpdDt 
+		INTO #sCurOperateTran
+		FROM cteCurOperateTran ot
+
+		IF NOT EXISTS(SELECT 1 FROM #sCurOperateTran WHERE wRefNo = @pOperateRefNo) BEGIN
 			SET @pErrMsg = N'關聯單號不存在';
 			RETURN;
 		END
 
-		IF NOT EXISTS(SELECT ot.RowID FROM [dbo].[eOperateTran] ot 
-					  INNER JOIN [dbo].[eOperateTranDtl] otd ON ot.RowID = otd.wOperateTranRID
-					  WHERE ot.wCustomerRID = @sCustomerRID AND otd.wCustCurrCode = @sCustCurrCode AND ot.wRefNo = @pOperateRefNo
+		IF NOT EXISTS(SELECT 1 FROM #sCurOperateTran ot 
+					  WHERE ot.wCustomerRID = @sCustomerRID AND ot.wCustCurrCode = @sCustCurrCode
 		) BEGIN
 			SET @pErrMsg = N'不能關聯，該單客人或貨幣不同';
 			RETURN;
 		END
 
-		IF NOT EXISTS(SELECT ot.RowID FROM [dbo].[eOperateTran] ot 
-					  INNER JOIN [dbo].[eOperateTranDtl] otd ON ot.RowID = otd.wOperateTranRID
-					  WHERE ot.wCustomerRID = @sCustomerRID AND otd.wCustCurrCode = @sCustCurrCode AND ot.wRefNo = @pOperateRefNo
-					   AND (otd.wStatusOperate IN ('3','5','6','7','8') 
-							 OR (otd.wStatusOperate IN ('10','11') AND ot.wUpdDt >= DATEADD(DAY,-5,@sCurDateTime)))
+		--在場 或  已離場/已結算的YTA單不超過5天才能關聯(同一個客人貨幣)
+		IF NOT EXISTS(SELECT 1 FROM #sCurOperateTran ot 
+					  WHERE ((ot.wStatusOperate = '2' AND ot.wStatusPlace = '2') 
+							   OR ot.wStatusOperate IN ('3','5','7') 
+							   OR ((ot.wStatusOperate = '4' OR ot.wStatusOperate = '6') AND ot.wStatusPlace = '1'))  
+						   OR ((ot.wStatusOperate IN ('10','11') OR (ot.wStatusOperate = '6' AND ot.wStatusPlace = '2')) AND ot.wUpdDt >= DATEADD(DAY,-5,@sCurDateTime))
 		) BEGIN
 			SET @pErrMsg = N'不能關聯，該單狀態不能關聯或相差超過5天';
 			RETURN;

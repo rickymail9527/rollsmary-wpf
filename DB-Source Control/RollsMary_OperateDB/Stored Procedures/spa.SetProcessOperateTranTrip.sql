@@ -110,17 +110,23 @@ AS
 
         	DECLARE @sProcessJson NVARCHAR(MAX);
 
-			;WITH cteOpTranLastSeqNo AS (
+		   ;WITH cteOpTranLastSeqNo AS (
 			  SELECT wOperateTranRID,MAX(wSeqNo) wSeqNo 
 			  FROM [dbo].[eOperateTranDtl] 
 			  GROUP BY wOperateTranRID
+			),cteCurOperateTran AS (
+				SELECT ot.wRefNo,(CASE WHEN otds.wSectionNo <> otd.wLastSectionNo THEN '2' ELSE otd.wStatusPlace END) AS wStatusPlace,
+					   (CASE WHEN otds.wSectionNo <> otd.wLastSectionNo THEN (CASE WHEN otd.wStatusOperate = '11' THEN '11' ELSE '10' END) ELSE otd.wStatusOperate END) AS wStatusOperate,
+						ot.wCustomerRID,otd.wCustCurrCode,ot.wUpdDt
+				FROM [dbo].[eOperateTran] ot
+				INNER JOIN cteOpTranLastSeqNo otn ON ot.RowID = otn.wOperateTranRID
+				INNER JOIN [dbo].[eOperateTranDtl] otd ON  otn.wOperateTranRID = otd.wOperateTranRID AND otd.wSeqNo = otn.wSeqNo
+				LEFT JOIN dbo.eOperateTranDtlSection otds ON otds.wOperateTranDtlRID = otd.RowID
+				WHERE ot.wRefNo IN (@sRefNo,@sOperateRefNo)
 			)
-			SELECT ot.RowID,ot.wCustomerRID,ot.wRefNo,ot.wAgentCodeIn,otd.wCustCurrCode,otd.wStatusOperate,otd.wUpdDt
+			SELECT ot.wRefNo,ot.wStatusOperate,ot.wStatusPlace,ot.wCustomerRID, ot.wCustCurrCode, ot.wUpdDt 
 			INTO #sDataSet_CurOperateTran
-			FROM [dbo].[eOperateTran] ot 
-			INNER JOIN cteOpTranLastSeqNo otn ON ot.RowID = otn.wOperateTranRID
-			INNER JOIN [dbo].[eOperateTranDtl] otd ON otn.wOperateTranRID = otd.wOperateTranRID AND otd.wSeqNo = otn.wSeqNo
-			WHERE ot.wRefNo IN (@sRefNo,@sOperateRefNo)
+			FROM cteCurOperateTran ot
 
 			IF (@sStatus = 'T' AND NOT EXISTS(SELECT 1 FROM #sDataSet_CurOperateTran WHERE wRefNo = @sRefNo))
 			   OR (@sStatus = 'A' AND NOT EXISTS(SELECT 1 FROM #sDataSet_CurOperateTran WHERE wRefNo = @sOperateRefNo)) BEGIN
@@ -135,7 +141,20 @@ AS
 			     RAISERROR(@pErrMsg,16,1);
 			END
 
-            IF @sStatus = 'A' AND NOT EXISTS(SELECT 1 FROM #sDataSet_CurOperateTran WHERE wRefNo = @sOperateRefNo AND (wStatusOperate IN ('3','5','6','7','8') OR (wStatusOperate IN ('10','11') AND wUpdDt >= DATEADD(DAY,-5,(SELECT wUpdDt FROM #sDataSet_CurOperateTran WHERE wRefNo = @sRefNo))))) BEGIN
+			IF (SELECT COUNT(*) FROM (SELECT wCustomerRID,wCustCurrCode FROM #sDataSet_CurOperateTran ot GROUP BY wCustomerRID,wCustCurrCode) d) = 2 BEGIN
+				 SET @pErrCode = 1001;
+				 SET @pErrMsg =  N'不能關聯，該單客人或貨幣不同';
+				 RAISERROR(@pErrMsg,16,1);
+			END
+
+            IF @sStatus = 'A' AND NOT EXISTS(SELECT 1 FROM #sDataSet_CurOperateTran ot
+			                     WHERE wRefNo = @sOperateRefNo 
+								   AND (((ot.wStatusOperate = '2' AND ot.wStatusPlace = '2') 
+										   OR ot.wStatusOperate IN ('3','5','7') 
+										   OR ((ot.wStatusOperate = '4' OR ot.wStatusOperate = '6') AND ot.wStatusPlace = '1'))
+										 OR ((ot.wStatusOperate IN ('10','11') OR (ot.wStatusOperate = '6' AND ot.wStatusPlace = '2')) AND ot.wUpdDt >= DATEADD(DAY,-5,(SELECT wUpdDt FROM #sDataSet_CurOperateTran WHERE wRefNo = @sRefNo)))
+										)
+			) BEGIN
 			     SET @pErrCode = 1001;
 				 SET @pErrMsg = N'營運單狀態不能關聯或相差超過5天'
 			     RAISERROR(@pErrMsg,16,1);
