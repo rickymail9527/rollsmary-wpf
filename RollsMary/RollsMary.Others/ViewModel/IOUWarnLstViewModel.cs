@@ -428,8 +428,13 @@ namespace RollsMary.Others.ViewModel {
         //生成SMS短訊
         private void GenSMSWarn() {
             if (_spvm.UcList1VM.SelectedItem.Key == "" || _spvm.UcList2VM.SelectedItem.Key == "") {
-                ShowMessage(DialogType.Caution, Lang.txtMsgInfoPlsInput + ":" + Lang.global_txtStanda + "/" + Lang.txtShareWithDownLine + ", " +
-                                                             Lang.txtNonExpiredMarker + "/" + Lang.txtNonExpiredMarker);
+                if (this.FunctionCd == "IOUWARNLST_CH") {
+                    ShowMessage(DialogType.Caution, Lang.txtMsgInfoPlsInput + ":" + Lang.global_txtStanda + ", " +
+                                                             Lang.global_optMarker_M + "/" + Lang.txtOnlyInterest_Opt);
+                } else {
+                    ShowMessage(DialogType.Caution, Lang.txtMsgInfoPlsInput + ":" + Lang.global_txtStanda + "/" + Lang.txtShareWithDownLine + "/" + Lang.txtDirectCreditAccWithDownLine + ", " +
+                                                                                 Lang.global_optMarker_M + "/" + Lang.txtNonExpiredMarker + "/" + Lang.txtOnlyInterest_Opt);
+                }
                 return;
             } else if (_spvm.UcList1VM.SelectedItem.Key == "N" && _spvm.UcList2VM.SelectedItem.Key == "N" && string.IsNullOrEmpty(SearchPanelVM.wText3)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgErrMissingOverdueDay);
