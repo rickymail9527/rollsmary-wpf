@@ -34,7 +34,7 @@ CREATE  PROCEDURE [spq].[GetIOUWarnList]
 		（3）報表部分中直接授信（包括下線）跟股東（包括下線）一樣，都是顯示wRecType = 'D'部分
 
 		2019-08-15 11:00 OP#32722，UE罰息報表（現況及歸還）， UE 環球客戶SMS
-
+		2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 
 		***************************   ***************************  */		
 
@@ -140,7 +140,8 @@ BEGIN
 		wSort3 nvarchar(20),
 		wDnSort1 nvarchar(20),
 		wDnSort2 nvarchar(20),
-		wDnSort3 nvarchar(20)				
+		wDnSort3 nvarchar(20),
+		wIOUType varchar(10)
     );
     Create table #sIOUPenalty
     (		
@@ -330,7 +331,7 @@ BEGIN
 		Where wCompNo = @sDefaultMainCompNo And wCageCodeIn = @sDefaultMainCageCodeIn
 			And @sCutOffDate between wStartDate And wEndDate 			
 	-----
-
+	--IF ISNULL(@sYearMth,'') = '' SET @sYearMth = CONVERT(VARCHAR(6), GETDATE(),112)
 	IF @pShowSubLevel = 'D' BEGIN
 		INSERT #sTmpLevelList (wAgentCodeIn, wLvlAgentCodeIn, wAgentCodeInGrp)
 		select wAgentCodeIn, wLvlAgentCodeIn, wAgentCodeIn 
@@ -542,9 +543,9 @@ BEGIN
 				SELECT wIOURid, wDisable_Current, wDisable_Permanent, wMType FROM arch.vwIOUPenalty AS vip
 			), 
 			cteAllIOUTran AS (
-				SELECT RowID, wAgentCodeIn, wTranType FROM dbo.eIOUTran AS eit
+				SELECT RowID, wAgentCodeIn, wTranType, wIOUType FROM dbo.eIOUTran AS eit
 				UNION ALL
-				SELECT RowID, wAgentCodeIn, wTranType FROM arch.vwIOUTran AS vit
+				SELECT RowID, wAgentCodeIn, wTranType, wIOUType FROM arch.vwIOUTran AS vit
 		     ),
 			cteAllIOUPenaltyDtl AS (
 			    SELECT wIOURid, wDate, wCurPenaltyHKD, wType, wStatus FROM dbo.eIOUPenaltyDtl AS eipd
@@ -564,7 +565,7 @@ BEGIN
 				Group by d.wIOURid
 			)
 			Insert into #sIOUPenalty_CurDate			
-				Select v.wLvlAgentCodeIn as wAgentCodeIn, SUM(p.wDayPenalty)
+				Select v.wLvlAgentCodeIn as wAgentCodeIn, SUM(IIF(i.wIOUType = 'CH',0, p.wDayPenalty)) --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 					   -- ag.wAgentCodeIn as wDnAgentCodeIn, i.wAgentCodeIn as wDnAgentCodeInOrg, p.wIOURid, wDayPenalty
 				From TmpIOUPenaltyDaily p
 					inner join cteAllIOUTran i on i.RowID = p.wIOURid
@@ -588,15 +589,15 @@ BEGIN
 		),
 		cteAllIOUTran AS (
 			 SELECT wCreditDay, wCheckOutDateTime, wCurDateTime, wCompNo, wCageCodeIn, RowID, wRefNo, wAmountHKD, wTotSetAmtHKD, 
-			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wLastSettleDate, wStatus FROM dbo.eIOUTran AS eit
+			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wLastSettleDate, wStatus, wIOUType FROM dbo.eIOUTran AS eit
 			 UNION ALL
 			 SELECT wCreditDay, wCheckOutDateTime, wCurDateTime, wCompNo, wCageCodeIn, RowID, wRefNo, wAmountHKD, wTotSetAmtHKD, 
-			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wLastSettleDate, wStatus FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
+			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wLastSettleDate, wStatus, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		)
 		Insert into #sIOUWarnList
 			(wReportType, wRecType, wAgentCodeIn, wAgentCode, wAgentName, wAgentTelSMS, wSort1, wSort2, wSort3, wCutOffDate, wDueDate, 
 			 wDnAgentCodeIn, wDnAgentCode, wDnAgentName, wDnSort1, wDnSort2, wDnSort3, wDnAgentCodeInOrg,
-			 wCompNo, wCompName, wCageCodeIn, wCageCName, wIOURid, wRefNo, wIOUAmt, wOutstandAmt, wOverDueAmt, wOverdueDay, wPenalty)
+			 wCompNo, wCompName, wCageCodeIn, wCageCName, wIOURid, wRefNo, wIOUAmt, wOutstandAmt, wOverDueAmt, wOverdueDay, wPenalty, wIOUType)
 		Select 
 			@sReportType, 'DD', 
 			ag.wAgentCodeIn, ag.wAgentCode as wAgentCode, ag.wCName as wAgentCName, ag.wTelSMS, ag.wSort1, ag.wSort2, ag.wSort3, 
@@ -608,7 +609,7 @@ BEGIN
 			((iou.wAmountHKD - ISNULL(iou.wTotSetAmtHKD, 0) + isnull(ir.wAfterSettleAmt,0)) / @sBase) AS wOutstandAmt,
 			(CASE WHEN (datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate)+1-iou.wCreditDay) > 0 THEN  
 					((iou.wAmountHKD - ISNULL(iou.wTotSetAmtHKD, 0) + isnull(ir.wAfterSettleAmt,0)) / @sBase) ELSE 0 END) as wOverDueAmt,
-			((datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate)) + 1-iou.wCreditDay) as wOverdueDay, isnull(p.wTotMthPenalty,0)
+			((datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate)) + 1-iou.wCreditDay) as wOverdueDay, isnull(p.wTotMthPenalty,0),iou.wIOUType
 		From
 			cteAllIOUTran iou		
 			inner join dbo.mCompany comp on iou.wCompNo = comp.wCompNo 
@@ -638,8 +639,13 @@ BEGIN
 		-----------------------------------------------------------------------------------------------------					
 		-- (H) Detail of agent (group all iou)
 		-- Need to Update Monthly and Total Penalty
-		;With TmpTotPenalty as (
-			Select wAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty From #sIOUPenalty
+		;With cteAllIOUTran AS (
+		  SELECT RowID, wIOUType FROM dbo.eIOUTran AS eit
+		  UNION ALL
+		  SELECT RowID, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
+		), TmpTotPenalty as (
+			Select wAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty From #sIOUPenalty i
+			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND t.wIOUType <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 			Group by wAgentCodeIn
 		)
 		Insert into #sIOUWarnList
@@ -653,7 +659,7 @@ BEGIN
 			(CASE WHEN @pShowOverDue IN ('Y', 'I') THEN null ELSE MAX(i.wOverdueDay) END) as wMaxOverdueDay, 
 			null as wCurMthPenalty,
 			--(CASE WHEN @pShowOverDue ='N' THEN null ELSE SUM(i.wPenalty) END) as wCurMthPenalty, 
-			(CASE WHEN @pShowOverDue ='N' THEN null ELSE isnull(Max(p.wTotPenalty),0) END) as wTotPenalty 
+			(CASE WHEN @pShowOverDue ='N' THEN null ELSE isnull(Max(p.wTotPenalty),0) END) as wTotPenalty
 		From #sIOUWarnList i
 			Left Join TmpTotPenalty p on p.wAgentCodeIn=i.wAgentCodeIn			
 		Where i.wRecType = 'DD'
@@ -669,15 +675,15 @@ BEGIN
 		),
 		cteAllIOUTran AS (
 		  SELECT wCreditDay, wCheckOutDateTime, wCurDateTime, wCageCodeIn, wAgentCodeIn, wCompNo, RowID, wRefNo, wStatus, wAmountHKD,
-		  wTotSetAmtHKD, wTranType, wAgentCodeInRoll, wUpdBy, wLastSettleDate FROM dbo.eIOUTran AS eit
+		  wTotSetAmtHKD, wTranType, wAgentCodeInRoll, wUpdBy, wLastSettleDate, wIOUType FROM dbo.eIOUTran AS eit
 		  UNION ALL
 		  SELECT wCreditDay, wCheckOutDateTime, wCurDateTime, wCageCodeIn, wAgentCodeIn, wCompNo, RowID, wRefNo, wStatus, wAmountHKD,
-		  wTotSetAmtHKD, wTranType, wAgentCodeInRoll, wUpdBy, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
+		  wTotSetAmtHKD, wTranType, wAgentCodeInRoll, wUpdBy, wLastSettleDate, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		)
 		Insert into #sIOUWarnList
 			(wReportType, wRecType, wAgentCodeIn, wAgentCode, wAgentName, wAgentTelSMS, wSort1, wSort2, wSort3, wCutOffDate, wDueDate, 
 			 wDnAgentCodeIn, wDnAgentCode, wDnAgentName, wDnSort1, wDnSort2, wDnSort3, wDnAgentCodeInOrg,
-			 wCompNo, wCompName, wCageCodeIn, wCageCName, wIOURid, wRefNo, wIOUAmt, wOutstandAmt, wOverDueAmt, wOverdueDay, wPenalty)
+			 wCompNo, wCompName, wCageCodeIn, wCageCName, wIOURid, wRefNo, wIOUAmt, wOutstandAmt, wOverDueAmt, wOverdueDay, wPenalty, wIOUType)
 		Select 
 			@sReportType, 'DD', 
 			(CASE WHEN @pShowSubLevel IN ('Y', 'D') THEN ag2.wAgentCodeIn ELSE ag.wAgentCodeIn END) as wAgentCodeIn,
@@ -696,6 +702,7 @@ BEGIN
 			(CASE WHEN (datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate)+1-iou.wCreditDay) > 0 THEN  
 					((iou.wAmountHKD - ISNULL(iou.wTotSetAmtHKD, 0) + isnull(ir.wAfterSettleAmt,0)) / @sBase) ELSE 0 END) as wOverDueAmt,	
 			((datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate)) + 1-iou.wCreditDay) as wOverdueDay, isnull(p.wTotMthPenalty,0) as wPenlty
+		    ,iou.wIOUType
 		FROM
 			cteAllIOUTran iou		
 			inner join dbo.mCompany comp on iou.wCompNo = comp.wCompNo 
@@ -725,8 +732,13 @@ BEGIN
 
 		----------------------------------------------------------------------------------------------
 		-- (D) Detail of downline agent (group all iou)
-		;With TmpTotPenalty as (
-			Select wDnAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty From #sIOUPenalty
+		;With cteAllIOUTran AS (
+		  SELECT RowID, wIOUType FROM dbo.eIOUTran AS eit
+		  UNION ALL
+		  SELECT RowID, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
+		),TmpTotPenalty as (
+			Select wDnAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty From #sIOUPenalty i
+			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND t.wIOUType <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 			Group by wDnAgentCodeIn
 		)
 		Insert into #sIOUWarnList
@@ -759,8 +771,13 @@ BEGIN
 			SELECT RowID, wCreateDate, wUpdDt, wStatus, wMasterCasinoCreditAmt, wCurrCode, wAgentCodeIn FROM dbo.eCreditTran AS ect WITH (nolock)
 			UNION ALL
 			SELECT RowID, wCreateDate, wUpdDt, wStatus, wMasterCasinoCreditAmt, wCurrCode, wAgentCodeIn FROM arch.vwCreditTran AS vct WITH (nolock)
+		),cteAllIOUTran AS (
+		  SELECT RowID, wRefNo, wIOUType FROM dbo.eIOUTran AS eit
+		  UNION ALL
+		  SELECT RowID, wRefNo, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		), TmpTotPenalty as (
-				Select wAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty From #sIOUPenalty
+				Select wAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty From #sIOUPenalty i
+				INNER JOIN cteAllIOUTran t ON i.wIOURid = t.RowID AND i.wRefNo <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 				Group by wAgentCodeIn
 		)
 		, TmpCreditList as (
@@ -942,9 +959,9 @@ BEGIN
 			    SELECT wIOURid, wDate, wCurPenalty, wCurrCode, wType, wStatus FROM arch.vwIOUPenaltyDtl AS vipd
 			),
 			cteAllIOUTran AS (
-				SELECT RowID, wAgentCodeIn, wTranType FROM dbo.eIOUTran AS eit
+				SELECT RowID, wAgentCodeIn, wTranType, wIOUType FROM dbo.eIOUTran AS eit
 				UNION ALL
-				SELECT RowID, wAgentCodeIn, wTranType FROM arch.vwIOUTran AS vit
+				SELECT RowID, wAgentCodeIn, wTranType, wIOUType FROM arch.vwIOUTran AS vit
 		     ),
 		     TmpIOUPenaltyDaily as (
 				Select d.wIOURid, isnull(SUM((CASE WHEN d.wDate = @sPrvCutOffDate THEN d.wCurPenalty ELSE 0 END)),0)/@sBase as wPrvDayPenalty,
@@ -969,7 +986,8 @@ BEGIN
 					Left join dbo.mAgent ag2 on ag2.wAgentCodeIn = v.wLvlAgentCodeIn 
 				Where p.wDayPenalty > 0
 					  And (i.wTranType In ('IO','CIO') or  
-						  (i.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)	
+						  (i.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
+					  AND i.wIOUType <> 'CH'    --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 				Group by v.wLvlAgentCodeIn, p.wCurrCode				
 --Select * from #sIOUPenalty_CurDate					  
 		end
@@ -983,16 +1001,16 @@ BEGIN
 		),
 		cteAllIOUTran AS (
 		  SELECT wCheckOutDateTime, wCurDateTime, wCreditDay, wCompNo, wCageCodeIn, RowID, wRefNo, wAmount, wTotSetAmt, wCurrCode,
-		  wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate FROM dbo.eIOUTran AS eit
+		  wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate, wIOUType FROM dbo.eIOUTran AS eit
 		  UNION ALL
 		  SELECT wCheckOutDateTime, wCurDateTime, wCreditDay, wCompNo, wCageCodeIn, RowID, wRefNo, wAmount, wTotSetAmt, wCurrCode,
-		  wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
+		  wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		)
 		Insert into #sIOUWarnList
 			(wReportType, wRecType, wAgentCodeIn, wAgentCode, wAgentName, wAgentTelSMS, wSort1, wSort2, wSort3, wCutOffDate, wDueDate, 
 			 wDnAgentCodeIn, wDnAgentCode, wDnAgentName, wDnSort1, wDnSort2, wDnSort3, wDnAgentCodeInOrg,
 			 wCompNo, wCompName, wCageCodeIn, wCageCName, wIOURid, wRefNo, wIOUAmt, wOutstandAmt, wOverDueAmt, wOverdueDay, wPenalty,
-			 wCurrCode)
+			 wCurrCode, wIOUType)
 		Select 
 			@sReportType, 'DD_MC', 
 			ag.wAgentCodeIn, ag.wAgentCode as wAgentCode, ag.wCName as wAgentCName, ag.wTelSMS, ag.wSort1, ag.wSort2, ag.wSort3, 
@@ -1005,7 +1023,7 @@ BEGIN
 			(CASE WHEN (datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate)+1-iou.wCreditDay) > 0 THEN  
 					((iou.wAmount - ISNULL(iou.wTotSetAmt, 0) + isnull(ir.wAfterSettleAmt,0)) / @sBase) ELSE 0 END) as wOverDueAmt,
 			((datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate)) + 1-iou.wCreditDay) as wOverdueDay, isnull(p.wTotMthPenalty,0),
-			iou.wCurrCode
+			iou.wCurrCode, iou.wIOUType
 		From
 			cteAllIOUTran iou		
 			inner join dbo.mCompany comp on iou.wCompNo = comp.wCompNo 
@@ -1036,8 +1054,13 @@ BEGIN
 		/**********start H wCurrCode********************************/
 		-- (H_C) Detail of agent (group all iou,wCurrCode)
 		-- Need to Update Monthly and Total Penalty
-		;With TmpTotPenalty as (
-			Select wAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty, wCurrCode From #sIOUPenalty_MC
+		;With cteAllIOUTran AS (
+		  SELECT RowID, wIOUType FROM dbo.eIOUTran AS eit
+		  UNION ALL
+		  SELECT RowID, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
+		),TmpTotPenalty as (
+			Select wAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty, wCurrCode From #sIOUPenalty_MC i
+			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND t.wIOUType <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 			Group by wAgentCodeIn, wCurrCode
 		)
 		Insert into #sIOUWarnList
@@ -1071,16 +1094,16 @@ BEGIN
 		),
 		cteAllIOUTran AS (
 			 SELECT wCheckOutDateTime, wCurDateTime, wCreditDay, wCompNo, wCageCodeIn, RowID, wRefNo, wAmount, wTotSetAmt, wCurrCode,
-			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate, wAmountHKD FROM dbo.eIOUTran AS eit
+			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate, wAmountHKD, wIOUType FROM dbo.eIOUTran AS eit
 			 UNION ALL
 			 SELECT wCheckOutDateTime, wCurDateTime, wCreditDay, wCompNo, wCageCodeIn, RowID, wRefNo, wAmount, wTotSetAmt, wCurrCode,
-			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate, wAmountHKD FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
+			 wAgentCodeIn, wUpdBy, wTranType, wAgentCodeInRoll, wStatus, wLastSettleDate, wAmountHKD, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		)
 		Insert into #sIOUWarnList
 			(wReportType, wRecType, wAgentCodeIn, wAgentCode, wAgentName, wAgentTelSMS, wSort1, wSort2, wSort3, wCutOffDate, wDueDate, 
 			 wDnAgentCodeIn, wDnAgentCode, wDnAgentName, wDnSort1, wDnSort2, wDnSort3, wDnAgentCodeInOrg,
 			 wCompNo, wCompName, wCageCodeIn, wCageCName, wIOURid, wRefNo, wIOUAmt, wOutstandAmt, wOverDueAmt, wOverdueDay, wPenalty, 
-			 wCurrCode)
+			 wCurrCode, wIOUType)
 		Select 
 			@sReportType, 'DD_MC', 
 			(CASE WHEN @pShowSubLevel IN ('Y', 'D') THEN ag2.wAgentCodeIn ELSE ag.wAgentCodeIn END) as wAgentCodeIn,
@@ -1099,7 +1122,7 @@ BEGIN
 			(CASE WHEN (datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate)+1-iou.wCreditDay) > 0 THEN  
 					((iou.wAmount- ISNULL(iou.wTotSetAmt, 0) + isnull(ir.wAfterSettleAmt,0)) / @sBase) ELSE 0 END) as wOverDueAmt,	
 			((datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @sCutOffDate)) + 1-iou.wCreditDay) as wOverdueDay, isnull(p.wTotMthPenalty,0) as wPenlty,
-			iou.wCurrCode
+			iou.wCurrCode, iou.wIOUType
 		FROM
 			cteAllIOUTran iou		
 			inner join dbo.mCompany comp on iou.wCompNo = comp.wCompNo 
@@ -1132,8 +1155,13 @@ BEGIN
 
 		/*********D wCurrCode**************************************************************/
 		-- (D_MC) Detail of downline agent (group all iou)
-		;With TmpTotPenalty as (
-			Select wDnAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty, wCurrCode From #sIOUPenalty_MC
+		;With cteAllIOUTran AS (
+		  SELECT RowID, wIOUType FROM dbo.eIOUTran AS eit
+		  UNION ALL
+		  SELECT RowID, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
+		), TmpTotPenalty as (
+			Select wDnAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty, wCurrCode From #sIOUPenalty_MC  i
+			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND t.wIOUType <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 			Group by wDnAgentCodeIn, wCurrCode
 		)
 		Insert into #sIOUWarnList
@@ -1171,8 +1199,13 @@ BEGIN
 			SELECT RowID, wCreateDate, wUpdDt, wStatus, wMasterCasinoCreditAmt, wCurrCode, wAgentCodeIn FROM dbo.eCreditTran AS ect WITH (nolock)
 			UNION ALL
 			SELECT RowID, wCreateDate, wUpdDt, wStatus, wMasterCasinoCreditAmt, wCurrCode, wAgentCodeIn FROM arch.vwCreditTran AS vct WITH (nolock)
+		), cteAllIOUTran AS (
+		  SELECT RowID, wIOUType FROM dbo.eIOUTran AS eit
+		  UNION ALL
+		  SELECT RowID, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		), TmpTotPenalty as (
-			Select wAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty, wCurrCode From #sIOUPenalty_MC
+			Select wAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty, wCurrCode From #sIOUPenalty_MC i
+			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND t.wIOUType <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 			Group by wAgentCodeIn, wCurrCode
 		)
 		, TmpCreditList as (
@@ -1239,6 +1272,7 @@ BEGIN
 				@sTemplate_Dtl_MC_OsAmt nvarchar(1000),@sTemplate_Dtl_MC_OsAmt_Eng nvarchar(1000),@sSMS_Dtl_MC_OsAmt nvarchar(4000),@sSMS_Dtl_MC_OsAmtTmp nvarchar(4000),
 				@sTemplate_Dtl_MC_DueAmt nvarchar(1000),@sTemplate_Dtl_MC_DueAmt_Eng nvarchar(1000),@sSMS_Dtl_MC_DueAmt nvarchar(4000),@sSMS_Dtl_MC_DueAmtTmp nvarchar(4000),
 				@sTemplate_Dtl_MC_Penalty nvarchar(1000),@sTemplate_Dtl_MC_Penalty_Eng nvarchar(1000),@sSMS_Dtl_MC_Penalty nvarchar(4000),@sSMS_Dtl_MC_PenaltyTmp nvarchar(4000);
+		DECLARE @sTemplate_PenaltyDtl nvarchar(1000),@sTemplate_PenaltyDtl_Eng nvarchar(1000),@sSMS_PenaltyDtlTmp nvarchar(4000),@cIOUType varchar(10);
 		Declare @sPrvDate DATETIME
 		Declare @cReportType nvarchar(20), @cAgentCode nvarchar(20), @cAgentCodeIn varchar(14), @cAgentCode_Display nvarchar(30), @cIOUDateStr varchar(10), @cOverDueAmt NUMERIC(18,4), @cMaxOverDueDay int, 
 				@cDueDateStr varchar(10), @cLineGrp nvarchar(10), @cWrittenLang varchar(50), @cCutOffDateStr varchar(10) , @cTotPenalty NUMERIC(18,4), @cShareGrp nvarchar(10),
@@ -1497,14 +1531,16 @@ BEGIN
 			SET @sTemplate_MultiCurrAmt_Other_Eng =N'(<wCurrCodeName>) <wTotPenalty> misllion(s) '
 			IF @sIsTelb = 'Y'
 			BEGIN
-				SET @sTemplate_Dtl = N'<wRefNo>,<wCurrCodeName> <wOutStandAmt> 萬, 逾期 <wOverDueDay> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
-				Set @sTemplate_Dtl_Eng = N'<wRefNo>,<wOutStandAmt> million(s),<wOverDueDay> days overdue,charge <wCurrCodeName> <wPenalty> millions(s),'
+				SET @sTemplate_Dtl = N'<wRefNo>,<wCurrCodeName> <wOutStandAmt> 萬, <PENALTY_DETAIL>'
+				Set @sTemplate_Dtl_Eng = N'<wRefNo>,<wOutStandAmt> million(s),<PENALTY_DETAIL>'
 			END
 			ELSE
 			BEGIN
-				SET @sTemplate_Dtl = N'<wCageCName>-單號 <wRefNo>,<wCurrCodeName> <wOutStandAmt> 萬, 逾期 <wOverDueDay> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
-				Set @sTemplate_Dtl_Eng = N'<wCageCName> – marker number <wRefNo>,<wOutStandAmt> million(s),<wOverDueDay> days overdue,charge <wCurrCodeName> <wPenalty> millions(s),'
+				SET @sTemplate_Dtl = N'<wCageCName>-單號 <wRefNo>,<wCurrCodeName> <wOutStandAmt> 萬, <PENALTY_DETAIL>'
+				Set @sTemplate_Dtl_Eng = N'<wCageCName> – marker number <wRefNo>,<wOutStandAmt> million(s),<PENALTY_DETAIL>'
 			END
+			SET @sTemplate_PenaltyDtl = N'逾期 <wOverDueDay> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
+			SET @sTemplate_PenaltyDtl_Eng = N'<wOverDueDay> days overdue,charge <wCurrCodeName> <wPenalty> millions(s),'
 			
 			-- Generate
 			DECLARE smscursor CURSOR FOR		
@@ -1590,7 +1626,7 @@ BEGIN
 				Set @sSMS_Dtl = '';
 				DECLARE smsdtlcursor CURSOR FOR				
 					--Select s.wCompName, s.wRefNo, s.wOutstandAmt, s.wOverdueDay, s.wPenalty
-					Select s.wCageCName,ca.wEName, s.wRefNo, s.wOutstandAmt, s.wOverdueDay, s.wPenalty, ISNULL(c.wCName,s.wCurrCode) , s.wCurrCode
+					Select s.wCageCName,ca.wEName, s.wRefNo, s.wOutstandAmt, s.wOverdueDay, s.wPenalty, ISNULL(c.wCName,s.wCurrCode) , s.wCurrCode, s.wIOUType
 					From #sIOUWarnList s
 					INNER JOIN dbo.mCage ca ON ca.wCageCodeIn = s.wCageCodeIn
 					LEFT JOIN dbo.mCurrency c ON c.wCurrCode = s.wCurrCode
@@ -1598,7 +1634,7 @@ BEGIN
 					Order by s.wReportType, s.wDnSort1, s.wDnSort2, s.wDnSort3, s.wOverdueDay, s.wRecType, s.wRefNo
 				OPEN smsdtlcursor;
 				--FETCH NEXT FROM smsdtlcursor INTO @cCompName, @cRefNo, @cOutStandAmt, @cOverDueDay, @cPenalty
-				FETCH NEXT FROM smsdtlcursor INTO @cCageCName, @cCageEName , @cRefNo, @cOutStandAmt, @cOverDueDay, @cPenalty, @cMultiCurr_CurrCodeName , @cMultiCurr_CurrCodeName_Eng
+				FETCH NEXT FROM smsdtlcursor INTO @cCageCName, @cCageEName , @cRefNo, @cOutStandAmt, @cOverDueDay, @cPenalty, @cMultiCurr_CurrCodeName , @cMultiCurr_CurrCodeName_Eng, @cIOUType
 				WHILE @@FETCH_STATUS = 0
 				BEGIN
 					if(@cWrittenLang in ('CHN','HKG') OR @cWrittenLang = '')
@@ -1607,18 +1643,25 @@ BEGIN
 					Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', isnull(@cCageCName, ''))
 					--轉為多貨幣
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOutStandAmt>', dbo.FormatNumber(@cOutStandAmt, default, default))
-						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOverDueDay>', isnull(convert(varchar(5), @cOverDueDay),''))
-						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wPenalty>', dbo.FormatNumber(@cPenalty, default, default))
+						--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOverDueDay>', isnull(convert(varchar(5), @cOverDueDay),''))
+						--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wPenalty>', dbo.FormatNumber(@cPenalty, default, default))
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wCurrCodeName>', @cMultiCurr_CurrCodeName)
+						SET @sSMS_PenaltyDtlTmp = REPLACE(@sTemplate_PenaltyDtl, '<wOverDueDay>', isnull(convert(varchar(5), @cOverDueDay),''))
+						Set @sSMS_PenaltyDtlTmp = REPLACE(@sSMS_PenaltyDtlTmp, '<wPenalty>', dbo.FormatNumber(@cPenalty, default, default))
+						Set @sSMS_PenaltyDtlTmp = REPLACE(@sSMS_PenaltyDtlTmp, '<wCurrCodeName>', @cMultiCurr_CurrCodeName)
 					END
 					ELSE BEGIN
 						Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl_Eng, '<wCageCName>', isnull(@cCageEName, ''))
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOutStandAmt>', dbo.FormatNumber(@cOutStandAmt / 100, default, default))
-						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOverDueDay>', isnull(convert(varchar(5), @cOverDueDay),''))
-						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wPenalty>', dbo.FormatNumber(@cPenalty / 100, default, default))
+						--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOverDueDay>', isnull(convert(varchar(5), @cOverDueDay),''))
+						--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wPenalty>', dbo.FormatNumber(@cPenalty / 100, default, default))
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wCurrCodeName>', @cMultiCurr_CurrCodeName_Eng)
+                        SET @sSMS_PenaltyDtlTmp = REPLACE(@sTemplate_PenaltyDtl_Eng, '<wOverDueDay>', isnull(convert(varchar(5), @cOverDueDay),''))
+						Set @sSMS_PenaltyDtlTmp = REPLACE(@sSMS_PenaltyDtlTmp, '<wPenalty>', dbo.FormatNumber(@cPenalty / 100, default, default))
+						Set @sSMS_PenaltyDtlTmp = REPLACE(@sSMS_PenaltyDtlTmp, '<wCurrCodeName>', @cMultiCurr_CurrCodeName_Eng)
 					END --Set Common value
 					Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wRefNo>', isnull(@cRefNo, ''))
+					Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<PENALTY_DETAIL>', IIF(@cIOUType = 'CH','',isnull(@sSMS_PenaltyDtlTmp,'')))  --2020-06-19 OP#39092,個人借貸單不顯示罰息
 					--2017-03-22 Dtl不需要再分多貨幣了，一種貨幣對應一條記錄
 					--Dtl 轉為多貨幣顯示
 					--SET @sSMS_Dtl_MultiCurrAmt = '';
@@ -1650,7 +1693,7 @@ BEGIN
 					Set @sSMS_Dtl = @sSMS_Dtl + @sSMS_DtlTmp + char(13) 
 					----
 					--FETCH NEXT FROM smsdtlcursor INTO @cCompName, @cRefNo, @cOutStandAmt, @cOverDueDay, @cPenalty
-					FETCH NEXT FROM smsdtlcursor INTO @cCageCName,@cCageEName, @cRefNo, @cOutStandAmt, @cOverDueDay, @cPenalty, @cMultiCurr_CurrCodeName, @cMultiCurr_CurrCodeName_Eng
+					FETCH NEXT FROM smsdtlcursor INTO @cCageCName,@cCageEName, @cRefNo, @cOutStandAmt, @cOverDueDay, @cPenalty, @cMultiCurr_CurrCodeName, @cMultiCurr_CurrCodeName_Eng, @cIOUType
 				END;
 				CLOSE smsdtlcursor;
 				DEALLOCATE smsdtlcursor;
@@ -2072,7 +2115,8 @@ BEGIN
 				With TmpWarnDtl as (
 					Select distinct s.wAgentCodeIn, m.wCName as wAgentCName, m.wLineGrp as wLineGrp
 					From #sIOUWarnList s inner join dbo.mAgent m on m.wAgentCodeIn = s.wAgentCodeIn
-					Where s.wRecType = 'DD' And s.wOverDueAmt = 0 and s.wPenalty > 0
+					Where s.wRecType = 'DD' And s.wOverDueAmt = 0 and s.wPenalty > 0 
+					  AND s.wIOUType <> 'CH' --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 				)		
 				Select s.wReportType, s.wAgentCode, s.wAgentCodeIn, convert(varchar(10), s.wCutOffDate,112) , s.wTotPenalty, wd.wLineGrp , m.wWrittenLang , m.wAgentCode_Display
 				From #sIOUWarnList s 					
@@ -2145,6 +2189,7 @@ BEGIN
 						LEFT JOIN dbo.mCurrency c ON c.wCurrCode = s.wCurrCode
 						INNER JOIN dbo.mCage ca ON ca.wCageCodeIn = s.wCageCodeIn
 						Where s.wRecType = 'DD_MC' And s.wOverDueAmt = 0 And s.wPenalty > 0 And s.wReportType = @cReportType And s.wAgentCodeIn = @cAgentCodeIn
+						    AND s.wIOUType <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 						Order by s.wReportType, s.wDnSort1, s.wDnSort2, s.wDnSort3, s.wOverdueDay, s.wRecType, s.wRefNo
 					OPEN smsdtlcursor;
 					--FETCH NEXT FROM smsdtlcursor INTO @cCompName, @cRefNo, @cIOUAmt, @cOverDueDay
