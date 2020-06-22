@@ -9,7 +9,7 @@ namespace RollsMary.WebAPI.SUN.Validator.AgentApplication {
             _optionListService = pOptionListService;
             RuleFor(r => r.AgentCodeIn).Must(CheckStringValueValid).WithMessage("Please input a valid agentCodeIn");
             RuleFor(r => r.AppliedReason).Must(CheckStringValueValid).WithMessage("Please input the applied reason.");
-            RuleFor(r => r.CreatedBy).NotEmpty().GreaterThan(0).WithMessage("Please input a valid createdBy id.");
+            RuleFor(r => r.CreatedBy).GreaterThan(0).WithMessage("Please input a valid createdBy id.");
 
         }
 

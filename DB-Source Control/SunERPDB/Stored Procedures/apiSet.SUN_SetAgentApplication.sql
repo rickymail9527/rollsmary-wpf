@@ -160,23 +160,20 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 		END
 		IF (@pActionType = 'U')
 		BEGIN
-			IF ISNULL(@pAgARecType, '') <> '' AND ISNULL(@pAgASubRecType, '') <> '' AND @pAgARecType <> @sAgARecType OR @pAgASubRecType <> @sAgASubRecType
+			IF (ISNULL(@pAgARecType, '') <> '' AND @pAgARecType <> @sAgARecType) OR (ISNULL(@pAgASubRecType, '') <> '' AND @pAgASubRecType <> @sAgASubRecType)
 			BEGIN
-			SELECT @pAgARecType, @pAgASubRecType
 				SET @pErrCode = 203;
 				SET @pErrMsg = 'The rec and sub rec type cannot be changed.';
 				RETURN;
 			END
 			ELSE IF @sIsCreator = 0 AND @sIsReviewer = 0 AND @sAgARecStatus = 'W' AND @pAgARecStatus IN ('W', 'P')
 			BEGIN
-			SELECT @pAgARecType, @pAgASubRecType
 				SET @pErrCode = 212;
 				SET @pErrMsg = 'Only creator and reviewer are allowed to edit the application at reviewing.';
 				RETURN;
 			END
 			ELSE IF @sIsCreator = 0 AND @sIsApprover = 0 AND @sAgARecStatus = 'P'
 			BEGIN
-			SELECT @pAgARecType, @pAgASubRecType
 				SET @pErrCode = 215;
 				SET @pErrMsg = 'Only creator and approver are allowed to edit the application at pending.';
 				RETURN;
