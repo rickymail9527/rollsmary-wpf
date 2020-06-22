@@ -8,6 +8,7 @@ CREATE  PROCEDURE [spa].[eOperateTranInsertUpdate](
 Remark: 用於SaveData  		@ActionOperate,@SaveData  function
 		修改為可以有N場N局(一個營運單可以有N場，一場可以有N局) 2017-1-8
 2020-06-18 OP#38809, 營運記錄 - 加入關聯單號
+2020-06-19 OP#38774,營運SMS - 客上2倍SMS報數
 */
     @pSessionInfo AS NVARCHAR(255) = '',
 	@pMainCompNo AS INT,
@@ -2028,6 +2029,19 @@ BEGIN
 			FROM dbo.eOperateTranSettleDtl otsd
 			INNER JOIN dbo.eOperateTranDtl otd ON otsd.wOperateTranDtlRID = otd.RowID AND otsd.wSectionNo = otd.wLastSectionNo
 			WHERE otd.RowID = @sOperateTranDtlRID
+
+			--2020-06-19 OP#38774,營運SMS - 客上2倍SMS報數
+			IF @sOrgDtlStatusOperate = '6' AND @sDtlStatusOperate = '10' --從要求離場變為離場
+			BEGIN
+				EXEC spa.SetProcessOperateSMSCustWinDoubleToOpsMan @pRefNo = @pRefNo,                 -- varchar(20)
+																   @pErrCode = @pRtnCode OUTPUT, -- int
+																   @pErrMsg = @pMsg OUTPUT    -- nvarchar(200)
+
+				IF @pRtnCode <> 0 
+				BEGIN
+					RAISERROR (@pMsg, 16, 1);
+				END
+			END
 		END
 		ELSE
 		BEGIN
@@ -2122,6 +2136,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sOperateTranTrip') IS NOT NULL
 				DROP TABLE #sOperateTranTrip				
 END
+
 
 
 
