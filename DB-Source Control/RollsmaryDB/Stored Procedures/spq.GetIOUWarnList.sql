@@ -565,7 +565,7 @@ BEGIN
 				Group by d.wIOURid
 			)
 			Insert into #sIOUPenalty_CurDate			
-				Select v.wLvlAgentCodeIn as wAgentCodeIn, SUM(IIF(i.wIOUType = 'CH',0, p.wDayPenalty)) --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
+				Select v.wLvlAgentCodeIn as wAgentCodeIn, SUM(IIF(ISNULL(i.wIOUType,'') = 'CH',0, p.wDayPenalty)) --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 					   -- ag.wAgentCodeIn as wDnAgentCodeIn, i.wAgentCodeIn as wDnAgentCodeInOrg, p.wIOURid, wDayPenalty
 				From TmpIOUPenaltyDaily p
 					inner join cteAllIOUTran i on i.RowID = p.wIOURid
@@ -645,7 +645,7 @@ BEGIN
 		  SELECT RowID, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		), TmpTotPenalty as (
 			Select wAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty From #sIOUPenalty i
-			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND t.wIOUType <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
+			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND ISNULL(t.wIOUType,'') <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 			Group by wAgentCodeIn
 		)
 		Insert into #sIOUWarnList
@@ -738,7 +738,7 @@ BEGIN
 		  SELECT RowID, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		),TmpTotPenalty as (
 			Select wDnAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty From #sIOUPenalty i
-			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND t.wIOUType <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
+			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND ISNULL(t.wIOUType,'') <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 			Group by wDnAgentCodeIn
 		)
 		Insert into #sIOUWarnList
@@ -777,7 +777,7 @@ BEGIN
 		  SELECT RowID, wRefNo, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		), TmpTotPenalty as (
 				Select wAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty From #sIOUPenalty i
-				INNER JOIN cteAllIOUTran t ON i.wIOURid = t.RowID AND i.wRefNo <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
+				INNER JOIN cteAllIOUTran t ON i.wIOURid = t.RowID AND ISNULL(t.wIOUType,'') <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 				Group by wAgentCodeIn
 		)
 		, TmpCreditList as (
@@ -987,7 +987,7 @@ BEGIN
 				Where p.wDayPenalty > 0
 					  And (i.wTranType In ('IO','CIO') or  
 						  (i.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)
-					  AND i.wIOUType <> 'CH'    --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
+					  AND ISNULL(i.wIOUType,'') <> 'CH'    --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 				Group by v.wLvlAgentCodeIn, p.wCurrCode				
 --Select * from #sIOUPenalty_CurDate					  
 		end
@@ -1060,7 +1060,7 @@ BEGIN
 		  SELECT RowID, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		),TmpTotPenalty as (
 			Select wAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty, wCurrCode From #sIOUPenalty_MC i
-			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND t.wIOUType <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
+			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND ISNULL(t.wIOUType,'') <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 			Group by wAgentCodeIn, wCurrCode
 		)
 		Insert into #sIOUWarnList
@@ -1161,7 +1161,7 @@ BEGIN
 		  SELECT RowID, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		), TmpTotPenalty as (
 			Select wDnAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty, wCurrCode From #sIOUPenalty_MC  i
-			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND t.wIOUType <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
+			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND ISNULL(t.wIOUType,'') <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 			Group by wDnAgentCodeIn, wCurrCode
 		)
 		Insert into #sIOUWarnList
@@ -1205,7 +1205,7 @@ BEGIN
 		  SELECT RowID, wIOUType FROM arch.vwIOUTran AS vit WHERE @sUseArcheIOUTran = 'Y'
 		), TmpTotPenalty as (
 			Select wAgentCodeIn, SUM(wDnTotPenalty) as wTotPenalty, wCurrCode From #sIOUPenalty_MC i
-			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND t.wIOUType <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
+			INNER JOIN cteAllIOUTran t on i.wIOURid = t.RowID AND ISNULL(t.wIOUType,'') <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 			Group by wAgentCodeIn, wCurrCode
 		)
 		, TmpCreditList as (
@@ -1661,7 +1661,7 @@ BEGIN
 						Set @sSMS_PenaltyDtlTmp = REPLACE(@sSMS_PenaltyDtlTmp, '<wCurrCodeName>', @cMultiCurr_CurrCodeName_Eng)
 					END --Set Common value
 					Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wRefNo>', isnull(@cRefNo, ''))
-					Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<PENALTY_DETAIL>', IIF(@cIOUType = 'CH','',isnull(@sSMS_PenaltyDtlTmp,'')))  --2020-06-19 OP#39092,個人借貸單不顯示罰息
+					Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<PENALTY_DETAIL>', IIF(ISNULL(@cIOUType,'') = 'CH','',isnull(@sSMS_PenaltyDtlTmp,'')))  --2020-06-19 OP#39092,個人借貸單不顯示罰息
 					--2017-03-22 Dtl不需要再分多貨幣了，一種貨幣對應一條記錄
 					--Dtl 轉為多貨幣顯示
 					--SET @sSMS_Dtl_MultiCurrAmt = '';
@@ -2116,7 +2116,7 @@ BEGIN
 					Select distinct s.wAgentCodeIn, m.wCName as wAgentCName, m.wLineGrp as wLineGrp
 					From #sIOUWarnList s inner join dbo.mAgent m on m.wAgentCodeIn = s.wAgentCodeIn
 					Where s.wRecType = 'DD' And s.wOverDueAmt = 0 and s.wPenalty > 0 
-					  AND s.wIOUType <> 'CH' --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
+					  AND ISNULL(s.wIOUType,'') <> 'CH' --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 				)		
 				Select s.wReportType, s.wAgentCode, s.wAgentCodeIn, convert(varchar(10), s.wCutOffDate,112) , s.wTotPenalty, wd.wLineGrp , m.wWrittenLang , m.wAgentCode_Display
 				From #sIOUWarnList s 					
@@ -2189,7 +2189,7 @@ BEGIN
 						LEFT JOIN dbo.mCurrency c ON c.wCurrCode = s.wCurrCode
 						INNER JOIN dbo.mCage ca ON ca.wCageCodeIn = s.wCageCodeIn
 						Where s.wRecType = 'DD_MC' And s.wOverDueAmt = 0 And s.wPenalty > 0 And s.wReportType = @cReportType And s.wAgentCodeIn = @cAgentCodeIn
-						    AND s.wIOUType <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
+						    AND ISNULL(s.wIOUType,'') <> 'CH'   --2020-06-19 OP#39092,不包括個人借貸單所產生的罰息
 						Order by s.wReportType, s.wDnSort1, s.wDnSort2, s.wDnSort3, s.wOverdueDay, s.wRecType, s.wRefNo
 					OPEN smsdtlcursor;
 					--FETCH NEXT FROM smsdtlcursor INTO @cCompName, @cRefNo, @cIOUAmt, @cOverDueDay
