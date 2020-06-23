@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -27354,6 +27354,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 公司支出.
+        /// </summary>
+        public static string txtCompExpend {
+            get {
+                return ResourceManager.GetString("txtCompExpend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 集團本日(萬).
         /// </summary>
         public static string txtCompGroupRollDailyAmt {
@@ -27368,6 +27377,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCompGroupRollMothlyAmt {
             get {
                 return ResourceManager.GetString("txtCompGroupRollMothlyAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 公司收入.
+        /// </summary>
+        public static string txtCompIncome {
+            get {
+                return ResourceManager.GetString("txtCompIncome", resourceCulture);
             }
         }
         
@@ -28034,6 +28052,150 @@ namespace RollsMary.Share.Resources {
         public static string txtContractNo {
             get {
                 return ResourceManager.GetString("txtContractNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客戶貢獻度.
+        /// </summary>
+        public static string txtContribution {
+            get {
+                return ResourceManager.GetString("txtContribution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股息 / 月息 / 現金回贈.
+        /// </summary>
+        public static string txtContribution_1 {
+            get {
+                return ResourceManager.GetString("txtContribution_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 資產回收不足 / 項目虧損.
+        /// </summary>
+        public static string txtContribution_10 {
+            get {
+                return ResourceManager.GetString("txtContribution_10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 其他豁免.
+        /// </summary>
+        public static string txtContribution_11 {
+            get {
+                return ResourceManager.GetString("txtContribution_11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 累計客人上下數.
+        /// </summary>
+        public static string txtContribution_12 {
+            get {
+                return ResourceManager.GetString("txtContribution_12", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 公司佔成收入.
+        /// </summary>
+        public static string txtContribution_13 {
+            get {
+                return ResourceManager.GetString("txtContribution_13", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 博彩借貸罰息.
+        /// </summary>
+        public static string txtContribution_14 {
+            get {
+                return ResourceManager.GetString("txtContribution_14", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 現金借貸利息.
+        /// </summary>
+        public static string txtContribution_15 {
+            get {
+                return ResourceManager.GetString("txtContribution_15", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股東分紅.
+        /// </summary>
+        public static string txtContribution_2 {
+            get {
+                return ResourceManager.GetString("txtContribution_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 佣金.
+        /// </summary>
+        public static string txtContribution_3 {
+            get {
+                return ResourceManager.GetString("txtContribution_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 禮遇.
+        /// </summary>
+        public static string txtContribution_4 {
+            get {
+                return ResourceManager.GetString("txtContribution_4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批佣金差收益.
+        /// </summary>
+        public static string txtContribution_5 {
+            get {
+                return ResourceManager.GetString("txtContribution_5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 補回特批佣金差.
+        /// </summary>
+        public static string txtContribution_6 {
+            get {
+                return ResourceManager.GetString("txtContribution_6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 豁免過期罰息.
+        /// </summary>
+        public static string txtContribution_7 {
+            get {
+                return ResourceManager.GetString("txtContribution_7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 博彩借貸本金回收不足.
+        /// </summary>
+        public static string txtContribution_8 {
+            get {
+                return ResourceManager.GetString("txtContribution_8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 現金借貸本金回收不足.
+        /// </summary>
+        public static string txtContribution_9 {
+            get {
+                return ResourceManager.GetString("txtContribution_9", resourceCulture);
             }
         }
         
@@ -67972,6 +68134,15 @@ namespace RollsMary.Share.Resources {
         public static string txtVietnam {
             get {
                 return ResourceManager.GetString("txtVietnam", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 越南皇冠.
+        /// </summary>
+        public static string txtVietnam_Contribution {
+            get {
+                return ResourceManager.GetString("txtVietnam_Contribution", resourceCulture);
             }
         }
         
