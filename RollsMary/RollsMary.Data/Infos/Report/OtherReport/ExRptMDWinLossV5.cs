@@ -165,73 +165,125 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 List<GetActionAuthority_ReportPermissionResult> LstPermission = _info.GetActionAuthority_ReportPermission("RMDWINLOSSRPTV5", _usrRid).ToList();
 
                 ///*
-                var _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
-                var _Task_UpLvAgentInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentInfo(pAgentCodeIn).ToList());
-                var _Task_UpLvAgentBossInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentBossInfo(pAgentCodeIn).ToList());
-                var _Task_MDAcctCompInfo = Task.Run(() => _info.GetRptMDV5EAgentMDCompInfo(pAgentCodeIn).ToList());
+                Task<List<GetRptMDV5WinLossInfoResult>> _Task_WLInfo = null;
+                Task<List<GetRptMDV5UpLvAgentInfoResult>> _Task_UpLvAgentInfo = null;
+                Task<List<GetRptMDV5UpLvAgentBossInfoResult>> _Task_UpLvAgentBossInfo = null;
+                Task<List<GetRptMDV5EAgentMDCompInfoResult>> _Task_MDAcctCompInfo = null;
+                Task<List<GetRptMDV4GamingProductResult>> _Task_GamingProduct = null;
+                Task<List<GetRptMDV4UnFinishedComplaintAdviceCntResult>> _Task_CountInfo = null;
+                Task<List<GetRptMDV4EAgentMDOtherInfoResult>> _Task_ProfileHistory = null;
+                Task<List<GetRptMDV4CheckInInfoResult>> _Task_CheckInInfo = null;
+                Task<List<GetRptMDV4LastTranLstResult>> _Task_LastTranLst = null;
+                Task<List<GetRptMDV4CreditControlContactResult>> _Task_CreditControlInfo = null;
+                Task<List<GetRptMDV4AgentFreezeAmtResult>> _Task_CreditControlFreezeAmtInfo = null;
+                Task<List<GetRptMDV4CreditControlContactLabelResult>> _Task_CreditControlLabel = null;
+                Task<List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult>> _Task_CreditControlExtSummary = null;
+                Task<List<GetRptMDAgentRelationResult>> _Task_AgentRelation = null;
+                Task<List<GetAgentCredit_AgentCodeIn_V2Result>> _Task_Credit = null;
+                Task<List<GetRptMDV4WinLossMthDtlResult>> _Task_ALLMDDtl = null;
+                Task<List<GetRptMDV4LabelResult>> _Task_MDLabel = null;
+                Task<List<GetAgentContactCountResult>> _Task_ContactCount = null;
+                Task<List<GetAgentContactDtlResult>> _Task_ContactDtl = null;
+                Task<List<GetRptMDGiftResult>> _Task_MDGift = null;
+                Task _Task_SuggestCompAmt = null;
+                Task<List<GetMDAssetByCurrCodeV2Result>> _Task_MDAsset = null;
+                Task<List<GetMDLastCheckInInfoResult>> _Task_MDLastCheckIn = null;
+                Task<List<GetAgentPointExp_V2Result>> _Task_MDPoint = null;
+                Task<List<GetMDCreditHistoryResult>> _Task_MDCreditHistory = null;
+                Task<List<SUNCRM_GetAgentFundFlowSummaryResult>> _Task_AgentFundFlow1 = null;
+                Task<List<SUNCRM_GetAgentFundFlowSummaryResult>> _Task_AgentFundFlow2 = null;
+                Task<List<SUNCRM_GetAgentFundFlowSummaryResult>> _Task_AgentFundFlow3 = null;
+                Task<List<SUNCRM_GetAgentFundFlowSummaryResult>> _Task_AgentFundFlowTotal = null;
+                Task<List<GetRptMDWinLossInfo_AchieveChartResult>> _Task_AchieveChart = null;
+                Task<List<GetSysTable_ByItemCodeResult>> _Task_GetFolder = null;
+                Task<List<GetUsr_ByRowIDResult>> _Task_GetUsr = null;
+                Task<List<GetFollowTeamMember_ByAgentCodeInResult>> _Task_GetTeamFollow = null;
+                Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>> _Task_GetAgentPreferenceAndInterestV2_Master = null;
+                Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>> _Task_GetAgentPreferenceAndInterestV2_Details = null;
+                Task<List<GetRptMDComplaintNAdviceResult>> _Task_GetRptMDComplaintNAdvice = null;
+                Task<List<GetRptMDV4ContactLstResult>> _Task_GetRptMDV4ContactLst = null;
+                Task<List<GetRptMDV4GiftLstResult>> _Task_GetRptMDV4GiftLst = null;
+                Task<List<GetRptMDV4CorpEventLstResult>> _Task_GetRptMDV4CorpEventLst = null;
+                Task<List<GetRptMDV4ForeignTourLstResult>> _Task_GetRptMDV4ForeignTourLst = null;
+                Task<List<GetRptMDV4UnFinishedComplaintLstResult>> _Task_GetRptMDV4UnFinishedComplaintLst = null;
+                Task<List<GetRptMDV4UnFinishedComplaintFollowResult>> _Task_GetRptMDV4UnFinishedComplaintFollow = null;
+                Task<List<GetRptMDV4UnFinishedAdviceLstResult>> _Task_GetRptMDV4UnFinishedAdvice = null;
+                Task<List<SUNCRM_GetAgentExpensesForMDV5Result>> _Task_GetAgentExpenses = null;
+                Task<List<GetRptMDV4ExpCatRankResult>> _Task_GetRptMDV4ExpCatRank = null;
+                Task<List<GetRptMDV4ExpRecordLstResult>> _Task_GetRptMDV4ExpRecordLst = null;
+                Task<List<GetRptMDV4CreditSummaryResult>> _Task_GetRptMDV4CreditSummary = null;
+                Task<List<GetRptMDV4CreditHistoryResult>> _Task_GetRptMDV4CreditHistory = null;
+                Task<List<GetRptMDV4CreditDocLstResult>> _Task_GetRptMDV4CreditDocLst = null;
+                Task<List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult>> _Task_GetRptMDV4AgentProgramRecord = null;
 
-                var _Task_GamingProduct = Task.Run(() => _info.GetRptMDV4GamingProduct(pAgentCodeIn, pShowSubLevel).ToList());
 
-                var _Task_CountInfo = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintAdviceCnt(pAgentCodeIn).ToList());
-                var _Task_ProfileHistory = Task.Run(() => _info.GetRptMDV4EAgentMDOtherInfo(pAgentCodeIn).ToList());
+                //var _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
+                //var _Task_UpLvAgentInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentInfo(pAgentCodeIn).ToList());
+                //var _Task_UpLvAgentBossInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentBossInfo(pAgentCodeIn).ToList());
+                //var _Task_MDAcctCompInfo = Task.Run(() => _info.GetRptMDV5EAgentMDCompInfo(pAgentCodeIn).ToList());
 
-                var _Task_CheckInInfo = Task.Run(() => _info.GetRptMDV4CheckInInfo(pAgentCodeIn).ToList());
+                //var _Task_GamingProduct = Task.Run(() => _info.GetRptMDV4GamingProduct(pAgentCodeIn, pShowSubLevel).ToList());
 
-                var _Task_LastTranLst = Task.Run(() => _info.GetRptMDV4LastTranLst(pAgentCodeIn).ToList());
+                //var _Task_CountInfo = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintAdviceCnt(pAgentCodeIn).ToList());
+                //var _Task_ProfileHistory = Task.Run(() => _info.GetRptMDV4EAgentMDOtherInfo(pAgentCodeIn).ToList());
 
-                var _Task_CreditControlInfo = Task.Run(() => _info.GetRptMDV4CreditControlContact(pAgentCodeIn).ToList());
-                var _Task_CreditControlFreezeAmtInfo = Task.Run(() => _info.GetRptMDV4AgentFreezeAmt(pAgentCodeIn).ToList());
-                var _Task_CreditControlLabel = Task.Run(() => _info.GetRptMDV4CreditControlContactLabel(pAgentCodeIn).ToList());
-                var _Task_CreditControlExtSummary = Task.Run(() => _info.GetRptMDV4CreditControlExtSummary(pAgentCodeIn).ToList());
+                //var _Task_CheckInInfo = Task.Run(() => _info.GetRptMDV4CheckInInfo(pAgentCodeIn).ToList());
+
+                //var _Task_LastTranLst = Task.Run(() => _info.GetRptMDV4LastTranLst(pAgentCodeIn).ToList());
+
+                //var _Task_CreditControlInfo = Task.Run(() => _info.GetRptMDV4CreditControlContact(pAgentCodeIn).ToList());
+                //var _Task_CreditControlFreezeAmtInfo = Task.Run(() => _info.GetRptMDV4AgentFreezeAmt(pAgentCodeIn).ToList());
+                //var _Task_CreditControlLabel = Task.Run(() => _info.GetRptMDV4CreditControlContactLabel(pAgentCodeIn).ToList());
+                //var _Task_CreditControlExtSummary = Task.Run(() => _info.GetRptMDV4CreditControlExtSummary(pAgentCodeIn).ToList());
 
 
-                var _Task_AgentRelation = Task.Run(() => _info.GetRptMDAgentRelation(pAgentCodeIn, 'N').ToList());
-                var _Task_Credit = Task.Run(() => _info.GetAgentCreditV2(pAgentCodeIn).ToList());
-                var _Task_ALLMDDtl = Task.Run(() => _info.GetRptMDV4WinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList());
-                //var _Task_MDDtl = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, pYear).ToList());
-                //var _Task_MDDtl2 = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, DateTime.Today.AddYears(-1).Year.ToString()).ToList());
-                //var _Task_CreditPreset = Task.Run(() => _info.GetAgentCreditPreset_AgentCodeIn(pAgentCodeIn).ToList());
-                var _Task_MDLabel = Task.Run(() => _info.GetRptMDV4Label(pAgentCodeIn).ToList());
-                var _Task_ContactCount = Task.Run(() => _info.GetAgentContactCount(pAgentCodeIn, "zh-tw").ToList());
-                var _Task_ContactDtl = Task.Run(() => _info.GetAgentContactDtl(pAgentCodeIn, 10, "zh-tw").ToList());
-                var _Task_MDGift = Task.Run(() => _info.GetRptMDGift(pAgentCodeIn).ToList());
-                var _Task_SuggestCompAmt = Task.Run(() => _info.GetSuggestCompAmount(pAgentCodeIn, pYear + currentDate.Month.ToString(), ref _pCompAmount, ref _pThisMthCompAmount));
-                // var _Task_AgentMthBal = Task.Run(() => _info.GetMDWinLossAgentMthBal(pYear, pAgentCodeIn, "").ToList());
-                var _Task_MDAsset = Task.Run(() => _info.GetMDAssetByCurrCodeV2(pAgentCodeIn, pYear, pMonth, pShowSubLevel).ToList());
-                var _Task_MDLastCheckIn = Task.Run(() => _info.GetMDLastCheckInInfo(pAgentCodeIn).ToList());
-                var _Task_MDPoint = Task.Run(() => _info.GetAgentPointExp_V2(pYear + pMonth, pAgentCodeIn, LoginInfo.wLineGrp).ToList());
-                var _Task_MDCreditHistory = Task.Run(() => _info.GetMDCreditHistory(pYear + pMonth, pAgentCodeIn).ToList());
-                var _Task_AgentFundFlow1 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMonth3));
-                var _Task_AgentFundFlow2 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMonth2));
-                var _Task_AgentFundFlow3 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYear + pMonth));
-                var _Task_AgentFundFlowTotal = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, ""));
-                var _Task_AchieveChart = Task.Run(() => _info.GetRptMDWinLossInfo_AchieveChart(pAgentCodeIn, pYear + pMonth, pShowSubLevel));
-                var _Task_GetFolder = Task.Run(() => _info.GetSysTable_ByItemCode("TEMP_CHART_REPORT_FOLDER"));
-                var _Task_GetUsr = Task.Run(() => _info.GetUsr_ByRowID(_usrRid));
-                var _Task_GetTeamFollow = Task.Run(() => _info.GetFollowTeamMember_ByAgentCodeIn(pAgentCodeIn, ""));
+                //var _Task_AgentRelation = Task.Run(() => _info.GetRptMDAgentRelation(pAgentCodeIn, 'N').ToList());
+                //var _Task_Credit = Task.Run(() => _info.GetAgentCreditV2(pAgentCodeIn).ToList());
+                //var _Task_ALLMDDtl = Task.Run(() => _info.GetRptMDV4WinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList());
+                ////var _Task_MDDtl = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, pYear).ToList());
+                ////var _Task_MDDtl2 = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, DateTime.Today.AddYears(-1).Year.ToString()).ToList());
+                ////var _Task_CreditPreset = Task.Run(() => _info.GetAgentCreditPreset_AgentCodeIn(pAgentCodeIn).ToList());
+                //var _Task_MDLabel = Task.Run(() => _info.GetRptMDV4Label(pAgentCodeIn).ToList());
+                //var _Task_ContactCount = Task.Run(() => _info.GetAgentContactCount(pAgentCodeIn, "zh-tw").ToList());
+                //var _Task_ContactDtl = Task.Run(() => _info.GetAgentContactDtl(pAgentCodeIn, 10, "zh-tw").ToList());
+                //var _Task_MDGift = Task.Run(() => _info.GetRptMDGift(pAgentCodeIn).ToList());
+                //var _Task_SuggestCompAmt = Task.Run(() => _info.GetSuggestCompAmount(pAgentCodeIn, pYear + currentDate.Month.ToString(), ref _pCompAmount, ref _pThisMthCompAmount));
+                //// var _Task_AgentMthBal = Task.Run(() => _info.GetMDWinLossAgentMthBal(pYear, pAgentCodeIn, "").ToList());
+                //var _Task_MDAsset = Task.Run(() => _info.GetMDAssetByCurrCodeV2(pAgentCodeIn, pYear, pMonth, pShowSubLevel).ToList());
+                //var _Task_MDLastCheckIn = Task.Run(() => _info.GetMDLastCheckInInfo(pAgentCodeIn).ToList());
+                //var _Task_MDPoint = Task.Run(() => _info.GetAgentPointExp_V2(pYear + pMonth, pAgentCodeIn, LoginInfo.wLineGrp).ToList());
+                //var _Task_MDCreditHistory = Task.Run(() => _info.GetMDCreditHistory(pYear + pMonth, pAgentCodeIn).ToList());
+                //var _Task_AgentFundFlow1 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMonth3));
+                //var _Task_AgentFundFlow2 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMonth2));
+                //var _Task_AgentFundFlow3 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYear + pMonth));
+                //var _Task_AgentFundFlowTotal = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, ""));
+                //var _Task_AchieveChart = Task.Run(() => _info.GetRptMDWinLossInfo_AchieveChart(pAgentCodeIn, pYear + pMonth, pShowSubLevel));
+                //var _Task_GetFolder = Task.Run(() => _info.GetSysTable_ByItemCode("TEMP_CHART_REPORT_FOLDER"));
+                //var _Task_GetUsr = Task.Run(() => _info.GetUsr_ByRowID(_usrRid));
+                //var _Task_GetTeamFollow = Task.Run(() => _info.GetFollowTeamMember_ByAgentCodeIn(pAgentCodeIn, ""));
 
-                var _Task_GetAgentPreferenceAndInterestV2_Master = Task.Run(() => _info.SUNCRM_GetAgentPreferenceAndInterestV2_Master());
-                var _Task_GetAgentPreferenceAndInterestV2_Details = Task.Run(() => _info.SUNCRM_GetAgentPreferenceAndInterestV2_Details(pAgentCodeIn));
+                //var _Task_GetAgentPreferenceAndInterestV2_Master = Task.Run(() => _info.SUNCRM_GetAgentPreferenceAndInterestV2_Master());
+                //var _Task_GetAgentPreferenceAndInterestV2_Details = Task.Run(() => _info.SUNCRM_GetAgentPreferenceAndInterestV2_Details(pAgentCodeIn));
 
-                var _Task_GetRptMDComplaintNAdvice = Task.Run(() => _info.GetRptMDComplaintNAdvice(pAgentCodeIn));
-                var _Task_GetRptMDV4ContactLst = Task.Run(() => _info.GetRptMDV4ContactLst(pAgentCodeIn));
-                var _Task_GetRptMDV4GiftLst = Task.Run(() => _info.GetRptMDV4GiftLst(pAgentCodeIn));
-                var _Task_GetRptMDV4CorpEventLst = Task.Run(() => _info.GetRptMDV4CorpEventLst(pAgentCodeIn));
-                var _Task_GetRptMDV4ForeignTourLst = Task.Run(() => _info.GetRptMDV4ForeignTourLst(pAgentCodeIn));
-                var _Task_GetRptMDV4UnFinishedComplaintLst = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintLst(pAgentCodeIn));
-                var _Task_GetRptMDV4UnFinishedComplaintFollow = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintFollow(pAgentCodeIn));
-                var _Task_GetRptMDV4UnFinishedAdvice = Task.Run(() => _info.GetRptMDV4UnFinishedAdviceLst(pAgentCodeIn));
+                //var _Task_GetRptMDComplaintNAdvice = Task.Run(() => _info.GetRptMDComplaintNAdvice(pAgentCodeIn));
+                //var _Task_GetRptMDV4ContactLst = Task.Run(() => _info.GetRptMDV4ContactLst(pAgentCodeIn));
+                //var _Task_GetRptMDV4GiftLst = Task.Run(() => _info.GetRptMDV4GiftLst(pAgentCodeIn));
+                //var _Task_GetRptMDV4CorpEventLst = Task.Run(() => _info.GetRptMDV4CorpEventLst(pAgentCodeIn));
+                //var _Task_GetRptMDV4ForeignTourLst = Task.Run(() => _info.GetRptMDV4ForeignTourLst(pAgentCodeIn));
+                //var _Task_GetRptMDV4UnFinishedComplaintLst = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintLst(pAgentCodeIn));
+                //var _Task_GetRptMDV4UnFinishedComplaintFollow = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintFollow(pAgentCodeIn));
+                //var _Task_GetRptMDV4UnFinishedAdvice = Task.Run(() => _info.GetRptMDV4UnFinishedAdviceLst(pAgentCodeIn));
 
-                var _Task_GetAgentExpenses = Task.Run(() => _info.SUNCRM_GetAgentExpensesForMDV5(pAgentCodeIn));
-                var _Task_GetRptMDV4ExpCatRank = Task.Run(() => _info.GetRptMDV4ExpCatRank(pAgentCodeIn));
-                var _Task_GetRptMDV4ExpRecordLst = Task.Run(() => _info.GetRptMDV4ExpRecordLst(pAgentCodeIn));
+                //var _Task_GetAgentExpenses = Task.Run(() => _info.SUNCRM_GetAgentExpensesForMDV5(pAgentCodeIn));
+                //var _Task_GetRptMDV4ExpCatRank = Task.Run(() => _info.GetRptMDV4ExpCatRank(pAgentCodeIn));
+                //var _Task_GetRptMDV4ExpRecordLst = Task.Run(() => _info.GetRptMDV4ExpRecordLst(pAgentCodeIn));
 
-                var _Task_GetRptMDV4CreditSummary = Task.Run(() => _info.GetRptMDV4CreditSummary(pAgentCodeIn));
-                var _Task_GetRptMDV4CreditHistory = Task.Run(() => _info.GetRptMDV4CreditHistory(pAgentCodeIn, pYearMth));
-                var _Task_GetRptMDV4CreditDocLst = Task.Run(() => _info.GetRptMDV4CreditDocLst(pAgentCodeIn));
+                //var _Task_GetRptMDV4CreditSummary = Task.Run(() => _info.GetRptMDV4CreditSummary(pAgentCodeIn));
+                //var _Task_GetRptMDV4CreditHistory = Task.Run(() => _info.GetRptMDV4CreditHistory(pAgentCodeIn, pYearMth));
+                //var _Task_GetRptMDV4CreditDocLst = Task.Run(() => _info.GetRptMDV4CreditDocLst(pAgentCodeIn));
 
                 //參加Program記錄
-                var _Task_GetRptMDV4AgentProgramRecord = Task.Run(() => _info.GetRptMDV4AgentProgramRecord(pAgentCodeIn).ToList());
+                //var _Task_GetRptMDV4AgentProgramRecord = Task.Run(() => _info.GetRptMDV4AgentProgramRecord(pAgentCodeIn).ToList());
                 //*/
 
                 List<Task> _taskLst = new List<Task>();
@@ -239,114 +291,242 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     //LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo, 
                     //LstGetRptMDV4CreditSummary, LstUpLvAgentBossInfo, UpLvAgentBossInfo
                     _IsProfilePermission = true;
-                    //var _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
-                    //_taskLst.Add(_Task_WLInfo);
-                    //var _Task_MDLabel = Task.Run(() => _info.GetRptMDV4Label(pAgentCodeIn).ToList());
-                    //_taskLst.Add(_Task_MDLabel);
-                    //var _Task_AgentRelation = Task.Run(() => _info.GetRptMDAgentRelation(pAgentCodeIn, 'N').ToList());
-                    //_taskLst.Add(_Task_AgentRelation);
-                    //var _Task_GetTeamFollow = Task.Run(() => _info.GetFollowTeamMember_ByAgentCodeIn(pAgentCodeIn, ""));
-                    //_taskLst.Add(_Task_GetTeamFollow);
-                    //var _Task_MDAcctCompInfo = Task.Run(() => _info.GetRptMDV5EAgentMDCompInfo(pAgentCodeIn).ToList());
-                    //_taskLst.Add(_Task_MDAcctCompInfo);
-                    //var _Task_GamingProduct = Task.Run(() => _info.GetRptMDV4GamingProduct(pAgentCodeIn, pShowSubLevel).ToList());
-                    //_taskLst.Add(_Task_GamingProduct);
-                    //var _Task_CountInfo = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintAdviceCnt(pAgentCodeIn).ToList());
-                    //_taskLst.Add(_Task_CountInfo);
-                    //var _Task_ProfileHistory = Task.Run(() => _info.GetRptMDV4EAgentMDOtherInfo(pAgentCodeIn).ToList());
-                    //_taskLst.Add(_Task_ProfileHistory);
-                    //var _Task_UpLvAgentInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentInfo(pAgentCodeIn).ToList());
-                    //_taskLst.Add(_Task_UpLvAgentInfo);
-                    //var _Task_GetRptMDV4CreditSummary = Task.Run(() => _info.GetRptMDV4CreditSummary(pAgentCodeIn));
-                    //_taskLst.Add(_Task_GetRptMDV4CreditSummary);
-                    //var _Task_UpLvAgentBossInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentBossInfo(pAgentCodeIn).ToList());
-                    //_taskLst.Add(_Task_UpLvAgentBossInfo);
+                    _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
+                    _taskLst.Add(_Task_WLInfo);
+                    _Task_MDLabel = Task.Run(() => _info.GetRptMDV4Label(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_MDLabel);
+                    _Task_AgentRelation = Task.Run(() => _info.GetRptMDAgentRelation(pAgentCodeIn, 'N').ToList());
+                    _taskLst.Add(_Task_AgentRelation);
+                    _Task_GetTeamFollow = Task.Run(() => _info.GetFollowTeamMember_ByAgentCodeIn(pAgentCodeIn, ""));
+                    _taskLst.Add(_Task_GetTeamFollow);
+                    _Task_MDAcctCompInfo = Task.Run(() => _info.GetRptMDV5EAgentMDCompInfo(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_MDAcctCompInfo);
+                    _Task_GamingProduct = Task.Run(() => _info.GetRptMDV4GamingProduct(pAgentCodeIn, pShowSubLevel).ToList());
+                    _taskLst.Add(_Task_GamingProduct);
+                    _Task_CountInfo = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintAdviceCnt(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_CountInfo);
+                    _Task_ProfileHistory = Task.Run(() => _info.GetRptMDV4EAgentMDOtherInfo(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_ProfileHistory);
+                    _Task_UpLvAgentInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentInfo(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_UpLvAgentInfo);
+                    _Task_GetRptMDV4CreditSummary = Task.Run(() => _info.GetRptMDV4CreditSummary(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4CreditSummary);
+                    _Task_UpLvAgentBossInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentBossInfo(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_UpLvAgentBossInfo);
                 }
 
-                //Task[] _Task = _taskLst.ToArray();
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_REQUEST" && pRequestFlag == "Y").Any()) {
+                    //LsGetRptMDV4UnFinishedComplaint, LsGetRptMDV4UnFinishedComplaintFollow, GetRptMDV4UnFinishedAdviceLst
+                    _IsRequestPermission = true;
+                    _Task_GetRptMDV4UnFinishedComplaintLst = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4UnFinishedComplaintLst);
+                    _Task_GetRptMDV4UnFinishedComplaintFollow = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintFollow(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4UnFinishedComplaintFollow);
+                    _Task_GetRptMDV4UnFinishedAdvice = Task.Run(() => _info.GetRptMDV4UnFinishedAdviceLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4UnFinishedAdvice);
+                }
 
-                //Task.WaitAll(_Task);
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PERFORMANCE" && pPerformanceFlag == "Y").Any()) {
+                    //AllLstMDDtl,LstAchieveChart
+                    _IsPerformancePermission = true;
+                    _Task_ALLMDDtl = Task.Run(() => _info.GetRptMDV4WinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList());
+                    _taskLst.Add(_Task_ALLMDDtl);
+                    _Task_AchieveChart = Task.Run(() => _info.GetRptMDWinLossInfo_AchieveChart(pAgentCodeIn, pYear + pMonth, pShowSubLevel));
+                    _taskLst.Add(_Task_AchieveChart);
+                }
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_CHECKIN" && pCheckInFlag == "Y").Any()) {
+                    //LstCheckInInfo, LstLastTran, LstMDInfo
+                    _IsCheckInPermission = true;
+                    _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
+                    _taskLst.Add(_Task_WLInfo);
+                    _Task_CheckInInfo = Task.Run(() => _info.GetRptMDV4CheckInInfo(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_CheckInInfo);
+                    _Task_LastTranLst = Task.Run(() => _info.GetRptMDV4LastTranLst(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_LastTranLst);
+                }
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_CREDIT" && pCreditFlag == "Y").Any()) {
+                    //LstGetRptMDV4CreditDocLst,LstGetRptMDV4CreditHistory,LstGetRptMDV4CreditHistory
+                    _IsCreditPermission = true;
+                    _Task_GetRptMDV4CreditSummary = Task.Run(() => _info.GetRptMDV4CreditSummary(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4CreditSummary);
+                    _Task_GetRptMDV4CreditHistory = Task.Run(() => _info.GetRptMDV4CreditHistory(pAgentCodeIn, pYearMth));
+                    _taskLst.Add(_Task_GetRptMDV4CreditHistory);
+                    _Task_GetRptMDV4CreditDocLst = Task.Run(() => _info.GetRptMDV4CreditDocLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4CreditDocLst);
+                }
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_ASSETS" && pAssetsFlag == "Y").Any()) {
+                    //LstCreditControlExtSummary,LstCreditControlInfo,LstCreditControlLabel,LstCreditControlFreezeAmtInfo,LstMDAsset,LstAgentFundFlow1,LstAgentFundFlow2,LstAgentFundFlow3,LstAgentFundFlowTotal
+                    _IsAssetsPermission = true;
+                    _Task_CreditControlExtSummary = Task.Run(() => _info.GetRptMDV4CreditControlExtSummary(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_CreditControlExtSummary);
+                    _Task_CreditControlInfo = Task.Run(() => _info.GetRptMDV4CreditControlContact(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_CreditControlInfo);
+                    _Task_CreditControlLabel = Task.Run(() => _info.GetRptMDV4CreditControlContactLabel(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_CreditControlLabel);
+                    _Task_CreditControlFreezeAmtInfo = Task.Run(() => _info.GetRptMDV4AgentFreezeAmt(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_CreditControlFreezeAmtInfo);
+                    _Task_MDAsset = Task.Run(() => _info.GetMDAssetByCurrCodeV2(pAgentCodeIn, pYear, pMonth, pShowSubLevel).ToList());
+                    _taskLst.Add(_Task_MDAsset);
+                    _Task_AgentFundFlow1 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMonth3));
+                    _taskLst.Add(_Task_AgentFundFlow1);
+                    _Task_AgentFundFlow2 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMonth2));
+                    _taskLst.Add(_Task_AgentFundFlow2);
+                    _Task_AgentFundFlow3 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYear + pMonth));
+                    _taskLst.Add(_Task_AgentFundFlow3);
+                    _Task_AgentFundFlowTotal = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, ""));
+                    _taskLst.Add(_Task_AgentFundFlowTotal);
+                }
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_EXPENSES" && pExpensesFlag == "Y").Any()) {
+                    //GetAgentExpensesLst,GetRptMDV4ExpCatRankLst,GetRptMDV4ExpRecordLst,LstMDpoint
+                    _IsExpensesPermission = true;
+                    _Task_GetAgentExpenses = Task.Run(() => _info.SUNCRM_GetAgentExpensesForMDV5(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetAgentExpenses);
+                    _Task_GetRptMDV4ExpCatRank = Task.Run(() => _info.GetRptMDV4ExpCatRank(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4ExpCatRank);
+                    _Task_GetRptMDV4ExpRecordLst = Task.Run(() => _info.GetRptMDV4ExpRecordLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4ExpRecordLst);
+                    _Task_MDPoint = Task.Run(() => _info.GetAgentPointExp_V2(pYear + pMonth, pAgentCodeIn, LoginInfo.wLineGrp).ToList());
+                    _taskLst.Add(_Task_MDPoint);
+                }
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROVIDESERVICE" && pProvideServiceFlag == "Y").Any()) {
+                    //LsGetRptMDV4Contact,LsGetRptMDV4Gift
+                    _IsProvideServicePermission = true;
+                    _Task_GetRptMDV4ContactLst = Task.Run(() => _info.GetRptMDV4ContactLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4ContactLst);
+                    _Task_GetRptMDV4GiftLst = Task.Run(() => _info.GetRptMDV4GiftLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4GiftLst);
+                }
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PREFERENCE" && pPreferenceFlag == "Y").Any()) {
+                    //LsGetRptMDV4CorpEvent,LsGetRptMDV4ForeignTour 
+                    _IsPreferencePermission = true;
+                    _Task_GetRptMDV4CorpEventLst = Task.Run(() => _info.GetRptMDV4CorpEventLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4CorpEventLst);
+                    _Task_GetRptMDV4ForeignTourLst = Task.Run(() => _info.GetRptMDV4ForeignTourLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4ForeignTourLst);
+                }
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_LOYALTYRATING" && pLoyaltyRatingFlag == "Y").Any()) {
+                    //LsGetRptMDV4CorpEvent,LsGetRptMDV4ForeignTour 
+                    _IsLoyaltyRatingPermission = true;
+                    _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
+                    _taskLst.Add(_Task_WLInfo);
+                    _Task_ProfileHistory = Task.Run(() => _info.GetRptMDV4EAgentMDOtherInfo(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_ProfileHistory);
+                }
+
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROGRAMROLLINGRECORD" && pProgramRollingRecordFlag == "Y").Any()) {
+                    //LstGetRptMDV4AgentProgramRecordLst 
+                    _IsProgramRollingPermission = true;
+                    _Task_GetRptMDV4AgentProgramRecord = Task.Run(() => _info.GetRptMDV4AgentProgramRecord(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_GetRptMDV4AgentProgramRecord);
+                }
+
+
+
+
+
+                Task[] _Task = _taskLst.ToArray();
+                if (_Task.Count() > 0) {
+                    Task.WaitAll(_Task);
+                }
 
 
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check Start DB");
-                Task.WaitAll(_Task_WLInfo, _Task_UpLvAgentInfo, _Task_UpLvAgentBossInfo, _Task_Credit, _Task_AgentRelation, _Task_Credit, _Task_ALLMDDtl, /*_Task_MDDtl, _Task_MDDtl2,*/ _Task_MDLabel, _Task_ContactCount, _Task_ContactDtl, _Task_MDGift, _Task_SuggestCompAmt, _Task_MDAsset, _Task_MDLastCheckIn,
-                    _Task_MDPoint, _Task_MDCreditHistory, _Task_AgentFundFlow1, _Task_AgentFundFlow2, _Task_AgentFundFlow3, _Task_AgentFundFlowTotal, _Task_AchieveChart, _Task_GetFolder, _Task_GetUsr, _Task_GetTeamFollow,
-                    _Task_GetAgentPreferenceAndInterestV2_Master, _Task_GetAgentPreferenceAndInterestV2_Details, _Task_GetRptMDComplaintNAdvice,
-                    _Task_GetRptMDV4CreditSummary, _Task_GetRptMDV4CreditHistory, _Task_GetRptMDV4CreditDocLst, _Task_GetRptMDV4AgentProgramRecord);
+                //Task.WaitAll(_Task_WLInfo, _Task_UpLvAgentInfo, _Task_UpLvAgentBossInfo, _Task_Credit, _Task_AgentRelation, _Task_Credit, _Task_ALLMDDtl, /*_Task_MDDtl, _Task_MDDtl2,*/ _Task_MDLabel, _Task_ContactCount, _Task_ContactDtl, _Task_MDGift, _Task_SuggestCompAmt, _Task_MDAsset, _Task_MDLastCheckIn,
+                //    _Task_MDPoint, _Task_MDCreditHistory, _Task_AgentFundFlow1, _Task_AgentFundFlow2, _Task_AgentFundFlow3, _Task_AgentFundFlowTotal, _Task_AchieveChart, _Task_GetFolder, _Task_GetUsr, _Task_GetTeamFollow,
+                //    _Task_GetAgentPreferenceAndInterestV2_Master, _Task_GetAgentPreferenceAndInterestV2_Details, _Task_GetRptMDComplaintNAdvice,
+                //    _Task_GetRptMDV4CreditSummary, _Task_GetRptMDV4CreditHistory, _Task_GetRptMDV4CreditDocLst, _Task_GetRptMDV4AgentProgramRecord);
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check END DB");
 
 
-                List<GetRptMDV5WinLossInfoResult> LstMDInfo = _Task_WLInfo.Result;
-                List<GetRptMDV5UpLvAgentInfoResult> LstUpLvAgentInfo = _Task_UpLvAgentInfo.Result;
-                List<GetRptMDV5UpLvAgentBossInfoResult> LstUpLvAgentBossInfo = _Task_UpLvAgentBossInfo.Result;
-                List<GetRptMDV5EAgentMDCompInfoResult> LstProfileAcctCompInfo = _Task_MDAcctCompInfo.Result;
-                List<GetRptMDV4GamingProductResult> LstGamingProduct = _Task_GamingProduct.Result;
-                List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo = _Task_CountInfo.Result;
-                List<GetRptMDV4EAgentMDOtherInfoResult> LstProfileHistory = _Task_ProfileHistory.Result;
-                List<GetRptMDV4CheckInInfoResult> LstCheckInInfo = _Task_CheckInInfo.Result;
-                List<GetRptMDV4LastTranLstResult> LstLastTran = _Task_LastTranLst.Result;
+                List<GetRptMDV5WinLossInfoResult> LstMDInfo = _Task_WLInfo != null ? _Task_WLInfo.Result : new List<GetRptMDV5WinLossInfoResult>();
+                List<GetRptMDV5UpLvAgentInfoResult> LstUpLvAgentInfo = _Task_UpLvAgentInfo != null ? _Task_UpLvAgentInfo.Result : new List<GetRptMDV5UpLvAgentInfoResult>();
+                List<GetRptMDV5UpLvAgentBossInfoResult> LstUpLvAgentBossInfo = _Task_UpLvAgentBossInfo != null ? _Task_UpLvAgentBossInfo.Result : new List<GetRptMDV5UpLvAgentBossInfoResult>();
+                List<GetRptMDV5EAgentMDCompInfoResult> LstProfileAcctCompInfo = _Task_MDAcctCompInfo != null ? _Task_MDAcctCompInfo.Result : new List<GetRptMDV5EAgentMDCompInfoResult>();
+                List<GetRptMDV4GamingProductResult> LstGamingProduct = _Task_GamingProduct != null ? _Task_GamingProduct.Result : new List<GetRptMDV4GamingProductResult>();
+                List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo = _Task_CountInfo != null ? _Task_CountInfo.Result : new List<GetRptMDV4UnFinishedComplaintAdviceCntResult>();
+                List<GetRptMDV4EAgentMDOtherInfoResult> LstProfileHistory = _Task_ProfileHistory != null ? _Task_ProfileHistory.Result : new List<GetRptMDV4EAgentMDOtherInfoResult>();
+                List<GetRptMDV4CheckInInfoResult> LstCheckInInfo = _Task_CheckInInfo != null ? _Task_CheckInInfo.Result : new List<GetRptMDV4CheckInInfoResult>();
+                List<GetRptMDV4LastTranLstResult> LstLastTran = _Task_LastTranLst != null ? _Task_LastTranLst.Result : new List<GetRptMDV4LastTranLstResult>();
 
-                List<GetRptMDAgentRelationResult> LstAgentRelation = _Task_AgentRelation.Result;
-                List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit = _Task_Credit.Result;
-                List<GetRptMDV4WinLossMthDtlResult> AllLstMDDtl = _Task_ALLMDDtl.Result;
+                List<GetRptMDAgentRelationResult> LstAgentRelation = _Task_AgentRelation != null ? _Task_AgentRelation.Result : new List<GetRptMDAgentRelationResult>();
+                List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit = _Task_Credit != null ? _Task_Credit.Result : new List<GetAgentCredit_AgentCodeIn_V2Result>();
+                List<GetRptMDV4WinLossMthDtlResult> AllLstMDDtl = _Task_ALLMDDtl != null ? _Task_ALLMDDtl.Result : new List<GetRptMDV4WinLossMthDtlResult>();
                 //List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl = _Task_MDDtl.Result;
                 //List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl2 = _Task_MDDtl2.Result;
-                List<GetRptMDV4LabelResult> LstAgentLabel = _Task_MDLabel.Result;
-                List<GetAgentContactCountResult> LstContactCount = _Task_ContactCount.Result;
-                List<GetAgentContactDtlResult> LstContactDtl = _Task_ContactDtl.Result;
-                List<GetRptMDGiftResult> LstGiftDtl = _Task_MDGift.Result;
+                List<GetRptMDV4LabelResult> LstAgentLabel = _Task_MDLabel != null ? _Task_MDLabel.Result : new List<GetRptMDV4LabelResult>();
+                List<GetAgentContactCountResult> LstContactCount = _Task_ContactCount != null ? _Task_ContactCount.Result : new List<GetAgentContactCountResult>();
+                List<GetAgentContactDtlResult> LstContactDtl = _Task_ContactDtl != null ? _Task_ContactDtl.Result : new List<GetAgentContactDtlResult>();
+                List<GetRptMDGiftResult> LstGiftDtl = _Task_MDGift != null ? _Task_MDGift.Result : new List<GetRptMDGiftResult>();
 
-                List<GetRptMDV4CreditControlContactResult> LstCreditControlInfo = _Task_CreditControlInfo.Result;
-                List<GetRptMDV4AgentFreezeAmtResult> LstCreditControlFreezeAmtInfo = _Task_CreditControlFreezeAmtInfo.Result;
-                List<GetRptMDV4CreditControlContactLabelResult> LstCreditControlLabel = _Task_CreditControlLabel.Result;
-                List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> LstCreditControlExtSummary = _Task_CreditControlExtSummary.Result;
+                List<GetRptMDV4CreditControlContactResult> LstCreditControlInfo = _Task_CreditControlInfo != null ? _Task_CreditControlInfo.Result : new List<GetRptMDV4CreditControlContactResult>();
+                List<GetRptMDV4AgentFreezeAmtResult> LstCreditControlFreezeAmtInfo = _Task_CreditControlFreezeAmtInfo != null ? _Task_CreditControlFreezeAmtInfo.Result : new List<GetRptMDV4AgentFreezeAmtResult>();
+                List<GetRptMDV4CreditControlContactLabelResult> LstCreditControlLabel = _Task_CreditControlLabel != null ? _Task_CreditControlLabel.Result : new List<GetRptMDV4CreditControlContactLabelResult>();
+                List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> LstCreditControlExtSummary = _Task_CreditControlExtSummary != null ? _Task_CreditControlExtSummary.Result : new List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult>();
 
-                List<GetMDAssetByCurrCodeV2Result> LstMDAsset = _Task_MDAsset.Result;
-                GetMDLastCheckInInfoResult LstMDLastCheckIn = _Task_MDLastCheckIn.Result.FirstOrDefault();
-                List<GetAgentPointExp_V2Result> LstMDpoint = _Task_MDPoint.Result;
-                List<GetMDCreditHistoryResult> LstMDCreditHistory = _Task_MDCreditHistory.Result;
-                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow1 = _Task_AgentFundFlow1.Result.FirstOrDefault();
-                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow2 = _Task_AgentFundFlow2.Result.FirstOrDefault();
-                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow3 = _Task_AgentFundFlow3.Result.FirstOrDefault();
-                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlowTotal = _Task_AgentFundFlowTotal.Result.FirstOrDefault();
-                List<GetRptMDWinLossInfo_AchieveChartResult> LstAchieveChart = _Task_AchieveChart.Result;
-                List<GetSysTable_ByItemCodeResult> LstFolder = _Task_GetFolder.Result;
-                List<GetUsr_ByRowIDResult> LstUsr = _Task_GetUsr.Result;
-                List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow = _Task_GetTeamFollow.Result;
+                List<GetMDAssetByCurrCodeV2Result> LstMDAsset = _Task_MDAsset != null ? _Task_MDAsset.Result : new List<GetMDAssetByCurrCodeV2Result>();
+                GetMDLastCheckInInfoResult LstMDLastCheckIn = _Task_MDLastCheckIn != null ? _Task_MDLastCheckIn.Result.FirstOrDefault() : new GetMDLastCheckInInfoResult();
+                List<GetAgentPointExp_V2Result> LstMDpoint = _Task_MDPoint != null ? _Task_MDPoint.Result : new List<GetAgentPointExp_V2Result>();
+                List<GetMDCreditHistoryResult> LstMDCreditHistory = _Task_MDCreditHistory != null ? _Task_MDCreditHistory.Result : new List<GetMDCreditHistoryResult>();
+                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow1 = _Task_AgentFundFlow1 != null ? _Task_AgentFundFlow1.Result.FirstOrDefault() : new SUNCRM_GetAgentFundFlowSummaryResult();
+                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow2 = _Task_AgentFundFlow2 != null ? _Task_AgentFundFlow2.Result.FirstOrDefault() : new SUNCRM_GetAgentFundFlowSummaryResult();
+                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow3 = _Task_AgentFundFlow3 != null ? _Task_AgentFundFlow3.Result.FirstOrDefault() : new SUNCRM_GetAgentFundFlowSummaryResult();
+                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlowTotal = _Task_AgentFundFlowTotal != null ? _Task_AgentFundFlowTotal.Result.FirstOrDefault() : new SUNCRM_GetAgentFundFlowSummaryResult();
+                List<GetRptMDWinLossInfo_AchieveChartResult> LstAchieveChart = _Task_AchieveChart != null ? _Task_AchieveChart.Result : new List<GetRptMDWinLossInfo_AchieveChartResult>();
+                List<GetSysTable_ByItemCodeResult> LstFolder = _Task_GetFolder != null ? _Task_GetFolder.Result : new List<GetSysTable_ByItemCodeResult>();
+                List<GetUsr_ByRowIDResult> LstUsr = _Task_GetUsr != null ? _Task_GetUsr.Result : new List<GetUsr_ByRowIDResult>();
+                List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow = _Task_GetTeamFollow != null ? _Task_GetTeamFollow.Result : new List<GetFollowTeamMember_ByAgentCodeInResult>();
 
-                List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> LstGetAgentPreferenceAndInterestV2_Master = _Task_GetAgentPreferenceAndInterestV2_Master.Result;
-                List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> LstGetAgentPreferenceAndInterestV2_Details = _Task_GetAgentPreferenceAndInterestV2_Details.Result;
+                List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> LstGetAgentPreferenceAndInterestV2_Master = _Task_GetAgentPreferenceAndInterestV2_Master != null ? _Task_GetAgentPreferenceAndInterestV2_Master.Result : new List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>(); ;
+                List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> LstGetAgentPreferenceAndInterestV2_Details = _Task_GetAgentPreferenceAndInterestV2_Details != null ? _Task_GetAgentPreferenceAndInterestV2_Details.Result : new List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>(); ;
 
-                List<List<AgentPreferenceAndInterestV2datasetModel>> LstGetAgentPreferenceAndInterestV2 = GetAgentPreferenceAndInterestV2(LstGetAgentPreferenceAndInterestV2_Master, LstGetAgentPreferenceAndInterestV2_Details);
+                List<List<AgentPreferenceAndInterestV2datasetModel>> LstGetAgentPreferenceAndInterestV2 = (_Task_GetAgentPreferenceAndInterestV2_Master != null && _Task_GetAgentPreferenceAndInterestV2_Details != null) ? GetAgentPreferenceAndInterestV2(LstGetAgentPreferenceAndInterestV2_Master, LstGetAgentPreferenceAndInterestV2_Details) : new List<List<AgentPreferenceAndInterestV2datasetModel>>();
 
-                List<GetRptMDComplaintNAdviceResult> LsGetRptMDComplaintNAdvice = _Task_GetRptMDComplaintNAdvice.Result;
-                List<GetRptMDV4ContactLstResult> LsGetRptMDV4Contact = _Task_GetRptMDV4ContactLst.Result;
-                List<GetRptMDV4GiftLstResult> LsGetRptMDV4Gift = _Task_GetRptMDV4GiftLst.Result;
-                List<GetRptMDV4CorpEventLstResult> LsGetRptMDV4CorpEvent = _Task_GetRptMDV4CorpEventLst.Result;
-                List<GetRptMDV4ForeignTourLstResult> LsGetRptMDV4ForeignTour = _Task_GetRptMDV4ForeignTourLst.Result;
-                List<GetRptMDV4UnFinishedComplaintLstResult> LsGetRptMDV4UnFinishedComplaint = _Task_GetRptMDV4UnFinishedComplaintLst.Result;
-                List<GetRptMDV4UnFinishedComplaintFollowResult> LsGetRptMDV4UnFinishedComplaintFollow = _Task_GetRptMDV4UnFinishedComplaintFollow.Result;
-                List<GetRptMDV4UnFinishedAdviceLstResult> GetRptMDV4UnFinishedAdviceLst = _Task_GetRptMDV4UnFinishedAdvice.Result;
+                List<GetRptMDComplaintNAdviceResult> LsGetRptMDComplaintNAdvice = _Task_GetRptMDComplaintNAdvice != null ? _Task_GetRptMDComplaintNAdvice.Result : new List<GetRptMDComplaintNAdviceResult>();
+                List<GetRptMDV4ContactLstResult> LsGetRptMDV4Contact = _Task_GetRptMDV4ContactLst != null ? _Task_GetRptMDV4ContactLst.Result : new List<GetRptMDV4ContactLstResult>();
+                List<GetRptMDV4GiftLstResult> LsGetRptMDV4Gift = _Task_GetRptMDV4GiftLst != null ? _Task_GetRptMDV4GiftLst.Result : new List<GetRptMDV4GiftLstResult>();
+                List<GetRptMDV4CorpEventLstResult> LsGetRptMDV4CorpEvent = _Task_GetRptMDV4CorpEventLst != null ? _Task_GetRptMDV4CorpEventLst.Result : new List<GetRptMDV4CorpEventLstResult>();
+                List<GetRptMDV4ForeignTourLstResult> LsGetRptMDV4ForeignTour = _Task_GetRptMDV4ForeignTourLst != null ? _Task_GetRptMDV4ForeignTourLst.Result : new List<GetRptMDV4ForeignTourLstResult>();
+                List<GetRptMDV4UnFinishedComplaintLstResult> LsGetRptMDV4UnFinishedComplaint = _Task_GetRptMDV4UnFinishedComplaintLst != null ? _Task_GetRptMDV4UnFinishedComplaintLst.Result : new List<GetRptMDV4UnFinishedComplaintLstResult>();
+                List<GetRptMDV4UnFinishedComplaintFollowResult> LsGetRptMDV4UnFinishedComplaintFollow = _Task_GetRptMDV4UnFinishedComplaintFollow != null ? _Task_GetRptMDV4UnFinishedComplaintFollow.Result : new List<GetRptMDV4UnFinishedComplaintFollowResult>();
+                List<GetRptMDV4UnFinishedAdviceLstResult> GetRptMDV4UnFinishedAdviceLst = _Task_GetRptMDV4UnFinishedAdvice != null ? _Task_GetRptMDV4UnFinishedAdvice.Result : new List<GetRptMDV4UnFinishedAdviceLstResult>();
 
-                List<SUNCRM_GetAgentExpensesForMDV5Result> GetAgentExpensesLst = _Task_GetAgentExpenses.Result;
-                List<GetRptMDV4ExpCatRankResult> GetRptMDV4ExpCatRankLst = _Task_GetRptMDV4ExpCatRank.Result;
-                List<GetRptMDV4ExpRecordLstResult> GetRptMDV4ExpRecordLst = _Task_GetRptMDV4ExpRecordLst.Result;
+                List<SUNCRM_GetAgentExpensesForMDV5Result> GetAgentExpensesLst = _Task_GetAgentExpenses != null ? _Task_GetAgentExpenses.Result : new List<SUNCRM_GetAgentExpensesForMDV5Result>();
+                List<GetRptMDV4ExpCatRankResult> GetRptMDV4ExpCatRankLst = _Task_GetRptMDV4ExpCatRank != null ? _Task_GetRptMDV4ExpCatRank.Result : new List<GetRptMDV4ExpCatRankResult>();
+                List<GetRptMDV4ExpRecordLstResult> GetRptMDV4ExpRecordLst = _Task_GetRptMDV4ExpRecordLst != null ? _Task_GetRptMDV4ExpRecordLst.Result : new List<GetRptMDV4ExpRecordLstResult>();
 
-                List<GetRptMDV4ContactLstResult> LsGetRptMDV4ContactLst = _Task_GetRptMDV4ContactLst.Result;
-                List<GetRptMDV4GiftLstResult> LsGetRptMDV4GiftLst = _Task_GetRptMDV4GiftLst.Result;
+                List<GetRptMDV4ContactLstResult> LsGetRptMDV4ContactLst = _Task_GetRptMDV4ContactLst != null ? _Task_GetRptMDV4ContactLst.Result : new List<GetRptMDV4ContactLstResult>();
+                List<GetRptMDV4GiftLstResult> LsGetRptMDV4GiftLst = _Task_GetRptMDV4GiftLst != null ? _Task_GetRptMDV4GiftLst.Result : new List<GetRptMDV4GiftLstResult>();
 
-                List<GetRptMDV4CreditSummaryResult> LstGetRptMDV4CreditSummary = _Task_GetRptMDV4CreditSummary.Result;
-                List<GetRptMDV4CreditHistoryResult> LstGetRptMDV4CreditHistory = _Task_GetRptMDV4CreditHistory.Result;
-                List<GetRptMDV4CreditDocLstResult> LstGetRptMDV4CreditDocLst = _Task_GetRptMDV4CreditDocLst.Result;
+                List<GetRptMDV4CreditSummaryResult> LstGetRptMDV4CreditSummary = _Task_GetRptMDV4CreditSummary != null ? _Task_GetRptMDV4CreditSummary.Result : new List<GetRptMDV4CreditSummaryResult>();
+                List<GetRptMDV4CreditHistoryResult> LstGetRptMDV4CreditHistory = _Task_GetRptMDV4CreditHistory != null ? _Task_GetRptMDV4CreditHistory.Result : new List<GetRptMDV4CreditHistoryResult>();
+                List<GetRptMDV4CreditDocLstResult> LstGetRptMDV4CreditDocLst = _Task_GetRptMDV4CreditDocLst != null ? _Task_GetRptMDV4CreditDocLst.Result : new List<GetRptMDV4CreditDocLstResult>();
 
-                List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult> LstGetRptMDV4AgentProgramRecordLst = _Task_GetRptMDV4AgentProgramRecord.Result;
+                List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult> LstGetRptMDV4AgentProgramRecordLst = _Task_GetRptMDV4AgentProgramRecord != null ? _Task_GetRptMDV4AgentProgramRecord.Result : new List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult>();
                 #endregion
 
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start PHOTO");
                 MemoryStream wPhoto = GetPhoto(Convert.ToInt64(pAgentCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
                 MemoryStream wBossPhoto = null;
-                if (!string.IsNullOrEmpty(LstMDInfo[0].wMDBossCodeIn)) {
-                    wBossPhoto = GetPhoto(Convert.ToInt64(LstMDInfo[0].wMDBossCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
+                if (LstMDInfo.Count() > 0) {
+                    if (!string.IsNullOrEmpty(LstMDInfo[0].wMDBossCodeIn)) {
+                        wBossPhoto = GetPhoto(Convert.ToInt64(LstMDInfo[0].wMDBossCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
+                    }
                 }
 
                 Dictionary<string, MemoryStream> UpLvAgentPhoto = new Dictionary<string, MemoryStream>();
@@ -512,6 +692,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     GenAgentProgramRolling(_PrintDate, pYear, __excel.Worksheets["ProgramRollingRecord"], LstGetRptMDV4AgentProgramRecordLst);
                     __excel.Worksheets["ProgramRollingRecord"].Name = Lang.txtAgentProgramRecord;
                 }
+
 
                 SheetHeaderFooter headerFooter = new SheetHeaderFooter();
 
@@ -8997,7 +9178,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
 
-                        _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
+                        _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == _lstUpLvAgentBossInfo[0].wAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
 
                         FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
                         550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
@@ -9049,7 +9230,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         //}
                     } else {
                         CurrRow++;
-                        _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
+                        _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo; //+ " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
 
                         FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
                         550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
