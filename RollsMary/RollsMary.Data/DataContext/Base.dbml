@@ -4555,4 +4555,16 @@
       <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetBPlayTranDtl_Base" Method="GetBPlayTranDtl_Base">
+    <Parameter Name="pBPlayTranRefNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="GetBPlayTranDtl_BaseResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wBPlayTranRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCapitalType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCapLimit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wRollSource" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wRateType" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

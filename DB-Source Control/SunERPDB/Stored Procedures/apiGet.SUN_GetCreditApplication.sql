@@ -35,7 +35,7 @@ SET NOCOUNT ON
 	--	ExaminedDt DATETIME2(7),
 	--	ExaminedBy BIGINT,
 	--	ExaminerName NVARCHAR(50),
-	--	CurDateTime DATETIME2(7),		
+	--	CrtTimestamp DATETIME2(7),		
 	--	UpdDt DATETIME2(7),
 	--	UpdBy BIGINT,
 	--	UpdByName NVARCHAR(30),
@@ -65,76 +65,117 @@ SET NOCOUNT ON
 	DECLARE @sOneDayInMilli BIGINT = 86400000
 	DECLARE @sNow				DATETIME2 = dbo.fnUTC8Now()
 	SELECT
-		cp.RowID,
-		CASE WHEN (cp.RecStatus IN ('W', 'P') AND (cp.CreatedBy = @pUserID OR @sIsReviewer = 1)) THEN 1 ELSE 0 END AS CanBeCancelled,
-		CASE WHEN cp.RecStatus = 'W' AND @sIsReviewer = 1 THEN 1 ELSE 0 END AS CanBeReviewed,
-		CASE WHEN cp.RecStatus = 'P' AND cp.CreatedBy <> @pUserID AND @sIsApprover = 1 THEN 1 ELSE 0 END AS CanBeApproved,
-		CASE WHEN cp.CreatedBy = @pUserID AND ((cp.RecStatus = 'R' AND cp.ExaminedDt IS NOT NULL AND DATEDIFF_BIG(millisecond, cp.ExaminedDt, @sNow) <= @sOneDayInMilli) OR (cp.RecStatus = 'T' AND cp.CageDt IS NOT NULL AND DATEDIFF_BIG(millisecond, cp.CageDt, @sNow) <= @sOneDayInMilli)) THEN 1 ELSE 0 END AS CanBeResubmitted,
-		CreditTranRID,
-		RefNo,
-		CreatedBy,
+		aga.RowID,
+		CASE WHEN (aga.RecStatus IN ('W', 'P') AND (aga.CreatedBy = @pUserID OR @sIsReviewer = 1)) THEN 1 ELSE 0 END AS CanBeCancelled,
+		CASE WHEN aga.RecStatus = 'W' AND @sIsReviewer = 1 THEN 1 ELSE 0 END AS CanBeReviewed,
+		CASE WHEN aga.RecStatus = 'P' AND aga.CreatedBy <> @pUserID AND @sIsApprover = 1 THEN 1 ELSE 0 END AS CanBeApproved,
+		CASE WHEN aga.CreatedBy = @pUserID AND ((aga.RecStatus = 'R' AND aga.ExaminedDt IS NOT NULL AND DATEDIFF_BIG(millisecond, aga.ExaminedDt, @sNow) <= @sOneDayInMilli) OR (aga.RecStatus = 'T' AND aga.DeptDt IS NOT NULL AND DATEDIFF_BIG(millisecond, aga.DeptDt, @sNow) <= @sOneDayInMilli)) THEN 1 ELSE 0 END AS CanBeResubmitted,
+		cp.CreditTranRID,
+		aga.RefNo,
+		aga.CreatedBy,
 		creator.wUsrId AS CreatedByUsrID,
 		creator.wCName AS CreatedByName,
-		cp.AgentCodeIn,
+		aga.AgentCodeIn,
 		wAgentCode_Display AS AgentCode_Display,
 		a.wCName AS AgentCName,
 		a.wEName AS AgentEName,
 		a.wNickName AS AgentNickName,
-		cp.RecStatus,
-		CreditType,
-		EffectiveDate,
+		aga.RecStatus,
+		string_agg(cad.RowID, '|') AS DtlRIDList,
+		string_agg(cad.MainType, '|') AS MainTypeList,
+		string_agg(cad.SubType, '|') AS SubTypeList,
 		CreditExpiryDate,
 		AppliedAmt,
 		CurrCode,
-		AppliedReason,
-		ExaminedReason,
-		ExaminedDt,
-		ExaminedBy,
+		aga.AppliedReason,
+		aga.ExaminedReason,
+		aga.ExaminedDt,
+		aga.ExaminedBy,
 		examiner.wCName AS ExaminerName,
-		CageRemark,
-		CageDt,
-		CageBy,
-		cager.wCName AS CagerName,
-		CurDateTime,		
-		cp.UpdDt,
-		cp.UpdBy,
+		aga.DeptRemark,
+		aga.DeptDt,
+		aga.DeptBy,
+		dept.wCName AS DeptName,
+		aga.CrtTimestamp,		
+		aga.UpdDt,
+		aga.UpdBy,
 		updator.wCName AS UpdByName,
-		AppliedBy,
+		aga.AppliedBy,
 		appliedBy.wUsrId AS AppliedByUsrID,
 		appliedBy.wCName AS AppliedByName,
-		AppliedDt,
-		cp.NoticeGrp
+		aga.AppliedDt,
+		aga.NoticeGrp
 	FROM
+		[dbo].[AgentApplication] aga
+	INNER JOIN
 		[dbo].[CreditApplication] cp
+	ON aga.AppRID = cp.RowID
+	LEFT JOIN
+		[dbo].[CreditApplicationDtl] cad
+	ON cad.RefRID = cp.RowID AND cad.RecStatus = 'A'
 	INNER JOIN
 		[RollsMary].[dbo].[mAgent] a
-	ON cp.AgentCodeIn = a.wAgentCodeIn
+	ON aga.AgentCodeIn = a.wAgentCodeIn
 	LEFT JOIN
 		[RollsMary].[dbo].[mUsr] creator
-	ON cp.CreatedBy = creator.RowID
+	ON aga.CreatedBy = creator.RowID
 	LEFT JOIN
 		[RollsMary].[dbo].[mUsr] examiner
-	ON cp.ExaminedBy = examiner.RowID
+	ON aga.ExaminedBy = examiner.RowID
 	LEFT JOIN
 		[RollsMary].[dbo].[mUsr] updator
-	ON cp.UpdBy = updator.RowID
+	ON aga.UpdBy = updator.RowID
 	LEFT JOIN
 		[RollsMary].[dbo].[mUsr] appliedBy
-	ON cp.AppliedBy = appliedBy.RowID
+	ON aga.AppliedBy = appliedBy.RowID
 	LEFT JOIN
-		[RollsMary].[dbo].[mUsr] cager
-	ON cp.CageBy = cager.RowID
+		[RollsMary].[dbo].[mUsr] dept
+	ON aga.DeptBy = dept.RowID
 	WHERE
-		cp.RowID = @pRowID
+		aga.RowID = @pRowID
 	AND
 		(
-			cp.CreatedBy = @pUserID
+			aga.CreatedBy = @pUserID
 		OR
-			((@sIsApprover = 1 OR @sIsReadonly = 1) AND (cp.RecStatus <> 'C' OR cp.AppliedBy IS NOT NULL) AND (@sIsApprover <> 1 OR cp.RecStatus <> 'W'))
+			((@sIsApprover = 1 OR @sIsReadonly = 1) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (@sIsApprover <> 1 OR aga.RecStatus <> 'W'))
 		OR
 			@sIsReviewer = 1
 		OR
-			(cp.RecStatus IN ('M', 'T') AND (@sIsApprover = 1 OR @sIsReadonly = 1))
+			(aga.RecStatus IN ('M', 'T') AND (@sIsApprover = 1 OR @sIsReadonly = 1))
 		)
+	GROUP BY
+		aga.RowID,
+		cp.CreditTranRID,
+		aga.RecStatus,
+		aga.RefNo,
+		aga.CreatedBy,
+		creator.wUsrId,
+		creator.wCName,
+		aga.AgentCodeIn,
+		wAgentCode_Display,
+		a.wCName,
+		a.wEName,
+		a.wNickName,
+		cp.CreditExpiryDate,
+		cp.AppliedAmt,
+		cp.CurrCode,
+		aga.AppliedReason,
+		aga.ExaminedReason,
+		aga.ExaminedDt,
+		aga.ExaminedBy,
+		examiner.wCName,
+		DeptRemark,
+		DeptDt,
+		DeptBy,
+		dept.wCName,
+		aga.CrtTimestamp,		
+		aga.UpdDt,
+		aga.UpdBy,
+		updator.wCName,
+		aga.AppliedBy,
+		appliedBy.wUsrId,
+		appliedBy.wCName,
+		aga.AppliedDt,
+		aga.NoticeGrp
 END
 GO

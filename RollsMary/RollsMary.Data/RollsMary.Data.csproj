@@ -1994,6 +1994,7 @@
     <Compile Include="RequestModels\Base\CallModifyBenefitsRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />
+    <Compile Include="RequestModels\Base\GetBPlayTranDtl_BaseRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
     <Compile Include="RequestModels\Base\SetDocumentSUNERPModel.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityCountRt.cs" />

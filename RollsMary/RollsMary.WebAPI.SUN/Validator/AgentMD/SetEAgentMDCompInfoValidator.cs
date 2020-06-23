@@ -6,7 +6,7 @@ using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
+namespace RollsMary.WebAPI.SUN.Validator.AgentMD {
     public class SetEAgentMDCompInfoValidator : AbstractValidator<SetEAgentMDCompInfo> {
         private IOptionListService _optionListService;
         private List<OptionView> _nationalityList, _provinceList, _cityList, _countyList;
@@ -88,7 +88,7 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
         }
 
         private bool CheckRecordStatusKeyValid(RecordStatus pRecordStatus) {
-            return pRecordStatus != RecordStatus.UNKNOWN;
+            return Share.Global.Constants.General.VALID_RECORD_STATUS_LIST.Any(opt => opt == pRecordStatus);
         }
     }
 }

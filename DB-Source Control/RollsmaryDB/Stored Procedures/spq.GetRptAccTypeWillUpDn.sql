@@ -8,7 +8,7 @@ CREATE PROCEDURE [spq].[GetRptAccTypeWillUpDn]
 		版面：2019-12-25,OP#35293,會員報表-尊華會將升級&維持身份報表 
 		2020-05-06_15:29:30 由於出所有戶口的Report要RUN很久， 所以改每天8:00 預先RUN一次， 查所有戶口時， Get 預先Gen的([util].[GenRptAccTypeWillUpDnDataV4])
 		2020-05-15_11:01:52 Fix跟進人字符少一位
-
+		2020-06-04_12:02:16 OJ組的人，進了太陽城， 即不再是外線(wLineGrp = 'O' AND wShareGrp = 'OJ'), 而O是外線， 所以要特別Handle
 		EXEC [spq].[GetRptAccTypeWillUpDn] '1000010180','2019-12-25','','N'
 	*/
 	@pAgentCodeIn VARCHAR(14) = '',
@@ -99,15 +99,28 @@ BEGIN
 		wAgentCodeIn VARCHAR(14)	
 	);
 	CREATE INDEX idx_AgentLstTemp_wAgentCodeIn ON #sAgentLstTemp(wAgentCodeIn);
+	
+	--外線Line
+	CREATE TABLE #sOtherLine_rpt(
+		wLineGrp	NVARCHAR(10)
+	)
+
+	--先取得外線戶口
+	INSERT INTO  #sOtherLine_rpt(wLineGrp)
+		SELECT wLineGrp FROM Rollsmary.[dbo].[fnAgentAccountTypeUpDownV4OtherLine]();
+
 
 	--get agent
 	INSERT INTO #sAgentLstTemp(wAgentCodeIn)
 	SELECT wAgentCodeIn
 		FROM mAgent ma
+		LEFT JOIN #sOtherLine_rpt sol ON (ma.wLineGrp = sol.wLineGrp OR ma.wShareGrp = sol.wLineGrp) AND ma.wShareGrp NOT IN('OJ')
 		WHERE ma.wAgentLevel >= 3 AND wType = 'AGENT'
 			AND (ma.wStatus = 'A' OR (ma.wStatus = 'I' AND ISNULL(@pIncludeInactiveAgent,'') = 'Y'))
-			AND ISNULL(ma.wLineGrp,'') NOT IN (SELECT wLineGrp FROM RollsMary.dbo.fnAgentAccountTypeUpDownV4OtherLine()) 
-			AND ISNULL(ma.wViewGrp,'') NOT IN (SELECT wLineGrp FROM RollsMary.dbo.fnAgentAccountTypeUpDownV4OtherLine())
+			AND sol.wLineGrp IS NULL
+			--2020-06-04_14:30:04以下寫法不正確， 更改爲Join #sOtherLine
+			--AND ISNULL(ma.wLineGrp,'') NOT IN (SELECT wLineGrp FROM RollsMary.dbo.fnAgentAccountTypeUpDownV4OtherLine()) 
+			--AND ISNULL(ma.wViewGrp,'') NOT IN (SELECT wLineGrp FROM RollsMary.dbo.fnAgentAccountTypeUpDownV4OtherLine())
 			AND ma.wAgentCodeIn NOT IN ('5000013343','9500026158')
 			AND ma.wAgentCodeIn NOT IN (SELECT wAgentCodeIn FROM mAgentIdentity WHERE wType = 'COMPANY_ACCT' AND wValue = 'Y')
 			AND (ma.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
@@ -210,5 +223,8 @@ BEGIN
 		DROP TABLE #sAgentAccountTypeCall
 	IF OBJECT_ID('tempdb..#sAgentFollowTemp') IS NOT NULL
 		DROP TABLE #sAgentFollowTemp
+	IF OBJECT_ID('tempdb..#sOtherLine_rpt') IS NOT NULL
+		DROP TABLE #sOtherLine_rpt;
 END
+  
 GO

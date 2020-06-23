@@ -94,7 +94,7 @@ BEGIN
 		UUID				VARCHAR(30), 
 		SettleUUID			VARCHAR(30), 
 		IsIVR				CHAR(1),
-		IVRPwd				varchar(64),
+		IVRPwd				varchar(500),
 		ImportRID			BIGINT,  -- added on 05/02/2020
 		SeqNo				INT,
 		FollowBy			BIGINT,
