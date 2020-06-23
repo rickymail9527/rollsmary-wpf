@@ -130,6 +130,7 @@
     <Compile Include="Global\Constants\CRM_Schedule_RecStatus.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_SubType.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_Type.cs" />
+    <Compile Include="Global\Constants\Department.cs" />
     <Compile Include="Global\Constants\DocumentSizeType.cs" />
     <Compile Include="Global\Constants\General.cs" />
     <Compile Include="Global\Constants\RM_Document.cs" />

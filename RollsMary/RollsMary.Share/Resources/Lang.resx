@@ -4,7 +4,7 @@
     Microsoft ResX Schema 
     
     Version 2.0
- 
+    
     The primary goals of this format is to allow a simple XML format 
     that is mostly human readable. The generation and parsing of the 
     various data types are done through the TypeConverter classes 
@@ -9467,7 +9467,7 @@
     <value>罰息歸還</value>
   </data>
   <data name="txtPending" xml:space="preserve">
-    <value>待定</value>
+    <value>待覆</value>
   </data>
   <data name="txtPENDING_Status" xml:space="preserve">
     <value>考慮中</value>
@@ -30668,9 +30668,6 @@
   <data name="txtDeptRoomUnGetKey" xml:space="preserve">
     <value>未取匙</value>
   </data>
-  <data name="txtPending" xml:space="preserve">
-    <value>待覆</value>
-  </data>
   <data name="txtDeptRoomCrtUsr" xml:space="preserve">
     <value>建立人(場館客服)</value>
   </data>
@@ -33722,7 +33719,7 @@
   <data name="typeSUNERP_FoodCategorySetting_Core" xml:space="preserve">
     <value>點餐設定</value>
   </data>
-  <data name="UnCompletedApprovedCreditApplicationTitle" xml:space="preserve">
+  <data name="UnCompletedApprovedAgentApplicationTitle" xml:space="preserve">
     <value>批額</value>
   </data>
   <data name="txtCreditApplicationAppliedAmtTitle" xml:space="preserve">
@@ -33855,7 +33852,8 @@
     <value>特批至層級(新)</value>
   </data>
   <data name="txtLevelDateExtMth" xml:space="preserve">
-    <value>級別延伸&#x0a;日期(月)</value>
+    <value>級別延伸
+日期(月)</value>
   </data>
   <data name="txtLevelDateOrg" xml:space="preserve">
     <value>級別日期(舊)</value>
@@ -33864,7 +33862,8 @@
     <value>級別日期(新)</value>
   </data>
   <data name="txtMemberDateExtMth" xml:space="preserve">
-    <value>會籍延伸&#x0a;日期(月)</value>
+    <value>會籍延伸
+日期(月)</value>
   </data>
   <data name="txtMemberDateOrg" xml:space="preserve">
     <value>會籍日期(舊)</value>
@@ -33932,9 +33931,6 @@
   <data name="global_msgInfoBlackListIDNoInEmployeeBlackList" xml:space="preserve">
     <value>該證件號碼已在員工黑名單上</value>
   </data>
-  <data name="txtATARefNo" xml:space="preserve">
-    <value>ATA編號</value>
-  </data>
   <data name="txtOperateTranNo" xml:space="preserve">
     <value>Y數編號</value>
   </data>
@@ -33977,16 +33973,12 @@
   <data name="txtDateExtendByAgentType" xml:space="preserve">
     <value>按身份條件</value>
   </data>
-  <data name="txtMemberDateOrg" xml:space="preserve">
-    <value>會籍日期(舊)</value>
-  </data>
   <data name="txtOldLevelDateOrg" xml:space="preserve">
     <value>級別日期(舊)</value>
   </data>
   <data name="msgEditAgentTypeErr7" xml:space="preserve">
     <value>延伸日期限制, 不能延期</value>
   </data>
-    <value>顯示其他聯絡人電話</value>
   <data name="txtQRCode_Apps" xml:space="preserve">
     <value>戶口即時服務</value>
   </data>

@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spq].[GetCountUpdatedCreditApplication] (
+CREATE PROCEDURE [spq].[GetCountUpdatedMemberAgentApplication] (
 	/*
 		Remark:用於顯示RollsMary MainPage 最下面的場面提示燈的數字
 	*/
@@ -14,12 +14,14 @@ BEGIN
 	
 	SELECT 
 		COUNT(1) AS RecCount,
-		MAX(ca.UpdDt) AS UpdDT,
+		MAX(aga.UpdDt) AS UpdDT,
 		MAX(mu.wCName) AS UpdByName
-	FROM [SUNERP].[dbo].[CreditApplication] ca
-	LEFT JOIN RollsMary.dbo.mUsr mu WITH (NOLOCK) ON ca.UpdBy = mu.RowID
+	FROM [SUNERP].[dbo].[AgentApplication] aga
+	LEFT JOIN RollsMary.dbo.mUsr mu WITH (NOLOCK) ON aga.UpdBy = mu.RowID
 	WHERE 
-		ca.CreditTranRID IS NULL AND ca.RecStatus = 'A'
+		aga.RecStatus IN ('A', 'F')
+	AND
+		aga.RecType = 'POINT_APP'
 END;
 
 GO

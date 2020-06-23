@@ -2,7 +2,7 @@
 
 namespace RollsMary.Base.Model {
 
-    public class UpdateCreditApplicationCountMessage : MessageBase {
+    public class UpdateAgentApplicationCountMessage : MessageBase {
         public bool IsLocalChange { get; set; }
 
         public string Type { get; set; }

@@ -3,9 +3,9 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Wcf.ResponseModels.Core {
     [DataContract]
-    public class GetUnCompletedApprovedCreditApplicationCountRp : BaseRp {
+    public class GetUnCompletedApprovedAgentApplicationCountRp : BaseRp {
 
         [DataMember]
-        public GetUnCompletedApprovedCreditApplicationCountResult Result { get; set; }
+        public GetUnCompletedApprovedAgentApplicationCountResult Result { get; set; }
     }
 }
