@@ -46,5 +46,7 @@ namespace RollsMary.Share.Models {
 
         public string bRefTable { get; set; }
 
+        public string[] bCreditMainType { get; set; }
+
     }
 }

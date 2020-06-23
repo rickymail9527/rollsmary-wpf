@@ -256,11 +256,11 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
-                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
                                                 Path="wCreditAmtDiff"
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 ValidatesOnExceptions="True" />
                                         </TextBox.Text>
                                     </TextBox>
@@ -304,12 +304,12 @@
                                             </i:EventTrigger>
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
-                                            <Binding 
-                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
+                                            <Binding
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
                                                 Path="wCreditCapitalAmtDiff"
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 ValidatesOnExceptions="True" />
                                         </TextBox.Text>
                                     </TextBox>
@@ -339,7 +339,7 @@
                                         Grid.Column="3"
                                         Grid.ColumnSpan="3"
                                         Margin="0,2,20,2"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         ItemsSource="{Binding DataContext.CreditTranURemarkOptList, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                         SelectedValuePath="Key"
                                         SelectionMode="Extended">
@@ -487,11 +487,11 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
-                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
                                                 Path="wCreditAmtYellowDiff"
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 ValidatesOnExceptions="True" />
                                         </TextBox.Text>
                                     </TextBox>
@@ -572,11 +572,11 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
-                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
                                                 Path="wCreditAmtForeignDiff"
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 ValidatesOnExceptions="True" />
                                         </TextBox.Text>
                                     </TextBox>
@@ -659,11 +659,11 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
-                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
                                                 Path="wCashLoanAmtDiff"
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 ValidatesOnExceptions="True" />
                                         </TextBox.Text>
                                     </TextBox>
@@ -711,11 +711,11 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
-                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
                                                 Path="wMasterCasinoCreditAmtDiff"
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 ValidatesOnExceptions="True" />
                                         </TextBox.Text>
                                     </TextBox>
@@ -763,11 +763,11 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
-                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
                                                 Path="wExtGrpCreditAmtDiff"
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 ValidatesOnExceptions="True" />
                                         </TextBox.Text>
                                     </TextBox>
@@ -816,11 +816,11 @@
                                         </i:Interaction.Triggers>
                                         <TextBox.Text>
                                             <Binding
-                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 Converter="{StaticResource Amount10kConvertor}"
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
                                                 Path="wPokerCreditAmtDiff"
+                                                StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
                                                 ValidatesOnExceptions="True" />
                                         </TextBox.Text>
                                     </TextBox>
@@ -1246,18 +1246,20 @@
                                         VerticalAlignment="Stretch"
                                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl3}"
                                         b:AdornerBehaviour.ShowAdorner="{Binding IsCreditApplicationGridBusy}"
-                                        ItemsSource="{Binding CreditApplicationList}"
-                                        IsEnabled="{Binding IsCreditApplicationListEnabled}">
+                                        IsEnabled="{Binding IsCreditApplicationListEnabled}"
+                                        ItemsSource="{Binding CreditApplicationList}">
                                         <b:ListViewEx.View>
                                             <GridView>
                                                 <GridViewColumn Header="">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <RadioButton Margin="10,5,0,0" GroupName="CA" IsChecked="{Binding IsSelected}">
+                                                            <RadioButton
+                                                                Margin="10,5,0,0"
+                                                                GroupName="CA"
+                                                                IsChecked="{Binding IsSelected}">
                                                                 <i:Interaction.Triggers>
                                                                     <i:EventTrigger EventName="Click">
-                                                                        <i:InvokeCommandAction Command="{Binding DataContext.SelectCreditApplicationCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
-                                                CommandParameter="{Binding}"/>
+                                                                        <i:InvokeCommandAction Command="{Binding DataContext.SelectCreditApplicationCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" />
                                                                     </i:EventTrigger>
                                                                 </i:Interaction.Triggers>
                                                             </RadioButton>
@@ -1265,6 +1267,8 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
                                                 <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtCreditApplicationRefNoTitle}" />
+                                                <GridViewColumn DisplayMemberBinding="{Binding MainType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditApplicationMainTypeLst.Options}}" Header="{x:Static lang:Lang.global_txtTypeCode}" />
+                                                <GridViewColumn DisplayMemberBinding="{Binding SubType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditApplicationSubTypeLst.Options}}" Header="{x:Static lang:Lang.wSubType}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding AppliedAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCreditApplicationAppliedAmtTitle}" />
                                             </GridView>
                                         </b:ListViewEx.View>

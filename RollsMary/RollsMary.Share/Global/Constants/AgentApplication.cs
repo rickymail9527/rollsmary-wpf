@@ -2,6 +2,7 @@
 
 namespace RollsMary.Share.Global.Constants {
     public class AgentApplication {
+
         public enum RecType {
             ACCOUNT_APP,
             CREDIT_APP,
@@ -21,6 +22,11 @@ namespace RollsMary.Share.Global.Constants {
             POINT_APP,
             SPECIFICCOMM_APP,
             RETURNCOMM_APP
+        }
+
+        public class CreditSubRecType {
+            public const string CREDIT_LONG_APP = "CREDIT_LONG_APP";
+            public const string CREDIT_TEMP_APP = "CREDIT_TEMP_APP";
         }
 
         public readonly static List<AgentApplicationStatus> VALID_STATUS_LIST = new List<AgentApplicationStatus>() {

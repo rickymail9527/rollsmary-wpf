@@ -32562,7 +32562,7 @@
     <value>[優先處理]</value>
   </data>
   <data name="typeSUNERP_APPROVAL_Core" xml:space="preserve">
-    <value>批額審核</value>
+    <value>客戶業務申請</value>
   </data>
   <data name="typeSUNERP_REMITTANCE_MAP_Core" xml:space="preserve">
     <value>匯款配對</value>
@@ -34103,5 +34103,53 @@
   </data>
   <data name="action_SHOWCONTACTTEL_type" xml:space="preserve">
     <value>顯示其他聯絡人電話</value>
+  </data>
+	<data name="txtCreditCapital" xml:space="preserve">
+    <value>公U</value>
+  </data>
+	<data name="txtCA_POKER" xml:space="preserve">
+    <value>POKER</value>
+  </data>
+	<data name="txtCA_FIRST" xml:space="preserve">
+    <value>首批</value>
+  </data>
+	<data name="txtCA_NEW" xml:space="preserve">
+    <value>新增</value>
+  </data>
+	<data name="txtCA_INCREASE" xml:space="preserve">
+    <value>加額</value>
+  </data>
+	<data name="txtCA_REDUCE" xml:space="preserve">
+    <value>減額</value>
+  </data>
+	<data name="txtCA_EXTEND" xml:space="preserve">
+    <value>延期</value>
+  </data>
+	<data name="txtCA_NoCreditTempData" xml:space="preserve">
+    <value>沒有執行中的臨時額資料，本申請不能繼續處理</value>
+  </data>
+    <data name="typeSUNERP_APPROVAL_ACCOUNT_APPL_Core" xml:space="preserve">
+    <value>戶口設定申請</value>
+  </data>
+    <data name="typeSUNERP_APPROVAL_CREDIT_LONG_APPL_Core" xml:space="preserve">
+    <value>長期額設定申請</value>
+  </data>
+    <data name="typeSUNERP_APPROVAL_CREDIT_TEMP_APPL_Core" xml:space="preserve">
+    <value>臨時額設定申請</value>
+  </data>
+    <data name="typeSUNERP_APPROVAL_PENALTY_APPL_Core" xml:space="preserve">
+    <value>利息設定申請</value>
+  </data>
+    <data name="typeSUNERP_APPROVAL_SHARE_APPL_Core" xml:space="preserve">
+    <value>股東設定申請</value>
+  </data>
+    <data name="typeSUNERP_APPROVAL_POINT_APPL_Core" xml:space="preserve">
+    <value>積分設定申請</value>
+  </data>
+    <data name="typeSUNERP_APPROVAL_SPEC_COMM_APPL_Core" xml:space="preserve">
+    <value>特定佣金申請</value>
+  </data>
+    <data name="typeSUNERP_APPROVAL_RETURN_COMM_APPL_Core" xml:space="preserve">
+    <value>補回佣金申請</value>
   </data>
 </root>

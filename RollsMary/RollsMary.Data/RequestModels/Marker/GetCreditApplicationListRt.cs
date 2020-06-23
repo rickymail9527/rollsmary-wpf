@@ -1,6 +1,6 @@
-﻿using RollsMary.Share.Global.Constants;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Runtime.Serialization;
+using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.RequestModels.Marker {
 
@@ -11,7 +11,7 @@ namespace RollsMary.Data.RequestModels.Marker {
         public string pAgentCodeIn { get; set; }
 
         [DataMember]
-        public string pCreditType { get; set; }
+        public string pSubRecType { get; set; }
 
         [DataMember]
         public List<AgentApplicationStatus> pRecStatusKeys { get; set; }

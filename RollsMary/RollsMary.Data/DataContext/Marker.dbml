@@ -3097,15 +3097,26 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetCreditTranPresetAmtDateExtend" Method="SetCreditTranPresetAmtDateExtend">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetCreditTranPresetAmtDateExtendResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetCreditApplicationList" Method="GetCreditApplicationList">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCreditType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pSubRecType" Type="System.String" DbType="VarChar(30)" />
     <Parameter Name="pRecStatusKeys" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pIsCompleted" Type="System.Boolean" DbType="Bit" />
     <ElementType Name="GetCreditApplicationListResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="RefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="EffectiveDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="MainType" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="SubType" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
       <Column Name="CreditExpiryDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="AppliedAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
     </ElementType>

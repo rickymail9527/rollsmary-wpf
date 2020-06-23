@@ -1,4 +1,12 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Interactivity;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marker.MarkerService;
@@ -9,14 +17,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Input;
-using System.Windows.Interactivity;
 
 namespace RollsMary.Marker.ViewModel {
     public class CreditDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -491,9 +491,13 @@ namespace RollsMary.Marker.ViewModel {
                             __prevAgentCodeIn = UcAgentCodeVM.AgentData.wAgentCodeIn;
                         }
 
-                        if (isPreload && ParamIn.bMsg != null && ParamIn.bMsg.Equals(CreditApplicationCreditType.TEMP)) {
-                            Task.Run(() => PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo));
-                            isPreload = false;
+                        if (isPreload && ParamIn.bMsg != null && ParamIn.bMsg.Equals(AgentApplication.CreditSubRecType.CREDIT_TEMP_APP)) {
+                            var creditMainType = ParamIn.bCreditMainType;
+                            if (creditMainType.Contains("NEW")) {
+                                Task.Run(() => PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo));
+                                isPreload = false;
+                            }
+
                         }
                         //else {
                         //    __prevAgentCodeIn = "";
@@ -609,8 +613,33 @@ namespace RollsMary.Marker.ViewModel {
                 pRecord.IsSelected = true;
                 __ApplicationRefRID = pRecord.RowID;
                 selectedCreditApplication = pRecord;
-                CreditTranData.wCreditCapitalAmtDiff = pRecord.AppliedAmt;
+                var mainType = pRecord.MainType;
+                CreditTranData.wCreditCapitalAmtDiff = 0;
+                CreditTranData.wCreditAmtDiff = 0;
+                CreditTranData.wPokerCreditAmtDiff = 0;
+                CreditTranData.wCreditAmtForeignDiff = 0;
+                CreditTranData.wCreditAmtYellowDiff = 0;
+                switch (pRecord.SubType) {
+                    case "CIOU":
+                    case "IOU":
+                        CreditTranData.wCreditCapitalAmtDiff = mainType == "REDUCE" ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
+                        isCreditApplicationSelected = pRecord.SubType == "CIOU" ? false : true;
+                        break;
+                    case "CREDIT":
+                        CreditTranData.wCreditAmtDiff = mainType == "REDUCE" ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
+                        break;
+                    case "POKER":
+                        CreditTranData.wPokerCreditAmtDiff = mainType == "REDUCE" ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
+                        break;
+                    case "FOREIGN":
+                        CreditTranData.wCreditAmtForeignDiff = mainType == "REDUCE" ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
+                        break;
+                    case "OPERATE":
+                        CreditTranData.wCreditAmtYellowDiff = mainType == "REDUCE" ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
+                        break;
+                }
                 IsCreditCapitalAmtEnabled = false;
+
                 if (!isCreditApplicationSelected) {
                     var ciouOpt = CreditTranURemarkOptList.Where(r => r.Key.Equals("CIOU")).FirstOrDefault();
                     ciouOpt.IsSelected = true;
@@ -618,6 +647,10 @@ namespace RollsMary.Marker.ViewModel {
                 }
             }
             CreditTranData.wCreditCapitalAmt = CreditTranData.wCreditCapitalAmtOrg + CreditTranData.wCreditCapitalAmtDiff + CreditTranData.wCreditCapitalPresetAmt;
+            CreditTranData.wCreditAmt = CreditTranData.wCreditAmtOrg + CreditTranData.wCreditAmtDiff + CreditTranData.wCreditPresetAmt;
+            CreditTranData.wPokerCreditAmt = CreditTranData.wPokerCreditAmtOrg + CreditTranData.wPokerCreditAmtDiff;
+            CreditTranData.wCreditAmtForeign = CreditTranData.wCreditAmtForeignOrg + CreditTranData.wCreditAmtForeignDiff;
+            CreditTranData.wCreditAmtYellow = CreditTranData.wCreditAmtYellowOrg + CreditTranData.wCreditAmtYellowDiff;
         }
 
         private void PopupCreditTranTmp(long pRowID, ActionType pActionType, string pCreditApplicationRID = null) {
@@ -791,6 +824,20 @@ namespace RollsMary.Marker.ViewModel {
                 GetCreditTranPresetByAgentCodeInRp _rp = await __repository.GetCreditTranPresetByAgentCodeIn(_rt);
                 if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
                     CreditTranPresetList = new ObservableCollection<GetCreditTranPresetByAgentCodeInResult>(_rp.wLst);
+                    if (ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL && ParamIn.bMsg.Equals(AgentApplication.CreditSubRecType.CREDIT_TEMP_APP)) {
+                        var creditMainType = ParamIn.bCreditMainType;
+                        var pRecord = CreditTranPresetList.Where(s => s.wStatus == 'A').FirstOrDefault();
+                        if (pRecord != null) {
+                            if (!creditMainType.Equals("EXTEND")) {
+                                this.EditCreditTranTmp(pRecord);
+                            } else {
+                                PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo);
+                            }
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.txtCA_NoCreditTempData);
+                        }
+
+                    }
                 } else {
                     if (CreditTranPresetList != null) {
                         CreditTranPresetList.Clear();
@@ -806,7 +853,7 @@ namespace RollsMary.Marker.ViewModel {
             try {
                 GetCreditApplicationListRt _rt = new GetCreditApplicationListRt();
                 _rt.pAgentCodeIn = pAgentCodeIn;
-                _rt.pCreditType = CreditApplicationCreditType.LONG_TERM;
+                _rt.pSubRecType = AgentApplication.CreditSubRecType.CREDIT_LONG_APP;
                 _rt.pRecStatusKeys = new AgentApplicationStatus[] { AgentApplicationStatus.APPROVED };
                 _rt.pIsCompleted = false;
 
