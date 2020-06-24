@@ -182,6 +182,7 @@ namespace RollsMary.Core.ViewModel {
             __signalRHubService.UnRegisterListener();
             __signalRHubService.RegisterListener();
 
+            ShowApproval = false;
             ShowTelbDet = false;
             ShowSCMv3Telebet = false;
             ShowBtnTelbV2 = false;
@@ -575,8 +576,8 @@ namespace RollsMary.Core.ViewModel {
                         //return Lang.txtSMSSCMv3BuyChip;
                         _data.TranType = "CHECKIN";
                         _data.ShowType = "A";
-                        _data.RollType = "CASH";
-                        requestType = "NORMAL";
+                        _data.RollType = "CHIPB";
+                        requestType = "START";
                         break;
                     case 5:
                         _data.TranType = "ADDCAPITAL";
@@ -759,7 +760,7 @@ namespace RollsMary.Core.ViewModel {
                         ShowMessage(DialogType.Error, ex.ToString());
                     }
 
-                    
+
                 } else if (_isEnd) {
                     try {
                         string __QRDataResult = Func.ExtractFromString(__inputKeyStr, _prefix, "``z").FirstOrDefault() ?? "";
@@ -1234,7 +1235,7 @@ namespace RollsMary.Core.ViewModel {
                 if (pCheckCardCode) {
                     UcAgentCdVMCardReader.GetCardCode();
                 }
-                
+
                 UcAgentCdVMCardReader.GetAgentInfo();
             });
         }
@@ -4359,11 +4360,11 @@ namespace RollsMary.Core.ViewModel {
                 //    OnClearAgentFromCardReader();
 
                 //} else {
-                    CreatePopup("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL
-                           , new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bRowID = 0, bFunctionCd = FunctionCd, bData = SunAppsQRCodeVlaue }
-                           , true, ActionType.NONE, false);
-                    OnClearAgentFromCardReader();
-             
+                CreatePopup("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL
+                       , new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bRowID = 0, bFunctionCd = FunctionCd, bData = SunAppsQRCodeVlaue }
+                       , true, ActionType.NONE, false);
+                OnClearAgentFromCardReader();
+
                 //}
             }
 
@@ -5137,6 +5138,17 @@ namespace RollsMary.Core.ViewModel {
         //private string __telExtAgentName = "";
         //public string TelExtDisplayStr { get { return __telExtAgentName; } set { Set(() => TelExtDisplayStr, ref __telExtAgentName, value); } }
 
+        private bool __showApproval = true;
+        public bool ShowApproval {
+            get {
+                return LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "SUNERP_APPROVAL" && q.wActionType == "NOTIFICATION").Any() && SysInfo.mSysTable.Where(w => w.wItemCode == "CA_APPROVAL_COMP" && w.wCompNo == LoginInfo.wCompMainNo && w.wType == "SYS" && w.wValue == "Y").Any();
+            }
+            set {
+                Set(() => ShowApproval, ref __showApproval, value);
+            }
+        }
+
+
         private bool __showTelbDet;
 
         public bool ShowTelbDet {
@@ -5266,7 +5278,7 @@ namespace RollsMary.Core.ViewModel {
 
         private void OnCreditApplicationCommand() {
             ApprovalFilterModel _filter = new ApprovalFilterModel {
-                recStatusKeys = new List<string> { CreditApplicationStatus.APPROVED.ToString() },
+                recStatusKeys = new List<string> { AgentApplicationStatus.APPROVED.ToString() },
                 actionType = "NOTIFICATION"
             };
             CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.ApprovalCefView", ViewModelCode.SUNERP_APPROVAL, new ModelBase() { bData = _filter }, ActionType.NOTIFICATION);

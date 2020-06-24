@@ -266,8 +266,6 @@ BEGIN
 			PostCode varchar(30),
 			BusinessType NVARCHAR(10),
 			BusinessCategory NVARCHAR(50),
-			UpdBy BIGINT,
-			UpdDt datetime2(7),
 			DialCode VARCHAR(5),
 			Tel VARCHAR(20),
 			CountryCode VARCHAR(14),
@@ -276,12 +274,6 @@ BEGIN
 			RegisteredFund numeric(18, 4),
 			RecordState VARCHAR(1)
 		)
-		UPDATE
-			#sDataSetAgentMDCompInfo
-		SET
-			UpdBy = @pUpdBy
-		WHERE
-			UpdBy IS NULL
 	END
 
 	IF @pAgentMDOtherInfoXML IS NOT NULL
@@ -316,20 +308,13 @@ BEGIN
 			FollowBy bigint,
 			RecordState VARCHAR(1),
 			CapitalAmt numeric(18, 4),
-		    UpdBy BIGINT,
-            UpdDt datetime2(7),
             Remark NVARCHAR(4000),
 			GamblingType VARCHAR(30)
 		)
-		UPDATE
-			#sDataSetAgentMDOtherInfo
-		SET
-			UpdBy = @pUpdBy
-		WHERE
-			UpdBy IS NULL
 	END
 
 	IF @pAgentMDTelXML IS NOT NULL
+	BEGIN
 		SELECT
 			RowNum = ROW_NUMBER() OVER(ORDER BY RowID), 
 			*
@@ -347,6 +332,7 @@ BEGIN
 			Relation varchar(15),
 			RecordState VARCHAR(1)
 		)
+	END
 
 	IF @pAgentMDInfoXML IS NOT NULL
 	BEGIN
@@ -529,8 +515,6 @@ BEGIN
 					ISNULL(PostCode,'') AS PostCode,
 					ISNULL(BusinessType,'') AS BusinessType,
 					ISNULL(BusinessCategory,'') AS BusinessCategory,
-					ISNULL(UpdBy,0) AS UpdBy,
-					ISNULL(UpdDt,dbo.fnUTC8Now()) AS UpdDt,
 					ISNULL(DialCode,'') AS DialCode,
 					ISNULL(Tel,'') AS Tel,
 					ISNULL(CountryCode,'') AS CountryCode,
@@ -543,7 +527,25 @@ BEGIN
 					ROOT('DataSet')
 				)
 				
-			EXEC [spa].[SetAgentMDCompInfo] @sAgentMDCompInfoXMLStr, @sActionType, @pMainCompNo, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT
+			IF @pAgentMDTelXML IS NOT NULL
+			BEGIN
+			SELECT @sAgentMDTelXMLStr = (
+				SELECT RowID AS RowID, 
+					s.RefRID AS RefRID, 
+					ISNULL(RecType,'') AS RecType, 
+					DialCode AS DialCode, 
+					Tel AS Tel, 
+					ISNULL(Seq,1) AS Seq,
+					CountryCode AS CountryCode,
+					ISNULL(Relation,'') AS Relation,
+					RecordState AS RecordState
+				FROM #sDataSetAgentMDTel s
+				FOR XML RAW('Record'),
+					ROOT('DataSet')
+				)
+			END
+
+			EXEC [spa].[SetAgentMDCompInfo] @sAgentMDCompInfoXMLStr, @sAgentMDTelXMLStr, @pMainCompNo, @pUpdBy, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT
 		END
 		--SELECT @sAgentMDCompInfoXMLStr, @sActionType, @pMainCompNo, @pNonceToken, @pErrCode,@pErrMsg
 
@@ -573,15 +575,13 @@ BEGIN
 					ISNULL(FollowBy,0) AS FollowBy,
 					RecordState AS RecordState,
 					ISNULL(CapitalAmt,0) AS CapitalAmt,
-				    ISNULL(UpdBy,0) AS UpdBy,
-					ISNULL(UpdDt,dbo.fnUTC8Now()) AS UpdDt,
 					ISNULL(Remark,'') AS Remark,
 					ISNULL(GamblingType,'-1') AS GamblingType
 				FROM #sDataSetAgentMDOtherInfo s
 				FOR XML RAW('Record'),
 					ROOT('DataSet')
 				)
-			EXEC [spa].[SetAgentMDOtherInfo] @sAgentMDOtherInfoXMLStr, @pMainCompNo, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT,'N'
+			EXEC [spa].[SetAgentMDOtherInfo] @sAgentMDOtherInfoXMLStr, @pMainCompNo, @pUpdBy, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT,'N'
 		END
 		--SELECT @sAgentMDOtherInfoXMLStr, @sActionType, @pMainCompNo, @pNonceToken, @pErrCode,@pErrMsg
 
@@ -589,8 +589,8 @@ BEGIN
 		BEGIN
 			SELECT @sAgentMDTelXMLStr = (
 				SELECT RowID AS RowID, 
-					@sRefRID AS RefRID, 
-					ISNULL(Type,'') AS Type, 
+					s.RefRID AS RefRID, 
+					ISNULL(RecType,'') AS RecType, 
 					DialCode AS DialCode, 
 					Tel AS Tel, 
 					ISNULL(Seq,1) AS Seq,
@@ -598,13 +598,14 @@ BEGIN
 					ISNULL(Relation,'') AS Relation,
 					RecordState AS RecordState
 				FROM #sDataSetAgentMDTel s
+				WHERE ISNULL(RecType,'') <> 'COMP'
 				FOR XML RAW('Record'),
 					ROOT('DataSet')
 				)
 				
-			EXEC [spa].[SetAgentMDTel] @sAgentMDTelXMLStr, @pMainCompNo, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT,'N'
+			IF @sAgentMDTelXMLStr IS NOT NULL
+				EXEC [spa].[SetAgentMDTel] @sAgentMDTelXMLStr, @pMainCompNo, @pUpdBy, @pNonceToken, @pErrCode OUTPUT, @pErrMsg OUTPUT,'N'
 		END
-		--SELECT @sAgentMDTelXMLStr, @pMainCompNo, @pNonceToken, @pErrCode,@pErrMsg
 
 		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
     		COMMIT
@@ -651,5 +652,16 @@ BEGIN
 		EXEC sp_xml_removedocument @sAgentMDOtherInfoDocHandle
 	IF @pAgentMDTelXML IS NOT NULL
 		EXEC sp_xml_removedocument @sAgentMDTelDocHandle
+
+	IF OBJECT_ID('tempdb..#sDataSetAgentMDTel') IS NOT NULL 
+		DROP TABLE #sDataSetAgentMDTel
+	IF OBJECT_ID('tempdb..#sDataSetAgentMDCompInfo') IS NOT NULL 
+		DROP TABLE #sDataSetAgentMDCompInfo
+	IF OBJECT_ID('tempdb..#sDataSetAgentMDOtherInfo') IS NOT NULL 
+		DROP TABLE #sDataSetAgentMDOtherInfo
+	IF OBJECT_ID('tempdb..#sDataSetAgentMDInfo') IS NOT NULL 
+		DROP TABLE #sDataSetAgentMDInfo
+	IF OBJECT_ID('tempdb..#sDataSetAgentMD') IS NOT NULL 
+		DROP TABLE #sDataSetAgentMD
 END
 GO

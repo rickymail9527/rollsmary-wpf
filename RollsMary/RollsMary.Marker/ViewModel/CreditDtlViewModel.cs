@@ -807,7 +807,7 @@ namespace RollsMary.Marker.ViewModel {
                 GetCreditApplicationListRt _rt = new GetCreditApplicationListRt();
                 _rt.pAgentCodeIn = pAgentCodeIn;
                 _rt.pCreditType = CreditApplicationCreditType.LONG_TERM;
-                _rt.pRecStatusKeys = new CreditApplicationStatus[] { CreditApplicationStatus.APPROVED };
+                _rt.pRecStatusKeys = new AgentApplicationStatus[] { AgentApplicationStatus.APPROVED };
                 _rt.pIsCompleted = false;
 
                 CreditApplicationList = null;

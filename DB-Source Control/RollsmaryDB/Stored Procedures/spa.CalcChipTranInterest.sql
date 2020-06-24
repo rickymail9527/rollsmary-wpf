@@ -500,7 +500,7 @@ BEGIN TRY
 			   (SELECT COUNT(DISTINCT(qp.wDate))
 				      FROM dbo.eChipTranForIntQueProcs qp
 					  WHERE qp.wDate BETWEEN @sBeginDate AND @sEndDate AND
-						    qp.wAgentCodeIn = '') <> (DATEDIFF(DAY,@sEndDate,@sBeginDate) + 1) --每日一定會gen出一條wAgentCodeIn=''的
+						    qp.wAgentCodeIn = '') <> (DATEDIFF(DAY,@sBeginDate,@sEndDate) + 1) --每日一定會gen出一條wAgentCodeIn=''的
 			BEGIN
 				set @pErrCode = 4
 				set @pErrMsg = N'dbo.eChipTranForInt Gen Failed'

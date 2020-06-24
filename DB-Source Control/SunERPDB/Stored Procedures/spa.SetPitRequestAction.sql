@@ -234,11 +234,11 @@ BEGIN
 	SELECT TOP 1 @sAgentCodeIn = AgentCodeIn FROM @vDataSet_SetPitRequest
     
 	-- 加彩 / 入場的存卡分開新1條	
-	UPDATE vdsspr SET vdsspr.SeqNo = vdsspr.SeqNo + 1
-	FROM @vDataSet_SetPitRequest vdsspr
-	WHERE 
-		vdsspr.TranType IN ('CHECKIN', 'ADDCAPITAL')
-		AND vdsspr.RollType = 'CHIPI' -- updated on 28/11/2019
+	--UPDATE vdsspr SET vdsspr.SeqNo = vdsspr.SeqNo + 1
+	--FROM @vDataSet_SetPitRequest vdsspr
+	--WHERE 
+	--	vdsspr.TranType IN ('CHECKIN', 'ADDCAPITAL')
+	--	AND vdsspr.RollType = 'CHIPI' -- updated on 28/11/2019
 
 	
 	-- Set Data to Insert

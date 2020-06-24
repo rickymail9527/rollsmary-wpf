@@ -2333,7 +2333,7 @@ namespace RollsMary.Marker.MarkerService {
         private bool pIsCompletedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.Global.Constants.CreditApplicationStatus[] pRecStatusKeysField;
+        private RollsMary.Share.Global.Constants.AgentApplicationStatus[] pRecStatusKeysField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
@@ -2375,7 +2375,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Share.Global.Constants.CreditApplicationStatus[] pRecStatusKeys {
+        public RollsMary.Share.Global.Constants.AgentApplicationStatus[] pRecStatusKeys {
             get {
                 return this.pRecStatusKeysField;
             }
