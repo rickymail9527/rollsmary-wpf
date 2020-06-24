@@ -99,6 +99,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         [HttpPost]
+        public IHttpActionResult GetReturnedCommissionApplicationPreloadData(GetReturnedCommissionApplicationPreloadDataRt pReturnedCommissionApplicationRt) {
+            var checkResult = CheckRequestValid();
+            if (checkResult != null)
+                return checkResult;
+            GetReturnedCommissionApplicationPreloadDataRp rp = new GetReturnedCommissionApplicationPreloadDataRp();
+            Func<SUNCRMApiResponseBase, GetReturnedCommissionApplicationPreloadDataRp> logic = pRp => {
+                GetReturnedCommissionApplicationPreloadDataRp response = (GetReturnedCommissionApplicationPreloadDataRp)pRp;
+                response.Result = _returnedCommissionApplicationService.RetrieveReturnedCommissionApplicationPreloadDataBy(pReturnedCommissionApplicationRt.AgentCodeIn);
+                return response;
+            };
+            return Json(Execute(rp, logic));
+        }
+
+        [HttpPost]
         public IHttpActionResult GetAgentLatestReturnedCommissionApplication(GetAgentLatestAgentApplicationRt pReturnedCommissionApplicationRt) {
             var checkResult = CheckRequestValid();
             if (checkResult != null)

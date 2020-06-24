@@ -712,6 +712,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode);
 			return ((ISingleResult<SUN_GetShareApplicationPreloadDataResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetReturnedCommissionApplicationPreloadData")]
+		public ISingleResult<SUN_GetReturnedCommissionApplicationPreloadDataResult> SUN_GetReturnedCommissionApplicationPreloadData([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUN_GetReturnedCommissionApplicationPreloadDataResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUN_GetAuthAgentTelListResult
@@ -27543,6 +27550,68 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._TotalCurrentShares != value))
 				{
 					this._TotalCurrentShares = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetReturnedCommissionApplicationPreloadDataResult
+	{
+		
+		private System.Nullable<decimal> _TotalAmt;
+		
+		private string _CurrCodeName;
+		
+		private System.Nullable<int> _TotalCounts;
+		
+		public SUN_GetReturnedCommissionApplicationPreloadDataResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalAmt", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> TotalAmt
+		{
+			get
+			{
+				return this._TotalAmt;
+			}
+			set
+			{
+				if ((this._TotalAmt != value))
+				{
+					this._TotalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCodeName", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string CurrCodeName
+		{
+			get
+			{
+				return this._CurrCodeName;
+			}
+			set
+			{
+				if ((this._CurrCodeName != value))
+				{
+					this._CurrCodeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalCounts", DbType="Int")]
+		public System.Nullable<int> TotalCounts
+		{
+			get
+			{
+				return this._TotalCounts;
+			}
+			set
+			{
+				if ((this._TotalCounts != value))
+				{
+					this._TotalCounts = value;
 				}
 			}
 		}

@@ -14,6 +14,10 @@ namespace RollsMary.WebAPI.SUN.DomainService.ReturnedCommissionApplication {
             return _returnedCommissionApplicationRepository.RetrieveReturnedCommissionApplicationBy(pRowID, pUserID);
         }
 
+        public GetReturnedCommissionApplicationPreloadDataResultRp RetrieveReturnedCommissionApplicationPreloadDataBy(string pAgentCodeIn) {
+            return _returnedCommissionApplicationRepository.RetrieveReturnedCommissionApplicationPreloadDataBy(pAgentCodeIn);
+        }
+
         public GetAgentLatestReturnedCommissionApplicationResultRp RetrieveAgentLatestReturnedCommissionApplicationBy(string pAgentCodeIn) {
             return _returnedCommissionApplicationRepository.RetrieveAgentLatestReturnedCommissionApplicationBy(pAgentCodeIn);
         }

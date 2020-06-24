@@ -157,6 +157,7 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetReturnedCommissionApplicationRt>>().To<SetReturnedCommissionApplicationRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetReturnedCommissionApplicationExaminedRt>>().To<SetReturnedCommissionApplicationExaminedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetReturnedCommissionApplicationResubmittedRt>>().To<SetReturnedCommissionApplicationResubmittedRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetReturnedCommissionApplicationPreloadDataRt>>().To<GetReturnedCommissionApplicationPreloadDataRtValidator>().InRequestScope();
 
             kernel.Bind<IValidator<SetShareApplicationCreatedRt>>().To<SetShareApplicationCreatedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetShareApplicationRt>>().To<SetShareApplicationRtValidator>().InRequestScope();

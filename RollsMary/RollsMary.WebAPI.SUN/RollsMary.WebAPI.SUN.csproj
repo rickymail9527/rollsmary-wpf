@@ -460,6 +460,9 @@
     <Compile Include="Models\ApiReturnedCommissionApplication\GetReturnedCommissionApplicationResultRp.cs" />
     <Compile Include="Models\ApiReturnedCommissionApplication\GetAgentLatestReturnedCommissionApplicationRp.cs" />
     <Compile Include="Models\ApiReturnedCommissionApplication\GetReturnedCommissionApplicationRp.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\GetReturnedCommissionApplicationPreloadDataResultRp.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\GetReturnedCommissionApplicationPreloadDataRp.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\GetReturnedCommissionApplicationPreloadDataRt.cs" />
     <Compile Include="Models\ApiReturnedCommissionApplication\ReturnedCommissionApplicationDtlDomainRt.cs" />
     <Compile Include="Models\ApiReturnedCommissionApplication\SetReturnedCommissionApplicationCreatedDtlRt.cs" />
     <Compile Include="Models\ApiReturnedCommissionApplication\SetReturnedCommissionApplicationCreatedRt.cs" />
@@ -854,6 +857,7 @@
     <Compile Include="Validator\CreditApplication\SetCreditApplicationCreatedDtlRtValidator.cs" />
     <Compile Include="Validator\PointApplication\SetPointApplicationCreatedDtlRtValidator.cs" />
     <Compile Include="Validator\PointApplication\SetPointApplicationDtlRtValidator.cs" />
+    <Compile Include="Validator\ReturnedCommissionApplication\GetReturnedCommissionApplicationPreloadDataRtValidator.cs" />
     <Compile Include="Validator\ReturnedCommissionApplication\SetReturnedCommissionApplicationCreatedDtlRtValidator.cs" />
     <Compile Include="Validator\ReturnedCommissionApplication\SetReturnedCommissionApplicationDtlRtValidator.cs" />
     <Compile Include="Validator\ReturnedCommissionApplication\SetReturnedCommissionApplicationCreatedRtValidator.cs" />
