@@ -46,26 +46,32 @@ SET NOCOUNT ON
 	--SELECT * FROM @result
 	DECLARE @sIsReviewer BIT = 0,
 			@sIsApprover BIT = 0,
-			@sIsReadonly BIT = 0
-	SELECT 
-		@sIsReviewer = CASE WHEN @sIsReviewer = 1 OR ApproverType = 'REVIEWER' THEN 1 ELSE 0 END,
-		@sIsApprover = CASE WHEN @sIsApprover = 1 OR ApproverType = 'APPROVER' THEN 1 ELSE 0 END,
-		@sIsReadonly = CASE WHEN @sIsReadonly = 1 OR ApproverType = 'READONLY' THEN 1 ELSE 0 END
-	FROM 
-		Approver 
-	WHERE 
-		GroupType = 'PENALTYAPPLICATION' 
-	AND 
-		RecStatus = 'A' 
-	AND 
-		UserID = @pUserID
-	AND
-		ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY')
+			@sIsReadonly BIT = 0,
+			@sOneDayInMilli BIGINT,
+			@sNow DATETIME2
+	IF @pUserID IS NOT NULL
+	BEGIN
+		SET @sOneDayInMilli = 86400000
+		SET @sNow = dbo.fnUTC8Now()
+		SELECT 
+			@sIsReviewer = CASE WHEN @sIsReviewer = 1 OR ApproverType = 'REVIEWER' THEN 1 ELSE 0 END,
+			@sIsApprover = CASE WHEN @sIsApprover = 1 OR ApproverType = 'APPROVER' THEN 1 ELSE 0 END,
+			@sIsReadonly = CASE WHEN @sIsReadonly = 1 OR ApproverType = 'READONLY' THEN 1 ELSE 0 END
+		FROM 
+			Approver 
+		WHERE 
+			GroupType = 'PENALTYAPPLICATION' 
+		AND 
+			RecStatus = 'A' 
+		AND 
+			UserID = @pUserID
+		AND
+			ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY')
+	END
 
-	DECLARE @sOneDayInMilli BIGINT = 86400000
-	DECLARE @sNow				DATETIME2 = dbo.fnUTC8Now()
 	SELECT
 		aga.RowID,
+		aga.SubRecType,
 		CASE WHEN (aga.RecStatus IN ('W', 'P') AND (aga.CreatedBy = @pUserID OR @sIsReviewer = 1)) THEN 1 ELSE 0 END AS CanBeCancelled,
 		CASE WHEN aga.RecStatus = 'W' AND @sIsReviewer = 1 THEN 1 ELSE 0 END AS CanBeReviewed,
 		CASE WHEN aga.RecStatus = 'P' AND aga.CreatedBy <> @pUserID AND @sIsApprover = 1 THEN 1 ELSE 0 END AS CanBeApproved,
@@ -81,7 +87,7 @@ SET NOCOUNT ON
 		a.wNickName AS AgentNickName,
 		aga.RecStatus,
 		string_agg(pad.RowID, '|') AS DtlRIDList,
-		string_agg(ISNULL(pad.CreditControlExtRID, ''), '|') AS DtlTranRIDList,
+		string_agg(ISNULL(CAST(pad.CreditControlExtRID AS VARCHAR), ''), '|') AS DtlTranRIDList,
 		string_agg(pad.MainType, '|') AS MainTypeList,
 		string_agg(pad.AppliedAmt, '|') AS AppliedAmtList,
 		string_agg(pad.CurrCode, '|') AS CurrCodeList,
@@ -133,6 +139,8 @@ SET NOCOUNT ON
 		aga.RowID = @pRowID
 	AND
 		(
+			@pUserID IS NULL
+		OR
 			aga.CreatedBy = @pUserID
 		OR
 			((@sIsApprover = 1 OR @sIsReadonly = 1) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (@sIsApprover <> 1 OR aga.RecStatus <> 'W'))
@@ -143,6 +151,7 @@ SET NOCOUNT ON
 		)
 	GROUP BY
 		aga.RowID,
+		aga.SubRecType,
 		aga.RecStatus,
 		RefNo,
 		aga.CreatedBy,
