@@ -5,7 +5,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.ShareApplication {
     public interface IShareApplicationService {
         GetShareApplicationResultRp RetrieveShareApplicationBy(long pRowID, long pUserID);
 
-        GetShareApplicationPreloadDataResultRp RetrieveShareApplicationPreloadDataBy(long pUserRID, string pAgentCodeIn, string pCurrCode);
+        GetShareApplicationPreloadDataResultRp RetrieveShareApplicationPreloadDataBy(string pAgentCodeIn, string pCurrCode);
 
         GetAgentLatestShareApplicationResultRp RetrieveAgentLatestShareApplicationBy(string pAgentCodeIn);
 

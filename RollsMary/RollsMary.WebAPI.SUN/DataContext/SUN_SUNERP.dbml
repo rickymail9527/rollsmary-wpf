@@ -1412,14 +1412,6 @@
       <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetShareApplicationPreloadData" Method="SUN_GetShareApplicationPreloadData">
-    <Parameter Name="pUserRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <ElementType Name="SUN_GetShareApplicationPreloadDataResult">
-      <Column Name="ShareAmt" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUN_GetCreditApplication" Method="SUN_GetCreditApplication">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
@@ -2058,6 +2050,13 @@
       <Column Name="AppliedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="AppliedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetShareApplicationPreloadData" Method="SUN_GetShareApplicationPreloadData">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <ElementType Name="SUN_GetShareApplicationPreloadDataResult">
+      <Column Name="TotalCurrentShares" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

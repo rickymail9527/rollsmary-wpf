@@ -106,7 +106,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             GetShareApplicationPreloadDataRp rp = new GetShareApplicationPreloadDataRp();
             Func<SUNCRMApiResponseBase, GetShareApplicationPreloadDataRp> logic = pRp => {
                 GetShareApplicationPreloadDataRp response = (GetShareApplicationPreloadDataRp)pRp;
-                response.Result = _shareApplicationService.RetrieveShareApplicationPreloadDataBy(pShareApplicationRt.UserRID, pShareApplicationRt.AgentCodeIn, pShareApplicationRt.CurrCode);
+                response.Result = _shareApplicationService.RetrieveShareApplicationPreloadDataBy(pShareApplicationRt.AgentCodeIn, pShareApplicationRt.CurrCode);
                 return response;
             };
             return Json(Execute(rp, logic));

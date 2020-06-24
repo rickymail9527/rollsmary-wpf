@@ -539,13 +539,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			return ((ISingleResult<SUN_GetAgentApplicationListByStatusResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetShareApplicationPreloadData")]
-		public ISingleResult<SUN_GetShareApplicationPreloadDataResult> SUN_GetShareApplicationPreloadData([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserRID, pAgentCodeIn, pCurrCode);
-			return ((ISingleResult<SUN_GetShareApplicationPreloadDataResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetCreditApplication")]
 		public ISingleResult<SUN_GetCreditApplicationResult> SUN_GetCreditApplication([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserID)
 		{
@@ -711,6 +704,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<SUN_GetAgentLatestShareApplicationResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetShareApplicationPreloadData")]
+		public ISingleResult<SUN_GetShareApplicationPreloadDataResult> SUN_GetShareApplicationPreloadData([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode);
+			return ((ISingleResult<SUN_GetShareApplicationPreloadDataResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -18680,32 +18680,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		}
 	}
 	
-	public partial class SUN_GetShareApplicationPreloadDataResult
-	{
-		
-		private System.Nullable<decimal> _ShareAmt;
-		
-		public SUN_GetShareApplicationPreloadDataResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ShareAmt", DbType="Decimal(38,6)")]
-		public System.Nullable<decimal> ShareAmt
-		{
-			get
-			{
-				return this._ShareAmt;
-			}
-			set
-			{
-				if ((this._ShareAmt != value))
-				{
-					this._ShareAmt = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SUN_GetCreditApplicationResult
 	{
 		
@@ -27543,6 +27517,32 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._NoticeGrp != value))
 				{
 					this._NoticeGrp = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetShareApplicationPreloadDataResult
+	{
+		
+		private System.Nullable<int> _TotalCurrentShares;
+		
+		public SUN_GetShareApplicationPreloadDataResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalCurrentShares", DbType="Int")]
+		public System.Nullable<int> TotalCurrentShares
+		{
+			get
+			{
+				return this._TotalCurrentShares;
+			}
+			set
+			{
+				if ((this._TotalCurrentShares != value))
+				{
+					this._TotalCurrentShares = value;
 				}
 			}
 		}
