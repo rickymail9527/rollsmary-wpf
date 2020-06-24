@@ -84756,9 +84756,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 批額.
         /// </summary>
-        public static string UnCompletedApprovedCreditApplicationTitle {
+        public static string UnCompletedApprovedAgentApplicationTitle {
             get {
-                return ResourceManager.GetString("UnCompletedApprovedCreditApplicationTitle", resourceCulture);
+                return ResourceManager.GetString("UnCompletedApprovedAgentApplicationTitle", resourceCulture);
             }
         }
         

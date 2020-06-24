@@ -9,10 +9,10 @@ namespace RollsMary.WebAPI.SUN.Models.ApiCreditControl {
     public class SetCreditControlAsset {
         [JsonProperty("rowID")]
         public long RowID { get; set; }
-        [JsonProperty("compNo")]
-        public int CompNo { get; set; }
-        [JsonProperty("cageCodeIn")]
-        public string CageCodeIn { get; set; }
+        [JsonIgnore]
+        public int CompNo { get; private set; }
+        [JsonIgnore]
+        public string CageCodeIn { get; private set; }
         [JsonProperty("agentCodeIn")]
         public string AgentCodeIn { get; set; }
         [JsonProperty("assetType")]
@@ -31,5 +31,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiCreditControl {
         public char RecStatus { get; set; }
         [JsonProperty("recordState")]
         public RecordStatus RecordState { get; set; }
+        public SetCreditControlAsset() {
+            CompNo = ConstantString.MOBILE_DOC_MAIN_COMPNO;
+            CageCodeIn = ConstantString.MOBILE_DOC_MAIN_CAGE_CODE_IN;
+        }
     }
 }

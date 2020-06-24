@@ -98,11 +98,11 @@ namespace RollsMary.Data.DataContext.SUNERP.CoreContext
 			return ((ISingleResult<GetHoldChipTranCountResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUnCompletedApprovedCreditApplicationCount")]
-		public ISingleResult<GetUnCompletedApprovedCreditApplicationCountResult> GetUnCompletedApprovedCreditApplicationCount()
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUnCompletedApprovedAgentApplicationCount")]
+		public ISingleResult<GetUnCompletedApprovedAgentApplicationCountResult> GetUnCompletedApprovedAgentApplicationCount([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDeptCode)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
-			return ((ISingleResult<GetUnCompletedApprovedCreditApplicationCountResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCode);
+			return ((ISingleResult<GetUnCompletedApprovedAgentApplicationCountResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -334,12 +334,12 @@ namespace RollsMary.Data.DataContext.SUNERP.CoreContext
 		}
 	}
 	
-	public partial class GetUnCompletedApprovedCreditApplicationCountResult
+	public partial class GetUnCompletedApprovedAgentApplicationCountResult
 	{
 		
 		private System.Nullable<int> _Total;
 		
-		public GetUnCompletedApprovedCreditApplicationCountResult()
+		public GetUnCompletedApprovedAgentApplicationCountResult()
 		{
 		}
 		

@@ -2817,12 +2817,15 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUnCompletedApprovedCreditApplicationCountRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetUnCompletedApprovedAgentApplicationCountRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetUnCompletedApprovedCreditApplicationCountRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetUnCompletedApprovedAgentApplicationCountRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDeptCodeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2831,6 +2834,19 @@ namespace RollsMary.Core.CoreService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDeptCode {
+            get {
+                return this.pDeptCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDeptCodeField, value) != true)) {
+                    this.pDeptCodeField = value;
+                    this.RaisePropertyChanged("pDeptCode");
+                }
             }
         }
         
@@ -10477,15 +10493,15 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUnCompletedApprovedCreditApplicationCountRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetUnCompletedApprovedAgentApplicationCountRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
     [System.SerializableAttribute()]
-    public partial class GetUnCompletedApprovedCreditApplicationCountRp : RollsMary.Base.BaseService.BaseRp {
+    public partial class GetUnCompletedApprovedAgentApplicationCountRp : RollsMary.Base.BaseService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Core.CoreService.GetUnCompletedApprovedCreditApplicationCountResult ResultField;
+        private RollsMary.Core.CoreService.GetUnCompletedApprovedAgentApplicationCountResult ResultField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Core.CoreService.GetUnCompletedApprovedCreditApplicationCountResult Result {
+        public RollsMary.Core.CoreService.GetUnCompletedApprovedAgentApplicationCountResult Result {
             get {
                 return this.ResultField;
             }
@@ -10497,10 +10513,10 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUnCompletedApprovedCreditApplicationCountResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.CoreCon" +
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetUnCompletedApprovedAgentApplicationCountResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.CoreCon" +
         "text")]
     [System.SerializableAttribute()]
-    public partial class GetUnCompletedApprovedCreditApplicationCountResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetUnCompletedApprovedAgentApplicationCountResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -18923,13 +18939,13 @@ namespace RollsMary.Core.CoreService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetAppSIPTelInfoBySIPNumber", ReplyAction="http://tempuri.org/ICoreService/GetAppSIPTelInfoBySIPNumberResponse")]
         System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetAppSIPTelInfoBySIPNumberRp> GetAppSIPTelInfoBySIPNumberAsync(RollsMary.Core.CoreService.GetAppSIPTelInfoBySIPNumberRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetUnCompletedApprovedCreditApplicationCount", ReplyAction="http://tempuri.org/ICoreService/GetUnCompletedApprovedCreditApplicationCountRespo" +
-            "nse")]
-        RollsMary.Core.CoreService.GetUnCompletedApprovedCreditApplicationCountRp GetUnCompletedApprovedCreditApplicationCount(RollsMary.Core.CoreService.GetUnCompletedApprovedCreditApplicationCountRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetUnCompletedApprovedAgentApplicationCount", ReplyAction="http://tempuri.org/ICoreService/GetUnCompletedApprovedAgentApplicationCountRespon" +
+            "se")]
+        RollsMary.Core.CoreService.GetUnCompletedApprovedAgentApplicationCountRp GetUnCompletedApprovedAgentApplicationCount(RollsMary.Core.CoreService.GetUnCompletedApprovedAgentApplicationCountRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetUnCompletedApprovedCreditApplicationCount", ReplyAction="http://tempuri.org/ICoreService/GetUnCompletedApprovedCreditApplicationCountRespo" +
-            "nse")]
-        System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetUnCompletedApprovedCreditApplicationCountRp> GetUnCompletedApprovedCreditApplicationCountAsync(RollsMary.Core.CoreService.GetUnCompletedApprovedCreditApplicationCountRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetUnCompletedApprovedAgentApplicationCount", ReplyAction="http://tempuri.org/ICoreService/GetUnCompletedApprovedAgentApplicationCountRespon" +
+            "se")]
+        System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetUnCompletedApprovedAgentApplicationCountRp> GetUnCompletedApprovedAgentApplicationCountAsync(RollsMary.Core.CoreService.GetUnCompletedApprovedAgentApplicationCountRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetPitRequestCount", ReplyAction="http://tempuri.org/ICoreService/GetPitRequestCountResponse")]
         RollsMary.Core.CoreService.GetPitRequestCountRp GetPitRequestCount(RollsMary.Core.CoreService.GetPitRequestCountRt pRt);
@@ -19489,12 +19505,12 @@ namespace RollsMary.Core.CoreService {
             return base.Channel.GetAppSIPTelInfoBySIPNumberAsync(pRt);
         }
         
-        public RollsMary.Core.CoreService.GetUnCompletedApprovedCreditApplicationCountRp GetUnCompletedApprovedCreditApplicationCount(RollsMary.Core.CoreService.GetUnCompletedApprovedCreditApplicationCountRt pRt) {
-            return base.Channel.GetUnCompletedApprovedCreditApplicationCount(pRt);
+        public RollsMary.Core.CoreService.GetUnCompletedApprovedAgentApplicationCountRp GetUnCompletedApprovedAgentApplicationCount(RollsMary.Core.CoreService.GetUnCompletedApprovedAgentApplicationCountRt pRt) {
+            return base.Channel.GetUnCompletedApprovedAgentApplicationCount(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetUnCompletedApprovedCreditApplicationCountRp> GetUnCompletedApprovedCreditApplicationCountAsync(RollsMary.Core.CoreService.GetUnCompletedApprovedCreditApplicationCountRt pRt) {
-            return base.Channel.GetUnCompletedApprovedCreditApplicationCountAsync(pRt);
+        public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetUnCompletedApprovedAgentApplicationCountRp> GetUnCompletedApprovedAgentApplicationCountAsync(RollsMary.Core.CoreService.GetUnCompletedApprovedAgentApplicationCountRt pRt) {
+            return base.Channel.GetUnCompletedApprovedAgentApplicationCountAsync(pRt);
         }
         
         public RollsMary.Core.CoreService.GetPitRequestCountRp GetPitRequestCount(RollsMary.Core.CoreService.GetPitRequestCountRt pRt) {

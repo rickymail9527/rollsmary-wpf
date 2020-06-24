@@ -20,6 +20,10 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
             return _creditApplicationRepository.RetrieveCreditApplicationPreloadDataBy(pAgentCodeIn, pSubRecType, pSubType, pCurrCode);
         }
 
+        public GetAgentLatestCreditApplicationResultRp RetrieveAgentLatestCreditApplicationBy(string pAgentCodeIn, SubRecType pSubRecType) {
+            return _creditApplicationRepository.RetrieveAgentLatestCreditApplicationBy(pAgentCodeIn, pSubRecType);
+        }
+
         public SetAgentApplicationRp CreateCreditApplication(long pExecutedBy, string pAgentCodeIn, Share.Global.Constants.AgentApplication.SubRecType pSubRecType, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, CreditApplicationDtlDomainRt[] pDtl, string pAppliedReason) {
             return CreateAgentApplication(Share.Global.Constants.AgentApplication.RecType.CREDIT_APP, pExecutedBy, pAgentCodeIn, pSubRecType, pAppliedReason, JsonConvert.SerializeObject(new CreditApplicationDomainRt(pCreditExpiryDate, pAppliedAmt, pCurrCode)), pDtl == null ? null : JsonConvert.SerializeObject(pDtl));
         }

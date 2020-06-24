@@ -122,6 +122,7 @@
     <Compile Include="Global\Constants\AgentMDCompInfoDocumentType.cs" />
     <Compile Include="Global\Constants\CreditControl.cs" />
     <Compile Include="Global\Constants\CreditControlAsset.cs" />
+    <Compile Include="Global\Constants\CreditControlExt.cs" />
     <Compile Include="Global\Constants\CreditControlStatus.cs" />
     <Compile Include="Global\Constants\CreditControlDocumentType.cs" />
     <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
@@ -130,6 +131,7 @@
     <Compile Include="Global\Constants\CRM_Schedule_RecStatus.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_SubType.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_Type.cs" />
+    <Compile Include="Global\Constants\Department.cs" />
     <Compile Include="Global\Constants\DocumentSizeType.cs" />
     <Compile Include="Global\Constants\General.cs" />
     <Compile Include="Global\Constants\RM_Document.cs" />

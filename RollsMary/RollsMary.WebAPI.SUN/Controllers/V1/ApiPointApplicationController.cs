@@ -98,6 +98,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             };
             return Json(Execute(rp, logic));
         }
+
+        [HttpPost]
+        public IHttpActionResult GetAgentLatestPointApplication(GetAgentLatestAgentApplicationRt pPointApplicationRt) {
+            var checkResult = CheckRequestValid();
+            if (checkResult != null)
+                return checkResult;
+            GetAgentLatestPointApplicationRp rp = new GetAgentLatestPointApplicationRp();
+            Func<SUNCRMApiResponseBase, GetAgentLatestPointApplicationRp> logic = pRp => {
+                GetAgentLatestPointApplicationRp response = (GetAgentLatestPointApplicationRp)pRp;
+                response.Result = _pointApplicationService.RetrieveAgentLatestPointApplicationBy(pPointApplicationRt.AgentCodeIn);
+                return response;
+            };
+            return Json(Execute(rp, logic));
+        }
         #endregion
     }
 }

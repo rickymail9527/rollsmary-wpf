@@ -1412,14 +1412,6 @@
       <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetShareApplicationPreloadData" Method="SUN_GetShareApplicationPreloadData">
-    <Parameter Name="pUserRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <ElementType Name="SUN_GetShareApplicationPreloadDataResult">
-      <Column Name="ShareAmt" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUN_GetCreditApplication" Method="SUN_GetCreditApplication">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
@@ -1753,6 +1745,327 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentLatestAccountApplication" Method="SUN_GetAgentLatestAccountApplication">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUN_GetAgentLatestAccountApplicationResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="SubRecType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeCancelled" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeReviewed" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeApproved" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeResubmitted" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="CreatedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="DtlRIDList" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="MainTypeList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="SubTypeList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="AppliedReason" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="ExaminedReason" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="ExaminedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="ExaminedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ExaminerName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DeptRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DeptDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DeptBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="DeptName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AppliedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="AppliedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentLatestSpecificCommissionApplication" Method="SUN_GetAgentLatestSpecificCommissionApplication">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUN_GetAgentLatestSpecificCommissionApplicationResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="SubRecType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeCancelled" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeReviewed" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeApproved" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeResubmitted" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="CreatedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="DtlRIDList" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="MainTypeList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="AppliedAmtList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="CurrCodeList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="ExtraPointList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="AppliedReason" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="ExaminedReason" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="ExaminedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="ExaminedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ExaminerName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DeptRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DeptDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DeptBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="DeptName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AppliedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="AppliedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentLatestCreditApplication" Method="SUN_GetAgentLatestCreditApplication">
+    <Parameter Name="pSubRecType" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUN_GetAgentLatestCreditApplicationResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="SubRecType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeCancelled" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeReviewed" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeApproved" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeResubmitted" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CreditTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="CreatedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="DtlRIDList" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="MainTypeList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="SubTypeList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="CreditExpiryDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="AppliedAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="AppliedReason" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="ExaminedReason" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="ExaminedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="ExaminedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ExaminerName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DeptRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DeptDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DeptBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="DeptName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AppliedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="AppliedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentLatestPenaltyApplication" Method="SUN_GetAgentLatestPenaltyApplication">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUN_GetAgentLatestPenaltyApplicationResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="SubRecType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeCancelled" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeReviewed" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeApproved" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeResubmitted" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="CreatedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="DtlRIDList" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="DtlTranRIDList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="MainTypeList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="AppliedAmtList" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="CurrCodeList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="AppliedReason" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="ExaminedReason" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="ExaminedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="ExaminedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ExaminerName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DeptRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DeptDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DeptBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="DeptName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AppliedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="AppliedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentLatestPointApplication" Method="SUN_GetAgentLatestPointApplication">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUN_GetAgentLatestPointApplicationResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="SubRecType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeCancelled" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeReviewed" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeApproved" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeResubmitted" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="CreatedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="DtlRIDList" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="MainTypeList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="SubTypeList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="PeriodList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="AppliedReason" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="ExaminedReason" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="ExaminedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="ExaminedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ExaminerName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DeptRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DeptDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DeptBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="DeptName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AppliedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="AppliedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentLatestReturnedCommissionApplication" Method="SUN_GetAgentLatestReturnedCommissionApplication">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUN_GetAgentLatestReturnedCommissionApplicationResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="SubRecType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeCancelled" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeReviewed" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeApproved" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeResubmitted" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="CreatedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="DtlRIDList" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="AppliedAmtList" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="CurrCodeList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="AppliedReason" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="ExaminedReason" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="ExaminedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="ExaminedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ExaminerName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DeptRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DeptDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DeptBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="DeptName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AppliedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="AppliedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentLatestShareApplication" Method="SUN_GetAgentLatestShareApplication">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUN_GetAgentLatestShareApplicationResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="SubRecType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeCancelled" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeReviewed" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeApproved" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CanBeResubmitted" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CapitalTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="CreatedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="DtlRIDList" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="MainTypeList" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="QuantityList" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="AppliedReason" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="ExaminedReason" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="ExaminedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="ExaminedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ExaminerName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DeptRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DeptDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DeptBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="DeptName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AppliedByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="AppliedByName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AppliedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetShareApplicationPreloadData" Method="SUN_GetShareApplicationPreloadData">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <ElementType Name="SUN_GetShareApplicationPreloadDataResult">
+      <Column Name="TotalCurrentShares" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetReturnedCommissionAndPenaltyApplicationPreloadData" Method="SUN_GetReturnedCommissionAndPenaltyApplicationPreloadData">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pRecType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="SUN_GetReturnedCommissionAndPenaltyApplicationPreloadDataResult">
+      <Column Name="TotalAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="CurrCodeName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalCounts" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -29,7 +29,10 @@
         public const string CRM_CashTransferRefund = "CashTransferRefund";
 
         //SUNERP
-        public const string CreditApplication = "CreditApplication";
+        public const string CageAgentApplication = "CageAgentApplication";
+        public const string MemberAgentApplication = "MemberAgentApplication";
+        public const string CentralCreditAgentApplication = "CentralCreditAgentApplication";
+        public const string AccountAgentApplication = "AccountAgentApplication";
         public const string PitRequest = "PitRequest";
         public const string PitShift = "PitShift";
 

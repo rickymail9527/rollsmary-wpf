@@ -106,7 +106,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             GetShareApplicationPreloadDataRp rp = new GetShareApplicationPreloadDataRp();
             Func<SUNCRMApiResponseBase, GetShareApplicationPreloadDataRp> logic = pRp => {
                 GetShareApplicationPreloadDataRp response = (GetShareApplicationPreloadDataRp)pRp;
-                response.Result = _shareApplicationService.RetrieveShareApplicationPreloadDataBy(pShareApplicationRt.UserRID, pShareApplicationRt.AgentCodeIn, pShareApplicationRt.CurrCode);
+                response.Result = _shareApplicationService.RetrieveShareApplicationPreloadDataBy(pShareApplicationRt.AgentCodeIn, pShareApplicationRt.CurrCode);
+                return response;
+            };
+            return Json(Execute(rp, logic));
+        }
+
+        [HttpPost]
+        public IHttpActionResult GetAgentLatestShareApplication(GetAgentLatestAgentApplicationRt pShareApplicationRt) {
+            var checkResult = CheckRequestValid();
+            if (checkResult != null)
+                return checkResult;
+            GetAgentLatestShareApplicationRp rp = new GetAgentLatestShareApplicationRp();
+            Func<SUNCRMApiResponseBase, GetAgentLatestShareApplicationRp> logic = pRp => {
+                GetAgentLatestShareApplicationRp response = (GetAgentLatestShareApplicationRp)pRp;
+                response.Result = _shareApplicationService.RetrieveAgentLatestShareApplicationBy(pShareApplicationRt.AgentCodeIn);
                 return response;
             };
             return Json(Execute(rp, logic));

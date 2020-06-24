@@ -251,6 +251,7 @@ namespace RollsMary.Share.Global.Constants {
 
         public const int MOBILE_MAIN_COMPNO = 99;
         public const int MOBILE_DOC_MAIN_COMPNO = 95;
+        public const string MOBILE_DOC_MAIN_CAGE_CODE_IN = "9500000001";
 
         public const string AGENT_TABLE_NAME = "mAgent";
         public const string EAGENTMD_TABLE_NAME = "eAgentMD";
