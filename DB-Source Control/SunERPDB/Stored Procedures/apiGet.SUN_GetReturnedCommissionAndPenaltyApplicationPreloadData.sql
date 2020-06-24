@@ -2,9 +2,10 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROC [apiGet].[SUN_GetReturnedCommissionApplicationPreloadData]
+CREATE PROC [apiGet].[SUN_GetReturnedCommissionAndPenaltyApplicationPreloadData]
 (   
-	  @pAgentCodeIn VARCHAR(14)
+	  @pAgentCodeIn VARCHAR(14),
+	  @pRecType VARCHAR(20)
 )
 AS
 BEGIN
@@ -33,7 +34,7 @@ SET NOCOUNT ON
 		RollsMary.dbo.mCurrency c
 	ON c.wCurrCode = 'HKD'
 	WHERE
-		RecType = 'SPECCOMM'
+		RecType = @pRecType
 	GROUP BY
 		c.wCName
 

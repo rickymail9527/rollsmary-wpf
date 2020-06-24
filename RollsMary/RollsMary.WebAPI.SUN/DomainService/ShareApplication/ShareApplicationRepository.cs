@@ -1,5 +1,4 @@
 ﻿using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
-using RollsMary.WebAPI.SUN.DomainService.AgentApplication;
 using RollsMary.WebAPI.SUN.DomainService.Base;
 using RollsMary.WebAPI.SUN.Models.ApiShareApplication;
 using RollsMary.WebAPI.SUN.Models.AutoMapper;
@@ -9,10 +8,8 @@ using System.Linq;
 namespace RollsMary.WebAPI.SUN.DomainService.ShareApplication {
     public class ShareApplicationRepository : BaseRepository, IShareApplicationRepository {
         private IAutoMapper _autoMapper;
-        private IAgentApplicationRepository _agentApplicationRepository;
-        public ShareApplicationRepository(IAutoMapper pAutoMapper, IAgentApplicationRepository pAgentApplicationRepository) {
+        public ShareApplicationRepository(IAutoMapper pAutoMapper) {
             _autoMapper = pAutoMapper;
-            _agentApplicationRepository = pAgentApplicationRepository;
         }
 
         public GetShareApplicationResultRp RetrieveShareApplicationBy(long pRowID, long pUserID) {

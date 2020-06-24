@@ -11,9 +11,8 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
     public class CreditApplicationRepository : BaseRepository, ICreditApplicationRepository {
         private IAutoMapper _autoMapper;
         private IAgentApplicationRepository _agentApplicationRepository;
-        public CreditApplicationRepository(IAutoMapper pAutoMapper, IAgentApplicationRepository pAgentApplicationRepository) {
+        public CreditApplicationRepository(IAutoMapper pAutoMapper) {
             _autoMapper = pAutoMapper;
-            _agentApplicationRepository = pAgentApplicationRepository;
         }
         public GetCreditApplicationResultRp RetrieveCreditApplicationBy(long pRowID, long pUserID) {
             Func<SUN_SUNERPDataContext, GetCreditApplicationResultRp> logic =

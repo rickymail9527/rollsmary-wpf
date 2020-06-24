@@ -1,5 +1,4 @@
 ﻿using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
-using RollsMary.WebAPI.SUN.DomainService.AgentApplication;
 using RollsMary.WebAPI.SUN.DomainService.Base;
 using RollsMary.WebAPI.SUN.Models.ApiSpecificCommissionApplication;
 using RollsMary.WebAPI.SUN.Models.AutoMapper;
@@ -9,10 +8,8 @@ using System.Linq;
 namespace RollsMary.WebAPI.SUN.DomainService.SpecificCommissionApplication {
     public class SpecificCommissionApplicationRepository : BaseRepository, ISpecificCommissionApplicationRepository {
         private IAutoMapper _autoMapper;
-        private IAgentApplicationRepository _agentApplicationRepository;
-        public SpecificCommissionApplicationRepository(IAutoMapper pAutoMapper, IAgentApplicationRepository pAgentApplicationRepository) {
+        public SpecificCommissionApplicationRepository(IAutoMapper pAutoMapper) {
             _autoMapper = pAutoMapper;
-            _agentApplicationRepository = pAgentApplicationRepository;
         }
 
         public GetSpecificCommissionApplicationResultRp RetrieveSpecificCommissionApplicationBy(long pRowID, long pUserID) {

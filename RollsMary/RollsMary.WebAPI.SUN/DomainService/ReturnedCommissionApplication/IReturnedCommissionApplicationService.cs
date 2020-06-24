@@ -5,7 +5,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.ReturnedCommissionApplication {
     public interface IReturnedCommissionApplicationService {
         GetReturnedCommissionApplicationResultRp RetrieveReturnedCommissionApplicationBy(long pRowID, long pUserID);
 
-        GetReturnedCommissionApplicationPreloadDataResultRp RetrieveReturnedCommissionApplicationPreloadDataBy(string pAgentCodeIn);
+        GetReturnedCommissionAndPenaltyApplicationPreloadDataResultRp RetrieveReturnedCommissionApplicationPreloadDataBy(string pAgentCodeIn);
 
         GetAgentLatestReturnedCommissionApplicationResultRp RetrieveAgentLatestReturnedCommissionApplicationBy(string pAgentCodeIn);
 

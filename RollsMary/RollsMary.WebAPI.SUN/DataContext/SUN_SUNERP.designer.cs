@@ -713,11 +713,11 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			return ((ISingleResult<SUN_GetShareApplicationPreloadDataResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetReturnedCommissionApplicationPreloadData")]
-		public ISingleResult<SUN_GetReturnedCommissionApplicationPreloadDataResult> SUN_GetReturnedCommissionApplicationPreloadData([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetReturnedCommissionAndPenaltyApplicationPreloadData")]
+		public ISingleResult<SUN_GetReturnedCommissionAndPenaltyApplicationPreloadDataResult> SUN_GetReturnedCommissionAndPenaltyApplicationPreloadData([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecType)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<SUN_GetReturnedCommissionApplicationPreloadDataResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pRecType);
+			return ((ISingleResult<SUN_GetReturnedCommissionAndPenaltyApplicationPreloadDataResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -27555,7 +27555,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		}
 	}
 	
-	public partial class SUN_GetReturnedCommissionApplicationPreloadDataResult
+	public partial class SUN_GetReturnedCommissionAndPenaltyApplicationPreloadDataResult
 	{
 		
 		private System.Nullable<decimal> _TotalAmt;
@@ -27564,7 +27564,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 		
 		private System.Nullable<int> _TotalCounts;
 		
-		public SUN_GetReturnedCommissionApplicationPreloadDataResult()
+		public SUN_GetReturnedCommissionAndPenaltyApplicationPreloadDataResult()
 		{
 		}
 		

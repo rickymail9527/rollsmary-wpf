@@ -5,17 +5,19 @@ using RollsMary.WebAPI.SUN.Models.ApiReturnedCommissionApplication;
 
 namespace RollsMary.WebAPI.SUN.DomainService.ReturnedCommissionApplication {
     public class ReturnedCommissionApplicationService : AgentApplicationService, IReturnedCommissionApplicationService {
-        private IReturnedCommissionApplicationRepository _returnedCommissionApplicationRepository;
+        private readonly IReturnedCommissionApplicationRepository _returnedCommissionApplicationRepository;
+        private readonly IAgentApplicationRepository _agentApplicationRepository;
         public ReturnedCommissionApplicationService(IReturnedCommissionApplicationRepository pReturnedCommissionApplicationRepository, IAgentApplicationRepository pAgentApplicationRepository) : base(pAgentApplicationRepository) {
             _returnedCommissionApplicationRepository = pReturnedCommissionApplicationRepository;
+            _agentApplicationRepository = pAgentApplicationRepository;
         }
 
         public GetReturnedCommissionApplicationResultRp RetrieveReturnedCommissionApplicationBy(long pRowID, long pUserID) {
             return _returnedCommissionApplicationRepository.RetrieveReturnedCommissionApplicationBy(pRowID, pUserID);
         }
 
-        public GetReturnedCommissionApplicationPreloadDataResultRp RetrieveReturnedCommissionApplicationPreloadDataBy(string pAgentCodeIn) {
-            return _returnedCommissionApplicationRepository.RetrieveReturnedCommissionApplicationPreloadDataBy(pAgentCodeIn);
+        public GetReturnedCommissionAndPenaltyApplicationPreloadDataResultRp RetrieveReturnedCommissionApplicationPreloadDataBy(string pAgentCodeIn) {
+            return _agentApplicationRepository.RetrieveReturnedCommissionAndPenaltyApplicationPreloadDataBy(pAgentCodeIn, Share.Global.Constants.CreditControlExt.RecType.SPECCOMM);
         }
 
         public GetAgentLatestReturnedCommissionApplicationResultRp RetrieveAgentLatestReturnedCommissionApplicationBy(string pAgentCodeIn) {

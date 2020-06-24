@@ -92,7 +92,7 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
                 cfg.CreateMap<SUN_GetReturnedCommissionApplicationResult, GetReturnedCommissionApplicationResultRp>().ForMember(dest => dest.Dtl,
                     opt => opt.MapFrom(src => ConvertReturnedCommissionAppDtlToList(src.DtlRIDList, src.AppliedAmtList, src.CurrCodeList))).ForMember(dest => dest.ApplicationGrp,
                     opt => opt.MapFrom(src => src.NoticeGrp));
-                cfg.CreateMap<SUN_GetReturnedCommissionApplicationPreloadDataResult, GetReturnedCommissionApplicationPreloadDataResultRp>();
+                cfg.CreateMap<SUN_GetReturnedCommissionAndPenaltyApplicationPreloadDataResult, GetReturnedCommissionAndPenaltyApplicationPreloadDataResultRp>();
                 cfg.CreateMap<SUN_GetAgentLatestReturnedCommissionApplicationResult, GetAgentLatestReturnedCommissionApplicationResultRp>().ForMember(dest => dest.Dtl,
                     opt => opt.MapFrom(src => ConvertReturnedCommissionAppDtlToList(src.DtlRIDList, src.AppliedAmtList, src.CurrCodeList))).ForMember(dest => dest.ApplicationGrp,
                     opt => opt.MapFrom(src => src.NoticeGrp));

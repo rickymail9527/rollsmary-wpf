@@ -1,5 +1,4 @@
 ﻿using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
-using RollsMary.WebAPI.SUN.DomainService.AgentApplication;
 using RollsMary.WebAPI.SUN.DomainService.Base;
 using RollsMary.WebAPI.SUN.Models.ApiPointApplication;
 using RollsMary.WebAPI.SUN.Models.AutoMapper;
@@ -9,10 +8,8 @@ using System.Linq;
 namespace RollsMary.WebAPI.SUN.DomainService.PointApplication {
     public class PointApplicationRepository : BaseRepository, IPointApplicationRepository {
         private IAutoMapper _autoMapper;
-        private IAgentApplicationRepository _agentApplicationRepository;
-        public PointApplicationRepository(IAutoMapper pAutoMapper, IAgentApplicationRepository pAgentApplicationRepository) {
+        public PointApplicationRepository(IAutoMapper pAutoMapper) {
             _autoMapper = pAutoMapper;
-            _agentApplicationRepository = pAgentApplicationRepository;
         }
 
         public GetPointApplicationResultRp RetrievePointApplicationBy(long pRowID, long pUserID) {

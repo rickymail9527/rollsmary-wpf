@@ -2059,9 +2059,10 @@
       <Column Name="TotalCurrentShares" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetReturnedCommissionApplicationPreloadData" Method="SUN_GetReturnedCommissionApplicationPreloadData">
+  <Function Name="apiGet.SUN_GetReturnedCommissionAndPenaltyApplicationPreloadData" Method="SUN_GetReturnedCommissionAndPenaltyApplicationPreloadData">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="SUN_GetReturnedCommissionApplicationPreloadDataResult">
+    <Parameter Name="pRecType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="SUN_GetReturnedCommissionAndPenaltyApplicationPreloadDataResult">
       <Column Name="TotalAmt" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
       <Column Name="CurrCodeName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="TotalCounts" Type="System.Int32" DbType="Int" CanBeNull="true" />

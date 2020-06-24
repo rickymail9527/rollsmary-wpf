@@ -122,6 +122,7 @@
     <Compile Include="Global\Constants\AgentMDCompInfoDocumentType.cs" />
     <Compile Include="Global\Constants\CreditControl.cs" />
     <Compile Include="Global\Constants\CreditControlAsset.cs" />
+    <Compile Include="Global\Constants\CreditControlExt.cs" />
     <Compile Include="Global\Constants\CreditControlStatus.cs" />
     <Compile Include="Global\Constants\CreditControlDocumentType.cs" />
     <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
