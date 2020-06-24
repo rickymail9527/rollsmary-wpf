@@ -1,12 +1,12 @@
-﻿using RollsMary.Base.ViewModel;
+﻿using RollsMary.Settlement.ViewModel;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 
 namespace RollsMary.Settlement.Helper {
     public class MaryToReactFunction {
-        private ViewModelBase __callbackVM;
+        private SettleItemSetLstV2ViewModel __callbackVM;
 
-        public MaryToReactFunction(ViewModelBase callbackVM) {
+        public MaryToReactFunction(SettleItemSetLstV2ViewModel callbackVM) {
             __callbackVM = callbackVM;
         }
 
@@ -25,6 +25,11 @@ namespace RollsMary.Settlement.Helper {
         public void showFailMessage(string errmsg) {
             __callbackVM.ShowMessage(Share.Global.Constants.DialogType.Error, Lang.global_msgFail + "," + errmsg);
         }
+
+        public void exportExcel(string paramJson) {
+            __callbackVM.OnExportData(paramJson);
+        }
+
 
         //public void PassObjectToMary(object test) {
         //    var t = test;
