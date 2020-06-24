@@ -133,99 +133,102 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 					Set @sLoopStart = @sLoopStart + 1
 				END
         END
-		ELSE IF @pActionType = 'U'
+		ELSE 
 		BEGIN
 			SET @sRowID = @pRowID
-			DECLARE @sRecStatus CHAR(1)
-			SELECT @sRecStatus = RecStatus FROM dbo.AgentApplication WHERE AppRID = @pRowID AND RecType = 'POINT_APP'
-			IF @pRecStatus IN ('W', 'P', 'A') AND @sRecStatus IN ('W', 'P', 'A', 'R', 'T')
+			IF @pActionType = 'U'
 			BEGIN
-			WHILE (@sLoopStart <= @sTotalPendingUpdatedRecords)
-			BEGIN
-				SELECT
-					@sDtlRowID = RowID,
-					@sMainType = MainType,
-					@sSubType = SubType,
-					@sPeriod = [Period],
-					@sDtlRecordState = RecordState
-				FROM
-					@sDtlTable 
-				WHERE 
-					RowNum = @sLoopStart
-
-				IF @sDtlRecordState = 'I' BEGIN
-					EXEC spa.GetRowID @pMainCompNo, @sThisDtlTableName, @sDtlRowID OUTPUT;
-					INSERT INTO 
-						dbo.PointApplicationDtl
-					(
-						RowID,
-						RefRID,
-						MainType,
-						SubType,
-						[Period],
-						RecStatus,
-						CrtTimestamp,
-						CreatedBy,
-						UpdDt,
-						UpdBy
-					)
+				DECLARE @sRecStatus CHAR(1)
+				SELECT @sRecStatus = RecStatus FROM dbo.AgentApplication WHERE AppRID = @pRowID AND RecType = 'POINT_APP'
+				IF @pRecStatus IN ('W', 'P', 'A') AND @sRecStatus IN ('W', 'P', 'A', 'R', 'T')
+				BEGIN
+				WHILE (@sLoopStart <= @sTotalPendingUpdatedRecords)
+				BEGIN
 					SELECT
-						@sDtlRowID, 
-						@sRowID,
-						@sMainType,
-						@sSubType,
-						@sPeriod,
-						'A',
-						@sNow,
-						@pExecutedBy,
-						@sNow,
-						@pExecutedBy	
-				END
-				ELSE IF @sDtlRecordState = 'U' BEGIN			
-					UPDATE 
-						pad
-					SET
-						SubType = ISNULL(@sSubType, SubType),
-						[Period] = ISNULL(@sPeriod, [Period]),
-						UpdBy = @pExecutedBy,
-						UpdDT = @sNow
-					FROM 
-						dbo.PointApplicationDtl pad
+						@sDtlRowID = RowID,
+						@sMainType = MainType,
+						@sSubType = SubType,
+						@sPeriod = [Period],
+						@sDtlRecordState = RecordState
+					FROM
+						@sDtlTable 
 					WHERE 
-						pad.RowID = @sDtlRowID
-				END
-				ELSE IF @sDtlRecordState = 'D' BEGIN			
-					UPDATE 
-						pad
-					SET
-						RecStatus = 'T',
-						UpdBy = @pExecutedBy,
-						UpdDT = @sNow
-					FROM 
-						dbo.PointApplicationDtl pad
-					WHERE 
-						pad.RowID = @sDtlRowID
-				END
-				Set @sLoopStart = @sLoopStart + 1
-			END
-			END
-			--ELSE IF @pRecStatus = 'M'
-			--BEGIN
+						RowNum = @sLoopStart
 
-			--END
-		END
-		ELSE IF @pActionType = 'D'
-		BEGIN
-			UPDATE 
-				pad
-			SET
-				RecStatus = 'T',
-				UpdBy = @pExecutedBy,
-				UpdDT = @sNow
-			FROM 
-				dbo.PointApplicationDtl pad
-			WHERE 
-				pad.RefRID = @sRowID
+					IF @sDtlRecordState = 'I' BEGIN
+						EXEC spa.GetRowID @pMainCompNo, @sThisDtlTableName, @sDtlRowID OUTPUT;
+						INSERT INTO 
+							dbo.PointApplicationDtl
+						(
+							RowID,
+							RefRID,
+							MainType,
+							SubType,
+							[Period],
+							RecStatus,
+							CrtTimestamp,
+							CreatedBy,
+							UpdDt,
+							UpdBy
+						)
+						SELECT
+							@sDtlRowID, 
+							@sRowID,
+							@sMainType,
+							@sSubType,
+							@sPeriod,
+							'A',
+							@sNow,
+							@pExecutedBy,
+							@sNow,
+							@pExecutedBy	
+					END
+					ELSE IF @sDtlRecordState = 'U' BEGIN			
+						UPDATE 
+							pad
+						SET
+							SubType = ISNULL(@sSubType, SubType),
+							[Period] = ISNULL(@sPeriod, [Period]),
+							UpdBy = @pExecutedBy,
+							UpdDT = @sNow
+						FROM 
+							dbo.PointApplicationDtl pad
+						WHERE 
+							pad.RowID = @sDtlRowID
+					END
+					ELSE IF @sDtlRecordState = 'D' BEGIN			
+						UPDATE 
+							pad
+						SET
+							RecStatus = 'T',
+							UpdBy = @pExecutedBy,
+							UpdDT = @sNow
+						FROM 
+							dbo.PointApplicationDtl pad
+						WHERE 
+							pad.RowID = @sDtlRowID
+					END
+					Set @sLoopStart = @sLoopStart + 1
+				END
+				END
+				--ELSE IF @pRecStatus = 'M'
+				--BEGIN
+
+				--END
+			END
+			ELSE IF @pActionType = 'D'
+			BEGIN
+				UPDATE 
+					pad
+				SET
+					RecStatus = 'T',
+					UpdBy = @pExecutedBy,
+					UpdDT = @sNow
+				FROM 
+					dbo.PointApplicationDtl pad
+				WHERE 
+					pad.RefRID = @sRowID
+			END
 		END
 		IF @pErrCode > 0
 		BEGIN

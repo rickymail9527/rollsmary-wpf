@@ -125,96 +125,99 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 					Set @sLoopStart = @sLoopStart + 1
 				END
         END
-		ELSE IF @pActionType = 'U'
+		ELSE
 		BEGIN
 			SET @sRowID = @pRowID
-			DECLARE @sRecStatus CHAR(1)
-			SELECT @sRecStatus = RecStatus FROM dbo.AgentApplication WHERE AppRID = @pRowID AND RecType = 'RETURNCOMM_APP'
-			IF @pRecStatus IN ('W', 'P', 'A') AND @sRecStatus IN ('W', 'P', 'A', 'R', 'T')
+			IF @pActionType = 'U'
 			BEGIN
-				WHILE (@sLoopStart <= @sTotalPendingUpdatedRecords)
+				DECLARE @sRecStatus CHAR(1)
+				SELECT @sRecStatus = RecStatus FROM dbo.AgentApplication WHERE AppRID = @pRowID AND RecType = 'RETURNCOMM_APP'
+				IF @pRecStatus IN ('W', 'P', 'A') AND @sRecStatus IN ('W', 'P', 'A', 'R', 'T')
 				BEGIN
-					SELECT
-						@sDtlRowID = RowID,
-						@sAppliedAmt = AppliedAmt,
-						@sCurrCode = CurrCode,
-						@sDtlRecordState = RecordState
-					FROM
-						@sDtlTable 
-					WHERE 
-						RowNum = @sLoopStart
-
-					IF @sDtlRecordState = 'I' BEGIN
-						EXEC spa.GetRowID @pMainCompNo, @sThisDtlTableName, @sDtlRowID OUTPUT;
-						INSERT INTO 
-							dbo.ReturnedCommissionApplicationDtl
-						(
-							RowID,
-							RefRID,
-							AppliedAmt,
-							CurrCode,
-							RecStatus,
-							CrtTimestamp,
-							CreatedBy,
-							UpdDt,
-							UpdBy
-						)
+					WHILE (@sLoopStart <= @sTotalPendingUpdatedRecords)
+					BEGIN
 						SELECT
-							@sDtlRowID, 
-							@sRowID,
-							@sAppliedAmt,
-							@sCurrCode,
-							'A',
-							@sNow,
-							@pExecutedBy,
-							@sNow,
-							@pExecutedBy	
-					END
-					ELSE IF @sDtlRecordState = 'U' BEGIN			
-						UPDATE 
-							pad
-						SET
-							AppliedAmt = ISNULL(@sAppliedAmt, AppliedAmt),
-							CurrCode = ISNULL(@sCurrCode, CurrCode),
-							UpdBy = @pExecutedBy,
-							UpdDT = @sNow
-						FROM 
-							dbo.ReturnedCommissionApplicationDtl pad
+							@sDtlRowID = RowID,
+							@sAppliedAmt = AppliedAmt,
+							@sCurrCode = CurrCode,
+							@sDtlRecordState = RecordState
+						FROM
+							@sDtlTable 
 						WHERE 
-							pad.RowID = @sDtlRowID
-					END
-					ELSE IF @sDtlRecordState = 'D' BEGIN			
-						UPDATE 
-							pad
-						SET
-							RecStatus = 'T',
-							UpdBy = @pExecutedBy,
-							UpdDT = @sNow
-						FROM 
-							dbo.ReturnedCommissionApplicationDtl pad
-						WHERE 
-							pad.RowID = @sDtlRowID
-					END
-					Set @sLoopStart = @sLoopStart + 1
-				END
-			END
-			--ELSE IF @pRecStatus = 'M'
-			--BEGIN
+							RowNum = @sLoopStart
 
-			--END
-		END
-		ELSE IF @pActionType = 'D'
-		BEGIN
-			UPDATE 
-				rcad
-			SET
-				RecStatus = 'T',
-				UpdBy = @pExecutedBy,
-				UpdDT = @sNow
-			FROM 
-				dbo.ReturnedCommissionApplicationDtl rcad
-			WHERE 
-				rcad.RefRID = @sRowID
+						IF @sDtlRecordState = 'I' BEGIN
+							EXEC spa.GetRowID @pMainCompNo, @sThisDtlTableName, @sDtlRowID OUTPUT;
+							INSERT INTO 
+								dbo.ReturnedCommissionApplicationDtl
+							(
+								RowID,
+								RefRID,
+								AppliedAmt,
+								CurrCode,
+								RecStatus,
+								CrtTimestamp,
+								CreatedBy,
+								UpdDt,
+								UpdBy
+							)
+							SELECT
+								@sDtlRowID, 
+								@sRowID,
+								@sAppliedAmt,
+								@sCurrCode,
+								'A',
+								@sNow,
+								@pExecutedBy,
+								@sNow,
+								@pExecutedBy	
+						END
+						ELSE IF @sDtlRecordState = 'U' BEGIN			
+							UPDATE 
+								pad
+							SET
+								AppliedAmt = ISNULL(@sAppliedAmt, AppliedAmt),
+								CurrCode = ISNULL(@sCurrCode, CurrCode),
+								UpdBy = @pExecutedBy,
+								UpdDT = @sNow
+							FROM 
+								dbo.ReturnedCommissionApplicationDtl pad
+							WHERE 
+								pad.RowID = @sDtlRowID
+						END
+						ELSE IF @sDtlRecordState = 'D' BEGIN			
+							UPDATE 
+								pad
+							SET
+								RecStatus = 'T',
+								UpdBy = @pExecutedBy,
+								UpdDT = @sNow
+							FROM 
+								dbo.ReturnedCommissionApplicationDtl pad
+							WHERE 
+								pad.RowID = @sDtlRowID
+						END
+						Set @sLoopStart = @sLoopStart + 1
+					END
+				END
+				--ELSE IF @pRecStatus = 'M'
+				--BEGIN
+
+				--END
+			END
+			ELSE IF @pActionType = 'D'
+			BEGIN
+				UPDATE 
+					rcad
+				SET
+					RecStatus = 'T',
+					UpdBy = @pExecutedBy,
+					UpdDT = @sNow
+				FROM 
+					dbo.ReturnedCommissionApplicationDtl rcad
+				WHERE 
+					rcad.RefRID = @sRowID
+			END
 		END
 		IF @pErrCode > 0
 		BEGIN
