@@ -7,7 +7,8 @@ CREATE PROCEDURE [spq].[GetAgentByTelNo] ( @pTel AS VARCHAR(20),
 
     --EXEC [spq].[GetAgentByTelNo] '24111112','86'
 	 
-	--2020-06-15 OP#38759 Rollsmary Caller Display 顯示次序&黑卡客人要用紅色標示									  
+	--2020-06-15 OP#38759 Rollsmary Caller Display 顯示次序&黑卡客人要用紅色標示
+	--2020-06-24 OP#38759 Fix 排序問題										  
 )
 AS
 BEGIN
@@ -92,7 +93,8 @@ BEGIN
 						0 AS wSeq, 
 						a.wIVRPwd, 
 						a.wAccountType,
-						IIF(ISNULL(st.wSeq,'')='',13,st.wSeq) AS Seq,
+						ISNULL(st.wSeq,99) AS Seq,
+						--IIF(ISNULL(st.wSeq,'')='',13,st.wSeq) AS Seq,
 						(CASE WHEN ISNULL(a.wAuthIdentity, '') = '' THEN 
 								CASE WHEN a.wType = 'AGENT' THEN 'OWNER' ELSE a.wType END
                             ELSE a.wAuthIdentity
@@ -126,7 +128,8 @@ BEGIN
 							1 AS wSeq, 
 							a.wIVRPwd, 
 							a.wAccountType,
-							IIF(ISNULL(st.wSeq,'')='',13,st.wSeq) AS Seq,
+							ISNULL(st.wSeq,99) AS Seq,
+							--IIF(ISNULL(st.wSeq,'')='',13,st.wSeq) AS Seq,
 							(CASE WHEN ISNULL(a.wAuthIdentity, '') = '' THEN 
 									CASE WHEN a.wType = 'AGENT' THEN 'OWNER' ELSE a.wType END
 								ELSE a.wAuthIdentity
@@ -167,4 +170,5 @@ spExit:
 		
 END
  
+
 GO
