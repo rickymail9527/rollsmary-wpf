@@ -20,5 +20,11 @@ namespace RollsMary.WebAPI.SUN.DomainService.AccountApplication {
                 dc => _autoMapper.Mapper.Map<SUN_GetAccountApplicationResult, GetAccountApplicationResultRp>(dc.SUN_GetAccountApplication(pRowID, pUserID).FirstOrDefault());
             return RetrieveDataFromSUNERP(logic);
         }
+
+        public GetAgentLatestAccountApplicationResultRp RetrieveAgentLatestAccountApplicationBy(string pAgentCodeIn) {
+            Func<SUN_SUNERPDataContext, GetAgentLatestAccountApplicationResultRp> logic =
+                dc => _autoMapper.Mapper.Map<SUN_GetAgentLatestAccountApplicationResult, GetAgentLatestAccountApplicationResultRp>(dc.SUN_GetAgentLatestAccountApplication(pAgentCodeIn).FirstOrDefault());
+            return RetrieveDataFromSUNERP(logic);
+        }
     }
 }

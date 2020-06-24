@@ -111,6 +111,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             };
             return Json(Execute(rp, logic));
         }
+
+        [HttpPost]
+        public IHttpActionResult GetAgentLatestShareApplication(GetAgentLatestAgentApplicationRt pShareApplicationRt) {
+            var checkResult = CheckRequestValid();
+            if (checkResult != null)
+                return checkResult;
+            GetAgentLatestShareApplicationRp rp = new GetAgentLatestShareApplicationRp();
+            Func<SUNCRMApiResponseBase, GetAgentLatestShareApplicationRp> logic = pRp => {
+                GetAgentLatestShareApplicationRp response = (GetAgentLatestShareApplicationRp)pRp;
+                response.Result = _shareApplicationService.RetrieveAgentLatestShareApplicationBy(pShareApplicationRt.AgentCodeIn);
+                return response;
+            };
+            return Json(Execute(rp, logic));
+        }
         #endregion
     }
 }

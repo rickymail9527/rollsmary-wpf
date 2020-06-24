@@ -20,5 +20,11 @@ namespace RollsMary.WebAPI.SUN.DomainService.PointApplication {
                 dc => _autoMapper.Mapper.Map<SUN_GetPointApplicationResult, GetPointApplicationResultRp>(dc.SUN_GetPointApplication(pRowID, pUserID).FirstOrDefault());
             return RetrieveDataFromSUNERP(logic);
         }
+
+        public GetAgentLatestPointApplicationResultRp RetrieveAgentLatestPointApplicationBy(string pAgentCodeIn) {
+            Func<SUN_SUNERPDataContext, GetAgentLatestPointApplicationResultRp> logic =
+                dc => _autoMapper.Mapper.Map<SUN_GetAgentLatestPointApplicationResult, GetAgentLatestPointApplicationResultRp>(dc.SUN_GetAgentLatestPointApplication(pAgentCodeIn).FirstOrDefault());
+            return RetrieveDataFromSUNERP(logic);
+        }
     }
 }

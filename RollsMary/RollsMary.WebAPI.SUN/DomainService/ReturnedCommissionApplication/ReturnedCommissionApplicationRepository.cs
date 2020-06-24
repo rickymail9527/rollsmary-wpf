@@ -20,5 +20,11 @@ namespace RollsMary.WebAPI.SUN.DomainService.ReturnedCommissionApplication {
                 dc => _autoMapper.Mapper.Map<SUN_GetReturnedCommissionApplicationResult, GetReturnedCommissionApplicationResultRp>(dc.SUN_GetReturnedCommissionApplication(pRowID, pUserID).FirstOrDefault());
             return RetrieveDataFromSUNERP(logic);
         }
+
+        public GetAgentLatestReturnedCommissionApplicationResultRp RetrieveAgentLatestReturnedCommissionApplicationBy(string pAgentCodeIn) {
+            Func<SUN_SUNERPDataContext, GetAgentLatestReturnedCommissionApplicationResultRp> logic =
+                dc => _autoMapper.Mapper.Map<SUN_GetAgentLatestReturnedCommissionApplicationResult, GetAgentLatestReturnedCommissionApplicationResultRp>(dc.SUN_GetAgentLatestReturnedCommissionApplication(pAgentCodeIn).FirstOrDefault());
+            return RetrieveDataFromSUNERP(logic);
+        }
     }
 }

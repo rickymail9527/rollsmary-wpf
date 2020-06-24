@@ -97,6 +97,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             };
             return Json(Execute(rp, logic));
         }
+
+        [HttpPost]
+        public IHttpActionResult GetAgentLatestSpecificCommissionApplication(GetAgentLatestAgentApplicationRt pSpecificCommissionApplicationRt) {
+            var checkResult = CheckRequestValid();
+            if (checkResult != null)
+                return checkResult;
+            GetAgentLatestSpecificCommissionApplicationRp rp = new GetAgentLatestSpecificCommissionApplicationRp();
+            Func<SUNCRMApiResponseBase, GetAgentLatestSpecificCommissionApplicationRp> logic = pRp => {
+                GetAgentLatestSpecificCommissionApplicationRp response = (GetAgentLatestSpecificCommissionApplicationRp)pRp;
+                response.Result = _specificCommissionApplicationService.RetrieveAgentLatestSpecificCommissionApplicationBy(pSpecificCommissionApplicationRt.AgentCodeIn);
+                return response;
+            };
+            return Json(Execute(rp, logic));
+        }
         #endregion
     }
 }

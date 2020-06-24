@@ -26,5 +26,11 @@ namespace RollsMary.WebAPI.SUN.DomainService.ShareApplication {
                 dc => _autoMapper.Mapper.Map<SUN_GetShareApplicationPreloadDataResult, GetShareApplicationPreloadDataResultRp>(dc.SUN_GetShareApplicationPreloadData(pUserRID, pAgentCodeIn, pCurrCode).FirstOrDefault());
             return RetrieveDataFromSUNERP(logic);
         }
+
+        public GetAgentLatestShareApplicationResultRp RetrieveAgentLatestShareApplicationBy(string pAgentCodeIn) {
+            Func<SUN_SUNERPDataContext, GetAgentLatestShareApplicationResultRp> logic =
+                dc => _autoMapper.Mapper.Map<SUN_GetAgentLatestShareApplicationResult, GetAgentLatestShareApplicationResultRp>(dc.SUN_GetAgentLatestShareApplication(pAgentCodeIn).FirstOrDefault());
+            return RetrieveDataFromSUNERP(logic);
+        }
     }
 }

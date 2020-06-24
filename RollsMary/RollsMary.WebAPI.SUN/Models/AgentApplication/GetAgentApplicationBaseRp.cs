@@ -29,10 +29,8 @@ namespace RollsMary.WebAPI.SUN.Models.AgentApplication {
         [JsonIgnore]
         public char RecStatus { get; set; }
 
-        [JsonProperty("mainType")]
-        public string MainType { get; set; }
-        [JsonProperty("curDateTime")]
-        public DateTime CurDateTime { get; set; }
+        [JsonProperty("crtTimestamp")]
+        public DateTime CrtTimestamp { get; set; }
         [JsonProperty("agentCodeIn")]
         public string AgentCodeIn { get; set; }
         [JsonProperty("agentCode_Display")]

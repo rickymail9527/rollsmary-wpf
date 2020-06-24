@@ -14,6 +14,10 @@ namespace RollsMary.WebAPI.SUN.DomainService.PenaltyApplication {
             return _penaltyApplicationRepository.RetrievePenaltyApplicationBy(pRowID, pUserID);
         }
 
+        public GetAgentLatestPenaltyApplicationResultRp RetrieveAgentLatestPenaltyApplicationBy(string pAgentCodeIn) {
+            return _penaltyApplicationRepository.RetrieveAgentLatestPenaltyApplicationBy(pAgentCodeIn);
+        }
+
         public SetAgentApplicationRp CreatePenaltyApplication(long pExecutedBy, string pAgentCodeIn, PenaltyApplicationDtlDomainRt[] pDtl, string pAppliedReason) {
             return CreateAgentApplication(Share.Global.Constants.AgentApplication.RecType.PENALTY_APP, pExecutedBy, pAgentCodeIn, Share.Global.Constants.AgentApplication.SubRecType.PENALTY_APP, pAppliedReason, null, pDtl == null ? null : JsonConvert.SerializeObject(pDtl));
         }

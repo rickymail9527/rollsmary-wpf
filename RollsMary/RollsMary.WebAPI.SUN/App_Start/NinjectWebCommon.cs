@@ -129,6 +129,7 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetAgentApplicationCancelledRt>>().To<SetAgentApplicationCancelledRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetAgentApplicationResubmittedRt>>().To<SetAgentApplicationResubmittedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<GetAgentApplicationRt>>().To<GetAgentApplicationRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetAgentLatestAgentApplicationRt>>().To<GetAgentLatestAgentApplicationRtValidator>().InRequestScope();
 
             kernel.Bind<IValidator<SetAccountApplicationCreatedRt>>().To<SetAccountApplicationCreatedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetAccountApplicationRt>>().To<SetAccountApplicationRtValidator>().InRequestScope();
@@ -139,6 +140,8 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetCreditApplicationRt>>().To<SetCreditApplicationRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationExaminedRt>>().To<SetCreditApplicationExaminedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationResubmittedRt>>().To<SetCreditApplicationResubmittedRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetCreditApplicationPreloadDataRt>>().To<GetCreditApplicationPreloadDataRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetAgentLatestCreditApplicationRt>>().To<GetAgentLatestCreditApplicationRtValidator>().InRequestScope();
 
             kernel.Bind<IValidator<SetPenaltyApplicationCreatedRt>>().To<SetPenaltyApplicationCreatedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetPenaltyApplicationRt>>().To<SetPenaltyApplicationRtValidator>().InRequestScope();
@@ -159,6 +162,7 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetShareApplicationRt>>().To<SetShareApplicationRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetShareApplicationExaminedRt>>().To<SetShareApplicationExaminedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetShareApplicationResubmittedRt>>().To<SetShareApplicationResubmittedRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetShareApplicationPreloadDataRt>>().To<GetShareApplicationPreloadDataRtValidator>().InRequestScope();
 
             kernel.Bind<IValidator<SetSpecificCommissionApplicationCreatedRt>>().To<SetSpecificCommissionApplicationCreatedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetSpecificCommissionApplicationRt>>().To<SetSpecificCommissionApplicationRtValidator>().InRequestScope();

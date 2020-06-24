@@ -18,6 +18,10 @@ namespace RollsMary.WebAPI.SUN.DomainService.ShareApplication {
             return _shareApplicationRepository.RetrieveShareApplicationPreloadDataBy(pUserRID, pAgentCodeIn, pCurrCode);
         }
 
+        public GetAgentLatestShareApplicationResultRp RetrieveAgentLatestShareApplicationBy(string pAgentCodeIn) {
+            return _shareApplicationRepository.RetrieveAgentLatestShareApplicationBy(pAgentCodeIn);
+        }
+
         public SetAgentApplicationRp CreateShareApplication(long pExecutedBy, string pAgentCodeIn, ShareApplicationDtlDomainRt[] pDtl, string pAppliedReason) {
             return CreateAgentApplication(Share.Global.Constants.AgentApplication.RecType.SHARE_APP, pExecutedBy, pAgentCodeIn, Share.Global.Constants.AgentApplication.SubRecType.SHARE_APP, pAppliedReason, null, pDtl == null ? null : JsonConvert.SerializeObject(pDtl));
         }

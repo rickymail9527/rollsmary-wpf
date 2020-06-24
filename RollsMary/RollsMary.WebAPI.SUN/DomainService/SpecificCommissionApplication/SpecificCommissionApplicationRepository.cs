@@ -21,8 +21,10 @@ namespace RollsMary.WebAPI.SUN.DomainService.SpecificCommissionApplication {
             return RetrieveDataFromSUNERP(logic);
         }
 
-        //public SetAgentApplicationRp SetSpecificCommissionApplication(long? pRowID, long pExecutedBy, string pAgentCodeIn, char? pRecStatus, string pSpecificCommissionType, string pAppliedReason, string pExaminedReason, string pDeptRemark, char pActionType, bool pIsExamined, int pMainCompNo, SpecificCommissionApplicationDomainRt pCA) {
-        //    return _agentApplicationRepository.SetAgentApplication(pRowID, Share.Global.Constants.AgentApplication.REC_TYPE.CREDIT_APP, pExecutedBy, pAgentCodeIn, pRecStatus, pSpecificCommissionType, pAppliedReason, pExaminedReason, pDeptRemark, pActionType, pIsExamined, pMainCompNo, JsonConvert.SerializeObject(pCA), null);
-        //}
+        public GetAgentLatestSpecificCommissionApplicationResultRp RetrieveAgentLatestSpecificCommissionApplicationBy(string pAgentCodeIn) {
+            Func<SUN_SUNERPDataContext, GetAgentLatestSpecificCommissionApplicationResultRp> logic =
+                dc => _autoMapper.Mapper.Map<SUN_GetAgentLatestSpecificCommissionApplicationResult, GetAgentLatestSpecificCommissionApplicationResultRp>(dc.SUN_GetAgentLatestSpecificCommissionApplication(pAgentCodeIn).FirstOrDefault());
+            return RetrieveDataFromSUNERP(logic);
+        }
     }
 }
