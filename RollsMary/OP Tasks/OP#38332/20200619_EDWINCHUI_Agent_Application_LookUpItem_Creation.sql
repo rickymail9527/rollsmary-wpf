@@ -119,3 +119,10 @@ INSERT [dbo].[LookUpItem] ([RecType], [RecCode], [SeqNo], [Title], [RecDesc], [R
 GO
 INSERT [dbo].[LookUpItem] ([RecType], [RecCode], [SeqNo], [Title], [RecDesc], [RecStatus], [UpdBy], [UpdDT], [UserLineGrp], [ParentCode], [CanEdit], [CanSelect]) VALUES ( N'SHARE_APP_MAIN_TYPE', N'REDUCE', 3, N'退股', N'', N'A', 1000000000, GETDATE(), N'', N'', N'N', N'Y')
 GO
+
+INSERT INTO dbo.LookUpItem
+( RecType, RecCode, SeqNo, Title, RecDesc, RecStatus, UpdBy, UpdDT, UserLineGrp, ParentCode, CanEdit, CanSelect)
+VALUES
+(   'SPECIFIC_COMM_MAIN_TYPE', 'CASH_COND', 1, N'現金條件', N'', 'A', 1000000000, GETDATE(), N'', '', 'N', 'Y' ),
+(   'SPECIFIC_COMM_MAIN_TYPE', 'SHARE_COND', 1, N'股東條件', N'', 'A', 1000000000, GETDATE(), N'', '', 'N', 'Y' ),
+(   'SPECIFIC_COMM_MAIN_TYPE', 'POINT_TO_COMM', 3, N'積分化為佣金', N'', 'A', 1000000000, GETDATE(), N'', '', 'N', 'Y' )
