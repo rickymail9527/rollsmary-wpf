@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.MarkerContext
     #endregion
 		
 		public MarkerDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString3, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
