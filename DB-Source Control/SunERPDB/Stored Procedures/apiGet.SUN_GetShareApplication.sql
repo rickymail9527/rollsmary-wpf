@@ -71,6 +71,7 @@ SET NOCOUNT ON
 
 	SELECT
 		aga.RowID,
+		aga.AppRID,
 		aga.SubRecType,
 		CASE WHEN (aga.RecStatus IN ('W', 'P') AND (aga.CreatedBy = @pUserID OR @sIsReviewer = 1)) THEN 1 ELSE 0 END AS CanBeCancelled,
 		CASE WHEN aga.RecStatus = 'W' AND @sIsReviewer = 1 THEN 1 ELSE 0 END AS CanBeReviewed,
@@ -150,6 +151,7 @@ SET NOCOUNT ON
 		)
 	GROUP BY
 		aga.RowID,
+		aga.AppRID,
 		aga.SubRecType,
 		sa.CapitalTranRID,
 		aga.RecStatus,

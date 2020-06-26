@@ -126,91 +126,94 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 					Set @sLoopStart = @sLoopStart + 1
 				END
         END
-		ELSE IF @pActionType = 'U'
+		ELSE 
 		BEGIN
 			SET @sRowID = @pRowID
-			DECLARE @sRecStatus CHAR(1)
-			SELECT @sRecStatus = RecStatus FROM dbo.AgentApplication WHERE AppRID = @pRowID AND RecType = 'ACCOUNT_APP'
-			IF @pRecStatus IN ('W', 'P', 'A') AND @sRecStatus IN ('W', 'P', 'A', 'R', 'T')
+			IF @pActionType = 'U'
 			BEGIN
-				WHILE (@sLoopStart <= @sTotalPendingUpdatedRecords)
+				DECLARE @sRecStatus CHAR(1)
+				SELECT @sRecStatus = RecStatus FROM dbo.AgentApplication WHERE AppRID = @pRowID AND RecType = 'ACCOUNT_APP'
+				IF @pRecStatus IN ('W', 'P', 'A') AND @sRecStatus IN ('W', 'P', 'A', 'R', 'T')
 				BEGIN
-					SELECT
-						@sDtlRowID = RowID,
-						@sMainType = MainType,
-						@sSubType = SubType,
-						@sDtlRecordState = RecordState
-					FROM
-						@sDtlTable 
-					WHERE 
-						RowNum = @sLoopStart
-
-					IF @sDtlRecordState = 'I' BEGIN
-						EXEC spa.GetRowID @pMainCompNo, @sThisDtlTableName, @sDtlRowID OUTPUT;
-						INSERT INTO 
-							dbo.AccountApplicationDtl
-						(
-							RowID,
-							RefRID,
-							MainType,
-							SubType,
-							RecStatus,
-							CrtTimestamp,
-							CreatedBy,
-							UpdDt,
-							UpdBy
-						)
+					WHILE (@sLoopStart <= @sTotalPendingUpdatedRecords)
+					BEGIN
 						SELECT
-							@sDtlRowID, 
-							@sRowID,
-							@sMainType,
-							@sSubType,
-							'A',
-							@sNow,
-							@pExecutedBy,
-							@sNow,
-							@pExecutedBy	
-					END
-					ELSE IF @sDtlRecordState = 'U' BEGIN			
-						UPDATE 
-							aad
-						SET
-							SubType = ISNULL(@sSubType, SubType),
-							UpdBy = @pExecutedBy,
-							UpdDT = @sNow
-						FROM 
-							dbo.AccountApplicationDtl aad
+							@sDtlRowID = RowID,
+							@sMainType = MainType,
+							@sSubType = SubType,
+							@sDtlRecordState = RecordState
+						FROM
+							@sDtlTable 
 						WHERE 
-							aad.RowID = @sDtlRowID
+							RowNum = @sLoopStart
+
+						IF @sDtlRecordState = 'I' BEGIN
+							EXEC spa.GetRowID @pMainCompNo, @sThisDtlTableName, @sDtlRowID OUTPUT;
+							INSERT INTO 
+								dbo.AccountApplicationDtl
+							(
+								RowID,
+								RefRID,
+								MainType,
+								SubType,
+								RecStatus,
+								CrtTimestamp,
+								CreatedBy,
+								UpdDt,
+								UpdBy
+							)
+							SELECT
+								@sDtlRowID, 
+								@sRowID,
+								@sMainType,
+								@sSubType,
+								'A',
+								@sNow,
+								@pExecutedBy,
+								@sNow,
+								@pExecutedBy	
+						END
+						ELSE IF @sDtlRecordState = 'U' BEGIN			
+							UPDATE 
+								aad
+							SET
+								SubType = ISNULL(@sSubType, SubType),
+								UpdBy = @pExecutedBy,
+								UpdDT = @sNow
+							FROM 
+								dbo.AccountApplicationDtl aad
+							WHERE 
+								aad.RowID = @sDtlRowID
+						END
+						ELSE IF @sDtlRecordState = 'D' BEGIN			
+							UPDATE 
+								aad
+							SET
+								RecStatus = 'T',
+								UpdBy = @pExecutedBy,
+								UpdDT = @sNow
+							FROM 
+								dbo.AccountApplicationDtl aad
+							WHERE 
+								aad.RowID = @sDtlRowID
+						END
+						Set @sLoopStart = @sLoopStart + 1
 					END
-					ELSE IF @sDtlRecordState = 'D' BEGIN			
-						UPDATE 
-							aad
-						SET
-							RecStatus = 'T',
-							UpdBy = @pExecutedBy,
-							UpdDT = @sNow
-						FROM 
-							dbo.AccountApplicationDtl aad
-						WHERE 
-							aad.RowID = @sDtlRowID
-					END
-					Set @sLoopStart = @sLoopStart + 1
 				END
 			END
-		END
-		ELSE IF @pActionType = 'D'
-		BEGIN
-			UPDATE 
-				aad
-			SET
-				RecStatus = 'T',
-				UpdBy = @pExecutedBy,
-				UpdDT = @sNow
-			FROM 
-				dbo.AccountApplicationDtl aad
-			WHERE 
-				aad.RefRID = @sRowID
+			ELSE IF @pActionType = 'D'
+			BEGIN
+				UPDATE 
+					aad
+				SET
+					RecStatus = 'T',
+					UpdBy = @pExecutedBy,
+					UpdDT = @sNow
+				FROM 
+					dbo.AccountApplicationDtl aad
+				WHERE 
+					aad.RefRID = @sRowID
+			END
 		END
 		IF @pErrCode > 0
 		BEGIN
