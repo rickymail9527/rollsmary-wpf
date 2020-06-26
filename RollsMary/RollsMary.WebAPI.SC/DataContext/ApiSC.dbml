@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SC.DataContext.ApiSCDataContext" ContextNamespace="RollsMary.WebAPI.SC.DataContext.ApiSCDataContext" Class="ApiSCDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.WebAPI.SC.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spa.WriteApiLog" Method="WriteApiLog">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pApiName" Type="System.String" DbType="VarChar(50)" />
@@ -979,6 +979,74 @@
     <ElementType Name="BTM_GetCheckExpenseResult">
       <Column Name="wProcessID" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wQueryStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNPOS_GetAgentInfoByQR" Method="SUNPOS_GetAgentInfoByQR">
+    <Parameter Name="pAgentCodeIn" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUNPOS_GetAgentInfoByQRResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn_Auth" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAuSunTrip" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="wAuShopping" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="wAuRest" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="wOutLine" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="wIVRLocked" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNPOS_GetCheckExpense" Method="SUNPOS_GetCheckExpense">
+    <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUNPOS_GetCheckExpenseResult">
+      <Column Name="wProcessID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wQueryStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMthEndCurrList" Method="GetMthEndCurrList">
+    <Parameter Name="pSettlePeriod" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetMthEndCurrListResult">
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wToCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wFxRateDivide" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wFxRateDaily" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wFxRateDivideDaily" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentPointExp_V2" Method="GetAgentPointExp_V2">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <ElementType Name="GetAgentPointExp_V2Result">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAmount_Share" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_WynnShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_NonShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNPOS_SetExpTran" Method="SUNPOS_SetExpTran">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pRequestAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pExpType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="pExpLocation" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pCardNo" Type="System.String" DbType="VarChar(16)" />
+    <Parameter Name="pErrCode_In" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg_In" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNPOS_SetExpTranResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -128,6 +128,9 @@
       <DependentUpon>SUNERPApiSC.dbml</DependentUpon>
     </Compile>
     <Compile Include="Extend\GetAgent_ByKeyResult.cs" />
+    <Compile Include="Models\RequestModel\SC_CheckAgentPointRt.cs" />
+    <Compile Include="Models\RequestModel\SC_CheckExpenseRt.cs" />
+    <Compile Include="Models\RequestModel\SC_GetAgentInfoByQRRt.cs" />
     <Compile Include="Models\RequestModel\OP_GetSysTable_ByItemCodeRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetAdviceAndReqRt.cs" />
     <Compile Include="Models\RequestModel\SC_GetAdviceTypeRt.cs" />
@@ -159,6 +162,9 @@
     <Compile Include="Models\RequestModel\SetPitTranRequestApi_IVRRt.cs" />
     <Compile Include="Models\RequestModel\SetDocumentRt.cs" />
     <Compile Include="Models\RequestModel\SUN_SetTransferCentreRt.cs" />
+    <Compile Include="Models\ResponseModel\SC_CheckAgentPointRp.cs" />
+    <Compile Include="Models\ResponseModel\SC_CheckExpenseRp.cs" />
+    <Compile Include="Models\ResponseModel\SC_GetAgentInfoByQRRp.cs" />
     <Compile Include="Models\ResponseModel\SC_NotifyExpenseRp.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
