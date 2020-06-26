@@ -2052,6 +2052,7 @@
     <Compile Include="RequestModels\Marker\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Marker\GetBPlayTranDtl_MarkerRt.cs" />
     <Compile Include="RequestModels\Marker\GetCreditApplicationListRt.cs" />
+    <Compile Include="RequestModels\Marker\SetCreditTranPresetAmtDateExtendRt.cs" />
     <Compile Include="RequestModels\Marketing\GetDocumentByCategoryType_MarketingRt.cs" />
     <Compile Include="RequestModels\Marker\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />

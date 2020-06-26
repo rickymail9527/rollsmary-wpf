@@ -22,7 +22,7 @@ namespace RollsMary.Data.DataContext.MarkerContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="SUNERP")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
 	public partial class MarkerDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -31,6 +31,12 @@ namespace RollsMary.Data.DataContext.MarkerContext
     #region Extensibility Method Definitions
     partial void OnCreated();
     #endregion
+		
+		public MarkerDataContext() : 
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString3, mappingSource)
+		{
+			OnCreated();
+		}
 		
 		public MarkerDataContext(string connection) : 
 				base(connection, mappingSource)
@@ -729,6 +735,22 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			return ((ISingleResult<GetBPlayTranDtl_MarkerResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetCreditTranPresetAmtDateExtend")]
+		public ISingleResult<SetCreditTranPresetAmtDateExtendResult> SetCreditTranPresetAmtDateExtend([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pMainCompNo, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SetCreditTranPresetAmtDateExtendResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCreditApplicationList")]
+		public ISingleResult<GetCreditApplicationListResult> GetCreditApplicationList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSubRecType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecStatusKeys, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Bit")] System.Nullable<bool> pIsCompleted)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pSubRecType, pRecStatusKeys, pIsCompleted);
+			return ((ISingleResult<GetCreditApplicationListResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentCredit")]
 		public ISingleResult<GetAgentCreditResult> GetAgentCredit(
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, 
@@ -756,13 +778,6 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pAgentCodeIn, pCurrCode, pIsShowHistory, pIsShowOne, pIsDirectCreditAcc, pCurDateTimeFrom, pCurDateTimeTo, pIsShowAllCredit, pIsShowUCredit, pIsShowUCredit_Share, pIsShowShareCredit, pIsShowForeignCapital, pIsShowMthInt, pIsShowCashLoan, pIsShowYellowCredit, pIsShowForeignCredit, pLineGrp, pSort, pPageNum, pPageSize);
 			return ((ISingleResult<GetAgentCreditResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCreditApplicationList")]
-		public ISingleResult<GetCreditApplicationListResult> GetCreditApplicationList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCreditType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecStatusKeys, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Bit")] System.Nullable<bool> pIsCompleted)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCreditType, pRecStatusKeys, pIsCompleted);
-			return ((ISingleResult<GetCreditApplicationListResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -43066,6 +43081,166 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		}
 	}
 	
+	public partial class SetCreditTranPresetAmtDateExtendResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetCreditTranPresetAmtDateExtendResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCreditApplicationListResult
+	{
+		
+		private long _RowID;
+		
+		private string _RefNo;
+		
+		private string _MainType;
+		
+		private string _MainTypeString;
+		
+		private string _SubType;
+		
+		private System.Nullable<System.DateTime> _CreditExpiryDate;
+		
+		private decimal _AppliedAmt;
+		
+		public GetCreditApplicationListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RefNo
+		{
+			get
+			{
+				return this._RefNo;
+			}
+			set
+			{
+				if ((this._RefNo != value))
+				{
+					this._RefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MainType", DbType="VarChar(MAX)")]
+		public string MainType
+		{
+			get
+			{
+				return this._MainType;
+			}
+			set
+			{
+				if ((this._MainType != value))
+				{
+					this._MainType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MainTypeString", DbType="NVarChar(MAX)")]
+		public string MainTypeString
+		{
+			get
+			{
+				return this._MainTypeString;
+			}
+			set
+			{
+				if ((this._MainTypeString != value))
+				{
+					this._MainTypeString = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string SubType
+		{
+			get
+			{
+				return this._SubType;
+			}
+			set
+			{
+				if ((this._SubType != value))
+				{
+					this._SubType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditExpiryDate", DbType="Date")]
+		public System.Nullable<System.DateTime> CreditExpiryDate
+		{
+			get
+			{
+				return this._CreditExpiryDate;
+			}
+			set
+			{
+				if ((this._CreditExpiryDate != value))
+				{
+					this._CreditExpiryDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal AppliedAmt
+		{
+			get
+			{
+				return this._AppliedAmt;
+			}
+			set
+			{
+				if ((this._AppliedAmt != value))
+				{
+					this._AppliedAmt = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetAgentCreditResult
 	{
 		
@@ -43201,7 +43376,7 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		
 		private decimal _wPokerProsCreditAmtDiff;
 		
-		private char _wPokerPropsUnlimit;
+		private System.Nullable<char> _wPokerPropsUnlimit;
 		
 		private System.Nullable<int> _wRecordCount;
 		
@@ -44265,8 +44440,8 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPokerPropsUnlimit", DbType="Char(1) NOT NULL")]
-		public char wPokerPropsUnlimit
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPokerPropsUnlimit", DbType="Char(1)")]
+		public System.Nullable<char> wPokerPropsUnlimit
 		{
 			get
 			{
@@ -44293,104 +44468,6 @@ namespace RollsMary.Data.DataContext.MarkerContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetCreditApplicationListResult
-	{
-		
-		private long _RowID;
-		
-		private string _RefNo;
-		
-		private System.DateTime _EffectiveDate;
-		
-		private System.Nullable<System.DateTime> _CreditExpiryDate;
-		
-		private decimal _AppliedAmt;
-		
-		public GetCreditApplicationListResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string RefNo
-		{
-			get
-			{
-				return this._RefNo;
-			}
-			set
-			{
-				if ((this._RefNo != value))
-				{
-					this._RefNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EffectiveDate", DbType="Date NOT NULL")]
-		public System.DateTime EffectiveDate
-		{
-			get
-			{
-				return this._EffectiveDate;
-			}
-			set
-			{
-				if ((this._EffectiveDate != value))
-				{
-					this._EffectiveDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditExpiryDate", DbType="Date")]
-		public System.Nullable<System.DateTime> CreditExpiryDate
-		{
-			get
-			{
-				return this._CreditExpiryDate;
-			}
-			set
-			{
-				if ((this._CreditExpiryDate != value))
-				{
-					this._CreditExpiryDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal AppliedAmt
-		{
-			get
-			{
-				return this._AppliedAmt;
-			}
-			set
-			{
-				if ((this._AppliedAmt != value))
-				{
-					this._AppliedAmt = value;
 				}
 			}
 		}

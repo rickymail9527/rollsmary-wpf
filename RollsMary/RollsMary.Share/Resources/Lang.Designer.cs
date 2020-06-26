@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -24733,6 +24733,69 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 延期.
+        /// </summary>
+        public static string txtCA_EXTEND {
+            get {
+                return ResourceManager.GetString("txtCA_EXTEND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 首批.
+        /// </summary>
+        public static string txtCA_FIRST {
+            get {
+                return ResourceManager.GetString("txtCA_FIRST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 加額.
+        /// </summary>
+        public static string txtCA_INCREASE {
+            get {
+                return ResourceManager.GetString("txtCA_INCREASE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新增.
+        /// </summary>
+        public static string txtCA_NEW {
+            get {
+                return ResourceManager.GetString("txtCA_NEW", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 沒有執行中的臨時額資料，本申請不能繼續處理.
+        /// </summary>
+        public static string txtCA_NoCreditTempData {
+            get {
+                return ResourceManager.GetString("txtCA_NoCreditTempData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to POKER.
+        /// </summary>
+        public static string txtCA_POKER {
+            get {
+                return ResourceManager.GetString("txtCA_POKER", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 減額.
+        /// </summary>
+        public static string txtCA_REDUCE {
+            get {
+                return ResourceManager.GetString("txtCA_REDUCE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 卡卡灣只支援語音投注.
         /// </summary>
         public static string txtCAGAYAN_MustVoiceCall {
@@ -28425,6 +28488,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 類型.
+        /// </summary>
+        public static string txtCreditApplicationMainType {
+            get {
+                return ResourceManager.GetString("txtCreditApplicationMainType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 申請單號.
         /// </summary>
         public static string txtCreditApplicationRefNoTitle {
@@ -28457,6 +28529,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCreditAppointmentStatus {
             get {
                 return ResourceManager.GetString("txtCreditAppointmentStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 公U.
+        /// </summary>
+        public static string txtCreditCapital {
+            get {
+                return ResourceManager.GetString("txtCreditCapital", resourceCulture);
             }
         }
         
@@ -82889,6 +82970,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口設定申請.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_ACCOUNT_APPL_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_ACCOUNT_APPL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賬房處理.
         /// </summary>
         public static string typeSUNERP_APPROVAL_CAGEPROCESS_Core {
@@ -82898,11 +82988,56 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 批額審核.
+        ///   Looks up a localized string similar to 客戶業務申請.
         /// </summary>
         public static string typeSUNERP_APPROVAL_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_APPROVAL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 長期額設定申請.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_CREDIT_LONG_APPL_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_CREDIT_LONG_APPL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 臨時額設定申請.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_CREDIT_TEMP_APPL_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_CREDIT_TEMP_APPL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 利息設定申請.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_PENALTY_APPL_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_PENALTY_APPL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 積分設定申請.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_POINT_APPL_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_POINT_APPL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 補回佣金申請.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_RETURN_COMM_APPL_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_RETURN_COMM_APPL_Core", resourceCulture);
             }
         }
         
@@ -82912,6 +83047,24 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_APPROVAL_SETTING_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_APPROVAL_SETTING_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股東設定申請.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_SHARE_APPL_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_SHARE_APPL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特定佣金申請.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_SPEC_COMM_APPL_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_SPEC_COMM_APPL_Core", resourceCulture);
             }
         }
         
