@@ -127,91 +127,94 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 					Set @sLoopStart = @sLoopStart + 1
 				END
         END
-		ELSE IF @pActionType = 'U'
+		ELSE 
 		BEGIN
 			SET @sRowID = @pRowID
-			DECLARE @sRecStatus CHAR(1)
-			SELECT @sRecStatus = RecStatus FROM dbo.AgentApplication WHERE AppRID = @pRowID AND RecType = 'SHARE_APP'
-			IF @pRecStatus IN ('W', 'P', 'A') AND @sRecStatus IN ('W', 'P', 'A', 'R', 'T')
+			IF @pActionType = 'U'
 			BEGIN
-				WHILE (@sLoopStart <= @sTotalPendingUpdatedRecords)
+				DECLARE @sRecStatus CHAR(1)
+				SELECT @sRecStatus = RecStatus FROM dbo.AgentApplication WHERE AppRID = @pRowID AND RecType = 'SHARE_APP'
+				IF @pRecStatus IN ('W', 'P', 'A') AND @sRecStatus IN ('W', 'P', 'A', 'R', 'T')
 				BEGIN
-					SELECT
-						@sDtlRowID = RowID,
-						@sMainType = MainType,
-						@sQuantity = Quantity,
-						@sDtlRecordState = RecordState
-					FROM
-						@sDtlTable 
-					WHERE 
-						RowNum = @sLoopStart
-
-					IF @sDtlRecordState = 'I' BEGIN
-						EXEC spa.GetRowID @pMainCompNo, @sThisDtlTableName, @sDtlRowID OUTPUT;
-						INSERT INTO 
-							dbo.ShareApplicationDtl
-						(
-							RowID,
-							RefRID,
-							MainType,
-							Quantity,
-							RecStatus,
-							CrtTimestamp,
-							CreatedBy,
-							UpdDt,
-							UpdBy
-						)
+					WHILE (@sLoopStart <= @sTotalPendingUpdatedRecords)
+					BEGIN
 						SELECT
-							@sDtlRowID, 
-							@sRowID,
-							@sMainType,
-							@sQuantity,
-							'A',
-							@sNow,
-							@pExecutedBy,
-							@sNow,
-							@pExecutedBy	
-					END
-					ELSE IF @sDtlRecordState = 'U' BEGIN			
-						UPDATE 
-							sad
-						SET
-							Quantity = ISNULL(@sQuantity, Quantity),
-							UpdBy = @pExecutedBy,
-							UpdDT = @sNow
-						FROM 
-							dbo.ShareApplicationDtl sad
+							@sDtlRowID = RowID,
+							@sMainType = MainType,
+							@sQuantity = Quantity,
+							@sDtlRecordState = RecordState
+						FROM
+							@sDtlTable 
 						WHERE 
-							sad.RowID = @sDtlRowID
+							RowNum = @sLoopStart
+
+						IF @sDtlRecordState = 'I' BEGIN
+							EXEC spa.GetRowID @pMainCompNo, @sThisDtlTableName, @sDtlRowID OUTPUT;
+							INSERT INTO 
+								dbo.ShareApplicationDtl
+							(
+								RowID,
+								RefRID,
+								MainType,
+								Quantity,
+								RecStatus,
+								CrtTimestamp,
+								CreatedBy,
+								UpdDt,
+								UpdBy
+							)
+							SELECT
+								@sDtlRowID, 
+								@sRowID,
+								@sMainType,
+								@sQuantity,
+								'A',
+								@sNow,
+								@pExecutedBy,
+								@sNow,
+								@pExecutedBy	
+						END
+						ELSE IF @sDtlRecordState = 'U' BEGIN			
+							UPDATE 
+								sad
+							SET
+								Quantity = ISNULL(@sQuantity, Quantity),
+								UpdBy = @pExecutedBy,
+								UpdDT = @sNow
+							FROM 
+								dbo.ShareApplicationDtl sad
+							WHERE 
+								sad.RowID = @sDtlRowID
+						END
+						ELSE IF @sDtlRecordState = 'D' BEGIN			
+							UPDATE 
+								sad
+							SET
+								RecStatus = 'T',
+								UpdBy = @pExecutedBy,
+								UpdDT = @sNow
+							FROM 
+								dbo.ShareApplicationDtl sad
+							WHERE 
+								sad.RowID = @sDtlRowID
+						END
+						Set @sLoopStart = @sLoopStart + 1
 					END
-					ELSE IF @sDtlRecordState = 'D' BEGIN			
-						UPDATE 
-							sad
-						SET
-							RecStatus = 'T',
-							UpdBy = @pExecutedBy,
-							UpdDT = @sNow
-						FROM 
-							dbo.ShareApplicationDtl sad
-						WHERE 
-							sad.RowID = @sDtlRowID
-					END
-					Set @sLoopStart = @sLoopStart + 1
 				END
 			END
-		END
-		ELSE IF @pActionType = 'D'
-		BEGIN
-			UPDATE 
-				sad
-			SET
-				RecStatus = 'T',
-				UpdBy = @pExecutedBy,
-				UpdDT = @sNow
-			FROM 
-				dbo.ShareApplicationDtl sad
-			WHERE 
-				sad.RefRID = @sRowID
+			ELSE IF @pActionType = 'D'
+			BEGIN
+				UPDATE 
+					sad
+				SET
+					RecStatus = 'T',
+					UpdBy = @pExecutedBy,
+					UpdDT = @sNow
+				FROM 
+					dbo.ShareApplicationDtl sad
+				WHERE 
+					sad.RefRID = @sRowID
+			END
 		END
 		IF @pErrCode > 0
 		BEGIN

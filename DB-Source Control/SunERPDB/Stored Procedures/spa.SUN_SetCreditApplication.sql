@@ -136,116 +136,119 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 				Set @sLoopStart = @sLoopStart + 1
 			END
         END
-		ELSE IF @pActionType = 'U'
+		ELSE 
 		BEGIN
 			SET @sRowID = @pRowID
-			DECLARE @sCARecStatus CHAR(1)
-			SELECT @sCARecStatus = RecStatus FROM dbo.AgentApplication WHERE AppRID = @pRowID AND RecType = 'CREDIT_APP'
-			IF  @pRecStatus IN ('W', 'P', 'A') AND @sCARecStatus IN ('W', 'P', 'A', 'R', 'T')
+			IF @pActionType = 'U'
 			BEGIN
-				UPDATE 
-					ca
-				SET 
-					CreditExpiryDate = @pCreditExpiryDate, AppliedAmt = ISNULL(@pAppliedAmt, AppliedAmt), CurrCode = ISNULL(@pCurrCode, CurrCode)
-				FROM
-					[dbo].[CreditApplication] ca
-				INNER JOIN
-					[dbo].[AgentApplication] aga
-				ON
-					ca.RowID = aga.AppRID
-				WHERE 
-					ca.RowID = @pRowID
-
-				WHILE (@sLoopStart <= @sTotalPendingUpdatedRecords)
+				DECLARE @sCARecStatus CHAR(1)
+				SELECT @sCARecStatus = RecStatus FROM dbo.AgentApplication WHERE AppRID = @pRowID AND RecType = 'CREDIT_APP'
+				IF  @pRecStatus IN ('W', 'P', 'A') AND @sCARecStatus IN ('W', 'P', 'A', 'R', 'T')
 				BEGIN
-					SELECT
-						@sDtlRowID = RowID,
-						@sMainType = MainType,
-						@sSubType = SubType,
-						@sDtlRecordState = RecordState
+					UPDATE 
+						ca
+					SET 
+						CreditExpiryDate = @pCreditExpiryDate, AppliedAmt = ISNULL(@pAppliedAmt, AppliedAmt), CurrCode = ISNULL(@pCurrCode, CurrCode)
 					FROM
-						@sDtlTable 
+						[dbo].[CreditApplication] ca
+					INNER JOIN
+						[dbo].[AgentApplication] aga
+					ON
+						ca.RowID = aga.AppRID
 					WHERE 
-						RowNum = @sLoopStart
+						ca.RowID = @pRowID
 
-					IF @sDtlRecordState = 'I' BEGIN
-						EXEC spa.GetRowID @pMainCompNo, @sThisDtlTableName, @sDtlRowID OUTPUT;
-						INSERT INTO 
-							dbo.CreditApplicationDtl
-						(
-							RowID,
-							RefRID,
-							MainType,
-							SubType,
-							RecStatus,
-							CrtTimestamp,
-							CreatedBy,
-							UpdDt,
-							UpdBy
-						)
+					WHILE (@sLoopStart <= @sTotalPendingUpdatedRecords)
+					BEGIN
 						SELECT
-							@sDtlRowID, 
-							@sRowID,
-							@sMainType,
-							@sSubType,
-							'A',
-							@sNow,
-							@pExecutedBy,
-							@sNow,
-							@pExecutedBy	
-					END
-					ELSE IF @sDtlRecordState = 'U' BEGIN			
-						UPDATE 
-							cad
-						SET
-							SubType = ISNULL(@sSubType, SubType),
-							UpdBy = @pExecutedBy,
-							UpdDT = @sNow
-						FROM 
-							dbo.CreditApplicationDtl cad
+							@sDtlRowID = RowID,
+							@sMainType = MainType,
+							@sSubType = SubType,
+							@sDtlRecordState = RecordState
+						FROM
+							@sDtlTable 
 						WHERE 
-							cad.RowID = @sDtlRowID
+							RowNum = @sLoopStart
+
+						IF @sDtlRecordState = 'I' BEGIN
+							EXEC spa.GetRowID @pMainCompNo, @sThisDtlTableName, @sDtlRowID OUTPUT;
+							INSERT INTO 
+								dbo.CreditApplicationDtl
+							(
+								RowID,
+								RefRID,
+								MainType,
+								SubType,
+								RecStatus,
+								CrtTimestamp,
+								CreatedBy,
+								UpdDt,
+								UpdBy
+							)
+							SELECT
+								@sDtlRowID, 
+								@sRowID,
+								@sMainType,
+								@sSubType,
+								'A',
+								@sNow,
+								@pExecutedBy,
+								@sNow,
+								@pExecutedBy	
+						END
+						ELSE IF @sDtlRecordState = 'U' BEGIN			
+							UPDATE 
+								cad
+							SET
+								SubType = ISNULL(@sSubType, SubType),
+								UpdBy = @pExecutedBy,
+								UpdDT = @sNow
+							FROM 
+								dbo.CreditApplicationDtl cad
+							WHERE 
+								cad.RowID = @sDtlRowID
+						END
+						ELSE IF @sDtlRecordState = 'D' BEGIN			
+							UPDATE 
+								cad
+							SET
+								RecStatus = 'T',
+								UpdBy = @pExecutedBy,
+								UpdDT = @sNow
+							FROM 
+								dbo.CreditApplicationDtl cad
+							WHERE 
+								cad.RowID = @sDtlRowID
+						END
+						Set @sLoopStart = @sLoopStart + 1
 					END
-					ELSE IF @sDtlRecordState = 'D' BEGIN			
-						UPDATE 
-							cad
-						SET
-							RecStatus = 'T',
-							UpdBy = @pExecutedBy,
-							UpdDT = @sNow
-						FROM 
-							dbo.CreditApplicationDtl cad
-						WHERE 
-							cad.RowID = @sDtlRowID
-					END
-					Set @sLoopStart = @sLoopStart + 1
+				END
+				ELSE IF @pRecStatus = 'M'
+				BEGIN
+					UPDATE [dbo].[CreditApplication] 
+					SET CreditTranRID = @pCreditTranRID
+					WHERE RowID = @pRowID
+				END
+				ELSE
+				BEGIN
+					UPDATE [dbo].[CreditApplication] 
+					SET AppliedAmt = ISNULL(@pAppliedAmt, AppliedAmt)
+					WHERE RowID = @pRowID
 				END
 			END
-			ELSE IF @pRecStatus = 'M'
+			ELSE IF @pActionType = 'D'
 			BEGIN
-				UPDATE [dbo].[CreditApplication] 
-				SET CreditTranRID = @pCreditTranRID
-				WHERE RowID = @pRowID
+				UPDATE 
+					cad
+				SET
+					RecStatus = 'T',
+					UpdBy = @pExecutedBy,
+					UpdDT = @sNow
+				FROM 
+					dbo.CreditApplicationDtl cad
+				WHERE 
+					cad.RefRID = @sRowID
 			END
-			ELSE
-			BEGIN
-				UPDATE [dbo].[CreditApplication] 
-				SET AppliedAmt = ISNULL(@pAppliedAmt, AppliedAmt)
-				WHERE RowID = @pRowID
-			END
-		END
-		ELSE IF @pActionType = 'D'
-		BEGIN
-			UPDATE 
-				cad
-			SET
-				RecStatus = 'T',
-				UpdBy = @pExecutedBy,
-				UpdDT = @sNow
-			FROM 
-				dbo.CreditApplicationDtl cad
-			WHERE 
-				cad.RefRID = @sRowID
 		END
 		IF @pErrCode > 0
 		BEGIN
