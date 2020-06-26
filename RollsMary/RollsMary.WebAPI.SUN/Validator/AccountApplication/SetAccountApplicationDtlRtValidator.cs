@@ -30,7 +30,8 @@ namespace RollsMary.WebAPI.SUN.Validator.AccountApplication {
                     break;
                 }
             }
-            if (!isMainTypeFound || (pRt.RecordState == RecordStatus.INSERT && string.IsNullOrEmpty(pRt.SubType)) || (pRt.SubType != null && !subTypeList.Any(st => st.Key.Equals(pRt.SubType)))) {//null=the original value
+            bool isSubTypeEmpty = string.IsNullOrEmpty(pRt.SubType);
+            if (!isMainTypeFound || (pRt.RecordState == RecordStatus.INSERT && isSubTypeEmpty) || (!isSubTypeEmpty && !subTypeList.Any(st => st.Key.Equals(pRt.SubType)))) {//null=the original value
                 return false;
             }
             return true;

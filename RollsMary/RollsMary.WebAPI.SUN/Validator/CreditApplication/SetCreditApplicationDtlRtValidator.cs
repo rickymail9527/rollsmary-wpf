@@ -37,7 +37,8 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
                     break;
                 }
             }
-            if (!isMainTypeFound || (!isSubTypeRequired && !string.IsNullOrEmpty(pRt.SubType)) || (pRt.RecordState == RecordStatus.INSERT && isSubTypeRequired && string.IsNullOrEmpty(pRt.SubType)) || (pRt.SubType != null && !subTypeList.Any(st => st.Key.Equals(pRt.SubType)))) {//null=the original value
+            bool isSubTypeEmpty = string.IsNullOrEmpty(pRt.SubType);
+            if (!isMainTypeFound || (!isSubTypeRequired && !isSubTypeEmpty) || (pRt.RecordState == RecordStatus.INSERT && isSubTypeRequired && isSubTypeEmpty) || (!isSubTypeEmpty && !subTypeList.Any(st => st.Key.Equals(pRt.SubType)))) {//null=the original value
                 return false;
             }
             return true;
