@@ -117,6 +117,9 @@
     <Compile Include="Global\Constants\AccountApplication.cs" />
     <Compile Include="Global\Constants\AgentAchievement.cs" />
     <Compile Include="Global\Constants\AgentApplication.cs" />
+    <Compile Include="Global\Constants\CreditApplicationConstants.cs" />
+    <Compile Include="Global\OptionLst\CreditApplicationSubTypeLst.cs" />
+    <Compile Include="Global\OptionLst\CreditApplicationMainTypeLst.cs" />
     <Compile Include="Global\Constants\CashTransferRefundStatus.cs" />
     <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
     <Compile Include="Global\Constants\AgentMDCompInfoDocumentType.cs" />
