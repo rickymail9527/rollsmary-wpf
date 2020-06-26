@@ -5,13 +5,23 @@ using RollsMary.WebAPI.SUN.Models.ApiPenaltyApplication;
 
 namespace RollsMary.WebAPI.SUN.DomainService.PenaltyApplication {
     public class PenaltyApplicationService : AgentApplicationService, IPenaltyApplicationService {
-        private IPenaltyApplicationRepository _penaltyApplicationRepository;
+        private readonly IPenaltyApplicationRepository _penaltyApplicationRepository;
+        private readonly IAgentApplicationRepository _agentApplicationRepository;
         public PenaltyApplicationService(IPenaltyApplicationRepository pPenaltyApplicationRepository, IAgentApplicationRepository pAgentApplicationRepository) : base(pAgentApplicationRepository) {
             _penaltyApplicationRepository = pPenaltyApplicationRepository;
+            _agentApplicationRepository = pAgentApplicationRepository;
         }
 
         public GetPenaltyApplicationResultRp RetrievePenaltyApplicationBy(long pRowID, long pUserID) {
             return _penaltyApplicationRepository.RetrievePenaltyApplicationBy(pRowID, pUserID);
+        }
+
+        public GetReturnedCommissionAndPenaltyApplicationPreloadDataResultRp RetrievePenaltyApplicationPreloadDataBy(string pAgentCodeIn) {
+            return _agentApplicationRepository.RetrieveReturnedCommissionAndPenaltyApplicationPreloadDataBy(pAgentCodeIn, Share.Global.Constants.CreditControlExt.RecType.PENALTY);
+        }
+
+        public GetAgentLatestPenaltyApplicationResultRp RetrieveAgentLatestPenaltyApplicationBy(string pAgentCodeIn) {
+            return _penaltyApplicationRepository.RetrieveAgentLatestPenaltyApplicationBy(pAgentCodeIn);
         }
 
         public SetAgentApplicationRp CreatePenaltyApplication(long pExecutedBy, string pAgentCodeIn, PenaltyApplicationDtlDomainRt[] pDtl, string pAppliedReason) {

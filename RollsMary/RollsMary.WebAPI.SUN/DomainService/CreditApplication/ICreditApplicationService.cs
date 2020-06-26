@@ -9,6 +9,8 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
 
         GetCreditApplicationPreloadDataResultRp RetrieveCreditApplicationPreloadDataBy(string pAgentCodeIn, SubRecType pSubRecType, string pSubType, string pCurrCode);
 
+        GetAgentLatestCreditApplicationResultRp RetrieveAgentLatestCreditApplicationBy(string pAgentCodeIn, SubRecType pSubRecType);
+
         SetAgentApplicationRp CreateCreditApplication(long pExecutedBy, string pAgentCodeIn, Share.Global.Constants.AgentApplication.SubRecType pSubRecType, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, CreditApplicationDtlDomainRt[] pDtl, string pAppliedReason);
 
         SetAgentApplicationRp ExamineCreditApplication(long? rowID, long pExecutedBy, char? pRecStatus, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, CreditApplicationDtlDomainRt[] pDtl, string pAppliedReason, string pExaminedReason);

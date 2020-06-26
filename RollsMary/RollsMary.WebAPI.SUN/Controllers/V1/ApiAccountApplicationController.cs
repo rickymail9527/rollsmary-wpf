@@ -98,6 +98,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             };
             return Json(Execute(rp, logic));
         }
+
+        [HttpPost]
+        public IHttpActionResult GetAgentLatestAccountApplication(GetAgentLatestAgentApplicationRt pAccountApplicationRt) {
+            var checkResult = CheckRequestValid();
+            if (checkResult != null)
+                return checkResult;
+            GetAgentLatestAccountApplicationRp rp = new GetAgentLatestAccountApplicationRp();
+            Func<SUNCRMApiResponseBase, GetAgentLatestAccountApplicationRp> logic = pRp => {
+                GetAgentLatestAccountApplicationRp response = (GetAgentLatestAccountApplicationRp)pRp;
+                response.Result = _accountApplicationService.RetrieveAgentLatestAccountApplicationBy(pAccountApplicationRt.AgentCodeIn);
+                return response;
+            };
+            return Json(Execute(rp, logic));
+        }
         #endregion
     }
 }

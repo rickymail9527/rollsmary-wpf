@@ -1,4 +1,5 @@
-﻿using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
+﻿using RollsMary.Share.Global.Constants;
+using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
 using RollsMary.WebAPI.SUN.DomainService.Base;
 using RollsMary.WebAPI.SUN.Models.AgentApplication;
 using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
@@ -30,6 +31,12 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentApplication {
                     var result = dc.SUN_GetAgentApplicationListByStatus(pUserID, pSubRecTypes, pRecStatusKeys, pKeywords, pPage, pPageSize).ToList();
                     return new Tuple<int, List<GetAgentApplicationListItemRp>>(result.Any() ? result[0].Total ?? 0 : 0, _autoMapper.Mapper.Map<List<SUN_GetAgentApplicationListByStatusResult>, List<GetAgentApplicationListItemRp>>(result));
                 };
+            return RetrieveDataFromSUNERP(logic);
+        }
+
+        public GetReturnedCommissionAndPenaltyApplicationPreloadDataResultRp RetrieveReturnedCommissionAndPenaltyApplicationPreloadDataBy(string pAgentCodeIn, CreditControlExt.RecType pCreditControlExtRecType) {
+            Func<SUN_SUNERPDataContext, GetReturnedCommissionAndPenaltyApplicationPreloadDataResultRp> logic =
+                dc => _autoMapper.Mapper.Map<SUN_GetReturnedCommissionAndPenaltyApplicationPreloadDataResult, GetReturnedCommissionAndPenaltyApplicationPreloadDataResultRp>(dc.SUN_GetReturnedCommissionAndPenaltyApplicationPreloadData(pAgentCodeIn, pCreditControlExtRecType.ToString()).FirstOrDefault());
             return RetrieveDataFromSUNERP(logic);
         }
 

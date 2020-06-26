@@ -14,8 +14,12 @@ namespace RollsMary.WebAPI.SUN.DomainService.ShareApplication {
             return _shareApplicationRepository.RetrieveShareApplicationBy(pRowID, pUserID);
         }
 
-        public GetShareApplicationPreloadDataResultRp RetrieveShareApplicationPreloadDataBy(long pUserRID, string pAgentCodeIn, string pCurrCode) {
-            return _shareApplicationRepository.RetrieveShareApplicationPreloadDataBy(pUserRID, pAgentCodeIn, pCurrCode);
+        public GetShareApplicationPreloadDataResultRp RetrieveShareApplicationPreloadDataBy(string pAgentCodeIn, string pCurrCode) {
+            return _shareApplicationRepository.RetrieveShareApplicationPreloadDataBy(pAgentCodeIn, pCurrCode);
+        }
+
+        public GetAgentLatestShareApplicationResultRp RetrieveAgentLatestShareApplicationBy(string pAgentCodeIn) {
+            return _shareApplicationRepository.RetrieveAgentLatestShareApplicationBy(pAgentCodeIn);
         }
 
         public SetAgentApplicationRp CreateShareApplication(long pExecutedBy, string pAgentCodeIn, ShareApplicationDtlDomainRt[] pDtl, string pAppliedReason) {

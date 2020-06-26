@@ -5,6 +5,10 @@ namespace RollsMary.WebAPI.SUN.DomainService.PenaltyApplication {
     public interface IPenaltyApplicationService {
         GetPenaltyApplicationResultRp RetrievePenaltyApplicationBy(long pRowID, long pUserID);
 
+        GetReturnedCommissionAndPenaltyApplicationPreloadDataResultRp RetrievePenaltyApplicationPreloadDataBy(string pAgentCodeIn);
+
+        GetAgentLatestPenaltyApplicationResultRp RetrieveAgentLatestPenaltyApplicationBy(string pAgentCodeIn);
+
         SetAgentApplicationRp CreatePenaltyApplication(long pExecutedBy, string pAgentCodeIn, PenaltyApplicationDtlDomainRt[] pDtl, string pAppliedReason);
 
         SetAgentApplicationRp ExaminePenaltyApplication(long? rowID, long pExecutedBy, char? pRecStatus, PenaltyApplicationDtlDomainRt[] pDtl, string pAppliedReason, string pExaminedReason);

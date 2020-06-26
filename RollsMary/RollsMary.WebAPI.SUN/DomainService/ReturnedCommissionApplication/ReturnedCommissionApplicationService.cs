@@ -5,13 +5,23 @@ using RollsMary.WebAPI.SUN.Models.ApiReturnedCommissionApplication;
 
 namespace RollsMary.WebAPI.SUN.DomainService.ReturnedCommissionApplication {
     public class ReturnedCommissionApplicationService : AgentApplicationService, IReturnedCommissionApplicationService {
-        private IReturnedCommissionApplicationRepository _penaltyApplicationRepository;
+        private readonly IReturnedCommissionApplicationRepository _returnedCommissionApplicationRepository;
+        private readonly IAgentApplicationRepository _agentApplicationRepository;
         public ReturnedCommissionApplicationService(IReturnedCommissionApplicationRepository pReturnedCommissionApplicationRepository, IAgentApplicationRepository pAgentApplicationRepository) : base(pAgentApplicationRepository) {
-            _penaltyApplicationRepository = pReturnedCommissionApplicationRepository;
+            _returnedCommissionApplicationRepository = pReturnedCommissionApplicationRepository;
+            _agentApplicationRepository = pAgentApplicationRepository;
         }
 
         public GetReturnedCommissionApplicationResultRp RetrieveReturnedCommissionApplicationBy(long pRowID, long pUserID) {
-            return _penaltyApplicationRepository.RetrieveReturnedCommissionApplicationBy(pRowID, pUserID);
+            return _returnedCommissionApplicationRepository.RetrieveReturnedCommissionApplicationBy(pRowID, pUserID);
+        }
+
+        public GetReturnedCommissionAndPenaltyApplicationPreloadDataResultRp RetrieveReturnedCommissionApplicationPreloadDataBy(string pAgentCodeIn) {
+            return _agentApplicationRepository.RetrieveReturnedCommissionAndPenaltyApplicationPreloadDataBy(pAgentCodeIn, Share.Global.Constants.CreditControlExt.RecType.SPECCOMM);
+        }
+
+        public GetAgentLatestReturnedCommissionApplicationResultRp RetrieveAgentLatestReturnedCommissionApplicationBy(string pAgentCodeIn) {
+            return _returnedCommissionApplicationRepository.RetrieveAgentLatestReturnedCommissionApplicationBy(pAgentCodeIn);
         }
 
         public SetAgentApplicationRp CreateReturnedCommissionApplication(long pExecutedBy, string pAgentCodeIn, ReturnedCommissionApplicationDtlDomainRt[] pDtl, string pAppliedReason) {
