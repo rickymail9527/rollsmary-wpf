@@ -307,6 +307,7 @@ namespace RollsMary.Marker.ViewModel {
                     CreditTranPresetData.wCreditStartDate = DateTime.Today;
                     creditTranPresetDiff = splitedList.Contains("REDUCE") ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
                     CreditTranPresetData.wCreditCapitalAmt = CreditTranPresetData.wCreditCapitalAmt + creditTranPresetDiff;
+                    IsAmtEnable = false;
                 } else if (splitedList.Contains("NEW")) {
                     CreditTranPresetData.wCreditCapitalAmt = pRecord.AppliedAmt;
                     CreditTranPresetData.wCreditStartDate = DateTime.Today;

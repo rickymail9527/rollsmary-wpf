@@ -57,7 +57,8 @@ SET NOCOUNT ON
 	SELECT
 		cp.RowID,
 		aga.RefNo,
-		CASE WHEN @pSubRecType = 'CREDIT_TEMP_APP' THEN STRING_AGG(CONVERT(VARCHAR(MAX),  cadtl.MainType), '|') ELSE cadtl.MainType END MainType,		
+		STRING_AGG(CONVERT(VARCHAR(MAX),cadtl.MainType), '|')  MainType,
+		STRING_AGG(CONVERT(NVARCHAR(MAX), mlp.Title), '|')  MainTypeString,
 		cadtl.SubType,
 		cp.CreditExpiryDate,
 		cp.AppliedAmt
@@ -71,6 +72,9 @@ SET NOCOUNT ON
 	INNER JOIN
 		[dbo].CreditApplicationDtl cadtl
 	ON cp.RowID = cadtl.RefRID
+	INNER JOIN 
+		SUNERP.dbo.LookUpItem mlp
+	ON mlp.RecCode = cadtl.MainType 
 	WHERE
 		(@sRecStatusKeys = '' OR EXISTS(SELECT 1 FROM @selectedRecStatuses WHERE RecStatusKey = aga.RecStatus))
 	AND
@@ -78,11 +82,12 @@ SET NOCOUNT ON
 	AND
 		(ISNULL(@pAgentCodeIn, '') = '' OR aga.AgentCodeIn = @pAgentCodeIn)
 	AND
-		((@pIsCompleted IS NULL) OR (@pIsCompleted = 1 AND CreditTranRID IS NOT NULL) OR (@pIsCompleted = 0 AND CreditTranRID IS NULL))
+		((@pIsCompleted IS NULL) OR (@pIsCompleted = 1 AND cp.CreditTranRID IS NOT NULL) OR (@pIsCompleted = 0 AND CreditTranRID IS NULL))
+	AND 
+		((mlp.RecType = 'CREDIT_APP_LONG_MAIN_TYPE' AND @pSubRecType = 'CREDIT_LONG_APP') OR (mlp.RecType = 'CREDIT_APP_TEMP_MAIN_TYPE' AND @pSubRecType = 'CREDIT_TEMP_APP'))
 	GROUP BY
 		cp.RowID,
 		aga.RefNo,
-		cadtl.MainType,
 		cadtl.SubType,
 		cp.CreditExpiryDate,
 		cp.AppliedAmt,

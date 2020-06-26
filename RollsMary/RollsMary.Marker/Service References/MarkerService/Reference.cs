@@ -3718,7 +3718,7 @@ namespace RollsMary.Marker.MarkerService {
         private decimal wPokerPropsCreditAmtOrgField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wPokerPropsUnlimitField;
+        private System.Nullable<char> wPokerPropsUnlimitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wPokerProsCreditAmtDiffField;
@@ -4647,7 +4647,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wPokerPropsUnlimit {
+        public System.Nullable<char> wPokerPropsUnlimit {
             get {
                 return this.wPokerPropsUnlimitField;
             }
