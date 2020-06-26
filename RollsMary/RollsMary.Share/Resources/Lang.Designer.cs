@@ -28488,6 +28488,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 類型.
+        /// </summary>
+        public static string txtCreditApplicationMainType {
+            get {
+                return ResourceManager.GetString("txtCreditApplicationMainType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 申請單號.
         /// </summary>
         public static string txtCreditApplicationRefNoTitle {
@@ -84594,9 +84603,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 批額.
         /// </summary>
-        public static string UnCompletedApprovedCreditApplicationTitle {
+        public static string UnCompletedApprovedAgentApplicationTitle {
             get {
-                return ResourceManager.GetString("UnCompletedApprovedCreditApplicationTitle", resourceCulture);
+                return ResourceManager.GetString("UnCompletedApprovedAgentApplicationTitle", resourceCulture);
             }
         }
         

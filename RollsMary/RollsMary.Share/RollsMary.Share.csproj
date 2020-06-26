@@ -117,6 +117,7 @@
     <Compile Include="Global\Constants\AccountApplication.cs" />
     <Compile Include="Global\Constants\AgentAchievement.cs" />
     <Compile Include="Global\Constants\AgentApplication.cs" />
+    <Compile Include="Global\Constants\CreditApplicationConstants.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationSubTypeLst.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationMainTypeLst.cs" />
     <Compile Include="Global\Constants\CashTransferRefundStatus.cs" />
@@ -132,6 +133,7 @@
     <Compile Include="Global\Constants\CRM_Schedule_RecStatus.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_SubType.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_Type.cs" />
+    <Compile Include="Global\Constants\Department.cs" />
     <Compile Include="Global\Constants\DocumentSizeType.cs" />
     <Compile Include="Global\Constants\General.cs" />
     <Compile Include="Global\Constants\RM_Document.cs" />

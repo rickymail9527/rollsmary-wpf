@@ -41200,6 +41200,9 @@ namespace RollsMary.Marker.MarkerService {
         private string MainTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MainTypeStringField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -41253,6 +41256,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.MainTypeField, value) != true)) {
                     this.MainTypeField = value;
                     this.RaisePropertyChanged("MainType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MainTypeString {
+            get {
+                return this.MainTypeStringField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MainTypeStringField, value) != true)) {
+                    this.MainTypeStringField = value;
+                    this.RaisePropertyChanged("MainTypeString");
                 }
             }
         }

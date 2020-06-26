@@ -1267,7 +1267,7 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
                                                 <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtCreditApplicationRefNoTitle}" />
-                                                <GridViewColumn DisplayMemberBinding="{Binding MainType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditApplicationMainTypeLst.Options}}" Header="{x:Static lang:Lang.global_txtTypeCode}" />
+                                                <GridViewColumn DisplayMemberBinding="{Binding MainTypeString}" Header="{x:Static lang:Lang.txtCreditApplicationMainType}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding SubType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditApplicationSubTypeLst.Options}}" Header="{x:Static lang:Lang.wSubType}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding AppliedAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCreditApplicationAppliedAmtTitle}" />
                                             </GridView>

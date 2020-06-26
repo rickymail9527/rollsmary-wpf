@@ -3116,7 +3116,8 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="RefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="MainType" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-      <Column Name="SubType" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="MainTypeString" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SubType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="CreditExpiryDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="AppliedAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
     </ElementType>

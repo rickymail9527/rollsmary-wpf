@@ -44342,6 +44342,8 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		
 		private string _MainType;
 		
+		private string _MainTypeString;
+		
 		private string _SubType;
 		
 		private System.Nullable<System.DateTime> _CreditExpiryDate;
@@ -44400,7 +44402,23 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubType", DbType="VarChar(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MainTypeString", DbType="NVarChar(MAX)")]
+		public string MainTypeString
+		{
+			get
+			{
+				return this._MainTypeString;
+			}
+			set
+			{
+				if ((this._MainTypeString != value))
+				{
+					this._MainTypeString = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
 		public string SubType
 		{
 			get

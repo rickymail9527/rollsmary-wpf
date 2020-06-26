@@ -2032,7 +2032,7 @@
     <Compile Include="RequestModels\Core\GetPitRequestCountRt.cs" />
     <Compile Include="RequestModels\Core\GetTelebetTranFundInRequestCountRt.cs" />
     <Compile Include="RequestModels\Core\GetTelebetTranListCountRt.cs" />
-    <Compile Include="RequestModels\Core\GetUnCompletedApprovedCreditApplicationCountRt.cs" />
+    <Compile Include="RequestModels\Core\GetUnCompletedApprovedAgentApplicationCountRt.cs" />
     <Compile Include="RequestModels\Core\GetUpdateEndPointRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentFollowDtl_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentFollowRt.cs" />

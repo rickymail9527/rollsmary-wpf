@@ -224,7 +224,7 @@ namespace RollsMary.Marker.ViewModel {
                     item.IsSelected = false;
                 }
 
-                if (__PageType == ActionType.EDIT) {
+                if (__PageType == ActionType.EDIT || (__PageType == ActionType.INSERT && __Rowid != 0)) {
                     GetByRowIdRt _rt = new GetByRowIdRt() { RowID = __Rowid };
                     GetCreditTranPresetByRowIDRp _rp = await __repository.GetCreditTranPresetByRowID(_rt);
                     if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
@@ -261,8 +261,8 @@ namespace RollsMary.Marker.ViewModel {
             try {
                 GetCreditApplicationListRt _rt = new GetCreditApplicationListRt();
                 _rt.pAgentCodeIn = pAgentCodeIn;
-                _rt.pSubRecType = AgentApplication.CreditSubRecType.CREDIT_TEMP_APP;
-                _rt.pRecStatusKeys = new AgentApplicationStatus[] { AgentApplicationStatus.APPROVED };
+                _rt.pSubRecType = CreditApplicationConstants.CREDIT_TEMP_APP;
+                _rt.pRecStatusKeys = new AgentApplicationStatus[] { AgentApplicationStatus.DEPTFELLOW };
                 _rt.pIsCompleted = false;
 
                 CreditApplicationList = null;
@@ -287,6 +287,7 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         private void SelectCreditApplication(GetCreditApplicationListResult pRecord) {
+            decimal creditTranPresetDiff = 0;
             if (selectedCreditApplication != null)
                 selectedCreditApplication.IsSelected = false;
             if (selectedCreditApplication != null && selectedCreditApplication.RowID == pRecord.RowID) {
@@ -299,9 +300,18 @@ namespace RollsMary.Marker.ViewModel {
                 pRecord.IsSelected = true;
                 __RefRID = pRecord.RowID;
                 selectedCreditApplication = pRecord;
-                var wCreditCapitalDiff = pRecord.MainType.Contains("REDUCE") ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
-                CreditTranPresetData.wCreditCapitalAmt = CreditTranPresetData.wCreditCapitalAmt_Org + wCreditCapitalDiff;
-                CreditTranPresetData.wCreditStartDate = DateTime.Today;
+                var splitedList = pRecord.MainType.Split('|');
+                if (splitedList.Length == 1 && splitedList.Contains("EXTEND")) {
+                    CreditTranPresetData.wCreditCapitalAmt = pRecord.AppliedAmt;
+                } else if (splitedList.Contains("INCREASE") || splitedList.Contains("REDUCE")) {
+                    CreditTranPresetData.wCreditStartDate = DateTime.Today;
+                    creditTranPresetDiff = splitedList.Contains("REDUCE") ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
+                    CreditTranPresetData.wCreditCapitalAmt = CreditTranPresetData.wCreditCapitalAmt + creditTranPresetDiff;
+                } else if (splitedList.Contains("NEW")) {
+                    CreditTranPresetData.wCreditCapitalAmt = pRecord.AppliedAmt;
+                    CreditTranPresetData.wCreditStartDate = DateTime.Today;
+                }
+
                 if (pRecord.CreditExpiryDate == null) {
                     ShowMessage(DialogType.Error, Lang.txtCreditApplicationTempExpiryDateNullMsg);
                     IsEndDateEnable = true;
@@ -319,7 +329,7 @@ namespace RollsMary.Marker.ViewModel {
                     isCreditApplicationSelected = true;
                 }
             }
-            //CreditTranPresetData.wCreditCapitalAmt = CreditTranPresetData.wCreditCapitalAmt_Org + CreditTranPresetData.wCreditCapitalAmtDiff + CreditTranPresetData.wCreditCapitalPresetAmt;
+            //CreditTranPresetData.wCreditCapitalAmt = CreditTranPresetData.wCreditCapitalAmtOrg + CreditTranPresetData.wCreditCapitalAmtDiff + CreditTranPresetData.wCreditCapitalPresetAmt;
         }
 
         private async void SaveData(char actionType) {
