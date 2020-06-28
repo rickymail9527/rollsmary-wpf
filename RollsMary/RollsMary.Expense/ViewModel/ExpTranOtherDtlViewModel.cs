@@ -281,15 +281,27 @@ namespace RollsMary.Expense.ViewModel {
 
         private void _UcUcAmountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             var obj = (UcAmountViewModel)sender;
+            //2020-06-28_09:46:42  欠前消費 &  欠前卡消費， 一次只能填一個， 另一個Disable
             if (obj == UcAmountVM) {
                 if (obj.wAmount != 0) {
+                    UcAmountVM1.IsReadOnlywAmount = true;
                     UcAmountVM1.wAmount = 0;
                     BFTranDtlResult.wExpGroup = "";
+                } else {
+                    if (UcAmountVM1.IsReadOnlywAmount) {
+                        UcAmountVM1.IsReadOnlywAmount = false;
+                    }
                 }
             } else {
                 if (obj.wAmount != 0) {
+                    UcAmountVM.IsReadOnlywAmount = true;
                     UcAmountVM.wAmount = 0;
                     BFTranDtlResult.wExpGroup = "UO";
+                } else {
+                    if (UcAmountVM.IsReadOnlywAmount) {
+                        UcAmountVM.IsReadOnlywAmount = false;
+                    }
+         
                 }
             }
             // BFTranDtlResult.wInAmt= UcAmountVM.wAmount;
