@@ -10,6 +10,7 @@ CREATE PROCEDURE [spq].[GetSettleInstantRollingV3]
 		版面:即出V3 - 轉碼數List
 		--------------------------------------------------------
 		2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
+		2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 
 		Sample:	
 		
@@ -181,8 +182,8 @@ BEGIN
     	wCompNo				INT,
 		wCageCodeIn			VARCHAR(14),
     	wRollTypeCode		VARCHAR(5) NULL,
-		wPlayType			VARCHAR(5) NULL,
-		wChipCode			VARCHAR(10) NULL,
+		--wPlayType			VARCHAR(5) NULL,
+		--wChipCode			VARCHAR(10) NULL,
 		wCurrCode			VARCHAR(3) NULL,
 		wAgentCodeIn		VARCHAR(14) NULL,
 		wLvlAgentCodeIn		VARCHAR(14) NULL,
@@ -196,8 +197,8 @@ BEGIN
     	wCompNo				INT,
 		wCageCodeIn			VARCHAR(14),
     	wRollTypeCode		VARCHAR(5) NULL,
-		wPlayType			VARCHAR(5) NULL,
-		wChipCode			VARCHAR(10) NULL,
+		--wPlayType			VARCHAR(5) NULL,
+		--wChipCode			VARCHAR(10) NULL,
 		wCurrCode			VARCHAR(3) NULL,
 		wAgentCodeIn		VARCHAR(14) NULL,
 		wLvlAgentCodeIn		VARCHAR(14) NULL,
@@ -504,7 +505,7 @@ BEGIN
 	/* 當使用月結佣金設定, Get 月結佣金率 (eg. BX)  */
 	
 	-- Get 月結佣金率 from eSettleItemSet Table (temp List)
-	INSERT INTO #sTmpRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wStatus )
+	INSERT INTO #sTmpRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wStatus )
 	EXEC [spq].[GetCommRate_Instant] 0, '', @pYearMth, @pAgentCodeIn, @pAgentCodeIn, '', 'Y', 'Y'
 	
 	-- 越南用IOU佣, update IOU佣金率update去另外4種
@@ -527,8 +528,8 @@ BEGIN
 	INNER JOIN cteCommRate cri
 		ON cri.wCompNo = srl.wCompNo
 		AND cri.wCageCodeIn = srl.wCageCodeIn
-		AND cri.wPlayType = srl.wPlayType
-		AND cri.wChipCode = srl.wChipCode
+		--AND cri.wPlayType = srl.wPlayType
+		--AND cri.wChipCode = srl.wChipCode
 		AND cri.wCurrCode = srl.wCurrCode
 		AND cri.wAgentCodeIn = srl.wAgentCodeIn
 		AND cri.wLvlAgentCodeIn = srl.wLvlAgentCodeIn
@@ -540,8 +541,8 @@ BEGIN
 
 	-- insert into RateList base on @pLocationGrp (只 insert 相關 CompNo 的月結佣金率) (eg. wCommRate 200, wDrinkRate 5)
 	-- 2017-11-16 OP#14310 馬尼拉地區即出不用給食津部分
-	INSERT INTO #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate )
-	SELECT strl.wCompNo, strl.wCageCodeIn, strl.wRollTypeCode, strl.wPlayType, strl.wChipCode, strl.wCurrCode,
+	INSERT INTO #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate )
+	SELECT strl.wCompNo, strl.wCageCodeIn, strl.wRollTypeCode, strl.wCurrCode,
 			strl.wAgentCodeIn, strl.wLvlAgentCodeIn, strl.wCommRate, CASE WHEN slcl.wLocationGrp = 'philip02' THEN 0 ELSE strl.wDrinkRate END AS wDrinkRate
 	FROM #sTmpRateList strl
 	INNER JOIN #sLocCompList slcl
@@ -584,9 +585,10 @@ BEGIN
 		ON mrc.wLocationGrp = mc.wLocationGrp
 	WHERE 
 		((mc.wLocationGrp NOT IN ('kor01', 'aust01') 
-		AND srl.wChipCode = mrc.wChipCode
+		--AND srl.wChipCode = mrc.wChipCode
 		AND srl.wCurrCode = mrc.wCurrCode
-		AND srl.wPlayType = mrc.wPlayType)
+		--AND srl.wPlayType = mrc.wPlayType
+		)
 		OR mc.wLocationGrp IN ('kor01', 'aust01'))
 	GROUP BY
 		srl.wCompNo, 

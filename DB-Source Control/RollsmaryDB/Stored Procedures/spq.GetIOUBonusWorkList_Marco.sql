@@ -4,6 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetIOUBonusWorkList_Marco] (
 	-- exec [spq].[GetIOUBonusWorkList] '','',3,null,null, 'F151299', null,1,99999
+	-- 2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	@pLineGrp NVARCHAR(10),
 	@pStatus VARCHAR(2),
 	@pNormalMDay INT = 3,
@@ -297,7 +298,7 @@ BEGIN
 				wIntroCommRate01 + s.wIntroCommRate02
 				) AS wCommRate_T
 		FROM cteYearMthLst a
-		INNER JOIN eSettleItemSet s
+		INNER JOIN eSettleItemSetV2 s
 			ON s.wEffectYearMth <= a.wYearMth
 				AND (
 					s.wExpireYearMth = ''

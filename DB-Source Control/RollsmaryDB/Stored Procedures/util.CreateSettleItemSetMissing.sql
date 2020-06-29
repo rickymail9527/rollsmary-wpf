@@ -8,6 +8,8 @@ CREATE PROCEDURE [util].[CreateSettleItemSetMissing]
 )
 /*
 	EXEC [util].[CreateSettleItemSetMissing] 'Y'
+	
+	-- 2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 */
 
 AS
@@ -15,9 +17,9 @@ BEGIN
 
 DECLARE @sCurrCCC VARCHAR(30),
 		@sCurrCompNo	INT,
-		@sCurrChipCode varchar(10),
+		--@sCurrChipCode varchar(10),
 		@sCurrCurrCode	CHAR(3),
-		@sCurrRollTranRid	BIGINT,
+		--@sCurrRollTranRid	BIGINT,
 		@sCurrAgentCodeIn varchar(14)
 
 DECLARE @sRid_C_Def			BIGINT,
@@ -47,7 +49,7 @@ CREATE TABLE #sTmpMissingLst
 	wAgentCodeIn varchar(14),
 	wChipCurrCode	VARCHAR(30),
 	wCompNo			INT,
-	wChipCode varchar(10),
+	--wChipCode varchar(10),
 	wCurrCode		CHAR(3)
 )
 
@@ -55,19 +57,19 @@ CREATE TABLE #sTmpMissingLst
 
 
 INSERT INTO #sTmpChipCurrCodeLst
-SELECT Distinct (CAST(wCompNo AS VARCHAR(2))+wChipCode+wCurrCode) from eSettleItemset
+SELECT Distinct (CAST(wCompNo AS VARCHAR(2))+wCurrCode) from eSettleItemsetV2
 WHERE wType = 'I' AND wCompNo IN (33,34,36,37)  -- ONLY 馬尼拉compNo
 --SELECT * from #sTmpChipCurrCodeLst
 
 INSERT INTO #sTmpMissingLst
 SELECT RowID, wAgentCodeIn,
-wChipCurrCode = (CAST(wCompNo AS VARCHAR(2))+wChipCode+wCurrCode),
-wCompNo, wChipCode, wCurrCode
+wChipCurrCode = (CAST(wCompNo AS VARCHAR(2))+wCurrCode),
+wCompNo, wCurrCode
 FROM eRollTran WITH (NOLOCK)
-WHERE (CAST(wCompNo AS VARCHAR(2))+wChipCode+wCurrCode)
+WHERE (CAST(wCompNo AS VARCHAR(2))+wCurrCode)
 	NOT IN (SELECT wChipCurrCode FROM #sTmpChipCurrCodeLst)
 	AND wCompNo IN (33,34,36,37)  -- ONLY 馬尼拉compNo
-GROUP BY RowID, wAgentCodeIn, wCompNo, wChipCode, wCurrCode
+GROUP BY RowID, wAgentCodeIn, wCompNo, wCurrCode
 ORDER BY wChipCurrCode
 SELECT * from #sTmpMissingLst
 
@@ -81,35 +83,35 @@ BEGIN
 		WHILE @sCurrCCC is not null
 		BEGIN
 		
-			SELECT @sCurrChipcode = wChipCode,
+			SELECT --@sCurrChipcode = wChipCode,
 					@sCurrCompNo = wCompNo,
 					@sCurrCurrCode = wCurrCode,
-					@sCurrRollTranRid = wRollTranRid,
+					--@sCurrRollTranRid = wRollTranRid,
 					@sCurrAgentCodeIn = wAgentCodeIn
 				FROM #sTmpMissingLst WHERE wChipCurrCode = @sCurrCCC
 		
 			-- Get Default ItemSet
 
-			SELECT @sRid_C_Def = RowID FROM eSettleItemSet 
-			WHERE wCompNo = @sCurrCompNo AND wCurrCode = @sCurrCurrCode AND wChipCode = @sCurrChipcode AND wRollTypeCode = 'C' AND wType = 'D'
+			SELECT @sRid_C_Def = RowID FROM eSettleItemSetV2 
+			WHERE wCompNo = @sCurrCompNo AND wCurrCode = @sCurrCurrCode AND wRollTypeCode = 'C' AND wType = 'D'
 
-			SELECT @sRid_CI_Def = RowID FROM eSettleItemSet 
-			WHERE wCompNo = @sCurrCompNo AND wCurrCode = @sCurrCurrCode AND wChipCode = @sCurrChipcode AND wRollTypeCode = 'CI' AND wType = 'D'
+			SELECT @sRid_CI_Def = RowID FROM eSettleItemSetV2 
+			WHERE wCompNo = @sCurrCompNo AND wCurrCode = @sCurrCurrCode AND wRollTypeCode = 'CI' AND wType = 'D'
 
-			SELECT @sRid_I_Def = RowID FROM eSettleItemSet 
-			WHERE wCompNo = @sCurrCompNo AND wCurrCode = @sCurrCurrCode AND wChipCode = @sCurrChipcode AND wRollTypeCode = 'I' AND wType = 'D'
+			SELECT @sRid_I_Def = RowID FROM eSettleItemSetV2 
+			WHERE wCompNo = @sCurrCompNo AND wCurrCode = @sCurrCurrCode AND wRollTypeCode = 'I' AND wType = 'D'
 
-			SELECT @sRid_S_Def = RowID FROM eSettleItemSet 
-			WHERE wCompNo = @sCurrCompNo AND wCurrCode = @sCurrCurrCode AND wChipCode = @sCurrChipcode AND wRollTypeCode = 'S' AND wType = 'D'
+			SELECT @sRid_S_Def = RowID FROM eSettleItemSetV2 
+			WHERE wCompNo = @sCurrCompNo AND wCurrCode = @sCurrCurrCode AND wRollTypeCode = 'S' AND wType = 'D'
 
 			IF @sRid_C_Def is not null AND @sRid_CI_Def is not null AND @sRid_I_Def is not null AND @sRid_S_Def is not null
 			BEGIN
 				BEGIN TRAN
 
-				exec dbo.spaGetRowID @sCurrCompNo, 'eSettleItemSet', 4, @sRidCurr output
+				exec dbo.spaGetRowID @sCurrCompNo, 'eSettleItemSetV2', 4, @sRidCurr output
 				set @sRidCurr -= 3
 
-				INSERT INTO eSettleItemSet ([RowID],[wItemSetCodeIn],[wCompNo],[wPeriodCodeIn],[wChipCode],[wSettleType],[wType],[wAgentCodeIn],[wCompCodeIn]
+				INSERT INTO eSettleItemSetV2 ([RowID],[wItemSetCodeIn],[wCompNo],[wPeriodCodeIn],[wSettleType],[wType],[wAgentCodeIn],[wCompCodeIn]
 				   ,[wAgentCodeIn01],[wAgentCodeIn02],[wAgentCodeIn03],[wAgentCodeIn04],[wAgentCodeIn05],[wAgentCodeIn06],[wAgentCodeIn07],[wAgentCodeIn08],[wAgentCodeIn09],[wAgentCodeIn10]
 				   ,[wIntroducerCodeIn01],[wIntroducerCodeIn02],[wRollTypeCode],[wCompCommRate]
 				   ,[wCommRate01],[wCommRate02],[wCommRate03],[wCommRate04],[wCommRate05],[wCommRate06],[wCommRate07],[wCommRate08],[wCommRate09],[wCommRate10]
@@ -118,9 +120,9 @@ BEGIN
 				   ,[wIntroDrinkRate01],[wIntroDrinkRate02],[wStatus],[wUpdBy],[wUpdDt]
 				   ,[wDrinkToCashRate],[wDrinkPeriod],[wDrinkStatus],[wUpdBy_Drink],[wUpdDt_Drink],[wEffectYearMth],[wExpireYearMth],[wDrinkToCashRate_Share],[wLineGrp]
 				   ,[wAgentLevel01],[wAgentLevel02],[wAgentLevel03],[wAgentLevel04],[wAgentLevel05],[wAgentLevel06],[wAgentLevel07],[wAgentLevel08],[wAgentLevel09],[wAgentLevel10]
-				   ,[wCurrCode],[wFxRate],[wSettleCurrCode],[wRemark],[wPlayType]
+				   ,[wCurrCode],[wFxRate],[wSettleCurrCode],[wRemark]
 				)
-				SELECT @sRidCurr,CAST(@sRidCurr AS VARCHAR(14)),s.[wCompNo],s.[wPeriodCodeIn],@sCurrChipcode,s.[wSettleType],'I',@sCurrAgentCodeIn,[wCompCodeIn]
+				SELECT @sRidCurr,CAST(@sRidCurr AS VARCHAR(14)),s.[wCompNo],s.[wPeriodCodeIn],s.[wSettleType],'I',@sCurrAgentCodeIn,[wCompCodeIn]
 				   ,[wAgentCodeIn01],[wAgentCodeIn02],[wAgentCodeIn03],[wAgentCodeIn04],[wAgentCodeIn05],[wAgentCodeIn06],[wAgentCodeIn07],[wAgentCodeIn08],[wAgentCodeIn09],[wAgentCodeIn10]
 				   ,[wIntroducerCodeIn01],[wIntroducerCodeIn02],[wRollTypeCode],[wCompCommRate]
 				   ,[wCommRate01],[wCommRate02],[wCommRate03],[wCommRate04],[wCommRate05],[wCommRate06],[wCommRate07],[wCommRate08],[wCommRate09],[wCommRate10]
@@ -129,11 +131,11 @@ BEGIN
 				   ,[wIntroDrinkRate01],[wIntroDrinkRate02],s.[wStatus],'1000000001',GETDATE()
 				   ,[wDrinkToCashRate],[wDrinkPeriod],[wDrinkStatus],'1000000001',GETDATE(),[wEffectYearMth],[wExpireYearMth],[wDrinkToCashRate_Share],[wLineGrp]
 				   ,[wAgentLevel01],[wAgentLevel02],[wAgentLevel03],[wAgentLevel04],[wAgentLevel05],[wAgentLevel06],[wAgentLevel07],[wAgentLevel08],[wAgentLevel09],[wAgentLevel10]
-				   ,@sCurrCurrCode,[wFxRate],[wSettleCurrCode],[wRemark],[wPlayType]
-				FROM eSettleItemSet s
+				   ,@sCurrCurrCode,[wFxRate],[wSettleCurrCode],[wRemark]
+				FROM eSettleItemSetV2 s
 				WHERE s.RowID = @sRid_C_Def
 				UNION ALL
-				SELECT @sRidCurr+1,CAST(@sRidCurr+1 AS VARCHAR(14)),s.[wCompNo],s.[wPeriodCodeIn],@sCurrChipcode,s.[wSettleType],'I',@sCurrAgentCodeIn,[wCompCodeIn]
+				SELECT @sRidCurr+1,CAST(@sRidCurr+1 AS VARCHAR(14)),s.[wCompNo],s.[wPeriodCodeIn],s.[wSettleType],'I',@sCurrAgentCodeIn,[wCompCodeIn]
 				   ,[wAgentCodeIn01],[wAgentCodeIn02],[wAgentCodeIn03],[wAgentCodeIn04],[wAgentCodeIn05],[wAgentCodeIn06],[wAgentCodeIn07],[wAgentCodeIn08],[wAgentCodeIn09],[wAgentCodeIn10]
 				   ,[wIntroducerCodeIn01],[wIntroducerCodeIn02],[wRollTypeCode],[wCompCommRate]
 				   ,[wCommRate01],[wCommRate02],[wCommRate03],[wCommRate04],[wCommRate05],[wCommRate06],[wCommRate07],[wCommRate08],[wCommRate09],[wCommRate10]
@@ -142,11 +144,11 @@ BEGIN
 				   ,[wIntroDrinkRate01],[wIntroDrinkRate02],s.[wStatus],'1000000001',GETDATE()
 				   ,[wDrinkToCashRate],[wDrinkPeriod],[wDrinkStatus],'1000000001',GETDATE(),[wEffectYearMth],[wExpireYearMth],[wDrinkToCashRate_Share],[wLineGrp]
 				   ,[wAgentLevel01],[wAgentLevel02],[wAgentLevel03],[wAgentLevel04],[wAgentLevel05],[wAgentLevel06],[wAgentLevel07],[wAgentLevel08],[wAgentLevel09],[wAgentLevel10]
-				   ,@sCurrCurrCode,[wFxRate],[wSettleCurrCode],[wRemark],[wPlayType]
-				FROM eSettleItemSet s
+				   ,@sCurrCurrCode,[wFxRate],[wSettleCurrCode],[wRemark]
+				FROM eSettleItemSetV2 s
 				WHERE s.RowID = @sRid_CI_Def
 				UNION ALL
-				SELECT @sRidCurr+2,CAST(@sRidCurr+2 AS VARCHAR(14)),s.[wCompNo],s.[wPeriodCodeIn],@sCurrChipcode,s.[wSettleType],'I',@sCurrAgentCodeIn,[wCompCodeIn]
+				SELECT @sRidCurr+2,CAST(@sRidCurr+2 AS VARCHAR(14)),s.[wCompNo],s.[wPeriodCodeIn],s.[wSettleType],'I',@sCurrAgentCodeIn,[wCompCodeIn]
 				   ,[wAgentCodeIn01],[wAgentCodeIn02],[wAgentCodeIn03],[wAgentCodeIn04],[wAgentCodeIn05],[wAgentCodeIn06],[wAgentCodeIn07],[wAgentCodeIn08],[wAgentCodeIn09],[wAgentCodeIn10]
 				   ,[wIntroducerCodeIn01],[wIntroducerCodeIn02],[wRollTypeCode],[wCompCommRate]
 				   ,[wCommRate01],[wCommRate02],[wCommRate03],[wCommRate04],[wCommRate05],[wCommRate06],[wCommRate07],[wCommRate08],[wCommRate09],[wCommRate10]
@@ -155,11 +157,11 @@ BEGIN
 				   ,[wIntroDrinkRate01],[wIntroDrinkRate02],s.[wStatus],'1000000001',GETDATE()
 				   ,[wDrinkToCashRate],[wDrinkPeriod],[wDrinkStatus],'1000000001',GETDATE(),[wEffectYearMth],[wExpireYearMth],[wDrinkToCashRate_Share],[wLineGrp]
 				   ,[wAgentLevel01],[wAgentLevel02],[wAgentLevel03],[wAgentLevel04],[wAgentLevel05],[wAgentLevel06],[wAgentLevel07],[wAgentLevel08],[wAgentLevel09],[wAgentLevel10]
-				   ,@sCurrCurrCode,[wFxRate],[wSettleCurrCode],[wRemark],[wPlayType]
-				FROM eSettleItemSet s
+				   ,@sCurrCurrCode,[wFxRate],[wSettleCurrCode],[wRemark]
+				FROM eSettleItemSetV2 s
 				WHERE s.RowID = @sRid_I_Def
 				UNION ALL
-				SELECT @sRidCurr+3,CAST(@sRidCurr+3 AS VARCHAR(14)),s.[wCompNo],s.[wPeriodCodeIn],@sCurrChipcode,s.[wSettleType],'I',@sCurrAgentCodeIn,[wCompCodeIn]
+				SELECT @sRidCurr+3,CAST(@sRidCurr+3 AS VARCHAR(14)),s.[wCompNo],s.[wPeriodCodeIn],s.[wSettleType],'I',@sCurrAgentCodeIn,[wCompCodeIn]
 				   ,[wAgentCodeIn01],[wAgentCodeIn02],[wAgentCodeIn03],[wAgentCodeIn04],[wAgentCodeIn05],[wAgentCodeIn06],[wAgentCodeIn07],[wAgentCodeIn08],[wAgentCodeIn09],[wAgentCodeIn10]
 				   ,[wIntroducerCodeIn01],[wIntroducerCodeIn02],[wRollTypeCode],[wCompCommRate]
 				   ,[wCommRate01],[wCommRate02],[wCommRate03],[wCommRate04],[wCommRate05],[wCommRate06],[wCommRate07],[wCommRate08],[wCommRate09],[wCommRate10]
@@ -168,15 +170,15 @@ BEGIN
 				   ,[wIntroDrinkRate01],[wIntroDrinkRate02],s.[wStatus],'1000000001',GETDATE()
 				   ,[wDrinkToCashRate],[wDrinkPeriod],[wDrinkStatus],'1000000001',GETDATE(),[wEffectYearMth],[wExpireYearMth],[wDrinkToCashRate_Share],[wLineGrp]
 				   ,[wAgentLevel01],[wAgentLevel02],[wAgentLevel03],[wAgentLevel04],[wAgentLevel05],[wAgentLevel06],[wAgentLevel07],[wAgentLevel08],[wAgentLevel09],[wAgentLevel10]
-				   ,@sCurrCurrCode,[wFxRate],[wSettleCurrCode],[wRemark],[wPlayType]
-				FROM eSettleItemSet s
+				   ,@sCurrCurrCode,[wFxRate],[wSettleCurrCode],[wRemark]
+				FROM eSettleItemSetV2 s
 				WHERE s.RowID = @sRid_S_Def
 
 				COMMIT
 			END
 			ELSE
 			BEGIN
-				SELECT 'Insert Fail. Missing Default Setting, wCompNo=' + CAST(@sCurrCompNo AS VARCHAR(4)) + ', wChipCode=' + @sCurrChipcode + ', wCurrCode=' + @sCurrCurrCode
+				SELECT 'Insert Fail. Missing Default Setting, wCompNo=' + CAST(@sCurrCompNo AS VARCHAR(4)) + ', wCurrCode=' + @sCurrCurrCode
 			END
 
 				--SELECT @sDrinkRate_C_Def = (wCompDrinkRate+ wDrinkRate01+ wDrinkRate02+ wDrinkRate03+ wDrinkRate04+ wDrinkRate05 + wDrinkRate06+ isnull(wDrinkRate07, 0)+ 

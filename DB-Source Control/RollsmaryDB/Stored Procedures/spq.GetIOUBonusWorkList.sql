@@ -8,7 +8,7 @@ CREATE PROCEDURE [spq].[GetIOUBonusWorkList] (
 
  2019-04-30 E城碼特別Handle BE A數 B數 包不包偷食
  (因爲Local有人改了, 未上UAT&Live, 而這Part今天要上Live,所以直接在UAT改,未Sync回Local)
-
+ 2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 */
 	-- exec [spq].[GetIOUBonusWorkList] '','',3,null,null, 'F151299', null,1,99999
 	@pLineGrp NVARCHAR(10),
@@ -542,7 +542,7 @@ PRINT '#04:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 		--SELECT @sFromAccountYearMonth
 	),
 	cteAllSettleItemSet AS (
-		 SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wPlayType, wChipCode, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
+		 SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
 				wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, 
 				wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 				wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, wCompCommRate, 
@@ -554,9 +554,9 @@ PRINT '#04:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 				wIntroDrinkRate01, wIntroDrinkRate02,
 				wLineGrp, wStatus, wEffectYearMth, wExpireYearMth, wCageCodeIn,
 				wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10
-		 FROM dbo.eSettleItemSet AS esis
+		 FROM dbo.eSettleItemSetV2 AS esis
 		 UNION ALL
-		 SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wPlayType, wChipCode, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
+		 SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
 				wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, 
 				wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 				wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, wCompCommRate, 
@@ -568,7 +568,7 @@ PRINT '#04:' + CAST(convert(varchar(30), getdate(),121) AS varchar(100))
 				wIntroDrinkRate01, wIntroDrinkRate02,
 				wLineGrp, wStatus, wEffectYearMth, wExpireYearMth, wCageCodeIn,
 				wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10
-		 FROM arch.vwSettleItemSet AS vsis
+		 FROM arch.vwSettleItemSetV2 AS vsis
 	)
 	SELECT wAgentCodeIn,
 		wCompNo,
