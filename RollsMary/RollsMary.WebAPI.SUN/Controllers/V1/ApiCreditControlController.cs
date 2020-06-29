@@ -148,7 +148,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<FileInfoRt> agentDocList = new List<FileInfoRt>();
             List<FileInfoRt> agentMDDocList = new List<FileInfoRt>();
             foreach (var doc in pUploadDocumentsRt.FileInfoList) {
-                if (CreditControlDocumentType.TYPE_LIST.Any(t => t.Equals(doc.Type))) {
+                if (CreditApplicationDocumentType.TYPE_LIST.Any(t => t.Equals(doc.Type))) {
                     doc.RefTable = ConstantString.EAGENTMD_TABLE_NAME;
                     doc.RefRID = pUploadDocumentsRt.RefRID;
                 } else {
