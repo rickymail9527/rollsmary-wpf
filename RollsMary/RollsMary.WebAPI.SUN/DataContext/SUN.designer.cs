@@ -622,6 +622,15 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pStartGamingDate, pEndGamingDate);
 			return ((ISingleResult<SUN_GetRollingRatingByPeriodResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUN_SetSunAppTelSync")]
+		public ISingleResult<SUN_SetSunAppTelSyncResult> SUN_SetSunAppTelSync([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pXML, pTestMode, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((ISingleResult<SUN_SetSunAppTelSyncResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUN_GetAgentActiveRankResult
@@ -22883,6 +22892,32 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 				if ((this._EndGamingDate != value))
 				{
 					this._EndGamingDate = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_SetSunAppTelSyncResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		public SUN_SetSunAppTelSyncResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
 				}
 			}
 		}
