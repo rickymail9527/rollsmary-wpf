@@ -6298,6 +6298,7 @@ namespace RollsMary.Agent.ViewModel {
                 case "Dev_PopCS_CI_wTTLIOUPenalty_F":
                 case "Dev_PopCS_CI_wTTLIOUPenalty_Y":
                 case "Dev_PopCS_CI_wIOUPenalty":
+                case "Dev_PopCS_CI_wIOUPenalty_CH": //OP#38950 個人借貸Popup
                 case "Dev_PopCS_CI_wIOUPenalty_F":
                 case "Dev_PopCS_CI_wIOUPenalty_Y":
                     _GridView.Columns.Add(_Col_wCompCName);
@@ -8408,8 +8409,14 @@ namespace RollsMary.Agent.ViewModel {
                     });
 
                     break;
-
-                case "Dev_PopCS_CI_wIOUPenalty_F":
+                case "Dev_PopCS_CI_wIOUPenalty_CH":
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_IOUPenalty_V2(_pValue, 'N', "CH", SelectedCurrency).wLst),
+                        pTitle = Lang.txtDetailInfo
+                    });
+                    break;
+                case "Dev_PopCS_CI_wIOUPenalty_F"://OP#38950 個人借貸Popup要特別處理
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
                         pDataSet = new List<object>(Call_GetAgentSummaryCredit_IOUPenalty_V2(_pValue, 'N', "F", SelectedCurrency).wLst),
