@@ -625,9 +625,9 @@
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="W">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
                                                                                                             </DataTrigger>
-                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                            <!--<DataTrigger Binding="{Binding RecStatus}" Value="R">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
-                                                                                                            </DataTrigger>
+                                                                                                            </DataTrigger>-->
                                                                                                         </Style.Triggers>
                                                                                                     </Style>
                                                                                                 </Button.Style>
