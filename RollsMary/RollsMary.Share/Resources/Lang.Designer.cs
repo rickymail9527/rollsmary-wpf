@@ -8494,6 +8494,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 個人借貸利息到期日.
+        /// </summary>
+        public static string global_txtCash_CH_Penalty {
+            get {
+                return ResourceManager.GetString("global_txtCash_CH_Penalty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 現.
         /// </summary>
         public static string global_txtCash_short {

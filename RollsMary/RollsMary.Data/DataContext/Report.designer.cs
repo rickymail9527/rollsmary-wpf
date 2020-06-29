@@ -3796,7 +3796,18 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetRptMDV4AgentFreezeAmtResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetIOUWarnListCH")]
+		public ISingleResult<GetIOUWarnListCHResult> GetIOUWarnListCH([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pTranType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSubLevel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowOverDue, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pShowLevel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pShowLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pOverDueDays, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pGenSMS, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy)
 		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pTranType, pShowSubLevel, pShowOverDue, pDate, pShowLevel, pShowLineGrp, pOverDueDays, pLineGrp, pGenSMS, pUpdBy);
+			return ((ISingleResult<GetIOUWarnListCHResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV5UpLvAgentBossInfo")]
+		public ISingleResult<GetRptMDV5UpLvAgentBossInfoResult> GetRptMDV5UpLvAgentBossInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetRptMDV5UpLvAgentBossInfoResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetActionAuthority_ReportPermission")]
@@ -41848,7 +41859,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -42170,7 +42181,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -82720,7 +82731,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -87986,7 +87997,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDDoc", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDDoc", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wIDDoc
 		{
 			get
@@ -88002,7 +88013,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPPDoc", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPPDoc", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPPDoc
 		{
 			get
@@ -88822,7 +88833,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc1", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc1", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wDoc1
 		{
 			get
@@ -88838,7 +88849,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc2", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc2", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wDoc2
 		{
 			get
@@ -96838,7 +96849,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -97192,7 +97203,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -197636,7 +197647,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -207539,13 +207550,16 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
+	public partial class GetIOUWarnListCHResult
 	{
 		
+		private string _wReportType;
 		
 		private string _wRecType;
 		
 		private string _wAgentCodeIn;
 		
+		private string _wAgentCode;
 		
 		private string _wAgentName;
 		
@@ -207597,45 +207611,58 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private System.Nullable<int> _wCompNo;
 		
+		private string _wCompName;
 		
 		private string _wCageCodeIn;
 		
+		private string _wCageCName;
 		
 		private System.Nullable<long> _wIOURid;
 		
+		private string _wRefNo;
 		
 		private System.Nullable<decimal> _wIOUAmt;
 		
 		private System.Nullable<decimal> _wOutstandAmt;
 		
+		private System.Nullable<decimal> _wOverDueAmt;
 		
 		private System.Nullable<decimal> _wOverdueDay;
 		
+		private System.Nullable<int> _wDaysPassed;
 		
 		private System.Nullable<decimal> _wPenalty;
 		
 		private string _wCurrCode;
 		
+		private string _wSort1;
 		
 		private string _wSort2;
 		
 		private string _wSort3;
 		
+		private string _wDnSort1;
 		
 		private string _wDnSort2;
 		
 		private string _wDnSort3;
 		
+		public GetIOUWarnListCHResult()
 		{
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReportType", DbType="NVarChar(20)")]
+		public string wReportType
 		{
 			get
 			{
+				return this._wReportType;
 			}
 			set
 			{
+				if ((this._wReportType != value))
 				{
+					this._wReportType = value;
 				}
 			}
 		}
@@ -207656,6 +207683,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
 		public string wAgentCodeIn
 		{
 			get
@@ -207671,17 +207699,23 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
+		public string wAgentCode
 		{
 			get
 			{
+				return this._wAgentCode;
 			}
 			set
 			{
+				if ((this._wAgentCode != value))
 				{
+					this._wAgentCode = value;
 				}
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentName", DbType="NVarChar(50)")]
 		public string wAgentName
 		{
 			get
@@ -208082,13 +208116,17 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompName", DbType="NVarChar(30)")]
+		public string wCompName
 		{
 			get
 			{
+				return this._wCompName;
 			}
 			set
 			{
+				if ((this._wCompName != value))
 				{
+					this._wCompName = value;
 				}
 			}
 		}
@@ -208109,13 +208147,18 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCName", DbType="NVarChar(30)")]
+		public string wCageCName
 		{
 			get
 			{
+				return this._wCageCName;
 			}
 			set
 			{
+				if ((this._wCageCName != value))
 				{
+					this._wCageCName = value;
 				}
 			}
 		}
@@ -208136,13 +208179,18 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="NVarChar(15)")]
+		public string wRefNo
 		{
 			get
 			{
+				return this._wRefNo;
 			}
 			set
 			{
+				if ((this._wRefNo != value))
 				{
+					this._wRefNo = value;
 				}
 			}
 		}
@@ -208163,6 +208211,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstandAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wOutstandAmt
 		{
 			get
 			{
@@ -208182,10 +208232,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			get
 			{
+				return this._wOverDueAmt;
 			}
 			set
 			{
+				if ((this._wOverDueAmt != value))
 				{
+					this._wOverDueAmt = value;
 				}
 			}
 		}
@@ -208206,6 +208259,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDaysPassed", DbType="Int")]
+		public System.Nullable<int> wDaysPassed
 		{
 			get
 			{
@@ -208225,32 +208280,45 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			get
 			{
+				return this._wPenalty;
 			}
 			set
 			{
+				if ((this._wPenalty != value))
 				{
+					this._wPenalty = value;
 				}
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
 		{
 			get
 			{
+				return this._wCurrCode;
 			}
 			set
 			{
+				if ((this._wCurrCode != value))
 				{
+					this._wCurrCode = value;
 				}
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSort1", DbType="NVarChar(20)")]
+		public string wSort1
 		{
 			get
 			{
+				return this._wSort1;
 			}
 			set
 			{
+				if ((this._wSort1 != value))
 				{
+					this._wSort1 = value;
 				}
 			}
 		}
@@ -208270,6 +208338,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSort3", DbType="NVarChar(20)")]
 		public string wSort3
 		{
 			get
@@ -208286,6 +208356,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnSort1", DbType="NVarChar(20)")]
+		public string wDnSort1
 		{
 			get
 			{
@@ -208300,6 +208371,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnSort2", DbType="NVarChar(20)")]
 		public string wDnSort2
 		{
 			get
@@ -208315,13 +208387,232 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnSort3", DbType="NVarChar(20)")]
+		public string wDnSort3
 		{
 			get
 			{
+				return this._wDnSort3;
 			}
 			set
 			{
+				if ((this._wDnSort3 != value))
 				{
+					this._wDnSort3 = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMDV5UpLvAgentBossInfoResult
+	{
+		
+		private string _wUpLvlAgentCodeIn;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Old;
+		
+		private string _wCName;
+		
+		private string _wNickName;
+		
+		private char _wSex;
+		
+		private System.Nullable<System.DateTime> _wBirthDate;
+		
+		private System.Nullable<int> _wAge;
+		
+		private string _wProvince;
+		
+		private int _wAgentLevel;
+		
+		public GetRptMDV5UpLvAgentBossInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wUpLvlAgentCodeIn
+		{
+			get
+			{
+				return this._wUpLvlAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wUpLvlAgentCodeIn != value))
+				{
+					this._wUpLvlAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNickName", DbType="NVarChar(40)")]
+		public string wNickName
+		{
+			get
+			{
+				return this._wNickName;
+			}
+			set
+			{
+				if ((this._wNickName != value))
+				{
+					this._wNickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSex", DbType="Char(1) NOT NULL")]
+		public char wSex
+		{
+			get
+			{
+				return this._wSex;
+			}
+			set
+			{
+				if ((this._wSex != value))
+				{
+					this._wSex = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBirthDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wBirthDate
+		{
+			get
+			{
+				return this._wBirthDate;
+			}
+			set
+			{
+				if ((this._wBirthDate != value))
+				{
+					this._wBirthDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAge", DbType="Int")]
+		public System.Nullable<int> wAge
+		{
+			get
+			{
+				return this._wAge;
+			}
+			set
+			{
+				if ((this._wAge != value))
+				{
+					this._wAge = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wProvince", DbType="NVarChar(460) NOT NULL", CanBeNull=false)]
+		public string wProvince
+		{
+			get
+			{
+				return this._wProvince;
+			}
+			set
+			{
+				if ((this._wProvince != value))
+				{
+					this._wProvince = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLevel", DbType="Int NOT NULL")]
+		public int wAgentLevel
+		{
+			get
+			{
+				return this._wAgentLevel;
+			}
+			set
+			{
+				if ((this._wAgentLevel != value))
+				{
+					this._wAgentLevel = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetActionAuthority_ReportPermissionResult
+	{
+		
+		private string _wFunctionCd;
+		
+		public GetActionAuthority_ReportPermissionResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFunctionCd", DbType="VarChar(40) NOT NULL", CanBeNull=false)]
+		public string wFunctionCd
+		{
+			get
+			{
+				return this._wFunctionCd;
+			}
+			set
+			{
+				if ((this._wFunctionCd != value))
+				{
+					this._wFunctionCd = value;
 				}
 			}
 		}
