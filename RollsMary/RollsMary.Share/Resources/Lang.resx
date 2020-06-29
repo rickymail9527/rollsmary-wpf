@@ -34252,4 +34252,7 @@
   <data name="txtCreditApplicationMainType" xml:space="preserve">
     <value>類型</value>
   </data>
+  <data name="wHoldYearMth" xml:space="preserve">
+    <value>相關月份</value>
+  </data>
 </root>

@@ -92071,6 +92071,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 相關月份.
+        /// </summary>
+        public static string wHoldYearMth {
+            get {
+                return ResourceManager.GetString("wHoldYearMth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 整.
         /// </summary>
         public static string whole {
