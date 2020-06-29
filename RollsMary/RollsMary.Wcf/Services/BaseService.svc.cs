@@ -3272,6 +3272,23 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+        public GetBPlayTranDtl_BaseRp GetBPlayTranDtl_Base(GetBPlayTranDtl_BaseRt pRt) {
+            GetBPlayTranDtl_BaseRp _rp = new GetBPlayTranDtl_BaseRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetBPlayTranDtl_Base(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
 
         #region "SUNERP"
         public GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt) {

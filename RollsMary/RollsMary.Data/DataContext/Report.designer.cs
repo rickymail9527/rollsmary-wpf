@@ -3796,11 +3796,14 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetRptMDV4AgentFreezeAmtResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetIOUWarnListCH")]
-		public ISingleResult<GetIOUWarnListCHResult> GetIOUWarnListCH([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pTranType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSubLevel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowOverDue, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pShowLevel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pShowLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pOverDueDays, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pGenSMS, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pTranType, pShowSubLevel, pShowOverDue, pDate, pShowLevel, pShowLineGrp, pOverDueDays, pLineGrp, pGenSMS, pUpdBy);
-			return ((ISingleResult<GetIOUWarnListCHResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetActionAuthority_ReportPermission")]
+		public ISingleResult<GetActionAuthority_ReportPermissionResult> GetActionAuthority_ReportPermission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pFunctionCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFunctionCd, pUsrRID);
+			return ((ISingleResult<GetActionAuthority_ReportPermissionResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -207536,16 +207539,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
-	public partial class GetIOUWarnListCHResult
 	{
 		
-		private string _wReportType;
 		
 		private string _wRecType;
 		
 		private string _wAgentCodeIn;
 		
-		private string _wAgentCode;
 		
 		private string _wAgentName;
 		
@@ -207597,58 +207597,45 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private System.Nullable<int> _wCompNo;
 		
-		private string _wCompName;
 		
 		private string _wCageCodeIn;
 		
-		private string _wCageCName;
 		
 		private System.Nullable<long> _wIOURid;
 		
-		private string _wRefNo;
 		
 		private System.Nullable<decimal> _wIOUAmt;
 		
 		private System.Nullable<decimal> _wOutstandAmt;
 		
-		private System.Nullable<decimal> _wOverDueAmt;
 		
 		private System.Nullable<decimal> _wOverdueDay;
 		
-		private System.Nullable<int> _wDaysPassed;
 		
 		private System.Nullable<decimal> _wPenalty;
 		
 		private string _wCurrCode;
 		
-		private string _wSort1;
 		
 		private string _wSort2;
 		
 		private string _wSort3;
 		
-		private string _wDnSort1;
 		
 		private string _wDnSort2;
 		
 		private string _wDnSort3;
 		
-		public GetIOUWarnListCHResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReportType", DbType="NVarChar(20)")]
-		public string wReportType
 		{
 			get
 			{
-				return this._wReportType;
 			}
 			set
 			{
-				if ((this._wReportType != value))
 				{
-					this._wReportType = value;
 				}
 			}
 		}
@@ -207669,7 +207656,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
 		public string wAgentCodeIn
 		{
 			get
@@ -207685,23 +207671,17 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
-		public string wAgentCode
 		{
 			get
 			{
-				return this._wAgentCode;
 			}
 			set
 			{
-				if ((this._wAgentCode != value))
 				{
-					this._wAgentCode = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentName", DbType="NVarChar(50)")]
 		public string wAgentName
 		{
 			get
@@ -208102,17 +208082,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompName", DbType="NVarChar(30)")]
-		public string wCompName
 		{
 			get
 			{
-				return this._wCompName;
 			}
 			set
 			{
-				if ((this._wCompName != value))
 				{
-					this._wCompName = value;
 				}
 			}
 		}
@@ -208133,18 +208109,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCName", DbType="NVarChar(30)")]
-		public string wCageCName
 		{
 			get
 			{
-				return this._wCageCName;
 			}
 			set
 			{
-				if ((this._wCageCName != value))
 				{
-					this._wCageCName = value;
 				}
 			}
 		}
@@ -208165,18 +208136,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="NVarChar(15)")]
-		public string wRefNo
 		{
 			get
 			{
-				return this._wRefNo;
 			}
 			set
 			{
-				if ((this._wRefNo != value))
 				{
-					this._wRefNo = value;
 				}
 			}
 		}
@@ -208197,8 +208163,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstandAmt", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wOutstandAmt
 		{
 			get
 			{
@@ -208218,13 +208182,10 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			get
 			{
-				return this._wOverDueAmt;
 			}
 			set
 			{
-				if ((this._wOverDueAmt != value))
 				{
-					this._wOverDueAmt = value;
 				}
 			}
 		}
@@ -208245,8 +208206,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDaysPassed", DbType="Int")]
-		public System.Nullable<int> wDaysPassed
 		{
 			get
 			{
@@ -208266,45 +208225,32 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			get
 			{
-				return this._wPenalty;
 			}
 			set
 			{
-				if ((this._wPenalty != value))
 				{
-					this._wPenalty = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
-		public string wCurrCode
 		{
 			get
 			{
-				return this._wCurrCode;
 			}
 			set
 			{
-				if ((this._wCurrCode != value))
 				{
-					this._wCurrCode = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSort1", DbType="NVarChar(20)")]
-		public string wSort1
 		{
 			get
 			{
-				return this._wSort1;
 			}
 			set
 			{
-				if ((this._wSort1 != value))
 				{
-					this._wSort1 = value;
 				}
 			}
 		}
@@ -208324,8 +208270,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSort3", DbType="NVarChar(20)")]
 		public string wSort3
 		{
 			get
@@ -208342,7 +208286,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnSort1", DbType="NVarChar(20)")]
-		public string wDnSort1
 		{
 			get
 			{
@@ -208357,7 +208300,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnSort2", DbType="NVarChar(20)")]
 		public string wDnSort2
 		{
 			get
@@ -208373,18 +208315,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnSort3", DbType="NVarChar(20)")]
-		public string wDnSort3
 		{
 			get
 			{
-				return this._wDnSort3;
 			}
 			set
 			{
-				if ((this._wDnSort3 != value))
 				{
-					this._wDnSort3 = value;
 				}
 			}
 		}

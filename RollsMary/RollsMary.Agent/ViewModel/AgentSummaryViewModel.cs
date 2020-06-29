@@ -258,6 +258,8 @@ namespace RollsMary.Agent.ViewModel {
             ShowAdvButtonCommand = new RelayCommand(() => ShowAgentSummaryAuthButton_ADV = !ShowAgentSummaryAuthButton_ADV);
             ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
             PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
+            PopPage_BPlayCommand = new RelayCommand<object>((param) => Pop_Page_BPlay(param));
+            PopPage_APlayCommand = new RelayCommand<object>((param) => Pop_Page_APlay(param));
             AuthCommand = new RelayCommand(OnAuthCommand);
             ShowIVRStatusCommand = new RelayCommand(OnShowIVRStatusCommand);
             AddNewAgentRemarkHisCommand = new RelayCommand(OnAddNewAgentRemarkHisCommand);
@@ -315,6 +317,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowAdvButtonCommand { get; private set; }
         public RelayCommand<object> ShowDtl_Command { get; private set; }
         public RelayCommand<object> PopPageCommand { get; private set; }
+        public RelayCommand<object> PopPage_BPlayCommand { get; private set; }
+        public RelayCommand<object> PopPage_APlayCommand { get; private set; }
         public RelayCommand AuthCommand { get; private set; }
         public RelayCommand AddNewAgentRemarkHisCommand { get; private set; }
         public RelayCommand EditAgentCommand { get; private set; }
@@ -9645,22 +9649,66 @@ namespace RollsMary.Agent.ViewModel {
             #endregion Dev Call Popup
         }
 
+        private async void Pop_Page_BPlay(object pRecord) {
+            try {
+                IsBusy = true;
+                GetCustWinLossTranListResult rst = (GetCustWinLossTranListResult)pRecord;
+
+                if (!string.IsNullOrEmpty(rst.wRefNoBPlay)) {
+                    Base.BaseService.GetBPlayTranDtl_BaseRp _u = await GetBPlayTranDtl_Base(rst.wRefNoBPlay);
+
+                    if (_u.wRecordCount > 0) {
+                        Base.BaseService.GetBPlayTranDtl_BaseResult _bRst = new Base.BaseService.GetBPlayTranDtl_BaseResult();
+                        _bRst = _u.wLst.FirstOrDefault();
+                        CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL,
+                            new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = _bRst.wRefNo, pCapitalType = _bRst.wCapitalType, pCapLimit = _bRst.wCapLimit ?? 'N', pBPlayRollSource = _bRst.wRollSource, bActionType = ActionType.EDIT, pRateType = _bRst.wRateType },
+                            new BPlayModel() { bRowID = _bRst.RowID, bRefNo = _bRst.wRefNo, pBPlayTranRID = _bRst.wBPlayTranRID }, ActionType.EDIT);
+                    }
+
+
+                }
+            } catch (Exception) {
+
+            } finally {
+
+                IsBusy = false;
+            }
+
+        }
+
+        private async void Pop_Page_APlay(object pRecord) {
+            try {
+                IsBusy = true;
+                GetCustWinLossTranListResult rst = (GetCustWinLossTranListResult)pRecord;
+                CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView"
+                    , ViewModelCode.ROLLCENTERDTL
+                    , new ModelBase() { bActionType = ActionType.EDIT, bAgentCodeIn = rst.wAgentCodeIn, bGuid = rst.wBatchGuid, bRefNo = rst.wRefNoATA }, ActionType.EDIT);
+            } catch (Exception) {
+
+            } finally {
+
+                IsBusy = false;
+            }
+
+        }
+
+
         /// <summary>
         /// 2019-05-29 OP#28413,獲取月結按XXX，label
         /// </summary>
         /// <param name="pValues"></param>
         private async void OnSearchLabelCommand(string[] pValues) {
-            var _rp = await __repository.GetAgentAccountTypeLabel(new GetAgentAccountTypeLabelRt() { pAgentCodeIn = pValues[0], pYearMth = pValues[1] });
-            if (_rp.msg == "OK") {
-                IsShowAccLabelN = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE1");
-                IsShowAccLabelG = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE2");
-                IsShowAccLabelA = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE3");
-                IsShowAccLabelS = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE4");
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-            }
-
+        var _rp = await __repository.GetAgentAccountTypeLabel(new GetAgentAccountTypeLabelRt() { pAgentCodeIn = pValues[0], pYearMth = pValues[1] });
+        if (_rp.msg == "OK") {
+            IsShowAccLabelN = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE1");
+            IsShowAccLabelG = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE2");
+            IsShowAccLabelA = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE3");
+            IsShowAccLabelS = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE4");
+        } else {
+            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
         }
+
+    }
 
         private Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rp Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(string pAgentCodeIn, char pIsUpAgent, string pType, string pMode) {
             return GetAgentSummaryCredit_UpLvl_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {

@@ -1,22 +1,21 @@
 ﻿using FluentValidation.Attributes;
 using Newtonsoft.Json;
-using RollsMary.Share.Global.Constants;
+using RollsMary.WebAPI.SUN.Models.AgentApplication;
 using RollsMary.WebAPI.SUN.Validator.CreditApplication;
+using System;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication
-{
+namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication {
     [Validator(typeof(SetCreditApplicationExaminedRtValidator))]
-    public class SetCreditApplicationExaminedRt
-    {
-        [JsonProperty("rowID")]
-        public long RowID { get; set; }
-        [JsonProperty("recStatus")]
-        public CreditApplicationStatus? RecStatus { get; set; }
+    public class SetCreditApplicationExaminedRt : SetAgentApplicationExaminedRt {
+        [JsonProperty("subRecType")]
+        public Share.Global.Constants.AgentApplication.SubRecType SubRecType { get; set; }
+        [JsonProperty("creditExpiryDate")]
+        public DateTime? CreditExpiryDate { get; set; }
         [JsonProperty("appliedAmt")]
         public decimal? AppliedAmt { get; set; }
-        [JsonProperty("examinedReason")]
-        public string ExaminedReason { get; set; }
-        [JsonProperty("examinedBy")]
-        public long ExaminedBy { get; set; }
+        [JsonProperty("currCode")]
+        public string CurrCode { get; set; }
+        [JsonProperty("dtl")]
+        public SetCreditApplicationDtlRt[] Dtl { get; set; }
     }
 }

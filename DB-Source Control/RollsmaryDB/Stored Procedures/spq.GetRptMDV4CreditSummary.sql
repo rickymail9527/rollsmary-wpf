@@ -755,7 +755,7 @@ BEGIN
            ISNULL(sidp.wMaxDayPassed_F,0),
            ISNULL(sidp.wMaxDayPassed,0),
 		   gasculvrd.wFreezeAmt,              			
-		   gasculvrd.wTTLIOUFreezeAmt,          
+		   gasculvrd.wTTLFreezeAmt,          
 		   gasculvrd.wURemark,
 		   gasculvrd.wRealOutstanding_CAP_OD + gasculvrd.wRealOutstanding_MTH_OD + gasculvrd.wRealOutstanding_MASTER_OD + gasculvrd.wRealOutstanding_CREDIT_OD
 		   + gasculvrd.wRealOutstanding_IOU_OD + gasculvrd.wRealOutstanding_CIO_OD + gasculvrd.wRealOutstanding_CH_OD + gasculvrd.wRealOutstanding_Y_OD
