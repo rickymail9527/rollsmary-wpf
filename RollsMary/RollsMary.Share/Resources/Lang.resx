@@ -34252,6 +34252,9 @@
   <data name="txtCreditApplicationMainType" xml:space="preserve">
     <value>類型</value>
   </data>
+  <data name="wHoldYearMth" xml:space="preserve">
+    <value>相關月份</value>
+  </data>
 	<data name="typeSUNERP_APPROVAL_SHOWDEPTBTN_Core" xml:space="preserve">
     <value>顯示部門處理按鍵</value>
   </data>

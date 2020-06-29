@@ -586,6 +586,7 @@
     <Compile Include="ResponseModels\Base\GetAgentAuthTelByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentCardRp.cs" />
     <Compile Include="ResponseModels\Agent\SetPokerAgentLevelRp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRp.cs" />
     <Compile Include="ResponseModels\Base\GetBPlayTranDtl_BaseRp.cs" />
     <Compile Include="ResponseModels\Base\GetLookUpItemListByTypesRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentByCategoryDocTypeRp.cs" />

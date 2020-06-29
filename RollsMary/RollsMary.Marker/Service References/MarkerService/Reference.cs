@@ -12452,6 +12452,9 @@ namespace RollsMary.Marker.MarkerService {
         private decimal wHoldStoreRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHoldYearMthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIDNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -13403,6 +13406,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wHoldStoreRateField.Equals(value) != true)) {
                     this.wHoldStoreRateField = value;
                     this.RaisePropertyChanged("wHoldStoreRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHoldYearMth {
+            get {
+                return this.wHoldYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHoldYearMthField, value) != true)) {
+                    this.wHoldYearMthField = value;
+                    this.RaisePropertyChanged("wHoldYearMth");
                 }
             }
         }

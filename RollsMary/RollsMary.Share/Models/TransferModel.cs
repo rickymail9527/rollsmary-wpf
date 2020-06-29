@@ -480,6 +480,9 @@ namespace RollsMary.Share.Models {
         private decimal _wIOUDialRID = 0;
         public decimal wIOUDialRID { get { return _wIOUDialRID; } set { _wIOUDialRID = value; } }
 
+        private string _wHoldYearMth = "";
+        public string wHoldYearMth { get { return _wHoldYearMth; } set { _wHoldYearMth = value; } }
+
     }
 
     public class CapitalTranDtl : TranDtl {
