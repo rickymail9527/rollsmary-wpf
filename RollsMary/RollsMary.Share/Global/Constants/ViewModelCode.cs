@@ -81,14 +81,13 @@
         public const string PLACEV2MEETUP = "PLACEV2MEETUP";
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
         public const string SUNERP_PIT = "SUNERP_PIT";
+        public const string SUNERP_PITINFOMANAGEMENT = "SUNERP_PITINFOMANAGEMENT";
         public const string CEFPITREGISTER = "CefPitRegister";
         public const string CEFTABLEFOLLOWMANAGEMENT = "CefTableFollowManagement";
         public const string CEFPITSUPPORT = "CEFPITSUPPORT";
         public const string EDITROUTEMACHINEBETTING = "EDITROUTEMACHINEBETTING";
         public const string EDITROUTEMACHINEBETTINGDTL = "EDITROUTEMACHINEBETTINGDTL";
         public const string POPUPGROUPCONTACT = "POPUPGROUPCONTACT";
-        public const string SUNERP_CEFCREDITCONTRLV4 = "SUNERP_CEFCREDITCONTRLV4";
-        public const string SUNERP_CEFCREDITTEAM = "SUNERP_CEFCREDITTEAM";
         public const string AGENTCONTACTLST = "AGENTCONTACTLST";
         public const string AGENTCONTACTDTL = "AGENTCONTACTDTL";
         public const string AGENTLST = "AGENTLST";
@@ -1365,5 +1364,11 @@
         public const string SUNERP_PROGRAMSETTING = "SUNERP_PROGRAMSETTING";
 
         public const string SUNERP_FOODCATEGORYSETTING = "SUNERP_FOODCATEGORYSETTING";
+
+
+        public const string SUNERP_CEFCREDITCONTRLV4 = "SUNERP_CEFCREDITCONTRLV4";
+        public const string SUNERP_CEFCREDITTEAM = "SUNERP_CEFCREDITTEAM";
+        public const string SUNERP_CREDITASSETSMANAGEMENT = "SUNERP_CREDITASSETSMANAGEMENT";
+        public const string SUNERP_CASHLOANCONTROL = "SUNERP_CASHLOANCONTROL";
     }
 }

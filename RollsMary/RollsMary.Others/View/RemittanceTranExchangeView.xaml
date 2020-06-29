@@ -519,6 +519,11 @@
                                                         DisplayMemberBinding="{Binding DisplayTranAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                         Header="{x:Static lang:Lang.txtTranAmt10k}" />
 
+                                                    <GridViewColumn
+                                                        Width="80"
+                                                        DisplayMemberBinding="{Binding CrossStoreCardCode}"
+                                                        Header="{x:Static lang:Lang.global_txtTransferCard}" />
+
 
                                                     <!--<GridViewColumn DisplayMemberBinding="{Binding Remark}" Header="{x:Static lang:Lang.global_txtRemark}" />-->
                                                     <GridViewColumn DisplayMemberBinding="{Binding UpdDT, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtLastModifiedDateTime}" />

@@ -3802,6 +3802,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetRptMDV5UpLvAgentBossInfoResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetActionAuthority_ReportPermission")]
+		public ISingleResult<GetActionAuthority_ReportPermissionResult> GetActionAuthority_ReportPermission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pFunctionCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFunctionCd, pUsrRID);
+			return ((ISingleResult<GetActionAuthority_ReportPermissionResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptAgentRoveTranResult
@@ -207719,6 +207726,32 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wAgentLevel != value))
 				{
 					this._wAgentLevel = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetActionAuthority_ReportPermissionResult
+	{
+		
+		private string _wFunctionCd;
+		
+		public GetActionAuthority_ReportPermissionResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFunctionCd", DbType="VarChar(40) NOT NULL", CanBeNull=false)]
+		public string wFunctionCd
+		{
+			get
+			{
+				return this._wFunctionCd;
+			}
+			set
+			{
+				if ((this._wFunctionCd != value))
+				{
+					this._wFunctionCd = value;
 				}
 			}
 		}

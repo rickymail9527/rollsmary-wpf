@@ -2710,5 +2710,17 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetActionAuthority_ReportPermissionResult> GetActionAuthority_ReportPermission(string pFunctionCd, long? pUsrRid) {
+            List<GetActionAuthority_ReportPermissionResult> _rtnList = new List<GetActionAuthority_ReportPermissionResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetActionAuthority_ReportPermission(pFunctionCd, pUsrRid).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetActionAuthority_ReportPermission", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }
