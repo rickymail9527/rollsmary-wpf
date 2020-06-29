@@ -7,5 +7,13 @@ namespace RollsMary.WebAPI.SUN.Models.ApiGeneral {
     public class SetGeneralDocumentsRt : SetDocumentsRt {
         [JsonProperty("refRID")]
         public long RefRID { get; set; }
+
+        public SetGeneralDocumentsRt() {
+
+        }
+
+        public SetGeneralDocumentsRt(bool pIsUpdateAllow) : base(pIsUpdateAllow) {
+
+        }
     }
 }

@@ -8473,7 +8473,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             int _SubMainTitle_RowHeight = 500;
             int _SubTitle_RowHeight = 500;
             int _Item_RowHeight = 500;
-            int pageMaxRowHeight = 26300;
+            int pageMaxRowHeight = 25000;
 
 
             _ws.Columns[0].Width = 654;

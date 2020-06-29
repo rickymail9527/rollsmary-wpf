@@ -25,7 +25,7 @@ namespace RollsMary.WebAPI.SUN.Validator.General {
         private bool CheckStatusList(GetDocumentListRt pRt) {
             if (pRt.StatusList == null || !pRt.StatusList.Any())
                 return true;
-            return !pRt.StatusList.Distinct().Any(r => r == DocumentStatus.UNKNOWN);
+            return pRt.StatusList.Distinct().All(r => Doc.VALID_STATUS_LIST.Any(recStatus => r == recStatus));
         }
     }
 }

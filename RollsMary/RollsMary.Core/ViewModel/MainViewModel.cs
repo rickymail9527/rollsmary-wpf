@@ -5148,7 +5148,11 @@ namespace RollsMary.Core.ViewModel {
         private bool __showApproval = true;
         public bool ShowApproval {
             get {
-                return LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "SUNERP_APPROVAL" && q.wActionType == "NOTIFICATION").Any() && SysInfo.mSysTable.Where(w => w.wItemCode == "CA_APPROVAL_COMP" && w.wCompNo == LoginInfo.wCompMainNo && w.wType == "SYS" && w.wValue == "Y").Any();
+                return LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "SUNERP_APPROVAL" && q.wActionType == "NOTIFICATION").Any() &&
+                    (SysInfo.mSysTable.Where(w => w.wItemCode == "CA_APPROVAL_COMP" && w.wCompNo == LoginInfo.wCompMainNo && w.wType == "SYS" && w.wValue == "Y").Any() ||
+                    LoginInfo.wDept.Equals("MEMBER") ||
+                    LoginInfo.wDept.Equals("ACCOUNT") ||
+                    LoginInfo.wDept.Equals("CENTRALCREDIT"));
             }
             set {
                 Set(() => ShowApproval, ref __showApproval, value);

@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -1191,6 +1191,15 @@ namespace RollsMary.Share.Resources {
         public static string action_SHOWCOUNTRYCODE_type {
             get {
                 return ResourceManager.GetString("action_SHOWCOUNTRYCODE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示部門處理按鍵.
+        /// </summary>
+        public static string action_SHOWDEPTBTN_type {
+            get {
+                return ResourceManager.GetString("action_SHOWDEPTBTN_type", resourceCulture);
             }
         }
         
@@ -83335,6 +83344,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_APPROVAL_SHARE_APPL_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_APPROVAL_SHARE_APPL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示部門處理按鍵.
+        /// </summary>
+        public static string typeSUNERP_APPROVAL_SHOWDEPTBTN_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_APPROVAL_SHOWDEPTBTN_Core", resourceCulture);
             }
         }
         

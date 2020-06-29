@@ -13,7 +13,9 @@ namespace RollsMary.WebAPI.SUN.Validator.General {
             RuleFor(r => r.FileInfoList).NotEmpty();
             RuleFor(r => r.FileInfoList).Must(CheckFileContent).WithMessage("For the inserted records, the file cannot be empty.");
             RuleFor(r => r).Must(CheckType).WithMessage("There are any invalid types.");
-            RuleFor(r => r.FileInfoList).Must(CheckRecordStatus).WithMessage("All record statuses must be INSERT/DELETE.");
+            RuleFor(r => r.FileInfoList).Must(CheckRecStatus).WithMessage(string.Format("For record status[UPDATE], please provide a valid recStatus[{0}].", string.Join(", ", Doc.VALID_STATUS_LIST)));
+            RuleFor(r => r.FileInfoList).Must(CheckSizeType).WithMessage(string.Format("For record status[UPDATE], please provide a valid sizeType[{0}].", string.Join(", ", Doc.VALID_SIZE_TYPE_LIST)));
+            RuleFor(r => r).NotNull().Must(CheckRecordStatus).WithMessage(pRt => string.Format("All record statuses must be INSERT/DELETE{0}.", pRt.IsUpdateAllow ? "/UPDATE" : string.Empty));
             RuleFor(r => r.UpdBy).NotEmpty();
         }
 
@@ -31,12 +33,20 @@ namespace RollsMary.WebAPI.SUN.Validator.General {
             return !bInvalidExist;
         }
 
-        private bool CheckRecordStatus(List<FileInfoRt> pRt) {
-            return pRt == null || pRt.Count() == 0 || pRt.All(r => r.RecordStatus == RecordStatus.INSERT || r.RecordStatus == RecordStatus.DELETE);
+        private bool CheckRecStatus(List<FileInfoRt> pRt) {
+            return pRt == null || !pRt.Any() || pRt.All(r => r.RecordStatus != RecordStatus.UPDATE || Doc.VALID_STATUS_LIST.Any(recStatus => recStatus == r.RecStatus));
+        }
+
+        private bool CheckSizeType(List<FileInfoRt> pRt) {
+            return pRt == null || !pRt.Any() || pRt.All(r => r.RecordStatus != RecordStatus.UPDATE || Doc.VALID_SIZE_TYPE_LIST.Any(sizeType => sizeType == r.SizeType));
+        }
+
+        private bool CheckRecordStatus(SetDocumentsRt pRt) {
+            return pRt?.FileInfoList == null || !pRt.FileInfoList.Any() || pRt.FileInfoList.All(r => r.RecordStatus == RecordStatus.INSERT || (pRt.IsUpdateAllow && r.RecordStatus == RecordStatus.UPDATE) || r.RecordStatus == RecordStatus.DELETE);
         }
 
         private bool CheckFileContent(List<FileInfoRt> pRt) {
-            return pRt == null || pRt.Count() == 0 || pRt.All(r => r.RecordStatus != RecordStatus.INSERT || (r.RecordStatus == RecordStatus.INSERT && !string.IsNullOrWhiteSpace(r.File)));
+            return pRt == null || !pRt.Any() || pRt.All(r => r.RecordStatus != RecordStatus.INSERT || (r.RecordStatus == RecordStatus.INSERT && !string.IsNullOrWhiteSpace(r.File)));
         }
     }
 }
