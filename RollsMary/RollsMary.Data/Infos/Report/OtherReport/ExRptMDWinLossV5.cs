@@ -14658,7 +14658,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtIOUTran_SO + " + " + Lang.RollSourceType_MTHINT;
                 _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCapitalAmt ?? 0) + (decimal)(_rc.wMthInterestAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                 _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtLongTermAmt;
-                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCreditAmt ?? 0) + (decimal)(_rc.wCreditCapitalAmt ?? 0) + (decimal)(_rc.wPokerCreditAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + (_rc.wURemark.Contains("PAUSE") ? "(" + Lang.wURemarkOptPause + ")" : "");
+                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCreditAmt ?? 0) + (decimal)(_rc.wCreditCapitalAmt ?? 0) + (decimal)(_rc.wPokerCreditAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + (_rcFreezeAmt.wURemark.Contains("PAUSE") ? ("(" + Lang.wURemarkOptPause + ") " + ((DateTime)_rcFreezeAmt.wURemark_CreateDate).ToString("yyyy/MM/dd")) : "");
 
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "E", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);

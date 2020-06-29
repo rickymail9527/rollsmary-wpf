@@ -69,6 +69,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
 
+
+
         // 1.1   Get Agent Summary (戶口概況)
         [HttpPost]
         public JsonResult<AgentSummaryLst> GetAgentSummary(string pData) {
@@ -6362,5 +6364,34 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #endregion
+
+        [HttpPost]
+        public RequestRtn SetSunAppTelSync([FromBody] SUN_SetSunAppTelSyncRt pRt) {
+            RequestRtn _rtn = new RequestRtn();
+            bool _isValid = true;
+            try {
+                if (String.IsNullOrEmpty(pRt.agent_codein)) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    string _pXMLTelStr = Transform.ToXML<SUN_SetSunAppTelSyncModel>(pRt.lst).InnerXml;
+                    XElement pXML = null;
+                    pXML = XElement.Parse(_pXMLTelStr);
+
+                    List<SUN_SetSunAppTelSyncResult> _resultLst = _dc.SUN_SetSunAppTelSync(pRt.agent_codein, pXML, 0, null, ref __errNo, ref __errMsg).ToList();
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "Success.";
+                }
+            } catch (Exception ex) {
+                _rtn.wMsgNo = 999;
+                _rtn.wSuccess = false;
+                _rtn.wMsg = ex.Message;
+            }
+            return _rtn;
+        }
     }
 }

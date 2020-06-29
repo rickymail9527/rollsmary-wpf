@@ -34258,4 +34258,7 @@
 	<data name="action_SHOWDEPTBTN_type" xml:space="preserve">
     <value>顯示部門處理按鍵</value>
   </data>
+  <data name="type_SMS_GRP_AGENTUPD" xml:space="preserve">
+    <value>戶口修改</value>
+  </data>
 </root>

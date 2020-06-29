@@ -70145,6 +70145,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口修改.
+        /// </summary>
+        public static string type_SMS_GRP_AGENTUPD {
+            get {
+                return ResourceManager.GetString("type_SMS_GRP_AGENTUPD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 客服訂務.
         /// </summary>
         public static string type_SMS_GRP_BOOKING {

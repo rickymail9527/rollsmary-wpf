@@ -143,6 +143,7 @@ namespace RollsMary.Store.ViewModel {
         public override void Preload() {
             _bwForCheckBlackList.DoWork += Bw_DoWork;
             IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
+            Decimal _pitRequestTransferTotalAmt = 0;
             if (PageActionType != ActionType.INSERT) {
                 UcAgentVM.wIsEnabled = false;
             }
@@ -212,6 +213,20 @@ namespace RollsMary.Store.ViewModel {
 
                                 if (RequestDtl.TranType == "TRANSFER") {
                                     UcAgentVM_Transfer.wAgentCodeIn = RequestDtl.ToAgentCodeIn;
+
+                                    if (RequestDtl.TransferList?.Count() > 0) {
+                                        foreach (var item in RequestDtl.TransferList) {
+                                            TransferAgent_Data.Add(new TransferAgentModel() {
+                                                wAgentCodeIn = item.ToAgentCodeIn,
+                                                wAgentCode = item.ToAgentCode,
+                                                wAgentCodeDisplay = item.ToAgentCodeInDisplay,
+                                                wCName = item.ToAgentCName,
+                                                wCurrCode = item.CurrCode,
+                                                wAmount = item.Amt
+                                            });
+                                            _pitRequestTransferTotalAmt += item.Amt;
+                                        }
+                                    }
                                     UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                                     UcAmountVM.wCurrCode = RequestDtl.CurrCode;
                                 }
@@ -497,7 +512,7 @@ namespace RollsMary.Store.ViewModel {
                 }
 
                 if (((FinancialCentreModel)ParamIn).bFlowCd == "ROLLCENTERDTL" || ((FinancialCentreModel)ParamIn).bFlowCd == "PITREQUESTLST") {
-                    UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                    UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount + (RequestDtl.TranType == "TRANSFER" ? _pitRequestTransferTotalAmt : 0);
                 }
             }
 
