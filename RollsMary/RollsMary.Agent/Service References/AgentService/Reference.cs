@@ -12208,6 +12208,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<long> wCustomerRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsEnableAgentUpdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wOutputTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12283,6 +12286,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wCustomerRidField.Equals(value) != true)) {
                     this.wCustomerRidField = value;
                     this.RaisePropertyChanged("wCustomerRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsEnableAgentUpd {
+            get {
+                return this.wIsEnableAgentUpdField;
+            }
+            set {
+                if ((this.wIsEnableAgentUpdField.Equals(value) != true)) {
+                    this.wIsEnableAgentUpdField = value;
+                    this.RaisePropertyChanged("wIsEnableAgentUpd");
                 }
             }
         }

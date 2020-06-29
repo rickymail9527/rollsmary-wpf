@@ -34056,4 +34056,7 @@
   <data name="msgNotAllPitRequestHaveTransferRecord" xml:space="preserve">
     <value>有部份項目未完成，是否確定完成</value>
   </data>
+  <data name="type_SMS_GRP_AGENTUPD" xml:space="preserve">
+    <value>戶口修改</value>
+  </data>
 </root>
