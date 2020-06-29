@@ -170,9 +170,9 @@ namespace RollsMary.Settlement.ViewModel {
                                 wCompDrinkRate = (int)_data.wDrinkRate,
                                 wCompRewardsCommRate = (int)_data.wRewardsCommRate,
                                 wDisplayType = _data.wDisplayType,
-                                wChipCode = _data.wChipCode,
+                                //wChipCode = _data.wChipCode,
                                 wCurrCode = _data.wCurrCode,
-                                wPlayType = _data.wPlayType
+                                //wPlayType = _data.wPlayType
                             });
                         }
                         RateCheckLst = new ObservableCollection<RateCheckList>(_temp);
@@ -226,7 +226,8 @@ namespace RollsMary.Settlement.ViewModel {
                 string __reportName = "RMTEADJREPFORACRPT";
                 string _compRateList = "";
                 foreach (var item in RateCheckLst.Where(w => w.isChecked == true)) {
-                    _compRateList += item.wCompCName + "|" + item.wChipCode + "|" + item.wCurrCode + "|" + item.wPlayType + "|" + item.wCompCommRate + "|" + item.wCompDrinkRate + "|" + item.wCompRewardsCommRate + ";";
+                    //_compRateList += item.wCompCName + "|" + item.wChipCode + "|" + item.wCurrCode + "|" + item.wPlayType + "|" + item.wCompCommRate + "|" + item.wCompDrinkRate + "|" + item.wCompRewardsCommRate + ";";
+                    _compRateList += item.wCompCName + "|" + item.wCurrCode + "|" + item.wCompCommRate + "|" + item.wCompDrinkRate + "|" + item.wCompRewardsCommRate + ";";
                 }
                 if (!string.IsNullOrEmpty(_compRateList)) {
                     _compRateList = _compRateList.Substring(0, _compRateList.Length - 1);
@@ -322,9 +323,9 @@ namespace RollsMary.Settlement.ViewModel {
         public bool isChecked { get; set; }
         public string wCompCName { get; set; }
         public string wDisplayType { get; set; }
-        public string wChipCode { get; set; }
+        //public string wChipCode { get; set; }
         public string wCurrCode { get; set; }
-        public string wPlayType { get; set; }
+        //public string wPlayType { get; set; }
         public int wCompCommRate { get; set; }
         public int wCompDrinkRate { get; set; }
 

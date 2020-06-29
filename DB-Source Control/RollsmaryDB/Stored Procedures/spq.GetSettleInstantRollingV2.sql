@@ -27,6 +27,7 @@ CREATE PROCEDURE [spq].[GetSettleInstantRollingV2]
 
 		OP#13556 更改馬尼拉地區即出設定 (之前只有 PHP)	
 		2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
+		2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	/*
 		-- [get 馬尼拉, 卡卡灣 system setting]
@@ -252,8 +253,8 @@ BEGIN
     	wCompNo int,
 		wCageCodeIn VARCHAR(14),
     	wRollTypeCode varchar(10) NULL,
-		wPlayType varchar(5) NULL,
-		wChipCode varchar(10) NULL,
+		--wPlayType varchar(5) NULL,
+		--wChipCode varchar(10) NULL,
 		wCurrCode varchar(3) NULL,
 		wAgentCodeIn varchar(14) NULL,
 		wLvlAgentCodeIn varchar(14) NULL,
@@ -266,8 +267,8 @@ BEGIN
     	wCompNo int,
 		wCageCodeIn VARCHAR(14),
     	wRollTypeCode varchar(10) NULL,
-		wPlayType varchar(5) NULL,
-		wChipCode varchar(10) NULL,
+		--wPlayType varchar(5) NULL,
+		--wChipCode varchar(10) NULL,
 		wCurrCode varchar(3) NULL,
 		wAgentCodeIn varchar(14) NULL,
 		wLvlAgentCodeIn varchar(14) NULL,
@@ -634,7 +635,7 @@ BEGIN
 	/* 當使用月結佣金設定, Get 月結佣金率 (eg. BX)  */
 	
 	-- Get 月結佣金率 from eSettleItemSet Table (temp List)
-	INSERT INTO #sTmpRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wStatus )
+	INSERT INTO #sTmpRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wStatus )
 	EXEC [spq].[GetCommRate_Instant] 0, '', @pYearMth, @pAgentCodeIn, @pAgentCodeIn, '', 'Y', 'Y'
 	
 	-- 越南用IOU佣, update IOU佣金率update去另外4種
@@ -670,8 +671,8 @@ BEGIN
 
 	-- insert into RateList base on @pLocationGrp (只 insert 相關 CompNo 的月結佣金率) (eg. wCommRate 200, wDrinkRate 5)
 	-- 2017-11-16 OP#14310 馬尼拉地區即出不用給食津部分
-	INSERT INTO #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate )
-	SELECT strl.wCompNo, strl.wCageCodeIn, strl.wRollTypeCode, strl.wPlayType, strl.wChipCode, strl.wCurrCode,
+	INSERT INTO #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate )
+	SELECT strl.wCompNo, strl.wCageCodeIn, strl.wRollTypeCode, strl.wCurrCode,
 			strl.wAgentCodeIn, strl.wLvlAgentCodeIn, strl.wCommRate, CASE WHEN slcl.wLocationGrp IN ('philip01', 'philip02') THEN 0 ELSE strl.wDrinkRate END AS wDrinkRate
 	FROM #sTmpRateList strl
 	INNER JOIN #sLocCompList slcl
@@ -714,9 +715,10 @@ BEGIN
 		ON mrc.wLocationGrp = mc.wLocationGrp
 	WHERE 
 		((mc.wLocationGrp NOT IN ('kor01', 'aust01') 
-		AND srl.wChipCode = mrc.wChipCode
+		--AND srl.wChipCode = mrc.wChipCode
 		AND srl.wCurrCode = mrc.wCurrCode
-		AND srl.wPlayType = mrc.wPlayType)
+		--AND srl.wPlayType = mrc.wPlayType
+		)
 		OR mc.wLocationGrp IN ('kor01', 'aust01'))
 	GROUP BY
 		srl.wCompNo, 

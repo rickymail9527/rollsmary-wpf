@@ -13,6 +13,8 @@ CREATE PROCEDURE [spq].[GetRptJ11J12]
 	版面: 報表->J11及J12博彩佣金報表
 	2019-11-05_15:33:59 eSettleTranDtl Filter wIsRewards = 'N'(Fix 轉碼有重複)  
 	備註:  exec  [spq].[GetRptJ11J12] '201710',0,'','N'
+
+	--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 */
 	@pDatePeroid AS		VARCHAR(6),
 	@pCompNo	AS		INT,
@@ -66,14 +68,14 @@ BEGIN
 
     SELECT
 	   esis.wCompNo,
-	   esis.wChipCode,
+	   --esis.wChipCode,
 	   CAST(esis.wCommRate10 / 10000 AS DECIMAL(18, 4)) AS wCommRate,
 	   CAST(esis.wDrinkRate10 / 10000 AS DECIMAL(18, 4)) AS wDrinkRate,
 	   esis.wCurrCode,
-	   ISNULL(esis.wPlayType, '') AS wPlayType,
+	   --ISNULL(esis.wPlayType, '') AS wPlayType,
 	   esis.wCageCodeIn
     INTO #sCommDrinkRate
-    FROM dbo.eSettleItemSet esis
+    FROM dbo.eSettleItemSetV2 esis
     WHERE esis.wType = 'D'
 		AND esis.wExpireYearMth = ''
 		AND esis.wLineGrp = ''
@@ -113,8 +115,8 @@ BEGIN
 	   LEFT JOIN #sCommDrinkRate AS ccdr ON ccdr.wCageCodeIn = ertd.wCageCodeIn
 									AND ccdr.wCompNo = ertd.wCompNo
 									AND ccdr.wCurrCode = ertd.wCurrCode
-									AND ccdr.wChipCode = ert.wChipCode
-									AND ccdr.wPlayType = ert.wPlayType
+									--AND ccdr.wChipCode = ert.wChipCode
+									--AND ccdr.wPlayType = ert.wPlayType
 	   LEFT JOIN dbo.mCompany AS mc ON mc.wCompNo = ertd.wCompNo
 	   WHERE ma.wLineGrp = 'V'
 		    AND ertd.wYear + ertd.wMonth = @pDatePeroid
@@ -142,8 +144,8 @@ BEGIN
 	   LEFT JOIN #sCommDrinkRate AS ccdr ON ccdr.wCageCodeIn = ertd.wCageCodeIn
 									AND ccdr.wCompNo = ertd.wCompNo
 									AND ccdr.wCurrCode = 'HKD'
-									AND ccdr.wChipCode = 'HKD'
-									AND ccdr.wPlayType = ert.wPlayType
+									--AND ccdr.wChipCode = 'HKD'
+									--AND ccdr.wPlayType = ert.wPlayType
 	   LEFT JOIN dbo.mCompany AS mc ON mc.wCompNo = ertd.wCompNo
 	   WHERE ma.wLineGrp = 'V'
 		    AND ertd.wYear + ertd.wMonth = @pDatePeroid
@@ -171,8 +173,8 @@ BEGIN
 	   LEFT JOIN #sCommDrinkRate AS ccdr ON ccdr.wCageCodeIn = ertd.wCageCodeIn
 									AND ccdr.wCompNo = ertd.wCompNo
 									AND ccdr.wCurrCode = ertd.wCurrCode
-									AND ccdr.wChipCode = ert.wChipCode
-									AND ccdr.wPlayType = ert.wPlayType
+									--AND ccdr.wChipCode = ert.wChipCode
+									--AND ccdr.wPlayType = ert.wPlayType
 	   LEFT JOIN dbo.mCompany AS mc ON mc.wCompNo = ertd.wCompNo
 	   WHERE ma.wShareGrp = 'OJ'
 		    AND ertd.wYear + ertd.wMonth = @pDatePeroid
@@ -200,8 +202,8 @@ BEGIN
 	   LEFT JOIN #sCommDrinkRate AS ccdr ON ccdr.wCageCodeIn = ertd.wCageCodeIn
 									AND ccdr.wCompNo = ertd.wCompNo
 									AND ccdr.wCurrCode = 'HKD'
-									AND ccdr.wChipCode = 'HKD'
-									AND ccdr.wPlayType = ert.wPlayType
+									--AND ccdr.wChipCode = 'HKD'
+									--AND ccdr.wPlayType = ert.wPlayType
 	   LEFT JOIN dbo.mCompany AS mc ON mc.wCompNo = ertd.wCompNo
 	   WHERE ma.wShareGrp = 'OJ'
 		    AND ertd.wYear + ertd.wMonth = @pDatePeroid

@@ -4,6 +4,7 @@ SET ANSI_NULLS ON
 GO
 
 CREATE PROCEDURE [spa].[SettleItemSetCreate]
+	--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
     @pRtnCode int output,
 	@pErrMessage nvarchar(2000) output,
 	@pRowCompNo int,
@@ -294,7 +295,7 @@ AS
 			-- Find Current Period of Agent Setting, if Exist, set to Edit Mode, otherwise, AddNew Mode
 			set @vSettleItemSetRowID = NULL
 			set @vSettleItemSetRowID = (
-				select RowID from eSettleItemSet 
+				select RowID from eSettleItemSetV2 
 					where 
 						wCompNo = @cCompNo 
 						AND wCageCodeIn = @cCageCodeIn
@@ -379,7 +380,7 @@ AS
 										   ELSE 0 END),
 						  @wIntroDrinkRate01 = wIntroDrinkRate01, @wIntroDrinkRate02 = wIntroDrinkRate02, @wRewardsCommRate01 = wRewardsCommRate01, @wRewardsDrinkRate01 = wRewardsDrinkRate01,
 						  @wSettleCurrCode = (CASE WHEN @sIsUseLocalCurr = 'Y' THEN null ELSE wSettleCurrCode END)  -- Set to Local Currency if the exlude line
-					from eSettleItemSet WITH(INDEX(PK_TypeComp))
+					from eSettleItemSetV2 WITH(INDEX(PK_TypeComp))
 					where 
 						wType= 'D' 
 						AND wCompNo = @cCompNo 
@@ -437,10 +438,10 @@ AS
 				--SELECT @sFxRate = wFxRate FROM dbo.fnGetCurrList(@sCurrCode, 'HKD', @sYearMth, '', '') --WHERE wCurr = @sCurrCode
 
 				--exec dbo.spaGetRowID @pRowCompNo, 'eSettleItemSet', 1, @vRowID output
-				exec spa.GetRowID @pRowCompNo, 'eSettleItemSet', @vRowID output
+				exec spa.GetRowID @pRowCompNo, 'eSettleItemSetV2', @vRowID output
 				
-				INSERT INTO [dbo].[eSettleItemSet]
-					([RowID],[wItemSetCodeIn],[wCompNo],[wPeriodCodeIn],[wCurrCode],[wFxRate],[wChipCode],[wSettleType],[wType],[wAgentCodeIn],[wCompCodeIn]
+				INSERT INTO [dbo].eSettleItemSetV2
+					([RowID],[wItemSetCodeIn],[wCompNo],[wPeriodCodeIn],[wCurrCode],[wFxRate],[wSettleType],[wType],[wAgentCodeIn],[wCompCodeIn]
 					,[wAgentCodeIn01],[wAgentCodeIn02],[wAgentCodeIn03],[wAgentCodeIn04],[wAgentCodeIn05],[wAgentCodeIn06],[wAgentCodeIn07]
 					,[wAgentCodeIn08],[wAgentCodeIn09],[wAgentCodeIn10]
 					,[wIntroducerCodeIn01],[wIntroducerCodeIn02],[wRollTypeCode],[wCompCommRate]
@@ -453,7 +454,7 @@ AS
 					,[wAgentLevel03],[wAgentLevel04],[wAgentLevel05],[wAgentLevel06],[wAgentLevel07],[wAgentLevel08],[wAgentLevel09],[wAgentLevel10]
 					,[wSettleCurrCode],[wCageCodeIn], [wRewardsCodeIn01], [wRewardsCommRate01], [wRewardsDrinkRate01])
 				Select 
-					@vRowID,'' ,@cCompNo, @cPeriodCodeIn, @cCurrCode, 1,  'HKD', 'M', 'I', @pAgentCodeIn, @vCompCodeIn 
+					@vRowID,'' ,@cCompNo, @cPeriodCodeIn, @cCurrCode, 1, 'M', 'I', @pAgentCodeIn, @vCompCodeIn 
 					,@vAgentCodeIn01, @vAgentCodeIn02, @vAgentCodeIn03, @vAgentCodeIn04, @vAgentCodeIn05, @vAgentCodeIn06, @vAgentCodeIn07 
 					,@vAgentCodeIn08, @vAgentCodeIn09, @vAgentCodeIn10 
 					,@vIntroducerCodeIn01, @vIntroducerCodeIn02, @cRollTypeCode, @wCompCommRate 
@@ -468,7 +469,7 @@ AS
 			end
 			-- update the record if already exists
 			else begin
-				update eSettleItemSet 
+				update eSettleItemSetV2 
 					set wAgentCodeIn01 = @vAgentCodeIn01, 
 						wAgentCodeIn02 = @vAgentCodeIn02,
 						wAgentCodeIn03 = @vAgentCodeIn03,

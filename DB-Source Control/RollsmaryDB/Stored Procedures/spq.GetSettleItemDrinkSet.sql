@@ -11,6 +11,8 @@ CREATE PROCEDURE [spq].[GetSettleItemDrinkSet]
 	pType (I- Individual, D- Defaul)
 	pStatus (W-With Drink Period, WO- WithOut Drink Period)
 	@pAgentSrcMode (0-All, 1-Individual)
+
+	--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	***************************************************************************************************************/
     @pCompNo		INT,
     @pYearMth 		VARCHAR(6),
@@ -80,7 +82,7 @@ BEGIN
 				@sUseArchSettleItemSet VARCHAR(1),
 				@sUseArchSettleItemSetLevel VARCHAR(1);
 
-		SET @sTable = 'eSettleItemSet';
+		SET @sTable = 'eSettleItemSetV2';
 		SET @sDateTime = CONCAT(@pYearMth, '01');
 		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
 		                    @pDateTime = @sDateTime,	 -- varchar(20)
@@ -132,9 +134,9 @@ BEGIN
 		BEGIN
 			-- Get All SettleItemSet
 			WITH cteAllSettleItemSet AS (
-			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM dbo.eSettleItemSet AS esis
+			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM dbo.eSettleItemSetV2 AS esis
 			    UNION ALL
-			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
+			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 		     )
 			INSERT INTO @sSettleItemSet
 				SELECT  s.RowID, s.wCompNo, s.wAgentCodeIn, '', '', '', wPeriodCodeIn
@@ -150,9 +152,9 @@ BEGIN
 		BEGIN
 			-- Get All SettleItemSet
 			WITH cteAllSettleItemSet AS (
-			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM dbo.eSettleItemSet AS esis
+			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM dbo.eSettleItemSetV2 AS esis
 			    UNION ALL
-			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
+			    SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo, wLineGrp FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 		     )
 			INSERT INTO @sSettleItemSet
 				SELECT  s.RowID, s.wCompNo, s.wAgentCodeIn, '', '', '', wPeriodCodeIn
@@ -193,9 +195,9 @@ BEGIN
 	BEGIN
 		---- eSettletItemSet
 		WITH cteAllSettleItemSet AS (
-			 SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo FROM dbo.eSettleItemSet AS esis
+			 SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo FROM dbo.eSettleItemSetV2 AS esis
 			 UNION ALL
-			 SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
+			 SELECT RowID, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wPeriodCodeIn, wAgentCodeIn, wCompNo FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 		)
 		INSERT INTO @sSettleItemSet
 			SELECT s.RowID, s.wCompNo, s.wAgentCodeIn, '', '', '', wPeriodCodeIn
@@ -213,15 +215,15 @@ BEGIN
 	--
 	-- Get Record base ON Period
 	WITH cteAllSettleItemSet AS (
-		 SELECT RowID, wRollTypeCode, wType, wChipCode, wSettleType, wPeriodCodeIn, wAgentCodeIn, wCompNo, wDrinkPeriod, wDrinkStatus,
-		 wCurrCode, wFxRate, wPlayType, wUpdBy FROM dbo.eSettleItemSet AS esis
+		 SELECT RowID, wRollTypeCode, wType, wSettleType, wPeriodCodeIn, wAgentCodeIn, wCompNo, wDrinkPeriod, wDrinkStatus,
+		 wCurrCode, wFxRate, wUpdBy FROM dbo.eSettleItemSetV2 AS esis
 		 UNION ALL
-		 SELECT RowID, wRollTypeCode, wType, wChipCode, wSettleType, wPeriodCodeIn, wAgentCodeIn, wCompNo, wDrinkPeriod, wDrinkStatus,
-		 wCurrCode, wFxRate, wPlayType, wUpdBy FROM arch.vwSettleItemSet AS vsis
+		 SELECT RowID, wRollTypeCode, wType, wSettleType, wPeriodCodeIn, wAgentCodeIn, wCompNo, wDrinkPeriod, wDrinkStatus,
+		 wCurrCode, wFxRate, wUpdBy FROM arch.vwSettleItemSetV2 AS vsis
 	),
 	cteData
 	AS(
-		SELECT sis.RowID, sis.wCompNo, sis.wPeriodCodeIn, sis.wChipCode, sis.wRollTypeCode AS wRollTypeCode, sis.wSettleType, sis.wType, sis.wAgentCodeIn, 
+		SELECT sis.RowID, sis.wCompNo, sis.wPeriodCodeIn, sis.wRollTypeCode AS wRollTypeCode, sis.wSettleType, sis.wType, sis.wAgentCodeIn, 
 				sis.wDrinkPeriod, sis.wDrinkStatus AS wDrinkStatus, 0 AS wConfirm,sis.wCurrCode,sis.wFxRate,
 				sd.wAgentCode AS wAgentCode, 
 				(CASE WHEN @sIsAllSelectModeCompNo='N' 
@@ -230,8 +232,9 @@ BEGIN
 							sd.wAgentCName 
 						else 
 							sd.wAgentCName + ' (' + sis.wCurrCode + ') ' end
-						ELSE sd.wAgentCName +' ('+	(CASE WHEN isnull(sis.wPlayType,'')='TEL' THEN N'電投' WHEN isnull(sis.wPlayType,'')='LIVE' THEN N'現場' ELSE '' END)
-										+','+	sis.wChipCode +',' + sis.wCurrCode + ')'
+						--ELSE sd.wAgentCName +' ('+	(CASE WHEN isnull(sis.wPlayType,'')='TEL' THEN N'電投' WHEN isnull(sis.wPlayType,'')='LIVE' THEN N'現場' ELSE '' END)
+						--				+','+	sis.wChipCode +',' + sis.wCurrCode + ')'
+						ELSE sd.wAgentCName +' (' + sis.wCurrCode + ')'
 						END) AS wAgentCName, 
 				(CASE WHEN @sIsAllSelectModeCompNo='N' 
 						THEN 
@@ -239,8 +242,9 @@ BEGIN
 							c.wCName 
 						else 
 							c.wCName + ' (' + sis.wCurrCode + ') ' end
-						ELSE c.wCName +' ('+	(CASE WHEN isnull(sis.wPlayType,'')='TEL' THEN N'電投' WHEN isnull(sis.wPlayType,'')='LIVE' THEN N'現場' ELSE '' END)
-										+','+	sis.wChipCode +',' + sis.wCurrCode +')'
+						--ELSE c.wCName +' ('+	(CASE WHEN isnull(sis.wPlayType,'')='TEL' THEN N'電投' WHEN isnull(sis.wPlayType,'')='LIVE' THEN N'現場' ELSE '' END)
+						--				+','+	sis.wChipCode +',' + sis.wCurrCode +')'
+						ELSE c.wCName +' ('+ sis.wCurrCode +')'
 						END)  AS wCompCName, 
 				sd.wAgentCode_Display,
 				p.wCName AS wUpdCName

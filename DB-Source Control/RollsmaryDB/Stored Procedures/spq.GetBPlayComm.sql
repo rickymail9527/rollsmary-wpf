@@ -11,6 +11,7 @@ CREATE PROCEDURE [spq].[GetBPlayComm]
 		IF SecretPlay, then wIsDiffRate = 'N'
 		IF Not SecretPlay, then Get mBPlaySet - wIsDiffRate
 		2020-01-10  OP#35022,加@pPeriodCodeIn參數， mBPlaySet加wYearMth 過濾
+		2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	--exec [spq].[GetBPlayComm] 25, '2500000001','C','N',48,'2015-03-31 18:41:11.0608578','','','','','N'
 	
@@ -31,6 +32,21 @@ BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
+
+	IF(ISNULL(@pPeriodCodeIn, '') = '')
+	BEGIN
+		DECLARE @sDate DATE
+		SELECT @sDate = ecs.wDate 
+		FROM dbo.eCompShift ecs
+		WHERE ecs.wCompNo = @pCompNo
+		AND ecs.wCageCodeIn = @pCageCodeIn
+		AND ecs.wComplete = 0
+
+		SELECT TOP 1 @pPeriodCodeIn = msp.wPeriodCodeIn
+		FROM dbo.mSettlePeriod msp
+		WHERE msp.wCompNo = @pCompNo
+		AND @sDate BETWEEN msp.wStartDate AND msp.wEndDate
+	END
 
 	/*
 	DECLARE @Result TABLE (
@@ -137,8 +153,8 @@ BEGIN
 			wCompNo INT,
 			wCageCodeIn VARCHAR(14),
 			wRollTypeCode VARCHAR(10),
-			wPlayType VARCHAR(5),
-			wChipCode VARCHAR(10),
+			--wPlayType VARCHAR(5),
+			--wChipCode VARCHAR(10),
 			wCurrCode VARCHAR(3),
 			wAgentCodeIn VARCHAR(14),
 			wLvlAgentCodeIn VARCHAR(14),
@@ -177,8 +193,8 @@ BEGIN
 		WHERE 
 			tcr.wIsRewards = 'Y'
 			AND tcr.wCurrCode = @pCurrCode
-			AND tcr.wChipCode = @sChipCode_A
-			AND tcr.wPlayType = @sPlayType
+			--AND tcr.wChipCode = @sChipCode_A
+			--AND tcr.wPlayType = @sPlayType
 			AND tcr.wRollTypeCode = CASE WHEN @pCapitalType = 'I' THEN 'I' ELSE 'C' END
 
 		IF (SELECT COUNT(*) FROM #Result_GetBPlayComm) < 1
@@ -231,8 +247,8 @@ BEGIN
 			WHERE (tcr.wCurrCode = @pCurrCode OR tcr.wCurrCode = '')
 			AND tcr.wRollTypeCode = CASE WHEN @pCapitalType = 'I' THEN 'I' ELSE 'C' END 
 			AND tcr.wCompNo = @pCompNo
-			AND (tcr.wPlayType = @sPlayType OR tcr.wPlayType = '')
-			AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')
+			--AND (tcr.wPlayType = @sPlayType OR tcr.wPlayType = '')
+			--AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')
 			AND tcr.wIsRewards = 'N'
 		END 
 		ELSE
@@ -247,8 +263,8 @@ BEGIN
 			ON (tcr.wCurrCode = @pCurrCode OR tcr.wCurrCode = '')
 			AND tcr.wRollTypeCode = CASE WHEN rs.wCapitalType = 'I' THEN 'I' ELSE 'C' END 
 			AND tcr.wCompNo = @pCompNo		
-			AND (tcr.wPlayType = @sPlayType OR tcr.wPlayType = '')			
-			AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')	
+			--AND (tcr.wPlayType = @sPlayType OR tcr.wPlayType = '')			
+			--AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')	
 			AND tcr.wIsRewards = 'N'
 
 		END

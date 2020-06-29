@@ -12,6 +12,8 @@ CREATE PROCEDURE [spq].[GetCheckMthEndCommBal] (
 		exec dbo.spqCheckMthEndCommBal 0, '201404', 'Y', 'Y', 
 			'星|110;葡|115;威|110;濠|110;濠30|110;M|110;M33|110;銀|110;蘭|115;季|110;凱2|120;凱1|120;金|110;鉅|100;永1|100;永2|100;永3|100'
 			,'Q', 'mac01','Y','N'
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field， 另外參數@pRateCheckList的數據格式參考了spqCheckMthEndCommBal進行了修改
 	*/
 	@pCompNo INT,
 	@pYearMth VARCHAR(6),
@@ -145,8 +147,8 @@ BEGIN
 	CREATE TABLE #sRateCheckList (
 		wItem NVARCHAR(50),
 		wCompNo INT,
-		wPlayType VARCHAR(10),
-		wChipCode VARCHAR(10),
+		--wPlayType VARCHAR(10),
+		--wChipCode VARCHAR(10),
 		wCurr VARCHAR(3),
 		wCheckCommRate NUMERIC(18, 4) DEFAULT 0
 		);
@@ -183,8 +185,8 @@ BEGIN
 
 	CREATE TABLE #sDefCommRate (
 		wCompNo INT,
-		wPlayType VARCHAR(10),
-		wChipCode VARCHAR(10),
+		--wPlayType VARCHAR(10),
+		--wChipCode VARCHAR(10),
 		wCurr VARCHAR(3),
 		wRollTypeCode VARCHAR(5),
 		wDefCommRate NUMERIC(18, 4) DEFAULT 0,
@@ -193,8 +195,8 @@ BEGIN
 
 	CREATE TABLE #sDefCommRate_Comp (
 		wCompNo INT,
-		wPlayType VARCHAR(10),
-		wChipCode VARCHAR(10),
+		--wPlayType VARCHAR(10),
+		--wChipCode VARCHAR(10),
 		wCurr VARCHAR(3),
 		wCommRateC NUMERIC(18, 4) DEFAULT 0,
 		wCommRateS NUMERIC(18, 4) DEFAULT 0,
@@ -355,8 +357,8 @@ BEGIN
 
 		DECLARE @sCompNo INT
 		DECLARE @sItem NVARCHAR(MAX)
-		DECLARE @sPlayType VARCHAR(10)
-		DECLARE @sChipCode VARCHAR(10)
+		--DECLARE @sPlayType VARCHAR(10)
+		--DECLARE @sChipCode VARCHAR(10)
 		DECLARE @sCurr VARCHAR(3)
 		DECLARE @sCheckCommRate NUMERIC(18, 4)
 
@@ -383,21 +385,21 @@ BEGIN
 					item
 				FROM dbo.fnSplit(@sItem, '|')
 				)
-			SELECT @sPlayType = [4],
-				@sChipCode = [2],
-				@sCurr = [3],
-				@sCheckCommRate = [5]
+			SELECT --@sPlayType = [4],
+				--@sChipCode = [2],
+				@sCurr = [2],
+				@sCheckCommRate = [3]
 			FROM (
 				SELECT item,
 					wRecNum
 				FROM cteItem ci
 				) AS SourceTable
-			PIVOT(MAX(item) FOR wRecNum IN ([1], [2], [3], [4], [5])) AS PivotTable
+			PIVOT(MAX(item) FOR wRecNum IN ([1], [2], [3])) AS PivotTable
 
 			UPDATE rcl
-			SET wChipCode = @sChipCode,
+			SET --wChipCode = @sChipCode,
 				wCurr = @sCurr,
-				wPlayType = @sPlayType,
+				--wPlayType = @sPlayType,
 				wCheckCommRate = @sCheckCommRate
 			FROM #sRateCheckList rcl
 			WHERE wCompNo = @sCompNo
@@ -448,7 +450,7 @@ BEGIN
 						@pDateTime = @sDateTime,  -- varchar(20)
 						@pUseArch =  @sUseArcheRollTran OUTPUT; 	
 
-	SET @sTable = 'eSettleItemSet';
+	SET @sTable = 'eSettleItemSetV2';
 	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
 						@pDateTime = @sDateTime,  -- varchar(20)
 						@pUseArch =  @sUseArcheSettleItemSet OUTPUT; 	
@@ -627,20 +629,20 @@ BEGIN
 	-----------------------------------------------------------------------------------
 	-- Find Default Commission Rate
 	;WITH cteAllSettleItemSet AS (
-	   SELECT wCompNo, wPlayType, wChipCode, wCurrCode, wRollTypeCode, wType, wLineGrp, wEffectYearMth, wExpireYearMth,
+	   SELECT wCompNo, wCurrCode, wRollTypeCode, wType, wLineGrp, wEffectYearMth, wExpireYearMth,
 		wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
 		wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02
-	   FROM dbo.eSettleItemSet AS esis
+	   FROM dbo.eSettleItemSetV2 AS esis
 	   UNION ALL
-	   SELECT wCompNo, wPlayType, wChipCode, wCurrCode, wRollTypeCode, wType, wLineGrp, wEffectYearMth, wExpireYearMth,
+	   SELECT wCompNo, wCurrCode, wRollTypeCode, wType, wLineGrp, wEffectYearMth, wExpireYearMth,
 		wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
 		wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02 
-	   FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
+	   FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 	)
 	INSERT INTO #sDefCommRate
 	SELECT wCompNo,
-		wPlayType ,
-		wChipCode ,
+		--wPlayType ,
+		--wChipCode ,
 		wCurrCode ,
 		wRollTypeCode,
 		(wCompCommRate + wCommRate01 + wCommRate02 + wCommRate03 + wCommRate04 + wCommRate05 + wCommRate06 + wCommRate07 + wCommRate08 + wCommRate09 + wCommRate10 + wIntroCommRate01 + wIntroCommRate02) AS wDefCommRate,
@@ -670,14 +672,14 @@ BEGIN
 		((SELECT Count(*) FROM dbo.fnGetManilaLocationGrp() fgmlg WHERE fgmlg.wLocationGrp = @pLocationGrp ) = 0
 		
 		OR 
-		(ISNULL(rc.wChipCode,'') = ISNULL(dc.wChipCode,'') AND ISNULL(rc.wCurr,'') = ISNULL(dc.wCurr,'') And ISNULL(rc.wPlayType,'') = ISNULL(dc.wPlayType,''))
+		(ISNULL(rc.wCurr,'') = ISNULL(dc.wCurr,''))
 		)
 
 	-- Default Commission base on Company
 	INSERT INTO #sDefCommRate_Comp
 	        ( wCompNo ,
-	          wPlayType ,
-	          wChipCode ,
+	          --wPlayType ,
+	          --wChipCode ,
 	          wCurr ,
 	          wCommRateC ,
 	          wCommRateS ,
@@ -691,8 +693,8 @@ BEGIN
 	          wDrinkRateMI
 	        )
 	SELECT wCompNo,
-		wPlayType,
-		wChipCode,
+		--wPlayType,
+		--wChipCode,
 		wCurr,
 		max(isnull([C], 0)) AS wCommRateC,
 		max(isnull([S], 0)) AS wCommRateS,
@@ -706,8 +708,8 @@ BEGIN
 		max(isnull([MI_D], 0)) AS wDrinkRateMI
 	FROM (
 		SELECT wCompNo,
-			wPlayType,
-			wChipCode,
+			--wPlayType,
+			--wChipCode,
 			wCurr,
 			wRollTypeCode,
 			(wRollTypeCode + '_D') AS wRollTypeCode_D,
@@ -717,20 +719,20 @@ BEGIN
 		) AS p
 	pivot(max(wCommRate) FOR wRollTypeCode IN ([C], [S], [I], [CI], [MI])) AS s1
 	pivot(max(wDrinkRate) FOR wRollTypeCode_D IN ([C_D], [S_D], [I_D], [CI_D], [MI_D])) AS s2
-	GROUP BY wCompNo,wPlayType,wChipCode,wCurr
+	GROUP BY wCompNo,wCurr
 
 	-----------------------------------------------------------------------------------
 	-- Agent Commission Rate List
 	;WITH cteAllSettleItemSet AS (
-	   SELECT wCompNo, wPlayType, wChipCode, wCurrCode, wRollTypeCode, wType, wLineGrp, wEffectYearMth, wExpireYearMth, wAgentCodeIn, wStatus,
+	   SELECT wCompNo, wCurrCode, wRollTypeCode, wType, wLineGrp, wEffectYearMth, wExpireYearMth, wAgentCodeIn, wStatus,
 		wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
 		wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02
-	   FROM dbo.eSettleItemSet AS esis
+	   FROM dbo.eSettleItemSetV2 AS esis
 	   UNION ALL
-	   SELECT wCompNo, wPlayType, wChipCode, wCurrCode, wRollTypeCode, wType, wLineGrp, wEffectYearMth, wExpireYearMth, wAgentCodeIn, wStatus,
+	   SELECT wCompNo, wCurrCode, wRollTypeCode, wType, wLineGrp, wEffectYearMth, wExpireYearMth, wAgentCodeIn, wStatus,
 		wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02,
 		wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02 
-	   FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
+	   FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 	)
 	INSERT INTO #sAgentCommRate
 	SELECT r.wCompNo,
@@ -763,7 +765,7 @@ BEGIN
 			((SELECT Count(*) FROM dbo.fnGetManilaLocationGrp() fgmlg WHERE fgmlg.wLocationGrp = @pLocationGrp ) = 0
 		
 			OR 
-				(ISNULL(r.wChipCode,'') = ISNULL(s.wChipCode,'') AND ISNULL(r.wCurr,'') = ISNULL(s.wCurrCode,'') And ISNULL(r.wPlayType,'') = ISNULL(s.wPlayType,''))
+				(ISNULL(r.wCurr,'') = ISNULL(s.wCurrCode,''))
 			)
 			AND s.wStatus = 'C'
 
@@ -1346,7 +1348,7 @@ BEGIN
 			((SELECT Count(*) FROM dbo.fnGetManilaLocationGrp() fgmlg WHERE fgmlg.wLocationGrp = @pLocationGrp ) = 0
 		
 				OR 
-			(ISNULL(ac.wChipCode,'') = ISNULL(dc.wChipCode,'') AND ISNULL(ac.wCurr,'') = ISNULL(dc.wCurr,'') And ISNULL(ac.wPlayType,'') = ISNULL(dc.wPlayType,''))
+			(ISNULL(ac.wCurr,'') = ISNULL(dc.wCurr,''))
 			)
 	LEFT JOIN mCompany c
 		ON c.wCompNo = ac.wCompNo
@@ -1358,7 +1360,7 @@ BEGIN
 			((SELECT Count(*) FROM dbo.fnGetManilaLocationGrp() fgmlg WHERE fgmlg.wLocationGrp = @pLocationGrp ) = 0
 		
 				OR 
-			(ISNULL(ac.wChipCode,'') = ISNULL(cr.wChipCode,'') AND ISNULL(ac.wCurr,'') = ISNULL(cr.wCurr,'') And ISNULL(ac.wPlayType,'') = ISNULL(cr.wPlayType,''))
+			(ISNULL(ac.wCurr,'') = ISNULL(cr.wCurr,''))
 			)
 	WHERE (
 			@pRateCheckList != ''
@@ -1431,7 +1433,7 @@ BEGIN
 				((SELECT Count(*) FROM dbo.fnGetManilaLocationGrp() fgmlg WHERE fgmlg.wLocationGrp = @pLocationGrp ) = 0
 		
 				OR 
-				(ISNULL(r.wChipCode,'') = ISNULL(d.wChipCode,'') AND ISNULL(r.wCurr,'') = ISNULL(d.wCurrCode,'') And ISNULL(r.wPlayType,'') = ISNULL(d.wPlayType,''))
+				(ISNULL(r.wCurr,'') = ISNULL(d.wCurrCode,''))
 				)
 			WHERE d.wYearMth = @pYearMth
 				AND d.wTranType = 'D'
@@ -1744,7 +1746,7 @@ BEGIN
 			((SELECT Count(*) FROM dbo.fnGetManilaLocationGrp() fgmlg WHERE fgmlg.wLocationGrp = @pLocationGrp ) = 0
 		
 				OR 
-			(ISNULL(r.wChipCode,'') = ISNULL(s.wChipCode,'') AND ISNULL(r.wCurr,'') = ISNULL(s.wCurr,'') And ISNULL(r.wPlayType,'') = ISNULL(s.wPlayType,''))
+			(ISNULL(r.wCurr,'') = ISNULL(s.wCurr,''))
 			)
 		),
 	TmpMthEndDefCommTotal

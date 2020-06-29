@@ -15,6 +15,7 @@ CREATE PROCEDURE [spa].[SetBPlaySettle_Checking]
 		** 可用坡幣玩, 客收用人民幣結算, 食貨公司用港幣結算
 		---------------------------------------------------------
 		2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
+		2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 
 		Declare @sRtnCode int, @sErrMessage nvarchar(2000)
 		--exec spa.SetBPlaySettle 10, 'BTA00088', null, 'Y', 'N', 'Y', 0, @sRtnCode output , @sErrMessage output	-- Is Delete
@@ -180,14 +181,15 @@ BEGIN
 		wCompNo INT,
 		wCageCodeIn VARCHAR(14),
 		wRollTypeCode VARCHAR(10),
-		wPlayType VARCHAR(5),
-		wChipCode VARCHAR(10),
+		--wPlayType VARCHAR(5),
+		--wChipCode VARCHAR(10),
 		wCurrCode VARCHAR(3),
 		wAgentCodeIn VARCHAR(14),
 		wLvlAgentCodeIn VARCHAR(14),
 		wCommRate NUMERIC(18, 6),
 		wDrinkRate NUMERIC(18, 6),
-		wIsRewards VARCHAR(1)
+		wIsRewards VARCHAR(1),
+		wIsDefault VARCHAR(1)
 	); -- 禮遇金, Alfred 20180718
 
 	CREATE TABLE #tmpCommRate (
@@ -437,6 +439,8 @@ BEGIN
 				BEGIN			
 					SELECT @sSettlePeriod = wYear + wMonth FROM dbo.mSettlePeriod msp WHERE @sSettleDate BETWEEN msp.wStartDate AND msp.wEndDate AND msp.wCompNo = @sSettleCompNo AND msp.wCageCodeIn = @sSettleCageCodeIn
 				
+					/*--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field 
+					  --發現#tmpCommRate和#tmpCommRateReal 已經沒用了，暫時comment
 					INSERT INTO #tmpCommRate
 					EXEC spq.GetCommRate @sSettleCompNo, @sSettlePeriod, @sAgentCodeIn, @sAgentCodeIn, '', 'Y';
 
@@ -454,14 +458,14 @@ BEGIN
 						ON tcr.wRollTypeCode = rtc.wRollTypeCode
 						WHERE (tcr.wCurrCode = @sCurrCode OR tcr.wCurrCode = '')
 						AND tcr.wCompNo = @sSettleCompNo		
-						AND tcr.wPlayType = @sPlayType			
-						AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')
+						--AND tcr.wPlayType = @sPlayType			
+						--AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')
 						ORDER BY tcr.wCommRate + wDrinkRate
 					)
 
 					INSERT INTO #tmpCommRateReal
 					SELECT * FROM cteCommRate
-				
+					*/
 					/*
 					UPDATE bt SET bt.wCompCommRate = tcr.wCommRate * 100 + bt.wForeignCommRate
 					, bt.wCompDrinkRate = tcr.wDrinkRate * 100
@@ -596,9 +600,9 @@ BEGIN
 					   @pCageCodeIn = @sSettleCageCodeIn, -- varchar(14)
 					   @pYearMth = @sSettleYearMth, -- varchar(6)
 					   @pRollTypeCode = @sRollTypeCode, -- varchar(10)
-					   @pChipCode = @sChipCode_A, -- varchar(10)
+					   --@pChipCode = @sChipCode_A, -- varchar(10)
 					   @pCurrCode = @sCurrCode, -- varchar(3)
-					   @pPlayType = @sPlayType, -- varchar(10)
+					   --@pPlayType = @sPlayType, -- varchar(10)
 					   @pGetCompDefault = 'Y' -- varchar(1)
 
 					UPDATE @sSubComm SET wCommRate = wCommRate * 100, wDrinkRate = wDrinkRate * 100
@@ -614,7 +618,7 @@ BEGIN
 					INSERT INTO #tmpCommRateReWards
 					EXEC spq.GetCommRate_BPlay @sSettleCompNo, @sSettleCageCodeIn, @sSettlePeriod, @sAgentCodeIn, @sAgentCodeIn, '', 'Y', 'Y';
 
-					DELETE FROM #tmpCommRateReWards WHERE wIsRewards != 'Y' OR wCurrCode != @sCurrCode OR wCurrCode != @sCurrCode OR wRollTypeCode != @sRollTypeCode OR wChipCode != @sChipCode_A;
+					DELETE FROM #tmpCommRateReWards WHERE wIsRewards != 'Y' OR wCurrCode != @sCurrCode OR wRollTypeCode != @sRollTypeCode;
 
 					UPDATE #tmpCommRateReWards SET wCommrate = wCommRate * 100, wDrinkRate = wDrinkRate * 100;
 				END;

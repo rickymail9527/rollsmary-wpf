@@ -8,6 +8,8 @@ CREATE PROCEDURE [spq].[GetSettleItemSetSummary_ByAgentCodeIn]
 		版面:	月結佣金設定查詢
 		Remark:賬房需要回答客人之佣金問題，為讓賬房可以查詢各戶口月結佣金，現要求增加[月結佣金設定查詢]
 		EXEC  [spq].[GetSettleItemSetSummary_ByAgentCodeIn] '1000048723','201611'
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	@pAgentCodeIn		NVARCHAR(20) ,
 	@pYearMth			VARCHAR(6),
@@ -25,7 +27,7 @@ BEGIN
 				@sDateTime VARCHAR(20),
 				@sUseArchSettleItemSet VARCHAR(1);
 
-		SET @sTable = 'eSettleItemSet';
+		SET @sTable = 'eSettleItemSetV2';
 		SET @sDateTime = CONCAT(@pYearMth, '01');
 		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
 		                            @pDateTime = @sDateTime, -- varchar(20)
@@ -38,8 +40,8 @@ BEGIN
 		wSortSeq	INT,
 		wCompCName	NVARCHAR(30),
 		wCurrCode 	VARCHAR(3),
-		wChipCode VARCHAR(10),
-		wPlayType VARCHAR(10),
+		--wChipCode VARCHAR(10),
+		--wPlayType VARCHAR(10),
 		wC_wCommRate 	NUMERIC(18,4) DEFAULT 0,	--現金佣金
 		wC_wDrinkRate	NUMERIC(18,4) DEFAULT 0,	--現金(消費)
 
@@ -64,8 +66,8 @@ BEGIN
 		wYearMth 	VARCHAR(6),
 		wCompNo     INT,
 		wCurrCode 	VARCHAR(3),
-		wChipCode VARCHAR(10),
-		wPlayType VARCHAR(10),
+		--wChipCode VARCHAR(10),
+		--wPlayType VARCHAR(10),
 		wRollTypeCode VARCHAR(5),
 		wCommRate 	NUMERIC(18,4),	--佣金
 		wDrinkRate	NUMERIC(18,4)  --消費
@@ -81,7 +83,7 @@ BEGIN
 	   wCommRate07,wCommRate08,wCommRate09,wCommRate10,wStatus,
 	   wDrinkRate01,wDrinkRate02,wDrinkRate03,wDrinkRate04,wDrinkRate05,
 	   wDrinkRate06,wDrinkRate07,wDrinkRate08,wDrinkRate09,wDrinkRate10,
-	   wChipCode, wPlayType, wAgentCodeIn, wLineGrp FROM dbo.eSettleItemSet AS esis
+	   wAgentCodeIn, wLineGrp FROM dbo.eSettleItemSetV2 AS esis
 	   UNION ALL
 	   SELECT wEffectYearMth, wExpireYearMth, wCompNo, wCurrCode, wRollTypeCode, 
 	   wAgentCodeIn01,wAgentCodeIn02,wAgentCodeIn03,wAgentCodeIn04,wAgentCodeIn05,
@@ -90,9 +92,9 @@ BEGIN
 	   wCommRate07,wCommRate08,wCommRate09,wCommRate10,wStatus,
 	   wDrinkRate01,wDrinkRate02,wDrinkRate03,wDrinkRate04,wDrinkRate05,
 	   wDrinkRate06,wDrinkRate07,wDrinkRate08,wDrinkRate09,wDrinkRate10,
-	   wChipCode, wPlayType, wAgentCodeIn, wLineGrp FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
+	   wAgentCodeIn, wLineGrp FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 	)
-	INSERT INTO  #sSettleItemSetList(wYearMth, wCompNo, wCurrCode, wRollTypeCode, wCommRate, wDrinkRate,wChipCode, wPlayType)
+	INSERT INTO  #sSettleItemSetList(wYearMth, wCompNo, wCurrCode, wRollTypeCode, wCommRate, wDrinkRate)
 		SELECT  wYearMth = CASE WHEN ISNULL(wEffectYearMth,'') = '' THEN ISNULL(wExpireYearMth,'') ELSE  wEffectYearMth END , 
 			s.wCompNo,
 			s.wCurrCode ,
@@ -118,9 +120,9 @@ BEGIN
 					WHEN s.wAgentCodeIn = s.wAgentCodeIn08 THEN ISNULL(wDrinkRate08,0)
 					WHEN s.wAgentCodeIn = s.wAgentCodeIn09 THEN ISNULL(wDrinkRate09,0)
 					WHEN s.wAgentCodeIn = s.wAgentCodeIn10 THEN ISNULL(wDrinkRate10,0) 
-					ELSE 0 END) AS wDrinkRate,
-			ISNULL(wChipCode,'') AS wChipCode,
-			ISNULL(wPlayType,'') AS wPlayType
+					ELSE 0 END) AS wDrinkRate
+			--ISNULL(wChipCode,'') AS wChipCode,
+			--ISNULL(wPlayType,'') AS wPlayType
 		FROM cteAllSettleItemSet as s	
 		INNER JOIN dbo.mCompany AS c ON s.wCompNo = c.wCompNo	
 		WHERE wAgentCodeIn = @pAgentCodeIn  
@@ -132,12 +134,12 @@ BEGIN
 	--select *  from #sSettleItemSetList;
 
 	;WITH  rResult AS(
-		SELECT MAX(s.wYearMth) as wYearMth,s.wCurrCode,s.wCompNo, s.wChipCode, s.wPlayType  FROM #sSettleItemSetList AS s
-				GROUP BY s.wCurrCode,s.wCompNo, s.wChipCode, s.wPlayType
+		SELECT MAX(s.wYearMth) as wYearMth,s.wCurrCode,s.wCompNo  FROM #sSettleItemSetList AS s
+				GROUP BY s.wCurrCode,s.wCompNo
 	)
 
-	INSERT INTO #sResultList(wYearMth, wCurrCode, wCompNo,wSortSeq, wCompCName, wChipCode, wPlayType)
-	SELECT r.wYearMth, r.wCurrCode, r.wCompNo,wSortSeq,c.wCName  , r.wChipCode, r.wPlayType
+	INSERT INTO #sResultList(wYearMth, wCurrCode, wCompNo,wSortSeq, wCompCName)
+	SELECT r.wYearMth, r.wCurrCode, r.wCompNo,wSortSeq,c.wCName
 		FROM rResult AS r INNER JOIN
 		 dbo.mCompany AS c ON r.wCompNo = c.wCompNo	
 
@@ -146,34 +148,34 @@ BEGIN
 	UPDATE   r
 		SET r.wC_wCommRate =s.wCommRate, r.wC_wDrinkRate = s.wDrinkRate
 		FROM #sResultList AS r
-		INNER JOIN #sSettleItemSetList AS s ON r.wCurrCode = s.wCurrCode AND r.wCompNo = s.wCompNo and r.wChipCode = s.wChipCode and r.wPlayType = s.wPlayType
+		INNER JOIN #sSettleItemSetList AS s ON r.wCurrCode = s.wCurrCode AND r.wCompNo = s.wCompNo --and r.wChipCode = s.wChipCode and r.wPlayType = s.wPlayType
 		WHERE s.wRollTypeCode = 'C';
 
 	UPDATE   r
 		SET r.wS_wCommRate = s.wCommRate, r.wS_wDrinkRate = s.wDrinkRate
 		FROM #sResultList AS r
-		INNER JOIN #sSettleItemSetList AS s ON r.wCurrCode = s.wCurrCode AND r.wCompNo = s.wCompNo and r.wChipCode = s.wChipCode and r.wPlayType = s.wPlayType
+		INNER JOIN #sSettleItemSetList AS s ON r.wCurrCode = s.wCurrCode AND r.wCompNo = s.wCompNo --and r.wChipCode = s.wChipCode and r.wPlayType = s.wPlayType
 		WHERE s.wRollTypeCode = 'S';
 
 	UPDATE   r
 		SET r.wI_wCommRate = s.wCommRate, r.wI_wDrinkRate = s.wDrinkRate
 		FROM #sResultList AS r
-		INNER JOIN #sSettleItemSetList AS s ON r.wCurrCode = s.wCurrCode AND r.wCompNo = s.wCompNo and r.wChipCode = s.wChipCode and r.wPlayType = s.wPlayType
+		INNER JOIN #sSettleItemSetList AS s ON r.wCurrCode = s.wCurrCode AND r.wCompNo = s.wCompNo --and r.wChipCode = s.wChipCode and r.wPlayType = s.wPlayType
 		WHERE s.wRollTypeCode = 'I';
 
 	UPDATE   r
 		SET r.wCI_wCommRate = s.wCommRate, r.wCI_wDrinkRate = s.wDrinkRate
 		FROM #sResultList AS r
-		INNER JOIN #sSettleItemSetList AS s ON r.wCurrCode = s.wCurrCode AND r.wCompNo = s.wCompNo and r.wChipCode = s.wChipCode and r.wPlayType = s.wPlayType
+		INNER JOIN #sSettleItemSetList AS s ON r.wCurrCode = s.wCurrCode AND r.wCompNo = s.wCompNo --and r.wChipCode = s.wChipCode and r.wPlayType = s.wPlayType
 		WHERE s.wRollTypeCode = 'CI';
 
 	UPDATE   r
 		SET r.wMI_wCommRate = s.wCommRate, r.wMI_wDrinkRate = s.wDrinkRate
 		FROM #sResultList AS r
-		INNER JOIN #sSettleItemSetList AS s ON r.wCurrCode = s.wCurrCode AND r.wCompNo = s.wCompNo and r.wChipCode = s.wChipCode and r.wPlayType = s.wPlayType
+		INNER JOIN #sSettleItemSetList AS s ON r.wCurrCode = s.wCurrCode AND r.wCompNo = s.wCompNo --and r.wChipCode = s.wChipCode and r.wPlayType = s.wPlayType
 		WHERE s.wRollTypeCode = 'MI';
 
-	SELECT wYearMth, wCompNo, wCompCName, wCurrCode, wChipCode, wPlayType, wC_wCommRate, wC_wDrinkRate, wS_wCommRate, wS_wDrinkRate, wI_wCommRate, wI_wDrinkRate, wCI_wCommRate, wCI_wDrinkRate ,wMI_wCommRate, wMI_wDrinkRate FROM #sResultList
+	SELECT wYearMth, wCompNo, wCompCName, wCurrCode, wC_wCommRate, wC_wDrinkRate, wS_wCommRate, wS_wDrinkRate, wI_wCommRate, wI_wDrinkRate, wCI_wCommRate, wCI_wDrinkRate ,wMI_wCommRate, wMI_wDrinkRate FROM #sResultList
 	  order by wSortSeq;
 
 	IF OBJECT_ID('tempdb..#sResultList') IS NOT NULL

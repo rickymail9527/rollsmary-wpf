@@ -10,6 +10,8 @@ CREATE PROCEDURE [spq].[GetCRMCommission]
 		exec spqGetCRMCommission '1000029859','201301'
 		exec spqGetCRMCommission '1000041553','201406'
 		;
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	@pAgentCodeIn AS VARCHAR(14),
 	@pYearMth AS VARCHAR(6)
@@ -21,7 +23,7 @@ BEGIN
 	SET NOCOUNT ON;
 	--佣金比例
 	WITH cteAllSettleItemSet AS (
-		 SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wPlayType, wChipCode, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
+		 SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
 				wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, 
 				wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 				wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, wCompCommRate, 
@@ -32,9 +34,9 @@ BEGIN
 				wDrinkRate08, wDrinkRate09, wDrinkRate10, 
 				wIntroDrinkRate01, wIntroDrinkRate02,
 				wLineGrp, wStatus, wEffectYearMth, wExpireYearMth, wCageCodeIn
-		 FROM dbo.eSettleItemSet AS esis
+		 FROM dbo.eSettleItemSetV2 AS esis
 		 UNION ALL
-		 SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wPlayType, wChipCode, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
+		 SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
 				wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, 
 				wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 				wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, wCompCommRate, 
@@ -45,7 +47,7 @@ BEGIN
 				wDrinkRate08, wDrinkRate09, wDrinkRate10, 
 				wIntroDrinkRate01, wIntroDrinkRate02,
 				wLineGrp, wStatus, wEffectYearMth, wExpireYearMth, wCageCodeIn
-		 FROM arch.vwSettleItemSet AS vsis
+		 FROM arch.vwSettleItemSetV2 AS vsis
 	)
 	SELECT 		
 		sis.wCompNo,

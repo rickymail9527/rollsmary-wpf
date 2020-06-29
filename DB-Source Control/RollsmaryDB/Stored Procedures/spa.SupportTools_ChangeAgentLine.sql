@@ -8,6 +8,7 @@ CREATE PROCEDURE [spa].[SupportTools_ChangeAgentLine]
 	/* 
 		版面: Agent轉線Util (Detail)
 		2020-03-05 Fix 保存有重複AGENT問題
+		2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 
 		---- change 051組 1699 's upper from 051組 77 to 005組 95
 		exec util.spzChangeAgentLine '051組 1699', '', '005組 95', '201309', 'Y', 'Y', 'N', 'Y', 0, ''
@@ -682,7 +683,7 @@ print @sAgentCode_DisplayFormat
 		Declare @sSetRID bigint, @sEffectYearMth varchar(6), @sNewSetRID bigint		--
 		DECLARE set_cursor CURSOR FOR
 			WITH cteAllSettleItemSet AS (
-				SELECT RowID, wEffectYearMth, wAgentCodeIn, wExpireYearMth, wCompNo FROM dbo.eSettleItemSet AS esis
+				SELECT RowID, wEffectYearMth, wAgentCodeIn, wExpireYearMth, wCompNo FROM dbo.eSettleItemSetV2 AS esis
 				--UNION ALL
 				--SELECT RowID, wEffectYearMth, wAgentCodeIn, wExpireYearMth, wCompNo FROM arch.vwSettleItemSet AS vsis
 			)
@@ -704,12 +705,12 @@ print @sAgentCode_DisplayFormat
 				ELSE
 				BEGIN
 					-- Set Previous Setting to Expire
-					Update dbo.eSettleItemSet Set wExpireYearMth = @sPrvYearMth Where RowID = @sSetRID;
+					Update dbo.eSettleItemSetV2 Set wExpireYearMth = @sPrvYearMth Where RowID = @sSetRID;
 					-- Create New For New Period Setting
 					--EXEC dbo.spaGetRowID '10', 'eSettleItemSet', 0, @rtn = @sNewSetRID output;
-					EXEC spa.GetRowID '10', 'eSettleItemSet', @sNewSetRID output;
-					Insert into dbo.eSettleItemSet
-						(RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wCurrCode,wFxRate,wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+					EXEC spa.GetRowID '10', 'eSettleItemSetV2', @sNewSetRID output;
+					Insert into dbo.eSettleItemSetV2
+						(RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wCurrCode,wFxRate, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
 						 wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,  
 						 wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, 
 						 wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,    
@@ -717,8 +718,8 @@ print @sAgentCode_DisplayFormat
 						 wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10,   
 						 wIntroDrinkRate01, wIntroDrinkRate02, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, 
 						 wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04,
-						 wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10, wPlayType, wCageCodeIn, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01)
-					Select @sNewSetRID, @sNewSetRID, s.wCompNo, ISNULL(msp.wPeriodCodeIn, (CAST(s.wCompNo as varchar(2))+'_'+@pEffYearMth+'_00')), s.wCurrCode,s.wFxRate, s.wChipCode, s.wSettleType, s.wType, s.wAgentCodeIn, s.wCompCodeIn, 
+						 wAgentLevel05, wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10, wCageCodeIn, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01)
+					Select @sNewSetRID, @sNewSetRID, s.wCompNo, ISNULL(msp.wPeriodCodeIn, (CAST(s.wCompNo as varchar(2))+'_'+@pEffYearMth+'_00')), s.wCurrCode,s.wFxRate, s.wSettleType, s.wType, s.wAgentCodeIn, s.wCompCodeIn, 
 						s.wAgentCodeIn01, s.wAgentCodeIn02, s.wAgentCodeIn03, s.wAgentCodeIn04, s.wAgentCodeIn05, s.wAgentCodeIn06, s.wAgentCodeIn07, s.wAgentCodeIn08, s.wAgentCodeIn09, s.wAgentCodeIn10, 
 						'' as wIntroducerCodeIn01, '' as wIntroducerCodeIn02, s.wRollTypeCode, 
 						-- CommRate, DrinkRate -----------------------
@@ -729,9 +730,9 @@ print @sAgentCode_DisplayFormat
 						-----------------------------------
 						'O', @sSysUserCodeIn, @sCurDateTime, s.wDrinkToCashRate, s.wDrinkPeriod, s.wDrinkStatus, s.wUpdBy_Drink, s.wUpdDt_Drink, 
 						@pEffYearMth, '', s.wDrinkToCashRate_Share, s.wLineGrp, 
-						@sAgentLevel01, @sAgentLevel02, @sAgentLevel03, @sAgentLevel04, @sAgentLevel05, @sAgentLevel06, @sAgentLevel07, @sAgentLevel08, @sAgentLevel09, @sAgentLevel10, s.wPlayType, s.wCageCodeIn,
+						@sAgentLevel01, @sAgentLevel02, @sAgentLevel03, @sAgentLevel04, @sAgentLevel05, @sAgentLevel06, @sAgentLevel07, @sAgentLevel08, @sAgentLevel09, @sAgentLevel10, s.wCageCodeIn,
 						'' AS  wRewardsCodeIn01,0 AS wRewardsCommRate01,0 AS wRewardsDrinkRate01
-						From dbo.eSettleItemSet s
+						From dbo.eSettleItemSetV2 s
 						LEFT JOIN dbo.mSettlePeriod msp
 							ON msp.wCompNo = s.wCompNo
 							AND msp.wCageCodeIn = s.wCageCodeIn
@@ -745,7 +746,7 @@ print @sAgentCode_DisplayFormat
 			-- Apply New Setting to New Period Record
 			IF (@pPreview = 'N')
 			BEGIN
-				Update dbo.eSettleItemSet Set 
+				Update dbo.eSettleItemSetV2 Set 
 						wAgentCodeIn01=@sAgentCodeIn01, wAgentCodeIn02=@sAgentCodeIn02,
 						wAgentCodeIn03=@sAgentCodeIn03, wAgentCodeIn04=@sAgentCodeIn04,
 						wAgentCodeIn05=@sAgentCodeIn05, wAgentCodeIn06=@sAgentCodeIn06,

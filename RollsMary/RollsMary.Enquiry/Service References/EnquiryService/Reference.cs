@@ -4939,9 +4939,6 @@ namespace RollsMary.Enquiry.EnquiryService {
         private System.Nullable<decimal> wC_wDrinkRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wChipCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4963,16 +4960,10 @@ namespace RollsMary.Enquiry.EnquiryService {
         private System.Nullable<decimal> wMI_wDrinkRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wPlayTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wS_wCommRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wS_wDrinkRateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wSortSeqField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wYearMthField;
@@ -5035,19 +5026,6 @@ namespace RollsMary.Enquiry.EnquiryService {
                 if ((this.wC_wDrinkRateField.Equals(value) != true)) {
                     this.wC_wDrinkRateField = value;
                     this.RaisePropertyChanged("wC_wDrinkRate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wChipCode {
-            get {
-                return this.wChipCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wChipCodeField, value) != true)) {
-                    this.wChipCodeField = value;
-                    this.RaisePropertyChanged("wChipCode");
                 }
             }
         }
@@ -5144,19 +5122,6 @@ namespace RollsMary.Enquiry.EnquiryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wPlayType {
-            get {
-                return this.wPlayTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wPlayTypeField, value) != true)) {
-                    this.wPlayTypeField = value;
-                    this.RaisePropertyChanged("wPlayType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wS_wCommRate {
             get {
                 return this.wS_wCommRateField;
@@ -5178,19 +5143,6 @@ namespace RollsMary.Enquiry.EnquiryService {
                 if ((this.wS_wDrinkRateField.Equals(value) != true)) {
                     this.wS_wDrinkRateField = value;
                     this.RaisePropertyChanged("wS_wDrinkRate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wSortSeq {
-            get {
-                return this.wSortSeqField;
-            }
-            set {
-                if ((this.wSortSeqField.Equals(value) != true)) {
-                    this.wSortSeqField = value;
-                    this.RaisePropertyChanged("wSortSeq");
                 }
             }
         }

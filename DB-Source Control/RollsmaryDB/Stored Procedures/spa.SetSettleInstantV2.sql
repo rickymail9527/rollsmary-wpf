@@ -42,6 +42,8 @@ CREATE PROCEDURE [spa].[SetSettleInstantV2]
 
 		#1 分cage handle, 1st step, data分cage, call Transfer Centre update
 		#2 spa.eRollTranRecordInsertXML Change to spa.SetRolling 
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	@pCompNo int,							-- 唔會有 zero
  	@pDate datetime,
@@ -4932,7 +4934,7 @@ VoidErrorHandle:
 			Select c.wAgentCodeIn, v.wSettleCurrCode
 				From (Select distinct wAgentCodeIn From cteAgentList) c
 				inner join
-					(Select v.wAgentCodeIn, v.wSettleCurrCode from dbo.eSettleItemSet v
+					(Select v.wAgentCodeIn, v.wSettleCurrCode from dbo.eSettleItemSetV2 v
 						Where v.wEffectYearMth <= @pYearMth And (v.wExpireYearMth='' or v.wExpireYearMth>= @pYearMth)
 							  And v.wType = 'I' And v.wCompNo = @sDefaultMainCompNo AND v.wCageCodeIn = @sCageCodeInMain And v.wRollTypeCode = 'C'
 							  And isnull(wSettleCurrCode,'')= 'HKD') v on v.wAgentCodeIn = c.wAgentCodeIn
@@ -4944,7 +4946,7 @@ VoidErrorHandle:
 					 wExpNonShare = e.wExpNonShare
 			From #sExpList e
 				inner join
-					(Select v.wAgentCodeIn, v.wSettleCurrCode from dbo.eSettleItemSet v
+					(Select v.wAgentCodeIn, v.wSettleCurrCode from dbo.eSettleItemSetV2 v
 						Where v.wEffectYearMth <= @pYearMth And (v.wExpireYearMth='' or v.wExpireYearMth>= @pYearMth)
 							  And v.wType = 'I' And v.wCompNo = @sDefaultMainCompNo AND v.wCageCodeIn = @sCageCodeInMain And v.wRollTypeCode = 'C'
 							  And wSettleCurrCode is not null) v
@@ -6374,7 +6376,7 @@ VoidErrorHandle:
 	Insert into #sSettleSet
 		Select wCompNo, s.wCageCodeIn, '',
 			(case when isnull(@sEliteMember,'')='' then 0 else @sEliteDrinkPeriod end) as wDrinkPeriod,
-			'O' from dbo.eSettleItemSet s
+			'O' from dbo.eSettleItemSetV2 s
 			Where s.wRollTypeCode ='C' And s.wType='D'
 			And (wEffectYearMth <= @sYearMth And (wExpireYearMth = '' Or wExpireYearMth >= @sYearMth))
 			And wLineGrp=@pLineGrp

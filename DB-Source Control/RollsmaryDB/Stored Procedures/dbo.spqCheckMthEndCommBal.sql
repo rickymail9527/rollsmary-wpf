@@ -14,6 +14,8 @@ CREATE PROCEDURE [dbo].[spqCheckMthEndCommBal] (
 		exec dbo.spqCheckMthEndCommBal 0, '201404', 'Y', 'Y', 
 			'星|110;葡|115;威|110;濠|110;濠30|110;M|110;M33|110;銀|110;蘭|115;季|110;凱2|120;凱1|120;金|110;鉅|100;永1|100;永2|100;永3|100'
 			,'Q', 'mac01','Y','N'
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	@pCompNo INT,
 	@pYearMth varchar(6),
@@ -301,8 +303,8 @@ BEGIN
 		wItem NVARCHAR(50),
 		wCompNo INT,
 		wCageCodeIn VARCHAR(14),
-		wPlayType varchar(10),
-		wChipCode varchar(10),
+		--wPlayType varchar(10),
+		--wChipCode varchar(10),
 		wCurr varchar(3),
 		wCheckCommRate NUMERIC(18, 4) DEFAULT 0,
 		wCheckDrinkRate NUMERIC(18, 4) DEFAULT 0,
@@ -346,8 +348,8 @@ BEGIN
 	CREATE TABLE #sDefCommRate (
 		wCompNo INT,
 		wCageCodeIn VARCHAR(14),
-		wPlayType varchar(10),
-		wChipCode varchar(10),
+		--wPlayType varchar(10),
+		--wChipCode varchar(10),
 		wCurr varchar(3),
 		wRollTypeCode VARCHAR(10),
 		wDefCommRate NUMERIC(18, 4) DEFAULT 0,
@@ -358,8 +360,8 @@ BEGIN
 	CREATE TABLE #sDefCommRate_Comp (
 		wCompNo INT,
 		wCageCodeIn VARCHAR(14),
-		wPlayType varchar(10),
-		wChipCode varchar(10),
+		--wPlayType varchar(10),
+		--wChipCode varchar(10),
 		wCurr varchar(3),
 		wCommRateC NUMERIC(18, 4) DEFAULT 0,
 		wCommRateS NUMERIC(18, 4) DEFAULT 0,
@@ -686,8 +688,8 @@ BEGIN
 		DECLARE @sCompNo INT
 		DECLARE @sCageCodeIn VARCHAR(14)
 		DECLARE @sItem NVARCHAR(MAX)
-		DECLARE @sPlayType varchar(10)
-		DECLARE @sChipCode VARCHAR(10)
+		--DECLARE @sPlayType varchar(10)
+		--DECLARE @sChipCode VARCHAR(10)
 		DECLARE @sCurr VARCHAR(3)
 		DECLARE @sCheckCommRate NUMERIC(18, 4)
 		DECLARE @sCheckDrinkRate NUMERIC(18, 4)
@@ -719,23 +721,23 @@ BEGIN
 				FROM dbo.fnSplit(@sItem, '|')
 				)
 			SELECT 
-				@sChipCode = [2],
-				@sCurr = [3],
-				@sPlayType = [4],
-				@sCheckCommRate = [5],
-				@sCheckDrinkRate = [6],
-				@sCheckRewardsRate = [7]
+				--@sChipCode = [2],
+				@sCurr = [2],
+				--@sPlayType = [4],
+				@sCheckCommRate = [3],
+				@sCheckDrinkRate = [4],
+				@sCheckRewardsRate = [5]
 			FROM (
 				SELECT item,
 					wRecNum
 				FROM cteItem ci
 				) AS SourceTable
-			PIVOT(MAX(item) FOR wRecNum IN ([1], [2], [3], [4], [5], [6], [7])) AS PivotTable
+			PIVOT(MAX(item) FOR wRecNum IN ([1], [2], [3], [4], [5])) AS PivotTable
 
 			UPDATE rcl
-			SET wChipCode = @sChipCode,
+			SET --wChipCode = @sChipCode,
 				wCurr = @sCurr,
-				wPlayType = @sPlayType,
+				--wPlayType = @sPlayType,
 				wCheckCommRate = @sCheckCommRate,
 				wCheckDrinkRate = @sCheckDrinkRate,
 				rcl.wCheckRewardsRate = @sCheckRewardsRate
@@ -756,8 +758,8 @@ BEGIN
 	END
 
 	UPDATE fn SET 
-	wPlayType = '',
-	wChipCode = '',
+	--wPlayType = '',
+	--wChipCode = '',
 	wCurr = CASE WHEN wLocationGrp = 'mac01' THEN fn.wCurr ELSE '' END
 	FROM #sRateCheckList fn INNER JOIN dbo.mCompany mc ON fn.wCompNo = mc.wCompNo
 	WHERE wLocationGrp NOT IN ('philip01','philip02','viet01','camb01')
@@ -942,8 +944,8 @@ BEGIN
 	(
 		wCompNo,
 		wCageCodeIn,
-		wPlayType,
-		wChipCode,
+		--wPlayType,
+		--wChipCode,
 		wCurr,
 		wRollTypeCode,
 		wDefCommRate,
@@ -953,14 +955,14 @@ BEGIN
 	SELECT 
 		wCompNo,
 		wCageCodeIn,
-		wPlayType ,
-		wChipCode ,
+		--wPlayType ,
+		--wChipCode ,
 		wCurrCode ,
 		wRollTypeCode,
 		(wCompCommRate + wCommRate01 + wCommRate02 + wCommRate03 + wCommRate04 + wCommRate05 + wCommRate06 + wCommRate07 + wCommRate08 + wCommRate09 + wCommRate10 + wIntroCommRate01 + wIntroCommRate02) AS wDefCommRate,
 		(wCompDrinkRate + wDrinkRate01 + wDrinkRate02 + wDrinkRate03 + wDrinkRate04 + wDrinkRate05 + wDrinkRate06 + wDrinkRate07 + wDrinkRate08 + wDrinkRate09 + wDrinkRate10 + wIntroDrinkRate01 + wIntroDrinkRate02) AS wDefDrinkRate,
 		wRewardsCommRate01 AS wDefRewardsRate
-	FROM eSettleItemSet s
+	FROM eSettleItemSetV2 s
 	WHERE s.wType = 'D'
 		AND s.wLineGrp = @pLineGrp
 		AND (
@@ -978,8 +980,8 @@ BEGIN
 	-- Replace default commission rate with CheckList
 
 	UPDATE fn SET 
-	wPlayType = '',
-	wChipCode = '',
+	--wPlayType = '',
+	--wChipCode = '',
 	wCurr = CASE WHEN wLocationGrp = 'mac01' THEN fn.wCurr ELSE '' END
 	FROM #sDefCommRate fn INNER JOIN dbo.mCompany mc ON fn.wCompNo = mc.wCompNo
 	WHERE wLocationGrp NOT IN ('philip01','philip02','viet01','camb01')
@@ -993,8 +995,8 @@ BEGIN
 	INNER JOIN #sRateCheckList rc
 		ON rc.wCompNo = dc.wCompNo
 		AND rc.wCageCodeIn = dc.wCageCodeIn		
-		AND ( dc.wPlayType = rc.wPlayType)
-		AND (dc.wChipCode = rc.wChipCode ) 
+		--AND ( dc.wPlayType = rc.wPlayType)
+		--AND (dc.wChipCode = rc.wChipCode ) 
 		AND ( dc.wCurr = rc.wCurr)
 
 	-- Default Commission base on Company
@@ -1002,8 +1004,8 @@ BEGIN
 	(
 		wCompNo,
 		wCageCodeIn,
-		wPlayType,
-		wChipCode, 
+		--wPlayType,
+		--wChipCode, 
 		wCurr, 
 		wCommRateC, 
 		wCommRateS, 
@@ -1024,8 +1026,8 @@ BEGIN
 	SELECT 
 		wCompNo,
 		wCageCodeIn,
-		wPlayType,
-		wChipCode,
+		--wPlayType,
+		--wChipCode,
 		wCurr,
 		max(isnull([C], 0)) AS wCommRateC,
 		max(isnull([S], 0)) AS wCommRateS,
@@ -1045,8 +1047,8 @@ BEGIN
 	FROM (
 		SELECT wCompNo,
 			wCageCodeIn,
-			wPlayType,
-			wChipCode,
+			--wPlayType,
+			--wChipCode,
 			wCurr,
 			wRollTypeCode,
 			(wRollTypeCode + '_D') AS wRollTypeCode_D,
@@ -1059,11 +1061,11 @@ BEGIN
 	pivot(max(wCommRate) FOR wRollTypeCode IN ([C], [S], [I], [CI], [MI])) AS s1
 	pivot(max(wDrinkRate) FOR wRollTypeCode_D IN ([C_D], [S_D], [I_D], [CI_D], [MI_D])) AS s2
 	pivot(max(wRewardsRate) FOR wRollTypeCode_R IN ([C_R], [S_R], [I_R], [CI_R], [MI_R])) AS s3
-	GROUP BY wCompNo,wCageCodeIn,wPlayType,wChipCode,wCurr
+	GROUP BY wCompNo,wCageCodeIn,wCurr
 
 	UPDATE fn SET 
-	wPlayType = '',
-	wChipCode = '',
+	--wPlayType = '',
+	--wChipCode = '',
 	wCurr = CASE WHEN wLocationGrp = 'mac01' THEN fn.wCurr ELSE '' END
 	FROM #sDefCommRate_Comp fn INNER JOIN dbo.mCompany mc ON fn.wCompNo = mc.wCompNo
 	WHERE wLocationGrp NOT IN ('philip01','philip02','viet01','camb01')
@@ -1107,7 +1109,7 @@ BEGIN
 		(CASE WHEN r.wShowType in ('', 'E') THEN r.wRolling * (isnull(wRewardsCommRate01, 0) / @sBase) ELSE 0 END) AS wDrink,
 		r.wCustType
 	FROM #sAgentRoll r
-	LEFT JOIN eSettleItemSet s
+	LEFT JOIN eSettleItemSetV2 s
 		ON r.wCompNo = s.wCompNo
 			AND r.wCageCodeIn = s.wCageCodeIn
 			AND r.wAgentCodeIn = s.wAgentCodeIn
@@ -1124,10 +1126,10 @@ BEGIN
 			((SELECT Count(*) FROM dbo.fnGetManilaLocationGrp() fgmlg WHERE fgmlg.wLocationGrp = @pLocationGrp ) = 0
 		
 			OR 
-				(ISNULL(r.wChipCode,'') = ISNULL(s.wChipCode,'') AND ISNULL(r.wCurr,'') = ISNULL(s.wCurrCode,'') And ISNULL(r.wPlayType,'') = ISNULL(s.wPlayType,''))
+				(ISNULL(r.wCurr,'') = ISNULL(s.wCurrCode,''))
 			)
 			AND (@pLocationGrp != 'mac01' OR ISNULL(r.wCurr,'') = ISNULL(s.wCurrCode,''))
-			AND (@pLocationGrp != 'viet01' OR ISNULL(r.wChipCode,'') = ISNULL(s.wChipCode,''))			
+			--AND (@pLocationGrp != 'viet01' OR ISNULL(r.wChipCode,'') = ISNULL(s.wChipCode,''))			
 			AND s.wStatus = 'C'
 
 	UPDATE fn SET 
@@ -1464,8 +1466,8 @@ BEGIN
 		ON dc.wCompNo = ac.wCompNo
 		AND dc.wCageCodeIn = ac.wCageCodeIn
 		AND dc.wRollTypeCode = ac.wRollTypeCode
-		AND ( dc.wPlayType = ac.wPlayType)
-		AND (dc.wChipCode = ac.wChipCode ) 
+		--AND ( dc.wPlayType = ac.wPlayType)
+		--AND (dc.wChipCode = ac.wChipCode ) 
 		AND ( dc.wCurr = ac.wCurr)
 	LEFT JOIN mCompany c
 		ON c.wCompNo = ac.wCompNo
@@ -1477,8 +1479,8 @@ BEGIN
 	LEFT JOIN #sRateCheckList cr
 		ON cr.wCompNo = ac.wCompNo
 		AND cr.wCageCodeIn = ac.wCageCodeIn
-		AND ( cr.wPlayType = ac.wPlayType)
-		AND (cr.wChipCode = ac.wChipCode ) 
+		--AND ( cr.wPlayType = ac.wPlayType)
+		--AND (cr.wChipCode = ac.wChipCode ) 
 		AND ( cr.wCurr = ac.wCurr)
 	WHERE (
 			@pRateCheckList != ''
@@ -1590,8 +1592,8 @@ BEGIN
 		LEFT JOIN #sDefCommRate_Comp r
 			ON r.wCompNo = d.wSettleCompNo
 			AND r.wCageCodeIn = d.wSettleCageCodeIn
-			AND (r.wPlayType = '' OR r.wPlayType = d.wPlayType)
-			AND (r.wChipCode = '' OR  r.wChipCode = d.wChipCode ) 
+			--AND (r.wPlayType = '' OR r.wPlayType = d.wPlayType)
+			--AND (r.wChipCode = '' OR  r.wChipCode = d.wChipCode ) 
 			AND (r.wCurr = '' OR r.wCurr = d.wCurrCode)		
 		WHERE 
 			d.wYearMth = @pYearMth
@@ -1661,8 +1663,8 @@ BEGIN
 		LEFT JOIN #sDefCommRate_Comp r
 			ON r.wCompNo = d.wSettleCompNo
 			AND r.wCageCodeIn = d.wSettleCageCodeIn
-		AND (r.wPlayType = '' OR r.wPlayType = d.wPlayType)
-				AND (r.wChipCode = '' OR r.wChipCode = d.wChipCode ) 
+		--AND (r.wPlayType = '' OR r.wPlayType = d.wPlayType)
+				--AND (r.wChipCode = '' OR r.wChipCode = d.wChipCode ) 
 				AND (r.wCurr = '' OR r.wCurr = d.wCurrCode)
 		WHERE d.wYearMth = @pYearMth
 			AND d.wTranType = 'D'
@@ -2546,8 +2548,9 @@ BEGIN
 		INNER JOIN #sDefCommRate_Comp r
 			ON r.wCompNo = s.wCompNo  
 			AND r.wCageCodeIn = s.wCageCodeIn
-			AND (r.wPlayType = '' OR s.wPlayType = r.wPlayType)
-			AND (r.wChipCode = '' OR  r.wChipCode = s.wChipCode ) AND (r.wCurr = '' OR r.wCurr = s.wCurr)
+			---AND (r.wPlayType = '' OR s.wPlayType = r.wPlayType)
+			--AND (r.wChipCode = '' OR  r.wChipCode = s.wChipCode ) 
+			AND (r.wCurr = '' OR r.wCurr = s.wCurr)
 		),
 	TmpMthEndDefCommTotal
 	AS (
@@ -2850,7 +2853,7 @@ BEGIN
 		ON rd.wCompNo = a.wCompNo 
 		AND rd.wCageCodeIn = a.wCageCodeIn
 		AND a.wShowType = rd.wShowType AND a.wCustType = rd.wCustType
-		AND	(rd.wCurr =a.wCurrCode AND a.wPlayType = rd.wPlayType AND a.wSettleCurrCode = rd.wCommSettleCurrCode AND rd.wChipCode = a.wChipCode)
+		AND	(rd.wCurr =a.wCurrCode AND a.wPlayType = rd.wPlayType AND a.wSettleCurrCode = rd.wCommSettleCurrCode)
 	ORDER BY a.wDrinkGrp,
 		a.wSortSeq
 

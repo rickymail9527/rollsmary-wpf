@@ -33,6 +33,7 @@ CREATE PROCEDURE [spa].[SetSettleInstantV3]
 
 	/*
 		2020-05-14 OP#38420, 永利1 永利2 永利皇宮(61, 18, 70), AA844 / JK844 轉JK840 
+		2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 
 		#1	Create Tmp Table
 		#2	Insert Log Data
@@ -6655,9 +6656,10 @@ VoidErrorHandle:
 	****************************************************/
 	----- No Current Drink at Instant Settle
 	----- IF have free expense THEN clear (no remain free expense can change to drink at Instant Settle)
+	--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	INSERT INTO #sSettleSet	(wCompNo, wCageCodeIn, wAgentCodeIn, wDrinkPeriod, wDrinkStatus)		
 	SELECT wCompNo, s.wCageCodeIn, '', 0 AS wDrinkPeriod, 'O' 
-	FROM dbo.eSettleItemSet s
+	FROM dbo.eSettleItemSetV2 s
 	WHERE 
 		s.wRollTypeCode ='C' 
 		AND s.wType='D'

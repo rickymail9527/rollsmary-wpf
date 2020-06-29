@@ -8,6 +8,8 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 	/*
 		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
 				#2 - 2018-06-04 - spa.SetSettleItemSetGenerate 搬入去eQueProcs
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 (
 	@pMainCompNo			INT,
@@ -3223,13 +3225,14 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 				SELECT @CheckChipCode = wChipCode FROM dbo.mRollCombo mrc WHERE mrc.wLocationGrp = @sLocationGrp AND mrc.wPlayType = @sPlayType AND mrc.wCurrCode = @sCurrCode AND mrc.wShowType = ''
 			END
 
+			--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 			IF (ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N')
 			BEGIN
-				SELECT @sCurrSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
 					esis.wAgentCodeIn = @pAgentCodeIn 
-					AND ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
+					--AND ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode
 					AND esis.wCurrCode = @sCurrCode
 					AND esis.wCompNo = @sCompNo
 					AND esis.wCageCodeIn = @sCageCodeIn
@@ -3239,11 +3242,11 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			END
 			ELSE
 			BEGIN
-				SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
-					ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
-					AND esis.wCurrCode = @sCurrCode
+					--ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode
+					esis.wCurrCode = @sCurrCode
 					AND esis.wCompNo = @sCompNo
 					AND esis.wCageCodeIn = @sCageCodeIn
 					AND esis.wType = 'OD' 
@@ -3251,11 +3254,11 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 					AND (wExpireYearMth='' or wExpireYearMth>= @sYearMth)
 					AND esis.wLineGrp = @sLineGrp
 
-				SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
-					ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
-					AND esis.wCurrCode = @sCurrCode
+					--ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode
+					esis.wCurrCode = @sCurrCode
 					AND esis.wCompNo = @sCompNo
 					AND esis.wCageCodeIn = @sCageCodeIn
 					AND esis.wType = 'OD' 
@@ -3277,8 +3280,8 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 							@sYearMth AS pYearMth,
 							@sCurrCode AS pCurrCode,
 							@sFxRate AS pFxRate,
-							@sChipCode AS pChipCode,
-							@sPlayType AS pPlayType,
+							--@sChipCode AS pChipCode,
+							--@sPlayType AS pPlayType,
 							@sShowType AS pShowType,
 							@sUpdBy AS pUpdBy,
 							@sUpdDt AS pUpdDt
@@ -3396,6 +3399,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 		EXEC sp_xml_removedocument @sDocBodyHandle
 		EXEC sp_xml_removedocument @sDocPitHandle
 END
+
 
 
 

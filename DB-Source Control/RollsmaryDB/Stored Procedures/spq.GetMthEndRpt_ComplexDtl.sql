@@ -18,6 +18,8 @@ CREATE PROCEDURE [spq].[GetMthEndRpt_ComplexDtl]
 		//
 		exec spq.GetMthEndRpt_ComplexDtl 0, '201505', '1000051038', '', 'H', 'N','philip02', 'N'
 		exec spq.GetMthEndRpt_ComplexDtl 0, '201505', '1000051038', '', 'D', 'N','philip02', 'N'
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	@pCompNo int,
 	@pCageCodeIn varchar(14),
@@ -296,7 +298,7 @@ BEGIN
 			@sUseArcheSettleTran_TryRun VARCHAR(1),
 			@sUseArcheSettleTran VARCHAR(1);
 
-	SET @sTable = 'eSettleItemSet';
+	SET @sTable = 'eSettleItemSetV2';
 	SET @sDateTime = CONCAT(@pYearMth, '01');
 	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
 						@pDateTime = @sDateTime,  -- varchar(20)
@@ -313,9 +315,9 @@ BEGIN
 						@pUseArch =  @sUseArcheSettleTran OUTPUT;
 							
 	;WITH cteAllSettleItemSet AS (
-	   SELECT wDrinkToCashRate, wDrinkToCashRate_Share, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp FROM dbo.eSettleItemSet AS esis with (nolock)
+	   SELECT wDrinkToCashRate, wDrinkToCashRate_Share, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp FROM dbo.eSettleItemSetV2 AS esis with (nolock)
 	   UNION ALL
-	   SELECT wDrinkToCashRate, wDrinkToCashRate_Share, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp FROM arch.vwSettleItemSet AS vsis with (nolock) WHERE @sUseArcheSettleItemSet = 'Y'
+	   SELECT wDrinkToCashRate, wDrinkToCashRate_Share, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp FROM arch.vwSettleItemSetV2 AS vsis with (nolock) WHERE @sUseArcheSettleItemSet = 'Y'
 	)
 	Select top 1 @sDrinkToCashRate = isnull(wDrinkToCashRate,0)/10 , 
 				 @sDrinkToCashRate_Share = isnull(wDrinkToCashRate_Share,0)/10

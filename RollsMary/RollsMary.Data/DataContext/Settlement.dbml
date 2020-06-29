@@ -2535,46 +2535,6 @@
       <Column Name="wIsAllowSettleExp" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSettleItemDrinkSet" Method="GetSettleItemDrinkSet">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pRollTypeCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAgentSrcMode" Type="System.String" DbType="VarChar(2)" />
-    <Parameter Name="pAgentCName" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pAgentEName" Type="System.String" DbType="NVarChar(40)" />
-    <Parameter Name="pTel" Type="System.String" DbType="NVarChar(30)" />
-    <Parameter Name="pLang" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pOpenFrDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pOpenToDate" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pDrinkPeriod" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetSettleItemDrinkSetResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wRollTypeCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wSettleType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wDrinkPeriod" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wDrinkStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wConfirm" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetIOUPenaltyRtnList" Method="GetIOUPenaltyRtnList">
     <Parameter Name="pMType" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pCompLocation" Type="System.String" DbType="VarChar(50)" />
@@ -4078,33 +4038,6 @@
       <Column Name="wRpt_Camb_USD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetCompRateByLineGrp" Method="GetCompRateByLineGrp">
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <ElementType Name="GetCompRateByLineGrpResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wDrinkGrp" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCompShortName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCageShortName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wEffectYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="wExpireYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="wDisplayType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wChipCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCommRate" Type="System.Decimal" DbType="Decimal(9,6)" CanBeNull="true" />
-      <Column Name="wDrinkRate" Type="System.Decimal" DbType="Decimal(9,6)" CanBeNull="true" />
-      <Column Name="wRewardsCommRate" Type="System.Decimal" DbType="Decimal(9,6)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wSortSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetSettleItemSet" Method="GetSettleItemSet">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -5144,6 +5077,70 @@
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wLocaionName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSettleItemDrinkSet" Method="GetSettleItemDrinkSet">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pRollTypeCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentSrcMode" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pAgentCName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pAgentEName" Type="System.String" DbType="NVarChar(40)" />
+    <Parameter Name="pTel" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pLang" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pOpenFrDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pOpenToDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pDrinkPeriod" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetSettleItemDrinkSetResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wRollTypeCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wSettleType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDrinkPeriod" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDrinkStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wConfirm" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(37)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(37)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCompRateByLineGrp" Method="GetCompRateByLineGrp">
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetCompRateByLineGrpResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wDrinkGrp" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCompShortName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="CageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCageShortName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wEffectYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wExpireYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wDisplayType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCommRate" Type="System.Decimal" DbType="Decimal(9,6)" CanBeNull="true" />
+      <Column Name="wDrinkRate" Type="System.Decimal" DbType="Decimal(9,6)" CanBeNull="true" />
+      <Column Name="wRewardsCommRate" Type="System.Decimal" DbType="Decimal(9,6)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wSortSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

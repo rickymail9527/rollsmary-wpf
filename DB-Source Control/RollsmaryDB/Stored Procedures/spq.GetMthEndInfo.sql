@@ -19,6 +19,8 @@ CREATE PROCEDURE [spq].[GetMthEndInfo]
 		--
 		exec [spq].[GetMthEndInfo] 31, '201405', '', '', '', 'N', 'Y', 0, 'aust01', 7.4319, 0, null, 1000000000, 0, ''
 		exec [spq].[GetMthEndInfo] 31, '201405', '', '', '', 'N', 'Y', 1, 'aust01', 7.4319, 0, null, 1000000000, 0, ''
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	/* @pTryRunMode
 		0 - Normal (No need to save data to eSettleTran_TryRun Table)
@@ -125,8 +127,8 @@ BEGIN
 		wRowId int identity(1,1) primary key,
 		wCompNo int,
     	wRollTypeCode varchar(10),
-		wPlayType varchar(5),
-		wChipCode varchar(10),
+		--wPlayType varchar(5),
+		--wChipCode varchar(10),
 		wCurrCode varchar(3),	
 		wAgentCodeIn varchar(14),
 		wLvlAgentCodeIn varchar(14),
@@ -1099,7 +1101,7 @@ BEGIN
 
 	---------------------------------------------------------------------------------	
 	-- Get Commission Rate of Rolling
-    Insert into #sRateList (wCompNo, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate)
+    Insert into #sRateList (wCompNo, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate)
 		exec [spq].[GetCommRate] 0, @pYearMth, @pAgentCodeIn, '', '', 'N', '';
 
 --select getdate(), 7
@@ -1361,7 +1363,7 @@ BEGIN
 			@sUseArcheSettleItemSet VARCHAR(1),
 			@sUseArcheSettleItemSetLevel VARCHAR(1);
 
-	SET @sTable = 'eSettleItemSet';
+	SET @sTable = 'eSettleItemSetV2';
 	SET @sDateTime = CONCAT(@pYearMth, '01');
 	EXEC spq.GetUseArch @pTable = @sTable,       -- varchar(50)
 						@pDateTime = @sDateTime,  -- varchar(20)
@@ -1419,9 +1421,9 @@ BEGIN
 			Select distinct wAgentCodeIn From #sExpSummaryList Where wType = 'CUR_EXP'
 		),
 		cteAllSettleItemSet AS (
-			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM dbo.eSettleItemSet AS esis
+			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM dbo.eSettleItemSetV2 AS esis
 			 UNION ALL
-			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
+			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 	     )
 		Insert into #sAgentSettleAtHKDList
 			Select c.wAgentCodeIn, v.wSettleCurrCode
@@ -1434,9 +1436,9 @@ BEGIN
 				Group by c.wAgentCodeIn, v.wSettleCurrCode	
 		--- Add Upper which have no transaction
 		;WITH cteAllSettleItemSet AS (
-			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM dbo.eSettleItemSet AS esis
+			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM dbo.eSettleItemSetV2 AS esis
 			 UNION ALL
-			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
+			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 	     )
 		Insert into #sAgentSettleAtHKDList
 			Select c.wAgentCodeIn, v.wSettleCurrCode
@@ -1465,9 +1467,9 @@ BEGIN
 		---------------------------	
 		-- if oversea, need to find the Real Expense base on Settle CurrCode (no use now, all expense need not calculate using currency ratio)
 		;WITH cteAllSettleItemSet AS (
-			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM dbo.eSettleItemSet AS esis
+			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM dbo.eSettleItemSetV2 AS esis
 			 UNION ALL
-			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
+			 SELECT wAgentCodeIn, wSettleCurrCode, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
 	     )
 		Update e Set wSettleCurrCode = v.wSettleCurrCode,
 					 wExpShare = e.wExpShare,
@@ -1735,9 +1737,9 @@ BEGIN
 	*/
 	--- Get Drink Period Setting
 	;WITH cteAllSettleItemSet AS (
-	   SELECT wAgentCodeIn, wDrinkPeriod, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wDrinkStatus, wLineGrp FROM dbo.eSettleItemSet AS esis
+	   SELECT wAgentCodeIn, wDrinkPeriod, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wDrinkStatus, wLineGrp FROM dbo.eSettleItemSetV2 AS esis
 	   UNION ALL
-	   SELECT wAgentCodeIn, wDrinkPeriod, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wDrinkStatus, wLineGrp FROM arch.vwSettleItemSet AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
+	   SELECT wAgentCodeIn, wDrinkPeriod, wCompNo, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wDrinkStatus, wLineGrp FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArcheSettleItemSet = 'Y'
      )
 	Insert into #sSettleSet
 		Select s.wCompNo, s.wAgentCodeIn, max(s.wDrinkPeriod), max(s.wDrinkStatus)
@@ -3130,9 +3132,9 @@ Step_DrinkToCash:
 	Declare @sDrinkToCashRate NUMERIC(18,4), @sDrinkToCashRate_Share NUMERIC(18,4);
 
 	WITH cteAllSettleItemSet AS (
-	   SELECT wDrinkToCashRate, wDrinkToCashRate_Share, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM dbo.eSettleItemSet AS esis with (nolock)
+	   SELECT wDrinkToCashRate, wDrinkToCashRate_Share, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM dbo.eSettleItemSetV2 AS esis with (nolock)
 	   UNION ALL
-	   SELECT wDrinkToCashRate, wDrinkToCashRate_Share, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM arch.vwSettleItemSet AS vsis with (nolock) WHERE @sUseArcheSettleItemSet = 'Y'
+	   SELECT wDrinkToCashRate, wDrinkToCashRate_Share, wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM arch.vwSettleItemSetV2 AS vsis with (nolock) WHERE @sUseArcheSettleItemSet = 'Y'
 	)
 	Select top 1 @sDrinkToCashRate = isnull(s.wDrinkToCashRate,0)/100 , 
 				 @sDrinkToCashRate_Share = isnull(s.wDrinkToCashRate_Share,0)/100 

@@ -3,6 +3,8 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetEasyBetCommissionDtl] (
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
+
 		@pYearMth VARCHAR(6),
 		@pAgentCodeIn VARCHAR(14) 
 	)
@@ -85,8 +87,8 @@ BEGIN
 		wCompNo INT,
 		wCageCodeIn VARCHAR(14),
 		wRollTypeCode VARCHAR(10),
-		wPlayType VARCHAR(5),
-		wChipCode VARCHAR(10),
+		--wPlayType VARCHAR(5),
+		--wChipCode VARCHAR(10),
 		wCurrCode VARCHAR(3),
 		wAgentCodeIn VARCHAR(14),
 		wLvlAgentCodeIn VARCHAR(14),
@@ -552,8 +554,8 @@ BEGIN
 		SELECT 
 			wCompNo, 
 			wCageCodeIn, 
-			wPlayType, 
-			wChipCode, 
+			--wPlayType, 
+			--wChipCode, 
 			wCurrCode, 
 			wAgentCodeIn, 
 			SUM(CASE WHEN wRollTypeCode = 'C' THEN ISNULL(wCommRate, 0) ELSE 0 END) AS wCommRate_C,
@@ -570,8 +572,8 @@ BEGIN
 		GROUP BY
 			wCompNo, 
 			wCageCodeIn, 
-			wPlayType, 
-			wChipCode, 
+			--wPlayType, 
+			--wChipCode, 
 			wCurrCode, 
 			wAgentCodeIn
 	)
@@ -615,7 +617,7 @@ BEGIN
 	FROM #tmpTelebetTranLst tl
 	LEFT join cteCommRate cr
 		ON cr.wAgentCodeIn = tl.wAgentCodeIn
-		AND cr.wChipCode = tl.wChipCode
+		--AND cr.wChipCode = tl.wChipCode
 		AND cr.wCurrCode = tl.wCurrCode
 		AND cr.wCompNo = tl.wCompNo
 		AND cr.wCageCodeIn = tl.wCageCodeIn
@@ -624,10 +626,10 @@ BEGIN
 	LEFT JOIN dbo.mLookUp mlu with (nolock)
 		ON mlu.wType = 'COUNTRY'
 			AND mc.wLocation = mlu.wCode
-	WHERE
-		(tl.wLocationGrp IN ('philip01', 'philip02', 'viet01', 'camb01')
-		AND cr.wPlayType = 'TEL')
-		OR ISNULL(cr.wPlayType, '') = ''
+	--WHERE
+	--	(tl.wLocationGrp IN ('philip01', 'philip02', 'viet01', 'camb01')
+	--	AND cr.wPlayType = 'TEL')
+	--	OR ISNULL(cr.wPlayType, '') = ''
 	
 
 

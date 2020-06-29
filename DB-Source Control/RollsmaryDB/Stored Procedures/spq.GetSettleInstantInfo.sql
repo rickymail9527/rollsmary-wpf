@@ -35,6 +35,8 @@ CREATE PROCEDURE [spq].[GetSettleInstantInfo]
 
 		-- Cancel/Void Transactions
 		exec spqGetSettleInstantInfo 10,'05/12/2014', 1, '201405', '1000010245' ,'',  '',   '',  'D', 'N','X', '10_20140526_000472', 1000000000, 9, '', '', 0, 'mac01',0,'' 
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	@pCompNo int,							-- 唔會有 zero
  	@pDate datetime,
@@ -1917,7 +1919,7 @@ VoidErrorHandle:
 				@sDateTime VARCHAR(20),
 				@sUseArchSettleItemSet VARCHAR(1);
 
-		SET @sTable = 'eSettleItemSet';
+		SET @sTable = 'eSettleItemSetV2';
 		SET @sDateTime = CONCAT(@pYearMth, '01');
 		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
 		                    @pDateTime = @sDateTime,	 -- varchar(20)
@@ -2269,9 +2271,9 @@ VoidErrorHandle:
 			Select distinct wAgentCodeIn From #sExpList
 		),
 		cteAllSettleItemSet AS (
-		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM dbo.eSettleItemSet AS esis
+		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM dbo.eSettleItemSetV2 AS esis
 		     UNION ALL
-		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
+		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 	     )
 		Insert into #sAgentSettleAtHKDList
 			Select c.wAgentCodeIn, v.wSettleCurrCode
@@ -2285,9 +2287,9 @@ VoidErrorHandle:
 			
 		-- if oversea, need to find the Real Expense base on Settle CurrCode (no use now, all expense need not calculate using currency ratio)
 		;WITH cteAllSettleItemSet AS (
-		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM dbo.eSettleItemSet AS esis
+		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM dbo.eSettleItemSetV2 AS esis
 		     UNION ALL
-		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
+		     SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wSettleCurrCode, wAgentCodeIn, wCompNo FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArchSettleItemSet = 'Y'
 	     )
 		Update e Set wSettleCurrCode = v.wSettleCurrCode,
 					 wExpShare = e.wExpShare,
@@ -3018,9 +3020,9 @@ VoidErrorHandle:
 	----- No Current Drink at Instant Settle
 	----- if have free expense then clear (no remain free expense can change to drink at Instant Settle)
 	;WITH cteAllSettleItemSet AS (
-	   SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM dbo.eSettleItemSet AS esis
+	   SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM dbo.eSettleItemSetV2 AS esis
 	   UNION ALL
-	   SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM arch.vwSettleItemSet AS vsis WHERE @sUseArchSettleItemSet = 'Y'
+	   SELECT wRollTypeCode, wType, wEffectYearMth, wExpireYearMth, wLineGrp, wCompNo FROM arch.vwSettleItemSetV2 AS vsis WHERE @sUseArchSettleItemSet = 'Y'
      )
 	Insert into #sSettleSet
 		--Select s.wCompNo, s.wAgentCodeIn, 0 as wDrinkPeriod, s.wDrinkStatus 

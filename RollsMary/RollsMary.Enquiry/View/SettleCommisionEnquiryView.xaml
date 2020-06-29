@@ -400,7 +400,7 @@
                                                                     </DataGridTemplateColumn.CellTemplate>
                                                                 </DataGridTemplateColumn>
                                                                 <!-- new add -->
-                                                                <DataGridTemplateColumn Header="{x:Static lang:Lang.txtChipType}" HeaderStyle="{StaticResource CRMPlaceStyle}" MinWidth="100">
+                                                                <!--<DataGridTemplateColumn Header="{x:Static lang:Lang.txtChipType}" HeaderStyle="{StaticResource CRMPlaceStyle}" MinWidth="100">
                                                                     <DataGridTemplateColumn.CellTemplate>
                                                                         <DataTemplate>
                                                                             <Border Padding="3">
@@ -410,7 +410,7 @@
                                                                             </Border>
                                                                         </DataTemplate>
                                                                     </DataGridTemplateColumn.CellTemplate>
-                                                                </DataGridTemplateColumn>
+                                                                </DataGridTemplateColumn>-->
                                                                 <!-- -->
                                                                 <DataGridTemplateColumn Header="{x:Static lang:Lang.wCashAmt}"  HeaderStyle="{StaticResource CashAmtStyle}">
                                                                     <DataGridTemplateColumn.CellTemplate>

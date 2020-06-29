@@ -15,6 +15,7 @@ CREATE PROCEDURE [spa].[SetSCMv3_BPlaySettle]
 		** 可用坡幣玩, 客收用人民幣結算, 食貨公司用港幣結算
 		---------------------------------------------------------
 		2020-01-03, OP#35022, mBPlaySet 加wYearMth 過濾
+		2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 
 		Declare @sRtnCode int, @sErrMessage nvarchar(2000)
 		--exec spa.SetBPlaySettle 10, 'BTA00088', null, 'Y', 'N', 'Y', 0, @sRtnCode output , @sErrMessage output	-- Is Delete
@@ -374,8 +375,8 @@ BEGIN
 					wCompNo INT,
 					wCageCodeIn VARCHAR(14),
 					wRollTypeCode VARCHAR(10),
-					wPlayType VARCHAR(5),
-					wChipCode VARCHAR(10),
+					--wPlayType VARCHAR(5),
+					---wChipCode VARCHAR(10),
 					wCurrCode VARCHAR(3),
 					wAgentCodeIn VARCHAR(14),
 					wLvlAgentCodeIn VARCHAR(14),
@@ -389,8 +390,8 @@ BEGIN
 					wCompNo INT,
 					wCageCodeIn VARCHAR(14),
 					wRollTypeCode VARCHAR(10),
-					wPlayType VARCHAR(5),
-					wChipCode VARCHAR(10),
+					--wPlayType VARCHAR(5),
+					--wChipCode VARCHAR(10),
 					wCurrCode VARCHAR(3),
 					wAgentCodeIn VARCHAR(14),
 					wLvlAgentCodeIn VARCHAR(14),
@@ -420,8 +421,8 @@ BEGIN
 					ON tcr.wRollTypeCode = rtc.wRollTypeCode
 					WHERE (tcr.wCurrCode = @sCurrCode OR tcr.wCurrCode = '')
 					AND tcr.wCompNo = @sSettleCompNo		
-					AND tcr.wPlayType = @sPlayType			
-					AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')
+					--AND tcr.wPlayType = @sPlayType			
+					--AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')
 					AND tcr.wIsRewards <> 'Y'
 					AND (tcr.wCommRate > 0
 					OR tcr.wDrinkRate > 0)
@@ -441,8 +442,8 @@ BEGIN
 				ON (tcr.wCurrCode = @sCurrCode OR tcr.wCurrCode = '')
 				--AND tcr.wRollTypeCode = CASE WHEN btd.wCapitalType = 'I' THEN 'I' ELSE 'C' END 
 				AND tcr.wCompNo = @sSettleCompNo		
-				AND tcr.wPlayType = @sPlayType			
-				AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')	
+				--AND tcr.wPlayType = @sPlayType			
+				--AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')	
 				WHERE bt.wRefNo = @pRefNo
 
 				UPDATE btd SET btd.wCommRate = tcr.wCommRate * 100 
@@ -454,8 +455,8 @@ BEGIN
 				ON (tcr.wCurrCode = @sCurrCode OR tcr.wCurrCode = '')
 				--AND tcr.wRollTypeCode = CASE WHEN btd.wCapitalType = 'I' THEN 'I' ELSE 'C' END 
 				AND tcr.wCompNo = @sSettleCompNo		
-				AND tcr.wPlayType = @sPlayType			
-				AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')	
+				--AND tcr.wPlayType = @sPlayType			
+				--AND (tcr.wChipCode = @sChipCode_A OR tcr.wChipCode = '')	
 				WHERE bt.wRefNo = @pRefNo
 
 
@@ -572,9 +573,9 @@ BEGIN
 				   @pCageCodeIn = @sSettleCageCodeIn, -- varchar(14)
 				   @pYearMth = @sSettleYearMth, -- varchar(6)
 				   @pRollTypeCode = @sRollTypeCode, -- varchar(10)
-				   @pChipCode = @sChipCode_A, -- varchar(10)
+				   --@pChipCode = @sChipCode_A, -- varchar(10)
 				   @pCurrCode = @sCurrCode, -- varchar(3)
-				   @pPlayType = @sPlayType, -- varchar(10)
+				   --@pPlayType = @sPlayType, -- varchar(10)
 				   @pGetCompDefault = 'Y' -- varchar(1)
 
 				UPDATE @sSubComm SET wCommRate = wCommRate * 100, wDrinkRate = wDrinkRate * 100

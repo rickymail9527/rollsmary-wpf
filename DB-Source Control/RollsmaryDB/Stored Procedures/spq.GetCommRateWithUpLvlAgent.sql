@@ -16,6 +16,8 @@ CREATE PROCEDURE [spq].[GetCommRateWithUpLvlAgent]
 			@pCurrCode = 'CNY', -- varchar(3)
 			@pPlayType = 'TEL', -- varchar(10)
 			@pShowConfirmed = 'Y' -- varchar(1)
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	@pAgentCodeIn			VARCHAR(14),
 	@pLvlAgentCodeIn		VARCHAR(14),
@@ -23,9 +25,9 @@ CREATE PROCEDURE [spq].[GetCommRateWithUpLvlAgent]
 	@pCageCodeIn			VARCHAR(14),
 	@pYearMth				VARCHAR(6),
 	@pRollTypeCode			VARCHAR(10),
-	@pChipCode				VARCHAR(10),
+	--@pChipCode				VARCHAR(10),
 	@pCurrCode				VARCHAR(3),
-	@pPlayType				VARCHAR(10),
+	--@pPlayType				VARCHAR(10),
 	@pGetCompDefault		VARCHAR(1)
 )
 AS
@@ -39,8 +41,8 @@ BEGIN
 		[wCompNo] [int] NOT NULL,
 		[wCageCodeIn] [varchar](14)  NOT NULL,
 		[wPeriodCodeIn] [varchar](14)  NOT NULL,
-		[wPlayType] [varchar](10) NULL,
-		[wChipCode] [varchar](10) NULL,
+		--[wPlayType] [varchar](10) NULL,
+		--[wChipCode] [varchar](10) NULL,
 		[wCurrCode] [varchar](3) NULL,		
 		[wSettleType] [varchar](10)  NOT NULL,
 		[wType] [varchar](5) NULL,
@@ -97,8 +99,8 @@ BEGIN
     	wCompNo int,
 		wCageCodeIn VARCHAR(14),
     	wRollTypeCode varchar(10) NULL,
-		wPlayType varchar(5) NULL,
-		wChipCode varchar(10) NULL,
+		--wPlayType varchar(5) NULL,
+		--wChipCode varchar(10) NULL,
 		wCurrCode varchar(3) NULL,			
 		wAgentCodeIn varchar(14) NULL,
 		wLvlAgentCodeIn varchar(14) NULL,
@@ -134,12 +136,12 @@ BEGIN
 
 	SET @sBase = 10000;
 	SELECT @sLocationGrp = mc.wLocationGrp FROM dbo.mCompany mc WHERE mc.wCompNo = @pCompNo
-	SET @pChipCode = CASE WHEN @sLocationGrp IN ('mac01', 'kor01', 'aust01') THEN 'HKD' ELSE @pChipCode END;
+	--SET @pChipCode = CASE WHEN @sLocationGrp IN ('mac01', 'kor01', 'aust01') THEN 'HKD' ELSE @pChipCode END;
 	SET @pCurrCode = CASE WHEN @sLocationGrp IN ('kor01', 'aust01') THEN 'HKD' ELSE @pCurrCode END;
-	SET @pPlayType = CASE WHEN @sLocationGrp IN ('mac01', 'kor01', 'aust01') THEN '' ELSE @pPlayType END;
+	--SET @pPlayType = CASE WHEN @sLocationGrp IN ('mac01', 'kor01', 'aust01') THEN '' ELSE @pPlayType END;
 
 	INSERT INTO #sSettleItemSet
-			( RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wPlayType, wChipCode, wCurrCode, wSettleType,
+			( RowID, wItemSetCodeIn, wCompNo, wCageCodeIn, wPeriodCodeIn, wCurrCode, wSettleType,
 				wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04,
 				wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10,
 				wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, wCompCommRate, wCommRate01, wCommRate02,
@@ -147,7 +149,7 @@ BEGIN
 				wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04,
 				wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01,
 				wIntroDrinkRate02, wLineGrp, wStatus, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01 )
-	SELECT esis.RowID, esis.wItemSetCodeIn, esis.wCompNo, esis.wCageCodeIn, esis.wPeriodCodeIn, esis.wPlayType, esis.wChipCode, esis.wCurrCode, esis.wSettleType, 
+	SELECT esis.RowID, esis.wItemSetCodeIn, esis.wCompNo, esis.wCageCodeIn, esis.wPeriodCodeIn, esis.wCurrCode, esis.wSettleType, 
 			esis.wType, esis.wAgentCodeIn, esis.wCompCodeIn, esis.wAgentCodeIn01, esis.wAgentCodeIn02, esis.wAgentCodeIn03,
 			esis.wAgentCodeIn04, esis.wAgentCodeIn05, esis.wAgentCodeIn06, esis.wAgentCodeIn07, esis.wAgentCodeIn08,
 			esis.wAgentCodeIn09, esis.wAgentCodeIn10, esis.wIntroducerCodeIn01, esis.wIntroducerCodeIn02, esis.wRollTypeCode,
@@ -157,7 +159,7 @@ BEGIN
 			esis.wDrinkRate04, esis.wDrinkRate05, esis.wDrinkRate06, esis.wDrinkRate07, esis.wDrinkRate08, esis.wDrinkRate09,
 			esis.wDrinkRate10, esis.wIntroDrinkRate01, esis.wIntroDrinkRate02, esis.wLineGrp,esis.wStatus, esis.wRewardsCodeIn01,
 			esis.wRewardsCommRate01, esis.wRewardsDrinkRate01 
-	FROM dbo.eSettleItemSet esis
+	FROM dbo.eSettleItemSetV2 esis
 	WHERE 
 		esis.wCompNo = @pCompNo
 		AND esis.wCageCodeIn = @pCageCodeIn
@@ -165,16 +167,16 @@ BEGIN
 		AND esis.wEffectYearMth <= @pYearMth
 		AND (esis.wExpireYearMth = '' OR esis.wExpireYearMth >= @pYearMth)
 		AND esis.wRollTypeCode = @pRollTypeCode
-		AND esis.wChipCode = @pChipCode
+		--AND esis.wChipCode = @pChipCode
 		AND esis.wCurrCode = @pCurrCode
-		AND ISNULL(esis.wPlayType, '') = @pPlayType
+		--AND ISNULL(esis.wPlayType, '') = @pPlayType
 
 
 	--- update setting if Status is 'O'
 	IF(@pGetCompDefault = 'Y')
 	BEGIN
 		;WITH cteAllSettleItemSet AS (
-			SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wPlayType, wChipCode, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
+			SELECT RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wCurrCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, 
 					wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, 
 					wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
 					wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, wCompCommRate, 
@@ -185,7 +187,7 @@ BEGIN
 					wDrinkRate08, wDrinkRate09, wDrinkRate10, 
 					wIntroDrinkRate01, wIntroDrinkRate02,
 					wLineGrp, wStatus, wEffectYearMth, wExpireYearMth, wCageCodeIn, esis.wRewardsCodeIn01, esis.wRewardsCommRate01, esis.wRewardsDrinkRate01
-			FROM dbo.eSettleItemSet AS esis
+			FROM dbo.eSettleItemSetV2 AS esis
 			WHERE esis.wType = 'D' AND esis.wEffectYearMth <= @pYearMth And (esis.wExpireYearMth='' or esis.wExpireYearMth>= @pYearMth) AND esis.wLineGrp = ''			
 		)		
 		UPDATE ssisf
@@ -223,8 +225,8 @@ BEGIN
 		FROM #sSettleItemSet ssisf
 		INNER JOIN cteAllSettleItemSet casi
 			ON casi.wRollTypeCode = ssisf.wRollTypeCode
-			AND ISNULL(casi.wPlayType, '') = ssisf.wPlayType
-			AND casi.wChipCode = ssisf.wChipCode
+			--AND ISNULL(casi.wPlayType, '') = ssisf.wPlayType
+			--AND casi.wChipCode = ssisf.wChipCode
 			AND casi.wCurrCode = ssisf.wCurrCode
 			AND casi.wCompNo = ssisf.wCompNo
 			AND casi.wCageCodeIn = ssisf.wCageCodeIn
@@ -246,48 +248,48 @@ BEGIN
 
 	------------------------------------------------------------------------------------------------------
 	-- Level 0
-	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wCompCodeIn, isnull(wCompCommRate,0)/@sBase, isnull(wCompDrinkRate,0)/@sBase, 0
+	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
+		select wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wCompCodeIn, isnull(wCompCommRate,0)/@sBase, isnull(wCompDrinkRate,0)/@sBase, 0
 			From #sSettleItemSet Where wCompCodeIn != '' --And (wCompCommRate <> 0  or wCompDrinkRate <>0)
 	-- Level 1
-	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn01, isnull(wCommRate01,0)/@sBase, isnull(wDrinkRate01,0)/@sBase, 1
+	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
+		select wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wAgentCodeIn01, isnull(wCommRate01,0)/@sBase, isnull(wDrinkRate01,0)/@sBase, 1
 			From #sSettleItemSet Where wAgentCodeIn01 != '' --And (wCommRate01 <> 0  or wDrinkRate01 <>0)
 	-- Level 2
-	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn02, isnull(wCommRate02,0)/@sBase, isnull(wDrinkRate02,0)/@sBase, 2
+	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
+		select wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wAgentCodeIn02, isnull(wCommRate02,0)/@sBase, isnull(wDrinkRate02,0)/@sBase, 2
 			From #sSettleItemSet Where wAgentCodeIn02 != '' --And (wCommRate02 <> 0  or wDrinkRate02 <>0)
 	-- Level 3
-	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn03, isnull(wCommRate03,0)/@sBase, isnull(wDrinkRate03,0)/@sBase, 3
+	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
+		select wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wAgentCodeIn03, isnull(wCommRate03,0)/@sBase, isnull(wDrinkRate03,0)/@sBase, 3
 			From #sSettleItemSet Where wAgentCodeIn03 != '' --And (wCommRate03 <> 0  or wDrinkRate03 <>0)
 	-- Level 4
-	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn04, isnull(wCommRate04,0)/@sBase, isnull(wDrinkRate04,0)/@sBase, 4
+	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
+		select wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wAgentCodeIn04, isnull(wCommRate04,0)/@sBase, isnull(wDrinkRate04,0)/@sBase, 4
 			From #sSettleItemSet Where wAgentCodeIn04 != '' --And (wCommRate04 <> 0  or wDrinkRate04 <>0)
 	-- Level 5
-	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn05, isnull(wCommRate05,0)/@sBase, isnull(wDrinkRate05,0)/@sBase, 5
+	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
+		select wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wAgentCodeIn05, isnull(wCommRate05,0)/@sBase, isnull(wDrinkRate05,0)/@sBase, 5
 			From #sSettleItemSet Where wAgentCodeIn05 != '' --And (wCommRate05 <> 0  or wDrinkRate05 <>0)
 	-- Level 6
-	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn06, isnull(wCommRate06,0)/@sBase, isnull(wDrinkRate06,0)/@sBase, 6
+	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode,  wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
+		select wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wAgentCodeIn06, isnull(wCommRate06,0)/@sBase, isnull(wDrinkRate06,0)/@sBase, 6
 			From #sSettleItemSet Where wAgentCodeIn06 != '' --And (wCommRate06 <> 0  or wDrinkRate06 <>0)
 	-- Level 7
-	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn07, isnull(wCommRate07,0)/@sBase, isnull(wDrinkRate07,0)/@sBase, 7
+	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
+		select wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wAgentCodeIn07, isnull(wCommRate07,0)/@sBase, isnull(wDrinkRate07,0)/@sBase, 7
 			From #sSettleItemSet Where wAgentCodeIn07 != '' --And (wCommRate07 <> 0  or wDrinkRate07 <>0)
 	-- Level 8
-	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn08, isnull(wCommRate08,0)/@sBase, isnull(wDrinkRate08,0)/@sBase, 8
+	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
+		select wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wAgentCodeIn08, isnull(wCommRate08,0)/@sBase, isnull(wDrinkRate08,0)/@sBase, 8
 			From #sSettleItemSet Where wAgentCodeIn08 != ''
 	-- Level 9
-	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn09, isnull(wCommRate09,0)/@sBase, isnull(wDrinkRate09,0)/@sBase, 9
+	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
+		select wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wAgentCodeIn09, isnull(wCommRate09,0)/@sBase, isnull(wDrinkRate09,0)/@sBase, 9
 			From #sSettleItemSet Where wAgentCodeIn09 != ''
 	-- Level 10
-	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
-		select wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wAgentCodeIn10, isnull(wCommRate10,0)/@sBase, isnull(wDrinkRate10,0)/@sBase, 10
+	Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )
+		select wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wAgentCodeIn10, isnull(wCommRate10,0)/@sBase, isnull(wDrinkRate10,0)/@sBase, 10
 			From #sSettleItemSet Where wAgentCodeIn10 != ''
 	---- Introducer 01
 	--Insert into #sRateList ( wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate, wLevel )

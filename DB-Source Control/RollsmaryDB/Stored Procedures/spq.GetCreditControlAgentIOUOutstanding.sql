@@ -4,6 +4,7 @@ SET ANSI_NULLS ON
 GO
 -- exec  [spq].[GetCreditControlAgentIOUOutstanding] '5000010508','N','Y','N','N',20,1
 CREATE PROCEDURE [spq].[GetCreditControlAgentIOUOutstanding] (
+	--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	@pAgentCodeIn			VARCHAR(14),
     @pIncludeSubsidiary		CHAR(1) = 'N',
     @pOverdueOnly			CHAR(1) = 'N',
@@ -506,7 +507,7 @@ BEGIN
 				--2018-09-13 OP#21076->R#51786 佣金差LOGIC 修改
 				esis.wCommRate02+esis.wCommRate10 AS wShareCommRate,
 				esis.wCommRate10
-			FROM dbo.eSettleItemSet esis
+			FROM dbo.eSettleItemSetV2 esis
 			WHERE esis.wType = 'D'
 				AND esis.wExpireYearMth = ''
 				AND esis.wLineGrp = ''
@@ -524,7 +525,7 @@ BEGIN
 					esis.wCageCodeIn,
 					esis.wCurrCode,
 					esis.wRollTypeCode,
-					esis.wPlayType,
+					--esis.wPlayType,
 					esis.wAgentCodeIn,
 					--2018-09-13 OP#21076->R#51786 佣金差LOGIC 修改
 					-- dbo.fnGetSettleItemSetBasicRate(esis.wAgentCodeIn,esis.wAgentCodeIn02,esis.wAgentCodeIn10,esis.wCommRate02,esis.wCommRate10,csis.wShareCommRate,csis.wCommRate10) AS wBasicRate,
@@ -534,7 +535,7 @@ BEGIN
 				    dbo.fnGetSettleItemSetBasicRateV2(esis.wAgentCodeIn,esis.wAgentCodeIn02,esis.wAgentCodeIn03,esis.wAgentCodeIn10,hcpt.wAgentCodeInCapital,esis.wCommRate02,esis.wCommRate03,esis.wCommRate10,ISNULL(csis.wShareCommRate,0),ISNULL(csis.wCommRate10,0)) AS wBasicRate,
 					dbo.fnGetSettleItemSetIOURateDiffV2(esis.wAgentCodeIn,esis.wAgentCodeIn02,esis.wAgentCodeIn03,esis.wAgentCodeIn10,hcpt.wAgentCodeInCapital,esis.wCommRate02,esis.wCommRate03,esis.wCommRate10,ISNULL(csis.wShareCommRate,0),ISNULL(csis.wCommRate10,0)) AS wIOURateDiff
 				FROM cteSettleItemSet csis
-				INNER JOIN dbo.eSettleItemSet esis
+				INNER JOIN dbo.eSettleItemSetV2 esis
 					ON esis.wCompNo = csis.wCompNo
 						AND esis.wCageCodeIn = csis.wCageCodeIn
 						AND esis.wRollTypeCode = csis.wRollTypeCode
@@ -548,9 +549,9 @@ BEGIN
 					AND esis.wStatus = 'C'		
 			),
 			cteAllIOURateDiffGroup AS(  --2018-09-06 IOURateDiff加上Group by , 因為有重復
-				SELECT  aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode,aird.wPlayType,MAX(aird.wBasicRate) AS wBasicRate,MAX(aird.wIOURateDiff) AS wIOURateDiff
+				SELECT  aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode,MAX(aird.wBasicRate) AS wBasicRate,MAX(aird.wIOURateDiff) AS wIOURateDiff
 				FROM cteAllIOURateDiff aird
-				GROUP BY aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode,aird.wPlayType				
+				GROUP BY aird.wCompNo,aird.wCageCodeIn,aird.wAgentCodeIn,aird.wCurrCode,aird.wRollTypeCode			
 				),
 			cteIOURateDiffList AS(
 			SELECT 
@@ -572,7 +573,7 @@ BEGIN
 					AND esis.wCurrCode = rtdir.wCurrCode
 					AND esis.wRollTypeCode = rtdir.wRollTypeCode
 					AND esis.wAgentCodeIn = rtdir.wAgentCodeIn
-					AND esis.wPlayType = rtdir.wPlayType 
+					--AND esis.wPlayType = rtdir.wPlayType 
 			),
 		  cteIOURateDiffAmt AS(
 			SELECT wTotIOURateDiffAmount  = SUM(CASE WHEN  ird.wIsIOUOverdue = 'N' AND (@sIsDisableCheckStartDate = 'Y' OR ird.wCurDateTime >= @sShiftStartDateTime) THEN  IIF(ird.wIOURateDiff < 0, 0, ird.wIOURateDiff) * ird.wAmount ELSE 0 END),
