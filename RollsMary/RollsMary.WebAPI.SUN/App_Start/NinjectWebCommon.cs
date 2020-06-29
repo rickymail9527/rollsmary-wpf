@@ -209,6 +209,7 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetCreditControlAssetRt>>().To<SetCreditControlAssetRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditControl>>().To<SetCreditControlValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditControlAsset>>().To<SetCreditControlAssetValidator>().InRequestScope();
+            kernel.Bind<IValidator<SetCreditControlCompDocumentsRt>>().To<SetGeneralDocumentsRtValidator>().InRequestScope();
             kernel.Bind<IValidator<GetCreditControlAgentDocumentRt>>().To<GetCreditControlAgentDocumentRtValidator>().InRequestScope();
         }
     }

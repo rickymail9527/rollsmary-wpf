@@ -48,16 +48,18 @@ namespace RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc {
                 long rowID = postedFile.RowID;
                 string type = postedFile.Type;
                 string desc = postedFile.Desc;
+                DocumentStatus? recStatus = postedFile.RecStatus;
+                DocumentSizeType? sizeType = postedFile.SizeType;
                 RecordStatus recordStatus = postedFile.RecordStatus;
                 string refTable = postedFile.RefTable;
                 long refRID = postedFile.RefRID;
-                taskList.Add(Task<long?>.Factory.StartNew(() => SetDocument(refRID, refTable, pCategory, string.IsNullOrWhiteSpace(postedFile.File) ? null : Convert.FromBase64String(postedFile.File), postedFile.FileName, rowID, type, desc, recordStatus, cageCodeIn, currentTime, pUpdBy)));
+                taskList.Add(Task<long?>.Factory.StartNew(() => SetDocument(refRID, refTable, pCategory, string.IsNullOrWhiteSpace(postedFile.File) ? null : Convert.FromBase64String(postedFile.File), postedFile.FileName, rowID, type, desc, recStatus, sizeType, recordStatus, cageCodeIn, currentTime, pUpdBy)));
                 Thread.Sleep(1000);//avoid same Guids when generating a new guid at the same time
             }
             return await Task.WhenAll(taskList.ToArray()).ContinueWith(rowIDs => rowIDs.Result.Where(r => r.HasValue).Select(r => r.Value).ToList());
         }
 
-        private long? SetDocument(long pRefRID, string pRefTable, string pCategory, byte[] pFile, string pFileName, long pRowID, string pType, string pDesc, RecordStatus pRecordStatus, string pCageCodeIn, DateTime pCurrentTime, long pUpdBy) {
+        private long? SetDocument(long pRefRID, string pRefTable, string pCategory, byte[] pFile, string pFileName, long pRowID, string pType, string pDesc, DocumentStatus? pStatus, DocumentSizeType? pSizeType, RecordStatus pRecordStatus, string pCageCodeIn, DateTime pCurrentTime, long pUpdBy) {
             int? pErrCode = null;
             string pMsg = null;
 
@@ -74,6 +76,8 @@ namespace RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc {
                 wUpdDt = pCurrentTime,
                 wCategory = pCategory,
                 wDesc = pDesc ?? string.Empty,
+                wStatus = (char?)pStatus,
+                wSizeType = (char?)pSizeType,
                 wDocExt = ext.Length > 1 ? ext.Substring(1) : ext,
                 wDocName = Path.GetFileNameWithoutExtension(pFileName),
                 wUpdBy = pUpdBy,
