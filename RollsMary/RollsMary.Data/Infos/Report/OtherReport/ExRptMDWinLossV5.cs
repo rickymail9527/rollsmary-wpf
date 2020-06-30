@@ -9259,7 +9259,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                     _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentInfo + " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
 
-                    if (i % 2 == 0) {
+                    if (i % 2 != 0) {
                         FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
                         550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                     } else {
@@ -9415,7 +9415,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                         _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == _lstUpLvAgentBossInfo[0].wAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
 
-                        if (i % 2 == 0) {
+                        if (i % 2 != 0) {
                             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
                             550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                         } else {
@@ -9481,7 +9481,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                         _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
 
-                        if (i % 2 == 0) {
+                        if (i % 2 != 0) {
                             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
                             550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                         } else {
