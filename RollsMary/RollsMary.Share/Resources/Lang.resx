@@ -34267,4 +34267,10 @@
   <data name="global_txtCash_CH_Penalty" xml:space="preserve">
     <value>個人借貸利息到期日</value>
   </data>
+  <data name="wIOUPenalty_CH_ExpiryDate" xml:space="preserve">
+    <value>個人借貸到期日</value>
+  </data>
+  <data name="txtBorrowerDate_CH" xml:space="preserve">
+    <value>借款日期</value>
+  </data>
 </root>
