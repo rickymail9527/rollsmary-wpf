@@ -40,6 +40,8 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupNameCardViewModel>();
                 SimpleIoc.Default.Register<Popup.PopCustomerRemarkViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupDeviceSelectorViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupCRMPreferenceProfileSettingViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupCRMPreferenceProfileNewSettingViewModel>();
 
 
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListViewModel>();
@@ -99,6 +101,8 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV3ViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupExpenseSMSPreviewViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupModifyBenefitsViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupCRMPreferenceProfileSettingViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupCRMPreferenceProfileNewSettingViewModel>();
                 //   SimpleIoc.Default.Register<UserControls.UcAgentViewV2Model>();
 
                 SimpleIoc.Default.Register<Popup.PopupMessageQRCodeViewModel>();
@@ -384,6 +388,20 @@ namespace RollsMary.Base.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        public static Popup.PopupCRMPreferenceProfileSettingViewModel PopupCRMPreferenceProfileSettingView(string pKey)
+        {
+            string _key = Func.Get_RealKey<Popup.PopupCRMPreferenceProfileSettingViewModel>(pKey);
+            Popup.PopupCRMPreferenceProfileSettingViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupCRMPreferenceProfileSettingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static Popup.PopupCRMPreferenceProfileNewSettingViewModel PopupCRMPreferenceProfileNewSettingView(string pKey)
+        {
+            string _key = Func.Get_RealKey<Popup.PopupCRMPreferenceProfileNewSettingViewModel>(pKey);
+            Popup.PopupCRMPreferenceProfileNewSettingViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupCRMPreferenceProfileNewSettingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.BaseRepository>();
@@ -426,6 +444,8 @@ namespace RollsMary.Base.ViewModel {
             SimpleIoc.Default.Unregister<CRMDashboard.UCMDAgentListV3ViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupExpenseSMSPreviewViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupModifyBenefitsViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupCRMPreferenceProfileSettingViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupCRMPreferenceProfileNewSettingViewModel>();
             //     SimpleIoc.Default.Unregister<UserControls.UcAgentViewV2Model>();
 
 
