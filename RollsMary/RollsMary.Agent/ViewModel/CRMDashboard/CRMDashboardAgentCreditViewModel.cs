@@ -1273,6 +1273,12 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                     break;
 
+                case "Dev_PopCS_CI_wIOUPenalty_CH"://OP#38950 新增現金M單利息到期日  
+                    var wIOUPenalty_CHDataSet = new List<object>(Call_GetAgentSummaryCredit_IOUPenalty_V2(UcPopUpControlObject.pValue, 'N', "CH", SelectedCurrency).wLst);
+                    UcPopUpControlObject.pObject = wIOUPenalty_CHDataSet;
+                    PopUp_page(UcPopUpControlObject);
+
+                    break;
                 case "Dev_PopCS_CI_wIOUPenalty_F":
                     var wIOUPenalty_FDataSet = new List<object>(Call_GetAgentSummaryCredit_IOUPenalty_V2(UcPopUpControlObject.pValue, 'N', "F", SelectedCurrency).wLst);
                     UcPopUpControlObject.pObject = wIOUPenalty_FDataSet;

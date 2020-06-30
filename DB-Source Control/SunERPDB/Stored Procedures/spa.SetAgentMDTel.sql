@@ -7,6 +7,7 @@ CREATE PROCEDURE [spa].[SetAgentMDTel]
 (
 	@pXML		    XML,
 	@pMainCompNo	INT,
+	@pUpdBy			BIGINT,
 	@pNonceToken	VARCHAR(64), 
 	@pErrCode		INT = 0 OUTPUT,
 	@pErrMsg		NVARCHAR(200) OUTPUT,
@@ -52,7 +53,7 @@ BEGIN
 		WITH (
 			RowID BIGINT, 
 			RefRID BIGINT, 
-			Type VARCHAR(10), 
+			RecType VARCHAR(10), 
 			DialCode VARCHAR(5), 
 			Tel VARCHAR(20), 
 			Seq INT,
@@ -60,8 +61,7 @@ BEGIN
 			Relation varchar(15),
 			RecordState VARCHAR(1)
 		)
-					    
-
+					   
 	
 	    IF @sBeginTranCount = 0 BEGIN
 	        BEGIN TRAN
@@ -86,10 +86,10 @@ BEGIN
 						INNER JOIN RollsMary.dbo.mCountry mc ON mc.RowID = ct.RowID
 					)
 					INSERT INTO 
-						[dbo].[AgentMDTel](RowID, RefRID, Type,  DialCode, Tel, Seq, CountryCode, Relation)
+						[dbo].[AgentMDTel](RowID, RefRID, RecType,  DialCode, Tel, Seq, CountryCode, Relation, CrtBy, CrtDt, UpdBy, UpdDt, RecStatus)
 					SELECT
-							@sRowID, dss.RefRID, dss.Type, dss.DialCode, dss.Tel, ISNULL(dss.Seq, 0), IIF(ISNULL(dss.CountryCode,'') = '', c.wCountryCode, dss.CountryCode),
-							Relation
+							@sRowID, dss.RefRID, dss.RecType, dss.DialCode, dss.Tel, ISNULL(dss.Seq, 0), IIF(ISNULL(dss.CountryCode,'') = '', c.wCountryCode, dss.CountryCode),
+							Relation, @pUpdBy, @sUpdDt, @pUpdBy, @sUpdDt, 'A'
 					FROM
 						#sDataSet_SetAgentMDTel dss
 					LEFT JOIN cteCountry c ON c.wDialCode = dss.DialCode
@@ -113,12 +113,14 @@ BEGIN
 						ct
 					SET
 						RefRID = tmp.RefRID, 
-						RecType = tmp.Type,
+						RecType = tmp.RecType,
 						DialCode = tmp.DialCode, 
 						Tel = tmp.Tel, 
 						ct.Seq = ISNULL(tmp.Seq, ct.Seq), 
 						CountryCode = IIF(ISNULL(tmp.CountryCode,'') = '', c.wCountryCode, tmp.CountryCode),
-						Relation = tmp.Relation
+						Relation = tmp.Relation,
+						UpdBy = @pUpdBy,
+						UpdDt = @sUpdDt
 					FROM
 	            		[dbo].[AgentMDTel] ct 
 					INNER JOIN
@@ -131,7 +133,12 @@ BEGIN
 
 					--Delete mean update wExpireDate to now
 
-					DELETE ct
+					UPDATE 
+						ct
+					SET
+						RecStatus = 'T',
+						UpdBy = @pUpdBy,
+						UpdDt = @sUpdDt
 					FROM 							
 	            		[dbo].[AgentMDTel] ct 
 					INNER JOIN

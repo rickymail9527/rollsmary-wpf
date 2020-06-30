@@ -4,7 +4,7 @@ using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
 using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 using System.Linq;
 
-namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
+namespace RollsMary.WebAPI.SUN.Validator.AgentMD {
     public class SetEAgentMDLoyaltyRatingRtValidator : AbstractValidator<SetEAgentMDLoyaltyRatingRt> {
         private IOptionListService _optionListService;
 

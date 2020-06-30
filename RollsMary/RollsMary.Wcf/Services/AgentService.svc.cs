@@ -165,7 +165,7 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = new List<Data.DataContext.AgentContext.GetCustWinLossTranListResult>();
+                _rp.wLst = new List<Data.DataContext.SUNERP.AgentContext.GetCustWinLossTranListResult>();
             }
 
             return _rp;

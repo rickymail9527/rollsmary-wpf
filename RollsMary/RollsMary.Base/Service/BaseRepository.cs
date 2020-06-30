@@ -2517,6 +2517,19 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public async Task<GetBPlayTranDtl_BaseRp> GetBPlayTranDtl_BaseAsync(GetBPlayTranDtl_BaseRt pRt) {
+            GetBPlayTranDtl_BaseRp _rtn = new GetBPlayTranDtl_BaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBPlayTranDtl_BaseAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
         #region "SUNERP"
         public async Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt) {
             GetDocumentByCategoryDocTypeRp _rtn = new GetDocumentByCategoryDocTypeRp();

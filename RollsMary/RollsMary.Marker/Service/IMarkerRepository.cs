@@ -1,6 +1,6 @@
-﻿using RollsMary.Marker.MarkerService;
+﻿using System.Threading.Tasks;
+using RollsMary.Marker.MarkerService;
 using RollsMary.Share.Global.Constants;
-using System.Threading.Tasks;
 
 namespace RollsMary.Marker.Service {
     public interface IMarkerRepository {
@@ -128,6 +128,8 @@ namespace RollsMary.Marker.Service {
         Task<GetCreditTranPresetByRowIDRp> GetCreditTranPresetByRowID(GetByRowIdRt pRt);
 
         Task<SetCreditTranPresetRp> SetCreditTranPreset(SetCreditTranPresetRt pRt);
+
+        Task<SetCreditTranPresetAmtDateExtendRp> SetCreditTranPresetAmtDateExtend(SetCreditTranPresetAmtDateExtendRt pRt);
         GetTelebetTranDtlRp GetTelebetTranDtl(GetTelebetTranDtlRt pRt);
         SetTelebetTranDtlRp SetTelebetTranDtl(GetTelebetTranDtlResult pData, char pActionType);
 

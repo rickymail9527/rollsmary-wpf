@@ -2111,6 +2111,7 @@ namespace RollsMary.WebAPI.SUN.Models {
     }
 
     public class SUN_GetAgent_ExistRp : WsMsg {
+        public string AgentCodeIn { get; set; }
         public string IsAgentExist { get; set; }
         public string IsStoreCard { get; set; }
     }
