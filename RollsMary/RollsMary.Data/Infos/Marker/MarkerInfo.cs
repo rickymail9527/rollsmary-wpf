@@ -1,17 +1,17 @@
-﻿using AcsFabric.Data.Helper;
-using Newtonsoft.Json;
-using RollsMary.Data.DataContext.MarkerContext;
-using RollsMary.Data.RequestModels;
-using RollsMary.Data.RequestModels.Marker;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Text;
 using System.Xml.Linq;
+using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
+using RollsMary.Data.DataContext.MarkerContext;
+using RollsMary.Data.RequestModels;
+using RollsMary.Data.RequestModels.Marker;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Data.Infos.Marker {
     public class MarkerInfo {
@@ -1329,6 +1329,27 @@ namespace RollsMary.Data.Infos.Marker {
             }
         }
 
+        public List<SetCreditTranPresetAmtDateExtendResult> SetCreditTranPresetAmtDateExtend(SetCreditTranPresetAmtDateExtendRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetCreditTranPresetAmtDateExtendResult> _rtn = new List<SetCreditTranPresetAmtDateExtendResult>();
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCreditTranPresetByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtn = _dc.SetCreditTranPresetAmtDateExtend(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetTelebetTranDtlResult> GetTelebetTranDtl(GetTelebetTranDtlRt pRt, ref string pMsg) {
 
             List<GetTelebetTranDtlResult> _rtnList = null;
@@ -1430,7 +1451,7 @@ namespace RollsMary.Data.Infos.Marker {
             try {
                 using (MarkerDataContext _dc = new MarkerDataContext(SUNERPRptConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetCreditApplicationList(pRt.pAgentCodeIn, pRt.pCreditType, string.Join("|", pRt.pRecStatusKeys.Select(r => ((char)r).ToString())), pRt.pIsCompleted).ToList();
+                    _rtn = _dc.GetCreditApplicationList(pRt.pAgentCodeIn, pRt.pSubRecType, string.Join("|", pRt.pRecStatusKeys.Select(r => ((char)r).ToString())), pRt.pIsCompleted).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {

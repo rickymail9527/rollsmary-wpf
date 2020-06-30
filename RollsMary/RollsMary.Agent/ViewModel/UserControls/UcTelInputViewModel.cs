@@ -49,6 +49,9 @@ namespace RollsMary.Agent.ViewModel.UserControls {
         #region Function
 
         public void AddData(UcTelInputModel item) {
+            if (InputDataList == null) {
+                InputDataList = new ObservableCollection<dynamic>();
+            }
             InputDataList.Add(item);
             RaisePropertyChanged("InputDataList");
         }

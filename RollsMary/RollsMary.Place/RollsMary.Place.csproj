@@ -79,7 +79,9 @@
     <Reference Include="CefSharp.Wpf">
       <HintPath>..\packages\CefSharp.Wpf.69.0.0\CefSharp\x86\CefSharp.Wpf.dll</HintPath>
     </Reference>
-    <Reference Include="FontAwesome.WPF, Version=4.5.0.37524, Culture=neutral, PublicKeyToken=0758b07a11a4f466, processorArchitecture=MSIL" />
+    <Reference Include="FontAwesome.WPF, Version=4.5.0.37524, Culture=neutral, PublicKeyToken=0758b07a11a4f466, processorArchitecture=MSIL">
+      <HintPath>..\Libs\FontAwesome.WPF.dll</HintPath>
+    </Reference>
     <Reference Include="GalaSoft.MvvmLight">
       <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
     </Reference>
@@ -161,6 +163,7 @@
     <Compile Include="Service\IPlaceRepository.cs" />
     <Compile Include="ViewModel\CefTableFollowManagementViewModel.cs" />
     <Compile Include="ViewModel\FoodCategorySettingCefViewModel.cs" />
+    <Compile Include="ViewModel\PitInfoManagementCefViewModel.cs" />
     <Compile Include="ViewModel\PitSupportCefViewModel.cs" />
     <Compile Include="ViewModel\PitCefViewModel.cs" />
     <Compile Include="ViewModel\CefPitRegisterViewModel.cs" />
@@ -200,6 +203,9 @@
     </Compile>
     <Compile Include="View\FoodCategorySettingCefView.xaml.cs">
       <DependentUpon>FoodCategorySettingCefView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PitInfoManagementCefView.xaml.cs">
+      <DependentUpon>PitInfoManagementCefView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PitSupportCefView.xaml.cs">
       <DependentUpon>PitSupportCefView.xaml</DependentUpon>
@@ -772,6 +778,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\FoodCategorySettingCefView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PitInfoManagementCefView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

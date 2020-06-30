@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Printing;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -12,6 +15,7 @@ using System.Web.Http.Results;
 using System.Xml.Linq;
 using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
+using QRCoder;
 using RollsMary.Data.Infos.IVR;
 using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.RequestModels.SMS;
@@ -28,7 +32,10 @@ using RollsMary.WebAPI.SC.DataContext.RequestModel;
 using RollsMary.WebAPI.SC.DataContext.Rollsmary_SyncDataContext;
 using RollsMary.WebAPI.SC.Models;
 using RollsMary.WebAPI.SC.Models.RequestModel;
+using RollsMary.WebAPI.SC.Models.ResponseModel;
 using RollsMary.WebAPI.SC.Service;
+using RollsMary.Share.Resources;
+using Newtonsoft.Json.Linq;
 
 namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
@@ -299,7 +306,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: sys_function ";
                         _isValid = false;
-                    } else if (new string[] { "BTM" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                    } else if (new string[] { "BTM", "SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
                         string[] tokenParams;
                         string token = _rp.BTM_SubmitExpense_Data[0].token;
 
@@ -333,7 +340,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE", "SYNC_EXPENSE_V2", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
-                        && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
+                        && !(new string[] { "BTM", "SUNPOS"}.Contains(_rp.sys_source)  && _rp.sys_function == "QR_EXPENSE")
                         ) {
                         _rtn.wMsgNo = 20000004;
                         _rtn.wSuccess = false;
@@ -395,7 +402,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     //Add verify_digits
                     if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET", "RESERVATION_IVR" }.Contains(_rp.sys_function)) ||
                             (_rp.sys_source == "SUNTRIP" && new string[] { "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function)) ||
-                            (_rp.sys_source == "BTM" && new string[] { "QR_EXPENSE" }.Contains(_rp.sys_function))) {
+                            (new string[] { "BTM", "SUNPOS" }.Contains(_rp.sys_source) && new string[] { "QR_EXPENSE" }.Contains(_rp.sys_function))) {
                         if (_ivr != null) {
                             if (!string.IsNullOrEmpty(_ivr.wIVRPwd)) {
                                 _rp.verify_digits = Share.Global.Func.GetVerifyDigits(_ivr.wIVRPwd, 4, IVRType.CHECKING_PWD);
@@ -419,7 +426,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     }
 
                     //如果TOKEN 綁定個個REQUEST ID 未用過先可以GET 新REQUEST ID
-                    if (new string[] { "BTM" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                    if (new string[] { "BTM", "SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
 
                         try {
                             string pToken = _rp.BTM_SubmitExpense_Data[0].token;
@@ -472,7 +479,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                          "SET_AG_SELF_CONDITIONSET","SET_AG_DOWN_CONDITIONSET","SET_AG_HOLD_CHIP_TRAN","SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET"}.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE_V2" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
-                        && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
+                        && !(new string[] { "BTM", "SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE")
                         ) {
                             //_smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
                             if (_rp.dial_code == "86")
@@ -559,6 +566,15 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                             _webApiInfo.SetPostrUrlLog("BTM_QRCODE_REQUEST", _RequestAppsExpense_url, _postData, _res, _rec.wRequestID);
 
+
+                            _webApiInfo.SetQRCodeToken(_rp.agentcodein, Convert.ToDateTime(tokenParams[3]).ToString("yyyyMMddHHmmssfffffff"), _rec.wRequestID, ref __errNo, ref __errMsg);
+                        }
+
+                        if (new string[] { "SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                            string pToken = _rp.BTM_SubmitExpense_Data[0].token;
+                            string[] tokenParams;
+                            tokenParams = Func.DecryptAgentQRCode(pToken);
+                            string pDeviceId = tokenParams[5];
 
                             _webApiInfo.SetQRCodeToken(_rp.agentcodein, Convert.ToDateTime(tokenParams[3]).ToString("yyyyMMddHHmmssfffffff"), _rec.wRequestID, ref __errNo, ref __errMsg);
                         }
@@ -723,7 +739,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                             _rp.wIVRPassword = Share.Helper.API_Cryptography.Encrypt(__publickey_SUN, _symCrpt.Decrypt(_request.wIVRPwd));
 
-                        } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN", "SUNTRIP", "BTM" }.Contains(_systemCode)
+                        } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN", "SUNTRIP", "BTM", "SUNPOS" }.Contains(_systemCode)
                             && !new string[] { "SYNC_EXPENSE_V2", "SETEXPTRANSFER_V2", "QR_EXPENSE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT",
                              "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE","SET_AG_BPLAYRATIO","SET_AG_BPLAYRATIO_COMP","SET_AG_SELF_CONDITIONSET","SET_AG_DOWN_CONDITIONSET","SET_AG_HOLD_CHIP_TRAN","SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET"}.Contains(_actionName)) {
                             _rtn.wMsgNo = 20000008;
@@ -750,7 +766,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         }
 
 
-                        if (new string[] { "BTM" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                        if (new string[] { "BTM", "SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
                             //Check eQRCodeToken wGuid & wRequestId is correct ?
                             try {
                                 string[] tokenParams;
@@ -816,6 +832,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             _CheckOTP = false;
                             break;
                         case "BTM":
+                        case "SUNPOS":
                             _privatekey = __privatekey_BTM;
                             _CheckOTP = false;
                             if (new string[] { "QR_EXPENSE" }.Contains(_actionName)) {
@@ -1087,8 +1104,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                     wAgentCodeIn = Subitem.wAgentCodeIn,
                                                     wCName = Subitem.wCName,
                                                     wAmount = Subitem.wAmount,
-                                                    wCurrCode = Subitem.wCurrCode,
-                                                    wLocation = Subitem.wLocation
+                                                    wCurrCode = Subitem.wCurrCode
                                                 });
 
                                             }
@@ -1101,8 +1117,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             pRequestID = _rp.wRequestID,
                                             pLicense_Key = _rp.license_key,
                                             pTransferModel_FM = _fromData,
-                                            pTransferModel_TO = _toData,
-                                            pTransferModel_Preview = _requestData.SUN_SetTransferCentre_Preview
+                                            pTransferModel_TO = _toData
                                         }, ref __errNo, ref __errMsg);
 
                                         _transferCentreModel = _transferCentreResultLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTransferCentreModel>()).ToList();
@@ -1310,8 +1325,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 _sMSGroupTypeLst.Add(new Option() { Key = item.wCode, Title = item.wTitle });
                                             }
                                             foreach (var item in _sMSGroupTypeLst) {
-                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "SMS_UO", wStatus = 'A', RecordState = "I" });
-                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A', RecordState = "I" });
+                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "SMS_UO", wStatus = 'A', RecordState = "I", wUpdBy = 1000000000 });
+                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A', RecordState = "I", wUpdBy = 1000000000 });
                                             }
 
                                             //Generate CountryCode List
@@ -1321,29 +1336,32 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             List<GetUsrSMSTel_ByUserModel> _usrSMSTelChangeList = new List<GetUsrSMSTel_ByUserModel>();
                                             GetUsrSMSTel_ByUserModel _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel();
 
-                                            if (!string.IsNullOrWhiteSpace(_saad.pAuthIdentity) && !string.IsNullOrWhiteSpace(_saad.pAuthIdentity)) {
-                                                _usrSMSTelChangeListItem.RowID = 0;
-                                                _usrSMSTelChangeListItem.wAgentCodeIn = ".";
-                                                _usrSMSTelChangeListItem.wSMSGrp = "TEL_GRP_TEL";
-                                                _usrSMSTelChangeListItem.wType = "AUTH";
-                                                _usrSMSTelChangeListItem.RecordState = "I";
+                                            _usrSMSTelChangeListItem.RowID = 0;
+                                            _usrSMSTelChangeListItem.wAgentCodeIn = ".";
+                                            _usrSMSTelChangeListItem.wSMSGrp = "TEL_GRP_APP";
+                                            _usrSMSTelChangeListItem.wType = "AUTH";
+                                            _usrSMSTelChangeListItem.RecordState = "I";
 
-                                                for (int i = 0; i < _byTel.Length; i++) {
-                                                    _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
-                                                        RowID = 0,
-                                                        wAgentCodeIn = "",
-                                                        wSMSGrp = "TEL_GRP_TEL",
-                                                        wType = "AUTH",
-                                                        RecordState = "I",
-                                                        wDialCode = _byTelCode[i],
-                                                        wTel = _byTel[i],
-                                                        wCountryCode = _getCountryCode.First(item => item.wDialCode == Int32.Parse(_byTelCode[i])).wCountryCode
+                                            for (int i = 0; i < _byTel.Length; i++) {
+                                                //if ((_byTelCode[i] == "852" && _byTel[i].Length != 8) || (_byTelCode[i] == "86" && (_byTel[i].Length != 7 && _byTel[i].Length != 8 && _byTel[i].Length != 11))) {
+                                                //    ShowMessage(DialogType.Error, Lang.msg_IncorrectLengthofTelNo);
+                                                //    return false;
+                                                //}
 
-                                                    };
-                                                    _usrSMSTelChangeList.Add(_usrSMSTelChangeListItem);
-                                                }
+                                                _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
+                                                    RowID = 0,
+                                                    wAgentCodeIn = "",
+                                                    wSMSGrp = "TEL_GRP_APP",
+                                                    wType = "AUTH",
+                                                    RecordState = "I",
+                                                    wDialCode = _byTelCode[i],
+                                                    wTel = _byTel[i],
+                                                    wCountryCode = _getCountryCode.First(item => item.wDialCode == Int32.Parse(_byTelCode[i])).wCountryCode
 
+                                                };
+                                                _usrSMSTelChangeList.Add(_usrSMSTelChangeListItem);
                                             }
+
 
                                             //Generate AgentDtlResult
                                             GetAgent_ByKeyResult _agentDtlResult = new GetAgent_ByKeyResult();
@@ -1358,8 +1376,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wStatus = 'A',
                                                 wType = _saad.pAgentType,
                                                 wCompNo = 95,
-                                                wSex = _saad.pSex,
-                                                wLang1 = _saad.pLang,
+                                                wSex = ' ',
+                                                wLang1 = "CN",
                                                 wLang2 = "EN",
                                                 wCageCodeIn = "9500000001",
                                                 wGroupNo = UpLvAgent.wGroupNo,
@@ -1400,11 +1418,11 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wNickName = _saad.pNickName,
                                                 wAuthIdentity = "APPSAUTH",
                                                 wAgentType = _saad.pAgentType,
-                                                wIDType = _saad.pIdCardType,
-                                                wIDNo = _saad.pIdCardNo,
+                                                wIDType = "",
+                                                wIDNo = "",
                                                 wUpdBy = 1000000000,
                                                 wSync_IMMEDIATE = "Y",
-                                                wPassptExpiry = _saad.pIdExpireDate
+                                                wPassptExpiry = null//_saad.pIdExpireDate
                                             };
                                             _agentDtlResult.wType = "AUTH";
                                             _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
@@ -2273,7 +2291,84 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                                 _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                 break;
+
+                            case "SUNPOS":
+                                switch (_requestData.sys_function) {
+                                    case "QR_EXPENSE":
+                                        #region QR_EXPENSE
+                                        int? _rtnErrCd = 0;
+                                        string _rtnMsg = string.Empty;
+                                        var requestSubData = _requestData.BTM_SubmitExpense_Data.FirstOrDefault();
+                                        if (requestSubData != null) {
+                                            BTMExpenseService expenseService = new BTMExpenseService();
+                                            SC_NotifyExpenseRt request = new SC_NotifyExpenseRt();
+
+                                            try {
+                                                BTMSubmitExpenseRt _rt = new BTMSubmitExpenseRt() {
+                                                    wAgentCodeIn = _requestData.agentcodein,
+                                                    wRequestAgentCodeIn = requestSubData.agent_codein,
+                                                    wType = (EXP_TYPE_CODE)Enum.Parse(typeof(EXP_TYPE_CODE), requestSubData.tx_type, true),
+                                                    wCurrCode = requestSubData.currency,
+                                                    wExpenseAmount = requestSubData.amount,
+                                                    wRemark = requestSubData.exp_remarks,
+                                                    wExpLocation = requestSubData.pos_position,
+                                                    wCardCodeIn = requestSubData.btm_card_no
+                                                };
+
+                                                using (ApiSCDataContext _dc = new ApiSCDataContext(__cs)) {
+                                                    _dc.SUNPOS_SetExpTran(_rt.wAgentCodeIn, _rt.wRequestAgentCodeIn, _rt.wType.ToString(), _rt.wCurrCode, _rt.wExpenseAmount, _rt.wRemark, _rt.wExpLocation, _rt.wCardCodeIn, ref _rtnErrCd, ref _rtnMsg);
+                                                }
+                                                if (_rtnErrCd == 0) {
+                                                    _rtn.wStatus = "OK";
+                                                    _rtn.wStatusMsg = "SUNPOS Expense Transfered";
+                                                    _rtn.wMsgNo = 0;
+                                                    _rtn.wSuccess = true;
+                                                    _rtn.wMsg = "Success";
+
+                                                    _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                } else {
+                                                    _rtn.wStatus = "SUNPOS SetExpTransfer Failed";
+                                                    _rtn.wStatusMsg = "All Password OK But SUNPOS_SetExpTransfer Failed";
+                                                    _rtn.wMsgNo = _rtnErrCd ?? 999;
+                                                    _rtn.wSuccess = false;
+                                                    _rtn.wMsg += _rtnMsg;
+                                                    _isValid = false;
+
+                                                    _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                                }
+
+                                                request.requestId = _rp.wRequestID;
+                                                request.code = _rtn.wMsgNo;
+
+                                                //expenseService.NotifyExpense(request, ref __errMsg);
+                                            } catch (Exception _ex) {
+                                                _rtn.wStatus = "SUNPOS SetExpTransfer Failed";
+                                                _rtn.wStatusMsg = "All Password OK But SUNPOS_SetExpTransfer Failed";
+                                                _rtn.wMsgNo = _rtnErrCd ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += _ex.Message;
+                                                _isValid = false;
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+
+                                                request.requestId = _rp.wRequestID;
+                                                request.code = _rtn.wMsgNo;
+                                                //expenseService.NotifyExpense(request, ref __errMsg);
+                                            }
+                                        } else {
+                                            _rtn.wStatus = "SUNPOS SetExpTransfer Failed";
+                                            _rtn.wStatusMsg = "All Password OK But SUNPOS_SetExpTransfer Failed due to null BTM_SubmitExpense_Data";
+                                            _rtn.wMsgNo = 999;
+                                            _rtn.wSuccess = false;
+                                            _rtn.wMsg += "BTM_SubmitExpense_Data cannot be null.";
+                                            _isValid = false;
+                                        }
+                                        #endregion
+                                        break;
+                                }
+                                break;
                             case "BTM":
+                            
                                 switch (_requestData.sys_function) {
                                     case "QR_EXPENSE":
                                         #region QR_EXPENSE
@@ -2492,6 +2587,53 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
             return _rtn;
 
+        }
+
+        //------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public SC_SetVerifyAllPass SetVerifyAllPass_Ext(SetVerifyAllPassLst_Ext pData) {
+            SC_SetVerifyAllPass _rtn = new SC_SetVerifyAllPass();
+
+            //orther party direct call with sctoken + pin
+            string _sctoken_str = "";
+            try {
+                _sctoken_str = API_Cryptography.Decrypt(__privatekey_SCService, pData.sctoken);
+            } catch (Exception ex) {
+
+                _rtn.wMsgNo = 999;
+                _rtn.wSuccess = false;
+                _rtn.wMsg += ex.Message;
+
+                return _rtn;
+            }
+            
+            var _sctoken_json = JsonConvert.DeserializeObject<dynamic>(_sctoken_str);
+
+            SetVerifyAllPassLst _data = new SetVerifyAllPassLst() {
+                license_key = "42e1b32782cf58bc453499d5177c6c7d"
+                , sys_source = _sctoken_json["ss"]
+                , sys_function = _sctoken_json["sf"]
+                , wRequestID = _sctoken_json["requestId"]
+                , wIVRPassword = pData.wIVRPassword
+            };
+
+            if (_sctoken_json["ss"] != "SUNPOS" && _sctoken_json["sf"] != "QR_EXPENSE") {
+                _rtn.wMsgNo = 999;
+                _rtn.wSuccess = false;
+                _rtn.wMsg += "Type not support";
+
+                return _rtn;
+            }
+
+            try {
+                _rtn = SetVerifyAllPass("", _data);
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
         }
 
         //------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -3855,7 +3997,6 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         /// <param name="pRt"></param>
         /// <returns></returns>
         [HttpPost]
-        [EnableCors(origins: "*", headers: "*", methods: "*")]
         public SUN_GetAllowTransferLocationRp SUN_GetAllowTransferLocation(SUN_GetAllowTransferLocationRt pRt) {
             string _rtnMsg = string.Empty;
             SUN_GetAllowTransferLocationRp _rtn = new SUN_GetAllowTransferLocationRp();
@@ -3882,14 +4023,11 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         /// <param name="pRt"></param>
         /// <returns></returns>
         [HttpPost]
-        [EnableCors(origins: "*", headers: "*", methods: "*")]
         public SUN_GetTransferPreviewRp SUN_GetTransferPreview(SetRequest pRt) {
             string _rtnMsg = string.Empty;
             int? _rtnCode = 0;
             SUN_GetTransferPreviewRp _rtn = new SUN_GetTransferPreviewRp();
             try {
-
-                SUN_SetTransferCentreRt _rt = new SUN_SetTransferCentreRt();
 
                 string _SunAppsUpdateBy;
                 _SunAppsUpdateBy = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "SUNAPP_USER_RID" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
@@ -3946,6 +4084,334 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
+        }
+
+        [HttpPost]
+        public WsMsg SC_PrintQRCode_Pit(SC_PrintQRCode_PitRt pRt) {
+            WsMsg _rtn = new WsMsg() { wSuccess = true };
+
+            try {
+
+                SC_GetDeviceListRt _rt = new SC_GetDeviceListRt() { pCageCodeIn = pRt.pCageCodeIn, pUsageType = "PITQR", pStatus = 'A' };
+                List<SC_GetDeviceListResult> _device_lst = _webApiInfo.SC_GetDeviceList(_rt);
+
+                if (_device_lst.Count() > 0) {
+
+                    QRCode _qrCode = Utils.StringToQRCode(pRt.pQRStr);
+                    string PrintText = "";
+
+                    PrintDocument p = new PrintDocument();
+
+                    PrinterSettings printer = new PrinterSettings();
+                    printer.PrinterName = _device_lst.FirstOrDefault().wDeviceID;
+
+
+                    int logo_Header_width = 270;
+                    int logo_Header_height = 99;
+
+                    int logo_width = 24;
+                    int logo_height = 24;
+
+                    Bitmap OrgHeadericons = (Bitmap)new Bitmap(Properties.Resources.SC_logo_L_600x220);
+                    Bitmap Headericons = new Bitmap(OrgHeadericons, new System.Drawing.Size(logo_Header_width, logo_Header_height));
+                    Bitmap Orgicons = (Bitmap)new Bitmap(Properties.Resources.SC_logo_24x24_w);
+                    Bitmap icons = new Bitmap(Orgicons, new System.Drawing.Size(logo_width, logo_height));
+
+                    var bitmapImg = _qrCode.GetGraphic(3);
+
+                    //DEMO
+                    //if (string.IsNullOrEmpty(pRt.pAgentCode)) {
+                    //    pRt.pAgentCode = "AA9999";
+                    //}
+                    //if (string.IsNullOrEmpty(pRt.pAgentCName)) {
+                    //    pRt.pAgentCName = "陳大文";
+                    //}
+
+                    string PrintTextHeader = "戶口交易申請";
+                    PrintText += "\r\n戶口 : " + pRt.pAgentCode + "\r\n";
+                    PrintText += "戶口姓名 : " + pRt.pAgentCName;
+                    float printHeigh = 0;
+                    
+
+                    p.PrintPage += delegate (object sender1, PrintPageEventArgs e1) {
+
+                        float printablearea_width = p.DefaultPageSettings.PrintableArea.Width;
+                        float printablearea_height = p.DefaultPageSettings.PrintableArea.Height;
+
+                        //改為用PRINTER 出HEADER LOGO
+                        e1.Graphics.DrawImage(Headericons, new PointF(((printablearea_width - logo_Header_width) / 2), printHeigh));
+                        e1.Graphics.DrawImage(Headericons, new PointF(0, printHeigh));
+                        printHeigh += logo_Header_height + 10;
+
+
+                        var sizeH = e1.Graphics.MeasureString(PrintTextHeader, new Font("Microsoft JhengHei UI", 14, FontStyle.Bold));
+                        e1.Graphics.DrawString(PrintTextHeader, new Font("Microsoft JhengHei UI", 14, FontStyle.Bold), new SolidBrush(System.Drawing.Color.Black)
+                            //左邊
+                            //, new RectangleF(8, printHeigh, printablearea_width, printablearea_height));
+                            //置中
+                            , new RectangleF(((printablearea_width - sizeH.Width) / 2), printHeigh, printablearea_width, printablearea_height));
+                        printHeigh += (sizeH.IsEmpty ? 0 : sizeH.Height);
+
+                        var sizeF = e1.Graphics.MeasureString(PrintText, new Font("Microsoft JhengHei UI", 10, FontStyle.Bold));
+                        e1.Graphics.DrawString(PrintText, new Font("Microsoft JhengHei UI", 10, FontStyle.Bold), new SolidBrush(System.Drawing.Color.Black)
+                            //左邊
+                            //, new RectangleF(10, printHeigh, printablearea_width, printablearea_height));
+                            //置中
+                            , new RectangleF(((printablearea_width - sizeF.Width) / 2), printHeigh, printablearea_width, printablearea_height));
+                        printHeigh += (sizeF.IsEmpty ? 0 : sizeF.Height);
+
+
+                        //左邊
+                        //e1.Graphics.DrawImage(bitmapImg, new PointF(0, printHeigh));
+                        //e1.Graphics.DrawImage(icons, new PointF((bitmapImg.Width + 8 - logo_width) / 2, ((bitmapImg.Height + 8 - logo_height) / 2) + (int)(printHeigh)));
+
+                        //置中
+                        e1.Graphics.DrawImage(bitmapImg, new PointF(((printablearea_width - 8 - bitmapImg.Width) / 2), printHeigh));
+                        e1.Graphics.DrawImage(icons, new PointF((printablearea_width - logo_width) / 2, ((bitmapImg.Height + 8 - logo_height) / 2) + (int)(printHeigh)));
+
+
+                        //var sizeF = e1.Graphics.MeasureString(PrintText, new Font("Noto Sans S Chinese Light", 7));
+
+                        //e1.Graphics.DrawString(PrintText, new Font("Noto Sans S Chinese Light", 7), new SolidBrush(System.Drawing.Color.Black), new RectangleF(0, 0, p.DefaultPageSettings.PrintableArea.Width, p.DefaultPageSettings.PrintableArea.Height));
+                        ////var bitmapImg = _qrCode.GetGraphic(3, System.Drawing.Color.Black, System.Drawing.Color.White, (Bitmap)new Bitmap(Properties.Resources.SC_logo_24X24_2), 20, 1, true);
+                        ////var bitmapImg = _qrCode.GetGraphic(3);
+
+                        //e1.Graphics.DrawImage(bitmapImg, new PointF(0, sizeF.IsEmpty ? 0 : sizeF.Height));
+                        //e1.Graphics.DrawImage(icons, new System.Drawing.Point((bitmapImg.Width + 7 - 24) / 2, (bitmapImg.Height + 7 - 24) / 2));
+
+                        ////e1.Graphics.DrawImage(bitmapImg, new PointF(0, sizeF.IsEmpty ? 0 : sizeF.Height));
+                    };
+
+
+                    if (printer.IsValid) {
+                        p.PrinterSettings = printer;
+                        p.Print();
+
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg = "Cannot connect to Printer";
+                    }
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg = "Printer not set";
+                }
+
+            } catch (Exception ex) {
+                _rtn.wSuccess = false;
+                _rtn.wMsg = ex.Message;
+            }
+
+            return _rtn;
+
+        }
+
+        //SUNPOS--------------------------------------------------------------------------------------------------------------
+        [HttpPost]
+        public JsonResult<SC_GetAgentInfoByQRRp> GetAgentInfoByQR([FromBody] GetAgentInfoByQRRt _pRt) {
+            //Let wQRString to be byte array: AGENT_CODE | Card Code | AGENT_NAME || BTM_CARD_NO || Request Datetime || agentCodeIn
+            string[] parameters = Func.DecryptAgentQRCode(_pRt.wQRString);
+
+            DateTime createdDateTime = DateTime.UtcNow.AddDays(-10);
+
+            if (!string.IsNullOrEmpty(parameters[3])) {
+                createdDateTime = Convert.ToDateTime(parameters[3]);
+            }
+
+
+            SC_GetAgentInfoByQRRp _rtn = new SC_GetAgentInfoByQRRp();
+
+            if (_pRt == null || !ModelState.IsValid) {
+                _rtn.wCode = 0;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+                _rtn.wMsgNo = 0;
+                _rtn.wMsg = "ERR_REQUIRED_ATTR_MISSING";
+
+            } else {
+                try {
+                    if (createdDateTime.AddMinutes(1000) < DateTime.UtcNow.AddHours(8)) {
+                        _rtn.wCode = 20002001;
+                        _rtn.wMessage = "QR code expired";
+                        _rtn.wMsgNo = 20002001;
+                        _rtn.wMsg = "QR code expired";
+                    } else if (string.IsNullOrEmpty(parameters[4])) {
+                        _rtn.wCode = 20002002;
+                        _rtn.wMessage = "Missing AgentCodeIn";
+                        _rtn.wMsgNo = 20002002;
+                        _rtn.wMsg = "Missing AgentCodeIn";
+                    } else {
+                        using (ApiSCDataContext _dc = new ApiSCDataContext(__cs_API)) {
+                            List<SUNPOS_GetAgentInfoByQRResult> _lst = _dc.SUNPOS_GetAgentInfoByQR(long.Parse(parameters[4])).ToList();//use agent code to search agent info
+                            if (_lst != null && _lst.Count() > 0) {
+                                SUNPOS_GetAgentInfoByQRResult _result = new SUNPOS_GetAgentInfoByQRResult();
+                                _result = _lst.FirstOrDefault();
+
+                                _rtn.wAgentCodeIn = _result.wAgentCodeIn;
+                                _rtn.wAgentCodeIn_Auth = _result.wAgentCodeIn_Auth;
+                                _rtn.wAgentCode = _result.wAgentCode;
+                                _rtn.wIdentity = _result.wType;
+                                _rtn.wAgentName = _result.wCName;
+                                _rtn.wAuSunTrip = _result.wAuSunTrip;
+                                _rtn.wAuShopping = _result.wAuShopping;
+                                _rtn.wAuRest = _result.wAuRest;
+                                _rtn.wOutLine = _result.wOutLine;
+                                _rtn.wIVRLocked = _result.wIVRLocked;
+                                _rtn.wCode = 0;
+                                _rtn.wMessage = "Success";
+                            } else {
+                                _rtn.wCode = 20002003;
+                                _rtn.wMessage = "Fail to find the agent";
+                            }
+                        }
+
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("GetAgentInfoByQR", _ex);
+                    _rtn.wCode = 999;
+                    _rtn.wMessage = _ex.Message;
+                }
+            }
+
+            return Json(_rtn);
+        }
+
+        [HttpPost]
+        public JsonResult<SC_CheckExpenseRp> CheckExpense([FromBody] SC_CheckExpenseRt pRt) {
+
+            SC_CheckExpenseRp _rtn = new SC_CheckExpenseRp();
+            //_rtn.wDatetime = DateTime.UtcNow;
+            if (pRt == null || !ModelState.IsValid) {
+                _rtn.wCode = 0;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+
+            } else {
+                try {
+                    using (ApiSCDataContext _dc = new ApiSCDataContext(__cs_API)) {
+                        var result = _dc.SUNPOS_GetCheckExpense(pRt.wRequestId).FirstOrDefault();//use agent code to search agent info
+                        //to be define
+                        if (result != null) {
+                            switch (result.wProcessID) {
+                                case "RESPONSE_SUCCESS":
+                                    _rtn.wCode = 1;
+                                    _rtn.wMessage = "Success";
+                                    break;
+                                case "RESPONSE_ERROR":
+                                    _rtn.wCode = 0;
+                                    _rtn.wMessage = "Error";
+                                    break;
+                                case "REQUEST_CHECKING":
+                                    _rtn.wCode = 1000;
+                                    _rtn.wMessage = Lang.txtRequestChecking;
+                                    break;
+                                //to be further determine.
+                                case "RESPONSE_FAIL":
+                                    _rtn.wCode = 2000;
+                                    _rtn.wMessage = Lang.txtNotEnoughPoint;
+                                    break;
+                            }
+                            if (result.wQueryStr != null) {
+                                var data = (JObject)JsonConvert.DeserializeObject(result.wQueryStr);
+                                if (data != null)
+                                    _rtn.wDetail = data.SelectToken("BTM_SubmitExpense_Data").ToObject<CheckExpenseDetail[]>();
+                            }
+                        } else {
+                            _rtn.wCode = 20000011;
+                            _rtn.wMessage = "RequestID Not Found";
+                        }
+                    }
+
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("CheckExpense", _ex);
+                    _rtn.wCode = 999;
+                    _rtn.wMessage = _ex.Message;
+                }
+            }
+
+            return Json(_rtn);
+        }
+
+        [HttpPost]
+        public JsonResult<SC_CheckAgentPointRp> CheckAgentPoint([FromBody] SC_CheckAgentPointRt pRt) {
+
+            SC_CheckAgentPointRp _rtn = new SC_CheckAgentPointRp();
+            //_rtn.wDatetime = DateTime.UtcNow;
+            if (pRt == null || !ModelState.IsValid || string.IsNullOrEmpty(pRt.wAgentCodeIn)) {
+                _rtn.wCode = 0;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+                _rtn.wMsgNo = 0;
+                _rtn.wMsg = "ERR_REQUIRED_ATTR_MISSING";
+
+            } else {
+                try {
+                    string _yearMth = DateTime.Now.ToString("yyyyMM");
+                    int? _code = 0;
+                    string _msg = "";
+                    decimal pFxRate_HKD = 1;
+                    decimal pFxRate_CNY = 1;
+                    decimal pFxRate_PHP = 1;
+                    decimal pFxRate_AUD = 1;
+                    decimal pFxRate_KRW = 1;
+                    decimal pFxRate_USD = 1;
+
+                    using (ApiSCDataContext _dc = new ApiSCDataContext(__cs_API)) {
+                        List<GetMthEndCurrListResult> _currList = new List<GetMthEndCurrListResult>();
+                        _currList = _dc.GetMthEndCurrList(_yearMth).ToList();
+                        if (_currList != null) {
+                            pFxRate_HKD = _currList.Where(x => x.wCurrCode == "HKD" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            pFxRate_CNY = _currList.Where(x => x.wCurrCode == "CNY" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            pFxRate_PHP = _currList.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            pFxRate_AUD = _currList.Where(x => x.wCurrCode == "AUD" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            pFxRate_KRW = _currList.Where(x => x.wCurrCode == "KRW" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            pFxRate_USD = _currList.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                        }
+
+                        List<GetAgentPointExp_V2Result> _AgentPointExp_V2Result = new List<GetAgentPointExp_V2Result>();
+                        _AgentPointExp_V2Result = _dc.GetAgentPointExp_V2(_yearMth, pRt.wAgentCodeIn, "", ref _code, ref _msg).ToList();
+
+                        _rtn.wOutstandingPoints =
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD);
+
+                        decimal _totalNonSharePoint =
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
+                        _AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD);
+
+                        //OP#23539,消費計算機的問題，如果永利分Column的總數為負數，才需要加到餘額，否則不需要加
+                        if (_totalNonSharePoint < 0) {
+                            _rtn.wOutstandingPoints = _rtn.wOutstandingPoints + _totalNonSharePoint;
+                        }
+
+                        //OP#23539,消費計算機的問題,積分餘額為負數的時候，不需要改變積分餘額的數，改的是購物餘額，詳情看OP#18807
+                        //if (_rtn.wOutstandingPoints < 0)
+                        //    _rtn.wOutstandingPoints *= 0.8m;   //2018-08-29 OP#18807,當有剔卡外消費且積分餘額為負數時，需 *0.8
+
+                        if (_rtn.wOutstandingPoints >= 0) {
+                            _rtn.wOutstandingShoping = _rtn.wOutstandingPoints * 0.8m;   //2018-08-29 OP#18807,當積分餘額為正數時，需 *0.8
+                        } else {
+                            _rtn.wOutstandingShoping = _rtn.wOutstandingPoints;
+                        }
+
+                        if (_code == 0) {
+                            _rtn.wCode = _code ?? 0;
+                            _rtn.wMessage = "";
+                        }
+                    }
+
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("CheckExpense", _ex);
+                    _rtn.wCode = 999;
+                    _rtn.wMessage = _ex.Message;
+                }
+            }
+
+            return Json(_rtn);
         }
 
     }

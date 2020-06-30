@@ -13,7 +13,7 @@ CREATE PROCEDURE [spq].[GetRptMDV4CheckInInfo] (
 )
 AS
 
---DECLARE @pAgentCodeIn VARCHAR(14) = '2900025688'
+--DECLARE @pAgentCodeIn VARCHAR(14) = '2100040755'
 
 BEGIN
     SET NOCOUNT ON;
@@ -257,9 +257,9 @@ BEGIN
 	LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ( ptc.PitTranRID=pt.RowID AND ptc.IsCust='Y' ) 
 	left JOIN dbo.Customer c ON c.RowID=ptc.ReferRID AND ptc.CustType = 'CUST'
     WHERE 1 = 0 AND pt.RecStatus <> 'D'
-	),
-		cteCapitalRemark AS (
-			SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML))		
+	--),
+	--	cteCapitalRemark AS (
+	--		SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML))		
 		)
 	  SELECT RowID	,
 			wRollTranNo	,
@@ -291,7 +291,10 @@ BEGIN
 			wEndTime			 
 	  INTO #sTmpCustWinLossTran
 	  FROM cteData cd
-	  LEFT JOIN cteCapitalRemark cteRemark ON cd.RowID=cteRemark.PitTranRID
+	  CROSS APPLY dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT cd.RowID FOR XML PATH('XML')) AS XML)) AS cteRemark
+	  --LEFT JOIN cteCapitalRemark cteRemark ON cd.RowID=cteRemark.PitTranRID;
+
+	  
 	
 
     SELECT TOP 1
@@ -411,9 +414,9 @@ BEGIN
             WHERE ISNULL(@sTripRid, 0) = 0
                   AND pt.RowID = @sLastWinLossTranRid  
 				  AND pt.RecStatus <> 'D'
-        ),
-		cteCapitalRemark AS (
-			SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML))		
+  --      ),
+		--cteCapitalRemark AS (
+		--	SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML))		
 		)
         INSERT INTO #sTmpCustWinLossTran
         SELECT  RowID	,
@@ -445,7 +448,8 @@ BEGIN
 				wDate	,
 				wEndTime			
         FROM cteData AS d
-		LEFT JOIN cteCapitalRemark cteRemark ON cteRemark.PitTranRID=d.RowID
+		CROSS APPLY dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT d.RowID FOR XML PATH('XML')) AS XML)) AS cteRemark
+		--LEFT JOIN cteCapitalRemark cteRemark ON cteRemark.PitTranRID=d.RowID
         WHERE ISNULL(@sTripRid, 0) = 0;
 
 
@@ -539,10 +543,11 @@ BEGIN
 			left JOIN dbo.Customer c ON c.RowID=ptc.ReferRID AND ptc.CustType = 'CUST'
             WHERE pt.AgentCodeIn = @sAgentCodeIn AND pts.RecStatus='A' AND ptst.RecStatus = 'A'
 			AND pt.RecStatus <>'D'
-		 )	,cteCapitalRemark AS (
-			SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT cteData.RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
+		 --)	,cteCapitalRemark AS (
+			--SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT cteData.RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
 			)  			
-			  SELECT RowID	,
+			  SELECT DISTINCT
+					 RowID	,
 					 wRollTranNo	,
 				 	 wRealStartTime	,
 					 wRealEndTime	,
@@ -573,9 +578,9 @@ BEGIN
 					 wAgentCodeIn	
 			  INTO  #tmpAgentCustWinLoss
 			  FROM cteData cd
-			  LEFT JOIN cteCapitalRemark cteRemark ON  cd.RowID=cteRemark.PitTranRID
+			  CROSS APPLY dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT cd.RowID FOR XML PATH('XML')) AS XML)) AS cteRemark
+			  --LEFT JOIN cteCapitalRemark cteRemark ON  cd.RowID=cteRemark.PitTranRID
 			  
-
 
 
 
@@ -722,8 +727,8 @@ BEGIN
         --FROM dbo.eCustWinLossTran AS cwt WITH (NOLOCK)
         --INNER JOIN #sTmpCustWinLossTran AS stcwlt ON stcwlt.RowID = cwt.RowID
         --WHERE ISNULL(@sTripRid, 0) = 0
-        ),cteCapitalRemark AS (
-			SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
+   --     ),cteCapitalRemark AS (
+			--SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT RowID AS RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
 		),
              cteTmpResult AS
         (
@@ -758,7 +763,8 @@ BEGIN
                    cwt.wCustomerRid,
                    cwt.wDate
             FROM cteData AS cwt WITH (NOLOCK)
-			LEFT JOIN cteCapitalRemark cteRemark ON cteRemark.PitTranRID=cwt.RowID
+			CROSS APPLY dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT cwt.RowID FOR XML PATH('XML')) AS XML)) AS cteRemark
+			--LEFT JOIN cteCapitalRemark cteRemark ON cteRemark.PitTranRID=cwt.RowID
         )
         SELECT ctr.*
         INTO #sCustWinLossTran

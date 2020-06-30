@@ -40,6 +40,8 @@ namespace RollsMary.Base.ViewModel {
             return CreatePopup(typeof(View.Popup.PopupMessageQRCodeView), "Pop_Message", new Model.MessageModel() { bData = pMessage, pMessage = pErrMsg, bType = pErrType, dialogType = pDialogType }, false);
         }
 
-
+        public bool ShowDialogMessage_QRCodeV2(Share.Models.SUNAppQRCodeModel pMessage, string pErrMsg, string pErrType, DialogType pDialogType) {
+            return CreatePopup(typeof(View.Popup.PopupMessageQRCodeV2View), "Pop_Message", new Model.MessageModel() { bData = pMessage, pMessage = pErrMsg, bType = pErrType, dialogType = pDialogType }, false);
+        }
     }
 }

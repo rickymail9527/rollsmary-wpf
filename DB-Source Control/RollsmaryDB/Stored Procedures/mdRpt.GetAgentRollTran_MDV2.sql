@@ -236,31 +236,35 @@ AS
 		SELECT eods.wIntroducer AS wAgentCodeIn, eods.wCompNo, CAST(MIN(eods.wDate) AS DATETIME2(7)) AS wStartDate,CAST(MAX(eods.wDate) AS DATETIME2(7)) AS wEndDate, eods.wCapitalCurrCode, eods.wRefNo, --2018-08-03 eods.wAgentCodeIn--> eods.wIntroducer AS wAgentCodeIn 
 			SUM(eods.wCapital * ( eods.wMutiplyPercentage / 100 )) AS wCapital, SUM(eods.wRolling * ( eods.wMutiplyPercentage / 100 )) AS wRolling, 
 			SUM(eods.wWinLoss * ( eods.wMutiplyPercentage / 100 )) AS wWinLoss,
-			MAX(sp.wYear + sp.wMonth) AS wYearMth
+			MAX(sp.wYear + sp.wMonth) AS wYearMth,
+			mlu.wTitle AS wGameSite
 		INTO #tmpOperateData
 		FROM opt.eOPTranDtlSection eods
 		LEFT JOIN dbo.mSettlePeriod sp ON sp.wPeriodCodeIn = eods.wPeriodCodeIn
+		LEFT JOIN dbo.mLookUp AS mlu ON mlu.wCode = eods.wGameSite AND mlu.wType = 'OPERATESITE'
 		WHERE (eods.wIntroducer = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'0') = '0')
 		--AND (eods.wDate BETWEEN @pOutDateTimeStart AND ISNULL(@pOutDateTimeEnd,GETDATE()) OR @pOutDateTimeStart IS NULL)
 		--AND (eods.wDate BETWEEN @pInDateTimeStart AND ISNULL(@pInDateTimeEnd,GETDATE()) OR @pInDateTimeStart IS NULL)
 		AND eods.wDate BETWEEN @pDateTimeStart AND @pDateTimeEnd
-		GROUP BY eods.wIntroducer, eods.wCompNo, eods.wCapitalCurrCode, eods.wRefNo --2018-08-03 eods.wAgentCodeIn--> eods.wIntroducer 
+		GROUP BY eods.wIntroducer, eods.wCompNo, eods.wCapitalCurrCode, eods.wRefNo, eods.wGameSite, mlu.wTitle --2018-08-03 eods.wAgentCodeIn--> eods.wIntroducer 
 
 		--Foreign
 		SELECT eftd.wAgentCodeIn, eftd.wCompNo, eft.wStartDate, eft.wUpdDt AS wEndDate, eftd.wCapitalCurrCode, eft.wRefNo, eftd.wCustCurrCode,
 			SUM(eftd.wCapital) AS wCapital, SUM(eftd.wRolling) AS wRolling,
 			SUM(eftd.wWinLoss) AS wWinLoss,
 			MAX(sp.wYear + sp.wMonth) AS wYearMth,
-			eftd.wDate
+			eftd.wDate,
+			mlu.wTitle AS wGameSite
 		INTO #tmpForeignData
 		FROM dbo.eForeignTranDtl eftd
 		INNER JOIN dbo.eForeignTran eft ON eft.RowID = eftd.wForeignTranRID
 		LEFT JOIN dbo.mSettlePeriod sp ON sp.wPeriodCodeIn = eftd.wPeriodCodeIn
+		LEFT JOIN dbo.mLookUp AS mlu ON mlu.wCode = eftd.wGameSite AND mlu.wType = 'F_GAMESITE'
 		WHERE (eftd.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'0') = '0')
 		AND eftd.wDate BETWEEN @pDateTimeStart AND @pDateTimeEnd
 		--AND (eft.wStartDate BETWEEN @pInDateTimeStart AND ISNULL(@pInDateTimeEnd,GETDATE()) OR @pInDateTimeStart IS NULL)
 		--AND (eft.wUpdDt BETWEEN @pOutDateTimeStart AND ISNULL(@pOutDateTimeEnd,GETDATE()) OR @pOutDateTimeStart IS NULL)
-		GROUP BY eftd.wAgentCodeIn, eftd.wCompNo, eft.wStartDate, eft.wUpdDt, eftd.wCapitalCurrCode, eft.wRefNo, eftd.wCustCurrCode, eftd.wDate
+		GROUP BY eftd.wAgentCodeIn, eftd.wCompNo, eft.wStartDate, eft.wUpdDt, eftd.wCapitalCurrCode, eft.wRefNo, eftd.wCustCurrCode, eftd.wDate, eftd.wGameSite, mlu.wTitle
 
 		;WITH cteMonthRate AS(
 			SELECT wYearMth
@@ -349,7 +353,8 @@ AS
 			crt.wRoll_S_HKD,
 			crt.wRoll_Total_HKD,
 			--ISNULL(cwl.wWinLoss,0) AS wWinLoss, ISNULL(cwl.wWinLoss_HKD,0) AS wWinLoss_HKD
-			ISNULL(cwl.wWinLoss,0) + ISNULL(wlEasy.wWinLoss, 0) + ISNULL(suntb.wWinLoss,0) AS wWinLoss, ISNULL(cwl.wWinLoss_HKD,0) + ISNULL(wlEasy.wWinLoss_HKD, 0) + ISNULL(suntb.wWinLoss_HKD,0) AS wWinLoss_HKD
+			ISNULL(cwl.wWinLoss,0) + ISNULL(wlEasy.wWinLoss, 0) + ISNULL(suntb.wWinLoss,0) AS wWinLoss, ISNULL(cwl.wWinLoss_HKD,0) + ISNULL(wlEasy.wWinLoss_HKD, 0) + ISNULL(suntb.wWinLoss_HKD,0) AS wWinLoss_HKD,
+			'' AS wGameSite
 		FROM #tmpRollTran crt
 		LEFT JOIN #tmpWinLoss cwl ON crt.wTranNo = cwl.wTranNo
 		LEFT JOIN cteMonthRate tcr ON crt.wYearMth = tcr.wYearMth AND crt.wCurrCode = tcr.wCurrCode
@@ -376,7 +381,8 @@ AS
 			cfd.wRolling * ISNULL(mcp.wFxRateDivide,1) AS wRoll_I_HKD, 0 AS wRoll_MI_HKD, 
 			0 AS wRoll_S_HKD,
 			cfd.wRolling * ISNULL(mcp.wFxRateDivide,1) AS wRoll_Total_HKD,
-			ISNULL(cfd.wWinLoss,0), ISNULL(cfd.wWinLoss,0) * ISNULL(mcp.wFxRateDivide,1) AS wWinLoss_HKD
+			ISNULL(cfd.wWinLoss,0), ISNULL(cfd.wWinLoss,0) * ISNULL(mcp.wFxRateDivide,1) AS wWinLoss_HKD,
+			cfd.wGameSite
 		FROM #tmpForeignData cfd
 		--LEFT JOIN cteMonthRate cmr ON cfd.wYearMth = cmr.wYearMth AND cmr.wCurrCode = cfd.wCapitalCurrCode
 		LEFT JOIN dbo.mCurrencyPeriod mcp ON mcp.wCurrCode = 'HKD' AND mcp.wToCurrCode = cfd.wCapitalCurrCode AND mcp.wDate = cfd.wDate
@@ -401,7 +407,8 @@ AS
 			cod.wRolling * ISNULL(cmr.wFxRate,1) AS wRoll_I_HKD, 0 AS wRoll_MI_HKD, 
 			0 AS wRoll_S_HKD,
 			cod.wRolling * ISNULL(cmr.wFxRate,1) AS wRoll_Total_HKD,
-			ISNULL(cod.wWinLoss,0), ISNULL(cod.wWinLoss,0) * ISNULL(cmr.wFxRate,1) AS wWinLoss_HKD
+			ISNULL(cod.wWinLoss,0), ISNULL(cod.wWinLoss,0) * ISNULL(cmr.wFxRate,1) AS wWinLoss_HKD,
+			cod.wGameSite
 		FROM #tmpOperateData cod
 		LEFT JOIN cteMonthRate cmr ON cod.wYearMth = cmr.wYearMth AND cmr.wCurrCode = cod.wCapitalCurrCode
 		WHERE (cod.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'0') = '0')

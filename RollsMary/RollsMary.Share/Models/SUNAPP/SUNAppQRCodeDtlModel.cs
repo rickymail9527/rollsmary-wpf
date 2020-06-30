@@ -3,6 +3,7 @@
 namespace RollsMary.Share.Models {
 
     public class SUNAppQRCodeDtlModel {
+        public string serviceNo { get; set; }
         public string agentCode { get; set; }
         public string agentName { get; set; }
         public string agentTypeCode { get; set; }
@@ -12,15 +13,15 @@ namespace RollsMary.Share.Models {
             get {
                 switch (serviceType) {
                     case 1:
-                        return Lang.global_fnNewMarker;
+                        return Lang.txtQRCodeServiceType_1;
                     case 2:
                         return Lang.txtDeposit;
                     case 3:
                         return Lang.txtWithdrawal;
                     case 4:
-                        return Lang.txtSMSSCMv3BuyChip;
+                        return Lang.txtQRCodeServiceType_4;
                     case 5:
-                        return Lang.btnSetType;
+                        return Lang.txtAddCapital;
                     case 6:
                         return Lang.global_txtShowAgentSummaryCommPay;
                     default:
@@ -51,6 +52,8 @@ namespace RollsMary.Share.Models {
         }
 
         public string agentSysName { get; set; }
+
+        public int seqNo { get; set; }
 
     }
 }

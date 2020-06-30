@@ -251,8 +251,11 @@ namespace RollsMary.Share.Global.Constants {
 
         public const int MOBILE_MAIN_COMPNO = 99;
         public const int MOBILE_DOC_MAIN_COMPNO = 95;
+        public const string MOBILE_DOC_MAIN_CAGE_CODE_IN = "9500000001";
 
         public const string AGENT_TABLE_NAME = "mAgent";
+        public const string EAGENTMD_TABLE_NAME = "eAgentMD";
+        public const string AGENTMD_COMP_TABLE_NAME = "AgentMDCompInfo";
         public const string DOCUMENT_CAT_AGENT = "AGENT";
         public const string DOCUMENT_CAT_AGENTMD = "AgentMD";
 
@@ -262,6 +265,8 @@ namespace RollsMary.Share.Global.Constants {
         public const int COUNTY_LEVEL = 3;
 
         public const string OTHER_COMP_OTHERS = "OTHER";
+
+        public const char RECORD_SEPERATOR = '|';
     }
 
     public class PRIVATE_PLANE_STATUS {

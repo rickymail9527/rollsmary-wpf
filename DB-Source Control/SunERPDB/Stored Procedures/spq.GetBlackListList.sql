@@ -2,13 +2,14 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE   PROCEDURE [spq].[GetBlackListList]
+CREATE PROCEDURE [spq].[GetBlackListList]
     (
 	/*
 	 	版面: 戶口-->黑名單管理  OP#33185 
 		2019-09-03 17:58:30  名稱,譯音,證件類別,證件號碼查詢時改爲Like & 整理SP  Format ***s***
 		2020-02-18 OP#36299 FEATURE 黑名單管理優化
 		2020-03-09 OP#37134 加@pRecStatus 狀態過濾
+		2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 	*/
       @pBlackListName NVARCHAR(50),
       @pBlackListTransliterate NVARCHAR(50) ,
@@ -16,7 +17,7 @@ CREATE   PROCEDURE [spq].[GetBlackListList]
       @pBeginBirthDate AS DATETIME,
       @pEndBirthDate AS DATETIME,
       @pIDTypeName NVARCHAR(30) ,
-      @pIDNo NVARCHAR(30) ,
+      @pIDNo VARCHAR(100) ,
 	  @pBlackListType NVARCHAR(10),
 	  @pProhibitBeginDate  DATETIME,
 	  @pProhibitEndDate  DATETIME,
@@ -31,7 +32,7 @@ CREATE   PROCEDURE [spq].[GetBlackListList]
 					@pBeginBirthDate= null, -- datetime
 					@pEndBirthDate=null, -- datetime
 					@pIDTypeName=N'', -- nvarchar(30)
-					@pIDNo=N'', -- nvarchar(30)
+					@pIDNo=N'', -- varchar(100)
 					@pBlackListType=N'', -- nvarchar(10)
 					@pProhibitBeginDate= null, -- datetime
 					@pProhibitEndDate= null, -- datetime

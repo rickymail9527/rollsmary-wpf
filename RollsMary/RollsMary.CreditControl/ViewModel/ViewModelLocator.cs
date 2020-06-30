@@ -61,6 +61,8 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<LyncsonCreditRptLstViewModel>();
                 SimpleIoc.Default.Register<CCAgentIOUArViewModel>();
                 SimpleIoc.Default.Register<CreditControlV3FollowerManagementViewModel>();
+                SimpleIoc.Default.Register<CreditAssetsManagementCefViewModel>();
+                SimpleIoc.Default.Register<CashLoanControlCefViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<RollsMary.CreditControl.Service.ICreditControlRepository, RollsMary.CreditControl.Service.CreditControlRepository>();
@@ -97,6 +99,8 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<LyncsonCreditRptLstViewModel>();
                 SimpleIoc.Default.Register<CCAgentIOUArViewModel>();
                 SimpleIoc.Default.Register<CreditControlV3FollowerManagementViewModel>();
+                SimpleIoc.Default.Register<CreditAssetsManagementCefViewModel>();
+                SimpleIoc.Default.Register<CashLoanControlCefViewModel>();
             }
 
         }
@@ -122,13 +126,13 @@ namespace RollsMary.CreditControl.ViewModel {
             return _vm;
         }
         public static SUNERPCefCreditTeamViewModel SUNERPCefCreditTeam(string pKey) {
-            string _key = Func.Get_RealKey<CCAgentCreditViewModel>(pKey);
+            string _key = Func.Get_RealKey<SUNERPCefCreditTeamViewModel>(pKey);
             SUNERPCefCreditTeamViewModel _vm = ServiceLocator.Current.GetInstance<SUNERPCefCreditTeamViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
         public static SUNERPCefCreditControlV4ViewModel SUNERPCefCreditControlV4(string pKey) {
-            string _key = Func.Get_RealKey<CCAgentCreditViewModel>(pKey);
+            string _key = Func.Get_RealKey<SUNERPCefCreditControlV4ViewModel>(pKey);
             SUNERPCefCreditControlV4ViewModel _vm = ServiceLocator.Current.GetInstance<SUNERPCefCreditControlV4ViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
@@ -320,6 +324,20 @@ namespace RollsMary.CreditControl.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static CreditAssetsManagementCefViewModel CreditAssetsManagement(string pKey) {
+            string _key = Func.Get_RealKey<CreditAssetsManagementCefViewModel>(pKey);
+            CreditAssetsManagementCefViewModel _vm = ServiceLocator.Current.GetInstance<CreditAssetsManagementCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static CashLoanControlCefViewModel CashLoanControl(string pKey) {
+            string _key = Func.Get_RealKey<CashLoanControlCefViewModel>(pKey);
+            CashLoanControlCefViewModel _vm = ServiceLocator.Current.GetInstance<CashLoanControlCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -355,6 +373,8 @@ namespace RollsMary.CreditControl.ViewModel {
             SimpleIoc.Default.Unregister<LyncsonCreditRptLstViewModel>();
             SimpleIoc.Default.Unregister<CCAgentIOUArViewModel>();
             SimpleIoc.Default.Unregister<CreditControlV3FollowerManagementViewModel>();
+            SimpleIoc.Default.Unregister<CreditAssetsManagementCefViewModel>();
+            SimpleIoc.Default.Unregister<CashLoanControlCefViewModel>();
         }
     }
 }

@@ -16,6 +16,11 @@ CREATE PROCEDURE [apiGet].[SUN_GetCreditControlNoticeDocument_ByRowID]
 	3. 沒有相片顯示身份證/passport
 		冇PHOTO > 冇 ID > passport
 
+	update on 07/05/2020 (May):
+	OP# 37907
+	SunPeople通報審批版面
+	顯示人頭戶幕佬資料
+	Order: MD幕佬 > 幕佬 > 戶主
 
 	Example Execution:
 	******************
@@ -32,7 +37,7 @@ BEGIN
 		0.1 Declare Variable
 		0.2 Declare Tables
 
-		1.1 拎審批版面 既 幕佬/戶主 
+		1.1 拎審批版面 既 MD幕佬/幕佬/戶主 
 		1.2 拎哂 幕佬, 戶主 有關既Docment
 		1.3 拎走 O size (如果有S SIZE)
 		1.4 出 RESULT
@@ -47,7 +52,7 @@ BEGIN
 	(
 		AgentCodeIn			VARCHAR(14),
 		AgentNameDisplay	NVARCHAR(100), -- 名稱 -- CName + NickName
-		AuthIdentity		VARCHAR(10), -- 身份 (幕老/戶主) -- BOSS / OWNER
+		AuthIdentity		VARCHAR(10), -- 身份 (MD幕佬/幕老/戶主) -- MDBOSS / BOSS / OWNER
 		DocumentData		VARBINARY(MAX), -- 檔案內容
 		DocumentType		VARCHAR(20), -- 檔案類型 -- PHOTO/ID/PASSPORT
 		DocName				NVARCHAR(100), -- 檔案名稱
@@ -87,7 +92,7 @@ BEGIN
 	)
 
 	
-	-- 1.1 拎審批版面 既 幕佬/戶主 
+	-- 1.1 拎審批版面 既 MD幕佬/幕佬/戶主 
 	INSERT INTO #sAgentList
 	(
 	    AgentRID,
@@ -98,7 +103,7 @@ BEGIN
 	SELECT 
 		ma2.RowID AS AgentRID,
 		ma2.wAgentCodeIn AS AgentCodeIn,
-		ma2.wCName + CASE WHEN ISNULL(ma2.wNickName, '') != '' THEN '(' + ma2.wNickName + ')' ELSE '' END AS AgentNameDisplay,
+		ma2.wCName + CASE WHEN ISNULL(ma2.wNickName, '') <> '' THEN '(' + ma2.wNickName + ')' ELSE '' END AS AgentNameDisplay,
 		ma2.wAuthIdentity AS AuthIdentity
 	FROM RollsMary.dbo.mAgent ma 
 	INNER JOIN dbo.CreditControlNotice ccn
@@ -107,7 +112,7 @@ BEGIN
 		ON ma2.wUpLvlAgentCodeIn = ma.wAgentCodeIn 
 	WHERE
 		ccn.RowID = @sRowID
-		AND ma2.wAuthIdentity = 'BOSS'
+		AND ma2.wAuthIdentity IN('BOSS', 'MDBOSS') 
 		AND ma.wStatus IN ('A', 'I')
 		AND ma2.wStatus IN ('A', 'I')
 
@@ -122,7 +127,7 @@ BEGIN
 	SELECT 
 		ma.RowID AS AgentRID,
 		ma.wAgentCodeIn AS AgentCodeIn,
-		ma.wCName + CASE WHEN ISNULL(ma.wNickName, '') != '' THEN '(' + ma.wNickName + ')' ELSE '' END AS AgentNameDisplay,
+		ma.wCName + CASE WHEN ISNULL(ma.wNickName, '') <> '' THEN '(' + ma.wNickName + ')' ELSE '' END AS AgentNameDisplay,
 		'OWNER' AS AuthIdentity
 	FROM RollsMary.dbo.mAgent ma 
 	INNER JOIN dbo.CreditControlNotice ccn
@@ -132,7 +137,7 @@ BEGIN
 		AND ma.wStatus IN ('A', 'I')
 
 
-	-- 1.2 拎哂 幕佬, 戶主 有關既Docment
+	-- 1.2 拎哂 MD幕佬, 幕佬, 戶主 有關既Docment
 	-- OP#38346, 用返原size
 	INSERT INTO #sDocumentListAllSizes
 	(
@@ -211,6 +216,10 @@ BEGIN
 	LEFT JOIN #sDocumentList sdl
 		ON sdl.RefRID = sal.AgentRID 
 		AND sdl.RowNum = 1
+	ORDER BY 
+	CASE sal.AuthIdentity WHEN 'MDBOSS' THEN 1 
+		WHEN 'BOSS' THEN 2 
+	ELSE 3 END, sal.AgentCodeIn
 
 
 	IF OBJECT_ID('tempdb..#sAgentList') IS NOT NULL

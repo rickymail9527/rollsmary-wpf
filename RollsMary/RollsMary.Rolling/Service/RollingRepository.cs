@@ -1276,6 +1276,19 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public async Task<GetPitRequestTransferAllTranRp> GetPitRequestTransferAllTran(GetPitRequestTransferAllTranRt pRt) {
+            GetPitRequestTransferAllTranRp _rtn = new GetPitRequestTransferAllTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetPitRequestTransferAllTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<string> SetPitRequestCageAction(SetPitRequestCageActionRt pRt) {
             string _rtn = string.Empty;
             using (var _client = CreateClient()) {

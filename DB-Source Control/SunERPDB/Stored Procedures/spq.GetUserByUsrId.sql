@@ -4,6 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetUserByUsrId]
 (
+	@pUsrRid		BIGINT,
 	@pUsrId			VARCHAR(15),
 	@pCName			NVARCHAR(30),
 	@pLineGrp		NVARCHAR(10) = NULL, 
@@ -15,10 +16,11 @@ BEGIN
 
 	SET NOCOUNT ON
 	DECLARE
+		@sUsrRid		BIGINT = @pUsrRid,
 		@sUsrId			VARCHAR(15) = @pUsrId,
 		@sCName			NVARCHAR(30) = @pCName,
 		@sLineGrp		NVARCHAR(10) = ISNULL(@pLineGrp, ''), 
-		@sStatus		VARCHAR(10) = ISNULL(@pStatus, '')
+		@sStatus		VARCHAR(10) = ISNULL(@pStatus, '');
 
 	/*
 	DECLARE @sResult TABLE (
@@ -32,15 +34,20 @@ BEGIN
 	--*/
 
 	SELECT 
-		RowID, 
+		mu.RowID, 
 		wUsrId AS UsrId, 
 		wRoleCd AS RoleCd, 
-		wCName AS CName, 
+		mu.wCName AS CName, 
 		wName AS UsrName, 
-		wLineGrp AS LineGrp
-	FROM RollsMary.dbo.mUsr mu 
+		wLineGrp AS LineGrp,
+		md.wCode AS DeptCd,
+		md.wCName AS DeptCName
+	FROM RollsMary.dbo.mUsr mu
+	INNER JOIN RollsMary.dbo.mDepartment md
+	ON md.wCode = mu.wDept AND md.wUserLineGrp = mu.wLineGrp
 	WHERE 
-		(mu.wUsrId = @sUsrId OR @sUsrId = '')
+		(mu.RowID = @sUsrRid OR @sUsrRid = '')
+		AND (mu.wUsrId = @sUsrId OR @sUsrId = '')		
 		AND (mu.wCName = @sCName OR @sCName = '')
 		AND (mu.wLineGrp = @sLineGrp OR @sLineGrp = '')
 		AND (mu.wStatus = @sStatus OR @sStatus = '')

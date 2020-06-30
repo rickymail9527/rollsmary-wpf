@@ -6,6 +6,8 @@ CREATE PROCEDURE [spq].[GetDailyExpPointSMSDtl]
 	/*
 		每日集團消費報表3.0 -"SMS_WELCOME_V3"
 		EXEC [spq].[GetDailyExpPointSMSDtl] '1000010180','mac01','2019-10-01'
+
+		2020-06-04_12:02:16 OJ組的人，進了太陽城， 即不再是外線(wLineGrp = 'O' AND wShareGrp = 'OJ'), 而O是外線， 所以要特別Handle
 	*/
 	@pAgentCodeIn varchar(14),
 	@pLocationGrp VARCHAR(15),
@@ -123,7 +125,7 @@ BEGIN
 		INSERT INTO #sAgentLst (wAgentCodeIn)
 		SELECT ma.wAgentCodeIn
 		FROM RollsMary.dbo.mAgent ma
-		LEFT JOIN @sOtherLineGrp solg ON (solg.wLineGrp = ma.wLineGrp OR solg.wLineGrp = ma.wShareGrp)
+		LEFT JOIN @sOtherLineGrp solg ON (solg.wLineGrp = ma.wLineGrp OR solg.wLineGrp = ma.wShareGrp) AND ma.wShareGrp NOT IN('OJ')
 		WHERE ma.wType = 'AGENT' AND
 				ma.wAgentLevel >= 3 AND
 				ma.wStatus = 'A' AND

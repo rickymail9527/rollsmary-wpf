@@ -28,6 +28,7 @@ BEGIN
 	    BirthDate            DATE,
 		IDNo                 VARCHAR(50),
 	    MatchContent         NVARCHAR(100),
+		MatchContent_Display NVARCHAR(100),
 		CustType             VARCHAR(20),
 		AgentCodeIn          VARCHAR(14),
 		AgentCodeIn_Display  NVARCHAR(30)
@@ -43,6 +44,7 @@ BEGIN
 	    BirthDate            DATE,
 		IDNo                 VARCHAR(50),
 	    MatchContent         NVARCHAR(100),
+		MatchContent_Display NVARCHAR(100),
 		CustType             VARCHAR(20),
 		AgentCodeIn          VARCHAR(14),
 		AgentCodeIn_Display  NVARCHAR(30)
@@ -68,6 +70,7 @@ BEGIN
 	   ma.wBirthDate AS BirthDate,
 	   ma.wIDNo AS IDNo,
 	   '' AS MatchContent,
+	   '' AS MatchContent_Display,
 	   'AUTH' AS CustType,
 	   ma.wAgentCodeIn AS AgentCodeIn,
 	   ma.wAgentCode_Display AS AgentCodeIn_Display
@@ -87,6 +90,7 @@ BEGIN
 	   c.BirthDate AS BirthDate,
 	   '' AS IDNo,
 	   '' AS MatchContent,
+	   '' AS MatchContent_Display,
 	   'CUST' AS CustType,
 	   ma.wAgentCodeIn AS AgentCodeIn,
 	   ma.wAgentCode_Display AS AgentCodeIn_Display
@@ -110,6 +114,7 @@ BEGIN
 			BirthDate,
 			IDNo,
 			MatchContent,
+			MatchContent_Display,
 			CustType,
 			AgentCodeIn,
 			AgentCodeIn_Display
@@ -127,6 +132,7 @@ BEGIN
 			BirthDate,
 			IDNo,
 			MatchContent,
+			MatchContent_Display,
 			CustType,
 			AgentCodeIn,
 			AgentCodeIn_Display
