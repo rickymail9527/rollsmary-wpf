@@ -1,7 +1,7 @@
-﻿using RollsMary.Base.Helpers;
+﻿using System.Collections.Generic;
+using RollsMary.Base.Helpers;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Collections.Generic;
 
 namespace RollsMary.Report.Helpers.RptOptionLst {
     public class AgentAccountTypeLst : OptionLstBase {

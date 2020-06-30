@@ -104,6 +104,8 @@ namespace RollsMary.Agent.ViewModel {
                     _spvm.UcDateTimePeriodVM.wFmDate = _spvm.UcDateTimePeriodVM.wToDate = null;
                     _spvm.UcDateTimePeriod2VM.IsShowDateShift = _spvm.UcDateTimePeriod2VM.IsShowTime = false;
                     _spvm.UcDateTimePeriod2VM.wFmDate = _spvm.UcDateTimePeriod2VM.wToDate = null;
+                    //狀態Default  有效
+                    _spvm.UcList3VM.SelectedValue = "A";
                     //_spvm.UcCompanyVM.IsShowDropDownComp = true;
                     //_spvm.UcCompanyVM.IsShowCurrCode = _spvm.UcCompanyVM.IsShowLocation = _spvm.UcCompanyVM.IsShowCurrCode = false;
 
@@ -143,6 +145,17 @@ namespace RollsMary.Agent.ViewModel {
                     _editGrid = new RelayCommand<GetBlackListListResult>(OnEditCommand);
                 }
                 return _editGrid;
+            }
+        }
+
+        private ICommand _BlackListImportCommand;
+
+        public ICommand BlackListImportCommand {
+            get {
+                if (_BlackListImportCommand == null) {
+                    _BlackListImportCommand = new RelayCommand(OnBlackListImport);
+                }
+                return _BlackListImportCommand;
             }
         }
 
@@ -229,6 +242,11 @@ namespace RollsMary.Agent.ViewModel {
         //    _spvm.UcCompanyVM.SelectedCompany = Share.Global.SysInfo.UcCompany.Where(q => q.wLocation == _spvm.UcCompanyVM.wLocation && q.wCompNo == LoginInfo.wCompNo).FirstOrDefault();
         //    _spvm.UcDateTimePeriodVM.wFmDate = _spvm.UcDateTimePeriodVM.wToDate = null;
         //}
+
+        private void OnBlackListImport() {
+            CreatePage("RollsMary.Agent.dll", "RollsMary.Agent.View.BlackListImportDtlView", ViewModelCode.BLACKLISTIMPORTDTL, new ModelBase() { }, ActionType.INSERT);
+        }
+
         private void OnExcelReport() {
             string _pBlackListName = _spvm.wText1;
             string _pBlackListTransliterate = _spvm.wText2;

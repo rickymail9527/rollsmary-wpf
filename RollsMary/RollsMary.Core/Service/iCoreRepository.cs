@@ -130,7 +130,7 @@ namespace RollsMary.Core.Service {
 
         GetAppSIPTelInfoBySIPNumberRp GetAppSIPTelInfoBySIPNumber(GetAppSIPTelInfoBySIPNumberRt pRt);
 
-        Task<GetUnCompletedApprovedCreditApplicationCountRp> GetUnCompletedApprovedCreditApplicationCountAsync(GetUnCompletedApprovedCreditApplicationCountRt pRt);
+        Task<GetUnCompletedApprovedAgentApplicationCountRp> GetUnCompletedApprovedAgentApplicationCountAsync(GetUnCompletedApprovedAgentApplicationCountRt pRt);
 
         Task<GetPitRequestCountRp> GetPitRequestCount(GetPitRequestCountRt pRt);
 
@@ -159,6 +159,8 @@ namespace RollsMary.Core.Service {
 
         #region sunapps
         string SUNAPPS_GetQRCodeData(string pRt);
+
+        SetQRCodeRp SetPitRequestAction_QRCode(SetQRCodeRt pRt);
         #endregion
     }
 }

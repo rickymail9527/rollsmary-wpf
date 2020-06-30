@@ -165,6 +165,8 @@ namespace RollsMary.Base.Service {
 
         GetAgentSummaryCredit_UpLvl_Dtl_V2Rp GetAgentSummaryCredit_UpLvl_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt);
 
+        GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRp GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRt pRt);
+
         GetAgentSummaryCredit_Dtl_V2Rp GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt);
 
         GetAgentSummaryCredit_FreezeDtlRp GetAgentSummaryCredit_FreezeDtl(GetAgentSummaryCredit_FreezeDtlRt pRt);
@@ -327,6 +329,11 @@ namespace RollsMary.Base.Service {
         GetPreviewPrintOutInfoRp GetPreviewPrintOutInfo(GetPreviewPrintOutInfoRt pRt);
 
         Task<CallModifyBenefitsRp> CallModifyBenefitsAsync(CallModifyBenefitsRt pRt);
+
+        Task<GetCapitalTran_FreezeSourceRp> GetCapitalTran_FreezeSourceAsync(GetCapitalTran_FreezeSourceRt pRt);
+        
+        Task<GetBPlayTranDtl_BaseRp> GetBPlayTranDtl_BaseAsync(GetBPlayTranDtl_BaseRt pRt);
+
 
         #region "SUNERP"
         Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt);

@@ -32,6 +32,8 @@ namespace RollsMary.Data.Infos.Report.Store {
             bool pShowUsrId = true;
             string pIsSysTran = "";
             string pIsInternalRemark = "";
+            string pShowPJHold = "N";
+            string pShowStoreHoldM = "N";
 
             if (__valCollect["pIsInternal"] is string) _pIsInternal = __valCollect["pIsInternal"].ToString();
             if (__valCollect["bCageCodeIn"] is string) bCageCodeIn = __valCollect["bCageCodeIn"].ToString();
@@ -48,7 +50,11 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pCustomerRid"] is string) int.TryParse(__valCollect["pCustomerRid"].ToString(), out pCustomerRid);
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+			//OP#39170 存碼細數表顯示問題
+			if (__valCollect["pIsInternalRemark"] is string) pIsInternalRemark = __valCollect["pIsInternalRemark"].ToString();
             pIsSysTran = "Y";
+            if (__valCollect["pShowPJHold"] is string) pShowPJHold = __valCollect["pShowPJHold"].ToString();
+            if (__valCollect["pShowStoreHoldM"] is string) pShowStoreHoldM = __valCollect["pShowStoreHoldM"].ToString();
 
             var _info = new ReportInfo();
             try {
@@ -115,7 +121,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 string _prevAgentName = "";
 
                 // List<spqGetRptChipTran2Result> _TranDataLstMain = __wcf.GetRptChipTran2(pType, pCompNo, pFAgentCode, pTAgentCode, pFDate, pTDate, pSearchType, pLineGrp, _pIsInternal, pLocation, pLocationGrp).OrderBy(c => c.wAgentCode).ToList();
-                List<GetRptChipTranDtlResult> _TranDataLstMain = _info.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFDate, pTDate, pSearchType, pLineGrp, pRefNo, _pIsInternal, pLocation, pCustomerRid, pIsSysTran, pIncludeInactiveAccount).OrderBy(c => c.wAgentCode).ToList();
+                List<GetRptChipTranDtlResult> _TranDataLstMain = _info.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFDate, pTDate, pSearchType, pLineGrp, pRefNo, _pIsInternal, pLocation, pCustomerRid, pIsSysTran, pIncludeInactiveAccount, "zh-TW", pShowPJHold, pShowStoreHoldM).OrderBy(c => c.wAgentCode).ToList();
                 if (_TranDataLstMain.Count() > 0) {
                     foreach (GetRptChipTranDtlResult _r in _TranDataLstMain) {
                         _r.wUpUserName = (_r.wRptType == "D" ? _r.wUpUserName : Lang.txtSystem);

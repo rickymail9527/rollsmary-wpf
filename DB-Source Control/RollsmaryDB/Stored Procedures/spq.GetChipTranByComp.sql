@@ -4,6 +4,10 @@ SET ANSI_NULLS ON
 GO
 --exec [spq].[GetChipTranByComp] '1000010180','','',0,'',''
 CREATE PROCEDURE [spq].[GetChipTranByComp]
+  /* 
+  2020-06-01 OP#38394,HIDE前外團櫃
+  2020-06-01_15:35:23 OP#38394  HIDE前外團櫃數報表記錄 所有出總數的, 用回原來LOGIC(如果是細數的... SHOW TRANSACTION 的 才HIDDEN 掉)
+  */
     @pAgentCodeIn VARCHAR(14),
 	@pYearMth VARCHAR(6),
     @pLocationGrp VARCHAR(15) ,
@@ -124,6 +128,7 @@ AS
 			ON mcc.wCurrCode = ct.wCurrCode
 		LEFT JOIN #sCurrRate mcp
 			ON ct.wCurrCode = mcp.wCurrCode
+		INNER JOIN dbo.mAgent AS a WITH (NOLOCK) ON ct.wAgentCodeIn = a.wAgentCodeIn
         WHERE    
 			( 
 				@pCurrCode = ''
@@ -133,7 +138,7 @@ AS
                 OR ct.wAgentCodeIn = @pAgentCodeIn
                 )
 			AND ct.wTranType = 'CS'
-			AND ct.wType = 'I'		
+			AND ct.wType = 'I'	
         )
 	INSERT INTO @rtn (
 		wCompNo,
@@ -188,6 +193,7 @@ AS
 
 	IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL
 	DROP TABLE #sCurrRate
-
+	IF OBJECT_ID('tempdb..#sCompanyLineGrp') IS NOT NULL
+	DROP TABLE #sCompanyLineGrp;
 END
 GO

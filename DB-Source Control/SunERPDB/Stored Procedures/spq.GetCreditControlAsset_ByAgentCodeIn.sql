@@ -25,28 +25,28 @@ CREATE PROCEDURE [spq].[GetCreditControlAsset_ByAgentCodeIn]
 AS
 BEGIN
     SET NOCOUNT ON;
-	/*
-	DECLARE @sResult TABLE
-	(
-		RowID				BIGINT,
-		CompNo				INT,
-		CageCodeIn			VARCHAR(14),
-		CrtTimestamp		DATETIME2(7),
-		AgentCodeIn			VARCHAR(14),
-		AssetType			VARCHAR(20),
-		Content				NVARCHAR(500),
-		ContentRemark		NVARCHAR(2000),
-		CurrCode			VARCHAR(3),
-		EstimateAmt			NUMERIC(18, 4),
-		DocumentRID			BIGINT,
-		RecStatus			CHAR(1),
-		UpdBy				BIGINT,
-		UpdByCName			NVARCHAR(30)
-	    UpdDT				DATETIME2(7),
-		SumEstimateAmtHKD		NUMERIC(18, 4)
-	)
-	*/
 	
+	--DECLARE @sResult TABLE
+	--(
+	--	RowID				BIGINT,
+	--	CompNo				INT,
+	--	CageCodeIn			VARCHAR(14),
+	--	CrtTimestamp		DATETIME2(7),
+	--	AgentCodeIn			VARCHAR(14),
+	--	AssetType			VARCHAR(20),
+	--	Content				NVARCHAR(500),
+	--	ContentRemark		NVARCHAR(2000),
+	--	CurrCode			VARCHAR(3),
+	--	EstimateAmt			NUMERIC(18, 4),
+	--	DocumentRID			BIGINT,
+	--	RecStatus			CHAR(1),
+	--	UpdBy				BIGINT,
+	--	UpdByCName			NVARCHAR(30),
+	--    UpdDT				DATETIME2(7),
+	--	SumEstimateAmtHKD	NUMERIC(18, 4),
+	--	RecordCount			INT
+	--)
+	--SELECT * FROM @sResult; RETURN
 	DECLARE
 	@sAgentCodeIn  VARCHAR(14) = @pAgentCodeIn,
 	@sPageSize int = CASE WHEN ISNULL(@pPageSize, 0) = 0 THEN 10 WHEN @pPageSize = -1 THEN 999 ELSE @pPageSize END,

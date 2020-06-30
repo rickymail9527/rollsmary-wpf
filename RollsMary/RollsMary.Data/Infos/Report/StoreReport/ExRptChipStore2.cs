@@ -30,6 +30,8 @@ namespace RollsMary.Data.Infos.Report.Store {
             string pLocation = "";
             string pLocationName = "";
             int pCustomerRid = 0;
+            string pShowPJHold = "N";
+            string pShowStoreHoldM = "N";
             pType = "SUM";
             if (__valCollect["pIsInternal"] is string) _pIsInternal = __valCollect["pIsInternal"].ToString();
             if (__valCollect["pCompanies"] is string) int.TryParse(__valCollect["pCompanies"].ToString(), out pCompNo);
@@ -50,6 +52,8 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pIsShowComp_F"] is string) pIsShowComp_F = __valCollect["pIsShowComp_F"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
             pIsShowComp_F = pIsShowComp_F == "Y" ? "N" : "Y";
+            if (__valCollect["pShowPJHold"] is string) pShowPJHold = __valCollect["pShowPJHold"].ToString();
+            if (__valCollect["pShowStoreHoldM"] is string) pShowStoreHoldM = __valCollect["pShowStoreHoldM"].ToString();
 
             string _templatePath = string.Empty;
             string headerColumn = "D";
@@ -142,7 +146,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 string _mainCompanyStr = _info.GetRptFnCompaniesStrByCompNoByLang(String.Empty, String.Empty, __compMainNo, pLangCode);
 
                 List<GetRptChipTranSumResult> _lstMain = _info.GetRptChipTranSum(pCompNo, pCageCodeIn, pAgentCodeIn, pFDate, pSearchType, pLineGrp, _pDayIssueInterest, _pIsInternal,
-                    _pSubAgentChecked, _pHaveInterestAcctOnly, pCustomerRid, pLocation, pLocationGrp, Convert.ToChar(pIsShowComp_F), pIncludeInactiveAccount).ToList();
+                    _pSubAgentChecked, _pHaveInterestAcctOnly, pCustomerRid, pLocation, pLocationGrp, Convert.ToChar(pIsShowComp_F), pIncludeInactiveAccount, pShowPJHold, pShowStoreHoldM).ToList();
 
                 foreach (GetRptChipTranSumResult _r in _lstMain) {
                     _r.wType = _r.wType == "I" ? langDict["GrpChip"] :

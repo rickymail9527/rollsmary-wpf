@@ -344,8 +344,8 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetUnCompletedApprovedCreditApplicationCount")]
-        GetUnCompletedApprovedCreditApplicationCountRp GetUnCompletedApprovedCreditApplicationCount(GetUnCompletedApprovedCreditApplicationCountRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUnCompletedApprovedAgentApplicationCount")]
+        GetUnCompletedApprovedAgentApplicationCountRp GetUnCompletedApprovedAgentApplicationCount(GetUnCompletedApprovedAgentApplicationCountRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -416,6 +416,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SUNAPPS_GetQRCodeData")]
         string SUNAPPS_GetQRCodeData(string pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPitRequestAction_QRCode")]
+        SetQRCodeRp SetPitRequestAction_QRCode(SetQRCodeRt pRt);
         #endregion
     }
 }

@@ -14,10 +14,11 @@ AS
 
 --DECLARE @pLicense_Key VARCHAR(100) = 'cc944270-fa49-404b-b602-1473f6e117dd',
 --	@pXMLFm XML = convert(xml,N'<DataSet>
---<Record wAgentCodeIn="1000048718" wCName="劉XX" wCName_Auth="劉XX" wCurrCode="HKD" wAmount="40000.0" wUpdBy="100000001" wAuthby="100000001"/>
+--<Record wAgentCodeIn="1000048718" wCName="劉XX" wCName_Auth="劉XX" wCurrCode="HKD" wAmount="70000.0" wUpdBy="100000001" wAuthby="100000001"/>
 --</DataSet>'),
 --	@pXMLTo XML = convert(xml,N'<DataSet>
 --<Record wAgentCodeIn="2800022901" wCName="張XX" wCurrCode="HKD" wAmount="40000.0" wUpdBy="0" wAuthby="0" wLocation=""/>
+--<Record wAgentCodeIn="1000010180" wCName="張XX" wCurrCode="HKD" wAmount="30000.0" wUpdBy="0" wAuthby="0" wLocation=""/>
 --</DataSet>'),
 --	@pErrCode INT = 0 ,
 --	@pErrMsg NVARCHAR(1000) 
@@ -33,6 +34,7 @@ BEGIN
 
 	----dbml
 	DECLARE @RtnResult AS TABLE(
+		wAgentCodeIn VARCHAR(14),
 		wLocation VARCHAR(20),
 		wCurrCode VARCHAR(3),
 		wAmount NUMERIC(18,4)
@@ -40,7 +42,7 @@ BEGIN
 
 	--SELECT *
 	--FROM @RtnResult;
-	--RAISERROR (@pErrMsg, 16, 1);;
+	--RETURN
 
 	DECLARE 
 		@sMainCompNo			INT = 10,
@@ -126,6 +128,35 @@ BEGIN
 		wStoreType VARCHAR(10)
 	)
 
+	CREATE TABLE #TransferData_TO (
+		RowID INT IDENTITY,
+		RefRID INT ,
+		wLocationGrp VARCHAR(15),
+		wCompNo INT,
+		wCageCodeIn VARCHAR(14),
+		wCounter VARCHAR(2),
+		wAgentCodeIn varchar(14),
+		wCurrCode VARCHAR(3),
+		wAmount NUMERIC(18,4),
+		wStoreType VARCHAR(10),
+	)
+	
+	CREATE TABLE #TranComp (
+		wLocationGrp VARCHAR(15),
+		wCompNo INT,
+		wCageCodeIn VARCHAR(14),
+		wCounter INT 
+	)
+
+	INSERT INTO #TranComp ( wLocationGrp , wCompNo , wCageCodeIn , wCounter)
+	VALUES  
+	 ( 'aust01' ,  31 , '3100000001' , 1 )
+	 ,( 'kor01' ,  42 , '4200000001' , 1 )
+	 ,( 'mac01' ,  95 , '9500000001' , 1 )
+	 ,( 'philip01' , 97 , '9700000001' , 1 )
+	 ,( 'philip02' , 97 , '9700000001' , 1 )
+	 ,( 'viet01' ,  51 , '5100000001' , 1 )
+	 ,( 'camb01' ,  52 , '5200000001' , 1 )
 
 	BEGIN TRY
 
@@ -176,6 +207,13 @@ BEGIN
 		BEGIN
 			SET @pErrCode = '10005002';
 			SET @pErrMsg = N'Over Limit, your limit per day is ' + CONVERT(VARCHAR(20),@sLimit);
+			RAISERROR (@pErrMsg, 16, 1);     
+		END
+
+		IF (SELECT SUM(wAmount) FROM #sDataSet_SUN_SetTransferCentre_FM sdssstcf) <> (SELECT SUM(wAmount) FROM #sDataSet_SUN_SetTransferCentre_TO sdssstct)
+		BEGIN
+			SET @pErrCode = '10005006';
+			SET @pErrMsg = N'轉帳金額不符';
 			RAISERROR (@pErrMsg, 16, 1);     
 		END
 
@@ -624,10 +662,80 @@ BEGIN
 
 		END
 
-		SELECT mc.wLocation, td.wCurrCode, SUM(td.wAmount) AS wAmount FROM #TransferData td
+		--Loop and find To Comp------------------------------------------------------------------------------------------------
+		BEGIN
+
+			DECLARE @sRunIndex INT = 1, @sRunCnt INT = 0, @sSubRunIndex INT = 1, @sSunRunCnt INT = 0
+			SELECT @sRunIndex = 1, @sRunCnt = COUNT(*) FROM #TransferData td
+
+			WHILE @sRunIndex <= @sRunCnt
+			BEGIN
+				
+				DECLARE @sCanTranAmt NUMERIC(18,4) = 0, @sTranLocation VARCHAR(20)
+				;WITH ctelocation AS (
+					SELECT DISTINCT mc.wLocation, mc.wLocationGrp FROM dbo.mCompany mc 
+				)
+				SELECT @sCanTranAmt = wAmount, @sTranLocation = cl.wLocation FROM #TransferData td
+				INNER JOIN ctelocation cl
+				ON td.wLocationGrp = cl.wLocationGrp
+				WHERE td.RowID = @sRunIndex
+					
+
+				SELECT @sSubRunIndex = 1 , @sSunRunCnt = COUNT(*) FROM #sDataSet_SUN_SetTransferCentre_TO 
+				WHILE @sSubRunIndex <= @sSunRunCnt
+				BEGIN
+					DECLARE @sTranAmt NUMERIC(18,4) = 0, @sToAgentCodeIn VARCHAR(14) = ''
+					SELECT @sTranAmt = wAmount - ISNULL(wTranAmt,0),@sToAgentCodeIn = wAgentCodeIn FROM #sDataSet_SUN_SetTransferCentre_TO WHERE wRowNum = @sSubRunIndex AND (wLocation = '' OR wLocation = @sTranLocation)
+
+					IF	@sTranAmt > 0 AND @sCanTranAmt > 0
+					BEGIN	
+						
+						INSERT INTO #TransferData_TO
+								( RefRID,
+									wLocationGrp,
+									wCompNo ,
+									wCageCodeIn ,
+									wCounter ,
+									wAgentCodeIn ,
+									wCurrCode ,
+									wAmount ,
+									wStoreType
+								)
+						SELECT td.RowID,
+							td.wLocationGrp,
+							comp.wCompNo,
+							comp.wCageCodeIn,
+							comp.wCounter,
+							@sToAgentCodeIn,
+							td.wCurrCode,
+							CASE WHEN @sCanTranAmt > @sTranAmt THEN @sTranAmt ELSE @sCanTranAmt END,
+							'STORE_C' AS wStoreType							
+						FROM #TransferData td 
+						INNER JOIN #TranComp comp
+						ON td.wLocationGrp = comp.wLocationGrp
+						WHERE td.RowID = @sRunIndex 
+
+						UPDATE sct SET sct.wTranAmt = ISNULL(sct.wTranAmt,0) + CASE WHEN @sCanTranAmt > @sTranAmt THEN @sTranAmt ELSE @sCanTranAmt END 
+						FROM #sDataSet_SUN_SetTransferCentre_TO sct WHERE sct.wRowNum = @sSubRunIndex
+
+						SET @sCanTranAmt = @sCanTranAmt - CASE WHEN @sCanTranAmt > @sTranAmt THEN @sTranAmt ELSE @sCanTranAmt END
+					END
+
+					SET @sSubRunIndex = @sSubRunIndex + 1
+				END
+
+				SET @sRunIndex = @sRunIndex + 1
+			END
+
+			--SELECT * FROM #TransferData_TO
+
+		END
+
+		SELECT td.wAgentCodeIn, mc.wLocation, td.wCurrCode, SUM(td.wAmount) AS wAmount 
+		FROM #TransferData_TO td
 		INNER JOIN dbo.mCompany mc
 		ON td.wCompNo = mc.wCompNo
-		GROUP BY mc.wLocation, td.wCurrCode
+		GROUP BY td.wAgentCodeIn, mc.wLocation, td.wCurrCode
 
 
 	END TRY
@@ -689,6 +797,13 @@ BEGIN
 
 	IF object_id('tempdb..#sToLocationAmt') IS NOT NULL
 		DROP TABLE #sToLocationAmt
+
+	IF object_id('tempdb..#TransferData_TO') IS NOT NULL
+		DROP TABLE #TransferData_TO
+
+	IF object_id('tempdb..#TranComp') IS NOT NULL
+		DROP TABLE #TranComp
+
 END
 
 

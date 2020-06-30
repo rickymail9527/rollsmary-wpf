@@ -7,6 +7,7 @@ CREATE PROCEDURE [apiSet].[SUN_SetTransferCentre] (
 	@pLicense_Key VARCHAR(100),
 	@pXMLFm XML,
 	@pXMLTo XML,
+	@pXMLPreView XML, 
 	@pRequestID bigint=0,
 	@pErrCode INT = 0 OUTPUT,
 	@pErrMsg NVARCHAR(1000) OUTPUT
@@ -15,12 +16,12 @@ AS
 
 --DECLARE @pLicense_Key VARCHAR(100) = 'cc944270-fa49-404b-b602-1473f6e117dd',
 --	@pXMLFm XML = convert(xml,N'<DataSet>
---<Record wAgentCodeIn="1000055729" wCName="劉XX" wCName_Auth="劉XX" wCurrCode="HKD" wAmount="20000.0" wUpdBy="100000001" wAuthby="100000001"/>
+--<Record wAgentCodeIn="6100025329" wCName="劉XX" wCName_Auth="劉XX" wCurrCode="HKD" wAmount="40000.0" wUpdBy="100000001" wAuthby="100000001"/>
 --</DataSet>'),
 --	@pXMLTo XML = convert(xml,N'<DataSet>
---<Record wAgentCodeIn="2800022901" wCName="周焯華" wCurrCode="HKD" wAmount="20000.0" wUpdBy="0" wAuthby="0" wLocation=""/>
+--<Record wAgentCodeIn="2800022901" wCName="張XX" wCurrCode="HKD" wAmount="40000.0" wUpdBy="0" wAuthby="0" wLocation="philippines"/>
 --</DataSet>'),
---	@pRequestID bigint=99000002584426,
+--	@pRequestID bigint=99000002584876,
 --	@pErrCode INT = 0 ,
 --	@pErrMsg NVARCHAR(1000) 
 
@@ -85,6 +86,7 @@ BEGIN
 		@sBeginTranCount		INT = 0,
 		@sDocHandle_FM			INT,
 		@sDocHandle_TO			INT,
+		@sDocHandle_PreView		INT,
 		@sXMLStr				XML,
 		@sUpdBy					BIGINT,
 		@sAuthBy				BIGINT,
@@ -145,6 +147,7 @@ BEGIN
 
 	EXEC sp_xml_preparedocument @sDocHandle_FM OUTPUT, @pXMLFm
 	EXEC sp_xml_preparedocument @sDocHandle_TO OUTPUT, @pXMLTo
+	EXEC sp_xml_preparedocument @sDocHandle_PreView OUTPUT, @pXMLPreView
 
 
 	--  FROM RECORD
@@ -176,8 +179,22 @@ BEGIN
 		wTranAmt NUMERIC(18,4), wLocation VARCHAR(20)
 	)
 
+	--  Preview RECORD
+	SELECT
+	    *
+	INTO
+	    #sDataSet_SUN_SetTransferCentre_Preview
+	FROM OPENXML (@sDocHandle_PreView, 'DataSet/Record', 1)
+	WITH (
+		wAgentCdoeIn VARCHAR(14),
+		wLocation VARCHAR(20),
+		wCurrCode VARCHAR(3),
+		wAmount NUMERIC(18,4)
+	)
+
 	--SELECT * FROM #sDataSet_SUN_SetTransferCentre_FM
 	--SELECT * FROM #sDataSet_SUN_SetTransferCentre_TO
+	--SELECT * FROM #sDataSet_SUN_SetTransferCentre_Preview
 
 	CREATE TABLE #TranComp (
 		wLocationGrp VARCHAR(15),
@@ -293,6 +310,14 @@ BEGIN
 				SET @pErrMsg = N'Over Limit, your limit per day is ' + CONVERT(VARCHAR(20),@sLimit);
 				RAISERROR (@pErrMsg, 16, 1);     
 			END
+
+			IF (SELECT SUM(wAmount) FROM #sDataSet_SUN_SetTransferCentre_FM sdssstcf) <> (SELECT SUM(wAmount) FROM #sDataSet_SUN_SetTransferCentre_TO sdssstct)
+			BEGIN
+				SET @pErrCode = '10005006';
+				SET @pErrMsg = N'轉帳金額不符';
+				RAISERROR (@pErrMsg, 16, 1);     
+			END
+
 			--------------------------------------------------------------------------------------------------
 			--Keep log for run once time.
 
@@ -319,103 +344,146 @@ BEGIN
 
 			----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 			--如果無指定地區...存款最大COMP 行先	
-			IF (@sHasLocation = 'N')
-			BEGIN
-				--Search CompNo for Transfer-----------------------------------------------------------------------------------------------------------
-				BEGIN 
+
+			--Search CompNo for Transfer-----------------------------------------------------------------------------------------------------------
+			BEGIN 
 			
-					SELECT 
-					ab.wCageCodeIn + '_' + ab.wCounter AS wCounterKey
-					,ab.wAgentCodeIn
-					,ab.wCompNo
-					,ab.wCageCodeIn
-					,ab.wCounter
-					,ab.wCurrCode
-					,ab.wStoreCashChip
-					,ab.wMthInterestAmt
-					,ab.wCapitalAmt
-					,ab.wForeignCapitalAmt
-					,ab.wFreezeAmt
-					,ab.wYellowAmt
-					,ab.wOperateAmt
-					,ab.wHoldChipAmt
-					,ab.wGroupMarkerAmt
-					,ab.wStoreChip
-					,ab.wChip_Store
-					,ab.wChip_Win
-					,ab.wLineGrp 
+				SELECT 
+				ab.wCageCodeIn + '_' + ab.wCounter AS wCounterKey
+				,ab.wAgentCodeIn
+				,ab.wCompNo
+				,ab.wCageCodeIn
+				,ab.wCounter
+				,ab.wCurrCode
+				,ab.wStoreCashChip
+				,ab.wMthInterestAmt
+				,ab.wCapitalAmt
+				,ab.wForeignCapitalAmt
+				,ab.wFreezeAmt
+				,ab.wYellowAmt
+				,ab.wOperateAmt
+				,ab.wHoldChipAmt
+				,ab.wGroupMarkerAmt
+				,ab.wStoreChip
+				,ab.wChip_Store
+				,ab.wChip_Win
+				,ab.wLineGrp 
 				
-					,ab.wChip_S_Cash
-					,ab.wChip_S_CashChip
-					,ab.wChip_S_Cheque
-					,ab.wChip_W_Remittance
-					,ab.wChip_W_Comm
-					,ab.wChip_W_Win 
+				,ab.wChip_S_Cash
+				,ab.wChip_S_CashChip
+				,ab.wChip_S_Cheque
+				,ab.wChip_W_Remittance
+				,ab.wChip_W_Comm
+				,ab.wChip_W_Win 
 
-					INTO #sSUN_AgentBal
-					FROM dbo.mAgentBal ab 
-					INNER JOIN #sDataSet_SUN_SetTransferCentre_FM fm
-					ON ab.wAgentCodeIn = fm.wAgentCodeIn
-					AND ab.wCurrCode = fm.wCurrCode
+				INTO #sSUN_AgentBal
+				FROM dbo.mAgentBal ab 
+				INNER JOIN #sDataSet_SUN_SetTransferCentre_FM fm
+				ON ab.wAgentCodeIn = fm.wAgentCodeIn
+				AND ab.wCurrCode = fm.wCurrCode
 
+				DECLARE @sTmpExcludeComp_LingGrp_bak TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))	 --排除公司名單 LingGrp
+				DECLARE @sTmpExcludeComp_LingGrp TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))	 --排除公司名單 LingGrp
+				DECLARE @sTmpExcludeComp_STORE_C TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))	--排除公司名單 STORE_C
+				DECLARE @sTmpExcludeComp_STORE_CC TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))	--排除公司名單 STORE_CC
+				DECLARE @sTmpExcludeComp_STORE_CH TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))	--排除公司名單 STORE_CH
+				DECLARE @sTmpExcludeComp_WIN_R TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))		--排除公司名單 WIN_R
+				DECLARE @sTmpExcludeComp_WIN_C TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))		--排除公司名單 WIN_C
+				DECLARE @sTmpExcludeComp_WIN TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))		--排除公司名單 WIN
 
-					DECLARE
-					@sTmpExcludeComp_LingGrp TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))			--排除公司名單 LingGrp
-					DECLARE @sTmpExcludeComp_STORE_C TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))	--排除公司名單 STORE_C
-					DECLARE @sTmpExcludeComp_STORE_CC TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))	--排除公司名單 STORE_CC
-					DECLARE @sTmpExcludeComp_STORE_CH TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))	--排除公司名單 STORE_CH
-					DECLARE @sTmpExcludeComp_WIN_R TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))		--排除公司名單 WIN_R
-					DECLARE @sTmpExcludeComp_WIN_C TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))		--排除公司名單 WIN_C
-					DECLARE @sTmpExcludeComp_WIN TABLE (wCompNo INT,wCageCodeIn VARCHAR(14),wCounter VARCHAR(2),wCounterKey VARCHAR(20))		--排除公司名單 WIN
+				---------------------------------------------------------
+				DECLARE @sUserLineGrp NVARCHAR(10) = '' -- Set it Sun City
+				DECLARE @sAgentLineGrp NVARCHAR(10),@sAgentCodeIn VARCHAR(14), @sCurrCode VARCHAR(3)
 
-					---------------------------------------------------------
-					DECLARE @sUserLineGrp NVARCHAR(10) = '' -- Set it Sun City
-					DECLARE @sAgentLineGrp NVARCHAR(10),@sAgentCodeIn VARCHAR(14), @sCurrCode VARCHAR(3)
+				SELECT @sAgentLineGrp = ISNULL(wLineGrp,'') 
+				,@sAgentCodeIn = ma.wAgentCodeIn
+				,@sCurrCode = fm.wCurrCode
+				FROM dbo.mAgent ma
+				INNER JOIN #sDataSet_SUN_SetTransferCentre_FM fm
+				ON ma.wAgentCodeIn = fm.wAgentCodeIn
 
-					SELECT @sAgentLineGrp = ISNULL(wLineGrp,'') 
-					,@sAgentCodeIn = ma.wAgentCodeIn
-					,@sCurrCode = fm.wCurrCode
-					FROM dbo.mAgent ma
-					INNER JOIN #sDataSet_SUN_SetTransferCentre_FM fm
-					ON ma.wAgentCodeIn = fm.wAgentCodeIn
+				SELECT wRowNum = ROW_NUMBER() OVER(ORDER BY mc.wCompNo,mc.wCageCodeIn), mc.wCompNo, mc.wCageCodeIn, '1' AS wCounter 
+				INTO #sSUN_RowNumMap
+				FROM dbo.mCage mc WITH (NOLOCK)
+				---------------------------------------------------------
 
-					SELECT wRowNum = ROW_NUMBER() OVER(ORDER BY mc.wCompNo,mc.wCageCodeIn), mc.wCompNo, mc.wCageCodeIn, '1' AS wCounter 
-					INTO #sSUN_RowNumMap
-					FROM dbo.mCage mc WITH (NOLOCK)
-					---------------------------------------------------------
+				-- 沒有權限唔洗CHECK
+				INSERT INTO @sTmpExcludeComp_LingGrp
+					SELECT wCompNo, wCageCodeIn, wCounter, wCageCodeIn + '_' + wCounter AS wCounterKey FROM
+						(SELECT	clg.wCompNo, rmap.wCageCodeIn, rmap.wCounter, clg.wLineGrp, clg.wCounterExcludeLineGrp,
+							wHasRight = CASE 
+    										-- CASE 1  太陽城情況, 
+        									--	1, 因部份內容存卡wLineGrp = '', 但內容存卡太陽城有full access
+        									--	2, Agent的線頭於該場有櫃檯, 無權限
+        									-- CASE 2  外線情況
+        									--  1, Agent Line Grp一定要用User一樣,
+											--	2, 讓場地要有外櫃counter
+        									WHEN @sUserLineGrp = '' AND (@sAgentLineGrp != '' AND ',' + clg.wCounterExcludeLineGrp + ',' LIKE '%,' + @sAgentLineGrp + ',%') THEN 'N' 
+											WHEN @sUserLineGrp != '' AND @sUserLineGrp = @sAgentLineGrp AND ',' + clg.wCounterExcludeLineGrp + ',' NOT LIKE '%,' + @sUserLineGrp + ',%' THEN 'N'
+											ELSE 'Y' 
+            							END
+						FROM mCompanyLineGrp clg
+						INNER JOIN #sSUN_RowNumMap rmap
+						ON clg.wCageCodeIn = rmap.wCageCodeIn
+						WHERE clg.wHaveCounter = 1
+							AND	clg.wExpireYearMth = ''
+							AND	clg.wLineGrp = '') AS HasRight
+					WHERE wHasRight = 'N';
 
-					-- 沒有權限唔洗CHECK
-					INSERT INTO @sTmpExcludeComp_LingGrp
-						SELECT wCompNo, wCageCodeIn, wCounter, wCageCodeIn + '_' + wCounter AS wCounterKey FROM
-							(SELECT	clg.wCompNo, rmap.wCageCodeIn, rmap.wCounter, clg.wLineGrp, clg.wCounterExcludeLineGrp,
-								wHasRight = CASE 
-    											-- CASE 1  太陽城情況, 
-        										--	1, 因部份內容存卡wLineGrp = '', 但內容存卡太陽城有full access
-        										--	2, Agent的線頭於該場有櫃檯, 無權限
-        										-- CASE 2  外線情況
-        										--  1, Agent Line Grp一定要用User一樣,
-												--	2, 讓場地要有外櫃counter
-        										WHEN @sUserLineGrp = '' AND (@sAgentLineGrp != '' AND ',' + clg.wCounterExcludeLineGrp + ',' LIKE '%,' + @sAgentLineGrp + ',%') THEN 'N' 
-												WHEN @sUserLineGrp != '' AND @sUserLineGrp = @sAgentLineGrp AND ',' + clg.wCounterExcludeLineGrp + ',' NOT LIKE '%,' + @sUserLineGrp + ',%' THEN 'N'
-												ELSE 'Y' 
-            								END
-							FROM mCompanyLineGrp clg
-							INNER JOIN #sSUN_RowNumMap rmap
-							ON clg.wCageCodeIn = rmap.wCageCodeIn
-							WHERE clg.wHaveCounter = 1
-								AND	clg.wExpireYearMth = ''
-								AND	clg.wLineGrp = '') AS HasRight
-						WHERE wHasRight = 'N';
+				--SELECT * FROM #sSUN_AgentBal
+				--SELECT * FROM @sTmpExcludeComp_Win
+				--SELECT * FROM @sTmpExcludeComp_Store
 
-					--SELECT * FROM #sSUN_AgentBal
-					--SELECT * FROM @sTmpExcludeComp_Win
-					--SELECT * FROM @sTmpExcludeComp_Store
+				DECLARE @sTTLTmpCompAmt NUMERIC(18,4) = 0
+				SELECT @sTTLTmpCompAmt = wAmount FROM #sDataSet_SUN_SetTransferCentre_FM 
 
-					DECLARE @sTTLTmpCompAmt NUMERIC(18,4) = 0
-					SELECT @sTTLTmpCompAmt = wAmount FROM #sDataSet_SUN_SetTransferCentre_FM 
+				DECLARE @sInx INT = 1, @sCnt int = 1
 
-					--SELECT @sTTLTmpCompAmt
-			
+				SELECT ROW_NUMBER() OVER (ORDER BY sto.wLocation) AS RunID, sto.wLocation, SUM(sto.wAmount) AS wAmount
+				INTO #sToLocationAmt
+				FROM #sDataSet_SUN_SetTransferCentre_TO sto
+				GROUP BY sto.wLocation
+
+				--如果有LOCATION 就要分開LOCATION LOOP
+				IF @sHasLocation = 'Y'
+				BEGIN
+					SELECT @sCnt = COUNT(*) FROM #sDataSet_SUN_SetTransferCentre_TO
+					INSERT INTO @sTmpExcludeComp_LingGrp_bak
+					SELECT * FROM @sTmpExcludeComp_LingGrp
+				END
+
+				--SELECT @sTTLTmpCompAmt
+				WHILE (@sInx <= @sCnt)
+				BEGIN
+					IF @sHasLocation = 'Y'
+					BEGIN
+						DECLARE @sLocation VARCHAR(20)
+						SELECT @sTTLTmpCompAmt = wAmount, @sLocation = wLocation FROM #sToLocationAmt WHERE RunID = @sInx
+						DELETE FROM @sTmpExcludeComp_LingGrp 
+						
+						INSERT INTO @sTmpExcludeComp_LingGrp
+						SELECT * FROM @sTmpExcludeComp_LingGrp_bak
+
+						INSERT INTO @sTmpExcludeComp_LingGrp
+						(
+						    wCompNo,
+						    wCageCodeIn,
+						    wCounter,
+						    wCounterKey
+						)
+						
+						SELECT
+						mc.wCompNo
+						, mc2.wCageCodeIn
+						, '1' AS wCounter
+						, mc2.wCageCodeIn + '_' + '1' AS wCounterKey
+						FROM dbo.mCompany mc
+						INNER JOIN dbo.mCage mc2
+						ON mc.wCompNo = mc2.wCompNo
+						WHERE mc.wLocation <> @sLocation
+
+					END
+
 					WHILE (@sTTLTmpCompAmt > 0)
 					BEGIN
 				
@@ -659,23 +727,44 @@ BEGIN
 						BEGIN 
 							INSERT INTO #TransferData
 									( wLocationGrp,
-									  wCompNo ,
-									  wCageCodeIn ,
-									  wCounter ,
-									  wAgentCodeIn ,
-									  wCurrCode ,
-									  wAmount ,
-									  wStoreType
+										wCompNo ,
+										wCageCodeIn ,
+										wCounter ,
+										wAgentCodeIn ,
+										wCurrCode ,
+										wAmount ,
+										wStoreType
 									)
 							VALUES  ( @sTmpLoctionGrp,
-									  @sTmpwCompNo , 
-									  @sTmpwCageCodeIn , 
-									  @sTmpwCounter , 
-									  @sAgentCodeIn , 
-									  @sCurrCode , 
-									  CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END , 
-									  @sTmpChipStoreType  
+										@sTmpwCompNo , 
+										@sTmpwCageCodeIn , 
+										@sTmpwCounter , 
+										@sAgentCodeIn , 
+										@sCurrCode , 
+										CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END , 
+										@sTmpChipStoreType  
 									)
+
+
+							DECLARE @sbalamt NUMERIC(18,4) = CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN @sTTLTmpCompAmt ELSE @sTmpCompAmt END
+
+							UPDATE bal SET 
+							bal.wStoreCashChip = bal.wStoreChip - @sbalamt
+							,bal.wChip_Store = bal.wChip_Store - CASE WHEN @sTmpChipStoreType IN ('STORE_C','STORE_CC','STORE_CH','WIN_R') THEN @sbalamt ELSE 0 END 
+							,bal.wChip_Win = bal.wChip_Win - CASE WHEN @sTmpChipStoreType IN ('WIN_C','WIN') THEN @sbalamt ELSE 0 END
+	
+							,bal.wChip_S_Cash = bal.wChip_S_Cash - CASE WHEN @sTmpChipStoreType IN ('STORE_C') THEN @sbalamt ELSE 0 END
+							,bal.wChip_S_CashChip = bal.wChip_S_CashChip - CASE WHEN @sTmpChipStoreType IN ('STORE_CC') THEN @sbalamt ELSE 0 END
+							,bal.wChip_S_Cheque = bal.wChip_S_Cheque - CASE WHEN @sTmpChipStoreType IN ('STORE_CH') THEN @sbalamt ELSE 0 END
+							,bal.wChip_W_Remittance = bal.wChip_W_Remittance - CASE WHEN @sTmpChipStoreType IN ('WIN_R') THEN @sbalamt ELSE 0 END
+							,bal.wChip_W_Comm = bal.wChip_W_Comm - CASE WHEN @sTmpChipStoreType IN ('WIN_C') THEN @sbalamt ELSE 0 END
+							,bal.wChip_W_Win = bal.wChip_W_Win - CASE WHEN @sTmpChipStoreType IN ('WIN') THEN @sbalamt ELSE 0 END
+						
+							FROM #sSUN_AgentBal bal
+							WHERE bal.wCompNo = @sTmpwCompNo
+							AND bal.wCageCodeIn = @sTmpwCageCodeIn
+							AND bal.wCounter = @sTmpwCounter
+							AND bal.wAgentCodeIn = @sAgentCodeIn
 
 						END
 						ELSE
@@ -692,135 +781,102 @@ BEGIN
 						SET @sTTLTmpCompAmt = CASE WHEN @sTmpCompAmt > @sTTLTmpCompAmt THEN 0 ELSE @sTTLTmpCompAmt - @sTmpCompAmt END;
 					END
 
-					--SELECT * FROM #TransferData
-
+					SET @sInx = @sInx + 1
 				END
-
-				--Loop and find To Comp------------------------------------------------------------------------------------------------
-				BEGIN
-
-					DECLARE @sRunIndex INT = 1, @sRunCnt INT = 0, @sSubRunIndex INT = 1, @sSunRunCnt INT = 0
-					SELECT @sRunIndex = 1, @sRunCnt = COUNT(*) FROM #TransferData td
-
-					WHILE @sRunIndex <= @sRunCnt
-					BEGIN
-				
-						DECLARE @sCanTranAmt NUMERIC(18,4) = 0
-						SELECT @sCanTranAmt = wAmount FROM #TransferData td WHERE td.RowID = @sRunIndex
-
-						SELECT @sSubRunIndex = 1 , @sSunRunCnt = COUNT(*) FROM #sDataSet_SUN_SetTransferCentre_TO 
-						WHILE @sSubRunIndex <= @sSunRunCnt
-						BEGIN
-							DECLARE @sTranAmt NUMERIC(18,4) = 0, @sToAgentCodeIn VARCHAR(14) = ''
-							SELECT @sTranAmt = wAmount - ISNULL(wTranAmt,0),@sToAgentCodeIn = wAgentCodeIn FROM #sDataSet_SUN_SetTransferCentre_TO WHERE wRowNum = @sSubRunIndex
-
-							IF	@sTranAmt > 0 AND @sCanTranAmt > 0
-							BEGIN	
-						
-								INSERT INTO #TransferData_TO
-										( RefRID,
-										  wLocationGrp,
-										  wCompNo ,
-										  wCageCodeIn ,
-										  wCounter ,
-										  wAgentCodeIn ,
-										  wCurrCode ,
-										  wAmount ,
-										  wStoreType
-										)
-								SELECT td.RowID,
-									td.wLocationGrp,
-									comp.wCompNo,
-									comp.wCageCodeIn,
-									comp.wCounter,
-									@sToAgentCodeIn,
-									td.wCurrCode,
-									CASE WHEN @sCanTranAmt > @sTranAmt THEN @sTranAmt ELSE @sCanTranAmt END,
-									'STORE_C' AS wStoreType							
-								FROM #TransferData td 
-								INNER JOIN #TranComp comp
-								ON td.wLocationGrp = comp.wLocationGrp
-								WHERE td.RowID = @sRunIndex 
-
-								UPDATE sct SET sct.wTranAmt = ISNULL(sct.wTranAmt,0) + CASE WHEN @sCanTranAmt > @sTranAmt THEN @sTranAmt ELSE @sCanTranAmt END 
-								FROM #sDataSet_SUN_SetTransferCentre_TO sct WHERE sct.wRowNum = @sSubRunIndex
-
-								SET @sCanTranAmt = @sCanTranAmt - CASE WHEN @sCanTranAmt > @sTranAmt THEN @sTranAmt ELSE @sCanTranAmt END
-							END
-
-							SET @sSubRunIndex = @sSubRunIndex + 1
-						END
-
-						SET @sRunIndex = @sRunIndex + 1
-					END
-
-					--SELECT * FROM #TransferData_TO
-
-				END
-			END
-			ELSE
-			--如果指定地區..只可以用同地區存款
-			BEGIN
-				--SELECT * FROM #sDataSet_SUN_SetTransferCentre_FM sdssstcf
-				--SELECT * FROM #sDataSet_SUN_SetTransferCentre_TO sdssstct
-				
-				INSERT INTO #TransferData
-						(	RefRID,
-							wLocationGrp,
-							wCompNo ,
-							wCageCodeIn ,
-							wCounter ,
-							wAgentCodeIn ,
-							wCurrCode ,
-							wAmount ,
-							wStoreType
-						)
-				SELECT 
-					sto.wRowNum,
-					tc.wLocationGrp,
-					tc.wCompNo,
-					tc.wCageCodeIn,
-					tc.wCounter,
-					(SELECT TOP 1 wAgentCodeIn FROM #sDataSet_SUN_SetTransferCentre_FM) AS wAgentCodeIn,
-					sto.wCurrCode,
-					sto.wAmount,
-					'STORE_C' AS wStoreType
-				FROM #sDataSet_SUN_SetTransferCentre_TO sto
-				INNER JOIN dbo.mCompany mc
-				ON sto.wLocation = mc.wLocation
-				INNER JOIN #TranComp tc
-				ON mc.wLocationGrp = tc.wLocationGrp
-				AND mc.wCompNo = tc.wCompNo
-
 				--SELECT * FROM #TransferData
 
-				INSERT INTO #TransferData_TO
-						( RefRID,
-							wLocationGrp,
-							wCompNo ,
-							wCageCodeIn ,
-							wCounter ,
-							wAgentCodeIn ,
-							wCurrCode ,
-							wAmount ,
-							wStoreType
-						)
-				SELECT td.RowID,
-					td.wLocationGrp,
-					td.wCompNo,
-					td.wCageCodeIn,
-					td.wCounter,
-					sto.wAgentCodeIn,
-					td.wCurrCode,
-					td.wAmount,
-					'STORE_C' AS wStoreType							
-				FROM #TransferData td 
-				INNER JOIN #sDataSet_SUN_SetTransferCentre_TO sto
-				ON td.RefRID = sto.wRowNum
+			END
+
+
+			--Loop and find To Comp------------------------------------------------------------------------------------------------
+			BEGIN
+
+				DECLARE @sRunIndex INT = 1, @sRunCnt INT = 0, @sSubRunIndex INT = 1, @sSunRunCnt INT = 0
+				SELECT @sRunIndex = 1, @sRunCnt = COUNT(*) FROM #TransferData td
+
+				WHILE @sRunIndex <= @sRunCnt
+				BEGIN
+				
+					DECLARE @sCanTranAmt NUMERIC(18,4) = 0, @sTranLocation VARCHAR(20)
+					;WITH ctelocation AS (
+						SELECT DISTINCT mc.wLocation, mc.wLocationGrp FROM dbo.mCompany mc 
+					)
+					SELECT @sCanTranAmt = wAmount, @sTranLocation = cl.wLocation FROM #TransferData td
+					INNER JOIN ctelocation cl
+					ON td.wLocationGrp = cl.wLocationGrp
+					WHERE td.RowID = @sRunIndex
+					
+
+					SELECT @sSubRunIndex = 1 , @sSunRunCnt = COUNT(*) FROM #sDataSet_SUN_SetTransferCentre_TO 
+					WHILE @sSubRunIndex <= @sSunRunCnt
+					BEGIN
+						DECLARE @sTranAmt NUMERIC(18,4) = 0, @sToAgentCodeIn VARCHAR(14) = ''
+						SELECT @sTranAmt = wAmount - ISNULL(wTranAmt,0),@sToAgentCodeIn = wAgentCodeIn FROM #sDataSet_SUN_SetTransferCentre_TO WHERE wRowNum = @sSubRunIndex AND (wLocation = '' OR wLocation = @sTranLocation)
+
+						IF	@sTranAmt > 0 AND @sCanTranAmt > 0
+						BEGIN	
+						
+							INSERT INTO #TransferData_TO
+									( RefRID,
+										wLocationGrp,
+										wCompNo ,
+										wCageCodeIn ,
+										wCounter ,
+										wAgentCodeIn ,
+										wCurrCode ,
+										wAmount ,
+										wStoreType
+									)
+							SELECT td.RowID,
+								td.wLocationGrp,
+								comp.wCompNo,
+								comp.wCageCodeIn,
+								comp.wCounter,
+								@sToAgentCodeIn,
+								td.wCurrCode,
+								CASE WHEN @sCanTranAmt > @sTranAmt THEN @sTranAmt ELSE @sCanTranAmt END,
+								'STORE_C' AS wStoreType							
+							FROM #TransferData td 
+							INNER JOIN #TranComp comp
+							ON td.wLocationGrp = comp.wLocationGrp
+							WHERE td.RowID = @sRunIndex 
+
+							UPDATE sct SET sct.wTranAmt = ISNULL(sct.wTranAmt,0) + CASE WHEN @sCanTranAmt > @sTranAmt THEN @sTranAmt ELSE @sCanTranAmt END 
+							FROM #sDataSet_SUN_SetTransferCentre_TO sct WHERE sct.wRowNum = @sSubRunIndex
+
+							SET @sCanTranAmt = @sCanTranAmt - CASE WHEN @sCanTranAmt > @sTranAmt THEN @sTranAmt ELSE @sCanTranAmt END
+						END
+
+						SET @sSubRunIndex = @sSubRunIndex + 1
+					END
+
+					SET @sRunIndex = @sRunIndex + 1
+				END
 
 				--SELECT * FROM #TransferData_TO
 
 			END
+			
+			--Check Preview
+			SELECT td.wAgentCodeIn, mc.wLocation, td.wCurrCode, SUM(td.wAmount) AS wAmount 
+			INTO #CurrentResult
+			FROM #TransferData_TO td
+			INNER JOIN dbo.mCompany mc
+			ON td.wCompNo = mc.wCompNo
+			GROUP BY td.wAgentCodeIn, mc.wLocation, td.wCurrCode
+
+			IF (SELECT COUNT(*) FROM #CurrentResult cr
+			LEFT JOIN #sDataSet_SUN_SetTransferCentre_Preview pr
+			ON cr.wLocation = pr.wLocation
+			AND pr.wCurrCode = cr.wCurrCode
+			AND pr.wAmount = cr.wAmount
+			WHERE pr.wLocation IS NULL) > 0
+			BEGIN
+				SET @pErrCode = '10005005';
+				SET @pErrMsg = N'轉賬地區結存有變更, 請重新操作';
+				RAISERROR (@pErrMsg, 16, 1);   
+			END 
+
 
 			----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -1026,6 +1082,7 @@ BEGIN
 
 	EXEC sp_xml_removedocument @sDocHandle_FM
 	EXEC sp_xml_removedocument @sDocHandle_TO
+	EXEC sp_xml_removedocument @sDocHandle_PreView
 
 	IF object_id('tempdb..#RtnResult') IS NOT NULL
 		DROP TABLE #RtnResult
@@ -1059,9 +1116,21 @@ BEGIN
 
 	IF object_id('tempdb..#TransferData_FROM') IS NOT NULL
 		DROP TABLE #TransferData_FROM
+
+	IF object_id('tempdb..#sToLocationAmt') IS NOT NULL
+		DROP TABLE #sToLocationAmt
+
+	IF object_id('tempdb..#sDataSet_SUN_SetTransferCentre_Preview') IS NOT NULL
+		DROP TABLE #sDataSet_SUN_SetTransferCentre_Preview
+
+	IF object_id('tempdb..#CurrentResult') IS NOT NULL
+		DROP TABLE #CurrentResult
 END
 
 SELECT @pErrMsg
+
+
+
 
 
 

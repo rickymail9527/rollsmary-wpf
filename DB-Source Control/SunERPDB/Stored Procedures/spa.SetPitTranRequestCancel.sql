@@ -63,6 +63,7 @@ BEGIN
 				ptr.IVRType, -- added on 12/02/2020
 				ptr.TableTranRID,
 				ptr.AppointmentCode,
+				ptr.SourceType,
                 @pUpdBy AS UpdBy,
                 ptr.UpdDT,
 				'U' AS RecordState

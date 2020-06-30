@@ -45,7 +45,7 @@ GO
 		WITH (
 			RowID bigint,wCompNo int,wTableCodeIn varchar(14),wRoomCName nvarchar(50),wRoomEName nvarchar(50),
 	                    wTableCName nvarchar(30),wTableEName nvarchar(40),wRemark nvarchar(200),wStatus char(1),wUpdBy bigint,
-	                    wUpdDt datetime2(7),wGameRid BIGINT, wCageCodeIn VARCHAR(14)
+	                    wUpdDt datetime2(7),wGameRid BIGINT, wCageCodeIn VARCHAR(14), wMinAmt NUMERIC(18,4), wOccupiedRoom CHAR(1), wCurrCode VARCHAR(3)
 	    )
 	    
 	    -- better don't put everything within try, for example
@@ -74,12 +74,12 @@ GO
 				INSERT INTO 
 					[dbo].[mTable](RowID,wCompNo,wTableCodeIn,wRoomCName,wRoomEName,
 	                    wTableCName,wTableEName,wRemark,wStatus,wUpdBy,
-	                    wUpdDt,wGameRid,wCageCodeIn)
+	                    wUpdDt,wGameRid,wCageCodeIn, wMinAmt, wOccupiedRoom, wCurrCode)
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('mTable','','N','N','N','') to get below string
 					RowID,wCompNo,wTableCodeIn,wRoomCName,wRoomEName,
 	                    wTableCName,wTableEName,wRemark,wStatus,wUpdBy,
-	                    wUpdDt,wGameRid,wCageCodeIn
+	                    wUpdDt,wGameRid,wCageCodeIn, wMinAmt, wOccupiedRoom, wCurrCode
 				FROM
 					#sDataSet
 	        END
@@ -91,7 +91,8 @@ GO
 	            SET
 	            	-- Can use dbo.fnGetAllFieldNameInTable('mTable','','N','N','Y','tmp') to get below string
 					wCompNo = tmp.wCompNo,wTableCodeIn = tmp.wTableCodeIn,wRoomCName = tmp.wRoomCName,wRoomEName = tmp.wRoomEName,wTableCName = tmp.wTableCName,
-	                wTableEName = tmp.wTableEName,wRemark = tmp.wRemark,wStatus = tmp.wStatus,wUpdBy = tmp.wUpdBy,wUpdDt = tmp.wUpdDt,wGameRid = tmp.wGameRid, wCageCodeIn = tmp.wCageCodeIn
+	                wTableEName = tmp.wTableEName,wRemark = tmp.wRemark,wStatus = tmp.wStatus,wUpdBy = tmp.wUpdBy,wUpdDt = tmp.wUpdDt,wGameRid = tmp.wGameRid, wCageCodeIn = tmp.wCageCodeIn,
+					ct.wMinAmt = tmp.wMinAmt, ct.wOccupiedRoom = tmp.wOccupiedRoom, ct.wCurrCode = tmp.wCurrCode
 	            FROM
 	            	[dbo].[mTable] ct 
 	            INNER JOIN
