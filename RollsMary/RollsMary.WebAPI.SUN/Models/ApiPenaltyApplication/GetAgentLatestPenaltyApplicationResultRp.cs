@@ -3,7 +3,7 @@ using RollsMary.WebAPI.SUN.Models.AgentApplication;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.SUN.Models.ApiPenaltyApplication {
-    public class GetAgentLatestPenaltyApplicationResultRp : GetAgentApplicationBaseRp {
+    public class GetAgentLatestPenaltyApplicationResultRp : GetAgentLatestAgentApplicationBaseRp {
         [JsonProperty("appliedReason")]
         public string AppliedReason { get; set; }
         [JsonProperty("examinedReason")]
