@@ -831,6 +831,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string update_by_name { get; set; }
         public char is_expired { get; set; }
         public decimal penalty { get; set; }
+        public DateTime? ioupenalty_ch_expirydate { get; set; }
         public string remark { get; set; }
     }
 
