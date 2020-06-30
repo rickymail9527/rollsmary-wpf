@@ -1,7 +1,7 @@
 ﻿using FluentValidation.Attributes;
 using Newtonsoft.Json;
 using RollsMary.Share.Global.Constants;
-using RollsMary.WebAPI.SUN.Validator.CreditApplication;
+using RollsMary.WebAPI.SUN.Validator.AgentMD;
 using System;
 using System.Xml.Serialization;
 
@@ -104,6 +104,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
         [XmlAttribute]
         [JsonProperty("registeredFund")]
         public string RegisteredFund { get; set; }
+        [XmlIgnore]
+        [JsonProperty("eAgentMDTelList")]
+        public SetEAgentMDCompTel[] AgentMDTelList { get; set; }
         [XmlAttribute]
         [JsonProperty("recordStatus")]
         public RecordStatus RecordState { get; set; }

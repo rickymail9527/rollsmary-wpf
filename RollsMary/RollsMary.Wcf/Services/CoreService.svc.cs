@@ -1454,13 +1454,13 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetUnCompletedApprovedCreditApplicationCountRp GetUnCompletedApprovedCreditApplicationCount(GetUnCompletedApprovedCreditApplicationCountRt pRt) {
-            GetUnCompletedApprovedCreditApplicationCountRp _rp = new GetUnCompletedApprovedCreditApplicationCountRp();
+        public GetUnCompletedApprovedAgentApplicationCountRp GetUnCompletedApprovedAgentApplicationCount(GetUnCompletedApprovedAgentApplicationCountRt pRt) {
+            GetUnCompletedApprovedAgentApplicationCountRp _rp = new GetUnCompletedApprovedAgentApplicationCountRp();
             string _msg = String.Empty;
 
             try {
                 CoreInfo _info = new CoreInfo();
-                _rp.Result = _info.GetUnCompletedApprovedCreditApplicationCount(pRt, ref _msg);
+                _rp.Result = _info.GetUnCompletedApprovedAgentApplicationCount(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
@@ -1626,7 +1626,7 @@ namespace RollsMary.Wcf.Services {
         }
 
         public GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt) {
-           GetUpdateEndPointRp _rp = new GetUpdateEndPointRp();
+            GetUpdateEndPointRp _rp = new GetUpdateEndPointRp();
             string _msg = String.Empty;
             string _pType = string.Empty;
 

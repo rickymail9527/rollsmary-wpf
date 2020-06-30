@@ -262,7 +262,7 @@ namespace RollsMary.Marker.ViewModel {
 
                 RaisePropertyChanged("Vis_IOU");
                 RaisePropertyChanged("Vis_SPIOU");
-                RaisePropertyChanged("Vis_AgentRolling");
+                RaisePropertyChanged("Vis_AgentRolling");                
             }
         }
 
@@ -310,6 +310,7 @@ namespace RollsMary.Marker.ViewModel {
                 RaisePropertyChanged("Vis_HoldStoreAmt");
                 RaisePropertyChanged("Vis_MaxIOUHoldAmt");
                 RaisePropertyChanged("Vis_TTLMaxIOUHoldAmt");
+                RaisePropertyChanged("Vis_HoldYearMth");
 
             }
         }
@@ -1014,6 +1015,13 @@ namespace RollsMary.Marker.ViewModel {
         private decimal __wTtlAvaStoreChip = 0;
         public decimal wTtlAvaStoreChip { get { return __wTtlAvaStoreChip; } set { Set(() => wTtlAvaStoreChip, ref __wTtlAvaStoreChip, value); } }
 
+        private string __wHoldYearMth = "";
+        public string wHoldYearMth { get { return __wHoldYearMth; } set { Set(() => wHoldYearMth, ref __wHoldYearMth, value); } }
+
+        private List<Option> __wHoldYearMthopt;
+        public List<Option> wHoldYearMthopt { get { return __wHoldYearMthopt; } set { Set(() => wHoldYearMthopt, ref __wHoldYearMthopt, value); } }
+
+
         private ObservableCollection<TabItem> __MarkerCreditTabItem;
 
         public ObservableCollection<TabItem> MarkerCreditTabItem {
@@ -1311,6 +1319,8 @@ namespace RollsMary.Marker.ViewModel {
                     return MarkerActionType == "POKERPROS";
             }
         }
+
+        public bool Vis_HoldYearMth { get { return MarkerActionType == "HOLD_COMM"; } }
         #endregion Visibility
 
         #region ReadOnly
@@ -1451,7 +1461,10 @@ namespace RollsMary.Marker.ViewModel {
                 this.TitleName = Lang.typeMarkerDtlV2_CH_Core;
             }
 
+
+
             InitYearMth();
+            InitHoldYearMth();
 
             LoadData();
 
@@ -1847,6 +1860,8 @@ namespace RollsMary.Marker.ViewModel {
                         }
                         wRemainFreezeAmount = IOUTranResult.wRemainFreezeAmount ?? 0;
 
+                        wHoldYearMth = IOUTranResult.wHoldYearMth;
+
                         LoadIOUTran_ByGuid(IOUTranResult.wGuid);
                     } else {
                         //SPIOUTranResult
@@ -2004,6 +2019,7 @@ namespace RollsMary.Marker.ViewModel {
                         {Lang.global_msgInputAmountError,IOUSplitLst.Sum(s => s.wPendingAmount) != UcAmountVM.wAmount && IsEnabled },
                         {Lang.msgDuplicate_IOUSource,IOUSplitLst.GroupBy(g => new {g.wAgentCodeIn , g.wRollSource }).Count() != IOUSplitLst.Count() },
                         {Lang.msgMarkerMorethenAvaChip,MarkerActionType == "HOLD_STORE" && UcAmountVM_Hold.wAmountHKD > wTtlAvaStoreChip },
+                        {string.Format(Lang.global_msgInfoFieldInputMissing,Lang.wHoldYearMth), Vis_HoldYearMth && string.IsNullOrEmpty(wHoldYearMth) },
                     });
         }
 
@@ -2109,8 +2125,8 @@ namespace RollsMary.Marker.ViewModel {
                             wFxRateHKD = UcAmountVM.wFxRate,
                             wSourceCurrCode = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceCurrCode : UcAmountVM.wCurrCode,
                             wSourceFxRate = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate : 1,
-                            wIOUDialRID = LoginInfo.wIOUCallingList_RowID
-
+                            wIOUDialRID = LoginInfo.wIOUCallingList_RowID,
+                            wHoldYearMth = Vis_HoldYearMth ? wHoldYearMth : ""
                         },
 
                         IOUSourceDtl = _IOUSourceDtl
@@ -2756,6 +2772,23 @@ namespace RollsMary.Marker.ViewModel {
             __wYear = _array.Substring(0, 4);
             __wMonth = _array.Substring(4, 2);
         }
+        private void InitHoldYearMth() {
+
+            string _yearmth;
+            wHoldYearMthopt = new List<Option>() { };
+
+            if (new int[] { 1,2,3,4 }.Contains(((DateTime)LoginInfo.wInputDate).Day)) {
+
+                _yearmth = new DateTime(int.Parse(__wYear), int.Parse(__wMonth), 1).AddMonths(-1).ToString("yyyyMM");
+                wHoldYearMthopt.Add(new Option() { Key = _yearmth , Title = _yearmth});
+            }
+
+            _yearmth = __wYear + __wMonth;
+            wHoldYearMthopt.Add(new Option() { Key = _yearmth, Title = _yearmth });
+
+
+        }
+
 
         private async void LoadIOUReturnRecords() {
             if (PageMarkerType == MarkerType.CH || PageMarkerType == MarkerType.IOU) {

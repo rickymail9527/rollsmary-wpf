@@ -868,6 +868,7 @@
     <Compile Include="Infos\Report\FollowerReport\ExRptPitFollower.cs" />
     <Compile Include="Infos\Report\IOUPenalty\ExRptSplitIOUPenaltyStatus.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentLossRecover.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentDetailInfo.cs" />
     <Compile Include="Infos\Report\OperateReport\ExRptOperateReport.cs" />
@@ -1994,6 +1995,7 @@
     <Compile Include="RequestModels\Base\CallModifyBenefitsRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRt.cs" />
     <Compile Include="RequestModels\Base\GetBPlayTranDtl_BaseRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
     <Compile Include="RequestModels\Base\SetDocumentSUNERPModel.cs" />
@@ -2032,7 +2034,7 @@
     <Compile Include="RequestModels\Core\GetPitRequestCountRt.cs" />
     <Compile Include="RequestModels\Core\GetTelebetTranFundInRequestCountRt.cs" />
     <Compile Include="RequestModels\Core\GetTelebetTranListCountRt.cs" />
-    <Compile Include="RequestModels\Core\GetUnCompletedApprovedCreditApplicationCountRt.cs" />
+    <Compile Include="RequestModels\Core\GetUnCompletedApprovedAgentApplicationCountRt.cs" />
     <Compile Include="RequestModels\Core\GetUpdateEndPointRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentFollowDtl_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentFollowRt.cs" />
@@ -2052,6 +2054,7 @@
     <Compile Include="RequestModels\Marker\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Marker\GetBPlayTranDtl_MarkerRt.cs" />
     <Compile Include="RequestModels\Marker\GetCreditApplicationListRt.cs" />
+    <Compile Include="RequestModels\Marker\SetCreditTranPresetAmtDateExtendRt.cs" />
     <Compile Include="RequestModels\Marketing\GetDocumentByCategoryType_MarketingRt.cs" />
     <Compile Include="RequestModels\Marker\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />

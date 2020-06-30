@@ -1,4 +1,8 @@
-﻿using CefSharp;
+﻿using System;
+using System.Linq;
+using System.Windows;
+using System.Windows.Forms.Integration;
+using CefSharp;
 using RollsMary.Base.Model;
 using RollsMary.Others.Helper;
 using RollsMary.Others.Service;
@@ -6,17 +10,13 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Linq;
-using System.Windows;
-using System.Windows.Forms.Integration;
 
 namespace RollsMary.Others.ViewModel {
 
     public class ApprovalCefViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
         private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
-        private string _function_url = "approval";
+        private string _function_url = "agentApplication";
         private ApprovalFilterModel _filter = new ApprovalFilterModel {
             actionType = "NONE"
         };
@@ -103,7 +103,7 @@ namespace RollsMary.Others.ViewModel {
 
         private void ReloadPage() {
             var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
-            WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + "approval");
+            WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + _function_url);
             WinFormsBrowser.FrameLoadEnd += (sender, args) => {
                 if (args.Frame.IsMain) {
                     _winFormsBrowser.ExecuteScriptAsync($"setApprovalFilterInfo('{SerializeFilterInfo.ToJson(_filter)}')");

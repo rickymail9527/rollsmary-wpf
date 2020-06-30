@@ -60,11 +60,13 @@ BEGIN
 			LEFT JOIN
 				RollsMary.dbo.mAgent AS auth WITH (NOLOCK)
 			ON
-				a.wAuthBy = auth.RowID
+				auth.wUpLvlAgentCodeIn = a.wAgentCodeIn 
+			AND 
+				auth.wType = 'AUTH'
 			AND
 				auth.wStatus = 'A'
 			AND
-				auth.wAuthIdentity IN ('MDBOSS', 'BOSS', 'OWNER')
+				auth.wAuthIdentity IN ('MDBOSS', 'BOSS')
 			WHERE 
 				a.wAgentCodeIn = @sAgentCodeIn
 			ORDER BY selectedPriority DESC
