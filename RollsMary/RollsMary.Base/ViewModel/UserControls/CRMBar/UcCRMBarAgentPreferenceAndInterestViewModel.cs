@@ -353,7 +353,16 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         private void OnAddPreferenceCommand()
         {
-            CreatePopup(typeof(PopupCRMPreferenceProfileNewSettingView), "PopupCRMPreferenceProfileNewSettingView", new ModelBase() { bData = selectedPreferenceProfile });
+            if (selectedPreferenceProfile is null || 
+                String.IsNullOrEmpty(selectedPreferenceProfile.RefRID) || 
+                String.IsNullOrEmpty(selectedPreferenceProfile.RefTable))
+            {
+                ShowMessage(DialogType.Error, Lang.global_msgNotSpecifiyCust);
+            } else
+            {
+                CreatePopup(typeof(PopupCRMPreferenceProfileNewSettingView), "PopupCRMPreferenceProfileNewSettingView", new ModelBase() { bData = selectedPreferenceProfile });
+            }
+            
         }
 
         private void Check_Detail(string DetailTitle) {

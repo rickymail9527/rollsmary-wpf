@@ -516,7 +516,7 @@
     </Compile>
     <Compile Include="View\Popup\PopupCRMPreferenceProfileSettingView.xaml.cs">
       <DependentUpon>PopupCRMPreferenceProfileSettingView.xaml</DependentUpon>
-	</Compile>
+	  </Compile>
     <Compile Include="View\Popup\PopupMessageQRCodeItemView.xaml.cs">
       <DependentUpon>PopupMessageQRCodeItemView.xaml</DependentUpon>
     </Compile>

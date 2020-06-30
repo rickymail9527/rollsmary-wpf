@@ -1788,6 +1788,9 @@
   <data name="global_msgNotSpecifiyCurr" xml:space="preserve">
     <value>未指定貨幣</value>
   </data>
+  <data name="global_msgNotSpecifiyCust" xml:space="preserve">
+    <value>未指定客人</value>
+  </data>
   <data name="global_msgOperateSettleDeleted" xml:space="preserve">
     <value>營運結算已刪除</value>
   </data>
