@@ -5,21 +5,31 @@ GO
 
 CREATE PROCEDURE [spq].[GetPreferenceProfile]
 (	
-	    @pDeptCode  VARCHAR(20)='FRONT',
-		@pSysPage VARCHAR(30)='PitPad_CheckOut',
-		@pRefRID BIGINT='1000044076',
+		@pDeptCode  VARCHAR(20)='IT',
+		@pSysPage VARCHAR(30)='full_list',
+		@pRefRID BIGINT='10000000015746',
 		@pRefTable   VARCHAR(50)   ='mAgent'
 )
 AS 
+
 /*
 DECLARE
 	    @pDeptCode  VARCHAR(20)='FRONT',
 		@pSysPage VARCHAR(30)='PitPad_CheckOut',
 		@pRefRID BIGINT='1000044076',
 		@pRefTable   VARCHAR(50)   ='mAgent'
-		  */
+*/
+
    BEGIN	  
- 
+
+   	 IF OBJECT_ID('tempdb..#sPreferenceCombineName') IS NOT NULL 
+		DROP TABLE #sPreferenceCombineName				
+
+	 IF OBJECT_ID('tempdb..#tmpDistinctPreferenceSceneSettingTree') IS NOT NULL 
+		DROP TABLE #tmpDistinctPreferenceSceneSettingTree		
+		
+	 IF OBJECT_ID('tempdb..#tmpResult') IS NOT NULL 
+		DROP TABLE #tmpResult	
 
 		CREATE TABLE #sPreferenceCombineName(
 			RowID BIGINT,
@@ -33,7 +43,7 @@ DECLARE
 			CNameWithoutHeaderName   NVARCHAR(2000)
 		)
 
-			;WITH cteCombineName AS (	   
+		;WITH cteCombineName AS (	   
 			SELECT ps.RowID ,
 				   ps.PreferenceCd,
 				   ps.ParentCd,
@@ -109,8 +119,8 @@ DECLARE
 		ccn.CNameWithoutHeaderName
 		FROM cteCombineName ccn
 	
-		
-		
+	
+
 		;WITH cteIsReadOnlyList as( 
 				SELECT DISTINCT ps.RowID,ps.PreferenceCd,psd.IsReadOnly
 				FROM dbo.PreferenceScene pse
@@ -125,18 +135,30 @@ DECLARE
 				INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=psd.PreferenceSettingRID AND ps.RecStatus='A'
 				WHERE  (pse.DeptCode=@pDeptCode AND pse.SysPage=@pSysPage) 
 						AND  pse.RecStatus='A' 		   
+		   ),ctePageNoList as( 
+				SELECT DISTINCT ps.RowID,ps.PreferenceCd,psd.PageNo
+				FROM dbo.PreferenceScene pse
+				INNER JOIN dbo.PreferenceSceneDtl psd ON pse.RowID=psd.PreferenceSceneRID AND psd.RecStatus='A'
+				INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=psd.PreferenceSettingRID AND ps.RecStatus='A'
+				WHERE  (pse.DeptCode=@pDeptCode AND pse.SysPage=@pSysPage) 
+						AND  pse.RecStatus='A' 
 		   )
+
 		SELECT DISTINCT
 		ccn.RowID AS PreferenceSettingRID,
 		ccn.PreferenceCd,
-		ccn.ParentCd,		
-		ISNULL(cteill.IsReadOnly,'N') IsReadOnly
+		ccn.ParentCd,	
+		ISNULL(cteill.IsReadOnly,'N') IsReadOnly,
+		ISNULL(ctepnl.PageNo,1) PageNo
 		INTO #tmpDistinctPreferenceSceneSettingTree
 		FROM #sPreferenceCombineName ccn		
-	   LEFT JOIN cteIsReadOnlyList cteill ON ccn.PreferenceCd LIKE cteill.PreferenceCd+'%'
-	   	LEFT JOIN cteExistList cteel  ON ccn.PreferenceCd LIKE cteel.PreferenceCd+'%' 
+	    LEFT JOIN cteIsReadOnlyList cteill ON (ccn.PreferenceCd LIKE cteill.PreferenceCd+'\_%' escape '\') OR  ccn.PreferenceCd = cteill.PreferenceCd
+	   	LEFT JOIN cteExistList cteel  ON (ccn.PreferenceCd LIKE cteel.PreferenceCd+'\_%' escape '\')  OR ccn.PreferenceCd= cteel.PreferenceCd
+		LEFT JOIN ctePageNoList ctepnl ON ctepnl.RowID=ccn.RowID 
 		WHERE (cteel.RowID IS NOT NULL OR ISNULL(@pSysPage,'')='')
+		
 
+		
 		;WITH ctePreferenceSceneTranGroupParentLst  AS (
 			  SELECT DISTINCT parent.RowID AS PreferenceSettingRID
 			 FROM dbo.PreferenceTran pt 
@@ -160,9 +182,9 @@ DECLARE
 			   pcn2.HeaderPreferenceCName,
 			   pcn2.HeaderPreferenceType,
 			   CASE WHEN   pt.IsOther ='Y' THEN pcn2.CNameWithoutHeaderName else  pcn.CNameWithoutHeaderName END   AS  ParentPreferenceName,			
-			   CASE WHEN   pt.IsOther ='Y' THEN pt.RecValue else  ps.CName END  AS PreferenceName,
-               pt.PreferenceType,
-               pt.IsLike,		
+			   CASE WHEN   pt.IsOther ='Y' THEN pt.RecValue ELSE CASE WHEN ps.PreferenceType ='SYSTEM' THEN   ps.CName + ' '+pt.RecValue  ELSE  ps.CName END END  AS PreferenceName,
+               ps.PreferenceType,
+               CASE WHEN  ps.PreferenceType ='SYSTEM' THEN '' ELSE pt.IsLike END IsLike,		
                pt.IsOther,
                pt.Remark,
                pt.SysPage,
@@ -176,7 +198,8 @@ DECLARE
 		LEFT JOIN dbo.PreferenceSetting ps ON ps.RowID=pt.PreferenceRID AND ps.RecStatus='A'
 		LEFT JOIN #sPreferenceCombineName pcn ON pcn.PreferenceCd=ps.ParentCd		
      	LEFT JOIN #sPreferenceCombineName pcn2 ON pcn2.RowID=pt.PreferenceRID		
-		WHERE pt.RecStatus='A' AND pt.PreferenceType='CUSTOM' AND pt.RefTable=@pRefTable AND pt.RefRid=@pRefRID		
+		WHERE pt.RecStatus='A' --AND ps.PreferenceType='CUSTOM'
+		AND pt.RefTable=@pRefTable AND pt.RefRid=@pRefRID		 AND pcn2.HeaderPreferenceCName<>N'個人資料'
 	 UNION ALL
         SELECT cteiml.PreferenceSettingRID,
 			   0 AS PreferenceTranRID,           
@@ -202,9 +225,8 @@ DECLARE
 		 LEFT JOIN dbo.PreferenceSetting ps ON ps.RowID=cteiml.PreferenceSettingRID AND ps.RecStatus='A' 
      	 LEFT JOIN #sPreferenceCombineName pcn ON pcn.PreferenceCd=ps.ParentCd		
 		 LEFT JOIN #sPreferenceCombineName pcn2 ON pcn2.RowID=cteiml.PreferenceSettingRID	
-		 WHERE ps.PreferenceType='CUSTOM' 		 
+	-- WHERE ps.PreferenceType='CUSTOM' 		 
 	) 
-
 	SELECT cteResult.PreferenceSettingRID,
            cteResult.PreferenceTranRID,
            cteResult.RefTable,
@@ -227,140 +249,274 @@ DECLARE
            cteResult.UpdDT
 	INTO #tmpResult	
 	FROM cteResult
-
+		
 	
 
-		;WITH  cteGroupNotReadOnlyPrferenceList AS (
-				SELECT DISTINCT parent.RowID AS PreferenceSettingRID,PSD.IsReadOnly
-				FROM #tmpResult cte
-				LEFT JOIN #tmpResult cte2 ON cte.PreferenceSettingRID=cte2.ParentSettingRID AND cte.IsOther='N'
-				INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=cte.PreferenceSettingRID 		
-				INNER JOIN dbo.PreferenceSetting parent ON ps.ParentCd=parent.PreferenceCd AND parent.PreferenceType='CUSTOM'
-				INNER JOIN dbo.PreferenceSceneDtl psd ON psd.PreferenceSettingRID=ps.RowID AND psd.RecStatus='A' 
-				INNER JOIN dbo.PreferenceScene pse ON pse.RowID=psd.PreferenceSceneRID AND ps.RecStatus='A' AND  pse.SysPage=@pSysPage AND pse.DeptCode=@pDeptCode 			
-				LEFT JOIN #tmpDistinctPreferenceSceneSettingTree ctedpsst ON ctedpsst.PreferenceSettingRID = cte.ParentSettingRID		
-						WHERE   ctedpsst.PreferenceSettingRID IS NULL
-					AND  cte.ParentSettingRID IS NOT NULL AND cte2.PreferenceSettingRID IS NULL  AND   psd.IsReadOnly='N'
-          )	,cteLastUpdatedBy as(
-		 		 SELECT ROW_NUMBER() OVER( PARTITION BY 		ISNULL(cte.ParentSettingRID,0) , cte.IsLike ORDER BY cte.UpdDT ) RowNum,
-						ISNULL(cte.ParentSettingRID,0) ParentSettingRID ,
-						 cte.UpdBy,
-						 cte.UpdDT AS UpdDT,
-						 cte.IsLike
-				 FROM #tmpResult cte 		 
-	 ),cteGroupResult AS (
-		 
-		 SELECT cte.ParentSettingRID AS PreferenceSettingRID,             
-				cte.HeaderPreferenceRID,
-                cte.HeaderPreferenceCName,
-                cte.ParentPreferenceName,
-				cte.HeaderPreferenceType,
-               STRING_AGG( cte.PreferenceName,N'、') PreferenceName,    
-                cte.IsLike ,    
-                cte.IsMust
-		 FROM #tmpResult cte
-		 LEFT JOIN #tmpResult cte2 ON cte.PreferenceSettingRID=cte2.ParentSettingRID AND cte.IsOther='N'
-	     WHERE cte.ParentSettingRID IS NOT NULL AND cte2.PreferenceSettingRID IS NULL --filter走有喜好設定的item
-		 GROUP BY cte.ParentSettingRID,
-		 		  cte.HeaderPreferenceRID,
-                  cte.HeaderPreferenceCName,
-				  cte.HeaderPreferenceType,
-                  cte.ParentPreferenceName,      
-                  cte.IsLike,
-                  cte.IsMust
-),cteExistPreferenceAndNoAddParentOnScence AS(
-		SELECT parent.RowID AS PreferenceSettingRID,
+			
+
+
+	    ;WITH cteAgentInfoResult AS (
+			SELECT pt.PreferenceRID AS PreferenceSettingRID,
+					   pt.RowID AS PreferenceTranRID,		
+					   pt.RefTable,
+					   pt.RefRid,		
+					   pcn2.HeaderPreferenceRID AS HeaderPreferenceRID,
+					   pcn2.HeaderPreferenceCName,
+					   pcn2.HeaderPreferenceType,
+					   pcn2.CNameWithoutHeaderName   AS  ParentPreferenceName,			
+					   pt.RecValue PreferenceName,
+					   ps.PreferenceType,
+					   pt.IsLike,		
+					   pt.IsOther,
+					   pt.Remark,
+					   pt.SysPage,
+					   '' IsMust,
+					   ps.PreferenceCd,
+					   CASE WHEN   pt.IsOther ='Y' THEN pt.PreferenceRID else   pcn.RowID  END  AS ParentSettingRID,
+					   CASE WHEN   pt.IsOther ='Y' THEN ps.PreferenceCd else   ps.ParentCd  END     ParentCd,
+					   pt.UpdBy,
+					   pt.UpdDT
+				FROM dbo.PreferenceTran pt
+				LEFT JOIN dbo.PreferenceSetting ps ON ps.RowID=pt.PreferenceRID AND ps.RecStatus='A'
+				LEFT JOIN #sPreferenceCombineName pcn ON pcn.PreferenceCd=ps.ParentCd		
+     			LEFT JOIN #sPreferenceCombineName pcn2 ON pcn2.RowID=pt.PreferenceRID		
+				WHERE pt.RecStatus='A' --AND ps.PreferenceType='CUSTOM'
+				AND pt.RefTable=@pRefTable AND pt.RefRid=@pRefRID		 AND pcn2.HeaderPreferenceCName=N'個人資料'
+			),cteGrpAgentInfoResult AS (
+			 SELECT    cte.PreferenceSettingRID AS PreferenceSettingRID,             
 						cte.HeaderPreferenceRID,
-						parent.SeqNo,
-					   psd.PageNo,				
-							cte.HeaderPreferenceCName,
-							cte.ParentPreferenceName,
-							cte.HeaderPreferenceType,
-						   STRING_AGG( cte.PreferenceName,N'、') PreferenceName,    
-							cte.IsLike ,    
-							cte.IsMust,
-							parent.PreferenceType,
-							ISNULL(ctegnrpl.IsReadOnly,'Y') IsReadOnly
-				FROM #tmpResult cte
-				LEFT JOIN #tmpResult cte2 ON cte.PreferenceSettingRID=cte2.ParentSettingRID AND cte.IsOther='N'
-				INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=cte.PreferenceSettingRID 		
-				INNER JOIN dbo.PreferenceSetting parent ON ps.ParentCd=parent.PreferenceCd AND parent.PreferenceType='CUSTOM'
-				INNER JOIN dbo.PreferenceSceneDtl psd ON psd.PreferenceSettingRID=ps.RowID AND psd.RecStatus='A' 
-				INNER JOIN dbo.PreferenceScene pse ON pse.RowID=psd.PreferenceSceneRID AND ps.RecStatus='A' AND  pse.SysPage=@pSysPage AND pse.DeptCode=@pDeptCode 
-				LEFT JOIN #tmpDistinctPreferenceSceneSettingTree ctedpsst ON ctedpsst.PreferenceSettingRID = cte.ParentSettingRID
-				LEFT JOIN cteGroupNotReadOnlyPrferenceList ctegnrpl ON ctegnrpl.PreferenceSettingRID= parent.RowID
-				WHERE   ctedpsst.PreferenceSettingRID IS NULL
-					AND  cte.ParentSettingRID IS NOT NULL AND cte2.PreferenceSettingRID IS NULL 
-				--WHERE pt.RecStatus='A' AND pt.RefTable=@pRefTable AND pt.RefRid=@pRefRID
-				GROUP BY parent.RowID,psd.PageNo,
-							 cte.ParentSettingRID,
-							 parent.SeqNo,
-		 					  cte.HeaderPreferenceRID,
-							  cte.HeaderPreferenceCName,
-							  cte.HeaderPreferenceType,
-							  cte.ParentPreferenceName,      
-							  cte.IsLike,
-							  cte.IsMust,
-							  parent.PreferenceType,
-							  ctegnrpl.IsReadOnly
-)
-	SELECT cte.PreferenceSettingRID,
-	       cte.HeaderPreferenceRID,		   
-		   ps.SeqNo,
-		   ISNULL(psd.PageNo,1) AS PageNo,
-           cte.HeaderPreferenceCName,
-		   cte.HeaderPreferenceType,
-           ISNULL(cte.ParentPreferenceName,'') ParentPreferenceName,
-           cte.PreferenceName,
-           cte.IsLike,
-           CASE when   
-		   ISNULL(cte.IsMust,'')='' THEN 'N' ELSE  cte.IsMust END  IsMust,
-		   ctelub.UpdBy,
-		   ISNULL(mu.wCName,'') AS UpdByName, 
-		   ctelub.UpdDT,
-		   ctedpsst.IsReadOnly,
-		   ps.PreferenceType
-	 FROM cteGroupResult cte 
-	 LEFT JOIN dbo.PreferenceSceneDtl psd ON psd.PreferenceSettingRID=cte.PreferenceSettingRID AND psd.RecStatus='A' AND @pSysPage<>''
-	 LEFT JOIN dbo.PreferenceScene pse ON pse.RowID=psd.PreferenceSceneRID AND pse.RecStatus='A'
-	 INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=cte.PreferenceSettingRID AND ps.PreferenceType='CUSTOM'
-	 INNER JOIN #tmpDistinctPreferenceSceneSettingTree ctedpsst ON ctedpsst.PreferenceSettingRID = cte.PreferenceSettingRID
-	 LEFT JOIN cteLastUpdatedBy ctelub ON ctelub.ParentSettingRID=cte.PreferenceSettingRID AND ctelub.IsLike = cte.IsLike AND ctelub.RowNum=1	
-	 LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID=ctelub.UpdBy
-	 	 WHERE (pse.SysPage=@pSysPage AND pse.DeptCode=@pDeptCode) OR @pSysPage=''          	
-	 UNION ALL
-      SELECT	 cte.PreferenceSettingRID,
-				  cte.HeaderPreferenceRID,
-				  cte.SeqNo,
-				  cte.PageNo,
-				  cte.HeaderPreferenceCName,
-				  cte.HeaderPreferenceType,
-				  cte.ParentPreferenceName,
-				  cte.PreferenceName,
-				  cte.IsLike,
-				  cte.IsMust,
+						cte.HeaderPreferenceCName,
+						cte.ParentPreferenceName,
+						cte.HeaderPreferenceType,
+						cte.PreferenceName PreferenceName,    
+						'' IsLike ,    
+						cte.IsMust
+				 FROM cteAgentInfoResult cte
+				 LEFT JOIN cteAgentInfoResult cte2 ON cte.PreferenceSettingRID=cte2.ParentSettingRID AND cte.IsOther='N'--  AND cte2.PreferenceType='SYSTEM'		
+				 WHERE cte.ParentSettingRID IS NOT NULL AND cte2.PreferenceSettingRID IS NULL --filter走有喜好設定的item
+				 AND cte.PreferenceType='SYSTEM' AND cte.HeaderPreferenceCName=N'個人資料'
+			 ),cteAgentInfoLastUpdatedBy as(
+		 			 SELECT ROW_NUMBER() OVER( PARTITION BY ISNULL(cte.PreferenceSettingRID,0)  ORDER BY cte.UpdDT ) RowNum,
+							ISNULL(cte.PreferenceSettingRID,0) PreferenceSettingRID ,
+							 cte.UpdBy,
+							 cte.UpdDT AS UpdDT
+					 FROM cteAgentInfoResult cte 		 
+		  ),cteSystemResultWithOutAgentInfo AS (		 
+			 SELECT cte.ParentSettingRID AS PreferenceSettingRID,             
+					cte.HeaderPreferenceRID,
+					cte.HeaderPreferenceCName,
+					cte.ParentPreferenceName,
+					cte.HeaderPreferenceType,
+				   STRING_AGG( cte.PreferenceName,N'、') PreferenceName,    
+					cte.IsLike ,    
+					cte.IsMust
+			 FROM #tmpResult cte
+			 LEFT JOIN #tmpResult cte2 ON cte.PreferenceSettingRID=cte2.ParentSettingRID AND cte.IsOther='N'--  AND cte2.PreferenceType='SYSTEM'
+			 WHERE cte.ParentSettingRID IS NOT NULL AND cte2.PreferenceSettingRID IS NULL --filter走有喜好設定的item
+			 AND cte.PreferenceType='SYSTEM' AND cte.HeaderPreferenceCName<>N'個人資料'
+			 GROUP BY cte.ParentSettingRID,
+		 			  cte.HeaderPreferenceRID,
+					  cte.HeaderPreferenceCName,
+					  cte.HeaderPreferenceType,
+					  cte.ParentPreferenceName,      
+					  cte.IsLike,
+					  cte.IsMust
+			),cteSystemLastUpdatedBy as(
+		 			 SELECT ROW_NUMBER() OVER( PARTITION BY ISNULL(cte.ParentSettingRID,0)  ORDER BY cte.UpdDT ) RowNum,
+							ISNULL(cte.ParentSettingRID,0) ParentSettingRID ,
+							 cte.UpdBy,
+							 cte.UpdDT AS UpdDT						
+					 FROM #tmpResult cte 		 
+			 ), cteGroupNotReadOnlyPrferenceList AS (
+					SELECT DISTINCT parent.RowID AS PreferenceSettingRID,PSD.IsReadOnly
+					FROM #tmpResult cte
+					LEFT JOIN #tmpResult cte2 ON cte.PreferenceSettingRID=cte2.ParentSettingRID AND cte.IsOther='N' AND cte2.PreferenceType='CUSTOM'
+					INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=cte.PreferenceSettingRID 		
+					INNER JOIN dbo.PreferenceSetting parent ON ps.ParentCd=parent.PreferenceCd-- AND parent.PreferenceType='CUSTOM'
+					INNER JOIN dbo.PreferenceSceneDtl psd ON psd.PreferenceSettingRID=ps.RowID AND psd.RecStatus='A' 
+					INNER JOIN dbo.PreferenceScene pse ON pse.RowID=psd.PreferenceSceneRID AND ps.RecStatus='A' AND  pse.SysPage=@pSysPage AND pse.DeptCode=@pDeptCode 			
+					LEFT JOIN #tmpDistinctPreferenceSceneSettingTree ctedpsst ON ctedpsst.PreferenceSettingRID = cte.ParentSettingRID		
+					WHERE   ctedpsst.PreferenceSettingRID IS NULL
+					AND  cte.ParentSettingRID IS NOT NULL AND cte2.PreferenceSettingRID IS NULL  AND   psd.IsReadOnly='N' AND cte.PreferenceType='CUSTOM'
+		   )	,cteLastUpdatedBy as(
+		 			 SELECT ROW_NUMBER() OVER( PARTITION BY ISNULL(cte.ParentSettingRID,0) , cte.IsLike ORDER BY cte.UpdDT ) RowNum,
+							ISNULL(cte.ParentSettingRID,0) ParentSettingRID ,
+							 cte.UpdBy,
+							 cte.UpdDT AS UpdDT,
+							 cte.IsLike
+					 FROM #tmpResult cte 		 
+		 ),cteGroupResult AS (		 
+			 SELECT cte.ParentSettingRID AS PreferenceSettingRID,             
+					cte.HeaderPreferenceRID,
+					cte.HeaderPreferenceCName,
+					cte.ParentPreferenceName,
+					cte.HeaderPreferenceType,
+				   STRING_AGG( cte.PreferenceName,N'、') PreferenceName,    
+					cte.IsLike ,    
+					cte.IsMust
+			 FROM #tmpResult cte
+			 LEFT JOIN #tmpResult cte2 ON cte.PreferenceSettingRID=cte2.ParentSettingRID AND cte.IsOther='N' AND cte2.PreferenceType='CUSTOM'
+			 WHERE cte.ParentSettingRID IS NOT NULL AND cte2.PreferenceSettingRID IS NULL and --filter走有喜好設定的item
+			 cte.PreferenceType='CUSTOM'
+			 GROUP BY cte.ParentSettingRID,
+		 			  cte.HeaderPreferenceRID,
+					  cte.HeaderPreferenceCName,
+					  cte.HeaderPreferenceType,
+					  cte.ParentPreferenceName,      
+					  cte.IsLike,
+					  cte.IsMust
+	),cteExistPreferenceAndNoAddParentOnScence AS(
+			SELECT parent.RowID AS PreferenceSettingRID,
+							cte.HeaderPreferenceRID,
+							parent.SeqNo,
+						   psd.PageNo,				
+								cte.HeaderPreferenceCName,
+								cte.ParentPreferenceName,
+								cte.HeaderPreferenceType,
+							   STRING_AGG( cte.PreferenceName,N'、') PreferenceName,    
+								cte.IsLike ,    
+								cte.IsMust,
+								parent.PreferenceType,
+								ISNULL(ctegnrpl.IsReadOnly,'Y') IsReadOnly
+					FROM #tmpResult cte
+					LEFT JOIN #tmpResult cte2 ON cte.PreferenceSettingRID=cte2.ParentSettingRID AND cte.IsOther='N'  AND cte2.PreferenceType='CUSTOM'
+					INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=cte.PreferenceSettingRID 		
+					INNER JOIN dbo.PreferenceSetting parent ON ps.ParentCd=parent.PreferenceCd --AND parent.PreferenceType='CUSTOM'
+					INNER JOIN dbo.PreferenceSceneDtl psd ON psd.PreferenceSettingRID=ps.RowID AND psd.RecStatus='A' 
+					INNER JOIN dbo.PreferenceScene pse ON pse.RowID=psd.PreferenceSceneRID AND ps.RecStatus='A' AND  pse.SysPage=@pSysPage AND pse.DeptCode=@pDeptCode 
+					LEFT JOIN #tmpDistinctPreferenceSceneSettingTree ctedpsst ON ctedpsst.PreferenceSettingRID = cte.ParentSettingRID
+					LEFT JOIN cteGroupNotReadOnlyPrferenceList ctegnrpl ON ctegnrpl.PreferenceSettingRID= parent.RowID
+					WHERE   ctedpsst.PreferenceSettingRID IS NULL
+							AND  cte.ParentSettingRID IS NOT NULL AND cte2.PreferenceSettingRID IS NULL 
+							AND cte.PreferenceType='CUSTOM'
+					--WHERE pt.RecStatus='A' AND pt.RefTable=@pRefTable AND pt.RefRid=@pRefRID
+					GROUP BY parent.RowID,psd.PageNo,
+								 cte.ParentSettingRID,
+								 parent.SeqNo,
+		 						  cte.HeaderPreferenceRID,
+								  cte.HeaderPreferenceCName,
+								  cte.HeaderPreferenceType,
+								  cte.ParentPreferenceName,      
+								  cte.IsLike,
+								  cte.IsMust,
+								  parent.PreferenceType,
+								  ctegnrpl.IsReadOnly
+	),cteResult AS(
+		SELECT cte.PreferenceSettingRID,
+			   cte.HeaderPreferenceRID,		   
+			   ps.SeqNo,
+			   ISNULL(ctedpsst.PageNo,1) AS PageNo,
+			   cte.HeaderPreferenceCName,
+			   cte.HeaderPreferenceType,
+			   ISNULL(cte.ParentPreferenceName,'') ParentPreferenceName,
+			   cte.PreferenceName,
+			   cte.IsLike,
+			   CASE when   
+			   ISNULL(cte.IsMust,'')='' THEN 'N' ELSE  cte.IsMust END  IsMust,
+			   ctelub.UpdBy,
+			   ISNULL(mu.wCName,'') AS UpdByName, 
+			   ctelub.UpdDT,
+			   ctedpsst.IsReadOnly,
+			   ps.PreferenceType
+		 FROM cteGroupResult cte 
+		 INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=cte.PreferenceSettingRID-- AND ps.PreferenceType='CUSTOM'
+		 INNER JOIN #tmpDistinctPreferenceSceneSettingTree ctedpsst ON ctedpsst.PreferenceSettingRID = cte.PreferenceSettingRID
+		 LEFT JOIN cteLastUpdatedBy ctelub ON ctelub.ParentSettingRID=cte.PreferenceSettingRID AND ctelub.IsLike = cte.IsLike AND ctelub.RowNum=1	
+		 LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID=ctelub.UpdBy
+			 UNION ALL
+		 SELECT	 cte.PreferenceSettingRID,
+					  cte.HeaderPreferenceRID,
+					  cte.SeqNo,
+					  cte.PageNo,
+					  cte.HeaderPreferenceCName,
+					  cte.HeaderPreferenceType,
+					  cte.ParentPreferenceName,
+					  cte.PreferenceName,
+					  cte.IsLike,
+					  cte.IsMust,
+					  ctelub.UpdBy,
+					  ISNULL(mu.wCName,'') AS UpdByName, 
+					   ctelub.UpdDT,
+					   cte.IsReadOnly,
+					   cte.PreferenceType
+		  FROM cteExistPreferenceAndNoAddParentOnScence cte
+		  LEFT JOIN cteLastUpdatedBy ctelub ON ctelub.ParentSettingRID=cte.PreferenceSettingRID AND ctelub.IsLike = cte.IsLike AND ctelub.RowNum=1	
+		  LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID=ctelub.UpdBy	  
+		  UNION ALL
+			 SELECT cte.PreferenceSettingRID,
+				   cte.HeaderPreferenceRID,		   
+				   ps.SeqNo,
+				   ISNULL(ctedpsst.PageNo,1) AS PageNo,
+				   cte.HeaderPreferenceCName,
+				   cte.HeaderPreferenceType,
+				   ISNULL(cte.ParentPreferenceName,'') ParentPreferenceName,
+				   cte.PreferenceName,
+				   cte.IsLike,
+				   CASE when   
+				   ISNULL(cte.IsMust,'')='' THEN 'N' ELSE  cte.IsMust END  IsMust,
 				   ctelub.UpdBy,
 				   ISNULL(mu.wCName,'') AS UpdByName, 
 				   ctelub.UpdDT,
-				   cte.IsReadOnly,
-				   cte.PreferenceType
-	  FROM cteExistPreferenceAndNoAddParentOnScence cte
-	  LEFT JOIN cteLastUpdatedBy ctelub ON ctelub.ParentSettingRID=cte.PreferenceSettingRID AND ctelub.IsLike = cte.IsLike AND ctelub.RowNum=1	
-	  LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID=ctelub.UpdBy
-	
+				   ctedpsst.IsReadOnly,
+				   ps.PreferenceType
+			 FROM cteSystemResultWithOutAgentInfo cte 
+			 INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=cte.PreferenceSettingRID-- AND ps.PreferenceType='CUSTOM'
+			 INNER JOIN #tmpDistinctPreferenceSceneSettingTree ctedpsst ON ctedpsst.PreferenceSettingRID = cte.PreferenceSettingRID
+			 LEFT JOIN cteSystemLastUpdatedBy ctelub ON ctelub.ParentSettingRID=cte.PreferenceSettingRID AND ctelub.RowNum=1	
+			 LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID=ctelub.UpdBy
+	 		 UNION ALL
+				 SELECT cte.PreferenceSettingRID,
+				   cte.HeaderPreferenceRID,		   
+				   ps.SeqNo,
+				   ISNULL(psd.PageNo,1) AS PageNo,
+				   cte.HeaderPreferenceCName,
+				   cte.HeaderPreferenceType,
+				   ISNULL(cte.ParentPreferenceName,'') ParentPreferenceName,
+				   cte.PreferenceName,
+				   cte.IsLike,
+				   CASE when   
+				   ISNULL(cte.IsMust,'')='' THEN 'N' ELSE  cte.IsMust END  IsMust,
+				   ctelub.UpdBy,
+				   ISNULL(mu.wCName,'') AS UpdByName, 
+				   ctelub.UpdDT,
+				   ctedpsst.IsReadOnly,
+				   ps.PreferenceType
+			 FROM cteGrpAgentInfoResult cte 
+			 LEFT JOIN dbo.PreferenceSceneDtl psd ON psd.PreferenceSettingRID=cte.PreferenceSettingRID AND psd.RecStatus='A' AND @pSysPage<>''
+			 LEFT JOIN dbo.PreferenceScene pse ON pse.RowID=psd.PreferenceSceneRID AND pse.RecStatus='A' AND ( (pse.SysPage=@pSysPage AND pse.DeptCode=@pDeptCode)OR @pSysPage='')
+			 INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=cte.PreferenceSettingRID-- AND ps.PreferenceType='CUSTOM'
+ 			 INNER JOIN #tmpDistinctPreferenceSceneSettingTree ctedpsst ON ctedpsst.PreferenceSettingRID = cte.PreferenceSettingRID
+			 LEFT JOIN cteAgentInfoLastUpdatedBy ctelub ON ctelub.PreferenceSettingRID=cte.PreferenceSettingRID  AND ctelub.RowNum=1	
+			 LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID=ctelub.UpdBy	 
+			 )
+			 SELECT cteResult.PreferenceSettingRID,
+					cteResult.HeaderPreferenceRID,
+					cteResult.SeqNo,
+					cteResult.PageNo,
+					cteResult.HeaderPreferenceCName,
+					cteResult.HeaderPreferenceType,
+					cteResult.ParentPreferenceName,
+					cteResult.PreferenceName,
+					cteResult.IsLike,
+					cteResult.IsMust,
+					cteResult.UpdBy,
+					cteResult.UpdByName,
+					cteResult.UpdDT,
+					cteResult.IsReadOnly,
+					cteResult.PreferenceType FROM cteResult
+					ORDER BY cteResult.HeaderPreferenceRID
+
+
 
 
 	 IF OBJECT_ID('tempdb..#sPreferenceCombineName') IS NOT NULL 
-		DROP TABLE #sPreferenceCombineName		
+		DROP TABLE #sPreferenceCombineName				
 
-		
 	 IF OBJECT_ID('tempdb..#tmpDistinctPreferenceSceneSettingTree') IS NOT NULL 
-		DROP TABLE #tmpDistinctPreferenceSceneSettingTree	
-
+		DROP TABLE #tmpDistinctPreferenceSceneSettingTree		
 		
 	 IF OBJECT_ID('tempdb..#tmpResult') IS NOT NULL 
 		DROP TABLE #tmpResult	
-
-
+		
     END;
 GO
