@@ -5,7 +5,8 @@
 [SUNERP].[spa].[SetBlackList]
 [SUNERP].[spa].[SetProcessBlackListImport]
 [SUNERP].[spa].[SetBlackListImport]
-[SUNERP].[spq].[GetBlackListImport]
+[SUNERP].[spq].[GetBlackListImportDtl]
+[SUNERP].[spq].[GetBlackListImportList]
 [SUNERP].[spq].[GetAutoGenRefNo]
 
 
@@ -15,14 +16,26 @@ TABLE:
 [SUNERP].[dbo].[BlackList]
 [SUNERP].[dbo].[BlackListImport]
 
+IF NOT EXISTS (SELECT * FROM dbo.mFunction WHERE wFunctionCd  = 'BLACKLISTIMPORTLST')
+BEGIN
+	INSERT INTO dbo.mFunction
+	( wFunctionCd,  wParentCd,   wNamespace,   wActionType,   wStatus,  wDllName,   wSort,  wChkStaffCard,  wChkActionCode, wChkAuthStaffCard, wChkAuthActionCode,  wChkIVR, wIsKeepLog, wReqAgentLock,wDesc)
+	VALUES
+	( 'BLACKLISTIMPORTLST', 'BLACKLISTDTL', 'RollsMary.Agent.View.BlackListImportLstView', 'EDIT', 'A', 'RollsMary.Agent.dll', 1, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'' ), 
+	( 'BLACKLISTIMPORTLST', 'BLACKLISTDTL', 'RollsMary.Agent.View.BlackListImportLstView', 'INSERT', 'A', 'RollsMary.Agent.dll', 1, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'' ), 
+	( 'BLACKLISTIMPORTLST', 'BLACKLISTDTL', 'RollsMary.Agent.View.BlackListImportLstView', 'MENU', 'A', 'RollsMary.Agent.dll', 1, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'' ), 
+	( 'BLACKLISTIMPORTLST', 'BLACKLISTDTL', 'RollsMary.Agent.View.BlackListImportLstView', 'RESET', 'A', 'RollsMary.Agent.dll', 1, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'' ), 
+	( 'BLACKLISTIMPORTLST', 'BLACKLISTDTL', 'RollsMary.Agent.View.BlackListImportLstView', 'SEARCH', 'A', 'RollsMary.Agent.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', N'' )
+END
+
 IF NOT EXISTS (SELECT * FROM dbo.mFunction WHERE wFunctionCd  = 'BLACKLISTIMPORTDTL')
 BEGIN
 	INSERT INTO dbo.mFunction
 	( wFunctionCd,  wParentCd,   wNamespace,   wActionType,   wStatus,  wDllName,   wSort,  wChkStaffCard,  wChkActionCode, wChkAuthStaffCard, wChkAuthActionCode,  wChkIVR, wIsKeepLog, wReqAgentLock,wDesc)
 	VALUES
-	( 'BLACKLISTIMPORTDTL', 'BLACKLISTLST', 'RollsMary.Agent.View.BlackListImportDtlView', 'EDIT', 'A', 'RollsMary.Agent.dll', 1, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'' ), 
-	( 'BLACKLISTIMPORTDTL', 'BLACKLISTLST', 'RollsMary.Agent.View.BlackListImportDtlView', 'RESET', 'A', 'RollsMary.Agent.dll', 1, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'' ), 
-	( 'BLACKLISTIMPORTDTL', 'BLACKLISTLST', 'RollsMary.Agent.View.BlackListImportDtlView', 'SEARCH', 'A', 'RollsMary.Agent.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', N'' )
+	( 'BLACKLISTIMPORTDTL', 'BLACKLISTIMPORTLST', 'RollsMary.Agent.View.BlackListImportDtlView', 'EDIT', 'A', 'RollsMary.Agent.dll', 1, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'' ), 
+	( 'BLACKLISTIMPORTDTL', 'BLACKLISTIMPORTLST', 'RollsMary.Agent.View.BlackListImportDtlView', 'RESET', 'A', 'RollsMary.Agent.dll', 1, 'N', 'N', 'N', 'N', 'N', 'N', 'N', N'' ), 
+	( 'BLACKLISTIMPORTDTL', 'BLACKLISTIMPORTLST', 'RollsMary.Agent.View.BlackListImportDtlView', 'UPDATE', 'A', 'RollsMary.Agent.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', N'' )
 
 END
 

@@ -263,6 +263,8 @@ namespace RollsMary.Marker.ViewModel {
                 RaisePropertyChanged("Vis_IOU");
                 RaisePropertyChanged("Vis_SPIOU");
                 RaisePropertyChanged("Vis_AgentRolling");                
+                //OP#38950 綜合借貸 顯示個人借貸利息到期日
+                RaisePropertyChanged("Vis_PenaltyCHExpiryDate");
             }
         }
 
@@ -1194,6 +1196,17 @@ namespace RollsMary.Marker.ViewModel {
             set { }
         }
 
+        // //OP#38950 綜合借貸 顯示個人借貸利息到期日
+        private DateTime? __wTTLPenalty_CH_ExpiryDate;
+        public DateTime? wTTLPenalty_CH_ExpiryDate {
+            get {
+                return __wTTLPenalty_CH_ExpiryDate;
+            }
+            set {
+                Set(() => wTTLPenalty_CH_ExpiryDate, ref __wTTLPenalty_CH_ExpiryDate, value);
+            }
+        }
+
         private bool __IsReturnIOUNotify = false;
 
         public bool IsReturnIOUNotify {
@@ -1235,6 +1248,9 @@ namespace RollsMary.Marker.ViewModel {
         public bool Vis_ReturnRecord { get { return !IsPageActionNew; } }
 
         public bool IsVisIOUPenalty { get { return wMaxPenaltyAmount > 0; } }
+
+        //OP#38950 綜合借貸 顯示個人借貸利息到期日
+        public bool Vis_PenaltyCHExpiryDate { get { return PageMarkerType == MarkerType.CH; } }
 
         public bool Vis_Freeze {
             get {
@@ -2500,6 +2516,9 @@ namespace RollsMary.Marker.ViewModel {
                         wTTLMaxIOUHoldAmt = item.wTTLMaxIOUHoldAmt;
 
                         wMaxPenaltyAmount = item.wTTLPenalty;
+
+                        //OP#38950 綜合借貸 顯示個人借貸利息到期日
+                        wTTLPenalty_CH_ExpiryDate = item.wTTLPenalty_CH_ExpiryDate;
                     }
 
                     foreach (var item in IOUSplitLst.ToList()) {

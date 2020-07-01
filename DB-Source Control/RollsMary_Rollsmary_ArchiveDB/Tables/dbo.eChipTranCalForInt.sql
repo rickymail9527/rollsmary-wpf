@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[eChipTranCalForInt]
 [wStoreCashChipOutstanding] [numeric] (18, 6) NOT NULL,
 [wHoldChipAmt] [numeric] (18, 6) NOT NULL,
 [wGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-)
+) ON [PRIMARY]
 GO
-ALTER TABLE [dbo].[eChipTranCalForInt] ADD CONSTRAINT [PK_eChipTranCalForInt] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[eChipTranCalForInt] ADD CONSTRAINT [PK_eChipTranCalForInt] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
 GO

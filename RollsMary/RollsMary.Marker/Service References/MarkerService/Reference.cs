@@ -40330,6 +40330,9 @@ namespace RollsMary.Marker.MarkerService {
         private decimal wTTLPenaltyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wTTLPenalty_CH_ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTTLPendingAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -40575,6 +40578,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wTTLPenaltyField.Equals(value) != true)) {
                     this.wTTLPenaltyField = value;
                     this.RaisePropertyChanged("wTTLPenalty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wTTLPenalty_CH_ExpiryDate {
+            get {
+                return this.wTTLPenalty_CH_ExpiryDateField;
+            }
+            set {
+                if ((this.wTTLPenalty_CH_ExpiryDateField.Equals(value) != true)) {
+                    this.wTTLPenalty_CH_ExpiryDateField = value;
+                    this.RaisePropertyChanged("wTTLPenalty_CH_ExpiryDate");
                 }
             }
         }

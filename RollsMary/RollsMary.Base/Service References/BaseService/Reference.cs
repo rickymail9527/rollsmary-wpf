@@ -33731,6 +33731,12 @@ namespace RollsMary.Base.BaseService {
         private decimal wIOUPenaltyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wIOUPenalty_CHField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wIOUPenalty_CH_ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wIOUPenalty_FField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -34166,6 +34172,9 @@ namespace RollsMary.Base.BaseService {
         private decimal wTTLIOUPenaltyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTTLIOUPenalty_CHField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTTLIOUPenalty_FField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -34590,6 +34599,32 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wIOUPenaltyField.Equals(value) != true)) {
                     this.wIOUPenaltyField = value;
                     this.RaisePropertyChanged("wIOUPenalty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wIOUPenalty_CH {
+            get {
+                return this.wIOUPenalty_CHField;
+            }
+            set {
+                if ((this.wIOUPenalty_CHField.Equals(value) != true)) {
+                    this.wIOUPenalty_CHField = value;
+                    this.RaisePropertyChanged("wIOUPenalty_CH");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wIOUPenalty_CH_ExpiryDate {
+            get {
+                return this.wIOUPenalty_CH_ExpiryDateField;
+            }
+            set {
+                if ((this.wIOUPenalty_CH_ExpiryDateField.Equals(value) != true)) {
+                    this.wIOUPenalty_CH_ExpiryDateField = value;
+                    this.RaisePropertyChanged("wIOUPenalty_CH_ExpiryDate");
                 }
             }
         }
@@ -36475,6 +36510,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wTTLIOUPenaltyField.Equals(value) != true)) {
                     this.wTTLIOUPenaltyField = value;
                     this.RaisePropertyChanged("wTTLIOUPenalty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTTLIOUPenalty_CH {
+            get {
+                return this.wTTLIOUPenalty_CHField;
+            }
+            set {
+                if ((this.wTTLIOUPenalty_CHField.Equals(value) != true)) {
+                    this.wTTLIOUPenalty_CHField = value;
+                    this.RaisePropertyChanged("wTTLIOUPenalty_CH");
                 }
             }
         }
@@ -63469,6 +63517,9 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<decimal> wBFRemain_RatedToField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wBorrowerDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -63476,6 +63527,9 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wIOUPenaltyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wIOUPenalty_CH_ExpiryDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wIOUPenalty_RatedToField;
@@ -63627,6 +63681,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wBorrowerDate {
+            get {
+                return this.wBorrowerDateField;
+            }
+            set {
+                if ((this.wBorrowerDateField.Equals(value) != true)) {
+                    this.wBorrowerDateField = value;
+                    this.RaisePropertyChanged("wBorrowerDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCompCName {
             get {
                 return this.wCompCNameField;
@@ -63661,6 +63728,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wIOUPenaltyField.Equals(value) != true)) {
                     this.wIOUPenaltyField = value;
                     this.RaisePropertyChanged("wIOUPenalty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wIOUPenalty_CH_ExpiryDate {
+            get {
+                return this.wIOUPenalty_CH_ExpiryDateField;
+            }
+            set {
+                if ((this.wIOUPenalty_CH_ExpiryDateField.Equals(value) != true)) {
+                    this.wIOUPenalty_CH_ExpiryDateField = value;
+                    this.RaisePropertyChanged("wIOUPenalty_CH_ExpiryDate");
                 }
             }
         }

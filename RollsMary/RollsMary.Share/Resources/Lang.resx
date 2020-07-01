@@ -14125,6 +14125,9 @@
   <data name="typeIOUWARNLST_Y_Core" xml:space="preserve">
     <value>借貸提示(營運)</value>
   </data>
+  <data name="typeIOUWARNLST_CH_Core" xml:space="preserve">
+    <value>借貸提示(個人)</value>
+  </data>
   <data name="typeIOU_IOENQUIRY_Core" xml:space="preserve">
     <value>借貸出入數查詢</value>
   </data>
@@ -33914,7 +33917,7 @@
     <value>匯入總數</value>
   </data>
   <data name="typeBLACKLISTIMPORTDTL_Core" xml:space="preserve">
-    <value>黑名單匯入</value>
+    <value>黑名單匯入詳情</value>
   </data>
   <data name="txtIsShowPJHOLD" xml:space="preserve">
     <value>只顯示司警凍結</value>
@@ -34083,6 +34086,9 @@
   </data>
   <data name="txtWarningCashOutOverDailyLimit_500" xml:space="preserve">
     <value>本日提取金額大於500萬,需由本人提取</value>
+  </data>
+  <data name="typeBLACKLISTIMPORTLST_Core" xml:space="preserve">
+    <value>黑名單匯入管理</value>
   </data>
   <data name="txtQRCodeServiceType_1" xml:space="preserve">
     <value>入場(簽碼)</value>
@@ -34260,6 +34266,15 @@
   </data>
 	<data name="action_SHOWDEPTBTN_type" xml:space="preserve">
     <value>顯示部門處理按鍵</value>
+  </data>
+  <data name="global_txtCash_CH_Penalty" xml:space="preserve">
+    <value>個人借貸利息到期日</value>
+  </data>
+  <data name="wIOUPenalty_CH_ExpiryDate" xml:space="preserve">
+    <value>個人借貸到期日</value>
+  </data>
+  <data name="txtBorrowerDate_CH" xml:space="preserve">
+    <value>借款日期</value>
   </data>
   <data name="type_SMS_GRP_AGENTUPD" xml:space="preserve">
     <value>戶口修改</value>

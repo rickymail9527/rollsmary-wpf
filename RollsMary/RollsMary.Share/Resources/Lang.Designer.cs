@@ -8494,6 +8494,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 個人借貸利息到期日.
+        /// </summary>
+        public static string global_txtCash_CH_Penalty {
+            get {
+                return ResourceManager.GetString("global_txtCash_CH_Penalty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 現.
         /// </summary>
         public static string global_txtCash_short {
@@ -24153,6 +24162,15 @@ namespace RollsMary.Share.Resources {
         public static string txtBorrowerDate {
             get {
                 return ResourceManager.GetString("txtBorrowerDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 借款日期.
+        /// </summary>
+        public static string txtBorrowerDate_CH {
+            get {
+                return ResourceManager.GetString("txtBorrowerDate_CH", resourceCulture);
             }
         }
         
@@ -71585,11 +71603,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 黑名單匯入.
+        ///   Looks up a localized string similar to 黑名單匯入詳情.
         /// </summary>
         public static string typeBLACKLISTIMPORTDTL_Core {
             get {
                 return ResourceManager.GetString("typeBLACKLISTIMPORTDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 黑名單匯入管理.
+        /// </summary>
+        public static string typeBLACKLISTIMPORTLST_Core {
+            get {
+                return ResourceManager.GetString("typeBLACKLISTIMPORTLST_Core", resourceCulture);
             }
         }
         
@@ -76522,6 +76549,15 @@ namespace RollsMary.Share.Resources {
         public static string typeIOUPENASETTLERPT_ReportGrp {
             get {
                 return ResourceManager.GetString("typeIOUPENASETTLERPT_ReportGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 借貸提示(個人).
+        /// </summary>
+        public static string typeIOUWARNLST_CH_Core {
+            get {
+                return ResourceManager.GetString("typeIOUWARNLST_CH_Core", resourceCulture);
             }
         }
         
@@ -92940,6 +92976,15 @@ namespace RollsMary.Share.Resources {
         public static string wIOUOutstandingY {
             get {
                 return ResourceManager.GetString("wIOUOutstandingY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 個人借貸到期日.
+        /// </summary>
+        public static string wIOUPenalty_CH_ExpiryDate {
+            get {
+                return ResourceManager.GetString("wIOUPenalty_CH_ExpiryDate", resourceCulture);
             }
         }
         

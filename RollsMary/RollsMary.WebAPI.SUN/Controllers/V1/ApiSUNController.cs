@@ -1779,6 +1779,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             update_by_name = _m.wUpdByCName,
                             is_expired = _m.wIsExpired,
                             penalty = _m.wPenalty,
+                            ioupenalty_ch_expirydate = _m.wIOUPenalty_CH_ExpiryDate,  //2020-06-30 OP#38950, 加罰息到期日（個人）
                             remark = _m.wRemark
                         });
                     }

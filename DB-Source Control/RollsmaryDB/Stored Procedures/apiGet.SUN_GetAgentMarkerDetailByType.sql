@@ -9,6 +9,8 @@ CREATE PROCEDURE  [apiGet].[SUN_GetAgentMarkerDetailByType]
 	一熊 SUN Apps 2015, 
 	4.2   Get Agent Marker Detail by Type 
 	貸款批額-Marker明細
+
+	2020-06-30 OP#38950, 加罰息到期日（個人）wIOUPenalty_CH_ExpiryDate字段（參考spq.GetAgentSummaryCredit_IOUPenalty_V2）
 	*/
 
 	-- exec [apiGet].[SUN_GetAgentMarkerDetailByType] '1000010180', 'HKD', 'marker',1,1000
@@ -52,11 +54,12 @@ BEGIN
 		wUpdByCName				NVARCHAR(20) not null,
 		wIsExpired				CHAR(1) not null,		
 		wPenalty				NUMERIC(18,4) not null,						-- 罰息
+		wIOUPenalty_CH_ExpiryDate DATE,                             --2020-06-30 OP#38950, 加罰息到期日（個人）
 		wRemark					VARCHAR(500)
 	);
 	select * from @sRtnLst
 	return
-	*/
+	--*/
 
     DECLARE
     	@sAgentCodeIn varchar(14)
@@ -137,7 +140,14 @@ BEGIN
 			wIsExpired = CASE WHEN (DATEDIFF(DAY, e.wCheckOutDateTime, @sCutOffDate) + 1 >= ISNULL(e.wCreditDay, 0)) THEN 'Y' ELSE 'N' END,
 			e.wUpdBy AS wUpdBy,
 			e.wRemark AS wRemark,
-			isnull(ioup.wPenalty,0) as wPenalty		
+			isnull(ioup.wPenalty,0) as wPenalty,
+			--2020-06-30 OP#38950, 加罰息到期日（個人）,取最小
+			wIOUPenalty_CH_ExpiryDate = IIF(e.wIOUType = 'CH',   
+									CAST(DATEADD(MONTH,1, DATEADD(DAY,e.wCreditDay,
+									IIF(ioup.wRefNo IS NOT NULL,--有罰息
+									 DATEADD(MONTH,DATEDIFF(MONTH,CAST(SUBSTRING(e.wPeriodCodeIn,4,6) +'01' AS DATE),CAST(ioup.wPeriodCodeIn + '01' AS DATE)),ISNULL(e.wCheckOutDateTime,e.wCurDateTime)), --借款日期 + 罰息週期的月份差
+									ISNULL(e.wCheckOutDateTime,e.wCurDateTime)))) AS DATE), --沒有罰息直接用借款日期
+									NULL)
         FROM
         	eIOUTran e WITH (NOLOCK)
 		INNER JOIN
@@ -148,7 +158,8 @@ BEGIN
 			mCustomer mc on e.wCustomerRid=mc.RowID
 		LEFT JOIN 
 			(select ip.wAgentCodeIn, 
-				wRefNo, 
+				wRefNo,
+				MIN(SUBSTRING(wPeriodCodeIn,4,6)) AS wPeriodCodeIn,  --取最小
 				sum(wCurPenalty - wTotSettleAmt) as wPenalty				
 				from  
 				eIOUPenalty ip
@@ -211,7 +222,8 @@ BEGIN
 			wIsExpired = CASE WHEN (DATEDIFF(DAY, e.wCheckOutDateTime, @sCutOffDate) + 1 >= ISNULL(e.wCreditDay, 0)) THEN 'Y' ELSE 'N' END,
 			e.wUpdBy AS wUpdBy,
 			e.wRemark AS wRemark,
-			isnull(ioup.wPenalty,0) as wPenalty		
+			isnull(ioup.wPenalty,0) as wPenalty,
+			NULL AS wIOUPenalty_CH_ExpiryDate
         FROM
         	eSpecialIOUTran e WITH (NOLOCK)
 		INNER JOIN
