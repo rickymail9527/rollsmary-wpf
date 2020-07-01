@@ -8,7 +8,10 @@ GO
 -- Description:	<Description,,>
 -- =============================================
 CREATE PROCEDURE [spa].[SupportTools_CheckAgentDownLine]
-
+ /*
+  版面： 系統支援工具 -->停用戶口
+  2020-06-23_10:55:00 Fix  系統支援工具Bug 假設A係B既下線，A己經停用左，而家要停用埋B，工具會提示有下線不能停用
+  */
 	@pAgentCodeIn varchar(14),
 	@pEffYearMth VARCHAR(6) = '',
 	@pCheckDnLv CHAR(1) = '',
@@ -16,7 +19,21 @@ CREATE PROCEDURE [spa].[SupportTools_CheckAgentDownLine]
 	----@pUpdBy BIGINT
 	@pDnLine VARCHAR(1) OUTPUT,
 	@pRtn int output,
-	@pErrMessage nvarchar(2000) output
+	@pErrMessage nvarchar(2000) OUTPUT
+
+/*
+  DECLARE @pDnLine VARCHAR(1) = 'Y', @pRtn INT, @pErrMessage NVARCHAR(2000);
+EXEC spa.SupportTools_CheckAgentDownLine @pAgentCodeIn='8000011083', -- varchar(14)
+    @pEffYearMth='202006', -- varchar(6)
+    @pCheckDnLv='Y', -- char(1)
+    @pPreview='Y', -- char(1)
+    @pDnLine=@pDnLine OUTPUT, -- varchar(1)
+    @pRtn=@pRtn OUTPUT, -- int
+    @pErrMessage=@pErrMessage OUTPUT -- nvarchar(2000)
+SELECT @pErrMessage AS Msg;
+
+*/
+ 
 AS
 BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
@@ -82,6 +99,7 @@ BEGIN
 		FROM
 			dbo.fnGetLevelListWithFilter(null, @pEffYearMth, 'N', 'N','',@sAgentCodeIn,0,'N') vs 
 			inner join dbo.mAgent a on a.wAgentCodeIn = vs.wAgentCodeIn
+			WHERE a.wStatus IN('A', 'I') --2020-06-23_10:55:00 Fix  系統支援工具Bug 假設A係B既下線，A己經停用左，而家要停用埋B，工具會提示有下線不能停用
 	END
 	ELSE 
 	BEGIN

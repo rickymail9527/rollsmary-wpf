@@ -40,6 +40,8 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helpers.CardReader;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using static RollsMary.Share.Global.Constants.AgentApplication;
+using static RollsMary.Share.Global.Constants.Department;
 
 namespace RollsMary.Core.ViewModel {
 
@@ -69,7 +71,7 @@ namespace RollsMary.Core.ViewModel {
         private DispatcherTimer __timer;
         private DispatcherTimer __telbTimer;
         private DispatcherTimer __cashTransferRefundTimer;
-        private DispatcherTimer __creditApplicationTimer;
+        private DispatcherTimer __agentApplicationTimer;
         private DispatcherTimer __pitTimer;
         private DispatcherTimer __exchangeTimer;
         private bool __cardReaderInited = false;
@@ -116,10 +118,10 @@ namespace RollsMary.Core.ViewModel {
             __cashTransferRefundTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
             __cashTransferRefundTimer.Start();
 
-            __creditApplicationTimer = new DispatcherTimer();
-            __creditApplicationTimer.Tick += CreditApplicationTimer_Tick;
-            __creditApplicationTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
-            __creditApplicationTimer.Start();
+            __agentApplicationTimer = new DispatcherTimer();
+            __agentApplicationTimer.Tick += AgentApplicationTimer_Tick;
+            __agentApplicationTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
+            __agentApplicationTimer.Start();
 
             __pitTimer = new DispatcherTimer();
             __pitTimer.Tick += PitTimer_Tick;
@@ -182,6 +184,7 @@ namespace RollsMary.Core.ViewModel {
             __signalRHubService.UnRegisterListener();
             __signalRHubService.RegisterListener();
 
+            ShowApproval = false;
             ShowTelbDet = false;
             ShowSCMv3Telebet = false;
             ShowBtnTelbV2 = false;
@@ -224,7 +227,7 @@ namespace RollsMary.Core.ViewModel {
                     StartCageCardRead();
                 }
                 GetCashTransferRefundCount();
-                GetUnCompletedApprovedCreditApplicationCount();
+                GetUnCompletedApprovedAgentApplicationCount();
                 GetPitRequestCount();
                 GetRemittanceTranExchangeCount();
                 GetCustomerCountTelebetTran();
@@ -469,7 +472,7 @@ namespace RollsMary.Core.ViewModel {
 
                             } else if (_u.msg != "OK" && string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn)) {
 
-                                ShowDialogMessage_QRCodeV2(_res, _u.msg, "MISSING_AGENT" ,  DialogType.Information);
+                                ShowDialogMessage_QRCodeV2(_res, _u.msg, "MISSING_AGENT", DialogType.Information);
 
                             } else {
 
@@ -497,7 +500,7 @@ namespace RollsMary.Core.ViewModel {
 
                         } else {
                             ShowDialogMessage_QRCodeV2(_res, "此戶口不存在", "MISSING_AGENT", DialogType.Information);
-                        }                        
+                        }
                     } catch (Exception _ex) {
                         qrCodeUpdateUserRid = 0;
                         MessageBox.Show(_ex.Message);
@@ -575,8 +578,8 @@ namespace RollsMary.Core.ViewModel {
                         //return Lang.txtSMSSCMv3BuyChip;
                         _data.TranType = "CHECKIN";
                         _data.ShowType = "A";
-                        _data.RollType = "CASH";
-                        requestType = "NORMAL";
+                        _data.RollType = "CHIPB";
+                        requestType = "START";
                         break;
                     case 5:
                         _data.TranType = "ADDCAPITAL";
@@ -759,7 +762,7 @@ namespace RollsMary.Core.ViewModel {
                         ShowMessage(DialogType.Error, ex.ToString());
                     }
 
-                    
+
                 } else if (_isEnd) {
                     try {
                         string __QRDataResult = Func.ExtractFromString(__inputKeyStr, _prefix, "``z").FirstOrDefault() ?? "";
@@ -1234,7 +1237,7 @@ namespace RollsMary.Core.ViewModel {
                 if (pCheckCardCode) {
                     UcAgentCdVMCardReader.GetCardCode();
                 }
-                
+
                 UcAgentCdVMCardReader.GetAgentInfo();
             });
         }
@@ -1495,11 +1498,11 @@ namespace RollsMary.Core.ViewModel {
             set { Set(() => CashTransferRefundCnt, ref __cashTransferRefundCnt, value); }
         }
 
-        private int __creditApplicationCnt = 0;
+        private int __agentApplicationCnt = 0;
 
-        public int CreditApplicationCnt {
-            get { return __creditApplicationCnt; }
-            set { Set(() => CreditApplicationCnt, ref __creditApplicationCnt, value); }
+        public int AgentApplicationCnt {
+            get { return __agentApplicationCnt; }
+            set { Set(() => AgentApplicationCnt, ref __agentApplicationCnt, value); }
         }
 
         private int __pitCnt = 0;
@@ -1593,18 +1596,18 @@ namespace RollsMary.Core.ViewModel {
             set { Set(() => CashTransferRefundBtnBackgroundColor, ref __cashTransferRefundBtnBackgroundColor, value); }
         }
 
-        private SolidColorBrush __creditApplicationBtnForegroundColor = new SolidColorBrush(Colors.White);
+        private SolidColorBrush __agentApplicationBtnForegroundColor = new SolidColorBrush(Colors.White);
 
-        public SolidColorBrush CreditApplicationBtnForegroundColor {
-            get { return __creditApplicationBtnForegroundColor; }
-            set { Set(() => CreditApplicationBtnForegroundColor, ref __creditApplicationBtnForegroundColor, value); }
+        public SolidColorBrush AgentApplicationBtnForegroundColor {
+            get { return __agentApplicationBtnForegroundColor; }
+            set { Set(() => AgentApplicationBtnForegroundColor, ref __agentApplicationBtnForegroundColor, value); }
         }
 
-        private SolidColorBrush __creditApplicationBtnBackgroundColor = new SolidColorBrush(Colors.Black);
+        private SolidColorBrush __agentApplicationBtnBackgroundColor = new SolidColorBrush(Colors.Black);
 
-        public SolidColorBrush CreditApplicationBtnBackgroundColor {
-            get { return __creditApplicationBtnBackgroundColor; }
-            set { Set(() => CreditApplicationBtnBackgroundColor, ref __creditApplicationBtnBackgroundColor, value); }
+        public SolidColorBrush AgentApplicationBtnBackgroundColor {
+            get { return __agentApplicationBtnBackgroundColor; }
+            set { Set(() => AgentApplicationBtnBackgroundColor, ref __agentApplicationBtnBackgroundColor, value); }
         }
 
         private SolidColorBrush __pitBtnForegroundColor = new SolidColorBrush(Colors.White);
@@ -1979,7 +1982,7 @@ namespace RollsMary.Core.ViewModel {
                 __signalRHubService.RegisterListener();
 
                 GetCashTransferRefundCount();
-                GetUnCompletedApprovedCreditApplicationCount();
+                GetUnCompletedApprovedAgentApplicationCount();
                 GetPitRequestCount();
                 GetRemittanceTranExchangeCount();
                 GetCustomerCountTelebetTran();
@@ -2032,7 +2035,7 @@ namespace RollsMary.Core.ViewModel {
 
             Messenger.Default.Register<MessengerAction>(this, OnNavigateLastViewMessage);
             Messenger.Default.Register<UpdateCashTransferRefundCountMessage>(this, OnUpdateGetCashTransferRefundCountMessage);
-            Messenger.Default.Register<UpdateCreditApplicationCountMessage>(this, OnUpdateCreditApplicationCountMessage);
+            Messenger.Default.Register<UpdateAgentApplicationCountMessage>(this, OnUpdateAgentApplicationCountMessage);
             Messenger.Default.Register<UpdatePitRequestCountMessage>(this, OnUpdatePitRequestCountMessage);
             Messenger.Default.Register<UpdateRemittanceTranExchangeCountMessage>(this, OnUpdateRemittanceTranExchangeCountMessage);
 
@@ -2805,8 +2808,8 @@ namespace RollsMary.Core.ViewModel {
             GetCashTransferRefundCount();
         }
 
-        private void OnUpdateCreditApplicationCountMessage(UpdateCreditApplicationCountMessage pMessage) {
-            GetUnCompletedApprovedCreditApplicationCount();
+        private void OnUpdateAgentApplicationCountMessage(UpdateAgentApplicationCountMessage pMessage) {
+            GetUnCompletedApprovedAgentApplicationCount();
         }
 
         private void OnUpdatePitRequestCountMessage(UpdatePitRequestCountMessage pMessage) {
@@ -3909,19 +3912,24 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
-        private async void GetUnCompletedApprovedCreditApplicationCount() {
-            try {
-                GetUnCompletedApprovedCreditApplicationCountRt _rt = new GetUnCompletedApprovedCreditApplicationCountRt();
-                GetUnCompletedApprovedCreditApplicationCountRp _u = await __repository.GetUnCompletedApprovedCreditApplicationCountAsync(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.Result == null) {
-                        ShowMessage(DialogType.Information, Lang.txtNoData);
-                    } else {
-                        CreditApplicationCnt = _u.Result.Total ?? 0;
+        private async void GetUnCompletedApprovedAgentApplicationCount() {
+            if ((LoginInfo.wDept.Equals(DeptCode.CAGE.ToString()) && LoginInfo.wCompNo == CAGE_COMP_NO) || LoginInfo.wDept.Equals(DeptCode.MEMBER.ToString()) ||
+                LoginInfo.wDept.Equals(DeptCode.CENTRALCREDIT.ToString()) || LoginInfo.wDept.Equals(DeptCode.ACCOUNT.ToString())) {
+                try {
+                    GetUnCompletedApprovedAgentApplicationCountRt _rt = new GetUnCompletedApprovedAgentApplicationCountRt() {
+                        pDeptCode = LoginInfo.wDept
+                    };
+                    GetUnCompletedApprovedAgentApplicationCountRp _u = await __repository.GetUnCompletedApprovedAgentApplicationCountAsync(_rt);
+                    if (_u.msg == "OK") {
+                        if (_u.Result == null) {
+                            ShowMessage(DialogType.Information, Lang.txtNoData);
+                        } else {
+                            AgentApplicationCnt = _u.Result.Total ?? 0;
+                        }
                     }
+                } catch (Exception _ex) {
+                    ShowMessage(DialogType.Error, _ex.Message);
                 }
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, _ex.Message);
             }
         }
 
@@ -4359,11 +4367,11 @@ namespace RollsMary.Core.ViewModel {
                 //    OnClearAgentFromCardReader();
 
                 //} else {
-                    CreatePopup("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL
-                           , new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bRowID = 0, bFunctionCd = FunctionCd, bData = SunAppsQRCodeVlaue }
-                           , true, ActionType.NONE, false);
-                    OnClearAgentFromCardReader();
-             
+                CreatePopup("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL
+                       , new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bRowID = 0, bFunctionCd = FunctionCd, bData = SunAppsQRCodeVlaue }
+                       , true, ActionType.NONE, false);
+                OnClearAgentFromCardReader();
+
                 //}
             }
 
@@ -4406,18 +4414,18 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
-        private void CreditApplicationTimer_Tick(object sender, EventArgs e) {
-            if (CreditApplicationCnt > 0) {
-                if (Colors.Red.Equals(CreditApplicationBtnBackgroundColor.Color)) {
+        private void AgentApplicationTimer_Tick(object sender, EventArgs e) {
+            if (AgentApplicationCnt > 0) {
+                if (Colors.Red.Equals(AgentApplicationBtnBackgroundColor.Color)) {
                     Color color = (Color)ColorConverter.ConvertFromString("#545554");
-                    CreditApplicationBtnBackgroundColor = new SolidColorBrush(color);
+                    AgentApplicationBtnBackgroundColor = new SolidColorBrush(color);
                 } else {
-                    CreditApplicationBtnBackgroundColor = new SolidColorBrush(Colors.Red);
+                    AgentApplicationBtnBackgroundColor = new SolidColorBrush(Colors.Red);
                 }
             } else {
                 Color color = (Color)ColorConverter.ConvertFromString("#545554");
-                CreditApplicationBtnBackgroundColor = new SolidColorBrush(color);
-                CreditApplicationBtnForegroundColor = new SolidColorBrush(Colors.White);
+                AgentApplicationBtnBackgroundColor = new SolidColorBrush(color);
+                AgentApplicationBtnForegroundColor = new SolidColorBrush(Colors.White);
             }
         }
 
@@ -4817,14 +4825,14 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
-        private ICommand _CreditApplicationCommand;
+        private ICommand _AgentApplicationCommand;
 
-        public ICommand CreditApplicationCommand {
+        public ICommand AgentApplicationCommand {
             get {
-                if (_CreditApplicationCommand == null) {
-                    _CreditApplicationCommand = new RelayCommand(OnCreditApplicationCommand);
+                if (_AgentApplicationCommand == null) {
+                    _AgentApplicationCommand = new RelayCommand(OnAgentApplicationCommand);
                 }
-                return _CreditApplicationCommand;
+                return _AgentApplicationCommand;
             }
         }
 
@@ -5137,6 +5145,21 @@ namespace RollsMary.Core.ViewModel {
         //private string __telExtAgentName = "";
         //public string TelExtDisplayStr { get { return __telExtAgentName; } set { Set(() => TelExtDisplayStr, ref __telExtAgentName, value); } }
 
+        private bool __showApproval = true;
+        public bool ShowApproval {
+            get {
+                return LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "SUNERP_APPROVAL" && q.wActionType == "NOTIFICATION").Any() &&
+                    (SysInfo.mSysTable.Where(w => w.wItemCode == "CA_APPROVAL_COMP" && w.wCompNo == LoginInfo.wCompMainNo && w.wType == "SYS" && w.wValue == "Y").Any() ||
+                    LoginInfo.wDept.Equals("MEMBER") ||
+                    LoginInfo.wDept.Equals("ACCOUNT") ||
+                    LoginInfo.wDept.Equals("CENTRALCREDIT"));
+            }
+            set {
+                Set(() => ShowApproval, ref __showApproval, value);
+            }
+        }
+
+
         private bool __showTelbDet;
 
         public bool ShowTelbDet {
@@ -5264,10 +5287,23 @@ namespace RollsMary.Core.ViewModel {
             CreatePage("CRM.Booking.dll", "CRM.Booking.View.CashTransferRefundLstView", ViewModelCode.CASHTRANSFERLST, new ModelBase() { });
         }
 
-        private void OnCreditApplicationCommand() {
+        private void OnAgentApplicationCommand() {
+            List<SubRecType> selectedSubRecTypes;
+            if (LoginInfo.wDept.Equals(DeptCode.CAGE.ToString()) && LoginInfo.wCompNo == CAGE_COMP_NO) {
+                selectedSubRecTypes = VALID_CAGE_SUB_REC_TYPE_LIST;
+            } else if (LoginInfo.wDept.Equals(DeptCode.MEMBER.ToString())) {
+                selectedSubRecTypes = VALID_MEMBER_SUB_REC_TYPE_LIST;
+            } else if (LoginInfo.wDept.Equals(DeptCode.CENTRALCREDIT.ToString())) {
+                selectedSubRecTypes = VALID_CENTRALCREDIT_SUB_REC_TYPE_LIST;
+            } else if (LoginInfo.wDept.Equals(DeptCode.ACCOUNT.ToString())) {
+                selectedSubRecTypes = VALID_ACCOUNT_SUB_REC_TYPE_LIST;
+            } else {
+                selectedSubRecTypes = new List<SubRecType>();
+            }
             ApprovalFilterModel _filter = new ApprovalFilterModel {
-                recStatusKeys = new List<string> { CreditApplicationStatus.APPROVED.ToString() },
-                actionType = "NOTIFICATION"
+                recStatusKeys = new List<string> { AgentApplicationStatus.APPROVED.ToString(), AgentApplicationStatus.DEPTFELLOW.ToString() },
+                actionType = "NOTIFICATION",
+                subRecTypes = selectedSubRecTypes.Select(r => r.ToString()).ToList()
             };
             CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.ApprovalCefView", ViewModelCode.SUNERP_APPROVAL, new ModelBase() { bData = _filter }, ActionType.NOTIFICATION);
         }

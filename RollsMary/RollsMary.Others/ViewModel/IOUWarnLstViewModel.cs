@@ -190,6 +190,17 @@ namespace RollsMary.Others.ViewModel {
                     this.TitleName = Lang.txtIOUWarnLst + "(" + Lang.global_txtForeign + ")";
                     __IOUType = "F";
                     break;
+                case "IOUWARNLST_CH":
+                    FunctionCd = ViewModelCode.IOUWARNLST_CH;
+                    TitleName = Lang.txtIOUWarnLst + "(" + Lang.txtCashLoan + ")";
+                    this.TitleName = Lang.txtIOUWarnLst + "(" + Lang.txtCashLoan + ")";
+                    __IOUType = "CH";
+                    _spvm.UcList1VM.ItemList = _spvm.UcList1VM.ItemList.Where(w => w.Key != "Y" && w.Key != "D").ToList();
+                    _spvm.UcList2VM.ItemList = _spvm.UcList2VM.ItemList.Where(w => w.Key != "N").ToList();
+                    //_spvm.UcList1VM.ItemList.Where(w => w.Key == "Y" || w.Key == "D").Foreach(f => f.IsEnabled = false);
+                    //_spvm.UcList2VM.ItemList.Where(w => w.Key == "N").Foreach(f => f.IsEnabled = false);
+                    _spvm.UcList2VM.SelectedItem = _spvm.UcList2VM.ItemList.Where(e => e.Key == "Y").FirstOrDefault();
+                    break;
             }
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.SMSCommand, false);
@@ -263,7 +274,11 @@ namespace RollsMary.Others.ViewModel {
 
         private void InitControl() {
             _spvm.UcList1VM.SelectedItem = _spvm.UcList1VM.ItemList.Where(e => e.Key == "N").FirstOrDefault();
-            _spvm.UcList2VM.SelectedItem = _spvm.UcList2VM.ItemList.Where(e => e.Key == "N").FirstOrDefault();
+            if (ParamIn != null && ParamIn.bFunctionCd == "IOUWARNLST_CH") {
+                _spvm.UcList2VM.SelectedItem = _spvm.UcList2VM.ItemList.Where(e => e.Key == "Y").FirstOrDefault();
+            } else {
+                _spvm.UcList2VM.SelectedItem = _spvm.UcList2VM.ItemList.Where(e => e.Key == "N").FirstOrDefault();
+            }
             _spvm.UcDateVM.wDate = DateTime.UtcNow.AddHours(8).AddDays(-1).Date;
         }
 
@@ -413,8 +428,13 @@ namespace RollsMary.Others.ViewModel {
         //生成SMS短訊
         private void GenSMSWarn() {
             if (_spvm.UcList1VM.SelectedItem.Key == "" || _spvm.UcList2VM.SelectedItem.Key == "") {
-                ShowMessage(DialogType.Caution, Lang.txtMsgInfoPlsInput + ":" + Lang.global_txtStanda + "/" + Lang.txtShareWithDownLine + ", " +
-                                                             Lang.txtNonExpiredMarker + "/" + Lang.txtNonExpiredMarker);
+                if (this.FunctionCd == "IOUWARNLST_CH") {
+                    ShowMessage(DialogType.Caution, Lang.txtMsgInfoPlsInput + ":" + Lang.global_txtStanda + ", " +
+                                                             Lang.global_optMarker_M + "/" + Lang.txtOnlyInterest_Opt);
+                } else {
+                    ShowMessage(DialogType.Caution, Lang.txtMsgInfoPlsInput + ":" + Lang.global_txtStanda + "/" + Lang.txtShareWithDownLine + "/" + Lang.txtDirectCreditAccWithDownLine + ", " +
+                                                                                 Lang.global_optMarker_M + "/" + Lang.txtNonExpiredMarker + "/" + Lang.txtOnlyInterest_Opt);
+                }
                 return;
             } else if (_spvm.UcList1VM.SelectedItem.Key == "N" && _spvm.UcList2VM.SelectedItem.Key == "N" && string.IsNullOrEmpty(SearchPanelVM.wText3)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgErrMissingOverdueDay);

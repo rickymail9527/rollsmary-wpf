@@ -812,11 +812,11 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
-        public async Task<GetUnCompletedApprovedCreditApplicationCountRp> GetUnCompletedApprovedCreditApplicationCountAsync(GetUnCompletedApprovedCreditApplicationCountRt pRt) {
-            GetUnCompletedApprovedCreditApplicationCountRp _rtnList = new GetUnCompletedApprovedCreditApplicationCountRp();
+        public async Task<GetUnCompletedApprovedAgentApplicationCountRp> GetUnCompletedApprovedAgentApplicationCountAsync(GetUnCompletedApprovedAgentApplicationCountRt pRt) {
+            GetUnCompletedApprovedAgentApplicationCountRp _rtnList = new GetUnCompletedApprovedAgentApplicationCountRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtnList = await _client.GetUnCompletedApprovedCreditApplicationCountAsync(pRt);
+                    _rtnList = await _client.GetUnCompletedApprovedAgentApplicationCountAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }
@@ -963,7 +963,7 @@ namespace RollsMary.Core.Service {
 
             return _rtn;
         }
-		
+
         public GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt) {
             GetAgentCNameRp _rtn;
             using (var _client = CreateClient()) {

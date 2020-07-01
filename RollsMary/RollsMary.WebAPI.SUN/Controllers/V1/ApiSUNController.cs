@@ -69,6 +69,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
 
+
+
         // 1.1   Get Agent Summary (戶口概況)
         [HttpPost]
         public JsonResult<AgentSummaryLst> GetAgentSummary(string pData) {
@@ -1777,6 +1779,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             update_by_name = _m.wUpdByCName,
                             is_expired = _m.wIsExpired,
                             penalty = _m.wPenalty,
+                            ioupenalty_ch_expirydate = _m.wIOUPenalty_CH_ExpiryDate,  //2020-06-30 OP#38950, 加罰息到期日（個人）
                             remark = _m.wRemark
                         });
                     }
@@ -4421,7 +4424,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 //checking parameters
                 if (_rt != null) {
-                    if (String.IsNullOrEmpty(_rt.ApproveStatusKeys) || !Enum.IsDefined(typeof(CreditApplicationStatus), _rt.ApproveStatusKeys)) {
+                    if (String.IsNullOrEmpty(_rt.ApproveStatusKeys) || !Enum.IsDefined(typeof(AgentApplicationStatus), _rt.ApproveStatusKeys)) {
                         _isValid = false;
                         _rtn.wSuccess = false;
                         _rtn.wMessage = "Status not find";
@@ -5307,7 +5310,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
                     SUN_GetAgent_ExistResult _result = _dc_api.SUN_GetAgent_Exist(_rt.agentcode).FirstOrDefault();
 
-                    _rtn = new SUN_GetAgent_ExistRp() { IsAgentExist = string.IsNullOrEmpty(_result.wAgentCodeIn) ? "N" : "Y", IsStoreCard = (_result.wType == "STORE") ? "Y" : "N"};
+                    _rtn = new SUN_GetAgent_ExistRp() {
+                        AgentCodeIn = _result.wAgentCodeIn,
+                        IsAgentExist = string.IsNullOrEmpty(_result.wAgentCodeIn) ? "N" : "Y",
+                        IsStoreCard = (_result.wType == "STORE") ? "Y" : "N"};
                     _rtn.wSuccess = true;
                     _rtn.wMsg = "";
                 } 
@@ -6359,5 +6365,34 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #endregion
+
+        [HttpPost]
+        public RequestRtn SetSunAppTelSync([FromBody] SUN_SetSunAppTelSyncRt pRt) {
+            RequestRtn _rtn = new RequestRtn();
+            bool _isValid = true;
+            try {
+                if (String.IsNullOrEmpty(pRt.agent_codein)) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    string _pXMLTelStr = Transform.ToXML<SUN_SetSunAppTelSyncModel>(pRt.lst).InnerXml;
+                    XElement pXML = null;
+                    pXML = XElement.Parse(_pXMLTelStr);
+
+                    List<SUN_SetSunAppTelSyncResult> _resultLst = _dc.SUN_SetSunAppTelSync(pRt.agent_codein, pXML, 0, null, ref __errNo, ref __errMsg).ToList();
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "Success.";
+                }
+            } catch (Exception ex) {
+                _rtn.wMsgNo = 999;
+                _rtn.wSuccess = false;
+                _rtn.wMsg = ex.Message;
+            }
+            return _rtn;
+        }
     }
 }
