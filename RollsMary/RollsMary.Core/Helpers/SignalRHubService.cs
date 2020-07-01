@@ -156,14 +156,7 @@ namespace RollsMary.Core {
                 __proxy.On<string, string>("pushUpdateStringKey", OnPushUpdateStringKey);
                 __proxy.On<int>("updateUsersOnlineCount", OnSubcribeChannel);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateCashTransferRefundCount", OnUpdateCashTransferRefundCount);
-                if (LoginInfo.wDept.Equals(Department.DeptCode.CAGE.ToString()) && LoginInfo.wCompNo == AgentApplication.CAGE_COMP_NO)
-                    __proxy.On<string, int, DateTime, char?, string>("pushUpdateCageAgentApplicationCount", OnUpdateAgentApplicationCount);
-                else if (LoginInfo.wDept.Equals(Department.DeptCode.MEMBER.ToString()))
-                    __proxy.On<string, int, DateTime, char?, string>("pushUpdateMemberAgentApplicationCount", OnUpdateAgentApplicationCount);
-                else if (LoginInfo.wDept.Equals(Department.DeptCode.CENTRALCREDIT.ToString()))
-                    __proxy.On<string, int, DateTime, char?, string>("pushUpdateCentralCreditAgentApplicationCount", OnUpdateAgentApplicationCount);
-                else if (LoginInfo.wDept.Equals(Department.DeptCode.ACCOUNT.ToString()))
-                    __proxy.On<string, int, DateTime, char?, string>("pushUpdateAccountAgentApplicationCount", OnUpdateAgentApplicationCount);
+                SubcribeAgentApplicationChannel();
                 _crmHubProxy = __connection.CreateHubProxy("CRMHub");
                 _crmHubProxy.On<string, string>("PushCRMDataChanged", OnCRMDataChanged);
 
@@ -594,6 +587,18 @@ namespace RollsMary.Core {
             //});
 
             //__logger.Info(_str);
+        }
+
+        private void SubcribeAgentApplicationChannel() {
+            if (LoginInfo.wDept.Equals(Department.DeptCode.CAGE.ToString()) && (SysInfo.mSysTable?.Any(r => AgentApplication.CAGE_COMP_NO_SYS_ITEM_CODE.Equals(r.wItemCode) && LoginInfo.wCompNo == r.wCompNo && r.wValue.Equals("Y")) ?? false))
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateCageAgentApplicationCount", OnUpdateAgentApplicationCount);
+            else if (LoginInfo.wDept.Equals(Department.DeptCode.MEMBER.ToString()))
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateMemberAgentApplicationCount", OnUpdateAgentApplicationCount);
+            else if (LoginInfo.wDept.Equals(Department.DeptCode.CENTRALCREDIT.ToString()))
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateCentralCreditAgentApplicationCount", OnUpdateAgentApplicationCount);
+            else if (LoginInfo.wDept.Equals(Department.DeptCode.ACCOUNT.ToString()))
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateAccountAgentApplicationCount", OnUpdateAgentApplicationCount);
+
         }
 
         #region CRM SignalR
