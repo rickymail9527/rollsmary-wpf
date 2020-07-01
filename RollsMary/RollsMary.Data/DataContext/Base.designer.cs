@@ -55059,6 +55059,12 @@ namespace RollsMary.Data.DataContext.BaseContext
 		
 		private string _wDnLvlAgentCodeIn;
 		
+		private decimal _wIOUPenalty_CH;
+		
+		private decimal _wTTLIOUPenalty_CH;
+		
+		private System.Nullable<System.DateTime> _wIOUPenalty_CH_ExpiryDate;
+		
 		public GetAgentSummaryCredit_UpLvl_V3Result()
 		{
 		}
@@ -57363,6 +57369,54 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wDnLvlAgentCodeIn != value))
 				{
 					this._wDnLvlAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUPenalty_CH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wIOUPenalty_CH
+		{
+			get
+			{
+				return this._wIOUPenalty_CH;
+			}
+			set
+			{
+				if ((this._wIOUPenalty_CH != value))
+				{
+					this._wIOUPenalty_CH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTTLIOUPenalty_CH", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTTLIOUPenalty_CH
+		{
+			get
+			{
+				return this._wTTLIOUPenalty_CH;
+			}
+			set
+			{
+				if ((this._wTTLIOUPenalty_CH != value))
+				{
+					this._wTTLIOUPenalty_CH = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUPenalty_CH_ExpiryDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wIOUPenalty_CH_ExpiryDate
+		{
+			get
+			{
+				return this._wIOUPenalty_CH_ExpiryDate;
+			}
+			set
+			{
+				if ((this._wIOUPenalty_CH_ExpiryDate != value))
+				{
+					this._wIOUPenalty_CH_ExpiryDate = value;
 				}
 			}
 		}

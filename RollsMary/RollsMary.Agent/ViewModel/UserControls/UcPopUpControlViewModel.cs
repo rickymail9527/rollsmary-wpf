@@ -1679,6 +1679,13 @@ namespace RollsMary.Agent.ViewModel.UserControls {
 
                     break;
                 case "Dev_PopCS_CI_wIOUPenalty_CH"://OP#38950 新增現金M單利息到期日
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = (List<object>)pValueObj.pObject,
+                        pTitle = Lang.txtDetailInfo
+                    });
+
+                    break;
                 case "Dev_PopCS_CI_wTTLIOUPenalty_CH":
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
