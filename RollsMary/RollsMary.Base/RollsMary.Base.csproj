@@ -2208,6 +2208,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

@@ -4572,4 +4572,46 @@
       <Column Name="wIOUPenalty_CH_ExpiryDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm" Method="GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIsUpAgent" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pMode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <ElementType Name="GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wSite" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wRefRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wMType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wRollSource" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCheckOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wBorrower" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+      <Column Name="wCreditDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDaysPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDaysLeft" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wIOUType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountOrg" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstandingOrg" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wHoldIOUAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wHoldIOUOutstanding" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wHoldIOUAmountDiff" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wHoldIOUOutstandingDiff" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRealCustName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wHoldYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

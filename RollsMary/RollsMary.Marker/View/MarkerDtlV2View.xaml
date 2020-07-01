@@ -75,27 +75,30 @@
                             <!--  Row 11 即日匯率  -->
                             <RowDefinition Height="*" />
 
-                            <!--  Row 12 凍結金額  -->
-                            <RowDefinition Height="*" />
-                            <!--  Row 13 借款金額  -->
+                            <!--  Row 12 相關月份  -->
                             <RowDefinition Height="*" />
 
-                            <!--  Row 14 尚欠  -->
+                            <!--  Row 13 凍結金額  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 15 寛限天數  -->
-                            <RowDefinition Height="*" />
-                            <!--  Row 16 合同編號  -->
-                            <RowDefinition Height="*" />
-                            <!--  Row 17 備註  -->
+                            <!--  Row 14 借款金額  -->
                             <RowDefinition Height="*" />
 
-                            <!--  Row 18 借貸來源- Agent  -->
+                            <!--  Row 15 尚欠  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 19 借貸來源/類型  -->
+                            <!--  Row 16 寛限天數  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 20 借貸類/條件  -->
+                            <!--  Row 17 合同編號  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 21 一兌多IOU Source  -->
+                            <!--  Row 18 備註  -->
+                            <RowDefinition Height="*" />
+
+                            <!--  Row 19 借貸來源- Agent  -->
+                            <RowDefinition Height="*" />
+                            <!--  Row 20 借貸來源/類型  -->
+                            <RowDefinition Height="*" />
+                            <!--  Row 21 借貸類/條件  -->
+                            <RowDefinition Height="*" />
+                            <!--  Row 22 一兌多IOU Source  -->
                             <RowDefinition Height="*" />
                             <RowDefinition Height="*" />
                             <RowDefinition Height="*" />
@@ -531,9 +534,39 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 10 凍結金額  -->
+                        <!--  Row 12 相關月份  -->
                         <Border
                             Grid.Row="12"
+                            Grid.Column="0"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_HoldYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.wHoldYearMth}" />
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="1"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_HoldYearMth, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                <ComboBox
+                                    Width="120"
+                                    HorizontalAlignment="Left"
+                                    DisplayMemberPath="Title"
+                                    IsEnabled="{Binding IsEnabled}"
+                                    ItemsSource="{Binding wHoldYearMthopt}"
+                                    SelectedValue="{Binding wHoldYearMth}"
+                                    SelectedValuePath="Key" />
+                            </Border>
+                        </Border>
+
+                        <!--  Row 13 凍結金額  -->
+                        <Border
+                            Grid.Row="13"
                             Grid.Column="0"
                             Height="auto"
                             Style="{StaticResource BorderStyle_LeftTop}"
@@ -541,7 +574,7 @@
                             <Border Style="{StaticResource BorderStyle_Label}" />
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="auto"
@@ -555,16 +588,16 @@
                                     IsEnabled="{Binding Path=DataContext.IsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
                             </Border>
                         </Border>
-                        <!--  Row 11 借款金額  -->
+                        <!--  Row 14 借款金額  -->
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="0"
                             Height="auto"
                             Style="{StaticResource BorderStyle_LeftTop}">
                             <Border Style="{StaticResource BorderStyle_Label}" />
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="auto"
@@ -578,9 +611,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 12 尚欠  -->
+                        <!--  Row 15 尚欠  -->
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}">
                             <Border Style="{StaticResource BorderStyle_Label}">
@@ -591,7 +624,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Style="{StaticResource BorderStyle_LeftTop}">
@@ -606,7 +639,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="2"
                             Style="{StaticResource BorderStyle_LeftTop}">
                             <Border Style="{StaticResource BorderStyle_Label}">
@@ -625,7 +658,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="3"
                             Grid.ColumnSpan="3"
                             Style="{StaticResource BorderStyle_LeftTop}">
@@ -650,9 +683,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 13 總尚欠  -->
+                        <!--  Row 16 總尚欠  -->
                         <Border
-                            Grid.Row="15"
+                            Grid.Row="16"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}">
                             <Border Style="{StaticResource BorderStyle_Label}">
@@ -663,7 +696,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="15"
+                            Grid.Row="16"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Style="{StaticResource BorderStyle_LeftTop}">
@@ -678,7 +711,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="15"
+                            Grid.Row="16"
                             Grid.Column="2"
                             Style="{StaticResource BorderStyle_LeftTop}">
                             <Border Style="{StaticResource BorderStyle_Label}">
@@ -692,7 +725,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="15"
+                            Grid.Row="16"
                             Grid.Column="3"
                             Grid.ColumnSpan="3"
                             Style="{StaticResource BorderStyle_LeftTop}">
@@ -709,9 +742,9 @@
                             </Border>
                         </Border>
 
-                        <!--  特批佣差額  -->
+                        <!--  Row 17 特批佣差額  -->
                         <Border
-                            Grid.Row="16"
+                            Grid.Row="17"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}">
                             <Border Style="{StaticResource BorderStyle_Label}">
@@ -722,7 +755,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="16"
+                            Grid.Row="17"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Style="{StaticResource BorderStyle_LeftTop}">
@@ -737,13 +770,13 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="16"
+                            Grid.Row="17"
                             Grid.Column="2"
                             Style="{StaticResource BorderStyle_LeftTop}">
                             <Border Style="{StaticResource BorderStyle_Label}" />
                         </Border>
                         <Border
-                            Grid.Row="16"
+                            Grid.Row="17"
                             Grid.Column="3"
                             Grid.ColumnSpan="3"
                             Style="{StaticResource BorderStyle_LeftTop}">
@@ -752,7 +785,7 @@
 
 
                         <!--  Row 13 寛限天數  -->
-                        <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="14">
+                        <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="15">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="{x:Static lang:Lang.wCreditDay}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
@@ -760,17 +793,17 @@
                                 </StackPanel>
                             </Border>
                         </Border>
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="14">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="15">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <b:TextBoxEx Text="{Binding wCreditDay, TargetNullValue=''}" PreviewTextInput="NumberValidationTextBox" Width="50" Style="{StaticResource TextBoxStyle}" HorizontalAlignment="Left" IsEnabled="{Binding IsEnableCreditDayRate}"/>
                             </Border>
                         </Border>
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="14">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="15">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Text="{x:Static lang:Lang.wPenaltyRate}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
                             </Border>
                         </Border>
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="14">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="15">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <StackPanel Orientation="Horizontal">
                                     <b:TextBoxEx Text="{Binding wPenaltyRate, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" IsEnabled="{Binding IsEnableCreditDayRate}" PreviewTextInput="NumberValidationTextBox" Width="50" Style="{StaticResource TextBoxStyle}" HorizontalAlignment="Left"/>
@@ -781,12 +814,12 @@
                         </Border>-->
 
                         <!--  Row 14 合同編號  -->
-                        <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="15" Visibility="{Binding Vis_IOUContractNotxt,Converter={StaticResource BoolToVisibilityConverter}}" Height="Auto">
+                        <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="16" Visibility="{Binding Vis_IOUContractNotxt,Converter={StaticResource BoolToVisibilityConverter}}" Height="Auto">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Text="{x:Static lang:Lang.txtContractNo}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center" />
                             </Border>
                         </Border>
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="15" Grid.ColumnSpan="3" Visibility="{Binding Vis_IOUContractNotxt,Converter={StaticResource BoolToVisibilityConverter}}" Height="Auto">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="16" Grid.ColumnSpan="3" Visibility="{Binding Vis_IOUContractNotxt,Converter={StaticResource BoolToVisibilityConverter}}" Height="Auto">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
                                 <StackPanel Orientation="Horizontal" Visibility="{Binding Vis_IOUContractNotxt,Converter={StaticResource BoolToVisibilityConverter}}">
                                     <b:ListBoxEx ItemsSource="{Binding AgentConTractNoLstResult}" Style="{Binding ListBoxStyle_Vertical}"
@@ -812,9 +845,9 @@
                             </Border>
                         </Border>-->
 
-                        <!--  Row 15 備註  -->
+                        <!--  Row 18 備註  -->
                         <Border
-                            Grid.Row="17"
+                            Grid.Row="18"
                             Grid.Column="0"
                             Height="auto"
                             Style="{StaticResource BorderStyle_LeftTop}">
@@ -826,7 +859,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="17"
+                            Grid.Row="18"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="auto"
@@ -837,45 +870,45 @@
                         </Border>
 
                         <!--  Row 16 借貸來源 - Agent  -->
-                        <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="17">
+                        <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="18">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Text="{x:Static lang:Lang.wRollSource}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
                             </Border>
                         </Border>
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="17">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="18">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
                                 <TextBox Text="{Binding wCreditAgentCode_Display}" Style="{StaticResource TextBoxStyle}" IsEnabled="False" />
                             </Border>
                         </Border>-->
 
 
-                        <!--  Row 17 借貸來源/類型  -->
-                        <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="18">
+                        <!--  Row 20 借貸來源/類型  -->
+                        <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="19">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Text="{x:Static lang:Lang.wRollSource}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
                             </Border>
                         </Border>
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="18">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="19">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <ComboBox SelectedItem="{Binding SelectIOUSourceItem}" ItemsSource="{Binding IOUSourceOptList}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="100" IsEnabled="{Binding IsEnabled }" />
                             </Border>
                         </Border>-->
-                        <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="18">
+                        <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="19">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Text="{x:Static lang:Lang.wTranType}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
                             </Border>
                         </Border>
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="18">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="19">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <ComboBox SelectedItem="{Binding SelectTranTypeItem}" ItemsSource="{Binding TranTypeOptList}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="100" IsEnabled="False"/>
                             </Border>
                         </Border>-->
 
 
-                        <!--  Row 18 借貸類/條件  -->
+                        <!--  Row 21 借貸類/條件  -->
                         <!--  借貸類, IsEnabled="False"任何情況下不可修改  -->
                         <Border
-                            Grid.Row="20"
+                            Grid.Row="21"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}">
                             <Border Style="{StaticResource BorderStyle_Label}">
@@ -886,7 +919,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="20"
+                            Grid.Row="21"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
@@ -899,20 +932,20 @@
                                     SelectedValuePath="Key" />
                             </Border>
                         </Border>
-                        <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="19">
+                        <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="20">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Text="{x:Static lang:Lang.wConditionType}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
                             </Border>
                         </Border>
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="19">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="20">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
                                 <ComboBox SelectedValue="{Binding wConditionType}" ItemsSource="{x:Static opt:IOUTranConditionTypeOptLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="100" IsEnabled="{Binding IsEnabled}" />
                             </Border>
                         </Border>-->
 
-                        <!--  Row 20 一兌多IOU Source  -->
+                        <!--  Row 22 一兌多IOU Source  -->
                         <Border
-                            Grid.Row="21"
+                            Grid.Row="22"
                             Grid.Column="0"
                             Height="200"
                             Style="{StaticResource BorderStyle_LeftTop}">
@@ -931,7 +964,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="21"
+                            Grid.Row="22"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="200"
@@ -2131,7 +2164,7 @@
 
                                     <!--  Row 12  -->
                                     <Border
-                                        Grid.Row="12"
+                                        Grid.Row="13"
                                         Grid.Column="2"
                                         Style="{StaticResource BorderStyle_CreditLeftTop}">
                                         <Border Style="{StaticResource BorderStyle_Label}">

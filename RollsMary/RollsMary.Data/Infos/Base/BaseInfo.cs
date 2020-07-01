@@ -1741,6 +1741,21 @@ namespace RollsMary.Data.Infos.Base {
             return _rtnList;
         }
 
+        public List<GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult> GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRt pRt, ref string pMsg) {
+            List<GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult> _rtnList = new List<GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult>();
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
+                    _rtnList = _dc.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pType, pRt.pMode, pRt.pCurrCode).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
 
         public List<GetAgentSummaryCredit_Dtl_V2Result> GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_Dtl_V2Result> _rtnList = new List<GetAgentSummaryCredit_Dtl_V2Result>();

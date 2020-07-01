@@ -171,6 +171,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "SMS_GRP_ROLLING", Title = Lang.type_SMS_GRP_ROLLING, wDescr = "", KeyID = 129 });
             __lst.Add(new Option() { Key = "SMS_GRP_STORE", Title = Lang.type_SMS_GRP_STORE, wDescr = "", KeyID = 130 });
             __lst.Add(new Option() { Key = "SMS_GRP_TELEBET", Title = Lang.type_SMS_GRP_TELEBET, wDescr = "", KeyID = 131 });
+            __lst.Add(new Option() { Key = "SMS_GRP_AGENTUPD", Title = Lang.type_SMS_GRP_AGENTUPD, wDescr = "", KeyID = 133 });
 
 
             __lst.Add(new Option() { Key = "wFreeHandlingFee", Title = Lang.txtFreeHandlingFee, wDescr = Lang.txtFreeHandlingFee, KeyID = 132 });

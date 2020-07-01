@@ -1203,6 +1203,19 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRp GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRt pRt) {
+            GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRp _rtn = new GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
+                    _rtn = _client.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
         public GetAgentSummaryCredit_Dtl_V2Rp GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt) {
             GetAgentSummaryCredit_Dtl_V2Rp _rtn = new GetAgentSummaryCredit_Dtl_V2Rp();
             using (var _client = CreateClient()) {

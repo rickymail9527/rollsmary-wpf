@@ -469,7 +469,7 @@ BEGIN
 			-- 一熊戶口同步（R#23405,OP#4682）
 			SET @sSyncUrl = dbo.fnTrim(ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SUNAPP_URL'), ''));
 			IF (@sAgent_Type IN ('AGENT', 'AUTH') AND @sAgent_AuthIdentity != 'MDBOSS') AND @sSyncUrl != '' BEGIN
-				DECLARE @sTmpTelDialCode VARCHAR(max), @sTmpTel VARCHAR(max), @sTmpSunBinding VARCHAR(max), @sTmpBindingSunAppTel NVARCHAR(300)
+				DECLARE @sTmpTelDialCode VARCHAR(max), @sTmpTel VARCHAR(max), @sTmpSunBinding VARCHAR(max), @sTmpBindingSunAppTel NVARCHAR(300),@sTmpTelStatus NVARCHAR(max)
 				DECLARE @cuTmpSunAppTel_RID INT, @cuTmpSunAppTel_Tel VARCHAR(500)
 				SET @sApiName = CASE WHEN @pActionName = 'AGENT_IMMEDIATE' THEN 'SUNAppAgent_IMMEDIATE' ELSE 'SUNAppAgent' END ;
 				SET @sSyncUrl = @sSyncUrl;
@@ -478,6 +478,7 @@ BEGIN
 				SET @sTmpTelDialCode = ''
 				SET @sTmpTel = ''
 				SET @sTmpSunBinding = ''
+				SET @sTmpTelStatus = ''
 				
 
 				IF (@sAgent_Type IN ('AGENT', 'AUTH')) BEGIN
@@ -564,12 +565,12 @@ BEGIN
 					END
 					*/
 				    ;WITH cteUsrSMSTel AS (
-					    SELECT eust.wDialCode,eust.wTel,IIF(SUM(CASE WHEN  eust.wSMSGrp = 'TEL_GRP_APP' THEN 1 ELSE 0 END)>0,'Y','N') AS wSunBinding
+					    SELECT eust.wDialCode,eust.wTel,IIF(SUM(CASE WHEN  eust.wSMSGrp = 'TEL_GRP_APP' THEN 1 ELSE 0 END)>0,'Y','N') AS wSunBinding,eust.wStatus
                         FROM dbo.eUsrSMSTel AS eust 
 						WHERE eust.wAgentCodeIn = @sAgent_AgentCodeIn
-						AND eust.wSMSGrp IN ('TEL_GRP_TEL','TEL_GRP_APP') 
-						AND eust.wStatus <> 'T' 
-						GROUP BY  eust.wDialCode,eust.wTel 
+						AND eust.wSMSGrp IN ('TEL_GRP_TEL','TEL_GRP_APP','TEL_GRP_OTHERS') 
+						--AND eust.wStatus <> 'T' 
+						GROUP BY  eust.wDialCode,eust.wTel,eust.wStatus 
 					)
 					
 					SELECT
@@ -584,7 +585,12 @@ BEGIN
 					@sTmpSunBinding = (SELECT  cust.wSunBinding  + ',' 
 					FROM 
 					cteUsrSMSTel cust ORDER BY cust.wDialCode,cust.wTel FOR XML PATH('')
+					),
+					@sTmpTelStatus = (SELECT  cust.wStatus  + ',' 
+					FROM 
+					cteUsrSMSTel cust ORDER BY cust.wDialCode,cust.wTel FOR XML PATH('')
 					)
+
 
 					/* 2018-03-14 Nick OP#17288 如果綁定APP號碼沒有入時,不射去一熊做綁定
 					-- 取得tel
@@ -639,6 +645,7 @@ BEGIN
 											@sTmpTelDialCode AS tel_code,
 											@sTmpTel AS tel,
 											@sTmpSunBinding AS bindingSunApp,
+											@sTmpTelStatus AS telStatus,
 											[dbo].[fnCountryCodeToLangCode](m.wWrittenLang) AS SMS_Language,
 											m.wStatus AS [status],
 											@sCompNo AS company_no,
@@ -693,6 +700,7 @@ BEGIN
 											@sTmpTelDialCode AS tel_code,
 											@sTmpTel AS tel,
 											@sTmpSunBinding AS bindingSunApp,
+											@sTmpTelStatus AS telStatus,
 											[dbo].[fnCountryCodeToLangCode](@sAgent_WrttenLang) AS SMS_Language,
 											m.wStatus AS [status],
 											@sCompNo AS company_no,

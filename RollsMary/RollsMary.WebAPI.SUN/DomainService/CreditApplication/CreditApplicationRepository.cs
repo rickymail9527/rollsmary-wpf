@@ -1,5 +1,4 @@
 ﻿using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
-using RollsMary.WebAPI.SUN.DomainService.AgentApplication;
 using RollsMary.WebAPI.SUN.DomainService.Base;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
 using RollsMary.WebAPI.SUN.Models.AutoMapper;
@@ -10,7 +9,6 @@ using static RollsMary.Share.Global.Constants.AgentApplication;
 namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
     public class CreditApplicationRepository : BaseRepository, ICreditApplicationRepository {
         private IAutoMapper _autoMapper;
-        private IAgentApplicationRepository _agentApplicationRepository;
         public CreditApplicationRepository(IAutoMapper pAutoMapper) {
             _autoMapper = pAutoMapper;
         }
