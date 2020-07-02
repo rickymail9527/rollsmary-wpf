@@ -252,8 +252,8 @@ BEGIN
                       END
                   ) AS wCompleteCnt,
                COUNT(1) AS wRowCnt,
-               FORMAT(MIN(crcrcd.wInTime), 'yyyy-MM-dd hh:mm') AS wInTime,
-               FORMAT(MAX(crcrcd.wOutTime), 'yyyy-MM-dd hh:mm') AS wOutTime,
+               FORMAT(MIN(crcrcd.wInTime), 'yyyy-MM-dd HH:mm') AS wInTime,
+               FORMAT(MAX(crcrcd.wOutTime), 'yyyy-MM-dd HH:mm') AS wOutTime,
                SUM(rt.wRollingKey) AS wRollingKey,
                SUM(rt.wRolling) AS wRolling
         FROM cteRCRollingDetail crcrcd

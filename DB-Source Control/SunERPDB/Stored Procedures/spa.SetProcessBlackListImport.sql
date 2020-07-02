@@ -2,17 +2,17 @@
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spa].[SetProcessBlackListImport] (
-   
+CREATE PROCEDURE [spa].[SetProcessBlackListImport] 
+(
  /*
 	版面：黑名單管理-黑名單匯入 OP#35169  新增黑名單匯入功能
 	2020-04-23 CREATE SP
 	2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
+	2020-06-08 OP#35169 新增 Show Preview
  */
 	@pBaseJson NVARCHAR(MAX),
     @pJson		  NVARCHAR(MAX),
     @pMainCompNo INT,
-	@pReturnResultSet CHAR(1) = 'N',
     @pErrCode	  INT = 0 OUTPUT,
     @pErrMsg	  NVARCHAR(200) OUTPUT
 
@@ -24,23 +24,21 @@ CREATE PROCEDURE [spa].[SetProcessBlackListImport] (
 			@pErrMsg NVARCHAR(2000) ;
 	DECLARE @sNow DATETIME2 = dbo.fnUTC8Now();
 
-		 SELECT  @pBaseJson  = N'{"TestMode": 0,
-						"NonceToken": "",
-						"LastUpdDT":""
+		 SELECT  @pBaseJson  = N'{"TestMode": 1,
+								  "UpdBy":1000001432
 						}';
-		SELECT @pJson = N'[{"BlackListName":"丘嘉興",
-							"BlackListTransliterate":"",
-							"Nationality":"",
-							"IDTypeName":"HK",
-							"IDNo":"H464649(7)",
+		SELECT @pJson = N'[{
 							"BlackListType":"DICJ",
 							"BlackListCompNo":0,
+							"BlackListName":"丘嘉興",
+							"BlackListTransliterate":"",
+							"BirthDate":"1979-12-31",
+							"IDTypeName":"HK",
+							"IDNo":"H464649(7)",
 							"ProhibitEndDate":"2099-12-31",
-							"Remark":"測試",
-							"UpdBy":11}]';
-		EXEC  [spa].[SetProcessBlackListImport] @pBaseJson, @pJson,10,'Y' ,@pErrCode output, @pErrMsg output;
+							"Remark":"測試"}]';
+		EXEC  [spa].[SetProcessBlackListImport] @pBaseJson, @pJson,10 ,@pErrCode output, @pErrMsg output;
 		select @pErrMsg AS ErrMsg
-
 	*/
 )
 AS
@@ -51,50 +49,46 @@ BEGIN
 
 	----------result set-----------
 	/*
-		DECLARE @sResultSet TABLE (
-		  RowID  BIGINT
+	DECLARE @sResultSet TABLE (
+		RowID  BIGINT NOT NULL,
+		CrtTimestamp DATETIME2(7) NOT NULL,
+		UpdByCName NVARCHAR(30),
+		BatchNo VARCHAR(14),
+		TotalImportData INT,	
+		TotalClearData INT,
+		BlackListType VARCHAR(10),
+		CompCName NVARCHAR(30),
+		BlackListName NVARCHAR(50),
+		BlackListTransliterate NVARCHAR(50) ,
+		BirthDate DATE,
+		IDTypeName NVARCHAR(30) ,
+		IDNo VARCHAR(100) ,
+		ProhibitEndDate DATE,
+		Remark NVARCHAR(200),
+		ImportType VARCHAR(20)
 		)     
 		SELECT * FROM @sResultSet; RETURN
-	*/
+	--*/
 	---------end result set--------
 
 	DECLARE @sThisTableName VARCHAR(50) = 'BlackListImport' ,
 		@sBeginTranCount INT = 0,
-		@sBatchNo		VARCHAR(30),
-		@sUpdBy         BIGINT = 0,
-		@sInvalidBatchNo INT = 0,
+		@sBatchNo		VARCHAR(14),
 		@sImportOrgData NVARCHAR(MAX),
 		@sUpdateJson   NVARCHAR(MAX);
+
+	DECLARE @sTestMode	INT = 0,
+		@sUpdBy BIGINT = 0;
 
 	SET @sBeginTranCount = @@trancount;
 
 	SELECT @pErrCode = 0, @pErrMsg = '';
 
-	----------Base Param------------------------------------
-	DECLARE 
-		 @sTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
-		 @sNonceToken VARCHAR(64) = '',			
-		 @sLastUpdDT datetime2(7) = dbo.fnUTC8Now()  -- For Checking Update is valid
-
-	SELECT * 
-	INTO #sBaseDataSet_BlackListImport
-	FROM 
-		OPENJSON(@pBaseJson) 
-	WITH (			 	  
-		TestMode INT, 
-		NonceToken VARCHAR(64),			
-		LastUpdDT datetime2(7) 
-	);
-
-	IF EXISTS(SELECT 1 FROM #sBaseDataSet_BlackListImport ds)
-	BEGIN
-		SELECT TOP 1 
-				@sTestMode = ISNULL(ds.TestMode, 0),
-				@sNonceToken = ISNULL(ds.NonceToken, ''),
-				@sLastUpdDT = ISNULL(ds.LastUpdDT, dbo.fnUTC8Now())
-			FROM #sBaseDataSet_BlackListImport ds
-		END
-		---------- END Base Param------------------------------------
+	CREATE TABLE #sBaseDataSet_BlackListImport (
+		TestMode INT,
+		UpdBy BIGINT,
+		ReturnResultSet CHAR(1)
+	);	
 	CREATE TABLE #sDataSet_SetProcessBlackListImport
 	(
 		RowID BIGINT,
@@ -109,38 +103,50 @@ BEGIN
 	);
 
 	CREATE TABLE #sBlackListImportData(
-		BlackListName NVARCHAR(50),
-		BlackListTransliterate VARCHAR(14) ,
-		Nationality VARCHAR(3) ,
-		IDTypeName NVARCHAR(30) ,
-		IDNo VARCHAR(100) ,
 		BlackListType VARCHAR(10),
 		BlackListCompNo INT,
+		BlackListName NVARCHAR(50),
+		BlackListTransliterate NVARCHAR(50) ,
+		BirthDate DATE,
+		IDTypeName NVARCHAR(30) ,
+		IDNo VARCHAR(100) ,
 		ProhibitEndDate DATE,
-		Remark NVARCHAR(200),
-		UpdBy BIGINT	
+		Remark NVARCHAR(200)	
 	);
 
-	------------------------------------------
-	BEGIN TRY
-		-- Try to make the transaction scope as small as possible to reduce locking
-		IF @sBeginTranCount = 0
-		BEGIN
-			BEGIN TRAN;
-		END;
+----------Base Param------------------------------------
+	BEGIN
+		INSERT INTO #sBaseDataSet_BlackListImport(TestMode, UpdBy, ReturnResultSet)
+			SELECT  TestMode, UpdBy, ReturnResultSet   
+				FROM OPENJSON(@pBaseJson) 
+				WITH (
+				  TestMode	INT,
+				  UpdBy BIGINT,
+				  ReturnResultSet CHAR(1)
+				);
 
-		INSERT INTO #sBlackListImportData( BlackListName, BlackListTransliterate, Nationality, IDTypeName, IDNo,
-			BlackListType, BlackListCompNo, ProhibitEndDate, Remark,UpdBy)
-		SELECT  BlackListName, BlackListTransliterate, Nationality, IDTypeName, IDNo,
-			BlackListType, BlackListCompNo, ProhibitEndDate, Remark,UpdBy
-		FROM    
-			OPENJSON(@pJson)		
-		WITH (
-			BlackListName NVARCHAR(50),BlackListTransliterate VARCHAR(14) ,Nationality VARCHAR(3) ,
-			IDTypeName NVARCHAR(30) ,IDNo VARCHAR(100) ,BlackListType VARCHAR(10),BlackListCompNo INT,
-			ProhibitEndDate DATE,Remark NVARCHAR(200),UpdBy BIGINT
-		); 
-		       
+		IF EXISTS(SELECT 1 FROM #sBaseDataSet_BlackListImport ds)
+		BEGIN
+			SELECT  @sTestMode = ISNULL(ds.TestMode, 0),
+					@sUpdBy = ISNULL(ds.UpdBy, 0)
+				FROM #sBaseDataSet_BlackListImport ds
+		END
+
+		INSERT INTO #sBlackListImportData( BlackListType, BlackListCompNo,BlackListName, BlackListTransliterate, BirthDate, IDTypeName, IDNo,
+				ProhibitEndDate, Remark)
+			SELECT  BlackListType, BlackListCompNo, BlackListName, BlackListTransliterate, BirthDate, IDTypeName, IDNo,
+				ProhibitEndDate, Remark
+			FROM    
+				OPENJSON(@pJson)		
+			WITH (
+				BlackListType VARCHAR(10),BlackListCompNo INT,BlackListName NVARCHAR(50),BlackListTransliterate NVARCHAR(50) ,
+				BirthDate DATE ,IDTypeName NVARCHAR(30) ,IDNo VARCHAR(100) ,
+				ProhibitEndDate DATE,Remark NVARCHAR(200)
+			); 
+	
+	END 
+
+	BEGIN TRY	     
 		IF NOT EXISTS(SELECT * FROM  #sBlackListImportData)  
 		BEGIN
 			SET  @pErrCode = 1000;
@@ -148,23 +154,28 @@ BEGIN
 			RAISERROR(@pErrMsg,16,1);
 		END   
 
-		SELECT TOP 1 @sUpdBy = UpdBy FROM  #sBlackListImportData 
-
 		SELECT  @sImportOrgData = (
-			SELECT bid.BlackListName,
+			SELECT bid.BlackListType, 
+				bid.BlackListCompNo, 
+				bid.BlackListName,
 				bid.BlackListTransliterate, 
-				bid.Nationality, 
+				bid.BirthDate, 
 				bid.IDTypeName, 
 				bid.IDNo,
-			    bid.BlackListType, 
-				bid.BlackListCompNo, 
 				bid.ProhibitEndDate, 
 				bid.Remark
 			FROM #sBlackListImportData bid FOR JSON PATH 
 		)
 
 		--每次匯入，BatchNo + 1 
-		EXEC [spa].[GetAutoGenRefNo] 10,'',  '', 'BALCKLIST', @sBatchNo OUTPUT 
+		IF @sTestMode = 0 
+		BEGIN
+			EXEC [spa].[GetAutoGenRefNo] 10,'',  '', 'BALCKLIST', @sBatchNo OUTPUT 
+		END 
+		ELSE 
+		BEGIN 
+			SET @sBatchNo = 0;
+		END 
 
 		INSERT INTO #sDataSet_SetProcessBlackListImport
 		(
@@ -181,7 +192,7 @@ BEGIN
 	   VALUES
 	   (   0,                  -- RowID - bigint
 	       dbo.fnUTC8Now(),    -- CrtTimestamp - datetime2(7)
-	       ISNULL(@sUpdBy,0),  -- UpdBy - bigint
+	       @sUpdBy,  -- UpdBy - bigint
 	       @sBatchNo,          -- BatchNo - varchar(14)
 	       0,                  -- TotalImportData - int
 	       0,                  -- TotalClearData - int
@@ -207,7 +218,7 @@ BEGIN
 			 @pBaseJson = @pBaseJson,
 			 @pJson =@sUpdateJson,
 			 @pMainCompNo = @pMainCompNo,  -- int
-			 @pReturnResultSet = @pReturnResultSet ,
+			 @pReturnResultSet = 'Y' ,
 			 @pErrCode = @pErrCode OUTPUT, -- int
 			 @pErrMsg = @pErrMsg OUTPUT;   -- nvarchar(200)
 
@@ -215,10 +226,13 @@ BEGIN
 		BEGIN
 			; THROW 99999, @pErrMsg, 1;
 		END;
-
+				
 		IF @sBeginTranCount = 0
 			AND @@trancount > 0
 		BEGIN
+			IF @sTestMode = 1
+				ROLLBACK;
+		ELSE
 			COMMIT;
 		END;
 
@@ -264,6 +278,9 @@ BEGIN
 	   DROP TABLE #sBlackListImportData; 
 
 END;
+
+
+
 
 
 

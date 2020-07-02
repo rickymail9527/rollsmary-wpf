@@ -14125,6 +14125,9 @@
   <data name="typeIOUWARNLST_Y_Core" xml:space="preserve">
     <value>借貸提示(營運)</value>
   </data>
+  <data name="typeIOUWARNLST_CH_Core" xml:space="preserve">
+    <value>借貸提示(個人)</value>
+  </data>
   <data name="typeIOU_IOENQUIRY_Core" xml:space="preserve">
     <value>借貸出入數查詢</value>
   </data>
@@ -33914,7 +33917,7 @@
     <value>匯入總數</value>
   </data>
   <data name="typeBLACKLISTIMPORTDTL_Core" xml:space="preserve">
-    <value>黑名單匯入</value>
+    <value>黑名單匯入詳情</value>
   </data>
   <data name="txtIsShowPJHOLD" xml:space="preserve">
     <value>只顯示司警凍結</value>
@@ -34084,6 +34087,30 @@
   <data name="txtWarningCashOutOverDailyLimit_500" xml:space="preserve">
     <value>本日提取金額大於500萬,需由本人提取</value>
   </data>
+  <data name="txtOperateRefNoTrip" xml:space="preserve">
+    <value>關聯營運單號</value>
+  </data>
+  <data name="btnBindOperateRefNo" xml:space="preserve">
+    <value>關聯</value>
+  </data>
+  <data name="btnCleanBindOperateRefNo" xml:space="preserve">
+    <value>取消關聯</value>
+  </data>
+  <data name="msgImputOperateRefNo" xml:space="preserve">
+    <value>請輸入關聯單號</value>
+  </data>
+  <data name="msgImputCustAndCurr" xml:space="preserve">
+    <value>請輸入客人或貨幣</value>
+  </data>
+  <data name="txtLastUseAt" xml:space="preserve">
+    <value>最後兌換時間:</value>
+  </data>
+  <data name="txtBFCardAmt" xml:space="preserve">
+    <value>前卡欠費</value>
+  </data>
+  <data name="typeBLACKLISTIMPORTLST_Core" xml:space="preserve">
+    <value>黑名單匯入管理</value>
+  </data>
   <data name="txtQRCodeServiceType_1" xml:space="preserve">
     <value>入場(簽碼)</value>
   </data>
@@ -34252,10 +34279,40 @@
   <data name="txtCreditApplicationMainType" xml:space="preserve">
     <value>類型</value>
   </data>
+  <data name="wHoldYearMth" xml:space="preserve">
+    <value>相關月份</value>
+  </data>
 	<data name="typeSUNERP_APPROVAL_SHOWDEPTBTN_Core" xml:space="preserve">
     <value>顯示部門處理按鍵</value>
   </data>
 	<data name="action_SHOWDEPTBTN_type" xml:space="preserve">
     <value>顯示部門處理按鍵</value>
+  </data>
+  <data name="global_txtCash_CH_Penalty" xml:space="preserve">
+    <value>個人借貸利息到期日</value>
+  </data>
+  <data name="wIOUPenalty_CH_ExpiryDate" xml:space="preserve">
+    <value>個人借貸到期日</value>
+  </data>
+  <data name="txtBorrowerDate_CH" xml:space="preserve">
+    <value>借款日期</value>
+  </data>
+  <data name="type_SMS_GRP_AGENTUPD" xml:space="preserve">
+    <value>戶口修改</value>
+  </data>
+	<data name="txtMDAgentLossRecover" xml:space="preserve">
+    <value>MD戶口復甦報表</value>
+  </data>
+	<data name="txtAgentActive" xml:space="preserve">
+    <value>活躍</value>
+  </data>
+	<data name="txtAgentInactive" xml:space="preserve">
+    <value>不活躍</value>
+  </data>
+	<data name="txtAgentAccountType" xml:space="preserve">
+    <value>會籍身份</value>
+  </data>
+	<data name="typeMDAGENTLOSSRECOVER_Report" xml:space="preserve">
+    <value>MD戶口復甦報表</value>
   </data>
 </root>

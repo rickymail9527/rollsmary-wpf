@@ -10,5 +10,13 @@ namespace RollsMary.Data.DataContext.AgentContext {
             get { return _RecordState ?? "N"; }
             set { _RecordState = value; }
         }
+
+
+        private char _wIsEnableAgentUpd = 'A';
+        [DataMember]
+        public char wIsEnableAgentUpd {
+            get { return (wSMSGrp == "SMS_GRP_AGENTUPD" && wStatus == 'A' && (wOutputType == "SMS_UO" || wOutputType == "APP_UO")) ? 'T' : 'A'; }
+            set { _wIsEnableAgentUpd = value; }
+        }
     }
 }

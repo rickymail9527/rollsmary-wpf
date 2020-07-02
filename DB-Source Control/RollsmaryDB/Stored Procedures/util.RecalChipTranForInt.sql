@@ -392,19 +392,19 @@ BEGIN
 				INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectfi.wGuid
 
 				DELETE ectcdfi
-				FROM dbo.eChipTranCalDtlForInt ectcdfi
+				FROM Rollsmary_Archive.dbo.eChipTranCalDtlForInt ectcdfi
 				INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectcdfi.wGuid
 
 				DELETE ectcfi
-				FROM dbo.eChipTranCalForInt ectcfi
+				FROM Rollsmary_Archive.dbo.eChipTranCalForInt ectcfi
 				INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectcfi.wGuid
 			
 				--還原
 				DELETE ectbfi
-				FROM dbo.eChipTranBalForInt ectbfi
+				FROM Rollsmary_Archive.dbo.eChipTranBalForInt ectbfi
 				WHERE ectbfi.wAgentCodeIn = @pAgentCodeIn
 
-				INSERT INTO dbo.eChipTranBalForInt
+				INSERT INTO Rollsmary_Archive.dbo.eChipTranBalForInt
 				(
 					wAgentCodeIn,
 					wCompNo,
@@ -1101,7 +1101,7 @@ BEGIN
 						   ectbfi.wCageCodeIn,
 						   ectbfi.wCurrCode,
 						   ectbfi.wTotAmt
-					FROM dbo.eChipTranBalForInt ectbfi
+					FROM Rollsmary_Archive.dbo.eChipTranBalForInt ectbfi
 					WHERE ectbfi.wAgentCodeIn = @sAgentCodeIn
 				)
 				INSERT INTO #sRecal_ChipTranBalForInt
@@ -1198,7 +1198,7 @@ BEGIN
 				--insert data into eChipTranCalForInt
 				IF EXISTS(SELECT 1 FROM #sRecal_ChipTranCalForInt)
 				BEGIN
-					INSERT INTO dbo.eChipTranCalForInt
+					INSERT INTO Rollsmary_Archive.dbo.eChipTranCalForInt
 					(
 						RowID,
 						wAgentCodeIn,
@@ -1241,7 +1241,7 @@ BEGIN
 					SET ctcdfi.RowID = @sRowID + ctcdfi.wRowNum
 					FROM #sRecal_ChipTranCalDtlForInt ctcdfi
 
-					INSERT INTO dbo.eChipTranCalDtlForInt
+					INSERT INTO Rollsmary_Archive.dbo.eChipTranCalDtlForInt
 					(
 						RowID,
 						wAgentCodeIn,
@@ -1280,7 +1280,7 @@ BEGIN
 				--insert or update data into eChipTranBalForInt
 				IF EXISTS(SELECT 1 FROM #sRecal_ChipTranBalForInt)
 				BEGIN
-					INSERT INTO dbo.eChipTranBalForInt
+					INSERT INTO Rollsmary_Archive.dbo.eChipTranBalForInt
 					(
 						wAgentCodeIn,
 						wCompNo,
@@ -1298,7 +1298,7 @@ BEGIN
 
 					UPDATE ectbfi
 					SET ectbfi.wTotAmt = ctbfi.wNewTotAmt
-					FROM dbo.eChipTranBalForInt ectbfi
+					FROM Rollsmary_Archive.dbo.eChipTranBalForInt ectbfi
 					INNER JOIN #sRecal_ChipTranBalForInt ctbfi ON ctbfi.wAgentCodeIn = ectbfi.wAgentCodeIn AND ctbfi.wCompNo = ectbfi.wCompNo AND ctbfi.wCageCodeIn = ectbfi.wCageCodeIn AND ctbfi.wCurrCode = ectbfi.wCurrCode
 					WHERE ctbfi.wRecordStatus = 'U'
 				END

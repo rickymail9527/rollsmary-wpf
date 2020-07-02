@@ -3,7 +3,7 @@ using RollsMary.Share.Resources;
 using System;
 
 namespace RollsMary.Agent.AgentService {
-    partial class GetBlackListImportResult {
+    partial class GetBlackListImportDtlResult {
         private string _ProhibitEndDateStr;
         public string ProhibitEndDateStr {
             get {
@@ -14,5 +14,7 @@ namespace RollsMary.Agent.AgentService {
             }
 
         }
+        public int wIndex_z { get; set; }
+
     }
 }

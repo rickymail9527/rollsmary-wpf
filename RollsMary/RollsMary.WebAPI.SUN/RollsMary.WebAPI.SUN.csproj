@@ -761,6 +761,7 @@
     <Compile Include="Models\RequestModels\SUN_GetPenaltySummaryRt.cs" />
     <Compile Include="Models\RequestModels\SUN_GetSubAgentLevelInfoRt.cs" />
     <Compile Include="Models\RequestModels\SUN_ReportMarkerRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_SetSunAppTelSyncRt.cs" />
     <Compile Include="Models\RequestModels\SUN_SetBindingSunAppTelRt.cs" />
     <Compile Include="Models\RequestModels\SUN_ShareRollingRankRt.cs" />
     <Compile Include="Models\RequestModels\V2\CheckForSetAgentProfileCreditSetRt.cs" />

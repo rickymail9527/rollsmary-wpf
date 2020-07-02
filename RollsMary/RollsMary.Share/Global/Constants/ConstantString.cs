@@ -68,6 +68,12 @@ namespace RollsMary.Share.Global.Constants {
 
         //Date Time
         /// <summary>
+        /// value = "yyyy年MM月dd日 HH:mm"
+        /// </summary>
+        public const string STR_DATEMINUTE_CHN = "yyyy年MM月dd日 HH:mm";
+
+        //Date Time
+        /// <summary>
         /// value = "yy-MM"
         /// </summary>
         public const string STR_DATEYEARMTH_SHORT = "yy-MM";
