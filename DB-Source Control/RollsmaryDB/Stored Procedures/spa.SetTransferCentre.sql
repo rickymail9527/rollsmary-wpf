@@ -412,7 +412,8 @@ BEGIN
 		@sRequestRID				BIGINT,					-- PitTranRequest RID
 		@sIsSkipSMS					VARCHAR(1) = 'N',		-- 還原交易內容唔出SMS		
 		@sIsRecalStoreType			CHAR(1) = 'N',			-- 轉帳時..如果自己轉自己(跨貨幣) 類型不變, 如果不同戶...現金碼,本票不變, 其他變為現金
-		@sIsFreeHandlingFee			CHAR(1) = 'N'			-- 存款時免手續費
+		@sIsFreeHandlingFee			CHAR(1) = 'N',			-- 存款時免手續費
+		@sFuncCd                    VARCHAR(100) = ''       
 
     SET @sBeginTranCount = @@trancount;
 
@@ -508,7 +509,8 @@ BEGIN
 			@sRequestRID = ISNULL(wRequestRID, 0),
 			@sIsSkipSMS = ISNULL(wIsSkipSMS,'N'),
 			@sIsRecalStoreType = ISNULL(wIsRecalStoreType,'N'),
-			@sIsFreeHandlingFee = ISNULL(wIsFreeHandlingFee,'N')
+			@sIsFreeHandlingFee = ISNULL(wIsFreeHandlingFee,'N'),
+			@sFuncCd = ISNULL(wFuncCd,'')
 			
 		FROM #sTransferModel;
 
@@ -714,7 +716,8 @@ BEGIN
 		wCreditAgentCodeIn		VARCHAR(14),
 		wSourceCurrCode			VARCHAR(3),			--日rate = 原currcode	| 月rate = 對應貨幣
 		wSourceFxRate			NUMERIC(12,6),		--日rate = 1				| 月rate = wSourceCurrCode FxRate
-		wIOUDialRID				BIGINT
+		wIOUDialRID				BIGINT,
+		wHoldYearMth			VARCHAR(6)
     )
 
 	SELECT * INTO #sCapitalTranDtl
@@ -7851,7 +7854,9 @@ BEGIN
 				,@sSMSRemark
 				,@sType
 				WHERE 
-				(SELECT COUNT(*) FROM eTransferCentre WHERE wGuid = @pGUID) = 0        
+				(SELECT COUNT(*) FROM eTransferCentre WHERE wGuid = @pGUID) = 0    
+				
+
   
 				------------------------ Insert eTransferCentre Dtl -----------------------------
 
@@ -8525,6 +8530,7 @@ BEGIN
 									,Dtl.wCreditAgentCodeIn
 									,Dtl.wSourceCurrCode
 									,Dtl.wSourceFxRate
+									,Dtl.wHoldYearMth
 
 								FROM @TranTable tt
 								LEFT JOIN #sIOUTranDtl  Dtl
@@ -9961,6 +9967,50 @@ BEGIN
 				--		RAISERROR (@pErrMsg, 16, 1);
 				--	END			
 				--END
+
+				/****************************************************************************/
+				--Update PitRequest 
+				IF (ISNULL(@sRequestRID,0)<>0 AND @sFuncCd='FINANCIAL_CENTRE')
+				BEGIN
+					DECLARE @sPitRequestDtlXML xml
+
+					SET @sPitRequestDtlXML = ''
+					SELECT @sPitRequestDtlXML = (
+						SELECT 
+							TOP 1
+							0 AS RowID,
+							ptr.RowID AS PitTranRequestRID,
+							'' AS ShowType,
+							'' AS RollTranNo,
+							'TRANSFER' AS RollType,
+							@pGUID AS ReferNo,
+							'' AS CurrCode,
+							0 AS Amt,
+							'' AS ToAgentCodeIn,
+							'' AS SettleUUID,
+							@sUpdBy AS UpdBy,
+							dbo.fnUTC8Now() AS UpdDT,
+							'I' AS RecordState 
+						FROM SUNERP.dbo.PitTranRequest ptr
+						INNER JOIN sunerp.dbo.PitTranRequestDtl ptrd
+							ON ptrd.PitTranRequestRID = ptr.RowID
+						WHERE 
+							ptr.RowID = @sRequestRID
+						FOR XML RAW('Record'),
+						ROOT('DataSet'));
+
+					EXEC SUNERP.spa.SetPitTranRequestDtl @pXML = @sPitRequestDtlXML,                 -- xml
+												  @pMainCompNo = @pMainCompNo,             -- int
+												  @pTestMode = 0,               -- int
+												  @pIsReturnRID = 'N',           -- char(1)
+												  @pNonceToken = NULL,            -- varchar(64)
+												  @pErrCode = @pErrCode OUTPUT, -- int
+												  @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+
+					IF @pErrCode > 0 BEGIN
+						RAISERROR ('UPDATE PitTranRequestDtl ERROR', 16, 1);
+					END
+				END
 								
 				/****************************************************************************/ 
 				-- Run Recal IOU
@@ -10295,6 +10345,7 @@ BEGIN
 
 				-- 海外 - 華1
 				CASE WHEN spiou.wType = 'F' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOUPENALTY_F_CHIPB')
+				WHEN spiou.wType = 'CH' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOUPENALTY_CH_CHIPB')
 				WHEN spiou.wType = 'Y' THEN 
 					-- 營運卡
 					CASE WHEN spiou.wCheckOutDatetime IS NULL OR spiou.wCheckOutDatetime >= '20140301' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOU_Y_CHIPB01') 

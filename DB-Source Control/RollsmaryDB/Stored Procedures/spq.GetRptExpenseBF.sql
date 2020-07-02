@@ -14,7 +14,9 @@ CREATE PROCEDURE [spq].[GetRptExpenseBF]
 		exec spqGetExpenseBF 0, 'CC32', '2013', '02', 'N', 'N', '','N'
 		exec spqGetExpenseBF 0, '001-1', '2013', '02', 'N', 'N', '','N'
 		exec spqGetExpenseBF 'macau', 'mac01', 0, '001-1', '2013', '02', 'N', 'N', '','N'
-		exec [spq].[GetRptExpenseBF] 'macau', 'mac01', 0,'', '2015', '10', 'Y', 'N', '','N'
+		exec [spq].[GetRptExpenseBF] 'macau', 'mac01', 0,'', '2019', '12', 'Y', 'N', '','N'
+		
+		--2020-06-17 OP#36183 欠前消息系統優化 ，新增卡消費
 	*/
 	@pLocation VARCHAR(50)='macau',
 	@pLocationGrp varchar(15)='mac01',
@@ -31,7 +33,8 @@ CREATE PROCEDURE [spq].[GetRptExpenseBF]
 AS
 BEGIN
 	SET NOCOUNT ON
-/*	DECLARE @Result table(
+/*	
+	DECLARE @Result table(
 		wAgentCode nvarchar(20), 
 		wAgentName nvarchar(30), 
 		wAgentCode_Display nvarchar(30), 
@@ -42,7 +45,8 @@ BEGIN
 		wBalAmt NUMERIC(18,4) default 0, 
 		wYearMth varchar(6), 
 		wRemark nvarchar(150), 
-		wCurrCode  varchar(3) NULL DEFAULT ''
+		wCurrCode  varchar(3) NULL DEFAULT '',
+		wExpGroup varchar(10)
 	)
 
 	Select * from @Result
@@ -59,13 +63,14 @@ BEGIN
         wInAmt NUMERIC(18,4) default 0,
         wTotSetAmt NUMERIC(18,4) default 0,
         wBalAmt NUMERIC(18,4) default 0,
-        wYearMth varchar(6),        
+        wYearMth varchar(6),      
         wRemark nvarchar(150),
         wBFYearMth varchar(6),
         wBFRID bigint,
         wSettleRID bigint,
 		wAgentCode_Display nvarchar(30),
-		wCurrCode varchar(3) NULL DEFAULT ''
+		wCurrCode varchar(3) NULL DEFAULT '',
+		wExpGroup varchar(10) 
     );	
     DECLARE @sLineGrpLst TABLE
     (
@@ -120,10 +125,10 @@ BEGIN
     ;WITH cteAllBFTran AS
     (
 	   SELECT wAgentCodeIn, wInAmt, wRemark, RowID, wCurrCode, wCompNo, wCageCodeIn, wPeriodCodeIn, wPeriodCodeIn_Process, wActionType,
-	   wItemGrp, wStatus, wLastSettleDate FROM dbo.eBFTran AS ebt
+	   wItemGrp, wStatus, wLastSettleDate,wExpGroup FROM dbo.eBFTran AS ebt
 	   UNION ALL
 	   SELECT wAgentCodeIn, wInAmt, wRemark, RowID, wCurrCode, wCompNo, wCageCodeIn, wPeriodCodeIn, wPeriodCodeIn_Process, wActionType,
-	   wItemGrp, wStatus, wLastSettleDate FROM arch.vwBFTran AS vbt
+	   wItemGrp, wStatus, wLastSettleDate,wExpGroup FROM arch.vwBFTran AS vbt
     )
     SELECT *
     INTO #sAllBFTran
@@ -149,7 +154,7 @@ BEGIN
 					isnull(e.wInAmt,0) as wInAmt, isnull(s.wTotSetAmt,0) as wTotSetAmt,
 					(isnull(e.wInAmt,0)- isnull(s.wTotSetAmt,0)) as wBalAmt, 
 					p.wYear+p.wMonth as wYearMth, e.wRemark, p.wYear+p.wMonth, e.RowID, 0,
-					ag.wAgentCode_Display, e.wCurrCode
+					ag.wAgentCode_Display, e.wCurrCode,e.wExpGroup
 				From #sAllBFTran e 
 				inner Join Company m on m.wCompNo = e.wCompNo
 				inner join dbo.mCage cg on cg.wCageCodeIn = e.wCageCodeIn
@@ -192,7 +197,7 @@ BEGIN
 					isnull(e.wInAmt,0) as wInAmt, isnull(s.wTotSetAmt,0) as wTotSetAmt,
 					(isnull(e.wInAmt,0)- isnull(s.wTotSetAmt,0)) as wBalAmt, 
 					p.wYear+p.wMonth as wYearMth, e.wRemark, p.wYear+p.wMonth, e.RowID, 0,
-					ag.wAgentCode_Display, e.wCurrCode
+					ag.wAgentCode_Display, e.wCurrCode ,e.wExpGroup
 				From #sAllBFTran e 
 				inner Join Company m on m.wCompNo = e.wCompNo
 				inner join dbo.mCage cg on cg.wCageCodeIn = e.wCageCodeIn
@@ -237,7 +242,7 @@ BEGIN
 				isnull(e.wInAmt,0) as wInAmt, isnull(s.wTotSetAmt,0) as wTotSetAmt,
 				(isnull(e.wInAmt,0)- isnull(s.wTotSetAmt,0)) as wBalAmt, 
 				p.wYear+p.wMonth as wYearMth, e.wRemark, p.wYear+p.wMonth, e.RowID, 0,
-				ag.wAgentCode_Display, e.wCurrCode
+				ag.wAgentCode_Display, e.wCurrCode,e.wExpGroup
 			From #sAllBFTran e 
 			inner Join Company m on m.wCompNo = e.wCompNo
 			inner join dbo.mCage cg on cg.wCageCodeIn = e.wCageCodeIn
@@ -283,7 +288,7 @@ BEGIN
 				m.wCName as wCompName, cg.wCName as wCageCName,
 				0 as wInAmt, isnull(bs.wAmount,0) as wTotSetAmt, (bs.wAmount * -1) as wBalAmt, 
 				p.wYear+p.wMonth as wYearMth, e.wRemark, bfp.wYear+bfp.wMonth, bs.wBFRID, bs.wSettleRID,
-				ag.wAgentCode_Display, e.wCurrCode
+				ag.wAgentCode_Display, e.wCurrCode,e.wExpGroup
 			From #sAllBFTran e 
 				inner Join cteAllBFTranSettle bs on bs.wSettleRID = e.RowID
 				inner Join cteAllBFTran bf on bf.RowID = bs.wBFRID
@@ -325,7 +330,7 @@ BEGIN
 	END	
 	-----------------------------------------------------------------------------------------
 	Select wAgentCode, wAgentName, wAgentCode_Display, wCompName, wCageCName,
-		wInAmt, wTotSetAmt, wBalAmt, wYearMth, wRemark, wCurrCode
+		wInAmt, wTotSetAmt, wBalAmt, wYearMth, wRemark, wCurrCode,wExpGroup
 		From @sBFList
 		Order by wAgentCode, wCompNo, wCageCName, wBFYearMth, wSettleRID
 

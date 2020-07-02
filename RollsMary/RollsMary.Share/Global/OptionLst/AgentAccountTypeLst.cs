@@ -21,6 +21,8 @@ namespace RollsMary.Share.Global.OptionLst {
         //2019-05-27 update 會員級別
         private static List<Option> __AccountTypeAll = new List<Option>();
 
+        private static List<Option> __TelExtAgentAll = new List<Option>();
+
         static AgentAccountTypeLst() {
             __lst.Add(new Option() { Key = "1", Title = Lang.global_txtAgentAccountType1, Icon = "/RollsMary.Share;Component/Resources/images/Card_1-gradient_s.png" });
             __lst.Add(new Option() { Key = "2", Title = Lang.global_txtAgentAccountType2, Icon = "/RollsMary.Share;Component/Resources/images/Card_2-gradient_s.png" });
@@ -110,6 +112,20 @@ namespace RollsMary.Share.Global.OptionLst {
             __CardTypeLst.Add(new Option() { Key = "G05", Title = Lang.global_txtAgentAccountType_G });
             __CardTypeLst.Add(new Option() { Key = "G06", Title = Lang.global_txtAgentAccountType_G });
 
+            __TelExtAgentAll.Add(new Option() { Key = "S02", Title = Lang.global_txtAgentAccountType_S02, Color = new SolidColorBrush(Colors.Red) });
+            __TelExtAgentAll.Add(new Option() { Key = "G06", Title = Lang.global_txtAgentAccountType_G06, Color = new SolidColorBrush(Colors.Red) });
+            __TelExtAgentAll.Add(new Option() { Key = "A04", Title = Lang.global_txtAgentAccountType_A04, Color = new SolidColorBrush(Colors.Red) });
+            __TelExtAgentAll.Add(new Option() { Key = "S01", Title = Lang.global_txtAgentAccountType_S01, Color = new SolidColorBrush(Colors.Black) });
+            __TelExtAgentAll.Add(new Option() { Key = "G05", Title = Lang.global_txtAgentAccountType_G05, Color = new SolidColorBrush(Colors.Black) });
+            __TelExtAgentAll.Add(new Option() { Key = "A03", Title = Lang.global_txtAgentAccountType_A03, Color = new SolidColorBrush(Colors.Black) });
+            __TelExtAgentAll.Add(new Option() { Key = "G04", Title = Lang.global_txtAgentAccountType_G04, Color = new SolidColorBrush(Colors.Black) });
+            __TelExtAgentAll.Add(new Option() { Key = "G03", Title = Lang.global_txtAgentAccountType_G03, Color = new SolidColorBrush(Colors.Black) });
+            __TelExtAgentAll.Add(new Option() { Key = "G02", Title = Lang.global_txtAgentAccountType_G02, Color = new SolidColorBrush(Colors.Black) });
+            __TelExtAgentAll.Add(new Option() { Key = "A02", Title = Lang.global_txtAgentAccountType_A02, Color = new SolidColorBrush(Colors.Black) });
+            __TelExtAgentAll.Add(new Option() { Key = "G01", Title = Lang.global_txtAgentAccountType_G01, Color = new SolidColorBrush(Colors.Black) });
+            __TelExtAgentAll.Add(new Option() { Key = "A01", Title = Lang.global_txtAgentAccountType_A01, Color = new SolidColorBrush(Colors.Black) });
+            __TelExtAgentAll.Add(new Option() { Key = "N01", Title = Lang.global_txtAgentAccountType_N01, Color = new SolidColorBrush(Colors.Black) });
+
             _lstAll.AddRange(__lst);
             _lstAll.AddRange(__normallst);
             _lstAll.AddRange(__gamblerslst);
@@ -152,6 +168,7 @@ namespace RollsMary.Share.Global.OptionLst {
         }
         //2019-05-27 update 會員級別
         public static List<Option> Options_AccountTypeAll { get { return __AccountTypeAll; } }
+        public static List<Option> Options__TelExtAgentAll { get { return __TelExtAgentAll; } }
 
         /*
 
