@@ -340,8 +340,8 @@ BEGIN
     SELECT *
     FROM @sRtn AS sr;
 
-    IF OBJECT_ID('tempdb..#GetAgentSummaryCredit_UpLvl_V3_ResultData') IS NOT NULL
-        DROP TABLE #GetAgentSummaryCredit_UpLvl_V3_ResultData;
+    --IF OBJECT_ID('tempdb..#GetAgentSummaryCredit_UpLvl_V3_ResultData') IS NOT NULL
+    --    DROP TABLE #GetAgentSummaryCredit_UpLvl_V3_ResultData;
     IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL
         DROP TABLE #sCurrRate;
 END;
