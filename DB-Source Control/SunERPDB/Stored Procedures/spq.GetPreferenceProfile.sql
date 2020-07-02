@@ -5,10 +5,11 @@ GO
 
 CREATE PROCEDURE [spq].[GetPreferenceProfile]
 (	
-		@pDeptCode  VARCHAR(20)='IT',
-		@pSysPage VARCHAR(30)='full_list',
-		@pRefRID BIGINT='10000000015746',
+		@pDeptCode  VARCHAR(20)='',
+		@pSysPage VARCHAR(30)='',
+		@pRefRID BIGINT='1000044076',
 		@pRefTable   VARCHAR(50)   ='mAgent'
+
 )
 AS 
 
@@ -21,15 +22,7 @@ DECLARE
 */
 
    BEGIN	  
-
-   	 IF OBJECT_ID('tempdb..#sPreferenceCombineName') IS NOT NULL 
-		DROP TABLE #sPreferenceCombineName				
-
-	 IF OBJECT_ID('tempdb..#tmpDistinctPreferenceSceneSettingTree') IS NOT NULL 
-		DROP TABLE #tmpDistinctPreferenceSceneSettingTree		
-		
-	 IF OBJECT_ID('tempdb..#tmpResult') IS NOT NULL 
-		DROP TABLE #tmpResult	
+   
 
 		CREATE TABLE #sPreferenceCombineName(
 			RowID BIGINT,
@@ -181,8 +174,8 @@ DECLARE
 			   pcn2.HeaderPreferenceRID AS HeaderPreferenceRID,
 			   pcn2.HeaderPreferenceCName,
 			   pcn2.HeaderPreferenceType,
-			   CASE WHEN   pt.IsOther ='Y' THEN pcn2.CNameWithoutHeaderName else  pcn.CNameWithoutHeaderName END   AS  ParentPreferenceName,			
-			   CASE WHEN   pt.IsOther ='Y' THEN pt.RecValue ELSE CASE WHEN ps.PreferenceType ='SYSTEM' THEN   ps.CName + ' '+pt.RecValue  ELSE  ps.CName END END  AS PreferenceName,
+			   CASE WHEN   pt.IsOther ='Y' THEN pcn2.CNameWithoutHeaderName else  pcn.CNameWithoutHeaderName END    AS  ParentPreferenceName,			
+			   CASE WHEN   pt.IsOther ='Y' THEN pt.RecValue ELSE CASE WHEN ps.PreferenceType ='SYSTEM' THEN   ps.CName + ' '+pt.RecValue  ELSE  ps.CName END END + CASE WHEN ISNULL(pt.Remark,'')!='' THEN ' Remark: '+pt.Remark ELSE '' END AS PreferenceName,
                ps.PreferenceType,
                CASE WHEN  ps.PreferenceType ='SYSTEM' THEN '' ELSE pt.IsLike END IsLike,		
                pt.IsOther,
