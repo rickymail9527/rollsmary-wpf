@@ -189,8 +189,10 @@
                                                     Header="{x:Static lang:Lang.wCName}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                                     Header="{x:Static lang:Lang.wCurrCode}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wInAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" 
+                                <GridViewColumn DisplayMemberBinding="{Binding wInBFAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" 
                                                     Header="{x:Static lang:Lang.txtBFAmt}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wInCardAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" 
+                                                    Header="{x:Static lang:Lang.txtBFCardAmt}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wOutstandAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" 
                                                     Header="{x:Static lang:Lang.txtOutstandAmt}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wYearMth_Process}" 

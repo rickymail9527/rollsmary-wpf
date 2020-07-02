@@ -34087,6 +34087,12 @@
   <data name="txtWarningCashOutOverDailyLimit_500" xml:space="preserve">
     <value>本日提取金額大於500萬,需由本人提取</value>
   </data>
+  <data name="txtLastUseAt" xml:space="preserve">
+    <value>最後兌換時間:</value>
+  </data>
+  <data name="txtBFCardAmt" xml:space="preserve">
+    <value>前卡欠費</value>
+  </data>
   <data name="typeBLACKLISTIMPORTLST_Core" xml:space="preserve">
     <value>黑名單匯入管理</value>
   </data>

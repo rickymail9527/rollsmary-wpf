@@ -8,6 +8,8 @@ CREATE PROCEDURE [apiGet].[GetAgentBenefits]
 	/*
 	版面: FOR SUNPEOPLE API
 	exec [spq].[GetAgentBenefits] '4000029818'
+
+	2020-06-10 OP#38618,[新會籍] 禮遇清單新增兌換日期
 	*/
 AS
 BEGIN
@@ -31,7 +33,8 @@ BEGIN
 			CountExchanging INT ,
 			CountExchanged INT ,
 			RecStatus CHAR(1) ,
-			UpdDT DATETIME2(7)
+			UpdDT DATETIME2(7),
+			UsedTime DATETIME2(7)
 	)
 	--*/
 
@@ -47,7 +50,9 @@ BEGIN
            CountExchanging ,
            CountExchanged ,
            RecStatus ,
-           UpdDT FROM  SUNERP_Warehouse.dbo.AgentBenefits
+           UpdDT,
+		   UsedTime
+		   FROM  SUNERP_Warehouse.dbo.AgentBenefits
 		   WHERE AgentCodeIn = @sAgentCodeIn
 	
 END

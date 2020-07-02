@@ -23263,6 +23263,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 前卡欠費.
+        /// </summary>
+        public static string txtBFCardAmt {
+            get {
+                return ResourceManager.GetString("txtBFCardAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 未能聯絡.
         /// </summary>
         public static string txtBFControl_CannotContact {
@@ -40988,6 +40997,15 @@ namespace RollsMary.Share.Resources {
         public static string txtLastUpdDateTimeTitle {
             get {
                 return ResourceManager.GetString("txtLastUpdDateTimeTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 最後兌換時間:.
+        /// </summary>
+        public static string txtLastUseAt {
+            get {
+                return ResourceManager.GetString("txtLastUseAt", resourceCulture);
             }
         }
         

@@ -85,7 +85,7 @@ namespace RollsMary.Data.Infos.Report {
                 //else if (__wcf.GetMCompany().Where(q => q.wCompNo == pCompNo).Any())
                 //   pCompaniesStr = string.Join(",", __wcf.GetMCompany().Where(q => q.wCompNo == pCompNo).Select(q => q.wCName).ToArray<string>());
 
-                char[] _ALChars = "DEF".ToCharArray();
+                char[] _ALChars = "DEFG".ToCharArray();
 
                 string _langCode = pLangCode;
                 string _langType = "rExpenseBF";
@@ -115,10 +115,11 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["B" + _startRowStr].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtAgentName", _tempWS.Cells["B" + _startRowStr].Value.ToString());
                 _tempWS.Cells["C" + _startRowStr].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtCompany", _tempWS.Cells["C" + _startRowStr].Value.ToString());
                 _tempWS.Cells["D" + _startRowStr].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtExpense", _tempWS.Cells["D" + _startRowStr].Value.ToString(), _langType);
-                _tempWS.Cells["E" + _startRowStr].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtPaid", _tempWS.Cells["E" + _startRowStr].Value.ToString(), _langType);
-                _tempWS.Cells["F" + _startRowStr].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtBalance", _tempWS.Cells["F" + _startRowStr].Value.ToString(), _langType);
-                _tempWS.Cells["G" + _startRowStr].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtYearMth", _tempWS.Cells["G" + _startRowStr].Value.ToString());
-                _tempWS.Cells["H" + _startRowStr].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtRemark", _tempWS.Cells["H" + _startRowStr].Value.ToString());
+                _tempWS.Cells["E" + _startRowStr].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtCardExpense", _tempWS.Cells["E" + _startRowStr].Value.ToString(), _langType);
+                _tempWS.Cells["F" + _startRowStr].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtPaid", _tempWS.Cells["F" + _startRowStr].Value.ToString(), _langType);
+                _tempWS.Cells["G" + _startRowStr].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtBalance", _tempWS.Cells["G" + _startRowStr].Value.ToString(), _langType);
+                _tempWS.Cells["H" + _startRowStr].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtYearMth", _tempWS.Cells["H" + _startRowStr].Value.ToString());
+                _tempWS.Cells["I" + _startRowStr].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtRemark", _tempWS.Cells["I" + _startRowStr].Value.ToString());
 
                 foreach (KeyValuePair<string, List<GetRptExpenseBFResult>> _itemLst in _dict) {
                     ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
@@ -129,6 +130,7 @@ namespace RollsMary.Data.Infos.Report {
                     string _rowNumStr = _startRow.ToString();
                     List<string> _agentNameLst = _lst.Where(w => w.wAgentCode_Display != "").OrderBy(o => o.wAgentCode_Display).Select(s => s.wAgentCode_Display).Distinct().ToList();
                     decimal _totalwInAmt = 0;
+                    decimal _totalUOwInAmt = 0;
                     decimal _totalwTotSetAmt = 0;
                     decimal _totalwBalAmt = 0;
 
@@ -146,11 +148,15 @@ namespace RollsMary.Data.Infos.Report {
                             //_ws.Cells["A" + _rowNumStr].Value = item.wAgentCode;
                             //_ws.Cells["B" + _rowNumStr].Value = item.wAgentName;
                             _ws.Cells["C" + _rowNumStr].Value = item.wCompName;
-                            _ws.Cells["D" + _rowNumStr].Value = item.wInAmt;
-                            _ws.Cells["E" + _rowNumStr].Value = item.wTotSetAmt;
-                            _ws.Cells["F" + _rowNumStr].Value = item.wBalAmt;
-                            _ws.Cells["G" + _rowNumStr].Value = item.wYearMth;
-                            _ws.Cells["H" + _rowNumStr].Value = item.wRemark;
+                            if (item.wExpGroup != "UO") {
+                                _ws.Cells["D" + _rowNumStr].Value = item.wInAmt;
+                            } else {
+                                _ws.Cells["E" + _rowNumStr].Value = item.wInAmt;
+                            }
+                            _ws.Cells["F" + _rowNumStr].Value = item.wTotSetAmt;
+                            _ws.Cells["G" + _rowNumStr].Value = item.wBalAmt;
+                            _ws.Cells["H" + _rowNumStr].Value = item.wYearMth;
+                            _ws.Cells["I" + _rowNumStr].Value = item.wRemark;
 
                             foreach (char _c in _ALChars) {
                                 _ws.Cells[_c + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
@@ -160,7 +166,8 @@ namespace RollsMary.Data.Infos.Report {
                             _startRow++;
                             _rowNumStr = _startRow.ToString();
 
-                            _totalwInAmt += item.wInAmt ?? 0;
+                            _totalwInAmt += item.wExpGroup == "UO" ? 0 : item.wInAmt ?? 0;
+                            _totalUOwInAmt += item.wExpGroup != "UO" ? 0 : item.wInAmt ?? 0;
                             _totalwTotSetAmt += item.wTotSetAmt ?? 0;
                             _totalwBalAmt += item.wBalAmt ?? 0;
                         }
@@ -184,8 +191,9 @@ namespace RollsMary.Data.Infos.Report {
 
                         crr["C"].Value = _info.GetRptTranslatedCode(_langList, _langCode, "txtSum", Lang.txtSum) + ":";
                         crr["D"].Value = _totalwInAmt;
-                        crr["E"].Value = _totalwTotSetAmt;
-                        crr["F"].Value = _totalwBalAmt;
+                        crr["E"].Value = _totalUOwInAmt;
+                        crr["F"].Value = _totalwTotSetAmt;
+                        crr["G"].Value = _totalwBalAmt;
 
                         foreach (char _c in _ALChars) {
                             crr[_c.ToString()].Style.NumberFormat = "#,###;-#,###";

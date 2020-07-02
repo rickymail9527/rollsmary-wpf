@@ -78,12 +78,12 @@
                                             <Border Margin="5,0,0,0" DockPanel.Dock="Left">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Offset="0"  Color="{Binding user_condition_value, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" />
-                                                        <GradientStop Offset="0.5"  Color="{Binding user_condition_value, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" />
+                                                        <GradientStop Offset="0"  Color="{Binding ConditionValue, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" />
+                                                        <GradientStop Offset="0.5"  Color="{Binding ConditionValue, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
-                                                <TextBlock FontSize="14" Text="{Binding user_condition_value, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Benefit}}" 
-                                                           Foreground="{Binding user_condition_value, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}"/>
+                                                <TextBlock FontSize="14" Text="{Binding ConditionValue, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Benefit}}" 
+                                                           Foreground="{Binding ConditionValue, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}"/>
                                             </Border>
                                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
                                                 <TextBlock
@@ -107,13 +107,13 @@
                                                 FontSize="14"
                                                 TextWrapping="WrapWithOverflow"
                                                 Style="{StaticResource ScTable_LeftTextBlockStyle}"
-                                                Text="{Binding benefit_type_name}" />
+                                                Text="{Binding BenefitTypeName}" />
                                             <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
                                                     <TextBlock
                                                         FontSize="14"
-                                                        IsEnabled="{Binding count_exchanging, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='0'}"
+                                                        IsEnabled="{Binding CountExchanging, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='0'}"
                                                         Style="{StaticResource ScTable_ClickLeftTextBlockStyle}"
-                                                        Text="{Binding count_exchanging}">
+                                                        Text="{Binding CountExchanging}">
                                                         <TextBlock.InputBindings>
                                                             <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
                                                                 <MouseBinding.CommandParameter>
@@ -128,9 +128,9 @@
                                                     <TextBlock IsEnabled="False"  Style="{StaticResource ScTable_ClickLeftTextBlockStyle}" Text="|" />
                                                     <TextBlock
                                                         FontSize="14"
-                                                        IsEnabled="{Binding count_unused, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='0'}"
+                                                        IsEnabled="{Binding CountUnused, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='0'}"
                                                         Style="{StaticResource ScTable_ClickLeftTextBlockStyle}"
-                                                        Text="{Binding count_unused}">
+                                                        Text="{Binding CountUnusedText}">
                                                         <TextBlock.InputBindings>
                                                             <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
                                                                 <MouseBinding.CommandParameter>
@@ -144,6 +144,16 @@
                                                     </TextBlock>
                                                 </StackPanel>
                                         </DockPanel>
+                                        <StackPanel  Orientation="Horizontal"  Margin="0,5,0,0">
+                                            <TextBlock
+                                                FontSize="14"
+                                                Style="{StaticResource ScTable_LeftTextBlockStyle}"
+                                                Text="{x:Static lang:Lang.txtLastUseAt}" />
+                                            <TextBlock
+                                                FontSize="14"
+                                                Style="{StaticResource ScTable_LeftTextBlockStyle}"
+                                                Text="{Binding UsedTime, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE_CHN}}" />
+                                        </StackPanel>
                                     </StackPanel>
                                 </Border>
                             </DataTemplate>
