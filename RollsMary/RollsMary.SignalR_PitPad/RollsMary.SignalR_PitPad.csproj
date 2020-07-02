@@ -147,6 +147,10 @@
     <Compile Include="Model\QueryTypeModel.cs" />
     <Compile Include="Process\ErrorHandleProcess.cs" />
     <Compile Include="QueryNotification\QueryNotification.cs" />
+    <Compile Include="QueryNotification\RabbitMQQueueConfig.cs" />
+    <Compile Include="QueryNotification\RabbitMQQueue.cs" />
+    <Compile Include="QueryNotification\RabbitConsumer.cs" />
+    <Compile Include="QueryNotification\RabbitClient.cs" />
     <Compile Include="Hubs\PitHub.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -155,7 +159,6 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <Compile Include="QueryNotification\RabbitClient.cs" />
     <Compile Include="RollsMarySignalR_PitPadService.cs">
       <SubType>Component</SubType>
     </Compile>
