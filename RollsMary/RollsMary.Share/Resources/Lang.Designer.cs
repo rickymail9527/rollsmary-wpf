@@ -2032,6 +2032,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 關聯.
+        /// </summary>
+        public static string btnBindOperateRefNo {
+            get {
+                return ResourceManager.GetString("btnBindOperateRefNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to B數確認.
         /// </summary>
         public static string btnBPlayApprove {
@@ -2118,6 +2127,15 @@ namespace RollsMary.Share.Resources {
         public static string btnChgComp {
             get {
                 return ResourceManager.GetString("btnChgComp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 取消關聯.
+        /// </summary>
+        public static string btnCleanBindOperateRefNo {
+            get {
+                return ResourceManager.GetString("btnCleanBindOperateRefNo", resourceCulture);
             }
         }
         
@@ -14268,6 +14286,24 @@ namespace RollsMary.Share.Resources {
         public static string msgHotelNameError {
             get {
                 return ResourceManager.GetString("msgHotelNameError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請輸入客人或貨幣.
+        /// </summary>
+        public static string msgImputCustAndCurr {
+            get {
+                return ResourceManager.GetString("msgImputCustAndCurr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請輸入關聯單號.
+        /// </summary>
+        public static string msgImputOperateRefNo {
+            get {
+                return ResourceManager.GetString("msgImputOperateRefNo", resourceCulture);
             }
         }
         
@@ -48479,6 +48515,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOperateRefNoSample2 {
             get {
                 return ResourceManager.GetString("txtOperateRefNoSample2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 關聯營運單號.
+        /// </summary>
+        public static string txtOperateRefNoTrip {
+            get {
+                return ResourceManager.GetString("txtOperateRefNoTrip", resourceCulture);
             }
         }
         
