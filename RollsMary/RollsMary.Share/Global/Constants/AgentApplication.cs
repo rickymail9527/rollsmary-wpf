@@ -2,7 +2,7 @@
 
 namespace RollsMary.Share.Global.Constants {
     public class AgentApplication {
-        public const int CAGE_COMP_NO = 95;
+        public const string CAGE_COMP_NO_SYS_ITEM_CODE = "CA_APPROVAL_COMP";
         public enum RecType {
             ACCOUNT_APP,
             CREDIT_APP,
