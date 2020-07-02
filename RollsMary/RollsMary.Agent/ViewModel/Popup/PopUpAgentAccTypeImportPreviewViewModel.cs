@@ -1,4 +1,5 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using GemBox.Spreadsheet;
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Service;
 using RollsMary.Base.Model;
@@ -11,9 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data;
-using System.Data.OleDb;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
@@ -146,42 +145,34 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         private async void LoadImportData(string fileName) {
             try {
-                //IsBusy = true;
-                var lst = await Task.Run(() => {
-                    Thread.Sleep(200);
-                    IsBusy = true;
-                    string strConn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + fileName + "; Extended Properties=\"Excel 12.0;HDR=YES;IMEX=0\"";
-                    OleDbConnection conn = new OleDbConnection(strConn);
-                    conn.Open();
-                    string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
-                    OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
+                IsBusy = true;
+                //List<AgentAccTypeImportModel> lst = await Task.Run(() => RollsMary.Share.Utils.ImportFromExcelWithModelDesc<AgentAccTypeImportModel>(fileName));
 
-                    OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
-
-                    List<AgentAccTypeImportModel> ImportLst = new List<AgentAccTypeImportModel>();
-                    int tryParse = 0;
-                    while (myReader.Read()) {
-                        AgentAccTypeImportModel data = new AgentAccTypeImportModel();
-                        data.AgentCode_Old = (string)myReader["戶口"].ToString();
-                        data.AccountType_Org = (string)myReader["由層級（舊）"].ToString();
-                        data.AccountType_New = (string)myReader["特批至至層級（新）"].ToString();
-                        if (int.TryParse(myReader["級別延伸時間(月)"].ToString(), out tryParse)) {
-                            data.LevelDate_ExtendMonth = tryParse;
+                List<AgentAccTypeImportModel> lst = await Task.Run(() => {
+                    List<AgentAccTypeImportModel> impLst = new List<AgentAccTypeImportModel>();
+                    SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT");
+                    var __excel = ExcelFile.Load(fileName);
+                    ExcelWorksheet _ws = __excel.Worksheets[0];
+                    for (int i = 2; i < 99999; i++) {
+                        if (_ws.Cells["A" + i.ToString()].Value == null || string.IsNullOrWhiteSpace(_ws.Cells["A" + i.ToString()].Value.ToString())) {
+                            break;
                         }
-                        if (int.TryParse(myReader["會籍延伸日期(月)"].ToString(), out tryParse)) {
-                            data.MemberDate_ExtendMonth = tryParse;
-                        }
-                        data.SpecApprovalTypeTitle = (string)myReader["特批標示(必填)"].ToString();
-                        data.Remark = (string)myReader["備註(必填)"].ToString();
-
-                        //data.wSpecApproveType = SpecApproveTypeOptLst.Options.Where(w => w.Title == data.wSpecApproveType).FirstOrDefault()?.Key;
-
-                        ImportLst.Add(data);
+                        AgentAccTypeImportModel item = new AgentAccTypeImportModel();
+                        item.AgentCode_Old = _ws.Cells["A" + i.ToString()].Value.ToString();
+                        item.AccountType_Org = _ws.Cells["B" + i.ToString()].Value.ToString();
+                        item.AccountType_New = _ws.Cells["C" + i.ToString()].Value.ToString();
+                        item.LevelDate_ExtendMonth = int.Parse(_ws.Cells["D" + i.ToString()].Value.ToString());
+                        item.MemberDate_ExtendMonth = int.Parse(_ws.Cells["E" + i.ToString()].Value.ToString());
+                        item.SpecApprovalTypeTitle = _ws.Cells["F" + i.ToString()].Value.ToString();
+                        item.Remark = _ws.Cells["G" + i.ToString()].Value.ToString();
+                        impLst.Add(item);
                     }
 
-                    conn.Close();
-                    return ImportLst;
+                    return impLst;
                 });
+
+
+
                 importExcelLst = lst;
                 ImportAccTypeLst = new ObservableCollection<SetProcessImportManualAgentAccountTypeV4Result>();
                 if (importExcelLst.Count() > 0) {

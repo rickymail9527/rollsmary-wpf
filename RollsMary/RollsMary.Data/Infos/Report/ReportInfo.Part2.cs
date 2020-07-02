@@ -380,6 +380,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetIOUWarnListResult> _return = null;
                 List<GetSpecialIOUWarnListResult> _sList = null;
+                List<GetIOUWarnListCHResult> _rtnListCH = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     //_db.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
@@ -394,6 +395,13 @@ namespace RollsMary.Data.Infos {
 
                         _return = new List<GetIOUWarnListResult>();
                         foreach (var item in _sList) {
+                            _return.Add(item.CastWithPropertyNames<GetIOUWarnListResult>());
+                        }
+                    } else if (pMType == "CH") {   //個人
+                        _rtnListCH = _db.GetIOUWarnListCH(pAgentCodeIn, pTranType, pShowSubLevel, pShowOverDue, pCutOffDate, pShowLevel, pShowLineGrp, pOverDueDays,
+                                                                                                  pLineGrp, pGenSMS, pUpdBy).ToList();
+                        _return = new List<GetIOUWarnListResult>();
+                        foreach (var item in _rtnListCH) {
                             _return.Add(item.CastWithPropertyNames<GetIOUWarnListResult>());
                         }
                     } else { // 普通IOU
@@ -2256,6 +2264,18 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+        public List<GetRptMDV5UpLvAgentBossInfoResult> GetRptMDV5UpLvAgentBossInfo(string pAgentCodeIn) {
+            List<GetRptMDV5UpLvAgentBossInfoResult> _rtnList = new List<GetRptMDV5UpLvAgentBossInfoResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDV5UpLvAgentBossInfo(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV5UpLvAgentBossInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
 
         public List<GetRptMDV4WinLossMthDtlResult> GetRptMDV4WinLossMthDtl(string pAgentCodeIn, string pShowSubLevel, string pLocation) {
             try {
@@ -2586,6 +2606,20 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //還款方案 凍M
+        public List<GetRptMDV4AgentFreezeAmtResult> GetRptMDV4AgentFreezeAmt(string pAgentCodeIn) {
+            try {
+                List<GetRptMDV4AgentFreezeAmtResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDV4AgentFreezeAmt(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV4AgentFreezeAmt", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         //還款方案 Label
         public List<GetRptMDV4CreditControlContactLabelResult> GetRptMDV4CreditControlContactLabel(string pAgentCodeIn) {
             try {
@@ -2683,6 +2717,18 @@ namespace RollsMary.Data.Infos {
             } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
+        }
+        public List<GetActionAuthority_ReportPermissionResult> GetActionAuthority_ReportPermission(string pFunctionCd, long? pUsrRid) {
+            List<GetActionAuthority_ReportPermissionResult> _rtnList = new List<GetActionAuthority_ReportPermissionResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetActionAuthority_ReportPermission(pFunctionCd, pUsrRid).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetActionAuthority_ReportPermission", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
         }
     }
 }

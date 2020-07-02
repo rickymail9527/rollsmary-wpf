@@ -404,7 +404,7 @@ AS
             END
             -----------------------------------------------------------------------
             
-            -- Credit Application state update
+            -- Agent Application state update
             -----------------------------------------------------------------------
             IF EXISTS (SELECT 1 FROM #tmpFigure WHERE wFunction = 'APPROVAL')
             BEGIN
@@ -445,10 +445,10 @@ AS
                 AND 
                     NULLIF(mu.wADAccount, '') IS NOT NULL
 
-                -- 跟進戶口相關的Credit Application記錄
+                -- 跟進戶口相關的Agent Application記錄
                 INSERT INTO #tmpResult( wADAccount, RowID ) -- eComplaint.RowID
                 SELECT va.wADAccount, c.RowID
-                FROM SUNERP.dbo.CreditApplication c
+                FROM SUNERP.dbo.AgentApplication c
                 INNER JOIN 
 					#tmpUser va 
 				ON 
@@ -458,7 +458,7 @@ AS
 				UNION
                 SELECT reviewer.wADAccount, c.RowID
                 FROM 
-                    (SELECT RowID FROM SUNERP.dbo.CreditApplication WHERE RecStatus = 'W') c
+                    (SELECT RowID FROM SUNERP.dbo.AgentApplication WHERE RecStatus = 'W') c
                 CROSS APPLY 
 					@sPermittedUser reviewer 
 				WHERE
@@ -466,7 +466,7 @@ AS
                 UNION
                 SELECT nonReviewer.wADAccount, c.RowID
                 FROM 
-                    (SELECT RowID FROM SUNERP.dbo.CreditApplication WHERE RecStatus = 'P') c
+                    (SELECT RowID FROM SUNERP.dbo.AgentApplication WHERE RecStatus = 'P') c
                 CROSS APPLY 
 					@sPermittedUser nonReviewer 
 				WHERE
@@ -485,18 +485,18 @@ AS
                         r_log.wLatestDt
                 FROM CRM.dbo.eUserReadLog r_log
                 INNER JOIN #tmpResult r ON r.RowID = r_log.wTableRid AND r.wADAccount = r_log.wADAccount
-                WHERE r_log.wTable = 'CreditApplication';
+                WHERE r_log.wTable = 'AgentApplication';
 
                 --UPDATE r
-                --Set wNewActionLogRid = (SELECT MAX(c_log.RowID) -- CreditApplication瀏覽后最後一次修改
-                --                        FROM SUNERP.dbo.CreditApplicationActionLog c_log 
-                --                        LEFT JOIN #tmpReadActionLogResult r_log ON r_log.RowID = c_log.CreditApplicationRID AND r_log.wADAccount = r.wADAccount
-                --                        WHERE c_log.CreditApplicationRID = r.RowID
+                --Set wNewActionLogRid = (SELECT MAX(c_log.RowID) -- AgentApplication瀏覽后最後一次修改
+                --                        FROM SUNERP.dbo.AgentApplicationActionLog c_log 
+                --                        LEFT JOIN #tmpReadActionLogResult r_log ON r_log.RowID = c_log.AgentApplicationRID AND r_log.wADAccount = r.wADAccount
+                --                        WHERE c_log.AgentApplicationRID = r.RowID
                 --                            AND (r_log.RowID IS NULL OR c_log.RowID >= r_log.wLatestActionLogRid)),
-                --    wOldActionLogRid = (SELECT MAX(c_log.RowID) -- CreditApplication瀏覽前最後一次修改
-                --                        FROM SUNERP.dbo.CreditApplicationActionLog c_log 
-                --                        LEFT JOIN #tmpReadActionLogResult r_log ON r_log.RowID = c_log.CreditApplicationRID AND r_log.wADAccount = r.wADAccount
-                --                        WHERE c_log.CreditApplicationRID = r.RowID
+                --    wOldActionLogRid = (SELECT MAX(c_log.RowID) -- AgentApplication瀏覽前最後一次修改
+                --                        FROM SUNERP.dbo.AgentApplicationActionLog c_log 
+                --                        LEFT JOIN #tmpReadActionLogResult r_log ON r_log.RowID = c_log.AgentApplicationRID AND r_log.wADAccount = r.wADAccount
+                --                        WHERE c_log.AgentApplicationRID = r.RowID
                 --                            AND (r_log.RowID IS NOT NULL AND c_log.RowID <= r_log.wLatestActionLogRid))
                 --FROM #tmpResult r;
 
@@ -511,7 +511,7 @@ AS
                 SELECT  r.wADAccount,
                         c.RowID,
                         wType = 'APPROVAL'
-                FROM SUNERP.dbo.CreditApplication c 
+                FROM SUNERP.dbo.AgentApplication c 
                 INNER JOIN #tmpResult r ON r.RowID = c.RowID
                 --WHERE ( @pIncludeReaded = 'Y' OR (r.wNewActionLogRid <> ISNULL(r.wOldActionLogRid, 0) AND c.UpdDt >= @pStartDt) );
 

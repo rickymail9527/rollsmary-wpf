@@ -2,6 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 /*
 	借貸現況表(營運/海外)
 */
@@ -11,6 +12,7 @@ CREATE PROCEDURE [spq].[GetRptSpecialMarker]
 	版面:	報表->轉碼系統->營運借貸報表->借貸現況表
 	2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
 	2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
+	2020-06-01_15:35:23  OP#38394, OP#38832  原本INNER JOIN mSettlePeriod改爲LEFT JOIN因爲有一些Period不齊全,會拿不出來.
 	Remark:  		@ExportExcelReport @ExportPDFReport  function
 
 	-- AgentLevel =0
@@ -522,7 +524,7 @@ BEGIN
 			ON eo.wRefNo = iou.wOperateRefNo
 		INNER JOIN @sCompList c
 			ON c.wCompNo = iou.wCompNo
-		INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+		LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 		OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND iou.wCompNo = mclg.wCompNo 
@@ -694,7 +696,7 @@ BEGIN
 			ON eo.wRefNo = iou.wOperateRefNo
 		INNER JOIN @sCompList c
 			ON c.wCompNo = iou.wCompNo
-		INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+		LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 		OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND iou.wCompNo = mclg.wCompNo 

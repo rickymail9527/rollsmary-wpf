@@ -2,7 +2,6 @@
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Service;
-using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
@@ -27,6 +26,10 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         private IAgentRepository __repository;
+        /// <summary>
+        /// 第一次Save時， 要強制彈出經手人
+        /// </summary>
+        private bool __isFirstSave = true;
 
         public PopupAgentAccountTypeDtlViewModel(IAgentRepository pRepository) {
             __repository = pRepository;
@@ -224,32 +227,87 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
-
-        private UcDateViewModel _UcDateVM1;
-        public UcDateViewModel UcDateVM1 {
+        public List<Option> YearLstResult {
             get {
-                if (_UcDateVM1 == null) {
-                    _UcDateVM1 = new UcDateViewModel();
-                    _UcDateVM1.IsShowYearMth = true;
-                    _UcDateVM1.IsShowYearMthText = false;
-                    _UcDateVM1.PropertyChanged += _UcDateVM1_PropertyChanged;
-                    //UcDateVM2.wYearMth = _UcDateVM1.wYearMth;
-                }
-                return _UcDateVM1;
+                return RollsMary.Share.Global.OptionLst.YearLst.ExtendOptions;
             }
         }
 
-
-        private UcDateViewModel _UcDateVM2;
-        public UcDateViewModel UcDateVM2 {
+        public List<Option> MonthLstResult {
             get {
-                if (_UcDateVM2 == null) {
-                    _UcDateVM2 = new UcDateViewModel();
-                    _UcDateVM2.IsShowYearMth = true;
-                    _UcDateVM2.IsShowYearMthText = false;
-                    _UcDateVM2.PropertyChanged += _UcDateVM2_PropertyChanged;
+                return RollsMary.Share.Global.OptionLst.MonthLst.Options;
+            }
+        }
+
+        private string _LevelYear = DateTime.UtcNow.AddHours(8).Year.ToString();
+        public string LevelYear {
+            get {
+                return _LevelYear;
+            }
+            set {
+                Set(() => LevelYear, ref _LevelYear, value);
+                if (AgentDtlResult != null && VisLevelDateNewYearMth) {
+                    GetLevelDateNewYearMth();
                 }
-                return _UcDateVM2;
+            }
+
+        }
+
+
+        private string _LevelMonth = DateTime.UtcNow.AddHours(8).Month.ToString().PadLeft(2, '0');
+        public string LevelMonth {
+            get {
+                return _LevelMonth;
+            }
+            set {
+                Set(() => LevelMonth, ref _LevelMonth, value);
+                if (AgentDtlResult != null && VisLevelDateNewYearMth) {
+                    GetLevelDateNewYearMth();
+                }
+            }
+
+        }
+
+        private string _MemberYear = DateTime.UtcNow.AddHours(8).Year.ToString();
+        public string MemberYear {
+            get {
+                return _MemberYear;
+            }
+            set {
+                Set(() => MemberYear, ref _MemberYear, value);
+                if (AgentDtlResult != null && VisMemberDateNewYearMth) {
+                    GetMemberDateNewYearMth();
+                }
+            }
+
+        }
+
+        private string _MemberMonth = DateTime.UtcNow.AddHours(8).Month.ToString().PadLeft(2, '0');
+        public string MemberMonth {
+            get {
+                return _MemberMonth;
+            }
+            set {
+                Set(() => MemberMonth, ref _MemberMonth, value);
+                if (AgentDtlResult != null && VisMemberDateNewYearMth) {
+                    GetMemberDateNewYearMth();
+                }
+            }
+
+        }
+        public string LevelYearMth {
+            get { return string.Format("{0}{1}", LevelYear, LevelMonth); }
+            set {
+                LevelYear = value.Substring(0, 4);
+                LevelMonth = value.Substring(4, 2);
+            }
+        }
+
+        public string MemberYearMth {
+            get { return string.Format("{0}{1}", MemberYear, MemberMonth); }
+            set {
+                MemberYear = value.Substring(0, 4);
+                MemberMonth = value.Substring(4, 2);
             }
         }
 
@@ -288,6 +346,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             //SetDtlTitleName(Lang.txtAgentExtMembership);
             TitleName = Lang.txtUpdateAgentAccountType;
             ModuleTitle = Lang.txtUpdateAgentAccountType;
+            __isFirstSave = true;
 
             base.Set_ViewModel();
         }
@@ -304,7 +363,13 @@ namespace RollsMary.Agent.ViewModel.Popup {
             //2019-05-30  save 的時候, 需要行動碼. 有時會顯示出要求行動碼, 但是會有時閃走左.,
             //2019-5-29 Poup時Click有填經手人, 再Save時就不會再操作,所以加上,不管外面有沒填過, 都再填一次
             //if (RollsMary.Share.Global.LoginInfo.RoleFunctionList.Where(s => s.wFunctionCd == this.FunctionCd && s.wActionType == "VIEW" && s.wChkStaffCard == 'Y').Count() > 0) {
-            Check_ActionCodeProcess(ActionType.UPDATE.ToString(), null, FunctionCd, null, false);
+            if (__isFirstSave) {
+                __isFirstSave = false;
+                Check_ActionCodeProcess(ActionType.UPDATE.ToString(), null, FunctionCd, null, false);
+            } else {
+                SaveData();
+            }
+        
             //} else {
             //    //外面沒填經手人, 本身會彈經手人, 避免彈兩次
             //    SaveData();
@@ -315,6 +380,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
         //2019-05-28 加上經手人check
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pFunctionCd == "POPUPAGENTACCTYPEIMPORTPREVIEW") {
+                __isFirstSave = false;
                 OpenFileDialog openFileDialog1 = new OpenFileDialog();
                 openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
                 DialogResult result = openFileDialog1.ShowDialog();
@@ -355,7 +421,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                 _wLevelDateStr = Lang.txtLevelDateOrg + ":" + Lang.DatePermanent;
                             } else {
                                 _wLevelDateStr = Lang.txtLevelDateOrg + ":" + _wLevelDateStr;
-                                UcDateVM1.wYearMth = ((DateTime)_LevelDate).ToString(ConstantString.STR_DATE_YEARMTH);
+                                LevelYearMth = ((DateTime)_LevelDate).ToString(ConstantString.STR_DATE_YEARMTH);
                             }
                         }
                         DateTime? _MemberDate = AgentAccTypeInfo.MemberDate;
@@ -365,12 +431,13 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                 _wMemberDateStr = Lang.txtMemberDateOrg + ":" + Lang.DatePermanent;
                             } else {
                                 _wMemberDateStr = Lang.txtMemberDateOrg + ":" + _wMemberDateStr;
-                                UcDateVM2.wYearMth = ((DateTime)_MemberDate).ToString(ConstantString.STR_DATE_YEARMTH);
+                                MemberYearMth = ((DateTime)_MemberDate).ToString(ConstantString.STR_DATE_YEARMTH);
                             }
                         }
                         AgentAccountTypeDateInfo_Org = _wLevelDateStr + " " + _wMemberDateStr;
-                        LevelDate_Org = UcDateVM1.wYearMth;
-                        MemberDate_Org = UcDateVM2.wYearMth;
+
+                        LevelDate_Org = LevelYearMth;
+                        MemberDate_Org = MemberYearMth;
                     }
                     //2019-20-25  取上線信息，用於保存判斷
                     var _rp2 = await __repository.GetAgentUpLvlAccountTypeByAgentCodeIn(new GetByAgentCodeIn { pAgentCodeIn = UcAgentCodeVM.wAgentCodeIn });
@@ -404,22 +471,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 AgentAccountTypeInfo_Org = Lang.txtAccountTypeOrg + ":" + wAccountTypeOrg;
             }
 
-            //2020-05-18 OP#35292,如果這個戶口, 是 A01, S01, N01, G01 便不能選擇級別日期, 因為他們沒有任何級別日期可以延,如果是N01和S01會籍日期不可延長
-            string[] showLevelDatewAccountType = { "N01", "G01", "A01", "S01" };
-            string[] showMemberDatewAccountType = { "N01", "S01" };
-            if (showLevelDatewAccountType.Contains(wAccountType_New)) {
-                LevelDateExtendType = "";
-                IsEnabledLevelDateNewYearMth = false;
-            } else {
-                IsEnabledLevelDateNewYearMth = true;
-            }
-            if (showMemberDatewAccountType.Contains(wAccountType_New)) {
-                MemberDateExtendType = "";
-                IsEnabledMemberDateNewYearMth = false;
-            } else {
-                IsEnabledMemberDateNewYearMth = true;
-            }
-
             //2020-05-18 OP#35292,判斷會籍升降級
             if (sOld == sNew) {
                 if (int.Parse(wAccountType_Org.Substring(2, 1)) <= int.Parse(wAccountType_New.Substring(2, 1))) {
@@ -428,14 +479,29 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     IswAccountTypeUpLevel = false;
                 }
             } else if (sOld != sNew) {
-                if (sOld == "S" && sNew == "N") {
-                    ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr6);
-                } else if (sOld == "N" && (sNew == "A" || sNew == "G" || sNew == "S")) {
+                if (sOld == "N" && (sNew == "A" || sNew == "G" || sNew == "S")) {
                     IswAccountTypeUpLevel = true;
-                } else if ((sOld == "G" || sOld == "A") && sNew == "N") {
+                } else if ((sOld == "G" || sOld == "A" || sOld == "S") && sNew == "N") {
                     IswAccountTypeUpLevel = false;
                 }
             }
+
+            //2020-05-18 OP#35292,如果這個戶口, 是 A01, S01, N01, G01 便不能選擇級別日期, 因為他們沒有任何級別日期可以延,如果是N01,S01,S02會籍日期不可延長
+            string[] showLevelDatewAccountType = { "N01", "G01", "A01", "S01" };
+            string[] showMemberDatewAccountType = { "N01", "S01", "S02" };
+            if (showLevelDatewAccountType.Contains(wAccountType_New) || !VisExtendDate) {
+                LevelDateExtendType = "";
+                IsEnabledLevelDateNewYearMth = false;
+            } else {
+                IsEnabledLevelDateNewYearMth = true;
+            }
+            if (showMemberDatewAccountType.Contains(wAccountType_New) || !VisExtendDate) {
+                MemberDateExtendType = "";
+                IsEnabledMemberDateNewYearMth = false;
+            } else {
+                IsEnabledMemberDateNewYearMth = true;
+            }
+
             GetLookUpItemListByTypes();
         }
 
@@ -453,22 +519,22 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
         private void GetLevelDateNewYearMth() {
             string wCurYearMth = DateTime.UtcNow.AddHours(8).ToString("yyyyMM");
-            if (string.Compare(UcDateVM1.wYearMth, wCurYearMth) < 0) {
+            if (string.Compare(LevelYearMth, wCurYearMth) < 0) {
                 ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr7);
             } else {
                 //如果只修改了級別日期,  會先顯示他們系統幫他們延伸的日期
-                int ExtendMonth = (int.Parse(UcDateVM1.wYearMth.Substring(0, 4)) - int.Parse(LevelDate_Org.Substring(0, 4))) * 12 + int.Parse(UcDateVM1.wYearMth.Substring(4, 2)) - int.Parse(LevelDate_Org.Substring(4, 2));
-                UcDateVM2.wYearMth = DateTime.ParseExact(MemberDate_Org + "01", "yyyyMMdd", System.Globalization.CultureInfo.CurrentCulture).AddMonths(ExtendMonth).ToString("yyyyMM");
-
+                int ExtendMonth = (int.Parse(LevelYearMth.Substring(0, 4)) - int.Parse(LevelDate_Org.Substring(0, 4))) * 12 + int.Parse(LevelYearMth.Substring(4, 2)) - int.Parse(LevelDate_Org.Substring(4, 2));
+                MemberYearMth = DateTime.ParseExact(MemberDate_Org + "01", "yyyyMMdd", System.Globalization.CultureInfo.CurrentCulture).AddMonths(ExtendMonth).ToString("yyyyMM");
             }
 
         }
 
         private void GetMemberDateNewYearMth() {
             string wCurYearMth = DateTime.UtcNow.AddHours(8).ToString("yyyyMM");
-            if (string.Compare(UcDateVM2.wYearMth, wCurYearMth) < 0) {
+            if (string.Compare(MemberYearMth, wCurYearMth) < 0) {
                 ShowMessage(DialogType.Error, Lang.msgEditAgentTypeErr7);
             }
+
         }
 
         public override bool Before_SaveCommand() {
@@ -482,8 +548,19 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
                 return false;
             }
+
             if (string.IsNullOrWhiteSpace(SpecApprovalType)) {
                 ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.txtSpecApprovalType);
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(LevelDateExtendType) && IsEnabledLevelDateNewYearMth) {
+                ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.txtLevelDateExtend);
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(MemberDateExtendType) && IsEnabledMemberDateNewYearMth) {
+                ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.txtMemberDateExtend);
                 return false;
             }
 
@@ -587,9 +664,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     LevelDate_Org = AgentAccTypeInfo.LevelDate,
                     MemberDate_Org = AgentAccTypeInfo.MemberDate,
                     LevelDate_Extend_Type = LevelDateExtendType,
-                    LevelDate_New_YearMth = (LevelDateExtendType != "SELECT_MONTH") ? "" : UcDateVM1.wYearMth,
+                    LevelDate_New_YearMth = (LevelDateExtendType != "SELECT_MONTH") ? "" : LevelYearMth,//UcDateVM1.wYearMth,
                     MemberDate_Extend_Type = MemberDateExtendType,
-                    MemberDate_New_YearMth = (MemberDateExtendType != "SELECT_MONTH") ? "" : UcDateVM2.wYearMth,
+                    MemberDate_New_YearMth = (MemberDateExtendType != "SELECT_MONTH") ? "" : MemberYearMth,//UcDateVM2.wYearMth,
                     SpecApprovalType = SpecApprovalType,
                     Remark = EditRemark
                 };
@@ -707,33 +784,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 throw ex;
             } finally {
                 IsBusy = false;
-            }
-        }
-
-
-        private void _UcDateVM1_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (AgentDtlResult != null && VisLevelDateNewYearMth) {
-                switch (e.PropertyName) {
-                    case "wYear":
-                    case "wMonth":
-                        GetLevelDateNewYearMth();
-                        break;
-                    default:
-                        break;
-                }
-            }
-        }
-
-        private void _UcDateVM2_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (AgentDtlResult != null && VisMemberDateNewYearMth) {
-                switch (e.PropertyName) {
-                    case "wYear":
-                    case "wMonth":
-                        GetMemberDateNewYearMth();
-                        break;
-                    default:
-                        break;
-                }
             }
         }
 

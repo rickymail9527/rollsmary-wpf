@@ -14,7 +14,7 @@ CREATE PROCEDURE [spq].[GetPitTranRequest_ByImportRID] (
 AS
 BEGIN
 	SET NOCOUNT ON;
-
+	
     DECLARE 
 	@sImportRID	BIGINT	= @pImportRID,
 	@sUUID		VARCHAR(30) = '',
@@ -62,6 +62,8 @@ BEGIN
 		,LoginAppAgentCodeInDisplay		nvarchar(30)
 		,UpdBy							bigint
 		,UpdDT							datetime2(7)
+		,HaveIVR						CHAR(1)
+		,HaveIVR_Auth					CHAR(1)
 	)
 	--*/
 
@@ -105,7 +107,10 @@ BEGIN
 		   ptr.LoginAppAgentCodeIn, -- added on 28/04/2020
 		   ISNULL(ma2.wAgentCode_Display + ' ', '') + ISNULL(ma2.wCName, '') AS LoginAppAgentCodeInDisplay,
            ptr.UpdBy ,
-           ptr.UpdDT FROM dbo.PitTranRequest_Api ptr
+           ptr.UpdDT,
+		   CASE WHEN ISNULL(ma.wIVRPwd, '') = '' THEN 'N' ELSE 'Y' END AS HaveIVR,
+		   CASE WHEN ISNULL(ma3.wIVRPwd, '')  = '' OR ptr.CustType = 'OTHER' THEN 'N' ELSE 'Y' END AS HaveIVR_Auth		  
+		   FROM dbo.PitTranRequest_Api ptr
 		   LEFT JOIN RollsMary.dbo.mAgent ma
 		   ON ptr.AgentCodeIn = ma.wAgentCodeIn
 		   INNER JOIN dbo.LookUpItem lui 
@@ -118,6 +123,8 @@ BEGIN
 		   ON ett.wTableCodeIn = mt.wTableCodeIn
 		   LEFT JOIN RollsMary.dbo.magent ma2
 		   ON ptr.loginAppAgentCodeIn = ma2.wAgentCodeIn
+		   LEFT JOIN RollsMary.dbo.magent ma3
+		   ON ptr.CustReferRID = ma3.RowID
 		   WHERE ptr.UUID = @sUUID
 		)
 		
@@ -160,7 +167,9 @@ BEGIN
 		ptr.LoginAppAgentCodeIn, -- added on 28/04/2020
 		ptr.LoginAppAgentCodeInDisplay,  
         ptr.UpdBy,
-        ptr.UpdDT 
+        ptr.UpdDT,
+		ptr.HaveIVR,
+		ptr.HaveIVR_Auth
 		FROM ctePitTranRequest_Api ptr
 		INNER JOIN dbo.LookUpItem lui2 
 		ON lui2.RecType = 'CAGE_QUEUE_STATUS' AND lui2.RecCode = ptr.RecStatus

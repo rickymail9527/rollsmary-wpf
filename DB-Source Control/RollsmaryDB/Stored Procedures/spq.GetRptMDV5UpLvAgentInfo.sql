@@ -67,7 +67,7 @@ SELECT  aglv.wLvlAgentCodeIn AS wAgentCodeIn,
 		AG.wBirthDate, 
 		CONVERT(int,DATEDIFF(d, AG.wBirthDate, getdate())/365.25) AS wAge,
 		cteCD.wCreditDate,
-		aglv.wAgentLevel-2 AS wUpLvAgentLevel,
+		ag.wAgentLevel AS wUpLvAgentLevel,
 		ctsd.wShareDate AS wShareDate	   
 		FROM  mAgentLevel aglv 		 
 		INNER JOIN  magent ag ON aglv.wLvlAgentCodeIn=ag.wAgentCodeIn
@@ -84,6 +84,7 @@ SELECT  aglv.wLvlAgentCodeIn AS wAgentCodeIn,
 		ORDER BY wUpLvAgentLevel DESC				
 
 End
+
 
 
 

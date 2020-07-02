@@ -1828,7 +1828,11 @@
                             Grid.Column="0"
                             Height="auto"
                             Style="{StaticResource BorderStyle_LeftTop}">
-                            <Border Style="{StaticResource BorderStyle_Label}" />
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Visibility="{Binding IsShowUCAmtDepositType, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <CheckBox Content="{x:Static lang:Lang.txtFreeHandlingFee}" IsChecked="{Binding IsFreeHandlingFee}" />
+                                </StackPanel>
+                            </Border>
                         </Border>
                         <Border
                             Grid.Row="{Binding UcAmountFm_Row}"

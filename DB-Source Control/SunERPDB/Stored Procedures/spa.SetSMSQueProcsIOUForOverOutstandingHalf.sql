@@ -62,6 +62,7 @@ BEGIN
 		,wUpLvlCName NVARCHAR(60)
 
 		,wURemark VARCHAR(20)
+		,wPokerPropsUnlimit CHAR(1)		
 	
 		,wCreditAmt NUMERIC(18,4)					NOT NULL
 		,wCapitalAmt NUMERIC(18,4)					NOT NULL
@@ -74,6 +75,8 @@ BEGIN
 		,wCreditAmtYellow NUMERIC(18,4)				NOT NULL
 		,wCreditAmtForeign NUMERIC(18,4)			NOT NULL
 		,wPokerCreditAmt NUMERIC(18,4)				NOT NULL
+    	,wPokerPropsCreditAmt NUMERIC(18,4)		    NOT NULL
+		
 
 		,wFreezeAmt NUMERIC(18,4)					NOT NULL
 		,wTTLFreezeAmt NUMERIC(18,4)				NOT NULL
@@ -228,6 +231,10 @@ BEGIN
 		,wTTLIOUPenalty NUMERIC(18,4)				NOT NULL
 		,wTTLIOUPenalty_Y NUMERIC(18,4)				NOT NULL
 		,wTTLIOUPenalty_F NUMERIC(18,4)				NOT NULL
+
+	　　,wIOUPenalty_CH NUMERIC(18,4)
+	　　,wTTLIOUPenalty_CH NUMERIC(18,4)
+	　　,wIOUPenalty_CH_ExpiryDate DATE
 
 		,wDnLvlAgentCodeIn VARCHAR(14)
 

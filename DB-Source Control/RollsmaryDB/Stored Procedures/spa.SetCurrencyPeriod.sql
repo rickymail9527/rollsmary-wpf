@@ -254,7 +254,7 @@ AS
 
 				SET @dErrCode =0
 				SET @dErrMsg =''	
-				--/*
+				/*
 				--buy
 				IF (SELECT COUNT(1) FROM #sDataSet sds WHERE sds.wCurrCode = 'HKD' AND sds.wToCurrCode = 'PHP' AND sds.wType = 'DATE') > 0 BEGIN
 

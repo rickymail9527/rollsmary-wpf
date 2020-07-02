@@ -100,14 +100,16 @@ AS
 		wBPlaySeqNo	int	,
 		wAgentType	varchar(15)	,
 		wHaveEditLog CHAR(1),
-		wRefNoATA varchar(200),   
+		wRefNoATA varchar(200),  
+		wBatchGuid VARCHAR(30), 
 		wSecretPlay varchar(1),
 		wOperateTranNo varchar(20),
 		wCnt	int						
 		)
 		SELECT * FROM @rtn sr;
 		RETURN;
-		--*/
+		*/
+
 		DECLARE @sOpNewDbFlow  VARCHAR(1),
 		@sPageSize int = CASE WHEN ISNULL(@pPageSize, 0) = 0 THEN 10 WHEN @pPageSize = -1 THEN 999 ELSE @pPageSize END,
 		@sPageNum INT = CASE WHEN ISNULL(@pPageNum , 0) <= 0 THEN 1 ELSE @pPageNum END;
@@ -372,7 +374,9 @@ AS
                                 mab.wCurrCode
                      ),
                 cteData
-                  AS ( SELECT   cwt.RowID ,
+                  AS ( SELECT   
+								DISTINCT
+								cwt.RowID ,
                                 c.wLocation AS wCompLocation ,
                                 c.wLocationGrp AS wCompLocationGrp ,
                                 cwt.wCompNo ,
@@ -440,6 +444,7 @@ AS
 								cwt.whaveEditLog  AS wHaveEditLog,
 								--2020-05-15 OP#38401,[查數易] 查數易最近輸贏數介面新增內容
 								wRefNoATA = rc.wRefNo,   
+								wBatchGuid = rc.wBatchGuid,
 								wSecretPlay = CASE WHEN ISNULL(rt.wShowType,'') = 'BX' THEN 'Y' ELSE 'N' END,
 								wOperateTranNo = ot.wRefNo 
                        FROM     #sCustWinLossTran AS cwt
@@ -561,6 +566,7 @@ AS
 					cd.wAgentType	,
 					cd.wHaveEditLog	,
 					cd.wRefNoATA,   
+					cd.wBatchGuid,
 					cd.wSecretPlay,
 					cd.wOperateTranNo,
 					cc.wCnt

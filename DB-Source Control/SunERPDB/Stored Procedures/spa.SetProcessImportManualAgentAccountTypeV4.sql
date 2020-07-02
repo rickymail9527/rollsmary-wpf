@@ -48,6 +48,10 @@ BEGIN
 				@sNow                       DATETIME2(7) = dbo.fnUTC8Now(),
 				@sCurYearMth			    VARCHAR(6);
 		
+		DECLARE @sAccTypeTranV2Json 	 NVARCHAR(MAX),--用于取eAgentAccountTypeTranV2交易記錄Json
+				@sAccTypeLogJson 		 NVARCHAR(MAX), --用于取SUNERP.dbo.AgentAccTypeLog的Json
+				@sUpdateHasErrorCount	INT = 0;
+		
 		DECLARE @pTestMode	INT = 0,
 				@pUpdBy BIGINT = 0;
 
@@ -228,10 +232,18 @@ BEGIN
 		UPDATE srs
 			SET srs.LevelDate_Org = aat.LevelDate,
 				srs.MemberDate_Org = aat.MemberDate,
-				srs.LevelDate_New = Rollsmary.dbo.fnGetAcctLevelMemberDateTime(aat.LevelDate,null,srs.LevelDate_ExtendMonth,DEFAULT),
-				srs.MemberData_New = Rollsmary.dbo.fnGetAcctLevelMemberDateTime(aat.MemberDate,null,srs.MemberDate_ExtendMonth, DEFAULT)
-		FROM #sResult_spimaat AS srs
-		INNER JOIN SUNERP.dbo.AgentAccType AS aat ON aat.AgentCodeIn = srs.AgentCodeIn;
+				srs.LevelDate_New = CASE  WHEN srs.AccountType_New IN('A01', 'S01', 'N01', 'G01') THEN '2099-12-31 23:59:59.0000000'
+										  WHEN srs.LevelDate_ExtendMonth = 0 THEN aat.LevelDate 										
+										  WHEN srs.LevelDate_ExtendMonth > 0 THEN 
+										  		Rollsmary.dbo.fnGetAcctLevelMemberDateTime(IIF(CAST(aat.LevelDate AS DATE) = '2099-12-31',@sNow,aat.LevelDate),null,srs.LevelDate_ExtendMonth,DEFAULT)
+										  ELSE aat.LevelDate END,
+			   srs.MemberData_New = CASE  WHEN srs.AccountType_New IN('S01','S02', 'N01') THEN '2099-12-31 23:59:59.0000000'
+			   							WHEN srs.MemberDate_ExtendMonth = 0 THEN aat.MemberDate 
+										  WHEN srs.MemberDate_ExtendMonth > 0 THEN Rollsmary.dbo.fnGetAcctLevelMemberDateTime(IIF(CAST(aat.MemberDate AS DATE) = '2099-12-31',@sNow,aat.MemberDate),null,srs.MemberDate_ExtendMonth,DEFAULT)
+										  ELSE aat.MemberDate END
+		 FROM #sResult_spimaat AS srs
+		 LEFT JOIN dbo.AgentAccType AS aat ON aat.AgentCodeIn = srs.AgentCodeIn
+		 LEFT JOIN #sAgentAccTypeRule_spimaat AS saatr ON saatr.AccountType = srs.AccountType_New;
 		
 
 	END
@@ -241,7 +253,7 @@ BEGIN
 		
 		--Check AgentCodeIn
 		UPDATE ds
-			 SET  ds.ChkIsValidAgent = 'Y',
+			 SET  ds.ChkIsValidAgent = 'N',
 				ds.ChkErrMsg = N'戶口不存在'
 			FROM #sResult_spimaat AS ds
 			WHERE ISNULL(ds.AgentCodeIn,'') = '';
@@ -284,15 +296,41 @@ BEGIN
 
 			
 		--Check  ChkIsValidLevelDate
+		UPDATE ds
+			SET ds.ChkIsValidLevelDate = 'N',
+				ds.ChkErrMsg = CONCAT(N'層級日期， 不能大于會籍日期',ds.ChkErrMsg)
+			FROM #sResult_spimaat AS ds
+			WHERE   ds.LevelDate_New > ds.MemberData_New  AND CAST(ds.LevelDate_New AS DATE) <> '2099-12-31'
+
+
+		UPDATE ds
+			SET ds.ChkIsValidLevelDate = 'N',
+				ds.ChkErrMsg = CONCAT(N'級別日期延長不能小于0,',ds.ChkErrMsg)
+			FROM #sResult_spimaat AS ds
+			WHERE  ds.LevelDate_ExtendMonth < 0 ;
 
 		
+		UPDATE ds
+			SET ds.ChkIsValidMemberDate = 'N',
+				ds.ChkErrMsg = CONCAT(N'會籍日期延長不能小于0,',ds.ChkErrMsg)
+			FROM #sResult_spimaat AS ds
+			WHERE  ds.MemberDate_ExtendMonth < 0 ;
+
 		--如果這個戶口, 是 A01, S01, N01, G01 便不能選擇, 因為他們沒有任何級別日期可以延
- 
-
-
-			
+ 			
 		--Check  ChkIsValidLevelDate
+		UPDATE ds
+			SET ds.ChkIsValidLevelDate = 'N',
+				ds.ChkErrMsg = CONCAT(ds.AccountType_New,N'沒有任何級別日期可以延(現時級別日期延伸',ds.LevelDate_ExtendMonth,N'月), ',ds.ChkErrMsg)
+			FROM #sResult_spimaat AS ds
+			WHERE   ds.LevelDate_ExtendMonth <> 0 AND ds.AccountType_New IN('A01', 'S01', 'N01', 'G01');
 
+
+		UPDATE ds
+			SET ds.ChkIsValidLevelDate = 'N',
+				ds.ChkErrMsg = CONCAT(ds.AccountType_New,N'沒有任何會籍日期可以延(現時會籍日期延伸',ds.MemberDate_ExtendMonth,N'月), ',ds.ChkErrMsg)
+			FROM #sResult_spimaat AS ds
+			WHERE   ds.MemberDate_ExtendMonth <> 0 AND ds.AccountType_New IN('S01','S02', 'N01');
 
 		--總ChkIsValid
 		UPDATE ds
@@ -309,22 +347,19 @@ BEGIN
 	END 
 	ELSE	
 	BEGIN
-		PRINT('-----')
-		UPDATE srs
-			SET srs.LevelDate_Org = aat.LevelDate,
-				srs.MemberDate_Org = aat.MemberDate,
-				srs.LevelDate_New = CASE  WHEN srs.AccountType_New IN('A01', 'S01', 'N01', 'G01') THEN '2099-12-31 23:59:59.0000000'
-										  WHEN srs.LevelDate_ExtendMonth = 0 THEN aat.LevelDate 										
-										  WHEN srs.LevelDate_ExtendMonth > 0 THEN 
-										  		Rollsmary.dbo.fnGetAcctLevelMemberDateTime(IIF(CAST(aat.LevelDate AS DATE) = '2099-12-31',@sNow,aat.LevelDate),null,srs.LevelDate_ExtendMonth,DEFAULT)
-										  ELSE aat.LevelDate END,
-			   srs.MemberData_New = CASE  WHEN srs.AccountType_New IN('S01', 'N01') THEN '2099-12-31 23:59:59.0000000'
-			   							WHEN srs.MemberDate_ExtendMonth = 0 THEN aat.MemberDate 
-										  WHEN srs.MemberDate_ExtendMonth > 0 THEN Rollsmary.dbo.fnGetAcctLevelMemberDateTime(IIF(CAST(aat.MemberDate AS DATE) = '2099-12-31',@sNow,aat.MemberDate),null,srs.MemberDate_ExtendMonth,DEFAULT)
-										  ELSE aat.MemberDate END
-		 FROM #sResult_spimaat AS srs
-		 LEFT JOIN dbo.AgentAccType AS aat ON aat.AgentCodeIn = srs.AgentCodeIn
-		 LEFT JOIN #sAgentAccTypeRule_spimaat AS saatr ON saatr.AccountType = srs.AccountType_New;
+
+		DECLARE @pImportKey 		VARCHAR(50) = '',
+				@sBatchNo 			BIGINT = 0,
+				@sImportKeyCount 	INT = 0,
+				@pTotalImportData 	INT = 0,
+				@pImportOrgData 	NVARCHAR(max),
+				@pImportPreData 	NVARCHAR(MAX),
+				@pImportData 		NVARCHAR(MAX);
+
+		SELECT @sImportKeyCount = COUNT(*) FROM dbo.AgentAccTypeImport aati WITH(NOLOCK);
+		SELECT @pTotalImportData = COUNT(1) FROM #sResult_spimaat rs;
+		SELECT @pImportKey = CONCAT('AATI', RIGHT('00000'+ CAST(@sImportKeyCount AS VARCHAR(10)),5),'_',FORMAT(@sNow, 'yyyyMMdd_'),RIGHT(CONCAT('000',CAST(RAND()* 10000 AS INT)),4),'_',RIGHT(CONCAT('000',@pTotalImportData),4));
+		
 
 		 DECLARE @sUpdDataTableRid BIGINT = 0;
 			SELECT @sUpdDataTableRid = ma.RowID 
@@ -335,8 +370,8 @@ BEGIN
 			SET @sCalJson = ''
 			SELECT @sCalBaseJson = (
 						SELECT pDate = @sNow, TestMode = @pTestMode, UpdDataSource ,
-								UpdDataAction = 'MANUAL_CHG_ACCT_TYPE', UpdDataTableName = 'mAgent', UpdDataTableRid = @sUpdDataTableRid,
-								SysRemark = CONCAT(N'#RF109手動編輯會籍 AgentCodeIn=',  @sUpdDataTableRid),
+								UpdDataAction = 'MANUAL_CHG_ACCT_TYPE', UpdDataTableName = 'AgentAccTypeImport', UpdDataTableRid = 0,
+								SysRemark = CONCAT(N'Import #RF209手動編輯會籍,ImportKey__',  @pImportKey, '__'),
 								ReturnResultSet = 'Y'
 								FROM #sBaseDataSet_spimaat AS sbdss
 								FOR JSON PATH
@@ -357,38 +392,79 @@ BEGIN
 				    @pJson=@sCalJson, -- nvarchar(max)
 				    @pErrCode=@pErrCode OUTPUT, -- int
 				    @pErrMsg=@pErrMsg OUTPUT; -- nvarchar(200)	
-			 PRINT(@sCalBaseJson)
-			 PRINT(@sCalJson)
-			 PRINT(@pTestMode)
 
-				DECLARE @pImportKey VARCHAR(50) = '',
-						@pTotalImportData INT = 0,
-						@pImportOrgData NVARCHAR(max),
-						@pImportPreData NVARCHAR(MAX),
-						@pImportData NVARCHAR(MAX);
+				 PRINT(@sCalBaseJson)
+				 PRINT(@sCalJson)
+				 PRINT(@pTestMode)
 
-				SELECT @pTotalImportData = COUNT(1) FROM #sResult_spimaat rs;
+			
+				SELECT TOP 1 @sBatchNo = aatl.BatchNo  FROM SUNERP.dbo.AgentAccTypeLog aatl WHERE aatl.SysRemark LIKE '%ImportKey__'+ @pImportKey +'__%';
+
+				SELECT @sAccTypeTranV2Json = (
+							SELECT eaattv.RowID,eaattv.wAgentCodeIn,eaattv.wAccountTypeTo, eaattv.wMemberDate, eaattv.wLevelDate FROM RollsMary.dbo.eAgentAccountTypeTranV2 AS eaattv WHERE eaattv.wBatchNo = @sBatchNo
+							FOR JSON PATH
+						);	
+						
+				SELECT @sAccTypeLogJson = (
+						SELECT aatl.AgentCodeIn, aatl.HasUpdate,aatl.UpdateHasError, aatl.UpdateErrorRemark
+							FROM sunerp.dbo.AgentAccTypeLog aatl
+							WHERE aatl.BatchNo = @sBatchNo
+							FOR JSON PATH
+					);	
+					
+				SELECT @sUpdateHasErrorCount = COUNT(1)  FROM sunerp.dbo.AgentAccTypeLog aatl WHERE aatl.BatchNo = @sBatchNo AND aatl.UpdateHasError = 'Y';					
+
 				SELECT @pImportOrgData = @pJson;
 				SELECT @pImportPreData = (SELECT * FROM #sResult_spimaat rs FOR JSON PATH);
 				SELECT @pImportData = (
-						SELECT rs.AgentCodeIn, rs.AgentCode_Old, rs.AccountType_Org, rs.AccountType_New, rs.LevelDate_ExtendMonth, rs.MemberDate_ExtendMonth, rs.SpecApprovalTypeTitle, 
+						SELECT rs.AgentCodeIn, aattv.RowID AS RefRid, rs.AgentCode_Old, rs.AccountType_Org, rs.AccountType_New, rs.LevelDate_ExtendMonth, rs.MemberDate_ExtendMonth, rs.SpecApprovalTypeTitle, 
 						rs.Remark, rs.LevelDate_New, rs.MemberData_New, 
 						rs.SpecApprovalType, rs.LevelDate_Org, rs.MemberDate_Org, rs.RuleGroup, rs.GradeUpRank, rs.ChkIsValid, 
 						rs.ChkErrMsg, rs.ChkIsValidAgent, rs.ChkIsValidAccountType, rs.ChkIsValidRemark, rs.ChkIsValidLevelDate, rs.ChkIsValidMemberDate 
 							FROM #sResult_spimaat rs
 							INNER JOIN RollsMary.dbo.eAgentAccountTypeTranV2 aattv ON aattv.wAgentCodeIn = rs.AgentCodeIn
-							WHERE aattv.wUpdDt >= @sNow
+							WHERE aattv.wBatchNo = @sBatchNo
 							FOR JSON PATH
 					);
 
 
 				INSERT INTO dbo.AgentAccTypeImport (CrtTimestamp, UpdBy, ImportKey, BatchNo, TotalImportData, ImportOrgData, ImportPreData, ImportData)
-					VALUES (@sNow, @pUpdBy, @pImportKey, 0, @pTotalImportData, ISNULL(@pImportOrgData,''), ISNULL(@pImportPreData,''), ISNULL(@pImportData,''));	
+					VALUES (@sNow, @pUpdBy, @pImportKey, @sBatchNo, @pTotalImportData, ISNULL(@pImportOrgData,''), ISNULL(@pImportPreData,''), ISNULL(@pImportData,''));	
 					
 			IF @pTestMode = 0
 				COMMIT
 			ELSE
-				ROLLBACK		
+				ROLLBACK
+				
+		
+		--有Error時， 寫入#sResult_spimaat
+		IF @sUpdateHasErrorCount > 0
+		BEGIN
+			CREATE TABLE #sAgentAccTypeLog_spimaat (
+				AgentCodeIn VARCHAR(14),
+				HasUpdate VARCHAR(1),
+				UpdateHasError CHAR(1),
+				UpdateErrorRemark NVARCHAR(500)
+			);
+
+			INSERT INTO #sAgentAccTypeLog_spimaat (AgentCodeIn, HasUpdate, UpdateHasError, UpdateErrorRemark)
+				SELECT AgentCodeIn, HasUpdate, UpdateHasError, UpdateErrorRemark
+					FROM OPENJSON(@sAccTypeLogJson)
+					WITH(
+						AgentCodeIn VARCHAR(14),
+						HasUpdate VARCHAR(1),
+						UpdateHasError CHAR(1),
+						UpdateErrorRemark NVARCHAR(500)
+					);
+
+			UPDATE ds
+					SET ds.ChkIsValid = 'N', 
+						ds.ChkErrMsg = LEFT(aatls.UpdateErrorRemark, 100)
+				FROM #sResult_spimaat ds
+				INNER JOIN #sAgentAccTypeLog_spimaat aatls ON aatls.AgentCodeIn = ds.AgentCodeIn
+				WHERE aatls.UpdateHasError = 'Y' 
+
+		END 		
 
 	END	
 
@@ -397,7 +473,7 @@ BEGIN
 			ds.SpecApprovalTypeTitle, ds.Remark, ds.LevelDate_New, ds.MemberData_New, ds.SpecApprovalType, ds.LevelDate_Org, ds.MemberDate_Org, ds.RuleGroup, ds.GradeUpRank,
 			ds.ChkIsValidAgent, ds.ChkIsValidAccountType, ds.ChkIsValidRemark, ds.ChkIsValidLevelDate, ds.ChkIsValidMemberDate
 		FROM #sResult_spimaat AS ds
-		INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ds.AgentCodeIn
+		LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ds.AgentCodeIn
 
 
 	IF OBJECT_ID('tempdb..#sBaseDataSet_spimaat') IS NOT NULL
@@ -408,6 +484,8 @@ BEGIN
 		DROP TABLE #sAgentRuleGroup_spimaat;
 	IF OBJECT_ID('tempdb..#sResult_spimaat') IS NOT NULL
 		DROP TABLE #sResult_spimaat;
+    IF OBJECT_ID('tempdb..#sAgentAccTypeLog_spimaat') IS NOT NULL
+		DROP TABLE #sAgentAccTypeLog_spimaat;
 
 
 END

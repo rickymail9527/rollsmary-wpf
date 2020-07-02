@@ -2,6 +2,7 @@
 using RollsMary.Base.Model;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Media;
@@ -162,8 +163,13 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pFunctionCd == "PITREQUESTLST" && pActionType == "QRCODE") {
-                ParamOut = new ModelBase() { bRowID = base.UpdateUserRid ?? 0, bFunctionCd = "PITQRCODE" };
-                PopupClose(true);
+                if ((base.UpdateUserRid ?? 0) == 0) {
+                    ShowMessage(DialogType.Error, Lang.global_msgEmptyUsr);
+                    OnSubmitCommand();
+                } else {
+                    ParamOut = new ModelBase() { bRowID = base.UpdateUserRid ?? 0, bFunctionCd = "PITQRCODE" };
+                    PopupClose(true);
+                }
             }
         }
 

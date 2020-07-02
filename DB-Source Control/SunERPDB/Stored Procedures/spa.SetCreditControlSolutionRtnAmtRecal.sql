@@ -303,31 +303,33 @@ BEGIN
 			-- 1.4  Call SetCreditControlSolution
 			SET @sJson = ''
 					SELECT @sJson =
-					( SELECT  RowID,
-							  CompNo,
-							  CageCodeIn,
-							  CrtTimestamp,
-							  AgentCodeIn,
-							  StartDate,
-							  EndDate,
-							  Solution,
-							  Postpone,
-							  SolutionExpDate,
-							  SolutionStatus,
-							  TargetRtnAmt,
-							  TargetPenaltyRtnAmt,
-							  OverdueAmt,
-							  ISNULL(RealRtnAmt, 0 ) AS RealRtnAmt,
-							  ISNULL(RealPenaltyRtnAmt, 0 ) AS RealPenaltyRtnAmt,
-							  ReturnType, -- added on 15/05/2020
-							  TotalRtnAmt,  -- added on 15/05/2020
-							  CurrPeriod, -- added on 15/05/2020
-							  TotalPeriod, -- added on 15/05/2020
-							  RecStatus,
-							  @sUpdBy AS UpdBy,
+					( SELECT  stccs.RowID,
+							  stccs.CompNo,
+							  stccs.CageCodeIn,
+							  stccs.CrtTimestamp,
+							  stccs.AgentCodeIn,
+							  stccs.StartDate,
+							  stccs.EndDate,
+							  stccs.Solution,
+							  stccs.Postpone,
+							  stccs.SolutionExpDate,
+							  stccs.SolutionStatus,
+							  stccs.TargetRtnAmt,
+							  stccs.TargetPenaltyRtnAmt,
+							  stccs.OverdueAmt,
+							  ISNULL(stccs.RealRtnAmt, 0 ) AS RealRtnAmt,
+							  ISNULL(stccs.RealPenaltyRtnAmt, 0 ) AS RealPenaltyRtnAmt,
+							  stccs.ReturnType, -- added on 15/05/2020
+							  stccs.TotalRtnAmt,  -- added on 15/05/2020
+							  stccs.CurrPeriod, -- added on 15/05/2020
+							  stccs.TotalPeriod, -- added on 15/05/2020
+							  stccs.RecStatus,
+							  ccs.UpdBy,
 							  @sUpdDT AS UpdDT,
 							  'U' AS RecordState		
-							  FROM #sTmpCreditControlSolution
+							  FROM #sTmpCreditControlSolution stccs
+							  INNER JOIN dbo.CreditControlSolution ccs
+								ON ccs.RowID = stccs.RowID
 							  FOR JSON PATH, INCLUDE_NULL_VALUES)	
 						  
 
@@ -357,7 +359,7 @@ BEGIN
 					 ccc.Remark ,
 					 ccc.NextFollowDate ,
 					 ccc.RecStatus ,
-					 @sUpdBy AS UpdBy ,
+					 ccc.UpdBy ,
 					 @sUpdDT AS UpdDT ,
 					 ccc.AppointmentStatus ,
 					 ccc.AppointmentContactDate ,

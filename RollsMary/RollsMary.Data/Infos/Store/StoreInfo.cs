@@ -1283,27 +1283,57 @@ namespace RollsMary.Data.Infos.Store {
                 throw new Exception(_ex.Message);
             }
         }
+               
 
-
-        public List<GetCapitalTran_FreezeSourceResult> GetCapitalTran_FreezeSource(GetCapitalTran_FreezeSourceRt pRt, ref string pMsg) {
-            List<GetCapitalTran_FreezeSourceResult> _rtn = null;
+        public List<GetAgentDailyCashOutResult> GetAgentDailyCashOut(GetAgentDailyCashOutRt pRt, ref string pMsg) {
+            List<GetAgentDailyCashOutResult> _rtn = null;
 
             try {
                 using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     string strOut = string.Empty;
-                    _rtn = _dc.GetCapitalTran_FreezeSource(pRt.pRowID, pRt.pRefNo).ToList();
+                    _rtn = _dc.GetAgentDailyCashOut(pRt.pAgentCodeIn, pRt.pCashOut).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetCapitalTran_FreezeSource", _ex);
+                AcsUtils.WriteEvtLog("GetAgentDailyCashOut", _ex);
                 throw new Exception(_ex.Message);
             }
         }
 
+        public string SendSunERPSMSResult(SendSunERPSMSResultRt pRt, ref string pMsg) {
 
+
+            string _rtn = string.Empty;
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            int? pErrCode = 0;
+            int? __ApierrorCode = 0;
+            string __ApierrMsg = "";
+
+            try {
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+                    _syncURL = _dc.GetSysTable_ByItemCode("SMS_API_URL").ToList().FirstOrDefault().wValue;
+                    _syncURL += "/ApiSMS/v1/Send";
+                    _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(pRt), "SendSunERPSMSResult", 5000, true, "PostDataToRESTSimple");
+
+                    if (!_res.StartsWith("[Err]")) {
+
+                        _rtn = _res;
+
+                    } else {
+                        pErrCode = 999;
+                        pMsg = _res;
+                    }
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("SendSunERPSMSResult", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         // "SUNERP db"
         #region "SUNERP db"
@@ -1426,6 +1456,7 @@ namespace RollsMary.Data.Infos.Store {
                 throw new Exception(_ex.Message);
             }
         }
+
         #endregion  "SUNERP db"
 
     }
