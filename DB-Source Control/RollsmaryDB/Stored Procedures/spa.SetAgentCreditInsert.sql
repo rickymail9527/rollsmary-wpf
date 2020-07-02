@@ -274,7 +274,7 @@ BEGIN
 				@sRowID = RowID,
 				@sCompNo = wCompNo,
 				@sCreditAppRid = wCreditAppRid,
-				@sUpdBy = ISNULL(wUpdBy, wCentralCreditUpdBy)
+				@sUpdBy = CASE WHEN wUpdBy IS NULL OR wUpdBy <= 0 THEN wCentralCreditUpdBy ELSE wUpdBy END
 			FROM
 				#sDataSetProcess 
 			WHERE 
@@ -288,24 +288,31 @@ BEGIN
 			BEGIN
 				IF @sRowID <= 0 OR @sRowID IS NULL
 					SET @sRowID = @rtnRowId
-				EXEC [SUNERP].[apiSet].[SUN_SetCreditApplication] @pCARowID = @sCreditAppRid,                       -- bigint
-					                                                @pCAExecutedBy = @sUpdBy,                  -- bigint
-					                                                @pCAAgentCodeIn = NULL,                -- varchar(14)
-					                                                @pCARecStatus = 'M',                  -- char(1)
-					                                                @pCACreditType = NULL,                 -- varchar(10)
-					                                                @pCAEffectiveDate = NULL,    -- date
-					                                                @pCACreditExpiryDate = NULL, -- date
-					                                                @pCAAppliedAmt = NULL,               -- numeric(18, 4)
-					                                                @pCACurrCode = NULL,                   -- varchar(20)
-					                                                @pCAAppliedReason = NULL,             -- nvarchar(max)
-					                                                @pCAExaminedReason = NULL,            -- nvarchar(max)
-					                                                @pActionType = 'U',                   -- char(1)
-					                                                @pIsExamined = 0,                 -- bit
-					                                                @pMainCompNo = @sCompNo,                    -- int
-																	@pCreditTranRID = @sRowID,			-- bigint
-					                                                @pTestMode = 0,                      -- int
-					                                                @pErrCode = @pErrCode OUTPUT,        -- int
-					                                                @pErrMsg = @pErrMsg OUTPUT           -- nvarchar(200)
+				DECLARE @sAgARowID BIGINT
+				SELECT @sAgARowID = RowID FROM SUNERP.dbo.AgentApplication WHERE AppRID = @sCreditAppRid
+				DECLARE @sIndividualJson NVARCHAR(3000)
+				SET @sIndividualJson = (SELECT 
+						@sRowID AS CreditTranRID
+					FROM SUNERP.dbo.CreditApplication ca WHERE ca.RowID = @sCreditAppRid
+					FOR JSON AUTO, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES)
+				EXEC [SUNERP].[apiSet].[SUN_SetAgentApplication] @pAgARowID = @sAgARowID,               -- bigint
+				                                                 @pAgARecType = 'CREDIT_APP',            -- varchar(30)
+				                                                 @pAgASubRecType = NULL,         -- varchar(30)
+				                                                 @pAgAExecutedBy = @sUpdBy,          -- bigint
+				                                                 @pAgAAgentCodeIn = NULL,        -- varchar(14)
+				                                                 @pAgARecStatus = 'M',          -- char(1)
+				                                                 @pAgAAppliedReason = NULL,     -- nvarchar(max)
+				                                                 @pAgAExaminedReason = NULL,    -- nvarchar(max)
+				                                                 @pAgADeptRemark = NULL,        -- nvarchar(max)
+				                                                 @pActionType = 'U',            -- char(1)
+				                                                 @pIsExamined = 0,          -- bit
+				                                                 @pMainCompNo = @sCompNo,             -- int
+				                                                 @pIndividualJson = @sIndividualJson,       -- nvarchar(max)
+				                                                 @pDtlJson = NULL,              -- nvarchar(max)
+				                                                 @pTestMode = 0,               -- int
+				                                                 @pErrCode = @pErrCode OUTPUT, -- int
+				                                                 @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+				
 					
 			END
 			SET @sCreditAppRid = 0
