@@ -13,13 +13,13 @@ namespace RollsMary.Share.Models {
             get {
                 switch (serviceType) {
                     case 1:
-                        return Lang.global_fnNewMarker;
+                        return Lang.txtQRCodeServiceType_1;
                     case 2:
                         return Lang.txtDeposit;
                     case 3:
                         return Lang.txtWithdrawal;
                     case 4:
-                        return Lang.txtSMSSCMv3BuyChip;
+                        return Lang.txtQRCodeServiceType_4;
                     case 5:
                         return Lang.txtAddCapital;
                     case 6:

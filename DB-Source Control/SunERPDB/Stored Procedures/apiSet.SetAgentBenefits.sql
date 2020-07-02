@@ -2,8 +2,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [apiSet].[SetAgentBenefits]
+    --2020-06-10 OP#38618,[新會籍] 禮遇清單新增兌換日期
 	@pXML			XML,
     @pMainCompNo	INT,
 	@pTestMode INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
@@ -36,6 +36,7 @@ BEGIN
 			CountExchanged INT ,
 			RecStatus CHAR(1) ,
 			UpdDT DATETIME2(7),
+			UsedTime DATETIME2(7),
 			RecordState CHAR(1)
 		);
 
@@ -58,6 +59,7 @@ BEGIN
 		CountExchanged ,
 		RecStatus ,
 		UpdDT,
+		UsedTime,
 		RecordState
 	)
 	SELECT 
@@ -74,11 +76,12 @@ BEGIN
 		CountExchanged = T.tmp.value('@CountExchanged', 'INT') ,
 		RecStatus = T.tmp.value('@RecStatus', 'CHAR(1)') ,
 		UpdDT = T.tmp.value('@UpdDT', 'DATETIME2(7)'),
+		UsedTime = T.tmp.value('@UsedTime', 'DATETIME2(7)'),
 		RecordState = T.tmp.value('@RecordState', 'CHAR(1)')
 	FROM   @pXML.nodes('/DataSet/Record') T(tmp)
 	WHERE  T.tmp.value('@AgentCodeIn', 'VARCHAR(14)') IS NOT NULL;
 
-
+	UPDATE @vDataSet_SetAgentBenefits SET UsedTime = null WHERE UsedTime = '1900-01-01'  --默認時間清空
 
 
 	BEGIN TRY
@@ -119,7 +122,8 @@ BEGIN
 		                            CountExchanging ,
 		                            CountExchanged ,
 		                            RecStatus ,
-		                            UpdDT )
+		                            UpdDT,
+									UsedTime)
 		SELECT 
 			@sUpdDt ,
             AgentCodeIn ,
@@ -133,7 +137,8 @@ BEGIN
             CountExchanging ,
             CountExchanged ,
             'A' ,
-            UpdDT 
+            UpdDT,
+			UsedTime
 		FROM @vDataSet_SetAgentBenefits
 		WHERE 
 			RecordState = 'I'
@@ -150,7 +155,8 @@ BEGIN
 			CountExchanging = tmp.CountExchanging,
 			CountExchanged = tmp.CountExchanged,
 			RecStatus = ISNULL(tmp.RecStatus, 'A'),
-			UpdDT = tmp.UpdDT
+			UpdDT = tmp.UpdDT,
+            UsedTime = tmp.UsedTime
 		FROM SUNERP_Warehouse.dbo.AgentBenefits ab
 		INNER JOIN @vDataSet_SetAgentBenefits tmp
 			ON ab.ImportRid = tmp.ImportRid

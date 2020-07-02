@@ -1,0 +1,5 @@
+﻿SUNERP_Warehouse.dbo.AgentBenefits
+SUNERP.[spq].[GetAgentBenefits]
+SUNERP.[apiGet].[GetAgentBenefits]
+SUNERP.[apiSet].[SetAgentBenefits]
+SUNERP.[apiSet].[SetAgentBenefitsAction]

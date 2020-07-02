@@ -271,12 +271,12 @@ namespace RollsMary.Data.Infos.Agent {
             return _rtnList;
         }
 
-        public List<GetCustWinLossTranListResult> GetCustWinLossTranList(string pAgentCodeIn, string pLineGrp, DateTime? pStartDate, DateTime? pEndDate, string pPlayType, string pChipType, string pSort, int pPageSize, int pPageNum, ref string pMsg) {
-            List<GetCustWinLossTranListResult> _rtnList = new List<GetCustWinLossTranListResult>();
+        public List<DataContext.SUNERP.AgentContext.GetCustWinLossTranListResult> GetCustWinLossTranList(string pAgentCodeIn, string pLineGrp, DateTime? pStartDate, DateTime? pEndDate, string pPlayType, string pChipType, string pSort, int pPageSize, int pPageNum, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetCustWinLossTranListResult> _rtnList = new List<DataContext.SUNERP.AgentContext.GetCustWinLossTranListResult>();
 
             try {
 
-                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPconnectionString)) {
                     _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, pSort, pPageSize, pPageNum, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
@@ -5266,12 +5266,28 @@ namespace RollsMary.Data.Infos.Agent {
         }
 
         //2020-04-24 OP#35169,新增黑名單匯入功能
-        public List<DataContext.SUNERP.AgentContext.GetBlackListImportResult> GetBlackListImport(GetBlackListImportRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.AgentContext.GetBlackListImportResult> _rtnList = null;
+        public List<DataContext.SUNERP.AgentContext.GetBlackListImportDtlResult> GetBlackListImportDtl(GetBlackListImportDtlRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetBlackListImportDtlResult> _rtnList = null;
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetBlackListImport(pRt.pBatchNo, pRt.pBlackListName, pRt.pIDNo, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetBlackListImportDtl(pRt.pBatchNo, pRt.pBlackListName, pRt.pIDNo, pRt.bPageNum, pRt.bPageSize).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<DataContext.SUNERP.AgentContext.GetBlackListImportListResult> GetBlackListImportLst(GetBlackListImportLstRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetBlackListImportListResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetBlackListImportList(pRt.pBatchNo, pRt.bPageNum, pRt.bPageSize).ToList();
 
                     pMsg = "OK";
                     return _rtnList;
@@ -5283,26 +5299,25 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
-        public long SetBlackListImport(SetBlackListImportRt pRt, ref int? pErrCode, ref string pMsg) {
-            long? _rtnRowId = -1;
+        public List<DataContext.SUNERP.AgentContext.SetProcessBlackListImportResult> SetBlackListImport(SetBlackListImportRt pRt, ref int? pErrCode, ref string pMsg) {
             string _pBaseJson = string.Empty;
             string _pJson = string.Empty;
+            List<DataContext.SUNERP.AgentContext.SetProcessBlackListImportResult> _rtnList = null;
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     BaseJsonModel _baseJsonModel = new BaseJsonModel() {
-                        TestMode = "",
-                        NonceToken = ""
+                        TestMode = pRt.pIsPreview ? "1" : "0",
+                        UpdBy = pRt.pUpdBy
                     };
                     _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                     _pJson = JsonConvert.SerializeObject(pRt.pBlackListImportData);
-                    _rtnRowId = _dc.SetProcessBlackListImport(_pBaseJson, _pJson, pRt.bMainCompNo, 'Y', ref pErrCode, ref pMsg).FirstOrDefault().RowID;
+                    _rtnList = _dc.SetProcessBlackListImport(_pBaseJson, _pJson, pRt.bMainCompNo, ref pErrCode, ref pMsg).ToList();
                 }
-                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
                 }
-                return _rtnRowId ?? -1;
+                return _rtnList;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);

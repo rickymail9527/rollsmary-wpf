@@ -431,6 +431,12 @@ BEGIN
 			RAISERROR(@pErrMsg, 11, 1);
 		END;
 
+		IF (SELECT COUNT(1) FROM #sPitRequestList WHERE SourceType = 'QRCODE' AND RecStatus = 'I' AND ISNULL(UpdBy,0) = 0) > 0
+		BEGIN
+			SET @pErrCode = 3;
+			SET @pErrMsg = N' 經手人不正確 請重新輸入 ';
+			RAISERROR(@pErrMsg, 11, 1);
+		END
 
         IF @sBeginTranCount = 0 BEGIN
 	        BEGIN TRAN

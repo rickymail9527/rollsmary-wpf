@@ -1568,6 +1568,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRp GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRt pRt) {
+            GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRp _rp = new GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRp();
+            string _msg = string.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+
 
         public GetAgentSummaryCredit_Dtl_V2Rp GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt) {
             GetAgentSummaryCredit_Dtl_V2Rp _rp = new GetAgentSummaryCredit_Dtl_V2Rp();
@@ -2330,8 +2348,8 @@ namespace RollsMary.Wcf.Services {
                             count_total = (item.count_total == -1) ? Share.Resources.Lang.txtUnlimited : item.count_total.ToString(),
                             count_unused = (item.count_unused == -1) ? Share.Resources.Lang.txtUnlimited : item.count_unused.ToString(),
                             count_exchanging = item.count_exchanging,
-                            count_exchanged = item.count_exchanged
-
+                            count_exchanged = item.count_exchanged,
+                            last_used_at = item.last_used_at
                         });
                     }
                 }
@@ -3272,6 +3290,23 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+        public GetBPlayTranDtl_BaseRp GetBPlayTranDtl_Base(GetBPlayTranDtl_BaseRt pRt) {
+            GetBPlayTranDtl_BaseRp _rp = new GetBPlayTranDtl_BaseRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetBPlayTranDtl_Base(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
 
         #region "SUNERP"
         public GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt) {
@@ -3391,6 +3426,23 @@ namespace RollsMary.Wcf.Services {
                 _rp.wResult = null;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
             }
+            return _rp;
+        }
+
+        public GetAgentBenefitsLstRp GetAgentBenefitsLst(GetAgentBenefitsLstRt pRt) {
+            GetAgentBenefitsLstRp _rp = new GetAgentBenefitsLstRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentBenefitsLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
             return _rp;
         }
         #endregion  "SUNERP"

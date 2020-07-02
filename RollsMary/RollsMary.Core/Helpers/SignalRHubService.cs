@@ -156,8 +156,14 @@ namespace RollsMary.Core {
                 __proxy.On<string, string>("pushUpdateStringKey", OnPushUpdateStringKey);
                 __proxy.On<int>("updateUsersOnlineCount", OnSubcribeChannel);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateCashTransferRefundCount", OnUpdateCashTransferRefundCount);
-                __proxy.On<string, int, DateTime, char?, string>("pushUpdateCreditApplicationCount", OnUpdateCreditApplicationCount);
-
+                if (LoginInfo.wDept.Equals(Department.DeptCode.CAGE.ToString()) && LoginInfo.wCompNo == AgentApplication.CAGE_COMP_NO)
+                    __proxy.On<string, int, DateTime, char?, string>("pushUpdateCageAgentApplicationCount", OnUpdateAgentApplicationCount);
+                else if (LoginInfo.wDept.Equals(Department.DeptCode.MEMBER.ToString()))
+                    __proxy.On<string, int, DateTime, char?, string>("pushUpdateMemberAgentApplicationCount", OnUpdateAgentApplicationCount);
+                else if (LoginInfo.wDept.Equals(Department.DeptCode.CENTRALCREDIT.ToString()))
+                    __proxy.On<string, int, DateTime, char?, string>("pushUpdateCentralCreditAgentApplicationCount", OnUpdateAgentApplicationCount);
+                else if (LoginInfo.wDept.Equals(Department.DeptCode.ACCOUNT.ToString()))
+                    __proxy.On<string, int, DateTime, char?, string>("pushUpdateAccountAgentApplicationCount", OnUpdateAgentApplicationCount);
                 _crmHubProxy = __connection.CreateHubProxy("CRMHub");
                 _crmHubProxy.On<string, string>("PushCRMDataChanged", OnCRMDataChanged);
 
@@ -388,13 +394,13 @@ namespace RollsMary.Core {
             });
         }
 
-        private static void OnUpdateCreditApplicationCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
-            Messenger.Default.Send(new UpdateCreditApplicationCountMessage {
+        private static void OnUpdateAgentApplicationCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdateAgentApplicationCountMessage {
                 Type = pType,
                 Count = pCount
             });
 
-            OnPushMessage(new UpdateCreditApplicationCountMessage {
+            OnPushMessage(new UpdateAgentApplicationCountMessage {
                 Type = pType,
                 Count = pCount,
                 UpdByName = pUpdByName

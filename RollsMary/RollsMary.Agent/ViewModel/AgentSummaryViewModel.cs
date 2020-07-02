@@ -258,6 +258,8 @@ namespace RollsMary.Agent.ViewModel {
             ShowAdvButtonCommand = new RelayCommand(() => ShowAgentSummaryAuthButton_ADV = !ShowAgentSummaryAuthButton_ADV);
             ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
             PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
+            PopPage_BPlayCommand = new RelayCommand<object>((param) => Pop_Page_BPlay(param));
+            PopPage_APlayCommand = new RelayCommand<object>((param) => Pop_Page_APlay(param));
             AuthCommand = new RelayCommand(OnAuthCommand);
             ShowIVRStatusCommand = new RelayCommand(OnShowIVRStatusCommand);
             AddNewAgentRemarkHisCommand = new RelayCommand(OnAddNewAgentRemarkHisCommand);
@@ -315,6 +317,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowAdvButtonCommand { get; private set; }
         public RelayCommand<object> ShowDtl_Command { get; private set; }
         public RelayCommand<object> PopPageCommand { get; private set; }
+        public RelayCommand<object> PopPage_BPlayCommand { get; private set; }
+        public RelayCommand<object> PopPage_APlayCommand { get; private set; }
         public RelayCommand AuthCommand { get; private set; }
         public RelayCommand AddNewAgentRemarkHisCommand { get; private set; }
         public RelayCommand EditAgentCommand { get; private set; }
@@ -5751,6 +5755,9 @@ namespace RollsMary.Agent.ViewModel {
 
             GridViewColumn _Col_txtwRemainPenalty = new GridViewColumn { Header = Lang.wRemainPenalty, DisplayMemberBinding = new Binding("wOutstandAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_txtwRemainPenalty_RatedTo = new GridViewColumn { Header = Lang.txtShowRemainPenalty_RatedTo, DisplayMemberBinding = new Binding("wOutstandAmt_RatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            //OP#38950 個人借貸Popup
+            GridViewColumn _Col_wIOUPenalty_CH_ExpiryDate = new GridViewColumn { Header = Lang.wIOUPenalty_CH_ExpiryDate, DisplayMemberBinding = new Binding("wIOUPenalty_CH_ExpiryDate") { StringFormat = ConstantString.STR_DATE } };
+            GridViewColumn _Col_wBorrowerDate_CH = new GridViewColumn { Header = Lang.txtBorrowerDate_CH, DisplayMemberBinding = new Binding("wBorrowerDate") { StringFormat = ConstantString.STR_DATE } };
 
             //PopupAgentExpCredit
             GridViewColumn _Col_wExpAgentCode = new GridViewColumn { Header = Lang.mAgentCode, CellTemplate = Application.Current.FindResource("Template_AgentCode_wAgentCode") as DataTemplate };
@@ -6330,6 +6337,27 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wIOUPenalty_RatedTo);
 
                     _GridView.Columns.Add(_Col_wRemark);
+                    _GridView.Columns.Add(_Col_wUpdCName);
+                    break;
+                case "Dev_PopCS_CI_wTTLIOUPenalty_CH"://OP#38950 個人借貸Popup
+                case "Dev_PopCS_CI_wIOUPenalty_CH":
+                    _GridView.Columns.Add(_Col_wCompCName);
+                    _GridView.Columns.Add(_Col_wAgentCode);
+                    _GridView.Columns.Add(_Col_wAgentCName);
+                    _GridView.Columns.Add(_Col_wRefNo);
+                    _GridView.Columns.Add(_Col_wBorrowerDate_CH);
+                    _GridView.Columns.Add(_Col_wPenaltyStartDate);
+                    _GridView.Columns.Add(_Col_wCurrCode);
+                    _GridView.Columns.Add(_Col_wToCurrCode);
+                    _GridView.Columns.Add(_Col_wBFRemain);
+                    _GridView.Columns.Add(_Col_wBFRemain_RatedTo);
+                    _GridView.Columns.Add(_Col_wPenaltyRate);
+                    //UI上有重複個人借貸到期日
+                    _GridView.Columns.Add(_Col_wPenaltyDays);
+                    _GridView.Columns.Add(_Col_wInAmt);
+                    _GridView.Columns.Add(_Col_wInAmt_RatedTo);
+                    _GridView.Columns.Add(_Col_txtwRemainPenalty);
+                    _GridView.Columns.Add(_Col_wIOUPenalty_CH_ExpiryDate);
                     _GridView.Columns.Add(_Col_wUpdCName);
                     break;
                 case "PopWinLossEditLog":
@@ -8408,7 +8436,21 @@ namespace RollsMary.Agent.ViewModel {
                     });
 
                     break;
+                case "Dev_PopCS_CI_wTTLIOUPenalty_CH"://OP#38950 個人借貸Popup要特別處理
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_IOUPenalty_V2(_pValue, 'Y', "CH", SelectedCurrency).wLst),
+                        pTitle = Lang.txtDetailInfo
+                    });
+                    break;
 
+                case "Dev_PopCS_CI_wIOUPenalty_CH"://OP#38950 個人借貸Popup要特別處理
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_IOUPenalty_V2(_pValue, 'N', "CH", SelectedCurrency).wLst),
+                        pTitle = Lang.txtDetailInfo
+                    });
+                    break;
                 case "Dev_PopCS_CI_wIOUPenalty_F":
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
@@ -9638,22 +9680,66 @@ namespace RollsMary.Agent.ViewModel {
             #endregion Dev Call Popup
         }
 
+        private async void Pop_Page_BPlay(object pRecord) {
+            try {
+                IsBusy = true;
+                GetCustWinLossTranListResult rst = (GetCustWinLossTranListResult)pRecord;
+
+                if (!string.IsNullOrEmpty(rst.wRefNoBPlay)) {
+                    Base.BaseService.GetBPlayTranDtl_BaseRp _u = await GetBPlayTranDtl_Base(rst.wRefNoBPlay);
+
+                    if (_u.wRecordCount > 0) {
+                        Base.BaseService.GetBPlayTranDtl_BaseResult _bRst = new Base.BaseService.GetBPlayTranDtl_BaseResult();
+                        _bRst = _u.wLst.FirstOrDefault();
+                        CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL,
+                            new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = _bRst.wRefNo, pCapitalType = _bRst.wCapitalType, pCapLimit = _bRst.wCapLimit ?? 'N', pBPlayRollSource = _bRst.wRollSource, bActionType = ActionType.EDIT, pRateType = _bRst.wRateType },
+                            new BPlayModel() { bRowID = _bRst.RowID, bRefNo = _bRst.wRefNo, pBPlayTranRID = _bRst.wBPlayTranRID }, ActionType.EDIT);
+                    }
+
+
+                }
+            } catch (Exception) {
+
+            } finally {
+
+                IsBusy = false;
+            }
+
+        }
+
+        private async void Pop_Page_APlay(object pRecord) {
+            try {
+                IsBusy = true;
+                GetCustWinLossTranListResult rst = (GetCustWinLossTranListResult)pRecord;
+                CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView"
+                    , ViewModelCode.ROLLCENTERDTL
+                    , new ModelBase() { bActionType = ActionType.EDIT, bAgentCodeIn = rst.wAgentCodeIn, bGuid = rst.wBatchGuid, bRefNo = rst.wRefNoATA }, ActionType.EDIT);
+            } catch (Exception) {
+
+            } finally {
+
+                IsBusy = false;
+            }
+
+        }
+
+
         /// <summary>
         /// 2019-05-29 OP#28413,獲取月結按XXX，label
         /// </summary>
         /// <param name="pValues"></param>
         private async void OnSearchLabelCommand(string[] pValues) {
-            var _rp = await __repository.GetAgentAccountTypeLabel(new GetAgentAccountTypeLabelRt() { pAgentCodeIn = pValues[0], pYearMth = pValues[1] });
-            if (_rp.msg == "OK") {
-                IsShowAccLabelN = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE1");
-                IsShowAccLabelG = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE2");
-                IsShowAccLabelA = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE3");
-                IsShowAccLabelS = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE4");
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-            }
-
+        var _rp = await __repository.GetAgentAccountTypeLabel(new GetAgentAccountTypeLabelRt() { pAgentCodeIn = pValues[0], pYearMth = pValues[1] });
+        if (_rp.msg == "OK") {
+            IsShowAccLabelN = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE1");
+            IsShowAccLabelG = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE2");
+            IsShowAccLabelA = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE3");
+            IsShowAccLabelS = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE4");
+        } else {
+            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
         }
+
+    }
 
         private Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rp Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(string pAgentCodeIn, char pIsUpAgent, string pType, string pMode) {
             return GetAgentSummaryCredit_UpLvl_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {

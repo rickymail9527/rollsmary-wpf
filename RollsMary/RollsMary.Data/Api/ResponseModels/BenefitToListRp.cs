@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Share.Helper;
+using System;
 using System.Collections.Generic;
 namespace RollsMary.Data.Api.ResponseModels {
     public class BenefitToListRp : CallApiRpMsg {
@@ -26,5 +27,7 @@ namespace RollsMary.Data.Api.ResponseModels {
         public int count_exchanging { get; set; }
         [JsonProperty(PropertyName = "count_exchanged")]
         public int count_exchanged { get; set; }
+        [JsonProperty(PropertyName = "last_used_at")]
+        public DateTime? last_used_at { get; set; }
     }
 }

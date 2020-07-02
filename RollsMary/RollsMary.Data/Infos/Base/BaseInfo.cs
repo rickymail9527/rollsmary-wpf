@@ -1741,6 +1741,21 @@ namespace RollsMary.Data.Infos.Base {
             return _rtnList;
         }
 
+        public List<GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult> GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRt pRt, ref string pMsg) {
+            List<GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult> _rtnList = new List<GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult>();
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
+                    _rtnList = _dc.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pType, pRt.pMode, pRt.pCurrCode).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
 
         public List<GetAgentSummaryCredit_Dtl_V2Result> GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_Dtl_V2Result> _rtnList = new List<GetAgentSummaryCredit_Dtl_V2Result>();
@@ -3668,6 +3683,39 @@ namespace RollsMary.Data.Infos.Base {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetCapitalTran_FreezeSource", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.BaseContext.GetAgentBenefitsLstResult> GetAgentBenefitsLst(GetAgentBenefitsLstRt pRt, ref string pMsg) {
+
+            List<DataContext.SUNERP.BaseContext.GetAgentBenefitsLstResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _rtnList = _dc.GetAgentBenefitsLst(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentBenefitsLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetBPlayTranDtl_BaseResult> GetBPlayTranDtl_Base(GetBPlayTranDtl_BaseRt pRt, ref string pMsg) {
+            List<GetBPlayTranDtl_BaseResult> _rtn = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetBPlayTranDtl_Base(pRt.pBPlayTranRefNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBPlayTranDtl_Base", _ex);
                 throw new Exception(_ex.Message);
             }
         }

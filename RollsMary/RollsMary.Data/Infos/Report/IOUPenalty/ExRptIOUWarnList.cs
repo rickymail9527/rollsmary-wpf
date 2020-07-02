@@ -59,7 +59,7 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets[0];
                 //"IOU 提示報表 "
                 _ws.Cells["A1"].Value = __compGroupName;
-                _ws.Cells["A1"].Value += Lang.txtRptIOUWarningList + "(" + (pType == "IOU" ? Lang.global_txtSpecialIOULoan : (pType == "Y" ? Lang.txtOperating : Lang.global_txtForeign)) + ")";
+                _ws.Cells["A1"].Value += Lang.txtRptIOUWarningList + "(" + (pType == "IOU" ? Lang.global_txtSpecialIOULoan : (pType == "CH" ? Lang.txtCashLoan : (pType == "Y" ? Lang.txtOperating : Lang.global_txtForeign))) + ")";
                 //_ws.Cells["C2"].Value = (pAgentCode != "") ? (pAgentName + "(" + pAgentCode + ")") : Lang.global_txtAll;
                 _ws.Cells["H2"].Value = pCutOffDate.Value.ToString(ConstantString.STR_DATE);
                 _ws.Cells["V2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);

@@ -11,6 +11,11 @@
             get { return __wTelSMS_Account; }
             set { __wTelSMS_Account = value; }
         }
+        private string __wTelSMS_AGENTUPD = "";
+        public string wTelSMS_AGENTUPD {
+            get { return __wTelSMS_AGENTUPD; }
+            set { __wTelSMS_AGENTUPD = value; }
+        }
         private string __wTelSMS_IOU = "";
         public string wTelSMS_IOU {
             get { return __wTelSMS_IOU; }

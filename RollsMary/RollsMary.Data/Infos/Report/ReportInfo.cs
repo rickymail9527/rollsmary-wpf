@@ -1,17 +1,17 @@
-﻿using AcsFabric.Data.Helper;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Data.Helpers;
-using RollsMary.Data.RequestModels.Report;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Data;
 using System.Linq;
 using System.Xml.Linq;
+using AcsFabric.Data.Helper;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Data.Helpers;
+using RollsMary.Data.RequestModels.Report;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 
 namespace RollsMary.Data.Infos {
 
@@ -2725,6 +2725,18 @@ namespace RollsMary.Data.Infos {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptMDV4AgentProgramRecord", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDAgentLossRecoverResult> GetRptMDAgentLossRecover(string pStatus, string pAccountType, DateTime? pStartDate, DateTime? pEndDate) {
+            List<GetRptMDAgentLossRecoverResult> _rtnList = null;
+            try {
+                using (var _dc = new ReportDataContext(connectionString)) {
+                    _rtnList = _dc.GetRptMDAgentLossRecover(pStatus, pAccountType, pStartDate, pEndDate).ToList();
+                }
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
             return _rtnList;

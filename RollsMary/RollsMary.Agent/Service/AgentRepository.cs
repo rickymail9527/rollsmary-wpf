@@ -3260,12 +3260,12 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public async Task<GetBlackListImportRp> GetBlackListImport(GetBlackListImportRt pRt) {
-            GetBlackListImportRp _rtn = new GetBlackListImportRp();
+        public async Task<GetBlackListImportDtlRp> GetBlackListImportDtl(GetBlackListImportDtlRt pRt) {
+            GetBlackListImportDtlRp _rtn = new GetBlackListImportDtlRp();
             using (var _client = CreateClient()) {
                 try {
                     //pRt.bMainCompNo = LoginInfo.wCompMainNo;
-                    _rtn = await _client.GetBlackListImportAsync(pRt);
+                    _rtn = await _client.GetBlackListImportDtlAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -3274,11 +3274,25 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public async Task<SetBaseRp> SetBlackListImport(List<BlackListImportDataModel> pBlackListImportData) {
-            SetBaseRp _rtn = new SetBaseRp();
+        public async Task<GetBlackListImportLstRp> GetBlackListImportLst(GetBlackListImportLstRt pRt) {
+            GetBlackListImportLstRp _rtn = new GetBlackListImportLstRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.SetBlackListImportAsync(new SetBlackListImportRt() { pBlackListImportData = pBlackListImportData.ToArray(), bMainCompNo = LoginInfo.wCompMainNo });
+                    //pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetBlackListImportLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetBlackListImportRp> SetBlackListImport(SetBlackListImportRt pRt) {
+            SetBlackListImportRp _rtn = new SetBlackListImportRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetBlackListImportAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
