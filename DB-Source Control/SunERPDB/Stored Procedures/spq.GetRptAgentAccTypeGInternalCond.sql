@@ -11,7 +11,7 @@ CREATE PROCEDURE [spq].[GetRptAgentAccTypeGInternalCond](
 	  2020-03-24,OP#36389 添加F數當月下水 (萬)
 	  2020-04-27,OP#36389 修改A數和B數計算, 判斷“當月下水達標”條件
 	  2020-05-08_15:43:04 改爲從dbo.PitTranRoll取上下數， 因爲PitTranCapital是記錄入場離場的本金， 這個月有入場， 未離場， 不應該只拿本月的本金，就說是他這個月的上下數。
-
+	  2020-07-01_18:51:52 上下數有重複Data Group by  wCompNo, 只取Top 1 wCageCodeIn
 	  EXEC spq.GetRptAgentAccTypeGInternalCond '','','2016','04'
 	*/
 	@pAgentCodeIn VARCHAR(14) ,
@@ -118,10 +118,11 @@ BEGIN
 	WHERE ebpta.wRatio = 0
 
 	INSERT INTO #sBPlayCompList(wCompNo, wCageCodeIn)
-		SELECT mc.wCompNo,mc.wCageCodeIn		
+		SELECT mc.wCompNo,MIN(mc.wCageCodeIn) -- 2020-07-01_18:51:52 上下數有重複Data Group by  wCompNo, 只取Top 1 wCageCodeIn		
 			FROM RollsMary.dbo.mCage AS mc INNER JOIN		
 			RollsMary.dbo.mCompany AS c ON c.wCompNo = mc.wCompNo
-			WHERE (c.wLocationGrp = 'philip02' OR c.wCompNo = 54) AND c.wStatus = 'A' AND c.wNotForRolling = 0 AND mc.wStatus = 'A';
+			WHERE (c.wLocationGrp = 'philip02' OR c.wCompNo = 54) AND c.wStatus = 'A' AND c.wNotForRolling = 0 AND mc.wStatus = 'A'
+			GROUP BY mc.wCompNo;
 
 	EXEC RollsMary.spq.GetUseArch @pTable = 'eRollTran',   -- varchar(50)
 		                    @pDateTime = @sNow,	 -- varchar(20)
@@ -331,4 +332,3 @@ BEGIN
 		DROP TABLE #sAgentList;
 
 END
-GO
