@@ -14,6 +14,7 @@ CREATE PROCEDURE [spq].[GetRptChipTranDtl]
 	--2020-05-12 14:42 OP#38394,HIDE前外團櫃數報表記錄
 	--2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
 	--2020-05-20 17:03 OP#38288 Fix 搜尋類型選擇凍結存款單（@pIBType='H'）時增加篩選選項，類型類型也過濾問題
+	--2020-06-01_15:35:23  OP#38394, OP#38832 原本INNER JOIN mSettlePeriod改爲LEFT JOIN因爲有一些Period不齊全,會拿不出來.
 	@pCompNo		AS INT,
 	@pAgentCodeIn 	AS VARCHAR(14),
 	@pFDate			AS DATETIME,
@@ -198,7 +199,7 @@ BEGIN
 						AND ct.wCompNo = mclg.wCompNo
 						AND ct.wCageCodeIn = mclg.wCageCodeIn
 						AND mclg.wLineGrp != ''
-						INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+						LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 						OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE a.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
@@ -241,7 +242,7 @@ BEGIN
 				FROM cteAllCustomerChipTran ct 
 						inner join mAgent a on ct.wAgentCodeIn = a.wAgentCodeIn
 						LEFT JOIN mCustomer mc on ct.wCustomerRid=mc.RowID
-						INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+						LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 						OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE a.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
@@ -284,7 +285,7 @@ BEGIN
 				FROM cteAllCapitalTran ct 
 						INNER JOIN mAgent a ON ct.wAgentCodeIn = a.wAgentCodeIn
 						LEFT JOIN mCustomer mc ON ct.wCustomerRid=mc.RowID
-						INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
+						LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = ct.wPeriodCodeIn
 						OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE a.wLineGrp = mclg.wLineGrp
 								AND ct.wCompNo = mclg.wCompNo 
@@ -408,10 +409,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sCompanyLineGrp') IS NOT NULL
 	    DROP TABLE #sCompanyLineGrp;
 END
-
-
-
-
 
 
 

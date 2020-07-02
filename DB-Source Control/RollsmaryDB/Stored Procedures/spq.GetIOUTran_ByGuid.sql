@@ -8,40 +8,45 @@ CREATE PROCEDURE [spq].[GetIOUTran_ByGuid]
 	Date : 2016-07-15
 	Page : MarkerDtlV2
 	版面: 綜合借貸Popup, 貸款管理, B數管理, 海外貸款管理, 營運貸款管理 ,電投, 個人借貸管理, 查數易, 搜尋借貸
+	2020-06-23_15:10:56 OP#38950 新增現金M單利息到期日 [wTTLPenalty_CH_ExpiryDate](多張單取最小)
 
 	EXEC [spq].[GetIOUTran_ByGuid] '20160714181806397_2900_STC'
+	EXEC [spq].[GetIOUTran_ByGuid] '20200629112617100_1000_STC'
 */
 	@pGuid VARCHAR(30)
 AS
 BEGIN
 	--dbml
-	--DECLARE @GetIOUTran_ByGuid_Result TABLE (
-	--	[wAgentCodeIn] VARCHAR(14),
-	--	[wAgentCode_Display] NVARCHAR(30),
-	--	[RowID] BIGINT not null,
-	--	[wRefNo] VARCHAR(15),
-	--	[wDisplayAmount] NUMERIC(18, 4) NOT NULL,
-	--	[wAmount] NUMERIC(18, 4) NOT NULL,
-	--	[wPendingAmount] NUMERIC(18, 4) NOT NULL,		
-	--	[wMaxIOUHoldAmt] NUMERIC(18,4) NOT NULL,   
-	--	[wPenaltyRtnAmount] NUMERIC(18, 4) NOT NULL,
-	--	[wPenaltyAmount] NUMERIC(18, 4) NOT NULL,		     
-	--	[wTranType] VARCHAR(5),
-	--	[wRollSource] VARCHAR(15),
-	--	[wContractNo] NVARCHAR(50),
-	--	[wTTLPendingAmount] NUMERIC(18, 4) NOT NULL,
-	--	[wTTLMaxIOUHoldAmt] NUMERIC(18,4) NOT NULL,
-	--	[wTTLPenalty] NUMERIC(18, 4) NOT NULL,
-	--	[wCreditDay] INT NOT NULL,
-	--	[wPenaltyRate] NUMERIC(18, 4),
-	--	[wBadDebt] VARCHAR(1),
-	--	[wConditionType] VARCHAR(10)         
-	--	)
+	/*
+	DECLARE @GetIOUTran_ByGuid_Result TABLE (
+		[wAgentCodeIn] VARCHAR(14),
+		[wAgentCode_Display] NVARCHAR(30),
+		[RowID] BIGINT not null,
+		[wRefNo] VARCHAR(15),
+		[wDisplayAmount] NUMERIC(18, 4) NOT NULL,
+		[wAmount] NUMERIC(18, 4) NOT NULL,
+		[wPendingAmount] NUMERIC(18, 4) NOT NULL,		
+		[wMaxIOUHoldAmt] NUMERIC(18,4) NOT NULL,   
+		[wPenaltyRtnAmount] NUMERIC(18, 4) NOT NULL,
+		[wPenaltyAmount] NUMERIC(18, 4) NOT NULL,		     
+		[wTranType] VARCHAR(5),
+		[wRollSource] VARCHAR(15),
+		[wContractNo] NVARCHAR(50),
+		[wTTLPendingAmount] NUMERIC(18, 4) NOT NULL,
+		[wTTLMaxIOUHoldAmt] NUMERIC(18,4) NOT NULL,
+		[wTTLPenalty] NUMERIC(18, 4) NOT NULL,
+		[wTTLPenalty_CH_ExpiryDate] DATE, --OP#38950 個人借貸利息到期日
+		[wCreditDay] INT NOT NULL,
+		[wPenaltyRate] NUMERIC(18, 4),
+		[wBadDebt] VARCHAR(1),
+		[wConditionType] VARCHAR(10)
+		)
 
-	--SELECT *
-	--FROM @GetIOUTran_ByGuid_Result
+	SELECT *
+	FROM @GetIOUTran_ByGuid_Result
 
-	--RETURN
+	RETURN
+	--*/
 
 	CREATE TABLE #GetIOUTran_ByGuid_Result (
 		[wAgentCodeIn] VARCHAR(14),
@@ -60,6 +65,7 @@ BEGIN
 		[wTTLPendingAmount] NUMERIC(18, 4),
 		[wTTLMaxIOUHoldAmt] NUMERIC(18,4) NOT NULL,
 		[wTTLPenalty] NUMERIC(18, 4),
+		[wTTLPenalty_CH_ExpiryDate] DATE, --個人借貸利息到期日-->多張單取最小
 		[wCreditDay] INT NOT NULL,
 		[wPenaltyRate] NUMERIC(18, 4),
 		[wBadDebt] VARCHAR(1),
@@ -70,7 +76,8 @@ BEGIN
 			@pGuid_O VARCHAR(30),
 			@pTTLPendingAmount NUMERIC(18, 4) = 0,
 			@pTTLMaxIOUHoldAmt NUMERIC(18, 4) = 0,
-			@pTTLPenalty NUMERIC(18, 4) = 0
+			@pTTLPenalty NUMERIC(18, 4) = 0,
+			@pTTLPenalty_CH_ExpiryDate DATE; --OP#38950 新增現金M單利息到期日 [wTTLPenalty_CH_ExpiryDate](多張單取最小)
 
 	;WITH cteAllSpecialIOUTran AS (
 		SELECT RowID, wGuid FROM dbo.eSpecialIOUTran AS esit
@@ -220,6 +227,32 @@ BEGIN
 		AND ioup.wStatus = 'O'
 		AND (ioup.wInAmt - ioup.wTotSettleAmt) > 0
 
+		--OP#38950 個人借貸利息到期日
+		;WITH cteAllIOUPenalty AS 
+	    (
+			SELECT eip.wInAmt,eip.wTotSettleAmt,eip.wIOURid,eip.wRefNo,eip.wStatus, eip.wPeriodCodeIn FROM dbo.eIOUPenalty AS eip
+		-- UNION ALL
+		-- SELECT vip.wInAmt,vip.wTotSettleAmt,vip.wIOURid,vip.wRefNo,vip.wStatus FROM arch.vwIOUPenalty AS vip
+	    ),
+		cteAllIOUTran AS (
+		  SELECT eit.RowID,eit.wRefNo,eit.wGuid, eit.wIOUType, eit.wCreditDay, eit.wCheckOutDateTime, eit.wCurDateTime, eit.wPeriodCodeIn  FROM dbo.eIOUTran AS eit
+		  UNION ALL
+		  SELECT vit.RowID,vit.wRefNo,vit.wGuid, vit.wIOUType, vit.wCreditDay, vit.wCheckOutDateTime, vit.wCurDateTime, vit.wPeriodCodeIn  FROM arch.vwIOUTran AS vit
+		)
+		SELECT @pTTLPenalty_CH_ExpiryDate = --MIN(DATEADD(MONTH,1, DATEADD(DAY,iou.wCreditDay,ISNULL(iou.wCheckOutDateTime,iou.wCurDateTime)))) -- 多張單取最小
+			MIN(DATEADD(MONTH,1, DATEADD(DAY,iou.wCreditDay,
+									 DATEADD(MONTH,DATEDIFF(MONTH,CAST(SUBSTRING(iou.wPeriodCodeIn,4,6) +'01' AS DATE),CAST(SUBSTRING(ioup.wPeriodCodeIn,4,6) + '01' AS DATE)),ISNULL(iou.wCheckOutDateTime,iou.wCurDateTime)) --借款日期 + 罰息週期的月份差
+                           )))
+
+			FROM cteAllIOUTran iou
+			INNER JOIN cteAllIOUPenalty ioup
+				ON iou.RowID = ioup.wIOURid AND iou.wRefNo = ioup.wRefNo
+			WHERE iou.wGuid = @pGuid_O
+			AND ioup.wStatus = 'O'
+			AND (ioup.wInAmt - ioup.wTotSettleAmt) > 0
+			AND iou.wIOUType = 'CH';
+
+
 
 		;WITH cteAllIOUPenalty AS 
 	     (
@@ -245,7 +278,7 @@ BEGIN
 			GROUP BY iou.wRefNo
 		)
 
-		INSERT INTO #GetIOUTran_ByGuid_Result
+		INSERT INTO #GetIOUTran_ByGuid_Result(wAgentCodeIn, wAgentCode_Display, RowID, wRefNo, wDisplayAmount, wAmount, wPendingAmount, wMaxIOUHoldAmt, wPenaltyRtnAmount, wPenaltyAmount, wTranType, wRollSource, wContractNo, wTTLPendingAmount, wTTLMaxIOUHoldAmt, wTTLPenalty, wTTLPenalty_CH_ExpiryDate, wCreditDay, wPenaltyRate, wBadDebt, wConditionType)
 		SELECT iou.wCreditAgentCodeIn AS wAgentCodeIn,
 			ag.wAgentCode_Display,
 			iou.RowID,
@@ -261,7 +294,8 @@ BEGIN
 			ISNULL(CASE WHEN iou.wIOUType = 'CH' THEN iou.wCashIOUContractNo ELSE iou.wIOUContractNo END, '') AS wContractNo,
 			@pTTLPendingAmount AS wTTLPendingAmount,
 			@pTTLMaxIOUHoldAmt AS wTTLMaxIOUHoldAmt,
-			ISNULL(@pTTLPenalty,0) AS wTTLPenalty,			
+			ISNULL(@pTTLPenalty,0) AS wTTLPenalty,	
+			@pTTLPenalty_CH_ExpiryDate AS wTTLPenalty_CH_ExpiryDate,
 			iou.wCreditDay,
 			iou.wPenaltyRate,
 			iou.wBadDebt,
@@ -438,7 +472,8 @@ BEGIN
 			GROUP BY iou.wRefNo
 		)
 
-		INSERT INTO #GetIOUTran_ByGuid_Result
+		INSERT INTO #GetIOUTran_ByGuid_Result(wAgentCodeIn, wAgentCode_Display, RowID, wRefNo, wDisplayAmount, wAmount, wPendingAmount, wMaxIOUHoldAmt, wPenaltyRtnAmount, wPenaltyAmount, wTranType, 
+								wRollSource, wContractNo, wTTLPendingAmount, wTTLMaxIOUHoldAmt, wTTLPenalty, wTTLPenalty_CH_ExpiryDate, wCreditDay, wPenaltyRate, wBadDebt, wConditionType)
 		SELECT iou.wCreditAgentCodeIn AS wAgentCodeIn,
 			ag.wAgentCode_Display,
 			iou.RowID,
@@ -454,7 +489,8 @@ BEGIN
 			'' AS wContractNo,
 			@pTTLPendingAmount AS wTTLPendingAmount,
 			@pTTLMaxIOUHoldAmt AS wTTLMaxIOUHoldAmt,
-			ISNULL(@pTTLPenalty,0) AS wTTLPenalty,			
+			ISNULL(@pTTLPenalty,0) AS wTTLPenalty,	
+			NULL AS wTTLPenalty_CH_ExpiryDate,		
 			iou.wCreditDay,
 			iou.wPenaltyRate,
 			iou.wBadDebt,
@@ -484,6 +520,7 @@ BEGIN
 	IF object_id('tempdb..#tmpMaxIOUHold_SP') IS NOT NULL
 		DROP TABLE #tmpMaxIOUHold_SP
 END
+
 
 
 

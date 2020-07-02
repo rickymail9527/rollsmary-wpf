@@ -35,7 +35,8 @@ BEGIN
 		,DtlRemark			NVARCHAR(200)
 		,ToCageRemark		NVARCHAR(1000)	
 		,Store				varchar(14)		
-		,IsPriority			char(1)		
+		,IsPriority			char(1)
+		,IsCrossStoreCard	CHAR(1)		
 		,BatchUUID			varchar(30)	
 		,RefundBatchUUID	varchar(30)	
 		,RecStatus			int			
@@ -78,6 +79,7 @@ BEGIN
 			,ToCageRemark
 			,Store
 			,IsPriority
+			,IsCrossStoreCard
 			,BatchUUID
 			,RefundBatchUUID
 			,RecStatus
@@ -113,6 +115,7 @@ BEGIN
 			,ToCageRemark
 			,Store
 			,IsPriority
+			,IsCrossStoreCard
 			,BatchUUID
 			,RefundBatchUUID
 			,RecStatus
@@ -149,6 +152,7 @@ BEGIN
 			ToCageRemark		nvarchar(1000)		'$.ToCageRemark',
 			Store				varchar(14)			'$.Store',
 			IsPriority			char(1)				'$.IsPriority',
+			IsCrossStoreCard	CHAR(1)				'$.IsCrossStoreCard',
 			BatchUUID			varchar(30)			'$.BatchUUID',
 			RefundBatchUUID		VARCHAR(30)			'$.RefundBatchUUID',
 			RecStatus			INT					'$.RecStatus',
@@ -188,6 +192,7 @@ BEGIN
 			   rt.ToCageRemark,
 			   rt.Store,
 			   rt.IsPriority,
+			   rt.IsCrossStoreCard,
 			   rt.BatchUUID,
 			   rt.RefundBatchUUID,
 			   rt.RecStatus,
@@ -243,6 +248,7 @@ BEGIN
 		   rs.ToCageRemark,
            rs.Store,
            rs.IsPriority,
+		   rs.IsCrossStoreCard,
            rs.BatchUUID,
 		   rs.RefundBatchUUID,
            rs.RecStatus,

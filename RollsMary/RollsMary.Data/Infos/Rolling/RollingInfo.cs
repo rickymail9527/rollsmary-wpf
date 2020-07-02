@@ -2736,7 +2736,7 @@ namespace RollsMary.Data.Infos.Rolling {
             List<GetPitRequestListResult> _rtnList = null;
             try {
                 using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetPitRequestList(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo).ToList();
+                    _rtnList = _dc.GetPitRequestList(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo, pRt.pSourceType).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2762,6 +2762,21 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<GetPitRequestTransferAllTranResult> GetPitRequestTransferAllTran(GetPitRequestTransferAllTranRt pRt, ref string pMsg) {
+            List<GetPitRequestTransferAllTranResult> _rtnList = null;
+            try {
+                using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetPitRequestTransferAllTran(pRt.pPitTranRequestRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public string SetPitRequestCageAction(SetPitRequestCageActionRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
@@ -2773,7 +2788,7 @@ namespace RollsMary.Data.Infos.Rolling {
                         pFollowUpTogetherRID = XElement.Parse(_pXMLStr);
                     }
 
-                    _dc.SetPitRequestCageAction(pRt.pCompNo, pRt.pRequestRID, pFollowUpTogetherRID, pRt.pResponseRemark, pRt.pAction, pRt.pSettleUUID, pRt.pUpdBy, 0, ref pErrCode, ref pMsg);
+                    _dc.SetPitRequestCageAction(pRt.pCompNo, pRt.pRequestRID, pFollowUpTogetherRID, pRt.pResponseRemark, pRt.pAction, pRt.pSettleUUID, pRt.pUpdBy, pRt.IsRemark, 0, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

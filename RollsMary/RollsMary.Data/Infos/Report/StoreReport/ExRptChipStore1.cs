@@ -50,6 +50,8 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pCustomerRid"] is string) int.TryParse(__valCollect["pCustomerRid"].ToString(), out pCustomerRid);
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+			//OP#39170 存碼細數表顯示問題
+			if (__valCollect["pIsInternalRemark"] is string) pIsInternalRemark = __valCollect["pIsInternalRemark"].ToString();
             pIsSysTran = "Y";
             if (__valCollect["pShowPJHold"] is string) pShowPJHold = __valCollect["pShowPJHold"].ToString();
             if (__valCollect["pShowStoreHoldM"] is string) pShowStoreHoldM = __valCollect["pShowStoreHoldM"].ToString();

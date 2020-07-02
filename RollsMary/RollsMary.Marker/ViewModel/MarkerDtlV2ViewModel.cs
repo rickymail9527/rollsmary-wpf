@@ -144,6 +144,16 @@ namespace RollsMary.Marker.ViewModel {
         public ICommand AddIOUSplitCommand { get; set; }
         public ICommand DelIOUSplitCommand { get; set; }
 
+        private ICommand __OnPopupCapital_FreezeSourceCommand;
+        public ICommand OnPopupCapital_FreezeSourceCommand {
+            get {
+                if (__OnPopupCapital_FreezeSourceCommand == null) {
+                    __OnPopupCapital_FreezeSourceCommand = new RelayCommand(() => OnPopCapital_FreezeSource());
+                }
+                return __OnPopupCapital_FreezeSourceCommand;
+            }
+        }
+
         public RelayCommand EditCreditDayRateCommand { get; set; }
         public RelayCommand ReturnCommand { get; set; }
         public RelayCommand<AgentCreditModel> AgentCreditPopupCommand { get; set; }
@@ -252,7 +262,9 @@ namespace RollsMary.Marker.ViewModel {
 
                 RaisePropertyChanged("Vis_IOU");
                 RaisePropertyChanged("Vis_SPIOU");
-                RaisePropertyChanged("Vis_AgentRolling");
+                RaisePropertyChanged("Vis_AgentRolling");                
+                //OP#38950 綜合借貸 顯示個人借貸利息到期日
+                RaisePropertyChanged("Vis_PenaltyCHExpiryDate");
             }
         }
 
@@ -300,6 +312,7 @@ namespace RollsMary.Marker.ViewModel {
                 RaisePropertyChanged("Vis_HoldStoreAmt");
                 RaisePropertyChanged("Vis_MaxIOUHoldAmt");
                 RaisePropertyChanged("Vis_TTLMaxIOUHoldAmt");
+                RaisePropertyChanged("Vis_HoldYearMth");
 
             }
         }
@@ -1004,6 +1017,13 @@ namespace RollsMary.Marker.ViewModel {
         private decimal __wTtlAvaStoreChip = 0;
         public decimal wTtlAvaStoreChip { get { return __wTtlAvaStoreChip; } set { Set(() => wTtlAvaStoreChip, ref __wTtlAvaStoreChip, value); } }
 
+        private string __wHoldYearMth = "";
+        public string wHoldYearMth { get { return __wHoldYearMth; } set { Set(() => wHoldYearMth, ref __wHoldYearMth, value); } }
+
+        private List<Option> __wHoldYearMthopt;
+        public List<Option> wHoldYearMthopt { get { return __wHoldYearMthopt; } set { Set(() => wHoldYearMthopt, ref __wHoldYearMthopt, value); } }
+
+
         private ObservableCollection<TabItem> __MarkerCreditTabItem;
 
         public ObservableCollection<TabItem> MarkerCreditTabItem {
@@ -1176,6 +1196,17 @@ namespace RollsMary.Marker.ViewModel {
             set { }
         }
 
+        // //OP#38950 綜合借貸 顯示個人借貸利息到期日
+        private DateTime? __wTTLPenalty_CH_ExpiryDate;
+        public DateTime? wTTLPenalty_CH_ExpiryDate {
+            get {
+                return __wTTLPenalty_CH_ExpiryDate;
+            }
+            set {
+                Set(() => wTTLPenalty_CH_ExpiryDate, ref __wTTLPenalty_CH_ExpiryDate, value);
+            }
+        }
+
         private bool __IsReturnIOUNotify = false;
 
         public bool IsReturnIOUNotify {
@@ -1217,6 +1248,9 @@ namespace RollsMary.Marker.ViewModel {
         public bool Vis_ReturnRecord { get { return !IsPageActionNew; } }
 
         public bool IsVisIOUPenalty { get { return wMaxPenaltyAmount > 0; } }
+
+        //OP#38950 綜合借貸 顯示個人借貸利息到期日
+        public bool Vis_PenaltyCHExpiryDate { get { return PageMarkerType == MarkerType.CH; } }
 
         public bool Vis_Freeze {
             get {
@@ -1301,6 +1335,8 @@ namespace RollsMary.Marker.ViewModel {
                     return MarkerActionType == "POKERPROS";
             }
         }
+
+        public bool Vis_HoldYearMth { get { return MarkerActionType == "HOLD_COMM"; } }
         #endregion Visibility
 
         #region ReadOnly
@@ -1441,7 +1477,10 @@ namespace RollsMary.Marker.ViewModel {
                 this.TitleName = Lang.typeMarkerDtlV2_CH_Core;
             }
 
+
+
             InitYearMth();
+            InitHoldYearMth();
 
             LoadData();
 
@@ -1496,6 +1535,10 @@ namespace RollsMary.Marker.ViewModel {
             }
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+        }
+
+        public async void OnPopCapital_FreezeSource() {
+            CreatePopCapital_FreezeSource(IOUTranResult.RowID, IOUTranResult.wRefNo);
         }
 
         #endregion public functions
@@ -1833,6 +1876,8 @@ namespace RollsMary.Marker.ViewModel {
                         }
                         wRemainFreezeAmount = IOUTranResult.wRemainFreezeAmount ?? 0;
 
+                        wHoldYearMth = IOUTranResult.wHoldYearMth;
+
                         LoadIOUTran_ByGuid(IOUTranResult.wGuid);
                     } else {
                         //SPIOUTranResult
@@ -1990,6 +2035,7 @@ namespace RollsMary.Marker.ViewModel {
                         {Lang.global_msgInputAmountError,IOUSplitLst.Sum(s => s.wPendingAmount) != UcAmountVM.wAmount && IsEnabled },
                         {Lang.msgDuplicate_IOUSource,IOUSplitLst.GroupBy(g => new {g.wAgentCodeIn , g.wRollSource }).Count() != IOUSplitLst.Count() },
                         {Lang.msgMarkerMorethenAvaChip,MarkerActionType == "HOLD_STORE" && UcAmountVM_Hold.wAmountHKD > wTtlAvaStoreChip },
+                        {string.Format(Lang.global_msgInfoFieldInputMissing,Lang.wHoldYearMth), Vis_HoldYearMth && string.IsNullOrEmpty(wHoldYearMth) },
                     });
         }
 
@@ -2095,8 +2141,8 @@ namespace RollsMary.Marker.ViewModel {
                             wFxRateHKD = UcAmountVM.wFxRate,
                             wSourceCurrCode = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceCurrCode : UcAmountVM.wCurrCode,
                             wSourceFxRate = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate : 1,
-                            wIOUDialRID = LoginInfo.wIOUCallingList_RowID
-
+                            wIOUDialRID = LoginInfo.wIOUCallingList_RowID,
+                            wHoldYearMth = Vis_HoldYearMth ? wHoldYearMth : ""
                         },
 
                         IOUSourceDtl = _IOUSourceDtl
@@ -2470,6 +2516,9 @@ namespace RollsMary.Marker.ViewModel {
                         wTTLMaxIOUHoldAmt = item.wTTLMaxIOUHoldAmt;
 
                         wMaxPenaltyAmount = item.wTTLPenalty;
+
+                        //OP#38950 綜合借貸 顯示個人借貸利息到期日
+                        wTTLPenalty_CH_ExpiryDate = item.wTTLPenalty_CH_ExpiryDate;
                     }
 
                     foreach (var item in IOUSplitLst.ToList()) {
@@ -2742,6 +2791,23 @@ namespace RollsMary.Marker.ViewModel {
             __wYear = _array.Substring(0, 4);
             __wMonth = _array.Substring(4, 2);
         }
+        private void InitHoldYearMth() {
+
+            string _yearmth;
+            wHoldYearMthopt = new List<Option>() { };
+
+            if (new int[] { 1,2,3,4 }.Contains(((DateTime)LoginInfo.wInputDate).Day)) {
+
+                _yearmth = new DateTime(int.Parse(__wYear), int.Parse(__wMonth), 1).AddMonths(-1).ToString("yyyyMM");
+                wHoldYearMthopt.Add(new Option() { Key = _yearmth , Title = _yearmth});
+            }
+
+            _yearmth = __wYear + __wMonth;
+            wHoldYearMthopt.Add(new Option() { Key = _yearmth, Title = _yearmth });
+
+
+        }
+
 
         private async void LoadIOUReturnRecords() {
             if (PageMarkerType == MarkerType.CH || PageMarkerType == MarkerType.IOU) {

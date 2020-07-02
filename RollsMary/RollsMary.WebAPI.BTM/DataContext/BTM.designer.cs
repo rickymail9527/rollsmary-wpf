@@ -22,7 +22,7 @@ namespace RollsMary.WebAPI.BTM.DataContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="Rollsmary")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
 	public partial class BTMDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.BTM.DataContext
     #endregion
 		
 		public BTMDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsmaryConnectionString"].ConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -99,6 +99,13 @@ namespace RollsMary.WebAPI.BTM.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<BTM_GetAgentInfoByQRResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.BTM_GetAgentCardLimit")]
+		public ISingleResult<BTM_GetAgentCardLimitResult> BTM_GetAgentCardLimit([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<BTM_GetAgentCardLimitResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -651,6 +658,32 @@ namespace RollsMary.WebAPI.BTM.DataContext
 				if ((this._wIVRLocked != value))
 				{
 					this._wIVRLocked = value;
+				}
+			}
+		}
+	}
+	
+	public partial class BTM_GetAgentCardLimitResult
+	{
+		
+		private System.Nullable<decimal> _wAgentCardLimitAmt;
+		
+		public BTM_GetAgentCardLimitResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCardLimitAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentCardLimitAmt
+		{
+			get
+			{
+				return this._wAgentCardLimitAmt;
+			}
+			set
+			{
+				if ((this._wAgentCardLimitAmt != value))
+				{
+					this._wAgentCardLimitAmt = value;
 				}
 			}
 		}

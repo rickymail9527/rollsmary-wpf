@@ -252,6 +252,10 @@ BEGIN
 			,wTTLIOUPenalty NUMERIC(18,4)
 			,wTTLIOUPenalty_Y NUMERIC(18,4)
 			,wTTLIOUPenalty_F NUMERIC(18,4)
+
+	　　		,wIOUPenalty_CH NUMERIC(18,4)
+	　　		,wTTLIOUPenalty_CH NUMERIC(18,4)
+	　　		,wIOUPenalty_CH_ExpiryDate DATE
 			-------
 			,wDnAgentLevel NVARCHAR(50)
 		)

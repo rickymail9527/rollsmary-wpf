@@ -1,8 +1,9 @@
 ﻿using FluentValidation;
 using RollsMary.Share.Global.Constants;
 using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
+using System.Linq;
 
-namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
+namespace RollsMary.WebAPI.SUN.Validator.AgentMD {
     public class SetEAgentMDRtValidator : AbstractValidator<SetEAgentMDRt> {
         public SetEAgentMDRtValidator() {
             RuleFor(r => r).Must(CheckRowIDValidForUpdate).WithMessage("For recordStatus: UPDATE/DELETE, the row id must be inputted with a valid id.");
@@ -13,11 +14,11 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
             RuleFor(r => r.Recordstatus).Must(CheckRecordStatusKeyValid).WithMessage("The record status is not supported.");
         }
         private bool CheckRowIDValidForUpdate(SetEAgentMDRt r) {
-            return r.Recordstatus == Share.Global.Constants.RecordStatus.INSERT || (r.RowID > 0);
+            return r.Recordstatus == RecordStatus.INSERT || (r.RowID > 0);
         }
 
         private bool CheckRecordStatusKeyValid(RecordStatus pRecordStatus) {
-            return pRecordStatus != RecordStatus.UNKNOWN;
+            return Share.Global.Constants.General.VALID_RECORD_STATUS_LIST.Any(opt => opt == pRecordStatus);
         }
     }
 }

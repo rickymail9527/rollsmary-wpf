@@ -96,6 +96,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             GridViewColumn _Col_wCreditDay = new GridViewColumn { Header = Lang.txtNumOfDay, DisplayMemberBinding = new Binding("wCreditDay") };
             GridViewColumn _Col_wDaysPassed = new GridViewColumn { Header = Lang.wDaysPassed, DisplayMemberBinding = new Binding("wDaysPassed") };
             GridViewColumn _Col_wUpdBy = new GridViewColumn { Header = Lang.wUpdBy, DisplayMemberBinding = new Binding("wUpdBy") };
+            GridViewColumn _Col_wHoldYearMth = new GridViewColumn { Header = Lang.wHoldYearMth, DisplayMemberBinding = new Binding("wHoldYearMth") };
 
             //DateTime
             GridViewColumn _Col_wCheckOutDateTime = new GridViewColumn { Header = Lang.txtIOUTime, DisplayMemberBinding = new Binding("wCheckOutDateTime") { StringFormat = ConstantString.STR_DATETIME } };
@@ -113,6 +114,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     _GridView.Columns.Add(_Col_wAgentCode);
                     _GridView.Columns.Add(_Col_wAgentCName);
                     _GridView.Columns.Add(_Col_wCheckOutDateTime);
+                    _GridView.Columns.Add(_Col_wHoldYearMth);
                     _GridView.Columns.Add(_Col_wBorrower);
                     _GridView.Columns.Add(_Col_wRefNo);
                     _GridView.Columns.Add(_Col_wAmount);
@@ -127,7 +129,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             switch (_pPage) {
                 case "MARKERHOLDCOMM":
 
-                    ObservableCollection<GetAgentSummaryCredit_UpLvl_Dtl_V2Result> _u = new ObservableCollection<GetAgentSummaryCredit_UpLvl_Dtl_V2Result>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(wAgentCodeIn, 'N', "ALL", "H_M").wLst);
+                    ObservableCollection<GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult> _u = new ObservableCollection<GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult>(Call_GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(wAgentCodeIn, 'N', "ALL", "H_M", "HKD").wLst);
 
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
@@ -140,12 +142,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        private GetAgentSummaryCredit_UpLvl_Dtl_V2Rp Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(string pAgentCodeIn, char pIsUpAgent, string pType, string pMode) {
-            return GetAgentSummaryCredit_UpLvl_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
+        private GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRp Call_GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(string pAgentCodeIn, char pIsUpAgent, string pType, string pMode, string pCurrCode) {
+            return GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRt() {
                 pAgentCodeIn = pAgentCodeIn,
                 pIsUpAgent = pIsUpAgent,
                 pType = pType,
-                pMode = pMode
+                pMode = pMode,
+                pCurrCode = pCurrCode
+
             });
         }
 

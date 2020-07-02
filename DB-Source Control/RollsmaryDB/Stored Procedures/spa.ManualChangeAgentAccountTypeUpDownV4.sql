@@ -2,11 +2,11 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE  PROCEDURE [spa].[ManualChangeAgentAccountTypeUpDownV4]
+CREATE PROCEDURE [spa].[ManualChangeAgentAccountTypeUpDownV4]
 (
 /*
 	OP#32175, OP#34846 手動更改會籍 或 Fix Data
-	Update: 2020-01-08_11:48:24
+	Update: 2020-05-15_18:49:52 OP#38635  Fix @pIsFmManualRecal傳值
 */
 	@pBaseJson NVARCHAR(MAX),
 	@pJson NVARCHAR(max),
@@ -297,9 +297,9 @@ BEGIN
 				NULL, -- wRollingAmtHKD_Month_ExcludeUsed - numeric(18, 4)
 				@pIsManual, -- wIsManual - char(1)
 				@pIsFmManualChangeAcctType  , -- wIsFmManualChangeAcctType - char(1)
-				@pIsFmManualRecal , -- wIsFmChangeRuleGroup - char(1)
+				'' , -- wIsFmChangeRuleGroup - char(1)
 				''  , -- wIsFmFirstCal - char(1)
-				''  , -- wIsFmManualRecal - char(1)
+				@pIsFmManualRecal, -- wIsFmManualRecal - char(1)
 				''  , -- wIsFmExpired - char(1)
 				''  , -- wRsIsUp - char(1)
 				''  , -- wRsIsDown - char(1)

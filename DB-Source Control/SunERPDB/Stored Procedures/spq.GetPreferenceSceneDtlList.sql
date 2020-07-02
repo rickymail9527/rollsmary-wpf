@@ -51,22 +51,22 @@ BEGIN
 	;WITH cteCombineName AS (
 	   
     SELECT ps.RowID,ps.EName AS EName,ps.CName AS CName FROM dbo.PreferenceSetting ps
-	WHERE ps.PreferenceLevel = 1
+	WHERE ps.PreferenceLevel = 1 AND ps.RecStatus='A'
 	UNION ALL
 	SELECT ps.RowID,(ps2.EName+' > '+ps.EName) AS EName,(ps2.CName+' > '+ps.CName) AS CName FROM dbo.PreferenceSetting ps
-	INNER JOIN dbo.PreferenceSetting ps2 ON ps.ParentCd = ps2.PreferenceCd 
-	WHERE ps.PreferenceLevel = 2
+	INNER JOIN dbo.PreferenceSetting ps2 ON ps.ParentCd = ps2.PreferenceCd AND ps2.RecStatus='A'
+	WHERE ps.PreferenceLevel = 2 AND ps.RecStatus='A'
 	UNION ALL
     SELECT ps.RowID,(ps3.EName+' > '+ps2.EName+' > '+ps.EName) AS EName,(ps3.CName+' > '+ps2.CName+' > '+ps.CName) AS CName  FROM dbo.PreferenceSetting ps
-	INNER JOIN dbo.PreferenceSetting ps2 ON ps.ParentCd = ps2.PreferenceCd 
-	INNER JOIN dbo.PreferenceSetting ps3 ON ps2.ParentCd = ps3.PreferenceCd
-	WHERE ps.PreferenceLevel = 3
+	INNER JOIN dbo.PreferenceSetting ps2 ON ps.ParentCd = ps2.PreferenceCd AND ps2.RecStatus='A'
+	INNER JOIN dbo.PreferenceSetting ps3 ON ps2.ParentCd = ps3.PreferenceCd AND ps3.RecStatus='A'
+	WHERE ps.PreferenceLevel = 3 AND ps.RecStatus='A'
 	UNION ALL 
 	SELECT ps.RowID,(ps4.EName+' > '+ps3.EName+' > '+ps2.EName+' > '+ps.EName) AS EName,(ps4.CName+' > '+ps3.CName+' > '+ps2.CName+' > '+ps.CName) AS CName  FROM dbo.PreferenceSetting ps
-	INNER JOIN dbo.PreferenceSetting ps2 ON ps.ParentCd = ps2.PreferenceCd 
-	INNER JOIN dbo.PreferenceSetting ps3 ON ps2.ParentCd = ps3.PreferenceCd
-	INNER JOIN dbo.PreferenceSetting ps4 ON ps3.ParentCd = ps4.PreferenceCd
-	WHERE ps.PreferenceLevel = 4 
+	INNER JOIN dbo.PreferenceSetting ps2 ON ps.ParentCd = ps2.PreferenceCd AND ps2.RecStatus='A'
+	INNER JOIN dbo.PreferenceSetting ps3 ON ps2.ParentCd = ps3.PreferenceCd AND ps3.RecStatus='A'
+	INNER JOIN dbo.PreferenceSetting ps4 ON ps3.ParentCd = ps4.PreferenceCd AND ps4.RecStatus='A'
+	WHERE ps.PreferenceLevel = 4  AND ps.RecStatus='A'
 	)
 	INSERT INTO #sPreferenceCombineName
 	(
@@ -119,7 +119,27 @@ BEGIN
 	  SELECT Count(cteResult.RowID) AS TotalCount
 	  FROM cteResult
 	)
-	 SELECT rtn.*,(SELECT TotalCount FROM cteResultCount) AS TotalCount  FROM 
+	 SELECT rtn.RowID,
+            rtn.PreferenceSceneRID,
+            rtn.PreferenceSettingRID,
+            rtn.ShowType,
+            rtn.PageNo,
+            rtn.PageType,
+            rtn.IsShow,
+            rtn.IsReadOnly,
+            rtn.IsMust,
+            rtn.IsSingle,
+            rtn.RecSeq,
+            rtn.RecStatus,
+            rtn.UpdBy,
+            rtn.UpdDT,
+            rtn.CrtBy,
+            rtn.CrtTimestamp,
+            rtn.UpdCName,
+            rtn.CrtCName,
+            rtn.CName,
+            rtn.PreferenceType,
+			(SELECT TotalCount FROM cteResultCount) AS TotalCount  FROM 
 	 cteResult rtn
 	 ORDER BY rtn.RowID 
      OFFSET @sPageSize * (@sPageNum - 1) ROWS

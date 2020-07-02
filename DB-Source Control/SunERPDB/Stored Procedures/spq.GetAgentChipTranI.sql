@@ -42,6 +42,7 @@ CREATE PROCEDURE [spq].[GetAgentChipTranI]
 		@sRollTranNo	VARCHAR(14) = @pRollTranNo
 
 	SELECT 
+		DISTINCT
 		ISNULL(erc.wRefNo, '') AS ATARefNo,
 		ect.wRefNo AS RefNo,
 		ect.wDate AS RefDate,

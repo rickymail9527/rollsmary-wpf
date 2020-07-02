@@ -13,8 +13,9 @@ CREATE PROCEDURE [spq].[GetBFTran] (
 				- 執行期 (wYearMth_Process) <= Interface 限期 (如輸入)
 		2. 	顯示: 未使用
 				- 限期 (wExpirePeriod) >= Interface 限期 (如輸入)
-
 		EXEC [spq].[GetBFTran] 'macau','mac01','HKD',10,'1000000001','DRINK','ADJ','','',NULL,0,'A',N'',NULL,1,20,NULL
+
+		2020-06-14 OP#36183 欠前消息系統優化 查詢wExpGroup
 	*/
 	@pCompLocation VARCHAR(50),
 	@pCompLocationGrp VARCHAR(15),
@@ -40,6 +41,44 @@ BEGIN
 	SET @pSort = ISNULL(@pSort, 'DEFAULT');
 	SET @pPageSize = ISNULL(@pPageSize, 0);
 	SET @pPageNum = ISNULL(@pPageNum, 1);
+	/*
+	DECLARE @rst table(
+	    wRowNum BIGINT,
+		RowID	BIGINT NOT NULL,
+		wCompCName  NVARCHAR(30) NOT NULL,
+		wCageCName  NVARCHAR(30) NOT NULL,
+		wYearMth  VARCHAR(6) NOT NULL,
+		wCurDateTime DATETIME2(7) NOT NULL,
+		wAgentCode NVARCHAR(20) NOT NULL,
+		wAgentCodeIn VARCHAR(14) NOT NULL,
+		wAgentCName NVARCHAR(50) NOT NULL,
+		wCurrCode VARCHAR(3) NOT NULL,
+		wInAmt DECIMAL(18,4),
+		wOutstandAmt DECIMAL(18,4),
+		wYearMth_Process VARCHAR(6),
+		wRemark NVARCHAR(150),
+		wUpdCName NVARCHAR(30),
+		wOutAmt DECIMAL(18,4) ,
+		wBF_IndivdualSet VARCHAR(1),
+		wCompNo INT,
+		wCompLocationGrp VARCHAR(15),
+		wCageCodeIn VARCHAR(14) NOT NULL,
+		wItemGrp VARCHAR(15),
+		wActionType VARCHAR(5),
+		wLineGrp NVARCHAR(10),
+		wCompLocation VARCHAR(50),
+		wExpirePeriod VARCHAR(6),
+		wViewGrp NVARCHAR(10),
+		wPointType VARCHAR(20),
+		wAgentCode_Display NVARCHAR(30),
+		wIsTransfer CHAR(1),
+		wExpGroup VARCHAR(10),
+		wRecordCount INT 
+	
+	)
+	select * from @rst
+	return;
+	--*/
 
 	--DECLARE @sUseArch VARCHAR(1)
 	--SELECT @sUseArch = dbo.fnGetUseArch(CONCAT(@pYearMth, '01'))
@@ -56,12 +95,12 @@ BEGIN
 	;WITH cteAllBFTran AS (
 				    SELECT RowID, wPeriodCodeIn, wCurDateTime, wAgentCodeIn, wCurrCode, wInAmt, wTotSetAmt, wPeriodCodeIn_Process,
 					wRemark, wOutAmt, wBFRID, wCageCodeIn, wItemGrp, wActionType, wExpirePeriod, wPointType, wIsTransfer, wCompNo,
-					wUpdBy
+					wUpdBy,wExpGroup
 					FROM dbo.eBFTran AS ebt WITH (nolock)
 				    UNION ALL
 				    SELECT RowID, wPeriodCodeIn, wCurDateTime, wAgentCodeIn, wCurrCode, wInAmt, wTotSetAmt, wPeriodCodeIn_Process,
 					wRemark, wOutAmt, wBFRID, wCageCodeIn, wItemGrp, wActionType, wExpirePeriod, wPointType, wIsTransfer, wCompNo,
-					wUpdBy 
+					wUpdBy,wExpGroup 
 					FROM arch.vwBFTran AS vbt WITH (nolock) WHERE @sUseArcheBFTran = 'Y'
 				),
 	cteView
@@ -93,7 +132,9 @@ BEGIN
 			a.wViewGrp,
 			b.wPointType,
 			a.wAgentCode_Display,
-			b.wIsTransfer
+			b.wIsTransfer,
+			b.wExpGroup
+			
 		FROM cteAllBFTran b
 		LEFT JOIN dbo.mCompany c
 			ON c.wCompNo = b.wCompNo

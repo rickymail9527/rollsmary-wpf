@@ -16,10 +16,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1
     {
         private readonly IOptionListService _optionListService;
         private readonly IDocumentService _documentService;
-        public ApiGeneralController(IOptionListService optionListService, IDocumentService documentService)
+        public ApiGeneralController(IOptionListService pOptionListService, IDocumentService pDocumentService)
         {
-            _optionListService = optionListService;
-            _documentService = documentService;
+            _optionListService = pOptionListService;
+            _documentService = pDocumentService;
         }
         #region 1.0 Get
         [HttpPost]

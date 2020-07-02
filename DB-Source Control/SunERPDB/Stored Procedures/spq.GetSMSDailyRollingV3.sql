@@ -15,6 +15,7 @@ CREATE PROCEDURE [spq].[GetSMSDailyRollingV3]
 		2019-12-19 R#67377，OP#35507, [新會籍] 停止發送會籍SMS （不發給Agent）
 		2020-02-05 OP#36675,轉碼排除 program下水
 		2020-02-07 OP#36096 [新會籍] 澳洲場館的負轉碼數不計算在會籍
+		2020-05-20 OP#38691 每日轉碼SMS 優化,加AgentCName字段
 
 		EXEC [spq].[GetSMSDailyRollingV3] '1000010180','mac01','2019-04-25'
 	*/
@@ -43,6 +44,7 @@ BEGIN
 		--SettleYearMth VARCHAR(6),
 		AgentCodeIn VARCHAR(14),
 		AgentCode NVARCHAR(40),
+		AgentCName NVARCHAR(50),
 		AccountType VARCHAR(10),
 
 		-- 轉碼數
@@ -134,17 +136,6 @@ BEGIN
 		wCageCodeIn VARCHAR(14)
 	);
 
-	--2019-10-31 OP#34905,每日轉碼/每日消費/已升級/保持身份 都exclude 外團線
-	DECLARE @sOtherLineGrp TABLE(
-		wLineGrp NVARCHAR(10)
-	)
-
-	INSERT INTO @sOtherLineGrp
-	(
-		wLineGrp
-	)
-	SELECT wLineGrp
-	FROM RollsMary.dbo.fnAgentAccountTypeUpDownV4OtherLine()
 
 	SET @sDefaultMainCompNo = RollsMary.dbo.fnGetMainCompNo(NULL, @pLocationGrp)
 	SELECT @sDefaultMainCageCodeIn = wCageCodeIn FROM RollsMary.dbo.mCage WHERE wCompNo = @sDefaultMainCompNo and wCageCode ='001'
@@ -306,6 +297,7 @@ BEGIN
 	    CurrDate,
 	    AgentCodeIn,
 	    AgentCode,
+		AgentCName,
 	    AccountType,
 	    MonthlyRollAmt_HKD,
 	    MonthlyRollAmt_CNY,
@@ -331,6 +323,7 @@ BEGIN
 		--@sSettleYearMth AS SettleYearMth, --暫時沒用
 		ma.wAgentCodeIn AS AgentCodeIn, 
 		ma.wAgentCode AS AgentCode,
+		ma.wCName AS AgentCName,
 		ma.wAccountType AS AccountType,
 		ISNULL(rs.wMonthlyRollAmt_HKD,0) AS MonthlyRollAmt_HKD,
 		ISNULL(rs.wMonthlyRollAmt_CNY,0) AS MonthlyRollAmt_CNY,

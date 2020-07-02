@@ -41,7 +41,8 @@ BEGIN
 		 ,RecStatus char(1)
 		 ,UpdBy bigint
 		 ,UpdDT datetime2(7)
-		 ,AuthBy bigint
+		 ,AuthBy BIGINT
+         ,IsCrossStoreCard CHAR(1)
 		 ,BatchUUID varchar(30)
 		 ,RefundBatchUUID VARCHAR(30)
 		 
@@ -93,6 +94,7 @@ BEGIN
 			UpdBy,
 			UpdDT,
 			AuthBy,
+			IsCrossStoreCard,
 			BatchUUID,
 			RefundBatchUUID,
 				
@@ -138,6 +140,7 @@ BEGIN
 			UpdBy,
 			UpdDT,
 			AuthBy,
+			IsCrossStoreCard,
 			BatchUUID,
 			RefundBatchUUID,
 			
@@ -185,6 +188,7 @@ BEGIN
 			,UpdBy bigint						'$.UpdBy'
 			,UpdDT datetime2(7)					'$.UpdDT'
 			,AuthBy bigint						'$.AuthBy'
+			,IsCrossStoreCard CHAR(1)			'$.IsCrossStoreCard'
 			,BatchUUID varchar(30)				'$.BatchUUID'
 			,RefundBatchUUID varchar(30)		'$.RefundBatchUUID'
 			
@@ -229,7 +233,7 @@ BEGIN
 		re.Remark,
 		re.DtlRemark,
 		
-		ToCageRemark = CAST(CONVERT(REAL,(re.TransferredAmt / 10000.00)) AS VARCHAR(10)) + N'萬由' 
+		ToCageRemark = CAST(FLOOR(re.Amt / 10000) AS VARCHAR(10)) + N'萬由' 
 		+ CASE WHEN re.TranType = 'CS' THEN ma2.wAgentCode_Display ELSE ma.wAgentCode_Display END + N'轉帳到' 
 		+ CASE WHEN re.TranType = 'CS' THEN ma.wAgentCode_Display ELSE ma2.wAgentCode_Display END + CHAR(13)+CHAR(10)
 		+ re.ToCageRemark,
@@ -240,6 +244,7 @@ BEGIN
 		re.UpdBy,
 		re.UpdDT,
 		re.AuthBy,
+		re.IsCrossStoreCard,
 		re.BatchUUID,
 		re.RefundBatchUUID,
 
@@ -296,7 +301,6 @@ BEGIN
     DROP TABLE #sGetMapRemittanceTranExchange;
 
 END
-
 
 
 

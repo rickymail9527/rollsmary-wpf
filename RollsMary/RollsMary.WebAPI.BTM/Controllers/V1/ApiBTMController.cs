@@ -206,6 +206,13 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
                             _rtn.wOutstandingShoping = _rtn.wOutstandingPoints;
                         }
 
+                        //OP#37124, [新會籍] 手機Apps查數易上QR code 消費
+                        decimal _aentCardLimit = 0;
+                        _aentCardLimit = _dc.BTM_GetAgentCardLimit(pRt.wAgentCodeIn).FirstOrDefault().wAgentCardLimitAmt ?? 0;
+
+                        _rtn.wOutstandingPoints = _rtn.wOutstandingPoints + _aentCardLimit;
+                        _rtn.wOutstandingShoping = _rtn.wOutstandingShoping + _aentCardLimit;
+
                         if (_code == 0) {
                             _rtn.wCode = _code ?? 0;
                             _rtn.wMessage = "";

@@ -27,7 +27,7 @@ namespace RollsMary.Share.Global.OptionLst.Poker {
             __lst.Add(new Option() { Key = "424", Title = Lang.POKER_msgResetPasswordError, wDescr = Lang.POKER_msgResetPasswordError });
             __lst.Add(new Option() { Key = "425", Title = Lang.POKER_msgNewPasswordNotSame, wDescr = Lang.POKER_msgNewPasswordNotSame });
             __lst.Add(new Option() { Key = "426", Title = Lang.POKER_msgSameWithOldPassword, wDescr = Lang.POKER_msgSameWithOldPassword });
-
+            __lst.Add(new Option() { Key = "427", Title = Lang.POKER_msgMissingData, wDescr = Lang.POKER_msgMissingData });
 
 
 
