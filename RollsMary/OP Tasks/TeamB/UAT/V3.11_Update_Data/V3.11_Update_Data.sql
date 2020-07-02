@@ -28,11 +28,13 @@ END
 
 
 --OP#36183 [新會籍] 欠前消息系統優化
-INSERT  INTO dbo.mRptLang(wType, wLang,wFieldName,wItemDesc,wValue,wFontName, wFontSize)
-VALUES
-('rExpenseBF', 'zh-TW',  'txtCardExpense',   N'卡消費',N'卡消費',N'新細明體',11  )
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mRptLang WHERE wType = 'rExpenseBF' AND wFieldName = 'txtCardExpense')
+BEGIN
+	INSERT  INTO RollsMary.dbo.mRptLang(wType, wLang,wFieldName,wItemDesc,wValue,wFontName, wFontSize)
+	VALUES
+	('rExpenseBF', 'zh-TW',  'txtCardExpense',   N'卡消費',N'卡消費',N'新細明體',11  )
 
-GO
+END
 
 
 --OP#35169  FEATURE 新增黑名單匯入功能
