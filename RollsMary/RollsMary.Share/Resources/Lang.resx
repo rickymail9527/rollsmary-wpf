@@ -34087,6 +34087,21 @@
   <data name="txtWarningCashOutOverDailyLimit_500" xml:space="preserve">
     <value>本日提取金額大於500萬,需由本人提取</value>
   </data>
+  <data name="txtOperateRefNoTrip" xml:space="preserve">
+    <value>關聯營運單號</value>
+  </data>
+  <data name="btnBindOperateRefNo" xml:space="preserve">
+    <value>關聯</value>
+  </data>
+  <data name="btnCleanBindOperateRefNo" xml:space="preserve">
+    <value>取消關聯</value>
+  </data>
+  <data name="msgImputOperateRefNo" xml:space="preserve">
+    <value>請輸入關聯單號</value>
+  </data>
+  <data name="msgImputCustAndCurr" xml:space="preserve">
+    <value>請輸入客人或貨幣</value>
+  </data>
   <data name="txtLastUseAt" xml:space="preserve">
     <value>最後兌換時間:</value>
   </data>

@@ -2088,6 +2088,7 @@
     <Compile Include="RequestModels\Master\SetLookUpItemRt.cs" />
     <Compile Include="RequestModels\Master\SetProcessRollingCentreSpecialSetRt.cs" />
     <Compile Include="RequestModels\Master\SetUsrSMSTel1Rt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetOperateTranTripLstRt.cs" />
     <Compile Include="RequestModels\Others\GetRptRemittanceTranCageRt.cs" />
     <Compile Include="RequestModels\Others\GetRptRemittanceTranRt.cs" />
     <Compile Include="RequestModels\Others\GetRemittanceTranExchangeRt.cs" />
@@ -4678,16 +4679,22 @@
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetCompEnquiryTelResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetLineGrpCompanyNameResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetLineGrpCompanyNameResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetOperateGameSiteLstResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetOperateGameSiteLstResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetRollTranDtlByOperateTranDtlRIDResponse.datasource">
@@ -4816,10 +4823,16 @@
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetOpUsr_ByKeyListResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResponse1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateCustWinDoubleResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult1.datasource">
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateCustWinDoubleResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSResponse.datasource">
@@ -5659,21 +5672,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\WS_OP\Operate.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\WS_OP\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\WS_OP\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\WS_OP\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\WS_OPDB\OperateDb.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -5684,6 +5682,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\WS_OPDB\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\WS_OP\Operate.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\WS_OP\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\WS_OP\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\WS_OP\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
