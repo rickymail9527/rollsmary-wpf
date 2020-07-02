@@ -20,8 +20,7 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
             RuleForEach(r => r.Dtl).SetValidator(new SetCreditApplicationCreatedDtlRtValidator(mainTypeLongList, subTypeLongList)).When(r => r.SubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_LONG_APP);
             RuleForEach(r => r.Dtl).SetValidator(new SetCreditApplicationCreatedDtlRtValidator(mainTypeTempList, null)).When(r => r.SubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_TEMP_APP);
             RuleFor(r => r).Must(CheckCreditExpiryDate).WithMessage("For long term credit type, please do not input the credit expiry date. For the others, please input the credit expiry date.");
-            RuleFor(r => r.AppliedAmt).NotNull().GreaterThan(0);
-            RuleFor(r => r.CurrCode).NotEmpty().Must(CheckCurrCodeValid).WithMessage("The curr Code is not supported.");
+            RuleFor(r => r).NotEmpty().Must(CheckAppliedAmtCurrCodeRequired).WithMessage(string.Format("For only {0} mainType, please do not provide applied amount and currency code. Otherwise, please provide a positive applied amount and a valid currency code.", string.Join(", ", Share.Global.Constants.CreditApplication.VALID_APPLIED_AMT_SKIP_LIST)));
             RuleFor(r => r).SetValidator(new SetAgentApplicationCreatedRtValidator(pOptionListService));
         }
 
@@ -29,14 +28,20 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
             return pSubType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_LONG_APP || pSubType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_TEMP_APP;
         }
 
+        private bool CheckAppliedAmtCurrCodeRequired(SetCreditApplicationCreatedRt pRt) {
+            if (!pRt?.Dtl?.Any() ?? true)
+                return true;
+            if (pRt.SubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_TEMP_APP &&
+                pRt.Dtl.Count() == 1 && pRt.Dtl.Any(r => r.MainType != null && Share.Global.Constants.CreditApplication.VALID_APPLIED_AMT_SKIP_LIST.Any(opt => opt.ToString().Equals(r.MainType)))) {
+                return pRt.AppliedAmt == null && pRt.CurrCode == null;
+            } else {
+                return pRt.AppliedAmt != null && pRt.AppliedAmt > 0 && !string.IsNullOrEmpty(pRt.CurrCode) && currCodeList.Any(opt => opt.Key.Equals(pRt.CurrCode));
+            }
+
+        }
         private bool CheckCreditExpiryDate(SetCreditApplicationCreatedRt r) {
             bool isLongTerm = r.SubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_LONG_APP;
             return (isLongTerm && r.CreditExpiryDate == null) || (!isLongTerm && r.CreditExpiryDate != null);
-        }
-
-        private bool CheckCurrCodeValid(string pCurrCode) {
-
-            return currCodeList.Any(opt => opt.Key.Equals(pCurrCode));
         }
     }
 }

@@ -85150,7 +85150,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 批額.
+        ///   Looks up a localized string similar to 批核.
         /// </summary>
         public static string UnCompletedApprovedAgentApplicationTitle {
             get {

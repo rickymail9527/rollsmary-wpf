@@ -33723,7 +33723,7 @@
     <value>點餐設定</value>
   </data>
   <data name="UnCompletedApprovedAgentApplicationTitle" xml:space="preserve">
-    <value>批額</value>
+    <value>批核</value>
   </data>
   <data name="txtCreditApplicationAppliedAmtTitle" xml:space="preserve">
     <value>金額(萬)</value>
