@@ -2,9 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-						
-				 
-  
 CREATE PROCEDURE [spq].[GetCreditControlAgentListV4] (
 	/*
 		版面: 信貸監控V4 Search List
@@ -88,8 +85,6 @@ CREATE PROCEDURE [spq].[GetCreditControlAgentListV4] (
 )
 AS
 BEGIN
-
-
 	/*
 	DECLARE @RtnResult TABLE  (
 		AgentCodeIn				VARCHAR(14),
@@ -147,12 +142,18 @@ BEGIN
 		ApprovalStatus			CHAR(1), -- 審批狀態 -- added on 28/02/2020
 		NoticeTitle				NVARCHAR(50), -- 通報類型 -- added on 28/02/2020
 		LastRtnDate				DATE, -- 最後回款日期 -- added on 28/02/2020
+		IsStopMDisplay			NVARCHAR(10), -- 已停M -- added on 26/05/2020 
+		GroupName				NVARCHAR(100),
+		CreditStage				NVARCHAR(100), --狀態分類
+
 		-- ApprovalStatus counts
 		WaitingCount			INT,
 		ApprovedCount			INT,
 		RejectedCount			INT,
 		SupervisorSuggestionCount	INT,
 		PresidentSuggestionCount	INT
+		
+
 	)
 	--*/
 	
@@ -258,7 +259,9 @@ BEGIN
 		PhotoAgentCodeIn			BIGINT,
 		ApprovalStatus				CHAR(1), -- 審批狀態 -- added on 28/02/2020
 		NoticeTitle					NVARCHAR(50), -- 通報類型 -- added on 28/02/2020
-		LastRtnDate					DATE -- 最後回款日期 -- added on 28/02/2020
+		LastRtnDate					DATE, -- 最後回款日期 -- added on 28/02/2020
+		IsStopMDisplay				NVARCHAR(10), -- 已停M  -- added on 26/05/2020 
+		GroupName					NVARCHAR(100) --例會分類 -- added on 28/05/2020 OP38358
 	)
 
 	CREATE TABLE #sCurrRate_IOU (
@@ -268,19 +271,13 @@ BEGIN
 		RateType	CHAR(1)
 	);
 
-	CREATE TABLE #sCurrRate_CreditAmt
+	CREATE TABLE #sCurrRate
 	(
-		CurrCode VARCHAR(3),
-		FxRate DECIMAL(18,6),
-		ToCurrCode VARCHAR(3)
+		CurrCode	VARCHAR(3),
+		FxRate		DECIMAL(18,6),
+		ToCurrCode	VARCHAR(3)
 	)
 
-	CREATE TABLE #sCurrRate (
-		CurrCode	VARCHAR(3),
-		ToCurrCode	VARCHAR(3),
-		FxRate		NUMERIC(12,6),
-		RateType	CHAR(1)
-	);
 	-- For Agent Grouping & Agent Scope
 	CREATE TABLE #sAgentGrouping (
     	wAgentCodeIn		VARCHAR(14) NOT NULL,
@@ -291,41 +288,36 @@ BEGIN
     
 
 	CREATE TABLE #sShareAgentList (
-		wAgentCodeIn	varchar(14)
+		wAgentCodeIn		VARCHAR(14)
 	)
 
 	CREATE TABLE #sShareAgentFillList (
-		wAgentCodeIn	varchar(14),
-		wLvlAgentCodeIn VARCHAR(14)
+		wAgentCodeIn		VARCHAR(14),
+		wLvlAgentCodeIn		VARCHAR(14)
 	)
 
 	CREATE TABLE #sResult_IOU (
-		wAgentCodeIn VARCHAR(14),
-		wAmountHKD numeric(18,4),
-		wOverdueHKD	numeric(18,4),
-		wAlmostDueHKD numeric(18,4),
-		wFreezeAmtHKD numeric(18,4),
-        wActualOverdueAmtHKD NUMERIC(18, 4) DEFAULT 0, -- remove
-		wDayPassed INT,
-		wIOUCount INT,
-		wOverdueCount INT, -- remove
-		wIsHoldComm CHAR(1) NOT NULL DEFAULT 'N'	
-        UNIQUE(wAgentCodeIn)
+		AgentCodeIn				VARCHAR(14),
+		AmountHKD				NUMERIC(18,4),
+		OverdueHKD				NUMERIC(18,4),
+		AlmostDueHKD			NUMERIC(18,4),
+		FreezeAmtHKD			NUMERIC(18,4),
+        ActualOverdueAmtHKD		NUMERIC(18, 4) DEFAULT 0, -- remove
+		DayPassed				INT,
+		IOUCount				INT,
+		OverdueCount			INT, -- remove
+		IsHoldComm				CHAR(1) NOT NULL DEFAULT 'N'
+        UNIQUE(AgentCodeIn)
     )
-    CREATE CLUSTERED INDEX idx_tmp_sResult_IOU ON #sResult_IOU(wAgentCodeIn)
+    CREATE CLUSTERED INDEX idx_tmp_sResult_IOU ON #sResult_IOU(AgentCodeIn)
 
 	CREATE TABLE #sResult_Penalty (
-		wAgentCodeIn VARCHAR(14),
-		wIOUPenalty	numeric(22,4),	
-		wIOUPenaltyHKD numeric(22,4)
+		wAgentCodeIn		VARCHAR(14),
+		wIOUPenalty			NUMERIC(22,4),	
+		wIOUPenaltyHKD		NUMERIC(22,4)
         UNIQUE(wAgentCodeIn)
     )
     CREATE CLUSTERED INDEX idx_tmp_sResult_Penalty ON #sResult_Penalty(wAgentCodeIn)
-
-	CREATE TABLE #sMaxNextOverdueDayPassed (
-		wAgentCodeIn VARCHAR(14),
-		wDayPassed	INT
-	)
 
 	CREATE TABLE #sTeamList (
 		AgentCodeIn				VARCHAR(14),
@@ -359,50 +351,19 @@ BEGIN
 	)
 
 	CREATE TABLE #sTmpCreditNoticeFlowLvl (
-		Title NVARCHAR(50), 
-		NoticeFlowType VARCHAR(20)
-	)
-
-	
-
-	-- added on 04/05/2020
-	CREATE TABLE #sSpecialIOU (
-		wAgentCodeIn	VARCHAR(14),
-		wRefNo			VARCHAR(15),
-		wCompNo			INT,
-		wCageCodeIn		VARCHAR(14),
-		wOutstanding	NUMERIC(18, 4),
-		wOutstandingHKD	NUMERIC(18, 4),
-		wMType			VARCHAR(5),
-		wTranType		VARCHAR(5),
-		wRateType		CHAR(1),
-		wSourceFxRate	NUMERIC(12,6),
-		wIsSettle		CHAR(1),
-		wCurrCode		VARCHAR(3),
-		wSourceCurrCode	VARCHAR(3)
-
+		Title			NVARCHAR(50), 
+		NoticeFlowType	VARCHAR(20)
 	)
 
 	CREATE TABLE #sAgentOutstandingStore(
-		wAgentCodeIn  VARCHAR(14),
-		OutstandingStore NUMERIC(18, 4)
+		wAgentCodeIn		VARCHAR(14),
+		OutstandingStore	NUMERIC(18, 4)
 	)
 
-
-	CREATE TABLE #tmpCurrRate
-	(
-		wCurrCode VARCHAR(3),
-		wCName NVARCHAR(30),
-		wEName VARCHAR(30),
-		wFxRate DECIMAL(18,6),
-		wFxRateDivide DECIMAL(18,6),
-		wFxRate_Mth DECIMAL(18,6),
-		wFxRateDivide_Mth DECIMAL(18,6),
-		wToCurrCode VARCHAR(3),
-		wCurrCodeAvailable CHAR(1)
+	CREATE TABLE #sCreditStageList (
+		AgentCodeIn		VARCHAR(14),
+		CreditStage		NVARCHAR(100)
 	)
-
-
 
 	----------------------------------------------------------------------------
     -- Exclude LineGrp (HaveCounter = -2, 無counter 但當外線)
@@ -453,7 +414,7 @@ BEGIN
 	END
 
 	----------------------------------------------------------------------------------
-	
+
 	-- filter TEAM list
 	IF (@sFilterTeam <> '')
 	BEGIN
@@ -773,7 +734,7 @@ BEGIN
 			FROM #sFilterAgentList safl
 			LEFT JOIN dbo.AgentLabelSnapshot als
 				ON als.AgentCodeIn = safl.AgentCodeIn
-				AND als.LabelCode = 'BADDEBT'
+				AND als.LabelCode IN ('BADDEBT', 'CREDITBADDEBT')
 		)
 		DELETE safl
 		FROM #sFilterAgentList safl
@@ -849,7 +810,7 @@ BEGIN
 	FROM RollsMary.dbo.fnGetCurrListByDate('HKD','', dbo.fnUTC8Now())
 
 	-- CreditAmt 相關用既CurrList
-	INSERT INTO #sCurrRate_CreditAmt
+	INSERT INTO #sCurrRate
 	(
 	    CurrCode,
 	    FxRate,
@@ -861,49 +822,6 @@ BEGIN
 		wToCurrCode AS ToCurrCode
 	FROM RollsMary.[dbo].[fnGetCurrList_All]('', '', '', '')
 
-	INSERT INTO #sCurrRate
-	(
-	    CurrCode,
-	    ToCurrCode,
-	    FxRate,
-	    RateType
-	)
-	SELECT  
-		wCurr AS wCurrCode,
-        wToCurr AS wToCurrCode,
-        wFxRate,
-        'D' AS wRateType
-    FROM RollsMary.dbo.fnGetCurrListByDate('', 'HKD', RollsMary.dbo.fnUTC8Now())
-
-
-	-- added on 05/05/2020
-	INSERT INTO #tmpCurrRate
-	(
-	    wCurrCode,
-	    wCName,
-	    wEName,
-	    wFxRate,
-	    wFxRateDivide,
-	    wFxRate_Mth,
-	    wFxRateDivide_Mth,
-	    wToCurrCode,
-	    wCurrCodeAvailable
-	)
-	SELECT 
-	wCurrCode,
-    wCName,
-    wEName,
-    wFxRate,
-    wFxRateDivide,
-    wFxRate_Mth,
-    wFxRateDivide_Mth,
-    wToCurrCode,
-    wCurrCodeAvailable
-	FROM RollsMary.[dbo].[fnGetCurrList_All]('HKD', '', '', '')
-
-
-
-	 
 	--------------------------------------------------
 	IF (@sTagFilterJson = '')
 		SET @sTagFilterJson = @sFilterJson
@@ -1092,59 +1010,6 @@ BEGIN
 	END
 	-------------------
 
-	----------------------------------------------------------------------------
-	CREATE TABLE #sIOUTran(
-		wAgentCodeIn	VARCHAR(14),
-		wCurDateTime	DATETIME2(7),
-		wDayPassed		INT
-	);
-	;WITH cteAgentGrouping AS (  ---此處過濾重複的股東單號	
-		SELECT DISTINCT wAgentCodeIn,
-			wLvlAgentCodeIn = CASE WHEN @sShowType <> 'D' THEN fil.wAgentCodeIn ELSE fil.wLvlAgentCodeIn END	
-		FROM #sAgentGrouping AS fil	
-	)
-	INSERT INTO #sIOUTran (
-		wAgentCodeIn,
-		wCurDateTime,
-		wDayPassed
-	)	
-	SELECT  
-		-- ROW_NUMBER() OVER (PARTITION BY iou.wAgentCodeIn ORDER BY  iou.wCurDateTime ) AS RowNum,
-		fil.wAgentCodeIn,
-		iou.wCurDateTime,
-		wDayPassed = DATEDIFF(DAY,DATEADD(DAY, -1, DATEADD(DAY, iou.wCreditDay, CAST(ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime) AS DATE))),
-					CASE WHEN iou.wStatus = 'O' THEN dbo.fnUTC8Now() ELSE iou.wDate END)
-	FROM cteAgentGrouping fil
-	INNER JOIN RollsMary.dbo.eIOUTran iou 
-		ON iou.wAgentCodeIn = fil.wAgentCodeIn
-	WHERE 
-		iou.wStatus = 'O' 
-		AND iou.wTranType LIKE '%O'  
-	
-		
-	-- #sMaxNextOverdueDayPassed
-	;with cteeIOUTranNextOverdueDayPassed AS (
-		SELECT 
-			ROW_NUMBER() OVER (PARTITION BY eiout.wAgentCodeIn ORDER BY  eiout.wCurDateTime DESC ) AS RowNum,
-			eiout.wAgentCodeIn,
-			eiout.wDayPassed
-		FROM #sIOUTran eiout
-		WHERE 
-			eiout.wDayPassed >= -2 
-			AND eiout.wDayPassed <= 0
-	)
-	INSERT INTO #sMaxNextOverdueDayPassed
-	(
-	    wAgentCodeIn,
-	    wDayPassed
-	)
-	SELECT
-		wAgentCodeIn,
-		wDayPassed
-	FROM cteeIOUTranNextOverdueDayPassed emnodp 
-	WHERE RowNum = 1
-
-	
 	;WITH cteAgentGrouping AS (  ---此處過濾重複的股東單號	
 		SELECT 
 			DISTINCT wAgentCodeIn,
@@ -1154,20 +1019,20 @@ BEGIN
 	cteIOUList AS (
 		SELECT 
 			--wAgentCodeIn = CASE WHEN @pShowSubsidiary in ('A', 'S') THEN fil.wAgentCodeIn ELSE fil.wLvlAgentCodeIn END
-			wAgentCodeIn = CASE WHEN @sShowType <> 'D'  THEN fil.wAgentCodeIn ELSE fil.wLvlAgentCodeIn END
-			,wAmountHKD = ISNULL(miou.wOutstanding, 0) * ISNULL(CASE WHEN miou.wRateType = 'D' THEN scr.FxRate ELSE miou.wFxRate END, 1)
-			,wOverdueHKD = CASE WHEN miou.wOverdue = 'Y' THEN miou.wOutstanding * CASE WHEN miou.wRateType = 'D' THEN scr.FxRate ELSE miou.wFxRate END ELSE 0 END
-			,wAlmostDueHKD = CASE WHEN DATEDIFF(DAY,DATEADD(DAY, -1, DATEADD(DAY, miou.wCreditDay, CAST(ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime) AS DATE))), @sNow) BETWEEN -2 AND 0  THEN 
-							(miou.wAmount - miou.wTotSetAmt) * CASE WHEN miou.wRateType = 'D' THEN scr.FxRate ELSE miou.wFxRate END ELSE 0 END
-			,wFreezeAmtHKD = ISNULL(miou.wFreezeAmt, 0) * ISNULL(CASE WHEN miou.wRateType = 'D' THEN scr.FxRate ELSE miou.wFxRate END, 1)
-			,wDayPassed =CASE WHEN miou.wMType IN ('Y','F')
+			wAgentCodeIn = CASE WHEN @sShowType <> 'D'  THEN fil.wAgentCodeIn ELSE fil.wLvlAgentCodeIn END,
+			wAmountHKD = ISNULL(miou.wOutstanding, 0) * ISNULL(CASE WHEN miou.wRateType = 'D' THEN scr.FxRate ELSE miou.wFxRate END, 1),
+			wOverdueHKD = CASE WHEN miou.wOverdue = 'Y' THEN miou.wOutstanding * CASE WHEN miou.wRateType = 'D' THEN scr.FxRate ELSE miou.wFxRate END ELSE 0 END,
+			wAlmostDueHKD = CASE WHEN DATEDIFF(DAY,DATEADD(DAY, -1, DATEADD(DAY, miou.wCreditDay, CAST(ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime) AS DATE))), @sNow) BETWEEN -2 AND 0  THEN 
+							(miou.wAmount - miou.wTotSetAmt) * CASE WHEN miou.wRateType = 'D' THEN scr.FxRate ELSE miou.wFxRate END ELSE 0 END,
+			wFreezeAmtHKD = ISNULL(miou.wFreezeAmt, 0) * ISNULL(CASE WHEN miou.wRateType = 'D' THEN scr.FxRate ELSE miou.wFxRate END, 1),
+			wDayPassed = CASE WHEN miou.wMType IN ('Y','F')
 						  THEN  
 								DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime,miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1
 						  ELSE
 								DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1
-						  END
-			,miou.wOverdue
-			,miou.wRollSource,
+						  END,
+			miou.wOverdue,
+			miou.wRollSource,
 			miou.wMType
 		FROM 
 			RollsMary.dbo.mAgent ma
@@ -1214,16 +1079,16 @@ BEGIN
 	)
 	INSERT INTO #sResult_IOU
 	( 
-		wAgentCodeIn ,
-	    wAmountHKD ,
-	    wOverdueHKD ,
-	    wAlmostDueHKD ,
-		wFreezeAmtHKD ,
-        wActualOverdueAmtHKD, 
-	    wDayPassed ,
-	    wIOUCount ,
-	    wOverdueCount,
-		wIsHoldComm
+		AgentCodeIn ,
+	    AmountHKD ,
+	    OverdueHKD ,
+	    AlmostDueHKD ,
+		FreezeAmtHKD ,
+        ActualOverdueAmtHKD, 
+	    DayPassed ,
+	    IOUCount ,
+	    OverdueCount,
+		IsHoldComm
 	)
 	SELECT  
 		iou.wAgentCodeIn,
@@ -1253,7 +1118,7 @@ BEGIN
 		GROUP BY 
 			fil.AgentCodeIn
 	)	
-	DELETE iou FROM #sResult_IOU iou LEFT JOIN cteAgent a ON iou.wAgentCodeIn = a.wAgentCodeIn WHERE a.wAgentCodeIn IS NULL
+	DELETE iou FROM #sResult_IOU iou LEFT JOIN cteAgent a ON iou.AgentCodeIn = a.wAgentCodeIn WHERE a.wAgentCodeIn IS NULL
 
 	IF (@sFreezeAmt = 'D')
 	BEGIN
@@ -1314,64 +1179,27 @@ BEGIN
 		WHERE wSeq = 1
 	END
 
-
-	------
-	-- added on 05/05/2020
-	INSERT INTO #sSpecialIOU
+	-- 暫存/未取數
+	INSERT INTO #sAgentOutstandingStore
 	(
-	    wAgentCodeIn,
-	    wRefNo,
-	    wCompNo,
-	    wCageCodeIn,
-	    wOutstanding,
-	    wOutstandingHKD,
-	    wMType,
-	    wTranType,
-	    wRateType,
-	    wSourceFxRate,
-	    wIsSettle,
-	    wCurrCode,
-	    wSourceCurrCode
+		wAgentCodeIn,
+		OutstandingStore
 	)
 	SELECT
-    iou.wAgentCodeIn,
-    iou.wRefNo,
-    iou.wCompNo,
-    iou.wCageCodeIn,
-    iou.wAmount AS wOutstanding,
-    iou.wAmountHKD AS wOutstandingHKD,
-    iou.wType AS wMType,
-    iou.wTranType,
-    iou.wRateType,
-    iou.wSourceFxRate,
-    CASE WHEN iou.wCheckOutDateTime IS NULL THEN 'N' ELSE 'Y' END AS wIsSettle,
-    iou.wCurrCode,
-    iou.wSourceCurrCode
+		iou.wAgentCodeIn,
+		SUM(iou.wAmount * CASE WHEN iou.wRateType = 'D' THEN curr.FxRate ELSE (iou.wSourceFxRate * currSrc.FxRate) END) AS OutstandingStore
 	FROM #sFilterAgentList al
-		INNER JOIN RollsMary.dbo.eSpecialIOUTran iou
-		on al.AgentCodeIn = iou.wAgentCodeIn
-		WHERE iou.wStatus = 'O'
-		AND iou.wTranType IN ('CWO','TSO')	
-
-
-   -- added on 05/05/2020
-   INSERT INTO #sAgentOutstandingStore
-   (
-       wAgentCodeIn,
-       OutstandingStore
-   )
-   SELECT
-   iou.wAgentCodeIn,
-   SUM(iou.wOutstanding 
-	* CASE WHEN iou.wRateType = 'D' THEN (1 / curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate)) END
-	* CASE WHEN iou.wIsSettle = 'Y' THEN 1 ELSE 0 END
-	* CASE WHEN iou.wTranType in ('CWO','TSO') THEN 1 ELSE 0 END) AS OutstandingStore
-   FROM #sSpecialIOU iou
-   LEFT JOIN #tmpCurrRate curr
-		ON curr.wToCurrCode = iou.wCurrCode
-   LEFT JOIN #tmpCurrRate currSrc
-		ON currSrc.wToCurrCode = iou.wSourceCurrCode
-   GROUP BY iou.wAgentCodeIn
+	INNER JOIN RollsMary.dbo.eSpecialIOUTran iou
+		ON al.AgentCodeIn = iou.wAgentCodeIn
+	LEFT JOIN #sCurrRate_IOU curr
+		ON curr.CurrCode = iou.wCurrCode
+	LEFT JOIN #sCurrRate_IOU currSrc
+		ON currSrc.CurrCode = iou.wSourceCurrCode
+	WHERE
+		iou.wStatus = 'O'
+		AND iou.wTranType IN ('CWO','TSO')
+		AND iou.wCheckOutDateTime IS NOT NULL
+	GROUP BY iou.wAgentCodeIn
 
 	----------------------------------------------------------------------------
     -- END filter out agent
@@ -1427,12 +1255,13 @@ BEGIN
 	EXEC spq.GetCreditControlNoticeTitleList
 
 	;WITH cteLatestNoticeDate AS (
-		SELECT DISTINCT
+		SELECT 
 			ccn.AgentCodeIn,
 			MAX(ccn.NoticeDate) AS LatestNoticeDate
 		FROM dbo.CreditControlNotice ccn
 		INNER JOIN #sFilterAgentList fil 
 			ON ccn.AgentCodeIn = fil.AgentCodeIn
+		WHERE ccn.RecType = 'CREDITCONTROL'
 		GROUP BY ccn.AgentCodeIn
 	),
 	cteAgentBoss AS(
@@ -1451,11 +1280,12 @@ BEGIN
 			fil.AgentCodeIn AS wAgentCodeIn,
 			SUM(mab.wStoreCashChip * er.FxRate) AS ChipStoreAmt,
 			SUM(mab.wStoreChip * er.FxRate) AS ChipIAmt 
-		FROM RollsMary.dbo.mAgentBal mab
+		FROM RollsMary.dbo.mAgentBal mab WITH (NOLOCK)
 		INNER JOIN #sFilterAgentList fil 
 			ON fil.AgentCodeIn = mab.wAgentCodeIn 
 		INNER JOIN #sCurrRate er 
 			ON mab.wCurrCode = er.CurrCode
+			AND er.ToCurrCode = 'HKD'
 		GROUP BY fil.AgentCodeIn
 	), 
 	cteCreditAmt AS (
@@ -1468,11 +1298,10 @@ BEGIN
 			SUM(ect.wMthInterestAmt * 1/scrca.FxRate) AS MthInterestAmt,
 			SUM(ect.wMasterCasinoCreditAmt * 1/scrca.FxRate) AS MasterCasinoCreditAmt,
 			SUM((ect.wCreditAmt + ect.wCreditCapitalAmt + ect.wCapitalAmt + ect.wMthInterestAmt + ect.wMasterCasinoCreditAmt) * 1/scrca.FxRate) AS TotalCreditAmt
-		FROM  
-		RollsMary.dbo.eCreditTran ect
+		FROM RollsMary.dbo.eCreditTran ect WITH (NOLOCK)
 		INNER JOIN #sFilterAgentList fil
 			ON fil.AgentCodeIn = ect.wAgentCodeIn
-		INNER JOIN #sCurrRate_CreditAmt scrca 
+		INNER JOIN #sCurrRate scrca 
 			ON scrca.CurrCode = 'HKD'
 			AND ect.wCurrCode = scrca.ToCurrCode
 		WHERE ect.wStatus = 'O'
@@ -1484,8 +1313,7 @@ BEGIN
         	wAgentCodeIn = al.wLvlAgentCodeIn,
             wFreezeAmtHKD = SUM(CASE WHEN ab.wAgentCodeIn = al.wLvlAgentCodeIn THEN ab.wFreezeAmt * CASE WHEN ab.wCurrCode = 'HKD' THEN 1 ELSE scr.FxRate END ELSE 0 END),
             wFreezeAmtLineHKD = SUM(ab.wFreezeAmt * CASE WHEN ab.wCurrCode = 'HKD' THEN 1 ELSE scr.FxRate END)
-		FROM 
-        	RollsMary.dbo.mAgentBal ab
+		FROM RollsMary.dbo.mAgentBal ab WITH (NOLOCK)
         INNER JOIN RollsMary.dbo.mAgentLevel al 
 			ON ab.wAgentCodeIn = al.wAgentCodeIn
         LEFT JOIN #sCurrRate_IOU scr 
@@ -1509,7 +1337,7 @@ BEGIN
 		LEFT JOIN RollsMary.dbo.eIOUTran iou WITH (NOLOCK)
 			ON ectd.wIOURefNo = iou.wRefNo 
 			AND ectd.wIOURid = iou.RowID 
-		LEFT JOIN RollsMary.dbo.eSpecialIOUTran spiou 
+		LEFT JOIN RollsMary.dbo.eSpecialIOUTran spiou  WITH (NOLOCK)
 			ON ectd.wIOURefNo = spiou.wRefNo 
 			AND ectd.wIOURid = spiou.RowID 
 		LEFT JOIN #sCurrRate_IOU curr 
@@ -1530,7 +1358,8 @@ BEGIN
 	cteAllBFTranSum AS (  
 		--欠消費數
 		SELECT 
-			wAgentCodeIn,SUM(ISNULL(wInAmtHKD,0) - ISNULL(wTotSetAmtHKD,0)) AS wOutstandAmt
+			wAgentCodeIn,
+			SUM(ISNULL(wInAmtHKD,0) - ISNULL(wTotSetAmtHKD,0)) AS wOutstandAmt
 		FROM RollsMary.dbo.eBFTran ebt WITH (NOLOCK) 
 		INNER JOIN #sFilterAgentList sfal
 			ON sfal.AgentCodeIn = ebt.wAgentCodeIn
@@ -1555,7 +1384,7 @@ BEGIN
 			END AS RecStatus
 		FROM #sCreditControlTagSnapshot ccts
 		LEFT JOIN #sResult_IOU iou
-			ON ccts.AgentCodeIn = iou.wAgentCodeIn		
+			ON ccts.AgentCodeIn = iou.AgentCodeIn		
 		LEFT JOIN dbo.CreditControlContact ccc
 			ON ccc.AgentCodeIn = ccts.AgentCodeIn
 			AND ccc.RecStatus = 'A'
@@ -1565,65 +1394,56 @@ BEGIN
 	--  notice status + title
 	cteCreditControlNotice AS (
 		SELECT
-		ROW_NUMBER() OVER (PARTITION BY ccn.AgentCodeIn ORDER BY ccn.CrtTimestamp DESC) AS RowNum,
-		ccn.AgentCodeIn,
-		ccn.ApprovalStatus,
-		ccn.NoticeTitle
+			ROW_NUMBER() OVER (PARTITION BY ccn.AgentCodeIn ORDER BY ccn.CrtTimestamp DESC) AS RowNum,
+			ccn.AgentCodeIn,
+			ccn.ApprovalStatus,
+			ccn.NoticeTitle
 		FROM #sFilterAgentList fil
 		INNER JOIN dbo.CreditControlNotice ccn
 			ON fil.AgentCodeIn = ccn.AgentCodeIn
 		WHERE ccn.NoticeDate = @sToday
+		AND ccn.RecType = 'CREDITCONTROL'
 	),
 	cteLatestCreditControlNotice AS (
 		SELECT 
-		cccn.AgentCodeIn,
-		cccn.ApprovalStatus,
-		cccn.NoticeTitle
+			cccn.AgentCodeIn,
+			cccn.ApprovalStatus,
+			cccn.NoticeTitle
 		FROM cteCreditControlNotice cccn
 		WHERE RowNum = 1
 	),
 	cteRtnOverDueIOU  AS (
 		SELECT 
 			eiou.wAgentCodeIn,
-			eiou.wDate,
-			eiou.wCurDateTime,
-			eiou.wCheckOutDateTime,
-			eiou.wLastSettleDate,
-			eiou.wCreditDay
-		FROM RollsMary.dbo.eIOUTran eiou
-		INNER JOIN #sFilterAgentList fil
+			MAX(eiou.wCurDateTime) AS wLastSettleDate
+		FROM #sFilterAgentList fil
+		INNER JOIN RollsMary.dbo.eIOUTran eiou WITH (NOLOCK)
 			ON fil.AgentCodeIn = eiou.wAgentCodeIn
 		Where
-			(eiou.wCheckOutDateTime IS NOT NULL)
-			AND (eiou.wLastSettleDate IS NOT NULL)
-			AND RIGHT(eiou.wTranType, 1) = 'O'
-			AND	DATEDIFF(DAY, CAST(eiou.wCheckOutDateTime AS DATE) , eiou.wLastSettleDate) - eiou.wCreditDay  > 0			
+			RIGHT(eiou.wTranType, 1) = 'R'
+			AND eiou.wReturnType IN ('C', 'S', 'T')
 			AND (@sShowHoldComm = '' OR (CASE WHEN eiou.wRollSource = 'HOLD_COMM' THEN 'Y' ELSE 'N' END = @sShowHoldComm)) -- HOLD佣
 			AND (@sShowShare = '' OR (CASE WHEN eiou.wRollSource IN ('CAPITAL', 'CAPITAL_M') THEN 'Y' ELSE 'N' END = @sShowShare)) -- 股本
 			AND (@sShowMthInterest = '' OR (CASE WHEN eiou.wRollSource IN ('MTHINT', 'MTHINT_M') THEN 'Y' ELSE 'N' END = @sShowMthInterest)) -- 月息
 			AND (@sShowHoldStore = '' OR (CASE WHEN eiou.wRollSource = 'HOLD_STORE' THEN 'Y' ELSE 'N' END = @sShowHoldStore)) -- 凍卡
-		
+		GROUP BY eiou.wAgentCodeIn
+
 		UNION ALL
 
 		SELECT 
 			esiou.wAgentCodeIn,
-			esiou.wDate,
-			esiou.wCurDateTime,
-			esiou.wCheckOutDateTime,
-			esiou.wLastSettleDate,
-			esiou.wCreditDay
-		FROM RollsMary.dbo.eSpecialIOUTran esiou
-		INNER JOIN #sFilterAgentList fil
+			MAX(esiou.wCurDateTime) AS wLastSettleDate
+		FROM #sFilterAgentList fil
+		INNER JOIN RollsMary.dbo.eSpecialIOUTran esiou WITH (NOLOCK)
 			ON fil.AgentCodeIn = esiou.wAgentCodeIn
 		where
-			(esiou.wCheckOutDateTime IS NOT NULL)
-			AND (esiou.wLastSettleDate IS NOT NULL)
-			AND RIGHT(esiou.wTranType, 1) = 'O'
-			AND	DATEDIFF(DAY, CAST(esiou.wCheckOutDateTime AS DATE) , esiou.wLastSettleDate) - esiou.wCreditDay  > 0			
+			RIGHT(esiou.wTranType, 1) = 'R'
+			AND esiou.wReturnType IN ('C', 'S', 'T')
 			AND (@sShowHoldComm = '' OR (CASE WHEN esiou.wRollSource = 'HOLD_COMM' THEN 'Y' ELSE 'N' END = @sShowHoldComm)) -- HOLD佣
 			AND (@sShowShare = '' OR (CASE WHEN esiou.wRollSource IN ('CAPITAL', 'CAPITAL_M') THEN 'Y' ELSE 'N' END = @sShowShare)) -- 股本
 			AND (@sShowMthInterest = '' OR (CASE WHEN esiou.wRollSource IN ('MTHINT', 'MTHINT_M') THEN 'Y' ELSE 'N' END = @sShowMthInterest)) -- 月息
 			AND (@sShowHoldStore = '' OR (CASE WHEN esiou.wRollSource = 'HOLD_STORE' THEN 'Y' ELSE 'N' END = @sShowHoldStore)) -- 凍卡
+		GROUP BY esiou.wAgentCodeIn
 	),	
 	cteLastRtnDate AS (
 		SELECT
@@ -1632,26 +1452,30 @@ BEGIN
 		FROM cteRtnOverDueIOU crodi
 		GROUP BY crodi.wAgentCodeIn
 	),
-	cteLitigate AS ( --出最早果個開始訴訟日期 (個條有結束日期就吾睇) --OP38413
-	SELECT ROW_NUMBER() OVER (PARTITION BY ccl.AgentCodeIn ORDER BY ccl.LitigateStartDate, ccld.RecDate DESC) AS RowNum, 
-	ccl.AgentCodeIn,
-	ccl.RowID, 
-	ccl.LitigateStartDate, 
-	ccl.LitigateEndDate,
-	ccld.RecDate, 
-	ccld.RecRemark 
-	FROM #sFilterAgentList AS fil
-	INNER JOIN dbo.CreditControlLitigate AS ccl
-	ON fil.AgentCodeIn = ccl.AgentCodeIn
-	LEFT JOIN dbo.CreditControlLitigateDtl AS ccld
-	ON ccld.CreditLitigateRID = ccl.RowID
-	AND ccld.RecStatus = 'A'
-	WHERE 
-	 ccl.LitigateEndDate IS NULL
-	 AND ccl.RecStatus = 'A'
-
+	cteTmpLitigate AS ( --出最早果個開始訴訟日期 (個條有結束日期就吾睇) --OP38413
+		SELECT 
+			ROW_NUMBER() OVER (PARTITION BY ccl.AgentCodeIn ORDER BY ccl.LitigateStartDate, ccld.RecDate DESC) AS RowNum, 
+			ccl.AgentCodeIn,
+			ccl.LitigateStartDate,
+			ccld.RecRemark 
+		FROM #sFilterAgentList AS fil
+		INNER JOIN dbo.CreditControlLitigate AS ccl
+			ON fil.AgentCodeIn = ccl.AgentCodeIn
+		LEFT JOIN dbo.CreditControlLitigateDtl AS ccld
+			ON ccld.CreditLitigateRID = ccl.RowID
+			AND ccld.RecStatus = 'A'
+		WHERE 
+			ccl.LitigateEndDate IS NULL
+			AND ccl.RecStatus = 'A'
+	),
+	cteLitigate AS (
+		SELECT
+            ctl.AgentCodeIn,
+            ctl.LitigateStartDate,
+            ctl.RecRemark 
+		FROM cteTmpLitigate ctl
+		WHERE ctl.RowNum = 1
 	)
-
 	INSERT INTO #RtnTable
 	(
 	    AgentCName,
@@ -1684,8 +1508,6 @@ BEGIN
 	    AppointmentDate,
 	    CreditFollower,
 	    CreditTeamName,
-
-		-- added on 10/01/2020
 		Response,
 		Solution,
 		Remark,
@@ -1693,7 +1515,6 @@ BEGIN
 		AssetRemark,
 		LitigateDate,
 		LitigateRemark,
-
 	    HaveBoss,
 	    LabelCount,
 	    AgentNo,
@@ -1702,26 +1523,27 @@ BEGIN
 	    PhotoAgentCodeIn,
 		ApprovalStatus, -- 審批狀態 -- added on 28/02/2020
 		NoticeTitle, -- 通報類型 -- added on 28/02/2020
-		LastRtnDate -- 最後回款日期 -- added on 28/02/2020
+		LastRtnDate, -- 最後回款日期 -- added on 28/02/2020
+		IsStopMDisplay, -- 已停M -- added on 26/05/2020 
+		GroupName
 	)
     SELECT
     	wAgentCName = ISNULL(a.wCName, '') + CASE WHEN ISNULL(a.wNickName,'') = '' THEN '' ELSE ' (' + a.wNickName + ')' END, 
 		a.wAgentCode_Display,
 		a.wAgentCode,
     	sfal.AgentCodeIn, 
-		ISNULL(iou.wAmountHKD, 0), 
-		ISNULL(iou.wOverdueHKD, 0), 
-		ISNULL(iou.wAlmostDueHKD, 0),
-		ISNULL(iou.wActualOverdueAmtHKD, 0),
-		ISNULL(iou.wDayPassed, 0),
-
+		ISNULL(iou.AmountHKD, 0), 
+		ISNULL(iou.OverdueHKD, 0), 
+		ISNULL(iou.AlmostDueHKD, 0),
+		ISNULL(iou.ActualOverdueAmtHKD, 0),
+		ISNULL(iou.DayPassed, 0),
 		ccc.ContactDate AS LatestContactDT,
 		clnd.LatestNoticeDate,
         ISNULL(ioup.wIOUPenaltyHKD, 0) AS wPenaltyHKD,
 		CASE WHEN @sShowType = 'D' THEN ISNULL(aif.wIsFreezedAmtLineHKD, 0) ELSE ISNULL(aif.wIsFreezedAmtHKD, 0) END AS wIsFreezedAmtHKD,	--CHANGE FOR Task R#22422 OP#4233 
 		ISNULL(cfs.RecStatus, 'N') ,
 		ccc.AppointmentStatus AS wAppointmentStatus,
-		CASE WHEN ISNULL(iou.wOverdueHKD, 0) > 0 THEN
+		CASE WHEN ISNULL(iou.OverdueHKD, 0) > 0 THEN
 			CASE WHEN ccs.SolutionExpDate >= @sToday THEN 'Y' ELSE 'N' END 
 			ELSE '' END AS wHasPlan,
 		ISNULL(abf.wOutstandAmt, 0),
@@ -1733,15 +1555,11 @@ BEGIN
 		ISNULL(cca.MthInterestAmt, 0) AS MthInterestAmt,
 		ISNULL(cca.MasterCasinoCreditAmt, 0) AS MasterCasinoCreditAmt,
 		ISNULL(cca.TotalCreditAmt, 0) AS TotalCreditAmt,
-		ISNULL(saos.OutstandingStore, 0) AS OutstandingStoreAmt, -- added on 05/05/2020
-		--
-
+		ISNULL(saos.OutstandingStore, 0) AS OutstandingStoreAmt, 
 		ccs.SolutionExpDate AS SolutionExpireDate,
 		ccc.AppointmentDate,
 		ISNULL(tl.UsrName, '') AS CreditFollower,
 		ISNULL(tl.TeamName, '') AS CreditTeamName,
-
-		-- 
 		ISNULL(ccc.Response, N'') AS Response,
 		ISNULL(ccs.Solution,N'') AS Solution,
 		ISNULL(ccc.Remark,N'') AS Remark,
@@ -1757,12 +1575,16 @@ BEGIN
 		CASE WHEN aboss.BossAgentCodeIn IS NOT NULL THEN CAST(aboss.BossAgentCodeIn AS BIGINT) ELSE CAST(sfal.AgentCodeIn AS BIGINT) END,
 		ISNULL(clccn.ApprovalStatus, '') AS ApprovalStatus,
 		ISNULL(clccn.NoticeTitle, '') AS NoticeTitle,
-		clrd.LastRtnDate
+		clrd.LastRtnDate,
+		CASE WHEN mae.wStopM = 'Y' THEN N'停M' ELSE N'' END AS IsStopMDisplay, -- added on 26/05/2020
+		ISNULL(cg.GroupName, '')
     FROM #sFilterAgentList sfal
 	INNER JOIN RollsMary.dbo.mAgent a 
 		ON sfal.AgentCodeIn = a.wAgentCodeIn
+	INNER JOIN RollsMary.dbo.mAgentExt AS mae
+		ON mae.wAgentCodeIn = a.wAgentCodeIn
 	LEFT JOIN #sResult_IOU iou
-		ON iou.wAgentCodeIn = sfal.AgentCodeIn    
+		ON iou.AgentCodeIn = sfal.AgentCodeIn    
 	LEFT JOIN cteAgentBoss aboss 
 		ON sfal.AgentCodeIn = aboss.AgentCodeIn
 		AND aboss.RowNum = 1
@@ -1791,27 +1613,54 @@ BEGIN
 	LEFT JOIN cteFollowingStatus cfs 
 		ON cfs.AgentCodeIn = sfal.AgentCodeIn
 	LEFT JOIN  dbo.CreditControlContactDtl cccd
-		ON cccd.ContactRID = ccc.RowID AND cccd.RecType = 'ASSET'
-	--LEFT JOIN dbo.CreditControlContactDtl cccd2
-	--	ON cccd2.ContactRID = ccc.RowID AND cccd2.RecType = 'LITIGATE'
+		ON cccd.ContactRID = ccc.RowID 
+		AND cccd.RecType = 'ASSET'
 	LEFT JOIN cteLitigate cl 
-		ON sfal.AgentCodeIn = cl.AgentCodeIn AND cl.RowNum = 1
+		ON sfal.AgentCodeIn = cl.AgentCodeIn
 	LEFT JOIN cteLatestCreditControlNotice clccn
 		ON clccn.AgentCodeIn = sfal.AgentCodeIn
 	LEFT JOIN cteLastRtnDate clrd
 		ON clrd.AgentCodeIn = sfal.AgentCodeIn
 	LEFT JOIN #sAgentOutstandingStore AS saos -- added on 05/05/2020
 		ON saos.wAgentCodeIn = sfal.AgentCodeIn
+	LEFT JOIN dbo.CreditGroupAgent AS cga
+		ON cga.AgentCodeIn = sfal.AgentCodeIn 
+		AND cga.RecStatus = 'A'
+	LEFT JOIN dbo.CreditGroup AS cg
+		ON cg.RowID = cga.GroupRID 
+		AND cg.RecStatus = 'A'
 	WHERE 
 		a.wStatus <> 'T'
 		AND a.wAgentLevel >= 3
 		--AND (
 		--	ISNULL(tl.IsDownLine, 'N') = 'N' 
 		--	OR (tl.IsDownLine = 'Y' AND ISNULL(iou.wOverdueHKD, 0) <> 0))
+	OPTION(RECOMPILE)
 
-	 ------------------------------------------- Final Filter ---------------------------------------------------
-	 IF (@sIsShowPhoto = 'Y') BEGIN
-		 ;WITH cteAgentPhoto AS (
+	-- Get 信貸系統狀態分類
+	INSERT INTO #sCreditStageList
+	(
+	    AgentCodeIn,
+	    CreditStage
+	)
+	SELECT 
+		rt.AgentCodeIn,
+        STRING_AGG(lui.Title, ' ,') WITHIN GROUP (ORDER BY lui.SeqNo) AS CreditStage
+	FROM dbo.CreditStageSnapshot css
+	INNER JOIN #RtnTable rt
+		ON rt.AgentCodeIn = css.AgentCodeIn
+	INNER JOIN dbo.LookUpItem lui
+		ON css.StageCode = lui.RecCode
+		AND lui.RecType = 'CREDIT_STAGE'
+	WHERE 
+		css.RecType = 'CREDITCONTROL'
+		AND css.RecDate = @sToday
+	GROUP BY rt.AgentCodeIn
+
+
+	------------------------------------------- Final Filter ---------------------------------------------------
+	IF (@sIsShowPhoto = 'Y') BEGIN
+		;WITH cteAgentPhoto AS (
 			SELECT 
 				ROW_NUMBER() OVER (PARTITION BY doc.wRefRID ORDER BY doc.wUpdDt DESC)AS RowNum,
 				rtn.PhotoAgentCodeIn,
@@ -1824,20 +1673,20 @@ BEGIN
 				AND doc.wType = 'PHOTO'
 				AND doc.wStatus = 'A'
 				AND (doc.wSizeType = 'S' OR doc.wGuid is null OR doc.wGuid = '')
-		 )
-		 INSERT INTO #sAgentPhotoList
-		 (
-			 PhotoAgentCodeIn,
-			 FileData
-		 )
-		 SELECT 		
+		)
+		INSERT INTO #sAgentPhotoList
+		(
+			PhotoAgentCodeIn,
+			FileData
+		)
+		SELECT 		
 			cap.PhotoAgentCodeIn,
 			cap.FileData 
-		 FROM cteAgentPhoto cap
-		 WHERE cap.RowNum = 1
-	 END 
+		FROM cteAgentPhoto cap
+		WHERE cap.RowNum = 1
+	END 
 
-	 ;WITH cteResult AS(
+	;WITH cteResult AS(
 		 SELECT
 			rtn.AgentCode_Display,
 			rtn.AgentCName,
@@ -1862,7 +1711,6 @@ BEGIN
 			rtn.MasterCasinoCreditAmt,
 			rtn.TotalCreditAmt,
 			rtn.OutstandingStoreAmt, -- added on 05/05/2020
-
 			rtn.HaveSolution,
 			rtn.Response,
 			rtn.Solution,
@@ -1886,12 +1734,12 @@ BEGIN
 			rtn.ApprovalStatus, -- 審批狀態 -- added on 28/02/2020
 			rtn.NoticeTitle, -- 通報類型 -- added on 28/02/2020
 			rtn.LastRtnDate, -- 最後回款日期 -- added on 28/02/2020
+			rtn.IsStopMDisplay,  -- 已停M -- added on 26/05/2020 
+			rtn.GroupName,
 			lui2.SeqNo AS RowNum -- added on 6/03/2020 --按通報類型的等級排序
 		FROM #RtnTable rtn
 		LEFT JOIN #sAgentPhotoList cap
 			ON cap.PhotoAgentCodeIn = rtn.PhotoAgentCodeIn
-		LEFT JOIN #sMaxNextOverdueDayPassed cmnodp 
-			ON cmnodp.wAgentCodeIn = rtn.AgentCodeIn	
 		LEFT JOIN #sAgentDayPassWithFreeze sadpwf
 			ON sadpwf.AgentCodeIn = rtn.AgentCodeIn
 		LEFT JOIN dbo.LookUpItem lui
@@ -1900,8 +1748,7 @@ BEGIN
 			ON lui.Title = stcnfl.Title
 		LEFT JOIN dbo.LookUpItem lui2
 			ON stcnfl.NoticeFlowType = lui2.RecCode AND lui2.RecStatus = 'A' AND lui2.RecType = 'CREDIT_NOTICE_FLOW'
-	)
-	,
+	),
 	cteFilterResult AS (
 		SELECT 
 			cr.AgentCode_Display,
@@ -1951,8 +1798,13 @@ BEGIN
 			cr.ApprovalStatus, -- 審批狀態 -- added on 28/02/2020
 			cr.NoticeTitle, -- 通報類型 -- added on 28/02/2020
 			cr.LastRtnDate, -- 最後回款日期 -- added on 28/02/2020
+			cr.IsStopMDisplay,  -- 已停M -- added on 26/05/2020 
+			cr.GroupName,
+			ISNULL(scsl.CreditStage, '') AS CreditStage,
 			cr.RowNum 
 		FROM cteResult cr
+		LEFT JOIN #sCreditStageList scsl
+			ON cr.AgentCodeIn = scsl.AgentCodeIn
 		WHERE 
 			(@sFreezeAmt <> 'D'
 			OR (@sFreezeAmt = 'D' AND cr.AmountHKD > 0))
@@ -2025,6 +1877,9 @@ BEGIN
 		cr.ApprovalStatus, -- 審批狀態 -- added on 28/02/2020
 		cr.NoticeTitle, -- 通報類型 -- added on 28/02/2020
 		cr.LastRtnDate, -- 最後回款日期 -- added on 28/02/2020
+		cr.IsStopMDisplay,  -- 已停M -- added on 26/05/2020 
+		cr.GroupName,
+		cr.CreditStage,
 		crc.WaitingCount,
 		crc.ApprovedCount,
 		crc.RejectedCount,
@@ -2032,8 +1887,6 @@ BEGIN
 		crc.PresidentSuggestionCount
 	FROM cteFilterResult cr, cteRecordCount crc	
 	ORDER BY cr.RowNum DESC, cr.AgentCodeIn
-
-
 
 
 	IF OBJECT_ID('tempdb..#sFilterJsonAgentList') IS NOT NULL
@@ -2048,11 +1901,8 @@ BEGIN
 		DROP TABLE #RtnTable
 	IF OBJECT_ID('tempdb..#sCurrRate_IOU') IS NOT NULL
 		DROP TABLE #sCurrRate_IOU
-	IF OBJECT_ID('tempdb..#sCurrRate_CreditAmt') IS NOT NULL
-		DROP TABLE #sCurrRate_CreditAmt
 	IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL
-		DROP TABLE #sCurrRate
-	
+		DROP TABLE #sCurrRate	
 	IF OBJECT_ID('tempdb..#sTmpAgentFilterList') IS NOT NULL
 		DROP TABLE #sTmpAgentFilterList
 	IF OBJECT_ID('tempdb..#sAgentGrouping') IS NOT NULL
@@ -2065,10 +1915,6 @@ BEGIN
 		DROP TABLE #sResult_IOU
 	IF OBJECT_ID('tempdb..#sResult_Penalty') IS NOT NULL
 		DROP TABLE #sResult_Penalty
-	IF OBJECT_ID('tempdb..#sMaxNextOverdueDayPassed') IS NOT NULL
-		DROP TABLE #sMaxNextOverdueDayPassed
-	IF OBJECT_ID('tempdb..#sIOUTran') IS NOT NULL
-		DROP TABLE #sIOUTran
 	IF OBJECT_ID('tempdb..#sTeamList') IS NOT NULL
 		DROP TABLE #sTeamList
 	IF OBJECT_ID('tempdb..#sCreditControlTagSnapshot') IS NOT NULL
@@ -2085,21 +1931,9 @@ BEGIN
 		DROP TABLE #sTmpFilterAgentList
 	IF OBJECT_ID('tempdb..#sTmpCreditNoticeFlowLvl') IS NOT NULL
 		DROP TABLE #sTmpCreditNoticeFlowLvl		
-
-	-- added on 05/05/2020
-	
-
-	IF OBJECT_ID('tempdb..#sSpecialIOU') IS NOT NULL
-		DROP TABLE #sSpecialIOU
-
 	IF OBJECT_ID('tempdb..#sAgentOutstandingStore') IS NOT NULL
 		DROP TABLE #sAgentOutstandingStore
-	
-	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
-		DROP TABLE #tmpCurrRate
-
-		
+	IF OBJECT_ID('tempdb..#sCreditStageList') IS NOT NULL
+		DROP TABLE #sCreditStageList
 END
-  
-
 GO

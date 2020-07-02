@@ -14,7 +14,9 @@ CREATE PROCEDURE [spa].[GenLabelSet]
 					"BackgroundColor":"#A52A2A",
 					"FontColor":"#FFFFFF",
 					"SPName":"spq.GetAgentLabel",
-					"RecType":"IOU"
+					"RecType":"IOU",
+					"TableTrigger":"eRolltrandtl (直接授信+當天第一口轉碼), mAgentIOU (所有人)",
+					"DayEndRecal":"N"
 				}',
 			@pLangJson = N'[{
 							"LabelCode":"60RETURN",
@@ -94,7 +96,9 @@ BEGIN
 				BackgroundColor,
 				FontColor,
 				SPName,
-				RecType
+				RecType,
+				TableTrigger,
+				DayEndRecal
 		INTO  #sDataSet_GenLabelSet
 		FROM OPENJSON(@pJson) WITH (
 			LabelCode VARCHAR(30) '$.LabelCode',
@@ -102,7 +106,9 @@ BEGIN
 			BackgroundColor VARCHAR(10) '$.BackgroundColor',
 			FontColor VARCHAR(10) '$.FontColor',
 			SPName VARCHAR(100) '$.SPName',
-			RecType VARCHAR(20) '$.RecType'
+			RecType VARCHAR(20) '$.RecType',
+			TableTrigger NVARCHAR(500) '$.TableTrigger',
+			DayEndRecal CHAR(1) '$.DayEndRecal'
 		
 		)
 		SELECT  RowNum = ROW_NUMBER() OVER ( ORDER BY LabelCode, Lang ),
@@ -123,12 +129,14 @@ BEGIN
         END
 			INSERT INTO dbo.LabelSet
 			(
-					LabelCode,
-					SeqNo,
-					BackgroundColor,
-					FontColor,
-					SPName,
-					RecType
+			    LabelCode,
+			    SeqNo,
+			    BackgroundColor,
+			    FontColor,
+			    SPName,
+			    RecType,
+			    TableTrigger,
+			    DayEndRecal
 			)
 			SELECT
 					LabelCode,
@@ -136,7 +144,9 @@ BEGIN
 					BackgroundColor,
 					FontColor,
 					SPName,
-					RecType
+					RecType,
+					TableTrigger,
+					DayEndRecal
 			FROM
 				#sDataSet_GenLabelSet
 
