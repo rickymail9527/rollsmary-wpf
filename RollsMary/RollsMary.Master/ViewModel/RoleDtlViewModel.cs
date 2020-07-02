@@ -628,23 +628,25 @@ namespace RollsMary.Master.ViewModel {
         }
         private void SearchFunctionItemList() {
             FilterFunctionItemList = new ObservableCollection<FunctionRowItemModel>();
-            foreach (var item in FunctionItemList.Where(s => s.wParentCd == "ROOT")) {
-                item.IsHiddenSubTree = __IsHiddenSubTree;
-                item.SubTreeList = new List<FunctionRowItemModel>();
-                //add current to FilterFunctionItemList
-                bool _isRootMarch = IsRootItemMarchSearch(item);
-                if (_isRootMarch) {
-                    FilterFunctionItemList.Add(item);
-                }
-                //if (item.IsHasExpend && !__IsHiddenSubTree) {
-                int _Level = 0;
-                //add sub
-                if (item.IsHasExpend) {
-                    item.IsExpandedTree = __IsDefaultExpendTree;
-                }
-                FilterSubTree(_Level, item.wFunctionCd, item, _isRootMarch);
+            if (FunctionItemList != null) {
+                foreach (var item in FunctionItemList.Where(s => s.wParentCd == "ROOT")) {
+                    item.IsHiddenSubTree = __IsHiddenSubTree;
+                    item.SubTreeList = new List<FunctionRowItemModel>();
+                    //add current to FilterFunctionItemList
+                    bool _isRootMarch = IsRootItemMarchSearch(item);
+                    if (_isRootMarch) {
+                        FilterFunctionItemList.Add(item);
+                    }
+                    //if (item.IsHasExpend && !__IsHiddenSubTree) {
+                    int _Level = 0;
+                    //add sub
+                    if (item.IsHasExpend) {
+                        item.IsExpandedTree = __IsDefaultExpendTree;
+                    }
+                    FilterSubTree(_Level, item.wFunctionCd, item, _isRootMarch);
 
-                //}
+                    //}
+                }
             }
             InitSearchPanelExtData();
         }
@@ -658,24 +660,27 @@ namespace RollsMary.Master.ViewModel {
             List<Option> _actionLst = new List<Option>();
             _lst.Add(new Option() { Title = Lang.global_txtSelectAll, Key = "" });
             _actionLst.Add(new Option() { Title = Lang.global_txtSelectAll, Key = "" });
-            foreach (var item in FunctionItemList.Where(s => s.wParentCd == "ROOT")) {
-                if (item.IsHasExpend) {
-                    _lst.Add(new Option() { Title = item.wTitle, Key = item.wFunctionCd });
+
+            if (FunctionItemList != null) {
+                foreach (var item in FunctionItemList.Where(s => s.wParentCd == "ROOT")) {
+                    if (item.IsHasExpend) {
+                        _lst.Add(new Option() { Title = item.wTitle, Key = item.wFunctionCd });
+                    }
                 }
-            }
-            if (FunctionTitle != null && FunctionTitle.Count() > 0) {
-                foreach (FunctionColumnActionTypeModel item in FunctionTitle[0].ActionTypeList) {
-                    _actionLst.Add(new Option() { Title = item.wActionTypeLangDesc, Key = item.wActionType });
+                if (FunctionTitle != null && FunctionTitle.Count() > 0) {
+                    foreach (FunctionColumnActionTypeModel item in FunctionTitle[0].ActionTypeList) {
+                        _actionLst.Add(new Option() { Title = item.wActionTypeLangDesc, Key = item.wActionType });
+                    }
+                    foreach (FunctionColumnActionTypeModel item in FunctionTitle[0].OtherActionTypeList) {
+                        _actionLst.Add(new Option() { Title = item.wActionTypeLangDesc, Key = item.wActionType });
+                    }
                 }
-                foreach (FunctionColumnActionTypeModel item in FunctionTitle[0].OtherActionTypeList) {
-                    _actionLst.Add(new Option() { Title = item.wActionTypeLangDesc, Key = item.wActionType });
+                if (_spvm != null) {
+                    _spvm.UcList1VM.ItemList = _lst;
+                    _spvm.UcList2VM.ItemList = _actionLst;
+                    _spvm.RefreshLayout();
+                    //RaisePropertyChanged("SearchPanelVM");
                 }
-            }
-            if (_spvm != null) {
-                _spvm.UcList1VM.ItemList = _lst;
-                _spvm.UcList2VM.ItemList = _actionLst;
-                _spvm.RefreshLayout();
-                //RaisePropertyChanged("SearchPanelVM");
             }
 
         }
